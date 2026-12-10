@@ -1,4 +1,4 @@
-fkp 1 factory grnchain
+fkp 2 factory grnchain
 size 98x48
 inst grnchain GrnChain at 4,4 rot 0 sig fc5ab3c36f
 inst grnchain/cu/0 FurnB ore=copper-ore plate=copper-plate at 34,36 rot 0 sig 1e38fef269
@@ -309,797 +309,797 @@ port grnchain/tb/0.in_in at 3,6 dir N lane LR items iron-plate|iron-plate
 port grnchain/tb/0.in_out at 3,0 dir N lane LR items iron-plate|iron-plate
 port grnchain/tb/0.t_in at 9,0 dir S lane R items transport-belt
 port grnchain/tb/0.t_out at 9,6 dir S lane L items transport-belt
-e grnchain/cu/0/b/m0 beacon 35.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/cu/0/f/m0 electric-furnace 40.5,37.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/cu/1/b/m0 beacon 35.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/cu/1/f/m0 electric-furnace 40.5,34.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/cu/2/b/m0 beacon 35.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/cu/2/f/m0 electric-furnace 40.5,31.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/cu/3/b/m0 beacon 35.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/cu/3/f/m0 electric-furnace 40.5,28.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/cu/4/b/m0 beacon 35.5,25.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/cu/4/f/m0 electric-furnace 40.5,25.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe1/0/b/m0 beacon 5.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe1/0/f/m0 electric-furnace 10.5,37.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe1/1/b/m0 beacon 5.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe1/1/f/m0 electric-furnace 10.5,34.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe1/2/b/m0 beacon 5.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe1/2/f/m0 electric-furnace 10.5,31.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe1/3/b/m0 beacon 5.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe1/3/f/m0 electric-furnace 10.5,28.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe2/0/b/m0 beacon 15.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe2/0/f/m0 electric-furnace 20.5,37.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe2/1/b/m0 beacon 15.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe2/1/f/m0 electric-furnace 20.5,34.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe2/2/b/m0 beacon 15.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe2/2/f/m0 electric-furnace 20.5,31.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe2/3/b/m0 beacon 15.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe2/3/f/m0 electric-furnace 20.5,28.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe2/4/b/m0 beacon 15.5,25.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe2/4/f/m0 electric-furnace 20.5,25.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe2/5/b/m0 beacon 15.5,22.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe2/5/f/m0 electric-furnace 20.5,22.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe2/6/b/m0 beacon 15.5,19.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe2/6/f/m0 electric-furnace 20.5,19.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe2/7/b/m0 beacon 15.5,16.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe2/7/f/m0 electric-furnace 20.5,16.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe3/0/b/m0 beacon 25.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe3/0/f/m0 electric-furnace 30.5,37.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe3/1/b/m0 beacon 25.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe3/1/f/m0 electric-furnace 30.5,34.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe3/2/b/m0 beacon 25.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe3/2/f/m0 electric-furnace 30.5,31.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe3/3/b/m0 beacon 25.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe3/3/f/m0 electric-furnace 30.5,28.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe3/4/b/m0 beacon 25.5,25.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe3/4/f/m0 electric-furnace 30.5,25.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/fe3/5/b/m0 beacon 25.5,22.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/fe3/5/f/m0 electric-furnace 30.5,22.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e grnchain/gr/0/b1/m0 beacon 45.5,33.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/gr/0/b2/m0 beacon 45.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/gr/0/c/m0 assembling-machine-3 50.5,33.5 recipe=copper-cable config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/gr/0/g/m0 assembling-machine-3 50.5,37.5 recipe=electronic-circuit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/gr/1/b1/m0 beacon 45.5,26.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/gr/1/b2/m0 beacon 45.5,29.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/gr/1/c/m0 assembling-machine-3 50.5,26.5 recipe=copper-cable config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/gr/1/g/m0 assembling-machine-3 50.5,30.5 recipe=electronic-circuit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/ins/0/b1/m0 beacon 55.5,33.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/ins/0/b2/m0 beacon 55.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/ins/0/g/m0 assembling-machine-3 60.5,33.5 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/ins/0/i/m0 assembling-machine-3 60.5,37.5 recipe=inserter config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/ins/1/b1/m0 beacon 55.5,26.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/ins/1/b2/m0 beacon 55.5,29.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/ins/1/g/m0 assembling-machine-3 60.5,26.5 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/ins/1/i/m0 assembling-machine-3 60.5,30.5 recipe=inserter config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s1/0/b/m0 beacon 75.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s1/0/u/m0 assembling-machine-3 80.5,36.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s1/1/b/m0 beacon 75.5,32.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s1/1/u/m0 assembling-machine-3 80.5,32.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s1/2/b/m0 beacon 75.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s1/2/u/m0 assembling-machine-3 80.5,28.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s1/3/b/m0 beacon 75.5,24.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s1/3/u/m0 assembling-machine-3 80.5,24.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s1/4/b/m0 beacon 75.5,20.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s1/4/u/m0 assembling-machine-3 80.5,20.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s1/5/b/m0 beacon 75.5,16.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s1/5/u/m0 assembling-machine-3 80.5,16.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s1/6/b/m0 beacon 75.5,12.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s1/6/u/m0 assembling-machine-3 80.5,12.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s2/0/b/m0 beacon 86.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s2/0/u/m0 assembling-machine-3 91.5,36.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s2/1/b/m0 beacon 86.5,32.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s2/1/u/m0 assembling-machine-3 91.5,32.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s2/2/b/m0 beacon 86.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s2/2/u/m0 assembling-machine-3 91.5,28.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s2/3/b/m0 beacon 86.5,24.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s2/3/u/m0 assembling-machine-3 91.5,24.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s2/4/b/m0 beacon 86.5,20.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s2/4/u/m0 assembling-machine-3 91.5,20.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s2/5/b/m0 beacon 86.5,16.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s2/5/u/m0 assembling-machine-3 91.5,16.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/s2/6/b/m0 beacon 86.5,12.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/s2/6/u/m0 assembling-machine-3 91.5,12.5 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/tb/0/b1/m0 beacon 65.5,33.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/tb/0/b2/m0 beacon 65.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e grnchain/tb/0/g/m0 assembling-machine-3 70.5,33.5 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e grnchain/tb/0/t/m0 assembling-machine-3 70.5,37.5 recipe=transport-belt config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e power/p0 medium-electric-pole 78.5,11.5
-e power/p1 medium-electric-pole 89.5,11.5
-e power/p2 medium-electric-pole 79.5,14.5
-e power/p3 medium-electric-pole 90.5,14.5
-e power/p4 medium-electric-pole 18.5,15.5
-e power/p5 medium-electric-pole 78.5,15.5
-e power/p6 medium-electric-pole 89.5,15.5
-e power/p7 medium-electric-pole 18.5,18.5
-e power/p8 medium-electric-pole 25.5,18.5
-e power/p9 medium-electric-pole 90.5,18.5
-e power/p10 medium-electric-pole 78.5,19.5
-e power/p11 medium-electric-pole 89.5,19.5
-e power/p12 medium-electric-pole 18.5,21.5
-e power/p13 medium-electric-pole 28.5,21.5
-e power/p14 medium-electric-pole 79.5,22.5
-e power/p15 medium-electric-pole 35.5,23.5
-e power/p16 medium-electric-pole 78.5,23.5
-e power/p17 medium-electric-pole 89.5,23.5
-e power/p18 medium-electric-pole 18.5,24.5
-e power/p19 medium-electric-pole 28.5,24.5
-e power/p20 medium-electric-pole 38.5,24.5
-e power/p21 medium-electric-pole 45.5,24.5
-e power/p22 medium-electric-pole 52.5,25.5
-e power/p23 medium-electric-pole 70.5,25.5
-e power/p24 medium-electric-pole 13.5,26.5
-e power/p25 medium-electric-pole 22.5,26.5
-e power/p26 medium-electric-pole 32.5,26.5
-e power/p27 medium-electric-pole 48.5,26.5
-e power/p28 medium-electric-pole 58.5,26.5
-e power/p29 medium-electric-pole 90.5,26.5
-e power/p30 medium-electric-pole 8.5,27.5
-e power/p31 medium-electric-pole 18.5,27.5
-e power/p32 medium-electric-pole 28.5,27.5
-e power/p33 medium-electric-pole 38.5,27.5
-e power/p34 medium-electric-pole 62.5,27.5
-e power/p35 medium-electric-pole 78.5,27.5
-e power/p36 medium-electric-pole 89.5,27.5
-e power/p37 medium-electric-pole 42.5,28.5
-e power/p38 medium-electric-pole 50.5,28.5
-e power/p39 medium-electric-pole 82.5,28.5
-e power/p40 medium-electric-pole 8.5,30.5
-e power/p41 medium-electric-pole 18.5,30.5
-e power/p42 medium-electric-pole 28.5,30.5
-e power/p43 medium-electric-pole 38.5,30.5
-e power/p44 medium-electric-pole 12.5,31.5
-e power/p45 medium-electric-pole 22.5,31.5
-e power/p46 medium-electric-pole 32.5,31.5
-e power/p47 medium-electric-pole 78.5,31.5
-e power/p48 medium-electric-pole 89.5,31.5
-e power/p49 medium-electric-pole 8.5,33.5
-e power/p50 medium-electric-pole 18.5,33.5
-e power/p51 medium-electric-pole 28.5,33.5
-e power/p52 medium-electric-pole 38.5,33.5
-e power/p53 medium-electric-pole 48.5,33.5
-e power/p54 medium-electric-pole 58.5,33.5
-e power/p55 medium-electric-pole 68.5,33.5
-e power/p56 medium-electric-pole 32.5,34.5
-e power/p57 medium-electric-pole 42.5,34.5
-e power/p58 medium-electric-pole 79.5,34.5
-e power/p59 medium-electric-pole 90.5,34.5
-e power/p60 medium-electric-pole 50.5,35.5
-e power/p61 medium-electric-pole 60.5,35.5
-e power/p62 medium-electric-pole 70.5,35.5
-e power/p63 medium-electric-pole 78.5,35.5
-e power/p64 medium-electric-pole 89.5,35.5
-e power/p65 medium-electric-pole 8.5,36.5
-e power/p66 medium-electric-pole 18.5,36.5
-e power/p67 medium-electric-pole 28.5,36.5
-e power/p68 medium-electric-pole 38.5,36.5
-e power/p69 medium-electric-pole 15.5,39.5
-e power/p70 medium-electric-pole 24.5,39.5
-e ~grnchain/cu/0/o/b0 express-transport-belt 37.5,38.5 N net=grnchain/cu/0/o
-e ~grnchain/cu/0/o/b1 express-transport-belt 37.5,37.5 N net=grnchain/cu/0/o
-e ~grnchain/cu/0/o/b2 express-transport-belt 37.5,36.5 N net=grnchain/cu/0/o
-e ~grnchain/cu/0/o/i0 bulk-inserter 38.5,38.5 W net=grnchain/cu/0/o
-e ~grnchain/cu/0/p/b0 express-transport-belt 43.5,36.5 S net=grnchain/cu/0/p
-e ~grnchain/cu/0/p/b1 express-transport-belt 43.5,37.5 S net=grnchain/cu/0/p
-e ~grnchain/cu/0/p/b2 express-transport-belt 43.5,38.5 S net=grnchain/cu/0/p
-e ~grnchain/cu/0/p/i0 bulk-inserter 42.5,36.5 W net=grnchain/cu/0/p
-e ~grnchain/cu/1/o/b0 express-transport-belt 37.5,35.5 N net=grnchain/cu/1/o
-e ~grnchain/cu/1/o/b1 express-transport-belt 37.5,34.5 N net=grnchain/cu/1/o
-e ~grnchain/cu/1/o/b2 express-transport-belt 37.5,33.5 N net=grnchain/cu/1/o
-e ~grnchain/cu/1/o/i0 bulk-inserter 38.5,35.5 W net=grnchain/cu/1/o
-e ~grnchain/cu/1/p/b0 express-transport-belt 43.5,33.5 S net=grnchain/cu/1/p
-e ~grnchain/cu/1/p/b1 express-transport-belt 43.5,34.5 S net=grnchain/cu/1/p
-e ~grnchain/cu/1/p/b2 express-transport-belt 43.5,35.5 S net=grnchain/cu/1/p
-e ~grnchain/cu/1/p/i0 bulk-inserter 42.5,33.5 W net=grnchain/cu/1/p
-e ~grnchain/cu/2/o/b0 express-transport-belt 37.5,32.5 N net=grnchain/cu/2/o
-e ~grnchain/cu/2/o/b1 express-transport-belt 37.5,31.5 N net=grnchain/cu/2/o
-e ~grnchain/cu/2/o/b2 express-transport-belt 37.5,30.5 N net=grnchain/cu/2/o
-e ~grnchain/cu/2/o/i0 bulk-inserter 38.5,32.5 W net=grnchain/cu/2/o
-e ~grnchain/cu/2/p/b0 express-transport-belt 43.5,30.5 S net=grnchain/cu/2/p
-e ~grnchain/cu/2/p/b1 express-transport-belt 43.5,31.5 S net=grnchain/cu/2/p
-e ~grnchain/cu/2/p/b2 express-transport-belt 43.5,32.5 S net=grnchain/cu/2/p
-e ~grnchain/cu/2/p/i0 bulk-inserter 42.5,30.5 W net=grnchain/cu/2/p
-e ~grnchain/cu/3/o/b0 express-transport-belt 37.5,29.5 N net=grnchain/cu/3/o
-e ~grnchain/cu/3/o/b1 express-transport-belt 37.5,28.5 N net=grnchain/cu/3/o
-e ~grnchain/cu/3/o/b2 express-transport-belt 37.5,27.5 N net=grnchain/cu/3/o
-e ~grnchain/cu/3/o/i0 bulk-inserter 38.5,29.5 W net=grnchain/cu/3/o
-e ~grnchain/cu/3/p/b0 express-transport-belt 43.5,27.5 S net=grnchain/cu/3/p
-e ~grnchain/cu/3/p/b1 express-transport-belt 43.5,28.5 S net=grnchain/cu/3/p
-e ~grnchain/cu/3/p/b2 express-transport-belt 43.5,29.5 S net=grnchain/cu/3/p
-e ~grnchain/cu/3/p/i0 bulk-inserter 42.5,27.5 W net=grnchain/cu/3/p
-e ~grnchain/cu/4/o/b0 express-transport-belt 37.5,26.5 N net=grnchain/cu/4/o
-e ~grnchain/cu/4/o/b1 express-transport-belt 37.5,25.5 N net=grnchain/cu/4/o
-e ~grnchain/cu/4/o/b2 express-transport-belt 37.5,24.5 N net=grnchain/cu/4/o
-e ~grnchain/cu/4/o/i0 bulk-inserter 38.5,26.5 W net=grnchain/cu/4/o
-e ~grnchain/cu/4/p/b0 express-transport-belt 43.5,24.5 S net=grnchain/cu/4/p
-e ~grnchain/cu/4/p/b1 express-transport-belt 43.5,25.5 S net=grnchain/cu/4/p
-e ~grnchain/cu/4/p/b2 express-transport-belt 43.5,26.5 S net=grnchain/cu/4/p
-e ~grnchain/cu/4/p/i0 bulk-inserter 42.5,24.5 W net=grnchain/cu/4/p
-e ~grnchain/cu_/b0 express-transport-belt 37.5,47.5 N net=grnchain/cu_
-e ~grnchain/cu_/b1 express-transport-belt 37.5,46.5 N net=grnchain/cu_
-e ~grnchain/cu_/b2 express-transport-belt 37.5,45.5 N net=grnchain/cu_
-e ~grnchain/cu_/u0 express-underground-belt 37.5,44.5 N net=grnchain/cu_ ug=in
-e ~grnchain/cu_/u1 express-underground-belt 37.5,39.5 N net=grnchain/cu_ ug=out
-e ~grnchain/cup|grnchain/fep/b0 express-transport-belt 42.5,40.5 E net=grnchain/cup|grnchain/fep
-e ~grnchain/cup|grnchain/fep/b1 express-transport-belt 43.5,40.5 E net=grnchain/cup|grnchain/fep
-e ~grnchain/cup|grnchain/fep/b2 express-transport-belt 44.5,40.5 E net=grnchain/cup|grnchain/fep
-e ~grnchain/cup|grnchain/fep/b3 express-transport-belt 45.5,40.5 E net=grnchain/cup|grnchain/fep
-e ~grnchain/cup|grnchain/fep/b4 express-transport-belt 46.5,40.5 E net=grnchain/cup|grnchain/fep
-e ~grnchain/cup|grnchain/fep/b5 express-transport-belt 47.5,40.5 N net=grnchain/cup|grnchain/fep
-e ~grnchain/cup|grnchain/fep/b6 express-transport-belt 47.5,39.5 N net=grnchain/cup|grnchain/fep
-e ~grnchain/cup|grnchain/fep/lb0 express-transport-belt 43.5,39.5 W net=grnchain/cup
-e ~grnchain/cup|grnchain/fep/lb1 express-transport-belt 42.5,39.5 S net=grnchain/cup
-e ~grnchain/cup|grnchain/fep/rb0 express-transport-belt 13.5,39.5 E net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb1 express-transport-belt 32.5,39.5 S net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb2 express-transport-belt 32.5,40.5 S net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb3 express-transport-belt 32.5,41.5 E net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb4 express-transport-belt 33.5,41.5 E net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb5 express-transport-belt 34.5,41.5 E net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb6 express-transport-belt 35.5,41.5 E net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb7 express-transport-belt 36.5,41.5 E net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb8 express-transport-belt 37.5,41.5 E net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb9 express-transport-belt 38.5,41.5 E net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb10 express-transport-belt 39.5,41.5 E net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb11 express-transport-belt 40.5,41.5 E net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb12 express-transport-belt 41.5,41.5 E net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/rb13 express-transport-belt 42.5,41.5 N net=grnchain/fep
-e ~grnchain/cup|grnchain/fep/ru0 express-underground-belt 14.5,39.5 E net=grnchain/fep ug=in
-e ~grnchain/cup|grnchain/fep/ru1 express-underground-belt 19.5,39.5 E net=grnchain/fep ug=out
-e ~grnchain/cup|grnchain/fep/ru2 express-underground-belt 20.5,39.5 E net=grnchain/fep ug=in
-e ~grnchain/cup|grnchain/fep/ru3 express-underground-belt 25.5,39.5 E net=grnchain/fep ug=out
-e ~grnchain/cup|grnchain/fep/ru4 express-underground-belt 26.5,39.5 E net=grnchain/fep ug=in
-e ~grnchain/cup|grnchain/fep/ru5 express-underground-belt 31.5,39.5 E net=grnchain/fep ug=out
-e ~grnchain/fe1/0/o/b0 express-transport-belt 7.5,38.5 N net=grnchain/fe1/0/o
-e ~grnchain/fe1/0/o/b1 express-transport-belt 7.5,37.5 N net=grnchain/fe1/0/o
-e ~grnchain/fe1/0/o/b2 express-transport-belt 7.5,36.5 N net=grnchain/fe1/0/o
-e ~grnchain/fe1/0/o/i0 bulk-inserter 8.5,38.5 W net=grnchain/fe1/0/o
-e ~grnchain/fe1/0/p/b0 express-transport-belt 13.5,36.5 S net=grnchain/fe1/0/p
-e ~grnchain/fe1/0/p/b1 express-transport-belt 13.5,37.5 S net=grnchain/fe1/0/p
-e ~grnchain/fe1/0/p/b2 express-transport-belt 13.5,38.5 S net=grnchain/fe1/0/p
-e ~grnchain/fe1/0/p/i0 bulk-inserter 12.5,36.5 W net=grnchain/fe1/0/p
-e ~grnchain/fe1/1/o/b0 express-transport-belt 7.5,35.5 N net=grnchain/fe1/1/o
-e ~grnchain/fe1/1/o/b1 express-transport-belt 7.5,34.5 N net=grnchain/fe1/1/o
-e ~grnchain/fe1/1/o/b2 express-transport-belt 7.5,33.5 N net=grnchain/fe1/1/o
-e ~grnchain/fe1/1/o/i0 bulk-inserter 8.5,35.5 W net=grnchain/fe1/1/o
-e ~grnchain/fe1/1/p/b0 express-transport-belt 13.5,33.5 S net=grnchain/fe1/1/p
-e ~grnchain/fe1/1/p/b1 express-transport-belt 13.5,34.5 S net=grnchain/fe1/1/p
-e ~grnchain/fe1/1/p/b2 express-transport-belt 13.5,35.5 S net=grnchain/fe1/1/p
-e ~grnchain/fe1/1/p/i0 bulk-inserter 12.5,33.5 W net=grnchain/fe1/1/p
-e ~grnchain/fe1/2/o/b0 express-transport-belt 7.5,32.5 N net=grnchain/fe1/2/o
-e ~grnchain/fe1/2/o/b1 express-transport-belt 7.5,31.5 N net=grnchain/fe1/2/o
-e ~grnchain/fe1/2/o/b2 express-transport-belt 7.5,30.5 N net=grnchain/fe1/2/o
-e ~grnchain/fe1/2/o/i0 bulk-inserter 8.5,32.5 W net=grnchain/fe1/2/o
-e ~grnchain/fe1/2/p/b0 express-transport-belt 13.5,30.5 S net=grnchain/fe1/2/p
-e ~grnchain/fe1/2/p/b1 express-transport-belt 13.5,31.5 S net=grnchain/fe1/2/p
-e ~grnchain/fe1/2/p/b2 express-transport-belt 13.5,32.5 S net=grnchain/fe1/2/p
-e ~grnchain/fe1/2/p/i0 bulk-inserter 12.5,30.5 W net=grnchain/fe1/2/p
-e ~grnchain/fe1/3/o/b0 express-transport-belt 7.5,29.5 N net=grnchain/fe1/3/o
-e ~grnchain/fe1/3/o/b1 express-transport-belt 7.5,28.5 N net=grnchain/fe1/3/o
-e ~grnchain/fe1/3/o/b2 express-transport-belt 7.5,27.5 N net=grnchain/fe1/3/o
-e ~grnchain/fe1/3/o/i0 bulk-inserter 8.5,29.5 W net=grnchain/fe1/3/o
-e ~grnchain/fe1/3/p/b0 express-transport-belt 13.5,27.5 S net=grnchain/fe1/3/p
-e ~grnchain/fe1/3/p/b1 express-transport-belt 13.5,28.5 S net=grnchain/fe1/3/p
-e ~grnchain/fe1/3/p/b2 express-transport-belt 13.5,29.5 S net=grnchain/fe1/3/p
-e ~grnchain/fe1/3/p/i0 bulk-inserter 12.5,27.5 W net=grnchain/fe1/3/p
-e ~grnchain/fe2/0/o/b0 express-transport-belt 17.5,38.5 N net=grnchain/fe2/0/o
-e ~grnchain/fe2/0/o/b1 express-transport-belt 17.5,37.5 N net=grnchain/fe2/0/o
-e ~grnchain/fe2/0/o/b2 express-transport-belt 17.5,36.5 N net=grnchain/fe2/0/o
-e ~grnchain/fe2/0/o/i0 bulk-inserter 18.5,38.5 W net=grnchain/fe2/0/o
-e ~grnchain/fe2/0/p/b0 express-transport-belt 23.5,36.5 S net=grnchain/fe2/0/p
-e ~grnchain/fe2/0/p/b1 express-transport-belt 23.5,37.5 S net=grnchain/fe2/0/p
-e ~grnchain/fe2/0/p/b2 express-transport-belt 23.5,38.5 S net=grnchain/fe2/0/p
-e ~grnchain/fe2/0/p/i0 bulk-inserter 22.5,36.5 W net=grnchain/fe2/0/p
-e ~grnchain/fe2/1/o/b0 express-transport-belt 17.5,35.5 N net=grnchain/fe2/1/o
-e ~grnchain/fe2/1/o/b1 express-transport-belt 17.5,34.5 N net=grnchain/fe2/1/o
-e ~grnchain/fe2/1/o/b2 express-transport-belt 17.5,33.5 N net=grnchain/fe2/1/o
-e ~grnchain/fe2/1/o/i0 bulk-inserter 18.5,35.5 W net=grnchain/fe2/1/o
-e ~grnchain/fe2/1/p/b0 express-transport-belt 23.5,33.5 S net=grnchain/fe2/1/p
-e ~grnchain/fe2/1/p/b1 express-transport-belt 23.5,34.5 S net=grnchain/fe2/1/p
-e ~grnchain/fe2/1/p/b2 express-transport-belt 23.5,35.5 S net=grnchain/fe2/1/p
-e ~grnchain/fe2/1/p/i0 bulk-inserter 22.5,33.5 W net=grnchain/fe2/1/p
-e ~grnchain/fe2/2/o/b0 express-transport-belt 17.5,32.5 N net=grnchain/fe2/2/o
-e ~grnchain/fe2/2/o/b1 express-transport-belt 17.5,31.5 N net=grnchain/fe2/2/o
-e ~grnchain/fe2/2/o/b2 express-transport-belt 17.5,30.5 N net=grnchain/fe2/2/o
-e ~grnchain/fe2/2/o/i0 bulk-inserter 18.5,32.5 W net=grnchain/fe2/2/o
-e ~grnchain/fe2/2/p/b0 express-transport-belt 23.5,30.5 S net=grnchain/fe2/2/p
-e ~grnchain/fe2/2/p/b1 express-transport-belt 23.5,31.5 S net=grnchain/fe2/2/p
-e ~grnchain/fe2/2/p/b2 express-transport-belt 23.5,32.5 S net=grnchain/fe2/2/p
-e ~grnchain/fe2/2/p/i0 bulk-inserter 22.5,30.5 W net=grnchain/fe2/2/p
-e ~grnchain/fe2/3/o/b0 express-transport-belt 17.5,29.5 N net=grnchain/fe2/3/o
-e ~grnchain/fe2/3/o/b1 express-transport-belt 17.5,28.5 N net=grnchain/fe2/3/o
-e ~grnchain/fe2/3/o/b2 express-transport-belt 17.5,27.5 N net=grnchain/fe2/3/o
-e ~grnchain/fe2/3/o/i0 bulk-inserter 18.5,29.5 W net=grnchain/fe2/3/o
-e ~grnchain/fe2/3/p/b0 express-transport-belt 23.5,27.5 S net=grnchain/fe2/3/p
-e ~grnchain/fe2/3/p/b1 express-transport-belt 23.5,28.5 S net=grnchain/fe2/3/p
-e ~grnchain/fe2/3/p/b2 express-transport-belt 23.5,29.5 S net=grnchain/fe2/3/p
-e ~grnchain/fe2/3/p/i0 bulk-inserter 22.5,27.5 W net=grnchain/fe2/3/p
-e ~grnchain/fe2/4/o/b0 express-transport-belt 17.5,26.5 N net=grnchain/fe2/4/o
-e ~grnchain/fe2/4/o/b1 express-transport-belt 17.5,25.5 N net=grnchain/fe2/4/o
-e ~grnchain/fe2/4/o/b2 express-transport-belt 17.5,24.5 N net=grnchain/fe2/4/o
-e ~grnchain/fe2/4/o/i0 bulk-inserter 18.5,26.5 W net=grnchain/fe2/4/o
-e ~grnchain/fe2/4/p/b0 express-transport-belt 23.5,24.5 S net=grnchain/fe2/4/p
-e ~grnchain/fe2/4/p/b1 express-transport-belt 23.5,25.5 S net=grnchain/fe2/4/p
-e ~grnchain/fe2/4/p/b2 express-transport-belt 23.5,26.5 S net=grnchain/fe2/4/p
-e ~grnchain/fe2/4/p/i0 bulk-inserter 22.5,24.5 W net=grnchain/fe2/4/p
-e ~grnchain/fe2/5/o/b0 express-transport-belt 17.5,23.5 N net=grnchain/fe2/5/o
-e ~grnchain/fe2/5/o/b1 express-transport-belt 17.5,22.5 N net=grnchain/fe2/5/o
-e ~grnchain/fe2/5/o/b2 express-transport-belt 17.5,21.5 N net=grnchain/fe2/5/o
-e ~grnchain/fe2/5/o/i0 bulk-inserter 18.5,23.5 W net=grnchain/fe2/5/o
-e ~grnchain/fe2/5/p/b0 express-transport-belt 23.5,21.5 S net=grnchain/fe2/5/p
-e ~grnchain/fe2/5/p/b1 express-transport-belt 23.5,22.5 S net=grnchain/fe2/5/p
-e ~grnchain/fe2/5/p/b2 express-transport-belt 23.5,23.5 S net=grnchain/fe2/5/p
-e ~grnchain/fe2/5/p/i0 bulk-inserter 22.5,21.5 W net=grnchain/fe2/5/p
-e ~grnchain/fe2/6/o/b0 express-transport-belt 17.5,20.5 N net=grnchain/fe2/6/o
-e ~grnchain/fe2/6/o/b1 express-transport-belt 17.5,19.5 N net=grnchain/fe2/6/o
-e ~grnchain/fe2/6/o/b2 express-transport-belt 17.5,18.5 N net=grnchain/fe2/6/o
-e ~grnchain/fe2/6/o/i0 bulk-inserter 18.5,20.5 W net=grnchain/fe2/6/o
-e ~grnchain/fe2/6/p/b0 express-transport-belt 23.5,18.5 S net=grnchain/fe2/6/p
-e ~grnchain/fe2/6/p/b1 express-transport-belt 23.5,19.5 S net=grnchain/fe2/6/p
-e ~grnchain/fe2/6/p/b2 express-transport-belt 23.5,20.5 S net=grnchain/fe2/6/p
-e ~grnchain/fe2/6/p/i0 bulk-inserter 22.5,18.5 W net=grnchain/fe2/6/p
-e ~grnchain/fe2/7/o/b0 express-transport-belt 17.5,17.5 N net=grnchain/fe2/7/o
-e ~grnchain/fe2/7/o/b1 express-transport-belt 17.5,16.5 N net=grnchain/fe2/7/o
-e ~grnchain/fe2/7/o/b2 express-transport-belt 17.5,15.5 N net=grnchain/fe2/7/o
-e ~grnchain/fe2/7/o/i0 bulk-inserter 18.5,17.5 W net=grnchain/fe2/7/o
-e ~grnchain/fe2/7/p/b0 express-transport-belt 23.5,15.5 S net=grnchain/fe2/7/p
-e ~grnchain/fe2/7/p/b1 express-transport-belt 23.5,16.5 S net=grnchain/fe2/7/p
-e ~grnchain/fe2/7/p/b2 express-transport-belt 23.5,17.5 S net=grnchain/fe2/7/p
-e ~grnchain/fe2/7/p/i0 bulk-inserter 22.5,15.5 W net=grnchain/fe2/7/p
-e ~grnchain/fe3/0/o/b0 express-transport-belt 27.5,38.5 N net=grnchain/fe3/0/o
-e ~grnchain/fe3/0/o/b1 express-transport-belt 27.5,37.5 N net=grnchain/fe3/0/o
-e ~grnchain/fe3/0/o/b2 express-transport-belt 27.5,36.5 N net=grnchain/fe3/0/o
-e ~grnchain/fe3/0/o/i0 bulk-inserter 28.5,38.5 W net=grnchain/fe3/0/o
-e ~grnchain/fe3/0/p/b0 express-transport-belt 33.5,36.5 S net=grnchain/fe3/0/p
-e ~grnchain/fe3/0/p/b1 express-transport-belt 33.5,37.5 S net=grnchain/fe3/0/p
-e ~grnchain/fe3/0/p/b2 express-transport-belt 33.5,38.5 S net=grnchain/fe3/0/p
-e ~grnchain/fe3/0/p/i0 bulk-inserter 32.5,36.5 W net=grnchain/fe3/0/p
-e ~grnchain/fe3/1/o/b0 express-transport-belt 27.5,35.5 N net=grnchain/fe3/1/o
-e ~grnchain/fe3/1/o/b1 express-transport-belt 27.5,34.5 N net=grnchain/fe3/1/o
-e ~grnchain/fe3/1/o/b2 express-transport-belt 27.5,33.5 N net=grnchain/fe3/1/o
-e ~grnchain/fe3/1/o/i0 bulk-inserter 28.5,35.5 W net=grnchain/fe3/1/o
-e ~grnchain/fe3/1/p/b0 express-transport-belt 33.5,33.5 S net=grnchain/fe3/1/p
-e ~grnchain/fe3/1/p/b1 express-transport-belt 33.5,34.5 S net=grnchain/fe3/1/p
-e ~grnchain/fe3/1/p/b2 express-transport-belt 33.5,35.5 S net=grnchain/fe3/1/p
-e ~grnchain/fe3/1/p/i0 bulk-inserter 32.5,33.5 W net=grnchain/fe3/1/p
-e ~grnchain/fe3/2/o/b0 express-transport-belt 27.5,32.5 N net=grnchain/fe3/2/o
-e ~grnchain/fe3/2/o/b1 express-transport-belt 27.5,31.5 N net=grnchain/fe3/2/o
-e ~grnchain/fe3/2/o/b2 express-transport-belt 27.5,30.5 N net=grnchain/fe3/2/o
-e ~grnchain/fe3/2/o/i0 bulk-inserter 28.5,32.5 W net=grnchain/fe3/2/o
-e ~grnchain/fe3/2/p/b0 express-transport-belt 33.5,30.5 S net=grnchain/fe3/2/p
-e ~grnchain/fe3/2/p/b1 express-transport-belt 33.5,31.5 S net=grnchain/fe3/2/p
-e ~grnchain/fe3/2/p/b2 express-transport-belt 33.5,32.5 S net=grnchain/fe3/2/p
-e ~grnchain/fe3/2/p/i0 bulk-inserter 32.5,30.5 W net=grnchain/fe3/2/p
-e ~grnchain/fe3/3/o/b0 express-transport-belt 27.5,29.5 N net=grnchain/fe3/3/o
-e ~grnchain/fe3/3/o/b1 express-transport-belt 27.5,28.5 N net=grnchain/fe3/3/o
-e ~grnchain/fe3/3/o/b2 express-transport-belt 27.5,27.5 N net=grnchain/fe3/3/o
-e ~grnchain/fe3/3/o/i0 bulk-inserter 28.5,29.5 W net=grnchain/fe3/3/o
-e ~grnchain/fe3/3/p/b0 express-transport-belt 33.5,27.5 S net=grnchain/fe3/3/p
-e ~grnchain/fe3/3/p/b1 express-transport-belt 33.5,28.5 S net=grnchain/fe3/3/p
-e ~grnchain/fe3/3/p/b2 express-transport-belt 33.5,29.5 S net=grnchain/fe3/3/p
-e ~grnchain/fe3/3/p/i0 bulk-inserter 32.5,27.5 W net=grnchain/fe3/3/p
-e ~grnchain/fe3/4/o/b0 express-transport-belt 27.5,26.5 N net=grnchain/fe3/4/o
-e ~grnchain/fe3/4/o/b1 express-transport-belt 27.5,25.5 N net=grnchain/fe3/4/o
-e ~grnchain/fe3/4/o/b2 express-transport-belt 27.5,24.5 N net=grnchain/fe3/4/o
-e ~grnchain/fe3/4/o/i0 bulk-inserter 28.5,26.5 W net=grnchain/fe3/4/o
-e ~grnchain/fe3/4/p/b0 express-transport-belt 33.5,24.5 S net=grnchain/fe3/4/p
-e ~grnchain/fe3/4/p/b1 express-transport-belt 33.5,25.5 S net=grnchain/fe3/4/p
-e ~grnchain/fe3/4/p/b2 express-transport-belt 33.5,26.5 S net=grnchain/fe3/4/p
-e ~grnchain/fe3/4/p/i0 bulk-inserter 32.5,24.5 W net=grnchain/fe3/4/p
-e ~grnchain/fe3/5/o/b0 express-transport-belt 27.5,23.5 N net=grnchain/fe3/5/o
-e ~grnchain/fe3/5/o/b1 express-transport-belt 27.5,22.5 N net=grnchain/fe3/5/o
-e ~grnchain/fe3/5/o/b2 express-transport-belt 27.5,21.5 N net=grnchain/fe3/5/o
-e ~grnchain/fe3/5/o/i0 bulk-inserter 28.5,23.5 W net=grnchain/fe3/5/o
-e ~grnchain/fe3/5/p/b0 express-transport-belt 33.5,21.5 S net=grnchain/fe3/5/p
-e ~grnchain/fe3/5/p/b1 express-transport-belt 33.5,22.5 S net=grnchain/fe3/5/p
-e ~grnchain/fe3/5/p/b2 express-transport-belt 33.5,23.5 S net=grnchain/fe3/5/p
-e ~grnchain/fe3/5/p/i0 bulk-inserter 32.5,21.5 W net=grnchain/fe3/5/p
-e ~grnchain/fe/b0 express-transport-belt 7.5,47.5 N net=grnchain/fe
-e ~grnchain/fe/b1 express-transport-belt 7.5,46.5 N net=grnchain/fe
-e ~grnchain/fe/b2 express-transport-belt 7.5,45.5 N net=grnchain/fe
-e ~grnchain/fe/b3 express-transport-belt 7.5,44.5 N net=grnchain/fe
-e ~grnchain/fe/b4 express-transport-belt 7.5,43.5 N net=grnchain/fe
-e ~grnchain/fe/b5 express-transport-belt 7.5,42.5 N net=grnchain/fe
-e ~grnchain/fe/b6 express-transport-belt 7.5,41.5 N net=grnchain/fe
-e ~grnchain/fe/b7 express-transport-belt 8.5,39.5 E net=grnchain/fe
-e ~grnchain/fe/b8 express-transport-belt 9.5,39.5 E net=grnchain/fe
-e ~grnchain/fe/b9 express-transport-belt 10.5,39.5 S net=grnchain/fe
-e ~grnchain/fe/b10 express-transport-belt 10.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b11 express-transport-belt 11.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b12 express-transport-belt 12.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b13 express-transport-belt 13.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b14 express-transport-belt 14.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b15 express-transport-belt 15.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b16 express-transport-belt 17.5,39.5 N net=grnchain/fe
-e ~grnchain/fe/b17 express-transport-belt 17.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b18 express-transport-belt 18.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b19 express-transport-belt 19.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b20 express-transport-belt 20.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b21 express-transport-belt 21.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b22 express-transport-belt 22.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b23 express-transport-belt 23.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b24 express-transport-belt 24.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b25 express-transport-belt 25.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b26 express-transport-belt 26.5,40.5 E net=grnchain/fe
-e ~grnchain/fe/b27 express-transport-belt 27.5,40.5 N net=grnchain/fe
-e ~grnchain/fe/b28 express-transport-belt 27.5,39.5 N net=grnchain/fe
-e ~grnchain/fe/b29 express-transport-belt 7.5,39.5 N net=grnchain/fe
-e ~grnchain/fe/s0 express-splitter 8,40.5 N net=grnchain/fe
-e ~grnchain/fe/s1 express-splitter 16.5,40 E net=grnchain/fe
-e ~grnchain/fei|grnchain/circ/b0 express-transport-belt 52.5,40.5 N net=grnchain/fei|grnchain/circ
-e ~grnchain/fei|grnchain/circ/b1 express-transport-belt 52.5,39.5 W net=grnchain/fei|grnchain/circ
-e ~grnchain/fei|grnchain/circ/b2 express-transport-belt 51.5,39.5 W net=grnchain/fei|grnchain/circ
-e ~grnchain/fei|grnchain/circ/b3 express-transport-belt 50.5,39.5 W net=grnchain/fei|grnchain/circ
-e ~grnchain/fei|grnchain/circ/b4 express-transport-belt 49.5,39.5 S net=grnchain/fei|grnchain/circ
-e ~grnchain/fei|grnchain/circ/b5 express-transport-belt 49.5,40.5 E net=grnchain/fei|grnchain/circ
-e ~grnchain/fei|grnchain/circ/b6 express-transport-belt 56.5,40.5 E net=grnchain/fei|grnchain/circ
-e ~grnchain/fei|grnchain/circ/b7 express-transport-belt 57.5,40.5 N net=grnchain/fei|grnchain/circ
-e ~grnchain/fei|grnchain/circ/b8 express-transport-belt 57.5,39.5 N net=grnchain/fei|grnchain/circ
-e ~grnchain/fei|grnchain/circ/lb0 express-transport-belt 23.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb1 express-transport-belt 24.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb2 express-transport-belt 25.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb3 express-transport-belt 26.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb4 express-transport-belt 27.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb5 express-transport-belt 28.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb6 express-transport-belt 29.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb7 express-transport-belt 30.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb8 express-transport-belt 31.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb9 express-transport-belt 32.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb10 express-transport-belt 33.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb11 express-transport-belt 34.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb12 express-transport-belt 35.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb13 express-transport-belt 36.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb14 express-transport-belt 37.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb15 express-transport-belt 38.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb16 express-transport-belt 39.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb17 express-transport-belt 40.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb18 express-transport-belt 41.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb19 express-transport-belt 42.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb20 express-transport-belt 43.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb21 express-transport-belt 44.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb22 express-transport-belt 45.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb23 express-transport-belt 46.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb24 express-transport-belt 47.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb25 express-transport-belt 48.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb26 express-transport-belt 49.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb27 express-transport-belt 50.5,42.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb28 express-transport-belt 51.5,42.5 N net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb29 express-transport-belt 51.5,41.5 N net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lb30 express-transport-belt 51.5,40.5 E net=grnchain/fei
-e ~grnchain/fei|grnchain/circ/lu0 express-underground-belt 23.5,39.5 S net=grnchain/fei ug=in
-e ~grnchain/fei|grnchain/circ/lu1 express-underground-belt 23.5,41.5 S net=grnchain/fei ug=out
-e ~grnchain/fei|grnchain/circ/rb0 express-transport-belt 53.5,39.5 S net=grnchain/circ
-e ~grnchain/fei|grnchain/circ/rb1 express-transport-belt 53.5,40.5 W net=grnchain/circ
-e ~grnchain/fei|grnchain/circ/u0 express-underground-belt 50.5,40.5 E net=grnchain/fei|grnchain/circ ug=in
-e ~grnchain/fei|grnchain/circ/u1 express-underground-belt 55.5,40.5 E net=grnchain/fei|grnchain/circ ug=out
-e ~grnchain/fet/b0 express-transport-belt 33.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b1 express-transport-belt 34.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b2 express-transport-belt 35.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b3 express-transport-belt 42.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b4 express-transport-belt 43.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b5 express-transport-belt 44.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b6 express-transport-belt 45.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b7 express-transport-belt 46.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b8 express-transport-belt 47.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b9 express-transport-belt 48.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b10 express-transport-belt 49.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b11 express-transport-belt 50.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b12 express-transport-belt 51.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b13 express-transport-belt 52.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b14 express-transport-belt 53.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b15 express-transport-belt 54.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b16 express-transport-belt 55.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b17 express-transport-belt 56.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b18 express-transport-belt 57.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b19 express-transport-belt 58.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b20 express-transport-belt 59.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b21 express-transport-belt 60.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b22 express-transport-belt 61.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b23 express-transport-belt 62.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b24 express-transport-belt 63.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b25 express-transport-belt 64.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b26 express-transport-belt 65.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b27 express-transport-belt 66.5,44.5 E net=grnchain/fet
-e ~grnchain/fet/b28 express-transport-belt 67.5,44.5 N net=grnchain/fet
-e ~grnchain/fet/u0 express-underground-belt 33.5,39.5 S net=grnchain/fet ug=in
-e ~grnchain/fet/u1 express-underground-belt 33.5,43.5 S net=grnchain/fet ug=out
-e ~grnchain/fet/u2 express-underground-belt 36.5,44.5 E net=grnchain/fet ug=in
-e ~grnchain/fet/u3 express-underground-belt 41.5,44.5 E net=grnchain/fet ug=out
-e ~grnchain/fet/u4 express-underground-belt 67.5,43.5 N net=grnchain/fet ug=in
-e ~grnchain/fet/u5 express-underground-belt 67.5,39.5 N net=grnchain/fet ug=out
-e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b0 express-transport-belt 47.5,38.5 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
-e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b1 express-transport-belt 47.5,37.5 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
-e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b2 express-transport-belt 47.5,36.5 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
-e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b3 express-transport-belt 47.5,35.5 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
-e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b4 express-transport-belt 47.5,34.5 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
-e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b5 express-transport-belt 47.5,33.5 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
-e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b6 express-transport-belt 47.5,32.5 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
-e ~grnchain/gr/0/cu|grnchain/gr/0/fe/i0 bulk-inserter 48.5,34.5 W net=grnchain/gr/0/cu+grnchain/gr/0/fe
-e ~grnchain/gr/0/cu|grnchain/gr/0/fe/i1 bulk-inserter 48.5,38.5 W net=grnchain/gr/0/cu+grnchain/gr/0/fe
-e ~grnchain/gr/0/k/i0 bulk-inserter 49.5,35.5 N net=grnchain/gr/0/k
-e ~grnchain/gr/0/o/b0 express-transport-belt 53.5,32.5 S net=grnchain/gr/0/o
-e ~grnchain/gr/0/o/b1 express-transport-belt 53.5,33.5 S net=grnchain/gr/0/o
-e ~grnchain/gr/0/o/b2 express-transport-belt 53.5,34.5 S net=grnchain/gr/0/o
-e ~grnchain/gr/0/o/b3 express-transport-belt 53.5,35.5 S net=grnchain/gr/0/o
-e ~grnchain/gr/0/o/b4 express-transport-belt 53.5,36.5 S net=grnchain/gr/0/o
-e ~grnchain/gr/0/o/b5 express-transport-belt 53.5,37.5 S net=grnchain/gr/0/o
-e ~grnchain/gr/0/o/b6 express-transport-belt 53.5,38.5 S net=grnchain/gr/0/o
-e ~grnchain/gr/0/o/i0 bulk-inserter 52.5,36.5 W net=grnchain/gr/0/o
-e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b0 express-transport-belt 47.5,31.5 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
-e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b1 express-transport-belt 47.5,30.5 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
-e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b2 express-transport-belt 47.5,29.5 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
-e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b3 express-transport-belt 47.5,28.5 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
-e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b4 express-transport-belt 47.5,27.5 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
-e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b5 express-transport-belt 47.5,26.5 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
-e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b6 express-transport-belt 47.5,25.5 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
-e ~grnchain/gr/1/cu|grnchain/gr/1/fe/i0 bulk-inserter 48.5,27.5 W net=grnchain/gr/1/cu+grnchain/gr/1/fe
-e ~grnchain/gr/1/cu|grnchain/gr/1/fe/i1 bulk-inserter 48.5,31.5 W net=grnchain/gr/1/cu+grnchain/gr/1/fe
-e ~grnchain/gr/1/k/i0 bulk-inserter 49.5,28.5 N net=grnchain/gr/1/k
-e ~grnchain/gr/1/o/b0 express-transport-belt 53.5,25.5 S net=grnchain/gr/1/o
-e ~grnchain/gr/1/o/b1 express-transport-belt 53.5,26.5 S net=grnchain/gr/1/o
-e ~grnchain/gr/1/o/b2 express-transport-belt 53.5,27.5 S net=grnchain/gr/1/o
-e ~grnchain/gr/1/o/b3 express-transport-belt 53.5,28.5 S net=grnchain/gr/1/o
-e ~grnchain/gr/1/o/b4 express-transport-belt 53.5,29.5 S net=grnchain/gr/1/o
-e ~grnchain/gr/1/o/b5 express-transport-belt 53.5,30.5 S net=grnchain/gr/1/o
-e ~grnchain/gr/1/o/b6 express-transport-belt 53.5,31.5 S net=grnchain/gr/1/o
-e ~grnchain/gr/1/o/i0 bulk-inserter 52.5,29.5 W net=grnchain/gr/1/o
-e ~grnchain/ins/0/fe|grnchain/ins/0/c/b0 express-transport-belt 57.5,38.5 N net=grnchain/ins/0/fe|grnchain/ins/0/c
-e ~grnchain/ins/0/fe|grnchain/ins/0/c/b1 express-transport-belt 57.5,37.5 N net=grnchain/ins/0/fe|grnchain/ins/0/c
-e ~grnchain/ins/0/fe|grnchain/ins/0/c/b2 express-transport-belt 57.5,36.5 N net=grnchain/ins/0/fe|grnchain/ins/0/c
-e ~grnchain/ins/0/fe|grnchain/ins/0/c/b3 express-transport-belt 57.5,35.5 N net=grnchain/ins/0/fe|grnchain/ins/0/c
-e ~grnchain/ins/0/fe|grnchain/ins/0/c/b4 express-transport-belt 57.5,34.5 N net=grnchain/ins/0/fe|grnchain/ins/0/c
-e ~grnchain/ins/0/fe|grnchain/ins/0/c/b5 express-transport-belt 57.5,33.5 N net=grnchain/ins/0/fe|grnchain/ins/0/c
-e ~grnchain/ins/0/fe|grnchain/ins/0/c/b6 express-transport-belt 57.5,32.5 N net=grnchain/ins/0/fe|grnchain/ins/0/c
-e ~grnchain/ins/0/fe|grnchain/ins/0/c/i0 bulk-inserter 58.5,34.5 W net=grnchain/ins/0/fe+grnchain/ins/0/c
-e ~grnchain/ins/0/fe|grnchain/ins/0/c/i1 bulk-inserter 58.5,38.5 W net=grnchain/ins/0/fe+grnchain/ins/0/c
-e ~grnchain/ins/0/k/i0 bulk-inserter 59.5,35.5 N net=grnchain/ins/0/k
-e ~grnchain/ins/0/o/b0 express-transport-belt 63.5,32.5 S net=grnchain/ins/0/o
-e ~grnchain/ins/0/o/b1 express-transport-belt 63.5,33.5 S net=grnchain/ins/0/o
-e ~grnchain/ins/0/o/b2 express-transport-belt 63.5,34.5 S net=grnchain/ins/0/o
-e ~grnchain/ins/0/o/b3 express-transport-belt 63.5,35.5 S net=grnchain/ins/0/o
-e ~grnchain/ins/0/o/b4 express-transport-belt 63.5,36.5 S net=grnchain/ins/0/o
-e ~grnchain/ins/0/o/b5 express-transport-belt 63.5,37.5 S net=grnchain/ins/0/o
-e ~grnchain/ins/0/o/b6 express-transport-belt 63.5,38.5 S net=grnchain/ins/0/o
-e ~grnchain/ins/0/o/i0 bulk-inserter 62.5,36.5 W net=grnchain/ins/0/o
-e ~grnchain/ins/1/fe|grnchain/ins/1/c/b0 express-transport-belt 57.5,31.5 N net=grnchain/ins/1/fe|grnchain/ins/1/c
-e ~grnchain/ins/1/fe|grnchain/ins/1/c/b1 express-transport-belt 57.5,30.5 N net=grnchain/ins/1/fe|grnchain/ins/1/c
-e ~grnchain/ins/1/fe|grnchain/ins/1/c/b2 express-transport-belt 57.5,29.5 N net=grnchain/ins/1/fe|grnchain/ins/1/c
-e ~grnchain/ins/1/fe|grnchain/ins/1/c/b3 express-transport-belt 57.5,28.5 N net=grnchain/ins/1/fe|grnchain/ins/1/c
-e ~grnchain/ins/1/fe|grnchain/ins/1/c/b4 express-transport-belt 57.5,27.5 N net=grnchain/ins/1/fe|grnchain/ins/1/c
-e ~grnchain/ins/1/fe|grnchain/ins/1/c/b5 express-transport-belt 57.5,26.5 N net=grnchain/ins/1/fe|grnchain/ins/1/c
-e ~grnchain/ins/1/fe|grnchain/ins/1/c/b6 express-transport-belt 57.5,25.5 N net=grnchain/ins/1/fe|grnchain/ins/1/c
-e ~grnchain/ins/1/fe|grnchain/ins/1/c/i0 bulk-inserter 58.5,27.5 W net=grnchain/ins/1/fe+grnchain/ins/1/c
-e ~grnchain/ins/1/fe|grnchain/ins/1/c/i1 bulk-inserter 58.5,31.5 W net=grnchain/ins/1/fe+grnchain/ins/1/c
-e ~grnchain/ins/1/k/i0 bulk-inserter 59.5,28.5 N net=grnchain/ins/1/k
-e ~grnchain/ins/1/o/b0 express-transport-belt 63.5,25.5 S net=grnchain/ins/1/o
-e ~grnchain/ins/1/o/b1 express-transport-belt 63.5,26.5 S net=grnchain/ins/1/o
-e ~grnchain/ins/1/o/b2 express-transport-belt 63.5,27.5 S net=grnchain/ins/1/o
-e ~grnchain/ins/1/o/b3 express-transport-belt 63.5,28.5 S net=grnchain/ins/1/o
-e ~grnchain/ins/1/o/b4 express-transport-belt 63.5,29.5 S net=grnchain/ins/1/o
-e ~grnchain/ins/1/o/b5 express-transport-belt 63.5,30.5 S net=grnchain/ins/1/o
-e ~grnchain/ins/1/o/b6 express-transport-belt 63.5,31.5 S net=grnchain/ins/1/o
-e ~grnchain/ins/1/o/i0 bulk-inserter 62.5,29.5 W net=grnchain/ins/1/o
-e ~grnchain/insr|grnchain/belts/b0 express-transport-belt 72.5,40.5 N net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b1 express-transport-belt 72.5,39.5 W net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b2 express-transport-belt 61.5,39.5 S net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b3 express-transport-belt 61.5,40.5 S net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b4 express-transport-belt 61.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b5 express-transport-belt 62.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b6 express-transport-belt 63.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b7 express-transport-belt 64.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b8 express-transport-belt 65.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b9 express-transport-belt 66.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b10 express-transport-belt 67.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b11 express-transport-belt 68.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b12 express-transport-belt 69.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b13 express-transport-belt 70.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b14 express-transport-belt 71.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b15 express-transport-belt 72.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b16 express-transport-belt 73.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b17 express-transport-belt 74.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b18 express-transport-belt 82.5,40.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b19 express-transport-belt 83.5,40.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b20 express-transport-belt 84.5,40.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b21 express-transport-belt 85.5,40.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b22 express-transport-belt 86.5,40.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b23 express-transport-belt 87.5,40.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b24 express-transport-belt 88.5,40.5 N net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b25 express-transport-belt 88.5,39.5 N net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b26 express-transport-belt 76.5,41.5 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b27 express-transport-belt 77.5,41.5 N net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b28 express-transport-belt 77.5,40.5 N net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/b29 express-transport-belt 77.5,39.5 N net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/lb0 express-transport-belt 63.5,39.5 S net=grnchain/insr
-e ~grnchain/insr|grnchain/belts/lb1 express-transport-belt 63.5,40.5 E net=grnchain/insr
-e ~grnchain/insr|grnchain/belts/lb2 express-transport-belt 64.5,40.5 E net=grnchain/insr
-e ~grnchain/insr|grnchain/belts/lb3 express-transport-belt 65.5,40.5 E net=grnchain/insr
-e ~grnchain/insr|grnchain/belts/lb4 express-transport-belt 66.5,40.5 E net=grnchain/insr
-e ~grnchain/insr|grnchain/belts/lb5 express-transport-belt 67.5,40.5 E net=grnchain/insr
-e ~grnchain/insr|grnchain/belts/lb6 express-transport-belt 68.5,40.5 E net=grnchain/insr
-e ~grnchain/insr|grnchain/belts/lb7 express-transport-belt 69.5,40.5 E net=grnchain/insr
-e ~grnchain/insr|grnchain/belts/lb8 express-transport-belt 70.5,40.5 E net=grnchain/insr
-e ~grnchain/insr|grnchain/belts/lb9 express-transport-belt 71.5,40.5 E net=grnchain/insr
-e ~grnchain/insr|grnchain/belts/rb0 express-transport-belt 73.5,39.5 S net=grnchain/belts
-e ~grnchain/insr|grnchain/belts/rb1 express-transport-belt 73.5,40.5 W net=grnchain/belts
-e ~grnchain/insr|grnchain/belts/s0 express-splitter 75.5,41 E net=grnchain/insr|grnchain/belts
-e ~grnchain/insr|grnchain/belts/u0 express-underground-belt 71.5,39.5 W net=grnchain/insr|grnchain/belts ug=in
-e ~grnchain/insr|grnchain/belts/u1 express-underground-belt 66.5,39.5 W net=grnchain/insr|grnchain/belts ug=out
-e ~grnchain/insr|grnchain/belts/u2 express-underground-belt 65.5,39.5 W net=grnchain/insr|grnchain/belts ug=in
-e ~grnchain/insr|grnchain/belts/u3 express-underground-belt 62.5,39.5 W net=grnchain/insr|grnchain/belts ug=out
-e ~grnchain/insr|grnchain/belts/u4 express-underground-belt 76.5,40.5 E net=grnchain/insr|grnchain/belts ug=in
-e ~grnchain/insr|grnchain/belts/u5 express-underground-belt 81.5,40.5 E net=grnchain/insr|grnchain/belts ug=out
-e ~grnchain/out/b0 express-transport-belt 96.5,47.5 S net=grnchain/out
-e ~grnchain/out/b1 express-transport-belt 96.5,46.5 S net=grnchain/out
-e ~grnchain/out/b2 express-transport-belt 96.5,45.5 S net=grnchain/out
-e ~grnchain/out/b3 express-transport-belt 96.5,44.5 S net=grnchain/out
-e ~grnchain/out/b4 express-transport-belt 96.5,43.5 S net=grnchain/out
-e ~grnchain/out/b5 express-transport-belt 96.5,42.5 S net=grnchain/out
-e ~grnchain/out/b6 express-transport-belt 95.5,40.5 S net=grnchain/out
-e ~grnchain/out/b7 express-transport-belt 94.5,40.5 E net=grnchain/out
-e ~grnchain/out/b8 express-transport-belt 93.5,40.5 E net=grnchain/out
-e ~grnchain/out/b9 express-transport-belt 92.5,40.5 E net=grnchain/out
-e ~grnchain/out/b10 express-transport-belt 91.5,40.5 E net=grnchain/out
-e ~grnchain/out/b11 express-transport-belt 91.5,39.5 S net=grnchain/out
-e ~grnchain/out/b12 express-transport-belt 84.5,39.5 E net=grnchain/out
-e ~grnchain/out/b13 express-transport-belt 96.5,40.5 S net=grnchain/out
-e ~grnchain/out/b14 express-transport-belt 96.5,39.5 S net=grnchain/out
-e ~grnchain/out/b15 express-transport-belt 95.5,39.5 E net=grnchain/out
-e ~grnchain/out/s0 express-splitter 96,41.5 S net=grnchain/out
-e ~grnchain/out/u0 express-underground-belt 90.5,39.5 E net=grnchain/out ug=out
-e ~grnchain/out/u1 express-underground-belt 85.5,39.5 E net=grnchain/out ug=in
-e ~grnchain/s1/0/o/b0 express-transport-belt 84.5,35.5 S net=grnchain/s1/0/o
-e ~grnchain/s1/0/o/b1 express-transport-belt 84.5,36.5 S net=grnchain/s1/0/o
-e ~grnchain/s1/0/o/b2 express-transport-belt 84.5,37.5 S net=grnchain/s1/0/o
-e ~grnchain/s1/0/o/b3 express-transport-belt 84.5,38.5 S net=grnchain/s1/0/o
-e ~grnchain/s1/0/o/i0 long-handed-inserter 82.5,35.5 W net=grnchain/s1/0/o
-e ~grnchain/s1/0/x|grnchain/s1/0/y/b0 express-transport-belt 77.5,38.5 N net=grnchain/s1/0/x|grnchain/s1/0/y
-e ~grnchain/s1/0/x|grnchain/s1/0/y/b1 express-transport-belt 77.5,37.5 N net=grnchain/s1/0/x|grnchain/s1/0/y
-e ~grnchain/s1/0/x|grnchain/s1/0/y/b2 express-transport-belt 77.5,36.5 N net=grnchain/s1/0/x|grnchain/s1/0/y
-e ~grnchain/s1/0/x|grnchain/s1/0/y/b3 express-transport-belt 77.5,35.5 N net=grnchain/s1/0/x|grnchain/s1/0/y
-e ~grnchain/s1/0/x|grnchain/s1/0/y/i0 bulk-inserter 78.5,37.5 W net=grnchain/s1/0/x+grnchain/s1/0/y
-e ~grnchain/s1/1/o/b0 express-transport-belt 84.5,31.5 S net=grnchain/s1/1/o
-e ~grnchain/s1/1/o/b1 express-transport-belt 84.5,32.5 S net=grnchain/s1/1/o
-e ~grnchain/s1/1/o/b2 express-transport-belt 84.5,33.5 S net=grnchain/s1/1/o
-e ~grnchain/s1/1/o/b3 express-transport-belt 84.5,34.5 S net=grnchain/s1/1/o
-e ~grnchain/s1/1/o/i0 long-handed-inserter 82.5,31.5 W net=grnchain/s1/1/o
-e ~grnchain/s1/1/x|grnchain/s1/1/y/b0 express-transport-belt 77.5,34.5 N net=grnchain/s1/1/x|grnchain/s1/1/y
-e ~grnchain/s1/1/x|grnchain/s1/1/y/b1 express-transport-belt 77.5,33.5 N net=grnchain/s1/1/x|grnchain/s1/1/y
-e ~grnchain/s1/1/x|grnchain/s1/1/y/b2 express-transport-belt 77.5,32.5 N net=grnchain/s1/1/x|grnchain/s1/1/y
-e ~grnchain/s1/1/x|grnchain/s1/1/y/b3 express-transport-belt 77.5,31.5 N net=grnchain/s1/1/x|grnchain/s1/1/y
-e ~grnchain/s1/1/x|grnchain/s1/1/y/i0 bulk-inserter 78.5,33.5 W net=grnchain/s1/1/x+grnchain/s1/1/y
-e ~grnchain/s1/2/o/b0 express-transport-belt 84.5,27.5 S net=grnchain/s1/2/o
-e ~grnchain/s1/2/o/b1 express-transport-belt 84.5,28.5 S net=grnchain/s1/2/o
-e ~grnchain/s1/2/o/b2 express-transport-belt 84.5,29.5 S net=grnchain/s1/2/o
-e ~grnchain/s1/2/o/b3 express-transport-belt 84.5,30.5 S net=grnchain/s1/2/o
-e ~grnchain/s1/2/o/i0 long-handed-inserter 82.5,27.5 W net=grnchain/s1/2/o
-e ~grnchain/s1/2/x|grnchain/s1/2/y/b0 express-transport-belt 77.5,30.5 N net=grnchain/s1/2/x|grnchain/s1/2/y
-e ~grnchain/s1/2/x|grnchain/s1/2/y/b1 express-transport-belt 77.5,29.5 N net=grnchain/s1/2/x|grnchain/s1/2/y
-e ~grnchain/s1/2/x|grnchain/s1/2/y/b2 express-transport-belt 77.5,28.5 N net=grnchain/s1/2/x|grnchain/s1/2/y
-e ~grnchain/s1/2/x|grnchain/s1/2/y/b3 express-transport-belt 77.5,27.5 N net=grnchain/s1/2/x|grnchain/s1/2/y
-e ~grnchain/s1/2/x|grnchain/s1/2/y/i0 bulk-inserter 78.5,29.5 W net=grnchain/s1/2/x+grnchain/s1/2/y
-e ~grnchain/s1/3/o/b0 express-transport-belt 84.5,23.5 S net=grnchain/s1/3/o
-e ~grnchain/s1/3/o/b1 express-transport-belt 84.5,24.5 S net=grnchain/s1/3/o
-e ~grnchain/s1/3/o/b2 express-transport-belt 84.5,25.5 S net=grnchain/s1/3/o
-e ~grnchain/s1/3/o/b3 express-transport-belt 84.5,26.5 S net=grnchain/s1/3/o
-e ~grnchain/s1/3/o/i0 long-handed-inserter 82.5,23.5 W net=grnchain/s1/3/o
-e ~grnchain/s1/3/x|grnchain/s1/3/y/b0 express-transport-belt 77.5,26.5 N net=grnchain/s1/3/x|grnchain/s1/3/y
-e ~grnchain/s1/3/x|grnchain/s1/3/y/b1 express-transport-belt 77.5,25.5 N net=grnchain/s1/3/x|grnchain/s1/3/y
-e ~grnchain/s1/3/x|grnchain/s1/3/y/b2 express-transport-belt 77.5,24.5 N net=grnchain/s1/3/x|grnchain/s1/3/y
-e ~grnchain/s1/3/x|grnchain/s1/3/y/b3 express-transport-belt 77.5,23.5 N net=grnchain/s1/3/x|grnchain/s1/3/y
-e ~grnchain/s1/3/x|grnchain/s1/3/y/i0 bulk-inserter 78.5,25.5 W net=grnchain/s1/3/x+grnchain/s1/3/y
-e ~grnchain/s1/4/o/b0 express-transport-belt 84.5,19.5 S net=grnchain/s1/4/o
-e ~grnchain/s1/4/o/b1 express-transport-belt 84.5,20.5 S net=grnchain/s1/4/o
-e ~grnchain/s1/4/o/b2 express-transport-belt 84.5,21.5 S net=grnchain/s1/4/o
-e ~grnchain/s1/4/o/b3 express-transport-belt 84.5,22.5 S net=grnchain/s1/4/o
-e ~grnchain/s1/4/o/i0 long-handed-inserter 82.5,19.5 W net=grnchain/s1/4/o
-e ~grnchain/s1/4/x|grnchain/s1/4/y/b0 express-transport-belt 77.5,22.5 N net=grnchain/s1/4/x|grnchain/s1/4/y
-e ~grnchain/s1/4/x|grnchain/s1/4/y/b1 express-transport-belt 77.5,21.5 N net=grnchain/s1/4/x|grnchain/s1/4/y
-e ~grnchain/s1/4/x|grnchain/s1/4/y/b2 express-transport-belt 77.5,20.5 N net=grnchain/s1/4/x|grnchain/s1/4/y
-e ~grnchain/s1/4/x|grnchain/s1/4/y/b3 express-transport-belt 77.5,19.5 N net=grnchain/s1/4/x|grnchain/s1/4/y
-e ~grnchain/s1/4/x|grnchain/s1/4/y/i0 bulk-inserter 78.5,21.5 W net=grnchain/s1/4/x+grnchain/s1/4/y
-e ~grnchain/s1/5/o/b0 express-transport-belt 84.5,15.5 S net=grnchain/s1/5/o
-e ~grnchain/s1/5/o/b1 express-transport-belt 84.5,16.5 S net=grnchain/s1/5/o
-e ~grnchain/s1/5/o/b2 express-transport-belt 84.5,17.5 S net=grnchain/s1/5/o
-e ~grnchain/s1/5/o/b3 express-transport-belt 84.5,18.5 S net=grnchain/s1/5/o
-e ~grnchain/s1/5/o/i0 long-handed-inserter 82.5,15.5 W net=grnchain/s1/5/o
-e ~grnchain/s1/5/x|grnchain/s1/5/y/b0 express-transport-belt 77.5,18.5 N net=grnchain/s1/5/x|grnchain/s1/5/y
-e ~grnchain/s1/5/x|grnchain/s1/5/y/b1 express-transport-belt 77.5,17.5 N net=grnchain/s1/5/x|grnchain/s1/5/y
-e ~grnchain/s1/5/x|grnchain/s1/5/y/b2 express-transport-belt 77.5,16.5 N net=grnchain/s1/5/x|grnchain/s1/5/y
-e ~grnchain/s1/5/x|grnchain/s1/5/y/b3 express-transport-belt 77.5,15.5 N net=grnchain/s1/5/x|grnchain/s1/5/y
-e ~grnchain/s1/5/x|grnchain/s1/5/y/i0 bulk-inserter 78.5,17.5 W net=grnchain/s1/5/x+grnchain/s1/5/y
-e ~grnchain/s1/6/o/b0 express-transport-belt 84.5,11.5 S net=grnchain/s1/6/o
-e ~grnchain/s1/6/o/b1 express-transport-belt 84.5,12.5 S net=grnchain/s1/6/o
-e ~grnchain/s1/6/o/b2 express-transport-belt 84.5,13.5 S net=grnchain/s1/6/o
-e ~grnchain/s1/6/o/b3 express-transport-belt 84.5,14.5 S net=grnchain/s1/6/o
-e ~grnchain/s1/6/o/i0 long-handed-inserter 82.5,11.5 W net=grnchain/s1/6/o
-e ~grnchain/s1/6/x|grnchain/s1/6/y/b0 express-transport-belt 77.5,14.5 N net=grnchain/s1/6/x|grnchain/s1/6/y
-e ~grnchain/s1/6/x|grnchain/s1/6/y/b1 express-transport-belt 77.5,13.5 N net=grnchain/s1/6/x|grnchain/s1/6/y
-e ~grnchain/s1/6/x|grnchain/s1/6/y/b2 express-transport-belt 77.5,12.5 N net=grnchain/s1/6/x|grnchain/s1/6/y
-e ~grnchain/s1/6/x|grnchain/s1/6/y/b3 express-transport-belt 77.5,11.5 N net=grnchain/s1/6/x|grnchain/s1/6/y
-e ~grnchain/s1/6/x|grnchain/s1/6/y/i0 bulk-inserter 78.5,13.5 W net=grnchain/s1/6/x+grnchain/s1/6/y
-e ~grnchain/s2/0/o/b0 express-transport-belt 95.5,35.5 S net=grnchain/s2/0/o
-e ~grnchain/s2/0/o/b1 express-transport-belt 95.5,36.5 S net=grnchain/s2/0/o
-e ~grnchain/s2/0/o/b2 express-transport-belt 95.5,37.5 S net=grnchain/s2/0/o
-e ~grnchain/s2/0/o/b3 express-transport-belt 95.5,38.5 S net=grnchain/s2/0/o
-e ~grnchain/s2/0/o/i0 long-handed-inserter 93.5,35.5 W net=grnchain/s2/0/o
-e ~grnchain/s2/0/x|grnchain/s2/0/y/b0 express-transport-belt 88.5,38.5 N net=grnchain/s2/0/x|grnchain/s2/0/y
-e ~grnchain/s2/0/x|grnchain/s2/0/y/b1 express-transport-belt 88.5,37.5 N net=grnchain/s2/0/x|grnchain/s2/0/y
-e ~grnchain/s2/0/x|grnchain/s2/0/y/b2 express-transport-belt 88.5,36.5 N net=grnchain/s2/0/x|grnchain/s2/0/y
-e ~grnchain/s2/0/x|grnchain/s2/0/y/b3 express-transport-belt 88.5,35.5 N net=grnchain/s2/0/x|grnchain/s2/0/y
-e ~grnchain/s2/0/x|grnchain/s2/0/y/i0 bulk-inserter 89.5,37.5 W net=grnchain/s2/0/x+grnchain/s2/0/y
-e ~grnchain/s2/1/o/b0 express-transport-belt 95.5,31.5 S net=grnchain/s2/1/o
-e ~grnchain/s2/1/o/b1 express-transport-belt 95.5,32.5 S net=grnchain/s2/1/o
-e ~grnchain/s2/1/o/b2 express-transport-belt 95.5,33.5 S net=grnchain/s2/1/o
-e ~grnchain/s2/1/o/b3 express-transport-belt 95.5,34.5 S net=grnchain/s2/1/o
-e ~grnchain/s2/1/o/i0 long-handed-inserter 93.5,31.5 W net=grnchain/s2/1/o
-e ~grnchain/s2/1/x|grnchain/s2/1/y/b0 express-transport-belt 88.5,34.5 N net=grnchain/s2/1/x|grnchain/s2/1/y
-e ~grnchain/s2/1/x|grnchain/s2/1/y/b1 express-transport-belt 88.5,33.5 N net=grnchain/s2/1/x|grnchain/s2/1/y
-e ~grnchain/s2/1/x|grnchain/s2/1/y/b2 express-transport-belt 88.5,32.5 N net=grnchain/s2/1/x|grnchain/s2/1/y
-e ~grnchain/s2/1/x|grnchain/s2/1/y/b3 express-transport-belt 88.5,31.5 N net=grnchain/s2/1/x|grnchain/s2/1/y
-e ~grnchain/s2/1/x|grnchain/s2/1/y/i0 bulk-inserter 89.5,33.5 W net=grnchain/s2/1/x+grnchain/s2/1/y
-e ~grnchain/s2/2/o/b0 express-transport-belt 95.5,27.5 S net=grnchain/s2/2/o
-e ~grnchain/s2/2/o/b1 express-transport-belt 95.5,28.5 S net=grnchain/s2/2/o
-e ~grnchain/s2/2/o/b2 express-transport-belt 95.5,29.5 S net=grnchain/s2/2/o
-e ~grnchain/s2/2/o/b3 express-transport-belt 95.5,30.5 S net=grnchain/s2/2/o
-e ~grnchain/s2/2/o/i0 long-handed-inserter 93.5,27.5 W net=grnchain/s2/2/o
-e ~grnchain/s2/2/x|grnchain/s2/2/y/b0 express-transport-belt 88.5,30.5 N net=grnchain/s2/2/x|grnchain/s2/2/y
-e ~grnchain/s2/2/x|grnchain/s2/2/y/b1 express-transport-belt 88.5,29.5 N net=grnchain/s2/2/x|grnchain/s2/2/y
-e ~grnchain/s2/2/x|grnchain/s2/2/y/b2 express-transport-belt 88.5,28.5 N net=grnchain/s2/2/x|grnchain/s2/2/y
-e ~grnchain/s2/2/x|grnchain/s2/2/y/b3 express-transport-belt 88.5,27.5 N net=grnchain/s2/2/x|grnchain/s2/2/y
-e ~grnchain/s2/2/x|grnchain/s2/2/y/i0 bulk-inserter 89.5,29.5 W net=grnchain/s2/2/x+grnchain/s2/2/y
-e ~grnchain/s2/3/o/b0 express-transport-belt 95.5,23.5 S net=grnchain/s2/3/o
-e ~grnchain/s2/3/o/b1 express-transport-belt 95.5,24.5 S net=grnchain/s2/3/o
-e ~grnchain/s2/3/o/b2 express-transport-belt 95.5,25.5 S net=grnchain/s2/3/o
-e ~grnchain/s2/3/o/b3 express-transport-belt 95.5,26.5 S net=grnchain/s2/3/o
-e ~grnchain/s2/3/o/i0 long-handed-inserter 93.5,23.5 W net=grnchain/s2/3/o
-e ~grnchain/s2/3/x|grnchain/s2/3/y/b0 express-transport-belt 88.5,26.5 N net=grnchain/s2/3/x|grnchain/s2/3/y
-e ~grnchain/s2/3/x|grnchain/s2/3/y/b1 express-transport-belt 88.5,25.5 N net=grnchain/s2/3/x|grnchain/s2/3/y
-e ~grnchain/s2/3/x|grnchain/s2/3/y/b2 express-transport-belt 88.5,24.5 N net=grnchain/s2/3/x|grnchain/s2/3/y
-e ~grnchain/s2/3/x|grnchain/s2/3/y/b3 express-transport-belt 88.5,23.5 N net=grnchain/s2/3/x|grnchain/s2/3/y
-e ~grnchain/s2/3/x|grnchain/s2/3/y/i0 bulk-inserter 89.5,25.5 W net=grnchain/s2/3/x+grnchain/s2/3/y
-e ~grnchain/s2/4/o/b0 express-transport-belt 95.5,19.5 S net=grnchain/s2/4/o
-e ~grnchain/s2/4/o/b1 express-transport-belt 95.5,20.5 S net=grnchain/s2/4/o
-e ~grnchain/s2/4/o/b2 express-transport-belt 95.5,21.5 S net=grnchain/s2/4/o
-e ~grnchain/s2/4/o/b3 express-transport-belt 95.5,22.5 S net=grnchain/s2/4/o
-e ~grnchain/s2/4/o/i0 long-handed-inserter 93.5,19.5 W net=grnchain/s2/4/o
-e ~grnchain/s2/4/x|grnchain/s2/4/y/b0 express-transport-belt 88.5,22.5 N net=grnchain/s2/4/x|grnchain/s2/4/y
-e ~grnchain/s2/4/x|grnchain/s2/4/y/b1 express-transport-belt 88.5,21.5 N net=grnchain/s2/4/x|grnchain/s2/4/y
-e ~grnchain/s2/4/x|grnchain/s2/4/y/b2 express-transport-belt 88.5,20.5 N net=grnchain/s2/4/x|grnchain/s2/4/y
-e ~grnchain/s2/4/x|grnchain/s2/4/y/b3 express-transport-belt 88.5,19.5 N net=grnchain/s2/4/x|grnchain/s2/4/y
-e ~grnchain/s2/4/x|grnchain/s2/4/y/i0 bulk-inserter 89.5,21.5 W net=grnchain/s2/4/x+grnchain/s2/4/y
-e ~grnchain/s2/5/o/b0 express-transport-belt 95.5,15.5 S net=grnchain/s2/5/o
-e ~grnchain/s2/5/o/b1 express-transport-belt 95.5,16.5 S net=grnchain/s2/5/o
-e ~grnchain/s2/5/o/b2 express-transport-belt 95.5,17.5 S net=grnchain/s2/5/o
-e ~grnchain/s2/5/o/b3 express-transport-belt 95.5,18.5 S net=grnchain/s2/5/o
-e ~grnchain/s2/5/o/i0 long-handed-inserter 93.5,15.5 W net=grnchain/s2/5/o
-e ~grnchain/s2/5/x|grnchain/s2/5/y/b0 express-transport-belt 88.5,18.5 N net=grnchain/s2/5/x|grnchain/s2/5/y
-e ~grnchain/s2/5/x|grnchain/s2/5/y/b1 express-transport-belt 88.5,17.5 N net=grnchain/s2/5/x|grnchain/s2/5/y
-e ~grnchain/s2/5/x|grnchain/s2/5/y/b2 express-transport-belt 88.5,16.5 N net=grnchain/s2/5/x|grnchain/s2/5/y
-e ~grnchain/s2/5/x|grnchain/s2/5/y/b3 express-transport-belt 88.5,15.5 N net=grnchain/s2/5/x|grnchain/s2/5/y
-e ~grnchain/s2/5/x|grnchain/s2/5/y/i0 bulk-inserter 89.5,17.5 W net=grnchain/s2/5/x+grnchain/s2/5/y
-e ~grnchain/s2/6/o/b0 express-transport-belt 95.5,11.5 S net=grnchain/s2/6/o
-e ~grnchain/s2/6/o/b1 express-transport-belt 95.5,12.5 S net=grnchain/s2/6/o
-e ~grnchain/s2/6/o/b2 express-transport-belt 95.5,13.5 S net=grnchain/s2/6/o
-e ~grnchain/s2/6/o/b3 express-transport-belt 95.5,14.5 S net=grnchain/s2/6/o
-e ~grnchain/s2/6/o/i0 long-handed-inserter 93.5,11.5 W net=grnchain/s2/6/o
-e ~grnchain/s2/6/x|grnchain/s2/6/y/b0 express-transport-belt 88.5,14.5 N net=grnchain/s2/6/x|grnchain/s2/6/y
-e ~grnchain/s2/6/x|grnchain/s2/6/y/b1 express-transport-belt 88.5,13.5 N net=grnchain/s2/6/x|grnchain/s2/6/y
-e ~grnchain/s2/6/x|grnchain/s2/6/y/b2 express-transport-belt 88.5,12.5 N net=grnchain/s2/6/x|grnchain/s2/6/y
-e ~grnchain/s2/6/x|grnchain/s2/6/y/b3 express-transport-belt 88.5,11.5 N net=grnchain/s2/6/x|grnchain/s2/6/y
-e ~grnchain/s2/6/x|grnchain/s2/6/y/i0 bulk-inserter 89.5,13.5 W net=grnchain/s2/6/x+grnchain/s2/6/y
-e ~grnchain/tb/0/fe/b0 express-transport-belt 67.5,38.5 N net=grnchain/tb/0/fe
-e ~grnchain/tb/0/fe/b1 express-transport-belt 67.5,37.5 N net=grnchain/tb/0/fe
-e ~grnchain/tb/0/fe/b2 express-transport-belt 67.5,36.5 N net=grnchain/tb/0/fe
-e ~grnchain/tb/0/fe/b3 express-transport-belt 67.5,35.5 N net=grnchain/tb/0/fe
-e ~grnchain/tb/0/fe/b4 express-transport-belt 67.5,34.5 N net=grnchain/tb/0/fe
-e ~grnchain/tb/0/fe/b5 express-transport-belt 67.5,33.5 N net=grnchain/tb/0/fe
-e ~grnchain/tb/0/fe/b6 express-transport-belt 67.5,32.5 N net=grnchain/tb/0/fe
-e ~grnchain/tb/0/fe/i0 bulk-inserter 68.5,34.5 W net=grnchain/tb/0/fe
-e ~grnchain/tb/0/fe/i1 bulk-inserter 68.5,38.5 W net=grnchain/tb/0/fe
-e ~grnchain/tb/0/k/i0 bulk-inserter 69.5,35.5 N net=grnchain/tb/0/k
-e ~grnchain/tb/0/o/b0 express-transport-belt 73.5,32.5 S net=grnchain/tb/0/o
-e ~grnchain/tb/0/o/b1 express-transport-belt 73.5,33.5 S net=grnchain/tb/0/o
-e ~grnchain/tb/0/o/b2 express-transport-belt 73.5,34.5 S net=grnchain/tb/0/o
-e ~grnchain/tb/0/o/b3 express-transport-belt 73.5,35.5 S net=grnchain/tb/0/o
-e ~grnchain/tb/0/o/b4 express-transport-belt 73.5,36.5 S net=grnchain/tb/0/o
-e ~grnchain/tb/0/o/b5 express-transport-belt 73.5,37.5 S net=grnchain/tb/0/o
-e ~grnchain/tb/0/o/b6 express-transport-belt 73.5,38.5 S net=grnchain/tb/0/o
-e ~grnchain/tb/0/o/i0 bulk-inserter 72.5,36.5 W net=grnchain/tb/0/o
+e grnchain/cu/0/b/m0 beacon 35,37 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/cu/0/f/m0 electric-furnace 40,37 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/cu/1/b/m0 beacon 35,34 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/cu/1/f/m0 electric-furnace 40,34 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/cu/2/b/m0 beacon 35,31 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/cu/2/f/m0 electric-furnace 40,31 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/cu/3/b/m0 beacon 35,28 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/cu/3/f/m0 electric-furnace 40,28 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/cu/4/b/m0 beacon 35,25 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/cu/4/f/m0 electric-furnace 40,25 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe1/0/b/m0 beacon 5,37 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe1/0/f/m0 electric-furnace 10,37 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe1/1/b/m0 beacon 5,34 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe1/1/f/m0 electric-furnace 10,34 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe1/2/b/m0 beacon 5,31 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe1/2/f/m0 electric-furnace 10,31 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe1/3/b/m0 beacon 5,28 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe1/3/f/m0 electric-furnace 10,28 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe2/0/b/m0 beacon 15,37 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe2/0/f/m0 electric-furnace 20,37 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe2/1/b/m0 beacon 15,34 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe2/1/f/m0 electric-furnace 20,34 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe2/2/b/m0 beacon 15,31 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe2/2/f/m0 electric-furnace 20,31 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe2/3/b/m0 beacon 15,28 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe2/3/f/m0 electric-furnace 20,28 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe2/4/b/m0 beacon 15,25 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe2/4/f/m0 electric-furnace 20,25 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe2/5/b/m0 beacon 15,22 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe2/5/f/m0 electric-furnace 20,22 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe2/6/b/m0 beacon 15,19 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe2/6/f/m0 electric-furnace 20,19 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe2/7/b/m0 beacon 15,16 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe2/7/f/m0 electric-furnace 20,16 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe3/0/b/m0 beacon 25,37 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe3/0/f/m0 electric-furnace 30,37 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe3/1/b/m0 beacon 25,34 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe3/1/f/m0 electric-furnace 30,34 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe3/2/b/m0 beacon 25,31 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe3/2/f/m0 electric-furnace 30,31 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe3/3/b/m0 beacon 25,28 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe3/3/f/m0 electric-furnace 30,28 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe3/4/b/m0 beacon 25,25 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe3/4/f/m0 electric-furnace 30,25 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/fe3/5/b/m0 beacon 25,22 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/fe3/5/f/m0 electric-furnace 30,22 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e grnchain/gr/0/b1/m0 beacon 45,33 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/gr/0/b2/m0 beacon 45,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/gr/0/c/m0 assembling-machine-3 50,33 recipe=copper-cable config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/gr/0/g/m0 assembling-machine-3 50,37 recipe=electronic-circuit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/gr/1/b1/m0 beacon 45,26 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/gr/1/b2/m0 beacon 45,29 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/gr/1/c/m0 assembling-machine-3 50,26 recipe=copper-cable config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/gr/1/g/m0 assembling-machine-3 50,30 recipe=electronic-circuit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/ins/0/b1/m0 beacon 55,33 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/ins/0/b2/m0 beacon 55,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/ins/0/g/m0 assembling-machine-3 60,33 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/ins/0/i/m0 assembling-machine-3 60,37 recipe=inserter config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/ins/1/b1/m0 beacon 55,26 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/ins/1/b2/m0 beacon 55,29 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/ins/1/g/m0 assembling-machine-3 60,26 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/ins/1/i/m0 assembling-machine-3 60,30 recipe=inserter config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s1/0/b/m0 beacon 75,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s1/0/u/m0 assembling-machine-3 80,36 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s1/1/b/m0 beacon 75,32 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s1/1/u/m0 assembling-machine-3 80,32 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s1/2/b/m0 beacon 75,28 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s1/2/u/m0 assembling-machine-3 80,28 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s1/3/b/m0 beacon 75,24 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s1/3/u/m0 assembling-machine-3 80,24 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s1/4/b/m0 beacon 75,20 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s1/4/u/m0 assembling-machine-3 80,20 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s1/5/b/m0 beacon 75,16 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s1/5/u/m0 assembling-machine-3 80,16 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s1/6/b/m0 beacon 75,12 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s1/6/u/m0 assembling-machine-3 80,12 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s2/0/b/m0 beacon 86,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s2/0/u/m0 assembling-machine-3 91,36 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s2/1/b/m0 beacon 86,32 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s2/1/u/m0 assembling-machine-3 91,32 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s2/2/b/m0 beacon 86,28 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s2/2/u/m0 assembling-machine-3 91,28 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s2/3/b/m0 beacon 86,24 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s2/3/u/m0 assembling-machine-3 91,24 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s2/4/b/m0 beacon 86,20 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s2/4/u/m0 assembling-machine-3 91,20 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s2/5/b/m0 beacon 86,16 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s2/5/u/m0 assembling-machine-3 91,16 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/s2/6/b/m0 beacon 86,12 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/s2/6/u/m0 assembling-machine-3 91,12 recipe=logistic-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/tb/0/b1/m0 beacon 65,33 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/tb/0/b2/m0 beacon 65,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e grnchain/tb/0/g/m0 assembling-machine-3 70,33 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e grnchain/tb/0/t/m0 assembling-machine-3 70,37 recipe=transport-belt config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e power/p0 medium-electric-pole 78,11
+e power/p1 medium-electric-pole 89,11
+e power/p2 medium-electric-pole 79,14
+e power/p3 medium-electric-pole 90,14
+e power/p4 medium-electric-pole 18,15
+e power/p5 medium-electric-pole 78,15
+e power/p6 medium-electric-pole 89,15
+e power/p7 medium-electric-pole 18,18
+e power/p8 medium-electric-pole 25,18
+e power/p9 medium-electric-pole 90,18
+e power/p10 medium-electric-pole 78,19
+e power/p11 medium-electric-pole 89,19
+e power/p12 medium-electric-pole 18,21
+e power/p13 medium-electric-pole 28,21
+e power/p14 medium-electric-pole 79,22
+e power/p15 medium-electric-pole 35,23
+e power/p16 medium-electric-pole 78,23
+e power/p17 medium-electric-pole 89,23
+e power/p18 medium-electric-pole 18,24
+e power/p19 medium-electric-pole 28,24
+e power/p20 medium-electric-pole 38,24
+e power/p21 medium-electric-pole 45,24
+e power/p22 medium-electric-pole 52,25
+e power/p23 medium-electric-pole 70,25
+e power/p24 medium-electric-pole 13,26
+e power/p25 medium-electric-pole 22,26
+e power/p26 medium-electric-pole 32,26
+e power/p27 medium-electric-pole 48,26
+e power/p28 medium-electric-pole 58,26
+e power/p29 medium-electric-pole 90,26
+e power/p30 medium-electric-pole 8,27
+e power/p31 medium-electric-pole 18,27
+e power/p32 medium-electric-pole 28,27
+e power/p33 medium-electric-pole 38,27
+e power/p34 medium-electric-pole 62,27
+e power/p35 medium-electric-pole 78,27
+e power/p36 medium-electric-pole 89,27
+e power/p37 medium-electric-pole 42,28
+e power/p38 medium-electric-pole 50,28
+e power/p39 medium-electric-pole 82,28
+e power/p40 medium-electric-pole 8,30
+e power/p41 medium-electric-pole 18,30
+e power/p42 medium-electric-pole 28,30
+e power/p43 medium-electric-pole 38,30
+e power/p44 medium-electric-pole 12,31
+e power/p45 medium-electric-pole 22,31
+e power/p46 medium-electric-pole 32,31
+e power/p47 medium-electric-pole 78,31
+e power/p48 medium-electric-pole 89,31
+e power/p49 medium-electric-pole 8,33
+e power/p50 medium-electric-pole 18,33
+e power/p51 medium-electric-pole 28,33
+e power/p52 medium-electric-pole 38,33
+e power/p53 medium-electric-pole 48,33
+e power/p54 medium-electric-pole 58,33
+e power/p55 medium-electric-pole 68,33
+e power/p56 medium-electric-pole 32,34
+e power/p57 medium-electric-pole 42,34
+e power/p58 medium-electric-pole 79,34
+e power/p59 medium-electric-pole 90,34
+e power/p60 medium-electric-pole 50,35
+e power/p61 medium-electric-pole 60,35
+e power/p62 medium-electric-pole 70,35
+e power/p63 medium-electric-pole 78,35
+e power/p64 medium-electric-pole 89,35
+e power/p65 medium-electric-pole 8,36
+e power/p66 medium-electric-pole 18,36
+e power/p67 medium-electric-pole 28,36
+e power/p68 medium-electric-pole 38,36
+e power/p69 medium-electric-pole 15,39
+e power/p70 medium-electric-pole 24,39
+e ~grnchain/cu/0/o/b0 express-transport-belt 37,38 N net=grnchain/cu/0/o
+e ~grnchain/cu/0/o/b1 express-transport-belt 37,37 N net=grnchain/cu/0/o
+e ~grnchain/cu/0/o/b2 express-transport-belt 37,36 N net=grnchain/cu/0/o
+e ~grnchain/cu/0/o/i0 bulk-inserter 38,38 W net=grnchain/cu/0/o
+e ~grnchain/cu/0/p/b0 express-transport-belt 43,36 S net=grnchain/cu/0/p
+e ~grnchain/cu/0/p/b1 express-transport-belt 43,37 S net=grnchain/cu/0/p
+e ~grnchain/cu/0/p/b2 express-transport-belt 43,38 S net=grnchain/cu/0/p
+e ~grnchain/cu/0/p/i0 bulk-inserter 42,36 W net=grnchain/cu/0/p
+e ~grnchain/cu/1/o/b0 express-transport-belt 37,35 N net=grnchain/cu/1/o
+e ~grnchain/cu/1/o/b1 express-transport-belt 37,34 N net=grnchain/cu/1/o
+e ~grnchain/cu/1/o/b2 express-transport-belt 37,33 N net=grnchain/cu/1/o
+e ~grnchain/cu/1/o/i0 bulk-inserter 38,35 W net=grnchain/cu/1/o
+e ~grnchain/cu/1/p/b0 express-transport-belt 43,33 S net=grnchain/cu/1/p
+e ~grnchain/cu/1/p/b1 express-transport-belt 43,34 S net=grnchain/cu/1/p
+e ~grnchain/cu/1/p/b2 express-transport-belt 43,35 S net=grnchain/cu/1/p
+e ~grnchain/cu/1/p/i0 bulk-inserter 42,33 W net=grnchain/cu/1/p
+e ~grnchain/cu/2/o/b0 express-transport-belt 37,32 N net=grnchain/cu/2/o
+e ~grnchain/cu/2/o/b1 express-transport-belt 37,31 N net=grnchain/cu/2/o
+e ~grnchain/cu/2/o/b2 express-transport-belt 37,30 N net=grnchain/cu/2/o
+e ~grnchain/cu/2/o/i0 bulk-inserter 38,32 W net=grnchain/cu/2/o
+e ~grnchain/cu/2/p/b0 express-transport-belt 43,30 S net=grnchain/cu/2/p
+e ~grnchain/cu/2/p/b1 express-transport-belt 43,31 S net=grnchain/cu/2/p
+e ~grnchain/cu/2/p/b2 express-transport-belt 43,32 S net=grnchain/cu/2/p
+e ~grnchain/cu/2/p/i0 bulk-inserter 42,30 W net=grnchain/cu/2/p
+e ~grnchain/cu/3/o/b0 express-transport-belt 37,29 N net=grnchain/cu/3/o
+e ~grnchain/cu/3/o/b1 express-transport-belt 37,28 N net=grnchain/cu/3/o
+e ~grnchain/cu/3/o/b2 express-transport-belt 37,27 N net=grnchain/cu/3/o
+e ~grnchain/cu/3/o/i0 bulk-inserter 38,29 W net=grnchain/cu/3/o
+e ~grnchain/cu/3/p/b0 express-transport-belt 43,27 S net=grnchain/cu/3/p
+e ~grnchain/cu/3/p/b1 express-transport-belt 43,28 S net=grnchain/cu/3/p
+e ~grnchain/cu/3/p/b2 express-transport-belt 43,29 S net=grnchain/cu/3/p
+e ~grnchain/cu/3/p/i0 bulk-inserter 42,27 W net=grnchain/cu/3/p
+e ~grnchain/cu/4/o/b0 express-transport-belt 37,26 N net=grnchain/cu/4/o
+e ~grnchain/cu/4/o/b1 express-transport-belt 37,25 N net=grnchain/cu/4/o
+e ~grnchain/cu/4/o/b2 express-transport-belt 37,24 N net=grnchain/cu/4/o
+e ~grnchain/cu/4/o/i0 bulk-inserter 38,26 W net=grnchain/cu/4/o
+e ~grnchain/cu/4/p/b0 express-transport-belt 43,24 S net=grnchain/cu/4/p
+e ~grnchain/cu/4/p/b1 express-transport-belt 43,25 S net=grnchain/cu/4/p
+e ~grnchain/cu/4/p/b2 express-transport-belt 43,26 S net=grnchain/cu/4/p
+e ~grnchain/cu/4/p/i0 bulk-inserter 42,24 W net=grnchain/cu/4/p
+e ~grnchain/cu_/b0 express-transport-belt 37,47 N net=grnchain/cu_
+e ~grnchain/cu_/b1 express-transport-belt 37,46 N net=grnchain/cu_
+e ~grnchain/cu_/b2 express-transport-belt 37,45 N net=grnchain/cu_
+e ~grnchain/cu_/u0 express-underground-belt 37,44 N net=grnchain/cu_ ug=in
+e ~grnchain/cu_/u1 express-underground-belt 37,39 N net=grnchain/cu_ ug=out
+e ~grnchain/cup|grnchain/fep/b0 express-transport-belt 42,40 E net=grnchain/cup|grnchain/fep
+e ~grnchain/cup|grnchain/fep/b1 express-transport-belt 43,40 E net=grnchain/cup|grnchain/fep
+e ~grnchain/cup|grnchain/fep/b2 express-transport-belt 44,40 E net=grnchain/cup|grnchain/fep
+e ~grnchain/cup|grnchain/fep/b3 express-transport-belt 45,40 E net=grnchain/cup|grnchain/fep
+e ~grnchain/cup|grnchain/fep/b4 express-transport-belt 46,40 E net=grnchain/cup|grnchain/fep
+e ~grnchain/cup|grnchain/fep/b5 express-transport-belt 47,40 N net=grnchain/cup|grnchain/fep
+e ~grnchain/cup|grnchain/fep/b6 express-transport-belt 47,39 N net=grnchain/cup|grnchain/fep
+e ~grnchain/cup|grnchain/fep/lb0 express-transport-belt 43,39 W net=grnchain/cup
+e ~grnchain/cup|grnchain/fep/lb1 express-transport-belt 42,39 S net=grnchain/cup
+e ~grnchain/cup|grnchain/fep/rb0 express-transport-belt 13,39 E net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb1 express-transport-belt 32,39 S net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb2 express-transport-belt 32,40 S net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb3 express-transport-belt 32,41 E net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb4 express-transport-belt 33,41 E net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb5 express-transport-belt 34,41 E net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb6 express-transport-belt 35,41 E net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb7 express-transport-belt 36,41 E net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb8 express-transport-belt 37,41 E net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb9 express-transport-belt 38,41 E net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb10 express-transport-belt 39,41 E net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb11 express-transport-belt 40,41 E net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb12 express-transport-belt 41,41 E net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/rb13 express-transport-belt 42,41 N net=grnchain/fep
+e ~grnchain/cup|grnchain/fep/ru0 express-underground-belt 14,39 E net=grnchain/fep ug=in
+e ~grnchain/cup|grnchain/fep/ru1 express-underground-belt 19,39 E net=grnchain/fep ug=out
+e ~grnchain/cup|grnchain/fep/ru2 express-underground-belt 20,39 E net=grnchain/fep ug=in
+e ~grnchain/cup|grnchain/fep/ru3 express-underground-belt 25,39 E net=grnchain/fep ug=out
+e ~grnchain/cup|grnchain/fep/ru4 express-underground-belt 26,39 E net=grnchain/fep ug=in
+e ~grnchain/cup|grnchain/fep/ru5 express-underground-belt 31,39 E net=grnchain/fep ug=out
+e ~grnchain/fe1/0/o/b0 express-transport-belt 7,38 N net=grnchain/fe1/0/o
+e ~grnchain/fe1/0/o/b1 express-transport-belt 7,37 N net=grnchain/fe1/0/o
+e ~grnchain/fe1/0/o/b2 express-transport-belt 7,36 N net=grnchain/fe1/0/o
+e ~grnchain/fe1/0/o/i0 bulk-inserter 8,38 W net=grnchain/fe1/0/o
+e ~grnchain/fe1/0/p/b0 express-transport-belt 13,36 S net=grnchain/fe1/0/p
+e ~grnchain/fe1/0/p/b1 express-transport-belt 13,37 S net=grnchain/fe1/0/p
+e ~grnchain/fe1/0/p/b2 express-transport-belt 13,38 S net=grnchain/fe1/0/p
+e ~grnchain/fe1/0/p/i0 bulk-inserter 12,36 W net=grnchain/fe1/0/p
+e ~grnchain/fe1/1/o/b0 express-transport-belt 7,35 N net=grnchain/fe1/1/o
+e ~grnchain/fe1/1/o/b1 express-transport-belt 7,34 N net=grnchain/fe1/1/o
+e ~grnchain/fe1/1/o/b2 express-transport-belt 7,33 N net=grnchain/fe1/1/o
+e ~grnchain/fe1/1/o/i0 bulk-inserter 8,35 W net=grnchain/fe1/1/o
+e ~grnchain/fe1/1/p/b0 express-transport-belt 13,33 S net=grnchain/fe1/1/p
+e ~grnchain/fe1/1/p/b1 express-transport-belt 13,34 S net=grnchain/fe1/1/p
+e ~grnchain/fe1/1/p/b2 express-transport-belt 13,35 S net=grnchain/fe1/1/p
+e ~grnchain/fe1/1/p/i0 bulk-inserter 12,33 W net=grnchain/fe1/1/p
+e ~grnchain/fe1/2/o/b0 express-transport-belt 7,32 N net=grnchain/fe1/2/o
+e ~grnchain/fe1/2/o/b1 express-transport-belt 7,31 N net=grnchain/fe1/2/o
+e ~grnchain/fe1/2/o/b2 express-transport-belt 7,30 N net=grnchain/fe1/2/o
+e ~grnchain/fe1/2/o/i0 bulk-inserter 8,32 W net=grnchain/fe1/2/o
+e ~grnchain/fe1/2/p/b0 express-transport-belt 13,30 S net=grnchain/fe1/2/p
+e ~grnchain/fe1/2/p/b1 express-transport-belt 13,31 S net=grnchain/fe1/2/p
+e ~grnchain/fe1/2/p/b2 express-transport-belt 13,32 S net=grnchain/fe1/2/p
+e ~grnchain/fe1/2/p/i0 bulk-inserter 12,30 W net=grnchain/fe1/2/p
+e ~grnchain/fe1/3/o/b0 express-transport-belt 7,29 N net=grnchain/fe1/3/o
+e ~grnchain/fe1/3/o/b1 express-transport-belt 7,28 N net=grnchain/fe1/3/o
+e ~grnchain/fe1/3/o/b2 express-transport-belt 7,27 N net=grnchain/fe1/3/o
+e ~grnchain/fe1/3/o/i0 bulk-inserter 8,29 W net=grnchain/fe1/3/o
+e ~grnchain/fe1/3/p/b0 express-transport-belt 13,27 S net=grnchain/fe1/3/p
+e ~grnchain/fe1/3/p/b1 express-transport-belt 13,28 S net=grnchain/fe1/3/p
+e ~grnchain/fe1/3/p/b2 express-transport-belt 13,29 S net=grnchain/fe1/3/p
+e ~grnchain/fe1/3/p/i0 bulk-inserter 12,27 W net=grnchain/fe1/3/p
+e ~grnchain/fe2/0/o/b0 express-transport-belt 17,38 N net=grnchain/fe2/0/o
+e ~grnchain/fe2/0/o/b1 express-transport-belt 17,37 N net=grnchain/fe2/0/o
+e ~grnchain/fe2/0/o/b2 express-transport-belt 17,36 N net=grnchain/fe2/0/o
+e ~grnchain/fe2/0/o/i0 bulk-inserter 18,38 W net=grnchain/fe2/0/o
+e ~grnchain/fe2/0/p/b0 express-transport-belt 23,36 S net=grnchain/fe2/0/p
+e ~grnchain/fe2/0/p/b1 express-transport-belt 23,37 S net=grnchain/fe2/0/p
+e ~grnchain/fe2/0/p/b2 express-transport-belt 23,38 S net=grnchain/fe2/0/p
+e ~grnchain/fe2/0/p/i0 bulk-inserter 22,36 W net=grnchain/fe2/0/p
+e ~grnchain/fe2/1/o/b0 express-transport-belt 17,35 N net=grnchain/fe2/1/o
+e ~grnchain/fe2/1/o/b1 express-transport-belt 17,34 N net=grnchain/fe2/1/o
+e ~grnchain/fe2/1/o/b2 express-transport-belt 17,33 N net=grnchain/fe2/1/o
+e ~grnchain/fe2/1/o/i0 bulk-inserter 18,35 W net=grnchain/fe2/1/o
+e ~grnchain/fe2/1/p/b0 express-transport-belt 23,33 S net=grnchain/fe2/1/p
+e ~grnchain/fe2/1/p/b1 express-transport-belt 23,34 S net=grnchain/fe2/1/p
+e ~grnchain/fe2/1/p/b2 express-transport-belt 23,35 S net=grnchain/fe2/1/p
+e ~grnchain/fe2/1/p/i0 bulk-inserter 22,33 W net=grnchain/fe2/1/p
+e ~grnchain/fe2/2/o/b0 express-transport-belt 17,32 N net=grnchain/fe2/2/o
+e ~grnchain/fe2/2/o/b1 express-transport-belt 17,31 N net=grnchain/fe2/2/o
+e ~grnchain/fe2/2/o/b2 express-transport-belt 17,30 N net=grnchain/fe2/2/o
+e ~grnchain/fe2/2/o/i0 bulk-inserter 18,32 W net=grnchain/fe2/2/o
+e ~grnchain/fe2/2/p/b0 express-transport-belt 23,30 S net=grnchain/fe2/2/p
+e ~grnchain/fe2/2/p/b1 express-transport-belt 23,31 S net=grnchain/fe2/2/p
+e ~grnchain/fe2/2/p/b2 express-transport-belt 23,32 S net=grnchain/fe2/2/p
+e ~grnchain/fe2/2/p/i0 bulk-inserter 22,30 W net=grnchain/fe2/2/p
+e ~grnchain/fe2/3/o/b0 express-transport-belt 17,29 N net=grnchain/fe2/3/o
+e ~grnchain/fe2/3/o/b1 express-transport-belt 17,28 N net=grnchain/fe2/3/o
+e ~grnchain/fe2/3/o/b2 express-transport-belt 17,27 N net=grnchain/fe2/3/o
+e ~grnchain/fe2/3/o/i0 bulk-inserter 18,29 W net=grnchain/fe2/3/o
+e ~grnchain/fe2/3/p/b0 express-transport-belt 23,27 S net=grnchain/fe2/3/p
+e ~grnchain/fe2/3/p/b1 express-transport-belt 23,28 S net=grnchain/fe2/3/p
+e ~grnchain/fe2/3/p/b2 express-transport-belt 23,29 S net=grnchain/fe2/3/p
+e ~grnchain/fe2/3/p/i0 bulk-inserter 22,27 W net=grnchain/fe2/3/p
+e ~grnchain/fe2/4/o/b0 express-transport-belt 17,26 N net=grnchain/fe2/4/o
+e ~grnchain/fe2/4/o/b1 express-transport-belt 17,25 N net=grnchain/fe2/4/o
+e ~grnchain/fe2/4/o/b2 express-transport-belt 17,24 N net=grnchain/fe2/4/o
+e ~grnchain/fe2/4/o/i0 bulk-inserter 18,26 W net=grnchain/fe2/4/o
+e ~grnchain/fe2/4/p/b0 express-transport-belt 23,24 S net=grnchain/fe2/4/p
+e ~grnchain/fe2/4/p/b1 express-transport-belt 23,25 S net=grnchain/fe2/4/p
+e ~grnchain/fe2/4/p/b2 express-transport-belt 23,26 S net=grnchain/fe2/4/p
+e ~grnchain/fe2/4/p/i0 bulk-inserter 22,24 W net=grnchain/fe2/4/p
+e ~grnchain/fe2/5/o/b0 express-transport-belt 17,23 N net=grnchain/fe2/5/o
+e ~grnchain/fe2/5/o/b1 express-transport-belt 17,22 N net=grnchain/fe2/5/o
+e ~grnchain/fe2/5/o/b2 express-transport-belt 17,21 N net=grnchain/fe2/5/o
+e ~grnchain/fe2/5/o/i0 bulk-inserter 18,23 W net=grnchain/fe2/5/o
+e ~grnchain/fe2/5/p/b0 express-transport-belt 23,21 S net=grnchain/fe2/5/p
+e ~grnchain/fe2/5/p/b1 express-transport-belt 23,22 S net=grnchain/fe2/5/p
+e ~grnchain/fe2/5/p/b2 express-transport-belt 23,23 S net=grnchain/fe2/5/p
+e ~grnchain/fe2/5/p/i0 bulk-inserter 22,21 W net=grnchain/fe2/5/p
+e ~grnchain/fe2/6/o/b0 express-transport-belt 17,20 N net=grnchain/fe2/6/o
+e ~grnchain/fe2/6/o/b1 express-transport-belt 17,19 N net=grnchain/fe2/6/o
+e ~grnchain/fe2/6/o/b2 express-transport-belt 17,18 N net=grnchain/fe2/6/o
+e ~grnchain/fe2/6/o/i0 bulk-inserter 18,20 W net=grnchain/fe2/6/o
+e ~grnchain/fe2/6/p/b0 express-transport-belt 23,18 S net=grnchain/fe2/6/p
+e ~grnchain/fe2/6/p/b1 express-transport-belt 23,19 S net=grnchain/fe2/6/p
+e ~grnchain/fe2/6/p/b2 express-transport-belt 23,20 S net=grnchain/fe2/6/p
+e ~grnchain/fe2/6/p/i0 bulk-inserter 22,18 W net=grnchain/fe2/6/p
+e ~grnchain/fe2/7/o/b0 express-transport-belt 17,17 N net=grnchain/fe2/7/o
+e ~grnchain/fe2/7/o/b1 express-transport-belt 17,16 N net=grnchain/fe2/7/o
+e ~grnchain/fe2/7/o/b2 express-transport-belt 17,15 N net=grnchain/fe2/7/o
+e ~grnchain/fe2/7/o/i0 bulk-inserter 18,17 W net=grnchain/fe2/7/o
+e ~grnchain/fe2/7/p/b0 express-transport-belt 23,15 S net=grnchain/fe2/7/p
+e ~grnchain/fe2/7/p/b1 express-transport-belt 23,16 S net=grnchain/fe2/7/p
+e ~grnchain/fe2/7/p/b2 express-transport-belt 23,17 S net=grnchain/fe2/7/p
+e ~grnchain/fe2/7/p/i0 bulk-inserter 22,15 W net=grnchain/fe2/7/p
+e ~grnchain/fe3/0/o/b0 express-transport-belt 27,38 N net=grnchain/fe3/0/o
+e ~grnchain/fe3/0/o/b1 express-transport-belt 27,37 N net=grnchain/fe3/0/o
+e ~grnchain/fe3/0/o/b2 express-transport-belt 27,36 N net=grnchain/fe3/0/o
+e ~grnchain/fe3/0/o/i0 bulk-inserter 28,38 W net=grnchain/fe3/0/o
+e ~grnchain/fe3/0/p/b0 express-transport-belt 33,36 S net=grnchain/fe3/0/p
+e ~grnchain/fe3/0/p/b1 express-transport-belt 33,37 S net=grnchain/fe3/0/p
+e ~grnchain/fe3/0/p/b2 express-transport-belt 33,38 S net=grnchain/fe3/0/p
+e ~grnchain/fe3/0/p/i0 bulk-inserter 32,36 W net=grnchain/fe3/0/p
+e ~grnchain/fe3/1/o/b0 express-transport-belt 27,35 N net=grnchain/fe3/1/o
+e ~grnchain/fe3/1/o/b1 express-transport-belt 27,34 N net=grnchain/fe3/1/o
+e ~grnchain/fe3/1/o/b2 express-transport-belt 27,33 N net=grnchain/fe3/1/o
+e ~grnchain/fe3/1/o/i0 bulk-inserter 28,35 W net=grnchain/fe3/1/o
+e ~grnchain/fe3/1/p/b0 express-transport-belt 33,33 S net=grnchain/fe3/1/p
+e ~grnchain/fe3/1/p/b1 express-transport-belt 33,34 S net=grnchain/fe3/1/p
+e ~grnchain/fe3/1/p/b2 express-transport-belt 33,35 S net=grnchain/fe3/1/p
+e ~grnchain/fe3/1/p/i0 bulk-inserter 32,33 W net=grnchain/fe3/1/p
+e ~grnchain/fe3/2/o/b0 express-transport-belt 27,32 N net=grnchain/fe3/2/o
+e ~grnchain/fe3/2/o/b1 express-transport-belt 27,31 N net=grnchain/fe3/2/o
+e ~grnchain/fe3/2/o/b2 express-transport-belt 27,30 N net=grnchain/fe3/2/o
+e ~grnchain/fe3/2/o/i0 bulk-inserter 28,32 W net=grnchain/fe3/2/o
+e ~grnchain/fe3/2/p/b0 express-transport-belt 33,30 S net=grnchain/fe3/2/p
+e ~grnchain/fe3/2/p/b1 express-transport-belt 33,31 S net=grnchain/fe3/2/p
+e ~grnchain/fe3/2/p/b2 express-transport-belt 33,32 S net=grnchain/fe3/2/p
+e ~grnchain/fe3/2/p/i0 bulk-inserter 32,30 W net=grnchain/fe3/2/p
+e ~grnchain/fe3/3/o/b0 express-transport-belt 27,29 N net=grnchain/fe3/3/o
+e ~grnchain/fe3/3/o/b1 express-transport-belt 27,28 N net=grnchain/fe3/3/o
+e ~grnchain/fe3/3/o/b2 express-transport-belt 27,27 N net=grnchain/fe3/3/o
+e ~grnchain/fe3/3/o/i0 bulk-inserter 28,29 W net=grnchain/fe3/3/o
+e ~grnchain/fe3/3/p/b0 express-transport-belt 33,27 S net=grnchain/fe3/3/p
+e ~grnchain/fe3/3/p/b1 express-transport-belt 33,28 S net=grnchain/fe3/3/p
+e ~grnchain/fe3/3/p/b2 express-transport-belt 33,29 S net=grnchain/fe3/3/p
+e ~grnchain/fe3/3/p/i0 bulk-inserter 32,27 W net=grnchain/fe3/3/p
+e ~grnchain/fe3/4/o/b0 express-transport-belt 27,26 N net=grnchain/fe3/4/o
+e ~grnchain/fe3/4/o/b1 express-transport-belt 27,25 N net=grnchain/fe3/4/o
+e ~grnchain/fe3/4/o/b2 express-transport-belt 27,24 N net=grnchain/fe3/4/o
+e ~grnchain/fe3/4/o/i0 bulk-inserter 28,26 W net=grnchain/fe3/4/o
+e ~grnchain/fe3/4/p/b0 express-transport-belt 33,24 S net=grnchain/fe3/4/p
+e ~grnchain/fe3/4/p/b1 express-transport-belt 33,25 S net=grnchain/fe3/4/p
+e ~grnchain/fe3/4/p/b2 express-transport-belt 33,26 S net=grnchain/fe3/4/p
+e ~grnchain/fe3/4/p/i0 bulk-inserter 32,24 W net=grnchain/fe3/4/p
+e ~grnchain/fe3/5/o/b0 express-transport-belt 27,23 N net=grnchain/fe3/5/o
+e ~grnchain/fe3/5/o/b1 express-transport-belt 27,22 N net=grnchain/fe3/5/o
+e ~grnchain/fe3/5/o/b2 express-transport-belt 27,21 N net=grnchain/fe3/5/o
+e ~grnchain/fe3/5/o/i0 bulk-inserter 28,23 W net=grnchain/fe3/5/o
+e ~grnchain/fe3/5/p/b0 express-transport-belt 33,21 S net=grnchain/fe3/5/p
+e ~grnchain/fe3/5/p/b1 express-transport-belt 33,22 S net=grnchain/fe3/5/p
+e ~grnchain/fe3/5/p/b2 express-transport-belt 33,23 S net=grnchain/fe3/5/p
+e ~grnchain/fe3/5/p/i0 bulk-inserter 32,21 W net=grnchain/fe3/5/p
+e ~grnchain/fe/b0 express-transport-belt 7,47 N net=grnchain/fe
+e ~grnchain/fe/b1 express-transport-belt 7,46 N net=grnchain/fe
+e ~grnchain/fe/b2 express-transport-belt 7,45 N net=grnchain/fe
+e ~grnchain/fe/b3 express-transport-belt 7,44 N net=grnchain/fe
+e ~grnchain/fe/b4 express-transport-belt 7,43 N net=grnchain/fe
+e ~grnchain/fe/b5 express-transport-belt 7,42 N net=grnchain/fe
+e ~grnchain/fe/b6 express-transport-belt 7,41 N net=grnchain/fe
+e ~grnchain/fe/b7 express-transport-belt 8,39 E net=grnchain/fe
+e ~grnchain/fe/b8 express-transport-belt 9,39 E net=grnchain/fe
+e ~grnchain/fe/b9 express-transport-belt 10,39 S net=grnchain/fe
+e ~grnchain/fe/b10 express-transport-belt 10,40 E net=grnchain/fe
+e ~grnchain/fe/b11 express-transport-belt 11,40 E net=grnchain/fe
+e ~grnchain/fe/b12 express-transport-belt 12,40 E net=grnchain/fe
+e ~grnchain/fe/b13 express-transport-belt 13,40 E net=grnchain/fe
+e ~grnchain/fe/b14 express-transport-belt 14,40 E net=grnchain/fe
+e ~grnchain/fe/b15 express-transport-belt 15,40 E net=grnchain/fe
+e ~grnchain/fe/b16 express-transport-belt 17,39 N net=grnchain/fe
+e ~grnchain/fe/b17 express-transport-belt 17,40 E net=grnchain/fe
+e ~grnchain/fe/b18 express-transport-belt 18,40 E net=grnchain/fe
+e ~grnchain/fe/b19 express-transport-belt 19,40 E net=grnchain/fe
+e ~grnchain/fe/b20 express-transport-belt 20,40 E net=grnchain/fe
+e ~grnchain/fe/b21 express-transport-belt 21,40 E net=grnchain/fe
+e ~grnchain/fe/b22 express-transport-belt 22,40 E net=grnchain/fe
+e ~grnchain/fe/b23 express-transport-belt 23,40 E net=grnchain/fe
+e ~grnchain/fe/b24 express-transport-belt 24,40 E net=grnchain/fe
+e ~grnchain/fe/b25 express-transport-belt 25,40 E net=grnchain/fe
+e ~grnchain/fe/b26 express-transport-belt 26,40 E net=grnchain/fe
+e ~grnchain/fe/b27 express-transport-belt 27,40 N net=grnchain/fe
+e ~grnchain/fe/b28 express-transport-belt 27,39 N net=grnchain/fe
+e ~grnchain/fe/b29 express-transport-belt 7,39 N net=grnchain/fe
+e ~grnchain/fe/s0 express-splitter 8,40 N net=grnchain/fe
+e ~grnchain/fe/s1 express-splitter 16,40 E net=grnchain/fe
+e ~grnchain/fei|grnchain/circ/b0 express-transport-belt 52,40 N net=grnchain/fei|grnchain/circ
+e ~grnchain/fei|grnchain/circ/b1 express-transport-belt 52,39 W net=grnchain/fei|grnchain/circ
+e ~grnchain/fei|grnchain/circ/b2 express-transport-belt 51,39 W net=grnchain/fei|grnchain/circ
+e ~grnchain/fei|grnchain/circ/b3 express-transport-belt 50,39 W net=grnchain/fei|grnchain/circ
+e ~grnchain/fei|grnchain/circ/b4 express-transport-belt 49,39 S net=grnchain/fei|grnchain/circ
+e ~grnchain/fei|grnchain/circ/b5 express-transport-belt 49,40 E net=grnchain/fei|grnchain/circ
+e ~grnchain/fei|grnchain/circ/b6 express-transport-belt 56,40 E net=grnchain/fei|grnchain/circ
+e ~grnchain/fei|grnchain/circ/b7 express-transport-belt 57,40 N net=grnchain/fei|grnchain/circ
+e ~grnchain/fei|grnchain/circ/b8 express-transport-belt 57,39 N net=grnchain/fei|grnchain/circ
+e ~grnchain/fei|grnchain/circ/lb0 express-transport-belt 23,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb1 express-transport-belt 24,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb2 express-transport-belt 25,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb3 express-transport-belt 26,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb4 express-transport-belt 27,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb5 express-transport-belt 28,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb6 express-transport-belt 29,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb7 express-transport-belt 30,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb8 express-transport-belt 31,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb9 express-transport-belt 32,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb10 express-transport-belt 33,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb11 express-transport-belt 34,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb12 express-transport-belt 35,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb13 express-transport-belt 36,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb14 express-transport-belt 37,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb15 express-transport-belt 38,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb16 express-transport-belt 39,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb17 express-transport-belt 40,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb18 express-transport-belt 41,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb19 express-transport-belt 42,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb20 express-transport-belt 43,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb21 express-transport-belt 44,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb22 express-transport-belt 45,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb23 express-transport-belt 46,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb24 express-transport-belt 47,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb25 express-transport-belt 48,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb26 express-transport-belt 49,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb27 express-transport-belt 50,42 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb28 express-transport-belt 51,42 N net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb29 express-transport-belt 51,41 N net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lb30 express-transport-belt 51,40 E net=grnchain/fei
+e ~grnchain/fei|grnchain/circ/lu0 express-underground-belt 23,39 S net=grnchain/fei ug=in
+e ~grnchain/fei|grnchain/circ/lu1 express-underground-belt 23,41 S net=grnchain/fei ug=out
+e ~grnchain/fei|grnchain/circ/rb0 express-transport-belt 53,39 S net=grnchain/circ
+e ~grnchain/fei|grnchain/circ/rb1 express-transport-belt 53,40 W net=grnchain/circ
+e ~grnchain/fei|grnchain/circ/u0 express-underground-belt 50,40 E net=grnchain/fei|grnchain/circ ug=in
+e ~grnchain/fei|grnchain/circ/u1 express-underground-belt 55,40 E net=grnchain/fei|grnchain/circ ug=out
+e ~grnchain/fet/b0 express-transport-belt 33,44 E net=grnchain/fet
+e ~grnchain/fet/b1 express-transport-belt 34,44 E net=grnchain/fet
+e ~grnchain/fet/b2 express-transport-belt 35,44 E net=grnchain/fet
+e ~grnchain/fet/b3 express-transport-belt 42,44 E net=grnchain/fet
+e ~grnchain/fet/b4 express-transport-belt 43,44 E net=grnchain/fet
+e ~grnchain/fet/b5 express-transport-belt 44,44 E net=grnchain/fet
+e ~grnchain/fet/b6 express-transport-belt 45,44 E net=grnchain/fet
+e ~grnchain/fet/b7 express-transport-belt 46,44 E net=grnchain/fet
+e ~grnchain/fet/b8 express-transport-belt 47,44 E net=grnchain/fet
+e ~grnchain/fet/b9 express-transport-belt 48,44 E net=grnchain/fet
+e ~grnchain/fet/b10 express-transport-belt 49,44 E net=grnchain/fet
+e ~grnchain/fet/b11 express-transport-belt 50,44 E net=grnchain/fet
+e ~grnchain/fet/b12 express-transport-belt 51,44 E net=grnchain/fet
+e ~grnchain/fet/b13 express-transport-belt 52,44 E net=grnchain/fet
+e ~grnchain/fet/b14 express-transport-belt 53,44 E net=grnchain/fet
+e ~grnchain/fet/b15 express-transport-belt 54,44 E net=grnchain/fet
+e ~grnchain/fet/b16 express-transport-belt 55,44 E net=grnchain/fet
+e ~grnchain/fet/b17 express-transport-belt 56,44 E net=grnchain/fet
+e ~grnchain/fet/b18 express-transport-belt 57,44 E net=grnchain/fet
+e ~grnchain/fet/b19 express-transport-belt 58,44 E net=grnchain/fet
+e ~grnchain/fet/b20 express-transport-belt 59,44 E net=grnchain/fet
+e ~grnchain/fet/b21 express-transport-belt 60,44 E net=grnchain/fet
+e ~grnchain/fet/b22 express-transport-belt 61,44 E net=grnchain/fet
+e ~grnchain/fet/b23 express-transport-belt 62,44 E net=grnchain/fet
+e ~grnchain/fet/b24 express-transport-belt 63,44 E net=grnchain/fet
+e ~grnchain/fet/b25 express-transport-belt 64,44 E net=grnchain/fet
+e ~grnchain/fet/b26 express-transport-belt 65,44 E net=grnchain/fet
+e ~grnchain/fet/b27 express-transport-belt 66,44 E net=grnchain/fet
+e ~grnchain/fet/b28 express-transport-belt 67,44 N net=grnchain/fet
+e ~grnchain/fet/u0 express-underground-belt 33,39 S net=grnchain/fet ug=in
+e ~grnchain/fet/u1 express-underground-belt 33,43 S net=grnchain/fet ug=out
+e ~grnchain/fet/u2 express-underground-belt 36,44 E net=grnchain/fet ug=in
+e ~grnchain/fet/u3 express-underground-belt 41,44 E net=grnchain/fet ug=out
+e ~grnchain/fet/u4 express-underground-belt 67,43 N net=grnchain/fet ug=in
+e ~grnchain/fet/u5 express-underground-belt 67,39 N net=grnchain/fet ug=out
+e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b0 express-transport-belt 47,38 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
+e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b1 express-transport-belt 47,37 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
+e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b2 express-transport-belt 47,36 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
+e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b3 express-transport-belt 47,35 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
+e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b4 express-transport-belt 47,34 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
+e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b5 express-transport-belt 47,33 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
+e ~grnchain/gr/0/cu|grnchain/gr/0/fe/b6 express-transport-belt 47,32 N net=grnchain/gr/0/cu|grnchain/gr/0/fe
+e ~grnchain/gr/0/cu|grnchain/gr/0/fe/i0 bulk-inserter 48,34 W net=grnchain/gr/0/cu+grnchain/gr/0/fe
+e ~grnchain/gr/0/cu|grnchain/gr/0/fe/i1 bulk-inserter 48,38 W net=grnchain/gr/0/cu+grnchain/gr/0/fe
+e ~grnchain/gr/0/k/i0 bulk-inserter 49,35 N net=grnchain/gr/0/k
+e ~grnchain/gr/0/o/b0 express-transport-belt 53,32 S net=grnchain/gr/0/o
+e ~grnchain/gr/0/o/b1 express-transport-belt 53,33 S net=grnchain/gr/0/o
+e ~grnchain/gr/0/o/b2 express-transport-belt 53,34 S net=grnchain/gr/0/o
+e ~grnchain/gr/0/o/b3 express-transport-belt 53,35 S net=grnchain/gr/0/o
+e ~grnchain/gr/0/o/b4 express-transport-belt 53,36 S net=grnchain/gr/0/o
+e ~grnchain/gr/0/o/b5 express-transport-belt 53,37 S net=grnchain/gr/0/o
+e ~grnchain/gr/0/o/b6 express-transport-belt 53,38 S net=grnchain/gr/0/o
+e ~grnchain/gr/0/o/i0 bulk-inserter 52,36 W net=grnchain/gr/0/o
+e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b0 express-transport-belt 47,31 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
+e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b1 express-transport-belt 47,30 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
+e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b2 express-transport-belt 47,29 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
+e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b3 express-transport-belt 47,28 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
+e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b4 express-transport-belt 47,27 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
+e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b5 express-transport-belt 47,26 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
+e ~grnchain/gr/1/cu|grnchain/gr/1/fe/b6 express-transport-belt 47,25 N net=grnchain/gr/1/cu|grnchain/gr/1/fe
+e ~grnchain/gr/1/cu|grnchain/gr/1/fe/i0 bulk-inserter 48,27 W net=grnchain/gr/1/cu+grnchain/gr/1/fe
+e ~grnchain/gr/1/cu|grnchain/gr/1/fe/i1 bulk-inserter 48,31 W net=grnchain/gr/1/cu+grnchain/gr/1/fe
+e ~grnchain/gr/1/k/i0 bulk-inserter 49,28 N net=grnchain/gr/1/k
+e ~grnchain/gr/1/o/b0 express-transport-belt 53,25 S net=grnchain/gr/1/o
+e ~grnchain/gr/1/o/b1 express-transport-belt 53,26 S net=grnchain/gr/1/o
+e ~grnchain/gr/1/o/b2 express-transport-belt 53,27 S net=grnchain/gr/1/o
+e ~grnchain/gr/1/o/b3 express-transport-belt 53,28 S net=grnchain/gr/1/o
+e ~grnchain/gr/1/o/b4 express-transport-belt 53,29 S net=grnchain/gr/1/o
+e ~grnchain/gr/1/o/b5 express-transport-belt 53,30 S net=grnchain/gr/1/o
+e ~grnchain/gr/1/o/b6 express-transport-belt 53,31 S net=grnchain/gr/1/o
+e ~grnchain/gr/1/o/i0 bulk-inserter 52,29 W net=grnchain/gr/1/o
+e ~grnchain/ins/0/fe|grnchain/ins/0/c/b0 express-transport-belt 57,38 N net=grnchain/ins/0/fe|grnchain/ins/0/c
+e ~grnchain/ins/0/fe|grnchain/ins/0/c/b1 express-transport-belt 57,37 N net=grnchain/ins/0/fe|grnchain/ins/0/c
+e ~grnchain/ins/0/fe|grnchain/ins/0/c/b2 express-transport-belt 57,36 N net=grnchain/ins/0/fe|grnchain/ins/0/c
+e ~grnchain/ins/0/fe|grnchain/ins/0/c/b3 express-transport-belt 57,35 N net=grnchain/ins/0/fe|grnchain/ins/0/c
+e ~grnchain/ins/0/fe|grnchain/ins/0/c/b4 express-transport-belt 57,34 N net=grnchain/ins/0/fe|grnchain/ins/0/c
+e ~grnchain/ins/0/fe|grnchain/ins/0/c/b5 express-transport-belt 57,33 N net=grnchain/ins/0/fe|grnchain/ins/0/c
+e ~grnchain/ins/0/fe|grnchain/ins/0/c/b6 express-transport-belt 57,32 N net=grnchain/ins/0/fe|grnchain/ins/0/c
+e ~grnchain/ins/0/fe|grnchain/ins/0/c/i0 bulk-inserter 58,34 W net=grnchain/ins/0/fe+grnchain/ins/0/c
+e ~grnchain/ins/0/fe|grnchain/ins/0/c/i1 bulk-inserter 58,38 W net=grnchain/ins/0/fe+grnchain/ins/0/c
+e ~grnchain/ins/0/k/i0 bulk-inserter 59,35 N net=grnchain/ins/0/k
+e ~grnchain/ins/0/o/b0 express-transport-belt 63,32 S net=grnchain/ins/0/o
+e ~grnchain/ins/0/o/b1 express-transport-belt 63,33 S net=grnchain/ins/0/o
+e ~grnchain/ins/0/o/b2 express-transport-belt 63,34 S net=grnchain/ins/0/o
+e ~grnchain/ins/0/o/b3 express-transport-belt 63,35 S net=grnchain/ins/0/o
+e ~grnchain/ins/0/o/b4 express-transport-belt 63,36 S net=grnchain/ins/0/o
+e ~grnchain/ins/0/o/b5 express-transport-belt 63,37 S net=grnchain/ins/0/o
+e ~grnchain/ins/0/o/b6 express-transport-belt 63,38 S net=grnchain/ins/0/o
+e ~grnchain/ins/0/o/i0 bulk-inserter 62,36 W net=grnchain/ins/0/o
+e ~grnchain/ins/1/fe|grnchain/ins/1/c/b0 express-transport-belt 57,31 N net=grnchain/ins/1/fe|grnchain/ins/1/c
+e ~grnchain/ins/1/fe|grnchain/ins/1/c/b1 express-transport-belt 57,30 N net=grnchain/ins/1/fe|grnchain/ins/1/c
+e ~grnchain/ins/1/fe|grnchain/ins/1/c/b2 express-transport-belt 57,29 N net=grnchain/ins/1/fe|grnchain/ins/1/c
+e ~grnchain/ins/1/fe|grnchain/ins/1/c/b3 express-transport-belt 57,28 N net=grnchain/ins/1/fe|grnchain/ins/1/c
+e ~grnchain/ins/1/fe|grnchain/ins/1/c/b4 express-transport-belt 57,27 N net=grnchain/ins/1/fe|grnchain/ins/1/c
+e ~grnchain/ins/1/fe|grnchain/ins/1/c/b5 express-transport-belt 57,26 N net=grnchain/ins/1/fe|grnchain/ins/1/c
+e ~grnchain/ins/1/fe|grnchain/ins/1/c/b6 express-transport-belt 57,25 N net=grnchain/ins/1/fe|grnchain/ins/1/c
+e ~grnchain/ins/1/fe|grnchain/ins/1/c/i0 bulk-inserter 58,27 W net=grnchain/ins/1/fe+grnchain/ins/1/c
+e ~grnchain/ins/1/fe|grnchain/ins/1/c/i1 bulk-inserter 58,31 W net=grnchain/ins/1/fe+grnchain/ins/1/c
+e ~grnchain/ins/1/k/i0 bulk-inserter 59,28 N net=grnchain/ins/1/k
+e ~grnchain/ins/1/o/b0 express-transport-belt 63,25 S net=grnchain/ins/1/o
+e ~grnchain/ins/1/o/b1 express-transport-belt 63,26 S net=grnchain/ins/1/o
+e ~grnchain/ins/1/o/b2 express-transport-belt 63,27 S net=grnchain/ins/1/o
+e ~grnchain/ins/1/o/b3 express-transport-belt 63,28 S net=grnchain/ins/1/o
+e ~grnchain/ins/1/o/b4 express-transport-belt 63,29 S net=grnchain/ins/1/o
+e ~grnchain/ins/1/o/b5 express-transport-belt 63,30 S net=grnchain/ins/1/o
+e ~grnchain/ins/1/o/b6 express-transport-belt 63,31 S net=grnchain/ins/1/o
+e ~grnchain/ins/1/o/i0 bulk-inserter 62,29 W net=grnchain/ins/1/o
+e ~grnchain/insr|grnchain/belts/b0 express-transport-belt 72,40 N net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b1 express-transport-belt 72,39 W net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b2 express-transport-belt 61,39 S net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b3 express-transport-belt 61,40 S net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b4 express-transport-belt 61,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b5 express-transport-belt 62,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b6 express-transport-belt 63,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b7 express-transport-belt 64,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b8 express-transport-belt 65,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b9 express-transport-belt 66,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b10 express-transport-belt 67,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b11 express-transport-belt 68,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b12 express-transport-belt 69,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b13 express-transport-belt 70,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b14 express-transport-belt 71,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b15 express-transport-belt 72,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b16 express-transport-belt 73,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b17 express-transport-belt 74,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b18 express-transport-belt 82,40 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b19 express-transport-belt 83,40 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b20 express-transport-belt 84,40 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b21 express-transport-belt 85,40 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b22 express-transport-belt 86,40 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b23 express-transport-belt 87,40 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b24 express-transport-belt 88,40 N net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b25 express-transport-belt 88,39 N net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b26 express-transport-belt 76,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b27 express-transport-belt 77,41 N net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b28 express-transport-belt 77,40 N net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/b29 express-transport-belt 77,39 N net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/lb0 express-transport-belt 63,39 S net=grnchain/insr
+e ~grnchain/insr|grnchain/belts/lb1 express-transport-belt 63,40 E net=grnchain/insr
+e ~grnchain/insr|grnchain/belts/lb2 express-transport-belt 64,40 E net=grnchain/insr
+e ~grnchain/insr|grnchain/belts/lb3 express-transport-belt 65,40 E net=grnchain/insr
+e ~grnchain/insr|grnchain/belts/lb4 express-transport-belt 66,40 E net=grnchain/insr
+e ~grnchain/insr|grnchain/belts/lb5 express-transport-belt 67,40 E net=grnchain/insr
+e ~grnchain/insr|grnchain/belts/lb6 express-transport-belt 68,40 E net=grnchain/insr
+e ~grnchain/insr|grnchain/belts/lb7 express-transport-belt 69,40 E net=grnchain/insr
+e ~grnchain/insr|grnchain/belts/lb8 express-transport-belt 70,40 E net=grnchain/insr
+e ~grnchain/insr|grnchain/belts/lb9 express-transport-belt 71,40 E net=grnchain/insr
+e ~grnchain/insr|grnchain/belts/rb0 express-transport-belt 73,39 S net=grnchain/belts
+e ~grnchain/insr|grnchain/belts/rb1 express-transport-belt 73,40 W net=grnchain/belts
+e ~grnchain/insr|grnchain/belts/s0 express-splitter 75,41 E net=grnchain/insr|grnchain/belts
+e ~grnchain/insr|grnchain/belts/u0 express-underground-belt 71,39 W net=grnchain/insr|grnchain/belts ug=in
+e ~grnchain/insr|grnchain/belts/u1 express-underground-belt 66,39 W net=grnchain/insr|grnchain/belts ug=out
+e ~grnchain/insr|grnchain/belts/u2 express-underground-belt 65,39 W net=grnchain/insr|grnchain/belts ug=in
+e ~grnchain/insr|grnchain/belts/u3 express-underground-belt 62,39 W net=grnchain/insr|grnchain/belts ug=out
+e ~grnchain/insr|grnchain/belts/u4 express-underground-belt 76,40 E net=grnchain/insr|grnchain/belts ug=in
+e ~grnchain/insr|grnchain/belts/u5 express-underground-belt 81,40 E net=grnchain/insr|grnchain/belts ug=out
+e ~grnchain/out/b0 express-transport-belt 96,47 S net=grnchain/out
+e ~grnchain/out/b1 express-transport-belt 96,46 S net=grnchain/out
+e ~grnchain/out/b2 express-transport-belt 96,45 S net=grnchain/out
+e ~grnchain/out/b3 express-transport-belt 96,44 S net=grnchain/out
+e ~grnchain/out/b4 express-transport-belt 96,43 S net=grnchain/out
+e ~grnchain/out/b5 express-transport-belt 96,42 S net=grnchain/out
+e ~grnchain/out/b6 express-transport-belt 95,40 S net=grnchain/out
+e ~grnchain/out/b7 express-transport-belt 94,40 E net=grnchain/out
+e ~grnchain/out/b8 express-transport-belt 93,40 E net=grnchain/out
+e ~grnchain/out/b9 express-transport-belt 92,40 E net=grnchain/out
+e ~grnchain/out/b10 express-transport-belt 91,40 E net=grnchain/out
+e ~grnchain/out/b11 express-transport-belt 91,39 S net=grnchain/out
+e ~grnchain/out/b12 express-transport-belt 84,39 E net=grnchain/out
+e ~grnchain/out/b13 express-transport-belt 96,40 S net=grnchain/out
+e ~grnchain/out/b14 express-transport-belt 96,39 S net=grnchain/out
+e ~grnchain/out/b15 express-transport-belt 95,39 E net=grnchain/out
+e ~grnchain/out/s0 express-splitter 95,41 S net=grnchain/out
+e ~grnchain/out/u0 express-underground-belt 90,39 E net=grnchain/out ug=out
+e ~grnchain/out/u1 express-underground-belt 85,39 E net=grnchain/out ug=in
+e ~grnchain/s1/0/o/b0 express-transport-belt 84,35 S net=grnchain/s1/0/o
+e ~grnchain/s1/0/o/b1 express-transport-belt 84,36 S net=grnchain/s1/0/o
+e ~grnchain/s1/0/o/b2 express-transport-belt 84,37 S net=grnchain/s1/0/o
+e ~grnchain/s1/0/o/b3 express-transport-belt 84,38 S net=grnchain/s1/0/o
+e ~grnchain/s1/0/o/i0 long-handed-inserter 82,35 W net=grnchain/s1/0/o
+e ~grnchain/s1/0/x|grnchain/s1/0/y/b0 express-transport-belt 77,38 N net=grnchain/s1/0/x|grnchain/s1/0/y
+e ~grnchain/s1/0/x|grnchain/s1/0/y/b1 express-transport-belt 77,37 N net=grnchain/s1/0/x|grnchain/s1/0/y
+e ~grnchain/s1/0/x|grnchain/s1/0/y/b2 express-transport-belt 77,36 N net=grnchain/s1/0/x|grnchain/s1/0/y
+e ~grnchain/s1/0/x|grnchain/s1/0/y/b3 express-transport-belt 77,35 N net=grnchain/s1/0/x|grnchain/s1/0/y
+e ~grnchain/s1/0/x|grnchain/s1/0/y/i0 bulk-inserter 78,37 W net=grnchain/s1/0/x+grnchain/s1/0/y
+e ~grnchain/s1/1/o/b0 express-transport-belt 84,31 S net=grnchain/s1/1/o
+e ~grnchain/s1/1/o/b1 express-transport-belt 84,32 S net=grnchain/s1/1/o
+e ~grnchain/s1/1/o/b2 express-transport-belt 84,33 S net=grnchain/s1/1/o
+e ~grnchain/s1/1/o/b3 express-transport-belt 84,34 S net=grnchain/s1/1/o
+e ~grnchain/s1/1/o/i0 long-handed-inserter 82,31 W net=grnchain/s1/1/o
+e ~grnchain/s1/1/x|grnchain/s1/1/y/b0 express-transport-belt 77,34 N net=grnchain/s1/1/x|grnchain/s1/1/y
+e ~grnchain/s1/1/x|grnchain/s1/1/y/b1 express-transport-belt 77,33 N net=grnchain/s1/1/x|grnchain/s1/1/y
+e ~grnchain/s1/1/x|grnchain/s1/1/y/b2 express-transport-belt 77,32 N net=grnchain/s1/1/x|grnchain/s1/1/y
+e ~grnchain/s1/1/x|grnchain/s1/1/y/b3 express-transport-belt 77,31 N net=grnchain/s1/1/x|grnchain/s1/1/y
+e ~grnchain/s1/1/x|grnchain/s1/1/y/i0 bulk-inserter 78,33 W net=grnchain/s1/1/x+grnchain/s1/1/y
+e ~grnchain/s1/2/o/b0 express-transport-belt 84,27 S net=grnchain/s1/2/o
+e ~grnchain/s1/2/o/b1 express-transport-belt 84,28 S net=grnchain/s1/2/o
+e ~grnchain/s1/2/o/b2 express-transport-belt 84,29 S net=grnchain/s1/2/o
+e ~grnchain/s1/2/o/b3 express-transport-belt 84,30 S net=grnchain/s1/2/o
+e ~grnchain/s1/2/o/i0 long-handed-inserter 82,27 W net=grnchain/s1/2/o
+e ~grnchain/s1/2/x|grnchain/s1/2/y/b0 express-transport-belt 77,30 N net=grnchain/s1/2/x|grnchain/s1/2/y
+e ~grnchain/s1/2/x|grnchain/s1/2/y/b1 express-transport-belt 77,29 N net=grnchain/s1/2/x|grnchain/s1/2/y
+e ~grnchain/s1/2/x|grnchain/s1/2/y/b2 express-transport-belt 77,28 N net=grnchain/s1/2/x|grnchain/s1/2/y
+e ~grnchain/s1/2/x|grnchain/s1/2/y/b3 express-transport-belt 77,27 N net=grnchain/s1/2/x|grnchain/s1/2/y
+e ~grnchain/s1/2/x|grnchain/s1/2/y/i0 bulk-inserter 78,29 W net=grnchain/s1/2/x+grnchain/s1/2/y
+e ~grnchain/s1/3/o/b0 express-transport-belt 84,23 S net=grnchain/s1/3/o
+e ~grnchain/s1/3/o/b1 express-transport-belt 84,24 S net=grnchain/s1/3/o
+e ~grnchain/s1/3/o/b2 express-transport-belt 84,25 S net=grnchain/s1/3/o
+e ~grnchain/s1/3/o/b3 express-transport-belt 84,26 S net=grnchain/s1/3/o
+e ~grnchain/s1/3/o/i0 long-handed-inserter 82,23 W net=grnchain/s1/3/o
+e ~grnchain/s1/3/x|grnchain/s1/3/y/b0 express-transport-belt 77,26 N net=grnchain/s1/3/x|grnchain/s1/3/y
+e ~grnchain/s1/3/x|grnchain/s1/3/y/b1 express-transport-belt 77,25 N net=grnchain/s1/3/x|grnchain/s1/3/y
+e ~grnchain/s1/3/x|grnchain/s1/3/y/b2 express-transport-belt 77,24 N net=grnchain/s1/3/x|grnchain/s1/3/y
+e ~grnchain/s1/3/x|grnchain/s1/3/y/b3 express-transport-belt 77,23 N net=grnchain/s1/3/x|grnchain/s1/3/y
+e ~grnchain/s1/3/x|grnchain/s1/3/y/i0 bulk-inserter 78,25 W net=grnchain/s1/3/x+grnchain/s1/3/y
+e ~grnchain/s1/4/o/b0 express-transport-belt 84,19 S net=grnchain/s1/4/o
+e ~grnchain/s1/4/o/b1 express-transport-belt 84,20 S net=grnchain/s1/4/o
+e ~grnchain/s1/4/o/b2 express-transport-belt 84,21 S net=grnchain/s1/4/o
+e ~grnchain/s1/4/o/b3 express-transport-belt 84,22 S net=grnchain/s1/4/o
+e ~grnchain/s1/4/o/i0 long-handed-inserter 82,19 W net=grnchain/s1/4/o
+e ~grnchain/s1/4/x|grnchain/s1/4/y/b0 express-transport-belt 77,22 N net=grnchain/s1/4/x|grnchain/s1/4/y
+e ~grnchain/s1/4/x|grnchain/s1/4/y/b1 express-transport-belt 77,21 N net=grnchain/s1/4/x|grnchain/s1/4/y
+e ~grnchain/s1/4/x|grnchain/s1/4/y/b2 express-transport-belt 77,20 N net=grnchain/s1/4/x|grnchain/s1/4/y
+e ~grnchain/s1/4/x|grnchain/s1/4/y/b3 express-transport-belt 77,19 N net=grnchain/s1/4/x|grnchain/s1/4/y
+e ~grnchain/s1/4/x|grnchain/s1/4/y/i0 bulk-inserter 78,21 W net=grnchain/s1/4/x+grnchain/s1/4/y
+e ~grnchain/s1/5/o/b0 express-transport-belt 84,15 S net=grnchain/s1/5/o
+e ~grnchain/s1/5/o/b1 express-transport-belt 84,16 S net=grnchain/s1/5/o
+e ~grnchain/s1/5/o/b2 express-transport-belt 84,17 S net=grnchain/s1/5/o
+e ~grnchain/s1/5/o/b3 express-transport-belt 84,18 S net=grnchain/s1/5/o
+e ~grnchain/s1/5/o/i0 long-handed-inserter 82,15 W net=grnchain/s1/5/o
+e ~grnchain/s1/5/x|grnchain/s1/5/y/b0 express-transport-belt 77,18 N net=grnchain/s1/5/x|grnchain/s1/5/y
+e ~grnchain/s1/5/x|grnchain/s1/5/y/b1 express-transport-belt 77,17 N net=grnchain/s1/5/x|grnchain/s1/5/y
+e ~grnchain/s1/5/x|grnchain/s1/5/y/b2 express-transport-belt 77,16 N net=grnchain/s1/5/x|grnchain/s1/5/y
+e ~grnchain/s1/5/x|grnchain/s1/5/y/b3 express-transport-belt 77,15 N net=grnchain/s1/5/x|grnchain/s1/5/y
+e ~grnchain/s1/5/x|grnchain/s1/5/y/i0 bulk-inserter 78,17 W net=grnchain/s1/5/x+grnchain/s1/5/y
+e ~grnchain/s1/6/o/b0 express-transport-belt 84,11 S net=grnchain/s1/6/o
+e ~grnchain/s1/6/o/b1 express-transport-belt 84,12 S net=grnchain/s1/6/o
+e ~grnchain/s1/6/o/b2 express-transport-belt 84,13 S net=grnchain/s1/6/o
+e ~grnchain/s1/6/o/b3 express-transport-belt 84,14 S net=grnchain/s1/6/o
+e ~grnchain/s1/6/o/i0 long-handed-inserter 82,11 W net=grnchain/s1/6/o
+e ~grnchain/s1/6/x|grnchain/s1/6/y/b0 express-transport-belt 77,14 N net=grnchain/s1/6/x|grnchain/s1/6/y
+e ~grnchain/s1/6/x|grnchain/s1/6/y/b1 express-transport-belt 77,13 N net=grnchain/s1/6/x|grnchain/s1/6/y
+e ~grnchain/s1/6/x|grnchain/s1/6/y/b2 express-transport-belt 77,12 N net=grnchain/s1/6/x|grnchain/s1/6/y
+e ~grnchain/s1/6/x|grnchain/s1/6/y/b3 express-transport-belt 77,11 N net=grnchain/s1/6/x|grnchain/s1/6/y
+e ~grnchain/s1/6/x|grnchain/s1/6/y/i0 bulk-inserter 78,13 W net=grnchain/s1/6/x+grnchain/s1/6/y
+e ~grnchain/s2/0/o/b0 express-transport-belt 95,35 S net=grnchain/s2/0/o
+e ~grnchain/s2/0/o/b1 express-transport-belt 95,36 S net=grnchain/s2/0/o
+e ~grnchain/s2/0/o/b2 express-transport-belt 95,37 S net=grnchain/s2/0/o
+e ~grnchain/s2/0/o/b3 express-transport-belt 95,38 S net=grnchain/s2/0/o
+e ~grnchain/s2/0/o/i0 long-handed-inserter 93,35 W net=grnchain/s2/0/o
+e ~grnchain/s2/0/x|grnchain/s2/0/y/b0 express-transport-belt 88,38 N net=grnchain/s2/0/x|grnchain/s2/0/y
+e ~grnchain/s2/0/x|grnchain/s2/0/y/b1 express-transport-belt 88,37 N net=grnchain/s2/0/x|grnchain/s2/0/y
+e ~grnchain/s2/0/x|grnchain/s2/0/y/b2 express-transport-belt 88,36 N net=grnchain/s2/0/x|grnchain/s2/0/y
+e ~grnchain/s2/0/x|grnchain/s2/0/y/b3 express-transport-belt 88,35 N net=grnchain/s2/0/x|grnchain/s2/0/y
+e ~grnchain/s2/0/x|grnchain/s2/0/y/i0 bulk-inserter 89,37 W net=grnchain/s2/0/x+grnchain/s2/0/y
+e ~grnchain/s2/1/o/b0 express-transport-belt 95,31 S net=grnchain/s2/1/o
+e ~grnchain/s2/1/o/b1 express-transport-belt 95,32 S net=grnchain/s2/1/o
+e ~grnchain/s2/1/o/b2 express-transport-belt 95,33 S net=grnchain/s2/1/o
+e ~grnchain/s2/1/o/b3 express-transport-belt 95,34 S net=grnchain/s2/1/o
+e ~grnchain/s2/1/o/i0 long-handed-inserter 93,31 W net=grnchain/s2/1/o
+e ~grnchain/s2/1/x|grnchain/s2/1/y/b0 express-transport-belt 88,34 N net=grnchain/s2/1/x|grnchain/s2/1/y
+e ~grnchain/s2/1/x|grnchain/s2/1/y/b1 express-transport-belt 88,33 N net=grnchain/s2/1/x|grnchain/s2/1/y
+e ~grnchain/s2/1/x|grnchain/s2/1/y/b2 express-transport-belt 88,32 N net=grnchain/s2/1/x|grnchain/s2/1/y
+e ~grnchain/s2/1/x|grnchain/s2/1/y/b3 express-transport-belt 88,31 N net=grnchain/s2/1/x|grnchain/s2/1/y
+e ~grnchain/s2/1/x|grnchain/s2/1/y/i0 bulk-inserter 89,33 W net=grnchain/s2/1/x+grnchain/s2/1/y
+e ~grnchain/s2/2/o/b0 express-transport-belt 95,27 S net=grnchain/s2/2/o
+e ~grnchain/s2/2/o/b1 express-transport-belt 95,28 S net=grnchain/s2/2/o
+e ~grnchain/s2/2/o/b2 express-transport-belt 95,29 S net=grnchain/s2/2/o
+e ~grnchain/s2/2/o/b3 express-transport-belt 95,30 S net=grnchain/s2/2/o
+e ~grnchain/s2/2/o/i0 long-handed-inserter 93,27 W net=grnchain/s2/2/o
+e ~grnchain/s2/2/x|grnchain/s2/2/y/b0 express-transport-belt 88,30 N net=grnchain/s2/2/x|grnchain/s2/2/y
+e ~grnchain/s2/2/x|grnchain/s2/2/y/b1 express-transport-belt 88,29 N net=grnchain/s2/2/x|grnchain/s2/2/y
+e ~grnchain/s2/2/x|grnchain/s2/2/y/b2 express-transport-belt 88,28 N net=grnchain/s2/2/x|grnchain/s2/2/y
+e ~grnchain/s2/2/x|grnchain/s2/2/y/b3 express-transport-belt 88,27 N net=grnchain/s2/2/x|grnchain/s2/2/y
+e ~grnchain/s2/2/x|grnchain/s2/2/y/i0 bulk-inserter 89,29 W net=grnchain/s2/2/x+grnchain/s2/2/y
+e ~grnchain/s2/3/o/b0 express-transport-belt 95,23 S net=grnchain/s2/3/o
+e ~grnchain/s2/3/o/b1 express-transport-belt 95,24 S net=grnchain/s2/3/o
+e ~grnchain/s2/3/o/b2 express-transport-belt 95,25 S net=grnchain/s2/3/o
+e ~grnchain/s2/3/o/b3 express-transport-belt 95,26 S net=grnchain/s2/3/o
+e ~grnchain/s2/3/o/i0 long-handed-inserter 93,23 W net=grnchain/s2/3/o
+e ~grnchain/s2/3/x|grnchain/s2/3/y/b0 express-transport-belt 88,26 N net=grnchain/s2/3/x|grnchain/s2/3/y
+e ~grnchain/s2/3/x|grnchain/s2/3/y/b1 express-transport-belt 88,25 N net=grnchain/s2/3/x|grnchain/s2/3/y
+e ~grnchain/s2/3/x|grnchain/s2/3/y/b2 express-transport-belt 88,24 N net=grnchain/s2/3/x|grnchain/s2/3/y
+e ~grnchain/s2/3/x|grnchain/s2/3/y/b3 express-transport-belt 88,23 N net=grnchain/s2/3/x|grnchain/s2/3/y
+e ~grnchain/s2/3/x|grnchain/s2/3/y/i0 bulk-inserter 89,25 W net=grnchain/s2/3/x+grnchain/s2/3/y
+e ~grnchain/s2/4/o/b0 express-transport-belt 95,19 S net=grnchain/s2/4/o
+e ~grnchain/s2/4/o/b1 express-transport-belt 95,20 S net=grnchain/s2/4/o
+e ~grnchain/s2/4/o/b2 express-transport-belt 95,21 S net=grnchain/s2/4/o
+e ~grnchain/s2/4/o/b3 express-transport-belt 95,22 S net=grnchain/s2/4/o
+e ~grnchain/s2/4/o/i0 long-handed-inserter 93,19 W net=grnchain/s2/4/o
+e ~grnchain/s2/4/x|grnchain/s2/4/y/b0 express-transport-belt 88,22 N net=grnchain/s2/4/x|grnchain/s2/4/y
+e ~grnchain/s2/4/x|grnchain/s2/4/y/b1 express-transport-belt 88,21 N net=grnchain/s2/4/x|grnchain/s2/4/y
+e ~grnchain/s2/4/x|grnchain/s2/4/y/b2 express-transport-belt 88,20 N net=grnchain/s2/4/x|grnchain/s2/4/y
+e ~grnchain/s2/4/x|grnchain/s2/4/y/b3 express-transport-belt 88,19 N net=grnchain/s2/4/x|grnchain/s2/4/y
+e ~grnchain/s2/4/x|grnchain/s2/4/y/i0 bulk-inserter 89,21 W net=grnchain/s2/4/x+grnchain/s2/4/y
+e ~grnchain/s2/5/o/b0 express-transport-belt 95,15 S net=grnchain/s2/5/o
+e ~grnchain/s2/5/o/b1 express-transport-belt 95,16 S net=grnchain/s2/5/o
+e ~grnchain/s2/5/o/b2 express-transport-belt 95,17 S net=grnchain/s2/5/o
+e ~grnchain/s2/5/o/b3 express-transport-belt 95,18 S net=grnchain/s2/5/o
+e ~grnchain/s2/5/o/i0 long-handed-inserter 93,15 W net=grnchain/s2/5/o
+e ~grnchain/s2/5/x|grnchain/s2/5/y/b0 express-transport-belt 88,18 N net=grnchain/s2/5/x|grnchain/s2/5/y
+e ~grnchain/s2/5/x|grnchain/s2/5/y/b1 express-transport-belt 88,17 N net=grnchain/s2/5/x|grnchain/s2/5/y
+e ~grnchain/s2/5/x|grnchain/s2/5/y/b2 express-transport-belt 88,16 N net=grnchain/s2/5/x|grnchain/s2/5/y
+e ~grnchain/s2/5/x|grnchain/s2/5/y/b3 express-transport-belt 88,15 N net=grnchain/s2/5/x|grnchain/s2/5/y
+e ~grnchain/s2/5/x|grnchain/s2/5/y/i0 bulk-inserter 89,17 W net=grnchain/s2/5/x+grnchain/s2/5/y
+e ~grnchain/s2/6/o/b0 express-transport-belt 95,11 S net=grnchain/s2/6/o
+e ~grnchain/s2/6/o/b1 express-transport-belt 95,12 S net=grnchain/s2/6/o
+e ~grnchain/s2/6/o/b2 express-transport-belt 95,13 S net=grnchain/s2/6/o
+e ~grnchain/s2/6/o/b3 express-transport-belt 95,14 S net=grnchain/s2/6/o
+e ~grnchain/s2/6/o/i0 long-handed-inserter 93,11 W net=grnchain/s2/6/o
+e ~grnchain/s2/6/x|grnchain/s2/6/y/b0 express-transport-belt 88,14 N net=grnchain/s2/6/x|grnchain/s2/6/y
+e ~grnchain/s2/6/x|grnchain/s2/6/y/b1 express-transport-belt 88,13 N net=grnchain/s2/6/x|grnchain/s2/6/y
+e ~grnchain/s2/6/x|grnchain/s2/6/y/b2 express-transport-belt 88,12 N net=grnchain/s2/6/x|grnchain/s2/6/y
+e ~grnchain/s2/6/x|grnchain/s2/6/y/b3 express-transport-belt 88,11 N net=grnchain/s2/6/x|grnchain/s2/6/y
+e ~grnchain/s2/6/x|grnchain/s2/6/y/i0 bulk-inserter 89,13 W net=grnchain/s2/6/x+grnchain/s2/6/y
+e ~grnchain/tb/0/fe/b0 express-transport-belt 67,38 N net=grnchain/tb/0/fe
+e ~grnchain/tb/0/fe/b1 express-transport-belt 67,37 N net=grnchain/tb/0/fe
+e ~grnchain/tb/0/fe/b2 express-transport-belt 67,36 N net=grnchain/tb/0/fe
+e ~grnchain/tb/0/fe/b3 express-transport-belt 67,35 N net=grnchain/tb/0/fe
+e ~grnchain/tb/0/fe/b4 express-transport-belt 67,34 N net=grnchain/tb/0/fe
+e ~grnchain/tb/0/fe/b5 express-transport-belt 67,33 N net=grnchain/tb/0/fe
+e ~grnchain/tb/0/fe/b6 express-transport-belt 67,32 N net=grnchain/tb/0/fe
+e ~grnchain/tb/0/fe/i0 bulk-inserter 68,34 W net=grnchain/tb/0/fe
+e ~grnchain/tb/0/fe/i1 bulk-inserter 68,38 W net=grnchain/tb/0/fe
+e ~grnchain/tb/0/k/i0 bulk-inserter 69,35 N net=grnchain/tb/0/k
+e ~grnchain/tb/0/o/b0 express-transport-belt 73,32 S net=grnchain/tb/0/o
+e ~grnchain/tb/0/o/b1 express-transport-belt 73,33 S net=grnchain/tb/0/o
+e ~grnchain/tb/0/o/b2 express-transport-belt 73,34 S net=grnchain/tb/0/o
+e ~grnchain/tb/0/o/b3 express-transport-belt 73,35 S net=grnchain/tb/0/o
+e ~grnchain/tb/0/o/b4 express-transport-belt 73,36 S net=grnchain/tb/0/o
+e ~grnchain/tb/0/o/b5 express-transport-belt 73,37 S net=grnchain/tb/0/o
+e ~grnchain/tb/0/o/b6 express-transport-belt 73,38 S net=grnchain/tb/0/o
+e ~grnchain/tb/0/o/i0 bulk-inserter 72,36 W net=grnchain/tb/0/o

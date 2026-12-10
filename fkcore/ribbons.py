@@ -39,7 +39,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from . import fkp as fkpmod
+from . import centres as fkpmod
 from .steiner import DX, DY, ribbon as _search, _cross
 from .tiers import TIERS, tier_of
 

@@ -1,4 +1,4 @@
-fkp 1 factory redchain
+fkp 2 factory redchain
 size 58x48
 inst redchain RedChain at 4,4 rot 0 sig 8a0686796b
 inst redchain/cu/0 FurnB ore=copper-ore plate=copper-plate at 24,36 rot 0 sig c83c34f6f1
@@ -183,520 +183,520 @@ port redchain/s2/2.in_in at 3,10 dir N lane LR items iron-plate|copper-plate
 port redchain/s2/2.in_out at 3,0 dir N lane LR items iron-plate|copper-plate
 port redchain/s2/2.r_in at 9,0 dir S lane R items automation-science-pack
 port redchain/s2/2.r_out at 9,10 dir S lane R items automation-science-pack
-e power/p0 medium-electric-pole 40.5,9.5
-e power/p1 medium-electric-pole 50.5,9.5
-e power/p2 medium-electric-pole 38.5,11.5
-e power/p3 medium-electric-pole 48.5,11.5
-e power/p4 medium-electric-pole 50.5,13.5
-e power/p5 medium-electric-pole 42.5,15.5
-e power/p6 medium-electric-pole 38.5,18.5
-e power/p7 medium-electric-pole 50.5,20.5
-e power/p8 medium-electric-pole 28.5,21.5
-e power/p9 medium-electric-pole 38.5,22.5
-e power/p10 medium-electric-pole 48.5,22.5
-e power/p11 medium-electric-pole 8.5,24.5
-e power/p12 medium-electric-pole 18.5,24.5
-e power/p13 medium-electric-pole 28.5,24.5
-e power/p14 medium-electric-pole 35.5,24.5
-e power/p15 medium-electric-pole 50.5,24.5
-e power/p16 medium-electric-pole 12.5,26.5
-e power/p17 medium-electric-pole 22.5,26.5
-e power/p18 medium-electric-pole 8.5,27.5
-e power/p19 medium-electric-pole 18.5,27.5
-e power/p20 medium-electric-pole 28.5,27.5
-e power/p21 medium-electric-pole 42.5,27.5
-e power/p22 medium-electric-pole 32.5,28.5
-e power/p23 medium-electric-pole 8.5,30.5
-e power/p24 medium-electric-pole 18.5,30.5
-e power/p25 medium-electric-pole 28.5,30.5
-e power/p26 medium-electric-pole 12.5,31.5
-e power/p27 medium-electric-pole 22.5,31.5
-e power/p28 medium-electric-pole 50.5,31.5
-e power/p29 medium-electric-pole 8.5,33.5
-e power/p30 medium-electric-pole 18.5,33.5
-e power/p31 medium-electric-pole 28.5,33.5
-e power/p32 medium-electric-pole 38.5,33.5
-e power/p33 medium-electric-pole 48.5,33.5
-e power/p34 medium-electric-pole 12.5,34.5
-e power/p35 medium-electric-pole 22.5,34.5
-e power/p36 medium-electric-pole 35.5,35.5
-e power/p37 medium-electric-pole 45.5,35.5
-e power/p38 medium-electric-pole 50.5,35.5
-e power/p39 medium-electric-pole 8.5,36.5
-e power/p40 medium-electric-pole 18.5,36.5
-e power/p41 medium-electric-pole 28.5,36.5
-e redchain/cu/0/b/m0 beacon 25.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/cu/0/f/m0 electric-furnace 30.5,37.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/cu/1/b/m0 beacon 25.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/cu/1/f/m0 electric-furnace 30.5,34.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/cu/2/b/m0 beacon 25.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/cu/2/f/m0 electric-furnace 30.5,31.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/cu/3/b/m0 beacon 25.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/cu/3/f/m0 electric-furnace 30.5,28.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/cu/4/b/m0 beacon 25.5,25.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/cu/4/f/m0 electric-furnace 30.5,25.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/cu/5/b/m0 beacon 25.5,22.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/cu/5/f/m0 electric-furnace 30.5,22.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/fea/0/b/m0 beacon 5.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/fea/0/f/m0 electric-furnace 10.5,37.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/fea/1/b/m0 beacon 5.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/fea/1/f/m0 electric-furnace 10.5,34.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/fea/2/b/m0 beacon 5.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/fea/2/f/m0 electric-furnace 10.5,31.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/fea/3/b/m0 beacon 5.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/fea/3/f/m0 electric-furnace 10.5,28.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/fea/4/b/m0 beacon 5.5,25.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/fea/4/f/m0 electric-furnace 10.5,25.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/feb/0/b/m0 beacon 15.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/feb/0/f/m0 electric-furnace 20.5,37.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/feb/1/b/m0 beacon 15.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/feb/1/f/m0 electric-furnace 20.5,34.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/feb/2/b/m0 beacon 15.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/feb/2/f/m0 electric-furnace 20.5,31.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/feb/3/b/m0 beacon 15.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/feb/3/f/m0 electric-furnace 20.5,28.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/feb/4/b/m0 beacon 15.5,25.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/feb/4/f/m0 electric-furnace 20.5,25.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e redchain/s1/0/b1/m0 beacon 35.5,29.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s1/0/b2/m0 beacon 35.5,33.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s1/0/b3/m0 beacon 35.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s1/0/g/m0 assembling-machine-3 40.5,33.5 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s1/0/p1/m0 assembling-machine-3 40.5,29.5 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s1/0/p2/m0 assembling-machine-3 40.5,37.5 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s1/1/b1/m0 beacon 35.5,18.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s1/1/b2/m0 beacon 35.5,22.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s1/1/b3/m0 beacon 35.5,26.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s1/1/g/m0 assembling-machine-3 40.5,22.5 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s1/1/p1/m0 assembling-machine-3 40.5,18.5 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s1/1/p2/m0 assembling-machine-3 40.5,26.5 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s1/2/b1/m0 beacon 35.5,7.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s1/2/b2/m0 beacon 35.5,11.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s1/2/b3/m0 beacon 35.5,15.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s1/2/g/m0 assembling-machine-3 40.5,11.5 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s1/2/p1/m0 assembling-machine-3 40.5,7.5 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s1/2/p2/m0 assembling-machine-3 40.5,15.5 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s2/0/b1/m0 beacon 45.5,29.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s2/0/b2/m0 beacon 45.5,33.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s2/0/b3/m0 beacon 45.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s2/0/g/m0 assembling-machine-3 50.5,33.5 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s2/0/p1/m0 assembling-machine-3 50.5,29.5 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s2/0/p2/m0 assembling-machine-3 50.5,37.5 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s2/1/b1/m0 beacon 45.5,18.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s2/1/b2/m0 beacon 45.5,22.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s2/1/b3/m0 beacon 45.5,26.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s2/1/g/m0 assembling-machine-3 50.5,22.5 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s2/1/p1/m0 assembling-machine-3 50.5,18.5 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s2/1/p2/m0 assembling-machine-3 50.5,26.5 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s2/2/b1/m0 beacon 45.5,7.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s2/2/b2/m0 beacon 45.5,11.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s2/2/b3/m0 beacon 45.5,15.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e redchain/s2/2/g/m0 assembling-machine-3 50.5,11.5 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s2/2/p1/m0 assembling-machine-3 50.5,7.5 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e redchain/s2/2/p2/m0 assembling-machine-3 50.5,15.5 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e ~redchain/cu/0/o/b0 express-transport-belt 27.5,38.5 N net=redchain/cu/0/o
-e ~redchain/cu/0/o/b1 express-transport-belt 27.5,37.5 N net=redchain/cu/0/o
-e ~redchain/cu/0/o/b2 express-transport-belt 27.5,36.5 N net=redchain/cu/0/o
-e ~redchain/cu/0/o/i0 bulk-inserter 28.5,38.5 W net=redchain/cu/0/o
-e ~redchain/cu/0/p/b0 express-transport-belt 33.5,36.5 S net=redchain/cu/0/p
-e ~redchain/cu/0/p/b1 express-transport-belt 33.5,37.5 S net=redchain/cu/0/p
-e ~redchain/cu/0/p/b2 express-transport-belt 33.5,38.5 S net=redchain/cu/0/p
-e ~redchain/cu/0/p/i0 bulk-inserter 32.5,36.5 W net=redchain/cu/0/p
-e ~redchain/cu/1/o/b0 express-transport-belt 27.5,35.5 N net=redchain/cu/1/o
-e ~redchain/cu/1/o/b1 express-transport-belt 27.5,34.5 N net=redchain/cu/1/o
-e ~redchain/cu/1/o/b2 express-transport-belt 27.5,33.5 N net=redchain/cu/1/o
-e ~redchain/cu/1/o/i0 bulk-inserter 28.5,35.5 W net=redchain/cu/1/o
-e ~redchain/cu/1/p/b0 express-transport-belt 33.5,33.5 S net=redchain/cu/1/p
-e ~redchain/cu/1/p/b1 express-transport-belt 33.5,34.5 S net=redchain/cu/1/p
-e ~redchain/cu/1/p/b2 express-transport-belt 33.5,35.5 S net=redchain/cu/1/p
-e ~redchain/cu/1/p/i0 bulk-inserter 32.5,33.5 W net=redchain/cu/1/p
-e ~redchain/cu/2/o/b0 express-transport-belt 27.5,32.5 N net=redchain/cu/2/o
-e ~redchain/cu/2/o/b1 express-transport-belt 27.5,31.5 N net=redchain/cu/2/o
-e ~redchain/cu/2/o/b2 express-transport-belt 27.5,30.5 N net=redchain/cu/2/o
-e ~redchain/cu/2/o/i0 bulk-inserter 28.5,32.5 W net=redchain/cu/2/o
-e ~redchain/cu/2/p/b0 express-transport-belt 33.5,30.5 S net=redchain/cu/2/p
-e ~redchain/cu/2/p/b1 express-transport-belt 33.5,31.5 S net=redchain/cu/2/p
-e ~redchain/cu/2/p/b2 express-transport-belt 33.5,32.5 S net=redchain/cu/2/p
-e ~redchain/cu/2/p/i0 bulk-inserter 32.5,30.5 W net=redchain/cu/2/p
-e ~redchain/cu/3/o/b0 express-transport-belt 27.5,29.5 N net=redchain/cu/3/o
-e ~redchain/cu/3/o/b1 express-transport-belt 27.5,28.5 N net=redchain/cu/3/o
-e ~redchain/cu/3/o/b2 express-transport-belt 27.5,27.5 N net=redchain/cu/3/o
-e ~redchain/cu/3/o/i0 bulk-inserter 28.5,29.5 W net=redchain/cu/3/o
-e ~redchain/cu/3/p/b0 express-transport-belt 33.5,27.5 S net=redchain/cu/3/p
-e ~redchain/cu/3/p/b1 express-transport-belt 33.5,28.5 S net=redchain/cu/3/p
-e ~redchain/cu/3/p/b2 express-transport-belt 33.5,29.5 S net=redchain/cu/3/p
-e ~redchain/cu/3/p/i0 bulk-inserter 32.5,27.5 W net=redchain/cu/3/p
-e ~redchain/cu/4/o/b0 express-transport-belt 27.5,26.5 N net=redchain/cu/4/o
-e ~redchain/cu/4/o/b1 express-transport-belt 27.5,25.5 N net=redchain/cu/4/o
-e ~redchain/cu/4/o/b2 express-transport-belt 27.5,24.5 N net=redchain/cu/4/o
-e ~redchain/cu/4/o/i0 bulk-inserter 28.5,26.5 W net=redchain/cu/4/o
-e ~redchain/cu/4/p/b0 express-transport-belt 33.5,24.5 S net=redchain/cu/4/p
-e ~redchain/cu/4/p/b1 express-transport-belt 33.5,25.5 S net=redchain/cu/4/p
-e ~redchain/cu/4/p/b2 express-transport-belt 33.5,26.5 S net=redchain/cu/4/p
-e ~redchain/cu/4/p/i0 bulk-inserter 32.5,24.5 W net=redchain/cu/4/p
-e ~redchain/cu/5/o/b0 express-transport-belt 27.5,23.5 N net=redchain/cu/5/o
-e ~redchain/cu/5/o/b1 express-transport-belt 27.5,22.5 N net=redchain/cu/5/o
-e ~redchain/cu/5/o/b2 express-transport-belt 27.5,21.5 N net=redchain/cu/5/o
-e ~redchain/cu/5/o/i0 bulk-inserter 28.5,23.5 W net=redchain/cu/5/o
-e ~redchain/cu/5/p/b0 express-transport-belt 33.5,21.5 S net=redchain/cu/5/p
-e ~redchain/cu/5/p/b1 express-transport-belt 33.5,22.5 S net=redchain/cu/5/p
-e ~redchain/cu/5/p/b2 express-transport-belt 33.5,23.5 S net=redchain/cu/5/p
-e ~redchain/cu/5/p/i0 bulk-inserter 32.5,21.5 W net=redchain/cu/5/p
-e ~redchain/cu_/b0 express-transport-belt 27.5,47.5 N net=redchain/cu_
-e ~redchain/cu_/b1 express-transport-belt 27.5,46.5 N net=redchain/cu_
-e ~redchain/cu_/b2 express-transport-belt 27.5,45.5 N net=redchain/cu_
-e ~redchain/cu_/u0 express-underground-belt 27.5,44.5 N net=redchain/cu_ ug=in
-e ~redchain/cu_/u1 express-underground-belt 27.5,39.5 N net=redchain/cu_ ug=out
-e ~redchain/fe/b0 express-transport-belt 7.5,47.5 N net=redchain/fe
-e ~redchain/fe/b1 express-transport-belt 7.5,46.5 N net=redchain/fe
-e ~redchain/fe/b2 express-transport-belt 7.5,45.5 N net=redchain/fe
-e ~redchain/fe/b3 express-transport-belt 7.5,44.5 N net=redchain/fe
-e ~redchain/fe/b4 express-transport-belt 7.5,43.5 N net=redchain/fe
-e ~redchain/fe/b5 express-transport-belt 7.5,42.5 N net=redchain/fe
-e ~redchain/fe/b6 express-transport-belt 7.5,41.5 N net=redchain/fe
-e ~redchain/fe/b7 express-transport-belt 8.5,39.5 E net=redchain/fe
-e ~redchain/fe/b8 express-transport-belt 9.5,39.5 E net=redchain/fe
-e ~redchain/fe/b9 express-transport-belt 10.5,39.5 E net=redchain/fe
-e ~redchain/fe/b10 express-transport-belt 17.5,39.5 N net=redchain/fe
-e ~redchain/fe/b11 express-transport-belt 7.5,39.5 N net=redchain/fe
-e ~redchain/fe/s0 express-splitter 8,40.5 N net=redchain/fe
-e ~redchain/fe/u0 express-underground-belt 11.5,39.5 E net=redchain/fe ug=in
-e ~redchain/fe/u1 express-underground-belt 16.5,39.5 E net=redchain/fe ug=out
-e ~redchain/fea/0/o/b0 express-transport-belt 7.5,38.5 N net=redchain/fea/0/o
-e ~redchain/fea/0/o/b1 express-transport-belt 7.5,37.5 N net=redchain/fea/0/o
-e ~redchain/fea/0/o/b2 express-transport-belt 7.5,36.5 N net=redchain/fea/0/o
-e ~redchain/fea/0/o/i0 bulk-inserter 8.5,38.5 W net=redchain/fea/0/o
-e ~redchain/fea/0/p/b0 express-transport-belt 13.5,36.5 S net=redchain/fea/0/p
-e ~redchain/fea/0/p/b1 express-transport-belt 13.5,37.5 S net=redchain/fea/0/p
-e ~redchain/fea/0/p/b2 express-transport-belt 13.5,38.5 S net=redchain/fea/0/p
-e ~redchain/fea/0/p/i0 bulk-inserter 12.5,36.5 W net=redchain/fea/0/p
-e ~redchain/fea/1/o/b0 express-transport-belt 7.5,35.5 N net=redchain/fea/1/o
-e ~redchain/fea/1/o/b1 express-transport-belt 7.5,34.5 N net=redchain/fea/1/o
-e ~redchain/fea/1/o/b2 express-transport-belt 7.5,33.5 N net=redchain/fea/1/o
-e ~redchain/fea/1/o/i0 bulk-inserter 8.5,35.5 W net=redchain/fea/1/o
-e ~redchain/fea/1/p/b0 express-transport-belt 13.5,33.5 S net=redchain/fea/1/p
-e ~redchain/fea/1/p/b1 express-transport-belt 13.5,34.5 S net=redchain/fea/1/p
-e ~redchain/fea/1/p/b2 express-transport-belt 13.5,35.5 S net=redchain/fea/1/p
-e ~redchain/fea/1/p/i0 bulk-inserter 12.5,33.5 W net=redchain/fea/1/p
-e ~redchain/fea/2/o/b0 express-transport-belt 7.5,32.5 N net=redchain/fea/2/o
-e ~redchain/fea/2/o/b1 express-transport-belt 7.5,31.5 N net=redchain/fea/2/o
-e ~redchain/fea/2/o/b2 express-transport-belt 7.5,30.5 N net=redchain/fea/2/o
-e ~redchain/fea/2/o/i0 bulk-inserter 8.5,32.5 W net=redchain/fea/2/o
-e ~redchain/fea/2/p/b0 express-transport-belt 13.5,30.5 S net=redchain/fea/2/p
-e ~redchain/fea/2/p/b1 express-transport-belt 13.5,31.5 S net=redchain/fea/2/p
-e ~redchain/fea/2/p/b2 express-transport-belt 13.5,32.5 S net=redchain/fea/2/p
-e ~redchain/fea/2/p/i0 bulk-inserter 12.5,30.5 W net=redchain/fea/2/p
-e ~redchain/fea/3/o/b0 express-transport-belt 7.5,29.5 N net=redchain/fea/3/o
-e ~redchain/fea/3/o/b1 express-transport-belt 7.5,28.5 N net=redchain/fea/3/o
-e ~redchain/fea/3/o/b2 express-transport-belt 7.5,27.5 N net=redchain/fea/3/o
-e ~redchain/fea/3/o/i0 bulk-inserter 8.5,29.5 W net=redchain/fea/3/o
-e ~redchain/fea/3/p/b0 express-transport-belt 13.5,27.5 S net=redchain/fea/3/p
-e ~redchain/fea/3/p/b1 express-transport-belt 13.5,28.5 S net=redchain/fea/3/p
-e ~redchain/fea/3/p/b2 express-transport-belt 13.5,29.5 S net=redchain/fea/3/p
-e ~redchain/fea/3/p/i0 bulk-inserter 12.5,27.5 W net=redchain/fea/3/p
-e ~redchain/fea/4/o/b0 express-transport-belt 7.5,26.5 N net=redchain/fea/4/o
-e ~redchain/fea/4/o/b1 express-transport-belt 7.5,25.5 N net=redchain/fea/4/o
-e ~redchain/fea/4/o/b2 express-transport-belt 7.5,24.5 N net=redchain/fea/4/o
-e ~redchain/fea/4/o/i0 bulk-inserter 8.5,26.5 W net=redchain/fea/4/o
-e ~redchain/fea/4/p/b0 express-transport-belt 13.5,24.5 S net=redchain/fea/4/p
-e ~redchain/fea/4/p/b1 express-transport-belt 13.5,25.5 S net=redchain/fea/4/p
-e ~redchain/fea/4/p/b2 express-transport-belt 13.5,26.5 S net=redchain/fea/4/p
-e ~redchain/fea/4/p/i0 bulk-inserter 12.5,24.5 W net=redchain/fea/4/p
-e ~redchain/feb/0/o/b0 express-transport-belt 17.5,38.5 N net=redchain/feb/0/o
-e ~redchain/feb/0/o/b1 express-transport-belt 17.5,37.5 N net=redchain/feb/0/o
-e ~redchain/feb/0/o/b2 express-transport-belt 17.5,36.5 N net=redchain/feb/0/o
-e ~redchain/feb/0/o/i0 bulk-inserter 18.5,38.5 W net=redchain/feb/0/o
-e ~redchain/feb/0/p/b0 express-transport-belt 23.5,36.5 S net=redchain/feb/0/p
-e ~redchain/feb/0/p/b1 express-transport-belt 23.5,37.5 S net=redchain/feb/0/p
-e ~redchain/feb/0/p/b2 express-transport-belt 23.5,38.5 S net=redchain/feb/0/p
-e ~redchain/feb/0/p/i0 bulk-inserter 22.5,36.5 W net=redchain/feb/0/p
-e ~redchain/feb/1/o/b0 express-transport-belt 17.5,35.5 N net=redchain/feb/1/o
-e ~redchain/feb/1/o/b1 express-transport-belt 17.5,34.5 N net=redchain/feb/1/o
-e ~redchain/feb/1/o/b2 express-transport-belt 17.5,33.5 N net=redchain/feb/1/o
-e ~redchain/feb/1/o/i0 bulk-inserter 18.5,35.5 W net=redchain/feb/1/o
-e ~redchain/feb/1/p/b0 express-transport-belt 23.5,33.5 S net=redchain/feb/1/p
-e ~redchain/feb/1/p/b1 express-transport-belt 23.5,34.5 S net=redchain/feb/1/p
-e ~redchain/feb/1/p/b2 express-transport-belt 23.5,35.5 S net=redchain/feb/1/p
-e ~redchain/feb/1/p/i0 bulk-inserter 22.5,33.5 W net=redchain/feb/1/p
-e ~redchain/feb/2/o/b0 express-transport-belt 17.5,32.5 N net=redchain/feb/2/o
-e ~redchain/feb/2/o/b1 express-transport-belt 17.5,31.5 N net=redchain/feb/2/o
-e ~redchain/feb/2/o/b2 express-transport-belt 17.5,30.5 N net=redchain/feb/2/o
-e ~redchain/feb/2/o/i0 bulk-inserter 18.5,32.5 W net=redchain/feb/2/o
-e ~redchain/feb/2/p/b0 express-transport-belt 23.5,30.5 S net=redchain/feb/2/p
-e ~redchain/feb/2/p/b1 express-transport-belt 23.5,31.5 S net=redchain/feb/2/p
-e ~redchain/feb/2/p/b2 express-transport-belt 23.5,32.5 S net=redchain/feb/2/p
-e ~redchain/feb/2/p/i0 bulk-inserter 22.5,30.5 W net=redchain/feb/2/p
-e ~redchain/feb/3/o/b0 express-transport-belt 17.5,29.5 N net=redchain/feb/3/o
-e ~redchain/feb/3/o/b1 express-transport-belt 17.5,28.5 N net=redchain/feb/3/o
-e ~redchain/feb/3/o/b2 express-transport-belt 17.5,27.5 N net=redchain/feb/3/o
-e ~redchain/feb/3/o/i0 bulk-inserter 18.5,29.5 W net=redchain/feb/3/o
-e ~redchain/feb/3/p/b0 express-transport-belt 23.5,27.5 S net=redchain/feb/3/p
-e ~redchain/feb/3/p/b1 express-transport-belt 23.5,28.5 S net=redchain/feb/3/p
-e ~redchain/feb/3/p/b2 express-transport-belt 23.5,29.5 S net=redchain/feb/3/p
-e ~redchain/feb/3/p/i0 bulk-inserter 22.5,27.5 W net=redchain/feb/3/p
-e ~redchain/feb/4/o/b0 express-transport-belt 17.5,26.5 N net=redchain/feb/4/o
-e ~redchain/feb/4/o/b1 express-transport-belt 17.5,25.5 N net=redchain/feb/4/o
-e ~redchain/feb/4/o/b2 express-transport-belt 17.5,24.5 N net=redchain/feb/4/o
-e ~redchain/feb/4/o/i0 bulk-inserter 18.5,26.5 W net=redchain/feb/4/o
-e ~redchain/feb/4/p/b0 express-transport-belt 23.5,24.5 S net=redchain/feb/4/p
-e ~redchain/feb/4/p/b1 express-transport-belt 23.5,25.5 S net=redchain/feb/4/p
-e ~redchain/feb/4/p/b2 express-transport-belt 23.5,26.5 S net=redchain/feb/4/p
-e ~redchain/feb/4/p/i0 bulk-inserter 22.5,24.5 W net=redchain/feb/4/p
-e ~redchain/fep|redchain/cup/b0 express-transport-belt 32.5,40.5 N net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b1 express-transport-belt 32.5,39.5 W net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b2 express-transport-belt 21.5,39.5 S net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b3 express-transport-belt 21.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b4 express-transport-belt 22.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b5 express-transport-belt 23.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b6 express-transport-belt 24.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b7 express-transport-belt 25.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b8 express-transport-belt 26.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b9 express-transport-belt 27.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b10 express-transport-belt 28.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b11 express-transport-belt 29.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b12 express-transport-belt 30.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b13 express-transport-belt 31.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b14 express-transport-belt 32.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b15 express-transport-belt 33.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b16 express-transport-belt 34.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b17 express-transport-belt 35.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b18 express-transport-belt 36.5,43.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b19 express-transport-belt 37.5,43.5 N net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b20 express-transport-belt 37.5,42.5 N net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b21 express-transport-belt 37.5,41.5 N net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b22 express-transport-belt 38.5,39.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b23 express-transport-belt 39.5,39.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b24 express-transport-belt 40.5,39.5 E net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b25 express-transport-belt 47.5,39.5 N net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/b26 express-transport-belt 37.5,39.5 N net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/lb0 express-transport-belt 31.5,40.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb1 express-transport-belt 30.5,40.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb2 express-transport-belt 29.5,40.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb3 express-transport-belt 28.5,40.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb4 express-transport-belt 27.5,40.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb5 express-transport-belt 26.5,40.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb6 express-transport-belt 25.5,40.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb7 express-transport-belt 23.5,41.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb8 express-transport-belt 22.5,41.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb9 express-transport-belt 21.5,41.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb10 express-transport-belt 20.5,41.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb11 express-transport-belt 19.5,41.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb12 express-transport-belt 18.5,41.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb13 express-transport-belt 17.5,41.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb14 express-transport-belt 16.5,41.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb15 express-transport-belt 15.5,41.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb16 express-transport-belt 14.5,41.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb17 express-transport-belt 13.5,41.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb18 express-transport-belt 13.5,40.5 S net=redchain/fep
-e ~redchain/fep|redchain/cup/lb19 express-transport-belt 13.5,39.5 S net=redchain/fep
-e ~redchain/fep|redchain/cup/lb20 express-transport-belt 23.5,40.5 E net=redchain/fep
-e ~redchain/fep|redchain/cup/lb21 express-transport-belt 23.5,39.5 S net=redchain/fep
-e ~redchain/fep|redchain/cup/ls0 express-splitter 24.5,41 E net=redchain/fep
-e ~redchain/fep|redchain/cup/rb0 express-transport-belt 33.5,39.5 S net=redchain/cup
-e ~redchain/fep|redchain/cup/rb1 express-transport-belt 33.5,40.5 W net=redchain/cup
-e ~redchain/fep|redchain/cup/s0 express-splitter 38,40.5 N net=redchain/fep|redchain/cup
-e ~redchain/fep|redchain/cup/u0 express-underground-belt 31.5,39.5 W net=redchain/fep|redchain/cup ug=in
-e ~redchain/fep|redchain/cup/u1 express-underground-belt 26.5,39.5 W net=redchain/fep|redchain/cup ug=out
-e ~redchain/fep|redchain/cup/u2 express-underground-belt 25.5,39.5 W net=redchain/fep|redchain/cup ug=in
-e ~redchain/fep|redchain/cup/u3 express-underground-belt 22.5,39.5 W net=redchain/fep|redchain/cup ug=out
-e ~redchain/fep|redchain/cup/u4 express-underground-belt 21.5,40.5 S net=redchain/fep|redchain/cup ug=in
-e ~redchain/fep|redchain/cup/u5 express-underground-belt 21.5,42.5 S net=redchain/fep|redchain/cup ug=out
-e ~redchain/fep|redchain/cup/u6 express-underground-belt 41.5,39.5 E net=redchain/fep|redchain/cup ug=in
-e ~redchain/fep|redchain/cup/u7 express-underground-belt 46.5,39.5 E net=redchain/fep|redchain/cup ug=out
-e ~redchain/out/b0 express-transport-belt 56.5,47.5 S net=redchain/out
-e ~redchain/out/b1 express-transport-belt 56.5,46.5 S net=redchain/out
-e ~redchain/out/b2 express-transport-belt 56.5,45.5 S net=redchain/out
-e ~redchain/out/b3 express-transport-belt 56.5,44.5 S net=redchain/out
-e ~redchain/out/b4 express-transport-belt 56.5,43.5 S net=redchain/out
-e ~redchain/out/b5 express-transport-belt 56.5,42.5 S net=redchain/out
-e ~redchain/out/b6 express-transport-belt 56.5,41.5 S net=redchain/out
-e ~redchain/out/b7 express-transport-belt 56.5,40.5 S net=redchain/out
-e ~redchain/out/b8 express-transport-belt 56.5,39.5 S net=redchain/out
-e ~redchain/out/b9 express-transport-belt 55.5,39.5 E net=redchain/out
-e ~redchain/out/b10 express-transport-belt 53.5,40.5 E net=redchain/out
-e ~redchain/out/b11 express-transport-belt 52.5,40.5 E net=redchain/out
-e ~redchain/out/b12 express-transport-belt 51.5,40.5 E net=redchain/out
-e ~redchain/out/b13 express-transport-belt 50.5,40.5 E net=redchain/out
-e ~redchain/out/b14 express-transport-belt 49.5,40.5 E net=redchain/out
-e ~redchain/out/b15 express-transport-belt 48.5,40.5 E net=redchain/out
-e ~redchain/out/b16 express-transport-belt 47.5,40.5 E net=redchain/out
-e ~redchain/out/b17 express-transport-belt 46.5,40.5 E net=redchain/out
-e ~redchain/out/b18 express-transport-belt 45.5,40.5 E net=redchain/out
-e ~redchain/out/b19 express-transport-belt 44.5,40.5 E net=redchain/out
-e ~redchain/out/b20 express-transport-belt 43.5,40.5 E net=redchain/out
-e ~redchain/out/b21 express-transport-belt 43.5,39.5 S net=redchain/out
-e ~redchain/out/b22 express-transport-belt 53.5,39.5 E net=redchain/out
-e ~redchain/out/s0 express-splitter 54.5,40 E net=redchain/out
-e ~redchain/s1/0/fe|redchain/s1/0/cu/b0 express-transport-belt 37.5,38.5 N net=redchain/s1/0/fe|redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/b1 express-transport-belt 37.5,37.5 N net=redchain/s1/0/fe|redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/b2 express-transport-belt 37.5,36.5 N net=redchain/s1/0/fe|redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/b3 express-transport-belt 37.5,35.5 N net=redchain/s1/0/fe|redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/b4 express-transport-belt 37.5,34.5 N net=redchain/s1/0/fe|redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/b5 express-transport-belt 37.5,33.5 N net=redchain/s1/0/fe|redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/b6 express-transport-belt 37.5,32.5 N net=redchain/s1/0/fe|redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/b7 express-transport-belt 37.5,31.5 N net=redchain/s1/0/fe|redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/b8 express-transport-belt 37.5,30.5 N net=redchain/s1/0/fe|redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/b9 express-transport-belt 37.5,29.5 N net=redchain/s1/0/fe|redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/b10 express-transport-belt 37.5,28.5 N net=redchain/s1/0/fe|redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/i0 bulk-inserter 38.5,34.5 W net=redchain/s1/0/fe+redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/i1 bulk-inserter 38.5,30.5 W net=redchain/s1/0/fe+redchain/s1/0/cu
-e ~redchain/s1/0/fe|redchain/s1/0/cu/i2 bulk-inserter 38.5,38.5 W net=redchain/s1/0/fe+redchain/s1/0/cu
-e ~redchain/s1/0/k/i0 bulk-inserter 39.5,31.5 S net=redchain/s1/0/k
-e ~redchain/s1/0/k/i1 bulk-inserter 39.5,35.5 N net=redchain/s1/0/k
-e ~redchain/s1/0/r/b0 express-transport-belt 43.5,28.5 S net=redchain/s1/0/r
-e ~redchain/s1/0/r/b1 express-transport-belt 43.5,29.5 S net=redchain/s1/0/r
-e ~redchain/s1/0/r/b2 express-transport-belt 43.5,30.5 S net=redchain/s1/0/r
-e ~redchain/s1/0/r/b3 express-transport-belt 43.5,31.5 S net=redchain/s1/0/r
-e ~redchain/s1/0/r/b4 express-transport-belt 43.5,32.5 S net=redchain/s1/0/r
-e ~redchain/s1/0/r/b5 express-transport-belt 43.5,33.5 S net=redchain/s1/0/r
-e ~redchain/s1/0/r/b6 express-transport-belt 43.5,34.5 S net=redchain/s1/0/r
-e ~redchain/s1/0/r/b7 express-transport-belt 43.5,35.5 S net=redchain/s1/0/r
-e ~redchain/s1/0/r/b8 express-transport-belt 43.5,36.5 S net=redchain/s1/0/r
-e ~redchain/s1/0/r/b9 express-transport-belt 43.5,37.5 S net=redchain/s1/0/r
-e ~redchain/s1/0/r/b10 express-transport-belt 43.5,38.5 S net=redchain/s1/0/r
-e ~redchain/s1/0/r/i0 bulk-inserter 42.5,28.5 W net=redchain/s1/0/r
-e ~redchain/s1/0/r/i1 bulk-inserter 42.5,36.5 W net=redchain/s1/0/r
-e ~redchain/s1/1/fe|redchain/s1/1/cu/b0 express-transport-belt 37.5,27.5 N net=redchain/s1/1/fe|redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/b1 express-transport-belt 37.5,26.5 N net=redchain/s1/1/fe|redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/b2 express-transport-belt 37.5,25.5 N net=redchain/s1/1/fe|redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/b3 express-transport-belt 37.5,24.5 N net=redchain/s1/1/fe|redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/b4 express-transport-belt 37.5,23.5 N net=redchain/s1/1/fe|redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/b5 express-transport-belt 37.5,22.5 N net=redchain/s1/1/fe|redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/b6 express-transport-belt 37.5,21.5 N net=redchain/s1/1/fe|redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/b7 express-transport-belt 37.5,20.5 N net=redchain/s1/1/fe|redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/b8 express-transport-belt 37.5,19.5 N net=redchain/s1/1/fe|redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/b9 express-transport-belt 37.5,18.5 N net=redchain/s1/1/fe|redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/b10 express-transport-belt 37.5,17.5 N net=redchain/s1/1/fe|redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/i0 bulk-inserter 38.5,23.5 W net=redchain/s1/1/fe+redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/i1 bulk-inserter 38.5,19.5 W net=redchain/s1/1/fe+redchain/s1/1/cu
-e ~redchain/s1/1/fe|redchain/s1/1/cu/i2 bulk-inserter 38.5,27.5 W net=redchain/s1/1/fe+redchain/s1/1/cu
-e ~redchain/s1/1/k/i0 bulk-inserter 39.5,20.5 S net=redchain/s1/1/k
-e ~redchain/s1/1/k/i1 bulk-inserter 39.5,24.5 N net=redchain/s1/1/k
-e ~redchain/s1/1/r/b0 express-transport-belt 43.5,17.5 S net=redchain/s1/1/r
-e ~redchain/s1/1/r/b1 express-transport-belt 43.5,18.5 S net=redchain/s1/1/r
-e ~redchain/s1/1/r/b2 express-transport-belt 43.5,19.5 S net=redchain/s1/1/r
-e ~redchain/s1/1/r/b3 express-transport-belt 43.5,20.5 S net=redchain/s1/1/r
-e ~redchain/s1/1/r/b4 express-transport-belt 43.5,21.5 S net=redchain/s1/1/r
-e ~redchain/s1/1/r/b5 express-transport-belt 43.5,22.5 S net=redchain/s1/1/r
-e ~redchain/s1/1/r/b6 express-transport-belt 43.5,23.5 S net=redchain/s1/1/r
-e ~redchain/s1/1/r/b7 express-transport-belt 43.5,24.5 S net=redchain/s1/1/r
-e ~redchain/s1/1/r/b8 express-transport-belt 43.5,25.5 S net=redchain/s1/1/r
-e ~redchain/s1/1/r/b9 express-transport-belt 43.5,26.5 S net=redchain/s1/1/r
-e ~redchain/s1/1/r/b10 express-transport-belt 43.5,27.5 S net=redchain/s1/1/r
-e ~redchain/s1/1/r/i0 bulk-inserter 42.5,17.5 W net=redchain/s1/1/r
-e ~redchain/s1/1/r/i1 bulk-inserter 42.5,25.5 W net=redchain/s1/1/r
-e ~redchain/s1/2/fe|redchain/s1/2/cu/b0 express-transport-belt 37.5,16.5 N net=redchain/s1/2/fe|redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/b1 express-transport-belt 37.5,15.5 N net=redchain/s1/2/fe|redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/b2 express-transport-belt 37.5,14.5 N net=redchain/s1/2/fe|redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/b3 express-transport-belt 37.5,13.5 N net=redchain/s1/2/fe|redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/b4 express-transport-belt 37.5,12.5 N net=redchain/s1/2/fe|redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/b5 express-transport-belt 37.5,11.5 N net=redchain/s1/2/fe|redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/b6 express-transport-belt 37.5,10.5 N net=redchain/s1/2/fe|redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/b7 express-transport-belt 37.5,9.5 N net=redchain/s1/2/fe|redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/b8 express-transport-belt 37.5,8.5 N net=redchain/s1/2/fe|redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/b9 express-transport-belt 37.5,7.5 N net=redchain/s1/2/fe|redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/b10 express-transport-belt 37.5,6.5 N net=redchain/s1/2/fe|redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/i0 bulk-inserter 38.5,12.5 W net=redchain/s1/2/fe+redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/i1 bulk-inserter 38.5,8.5 W net=redchain/s1/2/fe+redchain/s1/2/cu
-e ~redchain/s1/2/fe|redchain/s1/2/cu/i2 bulk-inserter 38.5,16.5 W net=redchain/s1/2/fe+redchain/s1/2/cu
-e ~redchain/s1/2/k/i0 bulk-inserter 39.5,9.5 S net=redchain/s1/2/k
-e ~redchain/s1/2/k/i1 bulk-inserter 39.5,13.5 N net=redchain/s1/2/k
-e ~redchain/s1/2/r/b0 express-transport-belt 43.5,6.5 S net=redchain/s1/2/r
-e ~redchain/s1/2/r/b1 express-transport-belt 43.5,7.5 S net=redchain/s1/2/r
-e ~redchain/s1/2/r/b2 express-transport-belt 43.5,8.5 S net=redchain/s1/2/r
-e ~redchain/s1/2/r/b3 express-transport-belt 43.5,9.5 S net=redchain/s1/2/r
-e ~redchain/s1/2/r/b4 express-transport-belt 43.5,10.5 S net=redchain/s1/2/r
-e ~redchain/s1/2/r/b5 express-transport-belt 43.5,11.5 S net=redchain/s1/2/r
-e ~redchain/s1/2/r/b6 express-transport-belt 43.5,12.5 S net=redchain/s1/2/r
-e ~redchain/s1/2/r/b7 express-transport-belt 43.5,13.5 S net=redchain/s1/2/r
-e ~redchain/s1/2/r/b8 express-transport-belt 43.5,14.5 S net=redchain/s1/2/r
-e ~redchain/s1/2/r/b9 express-transport-belt 43.5,15.5 S net=redchain/s1/2/r
-e ~redchain/s1/2/r/b10 express-transport-belt 43.5,16.5 S net=redchain/s1/2/r
-e ~redchain/s1/2/r/i0 bulk-inserter 42.5,6.5 W net=redchain/s1/2/r
-e ~redchain/s1/2/r/i1 bulk-inserter 42.5,14.5 W net=redchain/s1/2/r
-e ~redchain/s2/0/fe|redchain/s2/0/cu/b0 express-transport-belt 47.5,38.5 N net=redchain/s2/0/fe|redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/b1 express-transport-belt 47.5,37.5 N net=redchain/s2/0/fe|redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/b2 express-transport-belt 47.5,36.5 N net=redchain/s2/0/fe|redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/b3 express-transport-belt 47.5,35.5 N net=redchain/s2/0/fe|redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/b4 express-transport-belt 47.5,34.5 N net=redchain/s2/0/fe|redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/b5 express-transport-belt 47.5,33.5 N net=redchain/s2/0/fe|redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/b6 express-transport-belt 47.5,32.5 N net=redchain/s2/0/fe|redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/b7 express-transport-belt 47.5,31.5 N net=redchain/s2/0/fe|redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/b8 express-transport-belt 47.5,30.5 N net=redchain/s2/0/fe|redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/b9 express-transport-belt 47.5,29.5 N net=redchain/s2/0/fe|redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/b10 express-transport-belt 47.5,28.5 N net=redchain/s2/0/fe|redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/i0 bulk-inserter 48.5,34.5 W net=redchain/s2/0/fe+redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/i1 bulk-inserter 48.5,30.5 W net=redchain/s2/0/fe+redchain/s2/0/cu
-e ~redchain/s2/0/fe|redchain/s2/0/cu/i2 bulk-inserter 48.5,38.5 W net=redchain/s2/0/fe+redchain/s2/0/cu
-e ~redchain/s2/0/k/i0 bulk-inserter 49.5,31.5 S net=redchain/s2/0/k
-e ~redchain/s2/0/k/i1 bulk-inserter 49.5,35.5 N net=redchain/s2/0/k
-e ~redchain/s2/0/r/b0 express-transport-belt 53.5,28.5 S net=redchain/s2/0/r
-e ~redchain/s2/0/r/b1 express-transport-belt 53.5,29.5 S net=redchain/s2/0/r
-e ~redchain/s2/0/r/b2 express-transport-belt 53.5,30.5 S net=redchain/s2/0/r
-e ~redchain/s2/0/r/b3 express-transport-belt 53.5,31.5 S net=redchain/s2/0/r
-e ~redchain/s2/0/r/b4 express-transport-belt 53.5,32.5 S net=redchain/s2/0/r
-e ~redchain/s2/0/r/b5 express-transport-belt 53.5,33.5 S net=redchain/s2/0/r
-e ~redchain/s2/0/r/b6 express-transport-belt 53.5,34.5 S net=redchain/s2/0/r
-e ~redchain/s2/0/r/b7 express-transport-belt 53.5,35.5 S net=redchain/s2/0/r
-e ~redchain/s2/0/r/b8 express-transport-belt 53.5,36.5 S net=redchain/s2/0/r
-e ~redchain/s2/0/r/b9 express-transport-belt 53.5,37.5 S net=redchain/s2/0/r
-e ~redchain/s2/0/r/b10 express-transport-belt 53.5,38.5 S net=redchain/s2/0/r
-e ~redchain/s2/0/r/i0 bulk-inserter 52.5,28.5 W net=redchain/s2/0/r
-e ~redchain/s2/0/r/i1 bulk-inserter 52.5,36.5 W net=redchain/s2/0/r
-e ~redchain/s2/1/fe|redchain/s2/1/cu/b0 express-transport-belt 47.5,27.5 N net=redchain/s2/1/fe|redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/b1 express-transport-belt 47.5,26.5 N net=redchain/s2/1/fe|redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/b2 express-transport-belt 47.5,25.5 N net=redchain/s2/1/fe|redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/b3 express-transport-belt 47.5,24.5 N net=redchain/s2/1/fe|redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/b4 express-transport-belt 47.5,23.5 N net=redchain/s2/1/fe|redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/b5 express-transport-belt 47.5,22.5 N net=redchain/s2/1/fe|redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/b6 express-transport-belt 47.5,21.5 N net=redchain/s2/1/fe|redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/b7 express-transport-belt 47.5,20.5 N net=redchain/s2/1/fe|redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/b8 express-transport-belt 47.5,19.5 N net=redchain/s2/1/fe|redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/b9 express-transport-belt 47.5,18.5 N net=redchain/s2/1/fe|redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/b10 express-transport-belt 47.5,17.5 N net=redchain/s2/1/fe|redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/i0 bulk-inserter 48.5,23.5 W net=redchain/s2/1/fe+redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/i1 bulk-inserter 48.5,19.5 W net=redchain/s2/1/fe+redchain/s2/1/cu
-e ~redchain/s2/1/fe|redchain/s2/1/cu/i2 bulk-inserter 48.5,27.5 W net=redchain/s2/1/fe+redchain/s2/1/cu
-e ~redchain/s2/1/k/i0 bulk-inserter 49.5,20.5 S net=redchain/s2/1/k
-e ~redchain/s2/1/k/i1 bulk-inserter 49.5,24.5 N net=redchain/s2/1/k
-e ~redchain/s2/1/r/b0 express-transport-belt 53.5,17.5 S net=redchain/s2/1/r
-e ~redchain/s2/1/r/b1 express-transport-belt 53.5,18.5 S net=redchain/s2/1/r
-e ~redchain/s2/1/r/b2 express-transport-belt 53.5,19.5 S net=redchain/s2/1/r
-e ~redchain/s2/1/r/b3 express-transport-belt 53.5,20.5 S net=redchain/s2/1/r
-e ~redchain/s2/1/r/b4 express-transport-belt 53.5,21.5 S net=redchain/s2/1/r
-e ~redchain/s2/1/r/b5 express-transport-belt 53.5,22.5 S net=redchain/s2/1/r
-e ~redchain/s2/1/r/b6 express-transport-belt 53.5,23.5 S net=redchain/s2/1/r
-e ~redchain/s2/1/r/b7 express-transport-belt 53.5,24.5 S net=redchain/s2/1/r
-e ~redchain/s2/1/r/b8 express-transport-belt 53.5,25.5 S net=redchain/s2/1/r
-e ~redchain/s2/1/r/b9 express-transport-belt 53.5,26.5 S net=redchain/s2/1/r
-e ~redchain/s2/1/r/b10 express-transport-belt 53.5,27.5 S net=redchain/s2/1/r
-e ~redchain/s2/1/r/i0 bulk-inserter 52.5,17.5 W net=redchain/s2/1/r
-e ~redchain/s2/1/r/i1 bulk-inserter 52.5,25.5 W net=redchain/s2/1/r
-e ~redchain/s2/2/fe|redchain/s2/2/cu/b0 express-transport-belt 47.5,16.5 N net=redchain/s2/2/fe|redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/b1 express-transport-belt 47.5,15.5 N net=redchain/s2/2/fe|redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/b2 express-transport-belt 47.5,14.5 N net=redchain/s2/2/fe|redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/b3 express-transport-belt 47.5,13.5 N net=redchain/s2/2/fe|redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/b4 express-transport-belt 47.5,12.5 N net=redchain/s2/2/fe|redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/b5 express-transport-belt 47.5,11.5 N net=redchain/s2/2/fe|redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/b6 express-transport-belt 47.5,10.5 N net=redchain/s2/2/fe|redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/b7 express-transport-belt 47.5,9.5 N net=redchain/s2/2/fe|redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/b8 express-transport-belt 47.5,8.5 N net=redchain/s2/2/fe|redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/b9 express-transport-belt 47.5,7.5 N net=redchain/s2/2/fe|redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/b10 express-transport-belt 47.5,6.5 N net=redchain/s2/2/fe|redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/i0 bulk-inserter 48.5,12.5 W net=redchain/s2/2/fe+redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/i1 bulk-inserter 48.5,8.5 W net=redchain/s2/2/fe+redchain/s2/2/cu
-e ~redchain/s2/2/fe|redchain/s2/2/cu/i2 bulk-inserter 48.5,16.5 W net=redchain/s2/2/fe+redchain/s2/2/cu
-e ~redchain/s2/2/k/i0 bulk-inserter 49.5,9.5 S net=redchain/s2/2/k
-e ~redchain/s2/2/k/i1 bulk-inserter 49.5,13.5 N net=redchain/s2/2/k
-e ~redchain/s2/2/r/b0 express-transport-belt 53.5,6.5 S net=redchain/s2/2/r
-e ~redchain/s2/2/r/b1 express-transport-belt 53.5,7.5 S net=redchain/s2/2/r
-e ~redchain/s2/2/r/b2 express-transport-belt 53.5,8.5 S net=redchain/s2/2/r
-e ~redchain/s2/2/r/b3 express-transport-belt 53.5,9.5 S net=redchain/s2/2/r
-e ~redchain/s2/2/r/b4 express-transport-belt 53.5,10.5 S net=redchain/s2/2/r
-e ~redchain/s2/2/r/b5 express-transport-belt 53.5,11.5 S net=redchain/s2/2/r
-e ~redchain/s2/2/r/b6 express-transport-belt 53.5,12.5 S net=redchain/s2/2/r
-e ~redchain/s2/2/r/b7 express-transport-belt 53.5,13.5 S net=redchain/s2/2/r
-e ~redchain/s2/2/r/b8 express-transport-belt 53.5,14.5 S net=redchain/s2/2/r
-e ~redchain/s2/2/r/b9 express-transport-belt 53.5,15.5 S net=redchain/s2/2/r
-e ~redchain/s2/2/r/b10 express-transport-belt 53.5,16.5 S net=redchain/s2/2/r
-e ~redchain/s2/2/r/i0 bulk-inserter 52.5,6.5 W net=redchain/s2/2/r
-e ~redchain/s2/2/r/i1 bulk-inserter 52.5,14.5 W net=redchain/s2/2/r
+e power/p0 medium-electric-pole 40,9
+e power/p1 medium-electric-pole 50,9
+e power/p2 medium-electric-pole 38,11
+e power/p3 medium-electric-pole 48,11
+e power/p4 medium-electric-pole 50,13
+e power/p5 medium-electric-pole 42,15
+e power/p6 medium-electric-pole 38,18
+e power/p7 medium-electric-pole 50,20
+e power/p8 medium-electric-pole 28,21
+e power/p9 medium-electric-pole 38,22
+e power/p10 medium-electric-pole 48,22
+e power/p11 medium-electric-pole 8,24
+e power/p12 medium-electric-pole 18,24
+e power/p13 medium-electric-pole 28,24
+e power/p14 medium-electric-pole 35,24
+e power/p15 medium-electric-pole 50,24
+e power/p16 medium-electric-pole 12,26
+e power/p17 medium-electric-pole 22,26
+e power/p18 medium-electric-pole 8,27
+e power/p19 medium-electric-pole 18,27
+e power/p20 medium-electric-pole 28,27
+e power/p21 medium-electric-pole 42,27
+e power/p22 medium-electric-pole 32,28
+e power/p23 medium-electric-pole 8,30
+e power/p24 medium-electric-pole 18,30
+e power/p25 medium-electric-pole 28,30
+e power/p26 medium-electric-pole 12,31
+e power/p27 medium-electric-pole 22,31
+e power/p28 medium-electric-pole 50,31
+e power/p29 medium-electric-pole 8,33
+e power/p30 medium-electric-pole 18,33
+e power/p31 medium-electric-pole 28,33
+e power/p32 medium-electric-pole 38,33
+e power/p33 medium-electric-pole 48,33
+e power/p34 medium-electric-pole 12,34
+e power/p35 medium-electric-pole 22,34
+e power/p36 medium-electric-pole 35,35
+e power/p37 medium-electric-pole 45,35
+e power/p38 medium-electric-pole 50,35
+e power/p39 medium-electric-pole 8,36
+e power/p40 medium-electric-pole 18,36
+e power/p41 medium-electric-pole 28,36
+e redchain/cu/0/b/m0 beacon 25,37 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/cu/0/f/m0 electric-furnace 30,37 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/cu/1/b/m0 beacon 25,34 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/cu/1/f/m0 electric-furnace 30,34 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/cu/2/b/m0 beacon 25,31 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/cu/2/f/m0 electric-furnace 30,31 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/cu/3/b/m0 beacon 25,28 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/cu/3/f/m0 electric-furnace 30,28 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/cu/4/b/m0 beacon 25,25 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/cu/4/f/m0 electric-furnace 30,25 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/cu/5/b/m0 beacon 25,22 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/cu/5/f/m0 electric-furnace 30,22 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/fea/0/b/m0 beacon 5,37 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/fea/0/f/m0 electric-furnace 10,37 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/fea/1/b/m0 beacon 5,34 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/fea/1/f/m0 electric-furnace 10,34 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/fea/2/b/m0 beacon 5,31 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/fea/2/f/m0 electric-furnace 10,31 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/fea/3/b/m0 beacon 5,28 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/fea/3/f/m0 electric-furnace 10,28 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/fea/4/b/m0 beacon 5,25 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/fea/4/f/m0 electric-furnace 10,25 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/feb/0/b/m0 beacon 15,37 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/feb/0/f/m0 electric-furnace 20,37 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/feb/1/b/m0 beacon 15,34 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/feb/1/f/m0 electric-furnace 20,34 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/feb/2/b/m0 beacon 15,31 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/feb/2/f/m0 electric-furnace 20,31 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/feb/3/b/m0 beacon 15,28 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/feb/3/f/m0 electric-furnace 20,28 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/feb/4/b/m0 beacon 15,25 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/feb/4/f/m0 electric-furnace 20,25 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e redchain/s1/0/b1/m0 beacon 35,29 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s1/0/b2/m0 beacon 35,33 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s1/0/b3/m0 beacon 35,37 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s1/0/g/m0 assembling-machine-3 40,33 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s1/0/p1/m0 assembling-machine-3 40,29 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s1/0/p2/m0 assembling-machine-3 40,37 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s1/1/b1/m0 beacon 35,18 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s1/1/b2/m0 beacon 35,22 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s1/1/b3/m0 beacon 35,26 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s1/1/g/m0 assembling-machine-3 40,22 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s1/1/p1/m0 assembling-machine-3 40,18 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s1/1/p2/m0 assembling-machine-3 40,26 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s1/2/b1/m0 beacon 35,7 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s1/2/b2/m0 beacon 35,11 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s1/2/b3/m0 beacon 35,15 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s1/2/g/m0 assembling-machine-3 40,11 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s1/2/p1/m0 assembling-machine-3 40,7 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s1/2/p2/m0 assembling-machine-3 40,15 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s2/0/b1/m0 beacon 45,29 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s2/0/b2/m0 beacon 45,33 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s2/0/b3/m0 beacon 45,37 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s2/0/g/m0 assembling-machine-3 50,33 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s2/0/p1/m0 assembling-machine-3 50,29 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s2/0/p2/m0 assembling-machine-3 50,37 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s2/1/b1/m0 beacon 45,18 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s2/1/b2/m0 beacon 45,22 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s2/1/b3/m0 beacon 45,26 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s2/1/g/m0 assembling-machine-3 50,22 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s2/1/p1/m0 assembling-machine-3 50,18 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s2/1/p2/m0 assembling-machine-3 50,26 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s2/2/b1/m0 beacon 45,7 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s2/2/b2/m0 beacon 45,11 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s2/2/b3/m0 beacon 45,15 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e redchain/s2/2/g/m0 assembling-machine-3 50,11 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s2/2/p1/m0 assembling-machine-3 50,7 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e redchain/s2/2/p2/m0 assembling-machine-3 50,15 recipe=automation-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e ~redchain/cu/0/o/b0 express-transport-belt 27,38 N net=redchain/cu/0/o
+e ~redchain/cu/0/o/b1 express-transport-belt 27,37 N net=redchain/cu/0/o
+e ~redchain/cu/0/o/b2 express-transport-belt 27,36 N net=redchain/cu/0/o
+e ~redchain/cu/0/o/i0 bulk-inserter 28,38 W net=redchain/cu/0/o
+e ~redchain/cu/0/p/b0 express-transport-belt 33,36 S net=redchain/cu/0/p
+e ~redchain/cu/0/p/b1 express-transport-belt 33,37 S net=redchain/cu/0/p
+e ~redchain/cu/0/p/b2 express-transport-belt 33,38 S net=redchain/cu/0/p
+e ~redchain/cu/0/p/i0 bulk-inserter 32,36 W net=redchain/cu/0/p
+e ~redchain/cu/1/o/b0 express-transport-belt 27,35 N net=redchain/cu/1/o
+e ~redchain/cu/1/o/b1 express-transport-belt 27,34 N net=redchain/cu/1/o
+e ~redchain/cu/1/o/b2 express-transport-belt 27,33 N net=redchain/cu/1/o
+e ~redchain/cu/1/o/i0 bulk-inserter 28,35 W net=redchain/cu/1/o
+e ~redchain/cu/1/p/b0 express-transport-belt 33,33 S net=redchain/cu/1/p
+e ~redchain/cu/1/p/b1 express-transport-belt 33,34 S net=redchain/cu/1/p
+e ~redchain/cu/1/p/b2 express-transport-belt 33,35 S net=redchain/cu/1/p
+e ~redchain/cu/1/p/i0 bulk-inserter 32,33 W net=redchain/cu/1/p
+e ~redchain/cu/2/o/b0 express-transport-belt 27,32 N net=redchain/cu/2/o
+e ~redchain/cu/2/o/b1 express-transport-belt 27,31 N net=redchain/cu/2/o
+e ~redchain/cu/2/o/b2 express-transport-belt 27,30 N net=redchain/cu/2/o
+e ~redchain/cu/2/o/i0 bulk-inserter 28,32 W net=redchain/cu/2/o
+e ~redchain/cu/2/p/b0 express-transport-belt 33,30 S net=redchain/cu/2/p
+e ~redchain/cu/2/p/b1 express-transport-belt 33,31 S net=redchain/cu/2/p
+e ~redchain/cu/2/p/b2 express-transport-belt 33,32 S net=redchain/cu/2/p
+e ~redchain/cu/2/p/i0 bulk-inserter 32,30 W net=redchain/cu/2/p
+e ~redchain/cu/3/o/b0 express-transport-belt 27,29 N net=redchain/cu/3/o
+e ~redchain/cu/3/o/b1 express-transport-belt 27,28 N net=redchain/cu/3/o
+e ~redchain/cu/3/o/b2 express-transport-belt 27,27 N net=redchain/cu/3/o
+e ~redchain/cu/3/o/i0 bulk-inserter 28,29 W net=redchain/cu/3/o
+e ~redchain/cu/3/p/b0 express-transport-belt 33,27 S net=redchain/cu/3/p
+e ~redchain/cu/3/p/b1 express-transport-belt 33,28 S net=redchain/cu/3/p
+e ~redchain/cu/3/p/b2 express-transport-belt 33,29 S net=redchain/cu/3/p
+e ~redchain/cu/3/p/i0 bulk-inserter 32,27 W net=redchain/cu/3/p
+e ~redchain/cu/4/o/b0 express-transport-belt 27,26 N net=redchain/cu/4/o
+e ~redchain/cu/4/o/b1 express-transport-belt 27,25 N net=redchain/cu/4/o
+e ~redchain/cu/4/o/b2 express-transport-belt 27,24 N net=redchain/cu/4/o
+e ~redchain/cu/4/o/i0 bulk-inserter 28,26 W net=redchain/cu/4/o
+e ~redchain/cu/4/p/b0 express-transport-belt 33,24 S net=redchain/cu/4/p
+e ~redchain/cu/4/p/b1 express-transport-belt 33,25 S net=redchain/cu/4/p
+e ~redchain/cu/4/p/b2 express-transport-belt 33,26 S net=redchain/cu/4/p
+e ~redchain/cu/4/p/i0 bulk-inserter 32,24 W net=redchain/cu/4/p
+e ~redchain/cu/5/o/b0 express-transport-belt 27,23 N net=redchain/cu/5/o
+e ~redchain/cu/5/o/b1 express-transport-belt 27,22 N net=redchain/cu/5/o
+e ~redchain/cu/5/o/b2 express-transport-belt 27,21 N net=redchain/cu/5/o
+e ~redchain/cu/5/o/i0 bulk-inserter 28,23 W net=redchain/cu/5/o
+e ~redchain/cu/5/p/b0 express-transport-belt 33,21 S net=redchain/cu/5/p
+e ~redchain/cu/5/p/b1 express-transport-belt 33,22 S net=redchain/cu/5/p
+e ~redchain/cu/5/p/b2 express-transport-belt 33,23 S net=redchain/cu/5/p
+e ~redchain/cu/5/p/i0 bulk-inserter 32,21 W net=redchain/cu/5/p
+e ~redchain/cu_/b0 express-transport-belt 27,47 N net=redchain/cu_
+e ~redchain/cu_/b1 express-transport-belt 27,46 N net=redchain/cu_
+e ~redchain/cu_/b2 express-transport-belt 27,45 N net=redchain/cu_
+e ~redchain/cu_/u0 express-underground-belt 27,44 N net=redchain/cu_ ug=in
+e ~redchain/cu_/u1 express-underground-belt 27,39 N net=redchain/cu_ ug=out
+e ~redchain/fe/b0 express-transport-belt 7,47 N net=redchain/fe
+e ~redchain/fe/b1 express-transport-belt 7,46 N net=redchain/fe
+e ~redchain/fe/b2 express-transport-belt 7,45 N net=redchain/fe
+e ~redchain/fe/b3 express-transport-belt 7,44 N net=redchain/fe
+e ~redchain/fe/b4 express-transport-belt 7,43 N net=redchain/fe
+e ~redchain/fe/b5 express-transport-belt 7,42 N net=redchain/fe
+e ~redchain/fe/b6 express-transport-belt 7,41 N net=redchain/fe
+e ~redchain/fe/b7 express-transport-belt 8,39 E net=redchain/fe
+e ~redchain/fe/b8 express-transport-belt 9,39 E net=redchain/fe
+e ~redchain/fe/b9 express-transport-belt 10,39 E net=redchain/fe
+e ~redchain/fe/b10 express-transport-belt 17,39 N net=redchain/fe
+e ~redchain/fe/b11 express-transport-belt 7,39 N net=redchain/fe
+e ~redchain/fe/s0 express-splitter 8,40 N net=redchain/fe
+e ~redchain/fe/u0 express-underground-belt 11,39 E net=redchain/fe ug=in
+e ~redchain/fe/u1 express-underground-belt 16,39 E net=redchain/fe ug=out
+e ~redchain/fea/0/o/b0 express-transport-belt 7,38 N net=redchain/fea/0/o
+e ~redchain/fea/0/o/b1 express-transport-belt 7,37 N net=redchain/fea/0/o
+e ~redchain/fea/0/o/b2 express-transport-belt 7,36 N net=redchain/fea/0/o
+e ~redchain/fea/0/o/i0 bulk-inserter 8,38 W net=redchain/fea/0/o
+e ~redchain/fea/0/p/b0 express-transport-belt 13,36 S net=redchain/fea/0/p
+e ~redchain/fea/0/p/b1 express-transport-belt 13,37 S net=redchain/fea/0/p
+e ~redchain/fea/0/p/b2 express-transport-belt 13,38 S net=redchain/fea/0/p
+e ~redchain/fea/0/p/i0 bulk-inserter 12,36 W net=redchain/fea/0/p
+e ~redchain/fea/1/o/b0 express-transport-belt 7,35 N net=redchain/fea/1/o
+e ~redchain/fea/1/o/b1 express-transport-belt 7,34 N net=redchain/fea/1/o
+e ~redchain/fea/1/o/b2 express-transport-belt 7,33 N net=redchain/fea/1/o
+e ~redchain/fea/1/o/i0 bulk-inserter 8,35 W net=redchain/fea/1/o
+e ~redchain/fea/1/p/b0 express-transport-belt 13,33 S net=redchain/fea/1/p
+e ~redchain/fea/1/p/b1 express-transport-belt 13,34 S net=redchain/fea/1/p
+e ~redchain/fea/1/p/b2 express-transport-belt 13,35 S net=redchain/fea/1/p
+e ~redchain/fea/1/p/i0 bulk-inserter 12,33 W net=redchain/fea/1/p
+e ~redchain/fea/2/o/b0 express-transport-belt 7,32 N net=redchain/fea/2/o
+e ~redchain/fea/2/o/b1 express-transport-belt 7,31 N net=redchain/fea/2/o
+e ~redchain/fea/2/o/b2 express-transport-belt 7,30 N net=redchain/fea/2/o
+e ~redchain/fea/2/o/i0 bulk-inserter 8,32 W net=redchain/fea/2/o
+e ~redchain/fea/2/p/b0 express-transport-belt 13,30 S net=redchain/fea/2/p
+e ~redchain/fea/2/p/b1 express-transport-belt 13,31 S net=redchain/fea/2/p
+e ~redchain/fea/2/p/b2 express-transport-belt 13,32 S net=redchain/fea/2/p
+e ~redchain/fea/2/p/i0 bulk-inserter 12,30 W net=redchain/fea/2/p
+e ~redchain/fea/3/o/b0 express-transport-belt 7,29 N net=redchain/fea/3/o
+e ~redchain/fea/3/o/b1 express-transport-belt 7,28 N net=redchain/fea/3/o
+e ~redchain/fea/3/o/b2 express-transport-belt 7,27 N net=redchain/fea/3/o
+e ~redchain/fea/3/o/i0 bulk-inserter 8,29 W net=redchain/fea/3/o
+e ~redchain/fea/3/p/b0 express-transport-belt 13,27 S net=redchain/fea/3/p
+e ~redchain/fea/3/p/b1 express-transport-belt 13,28 S net=redchain/fea/3/p
+e ~redchain/fea/3/p/b2 express-transport-belt 13,29 S net=redchain/fea/3/p
+e ~redchain/fea/3/p/i0 bulk-inserter 12,27 W net=redchain/fea/3/p
+e ~redchain/fea/4/o/b0 express-transport-belt 7,26 N net=redchain/fea/4/o
+e ~redchain/fea/4/o/b1 express-transport-belt 7,25 N net=redchain/fea/4/o
+e ~redchain/fea/4/o/b2 express-transport-belt 7,24 N net=redchain/fea/4/o
+e ~redchain/fea/4/o/i0 bulk-inserter 8,26 W net=redchain/fea/4/o
+e ~redchain/fea/4/p/b0 express-transport-belt 13,24 S net=redchain/fea/4/p
+e ~redchain/fea/4/p/b1 express-transport-belt 13,25 S net=redchain/fea/4/p
+e ~redchain/fea/4/p/b2 express-transport-belt 13,26 S net=redchain/fea/4/p
+e ~redchain/fea/4/p/i0 bulk-inserter 12,24 W net=redchain/fea/4/p
+e ~redchain/feb/0/o/b0 express-transport-belt 17,38 N net=redchain/feb/0/o
+e ~redchain/feb/0/o/b1 express-transport-belt 17,37 N net=redchain/feb/0/o
+e ~redchain/feb/0/o/b2 express-transport-belt 17,36 N net=redchain/feb/0/o
+e ~redchain/feb/0/o/i0 bulk-inserter 18,38 W net=redchain/feb/0/o
+e ~redchain/feb/0/p/b0 express-transport-belt 23,36 S net=redchain/feb/0/p
+e ~redchain/feb/0/p/b1 express-transport-belt 23,37 S net=redchain/feb/0/p
+e ~redchain/feb/0/p/b2 express-transport-belt 23,38 S net=redchain/feb/0/p
+e ~redchain/feb/0/p/i0 bulk-inserter 22,36 W net=redchain/feb/0/p
+e ~redchain/feb/1/o/b0 express-transport-belt 17,35 N net=redchain/feb/1/o
+e ~redchain/feb/1/o/b1 express-transport-belt 17,34 N net=redchain/feb/1/o
+e ~redchain/feb/1/o/b2 express-transport-belt 17,33 N net=redchain/feb/1/o
+e ~redchain/feb/1/o/i0 bulk-inserter 18,35 W net=redchain/feb/1/o
+e ~redchain/feb/1/p/b0 express-transport-belt 23,33 S net=redchain/feb/1/p
+e ~redchain/feb/1/p/b1 express-transport-belt 23,34 S net=redchain/feb/1/p
+e ~redchain/feb/1/p/b2 express-transport-belt 23,35 S net=redchain/feb/1/p
+e ~redchain/feb/1/p/i0 bulk-inserter 22,33 W net=redchain/feb/1/p
+e ~redchain/feb/2/o/b0 express-transport-belt 17,32 N net=redchain/feb/2/o
+e ~redchain/feb/2/o/b1 express-transport-belt 17,31 N net=redchain/feb/2/o
+e ~redchain/feb/2/o/b2 express-transport-belt 17,30 N net=redchain/feb/2/o
+e ~redchain/feb/2/o/i0 bulk-inserter 18,32 W net=redchain/feb/2/o
+e ~redchain/feb/2/p/b0 express-transport-belt 23,30 S net=redchain/feb/2/p
+e ~redchain/feb/2/p/b1 express-transport-belt 23,31 S net=redchain/feb/2/p
+e ~redchain/feb/2/p/b2 express-transport-belt 23,32 S net=redchain/feb/2/p
+e ~redchain/feb/2/p/i0 bulk-inserter 22,30 W net=redchain/feb/2/p
+e ~redchain/feb/3/o/b0 express-transport-belt 17,29 N net=redchain/feb/3/o
+e ~redchain/feb/3/o/b1 express-transport-belt 17,28 N net=redchain/feb/3/o
+e ~redchain/feb/3/o/b2 express-transport-belt 17,27 N net=redchain/feb/3/o
+e ~redchain/feb/3/o/i0 bulk-inserter 18,29 W net=redchain/feb/3/o
+e ~redchain/feb/3/p/b0 express-transport-belt 23,27 S net=redchain/feb/3/p
+e ~redchain/feb/3/p/b1 express-transport-belt 23,28 S net=redchain/feb/3/p
+e ~redchain/feb/3/p/b2 express-transport-belt 23,29 S net=redchain/feb/3/p
+e ~redchain/feb/3/p/i0 bulk-inserter 22,27 W net=redchain/feb/3/p
+e ~redchain/feb/4/o/b0 express-transport-belt 17,26 N net=redchain/feb/4/o
+e ~redchain/feb/4/o/b1 express-transport-belt 17,25 N net=redchain/feb/4/o
+e ~redchain/feb/4/o/b2 express-transport-belt 17,24 N net=redchain/feb/4/o
+e ~redchain/feb/4/o/i0 bulk-inserter 18,26 W net=redchain/feb/4/o
+e ~redchain/feb/4/p/b0 express-transport-belt 23,24 S net=redchain/feb/4/p
+e ~redchain/feb/4/p/b1 express-transport-belt 23,25 S net=redchain/feb/4/p
+e ~redchain/feb/4/p/b2 express-transport-belt 23,26 S net=redchain/feb/4/p
+e ~redchain/feb/4/p/i0 bulk-inserter 22,24 W net=redchain/feb/4/p
+e ~redchain/fep|redchain/cup/b0 express-transport-belt 32,40 N net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b1 express-transport-belt 32,39 W net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b2 express-transport-belt 21,39 S net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b3 express-transport-belt 21,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b4 express-transport-belt 22,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b5 express-transport-belt 23,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b6 express-transport-belt 24,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b7 express-transport-belt 25,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b8 express-transport-belt 26,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b9 express-transport-belt 27,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b10 express-transport-belt 28,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b11 express-transport-belt 29,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b12 express-transport-belt 30,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b13 express-transport-belt 31,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b14 express-transport-belt 32,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b15 express-transport-belt 33,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b16 express-transport-belt 34,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b17 express-transport-belt 35,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b18 express-transport-belt 36,43 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b19 express-transport-belt 37,43 N net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b20 express-transport-belt 37,42 N net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b21 express-transport-belt 37,41 N net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b22 express-transport-belt 38,39 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b23 express-transport-belt 39,39 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b24 express-transport-belt 40,39 E net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b25 express-transport-belt 47,39 N net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/b26 express-transport-belt 37,39 N net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/lb0 express-transport-belt 31,40 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb1 express-transport-belt 30,40 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb2 express-transport-belt 29,40 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb3 express-transport-belt 28,40 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb4 express-transport-belt 27,40 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb5 express-transport-belt 26,40 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb6 express-transport-belt 25,40 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb7 express-transport-belt 23,41 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb8 express-transport-belt 22,41 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb9 express-transport-belt 21,41 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb10 express-transport-belt 20,41 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb11 express-transport-belt 19,41 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb12 express-transport-belt 18,41 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb13 express-transport-belt 17,41 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb14 express-transport-belt 16,41 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb15 express-transport-belt 15,41 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb16 express-transport-belt 14,41 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb17 express-transport-belt 13,41 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb18 express-transport-belt 13,40 S net=redchain/fep
+e ~redchain/fep|redchain/cup/lb19 express-transport-belt 13,39 S net=redchain/fep
+e ~redchain/fep|redchain/cup/lb20 express-transport-belt 23,40 E net=redchain/fep
+e ~redchain/fep|redchain/cup/lb21 express-transport-belt 23,39 S net=redchain/fep
+e ~redchain/fep|redchain/cup/ls0 express-splitter 24,41 E net=redchain/fep
+e ~redchain/fep|redchain/cup/rb0 express-transport-belt 33,39 S net=redchain/cup
+e ~redchain/fep|redchain/cup/rb1 express-transport-belt 33,40 W net=redchain/cup
+e ~redchain/fep|redchain/cup/s0 express-splitter 38,40 N net=redchain/fep|redchain/cup
+e ~redchain/fep|redchain/cup/u0 express-underground-belt 31,39 W net=redchain/fep|redchain/cup ug=in
+e ~redchain/fep|redchain/cup/u1 express-underground-belt 26,39 W net=redchain/fep|redchain/cup ug=out
+e ~redchain/fep|redchain/cup/u2 express-underground-belt 25,39 W net=redchain/fep|redchain/cup ug=in
+e ~redchain/fep|redchain/cup/u3 express-underground-belt 22,39 W net=redchain/fep|redchain/cup ug=out
+e ~redchain/fep|redchain/cup/u4 express-underground-belt 21,40 S net=redchain/fep|redchain/cup ug=in
+e ~redchain/fep|redchain/cup/u5 express-underground-belt 21,42 S net=redchain/fep|redchain/cup ug=out
+e ~redchain/fep|redchain/cup/u6 express-underground-belt 41,39 E net=redchain/fep|redchain/cup ug=in
+e ~redchain/fep|redchain/cup/u7 express-underground-belt 46,39 E net=redchain/fep|redchain/cup ug=out
+e ~redchain/out/b0 express-transport-belt 56,47 S net=redchain/out
+e ~redchain/out/b1 express-transport-belt 56,46 S net=redchain/out
+e ~redchain/out/b2 express-transport-belt 56,45 S net=redchain/out
+e ~redchain/out/b3 express-transport-belt 56,44 S net=redchain/out
+e ~redchain/out/b4 express-transport-belt 56,43 S net=redchain/out
+e ~redchain/out/b5 express-transport-belt 56,42 S net=redchain/out
+e ~redchain/out/b6 express-transport-belt 56,41 S net=redchain/out
+e ~redchain/out/b7 express-transport-belt 56,40 S net=redchain/out
+e ~redchain/out/b8 express-transport-belt 56,39 S net=redchain/out
+e ~redchain/out/b9 express-transport-belt 55,39 E net=redchain/out
+e ~redchain/out/b10 express-transport-belt 53,40 E net=redchain/out
+e ~redchain/out/b11 express-transport-belt 52,40 E net=redchain/out
+e ~redchain/out/b12 express-transport-belt 51,40 E net=redchain/out
+e ~redchain/out/b13 express-transport-belt 50,40 E net=redchain/out
+e ~redchain/out/b14 express-transport-belt 49,40 E net=redchain/out
+e ~redchain/out/b15 express-transport-belt 48,40 E net=redchain/out
+e ~redchain/out/b16 express-transport-belt 47,40 E net=redchain/out
+e ~redchain/out/b17 express-transport-belt 46,40 E net=redchain/out
+e ~redchain/out/b18 express-transport-belt 45,40 E net=redchain/out
+e ~redchain/out/b19 express-transport-belt 44,40 E net=redchain/out
+e ~redchain/out/b20 express-transport-belt 43,40 E net=redchain/out
+e ~redchain/out/b21 express-transport-belt 43,39 S net=redchain/out
+e ~redchain/out/b22 express-transport-belt 53,39 E net=redchain/out
+e ~redchain/out/s0 express-splitter 54,40 E net=redchain/out
+e ~redchain/s1/0/fe|redchain/s1/0/cu/b0 express-transport-belt 37,38 N net=redchain/s1/0/fe|redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/b1 express-transport-belt 37,37 N net=redchain/s1/0/fe|redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/b2 express-transport-belt 37,36 N net=redchain/s1/0/fe|redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/b3 express-transport-belt 37,35 N net=redchain/s1/0/fe|redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/b4 express-transport-belt 37,34 N net=redchain/s1/0/fe|redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/b5 express-transport-belt 37,33 N net=redchain/s1/0/fe|redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/b6 express-transport-belt 37,32 N net=redchain/s1/0/fe|redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/b7 express-transport-belt 37,31 N net=redchain/s1/0/fe|redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/b8 express-transport-belt 37,30 N net=redchain/s1/0/fe|redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/b9 express-transport-belt 37,29 N net=redchain/s1/0/fe|redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/b10 express-transport-belt 37,28 N net=redchain/s1/0/fe|redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/i0 bulk-inserter 38,34 W net=redchain/s1/0/fe+redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/i1 bulk-inserter 38,30 W net=redchain/s1/0/fe+redchain/s1/0/cu
+e ~redchain/s1/0/fe|redchain/s1/0/cu/i2 bulk-inserter 38,38 W net=redchain/s1/0/fe+redchain/s1/0/cu
+e ~redchain/s1/0/k/i0 bulk-inserter 39,31 S net=redchain/s1/0/k
+e ~redchain/s1/0/k/i1 bulk-inserter 39,35 N net=redchain/s1/0/k
+e ~redchain/s1/0/r/b0 express-transport-belt 43,28 S net=redchain/s1/0/r
+e ~redchain/s1/0/r/b1 express-transport-belt 43,29 S net=redchain/s1/0/r
+e ~redchain/s1/0/r/b2 express-transport-belt 43,30 S net=redchain/s1/0/r
+e ~redchain/s1/0/r/b3 express-transport-belt 43,31 S net=redchain/s1/0/r
+e ~redchain/s1/0/r/b4 express-transport-belt 43,32 S net=redchain/s1/0/r
+e ~redchain/s1/0/r/b5 express-transport-belt 43,33 S net=redchain/s1/0/r
+e ~redchain/s1/0/r/b6 express-transport-belt 43,34 S net=redchain/s1/0/r
+e ~redchain/s1/0/r/b7 express-transport-belt 43,35 S net=redchain/s1/0/r
+e ~redchain/s1/0/r/b8 express-transport-belt 43,36 S net=redchain/s1/0/r
+e ~redchain/s1/0/r/b9 express-transport-belt 43,37 S net=redchain/s1/0/r
+e ~redchain/s1/0/r/b10 express-transport-belt 43,38 S net=redchain/s1/0/r
+e ~redchain/s1/0/r/i0 bulk-inserter 42,28 W net=redchain/s1/0/r
+e ~redchain/s1/0/r/i1 bulk-inserter 42,36 W net=redchain/s1/0/r
+e ~redchain/s1/1/fe|redchain/s1/1/cu/b0 express-transport-belt 37,27 N net=redchain/s1/1/fe|redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/b1 express-transport-belt 37,26 N net=redchain/s1/1/fe|redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/b2 express-transport-belt 37,25 N net=redchain/s1/1/fe|redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/b3 express-transport-belt 37,24 N net=redchain/s1/1/fe|redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/b4 express-transport-belt 37,23 N net=redchain/s1/1/fe|redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/b5 express-transport-belt 37,22 N net=redchain/s1/1/fe|redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/b6 express-transport-belt 37,21 N net=redchain/s1/1/fe|redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/b7 express-transport-belt 37,20 N net=redchain/s1/1/fe|redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/b8 express-transport-belt 37,19 N net=redchain/s1/1/fe|redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/b9 express-transport-belt 37,18 N net=redchain/s1/1/fe|redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/b10 express-transport-belt 37,17 N net=redchain/s1/1/fe|redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/i0 bulk-inserter 38,23 W net=redchain/s1/1/fe+redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/i1 bulk-inserter 38,19 W net=redchain/s1/1/fe+redchain/s1/1/cu
+e ~redchain/s1/1/fe|redchain/s1/1/cu/i2 bulk-inserter 38,27 W net=redchain/s1/1/fe+redchain/s1/1/cu
+e ~redchain/s1/1/k/i0 bulk-inserter 39,20 S net=redchain/s1/1/k
+e ~redchain/s1/1/k/i1 bulk-inserter 39,24 N net=redchain/s1/1/k
+e ~redchain/s1/1/r/b0 express-transport-belt 43,17 S net=redchain/s1/1/r
+e ~redchain/s1/1/r/b1 express-transport-belt 43,18 S net=redchain/s1/1/r
+e ~redchain/s1/1/r/b2 express-transport-belt 43,19 S net=redchain/s1/1/r
+e ~redchain/s1/1/r/b3 express-transport-belt 43,20 S net=redchain/s1/1/r
+e ~redchain/s1/1/r/b4 express-transport-belt 43,21 S net=redchain/s1/1/r
+e ~redchain/s1/1/r/b5 express-transport-belt 43,22 S net=redchain/s1/1/r
+e ~redchain/s1/1/r/b6 express-transport-belt 43,23 S net=redchain/s1/1/r
+e ~redchain/s1/1/r/b7 express-transport-belt 43,24 S net=redchain/s1/1/r
+e ~redchain/s1/1/r/b8 express-transport-belt 43,25 S net=redchain/s1/1/r
+e ~redchain/s1/1/r/b9 express-transport-belt 43,26 S net=redchain/s1/1/r
+e ~redchain/s1/1/r/b10 express-transport-belt 43,27 S net=redchain/s1/1/r
+e ~redchain/s1/1/r/i0 bulk-inserter 42,17 W net=redchain/s1/1/r
+e ~redchain/s1/1/r/i1 bulk-inserter 42,25 W net=redchain/s1/1/r
+e ~redchain/s1/2/fe|redchain/s1/2/cu/b0 express-transport-belt 37,16 N net=redchain/s1/2/fe|redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/b1 express-transport-belt 37,15 N net=redchain/s1/2/fe|redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/b2 express-transport-belt 37,14 N net=redchain/s1/2/fe|redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/b3 express-transport-belt 37,13 N net=redchain/s1/2/fe|redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/b4 express-transport-belt 37,12 N net=redchain/s1/2/fe|redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/b5 express-transport-belt 37,11 N net=redchain/s1/2/fe|redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/b6 express-transport-belt 37,10 N net=redchain/s1/2/fe|redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/b7 express-transport-belt 37,9 N net=redchain/s1/2/fe|redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/b8 express-transport-belt 37,8 N net=redchain/s1/2/fe|redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/b9 express-transport-belt 37,7 N net=redchain/s1/2/fe|redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/b10 express-transport-belt 37,6 N net=redchain/s1/2/fe|redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/i0 bulk-inserter 38,12 W net=redchain/s1/2/fe+redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/i1 bulk-inserter 38,8 W net=redchain/s1/2/fe+redchain/s1/2/cu
+e ~redchain/s1/2/fe|redchain/s1/2/cu/i2 bulk-inserter 38,16 W net=redchain/s1/2/fe+redchain/s1/2/cu
+e ~redchain/s1/2/k/i0 bulk-inserter 39,9 S net=redchain/s1/2/k
+e ~redchain/s1/2/k/i1 bulk-inserter 39,13 N net=redchain/s1/2/k
+e ~redchain/s1/2/r/b0 express-transport-belt 43,6 S net=redchain/s1/2/r
+e ~redchain/s1/2/r/b1 express-transport-belt 43,7 S net=redchain/s1/2/r
+e ~redchain/s1/2/r/b2 express-transport-belt 43,8 S net=redchain/s1/2/r
+e ~redchain/s1/2/r/b3 express-transport-belt 43,9 S net=redchain/s1/2/r
+e ~redchain/s1/2/r/b4 express-transport-belt 43,10 S net=redchain/s1/2/r
+e ~redchain/s1/2/r/b5 express-transport-belt 43,11 S net=redchain/s1/2/r
+e ~redchain/s1/2/r/b6 express-transport-belt 43,12 S net=redchain/s1/2/r
+e ~redchain/s1/2/r/b7 express-transport-belt 43,13 S net=redchain/s1/2/r
+e ~redchain/s1/2/r/b8 express-transport-belt 43,14 S net=redchain/s1/2/r
+e ~redchain/s1/2/r/b9 express-transport-belt 43,15 S net=redchain/s1/2/r
+e ~redchain/s1/2/r/b10 express-transport-belt 43,16 S net=redchain/s1/2/r
+e ~redchain/s1/2/r/i0 bulk-inserter 42,6 W net=redchain/s1/2/r
+e ~redchain/s1/2/r/i1 bulk-inserter 42,14 W net=redchain/s1/2/r
+e ~redchain/s2/0/fe|redchain/s2/0/cu/b0 express-transport-belt 47,38 N net=redchain/s2/0/fe|redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/b1 express-transport-belt 47,37 N net=redchain/s2/0/fe|redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/b2 express-transport-belt 47,36 N net=redchain/s2/0/fe|redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/b3 express-transport-belt 47,35 N net=redchain/s2/0/fe|redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/b4 express-transport-belt 47,34 N net=redchain/s2/0/fe|redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/b5 express-transport-belt 47,33 N net=redchain/s2/0/fe|redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/b6 express-transport-belt 47,32 N net=redchain/s2/0/fe|redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/b7 express-transport-belt 47,31 N net=redchain/s2/0/fe|redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/b8 express-transport-belt 47,30 N net=redchain/s2/0/fe|redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/b9 express-transport-belt 47,29 N net=redchain/s2/0/fe|redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/b10 express-transport-belt 47,28 N net=redchain/s2/0/fe|redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/i0 bulk-inserter 48,34 W net=redchain/s2/0/fe+redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/i1 bulk-inserter 48,30 W net=redchain/s2/0/fe+redchain/s2/0/cu
+e ~redchain/s2/0/fe|redchain/s2/0/cu/i2 bulk-inserter 48,38 W net=redchain/s2/0/fe+redchain/s2/0/cu
+e ~redchain/s2/0/k/i0 bulk-inserter 49,31 S net=redchain/s2/0/k
+e ~redchain/s2/0/k/i1 bulk-inserter 49,35 N net=redchain/s2/0/k
+e ~redchain/s2/0/r/b0 express-transport-belt 53,28 S net=redchain/s2/0/r
+e ~redchain/s2/0/r/b1 express-transport-belt 53,29 S net=redchain/s2/0/r
+e ~redchain/s2/0/r/b2 express-transport-belt 53,30 S net=redchain/s2/0/r
+e ~redchain/s2/0/r/b3 express-transport-belt 53,31 S net=redchain/s2/0/r
+e ~redchain/s2/0/r/b4 express-transport-belt 53,32 S net=redchain/s2/0/r
+e ~redchain/s2/0/r/b5 express-transport-belt 53,33 S net=redchain/s2/0/r
+e ~redchain/s2/0/r/b6 express-transport-belt 53,34 S net=redchain/s2/0/r
+e ~redchain/s2/0/r/b7 express-transport-belt 53,35 S net=redchain/s2/0/r
+e ~redchain/s2/0/r/b8 express-transport-belt 53,36 S net=redchain/s2/0/r
+e ~redchain/s2/0/r/b9 express-transport-belt 53,37 S net=redchain/s2/0/r
+e ~redchain/s2/0/r/b10 express-transport-belt 53,38 S net=redchain/s2/0/r
+e ~redchain/s2/0/r/i0 bulk-inserter 52,28 W net=redchain/s2/0/r
+e ~redchain/s2/0/r/i1 bulk-inserter 52,36 W net=redchain/s2/0/r
+e ~redchain/s2/1/fe|redchain/s2/1/cu/b0 express-transport-belt 47,27 N net=redchain/s2/1/fe|redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/b1 express-transport-belt 47,26 N net=redchain/s2/1/fe|redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/b2 express-transport-belt 47,25 N net=redchain/s2/1/fe|redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/b3 express-transport-belt 47,24 N net=redchain/s2/1/fe|redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/b4 express-transport-belt 47,23 N net=redchain/s2/1/fe|redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/b5 express-transport-belt 47,22 N net=redchain/s2/1/fe|redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/b6 express-transport-belt 47,21 N net=redchain/s2/1/fe|redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/b7 express-transport-belt 47,20 N net=redchain/s2/1/fe|redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/b8 express-transport-belt 47,19 N net=redchain/s2/1/fe|redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/b9 express-transport-belt 47,18 N net=redchain/s2/1/fe|redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/b10 express-transport-belt 47,17 N net=redchain/s2/1/fe|redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/i0 bulk-inserter 48,23 W net=redchain/s2/1/fe+redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/i1 bulk-inserter 48,19 W net=redchain/s2/1/fe+redchain/s2/1/cu
+e ~redchain/s2/1/fe|redchain/s2/1/cu/i2 bulk-inserter 48,27 W net=redchain/s2/1/fe+redchain/s2/1/cu
+e ~redchain/s2/1/k/i0 bulk-inserter 49,20 S net=redchain/s2/1/k
+e ~redchain/s2/1/k/i1 bulk-inserter 49,24 N net=redchain/s2/1/k
+e ~redchain/s2/1/r/b0 express-transport-belt 53,17 S net=redchain/s2/1/r
+e ~redchain/s2/1/r/b1 express-transport-belt 53,18 S net=redchain/s2/1/r
+e ~redchain/s2/1/r/b2 express-transport-belt 53,19 S net=redchain/s2/1/r
+e ~redchain/s2/1/r/b3 express-transport-belt 53,20 S net=redchain/s2/1/r
+e ~redchain/s2/1/r/b4 express-transport-belt 53,21 S net=redchain/s2/1/r
+e ~redchain/s2/1/r/b5 express-transport-belt 53,22 S net=redchain/s2/1/r
+e ~redchain/s2/1/r/b6 express-transport-belt 53,23 S net=redchain/s2/1/r
+e ~redchain/s2/1/r/b7 express-transport-belt 53,24 S net=redchain/s2/1/r
+e ~redchain/s2/1/r/b8 express-transport-belt 53,25 S net=redchain/s2/1/r
+e ~redchain/s2/1/r/b9 express-transport-belt 53,26 S net=redchain/s2/1/r
+e ~redchain/s2/1/r/b10 express-transport-belt 53,27 S net=redchain/s2/1/r
+e ~redchain/s2/1/r/i0 bulk-inserter 52,17 W net=redchain/s2/1/r
+e ~redchain/s2/1/r/i1 bulk-inserter 52,25 W net=redchain/s2/1/r
+e ~redchain/s2/2/fe|redchain/s2/2/cu/b0 express-transport-belt 47,16 N net=redchain/s2/2/fe|redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/b1 express-transport-belt 47,15 N net=redchain/s2/2/fe|redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/b2 express-transport-belt 47,14 N net=redchain/s2/2/fe|redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/b3 express-transport-belt 47,13 N net=redchain/s2/2/fe|redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/b4 express-transport-belt 47,12 N net=redchain/s2/2/fe|redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/b5 express-transport-belt 47,11 N net=redchain/s2/2/fe|redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/b6 express-transport-belt 47,10 N net=redchain/s2/2/fe|redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/b7 express-transport-belt 47,9 N net=redchain/s2/2/fe|redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/b8 express-transport-belt 47,8 N net=redchain/s2/2/fe|redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/b9 express-transport-belt 47,7 N net=redchain/s2/2/fe|redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/b10 express-transport-belt 47,6 N net=redchain/s2/2/fe|redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/i0 bulk-inserter 48,12 W net=redchain/s2/2/fe+redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/i1 bulk-inserter 48,8 W net=redchain/s2/2/fe+redchain/s2/2/cu
+e ~redchain/s2/2/fe|redchain/s2/2/cu/i2 bulk-inserter 48,16 W net=redchain/s2/2/fe+redchain/s2/2/cu
+e ~redchain/s2/2/k/i0 bulk-inserter 49,9 S net=redchain/s2/2/k
+e ~redchain/s2/2/k/i1 bulk-inserter 49,13 N net=redchain/s2/2/k
+e ~redchain/s2/2/r/b0 express-transport-belt 53,6 S net=redchain/s2/2/r
+e ~redchain/s2/2/r/b1 express-transport-belt 53,7 S net=redchain/s2/2/r
+e ~redchain/s2/2/r/b2 express-transport-belt 53,8 S net=redchain/s2/2/r
+e ~redchain/s2/2/r/b3 express-transport-belt 53,9 S net=redchain/s2/2/r
+e ~redchain/s2/2/r/b4 express-transport-belt 53,10 S net=redchain/s2/2/r
+e ~redchain/s2/2/r/b5 express-transport-belt 53,11 S net=redchain/s2/2/r
+e ~redchain/s2/2/r/b6 express-transport-belt 53,12 S net=redchain/s2/2/r
+e ~redchain/s2/2/r/b7 express-transport-belt 53,13 S net=redchain/s2/2/r
+e ~redchain/s2/2/r/b8 express-transport-belt 53,14 S net=redchain/s2/2/r
+e ~redchain/s2/2/r/b9 express-transport-belt 53,15 S net=redchain/s2/2/r
+e ~redchain/s2/2/r/b10 express-transport-belt 53,16 S net=redchain/s2/2/r
+e ~redchain/s2/2/r/i0 bulk-inserter 52,6 W net=redchain/s2/2/r
+e ~redchain/s2/2/r/i1 bulk-inserter 52,14 W net=redchain/s2/2/r

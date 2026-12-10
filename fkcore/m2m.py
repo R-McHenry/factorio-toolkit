@@ -33,7 +33,7 @@ from __future__ import annotations
 
 import math
 
-from . import fkp as fkpmod
+from . import centres as fkpmod
 from . import lanes as lanesmod
 from . import maxflow as mfmod
 from . import throughput as tp

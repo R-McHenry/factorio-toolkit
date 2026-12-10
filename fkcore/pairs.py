@@ -37,7 +37,7 @@ and whose consumers are all single machines is laid as direct inserters where ea
 from __future__ import annotations
 
 
-from . import fkp as fkpmod
+from . import centres as fkpmod
 from . import route as routemod
 from . import steiner
 

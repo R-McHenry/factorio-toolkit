@@ -105,7 +105,7 @@ from . import catalog as catalogmod
 from . import compiled as compiledmod
 from . import connect as connectmod
 from . import facts as factsmod
-from . import fkp as fkpmod
+from . import centres as fkpmod
 from . import hull as hullmod
 from . import steiner as steinermod
 from .expand import attach_points, claim_shape_of, frame_of, frame_shape_of, port_edges, record_misfit

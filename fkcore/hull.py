@@ -345,7 +345,7 @@ def laid_hull(flat, lay, cat, u, ents, sealed):
     and the carriers of its nets and of every unsealed scope inside it, closed under the 1-tile
     neighbourhood, grown by its ``gap``, clipped to its claim), in its own unturned frame; None
     for a module that declares no frame. ``record`` writes the same figure."""
-    from . import fkp as fkpmod
+    from . import centres as fkpmod
     from .expand import claim_shape_of
     inst = flat.insts.get(u)
     rec = lay.insts.get(u)
@@ -401,7 +401,7 @@ def record(flat, lay, cat, layout, sealed, compiled, own_all, failed, store, cin
     design = _design_of(flat)
     if design is None:
         return []
-    from . import fkp as fkpmod
+    from . import centres as fkpmod
     from .expand import claim_shape_of
     res = bind(flat)
     res.frames()                       # the overlay this build read, fixed before the file moves

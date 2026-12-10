@@ -1,4 +1,4 @@
-fkp 1 factory kxm
+fkp 2 factory kxm
 size 25x19
 inst cu MinerRow n=1 resource=copper-ore at 2,10 rot 0 sig 32f400ec73
 inst fe MinerRow n=1 resource=iron-ore at 2,2 rot 0 sig 32f400ec73
@@ -6,60 +6,60 @@ inst gear Chest item=iron-gear-wheel requester=true at 3,18 rot 0 sig 61565a40ca
 inst x Chest provider=true at 24,6 rot 0 sig c724e6c441
 inst y Chest provider=true at 24,14 rot 0 sig c724e6c441
 cover power power pole=medium-electric-pole
-e cu/m0 electric-mining-drill 3.5,11.5 S resource=copper-ore
-e cu/outb0 transport-belt 3.5,13.5 E net=mix
-e cu/outb1 transport-belt 4.5,13.5 E net=mix
-e fe/m0 electric-mining-drill 3.5,3.5 S resource=iron-ore
-e fe/outb0 transport-belt 3.5,5.5 E net=mix
-e fe/outb1 transport-belt 4.5,5.5 E net=mix
-e gear/c0 requester-chest 3.5,18.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}}' item=iron-gear-wheel role=requester
-e power/p0 medium-electric-pole 3.5,0.5
-e power/p1 medium-electric-pole 12.5,0.5
-e power/p2 medium-electric-pole 20.5,3.5
-e power/p3 medium-electric-pole 0.5,7.5
-e power/p4 medium-electric-pole 20.5,11.5
-e power/p5 medium-electric-pole 1.5,15.5
-e x/c0 passive-provider-chest 24.5,6.5 role=provider
-e y/c0 passive-provider-chest 24.5,14.5 role=provider
-e ~mix/b0 transport-belt 5.5,5.5 S net=mix
-e ~mix/b1 transport-belt 5.5,6.5 S net=mix
-e ~mix/b2 transport-belt 5.5,7.5 S net=mix
-e ~mix/b3 transport-belt 5.5,8.5 S net=mix
-e ~mix/b4 transport-belt 5.5,9.5 S net=mix
-e ~mix/b5 transport-belt 5.5,10.5 S net=mix
-e ~mix/b6 transport-belt 5.5,11.5 S net=mix
-e ~mix/b7 transport-belt 5.5,12.5 S net=mix
-e ~mix/b8 transport-belt 5.5,13.5 E net=mix
-e ~mix/b9 transport-belt 6.5,13.5 E net=mix
-e ~mix/b10 transport-belt 7.5,13.5 E net=mix
-e ~mix/b11 transport-belt 8.5,13.5 E net=mix
-e ~mix/b12 transport-belt 9.5,13.5 E net=mix
-e ~mix/b13 transport-belt 10.5,13.5 E net=mix
-e ~mix/b14 transport-belt 11.5,13.5 E net=mix
-e ~mix/b15 transport-belt 12.5,13.5 E net=mix
-e ~mix/b16 transport-belt 13.5,13.5 E net=mix
-e ~mix/b17 transport-belt 14.5,13.5 E net=mix
-e ~mix/b18 transport-belt 15.5,13.5 E net=mix
-e ~mix/b19 transport-belt 16.5,13.5 E net=mix
-e ~mix/b20 transport-belt 17.5,13.5 E net=mix
-e ~mix/b21 transport-belt 18.5,13.5 E net=mix
-e ~mix/b22 transport-belt 19.5,13.5 E net=mix
-e ~mix/b23 transport-belt 20.5,13.5 E net=mix
-e ~mix/b24 transport-belt 22.5,13.5 S net=mix
-e ~mix/b25 transport-belt 22.5,14.5 S net=mix
-e ~mix/b26 transport-belt 22.5,12.5 N net=mix
-e ~mix/b27 transport-belt 22.5,11.5 N net=mix
-e ~mix/b28 transport-belt 22.5,10.5 N net=mix
-e ~mix/b29 transport-belt 22.5,9.5 N net=mix
-e ~mix/b30 transport-belt 22.5,8.5 N net=mix
-e ~mix/b31 transport-belt 22.5,7.5 N net=mix
-e ~mix/b32 transport-belt 22.5,6.5 N net=mix
-e ~mix/b33 transport-belt 5.5,18.5 N net=mix
-e ~mix/b34 transport-belt 5.5,17.5 N net=mix
-e ~mix/b35 transport-belt 5.5,16.5 N net=mix
-e ~mix/b36 transport-belt 5.5,15.5 N net=mix
-e ~mix/b37 transport-belt 5.5,14.5 N net=mix
-e ~mix/i0 fast-inserter 23.5,14.5 W net=mix
-e ~mix/i1 fast-inserter 23.5,6.5 W net=mix
-e ~mix/i2 fast-inserter 4.5,18.5 W net=mix
-e ~mix/s0 splitter 21.5,13 E net=mix
+e cu/m0 electric-mining-drill 3,11 S resource=copper-ore
+e cu/outb0 transport-belt 3,13 E net=mix
+e cu/outb1 transport-belt 4,13 E net=mix
+e fe/m0 electric-mining-drill 3,3 S resource=iron-ore
+e fe/outb0 transport-belt 3,5 E net=mix
+e fe/outb1 transport-belt 4,5 E net=mix
+e gear/c0 requester-chest 3,18 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}}' item=iron-gear-wheel role=requester
+e power/p0 medium-electric-pole 3,0
+e power/p1 medium-electric-pole 12,0
+e power/p2 medium-electric-pole 20,3
+e power/p3 medium-electric-pole 0,7
+e power/p4 medium-electric-pole 20,11
+e power/p5 medium-electric-pole 1,15
+e x/c0 passive-provider-chest 24,6 role=provider
+e y/c0 passive-provider-chest 24,14 role=provider
+e ~mix/b0 transport-belt 5,5 S net=mix
+e ~mix/b1 transport-belt 5,6 S net=mix
+e ~mix/b2 transport-belt 5,7 S net=mix
+e ~mix/b3 transport-belt 5,8 S net=mix
+e ~mix/b4 transport-belt 5,9 S net=mix
+e ~mix/b5 transport-belt 5,10 S net=mix
+e ~mix/b6 transport-belt 5,11 S net=mix
+e ~mix/b7 transport-belt 5,12 S net=mix
+e ~mix/b8 transport-belt 5,13 E net=mix
+e ~mix/b9 transport-belt 6,13 E net=mix
+e ~mix/b10 transport-belt 7,13 E net=mix
+e ~mix/b11 transport-belt 8,13 E net=mix
+e ~mix/b12 transport-belt 9,13 E net=mix
+e ~mix/b13 transport-belt 10,13 E net=mix
+e ~mix/b14 transport-belt 11,13 E net=mix
+e ~mix/b15 transport-belt 12,13 E net=mix
+e ~mix/b16 transport-belt 13,13 E net=mix
+e ~mix/b17 transport-belt 14,13 E net=mix
+e ~mix/b18 transport-belt 15,13 E net=mix
+e ~mix/b19 transport-belt 16,13 E net=mix
+e ~mix/b20 transport-belt 17,13 E net=mix
+e ~mix/b21 transport-belt 18,13 E net=mix
+e ~mix/b22 transport-belt 19,13 E net=mix
+e ~mix/b23 transport-belt 20,13 E net=mix
+e ~mix/b24 transport-belt 22,13 S net=mix
+e ~mix/b25 transport-belt 22,14 S net=mix
+e ~mix/b26 transport-belt 22,12 N net=mix
+e ~mix/b27 transport-belt 22,11 N net=mix
+e ~mix/b28 transport-belt 22,10 N net=mix
+e ~mix/b29 transport-belt 22,9 N net=mix
+e ~mix/b30 transport-belt 22,8 N net=mix
+e ~mix/b31 transport-belt 22,7 N net=mix
+e ~mix/b32 transport-belt 22,6 N net=mix
+e ~mix/b33 transport-belt 5,18 N net=mix
+e ~mix/b34 transport-belt 5,17 N net=mix
+e ~mix/b35 transport-belt 5,16 N net=mix
+e ~mix/b36 transport-belt 5,15 N net=mix
+e ~mix/b37 transport-belt 5,14 N net=mix
+e ~mix/i0 fast-inserter 23,14 W net=mix
+e ~mix/i1 fast-inserter 23,6 W net=mix
+e ~mix/i2 fast-inserter 4,18 W net=mix
+e ~mix/s0 splitter 21,13 E net=mix

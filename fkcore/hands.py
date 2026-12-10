@@ -25,7 +25,7 @@ binds at the top rung is named here and reported again as ``too-thin``. Pure, st
 from __future__ import annotations
 
 from . import avail as availmod
-from . import fkp as fkpmod
+from . import centres as fkpmod
 from . import lanes as lanesmod
 from . import routed as routedmod
 

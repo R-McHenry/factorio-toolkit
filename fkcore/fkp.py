@@ -1,19 +1,27 @@
-"""fkcore.fkp: the layout record (.fkp v1) for a factory or a surface. Format: CORE.md "`.fkp` v1".
+"""fkcore.fkp: the layout record (.fkp 2) for a factory or a surface.
 
-    fkp 1 factory <name> | fkp 1 surface <name>        the first line
-    size <W>x<H>                                        a factory's frame: tiles 0..W-1, 0..H-1
-    box <x0>,<y0> <x1>,<y1>                             one reaching behind the origin (5.1):
-                                                        tiles x0..x1-1, y0..y1-1, in place of size
+    fkp 2 factory <name> | fkp 2 surface <name>        the first line
+    size <W>x<H>                                        a factory's frame: cells 0..W-1, 0..H-1
+    box <x0>,<y0> <x1>,<y1>                             one reaching behind the origin: its
+                                                        first and last cells, in place of size
     inst <path> <Kind> [k=v ...] at <x>,<y> rot <r> sig <sig>
     cover <name> <kind> [k=v ...]                       a coverage object (power, robots)
     plot <factory> at <x>,<y> rot <r> size <W>x<H> [k=v ...]
     port <inst>.<name> at <x>,<y> dir <DIR> lane <L|R|LR> items <A>[,<B>][,..][|<C>...]
-    claim <name> box <x0>,<y0> <x1>,<y1> [until <tick>] ["reason"]
+    claim <name> box <x0>,<y0> <x1>,<y1> [until <tick>] ["reason"]    its first and last cells
     mark <actor@tick> tiles <x>,<y> ... [until <tick>]
     wire <name> red|green                               a wire net (2.0, circuits)
     net <name>                                          a net of the whole a piece is cut from
     w <net> red|green <key>[.in|.out] <key>[.in|.out]  one circuit wire between two entities
-    e <key> <prototype> <x>,<y> [<DIR>] [k=v ...]       one entity; DIR is N, NNE, NE ... NNW
+    e <key> <prototype> <x>,<y> [<DIR>] [k=v ...]       one entity: its origin cell (SPEC G11)
+                                                        and its direction, N, NNE, NE ... NNW
+
+Every number is a whole cell (SPEC part 2). An entity is an origin cell and a direction (G18),
+held as a ``transform.Piece`` in its layout's node: ``lay.xy(e)`` and ``lay.dir(e)`` read the
+numbers, ``lay.cells(cat, e)`` the cells it covers, and a record of another layout read this
+way is a ``Mismatch``. The text holds plain numbers; :func:`loads` binds them to the layout's
+node and :func:`dumps` reads them out by it. An ``fkp 1`` file holds game centres and is
+refused.
 
 A key is ``<owner>/<local>``; the owner is an inst path, ``~<net>`` or a cover name. The
 canonical form (what :func:`dumps` writes) is the header, ``size``, then the records by kind and
@@ -74,9 +82,12 @@ import re
 import shlex
 from dataclasses import dataclass, field
 
+from . import cells as _cells
+from .transform import Mismatch, Node, Piece
+
 __all__ = ["FkpError", "InvariantError", "Entity", "Inst", "Cover", "Plot", "PortRec", "Claim",
            "Mark", "WireNet", "Wire", "Layout", "loads", "dumps", "load", "save", "invariants",
-           "tiles_of", "DIRS", "CARRIER_TYPES", "LANE_TYPES", "COLOURS", "natural_key", "fmt",
+           "cells_of", "extent", "DIRS", "CARRIER_TYPES", "LANE_TYPES", "COLOURS", "natural_key", "fmt",
            "split_end", "net_names", "net_lanes", "pair_net", "hand_net", "map_nets", "port_key",
            "port_record_key"]
 
@@ -171,12 +182,35 @@ class InvariantError(ValueError):
 
 @dataclass
 class Entity:
+    """One entity: its key, its prototype, its origin cell and direction (``piece``, in the
+    node of the layout it stands in) and its settings. ``Layout.entity`` makes one from plain
+    numbers."""
     key: str
     name: str
-    x: float
-    y: float
-    dir: int | None = None
+    piece: Piece
     attrs: dict = field(default_factory=dict)       # recipe, net, ug, ... -> str
+
+    def __post_init__(self):
+        if type(self.piece) is not Piece:
+            raise Mismatch(f"{self.key}: an entity stands at a Piece (node.piece(x, y, d)), got "
+                           f"{self.piece!r}")
+
+    @property
+    def node(self):
+        return self.piece.node
+
+    def xy(self, node):
+        """The origin cell (x, y), read as ``node``'s."""
+        return self.piece.xy(node)
+
+    def d(self, node):
+        """The direction (None for an entity that has none), read as ``node``'s."""
+        return self.piece.dir(node)
+
+    def row(self, node):
+        """(key, name, x, y, dir, attrs): the record as plain values, read as ``node``'s."""
+        x, y = self.piece.xy(node)
+        return (self.key, self.name, x, y, self.piece.dir(node), dict(self.attrs))
 
     @property
     def owner(self):
@@ -216,7 +250,8 @@ class Plot:
     params: dict = field(default_factory=dict)
 
     def box(self):
-        return (self.x, self.y, self.x + self.w, self.y + self.h)
+        """The plot's first and last cells."""
+        return (self.x, self.y, self.x + self.w - 1, self.y + self.h - 1)
 
 
 @dataclass
@@ -247,6 +282,7 @@ def port_record_key(key):
 
 @dataclass
 class Claim:
+    """A claimed box: its first cell (x0, y0) and its last (x1, y1)."""
     name: str
     x0: int
     y0: int
@@ -291,7 +327,7 @@ def split_end(end):
     return end, None
 
 
-@dataclass
+@dataclass(eq=False)
 class Layout:
     level: str                                    # "factory" | "surface"
     name: str
@@ -306,22 +342,72 @@ class Layout:
     wires: list = field(default_factory=list)     # [Wire], canonical
     ports: dict = field(default_factory=dict)     # "<inst>.<name>" -> PortRec (2.0.41)
     nets: list = field(default_factory=list)      # 5.0.22: nets of the whole a piece is cut from
-    #: 5.1 (ISOTROPY-AUDIT step 3): the extent's top-left, (x0, y0) <= (0, 0): a factory's frame
-    #: is the box (x0, y0) .. ``size``, so an instance may stand behind the origin. (0, 0) is the
-    #: frame from the origin, written ``size WxH`` as before; anything else ``box x0,y0 x1,y1``
+    #: the frame's first cell, (x0, y0) <= (0, 0): a factory's frame runs from ``low`` to the
+    #: cell before ``size``, so an instance may stand behind the origin. (0, 0) is the frame
+    #: from the origin, written ``size WxH``; anything else ``box x0,y0 x1,y1``
     low: tuple = (0, 0)
+    #: the layout's coordinate system: every entity's piece is in it. A copy keeps it
+    node: Node = None
+
+    def __post_init__(self):
+        if self.node is None:
+            self.node = Node(self.name)
 
     def extent(self):
-        """(x0, y0, x1, y1): the factory's frame as a box, tiles x0..x1-1 and y0..y1-1 (5.1:
-        x0 and y0 may be below 0); None without a size."""
+        """(x0, y0, x1, y1): the factory's frame as a box, its first and last cells (x0 and y0
+        may be below 0); None without a size."""
         if self.size is None:
             return None
-        return (self.low[0], self.low[1], self.size[0], self.size[1])
+        return (self.low[0], self.low[1], self.size[0] - 1, self.size[1] - 1)
+
+    # the entities' numbers, read as this layout's
+    def entity(self, key, name, x, y, d=None, attrs=None) -> Entity:
+        """An entity of this layout from plain numbers: its origin cell and direction. It is
+        not added."""
+        return Entity(key, name, Piece(x, y, d, self.node), {} if attrs is None else attrs)
+
+    def put(self, key, name, x, y, d=None, attrs=None) -> Entity:
+        """:meth:`entity`, added."""
+        return self.add(self.entity(key, name, x, y, d, attrs))
+
+    def xy(self, e: Entity):
+        """An entity's origin cell (x, y)."""
+        return e.piece.xy(self.node)
+
+    def dir(self, e: Entity):
+        """An entity's direction, None for one that has none."""
+        return e.piece.dir(self.node)
+
+    def cells(self, cat, e: Entity) -> set:
+        """The cells an entity covers."""
+        return cat.cells(e.name, e.piece.xy(self.node), e.piece.dir(self.node))
+
+    def rows(self) -> list:
+        """Every entity as plain values (``Entity.row``), in key order."""
+        return [self.entities[k].row(self.node) for k in sorted(self.entities, key=natural_key)]
+
+    def _own(self, e: Entity):
+        if e.piece.node is not self.node:
+            raise Mismatch(f"{e.key} is in {e.piece.node.path}, not in the layout's "
+                           f"{self.node.path}: convert its piece with .in_(layout.node) first")
+        return e
+
+    def __eq__(self, other):
+        """The same record: every field but the node, the entities by their plain values."""
+        if not isinstance(other, Layout):
+            return NotImplemented
+        names = ("level", "name", "size", "insts", "covers", "plots", "claims", "marks",
+                 "wirenets", "wires", "ports", "nets")
+        return (all(getattr(self, n) == getattr(other, n) for n in names)
+                and tuple(self.low) == tuple(other.low)
+                and self.rows() == other.rows())
+
+    __hash__ = None
 
     def add(self, e: Entity):
         if e.key in self.entities:
             raise FkpError(e.key, "duplicate key")
-        self.entities[e.key] = e
+        self.entities[self._own(e).key] = e
         return e
 
     def copy(self, **changes):
@@ -332,9 +418,10 @@ class Layout:
                       covers=dict(self.covers), plots=dict(self.plots),
                       claims=dict(self.claims), marks=dict(self.marks),
                       entities=dict(self.entities), wirenets=dict(self.wirenets),
-                      wires=list(self.wires), ports=dict(self.ports), nets=list(self.nets))
+                      wires=list(self.wires), ports=dict(self.ports), nets=list(self.nets),
+                      node=self.node)
         fields.update(changes)
-        return Layout(**fields)
+        return type(self)(**fields)
 
     def with_(self, entities, without=()):
         """A new Layout with ``entities`` added (and the keys in ``without`` taken out first),
@@ -354,51 +441,36 @@ class Layout:
         for e in entities:
             if e.key in ents:
                 raise FkpError(e.key, "duplicate key")
-            ents[e.key] = e
+            ents[self._own(e).key] = e
         return self.copy(entities=ents) if covers is None else self.copy(entities=ents,
                                                                           covers=covers)
 
 
 # -- formatting -----------------------------------------------------------------------------------
 def fmt(v):
-    v = float(v)
-    if v == int(v):
-        return str(int(v))
-    return repr(v)
-
-
-def _num(s, where):
-    try:
-        v = float(s)
-    except ValueError:
-        raise FkpError(where, f"not a number: {s!r}") from None
-    return int(v) if v == int(v) and "." not in s else v
-
-
-def _pair(s, where):
-    parts = s.split(",")
-    if len(parts) != 2:
-        raise FkpError(where, f"expected x,y, got {s!r}")
-    return _num(parts[0], where), _num(parts[1], where)
+    """A whole number as the text writes it; a fraction is an error (SPEC G23)."""
+    if v != int(v):
+        raise ValueError(f"a layout holds whole cells, got {v!r}")
+    return str(int(v))
 
 
 def _int(s, where):
-    v = _num(s, where)
-    if not isinstance(v, int):
-        raise FkpError(where, f"expected a whole number, got {s!r}")
-    return v
+    try:
+        return int(s)
+    except ValueError:
+        raise FkpError(where, f"expected a whole number, got {s!r}") from None
 
 
-#: The lanes a port record may name: one, or both of a belt end's two (2.0.41).
-PORT_LANES = ("L", "R", "LR")
-
-
-def _tile(s, where):
-    """``x,y`` of a whole tile (a port's), unlike :func:`_pair`'s position."""
+def _pair(s, where):
+    """``x,y``: a cell."""
     parts = s.split(",")
     if len(parts) != 2:
         raise FkpError(where, f"expected x,y, got {s!r}")
     return _int(parts[0], where), _int(parts[1], where)
+
+
+#: The lanes a port record may name: one, or both of a belt end's two (2.0.41).
+PORT_LANES = ("L", "R", "LR")
 
 
 def _size(s, where):
@@ -458,8 +530,11 @@ def loads(text, path="<fkp>") -> Layout:
         if not t:
             continue
         if lay is None:
-            if len(t) != 4 or t[0] != "fkp" or t[1] != "1" or t[2] not in ("factory", "surface"):
-                raise FkpError(where, "the first line must be: fkp 1 factory|surface <name>")
+            if t[:2] == ["fkp", "1"]:
+                raise FkpError(where, "an fkp 1 layout holds game centres, not cells: build it "
+                                      "again, or convert it with tools/fkp_cells.py")
+            if len(t) != 4 or t[0] != "fkp" or t[1] != "2" or t[2] not in ("factory", "surface"):
+                raise FkpError(where, "the first line must be: fkp 2 factory|surface <name>")
             lay = Layout(t[2], t[3])
             continue
         head = t[0]
@@ -473,7 +548,9 @@ def loads(text, path="<fkp>") -> Layout:
                     raise FkpError(where, "box <x0>,<y0> <x1>,<y1> belongs to a factory")
                 x0, y0 = _pair(t[1], where)
                 x1, y1 = _pair(t[2], where)
-                lay.low, lay.size = (int(x0), int(y0)), (int(x1), int(y1))
+                if x1 < x0 or y1 < y0:
+                    raise FkpError(where, "a box is its first and last cells")
+                lay.low, lay.size = (x0, y0), (x1 + 1, y1 + 1)
             elif head == "inst":
                 i = t.index("at")
                 if t[i + 2] != "rot" or t[i + 4] != "sig" or len(t) != i + 6:
@@ -503,7 +580,7 @@ def loads(text, path="<fkp>") -> Layout:
                     raise FkpError(where, f"lane: expected L, R or LR, got {t[7]!r}")
                 if not t[1].rpartition(".")[0] or not t[1].rpartition(".")[2]:
                     raise FkpError(where, f"{t[1]}: a port record's key is <inst>.<name>")
-                x, y = _tile(t[3], where)
+                x, y = _pair(t[3], where)
                 _put(lay.ports, t[1], PortRec(t[1], x, y, _DIR[t[5]], t[7], t[9]), where)
             elif head == "claim":
                 if t[2] != "box":
@@ -546,7 +623,7 @@ def loads(text, path="<fkp>") -> Layout:
                 rest, d = t[4:], None
                 if rest and rest[0] in _DIR:
                     d, rest = _DIR[rest[0]], rest[1:]
-                e = Entity(t[1], t[2], x, y, d, _kv(rest, where))
+                e = lay.entity(t[1], t[2], x, y, d, _kv(rest, where))
                 if e.key in lay.entities:
                     raise FkpError(where, f"duplicate key {e.key}")
                 lay.entities[e.key] = e
@@ -555,7 +632,7 @@ def loads(text, path="<fkp>") -> Layout:
         except IndexError:
             raise FkpError(where, f"incomplete {head} line") from None
     if lay is None:
-        raise FkpError(path, "empty file: the first line must be: fkp 1 factory|surface <name>")
+        raise FkpError(path, "empty file: the first line must be: fkp 2 factory|surface <name>")
     lay.wires = sort_wires(lay.wires)
     lay.nets = sorted(lay.nets, key=natural_key)
     return lay
@@ -576,9 +653,9 @@ def _put(table, key, rec, where):
 # -- write ----------------------------------------------------------------------------------------
 def record_lines(lay: Layout) -> list:
     """Every line except the entities, in canonical order."""
-    out = [f"fkp 1 {lay.level} {lay.name}"]
+    out = [f"fkp 2 {lay.level} {lay.name}"]
     if lay.size is not None and tuple(lay.low) != (0, 0):
-        out.append(f"box {lay.low[0]},{lay.low[1]} {lay.size[0]},{lay.size[1]}")
+        out.append(f"box {lay.low[0]},{lay.low[1]} {lay.size[0] - 1},{lay.size[1] - 1}")
     elif lay.size is not None:
         out.append(f"size {lay.size[0]}x{lay.size[1]}")
     for path in sorted(lay.insts, key=natural_key):
@@ -619,10 +696,15 @@ def record_lines(lay: Layout) -> list:
     return out
 
 
-def entity_line(e: Entity) -> str:
-    parts = ["e", e.key, e.name, f"{fmt(e.x)},{fmt(e.y)}"]
-    if e.dir is not None:
-        parts.append(DIRS[e.dir % 16])
+def entity_line(e: Entity, node=None) -> str:
+    """An entity's line, its numbers read as ``node``'s (default: the entity's own node, for a
+    row shown outside a layout)."""
+    node = e.piece.node if node is None else node
+    x, y = e.piece.xy(node)
+    d = e.piece.dir(node)
+    parts = ["e", e.key, e.name, f"{x},{y}"]
+    if d is not None:
+        parts.append(DIRS[d % 16])
     return " ".join(parts + _kv_text(e.attrs, first=("recipe", "net", "ug")))
 
 
@@ -634,7 +716,7 @@ def dumps(lay: Layout, cat=None) -> str:
             raise InvariantError(problems)
     lines = record_lines(lay)
     for key in sorted(lay.entities, key=natural_key):
-        lines.append(entity_line(lay.entities[key]))
+        lines.append(entity_line(lay.entities[key], lay.node))
     return "\n".join(lines) + "\n"
 
 
@@ -650,21 +732,23 @@ def save(lay: Layout, path, cat):
 
 
 # -- invariants -----------------------------------------------------------------------------------
-def tiles_of(cat, e: Entity):
-    return cat.tiles(e.name, float(e.x), float(e.y), e.dir if e.dir is not None else 0)
+def cells_of(cat, e: Entity, node) -> set:
+    """The cells an entity covers, read as ``node``'s (``Layout.cells`` for a layout's own)."""
+    return cat.cells(e.name, e.piece.xy(node), e.piece.dir(node))
 
 
 def extent(lay, margin=0):
-    """(x0, y0, x1, y1): a layout's frame as a box (``Layout.extent``), for a Layout or anything
-    with a ``size`` (and maybe a ``low``); None without a size. ``margin`` grows it on the sides
-    the frame reaches behind the origin and on the east and south (where a route may stray past
-    the frame; a frame from the origin keeps its north and west edges, as before 5.1)."""
+    """(x0, y0, x1, y1): a layout's frame as a box, its first and last cells
+    (``Layout.extent``), for a Layout or anything with a ``size`` (and maybe a ``low``); None
+    without a size. ``margin`` grows it on the sides the frame reaches behind the origin and on
+    the east and south (where a route may stray past the frame; a frame from the origin keeps
+    its north and west edges)."""
     size = getattr(lay, "size", None)
     if not size:
         return None
     x0, y0 = getattr(lay, "low", (0, 0)) or (0, 0)
     return (x0 - (margin if x0 < 0 else 0), y0 - (margin if y0 < 0 else 0),
-            size[0] + margin, size[1] + margin)
+            size[0] - 1 + margin, size[1] - 1 + margin)
 
 
 def _frame_text(lay):
@@ -733,8 +817,12 @@ def invariants(lay: Layout, cat, nets=None, sizes=None) -> list:
             elif "|" in net and cat.kind(e.name) not in LANE_TYPES:
                 problems.append(f"{key}: a {e.name} has no lanes ({net}): its nets are written "
                                 f"{hand_net(net)}")
+        if e.piece.node is not lay.node:
+            problems.append(f"{key}: its piece is in {e.piece.node.path}, not the layout's "
+                            f"{lay.node.path}")
+            continue
         try:
-            tiles = tiles_of(cat, e)
+            tiles = lay.cells(cat, e)
         except ValueError as exc:
             problems.append(f"{key}: {exc}")
             continue
@@ -745,7 +833,7 @@ def invariants(lay: Layout, cat, nets=None, sizes=None) -> list:
                 problems.append(f"{key}: tile {t[0]},{t[1]} is already {taken[t]}")
             else:
                 taken[t] = key
-            if ext is not None and not (ext[0] <= t[0] < ext[2] and ext[1] <= t[1] < ext[3]):
+            if ext is not None and not _cells.in_box(ext, t):
                 problems.append(f"{key}: tile {t[0]},{t[1]} is outside the factory's "
                                 f"{_frame_text(lay)} frame")
     for name in sorted(lay.ports, key=natural_key):
@@ -757,8 +845,7 @@ def invariants(lay: Layout, cat, nets=None, sizes=None) -> list:
         # 2.0.48: a port is an edge of its module's frame and lays no carrier; its record names
         # the tile just inside that edge, which must lie in the factory's frame
         tile = None if rec is None else port_tile(rec, r, (sizes or {}).get(inst))
-        if ext is not None and tile is not None \
-                and not (ext[0] <= tile[0] < ext[2] and ext[1] <= tile[1] < ext[3]):
+        if ext is not None and tile is not None and not _cells.in_box(ext, tile):
             problems.append(f"port {name}: tile {tile[0]},{tile[1]} is outside "
                             f"the factory's {_frame_text(lay)} frame")
     for w in lay.wires:

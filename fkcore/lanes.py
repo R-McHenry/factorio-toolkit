@@ -49,7 +49,7 @@ from dataclasses import dataclass, field
 
 from . import arms as armsmod
 from . import connect as connectmod
-from . import fkp as fkpmod
+from . import centres as fkpmod
 from . import lanephys as phys
 
 __all__ = ["Node", "Edge", "LaneGraph", "build", "lane_rate", "inserter_rate", "ROTATION",

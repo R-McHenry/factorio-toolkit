@@ -1,4 +1,4 @@
-fkp 1 factory design
+fkp 2 factory design
 size 32x71
 inst c0 Chest provider=true rate=4 at 28,8 rot 0 sig c724e6c441
 inst c1 Chest provider=true rate=4 at 28,10 rot 0 sig c724e6c441
@@ -49,649 +49,649 @@ inst p29 Chest item=iron-plate rate=2 requester=true at 8,66 rot 0 sig 61565a40c
 inst p30 Chest item=iron-plate rate=2 requester=true at 8,68 rot 0 sig 61565a40ca
 inst p31 Chest item=iron-plate rate=2 requester=true at 8,70 rot 0 sig 61565a40ca
 cover power power pole=medium-electric-pole
-e c0/c0 passive-provider-chest 28.5,8.5 rate=4 role=provider
-e c1/c0 passive-provider-chest 28.5,10.5 rate=4 role=provider
-e c2/c0 passive-provider-chest 28.5,12.5 rate=4 role=provider
-e c3/c0 passive-provider-chest 28.5,14.5 rate=4 role=provider
-e c4/c0 passive-provider-chest 28.5,16.5 rate=4 role=provider
-e c5/c0 passive-provider-chest 28.5,18.5 rate=4 role=provider
-e c6/c0 passive-provider-chest 28.5,20.5 rate=4 role=provider
-e c7/c0 passive-provider-chest 28.5,22.5 rate=4 role=provider
-e c8/c0 passive-provider-chest 28.5,24.5 rate=4 role=provider
-e c9/c0 passive-provider-chest 28.5,26.5 rate=4 role=provider
-e c10/c0 passive-provider-chest 28.5,28.5 rate=4 role=provider
-e c11/c0 passive-provider-chest 28.5,30.5 rate=4 role=provider
-e c12/c0 passive-provider-chest 28.5,32.5 rate=4 role=provider
-e c13/c0 passive-provider-chest 28.5,34.5 rate=4 role=provider
-e c14/c0 passive-provider-chest 28.5,36.5 rate=4 role=provider
-e c15/c0 passive-provider-chest 28.5,38.5 rate=4 role=provider
-e p0/c0 requester-chest 8.5,8.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p1/c0 requester-chest 8.5,10.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p2/c0 requester-chest 8.5,12.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p3/c0 requester-chest 8.5,14.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p4/c0 requester-chest 8.5,16.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p5/c0 requester-chest 8.5,18.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p6/c0 requester-chest 8.5,20.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p7/c0 requester-chest 8.5,22.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p8/c0 requester-chest 8.5,24.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p9/c0 requester-chest 8.5,26.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p10/c0 requester-chest 8.5,28.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p11/c0 requester-chest 8.5,30.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p12/c0 requester-chest 8.5,32.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p13/c0 requester-chest 8.5,34.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p14/c0 requester-chest 8.5,36.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p15/c0 requester-chest 8.5,38.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p16/c0 requester-chest 8.5,40.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p17/c0 requester-chest 8.5,42.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p18/c0 requester-chest 8.5,44.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p19/c0 requester-chest 8.5,46.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p20/c0 requester-chest 8.5,48.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p21/c0 requester-chest 8.5,50.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p22/c0 requester-chest 8.5,52.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p23/c0 requester-chest 8.5,54.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p24/c0 requester-chest 8.5,56.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p25/c0 requester-chest 8.5,58.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p26/c0 requester-chest 8.5,60.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p27/c0 requester-chest 8.5,62.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p28/c0 requester-chest 8.5,64.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p29/c0 requester-chest 8.5,66.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p30/c0 requester-chest 8.5,68.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e p31/c0 requester-chest 8.5,70.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
-e power/p0 medium-electric-pole 28.5,5.5
-e power/p1 medium-electric-pole 7.5,9.5
-e power/p2 medium-electric-pole 26.5,13.5
-e power/p3 medium-electric-pole 6.5,17.5
-e power/p4 medium-electric-pole 6.5,19.5
-e power/p5 medium-electric-pole 26.5,21.5
-e power/p6 medium-electric-pole 7.5,27.5
-e power/p7 medium-electric-pole 26.5,29.5
-e power/p8 medium-electric-pole 7.5,31.5
-e power/p9 medium-electric-pole 26.5,37.5
-e power/p10 medium-electric-pole 6.5,39.5
-e power/p11 medium-electric-pole 18.5,40.5
-e power/p12 medium-electric-pole 12.5,46.5
-e power/p13 medium-electric-pole 4.5,47.5
-e power/p14 medium-electric-pole 12.5,50.5
-e power/p15 medium-electric-pole 4.5,55.5
-e power/p16 medium-electric-pole 4.5,57.5
-e power/p17 medium-electric-pole 11.5,57.5
-e power/p18 medium-electric-pole 6.5,65.5
-e power/p19 medium-electric-pole 6.5,67.5
-e ~plates/b0 express-transport-belt 10.5,8.5 E net=plates|plates
-e ~plates/b1 express-transport-belt 11.5,8.5 E net=plates|plates
-e ~plates/b2 express-transport-belt 12.5,8.5 E net=plates|plates
-e ~plates/b3 express-transport-belt 13.5,8.5 E net=plates|plates
-e ~plates/b5 express-transport-belt 15.5,8.5 E net=plates|plates
-e ~plates/b6 express-transport-belt 16.5,8.5 E net=plates|plates
-e ~plates/b7 express-transport-belt 17.5,8.5 E net=plates|plates
-e ~plates/b8 express-transport-belt 18.5,8.5 E net=plates|plates
-e ~plates/b9 express-transport-belt 19.5,8.5 E net=plates|plates
-e ~plates/b10 express-transport-belt 20.5,8.5 E net=plates|plates
-e ~plates/b11 express-transport-belt 21.5,8.5 E net=plates|plates
-e ~plates/b12 express-transport-belt 22.5,8.5 E net=plates|plates
-e ~plates/b14 express-transport-belt 24.5,8.5 E net=plates|plates
-e ~plates/b15 express-transport-belt 25.5,8.5 E net=plates|plates
-e ~plates/b16 express-transport-belt 26.5,8.5 N net=plates|plates
-e ~plates/b17 express-transport-belt 26.5,7.5 N net=plates|plates
-e ~plates/b18 express-transport-belt 26.5,6.5 E net=plates|plates
-e ~plates/b20 express-transport-belt 28.5,6.5 E net=plates|plates
-e ~plates/b21 express-transport-belt 29.5,6.5 E net=plates|plates
-e ~plates/b22 express-transport-belt 30.5,6.5 S net=plates|plates
-e ~plates/b24 express-transport-belt 30.5,8.5 S net=plates|plates
-e ~plates/b25 express-transport-belt 30.5,9.5 S net=plates|plates
-e ~plates/b26 express-transport-belt 30.5,10.5 S net=plates|plates
-e ~plates/b27 express-transport-belt 30.5,11.5 W net=plates|plates
-e ~plates/b28 express-transport-belt 29.5,11.5 W net=plates|plates
-e ~plates/b29 express-transport-belt 28.5,11.5 W net=plates|plates
-e ~plates/b30 express-transport-belt 27.5,11.5 W net=plates|plates
-e ~plates/b31 express-transport-belt 26.5,11.5 N net=plates|plates
-e ~plates/b32 express-transport-belt 26.5,10.5 W net=plates|plates
-e ~plates/b33 express-transport-belt 25.5,10.5 S net=plates|plates
-e ~plates/b35 express-transport-belt 25.5,12.5 E net=plates|plates
-e ~plates/b36 express-transport-belt 31.5,12.5 S net=plates|plates
-e ~plates/b37 express-transport-belt 31.5,13.5 S net=plates|plates
-e ~plates/b38 express-transport-belt 31.5,14.5 W net=plates|plates
-e ~plates/b39 express-transport-belt 25.5,14.5 S net=plates|plates
-e ~plates/b41 express-transport-belt 25.5,16.5 E net=plates|plates
-e ~plates/b42 express-transport-belt 31.5,16.5 S net=plates|plates
-e ~plates/b43 express-transport-belt 31.5,17.5 S net=plates|plates
-e ~plates/b44 express-transport-belt 31.5,18.5 W net=plates|plates
-e ~plates/b45 express-transport-belt 25.5,18.5 S net=plates|plates
-e ~plates/b47 express-transport-belt 25.5,20.5 E net=plates|plates
-e ~plates/b48 express-transport-belt 31.5,20.5 S net=plates|plates
-e ~plates/b49 express-transport-belt 31.5,21.5 S net=plates|plates
-e ~plates/b50 express-transport-belt 31.5,22.5 W net=plates|plates
-e ~plates/b51 express-transport-belt 25.5,22.5 S net=plates|plates
-e ~plates/b53 express-transport-belt 25.5,24.5 E net=plates|plates
-e ~plates/b54 express-transport-belt 31.5,24.5 S net=plates|plates
-e ~plates/b55 express-transport-belt 31.5,25.5 S net=plates|plates
-e ~plates/b56 express-transport-belt 31.5,26.5 W net=plates|plates
-e ~plates/b57 express-transport-belt 25.5,26.5 S net=plates|plates
-e ~plates/b59 express-transport-belt 25.5,28.5 E net=plates|plates
-e ~plates/b60 express-transport-belt 31.5,28.5 S net=plates|plates
-e ~plates/b61 express-transport-belt 31.5,29.5 S net=plates|plates
-e ~plates/b62 express-transport-belt 31.5,30.5 W net=plates|plates
-e ~plates/b63 express-transport-belt 25.5,30.5 S net=plates|plates
-e ~plates/b65 express-transport-belt 25.5,32.5 E net=plates|plates
-e ~plates/b66 express-transport-belt 31.5,32.5 S net=plates|plates
-e ~plates/b67 express-transport-belt 31.5,33.5 S net=plates|plates
-e ~plates/b68 express-transport-belt 31.5,34.5 W net=plates|plates
-e ~plates/b69 express-transport-belt 25.5,34.5 S net=plates|plates
-e ~plates/b71 express-transport-belt 25.5,36.5 E net=plates|plates
-e ~plates/b72 express-transport-belt 31.5,36.5 S net=plates|plates
-e ~plates/b73 express-transport-belt 31.5,37.5 S net=plates|plates
-e ~plates/b74 express-transport-belt 31.5,38.5 W net=plates|plates
-e ~plates/b75 express-transport-belt 30.5,38.5 S net=plates|plates
-e ~plates/b76 express-transport-belt 30.5,39.5 S net=plates|plates
-e ~plates/b77 express-transport-belt 30.5,40.5 W net=plates|plates
-e ~plates/b79 express-transport-belt 28.5,40.5 W net=plates|plates
-e ~plates/b81 express-transport-belt 10.5,9.5 N net=plates|plates
-e ~plates/b82 express-transport-belt 10.5,28.5 N net=plates|plates
-e ~plates/b83 express-transport-belt 10.5,27.5 N net=plates|plates
-e ~plates/b85 express-transport-belt 10.5,25.5 N net=plates|plates
-e ~plates/b86 express-transport-belt 10.5,24.5 N net=plates|plates
-e ~plates/b88 express-transport-belt 10.5,22.5 N net=plates|plates
-e ~plates/b90 express-transport-belt 10.5,20.5 N net=plates|plates
-e ~plates/b92 express-transport-belt 10.5,18.5 N net=plates|plates
-e ~plates/b94 express-transport-belt 10.5,16.5 N net=plates|plates
-e ~plates/b96 express-transport-belt 10.5,14.5 N net=plates|plates
-e ~plates/b97 express-transport-belt 10.5,13.5 N net=plates|plates
-e ~plates/b99 express-transport-belt 10.5,11.5 N net=plates|plates
-e ~plates/b100 express-transport-belt 10.5,30.5 N net=plates
-e ~plates/b101 express-transport-belt 10.5,29.5 E net=plates
-e ~plates/b102 express-transport-belt 11.5,29.5 N net=plates
-e ~plates/b103 express-transport-belt 11.5,28.5 W net=plates
-e ~plates/b104 express-transport-belt 10.5,32.5 N net=plates
-e ~plates/b105 express-transport-belt 10.5,31.5 N net=plates
-e ~plates/b106 express-transport-belt 10.5,34.5 N net=plates
-e ~plates/b108 express-transport-belt 10.5,36.5 N net=plates
-e ~plates/b109 express-transport-belt 10.5,35.5 N net=plates
-e ~plates/b110 express-transport-belt 10.5,38.5 N net=plates
-e ~plates/b112 express-transport-belt 10.5,40.5 N net=plates
-e ~plates/b115 express-transport-belt 10.5,41.5 N net=plates
-e ~plates/b117 express-transport-belt 10.5,43.5 N net=plates
-e ~plates/b119 express-transport-belt 10.5,45.5 N net=plates
-e ~plates/b121 express-transport-belt 10.5,47.5 N net=plates
-e ~plates/b123 express-transport-belt 10.5,49.5 N net=plates
-e ~plates/b125 express-transport-belt 10.5,51.5 N net=plates
-e ~plates/b127 express-transport-belt 10.5,53.5 N net=plates
-e ~plates/b129 express-transport-belt 10.5,55.5 N net=plates
-e ~plates/b130 express-transport-belt 10.5,58.5 N net=plates
-e ~plates/b131 express-transport-belt 10.5,57.5 N net=plates
-e ~plates/b132 express-transport-belt 10.5,60.5 N net=plates
-e ~plates/b133 express-transport-belt 10.5,59.5 N net=plates
-e ~plates/b134 express-transport-belt 10.5,62.5 N net=plates
-e ~plates/b135 express-transport-belt 10.5,61.5 N net=plates
-e ~plates/b136 express-transport-belt 10.5,64.5 N net=plates
-e ~plates/b137 express-transport-belt 10.5,63.5 N net=plates
-e ~plates/b138 express-transport-belt 10.5,66.5 N net=plates
-e ~plates/b139 express-transport-belt 10.5,65.5 N net=plates
-e ~plates/b140 express-transport-belt 10.5,68.5 N net=plates
-e ~plates/b141 express-transport-belt 10.5,67.5 N net=plates
-e ~plates/b142 express-transport-belt 10.5,70.5 N net=plates
-e ~plates/b143 express-transport-belt 10.5,69.5 N net=plates
-e ~plates/b144 express-transport-belt 11.5,38.5 E net=plates
-e ~plates/b145 express-transport-belt 12.5,38.5 E net=plates
-e ~plates/b146 express-transport-belt 13.5,38.5 E net=plates
-e ~plates/b147 express-transport-belt 14.5,38.5 E net=plates
-e ~plates/b148 express-transport-belt 15.5,38.5 E net=plates
-e ~plates/b149 express-transport-belt 16.5,38.5 E net=plates
-e ~plates/b150 express-transport-belt 17.5,38.5 E net=plates
-e ~plates/b151 express-transport-belt 18.5,38.5 E net=plates
-e ~plates/b152 express-transport-belt 19.5,38.5 E net=plates
-e ~plates/b153 express-transport-belt 20.5,38.5 E net=plates
-e ~plates/b154 express-transport-belt 21.5,38.5 E net=plates
-e ~plates/b156 express-transport-belt 23.5,38.5 E net=plates
-e ~plates/b157 express-transport-belt 24.5,38.5 E net=plates
-e ~plates/b159 express-transport-belt 26.5,38.5 E net=plates
-e ~plates/b160 express-transport-belt 26.5,39.5 S net=plates
-e ~plates/b161 express-transport-belt 26.5,40.5 S net=plates
-e ~plates/b162 express-transport-belt 26.5,41.5 S net=plates
-e ~plates/b163 express-transport-belt 26.5,42.5 E net=plates
-e ~plates/b164 express-transport-belt 27.5,42.5 E net=plates
-e ~plates/b165 express-transport-belt 28.5,42.5 E net=plates
-e ~plates/b166 express-transport-belt 29.5,42.5 E net=plates
-e ~plates/b167 express-transport-belt 30.5,42.5 N net=plates
-e ~plates/b168 express-transport-belt 30.5,41.5 W net=plates
-e ~plates/b169 express-transport-belt 8.5,6.5 E net=plates
-e ~plates/b171 express-transport-belt 10.5,6.5 E net=plates
-e ~plates/b172 express-transport-belt 11.5,6.5 E net=plates
-e ~plates/b173 express-transport-belt 12.5,6.5 E net=plates
-e ~plates/b174 express-transport-belt 13.5,6.5 E net=plates
-e ~plates/b175 express-transport-belt 14.5,6.5 E net=plates
-e ~plates/b176 express-transport-belt 15.5,6.5 E net=plates
-e ~plates/b177 express-transport-belt 16.5,6.5 E net=plates
-e ~plates/b178 express-transport-belt 17.5,6.5 E net=plates
-e ~plates/b179 express-transport-belt 18.5,6.5 E net=plates
-e ~plates/b180 express-transport-belt 19.5,6.5 E net=plates
-e ~plates/b181 express-transport-belt 20.5,6.5 N net=plates
-e ~plates/b182 express-transport-belt 20.5,5.5 E net=plates
-e ~plates/b183 express-transport-belt 21.5,5.5 E net=plates
-e ~plates/b184 express-transport-belt 22.5,5.5 E net=plates
-e ~plates/b185 express-transport-belt 23.5,5.5 E net=plates
-e ~plates/b186 express-transport-belt 24.5,5.5 E net=plates
-e ~plates/b187 express-transport-belt 25.5,5.5 E net=plates
-e ~plates/b189 express-transport-belt 27.5,4.5 E net=plates
-e ~plates/b190 express-transport-belt 28.5,4.5 E net=plates
-e ~plates/b191 express-transport-belt 29.5,4.5 E net=plates
-e ~plates/b192 express-transport-belt 30.5,4.5 E net=plates
-e ~plates/b193 express-transport-belt 31.5,4.5 S net=plates
-e ~plates/b194 express-transport-belt 31.5,5.5 S net=plates
-e ~plates/b195 express-transport-belt 31.5,6.5 S net=plates
-e ~plates/b196 express-transport-belt 23.5,37.5 N net=plates
-e ~plates/b198 express-transport-belt 23.5,35.5 N net=plates
-e ~plates/b199 express-transport-belt 23.5,34.5 E net=plates
-e ~plates/b200 express-transport-belt 24.5,34.5 S net=plates
-e ~plates/b201 express-transport-belt 11.5,36.5 E net=plates
-e ~plates/b202 express-transport-belt 12.5,36.5 S net=plates
-e ~plates/b203 express-transport-belt 12.5,37.5 S net=plates
-e ~plates/b204 express-transport-belt 22.5,35.5 N net=plates
-e ~plates/b205 express-transport-belt 22.5,34.5 N net=plates
-e ~plates/b206 express-transport-belt 22.5,33.5 N net=plates
-e ~plates/b207 express-transport-belt 22.5,32.5 N net=plates
-e ~plates/b209 express-transport-belt 22.5,30.5 E net=plates
-e ~plates/b210 express-transport-belt 23.5,30.5 E net=plates
-e ~plates/b211 express-transport-belt 24.5,30.5 S net=plates
-e ~plates/b212 express-transport-belt 6.5,42.5 N net=plates
-e ~plates/b213 express-transport-belt 6.5,41.5 E net=plates
-e ~plates/b214 express-transport-belt 7.5,41.5 E net=plates
-e ~plates/b215 express-transport-belt 8.5,41.5 E net=plates
-e ~plates/b216 express-transport-belt 9.5,41.5 E net=plates
-e ~plates/b217 express-transport-belt 6.5,44.5 N net=plates
-e ~plates/b218 express-transport-belt 6.5,43.5 E net=plates
-e ~plates/b219 express-transport-belt 7.5,43.5 E net=plates
-e ~plates/b220 express-transport-belt 8.5,43.5 E net=plates
-e ~plates/b221 express-transport-belt 9.5,43.5 E net=plates
-e ~plates/b222 express-transport-belt 6.5,46.5 N net=plates
-e ~plates/b223 express-transport-belt 6.5,45.5 E net=plates
-e ~plates/b224 express-transport-belt 7.5,45.5 E net=plates
-e ~plates/b225 express-transport-belt 8.5,45.5 E net=plates
-e ~plates/b226 express-transport-belt 9.5,45.5 E net=plates
-e ~plates/b227 express-transport-belt 11.5,32.5 E net=plates
-e ~plates/b229 express-transport-belt 13.5,32.5 E net=plates
-e ~plates/b230 express-transport-belt 14.5,32.5 E net=plates
-e ~plates/b231 express-transport-belt 15.5,32.5 E net=plates
-e ~plates/b232 express-transport-belt 16.5,32.5 E net=plates
-e ~plates/b233 express-transport-belt 17.5,32.5 E net=plates
-e ~plates/b234 express-transport-belt 18.5,32.5 E net=plates
-e ~plates/b235 express-transport-belt 19.5,32.5 E net=plates
-e ~plates/b236 express-transport-belt 20.5,32.5 E net=plates
-e ~plates/b237 express-transport-belt 21.5,32.5 N net=plates
-e ~plates/b238 express-transport-belt 11.5,14.5 E net=plates
-e ~plates/b242 express-transport-belt 15.5,14.5 E net=plates
-e ~plates/b244 express-transport-belt 17.5,14.5 E net=plates
-e ~plates/b245 express-transport-belt 18.5,14.5 E net=plates
-e ~plates/b246 express-transport-belt 19.5,14.5 E net=plates
-e ~plates/b247 express-transport-belt 20.5,14.5 E net=plates
-e ~plates/b248 express-transport-belt 21.5,14.5 E net=plates
-e ~plates/b249 express-transport-belt 22.5,14.5 E net=plates
-e ~plates/b250 express-transport-belt 23.5,14.5 E net=plates
-e ~plates/b251 express-transport-belt 24.5,14.5 S net=plates
-e ~plates/b252 express-transport-belt 11.5,16.5 E net=plates
-e ~plates/b253 express-transport-belt 12.5,16.5 N net=plates
-e ~plates/b254 express-transport-belt 12.5,15.5 E net=plates
-e ~plates/b255 express-transport-belt 13.5,13.5 N net=plates
-e ~plates/b256 express-transport-belt 13.5,12.5 N net=plates
-e ~plates/b258 express-transport-belt 13.5,10.5 N net=plates
-e ~plates/b259 express-transport-belt 13.5,9.5 E net=plates
-e ~plates/b260 express-transport-belt 11.5,20.5 E net=plates
-e ~plates/b261 express-transport-belt 12.5,20.5 E net=plates
-e ~plates/b263 express-transport-belt 14.5,20.5 E net=plates
-e ~plates/b264 express-transport-belt 15.5,20.5 N net=plates
-e ~plates/b265 express-transport-belt 15.5,19.5 N net=plates
-e ~plates/b266 express-transport-belt 15.5,18.5 N net=plates
-e ~plates/b267 express-transport-belt 15.5,17.5 N net=plates
-e ~plates/b268 express-transport-belt 15.5,16.5 N net=plates
-e ~plates/b269 express-transport-belt 15.5,15.5 E net=plates
-e ~plates/b270 express-transport-belt 24.5,9.5 S net=plates
-e ~plates/b271 express-transport-belt 24.5,10.5 S net=plates
-e ~plates/b272 express-transport-belt 11.5,22.5 E net=plates
-e ~plates/b273 express-transport-belt 12.5,22.5 N net=plates
-e ~plates/b274 express-transport-belt 12.5,21.5 E net=plates
-e ~plates/b275 express-transport-belt 11.5,41.5 N net=plates
-e ~plates/b276 express-transport-belt 11.5,34.5 E net=plates
-e ~plates/b277 express-transport-belt 12.5,34.5 N net=plates
-e ~plates/b278 express-transport-belt 12.5,27.5 W net=plates
-e ~plates/b279 express-transport-belt 11.5,27.5 N net=plates
-e ~plates/b280 express-transport-belt 6.5,28.5 N net=plates
-e ~plates/b282 express-transport-belt 6.5,26.5 E net=plates
-e ~plates/b283 express-transport-belt 13.5,26.5 E net=plates
-e ~plates/b285 express-transport-belt 15.5,26.5 E net=plates
-e ~plates/b286 express-transport-belt 16.5,26.5 E net=plates
-e ~plates/b287 express-transport-belt 17.5,26.5 E net=plates
-e ~plates/b288 express-transport-belt 18.5,26.5 E net=plates
-e ~plates/b289 express-transport-belt 19.5,26.5 E net=plates
-e ~plates/b290 express-transport-belt 20.5,26.5 E net=plates
-e ~plates/b291 express-transport-belt 21.5,26.5 E net=plates
-e ~plates/b292 express-transport-belt 22.5,26.5 E net=plates
-e ~plates/b293 express-transport-belt 23.5,26.5 E net=plates
-e ~plates/b294 express-transport-belt 24.5,26.5 S net=plates
-e ~plates/b295 express-transport-belt 6.5,48.5 N net=plates
-e ~plates/b296 express-transport-belt 6.5,47.5 E net=plates
-e ~plates/b297 express-transport-belt 7.5,47.5 E net=plates
-e ~plates/b298 express-transport-belt 8.5,47.5 E net=plates
-e ~plates/b299 express-transport-belt 9.5,47.5 E net=plates
-e ~plates/b300 express-transport-belt 6.5,30.5 N net=plates
-e ~plates/b301 express-transport-belt 6.5,29.5 W net=plates
-e ~plates/b302 express-transport-belt 5.5,29.5 N net=plates
-e ~plates/b303 express-transport-belt 5.5,28.5 N net=plates
-e ~plates/b304 express-transport-belt 6.5,50.5 N net=plates
-e ~plates/b305 express-transport-belt 6.5,49.5 E net=plates
-e ~plates/b306 express-transport-belt 7.5,49.5 E net=plates
-e ~plates/b307 express-transport-belt 8.5,49.5 E net=plates
-e ~plates/b308 express-transport-belt 9.5,49.5 E net=plates
-e ~plates/b309 express-transport-belt 11.5,43.5 E net=plates
-e ~plates/b310 express-transport-belt 12.5,43.5 E net=plates
-e ~plates/b311 express-transport-belt 13.5,43.5 N net=plates
-e ~plates/b313 express-transport-belt 13.5,41.5 N net=plates
-e ~plates/b314 express-transport-belt 13.5,40.5 N net=plates
-e ~plates/b315 express-transport-belt 13.5,27.5 E net=plates
-e ~plates/b316 express-transport-belt 6.5,52.5 N net=plates
-e ~plates/b317 express-transport-belt 6.5,51.5 E net=plates
-e ~plates/b318 express-transport-belt 7.5,51.5 E net=plates
-e ~plates/b319 express-transport-belt 8.5,51.5 E net=plates
-e ~plates/b320 express-transport-belt 9.5,51.5 E net=plates
-e ~plates/b321 express-transport-belt 11.5,45.5 E net=plates
-e ~plates/b322 express-transport-belt 12.5,45.5 E net=plates
-e ~plates/b323 express-transport-belt 13.5,45.5 E net=plates
-e ~plates/b324 express-transport-belt 14.5,45.5 N net=plates
-e ~plates/b325 express-transport-belt 14.5,44.5 N net=plates
-e ~plates/b326 express-transport-belt 14.5,43.5 N net=plates
-e ~plates/b327 express-transport-belt 6.5,54.5 N net=plates
-e ~plates/b328 express-transport-belt 6.5,53.5 E net=plates
-e ~plates/b329 express-transport-belt 7.5,53.5 E net=plates
-e ~plates/b330 express-transport-belt 8.5,53.5 E net=plates
-e ~plates/b331 express-transport-belt 9.5,53.5 E net=plates
-e ~plates/b332 express-transport-belt 11.5,47.5 E net=plates
-e ~plates/b333 express-transport-belt 12.5,47.5 E net=plates
-e ~plates/b335 express-transport-belt 14.5,47.5 E net=plates
-e ~plates/b336 express-transport-belt 15.5,47.5 E net=plates
-e ~plates/b338 express-transport-belt 17.5,47.5 E net=plates
-e ~plates/b339 express-transport-belt 18.5,47.5 E net=plates
-e ~plates/b340 express-transport-belt 19.5,47.5 E net=plates
-e ~plates/b341 express-transport-belt 20.5,47.5 E net=plates
-e ~plates/b342 express-transport-belt 21.5,47.5 N net=plates
-e ~plates/b343 express-transport-belt 21.5,46.5 N net=plates
-e ~plates/b344 express-transport-belt 21.5,45.5 N net=plates
-e ~plates/b345 express-transport-belt 21.5,44.5 N net=plates
-e ~plates/b346 express-transport-belt 21.5,43.5 N net=plates
-e ~plates/b347 express-transport-belt 21.5,42.5 N net=plates
-e ~plates/b348 express-transport-belt 21.5,41.5 N net=plates
-e ~plates/b349 express-transport-belt 21.5,22.5 E net=plates
-e ~plates/b350 express-transport-belt 22.5,22.5 E net=plates
-e ~plates/b351 express-transport-belt 23.5,22.5 E net=plates
-e ~plates/b352 express-transport-belt 24.5,22.5 S net=plates
-e ~plates/b353 express-transport-belt 6.5,56.5 N net=plates
-e ~plates/b354 express-transport-belt 6.5,55.5 E net=plates
-e ~plates/b355 express-transport-belt 7.5,55.5 E net=plates
-e ~plates/b356 express-transport-belt 8.5,55.5 E net=plates
-e ~plates/b357 express-transport-belt 9.5,55.5 E net=plates
-e ~plates/b358 express-transport-belt 11.5,49.5 E net=plates
-e ~plates/b359 express-transport-belt 12.5,49.5 N net=plates
-e ~plates/b360 express-transport-belt 12.5,48.5 E net=plates
-e ~plates/b361 express-transport-belt 6.5,58.5 N net=plates
-e ~plates/b362 express-transport-belt 6.5,57.5 E net=plates
-e ~plates/b363 express-transport-belt 7.5,57.5 E net=plates
-e ~plates/b364 express-transport-belt 8.5,57.5 E net=plates
-e ~plates/b365 express-transport-belt 9.5,57.5 E net=plates
-e ~plates/b366 express-transport-belt 11.5,51.5 E net=plates
-e ~plates/b367 express-transport-belt 12.5,51.5 E net=plates
-e ~plates/b369 express-transport-belt 14.5,51.5 E net=plates
-e ~plates/b370 express-transport-belt 15.5,51.5 N net=plates
-e ~plates/b371 express-transport-belt 15.5,50.5 N net=plates
-e ~plates/b372 express-transport-belt 15.5,49.5 N net=plates
-e ~plates/b373 express-transport-belt 15.5,48.5 E net=plates
-e ~plates/b374 express-transport-belt 6.5,60.5 N net=plates
-e ~plates/b375 express-transport-belt 6.5,59.5 E net=plates
-e ~plates/b376 express-transport-belt 7.5,59.5 E net=plates
-e ~plates/b377 express-transport-belt 8.5,59.5 E net=plates
-e ~plates/b378 express-transport-belt 9.5,59.5 E net=plates
-e ~plates/b379 express-transport-belt 11.5,53.5 E net=plates
-e ~plates/b380 express-transport-belt 12.5,53.5 N net=plates
-e ~plates/b381 express-transport-belt 12.5,52.5 E net=plates
-e ~plates/b382 express-transport-belt 6.5,62.5 N net=plates
-e ~plates/b383 express-transport-belt 6.5,61.5 E net=plates
-e ~plates/b384 express-transport-belt 7.5,61.5 E net=plates
-e ~plates/b385 express-transport-belt 8.5,61.5 E net=plates
-e ~plates/b386 express-transport-belt 9.5,61.5 E net=plates
-e ~plates/b387 express-transport-belt 11.5,55.5 E net=plates
-e ~plates/b388 express-transport-belt 12.5,55.5 E net=plates
-e ~plates/b389 express-transport-belt 13.5,55.5 E net=plates
-e ~plates/b390 express-transport-belt 14.5,55.5 E net=plates
-e ~plates/b391 express-transport-belt 15.5,55.5 E net=plates
-e ~plates/b392 express-transport-belt 16.5,55.5 E net=plates
-e ~plates/b393 express-transport-belt 17.5,55.5 E net=plates
-e ~plates/b394 express-transport-belt 18.5,55.5 E net=plates
-e ~plates/b395 express-transport-belt 19.5,55.5 E net=plates
-e ~plates/b396 express-transport-belt 20.5,55.5 N net=plates
-e ~plates/b397 express-transport-belt 20.5,54.5 N net=plates
-e ~plates/b398 express-transport-belt 20.5,53.5 N net=plates
-e ~plates/b399 express-transport-belt 20.5,52.5 N net=plates
-e ~plates/b400 express-transport-belt 20.5,51.5 N net=plates
-e ~plates/b401 express-transport-belt 20.5,50.5 N net=plates
-e ~plates/b402 express-transport-belt 20.5,49.5 N net=plates
-e ~plates/b403 express-transport-belt 20.5,42.5 N net=plates
-e ~plates/b404 express-transport-belt 20.5,41.5 N net=plates
-e ~plates/b405 express-transport-belt 20.5,40.5 N net=plates
-e ~plates/b406 express-transport-belt 20.5,21.5 N net=plates
-e ~plates/b407 express-transport-belt 20.5,20.5 N net=plates
-e ~plates/b408 express-transport-belt 20.5,19.5 N net=plates
-e ~plates/b409 express-transport-belt 20.5,18.5 E net=plates
-e ~plates/b410 express-transport-belt 21.5,18.5 E net=plates
-e ~plates/b411 express-transport-belt 22.5,18.5 E net=plates
-e ~plates/b412 express-transport-belt 23.5,18.5 E net=plates
-e ~plates/b413 express-transport-belt 24.5,18.5 S net=plates
-e ~plates/b414 express-transport-belt 6.5,64.5 N net=plates
-e ~plates/b415 express-transport-belt 6.5,63.5 E net=plates
-e ~plates/b416 express-transport-belt 7.5,63.5 E net=plates
-e ~plates/b417 express-transport-belt 8.5,63.5 E net=plates
-e ~plates/b418 express-transport-belt 9.5,63.5 E net=plates
-e ~plates/b419 express-transport-belt 15.5,13.5 N net=plates
-e ~plates/b420 express-transport-belt 15.5,12.5 W net=plates
-e ~plates/b421 express-transport-belt 14.5,12.5 N net=plates
-e ~plates/b422 express-transport-belt 6.5,12.5 N net=plates
-e ~plates/b423 express-transport-belt 6.5,11.5 N net=plates
-e ~plates/b424 express-transport-belt 6.5,10.5 N net=plates
-e ~plates/b425 express-transport-belt 6.5,9.5 N net=plates
-e ~plates/b426 express-transport-belt 6.5,8.5 N net=plates
-e ~plates/b427 express-transport-belt 6.5,7.5 N net=plates
-e ~plates/b428 express-transport-belt 6.5,6.5 N net=plates
-e ~plates/b429 express-transport-belt 6.5,5.5 E net=plates
-e ~plates/b430 express-transport-belt 7.5,5.5 E net=plates
-e ~plates/b431 express-transport-belt 8.5,5.5 E net=plates
-e ~plates/b432 express-transport-belt 6.5,24.5 N net=plates
-e ~plates/b433 express-transport-belt 6.5,23.5 W net=plates
-e ~plates/b434 express-transport-belt 5.5,23.5 S net=plates
-e ~plates/b435 express-transport-belt 5.5,24.5 S net=plates
-e ~plates/b436 express-transport-belt 5.5,31.5 E net=plates
-e ~plates/i0 fast-inserter 27.5,8.5 W net=plates
-e ~plates/i1 fast-inserter 28.5,7.5 N net=plates
-e ~plates/i2 fast-inserter 29.5,10.5 E net=plates
-e ~plates/i3 fast-inserter 27.5,10.5 W net=plates
-e ~plates/i4 fast-inserter 27.5,12.5 W net=plates
-e ~plates/i5 fast-inserter 29.5,12.5 E net=plates
-e ~plates/i6 fast-inserter 29.5,14.5 E net=plates
-e ~plates/i7 fast-inserter 27.5,14.5 W net=plates
-e ~plates/i8 fast-inserter 27.5,16.5 W net=plates
-e ~plates/i9 fast-inserter 29.5,16.5 E net=plates
-e ~plates/i10 fast-inserter 29.5,18.5 E net=plates
-e ~plates/i11 fast-inserter 27.5,18.5 W net=plates
-e ~plates/i12 fast-inserter 27.5,20.5 W net=plates
-e ~plates/i13 fast-inserter 29.5,20.5 E net=plates
-e ~plates/i14 fast-inserter 29.5,22.5 E net=plates
-e ~plates/i15 fast-inserter 27.5,22.5 W net=plates
-e ~plates/i16 fast-inserter 27.5,24.5 W net=plates
-e ~plates/i17 fast-inserter 29.5,24.5 E net=plates
-e ~plates/i18 fast-inserter 29.5,26.5 E net=plates
-e ~plates/i19 fast-inserter 27.5,26.5 W net=plates
-e ~plates/i20 fast-inserter 27.5,28.5 W net=plates
-e ~plates/i21 fast-inserter 29.5,28.5 E net=plates
-e ~plates/i22 fast-inserter 29.5,30.5 E net=plates
-e ~plates/i23 fast-inserter 27.5,30.5 W net=plates
-e ~plates/i24 fast-inserter 27.5,32.5 W net=plates
-e ~plates/i25 fast-inserter 29.5,32.5 E net=plates
-e ~plates/i26 fast-inserter 29.5,34.5 E net=plates
-e ~plates/i27 fast-inserter 27.5,34.5 W net=plates
-e ~plates/i28 fast-inserter 27.5,36.5 W net=plates
-e ~plates/i29 fast-inserter 29.5,36.5 E net=plates
-e ~plates/i30 fast-inserter 29.5,38.5 E net=plates
-e ~plates/i31 fast-inserter 28.5,39.5 S net=plates
-e ~plates/i32 fast-inserter 27.5,38.5 W net=plates
-e ~plates/i33 fast-inserter 8.5,7.5 S net=plates
-e ~plates/i34 fast-inserter 7.5,42.5 E net=plates
-e ~plates/i35 fast-inserter 7.5,44.5 E net=plates
-e ~plates/i36 fast-inserter 7.5,46.5 E net=plates
-e ~plates/i37 fast-inserter 7.5,28.5 E net=plates
-e ~plates/i38 fast-inserter 7.5,48.5 E net=plates
-e ~plates/i39 fast-inserter 7.5,30.5 E net=plates
-e ~plates/i40 fast-inserter 7.5,50.5 E net=plates
-e ~plates/i41 fast-inserter 7.5,52.5 E net=plates
-e ~plates/i42 fast-inserter 7.5,54.5 E net=plates
-e ~plates/i43 fast-inserter 7.5,56.5 E net=plates
-e ~plates/i44 fast-inserter 7.5,58.5 E net=plates
-e ~plates/i45 fast-inserter 7.5,60.5 E net=plates
-e ~plates/i46 fast-inserter 7.5,62.5 E net=plates
-e ~plates/i47 fast-inserter 7.5,64.5 E net=plates
-e ~plates/i48 fast-inserter 7.5,12.5 E net=plates
-e ~plates/i49 fast-inserter 7.5,24.5 E net=plates
-e ~plates/li0 fast-inserter 9.5,8.5 W net=plates
-e ~plates/li1 fast-inserter 9.5,10.5 W net=plates
-e ~plates/li2 fast-inserter 9.5,28.5 W net=plates
-e ~plates/li3 fast-inserter 9.5,30.5 W net=plates
-e ~plates/li4 fast-inserter 9.5,32.5 W net=plates
-e ~plates/li5 fast-inserter 9.5,34.5 W net=plates
-e ~plates/li6 fast-inserter 9.5,36.5 W net=plates
-e ~plates/li7 fast-inserter 9.5,38.5 W net=plates
-e ~plates/li8 fast-inserter 9.5,40.5 W net=plates
-e ~plates/li9 fast-inserter 9.5,42.5 W net=plates
-e ~plates/li10 fast-inserter 9.5,44.5 W net=plates
-e ~plates/li11 fast-inserter 9.5,46.5 W net=plates
-e ~plates/li12 fast-inserter 9.5,12.5 W net=plates
-e ~plates/li13 fast-inserter 9.5,48.5 W net=plates
-e ~plates/li14 fast-inserter 9.5,50.5 W net=plates
-e ~plates/li15 fast-inserter 9.5,52.5 W net=plates
-e ~plates/li16 fast-inserter 9.5,54.5 W net=plates
-e ~plates/li17 fast-inserter 9.5,56.5 W net=plates
-e ~plates/li18 fast-inserter 9.5,58.5 W net=plates
-e ~plates/li19 fast-inserter 9.5,60.5 W net=plates
-e ~plates/li20 fast-inserter 9.5,62.5 W net=plates
-e ~plates/li21 fast-inserter 9.5,64.5 W net=plates
-e ~plates/li22 fast-inserter 9.5,66.5 W net=plates
-e ~plates/li23 fast-inserter 9.5,14.5 W net=plates
-e ~plates/li24 fast-inserter 9.5,68.5 W net=plates
-e ~plates/li25 fast-inserter 9.5,70.5 W net=plates
-e ~plates/li26 fast-inserter 9.5,16.5 W net=plates
-e ~plates/li27 fast-inserter 9.5,18.5 W net=plates
-e ~plates/li28 fast-inserter 9.5,20.5 W net=plates
-e ~plates/li29 fast-inserter 9.5,22.5 W net=plates
-e ~plates/li30 fast-inserter 9.5,24.5 W net=plates
-e ~plates/li31 fast-inserter 9.5,26.5 W net=plates
-e ~plates/s0 express-splitter 11,39.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s1 express-splitter 25.5,39 E net=plates config='{"output_priority": "right"}'
-e ~plates/s2 express-splitter 29.5,41 W net=plates
-e ~plates/s3 express-splitter 27.5,6 E net=plates
-e ~plates/s4 express-splitter 11,10.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s5 express-splitter 26.5,5 E net=plates config='{"output_priority": "left"}'
-e ~plates/s6 express-splitter 31,7.5 S net=plates
-e ~plates/s7 express-splitter 22.5,38 E net=plates config='{"output_priority": "left"}'
-e ~plates/s8 express-splitter 25,35.5 S net=plates
-e ~plates/s9 express-splitter 11,37.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s10 express-splitter 23,36.5 N net=plates config='{"output_priority": "left"}'
-e ~plates/s11 express-splitter 25,31.5 S net=plates
-e ~plates/s12 express-splitter 11,33.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s13 express-splitter 22,31.5 N net=plates
-e ~plates/s14 express-splitter 11,15.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s15 express-splitter 25,15.5 S net=plates
-e ~plates/s16 express-splitter 11,17.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s17 express-splitter 13.5,15 E net=plates
-e ~plates/s18 express-splitter 11,19.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s19 express-splitter 11,12.5 N net=plates
-e ~plates/s20 express-splitter 12.5,14 E net=plates config='{"output_priority": "left"}'
-e ~plates/s21 express-splitter 14.5,9 E net=plates
-e ~plates/s22 express-splitter 11,21.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s23 express-splitter 16.5,15 E net=plates
-e ~plates/s24 express-splitter 23.5,9 E net=plates config='{"output_priority": "right"}'
-e ~plates/s25 express-splitter 25,11.5 S net=plates
-e ~plates/s26 express-splitter 11,23.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s27 express-splitter 13.5,21 E net=plates
-e ~plates/s28 express-splitter 11,42.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s29 express-splitter 11,26.5 N net=plates
-e ~plates/s30 express-splitter 25,27.5 S net=plates
-e ~plates/s31 express-splitter 6,27.5 N net=plates
-e ~plates/s32 express-splitter 11,44.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s33 express-splitter 14.5,27 E net=plates
-e ~plates/s34 express-splitter 11,46.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s35 express-splitter 14,42.5 N net=plates
-e ~plates/s36 express-splitter 11,48.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s37 express-splitter 25,23.5 S net=plates
-e ~plates/s38 express-splitter 11,50.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s39 express-splitter 13.5,48 E net=plates
-e ~plates/s40 express-splitter 11,52.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s41 express-splitter 16.5,48 E net=plates
-e ~plates/s42 express-splitter 11,54.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s43 express-splitter 13.5,52 E net=plates
-e ~plates/s44 express-splitter 11,56.5 N net=plates config='{"output_priority": "right"}'
-e ~plates/s45 express-splitter 25,19.5 S net=plates
-e ~plates/s46 express-splitter 14.5,14 E net=plates config='{"output_priority": "left"}'
-e ~plates/s47 express-splitter 14,11.5 N net=plates
-e ~plates/s48 express-splitter 9.5,6 E net=plates
-e ~plates/s49 express-splitter 12.5,32 E net=plates
-e ~plates/u0 express-underground-belt 26.5,12.5 E net=plates|plates ug=in
-e ~plates/u1 express-underground-belt 30.5,12.5 E net=plates|plates ug=out
-e ~plates/u2 express-underground-belt 30.5,14.5 W net=plates|plates ug=in
-e ~plates/u3 express-underground-belt 26.5,14.5 W net=plates|plates ug=out
-e ~plates/u4 express-underground-belt 26.5,16.5 E net=plates|plates ug=in
-e ~plates/u5 express-underground-belt 30.5,16.5 E net=plates|plates ug=out
-e ~plates/u6 express-underground-belt 30.5,18.5 W net=plates|plates ug=in
-e ~plates/u7 express-underground-belt 26.5,18.5 W net=plates|plates ug=out
-e ~plates/u8 express-underground-belt 26.5,20.5 E net=plates|plates ug=in
-e ~plates/u9 express-underground-belt 30.5,20.5 E net=plates|plates ug=out
-e ~plates/u10 express-underground-belt 30.5,22.5 W net=plates|plates ug=in
-e ~plates/u11 express-underground-belt 26.5,22.5 W net=plates|plates ug=out
-e ~plates/u12 express-underground-belt 26.5,24.5 E net=plates|plates ug=in
-e ~plates/u13 express-underground-belt 30.5,24.5 E net=plates|plates ug=out
-e ~plates/u14 express-underground-belt 30.5,26.5 W net=plates|plates ug=in
-e ~plates/u15 express-underground-belt 26.5,26.5 W net=plates|plates ug=out
-e ~plates/u16 express-underground-belt 26.5,28.5 E net=plates|plates ug=in
-e ~plates/u17 express-underground-belt 30.5,28.5 E net=plates|plates ug=out
-e ~plates/u18 express-underground-belt 30.5,30.5 W net=plates|plates ug=in
-e ~plates/u19 express-underground-belt 26.5,30.5 W net=plates|plates ug=out
-e ~plates/u20 express-underground-belt 26.5,32.5 E net=plates|plates ug=in
-e ~plates/u21 express-underground-belt 30.5,32.5 E net=plates|plates ug=out
-e ~plates/u22 express-underground-belt 30.5,34.5 W net=plates|plates ug=in
-e ~plates/u23 express-underground-belt 26.5,34.5 W net=plates|plates ug=out
-e ~plates/u24 express-underground-belt 26.5,36.5 E net=plates|plates ug=in
-e ~plates/u25 express-underground-belt 30.5,36.5 E net=plates|plates ug=out
-e ~plates/u26 express-underground-belt 11.5,9.5 N net=plates ug=in
-e ~plates/u27 express-underground-belt 11.5,7.5 N net=plates ug=out
-e ~plates/u28 express-underground-belt 11.5,18.5 N net=plates ug=in
-e ~plates/u29 express-underground-belt 11.5,13.5 N net=plates ug=out
-e ~plates/u30 express-underground-belt 11.5,40.5 N net=plates ug=in
-e ~plates/u31 express-underground-belt 11.5,35.5 N net=plates ug=out
-e ~plates/u32 express-underground-belt 12.5,33.5 N net=plates ug=in
-e ~plates/u33 express-underground-belt 12.5,28.5 N net=plates ug=out
-e ~plates/u34 express-underground-belt 7.5,26.5 E net=plates ug=in
-e ~plates/u35 express-underground-belt 12.5,26.5 E net=plates ug=out
-e ~plates/u36 express-underground-belt 13.5,39.5 N net=plates ug=in
-e ~plates/u37 express-underground-belt 13.5,34.5 N net=plates ug=out
-e ~plates/u38 express-underground-belt 13.5,33.5 N net=plates ug=in
-e ~plates/u39 express-underground-belt 13.5,28.5 N net=plates ug=out
-e ~plates/u40 express-underground-belt 21.5,40.5 N net=plates ug=in
-e ~plates/u41 express-underground-belt 21.5,35.5 N net=plates ug=out
-e ~plates/u42 express-underground-belt 21.5,34.5 N net=plates ug=in
-e ~plates/u43 express-underground-belt 21.5,29.5 N net=plates ug=out
-e ~plates/u44 express-underground-belt 21.5,28.5 N net=plates ug=in
-e ~plates/u45 express-underground-belt 21.5,23.5 N net=plates ug=out
-e ~plates/u46 express-underground-belt 20.5,48.5 N net=plates ug=in
-e ~plates/u47 express-underground-belt 20.5,43.5 N net=plates ug=out
-e ~plates/u48 express-underground-belt 20.5,39.5 N net=plates ug=in
-e ~plates/u49 express-underground-belt 20.5,34.5 N net=plates ug=out
-e ~plates/u50 express-underground-belt 20.5,33.5 N net=plates ug=in
-e ~plates/u51 express-underground-belt 20.5,28.5 N net=plates ug=out
-e ~plates/u52 express-underground-belt 20.5,27.5 N net=plates ug=in
-e ~plates/u53 express-underground-belt 20.5,22.5 N net=plates ug=out
-e ~plates/u54 express-underground-belt 5.5,25.5 S net=plates ug=in
-e ~plates/u55 express-underground-belt 5.5,30.5 S net=plates ug=out
-e ~plates/u56 express-underground-belt 6.5,31.5 E net=plates ug=in
-e ~plates/u57 express-underground-belt 11.5,31.5 E net=plates ug=out
-e ~plates/z0 express-transport-belt 11.5,30.5 N net=plates
+e c0/c0 passive-provider-chest 28,8 rate=4 role=provider
+e c1/c0 passive-provider-chest 28,10 rate=4 role=provider
+e c2/c0 passive-provider-chest 28,12 rate=4 role=provider
+e c3/c0 passive-provider-chest 28,14 rate=4 role=provider
+e c4/c0 passive-provider-chest 28,16 rate=4 role=provider
+e c5/c0 passive-provider-chest 28,18 rate=4 role=provider
+e c6/c0 passive-provider-chest 28,20 rate=4 role=provider
+e c7/c0 passive-provider-chest 28,22 rate=4 role=provider
+e c8/c0 passive-provider-chest 28,24 rate=4 role=provider
+e c9/c0 passive-provider-chest 28,26 rate=4 role=provider
+e c10/c0 passive-provider-chest 28,28 rate=4 role=provider
+e c11/c0 passive-provider-chest 28,30 rate=4 role=provider
+e c12/c0 passive-provider-chest 28,32 rate=4 role=provider
+e c13/c0 passive-provider-chest 28,34 rate=4 role=provider
+e c14/c0 passive-provider-chest 28,36 rate=4 role=provider
+e c15/c0 passive-provider-chest 28,38 rate=4 role=provider
+e p0/c0 requester-chest 8,8 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p1/c0 requester-chest 8,10 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p2/c0 requester-chest 8,12 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p3/c0 requester-chest 8,14 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p4/c0 requester-chest 8,16 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p5/c0 requester-chest 8,18 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p6/c0 requester-chest 8,20 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p7/c0 requester-chest 8,22 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p8/c0 requester-chest 8,24 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p9/c0 requester-chest 8,26 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p10/c0 requester-chest 8,28 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p11/c0 requester-chest 8,30 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p12/c0 requester-chest 8,32 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p13/c0 requester-chest 8,34 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p14/c0 requester-chest 8,36 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p15/c0 requester-chest 8,38 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p16/c0 requester-chest 8,40 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p17/c0 requester-chest 8,42 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p18/c0 requester-chest 8,44 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p19/c0 requester-chest 8,46 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p20/c0 requester-chest 8,48 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p21/c0 requester-chest 8,50 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p22/c0 requester-chest 8,52 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p23/c0 requester-chest 8,54 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p24/c0 requester-chest 8,56 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p25/c0 requester-chest 8,58 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p26/c0 requester-chest 8,60 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p27/c0 requester-chest 8,62 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p28/c0 requester-chest 8,64 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p29/c0 requester-chest 8,66 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p30/c0 requester-chest 8,68 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p31/c0 requester-chest 8,70 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e power/p0 medium-electric-pole 28,5
+e power/p1 medium-electric-pole 7,9
+e power/p2 medium-electric-pole 26,13
+e power/p3 medium-electric-pole 6,17
+e power/p4 medium-electric-pole 6,19
+e power/p5 medium-electric-pole 26,21
+e power/p6 medium-electric-pole 7,27
+e power/p7 medium-electric-pole 26,29
+e power/p8 medium-electric-pole 7,31
+e power/p9 medium-electric-pole 26,37
+e power/p10 medium-electric-pole 6,39
+e power/p11 medium-electric-pole 18,40
+e power/p12 medium-electric-pole 12,46
+e power/p13 medium-electric-pole 4,47
+e power/p14 medium-electric-pole 12,50
+e power/p15 medium-electric-pole 4,55
+e power/p16 medium-electric-pole 4,57
+e power/p17 medium-electric-pole 11,57
+e power/p18 medium-electric-pole 6,65
+e power/p19 medium-electric-pole 6,67
+e ~plates/b0 express-transport-belt 10,8 E net=plates|plates
+e ~plates/b1 express-transport-belt 11,8 E net=plates|plates
+e ~plates/b2 express-transport-belt 12,8 E net=plates|plates
+e ~plates/b3 express-transport-belt 13,8 E net=plates|plates
+e ~plates/b5 express-transport-belt 15,8 E net=plates|plates
+e ~plates/b6 express-transport-belt 16,8 E net=plates|plates
+e ~plates/b7 express-transport-belt 17,8 E net=plates|plates
+e ~plates/b8 express-transport-belt 18,8 E net=plates|plates
+e ~plates/b9 express-transport-belt 19,8 E net=plates|plates
+e ~plates/b10 express-transport-belt 20,8 E net=plates|plates
+e ~plates/b11 express-transport-belt 21,8 E net=plates|plates
+e ~plates/b12 express-transport-belt 22,8 E net=plates|plates
+e ~plates/b14 express-transport-belt 24,8 E net=plates|plates
+e ~plates/b15 express-transport-belt 25,8 E net=plates|plates
+e ~plates/b16 express-transport-belt 26,8 N net=plates|plates
+e ~plates/b17 express-transport-belt 26,7 N net=plates|plates
+e ~plates/b18 express-transport-belt 26,6 E net=plates|plates
+e ~plates/b20 express-transport-belt 28,6 E net=plates|plates
+e ~plates/b21 express-transport-belt 29,6 E net=plates|plates
+e ~plates/b22 express-transport-belt 30,6 S net=plates|plates
+e ~plates/b24 express-transport-belt 30,8 S net=plates|plates
+e ~plates/b25 express-transport-belt 30,9 S net=plates|plates
+e ~plates/b26 express-transport-belt 30,10 S net=plates|plates
+e ~plates/b27 express-transport-belt 30,11 W net=plates|plates
+e ~plates/b28 express-transport-belt 29,11 W net=plates|plates
+e ~plates/b29 express-transport-belt 28,11 W net=plates|plates
+e ~plates/b30 express-transport-belt 27,11 W net=plates|plates
+e ~plates/b31 express-transport-belt 26,11 N net=plates|plates
+e ~plates/b32 express-transport-belt 26,10 W net=plates|plates
+e ~plates/b33 express-transport-belt 25,10 S net=plates|plates
+e ~plates/b35 express-transport-belt 25,12 E net=plates|plates
+e ~plates/b36 express-transport-belt 31,12 S net=plates|plates
+e ~plates/b37 express-transport-belt 31,13 S net=plates|plates
+e ~plates/b38 express-transport-belt 31,14 W net=plates|plates
+e ~plates/b39 express-transport-belt 25,14 S net=plates|plates
+e ~plates/b41 express-transport-belt 25,16 E net=plates|plates
+e ~plates/b42 express-transport-belt 31,16 S net=plates|plates
+e ~plates/b43 express-transport-belt 31,17 S net=plates|plates
+e ~plates/b44 express-transport-belt 31,18 W net=plates|plates
+e ~plates/b45 express-transport-belt 25,18 S net=plates|plates
+e ~plates/b47 express-transport-belt 25,20 E net=plates|plates
+e ~plates/b48 express-transport-belt 31,20 S net=plates|plates
+e ~plates/b49 express-transport-belt 31,21 S net=plates|plates
+e ~plates/b50 express-transport-belt 31,22 W net=plates|plates
+e ~plates/b51 express-transport-belt 25,22 S net=plates|plates
+e ~plates/b53 express-transport-belt 25,24 E net=plates|plates
+e ~plates/b54 express-transport-belt 31,24 S net=plates|plates
+e ~plates/b55 express-transport-belt 31,25 S net=plates|plates
+e ~plates/b56 express-transport-belt 31,26 W net=plates|plates
+e ~plates/b57 express-transport-belt 25,26 S net=plates|plates
+e ~plates/b59 express-transport-belt 25,28 E net=plates|plates
+e ~plates/b60 express-transport-belt 31,28 S net=plates|plates
+e ~plates/b61 express-transport-belt 31,29 S net=plates|plates
+e ~plates/b62 express-transport-belt 31,30 W net=plates|plates
+e ~plates/b63 express-transport-belt 25,30 S net=plates|plates
+e ~plates/b65 express-transport-belt 25,32 E net=plates|plates
+e ~plates/b66 express-transport-belt 31,32 S net=plates|plates
+e ~plates/b67 express-transport-belt 31,33 S net=plates|plates
+e ~plates/b68 express-transport-belt 31,34 W net=plates|plates
+e ~plates/b69 express-transport-belt 25,34 S net=plates|plates
+e ~plates/b71 express-transport-belt 25,36 E net=plates|plates
+e ~plates/b72 express-transport-belt 31,36 S net=plates|plates
+e ~plates/b73 express-transport-belt 31,37 S net=plates|plates
+e ~plates/b74 express-transport-belt 31,38 W net=plates|plates
+e ~plates/b75 express-transport-belt 30,38 S net=plates|plates
+e ~plates/b76 express-transport-belt 30,39 S net=plates|plates
+e ~plates/b77 express-transport-belt 30,40 W net=plates|plates
+e ~plates/b79 express-transport-belt 28,40 W net=plates|plates
+e ~plates/b81 express-transport-belt 10,9 N net=plates|plates
+e ~plates/b82 express-transport-belt 10,28 N net=plates|plates
+e ~plates/b83 express-transport-belt 10,27 N net=plates|plates
+e ~plates/b85 express-transport-belt 10,25 N net=plates|plates
+e ~plates/b86 express-transport-belt 10,24 N net=plates|plates
+e ~plates/b88 express-transport-belt 10,22 N net=plates|plates
+e ~plates/b90 express-transport-belt 10,20 N net=plates|plates
+e ~plates/b92 express-transport-belt 10,18 N net=plates|plates
+e ~plates/b94 express-transport-belt 10,16 N net=plates|plates
+e ~plates/b96 express-transport-belt 10,14 N net=plates|plates
+e ~plates/b97 express-transport-belt 10,13 N net=plates|plates
+e ~plates/b99 express-transport-belt 10,11 N net=plates|plates
+e ~plates/b100 express-transport-belt 10,30 N net=plates
+e ~plates/b101 express-transport-belt 10,29 E net=plates
+e ~plates/b102 express-transport-belt 11,29 N net=plates
+e ~plates/b103 express-transport-belt 11,28 W net=plates
+e ~plates/b104 express-transport-belt 10,32 N net=plates
+e ~plates/b105 express-transport-belt 10,31 N net=plates
+e ~plates/b106 express-transport-belt 10,34 N net=plates
+e ~plates/b108 express-transport-belt 10,36 N net=plates
+e ~plates/b109 express-transport-belt 10,35 N net=plates
+e ~plates/b110 express-transport-belt 10,38 N net=plates
+e ~plates/b112 express-transport-belt 10,40 N net=plates
+e ~plates/b115 express-transport-belt 10,41 N net=plates
+e ~plates/b117 express-transport-belt 10,43 N net=plates
+e ~plates/b119 express-transport-belt 10,45 N net=plates
+e ~plates/b121 express-transport-belt 10,47 N net=plates
+e ~plates/b123 express-transport-belt 10,49 N net=plates
+e ~plates/b125 express-transport-belt 10,51 N net=plates
+e ~plates/b127 express-transport-belt 10,53 N net=plates
+e ~plates/b129 express-transport-belt 10,55 N net=plates
+e ~plates/b130 express-transport-belt 10,58 N net=plates
+e ~plates/b131 express-transport-belt 10,57 N net=plates
+e ~plates/b132 express-transport-belt 10,60 N net=plates
+e ~plates/b133 express-transport-belt 10,59 N net=plates
+e ~plates/b134 express-transport-belt 10,62 N net=plates
+e ~plates/b135 express-transport-belt 10,61 N net=plates
+e ~plates/b136 express-transport-belt 10,64 N net=plates
+e ~plates/b137 express-transport-belt 10,63 N net=plates
+e ~plates/b138 express-transport-belt 10,66 N net=plates
+e ~plates/b139 express-transport-belt 10,65 N net=plates
+e ~plates/b140 express-transport-belt 10,68 N net=plates
+e ~plates/b141 express-transport-belt 10,67 N net=plates
+e ~plates/b142 express-transport-belt 10,70 N net=plates
+e ~plates/b143 express-transport-belt 10,69 N net=plates
+e ~plates/b144 express-transport-belt 11,38 E net=plates
+e ~plates/b145 express-transport-belt 12,38 E net=plates
+e ~plates/b146 express-transport-belt 13,38 E net=plates
+e ~plates/b147 express-transport-belt 14,38 E net=plates
+e ~plates/b148 express-transport-belt 15,38 E net=plates
+e ~plates/b149 express-transport-belt 16,38 E net=plates
+e ~plates/b150 express-transport-belt 17,38 E net=plates
+e ~plates/b151 express-transport-belt 18,38 E net=plates
+e ~plates/b152 express-transport-belt 19,38 E net=plates
+e ~plates/b153 express-transport-belt 20,38 E net=plates
+e ~plates/b154 express-transport-belt 21,38 E net=plates
+e ~plates/b156 express-transport-belt 23,38 E net=plates
+e ~plates/b157 express-transport-belt 24,38 E net=plates
+e ~plates/b159 express-transport-belt 26,38 E net=plates
+e ~plates/b160 express-transport-belt 26,39 S net=plates
+e ~plates/b161 express-transport-belt 26,40 S net=plates
+e ~plates/b162 express-transport-belt 26,41 S net=plates
+e ~plates/b163 express-transport-belt 26,42 E net=plates
+e ~plates/b164 express-transport-belt 27,42 E net=plates
+e ~plates/b165 express-transport-belt 28,42 E net=plates
+e ~plates/b166 express-transport-belt 29,42 E net=plates
+e ~plates/b167 express-transport-belt 30,42 N net=plates
+e ~plates/b168 express-transport-belt 30,41 W net=plates
+e ~plates/b169 express-transport-belt 8,6 E net=plates
+e ~plates/b171 express-transport-belt 10,6 E net=plates
+e ~plates/b172 express-transport-belt 11,6 E net=plates
+e ~plates/b173 express-transport-belt 12,6 E net=plates
+e ~plates/b174 express-transport-belt 13,6 E net=plates
+e ~plates/b175 express-transport-belt 14,6 E net=plates
+e ~plates/b176 express-transport-belt 15,6 E net=plates
+e ~plates/b177 express-transport-belt 16,6 E net=plates
+e ~plates/b178 express-transport-belt 17,6 E net=plates
+e ~plates/b179 express-transport-belt 18,6 E net=plates
+e ~plates/b180 express-transport-belt 19,6 E net=plates
+e ~plates/b181 express-transport-belt 20,6 N net=plates
+e ~plates/b182 express-transport-belt 20,5 E net=plates
+e ~plates/b183 express-transport-belt 21,5 E net=plates
+e ~plates/b184 express-transport-belt 22,5 E net=plates
+e ~plates/b185 express-transport-belt 23,5 E net=plates
+e ~plates/b186 express-transport-belt 24,5 E net=plates
+e ~plates/b187 express-transport-belt 25,5 E net=plates
+e ~plates/b189 express-transport-belt 27,4 E net=plates
+e ~plates/b190 express-transport-belt 28,4 E net=plates
+e ~plates/b191 express-transport-belt 29,4 E net=plates
+e ~plates/b192 express-transport-belt 30,4 E net=plates
+e ~plates/b193 express-transport-belt 31,4 S net=plates
+e ~plates/b194 express-transport-belt 31,5 S net=plates
+e ~plates/b195 express-transport-belt 31,6 S net=plates
+e ~plates/b196 express-transport-belt 23,37 N net=plates
+e ~plates/b198 express-transport-belt 23,35 N net=plates
+e ~plates/b199 express-transport-belt 23,34 E net=plates
+e ~plates/b200 express-transport-belt 24,34 S net=plates
+e ~plates/b201 express-transport-belt 11,36 E net=plates
+e ~plates/b202 express-transport-belt 12,36 S net=plates
+e ~plates/b203 express-transport-belt 12,37 S net=plates
+e ~plates/b204 express-transport-belt 22,35 N net=plates
+e ~plates/b205 express-transport-belt 22,34 N net=plates
+e ~plates/b206 express-transport-belt 22,33 N net=plates
+e ~plates/b207 express-transport-belt 22,32 N net=plates
+e ~plates/b209 express-transport-belt 22,30 E net=plates
+e ~plates/b210 express-transport-belt 23,30 E net=plates
+e ~plates/b211 express-transport-belt 24,30 S net=plates
+e ~plates/b212 express-transport-belt 6,42 N net=plates
+e ~plates/b213 express-transport-belt 6,41 E net=plates
+e ~plates/b214 express-transport-belt 7,41 E net=plates
+e ~plates/b215 express-transport-belt 8,41 E net=plates
+e ~plates/b216 express-transport-belt 9,41 E net=plates
+e ~plates/b217 express-transport-belt 6,44 N net=plates
+e ~plates/b218 express-transport-belt 6,43 E net=plates
+e ~plates/b219 express-transport-belt 7,43 E net=plates
+e ~plates/b220 express-transport-belt 8,43 E net=plates
+e ~plates/b221 express-transport-belt 9,43 E net=plates
+e ~plates/b222 express-transport-belt 6,46 N net=plates
+e ~plates/b223 express-transport-belt 6,45 E net=plates
+e ~plates/b224 express-transport-belt 7,45 E net=plates
+e ~plates/b225 express-transport-belt 8,45 E net=plates
+e ~plates/b226 express-transport-belt 9,45 E net=plates
+e ~plates/b227 express-transport-belt 11,32 E net=plates
+e ~plates/b229 express-transport-belt 13,32 E net=plates
+e ~plates/b230 express-transport-belt 14,32 E net=plates
+e ~plates/b231 express-transport-belt 15,32 E net=plates
+e ~plates/b232 express-transport-belt 16,32 E net=plates
+e ~plates/b233 express-transport-belt 17,32 E net=plates
+e ~plates/b234 express-transport-belt 18,32 E net=plates
+e ~plates/b235 express-transport-belt 19,32 E net=plates
+e ~plates/b236 express-transport-belt 20,32 E net=plates
+e ~plates/b237 express-transport-belt 21,32 N net=plates
+e ~plates/b238 express-transport-belt 11,14 E net=plates
+e ~plates/b242 express-transport-belt 15,14 E net=plates
+e ~plates/b244 express-transport-belt 17,14 E net=plates
+e ~plates/b245 express-transport-belt 18,14 E net=plates
+e ~plates/b246 express-transport-belt 19,14 E net=plates
+e ~plates/b247 express-transport-belt 20,14 E net=plates
+e ~plates/b248 express-transport-belt 21,14 E net=plates
+e ~plates/b249 express-transport-belt 22,14 E net=plates
+e ~plates/b250 express-transport-belt 23,14 E net=plates
+e ~plates/b251 express-transport-belt 24,14 S net=plates
+e ~plates/b252 express-transport-belt 11,16 E net=plates
+e ~plates/b253 express-transport-belt 12,16 N net=plates
+e ~plates/b254 express-transport-belt 12,15 E net=plates
+e ~plates/b255 express-transport-belt 13,13 N net=plates
+e ~plates/b256 express-transport-belt 13,12 N net=plates
+e ~plates/b258 express-transport-belt 13,10 N net=plates
+e ~plates/b259 express-transport-belt 13,9 E net=plates
+e ~plates/b260 express-transport-belt 11,20 E net=plates
+e ~plates/b261 express-transport-belt 12,20 E net=plates
+e ~plates/b263 express-transport-belt 14,20 E net=plates
+e ~plates/b264 express-transport-belt 15,20 N net=plates
+e ~plates/b265 express-transport-belt 15,19 N net=plates
+e ~plates/b266 express-transport-belt 15,18 N net=plates
+e ~plates/b267 express-transport-belt 15,17 N net=plates
+e ~plates/b268 express-transport-belt 15,16 N net=plates
+e ~plates/b269 express-transport-belt 15,15 E net=plates
+e ~plates/b270 express-transport-belt 24,9 S net=plates
+e ~plates/b271 express-transport-belt 24,10 S net=plates
+e ~plates/b272 express-transport-belt 11,22 E net=plates
+e ~plates/b273 express-transport-belt 12,22 N net=plates
+e ~plates/b274 express-transport-belt 12,21 E net=plates
+e ~plates/b275 express-transport-belt 11,41 N net=plates
+e ~plates/b276 express-transport-belt 11,34 E net=plates
+e ~plates/b277 express-transport-belt 12,34 N net=plates
+e ~plates/b278 express-transport-belt 12,27 W net=plates
+e ~plates/b279 express-transport-belt 11,27 N net=plates
+e ~plates/b280 express-transport-belt 6,28 N net=plates
+e ~plates/b282 express-transport-belt 6,26 E net=plates
+e ~plates/b283 express-transport-belt 13,26 E net=plates
+e ~plates/b285 express-transport-belt 15,26 E net=plates
+e ~plates/b286 express-transport-belt 16,26 E net=plates
+e ~plates/b287 express-transport-belt 17,26 E net=plates
+e ~plates/b288 express-transport-belt 18,26 E net=plates
+e ~plates/b289 express-transport-belt 19,26 E net=plates
+e ~plates/b290 express-transport-belt 20,26 E net=plates
+e ~plates/b291 express-transport-belt 21,26 E net=plates
+e ~plates/b292 express-transport-belt 22,26 E net=plates
+e ~plates/b293 express-transport-belt 23,26 E net=plates
+e ~plates/b294 express-transport-belt 24,26 S net=plates
+e ~plates/b295 express-transport-belt 6,48 N net=plates
+e ~plates/b296 express-transport-belt 6,47 E net=plates
+e ~plates/b297 express-transport-belt 7,47 E net=plates
+e ~plates/b298 express-transport-belt 8,47 E net=plates
+e ~plates/b299 express-transport-belt 9,47 E net=plates
+e ~plates/b300 express-transport-belt 6,30 N net=plates
+e ~plates/b301 express-transport-belt 6,29 W net=plates
+e ~plates/b302 express-transport-belt 5,29 N net=plates
+e ~plates/b303 express-transport-belt 5,28 N net=plates
+e ~plates/b304 express-transport-belt 6,50 N net=plates
+e ~plates/b305 express-transport-belt 6,49 E net=plates
+e ~plates/b306 express-transport-belt 7,49 E net=plates
+e ~plates/b307 express-transport-belt 8,49 E net=plates
+e ~plates/b308 express-transport-belt 9,49 E net=plates
+e ~plates/b309 express-transport-belt 11,43 E net=plates
+e ~plates/b310 express-transport-belt 12,43 E net=plates
+e ~plates/b311 express-transport-belt 13,43 N net=plates
+e ~plates/b313 express-transport-belt 13,41 N net=plates
+e ~plates/b314 express-transport-belt 13,40 N net=plates
+e ~plates/b315 express-transport-belt 13,27 E net=plates
+e ~plates/b316 express-transport-belt 6,52 N net=plates
+e ~plates/b317 express-transport-belt 6,51 E net=plates
+e ~plates/b318 express-transport-belt 7,51 E net=plates
+e ~plates/b319 express-transport-belt 8,51 E net=plates
+e ~plates/b320 express-transport-belt 9,51 E net=plates
+e ~plates/b321 express-transport-belt 11,45 E net=plates
+e ~plates/b322 express-transport-belt 12,45 E net=plates
+e ~plates/b323 express-transport-belt 13,45 E net=plates
+e ~plates/b324 express-transport-belt 14,45 N net=plates
+e ~plates/b325 express-transport-belt 14,44 N net=plates
+e ~plates/b326 express-transport-belt 14,43 N net=plates
+e ~plates/b327 express-transport-belt 6,54 N net=plates
+e ~plates/b328 express-transport-belt 6,53 E net=plates
+e ~plates/b329 express-transport-belt 7,53 E net=plates
+e ~plates/b330 express-transport-belt 8,53 E net=plates
+e ~plates/b331 express-transport-belt 9,53 E net=plates
+e ~plates/b332 express-transport-belt 11,47 E net=plates
+e ~plates/b333 express-transport-belt 12,47 E net=plates
+e ~plates/b335 express-transport-belt 14,47 E net=plates
+e ~plates/b336 express-transport-belt 15,47 E net=plates
+e ~plates/b338 express-transport-belt 17,47 E net=plates
+e ~plates/b339 express-transport-belt 18,47 E net=plates
+e ~plates/b340 express-transport-belt 19,47 E net=plates
+e ~plates/b341 express-transport-belt 20,47 E net=plates
+e ~plates/b342 express-transport-belt 21,47 N net=plates
+e ~plates/b343 express-transport-belt 21,46 N net=plates
+e ~plates/b344 express-transport-belt 21,45 N net=plates
+e ~plates/b345 express-transport-belt 21,44 N net=plates
+e ~plates/b346 express-transport-belt 21,43 N net=plates
+e ~plates/b347 express-transport-belt 21,42 N net=plates
+e ~plates/b348 express-transport-belt 21,41 N net=plates
+e ~plates/b349 express-transport-belt 21,22 E net=plates
+e ~plates/b350 express-transport-belt 22,22 E net=plates
+e ~plates/b351 express-transport-belt 23,22 E net=plates
+e ~plates/b352 express-transport-belt 24,22 S net=plates
+e ~plates/b353 express-transport-belt 6,56 N net=plates
+e ~plates/b354 express-transport-belt 6,55 E net=plates
+e ~plates/b355 express-transport-belt 7,55 E net=plates
+e ~plates/b356 express-transport-belt 8,55 E net=plates
+e ~plates/b357 express-transport-belt 9,55 E net=plates
+e ~plates/b358 express-transport-belt 11,49 E net=plates
+e ~plates/b359 express-transport-belt 12,49 N net=plates
+e ~plates/b360 express-transport-belt 12,48 E net=plates
+e ~plates/b361 express-transport-belt 6,58 N net=plates
+e ~plates/b362 express-transport-belt 6,57 E net=plates
+e ~plates/b363 express-transport-belt 7,57 E net=plates
+e ~plates/b364 express-transport-belt 8,57 E net=plates
+e ~plates/b365 express-transport-belt 9,57 E net=plates
+e ~plates/b366 express-transport-belt 11,51 E net=plates
+e ~plates/b367 express-transport-belt 12,51 E net=plates
+e ~plates/b369 express-transport-belt 14,51 E net=plates
+e ~plates/b370 express-transport-belt 15,51 N net=plates
+e ~plates/b371 express-transport-belt 15,50 N net=plates
+e ~plates/b372 express-transport-belt 15,49 N net=plates
+e ~plates/b373 express-transport-belt 15,48 E net=plates
+e ~plates/b374 express-transport-belt 6,60 N net=plates
+e ~plates/b375 express-transport-belt 6,59 E net=plates
+e ~plates/b376 express-transport-belt 7,59 E net=plates
+e ~plates/b377 express-transport-belt 8,59 E net=plates
+e ~plates/b378 express-transport-belt 9,59 E net=plates
+e ~plates/b379 express-transport-belt 11,53 E net=plates
+e ~plates/b380 express-transport-belt 12,53 N net=plates
+e ~plates/b381 express-transport-belt 12,52 E net=plates
+e ~plates/b382 express-transport-belt 6,62 N net=plates
+e ~plates/b383 express-transport-belt 6,61 E net=plates
+e ~plates/b384 express-transport-belt 7,61 E net=plates
+e ~plates/b385 express-transport-belt 8,61 E net=plates
+e ~plates/b386 express-transport-belt 9,61 E net=plates
+e ~plates/b387 express-transport-belt 11,55 E net=plates
+e ~plates/b388 express-transport-belt 12,55 E net=plates
+e ~plates/b389 express-transport-belt 13,55 E net=plates
+e ~plates/b390 express-transport-belt 14,55 E net=plates
+e ~plates/b391 express-transport-belt 15,55 E net=plates
+e ~plates/b392 express-transport-belt 16,55 E net=plates
+e ~plates/b393 express-transport-belt 17,55 E net=plates
+e ~plates/b394 express-transport-belt 18,55 E net=plates
+e ~plates/b395 express-transport-belt 19,55 E net=plates
+e ~plates/b396 express-transport-belt 20,55 N net=plates
+e ~plates/b397 express-transport-belt 20,54 N net=plates
+e ~plates/b398 express-transport-belt 20,53 N net=plates
+e ~plates/b399 express-transport-belt 20,52 N net=plates
+e ~plates/b400 express-transport-belt 20,51 N net=plates
+e ~plates/b401 express-transport-belt 20,50 N net=plates
+e ~plates/b402 express-transport-belt 20,49 N net=plates
+e ~plates/b403 express-transport-belt 20,42 N net=plates
+e ~plates/b404 express-transport-belt 20,41 N net=plates
+e ~plates/b405 express-transport-belt 20,40 N net=plates
+e ~plates/b406 express-transport-belt 20,21 N net=plates
+e ~plates/b407 express-transport-belt 20,20 N net=plates
+e ~plates/b408 express-transport-belt 20,19 N net=plates
+e ~plates/b409 express-transport-belt 20,18 E net=plates
+e ~plates/b410 express-transport-belt 21,18 E net=plates
+e ~plates/b411 express-transport-belt 22,18 E net=plates
+e ~plates/b412 express-transport-belt 23,18 E net=plates
+e ~plates/b413 express-transport-belt 24,18 S net=plates
+e ~plates/b414 express-transport-belt 6,64 N net=plates
+e ~plates/b415 express-transport-belt 6,63 E net=plates
+e ~plates/b416 express-transport-belt 7,63 E net=plates
+e ~plates/b417 express-transport-belt 8,63 E net=plates
+e ~plates/b418 express-transport-belt 9,63 E net=plates
+e ~plates/b419 express-transport-belt 15,13 N net=plates
+e ~plates/b420 express-transport-belt 15,12 W net=plates
+e ~plates/b421 express-transport-belt 14,12 N net=plates
+e ~plates/b422 express-transport-belt 6,12 N net=plates
+e ~plates/b423 express-transport-belt 6,11 N net=plates
+e ~plates/b424 express-transport-belt 6,10 N net=plates
+e ~plates/b425 express-transport-belt 6,9 N net=plates
+e ~plates/b426 express-transport-belt 6,8 N net=plates
+e ~plates/b427 express-transport-belt 6,7 N net=plates
+e ~plates/b428 express-transport-belt 6,6 N net=plates
+e ~plates/b429 express-transport-belt 6,5 E net=plates
+e ~plates/b430 express-transport-belt 7,5 E net=plates
+e ~plates/b431 express-transport-belt 8,5 E net=plates
+e ~plates/b432 express-transport-belt 6,24 N net=plates
+e ~plates/b433 express-transport-belt 6,23 W net=plates
+e ~plates/b434 express-transport-belt 5,23 S net=plates
+e ~plates/b435 express-transport-belt 5,24 S net=plates
+e ~plates/b436 express-transport-belt 5,31 E net=plates
+e ~plates/i0 fast-inserter 27,8 W net=plates
+e ~plates/i1 fast-inserter 28,7 N net=plates
+e ~plates/i2 fast-inserter 29,10 E net=plates
+e ~plates/i3 fast-inserter 27,10 W net=plates
+e ~plates/i4 fast-inserter 27,12 W net=plates
+e ~plates/i5 fast-inserter 29,12 E net=plates
+e ~plates/i6 fast-inserter 29,14 E net=plates
+e ~plates/i7 fast-inserter 27,14 W net=plates
+e ~plates/i8 fast-inserter 27,16 W net=plates
+e ~plates/i9 fast-inserter 29,16 E net=plates
+e ~plates/i10 fast-inserter 29,18 E net=plates
+e ~plates/i11 fast-inserter 27,18 W net=plates
+e ~plates/i12 fast-inserter 27,20 W net=plates
+e ~plates/i13 fast-inserter 29,20 E net=plates
+e ~plates/i14 fast-inserter 29,22 E net=plates
+e ~plates/i15 fast-inserter 27,22 W net=plates
+e ~plates/i16 fast-inserter 27,24 W net=plates
+e ~plates/i17 fast-inserter 29,24 E net=plates
+e ~plates/i18 fast-inserter 29,26 E net=plates
+e ~plates/i19 fast-inserter 27,26 W net=plates
+e ~plates/i20 fast-inserter 27,28 W net=plates
+e ~plates/i21 fast-inserter 29,28 E net=plates
+e ~plates/i22 fast-inserter 29,30 E net=plates
+e ~plates/i23 fast-inserter 27,30 W net=plates
+e ~plates/i24 fast-inserter 27,32 W net=plates
+e ~plates/i25 fast-inserter 29,32 E net=plates
+e ~plates/i26 fast-inserter 29,34 E net=plates
+e ~plates/i27 fast-inserter 27,34 W net=plates
+e ~plates/i28 fast-inserter 27,36 W net=plates
+e ~plates/i29 fast-inserter 29,36 E net=plates
+e ~plates/i30 fast-inserter 29,38 E net=plates
+e ~plates/i31 fast-inserter 28,39 S net=plates
+e ~plates/i32 fast-inserter 27,38 W net=plates
+e ~plates/i33 fast-inserter 8,7 S net=plates
+e ~plates/i34 fast-inserter 7,42 E net=plates
+e ~plates/i35 fast-inserter 7,44 E net=plates
+e ~plates/i36 fast-inserter 7,46 E net=plates
+e ~plates/i37 fast-inserter 7,28 E net=plates
+e ~plates/i38 fast-inserter 7,48 E net=plates
+e ~plates/i39 fast-inserter 7,30 E net=plates
+e ~plates/i40 fast-inserter 7,50 E net=plates
+e ~plates/i41 fast-inserter 7,52 E net=plates
+e ~plates/i42 fast-inserter 7,54 E net=plates
+e ~plates/i43 fast-inserter 7,56 E net=plates
+e ~plates/i44 fast-inserter 7,58 E net=plates
+e ~plates/i45 fast-inserter 7,60 E net=plates
+e ~plates/i46 fast-inserter 7,62 E net=plates
+e ~plates/i47 fast-inserter 7,64 E net=plates
+e ~plates/i48 fast-inserter 7,12 E net=plates
+e ~plates/i49 fast-inserter 7,24 E net=plates
+e ~plates/li0 fast-inserter 9,8 W net=plates
+e ~plates/li1 fast-inserter 9,10 W net=plates
+e ~plates/li2 fast-inserter 9,28 W net=plates
+e ~plates/li3 fast-inserter 9,30 W net=plates
+e ~plates/li4 fast-inserter 9,32 W net=plates
+e ~plates/li5 fast-inserter 9,34 W net=plates
+e ~plates/li6 fast-inserter 9,36 W net=plates
+e ~plates/li7 fast-inserter 9,38 W net=plates
+e ~plates/li8 fast-inserter 9,40 W net=plates
+e ~plates/li9 fast-inserter 9,42 W net=plates
+e ~plates/li10 fast-inserter 9,44 W net=plates
+e ~plates/li11 fast-inserter 9,46 W net=plates
+e ~plates/li12 fast-inserter 9,12 W net=plates
+e ~plates/li13 fast-inserter 9,48 W net=plates
+e ~plates/li14 fast-inserter 9,50 W net=plates
+e ~plates/li15 fast-inserter 9,52 W net=plates
+e ~plates/li16 fast-inserter 9,54 W net=plates
+e ~plates/li17 fast-inserter 9,56 W net=plates
+e ~plates/li18 fast-inserter 9,58 W net=plates
+e ~plates/li19 fast-inserter 9,60 W net=plates
+e ~plates/li20 fast-inserter 9,62 W net=plates
+e ~plates/li21 fast-inserter 9,64 W net=plates
+e ~plates/li22 fast-inserter 9,66 W net=plates
+e ~plates/li23 fast-inserter 9,14 W net=plates
+e ~plates/li24 fast-inserter 9,68 W net=plates
+e ~plates/li25 fast-inserter 9,70 W net=plates
+e ~plates/li26 fast-inserter 9,16 W net=plates
+e ~plates/li27 fast-inserter 9,18 W net=plates
+e ~plates/li28 fast-inserter 9,20 W net=plates
+e ~plates/li29 fast-inserter 9,22 W net=plates
+e ~plates/li30 fast-inserter 9,24 W net=plates
+e ~plates/li31 fast-inserter 9,26 W net=plates
+e ~plates/s0 express-splitter 11,39 N net=plates config='{"output_priority": "right"}'
+e ~plates/s1 express-splitter 25,39 E net=plates config='{"output_priority": "right"}'
+e ~plates/s2 express-splitter 29,40 W net=plates
+e ~plates/s3 express-splitter 27,6 E net=plates
+e ~plates/s4 express-splitter 11,10 N net=plates config='{"output_priority": "right"}'
+e ~plates/s5 express-splitter 26,5 E net=plates config='{"output_priority": "left"}'
+e ~plates/s6 express-splitter 30,7 S net=plates
+e ~plates/s7 express-splitter 22,38 E net=plates config='{"output_priority": "left"}'
+e ~plates/s8 express-splitter 24,35 S net=plates
+e ~plates/s9 express-splitter 11,37 N net=plates config='{"output_priority": "right"}'
+e ~plates/s10 express-splitter 23,36 N net=plates config='{"output_priority": "left"}'
+e ~plates/s11 express-splitter 24,31 S net=plates
+e ~plates/s12 express-splitter 11,33 N net=plates config='{"output_priority": "right"}'
+e ~plates/s13 express-splitter 22,31 N net=plates
+e ~plates/s14 express-splitter 11,15 N net=plates config='{"output_priority": "right"}'
+e ~plates/s15 express-splitter 24,15 S net=plates
+e ~plates/s16 express-splitter 11,17 N net=plates config='{"output_priority": "right"}'
+e ~plates/s17 express-splitter 13,15 E net=plates
+e ~plates/s18 express-splitter 11,19 N net=plates config='{"output_priority": "right"}'
+e ~plates/s19 express-splitter 11,12 N net=plates
+e ~plates/s20 express-splitter 12,14 E net=plates config='{"output_priority": "left"}'
+e ~plates/s21 express-splitter 14,9 E net=plates
+e ~plates/s22 express-splitter 11,21 N net=plates config='{"output_priority": "right"}'
+e ~plates/s23 express-splitter 16,15 E net=plates
+e ~plates/s24 express-splitter 23,9 E net=plates config='{"output_priority": "right"}'
+e ~plates/s25 express-splitter 24,11 S net=plates
+e ~plates/s26 express-splitter 11,23 N net=plates config='{"output_priority": "right"}'
+e ~plates/s27 express-splitter 13,21 E net=plates
+e ~plates/s28 express-splitter 11,42 N net=plates config='{"output_priority": "right"}'
+e ~plates/s29 express-splitter 11,26 N net=plates
+e ~plates/s30 express-splitter 24,27 S net=plates
+e ~plates/s31 express-splitter 6,27 N net=plates
+e ~plates/s32 express-splitter 11,44 N net=plates config='{"output_priority": "right"}'
+e ~plates/s33 express-splitter 14,27 E net=plates
+e ~plates/s34 express-splitter 11,46 N net=plates config='{"output_priority": "right"}'
+e ~plates/s35 express-splitter 14,42 N net=plates
+e ~plates/s36 express-splitter 11,48 N net=plates config='{"output_priority": "right"}'
+e ~plates/s37 express-splitter 24,23 S net=plates
+e ~plates/s38 express-splitter 11,50 N net=plates config='{"output_priority": "right"}'
+e ~plates/s39 express-splitter 13,48 E net=plates
+e ~plates/s40 express-splitter 11,52 N net=plates config='{"output_priority": "right"}'
+e ~plates/s41 express-splitter 16,48 E net=plates
+e ~plates/s42 express-splitter 11,54 N net=plates config='{"output_priority": "right"}'
+e ~plates/s43 express-splitter 13,52 E net=plates
+e ~plates/s44 express-splitter 11,56 N net=plates config='{"output_priority": "right"}'
+e ~plates/s45 express-splitter 24,19 S net=plates
+e ~plates/s46 express-splitter 14,14 E net=plates config='{"output_priority": "left"}'
+e ~plates/s47 express-splitter 14,11 N net=plates
+e ~plates/s48 express-splitter 9,6 E net=plates
+e ~plates/s49 express-splitter 12,32 E net=plates
+e ~plates/u0 express-underground-belt 26,12 E net=plates|plates ug=in
+e ~plates/u1 express-underground-belt 30,12 E net=plates|plates ug=out
+e ~plates/u2 express-underground-belt 30,14 W net=plates|plates ug=in
+e ~plates/u3 express-underground-belt 26,14 W net=plates|plates ug=out
+e ~plates/u4 express-underground-belt 26,16 E net=plates|plates ug=in
+e ~plates/u5 express-underground-belt 30,16 E net=plates|plates ug=out
+e ~plates/u6 express-underground-belt 30,18 W net=plates|plates ug=in
+e ~plates/u7 express-underground-belt 26,18 W net=plates|plates ug=out
+e ~plates/u8 express-underground-belt 26,20 E net=plates|plates ug=in
+e ~plates/u9 express-underground-belt 30,20 E net=plates|plates ug=out
+e ~plates/u10 express-underground-belt 30,22 W net=plates|plates ug=in
+e ~plates/u11 express-underground-belt 26,22 W net=plates|plates ug=out
+e ~plates/u12 express-underground-belt 26,24 E net=plates|plates ug=in
+e ~plates/u13 express-underground-belt 30,24 E net=plates|plates ug=out
+e ~plates/u14 express-underground-belt 30,26 W net=plates|plates ug=in
+e ~plates/u15 express-underground-belt 26,26 W net=plates|plates ug=out
+e ~plates/u16 express-underground-belt 26,28 E net=plates|plates ug=in
+e ~plates/u17 express-underground-belt 30,28 E net=plates|plates ug=out
+e ~plates/u18 express-underground-belt 30,30 W net=plates|plates ug=in
+e ~plates/u19 express-underground-belt 26,30 W net=plates|plates ug=out
+e ~plates/u20 express-underground-belt 26,32 E net=plates|plates ug=in
+e ~plates/u21 express-underground-belt 30,32 E net=plates|plates ug=out
+e ~plates/u22 express-underground-belt 30,34 W net=plates|plates ug=in
+e ~plates/u23 express-underground-belt 26,34 W net=plates|plates ug=out
+e ~plates/u24 express-underground-belt 26,36 E net=plates|plates ug=in
+e ~plates/u25 express-underground-belt 30,36 E net=plates|plates ug=out
+e ~plates/u26 express-underground-belt 11,9 N net=plates ug=in
+e ~plates/u27 express-underground-belt 11,7 N net=plates ug=out
+e ~plates/u28 express-underground-belt 11,18 N net=plates ug=in
+e ~plates/u29 express-underground-belt 11,13 N net=plates ug=out
+e ~plates/u30 express-underground-belt 11,40 N net=plates ug=in
+e ~plates/u31 express-underground-belt 11,35 N net=plates ug=out
+e ~plates/u32 express-underground-belt 12,33 N net=plates ug=in
+e ~plates/u33 express-underground-belt 12,28 N net=plates ug=out
+e ~plates/u34 express-underground-belt 7,26 E net=plates ug=in
+e ~plates/u35 express-underground-belt 12,26 E net=plates ug=out
+e ~plates/u36 express-underground-belt 13,39 N net=plates ug=in
+e ~plates/u37 express-underground-belt 13,34 N net=plates ug=out
+e ~plates/u38 express-underground-belt 13,33 N net=plates ug=in
+e ~plates/u39 express-underground-belt 13,28 N net=plates ug=out
+e ~plates/u40 express-underground-belt 21,40 N net=plates ug=in
+e ~plates/u41 express-underground-belt 21,35 N net=plates ug=out
+e ~plates/u42 express-underground-belt 21,34 N net=plates ug=in
+e ~plates/u43 express-underground-belt 21,29 N net=plates ug=out
+e ~plates/u44 express-underground-belt 21,28 N net=plates ug=in
+e ~plates/u45 express-underground-belt 21,23 N net=plates ug=out
+e ~plates/u46 express-underground-belt 20,48 N net=plates ug=in
+e ~plates/u47 express-underground-belt 20,43 N net=plates ug=out
+e ~plates/u48 express-underground-belt 20,39 N net=plates ug=in
+e ~plates/u49 express-underground-belt 20,34 N net=plates ug=out
+e ~plates/u50 express-underground-belt 20,33 N net=plates ug=in
+e ~plates/u51 express-underground-belt 20,28 N net=plates ug=out
+e ~plates/u52 express-underground-belt 20,27 N net=plates ug=in
+e ~plates/u53 express-underground-belt 20,22 N net=plates ug=out
+e ~plates/u54 express-underground-belt 5,25 S net=plates ug=in
+e ~plates/u55 express-underground-belt 5,30 S net=plates ug=out
+e ~plates/u56 express-underground-belt 6,31 E net=plates ug=in
+e ~plates/u57 express-underground-belt 11,31 E net=plates ug=out
+e ~plates/z0 express-transport-belt 11,30 N net=plates

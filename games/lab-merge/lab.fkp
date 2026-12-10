@@ -1,4 +1,4 @@
-fkp 1 surface lab
+fkp 2 surface lab
 cover rory power
 plot gears at 222,400 rot 0 size 16x16 module=gears
 plot iron at 200,400 rot 0 size 19x24 module=iron

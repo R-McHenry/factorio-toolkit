@@ -53,7 +53,7 @@ import math
 from collections import deque
 
 from . import connect as connectmod
-from . import fkp as fkpmod
+from . import centres as fkpmod
 from .catalog import FluidBox, PipeConn
 
 __all__ = ["route", "reserved", "why_not", "PIPE", "PTG"]

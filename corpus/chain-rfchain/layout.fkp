@@ -1,4 +1,4 @@
-fkp 1 factory design
+fkp 2 factory design
 size 154x56
 inst rfchain RFChain at 4,4 rot 0 sig c9caba3971
 inst rfchain/bat/0 BatB at 126,34 rot 0 sig 73d0dbca78
@@ -276,1145 +276,1145 @@ port rfchain/sb/2.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
 port rfchain/sb/2.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
 port rfchain/sb/2.pl_in at 9,0 dir S lane R items steel-plate
 port rfchain/sb/2.pl_out at 9,2 dir S lane R items steel-plate
-e power/p0 medium-electric-pole 146.5,17.5
-e power/p1 medium-electric-pole 138.5,20.5
-e power/p2 medium-electric-pole 108.5,21.5
-e power/p3 medium-electric-pole 110.5,23.5
-e power/p4 medium-electric-pole 120.5,23.5
-e power/p5 medium-electric-pole 131.5,25.5
-e power/p6 medium-electric-pole 146.5,25.5
-e power/p7 medium-electric-pole 27.5,26.5
-e power/p8 medium-electric-pole 72.5,26.5
-e power/p9 medium-electric-pole 36.5,27.5
-e power/p10 medium-electric-pole 46.5,27.5
-e power/p11 medium-electric-pole 56.5,27.5
-e power/p12 medium-electric-pole 84.5,29.5
-e power/p13 medium-electric-pole 102.5,30.5
-e power/p14 medium-electric-pole 15.5,31.5
-e power/p15 medium-electric-pole 113.5,31.5
-e power/p16 medium-electric-pole 123.5,31.5
-e power/p17 medium-electric-pole 8.5,32.5
-e power/p18 medium-electric-pole 78.5,32.5
-e power/p19 medium-electric-pole 98.5,32.5
-e power/p20 medium-electric-pole 108.5,32.5
-e power/p21 medium-electric-pole 22.5,33.5
-e power/p22 medium-electric-pole 92.5,33.5
-e power/p23 medium-electric-pole 120.5,33.5
-e power/p24 medium-electric-pole 131.5,33.5
-e power/p25 medium-electric-pole 146.5,33.5
-e power/p26 medium-electric-pole 31.5,34.5
-e power/p27 medium-electric-pole 41.5,34.5
-e power/p28 medium-electric-pole 51.5,34.5
-e power/p29 medium-electric-pole 61.5,34.5
-e power/p30 medium-electric-pole 69.5,34.5
-e power/p31 medium-electric-pole 18.5,35.5
-e power/p32 medium-electric-pole 88.5,35.5
-e power/p33 medium-electric-pole 98.5,35.5
-e power/p34 medium-electric-pole 105.5,36.5
-e power/p35 medium-electric-pole 11.5,38.5
-e power/p36 medium-electric-pole 79.5,38.5
-e rfchain/bat/0/b/m0 beacon 127.5,35.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/bat/0/u/m0 chemical-plant 132.5,35.5 W recipe=battery config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2}]}}]}'
-e rfchain/bat/1/b/m0 beacon 127.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/bat/1/u/m0 chemical-plant 132.5,31.5 W recipe=battery config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2}]}}]}'
-e rfchain/bat/2/b/m0 beacon 127.5,27.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/bat/2/u/m0 chemical-plant 132.5,27.5 W recipe=battery config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2}]}}]}'
-e rfchain/bat/3/b/m0 beacon 127.5,23.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/bat/3/u/m0 chemical-plant 132.5,23.5 W recipe=battery config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2}]}}]}'
-e rfchain/cua/0/b/m0 beacon 5.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/cua/0/f/m0 electric-furnace 10.5,36.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/cua/1/b/m0 beacon 5.5,33.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/cua/1/f/m0 electric-furnace 10.5,33.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/cua/2/b/m0 beacon 5.5,30.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/cua/2/f/m0 electric-furnace 10.5,30.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/cub/0/b/m0 beacon 45.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/cub/0/f/m0 electric-furnace 50.5,36.5 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/ee/0/b/m0 beacon 116.5,35.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/ee/0/u/m0 assembling-machine-3 121.5,35.5 W recipe=electric-engine-unit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/ee/1/b/m0 beacon 116.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/ee/1/u/m0 assembling-machine-3 121.5,31.5 W recipe=electric-engine-unit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/ee/2/b/m0 beacon 116.5,27.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/ee/2/u/m0 assembling-machine-3 121.5,27.5 W recipe=electric-engine-unit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/eng/0/b1/m0 beacon 105.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/eng/0/b2/m0 beacon 105.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/eng/0/b3/m0 beacon 105.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/eng/0/eng/m0 assembling-machine-3 110.5,32.5 recipe=engine-unit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/eng/0/gear/m0 assembling-machine-3 110.5,28.5 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/eng/0/pipe/m0 assembling-machine-3 110.5,36.5 recipe=pipe
-e rfchain/eng/1/b1/m0 beacon 105.5,17.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/eng/1/b2/m0 beacon 105.5,20.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/eng/1/b3/m0 beacon 105.5,23.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/eng/1/eng/m0 assembling-machine-3 110.5,21.5 recipe=engine-unit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/eng/1/gear/m0 assembling-machine-3 110.5,17.5 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/eng/1/pipe/m0 assembling-machine-3 110.5,25.5 recipe=pipe
-e rfchain/fea/0/b/m0 beacon 15.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/fea/0/f/m0 electric-furnace 20.5,36.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/fea/1/b/m0 beacon 15.5,33.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/fea/1/f/m0 electric-furnace 20.5,33.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/feb/0/b/m0 beacon 55.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/feb/0/f/m0 electric-furnace 60.5,36.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/fec/0/b/m0 beacon 65.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/fec/0/f/m0 electric-furnace 70.5,36.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/fed/0/b/m0 beacon 75.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/fed/0/f/m0 electric-furnace 80.5,36.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/fed/1/b/m0 beacon 75.5,33.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/fed/1/f/m0 electric-furnace 80.5,33.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/fed/2/b/m0 beacon 75.5,30.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/fed/2/f/m0 electric-furnace 80.5,30.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/fr/0/b/m0 beacon 142.5,35.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/fr/0/u/m0 assembling-machine-3 147.5,35.5 recipe=flying-robot-frame config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/fr/1/b/m0 beacon 142.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/fr/1/u/m0 assembling-machine-3 147.5,31.5 recipe=flying-robot-frame config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/fr/2/b/m0 beacon 142.5,27.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/fr/2/u/m0 assembling-machine-3 147.5,27.5 recipe=flying-robot-frame config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/fr/3/b/m0 beacon 142.5,23.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/fr/3/u/m0 assembling-machine-3 147.5,23.5 recipe=flying-robot-frame config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/fr/4/b/m0 beacon 142.5,19.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/fr/4/u/m0 assembling-machine-3 147.5,19.5 recipe=flying-robot-frame config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/fr/5/b/m0 beacon 142.5,15.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/fr/5/u/m0 assembling-machine-3 147.5,15.5 recipe=flying-robot-frame config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/g1/0/b1/m0 beacon 25.5,32.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/g1/0/b2/m0 beacon 25.5,35.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/g1/0/c/m0 assembling-machine-3 30.5,32.5 recipe=copper-cable config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/g1/0/g/m0 assembling-machine-3 30.5,36.5 recipe=electronic-circuit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/g2/0/b1/m0 beacon 35.5,32.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/g2/0/b2/m0 beacon 35.5,35.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/g2/0/c/m0 assembling-machine-3 40.5,32.5 recipe=copper-cable config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/g2/0/g/m0 assembling-machine-3 40.5,36.5 recipe=electronic-circuit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e rfchain/sa/0/b/m0 beacon 85.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/sa/0/f/m0 electric-furnace 90.5,36.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/sa/1/b/m0 beacon 85.5,33.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/sa/1/f/m0 electric-furnace 90.5,33.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/sb/0/b/m0 beacon 95.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/sb/0/f/m0 electric-furnace 100.5,36.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/sb/1/b/m0 beacon 95.5,33.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/sb/1/f/m0 electric-furnace 100.5,33.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e rfchain/sb/2/b/m0 beacon 95.5,30.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e rfchain/sb/2/f/m0 electric-furnace 100.5,30.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e ~rfchain/acid/g0 pipe-to-ground 128.5,38.5 E net=rfchain/acid
-e ~rfchain/acid/g1 pipe-to-ground 121.5,38.5 W net=rfchain/acid
-e ~rfchain/acid/g2 pipe-to-ground 120.5,38.5 E net=rfchain/acid
-e ~rfchain/acid/g3 pipe-to-ground 110.5,38.5 W net=rfchain/acid
-e ~rfchain/acid/g4 pipe-to-ground 109.5,38.5 E net=rfchain/acid
-e ~rfchain/acid/g5 pipe-to-ground 99.5,38.5 W net=rfchain/acid
-e ~rfchain/acid/g6 pipe-to-ground 98.5,39.5 N net=rfchain/acid
-e ~rfchain/acid/g7 pipe-to-ground 98.5,49.5 S net=rfchain/acid
-e ~rfchain/acid/g8 pipe-to-ground 99.5,54.5 W net=rfchain/acid
-e ~rfchain/acid/g9 pipe-to-ground 109.5,54.5 E net=rfchain/acid
-e ~rfchain/acid/g10 pipe-to-ground 110.5,54.5 W net=rfchain/acid
-e ~rfchain/acid/g11 pipe-to-ground 119.5,54.5 E net=rfchain/acid
-e ~rfchain/acid/g12 pipe-to-ground 120.5,54.5 W net=rfchain/acid
-e ~rfchain/acid/g13 pipe-to-ground 128.5,54.5 E net=rfchain/acid
-e ~rfchain/acid/p0 pipe 129.5,38.5 net=rfchain/acid
-e ~rfchain/acid/p1 pipe 98.5,38.5 net=rfchain/acid
-e ~rfchain/acid/p2 pipe 98.5,50.5 net=rfchain/acid
-e ~rfchain/acid/p3 pipe 98.5,51.5 net=rfchain/acid
-e ~rfchain/acid/p4 pipe 98.5,52.5 net=rfchain/acid
-e ~rfchain/acid/p5 pipe 98.5,53.5 net=rfchain/acid
-e ~rfchain/acid/p6 pipe 98.5,54.5 net=rfchain/acid
-e ~rfchain/acid/p7 pipe 129.5,54.5 net=rfchain/acid
-e ~rfchain/acid/p8 pipe 129.5,55.5 net=rfchain/acid
-e ~rfchain/bat/0/a/p0 pipe 129.5,34.5 net=rfchain/bat/0/a
-e ~rfchain/bat/0/a/p1 pipe 129.5,35.5 net=rfchain/bat/0/a
-e ~rfchain/bat/0/a/p2 pipe 129.5,36.5 net=rfchain/bat/0/a
-e ~rfchain/bat/0/a/p3 pipe 129.5,37.5 net=rfchain/bat/0/a
-e ~rfchain/bat/0/a/p4 pipe 130.5,34.5 net=rfchain/bat/0/a
-e ~rfchain/bat/0/f|rfchain/bat/0/c/b0 transport-belt 135.5,37.5 N net=rfchain/bat/0/f|rfchain/bat/0/c
-e ~rfchain/bat/0/f|rfchain/bat/0/c/b1 transport-belt 135.5,36.5 N net=rfchain/bat/0/f|rfchain/bat/0/c
-e ~rfchain/bat/0/f|rfchain/bat/0/c/b2 transport-belt 135.5,35.5 N net=rfchain/bat/0/f|rfchain/bat/0/c
-e ~rfchain/bat/0/f|rfchain/bat/0/c/b3 transport-belt 135.5,34.5 N net=rfchain/bat/0/f|rfchain/bat/0/c
-e ~rfchain/bat/0/f|rfchain/bat/0/c/i0 inserter 134.5,36.5 E net=rfchain/bat/0/f+rfchain/bat/0/c
-e ~rfchain/bat/0/o/b0 transport-belt 136.5,37.5 N net=rfchain/bat/0/o
-e ~rfchain/bat/0/o/b1 transport-belt 136.5,36.5 N net=rfchain/bat/0/o
-e ~rfchain/bat/0/o/b2 transport-belt 136.5,35.5 N net=rfchain/bat/0/o
-e ~rfchain/bat/0/o/b3 transport-belt 136.5,34.5 N net=rfchain/bat/0/o
-e ~rfchain/bat/0/o/i0 long-handed-inserter 134.5,34.5 W net=rfchain/bat/0/o
-e ~rfchain/bat/1/a/p0 pipe 129.5,30.5 net=rfchain/bat/1/a
-e ~rfchain/bat/1/a/p1 pipe 129.5,31.5 net=rfchain/bat/1/a
-e ~rfchain/bat/1/a/p2 pipe 129.5,32.5 net=rfchain/bat/1/a
-e ~rfchain/bat/1/a/p3 pipe 129.5,33.5 net=rfchain/bat/1/a
-e ~rfchain/bat/1/a/p4 pipe 130.5,30.5 net=rfchain/bat/1/a
-e ~rfchain/bat/1/f|rfchain/bat/1/c/b0 transport-belt 135.5,33.5 N net=rfchain/bat/1/f|rfchain/bat/1/c
-e ~rfchain/bat/1/f|rfchain/bat/1/c/b1 transport-belt 135.5,32.5 N net=rfchain/bat/1/f|rfchain/bat/1/c
-e ~rfchain/bat/1/f|rfchain/bat/1/c/b2 transport-belt 135.5,31.5 N net=rfchain/bat/1/f|rfchain/bat/1/c
-e ~rfchain/bat/1/f|rfchain/bat/1/c/b3 transport-belt 135.5,30.5 N net=rfchain/bat/1/f|rfchain/bat/1/c
-e ~rfchain/bat/1/f|rfchain/bat/1/c/i0 inserter 134.5,32.5 E net=rfchain/bat/1/f+rfchain/bat/1/c
-e ~rfchain/bat/1/o/b0 transport-belt 136.5,33.5 N net=rfchain/bat/1/o
-e ~rfchain/bat/1/o/b1 transport-belt 136.5,32.5 N net=rfchain/bat/1/o
-e ~rfchain/bat/1/o/b2 transport-belt 136.5,31.5 N net=rfchain/bat/1/o
-e ~rfchain/bat/1/o/b3 transport-belt 136.5,30.5 N net=rfchain/bat/1/o
-e ~rfchain/bat/1/o/i0 long-handed-inserter 134.5,30.5 W net=rfchain/bat/1/o
-e ~rfchain/bat/2/a/p0 pipe 129.5,26.5 net=rfchain/bat/2/a
-e ~rfchain/bat/2/a/p1 pipe 129.5,27.5 net=rfchain/bat/2/a
-e ~rfchain/bat/2/a/p2 pipe 129.5,28.5 net=rfchain/bat/2/a
-e ~rfchain/bat/2/a/p3 pipe 129.5,29.5 net=rfchain/bat/2/a
-e ~rfchain/bat/2/a/p4 pipe 130.5,26.5 net=rfchain/bat/2/a
-e ~rfchain/bat/2/f|rfchain/bat/2/c/b0 transport-belt 135.5,29.5 N net=rfchain/bat/2/f|rfchain/bat/2/c
-e ~rfchain/bat/2/f|rfchain/bat/2/c/b1 transport-belt 135.5,28.5 N net=rfchain/bat/2/f|rfchain/bat/2/c
-e ~rfchain/bat/2/f|rfchain/bat/2/c/b2 transport-belt 135.5,27.5 N net=rfchain/bat/2/f|rfchain/bat/2/c
-e ~rfchain/bat/2/f|rfchain/bat/2/c/b3 transport-belt 135.5,26.5 N net=rfchain/bat/2/f|rfchain/bat/2/c
-e ~rfchain/bat/2/f|rfchain/bat/2/c/i0 inserter 134.5,28.5 E net=rfchain/bat/2/f+rfchain/bat/2/c
-e ~rfchain/bat/2/o/b0 transport-belt 136.5,29.5 N net=rfchain/bat/2/o
-e ~rfchain/bat/2/o/b1 transport-belt 136.5,28.5 N net=rfchain/bat/2/o
-e ~rfchain/bat/2/o/b2 transport-belt 136.5,27.5 N net=rfchain/bat/2/o
-e ~rfchain/bat/2/o/b3 transport-belt 136.5,26.5 N net=rfchain/bat/2/o
-e ~rfchain/bat/2/o/i0 long-handed-inserter 134.5,26.5 W net=rfchain/bat/2/o
-e ~rfchain/bat/3/a/p0 pipe 129.5,22.5 net=rfchain/bat/3/a
-e ~rfchain/bat/3/a/p1 pipe 129.5,23.5 net=rfchain/bat/3/a
-e ~rfchain/bat/3/a/p2 pipe 129.5,24.5 net=rfchain/bat/3/a
-e ~rfchain/bat/3/a/p3 pipe 129.5,25.5 net=rfchain/bat/3/a
-e ~rfchain/bat/3/a/p4 pipe 130.5,22.5 net=rfchain/bat/3/a
-e ~rfchain/bat/3/f|rfchain/bat/3/c/b0 transport-belt 135.5,25.5 N net=rfchain/bat/3/f|rfchain/bat/3/c
-e ~rfchain/bat/3/f|rfchain/bat/3/c/b1 transport-belt 135.5,24.5 N net=rfchain/bat/3/f|rfchain/bat/3/c
-e ~rfchain/bat/3/f|rfchain/bat/3/c/b2 transport-belt 135.5,23.5 N net=rfchain/bat/3/f|rfchain/bat/3/c
-e ~rfchain/bat/3/f|rfchain/bat/3/c/b3 transport-belt 135.5,22.5 N net=rfchain/bat/3/f|rfchain/bat/3/c
-e ~rfchain/bat/3/f|rfchain/bat/3/c/i0 inserter 134.5,24.5 E net=rfchain/bat/3/f+rfchain/bat/3/c
-e ~rfchain/bat/3/o/b0 transport-belt 136.5,25.5 N net=rfchain/bat/3/o
-e ~rfchain/bat/3/o/b1 transport-belt 136.5,24.5 N net=rfchain/bat/3/o
-e ~rfchain/bat/3/o/b2 transport-belt 136.5,23.5 N net=rfchain/bat/3/o
-e ~rfchain/bat/3/o/b3 transport-belt 136.5,22.5 N net=rfchain/bat/3/o
-e ~rfchain/bat/3/o/i0 long-handed-inserter 134.5,22.5 W net=rfchain/bat/3/o
-e ~rfchain/cu1|rfchain/fe1/b0 transport-belt 24.5,39.5 E net=rfchain/cu1|rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/b1 transport-belt 25.5,39.5 E net=rfchain/cu1|rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/b2 transport-belt 27.5,39.5 E net=rfchain/cu1|rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/b3 transport-belt 28.5,39.5 E net=rfchain/cu1|rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/b4 transport-belt 29.5,39.5 E net=rfchain/cu1|rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/b5 transport-belt 30.5,39.5 N net=rfchain/cu1|rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/b6 transport-belt 30.5,38.5 E net=rfchain/cu1|rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/b7 transport-belt 37.5,38.5 N net=rfchain/cu1|rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/b8 transport-belt 27.5,38.5 N net=rfchain/cu1|rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/lb0 transport-belt 13.5,39.5 E net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/lb1 transport-belt 14.5,39.5 E net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/lb2 transport-belt 15.5,39.5 E net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/lb3 transport-belt 16.5,39.5 E net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/lb4 transport-belt 17.5,39.5 E net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/lb5 transport-belt 18.5,39.5 E net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/lb6 transport-belt 19.5,39.5 E net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/lb7 transport-belt 20.5,39.5 E net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/lb8 transport-belt 21.5,39.5 E net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/lb9 transport-belt 22.5,39.5 E net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/lb10 transport-belt 23.5,39.5 E net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/lb11 transport-belt 13.5,38.5 S net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/rb0 transport-belt 23.5,41.5 E net=rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/rb1 transport-belt 24.5,41.5 N net=rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/rb2 transport-belt 24.5,40.5 N net=rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/ru0 underground-belt 23.5,38.5 S net=rfchain/fe1 ug=in
-e ~rfchain/cu1|rfchain/fe1/ru1 underground-belt 23.5,40.5 S net=rfchain/fe1 ug=out
-e ~rfchain/cu1|rfchain/fe1/s0 splitter 26.5,39 E net=rfchain/cu1|rfchain/fe1
-e ~rfchain/cu1|rfchain/fe1/u0 underground-belt 31.5,38.5 E net=rfchain/cu1|rfchain/fe1 ug=in
-e ~rfchain/cu1|rfchain/fe1/u1 underground-belt 36.5,38.5 E net=rfchain/cu1|rfchain/fe1 ug=out
-e ~rfchain/cu1|rfchain/fe1/z0 transport-belt 12.5,39.5 E net=rfchain/cu1
-e ~rfchain/cu1|rfchain/fe1/z1 transport-belt 24.5,42.5 N net=rfchain/fe1
-e ~rfchain/cu/b0 transport-belt 7.5,55.5 N net=rfchain/cu
-e ~rfchain/cu/b1 transport-belt 7.5,54.5 N net=rfchain/cu
-e ~rfchain/cu/b2 transport-belt 7.5,53.5 N net=rfchain/cu
-e ~rfchain/cu/b3 transport-belt 7.5,52.5 N net=rfchain/cu
-e ~rfchain/cu/b4 transport-belt 7.5,51.5 N net=rfchain/cu
-e ~rfchain/cu/b5 transport-belt 7.5,50.5 N net=rfchain/cu
-e ~rfchain/cu/b6 transport-belt 7.5,49.5 N net=rfchain/cu
-e ~rfchain/cu/b7 transport-belt 7.5,48.5 N net=rfchain/cu
-e ~rfchain/cu/b8 transport-belt 7.5,47.5 N net=rfchain/cu
-e ~rfchain/cu/b9 transport-belt 7.5,46.5 N net=rfchain/cu
-e ~rfchain/cu/b10 transport-belt 7.5,45.5 N net=rfchain/cu
-e ~rfchain/cu/b11 transport-belt 7.5,44.5 N net=rfchain/cu
-e ~rfchain/cu/b12 transport-belt 7.5,43.5 N net=rfchain/cu
-e ~rfchain/cu/b13 transport-belt 7.5,42.5 N net=rfchain/cu
-e ~rfchain/cu/b14 transport-belt 7.5,40.5 N net=rfchain/cu
-e ~rfchain/cu/b15 transport-belt 7.5,39.5 N net=rfchain/cu
-e ~rfchain/cu/b16 transport-belt 7.5,38.5 N net=rfchain/cu
-e ~rfchain/cu/b17 transport-belt 8.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b18 transport-belt 9.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b19 transport-belt 10.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b20 transport-belt 11.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b21 transport-belt 12.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b22 transport-belt 13.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b23 transport-belt 14.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b24 transport-belt 15.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b25 transport-belt 16.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b26 transport-belt 17.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b27 transport-belt 18.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b28 transport-belt 19.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b29 transport-belt 20.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b30 transport-belt 21.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b31 transport-belt 28.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b32 transport-belt 29.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b33 transport-belt 30.5,40.5 E net=rfchain/cu
-e ~rfchain/cu/b34 transport-belt 31.5,40.5 N net=rfchain/cu
-e ~rfchain/cu/b35 transport-belt 31.5,39.5 E net=rfchain/cu
-e ~rfchain/cu/b36 transport-belt 38.5,39.5 E net=rfchain/cu
-e ~rfchain/cu/b37 transport-belt 39.5,39.5 E net=rfchain/cu
-e ~rfchain/cu/b38 transport-belt 40.5,39.5 E net=rfchain/cu
-e ~rfchain/cu/b39 transport-belt 47.5,39.5 N net=rfchain/cu
-e ~rfchain/cu/b40 transport-belt 47.5,38.5 N net=rfchain/cu
-e ~rfchain/cu/s0 splitter 8,41.5 N net=rfchain/cu
-e ~rfchain/cu/u0 underground-belt 22.5,40.5 E net=rfchain/cu ug=in
-e ~rfchain/cu/u1 underground-belt 27.5,40.5 E net=rfchain/cu ug=out
-e ~rfchain/cu/u2 underground-belt 32.5,39.5 E net=rfchain/cu ug=in
-e ~rfchain/cu/u3 underground-belt 37.5,39.5 E net=rfchain/cu ug=out
-e ~rfchain/cu/u4 underground-belt 41.5,39.5 E net=rfchain/cu ug=in
-e ~rfchain/cu/u5 underground-belt 46.5,39.5 E net=rfchain/cu ug=out
-e ~rfchain/cua/0/o/b0 transport-belt 7.5,37.5 N net=rfchain/cua/0/o
-e ~rfchain/cua/0/o/b1 transport-belt 7.5,36.5 N net=rfchain/cua/0/o
-e ~rfchain/cua/0/o/b2 transport-belt 7.5,35.5 N net=rfchain/cua/0/o
-e ~rfchain/cua/0/o/i0 inserter 8.5,37.5 W net=rfchain/cua/0/o
-e ~rfchain/cua/0/p/b0 transport-belt 13.5,35.5 S net=rfchain/cua/0/p
-e ~rfchain/cua/0/p/b1 transport-belt 13.5,36.5 S net=rfchain/cua/0/p
-e ~rfchain/cua/0/p/b2 transport-belt 13.5,37.5 S net=rfchain/cua/0/p
-e ~rfchain/cua/0/p/i0 inserter 12.5,35.5 W net=rfchain/cua/0/p
-e ~rfchain/cua/1/o/b0 transport-belt 7.5,34.5 N net=rfchain/cua/1/o
-e ~rfchain/cua/1/o/b1 transport-belt 7.5,33.5 N net=rfchain/cua/1/o
-e ~rfchain/cua/1/o/b2 transport-belt 7.5,32.5 N net=rfchain/cua/1/o
-e ~rfchain/cua/1/o/i0 inserter 8.5,34.5 W net=rfchain/cua/1/o
-e ~rfchain/cua/1/p/b0 transport-belt 13.5,32.5 S net=rfchain/cua/1/p
-e ~rfchain/cua/1/p/b1 transport-belt 13.5,33.5 S net=rfchain/cua/1/p
-e ~rfchain/cua/1/p/b2 transport-belt 13.5,34.5 S net=rfchain/cua/1/p
-e ~rfchain/cua/1/p/i0 inserter 12.5,32.5 W net=rfchain/cua/1/p
-e ~rfchain/cua/2/o/b0 transport-belt 7.5,31.5 N net=rfchain/cua/2/o
-e ~rfchain/cua/2/o/b1 transport-belt 7.5,30.5 N net=rfchain/cua/2/o
-e ~rfchain/cua/2/o/b2 transport-belt 7.5,29.5 N net=rfchain/cua/2/o
-e ~rfchain/cua/2/o/i0 inserter 8.5,31.5 W net=rfchain/cua/2/o
-e ~rfchain/cua/2/p/b0 transport-belt 13.5,29.5 S net=rfchain/cua/2/p
-e ~rfchain/cua/2/p/b1 transport-belt 13.5,30.5 S net=rfchain/cua/2/p
-e ~rfchain/cua/2/p/b2 transport-belt 13.5,31.5 S net=rfchain/cua/2/p
-e ~rfchain/cua/2/p/i0 inserter 12.5,29.5 W net=rfchain/cua/2/p
-e ~rfchain/cub/0/o/b0 transport-belt 47.5,37.5 N net=rfchain/cub/0/o
-e ~rfchain/cub/0/o/b1 transport-belt 47.5,36.5 N net=rfchain/cub/0/o
-e ~rfchain/cub/0/o/b2 transport-belt 47.5,35.5 N net=rfchain/cub/0/o
-e ~rfchain/cub/0/o/i0 inserter 48.5,37.5 W net=rfchain/cub/0/o
-e ~rfchain/cub/0/p/b0 transport-belt 53.5,35.5 S net=rfchain/cub/0/p
-e ~rfchain/cub/0/p/b1 transport-belt 53.5,36.5 S net=rfchain/cub/0/p
-e ~rfchain/cub/0/p/b2 transport-belt 53.5,37.5 S net=rfchain/cub/0/p
-e ~rfchain/cub/0/p/i0 inserter 52.5,35.5 W net=rfchain/cub/0/p
-e ~rfchain/ee/0/a/p0 pipe 118.5,34.5 net=rfchain/ee/0/a
-e ~rfchain/ee/0/a/p1 pipe 118.5,35.5 net=rfchain/ee/0/a
-e ~rfchain/ee/0/a/p2 pipe 118.5,36.5 net=rfchain/ee/0/a
-e ~rfchain/ee/0/a/p3 pipe 118.5,37.5 net=rfchain/ee/0/a
-e ~rfchain/ee/0/a/p4 pipe 119.5,35.5 net=rfchain/ee/0/a
-e ~rfchain/ee/0/e|rfchain/ee/0/g/b0 transport-belt 124.5,37.5 N net=rfchain/ee/0/e|rfchain/ee/0/g
-e ~rfchain/ee/0/e|rfchain/ee/0/g/b1 transport-belt 124.5,36.5 N net=rfchain/ee/0/e|rfchain/ee/0/g
-e ~rfchain/ee/0/e|rfchain/ee/0/g/b2 transport-belt 124.5,35.5 N net=rfchain/ee/0/e|rfchain/ee/0/g
-e ~rfchain/ee/0/e|rfchain/ee/0/g/b3 transport-belt 124.5,34.5 N net=rfchain/ee/0/e|rfchain/ee/0/g
-e ~rfchain/ee/0/e|rfchain/ee/0/g/i0 inserter 123.5,36.5 E net=rfchain/ee/0/e+rfchain/ee/0/g
-e ~rfchain/ee/0/o/b0 transport-belt 125.5,37.5 N net=rfchain/ee/0/o
-e ~rfchain/ee/0/o/b1 transport-belt 125.5,36.5 N net=rfchain/ee/0/o
-e ~rfchain/ee/0/o/b2 transport-belt 125.5,35.5 N net=rfchain/ee/0/o
-e ~rfchain/ee/0/o/b3 transport-belt 125.5,34.5 N net=rfchain/ee/0/o
-e ~rfchain/ee/0/o/i0 long-handed-inserter 123.5,34.5 W net=rfchain/ee/0/o
-e ~rfchain/ee/1/a/p0 pipe 118.5,30.5 net=rfchain/ee/1/a
-e ~rfchain/ee/1/a/p1 pipe 118.5,31.5 net=rfchain/ee/1/a
-e ~rfchain/ee/1/a/p2 pipe 118.5,32.5 net=rfchain/ee/1/a
-e ~rfchain/ee/1/a/p3 pipe 118.5,33.5 net=rfchain/ee/1/a
-e ~rfchain/ee/1/a/p4 pipe 119.5,31.5 net=rfchain/ee/1/a
-e ~rfchain/ee/1/e|rfchain/ee/1/g/b0 transport-belt 124.5,33.5 N net=rfchain/ee/1/e|rfchain/ee/1/g
-e ~rfchain/ee/1/e|rfchain/ee/1/g/b1 transport-belt 124.5,32.5 N net=rfchain/ee/1/e|rfchain/ee/1/g
-e ~rfchain/ee/1/e|rfchain/ee/1/g/b2 transport-belt 124.5,31.5 N net=rfchain/ee/1/e|rfchain/ee/1/g
-e ~rfchain/ee/1/e|rfchain/ee/1/g/b3 transport-belt 124.5,30.5 N net=rfchain/ee/1/e|rfchain/ee/1/g
-e ~rfchain/ee/1/e|rfchain/ee/1/g/i0 inserter 123.5,32.5 E net=rfchain/ee/1/e+rfchain/ee/1/g
-e ~rfchain/ee/1/o/b0 transport-belt 125.5,33.5 N net=rfchain/ee/1/o
-e ~rfchain/ee/1/o/b1 transport-belt 125.5,32.5 N net=rfchain/ee/1/o
-e ~rfchain/ee/1/o/b2 transport-belt 125.5,31.5 N net=rfchain/ee/1/o
-e ~rfchain/ee/1/o/b3 transport-belt 125.5,30.5 N net=rfchain/ee/1/o
-e ~rfchain/ee/1/o/i0 long-handed-inserter 123.5,30.5 W net=rfchain/ee/1/o
-e ~rfchain/ee/2/a/p0 pipe 118.5,26.5 net=rfchain/ee/2/a
-e ~rfchain/ee/2/a/p1 pipe 118.5,27.5 net=rfchain/ee/2/a
-e ~rfchain/ee/2/a/p2 pipe 118.5,28.5 net=rfchain/ee/2/a
-e ~rfchain/ee/2/a/p3 pipe 118.5,29.5 net=rfchain/ee/2/a
-e ~rfchain/ee/2/a/p4 pipe 119.5,27.5 net=rfchain/ee/2/a
-e ~rfchain/ee/2/e|rfchain/ee/2/g/b0 transport-belt 124.5,29.5 N net=rfchain/ee/2/e|rfchain/ee/2/g
-e ~rfchain/ee/2/e|rfchain/ee/2/g/b1 transport-belt 124.5,28.5 N net=rfchain/ee/2/e|rfchain/ee/2/g
-e ~rfchain/ee/2/e|rfchain/ee/2/g/b2 transport-belt 124.5,27.5 N net=rfchain/ee/2/e|rfchain/ee/2/g
-e ~rfchain/ee/2/e|rfchain/ee/2/g/b3 transport-belt 124.5,26.5 N net=rfchain/ee/2/e|rfchain/ee/2/g
-e ~rfchain/ee/2/e|rfchain/ee/2/g/i0 inserter 123.5,28.5 E net=rfchain/ee/2/e+rfchain/ee/2/g
-e ~rfchain/ee/2/o/b0 transport-belt 125.5,29.5 N net=rfchain/ee/2/o
-e ~rfchain/ee/2/o/b1 transport-belt 125.5,28.5 N net=rfchain/ee/2/o
-e ~rfchain/ee/2/o/b2 transport-belt 125.5,27.5 N net=rfchain/ee/2/o
-e ~rfchain/ee/2/o/b3 transport-belt 125.5,26.5 N net=rfchain/ee/2/o
-e ~rfchain/ee/2/o/i0 long-handed-inserter 123.5,26.5 W net=rfchain/ee/2/o
-e ~rfchain/ees|rfchain/bats/b0 transport-belt 137.5,21.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b1 transport-belt 137.5,22.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b2 transport-belt 137.5,23.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b3 transport-belt 137.5,24.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b4 transport-belt 137.5,25.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b5 transport-belt 137.5,26.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b6 transport-belt 137.5,27.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b7 transport-belt 137.5,28.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b8 transport-belt 137.5,29.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b9 transport-belt 137.5,30.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b10 transport-belt 137.5,31.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b11 transport-belt 137.5,32.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b12 transport-belt 137.5,33.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b13 transport-belt 137.5,34.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b14 transport-belt 137.5,35.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b15 transport-belt 137.5,36.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b16 transport-belt 137.5,37.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b17 transport-belt 137.5,38.5 E net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b18 transport-belt 138.5,38.5 E net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b19 transport-belt 139.5,38.5 E net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b20 transport-belt 140.5,38.5 E net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b21 transport-belt 141.5,38.5 E net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b22 transport-belt 142.5,38.5 E net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b23 transport-belt 143.5,38.5 E net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/b24 transport-belt 144.5,38.5 N net=rfchain/ees|rfchain/bats
-e ~rfchain/ees|rfchain/bats/lb0 transport-belt 125.5,25.5 N net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb1 transport-belt 125.5,24.5 N net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb2 transport-belt 125.5,23.5 N net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb3 transport-belt 125.5,22.5 N net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb4 transport-belt 125.5,21.5 N net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb5 transport-belt 125.5,20.5 N net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb6 transport-belt 125.5,19.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb7 transport-belt 126.5,19.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb8 transport-belt 127.5,19.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb9 transport-belt 128.5,19.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb10 transport-belt 129.5,19.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb11 transport-belt 130.5,19.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb12 transport-belt 131.5,19.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb13 transport-belt 132.5,19.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb14 transport-belt 133.5,19.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb15 transport-belt 134.5,19.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb16 transport-belt 135.5,19.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb17 transport-belt 136.5,19.5 S net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/lb18 transport-belt 136.5,20.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/rb0 transport-belt 136.5,21.5 E net=rfchain/bats
-e ~rfchain/ees|rfchain/bats/z0 transport-belt 135.5,20.5 E net=rfchain/ees
-e ~rfchain/ees|rfchain/bats/z1 transport-belt 137.5,20.5 S net=rfchain/ees|rfchain/bats
-e ~rfchain/eng/0/e/b0 transport-belt 114.5,27.5 S net=rfchain/eng/0/e
-e ~rfchain/eng/0/e/b1 transport-belt 114.5,28.5 S net=rfchain/eng/0/e
-e ~rfchain/eng/0/e/b2 transport-belt 114.5,29.5 S net=rfchain/eng/0/e
-e ~rfchain/eng/0/e/b3 transport-belt 114.5,30.5 S net=rfchain/eng/0/e
-e ~rfchain/eng/0/e/b4 transport-belt 114.5,31.5 S net=rfchain/eng/0/e
-e ~rfchain/eng/0/e/b5 transport-belt 114.5,32.5 S net=rfchain/eng/0/e
-e ~rfchain/eng/0/e/b6 transport-belt 114.5,33.5 S net=rfchain/eng/0/e
-e ~rfchain/eng/0/e/b7 transport-belt 114.5,34.5 S net=rfchain/eng/0/e
-e ~rfchain/eng/0/e/b8 transport-belt 114.5,35.5 S net=rfchain/eng/0/e
-e ~rfchain/eng/0/e/b9 transport-belt 114.5,36.5 S net=rfchain/eng/0/e
-e ~rfchain/eng/0/e/b10 transport-belt 114.5,37.5 S net=rfchain/eng/0/e
-e ~rfchain/eng/0/e/i0 long-handed-inserter 112.5,31.5 W net=rfchain/eng/0/e
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/b0 transport-belt 107.5,37.5 N net=rfchain/eng/0/fe|rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/b1 transport-belt 107.5,36.5 N net=rfchain/eng/0/fe|rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/b2 transport-belt 107.5,35.5 N net=rfchain/eng/0/fe|rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/b3 transport-belt 107.5,34.5 N net=rfchain/eng/0/fe|rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/b4 transport-belt 107.5,33.5 N net=rfchain/eng/0/fe|rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/b5 transport-belt 107.5,32.5 N net=rfchain/eng/0/fe|rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/b6 transport-belt 107.5,31.5 N net=rfchain/eng/0/fe|rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/b7 transport-belt 107.5,30.5 N net=rfchain/eng/0/fe|rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/b8 transport-belt 107.5,29.5 N net=rfchain/eng/0/fe|rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/b9 transport-belt 107.5,28.5 N net=rfchain/eng/0/fe|rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/b10 transport-belt 107.5,27.5 N net=rfchain/eng/0/fe|rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/i0 inserter 108.5,37.5 W net=rfchain/eng/0/fe+rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/i1 inserter 108.5,33.5 W net=rfchain/eng/0/fe+rfchain/eng/0/st
-e ~rfchain/eng/0/fe|rfchain/eng/0/st/i2 inserter 108.5,29.5 W net=rfchain/eng/0/fe+rfchain/eng/0/st
-e ~rfchain/eng/0/k1/i0 inserter 109.5,30.5 N net=rfchain/eng/0/k1
-e ~rfchain/eng/0/k2/i0 inserter 109.5,34.5 S net=rfchain/eng/0/k2
-e ~rfchain/eng/1/e/b0 transport-belt 114.5,16.5 S net=rfchain/eng/1/e
-e ~rfchain/eng/1/e/b1 transport-belt 114.5,17.5 S net=rfchain/eng/1/e
-e ~rfchain/eng/1/e/b2 transport-belt 114.5,18.5 S net=rfchain/eng/1/e
-e ~rfchain/eng/1/e/b3 transport-belt 114.5,19.5 S net=rfchain/eng/1/e
-e ~rfchain/eng/1/e/b4 transport-belt 114.5,20.5 S net=rfchain/eng/1/e
-e ~rfchain/eng/1/e/b5 transport-belt 114.5,21.5 S net=rfchain/eng/1/e
-e ~rfchain/eng/1/e/b6 transport-belt 114.5,22.5 S net=rfchain/eng/1/e
-e ~rfchain/eng/1/e/b7 transport-belt 114.5,23.5 S net=rfchain/eng/1/e
-e ~rfchain/eng/1/e/b8 transport-belt 114.5,24.5 S net=rfchain/eng/1/e
-e ~rfchain/eng/1/e/b9 transport-belt 114.5,25.5 S net=rfchain/eng/1/e
-e ~rfchain/eng/1/e/b10 transport-belt 114.5,26.5 S net=rfchain/eng/1/e
-e ~rfchain/eng/1/e/i0 long-handed-inserter 112.5,20.5 W net=rfchain/eng/1/e
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/b0 transport-belt 107.5,26.5 N net=rfchain/eng/1/fe|rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/b1 transport-belt 107.5,25.5 N net=rfchain/eng/1/fe|rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/b2 transport-belt 107.5,24.5 N net=rfchain/eng/1/fe|rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/b3 transport-belt 107.5,23.5 N net=rfchain/eng/1/fe|rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/b4 transport-belt 107.5,22.5 N net=rfchain/eng/1/fe|rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/b5 transport-belt 107.5,21.5 N net=rfchain/eng/1/fe|rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/b6 transport-belt 107.5,20.5 N net=rfchain/eng/1/fe|rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/b7 transport-belt 107.5,19.5 N net=rfchain/eng/1/fe|rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/b8 transport-belt 107.5,18.5 N net=rfchain/eng/1/fe|rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/b9 transport-belt 107.5,17.5 N net=rfchain/eng/1/fe|rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/b10 transport-belt 107.5,16.5 N net=rfchain/eng/1/fe|rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/i0 inserter 108.5,26.5 W net=rfchain/eng/1/fe+rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/i1 inserter 108.5,22.5 W net=rfchain/eng/1/fe+rfchain/eng/1/st
-e ~rfchain/eng/1/fe|rfchain/eng/1/st/i2 inserter 108.5,18.5 W net=rfchain/eng/1/fe+rfchain/eng/1/st
-e ~rfchain/eng/1/k1/i0 inserter 109.5,19.5 N net=rfchain/eng/1/k1
-e ~rfchain/eng/1/k2/i0 inserter 109.5,23.5 S net=rfchain/eng/1/k2
-e ~rfchain/engs|rfchain/gr1/b0 transport-belt 114.5,45.5 E net=rfchain/engs|rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/b1 transport-belt 115.5,45.5 E net=rfchain/engs|rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/b2 transport-belt 116.5,45.5 E net=rfchain/engs|rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/b3 transport-belt 117.5,45.5 E net=rfchain/engs|rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/b4 transport-belt 118.5,45.5 E net=rfchain/engs|rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/b5 transport-belt 119.5,45.5 E net=rfchain/engs|rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/b6 transport-belt 120.5,45.5 E net=rfchain/engs|rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/b7 transport-belt 121.5,45.5 E net=rfchain/engs|rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/b8 transport-belt 122.5,45.5 E net=rfchain/engs|rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/b9 transport-belt 123.5,45.5 E net=rfchain/engs|rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/b10 transport-belt 124.5,45.5 N net=rfchain/engs|rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/b11 transport-belt 124.5,44.5 N net=rfchain/engs|rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/lb0 transport-belt 114.5,44.5 S net=rfchain/engs
-e ~rfchain/engs|rfchain/gr1/lu0 underground-belt 114.5,38.5 S net=rfchain/engs ug=in
-e ~rfchain/engs|rfchain/gr1/lu1 underground-belt 114.5,43.5 S net=rfchain/engs ug=out
-e ~rfchain/engs|rfchain/gr1/rb0 transport-belt 33.5,43.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb1 transport-belt 34.5,43.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb2 transport-belt 35.5,43.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb3 transport-belt 42.5,43.5 S net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb4 transport-belt 42.5,44.5 S net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb5 transport-belt 42.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb6 transport-belt 43.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb7 transport-belt 44.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb8 transport-belt 45.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb9 transport-belt 46.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb10 transport-belt 47.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb11 transport-belt 48.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb12 transport-belt 49.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb13 transport-belt 50.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb14 transport-belt 51.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb15 transport-belt 52.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb16 transport-belt 53.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb17 transport-belt 54.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb18 transport-belt 55.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb19 transport-belt 56.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb20 transport-belt 57.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb21 transport-belt 58.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb22 transport-belt 59.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb23 transport-belt 60.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb24 transport-belt 61.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb25 transport-belt 62.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb26 transport-belt 63.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb27 transport-belt 64.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb28 transport-belt 65.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb29 transport-belt 66.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb30 transport-belt 67.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb31 transport-belt 68.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb32 transport-belt 69.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb33 transport-belt 70.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb34 transport-belt 71.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb35 transport-belt 72.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb36 transport-belt 73.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb37 transport-belt 74.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb38 transport-belt 75.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb39 transport-belt 76.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb40 transport-belt 77.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb41 transport-belt 78.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb42 transport-belt 79.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb43 transport-belt 80.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb44 transport-belt 81.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb45 transport-belt 82.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb46 transport-belt 83.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb47 transport-belt 84.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb48 transport-belt 85.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb49 transport-belt 86.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb50 transport-belt 87.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb51 transport-belt 88.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb52 transport-belt 89.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb53 transport-belt 90.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb54 transport-belt 91.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb55 transport-belt 98.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb56 transport-belt 99.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb57 transport-belt 100.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb58 transport-belt 101.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb59 transport-belt 102.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb60 transport-belt 103.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb61 transport-belt 104.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb62 transport-belt 105.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb63 transport-belt 106.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb64 transport-belt 107.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb65 transport-belt 108.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb66 transport-belt 109.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb67 transport-belt 110.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb68 transport-belt 111.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb69 transport-belt 112.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/rb70 transport-belt 113.5,45.5 E net=rfchain/gr1
-e ~rfchain/engs|rfchain/gr1/ru0 underground-belt 33.5,38.5 S net=rfchain/gr1 ug=in
-e ~rfchain/engs|rfchain/gr1/ru1 underground-belt 33.5,42.5 S net=rfchain/gr1 ug=out
-e ~rfchain/engs|rfchain/gr1/ru2 underground-belt 36.5,43.5 E net=rfchain/gr1 ug=in
-e ~rfchain/engs|rfchain/gr1/ru3 underground-belt 41.5,43.5 E net=rfchain/gr1 ug=out
-e ~rfchain/engs|rfchain/gr1/ru4 underground-belt 92.5,45.5 E net=rfchain/gr1 ug=in
-e ~rfchain/engs|rfchain/gr1/ru5 underground-belt 97.5,45.5 E net=rfchain/gr1 ug=out
-e ~rfchain/engs|rfchain/gr1/u0 underground-belt 124.5,43.5 N net=rfchain/engs|rfchain/gr1 ug=in
-e ~rfchain/engs|rfchain/gr1/u1 underground-belt 124.5,38.5 N net=rfchain/engs|rfchain/gr1 ug=out
-e ~rfchain/engs|rfchain/gr1/z0 transport-belt 42.5,42.5 S net=rfchain/gr1
-e ~rfchain/fe2|rfchain/cu2/b0 transport-belt 63.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b1 transport-belt 64.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b2 transport-belt 65.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b3 transport-belt 66.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b4 transport-belt 67.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b5 transport-belt 68.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b6 transport-belt 69.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b7 transport-belt 70.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b8 transport-belt 71.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b9 transport-belt 72.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b10 transport-belt 73.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b11 transport-belt 74.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b12 transport-belt 75.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b13 transport-belt 76.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b14 transport-belt 77.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b15 transport-belt 78.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b16 transport-belt 79.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b17 transport-belt 80.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b18 transport-belt 81.5,42.5 N net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b19 transport-belt 81.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b20 transport-belt 88.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b21 transport-belt 89.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b22 transport-belt 90.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b23 transport-belt 91.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b24 transport-belt 92.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b25 transport-belt 93.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b26 transport-belt 94.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b27 transport-belt 95.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b28 transport-belt 102.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b29 transport-belt 103.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b30 transport-belt 104.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b31 transport-belt 105.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b32 transport-belt 106.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b33 transport-belt 107.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b34 transport-belt 108.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b35 transport-belt 109.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b36 transport-belt 110.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b37 transport-belt 111.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b38 transport-belt 112.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b39 transport-belt 113.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b40 transport-belt 114.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b41 transport-belt 115.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b42 transport-belt 116.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b43 transport-belt 117.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b44 transport-belt 118.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b45 transport-belt 119.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b46 transport-belt 120.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b47 transport-belt 121.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b48 transport-belt 122.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b49 transport-belt 123.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b50 transport-belt 124.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b51 transport-belt 125.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b52 transport-belt 126.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b53 transport-belt 127.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b54 transport-belt 128.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b55 transport-belt 129.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b56 transport-belt 130.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b57 transport-belt 131.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b58 transport-belt 132.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b59 transport-belt 133.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b60 transport-belt 134.5,41.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b61 transport-belt 135.5,41.5 N net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b62 transport-belt 135.5,40.5 N net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b63 transport-belt 135.5,39.5 N net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/b64 transport-belt 135.5,38.5 N net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/lu0 underground-belt 63.5,38.5 S net=rfchain/fe2 ug=in
-e ~rfchain/fe2|rfchain/cu2/lu1 underground-belt 63.5,41.5 S net=rfchain/fe2 ug=out
-e ~rfchain/fe2|rfchain/cu2/rb0 transport-belt 53.5,42.5 E net=rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/rb1 transport-belt 54.5,42.5 E net=rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/rb2 transport-belt 55.5,42.5 E net=rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/rb3 transport-belt 56.5,42.5 N net=rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/rb4 transport-belt 56.5,41.5 E net=rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/rb5 transport-belt 57.5,41.5 E net=rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/rb6 transport-belt 58.5,41.5 E net=rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/rb7 transport-belt 59.5,41.5 E net=rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/rb8 transport-belt 60.5,41.5 E net=rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/rb9 transport-belt 61.5,41.5 E net=rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/rb10 transport-belt 62.5,41.5 S net=rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/ru0 underground-belt 53.5,38.5 S net=rfchain/cu2 ug=in
-e ~rfchain/fe2|rfchain/cu2/ru1 underground-belt 53.5,41.5 S net=rfchain/cu2 ug=out
-e ~rfchain/fe2|rfchain/cu2/u0 underground-belt 82.5,41.5 E net=rfchain/fe2|rfchain/cu2 ug=in
-e ~rfchain/fe2|rfchain/cu2/u1 underground-belt 87.5,41.5 E net=rfchain/fe2|rfchain/cu2 ug=out
-e ~rfchain/fe2|rfchain/cu2/u2 underground-belt 96.5,41.5 E net=rfchain/fe2|rfchain/cu2 ug=in
-e ~rfchain/fe2|rfchain/cu2/u3 underground-belt 101.5,41.5 E net=rfchain/fe2|rfchain/cu2 ug=out
-e ~rfchain/fe2|rfchain/cu2/z0 transport-belt 62.5,42.5 E net=rfchain/fe2|rfchain/cu2
-e ~rfchain/fe2|rfchain/cu2/z1 transport-belt 55.5,41.5 E net=rfchain/cu2
-e ~rfchain/fe3|rfchain/st1/b0 transport-belt 94.5,43.5 E net=rfchain/fe3|rfchain/st1
-e ~rfchain/fe3|rfchain/st1/b1 transport-belt 95.5,43.5 E net=rfchain/fe3|rfchain/st1
-e ~rfchain/fe3|rfchain/st1/b2 transport-belt 96.5,43.5 E net=rfchain/fe3|rfchain/st1
-e ~rfchain/fe3|rfchain/st1/b3 transport-belt 97.5,43.5 E net=rfchain/fe3|rfchain/st1
-e ~rfchain/fe3|rfchain/st1/b4 transport-belt 98.5,43.5 E net=rfchain/fe3|rfchain/st1
-e ~rfchain/fe3|rfchain/st1/b5 transport-belt 99.5,43.5 E net=rfchain/fe3|rfchain/st1
-e ~rfchain/fe3|rfchain/st1/b6 transport-belt 100.5,43.5 N net=rfchain/fe3|rfchain/st1
-e ~rfchain/fe3|rfchain/st1/b7 transport-belt 100.5,38.5 E net=rfchain/fe3|rfchain/st1
-e ~rfchain/fe3|rfchain/st1/b8 transport-belt 107.5,38.5 N net=rfchain/fe3|rfchain/st1
-e ~rfchain/fe3|rfchain/st1/lb0 transport-belt 73.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb1 transport-belt 74.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb2 transport-belt 75.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb3 transport-belt 82.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb4 transport-belt 83.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb5 transport-belt 84.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb6 transport-belt 85.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb7 transport-belt 86.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb8 transport-belt 87.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb9 transport-belt 88.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb10 transport-belt 89.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb11 transport-belt 90.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb12 transport-belt 91.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb13 transport-belt 92.5,44.5 N net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb14 transport-belt 92.5,43.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lb15 transport-belt 93.5,43.5 E net=rfchain/fe3
-e ~rfchain/fe3|rfchain/st1/lu0 underground-belt 76.5,44.5 E net=rfchain/fe3 ug=in
-e ~rfchain/fe3|rfchain/st1/lu1 underground-belt 81.5,44.5 E net=rfchain/fe3 ug=out
-e ~rfchain/fe3|rfchain/st1/lu2 underground-belt 73.5,38.5 S net=rfchain/fe3 ug=in
-e ~rfchain/fe3|rfchain/st1/lu3 underground-belt 73.5,43.5 S net=rfchain/fe3 ug=out
-e ~rfchain/fe3|rfchain/st1/rb0 transport-belt 93.5,38.5 S net=rfchain/st1
-e ~rfchain/fe3|rfchain/st1/rb1 transport-belt 93.5,45.5 E net=rfchain/st1
-e ~rfchain/fe3|rfchain/st1/rb2 transport-belt 94.5,45.5 N net=rfchain/st1
-e ~rfchain/fe3|rfchain/st1/rb3 transport-belt 94.5,44.5 N net=rfchain/st1
-e ~rfchain/fe3|rfchain/st1/ru0 underground-belt 93.5,39.5 S net=rfchain/st1 ug=in
-e ~rfchain/fe3|rfchain/st1/ru1 underground-belt 93.5,44.5 S net=rfchain/st1 ug=out
-e ~rfchain/fe3|rfchain/st1/u0 underground-belt 100.5,42.5 N net=rfchain/fe3|rfchain/st1 ug=in
-e ~rfchain/fe3|rfchain/st1/u1 underground-belt 100.5,39.5 N net=rfchain/fe3|rfchain/st1 ug=out
-e ~rfchain/fe3|rfchain/st1/u2 underground-belt 101.5,38.5 E net=rfchain/fe3|rfchain/st1 ug=in
-e ~rfchain/fe3|rfchain/st1/u3 underground-belt 106.5,38.5 E net=rfchain/fe3|rfchain/st1 ug=out
-e ~rfchain/fe3|rfchain/st1/z0 transport-belt 72.5,44.5 E net=rfchain/fe3
-e ~rfchain/fe/b0 transport-belt 17.5,55.5 N net=rfchain/fe
-e ~rfchain/fe/b1 transport-belt 17.5,54.5 N net=rfchain/fe
-e ~rfchain/fe/b2 transport-belt 17.5,53.5 N net=rfchain/fe
-e ~rfchain/fe/b3 transport-belt 17.5,52.5 N net=rfchain/fe
-e ~rfchain/fe/b4 transport-belt 17.5,51.5 N net=rfchain/fe
-e ~rfchain/fe/b5 transport-belt 17.5,50.5 N net=rfchain/fe
-e ~rfchain/fe/b6 transport-belt 17.5,49.5 N net=rfchain/fe
-e ~rfchain/fe/b7 transport-belt 17.5,48.5 N net=rfchain/fe
-e ~rfchain/fe/b8 transport-belt 17.5,47.5 N net=rfchain/fe
-e ~rfchain/fe/b9 transport-belt 17.5,46.5 N net=rfchain/fe
-e ~rfchain/fe/b10 transport-belt 17.5,44.5 N net=rfchain/fe
-e ~rfchain/fe/b11 transport-belt 18.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b12 transport-belt 19.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b13 transport-belt 20.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b14 transport-belt 21.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b15 transport-belt 22.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b16 transport-belt 23.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b17 transport-belt 24.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b18 transport-belt 25.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b19 transport-belt 26.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b20 transport-belt 27.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b21 transport-belt 28.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b22 transport-belt 29.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b23 transport-belt 30.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b24 transport-belt 31.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b25 transport-belt 32.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b26 transport-belt 33.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b27 transport-belt 34.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b28 transport-belt 35.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b29 transport-belt 36.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b30 transport-belt 37.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b31 transport-belt 38.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b32 transport-belt 39.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b33 transport-belt 40.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b34 transport-belt 47.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b35 transport-belt 48.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b36 transport-belt 49.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b37 transport-belt 50.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b38 transport-belt 51.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b39 transport-belt 52.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b40 transport-belt 53.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b41 transport-belt 54.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b42 transport-belt 56.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b43 transport-belt 57.5,44.5 N net=rfchain/fe
-e ~rfchain/fe/b44 transport-belt 62.5,43.5 E net=rfchain/fe
-e ~rfchain/fe/b45 transport-belt 63.5,43.5 E net=rfchain/fe
-e ~rfchain/fe/b46 transport-belt 65.5,43.5 E net=rfchain/fe
-e ~rfchain/fe/b47 transport-belt 66.5,43.5 S net=rfchain/fe
-e ~rfchain/fe/b48 transport-belt 66.5,44.5 E net=rfchain/fe
-e ~rfchain/fe/b49 transport-belt 67.5,44.5 N net=rfchain/fe
-e ~rfchain/fe/b50 transport-belt 71.5,44.5 N net=rfchain/fe
-e ~rfchain/fe/b51 transport-belt 71.5,38.5 E net=rfchain/fe
-e ~rfchain/fe/b52 transport-belt 77.5,38.5 N net=rfchain/fe
-e ~rfchain/fe/s0 splitter 18,45.5 N net=rfchain/fe
-e ~rfchain/fe/s1 splitter 55.5,44 E net=rfchain/fe
-e ~rfchain/fe/s2 splitter 64.5,44 E net=rfchain/fe
-e ~rfchain/fe/u0 underground-belt 17.5,43.5 N net=rfchain/fe ug=in
-e ~rfchain/fe/u1 underground-belt 17.5,38.5 N net=rfchain/fe ug=out
-e ~rfchain/fe/u2 underground-belt 41.5,44.5 E net=rfchain/fe ug=in
-e ~rfchain/fe/u3 underground-belt 46.5,44.5 E net=rfchain/fe ug=out
-e ~rfchain/fe/u4 underground-belt 57.5,43.5 N net=rfchain/fe ug=in
-e ~rfchain/fe/u5 underground-belt 57.5,38.5 N net=rfchain/fe ug=out
-e ~rfchain/fe/u6 underground-belt 56.5,43.5 E net=rfchain/fe ug=in
-e ~rfchain/fe/u7 underground-belt 61.5,43.5 E net=rfchain/fe ug=out
-e ~rfchain/fe/u8 underground-belt 67.5,43.5 N net=rfchain/fe ug=in
-e ~rfchain/fe/u9 underground-belt 67.5,38.5 N net=rfchain/fe ug=out
-e ~rfchain/fe/u10 underground-belt 65.5,44.5 E net=rfchain/fe ug=in
-e ~rfchain/fe/u11 underground-belt 70.5,44.5 E net=rfchain/fe ug=out
-e ~rfchain/fe/u12 underground-belt 71.5,43.5 N net=rfchain/fe ug=in
-e ~rfchain/fe/u13 underground-belt 71.5,39.5 N net=rfchain/fe ug=out
-e ~rfchain/fe/u14 underground-belt 72.5,38.5 E net=rfchain/fe ug=in
-e ~rfchain/fe/u15 underground-belt 76.5,38.5 E net=rfchain/fe ug=out
-e ~rfchain/fea/0/o/b0 transport-belt 17.5,37.5 N net=rfchain/fea/0/o
-e ~rfchain/fea/0/o/b1 transport-belt 17.5,36.5 N net=rfchain/fea/0/o
-e ~rfchain/fea/0/o/b2 transport-belt 17.5,35.5 N net=rfchain/fea/0/o
-e ~rfchain/fea/0/o/i0 inserter 18.5,37.5 W net=rfchain/fea/0/o
-e ~rfchain/fea/0/p/b0 transport-belt 23.5,35.5 S net=rfchain/fea/0/p
-e ~rfchain/fea/0/p/b1 transport-belt 23.5,36.5 S net=rfchain/fea/0/p
-e ~rfchain/fea/0/p/b2 transport-belt 23.5,37.5 S net=rfchain/fea/0/p
-e ~rfchain/fea/0/p/i0 inserter 22.5,35.5 W net=rfchain/fea/0/p
-e ~rfchain/fea/1/o/b0 transport-belt 17.5,34.5 N net=rfchain/fea/1/o
-e ~rfchain/fea/1/o/b1 transport-belt 17.5,33.5 N net=rfchain/fea/1/o
-e ~rfchain/fea/1/o/b2 transport-belt 17.5,32.5 N net=rfchain/fea/1/o
-e ~rfchain/fea/1/o/i0 inserter 18.5,34.5 W net=rfchain/fea/1/o
-e ~rfchain/fea/1/p/b0 transport-belt 23.5,32.5 S net=rfchain/fea/1/p
-e ~rfchain/fea/1/p/b1 transport-belt 23.5,33.5 S net=rfchain/fea/1/p
-e ~rfchain/fea/1/p/b2 transport-belt 23.5,34.5 S net=rfchain/fea/1/p
-e ~rfchain/fea/1/p/i0 inserter 22.5,32.5 W net=rfchain/fea/1/p
-e ~rfchain/feb/0/o/b0 transport-belt 57.5,37.5 N net=rfchain/feb/0/o
-e ~rfchain/feb/0/o/b1 transport-belt 57.5,36.5 N net=rfchain/feb/0/o
-e ~rfchain/feb/0/o/b2 transport-belt 57.5,35.5 N net=rfchain/feb/0/o
-e ~rfchain/feb/0/o/i0 inserter 58.5,37.5 W net=rfchain/feb/0/o
-e ~rfchain/feb/0/p/b0 transport-belt 63.5,35.5 S net=rfchain/feb/0/p
-e ~rfchain/feb/0/p/b1 transport-belt 63.5,36.5 S net=rfchain/feb/0/p
-e ~rfchain/feb/0/p/b2 transport-belt 63.5,37.5 S net=rfchain/feb/0/p
-e ~rfchain/feb/0/p/i0 inserter 62.5,35.5 W net=rfchain/feb/0/p
-e ~rfchain/fec/0/o/b0 transport-belt 67.5,37.5 N net=rfchain/fec/0/o
-e ~rfchain/fec/0/o/b1 transport-belt 67.5,36.5 N net=rfchain/fec/0/o
-e ~rfchain/fec/0/o/b2 transport-belt 67.5,35.5 N net=rfchain/fec/0/o
-e ~rfchain/fec/0/o/i0 inserter 68.5,37.5 W net=rfchain/fec/0/o
-e ~rfchain/fec/0/p/b0 transport-belt 73.5,35.5 S net=rfchain/fec/0/p
-e ~rfchain/fec/0/p/b1 transport-belt 73.5,36.5 S net=rfchain/fec/0/p
-e ~rfchain/fec/0/p/b2 transport-belt 73.5,37.5 S net=rfchain/fec/0/p
-e ~rfchain/fec/0/p/i0 inserter 72.5,35.5 W net=rfchain/fec/0/p
-e ~rfchain/fed/0/o/b0 transport-belt 77.5,37.5 N net=rfchain/fed/0/o
-e ~rfchain/fed/0/o/b1 transport-belt 77.5,36.5 N net=rfchain/fed/0/o
-e ~rfchain/fed/0/o/b2 transport-belt 77.5,35.5 N net=rfchain/fed/0/o
-e ~rfchain/fed/0/o/i0 inserter 78.5,37.5 W net=rfchain/fed/0/o
-e ~rfchain/fed/0/p/b0 transport-belt 83.5,35.5 S net=rfchain/fed/0/p
-e ~rfchain/fed/0/p/b1 transport-belt 83.5,36.5 S net=rfchain/fed/0/p
-e ~rfchain/fed/0/p/b2 transport-belt 83.5,37.5 S net=rfchain/fed/0/p
-e ~rfchain/fed/0/p/i0 inserter 82.5,35.5 W net=rfchain/fed/0/p
-e ~rfchain/fed/1/o/b0 transport-belt 77.5,34.5 N net=rfchain/fed/1/o
-e ~rfchain/fed/1/o/b1 transport-belt 77.5,33.5 N net=rfchain/fed/1/o
-e ~rfchain/fed/1/o/b2 transport-belt 77.5,32.5 N net=rfchain/fed/1/o
-e ~rfchain/fed/1/o/i0 inserter 78.5,34.5 W net=rfchain/fed/1/o
-e ~rfchain/fed/1/p/b0 transport-belt 83.5,32.5 S net=rfchain/fed/1/p
-e ~rfchain/fed/1/p/b1 transport-belt 83.5,33.5 S net=rfchain/fed/1/p
-e ~rfchain/fed/1/p/b2 transport-belt 83.5,34.5 S net=rfchain/fed/1/p
-e ~rfchain/fed/1/p/i0 inserter 82.5,32.5 W net=rfchain/fed/1/p
-e ~rfchain/fed/2/o/b0 transport-belt 77.5,31.5 N net=rfchain/fed/2/o
-e ~rfchain/fed/2/o/b1 transport-belt 77.5,30.5 N net=rfchain/fed/2/o
-e ~rfchain/fed/2/o/b2 transport-belt 77.5,29.5 N net=rfchain/fed/2/o
-e ~rfchain/fed/2/o/i0 inserter 78.5,31.5 W net=rfchain/fed/2/o
-e ~rfchain/fed/2/p/b0 transport-belt 83.5,29.5 S net=rfchain/fed/2/p
-e ~rfchain/fed/2/p/b1 transport-belt 83.5,30.5 S net=rfchain/fed/2/p
-e ~rfchain/fed/2/p/b2 transport-belt 83.5,31.5 S net=rfchain/fed/2/p
-e ~rfchain/fed/2/p/i0 inserter 82.5,29.5 W net=rfchain/fed/2/p
-e ~rfchain/fr/0/e|rfchain/fr/0/t/b0 transport-belt 144.5,37.5 N net=rfchain/fr/0/e|rfchain/fr/0/t
-e ~rfchain/fr/0/e|rfchain/fr/0/t/b1 transport-belt 144.5,36.5 N net=rfchain/fr/0/e|rfchain/fr/0/t
-e ~rfchain/fr/0/e|rfchain/fr/0/t/b2 transport-belt 144.5,35.5 N net=rfchain/fr/0/e|rfchain/fr/0/t
-e ~rfchain/fr/0/e|rfchain/fr/0/t/b3 transport-belt 144.5,34.5 N net=rfchain/fr/0/e|rfchain/fr/0/t
-e ~rfchain/fr/0/e|rfchain/fr/0/t/i0 inserter 145.5,36.5 W net=rfchain/fr/0/e+rfchain/fr/0/t
-e ~rfchain/fr/0/o/b0 transport-belt 151.5,37.5 N net=rfchain/fr/0/o
-e ~rfchain/fr/0/o/b1 transport-belt 151.5,36.5 N net=rfchain/fr/0/o
-e ~rfchain/fr/0/o/b2 transport-belt 151.5,35.5 N net=rfchain/fr/0/o
-e ~rfchain/fr/0/o/b3 transport-belt 151.5,34.5 N net=rfchain/fr/0/o
-e ~rfchain/fr/0/o/i0 long-handed-inserter 149.5,34.5 W net=rfchain/fr/0/o
-e ~rfchain/fr/0/s|rfchain/fr/0/g/b0 transport-belt 150.5,37.5 N net=rfchain/fr/0/s|rfchain/fr/0/g
-e ~rfchain/fr/0/s|rfchain/fr/0/g/b1 transport-belt 150.5,36.5 N net=rfchain/fr/0/s|rfchain/fr/0/g
-e ~rfchain/fr/0/s|rfchain/fr/0/g/b2 transport-belt 150.5,35.5 N net=rfchain/fr/0/s|rfchain/fr/0/g
-e ~rfchain/fr/0/s|rfchain/fr/0/g/b3 transport-belt 150.5,34.5 N net=rfchain/fr/0/s|rfchain/fr/0/g
-e ~rfchain/fr/0/s|rfchain/fr/0/g/i0 inserter 149.5,36.5 E net=rfchain/fr/0/s+rfchain/fr/0/g
-e ~rfchain/fr/1/e|rfchain/fr/1/t/b0 transport-belt 144.5,33.5 N net=rfchain/fr/1/e|rfchain/fr/1/t
-e ~rfchain/fr/1/e|rfchain/fr/1/t/b1 transport-belt 144.5,32.5 N net=rfchain/fr/1/e|rfchain/fr/1/t
-e ~rfchain/fr/1/e|rfchain/fr/1/t/b2 transport-belt 144.5,31.5 N net=rfchain/fr/1/e|rfchain/fr/1/t
-e ~rfchain/fr/1/e|rfchain/fr/1/t/b3 transport-belt 144.5,30.5 N net=rfchain/fr/1/e|rfchain/fr/1/t
-e ~rfchain/fr/1/e|rfchain/fr/1/t/i0 inserter 145.5,32.5 W net=rfchain/fr/1/e+rfchain/fr/1/t
-e ~rfchain/fr/1/o/b0 transport-belt 151.5,33.5 N net=rfchain/fr/1/o
-e ~rfchain/fr/1/o/b1 transport-belt 151.5,32.5 N net=rfchain/fr/1/o
-e ~rfchain/fr/1/o/b2 transport-belt 151.5,31.5 N net=rfchain/fr/1/o
-e ~rfchain/fr/1/o/b3 transport-belt 151.5,30.5 N net=rfchain/fr/1/o
-e ~rfchain/fr/1/o/i0 long-handed-inserter 149.5,30.5 W net=rfchain/fr/1/o
-e ~rfchain/fr/1/s|rfchain/fr/1/g/b0 transport-belt 150.5,33.5 N net=rfchain/fr/1/s|rfchain/fr/1/g
-e ~rfchain/fr/1/s|rfchain/fr/1/g/b1 transport-belt 150.5,32.5 N net=rfchain/fr/1/s|rfchain/fr/1/g
-e ~rfchain/fr/1/s|rfchain/fr/1/g/b2 transport-belt 150.5,31.5 N net=rfchain/fr/1/s|rfchain/fr/1/g
-e ~rfchain/fr/1/s|rfchain/fr/1/g/b3 transport-belt 150.5,30.5 N net=rfchain/fr/1/s|rfchain/fr/1/g
-e ~rfchain/fr/1/s|rfchain/fr/1/g/i0 inserter 149.5,32.5 E net=rfchain/fr/1/s+rfchain/fr/1/g
-e ~rfchain/fr/2/e|rfchain/fr/2/t/b0 transport-belt 144.5,29.5 N net=rfchain/fr/2/e|rfchain/fr/2/t
-e ~rfchain/fr/2/e|rfchain/fr/2/t/b1 transport-belt 144.5,28.5 N net=rfchain/fr/2/e|rfchain/fr/2/t
-e ~rfchain/fr/2/e|rfchain/fr/2/t/b2 transport-belt 144.5,27.5 N net=rfchain/fr/2/e|rfchain/fr/2/t
-e ~rfchain/fr/2/e|rfchain/fr/2/t/b3 transport-belt 144.5,26.5 N net=rfchain/fr/2/e|rfchain/fr/2/t
-e ~rfchain/fr/2/e|rfchain/fr/2/t/i0 inserter 145.5,28.5 W net=rfchain/fr/2/e+rfchain/fr/2/t
-e ~rfchain/fr/2/o/b0 transport-belt 151.5,29.5 N net=rfchain/fr/2/o
-e ~rfchain/fr/2/o/b1 transport-belt 151.5,28.5 N net=rfchain/fr/2/o
-e ~rfchain/fr/2/o/b2 transport-belt 151.5,27.5 N net=rfchain/fr/2/o
-e ~rfchain/fr/2/o/b3 transport-belt 151.5,26.5 N net=rfchain/fr/2/o
-e ~rfchain/fr/2/o/i0 long-handed-inserter 149.5,26.5 W net=rfchain/fr/2/o
-e ~rfchain/fr/2/s|rfchain/fr/2/g/b0 transport-belt 150.5,29.5 N net=rfchain/fr/2/s|rfchain/fr/2/g
-e ~rfchain/fr/2/s|rfchain/fr/2/g/b1 transport-belt 150.5,28.5 N net=rfchain/fr/2/s|rfchain/fr/2/g
-e ~rfchain/fr/2/s|rfchain/fr/2/g/b2 transport-belt 150.5,27.5 N net=rfchain/fr/2/s|rfchain/fr/2/g
-e ~rfchain/fr/2/s|rfchain/fr/2/g/b3 transport-belt 150.5,26.5 N net=rfchain/fr/2/s|rfchain/fr/2/g
-e ~rfchain/fr/2/s|rfchain/fr/2/g/i0 inserter 149.5,28.5 E net=rfchain/fr/2/s+rfchain/fr/2/g
-e ~rfchain/fr/3/e|rfchain/fr/3/t/b0 transport-belt 144.5,25.5 N net=rfchain/fr/3/e|rfchain/fr/3/t
-e ~rfchain/fr/3/e|rfchain/fr/3/t/b1 transport-belt 144.5,24.5 N net=rfchain/fr/3/e|rfchain/fr/3/t
-e ~rfchain/fr/3/e|rfchain/fr/3/t/b2 transport-belt 144.5,23.5 N net=rfchain/fr/3/e|rfchain/fr/3/t
-e ~rfchain/fr/3/e|rfchain/fr/3/t/b3 transport-belt 144.5,22.5 N net=rfchain/fr/3/e|rfchain/fr/3/t
-e ~rfchain/fr/3/e|rfchain/fr/3/t/i0 inserter 145.5,24.5 W net=rfchain/fr/3/e+rfchain/fr/3/t
-e ~rfchain/fr/3/o/b0 transport-belt 151.5,25.5 N net=rfchain/fr/3/o
-e ~rfchain/fr/3/o/b1 transport-belt 151.5,24.5 N net=rfchain/fr/3/o
-e ~rfchain/fr/3/o/b2 transport-belt 151.5,23.5 N net=rfchain/fr/3/o
-e ~rfchain/fr/3/o/b3 transport-belt 151.5,22.5 N net=rfchain/fr/3/o
-e ~rfchain/fr/3/o/i0 long-handed-inserter 149.5,22.5 W net=rfchain/fr/3/o
-e ~rfchain/fr/3/s|rfchain/fr/3/g/b0 transport-belt 150.5,25.5 N net=rfchain/fr/3/s|rfchain/fr/3/g
-e ~rfchain/fr/3/s|rfchain/fr/3/g/b1 transport-belt 150.5,24.5 N net=rfchain/fr/3/s|rfchain/fr/3/g
-e ~rfchain/fr/3/s|rfchain/fr/3/g/b2 transport-belt 150.5,23.5 N net=rfchain/fr/3/s|rfchain/fr/3/g
-e ~rfchain/fr/3/s|rfchain/fr/3/g/b3 transport-belt 150.5,22.5 N net=rfchain/fr/3/s|rfchain/fr/3/g
-e ~rfchain/fr/3/s|rfchain/fr/3/g/i0 inserter 149.5,24.5 E net=rfchain/fr/3/s+rfchain/fr/3/g
-e ~rfchain/fr/4/e|rfchain/fr/4/t/b0 transport-belt 144.5,21.5 N net=rfchain/fr/4/e|rfchain/fr/4/t
-e ~rfchain/fr/4/e|rfchain/fr/4/t/b1 transport-belt 144.5,20.5 N net=rfchain/fr/4/e|rfchain/fr/4/t
-e ~rfchain/fr/4/e|rfchain/fr/4/t/b2 transport-belt 144.5,19.5 N net=rfchain/fr/4/e|rfchain/fr/4/t
-e ~rfchain/fr/4/e|rfchain/fr/4/t/b3 transport-belt 144.5,18.5 N net=rfchain/fr/4/e|rfchain/fr/4/t
-e ~rfchain/fr/4/e|rfchain/fr/4/t/i0 inserter 145.5,20.5 W net=rfchain/fr/4/e+rfchain/fr/4/t
-e ~rfchain/fr/4/o/b0 transport-belt 151.5,21.5 N net=rfchain/fr/4/o
-e ~rfchain/fr/4/o/b1 transport-belt 151.5,20.5 N net=rfchain/fr/4/o
-e ~rfchain/fr/4/o/b2 transport-belt 151.5,19.5 N net=rfchain/fr/4/o
-e ~rfchain/fr/4/o/b3 transport-belt 151.5,18.5 N net=rfchain/fr/4/o
-e ~rfchain/fr/4/o/i0 long-handed-inserter 149.5,18.5 W net=rfchain/fr/4/o
-e ~rfchain/fr/4/s|rfchain/fr/4/g/b0 transport-belt 150.5,21.5 N net=rfchain/fr/4/s|rfchain/fr/4/g
-e ~rfchain/fr/4/s|rfchain/fr/4/g/b1 transport-belt 150.5,20.5 N net=rfchain/fr/4/s|rfchain/fr/4/g
-e ~rfchain/fr/4/s|rfchain/fr/4/g/b2 transport-belt 150.5,19.5 N net=rfchain/fr/4/s|rfchain/fr/4/g
-e ~rfchain/fr/4/s|rfchain/fr/4/g/b3 transport-belt 150.5,18.5 N net=rfchain/fr/4/s|rfchain/fr/4/g
-e ~rfchain/fr/4/s|rfchain/fr/4/g/i0 inserter 149.5,20.5 E net=rfchain/fr/4/s+rfchain/fr/4/g
-e ~rfchain/fr/5/e|rfchain/fr/5/t/b0 transport-belt 144.5,17.5 N net=rfchain/fr/5/e|rfchain/fr/5/t
-e ~rfchain/fr/5/e|rfchain/fr/5/t/b1 transport-belt 144.5,16.5 N net=rfchain/fr/5/e|rfchain/fr/5/t
-e ~rfchain/fr/5/e|rfchain/fr/5/t/b2 transport-belt 144.5,15.5 N net=rfchain/fr/5/e|rfchain/fr/5/t
-e ~rfchain/fr/5/e|rfchain/fr/5/t/b3 transport-belt 144.5,14.5 N net=rfchain/fr/5/e|rfchain/fr/5/t
-e ~rfchain/fr/5/e|rfchain/fr/5/t/i0 inserter 145.5,16.5 W net=rfchain/fr/5/e+rfchain/fr/5/t
-e ~rfchain/fr/5/o/b0 transport-belt 151.5,17.5 N net=rfchain/fr/5/o
-e ~rfchain/fr/5/o/b1 transport-belt 151.5,16.5 N net=rfchain/fr/5/o
-e ~rfchain/fr/5/o/b2 transport-belt 151.5,15.5 N net=rfchain/fr/5/o
-e ~rfchain/fr/5/o/b3 transport-belt 151.5,14.5 N net=rfchain/fr/5/o
-e ~rfchain/fr/5/o/i0 long-handed-inserter 149.5,14.5 W net=rfchain/fr/5/o
-e ~rfchain/fr/5/s|rfchain/fr/5/g/b0 transport-belt 150.5,17.5 N net=rfchain/fr/5/s|rfchain/fr/5/g
-e ~rfchain/fr/5/s|rfchain/fr/5/g/b1 transport-belt 150.5,16.5 N net=rfchain/fr/5/s|rfchain/fr/5/g
-e ~rfchain/fr/5/s|rfchain/fr/5/g/b2 transport-belt 150.5,15.5 N net=rfchain/fr/5/s|rfchain/fr/5/g
-e ~rfchain/fr/5/s|rfchain/fr/5/g/b3 transport-belt 150.5,14.5 N net=rfchain/fr/5/s|rfchain/fr/5/g
-e ~rfchain/fr/5/s|rfchain/fr/5/g/i0 inserter 149.5,16.5 E net=rfchain/fr/5/s+rfchain/fr/5/g
-e ~rfchain/fs/b0 transport-belt 83.5,38.5 E net=rfchain/fs
-e ~rfchain/fs/b1 transport-belt 84.5,38.5 E net=rfchain/fs
-e ~rfchain/fs/b2 transport-belt 85.5,38.5 E net=rfchain/fs
-e ~rfchain/fs/b3 transport-belt 87.5,38.5 N net=rfchain/fs
-e ~rfchain/fs/b4 transport-belt 87.5,39.5 E net=rfchain/fs
-e ~rfchain/fs/b5 transport-belt 88.5,39.5 N net=rfchain/fs
-e ~rfchain/fs/b6 transport-belt 88.5,38.5 E net=rfchain/fs
-e ~rfchain/fs/b7 transport-belt 95.5,38.5 E net=rfchain/fs
-e ~rfchain/fs/b8 transport-belt 96.5,38.5 E net=rfchain/fs
-e ~rfchain/fs/b9 transport-belt 97.5,38.5 N net=rfchain/fs
-e ~rfchain/fs/s0 splitter 86.5,39 E net=rfchain/fs
-e ~rfchain/fs/u0 underground-belt 89.5,38.5 E net=rfchain/fs ug=in
-e ~rfchain/fs/u1 underground-belt 94.5,38.5 E net=rfchain/fs ug=out
-e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b0 transport-belt 27.5,37.5 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
-e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b1 transport-belt 27.5,36.5 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
-e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b2 transport-belt 27.5,35.5 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
-e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b3 transport-belt 27.5,34.5 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
-e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b4 transport-belt 27.5,33.5 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
-e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b5 transport-belt 27.5,32.5 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
-e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b6 transport-belt 27.5,31.5 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
-e ~rfchain/g1/0/cu|rfchain/g1/0/fe/i0 fast-inserter 28.5,37.5 W net=rfchain/g1/0/cu+rfchain/g1/0/fe
-e ~rfchain/g1/0/cu|rfchain/g1/0/fe/i1 fast-inserter 28.5,33.5 W net=rfchain/g1/0/cu+rfchain/g1/0/fe
-e ~rfchain/g1/0/k/i0 bulk-inserter 29.5,34.5 N net=rfchain/g1/0/k
-e ~rfchain/g1/0/o/b0 transport-belt 33.5,31.5 S net=rfchain/g1/0/o
-e ~rfchain/g1/0/o/b1 transport-belt 33.5,32.5 S net=rfchain/g1/0/o
-e ~rfchain/g1/0/o/b2 transport-belt 33.5,33.5 S net=rfchain/g1/0/o
-e ~rfchain/g1/0/o/b3 transport-belt 33.5,34.5 S net=rfchain/g1/0/o
-e ~rfchain/g1/0/o/b4 transport-belt 33.5,35.5 S net=rfchain/g1/0/o
-e ~rfchain/g1/0/o/b5 transport-belt 33.5,36.5 S net=rfchain/g1/0/o
-e ~rfchain/g1/0/o/b6 transport-belt 33.5,37.5 S net=rfchain/g1/0/o
-e ~rfchain/g1/0/o/i0 inserter 32.5,35.5 W net=rfchain/g1/0/o
-e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b0 transport-belt 37.5,37.5 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
-e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b1 transport-belt 37.5,36.5 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
-e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b2 transport-belt 37.5,35.5 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
-e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b3 transport-belt 37.5,34.5 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
-e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b4 transport-belt 37.5,33.5 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
-e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b5 transport-belt 37.5,32.5 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
-e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b6 transport-belt 37.5,31.5 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
-e ~rfchain/g2/0/cu|rfchain/g2/0/fe/i0 fast-inserter 38.5,37.5 W net=rfchain/g2/0/cu+rfchain/g2/0/fe
-e ~rfchain/g2/0/cu|rfchain/g2/0/fe/i1 fast-inserter 38.5,33.5 W net=rfchain/g2/0/cu+rfchain/g2/0/fe
-e ~rfchain/g2/0/k/i0 bulk-inserter 39.5,34.5 N net=rfchain/g2/0/k
-e ~rfchain/g2/0/o/b0 transport-belt 43.5,31.5 S net=rfchain/g2/0/o
-e ~rfchain/g2/0/o/b1 transport-belt 43.5,32.5 S net=rfchain/g2/0/o
-e ~rfchain/g2/0/o/b2 transport-belt 43.5,33.5 S net=rfchain/g2/0/o
-e ~rfchain/g2/0/o/b3 transport-belt 43.5,34.5 S net=rfchain/g2/0/o
-e ~rfchain/g2/0/o/b4 transport-belt 43.5,35.5 S net=rfchain/g2/0/o
-e ~rfchain/g2/0/o/b5 transport-belt 43.5,36.5 S net=rfchain/g2/0/o
-e ~rfchain/g2/0/o/b6 transport-belt 43.5,37.5 S net=rfchain/g2/0/o
-e ~rfchain/g2/0/o/i0 fast-inserter 42.5,35.5 W net=rfchain/g2/0/o
-e ~rfchain/lube/g0 pipe-to-ground 118.5,38.5 N net=rfchain/lube
-e ~rfchain/lube/g1 pipe-to-ground 118.5,48.5 S net=rfchain/lube
-e ~rfchain/lube/g2 pipe-to-ground 118.5,49.5 N net=rfchain/lube
-e ~rfchain/lube/g3 pipe-to-ground 118.5,54.5 S net=rfchain/lube
-e ~rfchain/lube/p0 pipe 118.5,55.5 net=rfchain/lube
-e ~rfchain/out/b0 transport-belt 151.5,13.5 E net=rfchain/out
-e ~rfchain/out/b1 transport-belt 152.5,13.5 E net=rfchain/out
-e ~rfchain/out/b2 transport-belt 153.5,13.5 S net=rfchain/out
-e ~rfchain/out/b3 transport-belt 153.5,14.5 S net=rfchain/out
-e ~rfchain/out/b4 transport-belt 153.5,15.5 S net=rfchain/out
-e ~rfchain/out/b5 transport-belt 153.5,16.5 S net=rfchain/out
-e ~rfchain/out/b6 transport-belt 153.5,17.5 S net=rfchain/out
-e ~rfchain/out/b7 transport-belt 153.5,18.5 S net=rfchain/out
-e ~rfchain/out/b8 transport-belt 153.5,19.5 S net=rfchain/out
-e ~rfchain/out/b9 transport-belt 153.5,20.5 S net=rfchain/out
-e ~rfchain/out/b10 transport-belt 153.5,21.5 S net=rfchain/out
-e ~rfchain/out/b11 transport-belt 153.5,22.5 S net=rfchain/out
-e ~rfchain/out/b12 transport-belt 153.5,23.5 S net=rfchain/out
-e ~rfchain/out/b13 transport-belt 153.5,24.5 S net=rfchain/out
-e ~rfchain/out/b14 transport-belt 153.5,25.5 S net=rfchain/out
-e ~rfchain/out/b15 transport-belt 153.5,26.5 S net=rfchain/out
-e ~rfchain/out/b16 transport-belt 153.5,27.5 S net=rfchain/out
-e ~rfchain/out/b17 transport-belt 153.5,28.5 S net=rfchain/out
-e ~rfchain/out/b18 transport-belt 153.5,29.5 S net=rfchain/out
-e ~rfchain/out/b19 transport-belt 153.5,30.5 S net=rfchain/out
-e ~rfchain/out/b20 transport-belt 153.5,31.5 S net=rfchain/out
-e ~rfchain/out/b21 transport-belt 153.5,32.5 S net=rfchain/out
-e ~rfchain/out/b22 transport-belt 153.5,33.5 S net=rfchain/out
-e ~rfchain/out/b23 transport-belt 153.5,34.5 S net=rfchain/out
-e ~rfchain/out/b24 transport-belt 153.5,35.5 S net=rfchain/out
-e ~rfchain/out/b25 transport-belt 153.5,36.5 S net=rfchain/out
-e ~rfchain/out/b26 transport-belt 153.5,37.5 S net=rfchain/out
-e ~rfchain/out/b27 transport-belt 153.5,38.5 S net=rfchain/out
-e ~rfchain/out/b28 transport-belt 153.5,39.5 S net=rfchain/out
-e ~rfchain/out/b29 transport-belt 153.5,40.5 S net=rfchain/out
-e ~rfchain/out/b30 transport-belt 153.5,41.5 S net=rfchain/out
-e ~rfchain/out/b31 transport-belt 153.5,42.5 S net=rfchain/out
-e ~rfchain/out/b32 transport-belt 153.5,43.5 S net=rfchain/out
-e ~rfchain/out/b33 transport-belt 153.5,44.5 S net=rfchain/out
-e ~rfchain/out/b34 transport-belt 153.5,45.5 S net=rfchain/out
-e ~rfchain/out/b35 transport-belt 153.5,46.5 S net=rfchain/out
-e ~rfchain/out/b36 transport-belt 153.5,47.5 S net=rfchain/out
-e ~rfchain/out/b37 transport-belt 153.5,48.5 S net=rfchain/out
-e ~rfchain/out/b38 transport-belt 153.5,49.5 S net=rfchain/out
-e ~rfchain/out/b39 transport-belt 153.5,50.5 S net=rfchain/out
-e ~rfchain/out/b40 transport-belt 153.5,51.5 S net=rfchain/out
-e ~rfchain/out/b41 transport-belt 153.5,52.5 S net=rfchain/out
-e ~rfchain/out/b42 transport-belt 153.5,53.5 S net=rfchain/out
-e ~rfchain/out/b43 transport-belt 153.5,54.5 S net=rfchain/out
-e ~rfchain/out/b44 transport-belt 153.5,55.5 S net=rfchain/out
-e ~rfchain/sa/0/o/b0 transport-belt 87.5,37.5 N net=rfchain/sa/0/o
-e ~rfchain/sa/0/o/b1 transport-belt 87.5,36.5 N net=rfchain/sa/0/o
-e ~rfchain/sa/0/o/b2 transport-belt 87.5,35.5 N net=rfchain/sa/0/o
-e ~rfchain/sa/0/o/i0 inserter 88.5,37.5 W net=rfchain/sa/0/o
-e ~rfchain/sa/0/p/b0 transport-belt 93.5,35.5 S net=rfchain/sa/0/p
-e ~rfchain/sa/0/p/b1 transport-belt 93.5,36.5 S net=rfchain/sa/0/p
-e ~rfchain/sa/0/p/b2 transport-belt 93.5,37.5 S net=rfchain/sa/0/p
-e ~rfchain/sa/0/p/i0 inserter 92.5,35.5 W net=rfchain/sa/0/p
-e ~rfchain/sa/1/o/b0 transport-belt 87.5,34.5 N net=rfchain/sa/1/o
-e ~rfchain/sa/1/o/b1 transport-belt 87.5,33.5 N net=rfchain/sa/1/o
-e ~rfchain/sa/1/o/b2 transport-belt 87.5,32.5 N net=rfchain/sa/1/o
-e ~rfchain/sa/1/o/i0 inserter 88.5,34.5 W net=rfchain/sa/1/o
-e ~rfchain/sa/1/p/b0 transport-belt 93.5,32.5 S net=rfchain/sa/1/p
-e ~rfchain/sa/1/p/b1 transport-belt 93.5,33.5 S net=rfchain/sa/1/p
-e ~rfchain/sa/1/p/b2 transport-belt 93.5,34.5 S net=rfchain/sa/1/p
-e ~rfchain/sa/1/p/i0 inserter 92.5,32.5 W net=rfchain/sa/1/p
-e ~rfchain/sb/0/o/b0 transport-belt 97.5,37.5 N net=rfchain/sb/0/o
-e ~rfchain/sb/0/o/b1 transport-belt 97.5,36.5 N net=rfchain/sb/0/o
-e ~rfchain/sb/0/o/b2 transport-belt 97.5,35.5 N net=rfchain/sb/0/o
-e ~rfchain/sb/0/o/i0 inserter 98.5,37.5 W net=rfchain/sb/0/o
-e ~rfchain/sb/0/p/b0 transport-belt 103.5,35.5 S net=rfchain/sb/0/p
-e ~rfchain/sb/0/p/b1 transport-belt 103.5,36.5 S net=rfchain/sb/0/p
-e ~rfchain/sb/0/p/b2 transport-belt 103.5,37.5 S net=rfchain/sb/0/p
-e ~rfchain/sb/0/p/i0 inserter 102.5,35.5 W net=rfchain/sb/0/p
-e ~rfchain/sb/1/o/b0 transport-belt 97.5,34.5 N net=rfchain/sb/1/o
-e ~rfchain/sb/1/o/b1 transport-belt 97.5,33.5 N net=rfchain/sb/1/o
-e ~rfchain/sb/1/o/b2 transport-belt 97.5,32.5 N net=rfchain/sb/1/o
-e ~rfchain/sb/1/o/i0 inserter 98.5,34.5 W net=rfchain/sb/1/o
-e ~rfchain/sb/1/p/b0 transport-belt 103.5,32.5 S net=rfchain/sb/1/p
-e ~rfchain/sb/1/p/b1 transport-belt 103.5,33.5 S net=rfchain/sb/1/p
-e ~rfchain/sb/1/p/b2 transport-belt 103.5,34.5 S net=rfchain/sb/1/p
-e ~rfchain/sb/1/p/i0 inserter 102.5,32.5 W net=rfchain/sb/1/p
-e ~rfchain/sb/2/o/b0 transport-belt 97.5,31.5 N net=rfchain/sb/2/o
-e ~rfchain/sb/2/o/b1 transport-belt 97.5,30.5 N net=rfchain/sb/2/o
-e ~rfchain/sb/2/o/b2 transport-belt 97.5,29.5 N net=rfchain/sb/2/o
-e ~rfchain/sb/2/o/i0 inserter 98.5,31.5 W net=rfchain/sb/2/o
-e ~rfchain/sb/2/p/b0 transport-belt 103.5,29.5 S net=rfchain/sb/2/p
-e ~rfchain/sb/2/p/b1 transport-belt 103.5,30.5 S net=rfchain/sb/2/p
-e ~rfchain/sb/2/p/b2 transport-belt 103.5,31.5 S net=rfchain/sb/2/p
-e ~rfchain/sb/2/p/i0 inserter 102.5,29.5 W net=rfchain/sb/2/p
-e ~rfchain/st2|rfchain/gr2/b0 transport-belt 103.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b1 transport-belt 104.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b2 transport-belt 105.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b3 transport-belt 106.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b4 transport-belt 107.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b5 transport-belt 108.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b6 transport-belt 109.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b7 transport-belt 110.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b8 transport-belt 111.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b9 transport-belt 112.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b10 transport-belt 113.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b11 transport-belt 114.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b12 transport-belt 115.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b13 transport-belt 116.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b14 transport-belt 117.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b15 transport-belt 118.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b16 transport-belt 119.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b17 transport-belt 120.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b18 transport-belt 121.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b19 transport-belt 122.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b20 transport-belt 123.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b21 transport-belt 124.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b22 transport-belt 125.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b23 transport-belt 126.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b24 transport-belt 127.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b25 transport-belt 128.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b26 transport-belt 129.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b27 transport-belt 130.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b28 transport-belt 131.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b29 transport-belt 132.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b30 transport-belt 133.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b31 transport-belt 140.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b32 transport-belt 141.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b33 transport-belt 142.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b34 transport-belt 143.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b35 transport-belt 144.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b36 transport-belt 145.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b37 transport-belt 146.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b38 transport-belt 147.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b39 transport-belt 148.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b40 transport-belt 149.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b41 transport-belt 150.5,39.5 N net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/b42 transport-belt 150.5,38.5 N net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/lb0 transport-belt 103.5,38.5 S net=rfchain/st2
-e ~rfchain/st2|rfchain/gr2/rb0 transport-belt 43.5,41.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb1 transport-belt 44.5,41.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb2 transport-belt 45.5,41.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb3 transport-belt 46.5,41.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb4 transport-belt 47.5,41.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb5 transport-belt 48.5,41.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb6 transport-belt 49.5,41.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb7 transport-belt 50.5,41.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb8 transport-belt 51.5,41.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb9 transport-belt 52.5,41.5 N net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb10 transport-belt 52.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb11 transport-belt 53.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb12 transport-belt 54.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb13 transport-belt 55.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb14 transport-belt 56.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb15 transport-belt 57.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb16 transport-belt 58.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb17 transport-belt 59.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb18 transport-belt 60.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb19 transport-belt 61.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb20 transport-belt 62.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb21 transport-belt 63.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb22 transport-belt 64.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb23 transport-belt 71.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb24 transport-belt 72.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb25 transport-belt 73.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb26 transport-belt 74.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb27 transport-belt 75.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb28 transport-belt 76.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb29 transport-belt 77.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb30 transport-belt 78.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb31 transport-belt 79.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb32 transport-belt 80.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb33 transport-belt 81.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb34 transport-belt 82.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb35 transport-belt 83.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb36 transport-belt 84.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb37 transport-belt 85.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb38 transport-belt 86.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb39 transport-belt 87.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb40 transport-belt 88.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb41 transport-belt 89.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb42 transport-belt 90.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb43 transport-belt 91.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb44 transport-belt 92.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb45 transport-belt 93.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb46 transport-belt 94.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb47 transport-belt 95.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb48 transport-belt 96.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb49 transport-belt 97.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb50 transport-belt 98.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb51 transport-belt 99.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb52 transport-belt 100.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb53 transport-belt 101.5,40.5 E net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/rb54 transport-belt 102.5,40.5 N net=rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/ru0 underground-belt 43.5,38.5 S net=rfchain/gr2 ug=in
-e ~rfchain/st2|rfchain/gr2/ru1 underground-belt 43.5,40.5 S net=rfchain/gr2 ug=out
-e ~rfchain/st2|rfchain/gr2/ru2 underground-belt 65.5,40.5 E net=rfchain/gr2 ug=in
-e ~rfchain/st2|rfchain/gr2/ru3 underground-belt 70.5,40.5 E net=rfchain/gr2 ug=out
-e ~rfchain/st2|rfchain/gr2/u0 underground-belt 134.5,39.5 E net=rfchain/st2|rfchain/gr2 ug=in
-e ~rfchain/st2|rfchain/gr2/u1 underground-belt 139.5,39.5 E net=rfchain/st2|rfchain/gr2 ug=out
-e ~rfchain/st2|rfchain/gr2/z0 transport-belt 102.5,39.5 E net=rfchain/st2|rfchain/gr2
-e ~rfchain/st2|rfchain/gr2/z1 transport-belt 51.5,40.5 E net=rfchain/gr2
+e power/p0 medium-electric-pole 146,17
+e power/p1 medium-electric-pole 138,20
+e power/p2 medium-electric-pole 108,21
+e power/p3 medium-electric-pole 110,23
+e power/p4 medium-electric-pole 120,23
+e power/p5 medium-electric-pole 131,25
+e power/p6 medium-electric-pole 146,25
+e power/p7 medium-electric-pole 27,26
+e power/p8 medium-electric-pole 72,26
+e power/p9 medium-electric-pole 36,27
+e power/p10 medium-electric-pole 46,27
+e power/p11 medium-electric-pole 56,27
+e power/p12 medium-electric-pole 84,29
+e power/p13 medium-electric-pole 102,30
+e power/p14 medium-electric-pole 15,31
+e power/p15 medium-electric-pole 113,31
+e power/p16 medium-electric-pole 123,31
+e power/p17 medium-electric-pole 8,32
+e power/p18 medium-electric-pole 78,32
+e power/p19 medium-electric-pole 98,32
+e power/p20 medium-electric-pole 108,32
+e power/p21 medium-electric-pole 22,33
+e power/p22 medium-electric-pole 92,33
+e power/p23 medium-electric-pole 120,33
+e power/p24 medium-electric-pole 131,33
+e power/p25 medium-electric-pole 146,33
+e power/p26 medium-electric-pole 31,34
+e power/p27 medium-electric-pole 41,34
+e power/p28 medium-electric-pole 51,34
+e power/p29 medium-electric-pole 61,34
+e power/p30 medium-electric-pole 69,34
+e power/p31 medium-electric-pole 18,35
+e power/p32 medium-electric-pole 88,35
+e power/p33 medium-electric-pole 98,35
+e power/p34 medium-electric-pole 105,36
+e power/p35 medium-electric-pole 11,38
+e power/p36 medium-electric-pole 79,38
+e rfchain/bat/0/b/m0 beacon 127,35 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/bat/0/u/m0 chemical-plant 132,35 W recipe=battery config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2}]}}]}'
+e rfchain/bat/1/b/m0 beacon 127,31 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/bat/1/u/m0 chemical-plant 132,31 W recipe=battery config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2}]}}]}'
+e rfchain/bat/2/b/m0 beacon 127,27 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/bat/2/u/m0 chemical-plant 132,27 W recipe=battery config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2}]}}]}'
+e rfchain/bat/3/b/m0 beacon 127,23 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/bat/3/u/m0 chemical-plant 132,23 W recipe=battery config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2}]}}]}'
+e rfchain/cua/0/b/m0 beacon 5,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/cua/0/f/m0 electric-furnace 10,36 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/cua/1/b/m0 beacon 5,33 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/cua/1/f/m0 electric-furnace 10,33 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/cua/2/b/m0 beacon 5,30 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/cua/2/f/m0 electric-furnace 10,30 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/cub/0/b/m0 beacon 45,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/cub/0/f/m0 electric-furnace 50,36 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/ee/0/b/m0 beacon 116,35 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/ee/0/u/m0 assembling-machine-3 121,35 W recipe=electric-engine-unit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/ee/1/b/m0 beacon 116,31 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/ee/1/u/m0 assembling-machine-3 121,31 W recipe=electric-engine-unit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/ee/2/b/m0 beacon 116,27 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/ee/2/u/m0 assembling-machine-3 121,27 W recipe=electric-engine-unit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/eng/0/b1/m0 beacon 105,28 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/eng/0/b2/m0 beacon 105,31 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/eng/0/b3/m0 beacon 105,34 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/eng/0/eng/m0 assembling-machine-3 110,32 recipe=engine-unit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/eng/0/gear/m0 assembling-machine-3 110,28 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/eng/0/pipe/m0 assembling-machine-3 110,36 recipe=pipe
+e rfchain/eng/1/b1/m0 beacon 105,17 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/eng/1/b2/m0 beacon 105,20 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/eng/1/b3/m0 beacon 105,23 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/eng/1/eng/m0 assembling-machine-3 110,21 recipe=engine-unit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/eng/1/gear/m0 assembling-machine-3 110,17 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/eng/1/pipe/m0 assembling-machine-3 110,25 recipe=pipe
+e rfchain/fea/0/b/m0 beacon 15,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/fea/0/f/m0 electric-furnace 20,36 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/fea/1/b/m0 beacon 15,33 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/fea/1/f/m0 electric-furnace 20,33 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/feb/0/b/m0 beacon 55,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/feb/0/f/m0 electric-furnace 60,36 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/fec/0/b/m0 beacon 65,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/fec/0/f/m0 electric-furnace 70,36 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/fed/0/b/m0 beacon 75,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/fed/0/f/m0 electric-furnace 80,36 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/fed/1/b/m0 beacon 75,33 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/fed/1/f/m0 electric-furnace 80,33 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/fed/2/b/m0 beacon 75,30 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/fed/2/f/m0 electric-furnace 80,30 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/fr/0/b/m0 beacon 142,35 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/fr/0/u/m0 assembling-machine-3 147,35 recipe=flying-robot-frame config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/fr/1/b/m0 beacon 142,31 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/fr/1/u/m0 assembling-machine-3 147,31 recipe=flying-robot-frame config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/fr/2/b/m0 beacon 142,27 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/fr/2/u/m0 assembling-machine-3 147,27 recipe=flying-robot-frame config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/fr/3/b/m0 beacon 142,23 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/fr/3/u/m0 assembling-machine-3 147,23 recipe=flying-robot-frame config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/fr/4/b/m0 beacon 142,19 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/fr/4/u/m0 assembling-machine-3 147,19 recipe=flying-robot-frame config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/fr/5/b/m0 beacon 142,15 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/fr/5/u/m0 assembling-machine-3 147,15 recipe=flying-robot-frame config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/g1/0/b1/m0 beacon 25,32 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/g1/0/b2/m0 beacon 25,35 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/g1/0/c/m0 assembling-machine-3 30,32 recipe=copper-cable config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/g1/0/g/m0 assembling-machine-3 30,36 recipe=electronic-circuit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/g2/0/b1/m0 beacon 35,32 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/g2/0/b2/m0 beacon 35,35 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/g2/0/c/m0 assembling-machine-3 40,32 recipe=copper-cable config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/g2/0/g/m0 assembling-machine-3 40,36 recipe=electronic-circuit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e rfchain/sa/0/b/m0 beacon 85,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/sa/0/f/m0 electric-furnace 90,36 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/sa/1/b/m0 beacon 85,33 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/sa/1/f/m0 electric-furnace 90,33 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/sb/0/b/m0 beacon 95,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/sb/0/f/m0 electric-furnace 100,36 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/sb/1/b/m0 beacon 95,33 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/sb/1/f/m0 electric-furnace 100,33 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e rfchain/sb/2/b/m0 beacon 95,30 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e rfchain/sb/2/f/m0 electric-furnace 100,30 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e ~rfchain/acid/g0 pipe-to-ground 128,38 E net=rfchain/acid
+e ~rfchain/acid/g1 pipe-to-ground 121,38 W net=rfchain/acid
+e ~rfchain/acid/g2 pipe-to-ground 120,38 E net=rfchain/acid
+e ~rfchain/acid/g3 pipe-to-ground 110,38 W net=rfchain/acid
+e ~rfchain/acid/g4 pipe-to-ground 109,38 E net=rfchain/acid
+e ~rfchain/acid/g5 pipe-to-ground 99,38 W net=rfchain/acid
+e ~rfchain/acid/g6 pipe-to-ground 98,39 N net=rfchain/acid
+e ~rfchain/acid/g7 pipe-to-ground 98,49 S net=rfchain/acid
+e ~rfchain/acid/g8 pipe-to-ground 99,54 W net=rfchain/acid
+e ~rfchain/acid/g9 pipe-to-ground 109,54 E net=rfchain/acid
+e ~rfchain/acid/g10 pipe-to-ground 110,54 W net=rfchain/acid
+e ~rfchain/acid/g11 pipe-to-ground 119,54 E net=rfchain/acid
+e ~rfchain/acid/g12 pipe-to-ground 120,54 W net=rfchain/acid
+e ~rfchain/acid/g13 pipe-to-ground 128,54 E net=rfchain/acid
+e ~rfchain/acid/p0 pipe 129,38 net=rfchain/acid
+e ~rfchain/acid/p1 pipe 98,38 net=rfchain/acid
+e ~rfchain/acid/p2 pipe 98,50 net=rfchain/acid
+e ~rfchain/acid/p3 pipe 98,51 net=rfchain/acid
+e ~rfchain/acid/p4 pipe 98,52 net=rfchain/acid
+e ~rfchain/acid/p5 pipe 98,53 net=rfchain/acid
+e ~rfchain/acid/p6 pipe 98,54 net=rfchain/acid
+e ~rfchain/acid/p7 pipe 129,54 net=rfchain/acid
+e ~rfchain/acid/p8 pipe 129,55 net=rfchain/acid
+e ~rfchain/bat/0/a/p0 pipe 129,34 net=rfchain/bat/0/a
+e ~rfchain/bat/0/a/p1 pipe 129,35 net=rfchain/bat/0/a
+e ~rfchain/bat/0/a/p2 pipe 129,36 net=rfchain/bat/0/a
+e ~rfchain/bat/0/a/p3 pipe 129,37 net=rfchain/bat/0/a
+e ~rfchain/bat/0/a/p4 pipe 130,34 net=rfchain/bat/0/a
+e ~rfchain/bat/0/f|rfchain/bat/0/c/b0 transport-belt 135,37 N net=rfchain/bat/0/f|rfchain/bat/0/c
+e ~rfchain/bat/0/f|rfchain/bat/0/c/b1 transport-belt 135,36 N net=rfchain/bat/0/f|rfchain/bat/0/c
+e ~rfchain/bat/0/f|rfchain/bat/0/c/b2 transport-belt 135,35 N net=rfchain/bat/0/f|rfchain/bat/0/c
+e ~rfchain/bat/0/f|rfchain/bat/0/c/b3 transport-belt 135,34 N net=rfchain/bat/0/f|rfchain/bat/0/c
+e ~rfchain/bat/0/f|rfchain/bat/0/c/i0 inserter 134,36 E net=rfchain/bat/0/f+rfchain/bat/0/c
+e ~rfchain/bat/0/o/b0 transport-belt 136,37 N net=rfchain/bat/0/o
+e ~rfchain/bat/0/o/b1 transport-belt 136,36 N net=rfchain/bat/0/o
+e ~rfchain/bat/0/o/b2 transport-belt 136,35 N net=rfchain/bat/0/o
+e ~rfchain/bat/0/o/b3 transport-belt 136,34 N net=rfchain/bat/0/o
+e ~rfchain/bat/0/o/i0 long-handed-inserter 134,34 W net=rfchain/bat/0/o
+e ~rfchain/bat/1/a/p0 pipe 129,30 net=rfchain/bat/1/a
+e ~rfchain/bat/1/a/p1 pipe 129,31 net=rfchain/bat/1/a
+e ~rfchain/bat/1/a/p2 pipe 129,32 net=rfchain/bat/1/a
+e ~rfchain/bat/1/a/p3 pipe 129,33 net=rfchain/bat/1/a
+e ~rfchain/bat/1/a/p4 pipe 130,30 net=rfchain/bat/1/a
+e ~rfchain/bat/1/f|rfchain/bat/1/c/b0 transport-belt 135,33 N net=rfchain/bat/1/f|rfchain/bat/1/c
+e ~rfchain/bat/1/f|rfchain/bat/1/c/b1 transport-belt 135,32 N net=rfchain/bat/1/f|rfchain/bat/1/c
+e ~rfchain/bat/1/f|rfchain/bat/1/c/b2 transport-belt 135,31 N net=rfchain/bat/1/f|rfchain/bat/1/c
+e ~rfchain/bat/1/f|rfchain/bat/1/c/b3 transport-belt 135,30 N net=rfchain/bat/1/f|rfchain/bat/1/c
+e ~rfchain/bat/1/f|rfchain/bat/1/c/i0 inserter 134,32 E net=rfchain/bat/1/f+rfchain/bat/1/c
+e ~rfchain/bat/1/o/b0 transport-belt 136,33 N net=rfchain/bat/1/o
+e ~rfchain/bat/1/o/b1 transport-belt 136,32 N net=rfchain/bat/1/o
+e ~rfchain/bat/1/o/b2 transport-belt 136,31 N net=rfchain/bat/1/o
+e ~rfchain/bat/1/o/b3 transport-belt 136,30 N net=rfchain/bat/1/o
+e ~rfchain/bat/1/o/i0 long-handed-inserter 134,30 W net=rfchain/bat/1/o
+e ~rfchain/bat/2/a/p0 pipe 129,26 net=rfchain/bat/2/a
+e ~rfchain/bat/2/a/p1 pipe 129,27 net=rfchain/bat/2/a
+e ~rfchain/bat/2/a/p2 pipe 129,28 net=rfchain/bat/2/a
+e ~rfchain/bat/2/a/p3 pipe 129,29 net=rfchain/bat/2/a
+e ~rfchain/bat/2/a/p4 pipe 130,26 net=rfchain/bat/2/a
+e ~rfchain/bat/2/f|rfchain/bat/2/c/b0 transport-belt 135,29 N net=rfchain/bat/2/f|rfchain/bat/2/c
+e ~rfchain/bat/2/f|rfchain/bat/2/c/b1 transport-belt 135,28 N net=rfchain/bat/2/f|rfchain/bat/2/c
+e ~rfchain/bat/2/f|rfchain/bat/2/c/b2 transport-belt 135,27 N net=rfchain/bat/2/f|rfchain/bat/2/c
+e ~rfchain/bat/2/f|rfchain/bat/2/c/b3 transport-belt 135,26 N net=rfchain/bat/2/f|rfchain/bat/2/c
+e ~rfchain/bat/2/f|rfchain/bat/2/c/i0 inserter 134,28 E net=rfchain/bat/2/f+rfchain/bat/2/c
+e ~rfchain/bat/2/o/b0 transport-belt 136,29 N net=rfchain/bat/2/o
+e ~rfchain/bat/2/o/b1 transport-belt 136,28 N net=rfchain/bat/2/o
+e ~rfchain/bat/2/o/b2 transport-belt 136,27 N net=rfchain/bat/2/o
+e ~rfchain/bat/2/o/b3 transport-belt 136,26 N net=rfchain/bat/2/o
+e ~rfchain/bat/2/o/i0 long-handed-inserter 134,26 W net=rfchain/bat/2/o
+e ~rfchain/bat/3/a/p0 pipe 129,22 net=rfchain/bat/3/a
+e ~rfchain/bat/3/a/p1 pipe 129,23 net=rfchain/bat/3/a
+e ~rfchain/bat/3/a/p2 pipe 129,24 net=rfchain/bat/3/a
+e ~rfchain/bat/3/a/p3 pipe 129,25 net=rfchain/bat/3/a
+e ~rfchain/bat/3/a/p4 pipe 130,22 net=rfchain/bat/3/a
+e ~rfchain/bat/3/f|rfchain/bat/3/c/b0 transport-belt 135,25 N net=rfchain/bat/3/f|rfchain/bat/3/c
+e ~rfchain/bat/3/f|rfchain/bat/3/c/b1 transport-belt 135,24 N net=rfchain/bat/3/f|rfchain/bat/3/c
+e ~rfchain/bat/3/f|rfchain/bat/3/c/b2 transport-belt 135,23 N net=rfchain/bat/3/f|rfchain/bat/3/c
+e ~rfchain/bat/3/f|rfchain/bat/3/c/b3 transport-belt 135,22 N net=rfchain/bat/3/f|rfchain/bat/3/c
+e ~rfchain/bat/3/f|rfchain/bat/3/c/i0 inserter 134,24 E net=rfchain/bat/3/f+rfchain/bat/3/c
+e ~rfchain/bat/3/o/b0 transport-belt 136,25 N net=rfchain/bat/3/o
+e ~rfchain/bat/3/o/b1 transport-belt 136,24 N net=rfchain/bat/3/o
+e ~rfchain/bat/3/o/b2 transport-belt 136,23 N net=rfchain/bat/3/o
+e ~rfchain/bat/3/o/b3 transport-belt 136,22 N net=rfchain/bat/3/o
+e ~rfchain/bat/3/o/i0 long-handed-inserter 134,22 W net=rfchain/bat/3/o
+e ~rfchain/cu1|rfchain/fe1/b0 transport-belt 24,39 E net=rfchain/cu1|rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/b1 transport-belt 25,39 E net=rfchain/cu1|rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/b2 transport-belt 27,39 E net=rfchain/cu1|rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/b3 transport-belt 28,39 E net=rfchain/cu1|rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/b4 transport-belt 29,39 E net=rfchain/cu1|rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/b5 transport-belt 30,39 N net=rfchain/cu1|rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/b6 transport-belt 30,38 E net=rfchain/cu1|rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/b7 transport-belt 37,38 N net=rfchain/cu1|rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/b8 transport-belt 27,38 N net=rfchain/cu1|rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/lb0 transport-belt 13,39 E net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/lb1 transport-belt 14,39 E net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/lb2 transport-belt 15,39 E net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/lb3 transport-belt 16,39 E net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/lb4 transport-belt 17,39 E net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/lb5 transport-belt 18,39 E net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/lb6 transport-belt 19,39 E net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/lb7 transport-belt 20,39 E net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/lb8 transport-belt 21,39 E net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/lb9 transport-belt 22,39 E net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/lb10 transport-belt 23,39 E net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/lb11 transport-belt 13,38 S net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/rb0 transport-belt 23,41 E net=rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/rb1 transport-belt 24,41 N net=rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/rb2 transport-belt 24,40 N net=rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/ru0 underground-belt 23,38 S net=rfchain/fe1 ug=in
+e ~rfchain/cu1|rfchain/fe1/ru1 underground-belt 23,40 S net=rfchain/fe1 ug=out
+e ~rfchain/cu1|rfchain/fe1/s0 splitter 26,39 E net=rfchain/cu1|rfchain/fe1
+e ~rfchain/cu1|rfchain/fe1/u0 underground-belt 31,38 E net=rfchain/cu1|rfchain/fe1 ug=in
+e ~rfchain/cu1|rfchain/fe1/u1 underground-belt 36,38 E net=rfchain/cu1|rfchain/fe1 ug=out
+e ~rfchain/cu1|rfchain/fe1/z0 transport-belt 12,39 E net=rfchain/cu1
+e ~rfchain/cu1|rfchain/fe1/z1 transport-belt 24,42 N net=rfchain/fe1
+e ~rfchain/cu/b0 transport-belt 7,55 N net=rfchain/cu
+e ~rfchain/cu/b1 transport-belt 7,54 N net=rfchain/cu
+e ~rfchain/cu/b2 transport-belt 7,53 N net=rfchain/cu
+e ~rfchain/cu/b3 transport-belt 7,52 N net=rfchain/cu
+e ~rfchain/cu/b4 transport-belt 7,51 N net=rfchain/cu
+e ~rfchain/cu/b5 transport-belt 7,50 N net=rfchain/cu
+e ~rfchain/cu/b6 transport-belt 7,49 N net=rfchain/cu
+e ~rfchain/cu/b7 transport-belt 7,48 N net=rfchain/cu
+e ~rfchain/cu/b8 transport-belt 7,47 N net=rfchain/cu
+e ~rfchain/cu/b9 transport-belt 7,46 N net=rfchain/cu
+e ~rfchain/cu/b10 transport-belt 7,45 N net=rfchain/cu
+e ~rfchain/cu/b11 transport-belt 7,44 N net=rfchain/cu
+e ~rfchain/cu/b12 transport-belt 7,43 N net=rfchain/cu
+e ~rfchain/cu/b13 transport-belt 7,42 N net=rfchain/cu
+e ~rfchain/cu/b14 transport-belt 7,40 N net=rfchain/cu
+e ~rfchain/cu/b15 transport-belt 7,39 N net=rfchain/cu
+e ~rfchain/cu/b16 transport-belt 7,38 N net=rfchain/cu
+e ~rfchain/cu/b17 transport-belt 8,40 E net=rfchain/cu
+e ~rfchain/cu/b18 transport-belt 9,40 E net=rfchain/cu
+e ~rfchain/cu/b19 transport-belt 10,40 E net=rfchain/cu
+e ~rfchain/cu/b20 transport-belt 11,40 E net=rfchain/cu
+e ~rfchain/cu/b21 transport-belt 12,40 E net=rfchain/cu
+e ~rfchain/cu/b22 transport-belt 13,40 E net=rfchain/cu
+e ~rfchain/cu/b23 transport-belt 14,40 E net=rfchain/cu
+e ~rfchain/cu/b24 transport-belt 15,40 E net=rfchain/cu
+e ~rfchain/cu/b25 transport-belt 16,40 E net=rfchain/cu
+e ~rfchain/cu/b26 transport-belt 17,40 E net=rfchain/cu
+e ~rfchain/cu/b27 transport-belt 18,40 E net=rfchain/cu
+e ~rfchain/cu/b28 transport-belt 19,40 E net=rfchain/cu
+e ~rfchain/cu/b29 transport-belt 20,40 E net=rfchain/cu
+e ~rfchain/cu/b30 transport-belt 21,40 E net=rfchain/cu
+e ~rfchain/cu/b31 transport-belt 28,40 E net=rfchain/cu
+e ~rfchain/cu/b32 transport-belt 29,40 E net=rfchain/cu
+e ~rfchain/cu/b33 transport-belt 30,40 E net=rfchain/cu
+e ~rfchain/cu/b34 transport-belt 31,40 N net=rfchain/cu
+e ~rfchain/cu/b35 transport-belt 31,39 E net=rfchain/cu
+e ~rfchain/cu/b36 transport-belt 38,39 E net=rfchain/cu
+e ~rfchain/cu/b37 transport-belt 39,39 E net=rfchain/cu
+e ~rfchain/cu/b38 transport-belt 40,39 E net=rfchain/cu
+e ~rfchain/cu/b39 transport-belt 47,39 N net=rfchain/cu
+e ~rfchain/cu/b40 transport-belt 47,38 N net=rfchain/cu
+e ~rfchain/cu/s0 splitter 8,41 N net=rfchain/cu
+e ~rfchain/cu/u0 underground-belt 22,40 E net=rfchain/cu ug=in
+e ~rfchain/cu/u1 underground-belt 27,40 E net=rfchain/cu ug=out
+e ~rfchain/cu/u2 underground-belt 32,39 E net=rfchain/cu ug=in
+e ~rfchain/cu/u3 underground-belt 37,39 E net=rfchain/cu ug=out
+e ~rfchain/cu/u4 underground-belt 41,39 E net=rfchain/cu ug=in
+e ~rfchain/cu/u5 underground-belt 46,39 E net=rfchain/cu ug=out
+e ~rfchain/cua/0/o/b0 transport-belt 7,37 N net=rfchain/cua/0/o
+e ~rfchain/cua/0/o/b1 transport-belt 7,36 N net=rfchain/cua/0/o
+e ~rfchain/cua/0/o/b2 transport-belt 7,35 N net=rfchain/cua/0/o
+e ~rfchain/cua/0/o/i0 inserter 8,37 W net=rfchain/cua/0/o
+e ~rfchain/cua/0/p/b0 transport-belt 13,35 S net=rfchain/cua/0/p
+e ~rfchain/cua/0/p/b1 transport-belt 13,36 S net=rfchain/cua/0/p
+e ~rfchain/cua/0/p/b2 transport-belt 13,37 S net=rfchain/cua/0/p
+e ~rfchain/cua/0/p/i0 inserter 12,35 W net=rfchain/cua/0/p
+e ~rfchain/cua/1/o/b0 transport-belt 7,34 N net=rfchain/cua/1/o
+e ~rfchain/cua/1/o/b1 transport-belt 7,33 N net=rfchain/cua/1/o
+e ~rfchain/cua/1/o/b2 transport-belt 7,32 N net=rfchain/cua/1/o
+e ~rfchain/cua/1/o/i0 inserter 8,34 W net=rfchain/cua/1/o
+e ~rfchain/cua/1/p/b0 transport-belt 13,32 S net=rfchain/cua/1/p
+e ~rfchain/cua/1/p/b1 transport-belt 13,33 S net=rfchain/cua/1/p
+e ~rfchain/cua/1/p/b2 transport-belt 13,34 S net=rfchain/cua/1/p
+e ~rfchain/cua/1/p/i0 inserter 12,32 W net=rfchain/cua/1/p
+e ~rfchain/cua/2/o/b0 transport-belt 7,31 N net=rfchain/cua/2/o
+e ~rfchain/cua/2/o/b1 transport-belt 7,30 N net=rfchain/cua/2/o
+e ~rfchain/cua/2/o/b2 transport-belt 7,29 N net=rfchain/cua/2/o
+e ~rfchain/cua/2/o/i0 inserter 8,31 W net=rfchain/cua/2/o
+e ~rfchain/cua/2/p/b0 transport-belt 13,29 S net=rfchain/cua/2/p
+e ~rfchain/cua/2/p/b1 transport-belt 13,30 S net=rfchain/cua/2/p
+e ~rfchain/cua/2/p/b2 transport-belt 13,31 S net=rfchain/cua/2/p
+e ~rfchain/cua/2/p/i0 inserter 12,29 W net=rfchain/cua/2/p
+e ~rfchain/cub/0/o/b0 transport-belt 47,37 N net=rfchain/cub/0/o
+e ~rfchain/cub/0/o/b1 transport-belt 47,36 N net=rfchain/cub/0/o
+e ~rfchain/cub/0/o/b2 transport-belt 47,35 N net=rfchain/cub/0/o
+e ~rfchain/cub/0/o/i0 inserter 48,37 W net=rfchain/cub/0/o
+e ~rfchain/cub/0/p/b0 transport-belt 53,35 S net=rfchain/cub/0/p
+e ~rfchain/cub/0/p/b1 transport-belt 53,36 S net=rfchain/cub/0/p
+e ~rfchain/cub/0/p/b2 transport-belt 53,37 S net=rfchain/cub/0/p
+e ~rfchain/cub/0/p/i0 inserter 52,35 W net=rfchain/cub/0/p
+e ~rfchain/ee/0/a/p0 pipe 118,34 net=rfchain/ee/0/a
+e ~rfchain/ee/0/a/p1 pipe 118,35 net=rfchain/ee/0/a
+e ~rfchain/ee/0/a/p2 pipe 118,36 net=rfchain/ee/0/a
+e ~rfchain/ee/0/a/p3 pipe 118,37 net=rfchain/ee/0/a
+e ~rfchain/ee/0/a/p4 pipe 119,35 net=rfchain/ee/0/a
+e ~rfchain/ee/0/e|rfchain/ee/0/g/b0 transport-belt 124,37 N net=rfchain/ee/0/e|rfchain/ee/0/g
+e ~rfchain/ee/0/e|rfchain/ee/0/g/b1 transport-belt 124,36 N net=rfchain/ee/0/e|rfchain/ee/0/g
+e ~rfchain/ee/0/e|rfchain/ee/0/g/b2 transport-belt 124,35 N net=rfchain/ee/0/e|rfchain/ee/0/g
+e ~rfchain/ee/0/e|rfchain/ee/0/g/b3 transport-belt 124,34 N net=rfchain/ee/0/e|rfchain/ee/0/g
+e ~rfchain/ee/0/e|rfchain/ee/0/g/i0 inserter 123,36 E net=rfchain/ee/0/e+rfchain/ee/0/g
+e ~rfchain/ee/0/o/b0 transport-belt 125,37 N net=rfchain/ee/0/o
+e ~rfchain/ee/0/o/b1 transport-belt 125,36 N net=rfchain/ee/0/o
+e ~rfchain/ee/0/o/b2 transport-belt 125,35 N net=rfchain/ee/0/o
+e ~rfchain/ee/0/o/b3 transport-belt 125,34 N net=rfchain/ee/0/o
+e ~rfchain/ee/0/o/i0 long-handed-inserter 123,34 W net=rfchain/ee/0/o
+e ~rfchain/ee/1/a/p0 pipe 118,30 net=rfchain/ee/1/a
+e ~rfchain/ee/1/a/p1 pipe 118,31 net=rfchain/ee/1/a
+e ~rfchain/ee/1/a/p2 pipe 118,32 net=rfchain/ee/1/a
+e ~rfchain/ee/1/a/p3 pipe 118,33 net=rfchain/ee/1/a
+e ~rfchain/ee/1/a/p4 pipe 119,31 net=rfchain/ee/1/a
+e ~rfchain/ee/1/e|rfchain/ee/1/g/b0 transport-belt 124,33 N net=rfchain/ee/1/e|rfchain/ee/1/g
+e ~rfchain/ee/1/e|rfchain/ee/1/g/b1 transport-belt 124,32 N net=rfchain/ee/1/e|rfchain/ee/1/g
+e ~rfchain/ee/1/e|rfchain/ee/1/g/b2 transport-belt 124,31 N net=rfchain/ee/1/e|rfchain/ee/1/g
+e ~rfchain/ee/1/e|rfchain/ee/1/g/b3 transport-belt 124,30 N net=rfchain/ee/1/e|rfchain/ee/1/g
+e ~rfchain/ee/1/e|rfchain/ee/1/g/i0 inserter 123,32 E net=rfchain/ee/1/e+rfchain/ee/1/g
+e ~rfchain/ee/1/o/b0 transport-belt 125,33 N net=rfchain/ee/1/o
+e ~rfchain/ee/1/o/b1 transport-belt 125,32 N net=rfchain/ee/1/o
+e ~rfchain/ee/1/o/b2 transport-belt 125,31 N net=rfchain/ee/1/o
+e ~rfchain/ee/1/o/b3 transport-belt 125,30 N net=rfchain/ee/1/o
+e ~rfchain/ee/1/o/i0 long-handed-inserter 123,30 W net=rfchain/ee/1/o
+e ~rfchain/ee/2/a/p0 pipe 118,26 net=rfchain/ee/2/a
+e ~rfchain/ee/2/a/p1 pipe 118,27 net=rfchain/ee/2/a
+e ~rfchain/ee/2/a/p2 pipe 118,28 net=rfchain/ee/2/a
+e ~rfchain/ee/2/a/p3 pipe 118,29 net=rfchain/ee/2/a
+e ~rfchain/ee/2/a/p4 pipe 119,27 net=rfchain/ee/2/a
+e ~rfchain/ee/2/e|rfchain/ee/2/g/b0 transport-belt 124,29 N net=rfchain/ee/2/e|rfchain/ee/2/g
+e ~rfchain/ee/2/e|rfchain/ee/2/g/b1 transport-belt 124,28 N net=rfchain/ee/2/e|rfchain/ee/2/g
+e ~rfchain/ee/2/e|rfchain/ee/2/g/b2 transport-belt 124,27 N net=rfchain/ee/2/e|rfchain/ee/2/g
+e ~rfchain/ee/2/e|rfchain/ee/2/g/b3 transport-belt 124,26 N net=rfchain/ee/2/e|rfchain/ee/2/g
+e ~rfchain/ee/2/e|rfchain/ee/2/g/i0 inserter 123,28 E net=rfchain/ee/2/e+rfchain/ee/2/g
+e ~rfchain/ee/2/o/b0 transport-belt 125,29 N net=rfchain/ee/2/o
+e ~rfchain/ee/2/o/b1 transport-belt 125,28 N net=rfchain/ee/2/o
+e ~rfchain/ee/2/o/b2 transport-belt 125,27 N net=rfchain/ee/2/o
+e ~rfchain/ee/2/o/b3 transport-belt 125,26 N net=rfchain/ee/2/o
+e ~rfchain/ee/2/o/i0 long-handed-inserter 123,26 W net=rfchain/ee/2/o
+e ~rfchain/ees|rfchain/bats/b0 transport-belt 137,21 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b1 transport-belt 137,22 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b2 transport-belt 137,23 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b3 transport-belt 137,24 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b4 transport-belt 137,25 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b5 transport-belt 137,26 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b6 transport-belt 137,27 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b7 transport-belt 137,28 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b8 transport-belt 137,29 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b9 transport-belt 137,30 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b10 transport-belt 137,31 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b11 transport-belt 137,32 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b12 transport-belt 137,33 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b13 transport-belt 137,34 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b14 transport-belt 137,35 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b15 transport-belt 137,36 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b16 transport-belt 137,37 S net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b17 transport-belt 137,38 E net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b18 transport-belt 138,38 E net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b19 transport-belt 139,38 E net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b20 transport-belt 140,38 E net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b21 transport-belt 141,38 E net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b22 transport-belt 142,38 E net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b23 transport-belt 143,38 E net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/b24 transport-belt 144,38 N net=rfchain/ees|rfchain/bats
+e ~rfchain/ees|rfchain/bats/lb0 transport-belt 125,25 N net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb1 transport-belt 125,24 N net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb2 transport-belt 125,23 N net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb3 transport-belt 125,22 N net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb4 transport-belt 125,21 N net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb5 transport-belt 125,20 N net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb6 transport-belt 125,19 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb7 transport-belt 126,19 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb8 transport-belt 127,19 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb9 transport-belt 128,19 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb10 transport-belt 129,19 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb11 transport-belt 130,19 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb12 transport-belt 131,19 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb13 transport-belt 132,19 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb14 transport-belt 133,19 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb15 transport-belt 134,19 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb16 transport-belt 135,19 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb17 transport-belt 136,19 S net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/lb18 transport-belt 136,20 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/rb0 transport-belt 136,21 E net=rfchain/bats
+e ~rfchain/ees|rfchain/bats/z0 transport-belt 135,20 E net=rfchain/ees
+e ~rfchain/ees|rfchain/bats/z1 transport-belt 137,20 S net=rfchain/ees|rfchain/bats
+e ~rfchain/eng/0/e/b0 transport-belt 114,27 S net=rfchain/eng/0/e
+e ~rfchain/eng/0/e/b1 transport-belt 114,28 S net=rfchain/eng/0/e
+e ~rfchain/eng/0/e/b2 transport-belt 114,29 S net=rfchain/eng/0/e
+e ~rfchain/eng/0/e/b3 transport-belt 114,30 S net=rfchain/eng/0/e
+e ~rfchain/eng/0/e/b4 transport-belt 114,31 S net=rfchain/eng/0/e
+e ~rfchain/eng/0/e/b5 transport-belt 114,32 S net=rfchain/eng/0/e
+e ~rfchain/eng/0/e/b6 transport-belt 114,33 S net=rfchain/eng/0/e
+e ~rfchain/eng/0/e/b7 transport-belt 114,34 S net=rfchain/eng/0/e
+e ~rfchain/eng/0/e/b8 transport-belt 114,35 S net=rfchain/eng/0/e
+e ~rfchain/eng/0/e/b9 transport-belt 114,36 S net=rfchain/eng/0/e
+e ~rfchain/eng/0/e/b10 transport-belt 114,37 S net=rfchain/eng/0/e
+e ~rfchain/eng/0/e/i0 long-handed-inserter 112,31 W net=rfchain/eng/0/e
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/b0 transport-belt 107,37 N net=rfchain/eng/0/fe|rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/b1 transport-belt 107,36 N net=rfchain/eng/0/fe|rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/b2 transport-belt 107,35 N net=rfchain/eng/0/fe|rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/b3 transport-belt 107,34 N net=rfchain/eng/0/fe|rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/b4 transport-belt 107,33 N net=rfchain/eng/0/fe|rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/b5 transport-belt 107,32 N net=rfchain/eng/0/fe|rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/b6 transport-belt 107,31 N net=rfchain/eng/0/fe|rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/b7 transport-belt 107,30 N net=rfchain/eng/0/fe|rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/b8 transport-belt 107,29 N net=rfchain/eng/0/fe|rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/b9 transport-belt 107,28 N net=rfchain/eng/0/fe|rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/b10 transport-belt 107,27 N net=rfchain/eng/0/fe|rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/i0 inserter 108,37 W net=rfchain/eng/0/fe+rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/i1 inserter 108,33 W net=rfchain/eng/0/fe+rfchain/eng/0/st
+e ~rfchain/eng/0/fe|rfchain/eng/0/st/i2 inserter 108,29 W net=rfchain/eng/0/fe+rfchain/eng/0/st
+e ~rfchain/eng/0/k1/i0 inserter 109,30 N net=rfchain/eng/0/k1
+e ~rfchain/eng/0/k2/i0 inserter 109,34 S net=rfchain/eng/0/k2
+e ~rfchain/eng/1/e/b0 transport-belt 114,16 S net=rfchain/eng/1/e
+e ~rfchain/eng/1/e/b1 transport-belt 114,17 S net=rfchain/eng/1/e
+e ~rfchain/eng/1/e/b2 transport-belt 114,18 S net=rfchain/eng/1/e
+e ~rfchain/eng/1/e/b3 transport-belt 114,19 S net=rfchain/eng/1/e
+e ~rfchain/eng/1/e/b4 transport-belt 114,20 S net=rfchain/eng/1/e
+e ~rfchain/eng/1/e/b5 transport-belt 114,21 S net=rfchain/eng/1/e
+e ~rfchain/eng/1/e/b6 transport-belt 114,22 S net=rfchain/eng/1/e
+e ~rfchain/eng/1/e/b7 transport-belt 114,23 S net=rfchain/eng/1/e
+e ~rfchain/eng/1/e/b8 transport-belt 114,24 S net=rfchain/eng/1/e
+e ~rfchain/eng/1/e/b9 transport-belt 114,25 S net=rfchain/eng/1/e
+e ~rfchain/eng/1/e/b10 transport-belt 114,26 S net=rfchain/eng/1/e
+e ~rfchain/eng/1/e/i0 long-handed-inserter 112,20 W net=rfchain/eng/1/e
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/b0 transport-belt 107,26 N net=rfchain/eng/1/fe|rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/b1 transport-belt 107,25 N net=rfchain/eng/1/fe|rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/b2 transport-belt 107,24 N net=rfchain/eng/1/fe|rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/b3 transport-belt 107,23 N net=rfchain/eng/1/fe|rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/b4 transport-belt 107,22 N net=rfchain/eng/1/fe|rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/b5 transport-belt 107,21 N net=rfchain/eng/1/fe|rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/b6 transport-belt 107,20 N net=rfchain/eng/1/fe|rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/b7 transport-belt 107,19 N net=rfchain/eng/1/fe|rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/b8 transport-belt 107,18 N net=rfchain/eng/1/fe|rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/b9 transport-belt 107,17 N net=rfchain/eng/1/fe|rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/b10 transport-belt 107,16 N net=rfchain/eng/1/fe|rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/i0 inserter 108,26 W net=rfchain/eng/1/fe+rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/i1 inserter 108,22 W net=rfchain/eng/1/fe+rfchain/eng/1/st
+e ~rfchain/eng/1/fe|rfchain/eng/1/st/i2 inserter 108,18 W net=rfchain/eng/1/fe+rfchain/eng/1/st
+e ~rfchain/eng/1/k1/i0 inserter 109,19 N net=rfchain/eng/1/k1
+e ~rfchain/eng/1/k2/i0 inserter 109,23 S net=rfchain/eng/1/k2
+e ~rfchain/engs|rfchain/gr1/b0 transport-belt 114,45 E net=rfchain/engs|rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/b1 transport-belt 115,45 E net=rfchain/engs|rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/b2 transport-belt 116,45 E net=rfchain/engs|rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/b3 transport-belt 117,45 E net=rfchain/engs|rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/b4 transport-belt 118,45 E net=rfchain/engs|rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/b5 transport-belt 119,45 E net=rfchain/engs|rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/b6 transport-belt 120,45 E net=rfchain/engs|rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/b7 transport-belt 121,45 E net=rfchain/engs|rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/b8 transport-belt 122,45 E net=rfchain/engs|rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/b9 transport-belt 123,45 E net=rfchain/engs|rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/b10 transport-belt 124,45 N net=rfchain/engs|rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/b11 transport-belt 124,44 N net=rfchain/engs|rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/lb0 transport-belt 114,44 S net=rfchain/engs
+e ~rfchain/engs|rfchain/gr1/lu0 underground-belt 114,38 S net=rfchain/engs ug=in
+e ~rfchain/engs|rfchain/gr1/lu1 underground-belt 114,43 S net=rfchain/engs ug=out
+e ~rfchain/engs|rfchain/gr1/rb0 transport-belt 33,43 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb1 transport-belt 34,43 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb2 transport-belt 35,43 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb3 transport-belt 42,43 S net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb4 transport-belt 42,44 S net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb5 transport-belt 42,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb6 transport-belt 43,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb7 transport-belt 44,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb8 transport-belt 45,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb9 transport-belt 46,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb10 transport-belt 47,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb11 transport-belt 48,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb12 transport-belt 49,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb13 transport-belt 50,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb14 transport-belt 51,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb15 transport-belt 52,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb16 transport-belt 53,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb17 transport-belt 54,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb18 transport-belt 55,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb19 transport-belt 56,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb20 transport-belt 57,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb21 transport-belt 58,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb22 transport-belt 59,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb23 transport-belt 60,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb24 transport-belt 61,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb25 transport-belt 62,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb26 transport-belt 63,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb27 transport-belt 64,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb28 transport-belt 65,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb29 transport-belt 66,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb30 transport-belt 67,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb31 transport-belt 68,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb32 transport-belt 69,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb33 transport-belt 70,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb34 transport-belt 71,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb35 transport-belt 72,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb36 transport-belt 73,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb37 transport-belt 74,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb38 transport-belt 75,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb39 transport-belt 76,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb40 transport-belt 77,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb41 transport-belt 78,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb42 transport-belt 79,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb43 transport-belt 80,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb44 transport-belt 81,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb45 transport-belt 82,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb46 transport-belt 83,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb47 transport-belt 84,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb48 transport-belt 85,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb49 transport-belt 86,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb50 transport-belt 87,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb51 transport-belt 88,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb52 transport-belt 89,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb53 transport-belt 90,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb54 transport-belt 91,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb55 transport-belt 98,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb56 transport-belt 99,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb57 transport-belt 100,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb58 transport-belt 101,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb59 transport-belt 102,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb60 transport-belt 103,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb61 transport-belt 104,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb62 transport-belt 105,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb63 transport-belt 106,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb64 transport-belt 107,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb65 transport-belt 108,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb66 transport-belt 109,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb67 transport-belt 110,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb68 transport-belt 111,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb69 transport-belt 112,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/rb70 transport-belt 113,45 E net=rfchain/gr1
+e ~rfchain/engs|rfchain/gr1/ru0 underground-belt 33,38 S net=rfchain/gr1 ug=in
+e ~rfchain/engs|rfchain/gr1/ru1 underground-belt 33,42 S net=rfchain/gr1 ug=out
+e ~rfchain/engs|rfchain/gr1/ru2 underground-belt 36,43 E net=rfchain/gr1 ug=in
+e ~rfchain/engs|rfchain/gr1/ru3 underground-belt 41,43 E net=rfchain/gr1 ug=out
+e ~rfchain/engs|rfchain/gr1/ru4 underground-belt 92,45 E net=rfchain/gr1 ug=in
+e ~rfchain/engs|rfchain/gr1/ru5 underground-belt 97,45 E net=rfchain/gr1 ug=out
+e ~rfchain/engs|rfchain/gr1/u0 underground-belt 124,43 N net=rfchain/engs|rfchain/gr1 ug=in
+e ~rfchain/engs|rfchain/gr1/u1 underground-belt 124,38 N net=rfchain/engs|rfchain/gr1 ug=out
+e ~rfchain/engs|rfchain/gr1/z0 transport-belt 42,42 S net=rfchain/gr1
+e ~rfchain/fe2|rfchain/cu2/b0 transport-belt 63,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b1 transport-belt 64,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b2 transport-belt 65,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b3 transport-belt 66,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b4 transport-belt 67,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b5 transport-belt 68,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b6 transport-belt 69,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b7 transport-belt 70,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b8 transport-belt 71,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b9 transport-belt 72,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b10 transport-belt 73,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b11 transport-belt 74,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b12 transport-belt 75,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b13 transport-belt 76,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b14 transport-belt 77,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b15 transport-belt 78,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b16 transport-belt 79,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b17 transport-belt 80,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b18 transport-belt 81,42 N net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b19 transport-belt 81,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b20 transport-belt 88,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b21 transport-belt 89,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b22 transport-belt 90,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b23 transport-belt 91,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b24 transport-belt 92,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b25 transport-belt 93,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b26 transport-belt 94,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b27 transport-belt 95,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b28 transport-belt 102,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b29 transport-belt 103,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b30 transport-belt 104,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b31 transport-belt 105,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b32 transport-belt 106,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b33 transport-belt 107,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b34 transport-belt 108,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b35 transport-belt 109,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b36 transport-belt 110,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b37 transport-belt 111,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b38 transport-belt 112,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b39 transport-belt 113,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b40 transport-belt 114,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b41 transport-belt 115,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b42 transport-belt 116,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b43 transport-belt 117,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b44 transport-belt 118,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b45 transport-belt 119,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b46 transport-belt 120,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b47 transport-belt 121,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b48 transport-belt 122,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b49 transport-belt 123,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b50 transport-belt 124,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b51 transport-belt 125,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b52 transport-belt 126,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b53 transport-belt 127,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b54 transport-belt 128,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b55 transport-belt 129,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b56 transport-belt 130,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b57 transport-belt 131,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b58 transport-belt 132,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b59 transport-belt 133,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b60 transport-belt 134,41 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b61 transport-belt 135,41 N net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b62 transport-belt 135,40 N net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b63 transport-belt 135,39 N net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/b64 transport-belt 135,38 N net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/lu0 underground-belt 63,38 S net=rfchain/fe2 ug=in
+e ~rfchain/fe2|rfchain/cu2/lu1 underground-belt 63,41 S net=rfchain/fe2 ug=out
+e ~rfchain/fe2|rfchain/cu2/rb0 transport-belt 53,42 E net=rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/rb1 transport-belt 54,42 E net=rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/rb2 transport-belt 55,42 E net=rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/rb3 transport-belt 56,42 N net=rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/rb4 transport-belt 56,41 E net=rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/rb5 transport-belt 57,41 E net=rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/rb6 transport-belt 58,41 E net=rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/rb7 transport-belt 59,41 E net=rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/rb8 transport-belt 60,41 E net=rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/rb9 transport-belt 61,41 E net=rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/rb10 transport-belt 62,41 S net=rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/ru0 underground-belt 53,38 S net=rfchain/cu2 ug=in
+e ~rfchain/fe2|rfchain/cu2/ru1 underground-belt 53,41 S net=rfchain/cu2 ug=out
+e ~rfchain/fe2|rfchain/cu2/u0 underground-belt 82,41 E net=rfchain/fe2|rfchain/cu2 ug=in
+e ~rfchain/fe2|rfchain/cu2/u1 underground-belt 87,41 E net=rfchain/fe2|rfchain/cu2 ug=out
+e ~rfchain/fe2|rfchain/cu2/u2 underground-belt 96,41 E net=rfchain/fe2|rfchain/cu2 ug=in
+e ~rfchain/fe2|rfchain/cu2/u3 underground-belt 101,41 E net=rfchain/fe2|rfchain/cu2 ug=out
+e ~rfchain/fe2|rfchain/cu2/z0 transport-belt 62,42 E net=rfchain/fe2|rfchain/cu2
+e ~rfchain/fe2|rfchain/cu2/z1 transport-belt 55,41 E net=rfchain/cu2
+e ~rfchain/fe3|rfchain/st1/b0 transport-belt 94,43 E net=rfchain/fe3|rfchain/st1
+e ~rfchain/fe3|rfchain/st1/b1 transport-belt 95,43 E net=rfchain/fe3|rfchain/st1
+e ~rfchain/fe3|rfchain/st1/b2 transport-belt 96,43 E net=rfchain/fe3|rfchain/st1
+e ~rfchain/fe3|rfchain/st1/b3 transport-belt 97,43 E net=rfchain/fe3|rfchain/st1
+e ~rfchain/fe3|rfchain/st1/b4 transport-belt 98,43 E net=rfchain/fe3|rfchain/st1
+e ~rfchain/fe3|rfchain/st1/b5 transport-belt 99,43 E net=rfchain/fe3|rfchain/st1
+e ~rfchain/fe3|rfchain/st1/b6 transport-belt 100,43 N net=rfchain/fe3|rfchain/st1
+e ~rfchain/fe3|rfchain/st1/b7 transport-belt 100,38 E net=rfchain/fe3|rfchain/st1
+e ~rfchain/fe3|rfchain/st1/b8 transport-belt 107,38 N net=rfchain/fe3|rfchain/st1
+e ~rfchain/fe3|rfchain/st1/lb0 transport-belt 73,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb1 transport-belt 74,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb2 transport-belt 75,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb3 transport-belt 82,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb4 transport-belt 83,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb5 transport-belt 84,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb6 transport-belt 85,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb7 transport-belt 86,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb8 transport-belt 87,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb9 transport-belt 88,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb10 transport-belt 89,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb11 transport-belt 90,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb12 transport-belt 91,44 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb13 transport-belt 92,44 N net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb14 transport-belt 92,43 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lb15 transport-belt 93,43 E net=rfchain/fe3
+e ~rfchain/fe3|rfchain/st1/lu0 underground-belt 76,44 E net=rfchain/fe3 ug=in
+e ~rfchain/fe3|rfchain/st1/lu1 underground-belt 81,44 E net=rfchain/fe3 ug=out
+e ~rfchain/fe3|rfchain/st1/lu2 underground-belt 73,38 S net=rfchain/fe3 ug=in
+e ~rfchain/fe3|rfchain/st1/lu3 underground-belt 73,43 S net=rfchain/fe3 ug=out
+e ~rfchain/fe3|rfchain/st1/rb0 transport-belt 93,38 S net=rfchain/st1
+e ~rfchain/fe3|rfchain/st1/rb1 transport-belt 93,45 E net=rfchain/st1
+e ~rfchain/fe3|rfchain/st1/rb2 transport-belt 94,45 N net=rfchain/st1
+e ~rfchain/fe3|rfchain/st1/rb3 transport-belt 94,44 N net=rfchain/st1
+e ~rfchain/fe3|rfchain/st1/ru0 underground-belt 93,39 S net=rfchain/st1 ug=in
+e ~rfchain/fe3|rfchain/st1/ru1 underground-belt 93,44 S net=rfchain/st1 ug=out
+e ~rfchain/fe3|rfchain/st1/u0 underground-belt 100,42 N net=rfchain/fe3|rfchain/st1 ug=in
+e ~rfchain/fe3|rfchain/st1/u1 underground-belt 100,39 N net=rfchain/fe3|rfchain/st1 ug=out
+e ~rfchain/fe3|rfchain/st1/u2 underground-belt 101,38 E net=rfchain/fe3|rfchain/st1 ug=in
+e ~rfchain/fe3|rfchain/st1/u3 underground-belt 106,38 E net=rfchain/fe3|rfchain/st1 ug=out
+e ~rfchain/fe3|rfchain/st1/z0 transport-belt 72,44 E net=rfchain/fe3
+e ~rfchain/fe/b0 transport-belt 17,55 N net=rfchain/fe
+e ~rfchain/fe/b1 transport-belt 17,54 N net=rfchain/fe
+e ~rfchain/fe/b2 transport-belt 17,53 N net=rfchain/fe
+e ~rfchain/fe/b3 transport-belt 17,52 N net=rfchain/fe
+e ~rfchain/fe/b4 transport-belt 17,51 N net=rfchain/fe
+e ~rfchain/fe/b5 transport-belt 17,50 N net=rfchain/fe
+e ~rfchain/fe/b6 transport-belt 17,49 N net=rfchain/fe
+e ~rfchain/fe/b7 transport-belt 17,48 N net=rfchain/fe
+e ~rfchain/fe/b8 transport-belt 17,47 N net=rfchain/fe
+e ~rfchain/fe/b9 transport-belt 17,46 N net=rfchain/fe
+e ~rfchain/fe/b10 transport-belt 17,44 N net=rfchain/fe
+e ~rfchain/fe/b11 transport-belt 18,44 E net=rfchain/fe
+e ~rfchain/fe/b12 transport-belt 19,44 E net=rfchain/fe
+e ~rfchain/fe/b13 transport-belt 20,44 E net=rfchain/fe
+e ~rfchain/fe/b14 transport-belt 21,44 E net=rfchain/fe
+e ~rfchain/fe/b15 transport-belt 22,44 E net=rfchain/fe
+e ~rfchain/fe/b16 transport-belt 23,44 E net=rfchain/fe
+e ~rfchain/fe/b17 transport-belt 24,44 E net=rfchain/fe
+e ~rfchain/fe/b18 transport-belt 25,44 E net=rfchain/fe
+e ~rfchain/fe/b19 transport-belt 26,44 E net=rfchain/fe
+e ~rfchain/fe/b20 transport-belt 27,44 E net=rfchain/fe
+e ~rfchain/fe/b21 transport-belt 28,44 E net=rfchain/fe
+e ~rfchain/fe/b22 transport-belt 29,44 E net=rfchain/fe
+e ~rfchain/fe/b23 transport-belt 30,44 E net=rfchain/fe
+e ~rfchain/fe/b24 transport-belt 31,44 E net=rfchain/fe
+e ~rfchain/fe/b25 transport-belt 32,44 E net=rfchain/fe
+e ~rfchain/fe/b26 transport-belt 33,44 E net=rfchain/fe
+e ~rfchain/fe/b27 transport-belt 34,44 E net=rfchain/fe
+e ~rfchain/fe/b28 transport-belt 35,44 E net=rfchain/fe
+e ~rfchain/fe/b29 transport-belt 36,44 E net=rfchain/fe
+e ~rfchain/fe/b30 transport-belt 37,44 E net=rfchain/fe
+e ~rfchain/fe/b31 transport-belt 38,44 E net=rfchain/fe
+e ~rfchain/fe/b32 transport-belt 39,44 E net=rfchain/fe
+e ~rfchain/fe/b33 transport-belt 40,44 E net=rfchain/fe
+e ~rfchain/fe/b34 transport-belt 47,44 E net=rfchain/fe
+e ~rfchain/fe/b35 transport-belt 48,44 E net=rfchain/fe
+e ~rfchain/fe/b36 transport-belt 49,44 E net=rfchain/fe
+e ~rfchain/fe/b37 transport-belt 50,44 E net=rfchain/fe
+e ~rfchain/fe/b38 transport-belt 51,44 E net=rfchain/fe
+e ~rfchain/fe/b39 transport-belt 52,44 E net=rfchain/fe
+e ~rfchain/fe/b40 transport-belt 53,44 E net=rfchain/fe
+e ~rfchain/fe/b41 transport-belt 54,44 E net=rfchain/fe
+e ~rfchain/fe/b42 transport-belt 56,44 E net=rfchain/fe
+e ~rfchain/fe/b43 transport-belt 57,44 N net=rfchain/fe
+e ~rfchain/fe/b44 transport-belt 62,43 E net=rfchain/fe
+e ~rfchain/fe/b45 transport-belt 63,43 E net=rfchain/fe
+e ~rfchain/fe/b46 transport-belt 65,43 E net=rfchain/fe
+e ~rfchain/fe/b47 transport-belt 66,43 S net=rfchain/fe
+e ~rfchain/fe/b48 transport-belt 66,44 E net=rfchain/fe
+e ~rfchain/fe/b49 transport-belt 67,44 N net=rfchain/fe
+e ~rfchain/fe/b50 transport-belt 71,44 N net=rfchain/fe
+e ~rfchain/fe/b51 transport-belt 71,38 E net=rfchain/fe
+e ~rfchain/fe/b52 transport-belt 77,38 N net=rfchain/fe
+e ~rfchain/fe/s0 splitter 18,45 N net=rfchain/fe
+e ~rfchain/fe/s1 splitter 55,44 E net=rfchain/fe
+e ~rfchain/fe/s2 splitter 64,44 E net=rfchain/fe
+e ~rfchain/fe/u0 underground-belt 17,43 N net=rfchain/fe ug=in
+e ~rfchain/fe/u1 underground-belt 17,38 N net=rfchain/fe ug=out
+e ~rfchain/fe/u2 underground-belt 41,44 E net=rfchain/fe ug=in
+e ~rfchain/fe/u3 underground-belt 46,44 E net=rfchain/fe ug=out
+e ~rfchain/fe/u4 underground-belt 57,43 N net=rfchain/fe ug=in
+e ~rfchain/fe/u5 underground-belt 57,38 N net=rfchain/fe ug=out
+e ~rfchain/fe/u6 underground-belt 56,43 E net=rfchain/fe ug=in
+e ~rfchain/fe/u7 underground-belt 61,43 E net=rfchain/fe ug=out
+e ~rfchain/fe/u8 underground-belt 67,43 N net=rfchain/fe ug=in
+e ~rfchain/fe/u9 underground-belt 67,38 N net=rfchain/fe ug=out
+e ~rfchain/fe/u10 underground-belt 65,44 E net=rfchain/fe ug=in
+e ~rfchain/fe/u11 underground-belt 70,44 E net=rfchain/fe ug=out
+e ~rfchain/fe/u12 underground-belt 71,43 N net=rfchain/fe ug=in
+e ~rfchain/fe/u13 underground-belt 71,39 N net=rfchain/fe ug=out
+e ~rfchain/fe/u14 underground-belt 72,38 E net=rfchain/fe ug=in
+e ~rfchain/fe/u15 underground-belt 76,38 E net=rfchain/fe ug=out
+e ~rfchain/fea/0/o/b0 transport-belt 17,37 N net=rfchain/fea/0/o
+e ~rfchain/fea/0/o/b1 transport-belt 17,36 N net=rfchain/fea/0/o
+e ~rfchain/fea/0/o/b2 transport-belt 17,35 N net=rfchain/fea/0/o
+e ~rfchain/fea/0/o/i0 inserter 18,37 W net=rfchain/fea/0/o
+e ~rfchain/fea/0/p/b0 transport-belt 23,35 S net=rfchain/fea/0/p
+e ~rfchain/fea/0/p/b1 transport-belt 23,36 S net=rfchain/fea/0/p
+e ~rfchain/fea/0/p/b2 transport-belt 23,37 S net=rfchain/fea/0/p
+e ~rfchain/fea/0/p/i0 inserter 22,35 W net=rfchain/fea/0/p
+e ~rfchain/fea/1/o/b0 transport-belt 17,34 N net=rfchain/fea/1/o
+e ~rfchain/fea/1/o/b1 transport-belt 17,33 N net=rfchain/fea/1/o
+e ~rfchain/fea/1/o/b2 transport-belt 17,32 N net=rfchain/fea/1/o
+e ~rfchain/fea/1/o/i0 inserter 18,34 W net=rfchain/fea/1/o
+e ~rfchain/fea/1/p/b0 transport-belt 23,32 S net=rfchain/fea/1/p
+e ~rfchain/fea/1/p/b1 transport-belt 23,33 S net=rfchain/fea/1/p
+e ~rfchain/fea/1/p/b2 transport-belt 23,34 S net=rfchain/fea/1/p
+e ~rfchain/fea/1/p/i0 inserter 22,32 W net=rfchain/fea/1/p
+e ~rfchain/feb/0/o/b0 transport-belt 57,37 N net=rfchain/feb/0/o
+e ~rfchain/feb/0/o/b1 transport-belt 57,36 N net=rfchain/feb/0/o
+e ~rfchain/feb/0/o/b2 transport-belt 57,35 N net=rfchain/feb/0/o
+e ~rfchain/feb/0/o/i0 inserter 58,37 W net=rfchain/feb/0/o
+e ~rfchain/feb/0/p/b0 transport-belt 63,35 S net=rfchain/feb/0/p
+e ~rfchain/feb/0/p/b1 transport-belt 63,36 S net=rfchain/feb/0/p
+e ~rfchain/feb/0/p/b2 transport-belt 63,37 S net=rfchain/feb/0/p
+e ~rfchain/feb/0/p/i0 inserter 62,35 W net=rfchain/feb/0/p
+e ~rfchain/fec/0/o/b0 transport-belt 67,37 N net=rfchain/fec/0/o
+e ~rfchain/fec/0/o/b1 transport-belt 67,36 N net=rfchain/fec/0/o
+e ~rfchain/fec/0/o/b2 transport-belt 67,35 N net=rfchain/fec/0/o
+e ~rfchain/fec/0/o/i0 inserter 68,37 W net=rfchain/fec/0/o
+e ~rfchain/fec/0/p/b0 transport-belt 73,35 S net=rfchain/fec/0/p
+e ~rfchain/fec/0/p/b1 transport-belt 73,36 S net=rfchain/fec/0/p
+e ~rfchain/fec/0/p/b2 transport-belt 73,37 S net=rfchain/fec/0/p
+e ~rfchain/fec/0/p/i0 inserter 72,35 W net=rfchain/fec/0/p
+e ~rfchain/fed/0/o/b0 transport-belt 77,37 N net=rfchain/fed/0/o
+e ~rfchain/fed/0/o/b1 transport-belt 77,36 N net=rfchain/fed/0/o
+e ~rfchain/fed/0/o/b2 transport-belt 77,35 N net=rfchain/fed/0/o
+e ~rfchain/fed/0/o/i0 inserter 78,37 W net=rfchain/fed/0/o
+e ~rfchain/fed/0/p/b0 transport-belt 83,35 S net=rfchain/fed/0/p
+e ~rfchain/fed/0/p/b1 transport-belt 83,36 S net=rfchain/fed/0/p
+e ~rfchain/fed/0/p/b2 transport-belt 83,37 S net=rfchain/fed/0/p
+e ~rfchain/fed/0/p/i0 inserter 82,35 W net=rfchain/fed/0/p
+e ~rfchain/fed/1/o/b0 transport-belt 77,34 N net=rfchain/fed/1/o
+e ~rfchain/fed/1/o/b1 transport-belt 77,33 N net=rfchain/fed/1/o
+e ~rfchain/fed/1/o/b2 transport-belt 77,32 N net=rfchain/fed/1/o
+e ~rfchain/fed/1/o/i0 inserter 78,34 W net=rfchain/fed/1/o
+e ~rfchain/fed/1/p/b0 transport-belt 83,32 S net=rfchain/fed/1/p
+e ~rfchain/fed/1/p/b1 transport-belt 83,33 S net=rfchain/fed/1/p
+e ~rfchain/fed/1/p/b2 transport-belt 83,34 S net=rfchain/fed/1/p
+e ~rfchain/fed/1/p/i0 inserter 82,32 W net=rfchain/fed/1/p
+e ~rfchain/fed/2/o/b0 transport-belt 77,31 N net=rfchain/fed/2/o
+e ~rfchain/fed/2/o/b1 transport-belt 77,30 N net=rfchain/fed/2/o
+e ~rfchain/fed/2/o/b2 transport-belt 77,29 N net=rfchain/fed/2/o
+e ~rfchain/fed/2/o/i0 inserter 78,31 W net=rfchain/fed/2/o
+e ~rfchain/fed/2/p/b0 transport-belt 83,29 S net=rfchain/fed/2/p
+e ~rfchain/fed/2/p/b1 transport-belt 83,30 S net=rfchain/fed/2/p
+e ~rfchain/fed/2/p/b2 transport-belt 83,31 S net=rfchain/fed/2/p
+e ~rfchain/fed/2/p/i0 inserter 82,29 W net=rfchain/fed/2/p
+e ~rfchain/fr/0/e|rfchain/fr/0/t/b0 transport-belt 144,37 N net=rfchain/fr/0/e|rfchain/fr/0/t
+e ~rfchain/fr/0/e|rfchain/fr/0/t/b1 transport-belt 144,36 N net=rfchain/fr/0/e|rfchain/fr/0/t
+e ~rfchain/fr/0/e|rfchain/fr/0/t/b2 transport-belt 144,35 N net=rfchain/fr/0/e|rfchain/fr/0/t
+e ~rfchain/fr/0/e|rfchain/fr/0/t/b3 transport-belt 144,34 N net=rfchain/fr/0/e|rfchain/fr/0/t
+e ~rfchain/fr/0/e|rfchain/fr/0/t/i0 inserter 145,36 W net=rfchain/fr/0/e+rfchain/fr/0/t
+e ~rfchain/fr/0/o/b0 transport-belt 151,37 N net=rfchain/fr/0/o
+e ~rfchain/fr/0/o/b1 transport-belt 151,36 N net=rfchain/fr/0/o
+e ~rfchain/fr/0/o/b2 transport-belt 151,35 N net=rfchain/fr/0/o
+e ~rfchain/fr/0/o/b3 transport-belt 151,34 N net=rfchain/fr/0/o
+e ~rfchain/fr/0/o/i0 long-handed-inserter 149,34 W net=rfchain/fr/0/o
+e ~rfchain/fr/0/s|rfchain/fr/0/g/b0 transport-belt 150,37 N net=rfchain/fr/0/s|rfchain/fr/0/g
+e ~rfchain/fr/0/s|rfchain/fr/0/g/b1 transport-belt 150,36 N net=rfchain/fr/0/s|rfchain/fr/0/g
+e ~rfchain/fr/0/s|rfchain/fr/0/g/b2 transport-belt 150,35 N net=rfchain/fr/0/s|rfchain/fr/0/g
+e ~rfchain/fr/0/s|rfchain/fr/0/g/b3 transport-belt 150,34 N net=rfchain/fr/0/s|rfchain/fr/0/g
+e ~rfchain/fr/0/s|rfchain/fr/0/g/i0 inserter 149,36 E net=rfchain/fr/0/s+rfchain/fr/0/g
+e ~rfchain/fr/1/e|rfchain/fr/1/t/b0 transport-belt 144,33 N net=rfchain/fr/1/e|rfchain/fr/1/t
+e ~rfchain/fr/1/e|rfchain/fr/1/t/b1 transport-belt 144,32 N net=rfchain/fr/1/e|rfchain/fr/1/t
+e ~rfchain/fr/1/e|rfchain/fr/1/t/b2 transport-belt 144,31 N net=rfchain/fr/1/e|rfchain/fr/1/t
+e ~rfchain/fr/1/e|rfchain/fr/1/t/b3 transport-belt 144,30 N net=rfchain/fr/1/e|rfchain/fr/1/t
+e ~rfchain/fr/1/e|rfchain/fr/1/t/i0 inserter 145,32 W net=rfchain/fr/1/e+rfchain/fr/1/t
+e ~rfchain/fr/1/o/b0 transport-belt 151,33 N net=rfchain/fr/1/o
+e ~rfchain/fr/1/o/b1 transport-belt 151,32 N net=rfchain/fr/1/o
+e ~rfchain/fr/1/o/b2 transport-belt 151,31 N net=rfchain/fr/1/o
+e ~rfchain/fr/1/o/b3 transport-belt 151,30 N net=rfchain/fr/1/o
+e ~rfchain/fr/1/o/i0 long-handed-inserter 149,30 W net=rfchain/fr/1/o
+e ~rfchain/fr/1/s|rfchain/fr/1/g/b0 transport-belt 150,33 N net=rfchain/fr/1/s|rfchain/fr/1/g
+e ~rfchain/fr/1/s|rfchain/fr/1/g/b1 transport-belt 150,32 N net=rfchain/fr/1/s|rfchain/fr/1/g
+e ~rfchain/fr/1/s|rfchain/fr/1/g/b2 transport-belt 150,31 N net=rfchain/fr/1/s|rfchain/fr/1/g
+e ~rfchain/fr/1/s|rfchain/fr/1/g/b3 transport-belt 150,30 N net=rfchain/fr/1/s|rfchain/fr/1/g
+e ~rfchain/fr/1/s|rfchain/fr/1/g/i0 inserter 149,32 E net=rfchain/fr/1/s+rfchain/fr/1/g
+e ~rfchain/fr/2/e|rfchain/fr/2/t/b0 transport-belt 144,29 N net=rfchain/fr/2/e|rfchain/fr/2/t
+e ~rfchain/fr/2/e|rfchain/fr/2/t/b1 transport-belt 144,28 N net=rfchain/fr/2/e|rfchain/fr/2/t
+e ~rfchain/fr/2/e|rfchain/fr/2/t/b2 transport-belt 144,27 N net=rfchain/fr/2/e|rfchain/fr/2/t
+e ~rfchain/fr/2/e|rfchain/fr/2/t/b3 transport-belt 144,26 N net=rfchain/fr/2/e|rfchain/fr/2/t
+e ~rfchain/fr/2/e|rfchain/fr/2/t/i0 inserter 145,28 W net=rfchain/fr/2/e+rfchain/fr/2/t
+e ~rfchain/fr/2/o/b0 transport-belt 151,29 N net=rfchain/fr/2/o
+e ~rfchain/fr/2/o/b1 transport-belt 151,28 N net=rfchain/fr/2/o
+e ~rfchain/fr/2/o/b2 transport-belt 151,27 N net=rfchain/fr/2/o
+e ~rfchain/fr/2/o/b3 transport-belt 151,26 N net=rfchain/fr/2/o
+e ~rfchain/fr/2/o/i0 long-handed-inserter 149,26 W net=rfchain/fr/2/o
+e ~rfchain/fr/2/s|rfchain/fr/2/g/b0 transport-belt 150,29 N net=rfchain/fr/2/s|rfchain/fr/2/g
+e ~rfchain/fr/2/s|rfchain/fr/2/g/b1 transport-belt 150,28 N net=rfchain/fr/2/s|rfchain/fr/2/g
+e ~rfchain/fr/2/s|rfchain/fr/2/g/b2 transport-belt 150,27 N net=rfchain/fr/2/s|rfchain/fr/2/g
+e ~rfchain/fr/2/s|rfchain/fr/2/g/b3 transport-belt 150,26 N net=rfchain/fr/2/s|rfchain/fr/2/g
+e ~rfchain/fr/2/s|rfchain/fr/2/g/i0 inserter 149,28 E net=rfchain/fr/2/s+rfchain/fr/2/g
+e ~rfchain/fr/3/e|rfchain/fr/3/t/b0 transport-belt 144,25 N net=rfchain/fr/3/e|rfchain/fr/3/t
+e ~rfchain/fr/3/e|rfchain/fr/3/t/b1 transport-belt 144,24 N net=rfchain/fr/3/e|rfchain/fr/3/t
+e ~rfchain/fr/3/e|rfchain/fr/3/t/b2 transport-belt 144,23 N net=rfchain/fr/3/e|rfchain/fr/3/t
+e ~rfchain/fr/3/e|rfchain/fr/3/t/b3 transport-belt 144,22 N net=rfchain/fr/3/e|rfchain/fr/3/t
+e ~rfchain/fr/3/e|rfchain/fr/3/t/i0 inserter 145,24 W net=rfchain/fr/3/e+rfchain/fr/3/t
+e ~rfchain/fr/3/o/b0 transport-belt 151,25 N net=rfchain/fr/3/o
+e ~rfchain/fr/3/o/b1 transport-belt 151,24 N net=rfchain/fr/3/o
+e ~rfchain/fr/3/o/b2 transport-belt 151,23 N net=rfchain/fr/3/o
+e ~rfchain/fr/3/o/b3 transport-belt 151,22 N net=rfchain/fr/3/o
+e ~rfchain/fr/3/o/i0 long-handed-inserter 149,22 W net=rfchain/fr/3/o
+e ~rfchain/fr/3/s|rfchain/fr/3/g/b0 transport-belt 150,25 N net=rfchain/fr/3/s|rfchain/fr/3/g
+e ~rfchain/fr/3/s|rfchain/fr/3/g/b1 transport-belt 150,24 N net=rfchain/fr/3/s|rfchain/fr/3/g
+e ~rfchain/fr/3/s|rfchain/fr/3/g/b2 transport-belt 150,23 N net=rfchain/fr/3/s|rfchain/fr/3/g
+e ~rfchain/fr/3/s|rfchain/fr/3/g/b3 transport-belt 150,22 N net=rfchain/fr/3/s|rfchain/fr/3/g
+e ~rfchain/fr/3/s|rfchain/fr/3/g/i0 inserter 149,24 E net=rfchain/fr/3/s+rfchain/fr/3/g
+e ~rfchain/fr/4/e|rfchain/fr/4/t/b0 transport-belt 144,21 N net=rfchain/fr/4/e|rfchain/fr/4/t
+e ~rfchain/fr/4/e|rfchain/fr/4/t/b1 transport-belt 144,20 N net=rfchain/fr/4/e|rfchain/fr/4/t
+e ~rfchain/fr/4/e|rfchain/fr/4/t/b2 transport-belt 144,19 N net=rfchain/fr/4/e|rfchain/fr/4/t
+e ~rfchain/fr/4/e|rfchain/fr/4/t/b3 transport-belt 144,18 N net=rfchain/fr/4/e|rfchain/fr/4/t
+e ~rfchain/fr/4/e|rfchain/fr/4/t/i0 inserter 145,20 W net=rfchain/fr/4/e+rfchain/fr/4/t
+e ~rfchain/fr/4/o/b0 transport-belt 151,21 N net=rfchain/fr/4/o
+e ~rfchain/fr/4/o/b1 transport-belt 151,20 N net=rfchain/fr/4/o
+e ~rfchain/fr/4/o/b2 transport-belt 151,19 N net=rfchain/fr/4/o
+e ~rfchain/fr/4/o/b3 transport-belt 151,18 N net=rfchain/fr/4/o
+e ~rfchain/fr/4/o/i0 long-handed-inserter 149,18 W net=rfchain/fr/4/o
+e ~rfchain/fr/4/s|rfchain/fr/4/g/b0 transport-belt 150,21 N net=rfchain/fr/4/s|rfchain/fr/4/g
+e ~rfchain/fr/4/s|rfchain/fr/4/g/b1 transport-belt 150,20 N net=rfchain/fr/4/s|rfchain/fr/4/g
+e ~rfchain/fr/4/s|rfchain/fr/4/g/b2 transport-belt 150,19 N net=rfchain/fr/4/s|rfchain/fr/4/g
+e ~rfchain/fr/4/s|rfchain/fr/4/g/b3 transport-belt 150,18 N net=rfchain/fr/4/s|rfchain/fr/4/g
+e ~rfchain/fr/4/s|rfchain/fr/4/g/i0 inserter 149,20 E net=rfchain/fr/4/s+rfchain/fr/4/g
+e ~rfchain/fr/5/e|rfchain/fr/5/t/b0 transport-belt 144,17 N net=rfchain/fr/5/e|rfchain/fr/5/t
+e ~rfchain/fr/5/e|rfchain/fr/5/t/b1 transport-belt 144,16 N net=rfchain/fr/5/e|rfchain/fr/5/t
+e ~rfchain/fr/5/e|rfchain/fr/5/t/b2 transport-belt 144,15 N net=rfchain/fr/5/e|rfchain/fr/5/t
+e ~rfchain/fr/5/e|rfchain/fr/5/t/b3 transport-belt 144,14 N net=rfchain/fr/5/e|rfchain/fr/5/t
+e ~rfchain/fr/5/e|rfchain/fr/5/t/i0 inserter 145,16 W net=rfchain/fr/5/e+rfchain/fr/5/t
+e ~rfchain/fr/5/o/b0 transport-belt 151,17 N net=rfchain/fr/5/o
+e ~rfchain/fr/5/o/b1 transport-belt 151,16 N net=rfchain/fr/5/o
+e ~rfchain/fr/5/o/b2 transport-belt 151,15 N net=rfchain/fr/5/o
+e ~rfchain/fr/5/o/b3 transport-belt 151,14 N net=rfchain/fr/5/o
+e ~rfchain/fr/5/o/i0 long-handed-inserter 149,14 W net=rfchain/fr/5/o
+e ~rfchain/fr/5/s|rfchain/fr/5/g/b0 transport-belt 150,17 N net=rfchain/fr/5/s|rfchain/fr/5/g
+e ~rfchain/fr/5/s|rfchain/fr/5/g/b1 transport-belt 150,16 N net=rfchain/fr/5/s|rfchain/fr/5/g
+e ~rfchain/fr/5/s|rfchain/fr/5/g/b2 transport-belt 150,15 N net=rfchain/fr/5/s|rfchain/fr/5/g
+e ~rfchain/fr/5/s|rfchain/fr/5/g/b3 transport-belt 150,14 N net=rfchain/fr/5/s|rfchain/fr/5/g
+e ~rfchain/fr/5/s|rfchain/fr/5/g/i0 inserter 149,16 E net=rfchain/fr/5/s+rfchain/fr/5/g
+e ~rfchain/fs/b0 transport-belt 83,38 E net=rfchain/fs
+e ~rfchain/fs/b1 transport-belt 84,38 E net=rfchain/fs
+e ~rfchain/fs/b2 transport-belt 85,38 E net=rfchain/fs
+e ~rfchain/fs/b3 transport-belt 87,38 N net=rfchain/fs
+e ~rfchain/fs/b4 transport-belt 87,39 E net=rfchain/fs
+e ~rfchain/fs/b5 transport-belt 88,39 N net=rfchain/fs
+e ~rfchain/fs/b6 transport-belt 88,38 E net=rfchain/fs
+e ~rfchain/fs/b7 transport-belt 95,38 E net=rfchain/fs
+e ~rfchain/fs/b8 transport-belt 96,38 E net=rfchain/fs
+e ~rfchain/fs/b9 transport-belt 97,38 N net=rfchain/fs
+e ~rfchain/fs/s0 splitter 86,39 E net=rfchain/fs
+e ~rfchain/fs/u0 underground-belt 89,38 E net=rfchain/fs ug=in
+e ~rfchain/fs/u1 underground-belt 94,38 E net=rfchain/fs ug=out
+e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b0 transport-belt 27,37 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
+e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b1 transport-belt 27,36 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
+e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b2 transport-belt 27,35 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
+e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b3 transport-belt 27,34 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
+e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b4 transport-belt 27,33 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
+e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b5 transport-belt 27,32 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
+e ~rfchain/g1/0/cu|rfchain/g1/0/fe/b6 transport-belt 27,31 N net=rfchain/g1/0/cu|rfchain/g1/0/fe
+e ~rfchain/g1/0/cu|rfchain/g1/0/fe/i0 fast-inserter 28,37 W net=rfchain/g1/0/cu+rfchain/g1/0/fe
+e ~rfchain/g1/0/cu|rfchain/g1/0/fe/i1 fast-inserter 28,33 W net=rfchain/g1/0/cu+rfchain/g1/0/fe
+e ~rfchain/g1/0/k/i0 bulk-inserter 29,34 N net=rfchain/g1/0/k
+e ~rfchain/g1/0/o/b0 transport-belt 33,31 S net=rfchain/g1/0/o
+e ~rfchain/g1/0/o/b1 transport-belt 33,32 S net=rfchain/g1/0/o
+e ~rfchain/g1/0/o/b2 transport-belt 33,33 S net=rfchain/g1/0/o
+e ~rfchain/g1/0/o/b3 transport-belt 33,34 S net=rfchain/g1/0/o
+e ~rfchain/g1/0/o/b4 transport-belt 33,35 S net=rfchain/g1/0/o
+e ~rfchain/g1/0/o/b5 transport-belt 33,36 S net=rfchain/g1/0/o
+e ~rfchain/g1/0/o/b6 transport-belt 33,37 S net=rfchain/g1/0/o
+e ~rfchain/g1/0/o/i0 inserter 32,35 W net=rfchain/g1/0/o
+e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b0 transport-belt 37,37 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
+e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b1 transport-belt 37,36 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
+e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b2 transport-belt 37,35 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
+e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b3 transport-belt 37,34 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
+e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b4 transport-belt 37,33 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
+e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b5 transport-belt 37,32 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
+e ~rfchain/g2/0/cu|rfchain/g2/0/fe/b6 transport-belt 37,31 N net=rfchain/g2/0/cu|rfchain/g2/0/fe
+e ~rfchain/g2/0/cu|rfchain/g2/0/fe/i0 fast-inserter 38,37 W net=rfchain/g2/0/cu+rfchain/g2/0/fe
+e ~rfchain/g2/0/cu|rfchain/g2/0/fe/i1 fast-inserter 38,33 W net=rfchain/g2/0/cu+rfchain/g2/0/fe
+e ~rfchain/g2/0/k/i0 bulk-inserter 39,34 N net=rfchain/g2/0/k
+e ~rfchain/g2/0/o/b0 transport-belt 43,31 S net=rfchain/g2/0/o
+e ~rfchain/g2/0/o/b1 transport-belt 43,32 S net=rfchain/g2/0/o
+e ~rfchain/g2/0/o/b2 transport-belt 43,33 S net=rfchain/g2/0/o
+e ~rfchain/g2/0/o/b3 transport-belt 43,34 S net=rfchain/g2/0/o
+e ~rfchain/g2/0/o/b4 transport-belt 43,35 S net=rfchain/g2/0/o
+e ~rfchain/g2/0/o/b5 transport-belt 43,36 S net=rfchain/g2/0/o
+e ~rfchain/g2/0/o/b6 transport-belt 43,37 S net=rfchain/g2/0/o
+e ~rfchain/g2/0/o/i0 fast-inserter 42,35 W net=rfchain/g2/0/o
+e ~rfchain/lube/g0 pipe-to-ground 118,38 N net=rfchain/lube
+e ~rfchain/lube/g1 pipe-to-ground 118,48 S net=rfchain/lube
+e ~rfchain/lube/g2 pipe-to-ground 118,49 N net=rfchain/lube
+e ~rfchain/lube/g3 pipe-to-ground 118,54 S net=rfchain/lube
+e ~rfchain/lube/p0 pipe 118,55 net=rfchain/lube
+e ~rfchain/out/b0 transport-belt 151,13 E net=rfchain/out
+e ~rfchain/out/b1 transport-belt 152,13 E net=rfchain/out
+e ~rfchain/out/b2 transport-belt 153,13 S net=rfchain/out
+e ~rfchain/out/b3 transport-belt 153,14 S net=rfchain/out
+e ~rfchain/out/b4 transport-belt 153,15 S net=rfchain/out
+e ~rfchain/out/b5 transport-belt 153,16 S net=rfchain/out
+e ~rfchain/out/b6 transport-belt 153,17 S net=rfchain/out
+e ~rfchain/out/b7 transport-belt 153,18 S net=rfchain/out
+e ~rfchain/out/b8 transport-belt 153,19 S net=rfchain/out
+e ~rfchain/out/b9 transport-belt 153,20 S net=rfchain/out
+e ~rfchain/out/b10 transport-belt 153,21 S net=rfchain/out
+e ~rfchain/out/b11 transport-belt 153,22 S net=rfchain/out
+e ~rfchain/out/b12 transport-belt 153,23 S net=rfchain/out
+e ~rfchain/out/b13 transport-belt 153,24 S net=rfchain/out
+e ~rfchain/out/b14 transport-belt 153,25 S net=rfchain/out
+e ~rfchain/out/b15 transport-belt 153,26 S net=rfchain/out
+e ~rfchain/out/b16 transport-belt 153,27 S net=rfchain/out
+e ~rfchain/out/b17 transport-belt 153,28 S net=rfchain/out
+e ~rfchain/out/b18 transport-belt 153,29 S net=rfchain/out
+e ~rfchain/out/b19 transport-belt 153,30 S net=rfchain/out
+e ~rfchain/out/b20 transport-belt 153,31 S net=rfchain/out
+e ~rfchain/out/b21 transport-belt 153,32 S net=rfchain/out
+e ~rfchain/out/b22 transport-belt 153,33 S net=rfchain/out
+e ~rfchain/out/b23 transport-belt 153,34 S net=rfchain/out
+e ~rfchain/out/b24 transport-belt 153,35 S net=rfchain/out
+e ~rfchain/out/b25 transport-belt 153,36 S net=rfchain/out
+e ~rfchain/out/b26 transport-belt 153,37 S net=rfchain/out
+e ~rfchain/out/b27 transport-belt 153,38 S net=rfchain/out
+e ~rfchain/out/b28 transport-belt 153,39 S net=rfchain/out
+e ~rfchain/out/b29 transport-belt 153,40 S net=rfchain/out
+e ~rfchain/out/b30 transport-belt 153,41 S net=rfchain/out
+e ~rfchain/out/b31 transport-belt 153,42 S net=rfchain/out
+e ~rfchain/out/b32 transport-belt 153,43 S net=rfchain/out
+e ~rfchain/out/b33 transport-belt 153,44 S net=rfchain/out
+e ~rfchain/out/b34 transport-belt 153,45 S net=rfchain/out
+e ~rfchain/out/b35 transport-belt 153,46 S net=rfchain/out
+e ~rfchain/out/b36 transport-belt 153,47 S net=rfchain/out
+e ~rfchain/out/b37 transport-belt 153,48 S net=rfchain/out
+e ~rfchain/out/b38 transport-belt 153,49 S net=rfchain/out
+e ~rfchain/out/b39 transport-belt 153,50 S net=rfchain/out
+e ~rfchain/out/b40 transport-belt 153,51 S net=rfchain/out
+e ~rfchain/out/b41 transport-belt 153,52 S net=rfchain/out
+e ~rfchain/out/b42 transport-belt 153,53 S net=rfchain/out
+e ~rfchain/out/b43 transport-belt 153,54 S net=rfchain/out
+e ~rfchain/out/b44 transport-belt 153,55 S net=rfchain/out
+e ~rfchain/sa/0/o/b0 transport-belt 87,37 N net=rfchain/sa/0/o
+e ~rfchain/sa/0/o/b1 transport-belt 87,36 N net=rfchain/sa/0/o
+e ~rfchain/sa/0/o/b2 transport-belt 87,35 N net=rfchain/sa/0/o
+e ~rfchain/sa/0/o/i0 inserter 88,37 W net=rfchain/sa/0/o
+e ~rfchain/sa/0/p/b0 transport-belt 93,35 S net=rfchain/sa/0/p
+e ~rfchain/sa/0/p/b1 transport-belt 93,36 S net=rfchain/sa/0/p
+e ~rfchain/sa/0/p/b2 transport-belt 93,37 S net=rfchain/sa/0/p
+e ~rfchain/sa/0/p/i0 inserter 92,35 W net=rfchain/sa/0/p
+e ~rfchain/sa/1/o/b0 transport-belt 87,34 N net=rfchain/sa/1/o
+e ~rfchain/sa/1/o/b1 transport-belt 87,33 N net=rfchain/sa/1/o
+e ~rfchain/sa/1/o/b2 transport-belt 87,32 N net=rfchain/sa/1/o
+e ~rfchain/sa/1/o/i0 inserter 88,34 W net=rfchain/sa/1/o
+e ~rfchain/sa/1/p/b0 transport-belt 93,32 S net=rfchain/sa/1/p
+e ~rfchain/sa/1/p/b1 transport-belt 93,33 S net=rfchain/sa/1/p
+e ~rfchain/sa/1/p/b2 transport-belt 93,34 S net=rfchain/sa/1/p
+e ~rfchain/sa/1/p/i0 inserter 92,32 W net=rfchain/sa/1/p
+e ~rfchain/sb/0/o/b0 transport-belt 97,37 N net=rfchain/sb/0/o
+e ~rfchain/sb/0/o/b1 transport-belt 97,36 N net=rfchain/sb/0/o
+e ~rfchain/sb/0/o/b2 transport-belt 97,35 N net=rfchain/sb/0/o
+e ~rfchain/sb/0/o/i0 inserter 98,37 W net=rfchain/sb/0/o
+e ~rfchain/sb/0/p/b0 transport-belt 103,35 S net=rfchain/sb/0/p
+e ~rfchain/sb/0/p/b1 transport-belt 103,36 S net=rfchain/sb/0/p
+e ~rfchain/sb/0/p/b2 transport-belt 103,37 S net=rfchain/sb/0/p
+e ~rfchain/sb/0/p/i0 inserter 102,35 W net=rfchain/sb/0/p
+e ~rfchain/sb/1/o/b0 transport-belt 97,34 N net=rfchain/sb/1/o
+e ~rfchain/sb/1/o/b1 transport-belt 97,33 N net=rfchain/sb/1/o
+e ~rfchain/sb/1/o/b2 transport-belt 97,32 N net=rfchain/sb/1/o
+e ~rfchain/sb/1/o/i0 inserter 98,34 W net=rfchain/sb/1/o
+e ~rfchain/sb/1/p/b0 transport-belt 103,32 S net=rfchain/sb/1/p
+e ~rfchain/sb/1/p/b1 transport-belt 103,33 S net=rfchain/sb/1/p
+e ~rfchain/sb/1/p/b2 transport-belt 103,34 S net=rfchain/sb/1/p
+e ~rfchain/sb/1/p/i0 inserter 102,32 W net=rfchain/sb/1/p
+e ~rfchain/sb/2/o/b0 transport-belt 97,31 N net=rfchain/sb/2/o
+e ~rfchain/sb/2/o/b1 transport-belt 97,30 N net=rfchain/sb/2/o
+e ~rfchain/sb/2/o/b2 transport-belt 97,29 N net=rfchain/sb/2/o
+e ~rfchain/sb/2/o/i0 inserter 98,31 W net=rfchain/sb/2/o
+e ~rfchain/sb/2/p/b0 transport-belt 103,29 S net=rfchain/sb/2/p
+e ~rfchain/sb/2/p/b1 transport-belt 103,30 S net=rfchain/sb/2/p
+e ~rfchain/sb/2/p/b2 transport-belt 103,31 S net=rfchain/sb/2/p
+e ~rfchain/sb/2/p/i0 inserter 102,29 W net=rfchain/sb/2/p
+e ~rfchain/st2|rfchain/gr2/b0 transport-belt 103,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b1 transport-belt 104,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b2 transport-belt 105,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b3 transport-belt 106,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b4 transport-belt 107,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b5 transport-belt 108,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b6 transport-belt 109,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b7 transport-belt 110,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b8 transport-belt 111,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b9 transport-belt 112,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b10 transport-belt 113,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b11 transport-belt 114,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b12 transport-belt 115,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b13 transport-belt 116,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b14 transport-belt 117,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b15 transport-belt 118,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b16 transport-belt 119,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b17 transport-belt 120,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b18 transport-belt 121,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b19 transport-belt 122,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b20 transport-belt 123,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b21 transport-belt 124,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b22 transport-belt 125,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b23 transport-belt 126,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b24 transport-belt 127,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b25 transport-belt 128,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b26 transport-belt 129,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b27 transport-belt 130,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b28 transport-belt 131,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b29 transport-belt 132,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b30 transport-belt 133,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b31 transport-belt 140,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b32 transport-belt 141,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b33 transport-belt 142,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b34 transport-belt 143,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b35 transport-belt 144,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b36 transport-belt 145,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b37 transport-belt 146,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b38 transport-belt 147,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b39 transport-belt 148,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b40 transport-belt 149,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b41 transport-belt 150,39 N net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/b42 transport-belt 150,38 N net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/lb0 transport-belt 103,38 S net=rfchain/st2
+e ~rfchain/st2|rfchain/gr2/rb0 transport-belt 43,41 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb1 transport-belt 44,41 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb2 transport-belt 45,41 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb3 transport-belt 46,41 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb4 transport-belt 47,41 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb5 transport-belt 48,41 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb6 transport-belt 49,41 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb7 transport-belt 50,41 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb8 transport-belt 51,41 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb9 transport-belt 52,41 N net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb10 transport-belt 52,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb11 transport-belt 53,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb12 transport-belt 54,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb13 transport-belt 55,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb14 transport-belt 56,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb15 transport-belt 57,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb16 transport-belt 58,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb17 transport-belt 59,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb18 transport-belt 60,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb19 transport-belt 61,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb20 transport-belt 62,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb21 transport-belt 63,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb22 transport-belt 64,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb23 transport-belt 71,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb24 transport-belt 72,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb25 transport-belt 73,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb26 transport-belt 74,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb27 transport-belt 75,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb28 transport-belt 76,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb29 transport-belt 77,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb30 transport-belt 78,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb31 transport-belt 79,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb32 transport-belt 80,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb33 transport-belt 81,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb34 transport-belt 82,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb35 transport-belt 83,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb36 transport-belt 84,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb37 transport-belt 85,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb38 transport-belt 86,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb39 transport-belt 87,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb40 transport-belt 88,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb41 transport-belt 89,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb42 transport-belt 90,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb43 transport-belt 91,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb44 transport-belt 92,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb45 transport-belt 93,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb46 transport-belt 94,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb47 transport-belt 95,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb48 transport-belt 96,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb49 transport-belt 97,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb50 transport-belt 98,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb51 transport-belt 99,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb52 transport-belt 100,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb53 transport-belt 101,40 E net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/rb54 transport-belt 102,40 N net=rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/ru0 underground-belt 43,38 S net=rfchain/gr2 ug=in
+e ~rfchain/st2|rfchain/gr2/ru1 underground-belt 43,40 S net=rfchain/gr2 ug=out
+e ~rfchain/st2|rfchain/gr2/ru2 underground-belt 65,40 E net=rfchain/gr2 ug=in
+e ~rfchain/st2|rfchain/gr2/ru3 underground-belt 70,40 E net=rfchain/gr2 ug=out
+e ~rfchain/st2|rfchain/gr2/u0 underground-belt 134,39 E net=rfchain/st2|rfchain/gr2 ug=in
+e ~rfchain/st2|rfchain/gr2/u1 underground-belt 139,39 E net=rfchain/st2|rfchain/gr2 ug=out
+e ~rfchain/st2|rfchain/gr2/z0 transport-belt 102,39 E net=rfchain/st2|rfchain/gr2
+e ~rfchain/st2|rfchain/gr2/z1 transport-belt 51,40 E net=rfchain/gr2

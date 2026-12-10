@@ -1,4 +1,4 @@
-fkp 1 factory design
+fkp 2 factory design
 size 27x49
 inst box1 Chest provider=true rate=2.5 at 12,48 rot 0 sig c724e6c441
 inst box2 Chest provider=true rate=2.5 at 14,48 rot 0 sig c724e6c441
@@ -9,117 +9,117 @@ inst ore2 Chest item=iron-ore rate=2.5 requester=true at 6,48 rot 0 sig 61565a40
 inst ore3 Chest item=iron-ore rate=2.5 requester=true at 8,48 rot 0 sig 61565a40ca
 inst smelt SmelterArray n=24 recipe=iron-plate at 6,12 rot 0 sig 864f56f29d
 cover power power pole=medium-electric-pole
-e box1/c0 passive-provider-chest 12.5,48.5 rate=2.5 role=provider
-e box2/c0 passive-provider-chest 14.5,48.5 rate=2.5 role=provider
-e box3/c0 passive-provider-chest 16.5,48.5 rate=2.5 role=provider
-e coal1/c0 requester-chest 26.5,40.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":33,"index":1,"name":"coal","quality":"normal"}],"index":1}]}}' item=coal rate=0.54 role=requester
-e ore1/c0 requester-chest 4.5,48.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"iron-ore","quality":"normal"}],"index":1}]}}' item=iron-ore rate=2.5 role=requester
-e ore2/c0 requester-chest 6.5,48.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"iron-ore","quality":"normal"}],"index":1}]}}' item=iron-ore rate=2.5 role=requester
-e ore3/c0 requester-chest 8.5,48.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"iron-ore","quality":"normal"}],"index":1}]}}' item=iron-ore rate=2.5 role=requester
-e power/p0 medium-electric-pole 10.5,15.5
-e power/p1 medium-electric-pole 12.5,15.5
-e power/p2 medium-electric-pole 10.5,23.5
-e power/p3 medium-electric-pole 12.5,23.5
-e power/p4 medium-electric-pole 18.5,29.5
-e power/p5 medium-electric-pole 10.5,31.5
-e power/p6 medium-electric-pole 12.5,31.5
-e power/p7 medium-electric-pole 5.5,35.5
-e power/p8 medium-electric-pole 23.5,36.5
-e power/p9 medium-electric-pole 5.5,44.5
-e power/p10 medium-electric-pole 13.5,44.5
-e smelt/coal0b0 transport-belt 10.5,36.5 S net=fuel
-e smelt/coal0b1 transport-belt 11.5,36.5 W net=fuel
-e smelt/coal0s0 splitter 12.5,37 W net=fuel
-e smelt/coal0s1 splitter 10,37.5 S net=fuel
-e smelt/coal0u0 underground-belt 13.5,37.5 W net=fuel ug=out
-e smelt/coalin underground-belt 17.5,37.5 W net=fuel ug=in
-e smelt/f0 inserter 7.5,34.5 W net=ore_+fuel
-e smelt/f1 inserter 7.5,33.5 W net=ore_+fuel
-e smelt/f2 inserter 7.5,30.5 W net=ore_+fuel
-e smelt/f3 inserter 7.5,29.5 W net=ore_+fuel
-e smelt/f4 inserter 7.5,26.5 W net=ore_+fuel
-e smelt/f5 inserter 7.5,25.5 W net=ore_+fuel
-e smelt/f6 inserter 7.5,22.5 W net=ore_+fuel
-e smelt/f7 inserter 7.5,21.5 W net=ore_+fuel
-e smelt/f8 inserter 7.5,18.5 W net=ore_+fuel
-e smelt/f9 inserter 7.5,17.5 W net=ore_+fuel
-e smelt/f10 inserter 7.5,14.5 W net=ore_+fuel
-e smelt/f11 inserter 7.5,13.5 W net=ore_+fuel
-e smelt/f12 inserter 15.5,34.5 E net=fuel+ore_
-e smelt/f13 inserter 15.5,33.5 E net=fuel+ore_
-e smelt/f14 inserter 15.5,30.5 E net=fuel+ore_
-e smelt/f15 inserter 15.5,29.5 E net=fuel+ore_
-e smelt/f16 inserter 15.5,26.5 E net=fuel+ore_
-e smelt/f17 inserter 15.5,25.5 E net=fuel+ore_
-e smelt/f18 inserter 15.5,22.5 E net=fuel+ore_
-e smelt/f19 inserter 15.5,21.5 E net=fuel+ore_
-e smelt/f20 inserter 15.5,18.5 E net=fuel+ore_
-e smelt/f21 inserter 15.5,17.5 E net=fuel+ore_
-e smelt/f22 inserter 15.5,14.5 E net=fuel+ore_
-e smelt/f23 inserter 15.5,13.5 E net=fuel+ore_
-e smelt/feed0e0 transport-belt 16.5,12.5 N net=fuel|ore_
-e smelt/feed0e1 transport-belt 16.5,13.5 N net=fuel|ore_
-e smelt/feed0e2 transport-belt 16.5,14.5 N net=fuel|ore_
-e smelt/feed0e3 transport-belt 16.5,15.5 N net=fuel|ore_
-e smelt/feed0e4 transport-belt 16.5,16.5 N net=fuel|ore_
-e smelt/feed0e5 transport-belt 16.5,17.5 N net=fuel|ore_
-e smelt/feed0e6 transport-belt 16.5,18.5 N net=fuel|ore_
-e smelt/feed0e7 transport-belt 16.5,19.5 N net=fuel|ore_
-e smelt/feed0e8 transport-belt 16.5,20.5 N net=fuel|ore_
-e smelt/feed0e9 transport-belt 16.5,21.5 N net=fuel|ore_
-e smelt/feed0e10 transport-belt 16.5,22.5 N net=fuel|ore_
-e smelt/feed0e11 transport-belt 16.5,23.5 N net=fuel|ore_
-e smelt/feed0e12 transport-belt 16.5,24.5 N net=fuel|ore_
-e smelt/feed0e13 transport-belt 16.5,25.5 N net=fuel|ore_
-e smelt/feed0e14 transport-belt 16.5,26.5 N net=fuel|ore_
-e smelt/feed0e15 transport-belt 16.5,27.5 N net=fuel|ore_
-e smelt/feed0e16 transport-belt 16.5,28.5 N net=fuel|ore_
-e smelt/feed0e17 transport-belt 16.5,29.5 N net=fuel|ore_
-e smelt/feed0e18 transport-belt 16.5,30.5 N net=fuel|ore_
-e smelt/feed0e19 transport-belt 16.5,31.5 N net=fuel|ore_
-e smelt/feed0e20 transport-belt 16.5,32.5 N net=fuel|ore_
-e smelt/feed0e21 transport-belt 16.5,33.5 N net=fuel|ore_
-e smelt/feed0e22 transport-belt 16.5,34.5 N net=fuel|ore_
-e smelt/feed0e23 transport-belt 16.5,35.5 N net=fuel|ore_
-e smelt/feed0e24 transport-belt 16.5,36.5 N net=fuel|ore_
-e smelt/feed0e25 transport-belt 16.5,37.5 N net=fuel|ore_
-e smelt/feed0e26 transport-belt 16.5,38.5 N net=fuel|ore_
-e smelt/feed0m0 transport-belt 7.5,38.5 W net=ore_|fuel
-e smelt/feed0m1 transport-belt 8.5,38.5 W net=ore_|fuel
-e smelt/feed0m2 transport-belt 9.5,38.5 W net=ore_|fuel
-e smelt/feed0n0 transport-belt 10.5,38.5 E net=fuel|ore_
-e smelt/feed0n1 transport-belt 11.5,38.5 E net=fuel|ore_
-e smelt/feed0n2 transport-belt 12.5,38.5 E net=fuel|ore_
-e smelt/feed0n3 transport-belt 13.5,38.5 E net=fuel|ore_
-e smelt/feed0n4 transport-belt 14.5,38.5 E net=fuel|ore_
-e smelt/feed0n5 transport-belt 15.5,38.5 E net=fuel|ore_
-e smelt/feed0w0 transport-belt 6.5,12.5 N net=ore_|fuel
-e smelt/feed0w1 transport-belt 6.5,13.5 N net=ore_|fuel
-e smelt/feed0w2 transport-belt 6.5,14.5 N net=ore_|fuel
-e smelt/feed0w3 transport-belt 6.5,15.5 N net=ore_|fuel
-e smelt/feed0w4 transport-belt 6.5,16.5 N net=ore_|fuel
-e smelt/feed0w5 transport-belt 6.5,17.5 N net=ore_|fuel
-e smelt/feed0w6 transport-belt 6.5,18.5 N net=ore_|fuel
-e smelt/feed0w7 transport-belt 6.5,19.5 N net=ore_|fuel
-e smelt/feed0w8 transport-belt 6.5,20.5 N net=ore_|fuel
-e smelt/feed0w9 transport-belt 6.5,21.5 N net=ore_|fuel
-e smelt/feed0w10 transport-belt 6.5,22.5 N net=ore_|fuel
-e smelt/feed0w11 transport-belt 6.5,23.5 N net=ore_|fuel
-e smelt/feed0w12 transport-belt 6.5,24.5 N net=ore_|fuel
-e smelt/feed0w13 transport-belt 6.5,25.5 N net=ore_|fuel
-e smelt/feed0w14 transport-belt 6.5,26.5 N net=ore_|fuel
-e smelt/feed0w15 transport-belt 6.5,27.5 N net=ore_|fuel
-e smelt/feed0w16 transport-belt 6.5,28.5 N net=ore_|fuel
-e smelt/feed0w17 transport-belt 6.5,29.5 N net=ore_|fuel
-e smelt/feed0w18 transport-belt 6.5,30.5 N net=ore_|fuel
-e smelt/feed0w19 transport-belt 6.5,31.5 N net=ore_|fuel
-e smelt/feed0w20 transport-belt 6.5,32.5 N net=ore_|fuel
-e smelt/feed0w21 transport-belt 6.5,33.5 N net=ore_|fuel
-e smelt/feed0w22 transport-belt 6.5,34.5 N net=ore_|fuel
-e smelt/feed0w23 transport-belt 6.5,35.5 N net=ore_|fuel
-e smelt/feed0w24 transport-belt 6.5,36.5 N net=ore_|fuel
-e smelt/feed0w25 transport-belt 6.5,37.5 N net=ore_|fuel
-e smelt/feed0w26 transport-belt 6.5,38.5 N net=ore_|fuel
+e box1/c0 passive-provider-chest 12,48 rate=2.5 role=provider
+e box2/c0 passive-provider-chest 14,48 rate=2.5 role=provider
+e box3/c0 passive-provider-chest 16,48 rate=2.5 role=provider
+e coal1/c0 requester-chest 26,40 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":33,"index":1,"name":"coal","quality":"normal"}],"index":1}]}}' item=coal rate=0.54 role=requester
+e ore1/c0 requester-chest 4,48 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"iron-ore","quality":"normal"}],"index":1}]}}' item=iron-ore rate=2.5 role=requester
+e ore2/c0 requester-chest 6,48 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"iron-ore","quality":"normal"}],"index":1}]}}' item=iron-ore rate=2.5 role=requester
+e ore3/c0 requester-chest 8,48 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"iron-ore","quality":"normal"}],"index":1}]}}' item=iron-ore rate=2.5 role=requester
+e power/p0 medium-electric-pole 10,15
+e power/p1 medium-electric-pole 12,15
+e power/p2 medium-electric-pole 10,23
+e power/p3 medium-electric-pole 12,23
+e power/p4 medium-electric-pole 18,29
+e power/p5 medium-electric-pole 10,31
+e power/p6 medium-electric-pole 12,31
+e power/p7 medium-electric-pole 5,35
+e power/p8 medium-electric-pole 23,36
+e power/p9 medium-electric-pole 5,44
+e power/p10 medium-electric-pole 13,44
+e smelt/coal0b0 transport-belt 10,36 S net=fuel
+e smelt/coal0b1 transport-belt 11,36 W net=fuel
+e smelt/coal0s0 splitter 12,36 W net=fuel
+e smelt/coal0s1 splitter 9,37 S net=fuel
+e smelt/coal0u0 underground-belt 13,37 W net=fuel ug=out
+e smelt/coalin underground-belt 17,37 W net=fuel ug=in
+e smelt/f0 inserter 7,34 W net=ore_+fuel
+e smelt/f1 inserter 7,33 W net=ore_+fuel
+e smelt/f2 inserter 7,30 W net=ore_+fuel
+e smelt/f3 inserter 7,29 W net=ore_+fuel
+e smelt/f4 inserter 7,26 W net=ore_+fuel
+e smelt/f5 inserter 7,25 W net=ore_+fuel
+e smelt/f6 inserter 7,22 W net=ore_+fuel
+e smelt/f7 inserter 7,21 W net=ore_+fuel
+e smelt/f8 inserter 7,18 W net=ore_+fuel
+e smelt/f9 inserter 7,17 W net=ore_+fuel
+e smelt/f10 inserter 7,14 W net=ore_+fuel
+e smelt/f11 inserter 7,13 W net=ore_+fuel
+e smelt/f12 inserter 15,34 E net=fuel+ore_
+e smelt/f13 inserter 15,33 E net=fuel+ore_
+e smelt/f14 inserter 15,30 E net=fuel+ore_
+e smelt/f15 inserter 15,29 E net=fuel+ore_
+e smelt/f16 inserter 15,26 E net=fuel+ore_
+e smelt/f17 inserter 15,25 E net=fuel+ore_
+e smelt/f18 inserter 15,22 E net=fuel+ore_
+e smelt/f19 inserter 15,21 E net=fuel+ore_
+e smelt/f20 inserter 15,18 E net=fuel+ore_
+e smelt/f21 inserter 15,17 E net=fuel+ore_
+e smelt/f22 inserter 15,14 E net=fuel+ore_
+e smelt/f23 inserter 15,13 E net=fuel+ore_
+e smelt/feed0e0 transport-belt 16,12 N net=fuel|ore_
+e smelt/feed0e1 transport-belt 16,13 N net=fuel|ore_
+e smelt/feed0e2 transport-belt 16,14 N net=fuel|ore_
+e smelt/feed0e3 transport-belt 16,15 N net=fuel|ore_
+e smelt/feed0e4 transport-belt 16,16 N net=fuel|ore_
+e smelt/feed0e5 transport-belt 16,17 N net=fuel|ore_
+e smelt/feed0e6 transport-belt 16,18 N net=fuel|ore_
+e smelt/feed0e7 transport-belt 16,19 N net=fuel|ore_
+e smelt/feed0e8 transport-belt 16,20 N net=fuel|ore_
+e smelt/feed0e9 transport-belt 16,21 N net=fuel|ore_
+e smelt/feed0e10 transport-belt 16,22 N net=fuel|ore_
+e smelt/feed0e11 transport-belt 16,23 N net=fuel|ore_
+e smelt/feed0e12 transport-belt 16,24 N net=fuel|ore_
+e smelt/feed0e13 transport-belt 16,25 N net=fuel|ore_
+e smelt/feed0e14 transport-belt 16,26 N net=fuel|ore_
+e smelt/feed0e15 transport-belt 16,27 N net=fuel|ore_
+e smelt/feed0e16 transport-belt 16,28 N net=fuel|ore_
+e smelt/feed0e17 transport-belt 16,29 N net=fuel|ore_
+e smelt/feed0e18 transport-belt 16,30 N net=fuel|ore_
+e smelt/feed0e19 transport-belt 16,31 N net=fuel|ore_
+e smelt/feed0e20 transport-belt 16,32 N net=fuel|ore_
+e smelt/feed0e21 transport-belt 16,33 N net=fuel|ore_
+e smelt/feed0e22 transport-belt 16,34 N net=fuel|ore_
+e smelt/feed0e23 transport-belt 16,35 N net=fuel|ore_
+e smelt/feed0e24 transport-belt 16,36 N net=fuel|ore_
+e smelt/feed0e25 transport-belt 16,37 N net=fuel|ore_
+e smelt/feed0e26 transport-belt 16,38 N net=fuel|ore_
+e smelt/feed0m0 transport-belt 7,38 W net=ore_|fuel
+e smelt/feed0m1 transport-belt 8,38 W net=ore_|fuel
+e smelt/feed0m2 transport-belt 9,38 W net=ore_|fuel
+e smelt/feed0n0 transport-belt 10,38 E net=fuel|ore_
+e smelt/feed0n1 transport-belt 11,38 E net=fuel|ore_
+e smelt/feed0n2 transport-belt 12,38 E net=fuel|ore_
+e smelt/feed0n3 transport-belt 13,38 E net=fuel|ore_
+e smelt/feed0n4 transport-belt 14,38 E net=fuel|ore_
+e smelt/feed0n5 transport-belt 15,38 E net=fuel|ore_
+e smelt/feed0w0 transport-belt 6,12 N net=ore_|fuel
+e smelt/feed0w1 transport-belt 6,13 N net=ore_|fuel
+e smelt/feed0w2 transport-belt 6,14 N net=ore_|fuel
+e smelt/feed0w3 transport-belt 6,15 N net=ore_|fuel
+e smelt/feed0w4 transport-belt 6,16 N net=ore_|fuel
+e smelt/feed0w5 transport-belt 6,17 N net=ore_|fuel
+e smelt/feed0w6 transport-belt 6,18 N net=ore_|fuel
+e smelt/feed0w7 transport-belt 6,19 N net=ore_|fuel
+e smelt/feed0w8 transport-belt 6,20 N net=ore_|fuel
+e smelt/feed0w9 transport-belt 6,21 N net=ore_|fuel
+e smelt/feed0w10 transport-belt 6,22 N net=ore_|fuel
+e smelt/feed0w11 transport-belt 6,23 N net=ore_|fuel
+e smelt/feed0w12 transport-belt 6,24 N net=ore_|fuel
+e smelt/feed0w13 transport-belt 6,25 N net=ore_|fuel
+e smelt/feed0w14 transport-belt 6,26 N net=ore_|fuel
+e smelt/feed0w15 transport-belt 6,27 N net=ore_|fuel
+e smelt/feed0w16 transport-belt 6,28 N net=ore_|fuel
+e smelt/feed0w17 transport-belt 6,29 N net=ore_|fuel
+e smelt/feed0w18 transport-belt 6,30 N net=ore_|fuel
+e smelt/feed0w19 transport-belt 6,31 N net=ore_|fuel
+e smelt/feed0w20 transport-belt 6,32 N net=ore_|fuel
+e smelt/feed0w21 transport-belt 6,33 N net=ore_|fuel
+e smelt/feed0w22 transport-belt 6,34 N net=ore_|fuel
+e smelt/feed0w23 transport-belt 6,35 N net=ore_|fuel
+e smelt/feed0w24 transport-belt 6,36 N net=ore_|fuel
+e smelt/feed0w25 transport-belt 6,37 N net=ore_|fuel
+e smelt/feed0w26 transport-belt 6,38 N net=ore_|fuel
 e smelt/m0 stone-furnace 9,35 recipe=iron-plate fuel=coal
 e smelt/m1 stone-furnace 9,33 recipe=iron-plate fuel=coal
 e smelt/m2 stone-furnace 9,31 recipe=iron-plate fuel=coal
@@ -144,93 +144,93 @@ e smelt/m20 stone-furnace 14,19 recipe=iron-plate fuel=coal
 e smelt/m21 stone-furnace 14,17 recipe=iron-plate fuel=coal
 e smelt/m22 stone-furnace 14,15 recipe=iron-plate fuel=coal
 e smelt/m23 stone-furnace 14,13 recipe=iron-plate fuel=coal
-e smelt/o0 inserter 10.5,34.5 W net=plates
-e smelt/o1 inserter 10.5,33.5 W net=plates
-e smelt/o2 inserter 10.5,30.5 W net=plates
-e smelt/o3 inserter 10.5,29.5 W net=plates
-e smelt/o4 inserter 10.5,26.5 W net=plates
-e smelt/o5 inserter 10.5,25.5 W net=plates
-e smelt/o6 inserter 10.5,22.5 W net=plates
-e smelt/o7 inserter 10.5,21.5 W net=plates
-e smelt/o8 inserter 10.5,18.5 W net=plates
-e smelt/o9 inserter 10.5,17.5 W net=plates
-e smelt/o10 inserter 10.5,14.5 W net=plates
-e smelt/o11 inserter 10.5,13.5 W net=plates
-e smelt/o12 inserter 12.5,34.5 E net=plates
-e smelt/o13 inserter 12.5,33.5 E net=plates
-e smelt/o14 inserter 12.5,30.5 E net=plates
-e smelt/o15 inserter 12.5,29.5 E net=plates
-e smelt/o16 inserter 12.5,26.5 E net=plates
-e smelt/o17 inserter 12.5,25.5 E net=plates
-e smelt/o18 inserter 12.5,22.5 E net=plates
-e smelt/o19 inserter 12.5,21.5 E net=plates
-e smelt/o20 inserter 12.5,18.5 E net=plates
-e smelt/o21 inserter 12.5,17.5 E net=plates
-e smelt/o22 inserter 12.5,14.5 E net=plates
-e smelt/o23 inserter 12.5,13.5 E net=plates
-e smelt/ore0b0 transport-belt 9.5,40.5 N net=ore_
-e smelt/ore0b1 transport-belt 9.5,41.5 N net=ore_
-e smelt/ore0s splitter 10,39.5 N net=ore_
-e smelt/out0b0 transport-belt 11.5,12.5 S net=plates
-e smelt/out0b1 transport-belt 11.5,13.5 S net=plates
-e smelt/out0b2 transport-belt 11.5,14.5 S net=plates
-e smelt/out0b3 transport-belt 11.5,15.5 S net=plates
-e smelt/out0b4 transport-belt 11.5,16.5 S net=plates
-e smelt/out0b5 transport-belt 11.5,17.5 S net=plates
-e smelt/out0b6 transport-belt 11.5,18.5 S net=plates
-e smelt/out0b7 transport-belt 11.5,19.5 S net=plates
-e smelt/out0b8 transport-belt 11.5,20.5 S net=plates
-e smelt/out0b9 transport-belt 11.5,21.5 S net=plates
-e smelt/out0b10 transport-belt 11.5,22.5 S net=plates
-e smelt/out0b11 transport-belt 11.5,23.5 S net=plates
-e smelt/out0b12 transport-belt 11.5,24.5 S net=plates
-e smelt/out0b13 transport-belt 11.5,25.5 S net=plates
-e smelt/out0b14 transport-belt 11.5,26.5 S net=plates
-e smelt/out0b15 transport-belt 11.5,27.5 S net=plates
-e smelt/out0b16 transport-belt 11.5,28.5 S net=plates
-e smelt/out0b17 transport-belt 11.5,29.5 S net=plates
-e smelt/out0b18 transport-belt 11.5,30.5 S net=plates
-e smelt/out0b19 transport-belt 11.5,31.5 S net=plates
-e smelt/out0b20 transport-belt 11.5,32.5 S net=plates
-e smelt/out0b21 transport-belt 11.5,33.5 S net=plates
-e smelt/out0u0 underground-belt 11.5,34.5 S net=plates ug=in
-e smelt/out0u1 underground-belt 11.5,39.5 S net=plates ug=out
-e smelt/out0x0 transport-belt 11.5,40.5 S net=plates
-e smelt/out0x1 transport-belt 11.5,41.5 S net=plates
-e ~fuel/b0 transport-belt 26.5,38.5 W net=fuel
-e ~fuel/b1 transport-belt 25.5,38.5 W net=fuel
-e ~fuel/b2 transport-belt 24.5,38.5 W net=fuel
-e ~fuel/b3 transport-belt 23.5,38.5 W net=fuel
-e ~fuel/b4 transport-belt 22.5,38.5 W net=fuel
-e ~fuel/b5 transport-belt 21.5,38.5 W net=fuel
-e ~fuel/b6 transport-belt 20.5,38.5 W net=fuel
-e ~fuel/b7 transport-belt 19.5,38.5 W net=fuel
-e ~fuel/b8 transport-belt 18.5,38.5 N net=fuel
-e ~fuel/b9 transport-belt 18.5,37.5 W net=fuel
-e ~fuel/i0 fast-inserter 26.5,39.5 S net=fuel
-e ~ore_/b0 transport-belt 4.5,46.5 E net=ore_
-e ~ore_/b1 transport-belt 5.5,46.5 E net=ore_
-e ~ore_/b2 transport-belt 6.5,46.5 E net=ore_
-e ~ore_/b3 transport-belt 7.5,46.5 E net=ore_
-e ~ore_/b4 transport-belt 8.5,46.5 E net=ore_
-e ~ore_/b5 transport-belt 9.5,46.5 N net=ore_
-e ~ore_/b6 transport-belt 9.5,45.5 N net=ore_
-e ~ore_/b7 transport-belt 9.5,44.5 N net=ore_
-e ~ore_/b8 transport-belt 9.5,43.5 N net=ore_
-e ~ore_/b9 transport-belt 9.5,42.5 N net=ore_
-e ~ore_/i0 fast-inserter 4.5,47.5 S net=ore_
-e ~ore_/i1 fast-inserter 6.5,47.5 S net=ore_
-e ~ore_/i2 fast-inserter 8.5,47.5 S net=ore_
-e ~plates/b0 transport-belt 11.5,42.5 S net=plates
-e ~plates/b1 transport-belt 11.5,43.5 S net=plates
-e ~plates/b2 transport-belt 11.5,44.5 S net=plates
-e ~plates/b3 transport-belt 11.5,45.5 S net=plates
-e ~plates/b4 transport-belt 11.5,46.5 E net=plates
-e ~plates/b5 transport-belt 12.5,46.5 E net=plates
-e ~plates/b6 transport-belt 13.5,46.5 E net=plates
-e ~plates/b7 transport-belt 14.5,46.5 E net=plates
-e ~plates/b8 transport-belt 15.5,46.5 E net=plates
-e ~plates/b9 transport-belt 16.5,46.5 E net=plates
-e ~plates/i0 fast-inserter 12.5,47.5 N net=plates
-e ~plates/i1 fast-inserter 14.5,47.5 N net=plates
-e ~plates/i2 fast-inserter 16.5,47.5 N net=plates
+e smelt/o0 inserter 10,34 W net=plates
+e smelt/o1 inserter 10,33 W net=plates
+e smelt/o2 inserter 10,30 W net=plates
+e smelt/o3 inserter 10,29 W net=plates
+e smelt/o4 inserter 10,26 W net=plates
+e smelt/o5 inserter 10,25 W net=plates
+e smelt/o6 inserter 10,22 W net=plates
+e smelt/o7 inserter 10,21 W net=plates
+e smelt/o8 inserter 10,18 W net=plates
+e smelt/o9 inserter 10,17 W net=plates
+e smelt/o10 inserter 10,14 W net=plates
+e smelt/o11 inserter 10,13 W net=plates
+e smelt/o12 inserter 12,34 E net=plates
+e smelt/o13 inserter 12,33 E net=plates
+e smelt/o14 inserter 12,30 E net=plates
+e smelt/o15 inserter 12,29 E net=plates
+e smelt/o16 inserter 12,26 E net=plates
+e smelt/o17 inserter 12,25 E net=plates
+e smelt/o18 inserter 12,22 E net=plates
+e smelt/o19 inserter 12,21 E net=plates
+e smelt/o20 inserter 12,18 E net=plates
+e smelt/o21 inserter 12,17 E net=plates
+e smelt/o22 inserter 12,14 E net=plates
+e smelt/o23 inserter 12,13 E net=plates
+e smelt/ore0b0 transport-belt 9,40 N net=ore_
+e smelt/ore0b1 transport-belt 9,41 N net=ore_
+e smelt/ore0s splitter 10,39 N net=ore_
+e smelt/out0b0 transport-belt 11,12 S net=plates
+e smelt/out0b1 transport-belt 11,13 S net=plates
+e smelt/out0b2 transport-belt 11,14 S net=plates
+e smelt/out0b3 transport-belt 11,15 S net=plates
+e smelt/out0b4 transport-belt 11,16 S net=plates
+e smelt/out0b5 transport-belt 11,17 S net=plates
+e smelt/out0b6 transport-belt 11,18 S net=plates
+e smelt/out0b7 transport-belt 11,19 S net=plates
+e smelt/out0b8 transport-belt 11,20 S net=plates
+e smelt/out0b9 transport-belt 11,21 S net=plates
+e smelt/out0b10 transport-belt 11,22 S net=plates
+e smelt/out0b11 transport-belt 11,23 S net=plates
+e smelt/out0b12 transport-belt 11,24 S net=plates
+e smelt/out0b13 transport-belt 11,25 S net=plates
+e smelt/out0b14 transport-belt 11,26 S net=plates
+e smelt/out0b15 transport-belt 11,27 S net=plates
+e smelt/out0b16 transport-belt 11,28 S net=plates
+e smelt/out0b17 transport-belt 11,29 S net=plates
+e smelt/out0b18 transport-belt 11,30 S net=plates
+e smelt/out0b19 transport-belt 11,31 S net=plates
+e smelt/out0b20 transport-belt 11,32 S net=plates
+e smelt/out0b21 transport-belt 11,33 S net=plates
+e smelt/out0u0 underground-belt 11,34 S net=plates ug=in
+e smelt/out0u1 underground-belt 11,39 S net=plates ug=out
+e smelt/out0x0 transport-belt 11,40 S net=plates
+e smelt/out0x1 transport-belt 11,41 S net=plates
+e ~fuel/b0 transport-belt 26,38 W net=fuel
+e ~fuel/b1 transport-belt 25,38 W net=fuel
+e ~fuel/b2 transport-belt 24,38 W net=fuel
+e ~fuel/b3 transport-belt 23,38 W net=fuel
+e ~fuel/b4 transport-belt 22,38 W net=fuel
+e ~fuel/b5 transport-belt 21,38 W net=fuel
+e ~fuel/b6 transport-belt 20,38 W net=fuel
+e ~fuel/b7 transport-belt 19,38 W net=fuel
+e ~fuel/b8 transport-belt 18,38 N net=fuel
+e ~fuel/b9 transport-belt 18,37 W net=fuel
+e ~fuel/i0 fast-inserter 26,39 S net=fuel
+e ~ore_/b0 transport-belt 4,46 E net=ore_
+e ~ore_/b1 transport-belt 5,46 E net=ore_
+e ~ore_/b2 transport-belt 6,46 E net=ore_
+e ~ore_/b3 transport-belt 7,46 E net=ore_
+e ~ore_/b4 transport-belt 8,46 E net=ore_
+e ~ore_/b5 transport-belt 9,46 N net=ore_
+e ~ore_/b6 transport-belt 9,45 N net=ore_
+e ~ore_/b7 transport-belt 9,44 N net=ore_
+e ~ore_/b8 transport-belt 9,43 N net=ore_
+e ~ore_/b9 transport-belt 9,42 N net=ore_
+e ~ore_/i0 fast-inserter 4,47 S net=ore_
+e ~ore_/i1 fast-inserter 6,47 S net=ore_
+e ~ore_/i2 fast-inserter 8,47 S net=ore_
+e ~plates/b0 transport-belt 11,42 S net=plates
+e ~plates/b1 transport-belt 11,43 S net=plates
+e ~plates/b2 transport-belt 11,44 S net=plates
+e ~plates/b3 transport-belt 11,45 S net=plates
+e ~plates/b4 transport-belt 11,46 E net=plates
+e ~plates/b5 transport-belt 12,46 E net=plates
+e ~plates/b6 transport-belt 13,46 E net=plates
+e ~plates/b7 transport-belt 14,46 E net=plates
+e ~plates/b8 transport-belt 15,46 E net=plates
+e ~plates/b9 transport-belt 16,46 E net=plates
+e ~plates/i0 fast-inserter 12,47 N net=plates
+e ~plates/i1 fast-inserter 14,47 N net=plates
+e ~plates/i2 fast-inserter 16,47 N net=plates
