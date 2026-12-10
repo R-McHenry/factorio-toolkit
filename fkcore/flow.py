@@ -2422,13 +2422,17 @@ def _research(ctx, o):
 
 def s_tier(ctx, args):
     """Belt tiers per connector (CORE-V2, ``fkcore.tiers``): ``tier minimize|maximize|yellow``
-    (default minimize) ``--allow yellow,red,blue,turbo`` (the tiers it may use; default yellow,
-    which yellow always is) ``--red N --blue N --turbo N`` (at most N entities gain a tier),
+    (default minimize) ``--allow yellow,red,blue,turbo`` (the tiers it may use; required unless
+    the mode is yellow, which says its tier outright: 5.0.29, no default) ``--red N --blue N
+    --turbo N`` (at most N entities gain a tier),
     ``--downgrade`` (minimize and maximize may go below the tier a belt has; without it they
     never do), ``--hand N`` / ``--bulk-hand N`` (the inserter hand sizes, as for report_rates)."""
     from . import tiers
-    o = _opts(args, allow="yellow", hand="auto", bulk_hand="auto", all=False)
+    o = _opts(args, allow=None, hand="auto", bulk_hand="auto", all=False)
     mode = (o.get("_") or ["minimize"])[0]
+    if o["allow"] is None:
+        stepsmod.check_tier(mode, None)         # an error unless mode yellow
+        o["allow"] = "yellow"
     allow = [t.strip() for t in str(o["allow"]).split(",") if t.strip()] \
         if o["allow"] is not True else []
     stepsmod.check_tier(mode, allow)
