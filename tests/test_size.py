@@ -305,7 +305,7 @@ class FitTest(unittest.TestCase):
         self.assertIn("n=32 (auto) makes it 64x7 at @(0, 10): it runs past plot t (60x40 in the "
                       "factory's frame), x to 64", [c.msg for c in size.fit(wide, self.PLACES, CAT)])
 
-    ELL = ("module Ell shape (0,0) (20,0) (20,8) (10,8) (10,16) (0,16) {\n"
+    ELL = ("module Ell shape (0,0) (19,0) (19,7) (9,7) (9,15) (0,15) {\n"
            "  port fe_in : in iron-plate @w\n  port g_out : out iron-gear-wheel @n12\n"
            "  a = Assembler<recipe=iron-gear-wheel> @(5, 7)\n  net fe: fe_in -> a\n"
            "  net g: a -> g_out\n}\n"

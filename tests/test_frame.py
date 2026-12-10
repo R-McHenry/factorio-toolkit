@@ -17,11 +17,11 @@ from fkcore.frame import Frame, ShapeError, shape_problem
 
 CAT = Catalog.load()
 
-L_VERTS = [(0, 0), (20, 0), (20, 8), (10, 8), (10, 16), (0, 16)]      # a 20x16 box less its SE 10x8
-HEX_VERTS = [(0, 0), (20, 0), (20, 18), (12, 26), (8, 26), (0, 18)]   # a 20x18 box with a 1:1 foot
+L_VERTS = [(0, 0), (19, 0), (19, 7), (9, 7), (9, 15), (0, 15)]      # a 20x16 box less its SE 10x8
+HEX_VERTS = [(0, 0), (19, 0), (19, 17), (11, 25), (8, 25), (0, 17)]   # a 20x18 box with a 1:1 foot
 
 ELL = """
-module Ell shape (0,0) (20,0) (20,8) (10,8) (10,16) (0,16) {
+module Ell shape (0,0) (19,0) (19,7) (9,7) (9,15) (0,15) {
   port fe_in : in iron-plate @w
   port g_out : out iron-gear-wheel @n12
   a = Assembler<recipe=iron-gear-wheel> @(5, 7)
@@ -82,16 +82,16 @@ class FrameTest(unittest.TestCase):
         self.assertEqual(b.turn(2), b)
         self.assertEqual(Frame.from_box(2, 1, 6, 4).box, (2, 1, 6, 4))
 
-    def test_polygon_rasterises_on_tile_boundaries(self):
+    def test_polygon_holds_the_cells_on_and_inside_it(self):
         f = Frame.from_polygon(L_VERTS)
         self.assertEqual((f.box, f.area, f.is_box), ((0, 0, 20, 16), 240, False))
         rows = f.rows_text()
         self.assertEqual(rows[0], "#" * 20)
         self.assertEqual(rows[8], "#" * 10 + "." * 10)
         self.assertTrue(f.contains(9, 15) and not f.contains(10, 8) and (19, 7) in f)
-        # a box with a tapering foot: both slopes 1:1, so row y below 18 holds the tile centres
-        # strictly between x = y - 18 and x = 38 - y: 18, 16, ... 4 tiles (a centre on the edge
-        # is outside: the frame is the tiles whose centres the polygon holds)
+        # a box with a tapering foot: both slopes 1:1 through cells' middles, so row y below 17
+        # holds the cells from x = y - 17 to x = 36 - y: 18, 16, ... 4 cells (a cell an edge
+        # passes through the middle of is in)
         hexish = Frame.from_polygon(HEX_VERTS)
         self.assertEqual(hexish.area, 20 * 18 + sum(range(4, 19, 2)))
         self.assertEqual(hexish.rows_text()[18], "." + "#" * 18 + ".")
@@ -168,8 +168,8 @@ class ShapeLineTest(unittest.TestCase):
             lang.parse("module M shape (0,0) (4.5,0) (4,4) { }", "t.fk")
 
     def test_self_crossing_is_bad_shape_and_the_module_is_its_box(self):
-        text = ELL.replace("shape (0,0) (20,0) (20,8) (10,8) (10,16) (0,16)",
-                           "shape (0,0) (20,16) (20,0) (0,16)")
+        text = ELL.replace("shape (0,0) (19,0) (19,7) (9,7) (9,15) (0,15)",
+                           "shape (0,0) (19,15) (19,0) (0,15)")
         flat, lay, notes = placed(text)
         bad = [c for c in flat.checks if c.code == "bad-shape"]
         self.assertEqual(len(bad), 1, [str(c) for c in flat.checks])
@@ -180,7 +180,7 @@ class ShapeLineTest(unittest.TestCase):
         self.assertEqual(notes, [])
 
     def test_a_rectangle_shape_builds_as_its_size(self):
-        as_shape = BOX_MOD.replace("size 20x10", "shape (0,0) (20,0) (20,10) (0,10)")
+        as_shape = BOX_MOD.replace("size 20x10", "shape (0,0) (19,0) (19,9) (0,9)")
         fa, la, _ = placed(BOX_MOD)
         fb, lb, _ = placed(as_shape)
         self.assertTrue(expand.own_frame(fb.insts["m"]).is_box)

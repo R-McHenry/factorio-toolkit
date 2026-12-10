@@ -19,9 +19,9 @@ from fkcore.frame import Frame
 from tests.test_examples_docs import DOCS, EX, SCRIPT
 
 CAT = Catalog.load()
-L_VERTS = [(0, 0), (20, 0), (20, 8), (10, 8), (10, 16), (0, 16)]
+L_VERTS = [(0, 0), (19, 0), (19, 7), (9, 7), (9, 15), (0, 15)]
 ELL = """# ell.fk: an L-shaped module built alone
-module Ell shape (0,0) (20,0) (20,8) (10,8) (10,16) (0,16) {
+module Ell shape (0,0) (19,0) (19,7) (9,7) (9,15) (0,15) {
   port fe_in : in iron-plate @w
   port g_out : out iron-gear-wheel @n12
   a = Assembler<recipe=iron-gear-wheel> @(5, 7)
@@ -310,7 +310,7 @@ class ShapeExampleTest(unittest.TestCase):
         for line in hull_lines(route):
             self.assertIn(line, docs, f"EXAMPLES.md does not quote: {line}")
         entry = frames(d)["m"]
-        poly = Frame.from_polygon([(0, 0), (24, 0), (24, 12), (16, 20), (8, 20), (0, 12)])
+        poly = Frame.from_polygon([(0, 0), (23, 0), (23, 11), (15, 19), (8, 19), (0, 11)])
         own = Frame.from_runs(tuple(r) for r in entry["runs"])
         self.assertEqual((poly.area, entry["frame"]["area"]), (408, 408))
         self.assertTrue(own.tiles() <= poly.tiles())

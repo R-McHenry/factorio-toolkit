@@ -90,6 +90,21 @@ class Modules(unittest.TestCase):
         self.assertEqual(got, tiles(laid(MODULE + "m = M @(0, 0, rot 1)"), "m"))
 
 
+class Frames(unittest.TestCase):
+    def test_a_box_is_a_closed_pair_of_cells(self):
+        mod = lang.parse("module M box (-4,-3) (3,2) { }", "<t>").modules["M"]
+        self.assertEqual((mod.size, mod.shift), ((8, 6), (-4, -3)))
+        one = lang.parse("module M box (5,5) (5,5) { }", "<t>").modules["M"]
+        self.assertEqual(one.size, (1, 1))
+
+    def test_a_shape_holds_its_vertex_cells_and_what_lies_between(self):
+        from fkcore.frame import Frame
+        f = Frame.from_polygon([(0, 0), (3, 0), (3, 3), (0, 3)])
+        self.assertEqual(f, Frame.from_box(4, 4))
+        tri = Frame.from_polygon([(0, 0), (4, 0), (0, 4)])
+        self.assertEqual(tri.rows_text(), ["#####", "####.", "###..", "##...", "#...."])
+
+
 class WholeNumbers(unittest.TestCase):
     def test_half_a_cell_is_refused(self):
         with self.assertRaises(lang.FkSyntaxError) as cm:

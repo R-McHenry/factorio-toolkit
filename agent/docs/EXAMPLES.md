@@ -541,11 +541,11 @@ place the beacons (a row), `beacons=8` on the instance counts them anyway (LANGU
 parameters").
 
 **The achieved hull: shape.fk.** `docs\examples\shape.fk`, plot 36x30. Where `size WxH` stands a
-module may say `shape (x,y) (x,y) ...`: a closed polygon with whole-number corners about its
+module may say `shape (x,y) (x,y) ...`: a closed polygon whose corners are cells about its
 origin. The file, without its step-2 lines:
 
 ```
-module Mod shape (0,0) (24,0) (24,12) (16,20) (8,20) (0,12) {
+module Mod shape (0,0) (23,0) (23,11) (15,19) (8,19) (0,11) {
   port fe_in : in  iron-plate      @w4
   port g_out : out iron-gear-wheel @e4
   a = Assembler<recipe=iron-gear-wheel>

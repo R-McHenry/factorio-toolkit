@@ -6,7 +6,7 @@
     tiers   := 'tiers' Name ':' word (',' word)*        # what machine=auto may pick (2.1)
     module  := 'module' Name ('<' mparam (',' mparam)* '>')? 'buffer'? (frame)? 'buffer'?
                '{' stmt* '}'                            # buffer: before or after the frame, once
-    frame   := 'size' WxH | 'box' '(' num ',' num ')' '(' num ',' num ')'   # a box (5.1: any quadrant)
+    frame   := 'size' WxH | 'box' '(' num ',' num ')' '(' num ',' num ')'   # a closed pair of cells
              | 'shape' ('(' num ',' num ')')+          # a closed polygon (41-hull; 5.1: any quadrant)
     mparam  := name ('=' value)?                          # no default: required (2.1)
     stmt    := inst | net | lanes | bundle | assert | cover | signal | wire | behave | expect | set
@@ -813,28 +813,28 @@ class _P:
         y = self.number()
         tok = self.expect(")")
         if not isinstance(x, int) or not isinstance(y, int):
-            self.err(f"module {modname}: {what} ({x}, {y}) is not on a tile corner: whole "
-                     "numbers only", tok)
+            self.err(f"module {modname}: {what} ({x}, {y}) is not a cell: whole numbers only",
+                     tok)
         return x, y, tok
 
     def frame_box(self, modname):
-        """``box (x0,y0) (x1,y1)`` where ``size WxH`` stands on a module line (5.1,
-        ISOTROPY-AUDIT step 3): the frame as a box in any quadrant about the module's origin,
-        top-left (x0, y0) and bottom-right (x1, y1) corners. ``size WxH`` is ``box (0,0) (W,H)``.
-        -> ((W, H), (x0, y0))."""
-        x0, y0, _tok = self._corner(modname, "box corner")
-        x1, y1, tok = self._corner(modname, "box corner")
-        if x1 <= x0 or y1 <= y0:
-            self.err(f"module {modname}: box ({x0},{y0}) ({x1},{y1}): the second corner is the "
-                     "bottom-right one, east and south of the first, like box (-10,-4) (6,8)", tok)
+        """``box (x0,y0) (x1,y1)`` where ``size WxH`` stands on a module line: the frame as a
+        closed pair of cells in any quadrant about the module's origin cell, its top-left cell
+        (x0, y0) and its bottom-right cell (x1, y1), both in the box. ``size WxH`` is
+        ``box (0,0) (W-1,H-1)``. -> ((W, H), (x0, y0))."""
+        x0, y0, _tok = self._corner(modname, "box cell")
+        x1, y1, tok = self._corner(modname, "box cell")
+        if x1 < x0 or y1 < y0:
+            self.err(f"module {modname}: box ({x0},{y0}) ({x1},{y1}): the second cell is the "
+                     "bottom-right one, east and south of the first, like box (-10,-4) (5,7)", tok)
         if self.peek().kind == "word" and self.peek().text in ("size", "shape", "box"):
             self.err(f"module {modname}: a frame is a size, a box or a shape, not two")
-        return (x1 - x0, y1 - y0), (x0, y0)
+        return (x1 - x0 + 1, y1 - y0 + 1), (x0, y0)
 
     def shape(self, modname):
         """``shape (x,y) (x,y) (x,y) ...`` where ``size WxH`` stands on a module line (41-hull,
-        PLAN-ORGANIC H2): the frame as a closed polygon, vertices in tiles about the module's
-        origin, in any quadrant (5.1). -> (vertices from the shift, the bounding box (W, H) from
+        PLAN-ORGANIC H2): the frame as a closed polygon whose vertices are cells about the
+        module's origin cell, in any quadrant; a cell is in when its centre is on or inside it. -> (vertices from the shift, the bounding box (W, H) from
         the shift, the shift): the shift is (0, 0) for a polygon from the origin, else its
         bounding box's top-left (``Module.shift``). Three vertices at least and whole numbers are
         the grammar; whether the polygon is simple is the elaborator's ``bad-shape`` check, not a
@@ -847,19 +847,19 @@ class _P:
             y = self.number()
             tok = self.expect(")")
             if not isinstance(x, int) or not isinstance(y, int):
-                self.err(f"module {modname}: shape vertex ({x}, {y}) is not on a tile corner: "
-                         "whole numbers only", tok)
+                self.err(f"module {modname}: shape vertex ({x}, {y}) is not a cell: whole "
+                         "numbers only", tok)
             verts.append((x, y))
         if len(verts) < 3:
             self.err(f"module {modname}: a shape is three or more corners, like "
-                     "shape (0,0) (20,0) (20,10) (10,16) (0,10)")
+                     "shape (0,0) (19,0) (19,9) (10,15) (0,9)")
         if self.peek().kind == "word" and self.peek().text in ("size", "box"):
             self.err(f"module {modname}: a frame is a size, a box or a shape, not two")
         sx = min(0, min(v[0] for v in verts))
         sy = min(0, min(v[1] for v in verts))
         verts = [(x - sx, y - sy) for x, y in verts]
-        w = max(1, max(v[0] for v in verts))
-        h = max(1, max(v[1] for v in verts))
+        w = max(v[0] for v in verts) + 1
+        h = max(v[1] for v in verts) + 1
         return verts, (w, h), (sx, sy)
 
     def module_params(self, modname):

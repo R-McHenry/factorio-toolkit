@@ -23,7 +23,7 @@ def flat_of(src):
 
 
 BOX = """
-module M box (-4,-3) (4,3) {
+module M box (-4,-3) (3,2) {
   port p_in : in iron-plate @w2
   c = Chest<provider> @(-3, -2)
   d = Chest<provider> @(2, 1)
@@ -57,7 +57,7 @@ class BoxModuleTest(unittest.TestCase):
 class ShapeBehindTest(unittest.TestCase):
     def test_a_shape_behind_the_origin_is_a_frame(self):
         flat = flat_of("""
-module L shape (-6,-4) (2,-4) (2,2) (-6,2) {
+module L shape (-6,-4) (1,-4) (1,1) (-6,1) {
   c = Chest<provider> @(-5, -3)
 }
 l = L @(30, 30)

@@ -568,7 +568,7 @@ IRON_SEALED = IRON_UNSEALED.replace("module IronLine<mines=5, smelts=8> {",
                                     "module IronLine<mines=5, smelts=8> size 40x40 {")
 #: 5.1 (ISOTROPY-AUDIT step 3): the same sealed by a box around its turned Stacks, behind the origin
 IRON_BOX = IRON_UNSEALED.replace("module IronLine<mines=5, smelts=8> {",
-                                 "module IronLine<mines=5, smelts=8> box (-16,-24) (12,12) {")
+                                 "module IronLine<mines=5, smelts=8> box (-16,-24) (11,11) {")
 #: exp10's iron line as it stands now (a Stack at a negative position, no turn)
 IRON_LIVE = """
 import FurnaceCellS, IronLine from "lines.fk"

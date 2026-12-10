@@ -4,7 +4,7 @@
 #       fk explain shape.fk m             then add step 2 and  fk build --to report_checks  again
 # Expect: `hull      m: 101 of the 408 tiles of its declared frame (24 %), 307 left free` in
 # out\route.txt; the second build routes `gears` through what m left free, with no `overlap` line.
-module Mod shape (0,0) (24,0) (24,12) (16,20) (8,20) (0,12) {
+module Mod shape (0,0) (23,0) (23,11) (15,19) (8,19) (0,11) {
   port fe_in : in  iron-plate      @w4
   port g_out : out iron-gear-wheel @e4
   a = Assembler<recipe=iron-gear-wheel>

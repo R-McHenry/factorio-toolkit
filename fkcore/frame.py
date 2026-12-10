@@ -2,8 +2,8 @@
 
 A ``Frame`` is the set of tiles a module claims, stored run-length by row with its bounding box.
 It comes from a box (``size WxH``: the fast path, every reader keeps its rectangle arithmetic),
-a polygon (``shape (x,y) (x,y) ...`` on the module line: integer vertices in the module's own
-frame, edges on tile boundaries, scanline rasterised by the even-odd rule over tile centres), a
+a polygon (``shape (x,y) (x,y) ...`` on the module line: its vertices are cells of the module's own
+frame, and a cell is in when its centre is on or inside the polygon through their centres), a
 run list (a territory, part T's output, ``[(y, x0, x1)]``) or a plain tile set (an achieved hull).
 
 Coordinates are the module's own: the origin is the module's ``(0, 0)`` and a frame lives in the
@@ -75,7 +75,7 @@ def shape_problem(verts):
         return f"{len(pts)} vertices: a shape needs three or more"
     for x, y in pts:
         if int(x) != x or int(y) != y:
-            return f"vertex ({x}, {y}) is not on a tile corner: whole numbers only"
+            return f"vertex ({x}, {y}) is not a cell: whole numbers only"
         if x < 0 or y < 0:
             return f"vertex ({x}, {y}) lies behind the origin: a frame starts at its module's (0, 0)"
     if len(set(pts)) != len(pts):
@@ -182,9 +182,10 @@ class Frame:
 
     @classmethod
     def from_polygon(cls, verts):
-        """From a closed simple polygon with integer vertices: the tiles whose centres lie inside
-        it (even-odd rule), scanline per row. Raises ``ShapeError`` when ``shape_problem`` finds
-        one."""
+        """From a closed simple polygon whose vertices are cells: the cells whose centres lie on
+        or inside the polygon through the vertices' centres (so every vertex, and every cell an
+        edge passes through the middle of, is in), scanline per row. Raises ``ShapeError`` when
+        ``shape_problem`` finds one."""
         why = shape_problem(verts)
         if why is not None:
             raise ShapeError(why)
@@ -195,22 +196,23 @@ class Frame:
         edges = [(pts[i], pts[(i + 1) % n]) for i in range(n)]
         y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
         rows = {}
-        for y in range(y0, y1):
-            yc = Fraction(2 * y + 1, 2)
-            xs = []
+        for y in range(y0, y1 + 1):
+            xs, runs = [], []
             for (ax, ay), (bx, by) in edges:
                 if ay == by:
+                    if ay == y:                     # an edge along the row: its cells
+                        runs.append((min(ax, bx), max(ax, bx) + 1))
                     continue
                 lo, hi = (ay, by) if ay < by else (by, ay)
-                if lo <= yc < hi:
-                    xs.append(Fraction(ax) + (yc - ay) * Fraction(bx - ax, by - ay))
+                if lo <= y <= hi:
+                    x = Fraction(ax) + (y - ay) * Fraction(bx - ax, by - ay)
+                    if x.denominator == 1:          # the edge passes through a cell's middle
+                        runs.append((int(x), int(x) + 1))
+                    if y < hi:                      # half-open, so a vertex counts once
+                        xs.append(x)
             xs.sort()
-            runs = []
             for i in range(0, len(xs) - 1, 2):
-                xa, xb = xs[i], xs[i + 1]
-                # tile centres x + 1/2 strictly between the two crossings
-                first = (xa - Fraction(1, 2)).__floor__() + 1
-                last = (xb - Fraction(1, 2)).__ceil__() - 1
+                first, last = xs[i].__ceil__(), xs[i + 1].__floor__()
                 if last >= first:
                     runs.append((first, last + 1))
             if runs:

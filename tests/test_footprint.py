@@ -50,7 +50,7 @@ class FileTest(unittest.TestCase):
     def test_every_hand_written_form(self):
         self.assertEqual(fpmod.from_dict({"tiles": [[1, 2], [2, 2]]}).tiles(), {(1, 2), (2, 2)})
         self.assertEqual(fpmod.from_dict({"boxes": [[0, 0, 2, 1], [5, 0, 6, 1]]}).area, 3)
-        self.assertEqual(fpmod.from_dict({"shape": [[0, 0], [4, 0], [4, 4], [0, 4]]}).area, 16)
+        self.assertEqual(fpmod.from_dict({"shape": [[0, 0], [3, 0], [3, 3], [0, 3]]}).area, 16)
         art = fpmod.from_dict({"at": [10, -3], "art": ["#.#", ".#."]})
         self.assertEqual(art.tiles(), {(10, -3), (12, -3), (11, -2)})
         with self.assertRaises(fpmod.FootprintError):
