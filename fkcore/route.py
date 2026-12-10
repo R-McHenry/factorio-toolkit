@@ -6129,7 +6129,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 if ok:
                     for net in lay_now:
                         added[net] = take[net]
-                        how[net] = f"laid as {src} laid it (compiled once, PLAN-3.0 §4)"
+                        how[net] = f"laid as {src} laid it (compiled once)"
                         failed.pop(net, None)
                         ents = ents + take[net]
                         gidx.extend(take[net])

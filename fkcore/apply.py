@@ -697,7 +697,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         except (link.LinkError, OSError, ValueError, KeyError, TypeError) as exc:
             before = None
             rep.notes.append(f"free: no diff before the paste ({type(exc).__name__}: {exc}); "
-                             "pasted as before 68-paste")
+                             "pasted without a plan of what stands")
         plan = pastemod.classify(before, s, cat, own=own, free=True,
                                  over_foreign=over_foreign) if before is not None else None
         if keep_settings and plan is not None:

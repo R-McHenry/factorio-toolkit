@@ -215,7 +215,7 @@ of the build script, or in `--with 'route ...'`:
   connected. Other prices change the order nets claim ground: at `split=6` one of the 12
   (`ins_`) is walled off. Only the nets a build lays anew get the prices; `fk build --reroute
   all` lays them all.
-  Inserters are priced too (4.0.27): `tap` an inserter between a belt and a machine (2),
+  Inserters are priced too: `tap` an inserter between a belt and a machine (2),
   `long_tap` a long-handed one (2.5), and `carry` an inserter that carries the net on from one
   tile to the next: a branch off a belt in a splitter's place, or a hop from belt to belt.
   `carry` has no default price: the router lays none until `--cost` names one (`carry=2`).
@@ -267,8 +267,7 @@ what still overlaps after eight rounds is taken up and laid again on what the ot
 > key; the answer is to seal, frame and port the unit so that nothing outside it is in its key.
 
 Each sealed module is routed alone in its frame, the innermost first, then the nets outside them;
-its pipes are laid with it, on its belts (3.1.4: until then every pipe net went to one pass over
-the whole world after the belts, so a module of pipes never compiled). Every module whose routes
+its pipes are laid with it, on its belts. Every module whose routes
 all stand is stored in `game\out\compiled\<module>\<key>.json` (`current` beside it points at
 the last key laid), belts and pipes together; a build that places the module lays the stored
 inside wherever it stands now and routes only the nets that cross frames. A twin's pipes are
@@ -434,7 +433,7 @@ tweak it; leave `apply` out while you design.
 - `route --only stale --retry-failed changed --failed keep --effort normal --hand any` is the
   template's line (above).
 - `hands minimize` raises only the hands whose flow needs more (`out\hands.txt`); `hands
-  maximize` takes the top rung everywhere; `--downgrade` may take a standing fast hand back.
+  maximize` takes the fastest allowed hand everywhere; `--downgrade` may take a standing fast hand back.
   Where even the best hand is too slow the router lays up to 6 inserters between a machine and its
   belt (or the next machine), as many as fit, counted in the best hand the network can build at
   the force's hand sizes (with no stock read, the fast inserter; the bulk inserter where its bulk
@@ -445,7 +444,7 @@ tweak it; leave `apply` out while you design.
   at its share of the link. Its `research:` line says what it read: the hand sizes (`out\force.json`
   and its tick, or hands of 1 assumed) and what robots can build (`out\avail.json` and its tick).
   Without `out\avail.json` (a copied folder: git keeps no `out\`) a hand the committed layout has
-  keeps its rung, and new ones take the flow's rung with a `research-unknown` check; a hand the
+  keeps its kind, and new ones take the kind their flow needs with a `research-unknown` check; a hand the
   read lowers (`--downgrade`) is counted.
 - `tier minimize --allow yellow,red` lays red belts where a yellow lane is too thin (`--red N`
   caps how many; `tier maximize` the fastest allowed everywhere; never down a tier without
@@ -492,7 +491,7 @@ tweak it; leave `apply` out while you design.
   other kind the network can build. The cover lays the first kind; a machine no free spot of it
   can power ("all 25 spots ... are taken") gets the next kind, that machine alone, and so does a
   gap the first kind's wire cannot cross. The report gives the poles per kind. A small and a medium
-  pole are both 1x1, so one fits wherever the other does: the ladder matters between a 2x2 pole
+  pole are both 1x1, so one fits wherever the other does: the order matters between a 2x2 pole
   and a 1x1 one, from a small pole's reach to a medium's, or where a medium's wider supply would
   reach another power domain.
 - The committed poles and roboports are the grid: a build keeps each one where it stands while
@@ -632,7 +631,7 @@ the default build once, cuts three stages, lays their roboports and poles, and w
 stage as `out\stages\<name>.fkp` with `fkp.save` (a plain write; `write_layout` writes only the
 committed design, the last stage). Copy it into `game\` and run `fk build build-stages.py`.
 
-**Pieces (5.0.22).** A file of some rows of the layout, without the rest (a piece pasted on
+**Pieces.** A file of some rows of the layout, without the rest (a piece pasted on
 its own, a settings-only file), is cut with `stage.settings_of(layout, keys)`, where `keys` names
 instances or rows. When a branch onto a lane pair lands in the piece and the pair's trunk in
 another (`~coal|ore/rb0 net=ore`: no row of the piece carries `coal`), the cut writes a
@@ -728,7 +727,7 @@ its generators, solar at noon). `read_terrain` prints it, `cover power` wires to
 `floorplan` judges `NO_POWER` and `power-short` against it. A read that finds no pole there says
 so. Read again after the grid has grown: the stats are the read's, not live.
 
-## Placements (3.1)
+## Placements
 
 Chapter 14. A placement is one paste: which module (or file) stands where, in
 `out\placements\<surface>.json`, one record per paste (id, module and instance, artifact
@@ -804,7 +803,7 @@ networks' stock), `made:ITEM>=N` (made in the last game minute: `made:iron-plate
 new iron row is on") and `researched:TECH`; its line says which way it ended and what the game read
 (`when ghosts<=30: holds at tick 158400 (0h44m), 0h03m on; ghosts 28`, or `not by 0h46m, going on`). On a server started `--spectate`, a `--fresh` play runs through for the person watching: the game is not stopped at the minutes or at a `when` line's looks, and no checkpoints are saved.
 After a `when` line an `at TIME` that the game is already past runs nothing: it means "not before".
-**Triggers (4.0.22):** `on NAME [repeat TIME] when COND do ACTION [; ACTION]` arms a trigger: from
+**Triggers:** `on NAME [repeat TIME] when COND do ACTION [; ACTION]` arms a trigger: from
 its line on, while time runs, its condition is read every 10 game seconds and the first time it
 holds its actions run (`place`, `paste`, `remove`, `decon`, `game`, `save`, `speed`, and `stop` and `warn`, below); `repeat 5m`
 arms it again 5 game minutes after each firing. Triggers never wait on each other or on the
@@ -827,7 +826,7 @@ fired:sw_req` switch together, with no game time between them). For a gap, `fire
 holds once at least TIME of game time has passed since NAME first fired (`fired:sw_req+10s`,
 `fired:boot+1m`; times as `at` takes them). Looks are 10 game seconds apart, so `+10s` acts at the
 next look and `+15s` at the look after; its line reads `sw_req fired 10s ago`.
-**Asserts (5.0.21):** two actions only a trigger has. `stop "REASON"` ends the play in the look
+**Asserts:** two actions only a trigger has. `stop "REASON"` ends the play in the look
 the trigger fires in: `on assert_boot when time>=10m and not fired:boot_built do stop "boot not
 built by 0:10"` prints `sim: stopped by assert_boot: boot not built by 0:10 (at 0h10m)`, and the
 game is left as `fk sim stop` leaves it (paused at that tick, the planner up); the actions after
@@ -845,7 +844,7 @@ game read: `sim: on head never fired; at 1h00m it waited on: assembling-machine-
 free:fast-inserter>=4 (1: stock 5, owed 4); held: fired:burners (true)` (an `or` names each of
 its parts, `not X` names X as it read); `fk sim read` prints these lines again after the play has
 ended, from `unfired` in `sim\play.json`.
-**Settings-only pastes (5.0.14): switches as triggers.** A cumulative stage paste can't fire out of
+**Settings-only pastes: switches as triggers.** A cumulative stage paste can't fire out of
 order: an earlier stage's file pasted after a later one orders the later rows out. A switch that
 only changes makers' recipes, requests and caps (a boot maker from red to green science once
 logistic science is researched) can be a trigger of its own instead, behind no stage's gates:
@@ -865,7 +864,7 @@ settings back. The file is any `.fkp` holding just those rows at their places in
 keys, the full rows as the stage file has them; in a build script `stage.settings_of(layout,
 ["boot2.m0", "boot2.rq"])` cuts them (and the wires between them) out of a layout, for
 `fkp.save(got, path, b.cat)`. As with any recipe swap in place, the makers' input hands are left
-as they stand. **keep-settings (5.0.16):** the base chain pastes its stages `paste st/s3.fkp @0,0
+as they stand. **keep-settings:** the base chain pastes its stages `paste st/s3.fkp @0,0
 as base keep-settings`, and switches happen only by settings-only triggers. A keep-settings paste
 is a paste as any other (new rows placed with their file's settings, what the file lacks ordered
 out, other tiers upgraded, turned rows re-laid, wires laid), but `base`'s rows that stand as the
@@ -1140,13 +1139,13 @@ platform" in the planner's chapter), `on-water-or-cliff` / `no-water` / `no-ore`
 keeps every drill's mining area off a second resource: the drills that reach it, filtered to the
 row's resource when the drill has a filter, left out when it has none; no drill of the game has
 one, measured on 2.1.24, so they are left out: chapter 3), `by-hand` (diff: who changed what, where, and what
-the paste does; `out\hand.txt` keeps every one), `foreign` (chapter 14; `mismatch` in older
-scripts means the same), `stuck` (the lab: a mark nothing carries out), `re-laid`,
+the paste does; `out\hand.txt` keeps every one), `foreign` (chapter 14; `mismatch` is the
+same word), `stuck` (the lab: a mark nothing carries out), `re-laid`,
 `short-stock` / `needs-research`, `over-stock` (`cover robots` or `cover power` laid more of an
 item than the stock holds: against a stock read at tick 0, the kit, every built row of the layout
 counts; against a later one, what is new against the committed layout; the build's stock lines say
-it again as `short[...]`), `research-unknown` (no `out\avail.json`: hands laid at the flow's rung
-nobody judged buildable), `malformed` (always stops), `no-terrain`.
+it again as `short[...]`), `research-unknown` (no `out\avail.json`: hands laid at the kind their flow
+needs, which nobody judged buildable), `malformed` (always stops), `no-terrain`.
 
 `fk check FILE` prints the check lines, then `advice` lines about how the source is written
 (`limited-why`, `row-cell`, `gate-auto`); only `fk check` prints advice. A refusal is not a check:
@@ -1175,7 +1174,7 @@ the end of a list, `unknown template`).
   the share of the plates made that went into belts, inserters, ... ("Stock and material").
 - `fk stats`: the whole base in one report: research and its rate, capital, made and used a
   minute, power by domain, machines by state, the trend. `--items iron-plate,copper-plate
-  [--window 10min] [--series 30] [--fluids]`: the production panel's numbers. 4.3.0, the game's
+  [--window 10min] [--series 30] [--fluids]`: the production panel's numbers. The game's
   other graphs, with the same `--window` and `--series`: `--pollution` (emitted and absorbed per
   entity or tile, and the surface's pollution now), `--kills` (what the force killed and lost),
   `--built` (built and mined), `--power` (every electric network's id, poles, made and used; one

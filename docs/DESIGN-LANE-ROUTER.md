@@ -1,7 +1,8 @@
 # The lane router, as built (router 5.0)
 
 Rewritten 2026-12-07 on `claude/router50-finish` at `87a2e2b` (`compiled.ROUTER` 5.0-w16.25,
-kernel 0.5.10), for a developer who has to change the router. It says what the code does today.
+kernel 0.5.10), for a developer who has to change the router. It says what the code did then;
+section 4's ladder and climb are no longer in the code (see the note there).
 Where a statement rests on a note and not on code I read, it says so. The earlier text of this
 page (the PLAN-4.0 part N spec of 2026-11-08, with the October decisions A1 to A7 and the 4.0
 waves) is in git history; much of it still holds and is summarised in section 1.
@@ -143,6 +144,12 @@ over `HOST_MAX` (1500) entities. Only a fresh plain net gets hosts (`_lane_job`:
 net, pin, growth or seed). A ride ends only at a hand or an alias tile (`_usable`).
 
 ## 4. The ladder and the judge
+
+> **Out of date.** 5.0.2 took the ladder out (`docs/RELEASE-5.0.2.md`): nothing in the router
+> raises a setting by itself. Routing settings are what the designer writes (`settings` lines,
+> `route --settings`, `fkcore.routesettings` and `fkcore.settingwords`), the `hands` and `tier`
+> steps raise hands and belts under what `--allow` names, and the judge reads a shortfall behind
+> a setting as `limited by setting`. The text below describes 5.0.0 and 5.0.1.
 
 **The unit judge** (`fkcore.flowcut.judge_unit`): the flow judge (`fkcore.routed`:
 `lanes.build` and `throughput.solve`) over one unit's own entities, its ports as the boundary (an

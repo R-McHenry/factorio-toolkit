@@ -39,7 +39,7 @@ def adopt(lay, plot, things, net, cat, marks=None):
     """Add ``things`` (scene Things on the surface) to factory layout ``lay`` as carriers of
     ``net``. -> (new keys, names of the marks that covered only them)."""
     if plot.rot:
-        raise AdoptError(f"plot {plot.factory} is turned; V1 adopts into unturned plots only")
+        raise AdoptError(f"plot {plot.factory} is turned; adopt takes unturned plots only")
     used = [int(k.rsplit("/a", 1)[1]) for k in lay.entities
             if k.startswith(f"~{net}/a") and k.rsplit("/a", 1)[1].isdigit()]
     k = max(used) + 1 if used else 0

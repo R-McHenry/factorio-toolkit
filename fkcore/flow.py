@@ -451,7 +451,7 @@ def s_run_models(ctx, args):
              if os.path.exists(os.path.join(ctx.root, f"{p.module}.model.py"))]
     if not found:
         return ["no model scripts (<module>.model.py); parameters are as written in the .fk"], []
-    return [f"model scripts found but not run in V1 yet: {', '.join(found)}"], [
+    return [f"model scripts found and not run (the toolkit runs none): {', '.join(found)}"], [
         Check("model", ", ".join(found), "model scripts are not run yet")]
 
 
