@@ -462,6 +462,24 @@ def _placement_hints(inst):
     return hints
 
 
+def _machine_hint(hints, size):
+    """A single machine's hints, its origin cell by the convention: facing north, one of width w
+    covers columns ``-(w // 2) .. (w - 1) // 2`` from its origin, and its rows the same way
+    (``cells.north_box``). The layout code holds the top-left corner of that footprint, turned
+    with the machine about its origin cell."""
+    at = hints.get("at")
+    if at is None or "cell" not in hints or hints.get("machine"):
+        return hints
+    from . import cells
+    rot = int(at[2] or 0) if len(at) > 2 else 0
+    dx, dy = cells.turn(-(size[0] // 2), -(size[1] // 2), rot)
+    out = dict(hints, at=(at[0] + dx, at[1] + dy, rot), machine=True)
+    if "written" in hints:
+        w = hints["written"]
+        out["written"] = (w[0] + dx, w[1] + dy) + tuple(w[2:])
+    return out
+
+
 def _shifted(body, shift):
     """A copy of module ``body`` whose instances stand ``shift`` (x0, y0) back: the inside of a
     frame whose top-left is (x0, y0) in the module's own coordinates (5.1, ``box``), laid in the
@@ -1054,6 +1072,8 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
                 _literal_names(flat, path, imported, keys, inst, src, d, cat)
             node = Inst(path, inst.kind, inst.params, _placement_hints(inst), keys, None, None,
                         inst.line, imported, conns=inst.conns)
+            if core in SINGLE and len(keys) == 1:
+                node.hints = _machine_hint(node.hints, cat.size(flat.machines[keys[0]].prototype))
             if auto is not None:
                 node.params = dict(inst.params, n=auto[2])
                 node.auto = auto[:2]
