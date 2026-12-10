@@ -580,8 +580,10 @@ class BuildTest(unittest.TestCase):
                 rep = connect.connect(connect.graph(list(state.hard) + list(got), CAT), CAT, ends)
                 landed.append((len(got), rep.nets["products"].unreached))
             return real(state, net, got, *a, **kw)
+        # (5.2.1: the hands as carriers off: with them on, mall-shared fails gear and is laid
+        # again with carry=off, which this landing check then sees twice)
         with mock.patch.object(unitroute.UnitState, "land", land):
-            r = route.route_layout(flat, lay, CAT)
+            r = route.route_layout(flat, lay, CAT, costs="carry=off")
         self.assertTrue(landed)
         self.assertEqual([u for _n, u in landed if u], [], landed)
         self.assertNotIn("products", r.failed)

@@ -99,7 +99,9 @@ class RouteLayout(unittest.TestCase):
         flat, lay = build(BASE)
         before = dict(steiner.COSTS), dict(lanesearch.COSTS)
         r0 = route.route_layout(flat, lay, CAT)
-        r2 = route.route_layout(flat, lay, CAT, costs={"belt": 2})
+        # (5.2.1: at belt=2 a long hand's hop is cheaper than belts on open ground too; this
+        # test is about tunnels, so the hands as carriers are off)
+        r2 = route.route_layout(flat, lay, CAT, costs={"belt": 2, "carry": None, "long_carry": None})
         self.assertEqual((dict(steiner.COSTS), dict(lanesearch.COSTS)), before)   # never written
         self.assertEqual(r2.failed, {}, r2.lines)
         rep = connect.connect(r2.layout, CAT, connect.endpoints(flat))
@@ -137,7 +139,8 @@ class RouteLayout(unittest.TestCase):
                                            "main.fk"), CAT)
         lay, _ = expand.expand_factory(flat, CAT)
         r0 = route.route_layout(flat, lay, CAT)
-        r2 = route.route_layout(flat, lay, CAT, costs={"belt": 2})
+        # (5.2.1: the hands as carriers off: this test is about tunnels)
+        r2 = route.route_layout(flat, lay, CAT, costs={"belt": 2, "carry": None, "long_carry": None})
         self.assertEqual(r2.failed, {}, r2.lines)
         rep = connect.connect(r2.layout, CAT, connect.endpoints(flat))
         self.assertEqual({x.status for x in rep.nets.values()}, {"connected"}, rep.lines())

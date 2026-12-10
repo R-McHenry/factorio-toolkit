@@ -162,7 +162,9 @@ net top: s -> t
 """
         seed = [fkp.Entity(f"~top/seed{i}", "transport-belt", 1.5, y + 0.5, 8, {})
                 for i, y in enumerate(range(3, 9))]
-        _flat, r = routed(text, seeds={"top": seed})
+        # (5.2.1: with the hands as carriers, a hand takes the net round the seed's last belt;
+        # this is the seed no route gets round)
+        _flat, r = routed(text, seeds={"top": seed}, costs="carry=off")
         self.assertRegex(r.failed["top"], r"^through your seed: the seed's piece at 1\.5,8\.5 "
                                           r"takes the tile the inserter into t/c0 needs")
 
@@ -246,11 +248,13 @@ class RiderGrowthTest(Base):
     SPILL), and a new branch leaves where the rider is not aboard."""
 
     def grown(self, text):
-        f0, r0 = routed(text)
+        # (5.2.1: the hands as carriers off, so the first build is the ridden shape the tests
+        # are about: with them on, n2's routes take another shape)
+        f0, r0 = routed(text, costs="carry=off")
         old = committed(r0)
         self.assertTrue(any("|" in (e.net or "") and set(fkp.net_names(e.net)) - {"n2"}
                             for e in old["n2"]), "nothing rides n2 in the first build")
-        flat, r = routed(with_m99(text), patch=old)
+        flat, r = routed(with_m99(text), patch=old, costs="carry=off")
         self.sound(flat, r)
         return r, old
 

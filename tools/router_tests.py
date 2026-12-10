@@ -96,7 +96,7 @@ ROUTER_GLOBS = ["test_route*", "test_router_*", "test_lane*", "test_m2m", "test_
                 "test_unit_hosts", "test_flowcut", "test_settings_words",
                 # (review 12-07: modules that route and judge, which went red with the 5.0
                 # branch while the suite was green: balancer nets, circuits on routed hands)
-                "test_balance", "test_circuits"]
+                "test_balance", "test_circuits", "test_inserter_moves"]
 
 # Modules with a test that raced the router's wall-clock budgets (``GROUP_BUDGET``, gone with
 # W10's group try; not measured again since). They start

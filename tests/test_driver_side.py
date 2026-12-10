@@ -185,7 +185,9 @@ class MineStartTest(unittest.TestCase):
 class CarryHopTest(unittest.TestCase):
     """Belt, hand, belt: the carry hop, a start off a belt of the tree, only where priced."""
 
-    COSTS = {"carry": 3.0, "split": 50.0, "carry_rate": 2.5, "carry_name": "fast-inserter"}
+    # (5.2.1: the long hand off: these tests are about the short one)
+    COSTS = {"carry": 3.0, "split": 50.0, "carry_rate": 2.5, "carry_name": "fast-inserter",
+             "long_carry": None}
 
     def job(self, flow=1.0):
         a = ls.Fixed("a", (12, 5), 1, (ls.ANY, ls.ANY), nets={1})
@@ -219,7 +221,7 @@ class CarryHopTest(unittest.TestCase):
             for e in tree.entities("n")) + 0.6 * c["turns"], places=3)
 
     def test_no_hop_where_carry_is_not_priced(self):
-        res = ls.route(_grid(), self.job(), costs={"split": 50.0})
+        res = ls.route(_grid(), self.job(), costs={"split": 50.0, "carry": None})
         self.assertEqual(res.problems, [])
         c = res.trees[1].counts()
         self.assertEqual((c["carries"], c["splitters"]), (0, 1))
@@ -461,7 +463,9 @@ class CarryRoomPerGoalTest(unittest.TestCase):
             return ([(starts[0][0], -1)], targets[0], 5.0 if starts[0][0] == lim else 7.0)
         with mock.patch.object(ls, "_leg_clear", clear):
             got = ls._leg_room(sp, [(lim, 0.0), (free, 0.0)], hows, [0, 2], 10, job)
-        self.assertEqual(asked, [([lim], [2]), ([free], [0, 2])])
+        # (5.2.1: every start at once first; its leg ends past its start's room, so each
+        # group is asked as before)
+        self.assertEqual(asked, [([lim, free], [0, 2]), ([lim], [2]), ([free], [0, 2])])
         self.assertEqual((got[0][0][0], got[1]), (lim, 2))
 
     def test_a_hop_s_branch_gets_one_hand_s_worth_in_the_flow_count(self):

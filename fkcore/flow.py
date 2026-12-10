@@ -1469,7 +1469,10 @@ def s_route(ctx, args):
               group_budget=route.FLUID_BUDGET, group_max=8, first="",
               skip="", retry_failed="changed", failed="keep", area="", compiled="yes",
               reuse_lab=False, compile="", pipe="", store="", keep="", avoid="", within="",
-              cost="", ladder="", settings="", **{"try": "", "for": ""})
+              cost="", ladder="", settings="", hands="", **{"try": "", "for": ""})
+    # 5.2.1: --hands inserter,fast-inserter: the kinds a carry hand may be (the build's allowed
+    # hands); with none given, the build's own ``hands --allow`` line where it has one
+    hands_allow = _route_hands(ctx, o)
     # 4.0.17: --cost belt=2,ug=8,split=5 (route.PRICE_KEYS): the prices the search weighs by
     if o["cost"] is True:
         raise FlowError("route --cost KEY=PRICE,... (belt, turn, ug, split, tap, long_tap, carry, "
@@ -1714,7 +1717,7 @@ def s_route(ctx, args):
                                    blocked=blocked, hand=hand, patch=pinned, ug=ug, pipe=pipe,
                                    standing=_frame_standing(ctx, factory, lay.size),
                                    pinned_hand=not availmod.is_any(ctx.hand_requested),
-                                   hand_size=_hands(ctx, {})[:2],
+                                   hand_size=_hands(ctx, {})[:2], hands_allow=hands_allow,
                                    group_budget=float(o["group_budget"]),
                                    first=[p for p in str(o["first"]).split(",") if p],
                                    skip=[p for p in str(o["skip"]).split(",") if p],
@@ -1762,6 +1765,7 @@ def s_route(ctx, args):
                                 standing=_frame_standing(ctx, factory, lay.size),
                                 pinned_hand=not availmod.is_any(ctx.hand_requested),
                                 hand_size=_hands(ctx, {})[:2], seeds={net: mine},
+                                hands_allow=hands_allow,
                                 regions=regions, costs=costs, net_settings=lads,
                                 only=("net", [net]))
             line = next((k for k, ln in enumerate(r.lines)
@@ -1833,7 +1837,8 @@ def s_route(ctx, args):
                                     standing=_frame_standing(ctx, factory, lay.size),
                                     pinned_hand=not availmod.is_any(ctx.hand_requested),
                                     hand_size=_hands(ctx, {})[:2], regions=regions,
-                                    costs=costs, net_settings=lads, only=("net", [net]))
+                                    costs=costs, net_settings=lads, only=("net", [net]),
+                                    hands_allow=hands_allow)
                 if net in r2.failed and net in mixed:
                     # never a mix: the route goes, and the net fails with both reasons
                     r.layout = lay2
@@ -1919,6 +1924,25 @@ def s_route(ctx, args):
     if ug_note and any(ln.lstrip().startswith("ribbon ") for ln in lines):
         lines.append(f"  {ug_note}")
     return lines, checks
+
+
+def _route_hands(ctx, o):
+    """The kinds a carry hand may be (5.2.1): ``route --hands A,B``, else the ``--allow`` (or
+    ``allow=``) of the build's ``hands`` line, else None (the route's own rungs). A build
+    script's ``hands`` call comes after its route: it passes ``hands=`` to ``b.route``."""
+    given = o.get("hands")
+    if given and given is not True:
+        return [t.strip() for t in str(given).split(",") if t.strip()]
+    for cmd in getattr(ctx, "steps", None) or ():
+        words = str(cmd).split()
+        if not words or words[0] != "hands":
+            continue
+        for k, w in enumerate(words):
+            if w == "--allow" and k + 1 < len(words):
+                return [t.strip() for t in words[k + 1].split(",") if t.strip()]
+            if w.startswith("allow="):
+                return [t.strip() for t in w[6:].strip("\"'").split(",") if t.strip()]
+    return None
 
 
 def _route_compile(ctx, module, hand_word, costs=None, ladder=()):

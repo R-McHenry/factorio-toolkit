@@ -51,7 +51,10 @@ def one(d, cat, mods):
         flat = elaborate(f, dict(f.modules), cat, d["name"])
         lay, _n = expand.expand_factory(flat, cat)
         b = tuple(d["bounds"]) if d.get("bounds") else None
-        r = route.route_layout(flat, lay, cat, bounds=b)
+        # (5.2.1: ``FK_FUZZ_COST``, a ``route --cost`` spec for every design: ``carry=off`` for
+        # the column without the hands as carriers)
+        r = route.route_layout(flat, lay, cat, bounds=b,
+                               costs=os.environ.get("FK_FUZZ_COST") or None)
         res["secs"] = round(time.perf_counter() - t0, 3)
         res["failed"] = {n: str(w)[:200] for n, w in r.failed.items()}
         res["outcome"] = "routed" if not r.failed else "failed"

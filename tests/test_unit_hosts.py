@@ -129,7 +129,9 @@ class Judged(unittest.TestCase):
 
 class OctoberBarTest(Judged):
     def test_mall_shared_routes_nine_of_nine_on_shared_belts(self):
-        flat, r = from_file("mall-shared.fk")
+        # (5.2.1: the hands as carriers off: with them on, this design fails gear and is laid
+        # again with carry=off, the same layout at twice the time)
+        flat, r = from_file("mall-shared.fk", costs="carry=off")
         self.assert_sound(flat, r)
         self.assertEqual(len([ln for ln in r.lines if ln.startswith("routed")]), 9)
         # a net shares a corridor belt with another (which two is the search's choice: the
@@ -145,7 +147,9 @@ class OctoberBarTest(Judged):
                                     for e in carriers(r, h)), (net, h))
 
     def test_line11_routes_twelve_of_twelve_with_a_shared_line(self):
-        flat, r = from_file("line11.fk")
+        # (5.2.1: the hands as carriers off: with them a carry hand is cheaper than the ride
+        # this test is about)
+        flat, r = from_file("line11.fk", costs="carry=off")
         self.assert_sound(flat, r)
         self.assertEqual(len([ln for ln in r.lines if ln.startswith("routed")]), 12)
         self.assertTrue(shared(r), r.lines)

@@ -7,7 +7,10 @@ Router 5.0, the finish (W6): a build's nets are the lane search's under carry pr
 its carry move is the hop: one hand off a belt of the tree onto a new belt, in a splitter's
 place, offered only where one hand passes what the branch takes (``lanesearch._carry_room``).
 The tile-state tree's own carry moves (``TreeTest`` below: groups as wide as the flow, a hold
-tile laid as a chest, a hop in the middle of a leg) are no longer what a build lays."""
+tile laid as a chest, a hop in the middle of a leg) are no longer what a build lays.
+
+5.2.1: the move is on by default (``carry`` at the inserter's own price); the long hand's moves
+are ``tests/test_inserter_moves.py``'s."""
 import unittest
 from collections import Counter
 
@@ -70,17 +73,8 @@ class PricesTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             route.parse_costs("rocket-silo=3")
 
-    def test_the_move_is_off_at_the_default_prices(self):
-        self.assertFalse(steiner.carry_on())
-
 
 class CarryTest(_Fresh):
-    def test_no_carry_price_lays_splitters_as_before(self):
-        _flat, r, names = routed_fan()
-        self.assertEqual(r.failed, {})
-        self.assertGreater(names["splitter"], 0)
-        self.assertEqual(names["wooden-chest"], 0)
-
     def test_an_inserter_branch_takes_a_splitters_place(self):
         flat, r, names = routed_fan("carry=2")
         self.assertEqual(r.failed, {})
@@ -110,14 +104,12 @@ class CarryTest(_Fresh):
                 and "inserter" in e.name and e.attrs.get("net") == "h/fe"]
         self.assertTrue(hops)
         self.assertTrue(ls.carry_on({"carry": 2.0}))
-        self.assertFalse(ls.carry_on(ls.COSTS))
         self.assertAlmostEqual(gears(flat, r), 1.5, places=3)
 
     def test_a_builds_prices_are_its_own(self):
         # 5.0 step 7: the prices are the build's ``RouteCtx``; the modules' defaults are never
         # written, so there is nothing to put back
         routed_fan("belts=30,carry=2,chest=1")
-        self.assertFalse(steiner.carry_on())
         self.assertEqual(steiner.COSTS, route._DEFAULT_COSTS)
         self.assertFalse(hasattr(route, "COSTS"))
 

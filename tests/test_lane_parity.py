@@ -357,6 +357,50 @@ def fam_way(rnd):
     return Case("", occ, job, size=(w, h))
 
 
+def fam_hop(rnd):
+    """5.2.1 (kernel 0.5.14): a long hand's hop. A belt end or a source on one side of a wall
+    (a row or a column of blocked tiles, with gaps a tunnel or a hop may take), machines with a
+    small flow on the other: a leg may cross by a tunnel or by a long hand over the wall."""
+    w, h = 20, 14
+    horiz = rnd.random() < 0.5
+    at = rnd.randint(4, 6)
+    occ = set()
+    for k in range(w if horiz else h):
+        if rnd.random() < 0.85:
+            occ.add((k, at) if horiz else (at, k))
+    if rnd.random() < 0.5:                 # a second wall a tile on: a hop's other gap
+        for k in range(w if horiz else h):
+            if rnd.random() < 0.6:
+                occ.add((k, at + 2) if horiz else (at + 2, k))
+    occ |= {(rnd.randrange(w), rnd.randrange(h)) for _ in range(rnd.randrange(0, 6))}
+    far = at + 4
+    rects = []
+    for _i in range(rnd.randint(1, 3)):
+        sz = rnd.randint(1, 3)
+        for _try in range(20):
+            a, b = rnd.randint(0, (w if horiz else h) - sz), rnd.randint(far, (h if horiz else w) - sz)
+            rc = (a, b, a + sz, b + sz) if horiz else (b, a, b + sz, a + sz)
+            tiles = {(x, y) for x in range(rc[0] - 1, rc[2] + 1) for y in range(rc[1] - 1, rc[3] + 1)}
+            if not tiles & (occ | _tiles(rects)):
+                rects.append(rc)
+                break
+    if not rects:
+        return None
+    occ = (occ | _tiles(rects))
+    x = rnd.randint(2, (w if horiz else h) - 3)
+    start = ((x, 0), S) if horiz else ((0, x), E)
+    occ -= {start[0]}
+    lanes = rnd.choice([(A, A), (A, 0), (0, A)])
+    goals = [ls.Tap(f"t{i}", rc, {A}, k=1, flow=rnd.choice([None, 0.4, 0.9, 3.0]))
+             for i, rc in enumerate(rects)]
+    job = ls.LaneJob(["a"], starts={A: [(start[0], start[1], lanes)]}, goals=goals,
+                     rounds=rnd.choice([0, 0, 2]), no_stub=rnd.random() < 0.5)
+    costs = dict(ls.COSTS, long_carry=rnd.choice([0.5, 1.0, 3.0, 3.0]), ug=rnd.choice([6.0, 9.0]),
+                 carry_kinds=(("inserter", 0.83), ("fast-inserter", 2.31)),
+                 long_carry_name="long-handed-inserter", long_carry_rate=1.15)
+    return Case("", occ, job, size=(w, h), costs=costs)
+
+
 def fam_alias(rnd):
     """A belt end with belts of the net's own standing on behind it (the finish's W11,
     ``Hosts.alias``: a template's feed belt): a leg that enters or rides onto one of them meets
@@ -395,7 +439,7 @@ def fam_alias(rnd):
 FAMILIES = (("ends", fam_ends, 30), ("prices", fam_prices, 18), ("taps", fam_taps, 36),
             ("options", fam_options, 24), ("straight", fam_straight, 14),
             ("links", fam_links, 16), ("standing", fam_standing, 16), ("way", fam_way, 10),
-            ("soft", fam_soft, 16), ("alias", fam_alias, 24))
+            ("soft", fam_soft, 16), ("alias", fam_alias, 24), ("hop", fam_hop, 30))
 _CORPUS = []
 
 
@@ -591,8 +635,8 @@ class CoverageTest(unittest.TestCase):
         # (kernel 0.5.10) a belt end met on its alias: the net's own belt behind it
         self.assertGreater(legs["alias"], 0)
         # the path's move codes: every one the kernel lays is on some path
-        self.assertEqual({ls.STEP, ls.JUMP, ls.STUB, ls.ENTER, ls.RIDE, ls.LEAVE, ls.ATTACH}
-                         - hows, set())
+        self.assertEqual({ls.STEP, ls.JUMP, ls.STUB, ls.ENTER, ls.RIDE, ls.LEAVE, ls.ATTACH,
+                          ls.HOP} - hows, set())
         self.assertIn("exit", hows)
         for fam, _make, _n in FAMILIES:
             self.assertGreater(fams.get(fam, 0), 0, f"no leg found in family {fam}")
@@ -615,11 +659,11 @@ PLANTS = (
     ("a leave with passengers aboard", "if L not in (EMPTY, me) or R not in (EMPTY, me):",
      "if False:", "ends"),
     ("a tunnel straight out of an exit",
-     "if ex or nd != d or came == STUB or (st in no_jump and came != UGSIDE):",
-     "if nd != d or came == STUB or (st in no_jump and came != UGSIDE):", "ends"),
+     "if ex or nd != d or came in (STUB, HOP) or (st in no_jump and came != UGSIDE):",
+     "if nd != d or came in (STUB, HOP) or (st in no_jump and came != UGSIDE):", "ends"),
     ("an exit that turns",
-     "fixed_heading = straight or ex or came in (STUB, UGSIDE) or st in no_turn",
-     "fixed_heading = straight or came in (STUB, UGSIDE) or st in no_turn", "ends"),
+     "fixed_heading = straight or ex or came in (STUB, UGSIDE, HOP) or st in no_turn",
+     "fixed_heading = straight or came in (STUB, UGSIDE, HOP) or st in no_turn", "ends"),
     ("an exit meets an end any way", "(not ex or d == goal.edir)", "True", "ends"),
     ("a stub with no room behind", "if blocked(b) or b in fixed_tiles:",
      "if b in fixed_tiles:", "ends"),
@@ -637,6 +681,10 @@ PLANTS = (
     ("an end's alias not met",
      "if not hit and came in (ENTER, RIDE) and (x, y) in sp.alias.get(i, ()):", "if False:",
      "alias"),
+    # 5.2.1 (kernel 0.5.14): the long hand's hop
+    ("a hop over nothing", "if not (hop_open or blocked(g1) or blocked(g3)):", "if False:",
+     "hop"),
+    ("a hop a little dearer", "cost = gs + hop\n", "cost = gs + hop + 0.01\n", "hop"),
 )
 
 

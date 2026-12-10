@@ -63,6 +63,8 @@ def carriers(r, net):
 
 
 class SmallTest(unittest.TestCase):
+    # (5.2.1: the splitter tests below route with the hands as carriers off, ``carry=off``: at
+    # the default prices a hand off the belt is cheaper there; tests/test_inserter_moves.py)
     def test_paths(self):
         flat, lay = build(BASE + "net plate: smelt -> pipes\n")
         r = route.route_layout(flat, lay, CAT)
@@ -82,7 +84,7 @@ class SmallTest(unittest.TestCase):
         # (2 -> 1: was grown from the consumer and laid reversed, its splitter a merge; 5.0: one
         # lane-state tree, the second row's belt side-loads onto the first's)
         flat, lay = build(TWO_SMELTERS + "net plate: smelt, smelt2 -> pipes\n")
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, lay, CAT, costs="carry=off")
         self.assertEqual(r.failed, {}, r.lines)
         for net, k in (("ore_", 1), ("fuel", 1), ("plate", 0)):
             names = [e.name for k_, e in r.layout.entities.items() if k_.startswith(f"~{net}/")]
@@ -100,7 +102,7 @@ class SmallTest(unittest.TestCase):
             sticks = AsmRow<n=1, recipe=iron-stick> @(16, 24)
             net plate: smelt, smelt2 -> pipes, sticks
         """)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, lay, CAT, costs="carry=off")
         line = next(l for l in r.lines if " plate:" in l)
         self.assertTrue(line.startswith("routed    plate: 2 -> 2,"), line)
         self.assertIn("1 splitters", line)
@@ -181,7 +183,7 @@ class SeveralDriversTest(unittest.TestCase):
             net fuel:  coal -> smelt, smelt2, smelt3
             net plate: smelt, smelt2, smelt3 -> pipes, sticks
         """)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, lay, CAT, costs="carry=off")
         line = next(l for l in r.lines if " plate:" in l)
         self.assertTrue(line.startswith("routed    plate: 3 -> 2,"), line)
         self.assertIn("lane search (3 drivers on one tree", line)
@@ -549,11 +551,11 @@ class PatchTest(unittest.TestCase):
         # not attach; the search goes on from the next start (it failed the net here: "the
         # lanes break at a4/m0", 6 of 8 pairs, where the patcher laid a branch)
         flat, lay = build(PLATES)
-        old = committed(route.route_layout(flat, lay, CAT))
+        old = committed(route.route_layout(flat, lay, CAT, costs="carry=off"))
         flat, lay = build(PLATES.replace("a3 = Assembler", "a4 = Assembler<recipe=iron-gear-"
                                          "wheel> @(3, 19)\na3 = Assembler")
                           .replace("-> a1, a2, a3", "-> a1, a2, a3, a4"))
-        r = route.route_layout(flat, lay, CAT, patch=old)
+        r = route.route_layout(flat, lay, CAT, patch=old, costs="carry=off")
         connected(self, flat, r)
         self.assertEqual((r.routed, r.kept, r.again, r.failed), ([], ["fuel", "ore_"], {}, {}))
         self.assertRegex(r.patched["plates"], r"^1 -> 4, a4\.in1: a splitter in place of "
@@ -573,13 +575,13 @@ class PatchTest(unittest.TestCase):
                  "a3 = Assembler<recipe=iron-gear-wheel>     @(17, 17)\n"
                  "net plates: src -> a1, a2, a3\n")
         flat, lay = build(chest)
-        old = committed(route.route_layout(flat, lay, CAT))
+        old = committed(route.route_layout(flat, lay, CAT, costs="carry=off"))
         for at, frm in (((3, 5), "b0"), ((7, 21), "b9"), ((7, 29), "u1")):
             with self.subTest(at=at):
                 flat, lay = build(chest.replace("a3 = Assembler", "a4 = Assembler<recipe=iron-"
                                                 f"gear-wheel> @({at[0]}, {at[1]})\na3 = Assembler")
                                   .replace("-> a1, a2, a3", "-> a1, a2, a3, a4 rate=1/s"))
-                r = route.route_layout(flat, lay, CAT, patch=old)
+                r = route.route_layout(flat, lay, CAT, patch=old, costs="carry=off")
                 connected(self, flat, r)
                 n = len(old["plates"])
                 self.assertEqual(r.patched, {"plates": f"1 -> 4, a4.in1: an inserter from "
