@@ -4757,7 +4757,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
                  keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None,
                  costs=None, standing=None, manual=(), net_settings=None, asks=None,
-                 only=None, kept_seeds=None) -> Routed:
+                 only=None, kept_seeds=None, hands_allow=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
     design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
@@ -4831,7 +4831,8 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                   regions=tuple(regions or ()), manual=tuple(manual or ()), asks=asks,
                   only=only, kept_seeds=dict(kept_seeds or {}))
     ctx = route_ctx(cat, hand=hand, pinned_hand=pinned_hand, hand_size=hand_size, ug=ug,
-                    costs=over, net_settings=net_settings, pipe=pipe, standing=standing)
+                    costs=over, net_settings=net_settings, pipe=pipe, standing=standing,
+                    hands_allow=hands_allow)
     res = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
                         store=store, **policy, ctx=ctx)
     if res.failed and steinermod.carry_on(ctx.lane_costs) and \
@@ -4846,7 +4847,8 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
         # already searches a net its hands leave unreached again without them
         off = route_ctx(cat, hand=hand, pinned_hand=pinned_hand, hand_size=hand_size, ug=ug,
                         costs=dict(over, carry=None, long_carry=None),
-                        net_settings=net_settings, pipe=pipe, standing=standing)
+                        net_settings=net_settings, pipe=pipe, standing=standing,
+                        hands_allow=hands_allow)
         policy["memo"] = dict(policy["memo"])
         alt = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
                             store=store, **policy, ctx=off)
@@ -4889,13 +4891,19 @@ def unit_order(flat, lay):
 
 
 def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, costs=None,
-              net_settings=None, pipe=None, standing=None) -> RouteCtx:
+              net_settings=None, pipe=None, standing=None, hands_allow=None) -> RouteCtx:
     """The settings one ``route_layout`` runs with (``fkcore.routesettings.RouteCtx``), from its
     arguments: ``hand``, ``pinned_hand``, ``hand_size``, ``ug`` and ``costs`` as
     ``route_layout`` documents them; ``net_settings``: {"" | module path | net: NetSettings} over the
     defaults; ``pipe`` and ``standing``: the fluid router's (the names it lays, the standing
     carriers that are no entity). The sizing (``need``, ``hand_rate``) and the inserter vectors
-    (``arms``) are the design's: ``_route_layout`` fills them in before it searches."""
+    (``arms``) are the design's: ``_route_layout`` fills them in before it searches.
+    ``hands_allow`` (5.0.30): the build's allowed short hand kinds (the ``hands`` step's
+    ``--allow``), the kinds a short carry hand may be, the cheapest that passes its flow; None:
+    the route's own short rungs (``_short_rungs``). A long carry hand is laid only where the
+    long hand is allowed as the route allows it at a machine: the route's hands name it, the
+    far row is not off (``NetSettings.hands``), and robots can build it where the stock was
+    read (``hands --allow`` takes short hands only: reach is the router's)."""
     from . import ribbons as ribmod
     over = parse_costs(costs)
     ctx = RouteCtx()
@@ -4914,25 +4922,35 @@ def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, costs=N
     ctx.costs.update(over)
     # 5.0: the lane search's driver hand (``hand``) is a tap by another name: priced with it
     ctx.lane_costs.update(over, **({"hand": over["tap"]} if "tap" in (over or {}) else {}))
-    if steinermod.carry_on(ctx.costs):
-        # 4.1: what one carry inserter passes, onto a belt, at the force's hand sizes
-        from . import lanes as lanesmod
-        name = hand if hand and _REACH.get(hand) == 1 else _sizing_hand(cat, ctx=ctx)
-        rate = lanesmod.inserter_rate(name, ctx.hand_size[0], ctx.hand_size[1], onto_belt=True,
-                                      cat=cat)
-        ctx.costs.update(carry_name=name, carry_rate=rate or ctx.costs["carry_rate"])
-        ctx.lane_costs.update(carry_name=name, carry_rate=ctx.costs["carry_rate"])
-        if ctx.costs.get("long_carry") is not None:
-            # 5.0.30: and what one long hand passes, belt to belt (a long branch or a hop over
-            # what lies between)
-            lname = ctx.costs.get("long_carry_name") or "long-handed-inserter"
-            lrate = lanesmod.inserter_rate(lname, ctx.hand_size[0], ctx.hand_size[1],
-                                           onto_belt=True, cat=cat)
-            ctx.costs.update(long_carry_rate=lrate or ctx.costs["long_carry_rate"])
-            ctx.lane_costs.update(long_carry=ctx.costs["long_carry"], long_carry_name=lname,
-                                  long_carry_rate=ctx.costs["long_carry_rate"])
     if net_settings:
         ctx.net_settings.update(net_settings)
+    if steinermod.carry_on(ctx.costs):
+        # 5.0.30: the kinds a carry hand may be are the build's allowed hands, what each passes
+        # onto a belt at the force's hand sizes: the short ones cheapest first (the lower rung),
+        # the long one only where it is allowed
+        from . import handopts as handoptsmod
+        from . import lanes as lanesmod
+        from . import avail as availmod
+        allowed = list(hands_allow) if hands_allow is not None else list(_short_rungs(cat, ctx=ctx))
+        far = "long-handed-inserter"
+        if far in ctx.hands[-1] and ctx.settings_of(None).hands.allowed(far) and \
+                (availmod.snapshot().sup is None or availmod.buildable(far)):
+            allowed.append(far)
+        rungs = handoptsmod.RUNGS
+
+        def rate_of(name):
+            return lanesmod.inserter_rate(name, ctx.hand_size[0], ctx.hand_size[1],
+                                          onto_belt=True, cat=cat) if cat.has_entity(name) else None
+        shorts = sorted((n for n in dict.fromkeys(allowed) if _REACH.get(n, 1) == 1),
+                        key=lambda n: (rungs.index(n) if n in rungs else len(rungs), n))
+        kinds = tuple((n, r) for n in shorts for r in [rate_of(n)] if r)
+        long_name = "long-handed-inserter" if "long-handed-inserter" in allowed else None
+        long_rate = rate_of(long_name) if long_name else None
+        if not long_rate:
+            long_name, long_rate = None, 0.0
+        for d in (ctx.costs, ctx.lane_costs):
+            d.update(carry_kinds=kinds, long_carry_name=long_name, long_carry_rate=long_rate)
+        ctx.lane_costs.update(long_carry=ctx.costs["long_carry"])
     if pipe:
         ctx.pipe = tuple(pipe)
     if standing:
@@ -4980,8 +4998,14 @@ def price_part(*, ctx):
     """The search's prices that differ from the defaults, as ((key, price), ...): () at the
     defaults, so the memo and compile keys of the builds before ``route --cost`` stand. A net or
     a module searched at other prices is searched again."""
-    return tuple((k, None if ctx.costs[k] is None else float(ctx.costs[k]))
+    out = tuple((k, None if ctx.costs[k] is None else float(ctx.costs[k]))
                  for k in PRICE_KEYS if ctx.costs[k] != _DEFAULT_COSTS[k])
+    kinds = tuple(n for n, _r in ctx.lane_costs.get("carry_kinds") or ())
+    if steinermod.carry_on(ctx.lane_costs) and (kinds or ctx.lane_costs.get("long_carry_name")):
+        # 5.0.30: the kinds a carry hand may be are the build's allowed hands: a route laid
+        # under other kinds is laid again
+        out += (("carry kinds", kinds), ("long carry", ctx.lane_costs.get("long_carry_name")))
+    return out
 
 
 def price_lines(over):

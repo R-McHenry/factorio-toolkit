@@ -53,6 +53,27 @@ build uses (the lane search, Python and kernel). Before, the `carry` move was of
   - a leg is searched over every start at once before its room groups;
   - a refused leg's hand starts are asked together, not one by one.
 
+**The kinds a carry hand is.** These are the build's choice; no kind is named in
+`steiner.COSTS` any more.
+- **A short hand** is the cheapest kind the build allows (the lower rung) that passes the flow
+  below it. The kinds come from:
+  - `route --hands A,B` where given;
+  - else the build's own `hands --allow` line (a `.fkb`);
+  - else the route's rungs, as before.
+
+  A build script's `hands` call comes after its route, so a script names them in its route
+  call: `b.route(hands="inserter,fast-inserter")`. The kinds and their rates are part of the
+  route's keys (`price_part`), so a route laid under other kinds is laid again.
+- **A long hand** is used only where the route allows the long hand at a machine: the route's
+  hands name it, the far row is not off (`NetSettings.hands`), and robots can build it where the
+  stock was read. `hands --allow` takes short hands only (it refuses `long-handed-inserter`: a
+  long hand's reach is the router's choice, not a speed), so the long hand's permission is the
+  route's.
+- **No chest kind.** No move of the lane search lays a chest (4.0.27's chest hold went with
+  the tile-state tree), so the default `wooden-chest` is gone. `route --cost chest=` is still
+  parsed, as a price nothing reads. A move that lays a chest would take the build's chest kind
+  and, with none named, stop with the error listing the chest kinds. None is built.
+
 **What stays true.**
 - **Rates.** A hand is offered only where one hand passes what the goals below it take
   (`_carry_room`, now per hand: `carry_rate` for the short one, `long_carry_rate` for the long
@@ -95,19 +116,20 @@ build uses (the lane search, Python and kernel). Before, the `carry` move was of
   | Inserters | 3,612 | 4,577 |
   | too-thin | 44 | 38 |
   | Leaks, WRONG-LANE | 0, 0 | 0, 0 |
-  | Seconds | 226 | 299 |
+  | Seconds | 194 | 270 |
 
-  Per design: median 1.07x the time, 90th percentile 1.95x, worst 11x.
+  Per design: median 1.07x the time. Measured on main 5.0.29 (`72b8571`) with this branch on
+  top, the same figures as on 5.0.24.
 - **Dense units:**
 
   | Design | Main | Branch |
   |---|---|---|
-  | `tests/data/mall-shared.fk` | 45 s, all routed | 170 s, all routed (laid again with `carry=off` after `gear` failed) |
+  | `tests/data/mall-shared.fk` | 45 to 68 s, all routed | 123 s, all routed (laid again with `carry=off` after `gear` failed) |
   | `agent/docs/examples/compact-mall.fk` | 2 s, 1 link belted | 4.6 s, every link one hand |
 
 - **Suites.**
-  - `router_tests --full`: 865 of 868 pass, every module inside its timeout. The one red test
-    is `test_route_orders`' spread (both its tests): see Open.
+  - `router_tests --full`: 868 of 870 pass, every module inside its timeout (108 s in all).
+    The one red test is `test_route_orders`' spread (both its tests): see Open.
   - `spec_status`: 80 promises, 75 tested, 0 red.
   - `rebuild_check --template build-power.py`: 3 builds byte for byte the same.
 
@@ -126,13 +148,18 @@ so they route with `carry=off`:
 - splitter shapes in `test_route`;
 - the dear-belt tunnels in `test_route_cost`;
 - a rider's growth and a seed no route gets round in `test_lane_growth_kinds`;
-- line11's ride in `test_unit_hosts`;
+- line11's ride and mall-shared's rides in `test_unit_hosts`, and mall-shared's landing check
+  in `test_unitroute` (with the hands on, mall-shared is laid again with `carry=off`: the same
+  layout at twice the time);
 - the promoting pass's count in `test_route_promote`.
 
 `test_driver_side`'s room test expects the search over every start first.
 
 **Open.**
-- **Nets at zero: structural.** All 27 designs that lose a net (134 → 162 nets at zero) are
+- **Nets at zero: structural, and not the rate judge.** Every net at zero is routed and
+  connected, and the judge credits a carry hand and a hop (the coal tests meet their asks
+  through them). The bench grades each consumer against its ask: in z3_30 the cable reaches
+  its chest (2.0/s), but the circuit machine is starved of iron and takes none. All 27 designs that lose a net (134 → 162 nets at zero) are
   designs where the supply is short of, or just equal to, what the machines can take.
   - A hand branch feeds its machine at up to full speed before the belt passes on, as any tap
     does. A splitter halves the belt.

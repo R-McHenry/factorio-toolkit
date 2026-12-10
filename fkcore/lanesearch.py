@@ -3382,7 +3382,8 @@ def _leg_room_(sp, starts, hows, targets, limit, job):
 def long_on(costs):
     """True where the long hand is a carrier too (``long_carry`` priced, 5.0.30): a long branch
     off the tree, and a hop in the middle of a leg (``HOP``)."""
-    return costs.get("carry") is not None and costs.get("long_carry") is not None
+    return costs.get("carry") is not None and costs.get("long_carry") is not None \
+        and bool(costs.get("long_carry_name"))
 
 
 def carry_open(k, reach):
@@ -3399,12 +3400,29 @@ def carry_open(k, reach):
     return k["carry"] + k["belt"] < 2 * k["belt"] - 1e-9
 
 
+def _short_kinds(k):
+    """((name, items/s onto a belt), ...) the short hands a carry may be, cheapest first
+    (5.0.30: the build's allowed kinds, ``route.route_ctx``'s ``carry_kinds``); a caller's
+    own ``carry_name`` and ``carry_rate`` where it names one; () none."""
+    kinds = k.get("carry_kinds")
+    if kinds:
+        return tuple((str(n), float(r)) for n, r in kinds)
+    if k.get("carry_name"):
+        return ((k["carry_name"], float(k.get("carry_rate") or 0.0)),)
+    return ()
+
+
+def _short_for(k, need):
+    """The cheapest short kind that passes ``need`` items/s, or None."""
+    return next((n for n, r in _short_kinds(k) if need <= r + 1e-9), None)
+
+
 def _hop_rate(k, name):
     """What one carry hand ``name`` passes onto a belt, items/s (5.0.30: a long hand its own
-    rate)."""
+    rate, a short one its kind's)."""
     if armsmod.REACH.get(name, 1) == 2:
         return float(k.get("long_carry_rate") or 0.0)
-    return float(k.get("carry_rate") or 0.0)
+    return dict(_short_kinds(k)).get(name, 0.0)
 
 
 def _carry_price(k, name):
@@ -3450,7 +3468,7 @@ def _hop_tiles(path6):
     return out
 
 
-def _carry_starts(tree, sp, short=True, long=False, targets=()):
+def _carry_starts(tree, sp, short=None, long=False, targets=()):
     """The carry hop's starts (the finish, W6; ``carry`` priced): an inserter on a free tile
     beside a belt of the tree, picking from it and dropping onto a new belt on the free tile
     beyond, any heading but back into the hand, the lane ``drop_lane`` names. One hand a hop
@@ -3458,7 +3476,8 @@ def _carry_starts(tree, sp, short=True, long=False, targets=()):
     splitter's half or a belt end. -> [(state6, g0, ("carry", the state picked from, the
     hand's tile, the new belt's tile, the hand's name, its facing 0-3))].
 
-    5.0.30: ``short`` the hand ``carry_name`` (one tile from the belt, dropping one tile beyond),
+    5.0.30: ``short`` the short kind laid (``_short_for``: the cheapest allowed one that passes
+    the leg's need; None: no short hand), one tile from the belt, dropping one tile beyond;
     ``long`` the long hand ``long_carry_name`` too (two tiles from the belt, dropping two
     beyond, over whatever lies between). A hand moves every item it picks: only off a belt that
     holds the net alone (another net of the job aboard would go with it). Off a belt that runs
@@ -3469,9 +3488,9 @@ def _carry_starts(tree, sp, short=True, long=False, targets=()):
     k, me = tree.costs, tree.me
     reaches = []
     if short:
-        reaches.append((1, k.get("carry_name") or "fast-inserter", k["carry"]))
+        reaches.append((1, short, k["carry"]))
     if long and long_on(k):
-        reaches.append((2, k.get("long_carry_name") or "long-handed-inserter", k["long_carry"]))
+        reaches.append((2, k["long_carry_name"], k["long_carry"]))
     out = []
 
     def taken(t):
@@ -3553,7 +3572,7 @@ def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, targets=(), fi
         sp.carry, sp.room = set(), {}
     if sp is not None and job is not None:
         need = min([_goal_need(job, i) for i in targets] or [0.0])
-        short = need <= float(k.get("carry_rate") or 0.0) + 1e-9
+        short = _short_for(k, need)
         lng = long_on(k) and need <= float(k.get("long_carry_rate") or 0.0) + 1e-9
         if carry_on(k) and not _NO_CARRY[0] and not sp.straight and (short or lng):
             out += _carry_starts(tree, sp, short, lng, targets)
@@ -3699,7 +3718,7 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None, far
             # onto ``b``, a carry root as a long branch's is
             u = _towards(a, b)
             q = (a[0] + 2 * DX[u], a[1] + 2 * DY[u])
-            name = t.costs.get("long_carry_name") or "long-handed-inserter"
+            name = t.costs["long_carry_name"]
             init = [EMPTY, EMPTY]
             init[_LI[phys.drop_lane(u * 4, b[2] * 4)]] = t.me
             t.roots[b] = (tuple(init), ("carry", q))

@@ -2246,7 +2246,7 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
           first=(), skip=(), memo=None, again=(), on_net=None, on_reach=None, seeds=None,
           retry="changed", pipe=None, store=None, keep=(), stale=None, regions=(),
           pinned_hand=None, hand_size=None, costs=None, standing=None, manual=(),
-          net_settings=None, asks=None, only=None, kept_seeds=None):
+          net_settings=None, asks=None, only=None, kept_seeds=None, hands_allow=None):
     """One factory's nets routed: ``route.route_layout`` as it is, behind the step's name.
     -> ``route.Routed`` (``layout`` with the carriers added, ``routed``, ``failed`` {net: why},
     ``kept``, ``patched``, ``again``, ``maxflow``, ``memo``, ``compiled``, ``passthrough``,
@@ -2277,7 +2277,10 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
 
     ``net_settings`` {scope: ``routesettings.NetSettings``}: the settings each net is routed
     under (``settingwords.resolve``); None: the ones the source writes (SPEC P2: nothing
-    escalates on its own). ``m2m`` and ``group_max`` went with router 5.0."""
+    escalates on its own). ``m2m`` and ``group_max`` went with router 5.0.
+
+    ``hands_allow`` (5.0.30): the build's allowed short hand kinds (the ``hands`` step's
+    ``--allow``), the kinds a carry hand may be; None: the route's own rungs."""
     return routemod.route_layout(
         flat, layout, cat, bounds=bounds, margin=margin, retries=retries, limit=limit,
         blocked=blocked, hand=hand, patch=patch, ug=ug, group_budget=group_budget,
@@ -2285,7 +2288,7 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
         on_reach=on_reach, seeds=seeds, retry=retry, pipe=pipe, store=store, keep=keep,
         stale=stale, regions=regions, pinned_hand=pinned_hand, hand_size=hand_size, costs=costs,
         standing=standing, manual=manual, net_settings=net_settings, asks=asks, only=only,
-        kept_seeds=kept_seeds)
+        kept_seeds=kept_seeds, hands_allow=hands_allow)
 
 
 def route_unit(flat, layout, cat, unit, **settings):

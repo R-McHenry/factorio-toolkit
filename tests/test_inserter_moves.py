@@ -15,6 +15,10 @@ from fkcore.steiner import DX, DY, Grid
 
 CAT = Catalog.load()
 A, F = 1, ls.FOREIGN
+#: the lane search's prices with the kinds a carry may be (a build's come from its allowed
+#: hands, ``route.route_ctx``; the search's own defaults name none)
+KINDS = dict(ls.COSTS, carry_kinds=(("inserter", 0.83), ("fast-inserter", 2.31)),
+             long_carry_name="long-handed-inserter", long_carry_rate=1.15)
 SIZE = 16
 
 
@@ -58,7 +62,7 @@ class CrossTest(unittest.TestCase):
         for r in range(4):
             with self.subTest(rot=r):
                 grid, job = wall_job(r)
-                res = ls.route(grid, job)
+                res = ls.route(grid, job, costs=KINDS)
                 self.assertEqual(res.problems, [])
                 tree = res.trees[A]
                 self.assertEqual(tree.counts()["undergrounds"], 0)
@@ -81,7 +85,7 @@ class CrossTest(unittest.TestCase):
 
     def test_a_flow_past_one_long_hand_tunnels(self):
         grid, job = wall_job(flow=3.0)
-        tree = ls.route(grid, job).trees[A]
+        tree = ls.route(grid, job, costs=KINDS).trees[A]
         self.assertEqual(_long_hands(tree), [])
         self.assertGreater(tree.counts()["undergrounds"], 0)
 
@@ -94,7 +98,7 @@ class SplitTest(unittest.TestCase):
         goals = [ls.Fixed("end", (15, 8), 1, (ls.ANY, ls.ANY), nets={A}),
                  ls.Tap("m", (7, 1, 9, 3), {A}, k=1, flow=0.5)]
         job = ls.LaneJob(["a"], starts={A: [((0, 8), 1, (A, A))]}, goals=goals, flow=0.5)
-        res = ls.route(_grid(occ), job)
+        res = ls.route(_grid(occ), job, costs=KINDS)
         self.assertEqual(res.problems, [])
         tree = res.trees[A]
         self.assertEqual(tree.counts()["splitters"], 0)
@@ -110,7 +114,7 @@ class MixTest(unittest.TestCase):
         # the crossing above, the belt holding another design's items on its right lane: a
         # hand would take them too, so the net goes over the wall by a tunnel
         grid, job = wall_job(lanes=(A, F))
-        res = ls.route(grid, job)
+        res = ls.route(grid, job, costs=KINDS)
         tree = res.trees[A]
         self.assertEqual([d for d in tree.drops if isinstance(d[3], tuple)], [])
         self.assertGreater(tree.counts()["undergrounds"], 0)
@@ -167,6 +171,45 @@ class CoalTest(unittest.TestCase):
         rows = {ln.split()[0]: ln for ln in routed.report(rr)[0] if "coal " in ln}
         asked, got = (float(v) for v in rows["fuel"].split()[2:4])
         self.assertAlmostEqual(got, asked, places=3)
+
+
+
+class KindTest(unittest.TestCase):
+    """5.0.30: a carry hand is a kind the build allows: the cheapest allowed short kind that
+    passes its flow, and a long one only where the long hand is allowed."""
+
+    def setUp(self):
+        saved = avail._snapshot
+        avail._snapshot = avail.Snapshot()
+        self.addCleanup(setattr, avail, "_snapshot", saved)
+
+    def routed(self, **kw):
+        f = lang.parse(STEAM, "t.fk")
+        flat = elaborate(f, dict(f.modules), CAT, "t")
+        lay = expand.expand_factory(flat, CAT)[0]
+        r = route.route_layout(flat, lay, CAT, **kw)
+        self.assertEqual(r.failed, {})
+        return r
+
+    def test_the_cheapest_allowed_kind_and_long_hands_only_where_allowed(self):
+        from fkcore.handopts import Choice
+        from fkcore.routesettings import NetSettings
+        for allow in (["inserter", "fast-inserter"], ["fast-inserter"]):
+            with self.subTest(allow=allow):
+                kinds = {e.name for e in carry_hands(self.routed(hands_allow=allow).layout, "fuel")}
+                # the coal's carry hands, short ones of the cheapest allowed kind
+                self.assertEqual(kinds - {"long-handed-inserter"}, {allow[0]})
+        # the far row off: no long hand carries
+        hands = NetSettings().hands
+        hands.far = Choice("off")
+        r = self.routed(net_settings={"": NetSettings(hands=hands)})
+        self.assertNotIn("long-handed-inserter",
+                         {e.name for e in carry_hands(r.layout, "fuel")})
+
+
+STEAM = open(__file__.replace("tests" + __import__("os").sep + "test_inserter_moves.py",
+                              "agent/docs/examples/steam.fk".replace("/", __import__("os").sep)),
+             encoding="utf-8").read()
 
 
 if __name__ == "__main__":

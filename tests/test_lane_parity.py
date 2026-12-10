@@ -395,7 +395,9 @@ def fam_hop(rnd):
              for i, rc in enumerate(rects)]
     job = ls.LaneJob(["a"], starts={A: [(start[0], start[1], lanes)]}, goals=goals,
                      rounds=rnd.choice([0, 0, 2]), no_stub=rnd.random() < 0.5)
-    costs = dict(ls.COSTS, long_carry=rnd.choice([0.5, 1.0, 3.0, 3.0]), ug=rnd.choice([6.0, 9.0]))
+    costs = dict(ls.COSTS, long_carry=rnd.choice([0.5, 1.0, 3.0, 3.0]), ug=rnd.choice([6.0, 9.0]),
+                 carry_kinds=(("inserter", 0.83), ("fast-inserter", 2.31)),
+                 long_carry_name="long-handed-inserter", long_carry_rate=1.15)
     return Case("", occ, job, size=(w, h), costs=costs)
 
 
