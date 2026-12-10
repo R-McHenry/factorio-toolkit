@@ -789,6 +789,22 @@ def _net_ends(flat, net):
     return out
 
 
+def _resealed(flat, new, prev):
+    """The module instances whose sealing changed between the committed layout ``prev`` and
+    ``new``: {path: (what it was, what it is)}. A sealed module has an instance record of its
+    own (its frame and ports); an unsized one has none, only its children's."""
+    out = {}
+    for path, inst in flat.insts.items():
+        if getattr(inst, "module", None) is None:
+            continue
+        if path in prev.insts and inst.size is None:
+            out[path] = ("sealed", "unsized")
+        elif path in new.insts and path not in prev.insts \
+                and any(q.startswith(path + "/") for q in prev.insts):
+            out[path] = ("unsized", "sealed")
+    return out
+
+
 def _pinned_routes(flat, new, prev, cat):
     """The committed routes the router may keep (route --only stale): -> ({net: its committed
     carriers}, {net: why it is routed again}). A fluid net is routed again when the new layout
@@ -811,6 +827,13 @@ def _pinned_routes(flat, new, prev, cat):
     # routed again (pinned, a cell's feeds came back partly-connected even with --reroute)
     rekind = {p: (prev.insts[p].kind, r.kind) for p, r in new.insts.items()
               if p in prev.insts and prev.insts[p].kind != r.kind}
+    # 5.0.24 (exp10, 12-09: CoalField given a size and a port, built, then both taken off again):
+    # a module whose sealing changed is swapped as well. The old layout's record of it as sealed
+    # read on the unsized module (no frame, no ports) crashed route.jobs, and the fallback read
+    # the same record and crashed again. Unsealed or sealed anew, its old routes lead to ends it
+    # no longer has: they are read without it and its nets are laid again
+    resealed = _resealed(flat, new, prev)
+    rekind.update(resealed)
 
     def under(path):
         return next((q for q in rekind if path == q or path.startswith(q + "/")), None)
@@ -837,7 +860,10 @@ def _pinned_routes(flat, new, prev, cat):
     except Exception:                    # noqa: BLE001 - a swapped module's ports, unreadable
         same = set()
         view = view_of(same)
-        old = route.jobs(flat, view, cat) if view.insts else {}
+        try:
+            old = route.jobs(flat, view, cat) if view.insts else {}
+        except Exception:                # noqa: BLE001 - the old layout unreadable: laid again
+            old = {}
     now = route.jobs(flat, new, cat)
     # 67-router-keep R2 (fk-s3 seed v2, 11-12): both job sets read a sealed module's port tiles
     # from the new source, so a port that moved (ann.crude @w8 -> @w13) looked where it was, and
@@ -847,6 +873,15 @@ def _pinned_routes(flat, new, prev, cat):
     taken = set()
     for e in new.entities.values():
         taken |= fkp.tiles_of(cat, e)
+    # 5.0.24 (exp10, 12-09): a module sealed now claims its frame, and the routes laid across it
+    # while it was unsized (c2c|c2o through CoalField) left its own belt no way inside: "cannot
+    # reach", unrouted or not. Their carriers inside the frame go, and the router mends the hole
+    for path, (_was, now_is) in resealed.items():
+        if now_is == "sealed" and path in new.insts:
+            try:
+                taken |= set(expand.claim_shape_of(flat, new, path, cat).tiles())
+            except Exception:            # noqa: BLE001 - no frame to read: nothing is cleared
+                pass
     pinned, again = {}, {}
     by_net = {}
     for e in prev.entities.values():
@@ -859,7 +894,8 @@ def _pinned_routes(flat, new, prev, cat):
                                   if outside_hit(o.rsplit(".", 1)[0])), None)
         if hit is not None:
             was, kind = rekind[hit]
-            again[net] = f"{hit} changed kind since the committed .fkp ({was} -> {kind})"
+            again[net] = (f"{hit} is {kind} now, {was} in the committed .fkp" if hit in resealed
+                          else f"{hit} changed kind since the committed .fkp ({was} -> {kind})")
             continue
         ports = [k for k in _net_ends(flat, net) if k in moved_ports]
         if ports and now[net].fluid:
@@ -2273,7 +2309,12 @@ def _asked(flat, spec):
     for name in (s.strip() for s in spec.split(",")):
         if not name:
             continue
-        hit = {n for n in flat.nets if name == "all" or n == name or n.startswith(name + "/")}
+        # 5.0.24 (exp10, 12-09): a net of a lane pair is laid under the pair's name (``A|B``,
+        # route_name), so ``again="fe_c2"`` popped nothing and ``again="fe_c2|fe_o2"`` named no
+        # net. Either half, or the pair's own name, asks for the pair
+        parts = fkp.net_names(name) if "|" in name else [name]
+        hit = {route_name(flat, n) for n in flat.nets
+               if any(p == "all" or n == p or n.startswith(p + "/") for p in parts)}
         nets |= hit
         if not hit:
             unknown.append(name)
