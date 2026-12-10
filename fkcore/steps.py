@@ -2502,7 +2502,7 @@ def cover_robots(layouts, flats, cat, *, roboport="roboport", storage=None, trim
     places = surface.places if surface is not None else {}
     out, lines, checks = dict(layouts), [], []
     if storage not in (None, "none", "off"):
-        lines.append("cover robots: --storage is gone in 3.0 (no chest beside a roboport); ignored")
+        lines.append("cover robots: --storage is no option (no chest goes beside a roboport); ignored")
     for factory, lay in list(layouts.items()):
         near = robots.served(places, infra, out, factory, cat)
         keep_out = blocked.get(factory, frozenset())        # no roboport or chest on water

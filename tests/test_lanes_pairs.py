@@ -432,7 +432,7 @@ class RatesCommandTest(unittest.TestCase):
         flat, r = routed_layout()
         fkp.save(r.layout, os.path.join(self.dir, "t.fkp"), CAT)
         text = self.rates()
-        self.assertIn("routed t (V2: the lanes and inserters as laid)", text)
+        self.assertIn("routed t (the lanes and inserters as laid)", text)
         self.assertIn("on t.fkp as last laid out", text)
         self.assertRegex(text, r"ore_ +iron-ore .*\.L \(yellow lanes\)")
         self.assertIn("inserter hands as given", text)

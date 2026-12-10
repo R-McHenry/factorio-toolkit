@@ -784,7 +784,7 @@ def report(r: Routed, factory=None):
     """-> (report lines, too-thin checks)."""
     flat, res, lg = r.flat, r.res, r.lg
     where = f"{factory} " if factory else ""
-    head = (f"routed {factory or flat.name} (V2: the lanes and inserters as laid): "
+    head = (f"routed {factory or flat.name} (the lanes and inserters as laid): "
             f"{len(lg.nodes)} connectors and machines; ")
     if not r.machines:
         head += "no machines"

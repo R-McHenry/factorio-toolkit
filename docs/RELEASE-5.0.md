@@ -1,5 +1,8 @@
 # 5.0.0: one lane search, one ask table, one judge (2026-12-08)
 
+> The ladder, its rungs and `climb` described below were taken out in 5.0.2
+> (`RELEASE-5.0.2.md`). Routing settings are set by hand; `agent/docs/TOOLKIT.md` has the words.
+
 5.0 is the generation built against `SPEC.md`. Since 4.4.0 three pieces have come together on main:
 - a router that lays every searched belt net with one lane search;
 - a build in which every route is sized to one ask table and graded by one judge, ending in a
