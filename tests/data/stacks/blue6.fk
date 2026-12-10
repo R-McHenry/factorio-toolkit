@@ -42,7 +42,7 @@ circ  = Chest<requester, item=electronic-circuit, rate=2/s> @(40, 22)
 plas  = Chest<requester, item=plastic-bar, rate=2/s>        @(40, 28)
 cab   = Chest<requester, item=copper-cable, rate=4/s>       @(34, 34)
 packs = Chest<provider, limit=8>                            @(25, 2)
-blue  = Stack<cell=BlueCell6, n=2> @(14, 6)
+blue  = Stack<cell=BlueCell6, n=2> @(14, 12)
 
 net fe_a: steel -> blue.a_in
 net ge_a: gear -> blue.a_in
@@ -55,3 +55,4 @@ lanes ci | pl
 net ca:   cab -> blue.d_in
 net out:  blue.t_out -> packs
 set packs.in: filter=chemical-science-pack
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

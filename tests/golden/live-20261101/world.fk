@@ -336,7 +336,7 @@ module HubO size 8x4 {
 }
 hubo = HubO @(996, 992)   # map -4..3, -8..-5: by the mall and the kit's storage chests
 ref  = Refinery<recipe=advanced-oil-processing>    @(1003, 975)
-osp  = OffshorePump<rate=1200/s>                @(989, 950, rot 3)
+osp  = OffshorePump<rate=1200/s>                @(989, 951, rot 3)
 sul  = ChemPlant<recipe=sulfur>                 @(995, 965)
 exp  = ChemPlant<recipe=explosives>             @(991, 965)
 lm   = Assembler<recipe=land-mine, machine=assembling-machine-2> @(991, 969)   # ~3560k: asm1 was the campaign's limit (exp sat full); asm2 = 36/min
@@ -457,7 +457,7 @@ net mi_s: mil.mi_out -> lab3
 # P1 (~1730k): STEAM POWER. The kit's reactor runs 1 heat exchanger (10 MW) and the accumulators sat
 # empty (labs low_power). Nuclear-power is far (uranium); solar-energy queued first. 2 boilers + 4
 # engines (3.6 MW) on the lake's east shore (map -7..10, -79..-58), coal off the coal net.
-osp2 = OffshorePump<rate=1200/s>               @(993, 938, rot 3)
+osp2 = OffshorePump<rate=1200/s>               @(993, 939, rot 3)
 sb1  = Boiler<fuel=coal>                       @(995, 934)
 sb2  = Boiler<fuel=coal>                       @(1003, 934)
 se1  = SteamEngine                             @(995, 921)
@@ -473,7 +473,7 @@ net steam:  sb1, sb2 -> se1, se2, se3, se4
 # its own makers (then re-point epl). Power: ~7 MW (N1 gave 30 MW more).
 ei_a   = MinerRow<n=16, resource=iron-ore>   @(1278, 936)   # map 278,-64
 ei_b   = MinerRow<n=16, resource=iron-ore>   @(1278, 946)   # map 278,-54
-ei_col = Stack<cell=FurnacePair, n=12>       @(1258, 928)   # map 258..271, -72..-36
+ei_col = Stack<cell=FurnacePair, n=12>       @(1258, 961)   # map 258..271, -72..-36
 ebx    = Chest<provider, limit=8>            @(1045, 998)   # hub zone, map 45,-2
 net eoa: ei_a -> ei_col.oa_in
 net eob: ei_b -> ei_col.ob_in
@@ -491,14 +491,14 @@ bm     = BeltMall2                                                  @(1068, 999)
 # in the factory district (x440..500) until the blue line there takes the belts.
 fe2_a   = MinerRow<n=16, resource=iron-ore>     @(1530, 918)   # map 530,-82
 fe2_b   = MinerRow<n=16, resource=iron-ore>     @(1530, 928)   # map 530,-72
-fe2_col = Stack<cell=FurnacePair, n=12>         @(1507, 900)   # map 507..520, -100..-64
+fe2_col = Stack<cell=FurnacePair, n=12>         @(1507, 933)   # map 507..520, -100..-64
 fe2_box = Chest<plain>                          @(1480, 960)   # map 480,-40 (district)
 net fe2a: fe2_a -> fe2_col.oa_in
 net fe2b: fe2_b -> fe2_col.ob_in
 net fe2p: fe2_col.pl_out -> s5_gear.in_in, s5_circ.wi_in, s5_circ.ei_in, s5_grn.fe_in, b5_st.in_in, b5_gear, b5_pipe, b5_circ.wi_in, b5_circ.ei_in, fe2_box   # P5a; P5b: + the blue line: through the science district
 cu2_a   = MinerRow<n=16, resource=copper-ore>   @(1528, 848)   # map 528,-152
 cu2_b   = MinerRow<n=16, resource=copper-ore>   @(1528, 858)   # map 528,-142
-cu2_col = Stack<cell=CopperPair, n=12>          @(1505, 830)   # map 505..518, -170..-134
+cu2_col = Stack<cell=CopperPair, n=12>          @(1505, 863)   # map 505..518, -170..-134
 net cu2a: cu2_a -> cu2_col.oa_in
 net cu2b: cu2_b -> cu2_col.ob_in
 net cu2p: cu2_col.pl_out -> s5_circ.cu_in, s5_red.c_in, b5_circ.cu_in, b5_cabl   # P5a; P5b: + the blue line. ~4480k cu2_box gone: its corner (480,-130) is cliffs; the row runs south at x499 and along y-128.5 (helpers/cu2detour.lua, fk adopt)
@@ -525,7 +525,7 @@ c4_r4  = Refinery<recipe=basic-oil-processing>   @(1413, 1170)
 c4_pl1 = ChemPlant<recipe=plastic-bar>           @(1394, 1180)
 c4_pl2 = ChemPlant<recipe=plastic-bar>           @(1400, 1180)
 c4_su  = ChemPlant<recipe=sulfur>                @(1410, 1180)
-c4_osp = OffshorePump<rate=1200/s>               @(1435, 1177, rot 1)   # ~4470k Rory moved it one tile onto the water's edge
+c4_osp = OffshorePump<rate=1200/s>               @(1436, 1177, rot 1)   # ~4470k Rory moved it one tile onto the water's edge
 c4_cm  = MinerRow<n=4, resource=coal>            @(1386, 848)    # map 386,-152
 c4_pb  = Chest<provider, limit=4>                @(1396, 1186)
 c4_sb  = Chest<provider, limit=2>                @(1412, 1186)
@@ -541,11 +541,11 @@ net c4_suo:   c4_su -> c4_sb, b5_chem.su_in   # P5b
 # lab-tested in game/scilab.fk (~3895k: red 36/min, green 31/min). Iron from fe2p, copper from cu2p
 # (their boxes stay as the ends). North row: gears + circuits; south row: red, green, labs. Blue
 # packs (labs.b_in) come with P5b's blue line.
-s5_gear = Stack<cell=GearCell, n=4>     @(1446, 896)    # map 446,-104
+s5_gear = Stack<cell=GearCell, n=4>     @(1446, 905)    # map 446,-104
 s5_circ = CircuitCell                   @(1456, 896)    # map 456..479, -104..-96
-s5_red  = Stack<cell=RedCell2, n=4>     @(1446, 920)    # map 446,-80
-s5_grn  = Stack<cell=GreenCell, n=4>    @(1458, 916)    # map 458,-84
-s5_labs = Stack<cell=LabCell3, n=6>     @(1476, 916)    # map 476,-84
+s5_red  = Stack<cell=RedCell2, n=4>     @(1446, 929)    # map 446,-80
+s5_grn  = Stack<cell=GreenCell, n=4>    @(1458, 934)    # map 458,-84
+s5_labs = Stack<cell=LabCell3, n=6>     @(1476, 931)    # map 476,-84
 net s5_gw: s5_gear.out_out -> s5_red.g_in, s5_grn.g_in
 net s5_gc: s5_circ.wo_out, s5_circ.eo_out -> s5_grn.c_in
 net s5_rp: s5_red.p_out -> larea.r_in   # ~4240k: to the lab area (was s5_labs.r_in)
@@ -560,10 +560,10 @@ b5_circ = CircuitCell                                                     @(1400
 b5_gear = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2> @(1484, 970)
 b5_pipe = Assembler<recipe=pipe, machine=assembling-machine-2>            @(1488, 970)
 b5_cabl = Assembler<recipe=copper-cable, machine=assembling-machine-2>    @(1492, 970)
-b5_adv  = Stack<cell=AdvCircuitCell2, n=8>      @(1430, 988)   # 8 not 6: the spare goes to b5_acb (roboports)
-b5_eng  = Stack<cell=EngineCell, n=7>           @(1446, 988)
-b5_chem = Stack<cell=ChemCell2, n=8>            @(1462, 988)
-b5_st   = Stack<cell=SteelCell, n=4>            @(1477, 988)
+b5_adv  = Stack<cell=AdvCircuitCell2, n=8>      @(1430, 1009)   # 8 not 6: the spare goes to b5_acb (roboports)
+b5_eng  = Stack<cell=EngineCell, n=7>           @(1446, 1006)
+b5_chem = Stack<cell=ChemCell2, n=8>            @(1462, 1009)
+b5_st   = Stack<cell=SteelCell, n=4>            @(1477, 997)
 b5_acb  = Chest<provider, limit=5>              @(1466, 983)   # north of b5_chem, where the a lane leaves; adv circuits for the mall's roboports (temporary, outside the hub)
 
 net b5_gc: b5_circ.wo_out, b5_circ.eo_out -> b5_adv.g_in
@@ -592,3 +592,4 @@ e18 = Roboport @(1128, 1148)   # map 130,150: the SE-well pole line (50 to 80,15
 e19 = Roboport @(1160, 1188)   # map 162,190: the same, to 210,225
 e20 = Roboport @(1398, 1160)   # map 400,162: round the chem lake's W side (37 to 440,130)
 e21 = Roboport @(1414, 1204)   # map 416,206: joins the chem block's island (24 to 440,215)
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

@@ -40,7 +40,7 @@ module LabCol5 size 11x44 {
   port y_in  : in  utility-science-pack @w40
   port y_out : out utility-science-pack @e40
   stack p_in -> p_out, g_in -> g_out, r_in -> r_out, b_in -> b_out, y_in -> y_out
-  labs = Stack<cell=LabCell5, n=10> @(0, 0)
+  labs = Stack<cell=LabCell5, n=10> @(0, 27)
   net r: r_in -> labs.pa_in, r_out
   net g: g_in -> labs.pa_in, g_out
   net b: b_in -> labs.pb_in, b_out
@@ -85,3 +85,4 @@ module YellowB size 11x3 {
   lanes u | f
   net y: y_in, a -> y_out
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

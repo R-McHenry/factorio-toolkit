@@ -507,7 +507,7 @@ def write(c, flat, cat, path):
             if not 0 < ln <= len(lines):
                 continue
             lines[ln - 1] = layout.hint_line(lines[ln - 1],
-                                             layout.written_hint(flat, cat, p, (x + dx, y + dy, rot)))
+                                             layout.spec_hint(flat, cat, p, (x + dx, y + dy, rot)))
             changed += 1
     with open(src, "w", encoding="utf-8", newline="") as fh:
         fh.write("".join(lines))

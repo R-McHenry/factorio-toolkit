@@ -64,7 +64,7 @@ module PurpCol size 16x33 {
   port f_in : in  electric-furnace | productivity-module @s3
   port r_in : in  rail | rail @s4
   port p_out: out production-science-pack @s10
-  c = Stack<cell=PurpB, n=9> @(0, 3)
+  c = Stack<cell=PurpB, n=9> @(0, 27)
   bt = Beacon1 @(0, 0)
   bb = Beacon1 @(0, 30)
   e0 = Beacon1 @(11, 0)
@@ -91,7 +91,7 @@ module EFCol size 16x21 {
   port sb_in : in  steel-plate | stone-brick @s4
   port e_out : out electric-furnace @s10
   port m_out : out productivity-module @n3
-  c = Stack<cell=EFB, n=5> @(0, 3)
+  c = Stack<cell=EFB, n=5> @(0, 15)
   bt = Beacon1 @(0, 0)
   bb = Beacon1 @(0, 18)
   e0 = Beacon1 @(11, 0)
@@ -152,8 +152,8 @@ module Spring24<plate=iron-plate, ore=iron-ore> size 27x50 {
   port ore : in  $ore | $ore @s6
   port pa  : out $plate @s10
   port pb  : out $plate @s20
-  a  = Stack<cell=FurnB, n=12, plate=$plate, ore=$ore> @(1, 5)
-  b  = Stack<cell=FurnB, n=12, plate=$plate, ore=$ore> @(11, 5)
+  a  = Stack<cell=FurnB, n=12, plate=$plate, ore=$ore> @(1, 38)
+  b  = Stack<cell=FurnB, n=12, plate=$plate, ore=$ore> @(11, 38)
   cap0 = Beacon1 @(21, 5)
   cap1 = Beacon1 @(21, 8)
   cap2 = Beacon1 @(21, 11)
@@ -182,8 +182,8 @@ module Spring28<plate=iron-plate, ore=iron-ore> size 27x56 {
   port ore : in  $ore | $ore @s6
   port pa  : out $plate @s10
   port pb  : out $plate @s20
-  a  = Stack<cell=FurnB, n=14, plate=$plate, ore=$ore> @(1, 5)
-  b  = Stack<cell=FurnB, n=14, plate=$plate, ore=$ore> @(11, 5)
+  a  = Stack<cell=FurnB, n=14, plate=$plate, ore=$ore> @(1, 44)
+  b  = Stack<cell=FurnB, n=14, plate=$plate, ore=$ore> @(11, 44)
   cap0 = Beacon1 @(21, 5)
   cap1 = Beacon1 @(21, 8)
   cap2 = Beacon1 @(21, 11)
@@ -208,3 +208,4 @@ module Spring28<plate=iron-plate, ore=iron-ore> size 27x56 {
   net pa_: a.pl_out -> pa
   net pb_: b.pl_out -> pb
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

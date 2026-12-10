@@ -23,9 +23,10 @@ module PlasticCell<fuel=coal> size 12x5 {
 
 gas   = InfinityPipe<fluid=petroleum-gas, rate=80/s> @(7, 26)
 coal  = Chest<requester, item=coal, rate=4/s> @(2, 26)
-line  = Stack<cell=PlasticCell, n=4> @(2, 4)
+line  = Stack<cell=PlasticCell, n=4> @(2, 19)
 box   = Chest<provider, limit=8, rate=8/s> @(18, 26)
 
 net fuel:    coal -> line.c_in
 net gas_:    gas -> line.gas_in
 net plastic: line.p_out -> box
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

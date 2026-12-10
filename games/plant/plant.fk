@@ -20,9 +20,9 @@
 signal temp = signal-T                            # pinned (fnet's rule: a signal is a decision)
 
 reactor = Reactor<read=temperature, signal=temp>  @(2, 5)       # its temperature on its wire as T
-hx      = HeatExchanger                           @(7, 6, rot 1)   # needs 500 C to make steam
-t1      = SteamTurbine                            @(10, 4, rot 1)
-t2      = SteamTurbine                            @(10, 7, rot 1)
+hx      = HeatExchanger                           @(9, 6, rot 1)   # needs 500 C to make steam
+t1      = SteamTurbine                            @(15, 4, rot 1)
+t2      = SteamTurbine                            @(15, 7, rot 1)
 pump    = OffshorePump                            @(7, 0)
 cells   = Chest<requester, item=uranium-fuel-cell, rate=0.005/s, request=20, max=50, trash> @(0, 6)
 spent   = Chest<plain, chest=iron-chest>          @(0, 5)       # off the network: robots never empty it
@@ -71,3 +71,4 @@ behave fuel_saver on fuel_ctl {
 # saver. When it is full the spent inserter stops, the reactor's used-cell slot fills, and the
 # reactor can no longer start a cell: the plant goes dark.
 expect spent.fill < 1 within 289 h at full_load
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

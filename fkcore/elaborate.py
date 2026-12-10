@@ -1955,6 +1955,42 @@ def _fluid_port(p, cat, src):
     return fluids[0]
 
 
+#: 5.1 (ISOTROPY-AUDIT rule 10, step 4): a Stack grows along a vector, the normal of its cells'
+#: FAR edge, from its origin: cell k stands k steps along it (the head, when there is one, at the
+#: origin and the cells past it), whichever way that is, so raising n never moves cell 0 or the
+#: head. False: the reading before 5.1, where a Stack growing north or west kept to the +x,+y
+#: quadrant and put cell 0 farthest out (``fk migrate-frames`` reads old Stacks so).
+STACK_VECTOR = True
+
+
+def stack_places(grow, n, cell, head=None):
+    """(k -> the origin of cell k, the head's origin or None) of a Stack of ``n`` cells of
+    ``cell`` (w, h) growing toward edge ``grow`` (n, e, s, w) of its own frame, with a head of
+    ``head`` (w, h) or None (``STACK_VECTOR``)."""
+    w, h = cell
+    hw, hh = head if head is not None else (0, 0)
+    if not STACK_VECTOR:
+        at = {"n": lambda k: (0, (n - 1 - k) * h), "s": lambda k: (0, hh + k * h),
+              "e": lambda k: (hw + k * w, 0), "w": lambda k: ((n - 1 - k) * w, 0)}[grow]
+        hat = {"n": (0, n * h), "s": (0, 0), "e": (0, 0), "w": (n * w, 0)}[grow]
+        return at, (hat if head is not None else None)
+    # each frame's origin is its own top-left: a cell past the head going north or west starts a
+    # whole cell (and the head) back
+    lead = 1 if head is not None else 0
+    at = {"n": lambda k: (0, -(k + lead) * h), "s": lambda k: (0, hh + k * h),
+          "e": lambda k: (hw + k * w, 0), "w": lambda k: (-(k + lead) * w, 0)}[grow]
+    return at, ((0, 0) if head is not None else None)
+
+
+def stack_shift(grow, n, cell, head=False):
+    """The move (dx, dy), in the Stack's own frame, that takes a Stack's origin read before
+    5.1 to the one that lays the same cells now (``fk migrate-frames``): (0, 0) for a Stack
+    growing south or east."""
+    w, h = cell
+    k = n if head else n - 1
+    return {"n": (0, k * h), "w": (k * w, 0)}.get(grow, (0, 0))
+
+
 def _stack_module(flat, inst, path, modules, src, cat=None):
     """``Stack<cell=CELL, n=N, head=HEAD>`` (2.0.48, Rory 2026-10-26: "a more generic linear
     template, with each unit programmed routed and validated like any other module ... matching
@@ -2044,12 +2080,10 @@ def _stack_module(flat, inst, path, modules, src, cat=None):
             raise ElabError(src, inst.line, f"{path}: head {hname} needs a size")
     w, h = cell.size
     hw, hh = head.size if head is not None else (0, 0)
-    at = {"n": lambda k: (0, (n - 1 - k) * h), "s": lambda k: (0, hh + k * h),
-          "e": lambda k: (hw + k * w, 0), "w": lambda k: ((n - 1 - k) * w, 0)}[grow]
+    at, hat = stack_places(grow, n, (w, h), (hw, hh) if head is not None else None)
     insts = [lang.Inst(str(k), cname, dict(cfwd, dnp=True) if k >= built else dict(cfwd),
                        {"at": (*at(k), 0)}, inst.line) for k in range(n)]
     if head is not None:
-        hat = {"n": (0, n * h), "s": (0, 0), "e": (0, 0), "w": (n * w, 0)}[grow]
         insts.insert(0, lang.Inst("head", hname, dict(hfwd), {"at": (*hat, 0)}, inst.line))
     nets = []
     for near, far, _line in cell.stacks:
@@ -2248,6 +2282,56 @@ class _Subst:
 
 
 def _conn_want(flat, bus, keys):
+    """Where along ``bus`` (its own x, from its head) a connection's endpoint stands, or None:
+    5.1 (ISOTROPY-AUDIT rule 9) in the bus's own frame (``flat.frames``), at any rot: a sibling
+    in its scope that stands wholly on its staircases' side (its own north, y < 0) is placed by
+    its west end in that frame, or by its port's tile; anything else keeps the packed order.
+    Before 5.1 (``fragments.BUS_OWN_FRAME`` False): ``_conn_want_compass``."""
+    from . import fragments as fragmod, frames
+    if not fragmod.BUS_OWN_FRAME:
+        return _conn_want_compass(flat, bus, keys)
+    world = flat.frames
+    if world is None or not bus.hints or bus.hints.get("at") is None:
+        return None
+    try:
+        me = world.find(bus.path)
+    except KeyError:
+        return None
+    scope = bus.path.rsplit("/", 1)[0] if "/" in bus.path else ""
+    got = []
+    for key in keys:
+        port = flat.ports.get(key)
+        if port is not None:
+            inst = flat.insts.get(port.scope)
+        else:
+            path = key.rsplit("/", 1)[0]
+            while path and path not in flat.insts:
+                path = path.rsplit("/", 1)[0] if "/" in path else ""
+            inst = flat.insts.get(path)
+        if inst is None or (inst.path.rsplit("/", 1)[0] if "/" in inst.path else "") != scope \
+                or not inst.hints or inst.hints.get("at") is None:
+            continue
+        try:
+            fr = world.find(inst.path)
+        except KeyError:
+            continue
+        sx, sy = inst.hints.get("box") or (0, 0)      # a box module's frame corner (5.1)
+        w, h = inst.size if inst.size is not None else (1, 1)
+        b = frames.Box(sx, sy, sx + w, sy + h, fr).in_(me)
+        if b.y1 > 0:
+            continue                            # not beside the bus on its staircases' side
+        lo = b.x0
+        if inst.size is not None and port is not None:
+            k = port.pos
+            tx, ty = {"n": (w // 2 if k is None else k, 0), "s": (w // 2 if k is None else k, h - 1),
+                      "w": (0, h // 2 if k is None else k),
+                      "e": (w - 1, h // 2 if k is None else k)}[port.side]
+            lo = frames.Tile(sx + tx, sy + ty, fr).in_(me).x
+        got.append(int(lo))
+    return min(got) if got else None
+
+
+def _conn_want_compass(flat, bus, keys):
     """Where along ``bus`` (its own x, from its head) a connection's endpoint stands, from the
     placement hints, or None (2.0.46). A port of a sealed sibling module: its tile's coordinate along
     the bus (a port on the side facing up the bus is that side's coordinate, one along it the

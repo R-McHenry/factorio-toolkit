@@ -8,8 +8,8 @@ module Spring<plate=iron-plate, ore=iron-ore> size 27x44 {
   port ore : in  $ore | $ore @s6
   port pa  : out $plate @s10
   port pb  : out $plate @s20
-  a  = Stack<cell=FurnB, n=10, plate=$plate, ore=$ore> @(1, 5)
-  b  = Stack<cell=FurnB, n=10, plate=$plate, ore=$ore> @(11, 5)
+  a  = Stack<cell=FurnB, n=10, plate=$plate, ore=$ore> @(1, 32)
+  b  = Stack<cell=FurnB, n=10, plate=$plate, ore=$ore> @(11, 32)
   cap0 = Beacon1 @(21, 5)
   cap1 = Beacon1 @(21, 8)
   cap2 = Beacon1 @(21, 11)
@@ -33,3 +33,4 @@ module Spring<plate=iron-plate, ore=iron-ore> size 27x44 {
 }
 
 s = Spring @(0, 0)
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

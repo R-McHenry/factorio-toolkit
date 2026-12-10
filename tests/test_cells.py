@@ -21,14 +21,14 @@ CELLS = os.path.join(ROOT, "kickoff", "template", "game", "cells.fk")
 LINES = {
     "FurnaceCell": """
         ore = Chest<requester, item=iron-ore, rate=2.5/s> @(10, 2)
-        col = Stack<cell=FurnaceCell, n=8> @(10, 8)
+        col = Stack<cell=FurnaceCell, n=8> @(10, 29)
         box = Chest<provider> @(20, 40)
         net o: ore -> col.ore_in
         net p: col.pl_out -> box""",
     "FurnacePair": """
         orea = Chest<requester, item=iron-ore, rate=2.5/s> @(10, 2)
         oreb = Chest<requester, item=iron-ore, rate=2.5/s> @(22, 2)
-        col = Stack<cell=FurnacePair, n=4> @(10, 8)
+        col = Stack<cell=FurnacePair, n=4> @(10, 17)
         box = Chest<provider> @(16, 30)
         net a: orea -> col.oa_in
         net b: oreb -> col.ob_in
@@ -36,7 +36,7 @@ LINES = {
     "StoneFurnaceCell": """
         ore  = Chest<requester, item=iron-ore, rate=1/s> @(4, 2)
         coal = Chest<requester, item=coal, rate=0.5/s> @(14, 2)
-        col  = Stack<cell=StoneFurnaceCell, n=6> @(10, 8)
+        col  = Stack<cell=StoneFurnaceCell, n=6> @(10, 18)
         box  = Chest<provider> @(16, 30)
         net ore_: ore -> col.f_in
         net fuel: coal -> col.f_in
@@ -45,7 +45,7 @@ LINES = {
     "SmelterPair": """
         ore  = Chest<requester, item=iron-ore, rate=2/s> @(4, 2)
         coal = Chest<requester, item=coal, rate=0.5/s> @(14, 2)
-        col  = Stack<cell=SmelterPair, n=6> @(10, 8)
+        col  = Stack<cell=SmelterPair, n=6> @(10, 18)
         box  = Chest<provider> @(16, 30)
         net ore_: ore -> col.f_in
         net fuel: coal -> col.f_in
@@ -58,7 +58,7 @@ LINES = {
         cu1 = Chest<requester, item=copper-plate, rate=2.5/s> @(18, 2)
         cu2 = Chest<requester, item=copper-plate, rate=2.5/s> @(26, 2)
         cu3 = Chest<requester, item=copper-plate, rate=2.5/s> @(30, 2)
-        col = Stack<cell=CircuitCell, n=2> @(10, 10)
+        col = Stack<cell=CircuitCell, n=2> @(10, 19)
         box1 = Chest<provider> @(6, 40)
         box2 = Chest<provider> @(16, 40)
         box3 = Chest<provider> @(26, 40)
@@ -69,14 +69,14 @@ LINES = {
         net circuits: col.wo_out, col.eo_out -> box1, box2, box3, box4""",
     "GearCell": """
         pl  = Chest<requester, item=iron-plate, rate=2/s> @(10, 2)
-        col = Stack<cell=GearCell, n=4> @(10, 8)
+        col = Stack<cell=GearCell, n=4> @(10, 17)
         box = Chest<provider> @(16, 30)
         net i: pl -> col.in_in
         net g: col.out_out -> box""",
     "LabCell": """
         red   = Chest<requester, item=automation-science-pack, rate=0.5/s> @(4, 2)
         green = Chest<requester, item=logistic-science-pack, rate=0.5/s> @(14, 2)
-        labs  = Stack<cell=LabCell, n=6> @(10, 8)
+        labs  = Stack<cell=LabCell, n=6> @(10, 23)
         net r: red -> labs.p_in
         net g: green -> labs.p_in
         lanes r | g""",
@@ -148,7 +148,7 @@ module Mix size 7x3 {
   net m: m_in -> f, m_out
 }
 src = Chest<requester, item="iron-ore,coal", rate=1/s> @(10, 2)
-col = Stack<cell=Mix, n=3> @(10, 8)
+col = Stack<cell=Mix, n=3> @(10, 14)
 net s: src -> col.m_in
 """)
         self.assertTrue(any(c.code == "CLOG" for c in elaborate_file(path, CAT).checks))

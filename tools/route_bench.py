@@ -210,7 +210,7 @@ module FurnaceCell size 7x3 {
 }
 
 ore = MinerRow<n=8, resource=iron-ore> @(19, 7, rot 2)
-col = Stack<cell=FurnaceCell, n=14>     @(10, 12)
+col = Stack<cell=FurnaceCell, n=14>     @(10, 51)
 box = Chest<provider>                  @(30, 58)
 
 net ore_:   ore -> col.ore_in

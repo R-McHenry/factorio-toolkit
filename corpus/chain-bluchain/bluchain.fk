@@ -17,8 +17,8 @@ module BluChain size 170x60 {
   port sulfur_in : in  sulfur | sulfur         @s100 rate=1.2056/s
 
   rm = RedMod @(0, 0)
-  b1 = Stack<cell=Asm3B, n=6, recipe=chemical-science-pack, a=engine-unit, b=advanced-circuit, c=sulfur, out=chemical-science-pack> @(74, 12)
-  b2 = Stack<cell=Asm3B, n=6, recipe=chemical-science-pack, a=engine-unit, b=advanced-circuit, c=sulfur, out=chemical-science-pack> @(85, 12)
+  b1 = Stack<cell=Asm3B, n=6, recipe=chemical-science-pack, a=engine-unit, b=advanced-circuit, c=sulfur, out=chemical-science-pack> @(74, 32)
+  b2 = Stack<cell=Asm3B, n=6, recipe=chemical-science-pack, a=engine-unit, b=advanced-circuit, c=sulfur, out=chemical-science-pack> @(85, 32)
   em = EngMod @(96, 14)
 
   net cu_: cu_in -> rm.cu_in
@@ -32,3 +32,4 @@ module BluChain size 170x60 {
   net sul: sulfur_in -> b1.c_in, b2.c_in
   net out items chemical-science-pack: b1.o_out, b2.o_out -> blu
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

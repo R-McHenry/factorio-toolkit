@@ -20,19 +20,19 @@ module PUChain size 140x52 {
   port acid_in : in  sulfuric-acid           @s125
   port chips   : out processing-unit         @n136
 
-  cua = Stack<cell=FurnB, n=10, plate=copper-plate, ore=copper-ore> @(0, 3)
-  g1  = Stack<cell=GreenB, n=3>                                     @(10, 12)
-  fea = Stack<cell=FurnB, n=9,  plate=iron-plate, ore=iron-ore>     @(20, 6)
-  feb = Stack<cell=FurnB, n=9,  plate=iron-plate, ore=iron-ore>     @(30, 6)
-  g2  = Stack<cell=GreenB, n=3>                                     @(40, 12)
-  cub = Stack<cell=FurnB, n=10, plate=copper-plate, ore=copper-ore> @(50, 3)
-  cuc = Stack<cell=FurnB, n=4,  plate=copper-plate, ore=copper-ore> @(60, 21)
-  g3  = Stack<cell=GreenB, n=2>                                     @(70, 19)
-  fec = Stack<cell=FurnB, n=3,  plate=iron-plate, ore=iron-ore>     @(80, 24)
-  cue = Stack<cell=FurnB, n=4,  plate=copper-plate, ore=copper-ore> @(90, 21)
-  red = Stack<cell=RedB, n=3>                                       @(100, 1)
-  red2 = Stack<cell=RedB, n=2>                                      @(111, 12)
-  pu  = Stack<cell=PUB, n=8>                                        @(122, 1)
+  cua = Stack<cell=FurnB, n=10, plate=copper-plate, ore=copper-ore> @(0, 30)
+  g1  = Stack<cell=GreenB, n=3>                                     @(10, 26)
+  fea = Stack<cell=FurnB, n=9,  plate=iron-plate, ore=iron-ore>     @(20, 30)
+  feb = Stack<cell=FurnB, n=9,  plate=iron-plate, ore=iron-ore>     @(30, 30)
+  g2  = Stack<cell=GreenB, n=3>                                     @(40, 26)
+  cub = Stack<cell=FurnB, n=10, plate=copper-plate, ore=copper-ore> @(50, 30)
+  cuc = Stack<cell=FurnB, n=4,  plate=copper-plate, ore=copper-ore> @(60, 30)
+  g3  = Stack<cell=GreenB, n=2>                                     @(70, 26)
+  fec = Stack<cell=FurnB, n=3,  plate=iron-plate, ore=iron-ore>     @(80, 30)
+  cue = Stack<cell=FurnB, n=4,  plate=copper-plate, ore=copper-ore> @(90, 30)
+  red = Stack<cell=RedB, n=3>                                       @(100, 23)
+  red2 = Stack<cell=RedB, n=2>                                      @(111, 23)
+  pu  = Stack<cell=PUB, n=8>                                        @(122, 29)
   plas = Plas2                                                      @(100, 37)
   pick = Buffer @(136, 2)
 
@@ -61,3 +61,4 @@ module PUChain size 140x52 {
   set pick.in: filter=processing-unit
   net out items processing-unit: pick -> chips
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

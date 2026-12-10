@@ -20,8 +20,8 @@ def build(text):
 class FluidTemplateTest(unittest.TestCase):
     def test_the_steam_chain(self):
         flat, lay = build("""
-            pump = OffshorePump @(0, 2, rot 3)
-            b    = Boiler<fuel=coal> @(2, 0, rot 1)
+            pump = OffshorePump @(0, 3, rot 3)
+            b    = Boiler<fuel=coal> @(4, 0, rot 1)
             e    = SteamEngine @(6, 0)
             gas  = InfinityPipe<fluid=petroleum-gas, rate=30/s> @(10, 0)
             net water: pump -> b

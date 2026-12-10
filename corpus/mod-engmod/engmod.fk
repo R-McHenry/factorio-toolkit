@@ -10,13 +10,13 @@ module EngMod size 74x40 {
   port eng_b : out engine-unit         @s10 rate=1.2596/s
   port eng_a : out engine-unit         @s21 rate=1.21/s
 
-  e2   = Stack<cell=Asm3B, n=4, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, c=pipe, out=engine-unit> @(0, 19)
-  e1   = Stack<cell=Asm3B, n=5, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, c=pipe, out=engine-unit> @(11, 15)
+  e2   = Stack<cell=Asm3B, n=4, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, c=pipe, out=engine-unit> @(0, 31)
+  e1   = Stack<cell=Asm3B, n=5, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, c=pipe, out=engine-unit> @(11, 31)
   pipe = Stack<cell=Asm1B, n=1, recipe=pipe, a=iron-plate, out=pipe>                       @(22, 31)
   gear = Stack<cell=Asm1B, n=1, recipe=iron-gear-wheel, a=iron-plate, out=iron-gear-wheel> @(33, 31)
-  st   = Stack<cell=FurnB, n=9, plate=steel-plate, ore=iron-plate> @(44, 8)
-  fes  = Stack<cell=FurnB, n=8, plate=iron-plate, ore=iron-ore>    @(54, 11)
-  fe   = Stack<cell=FurnB, n=5, plate=iron-plate, ore=iron-ore>    @(64, 20)
+  st   = Stack<cell=FurnB, n=9, plate=steel-plate, ore=iron-plate> @(44, 32)
+  fes  = Stack<cell=FurnB, n=8, plate=iron-plate, ore=iron-ore>    @(54, 32)
+  fe   = Stack<cell=FurnB, n=5, plate=iron-plate, ore=iron-ore>    @(64, 32)
 
   net fe_: fe_in -> fes.ore_in, fe.ore_in
   net fs: fes.pl_out -> st.ore_in
@@ -27,3 +27,4 @@ module EngMod size 74x40 {
   net ea: e1.o_out -> eng_a
   net eb: e2.o_out -> eng_b
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

@@ -685,8 +685,8 @@ fk rates library-lines.fk
 
 ```
 check library-lines: 58 machines, 46 nets, 0 check lines
-  stack cable: 3 x AsmCell1 at rot 0, box 30,8..37,17 (7x9), origin 30,8 (its NW corner); grows north; head cable.0 at 30,14..37,17
-  stack smelt: 5 x SmelterPair at rot 0, box 10,8..21,18 (11x10), origin 10,8 (its NW corner); grows north; head smelt.0 at 10,16..21,18
+  stack cable: 3 x AsmCell1 at rot 0, box 30,8..37,17 (7x9), origin 30,14 (on its edge); grows north; head cable.0 at 30,14..37,17
+  stack smelt: 5 x SmelterPair at rot 0, box 10,8..21,18 (11x10), origin 10,16 (on its edge); grows north; head smelt.0 at 10,16..21,18
 ```
 
 Each `stack` line says where a Stack lies as the layout lays it: its box, its origin (the point

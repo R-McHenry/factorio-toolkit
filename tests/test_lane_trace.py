@@ -99,7 +99,7 @@ module Cell size 3x3 {
 module Col size 5x10 {
   port ac_in : in  iron-plate | copper-plate @s1
   port c_out : out copper-plate @n1
-  cells = Stack<cell=Cell, n=2> @(1, 2)
+  cells = Stack<cell=Cell, n=2> @(1, 5)
   net a items iron-plate:   ac_in -> cells.i
   net c items copper-plate: ac_in -> cells.i
   lanes a | c

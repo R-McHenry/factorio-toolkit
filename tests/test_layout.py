@@ -466,9 +466,10 @@ class GroveTest(unittest.TestCase):
         flat2 = elaborate_file(path, CAT)
         for k in range(4):
             x, y, _r = flat2.insts[f"g/c{k}"].hints["at"]
-            # three GreenB cells of 7: the belt end's tile is row y + 21 (just below the foot),
-            # the stem's run the STEM rows after it, inside the 40-tall frame (rows 0..39)
-            self.assertLessEqual(int(y) + 21 + lanephys.STEM, 39, f"c{k} at {x},{y}")
+            # three GreenB cells of 7 growing north from cell 0, the foot, at the hint (5.1): the
+            # belt end's tile is row y + 7 (just below the foot), the stem's run the STEM rows
+            # after it, inside the 40-tall frame (rows 0..39)
+            self.assertLessEqual(int(y) + 7 + lanephys.STEM, 39, f"c{k} at {x},{y}")
         code, summary, carriers = paper_build(d, "grove", plot="46x40")
         self.assertEqual(code, 0)
         self.assertIn(" 0 unrouted", summary)

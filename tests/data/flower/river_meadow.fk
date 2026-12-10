@@ -17,7 +17,7 @@ module RiverMeadow size 200x200 {
   port tap     : out iron-plate | iron-gear-wheel @s95
   port g_in    : in  electronic-circuit @s124
   sp = Spring @(40, 4)
-  cu = Stack<cell=CuB, n=4> @(10, 14)
+  cu = Stack<cell=CuB, n=4> @(10, 23)
   cuc0 = Beacon1 @(20, 14)
   cuc1 = Beacon1 @(20, 17)
   cuc2 = Beacon1 @(20, 20)
@@ -26,7 +26,7 @@ module RiverMeadow size 200x200 {
   cubw = Beacon1 @(10, 26)
   cute = Beacon1 @(20, 11)
   cube = Beacon1 @(20, 26)
-  rs = Stack<cell=SciB, n=10, recipe=automation-science-pack, a=copper-plate, b=iron-gear-wheel, pack=automation-science-pack> @(10, 117)
+  rs = Stack<cell=SciB, n=10, recipe=automation-science-pack, a=copper-plate, b=iron-gear-wheel, pack=automation-science-pack> @(10, 144)
   rsc0 = Beacon1 @(20, 117)
   rsc1 = Beacon1 @(20, 120)
   rsc2 = Beacon1 @(20, 123)
@@ -41,7 +41,7 @@ module RiverMeadow size 200x200 {
   rsbw = Beacon1 @(10, 147)
   rste = Beacon1 @(20, 114)
   rsbe = Beacon1 @(20, 147)
-  gs = Stack<cell=SciB, n=12, recipe=logistic-science-pack, a=inserter, b=transport-belt, pack=logistic-science-pack> @(50, 111)
+  gs = Stack<cell=SciB, n=12, recipe=logistic-science-pack, a=inserter, b=transport-belt, pack=logistic-science-pack> @(50, 144)
   gsc0 = Beacon1 @(60, 111)
   gsc1 = Beacon1 @(60, 114)
   gsc2 = Beacon1 @(60, 117)
@@ -82,7 +82,7 @@ module RiverMeadow size 200x200 {
   gi1te = Beacon1 @(152, 141)
   gi1ce = Beacon1 @(152, 144)
   gi1be = Beacon1 @(152, 147)
-  ia = Stack<cell=InsB, n=2> @(120, 141)
+  ia = Stack<cell=InsB, n=2> @(120, 144)
   iac0 = Beacon1 @(131, 141)
   iac1 = Beacon1 @(131, 144)
   iatw = Beacon1 @(120, 138)
@@ -113,3 +113,4 @@ module RiverMeadow size 200x200 {
 }
 
 m = RiverMeadow @(0, 0)
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

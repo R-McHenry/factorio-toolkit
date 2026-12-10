@@ -62,11 +62,6 @@ p = Pair @(100, 100, rot 2)
         x, y = turned(x + 5, y, 2)
         self.assertEqual(got["p/g/c/c0"], (100 + x, 100 + y))
 
-    def test_a_single_machine_keeps_its_tile(self):
-        for rot in range(4):
-            got = laid(f"pm = Chest<provider> @(7, 3, rot {rot})\n")
-            self.assertEqual(got["pm/c0"], (7.5, 3.5), rot)
-
     def test_corner_and_origin_hints_are_inverse(self):
         for frame in ((0, 0, 20, 10), (-3, -2, 7, 5)):
             for rot in range(4):

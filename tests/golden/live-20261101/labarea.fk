@@ -8,9 +8,10 @@ module LabArea size 34x32 {
   port r_in : in automation-science-pack @e26
   port g_in : in logistic-science-pack   @e23
   port b_in : in chemical-science-pack   @e20
-  labsW = Stack<cell=LabRowB, n=6> @(0, 0)
-  labsE = Stack<cell=LabRowB, n=6> @(16, 0)
+  labsW = Stack<cell=LabRowB, n=6> @(0, 15)
+  labsE = Stack<cell=LabRowB, n=6> @(16, 15)
   net r: r_in -> labsW.r_in, labsE.r_in
   net g: g_in -> labsW.g_in, labsE.g_in
   net b: b_in -> labsW.b_in, labsE.b_in
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

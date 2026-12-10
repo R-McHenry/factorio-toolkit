@@ -55,7 +55,7 @@ module Core size 300x424 {
   ft8 = Beacon1 @(148, 277)
 
   # -- yellow science, x 190..201 --
-  ys = Stack<cell=YellowB, n=14> @(190, 300)
+  ys = Stack<cell=YellowB, n=14> @(190, 339)
 
   yc0 = Beacon1 @(201, 300)
   yc1 = Beacon1 @(201, 303)
@@ -118,6 +118,7 @@ module Core size 300x424 {
 
   # -- the belt mall's ground (empty) and its lube pump --
   mall = MallArea @(190, 35)
-  lpump = Pump<fluid=lubricant> @(292, 100, rot 3)
+  lpump = Pump<fluid=lubricant> @(292, 101, rot 3)
   net lub: lube -> lpump
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

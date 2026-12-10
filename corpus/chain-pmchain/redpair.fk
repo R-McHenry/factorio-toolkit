@@ -7,10 +7,11 @@ module RedPair size 23x39 {
   port cu_in : in  copper-plate                     @w37
   port r_a   : out advanced-circuit                 @s12
   port r_b   : out advanced-circuit                 @e35
-  red  = Stack<cell=RedB, n=3> @(0, 0)
-  red2 = Stack<cell=RedB, n=2> @(12, 11)
+  red  = Stack<cell=RedB, n=3> @(0, 22)
+  red2 = Stack<cell=RedB, n=2> @(12, 22)
   net ra: red.r_out -> r_a
   net rb: red2.r_out -> r_b
   net gp: gp_in -> red.gp_in, red2.gp_in
   net cu: cu_in -> red.cu_in, red2.cu_in
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

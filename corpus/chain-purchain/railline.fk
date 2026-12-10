@@ -9,8 +9,8 @@ module RailLine size 32x40 {
   port stick_in : in  iron-stick          @s28
   port rail_out : out rail                @s31
 
-  fe   = Stack<cell=FurnB, n=8, plate=iron-plate, ore=iron-ore>    @(0, 11)
-  st   = Stack<cell=FurnB, n=10, plate=steel-plate, ore=iron-plate> @(10, 5)
+  fe   = Stack<cell=FurnB, n=8, plate=iron-plate, ore=iron-ore>    @(0, 32)
+  st   = Stack<cell=FurnB, n=10, plate=steel-plate, ore=iron-plate> @(10, 32)
   rail = Stack<cell=Asm3B, n=1, recipe=rail, a=stone, b=steel-plate, c=iron-stick, out=rail> @(20, 31)
 
   net fe_: ore_in -> fe.ore_in
@@ -20,3 +20,4 @@ module RailLine size 32x40 {
   net sticks: stick_in -> rail.c_in
   net out: rail.o_out -> rail_out
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

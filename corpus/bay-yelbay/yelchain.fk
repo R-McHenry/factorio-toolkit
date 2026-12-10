@@ -9,11 +9,12 @@ module YelChain size 24x44 {
   port rf_in : in  flying-robot-frame | flying-robot-frame @s9
   port yel   : out utility-science-pack                    @s22
 
-  y1 = Stack<cell=Asm3B, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack> @(0, 7)
-  y2 = Stack<cell=Asm3B, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack> @(11, 7)
+  y1 = Stack<cell=Asm3B, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack> @(0, 31)
+  y2 = Stack<cell=Asm3B, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack> @(11, 31)
 
   net lds: low_density_structure_in -> y1.ab_in, y2.ab_in
   net pu: processing_unit_in -> y1.ab_in, y2.ab_in
   net rf: rf_in -> y1.c_in, y2.c_in
   net out items utility-science-pack: y1.o_out, y2.o_out -> yel
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

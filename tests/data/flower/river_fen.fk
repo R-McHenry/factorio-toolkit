@@ -45,7 +45,7 @@ module RiverFen size 200x200 {
   sm = MixLane<a=sulfur, b=battery> @(182, 185)
   net f5_gas1 items petroleum-gas: r1.gas_out, r2.gas_out, r3.gas_out -> l1.gas_in, sc1.gas_in, sc2.gas_in
   net f5_gas2 items petroleum-gas: l1.gas_out -> l2.gas_in
-  gp = Pump<fluid=petroleum-gas> @(76, 127, rot 2)     # Rory placed it in the lab (11-09): a new start for the long line
+  gp = Pump<fluid=petroleum-gas> @(77, 129, rot 2)     # Rory placed it in the lab (11-09): a new start for the long line
   net f5_gas3 items petroleum-gas: l2.gas_out -> gp
   net f5_gas4 items petroleum-gas: gp -> pc0.gas_in, pc1.gas_in, pc2.gas_in, pc3.gas_in, pc4.gas_in, pc5.gas_in, pc6.gas_in
   net f4_light items light-oil: r1.light_out, r2.light_out, r3.light_out, hc.light_out -> l1.light_in, l2.light_in
@@ -81,3 +81,4 @@ module RiverFen size 200x200 {
   net z_cu_bat items copper-plate: fx.cu_out -> bc0.plates_in
   lanes z_fe | z_cu_bat
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)
