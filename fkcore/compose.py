@@ -106,6 +106,15 @@ def unturn(x, y, rot, size):
     return turn_rigid(rot % 4, (size[0], size[1])).inverse().point(x, y)
 
 
+def plot_frame(p):
+    """(W, H): the factory frame a plot holds, unturned: the plot's own box turned back (a
+    quarter-turned plot swaps W and H; ``terrain.frame_size``). 5.1 (ISOTROPY-AUDIT rule 12):
+    every reader turns a factory into its plot about this box, by ``turn``, whatever the
+    factory's own size; before, compose, the route's terrain and the cover turned by the
+    factory's size and the place step by the plot's, which disagreed at rot 1, 2 and 3."""
+    return (p.w, p.h) if p.rot % 2 == 0 else (p.h, p.w)
+
+
 def compose(surface: fkpmod.Layout, factories: dict, cat) -> Surface:
     """``surface`` (a surface .fkp) + ``factories`` {name: factory .fkp} -> Surface."""
     if surface.level != "surface":
@@ -146,14 +155,21 @@ def compose(surface: fkpmod.Layout, factories: dict, cat) -> Surface:
         if fac.size is None:
             s.problems.append(f"plot {name}: the factory layout has no size line")
             continue
-        tw, th = fac.size if p.rot % 2 == 0 else (fac.size[1], fac.size[0])
-        if tw > p.w or th > p.h:
+        # 5.1 (ISOTROPY-AUDIT rule 12): the factory's frame is the plot's own, turned about it
+        # (``plot_frame``), so a factory that grows never moves on the map
+        fw, fh = plot_frame(p)
+        x0, y0, x1, y1 = fkpmod.extent(fac)
+        if (x0, y0) != (0, 0) and (x0 < 0 or y0 < 0 or x1 > fw or y1 > fh):
+            s.problems.append(f"plot {name}: the factory (its frame {x0},{y0}..{x1 - 1},{y1 - 1}) "
+                              f"does not fit the plot's {fw}x{fh}")
+        elif x1 > fw or y1 > fh:
+            tw, th = (x1, y1) if p.rot % 2 == 0 else (y1, x1)
             s.problems.append(f"plot {name}: the factory ({tw}x{th} turned) does not fit "
                               f"{p.w}x{p.h}")
         s.problems.extend(f"{name}: {msg}" for msg in fkpmod.invariants(fac, cat))
         for key in sorted(fac.entities, key=fkpmod.natural_key):
             e = fac.entities[key]
-            x, y, d = turn(float(e.x), float(e.y), e.dir, p.rot, fac.size)
+            x, y, d = turn(float(e.x), float(e.y), e.dir, p.rot, (fw, fh))
             place(f"{surface.name}:{name}/{key}", e, _clean(x + p.x), _clean(y + p.y), d, name,
                   p.box(), armsmod.turned(e.attrs, p.rot))
         s.wires += [fkpmod.Wire(f"{name}/{w.net}", w.colour, f"{surface.name}:{name}/{w.a}",

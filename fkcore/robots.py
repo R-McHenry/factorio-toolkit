@@ -51,7 +51,7 @@ from collections import namedtuple
 from dataclasses import dataclass
 
 from . import fkp
-from .compose import turn
+from .compose import plot_frame, turn, unturn
 from .spots import Placed, Spots as _Ground
 from .elaborate import Check
 from .fkp import Entity, natural_key
@@ -176,7 +176,7 @@ def cover_robots(lay, cat, owner="robots", keep_out=(), roboport="roboport", ser
         for t in fkp.tiles_of(cat, e):
             taken[t] = e.key
     w, h = cat.size(roboport)
-    ground = _Ground(taken, set(map(tuple, keep_out)), lay.size, (w, h))
+    ground = _Ground(taken, set(map(tuple, keep_out)), fkp.extent(lay), (w, h))
     avoid = _hands_and_fronts(cat, ents) if storage else set()
     old = {e.key[len(owner) + 1:]: e for e in pinned if _is_own(e, owner)}
     kept, kept_chests = [], {}
@@ -396,7 +396,7 @@ def ports(layout, cat, *, kinds=("roboport",), chests=None, keep=None, network=N
         if not left:
             break
         w, h = cat.size(kind)
-        ground = _Ground(taken, keep_out, layout.size, (w, h))
+        ground = _Ground(taken, keep_out, fkp.extent(layout), (w, h))
         ground.placed = tiles                    # one set of tiles the roboports stand on
         got = []
         left = _lay(ground, left, _radius(cat, kind, "logistic_radius"), w, h, got)
@@ -494,8 +494,8 @@ rcon.print(#out)
 def _free_tile(ground, t, avoid):
     """True when a 1x1 chest fits on tile ``t``: inside the frame, on no entity, keep-out or
     placed tile, and off ``avoid``."""
-    size = ground.size
-    if size is not None and not (0 <= t[0] < size[0] and 0 <= t[1] < size[1]):
+    b = ground.bounds
+    if b is not None and not (b[0] <= t[0] < b[2] and b[1] <= t[1] < b[3]):
         return False
     return not (t in ground.taken or t in ground.keep_out or t in ground.placed or t in avoid)
 
@@ -558,21 +558,20 @@ def served(places, infra, layouts, factory, cat):
         for e in lay.entities.values():
             if cat.has_entity(e.name) and cat.kind(e.name) == "roboport" \
                     and not e.attrs.get("dnp"):
-                x, y, _d = turn(float(e.x), float(e.y), None, p.rot, lay.size)
+                x, y, _d = turn(float(e.x), float(e.y), None, p.rot, plot_frame(p))
                 ports.append(_Port(f"{name}/{e.key}", e.name, x + p.x, y + p.y, name))
     main = next((n for n in networks(ports, cat) if any(q.plot is None for q in n)), None)
     me, lay = places.get(factory), layouts.get(factory)
     if main is None or me is None or lay is None or not lay.size:
         return []
-    w, h = lay.size
-    turned = (h, w) if me.rot % 2 else (w, h)
+    x0, y0, x1, y1 = fkp.extent(lay)
     out = []
     for q in main:
         if q.plot == factory:
             continue
-        fx, fy, _d = turn(q.x - me.x, q.y - me.y, None, (4 - me.rot) % 4, turned)
+        fx, fy = unturn(q.x - me.x, q.y - me.y, me.rot, plot_frame(me))
         r = _radius(cat, q.name, "logistic_radius")
-        if fx + r >= 0 and fx - r <= w and fy + r >= 0 and fy - r <= h:
+        if fx + r >= x0 and fx - r <= x1 and fy + r >= y0 and fy - r <= y1:
             out.append((fx, fy, r))
     return out
 

@@ -35,7 +35,10 @@ Comparisons, each reported as ``same`` or with its differences:
   entities   every entity an instance lays (not a route's, not cover's), by key: name, position,
              direction, attrs
   boxes      every instance's placed box (expand.placed_box) and its rot relative to the build
-  frames     every sealed instance's frame tiles (expand.frame_shape_of)
+  frames     every sealed instance's claimed frame tiles (expand.claim_shape_of: its declaration
+             or territory)
+  hull       every sealed instance's hull tiles (expand.frame_shape_of): what its routes covered
+             (fkcore.hull), so ``equal cost`` when the same count of tiles
   ports      every port's edge: the tile inside and the tile outside (expand.port_edges); and the
              port records (own frame, so equal as they stand)
   routes     per net, the carriers as a set of (name, tile, direction, ug): ``equal``, ``equal
@@ -223,6 +226,7 @@ class Build:
         self.frames = {}          # path -> frozenset(tiles)
         self.ports = {}           # port key -> (inside, outside)
         self.port_recs = {}       # port key -> (x, y, dir, lane)
+        self.hulls = {}           # sealed path -> the tiles of its hull (frame_shape_of)
         self.judge = {}           # net -> (status, cls, asked, got)
         self.verdict = ""
         self.rates = {}           # machine -> (util, binding)
@@ -300,12 +304,13 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
         inst = flat.insts[path]
         if inst.module is not None and rec is not None and (inst.size is not None
                                                              or getattr(inst, "shape", None)):
-            try:
-                fr = expand.frame_shape_of(flat, lay, path, cat)
-                if len(fr) <= 40000:
-                    b.frames[path] = frozenset(u.tile(t) for t in fr)
-            except Exception as exc:         # noqa: BLE001
-                b.frames[path] = f"error {exc}"
+            for where, read in ((b.frames, expand.claim_shape_of), (b.hulls, expand.frame_shape_of)):
+                try:
+                    fr = read(flat, lay, path, cat)
+                    if len(fr) <= 40000:
+                        where[path] = frozenset(u.tile(t) for t in fr)
+                except Exception as exc:         # noqa: BLE001
+                    where[path] = f"error {exc}"
     try:
         for key, edge in expand.port_edges(flat, lay, cat).items():
             b.ports[key] = (u.tile(edge.inside), u.tile(edge.outside))
@@ -369,16 +374,22 @@ def compare(base, b, limit=12):
     out["entities"] = ("same" if not d else "differs", d)
     d = _dict_diff(base.boxes, b.boxes, limit)
     out["boxes"] = ("same" if not d else "differs", d)
-    d = []
-    for k in sorted(set(base.frames) | set(b.frames)):
-        fa, fb = base.frames.get(k), b.frames.get(k)
-        if fa != fb:
-            if isinstance(fa, frozenset) and isinstance(fb, frozenset):
-                d.append(f"{k}: {len(fa - fb)} tiles only at rot 0, {len(fb - fa)} only here")
-            else:
-                d.append(f"{k}: rot 0 {fa if not isinstance(fa, frozenset) else len(fa)} | "
-                         f"here {fb if not isinstance(fb, frozenset) else len(fb)}")
-    out["frames"] = ("same" if not d else "differs", d)
+    for part, mine, theirs in (("frames", base.frames, b.frames), ("hull", base.hulls, b.hulls)):
+        d, worst = [], "same"
+        for k in sorted(set(mine) | set(theirs)):
+            fa, fb = mine.get(k), theirs.get(k)
+            if fa != fb:
+                if isinstance(fa, frozenset) and isinstance(fb, frozenset):
+                    d.append(f"{k}: {len(fa - fb)} tiles only at rot 0, {len(fb - fa)} only here")
+                    # a hull is what the routes covered (fkcore.hull): its area follows them
+                    if part == "hull" and len(fa) == len(fb):
+                        worst = "equal cost" if worst == "same" else worst
+                        continue
+                else:
+                    d.append(f"{k}: rot 0 {fa if not isinstance(fa, frozenset) else len(fa)} | "
+                             f"here {fb if not isinstance(fb, frozenset) else len(fb)}")
+                worst = "differs"
+        out[part] = (worst, d)
     d = _dict_diff(base.ports, b.ports, limit) + \
         [f"record {x}" for x in _dict_diff(base.port_recs, b.port_recs, limit)]
     out["ports"] = ("same" if not d else "differs", d)
@@ -416,7 +427,8 @@ def compare(base, b, limit=12):
     return out
 
 
-PARTS = ("entities", "boxes", "frames", "ports", "routes", "cover", "judge", "rates", "checks")
+PARTS = ("entities", "boxes", "frames", "hull", "ports", "routes", "cover", "judge", "rates",
+         "checks")
 
 
 def run_design(src_path, mode="wrap", at=(100, 100), plot=None, rots=(0, 1, 2, 3), also_at=(),
@@ -553,6 +565,9 @@ fe_line = IronLine @(60, 60)
 """
 IRON_SEALED = IRON_UNSEALED.replace("module IronLine<mines=5, smelts=8> {",
                                     "module IronLine<mines=5, smelts=8> size 40x40 {")
+#: 5.1 (ISOTROPY-AUDIT step 3): the same sealed by a box around its turned Stacks, behind the origin
+IRON_BOX = IRON_UNSEALED.replace("module IronLine<mines=5, smelts=8> {",
+                                 "module IronLine<mines=5, smelts=8> box (-16,-24) (12,12) {")
 #: exp10's iron line as it stands now (a Stack at a negative position, no turn)
 IRON_LIVE = """
 import FurnaceCellS, IronLine from "lines.fk"
@@ -588,7 +603,7 @@ def suite():
         shutil.copytree(EXP10, etmp, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("out", "*.fkp", "*.terrain.json"))
         for n, text in (("iron-unsealed", IRON_UNSEALED), ("iron-sealed", IRON_SEALED),
-                        ("iron-live", IRON_LIVE)):
+                        ("iron-box", IRON_BOX), ("iron-live", IRON_LIVE)):
             with open(os.path.join(etmp, n + ".fk"), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
             out.append((n, os.path.join(etmp, n + ".fk"), dict(at=(150, 150), mode="source")))

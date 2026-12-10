@@ -239,7 +239,7 @@ class Sources:
         from . import terrain as terrainmod
         p = self.sf.places[factory]
         lay = self.layouts().get(factory)
-        size = tuple(lay.size) if lay is not None and lay.size else terrainmod.frame_size(p)
+        size = terrainmod.frame_size(p)          # 5.1: the plot's own frame
         if p.rot % 4 == 0:
             return frame.moved(p.x, p.y)
         return Frame.from_tiles(terrainmod.from_frame(t, p, size) for t in frame)

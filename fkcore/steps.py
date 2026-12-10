@@ -2502,7 +2502,7 @@ def cover_power(layouts, flats, cat, *, pole="medium-electric-pole", robust=None
         roots = ()
         if grid is not None and surface is not None and factory in surface.places:
             p = surface.places[factory]
-            roots = powermod.grid_roots(grid, p, lay.size or terrainmod.frame_size(p), cat,
+            roots = powermod.grid_roots(grid, p, fkp.extent(lay) or terrainmod.frame_size(p), cat,
                                         kinds)
         prob = powermod.PowerProblem(kinds, roots, frozenset(keep_out), grid)
         if platmod.is_platform(lay.entities.values()):
@@ -2521,7 +2521,7 @@ def cover_power(layouts, flats, cat, *, pole="medium-electric-pole", robust=None
                                 "of a grid read (read-terrain --entities); give --seed X,Y")
             p = surface.places[factory]
             fspec = robustmod.Spec(spec.tier, spec.budget, powermod.point_to_frame(
-                at[0], at[1], p, lay.size or terrainmod.frame_size(p)), spec.area)
+                at[0], at[1], p), spec.area)
         if grid is not None:
             lines.append(f"{factory}: {powermod.grid_text(grid)}: {len(roots)} of its poles "
                          "in reach of the plot, the cover's roots")

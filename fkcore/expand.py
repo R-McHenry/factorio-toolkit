@@ -907,6 +907,22 @@ def origin_hint(hint, frame):
     return _clean(x + frame[0] - b.x0), _clean(y + frame[1] - b.y0), hint[2]
 
 
+def designer_hint(flat, path, hint):
+    """An origin hint (x, y, rot) of instance ``path`` as the elaborator laid it -> as the
+    designer writes it (5.1, ``box``): a box module's inside stands shifted by its frame's corner
+    (``elaborate._shifted``), and its own origin by that corner turned (``_shift_hint``)."""
+    x, y, rot = hint
+    parent = path.rpartition("/")[0]
+    up = flat.insts.get(parent)
+    if up is not None and (up.hints or {}).get("box"):
+        x, y = x + up.hints["box"][0], y + up.hints["box"][1]
+    own = (flat.insts[path].hints or {}).get("box")
+    if own:
+        dx, dy = frames.Rigid(int(rot)).vec(*own)
+        x, y = x - dx, y - dy
+    return _clean(x), _clean(y), rot
+
+
 def module_sizes(flat):
     """{instance path: (w, h)}: every sealed module instance's unturned frame, the reference box
     its corner is placed by (``fkp.invariants``' ``sizes``)."""
@@ -1067,6 +1083,7 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
     lay = fkpmod.Layout("factory", flat.name)
     notes = []
     xmax = ymax = 0
+    xmin = ymin = 0                             # 5.1: the extent reaches behind the origin too
     on_patch = []
     frames = {}                                 # module path -> its frame, for turned modules
     for path, inst in flat.insts.items():
@@ -1085,8 +1102,9 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
             for e in _put(lay, path, inst, frag, binding, at, notes, cat):
                 xmax, ymax = _grow(cat, e, xmax, ymax)
             # 2.0.48: a port lays nothing, so the frame itself counts toward the layout's size
-            _fx0, _fy0, fx1, fy1 = frame_of(flat, lay, path, cat)
+            fx0, fy0, fx1, fy1 = frame_of(flat, lay, path, cat)
             xmax, ymax = max(xmax, fx1), max(ymax, fy1)
+            xmin, ymin = min(xmin, math.floor(fx0)), min(ymin, math.floor(fy0))
             continue
         if inst.kind == "Literal" and inst.literal is not None:
             # imported from a file: placed by its hint like any fragment, keys from the import
@@ -1145,7 +1163,11 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
     # pin nor a committed record holds it, and recorded in the .fkp under the port's own key
     _choose_port_tiles(flat, lay, cat)
     lay.ports = _port_records(flat, lay)
+    for e in lay.entities.values():
+        for tx, ty in fkpmod.tiles_of(cat, e):
+            xmin, ymin = min(xmin, tx), min(ymin, ty)
     lay.size = (xmax, ymax)
+    lay.low = (int(xmin), int(ymin))           # 5.1 (ISOTROPY-AUDIT rule 1): the extent box
     return lay, notes
 
 

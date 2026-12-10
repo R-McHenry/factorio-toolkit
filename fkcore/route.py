@@ -2497,8 +2497,7 @@ def try_route(flat, lay, cat, a, b, bounds=None, margin=4, blocked=(), limit=600
         if rec.kind in ("Literal", "Bus") or path not in flat.insts or path not in flat.sealed:
             continue                    # 5.0: only a sealed frame blocks (as _route_layout)
         frames |= frame_shape_of(flat, lay, path, cat).tiles()      # 41-hull: the frame's tiles
-    w, h = lay.size or (0, 0)
-    box = bounds or (0, 0, w + margin, h + margin)
+    box = bounds or fkpmod.extent(lay, margin) or (0, 0, margin, margin)   # 5.1: any quadrant
     ents = list(lay.entities.values())
     terrain = frozenset(tuple(t) for t in blocked)
     best, whys = None, []
@@ -5071,7 +5070,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             # is what every other net keeps out of
             sealed[path] = (x0, y0, x1, y1, claim_shape_of(flat, lay, path, cat).tiles())
     w, h = lay.size or (0, 0)
-    box = bounds or (0, 0, w + margin, h + margin)
+    box = bounds or fkpmod.extent(lay, margin) or (0, 0, margin, margin)   # 5.1: any quadrant
     # the joint carriers a route may hand over into: a sealed module's port belts and a bus's load and
     # mouth stubs (2.0.36, PLAN-MODULES phase 3)
     joints = set()
@@ -6316,6 +6315,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     xs = [t[0] + 1 for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
     ys = [t[1] + 1 for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
     new.size = (max(xs + [w]), max(ys + [h]))
+    lx = [t[0] for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
+    ly = [t[1] for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
+    new.low = (min(lx + [new.low[0], 0]), min(ly + [new.low[1], 0]))
     lines = []
     for net in sorted(js, key=fkpmod.natural_key):
         job = js[net]

@@ -6,7 +6,8 @@
     tiers   := 'tiers' Name ':' word (',' word)*        # what machine=auto may pick (2.1)
     module  := 'module' Name ('<' mparam (',' mparam)* '>')? 'buffer'? (frame)? 'buffer'?
                '{' stmt* '}'                            # buffer: before or after the frame, once
-    frame   := 'size' WxH | 'shape' ('(' num ',' num ')')+   # a box, or a closed polygon (41-hull)
+    frame   := 'size' WxH | 'box' '(' num ',' num ')' '(' num ',' num ')'   # a box (5.1: any quadrant)
+             | 'shape' ('(' num ',' num ')')+          # a closed polygon (41-hull; 5.1: any quadrant)
     mparam  := name ('=' value)?                          # no default: required (2.1)
     stmt    := inst | net | lanes | bundle | assert | cover | signal | wire | behave | expect | set
              | port | copper | settings
@@ -456,6 +457,12 @@ class Module:
     #: 41-hull (PLAN-ORGANIC H2): `shape (x,y) (x,y) ...`, the frame as a closed polygon in tiles
     #: about the module's origin; ``size`` is then its bounding box from the origin
     shape: list | None = None
+    #: 5.1 (ISOTROPY-AUDIT step 3): where the frame's top-left stands in the module's own
+    #: coordinates, (x0, y0): ``box (x0,y0) (x1,y1)``, or a shape with corners behind the origin.
+    #: ``size`` is then the box's (W, H) and ``shape`` is kept from the box's top-left; the
+    #: elaborator places the inside so (``_shifted``), and every reader past it sees a frame
+    #: from (0, 0) as before. (0, 0) for ``size WxH`` and a shape from the origin.
+    shift: tuple = (0, 0)
     stacks: list = field(default_factory=list)     # [(near, far, line)]: stack pairs (2.0.48)
     dnps: list = field(default_factory=list)       # [Ref]: `dnp A, B.c` (2.0.63), do not populate
     buffer: bool = False                           # 2.1: `module NAME buffer { ... }`
@@ -764,8 +771,10 @@ class _P:
             if w < 1 or h < 1:
                 self.err(f"size {tok.text}: a frame is at least 1x1", tok)
             mod.size = (w, h)
+        elif self.accept("box"):
+            mod.size, mod.shift = self.frame_box(mod.name)
         elif self.accept("shape"):
-            mod.shape, mod.size = self.shape(mod.name)
+            mod.shape, mod.size, mod.shift = self.shape(mod.name)
         if self.accept("buffer"):
             if mod.buffer:
                 self.err(f"module {mod.name}: buffer is written twice")
@@ -781,12 +790,40 @@ class _P:
             self.mparams = self.modname = None
         return mod
 
+    def _corner(self, modname, what):
+        """One ``(x, y)`` of whole tiles: -> (x, y, its closing token)."""
+        self.expect("(")
+        x = self.number()
+        self.expect(",")
+        y = self.number()
+        tok = self.expect(")")
+        if not isinstance(x, int) or not isinstance(y, int):
+            self.err(f"module {modname}: {what} ({x}, {y}) is not on a tile corner: whole "
+                     "numbers only", tok)
+        return x, y, tok
+
+    def frame_box(self, modname):
+        """``box (x0,y0) (x1,y1)`` where ``size WxH`` stands on a module line (5.1,
+        ISOTROPY-AUDIT step 3): the frame as a box in any quadrant about the module's origin,
+        top-left (x0, y0) and bottom-right (x1, y1) corners. ``size WxH`` is ``box (0,0) (W,H)``.
+        -> ((W, H), (x0, y0))."""
+        x0, y0, _tok = self._corner(modname, "box corner")
+        x1, y1, tok = self._corner(modname, "box corner")
+        if x1 <= x0 or y1 <= y0:
+            self.err(f"module {modname}: box ({x0},{y0}) ({x1},{y1}): the second corner is the "
+                     "bottom-right one, east and south of the first, like box (-10,-4) (6,8)", tok)
+        if self.peek().kind == "word" and self.peek().text in ("size", "shape", "box"):
+            self.err(f"module {modname}: a frame is a size, a box or a shape, not two")
+        return (x1 - x0, y1 - y0), (x0, y0)
+
     def shape(self, modname):
         """``shape (x,y) (x,y) (x,y) ...`` where ``size WxH`` stands on a module line (41-hull,
         PLAN-ORGANIC H2): the frame as a closed polygon, vertices in tiles about the module's
-        origin. -> (vertices, the bounding box (W, H) from the origin). Three vertices at least
-        and whole numbers are the grammar; whether the polygon is simple is the elaborator's
-        ``bad-shape`` check, not a syntax error."""
+        origin, in any quadrant (5.1). -> (vertices from the shift, the bounding box (W, H) from
+        the shift, the shift): the shift is (0, 0) for a polygon from the origin, else its
+        bounding box's top-left (``Module.shift``). Three vertices at least and whole numbers are
+        the grammar; whether the polygon is simple is the elaborator's ``bad-shape`` check, not a
+        syntax error."""
         verts = []
         while self.peek().text == "(" and self.peek().kind == "op":
             self.next()
@@ -801,11 +838,14 @@ class _P:
         if len(verts) < 3:
             self.err(f"module {modname}: a shape is three or more corners, like "
                      "shape (0,0) (20,0) (20,10) (10,16) (0,10)")
-        if self.peek().text == "size" and self.peek().kind == "word":
-            self.err(f"module {modname}: a frame is a size or a shape, not both")
-        w = max(1, max(v[0] for v in verts) - min(0, min(v[0] for v in verts)))
-        h = max(1, max(v[1] for v in verts) - min(0, min(v[1] for v in verts)))
-        return verts, (w, h)
+        if self.peek().kind == "word" and self.peek().text in ("size", "box"):
+            self.err(f"module {modname}: a frame is a size, a box or a shape, not two")
+        sx = min(0, min(v[0] for v in verts))
+        sy = min(0, min(v[1] for v in verts))
+        verts = [(x - sx, y - sy) for x, y in verts]
+        w = max(1, max(v[0] for v in verts))
+        h = max(1, max(v[1] for v in verts))
+        return verts, (w, h), (sx, sy)
 
     def module_params(self, modname):
         """``<p, q=default, ...>`` after a module's name (2.1): a parameter without a default is

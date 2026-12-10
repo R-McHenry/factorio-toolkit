@@ -76,13 +76,13 @@ class SurfaceLineTest(unittest.TestCase):
 
 class FrameTest(unittest.TestCase):
     def test_a_point_lands_where_compose_turns_it_from(self):
-        from fkcore.compose import turn
-        size = (12, 7)
+        from fkcore.compose import plot_frame, turn
         for rot in range(4):
-            p = surface.Place("f", "f", 30, -20, 12, 12, rot)
+            p = surface.Place("f", "f", 30, -20, 12, 9, rot)
             for x, y in ((0.5, 0.5), (11.5, 3.5), (4, 6), (6.5, 2)):
-                tx, ty, _d = turn(x, y, None, rot, size)
-                back = power.point_to_frame(tx + p.x, ty + p.y, p, size)
+                # 5.1: a plot turns its factory about the plot's own frame
+                tx, ty, _d = turn(x, y, None, rot, plot_frame(p))
+                back = power.point_to_frame(tx + p.x, ty + p.y, p)
                 self.assertAlmostEqual(back[0], x)
                 self.assertAlmostEqual(back[1], y)
 
