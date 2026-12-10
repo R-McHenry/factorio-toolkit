@@ -447,6 +447,9 @@ def jobs(flat, lay, cat, *, ctx=None) -> dict:
         if rec.kind == "Literal" or path not in flat.insts \
                 or getattr(flat.insts[path], "kind", None) == "Literal":
             continue                    # a Literal's ends are _literal_ends' (by either's kind)
+        fi = flat.insts[path]
+        if getattr(fi, "module", None) is not None and fi.size is None:
+            continue                    # 5.0.24: an older layout's record of a module unsized now
         for role, side, net, (x, y, d) in attach_points(flat, lay, path, cat):
             if net is None or net in fluids:
                 continue

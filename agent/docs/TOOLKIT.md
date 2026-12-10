@@ -200,7 +200,8 @@ of the build script, or in `--with 'route ...'`:
   and the net fails (`held (route --keep standing)` in route.txt). `--again NET` (`fk build
   --reroute NET`) lays that one anew; nets inside a module that changed are laid with it.
   In a Python build script it is the route call's `again=`: `b.route(only="stale", ...,
-  again="cu_burn/2/c")` (`NET,NET`, an instance for every net inside it, or `all`). Every
+  again="cu_burn/2/c")` (`NET,NET`, an instance for every net inside it, or `all`; a lane
+  pair is laid as one, so `fe_c2|fe_o2` or either half names the pair). Every
   build lays it anew while the argument stands, so take it out once the net is laid
   (`out\route.txt`: `routed again: asked`).
 - `--cost belt=2,ug=8,split=5` (keys `belt`, `turn`, `ug`, `split`): the prices the router weighs
