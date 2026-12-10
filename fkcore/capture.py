@@ -132,7 +132,7 @@ def from_game(r, surface, force, area, tag="capture"):
     tag = f"{tag}-{os.getpid()}"
     got = link.read_output(r, lua_capture(surface, force, area, tag), tag, "capture", keep=False)
     if not got.get("n"):
-        raise CaptureError(f"nothing stands in {cells.area_text(area)} on {surface}")
+        raise CaptureError(f"nothing stands in {cells.area_text(cells.from_half_open(area))} on {surface}")
     return got
 
 

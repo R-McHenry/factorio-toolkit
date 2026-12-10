@@ -332,7 +332,7 @@ def _rect(text, what):
     """``X0,Y0,X1,Y1``, its first and last cells -> the tile box (x0, y0, x1 + 1, y1 + 1)."""
     from . import cells
     try:
-        return cells.area(text)
+        return cells.half_open(cells.area(text))
     except ValueError as exc:
         raise StandinError(f"{what}: {exc}") from None
 

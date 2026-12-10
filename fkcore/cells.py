@@ -31,7 +31,8 @@ _STEP = ((0, -1), (1, 0), (0, 1), (-1, 0))
 
 __all__ = ["DIR_STEPS", "QUARTER", "N", "E", "S", "W", "SIDES", "turn", "quarters", "turn_dir",
            "turn_side", "side_step", "side_of_dir", "dir_of_side", "box", "turn_box", "move_box",
-           "box_cells", "box_size", "in_box", "union", "north_box", "footprint", "cell_of",
+           "box_cells", "box_size", "in_box", "union", "area", "area_text", "half_open",
+           "from_half_open", "north_box", "footprint", "cell_of",
            "centre2", "centre_of", "origin_of", "other_name", "same_edge", "turn_edge",
            "edge_between"]
 
@@ -91,22 +92,41 @@ def box(ax, ay, bx, by):
 AREA = "X0,Y0,X1,Y1, its first and last cells (X1 >= X0 and Y1 >= Y0)"
 
 
+def _whole(text):
+    v = float(text)
+    if v != int(v):
+        raise ValueError(text)
+    return int(v)
+
+
 def area(text):
-    """``X0,Y0,X1,Y1`` as a command, a build script or a file writes an area: a closed pair of
-    cells -> the tile box the code holds, (x0, y0, x1 + 1, y1 + 1). ValueError says the form."""
+    """``X0,Y0,X1,Y1`` as a command, a build script or a file writes an area -> the box, its
+    first and last cells. ValueError says the form; a fraction is an error."""
     try:
-        v = [math.floor(float(p)) for p in str(text).split(",")]
-    except ValueError:
+        v = [_whole(p) for p in str(text).split(",")]
+    except (ValueError, OverflowError):
         v = ()
     if len(v) != 4 or v[2] < v[0] or v[3] < v[1]:
         raise ValueError(f"an area is {AREA}, got {text}")
-    return v[0], v[1], v[2] + 1, v[3] + 1
+    return tuple(v)
 
 
 def area_text(b, sep=","):
-    """The tile box (x0, y0, x1, y1) the code holds as an area is written: ``x0,y0,x1-1,y1-1``."""
-    return sep.join(str(v) for v in (math.floor(b[0]), math.floor(b[1]),
-                                     math.ceil(b[2]) - 1, math.ceil(b[3]) - 1))
+    """A box as an area is written: ``x0,y0,x1,y1``."""
+    if any(v != int(v) for v in b):
+        raise ValueError(f"a box is whole cells, got {tuple(b)}")
+    return sep.join(str(int(v)) for v in b)
+
+
+def half_open(b):
+    """A box as the code that is not yet on cells holds it: (x0, y0, x1 + 1, y1 + 1), the last
+    column and row left out."""
+    return b[0], b[1], b[2] + 1, b[3] + 1
+
+
+def from_half_open(b):
+    """The box of a half-open or fractional tile box (x0, y0, x1, y1): every cell it touches."""
+    return math.floor(b[0]), math.floor(b[1]), math.ceil(b[2]) - 1, math.ceil(b[3]) - 1
 
 
 def turn_box(b, rot=1):

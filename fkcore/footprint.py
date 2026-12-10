@@ -97,7 +97,7 @@ def from_dict(d):
         if d.get("boxes") is not None:
             out = Frame({})
             for b in d["boxes"]:
-                out = out | Frame.from_box(*cells.area(",".join(str(v) for v in b)))
+                out = out | Frame.from_box(*cells.half_open(cells.area(",".join(str(v) for v in b))))
             return out
         if d.get("shape") is not None:
             return Frame.from_polygon([tuple(v) for v in d["shape"]])
@@ -432,7 +432,7 @@ def _atom(src, text):
         return f
     if kind == "box":
         try:
-            x0, y0, x1, y1 = cells.area(arg)
+            x0, y0, x1, y1 = cells.half_open(cells.area(arg))
         except ValueError:
             raise FootprintError(f"box:{arg}: box:X0,Y0,X1,Y1, its first and last cells") from None
         return Frame.from_box(x0, y0, x1, y1)
@@ -575,7 +575,7 @@ def summary(label, f):
     if not f:
         return f"fp {label}: empty"
     b = f.box
-    return (f"fp {label}: {f.area} tiles, box {cells.area_text(b)} "
+    return (f"fp {label}: {f.area} tiles, box {cells.area_text(cells.from_half_open(b))} "
             f"({b[2] - b[0]}x{b[3] - b[1]}), {pieces(f)} piece(s)")
 
 

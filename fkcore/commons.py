@@ -145,7 +145,7 @@ def claim_lines(got):
     for name in sorted(got):
         for plot, p in sorted(got[name].items()):
             a = p["area"]
-            out.append(f"claim {name}/{plot}: {cells.area_text(a)} "
+            out.append(f"claim {name}/{plot}: {cells.area_text(cells.from_half_open(a))} "
                        f"({a[2] - a[0]}x{a[3] - a[1]})" + (f"  {p['note']}" if p.get("note") else ""))
     return out or ["claims: none yet"]
 
@@ -191,7 +191,7 @@ def main(game, verb, rest):
             area = None
             if verb == "claim":
                 try:
-                    area = list(cells.area(rest[1]))
+                    area = list(cells.half_open(cells.area(rest[1])))
                 except ValueError as exc:
                     raise CommonsError(str(exc)) from None
             claim(rest[0], area, " ".join(rest[2:]))

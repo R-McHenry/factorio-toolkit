@@ -80,7 +80,7 @@ class Look:
 
     def lines(self):
         p = self.policy
-        a = cells.area_text(self.area)
+        a = cells.area_text(cells.from_half_open(self.area))
         out = [f"look {self.surface} --source world, area {a}, tick {self.rep.tick}: ok "
                f"{self.ok}/{self.designed} designed entities (notify {p['notify']}; watch plots "
                f"{p['plots']}, sanctioned {p['sanctioned']})"]
@@ -268,7 +268,7 @@ class MapLook:
     notes: list = field(default_factory=list)
 
     def lines(self):
-        a = cells.area_text(self.area)
+        a = cells.area_text(cells.from_half_open(self.area))
         out = [f"look {self.surface} --source world, area {a}, tick {self.tick}: map view at "
                f"zoom {self.zoom}, counts per cell (verdicts come from a look at zoom 1 to 4 "
                f"of {vision.MAP_TILES} tiles or fewer)"]
@@ -282,7 +282,7 @@ class MapLook:
 
 def image_path(game, area, zoom):
     """Where ``--image`` writes when no path is given: ``<game>/out/look-X0_Y0_X1_Y1-zN.png``."""
-    a = cells.area_text(area, "_")
+    a = cells.area_text(cells.from_half_open(area), "_")
     return os.path.join(game, "out", f"look-{a}-z{zoom}.png")
 
 

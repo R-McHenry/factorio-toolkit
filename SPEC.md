@@ -111,6 +111,27 @@ corpus. It does not yet cover power, robots, circuits, templates, placement or t
 - **G19.** A Literal or an in-game blueprint uses the game boundary's conversion. Blueprint
   tile `(x, y)` is cell `(x, y)`, and the Literal's origin is the blueprint's tile (0, 0).
 
+**Values**
+
+- **G20.** A position and a move are different kinds of value. A cell is a position. A step is a
+  move between cells, or the way out across an edge. A cell minus a cell is a step, and a cell
+  plus a step is a cell. A cell plus a cell has no meaning and is an error. A move shifts a
+  cell and leaves a step as it is; a rotation turns both.
+- **G21.** Every geometric value (a cell, a step, a direction, an edge, a box, a shape, an
+  entity record) is in one coordinate system: the world, a design, or one instance of a module.
+  Two instances of the same module are two systems. Values combine only within one system.
+  One call converts a value to another system, and combining values of two systems without
+  it is an error.
+- **G22.** A value's numbers are read by naming the coordinate system the reader expects, and
+  naming the wrong one is an error. Every number written to a file, handed to the router or
+  sent to the game is read this way.
+- **G23.** A fraction given where a cell, a step, a box or a direction is expected is an error.
+  It is never rounded. The game boundary (G7) is the one place a fractional position is
+  taken in.
+- **G24.** The thing a layout entry belongs to (a net, a cover, a module) is not its coordinate
+  system. A layout's entities are in the layout's own system; a module's port is in the
+  module's.
+
 Rails are not covered.
 
 ## 3. Who decides what

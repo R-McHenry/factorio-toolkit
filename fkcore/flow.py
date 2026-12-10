@@ -2114,7 +2114,7 @@ def _area(spec):
     y1 + 1)."""
     from . import cells
     try:
-        return cells.area(spec)
+        return cells.half_open(cells.area(spec))
     except ValueError as exc:
         raise FlowError(f"route --area: {exc}") from None
 

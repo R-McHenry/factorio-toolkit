@@ -232,7 +232,7 @@ def _area(text):
     if not text:
         return None
     try:
-        return cellsmod.area(text)
+        return cellsmod.half_open(cellsmod.area(text))
     except ValueError as exc:
         raise SystemExit(f"error: {exc}") from None
 
@@ -896,7 +896,7 @@ def _fp(a, cat):
             stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", name or a.save or exprs[0])[:60].strip("_")
             path = a.image or os.path.join(a.game, "out", f"fp-{stem or 'footprint'}.png")
             got, px = fpmod.render_png(path, layers, box, design=design, terrain=terrain,
-                                       title=f"fk fp {cellsmod.area_text(box)}")
+                                       title=f"fk fp {cellsmod.area_text(cellsmod.from_half_open(box))}")
             out.append(f"image: {got} ({px} px a tile)")
         if a.save:
             if len(layers) > 1:
@@ -1429,7 +1429,7 @@ def _capture_from(a, cat):
             text, n, left = handmod.dump_text(
                 got["bp"], got.get("at"), cat, anchor, ports=True,
                 head=(f"placement {rec.id}" if rec is not None else
-                      f"area {cellsmod.area_text(area)}") + f" on {surface} (fk capture)")
+                      f"area {cellsmod.area_text(cellsmod.from_half_open(area))}") + f" on {surface} (fk capture)")
             os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
             code = _hand_out(text, n, left, dest)
             print(f"  in a module whose frame is the world's: {stem} = Literal<file=\"{rel}\"> "
@@ -1440,7 +1440,7 @@ def _capture_from(a, cat):
         print(f"error: capture: {exc}", file=sys.stderr)
         return 2
     data["from"] = (f"placement {rec.id} on {surface}" if rec is not None
-                    else f"area {cellsmod.area_text(area)} on {surface}")
+                    else f"area {cellsmod.area_text(cellsmod.from_half_open(area))} on {surface}")
     data["surface"] = surface
     capture.write(dest, data)
     names = got.get("names") or {}
@@ -1608,7 +1608,7 @@ def _hand_dump(a, cat, game, area, to=None):
         return 2
     text, n, left = handmod.dump_text(
         got["bp"], got.get("at"), cat, origin, centre=not getattr(a, "corner", False),
-        ports=True, head=f"{surface} {cellsmod.area_text(area)} as it stands (fk hand dump)")
+        ports=True, head=f"{surface} {cellsmod.area_text(cellsmod.from_half_open(area))} as it stands (fk hand dump)")
     return _hand_out(text, n, left, to)
 
 
@@ -1912,7 +1912,7 @@ def _clear(a):
     from . import alone
     surface = a.surface or alone.LAB
     try:
-        area = cellsmod.area(a.area)
+        area = cellsmod.half_open(cellsmod.area(a.area))
     except ValueError:
         print(f"clear AREA: {cellsmod.AREA}, in map tiles; got {a.area!r}")
         return 2
@@ -1930,7 +1930,7 @@ def _clear(a):
         return 2
     with r:
         got = r.lua(alone.lua_clear(surface, area)).strip()
-    print(f"clear {surface} area {cellsmod.area_text(area)}: {got} entities destroyed "
+    print(f"clear {surface} area {cellsmod.area_text(cellsmod.from_half_open(area))}: {got} entities destroyed "
           "(characters and resources kept)")
     return 0
 
@@ -2459,7 +2459,7 @@ def _adopt_edits(a, cat):
                              "the net")
             else:
                 lines.append(f"    {v.name} at {where} ({who}): needs a Literal patch: fk capture "
-                             f"--from {cellsmod.area_text(area)} --into captured/patch.json, "
+                             f"--from {cellsmod.area_text(cellsmod.from_half_open(area))} --into captured/patch.json, "
                              "then Literal<file=\"captured/patch.json\"> @(x, y) in the module")
         if a.write:
             done = adopt.write_proposals(a.game, props)
@@ -2533,7 +2533,7 @@ def _read_terrain(a):
               file=sys.stderr)
         return 2
     try:
-        area = cellsmod.area(a.area)
+        area = cellsmod.half_open(cellsmod.area(a.area))
     except ValueError as exc:
         print(f"error: --area: {exc}", file=sys.stderr)
         return 2
@@ -2580,7 +2580,7 @@ def _read_terrain(a):
             had, note = None, f"the old file is of surface {had.surface}: replaced"
         if had is not None:
             got = terrain.combine(had, got)
-            note = f"merged into the old {cellsmod.area_text(had.area)}"
+            note = f"merged into the old {cellsmod.area_text(cellsmod.from_half_open(had.area))}"
     terrain.save(got, path)
     print("\n".join(terrain.summary(got, a.name)))
     if note:

@@ -7,8 +7,8 @@ import random
 import unittest
 
 from fkcore import cells as C
-from fkcore.transform import (Box, Cell, Cells, Dir, Edge, Mismatch, Node, Piece, Step,
-                              Transform, apply, to, tree)
+from fkcore.transform import (Box, Cell, Cells, Dir, Edge, KindError, Mismatch, Node, Piece,
+                              Step, Transform, tree)
 
 SIZES = [(w, h) for w in range(1, 10) for h in range(1, 10)]
 DIRS = (C.N, C.E, C.S, C.W)
@@ -108,9 +108,8 @@ class Transforms(unittest.TestCase):
                 world, deep = chain(pl)
                 for x, y in ((0, 0), (3, -7), (-4, 2), (11, 13)):
                     got = Cell(x, y, deep).in_(world)
-                    self.assertEqual((got.x, got.y), by_hand(x, y, pl))
-                    back = got.in_(deep)
-                    self.assertEqual((back.x, back.y), (x, y))
+                    self.assertEqual(got.xy(world), by_hand(x, y, pl))
+                    self.assertEqual(got.in_(deep).xy(deep), (x, y))
                 count += 1
         self.assertEqual(count, 1364)
 
@@ -150,8 +149,8 @@ class Transforms(unittest.TestCase):
             self.assertEqual(box.in_(world).cells(), {c.in_(world) for c in box.cells()})
             self.assertEqual(box.in_(world).size(), (6, 6))
             shape = Cells(frozenset({(0, 0), (1, 0), (1, 1), (-3, 2)}), m)
-            self.assertEqual(shape.in_(world).cells,
-                             frozenset(m.to_world().cell(x, y) for x, y in shape.cells))
+            self.assertEqual(shape.in_(world).cells(world),
+                             frozenset(m.to_world().cell(x, y) for x, y in shape.cells(m)))
             edge = Edge(4, 0, "n", m)
             self.assertTrue(edge.in_(world).same(edge.other().in_(world)))
             self.assertEqual(edge.in_(world).out(), edge.out().in_(world))
@@ -166,8 +165,8 @@ class Transforms(unittest.TestCase):
 
     def test_a_piece_with_no_direction(self):
         world = Node("world")
-        self.assertIsNone(Piece(1, 1, None, world.child("a", 3, 3, 0)).in_(world).d)
-        self.assertEqual(Piece(1, 1, None, world.child("b", 3, 3, 1)).in_(world).d, C.E)
+        self.assertIsNone(Piece(1, 1, None, world.child("a", 3, 3, 0)).in_(world).dir(world))
+        self.assertEqual(Piece(1, 1, None, world.child("b", 3, 3, 1)).in_(world).dir(world), C.E)
 
     def test_mixing_nodes_is_an_error(self):
         world = Node("world")
@@ -177,38 +176,148 @@ class Transforms(unittest.TestCase):
         with self.assertRaises(Mismatch):
             Box(0, 0, 1, 1, a).contains(Cell(0, 0, b))
         with self.assertRaises(Mismatch):
-            to(Cell(0, 0, a), b, world)
-        with self.assertRaises(Mismatch):
-            Cell(0, 0).in_(world)
-        with self.assertRaises(Mismatch):
             Cell(0, 0, a).in_(Node("elsewhere"))
 
     def test_only_whole_numbers(self):
         with self.assertRaises(ValueError):
             Transform(1.5, 0, 0)
         with self.assertRaises(ValueError):
-            Cell(0, 2.5)
+            Cell(0, 2.5, Node("world"))
         self.assertEqual(Transform(2.0, 3, 5), Transform(2, 3, 1))
         with self.assertRaises(ValueError):
-            Box(3, 0, 2, 0)
+            Box(3, 0, 2, 0, Node("world"))
 
     def test_a_transform_as_a_value(self):
         world = tree({"a": (5, 2, 1), "a/b": (-3, 4, 2)})
         seen = world.find("a/b").in_(world)
         flat = Node("flat").child("b", seen.x, seen.y, seen.rot)
-        self.assertEqual(Cell(2, -1, flat).in_(flat.root).x,
-                         Cell(2, -1, world.find("a/b")).in_(world).x)
-        self.assertEqual(apply(Transform(1, 1, 1), Transform(2, 0, 1)), Transform(1, 3, 2))
+        self.assertEqual(Cell(2, -1, flat).in_(flat.root).xy(flat.root),
+                         Cell(2, -1, world.find("a/b")).in_(world).xy(world))
+        self.assertEqual(Transform(2, 0, 1).then(Transform(1, 1, 1)), Transform(1, 3, 2))
+
+
+class Mistakes(unittest.TestCase):
+    """Each is a slip a caller can make; each is refused (G20 to G23)."""
+
+    def setUp(self):
+        self.world = Node("world")
+        self.a = self.world.child("a", 4, -2, 1)
+        self.b = self.world.child("b", 4, -2, 1)       # the same placement, another node
+
+    def test_a_cell_plus_a_cell(self):
+        with self.assertRaises(KindError):
+            self.a.cell(1, 2) + self.a.cell(3, 4)
+        self.assertEqual(self.a.cell(1, 2) + self.a.step(3, 4), self.a.cell(4, 6))
+        self.assertEqual(self.a.cell(4, 6) - self.a.cell(1, 2), self.a.step(3, 4))
+        self.assertEqual(self.a.cell(4, 6) - self.a.step(3, 4), self.a.cell(1, 2))
+        with self.assertRaises(KindError):
+            self.a.step(1, 0) + self.a.cell(0, 0)
+        with self.assertRaises(KindError):
+            self.a.cell(1, 2) + (3, 4)
+
+    def test_a_move_shifts_a_cell_and_not_a_step(self):
+        self.assertEqual(self.a.cell(0, 0).in_(self.world), self.world.cell(4, -2))
+        self.assertEqual(self.a.step(0, -1).in_(self.world), self.world.step(1, 0))
+
+    def test_a_fraction_anywhere(self):
+        w = self.world
+        for make in (lambda: w.cell(1.5, 0), lambda: w.step(1.5, 0), lambda: w.edge(1.5, 0, "n"),
+                     lambda: w.box(0, 0, 1.5, 2), lambda: w.piece(1.5, 2), lambda: w.piece(1, 2, 1.9),
+                     lambda: w.dir(1.9), lambda: w.cells({(1.9, 2.1)}), lambda: w.cell(True, 0),
+                     lambda: w.cell("1", 0), lambda: w.step(1, 0) * 1.5,
+                     lambda: w.child("m", 0.5, 0), lambda: w.place(0, 0, 0.5)):
+            with self.assertRaises(ValueError):
+                make()
+        self.assertEqual(w.cell(2.0, 3), w.cell(2, 3))
+
+    def test_a_value_with_no_node(self):
+        for make in (lambda: Cell(0, 0, None), lambda: Step(0, 0, "world"), lambda: Dir(0, None),
+                     lambda: Edge(0, 0, "n", None), lambda: Box(0, 0, 1, 1, None),
+                     lambda: Cells({(0, 0)}, None), lambda: Piece(0, 0, None, None)):
+            with self.assertRaises(Mismatch):
+                make()
+        with self.assertRaises(TypeError):
+            Cell(0, 0)
+
+    def test_two_instances_at_one_place_are_two_systems(self):
+        with self.assertRaises(Mismatch):
+            self.a.cell(0, 0) - self.b.cell(0, 0)
+        self.assertNotEqual(self.a.cell(0, 0), self.b.cell(0, 0))
+        self.assertEqual(self.a.cell(0, 0).in_(self.world), self.b.cell(0, 0).in_(self.world))
+
+    def test_reading_as_the_wrong_node(self):
+        placed = (self.a.cell(2, 4) + self.a.step(1, 0)).in_(self.world)
+        self.assertEqual(placed.xy(self.world), (0, 1))
+        for read in (lambda: placed.xy(self.a), lambda: self.a.step(1, 0).xy(self.world),
+                     lambda: self.a.dir(C.E).d(self.b), lambda: self.a.edge(0, 0, "n").at(self.world),
+                     lambda: self.a.box(0, 0, 1, 1).tuple(self.world),
+                     lambda: self.a.cells({(0, 0)}).cells(self.b),
+                     lambda: self.a.piece(0, 0, C.N).xy(self.world),
+                     lambda: self.a.piece(0, 0, C.N).dir(self.world)):
+            with self.assertRaises(Mismatch):
+                read()
+
+    def test_a_value_has_no_loose_numbers(self):
+        c = self.a.cell(1, 2)
+        for name in ("x", "y"):
+            with self.assertRaises(AttributeError):
+                getattr(c, name)
+        with self.assertRaises(TypeError):
+            x, y = c
+        with self.assertRaises(TypeError):
+            c[0]
+        with self.assertRaises(AttributeError):
+            c._x = 5
+        with self.assertRaises(TypeError):
+            x0, y0, x1, y1 = self.a.box(0, 0, 1, 1)
+
+    def test_a_node_moves_only_through_place(self):
+        b = self.a.child("deep", 1, 1, 0)
+        before = b.cell(0, 0).in_(self.world)
+        with self.assertRaises(AttributeError):
+            self.a.local = Transform(0, 0, 0)
+        self.assertEqual(b.cell(0, 0).in_(self.world), before)
+        self.a.place(0, 0, 0)
+        self.assertEqual(b.cell(0, 0).in_(self.world), self.world.cell(1, 1))
+
+    def test_two_trees_with_the_same_names(self):
+        other = Node("world").child("a", 4, -2, 1)
+        with self.assertRaises(Mismatch):
+            self.a.cell(0, 0).in_(other)
+        with self.assertRaises(Mismatch):
+            self.a.cell(0, 0) - other.cell(0, 0)
+
+    def test_an_uneven_machine_and_its_port(self):
+        # a 3x2 machine facing east in a module turned a quarter: asymmetric on both axes
+        m = self.world.child("m", 10, -3, 1)
+        piece = m.piece(2, 4, C.E)
+        self.assertEqual(piece.footprint((3, 2)).tuple(m), (2, 3, 3, 5))
+        placed = piece.in_(self.world)
+        self.assertEqual((placed.xy(self.world), placed.dir(self.world)), ((6, -1), C.S))
+        self.assertEqual(placed.footprint((3, 2)).tuple(self.world), (5, -1, 7, 0))
+        self.assertEqual(C.centre_of(placed.xy(self.world), (3, 2), C.S), (6.5, 0.0))
+        port = m.edge(3, 5, "s")                       # the machine's south-east cell, south side
+        self.assertEqual(port.in_(self.world).at(self.world), ((5, 0), "w"))
+        self.assertTrue(placed.footprint((3, 2)).contains(port.in_(self.world).cell()))
+        self.assertFalse(placed.footprint((3, 2)).contains(port.other().in_(self.world).cell()))
 
 
 class Areas(unittest.TestCase):
     def test_an_area_is_written_as_its_first_and_last_cells(self):
-        self.assertEqual(C.area("0,0,9,9"), (0, 0, 10, 10))
-        self.assertEqual(C.area("5,5,5,5"), (5, 5, 6, 6))
-        self.assertEqual(C.area_text((-3, 4, 7, 6)), "-3,4,6,5")
-        for bad in ("5,5,4,9", "1,2,3", "a,b,c,d"):
+        self.assertEqual(C.area("0,0,9,9"), (0, 0, 9, 9))
+        self.assertEqual(C.area("5,5,5,5"), (5, 5, 5, 5))
+        self.assertEqual(C.area_text((-3, 4, 6, 5)), "-3,4,6,5")
+        self.assertEqual(C.area(C.area_text((-3, 4, 6, 5))), (-3, 4, 6, 5))
+        for bad in ("5,5,4,9", "1,2,3", "a,b,c,d", "0,0,9.5,9", "nan,0,1,1"):
             with self.assertRaises(ValueError):
                 C.area(bad)
+        with self.assertRaises(ValueError):
+            C.area_text((0, 0, 9.5, 9))
+
+    def test_the_old_half_open_box(self):
+        self.assertEqual(C.half_open((0, 0, 9, 9)), (0, 0, 10, 10))
+        self.assertEqual(C.from_half_open((-3, 4, 7, 6)), (-3, 4, 6, 5))
+        self.assertEqual(C.from_half_open((-3.5, 4, 6.5, 6)), (-4, 4, 6, 5))
 
 
 if __name__ == "__main__":

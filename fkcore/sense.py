@@ -187,7 +187,7 @@ def _fmt(v):
 
 
 def _area_text(area):
-    return "area " + cells.area_text(area) if area else "everywhere"
+    return "area " + cells.area_text(cells.from_half_open(area)) if area else "everywhere"
 
 
 def _in_area(tiles, area):

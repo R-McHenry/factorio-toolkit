@@ -56,7 +56,7 @@ def ghost_counts(capture, names=None):
 
 
 def _area_text(area):
-    return cells.area_text(area)
+    return cells.area_text(cells.from_half_open(area))
 
 
 def clear_line(area, names=None):

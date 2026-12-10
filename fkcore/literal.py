@@ -283,7 +283,7 @@ def _settings(attrs):
 
 def _box(text):
     try:
-        return cells.area(text)
+        return cells.half_open(cells.area(text))
     except ValueError:
         raise LiteralError(f"box must be \"x0,y0,x1,y1\", its first and last cells, got "
                            f"{text!r}") from None

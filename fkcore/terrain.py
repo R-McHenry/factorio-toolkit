@@ -757,7 +757,7 @@ def _box_text(box):
 def summary(t: Terrain, name="map", show=3) -> list:
     """Report lines: the area, blocked ground, resources and patches, removable, enemies."""
     x0, y0, x1, y1 = t.area
-    lines = [f"terrain {name}: {t.surface} area {cells.area_text(t.area)} ({x1 - x0}x{y1 - y0}) at tick "
+    lines = [f"terrain {name}: {t.surface} area {cells.area_text(cells.from_half_open(t.area))} ({x1 - x0}x{y1 - y0}) at tick "
              f"{t.tick}; {len(t.ungenerated)} chunk{'s' if len(t.ungenerated) != 1 else ''} not "
              "generated (unknown ground)",
              f"  blocked {len(t.blocked)} tiles: water {len(t.water)}, cliffs {len(t.cliffs)} "
@@ -780,7 +780,7 @@ def summary(t: Terrain, name="map", show=3) -> list:
         names = ", ".join(f"{n} {k}" for k, n in sorted(er.get("names", {}).items(),
                                                        key=lambda kv: (-kv[1], kv[0]))[:show])
         lines.append(f"  entities as obstacles (read-terrain --entities at tick {er.get('tick')}, "
-                     f"area {cells.area_text(er.get('area', t.area))}): "
+                     f"area {cells.area_text(cells.from_half_open(er.get('area', t.area)))}): "
                      f"{er.get('count', 0)} standing entities the design does not own, "
                      f"{len(t.entities)} tiles" + (f" ({names})" if names else ""))
         if isinstance(er.get("fluid"), list):

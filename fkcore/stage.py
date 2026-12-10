@@ -1410,7 +1410,7 @@ def _render(p, st, ctx, area):
     if area and area != "auto":
         try:
             from . import cells
-            box = cells.area(area)
+            box = cells.half_open(cells.area(area))
         except ValueError:
             return "--render takes X0,Y0,X1,Y1", ""
         return f"area {area}", compose.render(s, p.cat(), box)

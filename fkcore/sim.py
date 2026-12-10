@@ -1335,7 +1335,7 @@ def _xy(word):
 def _area(word):
     from . import cells
     try:
-        return tuple(float(v) for v in cells.area(word))
+        return tuple(float(v) for v in cells.half_open(cells.area(word)))
     except ValueError as exc:
         raise SimError(str(exc)) from None
 

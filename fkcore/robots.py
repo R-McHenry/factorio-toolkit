@@ -708,7 +708,7 @@ class StandingReport:
         def few(items):
             return "; ".join(items[:show]) + (f"; ... {len(items) - show} more"
                                                if len(items) > show else "")
-        where = f" area {cells.area_text(self.area)}" if self.area else ""
+        where = f" area {cells.area_text(cells.from_half_open(self.area))}" if self.area else ""
         n, on = len(self.standing), len(self.powered)
         out = [f"robots {surface}{where}: {n} roboport{'s' if n != 1 else ''} stand ({on} with "
                f"power, {self.networks} network{'s' if self.networks != 1 else ''}); "

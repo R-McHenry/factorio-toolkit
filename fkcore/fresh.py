@@ -53,7 +53,7 @@ def run(r, game, cat, area):
     except ValueError:
         left = []
     left = left if isinstance(left, list) else []
-    a = cells.area_text(area)
+    a = cells.area_text(cells.from_half_open(area))
     if not stale and not hands and not left:
         return [f"fresh {sf.name} area {a}: no belt, inserter, crafter or chest here holds an item "
                 "it shouldn't"]

@@ -245,7 +245,7 @@ def resolve(game, text, surface=None):
     """``X0,Y0,X1,Y1`` -> (None, area); a placement id -> (its Record, its area). KeyError when
     the id is unknown (its text names the ids there are)."""
     if is_area(text):
-        return None, cells.area(text)
+        return None, cells.half_open(cells.area(text))
     got = find(game, text, surface)
     if got is None:
         have = []
@@ -266,7 +266,7 @@ def head(rec):
         else f"{rec.module} as {rec.instance}"
     out = (f"placement {rec.id}: {what} at {fkpmod.fmt(rec.origin[0])},{fkpmod.fmt(rec.origin[1])}"
            + (f" rot {rec.rot}" if rec.rot else "")
-           + f", area {cells.area_text(rec.area)}, {rec.count} entities")
+           + f", area {cells.area_text(cells.from_half_open(rec.area))}, {rec.count} entities")
     if rec.artifact:
         out += f", {rec.artifact}"
     out += f" ({rec.source}" + (f" of {rec.file}" if rec.file else "") \

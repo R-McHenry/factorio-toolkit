@@ -52,7 +52,7 @@ class Measure:
                                                                           rows, unmatched)
 
     def lines(self):
-        head = (f"measure area {cells.area_text(self.area)}: {self.ticks} ticks "
+        head = (f"measure area {cells.area_text(cells.from_half_open(self.area))}: {self.ticks} ticks "
                 f"({self.ticks / 60:.1f} s), {sum(r['machines'] for r in self.rows)} machines "
                 f"matched to the design, {self.unmatched} not")
         out = [head, f"  {'instance':<26} {'item':<28} {'measured/min':>13} {'model/min':>10} "

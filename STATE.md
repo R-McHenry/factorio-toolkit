@@ -3,8 +3,29 @@
 ## The spec
 
 - `SPEC.md` is the one spec (12-10).
-- `WORK-PLAN.md` is the plan: the rework's boundary, keep or throw, and the order. No step of
-  it has started.
+- `WORK-PLAN.md` is the plan: the rework's boundary, keep or throw, and the order. Steps 1 and 2
+  are done; step 3 (the entity record) has not started.
+- **Step 2, the basis tightened (12-10).** `fkcore\transform.py` values are always in a node,
+  refuse a cell plus a cell and any fraction, and give their numbers only to a reader that
+  names the node (SPEC G20 to G24). `cells.area()` returns a closed box; the callers that still
+  hold half-open boxes go through `cells.half_open` and `cells.from_half_open`, 37 call sites
+  that mark what is left to convert. `tests\test_cell_coords.py` has 34 tests.
+- **Cost of the typed values:** binding, placing and reading an entity record is about 4.5
+  microseconds against 0.4 for plain tuples, and 129 bytes held. A 6,000-entity layout is
+  about 30 ms a pass. Inner loops can use a `Transform` on plain tuples.
+- **What the record sweep meets** (an inventory, 12-10):
+  - `Catalog.tiles`, `drop_tile`, `water_tiles` and `fluid_boxes_at` take centres, and
+    `tiles` guesses a turn from the centre when no direction is passed. About 240 lines call
+    them; most pass `e.x, e.y` through and turn over with the record.
+  - 835 lines outside the router read a position (a crude count), 158 in tools, 188 in the
+    router. 63 test files hold half-cell literals. 131 `.fkp` files are on disk.
+  - Ten more records carry entity centres: `sense.Verdict`, `paste.Move`, `own.Row`,
+    `settings.Drift`, `cover._Node`, `robots._Port`, `connect.Node`, `platform.Row`,
+    `power.Root`, and `fragments.FEnt`.
+  - `Inst` and `Plot` are placed by a corner, not an origin.
+  - The router calls back into `connect`, `lanes`, `routed`, `expand`, `hull` and `arms` with
+    centre entities, so one conversion layer at `steps.route` does not hold on its own.
+    Fourteen other callers reach router functions past that door, nine of them tools.
 
 ## The toolkit
 
@@ -12,8 +33,7 @@
   on by default (kernel 0.5.14), on 5.2.0's integer cells. What each release changed is in
   `docs\RELEASE-*.md`.
 - **Against the spec:** layouts and the entity record hold half-cell game centres (the spec:
-  cells only), `transform.py` has no callers and placement runs on `frames.py`, and
-  `tests\test_contract.py` reads a gap table the spec no longer has.
+  cells only), and `transform.py` has no callers: placement runs on `frames.py`.
 - **Branches with work not on main:**
   - `claude/no-silent-defaults-2` (hands `--allow`, `route --ug any`, `fuel=` as the build's
     choice), written on 5.1.2, before cells;
@@ -21,8 +41,29 @@
 - **Red on 5.2.1** (one full run, 12-10: 274 of 288 test modules pass). Nine modules fail that
   5.2.0's release note did not list: `test_compact`, `test_compiled`, `test_contract` (the route
   step gained `hands_allow`), `test_examples_docs` (six examples' quoted lines), `test_fluid_route`,
-  `test_route_orders`, `test_stats_graphs`, `test_steps_golden`, `test_width2`. None has been
-  traced to the merge or to 5.2.0. The five known before:
+  `test_route_orders`, `test_stats_graphs`, `test_steps_golden`, `test_width2`. All nine are
+  traced (12-10); 5.2.0 passes all but the gap-table one. They come from carry inserters being
+  on by default:
+  - **Three router faults.**
+    - `test_fluid_route`: `route.py:4837` routes the whole build again with carry off whenever
+      any net fails, fluid nets included, and the rerun's memo key differs, so a remembered
+      failure is searched again.
+    - `test_width2`: a wide net whose carry hop leaves a lane unfilled falls back to one lane;
+      the carry-off retry at `lanesearch.py:5953` does not cover "do not fill the lanes".
+    - `test_route_orders`: early-mall's spread across net orders is 10.8% against 1.3% on
+      5.2.0 (bars 2% and 6%). The mechanism is not traced.
+  - **Stale stored expectations**, the builds still whole: `test_compact` (93 belts for 95),
+    `test_steps_golden`, `test_examples_docs` (six examples' quoted counts), `test_contract`'s
+    surface file (`steps.route` gained `hands_allow`), and `test_compiled`'s expected line.
+    Behind the last: the store key now names the long-handed inserter when it is buildable,
+    so a pinned hand's key moves with research.
+  - `test_contract` also reads the spec's removed gap table.
+  - `test_stats_graphs` passes from the repo root; it uses a relative path
+    (`tests\test_stats_graphs.py:163`).
+  - `test_compact` and `test_script` race over `agent\docs\examples\_compact_Spread.fk` when
+    run at the same time.
+
+  The five known before:
   - `test_flow`: default redgreen has an extra `research-unknown`;
   - `test_design`: routing library pieces (mg/p lane mix);
   - `test_build_speed_2126`: `_ladder`;
