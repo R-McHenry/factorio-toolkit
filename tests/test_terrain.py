@@ -70,9 +70,10 @@ class FrameTest(unittest.TestCase):
     def test_to_frame_is_the_inverse_of_compose(self):
         for rot in range(4):
             plot = Place("f", "f", 100, 50, 8, 8, rot)
-            size = (5, 3)
+            size = terrain.frame_size(plot)      # 5.1: the plot's own frame, whatever the factory's
+            fac = (5, 3)
             for tile in [(0, 0), (4, 2), (1, 2), (3, 0)]:
-                lay = fkp.Layout("factory", "f", size)
+                lay = fkp.Layout("factory", "f", fac)
                 lay.add(fkp.Entity("a/b", "wooden-chest", tile[0] + 0.5, tile[1] + 0.5))
                 surf = fkp.loads(f"fkp 1 surface s\nplot f at 100,50 rot {rot} size 8x8\n")
                 s = compose.compose(surf, {"f": lay}, CAT)
