@@ -874,9 +874,24 @@ def check_hands(cat, mode, allow):
                         "[--hand N] [--bulk-hand N]")
 
 
-def check_tier(mode, allow):
-    """``tier``'s arguments, or StepError."""
+def tier_allow_missing(mode):
+    """The error for a ``tier`` step with no allow list (5.0.28: no default; mode ``yellow``
+    says its tier outright and needs none)."""
     from . import tiers
+    return StepError(f"tier {mode}: allow= is required: the belt tiers this build may use, "
+                     f"from {', '.join(tiers.TIERS)} (e.g. allow=\"yellow,red\" in a build "
+                     f"script, --allow yellow,red in a .fkb or fk command; or tier yellow, "
+                     f"which needs none)")
+
+
+def check_tier(mode, allow):
+    """``tier``'s arguments, or StepError. ``allow`` None: not given, an error unless mode
+    ``yellow``."""
+    from . import tiers
+    if allow is None:
+        if mode in ("minimize", "maximize"):
+            raise tier_allow_missing(mode)
+        allow = ["yellow"]
     unknown = sorted(set(allow) - set(tiers.TIERS))
     if unknown or not allow or mode not in ("minimize", "maximize", "yellow"):
         raise StepError("tier minimize|maximize|yellow [--allow yellow,red,blue,turbo] "
@@ -2364,19 +2379,19 @@ def _reach_of(name):
     return 2 if "long-handed" in name else 1
 
 
-def tier(layouts, flats, cat, *, mode="minimize", allow=("yellow",), budgets=None, hand=1,
+def tier(layouts, flats, cat, *, mode="minimize", allow=None, budgets=None, hand=1,
          bulk_hand=1, downgrade=False, every=False, models=None, note=None,
          tables=None) -> Laid:
     """Belt tiers per connector (``tiers.assign``).
 
     ``mode``: ``minimize``, ``maximize`` or ``yellow``. ``allow``: the tiers it may use
-    (``tiers.TIERS``). ``budgets``: {tier: at most this many entities gain it}. ``downgrade``:
-    a belt may go below the tier it has. ``every``: ``tier --all``. ``hand``, ``bulk_hand``,
-    ``models``, ``note``, ``tables``: as for ``hands``; a lane's need is what the ask table puts
-    through it. Findings: ``malformed``."""
+    (``tiers.TIERS``), required (StepError without it) unless mode ``yellow``. ``budgets``:
+    {tier: at most this many entities gain it}. ``downgrade``: a belt may go below the tier it
+    has. ``every``: ``tier --all``. ``hand``, ``bulk_hand``, ``models``, ``note``, ``tables``: as
+    for ``hands``; a lane's need is what the ask table puts through it. Findings: ``malformed``."""
     from . import tiers
-    allow = list(allow)
     check_tier(mode, allow)
+    allow = list(allow) if allow is not None else ["yellow"]
     out, lines, checks, changed = dict(layouts), [], [], {}
     for factory, lay in list(layouts.items()):
         flat = flats[factory]

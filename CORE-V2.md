@@ -283,8 +283,9 @@ machine at V1's nominal rate (`routed.required`; with the coupled machines a lan
 would throttle what feeds it and never ask for more). `tier minimize` gives each belt, underground
 pair and splitter on a net the slowest allowed tier that carries its required flow, `tier maximize`
 the fastest allowed on every one that carries anything, `tier yellow` only yellow; `--allow
-yellow,red,...` the tiers it may use (default yellow: a bare `tier minimize` never ghosts a belt the
-force can't make), `--red N` (`--blue`, `--turbo`) at most N entities gain a tier, the highest
+yellow,red,...` the tiers it may use (until 5.0.27 default yellow, so a bare `tier minimize` never
+ghosted a belt the force can't make; since 5.0.28 required for minimize and maximize, an error that
+lists the tiers when missing), `--red N` (`--blue`, `--turbo`) at most N entities gain a tier, the highest
 required ratios first, the rest a tier down. Minimize and maximize never put a belt below the tier
 it has unless `--downgrade` (1.4.1: a rebuild with slightly other flows turned red belts yellow
 and back), and what a belt already has never counts against a budget. A tunnel's two ends change
@@ -292,8 +293,8 @@ tier together and count as two, never to a tier whose reach (`max_distance`: 5, 
 shorter than the tunnel; after that the pairing is checked as the game does it, and a pair whose
 partner a change would alter (a red entrance between a yellow pair's ends) keeps its old names.
 A Literal's entities keep theirs. The step runs after `route` and before the second
-`report_rates`; the kickoff template has `tier minimize --allow yellow`, `games/redgreen` `tier
-minimize` (no lane of it is too thin: 0 changed).
+`report_rates`; the kickoff template and `games/redgreen` have `tier minimize --allow yellow` (no lane
+of redgreen is too thin: 0 changed).
 
 The router test case (Rory): at most X red belts on a line of Y miners into Z smelters. The flow
 rises along the miners, peaks between the last miner and the first smelter, and falls along the

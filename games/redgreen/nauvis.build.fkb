@@ -9,7 +9,7 @@ report_rates                              # nominal rate model, asserts, surface
 place           --keep pinned             # fragments by their @(x, y) hints; Literals stay
 route           --only stale --retry-failed changed --failed keep --effort normal --group-budget 10 --hand any
 hands           minimize                  # every short hand: the lowest rung, raised where the flow needs more
-tier            minimize                  # belt tier per lane: the slowest that carries what the design asks
+tier            minimize --allow yellow   # belt tier per lane: the slowest allowed that carries what the design asks
 cover power     --pole medium-electric-pole
 cover robots
 floorplan                                 # plots + shared infra, compose the surface

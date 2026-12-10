@@ -501,7 +501,8 @@ def after_route(e, flat, lay, cat, build):
         got = steps.hands({"t": lay}, {"t": flat}, cat, hand=hand, bulk_hand=bulk, **kw)
         lay = got.layouts["t"]
         lines += got.lines[:1]
-    t = build.get("tier") or {}
+    # no round: default_build.py's own tier step, which names its allow list (5.0.28: no default)
+    t = build.get("tier") or {"mode": "minimize", "allow": ["yellow"]}
     if t is not False:
         kw = {k: v for k, v in t.items() if k in ("mode", "allow", "every")}
         got = steps.tier({"t": lay}, {"t": flat}, cat, hand=hand, bulk_hand=bulk, **kw)
