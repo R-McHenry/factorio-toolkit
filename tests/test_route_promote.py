@@ -81,11 +81,15 @@ class PromoteTest(unittest.TestCase):
                 finally:
                     depth[0] -= 1
             with mock.patch.object(route, "_route_one", counted):
+                # (5.0.30: the hands as carriers off: a unit that leaves a net failed with
+                # them on is laid again without them, which this count is not about)
                 if promote:
-                    r = route.route_layout(flat, lay, CAT, bounds=(0, 0, 30, H))
+                    r = route.route_layout(flat, lay, CAT, bounds=(0, 0, 30, H),
+                                           costs="carry=off")
                 else:
                     with mock.patch.object(route, "_route_promoted", lambda *a, **k: None):
-                        r = route.route_layout(flat, lay, CAT, bounds=(0, 0, 30, H))
+                        r = route.route_layout(flat, lay, CAT, bounds=(0, 0, 30, H),
+                                               costs="carry=off")
             return calls, r
         calls, r = plain(True)
         self.assertEqual(r.failed, {}, r.lines)

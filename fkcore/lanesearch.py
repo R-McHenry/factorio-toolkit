@@ -23,10 +23,13 @@ what the belt's two lanes hold, as small ids: ``EMPTY`` (0), one of the job's ne
 - **mine** (the finish, W6): a driver that puts its output down on a tile itself (a drill, a
   recycler; ``LaneJob.mines``) starts as a belt on that tile, any heading but into the machine,
   or joins where that tile lies on the tree or a host; no inserter, the lane ``mine_lane`` names;
-- **carry** (the finish, W6; only where ``carry`` is priced, ``route --cost carry=N``): an
+- **carry** (the finish, W6; on by default since 5.0.30, at the inserter's price): an
   inserter picking from a belt of the tree and dropping onto a new belt two tiles on, a root of
-  its own with the lane ``drop_lane`` names: a branch off a belt in a splitter's place, a hop
-  between two belts;
+  its own with the lane ``drop_lane`` names: a branch off a belt in a splitter's place; a long
+  hand (``long_carry``) the same four tiles on, over what lies between;
+- **hop** (5.0.30, ``HOP``): in the middle of a leg the belt ends and a long hand two tiles on
+  carries the net over what lies between (a gap tile taken: another net's belt, a pipe) onto a
+  new belt two tiles beyond, in an underground pair's place;
 - **tap** into a consumer: an inserter picking from both lanes, so the net's item must be on one.
 
 Goals are stated in lanes: a ``Fixed`` goal (a belt end) wants ``need`` per lane (an id, EMPTY,
@@ -73,6 +76,13 @@ STEP, JUMP, STUB, ENTER, RIDE, LEAVE, ATTACH = range(7)
 #: on one lane hands on only its own; the entrance then tunnels. Python legs only (the kernel
 #: has no such move yet: a job that offers it runs its legs in Python)
 UGSIDE = 7
+#: 5.0.30 (inserter moves): a long hand's hop in the middle of a leg: the belt the leg has laid
+#: ends, a long-handed inserter two tiles on picks from it and drops onto a new belt two tiles
+#: beyond, reaching over what lies between (a belt of another net, a pole: a crossing in an
+#: underground pair's place). Offered only over something (a gap tile blocked), as a tunnel
+#: is, only onto the lane the table's ``drop_lane`` names, and only where the leg's goals take
+#: no more than one long hand passes (``_hop_for``); the kernel's too (0.5.14)
+HOP = 8
 _LI = {"L": 0, "R": 1}
 
 
@@ -1831,7 +1841,9 @@ class LaneTree:
         tiles = self.tiles()
         srcs = {s for s, (_init, how) in self.roots.items()
                 if how[0] in ("start", "drop", "mine")}
-        for tile in [d[4] for d in self.drops] + [mn[1] for mn in self.mines]:
+        # (5.0.30: not a carry hand's drop: it passes on what is already the net's)
+        for tile in [d[4] for d in self.drops if not isinstance(d[3], tuple)] + \
+                [mn[1] for mn in self.mines]:
             srcs |= {s for s in tiles.get(tile, ()) if len(s) == 4 and not isinstance(s[0], str)}
         out = None
         carried = self.carried()
@@ -1910,7 +1922,7 @@ class LaneTree:
                      + c["splitters"] * k["split"] + c["rides"] * k["ride"]
                      + sum(k["long_tap"] if n == "long-handed-inserter" else k["tap"]
                            for _q, n, _d, _s, _a in self.taps)
-                     + sum(k["carry"] if isinstance(src, tuple) else
+                     + sum(_carry_price(k, n) if isinstance(src, tuple) else
                            k["long_tap"] if n == "long-handed-inserter" else k["hand"]
                            for _q, n, _d, src, _t in self.drops)
                      + sum(k["long_tap"] if n == "long-handed-inserter" else k["tap"]
@@ -2340,6 +2352,7 @@ class _Spec:
         self.have = {i: g.have(tree) for i, g in enumerate(goals) if isinstance(g, Tap)}
         self.far = True                  # this leg's taps may take long hands (``_far_rungs``)
         self.room = {}                   # {how: items/s} the starts a carry hop limits (``_leg_room``)
+        self.hop = None                  # 5.0.30: a long hand's hop in the leg, its price (``HOP``)
         # the heuristic's price of a tile: with a host to ride, a ride's (else it over-estimates)
         # 5.0: and a tunnel's share of a tile (``ug / max_ug``), so the heuristic stays a lower
         # bound whatever ``route --cost`` sets: at belt=2 a yellow pair over 5 tiles is 1.2 a
@@ -2413,6 +2426,10 @@ def _tap_goal(sp, i, path6):
     got = g.pick(path4, sp.tree, sp.have.get(i), far=sp.far or g.far_now())
     if got is None:
         return None
+    if sp.hop is not None:
+        held = _hop_tiles(path6)
+        if held and {h[0] for h in got[0]} & set(held):
+            return None                     # (5.0.30) a hand on a hop's hand or front tile
     k = _tail_from(path4, got[0])
     if k is not None:
         # the belt past the last pickup is a tail ``_attach`` takes up: the leg ends where that
@@ -2546,6 +2563,8 @@ def _leg_py(sp, starts, targets, limit):
     refused_at = None
     jumps = range(2, int(k["max_ug"]) + 1)
     ug_open = bool(k.get("ug_open"))         # 4.0.17 route --cost: tunnels over open ground too
+    # 5.0.30: a long hand's hop over open ground too, where it is cheaper than the belts
+    hop_open = sp.hop is not None and carry_open(k, 2)
     while heap:
         _f, ng, st, term = heapq.heappop(heap)
         gs = -ng
@@ -2623,7 +2642,7 @@ def _leg_py(sp, starts, targets, limit):
             continue   # nothing continues through a port's link tile
         # an exit runs straight on; so does a drop root (its lane hangs on its heading) and a
         # belt a stub side-loads (the stub behind it fixes which way it runs)
-        fixed_heading = straight or ex or came in (STUB, UGSIDE) or st in no_turn
+        fixed_heading = straight or ex or came in (STUB, UGSIDE, HOP) or st in no_turn
         for nd in range(4):
             if fixed_heading and nd != d:
                 continue
@@ -2688,7 +2707,7 @@ def _leg_py(sp, starts, targets, limit):
                           hh)
             # a belt a stub side-loads stays a plain belt: an entrance side-loaded passes only
             # its open side's lane (the table), which is not what the stub was for
-            if ex or nd != d or came == STUB or (st in no_jump and came != UGSIDE):
+            if ex or nd != d or came in (STUB, HOP) or (st in no_jump and came != UGSIDE):
                 continue
             seen_block = False
             first_blocked = blocked((x + DX[d], y + DY[d]))
@@ -2718,6 +2737,35 @@ def _leg_py(sp, starts, targets, limit):
                         for q in sorted(span):
                             cost += ss.get(q, 0.0)
                     _push(heap, g, parent, (tx, ty, d, 1, L, R), st, JUMP, cost, hh)
+        # 5.0.30: a long hand's hop (``HOP``): the belt here ends, its front stays empty, and a
+        # long hand two tiles on carries the net over what lies between onto a new belt
+        hop = sp.hop
+        if hop is not None and not ex and came != UGSIDE and me in (L, R) \
+                and L in (EMPTY, me) and R in (EMPTY, me):
+            f = (x + DX[d], y + DY[d])
+            if not blocked(f) and f not in fixed_tiles:
+                for u in (d, (d + 1) % 4, (d + 3) % 4):
+                    g1 = (x + DX[u], y + DY[u])
+                    q = (x + 2 * DX[u], y + 2 * DY[u])
+                    g3 = (x + 3 * DX[u], y + 3 * DY[u])
+                    t = (x + 4 * DX[u], y + 4 * DY[u])
+                    if not (hop_open or blocked(g1) or blocked(g3)):
+                        continue                   # a hop crosses something, as a tunnel does
+                    if blocked(q) or q in fixed_tiles or q in fronts or q in leaves:
+                        continue
+                    if blocked(t) or t in fixed_tiles or t in fronts or t in leaves:
+                        continue
+                    cost = gs + hop
+                    if soft:
+                        cost += soft.get(q, 0.0)
+                        cost += soft.get(t, 0.0)
+                    for h in range(4):
+                        if h == (u + 2) % 4:
+                            continue               # not back into the hand
+                        lanes = [EMPTY, EMPTY]
+                        lanes[_LI[phys.drop_lane(u * 4, h * 4)]] = me
+                        _push(heap, g, parent, (t[0], t[1], h, 0, lanes[0], lanes[1]), st, HOP,
+                              cost, hh)
     return None
 
 
@@ -2745,6 +2793,10 @@ def _tiles_apart(path):
     behind a state a stub side-load reached)."""
     tiles = [(p[0], p[1]) for p, _how in path]
     tiles += [(p[0] - DX[p[2]], p[1] - DY[p[2]]) for p, how in path if how == STUB]
+    for (a, _m), (b, how) in zip(path, path[1:]):
+        if how == HOP:                     # its hand, and the tile ahead of the belt it picks
+            tiles.append(((a[0] + b[0]) // 2, (a[1] + b[1]) // 2))
+            tiles.append((a[0] + DX[a[2]], a[1] + DY[a[2]]))
     return len(set(tiles)) == len(tiles)
 
 
@@ -2807,10 +2859,11 @@ def native_on():
 #: gives up a leg ``LEG_CUT`` states after its first refused hit, and 0.5.13 keeps a state's
 #: cost, parent and closed mark in one record and asks the leg's tile questions (blocked, an
 #: entry, a host, a belt end, an attachment, a front) of one array over the grid's box (the
-#: same legs, faster).
+#: same legs, faster), and 0.5.14 takes the long hand's hop (``hop``: its price and drop lanes;
+#: 5.0.30, ``HOP``).
 #: tests/test_lane_parity.py holds the two legs together; any other version found is an error
 #: (``native_on``)
-KERNEL = "0.5.13"
+KERNEL = "0.5.14"
 
 #: The states a leg closes after its first refused hit (a path that ran over itself,
 #: ``_tiles_apart``) before it gives up with the refusal (kernel 0.5.12; 0: on to the limit).
@@ -2850,6 +2903,12 @@ def _leg_native(sp, starts, targets, limit):
     # ``straight`` only where set: a kernel older than 0.5.3 has no such argument, raises
     # TypeError, and the leg runs in Python (``_leg``)
     more = {"straight": True} if sp.straight else {}
+    if sp.hop is not None:
+        # 0.5.14: the long hand's hop, its price and the lane its drop fills by (u, heading):
+        # u * 4 + heading -> 0 L, 1 R, -1 back into the hand
+        more["hop"] = (float(sp.hop), [
+            -1 if h == (u + 2) % 4 else _LI[phys.drop_lane(u * 4, h * 4)]
+            for u in range(4) for h in range(4)], carry_open(k, 2))
     got = steiner._native.lane_astar(
         ng, list(sp.extra), list(sp.tspans[0]), list(sp.tspans[1]), list(starts), entries,
         sorted(sp.hops), hops, leaves, sinks, list(targets), sorted(sp.attach_tiles),
@@ -2964,13 +3023,18 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
     # tile on the way to a tunnel under it, and the clean way round was never popped). The
     # tile is shut to steps and tunnel exits only; a tunnel still passes under it.
     best = None
-    for s in starts:
-        tile = (s[0][0], s[0][1])
-        shut = tile not in sp.extra
+    # 5.0.30: the carry hands' starts are asked together, once, after the others one by one
+    # (each is a root of its own, a tile apart from the tree: one search for each of them was
+    # most of the legs a dense unit's refusals cost)
+    carry = [x for x in starts if (hows.get(x[0]) or ("",))[0] == "carry"]
+    rest = [x for x in starts if (hows.get(x[0]) or ("",))[0] != "carry"]
+    for one in [[x] for x in rest] + ([carry] if carry else []):
+        tile = (one[0][0][0], one[0][0][1])
+        shut = len(one) == 1 and tile not in sp.extra
         if shut:
             sp.extra.add(tile)
         try:
-            got = _leg(sp, [s], targets, limit)
+            got = _leg(sp, one, targets, limit)
         finally:
             if shut:
                 sp.extra.discard(tile)
@@ -3219,11 +3283,12 @@ def carry_on(costs):
 
 def _goal_need(job, i):
     """What goal ``i`` takes of the net for a carry hop's room, items/s: a machine the flow
-    the design asks there (0 where none is known: one hand's worth, a mall machine), a belt
-    end the net's flow (INF where none is known)."""
+    the design asks there, a belt end the net's flow; INF where none is known (5.0.30: with
+    the move on by default, an unknown take counted as 0 put one hand in front of a sink
+    chest that takes a share of a full belt)."""
     g = job.goals[i]
     if isinstance(g, Tap):
-        return float(g.flow or 0.0)
+        return float(g.flow) if g.flow is not None else INF
     return float(job.flow) if job.flow else INF
 
 
@@ -3237,7 +3302,7 @@ def _carry_room(tree, job, skip=None):
     carried = tree.carried()
     if not carried:
         return {}
-    rate = float(tree.costs.get("carry_rate") or 0.0)
+    rates = _root_rates(tree)
     at = {}
     for s, i in list(tree.sink_at.items()) + [(s, i) for i, s in tree.also.items()]:
         if i != skip:
@@ -3261,7 +3326,7 @@ def _carry_room(tree, job, skip=None):
         room[s] = left
         mv = tree.succ.get(s)
         todo += [(c, left) for c in (_children(mv) if mv else ()) if c is not None]
-        todo += [(c, min(left, rate - below(c))) for c in carried.get(s, ())]
+        todo += [(c, min(left, rates.get(c, 0.0) - below(c))) for c in carried.get(s, ())]
     return room
 
 
@@ -3275,8 +3340,16 @@ def _leg_room(sp, starts, hows, targets, limit, job):
     machine anywhere in the net opened the hop for every leg, and a belt end that takes the
     net's whole flow was fed through one hand with nothing said. No hop in the tree and none
     offered: one search, as before."""
+    try:
+        return _leg_room_(sp, starts, hows, targets, limit, job)
+    finally:
+        sp.hop = None
+
+
+def _leg_room_(sp, starts, hows, targets, limit, job):
     room = getattr(sp, "room", None)
     if not room:
+        sp.hop = _hop_for(sp, job, targets)
         return _leg_clear(sp, starts, hows, targets, limit)
     groups = {}
     for st, g0 in starts:
@@ -3284,46 +3357,165 @@ def _leg_room(sp, starts, hows, targets, limit, job):
         ok = tuple(i for i in targets if _goal_need(job, i) <= r + 1e-9)
         if ok:
             groups.setdefault(ok, []).append((st, g0))
+    if len(groups) > 1:
+        # 5.0.30 (the hands on by default, so most legs have starts with room): every start
+        # at once first. Where that leg's start has room for the goal it ends at, it is the
+        # cheapest leg any group could find, so the groups are searched only where it does
+        # not (a search a group, every leg, was most of a dense unit's legs: mall-shared)
+        some = [st for ss in groups.values() for st in ss]
+        union = [i for i in targets if any(i in ok for ok in groups)]
+        sp.hop = _hop_for(sp, job, union)
+        got = _leg_clear(sp, some, hows, union, limit)
+        if got is None:
+            return None
+        if got[1] < 0 or _goal_need(job, got[1]) <= room.get(hows.get(got[0][0][0]), INF) + 1e-9:
+            return got
     best = None
     for ok, some in groups.items():
+        sp.hop = _hop_for(sp, job, ok)
         got = _leg_clear(sp, some, hows, list(ok), limit)
         if got is not None and (best is None or got[2] < best[2] - 1e-9):
             best = got
     return best
 
 
-def _carry_starts(tree, sp):
+def long_on(costs):
+    """True where the long hand is a carrier too (``long_carry`` priced, 5.0.30): a long branch
+    off the tree, and a hop in the middle of a leg (``HOP``)."""
+    return costs.get("carry") is not None and costs.get("long_carry") is not None
+
+
+def carry_open(k, reach):
+    """May a hand of ``reach`` (1, 2) stand in place of belts on open ground (off a belt end,
+    or a hop over nothing)? Only where it is cheaper than the belts it replaces (``ug_open``'s
+    rule for a tunnel): the hand and the belt it drops on against the 2 or 4 tiles it spans.
+    Never at the default prices; ``route --cost belts=30`` makes a bucket brigade."""
+    if reach == 2:
+        if k.get("long_carry") is None:
+            return False
+        return k["long_carry"] + k["belt"] < 4 * k["belt"] - 1e-9
+    if k.get("carry") is None:
+        return False
+    return k["carry"] + k["belt"] < 2 * k["belt"] - 1e-9
+
+
+def _hop_rate(k, name):
+    """What one carry hand ``name`` passes onto a belt, items/s (5.0.30: a long hand its own
+    rate)."""
+    if armsmod.REACH.get(name, 1) == 2:
+        return float(k.get("long_carry_rate") or 0.0)
+    return float(k.get("carry_rate") or 0.0)
+
+
+def _carry_price(k, name):
+    """The price of one carry hand ``name``: ``long_carry`` for a long one."""
+    if armsmod.REACH.get(name, 1) == 2 and k.get("long_carry") is not None:
+        return k["long_carry"]
+    return k["carry"]
+
+
+def _root_rates(tree):
+    """{carry root state: what its hand passes, items/s}."""
+    names = {q: n for q, n, _g, key, _t in tree.drops if isinstance(key, tuple)}
+    return {r: _hop_rate(tree.costs, names.get(how[1], ""))
+            for r, (_i, how) in tree.roots.items() if how[0] == "carry"}
+
+
+def _hop_for(sp, job, targets):
+    """The price of a long hand's hop in this leg (``HOP``: the hand and the belt it drops
+    onto), or None: no long carrier, a straight net, no goal, or a goal that takes more than one
+    long hand passes (``_goal_need``)."""
+    k = sp.k
+    if sp.straight or job is None or not targets or not long_on(k) or _NO_CARRY[0]:
+        return None
+    rate = float(k.get("long_carry_rate") or 0.0)
+    if max(_goal_need(job, i) for i in targets) > rate + 1e-9:
+        return None
+    return k["long_carry"] + k["belt"]
+
+
+def _hop_tiles(path6):
+    """The tiles a leg's hops hold though no state stands there (``HOP``, read off the states
+    alone: two states four tiles apart in a line, the second no tunnel's exit): each hop's hand
+    and the tile ahead of the belt it picks from, which must stay empty (a belt there would
+    take the items the hand is for)."""
+    out = []
+    for a, b in zip(path6, path6[1:]):
+        if b[3] or (a[0] != b[0] and a[1] != b[1]):
+            continue
+        if abs(b[0] - a[0]) + abs(b[1] - a[1]) != 4:
+            continue
+        out.append(((a[0] + b[0]) // 2, (a[1] + b[1]) // 2))
+        out.append((a[0] + DX[a[2]], a[1] + DY[a[2]]))
+    return out
+
+
+def _carry_starts(tree, sp, short=True, long=False, targets=()):
     """The carry hop's starts (the finish, W6; ``carry`` priced): an inserter on a free tile
     beside a belt of the tree, picking from it and dropping onto a new belt on the free tile
     beyond, any heading but back into the hand, the lane ``drop_lane`` names. One hand a hop
     (the judge says where one does not carry the flow). Not off a ride, an underground end, a
     splitter's half or a belt end. -> [(state6, g0, ("carry", the state picked from, the
-    hand's tile, the new belt's tile, the hand's name, its facing 0-3))]."""
+    hand's tile, the new belt's tile, the hand's name, its facing 0-3))].
+
+    5.0.30: ``short`` the hand ``carry_name`` (one tile from the belt, dropping one tile beyond),
+    ``long`` the long hand ``long_carry_name`` too (two tiles from the belt, dropping two
+    beyond, over whatever lies between). A hand moves every item it picks: only off a belt that
+    holds the net alone (another net of the job aboard would go with it). Off a belt that runs
+    on, the hand is a branch in a splitter's place; off a belt end (a leaf), it would only
+    stand in place of the belts on from it, so there it is a long hand's hop (``HOP``'s rule):
+    over something (a gap tile taken), the end's front empty; or on open ground where the hand
+    is cheaper than those belts (``carry_open``: dear belts, a bucket brigade)."""
     k, me = tree.costs, tree.me
-    name = k.get("carry_name") or "fast-inserter"
+    reaches = []
+    if short:
+        reaches.append((1, k.get("carry_name") or "fast-inserter", k["carry"]))
+    if long and long_on(k):
+        reaches.append((2, k.get("long_carry_name") or "long-handed-inserter", k["long_carry"]))
     out = []
+
+    def taken(t):
+        return not tree.free(t) or t in sp.extra
+
     for s in tree.own():
         if s in tree.under or s[3] or tree.carrier(s) != "belt" or tree.terminal.get(s) or \
                 tree.succ.get(s, ("",))[0] == "split":
             continue
-        if me not in tree.lanes.get(s, (EMPTY, EMPTY)) and not tree.pending:
+        ln = tree.lanes.get(s, (EMPTY, EMPTY))
+        if me not in ln and not tree.pending:
             continue
-        for g in range(4):
-            q = (s[0] - DX[g], s[1] - DY[g])
-            t = (q[0] - DX[g], q[1] - DY[g])
-            if not tree.free(q) or q in sp.hosts or q in sp.leaves or q in sp.fronts:
+        if any(v not in (EMPTY, me) for v in ln):
+            continue
+        leaf = s not in tree.succ
+        if leaf and taken(_step((s[0], s[1]), tree.out_heading(s))):
+            continue
+        for r, name, price in reaches:
+            open_ = carry_open(k, r)
+            if leaf and r == 1 and not open_:
                 continue
-            if not tree.free(t) or t in sp.extra:
-                continue
-            ddir = (g + 2) % 4
-            for h in range(4):
-                if (t[0] + DX[h], t[1] + DY[h]) == q:
+            for g in range(4):
+                q = (s[0] - DX[g] * r, s[1] - DY[g] * r)
+                t = (q[0] - DX[g] * r, q[1] - DY[g] * r)
+                # 5.0.30: a long hand reaches over something, off a belt end and off a belt
+                # that runs on alike (on open ground a short hand and belts do it; a long
+                # branch off every belt of the tree to anywhere made compact-mall 25x as slow)
+                if (leaf or r == 2) and not open_ and not (
+                        taken((s[0] - DX[g], s[1] - DY[g]))
+                        or (r == 2 and taken((s[0] - 3 * DX[g], s[1] - 3 * DY[g])))):
                     continue
-                lanes = [EMPTY, EMPTY]
-                lanes[_LI[phys.drop_lane(ddir * 4, h * 4)]] = me
-                out.append(((t[0], t[1], h, 0, lanes[0], lanes[1]),
-                            k["carry"] + k["belt"] + tree.soft_at(q, t),
-                            ("carry", s, q, t, name, g)))
+                if not tree.free(q) or q in sp.hosts or q in sp.leaves or q in sp.fronts:
+                    continue
+                if not tree.free(t) or t in sp.extra:
+                    continue
+                ddir = (g + 2) % 4
+                for h in range(4):
+                    if (t[0] + DX[h], t[1] + DY[h]) == q:
+                        continue
+                    lanes = [EMPTY, EMPTY]
+                    lanes[_LI[phys.drop_lane(ddir * 4, h * 4)]] = me
+                    out.append(((t[0], t[1], h, 0, lanes[0], lanes[1]),
+                                price + k["belt"] + tree.soft_at(q, t),
+                                ("carry", s, q, t, name, g)))
     return out
 
 
@@ -3361,9 +3553,10 @@ def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, targets=(), fi
         sp.carry, sp.room = set(), {}
     if sp is not None and job is not None:
         need = min([_goal_need(job, i) for i in targets] or [0.0])
-        rate = float(k.get("carry_rate") or 0.0)
-        if carry_on(k) and not sp.straight and need <= rate + 1e-9:
-            out += _carry_starts(tree, sp)
+        short = need <= float(k.get("carry_rate") or 0.0) + 1e-9
+        lng = long_on(k) and need <= float(k.get("long_carry_rate") or 0.0) + 1e-9
+        if carry_on(k) and not _NO_CARRY[0] and not sp.straight and (short or lng):
+            out += _carry_starts(tree, sp, short, lng, targets)
             sp.carry = {st for st, _g0, _how in out}
         room = _carry_room(tree, job, skip=fill)
         if out or room:
@@ -3371,7 +3564,7 @@ def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, targets=(), fi
             for r in out + _tree_starts(tree, splits, ends):
                 left = room.get(r[2][1], INF)
                 if r[2][0] == "carry":
-                    left = min(left, rate)
+                    left = min(left, _hop_rate(k, r[2][4]))
                 if left >= need - 1e-9:
                     rows.append(r)
                     if left < INF:
@@ -3501,6 +3694,17 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None, far
             t.succ[a] = ("side", b)
         elif mv == UGSIDE:
             t.succ[a] = ("side", b)          # into the side of an underground entrance
+        elif mv == HOP:
+            # 5.0.30: the belt ``a`` ends; a long hand two tiles on picks from it and drops
+            # onto ``b``, a carry root as a long branch's is
+            u = _towards(a, b)
+            q = (a[0] + 2 * DX[u], a[1] + 2 * DY[u])
+            name = t.costs.get("long_carry_name") or "long-handed-inserter"
+            init = [EMPTY, EMPTY]
+            init[_LI[phys.drop_lane(u * 4, b[2] * 4)]] = t.me
+            t.roots[b] = (tuple(init), ("carry", q))
+            t.drops.append((q, name, (u + 2) % 4, ("carry", (a[0], a[1])), (b[0], b[1])))
+            t.reserved.add(q)
         elif mv == ENTER:
             t.succ[a] = ("enter", b)
             t.rides.add(b)
@@ -4007,6 +4211,25 @@ def _unstick(tree, order, left, job, hosts, met, tapped, table, limit, no_stub):
     (``order``), the latest first, taken up (``_detach``), the stuck goals reached before it,
     then it. -> (the tree, the goal taken up) or (None, -1)."""
     goals = job.goals
+    # 5.0.30: the legs that mend a stuck tree lay no carry hand (a hop's room is what left the
+    # goals stuck, and each hop start made every retry a wider search: mall-shared's unstick
+    # took 461 of 867 s)
+    _NO_CARRY[0] += 1
+    try:
+        return _unstick_(tree, order, left, job, hosts, met, tapped, table, limit, no_stub)
+    finally:
+        _NO_CARRY[0] -= 1
+
+
+#: 5.0.30: the problems of a net whose goals a search left unreached: searched again without
+#: the hands as carriers (``route``)
+_UNREACHED = ("cannot reach", "nowhere to start from", "no way out", "cannot join")
+#: >0 while the search lays no carry hand (``_unstick``)
+_NO_CARRY = [0]
+
+
+def _unstick_(tree, order, left, job, hosts, met, tapped, table, limit, no_stub):
+    goals = job.goals
 
     def more(t, i):
         # 5.0 step 2.3: a machine's other hands, until one of its options is whole
@@ -4203,14 +4426,14 @@ def _hand_flows(tree, job):
     # a carry hop is one hand: its root takes what the branch below asks, the hand's rate at
     # most (review, sink-driver 2: uncapped, and counted as a splitter's output where it stood
     # beside one belt child, a hop's branch was given half the belt whatever its hand passes)
-    hop = float(tree.costs.get("carry_rate") or 0.0)
+    hop = _root_rates(tree)
     hopped = {c for cs in carried.values() for c in cs}
     need = {}
     for s in reversed(order):
         d = sum(r for _n, r in asks.get(s, ())) + sum(need.get(c, 0.0) for c in kids[s])
         if s in ends or (not kids[s] and s in tree.rides):
             d = INF
-        need[s] = min(d, hop) if s in hopped else d
+        need[s] = min(d, hop.get(s, 0.0)) if s in hopped else d
     got, flow_in = {}, {}
     for s in order:
         x = min(belt, flow_in.get(s, 0.0) + come.get(s, 0.0))
@@ -4755,6 +4978,10 @@ def _seed(tree, st, job, me):
                 tree.also[i] = s
             else:
                 tree.sink_at[s], tree.terminal[s] = i, False
+        elif pick in state and drop in state and pick != drop:
+            # 5.0.30: a carry hand, from a belt of the net onto another (a branch, a hop)
+            tree.drops.append((q, name, _towards(q, pick), ("carry", pick), drop))
+            dropped.setdefault(drop, ("carry", q))
         elif not st.partial:
             return f"a hand at {q[0]},{q[1]} that joins no end of it", set(), set()
         tree.reserved.add(q)
@@ -4776,9 +5003,12 @@ def _seed(tree, st, job, me):
         elif not feeds[t]:
             if t in dropped:
                 q = dropped[t]
+                kind_ = "drop"
+                if isinstance(q, tuple) and q and q[0] == "carry":
+                    kind_, q = "carry", q[1]
                 init = [EMPTY, EMPTY]
                 init[_LI[phys.drop_lane(_towards(q, t) * 4, h * 4)]] = me
-                tree.roots[s] = (tuple(init), ("drop", q))
+                tree.roots[s] = (tuple(init), (kind_, q))
             elif t in mined:
                 init = [EMPTY, EMPTY]
                 init[_LI[phys.mine_lane(job.mines[mined[t]][1] * 4, h * 4)]] = me
@@ -5697,6 +5927,23 @@ def route(grid, job, hosts=(), costs=None, limit=60000, orders=None):
                 hs = _usable(hs, info, me, job.goals, met)
             tree, probs = _route_net(grid, job, me, hs, met, costs, limit, log, table, blocked,
                                      tapped)
+            k = costs or COSTS
+            # (on hard ground only: over a negotiation round's soft ground a goal left
+            # unreached is the round's business, and the search again there was a third of
+            # a dense unit's legs)
+            if carry_on(k) and not getattr(grid, "soft", None) and \
+                    any(w in p for p in probs for w in _UNREACHED):
+                # 5.0.30: a net the hands as carriers leave with goals unreached (their hops
+                # took the room the later legs needed: mall-shared's fe in its 2-tile
+                # corridor) is searched again without them; the one with fewer problems stays,
+                # so no net fails that routes with ``carry=off``
+                log2 = []
+                tree2, probs2 = _route_net(grid, job, me, hs, met,
+                                           dict(k, carry=None, long_carry=None), limit, log2,
+                                           table, blocked, tapped)
+                if len(probs2) < len(probs):
+                    tree, probs = tree2, probs2
+                    log.extend(log2)
             if any("do not fill the lanes" in p for p in probs) and \
                     any(how[0] == "stub" for _i, how in tree.roots.values()):
                 # a stub on the way to the consumers squeezed the net onto one lane, and no

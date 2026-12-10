@@ -39,6 +39,8 @@ const ENTER: i64 = 3;
 const RIDE: i64 = 4;
 const LEAVE: i64 = 5;
 const ATTACH: i64 = 6;
+/// 0.5.14 (lanesearch.HOP, 5.0.30): a long hand's hop in the middle of a leg
+const HOP: i64 = 8;
 const VIA_SIDE: i64 = 4; // lanephys.VIAS.index("side")
 const VIA_STRAIGHT: i64 = 0;
 
@@ -361,6 +363,15 @@ fn tiles_apart(p: &[(St, i64)]) -> bool {
             tiles.push((q.0 - DX[hu], q.1 - DY[hu]));
         }
     }
+    // 0.5.14: a hop's hand, and the tile ahead of the belt it picks from
+    for w in p.windows(2) {
+        let (a, b) = (w[0].0, w[1].0);
+        if w[1].1 == HOP {
+            tiles.push(((a.0 + b.0).div_euclid(2), (a.1 + b.1).div_euclid(2)));
+            let au = a.2 as usize;
+            tiles.push((a.0 + DX[au], a.1 + DY[au]));
+        }
+    }
     let n = tiles.len();
     let set: FxHashSet<T> = tiles.into_iter().collect();
     set.len() == n
@@ -421,7 +432,7 @@ fn push(
 #[pyfunction]
 #[pyo3(signature = (grid, extra, tspan0, tspan1, starts, entries, host_tiles, hops, leaves, goals,
                     targets, attach, no_turn, no_jump, taken, me, costs, limit, no_stub, tap_goal,
-                    straight=false, fronts=Vec::new(), alias=Vec::new(), cut=0))]
+                    straight=false, fronts=Vec::new(), alias=Vec::new(), cut=0, hop=None))]
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn lane_astar<'py>(
     grid: &Bound<'py, NativeGrid>,
@@ -448,6 +459,7 @@ pub fn lane_astar<'py>(
     fronts: Vec<(T, T)>,
     alias: Vec<(usize, Vec<T>)>,
     cut: usize,
+    hop: Option<(f64, Vec<i64>, bool)>,
 ) -> PyResult<Option<(Vec<(St, i64)>, i64, f64)>> {
     LEGS.fetch_add(1, AO::Relaxed);
     let goals: Vec<Goal> = goals
@@ -697,7 +709,7 @@ pub fn lane_astar<'py>(
         }
         let du = d as usize;
         // an exit runs straight on; so does a drop root and a belt a stub side-loads
-        let fixed_heading = straight || ex != 0 || came == STUB || s.no_turn.contains(&st);
+        let fixed_heading = straight || ex != 0 || came == STUB || came == HOP || s.no_turn.contains(&st);
         for nd in 0..4i64 {
             if fixed_heading && nd != d {
                 continue;
@@ -747,7 +759,7 @@ pub fn lane_astar<'py>(
                 }
             }
             // a belt a stub side-loads stays a plain belt (an entrance side-loaded loses a lane)
-            if ex != 0 || nd != d || came == STUB || s.no_jump.contains(&st) {
+            if ex != 0 || nd != d || came == STUB || came == HOP || s.no_jump.contains(&st) {
                 continue;
             }
             let ax = (d % 2) as usize;
@@ -795,6 +807,44 @@ pub fn lane_astar<'py>(
                     let ns = (t.0, t.1, d, 1, l, r);
                     let h = hh(ns.0, ns.1);
                     push(&mut heap, &mut nodes, ns, st, JUMP, cost, h);
+                }
+            }
+        }
+        // 0.5.14 (lanesearch's HOP): the belt here ends, its front stays empty, and a long
+        // hand two tiles on carries the net over what lies between onto a new belt
+        if let Some((hop_g, ref hop_lanes, hop_open)) = hop {
+            if ex == 0 && came != 7 && (l == me || r == me) && (l == EMPTY || l == me) && (r == EMPTY || r == me) {
+                let f = (x + DX[du], y + DY[du]);
+                if s.flag(f) & (F_BLOCKED | F_FIXED) == 0 {
+                    for u in [d, (d + 1) % 4, (d + 3) % 4] {
+                        let uu = u as usize;
+                        let at = |k: i64| (x + DX[uu] * k, y + DY[uu] * k);
+                        let (g1, q, g3, t) = (at(1), at(2), at(3), at(4));
+                        if !(hop_open || s.blocked(g1) || s.blocked(g3)) {
+                            continue; // a hop crosses something, as a tunnel does
+                        }
+                        if s.flag(q) & (F_BLOCKED | F_FIXED | F_FRONT) != 0 || s.leaves.contains_key(&q) {
+                            continue;
+                        }
+                        if s.flag(t) & (F_BLOCKED | F_FIXED | F_FRONT) != 0 || s.leaves.contains_key(&t) {
+                            continue;
+                        }
+                        let mut cost = gs + hop_g;
+                        if soft {
+                            cost += soft_at(q);
+                            cost += soft_at(t);
+                        }
+                        for hn in 0..4i64 {
+                            if hn == (u + 2) % 4 {
+                                continue; // not back into the hand
+                            }
+                            let li = hop_lanes[(u * 4 + hn) as usize];
+                            let lanes = if li == 0 { (me, EMPTY) } else { (EMPTY, me) };
+                            let ns = (t.0, t.1, hn, 0, lanes.0, lanes.1);
+                            let h = hh(ns.0, ns.1);
+                            push(&mut heap, &mut nodes, ns, st, HOP, cost, h);
+                        }
+                    }
                 }
             }
         }

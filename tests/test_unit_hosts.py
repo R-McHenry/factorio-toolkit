@@ -145,7 +145,9 @@ class OctoberBarTest(Judged):
                                     for e in carriers(r, h)), (net, h))
 
     def test_line11_routes_twelve_of_twelve_with_a_shared_line(self):
-        flat, r = from_file("line11.fk")
+        # (5.0.30: the hands as carriers off: with them a carry hand is cheaper than the ride
+        # this test is about)
+        flat, r = from_file("line11.fk", costs="carry=off")
         self.assert_sound(flat, r)
         self.assertEqual(len([ln for ln in r.lines if ln.startswith("routed")]), 12)
         self.assertTrue(shared(r), r.lines)

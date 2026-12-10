@@ -1,6 +1,6 @@
 [package]
 name = "fkroute"
-version = "0.5.13"
+version = "0.5.14"
 edition = "2021"
 description = "Native kernels for fkcore's router (the lane leg, walks, layout); fkcore falls back to pure Python without it."
 

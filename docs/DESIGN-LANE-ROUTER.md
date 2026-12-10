@@ -266,8 +266,10 @@ rung N: ...` on the net's `routed` line; `Routed.shorts`, `Routed.climbs`, `Rout
   and walks on (it ends only at a hand or an alias); growth of a widened net (it is laid again);
   the augmenting run as a move inside `LaneTree` (it is a leg on a run-tree of its own); corner
   taps off a belt (`hand_moves` offers corners for machine-to-machine links only); group carry
-  (two hands as one carrier); a carry hop inside a leg, by a long hand, or round a corner; the
-  tap goal as kernel data and the tree bookkeeping in Rust (W17's other parts).
+  (two hands as one carrier); a carry round a corner; the tap goal as kernel data and the tree
+  bookkeeping in Rust (W17's other parts). (5.0.30 built the carry hop inside a leg by a long
+  hand, `lanesearch.HOP`, in both legs, kernel 0.5.14; and turned `carry` and `long_carry` on
+  by default: `docs\RELEASE-5.0.30.md`.)
 - **Kept, with reasons in the notes.** `_route_seeded`'s piece-by-piece body (a seed that is no
   tree), `_promotable` / `_promote` / `_route_promoted` (belts of nets not laid this run, which no
   round can price), `ordered` (still wins in some orders), `_Cells` / `_Near` (growth judged on a

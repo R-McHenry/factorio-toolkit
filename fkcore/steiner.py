@@ -43,8 +43,16 @@ COSTS = {"belt": 1.0, "turn": 0.6, "ug": 6.0, "split": 3.0, "tap": 2.0, "long_ta
          # chest where that is cheaper: ``chest``), None: the search has no such move.
          # ``carry_rate`` what one of them passes, items/s; a move is laid ``ceil(flow / rate)``
          # wide, ``carry_max`` at most; ``carry_name`` the inserter laid
-         "carry": None, "chest": 3.0, "carry_rate": 2.0, "carry_max": 6,
-         "carry_name": "fast-inserter", "chest_name": "wooden-chest"}
+         # 5.0.30 (inserter moves): on by default, at the inserter's own price (``tap``: one
+         # inserter item, wherever it stands); ``long_carry`` a long-handed one, which also hops
+         # a leg over what lies between (a crossing in an underground pair's place), at 3 belts:
+         # a hop lays a hand and a belt in place of four belts, so on open ground it is never
+         # cheaper at the default prices (``lanesearch.carry_open``), as a tunnel is not;
+         # ``long_carry_rate`` / ``long_carry_name`` its rate and item (None: no long hand as a
+         # carrier)
+         "carry": 2.0, "chest": 3.0, "carry_rate": 2.0, "carry_max": 6,
+         "carry_name": "fast-inserter", "chest_name": "wooden-chest",
+         "long_carry": 3.0, "long_carry_rate": 1.2, "long_carry_name": "long-handed-inserter"}
 
 def carry_on(costs=None):
     """True when the search may lay carry inserters at these prices."""

@@ -153,10 +153,10 @@ MEMO_VERSION = 2
 #: two chests; naming it turns the move on), ``chest`` a hold tile laid as a chest. An item's
 #: name prices every key it is laid under (``PRICE_ITEMS``); ``belts=N`` every belt item at N
 #: times its default.
-PRICE_KEYS = ("belt", "turn", "ug", "split", "tap", "long_tap", "carry", "chest")
+PRICE_KEYS = ("belt", "turn", "ug", "split", "tap", "long_tap", "carry", "long_carry", "chest")
 PRICE_ITEMS = {"transport-belt": ("belt",), "underground-belt": ("ug",), "splitter": ("split",),
                "inserter": ("tap", "carry"), "fast-inserter": ("tap", "carry"),
-               "long-handed-inserter": ("long_tap",), "wooden-chest": ("chest",),
+               "long-handed-inserter": ("long_tap", "long_carry"), "wooden-chest": ("chest",),
                "iron-chest": ("chest",)}
 _DEFAULT_COSTS = dict(steinermod.COSTS)
 #: 2.1.19 (the live run, ~4525k: a real paste routed 15+ min with nothing said): a callable the
@@ -3280,6 +3280,14 @@ def _fragments(cat, job, loose, taken, runs=None):
         if f in at and at[f][0] != (h + 2) % 4 and not (at[f][1] == "splitter" and at[f][0] != h) \
                 and not (at[f][1] != "belt" and at[f][0] != h):
             succ[t].append(f)
+    # 5.0.30: a carry hand (off a belt of the piece onto another of it) links the two as a
+    # belt does: what it drops onto is fed, and the piece past it is one piece with it
+    carry = {}
+    for q, _name, _d, _arm, pick, drop in st.hands:
+        pick, drop = tuple(pick), tuple(drop)
+        if pick in at and drop in at and pick != drop:
+            succ[pick].append(drop)
+            carry[drop] = tuple(q)
     fed = {f for fs in succ.values() for f in fs}
     comp, comps = {}, []
     link = {t: set(fs) for t, fs in succ.items()}
@@ -3314,6 +3322,9 @@ def _fragments(cat, job, loose, taken, runs=None):
         ents, keys, ok = {id(ent_at[t]): ent_at[t] for t in tiles}, set(), True
         for q, _name, _d, _arm, pick, drop in st.hands:
             q, pick, drop = tuple(q), tuple(pick), tuple(drop)
+            if drop in tiles and pick in tiles:
+                ents[id(ent_at[q])] = ent_at[q]     # (5.0.30) a carry hand of the piece
+                continue
             if drop in tiles:
                 ok = False                     # something still drops onto it: no plain hole
             if pick not in tiles:
@@ -4823,6 +4834,28 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                     costs=over, net_settings=net_settings, pipe=pipe, standing=standing)
     res = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
                         store=store, **policy, ctx=ctx)
+    if res.failed and steinermod.carry_on(ctx.lane_costs) and \
+            ctx.settings_of(None).ground.mode != "off":
+        # 5.0.30: a build that leaves a net failed with the hands as carriers is laid again
+        # without them (``carry=off``), and the one with fewer failed nets stays (the first on
+        # a tie): a design that routes with ``carry=off`` loses no net to the move. The hands
+        # on offer change how a unit's nets settle the ground even where none is laid
+        # (mall-shared: fe took the belt gear's hands rode, and the judge after the units
+        # failed gear); a unit's nets negotiate, so the build is laid again whole. Not with
+        # the ground choice off: there each net is searched alone, and the lane search
+        # already searches a net its hands leave unreached again without them
+        off = route_ctx(cat, hand=hand, pinned_hand=pinned_hand, hand_size=hand_size, ug=ug,
+                        costs=dict(over, carry=None, long_carry=None),
+                        net_settings=net_settings, pipe=pipe, standing=standing)
+        policy["memo"] = dict(policy["memo"])
+        alt = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
+                            store=store, **policy, ctx=off)
+        if len(alt.failed) < len(res.failed):
+            alt.lines = list(alt.lines) + [
+                f"route     laid without the hands as carriers (carry=off): {len(res.failed)} "
+                f"net{'s' if len(res.failed) != 1 else ''} failed with them "
+                f"({', '.join(sorted(res.failed))}), {len(alt.failed)} without"]
+            res, ctx = alt, off
     res.sizing = {"need": dict(ctx.need), "hand": ctx.hand_rate}
     return res
 
@@ -4889,6 +4922,15 @@ def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, costs=N
                                       cat=cat)
         ctx.costs.update(carry_name=name, carry_rate=rate or ctx.costs["carry_rate"])
         ctx.lane_costs.update(carry_name=name, carry_rate=ctx.costs["carry_rate"])
+        if ctx.costs.get("long_carry") is not None:
+            # 5.0.30: and what one long hand passes, belt to belt (a long branch or a hop over
+            # what lies between)
+            lname = ctx.costs.get("long_carry_name") or "long-handed-inserter"
+            lrate = lanesmod.inserter_rate(lname, ctx.hand_size[0], ctx.hand_size[1],
+                                           onto_belt=True, cat=cat)
+            ctx.costs.update(long_carry_rate=lrate or ctx.costs["long_carry_rate"])
+            ctx.lane_costs.update(long_carry=ctx.costs["long_carry"], long_carry_name=lname,
+                                  long_carry_rate=ctx.costs["long_carry_rate"])
     if net_settings:
         ctx.net_settings.update(net_settings)
     if pipe:
@@ -4909,6 +4951,9 @@ def parse_costs(spec):
     out = {}
     for k, v in pairs:
         k = str(k).strip()
+        if k in _OFF_KEYS and (v is None or str(v).strip().lower() == "off"):
+            out[k] = None                # 5.0.30: the hand as a carrier off (as before 5.0.30)
+            continue
         if k not in PRICE_KEYS and k not in PRICE_ITEMS and k != "belts":
             raise ValueError(f"route --cost KEY=PRICE,... with KEY one of {', '.join(PRICE_KEYS)}, "
                              f"belts, or an item ({', '.join(PRICE_ITEMS)}), got {k!r}")
@@ -4927,11 +4972,16 @@ def parse_costs(spec):
     return out
 
 
+#: 5.0.30: the keys ``route --cost KEY=off`` takes: the move it prices is not offered
+_OFF_KEYS = ("carry", "long_carry")
+
+
 def price_part(*, ctx):
     """The search's prices that differ from the defaults, as ((key, price), ...): () at the
     defaults, so the memo and compile keys of the builds before ``route --cost`` stand. A net or
     a module searched at other prices is searched again."""
-    return tuple((k, float(ctx.costs[k])) for k in PRICE_KEYS if ctx.costs[k] != _DEFAULT_COSTS[k])
+    return tuple((k, None if ctx.costs[k] is None else float(ctx.costs[k]))
+                 for k in PRICE_KEYS if ctx.costs[k] != _DEFAULT_COSTS[k])
 
 
 def price_lines(over):
