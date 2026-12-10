@@ -289,9 +289,10 @@ class SurfaceNetworkTest(unittest.TestCase):
     def test_a_turned_plot_gets_the_square_in_its_own_frame(self):
         lay = gears_layout()
         for rot in range(4):
-            (fx, fy, _r), = robots.served(places((14, -14), rot), KIT, {"gears": lay}, "gears",
-                                          CAT)
-            x, y, _d = compose.turn(fx, fy, None, rot, lay.size)
+            where = places((14, -14), rot)
+            (fx, fy, _r), = robots.served(where, KIT, {"gears": lay}, "gears", CAT)
+            # 5.1: a plot turns its factory about the plot's own frame (compose.plot_frame)
+            x, y, _d = compose.turn(fx, fy, None, rot, compose.plot_frame(where["gears"]))
             self.assertEqual((x + 14, y - 14), (8, 8), rot)
 
     def test_the_flow_counts_the_kit_roboport_of_the_surface_fkp(self):
