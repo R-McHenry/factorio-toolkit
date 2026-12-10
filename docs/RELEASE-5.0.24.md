@@ -47,4 +47,5 @@ name in either order, asks for the pair: `stale ore_|fuel: routed again: asked`.
 `again=` on a pair. All three fail on 5.0.23 and pass here. test_stage, test_apply, test_sim,
 test_cut_pairs, test_rebuild_same and test_circuit_poles_order pass. test_flow has one failure,
 `test_the_default_script_builds_redgreen` (an extra `research-unknown` line). It fails the same way
-on main (ff4b98c).
+on main (ff4b98c). router_tests: 865 of 865 with `--full`. With `--changed`, 326 of 327 pass; the
+one failure is the stale table's `test_route_ground`, a module deleted in 8a8bff2.
