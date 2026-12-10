@@ -159,6 +159,7 @@ def _tap(cat, net, key, rect, ids, need, ctx, delta, hands, options):
     tap = ls.Tap(key, rect, ids, inserters=names, need=need, options=opts, prices=prices,
                  rates=rates, flow=flow)
     tap.options_all = every
+    tap.own_rates = _own_rates(cat, False, ctx)
     over = getattr(ctx, "over", None) or {}
     tap.over = sum(over.get((n, key), 0.0) for n in routemod.fkpmod.net_names(net) or [net])
     return tap
@@ -168,7 +169,28 @@ def _put(cat, net, key, rect, ctx, delta):
     opts, rates, prices, flow = routemod._end_options(cat, net, key, "out", rect, ctx=ctx)
     if key in delta.forced:
         opts = [delta.forced[key]]
-    return ls.Put(opts, prices, rates, flow)
+    put = ls.Put(opts, prices, rates, flow)
+    put.own_rates = _own_rates(cat, True, ctx)
+    return put
+
+
+#: every hand type a standing inserter may be (``_own_rates``)
+_HAND_TYPES = ("burner-inserter", "inserter", "fast-inserter", "bulk-inserter", "stack-inserter",
+               "long-handed-inserter")
+
+
+def _own_rates(cat, onto_belt, ctx):
+    """{hand name: items/s} of every inserter type at the force's hand sizes: what a standing
+    hand of a type the options left out carries (``lanesearch.Tap.own_rates``; 5.0.25)."""
+    from . import lanes as lanesmod
+    hsize, bsize = ctx.hand_size
+    got = {}
+    for n in _HAND_TYPES:
+        if cat.has_entity(n):
+            r = lanesmod.inserter_rate(n, hsize, bsize, onto_belt=onto_belt, cat=cat)
+            if r:
+                got[n] = r
+    return got
 
 
 def thru_of(cat, job, ctx):

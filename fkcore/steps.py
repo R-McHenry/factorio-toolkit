@@ -233,11 +233,14 @@ class AskRow:
 class AskNet:
     """A net's total: what its drivers put on it (``supply``), what its consumers take
     (``demand``), each the sum of its ends' figures or None with none known, and ``total``, the
-    lesser of the known ones (None with neither)."""
+    lesser of the known ones (None with neither). ``items``: {item: (supply, demand)}, the same
+    sums for each item the net carries (a net of two items: a driver of one is graded against
+    its own item's demand, never the other's)."""
     net: str
     supply: float | None
     demand: float | None
     total: float | None
+    items: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -1083,7 +1086,9 @@ def report_rates(flats, cat, *, models=None, layouts=None, surface=None, sizing=
                                 "(force=steps.Force(...))")
             r_ = laid[factory] = routed.solve(flat, lay, cat, model, hand=force.hand,
                                               bulk_hand=force.bulk_hand)
-            rlines, rchecks = routed.report(r_, factory)
+            # 5.0.25: the ask table reads a module port's row off the belt at its edge, and
+            # gives a net whose consumers ask nothing as routed the design's figure
+            rlines, rchecks = routed.report(r_, factory, asks(flat, cat), cat)
             lines += rlines + [""]
             found += rchecks
             if sizing is not None:
@@ -1413,7 +1418,9 @@ def asks(flat, cat, model=None) -> AskTable:
                 rows.append(AskRow(name, key, role, item, round(rate, ASK_DIGITS), stated, False,
                                    lane, basis, kind, w,
                                    None if own >= inf else round(own, ASK_DIGITS)))
-    nets = {}
+    nets, by_net = {}, {}
+    for r in rows:
+        by_net.setdefault(r.net, []).append(r)
     for name in flat.nets:
         put = [r.rate for r in rows if r.net == name and r.role == "driver"
                and r.rate is not None]
@@ -1422,7 +1429,15 @@ def asks(flat, cat, model=None) -> AskTable:
         supply = round(sum(put), ASK_DIGITS) if put else None
         demand = round(sum(take), ASK_DIGITS) if take else None
         known = [v for v in (supply, demand) if v is not None]
-        nets[name] = AskNet(name, supply, demand, min(known) if known else None)
+        per = {}
+        for r in by_net.get(name, ()):
+            s = per.setdefault(r.item, [None, None])
+            if r.rate is not None:
+                i = 0 if r.role == "driver" else 1
+                s[i] = (s[i] or 0.0) + r.rate
+        per = {item: tuple(None if v is None else round(v, ASK_DIGITS) for v in s)
+               for item, s in per.items()}
+        nets[name] = AskNet(name, supply, demand, min(known) if known else None, per)
     lines = [f"{len(rows)} ends on {len(nets)} nets; "
              f"{sum(1 for r in rows if r.intermittent)} owed connection only"]
     for name, t in nets.items():
@@ -1787,7 +1802,9 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     the judge's half).
     ``failed``: {net: why} the route step could not route (``Routed.failed``). ``capped``: the
     settings that cap the toolkit's effort in this build, as words for the report (``"route
-    --hand inserter"``); with any, a shortfall no stated bound proves is ``limited-by-setting``.
+    --hand inserter"``); with any, a shortfall no stated bound proves is ``limited-by-setting``. A ``tier
+    --allow ...`` word counts only on a net one of whose lanes is full, a ``hands --allow ...``
+    one only where one of its hands is (``ALLOW_CAPS``).
     ``settings``: {net: words} what the designer's settings cap for that net (a setting turned
     off or fixed, ``accepted: NAME`` for one set to accept: ``settingwords.limits``); read as
     ``capped`` is, for that net only (SPEC P2, J3: 12-08, nothing climbs, so a shortfall behind
@@ -1832,14 +1849,16 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
 
     colour, turns, apart = _ask_plan(table, live)
     lanes = _port_lanes(lg, nodes, live)
-    together, res = {}, None
+    together, res, runs = {}, None, []
     for c in sorted(set(colour.values())):
         got, res_c = _ask_run(lg, nodes, [r for r in live if colour[r.net] == c], lanes)
         together.update(got)
         res = res or res_c
+        runs.append(res_c)
     alone = {}
     for some, tested in apart:
-        got, _res = _ask_run(lg, nodes, some, lanes)
+        got, res_a = _ask_run(lg, nodes, some, lanes)
+        runs.append(res_a)
         for one in tested:
             alone[(one.net, one.end, one.role, one.item)] = got[(one.net, one.end,
                                                                 one.role, one.item)]
@@ -1866,15 +1885,19 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
         met = None
         if r.rate is not None and got is not None:
             bar = r.rate
-            if r.role == "driver" and table.nets[r.net].demand is not None:
-                # a driver shows no more than its net takes: a stated 9/s into 4/s of need
-                bar = min(bar, table.nets[r.net].demand)
+            tn = table.nets[r.net]
+            need = tn.items[r.item][1] if r.item in tn.items else tn.demand
+            if r.role == "driver" and need is not None:
+                # a driver shows no more than its net takes of its item: a stated 9/s into
+                # 4/s of need (5.0.25: of its own item; a two-item net's other item is not its)
+                bar = min(bar, need)
             met = got >= bar * tol - 1e-9
             if not met and r.role == "driver" and k not in alone and r.net in turns:
                 met = None              # the consumers' side was run end by end, not this one
         rows.append(JudgeRow(r.net, r.end, r.role, r.item, r.rate, got, met,
                              why or ("alone" if k in alone else "")))
     nets, found = {}, []
+    carried = {}                # _caps_that_bind's lane_nets, worked once when asked
     leaks = {}
     for lk in rep.leaks:
         leaks.setdefault(lk.net, []).append(lk.text)
@@ -1938,7 +1961,8 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
                         + (f" ({len(short)} ends short)" if len(short) > 1 else "")
                         if worst else
                         f"its consumers carry {got:.3g}/s of {tot.total:.3g}/s together")
-                cls, why = _shortfall_class(tot, short, nodes, res, tuple(capped) + tuple(
+                cls, why = _shortfall_class(tot, short, nodes, res, _caps_that_bind(
+                    capped, name, layout, lg, runs, carried) + tuple(
                     (settings or {}).get(name, ())), what)
         nets[name] = JudgeNet(name, status, cls, why, tot.total, got)
         if status != "complete":
@@ -2023,14 +2047,39 @@ def search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=No
     return out
 
 
+#: the words of a step's --allow list in ``judge``'s ``capped`` (5.0.25): each counts only on a
+#: net where a connector of its kind is full (``_caps_that_bind``)
+ALLOW_CAPS = {"tier --allow": "lane", "hands --allow": "hand"}
+
+
+def _caps_that_bind(capped, net, lay, lg, runs, carried):
+    """The words of ``capped`` that cap ``net``: every word, but a ``tier --allow`` one only
+    where one of the net's lanes is full in a run of the judge (a faster belt was the setting's
+    to give), a ``hands --allow`` one only where one of its hands is (5.0.25: a cap the
+    designer chose that binds is limited by setting, not unresolved). ``carried``: {} the
+    first time, filled here with ``routed.lane_nets``."""
+    kinds = {w: k for w in capped for pre, k in ALLOW_CAPS.items() if w.startswith(pre)}
+    if not kinds:
+        return tuple(capped)
+    if not carried:
+        from . import routed as routedmod
+        carried.update(routedmod.lane_nets(lay, lg))
+        carried.setdefault(None, ())            # worked: never again, even when empty
+    full = set()
+    for nid, nets in carried.items():
+        if nid is not None and net in nets and any(rs.load(nid) >= 1 - 1e-6 for rs in runs):
+            full.add("hand" if lg.nodes[nid].kind == "inserter" else "lane")
+    return tuple(w for w in capped if w not in kinds or kinds[w] in full)
+
+
 def _shortfall_class(tot, short, nodes, res, capped, what):
     """(class, why) of a short net (SPEC J3): the stated bounds first, the settings after."""
     tol = ASK_TOLERANCE
     for x in short:
-        if (x.role == "consumer" and tot.supply is not None
-                and tot.supply < x.asked * tol - 1e-9):
-            return "design-bound", (f"{what}: the net's drivers supply {tot.supply:.3g}/s and "
-                                    f"{x.end} asks {x.asked:.3g}/s")
+        sup = tot.items[x.item][0] if x.item in tot.items else tot.supply
+        if x.role == "consumer" and sup is not None and sup < x.asked * tol - 1e-9:
+            return "design-bound", (f"{what}: the net's drivers supply {sup:.3g}/s "
+                                    f"{x.item} and {x.end} asks {x.asked:.3g}/s")
     for x in short:
         at = nodes.get((x.net, x.end, x.role, x.item), [])
         if at and at[0][1] in ("L", "R"):

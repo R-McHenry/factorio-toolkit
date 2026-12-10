@@ -15,7 +15,7 @@
 import types
 import unittest
 
-from fkcore import expand, fkp as fkpmod, lang, route, routed
+from fkcore import expand, fkp as fkpmod, lang, route, routed, steps
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -276,6 +276,19 @@ class RecordTest(unittest.TestCase):
         gone = [c for c in flat.checks if c.code == "port" and "declares no such port" in c.msg]
         self.assertEqual(len(gone), 1, flat.checks)
         self.assertIn("rib/iron", gone[0].where)
+
+
+
+class ReportTest(unittest.TestCase):
+    def test_a_net_into_a_module_port_reads_its_belt_at_the_edge(self):
+        """5.0.25 (exp10 fe_c1, fe_o2): report_rates' asked/got row of a net ending at a module
+        port read 0.000 0.000, looking for lanes the port has none of; it reads the belt at
+        the frame's edge, as the judge does."""
+        flat, _lay, r = build(RIB)
+        rr = routed.solve(flat, r.layout, CAT)
+        lines, _checks = routed.report(rr, "t", steps.asks(flat, CAT), CAT)
+        row = next(ln.split() for ln in lines if ln.split()[:2] == ["ore", "iron-plate"])
+        self.assertEqual(row[2:4], ["2.000", "2.000"])
 
 
 if __name__ == "__main__":

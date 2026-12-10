@@ -17,7 +17,7 @@ Design, on paper (no game):
 | `fk rates FILE.fk [--hand N] [--module NAME]` | `fk rates gears.fk`: every machine's utilization, every net's supply and demand, `BUFFER` lines; after a build the routed rates as laid. A file that places nothing and defines a sealed module (`mall.fk`: `module Mall1 size 46x30 { port fe : in iron-plate ... }`) is modelled as that module alone, the one `fk alone` builds from it: each open in-port an unlimited supply, each open out-port a sink, and the first line says so and names the ports. Of several sealed modules it takes the one named like the file, else `--module NAME` says which. `fk lab NAME --measure S` shows the same model beside the measured numbers | 1, 4 |
 | `fk plan ITEM RATE \| --machines N` | `fk plan automation-science-pack 1/s`: the machines, furnaces and drills a rate takes, down to the ore; `--asm`, `--furnace`, `--mining-productivity N`, `--recipe ITEM=RECIPE`, `--raw ITEM,...`, `--modules productivity-module-3` (every crafter with slots, as the game takes them: no productivity on a recipe that refuses it), `--beacons 8 --beacon speed-module-3` | 5 |
 | `fk quality ITEM RATE` | `fk quality electronic-circuit 1/min --to legendary`: crafters with quality modules, recyclers on what comes out below `--to`, per quality, and the normal input the rate takes. `--machine electromagnetic-plant@rare`, `--modules quality-module-3@legendary`, `--final-modules` (at the target: productivity by default), `--recycler-modules`, `--from rare`, `--top epic` (the highest quality researched), `--once` (one pass, no recycling) | 5 |
-| `fk explain FILE.fk INST \| NET` | `fk explain gears.fk gears`: one instance as its entities and where its belts attach; one net and what limits it | 7 |
+| `fk explain FILE.fk INST \| NET` | `fk explain gears.fk gears`: one instance as its entities and where its belts attach; one net: its items, its ends, its buffers and the `limited "..."` reason its line gives (it does not grade the route: `out\judge.txt` does) | 7 |
 | `fk contract FILE.fk` | `fk contract busbase.fk`: every sealed module's ports with the rates they need and get | 8, 12 |
 | `fk unfold FILE.fk INST` | `fk unfold mall.fk pipe`: an instance as a Literal, its entities pinned as they are | 13 |
 | `fk layout FILE.fk [MODULE] [--all] [--write] [--sweeps N] [--plot WxH] [--avoid FP] [--within FP]` | `fk layout layout.fk --plot 34x44`: the instances without an `@(x, y)` placed by routability (short, uncrowded belts), printed as source lines with the estimated belts before and after and the hot tiles; `--write` puts the hints into the file; `MODULE` lays out a sealed module inside its frame, its ports fixed; in a design on a surface with a terrain it keeps off the ground under the module's placed instances (cliffs, water: the union over every instance), a child whose hint stands on it is placed afresh with `--all`, and a port or a fixed child on it is a line (`port-on-ground`, `on-ground`); a module whose children are sealed modules is tessellated, and those children's frames keep off that ground, cliffs included (a Stack's cells can't go round a cliff). A scope whose sealed modules have no `@` is tessellated instead: each module gets a territory (its cell in a weighted Voronoi diagram, sized to its need: its declared frame with 50 % room round it, so neighbouring cells meet and the ports between two modules stand on a shared boundary), the nets weigh what the modules declare behind their ports (a furnace column's ore appetite pulls harder than a circuit trickle), the sweep refines its step when the estimate stops falling, and `out/territories.json` holds the cells. On the top level of a surface's design (`fk layout nauvis.fk`) the surface file's plot is the box and its terrain the ground: water is an obstacle, a cliff is not (a frame may stand over a cliff line, and the module's line says how many cliff tiles its frame took), ore is ground no module takes but one pinned on it (`mine = Mine @patch(iron-ore)`, or `@patch("iron-ore#2")`: its seed the patch's centroid, its cell the patch grown to its need), and `--write` puts `@(x, y)` beside the `@patch` | 9 |
@@ -471,13 +471,17 @@ tweak it; leave `apply` out while you design.
   Each net that is short has a line saying why, in one of three classes. `design-bound` is said
   only when a stated bound proves it: the net's drivers supply less than a consumer asks, a
   port is narrower than its figure, or a pipe run needs a pump. `limited by setting` is said
-  when the build capped the toolkit's effort (`route --hand inserter` names one hand), or a
-  net's own settings turned something off or accepted it (`far off`, `accepted: count`).
-  `unresolved` is every other shortfall, and blames neither side: `net cable: unresolved:
-  circ/m0 gets 1.2/s of 3/s copper-cable` is a hand or lane you can raise, a faster belt
-  (`tier --allow yellow,red`: the judge is not told the tier setting, so a yellow lane that
-  is too thin reads `unresolved`), a route you can lay again, or a design to change. `not routed` and `leak` are the
-  route's. Each lane is graded on what really rides it: a lane holding an item its net does not
+  when the build capped the toolkit's effort (`route --hand inserter` names one hand; the
+  `tier --allow` list when one of the net's lanes is full, the `hands --allow` list when one of
+  its hands is), or a net's own settings turned something off or accepted it (`far off`,
+  `accepted: count`). `unresolved` is every other shortfall, and blames neither side: `net
+  cable: unresolved: circ/m0 gets 1.2/s of 3/s copper-cable` is a hand or lane you can raise,
+  a route you can lay again, or a design to change. A net of two items grades each end against
+  its own item: a requester of plates and gears into science machines is owed what they take
+  of each. Fluid ends are not graded for rate: a pipe that joins them counts as their full
+  figure (whatever it really moves), and a segment too long to move fluid without a pump as
+  nothing. `not routed` and `leak`
+  are the route's. Each lane is graded on what really rides it: a lane holding an item its net does not
   carry reads `unresolved`, naming where the item gets on (a held or hand-laid route; the router
   never lays one). The router fails a net it can only lay that way, with the reason
   (`the lanes can't be kept: ...`, `its route would put items on another net's lane: ...`). The judge stops nothing: `stop_on design-bound`, `stop_on unresolved` and the rest

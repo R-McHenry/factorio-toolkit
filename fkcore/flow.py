@@ -120,6 +120,9 @@ class Ctx:
     last: object = None                              # the last step's result (fkcore.steps), where it has one
     check_extra: tuple = ()                          # a script's own findings for the next report_checks
     hand_requested: str | None = None                # route's --hand, as written (2.0.15)
+    #: 5.0.25: {"tier" | "hands": "tier --allow yellow"} the --allow lists of the tier and hands
+    #: steps that leave a rung out, as the judge's capped words (``steps.ALLOW_CAPS``)
+    allow_caps: dict = field(default_factory=dict)
     #: 12-08: {factory: {scope: NetSettings}} the route step routed under (the judge's limits)
     net_settings: dict = field(default_factory=dict)
     rates_runs: int = 0                              # report_rates steps run so far
@@ -539,6 +542,8 @@ def s_judge(ctx, args):
     # a named hand is never raised; `any` starts low and the hands step raises it: no cap
     if ctx.hand_requested and not availmod.is_any(ctx.hand_requested):
         capped.insert(0, f"route --hand {ctx.hand_requested}")
+    # the tier and hands steps' --allow lists: each counts where a lane (a hand) of the net binds
+    capped += [w for w in ctx.allow_caps.values() if w not in capped]
     lines, checks, nets = [], [], []
     ctx.judged = {}
     for factory, flat in ctx.flats.items():
@@ -2359,6 +2364,10 @@ def s_hands(ctx, args):
     allow = [t.strip() for t in str(o["allow"]).split(",") if t.strip()] \
         if o["allow"] is not True else []
     stepsmod.check_hands(ctx.cat, mode, allow)
+    if mode != "maximize" and allow and not set(handsmod.HANDS) <= set(allow):
+        ctx.allow_caps["hands"] = f"hands --allow {','.join(allow)}"
+    else:
+        ctx.allow_caps.pop("hands", None)
     hand, bulk, note = _hands(ctx, o)
     # a rung is only skipped when something was read: an empty snapshot is not "the network holds
     # nothing", it is "nobody looked yet" (a lab, a paper game, `fk build --to report_checks`)
@@ -2422,6 +2431,11 @@ def s_tier(ctx, args):
     allow = [t.strip() for t in str(o["allow"]).split(",") if t.strip()] \
         if o["allow"] is not True else []
     stepsmod.check_tier(mode, allow)
+    if mode == "yellow" or not set(tiers.TIERS) <= set(allow):
+        ctx.allow_caps["tier"] = ("tier --allow yellow" if mode == "yellow"
+                                  else f"tier --allow {','.join(allow)}")
+    else:
+        ctx.allow_caps.pop("tier", None)
     budgets = {t: _count(o, t) for t in tiers.TIERS if o.get(t) is not None}
     hand, bulk, note = _hands(ctx, o)
     got = ctx.last = stepsmod.tier(ctx.layouts, ctx.flats, ctx.cat, mode=mode, allow=allow,

@@ -3927,7 +3927,12 @@ def _routed_rates(a, flat, model, cat):
         hand = hand or int(saved.get("hand", 1))
         bulk = bulk or int(saved.get("bulk_hand", 1))
     r_ = routed.solve(flat, lay, cat, model, hand=hand, bulk_hand=bulk)
-    lines, checks = routed.report(r_)
+    from . import steps as stepsmod
+    try:
+        table = stepsmod.asks(flat, cat)       # 5.0.25: port rows off their edge belts
+    except Exception:                          # a view the table can't be worked for: as before
+        table = None
+    lines, checks = routed.report(r_, None, table, cat)
     print(f"\n{lines[0]}; on {os.path.basename(path)} as last laid out")
     print("\n".join(lines[1:]))
     if checks:

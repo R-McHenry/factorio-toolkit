@@ -58,6 +58,13 @@ class ParseTest(unittest.TestCase):
         with self.assertRaises(lang.FkSyntaxError):
             lang.parse("c = Chest<rate=3/day>\n", "t.fk")
 
+    def test_a_rate_on_the_net_says_where_rate_goes(self):
+        # 5.0.25 (exp10): "expected ':', got 'rate'" said nothing of where it goes
+        with self.assertRaises(lang.FkSyntaxError) as cm:
+            lang.parse("net fe rate=2/s: a -> b\n", "t.fk")
+        self.assertIn("write rate= on an end", str(cm.exception))
+        self.assertIn("on a port, or as an assert", str(cm.exception))
+
     def test_seed_names_an_unquoted_net_path(self):
         # P5-NOTES 12: the error says the path needs quotes and shows the quoted form
         with self.assertRaises(lang.FkSyntaxError) as cm:
