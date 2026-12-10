@@ -1914,7 +1914,8 @@ def s_route(ctx, args):
         checks += [Check("maxflow", f"{factory} net {n}", why) for n, why in r.maxflow.items()]
         checks += [Check("no-route", f"{factory} net {l.split(':')[0].split()[-1]}",
                          l.split(": ", 1)[1]) for l in r.lines if l.startswith("skipped")]
-        checks += _invariant_checks(factory, fkp.invariants(r.layout, ctx.cat, nets=flat.nets))
+        checks += _invariant_checks(factory, fkp.invariants(r.layout, ctx.cat, nets=flat.nets,
+                                                             sizes=expand.module_sizes(flat)))
     if ug_note and any(ln.lstrip().startswith("ribbon ") for ln in lines):
         lines.append(f"  {ug_note}")
     return lines, checks

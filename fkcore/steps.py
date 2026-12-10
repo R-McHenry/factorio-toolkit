@@ -2829,7 +2829,8 @@ def checks(layouts, flats, cat, *, composed=None, surface=None, prior=(),
             lines += sink_lines
             found += sink_checks
         if "invariants" in which:
-            found += _invariant_checks(factory, fkp.invariants(lay, cat, nets=flat.nets))
+            found += _invariant_checks(factory, fkp.invariants(lay, cat, nets=flat.nets,
+                                                            sizes=expand.module_sizes(flat)))
         if "bootstrap" in which:
             seen = {c.where for _step, c in prior if c.code == "bootstrap"}
             found += [c for c in _bootstrap_checks(cat, factory, flat, lay)

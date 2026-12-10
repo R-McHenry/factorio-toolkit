@@ -877,30 +877,24 @@ def _param_text(v):
 ORIGIN_HINTS = True
 
 
-def _turn_offset(rot, w, h):
-    """What ``compose.turn`` adds to a turn about the origin, for a frame of w x h."""
-    return ((0, 0), (h, 0), (w, h), (0, w))[rot % 4]
-
-
-def _about_origin(x, y, rot):
-    """(x, y) turned ``rot`` quarter turns clockwise about (0, 0)."""
-    for _ in range(rot % 4):
-        x, y = -y, x
-    return x, y
+def _turned_frame(frame, rot):
+    """``frame`` (x0, y0, x1, y1, unturned) turned ``rot`` quarter turns about its origin: a
+    ``frames.Box`` (frames only, no move)."""
+    return frames.apply(frames.Rigid(rot), frames.Box(*frame))
 
 
 def corner_hint(hint, frame):
     """An origin hint (x, y, rot) of an instance whose own frame is ``frame`` (x0, y0, x1, y1, in
     its unturned coordinates) -> the corner hint the layout code places by: the one that puts
-    every point p of the instance where turning p about its origin and moving it by (x, y) does."""
+    every point p of the instance where turning p about its origin and moving it by (x, y) does
+    (``frames.Placement``). The corner is the turned frame's top-left, less the frame's own
+    (x0, y0): ``_turn_box`` adds it back."""
     x, y, rot = hint
     rot = int(rot) % 4
     if not rot:
         return hint
-    fx, fy = frame[0], frame[1]
-    rx, ry = _about_origin(fx, fy, rot)
-    sx, sy = _turn_offset(rot, frame[2] - fx, frame[3] - fy)
-    return _clean(x + rx - fx - sx), _clean(y + ry - fy - sy), hint[2]
+    b = frames.apply(frames.Placement(x, y, rot).rigid(), frames.Box(*frame))
+    return _clean(b.x0 - frame[0]), _clean(b.y0 - frame[1]), hint[2]
 
 
 def origin_hint(hint, frame):
@@ -909,10 +903,15 @@ def origin_hint(hint, frame):
     rot = int(rot) % 4
     if not rot:
         return hint
-    fx, fy = frame[0], frame[1]
-    rx, ry = _about_origin(fx, fy, rot)
-    sx, sy = _turn_offset(rot, frame[2] - fx, frame[3] - fy)
-    return _clean(x - rx + fx + sx), _clean(y - ry + fy + sy), hint[2]
+    b = _turned_frame(frame, rot)
+    return _clean(x + frame[0] - b.x0), _clean(y + frame[1] - b.y0), hint[2]
+
+
+def module_sizes(flat):
+    """{instance path: (w, h)}: every sealed module instance's unturned frame, the reference box
+    its corner is placed by (``fkp.invariants``' ``sizes``)."""
+    return {p: (int(i.size[0]), int(i.size[1])) for p, i in flat.insts.items()
+            if i.module is not None and i.size is not None}
 
 
 def literal_frame(inst):
@@ -1005,11 +1004,10 @@ def _origin(flat, path, cat=None, size=(0, 0), frames=None):
 def _turn_box(box, rot, frame):
     """``box`` (x0, y0, x1, y1) inside ``frame`` (the same) turned ``rot`` quarter turns
     clockwise, the turned frame's top-left on the frame's own."""
-    fx, fy = frame[0], frame[1]
-    size = (frame[2] - fx, frame[3] - fy)
-    ax, ay, _d = turn(box[0] - fx, box[1] - fy, None, rot, size)
-    bx, by, _d = turn(box[2] - fx, box[3] - fy, None, rot, size)
-    return min(ax, bx) + fx, min(ay, by) + fy, max(ax, bx) + fx, max(ay, by) + fy
+    t = _turned_frame(frame, rot)
+    r = frames.Rigid(rot, frame[0] - t.x0, frame[1] - t.y0)
+    b = frames.apply(r, frames.Box(*box))
+    return b.x0, b.y0, b.x1, b.y1
 
 
 def _module_frame(flat, path, cat, frames=None):
