@@ -1,0 +1,120 @@
+"""build-ladder.py: a build that climbs the ladder by itself (TOOLKIT.md, "The ladder: throughput
+options and the feedback that names each"). It routes once, then rounds of hands, tier and judge:
+each round reads the judge's grade of every net in code, and for the nets ``limited-by-setting``
+raises the option that binds one rung, then judges again. It stops when no net is limited by
+setting, or when every option that binds is at its top rung.
+
+The two options it climbs are the ``hands`` step's ``--allow`` list (inserter, then fast, then
+bulk) and the ``tier`` step's ``--allow`` list (yellow, red, blue, turbo). It starts each at the
+lowest rung, its own choice (``hands --allow inserter``, ``tier --allow yellow``), and passes both
+lists on every call. The judge names the one
+that binds on each net: a net is ``limited-by-setting`` with ``tier --allow ...`` in its ``why``
+where one of its lanes is full, with ``hands --allow ...`` where one of its hands is.
+
+Both lists are the whole build's: there is no per-net ``--allow``. A rung added to a list is
+offered to every net, and ``minimize`` gives it only to the connectors whose need the lower rungs
+do not meet, so a net that is not short keeps its yellow belts and plain hands. A per-net hand
+kind or count is a route setting (``settings NET: fast-inserter only``, ``count 2``); that one
+re-routes the net, so this script leaves it to the source. Climbing per net would need an
+``--allow`` list per net on the hands and tier steps (or a net setting they read).
+
+Without ``out/avail.json`` the hands step keeps the kind of every hand the committed layout has
+(its ``research:`` line says so), whatever ``--allow`` says: a second build of the same folder
+starts from the hands the first one laid, and climbs fewer rounds.
+
+Copy it with an example into a game folder and run `fk build build-ladder.py`. The example it
+was written on is belt-switch.fk, whose ore and plate belts start full at yellow and whose
+furnace hands start full as plain inserters."""
+from fkcore import hands as handsmod
+from fkcore import script, tiers
+
+STOP_ON = ("malformed", "no-destination", "cannot-carry", "by-hand")
+SIZED = True
+GAME = ("diff --scope stale", "report_bom --stock live", "apply --scope stale")
+
+#: the rungs of each option, lowest first, and the step whose --allow list climbs them
+LADDER = {"hands": handsmod.HANDS, "tier": tiers.TIERS}
+MAX_ROUNDS = 8
+
+
+def limited(judged):
+    """[(factory, JudgeNet)] of every net limited by setting."""
+    return [(f, n) for f, j in judged.items() for n in j.nets.values()
+            if n.cls == "limited-by-setting"]
+
+
+def binds(nets, allow):
+    """{option: nets it binds}: the options whose --allow word a limited net's ``why`` names."""
+    out = {}
+    for opt, rungs in allow.items():
+        word = f"{opt} --allow {','.join(rungs)}"
+        n = sum(1 for _f, x in nets if word in x.why)
+        if n:
+            out[opt] = n
+    return out
+
+
+def run_round(b, allow):
+    """hands, tier and judge under ``allow``. ``downgrade``: each round lays the lowest rung of
+    the list that meets the need, whatever the last build (or round) laid, so the same design
+    climbs the same way every build."""
+    b.hands("minimize", allow=list(allow["hands"]), downgrade=True)
+    b.tier("minimize", allow=list(allow["tier"]), downgrade=True)
+    return b.judge()
+
+
+def climb(b):
+    """Rounds of hands, tier and judge, one rung up for each option that binds."""
+    allow = {opt: rungs[:1] for opt, rungs in LADDER.items()}
+    nets = limited(run_round(b, allow))
+    first = len(nets)
+    b.say(f"round 1: {_words(allow)}; {first} limited by setting")
+    for k in range(2, MAX_ROUNDS + 1):
+        if not nets:
+            b.say("ladder: stopped, nothing limited by setting")
+            break
+        up = [opt for opt in binds(nets, allow) if len(allow[opt]) < len(LADDER[opt])]
+        if not up:
+            b.say(f"ladder: stopped, {len(nets)} limited by setting with every option that "
+                  "binds at its top rung")
+            break
+        for opt in up:
+            allow[opt] = LADDER[opt][:len(allow[opt]) + 1]
+        was = len(nets)
+        nets = limited(run_round(b, allow))
+        b.say(f"round {k}: {_words(allow, up)}; {was} -> {len(nets)} limited by setting")
+    else:
+        b.say(f"ladder: stopped after {MAX_ROUNDS} rounds")
+    for f, n in nets:
+        b.say(f"still limited: {f} {n.net}: {n.why}")
+    b.say(f"ladder: {b.ctx.verdict.line}")
+
+
+def _words(allow, up=None):
+    return "; ".join(f"{opt} --allow {','.join(allow[opt])}" for opt in (up or allow))
+
+
+def build(b):
+    b.read_surface("nauvis")
+    b.read_terrain("none")
+    b.run_models(stale=True)
+    b.elaborate()
+    b.size()
+    b.report_rates()
+    b.asks()
+    b.place(keep="pinned")
+    b.route(only="stale", retry_failed="changed", failed="keep", effort="normal", hand="any")
+    climb(b)
+    b.report_rates()
+    b.cover_robots()
+    b.cover_power(pole="any")
+    b.floorplan()
+    b.checks()
+    b.write_layout()
+
+
+if __name__ == "__main__":
+    import sys
+    code, _ctx = script.run(build, sys.argv[1], stop_on=STOP_ON, sized=SIZED,
+                            name=__file__)
+    sys.exit(code)
