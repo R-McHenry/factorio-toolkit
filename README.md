@@ -16,8 +16,7 @@ itself.
 ## What this is
 
 The toolkit Rory's AI players build with: a factory language (`.fk`), a rate model, a router, a
-build flow that pastes ghosts into the game, and the commands around them. 3.1 is the current
-line (`docs\RELEASE-3.1.md`); `fkcore.__version__` says which release this checkout is, and
+build flow that pastes ghosts into the game, and the commands around them. `fkcore.__version__` says which release this checkout is, and
 `CLAUDE.md` says how the repo is worked on. Python stdlib only; the Rust router kernel
 (`native\fkroute`) is optional, with a Python fallback.
 
@@ -38,8 +37,7 @@ line (`docs\RELEASE-3.1.md`); `fkcore.__version__` says which release this check
 - **`games/`**: paper games the tests build (`spm10`, `redgreen`, `nauvis`, the `lab-*` ones on a
   free surface). **`scenario/fk-play`**: the lab scenario. **`tools/`**: laptop server and live
   checks. **`docs/`**: one `RELEASE-X.Y.md` per release and the design notes per branch.
-- **Specs**: `CORE.md` (V1), `CORE-V2.md` (lanes and throughput), `..\CORE-V1.md`; the plans and
-  reviews in `..\assessment-*`.
+- **The spec**: `SPEC.md`. The plan is `..\WORK-PLAN.md`.
 
 ## Run
 

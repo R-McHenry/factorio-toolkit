@@ -4,9 +4,8 @@ For sessions that work on the toolkit.
 
 ## What is where
 
-- **The spec:** SPEC.md (the contract) and `..\assessment-20261209\ORIGIN-SPEC.md` (cells,
-  origins and edges). CORE.md and CORE-V2.md are read only for what SPEC.md carries over by
-  reference: the layout format, the invariants, the named-paste rule and the lane physics table.
+- **The spec:** SPEC.md, the one spec. CORE.md and CORE-V2.md are history.
+- **The plan:** `..\WORK-PLAN.md`.
 - **`fkcore/`:** the core.
 - **`agent/`:** what players get. `prompts/` holds the briefs (lead, worker, single player) and
   `docs/` the player docs.
@@ -34,7 +33,7 @@ A change to the game's rules goes in FAIR-PLAY.md and nowhere else.
   commits not on main, dirty worktrees, and whether STATE.md is older than the last tag.
 - **Core ideas:**
   - a net is a declared object (name, items, drivers -> consumers), and machines join nets;
-  - one source owns every tile;
+  - one source owns every cell;
   - the only tool write is a named paste;
   - checks warn, never gate;
   - each tool consumes the previous one's output;
