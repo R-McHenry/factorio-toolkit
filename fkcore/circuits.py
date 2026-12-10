@@ -1665,7 +1665,7 @@ class _Layer:
                         taken[t] = e.key
                 except (KeyError, ValueError):
                     continue
-            self.ground = cover._Ground(taken, self.keep_out, self.lay.size, self.cat.size(pole))
+            self.ground = cover._Ground(taken, self.keep_out, fkpmod.extent(self.lay), self.cat.size(pole))
         return self.ground
 
     def hops(self, a, b, colour, net):

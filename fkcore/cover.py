@@ -503,14 +503,14 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
             continue
         grid_nodes.append(_Node(float(r.x), float(r.y), cat.pole_supply(r.name),
                                 cat.pole_reach(r.name), key=r.key, grid=r.grid))
-    ground = _Ground(taken, {(math.floor(x), math.floor(y)) for x, y in keep_out}, lay.size,
+    ground = _Ground(taken, {(math.floor(x), math.floor(y)) for x, y in keep_out}, fkp.extent(lay),
                      cat.size(pole), deny, s)
     if frame is not None:
         ground.bounds = tuple(frame)
     # 3.5: a ground per allowed kind (its footprint and supply), sharing the tiles poles stand on
     grounds = {pole: ground}
     for k in more:
-        gk = _Ground(taken, ground.keep_out, lay.size, cat.size(k), deny, cat.pole_supply(k))
+        gk = _Ground(taken, ground.keep_out, fkp.extent(lay), cat.size(k), deny, cat.pole_supply(k))
         gk.bounds, gk.placed = ground.bounds, ground.placed
         grounds[k] = gk
 
@@ -715,7 +715,7 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
         if not powered(rect, nodes):
             # a sealed unit's pass (cover_power_units) has no layout size, only its frame: the
             # 3.1.3 crash on plasticcol's edge beacon (fk-run2 FRICTION.md, PLAN-ORGANIC D3)
-            reason = _why_not(ground, rect, s, pole, lay.size, frame,
+            reason = _why_not(ground, rect, s, pole, fkp.extent(lay), frame,
                               sealed=lay.size is None and frame is not None)
             if more:
                 reason += f"; no free spot of {', '.join(more)} powers it either"
@@ -1448,8 +1448,10 @@ def _why_not(ground, rect, s, pole, size, frame=None, sealed=False):
         if frame is not None:
             x0, y0, x1, y1 = frame
             where = f"the {x1 - x0}x{y1 - y0} frame at {x0},{y0}"
+        elif size is not None and tuple(size[:2]) != (0, 0):
+            where = f"the frame {size[0]},{size[1]}..{size[2] - 1},{size[3] - 1}"
         elif size is not None:
-            where = f"the {size[0]}x{size[1]} frame"
+            where = f"the {size[-2]}x{size[-1]} frame"
         else:
             where = "the frame"
         parts.append(f"{count['frame']} outside {where}"

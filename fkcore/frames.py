@@ -214,7 +214,8 @@ def from_flat(flat, root: Frame | None = None) -> Frame:
     nor have its descendants. -> the root (``world``)."""
     hints = {}
     for path, inst in flat.insts.items():
-        h = (inst.hints or {}).get("origin") or (inst.hints or {}).get("at")
+        h = (inst.hints or {}).get("written") or (inst.hints or {}).get("origin") \
+            or (inst.hints or {}).get("at")
         if h is not None:
             hints[path] = h
     keep = {p: h for p, h in hints.items()

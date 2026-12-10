@@ -2,6 +2,8 @@
 
     fkp 1 factory <name> | fkp 1 surface <name>        the first line
     size <W>x<H>                                        a factory's frame: tiles 0..W-1, 0..H-1
+    box <x0>,<y0> <x1>,<y1>                             one reaching behind the origin (5.1):
+                                                        tiles x0..x1-1, y0..y1-1, in place of size
     inst <path> <Kind> [k=v ...] at <x>,<y> rot <r> sig <sig>
     cover <name> <kind> [k=v ...]                       a coverage object (power, robots)
     plot <factory> at <x>,<y> rot <r> size <W>x<H> [k=v ...]
@@ -294,6 +296,10 @@ class Layout:
     level: str                                    # "factory" | "surface"
     name: str
     size: tuple | None = None                     # (W, H), factories only
+    #: 5.1 (ISOTROPY-AUDIT step 3): the extent's top-left, (x0, y0) <= (0, 0): a factory's frame
+    #: is the box (x0, y0) .. ``size``, so an instance may stand behind the origin. (0, 0) is the
+    #: frame from the origin, written ``size WxH`` as before; anything else ``box x0,y0 x1,y1``
+    low: tuple = (0, 0)
     insts: dict = field(default_factory=dict)
     covers: dict = field(default_factory=dict)
     plots: dict = field(default_factory=dict)
@@ -305,6 +311,13 @@ class Layout:
     ports: dict = field(default_factory=dict)     # "<inst>.<name>" -> PortRec (2.0.41)
     nets: list = field(default_factory=list)      # 5.0.22: nets of the whole a piece is cut from
 
+    def extent(self):
+        """(x0, y0, x1, y1): the factory's frame as a box, tiles x0..x1-1 and y0..y1-1 (5.1:
+        x0 and y0 may be below 0); None without a size."""
+        if self.size is None:
+            return None
+        return (self.low[0], self.low[1], self.size[0], self.size[1])
+
     def add(self, e: Entity):
         if e.key in self.entities:
             raise FkpError(e.key, "duplicate key")
@@ -314,7 +327,8 @@ class Layout:
     def copy(self, **changes):
         """A copy with ``changes`` applied, every record travelling with it: a step that writes a
         new layout (route, hands, tiers, unfold) keeps the port tiles (2.0.41)."""
-        fields = dict(level=self.level, name=self.name, size=self.size, insts=dict(self.insts),
+        fields = dict(level=self.level, name=self.name, size=self.size, low=self.low,
+                      insts=dict(self.insts),
                       covers=dict(self.covers), plots=dict(self.plots),
                       claims=dict(self.claims), marks=dict(self.marks),
                       entities=dict(self.entities), wirenets=dict(self.wirenets),
@@ -454,6 +468,12 @@ def loads(text, path="<fkp>") -> Layout:
                 if lay.level != "factory" or len(t) != 2:
                     raise FkpError(where, "size <W>x<H> belongs to a factory")
                 lay.size = _size(t[1], where)
+            elif head == "box" and lay.level == "factory":
+                if len(t) != 3:
+                    raise FkpError(where, "box <x0>,<y0> <x1>,<y1> belongs to a factory")
+                x0, y0 = _pair(t[1], where)
+                x1, y1 = _pair(t[2], where)
+                lay.low, lay.size = (int(x0), int(y0)), (int(x1), int(y1))
             elif head == "inst":
                 i = t.index("at")
                 if t[i + 2] != "rot" or t[i + 4] != "sig" or len(t) != i + 6:
@@ -557,7 +577,9 @@ def _put(table, key, rec, where):
 def record_lines(lay: Layout) -> list:
     """Every line except the entities, in canonical order."""
     out = [f"fkp 1 {lay.level} {lay.name}"]
-    if lay.size is not None:
+    if lay.size is not None and tuple(lay.low) != (0, 0):
+        out.append(f"box {lay.low[0]},{lay.low[1]} {lay.size[0]},{lay.size[1]}")
+    elif lay.size is not None:
         out.append(f"size {lay.size[0]}x{lay.size[1]}")
     for path in sorted(lay.insts, key=natural_key):
         r = lay.insts[path]
@@ -632,6 +654,25 @@ def tiles_of(cat, e: Entity):
     return cat.tiles(e.name, float(e.x), float(e.y), e.dir if e.dir is not None else 0)
 
 
+def extent(lay, margin=0):
+    """(x0, y0, x1, y1): a layout's frame as a box (``Layout.extent``), for a Layout or anything
+    with a ``size`` (and maybe a ``low``); None without a size. ``margin`` grows it on the sides
+    the frame reaches behind the origin and on the east and south (where a route may stray past
+    the frame; a frame from the origin keeps its north and west edges, as before 5.1)."""
+    size = getattr(lay, "size", None)
+    if not size:
+        return None
+    x0, y0 = getattr(lay, "low", (0, 0)) or (0, 0)
+    return (x0 - (margin if x0 < 0 else 0), y0 - (margin if y0 < 0 else 0),
+            size[0] + margin, size[1] + margin)
+
+
+def _frame_text(lay):
+    if tuple(lay.low) == (0, 0):
+        return f"{lay.size[0]}x{lay.size[1]}"
+    return f"{lay.low[0]},{lay.low[1]}..{lay.size[0] - 1},{lay.size[1] - 1}"
+
+
 def port_tile(rec: Inst, port: PortRec, size=None):
     """(x, y): a port record's tile (in its module's own frame) in the layout's frame, turned
     with the module as ``compose.turn`` turns it (the record's corner placed by its unturned
@@ -660,6 +701,7 @@ def invariants(lay: Layout, cat, nets=None, sizes=None) -> list:
     names it (5.0.22: a piece cut from a whole, whose carrier of that net stands outside it).
     """
     problems = []
+    ext = extent(lay)
     carried = {n for e in lay.entities.values() for n in net_names(e.net)}
     known_nets = set(nets) if nets is not None else carried | set(lay.nets)
     owners = set(lay.insts) | set(lay.covers)
@@ -703,9 +745,9 @@ def invariants(lay: Layout, cat, nets=None, sizes=None) -> list:
                 problems.append(f"{key}: tile {t[0]},{t[1]} is already {taken[t]}")
             else:
                 taken[t] = key
-            if lay.size is not None and not (0 <= t[0] < lay.size[0] and 0 <= t[1] < lay.size[1]):
+            if ext is not None and not (ext[0] <= t[0] < ext[2] and ext[1] <= t[1] < ext[3]):
                 problems.append(f"{key}: tile {t[0]},{t[1]} is outside the factory's "
-                                f"{lay.size[0]}x{lay.size[1]} frame")
+                                f"{_frame_text(lay)} frame")
     for name in sorted(lay.ports, key=natural_key):
         r = lay.ports[name]
         inst, _dot, _port = name.rpartition(".")
@@ -715,10 +757,10 @@ def invariants(lay: Layout, cat, nets=None, sizes=None) -> list:
         # 2.0.48: a port is an edge of its module's frame and lays no carrier; its record names
         # the tile just inside that edge, which must lie in the factory's frame
         tile = None if rec is None else port_tile(rec, r, (sizes or {}).get(inst))
-        if lay.size is not None and tile is not None \
-                and not (0 <= tile[0] < lay.size[0] and 0 <= tile[1] < lay.size[1]):
+        if ext is not None and tile is not None \
+                and not (ext[0] <= tile[0] < ext[2] and ext[1] <= tile[1] < ext[3]):
             problems.append(f"port {name}: tile {tile[0]},{tile[1]} is outside "
-                            f"the factory's {lay.size[0]}x{lay.size[1]} frame")
+                            f"the factory's {_frame_text(lay)} frame")
     for w in lay.wires:
         for end in (w.a, w.b):
             if split_end(end)[0] not in lay.entities:

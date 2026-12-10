@@ -1175,7 +1175,7 @@ def _terrain_blocked(ctx, factory, size):
     if ctx.ground is None or ctx.surface is None or factory not in ctx.surface.places:
         return frozenset()
     p = ctx.surface.places[factory]
-    return terrainmod.frame_blocked(ctx.ground, p, size or terrainmod.frame_size(p))
+    return terrainmod.frame_blocked(ctx.ground, p, terrainmod.frame_size(p))      # 5.1: the plot's
 
 
 def _frame_standing(ctx, factory, size):
@@ -1184,7 +1184,7 @@ def _frame_standing(ctx, factory, size):
     if ctx.ground is None or ctx.surface is None or factory not in ctx.surface.places:
         return None
     p = ctx.surface.places[factory]
-    return terrainmod.frame_fluid(ctx.ground, p, size or terrainmod.frame_size(p))
+    return terrainmod.frame_fluid(ctx.ground, p, terrainmod.frame_size(p))
 
 
 def _to_factory(ctx, factory, size, tiles):
@@ -1195,7 +1195,7 @@ def _to_factory(ctx, factory, size, tiles):
         return frozenset(tiles)
     if place.rot % 4 == 0:
         return frozenset((x - place.x, y - place.y) for x, y in tiles)
-    fs = size or terrainmod.frame_size(place)
+    fs = terrainmod.frame_size(place)
     return frozenset(terrainmod.to_frame(t, place, fs) for t in tiles)
 
 
@@ -1376,7 +1376,7 @@ def _factory_regions(ctx, factory, lay, flat, fps, lines):
         elif place.rot % 4 == 0:
             g = f.moved(-place.x, -place.y)
         else:
-            size = lay.size or terrainmod.frame_size(place)
+            size = terrainmod.frame_size(place)
             g = Frame.from_tiles(terrainmod.to_frame(t, place, size) for t in f)
         if pats and not any(fnmatch.fnmatchcase(n, p) for n in flat.nets for p in pats):
             lines.append(f"{factory}: route --for {','.join(pats)} names no net here")
@@ -2476,9 +2476,9 @@ def _over_stock(ctx, step, kind, why):
 def _map_at(ctx, factory, lay, x, y):
     """`` (map X,Y)`` of a point in ``factory``'s frame, or '' off a surface."""
     p = ctx.surface.places.get(factory) if ctx.surface is not None else None
-    if p is None or not lay.size:
+    if p is None:
         return ""
-    mx, my, _d = compose.turn(float(x), float(y), None, p.rot, lay.size)
+    mx, my, _d = compose.turn(float(x), float(y), None, p.rot, compose.plot_frame(p))
     return f" (map {fkp.fmt(mx + p.x)},{fkp.fmt(my + p.y)})"
 
 

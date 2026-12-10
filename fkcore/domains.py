@@ -250,7 +250,7 @@ def _ground(lay, cat, doms, d, pole, keep_out, also=()):
             for k in sorted(o.keys) if k in lay.entities and _electric(cat, lay.entities[k])
             and _kind(cat, lay.entities[k].name) != "electric-pole"]
     return covermod._Ground(taken, {(math.floor(x), math.floor(y)) for x, y in keep_out},
-                            lay.size, cat.size(pole), deny, cat.pole_supply(pole))
+                            fkp.extent(lay), cat.size(pole), deny, cat.pole_supply(pole))
 
 
 def _join(lay, cat, doms, d, target, pole, keep_out, also=()):

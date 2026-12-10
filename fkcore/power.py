@@ -130,11 +130,12 @@ def kinds_text(names, order=()):
 
 
 # -- the world's grid (P1) ------------------------------------------------------------------------
-def point_to_frame(x, y, plot, size):
+def point_to_frame(x, y, plot, size=None):
     """A surface point -> the factory frame's (the inverse of ``compose.turn`` plus the plot's
-    origin; ``size`` is the factory's W x H before the turn)."""
+    origin). 5.1: the turn is about the plot's own frame (``compose.plot_frame``); ``size`` is
+    ignored, kept for old callers."""
     u, v = float(x) - plot.x, float(y) - plot.y
-    w, h = size
+    w, h = (plot.w, plot.h) if plot.rot % 2 == 0 else (plot.h, plot.w)
     r = plot.rot % 4
     if r == 0:
         return u, v
@@ -154,7 +155,9 @@ def grid_roots(g, plot, size, cat, kinds):
     if not g or not isinstance(g.get("poles"), list):
         return ()
     reach = max(cat.pole_reach(k) for k in kinds)
-    w, h = size
+    # 5.1: ``size`` is the frame poles are in reach of, (W, H) from the origin or an extent box;
+    # a surface point comes into the factory frame by the plot's own (``point_to_frame``)
+    x0, y0, w, h = tuple(size) if len(size) == 4 else (0, 0) + tuple(size)
     out = []
     for i, row in enumerate(g["poles"]):
         if len(row) < 3:
@@ -162,10 +165,10 @@ def grid_roots(g, plot, size, cat, kinds):
         name = str(row[0])
         if not cat.has_entity(name) or cat.kind(name) != "electric-pole":
             continue
-        fx, fy = point_to_frame(row[1], row[2], plot, size)
+        fx, fy = point_to_frame(row[1], row[2], plot)
         lim = max(min(cat.pole_reach(name), reach), cat.pole_supply(name))
-        dx = max(-fx, 0.0, fx - w)
-        dy = max(-fy, 0.0, fy - h)
+        dx = max(x0 - fx, 0.0, fx - w)
+        dy = max(y0 - fy, 0.0, fy - h)
         if dx * dx + dy * dy <= lim * lim + 1e-9:
             out.append(Root(f"grid#{g.get('id')}/p{i}", name, fx, fy, g.get("id")))
     return tuple(out)

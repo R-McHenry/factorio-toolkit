@@ -1162,11 +1162,11 @@ def written_hint(flat, cat, path, corner):
     x, y, rot = corner
     inst = flat.insts[path]
     if int(rot) % 4 == 0 or expand.turns_in_place(inst):
-        return (x, y, 0 if int(rot) % 4 == 0 else rot)
+        return expand.designer_hint(flat, path, (x, y, 0 if int(rot) % 4 == 0 else rot))
     frame = expand._own_frame(flat, path, cat, {})
     if frame is None:
         return corner
-    return expand.origin_hint((x, y, rot), frame)
+    return expand.designer_hint(flat, path, expand.origin_hint((x, y, rot), frame))
 
 
 def _module_file(path, module):

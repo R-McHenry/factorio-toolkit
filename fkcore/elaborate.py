@@ -462,6 +462,37 @@ def _placement_hints(inst):
     return hints
 
 
+def _shifted(body, shift):
+    """A copy of module ``body`` whose instances stand ``shift`` (x0, y0) back: the inside of a
+    frame whose top-left is (x0, y0) in the module's own coordinates (5.1, ``box``), laid in the
+    frame from (0, 0) that every reader past the elaborator knows. Each moved hint keeps the
+    designer's in ``hints["written"]`` (``_hint_frames``)."""
+    x0, y0 = shift
+    insts = []
+    for i in body.insts:
+        at = (i.hints or {}).get("at")
+        if at is not None:
+            hints = dict(i.hints, at=(at[0] - x0, at[1] - y0) + tuple(at[2:]))
+            hints.setdefault("written", at)
+            i = dataclasses.replace(i, hints=hints)
+        insts.append(i)
+    return dataclasses.replace(body, insts=insts)
+
+
+def _shift_hint(hints, shift):
+    """A box module instance's hints: ``@(x, y, rot r)`` puts the module's own origin at (x, y),
+    so the frame's top-left (x0, y0), the origin of the shifted inside, stands at (x, y) plus
+    (x0, y0) turned r (5.1). The hint as written stays in ``hints["written"]``."""
+    at = hints.get("at")
+    if at is None:
+        return dict(hints, box=tuple(shift))
+    from . import frames
+    rot = at[2] if len(at) > 2 and at[2] is not None else 0
+    dx, dy = frames.Rigid(rot).vec(*shift)
+    return dict(hints, at=(at[0] + dx, at[1] + dy, rot), written=hints.get("written", at),
+                box=tuple(shift))
+
+
 def _body_written(body):
     """Whether a file's top-level body holds anything (so it is a factory file, not a file of
     ``module`` definitions only)."""
@@ -950,6 +981,12 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
             # 2.1 (PLAN-2.1 "D. Module parameters"): the instance's parameters, the defaults
             # under them, substituted into a copy of the module's body
             body, values = _with_args(modules[inst.kind], inst.params, path, src, inst.line)
+            # 5.1 (ISOTROPY-AUDIT step 3): a frame in any quadrant (``box``, a shape behind the
+            # origin) is placed as a frame from (0, 0) whose inside stands shifted by its corner
+            shift = (0, 0) if getattr(inst, "size", None) else \
+                tuple(getattr(modules[inst.kind], "shift", (0, 0)) or (0, 0))
+            if shift != (0, 0):
+                body = _shifted(body, shift)
             if stacked is None and values:
                 inst = dataclasses.replace(inst, params=dict(
                     {k: v for k, v in values.items() if k not in inst.params}, **inst.params))
@@ -969,7 +1006,10 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
                 for key, port in flat.ports.items():
                     if port.scope == path:
                         port.size, port.shape = size, shape
-            node = Inst(path, inst.kind, inst.params, _placement_hints(inst), keys, inst.kind,
+            hints = _placement_hints(inst)
+            if shift != (0, 0):
+                hints = _shift_hint(hints, shift)
+            node = Inst(path, inst.kind, inst.params, hints, keys, inst.kind,
                         flat.scopes[path], inst.line, size=size, conns=inst.conns, shape=shape)
             if stacked is not None:
                 node.kind, node.params = "Stack", dict(stacked.params)
@@ -2319,7 +2359,7 @@ def _hint_frames(flat):
     hints = {}
     for path, inst in flat.insts.items():
         h = inst.hints or {}
-        hints[path] = h.get("origin") or h.get("at") or (0, 0, 0)
+        hints[path] = h.get("written") or h.get("origin") or h.get("at") or (0, 0, 0)
     return frames.tree(hints)
 
 

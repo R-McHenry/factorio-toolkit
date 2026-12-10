@@ -63,9 +63,12 @@ class Spots:
     def __init__(self, taken, keep_out, size, pole_size, deny=(), supply=0.0):
         self.taken = taken                       # tile -> entity key
         self.keep_out = keep_out
-        self.size = size                         # (W, H) or None
-        # 2.1.35: the box new poles stand in, (x0, y0, x1, y1): the frame, or a sealed unit's
-        self.bounds = None if size is None else (0, 0, size[0], size[1])
+        self.size = size                         # (W, H), an extent box (5.1), or None
+        # 2.1.35: the box new poles stand in, (x0, y0, x1, y1): the frame, or a sealed unit's.
+        # 5.1 (ISOTROPY-AUDIT rule 1): ``size`` may be the layout's extent box (``fkp.extent``),
+        # which reaches behind the origin
+        self.bounds = None if size is None else \
+            tuple(size) if len(size) == 4 else (0, 0, size[0], size[1])
         self.pw, self.ph = pole_size
         self.placed = set()
         self.deny = list(deny)
