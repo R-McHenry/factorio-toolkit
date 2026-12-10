@@ -470,10 +470,11 @@ tweak it; leave `apply` out while you design.
   `verdict: short (15 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)`.
   Each net that is short has a line saying why, in one of three classes. `design-bound` is said
   only when a stated bound proves it: the net's drivers supply less than a consumer asks, a
-  port is narrower than its figure, or a pipe run needs a pump. `limited by setting` is said
-  when the build capped the toolkit's effort (`route --hand inserter` names one hand; the
-  `tier --allow` list when one of the net's lanes is full, the `hands --allow` list when one of
-  its hands is), or a net's own settings turned something off or accepted it (`far off`,
+  port is narrower than its figure even at the top belt tier, or a pipe run needs a pump.
+  `limited by setting` is said when the build capped the toolkit's effort (`route --hand
+  inserter` names one hand; the `tier --allow` list when one of the net's lanes is full or a
+  port's lanes would carry its figure at a tier the list leaves out, the `hands --allow` list
+  when one of its hands is), or a net's own settings turned something off or accepted it (`far off`,
   `accepted: count`). `unresolved` is every other shortfall, and blames neither side: `net
   cable: unresolved: circ/m0 gets 1.2/s of 3/s copper-cable` is a hand or lane you can raise,
   a route you can lay again, or a design to change. A net of two items grades each end against
@@ -658,16 +659,17 @@ setting that raises each and the line that says it binds:
 | hand kind | inserter, fast-inserter, bulk-inserter | `hands minimize --allow inserter,fast-inserter` (the build); `settings NET: fast-inserter only` (one net, in its source) | judge.txt `net N: limited-by-setting: ... the settings cap it: hands --allow inserter`; hands.txt `too-thin ... a faster rung (hands --allow ...)`; route.txt `short: M gets 0.86/s of 1.47/s by 1 inserter; 1 fast-inserter would meet it` |
 | long hands | off, last (only where no short hand routes), auto | `settings NET: far auto` | judge.txt `... the settings cap it: far off` |
 | hands per end | 1 up to 6, as many as fit | the router lays the count the flow needs; `settings NET: count N` fixes it | route.txt `short: ... by 4 fast-inserter; no set of the force's hands meets it on the machine's perimeter`; judge.txt `count 2` or `accepted: count` |
-| belt tier | yellow, red, blue, turbo | `tier minimize --allow yellow,red` | judge.txt `... the settings cap it: tier --allow yellow`; tier.txt `158 entities need more than yellow carries (up to 21.07/s a lane)`; report_rates `~N/b2.L (yellow lanes): 11.985/s required of 7.500/s, ratio 1.60` |
-| lanes and width | one lane, two lanes, `width N` belts | the net's own line: `width N`, `lane L`, a pair `lanes A \| B` | judge.txt `design-bound: ... port P carries 15/s as laid (2 lanes) and is asked 18.8/s` |
+| belt tier | yellow, red, blue, turbo | `tier minimize --allow yellow,red` | judge.txt `... the settings cap it: tier --allow yellow`, or `port P carries 15/s as laid (2 lanes) and is asked 18.8/s, which its lanes carry at red; the settings cap it: tier --allow yellow`; tier.txt `158 entities need more than yellow carries (up to 21.07/s a lane)`; report_rates `~N/b2.L (yellow lanes): 11.985/s required of 7.500/s, ratio 1.60` |
+| lanes and width | one lane, two lanes, `width N` belts | the net's own line: `width N`, `lane L`, a pair `lanes A \| B` | judge.txt `design-bound: ... port P carries 15/s as laid (2 lanes, 60/s at turbo) and is asked 70/s` |
 | splitters and undergrounds | laid by the router where the route needs them | no setting; they take the tier of the belt they stand in | route.txt `routed N: ... 20 belts, 2 underground ends, 1 splitters`; tier.txt counts them with the belts |
 
 - **The judge names the binding option.** A net is `limited-by-setting` when an `--allow` list
   or a net's settings stop it: `tier --allow` where one of its lanes is full, `hands --allow`
   where one of its hands is. The words after `the settings cap it:` are the list to lengthen.
-  `design-bound` is a stated bound: a consumer asks more than the drivers supply, or a port
-  carries less than its figure. A port reads its belt at the tier it is laid with, so the next
-  tier lifts `port P carries 15/s as laid` too. `unresolved` blames neither side.
+  `design-bound` is a stated bound: a consumer asks more than the drivers supply, or a port's
+  lanes carry less than its figure even at the top tier. A port that a faster tier would carry
+  is the `tier --allow` list's: `which its lanes carry at red; the settings cap it: tier
+  --allow yellow`. `unresolved` blames neither side.
 - **report_rates says what the build carries.** After the route, its `routed` table gives each
   net's `asked/s` and `got/s` and the connector that holds it (`critical connector`, with its
   tier and ratio).
@@ -686,8 +688,8 @@ setting that raises each and the line that says it binds:
 no net is limited by setting or each list that binds is at its top:
 
 ```
-round 1: hands --allow inserter; tier --allow yellow; 30 limited by setting
-round 2: hands --allow inserter,fast-inserter; tier --allow yellow,red; 30 -> 11 limited by setting
+round 1: hands --allow inserter; tier --allow yellow; 55 limited by setting
+round 2: hands --allow inserter,fast-inserter; tier --allow yellow,red; 55 -> 11 limited by setting
 round 3: hands --allow inserter,fast-inserter,bulk-inserter; tier --allow yellow,red,blue; 11 -> 0 limited by setting
 ladder: stopped, nothing limited by setting
 ```
