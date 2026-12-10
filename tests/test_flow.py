@@ -277,7 +277,7 @@ class FlowTest(unittest.TestCase):
             self.build(to="report_rates:2")
 
     def test_tier_without_allow_lists_the_tiers(self):
-        # 5.0.28: the belt tiers are the build's choice; no allow list is an error, not yellow
+        # 5.0.29: the belt tiers are the build's choice; no allow list is an error, not yellow
         with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
             fh.write("read_surface nauvis\nread_terrain none\nelaborate\nplace\ntier maximize\n")
         with self.assertRaises(flow.FlowError) as caught:

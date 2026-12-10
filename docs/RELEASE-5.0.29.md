@@ -1,8 +1,8 @@
-# 5.0.28: the belt tiers are the build's choice (2026-12-09)
+# 5.0.29: the belt tiers are the build's choice (2026-12-09)
 
-Numbering: this branch was cut from 5.0.26 (ac139f2). Main took 5.0.27 for the ladder script, so
-this note assumes 5.0.28. `claude/port-tier-bound` also carries a RELEASE-5.0.27; if it merges
-first and takes 5.0.28, renumber this note at merge time.
+Numbering: this branch was cut from 5.0.26 (ac139f2). While it was being written main took 5.0.27
+(the ladder script) and 5.0.28 (ports judged at the top belt tier), so this note assumes 5.0.29.
+If another release lands first, renumber it at merge time.
 
 Owner's direction: where a choice matters to the game, the agent makes it, and a missing choice is
 an error that lists the options, not a silent default.

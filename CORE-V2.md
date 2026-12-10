@@ -283,8 +283,8 @@ machine at V1's nominal rate (`routed.required`; with the coupled machines a lan
 would throttle what feeds it and never ask for more). `tier minimize` gives each belt, underground
 pair and splitter on a net the slowest allowed tier that carries its required flow, `tier maximize`
 the fastest allowed on every one that carries anything, `tier yellow` only yellow; `--allow
-yellow,red,...` the tiers it may use (until 5.0.27 default yellow, so a bare `tier minimize` never
-ghosted a belt the force can't make; since 5.0.28 required for minimize and maximize, an error that
+yellow,red,...` the tiers it may use (until 5.0.28 default yellow, so a bare `tier minimize` never
+ghosted a belt the force can't make; since 5.0.29 required for minimize and maximize, an error that
 lists the tiers when missing), `--red N` (`--blue`, `--turbo`) at most N entities gain a tier, the highest
 required ratios first, the rest a tier down. Minimize and maximize never put a belt below the tier
 it has unless `--downgrade` (1.4.1: a rebuild with slightly other flows turned red belts yellow

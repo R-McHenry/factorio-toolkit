@@ -875,7 +875,7 @@ def check_hands(cat, mode, allow):
 
 
 def tier_allow_missing(mode):
-    """The error for a ``tier`` step with no allow list (5.0.28: no default; mode ``yellow``
+    """The error for a ``tier`` step with no allow list (5.0.29: no default; mode ``yellow``
     says its tier outright and needs none)."""
     from . import tiers
     return StepError(f"tier {mode}: allow= is required: the belt tiers this build may use, "

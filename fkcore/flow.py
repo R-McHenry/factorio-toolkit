@@ -2422,7 +2422,7 @@ def _research(ctx, o):
 def s_tier(ctx, args):
     """Belt tiers per connector (CORE-V2, ``fkcore.tiers``): ``tier minimize|maximize|yellow``
     (default minimize) ``--allow yellow,red,blue,turbo`` (the tiers it may use; required unless
-    the mode is yellow, which says its tier outright: 5.0.28, no default) ``--red N --blue N
+    the mode is yellow, which says its tier outright: 5.0.29, no default) ``--red N --blue N
     --turbo N`` (at most N entities gain a tier),
     ``--downgrade`` (minimize and maximize may go below the tier a belt has; without it they
     never do), ``--hand N`` / ``--bulk-hand N`` (the inserter hand sizes, as for report_rates)."""
