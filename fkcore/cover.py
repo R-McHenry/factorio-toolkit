@@ -1448,7 +1448,7 @@ def _why_not(ground, rect, s, pole, size, frame=None, sealed=False):
         if frame is not None:
             x0, y0, x1, y1 = frame
             where = f"the {x1 - x0}x{y1 - y0} frame at {x0},{y0}"
-        elif size is not None and tuple(size[:2]) != (0, 0):
+        elif size is not None and len(size) == 4 and tuple(size[:2]) != (0, 0):
             where = f"the frame {size[0]},{size[1]}..{size[2] - 1},{size[3] - 1}"
         elif size is not None:
             where = f"the {size[-2]}x{size[-1]} frame"
