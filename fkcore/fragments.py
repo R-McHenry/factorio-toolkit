@@ -94,7 +94,7 @@ def _finish(frag: Fragment) -> Fragment:
 
 def _inputs(inputs, kind, most=2):
     if not 1 <= len(inputs) <= most:
-        raise FragmentError(f"{kind} takes 1 to {most} input belts in V1, got {len(inputs)}: "
+        raise FragmentError(f"{kind} takes 1 to {most} input belts, got {len(inputs)}: "
                             + "; ".join(", ".join(b) for b in inputs)
                             + " (put two items on one sushi net, or split the row)")
     return inputs

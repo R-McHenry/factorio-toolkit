@@ -2909,7 +2909,7 @@ def _design(a):
         return 0
     if not factories:
         print(f"error: no net files under {os.path.join(out, 'design')}: no route step has run "
-              "since 3.0", file=sys.stderr)
+              "here yet", file=sys.stderr)
         return 2
     if a.cmd == "status":
         for f in factories:
@@ -2965,12 +2965,11 @@ def main(argv=None):
                    help="a file that places nothing: which of its sealed modules to check alone")
     ms = sub.add_parser("migrate-surface", description="write the world design (the root .fk) from "
                                                        "a game codebase's place lines, and add "
-                                                       "`design` to its surface file (2.0.43, "
-                                                       "PLAN-GLOBAL phase B)")
+                                                       "`design` to its surface file")
     ms.add_argument("game")
     ms.add_argument("--mode-only", dest="mode_only", action="store_true",
-                    help="3.1: only write an old `mode` line as the surface's properties")
-    mo = sub.add_parser("migrate-origins", description="3.0.1: rewrite a design's turned "
+                    help="only write an old `mode` line as the surface's properties")
+    mo = sub.add_parser("migrate-origins", description="rewrite a design's turned "
                         "@(x, y, rot r) hints from the turned frame's corner to the instance's "
                         "origin, so it lays what it laid before (fkcore.origins)")
     mo.add_argument("file", help="the factory's .fk (its imports are rewritten too)")
@@ -2983,7 +2982,7 @@ def main(argv=None):
                     "several, or a folder (every .fk in it, read together: run it once)")
     mf.add_argument("--write", action="store_true", help="write the files (default: show)")
     ly = sub.add_parser("layout", description="place the instances that have no @(x, y) hint by "
-                        "routability (PLAN-4.0 part P, fkcore.layout): prints one source line per "
+                        "routability (fkcore.layout): prints one source line per "
                         "instance placed and a routability report; --write puts the hints into the "
                         "file")
     ly.add_argument("file")
@@ -2995,10 +2994,10 @@ def main(argv=None):
     ly.add_argument("--plot", default=None, metavar="WxH",
                     help="the top level's frame (default: the surface file's plot, else room)")
     ly.add_argument("--avoid", default="", metavar="FP",
-                    help="PLAN-FOOTPRINT: no instance or frame may cover this footprint (a saved "
+                    help="no instance or frame may cover this footprint (a saved "
                          "name or an expression, fk fp)")
     ly.add_argument("--within", default="", metavar="FP",
-                    help="PLAN-FOOTPRINT: instances and frames stand inside this footprint only")
+                    help="instances and frames stand inside this footprint only")
     ly.add_argument("--from", dest="from_out", nargs="?", const="out", default=None, metavar="OUT",
                     help="a round of the loop from the last build's OUT (default: out beside the "
                          "file): its real carriers per net stand for the estimate in the report "
@@ -3099,10 +3098,10 @@ def main(argv=None):
     b.add_argument("--confirm", action="store_true",
                    help="take up what stands built on DNP pieces (diff and apply --confirm)")
     b.add_argument("--over-foreign", action="store_true",
-                   help="68-paste: what stands foreign on design rows is taken as the toolkit's "
+                   help="what stands foreign on design rows is taken as the toolkit's "
                         "for this build (fk own for one build), and the paste goes over it")
     b.add_argument("--hold", action="store_true",
-                   help="68-paste: make-before-break: the old carriers no new row needs stay up "
+                   help="make-before-break: the old carriers no new row needs stay up "
                         "until the new rows stand; fk wait built takes them up")
     b.add_argument("--fresh", action="store_true",
                    help="read nothing of the builds before (committed .fkp, last routes, failure "
@@ -3137,12 +3136,12 @@ def main(argv=None):
     apl.add_argument("--hold", action="store_true")
     apl.add_argument("--yes", action="store_true", help="--script: the OK to paste over the hand "
                     "edits the diff lists")
-    tp = sub.add_parser("to-python", help="5.0.1: a .fkb build script written out as a Python "
+    tp = sub.add_parser("to-python", help="a .fkb build script written out as a Python "
                                            "build script (fkcore.script), its game lines as GAME")
     tp.add_argument("script", help="the .fkb")
     tp.add_argument("--out", help="where to write it (default: SCRIPT with .py for .fkb)")
     tp.add_argument("--force", action="store_true", help="write over a .py that is there")
-    sp = sub.add_parser("step", help="3.0: one step of the build script alone, on what the steps "
+    sp = sub.add_parser("step", help="one step of the build script alone, on what the steps "
                                        "before it left (fk route NET, fk place)")
     sp.add_argument("script")
     sp.add_argument("step", help="a step of the script: route, place, report_checks, ...")
@@ -3157,22 +3156,22 @@ def main(argv=None):
                     "footprint (and beside their own ends)")
     sp.add_argument("--for", dest="for_", metavar="NET[,NET]", help="route only: the nets "
                     "--avoid / --within is for (patterns: mall/*)")
-    cp = sub.add_parser("compile", help="3.0: a sealed module's insides routed alone and stored "
+    cp = sub.add_parser("compile", help="a sealed module's insides routed alone and stored "
                                          "(out/compiled, the compile store); the next build "
                                          "lays them from there")
     cp.add_argument("script")
     cp.add_argument("module")
-    st = sub.add_parser("status", help="3.0: the nets as the route step left them (out/design) "
+    st = sub.add_parser("status", help="the nets as the route step left them (out/design) "
                                         "and the compile store (out/compiled)")
     st.add_argument("game")
     st.add_argument("net", nargs="?")
     for name, what in (("hold", "keep a net's route as it stands, whatever the router would do"),
                        ("unhold", "let the router judge a held net again"),
                        ("unroute", "drop a net's route: the next build routes it again")):
-        p = sub.add_parser(name, help=f"3.0: {what}")
+        p = sub.add_parser(name, help=f"{what}")
         p.add_argument("game")
         p.add_argument("net")
-    sd = sub.add_parser("seed", help="3.0: pin carriers of a net (a splitter, a belt) for the "
+    sd = sub.add_parser("seed", help="pin carriers of a net (a splitter, a belt) for the "
                                      "router to lay the rest of it through")
     sd.add_argument("game")
     sd.add_argument("net")
@@ -3192,17 +3191,17 @@ def main(argv=None):
     lk.add_argument("--layers", default="", metavar="NAME[,NAME]|all",
                     help="robots, power, defense, pollution, pipes, recipes, tags, or all; "
                          "terrain (water, cliffs, ore) and frames (every frame and hull) are "
-                         "footprints (PLAN-FOOTPRINT)")
+                         "footprints)")
     lk.add_argument("--image", nargs="?", const="", default=None, metavar="PATH",
                     help="write a PNG instead of the text renders (default "
                          "<game>/out/look-X0_Y0_X1_Y1-zN.png) and print its path")
     lk.add_argument("--hand", nargs="?", const="", default=None, metavar="FILE.txt",
-                    help="4.0.30: what stands in --area as hand lines (fk hand GAME dump), "
+                    help="what stands in --area as hand lines (fk hand GAME dump), "
                          "printed or written to FILE.txt, instead of the render")
     lk.add_argument("--fp", action="append", default=[], metavar="EXPR",
-                    help="PLAN-FOOTPRINT: draw a footprint (a saved name or an expression, fk fp) "
+                    help="draw a footprint (a saved name or an expression, fk fp) "
                          "as a layer of its own; give it again for more")
-    fp = sub.add_parser("fp", description="PLAN-FOOTPRINT: a footprint (a set of surface tiles) "
+    fp = sub.add_parser("fp", description="a footprint (a set of surface tiles) "
                         "named by an expression, drawn as text or a PNG, and saved: fk fp "
                         "\"net:coal^2 - water\" --image --save corridor")
     fp.add_argument("game")
@@ -3245,17 +3244,17 @@ def main(argv=None):
     st.add_argument("--window", default="1min")
     st.add_argument("--fluids", action="store_true")
     st.add_argument("--pollution", action="store_true",
-                    help="4.3.0: the pollution graph: emitted and absorbed per entity or tile")
+                    help="the pollution graph: emitted and absorbed per entity or tile")
     st.add_argument("--kills", action="store_true",
-                    help="4.3.0: the kill graph: what the force killed and what it lost")
+                    help="the kill graph: what the force killed and what it lost")
     st.add_argument("--built", action="store_true",
-                    help="4.3.0: the build graph: entities built and mined")
+                    help="the build graph: entities built and mined")
     st.add_argument("--power", action="store_true",
-                    help="4.3.0: an electric network's graph (--network ID or --at X,Y); with "
+                    help="an electric network's graph (--network ID or --at X,Y); with "
                          "neither, the surface's networks")
     st.add_argument("--network", type=int, help="with --power: the network's id")
     st.add_argument("--at", help="with --power: X,Y of a pole on the network")
-    st.add_argument("--surface", help="4.3.0: another surface (a planet, a platform)")
+    st.add_argument("--surface", help="another surface (a planet, a platform)")
     st.add_argument("--series", type=int, default=0, choices=range(0, 301), metavar="N")
     st.add_argument("--force")
     st.add_argument("--sample", action="store_true",
@@ -3272,7 +3271,7 @@ def main(argv=None):
                                              "in roboports (a free read, never an alert)")
     sk.add_argument("game")
     sk.add_argument("--force")
-    mt = sub.add_parser("material", description="4.0.16: a layout, a stage's difference, a bill "
+    mt = sub.add_parser("material", description="a layout, a stage's difference, a bill "
                                                  "or the stock in materials, and where they go")
     mt.add_argument("game")
     mt.add_argument("files", nargs="*", metavar="FILE.fkp")
@@ -3341,17 +3340,17 @@ def main(argv=None):
     sm.add_argument("game")
     sm.add_argument("verb")
     sm.add_argument("rest", nargs=argparse.REMAINDER)
-    sp = sub.add_parser("spider", description="4.0.39: the robots' body, a vanilla spidertron "
+    sp = sub.add_parser("spider", description="the robots' body, a vanilla spidertron "
                         "with personal roboports, no mod (fkcore.spider has every verb)")
     sp.add_argument("game")
     sp.add_argument("verb")
     sp.add_argument("rest", nargs=argparse.REMAINDER)
-    cm = sub.add_parser("commons", description="3.4: a shared save's board, claims and journal "
+    cm = sub.add_parser("commons", description="a shared save's board, claims and journal "
                         "(fkcore.commons), through its gateway")
     cm.add_argument("game")
     cm.add_argument("verb")
     cm.add_argument("rest", nargs=argparse.REMAINDER)
-    rp = sub.add_parser("replica", description="3.3: a private copy of the shared save on this "
+    rp = sub.add_parser("replica", description="a private copy of the shared save on this "
                         "machine (fkcore.replica): Factorio's headless server, the save from "
                         "FK_GATEWAY, run as the planner (fk sim) with full RCON")
     rp.add_argument("game")
@@ -3362,7 +3361,7 @@ def main(argv=None):
     mp.add_argument("game")
     mp.add_argument("verb")
     mp.add_argument("rest", nargs=argparse.REMAINDER)
-    al = sub.add_parser("alone", description="3.1: a module built alone on a slot of a surface "
+    al = sub.add_parser("alone", description="a module built alone on a slot of a surface "
                         "(fkcore.alone); free surfaces revive the ghosts, others leave them to "
                         "robots. Power, stock and feeds are stand-ins: fk standin")
     al.add_argument("game")
@@ -3378,14 +3377,14 @@ def main(argv=None):
     al.add_argument("--keep", action="store_true",
                     help="build over what stands (the slot not emptied)")
     al.add_argument("--list", action="store_true")
-    cl = sub.add_parser("clear", description="3.2.2: empty an area of a free surface (the lab): "
+    cl = sub.add_parser("clear", description="empty an area of a free surface (the lab): "
                         "everything there but characters and resources destroyed, so a paste "
                         "lands on clean ground (fkcore.alone.lua_clear); refused where things "
                         "are not free")
     cl.add_argument("game")
     cl.add_argument("area", help="X0,Y0,X1,Y1 in map tiles")
     cl.add_argument("--surface", help="the surface (default lab)")
-    si = sub.add_parser("standin", description="3.1: a god-mode stand-in on a module built alone "
+    si = sub.add_parser("standin", description="a god-mode stand-in on a module built alone "
                         "(fkcore.standin): supply (power, stock, fuel), feed (a source or sink at "
                         "each open port), ore. Only where things are free")
     si.add_argument("game")
@@ -3409,7 +3408,7 @@ def main(argv=None):
                     help="a step's options for this build only, as fk build --with")
     lb.add_argument("--clear", action="store_true")
     lb.add_argument("--keep", action="store_true",
-                    help="3.0.2-lab: build over what stands (the slot not emptied, nothing stocked)")
+                    help="build over what stands (the slot not emptied, nothing stocked)")
     lb.add_argument("--list", action="store_true")
     lb.add_argument("--ore")                      # 2.0.56: RESOURCE over --area
     lb.add_argument("--area")
@@ -3424,7 +3423,7 @@ def main(argv=None):
     ad.add_argument("what", help="X,Y[;X,Y] tiles (with --into), or a placement id or area")
     ad.add_argument("--into", help="FACTORY/NET: adopt the carriers on the tiles into it")
     ad.add_argument("--write", action="store_true", help="append the proposed set lines")
-    pa = sub.add_parser("paste", description="3.1: a captured Literal file or blueprint string "
+    pa = sub.add_parser("paste", description="a captured Literal file or blueprint string "
                         "pasted with its origin at X,Y, recorded as a placement "
                         "(fkcore.placements); 68-paste: on the build's engine (what stands is "
                         "kept, upgraded, turned or written in place; foreign things hold their "
@@ -3441,13 +3440,13 @@ def main(argv=None):
     pa.add_argument("--over-foreign", action="store_true",
                     help="what stands foreign on the paste's tiles is taken as the toolkit's for "
                     "this paste (fk own for one paste), and the paste goes over it")
-    ow = sub.add_parser("own", description="68-paste: what stands built in AREA becomes the "
+    ow = sub.add_parser("own", description="what stands built in AREA becomes the "
                         "toolkit's (the own record): the next build mates, upgrades, replaces or "
                         "takes it up as it does its own; nothing is written into the source")
     ow.add_argument("game")
     ow.add_argument("area", help="X0,Y0,X1,Y1")
     ow.add_argument("--surface", help="the surface (default the run's own)")
-    rg = sub.add_parser("register", description="3.1: what stands in AREA is that artifact (built "
+    rg = sub.add_parser("register", description="what stands in AREA is that artifact (built "
                         "by hand, Lua or an older toolkit): recorded as a placement, differences "
                         "reported")
     rg.add_argument("game")
@@ -3455,7 +3454,7 @@ def main(argv=None):
     rg.add_argument("what", nargs="?", help="MODULE[/INSTANCE]: a factory of the surface, or a module")
     rg.add_argument("--as", dest="as_name", help="NAME for something no module stands for")
     rg.add_argument("--surface", help="another surface than the game's own (the lab)")
-    df = sub.add_parser("diff", description="3.1: the diff over a placement's area (or an area), "
+    df = sub.add_parser("diff", description="the diff over a placement's area (or an area), "
                         "headed by the placement")
     df.add_argument("game")
     df.add_argument("what", nargs="?", help="PLACEMENT_ID or X0,Y0,X1,Y1; left out: the "
@@ -3475,7 +3474,7 @@ def main(argv=None):
     df.add_argument("--yes", action="store_true")
     df.add_argument("--surface", help="for an area: another surface than the game's own (a "
                     "placement id brings its own)")
-    pls = sub.add_parser("placements", description="3.1: the registry of what was pasted")
+    pls = sub.add_parser("placements", description="the registry of what was pasted")
     pls.add_argument("game")
     ch = sub.add_parser("chat")
     ch.add_argument("game")
@@ -3506,7 +3505,7 @@ def main(argv=None):
     rq.add_argument("--name", default="", metavar="ENTITY", help="the entity's prototype there")
     rq.add_argument("--inventory", default="", metavar="NAME",
                     help="a defines.inventory name (default: the one its kind takes ITEM in)")
-    ins = sub.add_parser("inspect", description="exp10: what stands in an area, one line per "
+    ins = sub.add_parser("inspect", description="what stands in an area, one line per "
                          "entity as the game has it now (recipe, state, contents, lanes, hands, "
                          "requests, ghosts and what they ask for); --count a census, --ghosts "
                          "the ghosts against the network's stock. Reads only.")
@@ -3529,7 +3528,7 @@ def main(argv=None):
     ins.add_argument("--room", default="", metavar="WxH", help="free WxH rectangles in the "
                      "area: roboport reach and the nearest pole (needs an area)")
     ins.add_argument("--step", type=int, default=2, help="--room's scan step in tiles")
-    wk = sub.add_parser("walk", description="the net walker, world mode (fkcore.walk, PLAN-3.0 3f)")
+    wk = sub.add_parser("walk", description="the net walker, world mode (fkcore.walk)")
     wk.add_argument("game")
     wk.add_argument("what", help="X,Y (a machine or belt there), an entity key, a net (n7), "
                     "or X0,Y0,X1,Y1 (every net in the area)")
@@ -3548,7 +3547,7 @@ def main(argv=None):
     cp.add_argument("what", nargs="?", help="slot: the NAME of a module built alone (--surface; "
                     "`lab` is slot --surface lab); world: X0,Y0,X1,Y1; design: [FACTORY/]INST")
     cp.add_argument("--to", help="the file (default captured/<what>.json, in GAME_DIR)")
-    cp.add_argument("--from", dest="frm", help="3.1: a placement id or X0,Y0,X1,Y1: the selection "
+    cp.add_argument("--from", dest="frm", help="a placement id or X0,Y0,X1,Y1: the selection "
                     "as source, anchored where it stands (fkcore.placements)")
     cp.add_argument("--into", help="--from: the file (default captured/<id>.json)")
     cp.add_argument("--names", action="store_true", help="--from: list every machine name")
@@ -3611,8 +3610,8 @@ def main(argv=None):
     rt.add_argument("--name", default="map")
     rt.add_argument("--replace", action="store_true")
     rt.add_argument("--entities", action="store_true",
-                    help="3.1: standing entities the design does not own become blocked tiles")
-    rb = sub.add_parser("robots", description="3.1: the roboports standing on the surface against "
+                    help="standing entities the design does not own become blocked tiles")
+    rb = sub.add_parser("robots", description="the roboports standing on the surface against "
                         "the design's logistic chests: coverage, redundancy, a minimal set (a free "
                         "read; nothing in the world or the design changes)")
     rb.add_argument("game")
@@ -3975,7 +3974,12 @@ def _routed_rates(a, flat, model, cat):
         hand = hand or int(saved.get("hand", 1))
         bulk = bulk or int(saved.get("bulk_hand", 1))
     r_ = routed.solve(flat, lay, cat, model, hand=hand, bulk_hand=bulk)
-    lines, checks = routed.report(r_)
+    from . import steps as stepsmod
+    try:
+        table = stepsmod.asks(flat, cat)       # 5.0.26: port rows off their edge belts
+    except Exception:                          # a view the table can't be worked for: as before
+        table = None
+    lines, checks = routed.report(r_, None, table, cat)
     print(f"\n{lines[0]}; on {os.path.basename(path)} as last laid out")
     print("\n".join(lines[1:]))
     if checks:

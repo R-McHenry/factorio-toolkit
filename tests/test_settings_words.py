@@ -99,8 +99,8 @@ class GrammarTest(unittest.TestCase):
         # 12-08: lanes, branch, width, tier, effort and would were the climb's
         for bad, says in (("width auto", "own line's `width N`"),
                           ("tier red", "`tier` step"),
-                          ("effort 5", "nothing climbs"),
-                          ("would", "nothing climbs"),
+                          ("effort 5", "effort: no such setting: a route is laid under"),
+                          ("would", "would: no such setting: a route is laid under"),
                           ("lanes L", "`lane L`"),
                           ("accept tier", "`tier` step"),
                           ("far maybe", "far takes auto, off or last"),

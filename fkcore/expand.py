@@ -1269,7 +1269,7 @@ def _on_patch(flat, lay, path, cat, ground):
     inst = flat.insts[path]
     res = inst.hints["patch"]
     if _core(inst) != "MinerRow":
-        return None, f"{path}: @patch places MinerRow rows only in V1; give it an @(x, y) hint", \
+        return None, f"{path}: @patch places MinerRow rows only; give it an @(x, y) hint", \
             None, None, {}
     mines = _params(inst).get("resource")
     if mines != res:

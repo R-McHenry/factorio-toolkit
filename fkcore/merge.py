@@ -178,7 +178,7 @@ def merge(game, names, into) -> Change:
         if n not in sf.places:
             raise MergeError(f"{n} is not placed on {sf.name}")
         if sf.places[n].rot:
-            raise MergeError(f"{n}'s plot is turned (rot {sf.places[n].rot}); V1 merges rot 0 only")
+            raise MergeError(f"{n}'s plot is turned (rot {sf.places[n].rot}); merge takes unturned plots only")
     if into in sf.places and into not in names:
         raise MergeError(f"{into} is already placed; insert into it instead")
     ps = [sf.places[n] for n in names]
@@ -385,7 +385,7 @@ def net_to_chests(game, factory, net, provider, requester) -> Change:
     holders_d = {r.parts[0] for r in target.drivers if len(r.parts) > 1}
     holders_c = {r.parts[0] for r in target.consumers if len(r.parts) > 1}
     if len(holders_d) != 1 or len(holders_c) != 1:
-        raise MergeError("V1 puts each chest into the one sub-module its endpoints are in")
+        raise MergeError("merge puts each chest into the one sub-module its endpoints are in")
     dh, ch = holders_d.pop(), holders_c.pop()
     dmod = next(i.kind for i in f.body.insts if i.name == dh)
     cmod = next(i.kind for i in f.body.insts if i.name == ch)

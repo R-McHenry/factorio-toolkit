@@ -115,9 +115,8 @@ with the starter base still running beside it until the new one carries the load
   tile inside the cell can reach is unpowered there; move it into the parent, or leave the pole's
   tile free. Fluids too: a chemical plant and a refinery take their fluids on their short sides,
   so a stacked fluid cell runs its pipe straight through, past the plant.
-- **A column of fluid cells is a sealed unit like any other** (3.1.4): the megabelt's oil river
-  compiled nothing until its refinery, cracking and lubricant columns were restacked as sealed
-  modules; then each column routed once and every twin took the first one's pipes.
+- **A column of fluid cells is a sealed unit like any other:** each refinery, cracking or
+  lubricant column routes once, and every twin takes the first one's pipes.
 - A sealed module's inside routes once: the build (or `fk compile MODULE`) stores it in the one
   compile store, and every later build, copy or move lays the stored inside, a lab build's
   included (TOOLKIT.md, "Sealed modules compile once").
