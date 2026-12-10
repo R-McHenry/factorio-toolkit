@@ -1829,7 +1829,9 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
 
     **Classes** (SPEC J3, J4) of a net that is short: ``design-bound`` only on a stated bound,
     which is here: a consumer asked more than the net's drivers supply by their own figures, or
-    a port whose lanes as laid carry less than its figure, or a fluid net with a pipe segment
+    a port whose lanes carry less than its figure even at the top belt tier (one they would carry
+    at a tier the ``tier --allow`` word of ``capped`` leaves out is limited by that setting,
+    5.0.28), or a fluid net with a pipe segment
     too long to move fluid without a pump ("needs a pump", SPEC N5). A seed in the way is not
     looked for yet. Else ``limited-by-setting`` when ``capped`` names any, else
     ``unresolved``. ``capped`` is read only after the stated bounds, so no setting makes a
@@ -1963,7 +1965,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
                         f"its consumers carry {got:.3g}/s of {tot.total:.3g}/s together")
                 cls, why = _shortfall_class(tot, short, nodes, res, _caps_that_bind(
                     capped, name, layout, lg, runs, carried) + tuple(
-                    (settings or {}).get(name, ())), what)
+                    (settings or {}).get(name, ())), what, lg, cat, capped)
         nets[name] = JudgeNet(name, status, cls, why, tot.total, got)
         if status != "complete":
             code = {"not-routed": "not-routed", "leaking": "leak"}.get(status, cls)
@@ -2072,22 +2074,77 @@ def _caps_that_bind(capped, net, lay, lg, runs, carried):
     return tuple(w for w in capped if w not in kinds or kinds[w] in full)
 
 
-def _shortfall_class(tot, short, nodes, res, capped, what):
-    """(class, why) of a short net (SPEC J3): the stated bounds first, the settings after."""
+def _port_cap_at(res, lg, cat, at, tier):
+    """Items/s the lane nodes ``at`` of a port carry with their belts at ``tier`` (one of
+    ``tiers.TIERS``; None: as laid). A node whose belt is no tier of ``tiers.FAMILY`` (a modded
+    belt) keeps its own figure."""
+    from . import tiers as tiersmod
+    cap = 0.0
+    for n in at:
+        c = res.cap.get(n, float("inf"))
+        node = lg.nodes.get(n) if lg is not None else None
+        name = node.tier if node is not None else ""
+        if tier is not None and name in tiersmod._INDEX and cat is not None:
+            kind, _i = tiersmod._INDEX[name]
+            c *= (lanesmod.lane_rate(cat, tiersmod.FAMILY[kind][tiersmod.TIERS.index(tier)])
+                  / lanesmod.lane_rate(cat, name))
+        cap += c
+    return cap
+
+
+def _tier_allowed(words):
+    """(the ``tier --allow`` word of ``words``, the tiers it allows) or (None, every tier)."""
+    from . import tiers as tiersmod
+    pre = "tier --allow "
+    for w in words:
+        if w.startswith(pre):
+            return w, [t for t in tiersmod.TIERS if t in w[len(pre):].split(",")] or ["yellow"]
+    return None, list(tiersmod.TIERS)
+
+
+def _shortfall_class(tot, short, nodes, res, capped, what, lg=None, cat=None, allow=()):
+    """(class, why) of a short net (SPEC J3): the stated bounds first, the settings after.
+
+    A port is a stated bound by its lanes (their count, the port's pinned lane or pair) at the
+    top belt tier: one whose lanes would carry its figure at a tier the ``tier --allow`` word of
+    ``allow`` (the judge's settings, every word) leaves out is limited by that setting (5.0.28:
+    it read design-bound at the tier its belt was laid with). ``lg``, ``cat``: the lane graph and
+    catalog the tiers are read with; without them the port is read as laid."""
+    from . import tiers as tiersmod
     tol = ASK_TOLERANCE
     for x in short:
         sup = tot.items[x.item][0] if x.item in tot.items else tot.supply
         if x.role == "consumer" and sup is not None and sup < x.asked * tol - 1e-9:
             return "design-bound", (f"{what}: the net's drivers supply {sup:.3g}/s "
                                     f"{x.item} and {x.end} asks {x.asked:.3g}/s")
+    word, allowed = _tier_allowed(allow)
+    # the top tier the catalog has (a catalog without Space Age has no turbo belt)
+    top = next((t for i, t in reversed(list(enumerate(tiersmod.TIERS)))
+                if cat.has_entity(tiersmod.FAMILY["transport-belt"][i])), None) \
+        if lg is not None and cat is not None else None
+    by_tier = []
     for x in short:
         at = nodes.get((x.net, x.end, x.role, x.item), [])
-        if at and at[0][1] in ("L", "R"):
-            cap = sum(res.cap.get(n, float("inf")) for n in at)
-            if cap < x.asked * tol - 1e-9:
-                return "design-bound", (f"{what}: port {x.end} carries {cap:.3g}/s as laid "
-                                        f"({len(at)} lane{'s' if len(at) != 1 else ''}) and is "
-                                        f"asked {x.asked:.3g}/s")
+        if not at or at[0][1] not in ("L", "R"):
+            continue
+        cap = _port_cap_at(res, lg, cat, at, None)
+        if cap >= x.asked * tol - 1e-9:
+            continue
+        lanes = f"{len(at)} lane{'s' if len(at) != 1 else ''}"
+        most = _port_cap_at(res, lg, cat, at, top) if top else cap
+        if most < x.asked * tol - 1e-9:
+            return "design-bound", (f"{what}: port {x.end} carries {cap:.3g}/s as laid "
+                                    f"({lanes}" + (f", {most:.3g}/s at {top}" if top else "")
+                                    + f") and is asked {x.asked:.3g}/s")
+        need = next(t for t in tiersmod.TIERS[:tiersmod.TIERS.index(top) + 1]
+                    if _port_cap_at(res, lg, cat, at, t) >= x.asked * tol - 1e-9)
+        if word is not None and need not in allowed:
+            by_tier.append(f"port {x.end} carries {cap:.3g}/s as laid ({lanes}) and is asked "
+                           f"{x.asked:.3g}/s, which its lanes carry at {need}")
+    if by_tier:
+        words = [word] + [c for c in capped if c != word]
+        return "limited-by-setting", (f"{what}: {by_tier[0]}; the settings cap it: "
+                                      f"{', '.join(words)}")
     if capped:
         if all(c.startswith("accepted: ") for c in capped):
             return "limited-by-setting", f"{what}; {', '.join(capped)}"
