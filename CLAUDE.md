@@ -1,12 +1,12 @@
 # v5: the Factorio toolkit (development)
 
-For sessions that work on the toolkit or the player harness. Players don't read this: each run in
-`C:\fk-player\runs\<run>` has its own CLAUDE.md, brief and docs.
+For sessions that work on the toolkit.
 
 ## What is where
 
-- **Specs:** CORE.md (V1) and CORE-V2.md (lanes and throughput).
-- **Rory's decisions:** `..\assessment-20261021\ASSESSMENT.md`, under "Decided with Rory".
+- **The spec:** SPEC.md (the contract) and `..\assessment-20261209\ORIGIN-SPEC.md` (cells,
+  origins and edges). CORE.md and CORE-V2.md are read only for what SPEC.md carries over by
+  reference: the layout format, the invariants, the named-paste rule and the lane physics table.
 - **`fkcore/`:** the core.
 - **`agent/`:** what players get. `prompts/` holds the briefs (lead, worker, single player) and
   `docs/` the player docs.
@@ -39,19 +39,11 @@ A change to the game's rules goes in FAIR-PLAY.md and nowhere else.
   - checks warn, never gate;
   - each tool consumes the previous one's output;
   - power is its own step.
-- **Versioning:** releases are the only version numbers, and the major is the design generation.
-  1.x was V1, 2.0 is V2, buses are 2.1, and 3.0 is the build the player owns (step commands, the design
-  database, each net routed once). A feature keeps a name until it ships. Each release gets a
+- **Versioning:** releases are the only version numbers. A feature keeps a name until it ships. Each release gets a
   `vX.Y` tag and a `docs/RELEASE-X.Y.md`.
 
-## Runs and the game
+## The game
 
-- **Deploys:** the host gets `/home/computah/factorio/fk-v5-<sha>`, never overwritten, and each
-  run pins its own toolkit.
-- **A live run changes through an upgrade** (`kickoff/upgrade_run.py`): toolkit and harness fixes
-  go in at a quiet moment and are reported afterwards.
-- **Check-ins:** take stale constraints out of a run's notes and goal, and give the next step
-  forward.
 - **Game calls:** take 5 s at most, and after a cancelled remote call, kill what it started. The
   host's CPU is shared with the server, so heavy compute stays on the laptop, and toolkit tests
   run on a laptop server (`tools/laptop_server.py`).
