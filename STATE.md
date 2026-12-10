@@ -14,6 +14,8 @@
 - **Against the spec:** layouts and the entity record hold half-cell game centres (the spec:
   cells only), `transform.py` has no callers and placement runs on `frames.py`, and
   `tests\test_contract.py` reads a gap table the spec no longer has.
+- **Remotes:** `origin` is GitHub (`R-McHenry/factorio-toolkit`, public; its `main` is at 3.4.2)
+  and `t7` is the mirror on zybo. Both hold `main` as `temp/spec-rework-20261210`.
 - **Branches with work not on main:**
   - `claude/no-silent-defaults-2` (hands `--allow`, `route --ug any`, `fuel=` as the build's
     choice), written on 5.1.2, before cells;
