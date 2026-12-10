@@ -780,8 +780,11 @@ def _consumers(flat, net):
     return [(key, item) for key, item in flat.nets[net].consumers]
 
 
-def report(r: Routed, factory=None):
-    """-> (report lines, too-thin checks)."""
+def report(r: Routed, factory=None, asks=None, cat=None):
+    """-> (report lines, too-thin checks). ``asks``: the factory's ask table (``steps.asks``)
+    and ``cat``, with which a module port's row reads the belt at its edge (``_port_nodes``) and
+    a net whose consumers ask nothing as routed (starved upstream) shows the table's figure,
+    marked ``*`` (5.0.26)."""
     flat, res, lg = r.flat, r.res, r.lg
     where = f"{factory} " if factory else ""
     head = (f"routed {factory or flat.name} (the lanes and inserters as laid): "
@@ -826,27 +829,71 @@ def report(r: Routed, factory=None):
                                                     else "")))
     lines += ["", f"  {'net':<16} {'item':<26} {'asked/s':>8} {'got/s':>8}  critical connector"]
     checks = []
+    ends = _port_nodes(r, asks, cat)
+    starred = 0
     for net in flat.nets:
         mine = r.nodes_of(net)
         if not mine:
             continue
         cons = _consumers(flat, net)
         for item in flat.nets[net].items:
-            asked = sum(_took(r, k, i, True) for k, i in cons if i == item)
-            got = sum(_took(r, k, i, False) for k, i in cons if i == item)
+            asked = sum(_took(r, k, i, True, ends.get((net, k, i))) for k, i in cons if i == item)
+            got = sum(_took(r, k, i, False, ends.get((net, k, i))) for k, i in cons if i == item)
             ask = "unbounded" if asked == INF else f"{asked:.3f}"
+            row = asks.nets.get(net) if asks is not None else None
+            table = row.items.get(item, (None, None))[1] if row is not None else None
+            if asked <= 1e-9 and table:
+                # nothing asked as routed: its consumers are starved upstream; the design's ask
+                ask, starred = f"{table:.3f}*", starred + 1
             lines.append(f"  {net:<16} {item:<26} {ask:>8} {got:>8.3f}  "
                          + _critical(r, mine))
         checks += _capacity(r, net, mine, where)
+    if starred:
+        lines.append(f"  * the ask table's figure: {starred} net{'s' if starred != 1 else ''} "
+                     "whose consumers ask nothing in the routed solve (a consumer starved "
+                     "upstream, or held by another input, asks nothing there)")
     checks += lane_checks(r, where)
     checks += port_capacity(r, where)
     return lines, checks
 
 
-def _took(r, key, item, asked):
+def _port_nodes(r, asks, cat):
+    """{(net, port key, item): [lane-graph node]} where each consumer row of a module port
+    meets the layout, read as the judge reads it (``steps._end_nodes``: the belt before the
+    frame's edge, ``expand.port_edges``), or the hand standing there. {} without ``asks``."""
+    if asks is None or cat is None or not r.flat.ports:
+        return {}
+    from . import steps as stepsmod
+    rows = [x for x in asks.rows if x.kind == "port" and x.role == "consumer"]
+    if not rows:
+        return {}
+    found = stepsmod._end_nodes(r.flat, r.lay, cat, r.lg,
+                                stepsmod.AskTable(rows, {}, asks.basis))
+    edges = getattr(r.flat, "_port_edges", None) or {}
+    at = None
+    out = {}
+    for x in rows:
+        nodes = found.get((x.net, x.end, x.role, x.item))
+        if not nodes and x.end in edges and not edges[x.end].fluid:
+            # a hand on the tile before the edge (fe_c1: an inserter, no belt): its own node
+            if at is None:
+                at = {(int(float(e.x) // 1), int(float(e.y) // 1)): e.key
+                      for e in r.lay.entities.values()}
+            ent = at.get(tuple(edges[x.end].src))
+            nodes = [(ent, "")] if (ent, "") in r.lg.nodes else None
+        if nodes:
+            out[(x.net, x.end, x.item)] = nodes
+    return out
+
+
+def _took(r, key, item, asked, at=None):
     """What a consumer asked of an item (``asked``), or got, as routed. A bus port, or a literal
     piece's belt, is no machine (the graph holds it as lanes): what crosses its belt, both
-    lanes (what the design asks of it, or the flow)."""
+    lanes (what the design asks of it, or the flow). ``at``: a module port's nodes
+    (``_port_nodes``): what crosses them."""
+    if at:
+        table = (r.need or {}) if asked else r.res.flow
+        return sum(table.get(n, {}).get(item, 0.0) for n in at)
     if r.flat.machines[key].extra.get("port") or (key, "") not in r.lg.nodes:
         table = (r.need or {}) if asked else r.res.flow
         return sum(table.get((key, lane), {}).get(item, 0.0) for lane in ("L", "R"))

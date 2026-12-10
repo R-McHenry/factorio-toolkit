@@ -105,6 +105,22 @@ class OneJudge(_Case):
         self.assertTrue(all(r.met for r in take))
         self.assertAlmostEqual(j.nets["fe"].got, 1.0)          # together: the total
 
+    def test_a_driver_of_a_two_item_net_is_graded_on_its_own_item(self):
+        """5.0.26 (exp10's sci_r/i): a requester of two items at a stated 1/s into two red
+        science machines puts on what they take of each item, 0.2/s, and is met: the bar is
+        its own item's demand, not the net's two items summed (0.4/s)."""
+        text = ("req = Chest<requester, item=\"copper-plate,iron-gear-wheel\", rate=1/s> @(0, 0)\n"
+                "a = AsmRow<n=2, recipe=automation-science-pack> @(8, 0)\n"
+                "out = Chest<provider> @(18, 4)\n"
+                "net i: req -> a\nnet o: a -> out\n")
+        table, j = self.judged(text)
+        self.assertEqual(table.nets["i"].items, {"copper-plate": (1.0, 0.2),
+                                                 "iron-gear-wheel": (1.0, 0.2)})
+        put = [r for r in j.of("i") if r.role == "driver"]
+        self.assertEqual(len(put), 2)
+        self.assertTrue(all(r.met for r in put), put)
+        self.assertEqual(j.nets["i"].status, "complete", j.nets["i"].why)
+
 
 class Classes(_Case):
     """SPEC J3: a shortfall is reported in one of three classes."""
@@ -126,6 +142,15 @@ class Classes(_Case):
         _t, j = self.judged(self.THIN, self.SLOW, capped=["route --hand inserter"])
         self.assertEqual(j.nets["fe"].cls, "limited-by-setting")
         self.assertIn("route --hand inserter", j.nets["fe"].why)
+
+    def test_an_allow_list_counts_where_its_kind_binds(self):
+        """5.0.26: the tier and hands steps' --allow lists are settings the designer chose; a
+        hand list caps a net whose hands are full, a tier list only one whose lanes are."""
+        _t, j = self.judged(self.THIN, self.SLOW, capped=["hands --allow inserter"])
+        self.assertEqual(j.nets["fe"].cls, "limited-by-setting")
+        self.assertIn("hands --allow inserter", j.nets["fe"].why)
+        _t, j = self.judged(self.THIN, self.SLOW, capped=["tier --allow yellow"])
+        self.assertEqual(j.nets["fe"].cls, "unresolved")         # no lane of it is full
 
     def test_a_nets_own_setting_off_or_accepted_is_limited_by_setting_not_design(self):
         """SPEC J3, P2 (12-08): nothing climbs, so a shortfall behind a setting the designer
