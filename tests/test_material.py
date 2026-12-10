@@ -36,7 +36,7 @@ elaborate
 size
 place           --keep pinned
 route           --only stale --effort normal
-tier            minimize
+tier            minimize --allow yellow
 cover robots
 cover power     --pole medium-electric-pole
 floorplan

@@ -344,7 +344,7 @@ class PortLanes(unittest.TestCase):
     def test_an_outer_port_keeps_the_equal_parts(self):
         self.assertFalse([k for k in self.lanes if k[1] == "pmchain/cu_in"])
 
-    def test_a_yellow_belt_short_of_one_lane_reads_short(self):
+    def yellow(self):
         lay = self.lay.copy()
         for k, e in list(lay.entities.items()):
             name = {f"{t}transport-belt": "transport-belt" for t in ("fast-", "express-")}.get(
@@ -353,6 +353,21 @@ class PortLanes(unittest.TestCase):
                 f"{t}splitter": "splitter" for t in ("fast-", "express-")}.get(e.name)
             if name:
                 lay.entities[k] = e.__class__(**{**e.__dict__, "name": name})
+        return lay
+
+    def test_a_port_short_only_by_its_tier_is_the_tier_lists(self):
+        """5.0.28: a port lane that carries its figure at red but was laid yellow is limited by
+        the ``tier --allow`` list, never design-bound (the ladder climbs on it)."""
+        j = steps.judge(self.flat, self.yellow(), CAT, self.table, force=self.force,
+                        capped=("tier --allow yellow",))
+        n = j.nets["pmchain/cu1"]
+        self.assertEqual(n.cls, "limited-by-setting", n.why)
+        self.assertIn("which its lanes carry at red; the settings cap it: tier --allow yellow",
+                      n.why)
+        self.assertEqual(j.verdict.design_bound, 0)
+
+    def test_a_yellow_belt_short_of_one_lane_reads_short(self):
+        lay = self.yellow()
         j = steps.judge(self.flat, lay, CAT, self.table, force=self.force)
         row = next(r for r in j.rows if r.net == "pmchain/cua/0/p" and r.role == "consumer")
         self.assertAlmostEqual(row.got, 7.5, places=3)

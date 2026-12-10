@@ -41,7 +41,7 @@ elaborate
 size
 place           --keep pinned
 route           --only stale --effort normal
-tier            minimize
+tier            minimize --allow yellow
 cover robots
 cover power     --pole medium-electric-pole
 floorplan
@@ -263,8 +263,8 @@ class FlowTest(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(self.dir, "main.fkp")))
 
     def test_a_bad_number_is_a_script_error(self):
-        for line, why in (("tier minimize --red x", "--red needs a whole number"),
-                          ("tier minimize --red", "--red needs a number"),
+        for line, why in (("tier minimize --allow yellow --red x", "--red needs a whole number"),
+                          ("tier minimize --allow yellow --red", "--red needs a number"),
                           ("tier minimize --allow pink", "unknown tier pink"),
                           ("report_rates --hand two", "--hand needs a whole number"),
                           ("report_rates --hand 0", "--hand is at least 1")):
@@ -275,6 +275,15 @@ class FlowTest(unittest.TestCase):
             self.assertIn(why, str(caught.exception))
         with self.assertRaises(flow.FlowError):
             self.build(to="report_rates:2")
+
+    def test_tier_without_allow_lists_the_tiers(self):
+        # 5.0.29: the belt tiers are the build's choice; no allow list is an error, not yellow
+        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("read_surface nauvis\nread_terrain none\nelaborate\nplace\ntier maximize\n")
+        with self.assertRaises(flow.FlowError) as caught:
+            self.build()
+        self.assertIn("tier maximize: allow= is required: the belt tiers this build may use, "
+                      "from yellow, red, blue, turbo", str(caught.exception))
 
     def test_from_diff_replays_the_floorplan(self):
         # the laptop lays out (--to write_layout); the game host applies (--from diff)
