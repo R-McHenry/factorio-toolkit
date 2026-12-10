@@ -15,8 +15,8 @@ module LabCell5 size 11x3 {
   port py_in  : in  utility-science-pack @s10
   port py_out : out utility-science-pack @n10
   stack pa_in -> pa_out, pb_in -> pb_out, py_in -> py_out
-  be = Beacon1 @(0, 0)
-  lab = LabP @(6, 0)
+  be = Beacon1 @(1, 1)
+  lab = LabP @(7, 1)
   net ra items automation-science-pack: pa_in -> lab, pa_out
   net rg items logistic-science-pack:   pa_in -> lab, pa_out
   lanes ra | rg
@@ -77,12 +77,11 @@ module YellowB size 11x3 {
   port y_in   : in  utility-science-pack @n10
   port y_out  : out utility-science-pack @s10
   stack l_in -> l_out, pr_in -> pr_out, y_out -> y_in
-  b = Beacon1 @(0, 0)
-  a = Asm3P<recipe=utility-science-pack, beacons=6> @(6, 0)
+  b = Beacon1 @(1, 1)
+  a = Asm3P<recipe=utility-science-pack, beacons=6> @(7, 1)
   net l: l_in -> a, l_out
   net u items processing-unit:     pr_in -> a, pr_out
   net f items flying-robot-frame:  pr_in -> a, pr_out
   lanes u | f
   net y: y_in, a -> y_out
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

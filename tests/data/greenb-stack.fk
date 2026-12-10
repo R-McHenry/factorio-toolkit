@@ -10,10 +10,10 @@ module GreenB size 10x7 {
   port g_in   : in  electronic-circuit @n9
   port g_out  : out electronic-circuit @s9
   stack in_in -> in_out, g_out -> g_in
-  b1 = Beacon @(0, 0)
-  b2 = Beacon @(0, 3)
-  c = Asm3<recipe=copper-cable> @(5, 0)
-  g = Asm3<recipe=electronic-circuit> @(5, 4)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 4)
+  c = Asm3<recipe=copper-cable> @(6, 1)
+  g = Asm3<recipe=electronic-circuit> @(6, 5)
   net cu items copper-plate: in_in -> c, in_out
   net fe items iron-plate:   in_in -> g, in_out
   lanes cu | fe
@@ -29,4 +29,3 @@ box   = Chest<provider, limit=8>                         @(13, 32)
 net cup: cu -> green.in_in
 net fep: fe -> green.in_in
 net g:   green.g_out -> box
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

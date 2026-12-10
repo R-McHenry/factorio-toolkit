@@ -11,12 +11,12 @@ module RedSciB size 10x11 {
   port r_in   : in  automation-science-pack @n9
   port r_out  : out automation-science-pack @s9
   stack in_in -> in_out, r_out -> r_in
-  b1 = Beacon @(0, 0)
-  b2 = Beacon @(0, 4)
-  b3 = Beacon @(0, 8)
-  p1 = Asm3<recipe=automation-science-pack> @(5, 0)
-  g  = Asm3<recipe=iron-gear-wheel>         @(5, 4)
-  p2 = Asm3<recipe=automation-science-pack> @(5, 8)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 5)
+  b3 = Beacon @(1, 9)
+  p1 = Asm3<recipe=automation-science-pack> @(6, 1)
+  g  = Asm3<recipe=iron-gear-wheel>         @(6, 5)
+  p2 = Asm3<recipe=automation-science-pack> @(6, 9)
   net fe items iron-plate:   in_in -> g, in_out
   net cu items copper-plate: in_in -> p1, p2, in_out
   lanes fe | cu
@@ -32,8 +32,8 @@ module Asm2B<recipe, a, b, out> size 11x4 {
   port o_in   : in  $out @n10
   port o_out  : out $out @s10
   stack ab_in -> ab_out, o_out -> o_in
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=$recipe> @(5, 3, rot 3)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=$recipe> @(6, 1, rot 3)
   net x items $a: ab_in -> u, ab_out
   net y items $b: ab_in -> u, ab_out
   lanes x | y
@@ -47,8 +47,8 @@ module Asm1B<recipe, a, out> size 11x4 {
   port o_in   : in  $out @n10
   port o_out  : out $out @s10
   stack ab_in -> ab_out, o_out -> o_in
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=$recipe> @(5, 3, rot 3)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=$recipe> @(6, 1, rot 3)
   net x: ab_in -> u, ab_out
   net o: o_in, u -> o_out
 }
@@ -62,8 +62,8 @@ module Asm3B<recipe, a, b, c, out> size 11x4 {
   port o_in   : in  $out @n10
   port o_out  : out $out @s10
   stack ab_in -> ab_out, c_in -> c_out, o_out -> o_in
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=$recipe> @(5, 3, rot 3)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=$recipe> @(6, 1, rot 3)
   net x items $a: ab_in -> u, ab_out
   net y items $b: ab_in -> u, ab_out
   lanes x | y
@@ -79,10 +79,10 @@ module TbB size 10x7 {
   port t_in   : in  transport-belt @n9
   port t_out  : out transport-belt @s9
   stack in_in -> in_out, t_out -> t_in
-  b1 = Beacon @(0, 0)
-  b2 = Beacon @(0, 3)
-  g = Asm3<recipe=iron-gear-wheel> @(5, 0)
-  t = Asm3<recipe=transport-belt>  @(5, 4)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 4)
+  g = Asm3<recipe=iron-gear-wheel> @(6, 1)
+  t = Asm3<recipe=transport-belt>  @(6, 5)
   net fe: in_in -> g, t, in_out
   net k: g -> t
   net o: t_in, t -> t_out
@@ -98,8 +98,8 @@ module LabB size 11x4 {
   port y_in   : in  utility-science-pack | utility-science-pack      @s10
   port y_out  : out utility-science-pack | utility-science-pack      @n10
   stack rg_in -> rg_out, bp_in -> bp_out, y_in -> y_out
-  b = Beacon @(0, 0)
-  l = Lab @(5, 0)
+  b = Beacon @(1, 1)
+  l = Lab @(6, 1)
   net r items automation-science-pack: rg_in -> l, rg_out
   net g items logistic-science-pack:   rg_in -> l, rg_out
   lanes r | g
@@ -117,14 +117,13 @@ module InsB size 10x7 {
   port i_in   : in  inserter @n9
   port i_out  : out inserter @s9
   stack in_in -> in_out, i_out -> i_in
-  b1 = Beacon @(0, 0)
-  b2 = Beacon @(0, 3)
-  g = Asm3<recipe=iron-gear-wheel> @(5, 0)
-  i = Asm3<recipe=inserter>        @(5, 4)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 4)
+  g = Asm3<recipe=iron-gear-wheel> @(6, 1)
+  i = Asm3<recipe=inserter>        @(6, 5)
   net fe items iron-plate:         in_in -> g, i, in_out
   net c  items electronic-circuit: in_in -> i, in_out
   lanes fe | c
   net k: g -> i
   net o: i_in, i -> i_out
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

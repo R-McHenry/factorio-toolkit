@@ -10,7 +10,7 @@ module FurnaceCell<plate, ore> size 7x3 {
   port pl_in   : in  $plate @n6
   port pl_out  : out $plate @s6
   stack ore_in -> ore_out, pl_out -> pl_in
-  f = Furnace<recipe=$plate, machine=electric-furnace> @(2, 0)
+  f = Furnace<recipe=$plate, machine=electric-furnace> @(3, 1)
   net o: ore_in -> f, ore_out
   net p: pl_in, f -> pl_out
 }
@@ -22,7 +22,7 @@ module AsmCell<recipe, ins, out> size 7x3 {
   port o_in   : in  $out @n6
   port o_out  : out $out @s6
   stack i_in -> i_out, o_out -> o_in
-  a = Assembler<recipe=$recipe> @(2, 0)
+  a = Assembler<recipe=$recipe> @(3, 1)
   net i items $ins split: i_in -> a, i_out
   net o: o_in, a -> o_out
 }

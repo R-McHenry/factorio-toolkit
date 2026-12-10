@@ -29,7 +29,7 @@ module PlasticN size 10x3 {
   port c_in    : in  coal          @n6
   port c_out   : out coal          @s6
   stack gas_out -> gas_in, p_out -> p_in, c_out -> c_in
-  plant = Plastics @(1, 3, rot 3)
+  plant = Plastics @(2, 1, rot 3)
   pole = Pole @(4, 1)
   net g: gas_in -> plant, gas_out
   net c: c_in -> plant, c_out
@@ -53,13 +53,13 @@ PIPES = """
 module WaterCell size 10x6 {
   port w_in  : in  water @w2
   port w_out : out water @e2
-  b = Boiler @(3, 1)
+  b = Boiler @(4, 2)
   net w: w_in -> b, w_out
 }
 pump = OffshorePump<rate=1200/s> @(0, 12)
 wa = WaterCell @(4, 0)
 wb = WaterCell @(16, 0)
-sink = Boiler @(30, 1)
+sink = Boiler @(31, 2)
 net w0: pump -> wa.w_in
 net w1: wa.w_out -> wb.w_in
 net w2: wb.w_out -> sink

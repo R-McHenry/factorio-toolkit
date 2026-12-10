@@ -99,7 +99,7 @@ class StandingPipesTest(unittest.TestCase):
         self.assertFalse(hasattr(fluid_route, "_STANDING"))
 
     def test_the_module_routes_whole_with_the_refinery_two_tiles_up(self):
-        flat, lay = build("oil7b.fk", lambda s: s.replace("@(8, 13)", "@(8, 11)"))
+        flat, lay = build("oil7b.fk", lambda s: s.replace("@(10, 15)", "@(10, 13)"))
         tiles, standing, hot = ground(lay)
         r = route.route_layout(flat, lay, CAT, blocked=tiles, standing=standing)
         self.assertEqual(r.failed, {})

@@ -109,7 +109,7 @@ module PCell size 12x8 {
   port pk_in : in  automation-science-pack @e1
   port pk_out: out automation-science-pack @w1
   stack b_in -> b_out, pk_out -> pk_in
-  a = Assembler<recipe=iron-gear-wheel> @(4, 3)
+  a = Assembler<recipe=iron-gear-wheel> @(5, 4)
   r = Chest<infinity, item=automation-science-pack, rate=1/s> @(8, 3)
   net fe: b_in -> a, b_out
   net red: pk_in, r -> pk_out

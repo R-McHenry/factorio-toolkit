@@ -17,8 +17,8 @@ CAT = Catalog.load()
 
 MALL = """module M size 30x14 {
   port fe_in : in iron-plate @w5
-  ga = Assembler<recipe=iron-gear-wheel> @(4, 1)
-  gb = Assembler<recipe=iron-gear-wheel> @(10, 1)
+  ga = Assembler<recipe=iron-gear-wheel> @(5, 2)
+  gb = Assembler<recipe=iron-gear-wheel> @(11, 2)
   box = Chest<provider, limit=4> @(20, 2)
   net fe: fe_in -> ga
   net g: ga, gb -> box
@@ -29,10 +29,10 @@ net feed: src -> m.fe_in
 """
 
 OIL = """module Oil size 26x30 {
-  pj1  = Pumpjack                                   @(7, 25)
-  pj3  = Pumpjack                                   @(17, 25)
-  ref  = Refinery<recipe=basic-oil-processing>      @(10, 13)
-  plas = ChemPlant<recipe=plastic-bar>              @(11, 3)
+  pj1  = Pumpjack                                   @(8, 26)
+  pj3  = Pumpjack                                   @(18, 26)
+  ref  = Refinery<recipe=basic-oil-processing>      @(12, 15)
+  plas = ChemPlant<recipe=plastic-bar>              @(12, 4)
   cq   = Chest<requester, item=coal, request=20>    @(7, 4)
   pbx  = Chest<storage>                             @(18, 4)
   net crude: pj1, pj3 -> ref

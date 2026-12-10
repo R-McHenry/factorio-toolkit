@@ -205,7 +205,7 @@ class RoutedTest(unittest.TestCase):
 CELL = """
 module Gears size 20x10 {{
   c = Chest<requester, item=iron-plate, rate=1> @(1, 2)
-  a = Assembler<recipe=iron-gear-wheel> @(8, 1)
+  a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(18, 5)
   net fe{fe}: c -> a
   net g: a -> b

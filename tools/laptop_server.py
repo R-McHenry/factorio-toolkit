@@ -2278,10 +2278,10 @@ def check_fluidports(seconds=60):
 PAIR_FK = """
 power a: cover all
 power b: cover b1, b2
-a1 = Assembler<recipe=iron-gear-wheel> @(0, 1)
-a2 = Assembler<recipe=iron-gear-wheel> @(0, 6)
-b1 = Assembler<recipe=iron-gear-wheel> @(10, 1)
-b2 = Assembler<recipe=iron-gear-wheel> @(10, 6)
+a1 = Assembler<recipe=iron-gear-wheel> @(1, 2)
+a2 = Assembler<recipe=iron-gear-wheel> @(1, 7)
+b1 = Assembler<recipe=iron-gear-wheel> @(11, 2)
+b2 = Assembler<recipe=iron-gear-wheel> @(11, 7)
 """
 _DOMAIN_BASE = """
 local s, f = game.get_surface('lab'), game.forces['lab']
@@ -2416,16 +2416,16 @@ signal A = signal-A
 signal S = signal-S
 power main: cover all
 power shed: cover r1, r2
-acc   = Accumulator<read=A> @(2, 2)
-acc2  = Accumulator @(2, 5)
-latch = Decider<if="green.A < 20 or (red.S > 0 and green.A < 80)", out="S=1"> @(6, 2)
+acc   = Accumulator<read=A> @(3, 3)
+acc2  = Accumulator @(3, 6)
+latch = Decider<if="green.A < 20 or (red.S > 0 and green.A < 80)", out="S=1"> @(6, 3)
 wire level green: acc -> latch.in
 wire hold  red:   latch.out -> latch.in
-sw = PowerSwitch @(10, 2) when hold.S = 0
+sw = PowerSwitch @(11, 3) when hold.S = 0
 copper feed: main -> sw.left
 copper load: sw.right -> shed
-r1 = Entity<name=radar> @(20, 1)
-r2 = Entity<name=radar> @(20, 5)
+r1 = Entity<name=radar> @(21, 2)
+r2 = Entity<name=radar> @(21, 6)
 """
 
 

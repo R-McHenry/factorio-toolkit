@@ -38,7 +38,7 @@ CELLS = os.path.join(os.path.dirname(__file__), "..", "kickoff", "template", "ga
 SRC = """import FurnaceCell from "cells.fk"
 module Gears size 12x8 {
   port fe : in iron-plate @w2
-  g1 = Assembler<recipe=iron-gear-wheel> @(2, 1)
+  g1 = Assembler<recipe=iron-gear-wheel> @(3, 2)
   box = Chest<provider, limit=10> @(8, 2)
   net fe: fe -> g1
   net g: g1 -> box

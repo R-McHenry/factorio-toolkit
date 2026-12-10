@@ -11,8 +11,8 @@ module FurnS<plate, ore> size 10x3 {
   port pl_in   : in  $plate @n9
   port pl_out  : out $plate @s9
   stack ore_in -> ore_out, pl_in -> pl_out
-  b = Beacon1 @(0, 0)
-  f = EFurnP<recipe=$plate> @(5, 0)
+  b = Beacon1 @(1, 1)
+  f = EFurnP<recipe=$plate> @(6, 1)
   net o: ore_in -> f, ore_out
   net p: pl_in, f -> pl_out
 }
@@ -24,22 +24,22 @@ module SpringS<plate=iron-plate, ore=iron-ore> size 27x40 {
   port pb  : out $plate @s20
   a  = Stack<cell=FurnS, n=10, plate=$plate, ore=$ore> @(1, 6)
   b  = Stack<cell=FurnS, n=10, plate=$plate, ore=$ore> @(11, 6)
-  cap0 = Beacon1 @(21, 6)
-  cap1 = Beacon1 @(21, 9)
-  cap2 = Beacon1 @(21, 12)
-  cap3 = Beacon1 @(21, 15)
-  cap4 = Beacon1 @(21, 18)
-  cap5 = Beacon1 @(21, 21)
-  cap6 = Beacon1 @(21, 24)
-  cap7 = Beacon1 @(21, 27)
-  cap8 = Beacon1 @(21, 30)
-  cap9 = Beacon1 @(21, 33)
-  top0 = Beacon1 @(1, 3)
-  bot0 = Beacon1 @(1, 36)
-  top1 = Beacon1 @(11, 3)
-  bot1 = Beacon1 @(11, 36)
-  top2 = Beacon1 @(21, 3)
-  bot2 = Beacon1 @(21, 36)
+  cap0 = Beacon1 @(22, 7)
+  cap1 = Beacon1 @(22, 10)
+  cap2 = Beacon1 @(22, 13)
+  cap3 = Beacon1 @(22, 16)
+  cap4 = Beacon1 @(22, 19)
+  cap5 = Beacon1 @(22, 22)
+  cap6 = Beacon1 @(22, 25)
+  cap7 = Beacon1 @(22, 28)
+  cap8 = Beacon1 @(22, 31)
+  cap9 = Beacon1 @(22, 34)
+  top0 = Beacon1 @(2, 4)
+  bot0 = Beacon1 @(2, 37)
+  top1 = Beacon1 @(12, 4)
+  bot1 = Beacon1 @(12, 37)
+  top2 = Beacon1 @(22, 4)
+  bot2 = Beacon1 @(22, 37)
   net o: ore -> a.ore_in, b.ore_in
   net pa_: a.pl_out -> pa
   net pb_: b.pl_out -> pb
@@ -52,10 +52,10 @@ module GreenS size 10x7 {
   port g_in   : in  electronic-circuit @n9
   port g_out  : out electronic-circuit @s9
   stack in_in -> in_out, g_in -> g_out
-  b1 = Beacon1 @(0, 0)
-  b2 = Beacon1 @(0, 3)
-  c = Asm3P<recipe=copper-cable> @(5, 0)
-  g = Asm3P<recipe=electronic-circuit> @(5, 4)
+  b1 = Beacon1 @(1, 1)
+  b2 = Beacon1 @(1, 4)
+  c = Asm3P<recipe=copper-cable> @(6, 1)
+  g = Asm3P<recipe=electronic-circuit> @(6, 5)
   net cu items copper-plate: in_in -> c, in_out
   net fe items iron-plate:   in_in -> g, in_out
   lanes cu | fe
@@ -74,8 +74,8 @@ module RedS size 11x3 {
   port r_in   : in  advanced-circuit @n10
   port r_out  : out advanced-circuit @s10
   stack k_in -> k_out, gp_in -> gp_out, r_in -> r_out
-  b = Beacon1 @(0, 0)
-  a = Asm3P<recipe=advanced-circuit> @(5, 0)
+  b = Beacon1 @(1, 1)
+  a = Asm3P<recipe=advanced-circuit> @(6, 1)
   net k: k_in -> a, k_out
   net g items electronic-circuit: gp_in -> a, gp_out
   net p items plastic-bar:        gp_in -> a, gp_out
@@ -87,12 +87,12 @@ module RedS size 11x3 {
 module CableHeadS size 13x7 {
   port cu : in  copper-plate | copper-plate @n3
   port k  : out copper-cable @s9
-  b0 = Beacon1 @(4, 0)
-  b1 = Beacon1 @(7, 0)
-  b2 = Beacon1 @(10, 0)
-  bw = Beacon1 @(0, 3)
-  a  = Asm3P<recipe=copper-cable> @(5, 3)
-  be = Beacon1 @(10, 3)
+  b0 = Beacon1 @(5, 1)
+  b1 = Beacon1 @(8, 1)
+  b2 = Beacon1 @(11, 1)
+  bw = Beacon1 @(1, 4)
+  a  = Asm3P<recipe=copper-cable> @(6, 4)
+  be = Beacon1 @(11, 4)
   net i: cu -> a
   net o: a -> k
 }
@@ -108,8 +108,8 @@ module PUS size 11x4 {
   port u_in     : in  processing-unit @n10
   port u_out    : out processing-unit @s10
   stack gr_in -> gr_out, acid_in -> acid_out, u_in -> u_out
-  b = Beacon1 @(0, 1)
-  a = Asm3P<recipe=processing-unit> @(5, 1)
+  b = Beacon1 @(1, 2)
+  a = Asm3P<recipe=processing-unit> @(6, 2)
   net g items electronic-circuit: gr_in -> a, gr_out
   net r items advanced-circuit:   gr_in -> a, gr_out
   lanes g | r
@@ -125,8 +125,8 @@ module ModS size 10x3 {
   port m_in   : in  productivity-module @n9
   port m_out  : out productivity-module @s9
   stack gr_in -> gr_out, m_in -> m_out
-  b = Beacon1 @(0, 0)
-  a = Asm3<recipe=productivity-module> @(5, 0)
+  b = Beacon1 @(1, 1)
+  a = Asm3<recipe=productivity-module> @(6, 1)
   net g items electronic-circuit: gr_in -> a, gr_out
   net r items advanced-circuit:   gr_in -> a, gr_out
   lanes g | r
@@ -146,26 +146,26 @@ module RimStrip<p1, o1, p2, o2> size 44x40 {
   b = Stack<cell=FurnS, n=10, plate=$p1, ore=$o1> @(11, 6)
   c = Stack<cell=FurnS, n=10, plate=$p2, ore=$o2> @(21, 6)
   d = Stack<cell=FurnS, n=10, plate=$p2, ore=$o2> @(31, 6)
-  cap0 = Beacon1 @(41, 6)
-  cap1 = Beacon1 @(41, 9)
-  cap2 = Beacon1 @(41, 12)
-  cap3 = Beacon1 @(41, 15)
-  cap4 = Beacon1 @(41, 18)
-  cap5 = Beacon1 @(41, 21)
-  cap6 = Beacon1 @(41, 24)
-  cap7 = Beacon1 @(41, 27)
-  cap8 = Beacon1 @(41, 30)
-  cap9 = Beacon1 @(41, 33)
-  top0 = Beacon1 @(1, 3)
-  top1 = Beacon1 @(11, 3)
-  top2 = Beacon1 @(21, 3)
-  top3 = Beacon1 @(31, 3)
-  top4 = Beacon1 @(41, 3)
-  bot0 = Beacon1 @(1, 36)
-  bot1 = Beacon1 @(11, 36)
-  bot2 = Beacon1 @(21, 36)
-  bot3 = Beacon1 @(31, 36)
-  bot4 = Beacon1 @(41, 36)
+  cap0 = Beacon1 @(42, 7)
+  cap1 = Beacon1 @(42, 10)
+  cap2 = Beacon1 @(42, 13)
+  cap3 = Beacon1 @(42, 16)
+  cap4 = Beacon1 @(42, 19)
+  cap5 = Beacon1 @(42, 22)
+  cap6 = Beacon1 @(42, 25)
+  cap7 = Beacon1 @(42, 28)
+  cap8 = Beacon1 @(42, 31)
+  cap9 = Beacon1 @(42, 34)
+  top0 = Beacon1 @(2, 4)
+  top1 = Beacon1 @(12, 4)
+  top2 = Beacon1 @(22, 4)
+  top3 = Beacon1 @(32, 4)
+  top4 = Beacon1 @(42, 4)
+  bot0 = Beacon1 @(2, 37)
+  bot1 = Beacon1 @(12, 37)
+  bot2 = Beacon1 @(22, 37)
+  bot3 = Beacon1 @(32, 37)
+  bot4 = Beacon1 @(42, 37)
   net oa: ore1 -> a.ore_in, b.ore_in
   net ob: ore2 -> c.ore_in, d.ore_in
   net qa: a.pl_out -> q0
@@ -185,18 +185,18 @@ module GroveGroup size 26x35 {
   port g_b  : out electronic-circuit @s20
   a = Stack<cell=GreenS, n=3> @(1, 8)
   b = Stack<cell=GreenS, n=3> @(11, 8)
-  cap0 = Beacon1 @(21, 8)
-  cap1 = Beacon1 @(21, 11)
-  cap2 = Beacon1 @(21, 15)
-  cap3 = Beacon1 @(21, 18)
-  cap4 = Beacon1 @(21, 22)
-  cap5 = Beacon1 @(21, 25)
-  top0 = Beacon1 @(1, 5)
-  top1 = Beacon1 @(11, 5)
-  top2 = Beacon1 @(21, 5)
-  bot0 = Beacon1 @(1, 29)
-  bot1 = Beacon1 @(11, 29)
-  bot2 = Beacon1 @(21, 29)
+  cap0 = Beacon1 @(22, 9)
+  cap1 = Beacon1 @(22, 12)
+  cap2 = Beacon1 @(22, 16)
+  cap3 = Beacon1 @(22, 19)
+  cap4 = Beacon1 @(22, 23)
+  cap5 = Beacon1 @(22, 26)
+  top0 = Beacon1 @(2, 6)
+  top1 = Beacon1 @(12, 6)
+  top2 = Beacon1 @(22, 6)
+  bot0 = Beacon1 @(2, 30)
+  bot1 = Beacon1 @(12, 30)
+  bot2 = Beacon1 @(22, 30)
   net cua items copper-plate: cu_a -> a.in_in
   net fea items iron-plate: fe_a -> a.in_in
   lanes cua | fea
@@ -217,8 +217,8 @@ module RedSm size 11x3 {
   port r_in   : in  advanced-circuit @n0
   port r_out  : out advanced-circuit @s0
   stack k_in -> k_out, gp_in -> gp_out, r_in -> r_out
-  b = Beacon1 @(8, 0)
-  a = Asm3P<recipe=advanced-circuit> @(3, 0)
+  b = Beacon1 @(9, 1)
+  a = Asm3P<recipe=advanced-circuit> @(4, 1)
   net k: k_in -> a, k_out
   net g items electronic-circuit: gp_in -> a, gp_out
   net p items plastic-bar:        gp_in -> a, gp_out
@@ -243,8 +243,8 @@ module RedGroup size 48x46 {
   h1 = CableHeadS @(30, 0)
   c0 = Stack<cell=RedS, n=10> @(14, 10)
   c1 = Stack<cell=RedSm, n=10> @(25, 10)
-  bot0 = Beacon1 @(14, 40)
-  bot1 = Beacon1 @(33, 40)
+  bot0 = Beacon1 @(15, 41)
+  bot1 = Beacon1 @(34, 41)
   net cua: cu0 -> h0.cu
   net cub: cu1 -> h1.cu
   net ka: h0.k -> c0.k_in
@@ -277,19 +277,19 @@ module PUBank size 48x23 {
   c1 = Stack<cell=PUS, n=3> @(12, 6)
   c2 = Stack<cell=PUS, n=3> @(23, 6)
   c3 = Stack<cell=PUS, n=3> @(34, 6)
-  cap0 = Beacon1 @(45, 6)
-  cap1 = Beacon1 @(45, 10)
-  cap2 = Beacon1 @(45, 14)
-  top0 = Beacon1 @(1, 3)
-  top1 = Beacon1 @(12, 3)
-  top2 = Beacon1 @(23, 3)
-  top3 = Beacon1 @(34, 3)
-  top4 = Beacon1 @(45, 3)
-  bot0 = Beacon1 @(1, 18)
-  bot1 = Beacon1 @(12, 18)
-  bot2 = Beacon1 @(23, 18)
-  bot3 = Beacon1 @(34, 18)
-  bot4 = Beacon1 @(45, 18)
+  cap0 = Beacon1 @(46, 7)
+  cap1 = Beacon1 @(46, 11)
+  cap2 = Beacon1 @(46, 15)
+  top0 = Beacon1 @(2, 4)
+  top1 = Beacon1 @(13, 4)
+  top2 = Beacon1 @(24, 4)
+  top3 = Beacon1 @(35, 4)
+  top4 = Beacon1 @(46, 4)
+  bot0 = Beacon1 @(2, 19)
+  bot1 = Beacon1 @(13, 19)
+  bot2 = Beacon1 @(24, 19)
+  bot3 = Beacon1 @(35, 19)
+  bot4 = Beacon1 @(46, 19)
   net g0 items electronic-circuit: gr0 -> c0.gr_in
   net r0 items advanced-circuit:   gr0 -> c0.gr_in
   lanes g0 | r0
@@ -319,19 +319,19 @@ module ModBank size 27x32 {
   port m1  : out productivity-module @s20
   c0 = Stack<cell=ModS, n=7> @(1, 6)
   c1 = Stack<cell=ModS, n=7> @(11, 6)
-  cap0 = Beacon1 @(21, 6)
-  cap1 = Beacon1 @(21, 9)
-  cap2 = Beacon1 @(21, 12)
-  cap3 = Beacon1 @(21, 15)
-  cap4 = Beacon1 @(21, 18)
-  cap5 = Beacon1 @(21, 21)
-  cap6 = Beacon1 @(21, 24)
-  top0 = Beacon1 @(1, 3)
-  top1 = Beacon1 @(11, 3)
-  top2 = Beacon1 @(21, 3)
-  bot0 = Beacon1 @(1, 27)
-  bot1 = Beacon1 @(11, 27)
-  bot2 = Beacon1 @(21, 27)
+  cap0 = Beacon1 @(22, 7)
+  cap1 = Beacon1 @(22, 10)
+  cap2 = Beacon1 @(22, 13)
+  cap3 = Beacon1 @(22, 16)
+  cap4 = Beacon1 @(22, 19)
+  cap5 = Beacon1 @(22, 22)
+  cap6 = Beacon1 @(22, 25)
+  top0 = Beacon1 @(2, 4)
+  top1 = Beacon1 @(12, 4)
+  top2 = Beacon1 @(22, 4)
+  bot0 = Beacon1 @(2, 28)
+  bot1 = Beacon1 @(12, 28)
+  bot2 = Beacon1 @(22, 28)
   net g0 items electronic-circuit: gr0 -> c0.gr_in
   net r0 items advanced-circuit:   gr0 -> c0.gr_in
   lanes g0 | r0

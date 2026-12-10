@@ -587,7 +587,7 @@ class InfinityChestDriverTest(unittest.TestCase):
         cat = Catalog.load()
         f = lang.parse("""
 cu = Chest<infinity, item=copper-plate> @(2, 22)
-cable = Assembler<recipe=copper-cable> @(8, 20)
+cable = Assembler<recipe=copper-cable> @(9, 21)
 box = Chest<provider> @(14, 20)
 net cu: cu -> cable
 net o: cable -> box

@@ -266,7 +266,7 @@ class SeedNotCompletedTest(unittest.TestCase):
         from fkcore import expand, lang, route
         from fkcore.elaborate import elaborate
         src = ("fe = Chest<requester, item=iron-plate, rate=2/s> @(0, 5)\n"
-               "g  = Assembler<recipe=iron-gear-wheel> @(26, 4)\n"
+               "g  = Assembler<recipe=iron-gear-wheel> @(27, 5)\n"
                "net fe_: fe -> g\n")
         f = lang.parse(src, "t.fk")
         flat = elaborate(f, dict(f.modules), CAT, "t")

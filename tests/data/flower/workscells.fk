@@ -17,8 +17,8 @@ module BlueV size 9x6 {
   port e_in   : in  engine-unit | engine-unit @s8
   port e_out  : out engine-unit | engine-unit @n8
   stack p1_in -> p1_out, p2_in -> p2_out, o_out -> o_in, e_in -> e_out
-  bc = Beacon1 @(3, 0)
-  a  = Asm3P<recipe=chemical-science-pack> @(3, 3)
+  bc = Beacon1 @(4, 1)
+  a  = Asm3P<recipe=chemical-science-pack> @(4, 4)
   net ad items advanced-circuit: p1_in -> a, p1_out
   net gr items electronic-circuit: p1_in -> p1_out
   lanes ad | gr
@@ -42,8 +42,8 @@ module FrV size 9x6 {
   port e_in   : in  electric-engine-unit | steel-plate @s8
   port e_out  : out electric-engine-unit | steel-plate @n8
   stack p1_in -> p1_out, p2_in -> p2_out, o_out -> o_in, e_in -> e_out
-  bc = Beacon1 @(3, 0)
-  a  = Asm3P<recipe=flying-robot-frame> @(3, 3)
+  bc = Beacon1 @(4, 1)
+  a  = Asm3P<recipe=flying-robot-frame> @(4, 4)
   net ad items advanced-circuit: p1_in -> p1_out
   net gr items electronic-circuit: p1_in -> a, p1_out
   lanes ad | gr
@@ -69,8 +69,8 @@ module EeV size 9x6 {
   port o_out  : out electric-engine-unit @s8
   port o_in   : in  electric-engine-unit @n8
   stack p1_in -> p1_out, n_in -> n_out, o_out -> o_in, l_in -> l_out
-  bc = Beacon1 @(3, 0)
-  a  = Asm3P<recipe=electric-engine-unit> @(6, 3, rot 1)
+  bc = Beacon1 @(4, 1)
+  a  = Asm3P<recipe=electric-engine-unit> @(4, 4, rot 1)
   net ad items advanced-circuit: p1_in -> p1_out
   net gr items electronic-circuit: p1_in -> a, p1_out
   lanes ad | gr
@@ -91,7 +91,7 @@ module EngD size 8x3 {
   port r_in   : in  engine-unit @n7
   port r_out  : out engine-unit @s7
   stack k_in -> k_out, sg_in -> sg_out, r_in -> r_out
-  a = Asm3P<recipe=engine-unit> @(3, 0)
+  a = Asm3P<recipe=engine-unit> @(4, 1)
   net k items pipe: k_in -> a, k_out
   net st items steel-plate: sg_in -> a, sg_out
   net gr items iron-gear-wheel: sg_in -> a, sg_out
@@ -107,8 +107,8 @@ module PlainB<recipe, ins, outp> size 10x3 {
   port o_in  : in  $outp @n9
   port o_out : out $outp @s9
   stack i_in -> i_out, o_out -> o_in
-  b = Beacon1 @(0, 0)
-  a = Asm3P<recipe=$recipe> @(5, 0)
+  b = Beacon1 @(1, 1)
+  a = Asm3P<recipe=$recipe> @(6, 1)
   net i items $ins: i_in -> a, i_out
   net o items $outp: o_in, a -> o_out
 }
@@ -118,12 +118,12 @@ module PlainCol<recipe, ins, outp> size 16x16 {
   port i : in  $ins | $ins @s4
   port o : out $outp @s10
   c = Stack<cell=PlainB, n=2, recipe=$recipe, ins=$ins, outp=$outp> @(1, 8)
-  cap0 = Beacon1 @(11, 5)
-  cap1 = Beacon1 @(11, 8)
-  top0 = Beacon1 @(1, 2)
-  bot0 = Beacon1 @(1, 11)
-  top1 = Beacon1 @(11, 2)
-  bot1 = Beacon1 @(11, 11)
+  cap0 = Beacon1 @(12, 6)
+  cap1 = Beacon1 @(12, 9)
+  top0 = Beacon1 @(2, 3)
+  bot0 = Beacon1 @(2, 12)
+  top1 = Beacon1 @(12, 3)
+  bot1 = Beacon1 @(12, 12)
   net a items $ins: i -> c.i_in
   net b items $outp: c.o_out -> o
 }
@@ -162,36 +162,36 @@ module EngCol size 16x92 {
   net g items iron-gear-wheel: gr -> c.sg_in
   lanes s | g
   net r_: c.r_out -> r
-  e00 = Beacon1 @(10, 1)
-  e01 = Beacon1 @(10, 4)
-  e02 = Beacon1 @(10, 7)
-  e03 = Beacon1 @(10, 10)
-  e04 = Beacon1 @(10, 13)
-  e05 = Beacon1 @(10, 16)
-  e06 = Beacon1 @(10, 19)
-  e07 = Beacon1 @(10, 22)
-  e08 = Beacon1 @(10, 25)
-  e09 = Beacon1 @(10, 28)
-  e10 = Beacon1 @(10, 31)
-  e11 = Beacon1 @(10, 34)
-  e12 = Beacon1 @(10, 37)
-  e13 = Beacon1 @(10, 40)
-  e14 = Beacon1 @(10, 43)
-  e15 = Beacon1 @(10, 46)
-  e16 = Beacon1 @(10, 49)
-  e17 = Beacon1 @(10, 52)
-  e18 = Beacon1 @(10, 55)
-  e19 = Beacon1 @(10, 58)
-  e20 = Beacon1 @(10, 61)
-  e21 = Beacon1 @(10, 64)
-  e22 = Beacon1 @(10, 67)
-  e23 = Beacon1 @(10, 70)
-  e24 = Beacon1 @(10, 73)
-  e25 = Beacon1 @(10, 76)
-  e26 = Beacon1 @(10, 79)
-  e27 = Beacon1 @(10, 82)
-  e28 = Beacon1 @(10, 85)
-  e29 = Beacon1 @(10, 88)
+  e00 = Beacon1 @(11, 2)
+  e01 = Beacon1 @(11, 5)
+  e02 = Beacon1 @(11, 8)
+  e03 = Beacon1 @(11, 11)
+  e04 = Beacon1 @(11, 14)
+  e05 = Beacon1 @(11, 17)
+  e06 = Beacon1 @(11, 20)
+  e07 = Beacon1 @(11, 23)
+  e08 = Beacon1 @(11, 26)
+  e09 = Beacon1 @(11, 29)
+  e10 = Beacon1 @(11, 32)
+  e11 = Beacon1 @(11, 35)
+  e12 = Beacon1 @(11, 38)
+  e13 = Beacon1 @(11, 41)
+  e14 = Beacon1 @(11, 44)
+  e15 = Beacon1 @(11, 47)
+  e16 = Beacon1 @(11, 50)
+  e17 = Beacon1 @(11, 53)
+  e18 = Beacon1 @(11, 56)
+  e19 = Beacon1 @(11, 59)
+  e20 = Beacon1 @(11, 62)
+  e21 = Beacon1 @(11, 65)
+  e22 = Beacon1 @(11, 68)
+  e23 = Beacon1 @(11, 71)
+  e24 = Beacon1 @(11, 74)
+  e25 = Beacon1 @(11, 77)
+  e26 = Beacon1 @(11, 80)
+  e27 = Beacon1 @(11, 83)
+  e28 = Beacon1 @(11, 86)
+  e29 = Beacon1 @(11, 89)
 }
 
 # Blue science: a column of 18 BlueV cells (~0.242 packs/s each, 2 beacons), 4.35/s.
@@ -201,7 +201,7 @@ module BlueCol size 20x116 {
   port en : in  engine-unit | engine-unit @s13
   port o  : out chemical-science-pack @s12
   c = Stack<cell=BlueV, n=18> @(5, 106)
-  cap = Beacon1 @(8, 112)
+  cap = Beacon1 @(9, 113)
   net ad items advanced-circuit: p1 -> c.p1_in
   net gr items electronic-circuit: p1 -> c.p1_in
   lanes ad | gr
@@ -219,7 +219,7 @@ module FrCol size 20x104 {
   port e  : in  electric-engine-unit | steel-plate @s13
   port o  : out flying-robot-frame @s12
   c = Stack<cell=FrV, n=16> @(5, 94)
-  cap = Beacon1 @(8, 100)
+  cap = Beacon1 @(9, 101)
   net ad items advanced-circuit: p1 -> c.p1_in
   net gr items electronic-circuit: p1 -> c.p1_in
   lanes ad | gr
@@ -239,7 +239,7 @@ module EeCol size 20x50 {
   port lu : in  lubricant @s12
   port o  : out electric-engine-unit @s13
   c = Stack<cell=EeV, n=7> @(5, 40)
-  cap = Beacon1 @(8, 46)
+  cap = Beacon1 @(9, 47)
   net ad items advanced-circuit: p1 -> c.p1_in
   net gr items electronic-circuit: p1 -> c.p1_in
   lanes ad | gr
@@ -257,25 +257,24 @@ module SteelSpring size 27x44 {
   port pb  : out steel-plate @s20
   a  = Stack<cell=FurnB, n=10, plate=steel-plate, ore=iron-plate> @(1, 32)
   b  = Stack<cell=FurnB, n=10, plate=steel-plate, ore=iron-plate> @(11, 32)
-  cap0 = Beacon1 @(21, 5)
-  cap1 = Beacon1 @(21, 8)
-  cap2 = Beacon1 @(21, 11)
-  cap3 = Beacon1 @(21, 14)
-  cap4 = Beacon1 @(21, 17)
-  cap5 = Beacon1 @(21, 20)
-  cap6 = Beacon1 @(21, 23)
-  cap7 = Beacon1 @(21, 26)
-  cap8 = Beacon1 @(21, 29)
-  cap9 = Beacon1 @(21, 32)
-  top0 = Beacon1 @(1, 2)
-  bot0 = Beacon1 @(1, 35)
-  top1 = Beacon1 @(11, 2)
-  bot1 = Beacon1 @(11, 35)
-  top2 = Beacon1 @(21, 2)
-  bot2 = Beacon1 @(21, 35)
+  cap0 = Beacon1 @(22, 6)
+  cap1 = Beacon1 @(22, 9)
+  cap2 = Beacon1 @(22, 12)
+  cap3 = Beacon1 @(22, 15)
+  cap4 = Beacon1 @(22, 18)
+  cap5 = Beacon1 @(22, 21)
+  cap6 = Beacon1 @(22, 24)
+  cap7 = Beacon1 @(22, 27)
+  cap8 = Beacon1 @(22, 30)
+  cap9 = Beacon1 @(22, 33)
+  top0 = Beacon1 @(2, 3)
+  bot0 = Beacon1 @(2, 36)
+  top1 = Beacon1 @(12, 3)
+  bot1 = Beacon1 @(12, 36)
+  top2 = Beacon1 @(22, 3)
+  bot2 = Beacon1 @(22, 36)
   net oa: ora -> a.ore_in
   net ob: orb -> b.ore_in
   net pa_: a.pl_out -> pa
   net pb_: b.pl_out -> pb
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

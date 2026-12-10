@@ -5,9 +5,9 @@
 # Expect: two `no-rate` lines (the chests have no rate=); every net `1 inserter (direct
 # insertion)` in out\route.txt; 6 packs/min on paper, measured 6.00/min in the lab.
 fe   = Chest<requester, item=iron-plate, request=400>   @(0, 0)
-gear = Assembler<recipe=iron-gear-wheel>                 @(2, 0)
-red  = Assembler<recipe=automation-science-pack>         @(6, 0)
-lab1 = Lab                                               @(10, 0)
+gear = Assembler<recipe=iron-gear-wheel>                 @(3, 1)
+red  = Assembler<recipe=automation-science-pack>         @(7, 1)
+lab1 = Lab                                               @(11, 1)
 cu   = Chest<requester, item=copper-plate, request=200>  @(6, 4)
 
 net fe:    fe -> gear

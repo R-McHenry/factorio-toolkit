@@ -59,8 +59,8 @@ net fuel: coal -> smelt
 
 # two products into one chest: nothing is fed, and one belt of two products buys nothing
 TWO_PRODUCTS = """
-a = Assembler<recipe=iron-gear-wheel> @(2, 2)
-b = Assembler<recipe=copper-cable>    @(2, 10)
+a = Assembler<recipe=iron-gear-wheel> @(3, 3)
+b = Assembler<recipe=copper-cable>    @(3, 11)
 c = Chest<provider, limit=4>          @(20, 2)
 net ga: a -> c
 net ca: b -> c

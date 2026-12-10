@@ -17,7 +17,7 @@ CAT = Catalog.load()
 
 SHOP_FK = """\
 fein = Chest<requester, item=iron-plate, rate=1/s> @(0, 5)
-gear = Assembler<recipe=iron-gear-wheel>          @(2, 0)
+gear = Assembler<recipe=iron-gear-wheel>          @(3, 1)
 gb   = Chest<provider>                            @(8, 0)
 net in:  fein -> gear
 net out: gear -> gb

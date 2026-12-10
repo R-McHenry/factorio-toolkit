@@ -181,18 +181,20 @@ _TOKEN = re.compile(r"""
 _NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 _UNITS = {"s": 1.0, "min": 60.0, "h": 3600.0}
 
-#: ``@(x, y, rot r)`` names the origin cell, and the turn is about that cell
-#: (assessment-20261209/ORIGIN-SPEC.md). False only while the one-off rewrite of the repo's own
-#: sources reads them the 5.1.2 way; it goes when that rewrite is done.
-CELL_HINTS = True
-
-
 def cell_hint(x, y, rot):
-    """A placement about an origin cell -> the same placement as the layout code holds it, a turn
+    """``@(x, y, rot r)`` names the origin cell, and the turn is about that cell
+    (assessment-20261209/ORIGIN-SPEC.md). A placement about an origin cell -> the same placement as the layout code holds it, a turn
     about a grid corner: the corner the cell's own top-left corner lands on. A quarter turn about
     the middle of cell (x, y) is one about the corner (x + 1, y), and so on round."""
     dx, dy = ((0, 0), (1, 0), (1, 1), (0, 1))[int(rot) % 4]
     return x + dx, y + dy, rot
+
+
+def hint_cell(x, y, rot):
+    """The inverse of ``cell_hint``: the origin cell to write for a placement the layout code
+    holds."""
+    dx, dy = ((0, 0), (1, 0), (1, 1), (0, 1))[int(rot) % 4]
+    return x - dx, y - dy, rot
 _COVER_KINDS = ("power", "robots")
 _COLOURS = ("red", "green")
 #: a condition's comparators as written in the source (``==`` is ``=``)
@@ -1580,9 +1582,6 @@ class _P:
             self.expect("rot")
             rot = self.number()
         tok = self.expect(")")
-        if not CELL_HINTS:
-            hints["at"] = (x, y, rot)
-            return
         if not all(isinstance(v, int) for v in (x, y, rot)):
             self.err(f"@({x}, {y}, rot {rot}): a placement is a cell, whole numbers only", tok)
         hints["cell"] = (x, y, rot)

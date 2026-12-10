@@ -49,4 +49,3 @@ module RFChain size 150x52 {
   net gr2: g2.g_out -> fr.sg_in
   net out items flying-robot-frame: fr.f_out -> frames
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

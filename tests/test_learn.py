@@ -163,7 +163,7 @@ class MachineTest(unittest.TestCase):
         # ea40044: the base catalog has the foundry's fluid boxes and its built-in +50%
         with mock.patch.dict(os.environ, {"FK_LEARNED": ""}):
             flat, _cat = self.elaborate(
-                "f = Machine<entity=foundry, recipe=casting-iron-gear-wheel> @(0, 0)\n")
+                "f = Machine<entity=foundry, recipe=casting-iron-gear-wheel> @(2, 2)\n")
         m = flat.machines["f/m0"]
         self.assertAlmostEqual(m.makes["iron-gear-wheel"], 6.0)
         self.assertAlmostEqual(m.needs["molten-iron"], 40.0)
@@ -171,7 +171,7 @@ class MachineTest(unittest.TestCase):
     def test_a_learned_foundry_casts_with_its_bonus(self):
         with mock.patch.dict(os.environ, {"FK_LEARNED": FIXTURE}):
             flat, _cat = self.elaborate(
-                "f = Machine<entity=foundry, recipe=casting-iron-gear-wheel> @(0, 0)\n")
+                "f = Machine<entity=foundry, recipe=casting-iron-gear-wheel> @(2, 2)\n")
         m = flat.machines["f/m0"]
         # 4 crafts/s at speed 4, +50% built in: 6 gears/s from 40 molten iron/s
         self.assertAlmostEqual(m.makes["iron-gear-wheel"], 6.0)
@@ -181,7 +181,7 @@ class MachineTest(unittest.TestCase):
         # its burner takes nutrients, not chemical fuel: the default fuel is its own category's
         with mock.patch.dict(os.environ, {"FK_LEARNED": FIXTURE}):
             flat, _cat = self.elaborate(
-                "b = Machine<entity=biochamber, recipe=nutrients-from-spoilage> @(0, 0)\n")
+                "b = Machine<entity=biochamber, recipe=nutrients-from-spoilage> @(1, 1)\n")
             m = flat.machines["b/m0"]
             self.assertAlmostEqual(m.needs["nutrients"], 0.25)    # 500 kW / 2 MJ
             self.assertNotIn("coal", m.needs)
@@ -204,7 +204,7 @@ class MachineTest(unittest.TestCase):
     def test_wrong_category_is_a_check(self):
         with mock.patch.dict(os.environ, {"FK_LEARNED": FIXTURE}):
             flat, _cat = self.elaborate(
-                "r = Machine<entity=recycler, recipe=iron-gear-wheel> @(0, 0)\n")
+                "r = Machine<entity=recycler, recipe=iron-gear-wheel> @(1, 2)\n")
         self.assertEqual([c.code for c in flat.checks if c.code == "wrong-category"],
                          ["wrong-category"])
 

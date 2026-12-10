@@ -463,7 +463,7 @@ class RateOnAnyEnd(_Asks):
     PORTS = ("module Cell size 12x6 {\n"
              "  port i : in iron-plate @w2%s\n"
              "  port o : out iron-gear-wheel @e2%s\n"
-             "  a = Assembler<recipe=iron-gear-wheel> @(4, 1)\n"
+             "  a = Assembler<recipe=iron-gear-wheel> @(5, 2)\n"
              "  net p: i -> a\n  net q: a -> o\n}\n"
              "src = Chest<requester, item=iron-plate, rate=4/s> @(0, 0)\n"
              "c = Cell<> @(6, 0)\n"
@@ -575,8 +575,8 @@ class SplitAndRounding(_Asks):
     def test_rate_and_intermittent_reach_a_split_nets_nets(self):
         flat = self.read(
             'q = Chest<requester, item="iron-plate,copper-plate", rate=9/s> @(5, 5)\n'
-            "n = Assembler<recipe=iron-gear-wheel> @(4, 1)\n"
-            "s = Assembler<recipe=copper-cable> @(4, 7)\n"
+            "n = Assembler<recipe=iron-gear-wheel> @(5, 2)\n"
+            "s = Assembler<recipe=copper-cable> @(5, 8)\n"
             "net all items iron-plate, copper-plate split: q rate=0.5/s -> n, s intermittent\n")
         self.assertEqual(sorted(flat.nets), ["all_copper_plate", "all_iron_plate"])
         t = steps.asks(flat, CAT)

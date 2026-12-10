@@ -24,7 +24,7 @@ RATE = {"inserter": 6 / 7, "long-handed-inserter": 1.2, "fast-inserter": 2.5}
 #: written as an Assembler and its nets
 ONE = """
 q = Chest<requester, item=stone, rate=60> @(2, 11)
-a = Assembler<recipe=landfill> @(14, 10)
+a = Assembler<recipe=landfill> @(15, 11)
 b = Chest<provider, rate=RATE> @(27, 11)
 net st: q -> a
 net lf: a -> b
@@ -34,7 +34,7 @@ MOD = """
 module Fill size 13x13 {
   port s_in : in stone @w6
   port l_out : out landfill @e6
-  a = Assembler<recipe=landfill> @(5, 5)
+  a = Assembler<recipe=landfill> @(6, 6)
   net st: s_in -> a
   net lf: a -> l_out
 }
@@ -458,7 +458,7 @@ class HoweverWrittenTest(_Fresh):
 
 
 #: ONE with a second landfill assembler on both nets
-TWO = (ONE.replace("net st: q -> a", "a2 = Assembler<recipe=landfill> @(14, 20)\nnet st: q -> a, a2")
+TWO = (ONE.replace("net st: q -> a", "a2 = Assembler<recipe=landfill> @(15, 21)\nnet st: q -> a, a2")
        .replace("net lf: a -> b", "net lf: a, a2 -> b"))
 
 

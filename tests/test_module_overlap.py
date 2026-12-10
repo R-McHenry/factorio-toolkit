@@ -14,14 +14,14 @@ CAT = Catalog.load()
 TWO = """
 module PA size 20x10 {
   c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
-  a = Assembler<recipe=iron-gear-wheel> @(8, 1)
+  a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(18, 5)
   net fe: c -> a
   net g: a -> b
 }
 module PB size 20x10 {
   c = Chest<requester, item=iron-plate, rate=1> @(6, 5)
-  a = Assembler<recipe=iron-gear-wheel> @(10, 5)
+  a = Assembler<recipe=iron-gear-wheel> @(11, 6)
   b = Chest<provider> @(16, 5)
   net fe: c -> a
   net g: a -> b
@@ -89,13 +89,13 @@ class OverlapTest(unittest.TestCase):
 module PA size 20x10 {
   port gear : out iron-gear-wheel @e5
   c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
-  a = Assembler<recipe=iron-gear-wheel> @(8, 1)
+  a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   net fe: c -> a
   net g: a -> gear
 }
 module PB size 20x10 {
   c = Chest<requester, item=iron-plate, rate=1> @(6, 5)
-  a = Assembler<recipe=iron-gear-wheel> @(10, 5)
+  a = Assembler<recipe=iron-gear-wheel> @(11, 6)
   b = Chest<provider> @(16, 5)
   net fe: c -> a
   net g: a -> b

@@ -17,4 +17,3 @@ module YelChain size 24x44 {
   net rf: rf_in -> y1.c_in, y2.c_in
   net out items utility-science-pack: y1.o_out, y2.o_out -> yel
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

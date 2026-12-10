@@ -60,4 +60,3 @@ module PUChain size 140x52 {
   set pick.in: filter=processing-unit
   net out items processing-unit: pick -> chips
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

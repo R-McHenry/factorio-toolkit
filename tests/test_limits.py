@@ -123,7 +123,7 @@ class LimitedProductionChecksTest(unittest.TestCase):
             "net plates_in: inbox -> gears", "pipes = AsmRow<n=1, recipe=pipe> @(6, 20)\n"
                                              "net plates_in: inbox -> gears, pipes").replace(
             "net gear:      gears -> box",
-            "eng = Assembler<recipe=engine-unit> @(20, 2)\nnet out: gears, pipes -> eng")
+            "eng = Assembler<recipe=engine-unit> @(21, 3)\nnet out: gears, pipes -> eng")
         self.assertEqual(advice(src), [("CLOG", "net out")])
         self.assertEqual(advice(src.replace("net out:", "net out limited:")), [])
 
@@ -162,7 +162,7 @@ class PlayerPatchesTest(unittest.TestCase):
 
     def test_direct_insertion_by_another_hand(self):
         flat = flat_of("inbox = Chest<requester, item=iron-plate> @(2, 2)\n"
-                       "gear  = Assembler<recipe=iron-gear-wheel> @(4, 1)\n"
+                       "gear  = Assembler<recipe=iron-gear-wheel> @(5, 2)\n"
                        "net plates: inbox -> gear\n")
         lay, _notes = expand.expand_factory(flat, CAT)
         r = route.route_layout(flat, lay, CAT, hand="inserter")

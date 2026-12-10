@@ -5,6 +5,6 @@
 # Run:  fk check robot-feed.fk    fk build
 # Expect: `check robot-feed: 2 machines, 1 nets, 0 check lines`; `routed load: 1 -> 1, 1 inserter
 # (direct insertion)`. A second chest with item="construction-robot" does the same for those.
-port  = Roboport @(0, 0)
+port  = Roboport @(2, 2)
 botin = Chest<requester, item="logistic-robot", request=50, rate=1/s> @(5, 1)
 net load: botin -> port

@@ -7,7 +7,7 @@ chapter of `EXAMPLES.md` that uses it. Learn from the chapters; look things up h
 
 ```
 import FurnaceCell from "cells.fk"
-ore = MinerRow<n=4, resource=iron-ore> @(16, 9, rot 2)                          # 4 drills, turned 180
+ore = MinerRow<n=4, resource=iron-ore> @(15, 8, rot 2)                          # 4 drills, turned 180
 col = Stack<cell=FurnaceCell, n=8, plate=iron-plate, ore=iron-ore> @(10, 12)   # 8 furnaces in a line
 box = Chest<provider, limit=4> @(30, 40)
 net ore_:   ore -> col.ore_in             # the drills' ore goes up the line
@@ -18,7 +18,7 @@ net plates: col.pl_out -> box             # the plates into a provider chest
 
 | statement | snippet | chapter |
 |---|---|---|
-| instance | `name = Kind<param=value, ...> @(x, y)` or `@(x, y, rot r)`: the instance's origin (its (0, 0)) goes at (x, y), inside the factory's plot; `rot` turns it r quarter turns clockwise about that point, so a row or module that grows never moves what stood. A single machine (a chest, a pump, an inserter) turns the same way: its origin is the top-left corner of its footprint facing north, so `p = Pump @(4, 0, rot 1)` covers tiles 2,0 and 3,0 (5.1; before, (x, y) was its top-left tile at every rot, and `fk migrate-frames` rewrites a design written that way). A Literal's origin is its file's (0, 0). An instance without `@` is unplaced (nothing lays it, its nets stay unrouted) until `fk layout` places it and `--write` puts the hint on its line (chapter 9); sealed modules without `@` are placed as territories, each a cell sized to its need | 1, 9 |
+| instance | `name = Kind<param=value, ...> @(x, y)` or `@(x, y, rot r)`: x and y are whole numbers naming a cell (a tile of the factory's plot), and the instance's origin cell (its (0, 0)) goes on that cell; `rot` turns it r quarter turns clockwise about that cell, which stays put, so a row or module that grows never moves what stood. A single machine (a chest, a pump, an assembler) is placed by the cell its centre rounds down to when it faces north: a 3x3 assembler by its middle tile, a 2x2 furnace by the bottom-right of its four, a 1x2 pump by its lower tile. It turns about that cell like everything else, so a machine with an even side moves over by a tile when turned: `f = Machine<machine=stone-furnace, ...> @(5, 5)` covers tiles 4..5 across and 4..5 down, and at `rot 1` it covers 5..6 across and 4..5 down; `p = Pump @(4, 1, rot 1)` covers tiles 4,1 and 5,1. A Literal's origin is its file's (0, 0). An instance without `@` is unplaced (nothing lays it, its nets stay unrouted) until `fk layout` places it and `--write` puts the hint on its line (chapter 9); sealed modules without `@` are placed as territories, each a cell sized to its need | 1, 9 |
 | `@patch(iron-ore)` | `ore = MinerRow<n=4, resource=iron-ore> @patch(iron-ore)`: a miner row on that ore instead of a position (`@patch("iron-ore#2")` for a numbered patch). Every drill's body stands on the ore and no drill's mining area (5x5) reaches another resource; on a mixed patch with no such spot the row goes where the fewest drills do, and those are left out (a drill the game's facts give resource filter slots would be filtered to the row's resource instead; none of the game's drills has any, 2.1.24): the `mixed-patch` check line names them. With `n=auto` the count is what the patch holds. The ore comes from the terrain file the surface names (`terrain patch`, `patch.terrain.json`), never from the world | 3 |
 | `net` | `net NAME: drivers -> consumers`: one belt (or pipe; one lane of a shared belt, `lanes`). A ref names an instance (`gears`), a port (`line.c_in`), a cell's port (`cols[2].pl`, `cols[*].pl`) or a Literal's named machine (`std.asm1`). Options below | 1 |
 | `net ... items a, b:` | `net s items iron-plate, coal: ...`: the items declared; else what the drivers make | 7 |
@@ -180,7 +180,7 @@ Lines grow from their head, so leave them room. Counts sized to a rate balance a
 
 ## Laid out, not built: `dnp`
 
-`gears = Assembler<recipe=iron-gear-wheel, dnp> @(24, 12)`, `dnp mall1, sci3.packs`, or
+`gears = Assembler<recipe=iron-gear-wheel, dnp> @(25, 13)`, `dnp mall1, sci3.packs`, or
 `Stack<..., built=8>`. A DNP piece keeps its place and its routes, so nothing moves round it; it
 is not built and makes, takes and asks for nothing. `out\route.txt`: `dnp N entities laid but not
 built`. It is how a staged build takes something down too: a built thing on a DNP piece is
@@ -193,7 +193,7 @@ takes it off).
 module GearRib size 16x10 {
   port iron : in iron-plate @w        # plates in at the west edge
   port gear : out iron-gear-wheel @e  # gears out at the east edge
-  g = Assembler<recipe=iron-gear-wheel> @(4, 3)
+  g = Assembler<recipe=iron-gear-wheel> @(5, 4)
   net fe: iron -> g
   net g: g -> gear
 }
@@ -223,7 +223,7 @@ module Cell size 9x3 {
   port g_in  : in  iron-gear-wheel @n7       # the product: from the cell beyond,
   port g_out : out iron-gear-wheel @s7       # back toward the head
   stack f_in -> f_out, g_out -> g_in
-  a = Assembler<recipe=iron-gear-wheel> @(3, 0)
+  a = Assembler<recipe=iron-gear-wheel> @(4, 1)
   net f: f_in -> a, f_out
   net g: g_in, a -> g_out
 }
@@ -433,11 +433,11 @@ twice, a condition that isn't one. The rate model takes a raw condition as alway
 
 ```
 signal temp = signal-T                            # a signal, pinned to a game signal
-reactor = Reactor<read=temperature, signal=temp>  @(2, 5)
+reactor = Reactor<read=temperature, signal=temp>  @(4, 7)
 k       = Constant<signals="stop=1, iron-plate=50"> @(0, 0)
 wire fuel_ctl red: reactor -> fuel                # drivers -> consumers; red or green
 net fuel: cells -> reactor  when fuel_ctl.temp < 550       # a gated net
-gears = Assembler<recipe=iron-gear-wheel> @(9, 0) when network.iron-gear-wheel < 400
+gears = Assembler<recipe=iron-gear-wheel> @(10, 1) when network.iron-gear-wheel < 400
 ```
 
 | | |
@@ -456,8 +456,8 @@ the ones between your entities that the source lacks (`out\apply.txt`: `wires: 3
 ```
 signal A = signal-A
 signal S = signal-S
-latch  = Decider<if="green.A < 20 or (red.S > 0 and green.A < 80)", out="S=1"> @(6, 2)
-double = Arithmetic<calc="green.A * 2", out="S"> @(9, 2)
+latch  = Decider<if="green.A < 20 or (red.S > 0 and green.A < 80)", out="S=1"> @(6, 3)
+double = Arithmetic<calc="green.A * 2", out="S"> @(9, 3)
 wire level green: acc -> latch.in
 wire hold  red:   latch.out -> latch.in       # its own output back in: a latch
 ```
@@ -520,10 +520,10 @@ the surface file's `power grid X,Y` names the world's grid, whose poles the cove
 ```
 power main: cover all                 # everything no other domain names
 power labs: cover field               # the lab field alone
-acc  = Accumulator<read=A> @(30, 4)
+acc  = Accumulator<read=A> @(31, 5)
 shed = Hysteresis<in=A, out=S, lo=20, hi=80> @(32, 4)
 wire level green: acc -> shed.latch.in
-sw = PowerSwitch @(36, 4) when shed.hold.S = 0
+sw = PowerSwitch @(37, 5) when shed.hold.S = 0
 copper feed: main -> sw.left
 copper load: sw.right -> labs
 ```

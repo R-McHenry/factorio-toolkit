@@ -24,7 +24,7 @@ ELL = """
 module Ell shape (0,0) (20,0) (20,8) (10,8) (10,16) (0,16) {
   port fe_in : in iron-plate @w
   port g_out : out iron-gear-wheel @n12
-  a = Assembler<recipe=iron-gear-wheel> @(4, 6)
+  a = Assembler<recipe=iron-gear-wheel> @(5, 7)
   net fe: fe_in -> a
   net g: a -> g_out
 }
@@ -39,7 +39,7 @@ BOX_MOD = """
 module M size 20x10 {
   port fe_in : in iron-plate @w
   port g_out : out iron-gear-wheel @n12
-  a = Assembler<recipe=iron-gear-wheel> @(8, 3)
+  a = Assembler<recipe=iron-gear-wheel> @(9, 4)
   net fe: fe_in -> a
   net g: a -> g_out
 }
@@ -239,7 +239,7 @@ class PortsOnTheShapeTest(unittest.TestCase):
 
 class ReadersTest(unittest.TestCase):
     def test_frame_shape_of_turns_about_the_origin(self):
-        flat, lay, _ = placed(ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(2, 2, rot 1)"))
+        flat, lay, _ = placed(ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(1, 2, rot 1)"))
         got = expand.frame_shape_of(flat, lay, "ell", CAT)
         rec = lay.insts["ell"]
         self.assertEqual(got, Frame.from_polygon(L_VERTS).turn(1).moved(rec.x, rec.y))
@@ -308,7 +308,7 @@ module Box size 8x6 {
         self.assertEqual(len(boxed[0][0]), 320)
 
     def test_layout_inside_the_shape_keeps_the_machine_in_the_polygon(self):
-        text = ELL.replace("a = Assembler<recipe=iron-gear-wheel> @(4, 6)", "a = Assembler<recipe=iron-gear-wheel>")
+        text = ELL.replace("a = Assembler<recipe=iron-gear-wheel> @(5, 7)", "a = Assembler<recipe=iron-gear-wheel>")
         flat = flat_of(text)
         built = layout.build_spec(flat, CAT, module="Ell")
         self.assertEqual(built.spec.box, (0, 0, 20, 16))
@@ -328,7 +328,7 @@ module Box size 8x6 {
         frame = (0, 0, 20, 16)
         self.assertEqual(expand.corner_hint((2, 2, 1), frame), (2 - 16, 2, 1))
         self.assertEqual(expand.origin_hint(expand.corner_hint((2, 2, 1), frame), frame), (2, 2, 1))
-        flat, lay, _ = placed(ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(20, 2, rot 1)"))
+        flat, lay, _ = placed(ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(19, 2, rot 1)"))
         self.assertEqual(expand.frame_of(flat, lay, "ell", CAT), (4, 2, 20, 22))
 
 

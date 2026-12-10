@@ -32,4 +32,3 @@ module GrnChain size 94x44 {
   net belts: tb.t_out -> s1.ab_in, s2.ab_in
   net out items logistic-science-pack: s1.o_out, s2.o_out -> grn
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

@@ -5,9 +5,9 @@ header = Literal<file="oil7a/header.json"> @(11, 26)
 wrow   = Literal<file="oil7a/wrow.json"> @(11, 21)
 gasrow = Literal<file="oil7a/gasrow.json"> @(14, 24)
 heavy1 = Literal<file="oil7a/heavy1.json"> @(9, 31)
-R = Machine<entity=oil-refinery, recipe=advanced-oil-processing> @(8, 13)
-H = ChemPlant<recipe=heavy-oil-cracking> @(4, 6)
-L = ChemPlant<recipe=light-oil-cracking> @(15, 6)
+R = Machine<entity=oil-refinery, recipe=advanced-oil-processing> @(10, 15)
+H = ChemPlant<recipe=heavy-oil-cracking> @(5, 7)
+L = ChemPlant<recipe=light-oil-cracking> @(16, 7)
 net crude items crude-oil: header.n1 -> R
 net water items water: wrow.n1 -> R, H, L
 net heavy items heavy-oil: R, heavy1.n1 -> H

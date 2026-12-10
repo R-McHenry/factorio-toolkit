@@ -8,4 +8,3 @@ net ore_: ore -> col.f_in
 net fuel: coal -> col.f_in
 lanes ore_ | fuel
 net p: col.pl_out -> box
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

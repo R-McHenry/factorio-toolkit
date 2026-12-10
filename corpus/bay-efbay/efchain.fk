@@ -42,4 +42,3 @@ module EFChain size 102x52 {
   net brick: br.pl_out -> efb.sb_in
   net out items electric-furnace: efb.f_out -> ef
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

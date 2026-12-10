@@ -32,4 +32,3 @@ module BluChain size 170x60 {
   net sul: sulfur_in -> b1.c_in, b2.c_in
   net out items chemical-science-pack: b1.o_out, b2.o_out -> blu
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

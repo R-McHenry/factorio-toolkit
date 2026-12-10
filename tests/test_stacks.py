@@ -32,7 +32,7 @@ module Cell size 9x3 {
   port g_in  : in  iron-gear-wheel @n7
   port g_out : out iron-gear-wheel @s7
   stack f_in -> f_out, g_out -> g_in
-  a = Assembler<recipe=iron-gear-wheel> @(3, 0)
+  a = Assembler<recipe=iron-gear-wheel> @(4, 1)
   net f: f_in -> a, f_out
   net g: g_in, a -> g_out
 }
@@ -148,7 +148,7 @@ class FootprintTest(unittest.TestCase):
     def test_a_turned_stack_says_its_box_growth_and_head(self):
         # P5-NOTES 11: rot 2 turns the Stack about its origin, the head's corner (5.1), so its
         # head lies west of it and its cells grow south from there; the boxes are the placed cells'
-        flat = flat_of(LINE.replace("@(0, 4)", "@(0, 4, rot 2)"))
+        flat = flat_of(LINE.replace("@(0, 4)", "@(-1, 3, rot 2)"))
         lay, _ = expand.expand_factory(flat, CAT)
         g = expand.stack_geometry(flat, lay, "line", CAT)
         self.assertEqual((g["box"], g["origin"], g["grow0"], g["grow"], g["head_box"]),

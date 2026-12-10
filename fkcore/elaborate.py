@@ -1975,40 +1975,23 @@ def _fluid_port(p, cat, src):
     return fluids[0]
 
 
-#: 5.1 (ISOTROPY-AUDIT rule 10, step 4): a Stack grows along a vector, the normal of its cells'
-#: FAR edge, from its origin: cell k stands k steps along it (the head, when there is one, at the
-#: origin and the cells past it), whichever way that is, so raising n never moves cell 0 or the
-#: head. False: the reading before 5.1, where a Stack growing north or west kept to the +x,+y
-#: quadrant and put cell 0 farthest out (``fk migrate-frames`` reads old Stacks so).
-STACK_VECTOR = True
+#: A Stack grows along a vector, the normal of its cells' FAR edge, from its origin: cell k stands
+#: k steps along it (the head, when there is one, at the origin and the cells past it), whichever
+#: way that is, so raising n never moves cell 0 or the head.
 
 
 def stack_places(grow, n, cell, head=None):
     """(k -> the origin of cell k, the head's origin or None) of a Stack of ``n`` cells of
     ``cell`` (w, h) growing toward edge ``grow`` (n, e, s, w) of its own frame, with a head of
-    ``head`` (w, h) or None (``STACK_VECTOR``)."""
+    ``head`` (w, h) or None."""
     w, h = cell
     hw, hh = head if head is not None else (0, 0)
-    if not STACK_VECTOR:
-        at = {"n": lambda k: (0, (n - 1 - k) * h), "s": lambda k: (0, hh + k * h),
-              "e": lambda k: (hw + k * w, 0), "w": lambda k: ((n - 1 - k) * w, 0)}[grow]
-        hat = {"n": (0, n * h), "s": (0, 0), "e": (0, 0), "w": (n * w, 0)}[grow]
-        return at, (hat if head is not None else None)
     # each frame's origin is its own top-left: a cell past the head going north or west starts a
     # whole cell (and the head) back
     lead = 1 if head is not None else 0
     at = {"n": lambda k: (0, -(k + lead) * h), "s": lambda k: (0, hh + k * h),
           "e": lambda k: (hw + k * w, 0), "w": lambda k: (-(k + lead) * w, 0)}[grow]
     return at, ((0, 0) if head is not None else None)
-
-
-def stack_shift(grow, n, cell, head=False):
-    """The move (dx, dy), in the Stack's own frame, that takes a Stack's origin read before
-    5.1 to the one that lays the same cells now (``fk migrate-frames``): (0, 0) for a Stack
-    growing south or east."""
-    w, h = cell
-    k = n if head else n - 1
-    return {"n": (0, k * h), "w": (k * w, 0)}.get(grow, (0, 0))
 
 
 def _stack_module(flat, inst, path, modules, src, cat=None):
@@ -2305,11 +2288,8 @@ def _conn_want(flat, bus, keys):
     """Where along ``bus`` (its own x, from its head) a connection's endpoint stands, or None:
     5.1 (ISOTROPY-AUDIT rule 9) in the bus's own frame (``flat.frames``), at any rot: a sibling
     in its scope that stands wholly on its staircases' side (its own north, y < 0) is placed by
-    its west end in that frame, or by its port's tile; anything else keeps the packed order.
-    Before 5.1 (``fragments.BUS_OWN_FRAME`` False): ``_conn_want_compass``."""
+    its west end in that frame, or by its port's tile; anything else keeps the packed order."""
     from . import fragments as fragmod, frames
-    if not fragmod.BUS_OWN_FRAME:
-        return _conn_want_compass(flat, bus, keys)
     world = flat.frames
     if world is None or not bus.hints or bus.hints.get("at") is None:
         return None
@@ -2348,56 +2328,6 @@ def _conn_want(flat, bus, keys):
                       "e": (w - 1, h // 2 if k is None else k)}[port.side]
             lo = frames.Tile(sx + tx, sy + ty, fr).in_(me).x
         got.append(int(lo))
-    return min(got) if got else None
-
-
-def _conn_want_compass(flat, bus, keys):
-    """Where along ``bus`` (its own x, from its head) a connection's endpoint stands, from the
-    placement hints, or None (2.0.46). A port of a sealed sibling module: its tile's coordinate along
-    the bus (a port on the side facing up the bus is that side's coordinate, one along it the
-    module's middle); a template sibling: its head. Only a bus running east or south (rot 0 or 1),
-    and siblings in its own scope that stand beside it on its staircases' side (north of a bus
-    running east, east of one running south), are placed this way; anything else keeps the packed
-    order, so a bus never grows into something standing in line with it.
-
-    Rory, 2026-10-26: a bus base, with its spine factories spread along the bus. The list packed
-    every staircase at the head, so each spine's plates ran back along the bus to it."""
-    at = bus.hints.get("at") if bus.hints else None
-    if at is None or int(at[2]) % 4 not in (0, 1):
-        return None
-    axis = int(at[2]) % 4                       # 0: the bus runs east (x), 1: south (y)
-    head = at[0] if axis == 0 else at[1]
-    scope = bus.path.rsplit("/", 1)[0] if "/" in bus.path else ""
-    got = []
-    for key in keys:
-        if key in flat.ports:
-            port = flat.ports[key]
-            inst = flat.insts.get(port.scope)
-            side = port.side
-        else:
-            path = key.rsplit("/", 1)[0]
-            while path and path not in flat.insts:
-                path = path.rsplit("/", 1)[0] if "/" in path else ""
-            inst, side = flat.insts.get(path), None
-        if inst is None or (inst.path.rsplit("/", 1)[0] if "/" in inst.path else "") != scope:
-            continue
-        hint = inst.hints.get("at") if inst.hints else None
-        if hint is None:
-            continue
-        x, y, rot = int(hint[0]), int(hint[1]), int(hint[2]) % 4
-        w, h = inst.size if inst.size is not None and rot % 2 == 0 else \
-            inst.size[::-1] if inst.size is not None else (1, 1)
-        if axis == 0 and y + h > int(at[1]) or axis == 1 and x < int(at[0]) + 1:
-            continue                            # not beside the bus on its staircases' side
-        lo = x if axis == 0 else y
-        if inst.size is not None and side is not None and rot == 0:
-            w, h = inst.size
-            n = w if axis == 0 else h
-            first, last = ("w", "e") if axis == 0 else ("n", "s")
-            pinned = flat.ports[key].pos if key in flat.ports else None
-            lo += 0 if side == first else n - 1 if side == last else \
-                pinned if pinned is not None else n // 2
-        got.append(lo - int(head))
     return min(got) if got else None
 
 
@@ -2469,18 +2399,11 @@ def _hint_frames(flat):
 
 def _machine_box(flat, world, path, size):
     """(x0, y0, x1, y1): the world box of the one machine of instance ``path`` (``size`` its w x h
-    facing north), through the frames of ``_hint_frames``. A single machine's hint is its top-left
-    tile at its own rot (``expand.turns_in_place``); any other instance (a row of one) turns about
-    its origin, its machine's box from there. Every turned ancestor turns it about its origin."""
+    facing north), through the frames of ``_hint_frames``. It turns about its origin, and every
+    turned ancestor turns it about its own."""
     from . import expand, frames
     me = world.find(path)
-    parent = me.parent
-    rot = me.local.rot
-    if expand.turns_in_place(flat.insts[path]):
-        fp = frames.Footprint.at_tile(frames.Tile(me.local.x, me.local.y, parent), size[0],
-                                      size[1], rot * frames.E)
-    else:
-        fp = frames.Footprint.at_tile(frames.Tile(0, 0, me), size[0], size[1])
+    fp = frames.Footprint.at_tile(frames.Tile(0, 0, me), size[0], size[1])
     b = fp.box().in_(world)
     return b.x0, b.y0, b.x1, b.y1
 

@@ -36,4 +36,3 @@ module RedMod size 74x56 {
   net ra: rp.r_a -> r_a
   net rb: rp.r_b -> r_b
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

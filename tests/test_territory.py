@@ -28,7 +28,7 @@ PAIR = """# pair.fk: two sealed modules with nothing placed; fk layout pair.fk P
 module Maker size 8x8 {
   port o : out iron-gear-wheel @s2
   fe   = Chest<requester, item=iron-plate, rate=2/s> @(1, 1)
-  gear = Assembler<recipe=iron-gear-wheel> @(3, 1)
+  gear = Assembler<recipe=iron-gear-wheel> @(4, 2)
   net f: fe -> gear
   net g: gear -> o
 }
@@ -64,7 +64,7 @@ module Sink size 12x12 {
 }
 module Gear size 12x12 {
   port i : in iron-plate @n4
-  a = Assembler<recipe=iron-gear-wheel> @(3, 3)
+  a = Assembler<recipe=iron-gear-wheel> @(4, 4)
   box = Chest<provider, limit=4> @(8, 3)
   net g: i -> a
   net w: a -> box

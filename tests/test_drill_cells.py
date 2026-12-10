@@ -27,7 +27,7 @@ module DrillTwo<resource=iron-ore> size 3x7 {
   port ore_out : out $resource @e3
   stack ore_in -> ore_out
   n = MinerRow<n=1, resource=$resource> @(0, 0)
-  s = MinerRow<n=1, resource=$resource> @(3, 7, rot 2)
+  s = MinerRow<n=1, resource=$resource> @(2, 6, rot 2)
   net o: ore_in, n, s -> ore_out
 }
 """
@@ -73,7 +73,7 @@ class DropsTest(unittest.TestCase):
 
     def test_a_recycler_drops_on_its_tile_or_is_emptied_by_an_inserter(self):
         base = ("src = Chest<requester, item=iron-gear-wheel, rate=1/s> @(2, 10)\n"
-                "r = Machine<entity=recycler, recipe=iron-gear-wheel-recycling> @(10, 10)\n"
+                "r = Machine<entity=recycler, recipe=iron-gear-wheel-recycling> @(11, 12)\n"
                 "box = Chest<provider, limit=50> @(20, 4)\n"
                 "net g: src -> r\nnet o items iron-plate: r -> box\n")
         for wall, picks in (("", 0), ("wall = Chest<provider, limit=1> @(10, 9)\n", 1)):

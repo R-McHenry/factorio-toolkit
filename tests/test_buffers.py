@@ -328,8 +328,8 @@ class HoldAllTest(unittest.TestCase):
     def test_set_net_read_hold_all(self):
         src = """
 src  = Chest<requester, item=iron-plate, rate=1/s> @(0, 0)
-dst  = Assembler<recipe=iron-gear-wheel>           @(10, 0)
-gate = Assembler<recipe=iron-stick>                @(10, 6) when jam.iron-plate > 5
+dst  = Assembler<recipe=iron-gear-wheel>           @(11, 1)
+gate = Assembler<recipe=iron-stick>                @(11, 7) when jam.iron-plate > 5
 net feed: src -> dst
 wire jam red: feed -> gate
 set feed: read=hold-all

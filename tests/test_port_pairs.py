@@ -124,7 +124,7 @@ module Cell size 7x3 {
   port rp_in  : in  iron-plate | iron-gear-wheel @s0
   port rp_out : out iron-plate | iron-gear-wheel @n0
   stack rp_in -> rp_out
-  a = Assembler<recipe=iron-gear-wheel> @(2, 0)
+  a = Assembler<recipe=iron-gear-wheel> @(3, 1)
   net r items iron-plate: rp_in -> a, rp_out
   net g items iron-gear-wheel: rp_in, a -> rp_out
   lanes r | g

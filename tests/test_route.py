@@ -14,8 +14,8 @@ SPM10 = os.path.join(os.path.dirname(__file__), "..", "games", "spm10", "main.fk
 LAB_KXM = os.path.join(os.path.dirname(__file__), "..", "games", "lab-kxm")
 
 BASE = """
-ore   = MinerRow<n=2, resource=iron-ore>  @(17, 7, rot 2)
-coal  = MinerRow<n=1, resource=coal>      @(27, 4, rot 2)
+ore   = MinerRow<n=2, resource=iron-ore>  @(16, 6, rot 2)
+coal  = MinerRow<n=1, resource=coal>      @(26, 3, rot 2)
 smelt = SmelterRow<n=2, recipe=iron-plate> @(6, 12)
 pipes = AsmRow<n=1, recipe=pipe>           @(6, 24)
 net ore_: ore -> smelt
@@ -24,8 +24,8 @@ net fuel: coal -> smelt
 
 
 TWO_SMELTERS = """
-ore    = MinerRow<n=2, resource=iron-ore>   @(17, 7, rot 2)
-coal   = MinerRow<n=1, resource=coal>       @(27, 4, rot 2)
+ore    = MinerRow<n=2, resource=iron-ore>   @(16, 6, rot 2)
+coal   = MinerRow<n=1, resource=coal>       @(26, 3, rot 2)
 smelt  = SmelterRow<n=2, recipe=iron-plate> @(6, 12)
 smelt2 = SmelterRow<n=2, recipe=iron-plate> @(16, 12)
 pipes  = AsmRow<n=1, recipe=pipe>           @(6, 24)
@@ -145,7 +145,7 @@ class SmallTest(unittest.TestCase):
         # pipes are not belts: a fluid net is never laid as a belt route by this router
         flat, lay = build(BASE + """
             water = OffshorePump        @(30, 12)
-            chem  = ChemPlant<recipe=sulfur> @(30, 20)
+            chem  = ChemPlant<recipe=sulfur> @(31, 21)
             net plate: smelt -> pipes
             net w: water -> chem
         """)
@@ -170,8 +170,8 @@ class SeveralDriversTest(unittest.TestCase):
 
     def test_three_drivers_two_consumers(self):
         flat, lay = build("""
-            ore    = MinerRow<n=2, resource=iron-ore>   @(17, 7, rot 2)
-            coal   = MinerRow<n=1, resource=coal>       @(27, 4, rot 2)
+            ore    = MinerRow<n=2, resource=iron-ore>   @(16, 6, rot 2)
+            coal   = MinerRow<n=1, resource=coal>       @(26, 3, rot 2)
             smelt  = SmelterRow<n=2, recipe=iron-plate> @(6, 12)
             smelt2 = SmelterRow<n=2, recipe=iron-plate> @(16, 12)
             smelt3 = SmelterRow<n=2, recipe=iron-plate> @(26, 12)
@@ -193,9 +193,9 @@ class SeveralDriversTest(unittest.TestCase):
     def test_a_sushi_output_into_one_chest(self):
         # the mall's shape (CORE-V1 §11, mall.* -> mall_chest): every product into one chest
         flat, lay = build("""
-            gears = Assembler<recipe=iron-gear-wheel> @(2, 2)
-            pipes = Assembler<recipe=pipe>            @(10, 2)
-            stick = Assembler<recipe=iron-stick>      @(18, 2)
+            gears = Assembler<recipe=iron-gear-wheel> @(3, 3)
+            pipes = Assembler<recipe=pipe>            @(11, 3)
+            stick = Assembler<recipe=iron-stick>      @(19, 3)
             box   = Chest<provider>                   @(10, 14)
             net out: gears, pipes, stick -> box
         """)
@@ -226,7 +226,7 @@ class SeveralDriversTest(unittest.TestCase):
         """)
         direct = build("""
             inbox = Chest<requester, item=iron-plate> @(2, 2)
-            gear  = Assembler<recipe=iron-gear-wheel> @(4, 1)
+            gear  = Assembler<recipe=iron-gear-wheel> @(5, 2)
             net plates: inbox -> gear
         """)
         for flat, lay in (two_rows, chest, direct):
@@ -240,10 +240,10 @@ class SeveralDriversTest(unittest.TestCase):
         # 1.3 (Rory, 2026-10-20: a mall placed with care): one machine driver, its consumers one
         # tile away each take from it by an inserter of their own; only the far one gets a belt
         near = build("""
-            yb  = Assembler<recipe=transport-belt>        @(4, 4)
-            yu  = Assembler<recipe=underground-belt>      @(4, 0)
-            ys  = Assembler<recipe=splitter>              @(8, 4)
-            rb  = Assembler<recipe=fast-transport-belt>   @(4, 8)
+            yb  = Assembler<recipe=transport-belt>        @(5, 5)
+            yu  = Assembler<recipe=underground-belt>      @(5, 1)
+            ys  = Assembler<recipe=splitter>              @(9, 5)
+            rb  = Assembler<recipe=fast-transport-belt>   @(5, 9)
             ybc = Chest<provider, limit=2>                @(2, 5)
             net ybo: yb -> yu, ys, rb, ybc
         """)
@@ -252,9 +252,9 @@ class SeveralDriversTest(unittest.TestCase):
         self.assertEqual(sorted(e.name for e in carriers(r, "ybo")), ["fast-inserter"] * 4)
         self.assertIn("4 inserters (direct insertion)", r.lines[0])
         far = build("""
-            yb  = Assembler<recipe=transport-belt>        @(4, 4)
-            yu  = Assembler<recipe=underground-belt>      @(4, 0)
-            far = Assembler<recipe=underground-belt>      @(14, 12)
+            yb  = Assembler<recipe=transport-belt>        @(5, 5)
+            yu  = Assembler<recipe=underground-belt>      @(5, 1)
+            far = Assembler<recipe=underground-belt>      @(15, 13)
             net ybo: yb -> yu, far
         """)
         r = route.route_layout(*far, CAT)
@@ -269,18 +269,18 @@ class SeveralDriversTest(unittest.TestCase):
         # inserter stood on the net's own belt end into a row (a1); both nets failed in 1.4.
         b2 = build("""
             inbox = Chest<requester, item=iron-plate>   @(10, 10)
-            a1    = Assembler<recipe=iron-gear-wheel>   @(9, 6)
-            a2    = Assembler<recipe=iron-gear-wheel>   @(9, 12)
-            a3    = Assembler<recipe=iron-gear-wheel>   @(6, 9)
+            a1    = Assembler<recipe=iron-gear-wheel>   @(10, 7)
+            a2    = Assembler<recipe=iron-gear-wheel>   @(10, 13)
+            a3    = Assembler<recipe=iron-gear-wheel>   @(7, 10)
             box   = Chest<provider>                     @(11, 10)
-            a5    = Assembler<recipe=iron-gear-wheel>   @(20, 20)
+            a5    = Assembler<recipe=iron-gear-wheel>   @(21, 21)
             net p: inbox -> a1, a2, a3, a5
         """)
         connected(self, b2[0], route.route_layout(*b2, CAT))
         a1 = build("""
-            s   = Assembler<recipe=transport-belt>        @(10, 10)
-            m   = Assembler<recipe=splitter>              @(14, 10)
-            row = AsmRow<n=1, recipe=underground-belt>    @(13, 10, rot 3)
+            s   = Assembler<recipe=transport-belt>        @(11, 11)
+            m   = Assembler<recipe=splitter>              @(15, 11)
+            row = AsmRow<n=1, recipe=underground-belt>    @(13, 9, rot 3)
             net x: s -> m, row
         """)
         connected(self, a1[0], route.route_layout(*a1, CAT))
@@ -451,12 +451,12 @@ class LabKxmTest(unittest.TestCase):
 
 
 PLATES = """
-ore   = MinerRow<n=2, resource=iron-ore>   @(17, 7, rot 2)
-coal  = MinerRow<n=1, resource=coal>       @(27, 4, rot 2)
+ore   = MinerRow<n=2, resource=iron-ore>   @(16, 6, rot 2)
+coal  = MinerRow<n=1, resource=coal>       @(26, 3, rot 2)
 smelt = SmelterRow<n=2, recipe=iron-plate> @(6, 12)
-a1 = Assembler<recipe=iron-gear-wheel>     @(4, 24)
-a2 = Assembler<recipe=iron-gear-wheel>     @(10, 24)
-a3 = Assembler<recipe=iron-gear-wheel>     @(16, 24)
+a1 = Assembler<recipe=iron-gear-wheel>     @(5, 25)
+a2 = Assembler<recipe=iron-gear-wheel>     @(11, 25)
+a3 = Assembler<recipe=iron-gear-wheel>     @(17, 25)
 net ore_: ore -> smelt
 net fuel: coal -> smelt
 net plates: smelt -> a1, a2, a3
@@ -489,7 +489,7 @@ class PatchTest(unittest.TestCase):
         connected(self, flat, first)
         old = committed(first)
         flat, lay = build(PLATES.replace("a3 = Assembler", "a4 = Assembler<recipe=iron-gear-"
-                                         "wheel> @(22, 24)\na3 = Assembler")
+                                         "wheel> @(23, 25)\na3 = Assembler")
                           .replace("-> a1, a2, a3", "-> a1, a2, a3, a4"))
         r = route.route_layout(flat, lay, CAT, patch=old)
         connected(self, flat, r)                        # every pair joined, no LEAK
@@ -522,8 +522,8 @@ class PatchTest(unittest.TestCase):
         # against a short one and the belts, so the belt starts a tile further on (16 -> 14;
         # belts)
         src = ("src = Chest<requester, item=iron-plate, rate=1/s> @(0, 1)\n"
-               "a   = Assembler<recipe=iron-gear-wheel>         @(2, 0)\n"
-               "b   = Assembler<recipe=iron-gear-wheel>         @(14, 6)\n"
+               "a   = Assembler<recipe=iron-gear-wheel>         @(3, 1)\n"
+               "b   = Assembler<recipe=iron-gear-wheel>         @(15, 7)\n"
                "na  = Chest<provider, limit=10>                 @(6, 1)\n"
                "net ga: a -> na\n")
         flat, lay = build(src + "net p: src -> a\n")
@@ -551,7 +551,7 @@ class PatchTest(unittest.TestCase):
         flat, lay = build(PLATES)
         old = committed(route.route_layout(flat, lay, CAT))
         flat, lay = build(PLATES.replace("a3 = Assembler", "a4 = Assembler<recipe=iron-gear-"
-                                         "wheel> @(2, 18)\na3 = Assembler")
+                                         "wheel> @(3, 19)\na3 = Assembler")
                           .replace("-> a1, a2, a3", "-> a1, a2, a3, a4"))
         r = route.route_layout(flat, lay, CAT, patch=old)
         connected(self, flat, r)
@@ -568,13 +568,13 @@ class PatchTest(unittest.TestCase):
         # long hand carries (a gear assembler at full speed takes 2/s, and is then given a
         # branch of its own)
         chest = ("src = Chest<requester, item=iron-plate, rate=2/s> @(0, 10)\n"
-                 "a1 = Assembler<recipe=iron-gear-wheel>     @(4, 24)\n"
-                 "a2 = Assembler<recipe=iron-gear-wheel>     @(10, 24)\n"
-                 "a3 = Assembler<recipe=iron-gear-wheel>     @(16, 16)\n"
+                 "a1 = Assembler<recipe=iron-gear-wheel>     @(5, 25)\n"
+                 "a2 = Assembler<recipe=iron-gear-wheel>     @(11, 25)\n"
+                 "a3 = Assembler<recipe=iron-gear-wheel>     @(17, 17)\n"
                  "net plates: src -> a1, a2, a3\n")
         flat, lay = build(chest)
         old = committed(route.route_layout(flat, lay, CAT))
-        for at, frm in (((2, 4), "b0"), ((6, 20), "b9"), ((6, 28), "u1")):
+        for at, frm in (((3, 5), "b0"), ((7, 21), "b9"), ((7, 29), "u1")):
             with self.subTest(at=at):
                 flat, lay = build(chest.replace("a3 = Assembler", "a4 = Assembler<recipe=iron-"
                                                 f"gear-wheel> @({at[0]}, {at[1]})\na3 = Assembler")
@@ -595,7 +595,7 @@ class PatchTest(unittest.TestCase):
         flat, lay = build(PLATES)
         old = committed(route.route_layout(flat, lay, CAT))
         flat, lay = build(PLATES.replace("a3 = Assembler", "a4 = Assembler<recipe=iron-gear-"
-                                         "wheel> @(22, 24)\na3 = Assembler")
+                                         "wheel> @(23, 25)\na3 = Assembler")
                           .replace("-> a1, a2, a3", "-> a1, a2, a3, a4"))
         real = route._lane_job
 

@@ -12,9 +12,9 @@ module Spread size 40x30 {
   port i : in iron-plate @n5
   port gears : out iron-gear-wheel @s30
   port pipes : out pipe @e25
-  g = Assembler<recipe=iron-gear-wheel> @(4, 6)
-  b = Beacon @(7, 6)
-  h = Assembler<recipe=pipe> @(30, 20)
+  g = Assembler<recipe=iron-gear-wheel> @(5, 7)
+  b = Beacon @(8, 7)
+  h = Assembler<recipe=pipe> @(31, 21)
   net a: i -> g, h
   net c: g -> gears
   net d: h -> pipes

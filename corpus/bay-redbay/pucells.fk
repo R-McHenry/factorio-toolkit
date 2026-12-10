@@ -16,8 +16,8 @@ module FurnB<plate, ore> size 10x3 {
   port pl_in   : in  $plate @n9
   port pl_out  : out $plate @s9
   stack ore_in -> ore_out, pl_out -> pl_in
-  b = Beacon @(0, 0)
-  f = EFurn<recipe=$plate> @(5, 0)
+  b = Beacon @(1, 1)
+  f = EFurn<recipe=$plate> @(6, 1)
   net o: ore_in -> f, ore_out
   net p: pl_in, f -> pl_out
 }
@@ -30,10 +30,10 @@ module GreenB size 10x7 {
   port g_in   : in  electronic-circuit @n9
   port g_out  : out electronic-circuit @s9
   stack in_in -> in_out, g_out -> g_in
-  b1 = Beacon @(0, 0)
-  b2 = Beacon @(0, 3)
-  c = Asm3<recipe=copper-cable> @(5, 0)
-  g = Asm3<recipe=electronic-circuit> @(5, 4)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 4)
+  c = Asm3<recipe=copper-cable> @(6, 1)
+  g = Asm3<recipe=electronic-circuit> @(6, 5)
   net cu items copper-plate: in_in -> c, in_out
   net fe items iron-plate:   in_in -> g, in_out
   lanes cu | fe
@@ -52,8 +52,8 @@ module PUB size 11x4 {
   port rp_in  : in  advanced-circuit | processing-unit @s10
   port rp_out : out advanced-circuit | processing-unit @n10
   stack a_in -> a_out, g_in -> g_out, rp_in -> rp_out
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=processing-unit> @(5, 3, rot 3)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=processing-unit> @(6, 1, rot 3)
   net a: a_in -> u, a_out
   net g: g_in -> u, g_out
   net r items advanced-circuit: rp_in -> u, rp_out
@@ -71,8 +71,8 @@ module LdsB size 11x4 {
   port l_in   : in  low-density-structure @s10
   port l_out  : out low-density-structure @n10
   stack cu_in -> cu_out, sp_in -> sp_out, l_in -> l_out
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=low-density-structure> @(5, 3, rot 3)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=low-density-structure> @(6, 1, rot 3)
   net cu: cu_in -> u, cu_out
   net s items steel-plate: sp_in -> u, sp_out
   net p items plastic-bar: sp_in -> u, sp_out
@@ -87,10 +87,10 @@ module Plas2 size 11x8 {
   port gas_in : in  petroleum-gas @s3
   port c_in   : in  coal @s9
   port p_out  : out plastic-bar @s10
-  b1 = Beacon @(0, 0)
-  b2 = Beacon @(0, 4)
-  m1 = Chem<recipe=plastic-bar> @(5, 3, rot 3)
-  m2 = Chem<recipe=plastic-bar> @(5, 7, rot 3)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 5)
+  m1 = Chem<recipe=plastic-bar> @(6, 1, rot 3)
+  m2 = Chem<recipe=plastic-bar> @(6, 5, rot 3)
   net g: gas_in -> m1, m2
   net c: c_in -> m1, m2
   net p: m1, m2 -> p_out
@@ -106,12 +106,12 @@ module RedB size 11x11 {
   port r_in   : in  advanced-circuit @n10
   port r_out  : out advanced-circuit @s10
   stack gp_in -> gp_out, cu_in -> cu_out, r_out -> r_in
-  b1 = Beacon @(0, 0)
-  b2 = Beacon @(0, 3)
-  b3 = Beacon @(0, 6)
-  r1 = Asm3<recipe=advanced-circuit> @(5, 0)
-  c  = Asm3<recipe=copper-cable>     @(5, 4)
-  r2 = Asm3<recipe=advanced-circuit> @(5, 8)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 4)
+  b3 = Beacon @(1, 7)
+  r1 = Asm3<recipe=advanced-circuit> @(6, 1)
+  c  = Asm3<recipe=copper-cable>     @(6, 5)
+  r2 = Asm3<recipe=advanced-circuit> @(6, 9)
   net g items electronic-circuit: gp_in -> r1, r2, gp_out
   net p items plastic-bar:        gp_in -> r1, r2, gp_out
   lanes g | p
@@ -119,4 +119,3 @@ module RedB size 11x11 {
   net k: c -> r1, r2
   net r: r_in, r1, r2 -> r_out
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

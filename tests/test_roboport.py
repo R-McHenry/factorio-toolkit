@@ -15,7 +15,7 @@ from fkcore.elaborate import elaborate
 CAT = Catalog.load()
 
 SRC = """
-port = Roboport @(0, 0)
+port = Roboport @(2, 2)
 botin = Chest<requester, item="logistic-robot", request=50, rate=1/s> @(5, 1)
 net load: botin -> port
 """
@@ -51,7 +51,7 @@ class RoboportTest(unittest.TestCase):
 
     def test_a_coverage_roboport_is_not_unfed(self):
         """A roboport with no robot net is a coverage roboport; it is not missing an input."""
-        f = lang.parse("port = Roboport @(0, 0)\n", "t.fk")
+        f = lang.parse("port = Roboport @(2, 2)\n", "t.fk")
         flat = elaborate(f, dict(f.modules), CAT, "t")
         self.assertEqual([c for c in flat.checks if c.code == "no-feed"], [])
 

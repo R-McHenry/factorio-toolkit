@@ -17,12 +17,12 @@ module BlueCell6 size 18x6 {
   port d_in  : in  copper-cable @s17
   port d_out : out copper-cable @n17
   stack a_in -> a_out, b_in -> b_out, t_in -> t_out, c_in -> c_out, d_in -> d_out
-  engine0 = Assembler<recipe=engine-unit, machine=assembling-machine-2>            @(3, 0)
-  blue0   = Assembler<recipe=chemical-science-pack, machine=assembling-machine-2> @(7, 0)
-  adv0    = Assembler<recipe=advanced-circuit, machine=assembling-machine-2>      @(12, 0)
-  engine1 = Assembler<recipe=engine-unit, machine=assembling-machine-2>            @(3, 3)
-  blue1   = Assembler<recipe=chemical-science-pack, machine=assembling-machine-2> @(7, 3)
-  adv1    = Assembler<recipe=advanced-circuit, machine=assembling-machine-2>      @(12, 3)
+  engine0 = Assembler<recipe=engine-unit, machine=assembling-machine-2>            @(4, 1)
+  blue0   = Assembler<recipe=chemical-science-pack, machine=assembling-machine-2> @(8, 1)
+  adv0    = Assembler<recipe=advanced-circuit, machine=assembling-machine-2>      @(13, 1)
+  engine1 = Assembler<recipe=engine-unit, machine=assembling-machine-2>            @(4, 4)
+  blue1   = Assembler<recipe=chemical-science-pack, machine=assembling-machine-2> @(8, 4)
+  adv1    = Assembler<recipe=advanced-circuit, machine=assembling-machine-2>      @(13, 4)
   pole    = Pole @(11, 2)
   net a:   a_in -> engine0, engine1, a_out
   net b:   b_in -> engine0, engine1, b_out
@@ -58,4 +58,3 @@ lanes ci | pl
 net ca:   cab -> blue.d_in
 net out:  blue.t_out -> packs
 set packs.in: filter=chemical-science-pack
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

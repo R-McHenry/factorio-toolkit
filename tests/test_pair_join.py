@@ -50,7 +50,7 @@ def stands(r, seed):
 JOIN = """
 module Cell size 6x2 {
   port f_in : in iron-ore | coal @n0
-  f = Furnace<recipe=iron-plate, fuel=coal> @(2, 0)
+  f = Furnace<recipe=iron-plate, fuel=coal> @(3, 1)
   net o items iron-ore: f_in -> f
   net c items coal: f_in -> f
   lanes o | c
@@ -151,8 +151,8 @@ class MemberSeedTest(unittest.TestCase):
 ALONG = """
 src = Chest<infinity, item=iron-plate, rate=2/s> @(3, 12)
 f2  = Chest<infinity, item=iron-plate, rate=2/s> @(3, 7)
-g1  = Assembler<recipe=iron-gear-wheel> @(7, 6)
-bm  = Assembler<recipe=transport-belt>  @(7, 1)
+g1  = Assembler<recipe=iron-gear-wheel> @(8, 7)
+bm  = Assembler<recipe=transport-belt>  @(8, 2)
 box = Chest<provider> @(12, 2)
 net plates%s: src, f2 -> g1, bm
 net gears items iron-gear-wheel: g1 -> bm
@@ -202,8 +202,8 @@ class AlongTest(unittest.TestCase):
 HEAD = """
 module Head size 6x14 {
   port p_in : in iron-plate @s1
-  g1  = Assembler<recipe=iron-gear-wheel> @(3, 6)
-  bm  = Assembler<recipe=transport-belt>  @(3, 1)
+  g1  = Assembler<recipe=iron-gear-wheel> @(4, 7)
+  bm  = Assembler<recipe=transport-belt>  @(4, 2)
   box = Chest<provider> @(5, 0)
   net plates: p_in -> g1, bm
   net gears items iron-gear-wheel: g1 -> bm

@@ -67,7 +67,7 @@ module BioLoop<recipe, items, out, amount> size 7x3 {
   stack s_in -> s_out, sp_in -> sp_out
   wire lw red: s
   set s: read=hold-all
-  a = Machine<entity=biochamber, recipe=$recipe> @(2, 0) when lw.$out < $amount
+  a = Machine<entity=biochamber, recipe=$recipe> @(3, 1) when lw.$out < $amount
   net s items $items limited "the loop's gates and makers hold what goes round": s_in, a -> a, s_out
   net sp items spoilage limited "the heating tower at the end takes it all": sp_in, a -> sp_out
 }
@@ -82,7 +82,7 @@ module SpoilNutrients<items, amount> size 7x3 {
   stack s_in -> s_out, sp_in -> sp_out
   wire lw red: s
   set s: read=hold-all
-  a = Machine<entity=biochamber, recipe=nutrients-from-spoilage> @(2, 0) when lw.nutrients < $amount
+  a = Machine<entity=biochamber, recipe=nutrients-from-spoilage> @(3, 1) when lw.nutrients < $amount
   net s items $items limited "the loop's gates and makers hold what goes round": s_in, a -> a, s_out
   net sp items spoilage limited "the heating tower at the end takes it all": sp_in -> a, sp_out
 }
@@ -119,7 +119,7 @@ module Sink<items, seeds> size 7x3 {
 module SpoilEnd size 7x5 {
   port sp_in : in spoilage @s0
   box = Chest<plain> @(2, 0)
-  tw  = Reactor<machine=heating-tower, fuel=spoilage> @(2, 2)
+  tw  = Reactor<machine=heating-tower, fuel=spoilage> @(3, 3)
   net sp items spoilage: sp_in -> box, tw
 }
 

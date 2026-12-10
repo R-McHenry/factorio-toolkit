@@ -20,7 +20,7 @@ SOURCES = ("main.fk", "nauvis.surface", "nauvis.build.fkb")
 #: (shop.fkp) are different files, as in the run.
 SHOP_FK = """\
 fein = Chest<requester, item=iron-plate, rate=1/s> @(0, 5)
-gear = Assembler<recipe=iron-gear-wheel>          @(2, 0)
+gear = Assembler<recipe=iron-gear-wheel>          @(3, 1)
 gb   = Chest<provider>                            @(8, 0)
 net in:  fein -> gear
 net out: gear -> gb
@@ -606,9 +606,9 @@ class FlowTest(unittest.TestCase):
         os.makedirs(small)
         shop = ("rx  = Chest<requester, item=\"copper-plate,iron-gear-wheel\", rate=0.1/s> "
                 "@(0, 1)\n"
-                "X   = Assembler<recipe=automation-science-pack> @(2, 0)\n"
+                "X   = Assembler<recipe=automation-science-pack> @(3, 1)\n"
                 "px  = Chest<provider, limit=4>                  @(6, 1)\n"
-                "lab = Lab                                       @(8, 0)\n"
+                "lab = Lab                                       @(9, 1)\n"
                 "net xin:  rx -> X\n")
         files = {
             "shop.fk": shop + "net packs: X -> lab\n",
@@ -662,8 +662,8 @@ class FlowTest(unittest.TestCase):
         os.makedirs(boot, exist_ok=True)
         files = {
             "t.fk": "fe   = Chest<requester, item=iron-plate>            @(0, 10)\n"
-                    "ug   = Assembler<recipe=underground-belt>           @(30, 10)\n"
-                    "gear = Assembler<recipe=iron-gear-wheel>            @(30, 20)\n"
+                    "ug   = Assembler<recipe=underground-belt>           @(31, 11)\n"
+                    "gear = Assembler<recipe=iron-gear-wheel>            @(31, 21)\n"
                     + "".join(f"w{y} = Chest<storage> @(15, {y})\n" for y in range(32))
                     + extra
                     + "\nnet iron: fe -> ug, gear\n",

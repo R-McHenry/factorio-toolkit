@@ -21,4 +21,3 @@ module RedChain size 54x44 {
   net cup: cu.pl_out -> s1.in_in, s2.in_in
   net out items automation-science-pack: s1.r_out, s2.r_out -> red
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

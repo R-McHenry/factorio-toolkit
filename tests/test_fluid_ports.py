@@ -22,7 +22,7 @@ CAT = Catalog.load()
 CHEM = """
 module PlasCell size 12x10 {
   port gas_in : in petroleum-gas @w4
-  plas = ChemPlant<recipe=plastic-bar> @(5, 3)
+  plas = ChemPlant<recipe=plastic-bar> @(6, 4)
   cq   = Chest<requester, item=coal, request=20> @(2, 1)
   pbx  = Chest<storage> @(9, 1)
   net g: gas_in -> plas
@@ -41,7 +41,7 @@ module AcidCell size 12x10 {
   port water_in : in water @w2
   port acid_out : out sulfuric-acid @e6
   port sulfur_in : in sulfur @w7
-  plant = ChemPlant<recipe=sulfuric-acid> @(5, 3)
+  plant = ChemPlant<recipe=sulfuric-acid> @(6, 4)
   ib    = Chest<requester, item=iron-plate, request=20> @(2, 1)
   net w: water_in -> plant
   net s: sulfur_in -> plant
@@ -51,7 +51,7 @@ module AcidCell size 12x10 {
 water  = InfinityPipe<fluid=water, rate=30/s> @(0, 2)
 sulfur = Chest<requester, item=sulfur, request=50> @(0, 7)
 cell   = AcidCell @(6, 0)
-bat    = ChemPlant<recipe=battery> @(26, 5)
+bat    = ChemPlant<recipe=battery> @(27, 6)
 bq     = Chest<requester, item=iron-plate, request=20> @(30, 2)
 cq     = Chest<requester, item=copper-plate, request=20> @(30, 8)
 net water: water -> cell.water_in
@@ -112,7 +112,7 @@ def build(test, text, size="60x60"):
 PORT = """
 module C size 12x10 {
   port g : PORT
-  plas = ChemPlant<recipe=plastic-bar> @(5, 3)
+  plas = ChemPlant<recipe=plastic-bar> @(6, 4)
   net g: g -> plas
 }
 c = C @(6, 0)
@@ -135,7 +135,7 @@ class RefusalTest(unittest.TestCase):
             elab(PORT.replace("PORT", "inout petroleum-gas @w4")
                  + "gas = InfinityPipe<fluid=petroleum-gas> @(0, 0)\n"
                    "net f: gas -> c.g\nnet f2: c.g -> gas2\n"
-                   "gas2 = Machine<entity=chemical-plant, recipe=plastic-bar> @(0, 6)\n")
+                   "gas2 = Machine<entity=chemical-plant, recipe=plastic-bar> @(1, 7)\n")
         self.assertIn("nets outside both feed it and take from it", str(e.exception))
 
     def test_a_lane_pin(self):

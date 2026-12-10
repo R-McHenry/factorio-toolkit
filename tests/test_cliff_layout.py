@@ -128,7 +128,7 @@ class InstanceGroundTest(unittest.TestCase):
 
     def test_turned(self):
         # a turned hint is the origin (3.0.1): the 16x24 turned frame's corner lands at 12, 2
-        g = Game(self, self.t, at="@(28, 2, rot 1)")
+        g = Game(self, self.t, at="@(27, 2, rot 1)")
         place, name, t, _n = territory.surface_terrain(g.path)
         flat = g.flat()
         self.assertEqual(tuple(int(v) for v in flat.insts["m"].hints["at"]), (12, 2, 1))
@@ -143,7 +143,7 @@ class InstanceGroundTest(unittest.TestCase):
         base = GEARS + """\
 inbox = Chest<requester, item=iron-plate, rate=1/s> @(2, 10)
 m = Gears @(8, 2)
-n = Gears @(42, 26, rot 2)
+n = Gears @(41, 25, rot 2)
 box = Chest<provider> @(40, 10)
 net plates: inbox -> m.fe
 net gear: m.g -> box

@@ -46,4 +46,3 @@ module LDSChain size 122x54 {
   net outa: la.l_out -> lds_a
   net outb: lb.l_out -> lds_b
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

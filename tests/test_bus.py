@@ -152,7 +152,7 @@ class TemplateTest(unittest.TestCase):
     def test_turned(self):
         # running south (rot 1) its own s (its right) is the west and its n the east (5.1)
         flat, lay, notes = laid("""
-            bus = Bus<belts=2, length=12, item=iron-plate, load=s1, tap=n9> @(8, 0, rot 1)
+            bus = Bus<belts=2, length=12, item=iron-plate, load=s1, tap=n9> @(7, 0, rot 1)
             src = Chest<requester, item=iron-plate, rate=1/s> @(0, 1)
             box = Chest<provider, limit=2> @(10, 9)
             net a: src -> bus.load1
@@ -510,7 +510,7 @@ class RoutedTest(unittest.TestCase):
         self.assertEqual(checks, [])
 
     ONE_LANE = """
-        ore   = MinerRow<n=18, resource=iron-ore>          @(35, 37, rot 2)
+        ore   = MinerRow<n=18, resource=iron-ore>          @(34, 36, rot 2)
         coal  = Chest<requester, item=coal, rate=1/s>      @(1, 18)
         smelt = SmelterRow<n=26, recipe=iron-plate>        @(4, 18)
         bus   = Bus<belts=4, length=60, item=iron-plate, load=s2, tap=n28> @(0, 8)

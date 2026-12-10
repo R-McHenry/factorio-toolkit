@@ -42,13 +42,13 @@ CAT = Catalog.load()
 
 FILL = """\
 # line, filling: two electric drills into a Buffer
-ore = MinerRow<n=2, resource=iron-ore> @(2, 2, rot 2)
+ore = MinerRow<n=2, resource=iron-ore> @(1, 1, rot 2)
 b   = Buffer                           @(4, 9)
 net ore_: ore -> b
 """
 DRAIN = """\
 # line, draining: the same two drills, and three electric furnaces that take more than they bring
-ore   = MinerRow<n=2, resource=iron-ore>                         @(2, 2, rot 2)
+ore   = MinerRow<n=2, resource=iron-ore>                         @(1, 1, rot 2)
 b     = Buffer                                                  @(4, 9)
 smelt = SmelterRow<n=3, ore=iron-ore, machine=electric-furnace> @(10, 12)
 box   = Chest<provider>                                         @(6, 22)
@@ -62,7 +62,7 @@ fe  = Chest<requester, item=iron-plate>          @(0, 0)
 gw  = Chest<requester, item=iron-gear-wheel>     @(0, 4)
 ec  = Chest<requester, item=electronic-circuit>  @(0, 8)
 e   = Buffer                                     @(8, 4)
-drill = Assembler<recipe=electric-mining-drill>  @(12, 3)
+drill = Assembler<recipe=electric-mining-drill>  @(13, 4)
 box = Chest<provider>                            @(18, 4)
 wire bw red: e
 net s_fe: fe -> e when bw.iron-plate < 40

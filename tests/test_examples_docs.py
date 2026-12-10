@@ -67,7 +67,7 @@ NOT_COMMANDS = {"X", "commands", "command", "run", "is", "the", "and", "or", "a"
                 "standin:", "compile:", "dnp:", "unfold:", "check:", "rates:", "says", "say:",
                 "stock:", "capital:", "stats:", "chart:", "alerts:", "research:", "tech:",
                 "recipes:", "chat:", "lua:", "fresh:", "decon:", "request:", "merge:",
-                "read-terrain:", "unhold:", "unroute:", "migrate-origins:", "migrate-surface:",
+                "read-terrain:", "unhold:", "unroute:", "migrate-surface:",
                 "catalog:", "steps", "step", "wrapper", "wrapper's"}
 
 

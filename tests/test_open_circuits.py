@@ -176,7 +176,7 @@ set lamp: cb.circuit_condition="signal-A>5", cb.use_colors=true
         """5.0.11 (exp10 finding 18): a cb. field the entity's type doesn't have (the game's
         blueprint fields, fkcore/data/blueprint_fields.json) is a check line naming the entity,
         the field and the fields it has; the setting still goes in (the game may take more)."""
-        src = ("rp = Entity<name=roboport> @(0, 0)\n"
+        src = ("rp = Entity<name=roboport> @(2, 2)\n"
                "set rp: cb.read_items_mode=1, cb.read_robot_statz=true\n")
         _f, lay, _l, cks = laid(src)
         self.assertEqual(len(cks), 1, [c.msg for c in cks])
@@ -193,7 +193,7 @@ set lamp: cb.circuit_condition="signal-A>5", cb.use_colors=true
     def test_raw_settings_go_on_any_template_and_its_hands(self):
         src = """
 src  = Chest<requester, item=iron-plate, rate=1/s, bp.bar=4> @(0, 0)
-gear = Assembler<recipe=iron-gear-wheel>                   @(4, 0)
+gear = Assembler<recipe=iron-gear-wheel>                   @(5, 1)
 net feed: src -> gear
 set gear.in: cb.circuit_read_hand_contents=true
 """
@@ -223,7 +223,7 @@ set gear.in: cb.circuit_read_hand_contents=true
 class KindsTest(unittest.TestCase):
     def test_the_preludes_presets(self):
         src = """
-rc   = RobotCounter      @(0, 0)
+rc   = RobotCounter      @(2, 2)
 lamp = ColourLamp        @(6, 0)
 spk  = Alarm             @(9, 0)
 note = Display<bp.text="hello"> @(12, 0)
@@ -263,7 +263,7 @@ class SignalsTest(unittest.TestCase):
     def test_a_never_sent_signal_is_refused_where_it_is_written(self):
         src = """
 k    = Constant<signals="signal-each=1"> @(0, 0)
-gate = Assembler<recipe=iron-gear-wheel> @(3, 0) when ctl.signal-A > 0
+gate = Assembler<recipe=iron-gear-wheel> @(4, 1) when ctl.signal-A > 0
 wire ctl red: k -> gate
 """
         flat = flat_of(src)
@@ -277,7 +277,7 @@ wire ctl red: k -> gate
     def test_a_new_virtual_signal_is_a_signal(self):
         flat = flat_of("signal bell = signal-alarm\n" + """
 k    = Constant<signals="bell=1"> @(0, 0)
-gate = Assembler<recipe=iron-gear-wheel> @(3, 0) when ctl.bell > 0
+gate = Assembler<recipe=iron-gear-wheel> @(4, 1) when ctl.bell > 0
 wire ctl red: k -> gate
 """)
         self.assertEqual([c for c in flat.checks if c.code == "no-signal"], [])
@@ -287,11 +287,11 @@ class AnyBuildingTest(unittest.TestCase):
     def test_entities_with_connectors_take_wires(self):
         src = """
 box  = Chest<storage>                   @(0, 0)
-rp   = Entity<name=roboport>            @(3, 0)
+rp   = Entity<name=roboport>            @(5, 2)
 lamp = Entity<name=small-lamp>          @(8, 0)
 spk  = Entity<name=programmable-speaker> @(10, 0)
 note = Entity<name=display-panel>       @(12, 0)
-stop = Entity<name=train-stop>          @(14, 0)
+stop = Entity<name=train-stop>          @(15, 1)
 wire w red: box -> rp, lamp, spk, note, stop
 """
         _f, lay, lines, cks = laid(src)
@@ -303,7 +303,7 @@ wire w red: box -> rp, lamp, spk, note, stop
     def test_a_building_without_a_connector_is_a_no_wire_line(self):
         src = """
 box = Chest<storage>        @(0, 0)
-bc  = Entity<name=beacon>   @(3, 0)
+bc  = Entity<name=beacon>   @(4, 1)
 wire w red: box -> bc
 """
         _f, lay, _l, cks = laid(src)

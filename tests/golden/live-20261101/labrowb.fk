@@ -11,7 +11,7 @@ module LabRowB size 16x3 {
   port b_out : out chemical-science-pack   @n15
   stack r_in -> r_out, g_in -> g_out, b_in -> b_out
   west = Literal<file="labrowb.json"> @(0, 0)
-  east = Lab @(10, 0)
+  east = Lab @(11, 1)
   net r: r_in -> east, r_out
   net g: g_in -> east, g_out
   net b: b_in -> east, b_out

@@ -21,14 +21,14 @@ CAT = Catalog.load()
 GEARS = """module Gears size 20x12 {
   port fe : in iron-plate @w5
   port out : out iron-gear-wheel @e5
-  gear = Assembler<recipe=iron-gear-wheel> @(8, 4)
+  gear = Assembler<recipe=iron-gear-wheel> @(9, 5)
   net fe: fe -> gear
   net g: gear -> out
 }
 """
 PIPES = """module Pipes size 20x12 {
   port fe : in iron-plate @w5
-  pipe = Assembler<recipe=pipe> @(8, 4)
+  pipe = Assembler<recipe=pipe> @(9, 5)
   box = Chest<provider> @(14, 4)
   net fe: fe -> pipe
   net o: pipe -> box

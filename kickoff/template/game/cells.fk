@@ -27,7 +27,7 @@ module FurnaceCell<plate=iron-plate, ore=iron-ore> size 7x3 {
   port pl_in   : in  $plate @n6
   port pl_out  : out $plate @s6
   stack ore_in -> ore_out, pl_out -> pl_in
-  f = Furnace<recipe=$plate, machine=electric-furnace> @(2, 0)
+  f = Furnace<recipe=$plate, machine=electric-furnace> @(3, 1)
   net o: ore_in -> f, ore_out
   net p: pl_in, f -> pl_out
 }
@@ -42,8 +42,8 @@ module FurnacePair<plate=iron-plate, ore=iron-ore> size 13x3 {
   port ob_in  : in  $ore   @s12
   port ob_out : out $ore   @n12
   stack oa_in -> oa_out, pl_out -> pl_in, ob_in -> ob_out
-  w = Furnace<recipe=$plate, machine=electric-furnace> @(2, 0)
-  e = Furnace<recipe=$plate, machine=electric-furnace> @(8, 0)
+  w = Furnace<recipe=$plate, machine=electric-furnace> @(3, 1)
+  e = Furnace<recipe=$plate, machine=electric-furnace> @(9, 1)
   net a: oa_in -> w, oa_out
   net b: ob_in -> e, ob_out
   net p: pl_in, w, e -> pl_out
@@ -58,7 +58,7 @@ module StoneFurnaceCell<plate=iron-plate, ore=iron-ore, fuel=coal> size 6x2 {
   port pl_in  : in  $plate @n5
   port pl_out : out $plate @s5
   stack f_in -> f_out, pl_out -> pl_in
-  f = Furnace<recipe=$plate, fuel=$fuel> @(2, 0)
+  f = Furnace<recipe=$plate, fuel=$fuel> @(3, 1)
   net o items $ore:  f_in -> f, f_out
   net c items $fuel: f_in -> f, f_out
   lanes o | c
@@ -79,8 +79,8 @@ module SmelterPair<plate=iron-plate, ore=iron-ore, fuel=coal> size 11x2 {
   port pe_in  : in  $plate       @n10
   port pe_out : out $plate       @s10
   stack f_in -> f_out, pw_out -> pw_in, pe_out -> pe_in
-  w = Furnace<recipe=$plate, fuel=$fuel> @(2, 0)
-  e = Furnace<recipe=$plate, fuel=$fuel> @(7, 0)
+  w = Furnace<recipe=$plate, fuel=$fuel> @(3, 1)
+  e = Furnace<recipe=$plate, fuel=$fuel> @(8, 1)
   net o items $ore:  f_in -> w, e, f_out
   net c items $fuel: f_in -> w, e, f_out
   lanes o | c
@@ -113,7 +113,7 @@ module AsmCell<recipe, ins, out> size 7x3 {
   port out_in  : in  $out @n6
   port out_out : out $out @s6
   stack in_in -> in_out, out_out -> out_in
-  a = Assembler<recipe=$recipe> @(2, 0)
+  a = Assembler<recipe=$recipe> @(3, 1)
   net i items $ins[0]: in_in -> a, in_out
   net j items $ins[1]: in_in -> a, in_out
   lanes i | j
@@ -127,7 +127,7 @@ module AsmCell1<recipe, ins, out> size 7x3 {
   port out_in  : in  $out @n6
   port out_out : out $out @s6
   stack in_in -> in_out, out_out -> out_in
-  a = Assembler<recipe=$recipe> @(2, 0)
+  a = Assembler<recipe=$recipe> @(3, 1)
   net i: in_in -> a, in_out
   net g: out_in, a -> out_out
 }
@@ -154,16 +154,16 @@ module CircuitCell size 23x9 {
   port ei_in  : in  iron-plate         @s22
   port ei_out : out iron-plate         @n22
   stack wi_in -> wi_out, wo_out -> wo_in, cu_in -> cu_out, eo_out -> eo_in, ei_in -> ei_out
-  wa = Assembler<recipe=electronic-circuit> @(3, 1)
-  wb = Assembler<recipe=electronic-circuit> @(3, 5)
-  w0 = Assembler<recipe=copper-cable>       @(7, 0)
-  w1 = Assembler<recipe=copper-cable>       @(7, 3)
-  w2 = Assembler<recipe=copper-cable>       @(7, 6)
-  e0 = Assembler<recipe=copper-cable>       @(13, 0)
-  e1 = Assembler<recipe=copper-cable>       @(13, 3)
-  e2 = Assembler<recipe=copper-cable>       @(13, 6)
-  ea = Assembler<recipe=electronic-circuit> @(17, 1)
-  eb = Assembler<recipe=electronic-circuit> @(17, 5)
+  wa = Assembler<recipe=electronic-circuit> @(4, 2)
+  wb = Assembler<recipe=electronic-circuit> @(4, 6)
+  w0 = Assembler<recipe=copper-cable>       @(8, 1)
+  w1 = Assembler<recipe=copper-cable>       @(8, 4)
+  w2 = Assembler<recipe=copper-cable>       @(8, 7)
+  e0 = Assembler<recipe=copper-cable>       @(14, 1)
+  e1 = Assembler<recipe=copper-cable>       @(14, 4)
+  e2 = Assembler<recipe=copper-cable>       @(14, 7)
+  ea = Assembler<recipe=electronic-circuit> @(18, 2)
+  eb = Assembler<recipe=electronic-circuit> @(18, 6)
   net wi: wi_in -> wa, wb, wi_out
   net ei: ei_in -> ea, eb, ei_out
   net cu: cu_in -> w0, w1, w2, e0, e1, e2, cu_out
@@ -185,7 +185,7 @@ module LabCell<packs=automation-science-pack|logistic-science-pack> size 5x3 {
   port p_in  : in  $packs[0] | $packs[1] @s0
   port p_out : out $packs[0] | $packs[1] @n0
   stack p_in -> p_out
-  lab = Lab @(2, 0)
+  lab = Lab @(3, 1)
   net r items $packs[0]: p_in -> lab, p_out
   net g items $packs[1]: p_in -> lab, p_out
   lanes r | g
@@ -295,7 +295,7 @@ module MallCell<recipe, items> size 7x3 {
   port s_in  : in  $items @s0
   port s_out : out $items @n0
   stack s_in -> s_out
-  a   = Assembler<recipe=$recipe> @(2, 0)
+  a   = Assembler<recipe=$recipe> @(3, 1)
   box = Chest<provider> @(6, 1)
   net s items $items limited "the loop's gates hold what goes round": s_in -> a, s_out
   net o: a -> box
@@ -329,7 +329,6 @@ module ChestEndBuffer<items> buffer size 3x5 {
 #   sw = PowerSwitch @(36, 4) when shed.hold.S = 0
 # It has no ports, so its wire and combinator are named from outside.
 module Hysteresis<in, out, lo, hi> {
-  latch = Decider<if="green.$in < $lo or (red.$out > 0 and green.$in < $hi)", out="$out=1"> @(0, 0)
+  latch = Decider<if="green.$in < $lo or (red.$out > 0 and green.$in < $hi)", out="$out=1"> @(0, 1)
   wire hold red: latch.out -> latch.in
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

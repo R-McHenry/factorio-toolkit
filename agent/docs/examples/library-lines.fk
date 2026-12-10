@@ -20,4 +20,3 @@ net fuel:  coal -> smelt.f_in
 lanes ore_ | fuel
 net plates: smelt.pw_out, smelt.pe_out -> cable.in_in
 net wire:   cable.out_out -> box
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

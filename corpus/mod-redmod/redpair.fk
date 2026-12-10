@@ -14,4 +14,3 @@ module RedPair size 23x39 {
   net gp: gp_in -> red.gp_in, red2.gp_in
   net cu: cu_in -> red.cu_in, red2.cu_in
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

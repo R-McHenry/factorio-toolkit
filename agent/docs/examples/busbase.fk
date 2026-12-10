@@ -8,8 +8,8 @@
 # and by game minute 30 science ran at the model's rates.
 module IronSmelt size 34x62 {
   port plate : out iron-plate @s16
-  ore   = MinerRow<n=16, resource=iron-ore> @(8, 2, rot 1)
-  coal  = MinerRow<n=2, resource=coal>      @(32, 30, rot 1)
+  ore   = MinerRow<n=16, resource=iron-ore> @(7, 2, rot 1)
+  coal  = MinerRow<n=2, resource=coal>      @(31, 30, rot 1)
   smelt = SmelterArray<n=24, recipe=iron-plate> @(11, 26)
   net ore_: ore -> smelt
   net fuel: coal -> smelt
@@ -18,8 +18,8 @@ module IronSmelt size 34x62 {
 
 module CopperSmelt size 34x62 {
   port plate : out copper-plate @s16
-  ore   = MinerRow<n=8, resource=copper-ore> @(8, 14, rot 1)
-  coal  = MinerRow<n=2, resource=coal>       @(32, 30, rot 1)
+  ore   = MinerRow<n=8, resource=copper-ore> @(7, 14, rot 1)
+  coal  = MinerRow<n=2, resource=coal>       @(31, 30, rot 1)
   smelt = SmelterArray<n=12, recipe=copper-plate> @(11, 26)
   net ore_: ore -> smelt
   net fuel: coal -> smelt
@@ -42,12 +42,12 @@ module Circuits size 18x32 {
 module Mall size 20x44 {
   port iron : in iron-plate         @s6
   port circ : in electronic-circuit @s12
-  gear  = Assembler<recipe=iron-gear-wheel>       @(8, 26)
-  belt  = Assembler<recipe=transport-belt>        @(4, 2)
-  ins   = Assembler<recipe=inserter>              @(4, 10)
-  asm   = Assembler<recipe=assembling-machine-1>  @(4, 18)
-  drill = Assembler<recipe=electric-mining-drill> @(12, 18)
-  pipe  = Assembler<recipe=pipe>                  @(12, 10)
+  gear  = Assembler<recipe=iron-gear-wheel>       @(9, 27)
+  belt  = Assembler<recipe=transport-belt>        @(5, 3)
+  ins   = Assembler<recipe=inserter>              @(5, 11)
+  asm   = Assembler<recipe=assembling-machine-1>  @(5, 19)
+  drill = Assembler<recipe=electric-mining-drill> @(13, 19)
+  pipe  = Assembler<recipe=pipe>                  @(13, 11)
   belt_c  = Chest<provider, limit=4> @(1, 3)
   ins_c   = Chest<provider, limit=4> @(1, 11)
   asm_c   = Chest<provider, limit=2> @(1, 19)
@@ -67,11 +67,11 @@ module Science size 44x50 {
   port iron   : in iron-plate         @s4
   port copper : in copper-plate       @s10
   port circ   : in electronic-circuit @s16
-  gears = AsmRow<n=2, recipe=iron-gear-wheel>         @(2, 34, rot 3)
-  red   = AsmRow<n=5, recipe=automation-science-pack> @(12, 35, rot 3)
-  insm  = Assembler<recipe=inserter>                  @(24, 36)
-  beltm = Assembler<recipe=transport-belt>            @(24, 28)
-  green = AsmRow<n=6, recipe=logistic-science-pack>   @(32, 34, rot 3)
+  gears = AsmRow<n=2, recipe=iron-gear-wheel>         @(2, 33, rot 3)
+  red   = AsmRow<n=5, recipe=automation-science-pack> @(12, 34, rot 3)
+  insm  = Assembler<recipe=inserter>                  @(25, 37)
+  beltm = Assembler<recipe=transport-belt>            @(25, 29)
+  green = AsmRow<n=6, recipe=logistic-science-pack>   @(32, 33, rot 3)
   redbox   = Chest<provider, limit=8> @(14, 4)
   greenbox = Chest<provider, limit=8> @(34, 4)
   net fe:     iron -> gears, insm, beltm

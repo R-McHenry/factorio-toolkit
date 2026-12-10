@@ -14,10 +14,10 @@ CAT = Catalog.load()
 # and each assembler, and no tile for a belt to leave by
 HUB = """
 q   = Chest<requester, item="iron-plate,iron-gear-wheel,copper-plate,wood,copper-cable"> @(5, 5)
-n   = Assembler<recipe=iron-gear-wheel> @(4, 1)
-e   = Assembler<recipe=transport-belt> @(7, 4)
-s   = Assembler<recipe=copper-cable> @(4, 7)
-w   = Assembler<recipe=small-electric-pole> @(1, 4)
+n   = Assembler<recipe=iron-gear-wheel> @(5, 2)
+e   = Assembler<recipe=transport-belt> @(8, 5)
+s   = Assembler<recipe=copper-cable> @(5, 8)
+w   = Assembler<recipe=small-electric-pole> @(2, 5)
 """
 
 
@@ -161,8 +161,8 @@ net cb items copper-cable: q -> w
         # fe into g and c, cu into c: one hand into c carries both (fe belted c, 6 belts, before)
         flat, r = routed("""
 q   = Chest<requester, item="iron-plate,copper-cable"> @(5, 5)
-g   = Assembler<recipe=iron-gear-wheel> @(7, 4)
-c   = Assembler<recipe=electronic-circuit> @(1, 4)
+g   = Assembler<recipe=iron-gear-wheel> @(8, 5)
+c   = Assembler<recipe=electronic-circuit> @(2, 5)
 net fe items iron-plate: q -> g, c
 net cu items copper-cable: q -> c
 """)
@@ -177,8 +177,8 @@ net cu items copper-cable: q -> c
         flat, r = routed("""
 q1  = Chest<requester, item=iron-plate> @(4, 0)
 q2  = Chest<requester, item=iron-plate> @(4, 2)
-a   = Assembler<recipe=iron-gear-wheel> @(0, 0)
-b   = Assembler<recipe=iron-gear-wheel> @(6, 0)
+a   = Assembler<recipe=iron-gear-wheel> @(1, 1)
+b   = Assembler<recipe=iron-gear-wheel> @(7, 1)
 net fe: q1, q2 -> a, b
 """)
         self.assert_connected(flat, r)
@@ -192,8 +192,8 @@ net fe: q1, q2 -> a, b
         flat, r = routed("""
 q1  = Chest<requester, item=iron-plate> @(5, 5)
 q2  = Chest<requester, item=iron-plate> @(5, 15)
-g   = Assembler<recipe=iron-gear-wheel> @(7, 4)
-h   = Assembler<recipe=iron-gear-wheel> @(7, 14)
+g   = Assembler<recipe=iron-gear-wheel> @(8, 5)
+h   = Assembler<recipe=iron-gear-wheel> @(8, 15)
 net fe: q1, q2 -> g, h
 """)
         self.assert_connected(flat, r)
@@ -202,8 +202,8 @@ net fe: q1, q2 -> g, h
     def test_an_adjacent_consumer_and_a_far_one(self):
         flat, r = routed("""
 q   = Chest<requester, item=iron-plate> @(5, 5)
-g   = Assembler<recipe=iron-gear-wheel> @(7, 4)
-far = Assembler<recipe=iron-gear-wheel> @(20, 4)
+g   = Assembler<recipe=iron-gear-wheel> @(8, 5)
+far = Assembler<recipe=iron-gear-wheel> @(21, 5)
 net fe: q -> g, far
 """)
         self.assert_connected(flat, r)
@@ -230,8 +230,8 @@ net all items iron-plate, iron-gear-wheel, copper-plate, wood, copper-cable spli
         # no way out of the chest)
         two = """
 q   = Chest<requester, item="iron-plate,copper-cable"> @(5, 5)
-g   = Assembler<recipe=iron-gear-wheel> @(7, 4)
-c   = Assembler<recipe=electronic-circuit> @(1, 4)
+g   = Assembler<recipe=iron-gear-wheel> @(8, 5)
+c   = Assembler<recipe=electronic-circuit> @(2, 5)
 net fe items iron-plate: q -> g, c
 net cu items copper-cable: q -> c
 """

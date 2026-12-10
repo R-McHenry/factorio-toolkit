@@ -144,7 +144,7 @@ module Mix size 7x3 {
   port m_in  : in  iron-ore, coal @s0
   port m_out : out iron-ore, coal @n0
   stack m_in -> m_out
-  f = Furnace<recipe=iron-plate> @(2, 0)
+  f = Furnace<recipe=iron-plate> @(3, 1)
   net m: m_in -> f, m_out
 }
 src = Chest<requester, item="iron-ore,coal", rate=1/s> @(10, 2)

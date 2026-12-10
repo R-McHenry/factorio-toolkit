@@ -12,8 +12,8 @@ from fkcore.steiner import Grid
 CAT = Catalog.load()
 
 BASE = """
-ore   = MinerRow<n=2, resource=iron-ore>  @(17, 7, rot 2)
-coal  = MinerRow<n=1, resource=coal>      @(27, 4, rot 2)
+ore   = MinerRow<n=2, resource=iron-ore>  @(16, 6, rot 2)
+coal  = MinerRow<n=1, resource=coal>      @(26, 3, rot 2)
 smelt = SmelterRow<n=2, recipe=iron-plate> @(6, 12)
 pipes = AsmRow<n=1, recipe=pipe>           @(6, 24)
 net ore_: ore -> smelt

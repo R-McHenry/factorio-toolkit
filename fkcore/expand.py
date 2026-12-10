@@ -867,23 +867,6 @@ def _param_text(v):
     return str(v)
 
 
-#: 3.0.1 (Rory, 2026-11-08: "everything should be done by origins"): ``@(x, y, rot r)`` puts the
-#: instance's own origin, its (0, 0), at (x, y) and turns its contents r quarter turns clockwise
-#: about that point. A turned module that grows keeps every piece where it was; before 3.0.1 the
-#: turned frame's top-left corner landed on (x, y), so a turned module that grew moved all its
-#: contents. A single machine (a Pump, a Chest) can't grow: its (x, y) stays its top-left tile,
-#: turned or not, as in the game. False: the 3.0.0 reading (``fk migrate-origins`` reads the old
-#: hints with it).
-ORIGIN_HINTS = True
-
-#: 5.1 (ISOTROPY-AUDIT rule 3, step 4): a single machine (a Chest, a Pump, an inserter) turns
-#: about its origin like every other instance: ``@(x, y, rot r)`` puts the top-left corner of its
-#: footprint facing north at (x, y) and turns it r quarter turns clockwise about that point, so a
-#: design turned by hand turns its single machines too. False: the reading before 5.1, its hint
-#: its turned footprint's top-left tile at every rot (``fk migrate-frames`` reads old hints so).
-SINGLE_ORIGIN = True
-
-
 def _turned_frame(frame, rot):
     """``frame`` (x0, y0, x1, y1, unturned) turned ``rot`` quarter turns about its origin: a
     ``frames.Box`` (frames only, no move)."""
@@ -930,6 +913,20 @@ def designer_hint(flat, path, hint):
     return _clean(x), _clean(y), rot
 
 
+def cell_of_hint(flat, cat, path, hint):
+    """The ``@(x, y, rot r)`` to write for instance ``path`` whose origin hint, as the layout code
+    holds it, is ``hint``: its origin cell (``lang.cell_hint`` and ``elaborate._machine_hint``,
+    undone)."""
+    from . import cells, lang
+    x, y, rot = lang.hint_cell(*hint)
+    inst = flat.insts.get(path)
+    if inst is not None and is_single(inst) and len(inst.machines) == 1:
+        w, h = cat.size(flat.machines[inst.machines[0]].prototype)
+        dx, dy = cells.turn(-(w // 2), -(h // 2), int(rot))
+        x, y = x - dx, y - dy
+    return _clean(x), _clean(y), rot
+
+
 def module_sizes(flat):
     """{instance path: (w, h)}: every sealed module instance's unturned frame, the reference box
     its corner is placed by (``fkp.invariants``' ``sizes``)."""
@@ -943,19 +940,13 @@ def literal_frame(inst):
     return fx, fy, fx + w, fy + h
 
 
-def turns_in_place(inst):
-    """A single machine read the way before 5.1 (``SINGLE_ORIGIN`` False): its hint is its
-    top-left tile at every rot. Since 5.1 nothing turns in place."""
-    return not SINGLE_ORIGIN and is_single(inst)
-
-
 def is_single(inst):
     """A single machine: a Chest, a Pump, an inserter: one entity, no frame to grow."""
     return inst.module is None and inst.kind != "Literal" and _core(inst) in _SINGLE
 
 
 def origin_hints(flat, cat, final=True):
-    """3.0.1: every turned instance's ``@(x, y, rot r)`` read as its origin (``ORIGIN_HINTS``),
+    """Every turned instance's ``@(x, y, rot r)`` read as its origin,
     turned into the corner hint the layout code places by, innermost first (an instance's frame
     is its children's, placed). The hint as written stays in ``hints["origin"]``; an instance
     that has one is done. A turned instance waits while a turned instance inside it waits.
@@ -963,8 +954,6 @@ def origin_hints(flat, cat, final=True):
     frame isn't known yet waits for the final pass. -> notes, one per turned instance the final
     pass can't place by its origin (its hint is left as written)."""
     notes = []
-    if not ORIGIN_HINTS:
-        return notes
     frames, waiting = {}, []
     for path in sorted(flat.insts, key=lambda p: (-p.count("/"), p)):
         inst = flat.insts[path]
@@ -979,7 +968,7 @@ def origin_hints(flat, cat, final=True):
             inst.hints = dict(inst.hints, at=(_clean(x + frame[0]), _clean(y + frame[1]), rot),
                               origin=hint)
             continue
-        if not int(hint[2]) % 4 or turns_in_place(inst):
+        if not int(hint[2]) % 4:
             continue
         if any(w.startswith(path + "/") for w in waiting):
             waiting.append(path)

@@ -1185,13 +1185,13 @@ def written_hint(flat, cat, path, corner):
     hint as its origin), the corner itself for an unturned one or a single machine."""
     from . import expand
     x, y, rot = corner
-    inst = flat.insts[path]
-    if int(rot) % 4 == 0 or expand.turns_in_place(inst):
-        return expand.designer_hint(flat, path, (x, y, 0 if int(rot) % 4 == 0 else rot))
+    if int(rot) % 4 == 0:
+        return expand.cell_of_hint(flat, cat, path, expand.designer_hint(flat, path, (x, y, 0)))
     frame = expand._own_frame(flat, path, cat, {})
     if frame is None:
         return corner
-    return expand.designer_hint(flat, path, expand.origin_hint((x, y, rot), frame))
+    return expand.cell_of_hint(flat, cat, path, expand.designer_hint(
+        flat, path, expand.origin_hint((x, y, rot), frame)))
 
 
 def _module_file(path, module):

@@ -193,11 +193,11 @@ module Flower size 900x1024 {
   port ridge_stone2 : in stone | stone @w303
 
   circuit = RiverCircuit @(350, 16)
-  fen = RiverFen @(824, 300, rot 1)
-  works = RiverWorks @(824, 524, rot 1)
-  mesa = RiverMesa @(550, 1008, rot 2)
-  meadow = RiverMeadow @(76, 724, rot 3)
-  ridge = RiverRidge @(76, 500, rot 3)
+  fen = RiverFen @(823, 300, rot 1)
+  works = RiverWorks @(823, 524, rot 1)
+  mesa = RiverMesa @(549, 1007, rot 2)
+  meadow = RiverMeadow @(76, 723, rot 3)
+  ridge = RiverRidge @(76, 499, rot 3)
   core = Core @(300, 300)
   cn = CorrN @(279, 279)
   ce = CorrE @(603, 300)

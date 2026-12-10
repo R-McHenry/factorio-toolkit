@@ -9,4 +9,3 @@ net fe: fe -> col.in_in
 net gw: gw -> col.in_in
 lanes fe | gw
 net o: col.out_out -> box, box2
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

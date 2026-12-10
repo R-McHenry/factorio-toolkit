@@ -15,30 +15,30 @@ module RiverMesa size 200x260 {
   port plastic_in : in plastic-bar | plastic-bar @s40
   port lds : out low-density-structure @s100
   port tap : out low-density-structure | copper-plate @s120
-  cs0 = Spring<plate=copper-plate, ore=copper-ore> @(40, 50, rot 2)
-  cs1 = Spring<plate=copper-plate, ore=copper-ore> @(80, 50, rot 2)
-  cs2 = Spring<plate=copper-plate, ore=copper-ore> @(120, 50, rot 2)
-  fs  = SpringN<plate=iron-plate, ore=iron-ore> @(160, 56, rot 2)
+  cs0 = Spring<plate=copper-plate, ore=copper-ore> @(39, 49, rot 2)
+  cs1 = Spring<plate=copper-plate, ore=copper-ore> @(79, 49, rot 2)
+  cs2 = Spring<plate=copper-plate, ore=copper-ore> @(119, 49, rot 2)
+  fs  = SpringN<plate=iron-plate, ore=iron-ore> @(159, 55, rot 2)
   sp  = Split<item=plastic-bar> @(38, 215)
-  ss  = SpringN<plate=steel-plate, ore=iron-plate> @(196, 56, rot 2)
+  ss  = SpringN<plate=steel-plate, ore=iron-plate> @(195, 55, rot 2)
   c0 = Stack<cell=LdsB, n=5> @(30, 162)
-  t0 = Beacon1 @(30, 147)
-  b0 = Beacon1 @(30, 165)
+  t0 = Beacon1 @(31, 148)
+  b0 = Beacon1 @(31, 166)
   c1 = Stack<cell=LdsB, n=5> @(45, 162)
-  t1 = Beacon1 @(45, 147)
-  b1 = Beacon1 @(45, 165)
+  t1 = Beacon1 @(46, 148)
+  b1 = Beacon1 @(46, 166)
   c2 = Stack<cell=LdsB, n=5> @(60, 162)
-  t2 = Beacon1 @(60, 147)
-  b2 = Beacon1 @(60, 165)
+  t2 = Beacon1 @(61, 148)
+  b2 = Beacon1 @(61, 166)
   c3 = Stack<cell=LdsB, n=5> @(75, 162)
-  t3 = Beacon1 @(75, 147)
-  b3 = Beacon1 @(75, 165)
+  t3 = Beacon1 @(76, 148)
+  b3 = Beacon1 @(76, 166)
   c4 = Stack<cell=LdsB, n=5> @(90, 162)
-  t4 = Beacon1 @(90, 147)
-  b4 = Beacon1 @(90, 165)
+  t4 = Beacon1 @(91, 148)
+  b4 = Beacon1 @(91, 166)
   c5 = Stack<cell=LdsB, n=5> @(105, 162)
-  t5 = Beacon1 @(105, 147)
-  b5 = Beacon1 @(105, 165)
+  t5 = Beacon1 @(106, 148)
+  b5 = Beacon1 @(106, 166)
   net feo: fe_ore1 -> fs.ore
   net fea items iron-plate: fs.pa -> ss.ore
   net feb items iron-plate: fs.pb -> ss.ore
@@ -63,4 +63,3 @@ module RiverMesa size 200x260 {
   net tcu items copper-plate: c5.cu_out -> tap
   lanes l | tcu
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

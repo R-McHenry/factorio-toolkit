@@ -21,19 +21,19 @@ CAT = Catalog.load()
 
 CELL = """
 fe   = Chest<requester, item=iron-plate, request=400>  @(0, 0)
-gear = Assembler<recipe=iron-gear-wheel>                @(2, 0)
-red  = Assembler<recipe=automation-science-pack>        @({red}, 0)
-lab1 = Lab                                              @({lab}, 0)
-cu   = Chest<requester, item=copper-plate, request=200> @({red}, {cu})
+gear = Assembler<recipe=iron-gear-wheel>                @(3, 1)
+red  = Assembler<recipe=automation-science-pack>        @({red}, 1)
+lab1 = Lab                                              @({lab}, 1)
+cu   = Chest<requester, item=copper-plate, request=200> @({cux}, {cu})
 net fe:    fe -> gear
 net gears: gear -> red
 net cu:    cu -> red
 net packs: red -> lab1
 """
 
-GAPS = {"1 tile": dict(red=6, lab=10, cu=4),
-        "2 tiles": dict(red=7, lab=12, cu=5),
-        "3 tiles": dict(red=8, lab=14, cu=6)}
+GAPS = {"1 tile": dict(red=7, lab=11, cux=6, cu=4),
+        "2 tiles": dict(red=8, lab=13, cux=7, cu=5),
+        "3 tiles": dict(red=9, lab=15, cux=8, cu=6)}
 
 
 def laid(src):

@@ -15,7 +15,7 @@ module PlasticCell<fuel=coal> size 12x5 {
   port p_in    : in  plastic-bar   @n11
   port p_out   : out plastic-bar   @s11
   stack c_in -> c_out, gas_in -> gas_out, p_out -> p_in
-  plant = Plastics @(5, 1)
+  plant = Plastics @(6, 2)
   net c: c_in -> plant, c_out
   net g: gas_in -> plant, gas_out
   net p: p_in, plant -> p_out
@@ -29,4 +29,3 @@ box   = Chest<provider, limit=8, rate=8/s> @(18, 26)
 net fuel:    coal -> line.c_in
 net gas_:    gas -> line.gas_in
 net plastic: line.p_out -> box
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

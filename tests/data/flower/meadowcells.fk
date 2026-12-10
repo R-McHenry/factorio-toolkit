@@ -14,8 +14,8 @@ module CuB size 10x3 {
   port pl_in   : in  copper-plate @n9
   port pl_out  : out copper-plate @s9
   stack ore_in -> ore_out, pl_out -> pl_in
-  b = Beacon1 @(0, 0)
-  f = EFurnP2<recipe=copper-plate> @(5, 0)
+  b = Beacon1 @(1, 1)
+  f = EFurnP2<recipe=copper-plate> @(6, 1)
   net o: ore_in -> f, ore_out
   net p: pl_in, f -> pl_out
 }
@@ -27,8 +27,8 @@ module GearB size 10x3 {
   port g_in   : in  iron-gear-wheel @n9
   port g_out  : out iron-gear-wheel @s9
   stack fe_in -> fe_out, g_out -> g_in
-  b = Beacon1 @(0, 0)
-  m = Asm3P<recipe=iron-gear-wheel> @(5, 0)
+  b = Beacon1 @(1, 1)
+  m = Asm3P<recipe=iron-gear-wheel> @(6, 1)
   net f: fe_in -> m, fe_out
   net g: g_in, m -> g_out
 }
@@ -41,8 +41,8 @@ module SciB<recipe, a, b, pack> size 10x3 {
   port p_in   : in  $pack @n9
   port p_out  : out $pack @s9
   stack in_in -> in_out, p_out -> p_in
-  bc = Beacon1 @(0, 0)
-  m = Asm3P<recipe=$recipe> @(5, 0)
+  bc = Beacon1 @(1, 1)
+  m = Asm3P<recipe=$recipe> @(6, 1)
   net na items $a: in_in -> m, in_out
   net nb items $b: in_in -> m, in_out
   lanes na | nb
@@ -57,8 +57,8 @@ module BeltB size 10x3 {
   port p_in   : in  transport-belt @n9
   port p_out  : out transport-belt @s9
   stack in_in -> in_out, p_out -> p_in
-  bc = Beacon1 @(0, 0)
-  m = Asm3N<recipe=transport-belt> @(5, 0)
+  bc = Beacon1 @(1, 1)
+  m = Asm3N<recipe=transport-belt> @(6, 1)
   net fe items iron-plate: in_in -> m, in_out
   net gw items iron-gear-wheel: in_in -> m, in_out
   lanes fe | gw
@@ -76,8 +76,8 @@ module InsB size 11x3 {
   port p_in   : in  inserter @n10
   port p_out  : out inserter @s10
   stack fe_in -> fe_out, cg_in -> cg_out, p_out -> p_in
-  bc = Beacon1 @(0, 0)
-  m = Asm3N<recipe=inserter> @(6, 0)
+  bc = Beacon1 @(1, 1)
+  m = Asm3N<recipe=inserter> @(7, 1)
   net fe: fe_in -> m, fe_out
   net c items electronic-circuit: cg_in -> m, cg_out
   net g items iron-gear-wheel:    cg_in -> m, cg_out

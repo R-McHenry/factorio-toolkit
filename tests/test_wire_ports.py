@@ -12,7 +12,7 @@ SRC = """
 module Gears size 10x6 {
   port ctl : wire red @{side}
   src  = Chest<requester, item=iron-plate, rate=1/s> @(1, 2)
-  dst  = Assembler<recipe=iron-gear-wheel>           @(4, 1)
+  dst  = Assembler<recipe=iron-gear-wheel>           @(5, 2)
   net feed: src -> dst  when ctl.iron-gear-wheel < 50
 }
 g = Gears @({gx}, 0{rot})

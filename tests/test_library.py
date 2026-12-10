@@ -145,7 +145,7 @@ class MallTest(_Dir):
 
     def test_auto_on_a_machine_is_refused(self):
         src = ('w = Chest<provider> @(0, 0)\n'
-               'a = Assembler<recipe=pipe> @(4, 0) when w.iron-plate < auto\n')
+               'a = Assembler<recipe=pipe> @(5, 1) when w.iron-plate < auto\n')
         with self.assertRaisesRegex(ElabError, "auto is the amount a loop's recipes need"):
             self.flat("automachine", src)
 
@@ -192,13 +192,13 @@ signal A = signal-A
 signal S = signal-S
 power main: cover all
 power labs: cover l1
-acc = Accumulator<read=A> @(2, 2)
+acc = Accumulator<read=A> @(3, 3)
 shedder = Hysteresis<in=A, out=S, lo=20, hi=80> @(6, 2)
 wire level green: acc -> shedder.latch.in
-sw = PowerSwitch @(10, 2) when shedder.hold.S = 0
+sw = PowerSwitch @(11, 3) when shedder.hold.S = 0
 copper feed: main -> sw.left
 copper load: sw.right -> labs
-l1 = Lab @(20, 2)
+l1 = Lab @(21, 3)
 """
         with open(CELLS, encoding="utf-8") as fh:
             b = Build(src, files={"cells.fk": fh.read()})

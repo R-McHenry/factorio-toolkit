@@ -17,8 +17,8 @@ module LdsB size 11x3 {
   port sp_in  : in  steel-plate | plastic-bar @s10
   port sp_out : out steel-plate | plastic-bar @n10
   stack cu_out -> cu_in, l_out -> l_in, sp_in -> sp_out
-  b = Beacon1 @(0, 0)
-  a = Asm3P<recipe=low-density-structure> @(5, 0)
+  b = Beacon1 @(1, 1)
+  a = Asm3P<recipe=low-density-structure> @(6, 1)
   net c items copper-plate: cu_in -> a, cu_out
   net s items steel-plate:  sp_in -> a, sp_out
   net p items plastic-bar:  sp_in -> a, sp_out
@@ -34,26 +34,25 @@ module SpringN<plate=iron-plate, ore=iron-ore> size 27x50 {
   port pb  : out $plate @s20
   a  = Stack<cell=FurnB, n=12, plate=$plate, ore=$ore> @(1, 38)
   b  = Stack<cell=FurnB, n=12, plate=$plate, ore=$ore> @(11, 38)
-  cap0 = Beacon1 @(21, 5)
-  cap1 = Beacon1 @(21, 8)
-  cap2 = Beacon1 @(21, 11)
-  cap3 = Beacon1 @(21, 14)
-  cap4 = Beacon1 @(21, 17)
-  cap5 = Beacon1 @(21, 20)
-  cap6 = Beacon1 @(21, 23)
-  cap7 = Beacon1 @(21, 26)
-  cap8 = Beacon1 @(21, 29)
-  cap9 = Beacon1 @(21, 32)
-  cap10 = Beacon1 @(21, 35)
-  cap11 = Beacon1 @(21, 38)
-  top0 = Beacon1 @(1, 2)
-  bot0 = Beacon1 @(1, 41)
-  top1 = Beacon1 @(11, 2)
-  bot1 = Beacon1 @(11, 41)
-  top2 = Beacon1 @(21, 2)
-  bot2 = Beacon1 @(21, 41)
+  cap0 = Beacon1 @(22, 6)
+  cap1 = Beacon1 @(22, 9)
+  cap2 = Beacon1 @(22, 12)
+  cap3 = Beacon1 @(22, 15)
+  cap4 = Beacon1 @(22, 18)
+  cap5 = Beacon1 @(22, 21)
+  cap6 = Beacon1 @(22, 24)
+  cap7 = Beacon1 @(22, 27)
+  cap8 = Beacon1 @(22, 30)
+  cap9 = Beacon1 @(22, 33)
+  cap10 = Beacon1 @(22, 36)
+  cap11 = Beacon1 @(22, 39)
+  top0 = Beacon1 @(2, 3)
+  bot0 = Beacon1 @(2, 42)
+  top1 = Beacon1 @(12, 3)
+  bot1 = Beacon1 @(12, 42)
+  top2 = Beacon1 @(22, 3)
+  bot2 = Beacon1 @(22, 42)
   net o: ore -> a.ore_in, b.ore_in
   net pa_: a.pl_out -> pa
   net pb_: b.pl_out -> pb
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

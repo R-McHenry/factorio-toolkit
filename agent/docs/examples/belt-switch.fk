@@ -29,9 +29,9 @@ module SteelBay size 40x66 {
   port out : out steel-plate | iron-plate  @e40
   c1 = SteelMod @(4, 2)
   net ore_ items iron-ore: ore -> c1.fe_in
-  sd     = Entity<name=radar, cb.mode=2, cb.universe_channel={type: virtual, name: signal-1}> @(14, 61)
-  want_p = Decider<if="green.steel-plate < red.steel-plate", out="steel-plate=1"> @(17, 61)
-  want_t = Decider<if="green.iron-plate < red.iron-plate", out="iron-plate=1">    @(18, 61)
+  sd     = Entity<name=radar, cb.mode=2, cb.universe_channel={type: virtual, name: signal-1}> @(15, 62)
+  want_p = Decider<if="green.steel-plate < red.steel-plate", out="steel-plate=1"> @(17, 62)
+  want_t = Decider<if="green.iron-plate < red.iron-plate", out="iron-plate=1">    @(18, 62)
   wire sdr red:   sd -> want_p.in, want_t.in
   wire sdg green: sd -> want_p.in, want_t.in
   wire sw red:    want_p.out, want_t.out
@@ -48,4 +48,3 @@ box = Chest<provider, limit=8>                   @(60, 44)
 
 net feed: ore -> bay.ore
 net take limited "the bay's switch stops each lane while the hub has enough": bay.out -> box
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

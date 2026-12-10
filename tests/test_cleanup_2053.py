@@ -14,10 +14,10 @@ EXAMPLES = os.path.join(os.path.dirname(__file__), "..", "agent", "docs", "examp
 OIL = """
 crude  = InfinityPipe<fluid=crude-oil, rate=20/s>     @(4, 0)
 water  = InfinityPipe<fluid=water, rate=40/s>         @(12, 0)
-ref    = Refinery<recipe=advanced-oil-processing>     @(11, 9, rot 2)
-hcrack = ChemPlant<recipe=heavy-oil-cracking>         @(2, 16)
-lcrack = ChemPlant<recipe=light-oil-cracking>         @(10, 24)
-sulf   = ChemPlant<recipe=sulfur>                     @(26, 24)
+ref    = Refinery<recipe=advanced-oil-processing>     @(8, 6, rot 2)
+hcrack = ChemPlant<recipe=heavy-oil-cracking>         @(3, 17)
+lcrack = ChemPlant<recipe=light-oil-cracking>         @(11, 25)
+sulf   = ChemPlant<recipe=sulfur>                     @(27, 25)
 net crude: crude -> ref
 net wat:   water -> ref, hcrack, lcrack, sulf
 net heavy: ref -> hcrack
@@ -56,7 +56,7 @@ class AdvancedOilTest(unittest.TestCase):
         flat = flat_of("""
             water = InfinityPipe<fluid=water, rate=40/s> @(0, 0)
             gas   = InfinityPipe<fluid=petroleum-gas, rate=40/s> @(0, 8)
-            chem  = ChemPlant<recipe=sulfur> @(8, 4)
+            chem  = ChemPlant<recipe=sulfur> @(9, 5)
             net w: water -> chem
             net g: gas -> chem
         """)
@@ -64,7 +64,7 @@ class AdvancedOilTest(unittest.TestCase):
 
     def test_a_net_into_nothing_that_takes_a_fluid_keeps_them_all(self):
         flat = flat_of("""
-            ref = Refinery<recipe=advanced-oil-processing> @(0, 0)
+            ref = Refinery<recipe=advanced-oil-processing> @(2, 2)
             box = Chest<provider> @(10, 0)
             net all: ref -> box
         """)

@@ -14,4 +14,3 @@ module LabArea size 34x32 {
   net g: g_in -> labsW.g_in, labsE.g_in
   net b: b_in -> labsW.b_in, labsE.b_in
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

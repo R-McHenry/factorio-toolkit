@@ -5,8 +5,8 @@
 # Expect: `check shared-belt: 15 machines, 3 nets, 0 check lines`; out\route.txt `routed ore_|fuel:
 # 2 -> 1, trunk 8,8 E (ore_ on the left lane, fuel on the right) ...`; after the build the routed
 # rates serve the furnaces in belt order: `2 of 8 starved of iron-ore`.
-ore   = MinerRow<n=4, resource=iron-ore>   @(16, 9, rot 2)
-coal  = MinerRow<n=2, resource=coal>       @(21, 9, rot 2)
+ore   = MinerRow<n=4, resource=iron-ore>   @(15, 8, rot 2)
+coal  = MinerRow<n=2, resource=coal>       @(20, 8, rot 2)
 smelt = SmelterRow<n=8, recipe=iron-plate> @(10, 12)
 box   = Chest<provider, limit=4>           @(4, 22)
 

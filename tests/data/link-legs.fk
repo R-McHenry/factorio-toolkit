@@ -4,10 +4,10 @@
 kind Asm3   = Machine<entity=assembling-machine-3, modules=productivity-module-2>
 kind Beacon = Entity<name=beacon, modules=speed-module-2>
 
-b1  = Beacon @(5, 10)
-b2  = Beacon @(5, 13)
-c   = Asm3<recipe=copper-cable> @(10, 10)
-g   = Asm3<recipe=electronic-circuit> @(10, 14)
+b1  = Beacon @(6, 11)
+b2  = Beacon @(6, 14)
+c   = Asm3<recipe=copper-cable> @(11, 11)
+g   = Asm3<recipe=electronic-circuit> @(11, 15)
 cu  = Chest<requester, item=copper-plate, rate=4.16/s> @(9, 6)
 fe  = Chest<requester, item=iron-plate, rate=3.44/s>   @(9, 20)
 box = Chest<provider, limit=8>                         @(13, 20)

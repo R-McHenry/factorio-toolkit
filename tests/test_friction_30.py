@@ -11,7 +11,7 @@ from fkcore import elaborate
 
 CELLS = """module Cell size 3x3 {
   port o : out iron-plate @s1
-  f = Assembler<recipe=iron-gear-wheel> @(0, 0)
+  f = Assembler<recipe=iron-gear-wheel> @(1, 1)
 }
 """
 

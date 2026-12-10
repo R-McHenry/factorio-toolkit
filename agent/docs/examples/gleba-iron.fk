@@ -39,7 +39,7 @@ module IronBio<recipe, items, out, amount> size 7x3 {
   stack s_in -> s_out
   wire lw red: s
   set s: read=hold-all
-  a   = Machine<entity=biochamber, recipe=$recipe> @(2, 0) when lw.$out < $amount
+  a   = Machine<entity=biochamber, recipe=$recipe> @(3, 1) when lw.$out < $amount
   bin = Chest<plain> @(6, 1)
   net s items $items limited "the loop's cells hold it": s_in, a -> a, s_out
   net sp items spoilage: a -> bin
@@ -53,7 +53,7 @@ module IronStarter<items, amount> size 7x5 {
   stack s_in -> s_out
   wire lw red: s
   set s: read=hold-all
-  a   = Machine<entity=biochamber, recipe=iron-bacteria> @(2, 0) when lw.iron-bacteria < $amount
+  a   = Machine<entity=biochamber, recipe=iron-bacteria> @(3, 1) when lw.iron-bacteria < $amount
   jel = Chest<requester, item=jelly> @(2, 4)
   bin = Chest<plain> @(6, 1)
   net j: jel -> a
@@ -67,7 +67,7 @@ module IronFurnace<items> size 7x3 {
   port s_in  : in  $items @s0
   port s_out : out $items @n0
   stack s_in -> s_out
-  f   = Furnace<recipe=iron-plate, machine=electric-furnace> @(2, 0)
+  f   = Furnace<recipe=iron-plate, machine=electric-furnace> @(3, 1)
   box = Chest<plain> @(6, 1)
   net s items $items limited "the loop's cells hold it": s_in -> f, s_out
   net p: f -> box

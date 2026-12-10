@@ -157,7 +157,7 @@ class LogisticGateTest(unittest.TestCase):
     def test_the_flow_covers_the_capped_hands_of_the_source_and_a_free_surface_gets_the_line(self):
         d = tempfile.mkdtemp(prefix="fkgates-")
         self.addCleanup(shutil.rmtree, d, True)
-        src = ("gears = Assembler<recipe=iron-gear-wheel> @(60, 4)\n"
+        src = ("gears = Assembler<recipe=iron-gear-wheel> @(61, 5)\n"
                "fein  = Chest<plain> @(56, 5)\nbox = Chest<plain> @(66, 5)\n"
                "far   = Chest<provider> @(2, 5)\n"
                "net fe: fein -> gears\nnet gear: gears -> box\n"

@@ -114,7 +114,7 @@ class InstanceTest(unittest.TestCase):
 
     def test_defaults_and_their_override(self):
         src = ("module M<recipe=iron-gear-wheel> size 5x5 {\n"
-               "  a = Assembler<recipe=$recipe> @(1, 1)\n}\n")
+               "  a = Assembler<recipe=$recipe> @(2, 2)\n}\n")
         self.assertEqual(flat_of(src + "x = M").machines["x/a/m0"].recipe, "iron-gear-wheel")
         self.assertEqual(flat_of(src + "x = M<recipe=pipe>").machines["x/a/m0"].recipe, "pipe")
         self.assertEqual(flat_of(src + "x = M").insts["x"].params, {"recipe": "iron-gear-wheel"})
@@ -171,7 +171,7 @@ x = M<item=iron-plate, sig=signal-A, k=3>""")
         self.assertEqual(flat.machines["d/f/m0"].recipe, "iron-plate")
 
     def test_a_module_without_parameters_is_unchanged(self):
-        src = "module M size 5x5 {\n  a = Assembler<recipe=pipe> @(1, 1)\n}\nx = M<duty=0.5>"
+        src = "module M size 5x5 {\n  a = Assembler<recipe=pipe> @(2, 2)\n}\nx = M<duty=0.5>"
         flat = flat_of(src)
         self.assertEqual(flat.insts["x"].params, {"duty": 0.5})
         self.assertEqual(flat.machines["x/a/m0"].duty, 0.5)

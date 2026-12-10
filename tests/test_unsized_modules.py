@@ -86,8 +86,8 @@ class Sealing(unittest.TestCase):
         self.assertNotIn("crosses-frame", txt)
 
 
-PAIR = """ore   = MinerRow<n=4, resource=iron-ore>   @(16, 9, rot 2)
-coal  = MinerRow<n=2, resource=coal>       @(21, 9, rot 2)
+PAIR = """ore   = MinerRow<n=4, resource=iron-ore>   @(15, 8, rot 2)
+coal  = MinerRow<n=2, resource=coal>       @(20, 8, rot 2)
 smelt = SmelterRow<n=8, recipe=iron-plate> @(10, 12)
 box   = Chest<provider, limit=4>           @(4, 22)
 net ore_:   ore -> smelt

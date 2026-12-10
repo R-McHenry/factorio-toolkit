@@ -11,12 +11,12 @@ module RedSciB size 10x11 {
   port r_in   : in  automation-science-pack @n9
   port r_out  : out automation-science-pack @s9
   stack in_in -> in_out, r_out -> r_in
-  b1 = Beacon @(0, 0)
-  b2 = Beacon @(0, 4)
-  b3 = Beacon @(0, 8)
-  p1 = Asm3<recipe=automation-science-pack> @(5, 0)
-  g  = Asm3<recipe=iron-gear-wheel>         @(5, 4)
-  p2 = Asm3<recipe=automation-science-pack> @(5, 8)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 5)
+  b3 = Beacon @(1, 9)
+  p1 = Asm3<recipe=automation-science-pack> @(6, 1)
+  g  = Asm3<recipe=iron-gear-wheel>         @(6, 5)
+  p2 = Asm3<recipe=automation-science-pack> @(6, 9)
   net fe items iron-plate:   in_in -> g, in_out
   net cu items copper-plate: in_in -> p1, p2, in_out
   lanes fe | cu

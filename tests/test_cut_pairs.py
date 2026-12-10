@@ -152,7 +152,7 @@ STACK = """module Cell size 4x3 {
 }
 q = Chest<requester, item=coal, rate=1/s> @(0, 0)
 s = Stack<cell=Cell, n=2> @(0, 2)
-m = Assembler<recipe=iron-gear-wheel> @(0, 8)
+m = Assembler<recipe=iron-gear-wheel> @(1, 9)
 net f: q -> s.c_in
 """
 

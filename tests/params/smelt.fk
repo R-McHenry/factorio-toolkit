@@ -14,4 +14,3 @@ net fo: fe_ore -> iron.ore_in
 net fp: iron.pl_out -> fe_box
 net co: cu_ore -> copper.ore_in
 net cp: copper.pl_out -> cu_box
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

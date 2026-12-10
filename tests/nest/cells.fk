@@ -9,7 +9,7 @@ module FurnaceCell<plate, ore> size 7x3 {
   port pl_in   : in  $plate @n6
   port pl_out  : out $plate @s6
   stack ore_in -> ore_out, pl_out -> pl_in
-  f = Furnace<recipe=$plate, machine=electric-furnace> @(2, 0)
+  f = Furnace<recipe=$plate, machine=electric-furnace> @(3, 1)
   net o: ore_in -> f, ore_out
   net p: pl_in, f -> pl_out
 }
@@ -32,7 +32,7 @@ module LabCell size 5x3 {
   port p_in  : in  automation-science-pack | logistic-science-pack @s0
   port p_out : out automation-science-pack | logistic-science-pack @n0
   stack p_in -> p_out
-  lab = Lab<rate=7/min> @(2, 0)    # logistics-2 on the lab: 30 s units at speed 3.5
+  lab = Lab<rate=7/min> @(3, 1)    # logistics-2 on the lab: 30 s units at speed 3.5
   net r items automation-science-pack: p_in -> lab, p_out
   net g items logistic-science-pack:   p_in -> lab, p_out
   lanes r | g
@@ -51,4 +51,3 @@ module LabColumn size 9x24 {
   net r: r_in -> labs.p_in, r_out
   net g: g_in -> labs.p_in, g_out
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

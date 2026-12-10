@@ -21,12 +21,12 @@ module Grove size 46x40 {
   c1 = Stack<cell=GreenB, n=3> @(12, 24)
   c2 = Stack<cell=GreenB, n=3> @(22, 24)
   c3 = Stack<cell=GreenB, n=3> @(32, 24)
-  cap0 = Beacon1 @(42, 10)
-  cap1 = Beacon1 @(42, 13)
-  cap2 = Beacon1 @(42, 17)
-  cap3 = Beacon1 @(42, 20)
-  cap4 = Beacon1 @(42, 24)
-  cap5 = Beacon1 @(42, 27)
+  cap0 = Beacon1 @(43, 11)
+  cap1 = Beacon1 @(43, 14)
+  cap2 = Beacon1 @(43, 18)
+  cap3 = Beacon1 @(43, 21)
+  cap4 = Beacon1 @(43, 25)
+  cap5 = Beacon1 @(43, 28)
   net cu0_ items copper-plate: cu0 -> c0.in_in
   net fe0_ items iron-plate: fe0 -> c0.in_in
   lanes cu0_ | fe0_
@@ -46,4 +46,3 @@ module Grove size 46x40 {
 }
 
 g = Grove @(0, 0)
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

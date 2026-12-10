@@ -35,7 +35,7 @@ class CornerHintTest(unittest.TestCase):
 class FlatFramesTest(unittest.TestCase):
     SRC = """
 kind Asm = Machine<entity=assembling-machine-2, recipe=iron-gear-wheel>
-module A { m = Asm @(1, 2) }
+module A { m = Asm @(2, 3) }
 module B { a = A @(3, 0, rot R2) }
 module C { b = B @(-2, 5, rot R1) }
 c = C @(40, 30, rot R0)

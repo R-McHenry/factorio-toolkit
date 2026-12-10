@@ -14,8 +14,8 @@ module PurpB size 11x3 {
   port p_in  : in  production-science-pack @n10
   port p_out : out production-science-pack @s10
   stack f_in -> f_out, r_in -> r_out, p_out -> p_in
-  b = Beacon1 @(0, 0)
-  a = Asm3P<recipe=production-science-pack> @(6, 0)
+  b = Beacon1 @(1, 1)
+  a = Asm3P<recipe=production-science-pack> @(7, 1)
   net e items electric-furnace:      f_in -> a, f_out
   net m items productivity-module:   f_in -> a, f_out
   lanes e | m
@@ -34,8 +34,8 @@ module EFB size 11x3 {
   port e_in  : in  electric-furnace @n10
   port e_out : out electric-furnace @s10
   stack r_in -> r_out, sb_in -> sb_out, e_out -> e_in
-  b = Beacon1 @(0, 0)
-  a = AsmP<recipe=electric-furnace> @(6, 0)
+  b = Beacon1 @(1, 1)
+  a = AsmP<recipe=electric-furnace> @(7, 1)
   net r items advanced-circuit: r_in -> a, r_out
   net m items productivity-module: r_in -> r_out
   lanes r | m
@@ -52,8 +52,8 @@ module StickB size 10x3 {
   port s_in  : in  iron-stick @n9
   port s_out : out iron-stick @s9
   stack i_in -> i_out, s_out -> s_in
-  b = Beacon1 @(0, 0)
-  a = Asm3P<recipe=iron-stick> @(5, 0)
+  b = Beacon1 @(1, 1)
+  a = Asm3P<recipe=iron-stick> @(6, 1)
   net i: i_in -> a, i_out
   net s: s_in, a -> s_out
 }
@@ -65,19 +65,19 @@ module PurpCol size 16x33 {
   port r_in : in  rail | rail @s4
   port p_out: out production-science-pack @s10
   c = Stack<cell=PurpB, n=9> @(0, 27)
-  bt = Beacon1 @(0, 0)
-  bb = Beacon1 @(0, 30)
-  e0 = Beacon1 @(11, 0)
-  e1 = Beacon1 @(11, 3)
-  e2 = Beacon1 @(11, 6)
-  e3 = Beacon1 @(11, 9)
-  e4 = Beacon1 @(11, 12)
-  e5 = Beacon1 @(11, 15)
-  e6 = Beacon1 @(11, 18)
-  e7 = Beacon1 @(11, 21)
-  e8 = Beacon1 @(11, 24)
-  e9 = Beacon1 @(11, 27)
-  e10 = Beacon1 @(11, 30)
+  bt = Beacon1 @(1, 1)
+  bb = Beacon1 @(1, 31)
+  e0 = Beacon1 @(12, 1)
+  e1 = Beacon1 @(12, 4)
+  e2 = Beacon1 @(12, 7)
+  e3 = Beacon1 @(12, 10)
+  e4 = Beacon1 @(12, 13)
+  e5 = Beacon1 @(12, 16)
+  e6 = Beacon1 @(12, 19)
+  e7 = Beacon1 @(12, 22)
+  e8 = Beacon1 @(12, 25)
+  e9 = Beacon1 @(12, 28)
+  e10 = Beacon1 @(12, 31)
   net em items electric-furnace:    f_in -> c.f_in
   net mm items productivity-module: f_in -> c.f_in
   lanes em | mm
@@ -92,15 +92,15 @@ module EFCol size 16x21 {
   port e_out : out electric-furnace @s10
   port m_out : out productivity-module @n3
   c = Stack<cell=EFB, n=5> @(0, 15)
-  bt = Beacon1 @(0, 0)
-  bb = Beacon1 @(0, 18)
-  e0 = Beacon1 @(11, 0)
-  e1 = Beacon1 @(11, 3)
-  e2 = Beacon1 @(11, 6)
-  e3 = Beacon1 @(11, 9)
-  e4 = Beacon1 @(11, 12)
-  e5 = Beacon1 @(11, 15)
-  e6 = Beacon1 @(11, 18)
+  bt = Beacon1 @(1, 1)
+  bb = Beacon1 @(1, 19)
+  e0 = Beacon1 @(12, 1)
+  e1 = Beacon1 @(12, 4)
+  e2 = Beacon1 @(12, 7)
+  e3 = Beacon1 @(12, 10)
+  e4 = Beacon1 @(12, 13)
+  e5 = Beacon1 @(12, 16)
+  e6 = Beacon1 @(12, 19)
   net rr items advanced-circuit:    r_in -> c.r_in
   net mm items productivity-module: r_in -> c.r_in
   lanes rr | mm
@@ -119,13 +119,13 @@ module RailF size 17x17 {
   port ss_out: out stone | steel-plate @n5
   port r_out : out rail @s8
   port k_in  : in  iron-stick @s11
-  m = Asm3P<recipe=rail> @(7, 7)
-  bw0 = Beacon1 @(2, 4)
-  bw1 = Beacon1 @(2, 7)
-  bw2 = Beacon1 @(2, 10)
-  be0 = Beacon1 @(12, 4)
-  be1 = Beacon1 @(12, 7)
-  be2 = Beacon1 @(12, 10)
+  m = Asm3P<recipe=rail> @(8, 8)
+  bw0 = Beacon1 @(3, 5)
+  bw1 = Beacon1 @(3, 8)
+  bw2 = Beacon1 @(3, 11)
+  be0 = Beacon1 @(13, 5)
+  be1 = Beacon1 @(13, 8)
+  be2 = Beacon1 @(13, 11)
   net st items stone:       ss_in -> m, ss_out
   net sl items steel-plate: ss_in -> m, ss_out
   lanes st | sl
@@ -138,11 +138,11 @@ module StickU size 15x9 {
   port i_in  : in  iron-plate @s3
   port s_out : out iron-stick @s9
   c = Stack<cell=StickB, n=1> @(0, 3)
-  bt = Beacon1 @(0, 0)
-  bb = Beacon1 @(0, 6)
-  e0 = Beacon1 @(10, 0)
-  e1 = Beacon1 @(10, 3)
-  e2 = Beacon1 @(10, 6)
+  bt = Beacon1 @(1, 1)
+  bb = Beacon1 @(1, 7)
+  e0 = Beacon1 @(11, 1)
+  e1 = Beacon1 @(11, 4)
+  e2 = Beacon1 @(11, 7)
   net ii: i_in -> c.i_in
   net ss: c.s_out -> s_out
 }
@@ -154,24 +154,24 @@ module Spring24<plate=iron-plate, ore=iron-ore> size 27x50 {
   port pb  : out $plate @s20
   a  = Stack<cell=FurnB, n=12, plate=$plate, ore=$ore> @(1, 38)
   b  = Stack<cell=FurnB, n=12, plate=$plate, ore=$ore> @(11, 38)
-  cap0 = Beacon1 @(21, 5)
-  cap1 = Beacon1 @(21, 8)
-  cap2 = Beacon1 @(21, 11)
-  cap3 = Beacon1 @(21, 14)
-  cap4 = Beacon1 @(21, 17)
-  cap5 = Beacon1 @(21, 20)
-  cap6 = Beacon1 @(21, 23)
-  cap7 = Beacon1 @(21, 26)
-  cap8 = Beacon1 @(21, 29)
-  cap9 = Beacon1 @(21, 32)
-  cap10 = Beacon1 @(21, 35)
-  cap11 = Beacon1 @(21, 38)
-  top0 = Beacon1 @(1, 2)
-  bot0 = Beacon1 @(1, 41)
-  top1 = Beacon1 @(11, 2)
-  bot1 = Beacon1 @(11, 41)
-  top2 = Beacon1 @(21, 2)
-  bot2 = Beacon1 @(21, 41)
+  cap0 = Beacon1 @(22, 6)
+  cap1 = Beacon1 @(22, 9)
+  cap2 = Beacon1 @(22, 12)
+  cap3 = Beacon1 @(22, 15)
+  cap4 = Beacon1 @(22, 18)
+  cap5 = Beacon1 @(22, 21)
+  cap6 = Beacon1 @(22, 24)
+  cap7 = Beacon1 @(22, 27)
+  cap8 = Beacon1 @(22, 30)
+  cap9 = Beacon1 @(22, 33)
+  cap10 = Beacon1 @(22, 36)
+  cap11 = Beacon1 @(22, 39)
+  top0 = Beacon1 @(2, 3)
+  bot0 = Beacon1 @(2, 42)
+  top1 = Beacon1 @(12, 3)
+  bot1 = Beacon1 @(12, 42)
+  top2 = Beacon1 @(22, 3)
+  bot2 = Beacon1 @(22, 42)
   net o: ore -> a.ore_in, b.ore_in
   net pa_: a.pl_out -> pa
   net pb_: b.pl_out -> pb
@@ -184,28 +184,27 @@ module Spring28<plate=iron-plate, ore=iron-ore> size 27x56 {
   port pb  : out $plate @s20
   a  = Stack<cell=FurnB, n=14, plate=$plate, ore=$ore> @(1, 44)
   b  = Stack<cell=FurnB, n=14, plate=$plate, ore=$ore> @(11, 44)
-  cap0 = Beacon1 @(21, 5)
-  cap1 = Beacon1 @(21, 8)
-  cap2 = Beacon1 @(21, 11)
-  cap3 = Beacon1 @(21, 14)
-  cap4 = Beacon1 @(21, 17)
-  cap5 = Beacon1 @(21, 20)
-  cap6 = Beacon1 @(21, 23)
-  cap7 = Beacon1 @(21, 26)
-  cap8 = Beacon1 @(21, 29)
-  cap9 = Beacon1 @(21, 32)
-  cap10 = Beacon1 @(21, 35)
-  cap11 = Beacon1 @(21, 38)
-  cap12 = Beacon1 @(21, 41)
-  cap13 = Beacon1 @(21, 44)
-  top0 = Beacon1 @(1, 2)
-  bot0 = Beacon1 @(1, 47)
-  top1 = Beacon1 @(11, 2)
-  bot1 = Beacon1 @(11, 47)
-  top2 = Beacon1 @(21, 2)
-  bot2 = Beacon1 @(21, 47)
+  cap0 = Beacon1 @(22, 6)
+  cap1 = Beacon1 @(22, 9)
+  cap2 = Beacon1 @(22, 12)
+  cap3 = Beacon1 @(22, 15)
+  cap4 = Beacon1 @(22, 18)
+  cap5 = Beacon1 @(22, 21)
+  cap6 = Beacon1 @(22, 24)
+  cap7 = Beacon1 @(22, 27)
+  cap8 = Beacon1 @(22, 30)
+  cap9 = Beacon1 @(22, 33)
+  cap10 = Beacon1 @(22, 36)
+  cap11 = Beacon1 @(22, 39)
+  cap12 = Beacon1 @(22, 42)
+  cap13 = Beacon1 @(22, 45)
+  top0 = Beacon1 @(2, 3)
+  bot0 = Beacon1 @(2, 48)
+  top1 = Beacon1 @(12, 3)
+  bot1 = Beacon1 @(12, 48)
+  top2 = Beacon1 @(22, 3)
+  bot2 = Beacon1 @(22, 48)
   net o: ore -> a.ore_in, b.ore_in
   net pa_: a.pl_out -> pa
   net pb_: b.pl_out -> pb
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

@@ -360,7 +360,7 @@ class LiteralTest(unittest.TestCase):
 class SingleMachineTest(unittest.TestCase):
     """SPEC R4: ``inserter=`` on a single machine names the hand at each of its ends."""
     SRC = ("src = Chest<requester, item=iron-plate, rate=1/s> @(0, 0)\n"
-           "gm  = Assembler<recipe=iron-gear-wheel{x}> @(20, 6)\n"
+           "gm  = Assembler<recipe=iron-gear-wheel{x}> @(21, 7)\n"
            "box = Chest<provider> @(40, 0)\n"
            "net a: src -> gm\nnet b: gm -> box\n")
 

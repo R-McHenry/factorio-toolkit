@@ -81,7 +81,7 @@ class _Game(unittest.TestCase):
 ANNEX = """
 module Annex size 12x12 {{
   port crude : in petroleum-gas @w{at}
-  pl  = ChemPlant<recipe=plastic-bar> @(5, 4){more}
+  pl  = ChemPlant<recipe=plastic-bar> @(6, 5){more}
   cq  = Chest<requester, item=coal, request=20> @(2, 1)
   pbx = Chest<storage> @(9, 1)
   net g: crude -> pl
@@ -129,7 +129,7 @@ class MovedPortTest(_Game):
 GEARS = """
 module Gears size 12x10 {{
   port fe : in iron-plate @w{at}
-  g   = Assembler<recipe=iron-gear-wheel> @(5, 3){more}
+  g   = Assembler<recipe=iron-gear-wheel> @(6, 4){more}
   out = Chest<storage> @(10, 1)
   net a: fe -> g
   net b: g -> out
@@ -147,7 +147,7 @@ TWO = """
 module Gears size 12x10 {
   port fe : in iron-plate @w4
   port g  : out iron-gear-wheel @e4
-  m = Assembler<recipe=iron-gear-wheel> @(5, 3)
+  m = Assembler<recipe=iron-gear-wheel> @(6, 4)
   box = Chest<storage> @(9, 1)
   net a: fe -> m
   net b: m -> g
@@ -156,7 +156,7 @@ module Gears size 12x10 {
 module Gears2 size 12x10 {
   port fe : in iron-plate @w4
   port g  : out iron-gear-wheel @e4
-  m = Assembler<recipe=iron-gear-wheel> @(5, 3)
+  m = Assembler<recipe=iron-gear-wheel> @(6, 4)
   box = Chest<storage> @(9, 1)
   box2 = Chest<storage> @(1, 8)
   net a: fe -> m
@@ -199,7 +199,7 @@ class RenameTest(_Game):
 
     def test_a_renamed_plain_instance_keeps_its_nets(self):
         src = ("src = Chest<requester, item=iron-plate, rate=1/s> @(0, 2)\n"
-               "NAME = Assembler<recipe=iron-gear-wheel> @(12, 2)\n"
+               "NAME = Assembler<recipe=iron-gear-wheel> @(13, 3)\n"
                "dst = Chest<provider> @(28, 2)\nnet fe: src -> NAME\nnet g: NAME -> dst\n")
         self.build(src.replace("NAME", "gear"))
         before = self.nets()

@@ -72,9 +72,9 @@ not a fault; chapter 3.
 
 ```
 fe   = Chest<requester, item=iron-plate, request=400>   @(0, 0)
-gear = Assembler<recipe=iron-gear-wheel>                 @(2, 0)
-red  = Assembler<recipe=automation-science-pack>         @(6, 0)
-lab1 = Lab                                               @(10, 0)
+gear = Assembler<recipe=iron-gear-wheel>                 @(3, 1)
+red  = Assembler<recipe=automation-science-pack>         @(7, 1)
+lab1 = Lab                                               @(11, 1)
 cu   = Chest<requester, item=copper-plate, request=200>  @(6, 4)
 
 net fe:    fe -> gear
@@ -123,7 +123,7 @@ area already. In the base they are, in the hub.
 takes up the roboport that held them. `docs\examples\robot-feed.fk` puts them back:
 
 ```
-port  = Roboport @(0, 0)
+port  = Roboport @(2, 2)
 botin = Chest<requester, item="logistic-robot", request=50, rate=1/s> @(5, 1)
 net load: botin -> port
 ```
@@ -137,8 +137,8 @@ inserter; `robot-feed: 1 nets: 1 connected, 0 open, 0 unrouted; 0 SPILL; 4 entit
 `docs\examples\smelting.fk`, plot 26x26 on an iron patch:
 
 ```
-ore   = MinerRow<n=4, resource=iron-ore>   @(16, 9, rot 2)
-coal  = MinerRow<n=2, resource=coal>       @(21, 9, rot 2)
+ore   = MinerRow<n=4, resource=iron-ore>   @(15, 8, rot 2)
+coal  = MinerRow<n=2, resource=coal>       @(20, 8, rot 2)
 smelt = SmelterRow<n=8, recipe=iron-plate> @(10, 12)
 box   = Chest<provider, limit=4>           @(4, 22)
 
@@ -436,7 +436,7 @@ module PlasticCell<fuel=coal> size 12x5 {
   port p_in    : in  plastic-bar   @n11
   port p_out   : out plastic-bar   @s11
   stack c_in -> c_out, gas_in -> gas_out, p_out -> p_in
-  plant = Plastics @(5, 1)
+  plant = Plastics @(6, 2)
   net c: c_in -> plant, c_out
   net g: gas_in -> plant, gas_out
   net p: p_in, plant -> p_out
@@ -563,8 +563,8 @@ The machines have no `@(x, y)`: `fk layout shape.fk Mod --write` places them ins
 
 ```
 layout shape Mod: 2 instances, 2 placed now, 0 kept, 0 fixed; 2 nets; frame 24x20 (the shape of Mod (408 tiles in its 24x20 box))
-  a = Assembler<recipe=iron-gear-wheel> @(2, 2)
-  b = Assembler<recipe=iron-gear-wheel> @(5, 4)
+  a = Assembler<recipe=iron-gear-wheel> @(3, 3)
+  b = Assembler<recipe=iron-gear-wheel> @(6, 5)
   estimated belts 21 -> 18 over 2 nets; every net reaches its consumers; 1 hot tiles: 0,4 x2; 3 sweeps
 ```
 
@@ -929,9 +929,9 @@ holds 50), LANGUAGE.md "Properties on objects".
 hub's flags on a universe channel, green for what the hub holds and red for what it wants:
 
 ```
-  sd     = Entity<name=radar, cb.mode=2, cb.universe_channel={type: virtual, name: signal-1}> @(14, 61)
-  want_p = Decider<if="green.steel-plate < red.steel-plate", out="steel-plate=1"> @(17, 61)
-  want_t = Decider<if="green.iron-plate < red.iron-plate", out="iron-plate=1">    @(18, 61)
+  sd     = Entity<name=radar, cb.mode=2, cb.universe_channel={type: virtual, name: signal-1}> @(15, 62)
+  want_p = Decider<if="green.steel-plate < red.steel-plate", out="steel-plate=1"> @(17, 62)
+  want_t = Decider<if="green.iron-plate < red.iron-plate", out="iron-plate=1">    @(18, 62)
   wire sdr red:   sd -> want_p.in, want_t.in
   wire sdg green: sd -> want_p.in, want_t.in
   wire sw red:    want_p.out, want_t.out
@@ -977,7 +977,7 @@ on its edge instead, and gates its machines on it; the parent wires to the port 
 ```
 module IronStart size 18x33 {
   port gear_ctl : wire red @n7                     # a circuit point on the north edge, column 7
-  g1 = Assembler<recipe=iron-gear-wheel> @(7, 18) when gear_ctl.iron-gear-wheel < 100
+  g1 = Assembler<recipe=iron-gear-wheel> @(8, 19) when gear_ctl.iron-gear-wheel < 100
   ...
 }
 fe_start = IronStart @(1026, 1084)
@@ -1024,12 +1024,12 @@ fk layout layout.fk --plot 34x44
 layout layout: 11 instances, 11 placed now, 0 kept, 0 fixed; 8 nets; frame 34x44 (--plot)
   fein  = Chest<requester, item=iron-plate, rate=2/s> @(11, 12)
   cuin  = Chest<requester, item=copper-plate, rate=1/s> @(17, 21)
-  gear  = Assembler<recipe=iron-gear-wheel> @(12, 13)
-  belt  = Assembler<recipe=transport-belt> @(8, 9)
-  ins   = Assembler<recipe=inserter> @(11, 7)
-  cable = Assembler<recipe=copper-cable> @(17, 15)
-  circ  = Assembler<recipe=electronic-circuit> @(15, 11)
-  pipe  = AsmRow<n=2, recipe=pipe> @(10, 8, rot 2)
+  gear  = Assembler<recipe=iron-gear-wheel> @(13, 14)
+  belt  = Assembler<recipe=transport-belt> @(9, 10)
+  ins   = Assembler<recipe=inserter> @(12, 8)
+  cable = Assembler<recipe=copper-cable> @(18, 16)
+  circ  = Assembler<recipe=electronic-circuit> @(16, 12)
+  pipe  = AsmRow<n=2, recipe=pipe> @(9, 7, rot 2)
   bbox  = Chest<provider, limit=4, rate=0.1/s> @(10, 5)
   ibox  = Chest<provider, limit=4, rate=0.1/s> @(13, 3)
   pbox  = Chest<provider, limit=4, rate=0.1/s> @(8, 0)
@@ -1109,7 +1109,7 @@ fk layout territory.fk --plot 40x40
 ```
 layout territory: 2 modules, 2 placed now, 0 kept, 0 fixed; 1 nets; plot 40x40 (--plot); territories (fkroute)
   a = Maker @(28, 0)
-  b = Taker @(32, 16, rot 3)
+  b = Taker @(32, 15, rot 3)
   cell a: 95 tiles of 96 needed (98 %)
   cell b: 126 tiles of 96 needed (131 %)  (over its need)
   estimated belts 32 -> 4 over 1 nets; every net reaches its consumers; 0 hot tiles; 9 sweeps
@@ -1148,7 +1148,7 @@ and a lake across the middle (`tests/test_territory.py`, `PINS`):
 layout world: 3 modules, 3 placed now, 0 kept, 0 fixed; 2 nets; plot 120x120 (--plot); territories (fkroute)
   mine = Mine @(68, 19) @patch(iron-ore)
   mine2 = Mine @(2, 96) @patch("iron-ore#2")
-  smelt = Smelt @(72, 38, rot 1)
+  smelt = Smelt @(71, 38, rot 1)
   ground t: 600 blocked tiles (water, cliffs), 464 ore tiles in 3 patches; ore is blocked ground for every module but a pinned one
   cell mine: 576 tiles of 576 needed (100 %)  pinned on iron-ore#1
   cell mine2: 576 tiles of 576 needed (100 %)  pinned on iron-ore#2
@@ -1222,15 +1222,15 @@ import LabColumn, Hysteresis from "cells.fk"
 power main: cover all                 # everything the labs domain doesn't name
 power labs: cover field               # the lab field, its own network
 
-s1 = Entity<name=solar-panel> @(0, 0)          # and s2, s3, s4
-acc  = Accumulator<read=A> @(0, 5)
-acc2 = Accumulator         @(3, 5)
+s1 = Entity<name=solar-panel> @(1, 1)          # and s2, s3, s4
+acc  = Accumulator<read=A> @(1, 6)
+acc2 = Accumulator         @(4, 6)
 
 signal A = signal-A
 signal S = signal-S
 shed = Hysteresis<in=A, out=S, lo=20, hi=80> @(8, 6)
 wire level green: acc -> shed.latch.in
-sw = PowerSwitch @(12, 5) when shed.hold.S = 0
+sw = PowerSwitch @(13, 6) when shed.hold.S = 0
 
 copper feed: main -> sw.left
 copper load: sw.right -> labs
@@ -1845,7 +1845,7 @@ module GateR<item, items, amount=auto> size 9x3 {
 }
 module BioLoop<recipe, items, out, amount> size 7x3 {
   ...
-  a = Machine<entity=biochamber, recipe=$recipe> @(2, 0) when lw.$out < $amount
+  a = Machine<entity=biochamber, recipe=$recipe> @(3, 1) when lw.$out < $amount
   net s items $items limited "...": s_in, a -> a, s_out
   net sp items spoilage limited "...": sp_in, a -> sp_out
 }

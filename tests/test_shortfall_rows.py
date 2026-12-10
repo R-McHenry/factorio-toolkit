@@ -40,7 +40,7 @@ module LabCell size 5x3 {
   port p_in  : in  automation-science-pack @s0
   port p_out : out automation-science-pack @n0
   stack p_in -> p_out
-  lab = Lab @(2, 0)
+  lab = Lab @(3, 1)
   net r: p_in -> lab, p_out
 }
 red  = Chest<requester, item=automation-science-pack, rate=1/s> @(2, 20)
@@ -52,8 +52,8 @@ net r: red -> labs.p_in
 #: mall_cell's pipe corner alone, with iron for both makers: 1 pipe/s, all of it asked by ptg
 PIPES = """
 fe     = Chest<requester, item=iron-plate, rate=2/s> @(8, 9)
-pipe   = Assembler<recipe=pipe>           @(0, 3)
-ptg    = Assembler<recipe=pipe-to-ground> @(4, 3)
+pipe   = Assembler<recipe=pipe>           @(1, 4)
+ptg    = Assembler<recipe=pipe-to-ground> @(5, 4)
 pipe_c = Chest<provider, limit=2>         @(1, 1)
 ptg_c  = Chest<provider, limit=2>         @(5, 1)
 net fe: fe -> pipe, ptg

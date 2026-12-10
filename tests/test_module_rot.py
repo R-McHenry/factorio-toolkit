@@ -1,5 +1,5 @@
-"""A sub-module instance's rot turns its whole contents about the module's origin (3.0.1: its
-@(x, y); before, inside its frame, with the turned frame's corner on (x, y))."""
+"""A sub-module instance's rot turns its whole contents about the module's origin cell, its
+@(x, y)."""
 import math
 import os
 import unittest
@@ -13,8 +13,8 @@ NAUVIS = os.path.join(os.path.dirname(__file__), "..", "games", "nauvis")
 
 BLOCK = """
 module Block {
-    ore   = MinerRow<n=2, resource=iron-ore>    @(17, 7, rot 2)
-    coal  = MinerRow<n=1, resource=coal>        @(27, 4, rot 2)
+    ore   = MinerRow<n=2, resource=iron-ore>    @(16, 6, rot 2)
+    coal  = MinerRow<n=1, resource=coal>        @(26, 3, rot 2)
     smelt = SmelterRow<n=2, recipe=iron-plate>  @(6, 12)
     gears = AsmRow<n=1, recipe=iron-gear-wheel> @(6, 24)
     net ore_: ore -> smelt
@@ -47,9 +47,10 @@ def about(x, y, d, rot):
 
 
 def turned(x, y, d, rot, size=None):
-    """A point of the rot-0 layout where turning the module ``rot`` about its origin puts it."""
-    tx, ty, td = about(float(x) - X0, float(y) - Y0, d, rot)
-    return tx + X0, ty + Y0, td
+    """A point of the rot-0 layout where turning the module ``rot`` about its origin cell (the
+    middle of cell (X0, Y0)) puts it."""
+    tx, ty, td = about(float(x) - X0 - 0.5, float(y) - Y0 - 0.5, d, rot)
+    return tx + X0 + 0.5, ty + Y0 + 0.5, td
 
 
 def tiles(lay):
@@ -108,9 +109,11 @@ class ModuleRotTest(unittest.TestCase):
                 self.assertEqual(got, want, (rot, path))
 
     def test_nested_modules_compose(self):
-        # Outer turns Block a quarter about Block's origin, then is turned a quarter itself
-        flat, lay, notes = build(BLOCK + "module Outer {\n    blk = Block @(40, 3, rot 1)\n}\n"
-                                 "o = Outer @(60, 50, rot 1)\n")
+        # Outer turns Block a quarter about Block's origin, then is turned a quarter itself; a
+        # quarter turn about cell (39, 3) is one about the grid corner (40, 3), and (59, 50)'s is
+        # (60, 50)'s
+        flat, lay, notes = build(BLOCK + "module Outer {\n    blk = Block @(39, 3, rot 1)\n}\n"
+                                 "o = Outer @(59, 50, rot 1)\n")
         self.assertEqual(notes, [n.replace("b/", "o/blk/", 1) for n in self.notes0])
         self.assertEqual(fkp.invariants(lay, CAT), [])
         for key, e in self.lay0.entities.items():

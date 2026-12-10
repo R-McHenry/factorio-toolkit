@@ -28,4 +28,3 @@ module PurChain size 96x52 {
   net pm: productivity_module_in -> p.ab_in
   net out items production-science-pack: p.o_out -> pur
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

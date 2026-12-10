@@ -5,4 +5,3 @@ col = Stack<cell=FurnaceCell, n=4, plate=copper-plate, ore=copper-ore> @(10, 17)
 box = Chest<provider> @(20, 24)
 net o: ore -> col.ore_in
 net p: col.pl_out -> box
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

@@ -37,4 +37,3 @@ module PMChain size 84x56 {
   net green2: gb.g_out -> prod.gr_in
   net out items productivity-module: prod.m_out -> pm
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

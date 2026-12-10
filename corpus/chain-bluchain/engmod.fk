@@ -27,4 +27,3 @@ module EngMod size 74x40 {
   net ea: e1.o_out -> eng_a
   net eb: e2.o_out -> eng_b
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

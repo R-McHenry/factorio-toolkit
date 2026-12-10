@@ -52,7 +52,7 @@ GEART = """
 module GearT size 8x6 {
   port pin  : in iron-plate @w2
   port gout : out iron-gear-wheel @e2
-  a = Assembler<recipe=iron-gear-wheel> @(3, 1)
+  a = Assembler<recipe=iron-gear-wheel> @(4, 2)
   net p: pin -> a
   net g: a -> gout
 }
@@ -63,7 +63,7 @@ LUBET = """
 module LubeT size 10x8 {
   port hin  : in heavy-oil @w2
   port lout : out lubricant @e2
-  c = ChemPlant<recipe=lubricant> @(3, 2)
+  c = ChemPlant<recipe=lubricant> @(4, 3)
   net h: hin -> c
   net l: c -> lout
 }
@@ -73,7 +73,7 @@ PAIRT = """
 module PairT size 8x6 {
   port pin  : in iron-plate | copper-cable @w2
   port cout : out electronic-circuit @e2
-  a = Assembler<recipe=electronic-circuit> @(3, 1)
+  a = Assembler<recipe=electronic-circuit> @(4, 2)
   net p: pin -> a
   net c: a -> cout
 }
@@ -82,7 +82,7 @@ MULTIT = """
 module MultiT size 8x6 {
   port pin  : in iron-plate, copper-cable @w2
   port cout : out electronic-circuit @e2
-  a = Assembler<recipe=electronic-circuit> @(3, 1)
+  a = Assembler<recipe=electronic-circuit> @(4, 2)
   net p: pin -> a
   net c: a -> cout
 }
@@ -307,8 +307,8 @@ PRODT = """
 module ProdT size 10x8 {
   port pin  : in iron-plate @w2
   port gout : out iron-gear-wheel @e2
-  a = Assembler<recipe=iron-gear-wheel, entity=assembling-machine-3, modules=productivity-module-3> @(3, 1)
-  b = Entity<name=beacon, modules=speed-module-3> @(3, 5)
+  a = Assembler<recipe=iron-gear-wheel, entity=assembling-machine-3, modules=productivity-module-3> @(4, 2)
+  b = Entity<name=beacon, modules=speed-module-3> @(4, 6)
   net p: pin -> a
   net g: a -> gout
 }

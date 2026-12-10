@@ -15,8 +15,8 @@ CELL = """
 module Cell size 12x6 {
   port f_in : in iron-plate | copper-plate @wPOS
   BLOCK
-  g = Machine<entity=assembling-machine-2, recipe=iron-gear-wheel> @(8, 0)
-  m = Machine<entity=assembling-machine-2, recipe=copper-cable> @(8, 3)
+  g = Machine<entity=assembling-machine-2, recipe=iron-gear-wheel> @(9, 1)
+  m = Machine<entity=assembling-machine-2, recipe=copper-cable> @(9, 4)
   net fe items iron-plate: f_in -> g
   net cu items copper-plate: f_in -> m
   lanes fe | cu

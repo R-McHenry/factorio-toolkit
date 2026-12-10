@@ -20,4 +20,3 @@ module RailLine size 32x40 {
   net sticks: stick_in -> rail.c_in
   net out: rail.o_out -> rail_out
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

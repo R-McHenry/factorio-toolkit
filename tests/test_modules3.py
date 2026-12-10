@@ -236,7 +236,7 @@ class FixesTest(unittest.TestCase):
         text = """
 module Plot size 20x10 {
   c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
-  a = Assembler<recipe=iron-gear-wheel> @(8, 1)
+  a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(16, 1)
   net fe: c -> a
   net g: a -> b
