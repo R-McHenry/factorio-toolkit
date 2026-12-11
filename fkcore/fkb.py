@@ -57,7 +57,7 @@ class Line:
     cmd: str                 # the step name: "route", "cover_power", ...
     args: list
     text: str
-    later: bool = False      # 3.0: after `later:`, off the critical path (never stops a paste)
+    later: bool = False      # after `later:`, off the critical path (never stops a paste)
 
 
 def parse(text, path="<fkb>") -> list:
@@ -148,9 +148,8 @@ def stop_code(word):
 
 def with_options(lines, extra):
     """``lines`` with ``extra`` (["STEP OPTS", ...]: ``fk build --with``) added to every line of
-    each STEP, for this build only; options given later win (``opts``). 2.0.62 (the opus run:
-    "one build with --fresh, then restore the line"): one build's options without editing the
-    script. -> the new lines."""
+    each STEP, for this build only; options given later win (``opts``): one build's options
+    without editing the script. -> the new lines."""
     add = {}
     for spec in extra or ():
         t = shlex.split(spec)
@@ -180,5 +179,5 @@ def at(names, spec):
             raise ValueError(k)
         return where[k - 1]
     except (ValueError, IndexError):
-        raise FkbError(f"--from/--to must name a step of the script, NAME or NAME:K for its K-th "
-                        f"time ({spec!r}): {', '.join(names)}") from None
+        raise FkbError(f"{spec!r} names no step of the script: a step is NAME, or NAME:K for its "
+                       f"K-th time ({', '.join(names)})") from None

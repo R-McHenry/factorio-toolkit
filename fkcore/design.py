@@ -7,6 +7,11 @@ background, and the player is allowed to look at or even modify placement data t
 and see brief stats reports on nets that are in progress too."
 
 - ``base.fkp``: the layout the last route step began on (instances, machines; no routes).
+- ``base.json``: which route step that was (``seq``, one more than the one before) and the hash
+  of the committed ``.fkp`` it began over (``over``). A build that writes the committed ``.fkp``
+  records the ``seq`` it was laid after (``out/layout.json``'s ``routes``), so the next route
+  step knows whether the last route step's layout is newer than the committed one without
+  reading a file time (``routed_since``).
 - ``nets/<net>.net``: one file per net, written the moment the router lands it: a few ``# key:
   value`` lines (``status``: routed, kept, patched, unrouted, held, manual, skipped; ``why``;
   ``took``; ``key``, the ground an unrouted net failed on), then its carriers as a small .fkp
@@ -62,6 +67,7 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
+import json
 import os
 import re
 import time
@@ -411,12 +417,63 @@ def factories(out):
         return []
 
 
-def write_base(out, factory, lay):
+def write_base(out, factory, lay, committed=None):
     """The layout the route step begins on, without routes: with the net files, the layout it
-    left (``layout``)."""
+    left (``layout``). Beside it ``base.json``: ``seq``, one more than the last route step's,
+    and ``over``, the hash of the committed ``.fkp`` at ``committed`` (None: there is none)."""
     base = lay.copy(entities={k: e for k, e in lay.entities.items()
                               if not e.owner.startswith("~")})
     _write(os.path.join(folder(out, factory), "base.fkp"), fkp.dumps(base))
+    seq = int(base_info(out, factory).get("seq") or 0) + 1
+    _write(os.path.join(folder(out, factory), "base.json"),
+           json.dumps({"seq": seq, "over": file_sum(committed)}, sort_keys=True) + "\n")
+
+
+def base_info(out, factory):
+    """``base.json`` of ``factory``: {``seq``, ``over``}, or {} when there is none."""
+    try:
+        with open(os.path.join(folder(out, factory), "base.json"), encoding="utf-8") as fh:
+            got = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    return got if isinstance(got, dict) else {}
+
+
+def file_sum(path):
+    """The hash of a file's bytes, or None when there is no file."""
+    if not path:
+        return None
+    try:
+        with open(path, "rb") as fh:
+            return hashlib.sha1(fh.read()).hexdigest()[:16]
+    except OSError:
+        return None
+
+
+#: the file a build that writes the committed layouts leaves under ``out`` (``togame.LAYOUT_FILE``)
+LAYOUT_FILE = "layout.json"
+
+
+def committed_after(out):
+    """{factory: the route step's ``seq`` the committed ``.fkp`` was written after}, as the
+    build that wrote it recorded (``out/layout.json``'s ``routes``)."""
+    try:
+        with open(os.path.join(out, LAYOUT_FILE), encoding="utf-8") as fh:
+            got = json.load(fh).get("routes") or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+    return got if isinstance(got, dict) else {}
+
+
+def routed_since(out, factory, committed):
+    """Whether the last route step of ``factory`` ran after its committed ``.fkp`` (the path
+    ``committed``) was written: that step began over the committed file as it stands (``over``)
+    and is not the one the committed file was written after (``committed_after``). Hashes and
+    sequence numbers only: no file time is read. A ``base.fkp`` with no ``base.json``: False."""
+    info = base_info(out, factory)
+    if not info.get("seq") or info.get("over") != file_sum(committed):
+        return False
+    return committed_after(out).get(factory) != info["seq"]
 
 
 def layout(out, factory, statuses=("routed", "kept", "patched", "held")):

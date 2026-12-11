@@ -295,7 +295,8 @@ underground entrance, a hand that drops onto a carrier) is a row with `end` fals
 - A net that cannot be routed is a row of `failed`, never an error (SPEC J2).
 - `Routed.sizing["need"]` is keyed (net, connection, `in`|`out`) and sums a connection's items.
 - Known side effects (against U2, B17):
-  - `store`: sealed units are read from and written to `out/compiled` during the call;
+  - `store`: sealed units are read from and written to `out/compiled` during the call, unless
+    the store is one `routestep.read_inputs` read (its entries read before, its writes held);
   - `on_net` / `on_reach`: the caller's callbacks, told each net as it lands and each net the
     router reaches;
   - module globals of `fkcore.route` set for the call and put back on return (below);
@@ -304,31 +305,40 @@ underground entrance, a hand that drops onto a carrier) is a row with `end` fals
 
 ### The route step (`fkcore/routestep.py`, SPEC U2)
 
-The build's route step is three calls a factory, and the design files are an input read
-beside the core:
+The build's route step is four calls, and the design files are an input read beside the core:
 
 - `read_design(out, root, factory, last=True) -> Design`: `records` {net: record} (the net
   files under `out/design/<factory>/nets`), and `last`, the layout the last route step left
-  where it is the newer design (its `base.fkp` is newer than the committed `.fkp`, or a net
-  file was edited by hand since), else None.
+  where it is the newer design, else None. It is newer when that step ran after the committed
+  `.fkp` was written (`design.routed_since`: `base.json` beside `base.fkp` holds the step's
+  `seq` and the hash of the committed `.fkp` it began over, and `out/layout.json`'s `routes`
+  holds the `seq` each committed `.fkp` was written after; no file time is read), or when a
+  net file was edited by hand since.
+- `read_inputs(out, flats, *, store=None, more=(), avail=None) -> Inputs`: `store`, the
+  compile store (`compiled.Store`) with every entry of the build's sealed modules read and its
+  writes held (None with no store folder); `avail`, what robots can build (`avail.Snapshot`:
+  the build's, else `out/avail.json`).
 - `route_factory(flat, lay, records, settings, asks, force, *, cat, factory, previous=None,
-  last=None, renames=None, ground=None, store=None, on_net=None, on_reach=None, echo=None)
-  -> Routed`: a function from data to data. `settings` is a `Settings` (the step's words as
-  read by `routestep.settings`), `asks` the factory's ask table, `force` a `steps.Force`,
-  `ground` a `Ground` (blocked cells, footprints, terrain). It reads no file and writes none.
-  `Routed`: `layout`, `routed` (the `route.Routed`), `lines`, `checks`, `net_settings`,
-  `clear_clog`, and what to write: `nets` [(net, keywords of `design.write_net`)], `remove`
-  [net], `pressure`, `units`.
-- `write_design(out, factory, routed)` writes those.
-- `route_step(build, args)` is the three in order for every laid-out factory, with the
-  compile store opened and the footprints read. It passes `on_net` to save each net's file as
-  it lands, so a build stopped between nets keeps what it routed. A hold or a seed is read
-  once, by `read_design`; one made while the route step runs is the next build's.
+  last=None, renames=None, ground=None, store=None, avail=None, on_net=None, on_reach=None,
+  echo=None) -> Routed`: a function from data to data. `settings` is a `Settings` (the step's
+  words as read by `routestep.settings`), `asks` the factory's ask table, `force` a
+  `steps.Force`, `ground` a `Ground` (blocked cells, footprints, terrain), `store` and `avail`
+  `read_inputs`'s (the snapshot is the process's for the call and the one before after it).
+  It reads no file and writes none. `Routed`: `layout`, `routed` (the `route.Routed`),
+  `lines`, `checks`, `net_settings`, `clear_clog`, and what to write: `nets` [(net, keywords
+  of `design.write_net`)], `remove` [net], `pressure`, `units`, `compiled` (the store's new
+  entries and `current` keys).
+- `write_design(out, factory, routed, store=None)` writes those (the store's into the folder
+  `store`).
+- `route_step(build, args)` is the four in order for every laid-out factory, with the
+  footprints read. It passes `on_net` to save each net's file as it lands, so a build stopped
+  between nets keeps what it routed. A hold or a seed is read once, by `read_design`; one made
+  while the route step runs is the next build's.
 - `route --compile MODULE` and `route --try X,Y:X,Y` answer and lay nothing: the build ends
-  with that step (the steps after it say they did not run).
-- Still outside the arguments: the compile store (`store`, opened from `out/compiled`), the
-  availability snapshot (`out/avail.json`, read when the Build starts), and `read_design`'s
-  comparison of two file times to choose `last`.
+  with that step (the steps after it say they did not run). `route --compile` writes its store
+  entries as it lays them.
+- A sealed module whose instance the netlist does not name is not read ahead: the store reads
+  its entries when the router asks for them.
 
 ### hands(layouts, flats, cat, *, mode, allow, hand, bulk_hand, downgrade, previous, models, route_hand, buildable, note) -> Laid
 

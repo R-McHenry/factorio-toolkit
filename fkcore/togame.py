@@ -410,7 +410,7 @@ def save_hands(g, r):
     a, b = (int(float(x)) for x in got[:2])
     row = {"force": force, "hand": 1 + a, "bulk_hand": 1 + b}
     if len(got) > 2:
-        # 5.0.23: the tick it was read at, which the hand step's research line says
+        # the tick it was read at, which the hand step's research line says
         row["tick"] = int(float(got[2]))
     os.makedirs(g.out, exist_ok=True)
     with open(os.path.join(g.out, FORCE_FILE), "w", encoding="utf-8", newline="\n") as fh:
@@ -421,8 +421,8 @@ def save_hands(g, r):
 
 def _read_roboports(g, r):
     """The diff's live read of the roboports that stand with power, for ``REACH`` and
-    ``UNREACHED`` (the diff's and report_bom's business, this build only; 3.1: no cover step
-    reads it, see ``fk robots``): [(x, y, logistic radius, construction radius)], or None when the
+    ``UNREACHED`` (the diff's and report_bom's business, this build only; no cover step reads
+    it, see ``fk robots``): [(x, y, logistic radius, construction radius)], or None when the
     read fails."""
     from . import link, robots
     tag = f"roboports-{os.getpid()}"
@@ -445,7 +445,7 @@ def _to_build(g):
                 need[v.name] = need.get(v.name, 0) + 1
         return need, "what the last diff found missing, ghosted or wrong"
     for e in (g.composed.entities.values() if g.composed is not None else ()):
-        if not e.attrs.get("dnp"):                   # 2.0.63: never built
+        if not e.attrs.get("dnp"):                   # dnp: never built
             need[e.name] = need.get(e.name, 0) + 1
     return need, "the whole design (no diff before this step)"
 
@@ -463,8 +463,8 @@ def _to_build_entities(g):
 
 def bom_live(g):
     """report_bom --stock live: what still has to be built against the network's stock, and every
-    item and machine recipe against what is researched (short-stock, needs-research). The first V1 run
-    (2026-10-20) waited on 295 ghosts the network held nothing for."""
+    item and machine recipe against what is researched (short-stock, needs-research), so a paste
+    does not wait on ghosts the network holds nothing for."""
     from . import supply
     r = _link(g)
     if r is None:
@@ -481,7 +481,7 @@ def bom_live(g):
                    and g.cat.kind(e.name) == "assembling-machine"})
     # the availability families too: this is the read the next (linkless) build's inserter=any,
     # --hand any and --pole any choose from (out/avail.json, beside out/force.json)
-    # 3.0: and every entity laid, and every one read before (it stays read): a compiled inside is
+    # and every entity laid, and every one read before (it stays read): a compiled inside is
     # only reused when none of its entities needs research (compiled.reuse, avail.locked)
     laid = sorted({e.name for e in g.composed.entities.values()}) if g.composed else []
     before = list(availmod.snapshot().sup.entities) if availmod.snapshot().sup else []
@@ -490,7 +490,7 @@ def bom_live(g):
                       used)
     availmod.save(g.root, sup, "report_bom --stock live")
     lines, checks = supply.bom(need, sup, used)
-    # 3.0 (fair play): an inserter set to vectors the force has not researched (Bob's adjustable
+    # an inserter set to vectors the force has not researched (Bob's adjustable
     # inserters: the GUI's own limits) waits on that research like an unresearched entity
     for tech, keys in sorted(armsmod.locked(g.composed.entities.values() if g.composed
                                             else (), armsmod.of(sup)).items()):
@@ -500,8 +500,8 @@ def bom_live(g):
                             f"further or wider than the force may set: research {tech}"))
     lines = ([lines[0], f"  to build: {what}; {sum(need.values())} entities",
               f"  {supply.research_line(sup.research)}"] + lines[1:])
-    # the first lead run (2026-10-21): a paste took up the burner row before the 137 belts its
-    # replacement needed were made (23 in stock), and iron stood still until they were
+    # a paste that takes up machines that run now while what replaces them is short stops what
+    # they make until the short items are made
     short = [c.where for c in checks if c.code == "short-stock"]
     running = _machines_taken_up(g) if short else []
     if running:
@@ -511,8 +511,8 @@ def bom_live(g):
                 "`stop_on short-stock` in the build script holds the paste until the network has them")
         lines.append(f"  {warn}")
         checks.append(Check("taken-up", g.surface.name, warn))
-    # 2.0.73 (live 10-30): a net laid again pasted 549 belts SHORT, and the robots took the old
-    # mains up before the new ones could be built, which stopped the base
+    # a net laid again with its belts short: the robots take the old route up before the new
+    # one can be built, and the net stops
     carrying = _carriers_taken_up(g) if short else 0
     if carrying and any(s in _CARRIER_KINDS_SHORT for s in short):
         kinds = [s for s in short if s in _CARRIER_KINDS_SHORT]
@@ -534,12 +534,10 @@ _REACH_SHOWN = 40
 
 
 def _reach(g):
-    """``REACH`` (2.1.3): the ghosts the paste lays outside every construction area that stands
-    with power, or that its own roboports give it (``robots.paste_reach``): robots never build
-    them.
-    -> (report lines, Check), or None when every ghost is in reach or the diff read nothing. The
-    runs: a cover-robots roboport out of every area stood a ghost with the 47 entities it was to
-    cover, and 26 ghosts of a big paste waited out of reach until the player found them."""
+    """``REACH``: the ghosts the paste lays outside every construction area that stands with
+    power, or that its own roboports give it (``robots.paste_reach``): robots never build them,
+    so they wait until the player finds them. -> (report lines, Check), or None when every
+    ghost is in reach or the diff read nothing."""
     from . import robots
     if g.last_diff is None or g.roboports is None or g.surface.free:
         return None
@@ -589,7 +587,7 @@ def _carriers_taken_up(g):
     return n
 
 
-#: what a paste that takes it up stops (2.0, report_bom's warning)
+#: what a paste that takes it up stops (report_bom's warning)
 _MACHINE_KINDS = ("assembling-machine", "furnace", "mining-drill", "lab", "boiler", "generator",
                   "rocket-silo")
 
@@ -677,9 +675,8 @@ def diff_step(g, args):
               if k != "ok"]
     lines = rep.lines()
     from . import paste as pastemod, sense
-    # 68-paste: what the paste will do, a verdict a row (fkcore.paste); a design row something
-    # foreign stands on is held (3.1's MISMATCH, Rory 11-12: friction with two ways out), a
-    # `foreign` check, and `stop_on foreign` holds the whole build on it
+    # what the paste will do, a verdict a row (fkcore.paste); a design row something foreign
+    # stands on is held, a `foreign` check, and `stop_on foreign` holds the whole run on it
     plan = pastemod.classify(rep, g.composed, g.cat, own=own, free=g.surface.free,
                              over_foreign=bool(o["over_foreign"]))
     g.last_plan = plan
@@ -695,15 +692,15 @@ def diff_step(g, args):
         if took:
             lines.append(f"over-foreign: {len(took)} design rows paste over foreign things "
                          "(taken as the toolkit's for this build)")
-    # 2.0 (Rory, 2026-10-21): a hand change the build would replace is said before the paste
+    # a hand change the apply would replace is said before the paste
     hand = sense.hand_edits(rep)
     if hand:
         lines.append(f"hand: {len(hand)} hand edits that the apply would replace, remove or set "
                      "back:")
         lines += [f"  {line}" for line in hand]
-        # 3.0 (the retro: builds undid pumps, hand upgrades and filters set in the game): with
-        # `stop_on by-hand` the paste waits; `fk apply --yes` (diff --yes) is the player's OK for
-        # this one build, and adopting the change into the design keeps it
+        # pumps, hand upgrades and filters set in the game: with `stop_on by-hand` the paste
+        # waits; `fk apply --yes` (diff --yes) is the player's OK for this one apply, and
+        # adopting the change into the design keeps it
         code = "by-hand-ok" if o["yes"] is True else "by-hand"
         if code == "by-hand":
             lines.append("  keep one: put it in the design (fk adopt, a Literal, a set line); "
@@ -720,7 +717,7 @@ def diff_step(g, args):
             checks.append(far)
     pts = applymod.rip_points(rep)
     if pts and not g.surface.free:
-        # 1.1: what the apply will take up, and how long the robots need for it (before it starts)
+        # what the apply will take up, and how long the robots need for it (before it starts)
         from . import link
         try:
             load = applymod.rip_load(r, g.surface.name, _force(g), pts)
@@ -741,11 +738,10 @@ _TO_LAY = ("not-placed", "ghost", "other-entity")
 def _turned(g, rep):
     """A ``re-laid`` check for the belts, undergrounds, splitters, inserters (and pipes-to-ground,
     pumps, drills) that stand, or wait as ghosts, on their design entity's position under its name
-    but facing another way or as the other underground end, or None. Their lines stop there. 2.0.5
-    (the 2.0 run's south iron array, 2026-10-22): a factory built over another kept the old one's
-    belts wherever the names matched, facing the old ways; on uncharted ground the paste turns
-    nothing, so every build kept them, and the diff's settings-changed count said so only as a number. The
-    apply now orders them out and lays them fresh as designed."""
+    but facing another way or as the other underground end, or None. Their lines stop there. A
+    factory built over another keeps the old one's belts wherever the names match, facing the
+    old ways, and a paste on uncharted ground turns nothing: the apply orders them out and lays
+    them fresh as designed."""
     bad = [v for v in rep.verdicts if v.turned]
     if not bad:
         return None
@@ -763,11 +759,9 @@ def _turned(g, rep):
 
 def _unreached(g, r, rep, batch=80):
     """An ``UNREACHED`` check for what the paste would lay where no powered roboport's
-    construction area reaches, or None: robots never build it. 2.0.1 (the first lead run's
-    plates worker): the coal site's power bridge ran through ground no powered roboport reached,
-    and the relay roboport that would have reached it was powered only through that bridge: its
-    poles stood as ghosts for ever. The world line says the same after the paste; this says it
-    before."""
+    construction area reaches, or None: robots never build it (a power bridge through ground no
+    powered roboport reaches, with the relay roboport powered only through that bridge, stands
+    as ghosts for ever). The world line says the same after the paste; this says it before."""
     from . import link
     lay = [v for v in rep.verdicts if v.verdict.split()[0] in _TO_LAY]
     if not lay:
@@ -818,7 +812,7 @@ def _force(g):
 
 
 def _placements(g):
-    """3.1: the registry's records that explain what stands and is not this design's own."""
+    """The registry's records that explain what stands and is not this design's own."""
     return placementsmod.explaining(placementsmod.load(g.root, g.surface.name), g.composed)
 
 
@@ -846,7 +840,7 @@ def apply_step(g, args):
     if rep.own is not None:
         ownmod.save(g.root, g.surface.name, rep.own)
     _save_held(g, rep.held_carriers)
-    # 4.0.16: the paste says its stock where the build is watched, not only in out/apply.txt
+    # the paste says its stock where the run is watched, not only in out/apply.txt
     if rep.stock is not None:
         from . import material
         material.save_stock(g.root, rep.stock, "apply")
@@ -854,7 +848,7 @@ def apply_step(g, args):
         if g.echo is not None:
             g.echo(f"apply: {line.strip()}")
     if rep.rows:
-        # 3.1: one placement per factory in the paste (fkcore.placements), replaced on a rebuild
+        # one placement per factory in the paste (fkcore.placements), replaced on a rebuild
         modules = {p.factory: p.module for p in g.surface.places.values()}
         placementsmod.put_all(g.root, g.surface.name, placementsmod.from_apply(
             g.composed, rep.rows, g.cat, modules, g.out, rep.tick,
@@ -864,8 +858,8 @@ def apply_step(g, args):
     checks += [Check("stuck", g.surface.name, f"{m.name} at {fkp.fmt(m.x)},{fkp.fmt(m.y)}: "
                                                 f"{m.why}") for m in rep.stuck]
     if rep.hand:
-        # 2.0: what this build replaced or removed that was placed by hand, for the player (the
-        # Claude loop hands out/hand.txt's new lines to the lead the way it hands it chat)
+        # what this apply replaced or removed that was placed by hand, for the player
+        # (out/hand.txt)
         checks += [Check("by-hand", g.surface.name, line) for line in rep.hand]
         _hand_file(g, rep.hand)
     if rep.misplaced:
@@ -879,7 +873,7 @@ def apply_step(g, args):
 
 
 def _save_held(g, held):
-    """68-paste P4 (``apply --hold``): the old carriers left up until the new rows stand, in
+    """``apply --hold``: the old carriers left up until the new rows stand, in
     ``out/held/<surface>.json``, for ``fk wait built`` to take up; none: the file goes."""
     path = os.path.join(g.root, "out", "held", f"{g.surface.name}.json")
     if not held:

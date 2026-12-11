@@ -4,12 +4,15 @@ The step has three parts, and only the first and the last touch files:
 
 - ``read_design`` reads what the builds before left for one factory: the net records
   (``out/design/<factory>/nets``, ``fkcore.design``) and the layout the last route step left
-  where it is newer than the committed ``.fkp``. It returns data (``Design``).
+  where it is newer than the committed ``.fkp``. It returns data (``Design``). ``read_inputs``
+  reads what the core takes besides: the compile store's entries for the build's sealed
+  modules and what robots can build (``Inputs``).
 - ``route_factory`` is the core, a function from data to data: the netlist, the layout, the
-  net records, the settings, the ask table and the force go in; the routed layout, the
-  report and the net records to write come out (``Routed``). It reads no file and writes none.
+  net records, the settings, the ask table, the force, the compile store as read and the
+  availability go in; the routed layout, the report, the net records and the store entries to
+  write come out (``Routed``). It reads no file and writes none.
 - ``write_design`` writes what the core returned: each net's record, the records to remove,
-  the pressure record and the units record.
+  the pressure record, the units record and the compile store's new entries.
 
 ``route_step`` is the caller a ``Build`` runs: it parses the step's options (``Settings``),
 works each factory's ground (``Ground``: blocked tiles, keep-outs, footprints), reads the
@@ -35,9 +38,9 @@ net records before the route step reads them (``designer_step``, ``source_words`
 The ground functions (``frame_blocked``, ``source_keep_out``, ``frame_standing``) give the
 tiles of a factory's frame nothing may be laid on; the cover steps read them as well.
 
-The compile store (``fkcore.compiled``) is handed to the core as an open store; the router
-reads and writes its entries (a cache: SPEC U1). What robots can build is the build's
-availability snapshot (``fkcore.avail``, read from ``out/avail.json`` when the build opens).
+The compile store (``fkcore.compiled``, a cache: SPEC U1) goes to the core read, with its
+writes held; what robots can build is the build's availability snapshot (``fkcore.avail``, read
+from ``out/avail.json`` when the build opens), the process's snapshot while the core runs.
 """
 from __future__ import annotations
 
@@ -58,8 +61,8 @@ from . import terrain as terrainmod
 from .elaborate import LEVEL_NETS, Check
 from .steps import StepError, _classify, _invariant_checks
 
-__all__ = ["Settings", "Ground", "Design", "Routed", "read_design", "route_factory",
-           "write_design", "route_step", "designer_step", "source_words", "route_name",
+__all__ = ["Settings", "Ground", "Design", "Inputs", "Routed", "read_design", "read_inputs",
+           "route_factory", "write_design", "route_step", "designer_step", "source_words", "route_name",
            "net_ask", "ask_rose", "frame_blocked", "terrain_blocked", "frame_standing",
            "source_keep_out", "PATCH_ATTR"]
 
@@ -146,7 +149,8 @@ class Routed:
     route answers. What the caller writes (``write_design``): ``nets`` [(net, record
     keywords)] in order, each ``design.write_net``'s arguments; ``remove`` [net]: the records
     of nets the design no longer has; ``pressure``: (units, whether routes were laid);
-    ``units``: the sealed units as keyed."""
+    ``units``: the sealed units as keyed; ``compiled``: what the compile store was given
+    ({entry path: entry}, {module: key}), for ``compiled.write``."""
     layout: object
     routed: object
     lines: list = field(default_factory=list)
@@ -157,6 +161,17 @@ class Routed:
     remove: list = field(default_factory=list)
     pressure: tuple = ((), False)
     units: dict = field(default_factory=dict)
+    compiled: tuple = ({}, {})
+
+
+@dataclass
+class Inputs:
+    """What the route core reads besides one factory's design files (``read_inputs``).
+    ``store``: the compile store (``compiled.Store``) with the entries of the build's sealed
+    modules read and its writes held, or None (nothing stored or laid from the store).
+    ``avail``: what robots can build (``avail.Snapshot``)."""
+    store: object = None
+    avail: object = None
 
 
 # -- the read step and the write -------------------------------------------------------------------
@@ -164,25 +179,52 @@ def read_design(out, root, factory, last=True):
     """The design files of ``factory`` as data (SPEC U2): its net records, and the layout the
     last route step left where it is the newer design. ``out``: the game folder's ``out``;
     ``root``: the game folder (the committed ``.fkp`` stands there). ``last``: False leaves
-    the last layout unread. -> ``Design``."""
+    the last layout unread. -> ``Design``.
+
+    The last route step's layout is the newer one when that step ran after the committed
+    ``.fkp`` was written (``design.routed_since``: a hash and a sequence number in the design
+    files, no file time), or when a net file was edited by hand since (``edited``: its
+    carriers are not the ones the route step wrote)."""
     records = design.read_all(out, factory)
     want, last = last, None
     base = os.path.join(design.folder(out, factory), "base.fkp")
     committed = os.path.join(root, f"{factory}.fkp")
     if want and os.path.exists(base):
-        newer = not os.path.exists(committed) \
-            or os.path.getmtime(base) > os.path.getmtime(committed)
-        # the committed .fkp has what the last route step laid, unless a net file was edited by
-        # hand since: its carriers are not the ones the route step wrote (``edited``)
-        if newer or any(r["edited"] for r in records.values()
-                        if r["status"] in ("routed", "kept", "patched")):
+        if design.routed_since(out, factory, committed) or any(
+                r["edited"] for r in records.values()
+                if r["status"] in ("routed", "kept", "patched")):
             last = design.layout(out, factory)
     return Design(records, last)
 
 
-def write_design(out, factory, got):
+def read_inputs(out, flats, *, store=None, more=(), avail=None):
+    """The compile store and the availability read as data for ``route_factory`` (SPEC U2).
+    ``store``: the store folder (``out/compiled`` as a build names it), or None for none;
+    ``more``: other builds' store folders, read only. Every entry of a sealed module of
+    ``flats`` ({factory: Flat}) is read now; the store's writes are held for
+    ``write_design``. ``avail``: the build's snapshot (``avail.Snapshot``), else
+    ``out/avail.json`` is read. -> ``Inputs``."""
+    if avail is None:
+        avail = availmod.load(os.path.dirname(os.path.abspath(out)))
+    if not store:
+        return Inputs(None, avail)
+    st = compiledmod.Store(store, more=more, locked=avail.locked, held=True)
+    modules = set()
+    for flat in flats.values():
+        for path in getattr(flat, "sealed", ()) or ():
+            inst = flat.insts.get(path)
+            if inst is not None and (inst.module or inst.kind):
+                modules.add(compiledmod.module_name(inst.module or inst.kind))
+    return Inputs(st.read(sorted(modules)), avail)
+
+
+def write_design(out, factory, got, store=None):
     """Write what ``route_factory`` returned for ``factory``: the net records, the records
-    removed, the pressure record and the units record."""
+    removed, the pressure record, the units record and what the compile store was given
+    (into ``store``, the store folder)."""
+    writes, points = got.compiled
+    if writes or points:
+        compiledmod.write(store, writes, points)
     for net in got.remove:
         try:
             os.remove(design.net_path(out, factory, net))
@@ -223,8 +265,8 @@ def designer_keys(out, factory, lay):
 def route_name(flat, net):
     """The name the route step lays ``net`` under: a net of a lane pair is laid with the pair as
     one job (``pairs.merge``), its carriers keyed and filed under ``A|B``; any other net is its
-    own. exp10 (P5-NOTES item 14): a seed, unroute or hold on ``fe_o2`` of ``lanes fe_o2 |
-    fe_c2`` was written to ``fe_o2``'s file, which the pair's job never reads."""
+    own. A seed, unroute or hold on ``fe_o2`` of ``lanes fe_o2 | fe_c2`` goes to the pair's
+    file, the one the pair's job reads."""
     for key, members in (getattr(flat, "pairs", None) or {}).items():
         if net in members:
             return key
@@ -246,12 +288,11 @@ def _seed(out, factory, net, texts, said, flat=None, fresh=False):
     rec = design.read_net(design.net_path(out, factory, key))
     pair = f" (laid with its lane pair {key})" if key != net else ""
     # a fresh build routes only the seeds written as ``seeded`` this build (``route``): one
-    # already in the file from the build before is written again, or the fresh build dropped
-    # it when the last build had laid it and kept it when not (exp10 finding 20: two fresh
-    # builds alternated between dh_cd through its seed and dh_cd routed past it)
+    # already in the file from the build before is written again, so every fresh build routes
+    # the net through its seed whether or not the build before laid it
     if design.seeded_with(rec, ents, label=net) and not fresh:
         if rec.get("status") == "unrouted":
-            # exp10, 12-09: "its seed stands" read as laid while the net stood on its old route
+            # a seed the last build could not lay: the net stands on its old route, not the seed
             return (f"{factory} net {net}: its seed ({len(ents)} pieces){pair} did not route on "
                     "the last build, and the route step tries it again: "
                     f"{rec.get('why') or 'no reason recorded'}")
@@ -409,17 +450,16 @@ def settings(b, args):
 
 
 def _store(b, o):
-    """The compile store the route step uses (``fkcore.compiled``): the game folder's
+    """The compile store folder the route step uses (``fkcore.compiled``): the game folder's
     ``out/compiled``; ``--store DIR`` elsewhere, ``--store none`` (or ``--compiled no``, or a
     fresh build) to lay every module afresh; ``--reuse-lab`` reads the lab builds' own stores
-    too. -> an open store, or None."""
+    too. -> (folder or None, [folders read only])."""
     store = str(o["store"]) or b.compiled or os.path.join(b.out, "compiled")
     if store.lower() in ("none", "no", "off") or str(o["compiled"]) == "no" or b.fresh:
-        return None
+        return None, []
     if not os.path.isabs(store):
         store = os.path.join(b.root, store)
-    return compiledmod.Store(store, more=_compiled_dirs(b.root, o["reuse_lab"]),
-                             locked=availmod.locked)
+    return store, _compiled_dirs(b.root, o["reuse_lab"])
 
 
 def ground_of(b, factory, flat, lay, footprints, lines):
@@ -447,7 +487,9 @@ def route_step(b, args):
         return _route_try(b, str(o["try"]))
     if o["compile"]:
         return _route_compile(b, str(o["compile"]), str(o["hand"]), s.costs, s.rungs)
-    store = _store(b, o)
+    folder, more = _store(b, o)
+    inputs = read_inputs(b.out, {f: b.flats[f] for f in b.layouts}, store=folder, more=more,
+                         avail=availmod.snapshot())
     b.hand_requested = s.hand_word
     force = b.force_now()
     checks = []
@@ -458,7 +500,7 @@ def route_step(b, args):
         ground = ground_of(b, factory, flat, lay, fps + net_fps, lines)
         d = read_design(b.out, b.root, factory,
                         last=s.only == "stale" and not s.module and not s.fresh)
-        design.write_base(b.out, factory, lay)
+        design.write_base(b.out, factory, lay, committed=os.path.join(b.root, f"{factory}.fkp"))
 
         def on_net(net, kw, f=factory):
             design.write_net(b.out, f, net, **kw)
@@ -469,10 +511,11 @@ def route_step(b, args):
             got = route_factory(flat, lay, d.records, s, b.tables.get(factory), force,
                                 cat=b.cat, factory=factory, previous=b.previous.get(factory),
                                 last=d.last, renames=b.renames.get(factory), ground=ground,
-                                store=store, on_net=on_net, on_reach=on_reach, echo=b.echo)
+                                store=inputs.store, avail=inputs.avail, on_net=on_net,
+                                on_reach=on_reach, echo=b.echo)
         finally:
             design.clear_now(b.out, factory)
-        write_design(b.out, factory, got)
+        write_design(b.out, factory, got, store=folder)
         b.net_settings[factory] = got.net_settings
         b.layouts[factory] = got.layout
         if got.clear_clog:
@@ -487,8 +530,8 @@ def route_step(b, args):
 
 # -- the core --------------------------------------------------------------------------------------
 def route_factory(flat, lay, records, settings, asks, force, *, cat, factory, previous=None,
-                  last=None, renames=None, ground=None, store=None, on_net=None, on_reach=None,
-                  echo=None):
+                  last=None, renames=None, ground=None, store=None, avail=None, on_net=None,
+                  on_reach=None, echo=None):
     """One factory's nets routed: a function from data to data (SPEC U2).
 
     In: ``flat`` (the netlist), ``lay`` (the layout as placed), ``records`` ({net: record}: the
@@ -497,14 +540,29 @@ def route_factory(flat, lay, records, settings, asks, force, *, cat, factory, pr
     ``force`` (``steps.Force``: the hands). ``cat``: the catalog. ``factory``: its name.
     ``previous``: the committed layout. ``last``: the layout the last route step left
     (``Design.last``). ``renames``: {old path: new path} of this build's placement.
-    ``ground``: its ``Ground``. ``store``: an open compile store, or None.
+    ``ground``: its ``Ground``. ``store``: the compile store as ``read_inputs`` reads it (its
+    entries read, its writes held), or None. ``avail``: what robots can build
+    (``avail.Snapshot``), the process's snapshot for the call; None: the process's as it is.
 
-    Out: ``Routed``: the layout, the report, the findings, and the net records to write. It
-    reads no file and writes none: the caller writes (``write_design``).
+    Out: ``Routed``: the layout, the report, the findings, the net records and the compile
+    store's entries to write. With a store from ``read_inputs`` it reads no file and writes
+    none: the caller writes (``write_design``).
 
     ``on_net(net, keywords)``: told each net as it lands, with its record's keywords
     (``design.write_net``'s), for a caller that saves it at once. ``on_reach(net, which, k,
     n)``: told the net the router reaches. ``echo``: where the router's progress lines go."""
+    with availmod.using(avail):
+        got = _route_factory(flat, lay, records, settings, asks, force, cat=cat,
+                             factory=factory, previous=previous, last=last, renames=renames,
+                             ground=ground, store=store, on_net=on_net, on_reach=on_reach,
+                             echo=echo)
+    if store is not None and getattr(store, "held", False):
+        got.compiled = store.take()
+    return got
+
+
+def _route_factory(flat, lay, records, settings, asks, force, *, cat, factory, previous,
+                   last, renames, ground, store, on_net, on_reach, echo):
     s = settings
     ground = ground or Ground()
     lines, checks = [], []
@@ -563,7 +621,7 @@ def route_factory(flat, lay, records, settings, asks, force, *, cat, factory, pr
                                 stale_kept)
     stood, inside = {}, set()
     if s.area is not None:
-        # route --area: every net with a carrier or an end there is routed again, and every
+        # route --area: every net with a carrier or a connection there is routed again, and every
         # other route stands exactly as it is (held for this build), whatever the router thinks
         inside = _nets_in_area(cat, flat, lay, old, s.area)
         out_ = {n: {"status": "held", "ents": ents} for n, ents in old.items()
@@ -751,7 +809,7 @@ def route_factory(flat, lay, records, settings, asks, force, *, cat, factory, pr
                   "keep)" + ("; your seed's pieces are not in it" if seeds.get(n) else "")
                   for n, k in sorted(standing.items())]
     rose = ask_rose(r, recs)
-    # a toolkit route kept from an earlier build whose ends' lanes carry an item not of their
+    # a toolkit route kept from an earlier build whose connections' lanes carry an item not of their
     # net (the lane trace, never the net= labels) is laid again; where nothing legal is left
     # it fails and is not kept. A route the designer holds is theirs: the judge grades it
     mixed = {}
@@ -872,7 +930,7 @@ def route_factory(flat, lay, records, settings, asks, force, *, cat, factory, pr
 
 
 def _moved_ports(prev, new):
-    """67-router-keep R2: {port key (``inst/name``): "x,y -> x,y"} of the sealed modules' ports
+    """{port key (``inst/name``): "x,y -> x,y"} of the sealed modules' ports
     whose recorded tile or direction (their module's own frame) differs between the committed
     layout ``prev`` and ``new``; a port only one of them records is not counted (added, dropped,
     or its module renamed)."""
@@ -885,7 +943,7 @@ def _moved_ports(prev, new):
 
 
 def _same_ports(prev, new, path):
-    """67-router-keep R1: sealed instance ``path`` stands where it stood and records the same
+    """Whether sealed instance ``path`` stands where it stood and records the same
     ports on the same tiles (its own frame) in ``prev`` and ``new``."""
     a, b = prev.insts.get(path), new.insts.get(path)
     if a is None or b is None or (a.x, a.y, a.rot % 4) != (b.x, b.y, b.rot % 4):
@@ -927,40 +985,36 @@ def _resealed(flat, new, prev):
 def _pinned_routes(flat, new, prev, cat):
     """The committed routes the router may keep (route --only stale): -> ({net: its committed
     carriers}, {net: why it is routed again}). A fluid net is routed again when the new layout
-    takes one of its tiles, a connection moved or its connections changed at all. Every other committed route
-    goes to the router, less its carriers on tiles the new layout takes, and the router keeps it
-    as it stands, patches it for the connections added, dropped and moved and the gaps, or routes the net
-    again (``route._standing``).
+    takes one of its tiles, a connection moved or its connections changed at all. Every other
+    committed route goes to the router, less its carriers on tiles the new layout takes, and the
+    router keeps it as it stands, patches it for the connections added, dropped and moved and
+    the gaps, or routes the net again (``route._standing``).
 
-    2.0 (Rory, 2026-10-21): "Pin what stands and make patch changes rather than regenerating
-    the base": a consumer added to a net no longer re-lays the whole net. 2.0.74: nor does an
-    end moved (``route.NetJob.moved_ends``, a chest moved a tile): the patch takes up its old
-    branch and lays a new one to where it stands now; nor a machine set on its belt (the 10-31
-    replay: a chest moved a tile onto fe_pl4's trunk re-laid its 137 belts)."""
+    What stands is pinned and patched, not laid again: a consumer added to a net, a connection
+    moved (``route.NetJob.moved_ends``, a chest moved a tile: the patch takes up its old branch
+    and lays a new one to where it stands now) and a machine set on its belt each leave the rest
+    of the net as it stands."""
     if prev is None:
         return {}, {}
-    # FRICTION 11-11 (the bootstrap stages): an instance whose kind changed (Seed -> Literal, a
-    # Stack's LabCell -> LabCell3) has new attach points, and its old routes lead to the old ones.
-    # The old layout's jobs are read without it (the new kind's geometry on the old layout crashed:
-    # "Literal has no fragment geometry yet"), and every net with a connection on it or inside it is
-    # routed again (pinned, a cell's feeds came back partly-connected even with --reroute)
+    # an instance whose kind changed (Seed -> Literal, a Stack's LabCell -> LabCell3) has new
+    # attach points, and its old routes lead to the old ones. The old layout's jobs are read
+    # without it (the new kind's geometry does not read on the old layout), and every net with a
+    # connection on it or inside it is routed again
     rekind = {p: (prev.insts[p].kind, r.kind) for p, r in new.insts.items()
               if p in prev.insts and prev.insts[p].kind != r.kind}
-    # 5.0.24 (exp10, 12-09: CoalField given a size and a port, built, then both taken off again):
-    # a module whose sealing changed is swapped as well. The old layout's record of it as sealed
-    # read on the unsized module (no frame, no ports) crashed route.jobs, and the fallback read
-    # the same record and crashed again. Unsealed or sealed anew, its old routes lead to connections it
-    # no longer has: they are read without it and its nets are laid again
+    # a module whose sealing changed (given a size and a port, or both taken off) is swapped as
+    # well: the old layout's record of it as sealed does not read on the unsized module (no
+    # frame, no ports). Unsealed or sealed anew, its old routes lead to connections it does not
+    # have: they are read without it and its nets are laid again
     resealed = _resealed(flat, new, prev)
     rekind.update(resealed)
 
     def under(path):
         return next((q for q in rekind if path == q or path.startswith(q + "/")), None)
 
-    # 67-router-keep R1 (S8 Test 6, MOil -> MOil2: one more maker inside, the same frame and
-    # ports, and w_cu went stale and found no way): a sealed module swapped for one whose ports
-    # are recorded on the same tiles, at the same spot, keeps its outside nets; only the nets
-    # inside it are laid again. Its ports' attach points are read on the old layout too
+    # a sealed module swapped for one whose ports are recorded on the same tiles, at the same
+    # spot (one more maker inside, the same frame and ports), keeps its outside nets; only the
+    # nets inside it are laid again. Its ports' attach points are read on the old layout too
     same = {p for p in rekind if _same_ports(prev, new, p)}
 
     def outside_hit(owner):
@@ -984,17 +1038,16 @@ def _pinned_routes(flat, new, prev, cat):
         except Exception:                # noqa: BLE001 - the old layout unreadable: laid again
             old = {}
     now = stepsmod.route_jobs(flat, new, cat)
-    # 67-router-keep R2 (fk-s3 seed v2, 11-12): both job sets read a sealed module's port tiles
-    # from the new source, so a port that moved (ann.crude @w8 -> @w13) looked where it was, and
-    # crude_d stood "kept: its carriers are already laid" while it ended at the old tile. The
-    # .fkp's port records (the module's own frame) say where each port stood
+    # both job sets read a sealed module's port tiles from the new source, so a port that moved
+    # reads where it is now in both; the .fkp's port records (the module's own frame) say where
+    # each port stood
     moved_ports = _moved_ports(prev, new)
     taken = set()
     for e in new.entities.values():
         taken |= new.cells(cat, e)
-    # 5.0.24 (exp10, 12-09): a module sealed now claims its frame, and the routes laid across it
-    # while it was unsized (c2c|c2o through CoalField) left its own belt no way inside: "cannot
-    # reach", unrouted or not. Their carriers inside the frame go, and the router mends the hole
+    # a module sealed now claims its frame: the carriers of routes laid across it while it was
+    # unsized that stand inside the frame go (they would leave its own belt no way inside), and
+    # the router mends the hole
     for path, (_was, now_is) in resealed.items():
         if now_is == "sealed" and path in new.insts:
             try:
@@ -1063,15 +1116,13 @@ def _as_own(lay, e):
 
 
 def _with_last_routes(cat, flat, lay, prev, pinned, again, used=None):
-    """3.0 (the 20261030-2352 run, 11-01: eight hours of builds that stopped before the paste, each
-    laying every new net again): the routes the last route step laid (its net files,
-    ``fkcore.design``, written as each net landed, so a build that stopped mid-route counts too),
-    when it ran after the committed ``.fkp`` was written, are kept in place of the committed ones: that step
-    laid on what stood of them, so its routes are the newer design (the 11-01 bench: c4_suo's
-    committed route was broken, its last route stood, and it was laid again in every build). A
-    committed route of a net the last step has none for keeps its carriers on tiles no last route
-    holds. ``used`` (a set) gets the nets whose route comes from the last route step (R5).
-    -> (pinned, again), in net order."""
+    """The routes the last route step laid (``prev``: its net files, ``fkcore.design``, written
+    as each net landed, so a build that stopped mid-route counts too), kept in place of the
+    committed ones where that step ran after the committed ``.fkp`` was written: it laid on what
+    stood of them, so its routes are the newer design, and a build that stops before it writes
+    lays nothing of them again. A committed route of a net the last step has none for keeps its
+    carriers on tiles no last route holds. ``used`` (a set) gets the nets whose route comes from
+    the last route step. -> (pinned, again), in net order."""
     if prev is None:
         return pinned, again
     more, why = _pinned_routes(flat, lay, prev, cat)
@@ -1095,7 +1146,7 @@ def _with_last_routes(cat, flat, lay, prev, pinned, again, used=None):
 
 
 def _source_holds(flat, recs):
-    """5.0 step 6 (D3), the ``hold`` word on a net line: ``recs`` with the word applied. A net
+    """The ``hold`` word on a net line: ``recs`` with the word applied. A net
     the source holds whose file has a route (routed, kept, patched) is held, ``pin: source``; a
     net held that way whose word is gone from the source is a kept route again. -> (records, the
     nets the source holds)."""
@@ -1115,10 +1166,10 @@ def _source_holds(flat, recs):
 
 
 def _held_nets(cat, flat, lay, recs):
-    """3.0: the nets the player holds (``fk hold NET``, ``status: held`` in a net file, or the
+    """The nets the player holds (``fk hold NET``, ``status: held`` in a net file, or the
     ``hold`` word on the net's line) stand as they are: their carriers go on the layout before
-    the router, which judges them and lays nothing of its own for them. 5.0 step 6: so do the
-    carriers of a ``manual`` net's file (a net left to the player, ``route --skip``). A carrier
+    the router, which judges them and lays nothing of its own for them. So do the carriers of a
+    ``manual`` net's file (a net left to the player, ``route --skip``). A carrier
     on a tile something else now holds is left out, and said. -> (layout, {net: carriers},
     lines)."""
     held = {n: r["ents"] for n, r in recs.items()
@@ -1181,16 +1232,16 @@ def ask_rose(r, recs):
 
 def _net_writes(factory, r, held, now, seeds=None, stood=(), said=(), used=None):
     """Every net's file (``fkcore.design``) as the route step left it; a net held while it ran
-    stays held, a seed stays (``fk seed``), and the file of a net the design no longer has goes.
+    stays held, a seed stays (``fk seed``), and the file of a net the design does not have goes.
 
-    5.0 step 6: a held or manual net's file keeps its status and its carriers exactly as the
+    A held or manual net's file keeps its status and its carriers exactly as the
     file has them (they are the player's: one the build left out for its tile is not dropped
     from the file), with the judge's reason as ``why`` when its route is at fault, and is never
     deleted. ``said``: the nets the source holds (``hold`` on the net line): one of them routed
     this build is held from now on, ``pin: source``. Every file gets the hash of its carriers
     (``stamp``).
 
-    W15: ``used(net)`` -> text, the settings each net was routed under where they are not the
+    ``used(net)`` -> text, the settings each net was routed under where they are not the
     defaults (``settingwords.used``), written as the file's ``used`` line; a held or manual file
     keeps the one it has (its route is the one laid then). The designer's own ``ladder`` line stays
     through every write (``design.write_net``). ``asked``: what the design asks of the net
@@ -1250,12 +1301,12 @@ def _net_writes(factory, r, held, now, seeds=None, stood=(), said=(), used=None)
         sd = seeds.get(net) or ()
         if sd and status == "unrouted":
             ents = sd
-        # the finish, W11: what its route rides (a kept net's rides are its file's)
+        # what its route rides (a kept net's rides are its file's)
         rides = r.rides.get(net) or (
             (now.get(net) or {}).get("rides") if status == "kept" else None) or ()
-        # review (store and keys): a kept net's route is the one its file's shortfall was
-        # accepted of, so the line stays and the step says it again (while the ladder that
-        # accepted it is the one the file records)
+        # a kept net's route is the one its file's shortfall was accepted of, so the line stays
+        # and the step says it again (while the settings that accepted it are the ones the file
+        # records)
         took = accepted.get(net)
         if not took and status == "kept" and (now.get(net) or {}).get("used", "") == used(net):
             took = (now.get(net) or {}).get("accepted") or None
@@ -1273,7 +1324,7 @@ def _net_writes(factory, r, held, now, seeds=None, stood=(), said=(), used=None)
 
 
 def _module_pinned(flat, prev, cat, path):
-    """A sealed module's patch scope (``route --module X``, PLAN-MODULES phase 4): X's own nets and
+    """A sealed module's patch scope (``route --module X``): X's own nets and
     the parent nets ending at X's ports are routed again; every other committed route is kept as it
     stands, so changing a rib re-lays its frame and its port segments and touches nothing else.
     -> ({net: its committed carriers}, {net: why it is routed again})."""
@@ -1302,7 +1353,7 @@ def _module_pinned(flat, prev, cat, path):
 
 
 def _one_inserter(cat, factory, flat, lay):
-    """2.0 (Rory, 2026-10-21): a sushi net laid as one inserter from its source straight into
+    """A sushi net laid as one inserter from its source straight into
     each sink can't clog (the inserter takes only what the sink accepts), so its ``CLOG`` line
     from elaborate goes; on any other route it stays. -> the report lines that say so."""
     sushi = {n: e for n, e in connect.endpoints(flat).items()
@@ -1317,7 +1368,7 @@ def _one_inserter(cat, factory, flat, lay):
 
 def frame_blocked(b, factory, size):
     """The terrain's blocked tiles in ``factory``'s frame (empty on a paper surface), and
-    (PLAN-FOOTPRINT wave 2) the source's keep-outs there: the surface file's ``keep-out`` lines,
+    the source's keep-outs there: the surface file's ``keep-out`` lines,
     its ``claim`` boxes, and the factory file's top-level ``keep-out "EXPR"`` lines. Every step
     that lays something reads this one set: route, cover power, cover robots, circuits."""
     out = terrain_blocked(b, factory, size)
@@ -1330,11 +1381,11 @@ def terrain_blocked(b, factory, size):
     if b.ground is None or b.surface is None or factory not in b.surface.places:
         return frozenset()
     p = b.surface.places[factory]
-    return terrainmod.frame_blocked(b.ground, p, terrainmod.frame_size(p))      # 5.1: the plot's
+    return terrainmod.frame_blocked(b.ground, p, terrainmod.frame_size(p))      # the plot's
 
 
 def frame_standing(b, factory, size):
-    """4.0.33: the standing fluid carriers' join tiles and pipe-to-ground ends in ``factory``'s
+    """The standing fluid carriers' join tiles and pipe-to-ground ends in ``factory``'s
     frame (``terrain.frame_fluid``; None on a paper surface or a terrain that recorded none)."""
     if b.ground is None or b.surface is None or factory not in b.surface.places:
         return None
@@ -1355,7 +1406,7 @@ def _to_factory(b, factory, size, tiles):
 
 
 def source_keep_out(b, factory, size):
-    """PLAN-FOOTPRINT wave 2: the keep-outs the source writes, in ``factory``'s frame, evaluated
+    """The keep-outs the source writes, in ``factory``'s frame, evaluated
     once a build (``b.keep_out_lines`` says what each was). A keep-out never reads ``live``
     (the build reads no world): save one with ``fk fp ... --save NAME`` and name it."""
     cache = b.__dict__.setdefault("_keep_out", {})
@@ -1396,7 +1447,7 @@ _RIBBON_UG_NEED = 16      # a ribbon of eight belts under one crossing: sixteen 
 
 
 def _ribbon_ug(word):
-    """``route --ug``: the fastest tier a ribbon's tunnels may have (2.1 ribbon tunnels). A tier
+    """``route --ug``: the fastest tier a ribbon's tunnels may have. A tier
     (yellow, red, blue, turbo) as given; ``any``: the fastest whose underground robots can build
     now, sixteen of them (out/avail.json), else yellow. -> (tier, a report line or None)."""
     from . import tiers as tiersmod
@@ -1431,7 +1482,7 @@ def _pipe(cat, word, lines):
 
 
 def _route_footprints(root, cat, o, lines):
-    """PLAN-FOOTPRINT: ``route --avoid EXPR``, ``--within EXPR`` and ``--for NET,...`` ->
+    """``route --avoid EXPR``, ``--within EXPR`` and ``--for NET,...`` ->
     [(mode, Frame in surface tiles, expression, patterns)] (``fkcore.footprint``), with a line
     each."""
     from . import footprint as fpmod
@@ -1462,10 +1513,9 @@ def _route_footprints(root, cat, o, lines):
 
 
 def _off_footprint(cat, flat, lay, pinned, regions, kept):
-    """PLAN-FOOTPRINT wave 2: the committed routes (``pinned``) that stand on a tile a footprint
-    keeps their net off (a source keep-out, a claim, a route region): {net: why}, routed again.
-    A footprint added to the design changes no end, so the route would otherwise stay pinned
-    across it."""
+    """The committed routes (``pinned``) that stand on a tile a footprint keeps their net off
+    (a source keep-out, a claim, a route region): {net: why}, routed again. A footprint added to
+    the design changes no connection, so the route would otherwise stay pinned across it."""
     if not pinned or not (kept or regions):
         return {}
     js = stepsmod.route_jobs(flat, lay, cat)
@@ -1488,7 +1538,7 @@ def _off_footprint(cat, flat, lay, pinned, regions, kept):
 
 
 def _net_footprints(root, cat, factory, flat, lines):
-    """PLAN-FOOTPRINT wave 2: the design's own ``net NAME: ... within "EXPR"`` / ``avoid
+    """The design's own ``net NAME: ... within "EXPR"`` / ``avoid
     "EXPR"`` -> route footprints (``_route_footprints``' form) for the nets that net became (its
     split nets, a net each's cells, a chain's segments), a line each."""
     from . import footprint as fpmod
@@ -1539,10 +1589,10 @@ def _factory_regions(surface, factory, flat, fps, lines):
 
 
 def _net_settings(flat, recs, build, factory, lines):
-    """W15, the settings one factory is routed under (``settingwords.resolve``): the build
+    """The settings one factory is routed under (``settingwords.resolve``): the build
     script's (``route --settings``, ``build``), the source's (``flat``: the `settings` lines and
-    a net's accept words) and each net file's ``# ladder:`` line (``recs``; the words the climb
-    read, written before 12-08, are passed over), the later laid over the earlier. -> {scope:
+    a net's accept words) and each net file's ``# ladder:`` line (``recs``; words that are no
+    setting are passed over), the later laid over the earlier. -> {scope:
     NetSettings} for ``route.route_layout``; ``lines`` gets what was read from where, and a net
     file's line that does not read (it is left out, and said)."""
     files = {}
@@ -1572,7 +1622,7 @@ def _net_settings(flat, recs, build, factory, lines):
 
 
 def _route_hands(steps, o):
-    """The kinds a carry hand may be (5.2.1): ``route --hands A,B``, else the ``--allow`` (or
+    """The kinds a carry hand may be: ``route --hands A,B``, else the ``--allow`` (or
     ``allow=``) of the build's ``hands`` line, else None (the route's own rungs). A build
     script's ``hands`` call comes after its route: it passes ``hands=`` to ``b.route``."""
     given = o.get("hands")
@@ -1591,7 +1641,7 @@ def _route_hands(steps, o):
 
 
 def _route_compile(b, module, hand_word, costs=None, ladder=()):
-    """``route --compile MODULE`` (``fk compile MODULE``): every placed sealed instance of MODULE
+    """``route --compile MODULE``: every placed sealed instance of MODULE
     routed alone (its own nets and its children's, the router's compile units) and stored in
     the one compile store (fkcore.compiled); a twin routes once. Nothing else is laid, written
     or pasted."""
@@ -1624,7 +1674,7 @@ def _route_compile(b, module, hand_word, costs=None, ladder=()):
             elif c["from"] == "store":
                 lines.append(f"{factory}: compile {path}: already compiled ({module} {c['key']})")
             elif c["from"] == "standing":
-                # 3.1.4: its routes stand (pinned); the unit is stored as it stands
+                # its routes stand (pinned); the unit is stored as it stands
                 lines.append(f"{factory}: compile {path}: its {len(c['nets'])} nets stand as laid, "
                              + ("stored" if c["stored"] else "already compiled")
                              + f" ({module} {c['key']})")
@@ -1657,13 +1707,11 @@ _LEVELS_SHOWN = 12
 
 
 def _level_lines(factory, flat, lay, r, cat):
-    """The route step's `level` lines (PLAN-ORGANIC D5): one per level that searched this build
-    (the top level, or one sealed unit; a twin or a stored unit searched nothing), the most nets
-    first,
-    with the nets it searched (pass-through nets apart), how many failed, the seconds and the
-    frame. A level past ``route.LEVEL_SECONDS`` or ``elaborate.LEVEL_NETS`` is a `flat` check:
-    the hierarchy is missing there (the megabelt flower's eight levels of 67 to 118 nets took 35
-    minutes a build, and nothing said which level). -> (lines, [Check])"""
+    """The route step's `level` lines: one per level that searched this build (the top level,
+    or one sealed unit; a twin or a stored unit searched nothing), the most nets first, with the
+    nets it searched (pass-through nets apart), how many failed, the seconds and the frame. A
+    level past ``route.LEVEL_SECONDS`` or ``elaborate.LEVEL_NETS`` is a `flat` check: the
+    hierarchy is missing there, and the check says which level. -> (lines, [Check])"""
     through = set(r.passthrough)
     rows = []
     for u, lv in r.levels.items():
@@ -1684,13 +1732,12 @@ def _level_lines(factory, flat, lay, r, cat):
             w, h = lay.size or (0, 0)
             name, frame, where = factory, f"{w}x{h}", "the top level"
         rows.append((float(lv["took"]), len(searched), bad, where, frame, u, name))
-    # by what the level searched, then its name: the seconds differ run to run, and a report
-    # ordered by them was another report each build (SPEC U4)
+    # by what the level searched, then its name: the seconds differ run to run, and the report
+    # is the same each build (SPEC U4)
     rows.sort(key=lambda t: (-t[1], t[3]))
     lines, checks = [], []
     for took, n, bad, where, frame, u, name in rows[:_LEVELS_SHOWN]:
-        # ``>=`` so a level at the limit is flat too; with the kernel a two-net level can take
-        # exactly 0.0 s on Windows' clock, and test_levels' LEVEL_SECONDS = 0 then held nothing
+        # ``>=`` so a level at the limit is flat too: a two-net level can take exactly 0.0 s
         over = n > LEVEL_NETS or took >= route.LEVEL_SECONDS
         lines.append(f"  level     {where}: {n} nets searched, {bad} failed, {took:.1f} s, frame "
                      f"{frame}" + (f"; flat: over {LEVEL_NETS} nets or {route.LEVEL_SECONDS:.0f} s"
@@ -1724,7 +1771,7 @@ def _compiled_lines(factory, r):
             lines.append(f"{factory}: compiled  {path}: its stored entry ({c['module']}) holds "
                          f"{', '.join(c['refused'])}, not researched here: routed again")
         elif c.get("differs"):
-            # 3.1.5: a unit routed again says which part of its key changed since the module's
+            # a unit routed again says which part of its key changed since the module's
             # last entry, so the player can tell a real change from one that should not count
             cur, names = c["differs"]
             lines.append(f"{factory}: compiled  {path}: not in the store; {c['module']}'s last "
@@ -1763,9 +1810,7 @@ def _inside(net, paths):
 
 
 def _reused_line(fresh, factory, r, through, comp, from_last, held, stood, seeded, standing):
-    """67-router-keep R5 (FRICTION 11-11, "Same masters, different route outcome", "A module's
-    route depends on the routes before it"): the route depends on the builds before it, so the
-    step says what it took from them: routes kept as they stood (and how many of those the last
+    """The route depends on the builds before it, so the step says what it took from them: routes kept as they stood (and how many of those the last
     route step's net files gave, not the committed .fkp), routes patched, nets laid from the
     compiled store, failures not searched again, nets you hold or seeded, and failed nets whose
     last route stands. A clean build (``fk build --fresh``) reads none of it."""
@@ -1791,9 +1836,7 @@ def _reused_line(fresh, factory, r, through, comp, from_last, held, stood, seede
         parts.append(f"{len(held)} held by you")
     if stood:
         parts.append(f"{len(stood)} outside route --area")
-    # exp10, 12-09: a seed the route could not lay is no route through it. The line said
-    # "1 through your seed; 1 failed with the last route standing" for the one net, and the
-    # world came out as before with the seed in none of it
+    # a seed the route could not lay is no route through it: it is counted as not laid
     laid = {n for n in seeded if n not in r.failed}
     if laid:
         parts.append(f"{len(laid)} through your seed")
@@ -1812,7 +1855,7 @@ def _reused_line(fresh, factory, r, through, comp, from_last, held, stood, seede
 
 
 def _keep_standing(cat, factory, lay, old, pinned, again, held, changed=(), stale=None):
-    """``route --keep standing`` (67-router-keep R4): each net the committed layout has a route
+    """``route --keep standing``: each net the committed layout has a route
     for that this build would lay again whole (its connections moved, its module changed kind, the
     layout took some of its tiles) stands as it is instead, on the tiles still free: it goes to
     the router as pinned, which keeps it, patches it, or holds it with the net failing
@@ -1866,7 +1909,7 @@ def _seedable(flat, net, cat):
 def _old_routes(prev, recs):
     """{net: carriers} of the routes that stand before this route step: the committed .fkp's,
     and over them the net files' (routed, kept, patched, held: newer when the last build stopped
-    before its paste)."""
+    before it wrote its layout)."""
     out = {}
     if prev is not None:
         for e in prev.entities.values():
@@ -1879,8 +1922,8 @@ def _old_routes(prev, recs):
 
 
 def _nets_in_area(cat, flat, lay, old, area):
-    """The nets with a carrier of their standing route, or a machine at one of their connections, on a
-    tile of ``area``."""
+    """The nets with a carrier of their standing route, or a machine at one of their
+    connections, on a tile of ``area``."""
     def hit(e):
         return any(cells.in_box(area, t) for t in _cells(cat, e))
     out = {n for n, ents in old.items() if any(hit(e) for e in ents)}
@@ -1894,7 +1937,7 @@ def _nets_in_area(cat, flat, lay, old, area):
 
 
 def _chain_lines(flat, r):
-    """3.0 chained nets: one line per chain, its segments and how they stand, so the chain reads
+    """Chained nets: one line per chain, its segments and how they stand, so the chain reads
     as the one net it is written as."""
     chains = {}
     for name, net in flat.nets.items():
@@ -1909,9 +1952,9 @@ def _chain_lines(flat, r):
 
 
 def _keep_failed(cat, r, old):
-    """``route --failed keep`` (the default; Rory, 2026-11-01: "in a live game its better to
-    paste and fix after"): a net that fails keeps the route that stood before, where every tile of
-    it is still free, so the paste doesn't take up a belt that works. -> (layout, {net: carriers
+    """``route --failed keep`` (the default): a net that fails keeps the route that stood
+    before, where every tile of it is still free, so a paste does not take up a belt that
+    works. -> (layout, {net: carriers
     put back})."""
     lay = r.layout
     have = {e.owner[1:] for e in lay.entities.values() if e.owner.startswith("~")}
@@ -1932,7 +1975,7 @@ def _keep_failed(cat, r, old):
 
 
 def _route_try(build, spec):
-    """``route --try X,Y:X,Y`` (3.0, the question mode): how a belt would go from A to B on the
+    """``route --try X,Y:X,Y`` (a question): how a belt would go from A to B on the
     design as it stands (the net files on its base); nothing is laid or written."""
     try:
         a, b = (tuple(int(v) for v in end.split(",")) for end in spec.split(":"))
@@ -1966,9 +2009,8 @@ def _asked(flat, spec):
     for name in (s.strip() for s in spec.split(",")):
         if not name:
             continue
-        # 5.0.24 (exp10, 12-09): a net of a lane pair is laid under the pair's name (``A|B``,
-        # route_name), so ``again="fe_c2"`` popped nothing and ``again="fe_c2|fe_o2"`` named no
-        # net. Either half, or the pair's own name, asks for the pair
+        # a net of a lane pair is laid under the pair's name (``A|B``, route_name): either half,
+        # or the pair's own name, asks for the pair
         parts = fkp.net_names(name) if "|" in name else [name]
         hit = {route_name(flat, n) for n in flat.nets
                if any(p == "all" or n == p or n.startswith(p + "/") for p in parts)}
@@ -1980,10 +2022,9 @@ def _asked(flat, spec):
 
 def _rehand(lay, cat, hand):
     """The standing route's inserters that robots cannot build now take ``hand`` instead: -> (new
-    layout, how many changed). A route that stands keeps its carriers (2.0), so ``--hand any`` alone
-    would leave the fast inserter a run pasted while none was researched exactly where it was: the
-    2026-10-25 run's four needs-research ghosts, on a net that never changes. Only a short hand becomes
-    another short hand (the footprint is one tile either way), only one the network cannot build
+    layout, how many changed). A route that stands keeps its carriers, so ``--hand any`` alone
+    would leave an inserter the force has not researched where it stands, on a net that never
+    changes. Only a short hand becomes another short hand (the footprint is one tile either way), only one the network cannot build
     now is touched, and only when it can build ``hand``: an inserter that stands built is left
     alone, since it works and its speed is not worth losing."""
     out = dict(lay.entities)

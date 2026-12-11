@@ -118,6 +118,45 @@ class TheDesignIsAnInput(unittest.TestCase):
             self.assertEqual(sorted(design.read_all(b.out, "smelting")), sorted(flat.nets))
             b.write_layout()
 
+    def test_the_last_route_is_newer_by_the_design_files_never_their_times(self):
+        """SPEC U2, U4: which layout is the newer, the last route step's or the committed one, is
+        read from the design files (a sequence and a hash), never from file times."""
+        d, fkb = game(self)
+        self.assertEqual(script.build(fkb, cat=CAT, echo=lambda _l: None, resume=False).code, 0)
+        out, fkp = os.path.join(d, "out"), os.path.join(d, "smelting.fkp")
+        base = os.path.join(design.folder(out, "smelting"), "base.fkp")
+        os.utime(base, (4e9, 4e9))               # the base far newer than the committed .fkp
+        self.assertIsNone(routestep.read_design(out, d, "smelting").last)
+        # a route step that ran after the committed .fkp was written, and no write after it
+        design.write_base(out, "smelting", design.layout(out, "smelting"), committed=fkp)
+        os.utime(fkp, (4e9 + 10, 4e9 + 10))      # the committed .fkp newer by its time
+        self.assertIsNotNone(routestep.read_design(out, d, "smelting").last)
+        # the committed .fkp changed since that route step began: it is the newer
+        with open(fkp, "a", encoding="utf-8") as fh:
+            fh.write("\n")
+        self.assertIsNone(routestep.read_design(out, d, "smelting").last)
+
+    def test_the_compile_store_is_read_before_and_written_after(self):
+        """SPEC U2: the compile store goes to the route core read, and what the router stores
+        is returned for ``write_design``: nothing is written while it runs."""
+        from fkcore import compiled
+        d = tempfile.mkdtemp(prefix="fkstore-")
+        self.addCleanup(shutil.rmtree, d, True)
+        folder = os.path.join(d, "out", "compiled")
+        compiled.Store(folder).save("Gears", "k0", "g", {"fe": []})
+        st = routestep.read_inputs(os.path.join(d, "out"), {}, store=folder,
+                                   avail=routestep.availmod.Snapshot()).store
+        st.read(["Gears"])
+        before = files_under(d)
+        self.assertEqual(st.load("Gears", "k0"), {"fe": []})
+        self.assertEqual(st.save("Gears", "k1", "g", {"fe": []}), 1)
+        self.assertEqual(st.current("Gears"), "k1")
+        self.assertEqual(files_under(d), before)
+        writes, points = st.take()
+        compiled.write(folder, writes, points)
+        self.assertEqual(compiled.current(os.path.join(d, "out"), "Gears"), "k1")
+        self.assertIsNotNone(compiled.Store(folder).load("Gears", "k1"))
+
 
 class CommandsReturnData(unittest.TestCase):
     """SPEC B7: a command is a function that returns data, with ``lines()`` beside it for the

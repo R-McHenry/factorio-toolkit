@@ -28,6 +28,7 @@ Pure apart from one snapshot per process (:func:`use`), as ``route``'s ``--hand`
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 from dataclasses import dataclass
@@ -36,7 +37,7 @@ from . import supply
 
 __all__ = ["hands", "POLES", "FAMILIES", "DEFAULT", "ANY", "BEST", "CANDIDATES", "Snapshot",
            "is_any", "is_best", "buildable", "choose", "drain", "install", "load", "save",
-           "snapshot", "use"]
+           "snapshot", "use", "using"]
 
 #: short hands, LOWEST first (2.0.15, Rory 2026-10-25: "the default should probably be lowest"):
 #: ``any`` is the cheapest the network can build, and ``fkcore.hands`` raises a connector that the
@@ -79,6 +80,19 @@ class Snapshot:
 
     def known(self, name):
         return self.sup is not None and name in self.sup.entities
+
+    def buildable(self, name, need=1):
+        """True when robots can build ``name`` now by this read (:func:`buildable`)."""
+        if self.sup is None or not self.known(name):
+            return False
+        return supply.ghost_state(self.sup, name, max(int(need or 1), 1))[0] is None
+
+    def locked(self, name):
+        """True when this read has ``name`` and its force has not researched it
+        (:func:`locked`)."""
+        if self.sup is None or not self.known(name):
+            return False
+        return supply.ghost_state(self.sup, name)[0] == "needs-research"
 
 
 _snapshot = Snapshot()
@@ -177,20 +191,28 @@ def choose(family, name=None, need=1):
 def buildable(name, need=1):
     """True when robots can build ``name`` now (SHORT or needs-research is False; nothing read: False):
     what a standing route's inserter is judged by before it is given another hand."""
-    snap = _snapshot
-    if snap.sup is None or not snap.known(name):
-        return False
-    return supply.ghost_state(snap.sup, name, max(int(need or 1), 1))[0] is None
+    return _snapshot.buildable(name, need)
 
 
 def locked(name):
     """True when the snapshot read ``name`` and its force has not researched it (needs-research):
     a stored inside holding one (compiled on the lab, whose force has everything) is laid again.
     Not read, or only SHORT: False."""
-    snap = _snapshot
-    if snap.sup is None or not snap.known(name):
-        return False
-    return supply.ghost_state(snap.sup, name)[0] == "needs-research"
+    return _snapshot.locked(name)
+
+
+@contextlib.contextmanager
+def using(snap):
+    """``snap`` (a :class:`Snapshot`) as this process's snapshot inside the ``with``, the one
+    before it after; None leaves the snapshot as it is."""
+    global _snapshot
+    was = _snapshot
+    if snap is not None:
+        _snapshot = snap
+    try:
+        yield _snapshot
+    finally:
+        _snapshot = was
 
 
 def _say(line):

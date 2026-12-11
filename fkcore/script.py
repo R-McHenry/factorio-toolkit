@@ -92,7 +92,7 @@ from . import avail as availmod
 from . import cells
 from . import route as routemod
 from . import settingwords as wordsmod
-from . import fkb, fkp, rates, routestep, snapshot, stepstore, togame
+from . import design, fkb, fkp, rates, routestep, snapshot, stepstore, togame
 from . import own as ownmod
 from . import steps as stepsmod
 from . import surface as surfacemod
@@ -994,8 +994,8 @@ class Build:
 
     def _do_hands(self, args):
         """Every short hand by what its connector carries (``fkcore.hands``): the lowest rung the
-        network can build, raised only where the routed model says the connector cannot pass the flow
-        (2.0.15, Rory 2026-10-25). ``--allow inserter,fast-inserter,bulk-inserter`` names the rungs (a
+        network can build, raised only where the routed model says the connector cannot pass the
+        flow. ``--allow inserter,fast-inserter,bulk-inserter`` names the rungs (a
         short hand: reach 1), ``maximize`` takes the top one everywhere, ``--downgrade`` may put a hand
         below the one that stands in the committed .fkp, ``--hand N`` / ``--bulk-hand N`` the force's
         hand sizes the rates are computed with."""
@@ -1011,7 +1011,7 @@ class Build:
             self.allow_caps.pop("hands", None)
         hand, bulk, note = _hands(self, o)
         # a rung is only skipped when something was read: an empty snapshot is not "the network holds
-        # nothing", it is "nobody looked yet" (a lab, a paper game, `fk build --to report_checks`)
+        # nothing", it is "nobody looked yet" (a lab, a paper game)
         gate = availmod.buildable if availmod.snapshot().sup is not None else None
         said, lacks = _research(self, o)
         got = self.last = stepsmod.hands(self.layouts, self.flats, self.cat, mode=mode, allow=allow, hand=hand,
@@ -1025,9 +1025,9 @@ class Build:
         return got.lines + [said], got.checks
 
     def _do_tier(self, args):
-        """Belt tiers per connector (CORE-V2, ``fkcore.tiers``): ``tier minimize|maximize|yellow``
+        """Belt tiers per connector (``fkcore.tiers``): ``tier minimize|maximize|yellow``
         (default minimize) ``--allow yellow,red,blue,turbo`` (the tiers it may use; required unless
-        the mode is yellow, which says its tier outright: 5.0.29, no default) ``--red N --blue N
+        the mode is yellow, which says its tier outright) ``--red N --blue N
         --turbo N`` (at most N entities gain a tier),
         ``--downgrade`` (minimize and maximize may go below the tier a belt has; without it they
         never do), ``--hand N`` / ``--bulk-hand N`` (the inserter hand sizes, as for report_rates)."""
@@ -1055,34 +1055,32 @@ class Build:
         return got.lines + [_research(self, o)[0]], got.checks
 
     def _do_cover_power(self, args):
-        """Poles for every electric entity (``fkcore.cover``). 1.7 (Rory, 2026-10-21: pin and patch):
-        the committed poles stay where they still fit and new ones go only where coverage is missing;
-        ``--fresh`` lays every pole anew, as before. 3.1 (Rory 11-08: the world never feeds a step):
-        what the diff found built does not reach here; a pinned pole of another kind than ``--pole``
-        is laid again in the new kind, and what stands is the diff's difference.
+        """Poles for every electric entity (``fkcore.cover``): the committed poles stay where they
+        still fit and new ones go only where coverage is missing; ``--fresh`` lays every pole anew.
+        The world never feeds the step: what a diff found built does not reach here; a pinned pole
+        of another kind than ``--pole`` is laid again in the new kind, and what stands is the
+        diff's difference.
 
-        3.5 (PLAN-POWER P1+P2, Rory 11-11): ``--pole`` is a comma list of the kinds allowed, first
+        ``--pole`` is a comma list of the kinds allowed, first
         preferred (``any``: the avail pick, then the other buildable kinds), mixed where the first
         has no spot or cannot join (``power.PowerProblem``); and with a grid read (the surface's
         ``power grid X,Y``, ``read-terrain --entities``) the grid's poles near each plot are the
         cover's roots, so a plot's poles wire back to the world's grid.
 
-        P7 (PLAN-POWER, Rory 11-12: "some level of robustness option"): ``--robust 1|2`` (tiers:
+        ``--robust 1|2`` (tiers:
         any one, or any two, poles can go and only what they alone power goes dark) or ``--robust
         x%`` (no pole's loss darkens more than x% of the draw); ``--seed X,Y`` (factory frame) or
         ``--seed`` alone (the ``power grid`` pole): every box round the seed is one network. Poles
         are connected by distance (wire reach), never by the wires laid. What cannot be held is a
         ``power-fragile`` check (``stop_on power-fragile`` gates).
 
-        91-stage-cover (Rory 11-22: "one grid, that has got extra poles removed for the earlier
-        stages, or just always there"): the grid is the committed design's, sealed modules' poles
+        One grid for every stage: the grid is the committed design's, sealed modules' poles
         included: a pole stays where it stands while it fits, a build with parts DNP lays the poles
         of the build without them, and new poles go only where a machine has none. ``--trim on``
-        (the default, 2.0.63's behaviour) marks the poles that power nothing built and join nothing
-        built ``dnp=1``; ``--trim off`` builds every pole. Power domains are not trimmed apart from
-        what their own cover does (``fkcore.domains``, unchanged). ``--check`` (Rory: "the plan
-        simply takes responsibility for planning power"): no pole is laid and the cover's own are
-        taken out; the design's poles are judged, ``NO_POWER`` naming each built machine none
+        (the default) marks the poles that power nothing built and join nothing built ``dnp=1``;
+        ``--trim off`` builds every pole. Power domains are not trimmed apart from what their own
+        cover does (``fkcore.domains``). ``--check`` (the design plans its own power): no pole is
+        laid and the cover's own are taken out; the design's poles are judged, ``NO_POWER`` naming each built machine none
         powers and ``power-split`` each network apart (``cover.check_power``)."""
         o = fkb.opts(args, pole="medium-electric-pole")
         got = self.last = stepsmod.cover_power(
@@ -1097,13 +1095,12 @@ class Build:
     def _do_cover_robots(self, args):
         """Roboports so every logistic chest of a factory is in a logistic area (``fkcore.robots``);
         before ``cover power`` in the script, so the poles power them. A chest the surface's network
-        already reaches (the kit's roboport and every roboport joined to it) needs none (1.2). 1.7 (pin
-        and patch): the committed roboports stay where they still fit and reach a chest; ``--fresh``
-        places them all anew, as before. 3.0 (U5, Rory): no storage chest beside a roboport any more;
-        ``--storage`` is ignored with one line. 3.1 (Rory 11-08): the roboports that stand in the
-        world never decide where new ones go (2.1.3's chain from the last diff's read is gone); the
-        design says, and ``fk robots`` reports what stands against it. 91-stage-cover: roboports
-        are laid for DNP chests too, where the full design has them; ``--trim on`` (the default)
+        already reaches (the kit's roboport and every roboport joined to it) needs none. The
+        committed roboports stay where they still fit and reach a chest; ``--fresh`` places them
+        all anew. No storage chest is laid beside a roboport: ``--storage`` is ignored with one
+        line. The roboports that stand in the world never decide where new ones go; the design
+        says, and ``fk robots`` reports what stands against it. Roboports are laid for DNP chests
+        too, where the full design has them; ``--trim on`` (the default)
         leaves one that only DNP chests need ``dnp=1``, ``--trim off`` builds them all."""
         o = fkb.opts(args, roboport="roboport", storage=None)
         free = self.surface is not None and self.surface.free
@@ -1189,8 +1186,8 @@ class Build:
     def _do_write_layout(self, args):
         lines = []
         if self.surface is not None and ownmod.load(self.root, self.surface.name) is None:
-            # 1.2: the toolkit's own entities start as the .fkp files last written (what was built
-            # from them), before this step writes the new ones; each play apply keeps it after that
+            # the toolkit's own entities start as the .fkp files last written (what was built from
+            # them), before this step writes the new ones; each apply keeps it after that
             record = ownmod.seed(self.root, self.surface.name, self.cat)
             ownmod.save(self.root, self.surface.name, record)
             lines.append(f"own: {len(record)} entities of the last written .fkp files are the "
@@ -1198,23 +1195,26 @@ class Build:
         got = self.last = stepsmod.write_layout(self.layouts, _modules(self), self.cat, root=self.root,
                                     surface=self.surface, surface_layout=self.surface_lay,
                                     history=os.path.join(self.out, "fkp-history"))
-        # 2.0.4: the source these .fkp files were laid from, for the look (layout_source_changes)
+        # the source these .fkp files were laid from, for the look (layout_source_changes)
         os.makedirs(self.out, exist_ok=True)
         with open(os.path.join(self.out, _LAID_FILE), "w", encoding="utf-8", newline="\n") as fh:
             json.dump({"files": self.source}, fh, indent=0, sort_keys=True)
             fh.write("\n")
         # SPEC B3: what fk diff and fk apply need to know of the build that wrote the layout
         with open(os.path.join(self.out, togame.LAYOUT_FILE), "w", encoding="utf-8", newline="\n") as fh:
+            # the route step each committed .fkp was laid after (routestep.read_design)
+            routes = {f: design.base_info(self.out, f).get("seq") for f in self.layouts}
             json.dump({"script": os.path.basename(self.script), "terrain": self.terrain_name,
                        "surface": self.surface.name if self.surface is not None else None,
-                       "files": sorted(os.path.basename(f[0]) for f in got.files)}, fh,
+                       "files": sorted(os.path.basename(f[0]) for f in got.files),
+                       "routes": {f: q for f, q in routes.items() if q}}, fh,
                       indent=0, sort_keys=True)
             fh.write("\n")
         return lines + got.lines, got.checks
 
     def _do_stop_on(self, args):
-        # the first lead run (2026-10-21): "stop_on: INVARIANT" as a full build's last line read as
-        # the failure behind a nonzero exit, which came from the worker's own shell chain
+        # the line says the codes stop the build and that none has so far, so it never reads as
+        # the failure behind an exit code
         codes = ", ".join(sorted(self.stops))
         return [f"stop_on {codes}: a check of these stops the run; none has stopped it so far"], []
 
@@ -1444,9 +1444,8 @@ def _changed(was, now):
 def layout_source_changes(game):
     """What changed in the source of the placed factories (their modules' ``.fk``, the surface
     file) since write_layout last wrote the ``.fkp`` files, one line each; [] when nothing did or
-    no build has said what it wrote from. 2.0.4: ``fk look`` judges against the ``.fkp`` files,
-    and after a paste from stale checkpoints it said ok while the machine ran the old recipe (the
-    second lead run, 2026-10-22); a look now says when the .fkp is not the source's."""
+    no build has said what it wrote from. ``fk look`` judges against the ``.fkp`` files, so a
+    look says when the .fkp is not the source's."""
     try:
         with open(os.path.join(game, "out", _LAID_FILE), encoding="utf-8") as fh:
             was = json.load(fh)["files"]
@@ -1545,11 +1544,11 @@ def _overlap_pairs(o):
 
 def _research(b, o):
     """(the line saying which research reads the hand and tier steps used, with their ticks;
-    None when what robots can build was read, else the sentence saying it was not). 5.0.23 (exp10 12-09): a
-    copy of a game folder lacks ``out/`` (git keeps no reads), and its build chose other hands
-    than the original's with nothing said; the reads are ``out/avail.json`` (what robots can
-    build: a rung that needs research or is short is skipped) and the hand sizes (a ``--hand``,
-    the game link, else ``out/force.json``)."""
+    None when what robots can build was read, else the sentence saying it was not). A copy of a
+    game folder lacks ``out/`` (git keeps no reads), so its build may choose other hands than
+    the original's: the line says what was read. The reads are ``out/avail.json`` (what robots
+    can build: a rung that needs research or is short is skipped) and the hand sizes (a
+    ``--hand``, the build's force, else ``out/force.json``)."""
     snap = availmod.snapshot()
     given = o.get("hand", "auto") != "auto" and o.get("bulk_hand", "auto") != "auto"
     if given:
@@ -1588,8 +1587,7 @@ def _build_stock(b):
 
 
 def _over_stock(b, step, kind, why):
-    """5.0.23 (exp10 12-09: the robots step laid a sixth roboport on a kit of five, and nothing
-    said so): the cover's own entities (``kind``: its covers' owners) counted against the stock
+    """The cover's own entities (``kind``: its covers' owners) counted against the stock
     (``stock.over``), a loud ``over-stock`` check and a line per item past it; never a stop. The
     build's stock lines after the cover say them again with the bill (``buildstock``).
     ``why(b, factory, layout, Over)``: what the step laid them for. -> (lines, checks)"""
@@ -1687,7 +1685,7 @@ def _infra(b):
 
 
 def _write_domains(b, got):
-    """2.1: ``out/power-domains.json``, each power domain's poles where they stand on the surface
+    """``out/power-domains.json``, each power domain's poles where they stand on the surface
     ({"domains": {name: [[x, y], ...]}}: ``steps.Floorplan.domains``), for run stats to split
     power by domain (``fkcore.runstats``); taken away when no factory has domains."""
     path = os.path.join(b.root, "out", "power-domains.json")
@@ -1711,9 +1709,9 @@ def _keep_prior(b, path, text):
 
 
 def _stopping(b, checks):
-    """The checks a ``stop_on`` word names. 2.1.3: a dash and an underscore are one, so
-    ``stop_on no-power`` holds the paste on cover power's ``NO_POWER`` as ``stop_on NO_POWER``
-    does (2.0.52 named the new checks with dashes; the older ones kept their capitals)."""
+    """The checks a ``stop_on`` word names. A dash and an underscore are one and case does
+    not count, so ``stop_on no-power`` stops on cover power's ``NO_POWER`` as ``stop_on
+    NO_POWER`` does."""
     want = {s.replace("_", "-") for s in b.stops}
     return [c for c in checks if c.code.lower().replace("_", "-") in want]
 
@@ -1733,7 +1731,7 @@ def _write_checkpoint(b, step):
 
 
 def _stock_say(b, fn):
-    """4.0.16 (fkcore.buildstock): the build's stock and material lines, echoed; a report only,
+    """The build's stock and material lines (``fkcore.buildstock``), echoed; a report only,
     so a failure is one line and the build goes on."""
     from . import buildstock
     try:

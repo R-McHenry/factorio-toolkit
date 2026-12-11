@@ -49,7 +49,7 @@ import json
 import os
 import re
 
-__all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_material",
+__all__ = ["ROUTER", "Store", "write", "store_dir", "entry_path", "module_name", "old_material",
            "old_lines", "status_lines"]
 
 #: the router generation a stored unit was laid by: a change to what the router lays for the
@@ -196,13 +196,55 @@ class Store:
     once per module and folder, entries are read once (a megabase's ~700 units once opened a
     file each for every miss)."""
 
-    def __init__(self, dir, more=(), locked=None):
+    def __init__(self, dir, more=(), locked=None, held=False):
         self.dir = os.path.abspath(dir) if dir else None
         self.more = [os.path.abspath(d) for d in more if d]
         self.locked = locked
+        #: True: ``save`` and ``current`` are kept here (``take``) and the caller writes them
+        #: (``write``); False: they are written as they are made
+        self.held = held
         self.refused = {}            # (module, key) -> the names the force can't build
         self._names = {}             # (store folder, module) -> the file names in that folder
         self._data = {}              # an entry's path -> what it holds
+        self._current = {}           # module -> the key its ``current`` names, as read
+        self._old = None             # ``old_lines`` as read
+        self._writes = {}            # held: entry path -> the entry
+        self._points = {}            # held: module -> the key ``current`` is to name
+
+    def read(self, modules):
+        """Read every entry of ``modules`` in every folder, each module's ``current`` and the
+        old stores' line now, so the calls after this read no file for them. -> self"""
+        for module in modules:
+            for store in self.dirs:
+                for name in sorted(self._listed(store, module)):
+                    if name.endswith(".json"):
+                        self._read(os.path.join(store, module_name(module), name))
+            self._current[module] = current(self.out, module) if self.out else None
+        self._old = old_lines(self.out) if self.out else []
+        return self
+
+    def current(self, module):
+        """The key ``module``'s ``current`` names: the one this store pointed it at, else as
+        read, else on disk. None: no entry."""
+        if module in self._points:
+            return self._points[module]
+        if module in self._current:
+            return self._current[module]
+        return current(self.out, module) if self.out else None
+
+    def old(self):
+        """``old_lines`` of the folder (as read, when ``read`` ran)."""
+        if self._old is not None:
+            return list(self._old)
+        return old_lines(self.out) if self.out else []
+
+    def take(self):
+        """What a held store was given since the last ``take``: ({entry path: entry},
+        {module: key}). ``write`` writes it."""
+        got = (dict(self._writes), dict(self._points))
+        self._writes.clear()
+        self._points.clear()
+        return got
 
     @property
     def dirs(self):
@@ -276,14 +318,12 @@ class Store:
         if self.dir is None or self.find(module, key) is not None:
             return 0
         path = entry_path(self.dir, module, key)
-        try:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            tmp = f"{path}.{os.getpid()}.tmp"
-            with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
-                json.dump({"router": ROUTER, "module": module, "key": key, "unit": unit,
-                           "inputs": inputs or {}, "nets": nets}, fh)
-            os.replace(tmp, path)
-        except OSError:
+        data = {"router": ROUTER, "module": module, "key": key, "unit": unit,
+                "inputs": inputs or {}, "nets": nets}
+        if self.held:
+            self._writes[path] = data
+            self._data[path] = data
+        elif not _write_entry(path, data):
             return 0
         self._listed(self.dir, module).add(f"{key}.json")
         self._point(module, key)
@@ -293,13 +333,42 @@ class Store:
         """``current``: the key the last build wrote or laid from."""
         if self.dir is None:
             return
-        try:
-            path = os.path.join(self.dir, module_name(module), "current")
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write(key + "\n")
-        except OSError:
-            pass
+        if self.held:
+            self._points[module] = key
+            return
+        _write_point(self.dir, module, key)
+
+
+def write(dir, writes, points):
+    """Write what a held store was given (``Store.take``) into the store folder ``dir``."""
+    for path, data in writes.items():
+        _write_entry(path, data)
+    if dir:
+        for module, key in points.items():
+            _write_point(dir, module, key)
+
+
+def _write_entry(path, data):
+    """One entry, whole or not at all. -> True when written."""
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = f"{path}.{os.getpid()}.tmp"
+        with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(data, fh)
+        os.replace(tmp, path)
+    except OSError:
+        return False
+    return True
+
+
+def _write_point(dir, module, key):
+    try:
+        path = os.path.join(dir, module_name(module), "current")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(key + "\n")
+    except OSError:
+        pass
 
 
 def current(out, module):

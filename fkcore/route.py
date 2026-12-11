@@ -4722,8 +4722,11 @@ def _store_differs(store, module, ckey, parts):
     """How unit ``module``'s key ``ckey`` (its ``part_shas``) differs from the store's last
     entry of the module (``current``): -> (that entry's key, [part names]), or None when the
     module has no entry with parts, or the current one is this key."""
-    out = getattr(store, "out", None)
-    cur = compiledmod.current(out, module) if out else None
+    if hasattr(store, "current"):
+        cur = store.current(module)
+    else:
+        out = getattr(store, "out", None)
+        cur = compiledmod.current(out, module) if out else None
     if not cur or cur == ckey:
         return None
     theirs = (store.inputs(module, cur) or {}).get("parts") if hasattr(store, "inputs") else None
@@ -6479,7 +6482,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                      f"{len(reused) - twin} from the compiled store"
                      + (f", {stored} stored" if store else ""))
         if store and store.out:
-            lines += compiledmod.old_lines(store.out)
+            lines += store.old() if hasattr(store, "old") else compiledmod.old_lines(store.out)
         lines += hull_lines
     lines += seal_checks(flat, new, cat)
     lines += port_checks(flat, new, cat)
