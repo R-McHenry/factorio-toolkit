@@ -269,7 +269,8 @@ def request_stop(root, echo=print):
     return 0
 
 
-def wait(root, max_s=None, echo=print, sleep=time.sleep, clock=time.monotonic, every=0.5):
+def wait(root, max_s=None, echo=print, sleep=time.sleep, clock=time.monotonic,
+         every=0.5):                    # scan: seconds
     """Wait for the build in ``root`` to end, saying its log's new lines. -> its exit code; 1
     when ``max_s`` seconds pass first; 2 when no build was started, or it died without saying
     how it ended."""

@@ -241,7 +241,7 @@ def _rate(r):
 
 def _whole(x):
     """Whole machines for ``x``: rounded up, never one more for float dust (plan's rule)."""
-    return math.ceil(x - _TOL) if x > _TOL else 0
+    return math.ceil(x - _TOL) if x > _TOL else 0   # scan: a machine count
 
 
 # -- the constraints ------------------------------------------------------------------------------
@@ -1222,7 +1222,7 @@ def _chose(sz):
 
 def _lanes(sz, cat, name):
     """Nets of sized rows that carry more at the counts than a yellow lane does (on paper)."""
-    lane = (cat.belt_throughput("transport-belt") / 2) if cat is not None else 7.5
+    lane = (cat.belt_throughput("transport-belt") / 2) if cat is not None else 7.5  # scan: a rate
     out = []
     for f, flat in sz.flats.items():
         mine = {r.path for r in sz.rows if r.factory == f}
@@ -1344,7 +1344,7 @@ def belts(sz, factory, r):
         if found is None:
             continue
         nid, req, cap, ratio = found
-        if ratio <= 1 + 1e-6 or req >= tp.BIG / 2:
+        if ratio <= 1 + 1e-6 or req >= tp.BIG / 2:   # scan: a rate
             continue
         out.append(Check("size", f"{factory} net {name}",
                          f"at the sized counts ({', '.join(f'{p} n={rows[p].n}' for p in sized)}) "

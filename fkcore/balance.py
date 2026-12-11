@@ -282,7 +282,7 @@ def _share(v):
     if v <= EPS:
         return "none"
     for q in (1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 64):
-        p = round(v * q)
+        p = round(v * q)                # scan: a share
         if p and abs(v - p / q) < 1e-6:
             return f"{p}/{q}" if q > 1 else "all"
     return f"{v:.3f}"

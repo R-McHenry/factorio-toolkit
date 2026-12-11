@@ -105,7 +105,7 @@ class Pass:
 
 
 def _end(name, x, y, c):
-    return (name, round(float(x), 3), round(float(y), 3), int(c))
+    return (name, round(float(x), 3), round(float(y), 3), int(c))   # scan: game boundary
 
 
 def _wire(a, b):
@@ -300,7 +300,8 @@ def run(r, s, cat, area, poles=None, tag="wires", cut=True):
         ghostly = set()
         have = read(r, s.name, area, tag, ghostly)
         want = design_wires(rows, s, cat, edges)
-        ends = {(row["name"], round(float(row["x"]), 3), round(float(row["y"]), 3)) for row in rows}
+        ends = {(row["name"], round(float(row["x"]), 3), round(float(row["y"]), 3))  # scan: game boundary
+                for row in rows}
         add, cut = plan(want, have, ends, area)
         mine = {w for w in want if _inside(w[0], area) or _inside(w[1], area)}
         rep.want, rep.had = len(mine), len(mine & have)

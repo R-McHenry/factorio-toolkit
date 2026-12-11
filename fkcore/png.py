@@ -49,7 +49,7 @@ class Canvas:
                 self.px[i:i + 3] = bytes(rgb)
             else:
                 for k in range(3):
-                    self.px[i + k] = int(self.px[i + k] * (1 - alpha) + rgb[k] * alpha + 0.5)
+                    self.px[i + k] = int(self.px[i + k] * (1 - alpha) + rgb[k] * alpha + 0.5)  # scan: a colour
 
     def rect(self, x, y, w, h, rgb, alpha=1.0):
         """A filled rectangle (clipped); ``alpha`` < 1 blends it over what is there."""
@@ -93,7 +93,7 @@ class Canvas:
 
     def circle(self, cx, cy, r, rgb, alpha=1.0):
         """A circle's outline (midpoint), centre and radius in pixels."""
-        cx, cy, r = int(round(cx)), int(round(cy)), int(round(r))
+        cx, cy, r = int(round(cx)), int(round(cy)), int(round(r))   # scan: pixels
         x, y, err = r, 0, 1 - r
         seen = set()
         while x >= y:

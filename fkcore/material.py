@@ -81,13 +81,13 @@ def num(v):
     """A count as a sentence says it: 14,200; 2.5; 0."""
     f = float(v or 0)
     if abs(f) >= 100 or f.is_integer():
-        return f"{round(f):,}"
+        return f"{round(f):,}"     # scan: an amount
     return f"{f:.1f}"
 
 
 def _plural(mat, n):
     one, many = NAMES.get(mat, (mat, mat))
-    return one if round(float(n)) == 1 else many
+    return one if round(float(n)) == 1 else many     # scan: a count
 
 
 # -- items and their recipes ----------------------------------------------------------------------
@@ -298,13 +298,13 @@ def breakdown(cat, bill, memo=None):
 def _shares(row, total, top=TOP, verb="in"):
     parts, rest = [], total
     for g, amt in sorted(row.items(), key=lambda kv: (-kv[1], kv[0]))[:top]:
-        pct = round(100 * amt / total) if total else 0
+        pct = round(100 * amt / total) if total else 0     # scan: a percentage
         if pct < 1:
             break
         parts.append(f"{pct}% {verb} {g}")
         rest -= amt
     if rest > 0.005 * total and parts:
-        parts.append(f"{round(100 * rest / total)}% "
+        parts.append(f"{round(100 * rest / total)}% "     # scan: a percentage
                      + ("elsewhere (intermediates, science, stock, burnt)" if verb == "into"
                         else "the rest"))
     return parts
@@ -314,7 +314,7 @@ def share_text(bd, what="this layout", top=TOP, detail=2, verb="in", be="is"):
     """One sentence: "this layout is 14,200 iron plates: 41% in belts, 22% in inserters, 18% in
     assemblers, 19% the rest; 3,100 copper plates: ...; and 120 steel plates, 40 plastic bars".
     The ``detail`` largest materials get their shares, the others their totals."""
-    mats = [m for m in bd.main() if bd.totals[m] >= 0.5]
+    mats = [m for m in bd.main() if bd.totals[m] >= 0.5]     # scan: an amount
     if not mats:
         return f"{what} takes no materials"
     said = []
@@ -331,7 +331,7 @@ def share_text(bd, what="this layout", top=TOP, detail=2, verb="in", be="is"):
 
 def stock_share_text(bd, what="the network holds", top=TOP, detail=2):
     """"the network holds 9,800 iron plates' worth: 40% of it as belts, 22% as iron-plate ..."."""
-    mats = [m for m in bd.main() if bd.totals[m] >= 0.5]
+    mats = [m for m in bd.main() if bd.totals[m] >= 0.5]     # scan: an amount
     if not mats:
         return f"{what} nothing that takes materials"
     said = []
@@ -408,7 +408,7 @@ def age_text(seconds):
     if s < 90:
         return f"{s} s old"
     if s < 5400:
-        return f"{round(s / 60)} min old"
+        return f"{round(s / 60)} min old"     # scan: a time
     if s < 2 * 86400:
         return f"{s / 3600:.1f} h old"
     return f"{s / 86400:.0f} days old"

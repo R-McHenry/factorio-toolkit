@@ -4,8 +4,12 @@ fkcore/__init__.py
 fkcore/__main__.py
 fkcore/adopt.py
 fkcore/alerts.py
+fkcore/alone.py
 fkcore/apply.py
 fkcore/avail.py
+fkcore/background.py
+fkcore/balance.py
+fkcore/buildstock.py
 fkcore/capture.py
 fkcore/catalog.py
 fkcore/circuits.py
@@ -38,6 +42,7 @@ fkcore/learned.py
 fkcore/link.py
 fkcore/literal.py
 fkcore/look.py
+fkcore/material.py
 fkcore/measure.py
 fkcore/merge.py
 fkcore/notify.py
@@ -48,11 +53,13 @@ fkcore/paste.py
 fkcore/placements.py
 fkcore/placer.py
 fkcore/platform.py
+fkcore/png.py
 fkcore/power.py
 fkcore/probe.py
 fkcore/quality.py
 fkcore/railsignals.py
 fkcore/railtiles.py
+fkcore/rates.py
 fkcore/rekey.py
 fkcore/replica.py
 fkcore/research_keep.py
@@ -65,6 +72,7 @@ fkcore/script.py
 fkcore/sense.py
 fkcore/settings.py
 fkcore/settingwords.py
+fkcore/size.py
 fkcore/snapshot.py
 fkcore/spots.py
 fkcore/stagecut.py
@@ -75,6 +83,7 @@ fkcore/stock.py
 fkcore/supply.py
 fkcore/surface.py
 fkcore/techcost.py
+fkcore/templates.py
 fkcore/terrain.py
 fkcore/territory.py
 fkcore/throughput.py
@@ -82,3 +91,4 @@ fkcore/togame.py
 fkcore/vision.py
 fkcore/wait.py
 fkcore/walk.py
+fkcore/wires.py

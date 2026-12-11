@@ -62,7 +62,7 @@ from dataclasses import dataclass, field
 __all__ = ["Model", "solve", "report", "buffer_lines", "open_ports", "open_ports_line"]
 
 INF = float("inf")
-DAMPING = 0.5
+DAMPING = 0.5                # scan: a damping factor
 #: 2.1.26: (passes, damping) when a solve still swings: start again from the first grants with the
 #: smaller step. The 20261030-2352 world's belt mall (gears -> yellow belt -> fast belt) swung
 #: by 0.16 at 0.5 for all 50000 passes (~5 min, twice a build); at 0.25 it settles in ~250.
@@ -70,7 +70,7 @@ RESTARTS = ((1000, 0.25), (3000, 0.1))
 #: 2.1.27: a solve whose largest change over the last SWING_WINDOW passes is not below SWING_DROP
 #: of the window's before is swinging: it restarts then, not at its RESTARTS mark. The live world
 #: swung by 0.05-0.2 at 0.5 all its 1000 passes; at 0.25 it fell tenfold every 25.
-SWING_WINDOW, SWING_DROP = 100, 0.5
+SWING_WINDOW, SWING_DROP = 100, 0.5     # scan: a pass count and a ratio
 
 
 @dataclass

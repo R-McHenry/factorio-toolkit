@@ -401,7 +401,7 @@ def circuit_stack(params, cat):
     for k in range(n):
         spec = _crafter(cat, f"m{k}", machine, "electronic-circuit")
         needs = {"iron-plate": spec.needs.get("iron-plate", 0.0),
-                 "copper-plate": spec.needs.get("copper-cable", 0.0) / 2}
+                 "copper-plate": spec.needs.get("copper-cable", 0.0) / 2}  # scan: a rate
         out.append(MSpec(spec.local, machine, "electronic-circuit", needs, spec.makes,
                          frozenset(needs)))
     return out
@@ -969,7 +969,7 @@ def with_modules(specs, modules, cat=None):
         s.extra = dict(s.extra, modules=list(mods))
         qeff = sum(e.get("quality", 0.0) for e in effects) if _takes_quality(s) else 0.0
         if qeff:
-            s.extra["quality_effect"] = round(qeff, 6)
+            s.extra["quality_effect"] = round(qeff, 6)   # scan: a quality effect
             s.extra["unrolled"] = dict(s.makes)
             s.makes = roll_makes(s.makes, qeff, fluid)
     return specs

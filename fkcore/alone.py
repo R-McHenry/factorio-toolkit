@@ -167,7 +167,7 @@ def _spots(cw, ch):
                       if max(abs(i), abs(j)) == ring]
         for i, j in sorted(ring_spots, key=lambda ij: (ij[1], ij[0])):
             # cell 4 of 2.0.3's grid holds the middle (-100..100): the rings are around it
-            yield (ORIGIN + SLOT * (4 + i - (cw - 1) // 2), ORIGIN + SLOT * (4 + j - (ch - 1) // 2),
+            yield (ORIGIN + SLOT * (4 + i - (cw - 1) // 2), ORIGIN + SLOT * (4 + j - (ch - 1) // 2),  # scan: whole slots
                    cw * SLOT, ch * SLOT)
         ring += 1
 

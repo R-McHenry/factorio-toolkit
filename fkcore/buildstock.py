@@ -119,14 +119,15 @@ def estimate(flat, lay, cat):
             fluid = bool(net.items) and all(cat.is_fluid(i) for i in net.items)
         except (KeyError, AttributeError):
             fluid = False
-        length = _tree(pts) / 2                      # the points are doubled
+        length = _tree(pts) / 2                      # scan: a length; the points are doubled
         if fluid:
             pipe += length
         else:
             belt += length
             hands += sum(1 for k, _i in ends if k in lay.entities
                          and getattr(flat.machines.get(k), "kind", "") != "Port")
-    return {"belt_tiles": round(belt), "pipe_tiles": round(pipe), "hands": hands, "nets": nets}
+    return {"belt_tiles": round(belt), "pipe_tiles": round(pipe),  # scan: counts
+            "hands": hands, "nets": nets}
 
 
 def _carried(cat, lay):
