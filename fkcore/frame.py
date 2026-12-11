@@ -1,15 +1,19 @@
-"""fkcore.frame: a module's frame as a tile set (PLAN-ORGANIC part H, H1).
+"""fkcore.frame: a module's frame as a set of cells (PLAN-ORGANIC part H, H1).
 
-A ``Frame`` is the set of tiles a module claims, stored run-length by row with its bounding box.
-It comes from a box (``size WxH``: the fast path, every reader keeps its rectangle arithmetic),
-a polygon (``shape (x,y) (x,y) ...`` on the module line: its vertices are cells of the module's own
-frame, and a cell is in when its centre is on or inside the polygon through their centres), a
-run list (a territory, part T's output, ``[(y, x0, x1)]``) or a plain tile set (an achieved hull).
+A ``Frame`` is the set of cells a module claims, stored run-length by row with its bounding box.
+It comes from a size (``size WxH``: the fast path, every reader keeps its rectangle arithmetic),
+a box, a polygon (``shape (x,y) (x,y) ...`` on the module line: its vertices are cells of the
+module's own frame, and a cell is in when its centre is on or inside the polygon through their
+centres), a run list (a territory, part T's output, ``[(y, x0, x1)]``) or a plain set of cells (an
+achieved hull).
 
-Coordinates are the module's own: the origin is the module's ``(0, 0)`` and a frame lives in the
-quadrant from it, as a ``size`` box does. ``turn(rot)`` turns the tiles about the origin exactly
-as ``compose.turn`` turns a point of the bounding box from the origin, so a turned polygon lands
-where a turned box of its bounding box lands (origins, not edges: a frame turns about its origin).
+Every box and run here is closed (SPEC G3): a box is its first and last cells ``(x0, y0, x1,
+y1)``, a run is its row and its first and last columns ``(y, x0, x1)``. The router reads a frame
+with the last column and row left out; ``centres.frame_in`` is its view of one.
+
+``placed(t)`` puts a frame of an instance's own cells where a ``transform.Transform`` puts the
+instance: turned about its origin cell, then moved (SPEC G8, G9). ``turn(rot, size)`` is the
+layout tools' form, a turn inside a box of ``size`` whose first cell stays on (0, 0).
 Pure, stdlib only; a Frame is immutable.
 """
 from __future__ import annotations
@@ -28,11 +32,12 @@ class ShapeError(ValueError):
 
 
 def _merge(runs):
-    """Sorted, non-overlapping, non-touching (x0, x1) runs from any list of them."""
-    runs = sorted((int(a), int(b)) for a, b in runs if b > a)
+    """Sorted (x0, x1) runs, first and last columns, no two overlapping or side by side, from
+    any list of them."""
+    runs = sorted((int(a), int(b)) for a, b in runs if b >= a)
     out = []
     for a, b in runs:
-        if out and a <= out[-1][1]:
+        if out and a <= out[-1][1] + 1:
             if b > out[-1][1]:
                 out[-1] = (out[-1][0], b)
         else:
@@ -110,10 +115,9 @@ def shape_problem(verts):
 
 
 class Frame:
-    """A tile set, run-length by row. ``rows`` is {y: ((x0, x1), ...)} with sorted, merged,
-    half-open runs; ``box`` is (x0, y0, x1, y1), half-open, or None when empty: the router
-    builds and reads frames in that form. ``cell_box`` is the box as its first and last cells,
-    and ``from_cell_box`` makes a frame from one (SPEC G3)."""
+    """A set of cells, run-length by row. ``rows`` is {y: ((x0, x1), ...)}, each run its first
+    and last columns, sorted and merged; ``box`` is (x0, y0, x1, y1), the first and last cells
+    of the bounding box (SPEC G3), or None when empty."""
 
     __slots__ = ("rows", "box", "_area", "_hash", "_claim")
 
@@ -127,47 +131,39 @@ class Frame:
         if clean:
             ys = sorted(clean)
             self.box = (min(r[0][0] for r in clean.values()), ys[0],
-                        max(r[-1][1] for r in clean.values()), ys[-1] + 1)
+                        max(r[-1][1] for r in clean.values()), ys[-1])
         else:
             self.box = None
-        self._area = sum(b - a for runs in clean.values() for a, b in runs)
+        self._area = sum(b - a + 1 for runs in clean.values() for a, b in runs)
         self._hash = None
         self._claim = None
 
     # -- construction -----------------------------------------------------------------------
     @classmethod
-    def from_box(cls, x0, y0, x1=None, y1=None):
-        """``Frame.from_box(w, h)`` (from the origin) or ``Frame.from_box(x0, y0, x1, y1)``."""
-        if x1 is None:
-            x0, y0, x1, y1 = 0, 0, x0, y0
-        if x1 <= x0 or y1 <= y0:
+    def from_size(cls, w, h):
+        """The frame of ``size WxH``: cells 0 to w - 1 and 0 to h - 1; empty when either is 0."""
+        return cls.from_box(0, 0, int(w) - 1, int(h) - 1)
+
+    @classmethod
+    def from_box(cls, x0, y0, x1, y1):
+        """The frame of the box whose first cell is (x0, y0) and last cell (x1, y1); empty when
+        the last lies before the first."""
+        if x1 < x0 or y1 < y0:
             return cls({})
         f = cls.__new__(cls)
         run = ((int(x0), int(x1)),)
-        f.rows = {y: run for y in range(int(y0), int(y1))}
+        f.rows = {y: run for y in range(int(y0), int(y1) + 1)}
         f.box = (int(x0), int(y0), int(x1), int(y1))
-        f._area = (x1 - x0) * (y1 - y0)
+        f._area = (int(x1) - int(x0) + 1) * (int(y1) - int(y0) + 1)
         f._hash = None
         f._claim = None
         return f
 
-    @classmethod
-    def from_cell_box(cls, b):
-        """The frame of box ``b`` (x0, y0, x1, y1), its first and last cells."""
-        return cls.from_box(b[0], b[1], b[2] + 1, b[3] + 1)
-
-    @property
-    def cell_box(self):
-        """The bounding box as its first and last cells, or None when empty."""
-        if self.box is None:
-            return None
-        return self.box[0], self.box[1], self.box[2] - 1, self.box[3] - 1
-
     def boxed(self, box):
-        """This frame with ``box`` (x0, y0, x1, y1, holding every tile) as its ``box``: a hull
+        """This frame with ``box`` (x0, y0, x1, y1, holding every cell) as its ``box``: a hull
         inside its claim (43-hull). Every reader that asks for the rectangle (the unit's frame
         in the store and the compile key, ``frame_of``, ``rows_text``) gets the claim; the
-        tiles are the hull's. ``is_box`` is False unless the tiles fill it. ``moved`` keeps
+        cells are the hull's. ``is_box`` is False unless the cells fill it. ``moved`` keeps
         the claim; a transform that rebuilds the rows drops it."""
         box = tuple(int(v) for v in box)
         if self.box is not None and not (box[0] <= self.box[0] and box[1] <= self.box[1]
@@ -180,7 +176,8 @@ class Frame:
 
     @classmethod
     def from_runs(cls, runs):
-        """From ``[(y, x0, x1)]`` (a territory as part T writes one)."""
+        """From ``[(y, x0, x1)]``, each a row and its first and last columns (a territory as
+        part T writes one)."""
         rows = {}
         for y, x0, x1 in runs:
             rows.setdefault(int(y), []).append((int(x0), int(x1)))
@@ -188,10 +185,10 @@ class Frame:
 
     @classmethod
     def from_tiles(cls, tiles):
-        """From any iterable of (x, y) tiles (an achieved hull)."""
+        """From any iterable of (x, y) cells (an achieved hull)."""
         rows = {}
         for x, y in tiles:
-            rows.setdefault(int(y), []).append((int(x), int(x) + 1))
+            rows.setdefault(int(y), []).append((int(x), int(x)))
         return cls(rows)
 
     @classmethod
@@ -215,20 +212,20 @@ class Frame:
             for (ax, ay), (bx, by) in edges:
                 if ay == by:
                     if ay == y:                     # an edge along the row: its cells
-                        runs.append((min(ax, bx), max(ax, bx) + 1))
+                        runs.append((min(ax, bx), max(ax, bx)))
                     continue
                 lo, hi = (ay, by) if ay < by else (by, ay)
                 if lo <= y <= hi:
                     x = Fraction(ax) + (y - ay) * Fraction(bx - ax, by - ay)
                     if x.denominator == 1:          # the edge passes through a cell's middle
-                        runs.append((int(x), int(x) + 1))
-                    if y < hi:                      # half-open, so a vertex counts once
+                        runs.append((int(x), int(x)))
+                    if y < hi:                      # so a vertex counts once
                         xs.append(x)
             xs.sort()
             for i in range(0, len(xs) - 1, 2):
                 first, last = xs[i].__ceil__(), xs[i + 1].__floor__()
                 if last >= first:
-                    runs.append((first, last + 1))
+                    runs.append((first, last))
             if runs:
                 rows[y] = runs
         return cls(rows)
@@ -240,7 +237,7 @@ class Frame:
         if self.box is None:
             return False
         x0, y0, x1, y1 = self.box
-        return self._area == (x1 - x0) * (y1 - y0)
+        return self._area == (x1 - x0 + 1) * (y1 - y0 + 1)
 
     @property
     def area(self):
@@ -248,10 +245,10 @@ class Frame:
 
     @property
     def size(self):
-        """(w, h) of the bounding box, (0, 0) when empty."""
+        """(columns, rows) of the bounding box, (0, 0) when empty."""
         if self.box is None:
             return (0, 0)
-        return (self.box[2] - self.box[0], self.box[3] - self.box[1])
+        return (self.box[2] - self.box[0] + 1, self.box[3] - self.box[1] + 1)
 
     def __len__(self):
         return self._area
@@ -262,7 +259,7 @@ class Frame:
     def __iter__(self):
         for y in sorted(self.rows):
             for a, b in self.rows[y]:
-                for x in range(a, b):
+                for x in range(a, b + 1):
                     yield (x, y)
 
     def __contains__(self, tile):
@@ -280,7 +277,7 @@ class Frame:
         if self.box is None:
             return "Frame(empty)"
         kind = "box" if self.is_box else f"{self._area} tiles in"
-        return f"Frame({kind} {self.box[0]},{self.box[1]}..{self.box[2] - 1},{self.box[3] - 1})"
+        return f"Frame({kind} {self.box[0]},{self.box[1]}..{self.box[2]},{self.box[3]})"
 
     # -- queries ----------------------------------------------------------------------------
     def contains(self, x, y):
@@ -289,37 +286,38 @@ class Frame:
             return False
         x = int(x)
         i = bisect_right(runs, (x, float("inf"))) - 1
-        return i >= 0 and runs[i][0] <= x < runs[i][1]
+        return i >= 0 and runs[i][0] <= x <= runs[i][1]
 
     def tiles(self):
-        """The tiles as a set."""
+        """The cells as a set."""
         return set(self)
 
     def runs(self):
-        """``[(y, x0, x1)]``, sorted: the territory form."""
+        """``[(y, x0, x1)]``, sorted, each a row and its first and last columns: the territory
+        form."""
         return [(y, a, b) for y in sorted(self.rows) for a, b in self.rows[y]]
 
     def boundary(self, side):
-        """The outermost tiles on ``side``: for ``n``/``s`` one per column the frame reaches, as
+        """The outermost cells on ``side``: for ``n``/``s`` one per column the frame reaches, as
         [(x, y)] sorted by x; for ``e``/``w`` one per row, sorted by y."""
         if side in ("w", "e"):
             out = []
             for y in sorted(self.rows):
                 runs = self.rows[y]
-                out.append((runs[0][0], y) if side == "w" else (runs[-1][1] - 1, y))
+                out.append((runs[0][0], y) if side == "w" else (runs[-1][1], y))
             return out
         if side not in ("n", "s"):
             raise ValueError(f"side {side!r}: one of n, e, s, w")
         best = {}
         for y in sorted(self.rows):
             for a, b in self.rows[y]:
-                for x in range(a, b):
+                for x in range(a, b + 1):
                     if x not in best or (y < best[x] if side == "n" else y > best[x]):
                         best[x] = y
         return [(x, best[x]) for x in sorted(best)]
 
     def boundary_at(self, side, k):
-        """The boundary tile of ``side`` at column (n/s) or row (e/w) ``k``, or None when the
+        """The boundary cell of ``side`` at column (n/s) or row (e/w) ``k``, or None when the
         frame does not reach it."""
         for t in self.boundary(side):
             if (t[0] if side in ("n", "s") else t[1]) == k:
@@ -327,8 +325,8 @@ class Frame:
         return None
 
     def boundary_near(self, side, k):
-        """The boundary tile of ``side`` at column (n/s) or row (e/w) ``k`` when the frame
-        reaches it, else the boundary tile of that side nearest along it (the lower one on a
+        """The boundary cell of ``side`` at column (n/s) or row (e/w) ``k`` when the frame
+        reaches it, else the boundary cell of that side nearest along it (the lower one on a
         tie): where ``@n12`` puts a port (H3). None for an empty frame."""
         tiles = self.boundary(side)
         if not tiles:
@@ -337,8 +335,8 @@ class Frame:
         return min(tiles, key=lambda t: (abs(t[i] - k), t[i]))
 
     def nearest_boundary(self, cell, side=None):
-        """The boundary tile nearest ``cell`` (x, y; the cells' centres are compared), on
-        ``side`` when given, else over all four sides. None for an empty frame."""
+        """The boundary cell nearest ``cell`` (x, y), on ``side`` when given, else over all four
+        sides. None for an empty frame."""
         sides = (side,) if side else SIDES
         cands = {t for s in sides for t in self.boundary(s)}
         if not cands:
@@ -347,7 +345,7 @@ class Frame:
         return min(cands, key=lambda t: ((t[0] - px) ** 2 + (t[1] - py) ** 2, t[1], t[0]))
 
     def overlap(self, other):
-        """The tiles both frames hold, as a Frame."""
+        """The cells both frames hold, as a Frame."""
         rows = {}
         for y, mine in self.rows.items():
             theirs = other.rows.get(y)
@@ -357,22 +355,22 @@ class Frame:
             for a, b in mine:
                 for c, d in theirs:
                     lo, hi = max(a, c), min(b, d)
-                    if lo < hi:
+                    if lo <= hi:
                         got.append((lo, hi))
             if got:
                 rows[y] = got
         return Frame(rows)
 
     def overlaps_box(self, box):
-        """True when any tile lies in ``box`` (x0, y0, x1, y1)."""
+        """True when any cell lies in ``box`` (x0, y0, x1, y1)."""
         if self.box is None:
             return False
-        if self.box[0] >= box[2] or box[0] >= self.box[2] or self.box[1] >= box[3] \
-                or box[1] >= self.box[3]:
+        if self.box[0] > box[2] or box[0] > self.box[2] or self.box[1] > box[3] \
+                or box[1] > self.box[3]:
             return False
-        for y in range(max(self.box[1], box[1]), min(self.box[3], box[3])):
+        for y in range(max(self.box[1], box[1]), min(self.box[3], box[3]) + 1):
             for a, b in self.rows.get(y, ()):
-                if a < box[2] and box[0] < b:
+                if a <= box[2] and box[0] <= b:
                     return True
         return False
 
@@ -388,35 +386,64 @@ class Frame:
             f = f.boxed((c[0] + dx, c[1] + dy, c[2] + dx, c[3] + dy))
         return f
 
-    def turn(self, rot, size=None):
-        """The frame turned ``rot`` quarter turns clockwise about the origin, as ``compose.turn``
-        turns a point of the box ``size`` = (w, h) from the origin (the turned box's top-left
-        back at (0, 0)); ``size`` defaults to the frame's own box from the origin. A box stays a
-        box; a polygon lands where turning its bounding box puts it."""
+    def turned(self, rot):
+        """The frame turned ``rot`` quarter turns clockwise about cell (0, 0), which stays put
+        (SPEC G9): a cell (x, y) lands on (-y, x) for one turn."""
         rot = int(rot) % 4
         if not rot or self.box is None:
             return self
-        w, h = size if size is not None else (self.box[2], self.box[3])
-        if self.is_box and self.box[0] == 0 and self.box[1] == 0 and size is None:
-            return Frame.from_box(h, w) if rot % 2 else self
         rows = {}
         for y, runs in self.rows.items():
             for a, b in runs:
                 if rot == 2:
-                    rows.setdefault(h - 1 - y, []).append((w - b, w - a))
+                    rows.setdefault(-y, []).append((-b, -a))
+                elif rot == 1:
+                    for x in range(a, b + 1):
+                        rows.setdefault(x, []).append((-y, -y))
+                else:
+                    for x in range(a, b + 1):
+                        rows.setdefault(-x, []).append((y, y))
+        return Frame(rows)
+
+    def placed(self, t):
+        """The frame of an instance's own cells where ``t`` (a ``transform.Transform``, or
+        anything with ``x``, ``y`` and ``rot``) puts the instance: turned about its origin
+        cell, then moved."""
+        return self.turned(t.rot).moved(t.x, t.y)
+
+    def unplaced(self, t):
+        """The inverse of ``placed``: a frame of the parent's cells in the instance's own."""
+        return self.moved(-t.x, -t.y).turned(-t.rot)
+
+    def turn(self, rot, size=None):
+        """The frame turned ``rot`` quarter turns clockwise inside a box of ``size`` = (w, h)
+        whose first cell is (0, 0), the turned box's first cell back on (0, 0) (the layout
+        tools' turn, ``compose.turn_cell``); ``size`` defaults to the frame's own box from the
+        origin. A box stays a box; a polygon lands where turning its bounding box puts it."""
+        rot = int(rot) % 4
+        if not rot or self.box is None:
+            return self
+        w, h = size if size is not None else (self.box[2] + 1, self.box[3] + 1)
+        if self.is_box and self.box[0] == 0 and self.box[1] == 0 and size is None:
+            return Frame.from_size(h, w) if rot % 2 else self
+        rows = {}
+        for y, runs in self.rows.items():
+            for a, b in runs:
+                if rot == 2:
+                    rows.setdefault(h - 1 - y, []).append((w - 1 - b, w - 1 - a))
                 elif rot == 1:          # (x, y) -> (h - 1 - y, x): a run becomes a column
                     nx = h - 1 - y
-                    for x in range(a, b):
-                        rows.setdefault(x, []).append((nx, nx + 1))
+                    for x in range(a, b + 1):
+                        rows.setdefault(x, []).append((nx, nx))
                 else:                   # rot 3: (x, y) -> (y, w - 1 - x)
-                    for x in range(a, b):
-                        rows.setdefault(w - 1 - x, []).append((y, y + 1))
+                    for x in range(a, b + 1):
+                        rows.setdefault(w - 1 - x, []).append((y, y))
         return Frame(rows)
 
     def unturn(self, rot, size):
-        """The inverse of ``turn(rot, size)``: ``f.turn(r, s).unturn(r, s) == f`` for any tile set,
-        tiles outside the box included (43-hull: an achieved hull read back into the module's
-        own frame). ``size`` is the unturned frame's (w, h), as ``turn`` took it."""
+        """The inverse of ``turn(rot, size)``: ``f.turn(r, s).unturn(r, s) == f`` for any set of
+        cells, cells outside the box included. ``size`` is the unturned frame's (w, h), as
+        ``turn`` took it."""
         rot = int(rot) % 4
         if not rot or self.box is None:
             return self
@@ -424,7 +451,7 @@ class Frame:
         return self.turn((4 - rot) % 4, (h, w) if rot % 2 else (w, h))
 
     def minus(self, other):
-        """The tiles of this frame that ``other`` does not hold (what a module left free)."""
+        """The cells of this frame that ``other`` does not hold (what a module left free)."""
         rows = {}
         for y, mine in self.rows.items():
             theirs = other.rows.get(y)
@@ -435,30 +462,30 @@ class Frame:
             for a, b in mine:
                 cur = a
                 for c, d in theirs:
-                    if d <= cur or c >= b:
+                    if d < cur or c > b:
                         continue
                     if c > cur:
-                        got.append((cur, c))
-                    cur = max(cur, d)
-                if cur < b:
+                        got.append((cur, c - 1))
+                    cur = max(cur, d + 1)
+                if cur <= b:
                     got.append((cur, b))
             if got:
                 rows[y] = got
         return Frame(rows)
 
     def union(self, other):
-        """The tiles either frame holds (PLAN-FOOTPRINT: a footprint's ``+``)."""
+        """The cells either frame holds (PLAN-FOOTPRINT: a footprint's ``+``)."""
         rows = {y: list(r) for y, r in self.rows.items()}
         for y, runs in other.rows.items():
             rows.setdefault(y, []).extend(runs)
         return Frame(rows)
 
     def complement(self, box):
-        """The tiles of ``box`` (x0, y0, x1, y1) this frame does not hold."""
+        """The cells of ``box`` (x0, y0, x1, y1) this frame does not hold."""
         return Frame.from_box(*box).minus(self)
 
     def shrink(self, n):
-        """The tiles whose whole ``n``-tile square neighbourhood is in the frame (``grow``'s
+        """The cells whose whole ``n``-cell square neighbourhood is in the frame (``grow``'s
         inverse on a solid shape); ``n`` 0 is the frame itself."""
         n = int(n)
         if n <= 0 or self.box is None:
@@ -477,7 +504,7 @@ class Frame:
         return self.minus(other) if isinstance(other, Frame) else NotImplemented
 
     def grow(self, n):
-        """The frame grown by ``n`` tiles on every side (a square neighbourhood); ``n`` 0 is the
+        """The frame grown by ``n`` cells on every side (a square neighbourhood); ``n`` 0 is the
         frame itself."""
         n = int(n)
         if n <= 0 or self.box is None:
@@ -490,22 +517,22 @@ class Frame:
         return Frame(rows)
 
     def clip(self, box):
-        """The tiles inside ``box`` (x0, y0, x1, y1)."""
+        """The cells inside ``box`` (x0, y0, x1, y1)."""
         return self.overlap(Frame.from_box(*box))
 
     # -- printing ---------------------------------------------------------------------------
     def rows_text(self, box=None):
-        """Rows of ``#`` (a tile of the frame) and ``.`` over ``box`` (default the bounding
+        """Rows of ``#`` (a cell of the frame) and ``.`` over ``box`` (default the bounding
         box), top row first."""
         box = box or self.box
         if box is None:
             return []
         x0, y0, x1, y1 = box
         out = []
-        for y in range(y0, y1):
-            line = ["."] * (x1 - x0)
+        for y in range(y0, y1 + 1):
+            line = ["."] * (x1 - x0 + 1)
             for a, b in self.rows.get(y, ()):
-                for x in range(max(a, x0), min(b, x1)):
+                for x in range(max(a, x0), min(b, x1) + 1):
                     line[x - x0] = "#"
             out.append("".join(line))
         return out

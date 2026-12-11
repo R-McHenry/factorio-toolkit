@@ -97,8 +97,22 @@ class Place:
     gap: int = 0                       # tiles kept free around the plot for the root's routes
 
     def box(self):
-        """The plot's first and last cells on the surface."""
+        """The plot's first and last cells on the surface. A ``place`` line names the first:
+        turning the plot never moves it."""
         return (self.x, self.y, self.x + self.w - 1, self.y + self.h - 1)
+
+    def frame(self):
+        """(W, H): the factory frame the plot holds, in the factory's own cells."""
+        return (self.w, self.h) if self.rot % 2 == 0 else (self.h, self.w)
+
+    def plot(self, params=None):
+        """The ``fkp.Plot`` of this place: the same box, held by the factory's origin."""
+        return fkpmod.Plot.at_corner(self.factory, self.x, self.y, self.rot % 4, self.w, self.h,
+                                     params)
+
+    def transform(self):
+        """The factory's cells -> the surface's (``fkp.Plot.transform``)."""
+        return self.plot().transform()
 
 
 @dataclass
@@ -353,7 +367,7 @@ def floorplan(sf: SurfaceFile, infra=None) -> fkpmod.Layout:
             params["patch"] = p.patch
         if p.gap:
             params["gap"] = str(p.gap)
-        lay.plots[name] = fkpmod.Plot(name, p.x, p.y, p.rot, p.w, p.h, params)
+        lay.plots[name] = fkpmod.Plot.at_corner(name, p.x, p.y, p.rot, p.w, p.h, params)
     lay.claims.update(sf.claims)
     if infra is not None:
         lay.covers.update(infra.covers)

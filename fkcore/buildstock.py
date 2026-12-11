@@ -79,7 +79,8 @@ def _pos2(lay, key, cat):
         i = lay.insts.get(inst)
         if i is not None:
             if rec is not None:
-                return 2 * (i.x + rec.x), 2 * (i.y + rec.y)
+                x, y = i.transform().cell(rec.x, rec.y)
+                return 2 * x, 2 * y
             return 2 * i.x, 2 * i.y
         inst = inst.rpartition("/")[0]
     return None

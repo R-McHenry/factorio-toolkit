@@ -4,9 +4,16 @@
     size <W>x<H>                                        a factory's frame: cells 0..W-1, 0..H-1
     box <x0>,<y0> <x1>,<y1>                             one reaching behind the origin: its
                                                         first and last cells, in place of size
-    inst <path> <Kind> [k=v ...] at <x>,<y> rot <r> sig <sig>
+    inst <path> <Kind> [k=v ...] origin <x>,<y> rot <r> sig <sig>
+                                                        an instance: the layout's cell its own
+                                                        cell (0, 0) stands on, and its turn
+                                                        about that cell (SPEC G8, G9)
     cover <name> <kind> [k=v ...]                       a coverage object (power, robots)
-    plot <factory> at <x>,<y> rot <r> size <W>x<H> [k=v ...]
+    plot <factory> origin <x>,<y> rot <r> size <W>x<H> [k=v ...]
+                                                        a placed factory: the surface's cell
+                                                        its cell (0, 0) stands on, its turn
+                                                        about it, and the columns and rows
+                                                        the plot covers on the surface
     port <inst>.<name> at <x>,<y> dir <DIR> lane <L|R|LR> items <A>[,<B>][,..][|<C>...]
     claim <name> box <x0>,<y0> <x1>,<y1> [until <tick>] ["reason"]    its first and last cells
     mark <actor@tick> tiles <x>,<y> ... [until <tick>]
@@ -21,7 +28,8 @@ held as a ``transform.Piece`` in its layout's node: ``lay.xy(e)`` and ``lay.dir(
 numbers, ``lay.cells(cat, e)`` the cells it covers, and a record of another layout read this
 way is a ``Mismatch``. The text holds plain numbers; :func:`loads` binds them to the layout's
 node and :func:`dumps` reads them out by it. An ``fkp 1`` file holds game centres and is
-refused.
+refused, as is an ``inst`` or ``plot`` line placed ``at`` a corner: an instance and a plot are
+placed by their origin (:meth:`Inst.transform`, :meth:`Plot.transform`).
 
 A key is ``<owner>/<local>``; the owner is an inst path, ``~<net>`` or a cover name. The
 canonical form (what :func:`dumps` writes) is the header, ``size``, then the records by kind and
@@ -82,6 +90,7 @@ import shlex
 from dataclasses import dataclass, field
 
 from . import cells as _cells
+from . import transform as _transform
 from .transform import Mismatch, Node, Piece
 
 __all__ = ["FkpError", "InvariantError", "Entity", "Inst", "Cover", "Plot", "PortRec", "Claim",
@@ -222,6 +231,8 @@ class Entity:
 
 @dataclass
 class Inst:
+    """A placed instance. ``(x, y)`` is its origin: the layout's cell its own cell (0, 0)
+    stands on; ``rot`` its quarter turns clockwise about that cell (SPEC G8, G9)."""
     path: str
     kind: str
     params: dict
@@ -229,6 +240,10 @@ class Inst:
     y: int
     rot: int
     sig: str
+
+    def transform(self) -> _transform.Transform:
+        """Its own cells -> the layout's: ``transform().cell(cx, cy)``."""
+        return _transform.Transform(self.x, self.y, self.rot)
 
 
 @dataclass
@@ -240,6 +255,10 @@ class Cover:
 
 @dataclass
 class Plot:
+    """A placed factory. ``(x, y)`` is its origin: the surface's cell the factory's cell (0, 0)
+    stands on; ``rot`` its quarter turns clockwise about that cell (SPEC G8, G17). ``w`` and
+    ``h`` are the columns and rows the plot covers on the surface, so the factory's own frame
+    is ``frame()``: ``w`` x ``h``, or ``h`` x ``w`` under a quarter turn."""
     factory: str
     x: int
     y: int
@@ -248,9 +267,30 @@ class Plot:
     h: int
     params: dict = field(default_factory=dict)
 
+    @classmethod
+    def at_corner(cls, factory, x, y, rot, w, h, params=None):
+        """The plot whose box on the surface has (x, y) as its first cell: how a surface file's
+        ``place`` line names one."""
+        fw, fh = (w, h) if rot % 2 == 0 else (h, w)
+        low = _transform.Transform(0, 0, rot).box((0, 0, fw - 1, fh - 1))
+        return cls(factory, x - low[0], y - low[1], rot, w, h, dict(params or {}))
+
+    def frame(self):
+        """(W, H): the factory frame the plot holds, in the factory's own cells."""
+        return (self.w, self.h) if self.rot % 2 == 0 else (self.h, self.w)
+
+    def transform(self) -> _transform.Transform:
+        """The factory's cells -> the surface's: ``transform().cell(cx, cy)``."""
+        return _transform.Transform(self.x, self.y, self.rot)
+
     def box(self):
-        """The plot's first and last cells."""
-        return (self.x, self.y, self.x + self.w - 1, self.y + self.h - 1)
+        """The plot's first and last cells on the surface."""
+        fw, fh = self.frame()
+        return self.transform().box((0, 0, fw - 1, fh - 1))
+
+    def corner(self):
+        """The first cell of the plot's box on the surface."""
+        return self.box()[:2]
 
 
 @dataclass
@@ -554,17 +594,27 @@ def loads(text, path="<fkp>") -> Layout:
                     raise FkpError(where, "a box is its first and last cells")
                 lay.low, lay.size = (x0, y0), (x1 + 1, y1 + 1)
             elif head == "inst":
-                i = t.index("at")
-                if t[i + 2] != "rot" or t[i + 4] != "sig" or len(t) != i + 6:
-                    raise FkpError(where, "inst <path> <Kind> [k=v ...] at x,y rot r sig s")
+                if "origin" not in t and "at" in t:
+                    raise FkpError(where, "an inst line placed `at` its corner is the old form: "
+                                          "build the layout again (tools/fkp_origins.py "
+                                          "rewrites a stored one)")
+                i = t.index("origin") if "origin" in t else len(t)
+                if len(t) != i + 6 or t[i + 2] != "rot" or t[i + 4] != "sig":
+                    raise FkpError(where, "inst <path> <Kind> [k=v ...] origin x,y rot r sig s")
                 x, y = _pair(t[i + 1], where)
                 rec = Inst(t[1], t[2], _kv(t[3:i], where), x, y, _int(t[i + 3], where), t[i + 5])
                 _put(lay.insts, rec.path, rec, where)
             elif head == "cover":
                 _put(lay.covers, t[1], Cover(t[1], t[2], _kv(t[3:], where)), where)
             elif head == "plot":
-                if lay.level != "surface" or t[2] != "at" or t[4] != "rot" or t[6] != "size":
-                    raise FkpError(where, "plot <factory> at x,y rot r size WxH (surfaces only)")
+                if len(t) > 2 and t[2] == "at":
+                    raise FkpError(where, "a plot line placed `at` its corner is the old form: "
+                                          "build the layout again (tools/fkp_origins.py "
+                                          "rewrites a stored one)")
+                if lay.level != "surface" or len(t) < 8 or t[2] != "origin" or t[4] != "rot" \
+                        or t[6] != "size":
+                    raise FkpError(where, "plot <factory> origin x,y rot r size WxH "
+                                          "(surfaces only)")
                 x, y = _pair(t[3], where)
                 w, h = _size(t[7], where)
                 _put(lay.plots, t[1], Plot(t[1], x, y, _int(t[5], where), w, h,
@@ -665,13 +715,13 @@ def record_lines(lay: Layout) -> list:
     for path in sorted(lay.insts, key=natural_key):
         r = lay.insts[path]
         out.append(" ".join(["inst", r.path, r.kind] + _kv_text(r.params)
-                            + ["at", f"{fmt(r.x)},{fmt(r.y)}", "rot", str(r.rot), "sig", r.sig]))
+                            + ["origin", f"{fmt(r.x)},{fmt(r.y)}", "rot", str(r.rot), "sig", r.sig]))
     for name in sorted(lay.covers, key=natural_key):
         r = lay.covers[name]
         out.append(" ".join(["cover", r.name, r.kind] + _kv_text(r.params)))
     for name in sorted(lay.plots, key=natural_key):
         p = lay.plots[name]
-        out.append(" ".join(["plot", p.factory, "at", f"{p.x},{p.y}", "rot", str(p.rot), "size",
+        out.append(" ".join(["plot", p.factory, "origin", f"{p.x},{p.y}", "rot", str(p.rot), "size",
                              f"{p.w}x{p.h}"] + _kv_text(p.params)))
     for name in sorted(lay.ports, key=natural_key):
         r = lay.ports[name]
@@ -761,28 +811,15 @@ def _frame_text(lay):
     return f"{lay.low[0]},{lay.low[1]}..{lay.size[0] - 1},{lay.size[1] - 1}"
 
 
-def port_tile(rec: Inst, port: PortRec, size=None):
-    """(x, y): a port record's cell (in its module's own frame) in the layout's frame, turned
-    with the module as ``compose.turn`` turns it (the record's corner placed by its unturned
-    ``size`` (w, h)); None for a turned module whose size isn't given."""
-    rot = int(rec.rot) % 4
-    if not rot:
-        return port.x + rec.x, port.y + rec.y
-    if size is None:
-        return None
-    # the frame turned about its cell (0, 0), then set back with its first cell on the corner
-    x, y = _cells.turn(port.x, port.y, rot)
-    low = _cells.turn_box((0, 0, size[0] - 1, size[1] - 1), rot)
-    return x - low[0] + rec.x, y - low[1] + rec.y
+def port_tile(rec: Inst, port: PortRec):
+    """(x, y): a port record's cell (in its module's own cells) in the layout's, where the
+    module's placement puts it."""
+    return rec.transform().cell(port.x, port.y)
 
 
-def invariants(lay: Layout, cat, nets=None, sizes=None) -> list:
-    """Every invariant the layout breaks, as text lines (empty = well-formed).
-
-    ``sizes`` ({instance path: (w, h)}, a sealed module's unturned frame, as
-    ``expand.module_sizes`` gives it) lets a port record of a turned module be checked: its tile
-    is in the module's own frame and turns with it (5.1, ISOTROPY-AUDIT rule 7). Without it a
-    port of a module at rot 1, 2 or 3 is not checked; one at rot 0 needs no size.
+def invariants(lay: Layout, cat, nets=None) -> list:
+    """Every invariant the layout breaks, as text lines (empty = well-formed). A port record's
+    cell is in its module's own cells and is checked where the module's placement puts it.
 
     ``nets`` (the factory's net names, from its source) makes ``~net`` owners strict; without it a
     ``~net`` owner resolves when some carrier in the file carries that net, or a ``net`` line
@@ -848,7 +885,7 @@ def invariants(lay: Layout, cat, nets=None, sizes=None) -> list:
             problems.append(f"port {name}: no inst line {inst} in the layout")
         # 2.0.48: a port is an edge of its module's frame and lays no carrier; its record names
         # the tile just inside that edge, which must lie in the factory's frame
-        tile = None if rec is None else port_tile(rec, r, (sizes or {}).get(inst))
+        tile = None if rec is None else port_tile(rec, r)
         if ext is not None and tile is not None and not _cells.in_box(ext, tile):
             problems.append(f"port {name}: tile {tile[0]},{tile[1]} is outside "
                             f"the factory's {_frame_text(lay)} frame")

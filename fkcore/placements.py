@@ -217,7 +217,7 @@ def from_apply(s, rows, cat, modules=None, out=None, tick=None, label=""):
         module = (modules or {}).get(factory) or p.params.get("module") or factory
         area = list(cells.union(p.box(), box))
         recs.append(Record(factory, s.name, module, factory,
-                           artifact_of(out, module, mine, (p.x, p.y), cat), [p.x, p.y],
+                           artifact_of(out, module, mine, p.corner(), cat), list(p.corner()),
                            int(p.rot), area, tick, label, "build", None, len(mine)))
     return recs
 

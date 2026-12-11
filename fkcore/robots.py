@@ -60,7 +60,7 @@ from dataclasses import dataclass
 
 from . import cells
 from . import fkp
-from .compose import plot_frame, turn_piece, unturn_cell
+from .compose import place_piece, plot_transform
 from .spots import Placed, Spots as _Ground
 from .elaborate import Check
 from .fkp import natural_key
@@ -615,9 +615,9 @@ def served(places, infra, layouts, factory, cat):
     as :func:`check_surface` judges it) that stand outside ``factory`` and whose logistic square
     reaches its frame. ``places``: {factory: surface.Place}; ``infra``: the surface .fkp's own
     entities, each read in its own node (the surface layout's); ``layouts``: {factory: Layout} as
-    laid out so far. A factory's roboport comes onto the surface as ``compose`` turns it
-    (``turn_piece``), and one on the surface into the factory's frame by the inverse of that
-    turn, cell by cell (``unturn_cell``)."""
+    laid out so far. A factory's roboport comes onto the surface as ``compose`` places it
+    (``place_piece``), and one on the surface into the factory's frame by the inverse of the
+    plot's placement."""
     ports = []
     for e in infra:
         if cat.has_entity(e.name) and cat.kind(e.name) == "roboport":
@@ -630,23 +630,22 @@ def served(places, infra, layouts, factory, cat):
         for e in lay.entities.values():
             if cat.has_entity(e.name) and cat.kind(e.name) == "roboport" \
                     and not e.attrs.get("dnp"):
-                (x, y), _d = turn_piece(cat, e.name, lay.xy(e), lay.dir(e), p.rot,
-                                        plot_frame(p))
-                ports.append(_Port(f"{name}/{e.key}", e.name, x + p.x, y + p.y, name))
+                (x, y), _d = place_piece(cat, e.name, lay.xy(e), lay.dir(e),
+                                         plot_transform(p))
+                ports.append(_Port(f"{name}/{e.key}", e.name, x, y, name))
     main = next((n for n in networks(ports, cat) if any(q.plot is None for q in n)), None)
     me, lay = places.get(factory), layouts.get(factory)
     if main is None or me is None or lay is None or not lay.size:
         return []
     x0, y0, x1, y1 = fkp.extent(lay)
-    size = plot_frame(me)
+    back = plot_transform(me).inverse()
     out = []
     for q in main:
         if q.plot == factory:
             continue
         # its box on the surface, into the factory's frame cell by cell; its origin there
         b = cat.box(q.name, (q.x, q.y))
-        fb = cells.box(*unturn_cell(b[0] - me.x, b[1] - me.y, me.rot, size),
-                       *unturn_cell(b[2] - me.x, b[3] - me.y, me.rot, size))
+        fb = back.box(b)
         f = cells.north_box(cat.size(q.name))
         cell = (fb[0] - f[0], fb[1] - f[1])
         r = _radius(cat, q.name, "logistic_radius")
@@ -851,7 +850,7 @@ def minimal(chests, cat, roboport="roboport"):
     y0 = min(c[3] for c in chests) - pad
     x1 = max(c[2] for c in chests) + pad + 1
     y1 = max(c[3] for c in chests) + pad + 1
-    text = f"fkp 2 factory chests\nsize {x1 - x0}x{y1 - y0}\ninst m Literal at 0,0 rot 0 sig -\n"
+    text = f"fkp 2 factory chests\nsize {x1 - x0}x{y1 - y0}\ninst m Literal origin 0,0 rot 0 sig -\n"
     for k, (_key, name, x, y) in enumerate(chests):
         name = name if name in LOGISTIC_CHESTS else "passive-provider-chest"
         text += f"e m/c{k} {name} {x - x0},{y - y0}\n"

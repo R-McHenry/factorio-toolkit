@@ -442,8 +442,10 @@ class Build:
             return factory, None, None, None, f"no factory {factory!r} is laid out"
         if path and path not in lay.insts:
             return factory, lay, None, None, f"{factory} has no instance {path!r}"
-        ox, oy = (lay.insts[path].x, lay.insts[path].y) if path else (0, 0)
-        x, y = ox + target.at[0], oy + target.at[1]
+        # ``target.at`` is a cell of the instance's own, where its placement puts it
+        at = lay.insts[path].transform() if path else transform.IDENTITY
+        x, y = at.cell(*target.at)
+        ox, oy = at.x, at.y
         for e in lay.entities.values():
             if lay.xy(e) == (x, y):
                 return factory, lay, (ox, oy), e, None

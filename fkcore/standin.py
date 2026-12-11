@@ -176,8 +176,8 @@ def _frames(flat, lay):
         inst = flat.insts.get(path)
         if "/" in path or inst is None or inst.module is None or inst.size is None:
             continue
-        w, h = inst.size if rec.rot % 2 == 0 else inst.size[::-1]
-        out.append((path, rec.x, rec.y, rec.x + w - 1, rec.y + h - 1))    # scan: an Inst's cell
+        w, h = inst.size
+        out.append((path, *rec.transform().box((0, 0, w - 1, h - 1))))
     return out
 
 

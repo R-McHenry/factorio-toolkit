@@ -86,7 +86,7 @@ def places(path):
         if at is None:
             notes.append(f"{inst.name}: no @(x, y) hint: a plot is placed at map coordinates")
             continue
-        at = expand.corner_hint(at, (0, 0, size[0], size[1]))
+        at = expand.corner_hint(at, (0, 0, size[0] - 1, size[1] - 1))
         x, y, rot = at
         out[inst.name] = surfacemod.Place(factory=inst.name, module=stem, x=int(x), y=int(y),
                                           w=int(size[0]), h=int(size[1]), rot=int(rot) % 4,
@@ -121,7 +121,7 @@ def migrate(places, surface="nauvis"):
             names[p.module] = module_name(p.factory, p.module, used)
             imports.append(f'import {names[p.module]} from "{p.module}.fk"')
         modname = names[p.module]
-        ox, oy, _r = expand.origin_hint((p.x, p.y, p.rot), (0, 0, p.w, p.h))
+        ox, oy, _r = expand.origin_hint((p.x, p.y, p.rot), (0, 0, p.w - 1, p.h - 1))
         ox, oy, _r = lang.hint_cell(ox, oy, p.rot)
         at = f"@({ox}, {oy}" + (f", rot {p.rot}" if p.rot else "") + ")"
         line = f"{p.factory} = {modname} {at} size {p.w}x{p.h}"

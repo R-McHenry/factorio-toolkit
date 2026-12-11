@@ -66,6 +66,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from fkcore import cells, expand, flow  # noqa: E402
+from fkcore.transform import Transform  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 EX = os.path.join(ROOT, "agent", "docs", "examples")
@@ -113,18 +114,20 @@ class Undo:
 
     def __init__(self, at, rot, base):
         self.at, self.rot, self.base = at, rot % 4, base
+        # the build's placement undone, then the baseline's cell: one transform (the basis)
+        self.back = Transform(at[0], at[1], self.rot).inverse().then(
+            Transform(base[0], base[1], 0))
 
     def tile(self, t):
-        x, y = cells.turn(t[0] - self.at[0], t[1] - self.at[1], -self.rot)
-        return x + self.base[0], y + self.base[1]
+        return self.back.cell(t[0], t[1])
 
     def box(self, b):
         if b is None:
             return None
-        return cells.box(*self.tile(b[:2]), *self.tile(b[2:]))
+        return self.back.box(tuple(b))
 
     def dir(self, d):
-        return None if d is None else cells.turn_dir(d, -self.rot)
+        return None if d is None else self.back.dir(d)
 
     def entity(self, cat, name, cell, d):
         """An entity's origin cell and direction, turned back: the cells it covers are turned
@@ -146,7 +149,7 @@ class Undo:
                     vx, vy = (int(p) for p in str(v).split(","))
                 except ValueError:
                     continue
-                vx, vy = cells.turn(vx, vy, -self.rot)
+                vx, vy = self.back.step(vx, vy)
                 out[k] = f"{vx},{vy}"
         return out
 
@@ -297,9 +300,7 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
         rec = lay.insts.get(path)
         rel = None if rec is None else (int(rec.rot) - rot) % 4
         base_rot[path] = rel
-        # placed_box leaves out the last column and row; the undo turns first and last cells
-        b.boxes[path] = (u.box((box[0], box[1], box[2] - 1, box[3] - 1))
-                         if isinstance(box, tuple) else box, rel)
+        b.boxes[path] = (u.box(box) if isinstance(box, tuple) else box, rel)
         inst = flat.insts[path]
         if inst.module is not None and rec is not None and (inst.size is not None
                                                              or getattr(inst, "shape", None)):

@@ -308,7 +308,8 @@ def build_view(game, surface="nauvis", cat=None):
     defs = module_defs(game)
     es, plots, frames, at = [], [], [], os.path.getmtime(sp)
     for p in fkp.load(sp).plots.values():
-        plots.append({"name": p.factory, "box": [p.x, p.y, p.x + p.w, p.y + p.h],
+        px, py = p.corner()          # the page takes unturned plots: the corner is the origin
+        plots.append({"name": p.factory, "box": [px, py, px + p.w, py + p.h],
                       "module": p.params.get("module", p.factory)})
         path = os.path.join(game, f"{p.factory}.fkp")
         if not os.path.exists(path):
@@ -324,7 +325,7 @@ def build_view(game, surface="nauvis", cat=None):
             # the page draws at map positions: the entity's middle
             d = lay.dir(e)
             cx, cy = cat.centre_of(e.name, lay.xy(e), d)
-            x, y = float(cx) + p.x, float(cy) + p.y
+            x, y = float(cx) + px, float(cy) + py
             es.append([e.name, typ, x, y, d, w, h, False, e.key])
             top = e.key.split("/", 1)[0]
             if d in (4, 12):
@@ -338,21 +339,23 @@ def build_view(game, surface="nauvis", cat=None):
             if "/" in i.path:
                 continue
             d = defs.get(i.kind)
-            x0, y0 = i.x + p.x, i.y + p.y
+            x0, y0 = i.x + px, i.y + py
             rows = None
             if d and d["w"]:
                 # 41-hull: the declared frame (a box, or the shape's tiles) turned about the
                 # instance's origin as the build turns it; a polygon's rows are drawn filled
                 from .frame import Frame
-                own = Frame.from_box(d["w"], d["h"])
+                own = Frame.from_size(d["w"], d["h"])
                 if d.get("shape"):
                     try:
                         own = Frame.from_polygon(d["shape"])
                     except ValueError:          # a bad shape: drawn as its box
                         pass
-                turned = own.turn(i.rot).moved(x0, y0)
-                box = list(turned.box)
-                rows = None if turned.is_box else [[y, a, b] for y, a, b in turned.runs()]
+                turned = own.turned(i.rot).moved(x0, y0)
+                # map positions: a rectangle's far edges are one past its last cells
+                b = turned.box
+                box = [b[0], b[1], b[2] + 1, b[3] + 1]
+                rows = None if turned.is_box else [[y, a, b + 1] for y, a, b in turned.runs()]
             elif i.path in boxes:
                 box = [round(v, 1) for v in boxes[i.path]]
             else:

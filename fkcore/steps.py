@@ -525,7 +525,7 @@ def _power_units(flat, lay, cat):
         if rec is None or path not in flat.insts:
             continue
         try:
-            box = tuple(int(v) for v in frame_shape_of(flat, lay, path, cat).cell_box)
+            box = tuple(int(v) for v in frame_shape_of(flat, lay, path, cat).box)
         except Exception:            # a frame the fragment can't size: the last pass covers it
             continue
         out.append((path, box, (rec.kind, int(rec.rot or 0) % 4)))
@@ -548,7 +548,7 @@ def _empty_slots(flat, lay, cat):
         if any(o == path or o.startswith(path + "/") for o in full if o):
             continue
         try:
-            tiles |= frame_shape_of(flat, lay, path, cat).tiles()     # 41-hull: its tiles
+            tiles |= frame_shape_of(flat, lay, path, cat).tiles()  # scan: a Frame's cells
         except Exception:            # a frame the fragment can't size: leave it to the poles
             continue
     return frozenset(tiles)
@@ -628,7 +628,7 @@ def landfill_tiles(entities, t, cat):
     for e in entities:
         tiles = set(e.tiles) & t.water
         if tiles and cat.has_entity(e.name):
-            tiles -= cat.water_cells(e.name, (e.x, e.y), e.dir)
+            tiles -= cat.water_cells(e.name, (e.x, e.y), e.dir)  # scan: a composed entity's origin cell
         out |= tiles
     return out
 
@@ -649,7 +649,7 @@ def _on_terrain(t, s, cat):
             # 4.2.0: a Void belongs on lava (the terrain's other blocked ground), never built
             if not tiles <= t.other:
                 checks.append(Check("void-ground", key, (
-                    f"a Void at {fkp.fmt(e.x)},{fkp.fmt(e.y)} stands on "
+                    f"a Void at {fkp.fmt(e.x)},{fkp.fmt(e.y)} stands on "  # scan: a composed entity's origin cell
                     + ("water or a cliff" if tiles & (wet | t.cliff_tiles) else "plain ground")
                     + ": its hand drops items there and stops, as on any ground. A Void is "
                     "for lava, or empty space off a platform's edge")))
@@ -662,7 +662,7 @@ def _on_terrain(t, s, cat):
         first = min(tiles & t.blocked, key=lambda q: (q[1], q[0]))
         what = ", ".join(f"{n} {k}" for n, k in parts if n)
         checks.append(Check("on-water-or-cliff", key,
-                            f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)} stands on {what} "
+                            f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)} stands on {what} "  # scan: a composed entity's origin cell
                             f"tile{'s' if sum(n for n, _k in parts) != 1 else ''} (first "
                             f"{first[0]},{first[1]})"))
     if packmod.landfill():
@@ -689,12 +689,12 @@ def _on_terrain(t, s, cat):
                             f"{by1 + 8}, then build again"))
     for key in sorted(s.entities, key=fkp.natural_key):
         e = s.entities[key]
-        wet = cat.water_cells(e.name, (e.x, e.y), e.dir) if cat.has_entity(e.name) else set()
+        wet = cat.water_cells(e.name, (e.x, e.y), e.dir) if cat.has_entity(e.name) else set()  # scan: a composed entity's origin cell
         seen = {q for q in wet if not unread(q)}
         dry = sorted(seen - t.water, key=lambda q: (q[1], q[0]))
         if dry:
             checks.append(Check("no-water", key,
-                                f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)}: {len(dry)} of the "
+                                f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)}: {len(dry)} of the "  # scan: a composed entity's origin cell
                                 f"{len(wet)} tiles it pumps from are not water (first "
                                 f"{dry[0][0]},{dry[0][1]}): it gives no water"))
     drills = sorted((e for e in s.entities.values() if e.attrs.get("resource")
@@ -709,10 +709,10 @@ def _on_terrain(t, s, cat):
         amount += sum(body)
         # 3.0 (U11): a pumpjack stands on its well, so its own tiles are where the crude is (its
         # mining area is not; every pumpjack on a field read no-ore)
-        area = e.tiles if e.name == "pumpjack" else _mining_cells(cat, e.name, (e.x, e.y), e.dir)
+        area = e.tiles if e.name == "pumpjack" else _mining_cells(cat, e.name, (e.x, e.y), e.dir)  # scan: a composed entity's origin cell
         if not any(q in ore for q in area):
             checks.append(Check("no-ore", e.key,
-                                f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)}: no "
+                                f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)}: no "  # scan: a composed entity's origin cell
                                 f"{e.attrs['resource']} in its mining area"))
     lines.append(f"terrain: {hits} of {len(s.entities)} entities on blocked ground; "
                  + (f"{full}/{len(drills)} drills with ore under every tile, {under} ore tiles "
@@ -726,8 +726,8 @@ def _mining_cells(cat, name, cell, d):
     reach2 = 2 * MINING_RADIUS.get(name, 2.49)
     cx2, cy2 = cells.centre2(cell, cat.size(name), d)
     span = int(reach2) + 2
-    return frozenset((i, j) for i in range((cx2 - span) // 2, (cx2 + span) // 2 + 1)
-                     for j in range((cy2 - span) // 2, (cy2 + span) // 2 + 1)
+    return frozenset((i, j) for i in range((cx2 - span) // 2, (cx2 + span) // 2 + 1)  # scan: doubled whole numbers back to cells
+                     for j in range((cy2 - span) // 2, (cy2 + span) // 2 + 1)  # scan: doubled whole numbers back to cells
                      if abs(2 * i + 1 - cx2) <= reach2 and abs(2 * j + 1 - cy2) <= reach2)
 
 
@@ -842,8 +842,8 @@ def _domains(layouts, flats, s, cat):
             owner = k[len(head):].rsplit("/", 1)[0]
             name = owners.get(owner) or e.attrs.get("domain")
             if name and cat.has_entity(e.name) and cat.kind(e.name) == "electric-pole":
-                got.setdefault(name, []).append(  # scan: a composed entity's origin cell
-                    list(cat.centre_of(e.name, (e.x, e.y), e.dir)))
+                got.setdefault(name, []).append(
+                    list(cat.centre_of(e.name, (e.x, e.y), e.dir)))  # scan: a composed entity's origin cell
     return got
 
 
@@ -929,9 +929,10 @@ __all__ += ["route_jobs", "region_ground", "try_route", "tag_dnp", "connect_layo
             "net_flow", "table_required"]
 
 
-def _in(lay, cat):
-    """A layout as the router's side holds it (``centres.enter``); None stays None."""
-    return None if lay is None else centres.enter(lay, cat)
+def _in(lay, cat, flat=None):
+    """A layout as the router's side holds it (``centres.enter``); None stays None. ``flat``:
+    the layout's design, which gives the router the corner of a turned instance's frame."""
+    return None if lay is None else centres.enter(lay, cat, flat)
 
 
 def _rows_in(cat, ents):
@@ -952,27 +953,28 @@ def _nets_in(cat, table):
 
 def _box_in(box):
     """A box (its first and last cells) -> the router's, its last column and row left out."""
-    return None if box is None else (box[0], box[1], box[2] + 1, box[3] + 1)
+    return centres.box_in(box)
 
 
 def route_jobs(flat, layout, cat):
     """``route.jobs``: {net: ``route.NetJob``} of every placed instance's attach points. The
     jobs are the router's own records (their attach points are its centres); this side reads
     their tiles (``ends()``), ``owners``, ``fluid``, ``signature()`` and ``moved_ends()``."""
-    return routemod.jobs(flat, _in(layout, cat), cat)
+    return routemod.jobs(flat, _in(layout, cat, flat), cat)
 
 
 def region_ground(flat, jobs, regions):
     """``route._region_ground``: -> region_of(net), the tiles the route footprints keep ``net``
-    off. ``jobs``: ``route_jobs``' result."""
-    return routemod._region_ground(flat, jobs, regions)
+    off. ``jobs``: ``route_jobs``' result; ``regions``: [(mode, Frame, label, patterns)], each
+    frame the cell side's (``centres.regions_in`` on the way in)."""
+    return routemod._region_ground(flat, jobs, centres.regions_in(regions))
 
 
 def try_route(flat, layout, cat, a, b, *, blocked=()):
     """``route.try_route``: how a belt would run from tile ``a`` to tile ``b`` on ``layout`` as
     it stands. -> (carriers, entities in the layout's node and not added to it, or None; the
     report text)."""
-    got, how = routemod.try_route(flat, _in(layout, cat), cat, a, b, blocked=blocked)
+    got, how = routemod.try_route(flat, _in(layout, cat, flat), cat, a, b, blocked=blocked)
     return (None if got is None else _rows_out(cat, got, layout.node)), how
 
 
@@ -1012,7 +1014,7 @@ def lane_graph(layout, cat, *, hand=1, bulk_hand=1):
 def foreign_ends(layout, cat, flat, ports=None, nets=None):
     """``lanes.foreign_ends``: {(net, end, role): (lane node, foreign items, owners)} of each
     end whose lane carries an item its net does not. Keys and lane nodes only: no position."""
-    return lanesmod.foreign_ends(_in(layout, cat), cat, flat, ports, nets=nets)
+    return lanesmod.foreign_ends(_in(layout, cat, flat), cat, flat, ports, nets=nets)
 
 
 def routed_rates(flat, layout, cat, model=None, *, hand=1, bulk_hand=1, **more):
@@ -1022,7 +1024,7 @@ def routed_rates(flat, layout, cat, model=None, *, hand=1, bulk_hand=1, **more):
     ents = more.get("ents")
     if ents is not None:                 # entities laid over the layout's: any record's
         more["ents"] = _rows_in(cat, ents.values() if hasattr(ents, "values") else ents)
-    return routed.solve(flat, _in(layout, cat), cat, model, hand=hand, bulk_hand=bulk_hand,
+    return routed.solve(flat, _in(layout, cat, flat), cat, model, hand=hand, bulk_hand=bulk_hand,
                         **more)
 
 
@@ -1030,14 +1032,14 @@ def routed_ends(flat, layout, cat, model, lg, nominal=False):
     """``routed._ends``: (machines, supply, demand, base) of the netlist's machines the layout
     holds, by key. ``lg``: :func:`lane_graph`'s."""
     from . import routed
-    return routed._ends(flat, _in(layout, cat), cat, model, lg, nominal)
+    return routed._ends(flat, _in(layout, cat, flat), cat, model, lg, nominal)
 
 
 def net_flow(flat, layout, cat, net, *, unbounded=False, lanes=False):
     """``maxflow.of_net``: the max-flow of ``net`` as laid in the layout. A cut element's tile is
     a cell."""
     from . import maxflow
-    return maxflow.of_net(flat, _in(layout, cat), cat, net, unbounded=unbounded, lanes=lanes)
+    return maxflow.of_net(flat, _in(layout, cat, flat), cat, net, unbounded=unbounded, lanes=lanes)
 
 
 # -- the steps ---------------------------------------------------------------------------------
@@ -1101,7 +1103,7 @@ def _reach_mask(t, cat, lines, checks):
     for r in t.removable.values():
         for tx, ty in r["at"]:
             # a tree or a rock stands at the game's own position, its box half this wide
-            h = 1.0 if r["type"] == "rock" else 0.5
+            h = 1.0 if r["type"] == "rock" else 0.5  # scan: a tree's game position, at the game boundary
             if all(inside(tx + sx * h, ty + sy * h) for sx in (-1, 1) for sy in (-1, 1)):
                 continue
             trees |= {c for c in cells.box_cells(cells.box(*cells.cell_of(tx - h, ty - h),
@@ -1576,9 +1578,9 @@ def asks(flat, cat, model=None) -> AskTable:
                 rate = own if stated else min(own, supply if role == "consumer" else need)
                 # figures are rounded at the table's edge: a conduit's is a sum of float shares
                 # (10.00000000003638), and reports, hashes and comparisons read the table
-                rows.append(AskRow(name, key, role, item, round(rate, ASK_DIGITS), stated, False,
+                rows.append(AskRow(name, key, role, item, round(rate, ASK_DIGITS), stated, False,  # scan: a rate
                                    lane, basis, kind, w,
-                                   None if own >= inf else round(own, ASK_DIGITS)))
+                                   None if own >= inf else round(own, ASK_DIGITS)))  # scan: a rate
     nets, by_net = {}, {}
     for r in rows:
         by_net.setdefault(r.net, []).append(r)
@@ -1587,8 +1589,8 @@ def asks(flat, cat, model=None) -> AskTable:
                and r.rate is not None]
         take = [r.rate for r in rows if r.net == name and r.role == "consumer"
                 and r.rate is not None]
-        supply = round(sum(put), ASK_DIGITS) if put else None
-        demand = round(sum(take), ASK_DIGITS) if take else None
+        supply = round(sum(put), ASK_DIGITS) if put else None  # scan: a rate
+        demand = round(sum(take), ASK_DIGITS) if take else None  # scan: a rate
         known = [v for v in (supply, demand) if v is not None]
         per = {}
         for r in by_net.get(name, ()):
@@ -1596,7 +1598,7 @@ def asks(flat, cat, model=None) -> AskTable:
             if r.rate is not None:
                 i = 0 if r.role == "driver" else 1
                 s[i] = (s[i] or 0.0) + r.rate
-        per = {item: tuple(None if v is None else round(v, ASK_DIGITS) for v in s)
+        per = {item: tuple(None if v is None else round(v, ASK_DIGITS) for v in s)  # scan: a rate
                for item, s in per.items()}
         nets[name] = AskNet(name, supply, demand, min(known) if known else None, per)
     lines = [f"{len(rows)} ends on {len(nets)} nets; "
@@ -1619,7 +1621,7 @@ def need_of(table):
         if r.rate is not None:
             k = (r.net, r.end, "out" if r.role == "driver" else "in")
             need[k] = need.get(k, 0.0) + r.rate
-    return {k: round(v, ASK_DIGITS) for k, v in need.items()}
+    return {k: round(v, ASK_DIGITS) for k, v in need.items()}  # scan: a rate
 
 
 #: the classes of a shortfall (SPEC J3), and of a net the judge has nothing against
@@ -1719,7 +1721,7 @@ def _end_nodes(flat, lay, cat, lg, table):
         flat._port_edges = edges
     at = {}
     for e in lay.entities.values():
-        at.setdefault(cells.cell_of(e.x, e.y), e.key)       # the tile under the row's centre
+        at.setdefault(cells.cell_of(e.x, e.y), e.key)  # scan: the router's layout holds centres
     carried = routedmod.lane_nets(lay, lg) if edges else None
     crossing = {}
     for r in table.rows:
@@ -1866,7 +1868,7 @@ def table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
     ``throughput.Result`` whose ``required`` and ``required_edge`` are those). It is what
     ``hands`` and ``tier`` size by, so the least hand or belt is the least that carries the
     figure the judge grades (SPEC A3, A8)."""
-    return _table_required(flat, _in(layout, cat), cat, table, hand=hand, bulk_hand=bulk_hand)
+    return _table_required(flat, _in(layout, cat, flat), cat, table, hand=hand, bulk_hand=bulk_hand)
 
 
 def _table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
@@ -2415,8 +2417,9 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
       cells); what ``on_reach`` answers (entities).
     - out: ``Routed.layout``, a layout in ``layout``'s node (``centres.leave``); the carriers
       ``on_net`` is told, entities in that node.
-    - the same on both sides: ``blocked`` and ``standing`` (tiles), ``regions`` (``Frame``
-      values of tiles), ``Routed.pressure`` (tiles in a unit's own frame), and everything that
+      ``regions`` ([(mode, Frame, label, patterns)], each frame the cell side's;
+      ``centres.regions_in``).
+    - the same on both sides: ``blocked`` and ``standing`` (tiles), ``Routed.pressure`` (tiles in a unit's own frame), and everything that
       holds no place (``routed``, ``failed``, ``kept``, ``patched``, ``again``, ``maxflow``,
       ``memo``, ``compiled``, ``passthrough``, ``levels``, ``sizing``, ``rides``, ``left``,
       ``lines``). ``lines`` is the router's own text.
@@ -2460,7 +2463,7 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
         mine = on_reach(net, which, k, n)
         return None if mine is None else _rows_in(cat, mine)
     res = routemod.route_layout(
-        flat, _in(layout, cat), cat, bounds=_box_in(bounds), margin=margin, retries=retries,
+        flat, _in(layout, cat, flat), cat, bounds=_box_in(bounds), margin=margin, retries=retries,
         limit=limit, blocked=blocked, hand=hand,
         patch=None if patch is None else _nets_in(cat, patch), ug=ug,
         group_budget=group_budget, first=first, skip=skip, memo=memo, again=again,
@@ -2468,7 +2471,8 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
         on_reach=None if on_reach is None else asked,
         seeds=None if seeds is None else _nets_in(cat, seeds), retry=retry,
         pipe=pipe, store=store, keep=keep,
-        stale=stale, regions=regions, pinned_hand=pinned_hand, hand_size=hand_size, costs=costs,
+        stale=stale, regions=centres.regions_in(regions), pinned_hand=pinned_hand,
+        hand_size=hand_size, costs=costs,
         standing=standing, manual=manual, net_settings=net_settings, asks=asks, only=only,
         kept_seeds=None if kept_seeds is None else _nets_in(cat, kept_seeds),
         hands_allow=hands_allow)
@@ -2896,7 +2900,7 @@ def floorplan(surface, layouts, flats, cat, *, bridge_power=None, infra=None, gr
         s = composed
         keep = set()
         for p in s.plots.values():
-            keep |= {(x, y) for x in range(p.x, p.x + p.w) for y in range(p.y, p.y + p.h)}
+            keep |= set(cells.box_cells(p.box()))
         for c in s.claims.values():
             keep |= set(cells.box_cells((c.x0, c.y0, c.x1, c.y1)))
         for m in s.marks.values():
@@ -2922,7 +2926,8 @@ def floorplan(surface, layouts, flats, cat, *, bridge_power=None, infra=None, gr
     for name, p in sorted(s.plots.items()):
         lay = out.get(name)
         size_ = f"{lay.size[0]}x{lay.size[1]}" if lay is not None and lay.size else "?"
-        lines.append(f"  plot {name} at {p.x},{p.y} rot {p.rot} {p.w}x{p.h} (factory {size_})")
+        cx, cy = p.corner()      # as the surface file's place line names it: its first cell
+        lines.append(f"  plot {name} at {cx},{cy} rot {p.rot} {p.w}x{p.h} (factory {size_})")
     if grid is None:
         nets = cover.networks(list(s.entities.values()), cat)
         lines.append(f"power: {len(nets)} wire network{'s' if len(nets) != 1 else ''}, "
@@ -3026,8 +3031,7 @@ def checks(layouts, flats, cat, *, composed=None, surface=None, prior=(),
             lines += sink_lines
             found += sink_checks
         if "invariants" in which:
-            found += _invariant_checks(factory, fkp.invariants(lay, cat, nets=flat.nets,
-                                                            sizes=expand.module_sizes(flat)))
+            found += _invariant_checks(factory, fkp.invariants(lay, cat, nets=flat.nets))
         if "bootstrap" in which:
             seen = {c.where for _step, c in prior if c.code == "bootstrap"}
             found += [c for c in _bootstrap_checks(cat, factory, flat, lay)

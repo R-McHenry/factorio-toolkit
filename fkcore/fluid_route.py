@@ -842,7 +842,7 @@ class Pass:
     def __init__(self, flat, lay, cat, blocked=(), box=None, limit=60000, jobs=None,
                  region_of=None, pipe=None, standing=None):
         from . import route as routemod                 # the belt jobs: their attach tiles stay free
-        from .expand import frame_shape_of
+        from .centres import frame_shape_of
         self.flat, self.layout, self.cat, self.limit = flat, lay, cat, limit
         # PLAN-FOOTPRINT wave 2: route.region_of(net, ends), the tiles a footprint keeps a net off
         self.region_of = region_of if getattr(region_of, "on", False) else None

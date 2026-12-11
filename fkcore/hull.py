@@ -10,11 +10,18 @@ compile unit (its entities and carriers, closed under the 1-tile neighbourhood, 
 ``gap``, clipped to the frame it was built in). The hull is recorded here, in ``out/frames.json``
 beside the design, one entry per module instance path, in the module's own unturned coordinates::
 
-    {"design": "shape.fk", "hulls": {"m": {"module": "Mod", "inside": "<sha of the inside>",
-        "at": [x, y, rot], "box": [x0, y0, x1, y1], "area": 183, "runs": [[y, x0, x1], ...],
+    {"design": "shape.fk", "form": 2, "hulls": {"m": {"module": "Mod",
+        "inside": "<sha of the inside>",
+        "origin": [x, y, rot], "box": [x0, y0, x1, y1], "area": 183, "runs": [[y, x0, x1], ...],
         "frame": {"source": "declared" | "territory" | "hull", "area": 240, "runs": [...]},
         "declared": {"area": 240, "size": [W, H]},
         "build": {"factory": "shape", "key": "<unit key>", "when": "2026-11-09T..."}}}}
+
+``box`` is the hull's first and last cells and a run is a row and its first and last columns
+(SPEC G3); ``origin`` is the instance's placement in the layout (``fkp.Inst``). ``"form": 2``
+says so: a file without it holds boxes and runs with the last column and row left out, and
+reading it is an error that says to build again (``territories.json`` the same, ``fk layout``
+again).
 
 The readers (``expand.own_frame``, ``frame_shape_of``, ``planned_shape``) resolve a module
 instance's frame **hull, then its claim** (the declaration when the module has one, else the
@@ -48,9 +55,11 @@ import time
 from .frame import Frame
 
 __all__ = ["frames_path", "territories_path", "bind", "resolver", "laying_out", "inside_sha",
-           "achieved", "assigned", "source", "declared", "record", "read_frames"]
+           "achieved", "assigned", "source", "declared", "record", "read_frames",
+           "read_territories", "FORM"]
 
 _FILES = {}                   # abs path -> (mtime, size, data): frames.json / territories.json once
+FORM = 2                      # the files' form: boxes and runs are first and last cells
 LINES = 12                    # the report names at most this many new or changed hulls
 
 
@@ -85,9 +94,25 @@ def _read_json(path):
     return data
 
 
+def _read_form(path, again):
+    """A frames or territories file read once per change; {} when there is none. One written
+    before ``FORM`` is a ValueError that says how to get it again."""
+    data = _read_json(path)
+    if data and data.get("form") != FORM:
+        raise ValueError(f"{path}: its boxes and runs leave their last column and row out (it "
+                         f"was written before they were first and last cells): delete it and "
+                         f"{again}")
+    return data
+
+
 def read_frames(design):
     """{instance path: entry} of ``out/frames.json`` beside ``design`` ({} when none)."""
-    return dict(_read_json(frames_path(design)).get("hulls") or {})
+    return dict(_read_form(frames_path(design), "build again").get("hulls") or {})
+
+
+def read_territories(design):
+    """The data of ``out/territories.json`` beside ``design`` ({} when none)."""
+    return _read_form(territories_path(design), "run fk layout again")
 
 
 def _design_of(flat):
@@ -176,14 +201,13 @@ class Resolver:
     # -- the files
     def frames(self):
         if self._frames is None:
-            self._frames = {} if self.design is None else \
-                dict(_read_json(frames_path(self.design)).get("hulls") or {})
+            self._frames = {} if self.design is None else read_frames(self.design)
         return self._frames
 
     def cells(self):
         if self._territory is None:
             self._territory = {} if self.design is None else \
-                dict(_read_json(territories_path(self.design)).get("cells") or {})
+                dict(read_territories(self.design).get("cells") or {})
         return self._territory
 
     def sha(self, path):
@@ -193,11 +217,11 @@ class Resolver:
         return got
 
     def _ref(self, path):
-        """The reference box (0, 0, W, H) of a declared module instance, or None."""
+        """(W, H): the declared size of a module instance, or None."""
         inst = self.flat.insts.get(path)
         if inst is None or inst.module is None or inst.size is None:
             return None
-        return (0, 0, int(inst.size[0]), int(inst.size[1]))
+        return (int(inst.size[0]), int(inst.size[1]))
 
     # -- the sources
     def achieved(self, path):
@@ -230,9 +254,9 @@ class Resolver:
             at = (inst.hints or {}).get("at")
             cx, cy, rot = (int(v) for v in cell["at"][:3])
             if at is not None and (int(at[0]), int(at[1]), int(at[2]) % 4) == (cx, cy, rot % 4):
-                size = (ref[2] - ref[0], ref[3] - ref[1])
+                # the cell's ``at`` is the corner hint the layout tool placed the instance by
                 got = Frame.from_runs(tuple(r) for r in cell["runs"]).moved(-cx, -cy) \
-                    .unturn(rot, size)
+                    .unturn(rot, ref)
                 if not got:
                     got = None
         self._cell[path] = got
@@ -363,11 +387,10 @@ def laid_hull(flat, lay, cat, u, ents, sealed):
         if v == u or v.startswith(u + "/"):
             for t in fkpmod.tiles_of(cat, e):
                 tiles.add((int(t[0]), int(t[1])))
-    ref = (int(inst.size[0]), int(inst.size[1]))
     routed_in = claim_shape_of(flat, lay, u, cat)
     gap = int((inst.hints or {}).get("gap", 0) or 0)
     hull_abs = Frame.from_tiles(tiles).grow(1 + gap).overlap(routed_in)
-    return hull_abs.moved(-int(rec.x), -int(rec.y)).unturn(rec.rot, ref)
+    return hull_abs.unplaced(rec.transform())
 
 
 # -- recording ------------------------------------------------------------------------------------
@@ -406,7 +429,7 @@ def record(flat, lay, cat, layout, sealed, compiled, own_all, failed, store, cin
     res = bind(flat)
     res.frames()                       # the overlay this build read, fixed before the file moves
     path = frames_path(design)
-    old = _read_json(path)
+    old = _read_form(path, "build again")
     hulls = dict(old.get("hulls") or {}) if isinstance(old.get("hulls"), dict) else {}
     units = sorted(set(cinfo or {}) | set(compiled), key=lambda u: (-u.count("/"), u))
     cinfo = cinfo if cinfo is not None else {}
@@ -451,11 +474,12 @@ def record(flat, lay, cat, layout, sealed, compiled, own_all, failed, store, cin
                 tiles.add((int(t[0]), int(t[1])))
         gap = int((inst.hints or {}).get("gap", 0) or 0)
         hull_abs = Frame.from_tiles(tiles).grow(1 + gap).overlap(routed_in)
-        own = hull_abs.moved(-int(rec.x), -int(rec.y)).unturn(rec.rot, ref)
-        frame_own = routed_in.moved(-int(rec.x), -int(rec.y)).unturn(rec.rot, ref)
+        at = rec.transform()
+        own = hull_abs.unplaced(at)
+        frame_own = routed_in.unplaced(at)
         decl = declared(inst)
         entry = {"module": inst.module, "inside": res.sha(u),
-                 "at": [int(rec.x), int(rec.y), int(rec.rot) % 4],
+                 "origin": [at.x, at.y, at.rot],
                  "box": list(own.box) if own.box else None, "area": own.area,
                  "runs": [list(r) for r in own.runs()],
                  "frame": {"source": src, "area": routed_in.area,
@@ -480,7 +504,7 @@ def record(flat, lay, cat, layout, sealed, compiled, own_all, failed, store, cin
         return []
     if changed > LINES:
         lines.append(f"hull      ... and {changed - LINES} more (out/frames.json has every one)")
-    data = {"design": os.path.basename(design), "hulls": hulls}
+    data = {"design": os.path.basename(design), "form": FORM, "hulls": hulls}
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         tmp = f"{path}.{os.getpid()}.tmp"

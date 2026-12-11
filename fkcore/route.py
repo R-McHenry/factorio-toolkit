@@ -108,7 +108,8 @@ from . import facts as factsmod
 from . import centres as fkpmod
 from . import hull as hullmod
 from . import steiner as steinermod
-from .expand import attach_points, claim_shape_of, frame_of, frame_shape_of, port_edges, record_misfit
+from .expand import attach_points, port_edges, record_misfit
+from .centres import claim_shape_of, frame_of, frame_shape_of
 from .steiner import Grid
 from .routesettings import RouteCtx
 from . import unitroute
@@ -6697,7 +6698,7 @@ def _region_ground(flat, js, regions):
     footprint and those ends, and a wall ``_REGION_WALL`` thick round the box so no tunnel
     leaves it. The net's own ends are never kept off."""
     import fnmatch
-    from .frame import Frame
+    from .centres import Frame
     if not regions:
         return lambda net, ends=None: frozenset()
     tiles_of = {}

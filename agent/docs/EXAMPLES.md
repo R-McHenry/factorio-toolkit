@@ -746,7 +746,7 @@ fk explain gears.fk gears
 ```
 
 ```
-gears = AsmRow<n=2, recipe=iron-gear-wheel> at 6,2 rot 0 sig 9bdeea0726
+gears = AsmRow<n=2, recipe=iron-gear-wheel> origin 6,2 rot 0 sig 9bdeea0726
   machines  gears/m0..m1  (2 x assembling-machine-1, recipe iron-gear-wheel)
   in   in1  net plates_in      items iron-plate                     attach 6.5,2.5 E   carriers gears/f0..f1, gears/in1b0..in1b5
   out  out  net gear           items iron-gear-wheel                attach 6.5,8.5 W   carriers gears/o0..o1, gears/outb0..outb5

@@ -1,10 +1,10 @@
 """fkcore.compose: a surface's composed layout, its cell index and whose a cell is.
 
 The composed layout (CORE-V1.md §4.1) is every placed factory's .fkp turned into its plot plus the
-surface's own .fkp. It is computed, never stored. A plot ``at X,Y rot R size WxH`` turns the
-factory's frame (``size w x h``) R quarter turns clockwise, then moves it so the turned frame's
-first cell lands on (X, Y): rotating never moves the corner you named. An entity turns with it
-(:func:`turn_piece`): its footprint turns whole and its origin cell is the turned footprint's
+surface's own .fkp. It is computed, never stored. A plot ``origin X,Y rot R size WxH`` puts the
+factory's cell (0, 0) on the surface's cell (X, Y) and turns the factory R quarter turns
+clockwise about it (``Plot.transform``, SPEC G17). An entity goes with it
+(:func:`place_piece`): its footprint turns whole and its origin cell is the turned footprint's
 (SPEC G11, G18). Keys become ``<surface>:<factory>/<owner>/<local>``; the surface's own entities
 are ``<surface>:<owner>/<local>``. A composed entity (:class:`Placed`) holds its origin cell, its
 direction and the cells it covers; :meth:`Surface.rows` gives the game's positions of them.
@@ -25,10 +25,10 @@ from dataclasses import dataclass, field
 from . import arms as armsmod
 from . import cells
 from . import fkp as fkpmod
-from . import frames
+from .transform import Transform
 
-__all__ = ["Placed", "Surface", "compose", "turn", "unturn", "turn_cell", "unturn_cell", "turn_box",
-           "turn_dir", "turn_piece", "render"]
+__all__ = ["Placed", "Surface", "compose", "frame_turn", "turn_cell", "unturn_cell", "turn_box",
+           "turn_dir", "turn_piece", "place_piece", "plot_frame", "plot_transform", "render"]
 
 
 @dataclass
@@ -96,62 +96,36 @@ class Surface:
         return out
 
 
+# -- a frame turned inside its own box (the layout tools' turn) ---------------------------------
+
 @functools.lru_cache(maxsize=4096)
-def turn_rigid(rot, size) -> frames.Rigid:
-    """The transform ``turn`` applies, as a ``frames.Rigid``: ``rot`` quarter turns clockwise
-    about the origin, then the move that puts the turned ``size`` (w, h) frame's top-left back at
-    (0, 0). Its ``inverse()`` is the exact way back for any w and h (ISOTROPY-AUDIT rule 5)."""
-    w, h = size
-    box = frames.apply(frames.Rigid(rot), frames.Box(0, 0, w, h))
-    return frames.Rigid(rot, -box.x0, -box.y0)
-
-
-def turn(x, y, d, rot, size):
-    """A point and direction in a factory frame of ``size`` turned ``rot`` quarter turns
-    clockwise, with the turned frame's top-left at (0, 0) (``turn_rigid``)."""
-    r = turn_rigid(rot % 4, (size[0], size[1]))
-    x, y = r.point(x, y)
-    return x, y, (None if d is None else r.dir(d))
-
-
-def unturn(x, y, rot, size):
-    """The inverse of ``turn`` for a point: a point of the turned frame -> the unturned frame's.
-    ``size`` is the **unturned** frame's (w, h), as ``turn`` takes it."""
-    return turn_rigid(rot % 4, (size[0], size[1])).inverse().point(x, y)
-
-
-# -- cells turned with their frame (SPEC part 2) ---------------------------------------------
-
-def _low(rot, size):
-    """The first cell of a frame of ``size`` (w, h), its first cell (0, 0), turned ``rot``
-    quarter turns about cell (0, 0)."""
-    return cells.turn_box((0, 0, int(size[0]) - 1, int(size[1]) - 1), rot)[:2]
+def frame_turn(rot, size) -> Transform:
+    """The transform that turns a frame of ``size`` (w, h), its first cell (0, 0), ``rot``
+    quarter turns clockwise and sets the turned frame's first cell back on (0, 0): how the
+    layout tools turn a piece they place by its corner."""
+    lx, ly = cells.turn_box((0, 0, int(size[0]) - 1, int(size[1]) - 1), rot)[:2]
+    return Transform(-lx, -ly, rot)
 
 
 def turn_cell(x, y, rot, size):
     """A cell of a frame of ``size`` (w, h) turned ``rot`` quarter turns clockwise, the turned
-    frame's first cell set back on (0, 0): the cell ``turn`` puts the cell's area on."""
-    rot %= 4
-    if not rot:
+    frame's first cell set back on (0, 0) (:func:`frame_turn`)."""
+    if not rot % 4:
         return x, y
-    tx, ty = cells.turn(x, y, rot)
-    lx, ly = _low(rot, size)
-    return tx - lx, ty - ly
+    return frame_turn(rot % 4, (size[0], size[1])).cell(x, y)
 
 
 def unturn_cell(x, y, rot, size):
     """The inverse of :func:`turn_cell`: a cell of the turned frame -> the unturned frame's.
     ``size`` is the **unturned** frame's (w, h)."""
-    rot %= 4
-    if not rot:
+    if not rot % 4:
         return x, y
-    lx, ly = _low(rot, size)
-    return cells.turn(x + lx, y + ly, -rot)
+    return frame_turn(rot % 4, (size[0], size[1])).inverse().cell(x, y)
 
 
 def turn_box(b, rot, size):
     """A box (first and last cells) of a frame of ``size`` turned with it (:func:`turn_cell`)."""
-    return cells.box(*turn_cell(b[0], b[1], rot, size), *turn_cell(b[2], b[3], rot, size))
+    return frame_turn(rot % 4, (size[0], size[1])).box(b)
 
 
 def turn_dir(cat, name, d, rot):
@@ -164,36 +138,55 @@ def turn_dir(cat, name, d, rot):
     return cells.turn_dir(d, rot)
 
 
-def turn_piece(cat, name, cell, d, rot, size):
-    """((x, y), d): an entity at origin ``cell`` facing ``d`` in a frame of ``size`` (w, h),
-    turned ``rot`` as :func:`turn_cell` turns the frame. Its footprint turns whole and its origin
-    is the turned footprint's (SPEC G11, G18); a rail piece's cell is its game position's, and
-    turns as a point of the frame does. A prototype the catalog lacks turns as one cell."""
-    rot %= 4
+def place_piece(cat, name, cell, d, t):
+    """((x, y), d): an entity at origin ``cell`` facing ``d`` in an instance's or a factory's
+    own cells, where ``t`` (a ``Transform``) puts it. Its footprint turns whole and its origin
+    is the turned footprint's (SPEC G11, G18): one with no direction and a square footprint
+    keeps none. A rail piece's cell is its game position's, and turns as a point does. A
+    prototype the catalog lacks goes as one cell."""
+    rot = t.rot
     if not rot:
-        return tuple(cell), d
+        return (cell[0] + t.x, cell[1] + t.y), d
     nd = turn_dir(cat, name, d, rot)
     if cat is None or not cat.has_entity(name):
-        return turn_cell(cell[0], cell[1], rot, size), nd
+        return t.cell(cell[0], cell[1]), nd
     if cat.is_rail(name):
         # a rail's position is the north-west corner of its cell: turned, that corner is the
         # corner of the turned cell that faced north-west before, so the cell steps over by one
         # on the axes the turn reverses
-        x, y = turn_cell(cell[0], cell[1], rot, size)
+        x, y = t.cell(cell[0], cell[1])
         step = ((0, 0), (1, 0), (1, 1), (0, 1))[rot]
         return (x + step[0], y + step[1]), nd
-    b = turn_box(cat.box(name, cell, d), rot, size)
+    b = t.box(cat.box(name, cell, d))
     f = cells.footprint((0, 0), cat.size(name), nd)
     return (b[0] - f[0], b[1] - f[1]), nd
 
 
+def turn_piece(cat, name, cell, d, rot, size):
+    """:func:`place_piece` by the layout tools' turn of a frame of ``size`` (w, h)
+    (:func:`frame_turn`)."""
+    rot %= 4
+    if not rot:
+        return tuple(cell), d
+    return place_piece(cat, name, cell, d, frame_turn(rot, (size[0], size[1])))
+
+
 def plot_frame(p):
-    """(W, H): the factory frame a plot holds, unturned: the plot's own box turned back (a
-    quarter-turned plot swaps W and H; ``terrain.frame_size``). 5.1 (ISOTROPY-AUDIT rule 12):
-    every reader turns a factory into its plot about this box, by ``turn``, whatever the
-    factory's own size; before, compose, the route's terrain and the cover turned by the
-    factory's size and the place step by the plot's, which disagreed at rot 1, 2 and 3."""
+    """(W, H): the factory frame a plot holds, in the factory's own cells: the plot's columns
+    and rows on the surface, swapped under a quarter turn. ``p`` is an ``fkp.Plot`` or a
+    ``surface.Place``."""
     return (p.w, p.h) if p.rot % 2 == 0 else (p.h, p.w)
+
+
+def plot_transform(p, size=None) -> Transform:
+    """The factory's cells -> the surface's, for an ``fkp.Plot`` or a ``surface.Place``
+    (``p.transform()``). ``size``: a frame of another (W, H) than the plot's own, turned with
+    its first cell kept on the first cell of the plot's box."""
+    if size is None or (int(size[0]), int(size[1])) == plot_frame(p):
+        return p.transform()
+    x0, y0 = p.box()[:2]
+    t = frame_turn(p.rot % 4, (int(size[0]), int(size[1])))
+    return Transform(t.x + x0, t.y + y0, p.rot)
 
 
 def compose(surface: fkpmod.Layout, factories: dict, cat) -> Surface:
@@ -236,9 +229,10 @@ def compose(surface: fkpmod.Layout, factories: dict, cat) -> Surface:
         if fac.size is None:
             s.problems.append(f"plot {name}: the factory layout has no size line")
             continue
-        # 5.1 (ISOTROPY-AUDIT rule 12): the factory's frame is the plot's own, turned about it
-        # (``plot_frame``), so a factory that grows never moves on the map
+        # the factory's frame is the plot's own (``plot_frame``), whatever the factory's size,
+        # so a factory that grows never moves on the map
         fw, fh = plot_frame(p)
+        t = p.transform()
         x0, y0, x1, y1 = fkpmod.extent(fac)
         if (x0, y0) != (0, 0) and (x0 < 0 or y0 < 0 or x1 >= fw or y1 >= fh):
             s.problems.append(f"plot {name}: the factory (its frame {x0},{y0}..{x1},{y1}) "
@@ -250,8 +244,8 @@ def compose(surface: fkpmod.Layout, factories: dict, cat) -> Surface:
         s.problems.extend(f"{name}: {msg}" for msg in fkpmod.invariants(fac, cat))
         for key in sorted(fac.entities, key=fkpmod.natural_key):
             e = fac.entities[key]
-            (x, y), d = turn_piece(cat, e.name, fac.xy(e), fac.dir(e), p.rot, (fw, fh))
-            place(f"{surface.name}:{name}/{key}", e, (x + p.x, y + p.y), d, name,
+            cell, d = place_piece(cat, e.name, fac.xy(e), fac.dir(e), t)
+            place(f"{surface.name}:{name}/{key}", e, cell, d, name,
                   p.box(), armsmod.turned(e.attrs, p.rot))
         s.wires += [fkpmod.Wire(f"{name}/{w.net}", w.colour, f"{surface.name}:{name}/{w.a}",
                                 f"{surface.name}:{name}/{w.b}") for w in fac.wires]
@@ -338,10 +332,9 @@ def render(surface: Surface, cat, box=None) -> str:
     entities by glyph, ``.`` a free tile in a plot, ``:`` a claim, ``!`` a mark, a space
     sanctioned ground."""
     if box is None:
-        xs = [t[0] for t in surface.tiles] + [p.x for p in surface.plots.values()] + \
-             [p.x + p.w - 1 for p in surface.plots.values()]
-        ys = [t[1] for t in surface.tiles] + [p.y for p in surface.plots.values()] + \
-             [p.y + p.h - 1 for p in surface.plots.values()]
+        boxes = [p.box() for p in surface.plots.values()]
+        xs = [t[0] for t in surface.tiles] + [v for b in boxes for v in (b[0], b[2])]
+        ys = [t[1] for t in surface.tiles] + [v for b in boxes for v in (b[1], b[3])]
         box = (min(xs), min(ys), max(xs), max(ys))
     rows = []
     for y in range(box[1], box[3] + 1):

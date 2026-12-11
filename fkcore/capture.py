@@ -148,8 +148,8 @@ def from_design(lay, cat, path):
     template's belts) and every carrier standing inside its frame (its own nets' routes), each
     at its game position in the file, the file's cell (0, 0) the instance's origin (3.0.1: its
     ``@(x, y)``, so the Literal placed where the instance was lays the same cells, and its file
-    keeps its origin when what it holds grows; a turned instance's, whose layout record is its
-    turned corner, the first cell of its entities' box). Cover poles and roboports stay out: the
+    keeps its origin when what it holds grows; a turned instance's file is the entities as
+    they stand turned, from the first cell of their box). Cover poles and roboports stay out: the
     build covers the Literal where it lands."""
     rec = lay.insts.get(path)
     if rec is None:

@@ -886,7 +886,7 @@ def _pinned_routes(flat, new, prev, cat):
     for path, (_was, now_is) in resealed.items():
         if now_is == "sealed" and path in new.insts:
             try:
-                taken |= set(expand.claim_shape_of(flat, new, path, cat).tiles())
+                taken |= set(expand.claim_shape_of(flat, new, path, cat).tiles())  # scan: a Frame's cells
             except Exception:            # noqa: BLE001 - no frame to read: nothing is cleared
                 pass
     pinned, again = {}, {}
@@ -1056,7 +1056,7 @@ def net_ask(need, net):
     names = set(fkp.net_names(net) or [net])
     got = [v for (n, _m, side), v in (need or {}).items()
            if n in names and side == "in" and v == v and v < float("inf")]
-    return round(sum(got), 4) if got else None
+    return round(sum(got), 4) if got else None  # scan: a rate
 
 
 def ask_rose(r, recs):
@@ -1938,8 +1938,7 @@ def s_route(ctx, args):
         checks += [Check("maxflow", f"{factory} net {n}", why) for n, why in r.maxflow.items()]
         checks += [Check("no-route", f"{factory} net {l.split(':')[0].split()[-1]}",
                          l.split(": ", 1)[1]) for l in r.lines if l.startswith("skipped")]
-        checks += _invariant_checks(factory, fkp.invariants(r.layout, ctx.cat, nets=flat.nets,
-                                                             sizes=expand.module_sizes(flat)))
+        checks += _invariant_checks(factory, fkp.invariants(r.layout, ctx.cat, nets=flat.nets))
     if ug_note and any(ln.lstrip().startswith("ribbon ") for ln in lines):
         lines.append(f"  {ug_note}")
     return lines, checks
@@ -2054,7 +2053,7 @@ def _level_lines(factory, flat, lay, r, cat):
             inst = flat.insts.get(u)
             name = (inst.module or inst.kind) if inst is not None else u
             try:
-                w, h = cells.box_size(expand.frame_shape_of(flat, lay, u, cat).cell_box)
+                w, h = cells.box_size(expand.frame_shape_of(flat, lay, u, cat).box)
                 frame = f"{w}x{h}"
             except Exception:            # noqa: BLE001 - a frame the layout lost says so
                 frame = "?"
@@ -2726,7 +2725,7 @@ def _to_build_entities(ctx):
         return es
     todo = {(v.name, v.x, v.y) for v in ctx.last_diff.verdicts
             if v.verdict.split()[0] in ("not-placed", "ghost", "other-entity")}
-    return [e for e in es if (e.name, e.x, e.y) in todo]
+    return [e for e in es if (e.name, e.x, e.y) in todo]  # scan: a composed entity's origin cell
 
 
 def _bom_live(ctx):

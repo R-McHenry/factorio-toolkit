@@ -10,12 +10,13 @@ and last cells. A consumer that works in a factory frame (the route step) maps t
 
 **The file** (``NAME.fp.json``, saved under the game folder's ``footprints\``)::
 
-    {"fk_footprint": 1, "name": "coal-corridor", "surface": "nauvis",
+    {"fk_footprint": 2, "name": "coal-corridor", "surface": "nauvis",
      "made": "net:coal^2 - water", "box": [x0, y0, x1, y1], "area": 380,
-     "runs": [[y, x0, x1], ...],                  x1 exclusive: frames.json's encoding
+     "runs": [[y, x0, x1], ...],                  a row and its first and last columns
      "art": ["####....", ...]}                    rows from box y0, columns from box x0
 
-``runs`` is the truth; ``art`` is written beside it when the box is at most :data:`ART_MAX`
+``runs`` is the truth (a file marked ``1`` holds runs with the last column left out, and
+reading its runs is an error that says to make it again); ``art`` is written beside it when the box is at most :data:`ART_MAX`
 tiles each way, so a plain read shows the shape. The reader takes any one of ``runs``, ``tiles``
 (``[[x, y]]``), ``boxes`` (``[[x0, y0, x1, y1]]``, first and last cells, unioned), ``shape`` (a polygon, the ``.fk``
 ``shape`` rule) or ``art`` with ``at: [x, y]``, so a hand-written footprint can be a few boxes or
@@ -71,14 +72,17 @@ _KINDS = {"box", "tiles", "net", "inst", "entity", "plot", "frame", "claim", "hu
           "ore", "patch", "live", "fp"}
 
 
+FORM = 2          # the file's form: runs and boxes are first and last cells
+
+
 class FootprintError(ValueError):
     pass
 
 
 # -- the file ---------------------------------------------------------------------------------
 def to_dict(f, name=None, surface=None, made=None):
-    d = {"fk_footprint": 1, "name": name, "surface": surface, "made": made,
-         "box": list(f.cell_box) if f.box else None, "area": f.area,
+    d = {"fk_footprint": FORM, "name": name, "surface": surface, "made": made,
+         "box": list(f.box) if f.box else None, "area": f.area,
          "runs": [list(r) for r in f.runs()]}
     if f.box and f.size[0] <= ART_MAX and f.size[1] <= ART_MAX:
         d["art"] = f.rows_text()
@@ -91,13 +95,17 @@ def from_dict(d):
         raise FootprintError("a footprint is a JSON object")
     try:
         if d.get("runs") is not None:
+            if d.get("fk_footprint") != FORM:
+                raise FootprintError("its runs leave their last column out (it was written "
+                                     "before runs were first and last columns): make it again "
+                                     "(fk fp NAME --remake)")
             return Frame.from_runs(tuple(r) for r in d["runs"])
         if d.get("tiles") is not None:
             return Frame.from_tiles(tuple(t) for t in d["tiles"])
         if d.get("boxes") is not None:
             out = Frame({})
             for b in d["boxes"]:
-                out = out | Frame.from_cell_box(cells.area(",".join(str(v) for v in b)))
+                out = out | Frame.from_box(*cells.area(",".join(str(v) for v in b)))
             return out
         if d.get("shape") is not None:
             return Frame.from_polygon([tuple(v) for v in d["shape"]])
@@ -107,7 +115,7 @@ def from_dict(d):
             for j, line in enumerate(d["art"]):
                 for i, ch in enumerate(line):
                     if ch == "#":
-                        rows.setdefault(int(ay) + j, []).append((int(ax) + i, int(ax) + i + 1))
+                        rows.setdefault(int(ay) + j, []).append((int(ax) + i, int(ax) + i))
             return Frame(rows)
     except ShapeError as exc:
         raise FootprintError(f"shape: {exc}") from None
@@ -254,7 +262,7 @@ def _entities(src, keep):
     for e in s.entities.values():
         if keep(e):
             for x, y in e.tiles:
-                rows.setdefault(y, []).append((x, x + 1))
+                rows.setdefault(y, []).append((x, x))
     return Frame(rows)
 
 
@@ -310,7 +318,7 @@ def _a_plot(src, arg):
     s = src.composed
     for name, p in s.plots.items():
         if _match(arg, name):
-            out = out | Frame.from_cell_box(p.box())
+            out = out | Frame.from_box(*p.box())
     return out
 
 
@@ -338,8 +346,7 @@ def _a_frame(src, arg, which):
                     hullmod.assigned(flat, path)
                 if own is None:
                     continue
-                ref = (int(inst.size[0]), int(inst.size[1])) if inst.size is not None else None
-                got = own.turn(rec.rot, ref).moved(int(rec.x), int(rec.y))
+                got = own.placed(rec.transform())
             if got:
                 out = out | src.to_surface(fac, got)
     return out
@@ -360,7 +367,7 @@ def _a_terrain(src, word, arg=None):
         rows = {}
         for n in names:
             for x, y in t.resources.get(n, {}):
-                rows.setdefault(y, []).append((x, x + 1))
+                rows.setdefault(y, []).append((x, x))
         return Frame(rows)
     if word == "patch":
         res, _, k = (arg or "").partition("#")
@@ -393,9 +400,9 @@ def _a_live(src, arg):
                 if pats and not any(_match(p, row.get("n")) for p in pats):
                     continue
                 for x, y in box_tiles(row["box"]):
-                    rows.setdefault(y, []).append((x, x + 1))
+                    rows.setdefault(y, []).append((x, x))
     src.used.add("live")
-    return Frame(rows).overlap(Frame.from_cell_box(src.area))
+    return Frame(rows).overlap(Frame.from_box(*src.area))
 
 
 def atom(src, text):
@@ -418,7 +425,7 @@ def _atom(src, text):
             return _a_terrain(src, text)
         if text == "free":
             box = src.area
-            base = Frame.from_cell_box(box) if box else _a_plot(src, "*")
+            base = Frame.from_box(*box) if box else _a_plot(src, "*")
             got = base - _entities(src, lambda e: True)
             try:
                 got = got - _a_terrain(src, "blocked")
@@ -436,7 +443,7 @@ def _atom(src, text):
             b = cells.area(arg)
         except ValueError:
             raise FootprintError(f"box:{arg}: box:X0,Y0,X1,Y1, its first and last cells") from None
-        return Frame.from_cell_box(b)
+        return Frame.from_box(*b)
     if kind == "tiles":
         try:
             return Frame.from_tiles(tuple(int(float(v)) for v in p.split(","))
@@ -535,7 +542,7 @@ def _eval(src, node):
 def evaluate(text, src):
     """The footprint an expression names, clipped to ``src.area`` when there is one."""
     f = _eval(src, parse(text))
-    return f.overlap(Frame.from_cell_box(src.area)) if src.area is not None else f
+    return f.overlap(Frame.from_box(*src.area)) if src.area is not None else f
 
 
 def has_live(text):
@@ -575,7 +582,7 @@ def pieces(f):
 def summary(label, f):
     if not f:
         return f"fp {label}: empty"
-    b = f.cell_box
+    b = f.box
     w, h = cells.box_size(b)
     return (f"fp {label}: {f.area} tiles, box {cells.area_text(b)} ({w}x{h}), "
             f"{pieces(f)} piece(s)")
@@ -599,8 +606,8 @@ def _cells(f, box, zoom):
         if not y0 <= y <= y1:
             continue
         r = (y - y0) // zoom
-        for a, b in runs:                       # a run's b is one past its last cell
-            for x in range(max(a, x0), min(b - 1, x1) + 1):
+        for a, b in runs:                       # a run's first and last columns
+            for x in range(max(a, x0), min(b, x1) + 1):
                 k = ((x - x0) // zoom, r)
                 out[k] = out.get(k, 0) + 1
     return out
@@ -676,10 +683,10 @@ def render_png(path, layers, box, design=None, terrain=None, title=None):
         for y, runs in f.rows.items():
             if not y0 <= y <= y1:
                 continue
-            for a, b in runs:                   # b is one past the run's last cell
-                a, b = max(a, x0), min(b, x1 + 1)
-                if a < b:
-                    c.rect((a - x0) * px, (y - y0) * px, (b - a) * px, px, rgb, alpha)
+            for a, b in runs:                   # a run's first and last columns
+                a, b = max(a, x0), min(b, x1)
+                if a <= b:
+                    c.rect((a - x0) * px, (y - y0) * px, (b - a + 1) * px, px, rgb, alpha)
     if terrain:
         for name, rgb in (("ore", _ORE), ("water", _WATER), ("cliffs", _CLIFF)):
             if terrain.get(name) is not None:

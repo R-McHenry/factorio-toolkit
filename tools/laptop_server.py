@@ -265,7 +265,7 @@ def check_own():
     watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
 
     def composed(text):
-        return compose.compose(fkp.loads("fkp 2 surface lab\nplot mini at 10,0 rot 0 size 7x7\n"),
+        return compose.compose(fkp.loads("fkp 2 surface lab\nplot mini origin 10,0 rot 0 size 7x7\n"),
                                {"mini": fkp.loads(text)}, cat)
 
     def at(r, name, cell):
@@ -409,7 +409,7 @@ def check_ghosts():
             "~b/b0": {"read": True, "read_mode": 1},
             "~b/u0": {"ug": "input", "d": 4}, "~b/u1": {"ug": "output", "d": 4},
             "power/p0": {"wires": "5x1"}, "power/p1": {"wires": "5x1"}}
-    sur = compose.compose(fkp.loads("fkp 2 surface lab\nplot gh at 320,320 rot 0 size 12x6\n"),
+    sur = compose.compose(fkp.loads("fkp 2 surface lab\nplot gh origin 320,320 rot 0 size 12x6\n"),
                           {"gh": fkp.loads(text)}, cat)
     rows = applymod.scope_rows(sur, cat=cat)
     pos = json.dumps([[r["name"], float(r["x"]), float(r["y"]), r["src"].split(":gh/")[-1]]
@@ -585,7 +585,7 @@ def check_turned():
             "e ~b/b3 transport-belt 7,0 E net=b\n"
             "e ~b/s0 splitter 8,1 E net=b\n"
             "e ~b/i0 inserter 2,1 N net=b\n")
-    sur = compose.compose(fkp.loads("fkp 2 surface lab\nplot tu at 320,320 rot 0 size 10x3\n"),
+    sur = compose.compose(fkp.loads("fkp 2 surface lab\nplot tu origin 320,320 rot 0 size 10x3\n"),
                           {"tu": fkp.loads(text)}, cat)
     # what stands first (name, origin cell, direction, underground end): b0 turned round, b1 a
     # quarter turn off, b2 as designed, the two underground ends swapped, b3 as designed, the
@@ -779,7 +779,7 @@ def check_settings():
         {"index": 1, "filters": [{"index": 1, "name": "iron-plate", "quality": "normal",
                                   "comparator": "=", "count": 100}]}]}})
     lay.entities["m/c1"].attrs["config"] = codec.config_text({"bar": 2})
-    composed = compose.compose(fkp.loads("fkp 2 surface lab\nplot set at 10,0 rot 0 size 12x6\n"),
+    composed = compose.compose(fkp.loads("fkp 2 surface lab\nplot set origin 10,0 rot 0 size 12x6\n"),
                                {"set": lay}, cat)
     area = (8, -2, 23, 7)
     tweak = """
@@ -1068,8 +1068,8 @@ def check_robots():
     from fkcore.catalog import Catalog
     cat, s, f = Catalog.load(), "lab", "lab"
     watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
-    plots = ("fkp 2 surface lab\nplot rb at 0,0 rot 0 size 20x12\n"
-             "plot pb at 0,12 rot 0 size 20x4\n")
+    plots = ("fkp 2 surface lab\nplot rb origin 0,0 rot 0 size 20x12\n"
+             "plot pb origin 0,12 rot 0 size 20x4\n")
     pb = ("fkp 2 factory pb\nsize 20x4\ne power/q0 small-electric-pole 4,0\n"
           "e power/q1 small-electric-pole 8,0\n")
 
@@ -1453,7 +1453,7 @@ def check_stale_hands():
     from fkcore.catalog import Catalog
     cat, f = Catalog.load(), "lab"
     watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
-    plots = "fkp 2 surface lab\nplot rb at 0,0 rot 0 size 12x10\n"
+    plots = "fkp 2 surface lab\nplot rb origin 0,0 rot 0 size 12x10\n"
 
     def composed(text):
         return compose.compose(fkp.loads(plots), {"rb": fkp.loads(text)}, cat)
@@ -1659,7 +1659,7 @@ def check_fixes():
                      "rcon.print(table.concat(o, ' '))").strip()
 
     def design(plot, x, y, w, h, text):
-        return compose.compose(fkp.loads(f"fkp 2 surface lab\nplot {plot} at {x},{y} rot 0 size "
+        return compose.compose(fkp.loads(f"fkp 2 surface lab\nplot {plot} origin {x},{y} rot 0 size "
                                          f"{w}x{h}\n"),
                                {plot: fkp.loads(f"fkp 2 factory {plot}\nsize {w}x{h}\n"
                                                 "cover robots robots roboport=roboport\n" + text)},
@@ -2466,8 +2466,8 @@ def check_domains():
     lay, _ctx = _flow_build({"pair.fk": PAIR_FK, "nauvis.surface":
                              "surface nauvis\nmode play\nterrain none\n"
                              "place pair = pair plot 0,0 16x10\n"}, "pair")
-    plots = fkp.loads("fkp 2 surface lab\nplot one at 0,0 rot 0 size 16x10\n"
-                      "plot two at 0,20 rot 0 size 16x10\n")
+    plots = fkp.loads("fkp 2 surface lab\nplot one origin 0,0 rot 0 size 16x10\n"
+                      "plot two origin 0,20 rot 0 size 16x10\n")
     s = compose.compose(plots, {"one": lay, "two": lay}, cat)
     # each design pole's origin cell and domain
     poles = {k: ((e.x, e.y), e.attrs.get("domain") or "a")  # scan: compose.Placed holds its origin cell
@@ -3115,7 +3115,7 @@ def check_bobinserters():
         cat, s, f = Catalog.load(), "lab", "lab"
         watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
         lay = fkp.loads(BOBINS)
-        v1 = compose.compose(fkp.loads("fkp 2 surface lab\nplot bi at 0,0 rot 0 size 20x8\n"),
+        v1 = compose.compose(fkp.loads("fkp 2 surface lab\nplot bi origin 0,0 rot 0 size 20x8\n"),
                              {"bi": lay}, cat)
         area = (-2, -2, 21, 11)
         ax, ay = cat.centre_of("inserter", (16, 3), 0)       # the single ghost at cell 16,3

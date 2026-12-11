@@ -290,11 +290,11 @@ class Flat:
     #: 2.0.60, `modules=auto` / `machine=auto`: choice key -> Choice (the size step's to make)
     choices: dict = field(default_factory=dict)
     stack_ends: set = field(default_factory=set)    # port keys a stack leaves open: dead ends
-    #: 5.1 (ISOTROPY-AUDIT step 2): the instance tree as ``fkcore.frames``, each instance's frame
-    #: placed in its parent's by its hint as written (``_hint_frames``); the root is ``world``,
-    #: the factory's top level. ``flat.frames.find(path)`` is an instance's frame, and
-    #: ``value.in_(frame)`` converts between any two of them in one call
-    frames: object = None
+    #: the instance tree as ``transform.Node``s, each instance's node placed in its parent's by
+    #: its hint as written (``_instance_tree``); the root is ``world``, the factory's top
+    #: level. ``flat.tree.find(path)`` is an instance's node, and ``value.in_(node)`` converts
+    #: between any two of them in one call
+    tree: object = None
     #: 2.0.63, do not populate: the instance paths that are DNP (each with all it holds)
     dnp: set = field(default_factory=set)
     #: 2.1, the buffers: instance path -> "chest" (a Buffer, a Chest<hold>) or "module" (an
@@ -499,7 +499,7 @@ def _shifted(body, shift):
     """A copy of module ``body`` whose instances stand ``shift`` (x0, y0) back: the inside of a
     frame whose top-left is (x0, y0) in the module's own coordinates (5.1, ``box``), laid in the
     frame from (0, 0) that every reader past the elaborator knows. Each moved hint keeps the
-    designer's in ``hints["written"]`` (``_hint_frames``)."""
+    designer's in ``hints["written"]`` (``_instance_tree``)."""
     x0, y0 = shift
     insts = []
     for i in body.insts:
@@ -519,9 +519,8 @@ def _shift_hint(hints, shift):
     at = hints.get("at")
     if at is None:
         return dict(hints, box=tuple(shift))
-    from . import frames
     rot = at[2] if len(at) > 2 and at[2] is not None else 0
-    dx, dy = frames.Rigid(rot).vec(*shift)
+    dx, dy = cells.turn(shift[0], shift[1], rot)
     return dict(hints, at=(at[0] + dx, at[1] + dy, rot), written=hints.get("written", at),
                 box=tuple(shift))
 
@@ -763,7 +762,7 @@ def elaborate(f, modules, cat, name="main", layout=None, sizes=None) -> Flat:
             raise ElabError(src, line, f"dnp {path.replace('/', '.')}: no such instance")
     from . import expand as _expandmod
     _expandmod.origin_hints(flat, cat, final=False)    # 3.0.1: turned about the origin
-    flat.frames = _hint_frames(flat)
+    flat.tree = _instance_tree(flat)
     _beacons(flat, cat)
     _bus_conns(flat, cat)
     _resolve_nets(flat, cat)
@@ -786,7 +785,7 @@ def elaborate(f, modules, cat, name="main", layout=None, sizes=None) -> Flat:
     _auto_gates(flat, cat)
     # 3.0.1: the turned pieces whose frames needed the nets
     flat._origin_notes = _expandmod.origin_hints(flat, cat)
-    flat.frames = _hint_frames(flat)
+    flat.tree = _instance_tree(flat)
     for note in flat._origin_notes:
         where, _, msg = note.partition(": ")
         line = flat.insts[where].line if where in flat.insts else 0
@@ -2301,11 +2300,10 @@ class _Subst:
 
 def _conn_want(flat, bus, keys):
     """Where along ``bus`` (its own x, from its head) a connection's endpoint stands, or None:
-    5.1 (ISOTROPY-AUDIT rule 9) in the bus's own frame (``flat.frames``), at any rot: a sibling
+    in the bus's own node (``flat.tree``), at any rot: a sibling
     in its scope that stands wholly on its staircases' side (its own north, y < 0) is placed by
     its west end in that frame, or by its port's tile; anything else keeps the packed order."""
-    from . import fragments as fragmod, frames
-    world = flat.frames
+    world = flat.tree
     if world is None or not bus.hints or bus.hints.get("at") is None:
         return None
     try:
@@ -2332,16 +2330,16 @@ def _conn_want(flat, bus, keys):
             continue
         sx, sy = inst.hints.get("box") or (0, 0)      # a box module's frame corner (5.1)
         w, h = inst.size if inst.size is not None else (1, 1)
-        b = frames.Box(sx, sy, sx + w, sy + h, fr).in_(me)
-        if b.y1 > 0:
+        b = fr.box(sx, sy, sx + w - 1, sy + h - 1).in_(me).tuple(me)
+        if b[3] >= 0:
             continue                            # not beside the bus on its staircases' side
-        lo = b.x0
+        lo = b[0]
         if inst.size is not None and port is not None:
             k = port.pos
             mx = w // 2 if k is None else k            # scan: the middle cell of a side
             my = h // 2 if k is None else k            # scan: the middle cell of a side
             tx, ty = {"n": (mx, 0), "s": (mx, h - 1), "w": (0, my), "e": (w - 1, my)}[port.side]
-            lo = frames.Tile(sx + tx, sy + ty, fr).in_(me).x
+            lo = fr.cell(sx + tx, sy + ty).in_(me).xy(me)[0]
         got.append(int(lo))
     return min(got) if got else None
 
@@ -2398,29 +2396,30 @@ def _beacon_override(text):
     return int(n)
 
 
-def _hint_frames(flat):
-    """The instance tree as ``frames``, each instance placed in its parent's frame by its hint as
-    written (``hints["origin"]`` where ``expand.origin_hints`` turned it into a corner hint, else
-    ``hints["at"]``: an origin, or a corner that turns in place). An instance with no hint
-    (unplaced, ``@patch``) stands at its parent's origin, as ``expand._origin`` reads it. Needs no
-    fragment and no net, so it can be read before the nets resolve. -> the root (``world``)."""
-    from . import frames
+def _instance_tree(flat):
+    """The instance tree as ``transform.Node``s, each instance placed in its parent's node by
+    its hint as written (``hints["origin"]`` where ``expand.origin_hints`` turned it into a
+    corner hint, else ``hints["at"]``), read as the origin cell and the turn about it
+    (``expand.hint_transform``). An instance with no hint (unplaced, ``@patch``) stands at its
+    parent's origin, as ``expand._origin`` reads it. Needs no fragment and no net, so it can be
+    read before the nets resolve. -> the root (``world``)."""
+    from . import expand, transform
     hints = {}
     for path, inst in flat.insts.items():
         h = inst.hints or {}
-        hints[path] = h.get("written") or h.get("origin") or h.get("at") or (0, 0, 0)
-    return frames.tree(hints)
+        t = expand.hint_transform(h.get("written") or h.get("origin") or h.get("at")
+                                  or (0, 0, 0))
+        hints[path] = (t.x, t.y, t.rot)
+    return transform.tree(hints)
 
 
 def _machine_box(flat, world, path, size):
-    """(x0, y0, x1, y1): the world box of the one machine of instance ``path`` (``size`` its w x h
-    facing north), through the frames of ``_hint_frames``. It turns about its origin, and every
-    turned ancestor turns it about its own."""
-    from . import expand, frames
+    """(x0, y0, x1, y1), first and last cells: the world box of the one machine of instance
+    ``path`` (``size`` its w x h facing north, from its node's cell (0, 0)), through the nodes of
+    ``_instance_tree``. It turns about its origin, and every turned ancestor turns it about its
+    own."""
     me = world.find(path)
-    fp = frames.Footprint.at_tile(frames.Tile(0, 0, me), size[0], size[1])
-    b = fp.box().in_(world)
-    return b.x0, b.y0, b.x1, b.y1
+    return me.box(0, 0, size[0] - 1, size[1] - 1).in_(world).tuple(world)
 
 
 def _beacons(flat, cat):
@@ -2439,7 +2438,7 @@ def _beacons(flat, cat):
     flat.beacons = {}
     _eff, reach, _prof = _beacon_params()
     beacons, crafters = [], []
-    world = flat.frames if flat.frames is not None else _hint_frames(flat)
+    world = flat.tree if flat.tree is not None else _instance_tree(flat)
 
     def group_of(path):
         parts = path.split("/")
@@ -2463,7 +2462,8 @@ def _beacons(flat, cat):
     reached = {}
     for g, (x0, y0, x1, y1), key in crafters:
         got = [mods for bg, (a0, b0, a1, b1), mods in beacons if bg == g and mods and
-               x0 < a1 + reach and x1 > a0 - reach and y0 < b1 + reach and y1 > b0 - reach]
+               x0 < a1 + 1 + reach and x1 + 1 > a0 - reach
+               and y0 < b1 + 1 + reach and y1 + 1 > b0 - reach]
         if got:
             reached[key] = (got, "counted")
     for path, inst in flat.insts.items():
@@ -3735,9 +3735,8 @@ def _child_tiles(flat, cat, path, cache):
         rot = int(hint[2]) % 4 if len(hint) > 2 else 0
         name = child.path.rsplit("/", 1)[-1]
         box = expand._turn_box(own, rot, own)
-        for x in range(box[0], box[2]):
-            for y in range(box[1], box[3]):
-                tiles[(x + hx, y + hy)] = name
+        for x, y in cells.box_cells(box):
+            tiles[(x + hx, y + hy)] = name
         sub = {}
         for key, p in flat.ports.items():
             if p.scope == child.path and p.pos is not None:
@@ -3752,7 +3751,7 @@ def _child_tiles(flat, cat, path, cache):
         if child.module is not None:
             sub.update(_child_tiles(flat, cat, child.path, cache)[1])
         for (qx, qy), key in sub.items():
-            tb = expand._turn_box((qx, qy, qx + 1, qy + 1), rot, own)
+            tb = expand._turn_box((qx, qy, qx, qy), rot, own)
             ports[(tb[0] + hx, tb[1] + hy)] = key
     cache[path] = (tiles, ports)
     return cache[path]

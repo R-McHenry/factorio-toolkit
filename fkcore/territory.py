@@ -247,7 +247,7 @@ def turned_box(at, size):
 
 def turn_tile(px, py, rot, size):
     """Tile (px, py) of a ``size`` frame turned ``rot`` quarter turns clockwise, in the turned
-    frame (``compose.turn`` of the tile's centre, in integers)."""
+    frame (``compose.turn_cell``)."""
     w, h = size
     rot %= 4
     if rot == 0:
@@ -1261,7 +1261,7 @@ def need_of(flat, cat, path):
         frame = _own_frame(flat, child.path, cat, {})
         if frame is None:
             continue
-        w, h = frame[2] - frame[0], frame[3] - frame[1]
+        w, h = cellsmod.box_size(frame)
         area += w * h
         longest = max(longest, max(w, h))
     return area * ROOM, longest
@@ -1521,17 +1521,17 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
                 notes.append(f"skip {path}: the world placer places modules; an instance is laid "
                              "by fk layout on its module")
                 continue
-            w, h = frame[2] - frame[0], frame[3] - frame[1]
+            w, h = cellsmod.box_size(frame)
             if at[2] % 2:
                 w, h = h, w
             blocked.append((at[0], at[1], at[0] + w, at[1] + h))
             continue
         if inst.size is None:
             frame = _own_frame(flat, path, cat, {})
-            if frame is None or frame[2] <= frame[0] or frame[3] <= frame[1]:
+            if frame is None or frame[2] < frame[0] or frame[3] < frame[1]:
                 notes.append(f"skip {path}: a module without a size whose frame is not known")
                 continue
-            size = (int(frame[2] - frame[0]), int(frame[3] - frame[1]))
+            size = tuple(int(v) for v in cellsmod.box_size(frame))
         else:
             size = (int(inst.size[0]), int(inst.size[1]))
         need, min_w = need_of(flat, cat, path)
@@ -1677,15 +1677,20 @@ def territories_path(path):
 
 
 def write_territories(path, built, res):
-    """Each seed's cell as row runs, its position, need and area; the ports' tiles."""
+    """Each seed's cell as row runs, its position, need and area; the ports' tiles. The file
+    holds first and last cells (SPEC G3): ``box`` the scope's, a run a row and its first and
+    last columns; ``"form"`` says so (``hull.FORM``, which ``hull.read_territories`` asks for).
+    A cell's ``at`` is the corner hint the instance is placed by."""
+    from .hull import FORM
     spec = built.spec
-    data = {"design": os.path.basename(path), "scope": built.scope, "box": list(spec.box),
-            "cells": {}}
+    x0, y0, x1, y1 = spec.box                      # the placer's box leaves its far edges out
+    data = {"design": os.path.basename(path), "form": FORM, "scope": built.scope,
+            "box": [x0, y0, x1 - 1, y1 - 1], "cells": {}}
     for i, sd in enumerate(spec.seeds):
         data["cells"][built.paths[i]] = {
             "at": None if res.at[i] is None else list(res.at[i]),
             "size": list(sd.size), "need": sd.need, "min_width": sd.min_width, "area": res.areas[i],
-            "runs": [list(r) for r in res.cells[i]],
+            "runs": [[y, a, b - 1] for y, a, b in res.cells[i]],
             "ports": {sd.ports[pi][0]: list(res.ports[(i, pi)]) for pi in range(len(sd.ports))
                       if (i, pi) in res.ports}}
         if sd.patch:

@@ -1421,8 +1421,8 @@ def _render(p, st, ctx, area):
              if pl.module in changed and pl.factory in s.plots]
     if not plots:
         return "every plot", compose.render(s, p.cat())
-    box = (min(q.x for q in plots), min(q.y for q in plots),
-           max(q.x + q.w for q in plots), max(q.y + q.h for q in plots))
+    box = (min(q.box()[0] for q in plots), min(q.box()[1] for q in plots),
+           max(q.box()[2] + 1 for q in plots), max(q.box()[3] + 1 for q in plots))
     names = sorted(pl.factory for pl in places.values() if pl.module in changed)
     return f"plot{'s' if len(names) > 1 else ''} {', '.join(names)}", compose.render(s, p.cat(), box)
 

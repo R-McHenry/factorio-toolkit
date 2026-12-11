@@ -55,7 +55,7 @@ unknown ground, never generated.
 
 **Frames.** A factory is laid out in its own frame and placed by its plot (``fkcore.compose``):
 :func:`to_frame` / :func:`from_frame` map tiles between the surface and a factory frame (the
-plot offset and rotation; the inverse of ``compose.turn``), and :func:`frame_ground` is the
+plot offset and rotation; the inverse of the plot's placement, ``compose.plot_transform``), and :func:`frame_ground` is the
 terrain as one plot sees it. A rotated plot's frame depends on the factory's size, so the caller
 passes the size of the moment. Pure, stdlib only, except :func:`read` (the game link).
 """
@@ -670,34 +670,17 @@ def frame_size(plot):
 
 
 def from_frame(tile, plot, size):
-    """A factory-frame tile -> the surface tile it lands on (``compose``: the factory of ``size``
-    turned ``plot.rot`` quarter turns clockwise, its turned frame's top-left on the plot origin)."""
-    tx, ty = tile
-    w, h = size
-    r = plot.rot % 4
-    if r == 0:
-        u, v = tx, ty
-    elif r == 1:
-        u, v = h - 1 - ty, tx
-    elif r == 2:
-        u, v = w - 1 - tx, h - 1 - ty
-    else:
-        u, v = ty, w - 1 - tx
-    return u + plot.x, v + plot.y
+    """A factory-frame cell -> the surface cell it lands on (``compose.plot_transform``: the
+    plot's own placement, or for a frame of another ``size`` its turn with its first cell on
+    the plot's)."""
+    from .compose import plot_transform
+    return plot_transform(plot, size).cell(tile[0], tile[1])
 
 
 def to_frame(tile, plot, size):
-    """A surface tile -> the factory-frame tile on it (the inverse of :func:`from_frame`)."""
-    u, v = tile[0] - plot.x, tile[1] - plot.y
-    w, h = size
-    r = plot.rot % 4
-    if r == 0:
-        return u, v
-    if r == 1:
-        return v, h - 1 - u
-    if r == 2:
-        return w - 1 - u, h - 1 - v
-    return w - 1 - v, u
+    """A surface cell -> the factory-frame cell on it (the inverse of :func:`from_frame`)."""
+    from .compose import plot_transform
+    return plot_transform(plot, size).inverse().cell(tile[0], tile[1])
 
 
 @dataclass

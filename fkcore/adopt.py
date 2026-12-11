@@ -51,7 +51,7 @@ def adopt(lay, plot, things, net, cat, marks=None):
         attrs = {"net": net}
         if t.get("ug"):
             attrs["ug"] = _UG.get(t["ug"], t["ug"])
-        e = lay.put(f"~{net}/a{k}", t["name"], t["x"] - plot.x, t["y"] - plot.y,
+        e = lay.put(f"~{net}/a{k}", t["name"], *plot.transform().inverse().cell(t["x"], t["y"]),
                     int(t.get("direction") or 0), attrs)
         keys.append(e.key)
         k += 1

@@ -1298,11 +1298,12 @@ def fit(sz, places, cat):
                 continue
             box = fr.box
             x0, y0, x1, y1 = box
-            what = (f"n={r.n} ({_auto(r)}) makes it {_n(x1 - x0)}x{_n(y1 - y0)} at "
+            what = (f"n={r.n} ({_auto(r)}) makes it {_n(x1 - x0 + 1)}x{_n(y1 - y0 + 1)} at "
                     f"{at(r.path, box)}")
-            if room is not None and (x0 < 0 or y0 < 0 or x1 > room[0] or y1 > room[1]):
-                past = [f"x to {_n(x1)}" if x1 > room[0] else "",
-                        f"y to {_n(y1)}" if y1 > room[1] else "",
+            # the box is the frame's first and last cells; the plot's are 0 .. room - 1
+            if room is not None and (x0 < 0 or y0 < 0 or x1 >= room[0] or y1 >= room[1]):
+                past = [f"x to {_n(x1)}" if x1 >= room[0] else "",
+                        f"y to {_n(y1)}" if y1 >= room[1] else "",
                         "a negative corner" if x0 < 0 or y0 < 0 else ""]
                 checks.append(Check("does-not-fit", f"{f} {r.path}",
                                     f"{what}: it runs past plot {f} ({room[0]}x{room[1]} in the "

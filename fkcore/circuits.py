@@ -1529,7 +1529,6 @@ class _Layer:
         net of it failed (the hull is only settled for a unit with no failed net), so the port
         pole, and the hop pole it then needed, came and went between builds."""
         from . import expand, hull
-        from .compose import turn_cell
         p = self.flat.wire_ports[key]
         inst = self.flat.insts.get(p.scope)
         rec = getattr(self.lay, "insts", {}).get(p.scope)
@@ -1542,8 +1541,7 @@ class _Layer:
             tx, ty, _out = expand._port_tile(p, frame)
         except Exception:
             return None
-        x, y = turn_cell(tx, ty, rec.rot, tuple(inst.size))
-        return x + int(rec.x), y + int(rec.y)
+        return rec.transform().cell(tx, ty)
 
     def through_port(self, w, a, b, colour, net):
         """A wire from ``a`` to ``b`` too long for one span, where one end is inside a module

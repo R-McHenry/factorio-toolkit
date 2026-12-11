@@ -130,16 +130,15 @@ def kinds_text(names, order=()):
 
 # -- the world's grid (P1) ------------------------------------------------------------------------
 def point_to_frame(x, y, plot, size=None):
-    """A surface cell -> the factory frame's cell under it (``compose.unturn_cell`` less the
-    plot's origin). 5.1: the turn is about the plot's own frame (``compose.plot_frame``);
-    ``size`` is ignored, kept for old callers. A fraction is an error (a game position comes in
-    by ``cells.cell_of`` first)."""
-    from .compose import plot_frame, unturn_cell
+    """A surface cell -> the factory frame's cell under it (the inverse of the plot's
+    placement, ``compose.plot_transform``); ``size`` is ignored, kept for old callers. A
+    fraction is an error (a game position comes in by ``cells.cell_of`` first)."""
+    from .compose import plot_transform
     if x != int(x) or y != int(y):
         raise ValueError(f"point_to_frame: {x},{y} is not a cell (cells.cell_of takes a game "
                          "position to the cell under it)")
     x, y = int(x), int(y)
-    return tuple(unturn_cell(x - plot.x, y - plot.y, plot.rot, plot_frame(plot)))
+    return tuple(plot_transform(plot).inverse().cell(x, y))
 
 
 def _pole_to_frame(cat, name, gx, gy, plot):

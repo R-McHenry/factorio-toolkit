@@ -715,10 +715,10 @@ def _rigid_shapes(flat, path, cat, scope):
     that top-left stands). None when its frame is unknown or empty."""
     from .expand import _own_frame
     frame = _own_frame(flat, path, cat, {})
-    if frame is None or frame[2] <= frame[0] or frame[3] <= frame[1]:
+    if frame is None or frame[2] < frame[0] or frame[3] < frame[1]:
         return None, None
     fx, fy = int(frame[0]), int(frame[1])
-    size = (int(frame[2]) - fx, int(frame[3]) - fy)
+    size = cells.box_size(frame)
     attaches = [(x - fx, y - fy, d, side, net)
                 for x, y, d, side, net in _child_attaches(flat, path, cat, scope)]
     shapes, meta = [], []
@@ -763,8 +763,8 @@ def _placed_map(flat, cat, path, frames):
             return None
 
     def land(tx, ty):
-        # the cell as the placement frames hold a box: its far edges one past it
-        box = (tx, ty, tx + 1, ty + 1)
+        # the cell as a box of one cell
+        box = (tx, ty, tx, ty)
         for i in range(len(parts), 0, -1):
             mod = "/".join(parts[:i])
             mx, my, mr = flat.insts[mod].hints["at"]
@@ -969,7 +969,7 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
         if own is not None and not own.is_box:
             # 41-hull: inside a polygon frame, what the box holds outside the shape is the
             # parent's ground: blocked for the layout
-            inner = own.clip(box).tiles()  # scan: a Frame's cells
+            inner = own.clip((0, 0, int(w) - 1, int(h) - 1)).tiles()  # scan: a Frame's cells
             blocked = sorted(set(inner) ^ {(x, y) for y in range(int(h)) for x in range(int(w))})
             box_from = f"the shape of {module} ({own.area} tiles in its {int(w)}x{int(h)} box)"
         if ground is not None:

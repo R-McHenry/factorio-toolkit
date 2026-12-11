@@ -128,7 +128,7 @@ def _surface(cat, a):
     main = fkp.load(os.path.join(game, "main.fkp"))
     main.name = "main"
     w, h = main.size
-    lay = fkp.loads(f"fkp 2 surface lab\nplot main at {a.plot[0]},{a.plot[1]} rot 0 size {w}x{h}\n")
+    lay = fkp.loads(f"fkp 2 surface lab\nplot main origin {a.plot[0]},{a.plot[1]} rot 0 size {w}x{h}\n")
     flat = elaborate_file(os.path.join(game, "main.fk"), cat)
     nets = {f"main/{n}": net.items for n, net in flat.nets.items()}
     return lay, main, compose.compose(lay, {"main": main}, cat), nets, lay.plots["main"].box()
