@@ -117,6 +117,10 @@ an instance's name where the instance owns one holder on that net in that role (
   boundary, of each item the port carries. It is the figure of both of the port's rows, the one on
   the net inside the module and the one on the net outside. A figure on the end in the net's line
   is that row's alone and takes the place of the port's there. Nothing reconciles the two sides.
+  `port o : out iron-gear-wheel @(9, 2, e) intermittent` marks both of the port's rows owed
+  joining only (`basis` `intermittent`, `why` "written on the port"); the word in the net's line
+  on that end, or a `rate=` there, takes its place for that row as a figure does. `rate=` and
+  `intermittent` together on one port is a syntax error.
 - On a chest, a lab or a pump, as before (`Chest<provider, rate=1/s>`).
 
 **Where a figure comes from.**
@@ -140,7 +144,7 @@ an instance's name where the instance owns one holder on that net in that role (
 
 **Owed connection only** (`intermittent` true, `rate` None):
 
-- `intermittent`: the designer wrote the word.
+- `intermittent`: the designer wrote the word, on the end or on the port.
 - `unrated`: a consumer with no figure that shares its net with other consumers (SPEC A9). Found
   as `unrated-end`.
 - `idle`: nothing to be owed. `duty=0`; or no end across the net is owed a rate; or neither side

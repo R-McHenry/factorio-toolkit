@@ -219,6 +219,7 @@ class PortInst:
     shape: list | None = None  # 41-hull: the module's frame as a polygon, None for a box
     rate: float | None = None  # SPEC A5: `rate=` on the port, what crosses the boundary
     cell: tuple | None = None  # the pinned cell as written, in the module's own frame
+    intermittent: bool = False  # SPEC A6: `intermittent` on the port, joined and owed no rate
 
     def at(self, lane=None):
         """The port's place as the source writes it: ``@(x, y, side)``, or ``@side``."""
@@ -931,7 +932,8 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
                                    size=mod.size, line=p.line, src=src, lane=p.lane,
                                    right=None if p.right is None else list(p.right),
                                    shape=_module_shape(flat, mod, src),
-                                   rate=getattr(p, "rate", None), cell=getattr(p, "cell", None))
+                                   rate=getattr(p, "rate", None), cell=getattr(p, "cell", None),
+                                   intermittent=getattr(p, "intermittent", False))
         # a conduit: makes and takes every item on either lane at no rate of its own (rates._pools
         # joins the two nets that name it into one pool), so a crossing net meets itself here
         flat.machines[key] = Machine(key, prefix, "Port", "pipe" if fluid else "transport-belt",

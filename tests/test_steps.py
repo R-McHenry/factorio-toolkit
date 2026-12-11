@@ -574,6 +574,60 @@ class EveryEndHasAFigure(_Asks):
         self.assertEqual(t.checks, [])
         self.shape(self.read(self.BASE + "net gw: g -> a intermittent, c\n", "s"), t)
 
+    #: a module with a port in and a port out (RateOnAnyEnd.PORTS); %s after each port's side
+    PORTS = RateOnAnyEnd.PORTS
+
+    def test_a_port_marked_intermittent_is_owed_joining_only(self):
+        # SPEC A6: any connection may be marked, a port too (A5: the port has its own figure)
+        text = self.PORTS % ("", " intermittent", "")
+        t = self.table(text)
+        for net, role in (("c/q", "consumer"), ("gw", "driver")):
+            r = t.end(net, "c/o", role)
+            self.assertEqual((r.kind, r.rate, r.intermittent, r.stated, r.basis, r.why),
+                             ("port", None, True, True, "intermittent", "written on the port"),
+                             net)
+        # the other ends are worked with it not drawing: nothing across either net is owed a
+        # rate, so the machine's make and the chest's take are owed connection only too
+        self.assertEqual(t.end("c/q", "c/a", "driver").basis, "idle")
+        self.assertEqual(t.end("gw", "out", "consumer").basis, "idle")
+        self.assertIsNone(t.nets["gw"].total)
+        # the plates' side is as before
+        self.assertEqual(t.end("fe", "c/i", "consumer").basis, "net")
+        self.assertEqual(t.checks, [])
+        self.shape(self.read(text, "s"), t)
+
+    def test_a_word_on_the_end_takes_the_ports_place(self):
+        # SPEC A5, A6: the figure on the end in the net's line is that row's alone
+        t = self.table(self.PORTS % (" intermittent", "", " rate=0.3/s"))
+        self.assertEqual((t.end("fe", "c/i", "consumer").rate,
+                          t.end("fe", "c/i", "consumer").basis), (0.3, "stated"))
+        self.assertEqual(t.end("c/p", "c/i", "driver").basis, "intermittent")
+
+    def test_rate_and_intermittent_on_one_port_is_an_error(self):
+        path = os.path.join(self.dir, "bad.fk")
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(self.PORTS % (" rate=1/s intermittent", "", ""))
+        net = steps.elaborate([steps.Module("bad", "bad", path)], CAT)
+        text = " ".join(str(c) for c in net.checks)
+        self.assertIn("port i: rate= says what crosses the port", text)
+        self.assertIn("write one of them", text)
+
+    def test_the_judge_owes_an_intermittent_port_joining_only(self):
+        # SPEC A6 through the judge: the port's rows are asked nothing and graded on nothing;
+        # the net's other rows are owed their figures with it not drawing
+        text = self.PORTS % (" intermittent", "", "")
+        flat = self.read(text)
+        mods = [steps.Module("t", "t", os.path.join(self.dir, "t.fk"))]
+        lay = steps.place({"t": flat}, mods, CAT).layouts["t"]
+        r = steps.route(flat, lay, CAT)
+        table = steps.asks(flat, CAT)
+        j = steps.judge(flat, r.layout, CAT, table, failed=dict(r.failed))
+        rows = [x for x in j.rows if x.end == "c/i"]
+        self.assertEqual(len(rows), 2)
+        for x in rows:
+            self.assertEqual((x.asked, x.met), (None, None), x)
+        self.assertEqual(j.nets["fe"].asked, None)
+
     def test_a_consumer_alone_on_its_net_is_owed_the_supply(self):
         # SPEC P1
         t = self.table(self.BASE + "net gw: g -> a\n")

@@ -517,6 +517,7 @@ class Port:
     right: list | None = None  # the right lane's items: the port is the pair ``A | B``
     rate: float | None = None  # SPEC A5, `rate=RATE`: what crosses the boundary, of each item
     cell: tuple | None = None  # the pinned port's cell as written, ``@(x, y, side)``
+    intermittent: bool = False  # SPEC A6, `intermittent`: joined and owed no rate
 
     @property
     def all_items(self):
@@ -911,16 +912,27 @@ class _P:
         tok, side, pos, lane, cell = self.port_edge(mod, name)
         if right is not None and lane is not None:
             self.err(f"port {name}: a pair is both lanes, so drop the {lane}", tok)
-        rate = None
-        if (self.peek().text == "rate" and self.peek().line == tok.line
-                and self.peek(1).text == "="):
-            # SPEC A5: what crosses the boundary here, of each item the port carries
-            at = self.next()
-            self.next()
-            rate = float(self.rate())
-            if rate <= 0:
-                self.err(f"port {name} rate={rate:g}: a port's rate is above zero", at)
-        return Port(name, direction, left, side, pos, line, lane, right, rate, cell)
+        rate, intermittent = None, False
+        while self.peek().line == tok.line and self.peek().kind == "word":
+            if self.peek().text == "rate" and self.peek(1).text == "=":
+                # SPEC A5: what crosses the boundary here, of each item the port carries
+                at = self.next()
+                self.next()
+                rate = float(self.rate())
+                if rate <= 0:
+                    self.err(f"port {name} rate={rate:g}: a port's rate is above zero; a port "
+                             "that is joined and owed no rate is `intermittent`", at)
+            elif self.peek().text == "intermittent":
+                # SPEC A6: the port is owed joining only
+                self.next()
+                intermittent = True
+            else:
+                break
+        if rate is not None and intermittent:
+            self.err(f"port {name}: rate= says what crosses the port and intermittent that "
+                     "nothing is owed across it: write one of them", tok)
+        return Port(name, direction, left, side, pos, line, lane, right, rate, cell,
+                    intermittent)
 
     def port_edge(self, mod, name, lanes=True):
         """A port's place after its items: ``@SIDE[L|R]`` (the build chooses the cell) or the

@@ -195,7 +195,7 @@ ASK_DIGITS = 9
 #:   recipe    the machine's need or make at full speed with its modules and beacons, times duty=
 #:   net       an end with no bound of its own: the net's supply (a consumer) or need (a driver)
 #: and for an end owed connection only (``ASK_IDLE``; ``rate`` None, ``intermittent`` true):
-#:   intermittent  the designer wrote the word on the end
+#:   intermittent  the designer wrote the word on the end, or on the port
 #:   unrated   an unrated consumer that shares its net with other consumers (SPEC A9)
 #:   idle      nothing to be owed: duty 0, or nothing across the net is owed a rate
 ASK_BASES = ("stated", "recipe", "net", "intermittent", "unrated", "idle")
@@ -1427,6 +1427,8 @@ def _own_figure(flat, net, role, key, item, roles=None):
     if m is None:
         return None, "idle", False, "no machine of that key"
     if port is not None:
+        if getattr(port, "intermittent", False):
+            return None, "intermittent", True, "written on the port"
         if getattr(port, "rate", None) is not None:
             return port.rate, "stated", True, ""
         # a port of an instance inside another with no net on its outer side joins nothing:
