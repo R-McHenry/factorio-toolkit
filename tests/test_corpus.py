@@ -290,7 +290,7 @@ class RoundsTest(unittest.TestCase):
 
     def test_rounds_file(self):
         rounds = corpus.load_rounds()
-        self.assertEqual([r["n"] for r in rounds], [1, 2, 3, 4])
+        self.assertEqual([r["n"] for r in rounds], [1, 2, 3, 4, 5])
         efforts = [(r.get("ladder") or {}).get("effort", 0) for r in rounds]
         self.assertEqual(efforts, sorted(efforts))
         for r in rounds:              # each round is a whole build: route, hands, tier
@@ -340,7 +340,7 @@ class RoundsTest(unittest.TestCase):
         import io
         with contextlib.redirect_stdout(io.StringIO()):
             rows = corpus.run_rounds(e, CAT, corpus.load_rounds(), all_rounds=True)
-        self.assertEqual([r["round"] for r in rows], [1, 2, 3, 4])
+        self.assertEqual([r["round"] for r in rows], [1, 2, 3, 4, 5])
         from fkcore import route
         import inspect
         # a round whose effective settings equal an earlier one's is reported as that round

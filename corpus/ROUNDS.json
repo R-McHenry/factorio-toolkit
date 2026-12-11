@@ -1,5 +1,5 @@
 {
- "note": "SPEC C6 (Rory 12-07): the corpus is routed in rounds of increasing effort; a design passes at the first round that meets its asks. Each round's keys apply only where the checked-out toolkit takes them: route keywords by route_layout's signature (main: m2m), ladder by route_layout(ladders=) (the router branch). Proposed by the lead 12-07; change here, not in code. 12-08: each round is a whole build as fkcore/default_build.py runs it (route, hands, tier, power, then the judge), not the route step alone; hands and tier per round below. 12-08 (Rory): the router no longer climbs, so a round is its settings: the hands and belts it allows. The ladder keys (lanes, branch, ground auto, width, tier, effort) went with the climb; a round's `ladder` may be the words of route --settings.",
+ "note": "SPEC C6 (Rory 12-07): the corpus is routed in rounds of increasing effort; a design passes at the first round that meets its asks. Each round's keys apply only where the checked-out toolkit takes them: route keywords by route_layout's signature (main: m2m), ladder by route_layout(ladders=) (the router branch). Proposed by the lead 12-07; change here, not in code. 12-08: each round is a whole build as fkcore/default_build.py runs it (route, hands, tier, power, then the judge), not the route step alone; hands and tier per round below. 12-08 (Rory): the router no longer climbs, so a round is its settings: the hands and belts it allows. The ladder keys (lanes, branch, ground auto, width, tier, effort) went with the climb; a round's `ladder` may be the words of route --settings. 12-11: round 5 adds turbo belts (30/s a lane, 60/s a belt), the top tier the oracle's game builds: a one-lane net asked above 22.5/s or a one-belt net above 45/s is carried by no earlier round.",
  "rounds": [
   {
    "n": 1,
@@ -78,6 +78,30 @@
      "yellow",
      "red",
      "blue"
+    ],
+    "every": true
+   }
+  },
+  {
+   "n": 5,
+   "name": "+ turbo belts",
+   "route": {},
+   "ladder": null,
+   "hands": {
+    "mode": "maximize",
+    "allow": [
+     "inserter",
+     "fast-inserter",
+     "bulk-inserter"
+    ]
+   },
+   "tier": {
+    "mode": "maximize",
+    "allow": [
+     "yellow",
+     "red",
+     "blue",
+     "turbo"
     ],
     "every": true
    }
