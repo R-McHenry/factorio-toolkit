@@ -1,8 +1,8 @@
 fkp 2 factory gears
 size 41x28
-inst box Chest provider=true at 40,26 rot 0 sig c724e6c441
-inst gears AsmRow n=1 recipe=iron-gear-wheel at 30,20 rot 0 sig a0ada23e2d
-inst inbox Chest item=iron-plate rate=0.5 requester=true at 10,24 rot 0 sig 61565a40ca
+inst box Chest provider=true origin 40,26 rot 0 sig c724e6c441
+inst gears AsmRow n=1 recipe=iron-gear-wheel origin 30,20 rot 0 sig a0ada23e2d
+inst inbox Chest item=iron-plate rate=0.5 requester=true origin 10,24 rot 0 sig 61565a40ca
 cover power power pole=medium-electric-pole
 e box/c0 passive-provider-chest 40,26 role=provider
 e gears/f0 fast-inserter 30,21 N net=plates_in

@@ -1,30 +1,30 @@
 fkp 2 factory south
 size 79x44
-inst box Chest provider=true at 50,16 rot 0 sig c724e6c441
-inst cb Assembler duty=0.2 inserter=inserter recipe=electronic-circuit at 53,19 rot 0 sig 3089bb2673
-inst coal Chest item=coal rate=0.9 requester=true at 40,31 rot 0 sig 61565a40ca
-inst copper/box Chest limit=8 provider=true at 64,7 rot 0 sig c724e6c441
-inst copper/coal Chest item=coal rate=0.3 requester=true at 78,7 rot 0 sig 61565a40ca
-inst copper/ore MinerRow drill=burner-mining-drill fuel=coal inserter=inserter n=4 resource=copper-ore at 66,18 rot 0 sig ce2fc61736
-inst copper/smelt SmelterRow inserter=inserter n=4 recipe=copper-plate at 66,9 rot 0 sig c6910098ab
-inst febox Chest limit=4 provider=true at 37,24 rot 0 sig c724e6c441
-inst ga Assembler duty=0.2 inserter=inserter recipe=iron-gear-wheel at 45,8 rot 0 sig 3f9747f521
-inst gc Assembler duty=0.2 inserter=inserter recipe=iron-gear-wheel at 46,11 rot 0 sig 3f9747f521
-inst gx Assembler duty=0.2 inserter=inserter recipe=iron-gear-wheel at 45,18 rot 0 sig 3f9747f521
-inst ins2 Assembler duty=0.2 inserter=inserter keep=100 recipe=inserter at 46,15 rot 0 sig 98ad29fcda
-inst iore MinerRow n=16 resource=iron-ore at 32,33 rot 0 sig 3c4f2b3969
-inst ism SmelterArray n=24 recipe=iron-plate at 25,4 rot 0 sig 864f56f29d
-inst kb Assembler duty=0.2 inserter=inserter recipe=copper-cable at 57,19 rot 0 sig 3f9747f521
-inst pole Assembler duty=0.2 inserter=inserter keep=50 recipe=medium-electric-pole at 57,23 rot 0 sig 98ad29fcda
-inst pw Chest plain=true at 44,43 rot 0 sig 62b8047039
-inst r2 Literal file=relay.json at 54,7 rot 0 sig f3275aa1c9
-inst sp Assembler duty=0.2 inserter=inserter keep=20 recipe=splitter at 52,15 rot 0 sig 98ad29fcda
-inst stbox Chest limit=2 provider=true at 58,27 rot 0 sig 653f62b678
-inst steel SmelterRow inserter=inserter n=4 recipe=steel-plate at 42,24 rot 2 sig c6910098ab
-inst stk Assembler duty=0.2 inserter=inserter recipe=iron-stick at 53,23 rot 0 sig 3f9747f521
-inst yb Assembler duty=0.2 inserter=inserter recipe=transport-belt at 49,8 rot 0 sig 3089bb2673
-inst yb3 Assembler duty=0.2 inserter=inserter keep=200 recipe=transport-belt at 49,18 rot 0 sig 3089bb2673
-inst yu Assembler duty=0.2 inserter=inserter keep=50 recipe=underground-belt at 49,12 rot 0 sig 3089bb2673
+inst box Chest provider=true origin 50,16 rot 0 sig c724e6c441
+inst cb Assembler duty=0.2 inserter=inserter recipe=electronic-circuit origin 53,19 rot 0 sig 3089bb2673
+inst coal Chest item=coal rate=0.9 requester=true origin 40,31 rot 0 sig 61565a40ca
+inst copper/box Chest limit=8 provider=true origin 64,7 rot 0 sig c724e6c441
+inst copper/coal Chest item=coal rate=0.3 requester=true origin 78,7 rot 0 sig 61565a40ca
+inst copper/ore MinerRow drill=burner-mining-drill fuel=coal inserter=inserter n=4 resource=copper-ore origin 66,18 rot 0 sig ce2fc61736
+inst copper/smelt SmelterRow inserter=inserter n=4 recipe=copper-plate origin 66,9 rot 0 sig c6910098ab
+inst febox Chest limit=4 provider=true origin 37,24 rot 0 sig c724e6c441
+inst ga Assembler duty=0.2 inserter=inserter recipe=iron-gear-wheel origin 45,8 rot 0 sig 3f9747f521
+inst gc Assembler duty=0.2 inserter=inserter recipe=iron-gear-wheel origin 46,11 rot 0 sig 3f9747f521
+inst gx Assembler duty=0.2 inserter=inserter recipe=iron-gear-wheel origin 45,18 rot 0 sig 3f9747f521
+inst ins2 Assembler duty=0.2 inserter=inserter keep=100 recipe=inserter origin 46,15 rot 0 sig 98ad29fcda
+inst iore MinerRow n=16 resource=iron-ore origin 32,33 rot 0 sig 3c4f2b3969
+inst ism SmelterArray n=24 recipe=iron-plate origin 25,4 rot 0 sig 864f56f29d
+inst kb Assembler duty=0.2 inserter=inserter recipe=copper-cable origin 57,19 rot 0 sig 3f9747f521
+inst pole Assembler duty=0.2 inserter=inserter keep=50 recipe=medium-electric-pole origin 57,23 rot 0 sig 98ad29fcda
+inst pw Chest plain=true origin 44,43 rot 0 sig 62b8047039
+inst r2 Literal file=relay.json origin 54,7 rot 0 sig f3275aa1c9
+inst sp Assembler duty=0.2 inserter=inserter keep=20 recipe=splitter origin 52,15 rot 0 sig 98ad29fcda
+inst stbox Chest limit=2 provider=true origin 58,27 rot 0 sig 653f62b678
+inst steel SmelterRow inserter=inserter n=4 recipe=steel-plate origin 49,30 rot 2 sig c6910098ab
+inst stk Assembler duty=0.2 inserter=inserter recipe=iron-stick origin 53,23 rot 0 sig 3f9747f521
+inst yb Assembler duty=0.2 inserter=inserter recipe=transport-belt origin 49,8 rot 0 sig 3089bb2673
+inst yb3 Assembler duty=0.2 inserter=inserter keep=200 recipe=transport-belt origin 49,18 rot 0 sig 3089bb2673
+inst yu Assembler duty=0.2 inserter=inserter keep=50 recipe=underground-belt origin 49,12 rot 0 sig 3089bb2673
 cover power power pole=medium-electric-pole
 e box/c0 passive-provider-chest 50,16 role=provider
 e cb/m0 assembling-machine-1 54,20 recipe=electronic-circuit

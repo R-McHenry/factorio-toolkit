@@ -1,280 +1,280 @@
 fkp 2 factory bay_grnbay
 size 108x132
-inst bay_grnbay Bay_grnbay at 4,4 rot 0 sig cc70cc5d52
-inst bay_grnbay/c1 GrnChain at 8,5 rot 0 sig b31b83abe6
-inst bay_grnbay/c1/cu/0 FurnB ore=copper-ore plate=copper-plate at 38,37 rot 0 sig b5b8bc0100
-inst bay_grnbay/c1/cu/0/b Beacon at 38,37 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/cu/0/f EFurn recipe=copper-plate at 43,37 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/cu/1 FurnB ore=copper-ore plate=copper-plate at 38,34 rot 0 sig d6fdc647f7
-inst bay_grnbay/c1/cu/1/b Beacon at 38,34 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/cu/1/f EFurn recipe=copper-plate at 43,34 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/cu/2 FurnB ore=copper-ore plate=copper-plate at 38,31 rot 0 sig 67397a59df
-inst bay_grnbay/c1/cu/2/b Beacon at 38,31 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/cu/2/f EFurn recipe=copper-plate at 43,31 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/cu/3 FurnB ore=copper-ore plate=copper-plate at 38,28 rot 0 sig 5d68c17b65
-inst bay_grnbay/c1/cu/3/b Beacon at 38,28 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/cu/3/f EFurn recipe=copper-plate at 43,28 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/cu/4 FurnB ore=copper-ore plate=copper-plate at 38,25 rot 0 sig 72623f7289
-inst bay_grnbay/c1/cu/4/b Beacon at 38,25 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/cu/4/f EFurn recipe=copper-plate at 43,25 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe1/0 FurnB ore=iron-ore plate=iron-plate at 8,37 rot 0 sig d573df1452
-inst bay_grnbay/c1/fe1/0/b Beacon at 8,37 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe1/0/f EFurn recipe=iron-plate at 13,37 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe1/1 FurnB ore=iron-ore plate=iron-plate at 8,34 rot 0 sig 6d1301686a
-inst bay_grnbay/c1/fe1/1/b Beacon at 8,34 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe1/1/f EFurn recipe=iron-plate at 13,34 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe1/2 FurnB ore=iron-ore plate=iron-plate at 8,31 rot 0 sig 39efe626b7
-inst bay_grnbay/c1/fe1/2/b Beacon at 8,31 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe1/2/f EFurn recipe=iron-plate at 13,31 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe1/3 FurnB ore=iron-ore plate=iron-plate at 8,28 rot 0 sig f730dfb565
-inst bay_grnbay/c1/fe1/3/b Beacon at 8,28 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe1/3/f EFurn recipe=iron-plate at 13,28 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe2/0 FurnB ore=iron-ore plate=iron-plate at 18,37 rot 0 sig 10cfeeb32d
-inst bay_grnbay/c1/fe2/0/b Beacon at 18,37 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe2/0/f EFurn recipe=iron-plate at 23,37 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe2/1 FurnB ore=iron-ore plate=iron-plate at 18,34 rot 0 sig 52adaccecc
-inst bay_grnbay/c1/fe2/1/b Beacon at 18,34 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe2/1/f EFurn recipe=iron-plate at 23,34 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe2/2 FurnB ore=iron-ore plate=iron-plate at 18,31 rot 0 sig 8c06ba9869
-inst bay_grnbay/c1/fe2/2/b Beacon at 18,31 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe2/2/f EFurn recipe=iron-plate at 23,31 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe2/3 FurnB ore=iron-ore plate=iron-plate at 18,28 rot 0 sig 7bc9644d26
-inst bay_grnbay/c1/fe2/3/b Beacon at 18,28 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe2/3/f EFurn recipe=iron-plate at 23,28 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe2/4 FurnB ore=iron-ore plate=iron-plate at 18,25 rot 0 sig 17836e3a4f
-inst bay_grnbay/c1/fe2/4/b Beacon at 18,25 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe2/4/f EFurn recipe=iron-plate at 23,25 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe2/5 FurnB ore=iron-ore plate=iron-plate at 18,22 rot 0 sig cab04e6fee
-inst bay_grnbay/c1/fe2/5/b Beacon at 18,22 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe2/5/f EFurn recipe=iron-plate at 23,22 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe2/6 FurnB ore=iron-ore plate=iron-plate at 18,19 rot 0 sig e50d6fb79e
-inst bay_grnbay/c1/fe2/6/b Beacon at 18,19 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe2/6/f EFurn recipe=iron-plate at 23,19 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe2/7 FurnB ore=iron-ore plate=iron-plate at 18,16 rot 0 sig 769eedc118
-inst bay_grnbay/c1/fe2/7/b Beacon at 18,16 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe2/7/f EFurn recipe=iron-plate at 23,16 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe3/0 FurnB ore=iron-ore plate=iron-plate at 28,37 rot 0 sig dd7506539d
-inst bay_grnbay/c1/fe3/0/b Beacon at 28,37 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe3/0/f EFurn recipe=iron-plate at 33,37 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe3/1 FurnB ore=iron-ore plate=iron-plate at 28,34 rot 0 sig 88c62fac86
-inst bay_grnbay/c1/fe3/1/b Beacon at 28,34 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe3/1/f EFurn recipe=iron-plate at 33,34 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe3/2 FurnB ore=iron-ore plate=iron-plate at 28,31 rot 0 sig c37a154a07
-inst bay_grnbay/c1/fe3/2/b Beacon at 28,31 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe3/2/f EFurn recipe=iron-plate at 33,31 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe3/3 FurnB ore=iron-ore plate=iron-plate at 28,28 rot 0 sig c4cf550ae9
-inst bay_grnbay/c1/fe3/3/b Beacon at 28,28 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe3/3/f EFurn recipe=iron-plate at 33,28 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe3/4 FurnB ore=iron-ore plate=iron-plate at 28,25 rot 0 sig 3ccc63b0e8
-inst bay_grnbay/c1/fe3/4/b Beacon at 28,25 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe3/4/f EFurn recipe=iron-plate at 33,25 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/fe3/5 FurnB ore=iron-ore plate=iron-plate at 28,22 rot 0 sig 533fa55180
-inst bay_grnbay/c1/fe3/5/b Beacon at 28,22 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/fe3/5/f EFurn recipe=iron-plate at 33,22 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c1/gr/0 GreenB at 48,33 rot 0 sig 81171d6fef
-inst bay_grnbay/c1/gr/0/b1 Beacon at 48,33 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/gr/0/b2 Beacon at 48,36 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/gr/0/c Asm3 recipe=copper-cable at 53,33 rot 0 sig 3bd947971b
-inst bay_grnbay/c1/gr/0/g Asm3 recipe=electronic-circuit at 53,37 rot 0 sig 36d44730b6
-inst bay_grnbay/c1/gr/1 GreenB at 48,26 rot 0 sig 6756974929
-inst bay_grnbay/c1/gr/1/b1 Beacon at 48,26 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/gr/1/b2 Beacon at 48,29 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/gr/1/c Asm3 recipe=copper-cable at 53,26 rot 0 sig 3bd947971b
-inst bay_grnbay/c1/gr/1/g Asm3 recipe=electronic-circuit at 53,30 rot 0 sig 36d44730b6
-inst bay_grnbay/c1/ins/0 InsB at 58,33 rot 0 sig 96b296602d
-inst bay_grnbay/c1/ins/0/b1 Beacon at 58,33 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/ins/0/b2 Beacon at 58,36 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/ins/0/g Asm3 recipe=iron-gear-wheel at 63,33 rot 0 sig 3bd947971b
-inst bay_grnbay/c1/ins/0/i Asm3 recipe=inserter at 63,37 rot 0 sig 36d44730b6
-inst bay_grnbay/c1/ins/1 InsB at 58,26 rot 0 sig dd2ea3195e
-inst bay_grnbay/c1/ins/1/b1 Beacon at 58,26 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/ins/1/b2 Beacon at 58,29 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/ins/1/g Asm3 recipe=iron-gear-wheel at 63,26 rot 0 sig 3bd947971b
-inst bay_grnbay/c1/ins/1/i Asm3 recipe=inserter at 63,30 rot 0 sig 36d44730b6
-inst bay_grnbay/c1/s1/0 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,36 rot 0 sig 50c5666c09
-inst bay_grnbay/c1/s1/0/b Beacon at 78,36 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s1/0/u Asm3 recipe=logistic-science-pack at 83,36 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s1/1 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,32 rot 0 sig 8c21422275
-inst bay_grnbay/c1/s1/1/b Beacon at 78,32 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s1/1/u Asm3 recipe=logistic-science-pack at 83,32 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s1/2 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,28 rot 0 sig 6fceb14076
-inst bay_grnbay/c1/s1/2/b Beacon at 78,28 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s1/2/u Asm3 recipe=logistic-science-pack at 83,28 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s1/3 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,24 rot 0 sig 4e288a451b
-inst bay_grnbay/c1/s1/3/b Beacon at 78,24 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s1/3/u Asm3 recipe=logistic-science-pack at 83,24 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s1/4 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,20 rot 0 sig 12e29d9449
-inst bay_grnbay/c1/s1/4/b Beacon at 78,20 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s1/4/u Asm3 recipe=logistic-science-pack at 83,20 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s1/5 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,16 rot 0 sig c0cb17b312
-inst bay_grnbay/c1/s1/5/b Beacon at 78,16 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s1/5/u Asm3 recipe=logistic-science-pack at 83,16 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s1/6 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,12 rot 0 sig 567ad9025c
-inst bay_grnbay/c1/s1/6/b Beacon at 78,12 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s1/6/u Asm3 recipe=logistic-science-pack at 83,12 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s2/0 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,36 rot 0 sig dc93b08dd5
-inst bay_grnbay/c1/s2/0/b Beacon at 89,36 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s2/0/u Asm3 recipe=logistic-science-pack at 94,36 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s2/1 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,32 rot 0 sig 146926b3b1
-inst bay_grnbay/c1/s2/1/b Beacon at 89,32 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s2/1/u Asm3 recipe=logistic-science-pack at 94,32 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s2/2 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,28 rot 0 sig aa7511a403
-inst bay_grnbay/c1/s2/2/b Beacon at 89,28 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s2/2/u Asm3 recipe=logistic-science-pack at 94,28 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s2/3 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,24 rot 0 sig 6220847861
-inst bay_grnbay/c1/s2/3/b Beacon at 89,24 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s2/3/u Asm3 recipe=logistic-science-pack at 94,24 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s2/4 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,20 rot 0 sig eee3a24e59
-inst bay_grnbay/c1/s2/4/b Beacon at 89,20 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s2/4/u Asm3 recipe=logistic-science-pack at 94,20 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s2/5 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,16 rot 0 sig 607f8100f5
-inst bay_grnbay/c1/s2/5/b Beacon at 89,16 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s2/5/u Asm3 recipe=logistic-science-pack at 94,16 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/s2/6 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,12 rot 0 sig 57e6c8eafd
-inst bay_grnbay/c1/s2/6/b Beacon at 89,12 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/s2/6/u Asm3 recipe=logistic-science-pack at 94,12 rot 3 sig 3bd947971b
-inst bay_grnbay/c1/tb/0 TbB at 68,33 rot 0 sig 1c43a13295
-inst bay_grnbay/c1/tb/0/b1 Beacon at 68,33 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/tb/0/b2 Beacon at 68,36 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c1/tb/0/g Asm3 recipe=iron-gear-wheel at 73,33 rot 0 sig 3bd947971b
-inst bay_grnbay/c1/tb/0/t Asm3 recipe=transport-belt at 73,37 rot 0 sig 36d44730b6
-inst bay_grnbay/c2 GrnChain at 8,69 rot 0 sig 03781ecf59
-inst bay_grnbay/c2/cu/0 FurnB ore=copper-ore plate=copper-plate at 38,101 rot 0 sig 4722894137
-inst bay_grnbay/c2/cu/0/b Beacon at 38,101 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/cu/0/f EFurn recipe=copper-plate at 43,101 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/cu/1 FurnB ore=copper-ore plate=copper-plate at 38,98 rot 0 sig fd2d3b032f
-inst bay_grnbay/c2/cu/1/b Beacon at 38,98 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/cu/1/f EFurn recipe=copper-plate at 43,98 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/cu/2 FurnB ore=copper-ore plate=copper-plate at 38,95 rot 0 sig 1ef7b6c7f0
-inst bay_grnbay/c2/cu/2/b Beacon at 38,95 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/cu/2/f EFurn recipe=copper-plate at 43,95 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/cu/3 FurnB ore=copper-ore plate=copper-plate at 38,92 rot 0 sig 03d19c3a9a
-inst bay_grnbay/c2/cu/3/b Beacon at 38,92 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/cu/3/f EFurn recipe=copper-plate at 43,92 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/cu/4 FurnB ore=copper-ore plate=copper-plate at 38,89 rot 0 sig 407510ef37
-inst bay_grnbay/c2/cu/4/b Beacon at 38,89 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/cu/4/f EFurn recipe=copper-plate at 43,89 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe1/0 FurnB ore=iron-ore plate=iron-plate at 8,101 rot 0 sig ad302fca51
-inst bay_grnbay/c2/fe1/0/b Beacon at 8,101 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe1/0/f EFurn recipe=iron-plate at 13,101 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe1/1 FurnB ore=iron-ore plate=iron-plate at 8,98 rot 0 sig c992d927a0
-inst bay_grnbay/c2/fe1/1/b Beacon at 8,98 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe1/1/f EFurn recipe=iron-plate at 13,98 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe1/2 FurnB ore=iron-ore plate=iron-plate at 8,95 rot 0 sig a6e5df0d44
-inst bay_grnbay/c2/fe1/2/b Beacon at 8,95 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe1/2/f EFurn recipe=iron-plate at 13,95 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe1/3 FurnB ore=iron-ore plate=iron-plate at 8,92 rot 0 sig 80e5cd6b20
-inst bay_grnbay/c2/fe1/3/b Beacon at 8,92 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe1/3/f EFurn recipe=iron-plate at 13,92 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe2/0 FurnB ore=iron-ore plate=iron-plate at 18,101 rot 0 sig 3c98d271d2
-inst bay_grnbay/c2/fe2/0/b Beacon at 18,101 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe2/0/f EFurn recipe=iron-plate at 23,101 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe2/1 FurnB ore=iron-ore plate=iron-plate at 18,98 rot 0 sig 4d45e78e47
-inst bay_grnbay/c2/fe2/1/b Beacon at 18,98 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe2/1/f EFurn recipe=iron-plate at 23,98 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe2/2 FurnB ore=iron-ore plate=iron-plate at 18,95 rot 0 sig 1b53310839
-inst bay_grnbay/c2/fe2/2/b Beacon at 18,95 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe2/2/f EFurn recipe=iron-plate at 23,95 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe2/3 FurnB ore=iron-ore plate=iron-plate at 18,92 rot 0 sig 4cb3b052d0
-inst bay_grnbay/c2/fe2/3/b Beacon at 18,92 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe2/3/f EFurn recipe=iron-plate at 23,92 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe2/4 FurnB ore=iron-ore plate=iron-plate at 18,89 rot 0 sig 3e0c54cd49
-inst bay_grnbay/c2/fe2/4/b Beacon at 18,89 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe2/4/f EFurn recipe=iron-plate at 23,89 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe2/5 FurnB ore=iron-ore plate=iron-plate at 18,86 rot 0 sig 2aedaeb65e
-inst bay_grnbay/c2/fe2/5/b Beacon at 18,86 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe2/5/f EFurn recipe=iron-plate at 23,86 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe2/6 FurnB ore=iron-ore plate=iron-plate at 18,83 rot 0 sig e733fd5fb9
-inst bay_grnbay/c2/fe2/6/b Beacon at 18,83 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe2/6/f EFurn recipe=iron-plate at 23,83 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe2/7 FurnB ore=iron-ore plate=iron-plate at 18,80 rot 0 sig 12be6a431b
-inst bay_grnbay/c2/fe2/7/b Beacon at 18,80 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe2/7/f EFurn recipe=iron-plate at 23,80 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe3/0 FurnB ore=iron-ore plate=iron-plate at 28,101 rot 0 sig 267376b7bc
-inst bay_grnbay/c2/fe3/0/b Beacon at 28,101 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe3/0/f EFurn recipe=iron-plate at 33,101 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe3/1 FurnB ore=iron-ore plate=iron-plate at 28,98 rot 0 sig 284ed190f4
-inst bay_grnbay/c2/fe3/1/b Beacon at 28,98 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe3/1/f EFurn recipe=iron-plate at 33,98 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe3/2 FurnB ore=iron-ore plate=iron-plate at 28,95 rot 0 sig 7e824ac2c1
-inst bay_grnbay/c2/fe3/2/b Beacon at 28,95 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe3/2/f EFurn recipe=iron-plate at 33,95 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe3/3 FurnB ore=iron-ore plate=iron-plate at 28,92 rot 0 sig 2db3a3bac0
-inst bay_grnbay/c2/fe3/3/b Beacon at 28,92 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe3/3/f EFurn recipe=iron-plate at 33,92 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe3/4 FurnB ore=iron-ore plate=iron-plate at 28,89 rot 0 sig 9d3f2dbdfa
-inst bay_grnbay/c2/fe3/4/b Beacon at 28,89 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe3/4/f EFurn recipe=iron-plate at 33,89 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/fe3/5 FurnB ore=iron-ore plate=iron-plate at 28,86 rot 0 sig 624a18244b
-inst bay_grnbay/c2/fe3/5/b Beacon at 28,86 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/fe3/5/f EFurn recipe=iron-plate at 33,86 rot 0 sig e4c86cf0dd
-inst bay_grnbay/c2/gr/0 GreenB at 48,97 rot 0 sig ca690ffb1e
-inst bay_grnbay/c2/gr/0/b1 Beacon at 48,97 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/gr/0/b2 Beacon at 48,100 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/gr/0/c Asm3 recipe=copper-cable at 53,97 rot 0 sig 3bd947971b
-inst bay_grnbay/c2/gr/0/g Asm3 recipe=electronic-circuit at 53,101 rot 0 sig 36d44730b6
-inst bay_grnbay/c2/gr/1 GreenB at 48,90 rot 0 sig 9eac2c9b8f
-inst bay_grnbay/c2/gr/1/b1 Beacon at 48,90 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/gr/1/b2 Beacon at 48,93 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/gr/1/c Asm3 recipe=copper-cable at 53,90 rot 0 sig 3bd947971b
-inst bay_grnbay/c2/gr/1/g Asm3 recipe=electronic-circuit at 53,94 rot 0 sig 36d44730b6
-inst bay_grnbay/c2/ins/0 InsB at 58,97 rot 0 sig 99e9c0275c
-inst bay_grnbay/c2/ins/0/b1 Beacon at 58,97 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/ins/0/b2 Beacon at 58,100 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/ins/0/g Asm3 recipe=iron-gear-wheel at 63,97 rot 0 sig 3bd947971b
-inst bay_grnbay/c2/ins/0/i Asm3 recipe=inserter at 63,101 rot 0 sig 36d44730b6
-inst bay_grnbay/c2/ins/1 InsB at 58,90 rot 0 sig 826caeee68
-inst bay_grnbay/c2/ins/1/b1 Beacon at 58,90 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/ins/1/b2 Beacon at 58,93 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/ins/1/g Asm3 recipe=iron-gear-wheel at 63,90 rot 0 sig 3bd947971b
-inst bay_grnbay/c2/ins/1/i Asm3 recipe=inserter at 63,94 rot 0 sig 36d44730b6
-inst bay_grnbay/c2/s1/0 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,100 rot 0 sig fc48e367c3
-inst bay_grnbay/c2/s1/0/b Beacon at 78,100 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s1/0/u Asm3 recipe=logistic-science-pack at 83,100 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s1/1 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,96 rot 0 sig 3f897ec3b1
-inst bay_grnbay/c2/s1/1/b Beacon at 78,96 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s1/1/u Asm3 recipe=logistic-science-pack at 83,96 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s1/2 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,92 rot 0 sig fc354fe331
-inst bay_grnbay/c2/s1/2/b Beacon at 78,92 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s1/2/u Asm3 recipe=logistic-science-pack at 83,92 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s1/3 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,88 rot 0 sig 52466352cf
-inst bay_grnbay/c2/s1/3/b Beacon at 78,88 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s1/3/u Asm3 recipe=logistic-science-pack at 83,88 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s1/4 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,84 rot 0 sig ab0e788a77
-inst bay_grnbay/c2/s1/4/b Beacon at 78,84 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s1/4/u Asm3 recipe=logistic-science-pack at 83,84 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s1/5 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,80 rot 0 sig bb56bb61d7
-inst bay_grnbay/c2/s1/5/b Beacon at 78,80 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s1/5/u Asm3 recipe=logistic-science-pack at 83,80 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s1/6 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 78,76 rot 0 sig 84b34921f4
-inst bay_grnbay/c2/s1/6/b Beacon at 78,76 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s1/6/u Asm3 recipe=logistic-science-pack at 83,76 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s2/0 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,100 rot 0 sig 5afaec73cb
-inst bay_grnbay/c2/s2/0/b Beacon at 89,100 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s2/0/u Asm3 recipe=logistic-science-pack at 94,100 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s2/1 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,96 rot 0 sig 77f60ad8a4
-inst bay_grnbay/c2/s2/1/b Beacon at 89,96 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s2/1/u Asm3 recipe=logistic-science-pack at 94,96 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s2/2 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,92 rot 0 sig 7d71924bed
-inst bay_grnbay/c2/s2/2/b Beacon at 89,92 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s2/2/u Asm3 recipe=logistic-science-pack at 94,92 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s2/3 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,88 rot 0 sig ebffac2f5a
-inst bay_grnbay/c2/s2/3/b Beacon at 89,88 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s2/3/u Asm3 recipe=logistic-science-pack at 94,88 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s2/4 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,84 rot 0 sig 5d570d0672
-inst bay_grnbay/c2/s2/4/b Beacon at 89,84 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s2/4/u Asm3 recipe=logistic-science-pack at 94,84 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s2/5 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,80 rot 0 sig b0d91a89a3
-inst bay_grnbay/c2/s2/5/b Beacon at 89,80 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s2/5/u Asm3 recipe=logistic-science-pack at 94,80 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/s2/6 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack at 89,76 rot 0 sig ed23060ed8
-inst bay_grnbay/c2/s2/6/b Beacon at 89,76 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/s2/6/u Asm3 recipe=logistic-science-pack at 94,76 rot 3 sig 3bd947971b
-inst bay_grnbay/c2/tb/0 TbB at 68,97 rot 0 sig 8ad9888bcd
-inst bay_grnbay/c2/tb/0/b1 Beacon at 68,97 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/tb/0/b2 Beacon at 68,100 rot 0 sig 0ba690cc2a
-inst bay_grnbay/c2/tb/0/g Asm3 recipe=iron-gear-wheel at 73,97 rot 0 sig 3bd947971b
-inst bay_grnbay/c2/tb/0/t Asm3 recipe=transport-belt at 73,101 rot 0 sig 36d44730b6
+inst bay_grnbay Bay_grnbay origin 4,4 rot 0 sig cc70cc5d52
+inst bay_grnbay/c1 GrnChain origin 8,5 rot 0 sig b31b83abe6
+inst bay_grnbay/c1/cu/0 FurnB ore=copper-ore plate=copper-plate origin 38,37 rot 0 sig b5b8bc0100
+inst bay_grnbay/c1/cu/0/b Beacon origin 38,37 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/cu/0/f EFurn recipe=copper-plate origin 43,37 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/cu/1 FurnB ore=copper-ore plate=copper-plate origin 38,34 rot 0 sig d6fdc647f7
+inst bay_grnbay/c1/cu/1/b Beacon origin 38,34 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/cu/1/f EFurn recipe=copper-plate origin 43,34 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/cu/2 FurnB ore=copper-ore plate=copper-plate origin 38,31 rot 0 sig 67397a59df
+inst bay_grnbay/c1/cu/2/b Beacon origin 38,31 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/cu/2/f EFurn recipe=copper-plate origin 43,31 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/cu/3 FurnB ore=copper-ore plate=copper-plate origin 38,28 rot 0 sig 5d68c17b65
+inst bay_grnbay/c1/cu/3/b Beacon origin 38,28 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/cu/3/f EFurn recipe=copper-plate origin 43,28 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/cu/4 FurnB ore=copper-ore plate=copper-plate origin 38,25 rot 0 sig 72623f7289
+inst bay_grnbay/c1/cu/4/b Beacon origin 38,25 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/cu/4/f EFurn recipe=copper-plate origin 43,25 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe1/0 FurnB ore=iron-ore plate=iron-plate origin 8,37 rot 0 sig d573df1452
+inst bay_grnbay/c1/fe1/0/b Beacon origin 8,37 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe1/0/f EFurn recipe=iron-plate origin 13,37 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe1/1 FurnB ore=iron-ore plate=iron-plate origin 8,34 rot 0 sig 6d1301686a
+inst bay_grnbay/c1/fe1/1/b Beacon origin 8,34 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe1/1/f EFurn recipe=iron-plate origin 13,34 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe1/2 FurnB ore=iron-ore plate=iron-plate origin 8,31 rot 0 sig 39efe626b7
+inst bay_grnbay/c1/fe1/2/b Beacon origin 8,31 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe1/2/f EFurn recipe=iron-plate origin 13,31 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe1/3 FurnB ore=iron-ore plate=iron-plate origin 8,28 rot 0 sig f730dfb565
+inst bay_grnbay/c1/fe1/3/b Beacon origin 8,28 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe1/3/f EFurn recipe=iron-plate origin 13,28 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe2/0 FurnB ore=iron-ore plate=iron-plate origin 18,37 rot 0 sig 10cfeeb32d
+inst bay_grnbay/c1/fe2/0/b Beacon origin 18,37 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe2/0/f EFurn recipe=iron-plate origin 23,37 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe2/1 FurnB ore=iron-ore plate=iron-plate origin 18,34 rot 0 sig 52adaccecc
+inst bay_grnbay/c1/fe2/1/b Beacon origin 18,34 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe2/1/f EFurn recipe=iron-plate origin 23,34 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe2/2 FurnB ore=iron-ore plate=iron-plate origin 18,31 rot 0 sig 8c06ba9869
+inst bay_grnbay/c1/fe2/2/b Beacon origin 18,31 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe2/2/f EFurn recipe=iron-plate origin 23,31 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe2/3 FurnB ore=iron-ore plate=iron-plate origin 18,28 rot 0 sig 7bc9644d26
+inst bay_grnbay/c1/fe2/3/b Beacon origin 18,28 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe2/3/f EFurn recipe=iron-plate origin 23,28 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe2/4 FurnB ore=iron-ore plate=iron-plate origin 18,25 rot 0 sig 17836e3a4f
+inst bay_grnbay/c1/fe2/4/b Beacon origin 18,25 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe2/4/f EFurn recipe=iron-plate origin 23,25 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe2/5 FurnB ore=iron-ore plate=iron-plate origin 18,22 rot 0 sig cab04e6fee
+inst bay_grnbay/c1/fe2/5/b Beacon origin 18,22 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe2/5/f EFurn recipe=iron-plate origin 23,22 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe2/6 FurnB ore=iron-ore plate=iron-plate origin 18,19 rot 0 sig e50d6fb79e
+inst bay_grnbay/c1/fe2/6/b Beacon origin 18,19 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe2/6/f EFurn recipe=iron-plate origin 23,19 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe2/7 FurnB ore=iron-ore plate=iron-plate origin 18,16 rot 0 sig 769eedc118
+inst bay_grnbay/c1/fe2/7/b Beacon origin 18,16 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe2/7/f EFurn recipe=iron-plate origin 23,16 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe3/0 FurnB ore=iron-ore plate=iron-plate origin 28,37 rot 0 sig dd7506539d
+inst bay_grnbay/c1/fe3/0/b Beacon origin 28,37 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe3/0/f EFurn recipe=iron-plate origin 33,37 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe3/1 FurnB ore=iron-ore plate=iron-plate origin 28,34 rot 0 sig 88c62fac86
+inst bay_grnbay/c1/fe3/1/b Beacon origin 28,34 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe3/1/f EFurn recipe=iron-plate origin 33,34 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe3/2 FurnB ore=iron-ore plate=iron-plate origin 28,31 rot 0 sig c37a154a07
+inst bay_grnbay/c1/fe3/2/b Beacon origin 28,31 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe3/2/f EFurn recipe=iron-plate origin 33,31 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe3/3 FurnB ore=iron-ore plate=iron-plate origin 28,28 rot 0 sig c4cf550ae9
+inst bay_grnbay/c1/fe3/3/b Beacon origin 28,28 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe3/3/f EFurn recipe=iron-plate origin 33,28 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe3/4 FurnB ore=iron-ore plate=iron-plate origin 28,25 rot 0 sig 3ccc63b0e8
+inst bay_grnbay/c1/fe3/4/b Beacon origin 28,25 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe3/4/f EFurn recipe=iron-plate origin 33,25 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/fe3/5 FurnB ore=iron-ore plate=iron-plate origin 28,22 rot 0 sig 533fa55180
+inst bay_grnbay/c1/fe3/5/b Beacon origin 28,22 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/fe3/5/f EFurn recipe=iron-plate origin 33,22 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c1/gr/0 GreenB origin 48,33 rot 0 sig 81171d6fef
+inst bay_grnbay/c1/gr/0/b1 Beacon origin 48,33 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/gr/0/b2 Beacon origin 48,36 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/gr/0/c Asm3 recipe=copper-cable origin 53,33 rot 0 sig 3bd947971b
+inst bay_grnbay/c1/gr/0/g Asm3 recipe=electronic-circuit origin 53,37 rot 0 sig 36d44730b6
+inst bay_grnbay/c1/gr/1 GreenB origin 48,26 rot 0 sig 6756974929
+inst bay_grnbay/c1/gr/1/b1 Beacon origin 48,26 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/gr/1/b2 Beacon origin 48,29 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/gr/1/c Asm3 recipe=copper-cable origin 53,26 rot 0 sig 3bd947971b
+inst bay_grnbay/c1/gr/1/g Asm3 recipe=electronic-circuit origin 53,30 rot 0 sig 36d44730b6
+inst bay_grnbay/c1/ins/0 InsB origin 58,33 rot 0 sig 96b296602d
+inst bay_grnbay/c1/ins/0/b1 Beacon origin 58,33 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/ins/0/b2 Beacon origin 58,36 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/ins/0/g Asm3 recipe=iron-gear-wheel origin 63,33 rot 0 sig 3bd947971b
+inst bay_grnbay/c1/ins/0/i Asm3 recipe=inserter origin 63,37 rot 0 sig 36d44730b6
+inst bay_grnbay/c1/ins/1 InsB origin 58,26 rot 0 sig dd2ea3195e
+inst bay_grnbay/c1/ins/1/b1 Beacon origin 58,26 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/ins/1/b2 Beacon origin 58,29 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/ins/1/g Asm3 recipe=iron-gear-wheel origin 63,26 rot 0 sig 3bd947971b
+inst bay_grnbay/c1/ins/1/i Asm3 recipe=inserter origin 63,30 rot 0 sig 36d44730b6
+inst bay_grnbay/c1/s1/0 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,36 rot 0 sig 50c5666c09
+inst bay_grnbay/c1/s1/0/b Beacon origin 78,36 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s1/0/u Asm3 recipe=logistic-science-pack origin 83,38 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s1/1 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,32 rot 0 sig 8c21422275
+inst bay_grnbay/c1/s1/1/b Beacon origin 78,32 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s1/1/u Asm3 recipe=logistic-science-pack origin 83,34 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s1/2 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,28 rot 0 sig 6fceb14076
+inst bay_grnbay/c1/s1/2/b Beacon origin 78,28 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s1/2/u Asm3 recipe=logistic-science-pack origin 83,30 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s1/3 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,24 rot 0 sig 4e288a451b
+inst bay_grnbay/c1/s1/3/b Beacon origin 78,24 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s1/3/u Asm3 recipe=logistic-science-pack origin 83,26 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s1/4 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,20 rot 0 sig 12e29d9449
+inst bay_grnbay/c1/s1/4/b Beacon origin 78,20 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s1/4/u Asm3 recipe=logistic-science-pack origin 83,22 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s1/5 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,16 rot 0 sig c0cb17b312
+inst bay_grnbay/c1/s1/5/b Beacon origin 78,16 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s1/5/u Asm3 recipe=logistic-science-pack origin 83,18 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s1/6 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,12 rot 0 sig 567ad9025c
+inst bay_grnbay/c1/s1/6/b Beacon origin 78,12 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s1/6/u Asm3 recipe=logistic-science-pack origin 83,14 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s2/0 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,36 rot 0 sig dc93b08dd5
+inst bay_grnbay/c1/s2/0/b Beacon origin 89,36 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s2/0/u Asm3 recipe=logistic-science-pack origin 94,38 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s2/1 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,32 rot 0 sig 146926b3b1
+inst bay_grnbay/c1/s2/1/b Beacon origin 89,32 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s2/1/u Asm3 recipe=logistic-science-pack origin 94,34 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s2/2 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,28 rot 0 sig aa7511a403
+inst bay_grnbay/c1/s2/2/b Beacon origin 89,28 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s2/2/u Asm3 recipe=logistic-science-pack origin 94,30 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s2/3 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,24 rot 0 sig 6220847861
+inst bay_grnbay/c1/s2/3/b Beacon origin 89,24 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s2/3/u Asm3 recipe=logistic-science-pack origin 94,26 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s2/4 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,20 rot 0 sig eee3a24e59
+inst bay_grnbay/c1/s2/4/b Beacon origin 89,20 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s2/4/u Asm3 recipe=logistic-science-pack origin 94,22 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s2/5 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,16 rot 0 sig 607f8100f5
+inst bay_grnbay/c1/s2/5/b Beacon origin 89,16 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s2/5/u Asm3 recipe=logistic-science-pack origin 94,18 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/s2/6 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,12 rot 0 sig 57e6c8eafd
+inst bay_grnbay/c1/s2/6/b Beacon origin 89,12 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/s2/6/u Asm3 recipe=logistic-science-pack origin 94,14 rot 3 sig 3bd947971b
+inst bay_grnbay/c1/tb/0 TbB origin 68,33 rot 0 sig 1c43a13295
+inst bay_grnbay/c1/tb/0/b1 Beacon origin 68,33 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/tb/0/b2 Beacon origin 68,36 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c1/tb/0/g Asm3 recipe=iron-gear-wheel origin 73,33 rot 0 sig 3bd947971b
+inst bay_grnbay/c1/tb/0/t Asm3 recipe=transport-belt origin 73,37 rot 0 sig 36d44730b6
+inst bay_grnbay/c2 GrnChain origin 8,69 rot 0 sig 03781ecf59
+inst bay_grnbay/c2/cu/0 FurnB ore=copper-ore plate=copper-plate origin 38,101 rot 0 sig 4722894137
+inst bay_grnbay/c2/cu/0/b Beacon origin 38,101 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/cu/0/f EFurn recipe=copper-plate origin 43,101 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/cu/1 FurnB ore=copper-ore plate=copper-plate origin 38,98 rot 0 sig fd2d3b032f
+inst bay_grnbay/c2/cu/1/b Beacon origin 38,98 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/cu/1/f EFurn recipe=copper-plate origin 43,98 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/cu/2 FurnB ore=copper-ore plate=copper-plate origin 38,95 rot 0 sig 1ef7b6c7f0
+inst bay_grnbay/c2/cu/2/b Beacon origin 38,95 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/cu/2/f EFurn recipe=copper-plate origin 43,95 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/cu/3 FurnB ore=copper-ore plate=copper-plate origin 38,92 rot 0 sig 03d19c3a9a
+inst bay_grnbay/c2/cu/3/b Beacon origin 38,92 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/cu/3/f EFurn recipe=copper-plate origin 43,92 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/cu/4 FurnB ore=copper-ore plate=copper-plate origin 38,89 rot 0 sig 407510ef37
+inst bay_grnbay/c2/cu/4/b Beacon origin 38,89 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/cu/4/f EFurn recipe=copper-plate origin 43,89 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe1/0 FurnB ore=iron-ore plate=iron-plate origin 8,101 rot 0 sig ad302fca51
+inst bay_grnbay/c2/fe1/0/b Beacon origin 8,101 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe1/0/f EFurn recipe=iron-plate origin 13,101 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe1/1 FurnB ore=iron-ore plate=iron-plate origin 8,98 rot 0 sig c992d927a0
+inst bay_grnbay/c2/fe1/1/b Beacon origin 8,98 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe1/1/f EFurn recipe=iron-plate origin 13,98 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe1/2 FurnB ore=iron-ore plate=iron-plate origin 8,95 rot 0 sig a6e5df0d44
+inst bay_grnbay/c2/fe1/2/b Beacon origin 8,95 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe1/2/f EFurn recipe=iron-plate origin 13,95 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe1/3 FurnB ore=iron-ore plate=iron-plate origin 8,92 rot 0 sig 80e5cd6b20
+inst bay_grnbay/c2/fe1/3/b Beacon origin 8,92 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe1/3/f EFurn recipe=iron-plate origin 13,92 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe2/0 FurnB ore=iron-ore plate=iron-plate origin 18,101 rot 0 sig 3c98d271d2
+inst bay_grnbay/c2/fe2/0/b Beacon origin 18,101 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe2/0/f EFurn recipe=iron-plate origin 23,101 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe2/1 FurnB ore=iron-ore plate=iron-plate origin 18,98 rot 0 sig 4d45e78e47
+inst bay_grnbay/c2/fe2/1/b Beacon origin 18,98 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe2/1/f EFurn recipe=iron-plate origin 23,98 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe2/2 FurnB ore=iron-ore plate=iron-plate origin 18,95 rot 0 sig 1b53310839
+inst bay_grnbay/c2/fe2/2/b Beacon origin 18,95 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe2/2/f EFurn recipe=iron-plate origin 23,95 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe2/3 FurnB ore=iron-ore plate=iron-plate origin 18,92 rot 0 sig 4cb3b052d0
+inst bay_grnbay/c2/fe2/3/b Beacon origin 18,92 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe2/3/f EFurn recipe=iron-plate origin 23,92 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe2/4 FurnB ore=iron-ore plate=iron-plate origin 18,89 rot 0 sig 3e0c54cd49
+inst bay_grnbay/c2/fe2/4/b Beacon origin 18,89 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe2/4/f EFurn recipe=iron-plate origin 23,89 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe2/5 FurnB ore=iron-ore plate=iron-plate origin 18,86 rot 0 sig 2aedaeb65e
+inst bay_grnbay/c2/fe2/5/b Beacon origin 18,86 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe2/5/f EFurn recipe=iron-plate origin 23,86 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe2/6 FurnB ore=iron-ore plate=iron-plate origin 18,83 rot 0 sig e733fd5fb9
+inst bay_grnbay/c2/fe2/6/b Beacon origin 18,83 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe2/6/f EFurn recipe=iron-plate origin 23,83 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe2/7 FurnB ore=iron-ore plate=iron-plate origin 18,80 rot 0 sig 12be6a431b
+inst bay_grnbay/c2/fe2/7/b Beacon origin 18,80 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe2/7/f EFurn recipe=iron-plate origin 23,80 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe3/0 FurnB ore=iron-ore plate=iron-plate origin 28,101 rot 0 sig 267376b7bc
+inst bay_grnbay/c2/fe3/0/b Beacon origin 28,101 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe3/0/f EFurn recipe=iron-plate origin 33,101 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe3/1 FurnB ore=iron-ore plate=iron-plate origin 28,98 rot 0 sig 284ed190f4
+inst bay_grnbay/c2/fe3/1/b Beacon origin 28,98 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe3/1/f EFurn recipe=iron-plate origin 33,98 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe3/2 FurnB ore=iron-ore plate=iron-plate origin 28,95 rot 0 sig 7e824ac2c1
+inst bay_grnbay/c2/fe3/2/b Beacon origin 28,95 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe3/2/f EFurn recipe=iron-plate origin 33,95 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe3/3 FurnB ore=iron-ore plate=iron-plate origin 28,92 rot 0 sig 2db3a3bac0
+inst bay_grnbay/c2/fe3/3/b Beacon origin 28,92 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe3/3/f EFurn recipe=iron-plate origin 33,92 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe3/4 FurnB ore=iron-ore plate=iron-plate origin 28,89 rot 0 sig 9d3f2dbdfa
+inst bay_grnbay/c2/fe3/4/b Beacon origin 28,89 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe3/4/f EFurn recipe=iron-plate origin 33,89 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/fe3/5 FurnB ore=iron-ore plate=iron-plate origin 28,86 rot 0 sig 624a18244b
+inst bay_grnbay/c2/fe3/5/b Beacon origin 28,86 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/fe3/5/f EFurn recipe=iron-plate origin 33,86 rot 0 sig e4c86cf0dd
+inst bay_grnbay/c2/gr/0 GreenB origin 48,97 rot 0 sig ca690ffb1e
+inst bay_grnbay/c2/gr/0/b1 Beacon origin 48,97 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/gr/0/b2 Beacon origin 48,100 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/gr/0/c Asm3 recipe=copper-cable origin 53,97 rot 0 sig 3bd947971b
+inst bay_grnbay/c2/gr/0/g Asm3 recipe=electronic-circuit origin 53,101 rot 0 sig 36d44730b6
+inst bay_grnbay/c2/gr/1 GreenB origin 48,90 rot 0 sig 9eac2c9b8f
+inst bay_grnbay/c2/gr/1/b1 Beacon origin 48,90 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/gr/1/b2 Beacon origin 48,93 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/gr/1/c Asm3 recipe=copper-cable origin 53,90 rot 0 sig 3bd947971b
+inst bay_grnbay/c2/gr/1/g Asm3 recipe=electronic-circuit origin 53,94 rot 0 sig 36d44730b6
+inst bay_grnbay/c2/ins/0 InsB origin 58,97 rot 0 sig 99e9c0275c
+inst bay_grnbay/c2/ins/0/b1 Beacon origin 58,97 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/ins/0/b2 Beacon origin 58,100 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/ins/0/g Asm3 recipe=iron-gear-wheel origin 63,97 rot 0 sig 3bd947971b
+inst bay_grnbay/c2/ins/0/i Asm3 recipe=inserter origin 63,101 rot 0 sig 36d44730b6
+inst bay_grnbay/c2/ins/1 InsB origin 58,90 rot 0 sig 826caeee68
+inst bay_grnbay/c2/ins/1/b1 Beacon origin 58,90 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/ins/1/b2 Beacon origin 58,93 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/ins/1/g Asm3 recipe=iron-gear-wheel origin 63,90 rot 0 sig 3bd947971b
+inst bay_grnbay/c2/ins/1/i Asm3 recipe=inserter origin 63,94 rot 0 sig 36d44730b6
+inst bay_grnbay/c2/s1/0 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,100 rot 0 sig fc48e367c3
+inst bay_grnbay/c2/s1/0/b Beacon origin 78,100 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s1/0/u Asm3 recipe=logistic-science-pack origin 83,102 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s1/1 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,96 rot 0 sig 3f897ec3b1
+inst bay_grnbay/c2/s1/1/b Beacon origin 78,96 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s1/1/u Asm3 recipe=logistic-science-pack origin 83,98 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s1/2 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,92 rot 0 sig fc354fe331
+inst bay_grnbay/c2/s1/2/b Beacon origin 78,92 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s1/2/u Asm3 recipe=logistic-science-pack origin 83,94 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s1/3 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,88 rot 0 sig 52466352cf
+inst bay_grnbay/c2/s1/3/b Beacon origin 78,88 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s1/3/u Asm3 recipe=logistic-science-pack origin 83,90 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s1/4 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,84 rot 0 sig ab0e788a77
+inst bay_grnbay/c2/s1/4/b Beacon origin 78,84 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s1/4/u Asm3 recipe=logistic-science-pack origin 83,86 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s1/5 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,80 rot 0 sig bb56bb61d7
+inst bay_grnbay/c2/s1/5/b Beacon origin 78,80 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s1/5/u Asm3 recipe=logistic-science-pack origin 83,82 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s1/6 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 78,76 rot 0 sig 84b34921f4
+inst bay_grnbay/c2/s1/6/b Beacon origin 78,76 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s1/6/u Asm3 recipe=logistic-science-pack origin 83,78 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s2/0 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,100 rot 0 sig 5afaec73cb
+inst bay_grnbay/c2/s2/0/b Beacon origin 89,100 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s2/0/u Asm3 recipe=logistic-science-pack origin 94,102 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s2/1 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,96 rot 0 sig 77f60ad8a4
+inst bay_grnbay/c2/s2/1/b Beacon origin 89,96 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s2/1/u Asm3 recipe=logistic-science-pack origin 94,98 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s2/2 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,92 rot 0 sig 7d71924bed
+inst bay_grnbay/c2/s2/2/b Beacon origin 89,92 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s2/2/u Asm3 recipe=logistic-science-pack origin 94,94 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s2/3 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,88 rot 0 sig ebffac2f5a
+inst bay_grnbay/c2/s2/3/b Beacon origin 89,88 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s2/3/u Asm3 recipe=logistic-science-pack origin 94,90 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s2/4 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,84 rot 0 sig 5d570d0672
+inst bay_grnbay/c2/s2/4/b Beacon origin 89,84 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s2/4/u Asm3 recipe=logistic-science-pack origin 94,86 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s2/5 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,80 rot 0 sig b0d91a89a3
+inst bay_grnbay/c2/s2/5/b Beacon origin 89,80 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s2/5/u Asm3 recipe=logistic-science-pack origin 94,82 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/s2/6 Asm2B a=inserter b=transport-belt out=logistic-science-pack recipe=logistic-science-pack origin 89,76 rot 0 sig ed23060ed8
+inst bay_grnbay/c2/s2/6/b Beacon origin 89,76 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/s2/6/u Asm3 recipe=logistic-science-pack origin 94,78 rot 3 sig 3bd947971b
+inst bay_grnbay/c2/tb/0 TbB origin 68,97 rot 0 sig 8ad9888bcd
+inst bay_grnbay/c2/tb/0/b1 Beacon origin 68,97 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/tb/0/b2 Beacon origin 68,100 rot 0 sig 0ba690cc2a
+inst bay_grnbay/c2/tb/0/g Asm3 recipe=iron-gear-wheel origin 73,97 rot 0 sig 3bd947971b
+inst bay_grnbay/c2/tb/0/t Asm3 recipe=transport-belt origin 73,101 rot 0 sig 36d44730b6
 cover power power pole=medium-electric-pole
 port bay_grnbay.out_a at 101,127 dir S lane R items logistic-science-pack
 port bay_grnbay.out_b at 96,127 dir S lane R items logistic-science-pack

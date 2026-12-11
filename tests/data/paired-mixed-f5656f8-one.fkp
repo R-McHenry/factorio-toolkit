@@ -1,11 +1,11 @@
 fkp 2 factory t
 size 36x18
-inst lab1 Chest hold=true plain=true at 1,8 rot 0 sig c583941b9f
-inst pk/0 Packs at 6,6 rot 0 sig 195b8e77eb
-inst pk/0/g1 Chest infinity=true item=logistic-science-pack rate=0.5 at 10,8 rot 0 sig ac4b6b0f98
-inst pk/0/g2 Chest infinity=true item=logistic-science-pack rate=0.5 at 14,8 rot 0 sig ac4b6b0f98
-inst pk/0/r1 Chest infinity=true item=automation-science-pack rate=0.5 at 22,8 rot 0 sig ac4b6b0f98
-inst pk/0/r2 Chest infinity=true item=automation-science-pack rate=0.5 at 26,8 rot 0 sig ac4b6b0f98
+inst lab1 Chest hold=true plain=true origin 1,8 rot 0 sig c583941b9f
+inst pk/0 Packs origin 6,6 rot 0 sig 195b8e77eb
+inst pk/0/g1 Chest infinity=true item=logistic-science-pack rate=0.5 origin 10,8 rot 0 sig ac4b6b0f98
+inst pk/0/g2 Chest infinity=true item=logistic-science-pack rate=0.5 origin 14,8 rot 0 sig ac4b6b0f98
+inst pk/0/r1 Chest infinity=true item=automation-science-pack rate=0.5 origin 22,8 rot 0 sig ac4b6b0f98
+inst pk/0/r2 Chest infinity=true item=automation-science-pack rate=0.5 origin 26,8 rot 0 sig ac4b6b0f98
 port pk/0.pk_in at 29,0 dir W lane LR items automation-science-pack|logistic-science-pack
 port pk/0.pk_out at 0,0 dir W lane LR items automation-science-pack|logistic-science-pack
 e lab1/c0 iron-chest 1,8 role=plain

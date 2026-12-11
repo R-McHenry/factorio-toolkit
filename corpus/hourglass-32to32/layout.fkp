@@ -1,69 +1,69 @@
 fkp 2 factory design
 size 29x71
-inst c0 Chest provider=true rate=2 at 28,8 rot 0 sig c724e6c441
-inst c1 Chest provider=true rate=2 at 28,10 rot 0 sig c724e6c441
-inst c2 Chest provider=true rate=2 at 28,12 rot 0 sig c724e6c441
-inst c3 Chest provider=true rate=2 at 28,14 rot 0 sig c724e6c441
-inst c4 Chest provider=true rate=2 at 28,16 rot 0 sig c724e6c441
-inst c5 Chest provider=true rate=2 at 28,18 rot 0 sig c724e6c441
-inst c6 Chest provider=true rate=2 at 28,20 rot 0 sig c724e6c441
-inst c7 Chest provider=true rate=2 at 28,22 rot 0 sig c724e6c441
-inst c8 Chest provider=true rate=2 at 28,24 rot 0 sig c724e6c441
-inst c9 Chest provider=true rate=2 at 28,26 rot 0 sig c724e6c441
-inst c10 Chest provider=true rate=2 at 28,28 rot 0 sig c724e6c441
-inst c11 Chest provider=true rate=2 at 28,30 rot 0 sig c724e6c441
-inst c12 Chest provider=true rate=2 at 28,32 rot 0 sig c724e6c441
-inst c13 Chest provider=true rate=2 at 28,34 rot 0 sig c724e6c441
-inst c14 Chest provider=true rate=2 at 28,36 rot 0 sig c724e6c441
-inst c15 Chest provider=true rate=2 at 28,38 rot 0 sig c724e6c441
-inst c16 Chest provider=true rate=2 at 28,40 rot 0 sig c724e6c441
-inst c17 Chest provider=true rate=2 at 28,42 rot 0 sig c724e6c441
-inst c18 Chest provider=true rate=2 at 28,44 rot 0 sig c724e6c441
-inst c19 Chest provider=true rate=2 at 28,46 rot 0 sig c724e6c441
-inst c20 Chest provider=true rate=2 at 28,48 rot 0 sig c724e6c441
-inst c21 Chest provider=true rate=2 at 28,50 rot 0 sig c724e6c441
-inst c22 Chest provider=true rate=2 at 28,52 rot 0 sig c724e6c441
-inst c23 Chest provider=true rate=2 at 28,54 rot 0 sig c724e6c441
-inst c24 Chest provider=true rate=2 at 28,56 rot 0 sig c724e6c441
-inst c25 Chest provider=true rate=2 at 28,58 rot 0 sig c724e6c441
-inst c26 Chest provider=true rate=2 at 28,60 rot 0 sig c724e6c441
-inst c27 Chest provider=true rate=2 at 28,62 rot 0 sig c724e6c441
-inst c28 Chest provider=true rate=2 at 28,64 rot 0 sig c724e6c441
-inst c29 Chest provider=true rate=2 at 28,66 rot 0 sig c724e6c441
-inst c30 Chest provider=true rate=2 at 28,68 rot 0 sig c724e6c441
-inst c31 Chest provider=true rate=2 at 28,70 rot 0 sig c724e6c441
-inst p0 Chest item=iron-plate rate=2 requester=true at 8,8 rot 0 sig 61565a40ca
-inst p1 Chest item=iron-plate rate=2 requester=true at 8,10 rot 0 sig 61565a40ca
-inst p2 Chest item=iron-plate rate=2 requester=true at 8,12 rot 0 sig 61565a40ca
-inst p3 Chest item=iron-plate rate=2 requester=true at 8,14 rot 0 sig 61565a40ca
-inst p4 Chest item=iron-plate rate=2 requester=true at 8,16 rot 0 sig 61565a40ca
-inst p5 Chest item=iron-plate rate=2 requester=true at 8,18 rot 0 sig 61565a40ca
-inst p6 Chest item=iron-plate rate=2 requester=true at 8,20 rot 0 sig 61565a40ca
-inst p7 Chest item=iron-plate rate=2 requester=true at 8,22 rot 0 sig 61565a40ca
-inst p8 Chest item=iron-plate rate=2 requester=true at 8,24 rot 0 sig 61565a40ca
-inst p9 Chest item=iron-plate rate=2 requester=true at 8,26 rot 0 sig 61565a40ca
-inst p10 Chest item=iron-plate rate=2 requester=true at 8,28 rot 0 sig 61565a40ca
-inst p11 Chest item=iron-plate rate=2 requester=true at 8,30 rot 0 sig 61565a40ca
-inst p12 Chest item=iron-plate rate=2 requester=true at 8,32 rot 0 sig 61565a40ca
-inst p13 Chest item=iron-plate rate=2 requester=true at 8,34 rot 0 sig 61565a40ca
-inst p14 Chest item=iron-plate rate=2 requester=true at 8,36 rot 0 sig 61565a40ca
-inst p15 Chest item=iron-plate rate=2 requester=true at 8,38 rot 0 sig 61565a40ca
-inst p16 Chest item=iron-plate rate=2 requester=true at 8,40 rot 0 sig 61565a40ca
-inst p17 Chest item=iron-plate rate=2 requester=true at 8,42 rot 0 sig 61565a40ca
-inst p18 Chest item=iron-plate rate=2 requester=true at 8,44 rot 0 sig 61565a40ca
-inst p19 Chest item=iron-plate rate=2 requester=true at 8,46 rot 0 sig 61565a40ca
-inst p20 Chest item=iron-plate rate=2 requester=true at 8,48 rot 0 sig 61565a40ca
-inst p21 Chest item=iron-plate rate=2 requester=true at 8,50 rot 0 sig 61565a40ca
-inst p22 Chest item=iron-plate rate=2 requester=true at 8,52 rot 0 sig 61565a40ca
-inst p23 Chest item=iron-plate rate=2 requester=true at 8,54 rot 0 sig 61565a40ca
-inst p24 Chest item=iron-plate rate=2 requester=true at 8,56 rot 0 sig 61565a40ca
-inst p25 Chest item=iron-plate rate=2 requester=true at 8,58 rot 0 sig 61565a40ca
-inst p26 Chest item=iron-plate rate=2 requester=true at 8,60 rot 0 sig 61565a40ca
-inst p27 Chest item=iron-plate rate=2 requester=true at 8,62 rot 0 sig 61565a40ca
-inst p28 Chest item=iron-plate rate=2 requester=true at 8,64 rot 0 sig 61565a40ca
-inst p29 Chest item=iron-plate rate=2 requester=true at 8,66 rot 0 sig 61565a40ca
-inst p30 Chest item=iron-plate rate=2 requester=true at 8,68 rot 0 sig 61565a40ca
-inst p31 Chest item=iron-plate rate=2 requester=true at 8,70 rot 0 sig 61565a40ca
+inst c0 Chest provider=true rate=2 origin 28,8 rot 0 sig c724e6c441
+inst c1 Chest provider=true rate=2 origin 28,10 rot 0 sig c724e6c441
+inst c2 Chest provider=true rate=2 origin 28,12 rot 0 sig c724e6c441
+inst c3 Chest provider=true rate=2 origin 28,14 rot 0 sig c724e6c441
+inst c4 Chest provider=true rate=2 origin 28,16 rot 0 sig c724e6c441
+inst c5 Chest provider=true rate=2 origin 28,18 rot 0 sig c724e6c441
+inst c6 Chest provider=true rate=2 origin 28,20 rot 0 sig c724e6c441
+inst c7 Chest provider=true rate=2 origin 28,22 rot 0 sig c724e6c441
+inst c8 Chest provider=true rate=2 origin 28,24 rot 0 sig c724e6c441
+inst c9 Chest provider=true rate=2 origin 28,26 rot 0 sig c724e6c441
+inst c10 Chest provider=true rate=2 origin 28,28 rot 0 sig c724e6c441
+inst c11 Chest provider=true rate=2 origin 28,30 rot 0 sig c724e6c441
+inst c12 Chest provider=true rate=2 origin 28,32 rot 0 sig c724e6c441
+inst c13 Chest provider=true rate=2 origin 28,34 rot 0 sig c724e6c441
+inst c14 Chest provider=true rate=2 origin 28,36 rot 0 sig c724e6c441
+inst c15 Chest provider=true rate=2 origin 28,38 rot 0 sig c724e6c441
+inst c16 Chest provider=true rate=2 origin 28,40 rot 0 sig c724e6c441
+inst c17 Chest provider=true rate=2 origin 28,42 rot 0 sig c724e6c441
+inst c18 Chest provider=true rate=2 origin 28,44 rot 0 sig c724e6c441
+inst c19 Chest provider=true rate=2 origin 28,46 rot 0 sig c724e6c441
+inst c20 Chest provider=true rate=2 origin 28,48 rot 0 sig c724e6c441
+inst c21 Chest provider=true rate=2 origin 28,50 rot 0 sig c724e6c441
+inst c22 Chest provider=true rate=2 origin 28,52 rot 0 sig c724e6c441
+inst c23 Chest provider=true rate=2 origin 28,54 rot 0 sig c724e6c441
+inst c24 Chest provider=true rate=2 origin 28,56 rot 0 sig c724e6c441
+inst c25 Chest provider=true rate=2 origin 28,58 rot 0 sig c724e6c441
+inst c26 Chest provider=true rate=2 origin 28,60 rot 0 sig c724e6c441
+inst c27 Chest provider=true rate=2 origin 28,62 rot 0 sig c724e6c441
+inst c28 Chest provider=true rate=2 origin 28,64 rot 0 sig c724e6c441
+inst c29 Chest provider=true rate=2 origin 28,66 rot 0 sig c724e6c441
+inst c30 Chest provider=true rate=2 origin 28,68 rot 0 sig c724e6c441
+inst c31 Chest provider=true rate=2 origin 28,70 rot 0 sig c724e6c441
+inst p0 Chest item=iron-plate rate=2 requester=true origin 8,8 rot 0 sig 61565a40ca
+inst p1 Chest item=iron-plate rate=2 requester=true origin 8,10 rot 0 sig 61565a40ca
+inst p2 Chest item=iron-plate rate=2 requester=true origin 8,12 rot 0 sig 61565a40ca
+inst p3 Chest item=iron-plate rate=2 requester=true origin 8,14 rot 0 sig 61565a40ca
+inst p4 Chest item=iron-plate rate=2 requester=true origin 8,16 rot 0 sig 61565a40ca
+inst p5 Chest item=iron-plate rate=2 requester=true origin 8,18 rot 0 sig 61565a40ca
+inst p6 Chest item=iron-plate rate=2 requester=true origin 8,20 rot 0 sig 61565a40ca
+inst p7 Chest item=iron-plate rate=2 requester=true origin 8,22 rot 0 sig 61565a40ca
+inst p8 Chest item=iron-plate rate=2 requester=true origin 8,24 rot 0 sig 61565a40ca
+inst p9 Chest item=iron-plate rate=2 requester=true origin 8,26 rot 0 sig 61565a40ca
+inst p10 Chest item=iron-plate rate=2 requester=true origin 8,28 rot 0 sig 61565a40ca
+inst p11 Chest item=iron-plate rate=2 requester=true origin 8,30 rot 0 sig 61565a40ca
+inst p12 Chest item=iron-plate rate=2 requester=true origin 8,32 rot 0 sig 61565a40ca
+inst p13 Chest item=iron-plate rate=2 requester=true origin 8,34 rot 0 sig 61565a40ca
+inst p14 Chest item=iron-plate rate=2 requester=true origin 8,36 rot 0 sig 61565a40ca
+inst p15 Chest item=iron-plate rate=2 requester=true origin 8,38 rot 0 sig 61565a40ca
+inst p16 Chest item=iron-plate rate=2 requester=true origin 8,40 rot 0 sig 61565a40ca
+inst p17 Chest item=iron-plate rate=2 requester=true origin 8,42 rot 0 sig 61565a40ca
+inst p18 Chest item=iron-plate rate=2 requester=true origin 8,44 rot 0 sig 61565a40ca
+inst p19 Chest item=iron-plate rate=2 requester=true origin 8,46 rot 0 sig 61565a40ca
+inst p20 Chest item=iron-plate rate=2 requester=true origin 8,48 rot 0 sig 61565a40ca
+inst p21 Chest item=iron-plate rate=2 requester=true origin 8,50 rot 0 sig 61565a40ca
+inst p22 Chest item=iron-plate rate=2 requester=true origin 8,52 rot 0 sig 61565a40ca
+inst p23 Chest item=iron-plate rate=2 requester=true origin 8,54 rot 0 sig 61565a40ca
+inst p24 Chest item=iron-plate rate=2 requester=true origin 8,56 rot 0 sig 61565a40ca
+inst p25 Chest item=iron-plate rate=2 requester=true origin 8,58 rot 0 sig 61565a40ca
+inst p26 Chest item=iron-plate rate=2 requester=true origin 8,60 rot 0 sig 61565a40ca
+inst p27 Chest item=iron-plate rate=2 requester=true origin 8,62 rot 0 sig 61565a40ca
+inst p28 Chest item=iron-plate rate=2 requester=true origin 8,64 rot 0 sig 61565a40ca
+inst p29 Chest item=iron-plate rate=2 requester=true origin 8,66 rot 0 sig 61565a40ca
+inst p30 Chest item=iron-plate rate=2 requester=true origin 8,68 rot 0 sig 61565a40ca
+inst p31 Chest item=iron-plate rate=2 requester=true origin 8,70 rot 0 sig 61565a40ca
 cover power power pole=medium-electric-pole
 e c0/c0 passive-provider-chest 28,8 rate=2 role=provider
 e c1/c0 passive-provider-chest 28,10 rate=2 role=provider

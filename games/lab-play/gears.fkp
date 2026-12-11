@@ -1,8 +1,8 @@
 fkp 2 factory gears
 size 12x13
-inst box Chest provider=true at 2,12 rot 0 sig c724e6c441
-inst gears AsmRow n=2 recipe=iron-gear-wheel at 6,2 rot 0 sig 9bdeea0726
-inst inbox Chest item=iron-plate rate=1.25 requester=true at 2,2 rot 0 sig 61565a40ca
+inst box Chest provider=true origin 2,12 rot 0 sig c724e6c441
+inst gears AsmRow n=2 recipe=iron-gear-wheel origin 6,2 rot 0 sig 9bdeea0726
+inst inbox Chest item=iron-plate rate=1.25 requester=true origin 2,2 rot 0 sig 61565a40ca
 cover power power pole=medium-electric-pole
 cover robots robots roboport=roboport
 e box/c0 passive-provider-chest 2,12 role=provider

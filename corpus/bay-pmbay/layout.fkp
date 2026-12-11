@@ -1,234 +1,234 @@
 fkp 2 factory design
 size 98x132
-inst bay_pmbay Bay_pmbay at 4,4 rot 0 sig e320197eb5
-inst bay_pmbay/c1 PMChain at 8,7 rot 0 sig 208271098a
-inst bay_pmbay/c1/cua/0 FurnB ore=copper-ore plate=copper-plate at 8,38 rot 0 sig 19a6124e69
-inst bay_pmbay/c1/cua/0/b Beacon at 8,38 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cua/0/f EFurn recipe=copper-plate at 13,38 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cua/1 FurnB ore=copper-ore plate=copper-plate at 8,35 rot 0 sig abbb41da91
-inst bay_pmbay/c1/cua/1/b Beacon at 8,35 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cua/1/f EFurn recipe=copper-plate at 13,35 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cua/2 FurnB ore=copper-ore plate=copper-plate at 8,32 rot 0 sig 07ac9a17d6
-inst bay_pmbay/c1/cua/2/b Beacon at 8,32 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cua/2/f EFurn recipe=copper-plate at 13,32 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cua/3 FurnB ore=copper-ore plate=copper-plate at 8,29 rot 0 sig ccb72e1839
-inst bay_pmbay/c1/cua/3/b Beacon at 8,29 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cua/3/f EFurn recipe=copper-plate at 13,29 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cua/4 FurnB ore=copper-ore plate=copper-plate at 8,26 rot 0 sig febd60e86c
-inst bay_pmbay/c1/cua/4/b Beacon at 8,26 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cua/4/f EFurn recipe=copper-plate at 13,26 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cur/0 FurnB ore=copper-ore plate=copper-plate at 48,38 rot 0 sig 9d41635e8d
-inst bay_pmbay/c1/cur/0/b Beacon at 48,38 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cur/0/f EFurn recipe=copper-plate at 53,38 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cur/1 FurnB ore=copper-ore plate=copper-plate at 48,35 rot 0 sig 80e7799894
-inst bay_pmbay/c1/cur/1/b Beacon at 48,35 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cur/1/f EFurn recipe=copper-plate at 53,35 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cur/2 FurnB ore=copper-ore plate=copper-plate at 48,32 rot 0 sig 7569183b8c
-inst bay_pmbay/c1/cur/2/b Beacon at 48,32 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cur/2/f EFurn recipe=copper-plate at 53,32 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/fea/0 FurnB ore=iron-ore plate=iron-plate at 18,38 rot 0 sig 474c14a1e9
-inst bay_pmbay/c1/fea/0/b Beacon at 18,38 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/fea/0/f EFurn recipe=iron-plate at 23,38 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/fea/1 FurnB ore=iron-ore plate=iron-plate at 18,35 rot 0 sig e3669d8686
-inst bay_pmbay/c1/fea/1/b Beacon at 18,35 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/fea/1/f EFurn recipe=iron-plate at 23,35 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/fea/2 FurnB ore=iron-ore plate=iron-plate at 18,32 rot 0 sig 7758ad33c5
-inst bay_pmbay/c1/fea/2/b Beacon at 18,32 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/fea/2/f EFurn recipe=iron-plate at 23,32 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/fea/3 FurnB ore=iron-ore plate=iron-plate at 18,29 rot 0 sig fd8e7b0b23
-inst bay_pmbay/c1/fea/3/b Beacon at 18,29 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/fea/3/f EFurn recipe=iron-plate at 23,29 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/ga/0 GreenB at 28,34 rot 0 sig ed59b5e990
-inst bay_pmbay/c1/ga/0/b1 Beacon at 28,34 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/ga/0/b2 Beacon at 28,37 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/ga/0/c Asm3 recipe=copper-cable at 33,34 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/ga/0/g Asm3 recipe=electronic-circuit at 33,38 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/ga/1 GreenB at 28,27 rot 0 sig 14e20cb1e7
-inst bay_pmbay/c1/ga/1/b1 Beacon at 28,27 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/ga/1/b2 Beacon at 28,30 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/ga/1/c Asm3 recipe=copper-cable at 33,27 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/ga/1/g Asm3 recipe=electronic-circuit at 33,31 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/gb/0 GreenB at 38,34 rot 0 sig 3a8ee141a4
-inst bay_pmbay/c1/gb/0/b1 Beacon at 38,34 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/gb/0/b2 Beacon at 38,37 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/gb/0/c Asm3 recipe=copper-cable at 43,34 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/gb/0/g Asm3 recipe=electronic-circuit at 43,38 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/pl PlasPair at 58,49 rot 0 sig 15cec493d0
-inst bay_pmbay/c1/pl/p1 Plas2 at 58,49 rot 0 sig 6d77e9e7d3
-inst bay_pmbay/c1/pl/p1/b1 Beacon at 58,49 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/pl/p1/b2 Beacon at 58,53 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/pl/p1/m1 Chem recipe=plastic-bar at 63,49 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c1/pl/p1/m2 Chem recipe=plastic-bar at 63,53 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c1/pl/p2 Plas2 at 70,49 rot 0 sig 5e0d75de41
-inst bay_pmbay/c1/pl/p2/b1 Beacon at 70,49 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/pl/p2/b2 Beacon at 70,53 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/pl/p2/m1 Chem recipe=plastic-bar at 75,49 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c1/pl/p2/m2 Chem recipe=plastic-bar at 75,53 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c1/prod/0 ProdB at 81,37 rot 0 sig 3618d4caaf
-inst bay_pmbay/c1/prod/0/b Beacon at 81,37 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/prod/0/u Asm3 recipe=productivity-module at 86,37 rot 3 sig 3bd947971b
-inst bay_pmbay/c1/prod/1 ProdB at 81,33 rot 0 sig 5623fb7bc2
-inst bay_pmbay/c1/prod/1/b Beacon at 81,33 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/prod/1/u Asm3 recipe=productivity-module at 86,33 rot 3 sig 3bd947971b
-inst bay_pmbay/c1/prod/2 ProdB at 81,29 rot 0 sig 29f5746af4
-inst bay_pmbay/c1/prod/2/b Beacon at 81,29 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/prod/2/u Asm3 recipe=productivity-module at 86,29 rot 3 sig 3bd947971b
-inst bay_pmbay/c1/prod/3 ProdB at 81,25 rot 0 sig 79a387c67d
-inst bay_pmbay/c1/prod/3/b Beacon at 81,25 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/prod/3/u Asm3 recipe=productivity-module at 86,25 rot 3 sig 3bd947971b
-inst bay_pmbay/c1/prod/4 ProdB at 81,21 rot 0 sig 545c567be0
-inst bay_pmbay/c1/prod/4/b Beacon at 81,21 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/prod/4/u Asm3 recipe=productivity-module at 86,21 rot 3 sig 3bd947971b
-inst bay_pmbay/c1/rp RedPair at 58,8 rot 0 sig a129c7e996
-inst bay_pmbay/c1/rp/red2/0 RedB at 70,30 rot 0 sig f4d2dcc5f1
-inst bay_pmbay/c1/rp/red2/0/b1 Beacon at 70,30 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red2/0/b2 Beacon at 70,33 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red2/0/b3 Beacon at 70,36 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red2/0/c Asm3 recipe=copper-cable at 75,34 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/rp/red2/0/r1 Asm3 recipe=advanced-circuit at 75,30 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red2/0/r2 Asm3 recipe=advanced-circuit at 75,38 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red2/1 RedB at 70,19 rot 0 sig b2981f8b02
-inst bay_pmbay/c1/rp/red2/1/b1 Beacon at 70,19 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red2/1/b2 Beacon at 70,22 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red2/1/b3 Beacon at 70,25 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red2/1/c Asm3 recipe=copper-cable at 75,23 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/rp/red2/1/r1 Asm3 recipe=advanced-circuit at 75,19 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red2/1/r2 Asm3 recipe=advanced-circuit at 75,27 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red/0 RedB at 58,30 rot 0 sig 00ec82ac7a
-inst bay_pmbay/c1/rp/red/0/b1 Beacon at 58,30 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/0/b2 Beacon at 58,33 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/0/b3 Beacon at 58,36 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/0/c Asm3 recipe=copper-cable at 63,34 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/rp/red/0/r1 Asm3 recipe=advanced-circuit at 63,30 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red/0/r2 Asm3 recipe=advanced-circuit at 63,38 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red/1 RedB at 58,19 rot 0 sig 5d9ef52790
-inst bay_pmbay/c1/rp/red/1/b1 Beacon at 58,19 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/1/b2 Beacon at 58,22 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/1/b3 Beacon at 58,25 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/1/c Asm3 recipe=copper-cable at 63,23 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/rp/red/1/r1 Asm3 recipe=advanced-circuit at 63,19 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red/1/r2 Asm3 recipe=advanced-circuit at 63,27 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red/2 RedB at 58,8 rot 0 sig 1d927d7c69
-inst bay_pmbay/c1/rp/red/2/b1 Beacon at 58,8 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/2/b2 Beacon at 58,11 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/2/b3 Beacon at 58,14 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/2/c Asm3 recipe=copper-cable at 63,12 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/rp/red/2/r1 Asm3 recipe=advanced-circuit at 63,8 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red/2/r2 Asm3 recipe=advanced-circuit at 63,16 rot 0 sig 36d44730b6
-inst bay_pmbay/c2 PMChain at 8,72 rot 0 sig a354780c0c
-inst bay_pmbay/c2/cua/0 FurnB ore=copper-ore plate=copper-plate at 8,103 rot 0 sig 26b703baae
-inst bay_pmbay/c2/cua/0/b Beacon at 8,103 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cua/0/f EFurn recipe=copper-plate at 13,103 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cua/1 FurnB ore=copper-ore plate=copper-plate at 8,100 rot 0 sig 8f592f4d7d
-inst bay_pmbay/c2/cua/1/b Beacon at 8,100 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cua/1/f EFurn recipe=copper-plate at 13,100 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cua/2 FurnB ore=copper-ore plate=copper-plate at 8,97 rot 0 sig 69e60c91c4
-inst bay_pmbay/c2/cua/2/b Beacon at 8,97 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cua/2/f EFurn recipe=copper-plate at 13,97 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cua/3 FurnB ore=copper-ore plate=copper-plate at 8,94 rot 0 sig 0b98862ae9
-inst bay_pmbay/c2/cua/3/b Beacon at 8,94 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cua/3/f EFurn recipe=copper-plate at 13,94 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cua/4 FurnB ore=copper-ore plate=copper-plate at 8,91 rot 0 sig fb7dafbcc3
-inst bay_pmbay/c2/cua/4/b Beacon at 8,91 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cua/4/f EFurn recipe=copper-plate at 13,91 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cur/0 FurnB ore=copper-ore plate=copper-plate at 48,103 rot 0 sig f3b6b3707c
-inst bay_pmbay/c2/cur/0/b Beacon at 48,103 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cur/0/f EFurn recipe=copper-plate at 53,103 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cur/1 FurnB ore=copper-ore plate=copper-plate at 48,100 rot 0 sig 1b55acde09
-inst bay_pmbay/c2/cur/1/b Beacon at 48,100 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cur/1/f EFurn recipe=copper-plate at 53,100 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cur/2 FurnB ore=copper-ore plate=copper-plate at 48,97 rot 0 sig b4735439b7
-inst bay_pmbay/c2/cur/2/b Beacon at 48,97 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cur/2/f EFurn recipe=copper-plate at 53,97 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/fea/0 FurnB ore=iron-ore plate=iron-plate at 18,103 rot 0 sig e1ab3a78c0
-inst bay_pmbay/c2/fea/0/b Beacon at 18,103 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/fea/0/f EFurn recipe=iron-plate at 23,103 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/fea/1 FurnB ore=iron-ore plate=iron-plate at 18,100 rot 0 sig e443656657
-inst bay_pmbay/c2/fea/1/b Beacon at 18,100 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/fea/1/f EFurn recipe=iron-plate at 23,100 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/fea/2 FurnB ore=iron-ore plate=iron-plate at 18,97 rot 0 sig 23bf43ae28
-inst bay_pmbay/c2/fea/2/b Beacon at 18,97 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/fea/2/f EFurn recipe=iron-plate at 23,97 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/fea/3 FurnB ore=iron-ore plate=iron-plate at 18,94 rot 0 sig cf2b96bffc
-inst bay_pmbay/c2/fea/3/b Beacon at 18,94 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/fea/3/f EFurn recipe=iron-plate at 23,94 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/ga/0 GreenB at 28,99 rot 0 sig b7b4f56cc3
-inst bay_pmbay/c2/ga/0/b1 Beacon at 28,99 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/ga/0/b2 Beacon at 28,102 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/ga/0/c Asm3 recipe=copper-cable at 33,99 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/ga/0/g Asm3 recipe=electronic-circuit at 33,103 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/ga/1 GreenB at 28,92 rot 0 sig 3d53bc682c
-inst bay_pmbay/c2/ga/1/b1 Beacon at 28,92 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/ga/1/b2 Beacon at 28,95 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/ga/1/c Asm3 recipe=copper-cable at 33,92 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/ga/1/g Asm3 recipe=electronic-circuit at 33,96 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/gb/0 GreenB at 38,99 rot 0 sig b91d815b4a
-inst bay_pmbay/c2/gb/0/b1 Beacon at 38,99 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/gb/0/b2 Beacon at 38,102 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/gb/0/c Asm3 recipe=copper-cable at 43,99 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/gb/0/g Asm3 recipe=electronic-circuit at 43,103 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/pl PlasPair at 58,114 rot 0 sig 04b298dbd5
-inst bay_pmbay/c2/pl/p1 Plas2 at 58,114 rot 0 sig 33a3b5ea1e
-inst bay_pmbay/c2/pl/p1/b1 Beacon at 58,114 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/pl/p1/b2 Beacon at 58,118 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/pl/p1/m1 Chem recipe=plastic-bar at 63,114 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c2/pl/p1/m2 Chem recipe=plastic-bar at 63,118 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c2/pl/p2 Plas2 at 70,114 rot 0 sig 54684979ce
-inst bay_pmbay/c2/pl/p2/b1 Beacon at 70,114 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/pl/p2/b2 Beacon at 70,118 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/pl/p2/m1 Chem recipe=plastic-bar at 75,114 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c2/pl/p2/m2 Chem recipe=plastic-bar at 75,118 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c2/prod/0 ProdB at 81,102 rot 0 sig f6a7f8d8df
-inst bay_pmbay/c2/prod/0/b Beacon at 81,102 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/prod/0/u Asm3 recipe=productivity-module at 86,102 rot 3 sig 3bd947971b
-inst bay_pmbay/c2/prod/1 ProdB at 81,98 rot 0 sig d7eda43898
-inst bay_pmbay/c2/prod/1/b Beacon at 81,98 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/prod/1/u Asm3 recipe=productivity-module at 86,98 rot 3 sig 3bd947971b
-inst bay_pmbay/c2/prod/2 ProdB at 81,94 rot 0 sig 409a8e8b3a
-inst bay_pmbay/c2/prod/2/b Beacon at 81,94 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/prod/2/u Asm3 recipe=productivity-module at 86,94 rot 3 sig 3bd947971b
-inst bay_pmbay/c2/prod/3 ProdB at 81,90 rot 0 sig faa40cf4b0
-inst bay_pmbay/c2/prod/3/b Beacon at 81,90 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/prod/3/u Asm3 recipe=productivity-module at 86,90 rot 3 sig 3bd947971b
-inst bay_pmbay/c2/prod/4 ProdB at 81,86 rot 0 sig c4556c82ee
-inst bay_pmbay/c2/prod/4/b Beacon at 81,86 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/prod/4/u Asm3 recipe=productivity-module at 86,86 rot 3 sig 3bd947971b
-inst bay_pmbay/c2/rp RedPair at 58,73 rot 0 sig 81707fa176
-inst bay_pmbay/c2/rp/red2/0 RedB at 70,95 rot 0 sig fb8ed14210
-inst bay_pmbay/c2/rp/red2/0/b1 Beacon at 70,95 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red2/0/b2 Beacon at 70,98 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red2/0/b3 Beacon at 70,101 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red2/0/c Asm3 recipe=copper-cable at 75,99 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/rp/red2/0/r1 Asm3 recipe=advanced-circuit at 75,95 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red2/0/r2 Asm3 recipe=advanced-circuit at 75,103 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red2/1 RedB at 70,84 rot 0 sig 6377456564
-inst bay_pmbay/c2/rp/red2/1/b1 Beacon at 70,84 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red2/1/b2 Beacon at 70,87 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red2/1/b3 Beacon at 70,90 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red2/1/c Asm3 recipe=copper-cable at 75,88 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/rp/red2/1/r1 Asm3 recipe=advanced-circuit at 75,84 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red2/1/r2 Asm3 recipe=advanced-circuit at 75,92 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red/0 RedB at 58,95 rot 0 sig fca5535a3b
-inst bay_pmbay/c2/rp/red/0/b1 Beacon at 58,95 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/0/b2 Beacon at 58,98 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/0/b3 Beacon at 58,101 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/0/c Asm3 recipe=copper-cable at 63,99 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/rp/red/0/r1 Asm3 recipe=advanced-circuit at 63,95 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red/0/r2 Asm3 recipe=advanced-circuit at 63,103 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red/1 RedB at 58,84 rot 0 sig a835532f11
-inst bay_pmbay/c2/rp/red/1/b1 Beacon at 58,84 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/1/b2 Beacon at 58,87 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/1/b3 Beacon at 58,90 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/1/c Asm3 recipe=copper-cable at 63,88 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/rp/red/1/r1 Asm3 recipe=advanced-circuit at 63,84 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red/1/r2 Asm3 recipe=advanced-circuit at 63,92 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red/2 RedB at 58,73 rot 0 sig 0c8b70c570
-inst bay_pmbay/c2/rp/red/2/b1 Beacon at 58,73 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/2/b2 Beacon at 58,76 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/2/b3 Beacon at 58,79 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/2/c Asm3 recipe=copper-cable at 63,77 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/rp/red/2/r1 Asm3 recipe=advanced-circuit at 63,73 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red/2/r2 Asm3 recipe=advanced-circuit at 63,81 rot 0 sig 36d44730b6
+inst bay_pmbay Bay_pmbay origin 4,4 rot 0 sig e320197eb5
+inst bay_pmbay/c1 PMChain origin 8,7 rot 0 sig 208271098a
+inst bay_pmbay/c1/cua/0 FurnB ore=copper-ore plate=copper-plate origin 8,38 rot 0 sig 19a6124e69
+inst bay_pmbay/c1/cua/0/b Beacon origin 8,38 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/cua/0/f EFurn recipe=copper-plate origin 13,38 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c1/cua/1 FurnB ore=copper-ore plate=copper-plate origin 8,35 rot 0 sig abbb41da91
+inst bay_pmbay/c1/cua/1/b Beacon origin 8,35 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/cua/1/f EFurn recipe=copper-plate origin 13,35 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c1/cua/2 FurnB ore=copper-ore plate=copper-plate origin 8,32 rot 0 sig 07ac9a17d6
+inst bay_pmbay/c1/cua/2/b Beacon origin 8,32 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/cua/2/f EFurn recipe=copper-plate origin 13,32 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c1/cua/3 FurnB ore=copper-ore plate=copper-plate origin 8,29 rot 0 sig ccb72e1839
+inst bay_pmbay/c1/cua/3/b Beacon origin 8,29 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/cua/3/f EFurn recipe=copper-plate origin 13,29 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c1/cua/4 FurnB ore=copper-ore plate=copper-plate origin 8,26 rot 0 sig febd60e86c
+inst bay_pmbay/c1/cua/4/b Beacon origin 8,26 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/cua/4/f EFurn recipe=copper-plate origin 13,26 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c1/cur/0 FurnB ore=copper-ore plate=copper-plate origin 48,38 rot 0 sig 9d41635e8d
+inst bay_pmbay/c1/cur/0/b Beacon origin 48,38 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/cur/0/f EFurn recipe=copper-plate origin 53,38 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c1/cur/1 FurnB ore=copper-ore plate=copper-plate origin 48,35 rot 0 sig 80e7799894
+inst bay_pmbay/c1/cur/1/b Beacon origin 48,35 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/cur/1/f EFurn recipe=copper-plate origin 53,35 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c1/cur/2 FurnB ore=copper-ore plate=copper-plate origin 48,32 rot 0 sig 7569183b8c
+inst bay_pmbay/c1/cur/2/b Beacon origin 48,32 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/cur/2/f EFurn recipe=copper-plate origin 53,32 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c1/fea/0 FurnB ore=iron-ore plate=iron-plate origin 18,38 rot 0 sig 474c14a1e9
+inst bay_pmbay/c1/fea/0/b Beacon origin 18,38 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/fea/0/f EFurn recipe=iron-plate origin 23,38 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c1/fea/1 FurnB ore=iron-ore plate=iron-plate origin 18,35 rot 0 sig e3669d8686
+inst bay_pmbay/c1/fea/1/b Beacon origin 18,35 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/fea/1/f EFurn recipe=iron-plate origin 23,35 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c1/fea/2 FurnB ore=iron-ore plate=iron-plate origin 18,32 rot 0 sig 7758ad33c5
+inst bay_pmbay/c1/fea/2/b Beacon origin 18,32 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/fea/2/f EFurn recipe=iron-plate origin 23,32 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c1/fea/3 FurnB ore=iron-ore plate=iron-plate origin 18,29 rot 0 sig fd8e7b0b23
+inst bay_pmbay/c1/fea/3/b Beacon origin 18,29 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/fea/3/f EFurn recipe=iron-plate origin 23,29 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c1/ga/0 GreenB origin 28,34 rot 0 sig ed59b5e990
+inst bay_pmbay/c1/ga/0/b1 Beacon origin 28,34 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/ga/0/b2 Beacon origin 28,37 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/ga/0/c Asm3 recipe=copper-cable origin 33,34 rot 0 sig 3bd947971b
+inst bay_pmbay/c1/ga/0/g Asm3 recipe=electronic-circuit origin 33,38 rot 0 sig 36d44730b6
+inst bay_pmbay/c1/ga/1 GreenB origin 28,27 rot 0 sig 14e20cb1e7
+inst bay_pmbay/c1/ga/1/b1 Beacon origin 28,27 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/ga/1/b2 Beacon origin 28,30 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/ga/1/c Asm3 recipe=copper-cable origin 33,27 rot 0 sig 3bd947971b
+inst bay_pmbay/c1/ga/1/g Asm3 recipe=electronic-circuit origin 33,31 rot 0 sig 36d44730b6
+inst bay_pmbay/c1/gb/0 GreenB origin 38,34 rot 0 sig 3a8ee141a4
+inst bay_pmbay/c1/gb/0/b1 Beacon origin 38,34 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/gb/0/b2 Beacon origin 38,37 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/gb/0/c Asm3 recipe=copper-cable origin 43,34 rot 0 sig 3bd947971b
+inst bay_pmbay/c1/gb/0/g Asm3 recipe=electronic-circuit origin 43,38 rot 0 sig 36d44730b6
+inst bay_pmbay/c1/pl PlasPair origin 58,49 rot 0 sig 15cec493d0
+inst bay_pmbay/c1/pl/p1 Plas2 origin 58,49 rot 0 sig 6d77e9e7d3
+inst bay_pmbay/c1/pl/p1/b1 Beacon origin 58,49 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/pl/p1/b2 Beacon origin 58,53 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/pl/p1/m1 Chem recipe=plastic-bar origin 63,51 rot 3 sig 2bb1263c9b
+inst bay_pmbay/c1/pl/p1/m2 Chem recipe=plastic-bar origin 63,55 rot 3 sig 2bb1263c9b
+inst bay_pmbay/c1/pl/p2 Plas2 origin 70,49 rot 0 sig 5e0d75de41
+inst bay_pmbay/c1/pl/p2/b1 Beacon origin 70,49 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/pl/p2/b2 Beacon origin 70,53 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/pl/p2/m1 Chem recipe=plastic-bar origin 75,51 rot 3 sig 2bb1263c9b
+inst bay_pmbay/c1/pl/p2/m2 Chem recipe=plastic-bar origin 75,55 rot 3 sig 2bb1263c9b
+inst bay_pmbay/c1/prod/0 ProdB origin 81,37 rot 0 sig 3618d4caaf
+inst bay_pmbay/c1/prod/0/b Beacon origin 81,37 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/prod/0/u Asm3 recipe=productivity-module origin 86,39 rot 3 sig 3bd947971b
+inst bay_pmbay/c1/prod/1 ProdB origin 81,33 rot 0 sig 5623fb7bc2
+inst bay_pmbay/c1/prod/1/b Beacon origin 81,33 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/prod/1/u Asm3 recipe=productivity-module origin 86,35 rot 3 sig 3bd947971b
+inst bay_pmbay/c1/prod/2 ProdB origin 81,29 rot 0 sig 29f5746af4
+inst bay_pmbay/c1/prod/2/b Beacon origin 81,29 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/prod/2/u Asm3 recipe=productivity-module origin 86,31 rot 3 sig 3bd947971b
+inst bay_pmbay/c1/prod/3 ProdB origin 81,25 rot 0 sig 79a387c67d
+inst bay_pmbay/c1/prod/3/b Beacon origin 81,25 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/prod/3/u Asm3 recipe=productivity-module origin 86,27 rot 3 sig 3bd947971b
+inst bay_pmbay/c1/prod/4 ProdB origin 81,21 rot 0 sig 545c567be0
+inst bay_pmbay/c1/prod/4/b Beacon origin 81,21 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/prod/4/u Asm3 recipe=productivity-module origin 86,23 rot 3 sig 3bd947971b
+inst bay_pmbay/c1/rp RedPair origin 58,8 rot 0 sig a129c7e996
+inst bay_pmbay/c1/rp/red2/0 RedB origin 70,30 rot 0 sig f4d2dcc5f1
+inst bay_pmbay/c1/rp/red2/0/b1 Beacon origin 70,30 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red2/0/b2 Beacon origin 70,33 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red2/0/b3 Beacon origin 70,36 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red2/0/c Asm3 recipe=copper-cable origin 75,34 rot 0 sig 3bd947971b
+inst bay_pmbay/c1/rp/red2/0/r1 Asm3 recipe=advanced-circuit origin 75,30 rot 0 sig 36d44730b6
+inst bay_pmbay/c1/rp/red2/0/r2 Asm3 recipe=advanced-circuit origin 75,38 rot 0 sig 36d44730b6
+inst bay_pmbay/c1/rp/red2/1 RedB origin 70,19 rot 0 sig b2981f8b02
+inst bay_pmbay/c1/rp/red2/1/b1 Beacon origin 70,19 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red2/1/b2 Beacon origin 70,22 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red2/1/b3 Beacon origin 70,25 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red2/1/c Asm3 recipe=copper-cable origin 75,23 rot 0 sig 3bd947971b
+inst bay_pmbay/c1/rp/red2/1/r1 Asm3 recipe=advanced-circuit origin 75,19 rot 0 sig 36d44730b6
+inst bay_pmbay/c1/rp/red2/1/r2 Asm3 recipe=advanced-circuit origin 75,27 rot 0 sig 36d44730b6
+inst bay_pmbay/c1/rp/red/0 RedB origin 58,30 rot 0 sig 00ec82ac7a
+inst bay_pmbay/c1/rp/red/0/b1 Beacon origin 58,30 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red/0/b2 Beacon origin 58,33 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red/0/b3 Beacon origin 58,36 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red/0/c Asm3 recipe=copper-cable origin 63,34 rot 0 sig 3bd947971b
+inst bay_pmbay/c1/rp/red/0/r1 Asm3 recipe=advanced-circuit origin 63,30 rot 0 sig 36d44730b6
+inst bay_pmbay/c1/rp/red/0/r2 Asm3 recipe=advanced-circuit origin 63,38 rot 0 sig 36d44730b6
+inst bay_pmbay/c1/rp/red/1 RedB origin 58,19 rot 0 sig 5d9ef52790
+inst bay_pmbay/c1/rp/red/1/b1 Beacon origin 58,19 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red/1/b2 Beacon origin 58,22 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red/1/b3 Beacon origin 58,25 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red/1/c Asm3 recipe=copper-cable origin 63,23 rot 0 sig 3bd947971b
+inst bay_pmbay/c1/rp/red/1/r1 Asm3 recipe=advanced-circuit origin 63,19 rot 0 sig 36d44730b6
+inst bay_pmbay/c1/rp/red/1/r2 Asm3 recipe=advanced-circuit origin 63,27 rot 0 sig 36d44730b6
+inst bay_pmbay/c1/rp/red/2 RedB origin 58,8 rot 0 sig 1d927d7c69
+inst bay_pmbay/c1/rp/red/2/b1 Beacon origin 58,8 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red/2/b2 Beacon origin 58,11 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red/2/b3 Beacon origin 58,14 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c1/rp/red/2/c Asm3 recipe=copper-cable origin 63,12 rot 0 sig 3bd947971b
+inst bay_pmbay/c1/rp/red/2/r1 Asm3 recipe=advanced-circuit origin 63,8 rot 0 sig 36d44730b6
+inst bay_pmbay/c1/rp/red/2/r2 Asm3 recipe=advanced-circuit origin 63,16 rot 0 sig 36d44730b6
+inst bay_pmbay/c2 PMChain origin 8,72 rot 0 sig a354780c0c
+inst bay_pmbay/c2/cua/0 FurnB ore=copper-ore plate=copper-plate origin 8,103 rot 0 sig 26b703baae
+inst bay_pmbay/c2/cua/0/b Beacon origin 8,103 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/cua/0/f EFurn recipe=copper-plate origin 13,103 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c2/cua/1 FurnB ore=copper-ore plate=copper-plate origin 8,100 rot 0 sig 8f592f4d7d
+inst bay_pmbay/c2/cua/1/b Beacon origin 8,100 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/cua/1/f EFurn recipe=copper-plate origin 13,100 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c2/cua/2 FurnB ore=copper-ore plate=copper-plate origin 8,97 rot 0 sig 69e60c91c4
+inst bay_pmbay/c2/cua/2/b Beacon origin 8,97 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/cua/2/f EFurn recipe=copper-plate origin 13,97 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c2/cua/3 FurnB ore=copper-ore plate=copper-plate origin 8,94 rot 0 sig 0b98862ae9
+inst bay_pmbay/c2/cua/3/b Beacon origin 8,94 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/cua/3/f EFurn recipe=copper-plate origin 13,94 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c2/cua/4 FurnB ore=copper-ore plate=copper-plate origin 8,91 rot 0 sig fb7dafbcc3
+inst bay_pmbay/c2/cua/4/b Beacon origin 8,91 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/cua/4/f EFurn recipe=copper-plate origin 13,91 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c2/cur/0 FurnB ore=copper-ore plate=copper-plate origin 48,103 rot 0 sig f3b6b3707c
+inst bay_pmbay/c2/cur/0/b Beacon origin 48,103 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/cur/0/f EFurn recipe=copper-plate origin 53,103 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c2/cur/1 FurnB ore=copper-ore plate=copper-plate origin 48,100 rot 0 sig 1b55acde09
+inst bay_pmbay/c2/cur/1/b Beacon origin 48,100 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/cur/1/f EFurn recipe=copper-plate origin 53,100 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c2/cur/2 FurnB ore=copper-ore plate=copper-plate origin 48,97 rot 0 sig b4735439b7
+inst bay_pmbay/c2/cur/2/b Beacon origin 48,97 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/cur/2/f EFurn recipe=copper-plate origin 53,97 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c2/fea/0 FurnB ore=iron-ore plate=iron-plate origin 18,103 rot 0 sig e1ab3a78c0
+inst bay_pmbay/c2/fea/0/b Beacon origin 18,103 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/fea/0/f EFurn recipe=iron-plate origin 23,103 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c2/fea/1 FurnB ore=iron-ore plate=iron-plate origin 18,100 rot 0 sig e443656657
+inst bay_pmbay/c2/fea/1/b Beacon origin 18,100 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/fea/1/f EFurn recipe=iron-plate origin 23,100 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c2/fea/2 FurnB ore=iron-ore plate=iron-plate origin 18,97 rot 0 sig 23bf43ae28
+inst bay_pmbay/c2/fea/2/b Beacon origin 18,97 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/fea/2/f EFurn recipe=iron-plate origin 23,97 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c2/fea/3 FurnB ore=iron-ore plate=iron-plate origin 18,94 rot 0 sig cf2b96bffc
+inst bay_pmbay/c2/fea/3/b Beacon origin 18,94 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/fea/3/f EFurn recipe=iron-plate origin 23,94 rot 0 sig e4c86cf0dd
+inst bay_pmbay/c2/ga/0 GreenB origin 28,99 rot 0 sig b7b4f56cc3
+inst bay_pmbay/c2/ga/0/b1 Beacon origin 28,99 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/ga/0/b2 Beacon origin 28,102 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/ga/0/c Asm3 recipe=copper-cable origin 33,99 rot 0 sig 3bd947971b
+inst bay_pmbay/c2/ga/0/g Asm3 recipe=electronic-circuit origin 33,103 rot 0 sig 36d44730b6
+inst bay_pmbay/c2/ga/1 GreenB origin 28,92 rot 0 sig 3d53bc682c
+inst bay_pmbay/c2/ga/1/b1 Beacon origin 28,92 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/ga/1/b2 Beacon origin 28,95 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/ga/1/c Asm3 recipe=copper-cable origin 33,92 rot 0 sig 3bd947971b
+inst bay_pmbay/c2/ga/1/g Asm3 recipe=electronic-circuit origin 33,96 rot 0 sig 36d44730b6
+inst bay_pmbay/c2/gb/0 GreenB origin 38,99 rot 0 sig b91d815b4a
+inst bay_pmbay/c2/gb/0/b1 Beacon origin 38,99 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/gb/0/b2 Beacon origin 38,102 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/gb/0/c Asm3 recipe=copper-cable origin 43,99 rot 0 sig 3bd947971b
+inst bay_pmbay/c2/gb/0/g Asm3 recipe=electronic-circuit origin 43,103 rot 0 sig 36d44730b6
+inst bay_pmbay/c2/pl PlasPair origin 58,114 rot 0 sig 04b298dbd5
+inst bay_pmbay/c2/pl/p1 Plas2 origin 58,114 rot 0 sig 33a3b5ea1e
+inst bay_pmbay/c2/pl/p1/b1 Beacon origin 58,114 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/pl/p1/b2 Beacon origin 58,118 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/pl/p1/m1 Chem recipe=plastic-bar origin 63,116 rot 3 sig 2bb1263c9b
+inst bay_pmbay/c2/pl/p1/m2 Chem recipe=plastic-bar origin 63,120 rot 3 sig 2bb1263c9b
+inst bay_pmbay/c2/pl/p2 Plas2 origin 70,114 rot 0 sig 54684979ce
+inst bay_pmbay/c2/pl/p2/b1 Beacon origin 70,114 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/pl/p2/b2 Beacon origin 70,118 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/pl/p2/m1 Chem recipe=plastic-bar origin 75,116 rot 3 sig 2bb1263c9b
+inst bay_pmbay/c2/pl/p2/m2 Chem recipe=plastic-bar origin 75,120 rot 3 sig 2bb1263c9b
+inst bay_pmbay/c2/prod/0 ProdB origin 81,102 rot 0 sig f6a7f8d8df
+inst bay_pmbay/c2/prod/0/b Beacon origin 81,102 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/prod/0/u Asm3 recipe=productivity-module origin 86,104 rot 3 sig 3bd947971b
+inst bay_pmbay/c2/prod/1 ProdB origin 81,98 rot 0 sig d7eda43898
+inst bay_pmbay/c2/prod/1/b Beacon origin 81,98 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/prod/1/u Asm3 recipe=productivity-module origin 86,100 rot 3 sig 3bd947971b
+inst bay_pmbay/c2/prod/2 ProdB origin 81,94 rot 0 sig 409a8e8b3a
+inst bay_pmbay/c2/prod/2/b Beacon origin 81,94 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/prod/2/u Asm3 recipe=productivity-module origin 86,96 rot 3 sig 3bd947971b
+inst bay_pmbay/c2/prod/3 ProdB origin 81,90 rot 0 sig faa40cf4b0
+inst bay_pmbay/c2/prod/3/b Beacon origin 81,90 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/prod/3/u Asm3 recipe=productivity-module origin 86,92 rot 3 sig 3bd947971b
+inst bay_pmbay/c2/prod/4 ProdB origin 81,86 rot 0 sig c4556c82ee
+inst bay_pmbay/c2/prod/4/b Beacon origin 81,86 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/prod/4/u Asm3 recipe=productivity-module origin 86,88 rot 3 sig 3bd947971b
+inst bay_pmbay/c2/rp RedPair origin 58,73 rot 0 sig 81707fa176
+inst bay_pmbay/c2/rp/red2/0 RedB origin 70,95 rot 0 sig fb8ed14210
+inst bay_pmbay/c2/rp/red2/0/b1 Beacon origin 70,95 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red2/0/b2 Beacon origin 70,98 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red2/0/b3 Beacon origin 70,101 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red2/0/c Asm3 recipe=copper-cable origin 75,99 rot 0 sig 3bd947971b
+inst bay_pmbay/c2/rp/red2/0/r1 Asm3 recipe=advanced-circuit origin 75,95 rot 0 sig 36d44730b6
+inst bay_pmbay/c2/rp/red2/0/r2 Asm3 recipe=advanced-circuit origin 75,103 rot 0 sig 36d44730b6
+inst bay_pmbay/c2/rp/red2/1 RedB origin 70,84 rot 0 sig 6377456564
+inst bay_pmbay/c2/rp/red2/1/b1 Beacon origin 70,84 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red2/1/b2 Beacon origin 70,87 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red2/1/b3 Beacon origin 70,90 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red2/1/c Asm3 recipe=copper-cable origin 75,88 rot 0 sig 3bd947971b
+inst bay_pmbay/c2/rp/red2/1/r1 Asm3 recipe=advanced-circuit origin 75,84 rot 0 sig 36d44730b6
+inst bay_pmbay/c2/rp/red2/1/r2 Asm3 recipe=advanced-circuit origin 75,92 rot 0 sig 36d44730b6
+inst bay_pmbay/c2/rp/red/0 RedB origin 58,95 rot 0 sig fca5535a3b
+inst bay_pmbay/c2/rp/red/0/b1 Beacon origin 58,95 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red/0/b2 Beacon origin 58,98 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red/0/b3 Beacon origin 58,101 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red/0/c Asm3 recipe=copper-cable origin 63,99 rot 0 sig 3bd947971b
+inst bay_pmbay/c2/rp/red/0/r1 Asm3 recipe=advanced-circuit origin 63,95 rot 0 sig 36d44730b6
+inst bay_pmbay/c2/rp/red/0/r2 Asm3 recipe=advanced-circuit origin 63,103 rot 0 sig 36d44730b6
+inst bay_pmbay/c2/rp/red/1 RedB origin 58,84 rot 0 sig a835532f11
+inst bay_pmbay/c2/rp/red/1/b1 Beacon origin 58,84 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red/1/b2 Beacon origin 58,87 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red/1/b3 Beacon origin 58,90 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red/1/c Asm3 recipe=copper-cable origin 63,88 rot 0 sig 3bd947971b
+inst bay_pmbay/c2/rp/red/1/r1 Asm3 recipe=advanced-circuit origin 63,84 rot 0 sig 36d44730b6
+inst bay_pmbay/c2/rp/red/1/r2 Asm3 recipe=advanced-circuit origin 63,92 rot 0 sig 36d44730b6
+inst bay_pmbay/c2/rp/red/2 RedB origin 58,73 rot 0 sig 0c8b70c570
+inst bay_pmbay/c2/rp/red/2/b1 Beacon origin 58,73 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red/2/b2 Beacon origin 58,76 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red/2/b3 Beacon origin 58,79 rot 0 sig 0ba690cc2a
+inst bay_pmbay/c2/rp/red/2/c Asm3 recipe=copper-cable origin 63,77 rot 0 sig 3bd947971b
+inst bay_pmbay/c2/rp/red/2/r1 Asm3 recipe=advanced-circuit origin 63,73 rot 0 sig 36d44730b6
+inst bay_pmbay/c2/rp/red/2/r2 Asm3 recipe=advanced-circuit origin 63,81 rot 0 sig 36d44730b6
 cover power power pole=medium-electric-pole
 port bay_pmbay.f_gas_in at 93,96 dir W lane R items petroleum-gas
 port bay_pmbay.out at 93,40 dir E lane L items productivity-module

@@ -1,2 +1,2 @@
 fkp 2 surface nauvis
-plot plant at -33,-38 rot 0 size 39x46 module=plant
+plot plant origin -33,-38 rot 0 size 39x46 module=plant

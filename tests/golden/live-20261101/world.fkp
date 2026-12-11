@@ -1,434 +1,434 @@
 fkp 2 factory world
 size 1556x1246
-inst ab Assembler machine=assembling-machine-2 recipe=sulfuric-acid-barrel at 1032,934 rot 0 sig d9737e88ff
-inst abp Chest limit=1 provider=true at 1036,935 rot 0 sig c724e6c441
-inst abx Chest limit=6 provider=true at 1038,983 rot 0 sig c724e6c441
-inst ac4 Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1037,985 rot 0 sig b930a18f71
-inst ac5 Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1049,985 rot 0 sig 1a068340b5
-inst ac6 Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1057,985 rot 0 sig 1a068340b5
-inst acid ChemPlant recipe=sulfuric-acid at 1018,947 rot 0 sig 4da6e6d42a
-inst automall Literal file=mall-v0.json at 1006,997 rot 0 sig e159f178a5
-inst b5_acb Chest limit=5 provider=true at 1466,983 rot 0 sig c724e6c441
-inst b5_adv/0 AdvCircuitCell2 at 1430,1009 rot 0 sig fbaf242f87
-inst b5_adv/0/m Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1433,1009 rot 0 sig 1a068340b5
-inst b5_adv/1 AdvCircuitCell2 at 1430,1006 rot 0 sig 9d772be68e
-inst b5_adv/1/m Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1433,1006 rot 0 sig 1a068340b5
-inst b5_adv/2 AdvCircuitCell2 at 1430,1003 rot 0 sig 2fa69445b5
-inst b5_adv/2/m Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1433,1003 rot 0 sig 1a068340b5
-inst b5_adv/3 AdvCircuitCell2 at 1430,1000 rot 0 sig a345f0a688
-inst b5_adv/3/m Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1433,1000 rot 0 sig 1a068340b5
-inst b5_adv/4 AdvCircuitCell2 at 1430,997 rot 0 sig c4d8ae7058
-inst b5_adv/4/m Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1433,997 rot 0 sig 1a068340b5
-inst b5_adv/5 AdvCircuitCell2 at 1430,994 rot 0 sig e9286007ba
-inst b5_adv/5/m Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1433,994 rot 0 sig 1a068340b5
-inst b5_adv/6 AdvCircuitCell2 at 1430,991 rot 0 sig 1282bef7ab
-inst b5_adv/6/m Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1433,991 rot 0 sig 1a068340b5
-inst b5_adv/7 AdvCircuitCell2 at 1430,988 rot 0 sig a99c3bf151
-inst b5_adv/7/m Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1433,988 rot 0 sig 1a068340b5
-inst b5_cabl Assembler machine=assembling-machine-2 recipe=copper-cable at 1492,970 rot 0 sig 8f76b2a5c0
-inst b5_chem/0 ChemCell2 at 1462,1009 rot 0 sig 6007c03319
-inst b5_chem/0/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack at 1465,1009 rot 0 sig 1a068340b5
-inst b5_chem/1 ChemCell2 at 1462,1006 rot 0 sig 2d4b9f1890
-inst b5_chem/1/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack at 1465,1006 rot 0 sig 1a068340b5
-inst b5_chem/2 ChemCell2 at 1462,1003 rot 0 sig a5000c7ba0
-inst b5_chem/2/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack at 1465,1003 rot 0 sig 1a068340b5
-inst b5_chem/3 ChemCell2 at 1462,1000 rot 0 sig 508b955320
-inst b5_chem/3/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack at 1465,1000 rot 0 sig 1a068340b5
-inst b5_chem/4 ChemCell2 at 1462,997 rot 0 sig cb99d39a89
-inst b5_chem/4/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack at 1465,997 rot 0 sig 1a068340b5
-inst b5_chem/5 ChemCell2 at 1462,994 rot 0 sig 325c132df2
-inst b5_chem/5/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack at 1465,994 rot 0 sig 1a068340b5
-inst b5_chem/6 ChemCell2 at 1462,991 rot 0 sig 28a615b0df
-inst b5_chem/6/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack at 1465,991 rot 0 sig 1a068340b5
-inst b5_chem/7 ChemCell2 at 1462,988 rot 0 sig 5688cbe800
-inst b5_chem/7/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack at 1465,988 rot 0 sig 1a068340b5
-inst b5_circ CircuitCell at 1400,978 rot 0 sig dab17af788
-inst b5_circ/e0 Assembler recipe=copper-cable at 1413,978 rot 0 sig 3f9747f521
-inst b5_circ/e1 Assembler recipe=copper-cable at 1413,981 rot 0 sig 3f9747f521
-inst b5_circ/e2 Assembler recipe=copper-cable at 1413,984 rot 0 sig 3f9747f521
-inst b5_circ/ea Assembler recipe=electronic-circuit at 1417,979 rot 0 sig 98ad29fcda
-inst b5_circ/eb Assembler recipe=electronic-circuit at 1417,983 rot 0 sig 98ad29fcda
-inst b5_circ/w0 Assembler recipe=copper-cable at 1407,978 rot 0 sig 3f9747f521
-inst b5_circ/w1 Assembler recipe=copper-cable at 1407,981 rot 0 sig 3f9747f521
-inst b5_circ/w2 Assembler recipe=copper-cable at 1407,984 rot 0 sig 3f9747f521
-inst b5_circ/wa Assembler recipe=electronic-circuit at 1403,979 rot 0 sig 98ad29fcda
-inst b5_circ/wb Assembler recipe=electronic-circuit at 1403,983 rot 0 sig 98ad29fcda
-inst b5_eng/0 EngineCell at 1446,1006 rot 0 sig 4853996233
-inst b5_eng/0/m Assembler machine=assembling-machine-2 recipe=engine-unit at 1448,1006 rot 0 sig 85c8c59483
-inst b5_eng/1 EngineCell at 1446,1003 rot 0 sig 251e22489b
-inst b5_eng/1/m Assembler machine=assembling-machine-2 recipe=engine-unit at 1448,1003 rot 0 sig 85c8c59483
-inst b5_eng/2 EngineCell at 1446,1000 rot 0 sig eda9b649e0
-inst b5_eng/2/m Assembler machine=assembling-machine-2 recipe=engine-unit at 1448,1000 rot 0 sig 85c8c59483
-inst b5_eng/3 EngineCell at 1446,997 rot 0 sig aecbb5d7f4
-inst b5_eng/3/m Assembler machine=assembling-machine-2 recipe=engine-unit at 1448,997 rot 0 sig 85c8c59483
-inst b5_eng/4 EngineCell at 1446,994 rot 0 sig 9b0b432c22
-inst b5_eng/4/m Assembler machine=assembling-machine-2 recipe=engine-unit at 1448,994 rot 0 sig 85c8c59483
-inst b5_eng/5 EngineCell at 1446,991 rot 0 sig 5710818c0f
-inst b5_eng/5/m Assembler machine=assembling-machine-2 recipe=engine-unit at 1448,991 rot 0 sig 85c8c59483
-inst b5_eng/6 EngineCell at 1446,988 rot 0 sig 28972951fd
-inst b5_eng/6/m Assembler machine=assembling-machine-2 recipe=engine-unit at 1448,988 rot 0 sig 85c8c59483
-inst b5_gear Assembler machine=assembling-machine-2 recipe=iron-gear-wheel at 1484,970 rot 0 sig 8f76b2a5c0
-inst b5_pipe Assembler machine=assembling-machine-2 recipe=pipe at 1488,970 rot 0 sig 8f76b2a5c0
-inst b5_st/0 SteelCell at 1477,997 rot 0 sig d7d44014c5
-inst b5_st/0/f Furnace machine=electric-furnace recipe=steel-plate at 1479,997 rot 0 sig a73ef405b4
-inst b5_st/1 SteelCell at 1477,994 rot 0 sig 3f625bd7ec
-inst b5_st/1/f Furnace machine=electric-furnace recipe=steel-plate at 1479,994 rot 0 sig a73ef405b4
-inst b5_st/2 SteelCell at 1477,991 rot 0 sig 4cdb720a61
-inst b5_st/2/f Furnace machine=electric-furnace recipe=steel-plate at 1479,991 rot 0 sig a73ef405b4
-inst b5_st/3 SteelCell at 1477,988 rot 0 sig 21b4da5c9b
-inst b5_st/3/f Furnace machine=electric-furnace recipe=steel-plate at 1479,988 rot 0 sig a73ef405b4
-inst bat ChemPlant recipe=battery at 1024,947 rot 0 sig 4da6e6d42a
-inst bbx Chest limit=1 provider=true at 1024,951 rot 0 sig c724e6c441
-inst blue Blue at 1012,958 rot 0 sig de9d3bd4f3
-inst blue/ac1 Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1019,960 rot 0 sig 1a068340b5
-inst blue/ac2 Assembler machine=assembling-machine-2 recipe=advanced-circuit at 1019,967 rot 0 sig 1a068340b5
-inst blue/bl Assembler machine=assembling-machine-2 modules=speed-module recipe=chemical-science-pack at 1039,965 rot 0 sig 1a068340b5
-inst blue/bl2 Assembler machine=assembling-machine-2 modules=speed-module recipe=chemical-science-pack at 1039,960 rot 0 sig 1a068340b5
-inst blue/cb Assembler machine=assembling-machine-2 recipe=copper-cable at 1013,967 rot 0 sig 8f76b2a5c0
-inst blue/ci Assembler machine=assembling-machine-2 recipe=electronic-circuit at 1035,969 rot 0 sig 85c8c59483
-inst blue/en1 Assembler machine=assembling-machine-2 recipe=engine-unit at 1027,961 rot 0 sig 1a068340b5
-inst blue/en2 Assembler machine=assembling-machine-2 recipe=engine-unit at 1032,963 rot 0 sig 1a068340b5
-inst blue/gw Assembler recipe=iron-gear-wheel at 1026,969 rot 0 sig 3f9747f521
-inst blue/pp Assembler recipe=pipe at 1030,969 rot 0 sig 3f9747f521
-inst bm BeltMall2 at 1068,999 rot 0 sig 806422773d
-inst bm/bfb Chest limit=2 provider=true at 1075,1012 rot 0 sig c724e6c441
-inst bm/bfs Chest limit=1 provider=true at 1087,1012 rot 0 sig c724e6c441
-inst bm/bfu Chest limit=2 provider=true at 1081,1012 rot 0 sig c724e6c441
-inst bm/byb Chest limit=4 provider=true at 1075,1000 rot 0 sig c724e6c441
-inst bm/bys Chest limit=1 provider=true at 1087,1000 rot 0 sig c724e6c441
-inst bm/byu Chest limit=2 provider=true at 1081,1000 rot 0 sig c724e6c441
-inst bm/fb Assembler machine=assembling-machine-2 recipe=fast-transport-belt at 1074,1008 rot 0 sig 85c8c59483
-inst bm/fs Assembler machine=assembling-machine-2 recipe=fast-splitter at 1086,1008 rot 0 sig 1a068340b5
-inst bm/fu Assembler machine=assembling-machine-2 recipe=fast-underground-belt at 1080,1008 rot 0 sig 85c8c59483
-inst bm/ga1 Assembler machine=assembling-machine-2 recipe=iron-gear-wheel at 1068,1002 rot 0 sig 8f76b2a5c0
-inst bm/ga2 Assembler machine=assembling-machine-2 recipe=iron-gear-wheel at 1068,1008 rot 0 sig 8f76b2a5c0
-inst bm/gb1 Assembler machine=assembling-machine-2 recipe=iron-gear-wheel at 1092,1002 rot 0 sig 8f76b2a5c0
-inst bm/gb2 Assembler machine=assembling-machine-2 recipe=iron-gear-wheel at 1092,1008 rot 0 sig 8f76b2a5c0
-inst bm/yb Assembler machine=assembling-machine-2 recipe=transport-belt at 1074,1002 rot 0 sig 85c8c59483
-inst bm/ys Assembler machine=assembling-machine-2 recipe=splitter at 1086,1002 rot 0 sig 1a068340b5
-inst bm/yu Assembler machine=assembling-machine-2 recipe=underground-belt at 1080,1002 rot 0 sig 85c8c59483
-inst br_sm SmelterRow inserter=inserter n=6 recipe=stone-brick at 1050,1006 rot 0 sig e5fcd3605f
-inst brq Chest item=coal request=50 requester=true at 1040,1003 rot 0 sig 61565a40ca
-inst brx Chest limit=4 provider=true at 1040,1000 rot 0 sig c724e6c441
-inst c4_cm MinerRow n=4 resource=coal at 1386,848 rot 0 sig d961447d53
-inst c4_osp OffshorePump rate=1200 at 1434,1177 rot 1 sig a632356411
-inst c4_pb Chest limit=4 provider=true at 1396,1186 rot 0 sig c724e6c441
-inst c4_pj1 Pumpjack n=1 at 1182,1218 rot 0 sig 84d2b75a2d
-inst c4_pj2 Pumpjack n=1 at 1185,1233 rot 0 sig 84d2b75a2d
-inst c4_pj3 Pumpjack n=1 at 1175,1235 rot 0 sig 84d2b75a2d
-inst c4_pj4 Pumpjack n=1 at 1167,1238 rot 0 sig 84d2b75a2d
-inst c4_pj5 Pumpjack n=1 at 1191,1237 rot 0 sig 84d2b75a2d
-inst c4_pj6 Pumpjack n=1 at 1175,1240 rot 0 sig 84d2b75a2d
-inst c4_pj7 Pumpjack n=1 at 1185,1239 rot 0 sig 84d2b75a2d
-inst c4_pj8 Pumpjack n=1 at 1172,1243 rot 0 sig 84d2b75a2d
-inst c4_pl1 ChemPlant recipe=plastic-bar at 1394,1180 rot 0 sig 6c4c31d8b3
-inst c4_pl2 ChemPlant recipe=plastic-bar at 1400,1180 rot 0 sig 6c4c31d8b3
-inst c4_r1 Refinery recipe=basic-oil-processing at 1392,1170 rot 0 sig 95a14dc772
-inst c4_r2 Refinery recipe=basic-oil-processing at 1399,1170 rot 0 sig 95a14dc772
-inst c4_r3 Refinery recipe=basic-oil-processing at 1406,1170 rot 0 sig 95a14dc772
-inst c4_r4 Refinery recipe=basic-oil-processing at 1413,1170 rot 0 sig 95a14dc772
-inst c4_sb Chest limit=2 provider=true at 1412,1186 rot 0 sig c724e6c441
-inst c4_su ChemPlant recipe=sulfur at 1410,1180 rot 0 sig 6c4c31d8b3
-inst cb4 Assembler machine=assembling-machine-2 recipe=copper-cable at 1041,985 rot 0 sig 8f76b2a5c0
-inst cb5 Assembler machine=assembling-machine-2 recipe=copper-cable at 1061,985 rot 0 sig 8f76b2a5c0
-inst ci4 Assembler machine=assembling-machine-2 recipe=electronic-circuit at 1045,985 rot 0 sig 85c8c59483
-inst ci5 Assembler machine=assembling-machine-2 recipe=electronic-circuit at 1053,985 rot 0 sig 85c8c59483
-inst cl_cl Chest item=coal request=10 requester=true at 1072,1050 rot 0 sig 61565a40ca
-inst cl_dr MinerRow drill=burner-mining-drill fuel=coal inserter=inserter n=3 resource=coal at 1076,1046 rot 0 sig f9412529a2
-inst cl_el MinerRow n=4 resource=coal at 1084,1038 rot 0 sig d961447d53
-inst cl_el2 MinerRow n=6 resource=coal at 1078,1051 rot 0 sig d2c25e19b7
-inst cl_el3 MinerRow n=4 resource=coal at 1074,1037 rot 0 sig d961447d53
-inst cu2_a MinerRow n=16 resource=copper-ore at 1528,848 rot 0 sig 3c4f2b3969
-inst cu2_b MinerRow n=16 resource=copper-ore at 1528,858 rot 0 sig 3c4f2b3969
-inst cu2_box Chest plain=true at 1480,870 rot 0 sig c583941b9f
-inst cu2_col/0 CopperPair at 1505,863 rot 0 sig 552f0b1df2
-inst cu2_col/0/e Furnace machine=electric-furnace recipe=copper-plate at 1513,863 rot 0 sig a73ef405b4
-inst cu2_col/0/w Furnace machine=electric-furnace recipe=copper-plate at 1507,863 rot 0 sig a73ef405b4
-inst cu2_col/1 CopperPair at 1505,860 rot 0 sig 460f904417
-inst cu2_col/1/e Furnace machine=electric-furnace recipe=copper-plate at 1513,860 rot 0 sig a73ef405b4
-inst cu2_col/1/w Furnace machine=electric-furnace recipe=copper-plate at 1507,860 rot 0 sig a73ef405b4
-inst cu2_col/2 CopperPair at 1505,857 rot 0 sig 9f850ade3d
-inst cu2_col/2/e Furnace machine=electric-furnace recipe=copper-plate at 1513,857 rot 0 sig a73ef405b4
-inst cu2_col/2/w Furnace machine=electric-furnace recipe=copper-plate at 1507,857 rot 0 sig a73ef405b4
-inst cu2_col/3 CopperPair at 1505,854 rot 0 sig 5fd12ac32f
-inst cu2_col/3/e Furnace machine=electric-furnace recipe=copper-plate at 1513,854 rot 0 sig a73ef405b4
-inst cu2_col/3/w Furnace machine=electric-furnace recipe=copper-plate at 1507,854 rot 0 sig a73ef405b4
-inst cu2_col/4 CopperPair at 1505,851 rot 0 sig 01821fb911
-inst cu2_col/4/e Furnace machine=electric-furnace recipe=copper-plate at 1513,851 rot 0 sig a73ef405b4
-inst cu2_col/4/w Furnace machine=electric-furnace recipe=copper-plate at 1507,851 rot 0 sig a73ef405b4
-inst cu2_col/5 CopperPair at 1505,848 rot 0 sig 40b4117c68
-inst cu2_col/5/e Furnace machine=electric-furnace recipe=copper-plate at 1513,848 rot 0 sig a73ef405b4
-inst cu2_col/5/w Furnace machine=electric-furnace recipe=copper-plate at 1507,848 rot 0 sig a73ef405b4
-inst cu2_col/6 CopperPair at 1505,845 rot 0 sig 531619997b
-inst cu2_col/6/e Furnace machine=electric-furnace recipe=copper-plate at 1513,845 rot 0 sig a73ef405b4
-inst cu2_col/6/w Furnace machine=electric-furnace recipe=copper-plate at 1507,845 rot 0 sig a73ef405b4
-inst cu2_col/7 CopperPair at 1505,842 rot 0 sig 45f562095a
-inst cu2_col/7/e Furnace machine=electric-furnace recipe=copper-plate at 1513,842 rot 0 sig a73ef405b4
-inst cu2_col/7/w Furnace machine=electric-furnace recipe=copper-plate at 1507,842 rot 0 sig a73ef405b4
-inst cu2_col/8 CopperPair at 1505,839 rot 0 sig d78c002686
-inst cu2_col/8/e Furnace machine=electric-furnace recipe=copper-plate at 1513,839 rot 0 sig a73ef405b4
-inst cu2_col/8/w Furnace machine=electric-furnace recipe=copper-plate at 1507,839 rot 0 sig a73ef405b4
-inst cu2_col/9 CopperPair at 1505,836 rot 0 sig 934b552ec3
-inst cu2_col/9/e Furnace machine=electric-furnace recipe=copper-plate at 1513,836 rot 0 sig a73ef405b4
-inst cu2_col/9/w Furnace machine=electric-furnace recipe=copper-plate at 1507,836 rot 0 sig a73ef405b4
-inst cu2_col/10 CopperPair at 1505,833 rot 0 sig c9f96731b5
-inst cu2_col/10/e Furnace machine=electric-furnace recipe=copper-plate at 1513,833 rot 0 sig a73ef405b4
-inst cu2_col/10/w Furnace machine=electric-furnace recipe=copper-plate at 1507,833 rot 0 sig a73ef405b4
-inst cu2_col/11 CopperPair at 1505,830 rot 0 sig ac97e89c38
-inst cu2_col/11/e Furnace machine=electric-furnace recipe=copper-plate at 1513,830 rot 0 sig a73ef405b4
-inst cu2_col/11/w Furnace machine=electric-furnace recipe=copper-plate at 1507,830 rot 0 sig a73ef405b4
-inst cu_dr MinerRow drill=burner-mining-drill fuel=coal inserter=inserter n=3 resource=copper-ore at 1052,1085 rot 0 sig f9412529a2
-inst cu_el MinerRow n=8 resource=copper-ore at 1048,1091 rot 0 sig 5dde644776
-inst cu_sm SmelterRow inserter=inserter n=2 recipe=copper-plate at 1054,1074 rot 0 sig ca1edfc017
-inst cu_sm4 SmelterRow inserter=inserter n=10 recipe=copper-plate at 1048,1108 rot 0 sig 41687dde5e
-inst e1 Roboport at 1098,962 rot 0 sig 8ee035292d
-inst e2 Roboport at 1148,962 rot 0 sig 8ee035292d
-inst e3 Roboport at 1198,962 rot 0 sig 8ee035292d
-inst e4 Roboport at 1248,962 rot 0 sig 8ee035292d
-inst e5 Roboport at 1263,978 rot 0 sig 8ee035292d
-inst e6 Roboport at 1313,1008 rot 0 sig 8ee035292d
-inst e7 Roboport at 1363,1043 rot 0 sig 8ee035292d
-inst e8 Roboport at 1408,1083 rot 0 sig 8ee035292d
-inst e9 Roboport at 1363,978 rot 0 sig 8ee035292d
-inst e10 Roboport at 1413,958 rot 0 sig 8ee035292d
-inst e11 Roboport at 1443,960 rot 0 sig 8ee035292d
-inst e12 Roboport at 1493,938 rot 0 sig 8ee035292d
-inst e13 Roboport at 1493,888 rot 0 sig 8ee035292d
-inst e14 Roboport at 1543,888 rot 0 sig 8ee035292d
-inst e15 Roboport at 1493,838 rot 0 sig 8ee035292d
-inst ebx Chest limit=8 provider=true at 1045,998 rot 0 sig c724e6c441
-inst ee Assembler machine=assembling-machine-2 recipe=electric-engine-unit at 1035,946 rot 0 sig 2452d18206
-inst ei_a MinerRow n=16 resource=iron-ore at 1278,936 rot 0 sig 3c4f2b3969
-inst ei_b MinerRow n=16 resource=iron-ore at 1278,946 rot 0 sig 3c4f2b3969
-inst ei_col/0 FurnacePair at 1258,961 rot 0 sig 9b5071a2e3
-inst ei_col/0/e Furnace machine=electric-furnace recipe=iron-plate at 1266,961 rot 0 sig a73ef405b4
-inst ei_col/0/w Furnace machine=electric-furnace recipe=iron-plate at 1260,961 rot 0 sig a73ef405b4
-inst ei_col/1 FurnacePair at 1258,958 rot 0 sig b0f108e8be
-inst ei_col/1/e Furnace machine=electric-furnace recipe=iron-plate at 1266,958 rot 0 sig a73ef405b4
-inst ei_col/1/w Furnace machine=electric-furnace recipe=iron-plate at 1260,958 rot 0 sig a73ef405b4
-inst ei_col/2 FurnacePair at 1258,955 rot 0 sig 54ef4af70f
-inst ei_col/2/e Furnace machine=electric-furnace recipe=iron-plate at 1266,955 rot 0 sig a73ef405b4
-inst ei_col/2/w Furnace machine=electric-furnace recipe=iron-plate at 1260,955 rot 0 sig a73ef405b4
-inst ei_col/3 FurnacePair at 1258,952 rot 0 sig 77933d2ba1
-inst ei_col/3/e Furnace machine=electric-furnace recipe=iron-plate at 1266,952 rot 0 sig a73ef405b4
-inst ei_col/3/w Furnace machine=electric-furnace recipe=iron-plate at 1260,952 rot 0 sig a73ef405b4
-inst ei_col/4 FurnacePair at 1258,949 rot 0 sig 5534873874
-inst ei_col/4/e Furnace machine=electric-furnace recipe=iron-plate at 1266,949 rot 0 sig a73ef405b4
-inst ei_col/4/w Furnace machine=electric-furnace recipe=iron-plate at 1260,949 rot 0 sig a73ef405b4
-inst ei_col/5 FurnacePair at 1258,946 rot 0 sig 4cf8e0c2b8
-inst ei_col/5/e Furnace machine=electric-furnace recipe=iron-plate at 1266,946 rot 0 sig a73ef405b4
-inst ei_col/5/w Furnace machine=electric-furnace recipe=iron-plate at 1260,946 rot 0 sig a73ef405b4
-inst ei_col/6 FurnacePair at 1258,943 rot 0 sig d54c58b382
-inst ei_col/6/e Furnace machine=electric-furnace recipe=iron-plate at 1266,943 rot 0 sig a73ef405b4
-inst ei_col/6/w Furnace machine=electric-furnace recipe=iron-plate at 1260,943 rot 0 sig a73ef405b4
-inst ei_col/7 FurnacePair at 1258,940 rot 0 sig eab671b5a0
-inst ei_col/7/e Furnace machine=electric-furnace recipe=iron-plate at 1266,940 rot 0 sig a73ef405b4
-inst ei_col/7/w Furnace machine=electric-furnace recipe=iron-plate at 1260,940 rot 0 sig a73ef405b4
-inst ei_col/8 FurnacePair at 1258,937 rot 0 sig a3ed3c1dc2
-inst ei_col/8/e Furnace machine=electric-furnace recipe=iron-plate at 1266,937 rot 0 sig a73ef405b4
-inst ei_col/8/w Furnace machine=electric-furnace recipe=iron-plate at 1260,937 rot 0 sig a73ef405b4
-inst ei_col/9 FurnacePair at 1258,934 rot 0 sig d3b6b20855
-inst ei_col/9/e Furnace machine=electric-furnace recipe=iron-plate at 1266,934 rot 0 sig a73ef405b4
-inst ei_col/9/w Furnace machine=electric-furnace recipe=iron-plate at 1260,934 rot 0 sig a73ef405b4
-inst ei_col/10 FurnacePair at 1258,931 rot 0 sig 000f4884ff
-inst ei_col/10/e Furnace machine=electric-furnace recipe=iron-plate at 1266,931 rot 0 sig a73ef405b4
-inst ei_col/10/w Furnace machine=electric-furnace recipe=iron-plate at 1260,931 rot 0 sig a73ef405b4
-inst ei_col/11 FurnacePair at 1258,928 rot 0 sig 5b8e87ed89
-inst ei_col/11/e Furnace machine=electric-furnace recipe=iron-plate at 1266,928 rot 0 sig a73ef405b4
-inst ei_col/11/w Furnace machine=electric-furnace recipe=iron-plate at 1260,928 rot 0 sig a73ef405b4
-inst en3 Assembler machine=assembling-machine-2 recipe=engine-unit at 1030,946 rot 0 sig 1a068340b5
-inst exp ChemPlant recipe=explosives at 991,965 rot 0 sig 4da6e6d42a
-inst fbx Chest limit=2 provider=true at 1044,947 rot 0 sig c724e6c441
-inst fe2_a MinerRow n=16 resource=iron-ore at 1530,918 rot 0 sig 3c4f2b3969
-inst fe2_b MinerRow n=16 resource=iron-ore at 1530,928 rot 0 sig 3c4f2b3969
-inst fe2_box Chest plain=true at 1480,960 rot 0 sig c583941b9f
-inst fe2_col/0 FurnacePair at 1507,933 rot 0 sig a56d01e4fe
-inst fe2_col/0/e Furnace machine=electric-furnace recipe=iron-plate at 1515,933 rot 0 sig a73ef405b4
-inst fe2_col/0/w Furnace machine=electric-furnace recipe=iron-plate at 1509,933 rot 0 sig a73ef405b4
-inst fe2_col/1 FurnacePair at 1507,930 rot 0 sig 9138e34546
-inst fe2_col/1/e Furnace machine=electric-furnace recipe=iron-plate at 1515,930 rot 0 sig a73ef405b4
-inst fe2_col/1/w Furnace machine=electric-furnace recipe=iron-plate at 1509,930 rot 0 sig a73ef405b4
-inst fe2_col/2 FurnacePair at 1507,927 rot 0 sig 0bc2389412
-inst fe2_col/2/e Furnace machine=electric-furnace recipe=iron-plate at 1515,927 rot 0 sig a73ef405b4
-inst fe2_col/2/w Furnace machine=electric-furnace recipe=iron-plate at 1509,927 rot 0 sig a73ef405b4
-inst fe2_col/3 FurnacePair at 1507,924 rot 0 sig 0390c2f719
-inst fe2_col/3/e Furnace machine=electric-furnace recipe=iron-plate at 1515,924 rot 0 sig a73ef405b4
-inst fe2_col/3/w Furnace machine=electric-furnace recipe=iron-plate at 1509,924 rot 0 sig a73ef405b4
-inst fe2_col/4 FurnacePair at 1507,921 rot 0 sig 5723d3dedd
-inst fe2_col/4/e Furnace machine=electric-furnace recipe=iron-plate at 1515,921 rot 0 sig a73ef405b4
-inst fe2_col/4/w Furnace machine=electric-furnace recipe=iron-plate at 1509,921 rot 0 sig a73ef405b4
-inst fe2_col/5 FurnacePair at 1507,918 rot 0 sig 111921ccd4
-inst fe2_col/5/e Furnace machine=electric-furnace recipe=iron-plate at 1515,918 rot 0 sig a73ef405b4
-inst fe2_col/5/w Furnace machine=electric-furnace recipe=iron-plate at 1509,918 rot 0 sig a73ef405b4
-inst fe2_col/6 FurnacePair at 1507,915 rot 0 sig 69f9fabbd1
-inst fe2_col/6/e Furnace machine=electric-furnace recipe=iron-plate at 1515,915 rot 0 sig a73ef405b4
-inst fe2_col/6/w Furnace machine=electric-furnace recipe=iron-plate at 1509,915 rot 0 sig a73ef405b4
-inst fe2_col/7 FurnacePair at 1507,912 rot 0 sig 30ba77f0c6
-inst fe2_col/7/e Furnace machine=electric-furnace recipe=iron-plate at 1515,912 rot 0 sig a73ef405b4
-inst fe2_col/7/w Furnace machine=electric-furnace recipe=iron-plate at 1509,912 rot 0 sig a73ef405b4
-inst fe2_col/8 FurnacePair at 1507,909 rot 0 sig df1492c8d8
-inst fe2_col/8/e Furnace machine=electric-furnace recipe=iron-plate at 1515,909 rot 0 sig a73ef405b4
-inst fe2_col/8/w Furnace machine=electric-furnace recipe=iron-plate at 1509,909 rot 0 sig a73ef405b4
-inst fe2_col/9 FurnacePair at 1507,906 rot 0 sig 2c76287e79
-inst fe2_col/9/e Furnace machine=electric-furnace recipe=iron-plate at 1515,906 rot 0 sig a73ef405b4
-inst fe2_col/9/w Furnace machine=electric-furnace recipe=iron-plate at 1509,906 rot 0 sig a73ef405b4
-inst fe2_col/10 FurnacePair at 1507,903 rot 0 sig 329f325205
-inst fe2_col/10/e Furnace machine=electric-furnace recipe=iron-plate at 1515,903 rot 0 sig a73ef405b4
-inst fe2_col/10/w Furnace machine=electric-furnace recipe=iron-plate at 1509,903 rot 0 sig a73ef405b4
-inst fe2_col/11 FurnacePair at 1507,900 rot 0 sig 0073a1c430
-inst fe2_col/11/e Furnace machine=electric-furnace recipe=iron-plate at 1515,900 rot 0 sig a73ef405b4
-inst fe2_col/11/w Furnace machine=electric-furnace recipe=iron-plate at 1509,900 rot 0 sig a73ef405b4
-inst fe_dr MinerRow drill=burner-mining-drill fuel=coal inserter=inserter n=4 resource=iron-ore at 1024,1105 rot 0 sig ce2fc61736
-inst fe_el MinerRow n=8 resource=iron-ore at 1012,1114 rot 0 sig 5dde644776
-inst fe_el2 MinerRow n=4 resource=iron-ore at 1034,1099 rot 0 sig d961447d53
-inst fe_el3 MinerRow n=6 resource=iron-ore at 1024,1097 rot 0 sig d2c25e19b7
-inst fe_el4 MinerRow n=10 resource=iron-ore at 1025,1110 rot 0 sig 58f3826f75
-inst fe_sm SmelterRow inserter=inserter n=4 recipe=iron-plate at 1024,1088 rot 0 sig c6910098ab
-inst fe_sm4 SmelterRow inserter=inserter machine=steel-furnace n=16 recipe=iron-plate at 1012,1124 rot 0 sig 41a2a9b399
-inst frm Assembler machine=assembling-machine-2 recipe=flying-robot-frame at 1040,946 rot 0 sig b930a18f71
-inst grn Grn0 at 994,1040 rot 0 sig a11c3dbb71
-inst grn/bm Assembler recipe=transport-belt at 1011,1041 rot 0 sig 3089bb2673
-inst grn/cb Assembler recipe=copper-cable at 995,1041 rot 0 sig 3f9747f521
-inst grn/ci Assembler recipe=electronic-circuit at 999,1041 rot 0 sig 3089bb2673
-inst grn/g2 Assembler recipe=iron-gear-wheel at 1007,1041 rot 0 sig 3f9747f521
-inst grn/gn1 Assembler machine=assembling-machine-2 recipe=logistic-science-pack at 1005,1046 rot 0 sig 8f76b2a5c0
-inst grn/gn2 Assembler machine=assembling-machine-2 recipe=logistic-science-pack at 1011,1046 rot 0 sig 8f76b2a5c0
-inst grn/im Assembler recipe=inserter at 1003,1041 rot 0 sig 98ad29fcda
-inst gw3 Assembler recipe=iron-gear-wheel at 1030,951 rot 0 sig 3f9747f521
-inst hcr ChemPlant recipe=heavy-oil-cracking at 1000,947 rot 0 sig 6c4c31d8b3
-inst hub Hub at 1015,997 rot 0 sig d95b43b136
-inst hub/cl Chest item=coal storage=true at 1026,1001 rot 0 sig 4574f0284f
-inst hub/cu Chest item=copper-plate storage=true at 1021,998 rot 0 sig 9d3260b4b5
-inst hub/fe Chest item=iron-plate storage=true at 1017,998 rot 0 sig 9d3260b4b5
-inst hub/sl Chest item=steel-plate limit=5 storage=true at 1027,998 rot 0 sig 4574f0284f
-inst hub/st Chest item=stone storage=true at 1024,998 rot 0 sig 4574f0284f
-inst hubo HubO at 996,992 rot 0 sig c7d609b301
-inst hubo/hc Chest item=coal request=50 requester=true at 998,994 rot 0 sig 61565a40ca
-inst hubo/hs Chest item=steel-plate request=50 requester=true at 1002,994 rot 0 sig 61565a40ca
-inst int Int at 1018,986 rot 0 sig 30bb1e5329
-inst int/cb1 Assembler recipe=copper-cable at 1023,987 rot 0 sig 3f9747f521
-inst int/cb2 Assembler recipe=copper-cable at 1023,991 rot 0 sig 3f9747f521
-inst int/ci Assembler recipe=electronic-circuit at 1027,989 rot 0 sig 3089bb2673
-inst int/cx Chest item=electronic-circuit storage=true at 1032,990 rot 0 sig 4574f0284f
-inst int/gb Chest item=iron-gear-wheel storage=true at 1019,992 rot 0 sig 4574f0284f
-inst int/gw Assembler recipe=iron-gear-wheel at 1018,987 rot 0 sig 3f9747f521
-inst kit/kit Literal box=0,0,29,29 file=kit.json at 1000,1000 rot 0 sig 664dc88771
-inst lab3 LabRow n=6 at 958,1090 rot 0 sig aef0934a9e
-inst labs Lab2 at 958,1071 rot 0 sig dbc38b8489
-inst labs/row LabRow n=6 at 960,1077 rot 0 sig aef0934a9e
-inst lcr ChemPlant recipe=light-oil-cracking at 1006,947 rot 0 sig 6c4c31d8b3
-inst lm Assembler machine=assembling-machine-2 recipe=land-mine at 991,969 rot 0 sig 85c8c59483
-inst lub ChemPlant recipe=lubricant at 1012,947 rot 0 sig 25b65dc186
-inst mall Mall at 1013,1058 rot 0 sig 718b1002ee
-inst mall/am Assembler recipe=assembling-machine-1 at 1027,1067 rot 0 sig 98ad29fcda
-inst mall/bl Assembler recipe=transport-belt at 1018,1060 rot 0 sig 3089bb2673
-inst mall/bx1 Chest provider=true at 1019,1058 rot 0 sig c724e6c441
-inst mall/bx3 Chest provider=true at 1024,1071 rot 0 sig c724e6c441
-inst mall/bx4 Chest provider=true at 1028,1071 rot 0 sig c724e6c441
-inst mall/cb Assembler recipe=copper-cable at 1027,1060 rot 0 sig 3f9747f521
-inst mall/cbx Chest provider=true at 1028,1058 rot 0 sig c724e6c441
-inst mall/ci Assembler recipe=electronic-circuit at 1023,1060 rot 0 sig 3089bb2673
-inst mall/g1 Assembler recipe=iron-gear-wheel at 1014,1060 rot 0 sig 3f9747f521
-inst mall/ins Assembler recipe=inserter at 1023,1067 rot 0 sig 98ad29fcda
-inst mbx Chest limit=2 provider=true at 995,970 rot 0 sig c724e6c441
-inst mil MilH at 961,1058 rot 0 sig b41d66a35a
-inst mil/ab Chest provider=true at 969,1062 rot 0 sig c724e6c441
-inst mil/bk Furnace machine=steel-furnace recipe=stone-brick at 979,1061 rot 0 sig fe836bd1cd
-inst mil/fm Assembler recipe=firearm-magazine at 961,1058 rot 0 sig 3f9747f521
-inst mil/gr Assembler machine=assembling-machine-2 modules=speed-module recipe=grenade at 964,1061 rot 0 sig 8f76b2a5c0
-inst mil/mx Assembler machine=assembling-machine-2 modules=speed-module recipe=military-science-pack at 971,1064 rot 0 sig 1a068340b5
-inst mil/pr Assembler machine=assembling-machine-2 recipe=piercing-rounds-magazine at 968,1058 rot 0 sig 1a068340b5
-inst mil/rq1 Chest item=iron-plate,coal request=20 requester=true at 965,1059 rot 0 sig 61565a40ca
-inst mil/rq2 Chest item=copper-plate request=20 requester=true at 972,1059 rot 0 sig 61565a40ca
-inst mil/rq3 Chest item=coal request=20 requester=true at 979,1059 rot 0 sig 61565a40ca
-inst mil/wl Assembler recipe=stone-wall at 975,1062 rot 0 sig 3f9747f521
-inst osp OffshorePump rate=1200 at 989,950 rot 3 sig a632356411
-inst osp2 OffshorePump rate=1200 at 993,938 rot 3 sig a632356411
-inst pj1 Pumpjack n=1 at 1005,989 rot 0 sig 84d2b75a2d
-inst pj2 Pumpjack n=1 at 1010,989 rot 0 sig 84d2b75a2d
-inst pj3 Pumpjack n=1 at 1015,989 rot 0 sig 84d2b75a2d
-inst pl ChemPlant recipe=plastic-bar at 1008,968 rot 0 sig 6c4c31d8b3
-inst plant/bridge Literal box=-22,-22,7,9 file=plant-w3.json at 978,978 rot 0 sig 2ccc653e3f
-inst plant/reactor Literal box=-34,-39,-18,-24 file=plant-w3.json at 966,961 rot 0 sig 4ee679e1e0
-inst pp3 Assembler recipe=pipe at 1034,951 rot 0 sig 3f9747f521
-inst r1 Roboport at 988,1026 rot 0 sig 8ee035292d
-inst r2 Roboport at 1050,1026 rot 0 sig 8ee035292d
-inst r3 Roboport at 986,1076 rot 0 sig 8ee035292d
-inst r4 Roboport at 1036,1074 rot 0 sig 8ee035292d
-inst r5 Roboport at 1048,960 rot 0 sig 8ee035292d
-inst ref Refinery recipe=advanced-oil-processing at 1003,975 rot 0 sig 3a023836ac
-inst s5_circ CircuitCell at 1456,896 rot 0 sig d92036ee34
-inst s5_circ/e0 Assembler recipe=copper-cable at 1469,896 rot 0 sig 3f9747f521
-inst s5_circ/e1 Assembler recipe=copper-cable at 1469,899 rot 0 sig 3f9747f521
-inst s5_circ/e2 Assembler recipe=copper-cable at 1469,902 rot 0 sig 3f9747f521
-inst s5_circ/ea Assembler recipe=electronic-circuit at 1473,897 rot 0 sig 98ad29fcda
-inst s5_circ/eb Assembler recipe=electronic-circuit at 1473,901 rot 0 sig 98ad29fcda
-inst s5_circ/w0 Assembler recipe=copper-cable at 1463,896 rot 0 sig 3f9747f521
-inst s5_circ/w1 Assembler recipe=copper-cable at 1463,899 rot 0 sig 3f9747f521
-inst s5_circ/w2 Assembler recipe=copper-cable at 1463,902 rot 0 sig 3f9747f521
-inst s5_circ/wa Assembler recipe=electronic-circuit at 1459,897 rot 0 sig 98ad29fcda
-inst s5_circ/wb Assembler recipe=electronic-circuit at 1459,901 rot 0 sig 98ad29fcda
-inst s5_gear/0 GearCell at 1446,905 rot 0 sig a97bf9595f
-inst s5_gear/0/a Assembler recipe=iron-gear-wheel at 1448,905 rot 0 sig 3f9747f521
-inst s5_gear/1 GearCell at 1446,902 rot 0 sig a16a59ca9f
-inst s5_gear/1/a Assembler recipe=iron-gear-wheel at 1448,902 rot 0 sig 3f9747f521
-inst s5_gear/2 GearCell at 1446,899 rot 0 sig d0cff022b1
-inst s5_gear/2/a Assembler recipe=iron-gear-wheel at 1448,899 rot 0 sig 3f9747f521
-inst s5_gear/3 GearCell at 1446,896 rot 0 sig 33fd0a151d
-inst s5_gear/3/a Assembler recipe=iron-gear-wheel at 1448,896 rot 0 sig 3f9747f521
-inst s5_grn/0 GreenCell at 1458,934 rot 0 sig f563e823e5
-inst s5_grn/0/ba Assembler machine=assembling-machine-2 recipe=transport-belt at 1462,937 rot 0 sig 85c8c59483
-inst s5_grn/0/gn Assembler machine=assembling-machine-2 recipe=logistic-science-pack at 1466,935 rot 0 sig 85c8c59483
-inst s5_grn/0/ia Assembler machine=assembling-machine-2 recipe=inserter at 1462,934 rot 0 sig 1a068340b5
-inst s5_grn/1 GreenCell at 1458,928 rot 0 sig ceaa41855b
-inst s5_grn/1/ba Assembler machine=assembling-machine-2 recipe=transport-belt at 1462,931 rot 0 sig 85c8c59483
-inst s5_grn/1/gn Assembler machine=assembling-machine-2 recipe=logistic-science-pack at 1466,929 rot 0 sig 85c8c59483
-inst s5_grn/1/ia Assembler machine=assembling-machine-2 recipe=inserter at 1462,928 rot 0 sig 1a068340b5
-inst s5_grn/2 GreenCell at 1458,922 rot 0 sig d6a42447cd
-inst s5_grn/2/ba Assembler machine=assembling-machine-2 recipe=transport-belt at 1462,925 rot 0 sig 85c8c59483
-inst s5_grn/2/gn Assembler machine=assembling-machine-2 recipe=logistic-science-pack at 1466,923 rot 0 sig 85c8c59483
-inst s5_grn/2/ia Assembler machine=assembling-machine-2 recipe=inserter at 1462,922 rot 0 sig 1a068340b5
-inst s5_grn/3 GreenCell at 1458,916 rot 0 sig 7708193a26
-inst s5_grn/3/ba Assembler machine=assembling-machine-2 recipe=transport-belt at 1462,919 rot 0 sig 85c8c59483
-inst s5_grn/3/gn Assembler machine=assembling-machine-2 recipe=logistic-science-pack at 1466,917 rot 0 sig 85c8c59483
-inst s5_grn/3/ia Assembler machine=assembling-machine-2 recipe=inserter at 1462,916 rot 0 sig 1a068340b5
-inst s5_labs/0 LabCell3 at 1476,931 rot 0 sig d9f9a470c7
-inst s5_labs/0/lab Lab at 1480,931 rot 0 sig 6889b14b6a
-inst s5_labs/1 LabCell3 at 1476,928 rot 0 sig 7cc941d7a8
-inst s5_labs/1/lab Lab at 1480,928 rot 0 sig 6889b14b6a
-inst s5_labs/2 LabCell3 at 1476,925 rot 0 sig c98478903f
-inst s5_labs/2/lab Lab at 1480,925 rot 0 sig 6889b14b6a
-inst s5_labs/3 LabCell3 at 1476,922 rot 0 sig eb4a0b3b9c
-inst s5_labs/3/lab Lab at 1480,922 rot 0 sig 6889b14b6a
-inst s5_labs/4 LabCell3 at 1476,919 rot 0 sig 023d69b215
-inst s5_labs/4/lab Lab at 1480,919 rot 0 sig 6889b14b6a
-inst s5_labs/5 LabCell3 at 1476,916 rot 0 sig b327ef2d62
-inst s5_labs/5/lab Lab at 1480,916 rot 0 sig 6889b14b6a
-inst s5_red/0 RedCell2 at 1446,929 rot 0 sig 5e3fdadd47
-inst s5_red/0/m Assembler machine=assembling-machine-2 recipe=automation-science-pack at 1449,929 rot 0 sig 85c8c59483
-inst s5_red/1 RedCell2 at 1446,926 rot 0 sig 3887127cc4
-inst s5_red/1/m Assembler machine=assembling-machine-2 recipe=automation-science-pack at 1449,926 rot 0 sig 85c8c59483
-inst s5_red/2 RedCell2 at 1446,923 rot 0 sig 644670cce5
-inst s5_red/2/m Assembler machine=assembling-machine-2 recipe=automation-science-pack at 1449,923 rot 0 sig 85c8c59483
-inst s5_red/3 RedCell2 at 1446,920 rot 0 sig 115b854d75
-inst s5_red/3/m Assembler machine=assembling-machine-2 recipe=automation-science-pack at 1449,920 rot 0 sig 85c8c59483
-inst sb1 Boiler fuel=coal at 995,934 rot 0 sig d2dc8e482c
-inst sb2 Boiler fuel=coal at 1003,934 rot 0 sig d2dc8e482c
-inst sci Sci0 at 984,1058 rot 0 sig 6747856237
-inst sci/g1 Assembler recipe=iron-gear-wheel at 998,1060 rot 0 sig 3f9747f521
-inst sci/red1 Assembler machine=assembling-machine-2 recipe=automation-science-pack at 994,1058 rot 0 sig 85c8c59483
-inst sci/red2 Assembler machine=assembling-machine-2 recipe=automation-science-pack at 1001,1064 rot 0 sig 85c8c59483
-inst se1 SteamEngine at 995,921 rot 0 sig 4a53661345
-inst se2 SteamEngine at 995,926 rot 0 sig 4a53661345
-inst se3 SteamEngine at 1003,921 rot 0 sig 4a53661345
-inst se4 SteamEngine at 1003,926 rot 0 sig 4a53661345
-inst st_cl Chest item=coal request=20 requester=true at 1013,1075 rot 0 sig 61565a40ca
-inst st_el MinerRow n=2 resource=stone at 1044,1055 rot 0 sig 72ccac2429
-inst st_el2 MinerRow n=2 resource=stone at 1049,1053 rot 0 sig 72ccac2429
-inst st_el3 MinerRow n=2 resource=stone at 1049,1061 rot 0 sig 72ccac2429
-inst st_sm SmelterRow inserter=inserter n=7 recipe=steel-plate at 1015,1074 rot 0 sig 9ce6d33b70
-inst sul ChemPlant recipe=sulfur at 995,965 rot 0 sig 6c4c31d8b3
-inst u0 Literal file=captured/u0.json at 1424,1100 rot 0 sig 7939d7cd30
+inst ab Assembler machine=assembling-machine-2 recipe=sulfuric-acid-barrel origin 1032,934 rot 0 sig d9737e88ff
+inst abp Chest limit=1 provider=true origin 1036,935 rot 0 sig c724e6c441
+inst abx Chest limit=6 provider=true origin 1038,983 rot 0 sig c724e6c441
+inst ac4 Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1037,985 rot 0 sig b930a18f71
+inst ac5 Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1049,985 rot 0 sig 1a068340b5
+inst ac6 Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1057,985 rot 0 sig 1a068340b5
+inst acid ChemPlant recipe=sulfuric-acid origin 1018,947 rot 0 sig 4da6e6d42a
+inst automall Literal file=mall-v0.json origin 1006,997 rot 0 sig e159f178a5
+inst b5_acb Chest limit=5 provider=true origin 1466,983 rot 0 sig c724e6c441
+inst b5_adv/0 AdvCircuitCell2 origin 1430,1009 rot 0 sig fbaf242f87
+inst b5_adv/0/m Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1433,1009 rot 0 sig 1a068340b5
+inst b5_adv/1 AdvCircuitCell2 origin 1430,1006 rot 0 sig 9d772be68e
+inst b5_adv/1/m Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1433,1006 rot 0 sig 1a068340b5
+inst b5_adv/2 AdvCircuitCell2 origin 1430,1003 rot 0 sig 2fa69445b5
+inst b5_adv/2/m Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1433,1003 rot 0 sig 1a068340b5
+inst b5_adv/3 AdvCircuitCell2 origin 1430,1000 rot 0 sig a345f0a688
+inst b5_adv/3/m Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1433,1000 rot 0 sig 1a068340b5
+inst b5_adv/4 AdvCircuitCell2 origin 1430,997 rot 0 sig c4d8ae7058
+inst b5_adv/4/m Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1433,997 rot 0 sig 1a068340b5
+inst b5_adv/5 AdvCircuitCell2 origin 1430,994 rot 0 sig e9286007ba
+inst b5_adv/5/m Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1433,994 rot 0 sig 1a068340b5
+inst b5_adv/6 AdvCircuitCell2 origin 1430,991 rot 0 sig 1282bef7ab
+inst b5_adv/6/m Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1433,991 rot 0 sig 1a068340b5
+inst b5_adv/7 AdvCircuitCell2 origin 1430,988 rot 0 sig a99c3bf151
+inst b5_adv/7/m Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1433,988 rot 0 sig 1a068340b5
+inst b5_cabl Assembler machine=assembling-machine-2 recipe=copper-cable origin 1492,970 rot 0 sig 8f76b2a5c0
+inst b5_chem/0 ChemCell2 origin 1462,1009 rot 0 sig 6007c03319
+inst b5_chem/0/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack origin 1465,1009 rot 0 sig 1a068340b5
+inst b5_chem/1 ChemCell2 origin 1462,1006 rot 0 sig 2d4b9f1890
+inst b5_chem/1/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack origin 1465,1006 rot 0 sig 1a068340b5
+inst b5_chem/2 ChemCell2 origin 1462,1003 rot 0 sig a5000c7ba0
+inst b5_chem/2/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack origin 1465,1003 rot 0 sig 1a068340b5
+inst b5_chem/3 ChemCell2 origin 1462,1000 rot 0 sig 508b955320
+inst b5_chem/3/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack origin 1465,1000 rot 0 sig 1a068340b5
+inst b5_chem/4 ChemCell2 origin 1462,997 rot 0 sig cb99d39a89
+inst b5_chem/4/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack origin 1465,997 rot 0 sig 1a068340b5
+inst b5_chem/5 ChemCell2 origin 1462,994 rot 0 sig 325c132df2
+inst b5_chem/5/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack origin 1465,994 rot 0 sig 1a068340b5
+inst b5_chem/6 ChemCell2 origin 1462,991 rot 0 sig 28a615b0df
+inst b5_chem/6/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack origin 1465,991 rot 0 sig 1a068340b5
+inst b5_chem/7 ChemCell2 origin 1462,988 rot 0 sig 5688cbe800
+inst b5_chem/7/b Assembler machine=assembling-machine-2 recipe=chemical-science-pack origin 1465,988 rot 0 sig 1a068340b5
+inst b5_circ CircuitCell origin 1400,978 rot 0 sig dab17af788
+inst b5_circ/e0 Assembler recipe=copper-cable origin 1413,978 rot 0 sig 3f9747f521
+inst b5_circ/e1 Assembler recipe=copper-cable origin 1413,981 rot 0 sig 3f9747f521
+inst b5_circ/e2 Assembler recipe=copper-cable origin 1413,984 rot 0 sig 3f9747f521
+inst b5_circ/ea Assembler recipe=electronic-circuit origin 1417,979 rot 0 sig 98ad29fcda
+inst b5_circ/eb Assembler recipe=electronic-circuit origin 1417,983 rot 0 sig 98ad29fcda
+inst b5_circ/w0 Assembler recipe=copper-cable origin 1407,978 rot 0 sig 3f9747f521
+inst b5_circ/w1 Assembler recipe=copper-cable origin 1407,981 rot 0 sig 3f9747f521
+inst b5_circ/w2 Assembler recipe=copper-cable origin 1407,984 rot 0 sig 3f9747f521
+inst b5_circ/wa Assembler recipe=electronic-circuit origin 1403,979 rot 0 sig 98ad29fcda
+inst b5_circ/wb Assembler recipe=electronic-circuit origin 1403,983 rot 0 sig 98ad29fcda
+inst b5_eng/0 EngineCell origin 1446,1006 rot 0 sig 4853996233
+inst b5_eng/0/m Assembler machine=assembling-machine-2 recipe=engine-unit origin 1448,1006 rot 0 sig 85c8c59483
+inst b5_eng/1 EngineCell origin 1446,1003 rot 0 sig 251e22489b
+inst b5_eng/1/m Assembler machine=assembling-machine-2 recipe=engine-unit origin 1448,1003 rot 0 sig 85c8c59483
+inst b5_eng/2 EngineCell origin 1446,1000 rot 0 sig eda9b649e0
+inst b5_eng/2/m Assembler machine=assembling-machine-2 recipe=engine-unit origin 1448,1000 rot 0 sig 85c8c59483
+inst b5_eng/3 EngineCell origin 1446,997 rot 0 sig aecbb5d7f4
+inst b5_eng/3/m Assembler machine=assembling-machine-2 recipe=engine-unit origin 1448,997 rot 0 sig 85c8c59483
+inst b5_eng/4 EngineCell origin 1446,994 rot 0 sig 9b0b432c22
+inst b5_eng/4/m Assembler machine=assembling-machine-2 recipe=engine-unit origin 1448,994 rot 0 sig 85c8c59483
+inst b5_eng/5 EngineCell origin 1446,991 rot 0 sig 5710818c0f
+inst b5_eng/5/m Assembler machine=assembling-machine-2 recipe=engine-unit origin 1448,991 rot 0 sig 85c8c59483
+inst b5_eng/6 EngineCell origin 1446,988 rot 0 sig 28972951fd
+inst b5_eng/6/m Assembler machine=assembling-machine-2 recipe=engine-unit origin 1448,988 rot 0 sig 85c8c59483
+inst b5_gear Assembler machine=assembling-machine-2 recipe=iron-gear-wheel origin 1484,970 rot 0 sig 8f76b2a5c0
+inst b5_pipe Assembler machine=assembling-machine-2 recipe=pipe origin 1488,970 rot 0 sig 8f76b2a5c0
+inst b5_st/0 SteelCell origin 1477,997 rot 0 sig d7d44014c5
+inst b5_st/0/f Furnace machine=electric-furnace recipe=steel-plate origin 1479,997 rot 0 sig a73ef405b4
+inst b5_st/1 SteelCell origin 1477,994 rot 0 sig 3f625bd7ec
+inst b5_st/1/f Furnace machine=electric-furnace recipe=steel-plate origin 1479,994 rot 0 sig a73ef405b4
+inst b5_st/2 SteelCell origin 1477,991 rot 0 sig 4cdb720a61
+inst b5_st/2/f Furnace machine=electric-furnace recipe=steel-plate origin 1479,991 rot 0 sig a73ef405b4
+inst b5_st/3 SteelCell origin 1477,988 rot 0 sig 21b4da5c9b
+inst b5_st/3/f Furnace machine=electric-furnace recipe=steel-plate origin 1479,988 rot 0 sig a73ef405b4
+inst bat ChemPlant recipe=battery origin 1024,947 rot 0 sig 4da6e6d42a
+inst bbx Chest limit=1 provider=true origin 1024,951 rot 0 sig c724e6c441
+inst blue Blue origin 1012,958 rot 0 sig de9d3bd4f3
+inst blue/ac1 Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1019,960 rot 0 sig 1a068340b5
+inst blue/ac2 Assembler machine=assembling-machine-2 recipe=advanced-circuit origin 1019,967 rot 0 sig 1a068340b5
+inst blue/bl Assembler machine=assembling-machine-2 modules=speed-module recipe=chemical-science-pack origin 1039,965 rot 0 sig 1a068340b5
+inst blue/bl2 Assembler machine=assembling-machine-2 modules=speed-module recipe=chemical-science-pack origin 1039,960 rot 0 sig 1a068340b5
+inst blue/cb Assembler machine=assembling-machine-2 recipe=copper-cable origin 1013,967 rot 0 sig 8f76b2a5c0
+inst blue/ci Assembler machine=assembling-machine-2 recipe=electronic-circuit origin 1035,969 rot 0 sig 85c8c59483
+inst blue/en1 Assembler machine=assembling-machine-2 recipe=engine-unit origin 1027,961 rot 0 sig 1a068340b5
+inst blue/en2 Assembler machine=assembling-machine-2 recipe=engine-unit origin 1032,963 rot 0 sig 1a068340b5
+inst blue/gw Assembler recipe=iron-gear-wheel origin 1026,969 rot 0 sig 3f9747f521
+inst blue/pp Assembler recipe=pipe origin 1030,969 rot 0 sig 3f9747f521
+inst bm BeltMall2 origin 1068,999 rot 0 sig 806422773d
+inst bm/bfb Chest limit=2 provider=true origin 1075,1012 rot 0 sig c724e6c441
+inst bm/bfs Chest limit=1 provider=true origin 1087,1012 rot 0 sig c724e6c441
+inst bm/bfu Chest limit=2 provider=true origin 1081,1012 rot 0 sig c724e6c441
+inst bm/byb Chest limit=4 provider=true origin 1075,1000 rot 0 sig c724e6c441
+inst bm/bys Chest limit=1 provider=true origin 1087,1000 rot 0 sig c724e6c441
+inst bm/byu Chest limit=2 provider=true origin 1081,1000 rot 0 sig c724e6c441
+inst bm/fb Assembler machine=assembling-machine-2 recipe=fast-transport-belt origin 1074,1008 rot 0 sig 85c8c59483
+inst bm/fs Assembler machine=assembling-machine-2 recipe=fast-splitter origin 1086,1008 rot 0 sig 1a068340b5
+inst bm/fu Assembler machine=assembling-machine-2 recipe=fast-underground-belt origin 1080,1008 rot 0 sig 85c8c59483
+inst bm/ga1 Assembler machine=assembling-machine-2 recipe=iron-gear-wheel origin 1068,1002 rot 0 sig 8f76b2a5c0
+inst bm/ga2 Assembler machine=assembling-machine-2 recipe=iron-gear-wheel origin 1068,1008 rot 0 sig 8f76b2a5c0
+inst bm/gb1 Assembler machine=assembling-machine-2 recipe=iron-gear-wheel origin 1092,1002 rot 0 sig 8f76b2a5c0
+inst bm/gb2 Assembler machine=assembling-machine-2 recipe=iron-gear-wheel origin 1092,1008 rot 0 sig 8f76b2a5c0
+inst bm/yb Assembler machine=assembling-machine-2 recipe=transport-belt origin 1074,1002 rot 0 sig 85c8c59483
+inst bm/ys Assembler machine=assembling-machine-2 recipe=splitter origin 1086,1002 rot 0 sig 1a068340b5
+inst bm/yu Assembler machine=assembling-machine-2 recipe=underground-belt origin 1080,1002 rot 0 sig 85c8c59483
+inst br_sm SmelterRow inserter=inserter n=6 recipe=stone-brick origin 1050,1006 rot 0 sig e5fcd3605f
+inst brq Chest item=coal request=50 requester=true origin 1040,1003 rot 0 sig 61565a40ca
+inst brx Chest limit=4 provider=true origin 1040,1000 rot 0 sig c724e6c441
+inst c4_cm MinerRow n=4 resource=coal origin 1386,848 rot 0 sig d961447d53
+inst c4_osp OffshorePump rate=1200 origin 1434,1177 rot 1 sig a632356411
+inst c4_pb Chest limit=4 provider=true origin 1396,1186 rot 0 sig c724e6c441
+inst c4_pj1 Pumpjack n=1 origin 1182,1218 rot 0 sig 84d2b75a2d
+inst c4_pj2 Pumpjack n=1 origin 1185,1233 rot 0 sig 84d2b75a2d
+inst c4_pj3 Pumpjack n=1 origin 1175,1235 rot 0 sig 84d2b75a2d
+inst c4_pj4 Pumpjack n=1 origin 1167,1238 rot 0 sig 84d2b75a2d
+inst c4_pj5 Pumpjack n=1 origin 1191,1237 rot 0 sig 84d2b75a2d
+inst c4_pj6 Pumpjack n=1 origin 1175,1240 rot 0 sig 84d2b75a2d
+inst c4_pj7 Pumpjack n=1 origin 1185,1239 rot 0 sig 84d2b75a2d
+inst c4_pj8 Pumpjack n=1 origin 1172,1243 rot 0 sig 84d2b75a2d
+inst c4_pl1 ChemPlant recipe=plastic-bar origin 1394,1180 rot 0 sig 6c4c31d8b3
+inst c4_pl2 ChemPlant recipe=plastic-bar origin 1400,1180 rot 0 sig 6c4c31d8b3
+inst c4_r1 Refinery recipe=basic-oil-processing origin 1392,1170 rot 0 sig 95a14dc772
+inst c4_r2 Refinery recipe=basic-oil-processing origin 1399,1170 rot 0 sig 95a14dc772
+inst c4_r3 Refinery recipe=basic-oil-processing origin 1406,1170 rot 0 sig 95a14dc772
+inst c4_r4 Refinery recipe=basic-oil-processing origin 1413,1170 rot 0 sig 95a14dc772
+inst c4_sb Chest limit=2 provider=true origin 1412,1186 rot 0 sig c724e6c441
+inst c4_su ChemPlant recipe=sulfur origin 1410,1180 rot 0 sig 6c4c31d8b3
+inst cb4 Assembler machine=assembling-machine-2 recipe=copper-cable origin 1041,985 rot 0 sig 8f76b2a5c0
+inst cb5 Assembler machine=assembling-machine-2 recipe=copper-cable origin 1061,985 rot 0 sig 8f76b2a5c0
+inst ci4 Assembler machine=assembling-machine-2 recipe=electronic-circuit origin 1045,985 rot 0 sig 85c8c59483
+inst ci5 Assembler machine=assembling-machine-2 recipe=electronic-circuit origin 1053,985 rot 0 sig 85c8c59483
+inst cl_cl Chest item=coal request=10 requester=true origin 1072,1050 rot 0 sig 61565a40ca
+inst cl_dr MinerRow drill=burner-mining-drill fuel=coal inserter=inserter n=3 resource=coal origin 1076,1046 rot 0 sig f9412529a2
+inst cl_el MinerRow n=4 resource=coal origin 1084,1038 rot 0 sig d961447d53
+inst cl_el2 MinerRow n=6 resource=coal origin 1078,1051 rot 0 sig d2c25e19b7
+inst cl_el3 MinerRow n=4 resource=coal origin 1074,1037 rot 0 sig d961447d53
+inst cu2_a MinerRow n=16 resource=copper-ore origin 1528,848 rot 0 sig 3c4f2b3969
+inst cu2_b MinerRow n=16 resource=copper-ore origin 1528,858 rot 0 sig 3c4f2b3969
+inst cu2_box Chest plain=true origin 1480,870 rot 0 sig c583941b9f
+inst cu2_col/0 CopperPair origin 1505,863 rot 0 sig 552f0b1df2
+inst cu2_col/0/e Furnace machine=electric-furnace recipe=copper-plate origin 1513,863 rot 0 sig a73ef405b4
+inst cu2_col/0/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,863 rot 0 sig a73ef405b4
+inst cu2_col/1 CopperPair origin 1505,860 rot 0 sig 460f904417
+inst cu2_col/1/e Furnace machine=electric-furnace recipe=copper-plate origin 1513,860 rot 0 sig a73ef405b4
+inst cu2_col/1/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,860 rot 0 sig a73ef405b4
+inst cu2_col/2 CopperPair origin 1505,857 rot 0 sig 9f850ade3d
+inst cu2_col/2/e Furnace machine=electric-furnace recipe=copper-plate origin 1513,857 rot 0 sig a73ef405b4
+inst cu2_col/2/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,857 rot 0 sig a73ef405b4
+inst cu2_col/3 CopperPair origin 1505,854 rot 0 sig 5fd12ac32f
+inst cu2_col/3/e Furnace machine=electric-furnace recipe=copper-plate origin 1513,854 rot 0 sig a73ef405b4
+inst cu2_col/3/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,854 rot 0 sig a73ef405b4
+inst cu2_col/4 CopperPair origin 1505,851 rot 0 sig 01821fb911
+inst cu2_col/4/e Furnace machine=electric-furnace recipe=copper-plate origin 1513,851 rot 0 sig a73ef405b4
+inst cu2_col/4/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,851 rot 0 sig a73ef405b4
+inst cu2_col/5 CopperPair origin 1505,848 rot 0 sig 40b4117c68
+inst cu2_col/5/e Furnace machine=electric-furnace recipe=copper-plate origin 1513,848 rot 0 sig a73ef405b4
+inst cu2_col/5/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,848 rot 0 sig a73ef405b4
+inst cu2_col/6 CopperPair origin 1505,845 rot 0 sig 531619997b
+inst cu2_col/6/e Furnace machine=electric-furnace recipe=copper-plate origin 1513,845 rot 0 sig a73ef405b4
+inst cu2_col/6/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,845 rot 0 sig a73ef405b4
+inst cu2_col/7 CopperPair origin 1505,842 rot 0 sig 45f562095a
+inst cu2_col/7/e Furnace machine=electric-furnace recipe=copper-plate origin 1513,842 rot 0 sig a73ef405b4
+inst cu2_col/7/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,842 rot 0 sig a73ef405b4
+inst cu2_col/8 CopperPair origin 1505,839 rot 0 sig d78c002686
+inst cu2_col/8/e Furnace machine=electric-furnace recipe=copper-plate origin 1513,839 rot 0 sig a73ef405b4
+inst cu2_col/8/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,839 rot 0 sig a73ef405b4
+inst cu2_col/9 CopperPair origin 1505,836 rot 0 sig 934b552ec3
+inst cu2_col/9/e Furnace machine=electric-furnace recipe=copper-plate origin 1513,836 rot 0 sig a73ef405b4
+inst cu2_col/9/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,836 rot 0 sig a73ef405b4
+inst cu2_col/10 CopperPair origin 1505,833 rot 0 sig c9f96731b5
+inst cu2_col/10/e Furnace machine=electric-furnace recipe=copper-plate origin 1513,833 rot 0 sig a73ef405b4
+inst cu2_col/10/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,833 rot 0 sig a73ef405b4
+inst cu2_col/11 CopperPair origin 1505,830 rot 0 sig ac97e89c38
+inst cu2_col/11/e Furnace machine=electric-furnace recipe=copper-plate origin 1513,830 rot 0 sig a73ef405b4
+inst cu2_col/11/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,830 rot 0 sig a73ef405b4
+inst cu_dr MinerRow drill=burner-mining-drill fuel=coal inserter=inserter n=3 resource=copper-ore origin 1052,1085 rot 0 sig f9412529a2
+inst cu_el MinerRow n=8 resource=copper-ore origin 1048,1091 rot 0 sig 5dde644776
+inst cu_sm SmelterRow inserter=inserter n=2 recipe=copper-plate origin 1054,1074 rot 0 sig ca1edfc017
+inst cu_sm4 SmelterRow inserter=inserter n=10 recipe=copper-plate origin 1048,1108 rot 0 sig 41687dde5e
+inst e1 Roboport origin 1098,962 rot 0 sig 8ee035292d
+inst e2 Roboport origin 1148,962 rot 0 sig 8ee035292d
+inst e3 Roboport origin 1198,962 rot 0 sig 8ee035292d
+inst e4 Roboport origin 1248,962 rot 0 sig 8ee035292d
+inst e5 Roboport origin 1263,978 rot 0 sig 8ee035292d
+inst e6 Roboport origin 1313,1008 rot 0 sig 8ee035292d
+inst e7 Roboport origin 1363,1043 rot 0 sig 8ee035292d
+inst e8 Roboport origin 1408,1083 rot 0 sig 8ee035292d
+inst e9 Roboport origin 1363,978 rot 0 sig 8ee035292d
+inst e10 Roboport origin 1413,958 rot 0 sig 8ee035292d
+inst e11 Roboport origin 1443,960 rot 0 sig 8ee035292d
+inst e12 Roboport origin 1493,938 rot 0 sig 8ee035292d
+inst e13 Roboport origin 1493,888 rot 0 sig 8ee035292d
+inst e14 Roboport origin 1543,888 rot 0 sig 8ee035292d
+inst e15 Roboport origin 1493,838 rot 0 sig 8ee035292d
+inst ebx Chest limit=8 provider=true origin 1045,998 rot 0 sig c724e6c441
+inst ee Assembler machine=assembling-machine-2 recipe=electric-engine-unit origin 1035,946 rot 0 sig 2452d18206
+inst ei_a MinerRow n=16 resource=iron-ore origin 1278,936 rot 0 sig 3c4f2b3969
+inst ei_b MinerRow n=16 resource=iron-ore origin 1278,946 rot 0 sig 3c4f2b3969
+inst ei_col/0 FurnacePair origin 1258,961 rot 0 sig 9b5071a2e3
+inst ei_col/0/e Furnace machine=electric-furnace recipe=iron-plate origin 1266,961 rot 0 sig a73ef405b4
+inst ei_col/0/w Furnace machine=electric-furnace recipe=iron-plate origin 1260,961 rot 0 sig a73ef405b4
+inst ei_col/1 FurnacePair origin 1258,958 rot 0 sig b0f108e8be
+inst ei_col/1/e Furnace machine=electric-furnace recipe=iron-plate origin 1266,958 rot 0 sig a73ef405b4
+inst ei_col/1/w Furnace machine=electric-furnace recipe=iron-plate origin 1260,958 rot 0 sig a73ef405b4
+inst ei_col/2 FurnacePair origin 1258,955 rot 0 sig 54ef4af70f
+inst ei_col/2/e Furnace machine=electric-furnace recipe=iron-plate origin 1266,955 rot 0 sig a73ef405b4
+inst ei_col/2/w Furnace machine=electric-furnace recipe=iron-plate origin 1260,955 rot 0 sig a73ef405b4
+inst ei_col/3 FurnacePair origin 1258,952 rot 0 sig 77933d2ba1
+inst ei_col/3/e Furnace machine=electric-furnace recipe=iron-plate origin 1266,952 rot 0 sig a73ef405b4
+inst ei_col/3/w Furnace machine=electric-furnace recipe=iron-plate origin 1260,952 rot 0 sig a73ef405b4
+inst ei_col/4 FurnacePair origin 1258,949 rot 0 sig 5534873874
+inst ei_col/4/e Furnace machine=electric-furnace recipe=iron-plate origin 1266,949 rot 0 sig a73ef405b4
+inst ei_col/4/w Furnace machine=electric-furnace recipe=iron-plate origin 1260,949 rot 0 sig a73ef405b4
+inst ei_col/5 FurnacePair origin 1258,946 rot 0 sig 4cf8e0c2b8
+inst ei_col/5/e Furnace machine=electric-furnace recipe=iron-plate origin 1266,946 rot 0 sig a73ef405b4
+inst ei_col/5/w Furnace machine=electric-furnace recipe=iron-plate origin 1260,946 rot 0 sig a73ef405b4
+inst ei_col/6 FurnacePair origin 1258,943 rot 0 sig d54c58b382
+inst ei_col/6/e Furnace machine=electric-furnace recipe=iron-plate origin 1266,943 rot 0 sig a73ef405b4
+inst ei_col/6/w Furnace machine=electric-furnace recipe=iron-plate origin 1260,943 rot 0 sig a73ef405b4
+inst ei_col/7 FurnacePair origin 1258,940 rot 0 sig eab671b5a0
+inst ei_col/7/e Furnace machine=electric-furnace recipe=iron-plate origin 1266,940 rot 0 sig a73ef405b4
+inst ei_col/7/w Furnace machine=electric-furnace recipe=iron-plate origin 1260,940 rot 0 sig a73ef405b4
+inst ei_col/8 FurnacePair origin 1258,937 rot 0 sig a3ed3c1dc2
+inst ei_col/8/e Furnace machine=electric-furnace recipe=iron-plate origin 1266,937 rot 0 sig a73ef405b4
+inst ei_col/8/w Furnace machine=electric-furnace recipe=iron-plate origin 1260,937 rot 0 sig a73ef405b4
+inst ei_col/9 FurnacePair origin 1258,934 rot 0 sig d3b6b20855
+inst ei_col/9/e Furnace machine=electric-furnace recipe=iron-plate origin 1266,934 rot 0 sig a73ef405b4
+inst ei_col/9/w Furnace machine=electric-furnace recipe=iron-plate origin 1260,934 rot 0 sig a73ef405b4
+inst ei_col/10 FurnacePair origin 1258,931 rot 0 sig 000f4884ff
+inst ei_col/10/e Furnace machine=electric-furnace recipe=iron-plate origin 1266,931 rot 0 sig a73ef405b4
+inst ei_col/10/w Furnace machine=electric-furnace recipe=iron-plate origin 1260,931 rot 0 sig a73ef405b4
+inst ei_col/11 FurnacePair origin 1258,928 rot 0 sig 5b8e87ed89
+inst ei_col/11/e Furnace machine=electric-furnace recipe=iron-plate origin 1266,928 rot 0 sig a73ef405b4
+inst ei_col/11/w Furnace machine=electric-furnace recipe=iron-plate origin 1260,928 rot 0 sig a73ef405b4
+inst en3 Assembler machine=assembling-machine-2 recipe=engine-unit origin 1030,946 rot 0 sig 1a068340b5
+inst exp ChemPlant recipe=explosives origin 991,965 rot 0 sig 4da6e6d42a
+inst fbx Chest limit=2 provider=true origin 1044,947 rot 0 sig c724e6c441
+inst fe2_a MinerRow n=16 resource=iron-ore origin 1530,918 rot 0 sig 3c4f2b3969
+inst fe2_b MinerRow n=16 resource=iron-ore origin 1530,928 rot 0 sig 3c4f2b3969
+inst fe2_box Chest plain=true origin 1480,960 rot 0 sig c583941b9f
+inst fe2_col/0 FurnacePair origin 1507,933 rot 0 sig a56d01e4fe
+inst fe2_col/0/e Furnace machine=electric-furnace recipe=iron-plate origin 1515,933 rot 0 sig a73ef405b4
+inst fe2_col/0/w Furnace machine=electric-furnace recipe=iron-plate origin 1509,933 rot 0 sig a73ef405b4
+inst fe2_col/1 FurnacePair origin 1507,930 rot 0 sig 9138e34546
+inst fe2_col/1/e Furnace machine=electric-furnace recipe=iron-plate origin 1515,930 rot 0 sig a73ef405b4
+inst fe2_col/1/w Furnace machine=electric-furnace recipe=iron-plate origin 1509,930 rot 0 sig a73ef405b4
+inst fe2_col/2 FurnacePair origin 1507,927 rot 0 sig 0bc2389412
+inst fe2_col/2/e Furnace machine=electric-furnace recipe=iron-plate origin 1515,927 rot 0 sig a73ef405b4
+inst fe2_col/2/w Furnace machine=electric-furnace recipe=iron-plate origin 1509,927 rot 0 sig a73ef405b4
+inst fe2_col/3 FurnacePair origin 1507,924 rot 0 sig 0390c2f719
+inst fe2_col/3/e Furnace machine=electric-furnace recipe=iron-plate origin 1515,924 rot 0 sig a73ef405b4
+inst fe2_col/3/w Furnace machine=electric-furnace recipe=iron-plate origin 1509,924 rot 0 sig a73ef405b4
+inst fe2_col/4 FurnacePair origin 1507,921 rot 0 sig 5723d3dedd
+inst fe2_col/4/e Furnace machine=electric-furnace recipe=iron-plate origin 1515,921 rot 0 sig a73ef405b4
+inst fe2_col/4/w Furnace machine=electric-furnace recipe=iron-plate origin 1509,921 rot 0 sig a73ef405b4
+inst fe2_col/5 FurnacePair origin 1507,918 rot 0 sig 111921ccd4
+inst fe2_col/5/e Furnace machine=electric-furnace recipe=iron-plate origin 1515,918 rot 0 sig a73ef405b4
+inst fe2_col/5/w Furnace machine=electric-furnace recipe=iron-plate origin 1509,918 rot 0 sig a73ef405b4
+inst fe2_col/6 FurnacePair origin 1507,915 rot 0 sig 69f9fabbd1
+inst fe2_col/6/e Furnace machine=electric-furnace recipe=iron-plate origin 1515,915 rot 0 sig a73ef405b4
+inst fe2_col/6/w Furnace machine=electric-furnace recipe=iron-plate origin 1509,915 rot 0 sig a73ef405b4
+inst fe2_col/7 FurnacePair origin 1507,912 rot 0 sig 30ba77f0c6
+inst fe2_col/7/e Furnace machine=electric-furnace recipe=iron-plate origin 1515,912 rot 0 sig a73ef405b4
+inst fe2_col/7/w Furnace machine=electric-furnace recipe=iron-plate origin 1509,912 rot 0 sig a73ef405b4
+inst fe2_col/8 FurnacePair origin 1507,909 rot 0 sig df1492c8d8
+inst fe2_col/8/e Furnace machine=electric-furnace recipe=iron-plate origin 1515,909 rot 0 sig a73ef405b4
+inst fe2_col/8/w Furnace machine=electric-furnace recipe=iron-plate origin 1509,909 rot 0 sig a73ef405b4
+inst fe2_col/9 FurnacePair origin 1507,906 rot 0 sig 2c76287e79
+inst fe2_col/9/e Furnace machine=electric-furnace recipe=iron-plate origin 1515,906 rot 0 sig a73ef405b4
+inst fe2_col/9/w Furnace machine=electric-furnace recipe=iron-plate origin 1509,906 rot 0 sig a73ef405b4
+inst fe2_col/10 FurnacePair origin 1507,903 rot 0 sig 329f325205
+inst fe2_col/10/e Furnace machine=electric-furnace recipe=iron-plate origin 1515,903 rot 0 sig a73ef405b4
+inst fe2_col/10/w Furnace machine=electric-furnace recipe=iron-plate origin 1509,903 rot 0 sig a73ef405b4
+inst fe2_col/11 FurnacePair origin 1507,900 rot 0 sig 0073a1c430
+inst fe2_col/11/e Furnace machine=electric-furnace recipe=iron-plate origin 1515,900 rot 0 sig a73ef405b4
+inst fe2_col/11/w Furnace machine=electric-furnace recipe=iron-plate origin 1509,900 rot 0 sig a73ef405b4
+inst fe_dr MinerRow drill=burner-mining-drill fuel=coal inserter=inserter n=4 resource=iron-ore origin 1024,1105 rot 0 sig ce2fc61736
+inst fe_el MinerRow n=8 resource=iron-ore origin 1012,1114 rot 0 sig 5dde644776
+inst fe_el2 MinerRow n=4 resource=iron-ore origin 1034,1099 rot 0 sig d961447d53
+inst fe_el3 MinerRow n=6 resource=iron-ore origin 1024,1097 rot 0 sig d2c25e19b7
+inst fe_el4 MinerRow n=10 resource=iron-ore origin 1025,1110 rot 0 sig 58f3826f75
+inst fe_sm SmelterRow inserter=inserter n=4 recipe=iron-plate origin 1024,1088 rot 0 sig c6910098ab
+inst fe_sm4 SmelterRow inserter=inserter machine=steel-furnace n=16 recipe=iron-plate origin 1012,1124 rot 0 sig 41a2a9b399
+inst frm Assembler machine=assembling-machine-2 recipe=flying-robot-frame origin 1040,946 rot 0 sig b930a18f71
+inst grn Grn0 origin 994,1040 rot 0 sig a11c3dbb71
+inst grn/bm Assembler recipe=transport-belt origin 1011,1041 rot 0 sig 3089bb2673
+inst grn/cb Assembler recipe=copper-cable origin 995,1041 rot 0 sig 3f9747f521
+inst grn/ci Assembler recipe=electronic-circuit origin 999,1041 rot 0 sig 3089bb2673
+inst grn/g2 Assembler recipe=iron-gear-wheel origin 1007,1041 rot 0 sig 3f9747f521
+inst grn/gn1 Assembler machine=assembling-machine-2 recipe=logistic-science-pack origin 1005,1046 rot 0 sig 8f76b2a5c0
+inst grn/gn2 Assembler machine=assembling-machine-2 recipe=logistic-science-pack origin 1011,1046 rot 0 sig 8f76b2a5c0
+inst grn/im Assembler recipe=inserter origin 1003,1041 rot 0 sig 98ad29fcda
+inst gw3 Assembler recipe=iron-gear-wheel origin 1030,951 rot 0 sig 3f9747f521
+inst hcr ChemPlant recipe=heavy-oil-cracking origin 1000,947 rot 0 sig 6c4c31d8b3
+inst hub Hub origin 1015,997 rot 0 sig d95b43b136
+inst hub/cl Chest item=coal storage=true origin 1026,1001 rot 0 sig 4574f0284f
+inst hub/cu Chest item=copper-plate storage=true origin 1021,998 rot 0 sig 9d3260b4b5
+inst hub/fe Chest item=iron-plate storage=true origin 1017,998 rot 0 sig 9d3260b4b5
+inst hub/sl Chest item=steel-plate limit=5 storage=true origin 1027,998 rot 0 sig 4574f0284f
+inst hub/st Chest item=stone storage=true origin 1024,998 rot 0 sig 4574f0284f
+inst hubo HubO origin 996,992 rot 0 sig c7d609b301
+inst hubo/hc Chest item=coal request=50 requester=true origin 998,994 rot 0 sig 61565a40ca
+inst hubo/hs Chest item=steel-plate request=50 requester=true origin 1002,994 rot 0 sig 61565a40ca
+inst int Int origin 1018,986 rot 0 sig 30bb1e5329
+inst int/cb1 Assembler recipe=copper-cable origin 1023,987 rot 0 sig 3f9747f521
+inst int/cb2 Assembler recipe=copper-cable origin 1023,991 rot 0 sig 3f9747f521
+inst int/ci Assembler recipe=electronic-circuit origin 1027,989 rot 0 sig 3089bb2673
+inst int/cx Chest item=electronic-circuit storage=true origin 1032,990 rot 0 sig 4574f0284f
+inst int/gb Chest item=iron-gear-wheel storage=true origin 1019,992 rot 0 sig 4574f0284f
+inst int/gw Assembler recipe=iron-gear-wheel origin 1018,987 rot 0 sig 3f9747f521
+inst kit/kit Literal box=0,0,29,29 file=kit.json origin 1000,1000 rot 0 sig 664dc88771
+inst lab3 LabRow n=6 origin 958,1090 rot 0 sig aef0934a9e
+inst labs Lab2 origin 958,1071 rot 0 sig dbc38b8489
+inst labs/row LabRow n=6 origin 960,1077 rot 0 sig aef0934a9e
+inst lcr ChemPlant recipe=light-oil-cracking origin 1006,947 rot 0 sig 6c4c31d8b3
+inst lm Assembler machine=assembling-machine-2 recipe=land-mine origin 991,969 rot 0 sig 85c8c59483
+inst lub ChemPlant recipe=lubricant origin 1012,947 rot 0 sig 25b65dc186
+inst mall Mall origin 1013,1058 rot 0 sig 718b1002ee
+inst mall/am Assembler recipe=assembling-machine-1 origin 1027,1067 rot 0 sig 98ad29fcda
+inst mall/bl Assembler recipe=transport-belt origin 1018,1060 rot 0 sig 3089bb2673
+inst mall/bx1 Chest provider=true origin 1019,1058 rot 0 sig c724e6c441
+inst mall/bx3 Chest provider=true origin 1024,1071 rot 0 sig c724e6c441
+inst mall/bx4 Chest provider=true origin 1028,1071 rot 0 sig c724e6c441
+inst mall/cb Assembler recipe=copper-cable origin 1027,1060 rot 0 sig 3f9747f521
+inst mall/cbx Chest provider=true origin 1028,1058 rot 0 sig c724e6c441
+inst mall/ci Assembler recipe=electronic-circuit origin 1023,1060 rot 0 sig 3089bb2673
+inst mall/g1 Assembler recipe=iron-gear-wheel origin 1014,1060 rot 0 sig 3f9747f521
+inst mall/ins Assembler recipe=inserter origin 1023,1067 rot 0 sig 98ad29fcda
+inst mbx Chest limit=2 provider=true origin 995,970 rot 0 sig c724e6c441
+inst mil MilH origin 961,1058 rot 0 sig b41d66a35a
+inst mil/ab Chest provider=true origin 969,1062 rot 0 sig c724e6c441
+inst mil/bk Furnace machine=steel-furnace recipe=stone-brick origin 979,1061 rot 0 sig fe836bd1cd
+inst mil/fm Assembler recipe=firearm-magazine origin 961,1058 rot 0 sig 3f9747f521
+inst mil/gr Assembler machine=assembling-machine-2 modules=speed-module recipe=grenade origin 964,1061 rot 0 sig 8f76b2a5c0
+inst mil/mx Assembler machine=assembling-machine-2 modules=speed-module recipe=military-science-pack origin 971,1064 rot 0 sig 1a068340b5
+inst mil/pr Assembler machine=assembling-machine-2 recipe=piercing-rounds-magazine origin 968,1058 rot 0 sig 1a068340b5
+inst mil/rq1 Chest item=iron-plate,coal request=20 requester=true origin 965,1059 rot 0 sig 61565a40ca
+inst mil/rq2 Chest item=copper-plate request=20 requester=true origin 972,1059 rot 0 sig 61565a40ca
+inst mil/rq3 Chest item=coal request=20 requester=true origin 979,1059 rot 0 sig 61565a40ca
+inst mil/wl Assembler recipe=stone-wall origin 975,1062 rot 0 sig 3f9747f521
+inst osp OffshorePump rate=1200 origin 989,950 rot 3 sig a632356411
+inst osp2 OffshorePump rate=1200 origin 993,938 rot 3 sig a632356411
+inst pj1 Pumpjack n=1 origin 1005,989 rot 0 sig 84d2b75a2d
+inst pj2 Pumpjack n=1 origin 1010,989 rot 0 sig 84d2b75a2d
+inst pj3 Pumpjack n=1 origin 1015,989 rot 0 sig 84d2b75a2d
+inst pl ChemPlant recipe=plastic-bar origin 1008,968 rot 0 sig 6c4c31d8b3
+inst plant/bridge Literal box=-22,-22,7,9 file=plant-w3.json origin 978,978 rot 0 sig 2ccc653e3f
+inst plant/reactor Literal box=-34,-39,-18,-24 file=plant-w3.json origin 966,961 rot 0 sig 4ee679e1e0
+inst pp3 Assembler recipe=pipe origin 1034,951 rot 0 sig 3f9747f521
+inst r1 Roboport origin 988,1026 rot 0 sig 8ee035292d
+inst r2 Roboport origin 1050,1026 rot 0 sig 8ee035292d
+inst r3 Roboport origin 986,1076 rot 0 sig 8ee035292d
+inst r4 Roboport origin 1036,1074 rot 0 sig 8ee035292d
+inst r5 Roboport origin 1048,960 rot 0 sig 8ee035292d
+inst ref Refinery recipe=advanced-oil-processing origin 1003,975 rot 0 sig 3a023836ac
+inst s5_circ CircuitCell origin 1456,896 rot 0 sig d92036ee34
+inst s5_circ/e0 Assembler recipe=copper-cable origin 1469,896 rot 0 sig 3f9747f521
+inst s5_circ/e1 Assembler recipe=copper-cable origin 1469,899 rot 0 sig 3f9747f521
+inst s5_circ/e2 Assembler recipe=copper-cable origin 1469,902 rot 0 sig 3f9747f521
+inst s5_circ/ea Assembler recipe=electronic-circuit origin 1473,897 rot 0 sig 98ad29fcda
+inst s5_circ/eb Assembler recipe=electronic-circuit origin 1473,901 rot 0 sig 98ad29fcda
+inst s5_circ/w0 Assembler recipe=copper-cable origin 1463,896 rot 0 sig 3f9747f521
+inst s5_circ/w1 Assembler recipe=copper-cable origin 1463,899 rot 0 sig 3f9747f521
+inst s5_circ/w2 Assembler recipe=copper-cable origin 1463,902 rot 0 sig 3f9747f521
+inst s5_circ/wa Assembler recipe=electronic-circuit origin 1459,897 rot 0 sig 98ad29fcda
+inst s5_circ/wb Assembler recipe=electronic-circuit origin 1459,901 rot 0 sig 98ad29fcda
+inst s5_gear/0 GearCell origin 1446,905 rot 0 sig a97bf9595f
+inst s5_gear/0/a Assembler recipe=iron-gear-wheel origin 1448,905 rot 0 sig 3f9747f521
+inst s5_gear/1 GearCell origin 1446,902 rot 0 sig a16a59ca9f
+inst s5_gear/1/a Assembler recipe=iron-gear-wheel origin 1448,902 rot 0 sig 3f9747f521
+inst s5_gear/2 GearCell origin 1446,899 rot 0 sig d0cff022b1
+inst s5_gear/2/a Assembler recipe=iron-gear-wheel origin 1448,899 rot 0 sig 3f9747f521
+inst s5_gear/3 GearCell origin 1446,896 rot 0 sig 33fd0a151d
+inst s5_gear/3/a Assembler recipe=iron-gear-wheel origin 1448,896 rot 0 sig 3f9747f521
+inst s5_grn/0 GreenCell origin 1458,934 rot 0 sig f563e823e5
+inst s5_grn/0/ba Assembler machine=assembling-machine-2 recipe=transport-belt origin 1462,937 rot 0 sig 85c8c59483
+inst s5_grn/0/gn Assembler machine=assembling-machine-2 recipe=logistic-science-pack origin 1466,935 rot 0 sig 85c8c59483
+inst s5_grn/0/ia Assembler machine=assembling-machine-2 recipe=inserter origin 1462,934 rot 0 sig 1a068340b5
+inst s5_grn/1 GreenCell origin 1458,928 rot 0 sig ceaa41855b
+inst s5_grn/1/ba Assembler machine=assembling-machine-2 recipe=transport-belt origin 1462,931 rot 0 sig 85c8c59483
+inst s5_grn/1/gn Assembler machine=assembling-machine-2 recipe=logistic-science-pack origin 1466,929 rot 0 sig 85c8c59483
+inst s5_grn/1/ia Assembler machine=assembling-machine-2 recipe=inserter origin 1462,928 rot 0 sig 1a068340b5
+inst s5_grn/2 GreenCell origin 1458,922 rot 0 sig d6a42447cd
+inst s5_grn/2/ba Assembler machine=assembling-machine-2 recipe=transport-belt origin 1462,925 rot 0 sig 85c8c59483
+inst s5_grn/2/gn Assembler machine=assembling-machine-2 recipe=logistic-science-pack origin 1466,923 rot 0 sig 85c8c59483
+inst s5_grn/2/ia Assembler machine=assembling-machine-2 recipe=inserter origin 1462,922 rot 0 sig 1a068340b5
+inst s5_grn/3 GreenCell origin 1458,916 rot 0 sig 7708193a26
+inst s5_grn/3/ba Assembler machine=assembling-machine-2 recipe=transport-belt origin 1462,919 rot 0 sig 85c8c59483
+inst s5_grn/3/gn Assembler machine=assembling-machine-2 recipe=logistic-science-pack origin 1466,917 rot 0 sig 85c8c59483
+inst s5_grn/3/ia Assembler machine=assembling-machine-2 recipe=inserter origin 1462,916 rot 0 sig 1a068340b5
+inst s5_labs/0 LabCell3 origin 1476,931 rot 0 sig d9f9a470c7
+inst s5_labs/0/lab Lab origin 1480,931 rot 0 sig 6889b14b6a
+inst s5_labs/1 LabCell3 origin 1476,928 rot 0 sig 7cc941d7a8
+inst s5_labs/1/lab Lab origin 1480,928 rot 0 sig 6889b14b6a
+inst s5_labs/2 LabCell3 origin 1476,925 rot 0 sig c98478903f
+inst s5_labs/2/lab Lab origin 1480,925 rot 0 sig 6889b14b6a
+inst s5_labs/3 LabCell3 origin 1476,922 rot 0 sig eb4a0b3b9c
+inst s5_labs/3/lab Lab origin 1480,922 rot 0 sig 6889b14b6a
+inst s5_labs/4 LabCell3 origin 1476,919 rot 0 sig 023d69b215
+inst s5_labs/4/lab Lab origin 1480,919 rot 0 sig 6889b14b6a
+inst s5_labs/5 LabCell3 origin 1476,916 rot 0 sig b327ef2d62
+inst s5_labs/5/lab Lab origin 1480,916 rot 0 sig 6889b14b6a
+inst s5_red/0 RedCell2 origin 1446,929 rot 0 sig 5e3fdadd47
+inst s5_red/0/m Assembler machine=assembling-machine-2 recipe=automation-science-pack origin 1449,929 rot 0 sig 85c8c59483
+inst s5_red/1 RedCell2 origin 1446,926 rot 0 sig 3887127cc4
+inst s5_red/1/m Assembler machine=assembling-machine-2 recipe=automation-science-pack origin 1449,926 rot 0 sig 85c8c59483
+inst s5_red/2 RedCell2 origin 1446,923 rot 0 sig 644670cce5
+inst s5_red/2/m Assembler machine=assembling-machine-2 recipe=automation-science-pack origin 1449,923 rot 0 sig 85c8c59483
+inst s5_red/3 RedCell2 origin 1446,920 rot 0 sig 115b854d75
+inst s5_red/3/m Assembler machine=assembling-machine-2 recipe=automation-science-pack origin 1449,920 rot 0 sig 85c8c59483
+inst sb1 Boiler fuel=coal origin 995,934 rot 0 sig d2dc8e482c
+inst sb2 Boiler fuel=coal origin 1003,934 rot 0 sig d2dc8e482c
+inst sci Sci0 origin 984,1058 rot 0 sig 6747856237
+inst sci/g1 Assembler recipe=iron-gear-wheel origin 998,1060 rot 0 sig 3f9747f521
+inst sci/red1 Assembler machine=assembling-machine-2 recipe=automation-science-pack origin 994,1058 rot 0 sig 85c8c59483
+inst sci/red2 Assembler machine=assembling-machine-2 recipe=automation-science-pack origin 1001,1064 rot 0 sig 85c8c59483
+inst se1 SteamEngine origin 995,921 rot 0 sig 4a53661345
+inst se2 SteamEngine origin 995,926 rot 0 sig 4a53661345
+inst se3 SteamEngine origin 1003,921 rot 0 sig 4a53661345
+inst se4 SteamEngine origin 1003,926 rot 0 sig 4a53661345
+inst st_cl Chest item=coal request=20 requester=true origin 1013,1075 rot 0 sig 61565a40ca
+inst st_el MinerRow n=2 resource=stone origin 1044,1055 rot 0 sig 72ccac2429
+inst st_el2 MinerRow n=2 resource=stone origin 1049,1053 rot 0 sig 72ccac2429
+inst st_el3 MinerRow n=2 resource=stone origin 1049,1061 rot 0 sig 72ccac2429
+inst st_sm SmelterRow inserter=inserter n=7 recipe=steel-plate origin 1015,1074 rot 0 sig 9ce6d33b70
+inst sul ChemPlant recipe=sulfur origin 995,965 rot 0 sig 6c4c31d8b3
+inst u0 Literal file=captured/u0.json origin 1424,1100 rot 0 sig 7939d7cd30
 cover power power pole=medium-electric-pole
 cover robots robots roboport=roboport
 port b5_adv/0.ac_in at 8,0 dir S lane R items advanced-circuit

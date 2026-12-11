@@ -1,9 +1,9 @@
 fkp 2 factory iron
 size 23x23
-inst box Chest limit=8 provider=true at 6,15 rot 0 sig c724e6c441
-inst coal Chest item=coal,wood rate=0.5 requester=true at 22,2 rot 0 sig 61565a40ca
-inst ore MinerRow drill=burner-mining-drill fuel=coal inserter=inserter n=7 resource=iron-ore at 2,17 rot 0 sig 60c186f67b
-inst smelt SmelterRow inserter=inserter n=8 recipe=iron-plate at 4,4 rot 0 sig 0f337c2d99
+inst box Chest limit=8 provider=true origin 6,15 rot 0 sig c724e6c441
+inst coal Chest item=coal,wood rate=0.5 requester=true origin 22,2 rot 0 sig 61565a40ca
+inst ore MinerRow drill=burner-mining-drill fuel=coal inserter=inserter n=7 resource=iron-ore origin 2,17 rot 0 sig 60c186f67b
+inst smelt SmelterRow inserter=inserter n=8 recipe=iron-plate origin 4,4 rot 0 sig 0f337c2d99
 cover power power pole=medium-electric-pole
 cover robots robots roboport=roboport
 e box/c0 passive-provider-chest 6,15 config='{"bar":8}' role=provider

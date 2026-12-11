@@ -1,10 +1,10 @@
 fkp 2 factory red
 size 17x28
-inst copper Chest item=copper-plate rate=1 requester=true at 2,12 rot 0 sig 61565a40ca
-inst gears AsmRow n=1 recipe=iron-gear-wheel at 8,2 rot 0 sig a0ada23e2d
-inst iron Chest item=iron-plate rate=1 requester=true at 2,2 rot 0 sig 61565a40ca
-inst labs LabRow n=3 at 8,23 rot 0 sig be6148efe9
-inst red AsmRow n=3 recipe=automation-science-pack at 8,12 rot 0 sig 6b5b66ad3c
+inst copper Chest item=copper-plate rate=1 requester=true origin 2,12 rot 0 sig 61565a40ca
+inst gears AsmRow n=1 recipe=iron-gear-wheel origin 8,2 rot 0 sig a0ada23e2d
+inst iron Chest item=iron-plate rate=1 requester=true origin 2,2 rot 0 sig 61565a40ca
+inst labs LabRow n=3 origin 8,23 rot 0 sig be6148efe9
+inst red AsmRow n=3 recipe=automation-science-pack origin 8,12 rot 0 sig 6b5b66ad3c
 cover power power pole=medium-electric-pole
 cover robots robots roboport=roboport
 e copper/c0 requester-chest 2,12 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}}' item=copper-plate rate=1 role=requester

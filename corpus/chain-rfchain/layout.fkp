@@ -1,117 +1,117 @@
 fkp 2 factory design
 size 154x56
-inst rfchain RFChain at 4,4 rot 0 sig c9caba3971
-inst rfchain/bat/0 BatB at 126,34 rot 0 sig 73d0dbca78
-inst rfchain/bat/0/b Beacon at 126,34 rot 0 sig 0ba690cc2a
-inst rfchain/bat/0/u Chem recipe=battery at 131,34 rot 3 sig 2bb1263c9b
-inst rfchain/bat/1 BatB at 126,30 rot 0 sig b1735aaba7
-inst rfchain/bat/1/b Beacon at 126,30 rot 0 sig 0ba690cc2a
-inst rfchain/bat/1/u Chem recipe=battery at 131,30 rot 3 sig 2bb1263c9b
-inst rfchain/bat/2 BatB at 126,26 rot 0 sig 31dcbcc5ab
-inst rfchain/bat/2/b Beacon at 126,26 rot 0 sig 0ba690cc2a
-inst rfchain/bat/2/u Chem recipe=battery at 131,26 rot 3 sig 2bb1263c9b
-inst rfchain/bat/3 BatB at 126,22 rot 0 sig a5851e06fd
-inst rfchain/bat/3/b Beacon at 126,22 rot 0 sig 0ba690cc2a
-inst rfchain/bat/3/u Chem recipe=battery at 131,22 rot 3 sig 2bb1263c9b
-inst rfchain/cua/0 FurnB ore=copper-ore plate=copper-plate at 4,35 rot 0 sig 5ee3362728
-inst rfchain/cua/0/b Beacon at 4,35 rot 0 sig 0ba690cc2a
-inst rfchain/cua/0/f EFurn recipe=copper-plate at 9,35 rot 0 sig e4c86cf0dd
-inst rfchain/cua/1 FurnB ore=copper-ore plate=copper-plate at 4,32 rot 0 sig 1da0250c1e
-inst rfchain/cua/1/b Beacon at 4,32 rot 0 sig 0ba690cc2a
-inst rfchain/cua/1/f EFurn recipe=copper-plate at 9,32 rot 0 sig e4c86cf0dd
-inst rfchain/cua/2 FurnB ore=copper-ore plate=copper-plate at 4,29 rot 0 sig c94b68619d
-inst rfchain/cua/2/b Beacon at 4,29 rot 0 sig 0ba690cc2a
-inst rfchain/cua/2/f EFurn recipe=copper-plate at 9,29 rot 0 sig e4c86cf0dd
-inst rfchain/cub/0 FurnB ore=copper-ore plate=copper-plate at 44,35 rot 0 sig 0f3cd67fc8
-inst rfchain/cub/0/b Beacon at 44,35 rot 0 sig 0ba690cc2a
-inst rfchain/cub/0/f EFurn recipe=copper-plate at 49,35 rot 0 sig e4c86cf0dd
-inst rfchain/ee/0 EEB at 115,34 rot 0 sig 8a76897a57
-inst rfchain/ee/0/b Beacon at 115,34 rot 0 sig 0ba690cc2a
-inst rfchain/ee/0/u Asm3 recipe=electric-engine-unit at 120,34 rot 3 sig 634d9f3184
-inst rfchain/ee/1 EEB at 115,30 rot 0 sig 525bfa57c6
-inst rfchain/ee/1/b Beacon at 115,30 rot 0 sig 0ba690cc2a
-inst rfchain/ee/1/u Asm3 recipe=electric-engine-unit at 120,30 rot 3 sig 634d9f3184
-inst rfchain/ee/2 EEB at 115,26 rot 0 sig 30ba475816
-inst rfchain/ee/2/b Beacon at 115,26 rot 0 sig 0ba690cc2a
-inst rfchain/ee/2/u Asm3 recipe=electric-engine-unit at 120,26 rot 3 sig 634d9f3184
-inst rfchain/eng/0 EngB at 104,27 rot 0 sig 8ff88f2e69
-inst rfchain/eng/0/b1 Beacon at 104,27 rot 0 sig 0ba690cc2a
-inst rfchain/eng/0/b2 Beacon at 104,30 rot 0 sig 0ba690cc2a
-inst rfchain/eng/0/b3 Beacon at 104,33 rot 0 sig 0ba690cc2a
-inst rfchain/eng/0/eng Asm3 recipe=engine-unit at 109,31 rot 0 sig c4a9f09e9a
-inst rfchain/eng/0/gear Asm3 recipe=iron-gear-wheel at 109,27 rot 0 sig 3bd947971b
-inst rfchain/eng/0/pipe Asm3 recipe=pipe at 109,35 rot 0 sig 3bd947971b
-inst rfchain/eng/1 EngB at 104,16 rot 0 sig bceaac6fc2
-inst rfchain/eng/1/b1 Beacon at 104,16 rot 0 sig 0ba690cc2a
-inst rfchain/eng/1/b2 Beacon at 104,19 rot 0 sig 0ba690cc2a
-inst rfchain/eng/1/b3 Beacon at 104,22 rot 0 sig 0ba690cc2a
-inst rfchain/eng/1/eng Asm3 recipe=engine-unit at 109,20 rot 0 sig c4a9f09e9a
-inst rfchain/eng/1/gear Asm3 recipe=iron-gear-wheel at 109,16 rot 0 sig 3bd947971b
-inst rfchain/eng/1/pipe Asm3 recipe=pipe at 109,24 rot 0 sig 3bd947971b
-inst rfchain/fea/0 FurnB ore=iron-ore plate=iron-plate at 14,35 rot 0 sig 1cdd8e054c
-inst rfchain/fea/0/b Beacon at 14,35 rot 0 sig 0ba690cc2a
-inst rfchain/fea/0/f EFurn recipe=iron-plate at 19,35 rot 0 sig e4c86cf0dd
-inst rfchain/fea/1 FurnB ore=iron-ore plate=iron-plate at 14,32 rot 0 sig 0daa291c91
-inst rfchain/fea/1/b Beacon at 14,32 rot 0 sig 0ba690cc2a
-inst rfchain/fea/1/f EFurn recipe=iron-plate at 19,32 rot 0 sig e4c86cf0dd
-inst rfchain/feb/0 FurnB ore=iron-ore plate=iron-plate at 54,35 rot 0 sig a2e6bb0fbd
-inst rfchain/feb/0/b Beacon at 54,35 rot 0 sig 0ba690cc2a
-inst rfchain/feb/0/f EFurn recipe=iron-plate at 59,35 rot 0 sig e4c86cf0dd
-inst rfchain/fec/0 FurnB ore=iron-ore plate=iron-plate at 64,35 rot 0 sig 123cb72ba4
-inst rfchain/fec/0/b Beacon at 64,35 rot 0 sig 0ba690cc2a
-inst rfchain/fec/0/f EFurn recipe=iron-plate at 69,35 rot 0 sig e4c86cf0dd
-inst rfchain/fed/0 FurnB ore=iron-ore plate=iron-plate at 74,35 rot 0 sig a71c88fc82
-inst rfchain/fed/0/b Beacon at 74,35 rot 0 sig 0ba690cc2a
-inst rfchain/fed/0/f EFurn recipe=iron-plate at 79,35 rot 0 sig e4c86cf0dd
-inst rfchain/fed/1 FurnB ore=iron-ore plate=iron-plate at 74,32 rot 0 sig a2ce96cbb5
-inst rfchain/fed/1/b Beacon at 74,32 rot 0 sig 0ba690cc2a
-inst rfchain/fed/1/f EFurn recipe=iron-plate at 79,32 rot 0 sig e4c86cf0dd
-inst rfchain/fed/2 FurnB ore=iron-ore plate=iron-plate at 74,29 rot 0 sig 7ad3596b53
-inst rfchain/fed/2/b Beacon at 74,29 rot 0 sig 0ba690cc2a
-inst rfchain/fed/2/f EFurn recipe=iron-plate at 79,29 rot 0 sig e4c86cf0dd
-inst rfchain/fr/0 FrB at 141,34 rot 0 sig 3faaac4be6
-inst rfchain/fr/0/b Beacon at 141,34 rot 0 sig 0ba690cc2a
-inst rfchain/fr/0/u Asm3 recipe=flying-robot-frame at 146,34 rot 3 sig 36d44730b6
-inst rfchain/fr/1 FrB at 141,30 rot 0 sig 2fa7f50bbb
-inst rfchain/fr/1/b Beacon at 141,30 rot 0 sig 0ba690cc2a
-inst rfchain/fr/1/u Asm3 recipe=flying-robot-frame at 146,30 rot 3 sig 36d44730b6
-inst rfchain/fr/2 FrB at 141,26 rot 0 sig e302dd1bba
-inst rfchain/fr/2/b Beacon at 141,26 rot 0 sig 0ba690cc2a
-inst rfchain/fr/2/u Asm3 recipe=flying-robot-frame at 146,26 rot 3 sig 36d44730b6
-inst rfchain/fr/3 FrB at 141,22 rot 0 sig f22fae5a82
-inst rfchain/fr/3/b Beacon at 141,22 rot 0 sig 0ba690cc2a
-inst rfchain/fr/3/u Asm3 recipe=flying-robot-frame at 146,22 rot 3 sig 36d44730b6
-inst rfchain/fr/4 FrB at 141,18 rot 0 sig b122248e11
-inst rfchain/fr/4/b Beacon at 141,18 rot 0 sig 0ba690cc2a
-inst rfchain/fr/4/u Asm3 recipe=flying-robot-frame at 146,18 rot 3 sig 36d44730b6
-inst rfchain/fr/5 FrB at 141,14 rot 0 sig ed12b332d1
-inst rfchain/fr/5/b Beacon at 141,14 rot 0 sig 0ba690cc2a
-inst rfchain/fr/5/u Asm3 recipe=flying-robot-frame at 146,14 rot 3 sig 36d44730b6
-inst rfchain/g1/0 GreenB at 24,31 rot 0 sig 620b9b52c3
-inst rfchain/g1/0/b1 Beacon at 24,31 rot 0 sig 0ba690cc2a
-inst rfchain/g1/0/b2 Beacon at 24,34 rot 0 sig 0ba690cc2a
-inst rfchain/g1/0/c Asm3 recipe=copper-cable at 29,31 rot 0 sig 3bd947971b
-inst rfchain/g1/0/g Asm3 recipe=electronic-circuit at 29,35 rot 0 sig 36d44730b6
-inst rfchain/g2/0 GreenB at 34,31 rot 0 sig 8805f2976f
-inst rfchain/g2/0/b1 Beacon at 34,31 rot 0 sig 0ba690cc2a
-inst rfchain/g2/0/b2 Beacon at 34,34 rot 0 sig 0ba690cc2a
-inst rfchain/g2/0/c Asm3 recipe=copper-cable at 39,31 rot 0 sig 3bd947971b
-inst rfchain/g2/0/g Asm3 recipe=electronic-circuit at 39,35 rot 0 sig 36d44730b6
-inst rfchain/sa/0 FurnB ore=iron-plate plate=steel-plate at 84,35 rot 0 sig 9aa4ea0e3a
-inst rfchain/sa/0/b Beacon at 84,35 rot 0 sig 0ba690cc2a
-inst rfchain/sa/0/f EFurn recipe=steel-plate at 89,35 rot 0 sig e4c86cf0dd
-inst rfchain/sa/1 FurnB ore=iron-plate plate=steel-plate at 84,32 rot 0 sig ecda02bb8f
-inst rfchain/sa/1/b Beacon at 84,32 rot 0 sig 0ba690cc2a
-inst rfchain/sa/1/f EFurn recipe=steel-plate at 89,32 rot 0 sig e4c86cf0dd
-inst rfchain/sb/0 FurnB ore=iron-plate plate=steel-plate at 94,35 rot 0 sig 2a18015571
-inst rfchain/sb/0/b Beacon at 94,35 rot 0 sig 0ba690cc2a
-inst rfchain/sb/0/f EFurn recipe=steel-plate at 99,35 rot 0 sig e4c86cf0dd
-inst rfchain/sb/1 FurnB ore=iron-plate plate=steel-plate at 94,32 rot 0 sig 618ae8560a
-inst rfchain/sb/1/b Beacon at 94,32 rot 0 sig 0ba690cc2a
-inst rfchain/sb/1/f EFurn recipe=steel-plate at 99,32 rot 0 sig e4c86cf0dd
-inst rfchain/sb/2 FurnB ore=iron-plate plate=steel-plate at 94,29 rot 0 sig 1b1e9bb221
-inst rfchain/sb/2/b Beacon at 94,29 rot 0 sig 0ba690cc2a
-inst rfchain/sb/2/f EFurn recipe=steel-plate at 99,29 rot 0 sig e4c86cf0dd
+inst rfchain RFChain origin 4,4 rot 0 sig c9caba3971
+inst rfchain/bat/0 BatB origin 126,34 rot 0 sig 73d0dbca78
+inst rfchain/bat/0/b Beacon origin 126,34 rot 0 sig 0ba690cc2a
+inst rfchain/bat/0/u Chem recipe=battery origin 131,36 rot 3 sig 2bb1263c9b
+inst rfchain/bat/1 BatB origin 126,30 rot 0 sig b1735aaba7
+inst rfchain/bat/1/b Beacon origin 126,30 rot 0 sig 0ba690cc2a
+inst rfchain/bat/1/u Chem recipe=battery origin 131,32 rot 3 sig 2bb1263c9b
+inst rfchain/bat/2 BatB origin 126,26 rot 0 sig 31dcbcc5ab
+inst rfchain/bat/2/b Beacon origin 126,26 rot 0 sig 0ba690cc2a
+inst rfchain/bat/2/u Chem recipe=battery origin 131,28 rot 3 sig 2bb1263c9b
+inst rfchain/bat/3 BatB origin 126,22 rot 0 sig a5851e06fd
+inst rfchain/bat/3/b Beacon origin 126,22 rot 0 sig 0ba690cc2a
+inst rfchain/bat/3/u Chem recipe=battery origin 131,24 rot 3 sig 2bb1263c9b
+inst rfchain/cua/0 FurnB ore=copper-ore plate=copper-plate origin 4,35 rot 0 sig 5ee3362728
+inst rfchain/cua/0/b Beacon origin 4,35 rot 0 sig 0ba690cc2a
+inst rfchain/cua/0/f EFurn recipe=copper-plate origin 9,35 rot 0 sig e4c86cf0dd
+inst rfchain/cua/1 FurnB ore=copper-ore plate=copper-plate origin 4,32 rot 0 sig 1da0250c1e
+inst rfchain/cua/1/b Beacon origin 4,32 rot 0 sig 0ba690cc2a
+inst rfchain/cua/1/f EFurn recipe=copper-plate origin 9,32 rot 0 sig e4c86cf0dd
+inst rfchain/cua/2 FurnB ore=copper-ore plate=copper-plate origin 4,29 rot 0 sig c94b68619d
+inst rfchain/cua/2/b Beacon origin 4,29 rot 0 sig 0ba690cc2a
+inst rfchain/cua/2/f EFurn recipe=copper-plate origin 9,29 rot 0 sig e4c86cf0dd
+inst rfchain/cub/0 FurnB ore=copper-ore plate=copper-plate origin 44,35 rot 0 sig 0f3cd67fc8
+inst rfchain/cub/0/b Beacon origin 44,35 rot 0 sig 0ba690cc2a
+inst rfchain/cub/0/f EFurn recipe=copper-plate origin 49,35 rot 0 sig e4c86cf0dd
+inst rfchain/ee/0 EEB origin 115,34 rot 0 sig 8a76897a57
+inst rfchain/ee/0/b Beacon origin 115,34 rot 0 sig 0ba690cc2a
+inst rfchain/ee/0/u Asm3 recipe=electric-engine-unit origin 120,36 rot 3 sig 634d9f3184
+inst rfchain/ee/1 EEB origin 115,30 rot 0 sig 525bfa57c6
+inst rfchain/ee/1/b Beacon origin 115,30 rot 0 sig 0ba690cc2a
+inst rfchain/ee/1/u Asm3 recipe=electric-engine-unit origin 120,32 rot 3 sig 634d9f3184
+inst rfchain/ee/2 EEB origin 115,26 rot 0 sig 30ba475816
+inst rfchain/ee/2/b Beacon origin 115,26 rot 0 sig 0ba690cc2a
+inst rfchain/ee/2/u Asm3 recipe=electric-engine-unit origin 120,28 rot 3 sig 634d9f3184
+inst rfchain/eng/0 EngB origin 104,27 rot 0 sig 8ff88f2e69
+inst rfchain/eng/0/b1 Beacon origin 104,27 rot 0 sig 0ba690cc2a
+inst rfchain/eng/0/b2 Beacon origin 104,30 rot 0 sig 0ba690cc2a
+inst rfchain/eng/0/b3 Beacon origin 104,33 rot 0 sig 0ba690cc2a
+inst rfchain/eng/0/eng Asm3 recipe=engine-unit origin 109,31 rot 0 sig c4a9f09e9a
+inst rfchain/eng/0/gear Asm3 recipe=iron-gear-wheel origin 109,27 rot 0 sig 3bd947971b
+inst rfchain/eng/0/pipe Asm3 recipe=pipe origin 109,35 rot 0 sig 3bd947971b
+inst rfchain/eng/1 EngB origin 104,16 rot 0 sig bceaac6fc2
+inst rfchain/eng/1/b1 Beacon origin 104,16 rot 0 sig 0ba690cc2a
+inst rfchain/eng/1/b2 Beacon origin 104,19 rot 0 sig 0ba690cc2a
+inst rfchain/eng/1/b3 Beacon origin 104,22 rot 0 sig 0ba690cc2a
+inst rfchain/eng/1/eng Asm3 recipe=engine-unit origin 109,20 rot 0 sig c4a9f09e9a
+inst rfchain/eng/1/gear Asm3 recipe=iron-gear-wheel origin 109,16 rot 0 sig 3bd947971b
+inst rfchain/eng/1/pipe Asm3 recipe=pipe origin 109,24 rot 0 sig 3bd947971b
+inst rfchain/fea/0 FurnB ore=iron-ore plate=iron-plate origin 14,35 rot 0 sig 1cdd8e054c
+inst rfchain/fea/0/b Beacon origin 14,35 rot 0 sig 0ba690cc2a
+inst rfchain/fea/0/f EFurn recipe=iron-plate origin 19,35 rot 0 sig e4c86cf0dd
+inst rfchain/fea/1 FurnB ore=iron-ore plate=iron-plate origin 14,32 rot 0 sig 0daa291c91
+inst rfchain/fea/1/b Beacon origin 14,32 rot 0 sig 0ba690cc2a
+inst rfchain/fea/1/f EFurn recipe=iron-plate origin 19,32 rot 0 sig e4c86cf0dd
+inst rfchain/feb/0 FurnB ore=iron-ore plate=iron-plate origin 54,35 rot 0 sig a2e6bb0fbd
+inst rfchain/feb/0/b Beacon origin 54,35 rot 0 sig 0ba690cc2a
+inst rfchain/feb/0/f EFurn recipe=iron-plate origin 59,35 rot 0 sig e4c86cf0dd
+inst rfchain/fec/0 FurnB ore=iron-ore plate=iron-plate origin 64,35 rot 0 sig 123cb72ba4
+inst rfchain/fec/0/b Beacon origin 64,35 rot 0 sig 0ba690cc2a
+inst rfchain/fec/0/f EFurn recipe=iron-plate origin 69,35 rot 0 sig e4c86cf0dd
+inst rfchain/fed/0 FurnB ore=iron-ore plate=iron-plate origin 74,35 rot 0 sig a71c88fc82
+inst rfchain/fed/0/b Beacon origin 74,35 rot 0 sig 0ba690cc2a
+inst rfchain/fed/0/f EFurn recipe=iron-plate origin 79,35 rot 0 sig e4c86cf0dd
+inst rfchain/fed/1 FurnB ore=iron-ore plate=iron-plate origin 74,32 rot 0 sig a2ce96cbb5
+inst rfchain/fed/1/b Beacon origin 74,32 rot 0 sig 0ba690cc2a
+inst rfchain/fed/1/f EFurn recipe=iron-plate origin 79,32 rot 0 sig e4c86cf0dd
+inst rfchain/fed/2 FurnB ore=iron-ore plate=iron-plate origin 74,29 rot 0 sig 7ad3596b53
+inst rfchain/fed/2/b Beacon origin 74,29 rot 0 sig 0ba690cc2a
+inst rfchain/fed/2/f EFurn recipe=iron-plate origin 79,29 rot 0 sig e4c86cf0dd
+inst rfchain/fr/0 FrB origin 141,34 rot 0 sig 3faaac4be6
+inst rfchain/fr/0/b Beacon origin 141,34 rot 0 sig 0ba690cc2a
+inst rfchain/fr/0/u Asm3 recipe=flying-robot-frame origin 146,36 rot 3 sig 36d44730b6
+inst rfchain/fr/1 FrB origin 141,30 rot 0 sig 2fa7f50bbb
+inst rfchain/fr/1/b Beacon origin 141,30 rot 0 sig 0ba690cc2a
+inst rfchain/fr/1/u Asm3 recipe=flying-robot-frame origin 146,32 rot 3 sig 36d44730b6
+inst rfchain/fr/2 FrB origin 141,26 rot 0 sig e302dd1bba
+inst rfchain/fr/2/b Beacon origin 141,26 rot 0 sig 0ba690cc2a
+inst rfchain/fr/2/u Asm3 recipe=flying-robot-frame origin 146,28 rot 3 sig 36d44730b6
+inst rfchain/fr/3 FrB origin 141,22 rot 0 sig f22fae5a82
+inst rfchain/fr/3/b Beacon origin 141,22 rot 0 sig 0ba690cc2a
+inst rfchain/fr/3/u Asm3 recipe=flying-robot-frame origin 146,24 rot 3 sig 36d44730b6
+inst rfchain/fr/4 FrB origin 141,18 rot 0 sig b122248e11
+inst rfchain/fr/4/b Beacon origin 141,18 rot 0 sig 0ba690cc2a
+inst rfchain/fr/4/u Asm3 recipe=flying-robot-frame origin 146,20 rot 3 sig 36d44730b6
+inst rfchain/fr/5 FrB origin 141,14 rot 0 sig ed12b332d1
+inst rfchain/fr/5/b Beacon origin 141,14 rot 0 sig 0ba690cc2a
+inst rfchain/fr/5/u Asm3 recipe=flying-robot-frame origin 146,16 rot 3 sig 36d44730b6
+inst rfchain/g1/0 GreenB origin 24,31 rot 0 sig 620b9b52c3
+inst rfchain/g1/0/b1 Beacon origin 24,31 rot 0 sig 0ba690cc2a
+inst rfchain/g1/0/b2 Beacon origin 24,34 rot 0 sig 0ba690cc2a
+inst rfchain/g1/0/c Asm3 recipe=copper-cable origin 29,31 rot 0 sig 3bd947971b
+inst rfchain/g1/0/g Asm3 recipe=electronic-circuit origin 29,35 rot 0 sig 36d44730b6
+inst rfchain/g2/0 GreenB origin 34,31 rot 0 sig 8805f2976f
+inst rfchain/g2/0/b1 Beacon origin 34,31 rot 0 sig 0ba690cc2a
+inst rfchain/g2/0/b2 Beacon origin 34,34 rot 0 sig 0ba690cc2a
+inst rfchain/g2/0/c Asm3 recipe=copper-cable origin 39,31 rot 0 sig 3bd947971b
+inst rfchain/g2/0/g Asm3 recipe=electronic-circuit origin 39,35 rot 0 sig 36d44730b6
+inst rfchain/sa/0 FurnB ore=iron-plate plate=steel-plate origin 84,35 rot 0 sig 9aa4ea0e3a
+inst rfchain/sa/0/b Beacon origin 84,35 rot 0 sig 0ba690cc2a
+inst rfchain/sa/0/f EFurn recipe=steel-plate origin 89,35 rot 0 sig e4c86cf0dd
+inst rfchain/sa/1 FurnB ore=iron-plate plate=steel-plate origin 84,32 rot 0 sig ecda02bb8f
+inst rfchain/sa/1/b Beacon origin 84,32 rot 0 sig 0ba690cc2a
+inst rfchain/sa/1/f EFurn recipe=steel-plate origin 89,32 rot 0 sig e4c86cf0dd
+inst rfchain/sb/0 FurnB ore=iron-plate plate=steel-plate origin 94,35 rot 0 sig 2a18015571
+inst rfchain/sb/0/b Beacon origin 94,35 rot 0 sig 0ba690cc2a
+inst rfchain/sb/0/f EFurn recipe=steel-plate origin 99,35 rot 0 sig e4c86cf0dd
+inst rfchain/sb/1 FurnB ore=iron-plate plate=steel-plate origin 94,32 rot 0 sig 618ae8560a
+inst rfchain/sb/1/b Beacon origin 94,32 rot 0 sig 0ba690cc2a
+inst rfchain/sb/1/f EFurn recipe=steel-plate origin 99,32 rot 0 sig e4c86cf0dd
+inst rfchain/sb/2 FurnB ore=iron-plate plate=steel-plate origin 94,29 rot 0 sig 1b1e9bb221
+inst rfchain/sb/2/b Beacon origin 94,29 rot 0 sig 0ba690cc2a
+inst rfchain/sb/2/f EFurn recipe=steel-plate origin 99,29 rot 0 sig e4c86cf0dd
 cover power power pole=medium-electric-pole
 port rfchain.acid_in at 125,51 dir N lane R items sulfuric-acid
 port rfchain.cu_in at 3,51 dir N lane LR items copper-ore|copper-ore

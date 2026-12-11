@@ -1,250 +1,250 @@
 fkp 2 factory design
 size 116x132
-inst bay_efbay Bay_efbay at 4,4 rot 0 sig 5b09a7e277
-inst bay_efbay/c1 EFChain at 8,5 rot 0 sig 05689c98a5
-inst bay_efbay/c1/br/0 FurnB ore=stone plate=stone-brick at 38,36 rot 0 sig 848ea72d9b
-inst bay_efbay/c1/br/0/b Beacon at 38,36 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/br/0/f EFurn recipe=stone-brick at 43,36 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/br/1 FurnB ore=stone plate=stone-brick at 38,33 rot 0 sig 3cd6f447d8
-inst bay_efbay/c1/br/1/b Beacon at 38,33 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/br/1/f EFurn recipe=stone-brick at 43,33 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/cua/0 FurnB ore=copper-ore plate=copper-plate at 48,36 rot 0 sig ba12446e01
-inst bay_efbay/c1/cua/0/b Beacon at 48,36 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/cua/0/f EFurn recipe=copper-plate at 53,36 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/cua/1 FurnB ore=copper-ore plate=copper-plate at 48,33 rot 0 sig 1b013581e6
-inst bay_efbay/c1/cua/1/b Beacon at 48,33 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/cua/1/f EFurn recipe=copper-plate at 53,33 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/cur/0 FurnB ore=copper-ore plate=copper-plate at 78,36 rot 0 sig 07863e06ef
-inst bay_efbay/c1/cur/0/b Beacon at 78,36 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/cur/0/f EFurn recipe=copper-plate at 83,36 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/cur/1 FurnB ore=copper-ore plate=copper-plate at 78,33 rot 0 sig 196ab9599c
-inst bay_efbay/c1/cur/1/b Beacon at 78,33 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/cur/1/f EFurn recipe=copper-plate at 83,33 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/efb/0 EFB at 99,35 rot 0 sig c864587b79
-inst bay_efbay/c1/efb/0/b Beacon at 99,35 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/efb/0/u Asm3 recipe=electric-furnace at 104,35 rot 3 sig 36d44730b6
-inst bay_efbay/c1/fea/0 FurnB ore=iron-ore plate=iron-plate at 58,36 rot 0 sig b35b38a274
-inst bay_efbay/c1/fea/0/b Beacon at 58,36 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/fea/0/f EFurn recipe=iron-plate at 63,36 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/fea/1 FurnB ore=iron-ore plate=iron-plate at 58,33 rot 0 sig e03d3ab82f
-inst bay_efbay/c1/fea/1/b Beacon at 58,33 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/fea/1/f EFurn recipe=iron-plate at 63,33 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/fes/0 FurnB ore=iron-ore plate=iron-plate at 8,36 rot 0 sig 608661c227
-inst bay_efbay/c1/fes/0/b Beacon at 8,36 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/fes/0/f EFurn recipe=iron-plate at 13,36 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/fes/1 FurnB ore=iron-ore plate=iron-plate at 8,33 rot 0 sig b6431802a0
-inst bay_efbay/c1/fes/1/b Beacon at 8,33 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/fes/1/f EFurn recipe=iron-plate at 13,33 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/fes/2 FurnB ore=iron-ore plate=iron-plate at 8,30 rot 0 sig dee94bae66
-inst bay_efbay/c1/fes/2/b Beacon at 8,30 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/fes/2/f EFurn recipe=iron-plate at 13,30 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/fes/3 FurnB ore=iron-ore plate=iron-plate at 8,27 rot 0 sig d954e94198
-inst bay_efbay/c1/fes/3/b Beacon at 8,27 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/fes/3/f EFurn recipe=iron-plate at 13,27 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/fes/4 FurnB ore=iron-ore plate=iron-plate at 8,24 rot 0 sig e757ab83fd
-inst bay_efbay/c1/fes/4/b Beacon at 8,24 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/fes/4/f EFurn recipe=iron-plate at 13,24 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/fes/5 FurnB ore=iron-ore plate=iron-plate at 8,21 rot 0 sig 1f289e9ce9
-inst bay_efbay/c1/fes/5/b Beacon at 8,21 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/fes/5/f EFurn recipe=iron-plate at 13,21 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/fes/6 FurnB ore=iron-ore plate=iron-plate at 8,18 rot 0 sig 553e80b718
-inst bay_efbay/c1/fes/6/b Beacon at 8,18 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/fes/6/f EFurn recipe=iron-plate at 13,18 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/fes/7 FurnB ore=iron-ore plate=iron-plate at 8,15 rot 0 sig 8a9e6a4cd0
-inst bay_efbay/c1/fes/7/b Beacon at 8,15 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/fes/7/f EFurn recipe=iron-plate at 13,15 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/fes/8 FurnB ore=iron-ore plate=iron-plate at 8,12 rot 0 sig 9f489d6b7f
-inst bay_efbay/c1/fes/8/b Beacon at 8,12 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/fes/8/f EFurn recipe=iron-plate at 13,12 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/ga/0 GreenB at 68,32 rot 0 sig 80708f8a4c
-inst bay_efbay/c1/ga/0/b1 Beacon at 68,32 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/ga/0/b2 Beacon at 68,35 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/ga/0/c Asm3 recipe=copper-cable at 73,32 rot 0 sig 3bd947971b
-inst bay_efbay/c1/ga/0/g Asm3 recipe=electronic-circuit at 73,36 rot 0 sig 36d44730b6
-inst bay_efbay/c1/p1 Plas2 at 88,42 rot 0 sig 1b3bf0ecf0
-inst bay_efbay/c1/p1/b1 Beacon at 88,42 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/p1/b2 Beacon at 88,46 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/p1/m1 Chem recipe=plastic-bar at 93,42 rot 3 sig 2bb1263c9b
-inst bay_efbay/c1/p1/m2 Chem recipe=plastic-bar at 93,46 rot 3 sig 2bb1263c9b
-inst bay_efbay/c1/red/0 RedB at 88,28 rot 0 sig 2e81911e7c
-inst bay_efbay/c1/red/0/b1 Beacon at 88,28 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/red/0/b2 Beacon at 88,31 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/red/0/b3 Beacon at 88,34 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/red/0/c Asm3 recipe=copper-cable at 93,32 rot 0 sig 3bd947971b
-inst bay_efbay/c1/red/0/r1 Asm3 recipe=advanced-circuit at 93,28 rot 0 sig 36d44730b6
-inst bay_efbay/c1/red/0/r2 Asm3 recipe=advanced-circuit at 93,36 rot 0 sig 36d44730b6
-inst bay_efbay/c1/red/1 RedB at 88,17 rot 0 sig 9b66436232
-inst bay_efbay/c1/red/1/b1 Beacon at 88,17 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/red/1/b2 Beacon at 88,20 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/red/1/b3 Beacon at 88,23 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/red/1/c Asm3 recipe=copper-cable at 93,21 rot 0 sig 3bd947971b
-inst bay_efbay/c1/red/1/r1 Asm3 recipe=advanced-circuit at 93,17 rot 0 sig 36d44730b6
-inst bay_efbay/c1/red/1/r2 Asm3 recipe=advanced-circuit at 93,25 rot 0 sig 36d44730b6
-inst bay_efbay/c1/red/2 RedB at 88,6 rot 0 sig 286e437e99
-inst bay_efbay/c1/red/2/b1 Beacon at 88,6 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/red/2/b2 Beacon at 88,9 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/red/2/b3 Beacon at 88,12 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/red/2/c Asm3 recipe=copper-cable at 93,10 rot 0 sig 3bd947971b
-inst bay_efbay/c1/red/2/r1 Asm3 recipe=advanced-circuit at 93,6 rot 0 sig 36d44730b6
-inst bay_efbay/c1/red/2/r2 Asm3 recipe=advanced-circuit at 93,14 rot 0 sig 36d44730b6
-inst bay_efbay/c1/sa/0 FurnB ore=iron-plate plate=steel-plate at 18,36 rot 0 sig 64c359e035
-inst bay_efbay/c1/sa/0/b Beacon at 18,36 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/sa/0/f EFurn recipe=steel-plate at 23,36 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/sa/1 FurnB ore=iron-plate plate=steel-plate at 18,33 rot 0 sig 7f58845774
-inst bay_efbay/c1/sa/1/b Beacon at 18,33 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/sa/1/f EFurn recipe=steel-plate at 23,33 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/sa/2 FurnB ore=iron-plate plate=steel-plate at 18,30 rot 0 sig 0b1acce235
-inst bay_efbay/c1/sa/2/b Beacon at 18,30 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/sa/2/f EFurn recipe=steel-plate at 23,30 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/sa/3 FurnB ore=iron-plate plate=steel-plate at 18,27 rot 0 sig 039522b153
-inst bay_efbay/c1/sa/3/b Beacon at 18,27 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/sa/3/f EFurn recipe=steel-plate at 23,27 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/sa/4 FurnB ore=iron-plate plate=steel-plate at 18,24 rot 0 sig dfa9f8e82c
-inst bay_efbay/c1/sa/4/b Beacon at 18,24 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/sa/4/f EFurn recipe=steel-plate at 23,24 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/sa/5 FurnB ore=iron-plate plate=steel-plate at 18,21 rot 0 sig dba4abcbe5
-inst bay_efbay/c1/sa/5/b Beacon at 18,21 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/sa/5/f EFurn recipe=steel-plate at 23,21 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/sb/0 FurnB ore=iron-plate plate=steel-plate at 28,36 rot 0 sig 3439d328f0
-inst bay_efbay/c1/sb/0/b Beacon at 28,36 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/sb/0/f EFurn recipe=steel-plate at 33,36 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/sb/1 FurnB ore=iron-plate plate=steel-plate at 28,33 rot 0 sig a603e56c2c
-inst bay_efbay/c1/sb/1/b Beacon at 28,33 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/sb/1/f EFurn recipe=steel-plate at 33,33 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/sb/2 FurnB ore=iron-plate plate=steel-plate at 28,30 rot 0 sig e260a61d04
-inst bay_efbay/c1/sb/2/b Beacon at 28,30 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/sb/2/f EFurn recipe=steel-plate at 33,30 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/sb/3 FurnB ore=iron-plate plate=steel-plate at 28,27 rot 0 sig b2aa9e4186
-inst bay_efbay/c1/sb/3/b Beacon at 28,27 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/sb/3/f EFurn recipe=steel-plate at 33,27 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/sb/4 FurnB ore=iron-plate plate=steel-plate at 28,24 rot 0 sig 315c2e1458
-inst bay_efbay/c1/sb/4/b Beacon at 28,24 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/sb/4/f EFurn recipe=steel-plate at 33,24 rot 0 sig e4c86cf0dd
-inst bay_efbay/c1/sb/5 FurnB ore=iron-plate plate=steel-plate at 28,21 rot 0 sig 423c4d129f
-inst bay_efbay/c1/sb/5/b Beacon at 28,21 rot 0 sig 0ba690cc2a
-inst bay_efbay/c1/sb/5/f EFurn recipe=steel-plate at 33,21 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2 EFChain at 8,69 rot 0 sig 1fc3e06153
-inst bay_efbay/c2/br/0 FurnB ore=stone plate=stone-brick at 38,100 rot 0 sig 0a08b10c9b
-inst bay_efbay/c2/br/0/b Beacon at 38,100 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/br/0/f EFurn recipe=stone-brick at 43,100 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/br/1 FurnB ore=stone plate=stone-brick at 38,97 rot 0 sig 48d9b4819e
-inst bay_efbay/c2/br/1/b Beacon at 38,97 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/br/1/f EFurn recipe=stone-brick at 43,97 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/cua/0 FurnB ore=copper-ore plate=copper-plate at 48,100 rot 0 sig a999a19707
-inst bay_efbay/c2/cua/0/b Beacon at 48,100 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/cua/0/f EFurn recipe=copper-plate at 53,100 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/cua/1 FurnB ore=copper-ore plate=copper-plate at 48,97 rot 0 sig f1969a552a
-inst bay_efbay/c2/cua/1/b Beacon at 48,97 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/cua/1/f EFurn recipe=copper-plate at 53,97 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/cur/0 FurnB ore=copper-ore plate=copper-plate at 78,100 rot 0 sig 3126799522
-inst bay_efbay/c2/cur/0/b Beacon at 78,100 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/cur/0/f EFurn recipe=copper-plate at 83,100 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/cur/1 FurnB ore=copper-ore plate=copper-plate at 78,97 rot 0 sig 68041fe86a
-inst bay_efbay/c2/cur/1/b Beacon at 78,97 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/cur/1/f EFurn recipe=copper-plate at 83,97 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/efb/0 EFB at 99,99 rot 0 sig 5f93b4f94d
-inst bay_efbay/c2/efb/0/b Beacon at 99,99 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/efb/0/u Asm3 recipe=electric-furnace at 104,99 rot 3 sig 36d44730b6
-inst bay_efbay/c2/fea/0 FurnB ore=iron-ore plate=iron-plate at 58,100 rot 0 sig f3877e3a59
-inst bay_efbay/c2/fea/0/b Beacon at 58,100 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/fea/0/f EFurn recipe=iron-plate at 63,100 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/fea/1 FurnB ore=iron-ore plate=iron-plate at 58,97 rot 0 sig 4f53ae45ef
-inst bay_efbay/c2/fea/1/b Beacon at 58,97 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/fea/1/f EFurn recipe=iron-plate at 63,97 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/fes/0 FurnB ore=iron-ore plate=iron-plate at 8,100 rot 0 sig e4b2a632f7
-inst bay_efbay/c2/fes/0/b Beacon at 8,100 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/fes/0/f EFurn recipe=iron-plate at 13,100 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/fes/1 FurnB ore=iron-ore plate=iron-plate at 8,97 rot 0 sig 807530135f
-inst bay_efbay/c2/fes/1/b Beacon at 8,97 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/fes/1/f EFurn recipe=iron-plate at 13,97 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/fes/2 FurnB ore=iron-ore plate=iron-plate at 8,94 rot 0 sig 68c9c2cc88
-inst bay_efbay/c2/fes/2/b Beacon at 8,94 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/fes/2/f EFurn recipe=iron-plate at 13,94 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/fes/3 FurnB ore=iron-ore plate=iron-plate at 8,91 rot 0 sig 8d2460391c
-inst bay_efbay/c2/fes/3/b Beacon at 8,91 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/fes/3/f EFurn recipe=iron-plate at 13,91 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/fes/4 FurnB ore=iron-ore plate=iron-plate at 8,88 rot 0 sig b38429ad3a
-inst bay_efbay/c2/fes/4/b Beacon at 8,88 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/fes/4/f EFurn recipe=iron-plate at 13,88 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/fes/5 FurnB ore=iron-ore plate=iron-plate at 8,85 rot 0 sig 91c69ce00d
-inst bay_efbay/c2/fes/5/b Beacon at 8,85 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/fes/5/f EFurn recipe=iron-plate at 13,85 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/fes/6 FurnB ore=iron-ore plate=iron-plate at 8,82 rot 0 sig d8dc202edc
-inst bay_efbay/c2/fes/6/b Beacon at 8,82 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/fes/6/f EFurn recipe=iron-plate at 13,82 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/fes/7 FurnB ore=iron-ore plate=iron-plate at 8,79 rot 0 sig 4d1004aab8
-inst bay_efbay/c2/fes/7/b Beacon at 8,79 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/fes/7/f EFurn recipe=iron-plate at 13,79 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/fes/8 FurnB ore=iron-ore plate=iron-plate at 8,76 rot 0 sig 8663bbb323
-inst bay_efbay/c2/fes/8/b Beacon at 8,76 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/fes/8/f EFurn recipe=iron-plate at 13,76 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/ga/0 GreenB at 68,96 rot 0 sig 95027ae46a
-inst bay_efbay/c2/ga/0/b1 Beacon at 68,96 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/ga/0/b2 Beacon at 68,99 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/ga/0/c Asm3 recipe=copper-cable at 73,96 rot 0 sig 3bd947971b
-inst bay_efbay/c2/ga/0/g Asm3 recipe=electronic-circuit at 73,100 rot 0 sig 36d44730b6
-inst bay_efbay/c2/p1 Plas2 at 88,106 rot 0 sig a0922f6eb3
-inst bay_efbay/c2/p1/b1 Beacon at 88,106 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/p1/b2 Beacon at 88,110 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/p1/m1 Chem recipe=plastic-bar at 93,106 rot 3 sig 2bb1263c9b
-inst bay_efbay/c2/p1/m2 Chem recipe=plastic-bar at 93,110 rot 3 sig 2bb1263c9b
-inst bay_efbay/c2/red/0 RedB at 88,92 rot 0 sig 66abdb1377
-inst bay_efbay/c2/red/0/b1 Beacon at 88,92 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/red/0/b2 Beacon at 88,95 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/red/0/b3 Beacon at 88,98 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/red/0/c Asm3 recipe=copper-cable at 93,96 rot 0 sig 3bd947971b
-inst bay_efbay/c2/red/0/r1 Asm3 recipe=advanced-circuit at 93,92 rot 0 sig 36d44730b6
-inst bay_efbay/c2/red/0/r2 Asm3 recipe=advanced-circuit at 93,100 rot 0 sig 36d44730b6
-inst bay_efbay/c2/red/1 RedB at 88,81 rot 0 sig 50097eb11d
-inst bay_efbay/c2/red/1/b1 Beacon at 88,81 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/red/1/b2 Beacon at 88,84 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/red/1/b3 Beacon at 88,87 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/red/1/c Asm3 recipe=copper-cable at 93,85 rot 0 sig 3bd947971b
-inst bay_efbay/c2/red/1/r1 Asm3 recipe=advanced-circuit at 93,81 rot 0 sig 36d44730b6
-inst bay_efbay/c2/red/1/r2 Asm3 recipe=advanced-circuit at 93,89 rot 0 sig 36d44730b6
-inst bay_efbay/c2/red/2 RedB at 88,70 rot 0 sig 650687ae95
-inst bay_efbay/c2/red/2/b1 Beacon at 88,70 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/red/2/b2 Beacon at 88,73 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/red/2/b3 Beacon at 88,76 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/red/2/c Asm3 recipe=copper-cable at 93,74 rot 0 sig 3bd947971b
-inst bay_efbay/c2/red/2/r1 Asm3 recipe=advanced-circuit at 93,70 rot 0 sig 36d44730b6
-inst bay_efbay/c2/red/2/r2 Asm3 recipe=advanced-circuit at 93,78 rot 0 sig 36d44730b6
-inst bay_efbay/c2/sa/0 FurnB ore=iron-plate plate=steel-plate at 18,100 rot 0 sig be1d77ec75
-inst bay_efbay/c2/sa/0/b Beacon at 18,100 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/sa/0/f EFurn recipe=steel-plate at 23,100 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/sa/1 FurnB ore=iron-plate plate=steel-plate at 18,97 rot 0 sig d7e54c597a
-inst bay_efbay/c2/sa/1/b Beacon at 18,97 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/sa/1/f EFurn recipe=steel-plate at 23,97 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/sa/2 FurnB ore=iron-plate plate=steel-plate at 18,94 rot 0 sig f25adfeb51
-inst bay_efbay/c2/sa/2/b Beacon at 18,94 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/sa/2/f EFurn recipe=steel-plate at 23,94 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/sa/3 FurnB ore=iron-plate plate=steel-plate at 18,91 rot 0 sig f789fd588a
-inst bay_efbay/c2/sa/3/b Beacon at 18,91 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/sa/3/f EFurn recipe=steel-plate at 23,91 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/sa/4 FurnB ore=iron-plate plate=steel-plate at 18,88 rot 0 sig c3c9af6af3
-inst bay_efbay/c2/sa/4/b Beacon at 18,88 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/sa/4/f EFurn recipe=steel-plate at 23,88 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/sa/5 FurnB ore=iron-plate plate=steel-plate at 18,85 rot 0 sig d589719b71
-inst bay_efbay/c2/sa/5/b Beacon at 18,85 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/sa/5/f EFurn recipe=steel-plate at 23,85 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/sb/0 FurnB ore=iron-plate plate=steel-plate at 28,100 rot 0 sig 5569d5586a
-inst bay_efbay/c2/sb/0/b Beacon at 28,100 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/sb/0/f EFurn recipe=steel-plate at 33,100 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/sb/1 FurnB ore=iron-plate plate=steel-plate at 28,97 rot 0 sig d04765a3e6
-inst bay_efbay/c2/sb/1/b Beacon at 28,97 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/sb/1/f EFurn recipe=steel-plate at 33,97 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/sb/2 FurnB ore=iron-plate plate=steel-plate at 28,94 rot 0 sig 85ddf9de59
-inst bay_efbay/c2/sb/2/b Beacon at 28,94 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/sb/2/f EFurn recipe=steel-plate at 33,94 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/sb/3 FurnB ore=iron-plate plate=steel-plate at 28,91 rot 0 sig ac6b1ede57
-inst bay_efbay/c2/sb/3/b Beacon at 28,91 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/sb/3/f EFurn recipe=steel-plate at 33,91 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/sb/4 FurnB ore=iron-plate plate=steel-plate at 28,88 rot 0 sig 25df841ff9
-inst bay_efbay/c2/sb/4/b Beacon at 28,88 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/sb/4/f EFurn recipe=steel-plate at 33,88 rot 0 sig e4c86cf0dd
-inst bay_efbay/c2/sb/5 FurnB ore=iron-plate plate=steel-plate at 28,85 rot 0 sig 318511091e
-inst bay_efbay/c2/sb/5/b Beacon at 28,85 rot 0 sig 0ba690cc2a
-inst bay_efbay/c2/sb/5/f EFurn recipe=steel-plate at 33,85 rot 0 sig e4c86cf0dd
+inst bay_efbay Bay_efbay origin 4,4 rot 0 sig 5b09a7e277
+inst bay_efbay/c1 EFChain origin 8,5 rot 0 sig 05689c98a5
+inst bay_efbay/c1/br/0 FurnB ore=stone plate=stone-brick origin 38,36 rot 0 sig 848ea72d9b
+inst bay_efbay/c1/br/0/b Beacon origin 38,36 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/br/0/f EFurn recipe=stone-brick origin 43,36 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/br/1 FurnB ore=stone plate=stone-brick origin 38,33 rot 0 sig 3cd6f447d8
+inst bay_efbay/c1/br/1/b Beacon origin 38,33 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/br/1/f EFurn recipe=stone-brick origin 43,33 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/cua/0 FurnB ore=copper-ore plate=copper-plate origin 48,36 rot 0 sig ba12446e01
+inst bay_efbay/c1/cua/0/b Beacon origin 48,36 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/cua/0/f EFurn recipe=copper-plate origin 53,36 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/cua/1 FurnB ore=copper-ore plate=copper-plate origin 48,33 rot 0 sig 1b013581e6
+inst bay_efbay/c1/cua/1/b Beacon origin 48,33 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/cua/1/f EFurn recipe=copper-plate origin 53,33 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/cur/0 FurnB ore=copper-ore plate=copper-plate origin 78,36 rot 0 sig 07863e06ef
+inst bay_efbay/c1/cur/0/b Beacon origin 78,36 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/cur/0/f EFurn recipe=copper-plate origin 83,36 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/cur/1 FurnB ore=copper-ore plate=copper-plate origin 78,33 rot 0 sig 196ab9599c
+inst bay_efbay/c1/cur/1/b Beacon origin 78,33 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/cur/1/f EFurn recipe=copper-plate origin 83,33 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/efb/0 EFB origin 99,35 rot 0 sig c864587b79
+inst bay_efbay/c1/efb/0/b Beacon origin 99,35 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/efb/0/u Asm3 recipe=electric-furnace origin 104,37 rot 3 sig 36d44730b6
+inst bay_efbay/c1/fea/0 FurnB ore=iron-ore plate=iron-plate origin 58,36 rot 0 sig b35b38a274
+inst bay_efbay/c1/fea/0/b Beacon origin 58,36 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/fea/0/f EFurn recipe=iron-plate origin 63,36 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/fea/1 FurnB ore=iron-ore plate=iron-plate origin 58,33 rot 0 sig e03d3ab82f
+inst bay_efbay/c1/fea/1/b Beacon origin 58,33 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/fea/1/f EFurn recipe=iron-plate origin 63,33 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/fes/0 FurnB ore=iron-ore plate=iron-plate origin 8,36 rot 0 sig 608661c227
+inst bay_efbay/c1/fes/0/b Beacon origin 8,36 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/fes/0/f EFurn recipe=iron-plate origin 13,36 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/fes/1 FurnB ore=iron-ore plate=iron-plate origin 8,33 rot 0 sig b6431802a0
+inst bay_efbay/c1/fes/1/b Beacon origin 8,33 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/fes/1/f EFurn recipe=iron-plate origin 13,33 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/fes/2 FurnB ore=iron-ore plate=iron-plate origin 8,30 rot 0 sig dee94bae66
+inst bay_efbay/c1/fes/2/b Beacon origin 8,30 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/fes/2/f EFurn recipe=iron-plate origin 13,30 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/fes/3 FurnB ore=iron-ore plate=iron-plate origin 8,27 rot 0 sig d954e94198
+inst bay_efbay/c1/fes/3/b Beacon origin 8,27 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/fes/3/f EFurn recipe=iron-plate origin 13,27 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/fes/4 FurnB ore=iron-ore plate=iron-plate origin 8,24 rot 0 sig e757ab83fd
+inst bay_efbay/c1/fes/4/b Beacon origin 8,24 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/fes/4/f EFurn recipe=iron-plate origin 13,24 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/fes/5 FurnB ore=iron-ore plate=iron-plate origin 8,21 rot 0 sig 1f289e9ce9
+inst bay_efbay/c1/fes/5/b Beacon origin 8,21 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/fes/5/f EFurn recipe=iron-plate origin 13,21 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/fes/6 FurnB ore=iron-ore plate=iron-plate origin 8,18 rot 0 sig 553e80b718
+inst bay_efbay/c1/fes/6/b Beacon origin 8,18 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/fes/6/f EFurn recipe=iron-plate origin 13,18 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/fes/7 FurnB ore=iron-ore plate=iron-plate origin 8,15 rot 0 sig 8a9e6a4cd0
+inst bay_efbay/c1/fes/7/b Beacon origin 8,15 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/fes/7/f EFurn recipe=iron-plate origin 13,15 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/fes/8 FurnB ore=iron-ore plate=iron-plate origin 8,12 rot 0 sig 9f489d6b7f
+inst bay_efbay/c1/fes/8/b Beacon origin 8,12 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/fes/8/f EFurn recipe=iron-plate origin 13,12 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/ga/0 GreenB origin 68,32 rot 0 sig 80708f8a4c
+inst bay_efbay/c1/ga/0/b1 Beacon origin 68,32 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/ga/0/b2 Beacon origin 68,35 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/ga/0/c Asm3 recipe=copper-cable origin 73,32 rot 0 sig 3bd947971b
+inst bay_efbay/c1/ga/0/g Asm3 recipe=electronic-circuit origin 73,36 rot 0 sig 36d44730b6
+inst bay_efbay/c1/p1 Plas2 origin 88,42 rot 0 sig 1b3bf0ecf0
+inst bay_efbay/c1/p1/b1 Beacon origin 88,42 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/p1/b2 Beacon origin 88,46 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/p1/m1 Chem recipe=plastic-bar origin 93,44 rot 3 sig 2bb1263c9b
+inst bay_efbay/c1/p1/m2 Chem recipe=plastic-bar origin 93,48 rot 3 sig 2bb1263c9b
+inst bay_efbay/c1/red/0 RedB origin 88,28 rot 0 sig 2e81911e7c
+inst bay_efbay/c1/red/0/b1 Beacon origin 88,28 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/red/0/b2 Beacon origin 88,31 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/red/0/b3 Beacon origin 88,34 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/red/0/c Asm3 recipe=copper-cable origin 93,32 rot 0 sig 3bd947971b
+inst bay_efbay/c1/red/0/r1 Asm3 recipe=advanced-circuit origin 93,28 rot 0 sig 36d44730b6
+inst bay_efbay/c1/red/0/r2 Asm3 recipe=advanced-circuit origin 93,36 rot 0 sig 36d44730b6
+inst bay_efbay/c1/red/1 RedB origin 88,17 rot 0 sig 9b66436232
+inst bay_efbay/c1/red/1/b1 Beacon origin 88,17 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/red/1/b2 Beacon origin 88,20 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/red/1/b3 Beacon origin 88,23 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/red/1/c Asm3 recipe=copper-cable origin 93,21 rot 0 sig 3bd947971b
+inst bay_efbay/c1/red/1/r1 Asm3 recipe=advanced-circuit origin 93,17 rot 0 sig 36d44730b6
+inst bay_efbay/c1/red/1/r2 Asm3 recipe=advanced-circuit origin 93,25 rot 0 sig 36d44730b6
+inst bay_efbay/c1/red/2 RedB origin 88,6 rot 0 sig 286e437e99
+inst bay_efbay/c1/red/2/b1 Beacon origin 88,6 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/red/2/b2 Beacon origin 88,9 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/red/2/b3 Beacon origin 88,12 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/red/2/c Asm3 recipe=copper-cable origin 93,10 rot 0 sig 3bd947971b
+inst bay_efbay/c1/red/2/r1 Asm3 recipe=advanced-circuit origin 93,6 rot 0 sig 36d44730b6
+inst bay_efbay/c1/red/2/r2 Asm3 recipe=advanced-circuit origin 93,14 rot 0 sig 36d44730b6
+inst bay_efbay/c1/sa/0 FurnB ore=iron-plate plate=steel-plate origin 18,36 rot 0 sig 64c359e035
+inst bay_efbay/c1/sa/0/b Beacon origin 18,36 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/sa/0/f EFurn recipe=steel-plate origin 23,36 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/sa/1 FurnB ore=iron-plate plate=steel-plate origin 18,33 rot 0 sig 7f58845774
+inst bay_efbay/c1/sa/1/b Beacon origin 18,33 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/sa/1/f EFurn recipe=steel-plate origin 23,33 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/sa/2 FurnB ore=iron-plate plate=steel-plate origin 18,30 rot 0 sig 0b1acce235
+inst bay_efbay/c1/sa/2/b Beacon origin 18,30 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/sa/2/f EFurn recipe=steel-plate origin 23,30 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/sa/3 FurnB ore=iron-plate plate=steel-plate origin 18,27 rot 0 sig 039522b153
+inst bay_efbay/c1/sa/3/b Beacon origin 18,27 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/sa/3/f EFurn recipe=steel-plate origin 23,27 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/sa/4 FurnB ore=iron-plate plate=steel-plate origin 18,24 rot 0 sig dfa9f8e82c
+inst bay_efbay/c1/sa/4/b Beacon origin 18,24 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/sa/4/f EFurn recipe=steel-plate origin 23,24 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/sa/5 FurnB ore=iron-plate plate=steel-plate origin 18,21 rot 0 sig dba4abcbe5
+inst bay_efbay/c1/sa/5/b Beacon origin 18,21 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/sa/5/f EFurn recipe=steel-plate origin 23,21 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/sb/0 FurnB ore=iron-plate plate=steel-plate origin 28,36 rot 0 sig 3439d328f0
+inst bay_efbay/c1/sb/0/b Beacon origin 28,36 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/sb/0/f EFurn recipe=steel-plate origin 33,36 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/sb/1 FurnB ore=iron-plate plate=steel-plate origin 28,33 rot 0 sig a603e56c2c
+inst bay_efbay/c1/sb/1/b Beacon origin 28,33 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/sb/1/f EFurn recipe=steel-plate origin 33,33 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/sb/2 FurnB ore=iron-plate plate=steel-plate origin 28,30 rot 0 sig e260a61d04
+inst bay_efbay/c1/sb/2/b Beacon origin 28,30 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/sb/2/f EFurn recipe=steel-plate origin 33,30 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/sb/3 FurnB ore=iron-plate plate=steel-plate origin 28,27 rot 0 sig b2aa9e4186
+inst bay_efbay/c1/sb/3/b Beacon origin 28,27 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/sb/3/f EFurn recipe=steel-plate origin 33,27 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/sb/4 FurnB ore=iron-plate plate=steel-plate origin 28,24 rot 0 sig 315c2e1458
+inst bay_efbay/c1/sb/4/b Beacon origin 28,24 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/sb/4/f EFurn recipe=steel-plate origin 33,24 rot 0 sig e4c86cf0dd
+inst bay_efbay/c1/sb/5 FurnB ore=iron-plate plate=steel-plate origin 28,21 rot 0 sig 423c4d129f
+inst bay_efbay/c1/sb/5/b Beacon origin 28,21 rot 0 sig 0ba690cc2a
+inst bay_efbay/c1/sb/5/f EFurn recipe=steel-plate origin 33,21 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2 EFChain origin 8,69 rot 0 sig 1fc3e06153
+inst bay_efbay/c2/br/0 FurnB ore=stone plate=stone-brick origin 38,100 rot 0 sig 0a08b10c9b
+inst bay_efbay/c2/br/0/b Beacon origin 38,100 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/br/0/f EFurn recipe=stone-brick origin 43,100 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/br/1 FurnB ore=stone plate=stone-brick origin 38,97 rot 0 sig 48d9b4819e
+inst bay_efbay/c2/br/1/b Beacon origin 38,97 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/br/1/f EFurn recipe=stone-brick origin 43,97 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/cua/0 FurnB ore=copper-ore plate=copper-plate origin 48,100 rot 0 sig a999a19707
+inst bay_efbay/c2/cua/0/b Beacon origin 48,100 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/cua/0/f EFurn recipe=copper-plate origin 53,100 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/cua/1 FurnB ore=copper-ore plate=copper-plate origin 48,97 rot 0 sig f1969a552a
+inst bay_efbay/c2/cua/1/b Beacon origin 48,97 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/cua/1/f EFurn recipe=copper-plate origin 53,97 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/cur/0 FurnB ore=copper-ore plate=copper-plate origin 78,100 rot 0 sig 3126799522
+inst bay_efbay/c2/cur/0/b Beacon origin 78,100 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/cur/0/f EFurn recipe=copper-plate origin 83,100 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/cur/1 FurnB ore=copper-ore plate=copper-plate origin 78,97 rot 0 sig 68041fe86a
+inst bay_efbay/c2/cur/1/b Beacon origin 78,97 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/cur/1/f EFurn recipe=copper-plate origin 83,97 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/efb/0 EFB origin 99,99 rot 0 sig 5f93b4f94d
+inst bay_efbay/c2/efb/0/b Beacon origin 99,99 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/efb/0/u Asm3 recipe=electric-furnace origin 104,101 rot 3 sig 36d44730b6
+inst bay_efbay/c2/fea/0 FurnB ore=iron-ore plate=iron-plate origin 58,100 rot 0 sig f3877e3a59
+inst bay_efbay/c2/fea/0/b Beacon origin 58,100 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/fea/0/f EFurn recipe=iron-plate origin 63,100 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/fea/1 FurnB ore=iron-ore plate=iron-plate origin 58,97 rot 0 sig 4f53ae45ef
+inst bay_efbay/c2/fea/1/b Beacon origin 58,97 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/fea/1/f EFurn recipe=iron-plate origin 63,97 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/fes/0 FurnB ore=iron-ore plate=iron-plate origin 8,100 rot 0 sig e4b2a632f7
+inst bay_efbay/c2/fes/0/b Beacon origin 8,100 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/fes/0/f EFurn recipe=iron-plate origin 13,100 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/fes/1 FurnB ore=iron-ore plate=iron-plate origin 8,97 rot 0 sig 807530135f
+inst bay_efbay/c2/fes/1/b Beacon origin 8,97 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/fes/1/f EFurn recipe=iron-plate origin 13,97 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/fes/2 FurnB ore=iron-ore plate=iron-plate origin 8,94 rot 0 sig 68c9c2cc88
+inst bay_efbay/c2/fes/2/b Beacon origin 8,94 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/fes/2/f EFurn recipe=iron-plate origin 13,94 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/fes/3 FurnB ore=iron-ore plate=iron-plate origin 8,91 rot 0 sig 8d2460391c
+inst bay_efbay/c2/fes/3/b Beacon origin 8,91 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/fes/3/f EFurn recipe=iron-plate origin 13,91 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/fes/4 FurnB ore=iron-ore plate=iron-plate origin 8,88 rot 0 sig b38429ad3a
+inst bay_efbay/c2/fes/4/b Beacon origin 8,88 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/fes/4/f EFurn recipe=iron-plate origin 13,88 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/fes/5 FurnB ore=iron-ore plate=iron-plate origin 8,85 rot 0 sig 91c69ce00d
+inst bay_efbay/c2/fes/5/b Beacon origin 8,85 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/fes/5/f EFurn recipe=iron-plate origin 13,85 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/fes/6 FurnB ore=iron-ore plate=iron-plate origin 8,82 rot 0 sig d8dc202edc
+inst bay_efbay/c2/fes/6/b Beacon origin 8,82 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/fes/6/f EFurn recipe=iron-plate origin 13,82 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/fes/7 FurnB ore=iron-ore plate=iron-plate origin 8,79 rot 0 sig 4d1004aab8
+inst bay_efbay/c2/fes/7/b Beacon origin 8,79 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/fes/7/f EFurn recipe=iron-plate origin 13,79 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/fes/8 FurnB ore=iron-ore plate=iron-plate origin 8,76 rot 0 sig 8663bbb323
+inst bay_efbay/c2/fes/8/b Beacon origin 8,76 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/fes/8/f EFurn recipe=iron-plate origin 13,76 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/ga/0 GreenB origin 68,96 rot 0 sig 95027ae46a
+inst bay_efbay/c2/ga/0/b1 Beacon origin 68,96 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/ga/0/b2 Beacon origin 68,99 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/ga/0/c Asm3 recipe=copper-cable origin 73,96 rot 0 sig 3bd947971b
+inst bay_efbay/c2/ga/0/g Asm3 recipe=electronic-circuit origin 73,100 rot 0 sig 36d44730b6
+inst bay_efbay/c2/p1 Plas2 origin 88,106 rot 0 sig a0922f6eb3
+inst bay_efbay/c2/p1/b1 Beacon origin 88,106 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/p1/b2 Beacon origin 88,110 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/p1/m1 Chem recipe=plastic-bar origin 93,108 rot 3 sig 2bb1263c9b
+inst bay_efbay/c2/p1/m2 Chem recipe=plastic-bar origin 93,112 rot 3 sig 2bb1263c9b
+inst bay_efbay/c2/red/0 RedB origin 88,92 rot 0 sig 66abdb1377
+inst bay_efbay/c2/red/0/b1 Beacon origin 88,92 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/red/0/b2 Beacon origin 88,95 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/red/0/b3 Beacon origin 88,98 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/red/0/c Asm3 recipe=copper-cable origin 93,96 rot 0 sig 3bd947971b
+inst bay_efbay/c2/red/0/r1 Asm3 recipe=advanced-circuit origin 93,92 rot 0 sig 36d44730b6
+inst bay_efbay/c2/red/0/r2 Asm3 recipe=advanced-circuit origin 93,100 rot 0 sig 36d44730b6
+inst bay_efbay/c2/red/1 RedB origin 88,81 rot 0 sig 50097eb11d
+inst bay_efbay/c2/red/1/b1 Beacon origin 88,81 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/red/1/b2 Beacon origin 88,84 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/red/1/b3 Beacon origin 88,87 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/red/1/c Asm3 recipe=copper-cable origin 93,85 rot 0 sig 3bd947971b
+inst bay_efbay/c2/red/1/r1 Asm3 recipe=advanced-circuit origin 93,81 rot 0 sig 36d44730b6
+inst bay_efbay/c2/red/1/r2 Asm3 recipe=advanced-circuit origin 93,89 rot 0 sig 36d44730b6
+inst bay_efbay/c2/red/2 RedB origin 88,70 rot 0 sig 650687ae95
+inst bay_efbay/c2/red/2/b1 Beacon origin 88,70 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/red/2/b2 Beacon origin 88,73 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/red/2/b3 Beacon origin 88,76 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/red/2/c Asm3 recipe=copper-cable origin 93,74 rot 0 sig 3bd947971b
+inst bay_efbay/c2/red/2/r1 Asm3 recipe=advanced-circuit origin 93,70 rot 0 sig 36d44730b6
+inst bay_efbay/c2/red/2/r2 Asm3 recipe=advanced-circuit origin 93,78 rot 0 sig 36d44730b6
+inst bay_efbay/c2/sa/0 FurnB ore=iron-plate plate=steel-plate origin 18,100 rot 0 sig be1d77ec75
+inst bay_efbay/c2/sa/0/b Beacon origin 18,100 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/sa/0/f EFurn recipe=steel-plate origin 23,100 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/sa/1 FurnB ore=iron-plate plate=steel-plate origin 18,97 rot 0 sig d7e54c597a
+inst bay_efbay/c2/sa/1/b Beacon origin 18,97 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/sa/1/f EFurn recipe=steel-plate origin 23,97 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/sa/2 FurnB ore=iron-plate plate=steel-plate origin 18,94 rot 0 sig f25adfeb51
+inst bay_efbay/c2/sa/2/b Beacon origin 18,94 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/sa/2/f EFurn recipe=steel-plate origin 23,94 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/sa/3 FurnB ore=iron-plate plate=steel-plate origin 18,91 rot 0 sig f789fd588a
+inst bay_efbay/c2/sa/3/b Beacon origin 18,91 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/sa/3/f EFurn recipe=steel-plate origin 23,91 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/sa/4 FurnB ore=iron-plate plate=steel-plate origin 18,88 rot 0 sig c3c9af6af3
+inst bay_efbay/c2/sa/4/b Beacon origin 18,88 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/sa/4/f EFurn recipe=steel-plate origin 23,88 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/sa/5 FurnB ore=iron-plate plate=steel-plate origin 18,85 rot 0 sig d589719b71
+inst bay_efbay/c2/sa/5/b Beacon origin 18,85 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/sa/5/f EFurn recipe=steel-plate origin 23,85 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/sb/0 FurnB ore=iron-plate plate=steel-plate origin 28,100 rot 0 sig 5569d5586a
+inst bay_efbay/c2/sb/0/b Beacon origin 28,100 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/sb/0/f EFurn recipe=steel-plate origin 33,100 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/sb/1 FurnB ore=iron-plate plate=steel-plate origin 28,97 rot 0 sig d04765a3e6
+inst bay_efbay/c2/sb/1/b Beacon origin 28,97 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/sb/1/f EFurn recipe=steel-plate origin 33,97 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/sb/2 FurnB ore=iron-plate plate=steel-plate origin 28,94 rot 0 sig 85ddf9de59
+inst bay_efbay/c2/sb/2/b Beacon origin 28,94 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/sb/2/f EFurn recipe=steel-plate origin 33,94 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/sb/3 FurnB ore=iron-plate plate=steel-plate origin 28,91 rot 0 sig ac6b1ede57
+inst bay_efbay/c2/sb/3/b Beacon origin 28,91 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/sb/3/f EFurn recipe=steel-plate origin 33,91 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/sb/4 FurnB ore=iron-plate plate=steel-plate origin 28,88 rot 0 sig 25df841ff9
+inst bay_efbay/c2/sb/4/b Beacon origin 28,88 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/sb/4/f EFurn recipe=steel-plate origin 33,88 rot 0 sig e4c86cf0dd
+inst bay_efbay/c2/sb/5 FurnB ore=iron-plate plate=steel-plate origin 28,85 rot 0 sig 318511091e
+inst bay_efbay/c2/sb/5/b Beacon origin 28,85 rot 0 sig 0ba690cc2a
+inst bay_efbay/c2/sb/5/f EFurn recipe=steel-plate origin 33,85 rot 0 sig e4c86cf0dd
 cover power power pole=medium-electric-pole
 port bay_efbay.f_gas_in at 111,96 dir W lane R items petroleum-gas
 port bay_efbay.out at 111,40 dir E lane L items electric-furnace

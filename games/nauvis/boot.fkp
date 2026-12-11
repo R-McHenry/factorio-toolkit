@@ -1,9 +1,9 @@
 fkp 2 factory boot
 size 17x21
-inst box Chest provider=true at 2,20 rot 0 sig c724e6c441
-inst coal MinerRow n=1 resource=coal at 14,2 rot 2 sig 32f400ec73
-inst iron MinerRow n=2 resource=iron-ore at 8,2 rot 2 sig 72ccac2429
-inst smelt SmelterRow n=4 recipe=iron-plate at 8,11 rot 0 sig 2a929f74dc
+inst box Chest provider=true origin 2,20 rot 0 sig c724e6c441
+inst coal MinerRow n=1 resource=coal origin 16,5 rot 2 sig 32f400ec73
+inst iron MinerRow n=2 resource=iron-ore origin 10,8 rot 2 sig 72ccac2429
+inst smelt SmelterRow n=4 recipe=iron-plate origin 8,11 rot 0 sig 2a929f74dc
 cover power power pole=medium-electric-pole
 e box/c0 passive-provider-chest 2,20 role=provider
 e coal/m0 electric-mining-drill 15,4 N resource=coal

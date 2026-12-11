@@ -1,92 +1,92 @@
 fkp 2 factory bay_yelbay
 size 38x132
-inst bay_yelbay Bay_yelbay at 4,4 rot 0 sig d8c1a4049f
-inst bay_yelbay/c1 YelChain at 8,5 rot 0 sig ecbfc73a60
-inst bay_yelbay/c1/y1/0 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,36 rot 0 sig 42d6c4033a
-inst bay_yelbay/c1/y1/0/b Beacon at 8,36 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y1/0/u Asm3 recipe=utility-science-pack at 13,36 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y1/1 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,32 rot 0 sig 695b3173e5
-inst bay_yelbay/c1/y1/1/b Beacon at 8,32 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y1/1/u Asm3 recipe=utility-science-pack at 13,32 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y1/2 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,28 rot 0 sig ab1f9e7c63
-inst bay_yelbay/c1/y1/2/b Beacon at 8,28 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y1/2/u Asm3 recipe=utility-science-pack at 13,28 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y1/3 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,24 rot 0 sig 7bee7896f3
-inst bay_yelbay/c1/y1/3/b Beacon at 8,24 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y1/3/u Asm3 recipe=utility-science-pack at 13,24 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y1/4 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,20 rot 0 sig 39e510e08f
-inst bay_yelbay/c1/y1/4/b Beacon at 8,20 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y1/4/u Asm3 recipe=utility-science-pack at 13,20 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y1/5 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,16 rot 0 sig 1e5746a089
-inst bay_yelbay/c1/y1/5/b Beacon at 8,16 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y1/5/u Asm3 recipe=utility-science-pack at 13,16 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y1/6 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,12 rot 0 sig 22df84149d
-inst bay_yelbay/c1/y1/6/b Beacon at 8,12 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y1/6/u Asm3 recipe=utility-science-pack at 13,12 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y2/0 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,36 rot 0 sig 2c596cf67d
-inst bay_yelbay/c1/y2/0/b Beacon at 19,36 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y2/0/u Asm3 recipe=utility-science-pack at 24,36 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y2/1 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,32 rot 0 sig 38205978de
-inst bay_yelbay/c1/y2/1/b Beacon at 19,32 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y2/1/u Asm3 recipe=utility-science-pack at 24,32 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y2/2 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,28 rot 0 sig b345fc98ad
-inst bay_yelbay/c1/y2/2/b Beacon at 19,28 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y2/2/u Asm3 recipe=utility-science-pack at 24,28 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y2/3 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,24 rot 0 sig 97785cf7e3
-inst bay_yelbay/c1/y2/3/b Beacon at 19,24 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y2/3/u Asm3 recipe=utility-science-pack at 24,24 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y2/4 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,20 rot 0 sig 66acc307c3
-inst bay_yelbay/c1/y2/4/b Beacon at 19,20 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y2/4/u Asm3 recipe=utility-science-pack at 24,20 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y2/5 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,16 rot 0 sig 9cb62a161b
-inst bay_yelbay/c1/y2/5/b Beacon at 19,16 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y2/5/u Asm3 recipe=utility-science-pack at 24,16 rot 3 sig 36d44730b6
-inst bay_yelbay/c1/y2/6 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,12 rot 0 sig 89d8f88a28
-inst bay_yelbay/c1/y2/6/b Beacon at 19,12 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c1/y2/6/u Asm3 recipe=utility-science-pack at 24,12 rot 3 sig 36d44730b6
-inst bay_yelbay/c2 YelChain at 8,69 rot 0 sig 62472164ba
-inst bay_yelbay/c2/y1/0 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,100 rot 0 sig cea48da11e
-inst bay_yelbay/c2/y1/0/b Beacon at 8,100 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y1/0/u Asm3 recipe=utility-science-pack at 13,100 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y1/1 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,96 rot 0 sig bccb50e5bb
-inst bay_yelbay/c2/y1/1/b Beacon at 8,96 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y1/1/u Asm3 recipe=utility-science-pack at 13,96 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y1/2 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,92 rot 0 sig 2332f5e9c3
-inst bay_yelbay/c2/y1/2/b Beacon at 8,92 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y1/2/u Asm3 recipe=utility-science-pack at 13,92 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y1/3 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,88 rot 0 sig 8badf35f31
-inst bay_yelbay/c2/y1/3/b Beacon at 8,88 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y1/3/u Asm3 recipe=utility-science-pack at 13,88 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y1/4 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,84 rot 0 sig 0e736c4d2c
-inst bay_yelbay/c2/y1/4/b Beacon at 8,84 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y1/4/u Asm3 recipe=utility-science-pack at 13,84 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y1/5 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,80 rot 0 sig edcde13b2a
-inst bay_yelbay/c2/y1/5/b Beacon at 8,80 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y1/5/u Asm3 recipe=utility-science-pack at 13,80 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y1/6 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 8,76 rot 0 sig 1874b71c61
-inst bay_yelbay/c2/y1/6/b Beacon at 8,76 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y1/6/u Asm3 recipe=utility-science-pack at 13,76 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y2/0 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,100 rot 0 sig 61c549ab8b
-inst bay_yelbay/c2/y2/0/b Beacon at 19,100 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y2/0/u Asm3 recipe=utility-science-pack at 24,100 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y2/1 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,96 rot 0 sig 94673199c6
-inst bay_yelbay/c2/y2/1/b Beacon at 19,96 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y2/1/u Asm3 recipe=utility-science-pack at 24,96 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y2/2 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,92 rot 0 sig baca3455be
-inst bay_yelbay/c2/y2/2/b Beacon at 19,92 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y2/2/u Asm3 recipe=utility-science-pack at 24,92 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y2/3 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,88 rot 0 sig cbe1d94866
-inst bay_yelbay/c2/y2/3/b Beacon at 19,88 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y2/3/u Asm3 recipe=utility-science-pack at 24,88 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y2/4 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,84 rot 0 sig c99442caf0
-inst bay_yelbay/c2/y2/4/b Beacon at 19,84 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y2/4/u Asm3 recipe=utility-science-pack at 24,84 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y2/5 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,80 rot 0 sig 3730eaad8b
-inst bay_yelbay/c2/y2/5/b Beacon at 19,80 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y2/5/u Asm3 recipe=utility-science-pack at 24,80 rot 3 sig 36d44730b6
-inst bay_yelbay/c2/y2/6 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 19,76 rot 0 sig cab6e8cc82
-inst bay_yelbay/c2/y2/6/b Beacon at 19,76 rot 0 sig 0ba690cc2a
-inst bay_yelbay/c2/y2/6/u Asm3 recipe=utility-science-pack at 24,76 rot 3 sig 36d44730b6
+inst bay_yelbay Bay_yelbay origin 4,4 rot 0 sig d8c1a4049f
+inst bay_yelbay/c1 YelChain origin 8,5 rot 0 sig ecbfc73a60
+inst bay_yelbay/c1/y1/0 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,36 rot 0 sig 42d6c4033a
+inst bay_yelbay/c1/y1/0/b Beacon origin 8,36 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y1/0/u Asm3 recipe=utility-science-pack origin 13,38 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y1/1 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,32 rot 0 sig 695b3173e5
+inst bay_yelbay/c1/y1/1/b Beacon origin 8,32 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y1/1/u Asm3 recipe=utility-science-pack origin 13,34 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y1/2 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,28 rot 0 sig ab1f9e7c63
+inst bay_yelbay/c1/y1/2/b Beacon origin 8,28 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y1/2/u Asm3 recipe=utility-science-pack origin 13,30 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y1/3 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,24 rot 0 sig 7bee7896f3
+inst bay_yelbay/c1/y1/3/b Beacon origin 8,24 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y1/3/u Asm3 recipe=utility-science-pack origin 13,26 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y1/4 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,20 rot 0 sig 39e510e08f
+inst bay_yelbay/c1/y1/4/b Beacon origin 8,20 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y1/4/u Asm3 recipe=utility-science-pack origin 13,22 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y1/5 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,16 rot 0 sig 1e5746a089
+inst bay_yelbay/c1/y1/5/b Beacon origin 8,16 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y1/5/u Asm3 recipe=utility-science-pack origin 13,18 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y1/6 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,12 rot 0 sig 22df84149d
+inst bay_yelbay/c1/y1/6/b Beacon origin 8,12 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y1/6/u Asm3 recipe=utility-science-pack origin 13,14 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y2/0 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,36 rot 0 sig 2c596cf67d
+inst bay_yelbay/c1/y2/0/b Beacon origin 19,36 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y2/0/u Asm3 recipe=utility-science-pack origin 24,38 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y2/1 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,32 rot 0 sig 38205978de
+inst bay_yelbay/c1/y2/1/b Beacon origin 19,32 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y2/1/u Asm3 recipe=utility-science-pack origin 24,34 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y2/2 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,28 rot 0 sig b345fc98ad
+inst bay_yelbay/c1/y2/2/b Beacon origin 19,28 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y2/2/u Asm3 recipe=utility-science-pack origin 24,30 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y2/3 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,24 rot 0 sig 97785cf7e3
+inst bay_yelbay/c1/y2/3/b Beacon origin 19,24 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y2/3/u Asm3 recipe=utility-science-pack origin 24,26 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y2/4 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,20 rot 0 sig 66acc307c3
+inst bay_yelbay/c1/y2/4/b Beacon origin 19,20 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y2/4/u Asm3 recipe=utility-science-pack origin 24,22 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y2/5 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,16 rot 0 sig 9cb62a161b
+inst bay_yelbay/c1/y2/5/b Beacon origin 19,16 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y2/5/u Asm3 recipe=utility-science-pack origin 24,18 rot 3 sig 36d44730b6
+inst bay_yelbay/c1/y2/6 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,12 rot 0 sig 89d8f88a28
+inst bay_yelbay/c1/y2/6/b Beacon origin 19,12 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c1/y2/6/u Asm3 recipe=utility-science-pack origin 24,14 rot 3 sig 36d44730b6
+inst bay_yelbay/c2 YelChain origin 8,69 rot 0 sig 62472164ba
+inst bay_yelbay/c2/y1/0 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,100 rot 0 sig cea48da11e
+inst bay_yelbay/c2/y1/0/b Beacon origin 8,100 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y1/0/u Asm3 recipe=utility-science-pack origin 13,102 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y1/1 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,96 rot 0 sig bccb50e5bb
+inst bay_yelbay/c2/y1/1/b Beacon origin 8,96 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y1/1/u Asm3 recipe=utility-science-pack origin 13,98 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y1/2 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,92 rot 0 sig 2332f5e9c3
+inst bay_yelbay/c2/y1/2/b Beacon origin 8,92 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y1/2/u Asm3 recipe=utility-science-pack origin 13,94 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y1/3 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,88 rot 0 sig 8badf35f31
+inst bay_yelbay/c2/y1/3/b Beacon origin 8,88 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y1/3/u Asm3 recipe=utility-science-pack origin 13,90 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y1/4 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,84 rot 0 sig 0e736c4d2c
+inst bay_yelbay/c2/y1/4/b Beacon origin 8,84 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y1/4/u Asm3 recipe=utility-science-pack origin 13,86 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y1/5 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,80 rot 0 sig edcde13b2a
+inst bay_yelbay/c2/y1/5/b Beacon origin 8,80 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y1/5/u Asm3 recipe=utility-science-pack origin 13,82 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y1/6 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,76 rot 0 sig 1874b71c61
+inst bay_yelbay/c2/y1/6/b Beacon origin 8,76 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y1/6/u Asm3 recipe=utility-science-pack origin 13,78 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y2/0 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,100 rot 0 sig 61c549ab8b
+inst bay_yelbay/c2/y2/0/b Beacon origin 19,100 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y2/0/u Asm3 recipe=utility-science-pack origin 24,102 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y2/1 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,96 rot 0 sig 94673199c6
+inst bay_yelbay/c2/y2/1/b Beacon origin 19,96 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y2/1/u Asm3 recipe=utility-science-pack origin 24,98 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y2/2 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,92 rot 0 sig baca3455be
+inst bay_yelbay/c2/y2/2/b Beacon origin 19,92 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y2/2/u Asm3 recipe=utility-science-pack origin 24,94 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y2/3 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,88 rot 0 sig cbe1d94866
+inst bay_yelbay/c2/y2/3/b Beacon origin 19,88 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y2/3/u Asm3 recipe=utility-science-pack origin 24,90 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y2/4 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,84 rot 0 sig c99442caf0
+inst bay_yelbay/c2/y2/4/b Beacon origin 19,84 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y2/4/u Asm3 recipe=utility-science-pack origin 24,86 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y2/5 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,80 rot 0 sig 3730eaad8b
+inst bay_yelbay/c2/y2/5/b Beacon origin 19,80 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y2/5/u Asm3 recipe=utility-science-pack origin 24,82 rot 3 sig 36d44730b6
+inst bay_yelbay/c2/y2/6 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 19,76 rot 0 sig cab6e8cc82
+inst bay_yelbay/c2/y2/6/b Beacon origin 19,76 rot 0 sig 0ba690cc2a
+inst bay_yelbay/c2/y2/6/u Asm3 recipe=utility-science-pack origin 24,78 rot 3 sig 36d44730b6
 cover power power pole=medium-electric-pole
 port bay_yelbay.b_rf_in at 1,127 dir N lane R items flying-robot-frame
 port bay_yelbay.h_low_density_structure at 33,84 dir W lane R items low-density-structure

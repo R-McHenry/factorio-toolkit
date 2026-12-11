@@ -1,12 +1,12 @@
 fkp 2 factory steam
 size 13x18
-inst b1 Boiler fuel=coal at 2,13 rot 0 sig bb4b086921
-inst b2 Boiler fuel=coal at 10,13 rot 0 sig bb4b086921
-inst e1 SteamEngine at 2,0 rot 0 sig e145806243
-inst e2 SteamEngine at 2,5 rot 0 sig e145806243
-inst e3 SteamEngine at 10,0 rot 0 sig e145806243
-inst e4 SteamEngine at 10,5 rot 0 sig e145806243
-inst pump OffshorePump rate=1200 at 0,17 rot 3 sig 99032679eb
+inst b1 Boiler fuel=coal origin 2,13 rot 0 sig bb4b086921
+inst b2 Boiler fuel=coal origin 10,13 rot 0 sig bb4b086921
+inst e1 SteamEngine origin 2,0 rot 0 sig e145806243
+inst e2 SteamEngine origin 2,5 rot 0 sig e145806243
+inst e3 SteamEngine origin 10,0 rot 0 sig e145806243
+inst e4 SteamEngine origin 10,5 rot 0 sig e145806243
+inst pump OffshorePump rate=1200 origin 0,17 rot 3 sig 99032679eb
 cover power power pole=medium-electric-pole
 e b1/m0 boiler 3,14 N fuel=coal rate=60
 e b2/m0 boiler 11,14 N fuel=coal rate=60

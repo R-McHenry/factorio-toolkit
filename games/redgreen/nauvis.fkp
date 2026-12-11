@@ -1,2 +1,2 @@
 fkp 2 surface nauvis
-plot main at 0,0 rot 0 size 80x60 module=main
+plot main origin 0,0 rot 0 size 80x60 module=main

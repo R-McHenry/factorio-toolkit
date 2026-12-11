@@ -1,7 +1,7 @@
 fkp 2 factory design
 size 4x17
-inst b Rory4 at 0,0 rot 0 sig dc5cddf08a
-inst b/bal Literal file=rory-4x4.txt at 0,1 rot 0 sig 2506d8f689
+inst b Rory4 origin 0,0 rot 0 sig dc5cddf08a
+inst b/bal Literal file=rory-4x4.txt origin 0,1 rot 0 sig 2506d8f689
 port b.i0 at 0,16 dir N lane LR items iron-plate|iron-plate
 port b.i1 at 1,16 dir N lane LR items iron-plate|iron-plate
 port b.i2 at 2,16 dir N lane LR items iron-plate|iron-plate

@@ -1,96 +1,96 @@
 fkp 2 factory redchain
 size 58x48
-inst redchain RedChain at 4,4 rot 0 sig 8a0686796b
-inst redchain/cu/0 FurnB ore=copper-ore plate=copper-plate at 24,36 rot 0 sig c83c34f6f1
-inst redchain/cu/0/b Beacon at 24,36 rot 0 sig 0ba690cc2a
-inst redchain/cu/0/f EFurn recipe=copper-plate at 29,36 rot 0 sig e4c86cf0dd
-inst redchain/cu/1 FurnB ore=copper-ore plate=copper-plate at 24,33 rot 0 sig c61e11bd06
-inst redchain/cu/1/b Beacon at 24,33 rot 0 sig 0ba690cc2a
-inst redchain/cu/1/f EFurn recipe=copper-plate at 29,33 rot 0 sig e4c86cf0dd
-inst redchain/cu/2 FurnB ore=copper-ore plate=copper-plate at 24,30 rot 0 sig 2fd6e55756
-inst redchain/cu/2/b Beacon at 24,30 rot 0 sig 0ba690cc2a
-inst redchain/cu/2/f EFurn recipe=copper-plate at 29,30 rot 0 sig e4c86cf0dd
-inst redchain/cu/3 FurnB ore=copper-ore plate=copper-plate at 24,27 rot 0 sig f3ec492d36
-inst redchain/cu/3/b Beacon at 24,27 rot 0 sig 0ba690cc2a
-inst redchain/cu/3/f EFurn recipe=copper-plate at 29,27 rot 0 sig e4c86cf0dd
-inst redchain/cu/4 FurnB ore=copper-ore plate=copper-plate at 24,24 rot 0 sig 2393232fcf
-inst redchain/cu/4/b Beacon at 24,24 rot 0 sig 0ba690cc2a
-inst redchain/cu/4/f EFurn recipe=copper-plate at 29,24 rot 0 sig e4c86cf0dd
-inst redchain/cu/5 FurnB ore=copper-ore plate=copper-plate at 24,21 rot 0 sig f3b78e1a56
-inst redchain/cu/5/b Beacon at 24,21 rot 0 sig 0ba690cc2a
-inst redchain/cu/5/f EFurn recipe=copper-plate at 29,21 rot 0 sig e4c86cf0dd
-inst redchain/fea/0 FurnB ore=iron-ore plate=iron-plate at 4,36 rot 0 sig 833123ad27
-inst redchain/fea/0/b Beacon at 4,36 rot 0 sig 0ba690cc2a
-inst redchain/fea/0/f EFurn recipe=iron-plate at 9,36 rot 0 sig e4c86cf0dd
-inst redchain/fea/1 FurnB ore=iron-ore plate=iron-plate at 4,33 rot 0 sig ada011b9d0
-inst redchain/fea/1/b Beacon at 4,33 rot 0 sig 0ba690cc2a
-inst redchain/fea/1/f EFurn recipe=iron-plate at 9,33 rot 0 sig e4c86cf0dd
-inst redchain/fea/2 FurnB ore=iron-ore plate=iron-plate at 4,30 rot 0 sig fc7687de0d
-inst redchain/fea/2/b Beacon at 4,30 rot 0 sig 0ba690cc2a
-inst redchain/fea/2/f EFurn recipe=iron-plate at 9,30 rot 0 sig e4c86cf0dd
-inst redchain/fea/3 FurnB ore=iron-ore plate=iron-plate at 4,27 rot 0 sig 70c820a412
-inst redchain/fea/3/b Beacon at 4,27 rot 0 sig 0ba690cc2a
-inst redchain/fea/3/f EFurn recipe=iron-plate at 9,27 rot 0 sig e4c86cf0dd
-inst redchain/fea/4 FurnB ore=iron-ore plate=iron-plate at 4,24 rot 0 sig 8833257376
-inst redchain/fea/4/b Beacon at 4,24 rot 0 sig 0ba690cc2a
-inst redchain/fea/4/f EFurn recipe=iron-plate at 9,24 rot 0 sig e4c86cf0dd
-inst redchain/feb/0 FurnB ore=iron-ore plate=iron-plate at 14,36 rot 0 sig 9420532307
-inst redchain/feb/0/b Beacon at 14,36 rot 0 sig 0ba690cc2a
-inst redchain/feb/0/f EFurn recipe=iron-plate at 19,36 rot 0 sig e4c86cf0dd
-inst redchain/feb/1 FurnB ore=iron-ore plate=iron-plate at 14,33 rot 0 sig d9981421b2
-inst redchain/feb/1/b Beacon at 14,33 rot 0 sig 0ba690cc2a
-inst redchain/feb/1/f EFurn recipe=iron-plate at 19,33 rot 0 sig e4c86cf0dd
-inst redchain/feb/2 FurnB ore=iron-ore plate=iron-plate at 14,30 rot 0 sig 9c650d517a
-inst redchain/feb/2/b Beacon at 14,30 rot 0 sig 0ba690cc2a
-inst redchain/feb/2/f EFurn recipe=iron-plate at 19,30 rot 0 sig e4c86cf0dd
-inst redchain/feb/3 FurnB ore=iron-ore plate=iron-plate at 14,27 rot 0 sig 7b1bee490a
-inst redchain/feb/3/b Beacon at 14,27 rot 0 sig 0ba690cc2a
-inst redchain/feb/3/f EFurn recipe=iron-plate at 19,27 rot 0 sig e4c86cf0dd
-inst redchain/feb/4 FurnB ore=iron-ore plate=iron-plate at 14,24 rot 0 sig 35094bb742
-inst redchain/feb/4/b Beacon at 14,24 rot 0 sig 0ba690cc2a
-inst redchain/feb/4/f EFurn recipe=iron-plate at 19,24 rot 0 sig e4c86cf0dd
-inst redchain/s1/0 RedSciB at 34,28 rot 0 sig 5a265e7098
-inst redchain/s1/0/b1 Beacon at 34,28 rot 0 sig 0ba690cc2a
-inst redchain/s1/0/b2 Beacon at 34,32 rot 0 sig 0ba690cc2a
-inst redchain/s1/0/b3 Beacon at 34,36 rot 0 sig 0ba690cc2a
-inst redchain/s1/0/g Asm3 recipe=iron-gear-wheel at 39,32 rot 0 sig 3bd947971b
-inst redchain/s1/0/p1 Asm3 recipe=automation-science-pack at 39,28 rot 0 sig 36d44730b6
-inst redchain/s1/0/p2 Asm3 recipe=automation-science-pack at 39,36 rot 0 sig 36d44730b6
-inst redchain/s1/1 RedSciB at 34,17 rot 0 sig 1ca424fc50
-inst redchain/s1/1/b1 Beacon at 34,17 rot 0 sig 0ba690cc2a
-inst redchain/s1/1/b2 Beacon at 34,21 rot 0 sig 0ba690cc2a
-inst redchain/s1/1/b3 Beacon at 34,25 rot 0 sig 0ba690cc2a
-inst redchain/s1/1/g Asm3 recipe=iron-gear-wheel at 39,21 rot 0 sig 3bd947971b
-inst redchain/s1/1/p1 Asm3 recipe=automation-science-pack at 39,17 rot 0 sig 36d44730b6
-inst redchain/s1/1/p2 Asm3 recipe=automation-science-pack at 39,25 rot 0 sig 36d44730b6
-inst redchain/s1/2 RedSciB at 34,6 rot 0 sig 0844dd2784
-inst redchain/s1/2/b1 Beacon at 34,6 rot 0 sig 0ba690cc2a
-inst redchain/s1/2/b2 Beacon at 34,10 rot 0 sig 0ba690cc2a
-inst redchain/s1/2/b3 Beacon at 34,14 rot 0 sig 0ba690cc2a
-inst redchain/s1/2/g Asm3 recipe=iron-gear-wheel at 39,10 rot 0 sig 3bd947971b
-inst redchain/s1/2/p1 Asm3 recipe=automation-science-pack at 39,6 rot 0 sig 36d44730b6
-inst redchain/s1/2/p2 Asm3 recipe=automation-science-pack at 39,14 rot 0 sig 36d44730b6
-inst redchain/s2/0 RedSciB at 44,28 rot 0 sig a1db1d9c4b
-inst redchain/s2/0/b1 Beacon at 44,28 rot 0 sig 0ba690cc2a
-inst redchain/s2/0/b2 Beacon at 44,32 rot 0 sig 0ba690cc2a
-inst redchain/s2/0/b3 Beacon at 44,36 rot 0 sig 0ba690cc2a
-inst redchain/s2/0/g Asm3 recipe=iron-gear-wheel at 49,32 rot 0 sig 3bd947971b
-inst redchain/s2/0/p1 Asm3 recipe=automation-science-pack at 49,28 rot 0 sig 36d44730b6
-inst redchain/s2/0/p2 Asm3 recipe=automation-science-pack at 49,36 rot 0 sig 36d44730b6
-inst redchain/s2/1 RedSciB at 44,17 rot 0 sig 701add89c8
-inst redchain/s2/1/b1 Beacon at 44,17 rot 0 sig 0ba690cc2a
-inst redchain/s2/1/b2 Beacon at 44,21 rot 0 sig 0ba690cc2a
-inst redchain/s2/1/b3 Beacon at 44,25 rot 0 sig 0ba690cc2a
-inst redchain/s2/1/g Asm3 recipe=iron-gear-wheel at 49,21 rot 0 sig 3bd947971b
-inst redchain/s2/1/p1 Asm3 recipe=automation-science-pack at 49,17 rot 0 sig 36d44730b6
-inst redchain/s2/1/p2 Asm3 recipe=automation-science-pack at 49,25 rot 0 sig 36d44730b6
-inst redchain/s2/2 RedSciB at 44,6 rot 0 sig 88a4809a72
-inst redchain/s2/2/b1 Beacon at 44,6 rot 0 sig 0ba690cc2a
-inst redchain/s2/2/b2 Beacon at 44,10 rot 0 sig 0ba690cc2a
-inst redchain/s2/2/b3 Beacon at 44,14 rot 0 sig 0ba690cc2a
-inst redchain/s2/2/g Asm3 recipe=iron-gear-wheel at 49,10 rot 0 sig 3bd947971b
-inst redchain/s2/2/p1 Asm3 recipe=automation-science-pack at 49,6 rot 0 sig 36d44730b6
-inst redchain/s2/2/p2 Asm3 recipe=automation-science-pack at 49,14 rot 0 sig 36d44730b6
+inst redchain RedChain origin 4,4 rot 0 sig 8a0686796b
+inst redchain/cu/0 FurnB ore=copper-ore plate=copper-plate origin 24,36 rot 0 sig c83c34f6f1
+inst redchain/cu/0/b Beacon origin 24,36 rot 0 sig 0ba690cc2a
+inst redchain/cu/0/f EFurn recipe=copper-plate origin 29,36 rot 0 sig e4c86cf0dd
+inst redchain/cu/1 FurnB ore=copper-ore plate=copper-plate origin 24,33 rot 0 sig c61e11bd06
+inst redchain/cu/1/b Beacon origin 24,33 rot 0 sig 0ba690cc2a
+inst redchain/cu/1/f EFurn recipe=copper-plate origin 29,33 rot 0 sig e4c86cf0dd
+inst redchain/cu/2 FurnB ore=copper-ore plate=copper-plate origin 24,30 rot 0 sig 2fd6e55756
+inst redchain/cu/2/b Beacon origin 24,30 rot 0 sig 0ba690cc2a
+inst redchain/cu/2/f EFurn recipe=copper-plate origin 29,30 rot 0 sig e4c86cf0dd
+inst redchain/cu/3 FurnB ore=copper-ore plate=copper-plate origin 24,27 rot 0 sig f3ec492d36
+inst redchain/cu/3/b Beacon origin 24,27 rot 0 sig 0ba690cc2a
+inst redchain/cu/3/f EFurn recipe=copper-plate origin 29,27 rot 0 sig e4c86cf0dd
+inst redchain/cu/4 FurnB ore=copper-ore plate=copper-plate origin 24,24 rot 0 sig 2393232fcf
+inst redchain/cu/4/b Beacon origin 24,24 rot 0 sig 0ba690cc2a
+inst redchain/cu/4/f EFurn recipe=copper-plate origin 29,24 rot 0 sig e4c86cf0dd
+inst redchain/cu/5 FurnB ore=copper-ore plate=copper-plate origin 24,21 rot 0 sig f3b78e1a56
+inst redchain/cu/5/b Beacon origin 24,21 rot 0 sig 0ba690cc2a
+inst redchain/cu/5/f EFurn recipe=copper-plate origin 29,21 rot 0 sig e4c86cf0dd
+inst redchain/fea/0 FurnB ore=iron-ore plate=iron-plate origin 4,36 rot 0 sig 833123ad27
+inst redchain/fea/0/b Beacon origin 4,36 rot 0 sig 0ba690cc2a
+inst redchain/fea/0/f EFurn recipe=iron-plate origin 9,36 rot 0 sig e4c86cf0dd
+inst redchain/fea/1 FurnB ore=iron-ore plate=iron-plate origin 4,33 rot 0 sig ada011b9d0
+inst redchain/fea/1/b Beacon origin 4,33 rot 0 sig 0ba690cc2a
+inst redchain/fea/1/f EFurn recipe=iron-plate origin 9,33 rot 0 sig e4c86cf0dd
+inst redchain/fea/2 FurnB ore=iron-ore plate=iron-plate origin 4,30 rot 0 sig fc7687de0d
+inst redchain/fea/2/b Beacon origin 4,30 rot 0 sig 0ba690cc2a
+inst redchain/fea/2/f EFurn recipe=iron-plate origin 9,30 rot 0 sig e4c86cf0dd
+inst redchain/fea/3 FurnB ore=iron-ore plate=iron-plate origin 4,27 rot 0 sig 70c820a412
+inst redchain/fea/3/b Beacon origin 4,27 rot 0 sig 0ba690cc2a
+inst redchain/fea/3/f EFurn recipe=iron-plate origin 9,27 rot 0 sig e4c86cf0dd
+inst redchain/fea/4 FurnB ore=iron-ore plate=iron-plate origin 4,24 rot 0 sig 8833257376
+inst redchain/fea/4/b Beacon origin 4,24 rot 0 sig 0ba690cc2a
+inst redchain/fea/4/f EFurn recipe=iron-plate origin 9,24 rot 0 sig e4c86cf0dd
+inst redchain/feb/0 FurnB ore=iron-ore plate=iron-plate origin 14,36 rot 0 sig 9420532307
+inst redchain/feb/0/b Beacon origin 14,36 rot 0 sig 0ba690cc2a
+inst redchain/feb/0/f EFurn recipe=iron-plate origin 19,36 rot 0 sig e4c86cf0dd
+inst redchain/feb/1 FurnB ore=iron-ore plate=iron-plate origin 14,33 rot 0 sig d9981421b2
+inst redchain/feb/1/b Beacon origin 14,33 rot 0 sig 0ba690cc2a
+inst redchain/feb/1/f EFurn recipe=iron-plate origin 19,33 rot 0 sig e4c86cf0dd
+inst redchain/feb/2 FurnB ore=iron-ore plate=iron-plate origin 14,30 rot 0 sig 9c650d517a
+inst redchain/feb/2/b Beacon origin 14,30 rot 0 sig 0ba690cc2a
+inst redchain/feb/2/f EFurn recipe=iron-plate origin 19,30 rot 0 sig e4c86cf0dd
+inst redchain/feb/3 FurnB ore=iron-ore plate=iron-plate origin 14,27 rot 0 sig 7b1bee490a
+inst redchain/feb/3/b Beacon origin 14,27 rot 0 sig 0ba690cc2a
+inst redchain/feb/3/f EFurn recipe=iron-plate origin 19,27 rot 0 sig e4c86cf0dd
+inst redchain/feb/4 FurnB ore=iron-ore plate=iron-plate origin 14,24 rot 0 sig 35094bb742
+inst redchain/feb/4/b Beacon origin 14,24 rot 0 sig 0ba690cc2a
+inst redchain/feb/4/f EFurn recipe=iron-plate origin 19,24 rot 0 sig e4c86cf0dd
+inst redchain/s1/0 RedSciB origin 34,28 rot 0 sig 5a265e7098
+inst redchain/s1/0/b1 Beacon origin 34,28 rot 0 sig 0ba690cc2a
+inst redchain/s1/0/b2 Beacon origin 34,32 rot 0 sig 0ba690cc2a
+inst redchain/s1/0/b3 Beacon origin 34,36 rot 0 sig 0ba690cc2a
+inst redchain/s1/0/g Asm3 recipe=iron-gear-wheel origin 39,32 rot 0 sig 3bd947971b
+inst redchain/s1/0/p1 Asm3 recipe=automation-science-pack origin 39,28 rot 0 sig 36d44730b6
+inst redchain/s1/0/p2 Asm3 recipe=automation-science-pack origin 39,36 rot 0 sig 36d44730b6
+inst redchain/s1/1 RedSciB origin 34,17 rot 0 sig 1ca424fc50
+inst redchain/s1/1/b1 Beacon origin 34,17 rot 0 sig 0ba690cc2a
+inst redchain/s1/1/b2 Beacon origin 34,21 rot 0 sig 0ba690cc2a
+inst redchain/s1/1/b3 Beacon origin 34,25 rot 0 sig 0ba690cc2a
+inst redchain/s1/1/g Asm3 recipe=iron-gear-wheel origin 39,21 rot 0 sig 3bd947971b
+inst redchain/s1/1/p1 Asm3 recipe=automation-science-pack origin 39,17 rot 0 sig 36d44730b6
+inst redchain/s1/1/p2 Asm3 recipe=automation-science-pack origin 39,25 rot 0 sig 36d44730b6
+inst redchain/s1/2 RedSciB origin 34,6 rot 0 sig 0844dd2784
+inst redchain/s1/2/b1 Beacon origin 34,6 rot 0 sig 0ba690cc2a
+inst redchain/s1/2/b2 Beacon origin 34,10 rot 0 sig 0ba690cc2a
+inst redchain/s1/2/b3 Beacon origin 34,14 rot 0 sig 0ba690cc2a
+inst redchain/s1/2/g Asm3 recipe=iron-gear-wheel origin 39,10 rot 0 sig 3bd947971b
+inst redchain/s1/2/p1 Asm3 recipe=automation-science-pack origin 39,6 rot 0 sig 36d44730b6
+inst redchain/s1/2/p2 Asm3 recipe=automation-science-pack origin 39,14 rot 0 sig 36d44730b6
+inst redchain/s2/0 RedSciB origin 44,28 rot 0 sig a1db1d9c4b
+inst redchain/s2/0/b1 Beacon origin 44,28 rot 0 sig 0ba690cc2a
+inst redchain/s2/0/b2 Beacon origin 44,32 rot 0 sig 0ba690cc2a
+inst redchain/s2/0/b3 Beacon origin 44,36 rot 0 sig 0ba690cc2a
+inst redchain/s2/0/g Asm3 recipe=iron-gear-wheel origin 49,32 rot 0 sig 3bd947971b
+inst redchain/s2/0/p1 Asm3 recipe=automation-science-pack origin 49,28 rot 0 sig 36d44730b6
+inst redchain/s2/0/p2 Asm3 recipe=automation-science-pack origin 49,36 rot 0 sig 36d44730b6
+inst redchain/s2/1 RedSciB origin 44,17 rot 0 sig 701add89c8
+inst redchain/s2/1/b1 Beacon origin 44,17 rot 0 sig 0ba690cc2a
+inst redchain/s2/1/b2 Beacon origin 44,21 rot 0 sig 0ba690cc2a
+inst redchain/s2/1/b3 Beacon origin 44,25 rot 0 sig 0ba690cc2a
+inst redchain/s2/1/g Asm3 recipe=iron-gear-wheel origin 49,21 rot 0 sig 3bd947971b
+inst redchain/s2/1/p1 Asm3 recipe=automation-science-pack origin 49,17 rot 0 sig 36d44730b6
+inst redchain/s2/1/p2 Asm3 recipe=automation-science-pack origin 49,25 rot 0 sig 36d44730b6
+inst redchain/s2/2 RedSciB origin 44,6 rot 0 sig 88a4809a72
+inst redchain/s2/2/b1 Beacon origin 44,6 rot 0 sig 0ba690cc2a
+inst redchain/s2/2/b2 Beacon origin 44,10 rot 0 sig 0ba690cc2a
+inst redchain/s2/2/b3 Beacon origin 44,14 rot 0 sig 0ba690cc2a
+inst redchain/s2/2/g Asm3 recipe=iron-gear-wheel origin 49,10 rot 0 sig 3bd947971b
+inst redchain/s2/2/p1 Asm3 recipe=automation-science-pack origin 49,6 rot 0 sig 36d44730b6
+inst redchain/s2/2/p2 Asm3 recipe=automation-science-pack origin 49,14 rot 0 sig 36d44730b6
 cover power power pole=medium-electric-pole
 port redchain.cu_in at 23,43 dir N lane LR items copper-ore|copper-ore
 port redchain.fe_in at 3,43 dir N lane LR items iron-ore|iron-ore

@@ -1,8 +1,8 @@
 fkp 2 surface nauvis
 cover bridge power
-plot boot at -40,-10 rot 0 size 20x26 module=boot
-plot main at 8,12 rot 0 size 70x56 module=main
-plot plant at -34,-39 rot 0 size 17x16 module=plant
+plot boot origin -40,-10 rot 0 size 20x26 module=boot
+plot main origin 8,12 rot 0 size 70x56 module=main
+plot plant origin -34,-39 rot 0 size 17x16 module=plant
 e bridge/p0 medium-electric-pole -22,-22
 e bridge/p1 medium-electric-pole -17,-17
 e bridge/p2 medium-electric-pole -12,-12

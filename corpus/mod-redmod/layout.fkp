@@ -1,108 +1,108 @@
 fkp 2 factory redmod
 size 78x60
-inst redmod RedMod at 4,4 rot 0 sig 3c8f0fcb37
-inst redmod/cu2/0 FurnB ore=copper-ore plate=copper-plate at 34,35 rot 0 sig 23db289926
-inst redmod/cu2/0/b Beacon at 34,35 rot 0 sig 0ba690cc2a
-inst redmod/cu2/0/f EFurn recipe=copper-plate at 39,35 rot 0 sig e4c86cf0dd
-inst redmod/cu2/1 FurnB ore=copper-ore plate=copper-plate at 34,32 rot 0 sig 2bd20f26e5
-inst redmod/cu2/1/b Beacon at 34,32 rot 0 sig 0ba690cc2a
-inst redmod/cu2/1/f EFurn recipe=copper-plate at 39,32 rot 0 sig e4c86cf0dd
-inst redmod/cu2/2 FurnB ore=copper-ore plate=copper-plate at 34,29 rot 0 sig 24d145b95f
-inst redmod/cu2/2/b Beacon at 34,29 rot 0 sig 0ba690cc2a
-inst redmod/cu2/2/f EFurn recipe=copper-plate at 39,29 rot 0 sig e4c86cf0dd
-inst redmod/cua/0 FurnB ore=copper-ore plate=copper-plate at 4,35 rot 0 sig 70e1cb2139
-inst redmod/cua/0/b Beacon at 4,35 rot 0 sig 0ba690cc2a
-inst redmod/cua/0/f EFurn recipe=copper-plate at 9,35 rot 0 sig e4c86cf0dd
-inst redmod/cua/1 FurnB ore=copper-ore plate=copper-plate at 4,32 rot 0 sig 6b80facd14
-inst redmod/cua/1/b Beacon at 4,32 rot 0 sig 0ba690cc2a
-inst redmod/cua/1/f EFurn recipe=copper-plate at 9,32 rot 0 sig e4c86cf0dd
-inst redmod/cua/2 FurnB ore=copper-ore plate=copper-plate at 4,29 rot 0 sig 1b9a606936
-inst redmod/cua/2/b Beacon at 4,29 rot 0 sig 0ba690cc2a
-inst redmod/cua/2/f EFurn recipe=copper-plate at 9,29 rot 0 sig e4c86cf0dd
-inst redmod/cua/3 FurnB ore=copper-ore plate=copper-plate at 4,26 rot 0 sig a269ebe929
-inst redmod/cua/3/b Beacon at 4,26 rot 0 sig 0ba690cc2a
-inst redmod/cua/3/f EFurn recipe=copper-plate at 9,26 rot 0 sig e4c86cf0dd
-inst redmod/cua/4 FurnB ore=copper-ore plate=copper-plate at 4,23 rot 0 sig 1456f3750b
-inst redmod/cua/4/b Beacon at 4,23 rot 0 sig 0ba690cc2a
-inst redmod/cua/4/f EFurn recipe=copper-plate at 9,23 rot 0 sig e4c86cf0dd
-inst redmod/cur/0 FurnB ore=copper-ore plate=copper-plate at 44,35 rot 0 sig 5783f8d125
-inst redmod/cur/0/b Beacon at 44,35 rot 0 sig 0ba690cc2a
-inst redmod/cur/0/f EFurn recipe=copper-plate at 49,35 rot 0 sig e4c86cf0dd
-inst redmod/cur/1 FurnB ore=copper-ore plate=copper-plate at 44,32 rot 0 sig e55884cc88
-inst redmod/cur/1/b Beacon at 44,32 rot 0 sig 0ba690cc2a
-inst redmod/cur/1/f EFurn recipe=copper-plate at 49,32 rot 0 sig e4c86cf0dd
-inst redmod/cur/2 FurnB ore=copper-ore plate=copper-plate at 44,29 rot 0 sig 29d765e3e3
-inst redmod/cur/2/b Beacon at 44,29 rot 0 sig 0ba690cc2a
-inst redmod/cur/2/f EFurn recipe=copper-plate at 49,29 rot 0 sig e4c86cf0dd
-inst redmod/fea/0 FurnB ore=iron-ore plate=iron-plate at 14,35 rot 0 sig 0edd4c13ac
-inst redmod/fea/0/b Beacon at 14,35 rot 0 sig 0ba690cc2a
-inst redmod/fea/0/f EFurn recipe=iron-plate at 19,35 rot 0 sig e4c86cf0dd
-inst redmod/fea/1 FurnB ore=iron-ore plate=iron-plate at 14,32 rot 0 sig 2175c03586
-inst redmod/fea/1/b Beacon at 14,32 rot 0 sig 0ba690cc2a
-inst redmod/fea/1/f EFurn recipe=iron-plate at 19,32 rot 0 sig e4c86cf0dd
-inst redmod/fea/2 FurnB ore=iron-ore plate=iron-plate at 14,29 rot 0 sig f2e84cb94f
-inst redmod/fea/2/b Beacon at 14,29 rot 0 sig 0ba690cc2a
-inst redmod/fea/2/f EFurn recipe=iron-plate at 19,29 rot 0 sig e4c86cf0dd
-inst redmod/fea/3 FurnB ore=iron-ore plate=iron-plate at 14,26 rot 0 sig b74062e8c8
-inst redmod/fea/3/b Beacon at 14,26 rot 0 sig 0ba690cc2a
-inst redmod/fea/3/f EFurn recipe=iron-plate at 19,26 rot 0 sig e4c86cf0dd
-inst redmod/ga/0 GreenB at 24,31 rot 0 sig b763200279
-inst redmod/ga/0/b1 Beacon at 24,31 rot 0 sig 0ba690cc2a
-inst redmod/ga/0/b2 Beacon at 24,34 rot 0 sig 0ba690cc2a
-inst redmod/ga/0/c Asm3 recipe=copper-cable at 29,31 rot 0 sig 3bd947971b
-inst redmod/ga/0/g Asm3 recipe=electronic-circuit at 29,35 rot 0 sig 36d44730b6
-inst redmod/ga/1 GreenB at 24,24 rot 0 sig 932013c656
-inst redmod/ga/1/b1 Beacon at 24,24 rot 0 sig 0ba690cc2a
-inst redmod/ga/1/b2 Beacon at 24,27 rot 0 sig 0ba690cc2a
-inst redmod/ga/1/c Asm3 recipe=copper-cable at 29,24 rot 0 sig 3bd947971b
-inst redmod/ga/1/g Asm3 recipe=electronic-circuit at 29,28 rot 0 sig 36d44730b6
-inst redmod/pl PlasPair at 30,46 rot 0 sig f92edf7569
-inst redmod/pl/p1 Plas2 at 30,46 rot 0 sig 6a2cc499f4
-inst redmod/pl/p1/b1 Beacon at 30,46 rot 0 sig 0ba690cc2a
-inst redmod/pl/p1/b2 Beacon at 30,50 rot 0 sig 0ba690cc2a
-inst redmod/pl/p1/m1 Chem recipe=plastic-bar at 35,46 rot 3 sig 2bb1263c9b
-inst redmod/pl/p1/m2 Chem recipe=plastic-bar at 35,50 rot 3 sig 2bb1263c9b
-inst redmod/pl/p2 Plas2 at 42,46 rot 0 sig 25c997d4e8
-inst redmod/pl/p2/b1 Beacon at 42,46 rot 0 sig 0ba690cc2a
-inst redmod/pl/p2/b2 Beacon at 42,50 rot 0 sig 0ba690cc2a
-inst redmod/pl/p2/m1 Chem recipe=plastic-bar at 47,46 rot 3 sig 2bb1263c9b
-inst redmod/pl/p2/m2 Chem recipe=plastic-bar at 47,50 rot 3 sig 2bb1263c9b
-inst redmod/rp RedPair at 54,5 rot 0 sig 98fa4ee138
-inst redmod/rp/red2/0 RedB at 66,27 rot 0 sig d060eded1e
-inst redmod/rp/red2/0/b1 Beacon at 66,27 rot 0 sig 0ba690cc2a
-inst redmod/rp/red2/0/b2 Beacon at 66,30 rot 0 sig 0ba690cc2a
-inst redmod/rp/red2/0/b3 Beacon at 66,33 rot 0 sig 0ba690cc2a
-inst redmod/rp/red2/0/c Asm3 recipe=copper-cable at 71,31 rot 0 sig 3bd947971b
-inst redmod/rp/red2/0/r1 Asm3 recipe=advanced-circuit at 71,27 rot 0 sig 36d44730b6
-inst redmod/rp/red2/0/r2 Asm3 recipe=advanced-circuit at 71,35 rot 0 sig 36d44730b6
-inst redmod/rp/red2/1 RedB at 66,16 rot 0 sig d67b7c6cca
-inst redmod/rp/red2/1/b1 Beacon at 66,16 rot 0 sig 0ba690cc2a
-inst redmod/rp/red2/1/b2 Beacon at 66,19 rot 0 sig 0ba690cc2a
-inst redmod/rp/red2/1/b3 Beacon at 66,22 rot 0 sig 0ba690cc2a
-inst redmod/rp/red2/1/c Asm3 recipe=copper-cable at 71,20 rot 0 sig 3bd947971b
-inst redmod/rp/red2/1/r1 Asm3 recipe=advanced-circuit at 71,16 rot 0 sig 36d44730b6
-inst redmod/rp/red2/1/r2 Asm3 recipe=advanced-circuit at 71,24 rot 0 sig 36d44730b6
-inst redmod/rp/red/0 RedB at 54,27 rot 0 sig a83c214a7e
-inst redmod/rp/red/0/b1 Beacon at 54,27 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/0/b2 Beacon at 54,30 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/0/b3 Beacon at 54,33 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/0/c Asm3 recipe=copper-cable at 59,31 rot 0 sig 3bd947971b
-inst redmod/rp/red/0/r1 Asm3 recipe=advanced-circuit at 59,27 rot 0 sig 36d44730b6
-inst redmod/rp/red/0/r2 Asm3 recipe=advanced-circuit at 59,35 rot 0 sig 36d44730b6
-inst redmod/rp/red/1 RedB at 54,16 rot 0 sig ef441c06e1
-inst redmod/rp/red/1/b1 Beacon at 54,16 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/1/b2 Beacon at 54,19 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/1/b3 Beacon at 54,22 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/1/c Asm3 recipe=copper-cable at 59,20 rot 0 sig 3bd947971b
-inst redmod/rp/red/1/r1 Asm3 recipe=advanced-circuit at 59,16 rot 0 sig 36d44730b6
-inst redmod/rp/red/1/r2 Asm3 recipe=advanced-circuit at 59,24 rot 0 sig 36d44730b6
-inst redmod/rp/red/2 RedB at 54,5 rot 0 sig 7f673b9f03
-inst redmod/rp/red/2/b1 Beacon at 54,5 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/2/b2 Beacon at 54,8 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/2/b3 Beacon at 54,11 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/2/c Asm3 recipe=copper-cable at 59,9 rot 0 sig 3bd947971b
-inst redmod/rp/red/2/r1 Asm3 recipe=advanced-circuit at 59,5 rot 0 sig 36d44730b6
-inst redmod/rp/red/2/r2 Asm3 recipe=advanced-circuit at 59,13 rot 0 sig 36d44730b6
+inst redmod RedMod origin 4,4 rot 0 sig 3c8f0fcb37
+inst redmod/cu2/0 FurnB ore=copper-ore plate=copper-plate origin 34,35 rot 0 sig 23db289926
+inst redmod/cu2/0/b Beacon origin 34,35 rot 0 sig 0ba690cc2a
+inst redmod/cu2/0/f EFurn recipe=copper-plate origin 39,35 rot 0 sig e4c86cf0dd
+inst redmod/cu2/1 FurnB ore=copper-ore plate=copper-plate origin 34,32 rot 0 sig 2bd20f26e5
+inst redmod/cu2/1/b Beacon origin 34,32 rot 0 sig 0ba690cc2a
+inst redmod/cu2/1/f EFurn recipe=copper-plate origin 39,32 rot 0 sig e4c86cf0dd
+inst redmod/cu2/2 FurnB ore=copper-ore plate=copper-plate origin 34,29 rot 0 sig 24d145b95f
+inst redmod/cu2/2/b Beacon origin 34,29 rot 0 sig 0ba690cc2a
+inst redmod/cu2/2/f EFurn recipe=copper-plate origin 39,29 rot 0 sig e4c86cf0dd
+inst redmod/cua/0 FurnB ore=copper-ore plate=copper-plate origin 4,35 rot 0 sig 70e1cb2139
+inst redmod/cua/0/b Beacon origin 4,35 rot 0 sig 0ba690cc2a
+inst redmod/cua/0/f EFurn recipe=copper-plate origin 9,35 rot 0 sig e4c86cf0dd
+inst redmod/cua/1 FurnB ore=copper-ore plate=copper-plate origin 4,32 rot 0 sig 6b80facd14
+inst redmod/cua/1/b Beacon origin 4,32 rot 0 sig 0ba690cc2a
+inst redmod/cua/1/f EFurn recipe=copper-plate origin 9,32 rot 0 sig e4c86cf0dd
+inst redmod/cua/2 FurnB ore=copper-ore plate=copper-plate origin 4,29 rot 0 sig 1b9a606936
+inst redmod/cua/2/b Beacon origin 4,29 rot 0 sig 0ba690cc2a
+inst redmod/cua/2/f EFurn recipe=copper-plate origin 9,29 rot 0 sig e4c86cf0dd
+inst redmod/cua/3 FurnB ore=copper-ore plate=copper-plate origin 4,26 rot 0 sig a269ebe929
+inst redmod/cua/3/b Beacon origin 4,26 rot 0 sig 0ba690cc2a
+inst redmod/cua/3/f EFurn recipe=copper-plate origin 9,26 rot 0 sig e4c86cf0dd
+inst redmod/cua/4 FurnB ore=copper-ore plate=copper-plate origin 4,23 rot 0 sig 1456f3750b
+inst redmod/cua/4/b Beacon origin 4,23 rot 0 sig 0ba690cc2a
+inst redmod/cua/4/f EFurn recipe=copper-plate origin 9,23 rot 0 sig e4c86cf0dd
+inst redmod/cur/0 FurnB ore=copper-ore plate=copper-plate origin 44,35 rot 0 sig 5783f8d125
+inst redmod/cur/0/b Beacon origin 44,35 rot 0 sig 0ba690cc2a
+inst redmod/cur/0/f EFurn recipe=copper-plate origin 49,35 rot 0 sig e4c86cf0dd
+inst redmod/cur/1 FurnB ore=copper-ore plate=copper-plate origin 44,32 rot 0 sig e55884cc88
+inst redmod/cur/1/b Beacon origin 44,32 rot 0 sig 0ba690cc2a
+inst redmod/cur/1/f EFurn recipe=copper-plate origin 49,32 rot 0 sig e4c86cf0dd
+inst redmod/cur/2 FurnB ore=copper-ore plate=copper-plate origin 44,29 rot 0 sig 29d765e3e3
+inst redmod/cur/2/b Beacon origin 44,29 rot 0 sig 0ba690cc2a
+inst redmod/cur/2/f EFurn recipe=copper-plate origin 49,29 rot 0 sig e4c86cf0dd
+inst redmod/fea/0 FurnB ore=iron-ore plate=iron-plate origin 14,35 rot 0 sig 0edd4c13ac
+inst redmod/fea/0/b Beacon origin 14,35 rot 0 sig 0ba690cc2a
+inst redmod/fea/0/f EFurn recipe=iron-plate origin 19,35 rot 0 sig e4c86cf0dd
+inst redmod/fea/1 FurnB ore=iron-ore plate=iron-plate origin 14,32 rot 0 sig 2175c03586
+inst redmod/fea/1/b Beacon origin 14,32 rot 0 sig 0ba690cc2a
+inst redmod/fea/1/f EFurn recipe=iron-plate origin 19,32 rot 0 sig e4c86cf0dd
+inst redmod/fea/2 FurnB ore=iron-ore plate=iron-plate origin 14,29 rot 0 sig f2e84cb94f
+inst redmod/fea/2/b Beacon origin 14,29 rot 0 sig 0ba690cc2a
+inst redmod/fea/2/f EFurn recipe=iron-plate origin 19,29 rot 0 sig e4c86cf0dd
+inst redmod/fea/3 FurnB ore=iron-ore plate=iron-plate origin 14,26 rot 0 sig b74062e8c8
+inst redmod/fea/3/b Beacon origin 14,26 rot 0 sig 0ba690cc2a
+inst redmod/fea/3/f EFurn recipe=iron-plate origin 19,26 rot 0 sig e4c86cf0dd
+inst redmod/ga/0 GreenB origin 24,31 rot 0 sig b763200279
+inst redmod/ga/0/b1 Beacon origin 24,31 rot 0 sig 0ba690cc2a
+inst redmod/ga/0/b2 Beacon origin 24,34 rot 0 sig 0ba690cc2a
+inst redmod/ga/0/c Asm3 recipe=copper-cable origin 29,31 rot 0 sig 3bd947971b
+inst redmod/ga/0/g Asm3 recipe=electronic-circuit origin 29,35 rot 0 sig 36d44730b6
+inst redmod/ga/1 GreenB origin 24,24 rot 0 sig 932013c656
+inst redmod/ga/1/b1 Beacon origin 24,24 rot 0 sig 0ba690cc2a
+inst redmod/ga/1/b2 Beacon origin 24,27 rot 0 sig 0ba690cc2a
+inst redmod/ga/1/c Asm3 recipe=copper-cable origin 29,24 rot 0 sig 3bd947971b
+inst redmod/ga/1/g Asm3 recipe=electronic-circuit origin 29,28 rot 0 sig 36d44730b6
+inst redmod/pl PlasPair origin 30,46 rot 0 sig f92edf7569
+inst redmod/pl/p1 Plas2 origin 30,46 rot 0 sig 6a2cc499f4
+inst redmod/pl/p1/b1 Beacon origin 30,46 rot 0 sig 0ba690cc2a
+inst redmod/pl/p1/b2 Beacon origin 30,50 rot 0 sig 0ba690cc2a
+inst redmod/pl/p1/m1 Chem recipe=plastic-bar origin 35,48 rot 3 sig 2bb1263c9b
+inst redmod/pl/p1/m2 Chem recipe=plastic-bar origin 35,52 rot 3 sig 2bb1263c9b
+inst redmod/pl/p2 Plas2 origin 42,46 rot 0 sig 25c997d4e8
+inst redmod/pl/p2/b1 Beacon origin 42,46 rot 0 sig 0ba690cc2a
+inst redmod/pl/p2/b2 Beacon origin 42,50 rot 0 sig 0ba690cc2a
+inst redmod/pl/p2/m1 Chem recipe=plastic-bar origin 47,48 rot 3 sig 2bb1263c9b
+inst redmod/pl/p2/m2 Chem recipe=plastic-bar origin 47,52 rot 3 sig 2bb1263c9b
+inst redmod/rp RedPair origin 54,5 rot 0 sig 98fa4ee138
+inst redmod/rp/red2/0 RedB origin 66,27 rot 0 sig d060eded1e
+inst redmod/rp/red2/0/b1 Beacon origin 66,27 rot 0 sig 0ba690cc2a
+inst redmod/rp/red2/0/b2 Beacon origin 66,30 rot 0 sig 0ba690cc2a
+inst redmod/rp/red2/0/b3 Beacon origin 66,33 rot 0 sig 0ba690cc2a
+inst redmod/rp/red2/0/c Asm3 recipe=copper-cable origin 71,31 rot 0 sig 3bd947971b
+inst redmod/rp/red2/0/r1 Asm3 recipe=advanced-circuit origin 71,27 rot 0 sig 36d44730b6
+inst redmod/rp/red2/0/r2 Asm3 recipe=advanced-circuit origin 71,35 rot 0 sig 36d44730b6
+inst redmod/rp/red2/1 RedB origin 66,16 rot 0 sig d67b7c6cca
+inst redmod/rp/red2/1/b1 Beacon origin 66,16 rot 0 sig 0ba690cc2a
+inst redmod/rp/red2/1/b2 Beacon origin 66,19 rot 0 sig 0ba690cc2a
+inst redmod/rp/red2/1/b3 Beacon origin 66,22 rot 0 sig 0ba690cc2a
+inst redmod/rp/red2/1/c Asm3 recipe=copper-cable origin 71,20 rot 0 sig 3bd947971b
+inst redmod/rp/red2/1/r1 Asm3 recipe=advanced-circuit origin 71,16 rot 0 sig 36d44730b6
+inst redmod/rp/red2/1/r2 Asm3 recipe=advanced-circuit origin 71,24 rot 0 sig 36d44730b6
+inst redmod/rp/red/0 RedB origin 54,27 rot 0 sig a83c214a7e
+inst redmod/rp/red/0/b1 Beacon origin 54,27 rot 0 sig 0ba690cc2a
+inst redmod/rp/red/0/b2 Beacon origin 54,30 rot 0 sig 0ba690cc2a
+inst redmod/rp/red/0/b3 Beacon origin 54,33 rot 0 sig 0ba690cc2a
+inst redmod/rp/red/0/c Asm3 recipe=copper-cable origin 59,31 rot 0 sig 3bd947971b
+inst redmod/rp/red/0/r1 Asm3 recipe=advanced-circuit origin 59,27 rot 0 sig 36d44730b6
+inst redmod/rp/red/0/r2 Asm3 recipe=advanced-circuit origin 59,35 rot 0 sig 36d44730b6
+inst redmod/rp/red/1 RedB origin 54,16 rot 0 sig ef441c06e1
+inst redmod/rp/red/1/b1 Beacon origin 54,16 rot 0 sig 0ba690cc2a
+inst redmod/rp/red/1/b2 Beacon origin 54,19 rot 0 sig 0ba690cc2a
+inst redmod/rp/red/1/b3 Beacon origin 54,22 rot 0 sig 0ba690cc2a
+inst redmod/rp/red/1/c Asm3 recipe=copper-cable origin 59,20 rot 0 sig 3bd947971b
+inst redmod/rp/red/1/r1 Asm3 recipe=advanced-circuit origin 59,16 rot 0 sig 36d44730b6
+inst redmod/rp/red/1/r2 Asm3 recipe=advanced-circuit origin 59,24 rot 0 sig 36d44730b6
+inst redmod/rp/red/2 RedB origin 54,5 rot 0 sig 7f673b9f03
+inst redmod/rp/red/2/b1 Beacon origin 54,5 rot 0 sig 0ba690cc2a
+inst redmod/rp/red/2/b2 Beacon origin 54,8 rot 0 sig 0ba690cc2a
+inst redmod/rp/red/2/b3 Beacon origin 54,11 rot 0 sig 0ba690cc2a
+inst redmod/rp/red/2/c Asm3 recipe=copper-cable origin 59,9 rot 0 sig 3bd947971b
+inst redmod/rp/red/2/r1 Asm3 recipe=advanced-circuit origin 59,5 rot 0 sig 36d44730b6
+inst redmod/rp/red/2/r2 Asm3 recipe=advanced-circuit origin 59,13 rot 0 sig 36d44730b6
 cover power power pole=medium-electric-pole
 port redmod.coal_in at 35,55 dir N lane R items coal
 port redmod.cu_in at 3,55 dir N lane LR items copper-ore|copper-ore

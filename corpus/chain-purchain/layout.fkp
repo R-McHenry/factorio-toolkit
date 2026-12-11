@@ -1,143 +1,143 @@
 fkp 2 factory design
 size 100x56
-inst purchain PurChain at 4,4 rot 0 sig e78e12b2d5
-inst purchain/fes/0 FurnB ore=iron-ore plate=iron-plate at 68,36 rot 0 sig 857fb36f6b
-inst purchain/fes/0/b Beacon at 68,36 rot 0 sig 0ba690cc2a
-inst purchain/fes/0/f EFurn recipe=iron-plate at 73,36 rot 0 sig e4c86cf0dd
-inst purchain/fes/1 FurnB ore=iron-ore plate=iron-plate at 68,33 rot 0 sig 533b07fb1b
-inst purchain/fes/1/b Beacon at 68,33 rot 0 sig 0ba690cc2a
-inst purchain/fes/1/f EFurn recipe=iron-plate at 73,33 rot 0 sig e4c86cf0dd
-inst purchain/p/0 Asm3B a=electric-furnace b=productivity-module c=rail out=production-science-pack recipe=production-science-pack at 89,35 rot 0 sig 6caa7c887a
-inst purchain/p/0/b Beacon at 89,35 rot 0 sig 0ba690cc2a
-inst purchain/p/0/u Asm3 recipe=production-science-pack at 94,35 rot 3 sig 36d44730b6
-inst purchain/p/1 Asm3B a=electric-furnace b=productivity-module c=rail out=production-science-pack recipe=production-science-pack at 89,31 rot 0 sig a81199330a
-inst purchain/p/1/b Beacon at 89,31 rot 0 sig 0ba690cc2a
-inst purchain/p/1/u Asm3 recipe=production-science-pack at 94,31 rot 3 sig 36d44730b6
-inst purchain/p/2 Asm3B a=electric-furnace b=productivity-module c=rail out=production-science-pack recipe=production-science-pack at 89,27 rot 0 sig 6c5f2ceedf
-inst purchain/p/2/b Beacon at 89,27 rot 0 sig 0ba690cc2a
-inst purchain/p/2/u Asm3 recipe=production-science-pack at 94,27 rot 3 sig 36d44730b6
-inst purchain/p/3 Asm3B a=electric-furnace b=productivity-module c=rail out=production-science-pack recipe=production-science-pack at 89,23 rot 0 sig 77c6f264f1
-inst purchain/p/3/b Beacon at 89,23 rot 0 sig 0ba690cc2a
-inst purchain/p/3/u Asm3 recipe=production-science-pack at 94,23 rot 3 sig 36d44730b6
-inst purchain/r1 RailLine at 4,4 rot 0 sig a61ead56c1
-inst purchain/r1/fe/0 FurnB ore=iron-ore plate=iron-plate at 4,36 rot 0 sig 70ee12f3c9
-inst purchain/r1/fe/0/b Beacon at 4,36 rot 0 sig 0ba690cc2a
-inst purchain/r1/fe/0/f EFurn recipe=iron-plate at 9,36 rot 0 sig e4c86cf0dd
-inst purchain/r1/fe/1 FurnB ore=iron-ore plate=iron-plate at 4,33 rot 0 sig 95bca3d7ca
-inst purchain/r1/fe/1/b Beacon at 4,33 rot 0 sig 0ba690cc2a
-inst purchain/r1/fe/1/f EFurn recipe=iron-plate at 9,33 rot 0 sig e4c86cf0dd
-inst purchain/r1/fe/2 FurnB ore=iron-ore plate=iron-plate at 4,30 rot 0 sig 90ba208683
-inst purchain/r1/fe/2/b Beacon at 4,30 rot 0 sig 0ba690cc2a
-inst purchain/r1/fe/2/f EFurn recipe=iron-plate at 9,30 rot 0 sig e4c86cf0dd
-inst purchain/r1/fe/3 FurnB ore=iron-ore plate=iron-plate at 4,27 rot 0 sig 83c3c259c2
-inst purchain/r1/fe/3/b Beacon at 4,27 rot 0 sig 0ba690cc2a
-inst purchain/r1/fe/3/f EFurn recipe=iron-plate at 9,27 rot 0 sig e4c86cf0dd
-inst purchain/r1/fe/4 FurnB ore=iron-ore plate=iron-plate at 4,24 rot 0 sig 5ed568cf96
-inst purchain/r1/fe/4/b Beacon at 4,24 rot 0 sig 0ba690cc2a
-inst purchain/r1/fe/4/f EFurn recipe=iron-plate at 9,24 rot 0 sig e4c86cf0dd
-inst purchain/r1/fe/5 FurnB ore=iron-ore plate=iron-plate at 4,21 rot 0 sig 170060d818
-inst purchain/r1/fe/5/b Beacon at 4,21 rot 0 sig 0ba690cc2a
-inst purchain/r1/fe/5/f EFurn recipe=iron-plate at 9,21 rot 0 sig e4c86cf0dd
-inst purchain/r1/fe/6 FurnB ore=iron-ore plate=iron-plate at 4,18 rot 0 sig fb79ab4a43
-inst purchain/r1/fe/6/b Beacon at 4,18 rot 0 sig 0ba690cc2a
-inst purchain/r1/fe/6/f EFurn recipe=iron-plate at 9,18 rot 0 sig e4c86cf0dd
-inst purchain/r1/fe/7 FurnB ore=iron-ore plate=iron-plate at 4,15 rot 0 sig cfeeee910c
-inst purchain/r1/fe/7/b Beacon at 4,15 rot 0 sig 0ba690cc2a
-inst purchain/r1/fe/7/f EFurn recipe=iron-plate at 9,15 rot 0 sig e4c86cf0dd
-inst purchain/r1/rail/0 Asm3B a=stone b=steel-plate c=iron-stick out=rail recipe=rail at 24,35 rot 0 sig 02e72d9b0b
-inst purchain/r1/rail/0/b Beacon at 24,35 rot 0 sig 0ba690cc2a
-inst purchain/r1/rail/0/u Asm3 recipe=rail at 29,35 rot 3 sig 36d44730b6
-inst purchain/r1/st/0 FurnB ore=iron-plate plate=steel-plate at 14,36 rot 0 sig 787b8b4ce3
-inst purchain/r1/st/0/b Beacon at 14,36 rot 0 sig 0ba690cc2a
-inst purchain/r1/st/0/f EFurn recipe=steel-plate at 19,36 rot 0 sig e4c86cf0dd
-inst purchain/r1/st/1 FurnB ore=iron-plate plate=steel-plate at 14,33 rot 0 sig 13bb70724f
-inst purchain/r1/st/1/b Beacon at 14,33 rot 0 sig 0ba690cc2a
-inst purchain/r1/st/1/f EFurn recipe=steel-plate at 19,33 rot 0 sig e4c86cf0dd
-inst purchain/r1/st/2 FurnB ore=iron-plate plate=steel-plate at 14,30 rot 0 sig c0c0387570
-inst purchain/r1/st/2/b Beacon at 14,30 rot 0 sig 0ba690cc2a
-inst purchain/r1/st/2/f EFurn recipe=steel-plate at 19,30 rot 0 sig e4c86cf0dd
-inst purchain/r1/st/3 FurnB ore=iron-plate plate=steel-plate at 14,27 rot 0 sig bb1deb87aa
-inst purchain/r1/st/3/b Beacon at 14,27 rot 0 sig 0ba690cc2a
-inst purchain/r1/st/3/f EFurn recipe=steel-plate at 19,27 rot 0 sig e4c86cf0dd
-inst purchain/r1/st/4 FurnB ore=iron-plate plate=steel-plate at 14,24 rot 0 sig cab7eae7b9
-inst purchain/r1/st/4/b Beacon at 14,24 rot 0 sig 0ba690cc2a
-inst purchain/r1/st/4/f EFurn recipe=steel-plate at 19,24 rot 0 sig e4c86cf0dd
-inst purchain/r1/st/5 FurnB ore=iron-plate plate=steel-plate at 14,21 rot 0 sig c7dd602da5
-inst purchain/r1/st/5/b Beacon at 14,21 rot 0 sig 0ba690cc2a
-inst purchain/r1/st/5/f EFurn recipe=steel-plate at 19,21 rot 0 sig e4c86cf0dd
-inst purchain/r1/st/6 FurnB ore=iron-plate plate=steel-plate at 14,18 rot 0 sig 5dea908e3c
-inst purchain/r1/st/6/b Beacon at 14,18 rot 0 sig 0ba690cc2a
-inst purchain/r1/st/6/f EFurn recipe=steel-plate at 19,18 rot 0 sig e4c86cf0dd
-inst purchain/r1/st/7 FurnB ore=iron-plate plate=steel-plate at 14,15 rot 0 sig 2a036af610
-inst purchain/r1/st/7/b Beacon at 14,15 rot 0 sig 0ba690cc2a
-inst purchain/r1/st/7/f EFurn recipe=steel-plate at 19,15 rot 0 sig e4c86cf0dd
-inst purchain/r1/st/8 FurnB ore=iron-plate plate=steel-plate at 14,12 rot 0 sig b2bae2082a
-inst purchain/r1/st/8/b Beacon at 14,12 rot 0 sig 0ba690cc2a
-inst purchain/r1/st/8/f EFurn recipe=steel-plate at 19,12 rot 0 sig e4c86cf0dd
-inst purchain/r1/st/9 FurnB ore=iron-plate plate=steel-plate at 14,9 rot 0 sig f3fb04155b
-inst purchain/r1/st/9/b Beacon at 14,9 rot 0 sig 0ba690cc2a
-inst purchain/r1/st/9/f EFurn recipe=steel-plate at 19,9 rot 0 sig e4c86cf0dd
-inst purchain/r2 RailLine at 36,4 rot 0 sig f5c360aad4
-inst purchain/r2/fe/0 FurnB ore=iron-ore plate=iron-plate at 36,36 rot 0 sig 8deae8f98a
-inst purchain/r2/fe/0/b Beacon at 36,36 rot 0 sig 0ba690cc2a
-inst purchain/r2/fe/0/f EFurn recipe=iron-plate at 41,36 rot 0 sig e4c86cf0dd
-inst purchain/r2/fe/1 FurnB ore=iron-ore plate=iron-plate at 36,33 rot 0 sig d0e0456cd1
-inst purchain/r2/fe/1/b Beacon at 36,33 rot 0 sig 0ba690cc2a
-inst purchain/r2/fe/1/f EFurn recipe=iron-plate at 41,33 rot 0 sig e4c86cf0dd
-inst purchain/r2/fe/2 FurnB ore=iron-ore plate=iron-plate at 36,30 rot 0 sig 8cad591467
-inst purchain/r2/fe/2/b Beacon at 36,30 rot 0 sig 0ba690cc2a
-inst purchain/r2/fe/2/f EFurn recipe=iron-plate at 41,30 rot 0 sig e4c86cf0dd
-inst purchain/r2/fe/3 FurnB ore=iron-ore plate=iron-plate at 36,27 rot 0 sig c0d7720958
-inst purchain/r2/fe/3/b Beacon at 36,27 rot 0 sig 0ba690cc2a
-inst purchain/r2/fe/3/f EFurn recipe=iron-plate at 41,27 rot 0 sig e4c86cf0dd
-inst purchain/r2/fe/4 FurnB ore=iron-ore plate=iron-plate at 36,24 rot 0 sig d9e6a79013
-inst purchain/r2/fe/4/b Beacon at 36,24 rot 0 sig 0ba690cc2a
-inst purchain/r2/fe/4/f EFurn recipe=iron-plate at 41,24 rot 0 sig e4c86cf0dd
-inst purchain/r2/fe/5 FurnB ore=iron-ore plate=iron-plate at 36,21 rot 0 sig 64a72aca82
-inst purchain/r2/fe/5/b Beacon at 36,21 rot 0 sig 0ba690cc2a
-inst purchain/r2/fe/5/f EFurn recipe=iron-plate at 41,21 rot 0 sig e4c86cf0dd
-inst purchain/r2/fe/6 FurnB ore=iron-ore plate=iron-plate at 36,18 rot 0 sig 5de594d3c9
-inst purchain/r2/fe/6/b Beacon at 36,18 rot 0 sig 0ba690cc2a
-inst purchain/r2/fe/6/f EFurn recipe=iron-plate at 41,18 rot 0 sig e4c86cf0dd
-inst purchain/r2/fe/7 FurnB ore=iron-ore plate=iron-plate at 36,15 rot 0 sig 232cec960e
-inst purchain/r2/fe/7/b Beacon at 36,15 rot 0 sig 0ba690cc2a
-inst purchain/r2/fe/7/f EFurn recipe=iron-plate at 41,15 rot 0 sig e4c86cf0dd
-inst purchain/r2/rail/0 Asm3B a=stone b=steel-plate c=iron-stick out=rail recipe=rail at 56,35 rot 0 sig 6b59bf03ce
-inst purchain/r2/rail/0/b Beacon at 56,35 rot 0 sig 0ba690cc2a
-inst purchain/r2/rail/0/u Asm3 recipe=rail at 61,35 rot 3 sig 36d44730b6
-inst purchain/r2/st/0 FurnB ore=iron-plate plate=steel-plate at 46,36 rot 0 sig 5884e4b5b3
-inst purchain/r2/st/0/b Beacon at 46,36 rot 0 sig 0ba690cc2a
-inst purchain/r2/st/0/f EFurn recipe=steel-plate at 51,36 rot 0 sig e4c86cf0dd
-inst purchain/r2/st/1 FurnB ore=iron-plate plate=steel-plate at 46,33 rot 0 sig 0fda623875
-inst purchain/r2/st/1/b Beacon at 46,33 rot 0 sig 0ba690cc2a
-inst purchain/r2/st/1/f EFurn recipe=steel-plate at 51,33 rot 0 sig e4c86cf0dd
-inst purchain/r2/st/2 FurnB ore=iron-plate plate=steel-plate at 46,30 rot 0 sig 2d9e9131e1
-inst purchain/r2/st/2/b Beacon at 46,30 rot 0 sig 0ba690cc2a
-inst purchain/r2/st/2/f EFurn recipe=steel-plate at 51,30 rot 0 sig e4c86cf0dd
-inst purchain/r2/st/3 FurnB ore=iron-plate plate=steel-plate at 46,27 rot 0 sig ed2abad86e
-inst purchain/r2/st/3/b Beacon at 46,27 rot 0 sig 0ba690cc2a
-inst purchain/r2/st/3/f EFurn recipe=steel-plate at 51,27 rot 0 sig e4c86cf0dd
-inst purchain/r2/st/4 FurnB ore=iron-plate plate=steel-plate at 46,24 rot 0 sig 1f5e95da5f
-inst purchain/r2/st/4/b Beacon at 46,24 rot 0 sig 0ba690cc2a
-inst purchain/r2/st/4/f EFurn recipe=steel-plate at 51,24 rot 0 sig e4c86cf0dd
-inst purchain/r2/st/5 FurnB ore=iron-plate plate=steel-plate at 46,21 rot 0 sig 18f46f52e5
-inst purchain/r2/st/5/b Beacon at 46,21 rot 0 sig 0ba690cc2a
-inst purchain/r2/st/5/f EFurn recipe=steel-plate at 51,21 rot 0 sig e4c86cf0dd
-inst purchain/r2/st/6 FurnB ore=iron-plate plate=steel-plate at 46,18 rot 0 sig a810b65340
-inst purchain/r2/st/6/b Beacon at 46,18 rot 0 sig 0ba690cc2a
-inst purchain/r2/st/6/f EFurn recipe=steel-plate at 51,18 rot 0 sig e4c86cf0dd
-inst purchain/r2/st/7 FurnB ore=iron-plate plate=steel-plate at 46,15 rot 0 sig 1a6fe15480
-inst purchain/r2/st/7/b Beacon at 46,15 rot 0 sig 0ba690cc2a
-inst purchain/r2/st/7/f EFurn recipe=steel-plate at 51,15 rot 0 sig e4c86cf0dd
-inst purchain/r2/st/8 FurnB ore=iron-plate plate=steel-plate at 46,12 rot 0 sig 644cd1728f
-inst purchain/r2/st/8/b Beacon at 46,12 rot 0 sig 0ba690cc2a
-inst purchain/r2/st/8/f EFurn recipe=steel-plate at 51,12 rot 0 sig e4c86cf0dd
-inst purchain/r2/st/9 FurnB ore=iron-plate plate=steel-plate at 46,9 rot 0 sig 6f399e6323
-inst purchain/r2/st/9/b Beacon at 46,9 rot 0 sig 0ba690cc2a
-inst purchain/r2/st/9/f EFurn recipe=steel-plate at 51,9 rot 0 sig e4c86cf0dd
-inst purchain/stick/0 Asm1B a=iron-plate out=iron-stick recipe=iron-stick at 78,35 rot 0 sig addc12f054
-inst purchain/stick/0/b Beacon at 78,35 rot 0 sig 0ba690cc2a
-inst purchain/stick/0/u Asm3 recipe=iron-stick at 83,35 rot 3 sig 3bd947971b
+inst purchain PurChain origin 4,4 rot 0 sig e78e12b2d5
+inst purchain/fes/0 FurnB ore=iron-ore plate=iron-plate origin 68,36 rot 0 sig 857fb36f6b
+inst purchain/fes/0/b Beacon origin 68,36 rot 0 sig 0ba690cc2a
+inst purchain/fes/0/f EFurn recipe=iron-plate origin 73,36 rot 0 sig e4c86cf0dd
+inst purchain/fes/1 FurnB ore=iron-ore plate=iron-plate origin 68,33 rot 0 sig 533b07fb1b
+inst purchain/fes/1/b Beacon origin 68,33 rot 0 sig 0ba690cc2a
+inst purchain/fes/1/f EFurn recipe=iron-plate origin 73,33 rot 0 sig e4c86cf0dd
+inst purchain/p/0 Asm3B a=electric-furnace b=productivity-module c=rail out=production-science-pack recipe=production-science-pack origin 89,35 rot 0 sig 6caa7c887a
+inst purchain/p/0/b Beacon origin 89,35 rot 0 sig 0ba690cc2a
+inst purchain/p/0/u Asm3 recipe=production-science-pack origin 94,37 rot 3 sig 36d44730b6
+inst purchain/p/1 Asm3B a=electric-furnace b=productivity-module c=rail out=production-science-pack recipe=production-science-pack origin 89,31 rot 0 sig a81199330a
+inst purchain/p/1/b Beacon origin 89,31 rot 0 sig 0ba690cc2a
+inst purchain/p/1/u Asm3 recipe=production-science-pack origin 94,33 rot 3 sig 36d44730b6
+inst purchain/p/2 Asm3B a=electric-furnace b=productivity-module c=rail out=production-science-pack recipe=production-science-pack origin 89,27 rot 0 sig 6c5f2ceedf
+inst purchain/p/2/b Beacon origin 89,27 rot 0 sig 0ba690cc2a
+inst purchain/p/2/u Asm3 recipe=production-science-pack origin 94,29 rot 3 sig 36d44730b6
+inst purchain/p/3 Asm3B a=electric-furnace b=productivity-module c=rail out=production-science-pack recipe=production-science-pack origin 89,23 rot 0 sig 77c6f264f1
+inst purchain/p/3/b Beacon origin 89,23 rot 0 sig 0ba690cc2a
+inst purchain/p/3/u Asm3 recipe=production-science-pack origin 94,25 rot 3 sig 36d44730b6
+inst purchain/r1 RailLine origin 4,4 rot 0 sig a61ead56c1
+inst purchain/r1/fe/0 FurnB ore=iron-ore plate=iron-plate origin 4,36 rot 0 sig 70ee12f3c9
+inst purchain/r1/fe/0/b Beacon origin 4,36 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/0/f EFurn recipe=iron-plate origin 9,36 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/1 FurnB ore=iron-ore plate=iron-plate origin 4,33 rot 0 sig 95bca3d7ca
+inst purchain/r1/fe/1/b Beacon origin 4,33 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/1/f EFurn recipe=iron-plate origin 9,33 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/2 FurnB ore=iron-ore plate=iron-plate origin 4,30 rot 0 sig 90ba208683
+inst purchain/r1/fe/2/b Beacon origin 4,30 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/2/f EFurn recipe=iron-plate origin 9,30 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/3 FurnB ore=iron-ore plate=iron-plate origin 4,27 rot 0 sig 83c3c259c2
+inst purchain/r1/fe/3/b Beacon origin 4,27 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/3/f EFurn recipe=iron-plate origin 9,27 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/4 FurnB ore=iron-ore plate=iron-plate origin 4,24 rot 0 sig 5ed568cf96
+inst purchain/r1/fe/4/b Beacon origin 4,24 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/4/f EFurn recipe=iron-plate origin 9,24 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/5 FurnB ore=iron-ore plate=iron-plate origin 4,21 rot 0 sig 170060d818
+inst purchain/r1/fe/5/b Beacon origin 4,21 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/5/f EFurn recipe=iron-plate origin 9,21 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/6 FurnB ore=iron-ore plate=iron-plate origin 4,18 rot 0 sig fb79ab4a43
+inst purchain/r1/fe/6/b Beacon origin 4,18 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/6/f EFurn recipe=iron-plate origin 9,18 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/7 FurnB ore=iron-ore plate=iron-plate origin 4,15 rot 0 sig cfeeee910c
+inst purchain/r1/fe/7/b Beacon origin 4,15 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/7/f EFurn recipe=iron-plate origin 9,15 rot 0 sig e4c86cf0dd
+inst purchain/r1/rail/0 Asm3B a=stone b=steel-plate c=iron-stick out=rail recipe=rail origin 24,35 rot 0 sig 02e72d9b0b
+inst purchain/r1/rail/0/b Beacon origin 24,35 rot 0 sig 0ba690cc2a
+inst purchain/r1/rail/0/u Asm3 recipe=rail origin 29,37 rot 3 sig 36d44730b6
+inst purchain/r1/st/0 FurnB ore=iron-plate plate=steel-plate origin 14,36 rot 0 sig 787b8b4ce3
+inst purchain/r1/st/0/b Beacon origin 14,36 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/0/f EFurn recipe=steel-plate origin 19,36 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/1 FurnB ore=iron-plate plate=steel-plate origin 14,33 rot 0 sig 13bb70724f
+inst purchain/r1/st/1/b Beacon origin 14,33 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/1/f EFurn recipe=steel-plate origin 19,33 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/2 FurnB ore=iron-plate plate=steel-plate origin 14,30 rot 0 sig c0c0387570
+inst purchain/r1/st/2/b Beacon origin 14,30 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/2/f EFurn recipe=steel-plate origin 19,30 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/3 FurnB ore=iron-plate plate=steel-plate origin 14,27 rot 0 sig bb1deb87aa
+inst purchain/r1/st/3/b Beacon origin 14,27 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/3/f EFurn recipe=steel-plate origin 19,27 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/4 FurnB ore=iron-plate plate=steel-plate origin 14,24 rot 0 sig cab7eae7b9
+inst purchain/r1/st/4/b Beacon origin 14,24 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/4/f EFurn recipe=steel-plate origin 19,24 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/5 FurnB ore=iron-plate plate=steel-plate origin 14,21 rot 0 sig c7dd602da5
+inst purchain/r1/st/5/b Beacon origin 14,21 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/5/f EFurn recipe=steel-plate origin 19,21 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/6 FurnB ore=iron-plate plate=steel-plate origin 14,18 rot 0 sig 5dea908e3c
+inst purchain/r1/st/6/b Beacon origin 14,18 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/6/f EFurn recipe=steel-plate origin 19,18 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/7 FurnB ore=iron-plate plate=steel-plate origin 14,15 rot 0 sig 2a036af610
+inst purchain/r1/st/7/b Beacon origin 14,15 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/7/f EFurn recipe=steel-plate origin 19,15 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/8 FurnB ore=iron-plate plate=steel-plate origin 14,12 rot 0 sig b2bae2082a
+inst purchain/r1/st/8/b Beacon origin 14,12 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/8/f EFurn recipe=steel-plate origin 19,12 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/9 FurnB ore=iron-plate plate=steel-plate origin 14,9 rot 0 sig f3fb04155b
+inst purchain/r1/st/9/b Beacon origin 14,9 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/9/f EFurn recipe=steel-plate origin 19,9 rot 0 sig e4c86cf0dd
+inst purchain/r2 RailLine origin 36,4 rot 0 sig f5c360aad4
+inst purchain/r2/fe/0 FurnB ore=iron-ore plate=iron-plate origin 36,36 rot 0 sig 8deae8f98a
+inst purchain/r2/fe/0/b Beacon origin 36,36 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/0/f EFurn recipe=iron-plate origin 41,36 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/1 FurnB ore=iron-ore plate=iron-plate origin 36,33 rot 0 sig d0e0456cd1
+inst purchain/r2/fe/1/b Beacon origin 36,33 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/1/f EFurn recipe=iron-plate origin 41,33 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/2 FurnB ore=iron-ore plate=iron-plate origin 36,30 rot 0 sig 8cad591467
+inst purchain/r2/fe/2/b Beacon origin 36,30 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/2/f EFurn recipe=iron-plate origin 41,30 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/3 FurnB ore=iron-ore plate=iron-plate origin 36,27 rot 0 sig c0d7720958
+inst purchain/r2/fe/3/b Beacon origin 36,27 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/3/f EFurn recipe=iron-plate origin 41,27 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/4 FurnB ore=iron-ore plate=iron-plate origin 36,24 rot 0 sig d9e6a79013
+inst purchain/r2/fe/4/b Beacon origin 36,24 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/4/f EFurn recipe=iron-plate origin 41,24 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/5 FurnB ore=iron-ore plate=iron-plate origin 36,21 rot 0 sig 64a72aca82
+inst purchain/r2/fe/5/b Beacon origin 36,21 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/5/f EFurn recipe=iron-plate origin 41,21 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/6 FurnB ore=iron-ore plate=iron-plate origin 36,18 rot 0 sig 5de594d3c9
+inst purchain/r2/fe/6/b Beacon origin 36,18 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/6/f EFurn recipe=iron-plate origin 41,18 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/7 FurnB ore=iron-ore plate=iron-plate origin 36,15 rot 0 sig 232cec960e
+inst purchain/r2/fe/7/b Beacon origin 36,15 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/7/f EFurn recipe=iron-plate origin 41,15 rot 0 sig e4c86cf0dd
+inst purchain/r2/rail/0 Asm3B a=stone b=steel-plate c=iron-stick out=rail recipe=rail origin 56,35 rot 0 sig 6b59bf03ce
+inst purchain/r2/rail/0/b Beacon origin 56,35 rot 0 sig 0ba690cc2a
+inst purchain/r2/rail/0/u Asm3 recipe=rail origin 61,37 rot 3 sig 36d44730b6
+inst purchain/r2/st/0 FurnB ore=iron-plate plate=steel-plate origin 46,36 rot 0 sig 5884e4b5b3
+inst purchain/r2/st/0/b Beacon origin 46,36 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/0/f EFurn recipe=steel-plate origin 51,36 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/1 FurnB ore=iron-plate plate=steel-plate origin 46,33 rot 0 sig 0fda623875
+inst purchain/r2/st/1/b Beacon origin 46,33 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/1/f EFurn recipe=steel-plate origin 51,33 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/2 FurnB ore=iron-plate plate=steel-plate origin 46,30 rot 0 sig 2d9e9131e1
+inst purchain/r2/st/2/b Beacon origin 46,30 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/2/f EFurn recipe=steel-plate origin 51,30 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/3 FurnB ore=iron-plate plate=steel-plate origin 46,27 rot 0 sig ed2abad86e
+inst purchain/r2/st/3/b Beacon origin 46,27 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/3/f EFurn recipe=steel-plate origin 51,27 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/4 FurnB ore=iron-plate plate=steel-plate origin 46,24 rot 0 sig 1f5e95da5f
+inst purchain/r2/st/4/b Beacon origin 46,24 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/4/f EFurn recipe=steel-plate origin 51,24 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/5 FurnB ore=iron-plate plate=steel-plate origin 46,21 rot 0 sig 18f46f52e5
+inst purchain/r2/st/5/b Beacon origin 46,21 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/5/f EFurn recipe=steel-plate origin 51,21 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/6 FurnB ore=iron-plate plate=steel-plate origin 46,18 rot 0 sig a810b65340
+inst purchain/r2/st/6/b Beacon origin 46,18 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/6/f EFurn recipe=steel-plate origin 51,18 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/7 FurnB ore=iron-plate plate=steel-plate origin 46,15 rot 0 sig 1a6fe15480
+inst purchain/r2/st/7/b Beacon origin 46,15 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/7/f EFurn recipe=steel-plate origin 51,15 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/8 FurnB ore=iron-plate plate=steel-plate origin 46,12 rot 0 sig 644cd1728f
+inst purchain/r2/st/8/b Beacon origin 46,12 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/8/f EFurn recipe=steel-plate origin 51,12 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/9 FurnB ore=iron-plate plate=steel-plate origin 46,9 rot 0 sig 6f399e6323
+inst purchain/r2/st/9/b Beacon origin 46,9 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/9/f EFurn recipe=steel-plate origin 51,9 rot 0 sig e4c86cf0dd
+inst purchain/stick/0 Asm1B a=iron-plate out=iron-stick recipe=iron-stick origin 78,35 rot 0 sig addc12f054
+inst purchain/stick/0/b Beacon origin 78,35 rot 0 sig 0ba690cc2a
+inst purchain/stick/0/u Asm3 recipe=iron-stick origin 83,37 rot 3 sig 3bd947971b
 cover power power pole=medium-electric-pole
 port purchain.electric_furnace_in at 88,51 dir N lane R items electric-furnace
 port purchain.fe_in at 3,51 dir N lane LR items iron-ore|iron-ore

@@ -1,19 +1,19 @@
 fkp 2 factory redgreen
 size 46x43
-inst belts AsmRow n=1 recipe=transport-belt at 33,18 rot 0 sig e6f60ed720
-inst cable AsmRow n=4 recipe=copper-cable at 11,18 rot 0 sig 163e6b8f8e
-inst circ AsmRow n=2 recipe=electronic-circuit at 25,18 rot 0 sig 21eeca3274
-inst coal_copper MinerRow n=1 resource=coal at 30,0 rot 1 sig 0a83a4ac77
-inst coal_iron MinerRow n=2 resource=coal at 17,0 rot 0 sig b0ea8d723c
-inst copper_mine MinerRow n=4 resource=copper-ore at 22,0 rot 0 sig bec8ef10dd
-inst copper_smelt SmelterRow n=6 recipe=copper-plate at 34,9 rot 0 sig e01e34065c
-inst gears AsmRow n=3 recipe=iron-gear-wheel at 0,18 rot 0 sig 23368a15ae
-inst green AsmRow n=6 recipe=logistic-science-pack at 17,28 rot 0 sig d2e82b55c3
-inst ins AsmRow n=1 recipe=inserter at 38,18 rot 0 sig f46075d5b5
-inst iron_mine MinerRow n=10 resource=iron-ore at 0,0 rot 0 sig e784419b62
-inst iron_smelt SmelterRow n=16 recipe=iron-plate at 0,9 rot 0 sig 4e68ed1930
-inst labs LabRow n=10 at 0,38 rot 0 sig 3cd01631d1
-inst red AsmRow n=5 recipe=automation-science-pack at 0,28 rot 0 sig fb21683cba
+inst belts AsmRow n=1 recipe=transport-belt origin 33,18 rot 0 sig e6f60ed720
+inst cable AsmRow n=4 recipe=copper-cable origin 11,18 rot 0 sig 163e6b8f8e
+inst circ AsmRow n=2 recipe=electronic-circuit origin 25,18 rot 0 sig 21eeca3274
+inst coal_copper MinerRow n=1 resource=coal origin 33,0 rot 1 sig 0a83a4ac77
+inst coal_iron MinerRow n=2 resource=coal origin 17,0 rot 0 sig b0ea8d723c
+inst copper_mine MinerRow n=4 resource=copper-ore origin 22,0 rot 0 sig bec8ef10dd
+inst copper_smelt SmelterRow n=6 recipe=copper-plate origin 34,9 rot 0 sig e01e34065c
+inst gears AsmRow n=3 recipe=iron-gear-wheel origin 0,18 rot 0 sig 23368a15ae
+inst green AsmRow n=6 recipe=logistic-science-pack origin 17,28 rot 0 sig d2e82b55c3
+inst ins AsmRow n=1 recipe=inserter origin 38,18 rot 0 sig f46075d5b5
+inst iron_mine MinerRow n=10 resource=iron-ore origin 0,0 rot 0 sig e784419b62
+inst iron_smelt SmelterRow n=16 recipe=iron-plate origin 0,9 rot 0 sig 4e68ed1930
+inst labs LabRow n=10 origin 0,38 rot 0 sig 3cd01631d1
+inst red AsmRow n=5 recipe=automation-science-pack origin 0,28 rot 0 sig fb21683cba
 e belts/f0 fast-inserter 33,20 N net=iron
 e belts/in1b0 transport-belt 33,19 E net=iron
 e belts/in1b1 transport-belt 34,19 E net=iron

@@ -1,7 +1,7 @@
 fkp 2 surface lab
 cover bridge power pole=medium-electric-pole
-plot steam at 780,452 rot 0 size 20x24 module=steam
-plot sulfur at 810,455 rot 0 size 20x16 module=sulfur
+plot steam origin 780,452 rot 0 size 20x24 module=steam
+plot sulfur origin 810,455 rot 0 size 20x16 module=sulfur
 claim lake-steam box 774,464 779,474 "water for the steam pump (lab: set_tiles)"
 claim lake-sulfur box 820,448 828,454 "water for the sulfur pump (lab: set_tiles)"
 e bridge/p0 medium-electric-pole 792,447

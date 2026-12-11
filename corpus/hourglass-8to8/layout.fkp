@@ -1,21 +1,21 @@
 fkp 2 factory design
 size 29x23
-inst c0 Chest provider=true rate=0.8 at 28,8 rot 0 sig c724e6c441
-inst c1 Chest provider=true rate=0.8 at 28,10 rot 0 sig c724e6c441
-inst c2 Chest provider=true rate=0.8 at 28,12 rot 0 sig c724e6c441
-inst c3 Chest provider=true rate=0.8 at 28,14 rot 0 sig c724e6c441
-inst c4 Chest provider=true rate=0.8 at 28,16 rot 0 sig c724e6c441
-inst c5 Chest provider=true rate=0.8 at 28,18 rot 0 sig c724e6c441
-inst c6 Chest provider=true rate=0.8 at 28,20 rot 0 sig c724e6c441
-inst c7 Chest provider=true rate=0.8 at 28,22 rot 0 sig c724e6c441
-inst p0 Chest item=iron-plate rate=0.8 requester=true at 8,8 rot 0 sig 61565a40ca
-inst p1 Chest item=iron-plate rate=0.8 requester=true at 8,10 rot 0 sig 61565a40ca
-inst p2 Chest item=iron-plate rate=0.8 requester=true at 8,12 rot 0 sig 61565a40ca
-inst p3 Chest item=iron-plate rate=0.8 requester=true at 8,14 rot 0 sig 61565a40ca
-inst p4 Chest item=iron-plate rate=0.8 requester=true at 8,16 rot 0 sig 61565a40ca
-inst p5 Chest item=iron-plate rate=0.8 requester=true at 8,18 rot 0 sig 61565a40ca
-inst p6 Chest item=iron-plate rate=0.8 requester=true at 8,20 rot 0 sig 61565a40ca
-inst p7 Chest item=iron-plate rate=0.8 requester=true at 8,22 rot 0 sig 61565a40ca
+inst c0 Chest provider=true rate=0.8 origin 28,8 rot 0 sig c724e6c441
+inst c1 Chest provider=true rate=0.8 origin 28,10 rot 0 sig c724e6c441
+inst c2 Chest provider=true rate=0.8 origin 28,12 rot 0 sig c724e6c441
+inst c3 Chest provider=true rate=0.8 origin 28,14 rot 0 sig c724e6c441
+inst c4 Chest provider=true rate=0.8 origin 28,16 rot 0 sig c724e6c441
+inst c5 Chest provider=true rate=0.8 origin 28,18 rot 0 sig c724e6c441
+inst c6 Chest provider=true rate=0.8 origin 28,20 rot 0 sig c724e6c441
+inst c7 Chest provider=true rate=0.8 origin 28,22 rot 0 sig c724e6c441
+inst p0 Chest item=iron-plate rate=0.8 requester=true origin 8,8 rot 0 sig 61565a40ca
+inst p1 Chest item=iron-plate rate=0.8 requester=true origin 8,10 rot 0 sig 61565a40ca
+inst p2 Chest item=iron-plate rate=0.8 requester=true origin 8,12 rot 0 sig 61565a40ca
+inst p3 Chest item=iron-plate rate=0.8 requester=true origin 8,14 rot 0 sig 61565a40ca
+inst p4 Chest item=iron-plate rate=0.8 requester=true origin 8,16 rot 0 sig 61565a40ca
+inst p5 Chest item=iron-plate rate=0.8 requester=true origin 8,18 rot 0 sig 61565a40ca
+inst p6 Chest item=iron-plate rate=0.8 requester=true origin 8,20 rot 0 sig 61565a40ca
+inst p7 Chest item=iron-plate rate=0.8 requester=true origin 8,22 rot 0 sig 61565a40ca
 cover power power pole=medium-electric-pole
 e c0/c0 passive-provider-chest 28,8 rate=0.8 role=provider
 e c1/c0 passive-provider-chest 28,10 rate=0.8 role=provider

@@ -1,13 +1,13 @@
 fkp 2 factory design
 size 27x49
-inst box1 Chest provider=true rate=2.5 at 12,48 rot 0 sig c724e6c441
-inst box2 Chest provider=true rate=2.5 at 14,48 rot 0 sig c724e6c441
-inst box3 Chest provider=true rate=2.5 at 16,48 rot 0 sig c724e6c441
-inst coal1 Chest item=coal rate=0.54 requester=true at 26,40 rot 0 sig 61565a40ca
-inst ore1 Chest item=iron-ore rate=2.5 requester=true at 4,48 rot 0 sig 61565a40ca
-inst ore2 Chest item=iron-ore rate=2.5 requester=true at 6,48 rot 0 sig 61565a40ca
-inst ore3 Chest item=iron-ore rate=2.5 requester=true at 8,48 rot 0 sig 61565a40ca
-inst smelt SmelterArray n=24 recipe=iron-plate at 6,12 rot 0 sig 864f56f29d
+inst box1 Chest provider=true rate=2.5 origin 12,48 rot 0 sig c724e6c441
+inst box2 Chest provider=true rate=2.5 origin 14,48 rot 0 sig c724e6c441
+inst box3 Chest provider=true rate=2.5 origin 16,48 rot 0 sig c724e6c441
+inst coal1 Chest item=coal rate=0.54 requester=true origin 26,40 rot 0 sig 61565a40ca
+inst ore1 Chest item=iron-ore rate=2.5 requester=true origin 4,48 rot 0 sig 61565a40ca
+inst ore2 Chest item=iron-ore rate=2.5 requester=true origin 6,48 rot 0 sig 61565a40ca
+inst ore3 Chest item=iron-ore rate=2.5 requester=true origin 8,48 rot 0 sig 61565a40ca
+inst smelt SmelterArray n=24 recipe=iron-plate origin 6,12 rot 0 sig 864f56f29d
 cover power power pole=medium-electric-pole
 e box1/c0 passive-provider-chest 12,48 rate=2.5 role=provider
 e box2/c0 passive-provider-chest 14,48 rate=2.5 role=provider

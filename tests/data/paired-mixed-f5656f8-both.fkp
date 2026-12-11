@@ -1,14 +1,14 @@
 fkp 2 factory t
 size 34x17
-inst fc Chest infinity=true item=copper-cable rate=2 at 2,14 rot 0 sig ac4b6b0f98
-inst fg Chest infinity=true item=iron-gear-wheel rate=2 at 2,10 rot 0 sig ac4b6b0f98
-inst th/0 Through at 10,4 rot 0 sig f3ab828db8
-inst th/0/c_dn Chest infinity=true item=copper-cable rate=1 at 18,13 rot 0 sig ac4b6b0f98
-inst th/0/c_up Chest infinity=true item=copper-cable rate=1 at 18,7 rot 0 sig ac4b6b0f98
-inst th/0/g_dn Chest infinity=true item=iron-gear-wheel rate=1 at 14,13 rot 0 sig ac4b6b0f98
-inst th/0/g_up Chest infinity=true item=iron-gear-wheel rate=1 at 14,7 rot 0 sig ac4b6b0f98
-inst th/0/t_c Chest hold=true plain=true at 24,13 rot 0 sig c583941b9f
-inst th/0/t_g Chest hold=true plain=true at 24,7 rot 0 sig c583941b9f
+inst fc Chest infinity=true item=copper-cable rate=2 origin 2,14 rot 0 sig ac4b6b0f98
+inst fg Chest infinity=true item=iron-gear-wheel rate=2 origin 2,10 rot 0 sig ac4b6b0f98
+inst th/0 Through origin 10,4 rot 0 sig f3ab828db8
+inst th/0/c_dn Chest infinity=true item=copper-cable rate=1 origin 18,13 rot 0 sig ac4b6b0f98
+inst th/0/c_up Chest infinity=true item=copper-cable rate=1 origin 18,7 rot 0 sig ac4b6b0f98
+inst th/0/g_dn Chest infinity=true item=iron-gear-wheel rate=1 origin 14,13 rot 0 sig ac4b6b0f98
+inst th/0/g_up Chest infinity=true item=iron-gear-wheel rate=1 origin 14,7 rot 0 sig ac4b6b0f98
+inst th/0/t_c Chest hold=true plain=true origin 24,13 rot 0 sig c583941b9f
+inst th/0/t_g Chest hold=true plain=true origin 24,7 rot 0 sig c583941b9f
 port th/0.p_in at 0,6 dir E lane LR items iron-gear-wheel|copper-cable
 port th/0.p_out at 23,6 dir E lane LR items iron-gear-wheel|copper-cable
 e fc/c0 infinity-chest 2,14 config='{"infinity_settings":{"filters":[{"count":1000,"index":1,"mode":"exactly","name":"copper-cable","quality":"normal"}],"remove_unfiltered_items":true}}' item=copper-cable rate=2 role=infinity

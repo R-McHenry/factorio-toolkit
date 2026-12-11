@@ -1,105 +1,105 @@
 fkp 2 factory design
 size 78x44
-inst engmod EngMod at 4,4 rot 0 sig 9ba0624d04
-inst engmod/e1/0 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit at 15,35 rot 0 sig 70998d9144
-inst engmod/e1/0/b Beacon at 15,35 rot 0 sig 0ba690cc2a
-inst engmod/e1/0/u Asm3 recipe=engine-unit at 20,35 rot 3 sig 36d44730b6
-inst engmod/e1/1 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit at 15,31 rot 0 sig 2b65dd404a
-inst engmod/e1/1/b Beacon at 15,31 rot 0 sig 0ba690cc2a
-inst engmod/e1/1/u Asm3 recipe=engine-unit at 20,31 rot 3 sig 36d44730b6
-inst engmod/e1/2 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit at 15,27 rot 0 sig 10a7411b4d
-inst engmod/e1/2/b Beacon at 15,27 rot 0 sig 0ba690cc2a
-inst engmod/e1/2/u Asm3 recipe=engine-unit at 20,27 rot 3 sig 36d44730b6
-inst engmod/e1/3 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit at 15,23 rot 0 sig d7f2e5de7c
-inst engmod/e1/3/b Beacon at 15,23 rot 0 sig 0ba690cc2a
-inst engmod/e1/3/u Asm3 recipe=engine-unit at 20,23 rot 3 sig 36d44730b6
-inst engmod/e1/4 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit at 15,19 rot 0 sig 7a01f57823
-inst engmod/e1/4/b Beacon at 15,19 rot 0 sig 0ba690cc2a
-inst engmod/e1/4/u Asm3 recipe=engine-unit at 20,19 rot 3 sig 36d44730b6
-inst engmod/e2/0 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit at 4,35 rot 0 sig 787e9db72d
-inst engmod/e2/0/b Beacon at 4,35 rot 0 sig 0ba690cc2a
-inst engmod/e2/0/u Asm3 recipe=engine-unit at 9,35 rot 3 sig 36d44730b6
-inst engmod/e2/1 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit at 4,31 rot 0 sig 01d60953d6
-inst engmod/e2/1/b Beacon at 4,31 rot 0 sig 0ba690cc2a
-inst engmod/e2/1/u Asm3 recipe=engine-unit at 9,31 rot 3 sig 36d44730b6
-inst engmod/e2/2 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit at 4,27 rot 0 sig 2aeec365d1
-inst engmod/e2/2/b Beacon at 4,27 rot 0 sig 0ba690cc2a
-inst engmod/e2/2/u Asm3 recipe=engine-unit at 9,27 rot 3 sig 36d44730b6
-inst engmod/e2/3 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit at 4,23 rot 0 sig 2c74fb4ba1
-inst engmod/e2/3/b Beacon at 4,23 rot 0 sig 0ba690cc2a
-inst engmod/e2/3/u Asm3 recipe=engine-unit at 9,23 rot 3 sig 36d44730b6
-inst engmod/fe/0 FurnB ore=iron-ore plate=iron-plate at 68,36 rot 0 sig db6ddb0390
-inst engmod/fe/0/b Beacon at 68,36 rot 0 sig 0ba690cc2a
-inst engmod/fe/0/f EFurn recipe=iron-plate at 73,36 rot 0 sig e4c86cf0dd
-inst engmod/fe/1 FurnB ore=iron-ore plate=iron-plate at 68,33 rot 0 sig 1a01e48883
-inst engmod/fe/1/b Beacon at 68,33 rot 0 sig 0ba690cc2a
-inst engmod/fe/1/f EFurn recipe=iron-plate at 73,33 rot 0 sig e4c86cf0dd
-inst engmod/fe/2 FurnB ore=iron-ore plate=iron-plate at 68,30 rot 0 sig d6d56df109
-inst engmod/fe/2/b Beacon at 68,30 rot 0 sig 0ba690cc2a
-inst engmod/fe/2/f EFurn recipe=iron-plate at 73,30 rot 0 sig e4c86cf0dd
-inst engmod/fe/3 FurnB ore=iron-ore plate=iron-plate at 68,27 rot 0 sig 916f615dc5
-inst engmod/fe/3/b Beacon at 68,27 rot 0 sig 0ba690cc2a
-inst engmod/fe/3/f EFurn recipe=iron-plate at 73,27 rot 0 sig e4c86cf0dd
-inst engmod/fe/4 FurnB ore=iron-ore plate=iron-plate at 68,24 rot 0 sig 9bfb91135a
-inst engmod/fe/4/b Beacon at 68,24 rot 0 sig 0ba690cc2a
-inst engmod/fe/4/f EFurn recipe=iron-plate at 73,24 rot 0 sig e4c86cf0dd
-inst engmod/fes/0 FurnB ore=iron-ore plate=iron-plate at 58,36 rot 0 sig ca457d7fdc
-inst engmod/fes/0/b Beacon at 58,36 rot 0 sig 0ba690cc2a
-inst engmod/fes/0/f EFurn recipe=iron-plate at 63,36 rot 0 sig e4c86cf0dd
-inst engmod/fes/1 FurnB ore=iron-ore plate=iron-plate at 58,33 rot 0 sig 52ce2da510
-inst engmod/fes/1/b Beacon at 58,33 rot 0 sig 0ba690cc2a
-inst engmod/fes/1/f EFurn recipe=iron-plate at 63,33 rot 0 sig e4c86cf0dd
-inst engmod/fes/2 FurnB ore=iron-ore plate=iron-plate at 58,30 rot 0 sig 5c57a16236
-inst engmod/fes/2/b Beacon at 58,30 rot 0 sig 0ba690cc2a
-inst engmod/fes/2/f EFurn recipe=iron-plate at 63,30 rot 0 sig e4c86cf0dd
-inst engmod/fes/3 FurnB ore=iron-ore plate=iron-plate at 58,27 rot 0 sig fcc98afce5
-inst engmod/fes/3/b Beacon at 58,27 rot 0 sig 0ba690cc2a
-inst engmod/fes/3/f EFurn recipe=iron-plate at 63,27 rot 0 sig e4c86cf0dd
-inst engmod/fes/4 FurnB ore=iron-ore plate=iron-plate at 58,24 rot 0 sig fac6f8e095
-inst engmod/fes/4/b Beacon at 58,24 rot 0 sig 0ba690cc2a
-inst engmod/fes/4/f EFurn recipe=iron-plate at 63,24 rot 0 sig e4c86cf0dd
-inst engmod/fes/5 FurnB ore=iron-ore plate=iron-plate at 58,21 rot 0 sig 7729608b5a
-inst engmod/fes/5/b Beacon at 58,21 rot 0 sig 0ba690cc2a
-inst engmod/fes/5/f EFurn recipe=iron-plate at 63,21 rot 0 sig e4c86cf0dd
-inst engmod/fes/6 FurnB ore=iron-ore plate=iron-plate at 58,18 rot 0 sig 62c5ea07c6
-inst engmod/fes/6/b Beacon at 58,18 rot 0 sig 0ba690cc2a
-inst engmod/fes/6/f EFurn recipe=iron-plate at 63,18 rot 0 sig e4c86cf0dd
-inst engmod/fes/7 FurnB ore=iron-ore plate=iron-plate at 58,15 rot 0 sig 8dd9e57a27
-inst engmod/fes/7/b Beacon at 58,15 rot 0 sig 0ba690cc2a
-inst engmod/fes/7/f EFurn recipe=iron-plate at 63,15 rot 0 sig e4c86cf0dd
-inst engmod/gear/0 Asm1B a=iron-plate out=iron-gear-wheel recipe=iron-gear-wheel at 37,35 rot 0 sig 0c8cb41125
-inst engmod/gear/0/b Beacon at 37,35 rot 0 sig 0ba690cc2a
-inst engmod/gear/0/u Asm3 recipe=iron-gear-wheel at 42,35 rot 3 sig 3bd947971b
-inst engmod/pipe/0 Asm1B a=iron-plate out=pipe recipe=pipe at 26,35 rot 0 sig 4c155b333a
-inst engmod/pipe/0/b Beacon at 26,35 rot 0 sig 0ba690cc2a
-inst engmod/pipe/0/u Asm3 recipe=pipe at 31,35 rot 3 sig 3bd947971b
-inst engmod/st/0 FurnB ore=iron-plate plate=steel-plate at 48,36 rot 0 sig 4d8dfc2fe4
-inst engmod/st/0/b Beacon at 48,36 rot 0 sig 0ba690cc2a
-inst engmod/st/0/f EFurn recipe=steel-plate at 53,36 rot 0 sig e4c86cf0dd
-inst engmod/st/1 FurnB ore=iron-plate plate=steel-plate at 48,33 rot 0 sig 2dabca0ba8
-inst engmod/st/1/b Beacon at 48,33 rot 0 sig 0ba690cc2a
-inst engmod/st/1/f EFurn recipe=steel-plate at 53,33 rot 0 sig e4c86cf0dd
-inst engmod/st/2 FurnB ore=iron-plate plate=steel-plate at 48,30 rot 0 sig be5e4063db
-inst engmod/st/2/b Beacon at 48,30 rot 0 sig 0ba690cc2a
-inst engmod/st/2/f EFurn recipe=steel-plate at 53,30 rot 0 sig e4c86cf0dd
-inst engmod/st/3 FurnB ore=iron-plate plate=steel-plate at 48,27 rot 0 sig 50117d0d53
-inst engmod/st/3/b Beacon at 48,27 rot 0 sig 0ba690cc2a
-inst engmod/st/3/f EFurn recipe=steel-plate at 53,27 rot 0 sig e4c86cf0dd
-inst engmod/st/4 FurnB ore=iron-plate plate=steel-plate at 48,24 rot 0 sig 635cd5774f
-inst engmod/st/4/b Beacon at 48,24 rot 0 sig 0ba690cc2a
-inst engmod/st/4/f EFurn recipe=steel-plate at 53,24 rot 0 sig e4c86cf0dd
-inst engmod/st/5 FurnB ore=iron-plate plate=steel-plate at 48,21 rot 0 sig 0e97b414b5
-inst engmod/st/5/b Beacon at 48,21 rot 0 sig 0ba690cc2a
-inst engmod/st/5/f EFurn recipe=steel-plate at 53,21 rot 0 sig e4c86cf0dd
-inst engmod/st/6 FurnB ore=iron-plate plate=steel-plate at 48,18 rot 0 sig aee3a0cead
-inst engmod/st/6/b Beacon at 48,18 rot 0 sig 0ba690cc2a
-inst engmod/st/6/f EFurn recipe=steel-plate at 53,18 rot 0 sig e4c86cf0dd
-inst engmod/st/7 FurnB ore=iron-plate plate=steel-plate at 48,15 rot 0 sig cba8f4f367
-inst engmod/st/7/b Beacon at 48,15 rot 0 sig 0ba690cc2a
-inst engmod/st/7/f EFurn recipe=steel-plate at 53,15 rot 0 sig e4c86cf0dd
-inst engmod/st/8 FurnB ore=iron-plate plate=steel-plate at 48,12 rot 0 sig 31351e70e7
-inst engmod/st/8/b Beacon at 48,12 rot 0 sig 0ba690cc2a
-inst engmod/st/8/f EFurn recipe=steel-plate at 53,12 rot 0 sig e4c86cf0dd
+inst engmod EngMod origin 4,4 rot 0 sig 9ba0624d04
+inst engmod/e1/0 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,35 rot 0 sig 70998d9144
+inst engmod/e1/0/b Beacon origin 15,35 rot 0 sig 0ba690cc2a
+inst engmod/e1/0/u Asm3 recipe=engine-unit origin 20,37 rot 3 sig 36d44730b6
+inst engmod/e1/1 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,31 rot 0 sig 2b65dd404a
+inst engmod/e1/1/b Beacon origin 15,31 rot 0 sig 0ba690cc2a
+inst engmod/e1/1/u Asm3 recipe=engine-unit origin 20,33 rot 3 sig 36d44730b6
+inst engmod/e1/2 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,27 rot 0 sig 10a7411b4d
+inst engmod/e1/2/b Beacon origin 15,27 rot 0 sig 0ba690cc2a
+inst engmod/e1/2/u Asm3 recipe=engine-unit origin 20,29 rot 3 sig 36d44730b6
+inst engmod/e1/3 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,23 rot 0 sig d7f2e5de7c
+inst engmod/e1/3/b Beacon origin 15,23 rot 0 sig 0ba690cc2a
+inst engmod/e1/3/u Asm3 recipe=engine-unit origin 20,25 rot 3 sig 36d44730b6
+inst engmod/e1/4 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,19 rot 0 sig 7a01f57823
+inst engmod/e1/4/b Beacon origin 15,19 rot 0 sig 0ba690cc2a
+inst engmod/e1/4/u Asm3 recipe=engine-unit origin 20,21 rot 3 sig 36d44730b6
+inst engmod/e2/0 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 4,35 rot 0 sig 787e9db72d
+inst engmod/e2/0/b Beacon origin 4,35 rot 0 sig 0ba690cc2a
+inst engmod/e2/0/u Asm3 recipe=engine-unit origin 9,37 rot 3 sig 36d44730b6
+inst engmod/e2/1 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 4,31 rot 0 sig 01d60953d6
+inst engmod/e2/1/b Beacon origin 4,31 rot 0 sig 0ba690cc2a
+inst engmod/e2/1/u Asm3 recipe=engine-unit origin 9,33 rot 3 sig 36d44730b6
+inst engmod/e2/2 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 4,27 rot 0 sig 2aeec365d1
+inst engmod/e2/2/b Beacon origin 4,27 rot 0 sig 0ba690cc2a
+inst engmod/e2/2/u Asm3 recipe=engine-unit origin 9,29 rot 3 sig 36d44730b6
+inst engmod/e2/3 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 4,23 rot 0 sig 2c74fb4ba1
+inst engmod/e2/3/b Beacon origin 4,23 rot 0 sig 0ba690cc2a
+inst engmod/e2/3/u Asm3 recipe=engine-unit origin 9,25 rot 3 sig 36d44730b6
+inst engmod/fe/0 FurnB ore=iron-ore plate=iron-plate origin 68,36 rot 0 sig db6ddb0390
+inst engmod/fe/0/b Beacon origin 68,36 rot 0 sig 0ba690cc2a
+inst engmod/fe/0/f EFurn recipe=iron-plate origin 73,36 rot 0 sig e4c86cf0dd
+inst engmod/fe/1 FurnB ore=iron-ore plate=iron-plate origin 68,33 rot 0 sig 1a01e48883
+inst engmod/fe/1/b Beacon origin 68,33 rot 0 sig 0ba690cc2a
+inst engmod/fe/1/f EFurn recipe=iron-plate origin 73,33 rot 0 sig e4c86cf0dd
+inst engmod/fe/2 FurnB ore=iron-ore plate=iron-plate origin 68,30 rot 0 sig d6d56df109
+inst engmod/fe/2/b Beacon origin 68,30 rot 0 sig 0ba690cc2a
+inst engmod/fe/2/f EFurn recipe=iron-plate origin 73,30 rot 0 sig e4c86cf0dd
+inst engmod/fe/3 FurnB ore=iron-ore plate=iron-plate origin 68,27 rot 0 sig 916f615dc5
+inst engmod/fe/3/b Beacon origin 68,27 rot 0 sig 0ba690cc2a
+inst engmod/fe/3/f EFurn recipe=iron-plate origin 73,27 rot 0 sig e4c86cf0dd
+inst engmod/fe/4 FurnB ore=iron-ore plate=iron-plate origin 68,24 rot 0 sig 9bfb91135a
+inst engmod/fe/4/b Beacon origin 68,24 rot 0 sig 0ba690cc2a
+inst engmod/fe/4/f EFurn recipe=iron-plate origin 73,24 rot 0 sig e4c86cf0dd
+inst engmod/fes/0 FurnB ore=iron-ore plate=iron-plate origin 58,36 rot 0 sig ca457d7fdc
+inst engmod/fes/0/b Beacon origin 58,36 rot 0 sig 0ba690cc2a
+inst engmod/fes/0/f EFurn recipe=iron-plate origin 63,36 rot 0 sig e4c86cf0dd
+inst engmod/fes/1 FurnB ore=iron-ore plate=iron-plate origin 58,33 rot 0 sig 52ce2da510
+inst engmod/fes/1/b Beacon origin 58,33 rot 0 sig 0ba690cc2a
+inst engmod/fes/1/f EFurn recipe=iron-plate origin 63,33 rot 0 sig e4c86cf0dd
+inst engmod/fes/2 FurnB ore=iron-ore plate=iron-plate origin 58,30 rot 0 sig 5c57a16236
+inst engmod/fes/2/b Beacon origin 58,30 rot 0 sig 0ba690cc2a
+inst engmod/fes/2/f EFurn recipe=iron-plate origin 63,30 rot 0 sig e4c86cf0dd
+inst engmod/fes/3 FurnB ore=iron-ore plate=iron-plate origin 58,27 rot 0 sig fcc98afce5
+inst engmod/fes/3/b Beacon origin 58,27 rot 0 sig 0ba690cc2a
+inst engmod/fes/3/f EFurn recipe=iron-plate origin 63,27 rot 0 sig e4c86cf0dd
+inst engmod/fes/4 FurnB ore=iron-ore plate=iron-plate origin 58,24 rot 0 sig fac6f8e095
+inst engmod/fes/4/b Beacon origin 58,24 rot 0 sig 0ba690cc2a
+inst engmod/fes/4/f EFurn recipe=iron-plate origin 63,24 rot 0 sig e4c86cf0dd
+inst engmod/fes/5 FurnB ore=iron-ore plate=iron-plate origin 58,21 rot 0 sig 7729608b5a
+inst engmod/fes/5/b Beacon origin 58,21 rot 0 sig 0ba690cc2a
+inst engmod/fes/5/f EFurn recipe=iron-plate origin 63,21 rot 0 sig e4c86cf0dd
+inst engmod/fes/6 FurnB ore=iron-ore plate=iron-plate origin 58,18 rot 0 sig 62c5ea07c6
+inst engmod/fes/6/b Beacon origin 58,18 rot 0 sig 0ba690cc2a
+inst engmod/fes/6/f EFurn recipe=iron-plate origin 63,18 rot 0 sig e4c86cf0dd
+inst engmod/fes/7 FurnB ore=iron-ore plate=iron-plate origin 58,15 rot 0 sig 8dd9e57a27
+inst engmod/fes/7/b Beacon origin 58,15 rot 0 sig 0ba690cc2a
+inst engmod/fes/7/f EFurn recipe=iron-plate origin 63,15 rot 0 sig e4c86cf0dd
+inst engmod/gear/0 Asm1B a=iron-plate out=iron-gear-wheel recipe=iron-gear-wheel origin 37,35 rot 0 sig 0c8cb41125
+inst engmod/gear/0/b Beacon origin 37,35 rot 0 sig 0ba690cc2a
+inst engmod/gear/0/u Asm3 recipe=iron-gear-wheel origin 42,37 rot 3 sig 3bd947971b
+inst engmod/pipe/0 Asm1B a=iron-plate out=pipe recipe=pipe origin 26,35 rot 0 sig 4c155b333a
+inst engmod/pipe/0/b Beacon origin 26,35 rot 0 sig 0ba690cc2a
+inst engmod/pipe/0/u Asm3 recipe=pipe origin 31,37 rot 3 sig 3bd947971b
+inst engmod/st/0 FurnB ore=iron-plate plate=steel-plate origin 48,36 rot 0 sig 4d8dfc2fe4
+inst engmod/st/0/b Beacon origin 48,36 rot 0 sig 0ba690cc2a
+inst engmod/st/0/f EFurn recipe=steel-plate origin 53,36 rot 0 sig e4c86cf0dd
+inst engmod/st/1 FurnB ore=iron-plate plate=steel-plate origin 48,33 rot 0 sig 2dabca0ba8
+inst engmod/st/1/b Beacon origin 48,33 rot 0 sig 0ba690cc2a
+inst engmod/st/1/f EFurn recipe=steel-plate origin 53,33 rot 0 sig e4c86cf0dd
+inst engmod/st/2 FurnB ore=iron-plate plate=steel-plate origin 48,30 rot 0 sig be5e4063db
+inst engmod/st/2/b Beacon origin 48,30 rot 0 sig 0ba690cc2a
+inst engmod/st/2/f EFurn recipe=steel-plate origin 53,30 rot 0 sig e4c86cf0dd
+inst engmod/st/3 FurnB ore=iron-plate plate=steel-plate origin 48,27 rot 0 sig 50117d0d53
+inst engmod/st/3/b Beacon origin 48,27 rot 0 sig 0ba690cc2a
+inst engmod/st/3/f EFurn recipe=steel-plate origin 53,27 rot 0 sig e4c86cf0dd
+inst engmod/st/4 FurnB ore=iron-plate plate=steel-plate origin 48,24 rot 0 sig 635cd5774f
+inst engmod/st/4/b Beacon origin 48,24 rot 0 sig 0ba690cc2a
+inst engmod/st/4/f EFurn recipe=steel-plate origin 53,24 rot 0 sig e4c86cf0dd
+inst engmod/st/5 FurnB ore=iron-plate plate=steel-plate origin 48,21 rot 0 sig 0e97b414b5
+inst engmod/st/5/b Beacon origin 48,21 rot 0 sig 0ba690cc2a
+inst engmod/st/5/f EFurn recipe=steel-plate origin 53,21 rot 0 sig e4c86cf0dd
+inst engmod/st/6 FurnB ore=iron-plate plate=steel-plate origin 48,18 rot 0 sig aee3a0cead
+inst engmod/st/6/b Beacon origin 48,18 rot 0 sig 0ba690cc2a
+inst engmod/st/6/f EFurn recipe=steel-plate origin 53,18 rot 0 sig e4c86cf0dd
+inst engmod/st/7 FurnB ore=iron-plate plate=steel-plate origin 48,15 rot 0 sig cba8f4f367
+inst engmod/st/7/b Beacon origin 48,15 rot 0 sig 0ba690cc2a
+inst engmod/st/7/f EFurn recipe=steel-plate origin 53,15 rot 0 sig e4c86cf0dd
+inst engmod/st/8 FurnB ore=iron-plate plate=steel-plate origin 48,12 rot 0 sig 31351e70e7
+inst engmod/st/8/b Beacon origin 48,12 rot 0 sig 0ba690cc2a
+inst engmod/st/8/f EFurn recipe=steel-plate origin 53,12 rot 0 sig e4c86cf0dd
 cover power power pole=medium-electric-pole
 port engmod.eng_a at 21,39 dir S lane R items engine-unit
 port engmod.eng_b at 10,39 dir S lane R items engine-unit

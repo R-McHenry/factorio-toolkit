@@ -1,6 +1,6 @@
 fkp 2 factory plant
 size 16x15
-inst reactor Literal box=-34,-39,-18,-24 file=plant-w3.json at 0,0 rot 0 sig c843aa4437
+inst reactor Literal box=-34,-39,-18,-24 file=plant-w3.json origin 0,0 rot 0 sig c843aa4437
 cover power power pole=medium-electric-pole
 e reactor/heat-exchanger0 heat-exchanger 8,8 E
 e reactor/inserter0 inserter 2,6 E net=reactor/hand0
