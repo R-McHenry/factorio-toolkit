@@ -37,7 +37,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("game")
-    ap.add_argument("--from", dest="frm", default="read_surface")
     ap.add_argument("--to", default="report_checks")
     ap.add_argument("--cap", type=float, default=30.0)
     ap.add_argument("--slow", type=float, default=2.0)
@@ -51,8 +50,7 @@ def main(argv=None):
     ap.add_argument("--script", default="nauvis.build.fkb")
     a = ap.parse_args(argv)
     sys.path.insert(0, os.path.abspath(a.tree))
-    from fkcore import fkb, route, script
-    from fkcore.__main__ import main as fkmain
+    from fkcore import fkb, route, script as scriptmod
 
     if a.in_place:
         tmp, game = None, os.path.abspath(a.game)
@@ -89,7 +87,7 @@ def main(argv=None):
             shutil.rmtree(tmp, ignore_errors=True)
 
     for name in fkb.STEPS:
-        fn = getattr(script.Build, "_do_" + name)
+        fn = getattr(scriptmod.Build, "_do_" + name)
 
         def timed(b, args, name=name, fn=fn):
             where["step"], t = name, time.monotonic()
@@ -101,7 +99,7 @@ def main(argv=None):
                 say(f"step {name:<14} {took:8.1f} s")
                 if took >= a.slow:
                     hot(name)
-        setattr(script.Build, "_do_" + name, timed)
+        setattr(scriptmod.Build, "_do_" + name, timed)
 
     def net_done(now):
         if where["net"] is not None and now - where["net_at"] >= a.slow:
@@ -145,7 +143,7 @@ def main(argv=None):
 
     os.chdir(game)
     with contextlib.redirect_stdout(io.StringIO()):
-        code = fkmain(["build", a.script, "--from", a.frm, "--to", a.to])
+        code, _b = scriptmod.run_fkb(a.script, echo=print, resume=False, to=a.to)
     say(f"done to {a.to}: exit {code}")
     os.chdir(HERE)
     finish()

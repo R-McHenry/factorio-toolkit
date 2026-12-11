@@ -799,8 +799,7 @@ def alone_build(path, module, dest, script=ALONE_SCRIPT):
         fh.write(script)
     outd = os.path.join(dest, "out")
     for _ in range(2):     # once more on an error before the report (a file lock on Windows)
-        code, secs = build(dest, "nauvis.build.fkb", "write_layout",
-                           os.path.join(dest, "build.log"))
+        code, secs = build(dest, "nauvis.build.fkb", os.path.join(dest, "build.log"))
         if code == 0 or os.path.exists(os.path.join(outd, "report_checks.txt")):
             break
         shutil.rmtree(outd, ignore_errors=True)
@@ -835,11 +834,11 @@ def alone_gate(path, modules, root, log=print):
     return out
 
 
-def build(folder, fkb, to="write_layout", log_path=None, env=None):
-    """``fk build FKB --to TO`` in ``folder`` (a subprocess, this Python and PYTHONPATH). ->
+def build(folder, fkb, log_path=None, env=None):
+    """``fk build FKB`` in ``folder`` (a subprocess, this Python and PYTHONPATH). ->
     (exit code, seconds)."""
     t0 = time.time()
-    cmd = [sys.executable, "-u", "-m", "fkcore", "build", fkb, "--to", to]   # -u: the log as it goes
+    cmd = [sys.executable, "-u", "-m", "fkcore", "build", fkb]   # -u: the log as it goes
     env = dict(env or os.environ)
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # this fkcore, any cwd
     env["PYTHONPATH"] = os.pathsep.join([here] + [p for p in [env.get("PYTHONPATH")] if p])
@@ -886,7 +885,7 @@ def _save(state_path, state):
         json.dump(state, fh, indent=1)
 
 
-def loop(path, cat, fkb, rounds=3, modules=None, cp=None, log=print, to="write_layout"):
+def loop(path, cat, fkb, rounds=3, modules=None, cp=None, log=print):
     """The compaction loop with the build (the module docstring). A round squeezes every module
     not frozen and builds each alone: one that leaves a net unrouted alone goes back to the best
     round's file and is squeezed again with gap and margin a tile looser (its slack), frozen
@@ -967,7 +966,7 @@ def loop(path, cat, fkb, rounds=3, modules=None, cp=None, log=print, to="write_l
         if code:
             log(f"  the world placer failed ({code}): stop")
             break
-        bcode, secs = build(folder, fkb, to, os.path.join(root, f"build-r{k}.log"))
+        bcode, secs = build(folder, fkb, os.path.join(root, f"build-r{k}.log"))
         nums = numbers()
         nums["build_s"] = round(secs)  # scan: seconds
         levels = route_levels(os.path.join(outd, "route.txt"))

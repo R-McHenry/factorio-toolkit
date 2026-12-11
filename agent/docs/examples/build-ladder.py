@@ -87,7 +87,7 @@ def climb(b):
         b.say(f"ladder: stopped after {MAX_ROUNDS} rounds")
     for f, n in nets:
         b.say(f"still limited: {f} {n.net}: {n.why}")
-    b.say(f"ladder: {b.ctx.verdict.line}")
+    b.say(f"ladder: {b.verdict.line}")
 
 
 def _words(allow, up=None):

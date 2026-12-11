@@ -178,7 +178,7 @@ class AloneTest(AloneBase):
 
     def test_a_free_build_empties_the_slot_and_generates_its_chunks(self):
         r, said = self.fake()
-        with mock.patch.object(alone.flow, "run", return_value=(1, None)):
+        with mock.patch.object(alone.script, "run_fkb", return_value=(1, None)):
             got = alone.build(r, self.game, "iron")
         self.assertEqual((got.free, got.force, got.surface, got.code), (True, "lab", "lab", 1))
         box = alone.box(*alone.slots(self.game)["iron"])
@@ -194,10 +194,10 @@ class AloneTest(AloneBase):
         from fkcore.elaborate import Check
         r, _said = self.fake()
         ctx = mock.Mock()
-        ctx.checks = [("floorplan", Check("logistic-out-of-range", f"lab lab:iron/~o/i{k}", "is outside every "
+        ctx.found = [("floorplan", Check("logistic-out-of-range", f"lab lab:iron/~o/i{k}", "is outside every "
                                           "logistic area")) for k in range(6)] + \
                      [("elaborate", Check("port", "iron", "not wired yet"))]
-        with mock.patch.object(alone.flow, "run", return_value=(0, ctx)):
+        with mock.patch.object(alone.script, "run_fkb", return_value=(0, ctx)):
             got = alone.build(r, self.game, "iron")
         shown = [ln for ln in got.lines if ln.startswith("  !! ")]
         self.assertEqual(len(shown), 6, got.lines)
@@ -208,7 +208,7 @@ class AloneTest(AloneBase):
 
     def test_a_build_on_a_surface_that_is_not_free_destroys_nothing(self):
         r, said = self.fake()
-        with mock.patch.object(alone.flow, "run", return_value=(0, mock.Mock())):
+        with mock.patch.object(alone.script, "run_fkb", return_value=(0, mock.Mock())):
             got = alone.build(r, self.game, "smelting", surface="nauvis", size=(20, 20))
         self.assertEqual((got.free, got.force), (False, "player"))
         self.assertEqual(said, [])
@@ -218,11 +218,11 @@ class AloneTest(AloneBase):
         # 3.0.2-lab (Rory 11-08): a base in the lab changes a region at a time, its trains, stock
         # and hand-placed things standing
         r, said = self.fake()
-        with mock.patch.object(alone.flow, "run", return_value=(1, None)):
+        with mock.patch.object(alone.script, "run_fkb", return_value=(1, None)):
             alone.build(r, self.game, "iron")
         box = alone.box(*alone.slots(self.game)["iron"])
         said.clear()
-        with mock.patch.object(alone.flow, "run", return_value=(0, mock.Mock())):
+        with mock.patch.object(alone.script, "run_fkb", return_value=(0, mock.Mock())):
             got = alone.build(r, self.game, "iron", keep=True)
         self.assertNotIn(alone.lua_clear("lab", box), said)
         self.assertTrue(any("kept: the slot stands" in ln for ln in got.lines))
@@ -288,7 +288,7 @@ class LabAliasTest(AloneBase):
         r, said = self.fake()
         ctx = mock.Mock()
         ctx.flats, ctx.layouts = {}, {}
-        with mock.patch.object(alone.flow, "run", return_value=(0, ctx)):
+        with mock.patch.object(alone.script, "run_fkb", return_value=(0, ctx)):
             lines = lab.build(r, self.game, "iron")
         self.assertIn("m.width, m.height = 0, 0", said[0])
         self.assertIn("  the lab has no edge now (it was 2048x2048)", lines)
@@ -300,11 +300,11 @@ class LabAliasTest(AloneBase):
     def test_a_kept_lab_build_stocks_nothing(self):
         # stock put in by the build would be a dump (Rory: no test dumps)
         r, said = self.fake()
-        with mock.patch.object(alone.flow, "run", return_value=(1, None)):
+        with mock.patch.object(alone.script, "run_fkb", return_value=(1, None)):
             lab.build(r, self.game, "iron")
         box = alone.box(*lab.slots(self.game)["iron"])
         said.clear()
-        with mock.patch.object(alone.flow, "run", return_value=(0, mock.Mock())), \
+        with mock.patch.object(alone.script, "run_fkb", return_value=(0, mock.Mock())), \
                 mock.patch.object(standin, "feed") as feed:
             lines = lab.build(r, self.game, "iron", keep=True)
         self.assertNotIn(alone.lua_clear("lab", box), said)
@@ -314,7 +314,7 @@ class LabAliasTest(AloneBase):
 
     def test_measure_tops_the_requesters_up_first(self):
         r, said = self.fake()
-        with mock.patch.object(alone.flow, "run", return_value=(1, None)):
+        with mock.patch.object(alone.script, "run_fkb", return_value=(1, None)):
             lab.build(r, self.game, "iron")
         said.clear()
         with mock.patch.object(alone, "measure_alone", return_value=["alone iron on lab (slot 0,0):",

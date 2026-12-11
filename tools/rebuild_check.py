@@ -12,7 +12,7 @@ on what the one before wrote, and compares the md5 of every file it watches afte
 ``ROOT`` is copied into a scratch folder first (the original is never built in or changed;
 ``--skip`` names folders or files the copy leaves out, ``sim`` for a big one), and ``SCRIPT``,
 a path inside it (``game/build.py``, ``game/nauvis.build.fkb``), is
-built there with ``python -m fkcore build SCRIPT --no-game`` from ROOT, the toolkit on
+built there with ``python -m fkcore build SCRIPT --no-resume`` from ROOT, the toolkit on
 ``PYTHONPATH`` (``--toolkit``, default this checkout). ``--watch``: the files compared, globs
 under ROOT (default every ``*.fkp`` the build writes for use: the committed ones beside the
 source and ``out/stages``; a step's own ``out/<step>`` layout is left out, as the first build
@@ -92,7 +92,7 @@ def watched(root, globs):
 
 def build(root, script, toolkit, fresh=False, log=None):
     env = dict(os.environ, PYTHONPATH=toolkit)
-    cmd = [sys.executable, "-m", "fkcore", "build", script, "--no-game"] + (
+    cmd = [sys.executable, "-m", "fkcore", "build", script, "--no-resume"] + (
         ["--fresh"] if fresh else [])
     began = time.time()
     p = subprocess.run(cmd, cwd=root, env=env, capture_output=True, text=True)
