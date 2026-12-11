@@ -75,7 +75,8 @@ class FrameTest(unittest.TestCase):
             for tile in [(0, 0), (4, 2), (1, 2), (3, 0)]:
                 lay = fkp.Layout("factory", "f", fac)
                 lay.put("a/b", "wooden-chest", tile[0], tile[1])
-                surf = fkp.loads(f"fkp 2 surface s\nplot f at 100,50 rot {rot} size 8x8\n")
+                surf = fkp.Layout("surface", "s")
+                surf.plots["f"] = plot.plot()
                 s = compose.compose(surf, {"f": lay}, CAT)
                 (placed,) = s.entities.values()
                 (where,) = placed.tiles
@@ -157,9 +158,9 @@ class EntitiesTest(unittest.TestCase):
 
     def owned(self):
         # the composed design's tiles (a 3x3 assembler at 11.5,11.5) and one own-record row
-        composed = compose.compose(fkp.loads("fkp 2 surface nauvis\nplot a at 10,10 rot 0 size 3x3\n"),
+        composed = compose.compose(fkp.loads("fkp 2 surface nauvis\nplot a origin 10,10 rot 0 size 3x3\n"),
                                    {"a": fkp.loads("fkp 2 factory a\nsize 3x3\n"
-                                                   "inst m Literal at 0,0 rot 0 sig -\n"
+                                                   "inst m Literal origin 0,0 rot 0 sig -\n"
                                                    "e m/x assembling-machine-1 1,1\n")}, CAT)
         from fkcore import own
         return terrain.owned_tiles(composed, [own.Row("nauvis:a/m/c", "wooden-chest", 0, 0)],

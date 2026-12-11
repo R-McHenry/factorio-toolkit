@@ -100,7 +100,7 @@ class RequesterSettingsTest(unittest.TestCase):
     """A3 (2.0.4): a requester's request is a setting of the standing chest: a changed one is laid
     fresh by the next apply (raising max= in the source left the game's request as it was)."""
 
-    SURF = "fkp 2 surface nauvis\nplot asks at 0,0 rot 0 size 3x1\n"
+    SURF = "fkp 2 surface nauvis\nplot asks origin 0,0 rot 0 size 3x1\n"
     V = sense.Verdict("ok", "requester-chest", 0, 0, key="nauvis:asks/c/req0")
 
     def design(self, most=10, trash=False):

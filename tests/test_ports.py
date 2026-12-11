@@ -471,7 +471,7 @@ class FrameTest(unittest.TestCase):
 module Rib size 10x6 { g = AsmRow<n=1, recipe=pipe> @(1, 1) }
 r = Rib @(20, 20)
 """)
-        self.assertEqual(expand._module_frame(flat, "r", CAT), (0, 0, 10, 6))
+        self.assertEqual(expand._module_frame(flat, "r", CAT), (0, 0, 9, 5))
 
     def test_a_module_without_size_still_measures_its_children(self):
         flat = flat_of("""
@@ -481,8 +481,7 @@ r = Rib @(20, 20)
         self.assertEqual(flat.insts["r"].size, None)
         x0, y0, x1, y1 = expand._module_frame(flat, "r", CAT)
         self.assertEqual((x0, y0), (0, 0))
-        self.assertGreater(x1, 1)                      # the chest's own frame
-        self.assertGreater(y1, 1)
+        self.assertEqual((x1, y1), (1, 1))             # its last cell: the chest's
 
 
 if __name__ == "__main__":

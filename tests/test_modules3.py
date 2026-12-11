@@ -117,19 +117,19 @@ class SealTest(unittest.TestCase):
         self.assertEqual(r.failed, {})
         self.assertFalse([ln for ln in r.lines if ln.startswith("crosses-frame")], r.lines)
         x0, y0, x1, y1 = expand.frame_of(flat, r.layout, "rib", CAT)
-        self.assertEqual((x0, y0, x1, y1), (40, 10, 56, 20))
+        self.assertEqual((x0, y0, x1, y1), (40, 10, 55, 19))      # first and last cells
         for net in ("rib/fe", "rib/g"):
             keys = [k for k, e in r.layout.entities.items() if e.attrs.get("net") == net]
             self.assertTrue(keys, net)
             for k in keys:
                 for t in centres.tiles_of(CAT, r.layout.entities[k]):
-                    self.assertTrue(x0 <= t[0] < x1 and y0 <= t[1] < y1, (k, t))
+                    self.assertTrue(x0 <= t[0] <= x1 and y0 <= t[1] <= y1, (k, t))
         for net in ("fg", "in1", "out"):
             keys = [k for k, e in r.layout.entities.items() if e.attrs.get("net") == net]
             self.assertTrue(keys, net)
             for k in keys:
                 for t in centres.tiles_of(CAT, r.layout.entities[k]):
-                    self.assertFalse(x0 <= t[0] < x1 and y0 <= t[1] < y1, (k, t))
+                    self.assertFalse(x0 <= t[0] <= x1 and y0 <= t[1] <= y1, (k, t))
 
     def test_the_routes_meet_across_the_port_edge(self):
         # 2.0.48: the parent's belt stands just outside the west edge pointing in, the module's

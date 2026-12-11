@@ -78,7 +78,7 @@ class PortPoleIsDeterministic(unittest.TestCase):
         flat, lay = routed(src(**LONG))
         res = hull.resolver(flat)
         got = []
-        for built in ({"g": Frame.from_box(10, 4)}, {"g": Frame.from_box(10, 6)}, {}, None):
+        for built in ({"g": Frame.from_size(10, 4)}, {"g": Frame.from_size(10, 6)}, {}, None):
             res.built = built
             out, _lines, cks = circuits.lay(flat, lay, CAT)
             self.assertEqual(cks, [])

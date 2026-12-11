@@ -1,6 +1,6 @@
 """41-hull (PLAN-ORGANIC part H, wave 1: H1 to H4). A frame is a tile set wherever the toolkit reads
-one: ``Frame`` (a box, a polygon, a run list, a tile set) turns about the origin as ``compose.turn``
-turns a point; ``shape (x,y) ...`` on the module line parses, a self-crossing one is a ``bad-shape``
+one: ``Frame`` (a box, a polygon, a run list, a tile set; a box is its first and last cells) turns
+cell by cell as ``compose.turn_cell`` turns one; ``shape (x,y) ...`` on the module line parses, a self-crossing one is a ``bad-shape``
 line and the module is its box; ports land on the shape's boundary (``@n12`` the outermost tile of
 column 12, a column the shape does not reach ``port-off-frame`` and moved); a rectangle written as
 a shape builds exactly as its ``size``; an L-shaped module builds alone with its machines inside the
@@ -11,7 +11,8 @@ import unittest
 
 from fkcore import centres, expand, fkp as fkpmod, flow, lang, layout, route
 from fkcore.catalog import Catalog
-from fkcore.compose import turn
+from fkcore.compose import turn_cell
+from fkcore.transform import Transform
 from fkcore.elaborate import elaborate
 from fkcore.frame import Frame, ShapeError, shape_problem
 
@@ -63,28 +64,38 @@ def placed(text):
 
 
 def turned_tiles(frame, rot):
-    """The frame's tiles turned by ``compose.turn`` (tile centres, then floored)."""
-    w, h = frame.box[2], frame.box[3]
-    out = set()
-    for x, y in frame:
-        tx, ty, _d = turn(x + 0.5, y + 0.5, None, rot, (w, h))
-        out.add((int(tx // 1), int(ty // 1)))
-    return out
+    """The frame's tiles turned by ``compose.turn_cell``, cell by cell."""
+    w, h = frame.box[2] + 1, frame.box[3] + 1
+    return {turn_cell(x, y, rot, (w, h)) for x, y in frame}
 
 
 class FrameTest(unittest.TestCase):
     def test_box_is_the_fast_path(self):
-        b = Frame.from_box(4, 3)
+        b = Frame.from_size(4, 3)
         self.assertTrue(b.is_box)
-        self.assertEqual((b.box, b.area, b.size), ((0, 0, 4, 3), 12, (4, 3)))
-        self.assertEqual(b.runs(), [(0, 0, 4), (1, 0, 4), (2, 0, 4)])
-        self.assertEqual(b.turn(1), Frame.from_box(3, 4))
+        self.assertEqual((b.box, b.area, b.size), ((0, 0, 3, 2), 12, (4, 3)))
+        self.assertEqual(b.runs(), [(0, 0, 3), (1, 0, 3), (2, 0, 3)])
+        self.assertEqual(b.turn(1), Frame.from_size(3, 4))
         self.assertEqual(b.turn(2), b)
         self.assertEqual(Frame.from_box(2, 1, 6, 4).box, (2, 1, 6, 4))
+        self.assertEqual(Frame.from_box(2, 1, 6, 4).size, (5, 4))
+        self.assertFalse(Frame.from_box(0, 0, -1, -1))             # last before first: no cells
+
+    def test_placed_turns_about_the_origin_cell(self):
+        # SPEC G9: (x, y) -> (-y, x) about the instance's cell (0, 0), then the move
+        b = Frame.from_size(4, 3)
+        self.assertEqual(b.turned(1).box, (-2, 0, 0, 3))
+        at = Transform(10, 5, 1)
+        self.assertEqual(b.placed(at).box, (8, 5, 10, 8))
+        self.assertEqual(b.placed(at).tiles(), {at.cell(x, y) for x, y in b})
+        for rot in range(4):
+            t = Transform(-3, 7, rot)
+            f = Frame.from_polygon(L_VERTS)
+            self.assertEqual(f.placed(t).unplaced(t), f, rot)
 
     def test_polygon_holds_the_cells_on_and_inside_it(self):
         f = Frame.from_polygon(L_VERTS)
-        self.assertEqual((f.box, f.area, f.is_box), ((0, 0, 20, 16), 240, False))
+        self.assertEqual((f.box, f.area, f.is_box), ((0, 0, 19, 15), 240, False))
         rows = f.rows_text()
         self.assertEqual(rows[0], "#" * 20)
         self.assertEqual(rows[8], "#" * 10 + "." * 10)
@@ -108,7 +119,7 @@ class FrameTest(unittest.TestCase):
 
     def test_grow_contains_boundary_and_nearest(self):
         f = Frame.from_polygon(L_VERTS)
-        self.assertEqual(f.grow(1).box, (-1, -1, 21, 17))
+        self.assertEqual(f.grow(1).box, (-1, -1, 20, 16))
         # the 22x18 box less what no tile of the L neighbours: the notch's inner 9x7, the east
         # column beside the notch (x 20, y 9..16) and the south row beside it (y 16, x 11..19)
         self.assertEqual(f.grow(1).area, 22 * 18 - 9 * 7 - 8 - 9)
@@ -124,16 +135,16 @@ class FrameTest(unittest.TestCase):
 
     def test_overlap_runs_tiles_and_clip(self):
         f = Frame.from_polygon(L_VERTS)
-        notch = Frame.from_box(12, 10, 20, 16)
+        notch = Frame.from_box(12, 10, 19, 15)
         self.assertEqual(f.overlap(notch).area, 0)
         self.assertFalse(f.overlap(notch))
-        arm = Frame.from_box(8, 6, 14, 10)
-        self.assertEqual(f.overlap(arm).runs(), [(6, 8, 14), (7, 8, 14), (8, 8, 10), (9, 8, 10)])
+        arm = Frame.from_box(8, 6, 13, 9)
+        self.assertEqual(f.overlap(arm).runs(), [(6, 8, 13), (7, 8, 13), (8, 8, 9), (9, 8, 9)])
         self.assertEqual(Frame.from_runs(f.runs()), f)
         self.assertEqual(Frame.from_tiles(f.tiles()), f)
-        self.assertEqual(f.clip((5, 5, 15, 12)).area, 10 * 3 + 5 * 4)    # rows 5..7 full, 8..11 the stem
-        self.assertEqual(f.moved(2, 3).box, (2, 3, 22, 19))
-        self.assertTrue(f.overlaps_box((9, 9, 11, 11)) and not f.overlaps_box((10, 8, 20, 16)))
+        self.assertEqual(f.clip((5, 5, 14, 11)).area, 10 * 3 + 5 * 4)    # rows 5..7 full, 8..11 the stem
+        self.assertEqual(f.moved(2, 3).box, (2, 3, 21, 18))
+        self.assertTrue(f.overlaps_box((9, 9, 10, 10)) and not f.overlaps_box((10, 8, 19, 15)))
 
     def test_shape_problems(self):
         self.assertIn("crosses", shape_problem([(0, 0), (4, 4), (4, 0), (0, 4)]))
@@ -176,7 +187,7 @@ class ShapeLineTest(unittest.TestCase):
         self.assertIn("crosses", bad[0].msg)
         self.assertIn("20x16 box", bad[0].msg)
         self.assertIsNone(flat.insts["ell"].shape)
-        self.assertEqual(expand.frame_shape_of(flat, lay, "ell", CAT), Frame.from_box(2, 2, 22, 18))
+        self.assertEqual(expand.frame_shape_of(flat, lay, "ell", CAT), Frame.from_box(2, 2, 21, 17))
         self.assertEqual(notes, [])
 
     def test_a_rectangle_shape_builds_as_its_size(self):
@@ -245,7 +256,9 @@ class ReadersTest(unittest.TestCase):
         flat, lay, _ = placed(ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(1, 2, rot 1)"))
         got = expand.frame_shape_of(flat, lay, "ell", CAT)
         rec = lay.insts["ell"]
-        self.assertEqual(got, Frame.from_polygon(L_VERTS).turn(1).moved(rec.x, rec.y))
+        self.assertEqual(got, Frame.from_polygon(L_VERTS).placed(rec.transform()))
+        self.assertEqual((rec.x, rec.y, rec.rot), (1, 2, 1))           # the origin as written
+        self.assertEqual(got.box, (-14, 2, 1, 21))
         self.assertEqual(expand.frame_of(flat, lay, "ell", CAT), got.box)
         self.assertEqual(got.size, (16, 20))
 
@@ -329,11 +342,11 @@ module Box size 8x6 {
         self.assertTrue(foot <= Frame.from_polygon(L_VERTS).tiles(), foot)
 
     def test_hints_turn_about_the_origin_on_the_boxes_frame(self):
-        frame = (0, 0, 20, 16)
+        frame = (0, 0, 19, 15)
         self.assertEqual(expand.corner_hint((2, 2, 1), frame), (2 - 16, 2, 1))
         self.assertEqual(expand.origin_hint(expand.corner_hint((2, 2, 1), frame), frame), (2, 2, 1))
         flat, lay, _ = placed(ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(19, 2, rot 1)"))
-        self.assertEqual(expand.frame_of(flat, lay, "ell", CAT), (4, 2, 20, 22))
+        self.assertEqual(expand.frame_of(flat, lay, "ell", CAT), (4, 2, 19, 21))
 
 
 if __name__ == "__main__":

@@ -76,8 +76,8 @@ class PlacerTest(unittest.TestCase):
         flat = flat_of(text)
         smelt = expand.frame_of(flat, a, "smelt", CAT)
         ore_box = expand.frame_of(flat, a, "ore", CAT)
-        self.assertFalse(smelt[0] < ore_box[2] and ore_box[0] < smelt[2]
-                         and smelt[1] < ore_box[3] and ore_box[1] < smelt[3])
+        self.assertFalse(smelt[0] <= ore_box[2] and ore_box[0] <= smelt[2]
+                         and smelt[1] <= ore_box[3] and ore_box[1] <= smelt[3])
 
     def test_a_long_thin_patch_turns_the_row(self):
         ore = {(x, y): 500 for x in range(10, 17) for y in range(0, 30)}   # 7 wide, 30 tall

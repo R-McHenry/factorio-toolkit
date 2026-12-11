@@ -91,10 +91,10 @@ class SimViewTest(unittest.TestCase):
         game = os.path.join(self.root, "game")
         os.makedirs(game)
         files = {
-            "nauvis.fkp": "fkp 2 surface nauvis\nplot world at -1000,-1000 rot 0 size 2000x2000 module=world\n",
+            "nauvis.fkp": "fkp 2 surface nauvis\nplot world origin -1000,-1000 rot 0 size 2000x2000 module=world\n",
             "world.fkp": "fkp 2 factory world\nsize 40x40\n"
-                         "inst gear Gear at 1000,1000 rot 0 sig 1\n"
-                         "inst gear/a Assembler recipe=iron-gear-wheel at 1001,1000 rot 0 sig 2\n"
+                         "inst gear Gear origin 1000,1000 rot 0 sig 1\n"
+                         "inst gear/a Assembler recipe=iron-gear-wheel origin 1001,1000 rot 0 sig 2\n"
                          "port gear.plate at 0,1 dir E lane R items iron-plate\n"
                          "e gear/a/m0 assembling-machine-1 1002,1001 recipe=iron-gear-wheel\n"
                          "e ~plate/b0 transport-belt 1000,1001 E net=plate\n",

@@ -73,14 +73,32 @@ class FrameInverseTest(unittest.TestCase):
     def test_unturn_is_the_inverse_of_turn_beyond_the_box_too(self):
         poly = Frame.from_polygon(L_VERTS)
         beyond = Frame.from_tiles(list(poly) + [(-3, 2), (-1, -2), (22, 5), (7, 18)])
-        for f in (poly, beyond, Frame.from_box(5, 3)):
+        for f in (poly, beyond, Frame.from_size(5, 3)):
             for rot in range(4):
                 self.assertEqual(f.turn(rot, (20, 16)).unturn(rot, (20, 16)), f, (f, rot))
         # a box at the origin turns by the fast path and unturns the same
-        self.assertEqual(Frame.from_box(5, 3).turn(1).unturn(1, (5, 3)), Frame.from_box(5, 3))
+        self.assertEqual(Frame.from_size(5, 3).turn(1).unturn(1, (5, 3)), Frame.from_size(5, 3))
+
+    def test_a_file_from_before_first_and_last_cells_is_refused(self):
+        # frames.json and territories.json say their form; one without it is an error that
+        # says to build again, never read as if its runs were first and last columns
+        d = tempfile.mkdtemp(prefix="fkhullf-")
+        self.addCleanup(shutil.rmtree, d, True)
+        os.makedirs(os.path.join(d, "out"))
+        design = os.path.join(d, "x.fk")
+        for name, read in (("frames.json", hull.read_frames),
+                           ("territories.json", hull.read_territories)):
+            with open(os.path.join(d, "out", name), "w", encoding="utf-8") as fh:
+                json.dump({"design": "x.fk", "hulls": {}, "cells": {}}, fh)
+            with self.assertRaises(ValueError) as cm:
+                read(design)
+            self.assertIn("delete it and", str(cm.exception))
+            with open(os.path.join(d, "out", name), "w", encoding="utf-8") as fh:
+                json.dump({"design": "x.fk", "form": hull.FORM, "hulls": {}, "cells": {}}, fh)
+            read(design)
 
     def test_minus(self):
-        a, b = Frame.from_box(6, 4), Frame.from_box(2, 1, 4, 3)
+        a, b = Frame.from_size(6, 4), Frame.from_box(2, 1, 3, 2)
         self.assertEqual(a.minus(b).area, 24 - 4)
         self.assertEqual(a.minus(b).overlap(b).area, 0)
         self.assertEqual(a.minus(a).area, 0)
@@ -107,7 +125,7 @@ class HullRecordTest(unittest.TestCase):
         self.assertEqual(entry["module"], "Ell")
         self.assertEqual(entry["frame"]["source"], "declared")
         self.assertEqual((entry["frame"]["area"], entry["declared"]["area"]), (240, 240))
-        self.assertEqual(entry["at"], [2, 2, 0])
+        self.assertEqual(entry["origin"], [2, 2, 0])
         got = Frame.from_runs(tuple(r) for r in entry["runs"])
         poly = Frame.from_polygon(L_VERTS)
         self.assertTrue(got.tiles() <= poly.tiles())
@@ -146,7 +164,7 @@ class HullRecordTest(unittest.TestCase):
                       f"{240 - own.area} left free):", text)
         rows = text[text.index("  hull "):].splitlines()[1:]
         rows = [r.strip() for r in rows if r.strip() and r.strip()[0] in "#."]
-        self.assertEqual(rows, own.rows_text((0, 0, 20, 16)))
+        self.assertEqual(rows, own.rows_text((0, 0, 19, 15)))
         # the parent's layout places the module by its hull
         hull.laying_out(flat, None)
         built = layout.build_spec(flat, CAT, plot=(30, 30))
@@ -171,14 +189,14 @@ class HullRecordTest(unittest.TestCase):
         code, route, summary, _c = build(d, "ell")
         self.assertEqual(code, 0, summary)
         entry = frames(d)["ell"]
-        self.assertEqual(entry["at"][2], 1)
+        self.assertEqual(entry["origin"], [19, 2, 1])
         own = Frame.from_runs(tuple(r) for r in entry["runs"])
         self.assertTrue(own.tiles() <= Frame.from_polygon(L_VERTS).tiles())
         flat = elaborate_file(os.path.join(d, "ell.fk"), CAT)
         lay, _n = expand.expand_factory(flat, CAT)
         rec = lay.insts["ell"]
         placed = expand.frame_shape_of(flat, lay, "ell", CAT)
-        self.assertEqual(placed, own.turn(1, (20, 16)).moved(rec.x, rec.y))
+        self.assertEqual(placed, own.placed(rec.transform()))
         # the module's own machine stands inside the placed hull
         for key, e in lay.entities.items():
             if key.startswith("ell/"):
@@ -255,7 +273,7 @@ class TerritoryFrameTest(unittest.TestCase):
             self.assertEqual(hull.source(flat, p), "declared", p)
             cell = hull.assigned(flat, p)
             self.assertIsNotNone(cell, p)
-            self.assertTrue(Frame.from_box(8, 8).tiles() <= cell.tiles(), p)
+            self.assertTrue(Frame.from_size(8, 8).tiles() <= cell.tiles(), p)
             self.assertGreaterEqual(cell.area, 64, p)
         game(d, "territory", "40x40")
         code, route, summary, _c = build(d, "territory")
@@ -268,7 +286,7 @@ class TerritoryFrameTest(unittest.TestCase):
             self.assertEqual(got[p]["frame"]["area"], 64)
             self.assertLessEqual(got[p]["area"], 64)
             self.assertTrue(Frame.from_runs(tuple(r) for r in got[p]["runs"]).tiles()
-                            <= Frame.from_box(8, 8).tiles())
+                            <= Frame.from_size(8, 8).tiles())
         self.assertEqual(hull_lines(route)[-1], "hull      2 sealed modules in out/frames.json: 2 new or changed")
         # the next layout reads the hulls: the modules' footprints are their hulls
         flat = elaborate_file(src, CAT)

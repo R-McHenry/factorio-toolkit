@@ -467,12 +467,12 @@ class LeakTest(unittest.TestCase):
         self.assertEqual(rep.nets["a"].unpaired, ["a/u1"])
 
     def test_nets_are_per_factory_on_a_surface(self):
-        line = "inst x Literal at 0,0 rot 0 sig -\n" + "\n".join(
+        line = "inst x Literal origin 0,0 rot 0 sig -\n" + "\n".join(
             f"e x/b{j} transport-belt {j},0 E net=a" for j in range(3))
         main = fkp.loads("fkp 2 factory main\nsize 3x1\n" + line)
         boot = fkp.loads("fkp 2 factory boot\nsize 3x1\n" + line)
-        surface = fkp.loads("fkp 2 surface s\nplot main at 0,0 rot 0 size 3x1\n"
-                            "plot boot at 3,0 rot 0 size 3x1\n")
+        surface = fkp.loads("fkp 2 surface s\nplot main origin 0,0 rot 0 size 3x1\n"
+                            "plot boot origin 3,0 rot 0 size 3x1\n")
         s = compose.compose(surface, {"main": main, "boot": boot}, CAT)
         rep = connect(surface_rows(s), CAT)
         self.assertEqual(sorted(rep.nets), ["boot/a", "main/a"])
@@ -498,8 +498,7 @@ class RedgreenTest(unittest.TestCase):
             frag, binding = expand.fragment_of(self.flat, path, CAT)
             for name, role in frag.roles.items():
                 (ax, ay, _ad), = role.attach
-                x, y = compose.turn_cell(ax, ay, rec.rot, frag.size)
-                at = g.at[(x + rec.x, y + rec.y)]
+                at = g.at[rec.transform().cell(ax, ay)]
                 self.assertEqual(g.nodes[at].net, binding[name], (path, name))
                 reached = g.reach({at}, binding[name], forward=role.side == "in")
                 self.assertEqual(reached & machines, {f"{path}/{m}" for m in role.machines},
@@ -525,7 +524,7 @@ class RedgreenTest(unittest.TestCase):
                          "566 entities, 617 edges, 0 underground pairs")
 
     def test_the_same_on_a_surface(self):
-        surface = fkp.loads("fkp 2 surface nauvis\nplot redgreen at 100,50 rot 1 size 43x46\n")
+        surface = fkp.loads("fkp 2 surface nauvis\nplot redgreen origin 142,50 rot 1 size 43x46\n")
         s = compose.compose(surface, {"redgreen": self.cells}, CAT)
         rep = connect(surface_rows(s), CAT, endpoints(self.flat, surface="nauvis", factory="redgreen"))
         self.assertEqual({n: r.status for n, r in rep.nets.items()},

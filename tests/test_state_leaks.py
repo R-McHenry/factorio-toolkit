@@ -161,9 +161,9 @@ class FramesFileTest(unittest.TestCase):
     def test_a_design_that_is_no_file_reads_and_writes_no_frames_json(self):
         flat, lay = placed(THREE)                        # parsed as "t.fk": no such file
         # the hulls another build of an instance named alike left here: one tile each
-        stale = {"design": "t.fk", "hulls": {
-            u: {"module": "Gears", "inside": hull.inside_sha(flat, u), "at": [0, 0, 0],
-                "box": [0, 0, 1, 1], "area": 1, "runs": [[0, 0, 1]]} for u in ("ga", "gb", "gc")}}
+        stale = {"design": "t.fk", "form": hull.FORM, "hulls": {
+            u: {"module": "Gears", "inside": hull.inside_sha(flat, u), "origin": [0, 0, 0],
+                "box": [0, 0, 0, 0], "area": 1, "runs": [[0, 0, 0]]} for u in ("ga", "gb", "gc")}}
         os.makedirs("out")
         path = os.path.join("out", "frames.json")
         with open(path, "w", encoding="utf-8") as fh:

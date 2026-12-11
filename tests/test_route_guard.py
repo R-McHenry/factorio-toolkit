@@ -43,7 +43,7 @@ def build(text, pinned):
 
 def wall(*rows):
     """A Literal 'wall' from (name, x, y, dir, attrs) rows, each at its origin cell."""
-    out = ["inst wall Literal at 0,0 rot 0 sig x"]
+    out = ["inst wall Literal origin 0,0 rot 0 sig x"]
     for i, (name, x, y, d, attrs) in enumerate(rows):
         out.append(f"e wall/e{i} {name} {x},{y} {d} net=wall {attrs}".rstrip())
     return "\n".join(out)

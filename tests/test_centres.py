@@ -55,7 +55,7 @@ def layout(node=None):
         lay.put(f"m/e{i}", name, cell[0], cell[1], d, attrs)
     for i, (name, cell, d) in enumerate(RAILS):
         lay.put(f"rails/r{i}", name, cell[0], cell[1], d)
-    lay.insts["m"] = fkp.Inst("m", "Literal", {"k": "v"}, -35, -13, 1, "abc")
+    lay.insts["m"] = fkp.Inst("m", "Literal", {"k": "v"}, -31, -13, 1, "abc")
     lay.covers["rails"] = fkp.Cover("rails", "rails", {})
     lay.claims["keep"] = fkp.Claim("keep", -35, 8, -30, 11, 99, "spare")
     lay.claims["one"] = fkp.Claim("one", 49, -13, 49, -13)            # a single cell
@@ -119,7 +119,7 @@ class RoundTripTest(unittest.TestCase):
             self.assertEqual(back.cells(CAT, e), cs, (name, cell, d))
 
     def test_a_layout_from_text_with_a_box_line(self):
-        text = ("fkp 2 factory boxed\nbox -4,-3 9,6\ninst steam Literal at -4,-3 rot 0 sig -\n"
+        text = ("fkp 2 factory boxed\nbox -4,-3 9,6\ninst steam Literal origin -4,-3 rot 0 sig -\n"
                 "port steam.water at 0,4 dir E lane L items water\n"
                 "claim keep box -4,5 -2,6 \"spare\"\n"
                 "e steam/b0 boiler -2,-2 E\ne steam/b1 boiler 2,0 S\n"
@@ -136,7 +136,7 @@ class RoundTripTest(unittest.TestCase):
         self.assertEqual(lay, same)
 
     def test_a_surface_goes_across(self):
-        lay = fkp.loads("fkp 2 surface nauvis\nplot mini at 10,0 rot 1 size 7x5\n"
+        lay = fkp.loads("fkp 2 surface nauvis\nplot mini origin 16,0 rot 1 size 7x5\n"
                         "claim c box -10,0 -6,4 until 5 \"why\"\ncover robots robots\n"
                         "e robots/r0 roboport 2,10\n")
         clay = centres.enter(lay, CAT)
@@ -225,8 +225,24 @@ class BoxTest(unittest.TestCase):
     def test_the_other_records_are_the_same_numbers(self):
         lay = layout()
         clay = centres.enter(lay, CAT)
-        for name in ("insts", "covers", "plots", "marks", "wirenets", "wires", "ports", "nets"):
+        for name in ("covers", "plots", "marks", "wirenets", "wires", "ports", "nets"):
             self.assertEqual(getattr(clay, name), getattr(lay, name), name)
+
+    def test_an_instance_is_held_by_the_corner_of_its_turned_frame(self):
+        # the cell side records the origin cell (SPEC G8); the router's compile keys are written
+        # by the first cell of the turned frame, which needs the frame's size
+        rec = fkp.Inst("m", "Sealed", {}, 10, 3, 1, "-")           # a 6x5 module, turned once
+        got = centres.inst_in(rec, (6, 5))
+        self.assertIs(type(got), centres.Inst)
+        self.assertEqual((got.x, got.y, got.rot, got.origin), (6, 3, 1, (10, 3)))
+        self.assertEqual(got.transform(), rec.transform())
+        self.assertEqual(centres.inst_out(got), rec)
+        flat = centres.inst_in(fkp.Inst("m", "Sealed", {}, 10, 3, 0, "-"))
+        self.assertEqual((flat.x, flat.y), (10, 3))
+        with self.assertRaises(fkp.Mismatch):                      # turned, and no size to say
+            centres.inst_in(rec).x
+        clay = centres.enter(layout(), CAT)
+        self.assertEqual(centres.leave(clay, CAT).insts, layout().insts)
 
 
 class SingleRowTest(unittest.TestCase):
@@ -376,10 +392,10 @@ class NamesTest(unittest.TestCase):
         # a router-side module imports this in place of fkp
         for name in fkp.__all__:
             self.assertTrue(hasattr(centres, name), name)
-        for name in ("Inst", "Cover", "Plot", "PortRec", "Mark", "WireNet", "Wire", "FkpError",
+        for name in ("Cover", "Plot", "PortRec", "Mark", "WireNet", "Wire", "FkpError",
                      "InvariantError", "natural_key", "net_names", "net_lanes", "loads", "dumps"):
             self.assertIs(getattr(centres, name), getattr(fkp, name), name)
-        for name in ("Entity", "Layout", "Claim", "extent"):
+        for name in ("Entity", "Layout", "Claim", "Inst", "extent"):
             self.assertIsNot(getattr(centres, name), getattr(fkp, name), name)
         self.assertTrue(issubclass(centres.Layout, fkp.Layout))
         self.assertIn("route", centres.ROUTER_SIDE)

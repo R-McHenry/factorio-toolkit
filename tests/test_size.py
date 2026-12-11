@@ -97,7 +97,7 @@ class LanguageTest(unittest.TestCase):
         flat = elaborate(f, {}, CAT, "t")
         self.assertEqual((len(flat.insts["r"].machines), flat.insts["r"].params["n"],
                           flat.insts["r"].auto), (2, 2, (2, 9)))
-        lay = fkp.loads("fkp 2 factory t\nsize 30x9\ninst r AsmRow n=7 recipe=pipe at 0,0 rot 0 "
+        lay = fkp.loads("fkp 2 factory t\nsize 30x9\ninst r AsmRow n=7 recipe=pipe origin 0,0 rot 0 "
                         "sig 0\n")
         self.assertEqual(len(elaborate(f, {}, CAT, "t", lay).insts["r"].machines), 7)
         self.assertEqual(len(elaborate(f, {}, CAT, "t", lay, {"r": 5}).insts["r"].machines), 5)
@@ -303,7 +303,7 @@ class FitTest(unittest.TestCase):
                      .replace("MinerRow<n=1, resource=coal>", "MinerRow<n=2, resource=coal>"))
         self.assertEqual(counts(wide), {"ore": 20, "smelt": 32})
         self.assertIn("n=32 (auto) makes it 64x7 at @(0, 10): it runs past plot t (60x40 in the "
-                      "factory's frame), x to 64", [c.msg for c in size.fit(wide, self.PLACES, CAT)])
+                      "factory's frame), x to 63", [c.msg for c in size.fit(wide, self.PLACES, CAT)])
 
     ELL = ("module Ell shape (0,0) (19,0) (19,7) (9,7) (9,15) (0,15) {\n"
            "  port fe_in : in iron-plate @w\n  port g_out : out iron-gear-wheel @(12, 0, n)\n"

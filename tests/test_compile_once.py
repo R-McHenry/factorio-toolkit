@@ -213,7 +213,7 @@ class CompileOnceTest(unittest.TestCase):
         js = route.jobs(flat, lay, CAT)
         sealed = {}
         for path in ("ga", "gb"):
-            x0, y0, x1, y1 = expand.frame_of(flat, lay, path, CAT)
+            x0, y0, x1, y1 = centres.frame_of(flat, lay, path, CAT)     # as the router holds it
             sealed[path] = (x0, y0, x1, y1, set())
         r = route.route_layout(flat, lay, CAT)
         got = route._moved_routes(
@@ -248,12 +248,12 @@ class CompileOnceTest(unittest.TestCase):
             f = lang.parse(THREE, os.path.join(d, "t.fk"))     # frames.json goes to d/out
             flat = elaborate(f, dict(f.modules), CAT, "t")
             res = hull.bind(flat)
-            stale = {u: {"module": "Gears", "inside": res.sha(u), "at": [0, 0, 0],
-                         "box": [0, 0, 4, 3], "area": 12, "runs": [[y, 0, 4] for y in range(3)]}
+            stale = {u: {"module": "Gears", "inside": res.sha(u), "origin": [0, 0, 0],
+                         "box": [0, 0, 3, 2], "area": 12, "runs": [[y, 0, 3] for y in range(3)]}
                      for u in ("ga", "gb", "gc")}               # a 4x3 corner of the 20x10 claim
             os.makedirs(os.path.join(d, "out"))
             with open(os.path.join(d, "out", "frames.json"), "w", encoding="utf-8") as fh:
-                json.dump({"design": "t.fk", "hulls": stale}, fh)
+                json.dump({"design": "t.fk", "form": hull.FORM, "hulls": stale}, fh)
             flat = elaborate(f, dict(f.modules), CAT, "t")      # bound afresh: reads the file
             lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
             self.assertEqual(hull.bind(flat).source("gb"), "hull")

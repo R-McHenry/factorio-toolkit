@@ -443,7 +443,7 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(cell["need"], 64 * TParams().room // 100)       # the frame with room
         self.assertGreaterEqual(cell["area"], 64)
         self.assertTrue(any(l.startswith("  shared boundary: 1 of 1 nets") for l in lines), lines)
-        self.assertEqual(sum(x1 - x0 for _y, x0, x1 in cell["runs"]), cell["area"])
+        self.assertEqual(sum(x1 - x0 + 1 for _y, x0, x1 in cell["runs"]), cell["area"])
         self.assertIn("pair/a/o", cell["ports"])
         # --write: the hints go in, the file elaborates with both placed, a second run has no work
         lines, code = layout.layout_file(path, flat, CAT, module="Pair", write=True, sweeps=6)
@@ -529,7 +529,7 @@ class PinsTest(unittest.TestCase):
         ore = set(iron1) | set(iron2) | {(x, y) for x in range(40, 52) for y in range(90, 100)}
         cells = {}
         for name, c in data["cells"].items():
-            cells[name] = {(x, y) for y, x0, x1 in c["runs"] for x in range(x0, x1)}
+            cells[name] = {(x, y) for y, x0, x1 in c["runs"] for x in range(x0, x1 + 1)}
         # the pinned mines: the frame centred on the patch, the cell holding the patch and the need
         for name, patch in (("mine", iron1), ("mine2", iron2)):
             c = data["cells"][name]

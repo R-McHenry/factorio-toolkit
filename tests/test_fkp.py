@@ -33,7 +33,7 @@ def encode(doc):
 MINI = """\
 fkp 2 factory mini
 size 7x7
-inst gears AsmRow machine=assembling-machine-1 n=2 recipe=iron-gear-wheel at 0,2 rot 0 sig 0123456789
+inst gears AsmRow machine=assembling-machine-1 n=2 recipe=iron-gear-wheel origin 0,2 rot 0 sig 0123456789
 cover power power pole=small-electric-pole
 e gears/i0 fast-inserter 1,1 S net=iron
 e gears/i1 fast-inserter 4,1 S net=iron
@@ -59,8 +59,8 @@ e ~iron/u1 underground-belt 3,0 E net=iron ug=out
 SURFACE = """\
 fkp 2 surface nauvis
 cover robots robots
-plot mini at 10,0 rot 0 size 7x7
-plot turned at 20,0 rot 1 size 7x7
+plot mini origin 10,0 rot 0 size 7x7
+plot turned origin 26,0 rot 1 size 7x7
 claim boom-test box -10,0 -6,4 until 4500000 "explosives trial"
 mark Rory_618@4512000 tiles 3,4 3,5 until 4620000
 e robots/r0 roboport 2,10
@@ -72,7 +72,7 @@ e robots/r0 roboport 2,10
 UNEVEN = """\
 fkp 2 factory uneven
 box -4,-3 9,6
-inst steam Literal at -4,-3 rot 0 sig -
+inst steam Literal origin -4,-3 rot 0 sig -
 cover power power pole=substation
 port steam.water at 0,4 dir E lane L items water
 claim keep box -4,5 -2,6 "spare"
@@ -105,7 +105,7 @@ UNEVEN_CELLS = {
 CIRCUIT = """\
 fkp 2 factory circuit
 size 4x1
-inst c Literal at 0,0 rot 0 sig -
+inst c Literal origin 0,0 rot 0 sig -
 e c/chest0 iron-chest 0,0 config='{"bar":3}' wire=1,ins0,1
 e c/ins0 inserter 1,0 E net=c/hand0 config='{"control_behavior":{"circuit_condition":{"comparator":">","constant":5,"first_signal":{"name":"iron-plate","type":"item"}},"circuit_enabled":true}}' wire=1,ins1,1;2,ins1,2
 e c/ins1 inserter 2,0 E net=c/hand1 wire=2,lamp0,2
@@ -116,7 +116,7 @@ e c/lamp0 small-lamp 3,0 config='{"control_behavior":{"use_colors":true}}'
 WIRED = """\
 fkp 2 factory wired
 size 4x2
-inst c Literal at 0,0 rot 0 sig -
+inst c Literal origin 0,0 rot 0 sig -
 wire alarm red
 wire ctl green
 wire grid copper
@@ -130,9 +130,9 @@ e c/lamp0 small-lamp 3,0
 PORTS = """\
 fkp 2 factory ported
 size 20x10
-inst both Sealed at 0,0 rot 0 sig -
-inst burn Sealed at 0,0 rot 0 sig -
-inst rib Sealed at 0,0 rot 0 sig -
+inst both Sealed origin 0,0 rot 0 sig -
+inst burn Sealed origin 0,0 rot 0 sig -
+inst rib Sealed origin 0,0 rot 0 sig -
 port both.plate at 19,5 dir E lane LR items iron-plate|iron-plate
 port burn.feed at 6,9 dir N lane LR items iron-ore|coal
 port rib.iron at 0,4 dir E lane L items iron-plate
@@ -200,7 +200,7 @@ class FormatTest(unittest.TestCase):
                           ("fkp 2 factory x\nbogus a b\n", "unknown line"),
                           ("fkp 2 factory x\nwire a b\n", "wire <name> red|green"),
                           ("fkp 2 factory x\nw a blue k/a k/b\n", "w <net> red|green"),
-                          ("fkp 2 factory x\nplot a at 0,0 rot 0 size 2x2\n", "surfaces only"),
+                          ("fkp 2 factory x\nplot a origin 0,0 rot 0 size 2x2\n", "surfaces only"),
                           ("fkp 2 surface x\nsize 3x3\n", "belongs to a factory"),
                           ("fkp 2 factory x\ne a/b transport-belt 1;1 E\n", "expected x,y"),
                           ("fkp 2 factory x\ne a/b transport-belt\n", "incomplete e line"),
@@ -232,7 +232,7 @@ class FormatTest(unittest.TestCase):
                      "box -1.5,0 3,3",
                      "claim c box 0,0 2.5,3",
                      "port a.p at 0.5,4 dir E lane L items x",
-                     "inst a Kind at 0.5,0 rot 0 sig -",
+                     "inst a Kind origin 0.5,0 rot 0 sig -",
                      "mark m@1 tiles 0.5,1"):
             with self.assertRaises(fkp.FkpError, msg=line) as cm:
                 fkp.loads("fkp 2 factory x\n" + line + "\n", "t.fkp")
@@ -505,7 +505,10 @@ class BoxTest(unittest.TestCase):
     def test_a_plots_box(self):
         lay = fkp.loads(SURFACE)
         self.assertEqual(lay.plots["mini"].box(), (10, 0, 16, 6))
-        self.assertEqual(fkp.Plot("f", -3, 2, 1, 5, 2).box(), (-3, 2, 1, 3))
+        self.assertEqual(fkp.Plot.at_corner("f", -3, 2, 1, 5, 2).box(), (-3, 2, 1, 3))
+        # a plot is placed by its origin: a quarter turn puts the factory's cell (0, 0) on
+        # the box's last column
+        self.assertEqual(fkp.Plot("f", 1, 2, 1, 5, 2).box(), (-3, 2, 1, 3))
         self.assertEqual(fkp.Plot("f", 4, 4, 0, 1, 1).box(), (4, 4, 4, 4))
 
     def test_a_mark_is_cells(self):
@@ -595,32 +598,37 @@ class PortTest(unittest.TestCase):
         self.assertEqual(lay.with_([]).ports, lay.ports)
 
     def test_a_port_is_in_its_modules_own_frame(self):
-        # the tile in the layout is the record's, moved (and turned) with the instance
-        rec = fkp.Inst("m", "Sealed", {}, -4, 3, 0, "-")
+        # the tile in the layout is the record's, turned about the instance's origin cell and
+        # moved with it (SPEC G9); the instance's size plays no part
         port = fkp.PortRec("m.out", 0, 4, 4, "L", "x")
-        self.assertEqual(fkp.port_tile(rec, port), (-4, 7))
-        rec.rot = 1                                    # a 6x5 module turned: 5 wide, 6 high
-        self.assertIsNone(fkp.port_tile(rec, port))
-        self.assertEqual(fkp.port_tile(rec, port, (6, 5)), (-4, 3))    # its south-west corner
-        rec.rot = 2
-        self.assertEqual(fkp.port_tile(rec, port, (6, 5)), (1, 3))
-        rec.rot = 3
-        self.assertEqual(fkp.port_tile(rec, port, (6, 5)), (0, 8))
+        self.assertEqual(fkp.port_tile(fkp.Inst("m", "Sealed", {}, -4, 3, 0, "-"), port), (-4, 7))
+        self.assertEqual(fkp.port_tile(fkp.Inst("m", "Sealed", {}, 0, 3, 1, "-"), port), (-4, 3))
+        self.assertEqual(fkp.port_tile(fkp.Inst("m", "Sealed", {}, 1, 7, 2, "-"), port), (1, 3))
+        self.assertEqual(fkp.port_tile(fkp.Inst("m", "Sealed", {}, -4, 8, 3, "-"), port), (0, 8))
+
+    def test_a_line_placed_at_a_corner_is_refused(self):
+        # the form before origins: an error that says how to get the layout again, never read
+        for line in ("inst m Sealed at 6,3 rot 0 sig -",):
+            with self.assertRaises(fkp.FkpError) as cm:
+                fkp.loads(f"fkp 2 factory x\n{line}\n")
+            self.assertIn("build the layout again", str(cm.exception))
+        with self.assertRaises(fkp.FkpError) as cm:
+            fkp.loads("fkp 2 surface s\nplot a at 0,0 rot 0 size 2x2\n")
+        self.assertIn("build the layout again", str(cm.exception))
 
     def test_port_invariants(self):
-        text = ("fkp 2 factory x\nbox -4,-3 9,6\ninst m Sealed at 6,3 rot 0 sig -\n"
+        text = ("fkp 2 factory x\nbox -4,-3 9,6\ninst m Sealed origin 6,3 rot 0 sig -\n"
                 "port m.out at 3,3 dir E lane L items x\n")
         self.assertEqual(problems(text), "")
         self.assertIn("port m.out: tile 10,3 is outside the factory's -4,-3..9,6 frame",
                       problems(text.replace("at 3,3", "at 4,0")))
         self.assertIn("port m.out: no inst line m in the layout",
                       problems(text.replace("inst m ", "inst n ")))
-        # a turned module's port is checked once its size is known
-        turned = text.replace("rot 0", "rot 1").replace("at 3,3", "at 0,4")
-        self.assertEqual(problems(turned), "")
-        self.assertEqual(problems(turned, sizes={"m": (6, 5)}), "")           # lands on 6,3
+        # a turned module's port turns about the instance's origin cell
+        turned = text.replace("origin 6,3 rot 0", "origin 10,3 rot 1").replace("at 3,3", "at 0,4")
+        self.assertEqual(problems(turned), "")                                # lands on 6,3
         self.assertIn("port m.out: tile 10,3 is outside",
-                      problems(turned.replace("at 0,4", "at 0,0"), sizes={"m": (6, 5)}))
+                      problems(turned.replace("at 0,4", "at 0,0")))
 
 
 class WireTest(unittest.TestCase):
@@ -870,7 +878,7 @@ class GameSettingsTest(unittest.TestCase):
         fac = fkp.loads("fkp 2 factory mall\nsize 6x2\nwire w red\nw w red a/c0 ~n/i0\n"
                         "e a/c0 iron-chest 0,0\n"
                         "e ~n/i0 inserter 1,0 E net=n if=iron-plate<5\n")
-        s = compose.compose(fkp.loads("fkp 2 surface nauvis\nplot mall at 10,10 rot 0 size 6x2\n"),
+        s = compose.compose(fkp.loads("fkp 2 surface nauvis\nplot mall origin 10,10 rot 0 size 6x2\n"),
                             {"mall": fac}, CAT)
         rows = s.rows() + [
             {"src": "power/p0", "name": "small-electric-pole", "x": 0.5, "y": 5.5,
@@ -888,7 +896,7 @@ class GameSettingsTest(unittest.TestCase):
         self.assertEqual(doc["wires"], codec.wire_list(rows, wires, links))
 
     def test_wires_resolve_on_a_turned_plot(self):
-        lay = fkp.loads("fkp 2 surface s\nplot circuit at 10,0 rot 1 size 1x4\n")
+        lay = fkp.loads("fkp 2 surface s\nplot circuit origin 10,0 rot 1 size 1x4\n")
         s = compose.compose(lay, {"circuit": fkp.loads(CIRCUIT)}, CAT)
         self.assertEqual(s.problems, [])
         rows = s.rows()
@@ -938,18 +946,20 @@ class ComposeTest(unittest.TestCase):
 
     def test_every_rotation_keeps_footprints_in_the_plot(self):
         for rot in range(4):
-            text = f"fkp 2 surface s\nplot mini at 3,-4 rot {rot} size 7x7\n"
+            o = fkp.Plot.at_corner("mini", 3, -4, rot, 7, 7)
+            self.assertEqual(o.box(), (3, -4, 9, 2), rot)
+            text = f"fkp 2 surface s\nplot mini origin {o.x},{o.y} rot {rot} size 7x7\n"
             s = compose.compose(fkp.loads(text), {"mini": fkp.loads(MINI)}, CAT)
             self.assertEqual(s.problems, [], rot)
             # 2 machines x 9 + 4 inserters + 1 pole + 9 belts + 2 undergrounds + a 2-tile splitter
             self.assertEqual(len(s.tiles), 36, rot)
 
     def test_overlapping_plots_are_refused(self):
-        s = surface_with(SURFACE.replace("plot turned at 20,0", "plot turned at 15,3"))
+        s = surface_with(SURFACE.replace("plot turned origin 26,0", "plot turned origin 21,3"))
         self.assertIn("plots mini and turned overlap", s.problems)
         self.assertTrue(any("is already nauvis:mini/" in p for p in s.problems))
         # plots that touch share no cell: mini's last column is 16
-        s = surface_with(SURFACE.replace("plot turned at 20,0", "plot turned at 17,0"))
+        s = surface_with(SURFACE.replace("plot turned origin 26,0", "plot turned origin 23,0"))
         self.assertEqual(s.problems, [])
 
     def test_plot_problems(self):

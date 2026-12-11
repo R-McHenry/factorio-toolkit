@@ -111,9 +111,9 @@ class ApplyTest(unittest.TestCase):
 
     def test_lab_seeds_ore_only_without_a_terrain(self):
         # a real terrain (transplanted ore) is under the drills already: nothing is seeded
-        lay = fkp.loads("fkp 2 factory d\nsize 3x3\ninst m MinerRow n=1 resource=iron-ore at 0,0 "
+        lay = fkp.loads("fkp 2 factory d\nsize 3x3\ninst m MinerRow n=1 resource=iron-ore origin 0,0 "
                         "rot 0 sig x\ne m/m0 electric-mining-drill 1,1 S resource=iron-ore\n")
-        s = compose.compose(fkp.loads("fkp 2 surface lab\nplot d at 0,0 rot 0 size 3x3\n"),
+        s = compose.compose(fkp.loads("fkp 2 surface lab\nplot d origin 0,0 rot 0 size 3x3\n"),
                             {"d": lay}, CAT)
         want = [("electric-mining-drill", 1.5, 1.5, 8)]
         for seed, seeds in ((True, 1), (False, 0)):

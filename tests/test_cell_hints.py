@@ -100,7 +100,7 @@ class Frames(unittest.TestCase):
     def test_a_shape_holds_its_vertex_cells_and_what_lies_between(self):
         from fkcore.frame import Frame
         f = Frame.from_polygon([(0, 0), (3, 0), (3, 3), (0, 3)])
-        self.assertEqual(f, Frame.from_box(4, 4))
+        self.assertEqual(f, Frame.from_size(4, 4))
         tri = Frame.from_polygon([(0, 0), (4, 0), (0, 4)])
         self.assertEqual(tri.rows_text(), ["#####", "####.", "###..", "##...", "#...."])
 

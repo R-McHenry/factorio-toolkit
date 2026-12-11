@@ -146,19 +146,19 @@ class CarryoverTest(unittest.TestCase):
 
 class FootprintTest(unittest.TestCase):
     def test_a_turned_stack_says_its_box_growth_and_head(self):
-        # P5-NOTES 11: rot 2 turns the Stack about its origin, the head's corner (5.1), so its
-        # head lies west of it and its cells grow south from there; the boxes are the placed cells'
+        # P5-NOTES 11: rot 2 turns the Stack about its origin cell (SPEC G9), so its head lies
+        # west of it and its cells grow south from there; a box is its first and last cells
         flat = flat_of(LINE.replace("@(0, 4)", "@(-1, 3, rot 2)"))
         lay, _ = expand.expand_factory(flat, CAT)
         g = expand.stack_geometry(flat, lay, "line", CAT)
         self.assertEqual((g["box"], g["origin"], g["grow0"], g["grow"], g["head_box"]),
-                         ((-9, 1, 0, 13), (0, 4), "n", "s", (-9, 1, 0, 4)))
-        self.assertEqual(g["turns"][2][1:], ((-9, 1, 0, 13), "s", (-9, 1, 0, 4)))
-        self.assertIn("box -9,1..-1,12 (9x12), origin 0,4 (on its edge); grows south (north "
+                         ((-9, 1, -1, 12), (-1, 3), "n", "s", (-9, 1, -1, 3)))
+        self.assertEqual(g["turns"][2][1:], ((-9, 1, -1, 12), "s", (-9, 1, -1, 3)))
+        self.assertIn("box -9,1..-1,12 (9x12), origin -1,3 (on its edge); grows south (north "
                       "unturned); head line.0 at -9,1..-1,3", expand.stack_line(flat, lay, "line",
                                                                                CAT))
         text = expand.explain(flat, lay, "line", CAT)
-        self.assertIn("rot 0  box 0,-5..8,6", text)
+        self.assertIn("rot 0  box -1,-6..7,5", text)        # the same origin cell, unturned
         self.assertIn("inst      3        Cell", text)
 
 

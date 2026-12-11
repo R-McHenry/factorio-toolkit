@@ -192,7 +192,7 @@ def boot(recipe):
                     f"e m/m0 assembling-machine-1 3,1 recipe={recipe}\n"
                     "e ~o/o0 fast-inserter 5,1 W net=o\n"
                     "e box/c1 wooden-chest 6,1\n")
-    return compose.compose(fkp.loads("fkp 2 surface nauvis\nplot b at 0,0 rot 0 size 7x3\n"),
+    return compose.compose(fkp.loads("fkp 2 surface nauvis\nplot b origin 0,0 rot 0 size 7x3\n"),
                            {"b": lay}, CAT)
 
 

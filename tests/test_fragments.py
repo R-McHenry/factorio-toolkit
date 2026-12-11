@@ -160,7 +160,10 @@ class ExpandTest(unittest.TestCase):
 
     def test_rotated_instance(self):
         rec = self.lay.insts["coal_copper"]
-        self.assertEqual((rec.x, rec.y, rec.rot), (30, 0, 1))
+        # the record is the origin cell: the row's own cell (0, 0), on the turned box's last
+        # column (the box starts at 30,0)
+        self.assertEqual((rec.x, rec.y, rec.rot), (33, 0, 1))
+        self.assertEqual(expand.frame_of(self.flat, self.lay, "coal_copper", CAT)[:2], (30, 0))
         m0 = self.lay.entities["coal_copper/m0"]
         self.assertEqual((self.lay.xy(m0), self.lay.dir(m0)), ((32, 1), 12))  # was facing S, now W
 
@@ -174,7 +177,7 @@ class ExpandTest(unittest.TestCase):
 
     def test_explain(self):
         text = expand.explain(self.flat, self.lay, "red", CAT)
-        self.assertIn("red = AsmRow<n=5, recipe=automation-science-pack> at 0,28 rot 0", text)
+        self.assertIn("red = AsmRow<n=5, recipe=automation-science-pack> origin 0,28 rot 0", text)
         self.assertIn("net copper", text)
         self.assertIn("net gear", text)
         self.assertIn("net packs", text)

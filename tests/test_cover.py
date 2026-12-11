@@ -27,7 +27,7 @@ def L(text, size=None, name="t"):
     owners = sorted({l.split()[1].rsplit("/", 1)[0] for l in lines if l.startswith("e ")}
                     - {"power"})
     head = [f"fkp 2 factory {name}"] + ([f"size {size}"] if size else [])
-    head += [f"inst {o} Literal at 0,0 rot 0 sig -" for o in owners if not o.startswith("~")]
+    head += [f"inst {o} Literal origin 0,0 rot 0 sig -" for o in owners if not o.startswith("~")]
     return fkp.loads("\n".join(head + lines) + "\n")
 
 
@@ -164,7 +164,7 @@ class CoverTest(unittest.TestCase):
         lay = L("e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel", "6x6")
         out = apply_cover(lay, CAT)
         self.assertEqual(fkp.dumps(out, CAT), (
-            "fkp 2 factory t\nsize 6x6\ninst m Literal at 0,0 rot 0 sig -\n"
+            "fkp 2 factory t\nsize 6x6\ninst m Literal origin 0,0 rot 0 sig -\n"
             "cover power power pole=medium-electric-pole\n"
             "e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel\n"
             "e power/p0 medium-electric-pole 3,0\n"))

@@ -6,7 +6,7 @@
 """
 import unittest
 
-from fkcore import expand, frames, lang
+from fkcore import expand, lang
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -32,8 +32,8 @@ class SingleMachineTest(unittest.TestCase):
     def test_a_single_machine_lands_where_its_frame_says(self):
         for rot in range(4):
             flat, lay, _notes = laid(f"c = Chest<provider> @(3, 2, rot {rot})")
-            b = frames.Box(0, 0, 1, 1, flat.frames.find("c")).in_(flat.frames)
-            self.assertEqual(tiles(lay, "c/c0"), [(int(b.x0), int(b.y0))], rot)
+            c = flat.tree.find("c").cell(0, 0).in_(flat.tree)
+            self.assertEqual(tiles(lay, "c/c0"), [c.xy(flat.tree)], rot)
 
 
 STACK = """
@@ -52,9 +52,9 @@ class StackGrowthTest(unittest.TestCase):
     def test_cell_0_stays_at_the_origin_whatever_n(self):
         for n in (1, 2, 5):
             flat, lay, _notes = laid(STACK.replace("N", str(n)))
-            self.assertEqual(expand.placed_box(flat, lay, "s/0", CAT), (10, 20, 13, 22), n)
+            self.assertEqual(expand.placed_box(flat, lay, "s/0", CAT), (10, 20, 12, 21), n)
             if n > 1:      # growing north: cell 1 above cell 0
-                self.assertEqual(expand.placed_box(flat, lay, "s/1", CAT), (10, 18, 13, 20))
+                self.assertEqual(expand.placed_box(flat, lay, "s/1", CAT), (10, 18, 12, 19))
 
 
 class BusLettersTest(unittest.TestCase):
@@ -71,11 +71,10 @@ net b: bus.tap1 -> box
         for rot in range(4):
             flat, lay, notes = laid(self.SRC.replace("ROT", str(rot)))
             self.assertEqual(notes, [], rot)
-            me = flat.frames.find("bus")
+            me = flat.tree.find("bus")
             # each port's belt (one tile) by its cell, read in the bus's own frame
-            got[rot] = {k: frames.Tile(*lay.xy(lay.entities[f"bus/{k}"]), flat.frames).in_(me)
+            got[rot] = {k: flat.tree.cell(*lay.xy(lay.entities[f"bus/{k}"])).in_(me).xy(me)
                         for k in ("load1", "tap1")}
-            got[rot] = {k: (p.x, p.y) for k, p in got[rot].items()}
         for rot in (1, 2, 3):
             self.assertEqual(got[rot], got[0], rot)
 

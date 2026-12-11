@@ -709,7 +709,7 @@ w w red a/c0 ~n/i0
 e a/c0 iron-chest 0,0
 e ~n/i0 inserter 1,0 E net=n if=iron-plate<5
 """)
-        surf = fkp.loads("fkp 2 surface nauvis\nplot mall at 10,10 rot 0 size 6x2\n")
+        surf = fkp.loads("fkp 2 surface nauvis\nplot mall origin 10,10 rot 0 size 6x2\n")
         s = compose.compose(surf, {"mall": fac}, CAT)
         self.assertEqual(s.wires, [fkp.Wire("mall/w", "red", "nauvis:mall/a/c0",
                                             "nauvis:mall/~n/i0")])

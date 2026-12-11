@@ -22,7 +22,7 @@ def setup():
     lay, _ = expand.expand_factory(flat, CAT)
     lay.name = "gears"
     w, h = lay.size
-    surface = fkp.loads(f"fkp 2 surface nauvis\nplot gears at 30,-20 rot 0 size {w}x{h}\n")
+    surface = fkp.loads(f"fkp 2 surface nauvis\nplot gears origin 30,-20 rot 0 size {w}x{h}\n")
     s = compose.compose(surface, {"gears": lay}, CAT)
     return s, {"gears": flat}, {"gears": rates.solve(flat)}
 

@@ -17,7 +17,7 @@ from fkcore.catalog import Catalog
 from fkcore.sense import Verdict
 
 CAT = Catalog.load()
-WIDE = ("fkp 2 factory t\nsize 300x20\ninst m Literal at 0,0 rot 0 sig -\n"
+WIDE = ("fkp 2 factory t\nsize 300x20\ninst m Literal origin 0,0 rot 0 sig -\n"
         "e m/c0 passive-provider-chest 250,10\n")
 
 
@@ -87,7 +87,7 @@ class ReportBomReachTest(unittest.TestCase):
 
 
 def _design(text):
-    return compose.compose(fkp.loads("fkp 2 surface lab\nplot sa at 0,0 rot 0 size 40x20\n"),
+    return compose.compose(fkp.loads("fkp 2 surface lab\nplot sa origin 0,0 rot 0 size 40x20\n"),
                            {"sa": fkp.loads("fkp 2 factory sa\nsize 40x20\n"
                                             "cover robots robots roboport=roboport\n" + text)},
                            CAT)

@@ -12,7 +12,7 @@ MINI = convert(test_fkp.MINI, CAT)[0]           # fkp 2 text, whichever form tes
 SURFACE = """\
 fkp 2 surface nauvis
 cover robots robots
-plot mini at 10,0 rot 0 size 7x7
+plot mini origin 10,0 rot 0 size 7x7
 claim boom-test box 30,0 34,4 until 4500000 "explosives trial"
 mark Rory_618@4000000 tiles 40,0 40,1 until 4100000
 e robots/r0 roboport 2,10

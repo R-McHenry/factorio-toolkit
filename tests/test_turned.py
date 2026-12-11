@@ -61,7 +61,7 @@ LIVE_TURNED = {
 def composed(plot, module, at, size):
     with open(os.path.join(DATA, f"{module}.fkp"), encoding="utf-8") as fh:
         lay = fkp.loads(fh.read())
-    return compose.compose(fkp.loads(f"fkp 2 surface nauvis\nplot {plot} at {at} rot 0 size "
+    return compose.compose(fkp.loads(f"fkp 2 surface nauvis\nplot {plot} origin {at} rot 0 size "
                                      f"{size} module={module}\n"), {plot: lay}, CAT)
 
 

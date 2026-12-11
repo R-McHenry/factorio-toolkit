@@ -1,10 +1,10 @@
-"""Three bugs in turned designs (assessment-20261208/ISOTROPY-AUDIT.md rules 4, 5 and 6), fixed
-through ``fkcore.frames``: one small test each.
+"""Three bugs in turned designs (assessment-20261208/ISOTROPY-AUDIT.md rules 4, 5 and 6): one
+small test each.
 
 - Rule 4: beacons under a turned module were dropped (their place needed a fragment before the
   nets were resolved, and the error was swallowed).
-- Rule 5: ``expand._unturn2`` (then ``_unturn``) was not the inverse of ``compose.turn`` for a
-  frame that isn't square, at rot 1 and 3.
+- Rule 5: reading a placed centre back into an instance's own cells (``expand._own2``) was not
+  the inverse of its placement for a frame that isn't square, at rot 1 and 3.
 - Rule 6: a combinator (1x2, no direction) in a quarter-turned module had its centre turned but
   not its size, and the build stopped.
 """
@@ -12,7 +12,6 @@ import unittest
 
 from fkcore import compose, expand, lang
 from fkcore.catalog import Catalog
-from fkcore.compose import turn
 from fkcore.elaborate import elaborate
 
 CAT = Catalog.load()
@@ -29,10 +28,12 @@ class UnturnTest(unittest.TestCase):
             for rot in range(4):
                 for x in range(w):
                     for y in range(h):
-                        # the cell's middle in doubled integers (cells.centre2)
-                        cx2, cy2 = 2 * x + 1, 2 * y + 1
-                        tx, ty, _d = turn(cx2, cy2, None, rot, (2 * w, 2 * h))
-                        self.assertEqual(expand._unturn2(tx, ty, (w, h), rot), (cx2, cy2),
+                        # the cell's middle in doubled integers (cells.centre2), where the
+                        # placement puts the cell
+                        at = expand.corner_transform((7, -3, rot), (w, h))
+                        tx, ty = at.cell(x, y)
+                        self.assertEqual(expand._own2(at, 2 * tx + 1, 2 * ty + 1),
+                                         (2 * x + 1, 2 * y + 1),
                                          f"cell {x},{y} of {w}x{h} at rot {rot}")
                         self.assertEqual(compose.unturn_cell(
                             *compose.turn_cell(x, y, rot, (w, h)), rot, (w, h)), (x, y))

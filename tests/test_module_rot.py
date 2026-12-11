@@ -70,11 +70,14 @@ class ModuleRotTest(unittest.TestCase):
         assert all("no net (no-feed/no-taker)" in n for n in cls.notes0), cls.notes0  # the gears
         # the module's frame: its origin to the far edges of its rows' frames
         boxes = [expand.frame_of(cls.flat0, cls.lay0, p, CAT) for p in ROWS]
-        cls.size = (max(b[2] for b in boxes) - X0, max(b[3] for b in boxes) - Y0)
+        cls.size = (max(b[2] for b in boxes) + 1 - X0, max(b[3] for b in boxes) + 1 - Y0)
 
     def test_rot_0_adds_the_hints(self):
         rec = self.lay0.insts["b/ore"]
-        self.assertEqual((rec.x, rec.y, rec.rot), (X0 + 14, Y0, 2))
+        # the record is the row's origin cell; turned twice, the row's box ends on it
+        self.assertEqual(rec.rot, 2)
+        box = expand.frame_of(self.flat0, self.lay0, "b/ore", CAT)
+        self.assertEqual((box[:2], box[2:]), ((X0 + 14, Y0), (rec.x, rec.y)))
         self.assertEqual(self.size, (27, 31))
 
     def test_every_entity_lands_where_turning_the_rot_0_layout_puts_it(self):

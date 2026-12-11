@@ -159,7 +159,7 @@ class TemplateTest(unittest.TestCase):
             net b: bus.tap1 -> box
         """)
         self.assertEqual(notes, [])
-        self.assertEqual(expand.frame_of(flat, lay, "bus", CAT), (4, 0, 8, 12))
+        self.assertEqual(expand.frame_of(flat, lay, "bus", CAT), (4, 0, 7, 11))
         self.assertEqual(lay.dir(lay.entities["bus/b1_0"]), 8)              # its belts run south
         self.assertEqual({lay.dir(e) for e in lay.entities.values() if e.name == "splitter"}, {8})
         # turned clockwise, its own south is the west: the load's belt on the west column, the

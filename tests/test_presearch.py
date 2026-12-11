@@ -43,7 +43,7 @@ def _seal_checks_whole(flat, lay, cat):
     """``seal_checks`` as it was before 54-presearch: every entity for every sealed module (with
     5.0's split: a module's own contents judged against its claim, a foreign net against its
     hull)."""
-    from fkcore.expand import claim_shape_of, frame_shape_of
+    from fkcore.centres import claim_shape_of, frame_shape_of      # the router's readers
     out, boxes, shapes, claims = [], {}, {}, {}
     for path in lay.insts:
         if path in flat.insts and path in flat.sealed:

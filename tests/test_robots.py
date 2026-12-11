@@ -28,7 +28,7 @@ def gears_layout():
 
 def surface(lay, at, kit=True):
     w, h = lay.size
-    text = f"fkp 2 surface nauvis\nplot gears at {at[0]},{at[1]} rot 0 size {w}x{h}\n"
+    text = f"fkp 2 surface nauvis\nplot gears origin {at[0]},{at[1]} rot 0 size {w}x{h}\n"
     if kit:
         text += "cover kit robots\ne kit/r0 roboport 8,8\n"
     return compose.compose(fkp.loads(text), {"gears": lay}, CAT)
@@ -65,7 +65,7 @@ class RobotsTest(unittest.TestCase):
         self.assertIn("nothing to judge against", lines[0])
 
 
-GATED = ("fkp 2 factory t\nsize 80x12\ninst m Literal at 0,0 rot 0 sig -\n"
+GATED = ("fkp 2 factory t\nsize 80x12\ninst m Literal origin 0,0 rot 0 sig -\n"
          "e m/c0 passive-provider-chest 2,2\n"
          "e m/i0 long-handed-inserter 2,3 N logistic=pipe<100\n"
          "e m/i1 long-handed-inserter 70,3 N logistic=iron-chest<20\n")
@@ -74,7 +74,7 @@ GATED = ("fkp 2 factory t\nsize 80x12\ninst m Literal at 0,0 rot 0 sig -\n"
 def lab_surface(lay):
     """``lay`` as the one plot of a surface with no roboport of its own (a lab slot)."""
     w, h = lay.size
-    return compose.compose(fkp.loads(f"fkp 2 surface lab\nplot t at 0,0 rot 0 size {w}x{h}\n"),
+    return compose.compose(fkp.loads(f"fkp 2 surface lab\nplot t origin 0,0 rot 0 size {w}x{h}\n"),
                            {"t": lay}, CAT)
 
 
@@ -205,7 +205,7 @@ class LogisticGateTest(unittest.TestCase):
         self.assertIn("put a `Roboport` in the design", dead[0].msg)
 
 
-FAR = ("fkp 2 factory t\nsize 80x12\ninst m Literal at 0,0 rot 0 sig -\n"
+FAR = ("fkp 2 factory t\nsize 80x12\ninst m Literal origin 0,0 rot 0 sig -\n"
        "e m/c0 passive-provider-chest 2,2\n")
 
 

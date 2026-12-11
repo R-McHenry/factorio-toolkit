@@ -156,7 +156,7 @@ class WiresTest(unittest.TestCase):
         lay = fkp.loads("fkp 2 factory f\nsize 12x6\ne p/p0 small-electric-pole 0,0\n"
                         "e p/p1 small-electric-pole 4,0\ne m/c0 wooden-chest 2,2\n"
                         "e m/i0 inserter 3,2 E\n")
-        s = compose.compose(fkp.loads("fkp 2 surface lab\nplot f at 0,0 rot 0 size 12x6\n"),
+        s = compose.compose(fkp.loads("fkp 2 surface lab\nplot f origin 0,0 rot 0 size 12x6\n"),
                             {"f": lay}, CAT)
         world = [["wooden-chest", 2.5, 2.5, 1, "inserter", 3.5, 2.5, 1]]   # by hand
         calls = []
@@ -179,7 +179,7 @@ class WiresTest(unittest.TestCase):
         # from B (p1, 2026-11-15: 230 poles on one network were five 3 s after a paste)
         lay = fkp.loads("fkp 2 factory f\nsize 12x2\ne p/p0 small-electric-pole 0,0\n"
                         "e p/p1 small-electric-pole 3,0\ne p/p2 small-electric-pole 6,0\n")
-        s = compose.compose(fkp.loads("fkp 2 surface lab\nplot f at 0,0 rot 0 size 12x2\n"),
+        s = compose.compose(fkp.loads("fkp 2 surface lab\nplot f origin 0,0 rot 0 size 12x2\n"),
                             {"f": lay}, CAT)
         A, N, B = (["small-electric-pole", x, 0.5, 5] for x in (0.5, 3.5, 6.5))
         old = [A + B]
@@ -230,7 +230,7 @@ class WiresTest(unittest.TestCase):
     def test_a_partial_apply_lays_the_whole_designs_pole_wires(self):
         lay = fkp.loads("fkp 2 factory f\nsize 12x2\ne p/p0 small-electric-pole 0,0\n"
                         "e p/p1 small-electric-pole 3,0\ne p/p2 small-electric-pole 6,0\n")
-        s = compose.compose(fkp.loads("fkp 2 surface lab\nplot f at 0,0 rot 0 size 12x2\n"),
+        s = compose.compose(fkp.loads("fkp 2 surface lab\nplot f origin 0,0 rot 0 size 12x2\n"),
                             {"f": lay}, CAT)
         poles = applymod.design_poles(s, CAT)
         rows = applymod.scope_rows(s)
@@ -244,7 +244,7 @@ class UpgradeTest(unittest.TestCase):
     def setUp(self):
         lay = fkp.loads("fkp 2 factory f\nsize 6x2\ne ~n/i0 fast-inserter 0,0 E net=n\n"
                         "e box/c0 iron-chest 2,0\n")
-        self.s = compose.compose(fkp.loads("fkp 2 surface lab\nplot f at 0,0 rot 0 size 6x2\n"),
+        self.s = compose.compose(fkp.loads("fkp 2 surface lab\nplot f origin 0,0 rot 0 size 6x2\n"),
                                  {"f": lay}, CAT)
 
     def before(self):
