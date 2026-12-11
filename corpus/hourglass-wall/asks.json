@@ -8,7 +8,7 @@
    "total": 12.0
   }
  },
- "ends": {
+ "connections": {
   "p0": {
    "role": "driver",
    "net": "plates",

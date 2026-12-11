@@ -120,7 +120,7 @@ class AsksArgument(unittest.TestCase):
         rows = [dataclasses.replace(r, rate=r.rate / 2) if r is row else r for r in table.rows]
         other = steps.AskTable(rows, table.nets, table.basis)
         halved = steps.route(flat, lay, CAT, asks=other)
-        self.assertAlmostEqual(halved.sizing["need"][(row.net, row.end, "in")], row.rate / 2)
+        self.assertAlmostEqual(halved.sizing["need"][(row.net, row.connection, "in")], row.rate / 2)
 
 
 if __name__ == "__main__":

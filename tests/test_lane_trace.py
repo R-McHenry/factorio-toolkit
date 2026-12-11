@@ -84,7 +84,7 @@ def _mix(flat, lay):
     """The foreign ends of the router's layout ``lay``; the port edges are the build's (tiles,
     the same on both sides)."""
     ports = expand.port_edges(flat, centres.leave(lay, CAT), CAT) if flat.ports else None
-    return lanes.foreign_ends(lay, CAT, flat, ports)
+    return lanes.foreign_connections(lay, CAT, flat, ports)
 
 
 #: The T6 Ridge shape, small: a column's cells pass iron | copper up a paired belt; the column

@@ -9,7 +9,7 @@
    "total": 0.85
   }
  },
- "ends": {
+ "connections": {
   "rfchain/frames": {
    "role": "consumer",
    "net": "product",

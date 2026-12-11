@@ -9,7 +9,7 @@
    "total": 8.3333
   }
  },
- "ends": {
+ "connections": {
   "redchain/red": {
    "role": "consumer",
    "net": "product",

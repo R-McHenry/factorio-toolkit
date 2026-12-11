@@ -47,7 +47,7 @@ class FormatTest(unittest.TestCase):
     def test_every_consumer_with_a_figure_is_positive(self):
         """SPEC A6: a figure is a rate above zero."""
         for e in ENTRIES:
-            for end, a in e.ends.items():
+            for end, a in e.connections.items():
                 if a.get("rate") is not None:
                     self.assertGreater(a["rate"], 0, (e.name, end))
 
@@ -62,10 +62,10 @@ class FormatTest(unittest.TestCase):
             name = e.name.split("-", 1)[1]
             rates, nc, _wall = hg.spec(name)
             each = round(sum(rates) / nc, 4)
-            low = (corpus.HOURGLASS_LOWERED.get(name) or {}).get("ends", {})
+            low = (corpus.HOURGLASS_LOWERED.get(name) or {}).get("connections", {})
             with self.subTest(entry=e.name):
-                self.assertEqual([e.ends[f"p{i}"]["rate"] for i in range(len(rates))], rates)
-                self.assertEqual({f"c{j}": e.ends[f"c{j}"]["rate"] for j in range(nc)},
+                self.assertEqual([e.connections[f"p{i}"]["rate"] for i in range(len(rates))], rates)
+                self.assertEqual({f"c{j}": e.connections[f"c{j}"]["rate"] for j in range(nc)},
                                  {f"c{j}": low.get(f"c{j}", each) for j in range(nc)})
                 with open(e.path("asks.json"), encoding="utf-8") as fh:
                     self.assertEqual("lowered" in json.load(fh), bool(low))
@@ -86,20 +86,20 @@ class FormatTest(unittest.TestCase):
             d = os.path.join(tmp, e.name)
             shutil.copytree(e.folder, d)
             asks = e.asks
-            asks["ends"]["c99"] = {"role": "consumer", "net": "plates", "item": "iron-plate",
+            asks["connections"]["c99"] = {"role": "consumer", "net": "plates", "item": "iron-plate",
                                    "rate": 1.0}
-            del asks["ends"]["c0"]["rate"]
+            del asks["connections"]["c0"]["rate"]
             with open(os.path.join(d, "asks.json"), "w", encoding="utf-8") as fh:
                 json.dump(asks, fh)
             got = corpus.check_entry(corpus.Entry(d), CAT)
-            self.assertTrue(any(p.startswith("c99: not an end") for p in got), got)
+            self.assertTrue(any(p.startswith("c99: not a connection") for p in got), got)
             self.assertTrue(any(p.startswith("c99: not in layout") for p in got), got)
             self.assertTrue(any(p.startswith("c0: no rate") for p in got), got)
-            asks["ends"]["c0"]["rate"] = 0.8
-            del asks["ends"]["c99"]
+            asks["connections"]["c0"]["rate"] = 0.8
+            del asks["connections"]["c99"]
             # P1: the total is the lesser of supply and need; a consumer asked more than the
             # drivers supply leaves it at the supply, a total off both is found
-            asks["ends"]["c1"]["rate"] = 9.0
+            asks["connections"]["c1"]["rate"] = 9.0
             with open(os.path.join(d, "asks.json"), "w", encoding="utf-8") as fh:
                 json.dump(asks, fh)
             self.assertEqual(corpus.check_entry(corpus.Entry(d), CAT), [])
@@ -208,7 +208,7 @@ class AdmitTest(unittest.TestCase):
                                     ("c1", "iron-plate", 2.0, 1.95)], ends)
         self.assertTrue(ok)
         self.assertEqual([r[-1] for r in table], ["intermittent, connected", "pass"])
-        _t, ok = corpus.compare([{"end": "c0", "item": "iron-plate", "asked": None, "got": 0.0,
+        _t, ok = corpus.compare([{"connection": "c0", "item": "iron-plate", "asked": None, "got": 0.0,
                                   "connected": False}, ("c1", "iron-plate", 2.0, 2.0)], ends)
         self.assertFalse(ok)
 
@@ -245,7 +245,7 @@ class JudgeTest(unittest.TestCase):
         """SPEC A3: the asked figure of a row is the ask table's, the judged one the judge's."""
         e = next(x for x in ENTRIES if x.name == "hourglass-8to8")
         g, rows = corpus.grade_stored(e, CAT)
-        mine = {(g.names.get(r.end, r.end), r.role): (r.asked, r.got) for r in g.judged.rows}
+        mine = {(g.names.get(r.connection, r.connection), r.role): (r.asked, r.got) for r in g.judged.rows}
         for end, role, _i, asked, got in rows:
             self.assertEqual(mine[(end, role)], (asked, got), end)
 
@@ -265,7 +265,7 @@ class JudgeTest(unittest.TestCase):
             if not e.name.startswith("hourglass-") or not e.admitted:
                 continue
             with self.subTest(entry=e.name):
-                o = {d["end"]: d["got"] for d in map(corpus.oracle_row, e.admitted["rows"])}
+                o = {d["connection"]: d["got"] for d in map(corpus.oracle_row, e.admitted["rows"])}
                 for end, role, _i, asked, got in corpus.judge_stored(e, CAT):
                     if role != "consumer" or got is None or o.get(end) is None:
                         continue

@@ -22,7 +22,7 @@ def build(b):
     b.elaborate()                         # the source -> netlists and their checks
     b.size()                              # n=auto rows: the fewest machines for the targets
     b.report_rates()                      # the nominal rate model, asserts, targets
-    b.asks()                              # the ask table: a figure for each end of each net
+    b.asks()                              # the ask table: a figure for each connection of each net
     b.place(keep="pinned")                # every instance by its @(x, y) hint
     b.stock("before_route")
     # keep every route that still fits and route the rest; a net that fails keeps the route

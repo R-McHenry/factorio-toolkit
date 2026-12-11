@@ -9,7 +9,7 @@
    "note": "the ports' nets a0..a3 and z0..z3 meet in the Balancer piece; 'plates' is the design's one flow, inputs to outputs"
   }
  },
- "ends": {
+ "connections": {
   "b/i0": {
    "role": "driver",
    "net": "plates",

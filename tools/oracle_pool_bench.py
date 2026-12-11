@@ -44,7 +44,7 @@ def one(name):
         o.feed(p, asks=asks)
         m = o.measure(p, 3600, asks=asks, warm="settle")
     rows = ct._named(list(m), m)
-    cons = [d for d in rows if e.ends.get(d["end"], {}).get("role") == "consumer"]
+    cons = [d for d in rows if e.connections.get(d["connection"], {}).get("role") == "consumer"]
     # C2: within the oracle tolerance (fkcore/tolerances.py, read by corpus.py by path)
     met = sum(1 for d in cons if d["asked"]
               and d["got"] >= (1 - ct.ORACLE_TOL) * d["asked"] - 1e-9)

@@ -9,7 +9,7 @@
    "total": 0.73
   }
  },
- "ends": {
+ "connections": {
   "bay_efbay/out": {
    "role": "consumer",
    "net": "product",

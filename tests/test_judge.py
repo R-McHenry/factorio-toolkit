@@ -149,7 +149,7 @@ class OneJudge(_Case):
         lay2 = lay.copy()
         lay2.entities.pop("g/m1")
         j = steps.judge(flat, lay2, CAT, table, failed=failed)
-        row = next(r for r in j.of("fe") if r.end == "g/m1")
+        row = next(r for r in j.of("fe") if r.connection == "g/m1")
         self.assertEqual((row.got, row.met), (0.0, False))
         self.assertTrue(row.why.startswith("the connection was not found on the route"), row.why)
         self.assertIn("left out at place", row.why)
@@ -207,7 +207,7 @@ class Classes(_Case):
         # the chest asks 5 gears/s of two machines that make 2 between them
         for capped in ((), ("route --hand inserter",)):
             t, j = self.judged(FULL, BASE % ("9", "5"), capped=capped)
-            self.assertGreater(t.end("gw", "out", "consumer").rate, t.nets["gw"].supply)
+            self.assertGreater(t.connection("gw", "out", "consumer").rate, t.nets["gw"].supply)
             self.assertEqual(j.nets["gw"].cls, "design-bound", capped)
             self.assertIn("drivers supply", j.nets["gw"].why)
         # and with no stated bound, a cap gives limited, never design-bound
@@ -428,7 +428,7 @@ class AgainstTheOracle(unittest.TestCase):
             self.assertEqual(o["table_vs_asks_json"][0], 0, e.name)
             # every consumer end within 5% of what the game measured
             self.assertEqual(o["oracle"]["gaps"], 0, e.name)
-            self.assertGreater(o["oracle"]["ends"], 2, e.name)
+            self.assertGreater(o["oracle"]["connections"], 2, e.name)
             json.dumps(o)
             self.assertEqual(fkp.load(e.path("layout.fkp")).entities and True, True)
             seen += 1
@@ -455,9 +455,9 @@ class PortLanes(unittest.TestCase):
         # the lane graph and the end nodes are behind the router's door: its layout
         clay = centres.enter(cls.lay, CAT)
         lg = lanesmod.build(clay, CAT, hand=cls.force.hand, bulk_hand=cls.force.bulk_hand)
-        nodes = steps._end_nodes(cls.flat, clay, CAT, lg, cls.table)
+        nodes = steps._connection_nodes(cls.flat, clay, CAT, lg, cls.table)
         live = [r for r in cls.table.rows if r.rate is not None and not CAT.is_fluid(r.item)
-                and (r.net, r.end, r.role, r.item) in nodes]
+                and (r.net, r.connection, r.role, r.item) in nodes]
         cls.lanes = steps._port_lanes(lg, nodes, live)
 
     def share(self, net, end):
@@ -522,7 +522,7 @@ class TwoLanePortsShareTheBelt(unittest.TestCase):
         cls.judged = steps.judge(cls.flat, lay, CAT, cls.table, force=cls.force)
         clay = centres.enter(lay, CAT)
         cls.lg = lanesmod.build(clay, CAT, hand=cls.force.hand, bulk_hand=cls.force.bulk_hand)
-        cls.nodes = steps._end_nodes(cls.flat, clay, CAT, cls.lg, cls.table)
+        cls.nodes = steps._connection_nodes(cls.flat, clay, CAT, cls.lg, cls.table)
         cls.rows = [r for r in cls.table.of("grnchain/fe") if r.rate is not None]
 
     def test_the_net_carries_its_total_and_each_port_its_figure(self):
@@ -533,12 +533,12 @@ class TwoLanePortsShareTheBelt(unittest.TestCase):
             self.assertTrue(r.met, r)
 
     def test_a_ports_lanes_together_draw_at_most_its_figure(self):
-        port = next(r for r in self.rows if r.end == "grnchain/fe1/0/ore_in")
-        k = (port.net, port.end, port.role, port.item)
+        port = next(r for r in self.rows if r.connection == "grnchain/fe1/0/ore_in")
+        k = (port.net, port.connection, port.role, port.item)
         self.assertEqual(len(self.nodes[k]), 2)
         _got, res = steps._ask_run(self.lg, self.nodes, self.rows)
         took = sum(t.get(port.item, 0.0) for n, t in res.delivered.items()
-                   if n[0].startswith(steps._JOINT) and port.end in n[0])
+                   if n[0].startswith(steps._JOINT) and port.connection in n[0])
         self.assertLessEqual(took, port.rate + 1e-6)
         # each lane at the whole figure: the first port soaks up the surplus
         _got, res = steps._ask_run(self.lg, self.nodes, self.rows, joint=False)

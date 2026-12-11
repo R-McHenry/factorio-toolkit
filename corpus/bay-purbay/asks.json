@@ -9,7 +9,7 @@
    "total": 3.571
   }
  },
- "ends": {
+ "connections": {
   "bay_purbay/out_a": {
    "role": "consumer",
    "net": "product",

@@ -1,868 +1,868 @@
 {
  "rows": [
   {
-   "end": "redmod/coal_in",
+   "connection": "redmod/coal_in",
    "item": "coal",
    "asked": null,
    "got": 3.0,
    "connected": null,
-   "oracle_end": "redmod/coal_in"
+   "oracle_connection": "redmod/coal_in"
   },
   {
-   "end": "redmod/cu2/0/f/m0",
+   "connection": "redmod/cu2/0/f/m0",
    "item": "copper-ore",
    "asked": null,
    "got": 0.0,
    "connected": false,
-   "oracle_end": "redmod/cu2/0/f/m0"
+   "oracle_connection": "redmod/cu2/0/f/m0"
   },
   {
-   "end": "redmod/cu2/0/f/m0",
+   "connection": "redmod/cu2/0/f/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 0.0,
    "connected": null,
-   "oracle_end": "redmod/cu2/0/f/m0"
+   "oracle_connection": "redmod/cu2/0/f/m0"
   },
   {
-   "end": "redmod/cu2/1/f/m0",
+   "connection": "redmod/cu2/1/f/m0",
    "item": "copper-ore",
    "asked": null,
    "got": 1.2392866189236111,
    "connected": true,
-   "oracle_end": "redmod/cu2/1/f/m0"
+   "oracle_connection": "redmod/cu2/1/f/m0"
   },
   {
-   "end": "redmod/cu2/1/f/m0",
+   "connection": "redmod/cu2/1/f/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 1.3888888888888886,
    "connected": null,
-   "oracle_end": "redmod/cu2/1/f/m0"
+   "oracle_connection": "redmod/cu2/1/f/m0"
   },
   {
-   "end": "redmod/cu2/2/f/m0",
+   "connection": "redmod/cu2/2/f/m0",
    "item": "copper-ore",
    "asked": null,
    "got": 1.6225198412698412,
    "connected": true,
-   "oracle_end": "redmod/cu2/2/f/m0"
+   "oracle_connection": "redmod/cu2/2/f/m0"
   },
   {
-   "end": "redmod/cu2/2/f/m0",
+   "connection": "redmod/cu2/2/f/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 1.8166666666666667,
    "connected": null,
-   "oracle_end": "redmod/cu2/2/f/m0"
+   "oracle_connection": "redmod/cu2/2/f/m0"
   },
   {
-   "end": "redmod/cu_in",
+   "connection": "redmod/cu_in",
    "item": "copper-ore",
    "asked": null,
    "got": 14.244444444444445,
    "connected": null,
-   "oracle_end": "redmod/cu_in"
+   "oracle_connection": "redmod/cu_in"
   },
   {
-   "end": "redmod/cua/0/f/m0",
+   "connection": "redmod/cua/0/f/m0",
    "item": "copper-ore",
    "asked": null,
    "got": 1.567158978174603,
    "connected": true,
-   "oracle_end": "redmod/cua/0/f/m0"
+   "oracle_connection": "redmod/cua/0/f/m0"
   },
   {
-   "end": "redmod/cua/0/f/m0",
+   "connection": "redmod/cua/0/f/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 1.7555555555555555,
    "connected": null,
-   "oracle_end": "redmod/cua/0/f/m0"
+   "oracle_connection": "redmod/cua/0/f/m0"
   },
   {
-   "end": "redmod/cua/1/f/m0",
+   "connection": "redmod/cua/1/f/m0",
    "item": "copper-ore",
    "asked": null,
    "got": 1.8777681051587303,
    "connected": true,
-   "oracle_end": "redmod/cua/1/f/m0"
+   "oracle_connection": "redmod/cua/1/f/m0"
   },
   {
-   "end": "redmod/cua/1/f/m0",
+   "connection": "redmod/cua/1/f/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 2.1055555555555556,
    "connected": null,
-   "oracle_end": "redmod/cua/1/f/m0"
+   "oracle_connection": "redmod/cua/1/f/m0"
   },
   {
-   "end": "redmod/cua/2/f/m0",
+   "connection": "redmod/cua/2/f/m0",
    "item": "copper-ore",
    "asked": null,
    "got": 1.877768105158731,
    "connected": true,
-   "oracle_end": "redmod/cua/2/f/m0"
+   "oracle_connection": "redmod/cua/2/f/m0"
   },
   {
-   "end": "redmod/cua/2/f/m0",
+   "connection": "redmod/cua/2/f/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 2.1055555555555556,
    "connected": null,
-   "oracle_end": "redmod/cua/2/f/m0"
+   "oracle_connection": "redmod/cua/2/f/m0"
   },
   {
-   "end": "redmod/cua/3/f/m0",
+   "connection": "redmod/cua/3/f/m0",
    "item": "copper-ore",
    "asked": null,
    "got": 1.7607509920634927,
    "connected": true,
-   "oracle_end": "redmod/cua/3/f/m0"
+   "oracle_connection": "redmod/cua/3/f/m0"
   },
   {
-   "end": "redmod/cua/3/f/m0",
+   "connection": "redmod/cua/3/f/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 1.972222222222222,
    "connected": null,
-   "oracle_end": "redmod/cua/3/f/m0"
+   "oracle_connection": "redmod/cua/3/f/m0"
   },
   {
-   "end": "redmod/cua/4/f/m0",
+   "connection": "redmod/cua/4/f/m0",
    "item": "copper-ore",
    "asked": null,
    "got": 1.4724327876984136,
    "connected": true,
-   "oracle_end": "redmod/cua/4/f/m0"
+   "oracle_connection": "redmod/cua/4/f/m0"
   },
   {
-   "end": "redmod/cua/4/f/m0",
+   "connection": "redmod/cua/4/f/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 1.6500000000000001,
    "connected": null,
-   "oracle_end": "redmod/cua/4/f/m0"
+   "oracle_connection": "redmod/cua/4/f/m0"
   },
   {
-   "end": "redmod/cur/0/f/m0",
+   "connection": "redmod/cur/0/f/m0",
    "item": "copper-ore",
    "asked": null,
    "got": 0.0,
    "connected": false,
-   "oracle_end": "redmod/cur/0/f/m0"
+   "oracle_connection": "redmod/cur/0/f/m0"
   },
   {
-   "end": "redmod/cur/0/f/m0",
+   "connection": "redmod/cur/0/f/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 0.0,
    "connected": null,
-   "oracle_end": "redmod/cur/0/f/m0"
+   "oracle_connection": "redmod/cur/0/f/m0"
   },
   {
-   "end": "redmod/cur/1/f/m0",
+   "connection": "redmod/cur/1/f/m0",
    "item": "copper-ore",
    "asked": null,
    "got": 1.0054233159722215,
    "connected": true,
-   "oracle_end": "redmod/cur/1/f/m0"
+   "oracle_connection": "redmod/cur/1/f/m0"
   },
   {
-   "end": "redmod/cur/1/f/m0",
+   "connection": "redmod/cur/1/f/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 1.1277777777777778,
    "connected": null,
-   "oracle_end": "redmod/cur/1/f/m0"
+   "oracle_connection": "redmod/cur/1/f/m0"
   },
   {
-   "end": "redmod/cur/2/f/m0",
+   "connection": "redmod/cur/2/f/m0",
    "item": "copper-ore",
    "asked": null,
    "got": 1.7607509920634916,
    "connected": true,
-   "oracle_end": "redmod/cur/2/f/m0"
+   "oracle_connection": "redmod/cur/2/f/m0"
   },
   {
-   "end": "redmod/cur/2/f/m0",
+   "connection": "redmod/cur/2/f/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 1.9722222222222223,
    "connected": null,
-   "oracle_end": "redmod/cur/2/f/m0"
+   "oracle_connection": "redmod/cur/2/f/m0"
   },
   {
-   "end": "redmod/fe_in",
+   "connection": "redmod/fe_in",
    "item": "iron-ore",
    "asked": null,
    "got": 7.0055555555555555,
    "connected": null,
-   "oracle_end": "redmod/fe_in"
+   "oracle_connection": "redmod/fe_in"
   },
   {
-   "end": "redmod/fea/0/f/m0",
+   "connection": "redmod/fea/0/f/m0",
    "item": "iron-ore",
    "asked": null,
    "got": 1.411426091269842,
    "connected": true,
-   "oracle_end": "redmod/fea/0/f/m0"
+   "oracle_connection": "redmod/fea/0/f/m0"
   },
   {
-   "end": "redmod/fea/0/f/m0",
+   "connection": "redmod/fea/0/f/m0",
    "item": "iron-plate",
    "asked": null,
    "got": 1.5833333333333333,
    "connected": null,
-   "oracle_end": "redmod/fea/0/f/m0"
+   "oracle_connection": "redmod/fea/0/f/m0"
   },
   {
-   "end": "redmod/fea/1/f/m0",
+   "connection": "redmod/fea/1/f/m0",
    "item": "iron-ore",
    "asked": null,
    "got": 1.87776810515873,
    "connected": true,
-   "oracle_end": "redmod/fea/1/f/m0"
+   "oracle_connection": "redmod/fea/1/f/m0"
   },
   {
-   "end": "redmod/fea/1/f/m0",
+   "connection": "redmod/fea/1/f/m0",
    "item": "iron-plate",
    "asked": null,
    "got": 2.1055555555555556,
    "connected": null,
-   "oracle_end": "redmod/fea/1/f/m0"
+   "oracle_connection": "redmod/fea/1/f/m0"
   },
   {
-   "end": "redmod/fea/2/f/m0",
+   "connection": "redmod/fea/2/f/m0",
    "item": "iron-ore",
    "asked": null,
    "got": 1.9887936507936494,
    "connected": true,
-   "oracle_end": "redmod/fea/2/f/m0"
+   "oracle_connection": "redmod/fea/2/f/m0"
   },
   {
-   "end": "redmod/fea/2/f/m0",
+   "connection": "redmod/fea/2/f/m0",
    "item": "iron-plate",
    "asked": null,
    "got": 2.227777777777778,
    "connected": null,
-   "oracle_end": "redmod/fea/2/f/m0"
+   "oracle_connection": "redmod/fea/2/f/m0"
   },
   {
-   "end": "redmod/fea/3/f/m0",
+   "connection": "redmod/fea/3/f/m0",
    "item": "iron-ore",
    "asked": null,
    "got": 1.7607509920634918,
    "connected": true,
-   "oracle_end": "redmod/fea/3/f/m0"
+   "oracle_connection": "redmod/fea/3/f/m0"
   },
   {
-   "end": "redmod/fea/3/f/m0",
+   "connection": "redmod/fea/3/f/m0",
    "item": "iron-plate",
    "asked": null,
    "got": 1.972222222222222,
    "connected": null,
-   "oracle_end": "redmod/fea/3/f/m0"
+   "oracle_connection": "redmod/fea/3/f/m0"
   },
   {
-   "end": "redmod/ga/0/c/m0",
+   "connection": "redmod/ga/0/c/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 2.9885243145161238,
    "connected": true,
-   "oracle_end": "redmod/ga/0/c/m0"
+   "oracle_connection": "redmod/ga/0/c/m0"
   },
   {
-   "end": "redmod/ga/0/c/m0",
+   "connection": "redmod/ga/0/c/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 7.411111111111111,
    "connected": null,
-   "oracle_end": "redmod/ga/0/c/m0"
+   "oracle_connection": "redmod/ga/0/c/m0"
   },
   {
-   "end": "redmod/ga/0/g/m0",
+   "connection": "redmod/ga/0/g/m0",
    "item": "iron-plate",
    "asked": null,
    "got": 2.465698924731185,
    "connected": true,
-   "oracle_end": "redmod/ga/0/g/m0"
+   "oracle_connection": "redmod/ga/0/g/m0"
   },
   {
-   "end": "redmod/ga/0/g/m0",
+   "connection": "redmod/ga/0/g/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 7.397096774193554,
    "connected": true,
-   "oracle_end": "redmod/ga/0/g/m0"
+   "oracle_connection": "redmod/ga/0/g/m0"
   },
   {
-   "end": "redmod/ga/0/g/m0",
+   "connection": "redmod/ga/0/g/m0",
    "item": "electronic-circuit",
    "asked": null,
    "got": 3.0611111111111113,
    "connected": null,
-   "oracle_end": "redmod/ga/0/g/m0"
+   "oracle_connection": "redmod/ga/0/g/m0"
   },
   {
-   "end": "redmod/ga/1/c/m0",
+   "connection": "redmod/ga/1/c/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 4.895127437275987,
    "connected": true,
-   "oracle_end": "redmod/ga/1/c/m0"
+   "oracle_connection": "redmod/ga/1/c/m0"
   },
   {
-   "end": "redmod/ga/1/c/m0",
+   "connection": "redmod/ga/1/c/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 12.144444444444446,
    "connected": null,
-   "oracle_end": "redmod/ga/1/c/m0"
+   "oracle_connection": "redmod/ga/1/c/m0"
   },
   {
-   "end": "redmod/ga/1/g/m0",
+   "connection": "redmod/ga/1/g/m0",
    "item": "iron-plate",
    "asked": null,
    "got": 4.044561487455196,
    "connected": true,
-   "oracle_end": "redmod/ga/1/g/m0"
+   "oracle_connection": "redmod/ga/1/g/m0"
   },
   {
-   "end": "redmod/ga/1/g/m0",
+   "connection": "redmod/ga/1/g/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 12.133684462365588,
    "connected": true,
-   "oracle_end": "redmod/ga/1/g/m0"
+   "oracle_connection": "redmod/ga/1/g/m0"
   },
   {
-   "end": "redmod/ga/1/g/m0",
+   "connection": "redmod/ga/1/g/m0",
    "item": "electronic-circuit",
    "asked": null,
    "got": 5.011111111111111,
    "connected": null,
-   "oracle_end": "redmod/ga/1/g/m0"
+   "oracle_connection": "redmod/ga/1/g/m0"
   },
   {
-   "end": "redmod/gas_in",
+   "connection": "redmod/gas_in",
    "item": "petroleum-gas",
    "asked": null,
    "got": 60.55555555555555,
    "connected": null,
-   "oracle_end": "redmod/gas_in"
+   "oracle_connection": "redmod/gas_in"
   },
   {
-   "end": "redmod/pl/p1/m1/m0",
+   "connection": "redmod/pl/p1/m1/m0",
    "item": "coal",
    "asked": null,
    "got": 1.5362327683615795,
    "connected": true,
-   "oracle_end": "redmod/pl/p1/m1/m0"
+   "oracle_connection": "redmod/pl/p1/m1/m0"
   },
   {
-   "end": "redmod/pl/p1/m1/m0",
+   "connection": "redmod/pl/p1/m1/m0",
    "item": "petroleum-gas",
    "asked": null,
    "got": 30.724655367231588,
    "connected": true,
-   "oracle_end": "redmod/pl/p1/m1/m0"
+   "oracle_connection": "redmod/pl/p1/m1/m0"
   },
   {
-   "end": "redmod/pl/p1/m1/m0",
+   "connection": "redmod/pl/p1/m1/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 3.6333333333333333,
    "connected": null,
-   "oracle_end": "redmod/pl/p1/m1/m0"
+   "oracle_connection": "redmod/pl/p1/m1/m0"
   },
   {
-   "end": "redmod/pl/p1/m2/m0",
+   "connection": "redmod/pl/p1/m2/m0",
    "item": "coal",
    "asked": null,
    "got": 0.072316384180791,
    "connected": true,
-   "oracle_end": "redmod/pl/p1/m2/m0"
+   "oracle_connection": "redmod/pl/p1/m2/m0"
   },
   {
-   "end": "redmod/pl/p1/m2/m0",
+   "connection": "redmod/pl/p1/m2/m0",
    "item": "petroleum-gas",
    "asked": null,
    "got": 1.44632768361582,
    "connected": true,
-   "oracle_end": "redmod/pl/p1/m2/m0"
+   "oracle_connection": "redmod/pl/p1/m2/m0"
   },
   {
-   "end": "redmod/pl/p1/m2/m0",
+   "connection": "redmod/pl/p1/m2/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 0.17777777777777778,
    "connected": null,
-   "oracle_end": "redmod/pl/p1/m2/m0"
+   "oracle_connection": "redmod/pl/p1/m2/m0"
   },
   {
-   "end": "redmod/pl/p2/m1/m0",
+   "connection": "redmod/pl/p2/m1/m0",
    "item": "coal",
    "asked": null,
    "got": 1.5360625536723143,
    "connected": true,
-   "oracle_end": "redmod/pl/p2/m1/m0"
+   "oracle_connection": "redmod/pl/p2/m1/m0"
   },
   {
-   "end": "redmod/pl/p2/m1/m0",
+   "connection": "redmod/pl/p2/m1/m0",
    "item": "petroleum-gas",
    "asked": null,
    "got": 30.721251073446282,
    "connected": true,
-   "oracle_end": "redmod/pl/p2/m1/m0"
+   "oracle_connection": "redmod/pl/p2/m1/m0"
   },
   {
-   "end": "redmod/pl/p2/m1/m0",
+   "connection": "redmod/pl/p2/m1/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 3.6222222222222222,
    "connected": null,
-   "oracle_end": "redmod/pl/p2/m1/m0"
+   "oracle_connection": "redmod/pl/p2/m1/m0"
   },
   {
-   "end": "redmod/pl/p2/m2/m0",
+   "connection": "redmod/pl/p2/m2/m0",
    "item": "coal",
    "asked": null,
    "got": 0.14463276836158184,
    "connected": true,
-   "oracle_end": "redmod/pl/p2/m2/m0"
+   "oracle_connection": "redmod/pl/p2/m2/m0"
   },
   {
-   "end": "redmod/pl/p2/m2/m0",
+   "connection": "redmod/pl/p2/m2/m0",
    "item": "petroleum-gas",
    "asked": null,
    "got": 2.892655367231637,
    "connected": true,
-   "oracle_end": "redmod/pl/p2/m2/m0"
+   "oracle_connection": "redmod/pl/p2/m2/m0"
   },
   {
-   "end": "redmod/pl/p2/m2/m0",
+   "connection": "redmod/pl/p2/m2/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 0.3444444444444444,
    "connected": null,
-   "oracle_end": "redmod/pl/p2/m2/m0"
+   "oracle_connection": "redmod/pl/p2/m2/m0"
   },
   {
-   "end": "redmod/r_a",
+   "connection": "redmod/r_a",
    "item": "advanced-circuit",
    "asked": 2.52,
    "got": 2.522222222222222,
    "connected": true,
-   "oracle_end": "redmod/r_a"
+   "oracle_connection": "redmod/r_a"
   },
   {
-   "end": "redmod/r_b",
+   "connection": "redmod/r_b",
    "item": "advanced-circuit",
    "asked": 2.1128,
    "got": 2.077777777777778,
    "connected": true,
-   "oracle_end": "redmod/r_b"
+   "oracle_connection": "redmod/r_b"
   },
   {
-   "end": "redmod/rp/red2/0/c/m0",
+   "connection": "redmod/rp/red2/0/c/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 1.3333333333333348,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/0/c/m0"
+   "oracle_connection": "redmod/rp/red2/0/c/m0"
   },
   {
-   "end": "redmod/rp/red2/0/c/m0",
+   "connection": "redmod/rp/red2/0/c/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 3.3111111111111113,
    "connected": null,
-   "oracle_end": "redmod/rp/red2/0/c/m0"
+   "oracle_connection": "redmod/rp/red2/0/c/m0"
   },
   {
-   "end": "redmod/rp/red2/0/r1/m0",
+   "connection": "redmod/rp/red2/0/r1/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 0.8998951612903238,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/0/r1/m0"
+   "oracle_connection": "redmod/rp/red2/0/r1/m0"
   },
   {
-   "end": "redmod/rp/red2/0/r1/m0",
+   "connection": "redmod/rp/red2/0/r1/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 1.7997903225806475,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/0/r1/m0"
+   "oracle_connection": "redmod/rp/red2/0/r1/m0"
   },
   {
-   "end": "redmod/rp/red2/0/r1/m0",
+   "connection": "redmod/rp/red2/0/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
    "got": 0.8998951612903238,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/0/r1/m0"
+   "oracle_connection": "redmod/rp/red2/0/r1/m0"
   },
   {
-   "end": "redmod/rp/red2/0/r1/m0",
+   "connection": "redmod/rp/red2/0/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
    "got": 0.5555555555555556,
    "connected": null,
-   "oracle_end": "redmod/rp/red2/0/r1/m0"
+   "oracle_connection": "redmod/rp/red2/0/r1/m0"
   },
   {
-   "end": "redmod/rp/red2/0/r2/m0",
+   "connection": "redmod/rp/red2/0/r2/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 0.7872329749103925,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/0/r2/m0"
+   "oracle_connection": "redmod/rp/red2/0/r2/m0"
   },
   {
-   "end": "redmod/rp/red2/0/r2/m0",
+   "connection": "redmod/rp/red2/0/r2/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 1.574465949820785,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/0/r2/m0"
+   "oracle_connection": "redmod/rp/red2/0/r2/m0"
   },
   {
-   "end": "redmod/rp/red2/0/r2/m0",
+   "connection": "redmod/rp/red2/0/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
    "got": 0.7872329749103925,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/0/r2/m0"
+   "oracle_connection": "redmod/rp/red2/0/r2/m0"
   },
   {
-   "end": "redmod/rp/red2/0/r2/m0",
+   "connection": "redmod/rp/red2/0/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
    "got": 0.48888888888888893,
    "connected": null,
-   "oracle_end": "redmod/rp/red2/0/r2/m0"
+   "oracle_connection": "redmod/rp/red2/0/r2/m0"
   },
   {
-   "end": "redmod/rp/red2/1/c/m0",
+   "connection": "redmod/rp/red2/1/c/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 1.3333333333333337,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/1/c/m0"
+   "oracle_connection": "redmod/rp/red2/1/c/m0"
   },
   {
-   "end": "redmod/rp/red2/1/c/m0",
+   "connection": "redmod/rp/red2/1/c/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 3.3000000000000003,
    "connected": null,
-   "oracle_end": "redmod/rp/red2/1/c/m0"
+   "oracle_connection": "redmod/rp/red2/1/c/m0"
   },
   {
-   "end": "redmod/rp/red2/1/r1/m0",
+   "connection": "redmod/rp/red2/1/r1/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 0.787232974910392,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/1/r1/m0"
+   "oracle_connection": "redmod/rp/red2/1/r1/m0"
   },
   {
-   "end": "redmod/rp/red2/1/r1/m0",
+   "connection": "redmod/rp/red2/1/r1/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 1.574465949820784,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/1/r1/m0"
+   "oracle_connection": "redmod/rp/red2/1/r1/m0"
   },
   {
-   "end": "redmod/rp/red2/1/r1/m0",
+   "connection": "redmod/rp/red2/1/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
    "got": 0.787232974910392,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/1/r1/m0"
+   "oracle_connection": "redmod/rp/red2/1/r1/m0"
   },
   {
-   "end": "redmod/rp/red2/1/r1/m0",
+   "connection": "redmod/rp/red2/1/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
    "got": 0.48888888888888893,
    "connected": null,
-   "oracle_end": "redmod/rp/red2/1/r1/m0"
+   "oracle_connection": "redmod/rp/red2/1/r1/m0"
   },
   {
-   "end": "redmod/rp/red2/1/r2/m0",
+   "connection": "redmod/rp/red2/1/r2/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 0.899895161290324,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/1/r2/m0"
+   "oracle_connection": "redmod/rp/red2/1/r2/m0"
   },
   {
-   "end": "redmod/rp/red2/1/r2/m0",
+   "connection": "redmod/rp/red2/1/r2/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 1.799790322580648,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/1/r2/m0"
+   "oracle_connection": "redmod/rp/red2/1/r2/m0"
   },
   {
-   "end": "redmod/rp/red2/1/r2/m0",
+   "connection": "redmod/rp/red2/1/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
    "got": 0.899895161290324,
    "connected": true,
-   "oracle_end": "redmod/rp/red2/1/r2/m0"
+   "oracle_connection": "redmod/rp/red2/1/r2/m0"
   },
   {
-   "end": "redmod/rp/red2/1/r2/m0",
+   "connection": "redmod/rp/red2/1/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
    "got": 0.5611111111111111,
    "connected": null,
-   "oracle_end": "redmod/rp/red2/1/r2/m0"
+   "oracle_connection": "redmod/rp/red2/1/r2/m0"
   },
   {
-   "end": "redmod/rp/red/0/c/m0",
+   "connection": "redmod/rp/red/0/c/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 0.6282043906810032,
    "connected": true,
-   "oracle_end": "redmod/rp/red/0/c/m0"
+   "oracle_connection": "redmod/rp/red/0/c/m0"
   },
   {
-   "end": "redmod/rp/red/0/c/m0",
+   "connection": "redmod/rp/red/0/c/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 1.5555555555555554,
    "connected": null,
-   "oracle_end": "redmod/rp/red/0/c/m0"
+   "oracle_connection": "redmod/rp/red/0/c/m0"
   },
   {
-   "end": "redmod/rp/red/0/r1/m0",
+   "connection": "redmod/rp/red/0/r1/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 0.8334603711170868,
    "connected": true,
-   "oracle_end": "redmod/rp/red/0/r1/m0"
+   "oracle_connection": "redmod/rp/red/0/r1/m0"
   },
   {
-   "end": "redmod/rp/red/0/r1/m0",
+   "connection": "redmod/rp/red/0/r1/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 1.6669207422341736,
    "connected": true,
-   "oracle_end": "redmod/rp/red/0/r1/m0"
+   "oracle_connection": "redmod/rp/red/0/r1/m0"
   },
   {
-   "end": "redmod/rp/red/0/r1/m0",
+   "connection": "redmod/rp/red/0/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
    "got": 0.8334603711170868,
    "connected": true,
-   "oracle_end": "redmod/rp/red/0/r1/m0"
+   "oracle_connection": "redmod/rp/red/0/r1/m0"
   },
   {
-   "end": "redmod/rp/red/0/r1/m0",
+   "connection": "redmod/rp/red/0/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
    "got": 0.5166666666666667,
    "connected": null,
-   "oracle_end": "redmod/rp/red/0/r1/m0"
+   "oracle_connection": "redmod/rp/red/0/r1/m0"
   },
   {
-   "end": "redmod/rp/red/0/r2/m0",
+   "connection": "redmod/rp/red/0/r2/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 0.0,
    "connected": false,
-   "oracle_end": "redmod/rp/red/0/r2/m0"
+   "oracle_connection": "redmod/rp/red/0/r2/m0"
   },
   {
-   "end": "redmod/rp/red/0/r2/m0",
+   "connection": "redmod/rp/red/0/r2/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 0.0,
    "connected": false,
-   "oracle_end": "redmod/rp/red/0/r2/m0"
+   "oracle_connection": "redmod/rp/red/0/r2/m0"
   },
   {
-   "end": "redmod/rp/red/0/r2/m0",
+   "connection": "redmod/rp/red/0/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
    "got": 0.0,
    "connected": false,
-   "oracle_end": "redmod/rp/red/0/r2/m0"
+   "oracle_connection": "redmod/rp/red/0/r2/m0"
   },
   {
-   "end": "redmod/rp/red/0/r2/m0",
+   "connection": "redmod/rp/red/0/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
    "got": 0.0,
    "connected": null,
-   "oracle_end": "redmod/rp/red/0/r2/m0"
+   "oracle_connection": "redmod/rp/red/0/r2/m0"
   },
   {
-   "end": "redmod/rp/red/1/c/m0",
+   "connection": "redmod/rp/red/1/c/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 1.4666666666666675,
    "connected": true,
-   "oracle_end": "redmod/rp/red/1/c/m0"
+   "oracle_connection": "redmod/rp/red/1/c/m0"
   },
   {
-   "end": "redmod/rp/red/1/c/m0",
+   "connection": "redmod/rp/red/1/c/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 3.6444444444444444,
    "connected": null,
-   "oracle_end": "redmod/rp/red/1/c/m0"
+   "oracle_connection": "redmod/rp/red/1/c/m0"
   },
   {
-   "end": "redmod/rp/red/1/r1/m0",
+   "connection": "redmod/rp/red/1/r1/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 0.8998951612903238,
    "connected": true,
-   "oracle_end": "redmod/rp/red/1/r1/m0"
+   "oracle_connection": "redmod/rp/red/1/r1/m0"
   },
   {
-   "end": "redmod/rp/red/1/r1/m0",
+   "connection": "redmod/rp/red/1/r1/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 1.7997903225806475,
    "connected": true,
-   "oracle_end": "redmod/rp/red/1/r1/m0"
+   "oracle_connection": "redmod/rp/red/1/r1/m0"
   },
   {
-   "end": "redmod/rp/red/1/r1/m0",
+   "connection": "redmod/rp/red/1/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
    "got": 0.8998951612903238,
    "connected": true,
-   "oracle_end": "redmod/rp/red/1/r1/m0"
+   "oracle_connection": "redmod/rp/red/1/r1/m0"
   },
   {
-   "end": "redmod/rp/red/1/r1/m0",
+   "connection": "redmod/rp/red/1/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
    "got": 0.5611111111111111,
    "connected": null,
-   "oracle_end": "redmod/rp/red/1/r1/m0"
+   "oracle_connection": "redmod/rp/red/1/r1/m0"
   },
   {
-   "end": "redmod/rp/red/1/r2/m0",
+   "connection": "redmod/rp/red/1/r2/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 0.8998951612903241,
    "connected": true,
-   "oracle_end": "redmod/rp/red/1/r2/m0"
+   "oracle_connection": "redmod/rp/red/1/r2/m0"
   },
   {
-   "end": "redmod/rp/red/1/r2/m0",
+   "connection": "redmod/rp/red/1/r2/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 1.7997903225806482,
    "connected": true,
-   "oracle_end": "redmod/rp/red/1/r2/m0"
+   "oracle_connection": "redmod/rp/red/1/r2/m0"
   },
   {
-   "end": "redmod/rp/red/1/r2/m0",
+   "connection": "redmod/rp/red/1/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
    "got": 0.8998951612903241,
    "connected": true,
-   "oracle_end": "redmod/rp/red/1/r2/m0"
+   "oracle_connection": "redmod/rp/red/1/r2/m0"
   },
   {
-   "end": "redmod/rp/red/1/r2/m0",
+   "connection": "redmod/rp/red/1/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
    "got": 0.5611111111111111,
    "connected": null,
-   "oracle_end": "redmod/rp/red/1/r2/m0"
+   "oracle_connection": "redmod/rp/red/1/r2/m0"
   },
   {
-   "end": "redmod/rp/red/2/c/m0",
+   "connection": "redmod/rp/red/2/c/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 1.4000000000000001,
    "connected": true,
-   "oracle_end": "redmod/rp/red/2/c/m0"
+   "oracle_connection": "redmod/rp/red/2/c/m0"
   },
   {
-   "end": "redmod/rp/red/2/c/m0",
+   "connection": "redmod/rp/red/2/c/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 3.466666666666667,
    "connected": null,
-   "oracle_end": "redmod/rp/red/2/c/m0"
+   "oracle_connection": "redmod/rp/red/2/c/m0"
   },
   {
-   "end": "redmod/rp/red/2/r1/m0",
+   "connection": "redmod/rp/red/2/r1/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 0.7872329749103931,
    "connected": true,
-   "oracle_end": "redmod/rp/red/2/r1/m0"
+   "oracle_connection": "redmod/rp/red/2/r1/m0"
   },
   {
-   "end": "redmod/rp/red/2/r1/m0",
+   "connection": "redmod/rp/red/2/r1/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 1.5744659498207862,
    "connected": true,
-   "oracle_end": "redmod/rp/red/2/r1/m0"
+   "oracle_connection": "redmod/rp/red/2/r1/m0"
   },
   {
-   "end": "redmod/rp/red/2/r1/m0",
+   "connection": "redmod/rp/red/2/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
    "got": 0.7872329749103931,
    "connected": true,
-   "oracle_end": "redmod/rp/red/2/r1/m0"
+   "oracle_connection": "redmod/rp/red/2/r1/m0"
   },
   {
-   "end": "redmod/rp/red/2/r1/m0",
+   "connection": "redmod/rp/red/2/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
    "got": 0.48888888888888893,
    "connected": null,
-   "oracle_end": "redmod/rp/red/2/r1/m0"
+   "oracle_connection": "redmod/rp/red/2/r1/m0"
   },
   {
-   "end": "redmod/rp/red/2/r2/m0",
+   "connection": "redmod/rp/red/2/r2/m0",
    "item": "plastic-bar",
    "asked": null,
    "got": 0.8998951612903244,
    "connected": true,
-   "oracle_end": "redmod/rp/red/2/r2/m0"
+   "oracle_connection": "redmod/rp/red/2/r2/m0"
   },
   {
-   "end": "redmod/rp/red/2/r2/m0",
+   "connection": "redmod/rp/red/2/r2/m0",
    "item": "copper-cable",
    "asked": null,
    "got": 1.7997903225806489,
    "connected": true,
-   "oracle_end": "redmod/rp/red/2/r2/m0"
+   "oracle_connection": "redmod/rp/red/2/r2/m0"
   },
   {
-   "end": "redmod/rp/red/2/r2/m0",
+   "connection": "redmod/rp/red/2/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
    "got": 0.8998951612903244,
    "connected": true,
-   "oracle_end": "redmod/rp/red/2/r2/m0"
+   "oracle_connection": "redmod/rp/red/2/r2/m0"
   },
   {
-   "end": "redmod/rp/red/2/r2/m0",
+   "connection": "redmod/rp/red/2/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
    "got": 0.5555555555555556,
    "connected": null,
-   "oracle_end": "redmod/rp/red/2/r2/m0"
+   "oracle_connection": "redmod/rp/red/2/r2/m0"
   }
  ],
  "ticks": 3600,

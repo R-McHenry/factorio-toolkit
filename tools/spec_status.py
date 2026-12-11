@@ -7,7 +7,7 @@ SPEC D2: "Every promise has an id. A test that checks a promise names its id. A 
 test is counted as untested."
 
 **The promises** are read from SPEC.md: every ``- **<ID>.** text`` item (and ``- **<ID>. Title.**
-text``, as part 11 writes them) above the ``## 13.`` status part. An id is a capital letter and a
+text``, as part 11 writes them) above a part headed ``Status`` (``## N. Status``), if one is there. An id is a capital letter and a
 number (T1, R1, N1, A1, J1, S1, H1, U1, B1, O1, P1, C1, D1 ...). ``--spec`` defaults to this tree's ``SPEC.md`` when it has one, else the
 main checkout's (the first worktree ``git worktree list`` names).
 
@@ -52,7 +52,7 @@ ROOT = os.path.dirname(HERE)
 _ID = r"[A-Z]\d{1,2}"
 _PROMISE = re.compile(rf"^- \*\*({_ID})\.(?: [^*]*)?\*\*\s*(.*)$")
 _NAMES = re.compile(rf"\bSPEC\s*:?\s+({_ID}(?:\s*(?:,|/|\band\b|\bto\b|,\s*and\b)\s*{_ID})*)")
-_STATUS_PART = re.compile(r"^## 13\.")
+_STATUS_PART = re.compile(r"^## \d+\. Status\b")
 
 
 def main_checkout():
@@ -79,7 +79,7 @@ def default_spec():
 
 def promises(text):
     """SPEC.md's promises in the order written: [(id, part heading, first line of its text)].
-    Reading stops at part 13 (status, not normative)."""
+    Reading stops at a part headed Status (not normative)."""
     out, part, seen = [], "", set()
     for line in text.splitlines():
         if _STATUS_PART.match(line):

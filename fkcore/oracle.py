@@ -3,8 +3,8 @@
     from fkcore import oracle
     with oracle.Oracle(name="x") as o:            # O1: a private headless game, killed and deleted
         p = o.place(layout, at=(0, 0))            # a .fkp path or an fkp.Layout -> a Placement
-        o.feed(p)                                 # O2: supply / sink every open end of p
-        rows = o.measure(p, 3600, warm=600)       # O4/O5: [Row(end, item, asked, got, ...)]
+        o.feed(p)                                 # O2: supply / sink every open connection of p
+        rows = o.measure(p, 3600, warm=600)       # O4/O5: [Row(connection, item, asked, got, ...)]
         o.version                                 # "2.1.26", recorded on every measurement (C3)
 
 **The four verbs (O3)** are ``place``, ``supply``/``sink``/``feed``, ``advance`` and ``measure``.
@@ -25,79 +25,79 @@ calls and tick counts give the same rows. Nothing waits on the wall clock.
 
 **Power.** Every placement gets free power: an electric energy interface beside one pole of each
 of the layout's own pole networks, then a substation with an energy interface beside it near any
-powered entity still unconnected (as few as it takes, on tiles no end's feed needs). ``place``
-returns with ``p.dark`` = the powered entities still not connected; ``measure`` refuses to run a
+powered entity still unconnected (as few as it takes, on tiles no connection's feed needs).
+``place`` returns with ``p.dark`` = the powered entities still not connected; ``measure`` refuses to run a
 placement whose ``dark`` is not 0.
 
-**Ends, and their names (B18).** An end is where a net meets a holder or a belt end:
+**Connections, and their names (B18).** A connection is where a net meets a machine, a chest or
+a module port (SPEC part 1). The oracle names each place it can supply or sink, a ``Connection``:
 
-- ``<key>``, a holder end: a chest or a crafting machine (assembler, furnace, lab, silo) of the
-  layout, named by its ``.fkp`` entity key, which is the netlist's end key (``c3/c0`` in the
-  hourglass). An inserter (or a loader) that drops into it makes it a **consumer**; one that picks
-  from it makes it a **driver**; a machine can be both (two nets). Asks may also name the holder
-  by its instance (``c3``) when the instance owns one holder.
-- ``<key>.in`` / ``<key>.out``, a belt end: a belt or underground whose tail nothing feeds
-  (``.in``, a driver end) or whose head feeds nothing (``.out``, a consumer end); a splitter's
-  halves are ``<key>.in.left`` / ``<key>.in.right`` / ``<key>.out.left`` / ``<key>.out.right``
-  (left looking downstream). **A loose belt end is not an end of the contract** (Rory 12-07: an
-  end is where a net meets a machine, a chest or a module port): ``feed`` never feeds it; a test
-  that wants it names it (``supply(p, "<key>.in", item=...)``, ``sink(p, "<key>.out", cap=...)``).
-  It is listed with ``open=False`` and ``why`` saying so; ``feedable`` says whether a stand-in
-  could stand there (no inserter drops on that tail or picks from that head, its net has no
-  holder end of the same role, its feed tiles are clear).
-- ``<inst>/<port>``, a port end: given the Flat (``place(..., flat=)`` or ``feed(..., flat=)``),
-  the belt end at an open port of a top-level sealed module is named by the port's key, the
-  netlist's end key (``p.alias`` maps its belt name to it). A fluid port's end has the same
+- ``<key>``, a holder: a chest or a crafting machine (assembler, furnace, lab, silo) of the
+  layout, named by its ``.fkp`` entity key, which is the netlist's connection key (``c3/c0`` in
+  the hourglass). An inserter (or a loader) that drops into it makes it a **consumer**; one that
+  picks from it makes it a **driver**; a machine can be both (two nets). Asks may also name the
+  holder by its instance (``c3``) when the instance owns one holder.
+- ``<key>.in`` / ``<key>.out``, a loose belt: a belt or underground whose tail nothing feeds
+  (``.in``, a driver) or whose head feeds nothing (``.out``, a consumer); a splitter's halves are
+  ``<key>.in.left`` / ``<key>.in.right`` / ``<key>.out.left`` / ``<key>.out.right`` (left
+  looking downstream). **A loose belt is not a connection of the contract**: ``feed`` never
+  feeds it; a test that wants it names it (``supply(p, "<key>.in", item=...)``,
+  ``sink(p, "<key>.out", cap=...)``). It is listed with ``open=False`` and ``why`` saying so;
+  ``feedable`` says whether a stand-in could stand there (no inserter drops on that tail or
+  picks from that head, its net has no holder of the same role, its feed tiles are clear).
+- ``<inst>/<port>``, a port: given the Flat (``place(..., flat=)`` or ``feed(..., flat=)``),
+  the belt's end at an open port of a top-level sealed module is named by the port's key, the
+  netlist's connection key (``p.alias`` maps its belt name to it). A fluid port has the same
   name; its stand-in is a pipe on the tile outside the port and a storage tank joined to it, and
   the fluid segment they make with the module's pipe is counted (``get_fluid_segment_fluid``):
   topped up, metered, capped (kept full but for a few chunks' worth) or intermittent (room for
   one unit) as a chest is. Pair ports are listed in ``p.ports`` as not fed.
-- ``p.ends`` lists every end found, with its role(s), kind, items and the stand-in.
+- ``p.connections`` lists every connection found, with its role(s), kind, items and the stand-in.
 
 **Stand-ins.** A logistic chest (requester, provider, buffer, storage, active) is pasted as a
 steel chest at its position: a bare world has no robots, and the stand-in is recorded in
-``End.stand``. Then:
+``Connection.stand``. Then:
 
-- ``supply(p, end)`` on a chest driver keeps the chest topped up with its item (the ``item=`` of
+- ``supply(p, connection)`` on a chest driver keeps the chest topped up with its item (the ``item=`` of
   the entity, else its request filter, else ``item=``) at every chunk boundary; with ``rate=`` it
-  inserts that many items a second instead (the fraction carried). At a belt ``.in`` end it
+  inserts that many items a second instead (the fraction carried). At a loose belt's ``.in`` it
   stands a steel chest and a loader feeding the belt, topped up the same way. At a machine with no
   consumer role it tops up the machine's ingredients.
-- ``sink(p, end, cap=ASK)`` on a chest consumer takes at most ``cap`` items/s: at every boundary
+- ``sink(p, connection, cap=ASK)`` on a chest consumer takes at most ``cap`` items/s: at every boundary
   it removes up to its allowance (``cap`` x the chunk's seconds, plus at most one item carried;
   unused allowance is not saved up), and the chest has room for only a few chunks' worth (one
   slot, ``set_bar(2)``, padded with the item), so once that waits the inserter stops and the
-  route backs up past it to the ends behind.
-- ``sink(p, end, intermittent=True)``, an end the designer marks intermittent (connected, owed no
-  rate; tested as not drawing): the chest has room for one item of the end's item and gets the
+  route backs up past it to the connections behind.
+- ``sink(p, connection, intermittent=True)``, a connection the designer marks intermittent (connected, owed no
+  rate; tested as not drawing): the chest has room for one item of the connection's item and gets the
   room back only at the start of each measured window, so it takes at most one item a window and
-  never starves another end. Its row has ``asked=None``, ``intermittent=True`` and
+  never starves another connection. Its row has ``asked=None``, ``intermittent=True`` and
   ``connected``.
-- ``sink(p, end, cap=math.inf)``: a diagnostic only, never a default: it drains everything at
+- ``sink(p, connection, cap=math.inf)``: a diagnostic only, never a default: it drains everything at
   every boundary. A chest found more than half full at a boundary is an error (the chunk is too
   long for its flow).
-- At a belt ``.out`` end a sink stands a loader and a steel chest, run the same ways. At a machine
+- At a loose belt's ``.out`` a sink stands a loader and a steel chest, run the same ways. At a machine
   with no driver role it empties the machine's output (the machine runs at its own speed).
-- ``feed(p)`` supplies every open driver end and sinks every open consumer end: a consumer takes
+- ``feed(p)`` supplies every open driver connection and sinks every open consumer connection: a consumer takes
   at most its rate (``asks``, else the entity's ``rate=``); one whose rate is None is treated
   as intermittent.
 
 **Got (O5).** ``measure(p, ticks, asks=None, warm=0)`` runs ``warm`` ticks, then ``ticks`` more,
-and gives a ``Measurement``: a list of ``Row(end, item, asked, got, connected, intermittent)``
+and gives a ``Measurement``: a list of ``Row(connection, item, asked, got, connected, intermittent)``
 (items/s), with
 ``.version``, ``.game`` (the mods and versions), ``.ticks``, ``.start`` (the window's first tick)
-and ``.ends``. Got is counted, tick-exact over the window, never read from production statistics:
+and ``.connections``. Got is counted, tick-exact over the window, never read from production statistics:
 
-- a chest or belt-end consumer: what arrived in its chest (what was drained plus the change in
+- a chest or loose-belt consumer: what arrived in its chest (what was drained plus the change in
   what it holds);
-- a chest or belt-end driver: what left its chest (what it held plus what was put in, less what
+- a chest or loose-belt driver: what left its chest (what it held plus what was put in, less what
   it holds);
 - a machine: ``products_finished`` read at the window's two ends, which counts every finished
   set of products including the productivity bonus's: times the recipe's product amounts for
   its driver role; for its consumer role the cycles that took ingredients, (products_finished +
   bonus_progress) / (1 + productivity), times the ingredient amounts.
 
-``asked`` is ``asks[end]`` (or ``asks[(end, item)]``, or the instance's name), else the entity's
+``asked`` is ``asks[connection]`` (or ``asks[(connection, item)]``, or the instance's name), else the entity's
 ``rate=``, else None.
 """
 from __future__ import annotations
@@ -119,7 +119,7 @@ from typing import NamedTuple
 from . import cells, codec, link
 from . import fkp as fkpmod
 
-__all__ = ["pool", "Oracle", "Placement", "End", "Row", "Measurement", "OracleError", "EXE", "SURFACE",
+__all__ = ["pool", "Oracle", "Placement", "Connection", "Row", "Measurement", "OracleError", "EXE", "SURFACE",
            "FORCE", "CHUNK"]
 
 EXE = os.environ.get("FK_LAPTOP_FACTORIO",
@@ -127,7 +127,7 @@ EXE = os.environ.get("FK_LAPTOP_FACTORIO",
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCENARIO = "fk-oracle"
 SURFACE = FORCE = "oracle"
-#: ticks a chunk: the oracle stands still and services its ends every CHUNK ticks
+#: ticks a chunk: the oracle stands still and services its connections every CHUNK ticks
 CHUNK = 120
 #: game.speed while ticks run (the game runs as fast as the CPU allows up to this)
 SPEED = 1000
@@ -135,9 +135,9 @@ SPEED = 1000
 POWER = 100_000_000
 #: what a topped-up chest is filled back to, in stacks of its item
 TOP_STACKS = 20
-#: why a loose belt or pipe end is not fed by ``feed`` (Rory 12-07: an end is where a net meets
-#: a machine, a chest or a module port)
-CONTRACT = "not an end of the contract; name it to feed it"
+#: why a loose belt or pipe is not fed by ``feed`` (a connection is where a net meets a machine, a
+#: chest or a module port)
+CONTRACT = "not a connection of the contract; name it to feed it"
 #: the tick every oracle stands at when it is ready (the boot runs a few ticks first)
 START_TICK = 600
 #: built-in mods besides base
@@ -229,44 +229,44 @@ def _origin_on(cat, name, d, covered):
 
 class OracleError(RuntimeError):
     """A broken invariant or a misuse of the oracle (B16): a failed revive, a dark entity, a sink
-    that filled, an end with no item to supply."""
+    that filled, a connection with no item to supply."""
 
 
 class Row(NamedTuple):
-    end: str
+    connection: str
     item: str | None
     asked: float | None
     got: float | None
-    connected: bool | None = None      # a consumer end: did an item of this kind arrive
-    intermittent: bool = False         # an intermittent end: owed no rate, tested as not drawing
+    connected: bool | None = None      # a consumer connection: did an item of this kind arrive
+    intermittent: bool = False         # an intermittent connection: owed no rate, tested as not drawing
 
 
 class Measurement(list):
     """[Row] plus what the measurement was taken on."""
 
-    def __init__(self, rows, version, game, start, ticks, ends, hands=None):
+    def __init__(self, rows, version, game, start, ticks, connections, hands=None):
         super().__init__(rows)
-        self.version, self.game, self.start, self.ticks, self.ends = (version, game, start,
-                                                                      ticks, ends)
+        self.version, self.game, self.start, self.ticks, self.connections = (version, game, start,
+                                                                      ticks, connections)
         #: the force's hands when measured: {hand, bulk_hand, belt_stack}
         self.hands = dict(hands or {})
         #: windows run (1 unless warm="settle"), and whether the returned one settled
         self.windows, self.settled = 1, None
 
     def table(self):
-        """The rows as aligned text, one per end and item."""
-        out = [f"{'end':24} {'item':20} {'asked':>8} {'got':>8}  connected"]
+        """The rows as aligned text, one per connection and item."""
+        out = [f"{'connection':24} {'item':20} {'asked':>8} {'got':>8}  connected"]
         for r in self:
             a = "interm." if r.intermittent else ("-" if r.asked is None else f"{r.asked:.3f}")
             g = "-" if r.got is None else f"{r.got:.3f}"
             c = "-" if r.connected is None else ("yes" if r.connected else "NO")
-            out.append(f"{r.end:24} {str(r.item):20} {a:>8} {g:>8}  {c}")
+            out.append(f"{r.connection:24} {str(r.item):20} {a:>8} {g:>8}  {c}")
         return "\n".join(out)
 
 
 @dataclass
-class End:
-    """One end of a placement (the module docstring names them)."""
+class Connection:
+    """One connection of a placement (the module docstring names them)."""
     name: str
     kind: str                         # "chest" | "machine" | "belt" | "port"
     roles: set                        # {"driver", "consumer"}
@@ -278,13 +278,13 @@ class End:
     rate: float | None = None         # the entity's rate= (the ask, when none is given)
     inst: str = ""
     pos: tuple = (0, 0)               # the holder's origin cell (world)
-    tile: tuple = (0, 0)              # a belt end: its cell
-    d: tuple = (0, 0)                 # a belt end: the belt's direction
+    tile: tuple = (0, 0)              # a loose belt: its cell
+    d: tuple = (0, 0)                 # a loose belt: the belt's direction
     feed_tiles: list = field(default_factory=list)
     open: bool = False                # feed() stands something here
-    why: str = ""                     # why an end is not open (not fed), when it is not
-    feedable: bool = True             # a loose belt or pipe end: a stand-in could stand here
-    parent: str = ""                  # a pair port's lane: the port's key (its rows' end name)
+    why: str = ""                     # why a connection is not open (not fed), when it is not
+    feedable: bool = True             # a loose belt or pipe: a stand-in could stand here
+    parent: str = ""                  # a pair port's lane: the port's key (its rows' connection name)
     # a pair lane's stand-in: the Units of its belt, chest and loader, and the loader's type
     spec: list = field(default_factory=list)
     supply_items: list = field(default_factory=list)   # what a supply puts in (several: a share each)
@@ -294,7 +294,7 @@ class End:
     mode: str | None = None           # "top" | "meter" | "drain" | "cap" | "machine-in" | "machine-out"
     figure: float | None = None       # the meter rate or the cap
     unit: tuple | None = None         # the counted container (or machine): a Unit
-    item: str | None = None           # a supplied end's item
+    item: str | None = None           # a supplied connection's item
     # bookkeeping between boundaries
     allow: float = 0.0
     post: dict = field(default_factory=dict)
@@ -315,14 +315,14 @@ class End:
 
 @dataclass
 class Placement:
-    """A layout placed in the oracle: ``ends`` by name, ``box`` (the first and last cells of
+    """A layout placed in the oracle: ``connections`` by name, ``box`` (the first and last cells of
     what it covers, grown by 2), its entities as ``things`` (on world cells), and the paste's
     counts."""
     id: int
     name: str
     at: tuple
     box: tuple
-    ends: dict
+    connections: dict
     things: list
     built: int
     revived: int
@@ -330,17 +330,17 @@ class Placement:
     power: dict
     flat: object = None
     layout: object = None
-    alias: dict = field(default_factory=dict)    # a belt end's own name -> its port's key
-    groups: dict = field(default_factory=dict)   # a pair port's key -> its lane ends' names
+    alias: dict = field(default_factory=dict)    # a loose belt's own name -> its port's key
+    groups: dict = field(default_factory=dict)   # a pair port's key -> its lane connections' names
     ports: dict = field(default_factory=dict)    # a port not fed (fluid, pair) -> why
 
-    def end(self, name):
+    def connection(self, name):
         name = self.alias.get(name, name)
-        if name not in self.ends:
+        if name not in self.connections:
             why = f" ({self.ports[name]})" if name in self.ports else ""
-            raise OracleError(f"{self.name}: no end {name!r}{why}; ends: "
-                              f"{', '.join(sorted(self.ends))}")
-        return self.ends[name]
+            raise OracleError(f"{self.name}: no connection {name!r}{why}; connections: "
+                              f"{', '.join(sorted(self.connections))}")
+        return self.connections[name]
 
 
 _PORTS_LOCK = threading.Lock()
@@ -590,7 +590,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
     # -- place ------------------------------------------------------------------------------------
     def place(self, layout, at=(0, 0), flat=None):
         """Paste ``layout`` (an ``fkp.Layout`` or a .fkp path) with its origin at cell ``at``,
-        revive it, put its module requests in, power it, and find its ends. -> a
+        revive it, put its module requests in, power it, and find its connections. -> a
         Placement. Raises when a ghost could not be built."""
         lay = fkpmod.load(os.fspath(layout)) if isinstance(layout, (str, os.PathLike)) else layout
         ox, oy = at
@@ -630,16 +630,16 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
             raise OracleError(f"{lay.name}: {len(rows)} entities, the paste made {built} ghosts, "
                               f"{revived} revived, {failed} could not be built")
         self._lua(_lua_modules(area))
-        p = Placement(id=len(self.placements), name=lay.name, at=(ox, oy), box=area, ends={},
+        p = Placement(id=len(self.placements), name=lay.name, at=(ox, oy), box=area, connections={},
                       things=things, built=int(built), revived=revived, dark=0, power={},
                       flat=flat, layout=lay)
-        self._ends(p, things, original)
+        self._connections(p, things, original)
         self._power(p)
         self.placements.append(p)
         self._dirty = True
         return p
 
-    def _ends(self, p, things, original):
+    def _connections(self, p, things, original):
         cat = self.cat
         arms = json.loads(self._lua(f"""
 local s = game.get_surface('{SURFACE}')
@@ -661,17 +661,17 @@ rcon.print(helpers.table_to_json(out))
         for r in things:
             for t in cat.cells(r.name, r.cell, r.d):
                 at_tile[t] = r
-        ends = {}
-        stands = {}                      # holder end -> the Unit that stands for it
+        connections = {}
+        stands = {}                      # holder connection -> the Unit that stands for it
         drops, picks = {}, {}            # cell -> [arm]
-        held = set()                     # (role, net) of every holder end
+        held = set()                     # (role, net) of every holder connection
 
-        def holder_end(r):
+        def holder_connection(r):
             typ = cat.entity(r.name)["type"]
             if typ not in CHEST_TYPES | MACHINE_TYPES:
                 return None
             key = r.key
-            if key not in ends:
+            if key not in connections:
                 name, attrs = original.get(key, (r.name, r.attrs))
                 rate = attrs.get("rate")
                 try:
@@ -679,12 +679,12 @@ rcon.print(helpers.table_to_json(out))
                 except ValueError:
                     rate = None
                 items = [i for i in str(attrs.get("item") or "").split(",") if i]
-                ends[key] = End(name=key, kind="chest" if typ in CHEST_TYPES else "machine",
+                connections[key] = Connection(name=key, kind="chest" if typ in CHEST_TYPES else "machine",
                                 roles=set(), key=key, entity=name, stand=r.name, rate=rate,
                                 items=items, inst=key.rsplit("/", 1)[0] if "/" in key else "",
                                 pos=tuple(r.cell), attrs=dict(attrs))
                 stands[key] = Unit(r.name, tuple(r.cell), r.d)
-            return ends[key]
+            return connections[key]
 
         # the readbacks below are the game's positions: each is turned into its cell as it is
         # read (_cell), and everything after works on cells
@@ -699,14 +699,14 @@ rcon.print(helpers.table_to_json(out))
                 drops.setdefault(drop, []).append(arm)
                 for t, role in ((pick, "driver"), (drop, "consumer")):
                     h = at_tile.get(t)
-                    e = holder_end(h) if h else None
+                    e = holder_connection(h) if h else None
                     if e:
                         e.roles.add(role)
                         e.nets |= nets
                         held |= {(role, n) for n in nets}
             elif a[6]:
                 h = at_tile.get(_cell(a[4], a[5]))
-                e = holder_end(h) if h else None
+                e = holder_connection(h) if h else None
                 if e:
                     role = "driver" if a[3] == "output" else "consumer"
                     e.roles.add(role)
@@ -718,7 +718,7 @@ rcon.print(helpers.table_to_json(out))
         net_fluid = {}                    # net -> fluid, from the machines' boxes
         for m in fluid.get("machines") or []:
             r = at_tile.get(_cell(m["x"], m["y"]))
-            e = holder_end(r) if r else None
+            e = holder_connection(r) if r else None
             if e is None:
                 continue
             for box in m.get("boxes") or []:
@@ -735,29 +735,29 @@ rcon.print(helpers.table_to_json(out))
                     for n in nets:
                         if box.get("fluid"):
                             net_fluid[n] = box["fluid"]
-        # holders nothing reaches are not ends
-        ends = {k: e for k, e in ends.items() if e.roles}
-        for e in ends.values():
+        # holders nothing reaches are not connections
+        connections = {k: e for k, e in connections.items() if e.roles}
+        for e in connections.values():
             e.open = len(e.roles) == 1 and e.entity != "infinity-chest"
-        for e in _belt_ends(things, cat):
+        for e in _belt_connections(things, cat):
             # a head a consumer already picks from, or a tail a driver already drops on, is
-            # mid-net, not an end
+            # mid-net, not a connection
             touched = e.tile in (picks if "consumer" in e.roles else drops)
             role = next(iter(e.roles))
             if touched:
                 e.why = ("an arm already picks from this head" if role == "consumer"
                          else "an arm already drops on this tail")
             elif any((role, n) in held for n in e.nets):
-                e.why = f"its net has a holder {role} end"
+                e.why = f"its net has a holder {role} connection"
             elif any(t in at_tile for t in e.feed_tiles):
                 e.why = "the tiles its feed needs are taken"
-            # Rory 12-07: a loose belt or pipe end is not an end of the contract: fed only
+            # a loose belt or pipe is not a connection of the contract: fed only
             # when a test names it (supply / sink), or as a port given the Flat
             e.feedable = not e.why
             if not e.why:
                 e.why = CONTRACT
             e.open = False
-            ends[e.name] = e
+            connections[e.name] = e
         # open pipe ends: a pipe's connection with nothing on its far tile
         for k, c in enumerate(fluid.get("open") or []):
             here = _cell(c["x"], c["y"])
@@ -773,7 +773,7 @@ rcon.print(helpers.table_to_json(out))
             role = "driver" if has_c and not has_d else ("consumer" if has_d and not has_c
                                                           else None)
             fl = next((net_fluid[n] for n in sorted(nets) if n in net_fluid), None)
-            e = End(name=f"{r.key}.{side}", kind="fluid", roles={role or "driver"},
+            e = Connection(name=f"{r.key}.{side}", kind="fluid", roles={role or "driver"},
                     key=r.key, entity=r.name, stand="", nets=nets,
                     items=[fl] if fl else [], tile=far, d=u)
             room = [(far[0] + dx, far[1] + dy) for dx in range(-3, 4) for dy in range(-3, 4)
@@ -784,18 +784,18 @@ rcon.print(helpers.table_to_json(out))
                          "its net has no machine to say which way it runs")
             elif not fl:
                 e.why = "no fluid known for its net"
-            # Rory 12-07: a loose belt or pipe end is not an end of the contract: fed only
+            # a loose belt or pipe is not a connection of the contract: fed only
             # when a test names it (supply / sink), or as a port given the Flat
             e.feedable = not e.why
             if not e.why:
                 e.why = CONTRACT
             e.open = False
-            ends[e.name] = e
-        p.ends = dict(sorted(ends.items(), key=lambda kv: fkpmod.natural_key(kv[0])))
+            connections[e.name] = e
+        p.connections = dict(sorted(connections.items(), key=lambda kv: fkpmod.natural_key(kv[0])))
         if p.flat is not None:
             self._apply_flat(p)
-        if any(e.kind in ("chest", "machine") for e in p.ends.values()):
-            holders = [e for e in p.ends.values() if e.kind in ("chest", "machine")]
+        if any(e.kind in ("chest", "machine") for e in p.connections.values()):
+            holders = [e for e in p.connections.values() if e.kind in ("chest", "machine")]
             units = json.loads(self._lua(_lua_units(cat, [stands[e.key] for e in holders]))
                                or "[]")
             for e, u in zip(holders, units):
@@ -805,13 +805,13 @@ rcon.print(helpers.table_to_json(out))
 
     def _apply_flat(self, p):
         """With the Flat: items from its nets, and each open port of a top-level sealed module
-        named by its port key (``inst/port``) in place of the belt end at its edge. The feed
+        named by its port key (``inst/port``) in place of the loose belt at its edge. The feed
         tiles are standin.feeds' (2.1.26: the loader's halves read from the game as there).
         standin.feeds' entities hold game positions: each is read as a Unit on cells
         (``_stand_unit``)."""
         from . import standin
         cat = self.cat
-        for e in p.ends.values():
+        for e in p.connections.values():
             e.items = e.items or _flat_items(p.flat, e.key)
         try:
             ents, skipped = standin.feeds(p.flat, p.layout, self.cat, *p.at)
@@ -822,21 +822,21 @@ rcon.print(helpers.table_to_json(out))
         by_port = {}
         for x in ents:
             by_port.setdefault(x["port"], []).append(x)
-        byfirst = {e.feed_tiles[0]: e for e in p.ends.values() if e.kind == "belt"}
-        ends = dict(p.ends)
+        byfirst = {e.feed_tiles[0]: e for e in p.connections.values() if e.kind == "belt"}
+        connections = dict(p.connections)
         for key, xs in sorted(by_port.items()):
             kinds = sorted(x["k"] for x in xs)
             if kinds == ["pipe"]:
-                fe = self._fluid_end(p, key, xs[0])
+                fe = self._fluid_connection(p, key, xs[0])
                 if fe is not None:
-                    for k2 in [k2 for k2, e2 in ends.items()
+                    for k2 in [k2 for k2, e2 in connections.items()
                                if e2.kind == "fluid" and e2.tile == fe.tile and k2 != key]:
                         p.alias[k2] = key
-                        ends.pop(k2)
-                    ends[key] = fe
+                        connections.pop(k2)
+                    connections[key] = fe
                 continue
             if kinds == ["belt", "chest", "chest", "loader", "loader"]:
-                self._pair_ends(p, key, xs, byfirst, ends)
+                self._pair_connections(p, key, xs, byfirst, connections)
                 continue
             if kinds != ["chest", "loader"]:
                 p.ports[key] = f"an unknown stand-in ({', '.join(kinds)}): not fed"
@@ -862,25 +862,25 @@ rcon.print(helpers.table_to_json(out))
                     continue
                 role = "driver" if ld["type"] == "output" else "consumer"
                 step = (-d[0], -d[1]) if role == "driver" else d
-                e = End(name=key, kind="port", roles={role}, key=found, entity=row.name,
+                e = Connection(name=key, kind="port", roles={role}, key=found, entity=row.name,
                         stand="", nets=_nets(row.attrs.get("net")), tile=inside, d=d,
                         feed_tiles=[half, (half[0] + step[0], half[1] + step[1]),
                                     (half[0] + 2 * step[0], half[1] + 2 * step[1])])
-            ends.pop(e.name, None)
+            connections.pop(e.name, None)
             p.alias[e.name] = key
             e.name, e.kind = key, "port"
             e.open, e.why = True, ""
             e.items = sorted(set(p.flat.ports[key].all_items)) if key in p.flat.ports else e.items
-            ends[key] = e
-        # with the Flat the design's ends are its ports and its holders: a belt end inside the
+            connections[key] = e
+        # with the Flat the design's connections are its ports and its holders: a loose belt inside the
         # layout that is no port (an unused splitter half, a stub) is listed, never fed
-        for e in ends.values():
+        for e in connections.values():
             if e.kind in ("belt", "fluid") and e.name not in p.flat.ports and e.why == CONTRACT:
                 e.why = CONTRACT + " (it is at no port of the Flat)"
-        p.ends = dict(sorted(ends.items(), key=lambda kv: fkpmod.natural_key(kv[0])))
+        p.connections = dict(sorted(connections.items(), key=lambda kv: fkpmod.natural_key(kv[0])))
 
-    def _pair_ends(self, p, key, xs, byfirst, ends):
-        """An in port with an item per lane: one driver end per lane (``<port>.left`` /
+    def _pair_connections(self, p, key, xs, byfirst, connections):
+        """An in port with an item per lane: one driver connection per lane (``<port>.left`` /
         ``<port>.right``, rows under ``<port>``), each a chest and a loader side-loading
         standin.feeds' belt on the port's outside tile."""
         cat = self.cat
@@ -888,7 +888,7 @@ rcon.print(helpers.table_to_json(out))
         o = belt.cell
         old = byfirst.get(o)
         if old is not None:
-            ends.pop(old.name, None)
+            connections.pop(old.name, None)
             p.alias[old.name] = key
         chests = [x for x in xs if x["k"] == "chest"]
         loaders = [x for x in xs if x["k"] == "loader"]
@@ -897,14 +897,14 @@ rcon.print(helpers.table_to_json(out))
             name = f"{key}.{side}"
             cu, lu = _stand_unit(cat, c), _stand_unit(cat, ld)
             tiles = {cu.cell, o} | cat.cells(lu.name, lu.cell, lu.d)
-            ends[name] = End(name=name, kind="lane", roles={"driver"}, key=key, entity="",
+            connections[name] = Connection(name=name, kind="lane", roles={"driver"}, key=key, entity="",
                              stand="", items=list(c.get("items") or []), tile=o, open=True,
                              parent=key, spec=[belt, cu, lu, ld["type"]],
                              feed_tiles=sorted(tiles))
             names.append(name)
         p.groups[key] = names
 
-    def _stand_lane_end(self, p, e):
+    def _stand_lane(self, p, e):
         """A pair lane's stand-in (the port's belt once, a steel chest and its loader). -> the
         chest's Unit."""
         cat = self.cat
@@ -933,8 +933,8 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         p.__dict__.pop("_tiles", None)
         return c
 
-    def _fluid_end(self, p, key, x):
-        """A fluid port's end: standin.feeds' pipe tile just outside the port, the module's own
+    def _fluid_connection(self, p, key, x):
+        """A fluid port's connection: standin.feeds' pipe tile just outside the port, the module's own
         pipe the tile next to it on the inside. -> End, or None (in p.ports) when that fails."""
         o = _stand_unit(self.cat, x).cell
         inside = [t for t in ((o[0] + 1, o[1]), (o[0] - 1, o[1]), (o[0], o[1] + 1),
@@ -946,14 +946,14 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         room = [(o[0] + dx, o[1] + dy) for dx in range(-3, 4) for dy in range(-3, 4)
                 if (dx * u[0] + dy * u[1]) >= 0]
         room = [t for t in room if not self._key_at(p, t)]
-        return End(name=key, kind="fluid", roles={"consumer" if x["out"] else "driver"}, key=key,
+        return Connection(name=key, kind="fluid", roles={"consumer" if x["out"] else "driver"}, key=key,
                    entity="pipe", stand="", items=[x["fluid"]], tile=o, d=u, open=True,
                    feed_tiles=[o] + [t for t in room if t != o])
 
-    def _stand_fluid_end(self, p, e):
+    def _stand_fluid(self, p, e):
         """A pipe on the port's outside tile and a storage tank joined to it (the first spot near
         it, outward, where the tank joins the pipe's fluid segment and merges no other): the
-        segment is the end's counted store. -> the pipe's Unit."""
+        segment is the connection's counted store. -> the pipe's Unit."""
         cat = self.cat
         ox, oy = e.tile
         pipe = Unit("pipe", (ox, oy))
@@ -974,7 +974,7 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         return pipe
 
     def _power(self, p):
-        reserved = sorted({t for e in p.ends.values() for t in e.feed_tiles})
+        reserved = sorted({t for e in p.connections.values() for t in e.feed_tiles})
         x0, y0, x1, y1 = p.box
         got = json.loads(self._lua(_lua_power((x0 - 4, y0 - 4, x1 + 4, y1 + 4), reserved)))
         p.power = got
@@ -982,36 +982,36 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         return got
 
     # -- O2: supply and sink ----------------------------------------------------------------------
-    def supply(self, p, end, rate=None, item=None):
-        """Free supply at the driver end ``end`` of ``p``: topped up at every boundary, or
-        ``rate`` items/s metered in (a dict {item: items/s} meters each item of an end that
+    def supply(self, p, connection, rate=None, item=None):
+        """Free supply at the driver connection ``connection`` of ``p``: topped up at every boundary, or
+        ``rate`` items/s metered in (a dict {item: items/s} meters each item of a connection that
         carries several on one lane: free or evenly split, such a lane fills with whichever
         item its loader takes first). ``item`` names what to supply where the layout does not."""
-        if end in p.groups:                          # a pair port: each lane, half the rate
-            for sub in p.groups[end]:
-                self.supply(p, sub, rate=None if rate is None else rate / len(p.groups[end]),
+        if connection in p.groups:                          # a pair port: each lane, half the rate
+            for sub in p.groups[connection]:
+                self.supply(p, sub, rate=None if rate is None else rate / len(p.groups[connection]),
                             item=item)
-            return p.ends[p.groups[end][0]]
-        e = p.end(end)
+            return p.connections[p.groups[connection][0]]
+        e = p.connection(connection)
         if "driver" not in e.roles:
-            raise OracleError(f"{end} is not a driver end (it is a {e.role} end)")
+            raise OracleError(f"{connection} is not a driver connection (it is a {e.role} connection)")
         if e.kind == "machine":
             if "consumer" in e.roles:
-                raise OracleError(f"{end}: the machine is fed by its own route; nothing to supply")
+                raise OracleError(f"{connection}: the machine is fed by its own route; nothing to supply")
             e.mode = "machine-in"
             return e
         e.supply_items = [item] if item else list(e.items)
         if e.kind == "chest" and not e.supply_items and self._requested(e):
             e.supply_items = [self._requested(e)]
         if not e.supply_items:
-            raise OracleError(f"{end}: no item to supply; pass item=")
+            raise OracleError(f"{connection}: no item to supply; pass item=")
         e.item = e.supply_items[0]
         if e.kind in ("belt", "port") and e.unit is None:
-            e.unit = self._stand_belt_end(p, e, sink=False)
+            e.unit = self._stand_belt(p, e, sink=False)
         if e.kind == "lane" and e.unit is None:
-            e.unit = self._stand_lane_end(p, e)
+            e.unit = self._stand_lane(p, e)
         if e.kind == "fluid" and e.unit is None:
-            e.unit = self._stand_fluid_end(p, e)
+            e.unit = self._stand_fluid(p, e)
         # a supply starts empty: a metered one must not hand out old stock
         self._lua(f"local e = game.get_surface('{SURFACE}').find_entity({_lua_q(e.unit.name)}, "
                   f"{_lua_pos(self.cat, e.unit)}) "
@@ -1032,31 +1032,31 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         self._dirty = True
         return e
 
-    def sink(self, p, end, cap=None, intermittent=False, item=None):
-        """A counted sink at the consumer end ``end`` of ``p``. ``cap`` items/s, the end's rate:
+    def sink(self, p, connection, cap=None, intermittent=False, item=None):
+        """A counted sink at the consumer connection ``connection`` of ``p``. ``cap`` items/s, the connection's rate:
         it takes at most that (a few chunks' worth fit in its chest: past them the route backs
-        up). ``intermittent=True`` (an end the designer marks intermittent: connected, owed no
-        rate): the chest has room for one item of ``item`` (the end's expected item when not
+        up). ``intermittent=True`` (a connection the designer marks intermittent: connected, owed no
+        rate): the chest has room for one item of ``item`` (the connection's expected item when not
         given), made again only at the start of each measured window, so it takes at most one
         item a window and draws nothing from the others. ``cap=math.inf``: a diagnostic that takes
         everything that comes, drained at every boundary; never a default."""
-        e = p.end(end)
+        e = p.connection(connection)
         if "consumer" not in e.roles:
-            raise OracleError(f"{end} is not a consumer end (it is a {e.role} end)")
+            raise OracleError(f"{connection} is not a consumer connection (it is a {e.role} connection)")
         if e.kind == "machine":
             if "driver" in e.roles:
-                raise OracleError(f"{end}: the machine's output is its own route's; nothing to sink")
+                raise OracleError(f"{connection}: the machine's output is its own route's; nothing to sink")
             e.mode = "machine-out"
             return e
         if (cap is None) == (not intermittent):
-            raise OracleError(f"{end}: give its rate (cap=) or intermittent=True, one of them")
+            raise OracleError(f"{connection}: give its rate (cap=) or intermittent=True, one of them")
         if intermittent:
             e.item = item or (self._expected(p, e) or [None])[0]
             if e.item is None:
-                raise OracleError(f"{end}: intermittent, and no known item to prove its "
+                raise OracleError(f"{connection}: intermittent, and no known item to prove its "
                                   "connection with; pass item=")
         if e.kind in ("belt", "port") and e.unit is None:
-            e.unit = self._stand_belt_end(p, e, sink=True)
+            e.unit = self._stand_belt(p, e, sink=True)
         if e.kind == "fluid":
             return self._sink_fluid(p, e, cap, intermittent)
         find = (f"local e = game.get_surface('{SURFACE}').find_entity({_lua_q(e.unit.name)}, "
@@ -1078,7 +1078,7 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
             e.mode, e.figure = "cap", float(cap)
             e.item = item or (self._expected(p, e) or [None])[0]
             if e.item is None and e.kind != "fluid":
-                raise OracleError(f"{end}: a capped sink pads its chest with its item, and none "
+                raise OracleError(f"{connection}: a capped sink pads its chest with its item, and none "
                                   "is known: supply its drivers first, or pass item=")
             # room for a few chunks' worth above a pad of the item, so a consumer the route
             # over-serves fills its buffer within the warm-up, not within the window
@@ -1093,11 +1093,11 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         return e
 
     def _sink_fluid(self, p, e, cap, intermittent):
-        """sink() at a fluid end: the segment of its pipe and tank is the counted store; a cap
+        """sink() at a fluid connection: the segment of its pipe and tank is the counted store; a cap
         keeps it full but for a few chunks' worth (as a chest's pad), intermittent but for one
         unit, take-all empties it at every boundary."""
         if e.unit is None:
-            e.unit = self._stand_fluid_end(p, e)
+            e.unit = self._stand_fluid(p, e)
         e.item = e.item or (e.items[0] if e.items else None)
         e.allow = 0.0
         e.ask = None if cap is None or math.isinf(cap) else float(cap)
@@ -1124,12 +1124,12 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         return e
 
     def _expected(self, p, e):
-        """The items a consumer end should get: its own, the Flat's, else what the drivers on its
+        """The items a consumer connection should get: its own, the Flat's, else what the drivers on its
         nets carry."""
         if e.items:
             return list(e.items)
         got = set()
-        for d in p.ends.values():
+        for d in p.connections.values():
             if "driver" in d.roles and d.nets & e.nets:
                 got |= set(d.items) | ({d.item} if d.item else set())
                 if d.kind == "machine" and not d.items:
@@ -1144,7 +1144,7 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         return sorted(got)
 
     def feed(self, p, flat=None, asks=None, items=None, supply="asks"):
-        """Supply every open driver end of ``p`` and sink every open consumer end. A consumer
+        """Supply every open driver connection of ``p`` and sink every open consumer connection. A consumer
         takes at most its rate (``asks``, else its ``rate=``); one whose rate is None is
         intermittent (``sink``). A driver with a rate (stated supply: ``asks``, else its
         ``rate=``) is metered in at that rate with ``supply="asks"`` (the default) and supplied
@@ -1153,14 +1153,14 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         end -> name). An end whose item cannot be known is not fed: it is left
         ``open=False`` with ``why`` saying so, and feed goes on. ``asks`` values may be figures,
         dicts with a ``rate`` key (the corpus's asks.json rows), or None: no rate, so free
-        supply at a driver and intermittent at a consumer. -> {end: mode}."""
+        supply at a driver and intermittent at a consumer. -> {connection: mode}."""
         if supply not in ("asks", "free"):
             raise OracleError(f"supply={supply!r}: 'asks' or 'free'")
         if flat is not None and p.flat is None:
             p.flat = flat
             self._apply_flat(p)
         out = {}
-        for e in p.ends.values():
+        for e in p.connections.values():
             if e.open and "driver" in e.roles:
                 it = items.get(e.name) if isinstance(items, dict) else items
                 if e.kind != "machine" and not (it or e.items or e.item or
@@ -1174,7 +1174,7 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
                     if any(v is None for v in rate.values()):
                         rate = None
                 self.supply(p, e.name, rate=rate, item=it)
-        for e in p.ends.values():
+        for e in p.connections.values():
             if e.open and "consumer" in e.roles:
                 ask = _ask(asks, e, None)
                 if e.kind != "machine" and not (e.item or self._expected(p, e)) and                         not (ask is not None and math.isinf(ask)):
@@ -1183,10 +1183,10 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
                                             "sink it by name with item=")
                     continue
                 self.sink(p, e.name, cap=ask, intermittent=ask is None)
-        for e in p.ends.values():
+        for e in p.connections.values():
             if e.open:
                 out[e.name] = e.mode + (f" {e.figure:g}/s" if e.figure is not None else "")
-        if any(e.kind in ("belt", "port") and e.unit is not None for e in p.ends.values()):
+        if any(e.kind in ("belt", "port") and e.unit is not None for e in p.connections.values()):
             self._power(p)
         return out
 
@@ -1204,8 +1204,8 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
                     return fl["name"]
         return None
 
-    def _stand_belt_end(self, p, e, sink):
-        """A steel chest and a loader at belt end ``e``. -> the chest's Unit."""
+    def _stand_belt(self, p, e, sink):
+        """A steel chest and a loader at loose belt ``e``. -> the chest's Unit."""
         cat = self.cat
         a, b, c = e.feed_tiles
         # the loader's belt half on a (just past the head, or just before the tail), its
@@ -1239,27 +1239,27 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
     # All read-only, at the tick the game stands at (a chunk boundary), nothing registered.
     def _row(self, p, key):
         key = p.alias.get(key, key)
-        e = p.ends.get(key)
+        e = p.connections.get(key)
         row = next((r for r in p.things if r.key == (e.key if e else key)), None)
         if row is None:
             raise OracleError(f"{p.name}: no entity {key!r}")
         return row
 
     def _key_at(self, p, cell):
-        """The .fkp key (or the stand-in's end name) of what stands on world cell ``cell``."""
+        """The .fkp key (or the stand-in's connection name) of what stands on world cell ``cell``."""
         if not hasattr(p, "_tiles"):
             tiles = {}
             for r in p.things:
                 for t in self.cat.cells(r.name, r.cell, r.d):
                     tiles[t] = r.key
-            for e in p.ends.values():
+            for e in p.connections.values():
                 if e.unit and e.kind in ("belt", "port"):
                     tiles[tuple(e.unit.cell)] = e.name + " (stand-in)"
             p._tiles = tiles
         return p._tiles.get(tuple(cell))
 
     def inspect(self, p, key):
-        """What stands for the layout entity ``key`` (an end name or any .fkp entity key) of
+        """What stands for the layout entity ``key`` (a connection name or any .fkp entity key) of
         ``p``, as a dict; fields an entity lacks are left out:
 
         - every entity: name, position (its origin cell), status (``defines.entity_status``
@@ -1322,13 +1322,13 @@ rcon.print(helpers.table_to_json(out))
         next ``ticks`` ticks, counted exactly: the belt reads its contents in pulse mode (the
         items entering it each tick) into an arithmetic combinator that adds its own output back
         (a counter), stood beside it with its power; the counters are read at the window's two
-        ends. -> {key: {item: items/s}}. Per tile, not per lane (the game's pulse has no lane).
+        connections. -> {key: {item: items/s}}. Per tile, not per lane (the game's pulse has no lane).
         Exact on a belt that does not stop (a free-flowing or steadily drained line: 15.000 and
         6.000 on every tile); on the 8to8 trunk, where arms pick and the belt backs up, a tile
         read 6.93 after one reading 5.58 with nothing joining between (2.1.26): there the pulse
         is not a flow (the cause, stop-and-go movement, is a guess, not checked).
         The combinator's one-tick delay shifts the window one tick earlier, the same at both
-        ends. New counters run 2 ticks before the window: wired to a belt that holds items, a
+        connections. New counters run 2 ticks before the window: wired to a belt that holds items, a
         counter counts them once at its first tick. The counters stay for later calls; the game advances (``advance``) meanwhile.
         ``strict=False``: a tile with no room for its counter within 3 tiles reads None instead
         of raising."""
@@ -1382,7 +1382,7 @@ rcon.print(helpers.table_to_json(out))
 
     # -- O4: time ---------------------------------------------------------------------------------
     def advance(self, ticks):
-        """Run the game ``ticks`` ticks exactly, servicing every supplied and sunk end at each
+        """Run the game ``ticks`` ticks exactly, servicing every supplied and sunk connection at each
         chunk boundary. -> the tick it stands at."""
         ticks = int(ticks)
         if ticks < 0:
@@ -1415,16 +1415,16 @@ rcon.print(helpers.table_to_json(out))
             raise OracleError(f"the game ran past tick {want} to {t}")
 
     def _service(self, dt, now, reset=False):
-        """Top up, meter, drain and read every served end at tick ``now``, ``dt`` ticks after the
+        """Top up, meter, drain and read every served connection at tick ``now``, ``dt`` ticks after the
         last service."""
-        ends = [e for p in self.placements for e in p.ends.values()
+        connections = [e for p in self.placements for e in p.connections.values()
                 if e.mode or (e.kind == "machine" and e.unit)]
-        if not ends:
+        if not connections:
             return
         ops = []
         secs = dt / 60.0
         cat = self.cat
-        for e in ends:
+        for e in connections:
             if e.kind == "machine":
                 ops.append(f"{{'k', {_ref(cat, e.unit)}, {_lua_q(e.mode or '')}}}")
             elif e.kind == "fluid":
@@ -1453,7 +1453,7 @@ rcon.print(helpers.table_to_json(out))
                 ops.append(f"{{'p', {_ref(cat, e.unit)}, {_lua_q(e.item)}, {1 if reset else 0}}}")
         got = json.loads(self._lua(_LUA_SERVICE.replace("__OPS__", ", ".join(ops))
                                    .replace("__TOP__", str(TOP_STACKS))))
-        for e, g in zip(ends, got):
+        for e, g in zip(connections, got):
             if not isinstance(g, dict):
                 raise OracleError(f"{e.name}: its entity is gone")
             have = _counts(g.get("have"))
@@ -1521,8 +1521,8 @@ rcon.print(helpers.table_to_json(out))
     def measure(self, p, ticks, asks=None, warm=0, settle_max=None, settle_tol=0.01,
                 settle_n=3):
         """Run ``warm`` ticks, then ``ticks`` ticks counted. -> Measurement of Row(end, item,
-        asked, got, connected, intermittent) per measured end of ``p`` and item, got in items/s
-        over the counted ticks; ``connected`` (consumer ends) is whether an item of that kind
+        asked, got, connected, intermittent) per measured connection of ``p`` and item, got in items/s
+        over the counted ticks; ``connected`` (consumer connections) is whether an item of that kind
         arrived in the window, None for a driver. An intermittent sink gets its room for one item
         back at the window's first tick.
 
@@ -1533,7 +1533,7 @@ rcon.print(helpers.table_to_json(out))
         a longer span, and one equal pair on a plateau is not enough); the mean of the last
         ``settle_n`` windows is returned with ``settled=True`` (its ``start`` their first tick,
         its ``ticks`` their length). ``settle_n=1``: window against window. Settling rows are the rows with an ask (consumers and
-        stated drivers), else every chest, belt, port and fluid end's rows; a machine's own rows
+        stated drivers), else every chest, belt, port and fluid connection's rows; a machine's own rows
         (crafts a window, which step by whole crafts) never hold it back. At ``settle_max`` ticks
         (default ten windows, at least an hour of game time) the last window is returned with
         ``settled=False``. All in ticks, so deterministic. The Measurement records ``windows``
@@ -1573,13 +1573,13 @@ rcon.print(helpers.table_to_json(out))
         start = self.tick()
         self._service(0, start, reset=True)
         self._dirty = False
-        for e in p.ends.values():
+        for e in p.connections.values():
             e.acc, e.seen = {}, set()
         self.advance(ticks)
         secs = ticks / 60.0
         rows = []
         recipes = {}
-        for e in p.ends.values():
+        for e in p.connections.values():
             if e.kind == "machine":
                 recipe = e.acc.get("recipe")
                 if not recipe:
@@ -1605,7 +1605,7 @@ rcon.print(helpers.table_to_json(out))
                 rows.append(Row(e.parent or e.name, it, asked, e.acc.get(it, 0) / secs,
                                 e.acc.get(it, 0) > 0 if cons else None, e.intermittent))
         return Measurement(rows, self.version, self.game, start, ticks,
-                           {n: e for n, e in p.ends.items()}, self.hands)
+                           {n: e for n, e in p.connections.items()}, self.hands)
 
 
 # -- helpers --------------------------------------------------------------------------------------
@@ -1622,7 +1622,7 @@ def _mean(ms):
     order, by = [], {}
     for m in ms:
         for r in m:
-            k = (r.end, r.item)
+            k = (r.connection, r.item)
             if k not in by:
                 order.append(k)
                 by[k] = []
@@ -1635,12 +1635,12 @@ def _mean(ms):
         conn = None if rs[-1].connected is None else any(r.connected for r in rs)   # row: 0
         rows.append(rs[-1]._replace(got=got, connected=conn))
     return Measurement(rows, first.version, first.game, ms[0].start,
-                       sum(m.ticks for m in ms), first.ends, first.hands)
+                       sum(m.ticks for m in ms), first.connections, first.hands)
 
 
 def _settling(p):
     """A row filter: the rows that hold settling back (``measure``)."""
-    kinds = {n: e.kind for n, e in p.ends.items()}
+    kinds = {n: e.kind for n, e in p.connections.items()}
     for g, subs in p.groups.items():
         kinds[g] = "lane"
 
@@ -1648,7 +1648,7 @@ def _settling(p):
         asked = [r for r in rows if r.asked is not None]
         if asked:
             return asked
-        return [r for r in rows if kinds.get(r.end) != "machine"]
+        return [r for r in rows if kinds.get(r.connection) != "machine"]
     return keep
 
 
@@ -1656,8 +1656,8 @@ def _settled(a, b, tol, floor, keep=None):
     """Every settling row of window ``b`` within ``tol`` (relative) or ``floor`` (items/s) of
     ``a``'s."""
     keep = keep or (lambda rows: rows)
-    was = {(r.end, r.item): r.got for r in keep(a)}
-    now = {(r.end, r.item): r.got for r in keep(b)}
+    was = {(r.connection, r.item): r.got for r in keep(a)}
+    now = {(r.connection, r.item): r.got for r in keep(b)}
     if set(was) != set(now):
         return False
     for k, g in now.items():
@@ -1672,7 +1672,7 @@ def _settled(a, b, tol, floor, keep=None):
 
 
 def _ask(asks, e, item):
-    """The ask of end ``e`` (for ``item``): asks[(end, item)], asks[end], asks[inst], else the
+    """The ask of connection ``e`` (for ``item``): asks[(connection, item)], asks[connection], asks[inst], else the
     entity's rate=. A pair port's lane: asks[(port, item)], else its own, else the port's
     figure over its two lanes."""
     if e.parent and asks:
@@ -1717,7 +1717,7 @@ def _flat_items(flat, key):
     return sorted(items)
 
 
-def _belt_ends(things, cat):
+def _belt_connections(things, cat):
     """End candidates at the open tails and heads of the belts among ``things`` (module
     docstring)."""
     belts = {}                                   # cell -> (thing, d, kind, ugtype, its cells)
@@ -1771,14 +1771,14 @@ def _belt_ends(things, cat):
         fed = any(outputs_into((t[0] + v[0], t[1] + v[1]), t) for v in _STEP.values())
         if not fed and not (typ == "underground-belt" and ug == "out"):
             a = (t[0] - d[0], t[1] - d[1])
-            out.append(End(name=f"{key}.in{half}", kind="belt", roles={"driver"}, key=key,
+            out.append(Connection(name=f"{key}.in{half}", kind="belt", roles={"driver"}, key=key,
                            entity=r.name, stand="", nets=nets, tile=t, d=d,
                            feed_tiles=[a, (a[0] - d[0], a[1] - d[1]),
                                        (a[0] - 2 * d[0], a[1] - 2 * d[1])]))
         if not (typ == "underground-belt" and ug == "in"):
             a = (t[0] + d[0], t[1] + d[1])
             if not accepts(a, d):
-                out.append(End(name=f"{key}.out{half}", kind="belt", roles={"consumer"}, key=key,
+                out.append(Connection(name=f"{key}.out{half}", kind="belt", roles={"consumer"}, key=key,
                                entity=r.name, stand="", nets=nets, tile=t, d=d,
                                feed_tiles=[a, (a[0] + d[0], a[1] + d[1]),
                                            (a[0] + 2 * d[0], a[1] + 2 * d[1])]))

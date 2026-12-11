@@ -3835,8 +3835,8 @@ def _endpoint_checks(flat, cat):
         if len(nets) > sides:
             names = sorted(nets)
             flat.checks.append(Check(
-                "crowded-ends", key,
-                f"{len(nets)} nets end at this {w}x{h} {m.prototype} ({', '.join(names[:6])}"
+                "crowded-connections", key,
+                f"{len(nets)} nets connect at this {w}x{h} {m.prototype} ({', '.join(names[:6])}"
                 + (" ..." if len(names) > 6 else "") + f"), and it has {sides} side tiles for "
                 "their hands: the router can't reach it for some of them. "
                 + _sushi_hint(flat, cat, key, m, in_hold)))

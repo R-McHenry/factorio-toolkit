@@ -9,7 +9,7 @@
    "total": 16.6667
   }
  },
- "ends": {
+ "connections": {
   "bay_redbay/out_a": {
    "role": "consumer",
    "net": "product",

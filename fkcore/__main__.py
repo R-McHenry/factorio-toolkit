@@ -33,7 +33,7 @@ use the game link, and only with FK_LINK=on)
                                           squeeze sealed modules round what they hold, re-place
                                           the world, build and keep the best routed round
     explain FILE.fk INST                  one instance as a template and as entities and nets
-    explain FILE.fk NET                   one net: its items, its ends, its buffers, and what
+    explain FILE.fk NET                   one net: its items, its connections, its buffers, and what
                                           limits it (limited "...")
     unfold FILE.fk INST                   INST becomes a Literal; .fk and .fkp rewritten, keys kept
     render FILE.fkp                       ASCII of a factory layout

@@ -114,10 +114,10 @@ class Search(test_judge._Case):
     def test_a_table_by_net_role_and_kind(self):
         table, j = self.judged(test_judge.FULL)
         rows = steps.search(table, net="fe", role="consumer")
-        self.assertEqual(sorted(r.end for r in rows), ["g/m0", "g/m1"])
+        self.assertEqual(sorted(r.connection for r in rows), ["g/m0", "g/m1"])
         self.assertEqual(steps.search(table, kind="holder"), list(table.rows))
         self.assertEqual(steps.search(table, kind="port"), [])
-        self.assertEqual([r.end for r in steps.search(j, net="gw", role="consumer")],
+        self.assertEqual([r.connection for r in steps.search(j, net="gw", role="consumer")],
                          ["out/c0"])
         with self.assertRaises(ValueError):
             steps.search(table, area=(0, 0, 1, 1))

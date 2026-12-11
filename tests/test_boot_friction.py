@@ -1,6 +1,6 @@
 """The bootstrap stages' FRICTION.md (lab-session\\fk-boot-w3, 11-11): checks that were missing.
 
-- ``crowded-ends``: six nets ended at one 1x1 chest and two came back ``no-route ... 0 segments``
+- ``crowded-connections``: six nets ended at one 1x1 chest and two came back ``no-route ... 0 segments``
   with no reason; a 1x1 entity has four side tiles for hands.
 - ``report_bom`` says which items nothing built in the design makes (the stages ran on the kit's
   long-handed inserters until they ran out)."""
@@ -32,9 +32,9 @@ def gears_into_one_chest(n):
 class CrowdedEndsTest(unittest.TestCase):
     def test_six_nets_into_a_chest_is_said(self):
         got = [str(c) for c in flat_of(gears_into_one_chest(6)).checks
-               if c.code == "crowded-ends"]
+               if c.code == "crowded-connections"]
         self.assertEqual(len(got), 1)
-        self.assertIn("6 nets end at this 1x1 passive-provider-chest", got[0])
+        self.assertIn("6 nets connect at this 1x1 passive-provider-chest", got[0])
         self.assertIn("4 side tiles", got[0])
         self.assertIn("one sushi belt can carry them all", got[0])
 
@@ -45,13 +45,13 @@ class CrowdedEndsTest(unittest.TestCase):
         head = "box = Chest<provider> @(14, 12)\n" + "".join(
             f"a{i} = Assembler<recipe={r}> @({i * 5}, 0)\n" for i, r in enumerate(recipes))
         src = head + "".join(f"net n{i}: a{i} -> box\n" for i in range(6))
-        (c,) = [c for c in flat_of(src).checks if c.code == "crowded-ends"]
+        (c,) = [c for c in flat_of(src).checks if c.code == "crowded-connections"]
         line = str(c).split("`")[1]
         self.assertEqual(line, "net n0 items iron-gear-wheel, copper-cable, iron-stick, pipe: "
                                "a0, a1, a2, a3, a4, a5 -> box")
         from fkcore import centres, connect, expand, route
         flat = flat_of(head + line + "\n")
-        self.assertFalse([c for c in flat.checks if c.code == "crowded-ends"])
+        self.assertFalse([c for c in flat.checks if c.code == "crowded-connections"])
         lay, _notes = expand.expand_factory(flat, CAT)
         r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
@@ -59,7 +59,7 @@ class CrowdedEndsTest(unittest.TestCase):
 
     def test_four_fit(self):
         self.assertFalse([c for c in flat_of(gears_into_one_chest(4)).checks
-                          if c.code == "crowded-ends"])
+                          if c.code == "crowded-connections"])
 
 
 class NoMakerBomTest(unittest.TestCase):

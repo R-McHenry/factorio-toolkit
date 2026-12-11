@@ -252,8 +252,8 @@ class RideTest(Judged):
         for word, ladders in (("shared", None), ("apart", {"": NetSettings(share=Choice("off"))})):
             flat, r = routed(text, net_settings=ladders)
             j = steps.judge(flat, centres.leave(r.layout, CAT), CAT, steps.asks(flat, CAT))
-            graded[word] = (bool(r.rides), {(x.net, x.end, x.role): x.asked for x in j.rows},
-                            [(x.net, x.end) for x in j.rows if not x.met], j.verdict.complete)
+            graded[word] = (bool(r.rides), {(x.net, x.connection, x.role): x.asked for x in j.rows},
+                            [(x.net, x.connection) for x in j.rows if not x.met], j.verdict.complete)
         self.assertEqual(graded["shared"][0], True)
         self.assertEqual(graded["apart"][0], False)
         self.assertEqual(graded["shared"][1], graded["apart"][1])

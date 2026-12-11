@@ -897,7 +897,7 @@ class Build:
         return got.lines, got.checks
 
     def _do_asks(self, args):
-        """The ask table of each factory (SPEC part 5, ``steps.asks``): a figure for each end of
+        """The ask table of each factory (SPEC part 5, ``steps.asks``): a figure for each connection of
         each net and a total for each net, worked from the netlist alone, so before any route. Kept
         as ``self.tables`` {factory: AskTable}; the report is the table."""
         fkb.opts(args)

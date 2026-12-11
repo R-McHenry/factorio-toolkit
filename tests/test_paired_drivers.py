@@ -64,8 +64,8 @@ lanes rl | gl
 
 def lane_mix(flat, r):
     """{(net, end, role): (lane, foreign items)}: the lane trace (physics, not the net= labels)
-    at each end of each net (``lanes.foreign_ends``)."""
-    return lanesmod.foreign_ends(r.layout, CAT, flat, getattr(flat, "_port_edges", None))
+    at each end of each net (``lanes.foreign_connections``)."""
+    return lanesmod.foreign_connections(r.layout, CAT, flat, getattr(flat, "_port_edges", None))
 
 
 class PairedDriversTest(unittest.TestCase):

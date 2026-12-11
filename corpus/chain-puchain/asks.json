@@ -9,7 +9,7 @@
    "total": 2.25
   }
  },
- "ends": {
+ "connections": {
   "puchain/chips": {
    "role": "consumer",
    "net": "product",

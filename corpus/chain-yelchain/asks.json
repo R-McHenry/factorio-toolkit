@@ -9,7 +9,7 @@
    "total": 6.439
   }
  },
- "ends": {
+ "connections": {
   "yelchain/yel": {
    "role": "consumer",
    "net": "product",

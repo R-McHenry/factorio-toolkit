@@ -305,11 +305,11 @@ class _Asks(unittest.TestCase):
         return steps.asks(self.read(text), CAT)
 
     def figures(self, t, net):
-        return {(r.end, r.role): (None if r.rate is None else round(r.rate, 6), r.basis)
+        return {(r.connection, r.role): (None if r.rate is None else round(r.rate, 6), r.basis)
                 for r in t.of(net)}
 
     def shape(self, flat, t, where=""):
-        ends = {(r.net, r.end, r.role, r.item) for r in t.rows}
+        ends = {(r.net, r.connection, r.role, r.item) for r in t.rows}
         want = set()
         for name, net in flat.nets.items():
             want |= {(name, k, "driver", i) for k, i in net.drivers}
@@ -348,10 +348,10 @@ class AskTable(_Asks):
     def test_a_row_for_each_end_and_a_total_for_each_net(self):
         t = steps.asks(self.flat, CAT)
         self.shape(self.flat, t)
-        src = t.end("fe", "src/c0", "driver")
+        src = t.connection("fe", "src/c0", "driver")
         self.assertTrue(src.stated)
         self.assertEqual((src.item, src.kind, src.lane), ("iron-plate", "holder", None))
-        self.assertIs(t.end("fe", "src", "driver"), src)      # by the instance: its one holder
+        self.assertIs(t.connection("fe", "src", "driver"), src)      # by the instance: its one holder
         take = [r for r in t.of("fe") if r.role == "consumer"]
         self.assertEqual(len(take), 2)
         self.assertEqual({r.basis for r in take}, {"recipe"})
@@ -376,7 +376,7 @@ class AskTable(_Asks):
                 owed += sum(1 for r in t.rows if r.rate is not None)
                 ports += sum(1 for r in t.rows if r.kind == "port")
                 self.assertEqual({c.code for c in t.checks}
-                                 - {"unrated-end", "unrated-net", "unrated-port"}, set(), f)
+                                 - {"unrated-connection", "unrated-net", "unrated-port"}, set(), f)
         self.assertGreater(seen, 3000)
         self.assertGreater(owed, 2000)
         self.assertGreater(ports, 500)
@@ -393,8 +393,8 @@ class AskTable(_Asks):
         t = ctx.tables["smelting"]
         flat = ctx.flats["smelting"]
         self.shape(flat, t)
-        self.assertEqual([(r.net, r.end, r.rate) for r in t.rows],
-                         [(r.net, r.end, r.rate) for r in steps.asks(flat, CAT).rows])
+        self.assertEqual([(r.net, r.connection, r.rate) for r in t.rows],
+                         [(r.net, r.connection, r.rate) for r in steps.asks(flat, CAT).rows])
         with open(os.path.join(d, "out", "asks.txt"), encoding="utf-8") as fh:
             text = fh.read()
         self.assertIn("smelting: ", text)
@@ -442,7 +442,7 @@ class AskTable(_Asks):
         self.assertTrue(seen)
         for given, need in seen:
             self.assertIs(given, t)
-            self.assertAlmostEqual(need[(row.net, row.end, "in")], round(row.rate * 3, 3))
+            self.assertAlmostEqual(need[(row.net, row.connection, "in")], round(row.rate * 3, 3))
         self.assertEqual(read, [t])
 
 
@@ -456,12 +456,12 @@ class AsksAtNominalSpeed(_Asks):
                        "@(8, 0)\n"
                        "out = Chest<provider, rate=5/s> @(18, 4)\n"
                        "net fe: src -> g\nnet gw: g -> out\n")
-        make = t.end("gw", "g", "driver")
+        make = t.connection("gw", "g", "driver")
         # the gears' net is asked at what the machine makes at full speed, not at the tenth the
         # plates allow (the rate model's utilisation)
         self.assertEqual((make.basis, round(make.own, 6)), ("recipe", round(make.rate, 6)))
-        self.assertAlmostEqual(make.rate / t.end("fe", "g", "consumer").own, 0.5)
-        self.assertAlmostEqual(t.end("fe", "g", "consumer").rate, 0.2)     # P1: the supply
+        self.assertAlmostEqual(make.rate / t.connection("fe", "g", "consumer").own, 0.5)
+        self.assertAlmostEqual(t.connection("fe", "g", "consumer").rate, 0.2)     # P1: the supply
         self.assertAlmostEqual(t.nets["gw"].total, make.rate)
 
     def test_duty_scales_the_ask(self):
@@ -471,8 +471,8 @@ class AsksAtNominalSpeed(_Asks):
         full, half = self.table(text % ""), self.table(text % ", duty=0.5")
         for net in ("fe", "gw"):
             role = "consumer" if net == "fe" else "driver"
-            self.assertAlmostEqual(half.end(net, "g", role).rate,
-                                   full.end(net, "g", role).rate / 2)
+            self.assertAlmostEqual(half.connection(net, "g", role).rate,
+                                   full.connection(net, "g", role).rate / 2)
 
 
 class RateOnAnyEnd(_Asks):
@@ -488,7 +488,7 @@ class RateOnAnyEnd(_Asks):
             if r.role == "consumer":
                 self.assertEqual((r.rate, r.own, r.basis, r.stated), (0.5, 0.5, "stated", True))
         self.assertEqual(t.nets["fe"].total, 1.0)
-        out = t.end("gw", "out", "consumer")
+        out = t.connection("gw", "out", "consumer")
         self.assertEqual((out.rate, out.basis), (0.5, "stated"))
         self.assertEqual(t.nets["gw"].total, 0.5)
         # the drivers: each can be asked the whole need, there is no split between them
@@ -496,11 +496,11 @@ class RateOnAnyEnd(_Asks):
 
     def test_on_a_driver_it_is_what_the_end_supplies(self):
         t = self.table(self.BASE + "net fe: src rate=1/s -> g\nnet gw: g rate=0.25/s -> out\n")
-        src = t.end("fe", "src", "driver")
+        src = t.connection("fe", "src", "driver")
         self.assertEqual((src.rate, src.own, src.basis), (1.0, 1.0, "stated"))  # over the chest's
         self.assertEqual({r.rate for r in t.of("fe") if r.role == "consumer"}, {1.0})
         self.assertEqual(t.nets["gw"].total, 0.5)
-        self.assertEqual(t.end("gw", "out", "consumer").rate, 0.5)       # the sole chest: supply
+        self.assertEqual(t.connection("gw", "out", "consumer").rate, 0.5)       # the sole chest: supply
 
     PORTS = ("module Cell size 12x6 {\n"
              "  port i : in iron-plate @(0, 2, w)%s\n"
@@ -516,28 +516,28 @@ class RateOnAnyEnd(_Asks):
         t = self.table(self.PORTS % (" rate=0.6/s", " rate=0.2/s", ""))
         for net, end, role in (("fe", "c/i", "consumer"), ("c/p", "c/i", "driver"),
                                ("c/q", "c/o", "consumer"), ("gw", "c/o", "driver")):
-            r = t.end(net, end, role)
+            r = t.connection(net, end, role)
             self.assertEqual((r.kind, r.basis, r.stated, r.own),
                              ("port", "stated", True, 0.6 if end == "c/i" else 0.2), (net, end))
         self.assertEqual(t.nets["fe"].total, 0.6)
         self.assertEqual(t.nets["gw"].total, 0.2)
-        self.assertEqual(t.end("gw", "out", "consumer").rate, 0.2)
+        self.assertEqual(t.connection("gw", "out", "consumer").rate, 0.2)
         # the figure on the end, in the net's line, is that end's alone: the port's two sides
         # may differ and nothing reconciles them
         t = self.table(self.PORTS % (" rate=0.6/s", "", " rate=0.3/s"))
-        self.assertEqual(t.end("fe", "c/i", "consumer").rate, 0.3)
-        self.assertEqual(t.end("c/p", "c/i", "driver").own, 0.6)
+        self.assertEqual(t.connection("fe", "c/i", "consumer").rate, 0.3)
+        self.assertEqual(t.connection("c/p", "c/i", "driver").own, 0.6)
         self.assertEqual(t.checks, [])
 
     def test_a_port_with_no_rate_takes_its_figure_from_the_net(self):
         t = self.table(self.PORTS % ("", "", ""))
-        need = t.end("c/p", "c/a", "consumer")
+        need = t.connection("c/p", "c/a", "consumer")
         self.assertEqual(need.basis, "recipe")
         got = self.figures(t, "fe")
         # outside, the port needs what the machine behind it needs; inside, it brings that
         self.assertEqual(got[("c/i", "consumer")], (round(need.rate, 6), "net"))
         self.assertEqual(self.figures(t, "c/p")[("c/i", "driver")], (round(need.rate, 6), "net"))
-        make = t.end("c/q", "c/a", "driver").rate
+        make = t.connection("c/q", "c/a", "driver").rate
         self.assertEqual(self.figures(t, "gw"),
                          {("c/o", "driver"): (round(make, 6), "net"),
                           ("out/c0", "consumer"): (round(make, 6), "net")})
@@ -565,12 +565,12 @@ class EveryEndHasAFigure(_Asks):
 
     def test_an_intermittent_end_is_owed_connection_only(self):
         t = self.table(self.BASE + "net gw: g -> a intermittent, c\n")
-        a = t.end("gw", "a", "consumer")
+        a = t.connection("gw", "a", "consumer")
         self.assertEqual((a.rate, a.intermittent, a.stated, a.basis),
                          (None, True, True, "intermittent"))
         # the other ends' figures are worked with it not drawing
-        self.assertEqual(t.end("gw", "c", "consumer").rate, 0.25)
-        self.assertEqual(t.end("gw", "g", "driver").rate, 0.25)
+        self.assertEqual(t.connection("gw", "c", "consumer").rate, 0.25)
+        self.assertEqual(t.connection("gw", "g", "driver").rate, 0.25)
         self.assertEqual(t.nets["gw"].total, 0.25)
         self.assertEqual(t.checks, [])
         self.shape(self.read(self.BASE + "net gw: g -> a intermittent, c\n", "s"), t)
@@ -583,26 +583,26 @@ class EveryEndHasAFigure(_Asks):
         text = self.PORTS % ("", " intermittent", "")
         t = self.table(text)
         for net, role in (("c/q", "consumer"), ("gw", "driver")):
-            r = t.end(net, "c/o", role)
+            r = t.connection(net, "c/o", role)
             self.assertEqual((r.kind, r.rate, r.intermittent, r.stated, r.basis, r.why),
                              ("port", None, True, True, "intermittent", "written on the port"),
                              net)
         # the other ends are worked with it not drawing: nothing across either net is owed a
         # rate, so the machine's make and the chest's take are owed connection only too
-        self.assertEqual(t.end("c/q", "c/a", "driver").basis, "idle")
-        self.assertEqual(t.end("gw", "out", "consumer").basis, "idle")
+        self.assertEqual(t.connection("c/q", "c/a", "driver").basis, "idle")
+        self.assertEqual(t.connection("gw", "out", "consumer").basis, "idle")
         self.assertIsNone(t.nets["gw"].total)
         # the plates' side is as before
-        self.assertEqual(t.end("fe", "c/i", "consumer").basis, "net")
+        self.assertEqual(t.connection("fe", "c/i", "consumer").basis, "net")
         self.assertEqual(t.checks, [])
         self.shape(self.read(text, "s"), t)
 
     def test_a_word_on_the_end_takes_the_ports_place(self):
         # SPEC A5, A6: the figure on the end in the net's line is that row's alone
         t = self.table(self.PORTS % (" intermittent", "", " rate=0.3/s"))
-        self.assertEqual((t.end("fe", "c/i", "consumer").rate,
-                          t.end("fe", "c/i", "consumer").basis), (0.3, "stated"))
-        self.assertEqual(t.end("c/p", "c/i", "driver").basis, "intermittent")
+        self.assertEqual((t.connection("fe", "c/i", "consumer").rate,
+                          t.connection("fe", "c/i", "consumer").basis), (0.3, "stated"))
+        self.assertEqual(t.connection("c/p", "c/i", "driver").basis, "intermittent")
 
     def test_rate_and_intermittent_on_one_port_is_an_error(self):
         path = os.path.join(self.dir, "bad.fk")
@@ -623,7 +623,7 @@ class EveryEndHasAFigure(_Asks):
         r = steps.route(flat, lay, CAT)
         table = steps.asks(flat, CAT)
         j = steps.judge(flat, r.layout, CAT, table, failed=dict(r.failed))
-        rows = [x for x in j.rows if x.end == "c/i"]
+        rows = [x for x in j.rows if x.connection == "c/i"]
         self.assertEqual(len(rows), 2)
         for x in rows:
             self.assertEqual((x.asked, x.met), (None, None), x)
@@ -632,8 +632,8 @@ class EveryEndHasAFigure(_Asks):
     def test_a_consumer_alone_on_its_net_is_owed_the_supply(self):
         # SPEC P1
         t = self.table(self.BASE + "net gw: g -> a\n")
-        make = t.end("gw", "g", "driver")
-        self.assertEqual((t.end("gw", "a", "consumer").rate, t.end("gw", "a", "consumer").basis),
+        make = t.connection("gw", "g", "driver")
+        self.assertEqual((t.connection("gw", "a", "consumer").rate, t.connection("gw", "a", "consumer").basis),
                          (make.rate, "net"))
         self.assertEqual(t.checks, [])
 
@@ -642,17 +642,17 @@ class EveryEndHasAFigure(_Asks):
         t = self.table("src = Chest<requester, item=iron-plate> @(0, 0)\n"
                        "g = AsmRow<n=2, recipe=iron-gear-wheel> @(8, 0)\n"
                        "out = Chest<provider> @(18, 4)\nnet fe: src -> g\nnet gw: g -> out\n")
-        src = t.end("fe", "src", "driver")
+        src = t.connection("fe", "src", "driver")
         self.assertEqual((src.basis, src.own), ("net", None))
         self.assertAlmostEqual(src.rate, sum(r.rate for r in t.of("fe") if r.role == "consumer"))
 
     def test_an_unrated_consumer_sharing_its_net_is_found_and_intermittent(self):
         # SPEC A9
         t = self.table(self.BASE + "net gw: g -> a, b, c\n")
-        self.assertEqual({r.end.split("/")[0]: (r.basis, r.intermittent)
+        self.assertEqual({r.connection.split("/")[0]: (r.basis, r.intermittent)
                           for r in t.of("gw") if r.role == "consumer"},
                          {"a": ("unrated", True), "b": ("unrated", True), "c": ("stated", False)})
-        self.assertEqual(sorted(c.code for c in t.checks), ["unrated-end"] * 2)
+        self.assertEqual(sorted(c.code for c in t.checks), ["unrated-connection"] * 2)
         self.assertIn("write rate= or intermittent", t.checks[0].msg)
         self.assertEqual(t.nets["gw"].total, 0.25)
 
@@ -684,7 +684,7 @@ class UnratedPortAloneAndInPlace(_Asks):
     def test_a_port_whose_outer_net_is_the_smaller_is_found(self):
         t = self.table(self.RIB % "1/s")
         # in place the feed's 1/s caps the port; alone the gear machine's need, 2/s
-        self.assertEqual(t.end("rib/fe", "rib/iron", "driver").rate, 1.0)
+        self.assertEqual(t.connection("rib/fe", "rib/iron", "driver").rate, 1.0)
         (c,) = [c for c in t.checks if c.code == "unrated-port"]
         self.assertEqual(c.where, "port rib/iron")
         self.assertIn("1/s in place", c.msg)
@@ -713,14 +713,14 @@ class SplitAndRounding(_Asks):
         for net, item in (("all_iron_plate", "iron-plate"), ("all_copper_plate", "copper-plate")):
             self.assertEqual({k[2] for k in flat.nets[net].stated}, {item})
             self.assertEqual(list(flat.nets[net].stated.values()), [0.5])
-        q = t.end("all_iron_plate", "q", "driver")
+        q = t.connection("all_iron_plate", "q", "driver")
         self.assertEqual((q.rate, q.basis), (0.5, "stated"))
         self.assertEqual({k[2] for k in flat.nets["all_copper_plate"].intermittent},
                          {"copper-plate"})
         self.assertEqual(flat.nets["all_iron_plate"].intermittent, set())
-        w = t.end("all_copper_plate", "s", "consumer")
+        w = t.connection("all_copper_plate", "s", "consumer")
         self.assertEqual((w.rate, w.basis), (None, "intermittent"))
-        self.assertEqual(t.end("all_iron_plate", "n", "consumer").rate, 0.5)
+        self.assertEqual(t.connection("all_iron_plate", "n", "consumer").rate, 0.5)
         self.assertEqual([c.code for c in t.checks], [])
 
     def test_figures_are_rounded_at_the_tables_edge(self):

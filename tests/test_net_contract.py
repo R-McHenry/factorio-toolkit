@@ -339,7 +339,7 @@ class PlantedManualWholeTest(_Planted):
 
     def test_a_whole_manual_route_stands_and_counts(self):
         self.assertIn("manual    gear: the build script leaves it to you (route --skip); your "
-                      "carriers stand and join its ends", self.route_txt)
+                      "carriers stand and join its connections", self.route_txt)
         self.assertRegex(self.route_txt, r"main: \d+ routed, \d+ kept .*, 0 failed")
         self.assertIn("main: 12 nets: 12 connected", self.checks_txt)
         self.assertEqual((self.rec["status"], len(self.rec["ents"])),
@@ -412,7 +412,7 @@ class PlantedManualLeakTest(PlantedHeldLeakTest):
         self.assertRegex(self.route_txt,
                          r"manual    gear: its net file leaves it to you \(status: manual\); "
                          r"FAILED: its route would SPILL: ~gear/zz9")
-        self.assertNotIn("your carriers stand and join its ends", self.route_txt)
+        self.assertNotIn("your carriers stand and join its connections", self.route_txt)
         self.assertRegex(self.route_txt, r"main: \d+ routed, \d+ kept .*, 1 failed")
         self.assertIn("would SPILL", self.rec["why"])
         self.assertEqual((self.rec["status"], len(self.rec["ents"])),

@@ -173,11 +173,11 @@ class Layouts(unittest.TestCase):
         not ends of the contract (Rory 12-07): listed, not open, fed only when a test names
         them; feed leaves them alone."""
         p = self.o.place(belt_line(), at=(0, 64))
-        self.assertEqual(sorted(p.ends), ["~iron/b0.in", "~iron/b9.out"])
-        self.assertEqual(p.ends["~iron/b0.in"].roles, {"driver"})
-        self.assertEqual(p.ends["~iron/b9.out"].roles, {"consumer"})
+        self.assertEqual(sorted(p.connections), ["~iron/b0.in", "~iron/b9.out"])
+        self.assertEqual(p.connections["~iron/b0.in"].roles, {"driver"})
+        self.assertEqual(p.connections["~iron/b9.out"].roles, {"consumer"})
         self.assertTrue(all(not e.open and e.feedable and e.why == oracle.CONTRACT
-                            for e in p.ends.values()))
+                            for e in p.connections.values()))
         self.assertEqual(self.o.feed(p, items="iron-plate"), {})
 
     def test_yellow_belt_carries_15(self):
@@ -191,7 +191,7 @@ class Layouts(unittest.TestCase):
         o.sink(p, "~iron/b9.out", cap=math.inf)
         rows = o.measure(p, 3600, warm=600)
         print("\n" + rows.table())
-        got = {(r.end, r.item): r.got for r in rows}
+        got = {(r.connection, r.item): r.got for r in rows}
         self.assertEqual(got[("~iron/b9.out", "iron-plate")], 15.0)
         self.assertEqual(got[("~iron/b0.in", "iron-plate")], 15.0)
         self.assertEqual(rows.version, o.version)
@@ -199,7 +199,7 @@ class Layouts(unittest.TestCase):
         self.assertTrue(rows.game.startswith("base="))
         self.assertEqual(set(rows.hands), {"hand", "bulk_hand", "belt_stack"})
         self.assertEqual(rows[0]._fields,
-                         ("end", "item", "asked", "got", "connected", "intermittent"))
+                         ("connection", "item", "asked", "got", "connected", "intermittent"))
 
     def test_intermittent_end_proves_connection_only(self):
         """SPEC O2: an intermittent end (no rate; feed treats a None ask so) takes one item a
@@ -209,7 +209,7 @@ class Layouts(unittest.TestCase):
         o.supply(p, "~iron/b0.in", item="iron-plate")
         self.assertEqual(o.sink(p, "~iron/b9.out", intermittent=True).mode, "intermittent")
         rows = o.measure(p, 3600, warm=600)
-        head = [r for r in rows if r.end == "~iron/b9.out"][0]
+        head = [r for r in rows if r.connection == "~iron/b9.out"][0]
         self.assertIsNone(head.asked)
         self.assertTrue(head.intermittent)
         self.assertTrue(head.connected)
@@ -222,7 +222,7 @@ class Layouts(unittest.TestCase):
         o.supply(p, "~iron/b0.in", item="iron-plate")
         o.sink(p, "~iron/b9.out", cap=6)
         rows = o.measure(p, 3600, warm=600)
-        head = [r for r in rows if r.end == "~iron/b9.out"][0]
+        head = [r for r in rows if r.connection == "~iron/b9.out"][0]
         self.assertEqual((head.asked, head.got, head.connected, head.intermittent),
                          (6.0, 6.0, True, False))
 
@@ -231,12 +231,12 @@ class Layouts(unittest.TestCase):
         gears (0.5 s, 2 plates -> 1 gear) makes 1.5 gears/s from 3 plates/s."""
         o = self.o
         p = o.place(gear_cell(), at=(0, 320))
-        self.assertEqual(p.ends["cell/m0"].roles, {"driver", "consumer"})
+        self.assertEqual(p.connections["cell/m0"].roles, {"driver", "consumer"})
         self.assertEqual(p.dark, 0)
         o.feed(p)
         rows = o.measure(p, 3600, warm=600)
         print("\n" + rows.table())
-        got = {(r.end, r.item): r.got for r in rows}
+        got = {(r.connection, r.item): r.got for r in rows}
         one = 1 / 60                                  # one craft over the 60 s window
         self.assertAlmostEqual(got[("cell/m0", "iron-plate")], 3.0, delta=2 * one)
         self.assertAlmostEqual(got[("cell/m0", "iron-gear-wheel")], 1.5, delta=one)
@@ -253,7 +253,7 @@ class Layouts(unittest.TestCase):
             o.supply(p, tail, item="iron-plate")
         o.feed(p)
         rows = o.measure(p, 3600, warm=600)
-        self.assertEqual([r.got for r in rows if r.end == "dst/c0"], [4.0])
+        self.assertEqual([r.got for r in rows if r.connection == "dst/c0"], [4.0])
         census = o.census(p)
         self.assertEqual(sum(census["inserter"].values()), 2)
         chest = o.inspect(p, "dst/c0")
@@ -273,7 +273,7 @@ class Layouts(unittest.TestCase):
         self.assertEqual(o.feed(p)["src/c0"], "meter 2/s")
         o.sink(p, "~iron/b9.out", cap=math.inf)
         rows = o.measure(p, 3600, warm=600)
-        self.assertEqual({r.end: r.got for r in rows}, {"src/c0": 2.0, "~iron/b9.out": 2.0})
+        self.assertEqual({r.connection: r.got for r in rows}, {"src/c0": 2.0, "~iron/b9.out": 2.0})
         flow = o.flow(p, ["~iron/b5", "~iron/b9"], 3600)
         for k in flow:
             self.assertAlmostEqual(flow[k]["iron-plate"], 2.0, delta=3 / 60)
@@ -286,18 +286,18 @@ class Layouts(unittest.TestCase):
         o = self.o
         flat, lay = sealed_gear()
         p = o.place(lay, at=(64, 0), flat=flat)
-        self.assertEqual(sorted(k for k, e in p.ends.items() if e.open),
+        self.assertEqual(sorted(k for k, e in p.connections.items() if e.open),
                          ["geart/gout", "geart/pin"])
-        self.assertEqual(p.end("~geart/p/b0.in").name, "geart/pin")
+        self.assertEqual(p.connection("~geart/p/b0.in").name, "geart/pin")
         o.feed(p, asks={"geart/gout": 1.0})
         rows = o.measure(p, 3600, warm=600)
         print("\n" + rows.table())
-        got = {(r.end, r.item): r for r in rows}
+        got = {(r.connection, r.item): r for r in rows}
         self.assertEqual(got[("geart/gout", "iron-gear-wheel")].got, 1.0)
         self.assertAlmostEqual(got[("geart/a/m0", "iron-plate")].got, 2.0, delta=2 / 60)
         o.sink(p, "geart/gout", intermittent=True)
         rows = o.measure(p, 3600, warm=600)
-        gout = [r for r in rows if r.end == "geart/gout"][0]
+        gout = [r for r in rows if r.connection == "geart/gout"][0]
         self.assertEqual((gout.asked, gout.connected, gout.intermittent), (None, True, True))
         self.assertLessEqual(gout.got, 1 / 60)
 
@@ -338,7 +338,7 @@ class O4Determinism(unittest.TestCase):
                 o.feed(p)
                 rows = o.measure(p, 120 * 60, warm="settle")
                 runs.append((list(rows), rows.start, rows.version))
-        print("\n" + "\n".join(f"{r.end} {r.item} {r.asked} {r.got}" for r in runs[0][0]))
+        print("\n" + "\n".join(f"{r.connection} {r.item} {r.asked} {r.got}" for r in runs[0][0]))
         self.assertEqual(runs[0], runs[1])
         # feed's default meters a driver with a stated rate at it: every requester puts 0.8/s
         for r in runs[0][0]:

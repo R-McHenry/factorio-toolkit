@@ -540,7 +540,7 @@ def make(name, spec):
             f"({spec['product']!r}, {spec['rate']:g}, asm3, electric furnace, prod2, raw="
             f"{list(spec['raw'])})",
             "nets": {"product": {"item": spec["product"], "reach": "reach", "total": total}},
-            "ends": ends}
+            "connections": ends}
     with open(os.path.join(d, "asks.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(asks, fh, indent=1)
         fh.write("\n")

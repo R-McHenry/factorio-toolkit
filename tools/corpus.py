@@ -13,11 +13,11 @@ nothing branch-specific).
 
 An entry is ``corpus/<name>/``:
 
-- ``design.fk``: the source; a rate at every open end where the language can carry one.
-- ``asks.json``: ``{"design", "ends": {END: {"role": "driver"|"consumer", "net", "item",
+- ``design.fk``: the source; a rate at every open connection where the language can carry one.
+- ``asks.json``: ``{"design", "connections": {CONNECTION: {"role": "driver"|"consumer", "net", "item",
   "rate"}}, "nets": {NET: {"item", "reach", "total"}}}``. ``rate`` is items/s; ``null`` with
-  ``"rate": null, "intermittent": true`` is an end the designer marks intermittent: connected, owed
-  no rate, tested as not drawing (Rory 12-07); every other end has a rate, written or derived (P1). END is a chest's instance name (``p3``) or
+  ``"rate": null, "intermittent": true`` is a connection the designer marks intermittent: connected, owed
+  no rate, tested as not drawing (Rory 12-07); every other connection has a rate, written or derived (P1). CONNECTION is a chest's instance name (``p3``) or
   a sealed module port's key as ``flat.ports`` holds it (``bay/out_a``). The figures are chosen
   once from the design's intent and never lowered (C4).
 - ``layout.fkp``: the admitting layout; ``layout.meta.json`` says which toolkit laid it and how.
@@ -32,12 +32,12 @@ An entry is ``corpus/<name>/``:
 design's own ask table, ``steps.asks``): a design passes a round when the verdict is complete,
 interior nets included (every net connected, nothing leaking, every ask met). Each round prints
 the verdict line, each net that is not complete with its class, reason and short rows, and
-beside it the outer consumers' reading (asks.json's consumer ends as the judge carries them, the
-ends the oracle measures). ``judge`` adds the oracle's record of the stored layout per consumer
-end (C5) and every end where the ask table and asks.json differ.
+beside it the outer consumers' reading (asks.json's consumer connections as the judge carries them, the
+connections the oracle measures). ``judge`` adds the oracle's record of the stored layout per consumer
+connection (C5) and every connection where the ask table and asks.json differ.
 ``admit`` places ``layout.fkp`` in the oracle, feeds it (free supply at drivers, a counted sink at
-consumers, capped at the ask; a no-ask end's sink only proves connection), measures, and passes
-when every consumer end
+consumers, capped at the ask; a no-ask connection's sink only proves connection), measures, and passes
+when every consumer connection
 gets at least 95% of its ask (C2).
 """
 from __future__ import annotations
@@ -97,15 +97,15 @@ class Entry:
         if not self.has(f):
             return default
         with open(self.path(f), encoding="utf-8") as fh:
-            return json.load(fh)
+            return old_form(self.path(f), json.load(fh))
 
     @property
     def asks(self):
         return self.json("asks.json", {}) or {}
 
     @property
-    def ends(self):
-        return self.asks.get("ends", {})
+    def connections(self):
+        return self.asks.get("connections", {})
 
     @property
     def build(self):
@@ -116,10 +116,22 @@ class Entry:
         return self.json("admitted.json")
 
     def consumers(self):
-        return {k: v for k, v in self.ends.items() if v.get("role") == "consumer"}
+        return {k: v for k, v in self.connections.items() if v.get("role") == "consumer"}
 
     def drivers(self):
-        return {k: v for k, v in self.ends.items() if v.get("role") == "driver"}
+        return {k: v for k, v in self.connections.items() if v.get("role") == "driver"}
+
+
+def old_form(path, data):
+    """``data`` read from ``path``, refused when it is in the form before connections: an
+    asks.json keyed ``ends``, an oracle record whose rows carry ``end`` or ``oracle_end``.
+    ``tools/corpus_connections.py`` converts such files."""
+    rows = data.get("rows") if isinstance(data, dict) else None
+    if isinstance(data, dict) and "ends" in data or any(
+            isinstance(r, dict) and ("end" in r or "oracle_end" in r) for r in rows or ()):
+        raise SystemExit(f"{path}: the old form (\"end\" for a connection); convert it with "
+                         "python tools/corpus_connections.py")
+    return data
 
 
 def entries(root=CORPUS, which="all"):
@@ -191,8 +203,8 @@ def elaborate(entry, cat, layout=None):
         return el.elaborate_file(path, cat, name=entry.name, layout=layout)
 
 
-def end_names(flat):
-    """{machine key: end name}: a machine alone in its instance (a chest, a lab) is named by the
+def connection_names(flat):
+    """{machine key: connection name}: a machine alone in its instance (a chest, a lab) is named by the
     instance (``p3``), a sealed port by its ``flat.ports`` key, anything else by its key."""
     per = {}
     for k, m in flat.machines.items():
@@ -206,19 +218,19 @@ def end_names(flat):
     return out
 
 
-def end_key(flat, end):
-    """The machine key of an end name (the inverse of ``end_names``), or None."""
-    if end in flat.machines:
-        return end
-    keys = [k for k, m in flat.machines.items() if getattr(m, "inst", None) == end]
+def connection_key(flat, connection):
+    """The machine key of a connection name (the inverse of ``connection_names``), or None."""
+    if connection in flat.machines:
+        return connection
+    keys = [k for k, m in flat.machines.items() if getattr(m, "inst", None) == connection]
     return keys[0] if len(keys) == 1 else None
 
 
-def design_ends(flat):
-    """{end name: (role, item)} the design declares: every net's drivers and consumers named by
-    ``end_names``, and every sealed port (an ``in`` port is a driver of the module's nets: the
+def design_connections(flat):
+    """{connection name: (role, item)} the design declares: every net's drivers and consumers named by
+    ``connection_names``, and every sealed port (an ``in`` port is a driver of the module's nets: the
     oracle supplies it; an ``out`` port a consumer: the oracle sinks it)."""
-    names = end_names(flat)
+    names = connection_names(flat)
     ports = getattr(flat, "ports", {}) or {}
     sealed = set(getattr(flat, "sealed", ()) or ())
     sealed |= {s + "/" for s in list(sealed)}
@@ -233,7 +245,7 @@ def design_ends(flat):
         out[key] = (role, items[0] if items else None)
     for name, net in flat.nets.items():
         if getattr(net, "scope", "") and getattr(net, "scope", "") in sealed:
-            continue                      # inside a sealed module: its ports are the ends
+            continue                      # inside a sealed module: its ports are the connections
         for k, item in getattr(net, "drivers", ()):
             if k not in ports:
                 out.setdefault(names.get(k, k), ("driver", item))
@@ -243,8 +255,8 @@ def design_ends(flat):
     return out
 
 
-def layout_ends(lay):
-    """Names a layout holds an end under: entity keys, instance paths, port records."""
+def layout_connections(lay):
+    """Names a layout holds a connection under: entity keys, instance paths, port records."""
     names = set(lay.entities) | set(lay.insts)
     for k in lay.ports:
         names.add(k)
@@ -298,8 +310,8 @@ def force_hands(entry):
 
 class Graded:
     """One build judged: ``table`` the design's ask table (``steps.asks``, SPEC A3), ``judged``
-    the one judge's result (``steps.judge``: rows, nets, verdict), ``names`` {end key: asks.json
-    end name} (``end_names``), ``flat`` the design."""
+    the one judge's result (``steps.judge``: rows, nets, verdict), ``names`` {connection key: asks.json
+    connection name} (``connection_names``), ``flat`` the design."""
 
     def __init__(self, flat, table, judged, names):
         self.flat, self.table, self.judged, self.names = flat, table, judged, names
@@ -319,9 +331,9 @@ class Graded:
                 for n, x in self.judged.nets.items() if x.status != "complete"]
 
     def short_rows(self, net):
-        """The judge's rows of ``net`` that are not met, in the asks.json names where an end has
-        one: [(end, role, item, asked, got, why)]."""
-        return [(self.names.get(r.end, r.end), r.role, r.item, r.asked, r.got, r.why)
+        """The judge's rows of ``net`` that are not met, in the asks.json names where a connection has
+        one: [(connection, role, item, asked, got, why)]."""
+        return [(self.names.get(r.connection, r.connection), r.role, r.item, r.asked, r.got, r.why)
                 for r in self.judged.of(net) if r.met is False]
 
 
@@ -353,19 +365,19 @@ def judge_build(entry, flat, lay, cat, capped=(), failed=None):
     hand, bulk = force_hands(entry)
     j = steps.judge(flat, lay, cat, table, force=steps.Force(hand, bulk), failed=failed,
                     capped=tuple(capped))
-    return Graded(flat, table, j, end_names(flat))
+    return Graded(flat, table, j, connection_names(flat))
 
 
 def judge_rows(entry, flat, lay, cat, graded=None):
-    """[(end, role, item, asked, judged)] for every end of asks.json, from the one judge's rows
-    (``judge_build``): ``asked`` the ask table's figure, ``judged`` what the judge says the end
-    carries with its net at its figures (None where the judge has no figure for it). An end the
+    """[(connection, role, item, asked, judged)] for every connection of asks.json, from the one judge's rows
+    (``judge_build``): ``asked`` the ask table's figure, ``judged`` what the judge says the connection
+    carries with its net at its figures (None where the judge has no figure for it). A connection the
     table holds on more than one row of the same item and role (a holder on two nets) sums
     them."""
     g = graded or judge_build(entry, flat, lay, cat)
     by = {}
     for r in g.judged.rows:
-        k = (g.names.get(r.end, r.end), r.role, r.item)
+        k = (g.names.get(r.connection, r.connection), r.role, r.item)
         if k in by:
             a, got = by[k]
             by[k] = (None if a is None and r.asked is None else (a or 0.0) + (r.asked or 0.0),
@@ -373,9 +385,9 @@ def judge_rows(entry, flat, lay, cat, graded=None):
         else:
             by[k] = (r.asked, r.got)
     rows = []
-    for end, a in entry.ends.items():
-        asked, got = by.get((end, a.get("role"), a.get("item")), (a.get("rate"), None))
-        rows.append((end, a.get("role"), a.get("item"), asked, got))
+    for connection, a in entry.connections.items():
+        asked, got = by.get((connection, a.get("role"), a.get("item")), (a.get("rate"), None))
+        rows.append((connection, a.get("role"), a.get("item"), asked, got))
     return rows
 
 
@@ -394,31 +406,31 @@ def _fmt(x):
 def print_graded(entry, g, rows=None, oracle=None, detail=True):
     """The verdict line; each net that is not complete with its class, reason, asked and got
     (the judge's own grade) and its rows that are not met; then, as detail, asks.json's
-    consumer ends as the judge carries them (with the oracle's figure where ``oracle`` {end:
+    consumer connections as the judge carries them (with the oracle's figure where ``oracle`` {connection:
     got} has one, and the C5 gap). -> complete."""
     print(f"-- {entry.name}: {g.verdict}")
     for net, status, cls, why, asked, got in g.short_nets():
         print(f"  net {net}: {cls or status} (asked {_fmt(asked)}, got {_fmt(got)}): {why}"[:300])
-        for end, role, item, a, got_, w in g.short_rows(net):
-            print(f"      {role:<8} {end:<30} {item:<20} asked {_fmt(a):>7} got {_fmt(got_):>7}"
+        for connection, role, item, a, got_, w in g.short_rows(net):
+            print(f"      {role:<8} {connection:<30} {item:<20} asked {_fmt(a):>7} got {_fmt(got_):>7}"
                   + (f"  {w}" if w else ""))
     if not detail:
         return g.complete
     rows = rows if rows is not None else judge_rows(entry, g.flat, None, None, g)
-    head = f"  {'end':<22} {'item':<18} {'asked':>8} {'judged':>8} {'ratio':>6}  met"
+    head = f"  {'connection':<22} {'item':<18} {'asked':>8} {'judged':>8} {'ratio':>6}  met"
     if oracle is not None:
         head += f"  {'oracle':>8}  C5"
     print(head)
-    for end, role, item, asked, got in sorted(rows, key=lambda r: _nat(r[0])):
+    for connection, role, item, asked, got in sorted(rows, key=lambda r: _nat(r[0])):
         if role != "consumer":
             continue
         m = met(asked, got)
         ratio = "" if not asked or got is None else f"{got / asked:.3f}"
         word = "intermittent" if asked is None else ("yes" if m else "NO")
-        line = (f"  {end:<22} {str(item):<18} {_fmt(asked):>8} {_fmt(got):>8} {ratio:>6}  "
+        line = (f"  {connection:<22} {str(item):<18} {_fmt(asked):>8} {_fmt(got):>8} {ratio:>6}  "
                 f"{word:<4}")
         if oracle is not None:
-            o = oracle.get(end)
+            o = oracle.get(connection)
             gap = judge_gap(asked, got, o)
             line += f"  {_fmt(o):>8}  " + ("" if gap is None else
                                            "GAP" if gap > JUDGE_TOL else "ok")
@@ -437,7 +449,7 @@ def cmd_list(es):
           f"{'layout':<7} {'laid by':<26} admitted")
     for e in es:
         cons = e.consumers()
-        noask = sum(1 for v in e.ends.values() if v.get("rate") is None)
+        noask = sum(1 for v in e.connections.values() if v.get("rate") is None)
         total = sum(v.get("rate") or 0 for v in cons.values())
         meta = e.json("layout.meta.json", {}) or {}
         by = meta.get("toolkit", {})
@@ -446,7 +458,7 @@ def cmd_list(es):
         print(f"{e.name:<22} {len(e.drivers()):>7} {len(cons):>9} {noask:>7} {total:>9.2f} "
               f"{'yes' if e.has('layout.fkp') else 'no':<7} {laid:<26} "
               f"{(adm or {}).get('date', 'no')}")
-        for end, v in sorted(e.ends.items(), key=lambda kv: _nat(kv[0])):
+        for connection, v in sorted(e.connections.items(), key=lambda kv: _nat(kv[0])):
             pass
     print(f"{len(es)} entries, {sum(1 for e in es if e.has('layout.fkp'))} with a layout, "
           f"{sum(1 for e in es if e.admitted)} admitted")
@@ -649,8 +661,8 @@ def run_rounds(e, cat, rounds, only=None, all_rounds=False, ladder=None, out_dir
     unless ``all_rounds``. A round this toolkit cannot tell from an earlier one (same effective
     settings) is not run again: it is reported as the same. -> [row]: {round, same_as, met (the
     verdict is complete), verdict (its line), nets (the nets not complete: [net, status, class,
-    why, asked, got, [short rows]]), outer (every asks.json consumer end met, the reading the
-    oracle measures), short (those consumer ends not met: [end, got, asked]), secs, failed,
+    why, asked, got, [short rows]]), outer (every asks.json consumer connection met, the reading the
+    oracle measures), short (those consumer connections not met: [connection, got, asked]), secs, failed,
     dropped, layout}."""
     from fkcore import steps
     out, seen = [], {}
@@ -668,7 +680,7 @@ def run_rounds(e, cat, rounds, only=None, all_rounds=False, ladder=None, out_dir
             continue
         lay = os.path.join(out_dir, f"{e.name}-r{n}.fkp") if out_dir else None
         ok, secs, r, rows, g = route_one(e, cat, ladder=ladder, out=lay, quiet=quiet, rnd=rnd)
-        short = [[end, round(got or 0.0, 3), a] for end, role, _i, a, got in rows
+        short = [[connection, round(got or 0.0, 3), a] for connection, role, _i, a, got in rows
                  if role == "consumer" and met(a, got) is False]
         nets = [[net, status, cls, why, asked, got, [list(x) for x in g.short_rows(net)]]
                 for net, status, cls, why, asked, got in g.short_nets()]
@@ -704,8 +716,8 @@ def oracle_verdict(e, layout_path, oracle=None):
         te = Entry(te_dir)
         admit_one(te, oracle, record=False, quiet=True)
         tr = te.json("oracle-try.json")
-        table, _ok = compare(tr["rows"], te.ends)
-        text = ", ".join(f"{end} {got:.2f}/{ask:g}" for end, _it, ask, got, _r, v in table
+        table, _ok = compare(tr["rows"], te.connections)
+        text = ", ".join(f"{connection} {got:.2f}/{ask:g}" for connection, _it, ask, got, _r, v in table
                          if v != "pass") or "met"
         if tr.get("settled") is False:
             text = "did not settle; " + text
@@ -770,8 +782,8 @@ def cmd_route(es, write=False, ladder=None, only=None, all_rounds=False, with_or
                 for net, status, cls, why, asked, got, short in r.get("nets", ()):
                     print(f"    net {net}: {cls or status} (asked {_fmt(asked)}, got "
                           f"{_fmt(got)}): {why}"[:300])
-                    for end, role, item, a, g, w in short:
-                        print(f"        {role:<8} {end:<30} {item:<20} asked {_fmt(a):>7} got "
+                    for connection, role, item, a, g, w in short:
+                        print(f"        {role:<8} {connection:<30} {item:<20} asked {_fmt(a):>7} got "
                               f"{_fmt(g):>7}" + (f"  {w}" if w else ""))
             print((f"  passes at round {passed}" if passed else "  passes at no round")
                   + "; outer consumers met at " + (f"round {outer}" if outer else "no round"))
@@ -822,7 +834,7 @@ def judge_stored(e, cat):
 
 def judge_gap(asked, judged, oracle):
     """C5: the judge's figure against the oracle's, as a share of the oracle's (None where either
-    has none). The judge's figure is what the route can carry and the oracle's what the end took,
+    has none). The judge's figure is what the route can carry and the oracle's what the connection took,
     which is at most its ask, so the judge's is capped at the ask first: like with like."""
     if oracle is None or judged is None:
         return None
@@ -831,36 +843,36 @@ def judge_gap(asked, judged, oracle):
 
 
 def oracle_got(e):
-    """{end: got} of the oracle's record of the stored layout (admitted.json, else
+    """{connection: got} of the oracle's record of the stored layout (admitted.json, else
     oracle-last.json), or None when there is none of this layout. -> (got, admitted)."""
     adm = e.admitted or e.json("oracle-last.json")
     if adm and adm.get("layout_sha256") != sha256(e.path("layout.fkp")):
         adm = None                    # measured on another layout
     if not adm:
         return None, False
-    return {d["end"]: d["got"] for d in map(oracle_row, adm.get("rows", []))}, bool(e.admitted)
+    return {d["connection"]: d["got"] for d in map(oracle_row, adm.get("rows", []))}, bool(e.admitted)
 
 
 def judge_summary(e, cat, g=None, rows=None):
     """One entry's stored layout judged, as data: {entry, verdict, complete, outer (every
-    asks.json consumer end met), nets {net: [status, class, why, asked, got]} of the nets not
-    complete, findings (the ask table's), table_vs_asks_json [ends that differ, ends rated],
-    oracle {admitted, ends, gaps} (C5, the judge's consumer rows against the oracle's) or None,
-    rows [net, end, role, item, asked, got, met, why]}."""
+    asks.json consumer connection met), nets {net: [status, class, why, asked, got]} of the nets not
+    complete, findings (the ask table's), table_vs_asks_json [connections that differ, connections rated],
+    oracle {admitted, connections, gaps} (C5, the judge's consumer rows against the oracle's) or None,
+    rows [net, connection, role, item, asked, got, met, why]}."""
     if g is None:
         g, rows = grade_stored(e, cat)
     diffs = table_against_asks(e, cat, flat=g.flat)
-    rated = sum(1 for a in e.ends.values() if a.get("role") == "consumer")
+    rated = sum(1 for a in e.connections.values() if a.get("role") == "consumer")
     got, admitted = oracle_got(e)
     orc = None
     if got is not None:
         seen = gaps = 0
-        for end, role, _i, asked, j in rows:
-            gap = judge_gap(asked, j, got.get(end)) if role == "consumer" else None
+        for connection, role, _i, asked, j in rows:
+            gap = judge_gap(asked, j, got.get(connection)) if role == "consumer" else None
             if gap is not None:
                 seen += 1
                 gaps += gap > JUDGE_TOL
-        orc = {"admitted": admitted, "ends": seen, "gaps": gaps}
+        orc = {"admitted": admitted, "connections": seen, "gaps": gaps}
     return {"entry": e.name, "verdict": g.verdict, "complete": g.complete,
             "outer": all(met(a, j) is not False for _e, role, _i, a, j in rows
                          if role == "consumer"),
@@ -868,14 +880,14 @@ def judge_summary(e, cat, g=None, rows=None):
             "findings": sorted({c.code for c in g.table.checks}),
             "table_vs_asks_json": [len(diffs), rated],
             "oracle": orc,
-            "rows": [[r.net, g.names.get(r.end, r.end), r.role, r.item, r.asked, r.got, r.met,
+            "rows": [[r.net, g.names.get(r.connection, r.connection), r.role, r.item, r.asked, r.got, r.met,
                       r.why] for r in g.judged.rows]}
 
 
 def cmd_judge(es, brief=False, as_json=False):
     """Every stored layout through the one judge: the verdict, each net not complete with its
-    class and rows, asks.json's consumer ends as the judge carries them beside the oracle's
-    record of the layout (C5), and every end where the ask table and asks.json differ.
+    class and rows, asks.json's consumer connections as the judge carries them beside the oracle's
+    record of the layout (C5), and every connection where the ask table and asks.json differ.
     ``brief``: a line an entry. ``as_json``: ``judge_summary`` of each entry."""
     from fkcore.catalog import Catalog
     cat = Catalog.load()
@@ -905,7 +917,7 @@ def cmd_judge(es, brief=False, as_json=False):
                   "consumers differ; "
                   + ("no oracle record" if orc is None else
                      f"oracle ({'admitted' if orc['admitted'] else 'not admitted'}): "
-                     f"{orc['gaps']} of {orc['ends']} ends over {JUDGE_TOL:.0%}")
+                     f"{orc['gaps']} of {orc['connections']} connections over {JUDGE_TOL:.0%}")
                   + (f"; {', '.join(o['findings'])}" if o["findings"] else ""))
             continue
         got, admitted = oracle_got(e)
@@ -913,9 +925,9 @@ def cmd_judge(es, brief=False, as_json=False):
         print(f"  outer consumers {'met' if o['outer'] else 'short'}; oracle: "
               + ("no record of this layout" if got is None else
                  f"{'admitted' if admitted else 'last measurement, not admitted'}, "
-                 f"{orc['gaps']} of {orc['ends']} ends over {JUDGE_TOL:.0%} (C5)"))
-        for end, role, item, want, have in table_against_asks(e, cat, flat=g.flat):
-            print(f"  ask table against asks.json: {role} {end} {item}: asks.json "
+                 f"{orc['gaps']} of {orc['connections']} connections over {JUDGE_TOL:.0%} (C5)"))
+        for connection, role, item, want, have in table_against_asks(e, cat, flat=g.flat):
+            print(f"  ask table against asks.json: {role} {connection} {item}: asks.json "
                   f"{_fmt(want)}, table {_fmt(have)}")
     if as_json:
         print(json.dumps(out, indent=1, default=str))
@@ -927,35 +939,35 @@ def cmd_judge(es, brief=False, as_json=False):
 
 # -- admission -------------------------------------------------------------------------------------
 def oracle_row(r):
-    """One oracle row as {end, item, asked, got, connected}: a tuple (end, item, asked, got
+    """One oracle row as {connection, item, asked, got, connected}: a tuple (connection, item, asked, got
     [, connected]) or a mapping with those keys."""
     if isinstance(r, dict):
-        d = dict(r)
+        d = dict(old_form("an oracle row", {"rows": [r]})["rows"][0])
     else:
         r = list(r)
-        d = {"end": r[0], "item": r[1], "asked": r[2], "got": r[3]}
+        d = {"connection": r[0], "item": r[1], "asked": r[2], "got": r[3]}
         if len(r) > 4:
             d["connected"] = r[4]
     d.setdefault("connected", None)
     return d
 
 
-def compare(rows, ends, tol=ORACLE_TOL):
-    """C2 on the oracle's rows against asks.json's ends. -> (table, passed): table rows (end, item,
+def compare(rows, connections, tol=ORACLE_TOL):
+    """C2 on the oracle's rows against asks.json's connections. -> (table, passed): table rows (connection, item,
     asked, got, ratio, verdict). A consumer with an ask passes at got >= (1 - tol) x ask (the
     oracle's sink there is capped at the ask); an intermittent consumer (rate null; Rory 12-07: an
     exemption and a connectivity check) passes when the oracle says it is connected; a consumer
     the oracle did not measure fails. Drivers are free supply and are not judged."""
-    by = {d["end"]: d for d in map(oracle_row, rows)}
+    by = {d["connection"]: d for d in map(oracle_row, rows)}
     table, passed = [], True
-    for end, a in sorted(ends.items(), key=lambda kv: _nat(kv[0])):
+    for connection, a in sorted(connections.items(), key=lambda kv: _nat(kv[0])):
         if a.get("role") != "consumer":
             continue
         ask = a.get("rate")
-        d = by.get(end)
+        d = by.get(connection)
         item = (d or {}).get("item") or a.get("item")
         if d is None:
-            table.append((end, item, ask, None, None, "NOT MEASURED"))
+            table.append((connection, item, ask, None, None, "NOT MEASURED"))
             passed = False
             continue
         got = d.get("got")
@@ -963,16 +975,16 @@ def compare(rows, ends, tol=ORACLE_TOL):
             con = d.get("connected")
             if con is None and got is not None:
                 con = got > 0
-            table.append((end, item, None, got, None, "intermittent, connected" if con else "intermittent, NOT CONNECTED"))
+            table.append((connection, item, None, got, None, "intermittent, connected" if con else "intermittent, NOT CONNECTED"))
             passed &= bool(con)
             continue
         if got is None:
-            table.append((end, item, ask, None, None, "NOT MEASURED"))
+            table.append((connection, item, ask, None, None, "NOT MEASURED"))
             passed = False
             continue
         ok = got >= ask * (1 - tol) - 1e-9
         passed &= ok
-        table.append((end, item, ask, got, got / ask if ask else None, "pass" if ok else "SHORT"))
+        table.append((connection, item, ask, got, got / ask if ask else None, "pass" if ok else "SHORT"))
     if not table:
         passed = False                     # nothing to admit on
     return table, passed
@@ -980,8 +992,8 @@ def compare(rows, ends, tol=ORACLE_TOL):
 
 def print_compare(name, table, passed):
     print(f"-- {name}: {'ADMITTED' if passed else 'not admitted'}")
-    for end, item, ask, got, ratio, v in table:
-        print(f"  {end:<16} {str(item):<18} ask {_fmt(ask):>7} got {_fmt(got):>7} "
+    for connection, item, ask, got, ratio, v in table:
+        print(f"  {connection:<16} {str(item):<18} ask {_fmt(ask):>7} got {_fmt(got):>7} "
               f"{'' if ratio is None else f'{ratio:.3f}':>6}  {v}")
 
 
@@ -1011,30 +1023,30 @@ def window(e, ticks=None, warm=None):
 
 
 def oracle_asks(e):
-    """asks.json's ends as the oracle takes them: {end: items/s}. A consumer's ask caps its sink
+    """asks.json's connections as the oracle takes them: {connection: items/s}. A consumer's ask caps its sink
     (None: intermittent); a driver whose rate the source states is metered at it, a derived one
     (``"stated": false``) gets None: supplied freely."""
     out = {}
-    for end, a in e.ends.items():
+    for connection, a in e.connections.items():
         if a.get("role") == "driver" and not a.get("stated"):
-            out[end] = None
+            out[connection] = None
         else:
-            out[end] = None if a.get("intermittent") else a.get("rate")
+            out[connection] = None if a.get("intermittent") else a.get("rate")
     return out
 
 
 def _named(rows, m):
-    """The oracle's rows with each end under the name asks.json uses: a chest end by its
+    """The oracle's rows with each connection under the name asks.json uses: a chest connection by its
     instance when the oracle names it by its entity key."""
-    ends = getattr(m, "ends", {}) or {}
+    connections = getattr(m, "connections", {}) or {}
     out = []
     for r in rows:
         d = oracle_row(r)
-        e = ends.get(d["end"])
+        e = connections.get(d["connection"])
         inst = getattr(e, "inst", "") if e is not None else ""
-        d["oracle_end"] = d["end"]
-        if inst and "/" in d["end"] and d["end"].split("/", 1)[0] == inst:
-            d["end"] = inst
+        d["oracle_connection"] = d["connection"]
+        if inst and "/" in d["connection"] and d["connection"].split("/", 1)[0] == inst:
+            d["connection"] = inst
         out.append(d)
     return out
 
@@ -1050,12 +1062,12 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks
     lay_path = e.path("layout.fkp")
     asks = oracle_asks(e)
     flat = None
-    if True:            # always the Flat: it names port ends, and it gives a sink its item where
+    if True:            # always the Flat: it names port connections, and it gives a sink its item where
         try:            # the oracle cannot tell it from the drivers (furnaces before they run)
             from fkcore import fkp
             from fkcore.catalog import Catalog
             flat = elaborate(e, cat or Catalog.load(), layout=fkp.load(lay_path))
-        except Exception:            # noqa: BLE001 - chest ends need no Flat
+        except Exception:            # noqa: BLE001 - chest connections need no Flat
             flat = None
     force = e.build.get("force") or {}
     research = force.get("research", "none")
@@ -1081,7 +1093,7 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks
         version = getattr(m, "version", None) or getattr(o, "version", "")
         hands = getattr(m, "hands", None) or getattr(o, "hands", None)
     rows = _named(list(m), m)
-    table, passed = compare(rows, e.ends)
+    table, passed = compare(rows, e.connections)
     settled = getattr(m, "settled", None)
     windows = getattr(m, "windows", 1)
     if warm == "settle" and settled is False:
@@ -1090,9 +1102,9 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks
     if not quiet:
         print_compare(e.name, table, passed)
     for d in rows:
-        a = e.ends.get(d["end"], {})
+        a = e.connections.get(d["connection"], {})
         if a.get("role") == "driver":
-            print(f"  {d['end']:<16} driver  {str(d.get('item')):<18} rate {_fmt(a.get('rate')):>7} "
+            print(f"  {d['connection']:<16} driver  {str(d.get('item')):<18} rate {_fmt(a.get('rate')):>7} "
                   f"put on {_fmt(d.get('got')):>7}  {'stated' if a.get('stated') else 'derived'}")
     print(f"  window {ticks} ticks, warm {warm} ({windows} windows, settled {settled}, "
           f"start tick {getattr(m, 'start', None)}), Factorio {version}, research {research}, "
@@ -1238,10 +1250,10 @@ def _shift(line, o):
                   lambda m: f"@({int(m.group(1)) + o}, {int(m.group(2)) + o})", line)
 
 
-#: Rory 12-08 ("lower the asks"; steady-state reading later): a case whose consumer ends the
-#: oracle measured short on its best round asks what the oracle measured there, end by end.
-#: name -> {"round": the round, "toolkit": main's sha, "ends": {consumer: items/s}}
-HOURGLASS_LOWERED = {"24to24": {"round": 3, "toolkit": "bae73eb", "ends": {"c0": 1.63}}}
+#: Rory 12-08 ("lower the asks"; steady-state reading later): a case whose consumer connections the
+#: oracle measured short on its best round asks what the oracle measured there, connection by connection.
+#: name -> {"round": the round, "toolkit": main's sha, "connections": {consumer: items/s}}
+HOURGLASS_LOWERED = {"24to24": {"round": 3, "toolkit": "bae73eb", "connections": {"c0": 1.63}}}
 
 
 def make_hourglass(root=CORPUS, names=None):
@@ -1274,23 +1286,23 @@ def make_hourglass(root=CORPUS, names=None):
                         f"stands there in a game, so the oracle measures the layout without it.\n")
         d = os.path.join(root, f"hourglass-{name}")
         os.makedirs(d, exist_ok=True)
-        ends = {}
+        connections = {}
         for i, r in enumerate(rates):
-            ends[f"p{i}"] = {"role": "driver", "net": hg.NET, "item": "iron-plate", "rate": r,
+            connections[f"p{i}"] = {"role": "driver", "net": hg.NET, "item": "iron-plate", "rate": r,
                              "stated": True}
         low = HOURGLASS_LOWERED.get(name) or {}
-        lowered = low.get("ends") or {}
+        lowered = low.get("connections") or {}
         for j in range(nc):
-            ends[f"c{j}"] = {"role": "consumer", "net": hg.NET, "item": "iron-plate",
+            connections[f"c{j}"] = {"role": "consumer", "net": hg.NET, "item": "iron-plate",
                              "rate": lowered.get(f"c{j}", each)}
         for c, r in lowered.items():
             src = re.sub(rf"^({c} = Chest<provider, rate=)[^/]+(/s>)", rf"\g<1>{r:g}\g<2>", src,
                          flags=re.M)
         asks = {"design": f"hourglass-{name}", "source": f"tools/hourglass.py spec({name!r})",
                 "nets": {hg.NET: {"item": "iron-plate", "reach": "reach",
-                                  "total": round(sum(ends[f"c{j}"]["rate"]
+                                  "total": round(sum(connections[f"c{j}"]["rate"]
                                                      for j in range(nc)), 4)}},
-                "ends": ends}
+                "connections": connections}
         if lowered:
             asks["lowered"] = {"from": each, "round": low["round"], "toolkit": low["toolkit"],
                                "why": "Rory 12-08: lower the asks to what the oracle measures"}
@@ -1330,7 +1342,7 @@ def cmd_route_json(e, out_dir, root=None):
 
 
 def _short_text(short):
-    return ", ".join(f"{end} {got:.2f}/{ask:g}" for end, got, ask in short) or "met"
+    return ", ".join(f"{connection} {got:.2f}/{ask:g}" for connection, got, ask in short) or "met"
 
 
 def cmd_baseline(es, root, branch, out_md=None, jobs=1):
@@ -1399,7 +1411,7 @@ def cmd_baseline(es, root, branch, out_md=None, jobs=1):
             "one judge calls complete, interior nets included). The offline column is the passing "
             "round, or the last round when none passes; the oracle column is that round's layout "
             "measured in the oracle (stated drivers metered, consumer sinks capped at their asks, "
-            "warm settle; short under 95%, C2). Short ends as got/ask in items/s. Seconds per "
+            "warm settle; short under 95%, C2). Short connections as got/ask in items/s. Seconds per "
             "round; `=rN` is a round this toolkit cannot tell from round N (it takes none of the "
             "extra settings).", ""]
     for label, t in ids.items():
@@ -1416,9 +1428,9 @@ def cmd_baseline(es, root, branch, out_md=None, jobs=1):
 
 
 def table_against_asks(e, cat, flat=None):
-    """SPEC A3/A5: the design's own ask table (``steps.asks``) against asks.json, per end: ->
-    [(end, role, item, asks.json's rate, the table's rate)] for every end where they differ by
-    more than 0.1% (or one has a figure and the other none), and every asks.json end the table
+    """SPEC A3/A5: the design's own ask table (``steps.asks``) against asks.json, per connection: ->
+    [(connection, role, item, asks.json's rate, the table's rate)] for every connection where they differ by
+    more than 0.1% (or one has a figure and the other none), and every asks.json connection the table
     has no row for (the table's rate None). asks.json is then a record of the source."""
     from fkcore import steps
     if flat is None:
@@ -1426,53 +1438,53 @@ def table_against_asks(e, cat, flat=None):
         lay = fkp.load(e.path("layout.fkp")) if e.has("layout.fkp") else None
         flat = elaborate(e, cat, layout=lay)
     table = steps.asks(flat, cat)
-    names = end_names(flat)
+    names = connection_names(flat)
     got = {}
     for r in table.rows:
-        got.setdefault((names.get(r.end, r.end), r.role, r.item), r.rate)
+        got.setdefault((names.get(r.connection, r.connection), r.role, r.item), r.rate)
     out = []
-    for end, a in sorted(e.ends.items(), key=lambda kv: _nat(kv[0])):
+    for connection, a in sorted(e.connections.items(), key=lambda kv: _nat(kv[0])):
         want = None if a.get("intermittent") else a.get("rate")
-        have = got.get((end, a.get("role"), a.get("item")), "missing")
+        have = got.get((connection, a.get("role"), a.get("item")), "missing")
         if have == "missing":
-            out.append((end, a.get("role"), a.get("item"), want, None))
+            out.append((connection, a.get("role"), a.get("item"), want, None))
             continue
         if (want is None) != (have is None) or (want is not None and
                                                  abs(have - want) > 1e-3 * max(1.0, want)):
-            out.append((end, a.get("role"), a.get("item"), want, have))
+            out.append((connection, a.get("role"), a.get("item"), want, have))
     return out
 
 
 # -- the entry format ------------------------------------------------------------------------------
 def check_entry(e, cat=None, flat=None, lay=None):
-    """Problems with an entry's format: files present, every asks.json end in the design and the
-    layout with the role the design gives it, every end with a rate (or ``null`` and ``intermittent``), every design end
+    """Problems with an entry's format: files present, every asks.json connection in the design and the
+    layout with the role the design gives it, every connection with a rate (or ``null`` and ``intermittent``), every design connection
     in asks.json, each net's total P1's: the lesser of what its drivers supply and what its
-    consumers need (each side the sum of its ends' rates; a side with no rated end in asks.json
+    consumers need (each side the sum of its connections' rates; a side with no rated connection in asks.json
     is not known and leaves the other)."""
     out = []
     for f in ("design.fk", "asks.json", "README.md"):
         if not e.has(f):
             out.append(f"{f} missing")
-    ends = e.ends
-    if not ends:
-        out.append("asks.json has no ends")
-    for end, a in ends.items():
+    connections = e.connections
+    if not connections:
+        out.append("asks.json has no connections")
+    for connection, a in connections.items():
         if a.get("role") not in ("driver", "consumer"):
-            out.append(f"{end}: role {a.get('role')!r}")
+            out.append(f"{connection}: role {a.get('role')!r}")
         r = a.get("rate")
         if a.get("rate") is None and not a.get("intermittent"):
-            out.append(f"{end}: no rate (every end has one, written or derived; null only with "
+            out.append(f"{connection}: no rate (every connection has one, written or derived; null only with "
                        f"\"intermittent\": true)")
         if r is not None and (not isinstance(r, (int, float)) or r <= 0):
-            out.append(f"{end}: rate {r!r}")
+            out.append(f"{connection}: rate {r!r}")
         if not a.get("item"):
-            out.append(f"{end}: no item")
+            out.append(f"{connection}: no item")
     for net, n in (e.asks.get("nets") or {}).items():
-        cons = [a for a in ends.values() if a.get("net") == net and a.get("role") == "consumer"]
-        if not cons and not any(a.get("net") == net for a in ends.values()):
-            out.append(f"net {net}: no end in asks.json")
-        put = [a["rate"] for a in ends.values() if a.get("net") == net
+        cons = [a for a in connections.values() if a.get("net") == net and a.get("role") == "consumer"]
+        if not cons and not any(a.get("net") == net for a in connections.values()):
+            out.append(f"net {net}: no connection in asks.json")
+        put = [a["rate"] for a in connections.values() if a.get("net") == net
                and a.get("role") == "driver" and a.get("rate") is not None]
         take = [a["rate"] for a in cons if a.get("rate") is not None]
         known = [sum(x) for x in (put, take) if x]
@@ -1487,24 +1499,24 @@ def check_entry(e, cat=None, flat=None, lay=None):
         except Exception as exc:                 # noqa: BLE001
             out.append(f"design.fk does not elaborate: {type(exc).__name__}: {exc}")
     if flat is not None:
-        dend = design_ends(flat)
-        for end, a in ends.items():
-            if end not in dend:
-                out.append(f"{end}: not an end of the design")
-            elif dend[end][0] in ("driver", "consumer") and dend[end][0] != a.get("role"):
-                out.append(f"{end}: the design has it a {dend[end][0]}, asks.json a {a.get('role')}")
-        for end, (role, _item) in dend.items():
-            if role in ("driver", "consumer") and end not in ends and end not in \
+        dend = design_connections(flat)
+        for connection, a in connections.items():
+            if connection not in dend:
+                out.append(f"{connection}: not a connection of the design")
+            elif dend[connection][0] in ("driver", "consumer") and dend[connection][0] != a.get("role"):
+                out.append(f"{connection}: the design has it a {dend[connection][0]}, asks.json a {a.get('role')}")
+        for connection, (role, _item) in dend.items():
+            if role in ("driver", "consumer") and connection not in connections and connection not in \
                     (e.asks.get("internal") or ()):
-                out.append(f"{end}: a {role} of the design with no row in asks.json")
+                out.append(f"{connection}: a {role} of the design with no row in asks.json")
     if lay is None and e.has("layout.fkp"):
         from fkcore import fkp
         lay = fkp.load(e.path("layout.fkp"))
     if lay is not None:
-        names = layout_ends(lay)
-        for end in ends:
-            if end not in names and end.replace("/", ".") not in names:
-                out.append(f"{end}: not in layout.fkp")
+        names = layout_connections(lay)
+        for connection in connections:
+            if connection not in names and connection.replace("/", ".") not in names:
+                out.append(f"{connection}: not in layout.fkp")
     return out
 
 

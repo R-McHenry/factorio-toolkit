@@ -52,7 +52,7 @@ def stats(m, got):
     return {"demand": m["demand"], "maxflow": m["maxflow"], "total": sum(r.got for r in rows),
             "low": min(ratios) if ratios else 0.0, "high": max(ratios) if ratios else 0.0,
             "cv": sd / mean if mean else 0.0, "waiting": round(unput),
-            "consumers": [(r.end, r.got, r.asked) for r in rows]}
+            "consumers": [(r.connection, r.got, r.asked) for r in rows]}
 
 
 def table(stats_):

@@ -446,16 +446,17 @@ def shared_port_lane(flat, key):
     return None
 
 
-def foreign_ends(lay, cat, flat, ports=None, lg=None, nets=None, have=None):
-    """{(net, end, role): (lane node, foreign items, the owners of the carriers they ride in on)}: each end of each net (``nets``: these only)
-    where a lane the end uses carries an item its net does not (5.0.1, Rory 12-08: "put nets
-    where they go"). Physics and the source only, never the ``net=`` labels a router wrote:
-    - a port end: the lane the port declares for the end's item, at the belt on the net's side
-      of the edge, against the items the port declares on that lane;
+def foreign_connections(lay, cat, flat, ports=None, lg=None, nets=None, have=None):
+    """{(net, connection, role): (lane node, foreign items, the owners of the carriers they ride
+    in on)}: each connection of each net (``nets``: these only) where a lane the connection uses
+    carries an item its net does not. Physics and the source only, never the ``net=`` labels a
+    router wrote:
+    - a port: the lane the port declares for the connection's item, at the belt on the net's
+      side of the edge, against the items the port declares on that lane;
     - a machine that takes: the lanes its hands pick from that carry its item, against the net's
       items; a machine that puts on: the lanes its hands drop onto, likewise;
     - a holder that is a belt (a bus load or tap): its lanes that carry the item.
-    A net whose items are declared together (sushi, spoilage) carries them all, and an end whose
+    A net whose items are declared together (sushi, spoilage) carries them all, and a connection whose
     item a sushi net declares may share that net's lane: its items are allowed there too."""
     if have is None:
         lg, have = traced(lay, cat, flat, ports, lg)

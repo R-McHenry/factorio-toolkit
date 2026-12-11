@@ -9,7 +9,7 @@
    "total": 3.4
   }
  },
- "ends": {
+ "connections": {
   "bay_ldsbay/out": {
    "role": "consumer",
    "net": "product",

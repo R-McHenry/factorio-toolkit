@@ -315,7 +315,7 @@ def t_rates(o, ticks=3600):
         o.sink(p, dst, cap=math.inf)
         m = o.measure(p, ticks, warm=600)
         out.append({"case": f"{name}: chest to chest", "type": name,
-                    "got": round(next(r.got for r in m if r.end == dst), 3)})  # scan: a rate
+                    "got": round(next(r.got for r in m if r.connection == dst), 3)})  # scan: a rate
         i += 1
     for name in ("inserter", "fast-inserter", "bulk-inserter"):
         for mode in ("belt to chest", "chest to belt"):
@@ -339,7 +339,7 @@ def t_rates(o, ticks=3600):
             out.append({"case": f"{name}: {mode} ("
                         + ("a full belt, moving)" if mode == "belt to chest"
                            else "an empty belt, moving)"),
-                        "type": name, "got": round(next(r.got for r in m if r.end == meter), 3)})  # scan: a rate
+                        "type": name, "got": round(next(r.got for r in m if r.connection == meter), 3)})  # scan: a rate
             i += 1
     fx = Fixture("rate-belt")
     keys = _belt_line(fx, 2, 6, 12)
@@ -348,7 +348,7 @@ def t_rates(o, ticks=3600):
     o.sink(p, keys[-1] + ".out", cap=math.inf)
     m = o.measure(p, ticks, warm=600)
     out.append({"case": "transport-belt: loader to loader, both lanes", "type": None,
-                "got": round(next(r.got for r in m if r.end == keys[-1] + ".out"), 3)})  # scan: a rate
+                "got": round(next(r.got for r in m if r.connection == keys[-1] + ".out"), 3)})  # scan: a rate
     return out
 
 
@@ -419,7 +419,7 @@ def t_stack(o, ticks=3600):
                                                (3, 12, "inserter"))):
         fx, at = stack_layout(units, bands, coal)
         p = o.place(fx.lay, at=(i * 48, 200))
-        by_tile = {(e.tile[0] - p.at[0], e.tile[1] - p.at[1]): e for e in p.ends.values()
+        by_tile = {(e.tile[0] - p.at[0], e.tile[1] - p.at[1]): e for e in p.connections.values()
                    if e.kind == "belt"}
         for chest, item in fx.supplied.items():
             o.supply(p, chest, item=item)
@@ -432,7 +432,7 @@ def t_stack(o, ticks=3600):
             o.sink(p, h, cap=math.inf)
         m = o.measure(p, ticks, warm="settle")
         for u, h in enumerate(heads):
-            got = sum(r.got for r in m if r.end == h)
+            got = sum(r.got for r in m if r.connection == h)
             out.append({"case": f"stack {units}x{bands} bands, coal by {coal}: unit {u + 1} "
                                 f"plates", "got": round(got, 3), "settled": m.settled,  # scan: a rate
                         "windows": m.windows, "dark": p.dark})

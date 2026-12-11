@@ -1,444 +1,444 @@
 {
  "rows": [
   {
-   "end": "box1",
+   "connection": "box1",
    "item": "iron-plate",
    "asked": 2.5,
    "got": 2.5,
    "connected": true,
-   "oracle_end": "box1/c0"
+   "oracle_connection": "box1/c0"
   },
   {
-   "end": "box2",
+   "connection": "box2",
    "item": "iron-plate",
    "asked": 2.5,
    "got": 2.4555555555555557,
    "connected": true,
-   "oracle_end": "box2/c0"
+   "oracle_connection": "box2/c0"
   },
   {
-   "end": "box3",
+   "connection": "box3",
    "item": "iron-plate",
    "asked": 2.5,
    "got": 2.5,
    "connected": true,
-   "oracle_end": "box3/c0"
+   "oracle_connection": "box3/c0"
   },
   {
-   "end": "coal1",
+   "connection": "coal1",
    "item": "coal",
    "asked": 0.54,
    "got": 0.5388888888888889,
    "connected": null,
-   "oracle_end": "coal1/c0"
+   "oracle_connection": "coal1/c0"
   },
   {
-   "end": "ore1",
+   "connection": "ore1",
    "item": "iron-ore",
    "asked": 2.5,
    "got": 2.5,
    "connected": null,
-   "oracle_end": "ore1/c0"
+   "oracle_connection": "ore1/c0"
   },
   {
-   "end": "ore2",
+   "connection": "ore2",
    "item": "iron-ore",
    "asked": 2.5,
    "got": 2.5,
    "connected": null,
-   "oracle_end": "ore2/c0"
+   "oracle_connection": "ore2/c0"
   },
   {
-   "end": "ore3",
+   "connection": "ore3",
    "item": "iron-ore",
    "asked": 2.5,
    "got": 2.488888888888889,
    "connected": null,
-   "oracle_end": "ore3/c0"
+   "oracle_connection": "ore3/c0"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": true,
-   "oracle_end": "smelt/m0"
+   "oracle_connection": "smelt/m0"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": null,
-   "oracle_end": "smelt/m0"
+   "oracle_connection": "smelt/m0"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": true,
-   "oracle_end": "smelt/m1"
+   "oracle_connection": "smelt/m1"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": null,
-   "oracle_end": "smelt/m1"
+   "oracle_connection": "smelt/m1"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": true,
-   "oracle_end": "smelt/m2"
+   "oracle_connection": "smelt/m2"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": null,
-   "oracle_end": "smelt/m2"
+   "oracle_connection": "smelt/m2"
   },
   {
-   "end": "smelt",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.31666666666666665,
-   "connected": true,
-   "oracle_end": "smelt/m3"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.31666666666666665,
-   "connected": null,
-   "oracle_end": "smelt/m3"
-  },
-  {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": true,
-   "oracle_end": "smelt/m4"
+   "oracle_connection": "smelt/m3"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": null,
-   "oracle_end": "smelt/m4"
+   "oracle_connection": "smelt/m3"
   },
   {
-   "end": "smelt",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": true,
-   "oracle_end": "smelt/m5"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": null,
-   "oracle_end": "smelt/m5"
-  },
-  {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": true,
-   "oracle_end": "smelt/m6"
+   "oracle_connection": "smelt/m4"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": null,
-   "oracle_end": "smelt/m6"
+   "oracle_connection": "smelt/m4"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": true,
-   "oracle_end": "smelt/m7"
+   "oracle_connection": "smelt/m5"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": null,
-   "oracle_end": "smelt/m7"
+   "oracle_connection": "smelt/m5"
   },
   {
-   "end": "smelt",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": true,
-   "oracle_end": "smelt/m8"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": null,
-   "oracle_end": "smelt/m8"
-  },
-  {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": true,
-   "oracle_end": "smelt/m9"
+   "oracle_connection": "smelt/m6"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": null,
-   "oracle_end": "smelt/m9"
+   "oracle_connection": "smelt/m6"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": true,
-   "oracle_end": "smelt/m10"
+   "oracle_connection": "smelt/m7"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": null,
-   "oracle_end": "smelt/m10"
+   "oracle_connection": "smelt/m7"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": true,
+   "oracle_connection": "smelt/m8"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": null,
+   "oracle_connection": "smelt/m8"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.31666666666666665,
+   "connected": true,
+   "oracle_connection": "smelt/m9"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.31666666666666665,
+   "connected": null,
+   "oracle_connection": "smelt/m9"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": true,
+   "oracle_connection": "smelt/m10"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": null,
+   "oracle_connection": "smelt/m10"
+  },
+  {
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.2888888888888889,
    "connected": true,
-   "oracle_end": "smelt/m11"
+   "oracle_connection": "smelt/m11"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.2888888888888889,
    "connected": null,
-   "oracle_end": "smelt/m11"
+   "oracle_connection": "smelt/m11"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": true,
-   "oracle_end": "smelt/m12"
+   "oracle_connection": "smelt/m12"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": null,
-   "oracle_end": "smelt/m12"
+   "oracle_connection": "smelt/m12"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": true,
-   "oracle_end": "smelt/m13"
+   "oracle_connection": "smelt/m13"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": null,
-   "oracle_end": "smelt/m13"
+   "oracle_connection": "smelt/m13"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": true,
-   "oracle_end": "smelt/m14"
+   "oracle_connection": "smelt/m14"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": null,
-   "oracle_end": "smelt/m14"
+   "oracle_connection": "smelt/m14"
   },
   {
-   "end": "smelt",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.31666666666666665,
-   "connected": true,
-   "oracle_end": "smelt/m15"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.31666666666666665,
-   "connected": null,
-   "oracle_end": "smelt/m15"
-  },
-  {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": true,
-   "oracle_end": "smelt/m16"
+   "oracle_connection": "smelt/m15"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": null,
-   "oracle_end": "smelt/m16"
+   "oracle_connection": "smelt/m15"
   },
   {
-   "end": "smelt",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": true,
-   "oracle_end": "smelt/m17"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": null,
-   "oracle_end": "smelt/m17"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": true,
-   "oracle_end": "smelt/m18"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": null,
-   "oracle_end": "smelt/m18"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": true,
-   "oracle_end": "smelt/m19"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": null,
-   "oracle_end": "smelt/m19"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": true,
-   "oracle_end": "smelt/m20"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": null,
-   "oracle_end": "smelt/m20"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": true,
-   "oracle_end": "smelt/m21"
-  },
-  {
-   "end": "smelt",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.3111111111111111,
-   "connected": null,
-   "oracle_end": "smelt/m21"
-  },
-  {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": true,
-   "oracle_end": "smelt/m22"
+   "oracle_connection": "smelt/m16"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": null,
-   "oracle_end": "smelt/m22"
+   "oracle_connection": "smelt/m16"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-ore",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": true,
-   "oracle_end": "smelt/m23"
+   "oracle_connection": "smelt/m17"
   },
   {
-   "end": "smelt",
+   "connection": "smelt",
    "item": "iron-plate",
    "asked": null,
    "got": 0.3111111111111111,
    "connected": null,
-   "oracle_end": "smelt/m23"
+   "oracle_connection": "smelt/m17"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": true,
+   "oracle_connection": "smelt/m18"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": null,
+   "oracle_connection": "smelt/m18"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": true,
+   "oracle_connection": "smelt/m19"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": null,
+   "oracle_connection": "smelt/m19"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": true,
+   "oracle_connection": "smelt/m20"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": null,
+   "oracle_connection": "smelt/m20"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": true,
+   "oracle_connection": "smelt/m21"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": null,
+   "oracle_connection": "smelt/m21"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.31666666666666665,
+   "connected": true,
+   "oracle_connection": "smelt/m22"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.31666666666666665,
+   "connected": null,
+   "oracle_connection": "smelt/m22"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": true,
+   "oracle_connection": "smelt/m23"
+  },
+  {
+   "connection": "smelt",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": null,
+   "oracle_connection": "smelt/m23"
   }
  ],
  "ticks": 3600,

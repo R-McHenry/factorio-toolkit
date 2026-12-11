@@ -9,7 +9,7 @@
    "total": 2.4696
   }
  },
- "ends": {
+ "connections": {
   "engmod/eng_a": {
    "role": "consumer",
    "net": "product",

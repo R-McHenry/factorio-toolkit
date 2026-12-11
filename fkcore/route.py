@@ -1347,19 +1347,19 @@ def _table_model(flat, cat, table, model):
     ports = getattr(flat, "ports", None) or {}
     for r in table.rows:
         rate = r.rate
-        m = flat.machines.get(r.end)
-        if r.end in ports:
+        m = flat.machines.get(r.connection)
+        if r.connection in ports:
             if rate is not None:
-                k = (r.end, r.item)
+                k = (r.connection, r.item)
                 port[k] = max(port.get(k, 0.0), rate)
             else:
-                port.setdefault((r.end, r.item), 0.0)
+                port.setdefault((r.connection, r.item), 0.0)
             continue
         if m is None:
             continue
         if m.sink:
             if r.role == "consumer":
-                shares[(r.end, r.net, r.item)] = 0.0 if rate is None else rate
+                shares[(r.connection, r.net, r.item)] = 0.0 if rate is None else rate
                 if rate is not None:
                     sinks[(r.net, r.item)] = sinks.get((r.net, r.item), 0.0) + rate
             continue
@@ -1369,7 +1369,7 @@ def _table_model(flat, cat, table, model):
         if not full or full >= INF_RATE or rate >= INF_RATE:
             continue
         tab = ins if r.role == "consumer" else outs
-        tab[r.end] = max(tab.get(r.end, 0.0), rate / full)
+        tab[r.connection] = max(tab.get(r.connection, 0.0), rate / full)
     util = dict(model.util)
     for key in set(ins) | set(outs):
         util[key] = ins[key] if key in ins else outs[key]
@@ -1389,7 +1389,7 @@ def _table_model(flat, cat, table, model):
         for item in dict.fromkeys(ports[k].all_items):
             port.setdefault((k, item), 0.0)
     got._port_flows = (flat, port)
-    got._rows = {(r.net, r.end, r.role, r.item): r.rate for r in table.rows}
+    got._rows = {(r.net, r.connection, r.role, r.item): r.rate for r in table.rows}
     took, put = {}, {}
     for r in table.rows:
         if r.rate is not None:
@@ -2739,7 +2739,7 @@ def _judge(flat, lay, cat, mine, js):
         if name not in out:
             out[name] = (reason, tiles)
     # 5.0.1 (Rory 12-08: "put nets where they go"): a route never puts an item on a lane of a net
-    # that does not carry it. The lane trace (``lanes.foreign_ends``: physics, read at each net's
+    # that does not carry it. The lane trace (``lanes.foreign_connections``: physics, read at each net's
     # ends, never the net= labels) names an end whose lane carries a foreign item; the later of
     # the route that laid that lane and the end's own net is at fault, and is laid another way or
     # fails with the reason. A net whose items are declared together (sushi, spoilage) carries
@@ -2758,7 +2758,7 @@ def _judge(flat, lay, cat, mine, js):
         if "inserter" in e.name and e.owner.startswith("~"):
             seen.entities[k] = dataclasses.replace(e, attrs=dict(e.attrs))   # the copy's own
     _filter_loads(flat, seen, cat)
-    for (n, end, role), (node, extra, via) in sorted(lanesmod.foreign_ends(
+    for (n, end, role), (node, extra, via) in sorted(lanesmod.foreign_connections(
             seen, cat, flat, _ports(flat)).items()):
         # where the item crosses onto a lane it is foreign on: upstream (nearest first) past the
         # carriers it is foreign on too, to the first whose own net carries it. The latest of
@@ -3804,7 +3804,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
     # third belt): that is a route through it
     unfed = seed and not any(e.key in serving for e in old if _is_belt(cat, e))
     if unfed and not (job.parts or job.wide or job.pin):
-        return None, "the lane search would join the ends past the seed, on no driver's way", \
+        return None, "the lane search would join the connections past the seed, on no driver's way", \
             kept
     if trunked:         # the trunk's tail past the new branches went to where the ends stood
         tail += sum(e.key not in serving and not _is_stub(e) for e in out)
@@ -6430,7 +6430,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             if net in planted:
                 who += f"; FAILED: {failed[net]}"
             elif net in have:
-                who += "; your carriers stand and join its ends"
+                who += "; your carriers stand and join its connections"
             lines.append(f"manual    {net}: {who}")
         elif net in added and job.fluid:
             lines.append(f"routed    {net}: {how[net]}")

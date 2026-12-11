@@ -19,7 +19,7 @@
    "total": 7.5
   }
  },
- "ends": {
+ "connections": {
   "ore1": {
    "role": "driver",
    "net": "ore_",

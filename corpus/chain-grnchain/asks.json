@@ -9,7 +9,7 @@
    "total": 7.513
   }
  },
- "ends": {
+ "connections": {
   "grnchain/grn": {
    "role": "consumer",
    "net": "product",

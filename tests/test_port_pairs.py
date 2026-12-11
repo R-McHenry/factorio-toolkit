@@ -191,7 +191,7 @@ net out items advanced-circuit: pu.rp_out -> box
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         self.assertIn("side-loads", next(ln for ln in r.lines if ln.startswith("routed    redc")))
-        self.assertEqual(lanes.foreign_ends(r.layout, CAT, flat, flat._port_edges), {})
+        self.assertEqual(lanes.foreign_connections(r.layout, CAT, flat, flat._port_edges), {})
 
     def test_a_net_off_a_paired_port_takes_its_own_lane_alone(self):
         """SPEC J1, N4 (5.0.2, Rory 12-08: no end receives material it doesn't ask for): done
@@ -226,7 +226,7 @@ net done items processing-unit: pu.rp_out -> box
         ugs = [e for k, e in r.layout.entities.items()
                if k.startswith("~done/") and e.name == "underground-belt"]
         self.assertEqual(len(ugs), 2)
-        self.assertEqual(lanes.foreign_ends(r.layout, CAT, flat, flat._port_edges), {})
+        self.assertEqual(lanes.foreign_connections(r.layout, CAT, flat, flat._port_edges), {})
         self.assertTrue(steps.judge(flat, centres.leave(r.layout, CAT), CAT,
                                     steps.asks(flat, CAT)).verdict.complete)
 

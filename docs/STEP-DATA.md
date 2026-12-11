@@ -18,7 +18,7 @@ object is passed through as the toolkit made it and its fields are not promised.
 |---|---|---|---|
 | `Module` | `steps.Module(factory, module, path, place)` | yes | one factory of the build; `place` is its `surface.Place` or None |
 | catalog | `catalog.Catalog` | internal | prototypes, recipes, the force's availability overlay |
-| netlist | `elaborate.Flat` | internal object, stable names | `machines` {key: FlatMachine}, `nets` {name: FlatNet with `drivers`/`consumers` [(end key, item)]}, `ports` {`<inst>/<port>`: PortInst}. The keys are the ends' names |
+| netlist | `elaborate.Flat` | internal object, stable names | `machines` {key: FlatMachine}, `nets` {name: FlatNet with `drivers`/`consumers` [(connection key, item)]}, `ports` {`<inst>/<port>`: PortInst}. The keys are the connections' names |
 | layout | `fkp.Layout` | yes: it is the `.fkp` file | `entities` {key: Entity}; a step returns new layouts and leaves the ones given as they were |
 | committed layouts | {factory: `fkp.Layout`} (`previous`) | yes | what the last build wrote, an input like the source; None or {} is a build with no committed layout (another input, not U1's fresh: U1 compares empty stores against warm ones on the same inputs) |
 | terrain | `terrain.Terrain` or None (`ground`) | internal | water, cliffs, ore |
@@ -88,42 +88,42 @@ works it for every factory, keeps it as `ctx.asks` `{factory: AskTable}` and wri
 `out/asks.txt`. The template scripts do not call it yet, and the router and the judge do not read
 it yet: `route._tap_counts` and `routed.sizing_model` still work their own figures.
 
-`AskRow`, one per end, net and item:
+`AskRow`, one per connection, net and item:
 
 | Field | Meaning |
 |---|---|
 | `net` | the net's name in the netlist |
-| `end` | the end's key: a chest's or machine's entity key (`c3/c0`), a port's `flat.ports` key (`bay_redbay/out_a`) |
+| `connection` | the connection's key: a chest's or machine's entity key (`c3/c0`), a port's `flat.ports` key (`bay_redbay/out_a`) |
 | `kind` | `holder` or `port` |
 | `role` | `driver` or `consumer` |
-| `item` | one item; an end that carries two items on a net has two rows |
-| `rate` | items per second, what the end must be able to carry; None exactly where `intermittent` is true |
-| `own` | the end's own figure before the net capped it; None for an end with no bound of its own, and for an intermittent one. `rate < own` says the other side of the net is the smaller |
+| `item` | one item; a connection that carries two items on a net has two rows |
+| `rate` | items per second, what the connection must be able to carry; None exactly where `intermittent` is true |
+| `own` | the connection's own figure before the net capped it; None for a connection with no bound of its own, and for an intermittent one. `rate < own` says the other side of the net is the smaller |
 | `stated` | the designer wrote the figure or the word; false: derived |
-| `intermittent` | the end is connected and owed no rate; `basis` says whether the designer wrote it or a policy did |
+| `intermittent` | the connection is joined and owed no rate; `basis` says whether the designer wrote it or a policy did |
 | `lane` | `L`, `R`, or None for either: the net's `lane` (`net NAME lane L:`), else a one-lane port's pinned lane |
-| `basis` | `stated`, `recipe`, `net`; for an intermittent end `intermittent`, `unrated`, `idle` (`steps.ASK_BASES`, `steps.ASK_IDLE`) |
-| `why` | for an intermittent end, which case |
+| `basis` | `stated`, `recipe`, `net`; for an intermittent connection `intermittent`, `unrated`, `idle` (`steps.ASK_BASES`, `steps.ASK_IDLE`) |
+| `why` | for an intermittent connection, which case |
 
 `AskNet(net, supply, demand, total)`: the sums of the driver and consumer rows that have figures and
-the lesser of the two. `AskTable.end(net, end, role, item=None)` finds a row by the end key, or by
+the lesser of the two. `AskTable.connection(net, connection, role, item=None)` finds a row by the connection key, or by
 an instance's name where the instance owns one holder on that net in that role (`c3` for `c3/c0`).
 `steps.ASK_TOLERANCE` is 0.99 (SPEC A7): it stands beside the table and no judge has one of its own.
 
 **What the designer writes** (SPEC A5, A6):
 
-- On an end, in the net's line, after the reference and on its line: `net gw: g rate=0.25/s -> a
-  intermittent, c rate=30/min`. The figure is that of each end the reference names (a row of four
-  machines: four ends at that figure). `FlatNet.stated` and `FlatNet.intermittent` hold them, keyed
+- On a connection, in the net's line, after the reference and on its line: `net gw: g rate=0.25/s -> a
+  intermittent, c rate=30/min`. The figure is that of each connection the reference names (a row of four
+  machines: four connections at that figure). `FlatNet.stated` and `FlatNet.intermittent` hold them, keyed
   `(role, key, item)`. A rate is above zero; `rate=` and `intermittent` together, or either on a
   chain's middle piece, is a syntax error.
 - On a port, after its side: `port o : out iron-gear-wheel @(9, 2, e) rate=0.2/s`: what crosses the
   boundary, of each item the port carries. It is the figure of both of the port's rows, the one on
-  the net inside the module and the one on the net outside. A figure on the end in the net's line
+  the net inside the module and the one on the net outside. A figure on the connection in the net's line
   is that row's alone and takes the place of the port's there. Nothing reconciles the two sides.
   `port o : out iron-gear-wheel @(9, 2, e) intermittent` marks both of the port's rows owed
   joining only (`basis` `intermittent`, `why` "written on the port"); the word in the net's line
-  on that end, or a `rate=` there, takes its place for that row as a figure does. `rate=` and
+  on that connection, or a `rate=` there, takes its place for that row as a figure does. `rate=` and
   `intermittent` together on one port is a syntax error.
 - On a chest, a lab or a pump, as before (`Chest<provider, rate=1/s>`).
 
@@ -133,25 +133,25 @@ an instance's name where the instance owns one holder on that net in that role (
 - `recipe`: the machine's need or make of the item at full speed with its modules and beacons, times
   `duty=` (SPEC A2). The rate model's utilisation is not used: a machine whose supply is short or
   missing is asked as if it ran.
-- `net`: an end with no bound of its own (a chest or a source with no rate, a port with none). P1:
+- `net`: a connection with no bound of its own (a chest or a source with no rate, a port with none). P1:
   a consumer alone on its net is owed what the net's drivers supply; a source supplies what the
   net's consumers need. A holder that takes an item on one net and puts it on another with no bound
   of its own (a port, a Buffer, a bus piece) is a conduit: what it can supply is what its other net
   supplies it, and what it needs is what its other net needs of it, worked to a fixed point. A port
   with a net on one side only is a boundary of the factory and has no bound.
-- P1 then caps every end that has no stated rate: a consumer's `rate` is the lesser of `own` and
+- P1 then caps every connection that has no stated rate: a consumer's `rate` is the lesser of `own` and
   the net's supply, a driver's the lesser of `own` and the net's need. There is no split between
   consumers or between drivers: with two drivers of 1/s and a need of 0.5/s each driver's figure is
-  0.5/s. A stated figure stands as written (P1 is the policy for an end with none).
+  0.5/s. A stated figure stands as written (P1 is the policy for a connection with none).
 - A port of an instance inside another with no net on its outer side joins nothing: its row inside
   is `idle`. A port of a top-level instance with no net outside is the factory's boundary.
 
 **Owed connection only** (`intermittent` true, `rate` None):
 
-- `intermittent`: the designer wrote the word, on the end or on the port.
+- `intermittent`: the designer wrote the word, on the connection or on the port.
 - `unrated`: a consumer with no figure that shares its net with other consumers (SPEC A9). Found
-  as `unrated-end`.
-- `idle`: nothing to be owed. `duty=0`; or no end across the net is owed a rate; or neither side
+  as `unrated-connection`.
+- `idle`: nothing to be owed. `duty=0`; or no connection across the net is owed a rate; or neither side
   of the net has a bound (found as `unrated-net`: a source with no rate into a chest with none).
 
 **An unrated port** (SPEC A8) has one derivation alone and in place: P1 over both its nets. Alone
@@ -160,15 +160,14 @@ net needs of it (an `in` port) or supplies through it (an `out` port); in place 
 supply (or need) caps it too. Where the two differ, `unrated-port` (`port KEY`) advises writing
 `rate=` on the port.
 
-The other ends' figures are worked with an intermittent end not drawing. There is no mall rule
+The other connections' figures are worked with an intermittent connection not drawing. There is no mall rule
 (Rory 12-07): a mall's chest is a chest, and its links are owed no rate where the designer writes
 `intermittent` on them.
 
-**End names** agree with `fkcore/oracle.py`'s "Ends, and their names" for holder ends and port ends.
-They cannot agree for the oracle's belt ends (`<key>.in`, `<key>.out`, a splitter's halves): those
-are found in a laid-out `.fkp`, and the netlist the table is made from has no such ends. Decided
-2026-12-08: that is as intended. An end is where a net meets a machine, a chest or a module port;
-belt ends are dropped for now.
+**Connection names** agree with `fkcore/oracle.py`'s "Connections, and their names" for holders
+and ports. The oracle's loose belts (`<key>.in`, `<key>.out`, a splitter's halves) are found in a
+laid-out `.fkp`, and the netlist the table is made from has none: a loose belt is not a
+connection (a connection is where a net meets a machine, a chest or a module port).
 
 **Standing.**
 
@@ -177,7 +176,7 @@ belt ends are dropped for now.
   its own figure and the designer matches them or not.
 - The force is outside the contract (decided 2026-12-08): the player gives the numbers, and
   `Force` as a value the caller gives is the whole answer.
-- Over the 35 examples (2026-12-08): 3,173 rows, 2,650 owed a rate; `unrated-end` 103 times and
+- Over the 35 examples (2026-12-08): 3,173 rows, 2,650 owed a rate; `unrated-connection` 103 times and
   `unrated-net` 109 times, mostly rows of labs or chests with no rate. No example writes the new
   words yet.
 
@@ -191,7 +190,7 @@ last line is the build's verdict. The template scripts do not call it yet. `repo
 
 | Value | Fields |
 |---|---|
-| `JudgeRow` | `net`, `end`, `role`, `item`, `asked` (the table's `rate`), `got`, `met`, `why` (`alone`: run alone; or why there is no `got`) |
+| `JudgeRow` | `net`, `connection`, `role`, `item`, `asked` (the table's `rate`), `got`, `met`, `why` (`alone`: run alone; or why there is no `got`) |
 | `JudgeNet` | `net`, `status` (`complete`, `not-routed`, `short`, `leaking`), `cls` (of a short net: `design-bound`, `limited-by-setting`, `unresolved`), `why`, `asked` (the net's total), `got` (its consumers together) |
 | `Verdict` | `complete`, `nets`, `not_routed`, `design_bound`, `limited`, `unresolved`, `leaking`, `line`; `Verdict.of(nets)` works one over any nets (the step's is over every factory) |
 | `Judged` | `rows`, `nets` `{name: JudgeNet}`, `verdict`, `lines`, `checks` |
@@ -200,9 +199,9 @@ How it grades:
 
 - Connected is `connect.connect`'s. `failed` is the route step's `{net: why}`; the script step
   reads it from the build's `no-route` findings.
-- Leaking (J1): an item of one net reaches another's end (`connect.connect`'s leaks), or a lane at
-  one of the net's ends carries an item the net does not carry (the lane trace,
-  `lanes.foreign_ends`): a lane carrying items the player did not put together. Status `leaking`,
+- Leaking (J1): an item of one net reaches another's connection (`connect.connect`'s leaks), or a lane at
+  one of the net's connections carries an item the net does not carry (the lane trace,
+  `lanes.foreign_connections`): a lane carrying items the player did not put together. Status `leaking`,
   finding `leak`; the verdict line counts leaking nets.
 - The reach mode (N3): `connect.connect`'s mode findings (`unreached`, `unbalanced`, `one-lane`,
   `fkcore.balance`) on a connected net (a chain's on its segments) make it `short`; `why` begins
@@ -215,20 +214,20 @@ How it grades:
   `seed` pieces, every piece of a `held` or `manual` file, a patched piece; `design.owners`).
 - The asks are a capacity test of each net by itself (A1, A8). `throughput.solve` runs over the
   layout's lane graph with every driver offering its figure and every consumer taking up to its, and
-  no machine in it: a machine's output is not scaled by what it is fed. A port is an end of the net
-  on each of its sides, placed on that net's own belt at the edge. Nets that share an end are run
+  no machine in it: a machine's output is not scaled by what it is fed. A port is a connection of the net
+  on each of its sides, placed on that net's own belt at the edge. Nets that share a connection are run
   in separate passes (a greedy colouring of the nets).
 - A consumer on two lanes (a port, a bus's belt) takes its figure at one sink both lanes hand
   to, so its lanes together draw at most the figure and the ports after it on the belt get their
   share (A4, C5). The sizing of `hands` and `tier` (`table_required`) still asks the whole
   figure of each lane, the larger requirement their layouts are laid to.
-- A4: where one side's figures sum to more than the net's total (P1 has no split), each end of that
+- A4: where one side's figures sum to more than the net's total (P1 has no split), each connection of that
   side is run alone against the whole other side (`why == "alone"`); the total is read from the
-  run with every end on. A driver is not asked to show more than its net takes.
+  run with every connection on. A driver is not asked to show more than its net takes.
 - A7: `met` is `got >= ASK_TOLERANCE * asked`.
 - Classes (J3): `design-bound` only when a consumer is asked more than the net's drivers supply by
   their own figures, or a port's lanes carry less than its figure at the top tier, or a pipe
-  segment needs a pump; or, for a net that does not connect, when an end is boxed in by placement
+  segment needs a pump; or, for a net that does not connect, when a connection is boxed in by placement
   the player pinned (every instance that boxes it in has a written `@(x, y)`; boxed in by what the
   toolkit placed is `unresolved`), or a seed is in the way: a seed piece of another net on a cell
   every path of a pair needs, over free ground where only pinned entities are walls and a route
@@ -239,8 +238,8 @@ How it grades:
 - Findings: `not-routed`, `leak`, `design-bound`, `limited-by-setting`, `unresolved`, one for each
   net that is not complete. None is in a template's `stop_on`.
 
-Fluid ends are graded by their pipes. An end's `own` above its `rate` is not a shortfall: the
-judge's last line counts such ends.
+Fluid connections are graded by their pipes. A connection's `own` above its `rate` is not a shortfall: the
+judge's last line counts such connections.
 
 ### ends(flat, layout, cat) -> Ends
 
@@ -294,7 +293,7 @@ underground entrance, a hand that drops onto a carrier) is a row with `end` fals
   `patched`, `again`, `memo`, `compiled`, `passthrough`, `pressure`, `levels`
   {unit: {nets, took}}, `sizing` {taps, need, hand}.
 - A net that cannot be routed is a row of `failed`, never an error (SPEC J2).
-- `Routed.sizing["need"]` is keyed (net, end, `in`|`out`) and sums an end's items.
+- `Routed.sizing["need"]` is keyed (net, connection, `in`|`out`) and sums a connection's items.
 - Known side effects (against U2, B17):
   - `store`: sealed units are read from and written to `out/compiled` during the call;
   - `on_net` / `on_reach`: the caller's callbacks, told each net as it lands and each net the
@@ -474,7 +473,7 @@ cover_robots), on every build, a saved step included.
 
 `steps.search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=None)` -> a
 list in the data's order. `data` is a layout (its entities) or a table (`AskTable`, `Judged`, a
-list of rows). `role`: `driver` | `consumer` (an end; of entities, with the factory's `flat`) |
+list of rows). `role`: `driver` | `consumer` (a connection; of entities, with the factory's `flat`) |
 `carrier` (an entity laid for a net). `kind`: an entity's name or catalog kind; a row's `kind`.
 `area`: (x0, y0, x1, y1) on an entity's centre, edges included; rows have no place.
 `b.search(factory, **by)` is the same over the Build's layout. `steps.judge(..., only=)` gives

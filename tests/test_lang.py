@@ -62,7 +62,7 @@ class ParseTest(unittest.TestCase):
         # 5.0.26 (exp10): "expected ':', got 'rate'" said nothing of where it goes
         with self.assertRaises(lang.FkSyntaxError) as cm:
             lang.parse("net fe rate=2/s: a -> b\n", "t.fk")
-        self.assertIn("write rate= on an end", str(cm.exception))
+        self.assertIn("write rate= on a connection", str(cm.exception))
         self.assertIn("on a port, or as an assert", str(cm.exception))
 
     def test_seed_names_an_unquoted_net_path(self):

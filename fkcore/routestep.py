@@ -758,7 +758,7 @@ def route_factory(flat, lay, records, settings, asks, force, *, cat, factory, pr
     if r.kept:
         from . import lanes as lanesmod
         pe = expand.port_edges(flat, r.layout, cat) if flat.ports else None
-        for (n, end, role), (node, extra, _via) in sorted(stepsmod.foreign_ends(
+        for (n, end, role), (node, extra, _via) in sorted(stepsmod.foreign_connections(
                 r.layout, cat, flat, pe).items()):
             e = r.layout.entities.get(node[0])
             own = e.owner[1:] if e is not None and e.owner.startswith("~") else None
@@ -898,8 +898,8 @@ def _same_ports(prev, new, path):
     return bool(mine) and mine == recs(new)
 
 
-def _net_ends(flat, net):
-    """The netlist keys of every end of ``net`` (a lane pair: of both its nets)."""
+def _net_connections(flat, net):
+    """The netlist keys of every connection of ``net`` (a lane pair: of both its nets)."""
     out = []
     for m in fkp.net_names(net) or [net]:
         fn = flat.nets.get(m)
@@ -927,9 +927,9 @@ def _resealed(flat, new, prev):
 def _pinned_routes(flat, new, prev, cat):
     """The committed routes the router may keep (route --only stale): -> ({net: its committed
     carriers}, {net: why it is routed again}). A fluid net is routed again when the new layout
-    takes one of its tiles, an end moved or its ends changed at all. Every other committed route
+    takes one of its tiles, a connection moved or its connections changed at all. Every other committed route
     goes to the router, less its carriers on tiles the new layout takes, and the router keeps it
-    as it stands, patches it for the ends added, dropped and moved and the gaps, or routes the net
+    as it stands, patches it for the connections added, dropped and moved and the gaps, or routes the net
     again (``route._standing``).
 
     2.0 (Rory, 2026-10-21): "Pin what stands and make patch changes rather than regenerating
@@ -942,14 +942,14 @@ def _pinned_routes(flat, new, prev, cat):
     # FRICTION 11-11 (the bootstrap stages): an instance whose kind changed (Seed -> Literal, a
     # Stack's LabCell -> LabCell3) has new attach points, and its old routes lead to the old ones.
     # The old layout's jobs are read without it (the new kind's geometry on the old layout crashed:
-    # "Literal has no fragment geometry yet"), and every net with an end on it or inside it is
+    # "Literal has no fragment geometry yet"), and every net with a connection on it or inside it is
     # routed again (pinned, a cell's feeds came back partly-connected even with --reroute)
     rekind = {p: (prev.insts[p].kind, r.kind) for p, r in new.insts.items()
               if p in prev.insts and prev.insts[p].kind != r.kind}
     # 5.0.24 (exp10, 12-09: CoalField given a size and a port, built, then both taken off again):
     # a module whose sealing changed is swapped as well. The old layout's record of it as sealed
     # read on the unsized module (no frame, no ports) crashed route.jobs, and the fallback read
-    # the same record and crashed again. Unsealed or sealed anew, its old routes lead to ends it
+    # the same record and crashed again. Unsealed or sealed anew, its old routes lead to connections it
     # no longer has: they are read without it and its nets are laid again
     resealed = _resealed(flat, new, prev)
     rekind.update(resealed)
@@ -1016,18 +1016,18 @@ def _pinned_routes(flat, new, prev, cat):
             again[net] = (f"{hit} is {kind} now, {was} in the committed .fkp" if hit in resealed
                           else f"{hit} changed kind since the committed .fkp ({was} -> {kind})")
             continue
-        ports = [k for k in _net_ends(flat, net) if k in moved_ports]
+        ports = [k for k in _net_connections(flat, net) if k in moved_ports]
         if ports and now[net].fluid:
             k = ports[0]
-            again[net] = (f"its end {k} moved since the committed .fkp (port {moved_ports[k]})"
+            again[net] = (f"its connection {k} moved since the committed .fkp (port {moved_ports[k]})"
                           + (f" and {len(ports) - 1} more" if len(ports) > 1 else ""))
             continue
         moved = now[net].moved_ends(old[net]) if net in old and now[net].fluid else []
         if moved:
-            again[net] = f"its ends moved since the committed .fkp ({', '.join(moved)})"
+            again[net] = f"its connections moved since the committed .fkp ({', '.join(moved)})"
             continue
         if net not in old or (now[net].fluid and old[net].signature() != now[net].signature()):
-            again[net] = "its ends changed since the committed .fkp"
+            again[net] = "its connections changed since the committed .fkp"
             continue
         tiles = set()
         for e in ents:
@@ -1151,7 +1151,7 @@ def _held_nets(cat, flat, lay, recs):
 def net_ask(need, net):
     """What the design asks of ``net`` (a pair ``a|b``: of both), items/s into its consumers:
     the sum of the route's sizing ``need`` {(net, machine, "in" | "out"): items/s} on its "in"
-    ends (finite ones). None where the sizing asks nothing of it."""
+    connections (finite ones). None where the sizing asks nothing of it."""
     names = set(fkp.net_names(net) or [net])
     got = [v for (n, _m, side), v in (need or {}).items()
            if n in names and side == "in" and v == v and v < float("inf")]
@@ -1813,7 +1813,7 @@ def _reused_line(fresh, factory, r, through, comp, from_last, held, stood, seede
 
 def _keep_standing(cat, factory, lay, old, pinned, again, held, changed=(), stale=None):
     """``route --keep standing`` (67-router-keep R4): each net the committed layout has a route
-    for that this build would lay again whole (its ends moved, its module changed kind, the
+    for that this build would lay again whole (its connections moved, its module changed kind, the
     layout took some of its tiles) stands as it is instead, on the tiles still free: it goes to
     the router as pinned, which keeps it, patches it, or holds it with the net failing
     (``route._standing``, keep_all). A net the player unrouted, seeded or held is theirs; one
@@ -1879,7 +1879,7 @@ def _old_routes(prev, recs):
 
 
 def _nets_in_area(cat, flat, lay, old, area):
-    """The nets with a carrier of their standing route, or a machine at one of their ends, on a
+    """The nets with a carrier of their standing route, or a machine at one of their connections, on a
     tile of ``area``."""
     def hit(e):
         return any(cells.in_box(area, t) for t in _cells(cat, e))

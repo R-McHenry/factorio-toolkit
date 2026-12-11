@@ -1,260 +1,260 @@
 {
  "rows": [
   {
-   "end": "c0",
+   "connection": "c0",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 0.49444444444444446,
    "connected": true,
-   "oracle_end": "c0/c0"
+   "oracle_connection": "c0/c0"
   },
   {
-   "end": "c1",
+   "connection": "c1",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c1/c0"
+   "oracle_connection": "c1/c0"
   },
   {
-   "end": "c2",
+   "connection": "c2",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c2/c0"
+   "oracle_connection": "c2/c0"
   },
   {
-   "end": "c3",
+   "connection": "c3",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c3/c0"
+   "oracle_connection": "c3/c0"
   },
   {
-   "end": "c4",
+   "connection": "c4",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c4/c0"
+   "oracle_connection": "c4/c0"
   },
   {
-   "end": "c5",
+   "connection": "c5",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c5/c0"
+   "oracle_connection": "c5/c0"
   },
   {
-   "end": "c6",
+   "connection": "c6",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.3666666666666667,
    "connected": true,
-   "oracle_end": "c6/c0"
+   "oracle_connection": "c6/c0"
   },
   {
-   "end": "c7",
+   "connection": "c7",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c7/c0"
+   "oracle_connection": "c7/c0"
   },
   {
-   "end": "c8",
+   "connection": "c8",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c8/c0"
+   "oracle_connection": "c8/c0"
   },
   {
-   "end": "c9",
+   "connection": "c9",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c9/c0"
+   "oracle_connection": "c9/c0"
   },
   {
-   "end": "c10",
+   "connection": "c10",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c10/c0"
+   "oracle_connection": "c10/c0"
   },
   {
-   "end": "c11",
+   "connection": "c11",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c11/c0"
+   "oracle_connection": "c11/c0"
   },
   {
-   "end": "c12",
+   "connection": "c12",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c12/c0"
+   "oracle_connection": "c12/c0"
   },
   {
-   "end": "c13",
+   "connection": "c13",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c13/c0"
+   "oracle_connection": "c13/c0"
   },
   {
-   "end": "c14",
+   "connection": "c14",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c14/c0"
+   "oracle_connection": "c14/c0"
   },
   {
-   "end": "c15",
+   "connection": "c15",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": true,
-   "oracle_end": "c15/c0"
+   "oracle_connection": "c15/c0"
   },
   {
-   "end": "p0",
+   "connection": "p0",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p0/c0"
+   "oracle_connection": "p0/c0"
   },
   {
-   "end": "p1",
+   "connection": "p1",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p1/c0"
+   "oracle_connection": "p1/c0"
   },
   {
-   "end": "p2",
+   "connection": "p2",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p2/c0"
+   "oracle_connection": "p2/c0"
   },
   {
-   "end": "p3",
+   "connection": "p3",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p3/c0"
+   "oracle_connection": "p3/c0"
   },
   {
-   "end": "p4",
+   "connection": "p4",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 0.9555555555555556,
    "connected": null,
-   "oracle_end": "p4/c0"
+   "oracle_connection": "p4/c0"
   },
   {
-   "end": "p5",
+   "connection": "p5",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p5/c0"
+   "oracle_connection": "p5/c0"
   },
   {
-   "end": "p6",
+   "connection": "p6",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p6/c0"
+   "oracle_connection": "p6/c0"
   },
   {
-   "end": "p7",
+   "connection": "p7",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p7/c0"
+   "oracle_connection": "p7/c0"
   },
   {
-   "end": "p8",
+   "connection": "p8",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p8/c0"
+   "oracle_connection": "p8/c0"
   },
   {
-   "end": "p9",
+   "connection": "p9",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 0.9,
    "connected": null,
-   "oracle_end": "p9/c0"
+   "oracle_connection": "p9/c0"
   },
   {
-   "end": "p10",
+   "connection": "p10",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p10/c0"
+   "oracle_connection": "p10/c0"
   },
   {
-   "end": "p11",
+   "connection": "p11",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p11/c0"
+   "oracle_connection": "p11/c0"
   },
   {
-   "end": "p12",
+   "connection": "p12",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p12/c0"
+   "oracle_connection": "p12/c0"
   },
   {
-   "end": "p13",
+   "connection": "p13",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p13/c0"
+   "oracle_connection": "p13/c0"
   },
   {
-   "end": "p14",
+   "connection": "p14",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p14/c0"
+   "oracle_connection": "p14/c0"
   },
   {
-   "end": "p15",
+   "connection": "p15",
    "item": "iron-plate",
    "asked": 1.4,
    "got": 1.4,
    "connected": null,
-   "oracle_end": "p15/c0"
+   "oracle_connection": "p15/c0"
   }
  ],
  "ticks": 10800,

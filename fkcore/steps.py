@@ -183,19 +183,19 @@ class Force:
         return (self.hand, self.bulk_hand)
 
 
-#: the one tolerance (SPEC A7): an end is met when it gets this share of its figure. It stands
+#: the one tolerance (SPEC A7): a connection is met when it gets this share of its figure. It stands
 #: beside the table; a judge reads it from here and has none of its own.
 ASK_TOLERANCE = tolerances.ASK
 #: decimals a figure of the table is rounded to (items a second)
 ASK_DIGITS = 9
 
-#: ``AskRow.basis``: where an end's figure comes from.
-#:   stated    the designer wrote ``rate=``: on the end in the net's line, on the port, or on
+#: ``AskRow.basis``: where a connection's figure comes from.
+#:   stated    the designer wrote ``rate=``: on the connection in the net's line, on the port, or on
 #:             the chest, lab or pump
 #:   recipe    the machine's need or make at full speed with its modules and beacons, times duty=
-#:   net       an end with no bound of its own: the net's supply (a consumer) or need (a driver)
-#: and for an end owed connection only (``ASK_IDLE``; ``rate`` None, ``intermittent`` true):
-#:   intermittent  the designer wrote the word on the end, or on the port
+#:   net       a connection with no bound of its own: the net's supply (a consumer) or need (a driver)
+#: and for an intermittent connection, owed connection only (``ASK_IDLE``; ``rate`` None, ``intermittent`` true):
+#:   intermittent  the designer wrote the word on the connection, or on the port
 #:   unrated   an unrated consumer that shares its net with other consumers (SPEC A9)
 #:   idle      nothing to be owed: duty 0, or nothing across the net is owed a rate
 ASK_BASES = ("stated", "recipe", "net", "intermittent", "unrated", "idle")
@@ -204,20 +204,20 @@ ASK_IDLE = ("intermittent", "unrated", "idle")
 
 @dataclass(frozen=True)
 class AskRow:
-    """One end of a net, one item, and what the end must be able to carry.
+    """One connection of a net, one item, and what the connection must be able to carry.
 
-    ``end`` is the netlist's end key: a chest's or machine's entity key (``c3/c0``), a port's
-    ``flat.ports`` key (``bay_redbay/out_a``); ``kind`` says which (``holder`` | ``port``).
-    ``role`` is ``driver`` or ``consumer``. ``rate`` is items per second, what the end must be
-    able to carry; None exactly where ``intermittent`` is set. ``own`` is the end's own figure
+    ``connection`` is the netlist's connection key: a chest's or machine's entity key
+    (``c3/c0``), a port's ``flat.ports`` key (``bay_redbay/out_a``); ``kind`` says which (``holder`` | ``port``).
+    ``role`` is ``driver`` or ``consumer``. ``rate`` is items per second, what the connection
+    must be able to carry; None exactly where ``intermittent`` is set. ``own`` is the connection's own figure
     before the net capped it (None: no bound of its own, or intermittent); ``rate < own`` says
     the net's other side is the smaller. ``stated`` is true where the designer wrote the figure
-    or the word, false where it is derived. ``intermittent``: the end is connected and owed no
-    rate, the other ends' figures worked as if it does not draw (``basis`` says whether the
-    designer wrote it or a policy did). ``lane`` is the lane the end's net must arrive on
+    or the word, false where it is derived. ``intermittent``: the connection is joined and owed no
+    rate, the other connections' figures worked as if it does not draw (``basis`` says whether the
+    designer wrote it or a policy did). ``lane`` is the lane the connection's net must arrive on
     (``L`` | ``R``), None where either will do."""
     net: str
-    end: str
+    connection: str
     role: str
     item: str
     rate: float | None
@@ -233,7 +233,7 @@ class AskRow:
 @dataclass(frozen=True)
 class AskNet:
     """A net's total: what its drivers put on it (``supply``), what its consumers take
-    (``demand``), each the sum of its ends' figures or None with none known, and ``total``, the
+    (``demand``), each the sum of its connections' figures or None with none known, and ``total``, the
     lesser of the known ones (None with neither). ``items``: {item: (supply, demand)}, the same
     sums for each item the net carries (a net of two items: a driver of one is graded against
     its own item's demand, never the other's)."""
@@ -246,7 +246,7 @@ class AskNet:
 
 @dataclass
 class AskTable:
-    """``asks``' result: a row for each end and a total for each net (SPEC A3's shape).
+    """``asks``' result: a row for each connection and a total for each net (SPEC A3's shape).
     ``basis`` names the computation the figures come from."""
     rows: list
     nets: dict
@@ -254,16 +254,16 @@ class AskTable:
     lines: list = field(default_factory=list)
     checks: list = field(default_factory=list)
 
-    def end(self, net, end, role, item=None):
-        """The row of one end (its first item's, or ``item``'s), or None. ``end`` is the end
-        key, or the name of an instance that owns one holder on that net in that role."""
+    def connection(self, net, connection, role, item=None):
+        """The row of one connection (its first item's, or ``item``'s), or None. ``connection``
+        is the connection key, or the name of an instance that owns one holder on that net in that role."""
         got = [r for r in self.rows if (r.net, r.role) == (net, role)
                and (item is None or r.item == item)]
         for r in got:
-            if r.end == end:
+            if r.connection == connection:
                 return r
-        under = [r for r in got if r.kind == "holder" and r.end.startswith(end + "/")]
-        return under[0] if len({r.end for r in under}) == 1 else None
+        under = [r for r in got if r.kind == "holder" and r.connection.startswith(connection + "/")]
+        return under[0] if len({r.connection for r in under}) == 1 else None
 
     def of(self, net):
         """A net's rows, drivers first."""
@@ -926,7 +926,7 @@ def check_tier(mode, allow):
 # job's ends, a pipe run's box) is the same pair of whole numbers on both sides and does not
 # convert.
 __all__ += ["route_jobs", "region_ground", "try_route", "tag_dnp", "connect_layout",
-            "one_inserter", "lane_graph", "foreign_ends", "routed_rates", "routed_ends",
+            "one_inserter", "lane_graph", "foreign_connections", "routed_rates", "routed_connections",
             "net_flow", "table_required"]
 
 
@@ -992,13 +992,13 @@ def tag_dnp(flat, layout, cat):
     return n
 
 
-def connect_layout(layout, cat, ends=None, ports=None):
-    """``connect.connect``: every net's connectivity and leaks. ``ends``: ``connect.endpoints``
+def connect_layout(layout, cat, connections=None, ports=None):
+    """``connect.connect``: every net's connectivity and leaks. ``connections``: ``connect.endpoints``
     of the netlist, or the netlist. ``ports``: ``expand.port_edges``. -> ``connect.Report``;
     its ``graph`` is the router's (a node's ``x``, ``y`` its game centre), and so is any
     position in its check texts. ``connect.pipe_runs`` gives boxes of tiles, both ends
     included."""
-    return connect.connect(_in(layout, cat), cat, ends, ports)
+    return connect.connect(_in(layout, cat), cat, connections, ports)
 
 
 def one_inserter(layout, cat, nets):
@@ -1012,10 +1012,11 @@ def lane_graph(layout, cat, *, hand=1, bulk_hand=1):
     return lanesmod.build(_in(layout, cat), cat, hand=hand, bulk_hand=bulk_hand)
 
 
-def foreign_ends(layout, cat, flat, ports=None, nets=None):
-    """``lanes.foreign_ends``: {(net, end, role): (lane node, foreign items, owners)} of each
-    end whose lane carries an item its net does not. Keys and lane nodes only: no position."""
-    return lanesmod.foreign_ends(_in(layout, cat, flat), cat, flat, ports, nets=nets)
+def foreign_connections(layout, cat, flat, ports=None, nets=None):
+    """``lanes.foreign_connections``: {(net, connection, role): (lane node, foreign items,
+    owners)} of each connection whose lane carries an item its net does not. Keys and lane nodes
+    only: no position."""
+    return lanesmod.foreign_connections(_in(layout, cat, flat), cat, flat, ports, nets=nets)
 
 
 def routed_rates(flat, layout, cat, model=None, *, hand=1, bulk_hand=1, **more):
@@ -1029,7 +1030,7 @@ def routed_rates(flat, layout, cat, model=None, *, hand=1, bulk_hand=1, **more):
                         **more)
 
 
-def routed_ends(flat, layout, cat, model, lg, nominal=False):
+def routed_connections(flat, layout, cat, model, lg, nominal=False):
     """``routed._ends``: (machines, supply, demand, base) of the netlist's machines the layout
     holds, by key. ``lg``: :func:`lane_graph`'s."""
     from . import routed
@@ -1409,22 +1410,23 @@ def size(flats, modules, cat, previous=None, surface=None, ground=None, payback=
 
 
 #: what ``AskTable.basis`` says of the figures ``asks`` returns
-ASKS_BASIS = ("SPEC part 5: an end's own figure is its rate= (on the end, the port or the chest) "
+ASKS_BASIS = ("SPEC part 5: a connection's own figure is its rate= (on the connection, the port or the chest) "
               "or the machine's need or make at full speed with its modules and beacons, times "
               "duty=; P1 caps a consumer at what the net's drivers supply and a driver at what "
-              "the net's consumers need; an end marked intermittent and an unrated consumer that "
+              "the net's consumers need; a connection marked intermittent and an unrated consumer that "
               "shares its net are owed connection only")
 
 
 def _own_figure(flat, net, role, key, item, roles=None):
-    """One end's own figure before the net caps it. -> (rate, basis, stated, why): ``rate`` a
-    number, ``INF`` for an end with no bound of its own (an unrated source, port or chest), or
-    None for an end owed connection only (``basis`` then says why: ``ASK_IDLE``)."""
+    """One connection's own figure before the net caps it. -> (rate, basis, stated, why):
+    ``rate`` a number, ``INF`` for a connection with no bound of its own (an unrated source, port
+    or chest), or None for a connection owed connection only (``basis`` then says why:
+    ``ASK_IDLE``)."""
     inf = routemod.INF_RATE
     m = flat.machines.get(key)
     port = flat.ports.get(key)
     if (role, key, item) in net.intermittent:
-        return None, "intermittent", True, "written on the end"
+        return None, "intermittent", True, "written on the connection"
     if (role, key, item) in net.stated:
         return net.stated[(role, key, item)], "stated", True, ""
     if m is None:
@@ -1461,36 +1463,36 @@ def _own_figure(flat, net, role, key, item, roles=None):
 
 
 def asks(flat, cat, model=None) -> AskTable:
-    """One factory's ask table (SPEC part 5): a row for each end of each net and each item it
-    carries there, and a total for each net. Port ends and fluid ends are rows like any other.
+    """One factory's ask table (SPEC part 5): a row for each connection of each net and each item it
+    carries there, and a total for each net. Port connections and fluid connections are rows like any other.
     ``model`` is not read: the figures are at nominal speed, so no solved rate model enters
     (the argument is the one the 5.0 router's sizing passes).
 
     There is no mall rule (Rory 12-07): a mall's chest is a chest, and a designer who wants its
     links owed no rate writes ``intermittent`` on them.
 
-    **An end's own figure** (``AskRow.own``): what the designer wrote, ``REF rate=`` on the
+    **A connection's own figure** (``AskRow.own``): what the designer wrote, ``REF rate=`` on the
     net's line, else ``rate=`` on the port, else the chest's, lab's or pump's ``rate=``
     (``basis`` ``stated``); else the machine's need or make of the item at full speed with its
     modules and beacons, times ``duty=`` (``recipe``, SPEC A2: no utilisation, so a machine
-    whose supply is short or missing is asked as if it ran). An end with neither (a chest or a
+    whose supply is short or missing is asked as if it ran). A connection with neither (a chest or a
     source with no rate, a port with none) has no bound of its own.
 
     **P1** then gives ``rate``: a consumer's is the lesser of its own figure and what the net's
-    drivers supply; a driver's the lesser of its own and what the net's consumers need. An end
+    drivers supply; a driver's the lesser of its own and what the net's consumers need. A connection
     with no bound of its own takes the net's figure (``basis`` ``net``): a consumer alone on its
     net is owed the supply, a source supplies the need. The net's total is the lesser of supply
     and need. There is no split between consumers or between drivers.
 
     **Owed connection only** (``intermittent`` true, ``rate`` None; ``basis`` says which):
-    ``intermittent`` the designer wrote the word on the end; ``unrated`` a consumer with no figure that shares its net with
-    other consumers (SPEC A9, found as ``unrated-end``); ``idle`` an end with nothing to be owed
-    (duty 0, or every end across the net from it is owed connection only, or neither side of the
-    net has a bound: ``unrated-net``). The other ends' figures are worked with it not drawing.
+    ``intermittent`` the designer wrote the word on the connection; ``unrated`` a consumer with no figure that shares its net with
+    other consumers (SPEC A9, found as ``unrated-connection``); ``idle`` a connection with nothing to be owed
+    (duty 0, or every connection across the net from it is owed connection only, or neither side of the
+    net has a bound: ``unrated-net``). The other connections' figures are worked with it not drawing.
 
-    Findings: ``unrated-end`` (A9), ``unrated-net``."""
+    Findings: ``unrated-connection`` (A9), ``unrated-net``."""
     inf = routemod.INF_RATE
-    ends, found = [], []                # an end: [net, role, key, item, own, basis, stated, why]
+    connections, found = [], []      # a connection: [net, role, key, item, own, basis, stated, why]
     roles = {}
     for net in flat.nets.values():
         for role, keys in (("driver", net.drivers), ("consumer", net.consumers)):
@@ -1499,21 +1501,21 @@ def asks(flat, cat, model=None) -> AskTable:
     for name, net in flat.nets.items():
         for role, keys in (("driver", net.drivers), ("consumer", net.consumers)):
             for key, item in keys:
-                ends.append([name, role, key, item,
+                connections.append([name, role, key, item,
                              *_own_figure(flat, net, role, key, item, roles)])
-    # a conduit: an end with no bound of its own whose holder takes the item on one net and
+    # a conduit: a connection with no bound of its own whose holder takes the item on one net and
     # puts it on another (a port, a Buffer, a bus piece). What it can put on is what its other
     # net supplies it, and what it needs is what its other net needs of it.
     sides = {}
-    for e in ends:
+    for e in connections:
         if e[5] == "net":
             sides.setdefault((e[2], e[3]), {}).setdefault(e[1], []).append(e)
     conduits = {k: v for k, v in sides.items() if len(v) == 2}
 
     def totals():
-        """{(net, item): [supply, need]} over the ends that are owed a rate."""
+        """{(net, item): [supply, need]} over the connections that are owed a rate."""
         got = {}
-        for name, role, _key, item, own, *_rest in ends:
+        for name, role, _key, item, own, *_rest in connections:
             t = got.setdefault((name, item), [0.0, 0.0])
             if own is not None:
                 k = 0 if role == "driver" else 1
@@ -1530,7 +1532,7 @@ def asks(flat, cat, model=None) -> AskTable:
             for v in conduits.values():
                 live = [e for e in v["driver"] + v["consumer"] if e[5] == "net"]
                 if len(live) < len(v["driver"]) + len(v["consumer"]):
-                    continue                              # an end of it is owed connection only
+                    continue                              # a connection of it is owed connection only
                 up = [tot[(e[0], e[3])][0] for e in v["consumer"]]
                 down = [tot[(e[0], e[3])][1] for e in v["driver"]]
                 up = inf if any(x >= inf for x in up) else sum(up)
@@ -1545,15 +1547,15 @@ def asks(flat, cat, model=None) -> AskTable:
     while True:
         tot = settle()
         # A9: an unrated consumer that shares its net is reported and owed connection only;
-        # the ends that pass nothing on first, since a conduit's need may come from them
-        shared = [e for e in ends if e[1] == "consumer" and e[4] is not None and e[4] >= inf
-                  and sum(1 for o in ends if (o[0], o[1], o[3]) == (e[0], e[1], e[3])
+        # the connections that pass nothing on first, since a conduit's need may come from them
+        shared = [e for e in connections if e[1] == "consumer" and e[4] is not None and e[4] >= inf
+                  and sum(1 for o in connections if (o[0], o[1], o[3]) == (e[0], e[1], e[3])
                           and o[4] is not None) > 1]
         last = [e for e in shared if (e[2], e[3]) not in conduits]
         for e in last or shared:
             e[4:] = [None, "unrated", False, "no rate, and it shares the net with other consumers"]
             found.append(Check(
-                "unrated-end", f"net {e[0]}",
+                "unrated-connection", f"net {e[0]}",
                 f"{e[2]} takes {e[3]} with no rate and shares the net with other consumers: "
                 f"write rate= or intermittent on it (treated as intermittent)",
                 flat.nets[e[0]].line))
@@ -1561,16 +1563,16 @@ def asks(flat, cat, model=None) -> AskTable:
             break
     rows = []
     for name, net in flat.nets.items():
-        for item in dict.fromkeys(e[3] for e in ends if e[0] == name):
+        for item in dict.fromkeys(e[3] for e in connections if e[0] == name):
             supply, need = tot[(name, item)]
-            mine = [e for e in ends if (e[0], e[3]) == (name, item)]
+            mine = [e for e in connections if (e[0], e[3]) == (name, item)]
             why = ""
             if supply >= inf and need >= inf:
                 why = "neither side of the net states a rate"
                 found.append(Check(
                     "unrated-net", f"net {name}",
-                    f"{item}: no driver and no consumer has a rate, so no end has a figure: "
-                    f"write rate= on an end (its ends are treated as intermittent)", net.line))
+                    f"{item}: no driver and no consumer has a rate, so no connection has a figure: "
+                    f"write rate= on a connection (its connections are treated as intermittent)", net.line))
             elif not supply or not need:
                 why = ("no driver of the net is owed a rate" if not supply else
                        "no consumer of the net is owed a rate")
@@ -1586,7 +1588,7 @@ def asks(flat, cat, model=None) -> AskTable:
                     rows.append(AskRow(name, key, role, item, None, stated, True, lane, basis,
                                        kind, w, None))
                     continue
-                # P1 is the policy for an end with no stated rate; a stated figure stands
+                # P1 is the policy for a connection with no stated rate; a stated figure stands
                 rate = own if stated else min(own, supply if role == "consumer" else need)
                 # figures are rounded at the table's edge: a conduit's is a sum of float shares
                 # (10.00000000003638), and reports, hashes and comparisons read the table
@@ -1614,12 +1616,12 @@ def asks(flat, cat, model=None) -> AskTable:
         per = {item: tuple(None if v is None else round(v, ASK_DIGITS) for v in s)  # scan: a rate
                for item, s in per.items()}
         nets[name] = AskNet(name, supply, demand, min(known) if known else None, per)
-    lines = [f"{len(rows)} ends on {len(nets)} nets; "
+    lines = [f"{len(rows)} connections on {len(nets)} nets; "
              f"{sum(1 for r in rows if r.intermittent)} owed connection only"]
     for name, t in nets.items():
         lines.append(f"  net {name}: total "
                      + ("connection only" if t.total is None else f"{t.total:g}/s"))
-        lines += [f"    {r.role:<8} {r.end} {r.item}: "
+        lines += [f"    {r.role:<8} {r.connection} {r.item}: "
                   + (f"connection only ({r.why})" if r.rate is None else f"{r.rate:g}/s")
                   + f" ({r.basis})" + (f" lane {r.lane}" if r.lane else "")
                   for r in rows if r.net == name]
@@ -1641,10 +1643,10 @@ def _port_figures(flat, rows, tot, conduits):
         if inner is None or getattr(port, "rate", None) is not None \
                 or getattr(port, "intermittent", False):
             continue
-        for item in dict.fromkeys(r.item for r in rows if r.end == key):
+        for item in dict.fromkeys(r.item for r in rows if r.connection == key):
             if (key, item) not in conduits:
                 continue
-            mine = [r for r in rows if r.end == key and r.item == item and r.role == inner]
+            mine = [r for r in rows if r.connection == key and r.item == item and r.role == inner]
             if not mine or any(r.rate is None or r.stated for r in mine):
                 continue
             k = 1 if inner == "driver" else 0
@@ -1665,12 +1667,12 @@ def _port_figures(flat, rows, tot, conduits):
 
 
 def need_of(table):
-    """An ask table as the router's sizing reads it: {(net, end, "in" | "out"): items/s}, an
-    end's items summed, the rows with no figure left out."""
+    """An ask table as the router's sizing reads it: {(net, connection, "in" | "out"): items/s}, a
+    connection's items summed, the rows with no figure left out."""
     need = {}
     for r in table.rows:
         if r.rate is not None:
-            k = (r.net, r.end, "out" if r.role == "driver" else "in")
+            k = (r.net, r.connection, "out" if r.role == "driver" else "in")
             need[k] = need.get(k, 0.0) + r.rate
     return {k: round(v, ASK_DIGITS) for k, v in need.items()}  # scan: a rate
 
@@ -1686,11 +1688,11 @@ _NOT_ON_ROUTE = "the connection was not found on the route"
 @dataclass(frozen=True)
 class JudgeRow:
     """One row of the ask table as the layout carries it. ``asked`` is the row's ``rate`` (None:
-    owed connection only), ``got`` what the end carries with every end of its net at its
+    owed connection only), ``got`` what the connection carries with every connection of its net at its
     figure (None: the judge has no figure for it, ``why`` says which case), ``met`` whether
     ``got`` is ``ASK_TOLERANCE`` of ``asked`` (None where there is nothing to compare)."""
     net: str
-    end: str
+    connection: str
     role: str
     item: str
     asked: float | None
@@ -1758,11 +1760,11 @@ class Judged:
         return [r for r in self.rows if r.net == net]
 
 
-def _end_nodes(flat, lay, cat, lg, table):
+def _connection_nodes(flat, lay, cat, lg, table):
     """Behind the router's door: ``lay`` is the router's layout (``centres.Layout``), as the
     judge here and ``routed._port_nodes`` hold it.
 
-    {(net, end, role, item): [lane-graph node]} where each row of the table meets the
+    {(net, connection, role, item): [lane-graph node]} where each row of the table meets the
     layout: a holder its own node. A port is no entity: its row is put on the net's own belt
     at the edge, the last tile before it for a consumer row (``PortEdge.src``) and the first
     after it for a driver row (``PortEdge.dst``). A net between two ports whose frames touch
@@ -1780,28 +1782,28 @@ def _end_nodes(flat, lay, cat, lg, table):
     carried = routedmod.lane_nets(lay, lg) if edges else None
     crossing = {}
     for r in table.rows:
-        pe = edges.get(r.end) if r.kind == "port" else None
+        pe = edges.get(r.connection) if r.kind == "port" else None
         if pe is not None:
             crossing.setdefault((r.net, tuple(pe.src), tuple(pe.dst)), set()).add(r.role)
     out = {}
     for r in table.rows:
-        k = (r.net, r.end, r.role, r.item)
+        k = (r.net, r.connection, r.role, r.item)
         if r.kind != "port":
-            if (r.end, "") in lg.nodes:
-                out[k] = [(r.end, "")]
+            if (r.connection, "") in lg.nodes:
+                out[k] = [(r.connection, "")]
             else:
                 # a holder that is a belt (a bus's load or tap): its lanes, those that carry
-                # the net if any do (5.0 found bus ends had no node and were graded 0/s)
-                nodes = [(r.end, ln) for ln in ("L", "R") if (r.end, ln) in lg.nodes]
+                # the net if any do (5.0 found bus connections had no node and were graded 0/s)
+                nodes = [(r.connection, ln) for ln in ("L", "R") if (r.connection, ln) in lg.nodes]
                 if nodes:
                     if carried is None:
                         carried = routedmod.lane_nets(lay, lg)
                     out[k] = [n for n in nodes if r.net in carried.get(n, ())] or nodes
             continue
-        pe = edges.get(r.end)
+        pe = edges.get(r.connection)
         if pe is None or pe.fluid:
             continue
-        port = flat.ports[r.end]
+        port = flat.ports[r.connection]
         lanes = [ln for ln in ("L", "R") if not port.lane or port.lane == ln]
         if port.right is not None:
             lanes = [ln for ln, items in (("L", port.items), ("R", port.right))
@@ -1821,22 +1823,22 @@ def _port_lanes(lg, nodes, live):
     """{row key: {lane node: share}} of each port driver row on two lanes whose items come over
     the edge from the layout's own belts: the share of its figure each lane gets as the build
     carries it. Worked from one solve of the whole table with no capacities in which a port
-    that is both ends of a crossing (one net's consumer row, the next net's driver row) is no
-    end at all, so the items cross it on the lanes the belts, side-loads and hands upstream put
+    that is both connections of a crossing (one net's consumer row, the next net's driver row) is no
+    connection at all, so the items cross it on the lanes the belts, side-loads and hands upstream put
     them on. A port the solve sends nothing over (an outer port, fed from outside the layout)
     is absent: its lane is free and it keeps the equal parts."""
-    drives = {r.end for r in live if r.kind == "port" and r.role == "driver"}
-    takes = {r.end for r in live if r.kind == "port" and r.role == "consumer"}
+    drives = {r.connection for r in live if r.kind == "port" and r.role == "driver"}
+    takes = {r.connection for r in live if r.kind == "port" and r.role == "consumer"}
     crossing = drives & takes
-    asked = [r for r in live if r.kind == "port" and r.role == "driver" and r.end in crossing
-             and len(nodes[(r.net, r.end, r.role, r.item)]) > 1]
+    asked = [r for r in live if r.kind == "port" and r.role == "driver" and r.connection in crossing
+             and len(nodes[(r.net, r.connection, r.role, r.item)]) > 1]
     if not asked:
         return {}
-    rows = [r for r in live if not (r.kind == "port" and r.end in crossing)]
+    rows = [r for r in live if not (r.kind == "port" and r.connection in crossing)]
     _got, res = _ask_run(lg, nodes, rows, joint=False)
     out = {}
     for r in asked:
-        k = (r.net, r.end, r.role, r.item)
+        k = (r.net, r.connection, r.role, r.item)
         on = {n: res.required.get(n, {}).get(r.item, 0.0) for n in nodes[k]}
         tot = sum(on.values())
         if tot > 1e-9:
@@ -1868,7 +1870,7 @@ def _joint_graph(lg, joints):
 
 def _ask_run(lg, nodes, rows, lanes=None, joint=True):
     """The lane graph solved with ``rows`` of an ask table at their figures -> ({row key: what
-    the end carries}, the ``throughput.Result``). ``lanes``: ``_port_lanes``.
+    the connection carries}, the ``throughput.Result``). ``lanes``: ``_port_lanes``.
 
     A driver offers its figure over its lanes as the belts before it carry it
     (``_port_lanes``), else in equal parts. A consumer takes its figure: on one node there; on
@@ -1880,7 +1882,7 @@ def _ask_run(lg, nodes, rows, lanes=None, joint=True):
     it (``_table_required``; a larger requirement, which their layouts are laid to)."""
     supply, demand, joints = {}, {}, {}
     for r in rows:
-        k = (r.net, r.end, r.role, r.item)
+        k = (r.net, r.connection, r.role, r.item)
         at = nodes[k]
         if joint and r.role != "driver" and len(at) > 1:
             joints[k] = at
@@ -1897,12 +1899,12 @@ def _ask_run(lg, nodes, rows, lanes=None, joint=True):
     g, sinks = _joint_graph(lg, joints) if joints else (lg, {})
     for k, sid in sinks.items():
         t = demand.setdefault(sid, {})
-        rate = next(r.rate for r in rows if (r.net, r.end, r.role, r.item) == k)
+        rate = next(r.rate for r in rows if (r.net, r.connection, r.role, r.item) == k)
         t[k[3]] = t.get(k[3], 0.0) + rate
     res = tp.solve(g, supply=supply, demand=demand, machines={})
     got = {}
     for r in rows:
-        k = (r.net, r.end, r.role, r.item)
+        k = (r.net, r.connection, r.role, r.item)
         t = res.supplied if r.role == "driver" else res.delivered
         at = [sinks[k]] if k in sinks else nodes[k]
         v = sum(t.get(n, {}).get(r.item, 0.0) for n in at)
@@ -1917,17 +1919,17 @@ def _ask_plan(table, live):
     """How the rows of a table are run (``judge``, and the sizing of ``hands`` and ``tier``):
     -> (colour {net: k}, turns {net: [rows]}, apart [(rows of one run, the rows it tests)]).
 
-    Nets that share an end are run apart (a port's two nets meet on the same belt): the nets of
-    one colour run together. Where a side's figures sum to more than the net's total, each end
+    Nets that share a connection are run apart (a port's two nets meet on the same belt): the nets of
+    one colour run together. Where a side's figures sum to more than the net's total, each connection
     of that side is also run alone against the other side (``turns``, ``apart``)."""
-    colour, by_end = {}, {}
+    colour, by_connection = {}, {}
     for r in live:
-        by_end.setdefault(r.end, set()).add(r.net)
+        by_connection.setdefault(r.connection, set()).add(r.net)
     for name in table.nets:
         near = set()
         for r in live:
             if r.net == name:
-                near |= by_end[r.end]
+                near |= by_connection[r.connection]
         used = {colour[n] for n in near if n in colour}
         colour[name] = next(c for c in range(len(used) + 1) if c not in used)
     turns = {}
@@ -1954,9 +1956,9 @@ def _ask_plan(table, live):
 
 
 def table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
-    """What an ask table asks of every connector of a layout: the flows with every end at its
+    """What an ask table asks of every connector of a layout: the flows with every connection at its
     figure and no capacities, the most any run of the table puts through each (the nets
-    together, and each end alone where the judge tests it alone). -> (lane graph, a
+    together, and each connection alone where the judge tests it alone). -> (lane graph, a
     ``throughput.Result`` whose ``required`` and ``required_edge`` are those). It is what
     ``hands`` and ``tier`` size by, so the least hand or belt is the least that carries the
     figure the judge grades (SPEC A3, A8)."""
@@ -1966,9 +1968,9 @@ def table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
 def _table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
     """``table_required`` behind the router's door: ``layout`` is the router's."""
     lg = lanesmod.build(layout, cat, hand=hand, bulk_hand=bulk_hand)
-    nodes = _end_nodes(flat, layout, cat, lg, table)
+    nodes = _connection_nodes(flat, layout, cat, lg, table)
     live = [r for r in table.rows if r.rate is not None and not cat.is_fluid(r.item)
-            and (r.net, r.end, r.role, r.item) in nodes]
+            and (r.net, r.connection, r.role, r.item) in nodes]
     colour, _turns, apart = _ask_plan(table, live)
     lanes = _port_lanes(lg, nodes, live)
     runs = [[r for r in live if colour[r.net] == c] for c in sorted(set(colour.values()))]
@@ -2022,12 +2024,12 @@ def _pinned(flat, key):
 def _boxed_in(flat, layout, cat, name):
     """SPEC J3 (5.0.1, fuzz z3_43): why net ``name`` cannot be routed by the design's own
     placement -> (why, keys), or ("", ()). A hand works a holder from a tile beside it (or one
-    further, a long hand) and puts on or takes from the tile across: a pair of the net's ends is
+    further, a long hand) and puts on or takes from the tile across: a pair of the net's connections is
     joined only by a hand from one into the other, or by a belt both reach from a tile no placed
     entity holds and that lies in the factory's frame (nothing is built left of or above its
     corner, 0,0; room is assumed past its other edges, so the claim never rests on the router's
-    margin). A pair the net owes (each driver every consumer; an ``any`` net, each end some end
-    of the other side) with neither is boxed in. ``keys``: the ends shut in and the entities
+    margin). A pair the net owes (each driver every consumer; an ``any`` net, each connection some connection
+    of the other side) with neither is boxed in. ``keys``: the connections shut in and the entities
     that hold the tiles round them; the judge reads the net design-bound only when the player
     pinned every one of them (``_pinned``). Ends inside a sealed unit are not looked at."""
     net = flat.nets.get(name)
@@ -2110,7 +2112,7 @@ def _seed_in_way(flat, layout, cat, name, pairs, seeds):
     other cell is free ground, the toolkit's own route pieces included, and the ground past the
     layout's extent is open on every side. A route crosses free ground cell by cell or in one
     straight hop of up to ``_HOP`` cells (an underground of any tier, a long hand). A hand works
-    an end from a free tile beside it (or one further) onto the free tile across. A pair is
+    a connection from a free tile beside it (or one further) onto the free tile across. A pair is
     held apart by a seed when it is joined over the free ground with every seed piece lifted,
     and one seed cell, laid back alone, parts it: every path of the pair needs that cell (a cut
     cell between the two, or the only cell at a connection). Seed pieces of the net itself are
@@ -2144,7 +2146,7 @@ def _seed_in_way(flat, layout, cat, name, pairs, seeds):
         return x0 <= t[0] <= x1 and y0 <= t[1] <= y1
 
     def access(k, blocked):
-        # (the free tiles a hand of end k puts on or takes from, the keys it reaches straight)
+        # (the free tiles a hand of connection k puts on or takes from, the keys it reaches straight)
         e = layout.entities.get(k)
         if e is None or any(k.startswith(p + "/") for p in flat.sealed):
             return None
@@ -2253,23 +2255,23 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     ``one-lane``, ``fkcore.balance``): a connected net one of them names is short, with a class
     (``_mode_class``), and its reason says which mode failed.
 
-    **Leaking** (SPEC J1): an item of one net reaches another's end (``connect.connect``'s
-    leaks), or a lane at one of the net's ends carries an item the net does not carry, put
-    there by the lane trace (``lanes.foreign_ends``): the lane carries items the player did not
+    **Leaking** (SPEC J1): an item of one net reaches another's connection (``connect.connect``'s
+    leaks), or a lane at one of the net's connections carries an item the net does not carry, put
+    there by the lane trace (``lanes.foreign_connections``): the lane carries items the player did not
     put together. A leaking net counts as leaking in the verdict line.
 
     **Asks** (SPEC A1, A4, A7, A8): a capacity test of each net by itself. The flow solver
     (``fkcore.throughput``) runs over the layout's lane graph with every driver offering its
     row's figure and every consumer taking up to its; no machine ties a net to another, and a
-    port is an end of the net on each of its sides (it takes on the tile the items leave by
+    port is a connection of the net on each of its sides (it takes on the tile the items leave by
     and offers on the tile they arrive on), so a net is graded the same whatever stands beyond
-    its ends, alone or in place. An intermittent end offers and takes nothing.
+    its connections, alone or in place. An intermittent connection offers and takes nothing.
 
-    A net's asks are met (A4) when its consumers together carry its total and each end carries
+    A net's asks are met (A4) when its consumers together carry its total and each connection carries
     its figure. Where the consumers' figures sum to the total (and the drivers' likewise) one
     run shows both. Where a side's figures sum to more (P1 has no split: two consumers may each
-    be owed the whole supply), each end of that side is run alone against the whole other side.
-    An end is met at ``ASK_TOLERANCE`` of its figure. Fluid ends are graded by their pipes. A
+    be owed the whole supply), each connection of that side is run alone against the whole other side.
+    A connection is met at ``ASK_TOLERANCE`` of its figure. Fluid connections are graded by their pipes. A
     row with a figure that the layout has no lane node for (a holder not in it, a port with no
     belt at its edge, a machine ``connect.connect`` leaves out at place) carries nothing and is
     not met: "the connection was not found on the route" (SPEC J1, E1).
@@ -2280,7 +2282,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     at a tier the ``tier --allow`` word of ``capped`` leaves out is limited by that setting,
     5.0.28), or a fluid net with a pipe segment
     too long to move fluid without a pump ("needs a pump", SPEC N5). A net that does not
-    connect is design-bound when the player's placement boxes an end of it in and the player
+    connect is design-bound when the player's placement boxes a connection of it in and the player
     pinned every instance that does (``_boxed_in``, ``_pinned``; boxed in by what the toolkit
     placed, it is unresolved), or when a seed is in the way (``_seed_in_way``: a seed piece on
     a cell every path of a pair needs); else it is not routed. Else ``limited-by-setting`` when
@@ -2288,7 +2290,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     so no setting makes a shortfall design-bound.
 
     Findings, one for each net not complete: ``not-routed``, ``leak``, ``design-bound``,
-    ``limited-by-setting``, ``unresolved``; and ``left-out`` for each net with ends
+    ``limited-by-setting``, ``unresolved``; and ``left-out`` for each net with connections
     ``connect.connect`` leaves out (a machine of a standing instance with no entity)."""
     hand, bulk = (force.hand, force.bulk_hand) if force is not None else (1, 1)
     failed = dict(failed or {})
@@ -2298,10 +2300,10 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     clay = _in(layout, cat)
     rep = connect.connect(clay, cat, connect.endpoints(flat), ports_at)
     lg = lanesmod.build(clay, cat, hand=hand, bulk_hand=bulk)
-    nodes = _end_nodes(flat, clay, cat, lg, table)
+    nodes = _connection_nodes(flat, clay, cat, lg, table)
     tol = ASK_TOLERANCE
     live = [r for r in table.rows if r.rate is not None and not cat.is_fluid(r.item)
-            and (r.net, r.end, r.role, r.item) in nodes]
+            and (r.net, r.connection, r.role, r.item) in nodes]
 
     colour, turns, apart = _ask_plan(table, live)
     lanes = _port_lanes(lg, nodes, live)
@@ -2316,19 +2318,19 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
         got, res_a = _ask_run(lg, nodes, some, lanes)
         runs.append(res_a)
         for one in tested:
-            alone[(one.net, one.end, one.role, one.item)] = got[(one.net, one.end,
+            alone[(one.net, one.connection, one.role, one.item)] = got[(one.net, one.connection,
                                                                 one.role, one.item)]
-    # SPEC N4: a fluid end is graded by its pipes: a net whose pipes join its ends carries its
+    # SPEC N4: a fluid connection is graded by its pipes: a net whose pipes join its connections carries its
     # figure (a 2.0 pipe segment moves far more than any machine asks), one with a segment past
     # PIPE_EXTENT moves nothing (N5: it needs a pump), one not joined carries nothing
     too_long = {n for _keys, (x0, y0, x1, y1), ns in connect.pipe_runs(rep.graph)
                 if max(x1 - x0 + 1, y1 - y0 + 1) > connect.PIPE_EXTENT for n in ns}
-    # the ends connect.connect leaves out: a machine of an instance that stands, with no
+    # the connections connect.connect leaves out: a machine of an instance that stands, with no
     # entity of its own (left out at place)
     left = {n: set(x.left_out) for n, x in rep.nets.items() if getattr(x, "left_out", None)}
     rows = []
     for r in table.rows:
-        k = (r.net, r.end, r.role, r.item)
+        k = (r.net, r.connection, r.role, r.item)
         got, why = None, ""
         if cat.is_fluid(r.item):
             nr = rep.nets.get(r.net)
@@ -2338,7 +2340,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
             why = "a fluid: needs a pump" if r.net in too_long else "a fluid: by its pipes"
         elif k not in nodes:
             why = ("the layout has no belt at the port" if r.kind == "port"
-                   else "left out at place" if r.end in left.get(r.net, ())
+                   else "left out at place" if r.connection in left.get(r.net, ())
                    else "the layout does not hold it")
             if r.rate is not None:
                 # SPEC J1, E1: a figure owed at a connection the route does not reach is not
@@ -2358,22 +2360,22 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
             met = got >= bar * tol - 1e-9
             if not met and r.role == "driver" and k not in alone and r.net in turns \
                     and k in nodes:
-                met = None              # the consumers' side was run end by end, not this one
-        rows.append(JudgeRow(r.net, r.end, r.role, r.item, r.rate, got, met,
+                met = None              # the consumers' side was run connection by connection, not this one
+        rows.append(JudgeRow(r.net, r.connection, r.role, r.item, r.rate, got, met,
                              why or ("alone" if k in alone else "")))
     nets, found = {}, []
     carried = {}                # _caps_that_bind's lane_nets, worked once when asked
     leaks = {}
     for lk in rep.leaks:
         leaks.setdefault(lk.net, []).append(lk.text)
-    # SPEC J1: each end graded on what the lane trace (the physics, never a net= label) puts on
+    # SPEC J1: each connection graded on what the lane trace (the physics, never a net= label) puts on
     # the lanes it uses: a lane holding an item its net does not carry is a leak of that net (a
     # route the router did not lay: held, manual, seeded or patched; the router lays none)
     mixed = {}
-    for (n, end, role), (node, extra, _via) in sorted(lanesmod.foreign_ends(
+    for (n, connection, role), (node, extra, _via) in sorted(lanesmod.foreign_connections(
             clay, cat, flat, ports_at, nets=list(table.nets)).items()):
         mixed.setdefault(n, "a lane carries items the player did not put together: "
-                         + lanesmod.foreign_text(n, end, role, node, extra))
+                         + lanesmod.foreign_text(n, connection, role, node, extra))
     modes = _mode_findings(flat, rep.checks, table.nets)
     # SPEC N5: a pipe segment past the game's 320-tile extent moves no fluid; the designer places
     # pumps, so the net is design-bound, "needs a pump"
@@ -2389,7 +2391,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     for name, tot in table.nets.items():
         mine = [x for x in rows if x.net == name]
         cons = [r for r in live if r.net == name and r.role == "consumer"]
-        got = (sum(together[(r.net, r.end, r.role, r.item)] for r in cons) if cons else None)
+        got = (sum(together[(r.net, r.connection, r.role, r.item)] for r in cons) if cons else None)
         graded = sum(1 for r in table.of(name) if r.role == "consumer" and r.rate is not None)
         nr = rep.nets.get(name)
         status, cls, why = "complete", None, ""
@@ -2433,11 +2435,11 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
             elif short or total_short:
                 status = "short"
                 worst = min(short, key=lambda x: x.got / x.asked) if short else None
-                what = (f"{worst.end} {'gets' if worst.role == 'consumer' else 'puts on'} "
+                what = (f"{worst.connection} {'gets' if worst.role == 'consumer' else 'puts on'} "
                         f"{worst.got:.3g}/s of {worst.asked:.3g}/s {worst.item}"
                         + (" run alone" if worst.why == "alone" else "")
                         + (f" ({worst.why})" if worst.why.startswith(_NOT_ON_ROUTE) else "")
-                        + (f" ({len(short)} ends short)" if len(short) > 1 else "")
+                        + (f" ({len(short)} connections short)" if len(short) > 1 else "")
                         if worst else
                         f"its consumers carry {got:.3g}/s of {tot.total:.3g}/s together")
                 cls, why = _shortfall_class(tot, short, nodes, res, _caps_that_bind(
@@ -2464,7 +2466,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
             gone = sorted(left[name])
             found.append(Check("left-out", f"net {name}",
                                f"{', '.join(gone)} {'is' if len(gone) == 1 else 'are'} left out "
-                               "at place: an end of the net with no entity in the layout, its "
+                               "at place: a connection of the net with no entity in the layout, its "
                                "instance standing; the route does not reach it",
                                flat.nets[name].line))
     verdict = Verdict.of(nets.values())
@@ -2475,7 +2477,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     capped_by = sum(1 for r in table.rows if r.own is not None and r.rate is not None
                     and r.rate < r.own * tol)
     if capped_by:
-        lines.append(f"  {capped_by} end{'s are' if capped_by != 1 else ' is'} asked less than "
+        lines.append(f"  {capped_by} connection{'s are' if capped_by != 1 else ' is'} asked less than "
                      "its own figure: the other side of its net is the smaller (P1)")
     if only is not None:
         only = [only] if isinstance(only, str) else list(only)
@@ -2638,8 +2640,8 @@ def search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=No
     ``AskTable``, a ``Judged``, an ``Ends``, or a list of rows).
 
     - ``net``: a net's name. An entity is on a net when it is a carrier of it (its ``net``
-      attribute) or, with ``flat`` (the factory's netlist), an end of it.
-    - ``role``: ``driver`` | ``consumer`` (an end; of entities, with ``flat``) | ``carrier`` (a
+      attribute) or, with ``flat`` (the factory's netlist), a connection of it.
+    - ``role``: ``driver`` | ``consumer`` (a connection; of entities, with ``flat``) | ``carrier`` (a
       route piece: an entity laid for a net).
     - ``kind``: of an entity, its name or its catalog kind (``inserter``, ``transport-belt``;
       ``cat``); of a row, its ``kind`` (``holder`` | ``port``).
@@ -2661,16 +2663,16 @@ def search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=No
                 and (role is None or getattr(r, "role", None) == role)
                 and (kind is None or getattr(r, "kind", None) == kind)
                 and (area is None or cells.in_box(cells.box(*area), r.cell))]
-    ends = {}                                   # entity key -> {(net, role)}
+    connections = {}                            # entity key -> {(net, role)}
     if flat is not None:
         for name, n in flat.nets.items():
             for r, side in (("driver", n.drivers), ("consumer", n.consumers)):
                 for key, _item in side:
-                    ends.setdefault(key, set()).add((name, r))
+                    connections.setdefault(key, set()).add((name, r))
     out = []
     for e in ents.values():
         on = e.attrs.get("net")
-        mine = set(ends.get(e.key, ()))
+        mine = set(connections.get(e.key, ()))
         if on is not None:
             mine.add((on, "carrier"))
         if net is not None or role is not None:
@@ -2806,7 +2808,7 @@ def _shortfall_class(tot, short, nodes, res, capped, what, lg=None, cat=None, al
         sup = tot.items[x.item][0] if x.item in tot.items else tot.supply
         if x.role == "consumer" and sup is not None and sup < x.asked * tol - 1e-9:
             return "design-bound", (f"{what}: the net's drivers supply {sup:.3g}/s "
-                                    f"{x.item} and {x.end} asks {x.asked:.3g}/s")
+                                    f"{x.item} and {x.connection} asks {x.asked:.3g}/s")
     word, allowed = _tier_allowed(allow)
     # the top tier the catalog has (a catalog without Space Age has no turbo belt)
     top = next((t for i, t in reversed(list(enumerate(tiersmod.TIERS)))
@@ -2814,7 +2816,7 @@ def _shortfall_class(tot, short, nodes, res, capped, what, lg=None, cat=None, al
         if lg is not None and cat is not None else None
     by_tier = []
     for x in short:
-        at = nodes.get((x.net, x.end, x.role, x.item), [])
+        at = nodes.get((x.net, x.connection, x.role, x.item), [])
         if not at or at[0][1] not in ("L", "R"):
             continue
         cap = _port_cap_at(res, lg, cat, at, None)
@@ -2823,13 +2825,13 @@ def _shortfall_class(tot, short, nodes, res, capped, what, lg=None, cat=None, al
         lanes = f"{len(at)} lane{'s' if len(at) != 1 else ''}"
         most = _port_cap_at(res, lg, cat, at, top) if top else cap
         if most < x.asked * tol - 1e-9:
-            return "design-bound", (f"{what}: port {x.end} carries {cap:.3g}/s as laid "
+            return "design-bound", (f"{what}: port {x.connection} carries {cap:.3g}/s as laid "
                                     f"({lanes}" + (f", {most:.3g}/s at {top}" if top else "")
                                     + f") and is asked {x.asked:.3g}/s")
         need = next(t for t in tiersmod.TIERS[:tiersmod.TIERS.index(top) + 1]
                     if _port_cap_at(res, lg, cat, at, t) >= x.asked * tol - 1e-9)
         if word is not None and need not in allowed:
-            by_tier.append(f"port {x.end} carries {cap:.3g}/s as laid ({lanes}) and is asked "
+            by_tier.append(f"port {x.connection} carries {cap:.3g}/s as laid ({lanes}) and is asked "
                            f"{x.asked:.3g}/s, which its lanes carry at {need}")
     if by_tier:
         words = [word] + [c for c in capped if c != word]
@@ -2963,7 +2965,7 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
       a failed net; the belt nets have no group retry.)
 
     ``asks`` (SPEC A3): this factory's ask table (``asks``' result), which the router sizes
-    every end to; None: the router makes it with the same function. ``only`` (SPEC B9):
+    every connection to; None: the router makes it with the same function. ``only`` (SPEC B9):
     ``("unit", path)`` or ``("net", names)``, as ``route_unit`` and ``route_net`` pass it.
 
     ``net_settings`` {scope: ``routesettings.NetSettings``}: the settings each net is routed
@@ -3098,7 +3100,7 @@ def _flow_rungs(new, prev, changed, allow):
 
 def _named_machine_hands(factory, flat, lay, cat):
     """SPEC R4 for a single machine: ``inserter=`` on a machine that is not a row names the
-    hand at each of its ends. Its hands are taps the router lays; each short one becomes the
+    hand at each of its connections. Its hands are taps the router lays; each short one becomes the
     named inserter and is the design's from then on (the ``hands`` step leaves it). A long-handed
     one is the router's geometry (it reaches two tiles; renamed, it would reach nothing) and stays,
     with a ``named-hand`` finding. -> (layout, {key: (old, new)}, report lines, checks)."""
@@ -3121,7 +3123,7 @@ def _named_machine_hands(factory, flat, lay, cat):
         if node.kind != "inserter" or not k.startswith("~"):
             continue
         ends = {d for d, _v in g.succ.get(k, ())} | {a for a, outs in g.succ.items()
-                                                     for b, _v in outs if b == k}
+                                              for b, _v in outs if b == k}
         for path, (name, own) in want.items():
             if ends & own:
                 near[k] = (path, name)

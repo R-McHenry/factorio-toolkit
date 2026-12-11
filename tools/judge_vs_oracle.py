@@ -59,7 +59,7 @@ def load(entry, layout=None):
         from fkcore import elaborate as el
         flat = el.elaborate_file(design, cat, name=os.path.basename(entry), layout=lay)
     with open(os.path.join(entry, "asks.json"), encoding="utf-8") as fh:
-        ends = json.load(fh).get("ends", {})
+        ends = json.load(fh).get("connections", {})
     asks = {}
     for end, a in ends.items():
         if a.get("role") == "driver" and not a.get("stated"):
@@ -105,7 +105,7 @@ def port_solve(entry, flat, lay, cat):
     view, _ins, _outs = rates.open_ports(flat)
     model = rates.solve(view)
     flat._port_edges = edges
-    machines, supply, demand, _base = steps.routed_ends(view, lay, cat, model, lg)
+    machines, supply, demand, _base = steps.routed_connections(view, lay, cat, model, lg)
     at = {}
     for e in lay.entities.values():
         # the cell under the entity's middle, from its doubled centre
@@ -113,7 +113,7 @@ def port_solve(entry, flat, lay, cat):
         at.setdefault((cx2 // 2, cy2 // 2), e.key)
     lanes_of = {}
     for key, pe in edges.items():
-        if key not in entry.ends:
+        if key not in entry.connections:
             continue
         port = flat.ports[key]
         ent = at.get(tuple(pe.inside))
@@ -276,11 +276,11 @@ def walk(o, p, rr, end, role, ticks, records=None):
 
 def compare(entry, layout=None, ticks=3600, tol=tolerances.JUDGE, tiles=False):
     """-> (text, number of ends that differ, data): data is {"entry", "layout", "factorio",
-    "settled", "windows", "ends": [{end, role, item, asked, judge, game, differs}], "elements":
-    [{end, role, judge_end, game_end, element, kind, judge, game, why, ...}]}."""
+    "settled", "windows", "connections": [{connection, role, item, asked, judge, game, differs}], "elements":
+    [{connection, role, judge_connection, game_connection, element, kind, judge, game, why, ...}]}."""
     flat, lay, lay_path, asks, hands, stack, cat = load(entry, layout)
     E = ct.Entry(os.path.normpath(entry))
-    ports = any(end in (getattr(flat, "ports", {}) or {}) for end in E.ends)
+    ports = any(end in (getattr(flat, "ports", {}) or {}) for end in E.connections)
     judged = {r[0]: r for r in ct.judge_rows(E, flat, lay, cat)}
     if ports:
         plg, pres, lanes_of = port_solve(E, flat, lay, cat)
@@ -297,26 +297,26 @@ def compare(entry, layout=None, ticks=3600, tol=tolerances.JUDGE, tiles=False):
                      f"of {ticks} ticks")
         rows, oracle_end = [], {}
         for d in ct._named(list(m), m):
-            if d["end"] not in E.ends:
+            if d["connection"] not in E.connections:
                 continue                      # not an end of asks.json (a machine's own rows)
-            a = E.ends[d["end"]]
+            a = E.connections[d["connection"]]
             if d.get("item") not in (None, a.get("item")):
                 continue
             role = a.get("role")
-            jv = judged.get(d["end"], (None,) * 5)[4]
+            jv = judged.get(d["connection"], (None,) * 5)[4]
             if a.get("item") and cat.is_fluid(a["item"]):
                 jv = None                     # port_rows skips fluid ports: no figure, not 0
             if jv is not None and role == "consumer" and a.get("rate") is not None:
                 jv = min(jv, float(a["rate"]))      # an open sink's capacity, up to the ask
-            oracle_end[d["end"]] = d["oracle_end"]
-            rows.append((d["end"], role, a.get("item"), a.get("rate"), jv, d["got"]))
+            oracle_end[d["connection"]] = d["oracle_connection"]
+            rows.append((d["connection"], role, a.get("item"), a.get("rate"), jv, d["got"]))
         off = [x for x in rows if x[4] is not None and not _close(x[4], x[5], tol, floor)]
         none = [x for x in rows if x[4] is None]
         elements = []
         data = {"entry": os.path.basename(os.path.normpath(entry)),
                 "layout": os.path.relpath(lay_path, entry), "factorio": m.game,
                 "hands": m.hands, "settled": m.settled, "windows": m.windows,
-                "ends": [{"end": x[0], "role": x[1], "item": x[2], "asked": x[3],
+                "connections": [{"connection": x[0], "role": x[1], "item": x[2], "asked": x[3],
                           "judge": x[4], "game": x[5], "differs": x in off} for x in rows],
                 "elements": elements}
         if not off:
@@ -342,8 +342,8 @@ def compare(entry, layout=None, ticks=3600, tol=tolerances.JUDGE, tiles=False):
                 else:
                     lines.append("    not walked: a port design's own machine end")
                 for rec in recs:
-                    elements.append(dict({"end": end, "role": role, "judge_end": jv,
-                                          "game_end": got}, **rec))
+                    elements.append(dict({"connection": end, "role": role, "judge_connection": jv,
+                                          "game_connection": got}, **rec))
         if tiles and order:
             flows = o.flow(p, order, ticks, strict=False)
             lines.append("per tile (not determined for a net with many paths: judge and game may "

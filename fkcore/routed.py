@@ -888,7 +888,7 @@ def notes(r: Routed, factory=None):
 
 def _port_nodes(r, asks, cat):
     """{(net, port key, item): [lane-graph node]} where each consumer row of a module port
-    meets the layout, read as the judge reads it (``steps._end_nodes``: the belt before the
+    meets the layout, read as the judge reads it (``steps._connection_nodes``: the belt before the
     frame's edge, ``expand.port_edges``), or the hand standing there. {} without ``asks``."""
     if asks is None or cat is None or not r.flat.ports:
         return {}
@@ -896,22 +896,22 @@ def _port_nodes(r, asks, cat):
     rows = [x for x in asks.rows if x.kind == "port" and x.role == "consumer"]
     if not rows:
         return {}
-    found = stepsmod._end_nodes(r.flat, r.lay, cat, r.lg,
+    found = stepsmod._connection_nodes(r.flat, r.lay, cat, r.lg,
                                 stepsmod.AskTable(rows, {}, asks.basis))
     edges = getattr(r.flat, "_port_edges", None) or {}
     at = None
     out = {}
     for x in rows:
-        nodes = found.get((x.net, x.end, x.role, x.item))
-        if not nodes and x.end in edges and not edges[x.end].fluid:
+        nodes = found.get((x.net, x.connection, x.role, x.item))
+        if not nodes and x.connection in edges and not edges[x.connection].fluid:
             # a hand on the tile before the edge (fe_c1: an inserter, no belt): its own node
             if at is None:
                 at = {(int(float(e.x) // 1), int(float(e.y) // 1)): e.key
                       for e in r.lay.entities.values()}
-            ent = at.get(tuple(edges[x.end].src))
+            ent = at.get(tuple(edges[x.connection].src))
             nodes = [(ent, "")] if (ent, "") in r.lg.nodes else None
         if nodes:
-            out[(x.net, x.end, x.item)] = nodes
+            out[(x.net, x.connection, x.item)] = nodes
     return out
 
 

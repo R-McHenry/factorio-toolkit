@@ -9,7 +9,7 @@
    "total": 12.879
   }
  },
- "ends": {
+ "connections": {
   "bay_yelbay/out_a": {
    "role": "consumer",
    "net": "product",

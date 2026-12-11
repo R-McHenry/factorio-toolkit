@@ -9,7 +9,7 @@
    "total": 4.603
   }
  },
- "ends": {
+ "connections": {
   "redmod/r_a": {
    "role": "consumer",
    "net": "product",

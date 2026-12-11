@@ -48,7 +48,7 @@ def run_case(m, modes, warm, secs):
             raise oracle.OracleError(f"{m['case']}: {p.dark} entities without power")
         o.feed(p)
         for mode in modes:
-            for name, e in p.ends.items():
+            for name, e in p.connections.items():
                 if not e.open:
                     continue
                 if "driver" in e.roles:
@@ -102,7 +102,7 @@ def main(argv=None):
                 lines.append(line(name, router, mode, m, got[mode]))
                 print(lines[-1], flush=True)
                 detail.append(f"{name} {router} {mode}: " + ", ".join(
-                    f"{r.end.split('/')[0]} {r.got:.3f}/{r.asked:g}" for r in got[mode]
+                    f"{r.connection.split('/')[0]} {r.got:.3f}/{r.asked:g}" for r in got[mode]
                     if r.connected is not None))
             print(f"  ({time.time() - t0:.0f} s, boot {got['_boot']:.1f} s, "
                   f"Factorio {got['_version']})", flush=True)

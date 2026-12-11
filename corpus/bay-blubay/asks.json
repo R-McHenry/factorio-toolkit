@@ -9,7 +9,7 @@
    "total": 6.397
   }
  },
- "ends": {
+ "connections": {
   "bay_blubay/out_a": {
    "role": "consumer",
    "net": "product",

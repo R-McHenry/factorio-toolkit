@@ -33,7 +33,7 @@ class More(unittest.TestCase):
         o.supply(p, "~iron/b0.in", item="iron-plate")
         o.sink(p, "~iron/b9.out", cap=math.inf)
         rows = o.measure(p, 3600, warm=600)
-        got = {r.end: r.got for r in rows}
+        got = {r.connection: r.got for r in rows}
         self.assertEqual(got["~iron/b9.out"], 30.0)
 
     def test_machine_end_two_products(self):
@@ -44,7 +44,7 @@ class More(unittest.TestCase):
                     at=(0, 384))
         o.feed(p)
         rows = o.measure(p, 3600, warm=600)
-        got = {(r.end, r.item): r.got for r in rows}
+        got = {(r.connection, r.item): r.got for r in rows}
         one = 1 / 60
         self.assertAlmostEqual(got[("cell/m0", "copper-plate")], 1.0, delta=one)
         self.assertAlmostEqual(got[("cell/m0", "copper-cable")], 2.0, delta=2 * one)
@@ -59,21 +59,21 @@ class More(unittest.TestCase):
         o = self.o
         flat, lay = sealed_build("lubet", LUBET)
         p = o.place(lay, at=(192, 0), flat=flat)
-        self.assertEqual({k: (e.kind, e.role) for k, e in p.ends.items() if e.open},
+        self.assertEqual({k: (e.kind, e.role) for k, e in p.connections.items() if e.open},
                          {"lubet/hin": ("fluid", "driver"), "lubet/lout": ("fluid", "consumer")})
         o.feed(p, asks={"lubet/lout": 8})
         rows = o.measure(p, 3600, warm=1800)
-        got = {r.end: r.got for r in rows}
+        got = {r.connection: r.got for r in rows}
         print("\n" + rows.table())
         self.assertAlmostEqual(got["lubet/lout"], 8.0, delta=0.05)
         o.sink(p, "lubet/lout", cap=math.inf)
-        got = {r.end: r.got for r in o.measure(p, 3600, warm=600)}
+        got = {r.connection: r.got for r in o.measure(p, 3600, warm=600)}
         self.assertEqual((got["lubet/hin"], got["lubet/lout"]), (10.0, 10.0))
         o.supply(p, "lubet/hin", rate=5)
-        got = {r.end: r.got for r in o.measure(p, 3600, warm=600)}
+        got = {r.connection: r.got for r in o.measure(p, 3600, warm=600)}
         self.assertEqual((got["lubet/hin"], got["lubet/lout"]), (5.0, 5.0))
         o.sink(p, "lubet/lout", intermittent=True)
-        lout = [r for r in o.measure(p, 3600, warm=600) if r.end == "lubet/lout"][0]
+        lout = [r for r in o.measure(p, 3600, warm=600) if r.connection == "lubet/lout"][0]
         self.assertEqual((lout.asked, lout.connected, lout.intermittent), (None, True, True))
         self.assertLessEqual(lout.got, 1 / 60 + 1e-9)
 
@@ -90,13 +90,13 @@ class More(unittest.TestCase):
         o.sink(p, "~iron/b39.out", cap=math.inf)
         m = o.measure(p, 600, warm="settle", settle_n=1)
         self.assertEqual((m.settled, m.windows), (True, 5))
-        self.assertEqual([r.got for r in m if r.end == "~iron/b39.out"], [15.0])
+        self.assertEqual([r.got for r in m if r.connection == "~iron/b39.out"], [15.0])
         q = o.place(belt_line(n=40), at=(256, 8))
         o.supply(q, "~iron/b0.in", item="iron-plate")
         o.sink(q, "~iron/b39.out", cap=math.inf)
         m = o.measure(q, 600, warm="settle")
         self.assertEqual((m.settled, m.windows, m.ticks), (True, 9, 1800))
-        self.assertEqual([r.got for r in m if r.end == "~iron/b39.out"], [15.0])
+        self.assertEqual([r.got for r in m if r.connection == "~iron/b39.out"], [15.0])
         m = o.measure(p, 600, warm="settle", settle_max=600)
         self.assertEqual((m.windows, m.settled), (1, False))
 
@@ -120,7 +120,7 @@ class More(unittest.TestCase):
         del lay.entities["src/c0"].attrs["item"]
         p = o.place(lay, at=(256, 64))
         self.assertEqual(o.feed(p), {})
-        src = p.ends["src/c0"]
+        src = p.connections["src/c0"]
         self.assertEqual((src.open, src.why[:15]), (False, "no item known t"))
         q = o.place(two_arms(), at=(256, 72))
         for tail in ("~a/b0_0.in", "~a/b4_0.in"):
@@ -143,7 +143,7 @@ class More(unittest.TestCase):
         self.assertEqual(p.groups, {"pairt/pin": ["pairt/pin.left", "pairt/pin.right"]})
         o.feed(p, asks={"pairt/cout": 10})
         rows = o.measure(p, 3600, warm="settle")
-        got = {(r.end, r.item): r.got for r in rows}
+        got = {(r.connection, r.item): r.got for r in rows}
         plates, cables = got[("pairt/pin", "iron-plate")], got[("pairt/pin", "copper-cable")]
         self.assertGreater(plates, 0.3)
         self.assertAlmostEqual(cables / plates, 3.0, delta=0.15)
@@ -159,7 +159,7 @@ class More(unittest.TestCase):
                 ("multit/pin", "copper-cable"): 1.5}
         self.assertEqual(o.feed(p, asks=asks)["multit/pin"], "meter 2/s")
         rows = o.measure(p, 3600, asks=asks, warm="settle")
-        got = {(r.end, r.item): r.got for r in rows}
+        got = {(r.connection, r.item): r.got for r in rows}
         self.assertEqual((got[("multit/pin", "iron-plate")], got[("multit/pin", "copper-cable")],
                           got[("multit/cout", "electronic-circuit")]),
                          (0.5, 1.5, 0.5))    # scan: rates
@@ -173,14 +173,14 @@ class More(unittest.TestCase):
         o = self.o
         flat, lay = sealed_build("lubet", LUBET)
         p = o.place(lay, at=(384, 0))
-        self.assertEqual(p.ends["lubet/c/m0"].roles, {"driver", "consumer"})
-        loose = {k: e.role for k, e in p.ends.items() if e.kind == "fluid" and e.feedable}
+        self.assertEqual(p.connections["lubet/c/m0"].roles, {"driver", "consumer"})
+        loose = {k: e.role for k, e in p.connections.items() if e.kind == "fluid" and e.feedable}
         self.assertEqual(loose, {"~lubet/h/p4.s": "driver", "~lubet/l/p0.e": "consumer"})
         self.assertEqual(o.feed(p), {})
         o.supply(p, "~lubet/h/p4.s")
         o.sink(p, "~lubet/l/p0.e", cap=8)
         rows = o.measure(p, 3600, warm="settle")
-        got = {(r.end, r.item): r.got for r in rows}
+        got = {(r.connection, r.item): r.got for r in rows}
         self.assertAlmostEqual(got[("~lubet/l/p0.e", "lubricant")], 8.0, places=4)
         self.assertAlmostEqual(got[("lubet/c/m0", "lubricant")], 8.0, places=4)
         q = o.place(lay, at=(384, 64), flat=flat)
@@ -200,7 +200,7 @@ class More(unittest.TestCase):
         o.feed(p, asks={"prodt/gout": 10})
         rows = o.measure(p, 3600, warm="settle")
         print("\n" + rows.table())
-        got = {(r.end, r.item): r.got for r in rows}
+        got = {(r.connection, r.item): r.got for r in rows}
         plates, gears = got[("prodt/a/m0", "iron-plate")], got[("prodt/a/m0", "iron-gear-wheel")]
         self.assertAlmostEqual(gears / (plates / 2), 1.4, delta=0.02)    # scan: a rate
         self.assertAlmostEqual(plates, got[("prodt/pin", "iron-plate")], delta=0.05)
@@ -218,7 +218,7 @@ class Hands(unittest.TestCase):
                 o.feed(p)
                 o.sink(p, "~iron/b9.out", cap=math.inf)
                 rows = o.measure(p, 3600, warm=600)
-                out[ins] = ([r.got for r in rows if r.end == "~iron/b9.out"][0], rows.hands)
+                out[ins] = ([r.got for r in rows if r.connection == "~iron/b9.out"][0], rows.hands)
         return out
 
     def test_set_hands_measure_as_research(self):

@@ -1349,15 +1349,15 @@ class _P:
                 self.next()
                 ref.rate = float(self.rate())
                 if ref.rate <= 0:
-                    self.err(f"{ref} rate={ref.rate:g}: an end's rate is above zero; an end that "
-                             "is connected and owed no rate is `intermittent`", tok)
+                    self.err(f"{ref} rate={ref.rate:g}: a connection's rate is above zero; a "
+                             "connection that is joined and owed no rate is `intermittent`", tok)
             elif tok.text == "intermittent":
                 self.next()
                 ref.intermittent = True
             else:
                 break
         if ref.rate is not None and ref.intermittent:
-            self.err(f"{ref}: rate= says what the end is owed and intermittent that it is owed "
+            self.err(f"{ref}: rate= says what the connection is owed and intermittent that it is owed "
                      "none: write one of them")
         return ref
 
@@ -1443,7 +1443,7 @@ class _P:
                 self.err("limited \"\": say what limits the net, or write a bare limited", tok)
         if self.peek().kind == "word" and self.peek().text == "rate":
             # 5.0.26 (exp10): the bare "expected ':', got 'rate'" said nothing of where it goes
-            self.err(f"net {name} rate=: a net has no rate of its own; write rate= on an end "
+            self.err(f"net {name} rate=: a net has no rate of its own; write rate= on a connection "
                      f"(`net {name}: a -> b rate=2/s`), on a port, or as an assert "
                      "(`assert b.rate >= 2/s`)", self.peek())
         self.expect(":")
@@ -1455,7 +1455,7 @@ class _P:
         for stage in stages[1:-1]:
             for r in stage:
                 if r.rate is not None or r.intermittent:
-                    self.err(f"net {name}: {r} is a piece the net goes through, not an end: "
+                    self.err(f"net {name}: {r} is a piece the net goes through, not a connection: "
                              "rate= and intermittent go on the net's drivers and consumers")
         when = self.cond() if self.accept("when") else None
         regions = []

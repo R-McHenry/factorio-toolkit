@@ -190,7 +190,7 @@
   "AskRow": [
    "fields",
    "net",
-   "end",
+   "connection",
    "role",
    "item",
    "rate",
@@ -296,7 +296,7 @@
   "JudgeRow": [
    "fields",
    "net",
-   "end",
+   "connection",
    "role",
    "item",
    "asked",
@@ -437,7 +437,7 @@
    "args",
    "layout",
    "cat",
-   "ends",
+   "connections",
    "ports"
   ],
   "cover_power": [
@@ -497,7 +497,7 @@
    "previous",
    "blocked"
   ],
-  "foreign_ends": [
+  "foreign_connections": [
    "args",
    "layout",
    "cat",
@@ -677,7 +677,7 @@
    "unit",
    "settings"
   ],
-  "routed_ends": [
+  "routed_connections": [
    "args",
    "flat",
    "layout",

@@ -9,7 +9,7 @@
    "total": 2.99
   }
  },
- "ends": {
+ "connections": {
   "bluchain/blu": {
    "role": "consumer",
    "net": "product",

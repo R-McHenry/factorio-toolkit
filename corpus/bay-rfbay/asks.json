@@ -9,7 +9,7 @@
    "total": 1.74
   }
  },
- "ends": {
+ "connections": {
   "bay_rfbay/out_a": {
    "role": "consumer",
    "net": "product",

@@ -32,7 +32,7 @@ build's to judge. ``held`` and ``manual`` mean all of them and nothing added (th
 as they are and never rewrites them or deletes the file); ``seeded`` means the ``seed`` ones and
 the router completes the route; ``routed``, ``kept`` and ``patched`` mean keep what still serves.
 Whatever the status, the route step judges the route as it judges one it searched, and one that
-does not join the net's ends is reported and counted failed.
+does not join the net's connections is reported and counted failed.
 
 - ``sum``: a hash of the carriers, written by the route step (``stamp``). A file whose carriers
   no longer hash to it was edited by hand (``edited``), and the next build reads it whatever the

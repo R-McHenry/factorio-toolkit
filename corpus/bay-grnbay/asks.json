@@ -9,7 +9,7 @@
    "total": 15.025
   }
  },
- "ends": {
+ "connections": {
   "bay_grnbay/out_a": {
    "role": "consumer",
    "net": "product",
