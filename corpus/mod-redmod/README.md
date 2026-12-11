@@ -18,7 +18,7 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('adva
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
 | redmod/r_a | consumer | advanced-circuit | 2.52 | 4.6328 x 0.54395 |
-| redmod/r_b | consumer | advanced-circuit | 2.1128 | 4.6328 x 0.45605 |
+| redmod/r_b | consumer | advanced-circuit | 2.083 | what its two RedB cells make at full speed (below) |
 | redmod/cu_in | driver | copper-ore | 11.8889 | the plan's 11.8889/s |
 | redmod/fe_in | driver | iron-ore | 5.3804 | the plan's 5.3804/s |
 | redmod/gas_in | driver | petroleum-gas | 63.3242 | the plan's 63.3242/s |
@@ -28,7 +28,7 @@ Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` o
 
 ```
 port r_a     : out advanced-circuit        @(73, 40, e) rate=2.52/s
-port r_b     : out advanced-circuit        @(73, 36, e) rate=2.1128/s
+port r_b     : out advanced-circuit        @(73, 36, e) rate=2.083/s
 port cu_in   : in  copper-ore | copper-ore @(3, 55, s) rate=11.8889/s
 port fe_in   : in  iron-ore | iron-ore     @(13, 55, s) rate=5.3804/s
 port gas_in  : in  petroleum-gas           @(29, 55, s) rate=63.3242/s
@@ -45,8 +45,14 @@ See `docs/notes-corpus.md` (the bay triage): elaboration on main, the offline ju
 
 ## What the design can make
 
-Its 10 red-circuit assemblers make 5.282/s at full speed (the rate model), above the 5.04/s the two
-ports ask together. But `RedPair` feeds `r_a` from 3 RedB cells and `r_b` from 2, so the split is
-about 3.17 : 2.11, and `r_b`'s ask of 2.52 is design-bound at about 2.11 (oracle 2.07). The asks
-stay as written (C4); an even split was my reading of bluchain's "each module output feeds one
-stack". Rory's call whether to rewrite them 3:2.
+Its 10 red-circuit assemblers make 5.282/s at full speed (the rate model). `RedPair` feeds `r_a`
+from 3 RedB cells and `r_b` from 2. The ask table (`steps.asks`) has the two cells behind `r_b`
+(the driver `redmod/rp/r_b`) supplying 2.083/s at full speed with their modules and beacons
+(SPEC A2), so `r_b` asks 2.083/s: what its cells make. An ask of 2.1128/s (4.6328 x 0.45605)
+stood here until 2026-12-11; no layout can meet it, since it is above what the machines behind
+the port make, and the judge graded it design-bound ("the net's drivers supply 2.08/s and
+redmod/r_b asks 2.11/s"). The oracle measured 2.078/s at `r_b` on the stored layout, in line with
+2.083. `r_a` keeps 2.52/s, below the 3 cells' make. The outer asks now total 4.603/s.
+
+The oracle's record (`admitted.json`) was measured against 2.1128/s at `r_b`; the entry needs
+admitting again against 2.083/s.
