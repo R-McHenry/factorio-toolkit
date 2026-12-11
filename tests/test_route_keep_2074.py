@@ -91,7 +91,7 @@ class KeepTest(unittest.TestCase):
         first = self.route_of("plates")
         self.write("t.fk", ROWS.replace("@(30, 24)", "@(31, 24)"))
         route_txt, checks = self.build()
-        self.assertNotIn("its ends moved", route_txt)
+        self.assertNotIn("its connections moved", route_txt)
         self.assertRegex(route_txt, r"patched   plates: ")
         kept = len(first & self.route_of("plates"))
         self.assertGreaterEqual(kept, len(first) - 3, route_txt)  # the old end's few carriers
