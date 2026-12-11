@@ -159,8 +159,9 @@ Rails are not covered.
 - **N2.** A net is carried by route pieces: belts, undergrounds, splitters and inserters for
   items, pipes for fluid. An inserter is a route piece like a belt. A net whose flow is more
   than one lane carries takes as many lanes, and belts, as its flow needs.
-- **N3.** A net's reach mode (`reach`, `balance`, `any`) is a property the player writes. The
-  default is that every driver reaches every consumer.
+- **N3.** A net's reach mode is a property the player writes: `reach belt`, `reach lane`,
+  `balance belt`, `balance lane`, or `any`. The default is that every driver reaches every
+  consumer.
 - **N4.** Every promise in parts 5 to 8 holds for every net, whatever carries it. The player
   does not need to know which code laid a net.
 - **N5.** A fluid net is carried by pipes. The player places pumps. A fluid run too long to
@@ -207,15 +208,17 @@ Rails are not covered.
   error.
 - **J3.** A shortfall is reported in one of three classes.
   - **Design-bound**, only when a stated bound proves it: supply below the ask, a port
-    narrower than the ask, a seed in the way, or a missing pump.
+    narrower than the ask, a seed in the way, a missing pump, or placements the player wrote
+    that shut a connection in.
   - **Limited by setting**, when the player capped the toolkit's effort.
   - **Unresolved**, in every other case. It blames neither side.
 - **J4.** A setting never turns a shortfall into design-bound.
 - **J5.** Every build ends with one verdict line. It says **complete** (every net connected,
-  nothing leaking, every ask met) or **short**, with counts of nets not routed, design-bound,
-  limited by setting, and unresolved.
-- **J6.** The toolkit never stops a build on a finding. Only a broken invariant stops a build.
-  A build script may choose to stop on anything.
+  nothing leaking, every ask met) or **short**, with counts of nets not routed, leaking,
+  design-bound, limited by setting, and unresolved. A script that does not call the judge is
+  judged at the end.
+- **J6.** The toolkit never stops a build on a finding. Only source that cannot be read or a
+  broken invariant stops a build. A build script may choose to stop on anything.
 
 ## 7. What stands
 
@@ -228,7 +231,9 @@ Rails are not covered.
   same meaning.
   - **seed**: these pieces stand, and the toolkit completes the route around them.
   - **unroute**: discard the route.
-- **S5.** `hold` is a convenience that seeds a net's whole current route.
+- **S5.** `hold` marks a net's whole current route as the player's; `unhold` gives it back. A
+  held route is checked like seeds are: the toolkit completes it only when it does not
+  connect. `fk seeds` prints a route as `seed` lines for the source.
 - **S6.** A player who wants a net left entirely alone skips it in the build script.
 - **S7.** Patching a piece the toolkit laid seeds that piece.
 
@@ -270,8 +275,8 @@ Rails are not covered.
   decides on. The player applies each one.
 - **B5.** With no script, the toolkit runs its default build. That default is an ordinary
   shipped script, short enough to read and copy.
-- **B6.** `fk build` runs a script in the background, reports progress from every step, and
-  honours a stop request between steps and between nets.
+- **B6.** `fk build` runs a script, reports progress from every step, and honours a stop
+  request between steps and between nets. `--background` runs it in the background.
 
 **What it can call**
 
@@ -303,8 +308,9 @@ Rails are not covered.
   invariant or a misuse of the call.
 - **B17.** A step's result is saved when the step returns. A script that stops or fails loses
   nothing, and running it again resumes from what was saved.
-- **B18.** The functions and data shapes a script uses are part of this spec. Changing one is a
-  change to this file.
+- **B18.** The functions and data shapes a script uses are part of this spec. They are
+  listed in `tests\data\contract-surface.json` and described in `docs\STEP-DATA.md`; changing
+  one is a change to this spec.
 
 **The oracle**
 
@@ -336,16 +342,16 @@ Rails are not covered.
 
 ## 12. The corpus
 
-- **C1.** The router is finished when every design in the corpus routes at its asks, as the
-  judge grades it. The corpus is a benchmark.
+- **C1.** The corpus is a measure of the router: how many of its designs route complete, as
+  the judge grades them, and at which round.
 - **C2.** A design is admitted when its layout is built in the oracle's bare world, every
   consumer measures its ask within the oracle tolerance, and every intermittent connection is
   joined. An entry is the design and its layout. Reach modes, including balance, are checked by
   the judge's connection test and are not measured in the oracle.
 - **C3.** The supported game is Factorio 2.1. The corpus is measured again when that version
   changes.
-- **C4.** A design is never removed from the corpus, and its asks are never lowered, to make
-  the router pass.
+- **C4.** A corpus design, its asks or its rounds change only for a reason from the design,
+  written in the entry.
 - **C5.** The judge is accurate when its figure is within the judge tolerance of the oracle's,
   above or below. A larger gap is a fault in the judge or the lane physics, not in the design.
 - **C6.** The corpus is routed in a few rounds of increasing effort. A design passes at the
