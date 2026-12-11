@@ -63,6 +63,7 @@ from __future__ import annotations
 import dataclasses
 import hashlib
 import os
+import re
 import time
 
 from . import fkp
@@ -273,6 +274,49 @@ def pieces(texts, net="seed"):
     lay = fkp.loads("fkp 2 factory x\n" + "\n".join(
         f"e ~{net}/p{k} {p}" for k, p in enumerate(texts)) + "\n")
     return [lay.entities[f"~{net}/p{k}"] for k in range(len(texts))]
+
+
+_WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
+
+def piece_text(e, node=None):
+    """A carrier as a ``seed`` line names it, the way a net file writes it without its key:
+    ``'splitter 11,30 S'``, ``'underground-belt 4,5 E ug=in'``. ``node``: the layout node its
+    numbers are read in (default its own). The ``net=`` attribute is left out: a seed's pieces
+    carry the net the line names. ValueError for one whose text holds a double quote."""
+    if "net" in e.attrs:
+        e = dataclasses.replace(e, attrs={k: v for k, v in e.attrs.items() if k != "net"})
+    _e, _key, text = fkp.entity_line(e, node).split(" ", 2)
+    if '"' in text:
+        raise ValueError(f"{e.key}: {text} has a double quote, which a seed line cannot hold")
+    return text
+
+
+def seed_lines(net, ents, node=None):
+    """A route as source (SPEC S4): ``['seed NET "PIECE", "PIECE", ...']``, the line the
+    ``.fk`` grammar reads (``lang``: ``seed NET "PIECE", ...``), its pieces in key order. A
+    net name that is not one plain word (``mall/fe``, a lane pair ``A|B``) is quoted. ``ents``:
+    the net's carriers (``fkp.Entity``), their numbers read in ``node`` (a net file's
+    ``rec["lay"].node``, a layout's ``lay.node``; default each piece's own). [] when there are
+    none."""
+    ents = sorted(ents, key=lambda e: fkp.natural_key(e.key))
+    if not ents:
+        return []
+    name = net if _WORD.fullmatch(net) else f'"{net}"'
+    return [f"seed {name} " + ", ".join(f'"{piece_text(e, node)}"' for e in ents)]
+
+
+def route_source(rec):
+    """``seed_lines`` of a net file's record (``read_net``): a held or routed net's carriers as
+    the ``seed`` line that stands them in source."""
+    return seed_lines(rec["net"], rec["ents"], rec["lay"].node if rec.get("lay") else None)
+
+
+def route_source_of(lay, net):
+    """``seed_lines`` of the rows of ``net`` in layout ``lay``: its route pieces (keyed
+    ``~NET/...``), read in the layout's node."""
+    own = f"~{net}"
+    return seed_lines(net, [e for e in lay.entities.values() if e.owner == own], lay.node)
 
 
 def _piece(e):
