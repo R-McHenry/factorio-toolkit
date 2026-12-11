@@ -3,34 +3,43 @@
 ## The spec
 
 - `SPEC.md` is the one spec (12-10).
-- `WORK-PLAN.md` is the plan: the rework's boundary, keep or throw, and the order. Steps 1 and 2
-  are done; step 3 (the entity record) is on branch `cells-record`, not on `main`.
-- **Step 3, the entity record (12-10), on `cells-record`.** An entity is an origin cell and a
-  direction in its layout's node (`fkp.Entity.piece`); `.fkp` text is `fkp 2` and `fkp 1` is
+- `WORK-PLAN.md` is the plan: the rework's boundary, keep or throw, and the order. Steps 1 to 7
+  (the geometry change) are on branch `cells-record`, not on `main`.
+- **The geometry on cells (12-10 to 12-11), on `cells-record`.** An entity is an origin cell and
+  a direction in its layout's node (`fkp.Entity.piece`); `.fkp` text is `fkp 2` and `fkp 1` is
   refused, as are own, placements, terrain and net files in the old form. The router side
   holds game centres and open-sided boxes behind `fkcore\centres.py`; the cell side reaches it
-  through the door functions in `steps.py`. Commit `74042e15` holds the core, `d092eb2f` the sweep.
-  - Placement runs on `fkcore\transform.py`; `frames.py` is gone. An `inst` or `plot` line
-    names its origin cell (`origin x,y rot r`), a line placed `at` a corner is refused, and
-    `tools\fkp_origins.py` rewrote the 77 tracked `.fkp` files. `frames.json` and
-    `territories.json` carry `"form": 2` with closed boxes and runs, footprint files
-    `"fk_footprint": 2`; files without the mark are refused.
-  - Frame boxes are closed on the cell side (`Frame.box`, `expand.frame_of`, `placed_box`).
-    The router reads open-sided boxes and corner-placed instances through `centres.py`
-    (`frame_of`, `frame_shape_of`, `claim_shape_of`, `box_in`, `box_out`, `enter`).
-  - Tests: 11 of 289 modules fail, all failing before the change (`test_circuit_poles_order`,
-    `test_compact`, `test_compiled`, `test_contract`, `test_design`, `test_examples_docs`,
-    `test_flow`, `test_fluid_route`, `test_route_orders`, `test_steps_golden`, `test_width2`).
-  - Steps golden, before against after: 36,385 entity rows in 55 cases identical; the 3,183
-    `inst` and `plot` lines changed keyword, 90 of them (turned) their numbers.
-  - The stock estimate reads a turned module's ports through its placement now: the territory
+  through the door functions in `steps.py`.
+  - Placement runs on `fkcore\transform.py`; `frames.py` is gone. An `inst` or `plot` line and a
+    surface `place` line name an origin cell (`origin x,y rot r`); a line placed at a corner is
+    refused. `tools\fkp_origins.py` and `tools\surface_origins.py` rewrote the tracked files.
+    `frames.json` and `territories.json` carry `"form": 2`, footprint files
+    `"fk_footprint": 2`; a file without the mark is a build finding.
+  - Boxes are closed on the cell side: frames, plots, places, and the layout, compaction and
+    territory tools at every function boundary.
+  - Tests (12-11): 10 of 289 modules fail, all failing before the change: `test_compact`,
+    `test_compiled`, `test_contract`, `test_design`, `test_examples_docs`, `test_flow`,
+    `test_fluid_route`, `test_route_orders`, `test_width2`, `test_circuit_poles_order`. Nine are
+    router output against stored expectations or a seeded net that fails; `test_contract` is
+    the spec having no "Known gaps" section.
+  - `tests\golden\steps.json` is taken from this tree (12-11). Each conversion was compared
+    before against after over 55 build cases: no entity row moved.
+  - Isotropy suite (12-11): entities, boxes, frames and ports are the same at every rotation
+    in each design built. The cover, one design's routes and three designs' hulls differ under
+    a turn; the summary is line for line the one the tree before cells gives. The four
+    `iron-*` designs do not build (their source imports a missing `cells.fk`).
+  - `tools\cell_scan.py`: 92 files on `tools\cells_converted.txt`, no line listed, 173 marked.
+  - Still open-sided or on a corner: the router side; the native placer kernels and their
+    Python references (`fkroute.place`, `place_seeds`, `voronoi`), converted in
+    `layout.kernel_spec` and `territory._kernel_tspec`; the elaborator's `hints["at"]` and
+    `territories.json` `"at"`, corner hints turned into origins in `expand.corner_transform`,
+    `layout.hint_placement` and `root.plot_origin`; rails, held at whole game positions.
+  - The catalog's cell forms for fluid connections, drop cells and water cells go through the
+    entity's centre (`# scan: game boundary`).
+  - Stored layouts outside the tests' comparisons hold instance signatures from before cells;
+    untracked layouts under `games\*\out\` are in the old form and are refused until built.
+  - The stock estimate reads a turned module's ports through its placement: the territory
     example's estimate went from 23 to 22 belt tiles.
-  - Still on corners or half-open: the layout tools' `Spec.box` and `hints["at"]` (layout,
-    placer, compact, territory), the surface `place` line, and the router side.
-  - Stored layouts hold instance signatures from before cells, except the ones a test
-    compares; a build rewrites them (step 7).
-  - `tools\cell_scan.py` lists no line in `flow.py` or `steps.py` (22 marked `# scan:`);
-    `tools\cells_converted.txt` names 73 files. 34 other `fkcore` files have listed lines.
 - Notes on the run and play code (zone 3), its duplicates and what is removable:
   `C:\Users\Admin\zybo\factorio-design\assessment-20261210\RUN-PLAY-NOTES.md`.
 - **Step 2, the basis tightened (12-10).** `fkcore\transform.py` values are always in a node,
