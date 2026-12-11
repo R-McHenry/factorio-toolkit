@@ -1234,8 +1234,8 @@
      "nauvis.fkp": "4572687dbffb3537"
     },
     "verdicts": [
-     "busbase: verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)",
-     "verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)"
+     "busbase: verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
+     "verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
     ]
    },
    "fresh": {
@@ -1249,8 +1249,8 @@
      "nauvis.fkp": "4572687dbffb3537"
     },
     "verdicts": [
-     "busbase: verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)",
-     "verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)"
+     "busbase: verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
+     "verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
     ]
    },
    "second": {
@@ -1264,8 +1264,8 @@
      "nauvis.fkp": "4572687dbffb3537"
     },
     "verdicts": [
-     "busbase: verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)",
-     "verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)"
+     "busbase: verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
+     "verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
     ]
    }
   },
@@ -2097,8 +2097,8 @@
      "ribbon-bus.fkp": "c24af65e6e71a89a"
     },
     "verdicts": [
-     "ribbon-bus: verdict: short (60 nets: 0 not routed, 0 design-bound, 0 limited by setting, 2 unresolved)",
-     "verdict: short (60 nets: 0 not routed, 0 design-bound, 0 limited by setting, 2 unresolved)"
+     "ribbon-bus: verdict: complete (60 nets: every net connected, nothing leaking, every ask met)",
+     "verdict: complete (60 nets: every net connected, nothing leaking, every ask met)"
     ]
    },
    "fresh": {
@@ -2112,8 +2112,8 @@
      "ribbon-bus.fkp": "c24af65e6e71a89a"
     },
     "verdicts": [
-     "ribbon-bus: verdict: short (60 nets: 0 not routed, 0 design-bound, 0 limited by setting, 2 unresolved)",
-     "verdict: short (60 nets: 0 not routed, 0 design-bound, 0 limited by setting, 2 unresolved)"
+     "ribbon-bus: verdict: complete (60 nets: every net connected, nothing leaking, every ask met)",
+     "verdict: complete (60 nets: every net connected, nothing leaking, every ask met)"
     ]
    },
    "second": {
@@ -2127,8 +2127,8 @@
      "ribbon-bus.fkp": "c24af65e6e71a89a"
     },
     "verdicts": [
-     "ribbon-bus: verdict: short (60 nets: 0 not routed, 0 design-bound, 0 limited by setting, 2 unresolved)",
-     "verdict: short (60 nets: 0 not routed, 0 design-bound, 0 limited by setting, 2 unresolved)"
+     "ribbon-bus: verdict: complete (60 nets: every net connected, nothing leaking, every ask met)",
+     "verdict: complete (60 nets: every net connected, nothing leaking, every ask met)"
     ]
    }
   },
