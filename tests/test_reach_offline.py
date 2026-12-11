@@ -19,8 +19,8 @@ CAT = Catalog.load()
 
 
 def _placed(key, name, x, y, attrs=None, plot="f"):
-    return compose.Placed(f"nauvis:{plot}/{key}", name, float(x), float(y), 0, dict(attrs or {}),
-                          plot, ())
+    """A composed entity at its origin cell (x, y)."""
+    return compose.Placed(f"nauvis:{plot}/{key}", name, x, y, 0, dict(attrs or {}), plot, ())
 
 
 def _surface(*ents):
@@ -36,24 +36,24 @@ class CheckReachTest(unittest.TestCase):
 
     def test_the_designs_own_roboport_joins_and_widens_reach(self):
         s = _surface(_placed("r1", "roboport", 50, 0),
-                     _placed("near", "assembling-machine-1", 100.5, 0.5),
-                     _placed("far", "assembling-machine-1", 110.5, 0.5))
+                     _placed("near", "assembling-machine-1", 100, 0),
+                     _placed("far", "assembling-machine-1", 110, 0))
         lines, checks = robots.check_reach(s, self.STAND, CAT)
         self.assertIn("1 stand with power, 1 without; the design's own add 1", lines[0])
         far = [c for c in checks if c.code == "out-of-reach"]
         self.assertEqual(len(far), 1, [str(c) for c in checks])
         self.assertIn("1 of its 3 entities", far[0].msg)
-        self.assertIn("far (assembling-machine-1 110.5,0.5)", far[0].msg)
+        self.assertIn("far (assembling-machine-1 110,0)", far[0].msg)
 
     def test_an_unpowered_roboport_reaches_nothing(self):
-        s = _surface(_placed("a", "assembling-machine-1", -200.5, 0.5))
+        s = _surface(_placed("a", "assembling-machine-1", -201, 0))
         _lines, checks = robots.check_reach(s, self.STAND, CAT)
         self.assertEqual([c.code for c in checks], ["out-of-reach"])
 
     def test_a_gate_or_chest_outside_every_logistic_area(self):
-        s = _surface(_placed("box", "passive-provider-chest", 10.5, 0.5),
-                     _placed("gate", "inserter", 40.5, 0.5, {"logistic": "construction-robot<20"}),
-                     _placed("box2", "requester-chest", 30.5, 0.5))
+        s = _surface(_placed("box", "passive-provider-chest", 10, 0),
+                     _placed("gate", "inserter", 40, 0, {"logistic": "construction-robot<20"}),
+                     _placed("box2", "requester-chest", 30, 0))
         _lines, checks = robots.check_reach(s, self.STAND, CAT)
         bad = {c.where.split("/")[-1]: c.msg for c in checks
                if c.code in ("no-robots", "logistic-out-of-range")}
@@ -64,7 +64,7 @@ class CheckReachTest(unittest.TestCase):
         self.assertIn("robots will not serve it", bad["box2"])
 
     def test_dnp_entities_are_never_judged(self):
-        s = _surface(_placed("a", "assembling-machine-1", 300.5, 0.5, {"dnp": "1"}))
+        s = _surface(_placed("a", "assembling-machine-1", 300, 0, {"dnp": "1"}))
         _lines, checks = robots.check_reach(s, self.STAND, CAT)
         self.assertEqual(checks, [])
 
@@ -102,7 +102,7 @@ class ReachFlowTest(unittest.TestCase):
         self.assertIn(("floorplan", "out-of-reach"), codes)
         far = [c for s, c in ctx.checks if c.code == "out-of-reach"][0]
         self.assertIn("nauvis iron", far.where)
-        self.assertIn("iron/out/c0 (passive-provider-chest 72.5,46.5)", far.msg)  # past x 55
+        self.assertIn("iron/out/c0 (passive-provider-chest 72,46)", far.msg)  # past x 55
         self.assertIn("robots (offline, the roboports read-terrain --entities found at tick 7)",
                       self.read("floorplan.txt"))
         self.assertIn("stop_on out-of-reach", far.msg)

@@ -8,7 +8,7 @@ from unittest import mock
 
 from fkcore import connect, lanephys, lanes, lanesearch as ls, steiner
 from fkcore.catalog import Catalog
-from fkcore.fkp import Entity
+from fkcore.centres import Entity          # the router's rows: entities at game centres
 from fkcore.steiner import Grid
 
 CAT = Catalog.load()
@@ -19,7 +19,7 @@ _UG = {"input": "in", "output": "out"}
 
 
 def _ents(net, plan, count):
-    """steiner's plan entities as keyed fkp entities (route._carriers' keys)."""
+    """steiner's plan entities as keyed router rows (route._carriers' keys)."""
     out = []
     for p in plan:
         letter = {"transport-belt": "b", "underground-belt": "u", "splitter": "s"}.get(p["name"], "i")

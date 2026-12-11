@@ -210,7 +210,7 @@ class AgainstTheWorld(unittest.TestCase):
         on = [p for p in self.res.problems if p.startswith("WORLD tile")]
         self.assertEqual(len(on), 1, self.res.problems)
         self.assertIn("steel-chest 442 99", on[0])
-        self.assertIn("the world's wooden-chest at 442.5,99.5 (a ghost)", on[0])
+        self.assertIn("the world's wooden-chest at 442,99 (a ghost)", on[0])        # its cell
         self.assertTrue(any("tree-01 x1" in p for p in self.res.problems))
 
     def test_a_file_entity_that_stands_already_is_counted_not_reported(self):
@@ -228,7 +228,7 @@ class AgainstTheWorld(unittest.TestCase):
                          at=(439, 100))
         self.assertEqual(res.problems, [])
         res = hand.check("wooden-chest 2 2\n", CAT, world=WORLD, at=(439, 100))
-        self.assertIn("the world's centrifuge at 442.5,102.5", res.problems[0])   # world tiles
+        self.assertIn("the world's centrifuge at 442,102", res.problems[0])   # its origin cell
 
 
 def made(text):
@@ -448,13 +448,14 @@ class Eject(unittest.TestCase):
             ents, _size, o = literal.import_entities(path, "smelt", CAT)
             names = literal.names_of(path, ents)
 
-        def key(e, dx=0.0, dy=0.0):
-            return (e.name, float(e.x) + dx, float(e.y) + dy, e.dir or 0, e.attrs.get("recipe"),
+        def key(e, node, dx=0, dy=0):
+            x, y = e.xy(node)
+            return (e.name, x + dx, y + dy, e.d(node) or 0, e.attrs.get("recipe"),
                     (e.attrs.get("net") or "").split("/")[-1])
         # the Literal at @(4, 4) lays every entity where the instance's stood: a paste finds
-        # them all standing as written
-        self.assertEqual(sorted(key(e, o[0] + origin[0], o[1] + origin[1]) for e in ents),
-                         sorted(key(e) for e in mine))
+        # them all standing as written (each at its origin cell)
+        self.assertEqual(sorted(key(e, e.node, o[0] + origin[0], o[1] + origin[1]) for e in ents),
+                         sorted(key(e, lay.node) for e in mine))
         self.assertEqual(names["m0"], "smelt/stone-furnace0")
         self.assertIn("net=plates", text)
         self.assertEqual(hand.parse(text)[1], [])

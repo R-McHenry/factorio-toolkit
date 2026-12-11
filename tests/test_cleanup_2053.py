@@ -4,7 +4,7 @@ import json
 import os
 import unittest
 
-from fkcore import codec, connect, expand, fkp, lang, route
+from fkcore import centres, codec, connect, expand, fkp, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, elaborate_file
 
@@ -47,7 +47,7 @@ class AdvancedOilTest(unittest.TestCase):
     def test_it_routes(self):
         flat = flat_of(OIL)
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {})
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual({n for n, x in rep.nets.items() if x.status != "connected"}, set())
@@ -88,8 +88,8 @@ class ElectricFurnaceRowTest(unittest.TestCase):
 
     def test_three_tiles_a_furnace_and_no_fuel(self):
         flat, lay = self.layout()
-        xs = sorted(e.x for k, e in lay.entities.items() if e.name == "electric-furnace")
-        self.assertEqual([b - a for a, b in zip(xs, xs[1:])], [3.0] * 5)
+        xs = sorted(lay.xy(e)[0] for e in lay.entities.values() if e.name == "electric-furnace")
+        self.assertEqual([b - a for a, b in zip(xs, xs[1:])], [3] * 5)
         self.assertEqual(sorted(flat.machines["smelt/m0"].needs), ["iron-ore"])
 
     def test_modules_go_in_the_paste(self):
@@ -143,7 +143,7 @@ class FurnaceColumnTest(unittest.TestCase):
     def test_the_example_routes(self):
         flat = elaborate_file(os.path.join(EXAMPLES, "furnace-column.fk"), CAT)
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {})
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat), flat._port_edges)
         self.assertEqual({n for n, x in rep.nets.items() if x.status != "connected"}, set())

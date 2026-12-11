@@ -41,6 +41,7 @@ import os
 import re
 from dataclasses import dataclass, field
 
+from . import cells
 from . import facts as _facts
 from . import lang
 from . import snapshot
@@ -484,9 +485,9 @@ def _machine_hint(hints, size):
     at = hints.get("at")
     if at is None or "cell" not in hints or hints.get("machine"):
         return hints
-    from . import cells
     rot = int(at[2] or 0) if len(at) > 2 else 0
-    dx, dy = cells.turn(-(size[0] // 2), -(size[1] // 2), rot)
+    nb = cells.north_box(size)
+    dx, dy = cells.turn(nb[0], nb[1], rot)
     out = dict(hints, at=(at[0] + dx, at[1] + dy, rot), machine=True)
     if "written" in hints:
         w = hints["written"]
@@ -880,7 +881,7 @@ def _auto_gates(flat, cat):
                               if g["name"] == item)
                     rows.append((k, m.inst))
                     total += rate
-                    amount += max(math.ceil(GATE_SECONDS * rate - 1e-9), GATE_CRAFTS * per)
+                    amount += max(math.ceil(GATE_SECONDS * rate - 1e-9), GATE_CRAFTS * per)  # scan: an amount
         if not rows:
             flat.checks.append(Check("gate-auto", f"net {name}",
                                      f"when {cond}: no machine on its loop takes {item} by a "
@@ -1407,7 +1408,7 @@ def _literal_cut_checks(flat, bodies):
                 path = file if os.path.isabs(file) else os.path.join(d, file)
                 if os.path.exists(path):
                     try:
-                        rows_at[file] = {(r[0], literal._clean(r[1]), literal._clean(r[2]))
+                        rows_at[file] = {(r[0], r[1], r[2])     # name and origin cell
                                          for r in literal.read_entities(path)[0]}
                     except (literal.LiteralError, OSError, ValueError):
                         pass
@@ -1417,10 +1418,10 @@ def _literal_cut_checks(flat, bodies):
     def kept_elsewhere(n, x, y):
         for file, box in written:
             try:
-                x0, y0, x1, y1 = literal._box(box)
+                b = literal._box(box)
             except literal.LiteralError:
                 continue
-            if x0 <= math.floor(x) < x1 and y0 <= math.floor(y) < y1 and has(file, n, x, y):
+            if cells.in_box(b, (x, y)) and has(file, n, x, y):
                 return True
         return False
     said = {}
@@ -2337,9 +2338,9 @@ def _conn_want(flat, bus, keys):
         lo = b.x0
         if inst.size is not None and port is not None:
             k = port.pos
-            tx, ty = {"n": (w // 2 if k is None else k, 0), "s": (w // 2 if k is None else k, h - 1),
-                      "w": (0, h // 2 if k is None else k),
-                      "e": (w - 1, h // 2 if k is None else k)}[port.side]
+            mx = w // 2 if k is None else k            # scan: the middle cell of a side
+            my = h // 2 if k is None else k            # scan: the middle cell of a side
+            tx, ty = {"n": (mx, 0), "s": (mx, h - 1), "w": (0, my), "e": (w - 1, my)}[port.side]
             lo = frames.Tile(sx + tx, sy + ty, fr).in_(me).x
         got.append(int(lo))
     return min(got) if got else None
@@ -2361,7 +2362,7 @@ def _read_beacon_params():
     from . import facts
     row = facts.load()["entities"].get("beacon", {})
     # the game's profile is 1/sqrt(n) to 4 places (probed on the lab, 11-07)
-    prof = [round(1 / math.sqrt(n), 4) for n in range(1, 201)]
+    prof = [round(1 / math.sqrt(n), 4) for n in range(1, 201)]  # scan: a profile
     return (float(row.get("distribution_effectivity", 1.5)),
             float(row.get("supply_area_distance", 3)), prof)
 
@@ -2515,11 +2516,11 @@ def _beacons(flat, cat):
             unrolled = {i: r * f for i, r in before.items()}
             total = own_q + qb
             m.extra["unrolled"] = unrolled
-            m.extra["quality_effect"] = round(total, 6)
+            m.extra["quality_effect"] = round(total, 6)  # scan: a rate
             m.makes = templates.roll_makes(unrolled, total, cat.is_fluid)
         elif m.extra.get("unrolled"):
             m.extra["unrolled"] = {i: r * f for i, r in before.items()}
-        flat.beacons[key] = (len(got), round(bonus, 4), how)
+        flat.beacons[key] = (len(got), round(bonus, 4), how)  # scan: a rate
 
 
 def _entity_effects(proto):
@@ -2985,7 +2986,7 @@ def _resolve_lanes(flat, cat):
                 w = flat.nets[name].width
                 raise ElabError(src, ln.line, f"lanes {ln.left} | {ln.right}: net {short} is "
                                 + ("width 2, both lanes of its belt, so it shares a belt with none"
-                                   if w == 2 else f"width {w}, a ribbon of {w // 2} belts, so it "
+                                   if w == 2 else f"width {w}, a ribbon of {w // 2} belts, so it "  # scan: a count
                                    "shares a belt with none"))
             if name in flat.lane_of:
                 raise ElabError(src, ln.line, f"lanes {ln.left} | {ln.right}: net {short} "
@@ -3168,7 +3169,7 @@ def _width_checks(flat, cat):
             continue
         if net.width > 2:
             # 2.1: a wide net is width/2 belts side by side, its drivers and consumers dealt out
-            belts = net.width // 2
+            belts = net.width // 2  # scan: a count
             for side, ends in (("drivers", net.drivers), ("consumers", net.consumers)):
                 have = len({flat.machines[k].inst if k in flat.machines else k
                             for k, _i in ends})
@@ -3295,7 +3296,7 @@ def _row_cells(flat):
             if len(packs) == 2:
                 ins = "|".join(packs)
             how = how.replace("packs=A|B", "packs={ins}")
-        text = how.format(n=n, half=(n + 1) // 2, quarter=(n + 3) // 4, plate=plate, ore=ore,
+        text = how.format(n=n, half=(n + 1) // 2, quarter=(n + 3) // 4, plate=plate, ore=ore,  # scan: a count
                           recipe=recipe, out=out_item, ins=ins)
         out.append(Check("row-cell", path,
                          f"a new {kind} could be {text}, a Stack of the library's {cell} "

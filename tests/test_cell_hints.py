@@ -9,7 +9,7 @@ promise.
 import unittest
 
 from fkcore import cells as C
-from fkcore import expand, fkp, lang
+from fkcore import expand, lang
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -27,7 +27,7 @@ def laid(src):
 
 def tiles(lay, owner):
     return sorted(t for k, e in lay.entities.items() if k.startswith(owner + "/")
-                  for t in fkp.tiles_of(CAT, e))
+                  for t in lay.cells(CAT, e))
 
 
 def box(x0, y0, x1, y1):

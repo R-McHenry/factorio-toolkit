@@ -9,10 +9,18 @@ requester's requests, a storage chest's filter; a pole's network; a drill's ore;
 (``ghost NAME``) with what its insert plan asks for; an order to take it up (``DECON``); items
 robots are bringing (``coming``). ``--count`` folds the lines into a census (name, recipe or ore,
 state: how many), ``--ghosts`` counts the ghosts by name against the network's stock. Reads only.
+
+An area is a box of cells, its first and last cells; the game gets it as its area
+(``link.game_area``). The read's rows hold the game's positions; the lines say cells: an
+entity's origin cell (``scene.cell_of_thing``), and the cell under a point (a hand's pickup and
+drop, an open fluid connection, a tap).
 """
 
 import json
 import os
+
+from . import cells
+from . import scene
 
 #: never listed: the ground, the air, and what has no state of its own
 SKIP_TYPES = ("resource", "tree", "simple-entity", "cliff", "fish", "corpse", "character-corpse",
@@ -34,13 +42,15 @@ def _lua_list(values):
 
 
 def lua_read(surface, force, area, tag, names=(), types=(), light=False, taps=False):
-    """Lua that reads the force's entities in ``area`` (x0, y0, x1, y1; None: the whole surface)
+    """Lua that reads the force's entities in ``area`` (a box of cells; None: the whole surface)
     into ``fk5/<tag>.json`` as ``{tick, rows, stock}`` and replies with the row count. ``light``
     leaves contents out (the census). ``names`` / ``types`` keep those only (a ghost by what it
     will be); each word matches a name or a type, since the run asked ``--type oil-refinery,
     chemical-plant`` and got nothing (both are assembling-machines). ``stock``: the network's count of every item a listed ghost needs."""
-    where = "" if area is None else (
-        f"area = {{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}, ")
+    from .link import game_area
+    ga = None if area is None else game_area(area)
+    where = "" if ga is None else (
+        f"area = {{{{{ga[0]}, {ga[1]}}}, {{{ga[2]}, {ga[3]}}}}}, ")
     return f"""
 local s, f = game.get_surface({_q(surface)}), game.forces[{_q(force)}]
 if not s or not f then rcon.print('no surface or force') return end
@@ -73,7 +83,7 @@ for _, e in pairs(s.find_entities_filtered{{{where}force = f}}) do
   local n = ghost and e.ghost_name or e.name
   local tt = ghost and e.ghost_type or t
   if not skip[t] and (not any_n or want_n[n] or want_n[tt]) and (not any_t or want_t[tt] or want_t[n]) then
-    local row = {{n = n, t = tt, x = e.position.x, y = e.position.y}}
+    local row = {{n = n, t = tt, x = e.position.x, y = e.position.y, d = e.direction}}
     if ghost then row.g = true end
     if e.to_be_deconstructed() then row.dec = true end
     local ok, v = pcall(function() return e.status end)
@@ -106,7 +116,6 @@ for _, e in pairs(s.find_entities_filtered{{{where}force = f}}) do
         row.out = add(nil, e.get_inventory(I.crafter_output or I.assembling_machine_output))
         row.mod = add(nil, e.get_inventory(I.crafter_modules or I.assembling_machine_modules))
       elseif BELT[tt] then
-        row.d = e.direction
         local ln = {{}}
         for i = 1, e.get_max_transport_line_index() do ln[i] = add(nil, e.get_transport_line(i)) or {{}} end
         row.ln = ln
@@ -241,17 +250,19 @@ def read(r, surface, force, area, names=(), types=(), light=False, tag="inspect"
 
 
 def lua_room(surface, force, area, w, h, step, tag):
-    """Lua for ``--room WxH``: every ``step`` tiles in ``area``, a WxH rectangle with nothing on it
-    (ore is no obstacle; trees, rocks, cliffs, water and ghosts are), whether a powered
-    roboport's construction area holds all of it, and the nearest pole of the force. -> file
-    ``{tick, rooms: [[x0, y0, reach, px, py, dist]]}``, distinct rooms (none overlapping one
-    listed before), nearest the area's middle first."""
-    x0, y0, x1, y1 = area
+    """Lua for ``--room WxH``: every ``step`` tiles in ``area`` (a box of cells), a WxH rectangle
+    with nothing on it (ore is no obstacle; trees, rocks, cliffs, water and ghosts are), whether
+    a powered roboport's construction area holds all of it, and the nearest pole of the force.
+    -> file ``{tick, rooms: [[x0, y0, reach, px, py, dist, pole]]}`` (the room's first cell, the
+    pole's game position and name), distinct rooms (none overlapping one listed before), nearest
+    the area's middle first."""
+    from .link import game_area
+    x0, y0, x1, y1 = game_area(area)
     return f"""
 local s, f = game.get_surface({_q(surface)}), game.forces[{_q(force)}]
 if not s or not f then rcon.print('no surface or force') return end
 local W, H, STEP = {int(w)}, {int(h)}, {int(step)}
-local mx, my = {(x0 + x1) / 2}, {(y0 + y1) / 2}
+local mx, my = ({x0} + {x1}) / 2, ({y0} + {y1}) / 2
 local ports = {{}}
 for _, r in pairs(s.find_entities_filtered{{type = 'roboport', force = f, area = {{{{{x0} - 60, {y0} - 60}}, {{{x1} + 60, {y1} + 60}}}}}}) do
   local c = r.logistic_cell
@@ -284,7 +295,7 @@ for _, c in pairs(cand) do
     local pole = s.find_entities_filtered{{type = 'electric-pole', force = f, position = {{cx, cy}}, radius = W + H + 12, limit = 30}}
     local best, bd = nil, 1e9
     for _, p in pairs(pole) do local dd = math.abs(p.position.x - cx) + math.abs(p.position.y - cy) if dd < bd then best, bd = p, dd end end
-    rooms[#rooms + 1] = {{c[1], c[2], c[3], best and best.position.x or false, best and best.position.y or false, best and bd or false}}
+    rooms[#rooms + 1] = {{c[1], c[2], c[3], best and best.position.x or false, best and best.position.y or false, best and bd or false, best and best.name or false}}
     if #rooms >= 40 then break end
   end
 end
@@ -300,16 +311,21 @@ def room(r, surface, force, area, w, h, step=2, tag="room"):
                             keep=False)
 
 
-def room_lines(dump, area, w, h, limit=12):
+def room_lines(dump, area, w, h, limit=12, *, cat):
+    """``--room``'s lines: each room by its first and last cells, the nearest pole by its
+    origin cell and its distance from the room's middle."""
     rooms = _list(dump.get("rooms"))
     head = (f"room {w}x{h} in {_xy(area[0], area[1])} to {_xy(area[2], area[3])}: "
             f"{len(rooms)} distinct{' (first 40)' if len(rooms) >= 40 else ''}")
     out = [head]
     for rm in rooms[:limit]:
-        x, y, reach, px, py, d = _list(rm)
-        out.append(f"  {_xy(x, y)} to {_xy(x + w, y + h)}  "
+        x, y, reach, px, py, d, pole = _list(rm)
+        x, y = cells.cell_of(x, y)
+        where = (f"  pole {_xy(*scene.cell_of_thing(cat, pole, px, py, None))} ({_n(d)} tiles)"
+                 if px is not False else "  no pole near")
+        out.append(f"  {_xy(x, y)} to {_xy(x + w - 1, y + h - 1)}  "
                    + ("roboport reaches it" if reach else "NO roboport reaches all of it")
-                   + (f"  pole {_xy(px, py)} ({_n(d)} tiles)" if px is not False else "  no pole near"))
+                   + where)
     if not rooms:
         out.append("  none: nothing that size is free there (ore is no obstacle; trees, rocks, "
                    "water, cliffs and ghosts are)")
@@ -322,17 +338,29 @@ DIRS = {0: "north", 4: "east", 8: "south", 12: "west", 2: "northeast", 6: "south
 
 
 def _n(v):
-    return f"{round(v, 2):g}" if isinstance(v, (int, float)) else str(v)
+    """A count or a distance as printed."""
+    return f"{round(v, 2):g}" if isinstance(v, (int, float)) else str(v)    # scan: not a position
 
 
 def _xy(x, y):
-    return f"{_n(x)},{_n(y)}"
+    """A cell as printed: two whole numbers."""
+    return f"{int(x)},{int(y)}"
+
+
+def _at(row, cat):
+    """A read row's cell: the entity's origin cell (the game boundary)."""
+    return scene.cell_of_thing(cat, row["n"], row["x"], row["y"], row.get("d"))
+
+
+def _pt(p):
+    """The cell under a game point [x, y] (a hand's pickup or drop, a connection, a tap)."""
+    return _xy(*cells.cell_of(*p))
 
 
 def _items(d):
     if not d or not isinstance(d, dict):
         return ""
-    return " ".join(f"{k}={_n(round(v, 1) if isinstance(v, float) else v)}"
+    return " ".join(f"{k}={_n(round(v, 1) if isinstance(v, float) else v)}"      # scan: an amount
                     for k, v in sorted(d.items(), key=lambda kv: (-kv[1], kv[0])))
 
 
@@ -343,9 +371,9 @@ def _list(v):
     return list(v or [])
 
 
-def line(row):
-    """One entity as a line: ``NAME @X,Y [recipe] state | parts``."""
-    head = ("ghost " if row.get("g") else "") + f"{row['n']} @{_xy(row['x'], row['y'])}"
+def line(row, cat):
+    """One entity as a line: ``NAME @X,Y [recipe] state | parts``, X,Y its origin cell."""
+    head = ("ghost " if row.get("g") else "") + f"{row['n']} @{_xy(*_at(row, cat))}"
     if row.get("rc"):
         head += f" [{row['rc']}]"
     if row.get("st"):
@@ -373,7 +401,7 @@ def line(row):
     if row["t"] == "inserter" and "pk" in row:
         pk, dp = _list(row["pk"]), _list(row["dp"])
         parts.append((f"holds {row['hs']} " if row.get("hs") else "")
-                     + f"{_xy(*pk)} -> {_xy(*dp)}")
+                     + f"{_pt(pk)} -> {_pt(dp)}")
         if row.get("flt"):
             parts.append("filters " + ",".join(_list(row["flt"])))
     if row.get("net") is not None:
@@ -390,33 +418,35 @@ def line(row):
         parts.append(f"fluid {_items(row['fl'])}")
     if row.get("open"):
         parts.append("unconnected " + " ".join(
-            f"box{_list(o)[0]} {_list(o)[1]} to {_xy(_list(o)[2], _list(o)[3])}"
+            f"box{_list(o)[0]} {_list(o)[1]} to {_pt(_list(o)[2:4])}"
             for o in _list(row["open"])))
     if row.get("rq"):
         parts.append(f"coming {_items(row['rq'])}")
     if row.get("taps"):
         parts.append("taps " + " ".join(
-            f"{_list(t)[0]} hand {_xy(_list(t)[1], _list(t)[2])} chest {_xy(_list(t)[3], _list(t)[4])}"
+            f"{_list(t)[0]} hand {_pt(_list(t)[1:3])} chest {_pt(_list(t)[3:5])}"
             for t in _list(row["taps"])))
     return head + (" | " + " | ".join(parts) if parts else "")
 
 
-def census(rows):
+def census(rows, cat):
     """``--count``: rows folded by name and recipe (or ore) -> one line each, most first, with
-    the group's middle and its states (exp10: the player wrote makers.lua for this view)."""
+    the group's middle cell (the mean of its origin cells, floored) and its states (exp10: the
+    player wrote makers.lua for this view)."""
     c = {}
     for row in rows:
         k = ("ghost " if row.get("g") else "") + row["n"] + (f" [{row['rc']}]" if row.get("rc") else "")
-        g = c.setdefault(k, {"n": 0, "x": 0.0, "y": 0.0, "st": {}})
+        g = c.setdefault(k, {"n": 0, "x": 0, "y": 0, "st": {}})
+        x, y = _at(row, cat)
         g["n"] += 1
-        g["x"] += row.get("x", 0)
-        g["y"] += row.get("y", 0)
+        g["x"] += x
+        g["y"] += y
         if row.get("st"):
             g["st"][row["st"]] = g["st"].get(row["st"], 0) + 1
     out = []
     for k, g in sorted(c.items(), key=lambda kv: (-kv[1]["n"], kv[0])):
         st = ", ".join(f"{s} {v}" for s, v in sorted(g["st"].items(), key=lambda sv: (-sv[1], sv[0])))
-        out.append(f"{g['n']:6d}  {k}  around {g['x'] / g['n']:.0f},{g['y'] / g['n']:.0f}"
+        out.append(f"{g['n']:6d}  {k}  around {g['x'] // g['n']},{g['y'] // g['n']}"
                    + (f"  {st}" if st else ""))
     return out
 
@@ -442,7 +472,8 @@ def carrying(rows, items):
     return [r for r in rows if "ln" in r and any(want & set(c or {}) for c in _list(r["ln"]))]
 
 
-def lines(dump, area, count=False, only_ghosts=False, limit=150, carry=()):
+def lines(dump, area, count=False, only_ghosts=False, limit=150, carry=(), *, cat):
+    """``fk inspect``'s lines of a read of ``area`` (a box of cells, or None)."""
     rows = _list(dump.get("rows"))
     if carry:
         rows = carrying(rows, carry)
@@ -453,9 +484,9 @@ def lines(dump, area, count=False, only_ghosts=False, limit=150, carry=()):
     if only_ghosts:
         return [head] + ghosts(rows, dump.get("stock"))
     if count:
-        return [head] + census(rows)
-    rows.sort(key=lambda r: (r["y"], r["x"]))
-    body = [line(r) for r in rows[:limit]]
+        return [head] + census(rows, cat)
+    rows.sort(key=lambda r: _at(r, cat)[::-1])
+    body = [line(r, cat) for r in rows[:limit]]
     if len(rows) > limit:
         body.append(f"... {len(rows) - limit} more (--limit N, or --count for a census)")
     return [head] + body

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import avail, expand, handopts, hands, routesettings, lanes, lang, route
+from fkcore import avail, centres, expand, handopts, hands, lanes, lang, route, routesettings
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -30,7 +30,8 @@ h = Cab @(2, 2)
 def placed(text):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
-    return flat, expand.expand_factory(flat, CAT)[0]
+    # the router holds game centres: the layout it is given comes through centres.enter
+    return flat, centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
 
 
 def hands_of(lay, net):

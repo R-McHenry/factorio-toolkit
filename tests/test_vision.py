@@ -18,19 +18,20 @@ GOLDEN = os.path.join(HERE, "data", "vision", "look-z1-2.0.78.json")
 
 
 def row(n, t, x, y, d=0, g=False, force="lab", w=1, h=1, **kw):
+    """A snapshot row: the game's position and bounding box."""
     out = {"n": n, "t": t, "x": x, "y": y, "d": d, "g": g, "force": force,
            "box": [x - w / 2 + 0.1, y - h / 2 + 0.1, x + w / 2 - 0.1, y + h / 2 - 0.1]}
     out.update(kw)
     return out
 
 
-def sc(*rows, area=(0, 0, 64, 64)):
-    return scene.from_capture({"tick": 1, "area": list(area), "things": list(rows)})
+def sc(*rows, area=(0, 0, 63, 63)):
+    return scene.from_capture({"tick": 1, "area": list(area), "things": list(rows)}, CAT)
 
 
-def lines_of(lay_name, raw, live=None, design=None, zoom=1, area=(0, 0, 64, 64), tags=None):
+def lines_of(lay_name, raw, live=None, design=None, zoom=1, area=(0, 0, 63, 63), tags=None):
     frame = vision.Frame(area, zoom)
-    facts = vision.facts_from_read(raw, live) if raw is not None else None
+    facts = vision.facts_from_read(raw, CAT, live) if raw is not None else None
     text, _ = vision.compose_view(vision.View(zoom, (lay_name,)), frame, CAT, design_sc=design,
                                   live_sc=live, live=facts, plots=(tags or ([], []))[0],
                                   tags=tags)
@@ -77,7 +78,7 @@ class ZoomOneTest(_OnLabSense):
         }
         self.assertEqual(set(cases), set(golden))
         for name, extra in cases.items():
-            live = scene.from_capture(capture(self.s, extra=extra))
+            live = scene.from_capture(capture(self.s, extra=extra), CAT)
             for view in (None, vision.View(), vision.View(1, (), None)):
                 lk = look.report(self.s, live, CAT, AREA, pol, view=view)
                 self.assertEqual(lk.lines(), golden[name], (name, view))
@@ -90,12 +91,12 @@ class ZoomOneTest(_OnLabSense):
         self.assertEqual(lk.lines(), lk2.lines())
 
     def test_zoom_one_layers_keep_the_plain_render_first(self):
-        live = scene.from_capture(capture(self.s))
+        live = scene.from_capture(capture(self.s), CAT)
         pol = look.policy(self.sf)
         plain = look.report(self.s, live, CAT, AREA, pol).lines()
         tags = vision.design_tags(self.dir, self.sf, self.s)
         lk = look.report(self.s, live, CAT, AREA, pol, view=vision.View(1, ("tags",)),
-                         facts=vision.facts_from_read({}, live, tags[0]), tags=tags)
+                         facts=vision.facts_from_read({}, CAT, live, tags[0]), tags=tags)
         got = lk.lines()
         base = [ln for ln in plain if ln.startswith("render:") or ln[:5].strip().isdigit()]
         at = got.index(base[0])
@@ -121,7 +122,7 @@ class CellTest(unittest.TestCase):
                   *[row("transport-belt", "transport-belt", x + 0.5, 8.5, d=4) for x in range(8)],
                   row("small-electric-pole", "electric-pole", 7.5, 1.5),
                   row("biter-spawner", "unit-spawner", 20, 20, force="enemy", w=5, h=5))
-        frame = vision.Frame((0, 0, 16, 16), 4)
+        frame = vision.Frame((0, 0, 15, 15), 4)
         cells = vision.scene_cells(live, frame)
         self.assertEqual(cells[(0, 0)], {"A": 1})
         self.assertEqual(cells[(1, 1)], {"A": 1})
@@ -131,9 +132,11 @@ class CellTest(unittest.TestCase):
         self.assertEqual(grid, ["AA..", "AA..", ">>..", "...."])
 
     def test_the_game_reads_the_same_classes(self):
-        cfg = vision.read_config("lab", "lab", vision.Frame((0, 0, 64, 64), 8), ("power",),
-                                 False, [("iron", 0, 0, 32, 32, "iron")], True,
+        cfg = vision.read_config("lab", "lab", vision.Frame((0, 0, 63, 63), 8), ("power",),
+                                 False, [("iron", 0, 0, 31, 31, "iron")], True,
                                  link.SKIP_TYPES)
+        self.assertEqual(cfg["area"], [0, 0, 64, 64])                 # the game's area
+        self.assertEqual(cfg["plots"], [["iron", 0, 0, 32, 32]])
         self.assertEqual(cfg["classes"]["names"]["chemical-plant"], "H")
         self.assertEqual(cfg["classes"]["types"]["land-mine"], "")
         self.assertEqual(cfg["chunks"], [[0, 0], [1, 0], [0, 1], [1, 1]])
@@ -145,19 +148,19 @@ class CellTest(unittest.TestCase):
     def test_counts_from_the_game_render_as_the_scene_does(self):
         live = sc(row("assembling-machine-2", "assembling-machine", 3.5, 3.5, w=3, h=3),
                   *[row("transport-belt", "transport-belt", 9.5, y + 0.5, d=8) for y in range(16)])
-        frame = vision.Frame((0, 0, 16, 16), 8)
+        frame = vision.Frame((0, 0, 15, 15), 8)
         cells = {f"{k[0]},{k[1]}": v for k, v in vision.scene_cells(live, frame).items()}
-        facts = vision.facts_from_read({"cells": cells})
+        facts = vision.facts_from_read({"cells": cells}, CAT)
         self.assertEqual(vision.base_grid(frame, CAT, cells=facts.cells),
                          vision.base_grid(frame, CAT, sc=live))
 
     def test_plots_from_zoom_eight_are_outlines_with_names_and_machines(self):
         things = [row("assembling-machine-2", "assembling-machine", 3.5 + 3 * k, 3.5, w=3, h=3)
                   for k in range(6)]
-        live = sc(*things, area=(0, 0, 64, 32))
-        plots = [("smelters", 0, 0, 40, 24, "smelt")]
-        frame = vision.Frame((0, 0, 64, 32), 8)
-        facts = vision.facts_from_read({}, live, plots)
+        live = sc(*things, area=(0, 0, 63, 31))
+        plots = [("smelters", 0, 0, 39, 23, "smelt")]
+        frame = vision.Frame((0, 0, 63, 31), 8)
+        facts = vision.facts_from_read({}, CAT, live, plots)
         text, _ = vision.compose_view(vision.View(8), frame, CAT, live_sc=live, live=facts,
                                       plots=plots, tags=(plots, []))
         rows = panel(text, "render:")
@@ -174,10 +177,11 @@ class CellTest(unittest.TestCase):
             vision.parse_layers("trains")
 
     def test_map_mode(self):
-        self.assertTrue(vision.map_mode((0, 0, 64, 64), 8))
-        self.assertFalse(vision.map_mode((0, 0, 64, 64), 4))
-        self.assertTrue(vision.map_mode((0, 0, 512, 512), 2))
-        self.assertFalse(vision.map_mode((0, 0, 512, 512), 1))
+        self.assertTrue(vision.map_mode((0, 0, 63, 63), 8))
+        self.assertFalse(vision.map_mode((0, 0, 63, 63), 4))
+        self.assertTrue(vision.map_mode((0, 0, 511, 511), 2))
+        self.assertFalse(vision.map_mode((0, 0, 255, 255), 2))      # 256 x 256: not above
+        self.assertFalse(vision.map_mode((0, 0, 511, 511), 1))
 
 
 class LayerTest(unittest.TestCase):
@@ -185,7 +189,7 @@ class LayerTest(unittest.TestCase):
         raw = {"roboports": [[10, 10, "roboport", 4, 8, 7, 3, 1, 0, 0],
                              [50, 10, "roboport", 4, 8, 9, 0, 2, 1, 0]],
                "networks": {"7": [5, 2, 4, 3], "9": [0, 0, 2, 2]},
-               "ghosts": [[12.5, 12.5, "wooden-chest"], [30.5, 30.5, "wooden-chest"]],
+               "ghosts": [[12.5, 12.5, "wooden-chest", 0], [30.5, 30.5, "wooden-chest", 0]],
                "nghosts": 2}
         text = lines_of("robots", raw, live=sc())
         rows = panel(text, "layer robots")
@@ -198,7 +202,7 @@ class LayerTest(unittest.TestCase):
                       "2 idle, 2 in flight), construction 4 (1 busy, 3 idle, 3 in flight); "
                       "docked 3 logistic, 1 construction; charging 0, waiting to charge 0", text)
         self.assertTrue(any(ln.startswith("robots: ! 1 ghost(s) outside every construction "
-                                          "area") and "30.5,30.5" in ln for ln in text))
+                                          "area") and "wooden-chest 30,30" in ln for ln in text))
 
     def test_robots_in_the_design(self):
         design = sc(row("roboport", "roboport", 10, 10, w=4, h=4),
@@ -231,7 +235,7 @@ class LayerTest(unittest.TestCase):
         self.assertIn("power 1: electric network 3, 1 pole(s), 1 machine(s) in its supply area",
                       text)
         self.assertIn("power: switch 18,5 off (open) ($ on, / off)", text)
-        self.assertTrue(any(ln.startswith("power: X no_power 1: assembling-machine-2 5.5,9.5")
+        self.assertTrue(any(ln.startswith("power: X no_power 1: assembling-machine-2 5,9")
                             for ln in text))
 
     def test_power_in_the_design_wire_components(self):
@@ -329,8 +333,8 @@ class LayerTest(unittest.TestCase):
         self.assertEqual(vision.recipe_tag("rocket-part"), "rprt")
 
     def test_tags(self):
-        plots = [("iron", 0, 0, 20, 12, "smelt")]
-        insts = [("iron/row", "SmelterRow", 2, 2, 10, 6)]
+        plots = [("iron", 0, 0, 19, 11, "smelt")]
+        insts = [("iron/row", "SmelterRow", 2, 2, 9, 5)]
         design = sc(row("stone-furnace", "furnace", 3, 3, w=2, h=2))
         text = lines_of("tags", None, design=design, tags=(plots, insts))
         rows = panel(text, "layer tags", "design")
@@ -350,10 +354,10 @@ class FairPlayTest(unittest.TestCase):
         live = sc(row("assembling-machine-2", "assembling-machine", 5.5, 5.5, w=3, h=3),
                   row("assembling-machine-2", "assembling-machine", 40.5, 5.5, w=3, h=3))
         cells = {f"{k[0]},{k[1]}": v
-                 for k, v in vision.scene_cells(live, vision.Frame((0, 0, 64, 32), 8)).items()
+                 for k, v in vision.scene_cells(live, vision.Frame((0, 0, 63, 31), 8)).items()
                  if k[0] < 4}
-        facts = vision.facts_from_read({"cells": cells, "dark": [[1, 0]]})
-        text, _ = vision.compose_view(vision.View(8), vision.Frame((0, 0, 64, 32), 8), CAT,
+        facts = vision.facts_from_read({"cells": cells, "dark": [[1, 0]]}, CAT)
+        text, _ = vision.compose_view(vision.View(8), vision.Frame((0, 0, 63, 31), 8), CAT,
                                       design_sc=live, live=facts)
         rows = panel(text, "render:")
         self.assertEqual(rows[0], "A...    ")
@@ -361,7 +365,7 @@ class FairPlayTest(unittest.TestCase):
         self.assertIn("(blank) uncharted", text[-1])
 
     def test_the_read_skips_uncharted_chunks_in_play_mode(self):
-        cfg = vision.read_config("nauvis", "player", vision.Frame((0, 0, 64, 32), 8), (), True,
+        cfg = vision.read_config("nauvis", "player", vision.Frame((0, 0, 63, 31), 8), (), True,
                                  (), True, link.SKIP_TYPES)
         lua = link.lua_vision(cfg, "t")
         self.assertIn("if cfg.play and not f.is_chunk_charted(s, {cx, cy}) then", lua)
@@ -370,7 +374,7 @@ class FairPlayTest(unittest.TestCase):
 
 class ReadTest(unittest.TestCase):
     def test_the_read_is_read_only(self):
-        cfg = vision.read_config("lab", "lab", vision.Frame((0, 0, 64, 64), 8), vision.LAYERS,
+        cfg = vision.read_config("lab", "lab", vision.Frame((0, 0, 63, 63), 8), vision.LAYERS,
                                  False, (), True, link.SKIP_TYPES)
         for lua in (link.lua_vision(cfg, "t"), link.lua_vision_wide(cfg, "t")):
             for word in ("on_event", "add_command", "create_entity", "destroy", "insert{",
@@ -380,7 +384,7 @@ class ReadTest(unittest.TestCase):
             self.assertIn("helpers.write_file('fk5/t.json'", lua)
 
     def test_the_read_goes_in_batches_and_merges(self):
-        cfg = vision.read_config("lab", "lab", vision.Frame((0, 0, 128, 128), 16), ("power",),
+        cfg = vision.read_config("lab", "lab", vision.Frame((0, 0, 127, 127), 16), ("power",),
                                  False, (), True, link.SKIP_TYPES)
         calls = []
 
@@ -418,8 +422,8 @@ class ImageTest(unittest.TestCase):
         raw = {"poles": [[8.5, 8.5, "small-electric-pole", 2.5, 1]]}
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "look.png")
-            frame = vision.Frame((0, 0, 32, 32), 2)
-            facts = vision.facts_from_read(raw, live)
+            frame = vision.Frame((0, 0, 31, 31), 2)
+            facts = vision.facts_from_read(raw, CAT, live)
             text, _ = vision.compose_view(vision.View(2, ("power",)), frame, CAT, live_sc=live,
                                           live=facts)
             img, got = vision.compose_view(vision.View(2, ("power",), path), frame, CAT,
@@ -446,7 +450,7 @@ class MapLookTest(_OnLabSense):
         snap = mock.Mock(side_effect=AssertionError("a map look takes no snapshot"))
         with mock.patch.object(link, "vision_read", fake_read), \
                 mock.patch.object(link, "snapshot", snap):
-            lk = look.run(object(), self.dir, CAT, (304, 416, 352, 448), notify="off",
+            lk = look.run(object(), self.dir, CAT, (304, 416, 351, 447), notify="off",
                           view=vision.View(16))
         lines = lk.lines()
         self.assertTrue(lines[0].startswith("look lab --source world, area 304,416,351,447, tick "
@@ -457,7 +461,7 @@ class MapLookTest(_OnLabSense):
         self.assertIn("read in 1 game call(s), 0.01 s (longest 0.01 s)", lines)
 
     def test_image_path_by_default(self):
-        self.assertEqual(look.image_path("g", (1, 2, 3, 4), 8),
+        self.assertEqual(look.image_path("g", (1, 2, 2, 3), 8),
                          os.path.join("g", "out", "look-1_2_2_3-z8.png"))
 
 
@@ -477,7 +481,7 @@ class TerrainPanelTest(unittest.TestCase):
         self.assertEqual([(p[0], p[1]) for p in parts],
                          [("water", "~"), ("cliffs", "#"), ("copper-ore", "c"), ("iron-ore", "i"),
                           ("zinc", "o")])
-        frame = vision.Frame((0, 0, 8, 8), 1)
+        frame = vision.Frame((0, 0, 7, 7), 1)
         grid = {frame.cell(1, 4): "A"}
         lay = vision.terrain_layer(parts, frame, grid)
         g = vision.overlay(frame, grid, lay)

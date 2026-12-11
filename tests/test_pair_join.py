@@ -17,7 +17,7 @@ the short legal move, its makers hand onto the belt it shares, and seeds on eith
 """
 import unittest
 
-from fkcore import design, expand, fkp, flow, lang, route
+from fkcore import centres, design, expand, flow, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from tests.test_lanes_pairs import PAIR, SMELT, committed
@@ -29,7 +29,7 @@ def routed(text, **kw):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _notes = expand.expand_factory(flat, CAT)
-    return flat, route.route_layout(flat, lay, CAT, **kw)
+    return flat, route.route_layout(flat, centres.enter(lay, CAT), CAT, **kw)
 
 
 def line_of(r, net):
@@ -112,7 +112,7 @@ class MemberSeedTest(unittest.TestCase):
         for net in ("ore_", "fuel"):
             own = [e for e in ents if e.attrs.get("net") == net and e.name == "transport-belt"]
             self.assertTrue(own, net)
-            seed = [fkp.Entity(f"~{PAIR}/p{k}", e.name, e.x, e.y, e.dir, dict(e.attrs))
+            seed = [centres.Entity(f"~{PAIR}/p{k}", e.name, e.x, e.y, e.dir, dict(e.attrs))
                     for k, e in enumerate(own[:3])]
             _flat, r = routed(SMELT, seeds={PAIR: seed})
             self.assertEqual(r.failed, {}, net)
@@ -134,13 +134,13 @@ class MemberSeedTest(unittest.TestCase):
     def test_a_seed_of_each_net_is_one_seed_of_the_pair(self):
         import tempfile
         out = tempfile.mkdtemp(prefix="fkpairseed-")
-        a = design.pieces(["transport-belt 1.5,1.5 N"], PAIR)
-        b = design.pieces(["transport-belt 4.5,1.5 N"], PAIR)
+        a = design.pieces(["transport-belt 1,1 N"], PAIR)
+        b = design.pieces(["transport-belt 4,1 N"], PAIR)
         design.seed(out, "t", PAIR, a, label="ore_")
         design.seed(out, "t", PAIR, b, label="fuel")
         rec = design.read_net(design.net_path(out, "t", PAIR))
-        got = sorted((e.x, e.attrs.get("net")) for e in design.seed_of(rec))
-        self.assertEqual(got, [(1.5, "ore_"), (4.5, "fuel")])
+        got = sorted((rec["lay"].xy(e)[0], e.attrs.get("net")) for e in design.seed_of(rec))
+        self.assertEqual(got, [(1, "ore_"), (4, "fuel")])
         self.assertTrue(design.seeded_with(rec, a, label="ore_"))
         self.assertTrue(design.seeded_with(rec, b, label="fuel"))
         self.assertFalse(design.seeded_with(rec, b, label="ore_"))
@@ -159,8 +159,8 @@ net gears items iron-gear-wheel: g1 -> bm
 lanes gears | plates
 net belts: bm -> box
 """
-TRUNK = [fkp.Entity(f"~gears|plates/p{i}", "transport-belt", 5.5, y + 0.5, 0, {"net": "plates"})
-         for i, y in enumerate(range(13, -1, -1))]
+TRUNK = [centres.Entity(f"~gears|plates/p{i}", "transport-belt", 5.5, y + 0.5, 0,
+                        {"net": "plates"}) for i, y in enumerate(range(13, -1, -1))]
 
 
 class AlongTest(unittest.TestCase):

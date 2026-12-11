@@ -3,7 +3,7 @@ the router and judged before it is kept.
 
 An N-belt balancer here is the omega network: columns of splitters on pairs of belts (pairs one
 free row apart, or two where the router needs the room to cross), and between columns a perfect shuffle, each wire
-a 1->1 net that ``route.route_layout`` lays with its own crossings. log2(N) columns balance (each
+a 1->1 net that the route step (``steps.route``) lays with its own crossings. log2(N) columns balance (each
 input's items reach every output in the same share); 2 log2(N) - 1 are throughput-unlimited too.
 With ``mix``, each output then goes through a lane mixer (a splitter whose two outputs side-load
 one belt from opposite sides). For each template the gap between columns is the smallest that
@@ -16,14 +16,13 @@ of equal-size subsets).
 """
 from __future__ import annotations
 
-import math
 import os
 import sys
 import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from fkcore import balance, connect, expand, lanes, lang, route  # noqa: E402
+from fkcore import balance, cells, connect, expand, lang, steps  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from fkcore.elaborate import elaborate  # noqa: E402
 
@@ -31,6 +30,14 @@ PITCH = 3
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fkcore", "data",
                    "balancers")
 _D = {0: "N", 4: "E", 8: "S", 12: "W"}
+E, S, N = cells.E, cells.S, cells.N
+
+
+def line(cat, name, cell, d, more=""):
+    """One line of an entity file (``fkcore.hand``, ``positions centre``): the entity of ``name``
+    at origin ``cell`` facing ``d``, written at its game position, the file's form."""
+    gx, gy = cat.centre_of(name, cell, d)
+    return f"{name} {gx:g} {gy:g} {_D[d]}{more}"
 
 
 def row(i):
@@ -41,45 +48,48 @@ def shuffle(p, k):
     return ((p << 1) | (p >> (k - 1))) & ((1 << k) - 1)
 
 
-def column(n, x, s, last, mix):
+def column(n, x, s, last, mix, cat):
     """A splitter column at x: input belts at x-1 (``i`` names on the first column, the wires'
-    ends on the rest), splitters at x, output belts at x+1."""
+    ends on the rest), splitters at x, output belts at x+1. A splitter heading east over rows
+    r and r + 1 has its origin on row r + 1."""
     lines = []
     for i in range(n):
-        lines.append(f"transport-belt {x - 0.5} {row(i) + 0.5} E as=i{i}")
+        lines.append(line(cat, "transport-belt", (x - 1, row(i)), E, f" as=i{i}"))
     for j in range(n // 2):
-        lines.append(f"splitter {x + 0.5} {row(2 * j) + 1.0} E")
+        lines.append(line(cat, "splitter", (x, row(2 * j) + 1), E))
     for i in range(n):
-        lines.append(f"transport-belt {x + 1.5} {row(i) + 0.5} E as=o{i}")
+        lines.append(line(cat, "transport-belt", (x + 1, row(i)), E, f" as=o{i}"))
     return lines
 
 
-def mixer(X, Y):
+def mixer(X, Y, cat):
     """A lane mixer whose input belt stands at X, Y (heading east): ``i`` in, ``o`` out."""
-    c = lambda v: v + 0.5  # noqa: E731
-    return [f"transport-belt {c(X)} {c(Y)} E as=i",
-            f"splitter {c(X + 1)} {Y + 1.0} E",
-            f"transport-belt {c(X + 2)} {c(Y)} E",
-            f"transport-belt {c(X + 3)} {c(Y)} S",
-            f"transport-belt {c(X + 2)} {c(Y + 1)} S",
-            f"transport-belt {c(X + 2)} {c(Y + 2)} E",
-            f"transport-belt {c(X + 3)} {c(Y + 2)} N",
-            f"transport-belt {c(X + 3)} {c(Y + 1)} E",
-            f"transport-belt {c(X + 4)} {c(Y + 1)} E as=o"]
+    def belt(x, y, d, more=""):
+        return line(cat, "transport-belt", (x, y), d, more)
+    return [belt(X, Y, E, " as=i"),
+            line(cat, "splitter", (X + 1, Y + 1), E),
+            belt(X + 2, Y, E),
+            belt(X + 3, Y, S),
+            belt(X + 2, Y + 1, S),
+            belt(X + 2, Y + 2, E),
+            belt(X + 3, Y + 2, N),
+            belt(X + 3, Y + 1, E),
+            belt(X + 4, Y + 1, E, " as=o")]
 
 
 def lay(n, cols, gap, mix, cat):
-    """(entity rows [(name, x, y, dir, ug, as)], failed nets, check lines): the routed balancer."""
+    """(entity rows [(name, x, y, dir, ug, as)], failed nets, check lines): the routed balancer.
+    A row's x, y is the entity's origin cell."""
     k = n.bit_length() - 1
     d = tempfile.mkdtemp(prefix="fkbal-")
     src, parts = [], {}
     xs = [1 + s * (gap + 3) for s in range(cols)]
     for s, x in enumerate(xs):
-        parts[f"c{s}"] = column(n, x, s, s == cols - 1, mix)
+        parts[f"c{s}"] = column(n, x, s, s == cols - 1, mix, cat)
     mx = xs[-1] + 2 + gap
     if mix:
         for i in range(n):
-            parts[f"m{i}"] = mixer(mx, 4 * i - 2)
+            parts[f"m{i}"] = mixer(mx, 4 * i - 2, cat)
     for name, lines in parts.items():
         with open(os.path.join(d, f"{name}.txt"), "w", encoding="utf-8") as fh:
             fh.write("positions centre\n" + "\n".join(lines) + "\n")
@@ -104,53 +114,62 @@ def lay(n, cols, gap, mix, cat):
     # pieces need it), but nothing stands where an output leaves: the tiles east of each output
     # belt are kept free
     east = mx + 6 if mix else xs[-1] + 4
-    box = (xs[0] + 2, -max(5, n), east, top + max(4, n))
+    box = (xs[0] + 2, -max(5, n), east - 1, top + max(4, n) - 1)     # first and last cells
     if mix:
         keep = {(mx + 5 + j, 4 * i - 1) for i in range(n) for j in range(2)}
     else:
         keep = {(xs[-1] + 2 + j, row(i)) for i in range(n) for j in range(2)}
-    r = route.route_layout(flat, layout, cat, bounds=box, blocked=keep)
-    rep = connect.connect(r.layout, cat, connect.endpoints(flat))
+    r = steps.route(flat, layout, cat, bounds=box, blocked=keep)
+    rep = steps.connect_layout(r.layout, cat, connect.endpoints(flat))
     # the template's own ends: the first column's inputs, the last column's (or mixers') outputs
     ends = {}
     for i in range(n):
-        ends[(xs[0] - 0.5, row(i) + 0.5)] = f"i{i}"
-        ends[(mx + 4.5, 4 * i - 2 + 1.5) if mix else (xs[-1] + 1.5, row(i) + 0.5)] = f"o{i}"
+        ends[(xs[0] - 1, row(i))] = f"i{i}"
+        ends[(mx + 4, 4 * i - 1) if mix else (xs[-1] + 1, row(i))] = f"o{i}"
     rows = []
     for e in r.layout.entities.values():
-        rows.append((e.name, e.x, e.y, e.dir, e.attrs.get("ug"), ends.get((e.x, e.y))))
+        x, y = r.layout.xy(e)
+        rows.append((e.name, x, y, r.layout.dir(e), e.attrs.get("ug"), ends.get((x, y))))
     return rows, dict(r.failed), [str(c) for c in rep.checks]
 
 
-def text_of(rows, n, cols, gap, mix, pitch=3):
-    x0 = min(r[1] for r in rows)
-    y0 = min(r[2] for r in rows)
-    # the top-left tile of the frame at 0, 0: belts and undergrounds centre on .5, a splitter
-    # heading east on a whole y
-    ox = min(r[1] - 0.5 for r in rows)
-    oy = min(r[2] - (1.0 if r[0].endswith("splitter") else 0.5) for r in rows)
-    del x0, y0
+def _frame(rows, cat):
+    """The box of the cells the rows cover, its first and last cells."""
+    box = None
+    for name, x, y, d, _ug, _as in rows:
+        b = cat.box(name, (x, y), d)
+        box = b if box is None else cells.union(box, b)
+    return box
+
+
+def text_of(rows, n, cols, gap, mix, cat, pitch=3):
+    # the first cell of the frame at 0, 0
+    ox, oy = _frame(rows, cat)[:2]
     out = [f"# Balancer: {n} belts in (west edge, i0 north) and {n} out (east edge, o0 north), "
            f"{cols} splitter column{'s' if cols != 1 else ''}, gap {gap}, pitch {pitch}"
            + (", a lane mixer on each output" if mix else "")
            + ". Laid by tools/make_balancers.py (the router lays the wires).",
            "positions centre"]
-    for name, x, y, d, ug, as_ in sorted(rows, key=lambda r: (r[1], r[2], r[0])):
-        line = f"{name} {x - ox:g} {y - oy:g} {_D[d]}"
-        if ug:
-            line += f" ug={ug}"
-        if as_:
-            line += f" as={as_}"
-        out.append(line)
+    lines = []
+    for name, x, y, d, ug, as_ in rows:
+        more = (f" ug={ug}" if ug else "") + (f" as={as_}" if as_ else "")
+        # in the file's order: by game position, then name
+        lines.append((cat.centre_of(name, (x - ox, y - oy), d), name,
+                      line(cat, name, (x - ox, y - oy), d, more)))
+    out += [text for _at, _name, text in sorted(lines)]
     return "\n".join(out) + "\n"
 
 
 def verify(path, n, mix, small, cat):
     """(balanced, lane-balanced, unlimited, short, size) of a written template, read back as a
     Literal's entities."""
-    from fkcore import literal
-    ents, size, _origin = literal.import_entities(path, "b", cat, None, [])
-    lg = lanes.build(ents, cat)
+    from fkcore import fkp, literal
+    # the Literal's entities stand in a layout of their own, which goes through the router's door
+    lay = fkp.Layout("factory", "b")
+    ents, size, _origin = literal.import_entities(path, "b", cat, None, [], node=lay.node)
+    for e in ents:
+        lay.add(e)
+    lg = steps.lane_graph(lay, cat)
     names = literal.names_of(path, ents, None)
     ins = [names[f"i{i}"] for i in range(n)]
     outs = [names[f"o{i}"] for i in range(n)]
@@ -163,10 +182,8 @@ def verify(path, n, mix, small, cat):
     return even, lane_even, tu, len(short), size
 
 
-def _size(rows):
-    xs = [r[1] for r in rows]
-    ys = [r[2] for r in rows]
-    return (math.ceil(max(xs)) - math.floor(min(xs)), math.ceil(max(ys)) - math.floor(min(ys)))
+def _size(rows, cat):
+    return cells.box_size(_frame(rows, cat))
 
 
 def make(n, mix, small, cat, gaps=range(2, 13), pitches=(3, 4)):
@@ -186,7 +203,7 @@ def make(n, mix, small, cat, gaps=range(2, 13), pitches=(3, 4)):
                 print(f"  {n} belts, {cols} cols, pitch {pitch}, gap {gap}: {len(failed)} "
                       f"failed, {len(checks)} checks ({time.time() - t0:.1f}s)")
                 continue
-            w, h = _size(rows)
+            w, h = _size(rows, cat)
             clean.append((w * h, sum(1 for r in rows if r[4]), pitch, gap, rows))
         if cols == 1:
             break
@@ -195,7 +212,7 @@ def make(n, mix, small, cat, gaps=range(2, 13), pitches=(3, 4)):
         t0 = time.time()
         os.makedirs(OUT, exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text_of(rows, n, cols, gap, mix, pitch))
+            fh.write(text_of(rows, n, cols, gap, mix, cat, pitch))
         even, lane_even, tu, short, size = verify(path, n, mix, small, cat)
         ok = even and (lane_even or not mix) and (tu or small)
         print(f"{os.path.basename(path)}: {cols} cols, pitch {pitch}, gap {gap}, size {size}, "

@@ -37,14 +37,15 @@ from __future__ import annotations
 
 import copy
 import dataclasses
-import math
 import os
 import re
 import time
 from dataclasses import dataclass, field
 
 from . import avail as availmod
-from . import compose, connect, expand, fkp, placer, rates, rekey
+from . import cells, centres
+from . import compose, connect, expand, fkp, rates, rekey
+from .catalog import MINING_RADIUS
 from . import lanes as lanesmod
 from . import throughput as tp
 from . import pack as packmod
@@ -311,7 +312,8 @@ class Floorplan:
 @dataclass
 class Checked:
     """``checks``' result. ``reports``: factory -> ``connect.Report`` (each net's status, the
-    leaks, the graph). ``checks`` holds only this step's findings; ``lines`` also lists the
+    leaks, the graph; the graph is the router's, a node's ``x``, ``y`` its game centre:
+    ``connect_layout``). ``checks`` holds only this step's findings; ``lines`` also lists the
     ``prior`` ones it was given."""
     reports: dict
     lines: list
@@ -393,7 +395,7 @@ def _pinned_covers(new, prev, cat):
     from .circuits import POLE_OWNER
     taken = set()
     for e in new.entities.values():
-        taken |= fkp.tiles_of(cat, e)
+        taken |= new.cells(cat, e)
     kept = 0
     for name, c in prev.covers.items():
         if name == POLE_OWNER:
@@ -403,21 +405,21 @@ def _pinned_covers(new, prev, cat):
             local = e.key[len(name) + 1:]
             if e.owner != name or _OWN_POLE.fullmatch(local):
                 continue
-            tiles = fkp.tiles_of(cat, e)
+            tiles = prev.cells(cat, e)
             if tiles & taken or e.key in new.entities:
                 continue
             taken |= tiles
-            new.add(fkp.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs)))
+            new.put(e.key, e.name, *prev.xy(e), prev.dir(e), dict(e.attrs))
             kept += 1
     return kept
 
 
 def _shared_text(box, n):
     x0, y0, x1, y1 = box
+    w, h = cells.box_size(box)
     # 41-hull: the shared tiles' count and box; a box overlap reads as before
-    what = f"{x1 - x0}x{y1 - y0} tiles" if n == (x1 - x0) * (y1 - y0) else \
-        f"{n} tiles in {x1 - x0}x{y1 - y0}"
-    return f"{what} at {x0},{y0}..{x1 - 1},{y1 - 1}"
+    what = f"{w}x{h} tiles" if n == w * h else f"{n} tiles in {w}x{h}"
+    return f"{what} at {x0},{y0}..{x1},{y1}"
 
 
 def _clashes(flat, lay, cat, a, b):
@@ -426,12 +428,12 @@ def _clashes(flat, lay, cat, a, b):
     at = {}
     for k, e in lay.entities.items():
         if k.startswith(a + "/") and cat.has_entity(e.name):
-            for t in fkp.tiles_of(cat, e):
+            for t in lay.cells(cat, e):
                 at[t] = k
     out = []
     for k, e in sorted(lay.entities.items(), key=lambda kv: fkp.natural_key(kv[0])):
         if k.startswith(b + "/") and cat.has_entity(e.name):
-            for t in sorted(fkp.tiles_of(cat, e)):
+            for t in sorted(lay.cells(cat, e)):
                 if t in at:
                     out.append((t, at[t], k))
     return out
@@ -512,17 +514,18 @@ def _overlap_checks(factory, flat, lay, cat, allowed=()):
 
 def _power_units(flat, lay, cat):
     """2.1.35: the sealed modules of ``factory`` as cover units, innermost first:
-    [(path, frame, (kind, rot))]; [] for a layout without them."""
+    [(path, frame, (kind, rot))], each frame its first and last cells; [] for a layout without
+    them."""
     if flat is None or not getattr(flat, "sealed", None):
         return []
-    from .expand import frame_of
+    from .expand import frame_shape_of
     out = []
     for path in flat.sealed:
         rec = lay.insts.get(path)
         if rec is None or path not in flat.insts:
             continue
         try:
-            box = tuple(int(v) for v in frame_of(flat, lay, path, cat))
+            box = tuple(int(v) for v in frame_shape_of(flat, lay, path, cat).cell_box)
         except Exception:            # a frame the fragment can't size: the last pass covers it
             continue
         out.append((path, box, (rec.kind, int(rec.rot or 0) % 4)))
@@ -585,12 +588,13 @@ def _fixed_hands(flats, layouts, hand_requested):
     return fixed
 
 
-def _own(prev, owner, prefix):
-    """The committed .fkp's own entities of cover ``owner`` keyed ``<owner>/<prefix><k>``."""
+def _own(prev, owner, prefix, lay):
+    """The committed .fkp's own entities of cover ``owner`` keyed ``<owner>/<prefix><k>``, as
+    entities of ``lay`` (the layout the cover is laid on): the same cells, in its node."""
     if prev is None:
         return []
     pat = re.compile(re.escape(prefix) + r"\d+")
-    return [e for e in prev.entities.values()
+    return [lay.entity(*e.row(prev.node)) for e in prev.entities.values()
             if e.owner == owner and pat.fullmatch(e.key[len(owner) + 1:])]
 
 
@@ -602,14 +606,14 @@ def _bridge_in_plots(ents, sf, cat):
     them, their keys). A plot laid over an old bridge takes its poles, and ``--bridge-power``
     lays the bridge again around the plots (1.2: the 0534 run's new plot stopped the build with
     malformed shared infrastructure)."""
-    boxes = [(p.x, p.y, p.x + p.w, p.y + p.h) for p in sf.places.values()
+    boxes = [(p.x, p.y, p.x + p.w - 1, p.y + p.h - 1) for p in sf.places.values()
              if p.lifecycle != "retired"]
     keep, gone = {}, []
     for key, e in ents.items():
         if _BRIDGE_POLE.fullmatch(key) and cat.has_entity(e.name) \
                 and cat.kind(e.name) == "electric-pole" \
-                and any(b[0] <= x < b[2] and b[1] <= y < b[3] for b in boxes
-                        for x, y in fkp.tiles_of(cat, e)):
+                and any(cells.in_box(b, t) for b in boxes
+                        for t in fkp.cells_of(cat, e, e.node)):
             gone.append(key)
             continue
         keep[key] = e
@@ -617,13 +621,14 @@ def _bridge_in_plots(ents, sf, cat):
 
 
 def landfill_tiles(entities, t, cat):
-    """The water tiles under ``entities`` that take landfill: each entity's own tiles, except an
-    offshore pump's water side (the tiles it pumps from stay water)."""
+    """The water tiles under ``entities`` (composed ones: ``compose.Placed``, its ``x``, ``y``
+    the origin cell) that take landfill: each entity's own tiles, except an offshore pump's
+    water side (the tiles it pumps from stay water)."""
     out = set()
     for e in entities:
         tiles = set(e.tiles) & t.water
         if tiles and cat.has_entity(e.name):
-            tiles -= cat.water_tiles(e.name, e.x, e.y, e.dir)
+            tiles -= cat.water_cells(e.name, (e.x, e.y), e.dir)
         out |= tiles
     return out
 
@@ -665,29 +670,27 @@ def _on_terrain(t, s, cat):
         if n:
             lines.append(f"  landfill: {n} entity tiles stand on water; the paste lays "
                          f"{packmod.landfill()} under them")
-    x0, y0, x1, y1 = t.area
     unknown = {tuple(c) for c in t.ungenerated}
     # 2.1.19 (the live run, ~4245k): the terrain stopped at x480 and cu2p was routed on to x498,
     # over cliffs it had never read, and nothing said so. An entity on ground the terrain does not
     # hold is a no-terrain line, with the area to read
     def unread(q):
-        return not (x0 <= q[0] < x1 and y0 <= q[1] < y1) or (q[0] // 32, q[1] // 32) in unknown
+        return not cells.in_box(t.area, q) or (q[0] // 32, q[1] // 32) in unknown
     blind = sorted((k for k, e in s.entities.items() if any(unread(q) for q in e.tiles)),
                    key=fkp.natural_key)
     if blind:
         qs = [q for k in blind for q in s.entities[k].tiles if unread(q)]
         bx0, by0 = min(q[0] for q in qs), min(q[1] for q in qs)
-        bx1, by1 = max(q[0] for q in qs) + 1, max(q[1] for q in qs) + 1
+        bx1, by1 = max(q[0] for q in qs), max(q[1] for q in qs)
         checks.append(Check("no-terrain", f"{len(blind)} entities",
-                            f"stand on ground the terrain has not read ({bx0},{by0} to {bx1 - 1},{by1 - 1}; "
+                            f"stand on ground the terrain has not read ({bx0},{by0} to {bx1},{by1}; "
                             f"first {', '.join(blind[:4])}): cliffs and water there are not "
-                            f"checked. fk read-terrain --area {bx0 - 8},{by0 - 8},{bx1 + 7},"
-                            f"{by1 + 7}, then build again"))
+                            f"checked. fk read-terrain --area {bx0 - 8},{by0 - 8},{bx1 + 8},"
+                            f"{by1 + 8}, then build again"))
     for key in sorted(s.entities, key=fkp.natural_key):
         e = s.entities[key]
-        wet = cat.water_tiles(e.name, e.x, e.y, e.dir) if cat.has_entity(e.name) else set()
-        seen = {q for q in wet if x0 <= q[0] < x1 and y0 <= q[1] < y1
-                and (q[0] // 32, q[1] // 32) not in unknown}
+        wet = cat.water_cells(e.name, (e.x, e.y), e.dir) if cat.has_entity(e.name) else set()
+        seen = {q for q in wet if not unread(q)}
         dry = sorted(seen - t.water, key=lambda q: (q[1], q[0]))
         if dry:
             checks.append(Check("no-water", key,
@@ -706,8 +709,7 @@ def _on_terrain(t, s, cat):
         amount += sum(body)
         # 3.0 (U11): a pumpjack stands on its well, so its own tiles are where the crude is (its
         # mining area is not; every pumpjack on a field read no-ore)
-        area = e.tiles if e.name == "pumpjack" else \
-            placer.mining_area(e.name, float(e.x), float(e.y))
+        area = e.tiles if e.name == "pumpjack" else _mining_cells(cat, e.name, (e.x, e.y), e.dir)
         if not any(q in ore for q in area):
             checks.append(Check("no-ore", e.key,
                                 f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)}: no "
@@ -716,6 +718,17 @@ def _on_terrain(t, s, cat):
                  + (f"{full}/{len(drills)} drills with ore under every tile, {under} ore tiles "
                     f"under them ({terrainmod.fmt_amount(amount)})" if drills else "no drills"))
     return lines, checks
+
+
+def _mining_cells(cat, name, cell, d):
+    """The cells a drill of ``name`` at origin ``cell`` mines (``catalog.MINING_RADIUS`` each way
+    from its middle): worked in doubled whole numbers, a cell's middle against the drill's."""
+    reach2 = 2 * MINING_RADIUS.get(name, 2.49)
+    cx2, cy2 = cells.centre2(cell, cat.size(name), d)
+    span = int(reach2) + 2
+    return frozenset((i, j) for i in range((cx2 - span) // 2, (cx2 + span) // 2 + 1)
+                     for j in range((cy2 - span) // 2, (cy2 + span) // 2 + 1)
+                     if abs(2 * i + 1 - cx2) <= reach2 and abs(2 * j + 1 - cy2) <= reach2)
 
 
 def _bootstrap_checks(cat, factory, flat, lay):
@@ -811,7 +824,9 @@ def _sinks(cat, factory, flat, rep):
 
 def _domains(layouts, flats, s, cat):
     """2.1: each power domain's poles where they stand on the composed surface ``s``:
-    {domain: [[x, y], ...]} ({} when no factory has domains)."""
+    {domain: [[x, y], ...]} ({} when no factory has domains). The game boundary: the file is
+    matched against the poles the game reports (``runstats.load_domains``), so each pole is
+    written at its game position."""
     from . import domains as dommod
     got = {}
     for factory in sorted(layouts):
@@ -827,7 +842,8 @@ def _domains(layouts, flats, s, cat):
             owner = k[len(head):].rsplit("/", 1)[0]
             name = owners.get(owner) or e.attrs.get("domain")
             if name and cat.has_entity(e.name) and cat.kind(e.name) == "electric-pole":
-                got.setdefault(name, []).append([float(e.x), float(e.y)])
+                got.setdefault(name, []).append(  # scan: a composed entity's origin cell
+                    list(cat.centre_of(e.name, (e.x, e.y), e.dir)))
     return got
 
 
@@ -899,6 +915,131 @@ def check_tier(mode, allow):
                         + (f": unknown tier {', '.join(unknown)}" if unknown else ""))
 
 
+# -- the router's door ---------------------------------------------------------------------------
+# The router and the judge code it calls (``centres.ROUTER_SIDE``) hold an entity by its game
+# centre and a box with its last column and row left out. A layout, an entity or a box that goes
+# to them or comes back crosses in the functions of this section, in ``route``, ``hands`` and
+# ``tier`` below, and nowhere else: a step, ``fkcore.flow``, a command or a tool calls these and
+# never hands a router-side function a layout of its own. What a result keeps in the router's
+# form is said at the function that returns it. A tile (a blocked tile, a port's edge tiles, a
+# job's ends, a pipe run's box) is the same pair of whole numbers on both sides and does not
+# convert.
+__all__ += ["route_jobs", "region_ground", "try_route", "tag_dnp", "connect_layout",
+            "one_inserter", "lane_graph", "foreign_ends", "routed_rates", "routed_ends",
+            "net_flow", "table_required"]
+
+
+def _in(lay, cat):
+    """A layout as the router's side holds it (``centres.enter``); None stays None."""
+    return None if lay is None else centres.enter(lay, cat)
+
+
+def _rows_in(cat, ents):
+    """Entities of any record in the factory's frame (the committed layout's, a net file's, a
+    seed's) -> the router's rows, each read in its own node."""
+    return [centres.entity_in(cat, e, e.node) for e in ents]
+
+
+def _rows_out(cat, rows, node):
+    """The router's rows -> entities in ``node``."""
+    return [centres.entity_out(cat, e, node) for e in rows]
+
+
+def _nets_in(cat, table):
+    """{net: entities} -> {net: the router's rows}."""
+    return {net: _rows_in(cat, ents) for net, ents in (table or {}).items()}
+
+
+def _box_in(box):
+    """A box (its first and last cells) -> the router's, its last column and row left out."""
+    return None if box is None else (box[0], box[1], box[2] + 1, box[3] + 1)
+
+
+def route_jobs(flat, layout, cat):
+    """``route.jobs``: {net: ``route.NetJob``} of every placed instance's attach points. The
+    jobs are the router's own records (their attach points are its centres); this side reads
+    their tiles (``ends()``), ``owners``, ``fluid``, ``signature()`` and ``moved_ends()``."""
+    return routemod.jobs(flat, _in(layout, cat), cat)
+
+
+def region_ground(flat, jobs, regions):
+    """``route._region_ground``: -> region_of(net), the tiles the route footprints keep ``net``
+    off. ``jobs``: ``route_jobs``' result."""
+    return routemod._region_ground(flat, jobs, regions)
+
+
+def try_route(flat, layout, cat, a, b, *, blocked=()):
+    """``route.try_route``: how a belt would run from tile ``a`` to tile ``b`` on ``layout`` as
+    it stands. -> (carriers, entities in the layout's node and not added to it, or None; the
+    report text)."""
+    got, how = routemod.try_route(flat, _in(layout, cat), cat, a, b, blocked=blocked)
+    return (None if got is None else _rows_out(cat, got, layout.node)), how
+
+
+def tag_dnp(flat, layout, cat):
+    """``route.tag_dnp``: ``dnp`` marked on what the build lays and never pastes, on
+    ``layout``'s own entities (their ``attrs`` are changed in place). -> how many."""
+    clay = _in(layout, cat)
+    n = routemod.tag_dnp(flat, clay, cat)
+    for key, row in clay.entities.items():
+        attrs = layout.entities[key].attrs
+        attrs.pop("dnp", None)
+        if "dnp" in row.attrs:
+            attrs["dnp"] = row.attrs["dnp"]
+    return n
+
+
+def connect_layout(layout, cat, ends=None, ports=None):
+    """``connect.connect``: every net's connectivity and leaks. ``ends``: ``connect.endpoints``
+    of the netlist, or the netlist. ``ports``: ``expand.port_edges``. -> ``connect.Report``;
+    its ``graph`` is the router's (a node's ``x``, ``y`` its game centre), and so is any
+    position in its check texts. ``connect.pipe_runs`` gives boxes of tiles, both ends
+    included."""
+    return connect.connect(_in(layout, cat), cat, ends, ports)
+
+
+def one_inserter(layout, cat, nets):
+    """``connect.one_inserter``: the nets of ``nets`` laid as one inserter from source to sink."""
+    return connect.one_inserter(_in(layout, cat), cat, nets)
+
+
+def lane_graph(layout, cat, *, hand=1, bulk_hand=1):
+    """``lanes.build``: the layout's lane graph. Its nodes are keyed by entity key and lane; the
+    ``connect.Graph`` under it (``.graph``) is the router's."""
+    return lanesmod.build(_in(layout, cat), cat, hand=hand, bulk_hand=bulk_hand)
+
+
+def foreign_ends(layout, cat, flat, ports=None, nets=None):
+    """``lanes.foreign_ends``: {(net, end, role): (lane node, foreign items, owners)} of each
+    end whose lane carries an item its net does not. Keys and lane nodes only: no position."""
+    return lanesmod.foreign_ends(_in(layout, cat), cat, flat, ports, nets=nets)
+
+
+def routed_rates(flat, layout, cat, model=None, *, hand=1, bulk_hand=1, **more):
+    """``routed.solve``: the netlist on its layout through the flow solver. -> ``routed.Routed``;
+    its ``lay`` and ``lg`` are the router's, read by ``routed.report`` and ``fkcore.flowcut``."""
+    from . import routed
+    ents = more.get("ents")
+    if ents is not None:                 # entities laid over the layout's: any record's
+        more["ents"] = _rows_in(cat, ents.values() if hasattr(ents, "values") else ents)
+    return routed.solve(flat, _in(layout, cat), cat, model, hand=hand, bulk_hand=bulk_hand,
+                        **more)
+
+
+def routed_ends(flat, layout, cat, model, lg, nominal=False):
+    """``routed._ends``: (machines, supply, demand, base) of the netlist's machines the layout
+    holds, by key. ``lg``: :func:`lane_graph`'s."""
+    from . import routed
+    return routed._ends(flat, _in(layout, cat), cat, model, lg, nominal)
+
+
+def net_flow(flat, layout, cat, net, *, unbounded=False, lanes=False):
+    """``maxflow.of_net``: the max-flow of ``net`` as laid in the layout. A cut element's tile is
+    a cell."""
+    from . import maxflow
+    return maxflow.of_net(flat, _in(layout, cat), cat, net, unbounded=unbounded, lanes=lanes)
+
+
 # -- the steps ---------------------------------------------------------------------------------
 def read_surface(root, name, *, fresh=False) -> SurfaceRead:
     """The surface file ``<root>/<name>.surface`` read, with the committed layout of each of its
@@ -945,22 +1086,27 @@ def _reach_mask(t, cat, lines, checks):
         checks.append(Check("no-terrain", "--reach", "the terrain has no roboports read: "
                             "`fk read-terrain ... --entities` records them; nothing blocked"))
         return t, 0
+    # a standing roboport is a game read: its position and radius are the game's own numbers
     ports = [(p.x, p.y, p.cr) for p in robots.standing_rows(rows, cat) if p.powered]
 
     def inside(x, y):
         return any(abs(x - px) <= r and abs(y - py) <= r for px, py, r in ports)
-    x0, y0, x1, y1 = t.area
-    far = {(x, y) for x in range(x0, x1) for y in range(y0, y1)
-           if not inside(x + 0.5, y + 0.5)}
+
+    def cell_inside(c):
+        # the cell's middle, in doubled whole numbers against the roboport's doubled position
+        return any(abs(2 * c[0] + 1 - 2 * px) <= 2 * r and abs(2 * c[1] + 1 - 2 * py) <= 2 * r
+                   for px, py, r in ports)
+    far = {c for c in cells.box_cells(t.area) if not cell_inside(c)}
     trees = set()
     for r in t.removable.values():
         for tx, ty in r["at"]:
+            # a tree or a rock stands at the game's own position, its box half this wide
             h = 1.0 if r["type"] == "rock" else 0.5
             if all(inside(tx + sx * h, ty + sy * h) for sx in (-1, 1) for sy in (-1, 1)):
                 continue
-            trees |= {(x, y) for x in range(math.floor(tx - h), math.floor(tx + h) + 1)
-                      for y in range(math.floor(ty - h), math.floor(ty + h) + 1)
-                      if x0 <= x < x1 and y0 <= y < y1}
+            trees |= {c for c in cells.box_cells(cells.box(*cells.cell_of(tx - h, ty - h),
+                                                           *cells.cell_of(tx + h, ty + h)))
+                      if cells.in_box(t.area, c)}
     add = (far | trees) - set(t.entities)
     t = terrainmod.with_entities(t, set(t.entities) | add, t.entities_read)
     lines.append(f"  --reach: {len(far)} tiles outside the construction areas of {len(ports)} "
@@ -996,8 +1142,8 @@ def read_terrain(root, name="none", cat=None, *, reach=False, surface=None) -> G
     for p in surface.places.values():
         if p.lifecycle == "retired":
             continue
-        outside = p.w * p.h - (max(0, min(x1, p.x + p.w) - max(x0, p.x))
-                               * max(0, min(y1, p.y + p.h) - max(y0, p.y)))
+        outside = p.w * p.h - (max(0, min(x1 + 1, p.x + p.w) - max(x0, p.x))
+                               * max(0, min(y1 + 1, p.y + p.h) - max(y0, p.y)))
         lines.append("  " + _plot_ground(t, p))
         if outside:
             found.append(Check("no-terrain", f"{name} plot {p.factory}",
@@ -1099,7 +1245,7 @@ def report_rates(flats, cat, *, models=None, layouts=None, surface=None, sizing=
             if force is None:
                 raise StepError("report_rates: a layout's routed rates need the force's hands "
                                 "(force=steps.Force(...))")
-            r_ = laid[factory] = routed.solve(flat, lay, cat, model, hand=force.hand,
+            r_ = laid[factory] = routed_rates(flat, lay, cat, model, hand=force.hand,
                                               bulk_hand=force.bulk_hand)
             # 5.0.26: the ask table reads a module port's row off the belt at its edge, and
             # gives a net whose consumers ask nothing as routed the design's figure
@@ -1556,7 +1702,10 @@ class Judged:
 
 
 def _end_nodes(flat, lay, cat, lg, table):
-    """{(net, end, role, item): [lane-graph node]} where each row of the table meets the
+    """Behind the router's door: ``lay`` is the router's layout (``centres.Layout``), as the
+    judge here and ``routed._port_nodes`` hold it.
+
+    {(net, end, role, item): [lane-graph node]} where each row of the table meets the
     layout: a holder its own node. A port is no entity: its row is put on the net's own belt
     at the edge, the last tile before it for a consumer row (``PortEdge.src``) and the first
     after it for a driver row (``PortEdge.dst``). A net between two ports whose frames touch
@@ -1570,7 +1719,7 @@ def _end_nodes(flat, lay, cat, lg, table):
         flat._port_edges = edges
     at = {}
     for e in lay.entities.values():
-        at.setdefault((int(float(e.x) // 1), int(float(e.y) // 1)), e.key)
+        at.setdefault(cells.cell_of(e.x, e.y), e.key)       # the tile under the row's centre
     carried = routedmod.lane_nets(lay, lg) if edges else None
     crossing = {}
     for r in table.rows:
@@ -1717,6 +1866,11 @@ def table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
     ``throughput.Result`` whose ``required`` and ``required_edge`` are those). It is what
     ``hands`` and ``tier`` size by, so the least hand or belt is the least that carries the
     figure the judge grades (SPEC A3, A8)."""
+    return _table_required(flat, _in(layout, cat), cat, table, hand=hand, bulk_hand=bulk_hand)
+
+
+def _table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
+    """``table_required`` behind the router's door: ``layout`` is the router's."""
     lg = lanesmod.build(layout, cat, hand=hand, bulk_hand=bulk_hand)
     nodes = _end_nodes(flat, layout, cat, lg, table)
     live = [r for r in table.rows if r.rate is not None and not cat.is_fluid(r.item)
@@ -1754,7 +1908,7 @@ def _boxed_in(flat, layout, cat, name):
     occ = {}
     for k, e in layout.entities.items():
         if not k.startswith("~"):
-            for t in fkp.tiles_of(cat, e):
+            for t in layout.cells(cat, e):
                 occ[t] = k
     seen = {}
 
@@ -1765,7 +1919,7 @@ def _boxed_in(flat, layout, cat, name):
             if e is None or any(k.startswith(p + "/") for p in flat.sealed):
                 seen[k] = None
                 return None
-            mine = set(fkp.tiles_of(cat, e))
+            mine = set(layout.cells(cat, e))
             free, direct = False, set()
             for (x, y) in mine:
                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
@@ -1857,9 +2011,12 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     hand, bulk = (force.hand, force.bulk_hand) if force is not None else (1, 1)
     failed = dict(failed or {})
     ports_at = expand.port_edges(flat, layout, cat) if flat.ports else None
-    rep = connect.connect(layout, cat, connect.endpoints(flat), ports_at)
-    lg = lanesmod.build(layout, cat, hand=hand, bulk_hand=bulk)
-    nodes = _end_nodes(flat, layout, cat, lg, table)
+    # the router's door: the judge code below reads the layout as the router holds it; what
+    # comes back is keys, lane nodes, figures and tile boxes
+    clay = _in(layout, cat)
+    rep = connect.connect(clay, cat, connect.endpoints(flat), ports_at)
+    lg = lanesmod.build(clay, cat, hand=hand, bulk_hand=bulk)
+    nodes = _end_nodes(flat, clay, cat, lg, table)
     tol = ASK_TOLERANCE
     live = [r for r in table.rows if r.rate is not None and not cat.is_fluid(r.item)
             and (r.net, r.end, r.role, r.item) in nodes]
@@ -1924,7 +2081,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     # patched; the router lays none). The one report of it: report_checks' LANE-MIX is gone
     mixed = {}
     for (n, end, role), (node, extra, _via) in sorted(lanesmod.foreign_ends(
-            layout, cat, flat, ports_at, nets=list(table.nets)).items()):
+            clay, cat, flat, ports_at, nets=list(table.nets)).items()):
         mixed.setdefault(n, "a foreign item on its lane: "
                          + lanesmod.foreign_text(n, end, role, node, extra))
     # SPEC N5: a pipe segment past the game's 320-tile extent moves no fluid; the designer places
@@ -1979,7 +2136,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
                         if worst else
                         f"its consumers carry {got:.3g}/s of {tot.total:.3g}/s together")
                 cls, why = _shortfall_class(tot, short, nodes, res, _caps_that_bind(
-                    capped, name, layout, lg, runs, carried) + tuple(
+                    capped, name, clay, lg, runs, carried) + tuple(
                     (settings or {}).get(name, ())), what, lg, cat, capped)
         nets[name] = JudgeNet(name, status, cls, why, tot.total, got)
         if status != "complete":
@@ -2024,8 +2181,8 @@ def search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=No
       route piece: an entity laid for a net).
     - ``kind``: of an entity, its name or its catalog kind (``inserter``, ``transport-belt``;
       ``cat``); of a row, its ``kind`` (``holder`` | ``port``).
-    - ``area``: (x0, y0, x1, y1), an entity's centre inside it, edges included. Rows have no
-      place: ``area`` with a table is a ValueError."""
+    - ``area``: a box (x0, y0, x1, y1), its first and last cells: an entity's origin cell
+      inside it. Rows have no place: ``area`` with a table is a ValueError."""
     if role is not None and role not in SEARCH_ROLES:
         raise ValueError(f"search: role is one of {', '.join(SEARCH_ROLES)}, not {role!r}")
     ents = getattr(data, "entities", None)
@@ -2056,10 +2213,8 @@ def search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=No
         if kind is not None and kind != e.name and not (
                 cat is not None and cat.has_entity(e.name) and cat.kind(e.name) == kind):
             continue
-        if area is not None:
-            x0, y0, x1, y1 = area
-            if not (min(x0, x1) <= e.x <= max(x0, x1) and min(y0, y1) <= e.y <= max(y0, y1)):
-                continue
+        if area is not None and not cells.in_box(cells.box(*area), data.xy(e)):
+            continue
         out.append(e)
     return out
 
@@ -2074,7 +2229,7 @@ def _caps_that_bind(capped, net, lay, lg, runs, carried):
     where one of the net's lanes is full in a run of the judge (a faster belt was the setting's
     to give), a ``hands --allow`` one only where one of its hands is (5.0.26: a cap the
     designer chose that binds is limited by setting, not unresolved). ``carried``: {} the
-    first time, filled here with ``routed.lane_nets``."""
+    first time, filled here with ``routed.lane_nets``. ``lay``: the router's layout."""
     kinds = {w: k for w in capped for pre, k in ALLOW_CAPS.items() if w.startswith(pre)}
     if not kinds:
         return tuple(capped)
@@ -2252,6 +2407,21 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
     ``kept``, ``patched``, ``again``, ``maxflow``, ``memo``, ``compiled``, ``passthrough``,
     ``levels``, ``sizing``, ``lines``). Every keyword is ``route_layout``'s, with its meaning.
 
+    **The router's door.** The router holds game centres; this call is where a build's layout
+    goes in and comes out:
+
+    - in: ``layout`` (``centres.enter``); ``patch``, ``seeds`` and ``kept_seeds`` ({net:
+      entities}, each entity read in its own node); ``bounds`` (a box, its first and last
+      cells); what ``on_reach`` answers (entities).
+    - out: ``Routed.layout``, a layout in ``layout``'s node (``centres.leave``); the carriers
+      ``on_net`` is told, entities in that node.
+    - the same on both sides: ``blocked`` and ``standing`` (tiles), ``regions`` (``Frame``
+      values of tiles), ``Routed.pressure`` (tiles in a unit's own frame), and everything that
+      holds no place (``routed``, ``failed``, ``kept``, ``patched``, ``again``, ``maxflow``,
+      ``memo``, ``compiled``, ``passthrough``, ``levels``, ``sizing``, ``rides``, ``left``,
+      ``lines``). ``lines`` is the router's own text.
+    - the router's alone, in its form: the entries of ``store`` on disk (``compiled.Store``).
+
     A net that cannot be routed is a row of ``Routed.failed``, never an error (SPEC J2).
 
     **Known side effects (against SPEC U2 and B17), all the router's own and left as they are
@@ -2281,14 +2451,29 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
 
     ``hands_allow`` (5.2.1): the build's allowed short hand kinds (the ``hands`` step's
     ``--allow``), the kinds a carry hand may be; None: the route's own rungs."""
-    return routemod.route_layout(
-        flat, layout, cat, bounds=bounds, margin=margin, retries=retries, limit=limit,
-        blocked=blocked, hand=hand, patch=patch, ug=ug, group_budget=group_budget,
-        first=first, skip=skip, memo=memo, again=again, on_net=on_net,
-        on_reach=on_reach, seeds=seeds, retry=retry, pipe=pipe, store=store, keep=keep,
+    node = layout.node
+
+    def told(net, status, carriers, why, took):
+        return on_net(net, status, _rows_out(cat, carriers, node), why, took)
+
+    def asked(net, which, k, n):
+        mine = on_reach(net, which, k, n)
+        return None if mine is None else _rows_in(cat, mine)
+    res = routemod.route_layout(
+        flat, _in(layout, cat), cat, bounds=_box_in(bounds), margin=margin, retries=retries,
+        limit=limit, blocked=blocked, hand=hand,
+        patch=None if patch is None else _nets_in(cat, patch), ug=ug,
+        group_budget=group_budget, first=first, skip=skip, memo=memo, again=again,
+        on_net=None if on_net is None else told,
+        on_reach=None if on_reach is None else asked,
+        seeds=None if seeds is None else _nets_in(cat, seeds), retry=retry,
+        pipe=pipe, store=store, keep=keep,
         stale=stale, regions=regions, pinned_hand=pinned_hand, hand_size=hand_size, costs=costs,
         standing=standing, manual=manual, net_settings=net_settings, asks=asks, only=only,
-        kept_seeds=kept_seeds, hands_allow=hands_allow)
+        kept_seeds=None if kept_seeds is None else _nets_in(cat, kept_seeds),
+        hands_allow=hands_allow)
+    res.layout = centres.leave(res.layout, cat, node)
+    return res
 
 
 def route_unit(flat, layout, cat, unit, **settings):
@@ -2347,13 +2532,18 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
         fixed |= set(named)
         checks += nchecks
         prev = previous.get(factory)
-        new, hlines, ch = handsmod.assign(lay, flat, cat, prev, mode,
-                                          allow, hand, bulk_hand, downgrade, fixed, buildable,
-                                          model=_model(models, factory, flat),
-                                          checks=checks, where=factory,
-                                          required=table_required(flat, lay, cat, table, hand=hand,
-                                                                  bulk_hand=bulk_hand),
-                                          hold=research is not None)
+        # the router's door: ``hands.assign`` takes the layout and the committed one as the
+        # router holds them, and its layout comes back in this one's node
+        clay = _in(lay, cat)
+        cnew, hlines, ch = handsmod.assign(clay, flat, cat, _in(prev, cat), mode,
+                                           allow, hand, bulk_hand, downgrade, fixed, buildable,
+                                           model=_model(models, factory, flat),
+                                           checks=checks, where=factory,
+                                           required=_table_required(flat, clay, cat, table,
+                                                                    hand=hand,
+                                                                    bulk_hand=bulk_hand),
+                                           hold=research is not None)
+        new = centres.leave(cnew, cat, lay.node)
         out[factory] = new
         changed[factory] = {**named, **ch}
         if research is not None:
@@ -2390,7 +2580,6 @@ def _named_machine_hands(factory, flat, lay, cat):
     named inserter and is the design's from then on (the ``hands`` step leaves it). A long-handed
     one is the router's geometry (it reaches two tiles; renamed, it would reach nothing) and stays,
     with a ``named-hand`` finding. -> (layout, {key: (old, new)}, report lines, checks)."""
-    from . import lanes as lanesmod
     want = {}
     for path, inst in flat.insts.items():
         name = (getattr(inst, "kparams", None) or inst.params).get("inserter")
@@ -2404,7 +2593,7 @@ def _named_machine_hands(factory, flat, lay, cat):
         want[path] = (name, own)
     if not want:
         return lay, {}, [], []
-    g = lanesmod.build(lay, cat).graph
+    g = lane_graph(lay, cat).graph              # read for its keys and edges alone
     near = {}
     for k, node in g.nodes.items():
         if node.kind != "inserter" or not k.startswith("~"):
@@ -2456,12 +2645,16 @@ def tier(layouts, flats, cat, *, mode="minimize", allow=None, budgets=None, hand
     for factory, lay in list(layouts.items()):
         flat = flats[factory]
         table = (tables or {}).get(factory) or asks(flat, cat)
-        new, tlines, ch = tiers.assign(flat, lay, cat, mode, allow, budgets or {},
-                                       hand=hand, bulk_hand=bulk_hand, downgrade=downgrade,
-                                       model=_model(models, factory, flat),
-                                       every=every,
-                                       required=table_required(flat, lay, cat, table, hand=hand,
-                                                               bulk_hand=bulk_hand))
+        # the router's door: ``tiers.assign`` takes the layout as the router holds it, and its
+        # layout comes back in this one's node
+        clay = _in(lay, cat)
+        cnew, tlines, ch = tiers.assign(flat, clay, cat, mode, allow, budgets or {},
+                                        hand=hand, bulk_hand=bulk_hand, downgrade=downgrade,
+                                        model=_model(models, factory, flat),
+                                        every=every,
+                                        required=_table_required(flat, clay, cat, table,
+                                                                 hand=hand, bulk_hand=bulk_hand))
+        new = centres.leave(cnew, cat, lay.node)
         out[factory] = new
         changed[factory] = ch
         lines += [f"{factory}: {tlines[0]}"] + tlines[1:]
@@ -2523,8 +2716,9 @@ def cover_power(layouts, flats, cat, *, pole="medium-electric-pole", robust=None
                 raise StepError("cover power --seed without X,Y takes the `power grid X,Y` pole "
                                 "of a grid read (read-terrain --entities); give --seed X,Y")
             p = surface.places[factory]
+            # the grid read gives the pole's game position: the cell under it (the game boundary)
             fspec = robustmod.Spec(spec.tier, spec.budget, powermod.point_to_frame(
-                at[0], at[1], p), spec.area)
+                *cells.cell_of(at[0], at[1]), p), spec.area)
         if grid is not None:
             lines.append(f"{factory}: {powermod.grid_text(grid)}: {len(roots)} of its poles "
                          "in reach of the plot, the cover's roots")
@@ -2534,7 +2728,7 @@ def cover_power(layouts, flats, cat, *, pole="medium-electric-pole", robust=None
             prev = previous.get(factory)
             new, dlines, dchecks = domains.cover_domains(
                 flats[factory], lay, cat, doms, pole, keep_out=keep_out,
-                pinned_of=lambda owner: [] if fresh else _own(prev, owner, "p"),
+                pinned_of=lambda owner: [] if fresh else _own(prev, owner, "p", lay),
                 more=prob.more, roots=prob.roots)
             out[factory] = new
             lines += [f"{factory}: {ln}" for ln in dlines]
@@ -2552,7 +2746,7 @@ def cover_power(layouts, flats, cat, *, pole="medium-electric-pole", robust=None
             checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in cchecks]
             checks += _invariant_checks(factory, fkp.invariants(new, cat))
             continue
-        pinned = [] if fresh else _own(previous.get(factory), "power", "p")
+        pinned = [] if fresh else _own(previous.get(factory), "power", "p", lay)
         units = [] if flat else _power_units(flats.get(factory), lay, cat)
         if units:
             # 2.1.35 (Rory 11-07): poles in the hierarchy, as the routes are: each sealed module
@@ -2630,7 +2824,7 @@ def cover_robots(layouts, flats, cat, *, roboport="roboport", storage=None, trim
     for factory, lay in list(layouts.items()):
         near = robots.served(places, infra, out, factory, cat)
         keep_out = blocked.get(factory, frozenset())        # no roboport or chest on water
-        pinned = [] if fresh else _own(previous.get(factory), "robots", "r")
+        pinned = [] if fresh else _own(previous.get(factory), "robots", "r", lay)
         new, rep = robots.apply_robots(lay, cat, keep_out=keep_out, roboport=roboport,
                                        served=near, storage=None, pinned=pinned,
                                        trim=_trim(trim, "cover robots"),
@@ -2684,7 +2878,7 @@ def floorplan(surface, layouts, flats, cat, *, bridge_power=None, infra=None, gr
                              f"({', '.join(gone)}): taken out, the bridge is laid again around "
                              "the plots")
         infra_lay = fkp.Layout("surface", sf.name, covers=infra.covers, marks=infra.marks,
-                               entities=ents)
+                               entities=ents, node=infra.node)
     surface_lay = surfacemod.floorplan(sf, infra_lay)
     composed = compose.compose(surface_lay, out, cat)
     grid = terrainmod.grid(ground)
@@ -2704,9 +2898,9 @@ def floorplan(surface, layouts, flats, cat, *, bridge_power=None, infra=None, gr
         for p in s.plots.values():
             keep |= {(x, y) for x in range(p.x, p.x + p.w) for y in range(p.y, p.y + p.h)}
         for c in s.claims.values():
-            keep |= {(x, y) for x in range(c.x0, c.x1) for y in range(c.y0, c.y1)}
+            keep |= set(cells.box_cells((c.x0, c.y0, c.x1, c.y1)))
         for m in s.marks.values():
-            keep |= {(int(x), int(y)) for x, y in m.tiles}
+            keep |= {tuple(t) for t in m.tiles}
         if ground is not None:
             keep |= set(ground.blocked)              # no bridge pole on water or a cliff
         poles, blines = cover.bridge(list(s.entities.values()) + grid_rows, cat, keep, pole,
@@ -2714,7 +2908,7 @@ def floorplan(surface, layouts, flats, cat, *, bridge_power=None, infra=None, gr
         if poles and "bridge" not in surface_lay.covers:
             surface_lay.covers["bridge"] = fkp.Cover("bridge", "power", {"pole": pole})
         for e in poles:
-            surface_lay.add(e)
+            surface_lay.put(*e.row(e.node))     # the bridge's poles stand in surface cells
         lines += [f"bridge power: {l}" for l in blines] or ["bridge power: every network is "
                                                              "already joined"]
         composed = compose.compose(surface_lay, out, cat)
@@ -2820,7 +3014,7 @@ def checks(layouts, flats, cat, *, composed=None, surface=None, prior=(),
     for factory, lay in layouts.items():
         flat = flats[factory]
         ports = expand.port_edges(flat, lay, cat) if flat.ports else None   # 2.0.48
-        rep = connect.connect(lay, cat, connect.endpoints(flat), ports)
+        rep = connect_layout(lay, cat, connect.endpoints(flat), ports)
         reports[factory] = rep
         lines.append(f"{factory}: {rep.summary()}")
         found += [Check(c.code, f"{factory} {c.where}", c.msg) for c in rep.checks]

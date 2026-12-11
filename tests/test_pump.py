@@ -6,7 +6,7 @@ nothing until a pump breaks it up."""
 import os
 import unittest
 
-from fkcore import connect, expand, fkp, lang, route
+from fkcore import centres, connect, expand, fkp, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -19,7 +19,7 @@ def routed(text):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _notes = expand.expand_factory(flat, CAT)
-    r = route.route_layout(flat, lay, CAT)
+    r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
     rep = connect.connect(r.layout, CAT, connect.endpoints(flat),
                           expand.port_edges(flat, r.layout, CAT) or None)
     return flat, r, rep
@@ -40,7 +40,8 @@ net w2: pm -> b1
                 self.assertEqual(r.failed, {})
                 self.assertEqual({n: x.status for n, x in rep.nets.items()},
                                  {"w1": "connected", "w2": "connected"})
-                self.assertEqual(fkp.invariants(r.layout, CAT, nets=flat.nets), [])
+                self.assertEqual(fkp.invariants(centres.leave(r.layout, CAT), CAT,
+                                                nets=flat.nets), [])
 
     def test_a_pump_in_a_chain(self):
         with open(ROUTING, encoding="utf-8") as fh:
@@ -69,10 +70,10 @@ class LongPipeTest(unittest.TestCase):
         for x in range(n):
             if pump_at is not None and x in (pump_at, pump_at + 1):
                 if x == pump_at:
-                    ents.append(fkp.Entity("pm/m0", "pump", x + 1, 0.5, 4, {}))
+                    ents.append(centres.Entity("pm/m0", "pump", x + 1, 0.5, 4, {}))
                 continue
             net = "w" if pump_at is None or x < pump_at else "w2"
-            ents.append(fkp.Entity(f"~{net}/p{x}", "pipe", x + 0.5, 0.5, 0, {"net": net}))
+            ents.append(centres.Entity(f"~{net}/p{x}", "pipe", x + 0.5, 0.5, 0, {"net": net}))
         return connect.graph(ents, CAT)
 
     def test_a_segment_past_320_tiles_is_named(self):
@@ -96,7 +97,7 @@ class JudgedPumpTest(unittest.TestCase):
                        f"boil = Boiler @({x}, 0)\nnet w: src -> boil\n", "t.fk")
         flat = elaborate(f, dict(f.modules), CAT, "t")
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT, bounds=(-2, -6, x + 6, 6))
+        r = steps.route(flat, lay, CAT, bounds=(-2, -6, x + 5, 5))
         return steps.judge(flat, r.layout, CAT, steps.asks(flat, CAT)).nets["w"]
 
     def test_a_run_too_long_for_one_segment_is_design_bound(self):

@@ -9,7 +9,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, fkp, lanes
+from fkcore import flow, fkp, lanes, steps
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -50,7 +50,7 @@ class LabFieldTest(unittest.TestCase):
         ents = list(lay.entities.values())
         flat = self.ctx.flats["t"]
         makes = {k: set(m.makes) for k, m in flat.machines.items() if k.startswith(("red", "green"))}
-        got = lanes.contents(lanes.build(ents, CAT), CAT, makes=makes)
+        got = lanes.contents(steps.lane_graph(lay, CAT), CAT, makes=makes)
         seen = {"r": set(), "g": set()}
         for e in ents:
             net = e.attrs.get("net") or ""

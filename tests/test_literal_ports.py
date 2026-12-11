@@ -8,7 +8,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import connect, expand, lang, literal, route
+from fkcore import centres, connect, expand, lang, literal, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -51,10 +51,12 @@ class LiteralPortsTest(unittest.TestCase):
             json.dump(data, fh)
 
     def build(self, src):
+        """(flat, the expanded layout, ``route.Routed``, the judge): the layout and the route
+        are the router's side's (centres)."""
         path = os.path.join(self.dir, "main.fk")
         f = lang.parse(src, path)
         flat = elaborate(f, dict(f.modules), CAT)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r = route.route_layout(flat, lay, CAT)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat),
                               getattr(flat, "_port_edges", None))
@@ -94,7 +96,8 @@ class LiteralPortsTest(unittest.TestCase):
         self.assertEqual(r.failed, {})
         self.assertEqual((rep.nets["g"].status, rep.leaks), ("connected", []))
         # the route meets the carrier only across its west edge
-        laid = {(int(e.x), int(e.y)) for e in r.layout.entities.values() if e.owner == "~g"}
+        laid = {t for e in r.layout.entities.values() if e.owner == "~g"
+                for t in centres.tiles_of(CAT, e)}
         self.assertIn((7, 2), laid)
         self.assertFalse(laid & {(8, 1), (9, 1), (10, 1), (8, 3), (10, 3), (11, 2)})
 

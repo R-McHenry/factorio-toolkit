@@ -12,7 +12,7 @@ at a time, one design after another, and writes ``OUT_DIR/<set>.jsonl``. A desig
 ``--limit`` seconds gets a ``TIMEOUT`` line and the run goes on with the next one. ``--first N``:
 the first N designs of each set only.
 
-A line: ``i``, ``name``, ``secs`` (``route_layout`` alone), ``outcome`` (routed, failed, ERROR or
+A line: ``i``, ``name``, ``secs`` (the route step alone), ``outcome`` (routed, failed, ERROR or
 TIMEOUT), ``failed`` {net: why}, ``hash`` (of every entity), ``n`` (the carriers: belt, ug,
 split, ins, other), ``open`` and ``leaks`` (``connect``), ``checks`` (``routed.report``), ``rates``
 {"net:item": [asked, got]} (``routed.solve`` and ``shortfall.design_asks``: the review's basis,
@@ -53,13 +53,14 @@ def one(d, cat, mods):
         b = tuple(d["bounds"]) if d.get("bounds") else None
         # (5.2.1: ``FK_FUZZ_COST``, a ``route --cost`` spec for every design: ``carry=off`` for
         # the column without the hands as carriers)
-        r = route.route_layout(flat, lay, cat, bounds=b,
-                               costs=os.environ.get("FK_FUZZ_COST") or None)
+        r = steps.route(flat, lay, cat, bounds=b,
+                        costs=os.environ.get("FK_FUZZ_COST") or None)
         res["secs"] = round(time.perf_counter() - t0, 3)
         res["failed"] = {n: str(w)[:200] for n, w in r.failed.items()}
         res["outcome"] = "routed" if not r.failed else "failed"
-        lines = sorted(f"{k} {e.name} {e.x} {e.y} {e.dir} {sorted(e.attrs.items())}"
-                       for k, e in r.layout.entities.items())
+        # each entity by its origin cell and direction
+        lines = sorted(f"{k} {name} {x} {y} {d} {sorted(attrs.items())}"
+                       for k, name, x, y, d, attrs in r.layout.rows())
         res["hash"] = hashlib.sha1("\n".join(lines).encode()).hexdigest()[:10]
         res["n"] = {}
         for k, e in r.layout.entities.items():
@@ -68,12 +69,12 @@ def one(d, cat, mods):
                         else "split" if "splitter" in e.name else "ins" if "inserter" in e.name
                         else "other")
                 res["n"][kind] = res["n"].get(kind, 0) + 1
-        rep = connect.connect(r.layout, cat, connect.endpoints(flat), route._ports(flat))
+        rep = steps.connect_layout(r.layout, cat, connect.endpoints(flat), route._ports(flat))
         res["open"] = sorted(n for n, x in rep.nets.items() if x.status != "connected")
         res["leaks"] = [str(x)[:160] for x in rep.leaks]
         try:
-            rr = routed.solve(flat, r.layout, cat)
-            _l, checks = routed.report(rr, d["name"])
+            rr = steps.routed_rates(flat, r.layout, cat)
+            _l, checks = routed.report(rr, d["name"])       # the router's own result
             res["checks"] = sorted(f"{c.code} {c.where}: {c.msg}"[:240] for c in checks)
             rates = {}
             for net in flat.nets:
@@ -88,7 +89,7 @@ def one(d, cat, mods):
             res["rates"] = rates
         except Exception as exc:                                    # noqa: BLE001 - recorded
             res["judge_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
-        if steps is not None and hasattr(steps, "judge"):
+        if hasattr(steps, "judge"):
             try:
                 j = steps.judge(flat, r.layout, cat, steps.asks(flat, cat), failed=r.failed)
                 res["verdict"] = j.verdict.line
@@ -121,10 +122,7 @@ def worker(root, designs, out, start, limit, count):
     from fkcore.catalog import Catalog
     from fkcore.elaborate import elaborate
     import shortfall
-    try:
-        from fkcore import steps
-    except ImportError:
-        steps = None
+    from fkcore import steps
     cat = Catalog.load()
     mods = (connect, expand, lang, route, routed, elaborate, shortfall, steps)
     D = json.load(open(designs, encoding="utf-8"))[:count]

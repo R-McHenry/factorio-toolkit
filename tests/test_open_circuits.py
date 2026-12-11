@@ -4,7 +4,7 @@ wire, and drift seen on raw fields. Wires carried on poles are in test_circuits.
 import json
 import unittest
 
-from fkcore import circuits, codec, expand, fkp, lang, route, settings
+from fkcore import circuits, codec, expand, fkp, lang, settings, steps
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -19,7 +19,7 @@ def flat_of(src):
 def laid(src):
     flat = flat_of(src)
     lay, _notes = expand.expand_factory(flat, CAT)
-    r = route.route_layout(flat, lay, CAT)
+    r = steps.route(flat, lay, CAT)
     out, lines, cks = circuits.lay(flat, r.layout, CAT)
     return flat, out, lines, cks
 
@@ -338,7 +338,8 @@ class DriftTest(unittest.TestCase):
 
     def drifts(self, **kw):
         rows = self.rows()
-        v = type("V", (), {"verdict": "ok", "name": "programmable-speaker", "x": 3.5, "y": 0.5,
+        # a diff's verdict, at the speaker's origin cell
+        v = type("V", (), {"verdict": "ok", "name": "programmable-speaker", "x": 3, "y": 0,
                            "key": "t:spk/m0"})()
         return settings.drifts(settings.design(rows, None), settings.live(self.game(**kw)), [v],
                                {})

@@ -11,7 +11,8 @@ import unittest
 from unittest import mock
 
 from fkcore import __main__ as cli
-from fkcore import compose, connect, expand, fkp, flow, lang, lanes, merge, route, routed, sense
+from fkcore import (centres, compose, connect, expand, fkp, flow, lang, lanes, merge, route,
+                    routed, sense, steps)
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 from tests import test_sense
@@ -40,14 +41,20 @@ def flat_of(text):
 
 
 def routed_layout(text=SMELT):
+    """(flat, ``route.Routed``) on the router's side: its layout is the router's (centres)."""
     flat = flat_of(text)
     lay, notes = expand.expand_factory(flat, CAT)
-    r = route.route_layout(flat, lay, CAT)
+    r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
     return flat, r
 
 
 def L(rows):
-    return fkp.loads("fkp 1 factory t\n" + "\n".join(r.strip() for r in rows.strip().splitlines()))
+    return fkp.loads("fkp 2 factory t\n" + "\n".join(r.strip() for r in rows.strip().splitlines()))
+
+
+def C(rows):
+    """``L``'s layout as the router's side holds it."""
+    return centres.enter(L(rows), CAT)
 
 
 class SourceTest(unittest.TestCase):
@@ -111,13 +118,13 @@ class RecordTest(unittest.TestCase):
     def test_invariants(self):
         def problems(text, nets=("a", "b")):
             return "\n".join(fkp.invariants(L(text), CAT, nets=nets))
-        self.assertEqual(problems("e ~a|b/b0 transport-belt 0.5,0.5 E net=a|b"), "")
-        self.assertEqual(problems("e ~a|b/i0 inserter 0.5,0.5 E net=a+b"), "")
-        self.assertIn("two lanes, not 3", problems("e ~a|b/b0 transport-belt 0.5,0.5 E net=a|b|a"))
+        self.assertEqual(problems("e ~a|b/b0 transport-belt 0,0 E net=a|b"), "")
+        self.assertEqual(problems("e ~a|b/i0 inserter 0,0 E net=a+b"), "")
+        self.assertIn("two lanes, not 3", problems("e ~a|b/b0 transport-belt 0,0 E net=a|b|a"))
         self.assertIn("has no lanes (a|b): its nets are written a+b",
-                      problems("e ~a|b/i0 inserter 0.5,0.5 E net=a|b"))
+                      problems("e ~a|b/i0 inserter 0,0 E net=a|b"))
         self.assertIn("owner ~a|c is not a net",
-                      problems("e ~a|c/b0 transport-belt 0.5,0.5 E net=a|b"))
+                      problems("e ~a|c/b0 transport-belt 0,0 E net=a|b"))
 
     def test_the_row_belt_of_a_pair(self):
         flat = flat_of(SMELT)
@@ -132,16 +139,16 @@ class RecordTest(unittest.TestCase):
 
 class JudgeTest(unittest.TestCase):
     def test_a_side_load_onto_its_pair_is_no_leak(self):
-        rep = connect.connect(L("""
-            e x/b0 transport-belt 1.5,1.5 E net=a|b
-            e x/b1 transport-belt 2.5,1.5 E net=a|b
-            e y/s0 transport-belt 2.5,2.5 N net=a"""), CAT)
+        rep = connect.connect(C("""
+            e x/b0 transport-belt 1,1 E net=a|b
+            e x/b1 transport-belt 2,1 E net=a|b
+            e y/s0 transport-belt 2,2 N net=a"""), CAT)
         self.assertEqual(rep.leaks, [])
 
     def test_a_pair_into_one_of_its_nets_leaks_the_other(self):
-        rep = connect.connect(L("""
-            e x/b0 transport-belt 0.5,0.5 E net=a|b
-            e y/b0 transport-belt 1.5,0.5 E net=a"""), CAT)
+        rep = connect.connect(C("""
+            e x/b0 transport-belt 0,0 E net=a|b
+            e y/b0 transport-belt 1,0 E net=a"""), CAT)
         self.assertEqual([str(c) for c in rep.checks if c.code == "SPILL"],
                          ["SPILL net b: x/b0 feeds y/b0 (net a)"])
 
@@ -153,7 +160,8 @@ class RouteTest(unittest.TestCase):
         cls.rr = routed.solve(cls.flat, cls.r.layout, CAT)
 
     def test_one_job_and_a_join(self):
-        js = route.jobs(self.flat, expand.expand_factory(self.flat, CAT)[0], CAT)
+        js = route.jobs(self.flat, centres.enter(expand.expand_factory(self.flat, CAT)[0], CAT),
+                        CAT)
         self.assertNotIn("ore_", js)
         self.assertNotIn("fuel", js)
         self.assertEqual(len(js[PAIR].parts), 3)
@@ -162,7 +170,8 @@ class RouteTest(unittest.TestCase):
         self.assertIn("(ore_ on the left lane, fuel on the right)", line)
 
     def test_connected_no_leak(self):
-        self.assertEqual(fkp.invariants(self.r.layout, CAT, nets=self.flat.nets), [])
+        self.assertEqual(fkp.invariants(centres.leave(self.r.layout, CAT), CAT,
+                                        nets=self.flat.nets), [])
         rep = connect.connect(self.r.layout, CAT, connect.endpoints(self.flat))
         self.assertEqual({n: x.status for n, x in rep.nets.items()},
                          {n: "connected" for n in self.flat.nets})
@@ -202,13 +211,13 @@ class RouteTest(unittest.TestCase):
 
     def test_swapped_lanes_draw_lane(self):
         lay = self.r.layout
-        swapped = fkp.Layout(lay.level, lay.name, lay.size, dict(lay.insts), dict(lay.covers),
+        swapped = centres.Layout(lay.level, lay.name, lay.size, dict(lay.insts), dict(lay.covers),
                              dict(lay.plots), dict(lay.claims), dict(lay.marks),
                              dict(lay.entities))
         for k, e in lay.entities.items():
             if e.net == PAIR:
-                swapped.entities[k] = fkp.Entity(e.key, e.name, e.x, e.y, e.dir,
-                                                 dict(e.attrs, net="fuel|ore_"))
+                swapped.entities[k] = centres.Entity(e.key, e.name, e.x, e.y, e.dir,
+                                                     dict(e.attrs, net="fuel|ore_"))
         lines = [str(c) for c in routed.lane_checks(routed.solve(self.flat, swapped, CAT))]
         self.assertTrue(any(x.startswith("WRONG-LANE net ore_: its iron-ore reaches the left "
                                          "lane of") and "which the layout gives net fuel" in x
@@ -217,11 +226,13 @@ class RouteTest(unittest.TestCase):
     def test_a_rebuild_keeps_the_pair(self):
         # route patching (merged before lanes, 2026-10-22): the committed routes go to the router
         # as ``patch=``, which keeps, patches or routes each again
+        # the build's side: cell layouts, the router behind steps.route
         new, _notes = expand.expand_factory(self.flat, CAT)
-        pinned, again = flow._pinned_routes(self.flat, new, self.r.layout, CAT)
+        prev = centres.leave(self.r.layout, CAT)
+        pinned, again = flow._pinned_routes(self.flat, new, prev, CAT)
         self.assertIn(PAIR, pinned)
         self.assertEqual(again, {})
-        r2 = route.route_layout(self.flat, new, CAT, patch=pinned)
+        r2 = steps.route(self.flat, new, CAT, patch=pinned)
         self.assertIn(PAIR, r2.kept)
         self.assertEqual(r2.again, {})
 
@@ -236,16 +247,17 @@ class ClosedSideTest(unittest.TestCase):
             net p: a -> b
         """)
         lay = L("""
-            e a/m0 assembling-machine-1 1.5,1.5 recipe=iron-gear-wheel
-            e r/o0 fast-inserter 1.5,3.5 N net=p
-            e r/b0 transport-belt 1.5,4.5 E net=p
-            e r/u0 underground-belt 2.5,4.5 S net=p ug=in
-            e r/u1 underground-belt 2.5,7.5 S net=p ug=out
-            e r/b1 transport-belt 2.5,8.5 S net=p
-            e r/f0 fast-inserter 2.5,9.5 N net=p
-            e b/m0 assembling-machine-1 2.5,11.5 recipe=transport-belt""")
+            e a/m0 assembling-machine-1 1,1 recipe=iron-gear-wheel
+            e r/o0 fast-inserter 1,3 N net=p
+            e r/b0 transport-belt 1,4 E net=p
+            e r/u0 underground-belt 2,4 S net=p ug=in
+            e r/u1 underground-belt 2,7 S net=p ug=out
+            e r/b1 transport-belt 2,8 S net=p
+            e r/f0 fast-inserter 2,9 N net=p
+            e b/m0 assembling-machine-1 2,11 recipe=transport-belt""")
         lay.insts = {"a": fkp.Inst("a", "Assembler", {}, 0, 0, 0, ""),
                      "b": fkp.Inst("b", "Assembler", {}, 1, 9, 0, "")}
+        lay = centres.enter(lay, CAT)                       # the lane graph is the router's
         lg = lanes.build(lay, CAT)
         self.assertEqual(lg.closed, [(("r/b0", "R"), "r/u0")])
         lines = [str(c) for c in routed.lane_checks(routed.solve(flat, lay, CAT))]
@@ -262,7 +274,7 @@ class ExampleTest(unittest.TestCase):
         flat = elaborate_file(path, CAT)
         self.assertEqual([c for c in flat.checks if c.code == "CLOG"], [])
         lay, notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual((notes, r.failed), ([], {}))
         self.assertRegex(next(x for x in r.lines if x.startswith(f"routed    {PAIR}")),
                          r"trunk \d+ belts, \d+ underground ends, \d+ splitters \(ore_ on the left "
@@ -279,8 +291,9 @@ class ModuleTest(unittest.TestCase):
         flat = flat_of(f"module South {{\n{body}\n}}\nsouth = South @(0, 0)\n")
         self.assertEqual(flat.pairs, {"south/ore_|south/fuel": ("south/ore_", "south/fuel")})
         # fk merge renames a merged factory's carriers the same way
-        e = merge._rename(fkp.Entity("~ore_|fuel/b0", "transport-belt", 1.5, 0.5, 4,
-                                     {"net": "ore_|fuel"}), "south", {}, 0, 0)
+        sub, into = fkp.Layout("factory", "t"), fkp.Layout("factory", "merged")
+        e = merge._rename(sub.entity("~ore_|fuel/b0", "transport-belt", 1, 0, 4,
+                                     {"net": "ore_|fuel"}), sub, into, "south", {}, 0, 0)
         self.assertEqual((e.key, e.net), ("~south/ore_|south/fuel/b0", "south/ore_|south/fuel"))
         self.assertEqual(e.owner[1:], next(iter(flat.pairs)))
 
@@ -309,8 +322,8 @@ class PatchPairTest(unittest.TestCase):
     def patched(self, text, old=None):
         flat = flat_of(text)
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT, patch=old or self.old)
-        self.assertEqual(fkp.invariants(r.layout, CAT, nets=flat.nets), [])
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT, patch=old or self.old)
+        self.assertEqual(fkp.invariants(centres.leave(r.layout, CAT), CAT, nets=flat.nets), [])
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual({n: x.status for n, x in rep.nets.items()},
                          {n: "connected" for n in flat.nets})
@@ -372,7 +385,7 @@ class PatchPairTest(unittest.TestCase):
                 .replace("ore -> smelt", "ore -> smelt, smelt2")
                 .replace("coal -> smelt", "coal -> smelt, smelt2"))
         flat = flat_of(text)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         real = route._lane_job
 
         def no_growth(*a, **kw):          # the lane search finds no way from what stands
@@ -391,11 +404,11 @@ class WrongLaneTest(unittest.TestCase):
     leniency for the right belt in the wrong lane)."""
 
     def look(self, lanes_):
-        mini = MINI.replace("e ~iron/b2 transport-belt 4.5,0.5 E net=iron",
-                            "e ~iron/b2 transport-belt 4.5,0.5 E net=iron|gear")
+        mini = MINI.replace("e ~iron/b2 transport-belt 4,0 E net=iron",
+                            "e ~iron/b2 transport-belt 4,0 E net=iron|gear")
         s = compose.compose(fkp.loads(test_sense.SURFACE), {"mini": fkp.loads(mini)}, CAT)
         live = copy.deepcopy(test_sense.live_as_designed(s))
-        belt = test_sense.find(live, "transport-belt", 14.5, 0.5)
+        belt = test_sense.find(live, "transport-belt", 14, 0)
         belt["lanes"] = lanes_
         belt["items"] = {i: n for lane in lanes_ for i, n in lane.items()}
         rep = sense.sense(s, live, CAT, test_sense.AREA, test_sense.WATCH,
@@ -430,7 +443,7 @@ class RatesCommandTest(unittest.TestCase):
             fh.write(SMELT)
         self.assertIn("no routed rates: t.fkp has no routes yet", self.rates())
         flat, r = routed_layout()
-        fkp.save(r.layout, os.path.join(self.dir, "t.fkp"), CAT)
+        fkp.save(centres.leave(r.layout, CAT), os.path.join(self.dir, "t.fkp"), CAT)
         text = self.rates()
         self.assertIn("routed t (the lanes and inserters as laid)", text)
         self.assertIn("on t.fkp as last laid out", text)

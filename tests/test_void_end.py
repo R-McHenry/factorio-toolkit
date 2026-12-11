@@ -69,7 +69,7 @@ class VoidBuildTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fkvoid-")
         lava = frozenset((x, y) for x in range(20, 26) for y in range(0, 30))
-        terrain.save(terrain.Terrain("vulcanus", (-10, -10, 60, 60), 1, {}, frozenset(), lava, [],
+        terrain.save(terrain.Terrain("vulcanus", (-10, -10, 59, 59), 1, {}, frozenset(), lava, [],
                                      {}), os.path.join(self.dir, "map.terrain.json"))
         files = {"t.surface": "surface  vulcanus\nmode     play\nterrain  map\ncatalog  base\n"
                               "place dump = dump plot 0,0 40x30\n",
@@ -101,7 +101,7 @@ class VoidBuildTest(unittest.TestCase):
         self.assertEqual(len(hands), 2)
         self.assertFalse([e for e in lay.entities.values() if e.attrs.get("dnp") and e.key != "v/c0"])
         # the hand into the Void stands beside it, dropping onto its (lava) tile
-        self.assertTrue(any(e.x == 19.5 and e.y == 10.5 for e in hands), [(e.x, e.y) for e in hands])
+        self.assertTrue(any(lay.xy(e) == (19, 10) for e in hands), [lay.xy(e) for e in hands])
 
     def test_on_lava_no_terrain_line(self):
         ctx = self.build(DUMP)

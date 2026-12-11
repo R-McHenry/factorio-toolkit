@@ -14,7 +14,7 @@ import sys
 import unittest
 import zlib
 
-from fkcore import apply, codec, expand, fresh, lang, route
+from fkcore import apply, centres, codec, expand, fresh, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate
 from fkcore.sense import Verdict
@@ -164,7 +164,7 @@ class PlayerPatchesTest(unittest.TestCase):
         flat = flat_of("inbox = Chest<requester, item=iron-plate> @(2, 2)\n"
                        "gear  = Assembler<recipe=iron-gear-wheel> @(5, 2)\n"
                        "net plates: inbox -> gear\n")
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)     # the router's side
         r = route.route_layout(flat, lay, CAT, hand="inserter")
         # the plain hand stands between the two; the machine is asked its 2 plates/s at full
         # speed (the ask table), so the ladder's first rung adds a belt leg beside it, and no
@@ -186,7 +186,8 @@ class PlayerPatchesTest(unittest.TestCase):
         self.assertIsNone(upgrade_run._hand(patched.replace("--hand inserter", "--hand any")))
 
 
-def v(verdict, name, x=0.5, y=0.5, wrong=()):
+def v(verdict, name, x=0, y=0, wrong=()):
+    """A diff's verdict on cell (x, y)."""
     return Verdict(verdict, name, x, y, wrong_items=list(wrong))
 
 
@@ -248,9 +249,9 @@ class FakeLink:
 class FreshTest(unittest.TestCase):
     def fresh(self, r):
         class Look:
-            rep = Diff([v("ok", "transport-belt", 1.5, 1.5, ["pipe"]),
-                        v("ok", "transport-belt", 2.5, 1.5),
-                        v("ok", "underground-belt", 3.5, 1.5, ["steel-plate", "pipe"])])
+            rep = Diff([v("ok", "transport-belt", 1, 1, ["pipe"]),
+                        v("ok", "transport-belt", 2, 1),
+                        v("ok", "underground-belt", 3, 1, ["steel-plate", "pipe"])])
         saved = fresh.look.run
         fresh.look.run = lambda *a, **k: Look
         game = os.path.join(os.path.dirname(__file__), "..", "kickoff", "template", "game")
@@ -275,7 +276,7 @@ class FreshTest(unittest.TestCase):
         self.assertIn('inserter\\", 5.5, 1.5]', r.sent[0])
         self.assertIn("3 of 3 ordered up (2 belts, 1 inserter, 0 crafters, 0 chests; "
                       "iron-gear-wheel, pipe, steel-plate)", lines[0])
-        self.assertIn("inserter 5.5,1.5 holds iron-gear-wheel", "\n".join(lines))
+        self.assertIn("inserter 5,1 holds iron-gear-wheel", "\n".join(lines))     # its cell
 
     def test_a_crafters_old_product_goes_too(self):
         # 1.7 (Rory, 2026-10-21): the 2005 player's shop, switched from stone furnaces to labs:
@@ -289,9 +290,9 @@ class FreshTest(unittest.TestCase):
         self.assertIn("4 of 4 ordered up (2 belts, 0 inserters, 1 crafter, 1 chest; pipe, "
                       "steel-plate, stone-furnace)", lines[0])
         text = "\n".join(lines)
-        self.assertIn("assembling-machine-2 7.5,4.5 holds stone-furnace, which its recipe no "
-                      "longer makes", text)
-        self.assertIn("passive-provider-chest 9.5,4.5 holds stone-furnace, which none of its "
+        self.assertIn("assembling-machine-2 7,4 holds stone-furnace, which its recipe no "
+                      "longer makes", text)                                # origin cells
+        self.assertIn("passive-provider-chest 9,4 holds stone-furnace, which none of its "
                       "machines makes now", text)
 
     def test_what_ghosts_elsewhere_wait_for_is_named(self):

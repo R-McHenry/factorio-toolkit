@@ -9,7 +9,7 @@ budget only and is no longer handed in."""
 import unittest
 from unittest import mock
 
-from fkcore import expand, fkp, fluid_route, lang, route
+from fkcore import centres, expand, fluid_route, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.routesettings import Choice, NetSettings
@@ -30,11 +30,12 @@ def two():
     f = lang.parse(TWO, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _notes = expand.expand_factory(flat, CAT)
-    return flat, lay
+    return flat, centres.enter(lay, CAT)
 
 
 def belt(net, x, y):
-    return fkp.Entity(f"~{net}/b{x}_{y}", "transport-belt", x + 0.5, y + 0.5, 4, {"net": net})
+    return centres.Entity(f"~{net}/b{x}_{y}", "transport-belt", x + 0.5, y + 0.5, 4,
+                          {"net": net})
 
 
 class Fake:

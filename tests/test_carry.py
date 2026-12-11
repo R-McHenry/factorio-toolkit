@@ -14,7 +14,7 @@ are ``tests/test_inserter_moves.py``'s."""
 import unittest
 from collections import Counter
 
-from fkcore import avail, expand, lang, route, routed, steiner
+from fkcore import avail, centres, expand, lang, route, routed, steiner
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -39,7 +39,7 @@ def routed_fan(costs=None):
     f = lang.parse(FAN, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay = expand.expand_factory(flat, CAT)[0]
-    r = route.route_layout(flat, lay, CAT, costs=costs)
+    r = route.route_layout(flat, centres.enter(lay, CAT), CAT, costs=costs)
     names = Counter(e.name for e in r.layout.entities.values() if e.owner.startswith("~"))
     return flat, r, names
 

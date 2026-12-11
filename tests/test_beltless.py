@@ -13,7 +13,7 @@ offline: no game, just the layout and the router.
 """
 import unittest
 
-from fkcore import expand, fkp, lang, route
+from fkcore import centres, expand, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -40,7 +40,7 @@ def laid(src):
     f = lang.parse(src, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _notes = expand.expand_factory(flat, CAT)
-    r = route.route_layout(flat, lay, CAT)
+    r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
     return flat, r
 
 

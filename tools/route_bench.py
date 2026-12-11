@@ -422,12 +422,13 @@ def run_job(job):
     """Route and judge one job in this process -> its result dict."""
     ctx = _setup()
     cat, rec = ctx["cat"], ctx["rec"]
-    from fkcore import connect, expand, lang, route, routed
+    from fkcore import centres, connect, expand, lang, route, routed
     from fkcore.elaborate import elaborate
     t0 = time.perf_counter()
     f = lang.parse(job.text, f"{job.name}.fk")
     flat = elaborate(f, dict(f.modules), cat, job.name)
     lay, _notes = expand.expand_factory(flat, cat)
+    lay = centres.enter(lay, cat)        # the router's record; job.bounds are the router's box
     rec.source, before = job.name, len(rec.nets)
     r = route.route_layout(flat, lay, cat, bounds=job.bounds)
     t_route = time.perf_counter() - t0

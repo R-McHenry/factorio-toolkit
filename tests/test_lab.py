@@ -28,7 +28,7 @@ class AloneBase(unittest.TestCase):
                    "place iron = smelting plot 10,90 26x26\n")
         self.write("game/nauvis.build.fkb", "read_surface nauvis\n")
         self.write("game/map.terrain.json", "{}")
-        self.write("game/nauvis.fkp", "fkp 1 surface nauvis\n")
+        self.write("game/nauvis.fkp", "fkp 2 surface nauvis\n")
 
     def write(self, rel, text):
         path = os.path.join(self.run, rel)
@@ -115,14 +115,14 @@ class AloneTest(AloneBase):
         # 2.1.31: emptying the workspace lost write_layout's MODULE.fkp, so `route --only stale`
         # pinned nothing and every rebuild of a 1300-net loop routed it all again
         ws, _ = alone.prepare(self.game, "iron")
-        self.write("lab/iron/smelting.fkp", "fkp 1 module smelting\n")
+        self.write("lab/iron/smelting.fkp", "fkp 2 factory smelting\n")
         self.write("lab/iron/stale.txt", "x")
-        self.write("lab/iron/lab.fkp", "fkp 1 surface lab\n")
+        self.write("lab/iron/lab.fkp", "fkp 2 surface lab\n")
         ws, _ = alone.prepare(self.game, "iron")
-        self.assertEqual(self.read(ws, "smelting.fkp"), "fkp 1 module smelting\n")
+        self.assertEqual(self.read(ws, "smelting.fkp"), "fkp 2 factory smelting\n")
         self.assertNotIn("stale.txt", os.listdir(ws))
         self.assertNotIn("lab.fkp", os.listdir(ws))          # the surface's own holds the old slot
-        self.write("game/smelting.fkp", "fkp 1 module smelting # game\n")
+        self.write("game/smelting.fkp", "fkp 2 factory smelting # game\n")
         ws, _ = alone.prepare(self.game, "iron")
         self.assertIn("# game", self.read(ws, "smelting.fkp"))
 
@@ -255,10 +255,15 @@ class StandinTest(AloneBase):
 
     def test_the_feed_takes_the_fastest_loader_and_belt(self):
         # 2.1.31: a yellow loader fed a lab port 15/s and starved a blue-belt line of ore
-        text = standin.lua_feed("lab", "lab", [dict(k="loader", at=[0.5, 1], port="m/a", dir="north",
+        from fkcore.catalog import Catalog
+        text = standin.lua_feed("lab", "lab", [dict(k="loader", at=[0, 1], port="m/a", dir="north",
                                                     type="output"),
-                                               dict(k="belt", at=[0.5, 0.5], port="m/a", dir="north")])
+                                               dict(k="belt", at=[0, 0], port="m/a", dir="north")],
+                                Catalog.load())
         link.assert_safe("/sc " + text)
+        # each stands at the game position of its origin cell
+        self.assertIn("k='loader', x=0.5, y=1.0", text)
+        self.assertIn("k='belt', x=0.5, y=0.5", text)
         self.assertIn("'turbo-loader', 'express-loader'", text)
         self.assertIn("'turbo-transport-belt', 'express-transport-belt'", text)
         self.assertNotIn("loader = 'loader'", text)

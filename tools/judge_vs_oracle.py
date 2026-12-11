@@ -37,7 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
-from fkcore import fkp, oracle, routed  # noqa: E402
+from fkcore import cells, fkp, oracle, steps  # noqa: E402
 sys.path.insert(0, HERE)
 import corpus as ct  # noqa: E402  (tools/corpus.py: the corpus's judge)
 from fkcore import throughput as tp  # noqa: E402
@@ -78,7 +78,7 @@ def load(entry, layout=None):
 def judge(flat, lay, cat, hands):
     """{belt key: (L, R)} items/s the judge admits, the tiles in the judge's topological order,
     and the routed result."""
-    rr = routed.solve(flat, lay, cat, hand=hands[0], bulk_hand=hands[1])
+    rr = steps.routed_rates(flat, lay, cat, hand=hands[0], bulk_hand=hands[1])
     order = []
     seen = set()
     for nid in tp._topo(rr.lg):
@@ -98,17 +98,19 @@ def port_solve(entry, flat, lay, cat):
     """``tools/corpus.py`` ``port_rows``' solve, kept to read its lane flows: (lane graph,
     result, {port: {lane node: items}}). The same calls in the same order; port_rows returns
     only the end rows."""
-    from fkcore import expand, lanes, rates
+    from fkcore import expand, rates
     edges = expand.port_edges(flat, lay, cat)
     hand, bulk = ct.force_hands(entry)
-    lg = lanes.build(lay, cat, hand=hand, bulk_hand=bulk)
+    lg = steps.lane_graph(lay, cat, hand=hand, bulk_hand=bulk)
     view, _ins, _outs = rates.open_ports(flat)
     model = rates.solve(view)
     flat._port_edges = edges
-    machines, supply, demand, _base = routed._ends(view, lay, cat, model, lg)
+    machines, supply, demand, _base = steps.routed_ends(view, lay, cat, model, lg)
     at = {}
     for e in lay.entities.values():
-        at.setdefault((int(float(e.x) // 1), int(float(e.y) // 1)), e.key)
+        # the cell under the entity's middle, from its doubled centre
+        cx2, cy2 = cells.centre2(lay.xy(e), cat.size(e.name), lay.dir(e))
+        at.setdefault((cx2 // 2, cy2 // 2), e.key)
     lanes_of = {}
     for key, pe in edges.items():
         if key not in entry.ends:

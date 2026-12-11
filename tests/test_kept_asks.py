@@ -57,12 +57,12 @@ class KeptAskTest(unittest.TestCase):
             self.assertEqual(r.lines[1], "kept      a: its carriers are already laid (pinned)")
 
     def test_a_kept_file_keeps_the_ask_it_was_laid_for(self):
-        belt = fkp.Entity("~a/b0", "transport-belt", 0.5, 0.5, 0, {})
+        lay = fkp.Layout("factory", "f", size=(4, 4))
+        belt = lay.put("~a/b0", "transport-belt", 0, 0, 0)
         design.write_net(self.out, "f", "a", "routed", [belt], stamp=True, asked=2.5)
         ctx = SimpleNamespace(out=self.out)
 
         def r(kept):
-            lay = SimpleNamespace(entities={belt.key: belt})
             return SimpleNamespace(layout=lay, kept=["a"] if kept else [],
                                    routed=[] if kept else ["a"], failed={}, patched={},
                                    rides={}, memo={}, accepted={},

@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import codec, connect, expand, fkp, flow, lang, route
+from fkcore import centres, codec, connect, expand, fkp, flow, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, elaborate_file
 
@@ -19,7 +19,7 @@ def build(text):
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, notes = expand.expand_factory(flat, CAT)
     assert fkp.invariants(lay, CAT) == [], fkp.invariants(lay, CAT)
-    return flat, lay
+    return flat, centres.enter(lay, CAT)          # the router's side: game centres
 
 
 class DirectJoinTest(unittest.TestCase):
@@ -50,7 +50,7 @@ class FluidRouteTest(unittest.TestCase):
     def route(self, name):
         flat = elaborate_file(os.path.join(GAME, f"{name}.fk"), CAT)
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         return flat, r, rep
 
@@ -63,7 +63,7 @@ class FluidRouteTest(unittest.TestCase):
         self.assertEqual({n: x.status for n, x in rep.nets.items()},
                          {"steam": "connected", "water": "connected"})
         self.assertEqual(rep.checks, [])                 # no UNROUTED, OPEN or LEAK
-        self.assertEqual(fkp.invariants(r.layout, CAT, nets=flat.nets), [])
+        self.assertEqual(fkp.invariants(centres.leave(r.layout, CAT), CAT, nets=flat.nets), [])
         for key, e in r.layout.entities.items():
             if key.startswith("~"):
                 self.assertEqual((e.net, e.name, key.split("/")[1][0]),
@@ -86,7 +86,7 @@ class FluidRouteTest(unittest.TestCase):
                 failed["water"] = "fake: no pipe route"
             return added, how, failed
         flat = elaborate_file(os.path.join(GAME, "steam.fk"), CAT)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         with mock.patch.object(fluid_route, "route", water_fails):
             r = route.route_layout(flat, lay, CAT)
             self.assertEqual((sorted(r.memo), r.failed),
@@ -135,11 +135,12 @@ class FluidRouteTest(unittest.TestCase):
     def test_deterministic(self):
         a = self.route("steam")[1]
         b = self.route("steam")[1]
-        self.assertEqual(fkp.dumps(a.layout), fkp.dumps(b.layout))
+        self.assertEqual(fkp.dumps(centres.leave(a.layout, CAT)),
+                         fkp.dumps(centres.leave(b.layout, CAT)))
 
     def test_the_codec_writes_the_direction(self):
         _flat, r, _rep = self.route("steam")
-        rows, _ = codec.read_blueprint(codec.fkp_to_blueprint(r.layout))
+        rows, _ = codec.read_blueprint(codec.fkp_to_blueprint(centres.leave(r.layout, CAT)))
         by_key = {row["src"]: row for row in rows}
         self.assertEqual(by_key["~steam/g1"]["direction"], 12)
         self.assertIsNone(by_key["~steam/p0"]["direction"])

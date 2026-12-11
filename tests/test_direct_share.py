@@ -4,7 +4,7 @@ source and dest are a tile apart")."""
 import unittest
 from unittest import mock
 
-from fkcore import connect, expand, fkp, lang, route, unitroute
+from fkcore import centres, connect, expand, fkp, lang, route, unitroute
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -30,7 +30,7 @@ def build(text):
 
 def routed(text):
     flat, lay = build(text)
-    return flat, route.route_layout(flat, lay, CAT)
+    return flat, route.route_layout(flat, centres.enter(lay, CAT), CAT)
 
 
 def status(flat, r):
@@ -67,7 +67,7 @@ def items_of(flat, *nets):
 class DirectShareTest(unittest.TestCase):
     def assert_connected(self, flat, r):
         self.assertEqual(r.failed, {}, r.lines)
-        self.assertEqual(fkp.invariants(r.layout, CAT, nets=flat.nets), [])
+        self.assertEqual(fkp.invariants(centres.leave(r.layout, CAT), CAT, nets=flat.nets), [])
         st, rep = status(flat, r)
         self.assertEqual(set(st.values()), {"connected"}, rep.lines())
         self.assertEqual(rep.leaks, [])
@@ -145,9 +145,11 @@ net cb items copper-cable: q -> w
 """
         flat, r = routed(text)
         _flat, lay = build(text)
-        pinned, again = flow._pinned_routes(flat, lay, r.layout, CAT)
+        pinned, again = flow._pinned_routes(flat, lay, centres.leave(r.layout, CAT, lay.node), CAT)
         self.assertEqual(again, {})
-        r2 = route.route_layout(flat, lay, CAT, patch=pinned)
+        r2 = route.route_layout(flat, centres.enter(lay, CAT), CAT,
+                                patch={n: [centres.entity_in(CAT, e, e.node) for e in ents]
+                                       for n, ents in pinned.items()})
         self.assert_connected(flat, r2)
         lone = {n: h for n, h in riders(r).items()
                 if not any(unitroute.route_net_of(k) == n for k in laid(r))}

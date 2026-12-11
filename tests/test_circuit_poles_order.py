@@ -12,33 +12,32 @@ per promise.
 import os
 import unittest
 
-from fkcore import circuits, expand, fkp, flow, hull, route
+from fkcore import circuits, expand, fkp, flow, hull, route, steps
 from fkcore.frame import Frame
 
-from test_circuits import CAT, flat_of
-from test_wire_ports import src
-import test_words
+from tests.test_circuits import CAT, flat_of
+from tests.test_wire_ports import src
+from tests import test_words
 
 
 def routed(text):
     flat = flat_of(text)
     lay, _notes = expand.expand_factory(flat, CAT)
-    return flat, route.route_layout(flat, lay, CAT).layout
+    return flat, steps.route(flat, lay, CAT).layout
 
 
 def tiles(lay, keep):
     out = {}
     for e in lay.entities.values():
         if keep(e):
-            for t in fkp.tiles_of(CAT, e):
+            for t in lay.cells(CAT, e):
                 out[t] = e.key
     return out
 
 
 def port_tile(lay):
-    """The tile the long-wire case's port pole stands on (laid on a clean copy)."""
-    pole = lay.entities["circuit-poles/port-g-ctl"]
-    return int(float(pole.x)), int(float(pole.y))
+    """The cell the long-wire case's port pole stands on (laid on a clean copy)."""
+    return lay.xy(lay.entities["circuit-poles/port-g-ctl"])
 
 
 #: the wire port on the south edge, its constant far below it: the wire needs the port's pole
@@ -58,8 +57,8 @@ class PolesKeepOffRoutes(unittest.TestCase):
     def test_the_circuits_move_and_drop_nothing_the_route_laid(self):
         flat, lay = routed(src(**LONG))
         out, _lines, _cks = circuits.lay(flat, lay, CAT)
-        place = {k: (e.name, e.x, e.y, e.dir) for k, e in lay.entities.items()}
-        self.assertEqual({k: (e.name, e.x, e.y, e.dir) for k, e in out.entities.items()
+        place = {k: lay.entities[k].row(lay.node)[1:5] for k in lay.entities}
+        self.assertEqual({k: e.row(out.node)[1:5] for k, e in out.entities.items()
                           if e.owner != circuits.POLE_OWNER}, place)
 
     def test_a_wire_added_changes_no_route(self):
@@ -67,15 +66,15 @@ class PolesKeepOffRoutes(unittest.TestCase):
         _f, without = routed(src(**LONG).replace("wire W red: k -> g.ctl", "")
                              .replace("  when ctl.iron-gear-wheel < 50", ""))
         def carriers(lay):
-            return sorted((e.key, e.name, e.x, e.y, e.dir) for e in lay.entities.values()
+            return sorted(e.row(lay.node)[:5] for e in lay.entities.values()
                           if e.owner.startswith("~"))
         self.assertEqual(carriers(with_wire), carriers(without))
 
 
 class PortPoleIsDeterministic(unittest.TestCase):
     def test_the_port_pole_stands_on_the_declared_edge_whatever_the_hull(self):
-        # exp10: fe_start.gear_ctl @n7 stood on 1033.5,1089.5 when the route had laid the
-        # module whole (the hull's edge) and on 1033.5,1084.5 when a net of it failed
+        # exp10: fe_start.gear_ctl @n7 stood on cell 1033,1089 when the route had laid the
+        # module whole (the hull's edge) and on cell 1033,1084 when a net of it failed
         flat, lay = routed(src(**LONG))
         res = hull.resolver(flat)
         got = []
@@ -105,8 +104,7 @@ class PortTileTaken(unittest.TestCase):
 
     def test_a_pole_on_the_port_tile_is_the_port_pole(self):
         lay = self.lay.copy()
-        lay.add(fkp.Entity("power/p1", "medium-electric-pole", self.at[0] + 0.5,
-                           self.at[1] + 0.5))
+        lay.put("power/p1", "medium-electric-pole", *self.at)
         out, lines, cks = circuits.lay(self.flat, lay, CAT)
         self.assertEqual(cks, [])
         self.assertNotIn("circuit-poles/port-g-ctl", out.entities)
@@ -117,15 +115,14 @@ class PortTileTaken(unittest.TestCase):
 
     def test_anything_else_there_is_a_wire_port_line_and_stays(self):
         lay = self.lay.copy()
-        belt = fkp.Entity("x/b0", "transport-belt", self.at[0] + 0.5, self.at[1] + 0.5, 0)
-        lay.add(belt)
+        belt = lay.put("x/b0", "transport-belt", *self.at, 0)
         out, _lines, cks = circuits.lay(self.flat, lay, CAT)
         got = [c for c in cks if c.code == "wire-port"]
         self.assertEqual(len(got), 1, cks)
         self.assertIn(f"its tile {self.at[0]},{self.at[1]} holds x/b0 (transport-belt)",
                       got[0].msg)
         e = out.entities["x/b0"]
-        self.assertEqual((e.x, e.y, e.dir), (belt.x, belt.y, belt.dir))
+        self.assertEqual((out.xy(e), out.dir(e)), (lay.xy(belt), lay.dir(belt)))
         self.assertNotIn("circuit-poles/port-g-ctl", out.entities)
 
 
@@ -168,7 +165,7 @@ class FailedSeedIsSaid(test_words.Case):
         self.assertIn("gear: 1 -> 3, through your seed, 1 carriers", third)
         self.assertIn("1 through your seed", third)
         rec = self.recs(d)["gear"]
-        self.assertIn(("splitter", 9, 30.5, 8), test_words.places(rec))
+        self.assertIn(("splitter", 8, 30, 8), test_words.places(rec))     # its origin cell
 
 
 if __name__ == "__main__":

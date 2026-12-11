@@ -18,8 +18,9 @@ The carriers are cut by the walk the route step's ``dnp`` uses (``route.dnp_carr
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
+from . import centres
 from . import connect as connectmod
 from . import fkp as fkpmod
 from .material import bill_of
@@ -133,6 +134,8 @@ def cut(layout, flat, cat, *, without=(), only=(), cells=None):
 
     # the rows: copies, so a script's edit of one stage's row is not another's
     src = layout.entities
+    # the router's walk reads rows at their game centres
+    rows = {k: centres.entity_in(cat, e, layout.node) for k, e in src.items()}
     ents, marked = {}, []
     owners = {}                              # cut instance owner -> rows marked
     for k, e in src.items():
@@ -144,10 +147,10 @@ def cut(layout, flat, cat, *, without=(), only=(), cells=None):
             attrs["dnp"] = 1
             marked.append(k)
             owners[owner] = owners.get(owner, 0) + 1
-        ents[k] = fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, attrs)
+        ents[k] = replace(e, attrs=attrs)
 
     table = connectmod.endpoints(flat)
-    dead, trees, g = routemod.dnp_carriers(flat, src.values(), cat, is_cut, table=table)
+    dead, trees, g = routemod.dnp_carriers(flat, rows.values(), cat, is_cut, table=table)
     left_nets = []
     carriers = 0
     for net, gone in dead.items():
@@ -183,7 +186,7 @@ def cut(layout, flat, cat, *, without=(), only=(), cells=None):
             text += f"; kept inside it: {', '.join(sorted(inside, key=fkpmod.natural_key))}"
         left_inst.append((p, text))
 
-    starved = _starved(flat, table, is_cut, g, src, cat, routemod)
+    starved = _starved(flat, table, is_cut, g, rows, cat, routemod)
 
     out = layout.copy(entities=ents)
     built = [e for e in ents.values() if not e.attrs.get("dnp")]
@@ -261,7 +264,7 @@ def settings_of(layout, keys):
     another piece) gets a ``net`` line for it (:func:`piece_nets`), so the piece passes the layout
     check against the whole it is cut from."""
     paths = {_path(k) for k in keys}
-    ents = {k: fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs))
+    ents = {k: replace(e, attrs=dict(e.attrs))
             for k, e in layout.entities.items()
             if _under(k, paths) is not None and not e.attrs.get("dnp")}
     wires = [w for w in layout.wires

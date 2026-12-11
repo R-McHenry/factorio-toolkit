@@ -22,12 +22,12 @@ from fkcore.sim import Sim
 CAT = Catalog.load()
 
 MALL = """\
-fkp 1 factory mall
+fkp 2 factory mall
 size 8x4
-e am_n/m0 decider-combinator 0.5,1
-e am_p/m0 arithmetic-combinator 2.5,1
-e am_t/m0 wooden-chest 4.5,0.5
-e rp/m0 wooden-chest 6.5,0.5
+e am_n/m0 decider-combinator 0,1
+e am_p/m0 arithmetic-combinator 2,1
+e am_t/m0 wooden-chest 4,0
+e rp/m0 wooden-chest 6,0
 wire am_net green
 wire am_sum red
 w am_net green am_n/m0.in rp/m0

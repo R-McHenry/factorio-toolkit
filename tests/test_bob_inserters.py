@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import arms, codec, connect, flow, lanes, route, settings, supply
+from fkcore import arms, centres, codec, connect, flow, lanes, route, settings, supply
 from fkcore import fkp as fkpmod
 from fkcore import lanesearch
 from fkcore.catalog import Catalog
@@ -42,7 +42,13 @@ def _row(name, stock, enabled):
 
 
 def _ins(key, x, y, d, **attrs):
-    return fkpmod.Entity(key, "inserter", x, y, d, dict(attrs))
+    """An inserter as the router's side holds it: its game centre."""
+    return centres.Entity(key, "inserter", x, y, d, dict(attrs))
+
+
+def _put_ins(lay, key, x, y, d, **attrs):
+    """An inserter of a cell layout at its origin cell."""
+    return lay.put(key, "inserter", x, y, d, dict(attrs))
 
 
 
@@ -90,7 +96,7 @@ class Paper(unittest.TestCase):
         code, ctx = _run_keeping_sizing(os.path.join(self.dir, "nauvis.build.fkb"), self.sizing,
                                         cat=CAT, echo=lambda _l: None)
         self.assertEqual(code, 0, ctx.log)
-        return ctx.layouts["t"]
+        return centres.enter(ctx.layouts["t"], CAT)
 
     def laid(self, lay):
         return [e for e in lay.entities.values() if e.owner.startswith("~")]
@@ -130,9 +136,9 @@ class CapabilityTest(Paper):
 
 class ModelTest(unittest.TestCase):
     def test_a_corner_inserter_picks_north_and_drops_east(self):
-        ents = [fkpmod.Entity("a", "wooden-chest", 0.5, 0.5, None, {}),
+        ents = [centres.Entity("a", "wooden-chest", 0.5, 0.5, None, {}),
                 _ins("i", 0.5, 1.5, 0, pick="0,-1", drop="1,0"),
-                fkpmod.Entity("b", "wooden-chest", 1.5, 1.5, None, {})]
+                centres.Entity("b", "wooden-chest", 1.5, 1.5, None, {})]
         g = connect.graph(ents, CAT)
         self.assertEqual(g.inserter_tiles("i"), ((0, 0), (1, 1)))
         self.assertIn(("i", "pickup"), g.succ["a"])
@@ -140,7 +146,7 @@ class ModelTest(unittest.TestCase):
 
     def test_no_vectors_is_the_direction_and_reach(self):
         g = connect.graph([_ins("i", 2.5, 2.5, 4),
-                           fkpmod.Entity("l", "long-handed-inserter", 6.5, 2.5, 0, {})], CAT)
+                           centres.Entity("l", "long-handed-inserter", 6.5, 2.5, 0, {})], CAT)
         self.assertEqual(g.inserter_tiles("i"), ((3, 2), (1, 2)))
         self.assertEqual(g.inserter_tiles("l"), ((6, 0), (6, 4)))
 
@@ -151,7 +157,7 @@ class ModelTest(unittest.TestCase):
 
     def test_the_fkp_keeps_them(self):
         lay = fkpmod.Layout("factory", "t")
-        lay.add(_ins("~x/i0", 4.5, 5.5, 0, net="x", pick="0,-1", drop="1,0"))
+        _put_ins(lay, "~x/i0", 4, 5, 0, net="x", pick="0,-1", drop="1,0")
         back = fkpmod.loads(fkpmod.dumps(lay)).entities["~x/i0"]
         self.assertEqual((back.attrs["pick"], back.attrs["drop"]), ("0,-1", "1,0"))
 
@@ -251,20 +257,20 @@ class RatesTest(unittest.TestCase):
         self.assertEqual(arms.turn((0, -2), (0, 1)), 0.5)
 
     def test_the_lane_graph_rates_a_corner_inserter_faster(self):
-        ents = [fkpmod.Entity("a", "wooden-chest", 0.5, 0.5, None, {}),
+        ents = [centres.Entity("a", "wooden-chest", 0.5, 0.5, None, {}),
                 _ins("c", 0.5, 1.5, 0, pick="0,-1", drop="1,0"),
-                fkpmod.Entity("b", "wooden-chest", 1.5, 1.5, None, {}),
-                fkpmod.Entity("a2", "wooden-chest", 4.5, 0.5, None, {}),
+                centres.Entity("b", "wooden-chest", 1.5, 1.5, None, {}),
+                centres.Entity("a2", "wooden-chest", 4.5, 0.5, None, {}),
                 _ins("s", 4.5, 1.5, 0),
-                fkpmod.Entity("b2", "wooden-chest", 4.5, 2.5, None, {})]
+                centres.Entity("b2", "wooden-chest", 4.5, 2.5, None, {})]
         lg = lanes.build(ents, CAT)
         self.assertGreater(lg.nodes[("c", "")].cap, 1.9 * lg.nodes[("s", "")].cap)
 
     def test_a_corner_drop_onto_a_belt_fills_the_far_lane(self):
         # the inserter west of a north belt drops east: across it, the far (right) lane
-        ents = [fkpmod.Entity("a", "wooden-chest", 0.5, 0.5, None, {}),
+        ents = [centres.Entity("a", "wooden-chest", 0.5, 0.5, None, {}),
                 _ins("c", 0.5, 1.5, 0, pick="0,-1", drop="1,0"),
-                fkpmod.Entity("t", "transport-belt", 1.5, 1.5, 0, {})]
+                centres.Entity("t", "transport-belt", 1.5, 1.5, 0, {})]
         lg = lanes.build(ents, CAT)
         self.assertEqual([e.dst for e in lg.out[("c", "")]], [("t", "R")])
 
@@ -283,9 +289,9 @@ class _FakeCat:
 class PasteTest(unittest.TestCase):
     def test_the_blueprint_carries_them_and_reads_them_back(self):
         lay = fkpmod.Layout("factory", "t")
-        lay.add(_ins("~x/i0", 4.5, 5.5, 0, net="x", pick="0,-1", drop="1,0"))
-        lay.add(_ins("~x/i1", 8.5, 5.5, 12, net="x", pick="-1,0", drop="2,0"))
-        lay.add(_ins("~x/i2", 9.5, 9.5, 4, net="x"))
+        _put_ins(lay, "~x/i0", 4, 5, 0, net="x", pick="0,-1", drop="1,0")
+        _put_ins(lay, "~x/i1", 8, 5, 12, net="x", pick="-1,0", drop="2,0")
+        _put_ins(lay, "~x/i2", 9, 9, 4, net="x")
         rows = codec.rows_of(lay)
         bp = json.loads(codec.zlib.decompress(codec.base64.b64decode(
             codec.blueprint(rows)[1:])).decode())["blueprint"]["entities"]

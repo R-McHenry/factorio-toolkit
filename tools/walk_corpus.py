@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
-from fkcore import link, walk  # noqa: E402
+from fkcore import cells, link, walk  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from laptop_server import LaptopServer  # noqa: E402
 
@@ -57,7 +57,8 @@ def _dense(ms, x, y, r=20):
 
 
 def pick(ms):
-    """[(label, x, y)]: one root per kind, in the densest spot each kind has."""
+    """[(label, x, y)]: one root per kind, in the densest spot each kind has; (x, y) is the
+    cell under the machine's game position, a cell of the machine."""
     ms = [(m["n"], m["t"], m["x"], m["y"], m.get("r"), m.get("s")) for m in ms]
     def best(pred):
         c = [m for m in ms if pred(m)]
@@ -80,7 +81,7 @@ def pick(ms):
         m = best(pred)
         if m and (m[2], m[3]) not in used:
             used.add((m[2], m[3]))
-            out.append((label, m[2], m[3]))
+            out.append((label, *cells.cell_of(m[2], m[3])))
     return out
 
 
@@ -105,7 +106,8 @@ def rewalk(out):
             continue
         with open(os.path.join(out, path), encoding="utf-8") as fh:
             dump = json.load(fh)
-        x, y = dump.get("walk", {}).get("at") or _centre(dump["area"])
+        at = dump.get("walk", {}).get("at")
+        x, y = cells.cell_of(*at) if at else _centre(dump["area"])
         text = walk_text(path[:-5], x, y, dump, cat)
         with open(os.path.join(out, path[:-5] + ".txt"), "w", encoding="utf-8") as fh:
             fh.write("\n".join(text) + "\n")
@@ -113,8 +115,9 @@ def rewalk(out):
 
 
 def _centre(area):
-    rad = (area[2] - area[0] - 1) // 2
-    return area[0] + rad + 0.5, area[1] + rad + 0.5
+    """The middle cell of a read's box (its first and last cells)."""
+    rad = (area[2] - area[0]) // 2
+    return area[0] + rad, area[1] + rad
 
 
 def main(argv=None):
@@ -128,7 +131,8 @@ def main(argv=None):
     ap.add_argument("--surface", default="nauvis")
     ap.add_argument("--radius", type=int, default=32)
     ap.add_argument("--at", action="append", default=[],
-                    help="a root, repeated: --at=X,Y (the = keeps a negative X off the options)")
+                    help="a root, repeated: --at=X,Y, a cell (the = keeps a negative X off the "
+                         "options)")
     ap.add_argument("--settle", type=float, default=3.0, help="seconds to let the map run first")
     a = ap.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)
@@ -150,11 +154,11 @@ def main(argv=None):
                 json.dump(c, fh)
             roots = pick(c["m"])
             for i, xy in enumerate(a.at):
-                x, y = (float(v) for v in xy.split(","))
+                x, y = (int(v) for v in xy.split(","))
                 roots.append((f"at{i + 1}", x, y))
             for label, x, y in roots:
                 rad = a.radius
-                area = (int(x) - rad, int(y) - rad, int(x) + rad + 1, int(y) + rad + 1)
+                area = (x - rad, y - rad, x + rad, y + rad)        # first and last cells
                 t = time.time()
                 try:
                     dump = walk.read(r, a.surface, area)

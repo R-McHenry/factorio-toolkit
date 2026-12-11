@@ -40,7 +40,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 
-from fkcore import alone, lab, standin  # noqa: E402
+from fkcore import alone, cells, lab, link, standin  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from laptop_server import LaptopServer, _run_to  # noqa: E402
 
@@ -64,7 +64,8 @@ ARROW = {0: "^", 4: ">", 8: "v", 12: "<"}
 
 
 def lua_read(box):
-    x0, y0, x1, y1 = box
+    """What stands in box (its first and last cells); x, y are the game's positions."""
+    x0, y0, x1, y1 = link.game_area(box)
     return f"""
 local s = game.get_surface('lab')
 local area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}
@@ -91,7 +92,9 @@ def _read(r, box):
 
 
 def _tile(e):
-    return (int(e["x"] // 1), int(e["y"] // 1))
+    """The cell under a read entity's game position: a belt's or a chest's one cell, a
+    furnace's origin."""
+    return cells.cell_of(e["x"], e["y"])
 
 
 def _trace(belts, start):
@@ -157,7 +160,7 @@ def main():
             lines = lab.build(r, game, NAME, size=SIZE, cat=CAT)
             out += lines
             x, y, w, h = lab.slots(game)[NAME]
-            box = (x - 2, y - 2, x + SIZE[0] + 2, y + SIZE[1] + 2)
+            box = (x - 2, y - 2, x + SIZE[0] + 1, y + SIZE[1] + 1)     # first and last cells
             r.lua("game.tick_paused = true rcon.print(1)")
             now = int(r.lua("rcon.print(game.tick)").strip())
             supply = standin.lua_supply(lab.SURFACE, lab.FORCE, alone.box(x, y, w, h))
@@ -182,17 +185,17 @@ def main():
             out += ["route: " + ln.rstrip() for ln in fh if ln.startswith(("ribbon", "FAILED"))
                     or "plates_" in ln.split(":")[0]]
     # the columns: furnaces by x, eight groups of three
-    pf0 = {(f["x"], f["y"]): f["pf"] for f in a["furnaces"]}
-    furn = sorted(b["furnaces"], key=lambda f: (f["x"], f["y"]))
+    pf0 = {_tile(f): f["pf"] for f in a["furnaces"]}
+    furn = sorted(b["furnaces"], key=_tile)
     col_x = x + 4
     made = [0.0] * 8
     for f in furn:
-        k = int((f["x"] - col_x) // 11)
+        k = (_tile(f)[0] - col_x) // 11
         if 0 <= k < 8:
-            made[k] += (f["pf"] - pf0.get((f["x"], f["y"]), f["pf"])) / mins
-    low = max(c["y"] for c in b["chests"])              # the row of eight (not the rock's)
-    chests = sorted((c for c in b["chests"] if c["y"] == low), key=lambda c: c["x"])
-    c0 = {(c["x"], c["y"]): c["n"] for c in a["chests"]}
+            made[k] += (f["pf"] - pf0.get(_tile(f), f["pf"])) / mins
+    low = max(_tile(c)[1] for c in b["chests"])         # the row of eight (not the rock's)
+    chests = sorted((c for c in b["chests"] if _tile(c)[1] == low), key=_tile)
+    c0 = {_tile(c): c["n"] for c in a["chests"]}
     belts_a = {_tile(e): e["n"] for e in a["belts"]}
     ok = len(chests) == 8 and any(" ok " in ln and ln.strip().startswith("diff") for ln in lines)
     out.append(f"measured over {mins * 60:.0f} game s (after {WARM} s to start up, the ore "
@@ -201,25 +204,25 @@ def main():
                "turns  tiles")
     order = []
     for k, c in enumerate(chests):
-        tile = (int(c["x"] // 1), int(c["y"] // 1) - 1)
+        cx, cy = _tile(c)
         # the chest's inserter is right above it; the belt it picks from above that
-        path = _trace(b["belts"], (tile[0], tile[1] - 1))
+        path = _trace(b["belts"], (cx, cy - 2))
         top = path[0][0] if path else None
-        src = None if top is None else int((top[0] - col_x) // 11)
+        src = None if top is None else (top[0] - col_x) // 11
         turns = sum(1 for (_t1, d1), (_t2, d2) in zip(path, path[1:]) if d1 != d2)
         on = sum(belts_a.get(t, 0) for t, _d in path)
         on_b = sum(e["n"] for e in b["belts"] if (_tile(e) in {t for t, _d in path}))
-        took = (c["n"] - c0.get((c["x"], c["y"]), 0)) / mins
+        took = (c["n"] - c0.get((cx, cy), 0)) / mins
         grew = (on_b - on) / mins
         order.append(src)
-        out.append(f"  {k:>4}  {c['x']:>5.1f},{c['y']:<5.1f} {took:>8.1f}  {grew:>+9.1f}  "
+        out.append(f"  {k:>4}  {cx:>5},{cy:<5} {took:>8.1f}  {grew:>+9.1f}  "
                    f"{made[k]:>15.1f}   column {src} from {top}  {turns:>5}  {len(path):>5}")
         if src != k or abs(took + grew - made[k]) > max(3.0, 0.1 * made[k]):
             ok = False
     # the turn into the chests, as the game has it
-    sx = [int(c["x"] // 1) for c in chests]
+    sx = [_tile(c)[0] for c in chests]
     at = {_tile(e): e for e in b["belts"]}
-    ty = int(chests[0]["y"] // 1) if chests else y
+    ty = _tile(chests[0])[1] if chests else y
     out.append("the ribbon's last turn, as the game has it (rows above the chests):")
     for yy in range(ty - 16, ty - 1):
         row = "".join(ARROW.get(at[(xx, yy)]["d"] % 16, "?") if (xx, yy) in at else "."
@@ -227,7 +230,7 @@ def main():
         out.append("    " + row)
     ugs = [e for e in b["belts"] if e["t"] == "underground-belt"]
     out.append(f"underground ends in the slot: {len(ugs)} "
-               + ", ".join(f"{e['u']} {e['x']},{e['y']}" for e in sorted(ugs, key=lambda e: (e["x"], e["y"]))))
+               + ", ".join("{} {},{}".format(e["u"], *_tile(e)) for e in sorted(ugs, key=_tile)))
     out.append(f"chest k fed from column k for every k: {order == list(range(8))}")
     print("\n".join(out))
     print("ribbon lab:", "OK" if ok else "NOT as designed")

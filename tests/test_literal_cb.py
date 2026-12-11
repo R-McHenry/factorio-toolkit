@@ -9,7 +9,7 @@ import tempfile
 import unittest
 import zlib
 
-from fkcore import circuits, codec, expand, fkp, lang, route
+from fkcore import circuits, codec, expand, fkp, lang, steps
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -37,7 +37,7 @@ class LiteralControlBehaviourTest(unittest.TestCase):
     def laid(self, extra="", lit=LIT):
         flat = self.flat(extra, lit)
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = steps.route(flat, lay, CAT)
         out, _lines, cks = circuits.lay(flat, r.layout, CAT)
         return flat, out, cks
 

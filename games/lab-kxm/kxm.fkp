@@ -1,10 +1,10 @@
 fkp 2 factory kxm
 size 25x19
-inst cu MinerRow n=1 resource=copper-ore at 2,10 rot 0 sig 32f400ec73
-inst fe MinerRow n=1 resource=iron-ore at 2,2 rot 0 sig 32f400ec73
-inst gear Chest item=iron-gear-wheel requester=true at 3,18 rot 0 sig 61565a40ca
-inst x Chest provider=true at 24,6 rot 0 sig c724e6c441
-inst y Chest provider=true at 24,14 rot 0 sig c724e6c441
+inst cu MinerRow n=1 resource=copper-ore at 2,10 rot 0 sig 0a83a4ac77
+inst fe MinerRow n=1 resource=iron-ore at 2,2 rot 0 sig 0a83a4ac77
+inst gear Chest item=iron-gear-wheel requester=true at 3,18 rot 0 sig c44a1f713c
+inst x Chest provider=true at 24,6 rot 0 sig 37f6ad7856
+inst y Chest provider=true at 24,14 rot 0 sig 37f6ad7856
 cover power power pole=medium-electric-pole
 e cu/m0 electric-mining-drill 3,11 S resource=copper-ore
 e cu/outb0 transport-belt 3,13 E net=mix

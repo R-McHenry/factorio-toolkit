@@ -11,8 +11,8 @@ from fkcore import __main__ as mainmod
 from fkcore import link, wait
 
 GAME = os.path.join(os.path.dirname(__file__), "..", "games", "lab-sense")
-AREA = (305, 415, 353, 449)
-DESIGN_AREA = (308, 419, 346, 443)          # the look's default area for this game
+AREA = (305, 415, 352, 448)                 # first and last cells
+DESIGN_AREA = (308, 419, 345, 442)          # the look's default area for this game
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 _spec = importlib.util.spec_from_file_location("fk_agent_wait",

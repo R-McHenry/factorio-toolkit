@@ -19,7 +19,12 @@ file goes into a module, onto another plot, or into the planner.
 
 2.1 (PLAN-2.1 H): the file names each machine it holds, ``"names": {"asm1": 0, ...}`` (``asm1``,
 ``asm2``, ...; ``furnace1``, ...; ``drill1``, ``lab1``), each an index into its entities, so a
-net outside the Literal can end on one (``mall.asm3``)."""
+net outside the Literal can end on one (``mall.asm3``).
+
+The file is the game's side, as a blueprint is: its entities hold game positions, the file's
+cell (0, 0) the game's tile (0, 0) (SPEC G19). The design source writes each entity's position
+from its origin cell (``cat.centre_of``); everything this module works out is cells, and an area
+is a box, its first and last cells."""
 from __future__ import annotations
 
 import json
@@ -42,11 +47,13 @@ def _q(text):
 
 
 def lua_capture(surface, force, area, tag, skip=LAB_OWN):
-    """Lua that blueprints ``area`` (x0, y0, x1, y1) on ``surface`` without the entities named in
-    ``skip``, and writes ``fk5/<tag>.json``: ``{bp, n, names}``; it replies with the count. Only
-    an entity whose centre is in the area is taken (2.1.3: a blueprint takes every entity whose box
-    touches the area, and ``capture lab u0`` took a drill of the next slot)."""
-    x0, y0, x1, y1 = area
+    """Lua that blueprints ``area`` (x0, y0, x1, y1, its first and last cells) on ``surface``
+    without the entities named in ``skip``, and writes ``fk5/<tag>.json``: ``{bp, n, names}``; it
+    replies with the count. Only an entity whose game position lies in one of the area's cells is
+    taken (2.1.3: a blueprint takes every entity whose box touches the area, and ``capture lab
+    u0`` took a drill of the next slot)."""
+    from .link import game_area
+    x0, y0, x1, y1 = game_area(area)
     drop = ", ".join(f"[{_q(n)}] = true" for n in skip)
     return f"""
 local s, f = game.get_surface({_q(surface)}), game.forces[{_q(force)}]
@@ -132,18 +139,18 @@ def from_game(r, surface, force, area, tag="capture"):
     tag = f"{tag}-{os.getpid()}"
     got = link.read_output(r, lua_capture(surface, force, area, tag), tag, "capture", keep=False)
     if not got.get("n"):
-        raise CaptureError(f"nothing stands in {cells.area_text(cells.from_half_open(area))} on {surface}")
+        raise CaptureError(f"nothing stands in {cells.area_text(area)} on {surface}")
     return got
 
 
 def from_design(lay, cat, path):
     """-> [entity dicts]: instance ``path`` of layout ``lay``, its own entities (machines, a
-    template's belts) and every carrier standing inside its frame (its own nets' routes), at
-    positions relative to the instance's origin (3.0.1: its ``@(x, y)``, so the Literal placed
-    where the instance was lays the same tiles, and its file keeps its origin when what it
-    holds grows; a turned instance's, whose layout record is its turned corner, relative to its
-    entities' top-left tile). Cover poles and roboports stay out: the build covers the Literal
-    where it lands."""
+    template's belts) and every carrier standing inside its frame (its own nets' routes), each
+    at its game position in the file, the file's cell (0, 0) the instance's origin (3.0.1: its
+    ``@(x, y)``, so the Literal placed where the instance was lays the same cells, and its file
+    keeps its origin when what it holds grows; a turned instance's, whose layout record is its
+    turned corner, the first cell of its entities' box). Cover poles and roboports stay out: the
+    build covers the Literal where it lands."""
     rec = lay.insts.get(path)
     if rec is None:
         near = sorted(p for p in lay.insts if path in p)[:6]
@@ -155,16 +162,19 @@ def from_design(lay, cat, path):
         raise CaptureError(f"{path} has no entities in the layout")
     tiles = set()
     for e in mine:
-        tiles |= fkpmod.tiles_of(cat, e)
+        tiles |= lay.cells(cat, e)
     if rec.rot % 4 == 0 and rec.kind != "Literal":
-        x0, y0 = float(rec.x), float(rec.y)
+        x0, y0 = rec.x, rec.y
     else:
         x0, y0 = min(t[0] for t in tiles), min(t[1] for t in tiles)
     out = []
     for e in sorted(mine, key=lambda e: fkpmod.natural_key(e.key)):
-        row = {"name": e.name, "x": _num(float(e.x) - x0), "y": _num(float(e.y) - y0)}
-        if e.dir is not None:
-            row["direction"] = int(e.dir)
+        x, y = lay.xy(e)
+        d = lay.dir(e)
+        gx, gy = cat.centre_of(e.name, (x - x0, y - y0), d)      # the file's side: the game's
+        row = {"name": e.name, "x": _num(gx), "y": _num(gy)}
+        if d is not None:
+            row["direction"] = int(d)
         for k in ("recipe", "ug", "config"):
             if k in e.attrs:
                 row[k] = e.attrs[k]
@@ -215,12 +225,15 @@ def ports(rows, cat):
     machine is no end), a pipe-to-ground whose open side faces it. Named by side and place along
     it, ``n1`` the westmost on the north edge, ``e1`` the northmost on the east: a name says where
     the port is on the frame, whatever the file's order or the recipes inside. ``rows``:
-    (name, x, y, direction) in file order."""
-    from .literal import SIDES
+    (name, x, y, direction) in file order, at the file's game positions (each read as its origin
+    cell, ``literal.cell_rows``)."""
+    from .literal import SIDES, cell_rows
+    rows = [(n, x, y, d) for n, x, y, d, _s in
+            cell_rows([(n, float(x), float(y), d, {}) for n, x, y, d in rows], cat)[0]]
     tiles, wet = [], set()
     for name, x, y, d in rows:
         if cat.has_entity(name):
-            tiles.append(cat.tiles(name, x, y, d or 0))
+            tiles.append(cat.cells(name, (x, y), d))
             if cat.has_fluid_boxes(name):
                 wet |= set(tiles[-1])
     if not tiles:
@@ -237,7 +250,7 @@ def ports(rows, cat):
         pipe = kind in ("pipe", "pipe-to-ground")
         if not (belt or pipe):
             continue
-        tx, ty = int(x // 1), int(y // 1)
+        tx, ty = x, y                             # a belt's or a pipe's one cell
         h = (int(d or 0) // 4) % 4
         for side, edge in (("n", ty == y0), ("e", tx == x1), ("s", ty == y1), ("w", tx == x0)):
             if not edge:

@@ -61,8 +61,9 @@ class SettingsWorld(PasteWorld):
                 self.attrs[k] = dict(row.get("attrs") or {})
                 same[0]["rc"] = (row.get("attrs") or {}).get("recipe")
                 continue
-            tiles = set(CAT.tiles(row["name"], float(row["x"]), float(row["y"]),
-                                  row["direction"] or 0))
+            d = row["direction"] or 0
+            tiles = set(CAT.cells(row["name"], CAT.origin_of(row["name"], float(row["x"]),
+                                                              float(row["y"]), d), d))
             from fkcore import scene
             if any(set(map(tuple, scene.box_tiles(t["box"]))) & tiles for t in self.things):
                 continue
@@ -72,7 +73,7 @@ class SettingsWorld(PasteWorld):
             n += 1
         return str(n)
 
-    def read(self, r, surface, force, area, tag="settings"):
+    def read(self, r, surface, force, area, tag="settings", cat=None):
         rows = [{"src": f"w{i}", "name": t["n"], "x": t["x"], "y": t["y"], "direction": t["d"],
                  "attrs": self.attrs.get((t["n"], t["x"], t["y"]), {})}
                 for i, t in enumerate(self.things) if not t["g"]]
@@ -133,7 +134,7 @@ class SettingsOnlyTest(unittest.TestCase):
         # the record: the same rows under the same keys, the written ones' signatures new
         self.assertEqual({k: (v.key, v.name, v.x, v.y, v.dir) for k, v in rec.items()},
                          {k: (v.key, v.name, v.x, v.y, v.dir) for k, v in rec2.items()})
-        rq = own.at("requester-chest", 13.5, 10.5)
+        rq = own.at("requester-chest", 13, 10)                  # its origin cell
         self.assertNotEqual(rec[rq].sig, rec2[rq].sig)
 
     def test_a_row_that_does_not_stand_is_named_never_placed(self):
@@ -159,9 +160,9 @@ class SettingsOnlyTest(unittest.TestCase):
 
     def test_what_stands_as_the_file_has_it_is_left_and_another_placement_s_row_too(self):
         world, rec = built_base()
-        theirs = own.at("inserter", 9.5, 11.5)
+        theirs = own.at("inserter", 9, 11)
         rec = dict(rec)
-        rec[theirs] = own.Row("nauvis:paste/other/i0", "inserter", 9.5, 11.5, 4)
+        rec[theirs] = own.Row("nauvis:paste/other/i0", "inserter", 9, 11, 4)
         _r, rep, _rec = run(world, [ASM, INS], rec)
         self.assertEqual(rep.same, ["boot2/m0"])
         self.assertEqual(rep.written, [])
@@ -254,11 +255,11 @@ class WordsTest(unittest.TestCase):
 
 class SettingsOfTest(unittest.TestCase):
     def test_the_makers_rows_and_their_wires(self):
-        lay = fkp.loads("fkp 1 factory f\nsize 9x9\n"
-                        "e boot2/m0 assembling-machine-1 2.5,2.5 recipe=logistic-science-pack\n"
-                        "e boot2/i0 inserter 0.5,2.5 E\n"
-                        "e boot3/m0 assembling-machine-1 6.5,2.5 recipe=iron-gear-wheel\n"
-                        "e boot2/m1 assembling-machine-1 2.5,6.5 recipe=iron-gear-wheel dnp=1\n"
+        lay = fkp.loads("fkp 2 factory f\nsize 9x9\n"
+                        "e boot2/m0 assembling-machine-1 2,2 recipe=logistic-science-pack\n"
+                        "e boot2/i0 inserter 0,2 E\n"
+                        "e boot3/m0 assembling-machine-1 6,2 recipe=iron-gear-wheel\n"
+                        "e boot2/m1 assembling-machine-1 2,6 recipe=iron-gear-wheel dnp=1\n"
                         "w sw red boot2/m0 boot2/i0\n"
                         "w sw red boot2/m0 boot3/m0\n")
         got = stage.settings_of(lay, ["boot2"])

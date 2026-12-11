@@ -32,11 +32,10 @@ registered over RCON).
 from __future__ import annotations
 
 import dataclasses
-import math
 import re
 from dataclasses import dataclass, field
 
-from . import fkp
+from . import cells, fkp
 from .elaborate import Check
 from .spots import Placed
 
@@ -63,11 +62,11 @@ POLE_WORDS = "small-electric-pole, medium-electric-pole, big-electric-pole, subs
 @dataclass(frozen=True)
 class Root:
     """A standing pole of the world's grid, in a factory's frame: a wire root the cover bridges
-    to, never laid or moved, never in the layout (it stands in the world)."""
+    to, never laid or moved, never in the layout (it stands in the world). ``cell``: its origin
+    cell in the factory's frame (a pole faces north)."""
     key: str                       # grid#<id>/p<i>: what a power-split line names
     name: str
-    x: float
-    y: float
+    cell: tuple
     grid: object = None            # the network id: every root of one id is one wire component
 
 
@@ -131,24 +130,34 @@ def kinds_text(names, order=()):
 
 # -- the world's grid (P1) ------------------------------------------------------------------------
 def point_to_frame(x, y, plot, size=None):
-    """A surface point -> the factory frame's (the inverse of ``compose.turn`` plus the plot's
-    origin). 5.1: the turn is about the plot's own frame (``compose.plot_frame``); ``size`` is
-    ignored, kept for old callers."""
-    u, v = float(x) - plot.x, float(y) - plot.y
-    w, h = (plot.w, plot.h) if plot.rot % 2 == 0 else (plot.h, plot.w)
-    r = plot.rot % 4
-    if r == 0:
-        return u, v
-    if r == 1:
-        return v, h - u
-    if r == 2:
-        return w - u, h - v
-    return w - v, u
+    """A surface cell -> the factory frame's cell under it (``compose.unturn_cell`` less the
+    plot's origin). 5.1: the turn is about the plot's own frame (``compose.plot_frame``);
+    ``size`` is ignored, kept for old callers. A fraction is an error (a game position comes in
+    by ``cells.cell_of`` first)."""
+    from .compose import plot_frame, unturn_cell
+    if x != int(x) or y != int(y):
+        raise ValueError(f"point_to_frame: {x},{y} is not a cell (cells.cell_of takes a game "
+                         "position to the cell under it)")
+    x, y = int(x), int(y)
+    return tuple(unturn_cell(x - plot.x, y - plot.y, plot.rot, plot_frame(plot)))
+
+
+def _pole_to_frame(cat, name, gx, gy, plot):
+    """A pole of the world's grid at game position (gx, gy) -> its origin cell in the plot's
+    factory frame: its box on the surface (the game boundary, ``cat.origin_of``) turned into the
+    frame cell by cell, and the origin of that box (a pole faces north)."""
+    box = cat.box(name, cat.origin_of(name, gx, gy))
+    a = point_to_frame(box[0], box[1], plot)
+    b = point_to_frame(box[2], box[3], plot)
+    x0, y0, _x1, _y1 = cells.box(*a, *b)
+    w, h = cat.size(name)
+    return x0 + w // 2, y0 + h // 2
 
 
 def grid_roots(g, plot, size, cat, kinds):
     """The grid's poles that matter to one plot, as :class:`Root` in its factory frame: the ones
-    within wire reach (of the longest allowed kind) or supply of the frame ``(0, 0)-(W, H)``.
+    within wire reach (of the longest allowed kind) or supply of the frame (``size``: (W, H)
+    cells from the origin, or the frame's box, its first and last cells).
     Rory 11-11: the grid is the world's power, so the cover bridges to it rather than laying a
     grid of its own; ``trimpoles.py`` found that wire path by hand (FRICTION 11-11). A pole of a
     kind the catalog does not know is left out (its reach is unknown)."""
@@ -156,8 +165,9 @@ def grid_roots(g, plot, size, cat, kinds):
         return ()
     reach = max(cat.pole_reach(k) for k in kinds)
     # 5.1: ``size`` is the frame poles are in reach of, (W, H) from the origin or an extent box;
-    # a surface point comes into the factory frame by the plot's own (``point_to_frame``)
-    x0, y0, w, h = tuple(size) if len(size) == 4 else (0, 0) + tuple(size)
+    # a surface cell comes into the factory frame by the plot's own (``point_to_frame``). The
+    # distance from the pole's centre to the frame's edge is doubled (SPEC G6)
+    x0, y0, x1, y1 = tuple(size) if len(size) == 4 else (0, 0, size[0] - 1, size[1] - 1)
     out = []
     for i, row in enumerate(g["poles"]):
         if len(row) < 3:
@@ -165,25 +175,31 @@ def grid_roots(g, plot, size, cat, kinds):
         name = str(row[0])
         if not cat.has_entity(name) or cat.kind(name) != "electric-pole":
             continue
-        fx, fy = point_to_frame(row[1], row[2], plot)
+        cell = _pole_to_frame(cat, name, float(row[1]), float(row[2]), plot)
+        fx2, fy2 = cells.centre2(cell, cat.size(name))
         lim = max(min(cat.pole_reach(name), reach), cat.pole_supply(name))
-        dx = max(x0 - fx, 0.0, fx - w)
-        dy = max(y0 - fy, 0.0, fy - h)
-        if dx * dx + dy * dy <= lim * lim + 1e-9:
-            out.append(Root(f"grid#{g.get('id')}/p{i}", name, fx, fy, g.get("id")))
+        dx = max(2 * x0 - fx2, 0, fx2 - 2 * x1 - 2)
+        dy = max(2 * y0 - fy2, 0, fy2 - 2 * y1 - 2)
+        if dx * dx + dy * dy <= 4 * (lim * lim + 1e-9):
+            out.append(Root(f"grid#{g.get('id')}/p{i}", name, cell, g.get("id")))
     return tuple(out)
 
 
 def grid_rows(g, cat):
-    """The grid's poles as surface ``fkp.Entity`` rows (``grid#<id>/p<i>``), for floorplan's
-    wire networks: never laid, never written."""
+    """The grid's poles as composed surface rows (``compose.Placed``: the origin cell on the
+    surface, keyed ``grid#<id>/p<i>``), for floorplan's wire networks beside the composed
+    surface's entities: never laid, never written. The read's game positions come in by the
+    game boundary (``cat.origin_of``)."""
+    from .compose import Placed as _Placed
     out = []
     for i, row in enumerate((g or {}).get("poles") or ()):
         if len(row) < 3 or not cat.has_entity(str(row[0])) \
                 or cat.kind(str(row[0])) != "electric-pole":
             continue
-        out.append(fkp.Entity(f"grid#{g.get('id')}/p{i}", str(row[0]), float(row[1]),
-                              float(row[2]), None, {}))
+        name = str(row[0])
+        x, y = cat.origin_of(name, float(row[1]), float(row[2]))
+        out.append(_Placed(f"grid#{g.get('id')}/p{i}", name, x, y, None, {}, None,
+                           tuple(sorted(cat.cells(name, (x, y))))))
     return out
 
 
@@ -423,8 +439,9 @@ def _is_pole(cat, name):
 
 def _roots(lay, cat, roots):
     """``roots`` -> (keys of the layout's poles among them, [Root] of the poles outside it). A
-    root is a pole's key in ``lay``, a pole (``fkp.Entity``: the layout's when its key is there,
-    else one that stands outside it; a :class:`Root`), or a tile x,y a pole of ``lay`` stands on."""
+    root is a pole's key in ``lay``, a pole (``fkp.Entity`` of ``lay.node``: the layout's when its
+    key is there, else one that stands outside it; a :class:`Root`), or a cell x,y a pole of
+    ``lay`` stands on."""
     have = {k: e for k, e in lay.entities.items() if _is_pole(cat, e.name)}
     inner, outer = [], []
     for r in roots:
@@ -440,15 +457,17 @@ def _roots(lay, cat, roots):
             if r.key in have:
                 inner.append(r.key)
             else:
-                outer.append(Root(r.key, r.name, float(r.x), float(r.y)))
+                outer.append(Root(r.key, r.name, r.xy(lay.node)))
         else:
             try:
-                x, y = (float(v) for v in r)
+                x, y = r
+                if x != int(x) or y != int(y):
+                    raise ValueError
             except (TypeError, ValueError):
                 raise ValueError(f"root {r!r}: a pole's key, a pole (fkp.Entity or power.Root) "
-                                 "or a tile x,y") from None
-            t = (math.floor(x), math.floor(y))
-            hit = sorted((k for k, e in have.items() if t in fkp.tiles_of(cat, e)),
+                                 "or a cell x,y (whole numbers)") from None
+            t = (int(x), int(y))
+            hit = sorted((k for k, e in have.items() if t in lay.cells(cat, e)),
                          key=fkp.natural_key)
             if not hit:
                 raise ValueError(f"root tile {t[0]},{t[1]}: no pole of {lay.name} stands on it")
@@ -469,13 +488,14 @@ def poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, 
     layout stands on; a pole outside the layout is a wire node there, never laid or returned.
     ``keep``: the layout's poles that stand (keys or entities; None: every one): never moved,
     re-kinded or removed. A pole outside ``keep`` (and not a root) is laid without: its key is in
-    ``set_aside``. ``frame``: the box (x0, y0, x1, y1) new poles stand in, in place of the
-    layout's size. ``owner``: the new poles' keys, ``<owner>/pole<k>`` after the layout's own.
+    ``set_aside``. ``frame``: the box (x0, y0, x1, y1), its first and last cells, new poles
+    stand in, in place of the layout's size. ``owner``: the new poles' keys,
+    ``<owner>/pole<k>`` after the layout's own.
     A build does not carry ``pole<k>`` rows over from the committed layout (exp10 finding 20:
     the last build's poles were an input of the next), as it does not carry the step's ``p<k>``:
     each build lays them again from its own layout, the same poles for the same layout; a pole
     the designer adds under another key is carried and kept. ``keep_out``:
-    tiles (x, y) no pole may use. ``units``: the sealed modules as :func:`units` gives them:
+    cells (x, y) no pole may use. ``units``: the sealed modules as :func:`units` gives them:
     each powers its own frame first (``cover.cover_power_units``).
 
     Pure geometry: no game, stock, avail or settings file is read, nothing is written, nothing
@@ -525,7 +545,8 @@ def poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, 
     tmp = "fk-poles"
     while tmp in owners or tmp in layout.insts:
         tmp += "x"
-    sub = SimpleNamespace(name=layout.name, size=layout.size, insts={}, covers={}, entities=rows)
+    sub = SimpleNamespace(name=layout.name, size=layout.size, insts={}, covers={}, entities=rows,
+                          node=layout.node)
     if units:
         laid, rep = cover.cover_power_units(sub, cat, list(units), pole=kinds[0], owner=tmp,
                                             keep_out=keep_out, more=kinds[1:], roots=outer,
@@ -536,12 +557,14 @@ def poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, 
     used = [int(m.group(1)) for k in layout.entities
             if (m := re.fullmatch(re.escape(owner) + r"/pole(\d+)", k))]
     first = max(used, default=-1) + 1
-    laid = sorted(laid, key=lambda p: (float(p.y), float(p.x), p.name))
-    new = [fkp.Entity(f"{owner}/pole{first + i}", p.name, p.x, p.y, None, {})
+    # north to south, then west to east, by the poles' centres
+    laid = sorted(laid, key=lambda p: cells.centre2(layout.xy(p), cat.size(p.name))[::-1]
+                  + (p.name,))
+    new = [dataclasses.replace(p, key=f"{owner}/pole{first + i}", attrs={})
            for i, p in enumerate(laid)]
     wired = ([e for k, e in sorted(rows.items()) if k in kept] + new
-             + [fkp.Entity(r.key, r.name, r.x, r.y) for r in outer])
-    nets = cover.networks(wired, cat)
+             + [layout.entity(r.key, r.name, r.cell[0], r.cell[1]) for r in outer])
+    nets = cover.networks(wired, cat, layout.node)
     return Poles(new=new, missed=list(rep.uncovered), bill=material.bill_of(cat, new),
                  counts={"networks": len(nets), "kept": len(kept), "loads": rep.total,
                          "powered": rep.covered, "bridges": rep.bridges},

@@ -8,7 +8,7 @@ import math
 import os
 import unittest
 
-from fkcore import connect, expand, fkp, fluid_route, lang, literal, route, terrain
+from fkcore import centres, connect, expand, fkp, fluid_route, lang, literal, route, terrain
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -23,24 +23,27 @@ def build(name, change=None):
     f = lang.parse(change(src) if change else src, path)
     flat = elaborate(f, dict(f.modules), CAT)
     lay, _notes = expand.expand_factory(flat, CAT)
-    return flat, lay
+    return flat, centres.enter(lay, CAT)          # the router's side: game centres
 
 
 def standing_block(lay):
-    """The standing refinery block (std.json, at 0,19 of the plot) as a snapshot's rows, and the
-    tiles the layout owns (the four one-pipe Literals stand on pipes of it)."""
+    """The standing refinery block (std.json, at 0,19 of the plot) as a snapshot's rows (the
+    game's side: each at its game position, its box the edges of its cells), and the tiles the
+    layout owns (the four one-pipe Literals stand on pipes of it). ``lay``: the router's."""
     ents, _size, _origin = literal.import_entities(os.path.join(DATA, "oil7a", "std.json"),
                                                    "std", CAT)
     rows = []
     for e in ents:
-        tiles = fkp.tiles_of(CAT, e)
+        cell, d = e.xy(e.node), e.d(e.node)
+        tiles = fkp.cells_of(CAT, e, e.node)
         xs, ys = [t[0] for t in tiles], [t[1] + 19 for t in tiles]
-        rows.append({"n": e.name, "t": CAT.kind(e.name), "x": e.x, "y": e.y + 19, "d": e.dir or 0,
+        gx, gy = CAT.centre_of(e.name, cell, d)
+        rows.append({"n": e.name, "t": CAT.kind(e.name), "x": gx, "y": gy + 19, "d": d or 0,
                      "rc": e.attrs.get("recipe"),
                      "box": [min(xs), min(ys), max(xs) + 1, max(ys) + 1]})
     owned = set()
     for e in lay.entities.values():
-        owned |= fkp.tiles_of(CAT, e)
+        owned |= centres.tiles_of(CAT, e)
     return rows, owned
 
 
@@ -168,17 +171,16 @@ class TerrainReadTest(unittest.TestCase):
                       "\n".join(terrain.summary(both, "map")))
 
     def test_in_a_plot_s_frame(self):
-        class Plot:
-            x, y, w, h, rot = 4, 4, 8, 8, 0
+        plot = fkp.Plot("f", 4, 4, 0, 8, 8)
         t = terrain.with_entities(terrain.Terrain("nauvis", (0, 0, 20, 20)), {(5, 5)},
                                   {"tick": 1, "area": [0, 0, 20, 20], "count": 1, "names": {},
                                    "fluid": [[6, 5, 5, 5]], "ptg": [[9, 5, 4]]})
-        self.assertEqual(terrain.frame_fluid(t, Plot, (8, 8)),
+        self.assertEqual(terrain.frame_fluid(t, plot, (8, 8)),
                          ((((2, 1), (1, 1)),), (((5, 1), 4),)))
         # a read from before 4.0.33 recorded none: the build has nothing to keep pipes off
         old = terrain.with_entities(terrain.Terrain("nauvis", (0, 0, 20, 20)), {(5, 5)},
                                     {"tick": 1, "area": [0, 0, 20, 20], "count": 1, "names": {}})
-        self.assertIsNone(terrain.frame_fluid(old, Plot, (8, 8)))
+        self.assertIsNone(terrain.frame_fluid(old, plot, (8, 8)))
         self.assertIn("standing pipes: not recorded", "\n".join(terrain.summary(old, "map")))
 
 

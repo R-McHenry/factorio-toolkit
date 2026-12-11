@@ -23,7 +23,7 @@ import time
 import unittest
 from unittest import mock
 
-from fkcore import design, fkp, flow, route
+from fkcore import centres, design, fkp, flow, route
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -244,7 +244,8 @@ class PlantedSeededTest(_Planted):
     @classmethod
     def plant(cls):
         # a lone belt in the corner, far from gear's ends, pointing nowhere useful
-        far = [fkp.Entity("~gear/p0", "transport-belt", 0.5, 0.5, 0, {"net": "gear"})]
+        far = [fkp.Layout("factory", "main").entity("~gear/p0", "transport-belt", 0, 0, 0,
+                                                      {"net": "gear"})]
         design.write_net(cls.out, "main", "gear", "seeded", far, seed=["~gear/p0"])
 
     def test_the_route_step_judges_a_seeded_route(self):
@@ -276,8 +277,8 @@ class PlantedHeldTest(_Planted):
                                          r"router completed it around your \d+ pieces")
         self.assertRegex(self.route_txt, r"main: \d+ routed, 11 kept .*, 0 failed")
         lay = fkp.load(os.path.join(self.out, "route", "main.fkp"))
-        laid = {(e.name, e.x, e.y, e.dir) for e in lay.entities.values() if e.owner == "~gear"}
-        self.assertTrue({(e.name, e.x, e.y, e.dir) for e in self.planted} < laid)
+        laid = {_at(e) for e in lay.entities.values() if e.owner == "~gear"}
+        self.assertTrue({_at(e) for e in self.planted} < laid)
 
 
 class PlantedManualTest(_Planted):
@@ -344,25 +345,31 @@ class PlantedManualWholeTest(_Planted):
                          ("manual", len(self.planted)))
 
 
+def _at(e):
+    """A carrier by kind, origin cell and direction, read in its own layout's node (net files
+    and the route step's layout are each their own layout, all in the factory's frame)."""
+    return (e.name, e.xy(e.node), e.d(e.node))
+
+
 def _side_load(out, net, onto):
     """One more belt for ``net`` on a free tile, pointing into the side of a belt of ``onto``'s
     route: the leak a hand edit makes. -> the belt (key ``~net/zz9``)."""
-    import dataclasses
     recs = design.read_all(out, "main")
-    taken = {t for e in design.layout(out, "main").entities.values()
-             for t in fkp.tiles_of(CAT, e)}
+    lay = design.layout(out, "main")
+    taken = {t for e in lay.entities.values() for t in lay.cells(CAT, e)}
     like = next(e for e in recs[net]["ents"] if e.name == "transport-belt")
     step = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
     for b in recs[onto]["ents"]:
         if b.name != "transport-belt":
             continue
-        fx, fy = step[b.dir]
+        fx, fy = step[b.d(b.node)]
+        bx, by = b.xy(b.node)
         for d, (dx, dy) in step.items():
-            tile = (int(b.x) - dx, int(b.y) - dy)
+            tile = (bx - dx, by - dy)
             if (dx, dy) in ((fx, fy), (-fx, -fy)) or tile in taken:
                 continue
-            return dataclasses.replace(like, key=f"~{net}/zz9", x=tile[0] + 0.5,
-                                       y=tile[1] + 0.5, dir=d, attrs=dict(like.attrs))
+            return recs[net]["lay"].entity(f"~{net}/zz9", like.name, tile[0], tile[1], d,
+                                           dict(like.attrs))
     raise AssertionError(f"no free tile beside a belt of {onto}")
 
 
@@ -445,7 +452,7 @@ class StraightStandingTest(_Game):
             fh.write(text.replace("net gear:   gears", f"net gear {words}: gears"))
 
     def bent(self):
-        return len({e.dir for e in design.read_all(self.out, "main")["gear"]["ents"]
+        return len({e.d(e.node) for e in design.read_all(self.out, "main")["gear"]["ents"]
                     if e.name in ("transport-belt", "underground-belt", "splitter")}) > 1
 
     def test_a_kept_route_with_a_turn_is_not_kept(self):
@@ -655,7 +662,7 @@ class HeldRibbonTest(_Game):
                          sorted(e.key for e in first["ents"]))
         # a belt taken out of the held ribbon: it stands as edited, judged, and failed
         belts = sorted((e for e in first["ents"] if e.name == "transport-belt"),
-                       key=lambda e: (e.y, e.x))
+                       key=lambda e: e.xy(e.node)[::-1])
         gone = belts[len(belts) // 4].key
         planted = [e for e in first["ents"] if e.key != gone]
         design.write_net(self.out, "main", "plates", "held", planted, pin="source")
@@ -759,12 +766,12 @@ def _placed(text):
     from fkcore.elaborate import elaborate
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
-    return flat, expand.expand_factory(flat, CAT)[0]
+    return flat, centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
 
 
 def _net_tiles(lay, net):
     return {t for e in lay.entities.values() if e.key.startswith(f"~{net}/")
-            for t in fkp.tiles_of(CAT, e)}
+            for t in centres.tiles_of(CAT, e)}
 
 
 class RepairFrameTest(unittest.TestCase):
@@ -852,7 +859,7 @@ class SeededRibbonTest(unittest.TestCase):
     def test_a_seed_on_a_wide_net_stands_and_the_net_is_grown_from_it(self):
         from fkcore import connect
         flat, lay = _placed(_chests(""))
-        seed = fkp.Entity("~plates/s0", "transport-belt", 36.5, 20.5, 4, {"net": "plates"})
+        seed = centres.Entity("~plates/s0", "transport-belt", 36.5, 20.5, 4, {"net": "plates"})
         r = route.route_layout(flat, lay, CAT, bounds=(-4, -4, 80, 60),
                                seeds={"plates": [seed]})
         self.assertEqual(r.failed, {})

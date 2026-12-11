@@ -19,16 +19,15 @@ from fkcore import fkp, power, robots, stock  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
-E = fkp.Entity
 MEDIUM = "medium-electric-pole"
 
 
 def two_machines():
-    """Two assemblers and a plant pole to the east, in a 30x12 frame."""
+    """Two assemblers and a plant pole to the east, in a 30x12 frame (origin cells)."""
     lay = fkp.Layout("factory", "t", size=(30, 12))
-    lay.add(E("m/a", "assembling-machine-1", 3.5, 3.5, 0))
-    lay.add(E("m/b", "assembling-machine-1", 12.5, 3.5, 0))
-    lay.add(E("plant/p0", MEDIUM, 25.5, 8.5))
+    lay.put("m/a", "assembling-machine-1", 3, 3, 0)
+    lay.put("m/b", "assembling-machine-1", 12, 3, 0)
+    lay.put("plant/p0", MEDIUM, 25, 8)
     for owner in ("m", "plant"):
         lay.covers[owner] = fkp.Cover(owner, "power", {})     # (owners for the invariants)
     return lay
@@ -51,7 +50,8 @@ class Poles(unittest.TestCase):
         self.assertEqual(power.check(built, CAT).unpowered, [])
 
     def test_a_kept_pole_stays_where_it_stands(self):
-        lay = two_machines().with_([E("mine/p", "small-electric-pole", 5.5, 1.5)])
+        lay = two_machines()
+        lay = lay.with_([lay.entity("mine/p", "small-electric-pole", 5, 1)])
         lay.covers["mine"] = fkp.Cover("mine", "power", {})
         got = power.poles(lay, CAT, roots=["plant/p0"])
         self.assertNotIn("mine/p", [p.key for p in got.poles])
@@ -66,14 +66,14 @@ class Poles(unittest.TestCase):
     def test_the_second_kind_only_where_the_first_has_no_spot(self):
         # a one-tile column beside the machine: no 2x2 substation fits, a small pole does
         lay = fkp.Layout("factory", "n", size=(4, 3))
-        lay.add(E("m/a", "assembling-machine-1", 1.5, 1.5, 0))
+        lay.put("m/a", "assembling-machine-1", 1, 1, 0)
         got = power.poles(lay, CAT, kinds=("substation", "small-electric-pole"))
         self.assertEqual(got.unpowered, [])
         self.assertEqual(got.bill, {"small-electric-pole": 1})
 
     def test_a_boxed_in_machine_is_unpowered_with_a_reason(self):
         lay = fkp.Layout("factory", "b", size=(3, 3))
-        lay.add(E("m/a", "assembling-machine-1", 1.5, 1.5, 0))
+        lay.put("m/a", "assembling-machine-1", 1, 1, 0)
         got = power.poles(lay, CAT)
         self.assertEqual(got.poles, [])
         self.assertEqual([k for k, _why in got.unpowered], ["m/a"])
@@ -82,7 +82,8 @@ class Poles(unittest.TestCase):
 
 class Check(unittest.TestCase):
     def test_unpowered_machines_and_separate_networks(self):
-        lay = two_machines().with_([E("x/p", MEDIUM, 3.5, 6.5)])
+        lay = two_machines()
+        lay = lay.with_([lay.entity("x/p", MEDIUM, 3, 6)])
         lay.covers["x"] = fkp.Cover("x", "power", {})
         got = power.check(lay, CAT)
         self.assertEqual([k for k, _w in got.unpowered], ["m/b"])
@@ -94,7 +95,8 @@ class Check(unittest.TestCase):
 
 class Ports(unittest.TestCase):
     def test_a_roboport_for_the_chest_and_what_it_reaches(self):
-        lay = two_machines().with_([E("c/r", "requester-chest", 5.5, 9.5)])
+        lay = two_machines()
+        lay = lay.with_([lay.entity("c/r", "requester-chest", 5, 9)])
         lay.covers["c"] = fkp.Cover("c", "robots", {})
         got = robots.ports(lay, CAT)
         self.assertEqual(got.uncovered, [])
@@ -107,7 +109,7 @@ class Ports(unittest.TestCase):
 
     def test_a_chest_no_spot_reaches(self):
         lay = fkp.Layout("factory", "c", size=(2, 2))
-        lay.add(E("c/r", "requester-chest", 0.5, 0.5))
+        lay.put("c/r", "requester-chest", 0, 0)
         got = robots.ports(lay, CAT)
         self.assertEqual([k for k, _w in got.uncovered], ["c/r"])
 
@@ -179,14 +181,14 @@ class TheExample(unittest.TestCase):
             self.assertNotIn("NO_POWER", checks)
             self.assertNotIn("power-split", checks)
             lay = fkp.load(os.path.join(game, "world.fkp"))
-            first = sorted((k, e.name, e.x, e.y) for k, e in lay.entities.items()
+            first = sorted((k, e.name) + lay.xy(e) for k, e in lay.entities.items()
                            if k.startswith(("power/", "robots/")))
             self.assertTrue(any(k.startswith("robots/port") for k, *_r in first))
             self.assertTrue(any(n == MEDIUM for _k, n, *_r in first))
             code, out, _verdict, _checks = self.build(game)
             self.assertEqual(code, 0, out)
             lay = fkp.load(os.path.join(game, "world.fkp"))
-            self.assertEqual(sorted((k, e.name, e.x, e.y) for k, e in lay.entities.items()
+            self.assertEqual(sorted((k, e.name) + lay.xy(e) for k, e in lay.entities.items()
                                     if k.startswith(("power/", "robots/"))), first)
             # a last build that wrote its poles elsewhere: they are not this build's input
             path = os.path.join(game, "world.fkp")
@@ -195,13 +197,14 @@ class TheExample(unittest.TestCase):
             pole = next(e for k, e in lay.entities.items() if k.startswith("power/pole"))
             lines = [ln for ln in text.splitlines() if not ln.startswith(f"e {pole.key} ")]
             self.assertEqual(len(lines), len(text.splitlines()) - 1)
-            lines.append(f"e {pole.key} {pole.name} {pole.x + 1},{pole.y + 3}")
+            x, y = lay.xy(pole)
+            lines.append(f"e {pole.key} {pole.name} {x + 1},{y + 3}")
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write("\n".join(lines) + "\n")
             code, out, _verdict, _checks = self.build(game)
             self.assertEqual(code, 0, out)
             lay = fkp.load(path)
-            self.assertEqual(sorted((k, e.name, e.x, e.y) for k, e in lay.entities.items()
+            self.assertEqual(sorted((k, e.name) + lay.xy(e) for k, e in lay.entities.items()
                                     if k.startswith(("power/", "robots/"))), first)
 
     def test_small_poles_when_medium_are_short(self):

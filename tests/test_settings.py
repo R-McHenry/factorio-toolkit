@@ -7,9 +7,9 @@ import unittest
 from fkcore import codec, sense, settings
 from fkcore.sense import Verdict
 
-I0 = ("inserter", 5.5, 5.5)
-I1 = ("inserter", 5.5, 7.5)
-C0 = ("requester-chest", 8.5, 5.5)
+I0 = ("inserter", 5, 5)                     # origin cells; the rows below are game positions
+I1 = ("inserter", 5, 7)
+C0 = ("requester-chest", 8, 5)
 
 
 def rows():
@@ -43,9 +43,9 @@ def game(i0_condition=None, request=None, wire=False):
 DESIGNED = {"first_signal": {"name": "iron-plate"}, "constant": 50, "comparator": "<"}
 REQUEST = {"index": 1, "filters": [{"index": 1, "name": "iron-plate", "quality": "normal",
                                     "comparator": "=", "count": 100}]}
-VERDICTS = [Verdict("ok", "inserter", 5.5, 5.5, "nauvis:mall/m/i0"),
-            Verdict("ok", "inserter", 5.5, 7.5, "nauvis:mall/m/i1"),
-            Verdict("ok", "requester-chest", 8.5, 5.5, "nauvis:mall/m/c0")]
+VERDICTS = [Verdict("ok", *I0, "nauvis:mall/m/i0"),
+            Verdict("ok", *I1, "nauvis:mall/m/i1"),
+            Verdict("ok", *C0, "nauvis:mall/m/c0")]
 
 
 def drifts(**kw):
@@ -65,9 +65,9 @@ class SettingsTest(unittest.TestCase):
                                                        "count": 5}]})
         self.assertEqual([d.line() for d in got], [
             "Someone changed (the game names no one: a script, or the map editor) requester-chest "
-            "at 8.5,5.5 (mall/m/c0): requests copper-plate 5 (the paste sets requests iron-plate "
+            "at 8,5 (mall/m/c0): requests copper-plate 5 (the paste sets requests iron-plate "
             "100)",
-            "rory_618 changed inserter at 5.5,5.5 (mall/m/i0): logistic=copper-plate>7 (the paste "
+            "rory_618 changed inserter at 5,5 (mall/m/i0): logistic=copper-plate>7 (the paste "
             "sets logistic=iron-plate<50)"])
 
     def test_a_condition_or_request_the_design_lacks(self):
@@ -83,9 +83,9 @@ class SettingsTest(unittest.TestCase):
     def test_a_wire_added_by_hand_stays(self):
         got = drifts(i0_condition=DESIGNED, request=REQUEST, wire=True)
         self.assertEqual([d.line().split("): ", 1)[1] for d in got],
-                         ["red wire to inserter at 5.5,7.5 (the design has none: the build "
+                         ["red wire to inserter at 5,7 (the design has none: the build "
                           "cuts them)",
-                          "red wire to inserter at 5.5,5.5 (the design has none: the build "
+                          "red wire to inserter at 5,5 (the design has none: the build "
                           "cuts them)"])
 
     def test_an_idle_furnace_has_no_recipe_and_no_hand_edit(self):
@@ -101,14 +101,14 @@ class SettingsTest(unittest.TestCase):
              "e": {"entity_number": 1, "name": "electric-furnace"}},
             {"n": 2, "name": "assembling-machine-2", "x": 5.5, "y": 1.5,
              "e": {"entity_number": 2, "name": "assembling-machine-2"}}]})
-        self.assertIn("recipe", want[settings._at("electric-furnace", 1.5, 1.5)][0])
+        self.assertIn("recipe", want[settings._at("electric-furnace", 1, 1)][0])
         got = settings.drifts(want, have, [
-            Verdict("ok", "electric-furnace", 1.5, 1.5, "nauvis:s/m/f0"),
-            Verdict("ok", "assembling-machine-2", 5.5, 1.5, "nauvis:s/m/a0")], {})
+            Verdict("ok", "electric-furnace", 1, 1, "nauvis:s/m/f0"),
+            Verdict("ok", "assembling-machine-2", 5, 1, "nauvis:s/m/a0")], {})
         self.assertEqual([d.name for d in got], ["assembling-machine-2"])
 
     def test_only_what_stands_where_the_design_has_it(self):
-        ghost = [Verdict("ghost", "inserter", 5.5, 5.5, "nauvis:mall/m/i0")] + VERDICTS[1:]
+        ghost = [Verdict("ghost", *I0, "nauvis:mall/m/i0")] + VERDICTS[1:]
         got = settings.drifts(settings.design(rows(), None), settings.live(game(request=REQUEST)),
                               ghost, {})
         self.assertEqual(got, [])
@@ -118,10 +118,23 @@ class SettingsTest(unittest.TestCase):
         rep.settings = drifts(i0_condition={"first_signal": {"name": "copper-plate"},
                                             "constant": 7, "comparator": ">"}, request=REQUEST)
         self.assertEqual(sense.hand_edits(rep), [
-            "rory_618 changed inserter at 5.5,5.5 (mall/m/i0): logistic=copper-plate>7 (the paste "
+            "rory_618 changed inserter at 5,5 (mall/m/i0): logistic=copper-plate>7 (the paste "
             "sets logistic=iron-plate<50)"])
         self.assertIn("settings: 1 standing entities set otherwise than the design (hand edits)",
                       rep.lines())
+
+    def test_an_entity_is_at_its_origin_cell(self):
+        # a pump (1x2) facing east at game position (3.0, 2.5) covers cells 2,2 and 3,2; its
+        # origin cell is 2,2, read so from the game's export and from the design's row alike
+        row = {"src": "m/p0", "name": "pump", "x": 3.0, "y": 2.5, "direction": 4, "attrs": {}}
+        want = settings.design([row], None)
+        have = settings.live({"rows": [{"n": 1, "name": "pump", "x": 3.0, "y": 2.5, "d": 4,
+                                        "e": {"entity_number": 1, "name": "pump",
+                                              "direction": 4}}]})
+        self.assertEqual(set(want), {("pump", 2, 2)})
+        self.assertEqual(set(have), {("pump", 2, 2)})
+        with self.assertRaises(ValueError):
+            settings._at("pump", 3.5, 2)                  # a fraction is no cell
 
     def test_describe_in_the_sources_words(self):
         fields = codec.control_behavior({"if": "iron-gear-wheel>=100", "filter": "iron-plate|coal",

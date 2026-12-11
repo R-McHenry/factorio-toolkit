@@ -9,8 +9,9 @@ and see brief stats reports on nets that are in progress too."
 - ``base.fkp``: the layout the last route step began on (instances, machines; no routes).
 - ``nets/<net>.net``: one file per net, written the moment the router lands it: a few ``# key:
   value`` lines (``status``: routed, kept, patched, unrouted, held, manual, skipped; ``why``;
-  ``took``; ``key``, the ground an unrouted net failed on), then its carriers as a small .fkp. A
-  net inside an instance (``mall/fe``) is ``nets/mall/fe.net``.
+  ``took``; ``key``, the ground an unrouted net failed on), then its carriers as a small .fkp
+  (``fkp 2``: each at its origin cell; an ``fkp 1`` file, at the game's positions, is refused). A net inside an instance (``mall/fe``) is
+  ``nets/mall/fe.net``.
 - ``route.now``: what the route step is doing (the net, how far, since when).
 - ``pressure.json`` (PLAN-ORGANIC R2): the negotiation's history of the units the route step negotiated
   (``fkcore.unitroute``): per compile unit the store's module and key, the frame, and the contested
@@ -59,6 +60,7 @@ Settings (5.0; ``fkcore.settingwords`` has the words; the file's line keeps the 
 """
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import os
 import time
@@ -136,7 +138,7 @@ def net_text(factory, net, status, ents=(), why="", took=None, key=None, seed=()
             lines.append(f"# {name}: {' '.join(str(value).split())}")
     if asked is not None:
         lines.append(f"# asked: {asked:.4g}")
-    lines.append(f"fkp 1 factory {factory}")
+    lines.append(f"fkp 2 factory {factory}")
     lines += [fkp.entity_line(e) for e in sorted(ents, key=lambda e: fkp.natural_key(e.key))]
     return "\n".join(lines) + "\n"
 
@@ -175,9 +177,11 @@ def ladder_line(path):
 
 def read_net(path):
     """-> {net, status, why, took, key, seed, sum, pin, rides, ladder, used, accepted, asked
-    (items/s or None), ents: [Entity], edited, mtime}, or None when it can't be read. ``edited``: the carriers are not the ones the
-    route step wrote (their hash is not the file's ``sum``, or the file has none). ``ladder``,
-    ``used`` and ``accepted`` are text ("" when not written)."""
+    (items/s or None), ents: [Entity], lay, edited, mtime}, or None when it can't be read.
+    ``ents`` stand in ``lay``, the file's own layout (the factory's frame): ``lay.xy(e)`` reads
+    them. ``edited``: the carriers are not the ones the route step wrote (their hash is not the
+    file's ``sum``, or the file has none). ``ladder``, ``used`` and ``accepted`` are text (""
+    when not written)."""
     try:
         with open(path, encoding="utf-8") as fh:
             text = fh.read()
@@ -205,7 +209,10 @@ def read_net(path):
     try:
         lay = fkp.loads(text, path)
     except ValueError:
+        if any(ln.split()[:2] == ["fkp", "1"] for ln in text.splitlines()):
+            raise              # game positions, not cells: refused aloud, never read as no file
         return None
+    rec["lay"] = lay
     rec["ents"] = list(lay.entities.values()) if lay else []
     rec["seed"] = [k for k in (rec["seed"] or "").split(",") if k.strip()]
     rec["rides"] = [k.strip() for k in (rec["rides"] or "").split(",") if k.strip()]
@@ -251,7 +258,7 @@ def seed(out, factory, net, ents=None, label=None):
             while f"~{net}/p{k}" in used:
                 k += 1
             used.add(f"~{net}/p{k}")
-            new.append(fkp.Entity(f"~{net}/p{k}", e.name, e.x, e.y, e.dir, dict(e.attrs, net=label)))
+            new.append(dataclasses.replace(e, key=f"~{net}/p{k}", attrs=dict(e.attrs, net=label)))
         ents = keep + new
     text = net_text(factory, net, "seeded", ents, seed=[e.key for e in ents],
                     ladder=rec["ladder"] if rec else None)
@@ -260,15 +267,18 @@ def seed(out, factory, net, ents=None, label=None):
 
 
 def pieces(texts, net="seed"):
-    """Pieces as a net file writes its carriers (``'splitter 11,30 S'``, ``'underground-belt 4,5
-    E ug=in'``) -> [Entity]. ValueError on one that does not read."""
-    lay = fkp.loads("fkp 1 factory x\n" + "\n".join(
+    """Pieces as a net file writes its carriers, each at its origin cell (``'splitter 11,30 S'``,
+    ``'underground-belt 4,5 E ug=in'``) -> [Entity], in one layout's node. ValueError on one
+    that does not read."""
+    lay = fkp.loads("fkp 2 factory x\n" + "\n".join(
         f"e ~{net}/p{k} {p}" for k, p in enumerate(texts)) + "\n")
     return [lay.entities[f"~{net}/p{k}"] for k in range(len(texts))]
 
 
 def _piece(e):
-    return (e.name, e.x, e.y, e.dir, e.attrs.get("ug"))
+    """A carrier by kind, origin cell and direction, as plain numbers: pieces of two net files
+    (each its own layout, both in the factory's frame) compare by them."""
+    return (e.name, e.xy(e.node), e.d(e.node), e.attrs.get("ug"))
 
 
 def seeded_with(rec, ents, label=None):
@@ -363,7 +373,8 @@ def layout(out, factory, statuses=("routed", "kept", "patched", "held")):
             continue
         for e in rec["ents"]:
             if e.key not in keys:
-                lay.entities[e.key] = e
+                x, y = rec["lay"].xy(e)
+                lay.put(e.key, e.name, x, y, rec["lay"].dir(e), dict(e.attrs))
                 keys.add(e.key)
     return lay
 

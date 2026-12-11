@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from fkcore import balance, connect, expand, fkp, lanes, lang, literal, route  # noqa: E402
+from fkcore import balance, centres, connect, expand, lanes, lang, literal, route  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from fkcore.elaborate import ElabError, Check, elaborate  # noqa: E402
 
@@ -21,7 +21,7 @@ def ents(rows):
     for i, r in enumerate(rows):
         name, x, y, d = r[:4]
         attrs = dict(r[4]) if len(r) > 4 else {}
-        out.append(fkp.Entity(f"e/{i}", name, x, y, _D[d], attrs))
+        out.append(centres.Entity(f"e/{i}", name, x, y, _D[d], attrs))
     return out
 
 
@@ -33,7 +33,7 @@ def flat_of(text):
 def routed(text, bounds=(-4, -4, 80, 60)):
     flat = flat_of(text)
     lay, _notes = expand.expand_factory(flat, CAT)
-    r = route.route_layout(flat, lay, CAT, bounds=bounds)
+    r = route.route_layout(flat, centres.enter(lay, CAT), CAT, bounds=bounds)
     rep = connect.connect(r.layout, CAT, connect.endpoints(flat), flat._port_edges)
     return flat, r, rep
 
@@ -121,8 +121,9 @@ class JudgeTest(unittest.TestCase):
 class TemplateTest(unittest.TestCase):
     def check(self, n, mix=False, small=False, tu=True):
         path = balance.template_path(n, mix, small)
-        es, _size, _o = literal.import_entities(path, "b", CAT, None, [])
-        names = literal.names_of(path, es, None)
+        cells, _size, _o = literal.import_entities(path, "b", CAT, None, [])
+        names = literal.names_of(path, cells, None)
+        es = [centres.entity_in(CAT, e, e.node) for e in cells]
         lg = lanes.build(es, CAT)
         ins = [names[f"i{i}"] for i in range(n)]
         outs = [names[f"o{i}"] for i in range(n)]

@@ -62,7 +62,7 @@ class PatchTest(unittest.TestCase):
                (10, 10): 500, (11, 10): 500}                # a richer but smaller patch
         ps = terrain.patches({"iron-ore": ore})["iron-ore"]
         self.assertEqual([(p.n, len(p.tiles), p.amount, p.box) for p in ps],
-                         [(1, 3, 30, (0, 0, 3, 2)), (2, 2, 1000, (10, 10, 12, 11))])
+                         [(1, 3, 30, (0, 0, 2, 1)), (2, 2, 1000, (10, 10, 11, 10))])
         self.assertEqual(ps[1].name, "iron-ore#2")
 
 
@@ -74,8 +74,8 @@ class FrameTest(unittest.TestCase):
             fac = (5, 3)
             for tile in [(0, 0), (4, 2), (1, 2), (3, 0)]:
                 lay = fkp.Layout("factory", "f", fac)
-                lay.add(fkp.Entity("a/b", "wooden-chest", tile[0] + 0.5, tile[1] + 0.5))
-                surf = fkp.loads(f"fkp 1 surface s\nplot f at 100,50 rot {rot} size 8x8\n")
+                lay.put("a/b", "wooden-chest", tile[0], tile[1])
+                surf = fkp.loads(f"fkp 2 surface s\nplot f at 100,50 rot {rot} size 8x8\n")
                 s = compose.compose(surf, {"f": lay}, CAT)
                 (placed,) = s.entities.values()
                 (where,) = placed.tiles
@@ -83,7 +83,7 @@ class FrameTest(unittest.TestCase):
                 self.assertEqual(terrain.to_frame(where, plot, size), tile, (rot, tile))
 
     def test_frame_ground_keeps_a_named_patch_only(self):
-        t = terrain.Terrain("s", (0, 0, 40, 40), resources={"iron-ore": {
+        t = terrain.Terrain("s", (0, 0, 39, 39), resources={"iron-ore": {
             (2, 2): 5, (3, 2): 5, (4, 2): 5, (20, 20): 9}}, water=frozenset({(1, 1), (39, 39)}))
         plot = Place("f", "f", 0, 0, 30, 30)
         g = terrain.frame_ground(t, plot)
@@ -91,17 +91,17 @@ class FrameTest(unittest.TestCase):
         self.assertEqual(g.blocked, {(1, 1)})                  # 39,39 is beyond the margin
         g2 = terrain.frame_ground(t, plot, patch="iron-ore#2")
         self.assertEqual(set(g2.ore["iron-ore"]), {(20, 20)})
-        self.assertEqual(g.box, (0, 0, 30, 30))
+        self.assertEqual(g.box, (0, 0, 29, 29))                  # its first and last cells
 
 
 class FileTest(unittest.TestCase):
     def test_merge_two_blocks_and_round_trip(self):
-        a = block((0, 0, 4, 8), water=[(0, 0), (1, 0)],
+        a = block((0, 0, 3, 7), water=[(0, 0), (1, 0)],
                   resources={"iron-ore": [[2, 5, 300], [3, 5, 200]]}, cliffs=[CLIFF],
                   removable={"tree-01": {"type": "tree", "at": [[1.2, 3.4]]}})
-        b = block((4, 0, 8, 8), resources={"iron-ore": [[4, 5, 100]]}, cliffs=[CLIFF],
+        b = block((4, 0, 7, 7), resources={"iron-ore": [[4, 5, 100]]}, cliffs=[CLIFF],
                   removable={"big-rock": {"type": "rock", "at": [[5.5, 1.5]]}}, tick=9)
-        t = terrain.merge("nauvis", (0, 0, 8, 8), [a, b])
+        t = terrain.merge("nauvis", (0, 0, 7, 7), [a, b])
         self.assertEqual(len(t.cliffs), 1)                 # seen by both blocks, kept once
         self.assertEqual(t.tick, 9)
         self.assertEqual(t.blocked, {(0, 0), (1, 0)})      # the cliff is outside the area
@@ -113,18 +113,18 @@ class FileTest(unittest.TestCase):
         self.assertEqual(d["removable"], {"trees": 1, "rocks": 1,
                                           "names": {"big-rock": 1, "tree-01": 1}})
         self.assertEqual(d["patches"]["iron-ore"], [{"n": 1, "tiles": 3, "amount": 600,
-                                                     "box": [2, 5, 5, 6]}])
+                                                     "box": [2, 5, 4, 5]}])
         lines = terrain.summary(t, "map")
         self.assertIn("blocked 2 tiles: water 2, cliffs 1 (0 tiles), other 0", lines[1])
         self.assertIn("iron-ore: 3 tiles, 600, 1 patch; #1 3 tiles 600 at 2,5..4,5", lines[2])
 
     def test_cliff_tiles_are_cut_to_the_area(self):
-        t = terrain.merge("nauvis", (180, 270, 200, 275), [block((180, 270, 200, 275),
+        t = terrain.merge("nauvis", (180, 270, 199, 274), [block((180, 270, 199, 274),
                                                                  cliffs=[CLIFF])])
         self.assertEqual(t.cliff_tiles, {(x, y) for x in (181, 182) for y in range(272, 275)})
 
     def test_save_writes_one_key_per_line(self):
-        d = terrain.merge("lab", (0, 0, 4, 4), [block((0, 0, 4, 4), water=[(1, 1)])]).to_dict()
+        d = terrain.merge("lab", (0, 0, 3, 3), [block((0, 0, 3, 3), water=[(1, 1)])]).to_dict()
         folder = tempfile.mkdtemp(prefix="fkterrain-")
         try:
             path = os.path.join(folder, "map.terrain.json")
@@ -157,34 +157,34 @@ class EntitiesTest(unittest.TestCase):
 
     def owned(self):
         # the composed design's tiles (a 3x3 assembler at 11.5,11.5) and one own-record row
-        composed = compose.compose(fkp.loads("fkp 1 surface nauvis\nplot a at 10,10 rot 0 size 3x3\n"),
-                                   {"a": fkp.loads("fkp 1 factory a\nsize 3x3\n"
+        composed = compose.compose(fkp.loads("fkp 2 surface nauvis\nplot a at 10,10 rot 0 size 3x3\n"),
+                                   {"a": fkp.loads("fkp 2 factory a\nsize 3x3\n"
                                                    "inst m Literal at 0,0 rot 0 sig -\n"
-                                                   "e m/x assembling-machine-1 1.5,1.5\n")}, CAT)
+                                                   "e m/x assembling-machine-1 1,1\n")}, CAT)
         from fkcore import own
-        return terrain.owned_tiles(composed, [own.Row("nauvis:a/m/c", "wooden-chest", 0.5, 0.5)],
+        return terrain.owned_tiles(composed, [own.Row("nauvis:a/m/c", "wooden-chest", 0, 0)],
                                    CAT)
 
     def test_unowned_built_entities_block_and_the_rest_do_not(self):
         owned = self.owned()
         self.assertIn((11, 11), owned)
         self.assertIn((0, 0), owned)
-        tiles, names = terrain.obstacles(self.THINGS, owned, (0, 0, 16, 16))
+        tiles, names = terrain.obstacles(self.THINGS, owned, (0, 0, 15, 15))
         self.assertEqual(tiles, {(2, 2), (3, 2), (2, 3), (3, 3)})        # the furnace alone
         self.assertEqual(names, {"stone-furnace": 1})
         # without a design, everything built in the area is an obstacle
-        tiles, names = terrain.obstacles(self.THINGS, set(), (0, 0, 16, 16))
+        tiles, names = terrain.obstacles(self.THINGS, set(), (0, 0, 15, 15))
         self.assertEqual(names, {"assembling-machine-1": 1, "stone-furnace": 1, "wooden-chest": 1})
         self.assertEqual(len(tiles), 4 + 9 + 1)
 
     def test_the_file_carries_them_and_blocks_them(self):
-        t = terrain.merge("nauvis", (0, 0, 16, 16), [block((0, 0, 16, 16), water=[(15, 15)])])
+        t = terrain.merge("nauvis", (0, 0, 15, 15), [block((0, 0, 15, 15), water=[(15, 15)])])
         self.assertEqual(t.blocked, {(15, 15)})
-        got = terrain.with_entities(t, {(2, 2), (3, 2)}, {"tick": 99, "area": [0, 0, 16, 16],
+        got = terrain.with_entities(t, {(2, 2), (3, 2)}, {"tick": 99, "area": [0, 0, 15, 15],
                                                        "count": 1, "names": {"stone-furnace": 1}})
         self.assertEqual(got.blocked, {(15, 15), (2, 2), (3, 2)})
         d = got.to_dict()
-        self.assertEqual(d["entities"], {"tick": 99, "area": [0, 0, 16, 16], "count": 1,
+        self.assertEqual(d["entities"], {"tick": 99, "area": [0, 0, 15, 15], "count": 1,
                                          "names": {"stone-furnace": 1}, "tiles": [[2, 2], [3, 2]]})
         self.assertEqual(d["blocked"], [[2, 2], [3, 2], [15, 15]])
         back = terrain.from_dict(json.loads(json.dumps(d)))
@@ -204,18 +204,18 @@ class EntitiesTest(unittest.TestCase):
 
     def test_a_merge_keeps_old_entities_unless_the_new_read_had_them(self):
         old = terrain.with_entities(
-            terrain.merge("nauvis", (0, 0, 16, 16), [block((0, 0, 16, 16))]),
-            {(2, 2), (12, 12)}, {"tick": 5, "area": [0, 0, 16, 16], "count": 2, "names": {}})
-        plain = terrain.merge("nauvis", (8, 8, 24, 24), [block((8, 8, 24, 24), tick=8)])
+            terrain.merge("nauvis", (0, 0, 15, 15), [block((0, 0, 15, 15))]),
+            {(2, 2), (12, 12)}, {"tick": 5, "area": [0, 0, 15, 15], "count": 2, "names": {}})
+        plain = terrain.merge("nauvis", (8, 8, 23, 23), [block((8, 8, 23, 23), tick=8)])
         kept = terrain.combine(old, plain)                   # a read without --entities
         self.assertEqual(kept.entities, {(2, 2), (12, 12)})
         self.assertEqual(kept.entities_read["tick"], 5)
-        again = terrain.with_entities(plain, {(20, 20)}, {"tick": 8, "area": [8, 8, 24, 24],
+        again = terrain.with_entities(plain, {(20, 20)}, {"tick": 8, "area": [8, 8, 23, 23],
                                                         "count": 1, "names": {}})
         new = terrain.combine(old, again)                    # a read with: its area is replaced
         self.assertEqual(new.entities, {(2, 2), (20, 20)})
         self.assertEqual((new.entities_read["tick"], new.entities_read["area"]),
-                         (8, [0, 0, 24, 24]))
+                         (8, [0, 0, 23, 23]))
 
     def test_the_command_reads_them_only_when_asked(self):
         folder = tempfile.mkdtemp(prefix="fkterrain-ents-")

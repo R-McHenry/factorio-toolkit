@@ -6,7 +6,7 @@ long as the tier allowed (``route_layout(ug=...)``) reaches, laid at the slowest
 import os
 import unittest
 
-from fkcore import connect, expand, fkp, lang, route, tiers
+from fkcore import centres, connect, expand, lang, route, tiers
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate, elaborate_file
 from fkcore.steiner import Grid, ribbon
@@ -65,11 +65,11 @@ def flat_of(text):
 def routed(text, cross_x=None, bounds=None):
     """Route ``text``; ``cross_x``: another net's belt down column x over the whole box first."""
     flat = flat_of(text)
-    lay, _notes = expand.expand_factory(flat, CAT)
+    lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
     if cross_x is not None:
         for y in range(-2, 44):
-            lay.add(fkp.Entity(f"~cross/b{y + 2}", "transport-belt", cross_x + 0.5, y + 0.5, 8,
-                               {"net": "cross"}))
+            lay.add(centres.Entity(f"~cross/b{y + 2}", "transport-belt", cross_x + 0.5, y + 0.5, 8,
+                                   {"net": "cross"}))
     r = route.route_layout(flat, lay, CAT, bounds=bounds or (-4, -4, 50, 50))
     rep = connect.connect(r.layout, CAT, connect.endpoints(flat), flat._port_edges)
     return flat, r, rep
@@ -252,7 +252,7 @@ wl = Wall @(-8, 10)
 wr = Wall @(3, 10)
 """ + NETS
         flat = flat_of(text)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r = route.route_layout(flat, lay, CAT, bounds=(-8, 0, 11, 46))
         for n in P:
             self.assertIn("ribbon plates (4 belts)", r.failed.get(n, ""))
@@ -299,7 +299,7 @@ net plates width 4: d0, d1, d2, d3 -> k0, k1
 class NetEachTest(unittest.TestCase):
     def test_the_smelter_bus_is_one_ribbon(self):
         flat = elaborate_file(os.path.join(NEST, "bus-ribbon.fk"), CAT)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r = route.route_layout(flat, lay, CAT)
         nets = [f"plates_{k}" for k in range(8)]
         self.assertEqual({n: r.failed.get(n) for n in nets}, dict.fromkeys(nets))
@@ -349,7 +349,7 @@ class TunnelTest(unittest.TestCase):
     def route8(self, rows, ug):
         text = ends8() + "src = Src8 @(2, 2)\ndst = Dst8 @(2, 30)\n" + wall_across(rows)
         flat = flat_of(text)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r = route.route_layout(flat, lay, CAT, bounds=(-6, -4, 24, 40), ug=ug)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat), flat._port_edges)
         return flat, r, rep
@@ -403,9 +403,9 @@ class TunnelTest(unittest.TestCase):
         # run on over the surface, and every belt keeps its column
         text = SRC + DST + "src = Src @(2, 2)\ndst = Dst @(2, 30)\n" + NETS
         flat = flat_of(text)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         for i, (x, y) in enumerate([(4, 15), (5, 15), (4, 16), (5, 16)]):
-            lay.add(fkp.Entity(f"rock/{i}", "stone-wall", x + 0.5, y + 0.5, 0, {}))
+            lay.add(centres.Entity(f"rock/{i}", "stone-wall", x + 0.5, y + 0.5, 0, {}))
         r = route.route_layout(flat, lay, CAT, bounds=(0, -4, 8, 40))
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat), flat._port_edges)
         self.assertEqual({n for n in P if rep.nets[n].status != "connected"}, set())

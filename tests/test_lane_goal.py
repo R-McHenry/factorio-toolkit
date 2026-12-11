@@ -3,10 +3,10 @@ and a pair routed by the lane goal (``lanejob.build``, written by ``pairs.write`
 side-loading its stem wherever the lane graph says the lanes come out right."""
 import unittest
 
-from fkcore import expand, lanes, lang, route
+from fkcore import centres, expand, lanes, lang, route
 from fkcore.catalog import Catalog
+from fkcore.centres import Entity
 from fkcore.elaborate import elaborate
-from fkcore.fkp import Entity
 from tests.test_lanes_pairs import SMELT
 
 CAT = Catalog.load()
@@ -14,6 +14,7 @@ N, E, S, W = 0, 4, 8, 12
 
 
 def belt(key, x, y, d):
+    """A belt on tile (x, y), a row of the router's side (its game centre)."""
     return Entity(key, "transport-belt", x + 0.5, y + 0.5, d, {})
 
 
@@ -53,7 +54,7 @@ def _route(text):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _n = expand.expand_factory(flat, CAT)
-    return route.route_layout(flat, lay, CAT)
+    return route.route_layout(flat, centres.enter(lay, CAT), CAT)      # the router's side
 
 
 class LaneGoal(unittest.TestCase):

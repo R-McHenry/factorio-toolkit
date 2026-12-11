@@ -1,4 +1,3 @@
-import math
 import os
 import unittest
 
@@ -41,7 +40,7 @@ def cases():
 def index(frag):
     tiles = {}
     for e in frag.entities:
-        for t in CAT.tiles(e.name, float(e.x), float(e.y), e.dir or 0):
+        for t in CAT.cells(e.name, e.cell, e.d):
             tiles[t] = e
     return tiles
 
@@ -65,8 +64,8 @@ class FragmentTest(unittest.TestCase):
                 if e.name not in _REACH:
                     continue
                 r = _REACH[e.name]
-                dx, dy = _DIRV[e.dir]                  # v4 convention: the side it picks from
-                tx, ty = math.floor(e.x), math.floor(e.y)
+                dx, dy = _DIRV[e.d]                    # v4 convention: the side it picks from
+                tx, ty = e.cell
                 pick, drop = at.get((tx + dx * r, ty + dy * r)), at.get((tx - dx * r, ty - dy * r))
                 role = frag.roles[e.role]
                 belt, machine = (pick, drop) if role.side == "in" else (drop, pick)
@@ -82,8 +81,8 @@ class FragmentTest(unittest.TestCase):
         at = index(frag)
         for e in frag.entities:
             if e.role is None:
-                dx, dy = _DIRV[e.dir]
-                t = (math.floor(e.x + dx * 2), math.floor(e.y + dy * 2))
+                dx, dy = _DIRV[e.d]
+                t = (e.cell[0] + dx * 2, e.cell[1] + dy * 2)       # a 3x3 drill's drop cell
                 self.assertEqual((at[t].name, at[t].role), ("transport-belt", "out"), e.local)
 
     def test_no_overlap_in_any_rotation(self):
@@ -93,9 +92,8 @@ class FragmentTest(unittest.TestCase):
                 lay = fkp.Layout("factory", "t", frag.size if rot % 2 == 0 else frag.size[::-1])
                 lay.insts["x"] = fkp.Inst("x", kind, {}, 0, 0, rot, frag.sig)
                 for e in frag.entities:
-                    x, y, d = compose.turn(float(e.x), float(e.y), e.dir, rot, frag.size)
-                    lay.add(fkp.Entity(f"x/{e.local}", e.name, x, y, d,
-                                       {"net": e.role} if e.role else {}))
+                    (x, y), d = compose.turn_piece(CAT, e.name, e.cell, e.d, rot, frag.size)
+                    lay.put(f"x/{e.local}", e.name, x, y, d, {"net": e.role} if e.role else {})
                 self.assertEqual(fkp.invariants(lay, CAT), [], (kind, params, rot))
 
     def test_the_third_belt_runs_south_of_the_product_belt(self):
@@ -104,12 +102,12 @@ class FragmentTest(unittest.TestCase):
                         [["inserter"]])
         at = index(frag)
         self.assertEqual(frag.size, (6, 9))
-        self.assertEqual(frag.roles["in3"].attach, [(0.5, 8.5, 4)])
+        self.assertEqual(frag.roles["in3"].attach, [(0, 8, 4)])
         self.assertEqual(frag.roles["in3"].items, ["electronic-circuit"])
         for k in range(2):
             s = next(e for e in frag.entities if e.local == f"s{k}")
-            self.assertEqual((s.name, s.dir), ("long-handed-inserter", 8))
-            over = at[(math.floor(s.x), math.floor(s.y) + 1)]   # the tile it reaches across
+            self.assertEqual((s.name, s.d), ("long-handed-inserter", 8))
+            over = at[(s.cell[0], s.cell[1] + 1)]               # the cell it reaches across
             self.assertEqual((over.name, over.role), ("transport-belt", "out"))
 
     def test_too_many_input_belts_are_refused(self):
@@ -157,14 +155,14 @@ class ExpandTest(unittest.TestCase):
         roles = {e.net for k, e in self.lay.entities.items() if k.startswith("ins/") and e.net}
         self.assertEqual(roles, {"iron", "gear", "circ", "ins_"})
         s0 = self.lay.entities["ins/s0"]
-        self.assertEqual((s0.name, s0.x, s0.y, s0.dir, s0.net),
-                         ("long-handed-inserter", 38.5, 24.5, 8, "circ"))
+        self.assertEqual((s0.name, self.lay.xy(s0), self.lay.dir(s0), s0.net),
+                         ("long-handed-inserter", (38, 24), 8, "circ"))
 
     def test_rotated_instance(self):
         rec = self.lay.insts["coal_copper"]
         self.assertEqual((rec.x, rec.y, rec.rot), (30, 0, 1))
         m0 = self.lay.entities["coal_copper/m0"]
-        self.assertEqual((m0.x, m0.y, m0.dir), (32.5, 1.5, 12))   # was facing S, now W
+        self.assertEqual((self.lay.xy(m0), self.lay.dir(m0)), ((32, 1), 12))  # was facing S, now W
 
     def test_blueprint_round_trip(self):
         text = fkp.dumps(self.lay, CAT)
@@ -180,7 +178,7 @@ class ExpandTest(unittest.TestCase):
         self.assertIn("net copper", text)
         self.assertIn("net gear", text)
         self.assertIn("net packs", text)
-        self.assertIn("attach 0.5,35.5 W", text)
+        self.assertIn("attach 0,35 W", text)
 
 
 class UnfoldTest(unittest.TestCase):

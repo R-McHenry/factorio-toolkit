@@ -12,6 +12,7 @@ DATA = os.path.join(os.path.dirname(__file__), "data", "walk")
 
 
 def _row(n, t, x, y, d=0, w=1, h=1, **kw):
+    """A read row: the game's position and bounding box."""
     row = {"n": n, "t": t, "x": x, "y": y, "d": d,
            "box": [x - w / 2, y - h / 2, x + w / 2, y + h / 2]}
     row.update(kw)
@@ -36,7 +37,7 @@ def line():
         rows.append(_row("transport-belt", "transport-belt", i + 0.5, 6.5, d=4, u=20 + i,
                          ln=[{}, {}]))
     rows.append(_row("modded-belt", "transport-belt", 9.5, 9.5, d=4, u=30, ln=[{}, {}]))
-    return {"tick": 1, "surface": "nauvis", "area": [-1, -4, 12, 12], "rows": rows,
+    return {"tick": 1, "surface": "nauvis", "area": [-1, -4, 11, 11], "rows": rows,
             "protos": {"modded-belt": {"type": "transport-belt", "w": 1, "h": 1}},
             "recipes": {"iron-gear-wheel": {"ing": ["iron-plate"], "prod": ["iron-gear-wheel"]}}}
 
@@ -48,13 +49,13 @@ class TestWorldMode(unittest.TestCase):
     def test_nets_and_ends(self):
         nets = {n.name: n for n in self.w.nets.values()}
         self.assertEqual(sorted(nets), ["n1", "n2", "n3"])     # plates, gears, the lone modded belt
-        plates = self.w.nets[self.w.net_of["belt@0.5,0.5"]]
-        self.assertEqual(plates.drivers, ["fur@1,-2"])
-        self.assertEqual(plates.consumers, ["asm@2.5,3.5"])
+        plates = self.w.nets[self.w.net_of["belt@0,0"]]
+        self.assertEqual(plates.drivers, ["fur@1,-2"])         # a 2x2: its higher middle cell
+        self.assertEqual(plates.consumers, ["asm@2,3"])
         self.assertEqual(plates.items, {"iron-plate": 5})
         self.assertEqual(plates.lanes, (5, 0))
-        gears = self.w.nets[self.w.net_of["belt@0.5,6.5"]]
-        self.assertEqual(gears.drivers, ["asm@2.5,3.5"])
+        gears = self.w.nets[self.w.net_of["belt@0,6"]]
+        self.assertEqual(gears.drivers, ["asm@2,3"])
         self.assertEqual(gears.made, {"iron-gear-wheel"})
 
     def test_catalog_gaps_come_from_the_game(self):
@@ -63,16 +64,19 @@ class TestWorldMode(unittest.TestCase):
 
     def test_marks(self):
         mk = walk.marks(self.w)
-        self.assertTrue(mk["asm@2.5,3.5"].startswith("STARVED"))
-        gears = self.w.net_of["belt@0.5,6.5"]
+        self.assertTrue(mk["asm@2,3"].startswith("STARVED"))
+        gears = self.w.net_of["belt@0,6"]
         self.assertEqual(mk[gears], "EMPTY")
-        plates = self.w.net_of["belt@0.5,0.5"]
+        plates = self.w.net_of["belt@0,0"]
         self.assertEqual(mk[plates], "right lane empty")
 
     def test_root_and_tree(self):
         root = walk.find_root(self.w, "2,3")
-        self.assertEqual(root, "asm@2.5,3.5")
-        self.assertEqual(walk.find_root(self.w, "0.5,0.5"), "n1")
+        self.assertEqual(root, "asm@2,3")
+        self.assertEqual(walk.find_root(self.w, "3,4"), "asm@2,3")     # any of its cells
+        self.assertEqual(walk.find_root(self.w, "0,0"), "n1")
+        with self.assertRaises(ValueError):
+            walk.find_root(self.w, "0.5,0.5")                            # a cell is whole
         text = "\n".join(walk.tree(self.w, root, up=2, down=1))
         self.assertIn("<- n1 iron-plate", text)
         self.assertIn("<- stone-furnace 1,-2 [iron-plate] working", text)
@@ -84,15 +88,16 @@ class TestWorldMode(unittest.TestCase):
 
     def test_frame_crossings(self):
         # around the gear assembler, the two belts cut at x=1: two ports, nothing else
-        lines = walk.crossings(self.w, (1, 0, 5, 7))
+        lines = walk.crossings(self.w, (1, 0, 4, 6))
+        self.assertTrue(lines[0].startswith("frame 1,0,4,6 (4x7): "), lines[0])
         self.assertIn("2 belt ports", lines[0])
         self.assertTrue(lines[0].endswith("sealable as drawn"), lines[0])
         self.assertIn("port p1 : in iron-plate | iron-plate @(0, 0, w)", lines[1])
         # the assembler alone: its two inserters reach over the edge
-        lines = walk.crossings(self.w, (1, 2, 5, 5))
+        lines = walk.crossings(self.w, (1, 2, 4, 4))
         self.assertIn("2 hands over it", lines[0])
         # a frame through the assembler: it stands across the edge
-        self.assertIn("1 entities across it", walk.crossings(self.w, (2, 2, 5, 5))[0])
+        self.assertIn("1 entities across it", walk.crossings(self.w, (2, 2, 4, 4))[0])
 
     def test_space_age_rows(self):
         # a silo's rocket shadow is never built; a frozen or unset machine gets a loud mark
@@ -103,9 +108,9 @@ class TestWorldMode(unittest.TestCase):
         asm["st"] = "frozen"
         w = walk.infer(dump, CAT)
         self.assertFalse(w.graph.problems)
-        self.assertEqual(walk.marks(w)["asm@2.5,3.5"], "FROZEN")
+        self.assertEqual(walk.marks(w)["asm@2,3"], "FROZEN")
         asm["st"] = "no_recipe"
-        self.assertEqual(walk.marks(walk.infer(dump, CAT))["asm@2.5,3.5"], "NO RECIPE")
+        self.assertEqual(walk.marks(walk.infer(dump, CAT))["asm@2,3"], "NO RECIPE")
 
     def test_net_root(self):
         text = walk.tree(self.w, "n1", up=1, down=1)

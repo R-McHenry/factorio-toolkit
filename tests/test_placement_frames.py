@@ -50,7 +50,9 @@ c = C @(40, 30, rot R0)
             fp = frames.Footprint(1.5, 1.5, 3, 3, frames.N, here).in_(flat.frames)
             lay, _notes = expand.expand_factory(flat, CAT)
             e = lay.entities["c/b/a/m/m0"]
-            self.assertEqual((e.x, e.y), (fp.x, fp.y), f"rots {r0} {r1} {r2}")
+            # the cells the machine covers are the footprint's tiles in the factory frame
+            self.assertEqual(lay.cells(CAT, e), {(t.x, t.y) for t in fp.tiles()},
+                             f"rots {r0} {r1} {r2}")
 
 
 class PortRecordTurnedTest(unittest.TestCase):

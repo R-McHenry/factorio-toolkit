@@ -51,11 +51,11 @@ class FragmentError(ValueError):
 
 @dataclass
 class FEnt:
+    """One entity of a fragment, in its own frame: its origin cell (SPEC G11) and direction."""
     local: str
     name: str
-    x: float
-    y: float
-    dir: int | None
+    cell: tuple                          # (x, y), the origin cell
+    d: int | None
     role: str | None = None              # the role a carrier works; None for a machine
     attrs: dict = field(default_factory=dict)
 
@@ -66,7 +66,8 @@ class Role:
     side: str                            # "in" | "out"
     items: list
     machines: list                       # machine locals it serves
-    attach: list                         # [(x, y, dir)] where the route meets it
+    attach: list                         # [(x, y, dir)]: the cell where the route meets it;
+                                         # dir None: the machine itself, the cell its origin
 
 
 @dataclass
@@ -80,12 +81,11 @@ class Fragment:
 
 
 def _belt(prefix, role, x0, y, n, d=E):
-    return [FEnt(f"{prefix}{j}", "transport-belt", x0 + j + 0.5, y + 0.5, d, role)
-            for j in range(n)]
+    return [FEnt(f"{prefix}{j}", "transport-belt", (x0 + j, y), d, role) for j in range(n)]
 
 
 def _finish(frag: Fragment) -> Fragment:
-    rows = sorted((e.local, e.name, float(e.x), float(e.y), e.dir, e.role) for e in frag.entities)
+    rows = sorted((e.local, e.name, e.cell[0], e.cell[1], e.d, e.role) for e in frag.entities)
     roles = sorted((r.name, r.side, sorted(r.machines), r.attach) for r in frag.roles.values())
     blob = json.dumps([frag.kind, rows, roles, list(frag.size)], separators=(",", ":"))
     frag.sig = hashlib.sha1(blob.encode()).hexdigest()[:10]
@@ -109,12 +109,11 @@ def asm_row(n, recipe, inputs, outputs, machine="assembling-machine-1", counter=
     in2_y, in1_y, feed_y = 0, 1 + shift, 2 + shift
     mach_y, out_ins_y, out_y = 4 + shift, 6 + shift, 7 + shift
     ents = _belt("in1b", "in1", 0, in1_y, 3 * n - 1)
-    ents.append(FEnt(f"in1b{3 * n - 1}", "transport-belt", 3 * n - 0.5, in1_y + 0.5, S, "in1"))
+    ents.append(FEnt(f"in1b{3 * n - 1}", "transport-belt", (3 * n - 1, in1_y), S, "in1"))
     if two:
         ents += _belt("in2b", "in2", 0, in2_y, 3 * n - 1)
     if counter:
-        ents += [FEnt(f"outb{j}", "transport-belt", j + 0.5, out_y + 0.5, W, "out")
-                 for j in range(3 * n)]
+        ents += [FEnt(f"outb{j}", "transport-belt", (j, out_y), W, "out") for j in range(3 * n)]
     else:
         ents += _belt("outb", "out", 0, out_y, 3 * n)
     in3_y = out_y + 1
@@ -122,22 +121,22 @@ def asm_row(n, recipe, inputs, outputs, machine="assembling-machine-1", counter=
         ents += _belt("in3b", "in3", 0, in3_y, 3 * n - 1)    # the last feeder is at x = 3n - 3
     machines = []
     for k in range(n):
-        cx = 3 * k + 0.5
-        ents.append(FEnt(f"f{k}", _INSERTER, cx, feed_y + 0.5, N, "in1"))
+        cx = 3 * k                               # the machine's west column; its origin is cx + 1
+        ents.append(FEnt(f"f{k}", _INSERTER, (cx, feed_y), N, "in1"))
         if two:
-            ents.append(FEnt(f"l{k}", _LONG, cx + 1, feed_y + 0.5, N, "in2"))
-        ents.append(FEnt(f"m{k}", machine, cx + 1, mach_y + 0.5, None, None, {"recipe": recipe}))
-        ents.append(FEnt(f"o{k}", _INSERTER, cx + 1, out_ins_y + 0.5, N, "out"))
+            ents.append(FEnt(f"l{k}", _LONG, (cx + 1, feed_y), N, "in2"))
+        ents.append(FEnt(f"m{k}", machine, (cx + 1, mach_y), None, None, {"recipe": recipe}))
+        ents.append(FEnt(f"o{k}", _INSERTER, (cx + 1, out_ins_y), N, "out"))
         if three:
             # picks two tiles south (in3, over the product belt), drops two north (the machine)
-            ents.append(FEnt(f"s{k}", _LONG, cx, out_ins_y + 0.5, S, "in3"))
+            ents.append(FEnt(f"s{k}", _LONG, (cx, out_ins_y), S, "in3"))
         machines.append(f"m{k}")
-    roles = {"in1": Role("in1", "in", inputs[0], machines, [(0.5, in1_y + 0.5, E)])}
+    roles = {"in1": Role("in1", "in", inputs[0], machines, [(0, in1_y, E)])}
     if two:
-        roles["in2"] = Role("in2", "in", inputs[1], machines, [(0.5, in2_y + 0.5, E)])
+        roles["in2"] = Role("in2", "in", inputs[1], machines, [(0, in2_y, E)])
     if three:
-        roles["in3"] = Role("in3", "in", inputs[2], machines, [(0.5, in3_y + 0.5, E)])
-    out_at = (0.5, out_y + 0.5, W) if counter else (3 * n - 0.5, out_y + 0.5, E)
+        roles["in3"] = Role("in3", "in", inputs[2], machines, [(0, in3_y, E)])
+    out_at = (0, out_y, W) if counter else (3 * n - 1, out_y, E)
     roles["out"] = Role("out", "out", outputs[0] if outputs else [], machines, [out_at])
     return ents, roles, (3 * n, (in3_y if three else out_y) + 1)
 
@@ -155,43 +154,41 @@ def smelter_row(n, recipe, inputs, outputs, machine="stone-furnace", fuel=None):
     in2_y, in1_y, feed_y = 0, 1 + shift, 2 + shift
     out_y = feed_y + 4
     ents = _belt("in1b", "in1", 0, in1_y, 2 * n - 1)
-    ents.append(FEnt(f"in1b{2 * n - 1}", "transport-belt", 2 * n - 0.5, in1_y + 0.5, S, "in1"))
+    ents.append(FEnt(f"in1b{2 * n - 1}", "transport-belt", (2 * n - 1, in1_y), S, "in1"))
     if two:
         ents += _belt("in2b", "in2", 0, in2_y, 2 * n)          # the last long inserter reaches it
-    ents += [FEnt(f"outb{j}", "transport-belt", j + 0.5, out_y + 0.5, W, "out")
-             for j in range(2 * n)]
+    ents += [FEnt(f"outb{j}", "transport-belt", (j, out_y), W, "out") for j in range(2 * n)]
     machines = []
     attrs = {"recipe": recipe}
     if fuel:
         attrs["fuel"] = fuel
     for k in range(n):
-        ents.append(FEnt(f"f{k}", _INSERTER, 2 * k + 0.5, feed_y + 0.5, N, "in1"))
+        ents.append(FEnt(f"f{k}", _INSERTER, (2 * k, feed_y), N, "in1"))
         if two:
-            ents.append(FEnt(f"l{k}", _LONG, 2 * k + 1.5, feed_y + 0.5, N, "in2"))
-        ents.append(FEnt(f"m{k}", machine, 2 * k + 1, feed_y + 2, None, None, dict(attrs)))
-        ents.append(FEnt(f"o{k}", _INSERTER, 2 * k + 0.5, feed_y + 3.5, N, "out"))
+            ents.append(FEnt(f"l{k}", _LONG, (2 * k + 1, feed_y), N, "in2"))
+        # a 2x2 furnace on columns 2k..2k+1, rows feed_y+1..feed_y+2: its origin the higher cells
+        ents.append(FEnt(f"m{k}", machine, (2 * k + 1, feed_y + 2), None, None, dict(attrs)))
+        ents.append(FEnt(f"o{k}", _INSERTER, (2 * k, feed_y + 3), N, "out"))
         machines.append(f"m{k}")
-    roles = {"in1": Role("in1", "in", inputs[0], machines, [(0.5, in1_y + 0.5, E)])}
+    roles = {"in1": Role("in1", "in", inputs[0], machines, [(0, in1_y, E)])}
     if two:
-        roles["in2"] = Role("in2", "in", inputs[1], machines, [(0.5, in2_y + 0.5, E)])
-    roles["out"] = Role("out", "out", outputs[0] if outputs else [], machines,
-                        [(0.5, out_y + 0.5, W)])
+        roles["in2"] = Role("in2", "in", inputs[1], machines, [(0, in2_y, E)])
+    roles["out"] = Role("out", "out", outputs[0] if outputs else [], machines, [(0, out_y, W)])
     return ents, roles, (2 * n, out_y + 1)
 
 
 def miner_row(n, resource, outputs, drill="electric-mining-drill"):
-    north, south = (n + 1) // 2, n // 2
+    north, south = (n + 1) // 2, n // 2  # scan: machine counts
     ents, machines = [], []
     for k in range(north):
-        ents.append(FEnt(f"m{k}", drill, 3 * k + 1.5, 1.5, S, None, {"resource": resource}))
+        ents.append(FEnt(f"m{k}", drill, (3 * k + 1, 1), S, None, {"resource": resource}))
     for k in range(south):
-        ents.append(FEnt(f"m{north + k}", drill, 3 * k + 1.5, 5.5, N, None,
-                         {"resource": resource}))
+        ents.append(FEnt(f"m{north + k}", drill, (3 * k + 1, 5), N, None, {"resource": resource}))
     machines = [e.local for e in ents]
     belt_end = 3 * north - 1
     ents += _belt("outb", "out", 1, 3, belt_end)
     roles = {"out": Role("out", "out", outputs[0] if outputs else [resource], machines,
-                         [(belt_end + 0.5, 3.5, E)])}
+                         [(belt_end, 3, E)])}
     return ents, roles, (3 * north, 7 if south else 4)
 
 
@@ -205,13 +202,15 @@ def burner_miner_row(n, resource, inputs, outputs, drill="burner-mining-drill"):
     ents = _belt("in1b", "in1", 0, 0, 2 * n)
     machines = []
     for k in range(n):
-        ents.append(FEnt(f"f{k}", _INSERTER, 2 * k + 0.5, 1.5, N, "in1"))
-        ents.append(FEnt(f"m{k}", drill, 2 * k + 1, 3, S, None, {"resource": resource}))
+        ents.append(FEnt(f"f{k}", _INSERTER, (2 * k, 1), N, "in1"))
+        # a 2x2 drill on columns 2k..2k+1, rows 2..3, facing south: turned, its origin is the
+        # north-west cell of the four
+        ents.append(FEnt(f"m{k}", drill, (2 * k, 2), S, None, {"resource": resource}))
         machines.append(f"m{k}")
-    ents += [FEnt(f"outb{j}", "transport-belt", j + 0.5, 4.5, W, "out") for j in range(2 * n)]
-    roles = {"in1": Role("in1", "in", inputs[0], machines, [(0.5, 0.5, E)]),
+    ents += [FEnt(f"outb{j}", "transport-belt", (j, 4), W, "out") for j in range(2 * n)]
+    roles = {"in1": Role("in1", "in", inputs[0], machines, [(0, 0, E)]),
              "out": Role("out", "out", outputs[0] if outputs else [resource], machines,
-                         [(0.5, 4.5, W)])}
+                         [(0, 4, W)])}
     return ents, roles, (2 * n, 5)
 
 
@@ -227,19 +226,19 @@ def lab_row(n, inputs):
         ents += _belt("in3b", "in3", 0, 0, 3 * n)
     machines = []
     for k in range(n):
-        ents.append(FEnt(f"m{k}", "lab", 3 * k + 1.5, 3.5 + d, None))
-        ents.append(FEnt(f"f{k}", _INSERTER, 3 * k + 0.5, 1.5 + d, N, "in1"))
+        ents.append(FEnt(f"m{k}", "lab", (3 * k + 1, 3 + d), None))
+        ents.append(FEnt(f"f{k}", _INSERTER, (3 * k, 1 + d), N, "in1"))
         if three:
-            ents.append(FEnt(f"t{k}", _LONG, 3 * k + 1.5, 1.5 + d, N, "in3"))
+            ents.append(FEnt(f"t{k}", _LONG, (3 * k + 1, 1 + d), N, "in3"))
         machines.append(f"m{k}")
-    roles = {"in1": Role("in1", "in", inputs[0], machines, [(0.5, 0.5 + d, E)])}
+    roles = {"in1": Role("in1", "in", inputs[0], machines, [(0, d, E)])}
     if three:
-        roles["in3"] = Role("in3", "in", inputs[2], machines, [(0.5, 0.5, E)])
+        roles["in3"] = Role("in3", "in", inputs[2], machines, [(0, 0, E)])
     h = 5 + d
     if len(inputs) >= 2:
         ents += _belt("in2b", "in2", 0, 6 + d, 3 * n)
-        ents += [FEnt(f"g{k}", _INSERTER, 3 * k + 0.5, 5.5 + d, S, "in2") for k in range(n)]
-        roles["in2"] = Role("in2", "in", inputs[1], machines, [(0.5, 6.5 + d, E)])
+        ents += [FEnt(f"g{k}", _INSERTER, (3 * k, 5 + d), S, "in2") for k in range(n)]
+        roles["in2"] = Role("in2", "in", inputs[1], machines, [(0, 6 + d, E)])
         h = 7 + d
     return ents, roles, (3 * n, h)
 
@@ -289,7 +288,7 @@ def smelter_array(n, recipe, inputs, outputs, machine="stone-furnace", fuel=None
                             "belt: it side-loads them onto the lanes of its own feed belts (got "
                             + "; ".join(", ".join(b) for b in inputs) + ")")
     k, counts = array_shape(n, per, units)
-    tall = max((c + 1) // 2 for c in counts)
+    tall = max((c + 1) // 2 for c in counts)  # scan: machine counts
     m_ = 2 * tall
     ents, machines = [], []
     ore_at, out_at = [], []
@@ -299,57 +298,60 @@ def smelter_array(n, recipe, inputs, outputs, machine="stone-furnace", fuel=None
     m = 0
     for u, c in enumerate(counts):
         x0 = 11 * u
-        cols = ((c + 1) // 2, c // 2)
+        cols = ((c + 1) // 2, c // 2)  # scan: machine counts
         for side, f in enumerate(cols):
-            fx, feed_x, out_x = (x0 + 3, x0 + 1.5, x0 + 4.5) if side == 0 else \
-                (x0 + 8, x0 + 9.5, x0 + 6.5)
+            fx, feed_x, out_x = (x0 + 3, x0 + 1, x0 + 4) if side == 0 else \
+                (x0 + 8, x0 + 9, x0 + 6)
             face = W if side == 0 else E
             for b in range(f):
                 row = m_ - 2 - 2 * b if b % 2 == 0 else m_ - 1 - 2 * b
-                ents.append(FEnt(f"m{m}", machine, fx, m_ - 1 - 2 * b, None, None, dict(attrs)))
-                ents.append(FEnt(f"f{m}", _PLAIN, feed_x, row + 0.5, face,
+                # a 2x2 furnace on columns fx-1..fx, rows m_-2-2b..m_-1-2b: its origin the
+                # higher cells
+                ents.append(FEnt(f"m{m}", machine, (fx, m_ - 1 - 2 * b), None, None, dict(attrs)))
+                ents.append(FEnt(f"f{m}", _PLAIN, (feed_x, row), face,
                                  "in1|in2" if side == 0 else "in2|in1"))
-                ents.append(FEnt(f"o{m}", _PLAIN, out_x, row + 0.5, face, "out"))
+                ents.append(FEnt(f"o{m}", _PLAIN, (out_x, row), face, "out"))
                 machines.append(f"m{m}")
                 m += 1
             top = m_ - 2 * f
             feed = x0 if side == 0 else x0 + 10
             role = "in1|in2" if side == 0 else "in2|in1"
-            ents += [FEnt(f"feed{u}{'we'[side]}{y}", "transport-belt", feed + 0.5, y + 0.5, N,
-                          role) for y in range(top, m_ + 3)]
+            ents += [FEnt(f"feed{u}{'we'[side]}{y}", "transport-belt", (feed, y), N, role)
+                     for y in range(top, m_ + 3)]
         for y in range(m_ - 2 * max(cols), m_ - 2):          # the plate belt, south
-            ents.append(FEnt(f"out{u}b{y}", "transport-belt", x0 + 5.5, y + 0.5, S, "out"))
-        ents += [FEnt(f"out{u}u0", "underground-belt", x0 + 5.5, m_ - 1.5, S, "out", {"ug": "in"}),
-                 FEnt(f"out{u}u1", "underground-belt", x0 + 5.5, m_ + 3.5, S, "out",
+            ents.append(FEnt(f"out{u}b{y}", "transport-belt", (x0 + 5, y), S, "out"))
+        ents += [FEnt(f"out{u}u0", "underground-belt", (x0 + 5, m_ - 2), S, "out", {"ug": "in"}),
+                 FEnt(f"out{u}u1", "underground-belt", (x0 + 5, m_ + 3), S, "out",
                       {"ug": "out"}),
-                 FEnt(f"out{u}x0", "transport-belt", x0 + 5.5, m_ + 4.5, S, "out"),
-                 FEnt(f"out{u}x1", "transport-belt", x0 + 5.5, m_ + 5.5, S, "out")]
-        out_at.append((x0 + 5.5, m_ + 5.5, S))
-        ents += [FEnt(f"ore{u}s", "splitter", x0 + 4, m_ + 3.5, N, "in1"),
-                 FEnt(f"ore{u}b0", "transport-belt", x0 + 3.5, m_ + 4.5, N, "in1"),
-                 FEnt(f"ore{u}b1", "transport-belt", x0 + 3.5, m_ + 5.5, N, "in1")]
-        ore_at.append((x0 + 3.5, m_ + 5.5, N))
-        ents += [FEnt(f"feed{u}m{j}", "transport-belt", x0 + 1.5 + j, m_ + 2.5, W, "in1|in2")
+                 FEnt(f"out{u}x0", "transport-belt", (x0 + 5, m_ + 4), S, "out"),
+                 FEnt(f"out{u}x1", "transport-belt", (x0 + 5, m_ + 5), S, "out")]
+        out_at.append((x0 + 5, m_ + 5, S))
+        # a splitter's origin (SPEC G11, its 2x1 turned with it): facing north the east cell of
+        # the two, east the south one, south the west one, west the north one
+        ents += [FEnt(f"ore{u}s", "splitter", (x0 + 4, m_ + 3), N, "in1"),
+                 FEnt(f"ore{u}b0", "transport-belt", (x0 + 3, m_ + 4), N, "in1"),
+                 FEnt(f"ore{u}b1", "transport-belt", (x0 + 3, m_ + 5), N, "in1")]
+        ore_at.append((x0 + 3, m_ + 5, N))
+        ents += [FEnt(f"feed{u}m{j}", "transport-belt", (x0 + 1 + j, m_ + 2), W, "in1|in2")
                  for j in range(3)]
-        ents += [FEnt(f"feed{u}n{j}", "transport-belt", x0 + 4.5 + j, m_ + 2.5, E, "in2|in1")
+        ents += [FEnt(f"feed{u}n{j}", "transport-belt", (x0 + 4 + j, m_ + 2), E, "in2|in1")
                  for j in range(6)]
-        ents += [FEnt(f"coal{u}s0", "splitter", x0 + 6.5, m_ + 1, W, "in2"),
-                 FEnt(f"coal{u}s1", "splitter", x0 + 4, m_ + 1.5, S, "in2"),
-                 FEnt(f"coal{u}b0", "transport-belt", x0 + 4.5, m_ + 0.5, S, "in2"),
-                 FEnt(f"coal{u}b1", "transport-belt", x0 + 5.5, m_ + 0.5, W, "in2"),
-                 FEnt(f"coal{u}u0", "underground-belt", x0 + 7.5, m_ + 1.5, W, "in2",
+        ents += [FEnt(f"coal{u}s0", "splitter", (x0 + 6, m_), W, "in2"),
+                 FEnt(f"coal{u}s1", "splitter", (x0 + 3, m_ + 1), S, "in2"),
+                 FEnt(f"coal{u}b0", "transport-belt", (x0 + 4, m_), S, "in2"),
+                 FEnt(f"coal{u}b1", "transport-belt", (x0 + 5, m_), W, "in2"),
+                 FEnt(f"coal{u}u0", "underground-belt", (x0 + 7, m_ + 1), W, "in2",
                       {"ug": "out"})]
         if u > 0:                     # the pass-through on to the unit to the west
-            ents += [FEnt(f"coal{u}u1", "underground-belt", x0 + 5.5, m_ + 1.5, W, "in2",
+            ents += [FEnt(f"coal{u}u1", "underground-belt", (x0 + 5, m_ + 1), W, "in2",
                           {"ug": "in"}),
-                     FEnt(f"coal{u}u2", "underground-belt", x0 + 2.5, m_ + 1.5, W, "in2",
+                     FEnt(f"coal{u}u2", "underground-belt", (x0 + 2, m_ + 1), W, "in2",
                           {"ug": "out"}),
-                     FEnt(f"coal{u}u3", "underground-belt", x0 + 1.5, m_ + 1.5, W, "in2",
+                     FEnt(f"coal{u}u3", "underground-belt", (x0 + 1, m_ + 1), W, "in2",
                           {"ug": "in"})]
-    ents.append(FEnt("coalin", "underground-belt", 11 * k + 0.5, m_ + 1.5, W, "in2",
-                     {"ug": "in"}))
+    ents.append(FEnt("coalin", "underground-belt", (11 * k, m_ + 1), W, "in2", {"ug": "in"}))
     roles = {"in1": Role("in1", "in", inputs[0], machines, ore_at),
-             "in2": Role("in2", "in", inputs[1], machines, [(11 * k + 0.5, m_ + 1.5, W)]),
+             "in2": Role("in2", "in", inputs[1], machines, [(11 * k, m_ + 1, W)]),
              "out": Role("out", "out", outputs[0] if outputs else [], machines, out_at)}
     return ents, roles, (11 * k + 1, m_ + 6)
 
@@ -377,7 +379,7 @@ def circuit_stack(n, inputs, outputs, machine="assembling-machine-1"):
     if len(inputs) != 2:
         raise FragmentError("CircuitStack takes its iron and its copper on two nets that share no "
                             "belt: it side-loads them onto the lanes of its own feed belts")
-    cols = ((n + 1) // 2, n // 2)
+    cols = ((n + 1) // 2, n // 2)  # scan: machine counts
     m_ = 12 * cols[0]
     ents, machines, cable = [], [], 0
     m = 0
@@ -388,49 +390,49 @@ def circuit_stack(n, inputs, outputs, machine="assembling-machine-1"):
         for b in range(c):
             r = m_ - 12 * (b + 1)
             for dy in (0, 8):                      # the cable assemblers above and below
-                ents.append(FEnt(f"k{cable}", machine, mx + 1.5, r + dy + 1.5, None, None,
+                ents.append(FEnt(f"k{cable}", machine, (mx + 1, r + dy + 1), None, None,
                                  {"recipe": "copper-cable"}))
-                ents.append(FEnt(f"kf{cable}", _INSERTER, fin_x + 0.5, r + dy + 1.5, face, lanes))
+                ents.append(FEnt(f"kf{cable}", _INSERTER, (fin_x, r + dy + 1), face, lanes))
                 cable += 1
-            ents.append(FEnt(f"m{m}", machine, mx + 1.5, r + 5.5, None, None,
+            ents.append(FEnt(f"m{m}", machine, (mx + 1, r + 5), None, None,
                              {"recipe": "electronic-circuit"}))
-            ents.append(FEnt(f"f{m}", _INSERTER, fin_x + 0.5, r + 5.5, face, lanes))
-            ents.append(FEnt(f"o{m}", _INSERTER, out_x + 0.5, r + 5.5, face, "out"))
+            ents.append(FEnt(f"f{m}", _INSERTER, (fin_x, r + 5), face, lanes))
+            ents.append(FEnt(f"o{m}", _INSERTER, (out_x, r + 5), face, "out"))
             # the cable hands, on the copper net: the circuit assembler takes its copper as cable
-            ents.append(FEnt(f"kn{m}", _INSERTER, mx + 1.5, r + 3.5, N, "in2"))   # from above
-            ents.append(FEnt(f"ks{m}", _INSERTER, mx + 1.5, r + 7.5, S, "in2"))   # from below
+            ents.append(FEnt(f"kn{m}", _INSERTER, (mx + 1, r + 3), N, "in2"))   # from above
+            ents.append(FEnt(f"ks{m}", _INSERTER, (mx + 1, r + 7), S, "in2"))   # from below
             machines.append(f"m{m}")
             m += 1
         top = m_ - 12 * c
-        ents += [FEnt(f"feed{'we'[side]}{y}", "transport-belt", feed_x + 0.5, y + 0.5, N, lanes)
+        ents += [FEnt(f"feed{'we'[side]}{y}", "transport-belt", (feed_x, y), N, lanes)
                  for y in range(top, m_ + 3)]
     for y in range(m_ - 12 * cols[0] + 4, m_ - 2):          # the output belt, south
-        ents.append(FEnt(f"outb{y}", "transport-belt", 6.5, y + 0.5, S, "out"))
-    ents += [FEnt("outu0", "underground-belt", 6.5, m_ - 1.5, S, "out", {"ug": "in"}),
-             FEnt("outu1", "underground-belt", 6.5, m_ + 3.5, S, "out", {"ug": "out"}),
-             FEnt("outx0", "transport-belt", 6.5, m_ + 4.5, S, "out"),
-             FEnt("outx1", "transport-belt", 6.5, m_ + 5.5, S, "out")]
+        ents.append(FEnt(f"outb{y}", "transport-belt", (6, y), S, "out"))
+    ents += [FEnt("outu0", "underground-belt", (6, m_ - 2), S, "out", {"ug": "in"}),
+             FEnt("outu1", "underground-belt", (6, m_ + 3), S, "out", {"ug": "out"}),
+             FEnt("outx0", "transport-belt", (6, m_ + 4), S, "out"),
+             FEnt("outx1", "transport-belt", (6, m_ + 5), S, "out")]
     # the iron up from the south, split onto both feed belts' south sides
-    ents += [FEnt("fes", "splitter", 4, m_ + 3.5, N, "in1"),
-             FEnt("feb0", "transport-belt", 3.5, m_ + 4.5, N, "in1"),
-             FEnt("feb1", "transport-belt", 3.5, m_ + 5.5, N, "in1")]
-    ents += [FEnt(f"feedm{j}", "transport-belt", 1.5 + j, m_ + 2.5, W, "in1|in2")
+    ents += [FEnt("fes", "splitter", (4, m_ + 3), N, "in1"),
+             FEnt("feb0", "transport-belt", (3, m_ + 4), N, "in1"),
+             FEnt("feb1", "transport-belt", (3, m_ + 5), N, "in1")]
+    ents += [FEnt(f"feedm{j}", "transport-belt", (1 + j, m_ + 2), W, "in1|in2")
              for j in range(3)]
-    ents += [FEnt(f"feedn{j}", "transport-belt", 4.5 + j, m_ + 2.5, E, "in2|in1")
+    ents += [FEnt(f"feedn{j}", "transport-belt", (4 + j, m_ + 2), E, "in2|in1")
              for j in range(8)]
     # the copper in from the east, split onto both feed belts' north sides
-    ents += [FEnt("cuin", "underground-belt", 13.5, m_ + 1.5, W, "in2", {"ug": "in"}),
-             FEnt("cuu0", "underground-belt", 9.5, m_ + 1.5, W, "in2", {"ug": "out"}),
-             FEnt("cub0", "transport-belt", 8.5, m_ + 1.5, W, "in2"),
-             FEnt("cus0", "splitter", 7.5, m_ + 1, W, "in2"),
-             FEnt("cub1", "transport-belt", 6.5, m_ + 0.5, W, "in2"),
-             FEnt("cub2", "transport-belt", 5.5, m_ + 0.5, W, "in2"),
-             FEnt("cub3", "transport-belt", 4.5, m_ + 0.5, S, "in2"),
-             FEnt("cus1", "splitter", 4, m_ + 1.5, S, "in2")]
-    roles = {"in1": Role("in1", "in", inputs[0], machines, [(3.5, m_ + 5.5, N)]),
-             "in2": Role("in2", "in", inputs[1], machines, [(13.5, m_ + 1.5, W)]),
+    ents += [FEnt("cuin", "underground-belt", (13, m_ + 1), W, "in2", {"ug": "in"}),
+             FEnt("cuu0", "underground-belt", (9, m_ + 1), W, "in2", {"ug": "out"}),
+             FEnt("cub0", "transport-belt", (8, m_ + 1), W, "in2"),
+             FEnt("cus0", "splitter", (7, m_), W, "in2"),
+             FEnt("cub1", "transport-belt", (6, m_), W, "in2"),
+             FEnt("cub2", "transport-belt", (5, m_), W, "in2"),
+             FEnt("cub3", "transport-belt", (4, m_), S, "in2"),
+             FEnt("cus1", "splitter", (3, m_ + 1), S, "in2")]
+    roles = {"in1": Role("in1", "in", inputs[0], machines, [(3, m_ + 5, N)]),
+             "in2": Role("in2", "in", inputs[1], machines, [(13, m_ + 1, W)]),
              "out": Role("out", "out", outputs[0] if outputs else [], machines,
-                         [(6.5, m_ + 5.5, S)])}
+                         [(6, m_ + 5, S)])}
     return ents, roles, (14, m_ + 6)
 
 
@@ -548,8 +550,9 @@ def bus(belts, length, item, loads, taps, used=None, mouths=None, tapkinds=None)
             tkind = tapkinds[k - 1] if kind == "tap" and len(tapkinds) >= k else "dual"
             rows, cells, stub, _empty = _port_tiles(b, kind, side, x)
             climb = side if kind == "load" else ("s" if side == "n" else "n")
-            for j, (r0, _r1) in enumerate(rows):
-                ents.append(FEnt(f"{name}s{j}", "splitter", cells[2 * j][0] + 0.5, r0 + 1, E,
+            for j, (_r0, r1) in enumerate(rows):
+                # a splitter facing east on rows r0..r1: its origin the south cell (SPEC G11)
+                ents.append(FEnt(f"{name}s{j}", "splitter", (cells[2 * j][0], r1), E,
                                  "pool", {"config": _config_text(_STAIR[climb])}))
             taken |= set(cells)
             if used is not None and name not in used:
@@ -557,26 +560,26 @@ def bus(belts, length, item, loads, taps, used=None, mouths=None, tapkinds=None)
             sx, sy = stub
             d = E if kind == "load" else (N if side == "n" else S)
             into = (N if side == "s" else S) if kind == "load" else d
-            ax, ay = sx + 0.5, sy + 0.5
+            ax, ay = sx, sy
             if kind == "tap" and tkind == "left":      # 2.0.34: a lone UG exit cuts a lane
-                ents.append(FEnt(name, "underground-belt", ax, ay, d, name, {"ug": "out"}))
+                ents.append(FEnt(name, "underground-belt", (ax, ay), d, name, {"ug": "out"}))
             elif kind == "tap" and tkind == "right":   # 2.0.35: an entrance + its exit, one row out
-                ents.append(FEnt(name, "underground-belt", ax, ay, d, name, {"ug": "in"}))
+                ents.append(FEnt(name, "underground-belt", (ax, ay), d, name, {"ug": "in"}))
                 ey = sy - 1 if side == "n" else sy + 1
-                ents.append(FEnt(name + "x", "underground-belt", ax, ey + 0.5, d, name,
+                ents.append(FEnt(name + "x", "underground-belt", (ax, ey), d, name,
                                  {"ug": "out"}))
-                ay = ey + 0.5                          # the route meets the exit's tile
+                ay = ey                                # the route meets the exit's cell
             else:
-                ents.append(FEnt(name, "transport-belt", ax, ay, d, name))
+                ents.append(FEnt(name, "transport-belt", (ax, ay), d, name))
             roles[name] = Role(name, "in" if kind == "load" else "out", [item], [name],
                                [(ax, ay, into)])
     for name in (mouths or ()):                 # 2.0.33: the belt end at the head, in line
         k = int(name[2:])
-        roles[name] = Role(name, "in", [item], [name], [(0.5, k + 0.5, E)])
+        roles[name] = Role(name, "in", [item], [name], [(0, k, E)])
     for c in range(length):
         for r in range(1, b + 1):
             if (c, r) not in taken:
-                ents.append(FEnt(f"b{r}_{c}", "transport-belt", c + 0.5, r + 0.5, E, "pool"))
+                ents.append(FEnt(f"b{r}_{c}", "transport-belt", (c, r), E, "pool"))
     # a right tap's exit sits one row outside the bus's edge rows: grow the frame to hold it,
     # shifting the whole bus down for a north-side tap (2.0.35). Existing buses have none, so
     # their frames and entities are untouched.
@@ -586,7 +589,7 @@ def bus(belts, length, item, loads, taps, used=None, mouths=None, tapkinds=None)
     extra = (1 if (right_n or right_s) else 0) + (1 if (right_n and right_s) else 0)
     if shift:
         for e in ents:
-            e.y += shift
+            e.cell = (e.cell[0], e.cell[1] + shift)
         for role in roles.values():
             role.attach = [(ax, ay + shift, ad) for ax, ay, ad in role.attach]
     return ents, roles, (length, b + 2 + extra)

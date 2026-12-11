@@ -6,7 +6,7 @@ import unittest
 from fkcore import lang
 from fkcore.elaborate import ElabError
 
-from test_circuits import CAT, flat_of, laid, with_attr
+from tests.test_circuits import CAT, flat_of, laid, with_attr
 
 SRC = """
 module Gears size 10x6 {
@@ -21,7 +21,12 @@ wire W red: k -> g.ctl
 """
 
 
+#: the module's pinned edges by side and column: its cell inside the 10x6 frame and the side
+EDGE = {"n2": "(2, 0, n)", "s2": "(2, 5, s)"}
+
+
 def src(side="n2", rot="", gx=0, kx=2, ky=8):
+    side = EDGE.get(side, side)
     out = SRC
     for k, v in (("side", side), ("rot", rot), ("gx", gx), ("kx", kx), ("ky", ky)):
         out = out.replace("{" + k + "}", str(v))
@@ -72,8 +77,8 @@ class WirePortTest(unittest.TestCase):
         pole = lay.entities["circuit-poles/port-g-ctl"]
         ends = {e for w in lay.wires for e in (w.a, w.b)}
         self.assertIn(pole.key, ends)
-        self.assertEqual(float(pole.x), 2.5)                 # column 2 of the south edge
-        self.assertGreater(float(pole.y), float(lay.entities["~g/feed/i0"].y))
+        self.assertEqual(lay.xy(pole)[0], 2)                 # column 2 of the south edge
+        self.assertGreater(lay.xy(pole)[1], lay.xy(lay.entities["~g/feed/i0"])[1])
         self.assertTrue(any("through port g.ctl" in ln for ln in lines))
 
     def test_a_turned_instance_puts_the_port_on_the_turned_edge(self):
@@ -82,10 +87,13 @@ class WirePortTest(unittest.TestCase):
         self.assertEqual(cks, [])
         pole = lay.entities["circuit-poles/port-g-ctl"]
         inner = [e for k, e in lay.entities.items() if k.startswith(("g/", "~g/"))]
-        self.assertEqual(float(pole.y), 2.5)
-        self.assertGreater(float(pole.x), max(float(e.x) for e in inner))
+        x, y = lay.xy(pole)
+        self.assertEqual(y, 2)
+        # east of every inner entity's centre (doubled: no half held)
+        self.assertGreater(2 * x + 1, max(CAT.centre_of(e.name, lay.xy(e), lay.dir(e))[0] * 2
+                                          for e in inner))
         rec = lay.insts["g"]
-        self.assertTrue(rec.x <= float(pole.x) <= rec.x + 6)
+        self.assertTrue(rec.x <= x <= rec.x + 5)             # in the turned module's 6 columns
 
     def test_a_wire_line_inside_named_as_the_port_joins_its_ends_to_the_network(self):
         s = src().replace("  net feed:", "  wire ctl red: src\n  net feed:")

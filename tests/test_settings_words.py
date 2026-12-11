@@ -15,7 +15,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import design, expand, flow, lang, route, routesettings, settingwords
+from fkcore import centres, design, expand, flow, lang, route, routesettings, settingwords
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -222,7 +222,7 @@ net top: s -> t
 
 def keys(module="", fe="", body="", **kw):
     flat, lay = placed(CELL.format(module=module, fe=fe, body=body))
-    r = route.route_layout(flat, lay, CAT, **kw)
+    r = route.route_layout(flat, centres.enter(lay, CAT), CAT, **kw)
     assert not r.failed, r.failed
     return r.compiled["ga"]["key"], r.compiled["gb"]["key"], r.compiled["gb"]["from"]
 

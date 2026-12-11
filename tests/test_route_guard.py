@@ -12,7 +12,7 @@ Most cases: a drill row whose belt starts at 3,3 heading east, a chest at 20,3, 
 import math
 import unittest
 
-from fkcore import connect, expand, fkp, lang, route
+from fkcore import centres, connect, expand, fkp, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -29,21 +29,23 @@ BOX = (0, 0, 22, 7)
 
 
 def build(text, pinned):
-    prev = fkp.loads("fkp 1 factory t\n" + "\n".join(l.strip() for l in pinned.splitlines()))
+    """(flat, the placed layout as the router holds it). ``pinned``: the committed layout's
+    lines, each entity at its origin cell."""
+    prev = fkp.loads("fkp 2 factory t\n" + "\n".join(l.strip() for l in pinned.splitlines()))
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t", layout=prev)
     lay, notes = expand.expand_factory(flat, CAT, prev)
     for e in prev.entities.values():
         if e.owner.startswith("~"):                         # a pinned route
-            lay.add(fkp.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs)))
-    return flat, lay
+            lay.put(e.key, e.name, *prev.xy(e), prev.dir(e), dict(e.attrs))
+    return flat, centres.enter(lay, CAT)
 
 
 def wall(*rows):
-    """A Literal 'wall' from (name, x, y, dir, attrs) rows, tile coordinates."""
+    """A Literal 'wall' from (name, x, y, dir, attrs) rows, each at its origin cell."""
     out = ["inst wall Literal at 0,0 rot 0 sig x"]
     for i, (name, x, y, d, attrs) in enumerate(rows):
-        out.append(f"e wall/e{i} {name} {x + 0.5},{y + 0.5} {d} net=wall {attrs}".rstrip())
+        out.append(f"e wall/e{i} {name} {x},{y} {d} net=wall {attrs}".rstrip())
     return "\n".join(out)
 
 
@@ -150,13 +152,13 @@ class UndergroundGuardTest(GuardCase):
     def test_a_pinned_route_tunnel(self):
         # q is pinned with a tunnel under the wall right above p's straight line
         pinned = wall(*column(10, 0, 7)) + "\n" + "\n".join([
-            "e ~q/i0 fast-inserter 6.5,0.5 W net=q", "e ~q/b0 transport-belt 7.5,0.5 S net=q",
-            "e ~q/b1 transport-belt 7.5,1.5 S net=q", "e ~q/b2 transport-belt 7.5,2.5 E net=q",
-            "e ~q/u0 underground-belt 8.5,2.5 E net=q ug=in",
-            "e ~q/u1 underground-belt 13.5,2.5 E net=q ug=out",
-            "e ~q/b3 transport-belt 14.5,2.5 N net=q", "e ~q/b4 transport-belt 14.5,1.5 N net=q",
-            "e ~q/b5 transport-belt 14.5,0.5 E net=q", "e ~q/b6 transport-belt 15.5,0.5 E net=q",
-            "e ~q/b7 transport-belt 16.5,0.5 E net=q", "e ~q/i1 fast-inserter 17.5,0.5 W net=q"])
+            "e ~q/i0 fast-inserter 6,0 W net=q", "e ~q/b0 transport-belt 7,0 S net=q",
+            "e ~q/b1 transport-belt 7,1 S net=q", "e ~q/b2 transport-belt 7,2 E net=q",
+            "e ~q/u0 underground-belt 8,2 E net=q ug=in",
+            "e ~q/u1 underground-belt 13,2 E net=q ug=out",
+            "e ~q/b3 transport-belt 14,2 N net=q", "e ~q/b4 transport-belt 14,1 N net=q",
+            "e ~q/b5 transport-belt 14,0 E net=q", "e ~q/b6 transport-belt 15,0 E net=q",
+            "e ~q/b7 transport-belt 16,0 E net=q", "e ~q/i1 fast-inserter 17,0 W net=q"])
         _f, r, rep = self.route(ONE + """
             q0 = Chest<requester, item=copper-plate> @(5, 0)
             q1 = Chest<provider>                     @(18, 0)
@@ -169,14 +171,14 @@ class UndergroundGuardTest(GuardCase):
         # q's pinned tunnel runs under a free corridor; p comes down the corridor and the cheap
         # way east starts its own tunnel inside q's
         pinned = wall(("iron-chest", 11, 2, "", ""), ("iron-chest", 11, 4, "", "")) + "\n" + \
-            "\n".join(["e ~q/i0 fast-inserter 3.5,3.5 W net=q",
-                       "e ~q/b0 transport-belt 4.5,3.5 E net=q",
-                       "e ~q/u0 underground-belt 5.5,3.5 E net=q ug=in",     # hides 6..9
-                       "e ~q/u1 underground-belt 10.5,3.5 E net=q ug=out",
-                       "e ~q/b1 transport-belt 11.5,3.5 E net=q",
-                       "e ~q/b2 transport-belt 12.5,3.5 S net=q",
-                       "e ~q/b3 transport-belt 12.5,4.5 S net=q",
-                       "e ~q/i1 fast-inserter 12.5,5.5 N net=q"])
+            "\n".join(["e ~q/i0 fast-inserter 3,3 W net=q",
+                       "e ~q/b0 transport-belt 4,3 E net=q",
+                       "e ~q/u0 underground-belt 5,3 E net=q ug=in",     # hides 6..9
+                       "e ~q/u1 underground-belt 10,3 E net=q ug=out",
+                       "e ~q/b1 transport-belt 11,3 E net=q",
+                       "e ~q/b2 transport-belt 12,3 S net=q",
+                       "e ~q/b3 transport-belt 12,4 S net=q",
+                       "e ~q/i1 fast-inserter 12,5 N net=q"])
         _f, r, rep = self.route("""
             src  = Chest<requester, item=iron-plate>   @(8, 0)
             dst  = Chest<provider>                     @(20, 3)
@@ -257,7 +259,7 @@ class FeedGuardTest(GuardCase):
                                           ("iron-chest", 7, 5, "", "")))
         self.assert_sound(r, rep)
         self.assertNotIn((7, 3), {t for k, e in r.layout.entities.items() if k.startswith("~p/")
-                                  and e.name == "transport-belt" for t in fkp.tiles_of(CAT, e)})
+                                  and e.name == "transport-belt" for t in centres.tiles_of(CAT, e)})
 
     def test_a_tapped_belt_never_starts_a_tunnel_when_laid_reversed(self):
         # two chests into one row: the second is reached past the first's tap, over a wall; the
@@ -289,16 +291,16 @@ class FeedGuardTest(GuardCase):
 
 class SpansTest(unittest.TestCase):
     def test_every_end_and_every_tunnel(self):
-        lay = fkp.loads("fkp 1 factory t\n" + "\n".join([
-            "e a/u0 underground-belt 0.5,0.5 E net=a ug=in",       # a tunnel 0..4 on axis 1
-            "e a/u1 underground-belt 4.5,0.5 E net=a ug=out",
-            "e b/u0 underground-belt 8.5,0.5 E net=b ug=out",      # a lone exit
-            "e c/u0 underground-belt 0.5,3.5 S net=c",             # unknown types, axis 0
-            "e c/u1 underground-belt 0.5,6.5 S net=c",
-            "e d/u0 underground-belt 3.5,3.5 E net=d ug=in",       # out of reach: alone
-            "e d/u1 underground-belt 9.5,3.5 E net=d ug=out",
-            "e f/u0 fast-underground-belt 3.5,5.5 W net=f ug=in",  # another tier, reach 7
-            "e f/u1 fast-underground-belt 0.5,5.5 W net=f ug=out"]))
+        lay = centres.enter(fkp.loads("fkp 2 factory t\n" + "\n".join([
+            "e a/u0 underground-belt 0,0 E net=a ug=in",       # a tunnel 0..4 on axis 1
+            "e a/u1 underground-belt 4,0 E net=a ug=out",
+            "e b/u0 underground-belt 8,0 E net=b ug=out",      # a lone exit
+            "e c/u0 underground-belt 0,3 S net=c",             # unknown types, axis 0
+            "e c/u1 underground-belt 0,6 S net=c",
+            "e d/u0 underground-belt 3,3 E net=d ug=in",       # out of reach: alone
+            "e d/u1 underground-belt 9,3 E net=d ug=out",
+            "e f/u0 fast-underground-belt 3,5 W net=f ug=in",  # another tier, reach 7
+            "e f/u1 fast-underground-belt 0,5 W net=f ug=out"])), CAT)
         spans = route._ug_spans(CAT, list(lay.entities.values()))
         self.assertEqual(spans[1], {(x, 0) for x in range(5)} | {(8, 0), (3, 3), (9, 3)}
                          | {(x, 5) for x in range(4)})
@@ -307,12 +309,12 @@ class SpansTest(unittest.TestCase):
     def test_facing_entrances_hide_what_lies_between(self):
         # 4.0.34: the game links two entrances pointing at each other (turning one round), so
         # the tiles between are a tunnel; an end facing the other way no longer is passed
-        lay = fkp.loads("fkp 1 factory t\n" + "\n".join([
-            "e a/u0 underground-belt 0.5,0.5 E net=a ug=in",
-            "e b/u0 underground-belt 3.5,0.5 W net=b ug=in",
-            "e c/u0 underground-belt 0.5,2.5 E net=c ug=in",      # stopped by d's exit
-            "e d/u0 underground-belt 2.5,2.5 W net=d ug=out",
-            "e c/u1 underground-belt 4.5,2.5 E net=c ug=out"]))
+        lay = centres.enter(fkp.loads("fkp 2 factory t\n" + "\n".join([
+            "e a/u0 underground-belt 0,0 E net=a ug=in",
+            "e b/u0 underground-belt 3,0 W net=b ug=in",
+            "e c/u0 underground-belt 0,2 E net=c ug=in",      # stopped by d's exit
+            "e d/u0 underground-belt 2,2 W net=d ug=out",
+            "e c/u1 underground-belt 4,2 E net=c ug=out"])), CAT)
         spans = route._ug_spans(CAT, list(lay.entities.values()))
         self.assertEqual(spans[1], {(x, 0) for x in range(4)} | {(0, 2), (2, 2), (4, 2)}
                          | {(2, 2), (3, 2), (4, 2)})

@@ -59,18 +59,28 @@ def stock(ctx):
 
 
 # -- the estimate ---------------------------------------------------------------------------------
-def _pos(lay, key):
+def _pos2(lay, key, cat):
+    """Twice where a net's end stands, in integers: an entity's centre (``cells.centre2`` of its
+    origin cell, size and direction), else its instance's port record (the instance's point plus
+    the port's cell) or the instance's point."""
+    from . import cells
     e = lay.entities.get(key)
     if e is not None:
-        return float(e.x), float(e.y)
+        cell, d = lay.xy(e), lay.dir(e)
+        try:
+            if cat.is_rail(e.name):
+                return 2 * cell[0], 2 * cell[1]
+            return cells.centre2(cell, cat.size(e.name), d)
+        except (KeyError, ValueError):
+            return 2 * cell[0] + 1, 2 * cell[1] + 1
     inst, _s, name = key.rpartition("/")
     rec = getattr(lay, "ports", {}).get(f"{inst}.{name}")
     while inst:
         i = lay.insts.get(inst)
         if i is not None:
             if rec is not None:
-                return float(i.x) + rec.x, float(i.y) + rec.y
-            return float(i.x), float(i.y)
+                return 2 * (i.x + rec.x), 2 * (i.y + rec.y)
+            return 2 * i.x, 2 * i.y
         inst = inst.rpartition("/")[0]
     return None
 
@@ -100,7 +110,7 @@ def estimate(flat, lay, cat):
     hands = nets = 0
     for name, net in flat.nets.items():
         ends = list(net.drivers) + list(net.consumers)
-        pts = [p for p in (_pos(lay, k) for k, _i in ends) if p is not None]
+        pts = [p for p in (_pos2(lay, k, cat) for k, _i in ends) if p is not None]
         if len(pts) < 2:
             continue
         nets += 1
@@ -108,7 +118,7 @@ def estimate(flat, lay, cat):
             fluid = bool(net.items) and all(cat.is_fluid(i) for i in net.items)
         except (KeyError, AttributeError):
             fluid = False
-        length = _tree(pts)
+        length = _tree(pts) / 2                      # the points are doubled
         if fluid:
             pipe += length
         else:
@@ -173,8 +183,7 @@ def before_route(ctx):
         flat = ctx.flats.get(factory)
         prev = ctx.previous.get(factory)
         ents = list(lay.entities.values())
-        added, dnp, kept = mat.added_bill(ctx.cat, ents, list(prev.entities.values())
-                                          if prev is not None else ())
+        added, dnp, kept = mat.added_bill(ctx.cat, lay, prev)
         n = sum(added.values())
         sealed = len({k.rpartition(".")[0] for k in getattr(lay, "ports", {})})
         lines.append(f"stock before routing ({factory}): place laid {mat.num(len(ents))} "
@@ -220,8 +229,7 @@ def after_cover(ctx):
     for factory, lay in ctx.layouts.items():
         prev = ctx.previous.get(factory)
         ents = list(lay.entities.values())
-        added, dnp, kept = mat.added_bill(ctx.cat, ents, list(prev.entities.values())
-                                          if prev is not None else ())
+        added, dnp, kept = mat.added_bill(ctx.cat, lay, prev)
         whole = mat.bill_of(ctx.cat, ents)
         lines.append(f"stock after routing and covering ({factory}): {mat.num(len(ents))} "
                      f"entities, {mat.num(sum(added.values()))} new against the committed layout "

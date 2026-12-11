@@ -12,16 +12,18 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from fkcore import design, fkp, flow, script  # noqa: E402
+from fkcore import centres, design, fkp, flow, script  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
 GAME = os.path.join(ROOT, "games", "redgreen")
-PIECE = "splitter 9,30.5 S"
+PIECE = "splitter 8,30 S"              # its origin cell: it covers 8,30 and 9,30
 
 
-def places(rec):
-    return sorted((e.name, e.x, e.y, e.dir) for e in rec["ents"])
+def places(rec, ents=None):
+    """(name, x, y, dir) of a net file's pieces, each by its origin cell in the file's layout."""
+    lay = rec["lay"]
+    return sorted((e.name, *lay.xy(e), lay.dir(e)) for e in (rec["ents"] if ents is None else ents))
 
 
 class Case(unittest.TestCase):
@@ -63,7 +65,7 @@ class OwnersTest(Case):
     """SPEC S1: every route piece has exactly one owner, the toolkit or the designer."""
 
     def test_every_status_is_an_owner_and_a_state(self):
-        e = fkp.Entity("~n/b0", "transport-belt", 0.5, 0.5, 4, {"net": "n"})
+        e = fkp.Layout("factory", "t").entity("~n/b0", "transport-belt", 0, 0, 4, {"net": "n"})
         for status in design.STATUSES:
             rec = {"status": status, "why": "", "ents": [e], "seed": []}
             owner, state = design.owner_state(rec)
@@ -113,7 +115,7 @@ class SeedTest(Case):
         ra, rb = self.recs(a)["gear"], self.recs(b)["gear"]
         self.assertEqual(places(ra), places(rb))
         self.assertEqual((ra["seed"], rb["seed"]), (["~gear/p0"], ["~gear/p0"]))
-        self.assertIn(("splitter", 9, 30.5, 8), places(ra))
+        self.assertIn(("splitter", 8, 30, 8), places(ra))
 
     def test_the_seed_stands_in_every_later_build(self):
         d = self.game()
@@ -130,12 +132,12 @@ class SeedTest(Case):
         self.script(d, route="--again gear")
         self.build(d)
         rec = self.recs(d)["gear"]
-        self.assertIn(("splitter", 9, 30.5, 8), places(rec))
+        self.assertIn(("splitter", 8, 30, 8), places(rec))
         self.assertEqual(design.owners(rec)["~gear/p0"], "designer")
 
     def test_a_seed_that_names_no_net_or_no_piece_is_a_finding(self):
         d = self.game()
-        self.source(d, 'seed nonet "splitter 9,30.5 S"\nseed gear "splitter nowhere"\n'
+        self.source(d, 'seed nonet "splitter 8,30 S"\nseed gear "splitter nowhere"\n'
                        "unroute nonet")
         code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
                              echo=lambda _line: None, to="route")
@@ -151,10 +153,10 @@ class SeedTest(Case):
 
     def test_seed_is_a_word_only_at_the_files_top_level(self):
         from fkcore import lang
-        f = lang.parse('seed a "transport-belt 1,2 E", "splitter 3,4.5 S"\nunroute "m/b"\n',
+        f = lang.parse('seed a "transport-belt 1,2 E", "splitter 3,4 S"\nunroute "m/b"\n',
                        "t.fk")
         self.assertEqual([(n, p) for n, p, _l in f.body.seeds],
-                         [("a", ["transport-belt 1,2 E", "splitter 3,4.5 S"])])
+                         [("a", ["transport-belt 1,2 E", "splitter 3,4 S"])])
         self.assertEqual([n for n, _l in f.body.unroutes], ["m/b"])
         with self.assertRaises(lang.FkSyntaxError):
             lang.parse('module M {\n  seed a "transport-belt 1,2 E"\n}\n', "t.fk")
@@ -217,6 +219,7 @@ class HoldAndSkipTest(Case):
                        key=lambda e: fkp.natural_key(e.key))
         cut = belts[len(belts) // 2]
         kept = [e for e in rec["ents"] if e.key != cut.key]
+        want = places(rec, kept)
         design.write_net(os.path.join(d, "out"), "main", "gear", "held", kept)
         txt = self.build(d)
         self.assertRegex(txt, r"held\s+gear: its route does not connect .*: the router "
@@ -224,9 +227,10 @@ class HoldAndSkipTest(Case):
         self.assertNotRegex(txt, r"FAILED\s+gear")
         rec = self.recs(d)["gear"]
         self.assertEqual((places(rec), rec["status"]),
-                         (sorted((e.name, e.x, e.y, e.dir) for e in kept), "held"))
+                         (want, "held"))
         lay = fkp.load(os.path.join(d, "out", "route", "main.fkp"))
-        laid = {(e.name, e.x, e.y, e.dir) for e in lay.entities.values() if e.owner == "~gear"}
+        laid = {(e.name, *lay.xy(e), lay.dir(e)) for e in lay.entities.values()
+                if e.owner == "~gear"}
         self.assertTrue(set(places(rec)) <= laid)
         self.assertGreater(len(laid), len(kept))
 
@@ -270,8 +274,8 @@ class SeedNotCompletedTest(unittest.TestCase):
                "net fe_: fe -> g\n")
         f = lang.parse(src, "t.fk")
         flat = elaborate(f, dict(f.modules), CAT, "t")
-        lay, _notes = expand.expand_factory(flat, CAT)
-        seed = fkp.Entity("~fe_/b0", "transport-belt", 15.5, 12.5, 4, {"net": "fe_"})
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)     # the router's side
+        seed = centres.Entity("~fe_/b0", "transport-belt", 15.5, 12.5, 4, {"net": "fe_"})
         r = route.route_layout(flat, lay, CAT, seeds={"fe_": [seed]},
                                blocked={(14, 12), (16, 12), (15, 11), (15, 13)})
         self.assertIn("through your seed", r.failed["fe_"])

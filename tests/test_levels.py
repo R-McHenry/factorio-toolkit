@@ -172,7 +172,8 @@ class WhyNotWithoutASizeTest(unittest.TestCase):
         self.assertIn("free a tile inside it for a pole, or move the entity into the parent", why)
 
     def test_a_size_still_reads_as_before(self):
-        why = cover._why_not(self.ground(), (2, 2, 3, 3), 2, "medium-electric-pole", (13, 3))
+        # the layout's frame as a box, its first and last cells (``fkp.extent``): 13x3
+        why = cover._why_not(self.ground(), (2, 2, 3, 3), 2, "medium-electric-pole", (0, 0, 12, 2))
         self.assertIn("2 outside the 13x3 frame", why)
         self.assertNotIn("sealed cell", why)
 

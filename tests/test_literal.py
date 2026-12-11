@@ -5,7 +5,7 @@ import tempfile
 import unittest
 import zlib
 
-from fkcore import codec, fkp, lang, literal
+from fkcore import cells, codec, fkp, lang, literal
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -27,7 +27,9 @@ class LiteralImportTest(unittest.TestCase):
         self.assertEqual((size, corner), ((17, 16), (-34, -39)))
         keys = {e.key: e for e in ents}
         r = keys["reactor/nuclear-reactor0"]
-        self.assertEqual((r.x + corner[0], r.y + corner[1]), (-28.5, -30.5))   # world position
+        x, y = r.xy(r.node)
+        # its origin cell in the world: the 5x5 reactor stood at game position (-28.5, -30.5)
+        self.assertEqual((x + corner[0], y + corner[1]), (-29, -31))
         nets = {}
         for e in ents:
             if e.net:
@@ -40,7 +42,7 @@ class LiteralImportTest(unittest.TestCase):
         lay = fkp.Layout("factory", "plant", size)
         lay.insts["reactor"] = fkp.Inst("reactor", "Literal", {}, 0, 0, 0, "x")
         for e in ents:
-            lay.add(e)
+            lay.put(e.key, e.name, *e.xy(e.node), e.d(e.node), dict(e.attrs))
         self.assertEqual(fkp.invariants(lay, CAT), [])
 
     def test_a_bare_entity_list(self):
@@ -51,8 +53,9 @@ class LiteralImportTest(unittest.TestCase):
             json.dump([{"name": "roboport", "x": 2, "y": 2, "direction": 0},
                        {"name": "medium-electric-pole", "x": 4.5, "y": 0.5}], fh)
         rows, wires = literal.read_entities(path)
+        # read at their origin cells: the 4x4 roboport at game (2, 2), the pole at (4.5, 0.5)
         self.assertEqual([(r[0], r[1], r[2]) for r in rows],
-                         [("roboport", 2.0, 2.0), ("medium-electric-pole", 4.5, 0.5)])
+                         [("roboport", 2, 2), ("medium-electric-pole", 4, 0)])
         with open(path, "w", encoding="utf-8") as fh:
             json.dump({"blueprint": {}}, fh)
         with self.assertRaisesRegex(literal.LiteralError, "a Literal file is a blueprint string"):
@@ -152,7 +155,9 @@ class LiteralImportTest(unittest.TestCase):
             belt, size, corner = literal.import_entities(path, "w", CAT, box="1398,-382,1401,-379")
             asm, _s, corner2 = literal.import_entities(path, "e", CAT, box="1402,-382,1405,-379")
         self.assertEqual(corner, (1398, -382))
-        self.assertEqual([(e.name, e.x, e.y, e.dir) for e in belt], [("transport-belt", 2.5, 1.5, 4)])
+        # the belt at game (1400.5, -380.5) is cell (1400, -381): (2, 1) in the frame
+        self.assertEqual([(e.name, *e.xy(e.node), e.d(e.node)) for e in belt],
+                         [("transport-belt", 2, 1, 4)])
         self.assertEqual([(e.name, e.attrs.get("recipe")) for e in asm],
                          [("assembling-machine-2", "iron-gear-wheel")])
 
@@ -166,9 +171,10 @@ class LiteralImportTest(unittest.TestCase):
             path = os.path.join(d, "x.txt")
             with open(path, "w") as fh:
                 fh.write(codec.blueprint(rows))
-            # the machine at 4.5 spans tiles 3..5: kept by its position in cells 0..4, left out of 0..3
+            # the machine at origin cell 4,1 spans cells 3..5: kept by its origin in cells 0..4,
+            # left out of 0..3
             self.assertEqual(literal.box_cuts(path, "0,0,4,2", CAT),
-                             [("assembling-machine-2", 4.5, 1.5, True)])
+                             [("assembling-machine-2", 4, 1, True)])
             self.assertEqual(literal.box_cuts(path, "0,0,6,2", CAT), [])
             self.assertEqual([c[3] for c in literal.box_cuts(path, "0,0,3,2", CAT)], [False])
             src = f'lit = Literal<file="{path.replace(chr(92), "/")}", box="0,0,3,2">\n'
@@ -180,7 +186,7 @@ class LiteralImportTest(unittest.TestCase):
                             os.path.join(d, "t.fk"))
             flat2 = elaborate(f2, dict(f2.modules), CAT)
         self.assertEqual([c.msg for c in flat.checks if c.code == "literal-box"],
-                         ["box 0,0,3,2 cuts assembling-machine-2 at 4.5,1.5 and leaves it out (a "
+                         ["box 0,0,3,2 cuts assembling-machine-2 at 4,1 and leaves it out (a "
                           "Literal keeps an entity by its position), and no other Literal of the "
                           "file keeps it"])
         self.assertNotIn("literal-box", [c.code for c in flat2.checks])
@@ -226,7 +232,6 @@ class LiteralImportTest(unittest.TestCase):
     def test_a_north_stop_turns_with_its_literal(self):
         # 2.1.32: a blueprint leaves a north stop's direction out; None stayed north under rot 2,
         # so a turned bay's stops faced the wrong side of their rails and no train reached them
-        from fkcore.compose import turn
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "st.json")
             with open(path, "w", encoding="utf-8") as fh:
@@ -235,10 +240,12 @@ class LiteralImportTest(unittest.TestCase):
                            {"name": "wooden-chest", "x": 5.5, "y": 0.5}], fh)
             ents, size, _corner = literal.import_entities(path, "s", CAT)
         by = {e.name: e for e in ents}
-        self.assertEqual(by["train-stop"].dir, 0)
-        self.assertIsNone(by["wooden-chest"].dir)             # nothing to face
-        self.assertEqual(turn(float(by["train-stop"].x), float(by["train-stop"].y),
-                              by["train-stop"].dir, 2, size)[2], 8)
+        stop = by["train-stop"]
+        self.assertEqual(stop.d(stop.node), 0)
+        self.assertIsNone(by["wooden-chest"].d(stop.node))   # nothing to face
+        # a half turn of the Literal turns it: its piece, turned, faces south
+        turned = stop.piece.in_(stop.node.child("turned", 0, 0, 2))
+        self.assertEqual(turned.dir(turned.node), 8)
 
     def test_errors(self):
         with self.assertRaises(literal.LiteralError):

@@ -48,13 +48,6 @@ class SolverSettlesTest(unittest.TestCase):
 
 
 class WalkBudgetTest(unittest.TestCase):
-    def test_the_ladder_doubles_up_to_the_frame(self):
-        boxes = route._ladder((40, 40, 60, 50), (0, 0, 200, 100))
-        self.assertEqual(boxes[0], (30, 35, 70, 55))
-        self.assertEqual(boxes[-1], (0, 0, 200, 100))
-        for a, b in zip(boxes, boxes[1:]):
-            self.assertTrue(b[0] <= a[0] and b[1] <= a[1] and b[2] >= a[2] and b[3] >= a[3])
-
     def test_a_net_too_big_for_its_frame_stops_at_the_budget(self):
         job = route.NetJob("n", starts=[((40, 40), 0)], goals=[((50, 44), 0)])
         seen = []

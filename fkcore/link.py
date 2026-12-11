@@ -39,12 +39,20 @@ fk-gateway (``Relay``): ``FK_GATEWAY`` is the save's URL (``https://HOST/v1/save
 ``FK_GATEWAY_KEY`` or ``FK_GATEWAY_KEY_FILE`` the agent's key. The gateway holds the save's RCON,
 passes the Lua on, journals it and serves the game's answer files (``read_answer``), so every
 tool works unchanged. ``connect()`` opens whichever link the env names.
+
+Coordinates. An area given to a call here is a box of cells, its first and last cells (SPEC G3);
+:func:`game_area` makes it the game's area, the one conversion of a box for the game. A tile
+(``lua_seed``, ``lua_void_tiles``) is a cell, which is the game's tile of the same numbers. An
+entity named by position (``lua_decon_list``, ``lua_destroy_list``, ``lua_rip_load``,
+``lua_request``, ``lua_unreached``) is named by its game position, which the caller has from
+``cat.centre_of``; what the game answers (a snapshot's rows, a vision read) holds game positions
+and bounding boxes, which the reader turns into cells (``fkcore.scene.from_capture``,
+``fkcore.vision.facts_from_read``).
 """
 from __future__ import annotations
 
 import itertools
 import json
-import math
 import os
 import re
 import socket
@@ -54,9 +62,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from . import cells as _cells
 from . import pack as _pack
 
-__all__ = ["LinkError", "Rcon", "Relay", "connect", "read_answer", "gateway_get", "gateway_post", "lua_snapshot", "lua_paste", "lua_revive", "lua_decon",
+__all__ = ["LinkError", "Rcon", "Relay", "connect", "read_answer", "gateway_get", "gateway_post", "game_area", "lua_snapshot", "lua_paste", "lua_revive", "lua_decon",
            "lua_decon_list", "lua_rip_load", "lua_stuck_hands", "lua_destroy", "lua_produced", "lua_generate", "lua_generate_area",
            "lua_seed", "lua_ghosts", "ghosts", "lua_say", "lua_alerts", "lua_stats", "SOURCES", "lua_chart", "assert_safe",
            "snapshot", "paste", "alerts", "stats", "chart", "read_output", "enabled",
@@ -359,8 +368,16 @@ def _q(s):
     return json.dumps(str(s))
 
 
-def _area(area):
-    x0, y0, x1, y1 = area
+def game_area(box):
+    """A box of cells, its first and last cells -> the game's area (x0, y0, x1, y1): the
+    corners of the tiles it covers, the far one just past its last cell. A fraction is an error
+    (SPEC G23)."""
+    x0, y0, x1, y1 = (int(v) for v in _cells.area(_cells.area_text(box)))
+    return x0, y0, x1 + 1, y1 + 1
+
+
+def _area(box):
+    x0, y0, x1, y1 = game_area(box)
     return f"{{{{{x0},{y0}}},{{{x1},{y1}}}}}"
 
 
@@ -375,6 +392,8 @@ _SKIP = "{" + ", ".join(f"'{t}'" for t in SKIP_TYPES) + "}"
 
 
 def lua_snapshot(surface, area, tag="snap"):
+    """The snapshot of ``area`` (a box of cells); the dump's ``area`` is that box."""
+    area = _cells.area(_cells.area_text(area))
     return f"""
 local s = game.get_surface({_q(surface)})
 if not s then rcon.print('no surface') return end
@@ -576,7 +595,7 @@ for _, ch in pairs(cfg.chunks) do
           end
           if ours and g then
             out.nghosts = out.nghosts + 1
-            if W.robots and #out.ghosts < 3000 then out.ghosts[#out.ghosts + 1] = {{p.x, p.y, n}} end
+            if W.robots and #out.ghosts < 3000 then out.ghosts[#out.ghosts + 1] = {{p.x, p.y, n, e.direction}} end
           elseif ours then
             if W.power and t == 'electric-pole' then
               local ok, sup = pcall(function() return e.prototype.get_supply_area_distance() end)
@@ -1577,8 +1596,9 @@ rcon.print(n)
 
 
 def lua_generate(surface, force, center, radius_chunks):
-    """Generate (and chart for ``force``) the chunks around ``center``: a paste can only build on
-    generated ground, and a new surface has almost none."""
+    """Generate (and chart for ``force``) the chunks around cell ``center``: a paste can only
+    build on generated ground, and a new surface has almost none."""
+    center = _cells.area(_cells.area_text((*center, *center)))[:2]
     return f"""
 local s = game.get_surface({_q(surface)})
 s.request_to_generate_chunks({{{center[0]}, {center[1]}}}, {radius_chunks})
@@ -1592,21 +1612,23 @@ rcon.print(n)
 
 
 def lua_generate_area(surface, force, area):
-    """Generate (and chart for ``force``) exactly the chunks under ``area`` and no others, so a
-    paste in a lab region generates nothing outside it; prints how many of them are generated."""
-    x0, y0, x1, y1 = (int(math.floor(v)) for v in area)
+    """Generate (and chart for ``force``) exactly the chunks under ``area`` (a box of cells) and
+    no others, so a paste in a lab region generates nothing outside it; prints how many of them
+    are generated."""
+    x0, y0, x1, y1 = _cells.area(_cells.area_text(area))
+    cx0, cy0, cx1, cy1 = x0 // 32, y0 // 32, x1 // 32, y1 // 32
     return f"""
 local s = game.get_surface({_q(surface)})
 local n = 0
-for cx = math.floor({x0} / 32), math.floor(({x1} - 1) / 32) do
-  for cy = math.floor({y0} / 32), math.floor(({y1} - 1) / 32) do
+for cx = {cx0}, {cx1} do
+  for cy = {cy0}, {cy1} do
     if not s.is_chunk_generated({{cx, cy}}) then s.request_to_generate_chunks({{cx * 32 + 16, cy * 32 + 16}}, 0) end
   end
 end
 s.force_generate_chunk_requests()
-game.forces[{_q(force)}].chart(s, {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}})
-for cx = math.floor({x0} / 32), math.floor(({x1} - 1) / 32) do
-  for cy = math.floor({y0} / 32), math.floor(({y1} - 1) / 32) do
+game.forces[{_q(force)}].chart(s, {_area(area)})
+for cx = {cx0}, {cx1} do
+  for cy = {cy0}, {cy1} do
     if s.is_chunk_generated({{cx, cy}}) then n = n + 1 end
   end
 end

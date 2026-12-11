@@ -22,7 +22,7 @@ from .fkp import (FkpError, InvariantError, CARRIER_TYPES, LANE_TYPES, RAILS, CO
 #: the modules that hold centres: the router (zone 3) and the judge code it calls
 ROUTER_SIDE = ("route", "lanesearch", "steiner", "unitroute", "fluid_route", "ribbons", "lanejob",
                "lanenative", "connect", "lanes", "routed", "arms", "pairs", "handopts", "hands",
-               "tiers", "hull", "m2m")
+               "tiers", "hull", "m2m", "flowcut", "maxflow")
 
 
 @dataclass

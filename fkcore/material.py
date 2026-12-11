@@ -211,15 +211,47 @@ def bill_of(cat, entities, dnp=False):
     return out
 
 
-def _at(e):
-    return (e.name, round(float(e.x), 2), round(float(e.y), 2))
+_DEFAULT_CAT = []
+
+
+def _at(e, node=None, cat=None):
+    """Where an entity stands, as two layouts of one factory compare it: its name and twice its
+    centre (``cells.centre2`` of its origin cell, size and direction; a rail piece's record cell
+    is its game position). ``node``: the entity's layout's (None: the entity's own, for a list
+    of one layout's entities). ``cat``: None takes the default catalog."""
+    from . import cells
+    node = e.node if node is None else node
+    cell, d = e.xy(node), e.d(node)
+    if cat is None:
+        if not _DEFAULT_CAT:
+            from .catalog import Catalog
+            _DEFAULT_CAT.append(Catalog.load())
+        cat = _DEFAULT_CAT[0]
+    try:
+        if cat.is_rail(e.name):
+            return (e.name, 2 * cell[0], 2 * cell[1])
+        return (e.name,) + tuple(cells.centre2(cell, cat.size(e.name), d))
+    except (KeyError, ValueError):      # a prototype the catalog lacks, or a direction between
+        return (e.name, cell, d)        # the compass points: its cell and direction
+
+
+def _ents(lay):
+    """(entities, node): a layout's, or a list of one layout's entities (their own node)."""
+    if lay is None:
+        return [], None
+    if hasattr(lay, "entities"):
+        return list(lay.entities.values()), lay.node
+    return list(lay), None
 
 
 def added_bill(cat, new, old):
     """(added, dnp, kept): {item: count} of the entities of ``new`` that ``old`` has not at the
-    same name and position (built ones, and the dnp ones apart), and how many stand in both."""
-    have = {_at(e) for e in (old or ())}
-    fresh = [e for e in new if _at(e) not in have]
+    same name and position (built ones, and the dnp ones apart), and how many stand in both.
+    ``new``, ``old``: layouts, or each the entities of one layout."""
+    new, new_node = _ents(new)
+    old, old_node = _ents(old)
+    have = {_at(e, old_node, cat) for e in old}
+    fresh = [e for e in new if _at(e, new_node, cat) not in have]
     return bill_of(cat, fresh), bill_of(cat, fresh, dnp=True), len(new) - len(fresh)
 
 

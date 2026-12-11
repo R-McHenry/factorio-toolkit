@@ -6,7 +6,7 @@ raised where the flow needs more), so what binds here is the belt and the hub, n
 import os
 import unittest
 
-from fkcore import avail, connect, expand, hands, lang, route, routed, tiers
+from fkcore import avail, centres, connect, expand, hands, lang, route, routed, tiers
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -24,7 +24,7 @@ class _Joined:
             f = lang.parse(fh.read(), f"{cls.NAME}.fk")
         cls.flat = elaborate(f, dict(f.modules), CAT, cls.NAME)
         lay, cls.notes = expand.expand_factory(cls.flat, CAT)
-        cls.rt = route.route_layout(cls.flat, lay, CAT)
+        cls.rt = route.route_layout(cls.flat, centres.enter(lay, CAT), CAT)   # the router's side
         lay, _lines, _changed = hands.assign(cls.rt.layout, cls.flat, CAT)
         cls.layout = lay
         cls.rep = connect.connect(lay, CAT, connect.endpoints(cls.flat))

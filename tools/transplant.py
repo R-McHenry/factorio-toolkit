@@ -6,7 +6,8 @@ Run on the game host from a deployed v5 dir:
         --region RX0,RY0,RX1,RY1 [--say "what it is"]
     python3 tools/transplant.py --clear X0,Y0,X1,Y1 --region RX0,RY0,RX1,RY1
 
-(A negative first corner needs the = form: --area=-168,64,-24,204.)
+(A negative first corner needs the = form: --area=-168,64,-25,203.) Every area is a box of
+cells: X0,Y0,X1,Y1, its first and last cells.
 
 The source area of a terrain file (``fkcore.terrain``: a ``read-terrain`` of nauvis) lands at
 ``area + offset`` on the ``lab`` surface: its resources with their amounts (``create_entity``), its
@@ -30,24 +31,26 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-from fkcore import link, terrain  # noqa: E402
+from fkcore import cells, link, terrain  # noqa: E402
 
 SURF, FORCE = "lab", "lab"
 BATCH = 2400                     # characters of JSON data per RCON command
 
 
 def _box(text):
-    v = tuple(int(p) for p in text.split(","))
-    if len(v) != 4 or v[2] <= v[0] or v[3] <= v[1]:
-        raise SystemExit(f"expected X0,Y0,X1,Y1 with X1 > X0 and Y1 > Y0, got {text}")
-    return v
+    """``X0,Y0,X1,Y1`` -> the box, its first and last cells."""
+    try:
+        return cells.area(text)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
 
 
 def check_target(area, region):
     """Refuse a target whose chunks are not all inside the region."""
     x0, y0, x1, y1 = area
+    # the box of the chunks the area touches, its first and last cells
     cx0, cy0 = (x0 // 32) * 32, (y0 // 32) * 32
-    cx1, cy1 = -((-x1) // 32) * 32, -((-y1) // 32) * 32
+    cx1, cy1 = (x1 // 32) * 32 + 31, (y1 // 32) * 32 + 31
     rx0, ry0, rx1, ry1 = region
     if not (rx0 <= cx0 and ry0 <= cy0 and cx1 <= rx1 and cy1 <= ry1):
         raise SystemExit(f"refusing: the target {area} touches chunks {cx0},{cy0}..{cx1},{cy1} "
@@ -85,7 +88,7 @@ def _data(rows):
 
 
 def lua_clear(area):
-    x0, y0, x1, y1 = area
+    x0, y0, x1, y1 = link.game_area(area)
     return f"""
 local s = game.get_surface('{SURF}')
 local A = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}
@@ -116,11 +119,12 @@ rcon.print(#tiles)
 
 
 def lua_resources(name, rows):
+    """``rows``: [[x, y, amount]], each resource at its game position (``resource_rows``)."""
     return f"""
 local s = game.get_surface('{SURF}')
 local n = 0
 for _, r in pairs(helpers.json_to_table({_data(rows)})) do
-  if s.create_entity{{name = {json.dumps(name)}, position = {{r[1] + 0.5, r[2] + 0.5}}, amount = r[3]}} then n = n + 1 end
+  if s.create_entity{{name = {json.dumps(name)}, position = {{r[1], r[2]}}, amount = r[3]}} then n = n + 1 end
 end
 rcon.print(n)
 """
@@ -137,8 +141,14 @@ rcon.print(n)
 """
 
 
+def resource_rows(rows):
+    """[[cell x, cell y, amount]] -> the rows ``lua_resources`` takes: each resource at the game
+    position of its cell (the game boundary)."""
+    return [[*cells.centre_of((x, y)), a] for x, y, a in rows]
+
+
 def lua_count(area):
-    x0, y0, x1, y1 = area
+    x0, y0, x1, y1 = link.game_area(area)
     return f"""
 local s = game.get_surface('{SURF}')
 local A = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}
@@ -161,17 +171,18 @@ def call(r, lua):
 
 
 def piece(t, area, offset):
-    """The source area of terrain ``t``, moved by ``offset``: (water, {name: rows}, cliffs)."""
-    x0, y0, x1, y1 = area
+    """The source area of terrain ``t`` (a box of cells), moved by ``offset``: (water cells,
+    {name: [[cell x, cell y, amount]]}, cliffs at their game positions)."""
     dx, dy = offset
 
     def inside(x, y):
-        return x0 <= x < x1 and y0 <= y < y1
+        return cells.in_box(area, (x, y))
 
     water = [(x + dx, y + dy) for x, y in t.water if inside(x, y)]
     res = {name: [[x + dx, y + dy, a] for (x, y), a in sorted(tiles.items()) if inside(x, y)]
            for name, tiles in sorted(t.resources.items())}
-    cliffs = [[c.name, c.x + dx, c.y + dy, c.orientation] for c in t.cliffs if inside(c.x, c.y)]
+    cliffs = [[c.name, c.x + dx, c.y + dy, c.orientation] for c in t.cliffs
+              if inside(*cells.cell_of(c.x, c.y))]
     return water, {n: rows for n, rows in res.items() if rows}, cliffs
 
 
@@ -204,7 +215,7 @@ def main(argv=None):
         check_target(target, region)
         t = terrain.load(a.source)
         water, res, cliffs = piece(t, area, (dx, dy))
-        cx, cy = (target[0] + target[2]) // 2, (target[1] + target[3]) // 2
+        cx, cy = (target[0] + target[2] + 1) // 2, (target[1] + target[3] + 1) // 2
         r.lua(link.lua_say(f"[fk5 terrain] transplanting {t.surface} {area[0]},{area[1]}.."
                            f"{area[2]},{area[3]} to lab [gps={cx},{cy},lab] (offset {dx},{dy})"
                            + (f": {a.say}" if a.say else "")))
@@ -215,7 +226,7 @@ def main(argv=None):
         for part in batches(runs(water)):
             done["water"] += int(call(r, lua_water(part)))
         for name, rows in res.items():
-            for part in batches(rows):
+            for part in batches(resource_rows(rows)):
                 done["resources"][name] = done["resources"].get(name, 0) + int(
                     call(r, lua_resources(name, part)))
         for part in batches(cliffs):

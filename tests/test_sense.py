@@ -4,20 +4,22 @@ import unittest
 
 from fkcore import compose, fkp, scene, sense
 from fkcore.catalog import Catalog
-from tests.test_fkp import MINI
+from tests import test_fkp
+from tools.fkp_cells import convert
 
 CAT = Catalog.load()
+MINI = convert(test_fkp.MINI, CAT)[0]           # fkp 2 text, whichever form test_fkp holds
 SURFACE = """\
-fkp 1 surface nauvis
+fkp 2 surface nauvis
 cover robots robots
 plot mini at 10,0 rot 0 size 7x7
-claim boom-test box 30,0 35,5 until 4500000 "explosives trial"
+claim boom-test box 30,0 34,4 until 4500000 "explosives trial"
 mark Rory_618@4000000 tiles 40,0 40,1 until 4100000
 e robots/r0 roboport 2,10
 """
 WATCH = {"plots": "keep", "sanctioned": "mark 2h", "notify": "nearby"}
 NETS = {"mini/iron": ["iron-plate"], "mini/gear": ["iron-gear-wheel"]}
-AREA = [0, -2, 50, 14]
+AREA = [0, -2, 49, 13]
 TICK = 4200000
 
 
@@ -37,6 +39,7 @@ def live_as_designed(s):
 
 
 def find(live, name, x, y):
+    """The live thing of ``name`` on cell (x, y)."""
     return next(t for t in live["things"] if (t["name"], t["x"], t["y"]) == (name, x, y))
 
 
@@ -50,11 +53,11 @@ class HandEditsTest(unittest.TestCase):
     def test_a_foreign_thing_the_apply_removes(self):
         s = surface()
         live = copy.deepcopy(live_as_designed(s))
-        live["things"].append(scene.thing(name="wooden-chest", type="container", x=45.5, y=2.5,
+        live["things"].append(scene.thing(name="wooden-chest", type="container", x=45, y=2,
                                           last_user="Rory_618"))
         rep = sense.sense(s, live, CAT, AREA, {"plots": "keep", "sanctioned": "revert"})
         self.assertEqual(sense.hand_edits(rep), [
-            "Rory_618 placed wooden-chest at 45.5,2.5, which the design doesn't have; this build "
+            "Rory_618 placed wooden-chest at 45,2, which the design doesn't have; this build "
             "removes it"])
         kept = sense.sense(s, live, CAT, AREA, WATCH)            # mark 2h: it stays, unsaid
         self.assertEqual(sense.hand_edits(kept), [])
@@ -75,13 +78,13 @@ class SenseTest(unittest.TestCase):
 
     def test_layout_verdicts(self):
         live = copy.deepcopy(self.live)
-        live["things"].remove(find(live, "transport-belt", 10.5, 0.5))           # MISSING
-        find(live, "transport-belt", 11.5, 0.5)["ghost"] = True                  # GHOST
-        find(live, "fast-inserter", 11.5, 1.5)["direction"] = 0                  # DRIFT (dir)
-        find(live, "assembling-machine-1", 14.5, 3.5)["recipe"] = "pipe"         # DRIFT (recipe)
-        find(live, "underground-belt", 13.5, 0.5)["ug"] = "input"               # DRIFT (ug)
-        find(live, "transport-belt", 14.5, 0.5)["items"] = {"copper-plate": 3}   # WRONG_ITEM
-        belt = find(live, "transport-belt", 15.5, 0.5)                          # WRONG
+        live["things"].remove(find(live, "transport-belt", 10, 0))           # MISSING
+        find(live, "transport-belt", 11, 0)["ghost"] = True                  # GHOST
+        find(live, "fast-inserter", 11, 1)["direction"] = 0                  # DRIFT (dir)
+        find(live, "assembling-machine-1", 14, 3)["recipe"] = "pipe"         # DRIFT (recipe)
+        find(live, "underground-belt", 13, 0)["ug"] = "input"               # DRIFT (ug)
+        find(live, "transport-belt", 14, 0)["items"] = {"copper-plate": 3}   # WRONG_ITEM
+        belt = find(live, "transport-belt", 15, 0)                          # WRONG
         belt.update(name="iron-chest", type="container")
         rep = self.run_sense(live)
         self.assertEqual(verdicts(rep), {
@@ -101,7 +104,7 @@ class SenseTest(unittest.TestCase):
         self.assertEqual(rep.marks, [])
         wrong = next(v for v in rep.verdicts if v.verdict == "other-entity")
         self.assertEqual(wrong.owner, "unknown")
-        self.assertTrue(any(c.startswith("iron-chest at 15.5,0.5: on mini/~iron/b3's tile, unknown "
+        self.assertTrue(any(c.startswith("iron-chest at 15,0: on mini/~iron/b3's tile, unknown "
                                          "(plots): MISMATCH") for c in rep.changes), rep.changes)
         (c,) = sense.conflicts(rep)
         self.assertEqual((c.key, c.stands, c.owner), ("nauvis:mini/~iron/b3", "iron-chest", "unknown"))
@@ -109,22 +112,22 @@ class SenseTest(unittest.TestCase):
 
     def test_a_belt_rory_places_in_sanctioned_space_is_marked_temp(self):
         live = copy.deepcopy(self.live)
-        live["things"].append(scene.thing(name="transport-belt", type="transport-belt", x=25.5,
-                                          y=3.5, direction=4, last_user="Rory_618"))
+        live["things"].append(scene.thing(name="transport-belt", type="transport-belt", x=25,
+                                          y=3, direction=4, last_user="Rory_618"))
         rep = self.run_sense(live)
         (mark,) = rep.marks
         self.assertEqual((mark.name, mark.tiles, mark.until),
                          ("Rory_618@4200000", [(25, 3)], 4200000 + 2 * 3600 * 60))
         v = next(v for v in rep.verdicts if v.verdict == "marked")
         self.assertEqual(v.detail, "TEMP Rory_618, marked for 2h")
-        self.assertEqual(rep.changes, ["transport-belt at 25.5,3.5: built by Rory_618 "
+        self.assertEqual(rep.changes, ["transport-belt at 25,3: built by Rory_618 "
                                        "(sanctioned, mark)"])
         self.assertEqual(rep.push, [])                   # notify nearby: this look only
 
     def test_a_belt_in_a_plot_next_to_a_net_is_kept_and_offered_for_adopt(self):
         live = copy.deepcopy(self.live)
-        live["things"].append(scene.thing(name="transport-belt", type="transport-belt", x=16.5,
-                                          y=1.5, direction=8, last_user="Rory_618"))
+        live["things"].append(scene.thing(name="transport-belt", type="transport-belt", x=16,
+                                          y=1, direction=8, last_user="Rory_618"))
         rep = self.run_sense(live)
         (mark,) = rep.marks
         self.assertIsNone(mark.until)                    # keep: until its owner decides
@@ -134,7 +137,7 @@ class SenseTest(unittest.TestCase):
     def test_a_kept_fix_is_adopted_and_then_sensed_ok(self):
         from fkcore import adopt
         live = copy.deepcopy(self.live)
-        fix = scene.thing(name="transport-belt", type="transport-belt", x=16.5, y=1.5,
+        fix = scene.thing(name="transport-belt", type="transport-belt", x=16, y=1,
                           direction=8, last_user="Rory_618")
         live["things"].append(fix)
         rep = self.run_sense(live)
@@ -154,14 +157,14 @@ class SenseTest(unittest.TestCase):
         self.assertEqual((again.marks, again.changes), ([], []))
         with self.assertRaises(adopt.AdoptError):
             adopt.adopt(mini, surface_lay.plots["mini"],
-                        [scene.thing(name="iron-chest", x=16.5, y=3.5)], "iron", CAT)
+                        [scene.thing(name="iron-chest", x=16, y=3)], "iron", CAT)
 
     def test_one_actors_keep_and_mark_in_one_look_are_two_marks(self):
         # found live on the lab (2026-10-20): both were named unknown@<tick>, so writing them
         # into the surface .fkp kept only one, and the kept fix came back as a new change
         live = copy.deepcopy(self.live)
-        live["things"] += [scene.thing(name="transport-belt", x=25.5, y=3.5),        # sanctioned
-                           scene.thing(name="transport-belt", x=16.5, y=1.5, direction=8)]  # plot
+        live["things"] += [scene.thing(name="transport-belt", x=25, y=3),        # sanctioned
+                           scene.thing(name="transport-belt", x=16, y=1, direction=8)]  # plot
         rep = self.run_sense(live)
         self.assertEqual([(m.name, m.until) for m in rep.marks],
                          [("unknown@4200000", None), ("unknown@4200000.2", 4200000 + 432000)])
@@ -183,10 +186,10 @@ class SenseTest(unittest.TestCase):
 
     def test_claims_existing_marks_expiry_enemies_and_nature(self):
         live = copy.deepcopy(self.live)
-        extra = [scene.thing(name="iron-chest", x=31.5, y=1.5, last_user="computah"),     # claim
-                 scene.thing(name="wooden-chest", x=40.5, y=0.5, last_user="Rory_618"),   # mark
-                 scene.thing(name="small-biter", x=20.5, y=10.5, force="enemy"),
-                 scene.thing(name="tree-01", x=22.5, y=11.5, force="neutral")]
+        extra = [scene.thing(name="iron-chest", x=31, y=1, last_user="computah"),     # claim
+                 scene.thing(name="wooden-chest", x=40, y=0, last_user="Rory_618"),   # mark
+                 scene.thing(name="small-biter", x=20, y=10, force="enemy"),
+                 scene.thing(name="tree-01", x=22, y=11, force="neutral")]
         live["things"] += extra
         rep = self.run_sense(live)
         self.assertEqual(verdicts(rep), {("claimed", "nauvis:claim/boom-test"),
@@ -198,15 +201,15 @@ class SenseTest(unittest.TestCase):
 
     def test_attention_only_the_area(self):
         live = copy.deepcopy(self.live)
-        live["things"].append(scene.thing(name="transport-belt", x=45.5, y=12.5, last_user="x"))
-        live["things"].remove(find(live, "transport-belt", 10.5, 0.5))
-        rep = self.run_sense(live, area=[0, 5, 50, 14])          # the south half only
+        live["things"].append(scene.thing(name="transport-belt", x=45, y=12, last_user="x"))
+        live["things"].remove(find(live, "transport-belt", 10, 0))
+        rep = self.run_sense(live, area=[0, 5, 49, 13])          # the south half only
         self.assertNotIn("not-placed", rep.counts())                # the gap is outside the look
         self.assertEqual(len(rep.marks), 1)                      # the belt at 45,12 is inside
 
     def test_revert_strict_and_notify_all(self):
         live = copy.deepcopy(self.live)
-        live["things"].append(scene.thing(name="transport-belt", x=25.5, y=3.5, last_user="Rory_618"))
+        live["things"].append(scene.thing(name="transport-belt", x=25, y=3, last_user="Rory_618"))
         rep = self.run_sense(live, watch={"plots": "keep", "sanctioned": "revert",
                                           "notify": "all"})
         v = next(v for v in rep.verdicts if v.verdict == "unowned")
@@ -221,9 +224,40 @@ class SenseTest(unittest.TestCase):
                 "things": [{"n": "transport-belt", "t": "transport-belt", "x": 1.5, "y": 1.5,
                             "d": 4, "g": False, "force": "player", "it": {"iron-plate": 3},
                             "box": [1.1, 1.1, 1.9, 1.9], "lu": "Rory_618"}]}
-        t = scene.from_capture(dump)["things"][0]
-        self.assertEqual((t["tiles"], t["last_user"], t["items"], t["direction"]),
-                         ([[1, 1]], "Rory_618", {"iron-plate": 3}, 4))
+        t = scene.from_capture(dump, CAT)["things"][0]
+        self.assertEqual((t["x"], t["y"], t["tiles"], t["last_user"], t["items"], t["direction"]),
+                         (1, 1, [[1, 1]], "Rory_618", {"iron-plate": 3}, 4))
+
+    def test_from_capture_reads_origin_cells(self):
+        # the game boundary: an entity's position -> its origin cell (SPEC G11, G12); a thing
+        # off the grid (a unit) -> the cell under it
+        dump = {"tick": 5, "area": [0, 0, 20, 20], "nests": [{"n": "biter-spawner", "x": 9.7,
+                                                               "y": 3.2}],
+                "things": [{"n": "splitter", "t": "splitter", "x": 5, "y": 3.5, "d": 8,
+                            "force": "player", "box": [4.1, 3.1, 5.9, 3.9]},
+                           {"n": "pump", "t": "pump", "x": 15.5, "y": 4.0, "d": 8,
+                            "force": "player", "box": [15.1, 3.1, 15.9, 4.9]},
+                           {"n": "small-biter", "t": "unit", "x": 2.3, "y": 7.9, "d": 0,
+                            "force": "enemy"}]}
+        got = scene.from_capture(dump, CAT)
+        cells_ = [(t["name"], t["x"], t["y"], t["tiles"]) for t in got["things"]]
+        self.assertEqual(cells_, [("splitter", 4, 3, [[4, 3], [5, 3]]),
+                                  ("pump", 15, 3, [[15, 3], [15, 4]]),
+                                  ("small-biter", 2, 7, [[2, 7]])])
+        self.assertEqual(got["nests"], [{"x": 9, "y": 3, "name": "biter-spawner"}])
+
+    def test_a_turned_splitter_on_the_designs_place_is_that_one_turned(self):
+        # matched by place (its middle), not by origin cell: a splitter facing the other way on
+        # the design splitter's two cells is that one turned, not another entity
+        live = copy.deepcopy(self.live)
+        spl = next(t for t in live["things"] if t["name"] == "splitter")
+        d = (spl["direction"] + 8) % 16
+        spl["x"], spl["y"] = CAT.origin_of("splitter", *CAT.centre_of(
+            "splitter", (spl["x"], spl["y"]), spl["direction"]), d)
+        spl["direction"] = d
+        rep = self.run_sense(live)
+        v = next(v for v in rep.verdicts if v.name == "splitter")
+        self.assertEqual((v.verdict, v.turned), ("settings-changed", True))
 
     def test_duration(self):
         self.assertEqual(sense.duration_ticks("2h"), 432000)

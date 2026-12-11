@@ -3,7 +3,7 @@ inside its frame, and crosses-frame reports a crossing that is not at a port.
 """
 import unittest
 
-from fkcore import connect, expand, fkp as fkpmod, lang, route
+from fkcore import centres, connect, expand, fkp as fkpmod, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -62,9 +62,10 @@ def lay_of(text):
 
 
 def routed(text):
+    """(flat, ``route.Routed``) on the router's side: its layout is the router's (centres)."""
     flat = flat_of(text)
     lay, _notes = expand.expand_factory(flat, CAT)
-    return flat, route.route_layout(flat, lay, CAT)
+    return flat, route.route_layout(flat, centres.enter(lay, CAT), CAT)
 
 
 class PortTileTest(unittest.TestCase):
@@ -76,10 +77,10 @@ class PortTileTest(unittest.TestCase):
         frag, binding = expand.fragment_of(flat, "rib", CAT)
         self.assertEqual(sorted(frag.roles), ["gear", "gear!", "iron", "iron!"])
         self.assertEqual(frag.entities, [])
-        self.assertEqual(frag.roles["iron"].attach, [(-0.5, 4.5, 4)])   # west edge: outside, in (east)
-        self.assertEqual(frag.roles["iron!"].attach, [(0.5, 4.5, 4)])   # inside
-        self.assertEqual(frag.roles["gear"].attach, [(12.5, 4.5, 4)])   # east edge: outside, out (east)
-        self.assertEqual(frag.roles["gear!"].attach, [(11.5, 4.5, 4)])
+        self.assertEqual(frag.roles["iron"].attach, [(-1, 4, 4)])   # west edge: outside, in (east)
+        self.assertEqual(frag.roles["iron!"].attach, [(0, 4, 4)])   # inside
+        self.assertEqual(frag.roles["gear"].attach, [(12, 4, 4)])   # east edge: outside, out (east)
+        self.assertEqual(frag.roles["gear!"].attach, [(11, 4, 4)])
         self.assertEqual(frag.roles["iron"].side, "out")                # the module net's driver
         self.assertEqual(frag.roles["iron!"].side, "in")                # the parent net's consumer
         self.assertEqual(frag.roles["gear"].side, "in")
@@ -121,13 +122,13 @@ class SealTest(unittest.TestCase):
             keys = [k for k, e in r.layout.entities.items() if e.attrs.get("net") == net]
             self.assertTrue(keys, net)
             for k in keys:
-                for t in fkpmod.tiles_of(CAT, r.layout.entities[k]):
+                for t in centres.tiles_of(CAT, r.layout.entities[k]):
                     self.assertTrue(x0 <= t[0] < x1 and y0 <= t[1] < y1, (k, t))
         for net in ("fg", "in1", "out"):
             keys = [k for k, e in r.layout.entities.items() if e.attrs.get("net") == net]
             self.assertTrue(keys, net)
             for k in keys:
-                for t in fkpmod.tiles_of(CAT, r.layout.entities[k]):
+                for t in centres.tiles_of(CAT, r.layout.entities[k]):
                     self.assertFalse(x0 <= t[0] < x1 and y0 <= t[1] < y1, (k, t))
 
     def test_the_routes_meet_across_the_port_edge(self):
@@ -157,7 +158,7 @@ class SealTest(unittest.TestCase):
 
     def test_seal_reports_a_crossing_outside_a_port(self):
         flat, r = routed(DESIGN)
-        stray = fkpmod.Entity("rib/stray", "transport-belt", 42.5, 12.5, 4, {"net": "fg"})
+        stray = centres.Entity("rib/stray", "transport-belt", 42.5, 12.5, 4, {"net": "fg"})
         r.layout.entities[stray.key] = stray
         lines = route.seal_checks(flat, r.layout, CAT)
         self.assertEqual(len(lines), 1)
@@ -228,7 +229,7 @@ class FixesTest(unittest.TestCase):
         self.assertEqual(r.failed, {})
         hull = expand.frame_shape_of(flat, r.layout, "o/rib", CAT)
         across = [k for k, e in r.layout.entities.items() if e.attrs.get("net") == "o/through"
-                  and any(t in hull for t in fkpmod.tiles_of(CAT, e))]
+                  and any(t in hull for t in centres.tiles_of(CAT, e))]
         self.assertEqual(across, [])
         self.assertEqual([ln for ln in r.lines if ln.startswith(("crosses-frame", "FRAME"))], [])
 

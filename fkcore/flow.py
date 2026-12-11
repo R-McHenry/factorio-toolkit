@@ -50,6 +50,7 @@ the game codebase and writes ``out/`` and, in write_layout, the ``.fkp`` files.
 from __future__ import annotations
 
 import copy
+import dataclasses
 import hashlib
 import json
 import math                              # noqa: F401 - the route step's region may
@@ -60,6 +61,7 @@ from dataclasses import dataclass, field
 
 from . import arms as armsmod
 from . import avail as availmod
+from . import cells
 from . import compiled as compiledmod
 from . import compose, connect, design, expand, fkp, placer, rates, rekey, route, snapshot
 from . import settingwords as wordsmod
@@ -861,15 +863,15 @@ def _pinned_routes(flat, new, prev, cat):
     if rekind:
         view = view_of(same)
     try:
-        old = route.jobs(flat, view, cat) if view.insts else {}
+        old = stepsmod.route_jobs(flat, view, cat) if view.insts else {}
     except Exception:                    # noqa: BLE001 - a swapped module's ports, unreadable
         same = set()
         view = view_of(same)
         try:
-            old = route.jobs(flat, view, cat) if view.insts else {}
+            old = stepsmod.route_jobs(flat, view, cat) if view.insts else {}
         except Exception:                # noqa: BLE001 - the old layout unreadable: laid again
             old = {}
-    now = route.jobs(flat, new, cat)
+    now = stepsmod.route_jobs(flat, new, cat)
     # 67-router-keep R2 (fk-s3 seed v2, 11-12): both job sets read a sealed module's port tiles
     # from the new source, so a port that moved (ann.crude @w8 -> @w13) looked where it was, and
     # crude_d stood "kept: its carriers are already laid" while it ended at the old tile. The
@@ -877,7 +879,7 @@ def _pinned_routes(flat, new, prev, cat):
     moved_ports = _moved_ports(prev, new)
     taken = set()
     for e in new.entities.values():
-        taken |= fkp.tiles_of(cat, e)
+        taken |= new.cells(cat, e)
     # 5.0.24 (exp10, 12-09): a module sealed now claims its frame, and the routes laid across it
     # while it was unsized (c2c|c2o through CoalField) left its own belt no way inside: "cannot
     # reach", unrouted or not. Their carriers inside the frame go, and the router mends the hole
@@ -917,18 +919,35 @@ def _pinned_routes(flat, new, prev, cat):
             continue
         tiles = set()
         for e in ents:
-            tiles |= fkp.tiles_of(cat, e)
+            tiles |= prev.cells(cat, e)
         if tiles & taken and now[net].fluid:
             again[net] = "the new layout takes some of its tiles"
             continue
-        ents = [e for e in ents if not fkp.tiles_of(cat, e) & taken]
+        ents = [e for e in ents if not prev.cells(cat, e) & taken]
         if not ents:
             again[net] = "the new layout takes all of its tiles"
             continue
         for e in ents:
-            taken |= fkp.tiles_of(cat, e)
-        pinned[net] = [fkp.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs)) for e in ents]
+            taken |= prev.cells(cat, e)
+        pinned[net] = [_own_copy(e) for e in ents]
     return pinned, again
+
+
+def _own_copy(e):
+    """An entity with settings of its own (a copy the route step may change), where it stands."""
+    return dataclasses.replace(e, attrs=dict(e.attrs))
+
+
+def _cells(cat, e):
+    """The cells of an entity of another record of the factory's frame (a net file's, the
+    committed layout's), read in its own node."""
+    return fkp.cells_of(cat, e, e.node)
+
+
+def _as_own(lay, e):
+    """An entity of another record of the factory's frame, as ``lay``'s own: the same cell and
+    direction, in ``lay``'s node."""
+    return e if e.node is lay.node else lay.entity(*e.row(e.node))
 
 
 def _with_last_routes(ctx, factory, flat, lay, pinned, again, used=None):
@@ -962,14 +981,14 @@ def _with_last_routes(ctx, factory, flat, lay, pinned, again, used=None):
     taken = set()
     for ents in more.values():
         for e in ents:
-            taken |= fkp.tiles_of(ctx.cat, e)
+            taken |= _cells(ctx.cat, e)
     out = dict(more)
     if used is not None:
         used.update(more)
     for net, ents in pinned.items():
         if net in out:
             continue
-        ents = [e for e in ents if not fkp.tiles_of(ctx.cat, e) & taken]
+        ents = [e for e in ents if not _cells(ctx.cat, e) & taken]
         if ents:
             out[net] = ents
     again = {n: w for n, w in {**again, **why}.items() if n not in out}
@@ -1009,14 +1028,14 @@ def _held_nets(ctx, flat, lay, recs):
     if not held:
         return lay, {}, []
     lay = lay.copy()
-    taken = {t for e in lay.entities.values() for t in fkp.tiles_of(ctx.cat, e)}
+    taken = {t for e in lay.entities.values() for t in lay.cells(ctx.cat, e)}
     out, lines = {}, []
     for net, ents in sorted(held.items()):
-        mine = [e for e in ents if e.key not in lay.entities
-                and not fkp.tiles_of(ctx.cat, e) & taken]
+        mine = [_as_own(lay, e) for e in ents if e.key not in lay.entities
+                and not _cells(ctx.cat, e) & taken]
         for e in mine:
             lay.entities[e.key] = e
-            taken |= fkp.tiles_of(ctx.cat, e)
+            taken |= lay.cells(ctx.cat, e)
         out[net] = mine
         if recs[net]["status"] == "manual":
             lines.append(f"manual {net}: {len(mine)} carriers of its net file stand as you "
@@ -1180,7 +1199,7 @@ def _module_pinned(flat, prev, cat, path):
     for net, ents in sorted(by_net.items()):
         if net in scope:
             continue
-        pinned[net] = [fkp.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs)) for e in ents]
+        pinned[net] = [_own_copy(e) for e in ents]
     for net in sorted(scope):
         again[net] = f"in {path}'s scope (route --module)"
     return pinned, again
@@ -1194,7 +1213,7 @@ def _one_inserter(ctx, factory, flat, lay):
              if flat.nets[n].sushi and not flat.nets[n].limited}
     if not sushi:
         return []
-    clear = connect.one_inserter(lay, ctx.cat, sushi)
+    clear = stepsmod.one_inserter(lay, ctx.cat, sushi)
     where = {f"{factory} net {n}" for n in clear}
     ctx.checks = [(s, c) for s, c in ctx.checks if not (c.code == "CLOG" and c.where in where)]
     return [f"  one hand  {n}: one inserter from its source straight into each sink, which takes "
@@ -1249,7 +1268,6 @@ def _source_keep_out(ctx, factory, size):
     if key in cache:
         return cache[key]
     from . import footprint as fpmod
-    from .frame import Frame
     sf, flat = ctx.surface, ctx.flats.get(factory)
     wants = [("surface file", e, n) for e, n in (getattr(sf, "keep_outs", ()) or ())]
     wants += [(f"{factory}.fk", e, n) for e, n in (getattr(flat, "keep_outs", ()) or ())]
@@ -1271,7 +1289,7 @@ def _source_keep_out(ctx, factory, size):
                      f"{factory}'s frame")
         got |= mine
     for c in claims:
-        mine = _to_factory(ctx, factory, size, Frame.from_box(c.x0, c.y0, c.x1, c.y1))
+        mine = _to_factory(ctx, factory, size, cells.box_cells((c.x0, c.y0, c.x1, c.y1)))
         got |= mine
         lines.append(f"claim {c.name} ({c.x0},{c.y0} {c.x1},{c.y1}): kept clear"
                      + (f" ({c.reason})" if c.reason else ""))
@@ -1356,14 +1374,15 @@ def _off_footprint(ctx, factory, flat, lay, pinned, regions):
     kept = _source_keep_out(ctx, factory, lay.size)
     if not pinned or not (kept or regions):
         return {}
-    js = route.jobs(flat, lay, ctx.cat)
-    region_of = route._region_ground(flat, js, regions) if regions else (lambda net: frozenset())
+    js = stepsmod.route_jobs(flat, lay, ctx.cat)
+    region_of = stepsmod.region_ground(flat, js, regions) if regions else (
+        lambda net: frozenset())
     out = {}
     for net, ents in pinned.items():
         tiles = set()
         for e in ents:
             if ctx.cat.has_entity(e.name):
-                tiles |= fkp.tiles_of(ctx.cat, e)
+                tiles |= _cells(ctx.cat, e)
         if net in js:
             tiles -= {tuple(t) for t in js[net].ends()}     # its own ends are never kept off
         if tiles & kept:
@@ -1642,13 +1661,13 @@ def s_route(ctx, args):
         if kept_src:
             # a net's own ends are never kept off (a row's out belt ends on one): the source's
             # keep-out leaves them to the router, as a route footprint does; the terrain stays
-            ends_all = {tuple(t) for j in route.jobs(flat, lay, ctx.cat).values()
+            ends_all = {tuple(t) for j in stepsmod.route_jobs(flat, lay, ctx.cat).values()
                         for t in j.ends()}
             blocked = blocked - ((kept_src - _terrain_blocked(ctx, factory, lay.size))
                                  & ends_all)
             under = sorted({e.key.split("/")[0] for e in lay.entities.values()
                             if not e.key.startswith("~") and ctx.cat.has_entity(e.name)
-                            and fkp.tiles_of(ctx.cat, e) & kept_src}, key=fkp.natural_key)
+                            and lay.cells(ctx.cat, e) & kept_src}, key=fkp.natural_key)
             if under:
                 lines.append(f"{factory}: keep-out: instances you placed stand on it ("
                              f"{', '.join(under[:8])}{' ...' if len(under) > 8 else ''}); they "
@@ -1689,7 +1708,7 @@ def s_route(ctx, args):
                 continue
             have = route_seeds.setdefault(net, [])
             if all(s.key != e.key for s in have):
-                have.append(fkp.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs)))
+                have.append(_own_copy(e))
         memo = {n: {"key": r["key"], "why": r["why"]} for n, r in recs.items()
                 if r["status"] == "unrouted" and r["key"]}
         design.write_base(ctx.out, factory, lay)
@@ -1748,7 +1767,7 @@ def s_route(ctx, args):
             if apart is None:
                 # the whole layout's judge (a held net inside a sealed unit is counted kept by
                 # the unit's own pass whatever it joins)
-                rep = connect.connect(r.layout, ctx.cat, connect.endpoints(flat))
+                rep = stepsmod.connect_layout(r.layout, ctx.cat, connect.endpoints(flat))
                 apart = {n for n, x in rep.nets.items() if x.status != "connected"}
             if net not in apart:
                 continue
@@ -1806,7 +1825,7 @@ def s_route(ctx, args):
         if r.kept:
             from . import lanes as lanesmod
             pe = expand.port_edges(flat, r.layout, ctx.cat) if flat.ports else None
-            for (n, end, role), (node, extra, _via) in sorted(lanesmod.foreign_ends(
+            for (n, end, role), (node, extra, _via) in sorted(stepsmod.foreign_ends(
                     r.layout, ctx.cat, flat, pe).items()):
                 e = r.layout.entities.get(node[0])
                 own = e.owner[1:] if e is not None and e.owner.startswith("~") else None
@@ -1884,7 +1903,7 @@ def s_route(ctx, args):
         lines += _compiled_lines(factory, r)
         _write_units(ctx, factory, r)
         r.layout, rehanded = _rehand(r.layout, ctx.cat, hand)
-        dnp = route.tag_dnp(flat, r.layout, ctx.cat)
+        dnp = stepsmod.tag_dnp(flat, r.layout, ctx.cat)
         again.update(r.again)
         ctx.layouts[factory] = r.layout
         lines.append(f"{factory}: {len(set(r.routed) - through)} routed, {len(r.kept)} kept"
@@ -2035,8 +2054,8 @@ def _level_lines(factory, flat, lay, r, cat):
             inst = flat.insts.get(u)
             name = (inst.module or inst.kind) if inst is not None else u
             try:
-                x0, y0, x1, y1 = expand.frame_shape_of(flat, lay, u, cat).box
-                frame = f"{x1 - x0}x{y1 - y0}"
+                w, h = cells.box_size(expand.frame_shape_of(flat, lay, u, cat).cell_box)
+                frame = f"{w}x{h}"
             except Exception:            # noqa: BLE001 - a frame the layout lost says so
                 frame = "?"
             where = f"{u} ({name})"
@@ -2110,11 +2129,9 @@ def _compiled_dirs(ctx, lab):
 
 
 def _area(spec):
-    """``route --area X0,Y0,X1,Y1``, its first and last cells -> the tile box (x0, y0, x1 + 1,
-    y1 + 1)."""
-    from . import cells
+    """``route --area X0,Y0,X1,Y1`` -> the box, its first and last cells."""
     try:
-        return cells.half_open(cells.area(spec))
+        return cells.area(spec)
     except ValueError as exc:
         raise FlowError(f"route --area: {exc}") from None
 
@@ -2183,21 +2200,21 @@ def _keep_standing(ctx, factory, lay, old, pinned, again, held, changed=(), stal
     new or ``changed`` (stale, a new kind) is laid with that instance's insides. ``stale`` (a
     dict) gets {net: why} of each: the router judges its route faulty for that reason. -> report
     lines."""
-    taken = {t for e in lay.entities.values() for t in fkp.tiles_of(ctx.cat, e)}
+    taken = {t for e in lay.entities.values() for t in lay.cells(ctx.cat, e)}
     for ents in pinned.values():
         for e in ents:
-            taken |= fkp.tiles_of(ctx.cat, e)
+            taken |= _cells(ctx.cat, e)
     kept = {}
     for net in sorted(again):
         why = again[net]
         if net in held or why.startswith("unrouted by you") or net not in old \
                 or _inside(net, changed):
             continue
-        ents = [e for e in old[net] if not fkp.tiles_of(ctx.cat, e) & taken]
+        ents = [e for e in old[net] if not _cells(ctx.cat, e) & taken]
         if not ents:
             continue
         for e in ents:
-            taken |= fkp.tiles_of(ctx.cat, e)
+            taken |= _cells(ctx.cat, e)
         pinned[net] = ents
         kept[net] = why
     for net in kept:
@@ -2244,17 +2261,14 @@ def _old_routes(ctx, factory, recs):
     for net, rec in recs.items():
         if rec["status"] in ("routed", "kept", "patched", "held") and rec["ents"]:
             out[net] = list(rec["ents"])
-    return {n: [fkp.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs)) for e in ents]
-            for n, ents in out.items()}
+    return {n: [_own_copy(e) for e in ents] for n, ents in out.items()}
 
 
 def _nets_in_area(ctx, flat, lay, old, area):
     """The nets with a carrier of their standing route, or a machine at one of their ends, on a
     tile of ``area``."""
-    x0, y0, x1, y1 = area
-
     def hit(e):
-        return any(x0 <= x < x1 and y0 <= y < y1 for x, y in fkp.tiles_of(ctx.cat, e))
+        return any(cells.in_box(area, t) for t in _cells(ctx.cat, e))
     out = {n for n, ents in old.items() if any(hit(e) for e in ents)}
     for name, net in flat.nets.items():
         for key, _item in list(net.drivers) + list(net.consumers):
@@ -2292,13 +2306,13 @@ def _keep_failed(ctx, r, old):
         ents = old.get(net)
         if not ents or net in have:
             continue
-        taken = {t for e in lay.entities.values() for t in fkp.tiles_of(ctx.cat, e)}
-        if any(fkp.tiles_of(ctx.cat, e) & taken or e.key in lay.entities for e in ents):
+        taken = {t for e in lay.entities.values() for t in lay.cells(ctx.cat, e)}
+        if any(_cells(ctx.cat, e) & taken or e.key in lay.entities for e in ents):
             continue
         if not back:
             lay = lay.copy()
         for e in ents:
-            lay.entities[e.key] = e
+            lay.entities[e.key] = _as_own(lay, e)
         back[net] = len(ents)
     return lay, back
 
@@ -2318,15 +2332,15 @@ def _route_try(ctx, spec):
         now = design.layout(ctx.out, factory) or lay
         ctx.layouts[factory] = now
         t0 = time.monotonic()
-        got, how = route.try_route(ctx.flats[factory], now, ctx.cat, a, b,
-                                   blocked=_frame_blocked(ctx, factory, now.size))
+        got, how = stepsmod.try_route(ctx.flats[factory], now, ctx.cat, a, b,
+                                      blocked=_frame_blocked(ctx, factory, now.size))
         took = f"{time.monotonic() - t0:.1f} s"
         where = f"{a[0]},{a[1]} -> {b[0]},{b[1]}"
         if got is None:
             lines.append(f"{factory}: try {where}: no belt: {how} ({took})")
             continue
         lines.append(f"{factory}: try {where}: {len(got)} carriers, {how} ({took}); nothing laid")
-        lines += [f"  {e.name} {e.x:g},{e.y:g} {fkp.DIRS[e.dir]}" for e in got]
+        lines += ["  {} {},{} {}".format(e.name, *now.xy(e), fkp.DIRS[now.dir(e)]) for e in got]
     return lines, []
 
 
@@ -2368,7 +2382,7 @@ def _rehand(lay, cat, hand):
             continue
         if availmod.buildable(e.name) or not availmod.buildable(hand):
             continue
-        out[key] = fkp.Entity(e.key, hand, e.x, e.y, e.dir, dict(e.attrs))
+        out[key] = dataclasses.replace(e, name=hand, attrs=dict(e.attrs))
         n += 1
     if not n:
         return lay, 0
@@ -2556,12 +2570,13 @@ def _over_stock(ctx, step, kind, why):
 
 
 def _map_at(ctx, factory, lay, x, y):
-    """`` (map X,Y)`` of a point in ``factory``'s frame, or '' off a surface."""
+    """`` (map X,Y)`` of a cell of ``factory``'s frame, the surface cell it lands on, or '' off
+    a surface."""
     p = ctx.surface.places.get(factory) if ctx.surface is not None else None
     if p is None:
         return ""
-    mx, my, _d = compose.turn(float(x), float(y), None, p.rot, compose.plot_frame(p))
-    return f" (map {fkp.fmt(mx + p.x)},{fkp.fmt(my + p.y)})"
+    mx, my = terrainmod.from_frame((x, y), p, terrainmod.frame_size(p))
+    return f" (map {mx},{my})"
 
 
 def _why_poles(ctx, factory, lay, o):
@@ -2576,12 +2591,21 @@ def _why_ports(ctx, factory, lay, o):
     r = robots._radius(cat, o.item, "logistic_radius") if cat.has_entity(o.item) else 0
     ports = [e for e in lay.entities.values() if cat.has_entity(e.name)
              and cat.kind(e.name) == "roboport" and not (e.attrs or {}).get("dnp")]
-    sq = [(e.key, float(e.x), float(e.y), robots._radius(cat, e.name, "logistic_radius"))
-          for e in ports]
+    # reach is worked in doubled whole numbers: an entity's middle (``cells.centre2``) against
+    # a roboport's, and a radius twice over
+    def mid2(e):
+        return cells.centre2(lay.xy(e), cat.size(e.name), lay.dir(e))
+
+    def inside2(c, x2, y2, r2):
+        cx2, cy2 = mid2(c)
+        return abs(cx2 - x2) <= r2 and abs(cy2 - y2) <= r2
+    sq = [(e.key, *mid2(e), 2 * robots._radius(cat, e.name, "logistic_radius")) for e in ports]
     near = robots.served(ctx.surface.places if ctx.surface is not None else {},
                          _infra(ctx) if ctx.surface is not None and not ctx.surface.free else (),
                          ctx.layouts, factory, cat)
-    sq += [(None, float(x), float(y), float(rr)) for x, y, rr in near]
+    # ``robots.served``: (x, y, radius), a roboport's middle in the factory's frame (a
+    # roboport's sides are even, so its middle is a corner of cells: whole numbers)
+    sq += [(None, 2 * x, 2 * y, 2 * rr) for x, y, rr in near]
     # the gates the step covered: the circuits are laid after it, so the source says (as there)
     gates = stepsmod._gates(ctx.flats.get(factory), lay, cat,
                             _Blocked(ctx).get(factory, frozenset()))
@@ -2594,14 +2618,14 @@ def _why_ports(ctx, factory, lay, o):
     for key in o.laid:
         e = lay.entities[key]
         mine = [c for c in chests
-                if robots._inside(float(c.x), float(c.y), float(e.x), float(e.y), r)
-                and not any(robots._inside(float(c.x), float(c.y), x, y, rr)
-                            for k, x, y, rr in sq if k != key)]
+                if inside2(c, *mid2(e), 2 * r)
+                and not any(inside2(c, x2, y2, rr2) for k, x2, y2, rr2 in sq if k != key)]
         if mine:
             c = mine[0]
+            cx, cy = lay.xy(c)
             what = "the logistic= gate" if c.name not in robots.LOGISTIC_CHESTS else c.name
-            out.append(f"{key} added for {what} {c.key} at {fkp.fmt(c.x)},{fkp.fmt(c.y)}"
-                       f"{_map_at(ctx, factory, lay, c.x, c.y)} outside every other logistic area"
+            out.append(f"{key} added for {what} {c.key} at {cx},{cy}"
+                       f"{_map_at(ctx, factory, lay, cx, cy)} outside every other logistic area"
                        + (f", and {len(mine) - 1} more" if len(mine) > 1 else ""))
         else:
             out.append(f"{key} reaches no chest another roboport misses")
@@ -2700,9 +2724,9 @@ def _to_build_entities(ctx):
     es = [e for e in ctx.composed.entities.values() if not e.attrs.get("dnp")]
     if ctx.last_diff is None:
         return es
-    todo = {(v.name, float(v.x), float(v.y)) for v in ctx.last_diff.verdicts
+    todo = {(v.name, v.x, v.y) for v in ctx.last_diff.verdicts
             if v.verdict.split()[0] in ("not-placed", "ghost", "other-entity")}
-    return [e for e in es if (e.name, float(e.x), float(e.y)) in todo]
+    return [e for e in es if (e.name, e.x, e.y) in todo]
 
 
 def _bom_live(ctx):
@@ -3070,32 +3094,37 @@ def _unreached(ctx, r, rep, batch=80):
     if not lay:
         return None
     far = []
+
+    def mid2(v):
+        return cells.centre2((v.x, v.y), ctx.cat.size(v.name), v.d)
     try:
         for i in range(0, len(lay), batch):
             part = lay[i:i + batch]
+            # the game boundary: the Lua read takes each entity's game position
+            at = [ctx.cat.centre_of(v.name, (v.x, v.y), v.d) for v in part]
             got = json.loads(r.lua(link.lua_unreached(ctx.surface.name, _force(ctx),
-                                                      [(v.x, v.y) for v in part])).strip() or "[]")
+                                                      at)).strip() or "[]")
             far += [part[int(k) - 1] for k in (got if isinstance(got, list) else [])]
     except (ValueError, OSError, link.LinkError):
         return None
     # a roboport the paste lays where robots reach covers its own area once built (its poles
     # come with it), and so on outward; one that stands without power covers nothing (the
     # deadlock), and the read above already left it out
-    reach = []
+    reach = []                  # (a roboport's middle, its radius), in doubled whole numbers
     grew = True
     while grew and far:
         grew = False
         for v in [v for v in lay if v not in far and ctx.cat.kind(v.name) == "roboport"
-                  and (v.x, v.y) not in {(x, y) for x, y, _r in reach}]:
+                  and mid2(v) not in {(x, y) for x, y, _r in reach}]:
             row = ctx.cat.entity(v.name) if ctx.cat.has_entity(v.name) else {}
-            reach.append((v.x, v.y, float(row.get("construction_radius") or 0)))
+            reach.append((*mid2(v), 2 * float(row.get("construction_radius") or 0)))
             grew = True
-        far = [v for v in far if not any(abs(v.x - x) <= d and abs(v.y - y) <= d
+        far = [v for v in far if not any(abs(mid2(v)[0] - x) <= d and abs(mid2(v)[1] - y) <= d
                                          for x, y, d in reach)]
     if not far:
         return None
     bridge = [v for v in far if (v.key or "").split(":", 1)[-1].startswith("bridge/")]
-    shown = ", ".join(f"{v.name} {fkp.fmt(v.x)},{fkp.fmt(v.y)}" for v in far[:4])
+    shown = ", ".join(f"{v.name} {v.x},{v.y}" for v in far[:4])
     msg = (f"{len(far)} of the {len(lay)} entities the paste lays stand where no powered "
            f"roboport's construction area reaches ({shown}{' ...' if len(far) > 4 else ''}): "
            "robots never build them until a powered roboport reaches them")

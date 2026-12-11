@@ -67,15 +67,17 @@ def layouts(cases, routers, cat):
 
 
 def _free_spots(rows, cat, box):
-    """Substation + energy interface spots (each 2 x 2, side by side) on a grid over ``box``, on
-    tiles no row takes."""
+    """Substation + energy interface spots (each 2 x 2, side by side) on a grid over ``box``
+    (its first and last cells), on cells no row takes. ``rows`` are codec rows, at their game
+    positions. A spot is the first cell of its 4 x 2 block."""
     taken = set()
     for r in rows:
-        taken |= set(cat.tiles(r["name"], float(r["x"]), float(r["y"]), r["direction"] or 0))
+        d = r["direction"]
+        taken |= cat.cells(r["name"], cat.origin_of(r["name"], r["x"], r["y"], d), d)
     x0, y0, x1, y1 = box
     spots = []
-    for cy in range(y0 + 6, y1 + 6, 14):
-        for cx in range(x0 + 6, x1 + 6, 14):
+    for cy in range(y0 + 6, y1 + 7, 14):
+        for cx in range(x0 + 6, x1 + 7, 14):
             best = None
             for dy in range(-5, 6):
                 for dx in range(-5, 6):
@@ -90,14 +92,19 @@ def _free_spots(rows, cat, box):
     return spots
 
 
-def lua_power(spots):
+def lua_power(spots, cat):
+    """The Lua that stands an energy interface on the first two columns of each spot and a
+    substation on the last two, each at its game position."""
     lines = [f"local s, f = game.get_surface('{SURFACE}'), game.forces['{FORCE}'] local n = 0"]
     for x, y in spots:
+        # a 2 x 2 over cells (x, y)..(x + 1, y + 1) has its origin at (x + 1, y + 1)
+        ix, iy = cat.centre_of("electric-energy-interface", (x + 1, y + 1))
+        sx, sy = cat.centre_of("substation", (x + 3, y + 1))
         lines.append(
             f"do local e = s.create_entity{{name = 'electric-energy-interface', position = "
-            f"{{{x + 1}, {y + 1}}}, force = f}} if e then e.electric_buffer_size = 1e10 "
+            f"{{{ix:g}, {iy:g}}}, force = f}} if e then e.electric_buffer_size = 1e10 "
             f"e.power_production = 1e8 e.energy = 1e10 n = n + 1 end "
-            f"s.create_entity{{name = 'substation', position = {{{x + 3}, {y + 1}}}, force = f}} end")
+            f"s.create_entity{{name = 'substation', position = {{{sx:g}, {sy:g}}}, force = f}} end")
     lines.append("rcon.print(n)")
     return "\n".join(lines)
 
@@ -117,11 +124,11 @@ def build(r, cat, plan):
         at = _anchor(moved, cat)
         bp = codec.blueprint(moved, label=f"hourglass {name} {router}")
         got = r.lua(link.lua_paste(SURFACE, FORCE, bp, at)).strip()
-        area = scope_area(moved, cat, margin=2)
-        rev = r.lua(link.lua_revive(SURFACE, area)).split()
-        box = tuple(int(v) for v in scope_area(moved, cat, margin=4))
-        spots = _free_spots(moved, cat, box)
-        n = r.lua(lua_power(spots)).strip()
+        box = scope_area(moved, cat, margin=2)
+        rev = r.lua(link.lua_revive(SURFACE, box)).split()
+        area = link.game_area(box)                 # the game's area over those cells
+        spots = _free_spots(moved, cat, scope_area(moved, cat, margin=4))
+        n = r.lua(lua_power(spots, cat)).strip()
         units = json.loads(r.lua(
             f"local s = game.get_surface('{SURFACE}') local o = {{}} "
             f"for _, e in pairs(s.find_entities_filtered{{area = {{{{{area[0]}, {area[1]}}}, "

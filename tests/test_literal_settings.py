@@ -41,7 +41,7 @@ class LiteralSettingsTest(unittest.TestCase):
         self.assertEqual((flt["name"], flt["count"], flt["comparator"]),
                          ("logistic-robot", 50, "="))
         hand = [e for e in out if e.name == "fast-inserter"][0]
-        self.assertEqual(hand.dir, 12)
+        self.assertEqual(hand.d(hand.node), 12)
         self.assertEqual(size, (2, 1))
 
     def test_a_listed_entity_sets_its_recipe(self):

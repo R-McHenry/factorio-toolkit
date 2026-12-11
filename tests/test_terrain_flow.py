@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import connect, cover, fkp, flow, route, terrain
+from fkcore import centres, connect, cover, fkp, flow, route, terrain
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate_file
 from tests.test_nauvis import CHAIN, GAME as NAUVIS, SOURCES as NAUVIS_SOURCES
@@ -52,7 +52,7 @@ def fixture():
     cliffs = [terrain.Cliff("cliff", 61.0, c + 0.5, "south-to-north", (60.0, c - 1.5, 62.0, c + 2.5))
               for c in range(1, 50, 4)]
     trees = {"tree-01": {"type": "tree", "at": [(50.5, 10.5), (51.5, 30.5)]}}
-    return terrain.Terrain("nauvis", (-10, -10, 110, 90), 1, {"iron-ore": ore}, water,
+    return terrain.Terrain("nauvis", (-10, -10, 109, 89), 1, {"iron-ore": ore}, water,
                            frozenset(), cliffs, trees)
 
 
@@ -87,19 +87,19 @@ class TerrainFlowTest(unittest.TestCase):
                          [("floorplan", "NO_POWER")], [str(c) for _s, c in ctx.checks])
         lay = ctx.layouts["iron"]
         blocked = self.t.blocked
-        on = {k for k, e in lay.entities.items() if fkp.tiles_of(CAT, e) & blocked}
+        on = {k for k, e in lay.entities.items() if lay.cells(CAT, e) & blocked}
         self.assertEqual(on, set())
         poles = [e for e in lay.entities.values() if e.name == "medium-electric-pole"]
         self.assertTrue(poles)
         flat = elaborate_file(os.path.join(self.dir, "iron.fk"), CAT)
-        rep = connect.connect(lay, CAT, connect.endpoints(flat))
+        rep = connect.connect(centres.enter(lay, CAT), CAT, connect.endpoints(flat))
         self.assertEqual({n: r.status for n, r in rep.nets.items()},
                          {"fuel": "connected", "ore_": "connected", "plates": "connected"})
         # the plate route passes north of the lake and tunnels under the 2-wide cliff wall (an
         # underground pair may span blocked ground, as in the game); the poles wire over it
         plates = [e for k, e in lay.entities.items() if k.startswith("~plates/")]
-        self.assertTrue(any(30 <= e.x < 45 and e.y < 25 for e in plates))
-        ugs = sorted((e.x, e.attrs["ug"]) for e in plates if e.name == "underground-belt")
+        self.assertTrue(any(30 <= lay.xy(e)[0] < 45 and lay.xy(e)[1] < 25 for e in plates))
+        ugs = sorted((lay.xy(e)[0], e.attrs["ug"]) for e in plates if e.name == "underground-belt")
         self.assertTrue(any(a[1] == "in" and b[1] == "out" and a[0] < 60 and b[0] > 62
                             for a, b in zip(ugs, ugs[1:])), ugs)
         self.assertIn("1 wire component", self.read("cover_power.txt"))
@@ -126,16 +126,16 @@ class TerrainFlowTest(unittest.TestCase):
                         if k.startswith("~plates/") and e.name == "transport-belt"),
                        key=lambda e: fkp.natural_key(e.key))
         mid = belts[len(belts) // 2]
-        rock = frozenset(fkp.tiles_of(CAT, mid))
+        rock = frozenset(ctx.layouts["iron"].cells(CAT, mid))
         import dataclasses
         terrain.save(dataclasses.replace(self.t, entities=self.t.entities | rock, entities_read={
-            "tick": 1, "area": [-10, -10, 110, 90], "count": 1, "names": {"roboport": 1}}),
+            "tick": 1, "area": [-10, -10, 109, 89], "count": 1, "names": {"roboport": 1}}),
                      os.path.join(self.dir, "map.terrain.json"))
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
         lay = ctx.layouts["iron"]
         self.assertFalse({k for k, e in lay.entities.items()
-                          if k.startswith("~") and fkp.tiles_of(CAT, e) & rock})
+                          if k.startswith("~") and lay.cells(CAT, e) & rock})
         self.assertIn("patched   plates:", self.read("route.txt"))   # main kept b42 on it
 
     def test_without_the_terrain_the_plate_route_crosses_it(self):
@@ -143,11 +143,12 @@ class TerrainFlowTest(unittest.TestCase):
         code, ctx = self.build()
         lay = fkp.load(os.path.join(self.dir, "out", "place", "iron.fkp"))
         flat = elaborate_file(os.path.join(self.dir, "iron.fk"), CAT)
-        blind = route.route_layout(flat, lay, CAT)
+        # the router holds game centres: its layout goes in and comes out through centres.py
+        blind = centres.leave(route.route_layout(flat, centres.enter(lay, CAT), CAT).layout, CAT)
         used = set()
-        for k, e in blind.layout.entities.items():
+        for k, e in blind.entities.items():
             if k.startswith("~"):
-                used |= fkp.tiles_of(CAT, e)
+                used |= blind.cells(CAT, e)
         self.assertTrue(used & self.t.blocked)
 
     def test_on_terrain_fires_on_a_bad_placement_and_never_stops_the_flow(self):
@@ -167,7 +168,7 @@ class TerrainFlowTest(unittest.TestCase):
     def test_ground_the_terrain_has_not_read_is_named(self):
         # 2.1.19 (the live run, ~4245k): the terrain stopped at x480 and cu2p ran on over cliffs
         t = self.t
-        t.area = (-10, -10, 70, 90)                           # the chest at 72,46 is past it
+        t.area = (-10, -10, 69, 89)                           # the chest at 72,46 is past it
         terrain.save(t, os.path.join(self.dir, "map.terrain.json"))
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
@@ -188,7 +189,7 @@ class TerrainFlowTest(unittest.TestCase):
             on = [c.msg for _s, c in ctx.checks if c.code == "on-water-or-cliff"]
             self.assertEqual(on, [])
             if dry:
-                self.assertEqual(off, ["offshore-pump at 50.5,40.5: 6 of the 6 tiles it pumps "
+                self.assertEqual(off, ["offshore-pump at 50,40: 6 of the 6 tiles it pumps "
                                        "from are not water (first 48,39): it gives no water"])
             else:
                 self.assertEqual(off, [])
@@ -215,7 +216,7 @@ class BridgeTest(unittest.TestCase):
         with open(os.path.join(folder, "nauvis.fkp"), "w", newline="\n") as fh:
             fh.write(CHAIN)
         if water is not None:
-            terrain.save(terrain.Terrain("nauvis", (-60, -60, 100, 100), 1, water=frozenset(water)),
+            terrain.save(terrain.Terrain("nauvis", (-60, -60, 99, 99), 1, water=frozenset(water)),
                          os.path.join(folder, "map.terrain.json"))
             for name, old, new in (("nauvis.surface", "terrain  none", "terrain  map"),
                                    ("nauvis.build.fkb", "read_terrain    none",

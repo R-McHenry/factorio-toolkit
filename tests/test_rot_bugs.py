@@ -3,14 +3,14 @@ through ``fkcore.frames``: one small test each.
 
 - Rule 4: beacons under a turned module were dropped (their place needed a fragment before the
   nets were resolved, and the error was swallowed).
-- Rule 5: ``expand._unturn`` was not the inverse of ``compose.turn`` for a frame that isn't
-  square, at rot 1 and 3.
+- Rule 5: ``expand._unturn2`` (then ``_unturn``) was not the inverse of ``compose.turn`` for a
+  frame that isn't square, at rot 1 and 3.
 - Rule 6: a combinator (1x2, no direction) in a quarter-turned module had its centre turned but
   not its size, and the build stopped.
 """
 import unittest
 
-from fkcore import expand, fkp, lang
+from fkcore import compose, expand, lang
 from fkcore.catalog import Catalog
 from fkcore.compose import turn
 from fkcore.elaborate import elaborate
@@ -29,10 +29,13 @@ class UnturnTest(unittest.TestCase):
             for rot in range(4):
                 for x in range(w):
                     for y in range(h):
-                        cx, cy = x + 0.5, y + 0.5
-                        tx, ty, _d = turn(cx, cy, None, rot, (w, h))
-                        self.assertEqual(expand._unturn(tx, ty, (w, h), rot), (cx, cy),
-                                         f"tile {x},{y} of {w}x{h} at rot {rot}")
+                        # the cell's middle in doubled integers (cells.centre2)
+                        cx2, cy2 = 2 * x + 1, 2 * y + 1
+                        tx, ty, _d = turn(cx2, cy2, None, rot, (2 * w, 2 * h))
+                        self.assertEqual(expand._unturn2(tx, ty, (w, h), rot), (cx2, cy2),
+                                         f"cell {x},{y} of {w}x{h} at rot {rot}")
+                        self.assertEqual(compose.unturn_cell(
+                            *compose.turn_cell(x, y, rot, (w, h)), rot, (w, h)), (x, y))
 
 
 class BeaconsTurnedTest(unittest.TestCase):
@@ -67,7 +70,7 @@ m = Latch @(10, 10, rot ROT)
             flat = flat_of(self.SRC.replace("ROT", str(rot)))
             lay, _notes = expand.expand_factory(flat, CAT)
             d = lay.entities["m/d/m0"]
-            tiles = fkp.tiles_of(CAT, d)          # raises if centre and size disagree
+            tiles = lay.cells(CAT, d)             # turned with its module, 1x2 or 2x1
             xs, ys = {t[0] for t in tiles}, {t[1] for t in tiles}
             self.assertEqual((len(xs), len(ys)), (2, 1) if rot % 2 else (1, 2), f"rot {rot}")
 

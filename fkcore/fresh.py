@@ -13,16 +13,16 @@ whose output slot is full of the old product): an assembling machine whose outpu
 recipe no longer makes, and a chest its machines' inserters fill that holds what none of them
 makes now (``link.lua_stale_crafters``). Robots carry them and what they hold to storage, nothing
 is moved or created by script, and the next ``fk build`` lays them again (they are ``not-placed`` by
-then). They are found by name and position, in batches that fit one RCON command. Keeping the
-wrong items out in the first place is the game's job (an inserter's filter or condition), not
-this one's.
+then). They are found by name and game position, in batches that fit one RCON command; the
+report names each by its cell. Keeping the wrong items out in the first place is the game's job
+(an inserter's filter or condition), not this one's.
 """
 from __future__ import annotations
 
 import json
 
 from . import cells
-from . import link, look
+from . import link, look, scene
 from . import surface as surfacemod
 
 __all__ = ["run"]
@@ -37,8 +37,15 @@ def _n(k, word):
     return f"{k} {word}{'' if k == 1 else 's'}"
 
 
+def _cell(cat, name, gx, gy):
+    """A thing a Lua read names at a game position -> its cell (``scene.cell_of_thing``): the
+    hands and crafters read here are square, so their direction doesn't move it."""
+    return scene.cell_of_thing(cat, name, gx, gy, None)
+
+
 def run(r, game, cat, area):
-    """Order the stale belts and stuck inserters in ``area`` up; -> the report lines."""
+    """Order the stale belts and stuck inserters in ``area`` (a box, its first and last cells)
+    up; -> the report lines."""
     sf = surfacemod.load_game(game)
     force = sf.force_name
     lk = look.run(r, game, cat, area=area, notify="off", tag="fresh")
@@ -53,12 +60,15 @@ def run(r, game, cat, area):
     except ValueError:
         left = []
     left = left if isinstance(left, list) else []
-    a = cells.area_text(cells.from_half_open(area))
+    a = cells.area_text(area)
     if not stale and not hands and not left:
         return [f"fresh {sf.name} area {a}: no belt, inserter, crafter or chest here holds an item "
                 "it shouldn't"]
-    things = ([(v.name, v.x, v.y) for v in stale] + [(h[0], h[1], h[2]) for h in hands]
-              + [(c[0], c[1], c[2]) for c in left])
+    # each at its game position, as Lua finds it: a verdict's from its origin cell, a read's as
+    # the game gave it
+    things = ([(v.name,) + tuple(cat.centre_of(v.name, (v.x, v.y), getattr(v, "d", None)))
+               for v in stale]
+              + [(h[0], h[1], h[2]) for h in hands] + [(c[0], c[1], c[2]) for c in left])
     ordered = 0
     for i in range(0, len(things), BATCH):
         got = r.lua(link.lua_decon_list(sf.name, force, things[i:i + BATCH])).strip()
@@ -71,11 +81,14 @@ def run(r, game, cat, area):
            f"{_n(crafters, 'crafter')}, {_n(len(left) - crafters, 'chest')}; {', '.join(items)}). "
            "Robots carry them and what they hold to storage; the next fk build lays them fresh"]
     out += [f"  {v}" for v in stale[:SHOWN]]
-    out += [f"  {h[0]} {h[1]},{h[2]} holds {h[3]}, which its machine doesn't use"
+    def at(t):
+        x, y = _cell(cat, t[0], t[1], t[2])
+        return f"{x},{y}"
+    out += [f"  {h[0]} {at(h)} holds {h[3]}, which its machine doesn't use"
             for h in hands[:SHOWN]]
-    out += [(f"  {c[0]} {c[1]},{c[2]} holds {', '.join(c[4])}, which its recipe no longer makes"
+    out += [(f"  {c[0]} {at(c)} holds {', '.join(c[4])}, which its recipe no longer makes"
              if c[3] == "crafter" else
-             f"  {c[0]} {c[1]},{c[2]} holds {', '.join(c[4])}, which none of its machines makes now")
+             f"  {c[0]} {at(c)} holds {', '.join(c[4])}, which none of its machines makes now")
             for c in left[:SHOWN]]
     shown = len(stale[:SHOWN]) + len(hands[:SHOWN]) + len(left[:SHOWN])
     if len(things) > shown:

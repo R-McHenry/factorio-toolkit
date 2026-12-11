@@ -9,7 +9,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import connect, expand, route
+from fkcore import centres, connect, expand, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
@@ -98,7 +98,7 @@ class PortPairTest(unittest.TestCase):
             with self.subTest(case=name):
                 flat = self.flat(name)
                 self.assertEqual(flat.lane_of.get("ore_"), "ore_|fuel")
-                lay, _notes = expand.expand_factory(flat, CAT)
+                lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
                 r = route.route_layout(flat, lay, CAT)
                 self.assertEqual(r.failed, {})
                 rep = connect.connect(r.layout, CAT, connect.endpoints(flat), flat._port_edges)
@@ -138,7 +138,7 @@ net gears items iron-gear-wheel: line.rp_out -> box
         flat = elaborate_file(path, CAT)
         _frag, binding = expand.fragment_of(flat, "line/1", CAT)
         self.assertEqual(binding["rp_out!"], "gears")
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r = route.route_layout(flat, lay, CAT)
         # SPEC J2 (5.0.1, Rory 12-08: "put nets where they go"): the cell's gear assembler stands
         # where its hands reach only the plate lane; 5.0.0 laid it mixed, now the pair fails
@@ -185,7 +185,7 @@ net redc items advanced-circuit: red.r_out -> pu.rp_in
 net out items advanced-circuit: pu.rp_out -> box
 """)
         flat = elaborate_file(path, CAT)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         self.assertEqual({k: j.goal_lane for k, j in route.jobs(flat, lay, CAT).items()
                           if j.goal_lane}, {"redc": {((10, 10), 0): "L"}})
         r = route.route_layout(flat, lay, CAT)
@@ -220,14 +220,15 @@ net feed_u items processing-unit: u -> pu.rp_in
 net done items processing-unit: pu.rp_out -> box
 """)
         flat = elaborate_file(path, CAT)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         ugs = [e for k, e in r.layout.entities.items()
                if k.startswith("~done/") and e.name == "underground-belt"]
         self.assertEqual(len(ugs), 2)
         self.assertEqual(lanes.foreign_ends(r.layout, CAT, flat, flat._port_edges), {})
-        self.assertTrue(steps.judge(flat, r.layout, CAT, steps.asks(flat, CAT)).verdict.complete)
+        self.assertTrue(steps.judge(flat, centres.leave(r.layout, CAT), CAT,
+                                    steps.asks(flat, CAT)).verdict.complete)
 
 
 if __name__ == "__main__":

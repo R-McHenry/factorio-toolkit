@@ -155,13 +155,14 @@ class More(unittest.TestCase):
         o = self.o
         flat, lay = sealed_build("multit", MULTIT)
         p = o.place(lay, at=(320, 32), flat=flat)
-        asks = {"multit/cout": 10, ("multit/pin", "iron-plate"): 0.5,
+        asks = {"multit/cout": 10, ("multit/pin", "iron-plate"): 0.5,    # scan: a rate
                 ("multit/pin", "copper-cable"): 1.5}
         self.assertEqual(o.feed(p, asks=asks)["multit/pin"], "meter 2/s")
         rows = o.measure(p, 3600, asks=asks, warm="settle")
         got = {(r.end, r.item): r.got for r in rows}
         self.assertEqual((got[("multit/pin", "iron-plate")], got[("multit/pin", "copper-cable")],
-                          got[("multit/cout", "electronic-circuit")]), (0.5, 1.5, 0.5))
+                          got[("multit/cout", "electronic-circuit")]),
+                         (0.5, 1.5, 0.5))    # scan: rates
 
     def test_pipe_ends_and_pipe_fed_machine(self):
         """Without the Flat: a pipe joined on one side only ends on the other (``<key>.<side>``),
@@ -201,7 +202,7 @@ class More(unittest.TestCase):
         print("\n" + rows.table())
         got = {(r.end, r.item): r.got for r in rows}
         plates, gears = got[("prodt/a/m0", "iron-plate")], got[("prodt/a/m0", "iron-gear-wheel")]
-        self.assertAlmostEqual(gears / (plates / 2), 1.4, delta=0.02)
+        self.assertAlmostEqual(gears / (plates / 2), 1.4, delta=0.02)    # scan: a rate
         self.assertAlmostEqual(plates, got[("prodt/pin", "iron-plate")], delta=0.05)
         self.assertAlmostEqual(gears, got[("prodt/gout", "iron-gear-wheel")], delta=0.05)
 

@@ -1,8 +1,8 @@
 """fkcore.walk: the net walker, world mode (PLAN-3.0 §3f, 2026-11-01).
 
 What a machine in the game is waiting on, upstream and downstream along its nets, to diagnose a
-starved or blocked line. ``fk walk X,Y`` (a machine there), ``fk walk n7`` (a net), or ``fk walk
-X0,Y0,X1,Y1`` (every net in the area).
+starved or blocked line. ``fk walk X,Y`` (a machine on that cell), ``fk walk n7`` (a net), or
+``fk walk X0,Y0,X1,Y1`` (every net in the area, its first and last cells).
 
 World mode: the graph comes from the entities alone, no design.
 
@@ -12,7 +12,9 @@ World mode: the graph comes from the entities alone, no design.
    amounts; and per prototype seen, its type and size, so a name the catalog lacks (Space Age,
    a mod) still makes a node (:func:`catalog_for`).
 2. **Graph:** :func:`fkcore.connect.graph` over the read, the toolkit's own carrier graph (belt,
-   side-load, underground, pickup, drop, mine edges; fluid joins).
+   side-load, underground, pickup, drop, mine edges; fluid joins). The read's entities are held
+   by their origin cells (:class:`Ent`, keyed ``asm@12,30``); the graph is the router's side and
+   takes game centres, given it at the call (:func:`_routed`).
 3. **Nets** (:func:`infer`): each connected run of belts (belt, side-load, underground edges,
    splitters inside) is a net, and each connected run of pipes is a fluid net. A machine whose
    inserter drops onto a net (or a drill that mines onto it) drives it; a machine whose inserter
@@ -33,13 +35,12 @@ pickup and drop targets (:func:`agreement`). Pure apart from :func:`read`; stdli
 from __future__ import annotations
 
 import json
-import math
 import os
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
 
 from . import arms as armsmod
-from . import connect
+from . import cells, centres, connect, scene
 from .catalog import Catalog
 from .fkp import _natural_key as natural_key
 
@@ -79,12 +80,15 @@ def _q(text):
 
 
 def lua_read(surface, area, tag):
-    """Lua that reads ``area`` (x0, y0, x1, y1) on ``surface`` into ``fk5/<tag>.json``:
-    ``{tick, area, rows, protos, recipes}``, and replies with the row count. Reads only.
+    """Lua that reads ``area`` (a box of cells) on ``surface`` into ``fk5/<tag>.json``:
+    ``{tick, area, rows, protos, recipes}`` (``area`` the box, the rows the game's positions and
+    bounding boxes), and replies with the row count. Reads only.
     exp10 (12-05): Factorio 2.1 has no ``LuaEntity.fluidbox`` (``get_fluid_contents``,
     ``get_fluid_box_pipe_connections`` instead), and reading it stopped the whole walk
     (``LuaEntity doesn't contain key fluidbox``); 2.1's call first, 2.0's under pcall."""
-    x0, y0, x1, y1 = area
+    from .link import game_area
+    x0, y0, x1, y1 = cells.area(cells.area_text(area))
+    gx0, gy0, gx1, gy1 = game_area(area)
     skip = ", ".join(_q(t) for t in _SKIP)
     return f"""
 local s = game.get_surface({_q(surface)})
@@ -116,7 +120,7 @@ local function recipe(r)
     recipes[r.name] = {{ing = ing, prod = prod}}
   end
 end
-for _, e in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, type = {{{skip}}}, invert = true}}) do
+for _, e in pairs(s.find_entities_filtered{{area = {{{{{gx0}, {gy0}}}, {{{gx1}, {gy1}}}}}, type = {{{skip}}}, invert = true}}) do
   local t = e.type
   local row = {{n = e.name, t = t, x = e.position.x, y = e.position.y, d = e.direction, u = e.unit_number}}
   local bb = e.bounding_box
@@ -176,7 +180,7 @@ rcon.print(#rows)
 
 
 def read(r, surface, area, tag="walk"):
-    """-> the read of ``area`` (one game call, file through script-output)."""
+    """-> the read of ``area`` (a box of cells; one game call, file through script-output)."""
     from . import link
     tag = f"{tag}-{os.getpid()}"
     return link.read_output(r, lua_read(surface, area, tag), tag, "walk read", keep=False)
@@ -202,10 +206,12 @@ def catalog_for(dump, cat):
 
 @dataclass
 class Ent:
+    """An entity of the read: its origin cell (x, y), its direction, its settings, the cells its
+    game bounding box covers, and the read's row."""
     key: str
     name: str
-    x: float
-    y: float
+    x: int
+    y: int
     dir: int
     attrs: dict
     tiles: tuple
@@ -213,9 +219,26 @@ class Ent:
 
 
 def _tiles(box):
-    x0, y0, x1, y1 = box
-    return tuple((i, j) for i in range(math.floor(x0 + 0.01), math.ceil(x1 - 0.01))
-                 for j in range(math.floor(y0 + 0.01), math.ceil(y1 - 0.01)))
+    """The cells a game bounding box covers (the game boundary, ``scene.box_tiles``)."""
+    return tuple(sorted(tuple(t) for t in scene.box_tiles(box)))
+
+
+def _routed(ents, cat):
+    """The router's rows of the read's entities (``connect.graph`` holds game centres:
+    ``centres.Entity``), each at the game position of its origin cell (``cat.centre_of``), with
+    the cells the game's box gives. A thing off the grid (a vehicle) stands at its cell's."""
+    out = []
+    for e in ents:
+        at, d = (e.x, e.y), e.dir           # scan: Ent holds the origin cell and direction
+        try:
+            gx, gy = cat.centre_of(e.name, at, d)
+        except (ValueError, KeyError):
+            gx, gy = cells.centre_of(at)
+        r = centres.Entity(e.key, e.name, gx, gy, d, e.attrs)
+        if e.tiles:
+            r.tiles = e.tiles
+        out.append(r)
+    return out
 
 
 _ABBR = {"assembling-machine": "asm", "furnace": "fur", "mining-drill": "drill", "lab": "lab",
@@ -225,8 +248,9 @@ _ABBR = {"assembling-machine": "asm", "furnace": "fur", "mining-drill": "drill",
          "boiler": "boiler", "rocket-silo": "silo"}
 
 
-def entities(dump):
-    """[Ent] of a read, keyed ``asm@12.5,30.5`` style (type, then position), in read order."""
+def entities(dump, cat):
+    """[Ent] of a read, keyed ``asm@12,30`` style (type, then origin cell), in read order. The
+    rows' game positions become origin cells here (``scene.cell_of_thing``)."""
     out = []
     for row in dump.get("rows") or ():
         if row.get("t") in ("entity-ghost",) + UNBUILT:      # reads kept before the skip
@@ -245,21 +269,19 @@ def entities(dump):
                     if v in ("left", "right")}
             if conf:
                 attrs["config"] = json.dumps(conf)
+        d = int(row.get("d") or 0)
+        x, y = scene.cell_of_thing(cat, row["n"], row["x"], row["y"], d)
         if row.get("t") == "inserter" and row.get("pk") and row.get("dp"):
-            # 3.0: the game's own vectors (Bob's adjustable inserters), whole tiles from its own
-            off = lambda p: (round(float(p[0]) - float(row["x"])), round(float(p[1]) - float(row["y"])))
-            attrs.update(armsmod.canon(row["n"], int(row.get("d") or 0), off(row["pk"]),
-                                       off(row["dp"])))
-        key = f"{_ABBR.get(row['t'], row['t'])}@{_num(row['x'])},{_num(row['y'])}"
+            # 3.0: the game's own vectors (Bob's adjustable inserters): the steps from the hand's
+            # cell to the cells under its pickup and drop points
+            def off(p):
+                px, py = cells.cell_of(float(p[0]), float(p[1]))
+                return px - x, py - y
+            attrs.update(armsmod.canon(row["n"], d, off(row["pk"]), off(row["dp"])))
+        key = f"{_ABBR.get(row['t'], row['t'])}@{x},{y}"
         tiles = _tiles(row["box"]) if row.get("box") else ()
-        out.append(Ent(key, row["n"], float(row["x"]), float(row["y"]), int(row.get("d") or 0),
-                       attrs, tiles, row))
+        out.append(Ent(key, row["n"], x, y, d, attrs, tiles, row))
     return out
-
-
-def _num(v):
-    v = float(v)
-    return str(int(v)) if v.is_integer() else f"{v:g}"
 
 
 # -- nets -----------------------------------------------------------------------------------------
@@ -313,7 +335,7 @@ class World:
         e = self.ents[key]
         rc = e.row.get("rc") or e.row.get("res")
         q = f" ({e.row['q']})" if e.row.get("q") else ""
-        return f"{e.name}{q} {_num(e.x)},{_num(e.y)}" + (f" [{rc}]" if rc else "")
+        return f"{e.name}{q} {_where_e(self, key)}" + (f" [{rc}]" if rc else "")
 
 
 def _uf(keys):
@@ -354,16 +376,16 @@ def _items(row):
         for k, v in (c or {}).items():
             out[k] += v
     for k, v in (row.get("fl_") or {}).items():
-        out[k] += round(v)
+        out[k] += round(v)                  # scan: a fluid amount
     return out
 
 
 def infer(dump, cat):
     """The world of a read: graph, nets, and each machine's ins and outs."""
     wcat, added = catalog_for(dump, cat)
-    ents = entities(dump)
+    ents = entities(dump, wcat)
     by_key = {e.key: e for e in ents}
-    g = connect.graph(ents, wcat)
+    g = connect.graph(_routed(ents, wcat), wcat)
     kind = {k: n.kind for k, n in g.nodes.items()}
     belts = [k for k in g.nodes if kind[k] in BELT_KINDS]
     pipes = [k for k in g.nodes if kind[k] in PIPE_KINDS]
@@ -461,14 +483,13 @@ def infer(dump, cat):
 
 
 def _ends(g, nets, net_of, area):
-    """Mark the belts of each net that take items from, or give them to, a tile outside the
-    read area (a cut, not a real end)."""
+    """Mark the belts of each net that take items from, or give them to, a cell outside the
+    read area (a box, its first and last cells: a cut, not a real end)."""
     if not area:
         return
-    x0, y0, x1, y1 = area
 
     def outside(t):
-        return not (x0 <= t[0] < x1 and y0 <= t[1] < y1)
+        return not cells.in_box(area, t)
     for k, name in net_of.items():
         n = g.nodes[k]
         step = connect._STEP.get(n.dir)
@@ -560,15 +581,17 @@ def marks(w):
 
 # -- the tree -------------------------------------------------------------------------------------
 def find_root(w, what):
-    """A machine key, a net name, or None, for ``what``: ``X,Y``, an entity key or a net name."""
+    """A machine key, a net name, or None, for ``what``: ``X,Y`` (a cell: whole numbers; a
+    fraction is an error), an entity key or a net name."""
     if what in w.nets or what in w.ents:
         return what
     try:
         x, y = (float(v) for v in what.split(","))
     except ValueError:
         return None
-    t = (math.floor(x), math.floor(y))
-    k = w.graph.at.get(t)
+    if x != int(x) or y != int(y):
+        raise ValueError(f"walk {what}: a cell is two whole numbers X,Y")
+    k = w.graph.at.get((int(x), int(y)))
     if k is None:
         return None
     if k in w.net_of:
@@ -604,8 +627,7 @@ def _net_line(w, name):
 
 
 def _where(w, key):
-    n = w.graph.nodes[key]
-    return f"{_num(n.x)},{_num(n.y)}"
+    return _where_e(w, key)
 
 
 def _machine_line(w, key):
@@ -664,9 +686,8 @@ def _many(w, key):
     ks = getattr(w, "folded", {}).get(key) or [key]
     if len(ks) == 1:
         return _machine_line(w, key)
-    xs = [w.ents[k] for k in ks]
     return (f"{len(ks)} x " + _machine_line(w, key)
-            + f"  (at {_num(xs[0].x)},{_num(xs[0].y)} .. {_num(xs[-1].x)},{_num(xs[-1].y)})")
+            + f"  (at {_where_e(w, ks[0])} .. {_where_e(w, ks[-1])})")
 
 
 def _up_machine(w, key, depth, pad, lines, seen, width):
@@ -823,8 +844,9 @@ def stop_points(w, root, depth):
 
 
 def _where_e(w, k):
+    """An entity's origin cell as printed."""
     e = w.ents[k]
-    return f"{_num(e.x)},{_num(e.y)}"
+    return f"{e.x},{e.y}"            # scan: Ent holds the origin cell
 
 
 def _down_stops(w, root, depth):
@@ -910,21 +932,21 @@ _BELT_VIA = frozenset({"belt", "curve", "sideload", "ug_sideload"})
 
 
 def crossings(w, frame):
-    """Where a module frame drawn on the base (a tile box; written X0,Y0,X1,Y1, its first and last cells) is crossed:
-    -> lines. A belt over the edge is a port (``port`` line written out); an underground under
+    """Where a module frame drawn on the base (a box, its first and last cells; written
+    X0,Y0,X1,Y1) is crossed: -> lines. A belt over the edge is a port (``port`` line written out); an underground under
     it, an inserter or drill reaching over it, a pipe through it and an entity standing across it
     are what a sealed module of that frame can't have as drawn: move the frame or the piece."""
-    x0, y0, x1, y1 = frame
+    x0, y0, x1, y1 = frame = cells.area(cells.area_text(frame))
     g = w.graph
 
     def tin(t):
-        return x0 <= t[0] < x1 and y0 <= t[1] < y1
+        return cells.in_box(frame, t)
 
     def kin(k):
         return tin(g.nodes[k].tiles[0])
 
     def side(t):
-        return "w" if t[0] < x0 else "e" if t[0] >= x1 else "n" if t[1] < y0 else "s"
+        return "w" if t[0] < x0 else "e" if t[0] > x1 else "n" if t[1] < y0 else "s"
 
     ports, under, hands, pipes, across = [], [], [], [], []
     for a, lst in g.succ.items():
@@ -954,7 +976,8 @@ def crossings(w, frame):
         ins = {tin(t) for t in n.tiles}
         if len(ins) == 2:
             across.append(f"  across {k} stands on the edge")
-    lines = [f"frame {x0},{y0},{x1 - 1},{y1 - 1} ({x1 - x0}x{y1 - y0}): {len(ports)} belt ports, "
+    fw, fh = cells.box_size(frame)
+    lines = [f"frame {cells.area_text(frame)} ({fw}x{fh}): {len(ports)} belt ports, "
              f"{len(under)} undergrounds under the edge, {len(hands)} hands over it, "
              f"{len(pipes)} pipes through it, {len(across)} entities across it"
              + (": sealable as drawn" if not (under or hands or pipes or across) else "")]

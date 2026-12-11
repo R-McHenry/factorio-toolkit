@@ -27,6 +27,8 @@ NEW = {"src": "base/boot3/m0", "name": "assembling-machine-1", "x": 4.5, "y": 4.
        "direction": None, "attrs": {"recipe": "iron-gear-wheel"}}
 M0 = ("assembling-machine-1", 11.5, 11.5)
 RQ = ("requester-chest", 13.5, 10.5)
+#: the own record is indexed by origin cell (``own.at``)
+RQ_CELL = ("requester-chest", 13, 10)
 
 
 def run(world, rows, own_rec, **kw):
@@ -77,7 +79,7 @@ class KeepSettingsTest(unittest.TestCase):
             "logistic-science-pack, file has automation-science-pack; boot2/rq "), line)
         self.assertIn(f"  {line}", rep.lines())
         # the record keeps the settings that stand (the switch's signature), not the file's
-        at = own.at(*RQ)
+        at = own.at(*RQ_CELL)
         self.assertIsNotNone(rec[at].sig)
         self.assertEqual(rec2[at].sig, rec[at].sig)
         self.assertEqual(rec2[at].key, rec[at].key)
@@ -88,7 +90,7 @@ class KeepSettingsTest(unittest.TestCase):
         self.assertEqual(rep.pasted, 1)
         self.assertEqual(world.attrs[("assembling-machine-1", 4.5, 4.5)]["recipe"],
                          "iron-gear-wheel")
-        self.assertEqual(rec2[own.at("assembling-machine-1", 4.5, 4.5)].key,
+        self.assertEqual(rec2[own.at("assembling-machine-1", 4, 4)].key,
                          "nauvis:paste/base/boot3/m0")
 
     def test_ordering_out_and_placing_are_as_a_normal_paste(self):
@@ -119,7 +121,7 @@ class KeepSettingsTest(unittest.TestCase):
         self.assertNotIn("iron-gear-wheel", world.attrs[RQ]["config"])
         self.assertEqual([k for k, _w in rep.written],
                          ["nauvis:paste/base/boot2/m0", "nauvis:paste/base/boot2/rq"])
-        at = own.at(*RQ)
+        at = own.at(*RQ_CELL)
         self.assertNotEqual(rec2[at].sig, rec[at].sig)
 
     def test_a_ghost_switched_before_robots_built_it_keeps_its_switch(self):

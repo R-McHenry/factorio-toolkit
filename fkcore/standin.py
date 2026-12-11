@@ -33,12 +33,16 @@ where things are free (``free`` in the surface file; elsewhere they are refused)
   (the slot is emptied of everything but resources), and the apply seeds drills only where none is.
 
 Every game call is one RCON command with the link's 5 s timeout, and nothing is registered.
+
+Every box here is its first and last cells (``link.game_area`` gives the game's area); a stand-in
+is held by its origin cell and direction, and its game position is worked out only where the
+Lua is written (``lua_feed``, ``cat.centre_of``).
 """
 from __future__ import annotations
 
 import json
 
-from . import alone, link
+from . import alone, cells, link
 from . import surface as surfacemod
 
 __all__ = ["StandinError", "POWER", "require_free", "supply", "lua_supply", "feeds", "lua_feed",
@@ -65,9 +69,9 @@ def require_free(sf: surfacemod.SurfaceFile, what):
 
 # -- supply: power, stock, fuel, module requests --------------------------------------------------
 def lua_supply(surface, force, box):
-    """Power, the requesters' items and burners' first coal for what stands in ``box`` of
-    ``surface`` on ``force``. -> JSON {power, stocked, fuel, modules}."""
-    x0, y0, x1, y1 = box
+    """Power, the requesters' items and burners' first coal for what stands in ``box`` (its
+    first and last cells) of ``surface`` on ``force``. -> JSON {power, stocked, fuel, modules}."""
+    x0, y0, x1, y1 = link.game_area(box)
     return f"""
 local s, f = game.get_surface('{surface}'), '{force}'
 local area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}
@@ -157,17 +161,23 @@ def supply(r, surface, force, box):
 # -- feeds: sources and sinks at the open ports (2.2) ---------------------------------------------
 _VEC = {(0, -1): "north", (1, 0): "east", (0, 1): "south", (-1, 0): "west"}
 _LEFTV = {(0, -1): (-1, 0), (1, 0): (0, -1), (0, 1): (1, 0), (-1, 0): (0, 1)}
+#: a direction word's 16-way direction
+_DIRNUM = {"north": 0, "east": 4, "south": 8, "west": 12}
+#: the prototype whose size a stand-in of each kind has (its game position is worked out from it)
+_SIZED = {"chest": "infinity-chest", "pipe": "infinity-pipe", "belt": "transport-belt",
+          "loader": "loader"}
 
 
 def _frames(flat, lay):
-    """[(path, x0, y0, x1, y1)] of the top-level sealed instances' frames, factory frame."""
+    """[(path, x0, y0, x1, y1)] of the top-level sealed instances' frames, each its first and
+    last cells, factory frame."""
     out = []
     for path, rec in lay.insts.items():
         inst = flat.insts.get(path)
         if "/" in path or inst is None or inst.module is None or inst.size is None:
             continue
         w, h = inst.size if rec.rot % 2 == 0 else inst.size[::-1]
-        out.append((path, rec.x, rec.y, rec.x + w, rec.y + h))
+        out.append((path, rec.x, rec.y, rec.x + w - 1, rec.y + h - 1))    # scan: an Inst's cell
     return out
 
 
@@ -195,8 +205,10 @@ def _driven_inside(flat, key):
 
 def feeds(flat, lay, cat, ox=0, oy=0):
     """What stands at each open port of a top-level sealed instance: (entities, skipped). An
-    entity is a dict ``{k: chest|loader|belt|pipe, at: [x, y] (a tile centre, world), port,
-    ...}``; ``skipped`` is ``[(port, why)]``, a port whose source has no room outside the frames."""
+    entity is a dict ``{k: chest|loader|belt|pipe, at: [x, y] (its origin cell, world), cells:
+    the cells it covers (a loader's belt half first), dir, port, ...}``; ``skipped`` is
+    ``[(port, why)]``, a port whose source has no room outside the frames. (``ox``, ``oy``):
+    the layout's cell (0, 0) in the world."""
     from . import expand
     frames = _frames(flat, lay)
     tops = {p for p, *_r in frames}
@@ -204,7 +216,10 @@ def feeds(flat, lay, cat, ox=0, oy=0):
     ents, skipped, taken = [], [], set()
 
     def inside(t):
-        return any(x0 <= t[0] < x1 and y0 <= t[1] < y1 for _p, x0, y0, x1, y1 in frames)
+        return any(cells.in_box(f[1:], t) for f in frames)
+
+    def world(t):
+        return [t[0] + ox, t[1] + oy]
 
     for key in sorted(edges):
         port = flat.ports[key]
@@ -219,18 +234,19 @@ def feeds(flat, lay, cat, ox=0, oy=0):
         o = pe.outside
 
         def at(t, k, **kw):
-            return dict(k=k, at=[t[0] + ox + 0.5, t[1] + oy + 0.5], port=key, tiles=[t], **kw)
+            return dict(k=k, at=world(t), port=key, cells=[world(t)], tiles=[t], **kw)
 
-        def loader(belt, v, **kw):
+        def loader(belt, v, dir, **kw):
             # 2.1.20 (Rory: "loaders placed on half cells ... keeps the 2x1 aligned"): the game's
-            # 2x1 loader on two whole tiles, its belt half on ``belt`` and its container half the
-            # next tile along ``v``; its centre is the edge between them. Read from the game
-            # (2.0.77): an output loader facing d has its belt half in front (the d side), an
-            # input one facing d its container half in front
+            # 1x2 loader on two whole cells, its belt half on ``belt`` and its container half the
+            # next cell along ``v``. Read from the game (2.0.77): an output loader facing d has
+            # its belt half in front (the d side), an input one facing d its container half in
+            # front. Its origin (SPEC G11, G12) is the half behind the other, facing d
             box = (belt[0] + v[0], belt[1] + v[1])
-            return dict(k="loader", at=[(belt[0] + box[0]) / 2 + ox + 0.5,
-                                        (belt[1] + box[1]) / 2 + oy + 0.5],
-                        port=key, tiles=[belt, box], **kw)
+            fx, fy = cells.side_step(cells.side_of_dir(_DIRNUM[dir]))
+            origin = belt if (belt[0] + fx, belt[1] + fy) == box else box
+            return dict(k="loader", at=world(origin), port=key, cells=[world(belt), world(box)],
+                        tiles=[belt, box], dir=dir, **kw)
 
         if pe.fluid:
             want = [at(o, "pipe", fluid=pe.fluid, out=port.dir == "out")]
@@ -257,12 +273,14 @@ def feeds(flat, lay, cat, ox=0, oy=0):
     return ents, skipped
 
 
-def lua_feed(surface, force, ents):
-    """Lua that stands the ports' sources and sinks (``feeds``) on ``surface`` for ``force``.
+def lua_feed(surface, force, ents, cat):
+    """Lua that stands the ports' sources and sinks (``feeds``) on ``surface`` for ``force``,
+    each at the game position of its origin cell (``cat.centre_of``, the game boundary).
     -> JSON {placed, blocked: [port]}."""
     rows = []
     for e in sorted(ents, key=lambda e: e["k"] == "loader"):     # chests before their loaders
-        parts = [f"k='{e['k']}'", f"x={e['at'][0]}", f"y={e['at'][1]}", f"port='{e['port']}'"]
+        gx, gy = cat.centre_of(_SIZED[e["k"]], tuple(e["at"]), _DIRNUM.get(e.get("dir")))
+        parts = [f"k='{e['k']}'", f"x={gx}", f"y={gy}", f"port='{e['port']}'"]
         if "dir" in e:
             parts.append(f"dir=defines.direction.{e['dir']}")
         if "type" in e:
@@ -314,7 +332,8 @@ def feed(r, ctx, name, surface, force, x, y):
     ents, skipped = feeds(flat, lay, ctx.cat, x, y)
     if not ents and not skipped:
         return []
-    got = json.loads(r.lua(lua_feed(surface, force, ents)).strip() or "{}") if ents else {}
+    got = json.loads(r.lua(lua_feed(surface, force, ents, ctx.cat)).strip() or "{}") \
+        if ents else {}
     blocked = sorted(set(got.get("blocked") or []) if isinstance(got.get("blocked"), list) else [])
     ports = sorted({e["port"] for e in ents} - set(blocked))
     out = [f"  stand-in feed: {len(ports)} open ports ({', '.join(p.split('/')[-1] for p in ports)}):"
@@ -329,30 +348,36 @@ def feed(r, ctx, name, surface, force, x, y):
 
 # -- ore (2.0.56) ---------------------------------------------------------------------------------
 def _rect(text, what):
-    """``X0,Y0,X1,Y1``, its first and last cells -> the tile box (x0, y0, x1 + 1, y1 + 1)."""
-    from . import cells
+    """``X0,Y0,X1,Y1`` -> the box, its first and last cells."""
     try:
-        return cells.half_open(cells.area(text))
+        return cells.area(text)
     except ValueError as exc:
         raise StandinError(f"{what}: {exc}") from None
 
 
 def _batches(x0, y0, x1, y1):
-    for by in range(y0, y1, ORE_BATCH):
-        for bx in range(x0, x1, ORE_BATCH):
-            yield bx, by, min(bx + ORE_BATCH, x1), min(by + ORE_BATCH, y1)
+    """A box (first and last cells) cut into boxes ``ORE_BATCH`` cells a side at most."""
+    for by in range(y0, y1 + 1, ORE_BATCH):
+        for bx in range(x0, x1 + 1, ORE_BATCH):
+            yield bx, by, min(bx + ORE_BATCH - 1, x1), min(by + ORE_BATCH - 1, y1)
+
+
+def _garea(box):
+    """A box as the Lua's area: ``{{x0, y0}, {x1, y1}}``, the game's (``link.game_area``)."""
+    x0, y0, x1, y1 = link.game_area(box)
+    return f"{{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}"
 
 
 def lua_ore_read(surface, area):
-    """The resources whose tile is in ``area`` (x0, y0, x1, y1) of ``surface``:
-    JSON [[name, x, y, amount], ...], x and y the tile. A read: it writes nothing."""
-    x0, y0, x1, y1 = area
+    """The resources whose cell is in ``area`` (a box, its first and last cells) of
+    ``surface``: JSON [[name, x, y, amount], ...], x and y the cell. A read: it writes nothing."""
+    x0, y0, x1, y1 = cells.area(cells.area_text(area))
     return f"""
 local s = game.get_surface('{surface}')
 local out = {{}}
-for _, e in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, type = 'resource'}}) do
+for _, e in pairs(s.find_entities_filtered{{area = {_garea(area)}, type = 'resource'}}) do
   local x, y = math.floor(e.position.x), math.floor(e.position.y)
-  if x >= {x0} and x < {x1} and y >= {y0} and y < {y1} then
+  if x >= {x0} and x <= {x1} and y >= {y0} and y <= {y1} then
     out[#out + 1] = {{e.name, x, y, e.amount}}
   end
 end
@@ -361,21 +386,21 @@ rcon.print(helpers.table_to_json(out))
 
 
 def lua_ore_clear(surface, area):
-    """Take up the resources of ``surface`` whose tile is in ``area``. -> how many."""
-    x0, y0, x1, y1 = area
+    """Take up the resources of ``surface`` whose cell is in ``area`` (a box). -> how many."""
+    x0, y0, x1, y1 = cells.area(cells.area_text(area))
     return f"""
 local s = game.get_surface('{surface}')
 local n = 0
-for _, e in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, type = 'resource'}}) do
+for _, e in pairs(s.find_entities_filtered{{area = {_garea(area)}, type = 'resource'}}) do
   local x, y = math.floor(e.position.x), math.floor(e.position.y)
-  if x >= {x0} and x < {x1} and y >= {y0} and y < {y1} then e.destroy() n = n + 1 end
+  if x >= {x0} and x <= {x1} and y >= {y0} and y <= {y1} then e.destroy() n = n + 1 end
 end
 rcon.print(n)
 """
 
 
 def lua_ore_put(surface, rows):
-    """Put [[name, x, y, amount], ...] on ``surface``, each on tile x, y. -> how many stood."""
+    """Put [[name, x, y, amount], ...] on ``surface``, each on cell x, y. -> how many stood."""
     data = json.dumps(rows, separators=(",", ":"))
     return f"""
 local s = game.get_surface('{surface}')
@@ -399,7 +424,7 @@ def ore(r, game, name, surface=alone.LAB, resource=None, area=None, amount=10000
     if name not in held:
         raise StandinError(f"{name}: no slot on {surface} yet: build it once alone, then lay its ore")
     sx, sy, sw, sh = held[name]
-    sbox = alone.box(sx, sy, sw, sh)
+    sbox = alone.box(sx, sy, sw, sh)                  # first and last cells
     head = f"stand-in ore, {name} on {surface}"
     if clear_ore:
         gone = sum(int(r.lua(lua_ore_clear(surface, b)).strip() or 0) for b in _batches(*sbox))
@@ -410,7 +435,7 @@ def ore(r, game, name, surface=alone.LAB, resource=None, area=None, amount=10000
         x0, y0, x1, y1 = _rect(copy, "--copy-ore")
         tx, ty = sx + int(to[0]), sy + int(to[1])
         dest = (tx, ty, tx + x1 - x0, ty + y1 - y0)
-        if dest[0] < sbox[0] or dest[1] < sbox[1] or dest[2] > sbox[2] or dest[3] > sbox[3]:
+        if not (cells.in_box(sbox, dest[:2]) and cells.in_box(sbox, dest[2:])):
             raise StandinError(f"--copy-ore {copy} at {to[0]},{to[1]} runs past the slot "
                                f"({sw}x{sh} tiles): copy a smaller area, or build NAME bigger")
         gone = sum(int(r.lua(lua_ore_clear(surface, b)).strip() or 0) for b in _batches(*dest))
@@ -435,7 +460,7 @@ def ore(r, game, name, surface=alone.LAB, resource=None, area=None, amount=10000
     gone = sum(int(r.lua(lua_ore_clear(surface, b)).strip() or 0) for b in _batches(*dest))
     put = 0
     for b in _batches(*dest):
-        rows = [[resource, x, y, int(amount)] for y in range(b[1], b[3]) for x in range(b[0], b[2])]
+        rows = [[resource, x, y, int(amount)] for x, y in cells.box_cells(b)]
         put += int(r.lua(lua_ore_put(surface, rows)).strip() or 0)
     return [f"{head}: {resource} on {put} tiles of {area} ({int(amount)} each; {gone} ore "
             "tiles there taken up first)"]

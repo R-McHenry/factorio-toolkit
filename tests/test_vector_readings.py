@@ -6,7 +6,7 @@
 """
 import unittest
 
-from fkcore import expand, fkp, frames, lang
+from fkcore import expand, frames, lang
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -21,7 +21,7 @@ def laid(src):
 
 
 def tiles(lay, key):
-    return sorted(fkp.tiles_of(CAT, lay.entities[key]))
+    return sorted(lay.cells(CAT, lay.entities[key]))
 
 
 class SingleMachineTest(unittest.TestCase):
@@ -72,8 +72,8 @@ net b: bus.tap1 -> box
             flat, lay, notes = laid(self.SRC.replace("ROT", str(rot)))
             self.assertEqual(notes, [], rot)
             me = flat.frames.find("bus")
-            got[rot] = {k: frames.Point(lay.entities[f"bus/{k}"].x, lay.entities[f"bus/{k}"].y,
-                                        flat.frames).in_(me)
+            # each port's belt (one tile) by its cell, read in the bus's own frame
+            got[rot] = {k: frames.Tile(*lay.xy(lay.entities[f"bus/{k}"]), flat.frames).in_(me)
                         for k in ("load1", "tap1")}
             got[rot] = {k: (p.x, p.y) for k, p in got[rot].items()}
         for rot in (1, 2, 3):

@@ -7,15 +7,17 @@ solar panels, accumulators) overlaps some pole's supply area, and every pole, ne
 layout, is on ONE wire network. :func:`apply_cover` returns a new Layout with the poles and the
 record ``cover <owner> power pole=<pole>``.
 
-Geometry (v4): a pole powers an entity when the entity's tile rectangle ``[x0, x1) x [y0, y1)``
-overlaps the pole's supply square ``[px - s, px + s]`` with positive area (``s`` =
-``cat.pole_supply``). Every pole prototype has its square on whole tile edges, so this is exact for
-the game's collision boxes too. Two poles are wired when their centres are at most the smaller
-``cat.pole_reach`` apart. Positions here are exact, so there is no cushion (v4 kept 0.25 for live
-positions).
+Geometry (v4, SPEC G6): a pole powers an entity when the entity's box (its first and last cells)
+overlaps the pole's supply square, ``s`` = ``cat.pole_supply`` round the pole's centre, with
+positive area. Every pole prototype has its square on whole tile edges, so this is exact for the
+game's collision boxes too. Two poles are wired when their centres are at most the smaller
+``cat.pole_reach`` apart. A pole is held by its origin cell and size; its centre is worked out
+when a reach needs it, as twice the centre in integers (``cells.centre2``), against doubled
+distances (``fkcore.spots``). Positions here are exact, so there is no cushion (v4 kept 0.25 for
+live positions).
 
-A pole goes on a **spot**: its footprint's top-left tile, every tile of it inside the layout's
-``size`` frame, on no entity's tile and not in ``keep_out``. Nothing is read from the world: route
+A pole goes on a **spot**: its footprint's first cell, every cell of it inside the layout's
+frame, on no entity's cell and not in ``keep_out``. Nothing is read from the world: route
 tiles, plot edges and anything else to keep clear come in as ``keep_out``. The steps:
 
 1. **Cover**: greedy set cover over free spots, v4's rule: the spot powering the most still
@@ -51,18 +53,20 @@ Pure, stdlib only, deterministic: the same layout gives the same poles whatever 
 """
 from __future__ import annotations
 
-import copy
+import dataclasses
+import functools
 import math
 import re
 from collections import deque
 from dataclasses import dataclass, field
 
-from . import fkp
+from . import cells, fkp
 from .elaborate import Check
-from .fkp import Entity, natural_key
+from .fkp import natural_key
+from .transform import Node
 # the placement ground and the supply-area fit live in fkcore.spots (roboports search it too);
-# the old names stay for circuits and domains
-from .spots import Spots as _Ground, overlap as _overlap, rect as _rect
+# circuits and domains use them under these names
+from .spots import Spots as _Ground, overlap as _overlap, box_of as _box_of
 
 __all__ = ["CoverReport", "cover_power", "apply_cover", "check_power", "power_state",
            "GRID_SOURCE_TYPES", "BRIDGE_PAD"]
@@ -126,9 +130,11 @@ class CoverReport:
 
 @dataclass
 class _Node:
-    """A pole as a wire node: an existing one (``key``) or a new one (``spot``)."""
-    x: float
-    y: float
+    """A pole as a wire node: an existing one (``key``) or a new one (``spot``), by its origin
+    ``cell`` and its ``size`` (w, h; a pole faces north). ``x2``, ``y2``: twice its centre, worked
+    out when a reach needs it."""
+    cell: tuple
+    size: tuple
     supply: float
     reach: float
     key: str | None = None
@@ -139,35 +145,92 @@ class _Node:
     grid: object = None            # 3.5: a world grid root's network id: one component per id
     robust: bool = False           # P7: laid only to hold --robust / --seed
 
+    @functools.cached_property
+    def _c2(self):
+        return cells.centre2(self.cell, self.size)
+
+    @property
+    def x2(self):
+        return self._c2[0]
+
+    @property
+    def y2(self):
+        return self._c2[1]
+
+
+def _num(v):
+    """A distance as a report prints it: a whole number plain, else as it is (7.5)."""
+    v = float(v)
+    return str(int(v)) if v.is_integer() else f"{v:g}"
+
+
+def _where(e, node):
+    """(origin cell, direction) of an entity of ``node``, or (``node`` None) of a composed one
+    (``compose.Placed``: its origin cell ``x``, ``y`` on the surface, its ``dir``)."""
+    if node is None:
+        return (e.x, e.y), e.dir
+    return e.xy(node), e.d(node)
+
+
+def _pole_node(cat, e, node, **kw):
+    """A pole entity of ``node`` (None: a composed one) as a wire node."""
+    return _Node(_where(e, node)[0], cat.size(e.name), cat.pole_supply(e.name),
+                 cat.pole_reach(e.name), key=e.key, **kw)
+
+
+def _root_node(cat, r):
+    """A world grid root (``power.Root``) as a wire node."""
+    return _Node(tuple(r.cell), cat.size(r.name), cat.pole_supply(r.name),
+                 cat.pole_reach(r.name), key=r.key, grid=r.grid)
+
+
+def _spot_node(g, spot, supply, reach, **kw):
+    """A new pole on ``spot`` of ground ``g`` as a wire node."""
+    return _Node(g.origin(spot), (g.pw, g.ph), supply, reach, spot=spot, **kw)
+
+
+def _pole(node, key, name, cell, attrs=None):
+    """A pole entity of ``node`` at origin ``cell``."""
+    return fkp.Entity(key, name, node.piece(cell[0], cell[1]), dict(attrs or {}))
+
+
+def _centre2(cat, e, node):
+    """Twice an entity's centre (a rail piece's record cell is its game position)."""
+    cell = e.xy(node)
+    if cat.is_rail(e.name):
+        return 2 * cell[0], 2 * cell[1]
+    return cells.centre2(cell, cat.size(e.name), e.d(node))
+
 
 # -- geometry -------------------------------------------------------------------------------------
 def _wired(a, b, reach=None):
-    """True when two poles are within wire reach of each other (the smaller of both)."""
+    """True when two poles are within wire reach of each other (the smaller of both): their
+    doubled centres against the doubled reach."""
     limit = min(a.reach, b.reach) if reach is None else reach
-    dx, dy = a.x - b.x, a.y - b.y
-    return dx * dx + dy * dy <= (limit + _EPS) ** 2
+    dx, dy = a.x2 - b.x2, a.y2 - b.y2
+    return dx * dx + dy * dy <= (2 * (limit + _EPS)) ** 2
 
 
-def networks(ents, cat):
-    """The wire networks of an entity list (a layout's or a composed surface's entities):
-    ``[{"poles": [keys], "sources": [keys]}]``, a source being a grid source (generator, solar,
-    accumulator ...) inside some pole's supply area. Poles wire to every pole in reach, as the game
-    auto-wires them; wires are not recorded anywhere yet. 2.1: only poles of one power domain
-    (``codec.pole_domain``) are wired together."""
+def networks(ents, cat, node=None):
+    """The wire networks of an entity list (a layout's entities, all of ``node``, or with
+    ``node`` None a composed surface's, ``compose.Placed``):
+    ``[{"poles": [keys], "sources": [keys]}]``, a source being a grid source
+    (generator, solar, accumulator ...) inside some pole's supply area. Poles wire to every pole
+    in reach, as the game auto-wires them; wires are not recorded anywhere yet. 2.1: only poles
+    of one power domain (``codec.pole_domain``) are wired together."""
     ents = sorted(ents, key=lambda e: natural_key(e.key))
     poles = [e for e in ents if cat.kind(e.name) == "electric-pole"]
     from .codec import pole_domain
     # 3.5: the world grid's poles (power.grid_rows, keys grid#<id>/p<i>) are one network by id
-    nodes = [_Node(float(e.x), float(e.y), cat.pole_supply(e.name), cat.pole_reach(e.name), e.key,
-                   dom=pole_domain({"src": e.key, "attrs": e.attrs}),
-                   grid=e.key.split("/", 1)[0] if e.key.startswith("grid#") else None)
+    nodes = [_pole_node(cat, e, node, dom=pole_domain({"src": e.key, "attrs": e.attrs}),
+                        grid=e.key.split("/", 1)[0] if e.key.startswith("grid#") else None)
              for e in poles]
-    sources = [(e.key, _rect(fkp.tiles_of(cat, e))) for e in ents
+    sources = [(e.key, _box_of(cat.cells(e.name, *_where(e, node)))) for e in ents
                if cat.kind(e.name) in GRID_SOURCE_TYPES]
     out = []
     for group in _groups(nodes):
         found = sorted({k for k, rect in sources for i in group
-                        if _overlap(rect, nodes[i].x, nodes[i].y, nodes[i].supply)},
+                        if _overlap(rect, nodes[i].x2, nodes[i].y2, nodes[i].supply)},
                        key=natural_key)
         out.append({"poles": [nodes[i].key for i in group], "sources": found})
     return out
@@ -186,11 +249,12 @@ def _groups(nodes):
     # 2.1.26: only poles in neighbouring cells of a grid as wide as the longest reach can wire,
     # so each pole is checked against those, not every other pole. The live 20261030-2352 world's
     # cover_power called this once per pole it tried to prune: 30 s and more. The same pairs
-    # join, and a root is always its component's smallest index, so the groups are the same
-    cell = max([n.reach for n in nodes] + [1.0]) + _EPS
+    # join, and a root is always its component's smallest index, so the groups are the same.
+    # A grid cell is ``cell2`` doubled units wide (the doubled centres' units)
+    cell2 = 2 * (max([n.reach for n in nodes] + [1.0]) + _EPS)
     grid = {}
     for i, n in enumerate(nodes):
-        grid.setdefault((math.floor(n.x / cell), math.floor(n.y / cell)), []).append(i)
+        grid.setdefault((math.floor(n.x2 / cell2), math.floor(n.y2 / cell2)), []).append(i)
     for (cx, cy), here in grid.items():
         near = [j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((cx + dx, cy + dy), ())]
         for i in here:
@@ -219,10 +283,13 @@ def _groups(nodes):
 
 # -- bridging (v4 _search_links) ------------------------------------------------------------------
 def bridge(ents, cat, keep_out=(), pole="medium-electric-pole", owner="bridge", more=(),
-           grid=()):
+           grid=(), node=None):
     """Shared infrastructure (CORE-V1.md §6.2): new poles joining every wire network that reaches
-    no grid source to one that does, on free tiles outside ``keep_out`` (a surface passes every
-    plot's and claim's tiles: a bridge stands only in sanctioned space). -> (poles, lines).
+    no grid source to one that does, on free cells outside ``keep_out`` (a surface passes every
+    plot's and claim's cells: a bridge stands only in sanctioned space). ``ents``: entities of
+    ``node``, and the new poles are too; or (``node`` None) the composed surface's
+    (``compose.Placed``), and the new poles stand in a node of their own whose numbers are the
+    surface's cells (``e.row(e.node)``). -> (poles, lines).
 
     The fewest-pole chain per network is :func:`_search_links` (v4's BFS); a network joined becomes
     a source for the next. Keys continue ``<owner>/p<k>`` after the owner's existing poles.
@@ -231,7 +298,7 @@ def bridge(ents, cat, keep_out=(), pole="medium-electric-pole", owner="bridge", 
     first kind's chain cannot reach; ``grid``, the keys among ``ents`` of the world grid's poles
     (``power.grid_rows``): a network holding one is fed, whatever generator it reaches."""
     ents = sorted(ents, key=lambda e: natural_key(e.key))
-    nets = networks(ents, cat)
+    nets = networks(ents, cat, node)
     grid = set(grid)
     for n in nets:
         if grid & set(n["poles"]) and not n["sources"]:
@@ -241,14 +308,14 @@ def bridge(ents, cat, keep_out=(), pole="medium-electric-pole", owner="bridge", 
     by_key = {e.key: e for e in ents}
     taken = {}
     for e in ents:
-        for t in fkp.tiles_of(cat, e):
+        for t in cat.cells(e.name, *_where(e, node)):
             taken[t] = e.key
     ground = _Ground(taken, set(keep_out), None, cat.size(pole))
+    out = node if node is not None else Node(owner)
     supply, reach = cat.pole_supply(pole), cat.pole_reach(pole)
 
     def nodes(keys):
-        return [_Node(float(by_key[k].x), float(by_key[k].y), cat.pole_supply(by_key[k].name),
-                      cat.pole_reach(by_key[k].name), k) for k in keys]
+        return [_pole_node(cat, by_key[k], node) for k in keys]
 
     used = [int(m.group(1)) for k in by_key
             if (m := re.fullmatch(rf".*\b{re.escape(owner)}/p(\d+)", k))]
@@ -271,10 +338,10 @@ def bridge(ents, cat, keep_out=(), pole="medium-electric-pole", owner="bridge", 
         if path is None:
             lines.append(f"cannot bridge {where}: no chain of free sanctioned tiles reaches it")
             continue
-        for node in path:
-            g.place(node.spot)
-            poles.append(fkp.Entity(f"{owner}/p{k}", kind, _clean(node.x), _clean(node.y)))
-            node.key = f"{owner}/p{k}"
+        for n in path:
+            g.place(n.spot)
+            poles.append(_pole(out, f"{owner}/p{k}", kind, n.cell))
+            n.key = f"{owner}/p{k}"
             k += 1
         sources += path + targets
         lines.append(f"bridged {where} with {len(path)} pole{'s' if len(path) != 1 else ''}"
@@ -282,45 +349,43 @@ def bridge(ents, cat, keep_out=(), pole="medium-electric-pole", owner="bridge", 
     return poles, lines
 
 
-def _clean(v):
-    return int(v) if float(v).is_integer() else v
-
-
 def _search_links(ground, sources, targets, supply, reach):
     """Fewest new spots joining some node of ``sources`` to some node of ``targets``.
 
     BFS over free spots: a step links two pole centres within wire reach. ``[]`` when a source
-    already wires to a target; ``None`` when no chain exists inside the search box.
+    already wires to a target; ``None`` when no chain exists inside the search box. Every
+    distance here is doubled, as the nodes' centres are.
     """
     for a in sources:
         for b in targets:
             if _wired(a, b):
                 return []
     every = list(sources) + list(targets)
-    bx0 = min(p.x for p in every) - BRIDGE_PAD
-    bx1 = max(p.x for p in every) + BRIDGE_PAD
-    by0 = min(p.y for p in every) - BRIDGE_PAD
-    by1 = max(p.y for p in every) + BRIDGE_PAD
+    bx0 = min(p.x2 for p in every) - 2 * BRIDGE_PAD
+    bx1 = max(p.x2 for p in every) + 2 * BRIDGE_PAD
+    by0 = min(p.y2 for p in every) - 2 * BRIDGE_PAD
+    by1 = max(p.y2 for p in every) + 2 * BRIDGE_PAD
     # 2.1.35: across a long gap, best first (A*): the hops so far plus the hops the straight gap
     # to the nearest target still needs at least (a plain BFS walked every spot around the
     # megabase grid's 20-pole gaps). A short gap keeps the BFS order (h = 0) and its chains
     import heapq
-    tpts = [(b.x, b.y) for b in targets]
-    gap = math.sqrt(min((a.x - tx) ** 2 + (a.y - ty) ** 2 for a in sources for tx, ty in tpts))
-    far = gap > 4 * reach
+    reach2 = 2 * reach
+    tpts = [(b.x2, b.y2) for b in targets]
+    gap = math.sqrt(min((a.x2 - tx) ** 2 + (a.y2 - ty) ** 2 for a in sources for tx, ty in tpts))
+    far = gap > 4 * reach2
 
-    def h(x, y):
+    def h(x2, y2):
         if not far:
             return 0.0
-        d = math.sqrt(min((x - tx) ** 2 + (y - ty) ** 2 for tx, ty in tpts))
-        return max(0.0, d / reach - 1.0)
+        d = math.sqrt(min((x2 - tx) ** 2 + (y2 - ty) ** 2 for tx, ty in tpts))
+        return max(0.0, d / reach2 - 1.0)
 
     nodes, parent, queue, seen, hops = [], [], [], set(), []
     for a in sources:
         nodes.append(a)
         parent.append(None)
         hops.append(0)
-        heapq.heappush(queue, (h(a.x, a.y), h(a.x, a.y), len(nodes) - 1))
+        heapq.heappush(queue, (h(a.x2, a.y2), h(a.x2, a.y2), len(nodes) - 1))
     offsets = {}
     while queue:
         _f, _h, index = heapq.heappop(queue)
@@ -331,35 +396,36 @@ def _search_links(ground, sources, targets, supply, reach):
                 path.append(nodes[k])
                 k = parent[k]
             return path[::-1]
-        if not (bx0 <= node.x <= bx1 and by0 <= node.y <= by1):
+        if not (bx0 <= node.x2 <= bx1 and by0 <= node.y2 <= by1):
             continue
         step = min(node.reach, reach)
         # Spots whose centre lies within ``step`` of the node, as offsets from a base spot; the
-        # list depends only on the step and the node centre's fraction, so it is cached.
-        ox, oy = node.x - ground.pw / 2, node.y - ground.ph / 2
-        bi, bj = math.floor(ox), math.floor(oy)
-        fx, fy = ox - bi, oy - bj
+        # list depends only on the step and whether the node's centre and a spot's centre sit
+        # on the same grid (``fx``, ``fy``: 0 or 1 half cell), so it is cached. ``ox``: twice
+        # the first cell of a spot centred on the node
+        ox, oy = node.x2 - ground.pw, node.y2 - ground.ph
+        bi, bj = ox // 2, oy // 2
+        fx, fy = ox - 2 * bi, oy - 2 * bj
         offs = offsets.get((step, fx, fy))
         if offs is None:
             d = int(math.ceil(step)) + 1
-            lim2 = step * step + _EPS
+            lim2 = 4 * (step * step + _EPS)
             offs = [(di, dj) for dj in range(-d, d + 1) for di in range(-d, d + 1)
-                    if (di - fx) ** 2 + (dj - fy) ** 2 <= lim2]
+                    if (2 * di - fx) ** 2 + (2 * dj - fy) ** 2 <= lim2]
             offsets[(step, fx, fy)] = offs
         for di, dj in offs:
             spot = (bi + di, bj + dj)
             if spot in seen or not ground.free(spot):
                 continue
             seen.add(spot)
-            cx, cy = ground.centre(spot)
-            child = _Node(cx, cy, supply, reach, spot=spot, bridge=True)
+            child = _spot_node(ground, spot, supply, reach, bridge=True)
             nodes.append(child)
             parent.append(index)
             hops.append(hops[index] + 1)
             # a child that wires to a target needs no more hops: it comes off the queue first
             # among its equals, the fewest spots still (the goal is tested as a node is taken)
             # ties go to the child nearer the target (none on a short gap: h is 0 there)
-            hc = 0.0 if any(_wired(child, b) for b in targets) else max(1.0, h(cx, cy))
+            hc = 0.0 if any(_wired(child, b) for b in targets) else max(1.0, h(child.x2, child.y2))
             heapq.heappush(queue, (hops[-1] + hc, hc, len(nodes) - 1))
     return None
 
@@ -405,19 +471,22 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
                 lend=(), trim=True):
     """``(poles, report)``: the poles to add to ``lay`` and a :class:`CoverReport`.
 
-    ``frame`` (2.1.35): the box (x0, y0, x1, y1) new poles stand in, in place of the layout's
-    frame (a sealed unit's, :func:`cover_power_units`).
+    ``lay``: a layout, or anything with its ``node``, ``name``, ``size``, ``insts``, ``covers``
+    and ``entities``; every entity read and every pole returned is in ``lay.node``.
 
-    ``keep_out`` is an iterable of ``(x, y)`` tiles no pole may use (a route's tiles, a reserved
-    lane). ``pinned``: the committed poles to keep where they still fit (they come back among
-    ``poles``, under their own keys). A pinned pole of another kind than ``pole`` is not kept: it
-    is laid again in the new kind (3.1, Rory 11-08: nothing the diff found built reaches the
-    cover; 2.0.1 had kept a built pole of the old kind from ``out/standing.json``). ``lay`` is
-    not changed.
+    ``frame`` (2.1.35): the box (x0, y0, x1, y1), its first and last cells, new poles stand in,
+    in place of the layout's frame (a sealed unit's, :func:`cover_power_units`).
+
+    ``keep_out`` is an iterable of ``(x, y)`` cells no pole may use (a route's cells, a reserved
+    lane). ``pinned``: the committed poles to keep where they still fit, entities of ``lay.node``
+    (they come back among ``poles``, under their own keys). A pinned pole of another kind than
+    ``pole`` is not kept: it is laid again in the new kind (3.1, Rory 11-08: nothing the diff
+    found built reaches the cover; 2.0.1 had kept a built pole of the old kind from
+    ``out/standing.json``). ``lay`` is not changed.
 
     2.1 (power domains, ``fkcore.domains``): ``only``, the keys of the entities and poles of one
     domain (None: all of them); every other entity's tiles stay taken, and its poles are no wire
-    nodes. ``deny``: the tile rectangles of other domains' machines, which no new pole's supply
+    nodes. ``deny``: the boxes of other domains' machines, which no new pole's supply
     area may reach (an entity that only such spots could power is a ``domain-overlap`` line).
     ``attrs``: the new poles' attrs (``domain=NAME``).
 
@@ -452,6 +521,7 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
     built, the lent ones too (the grid always there). Either way the poles laid are the same.
     """
     _check_args(lay, cat, pole, owner)
+    node = lay.node
     lend = frozenset(lend)
     more = tuple(dict.fromkeys(k for k in more if k != pole))
     for k in more:
@@ -465,7 +535,9 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
     taken, existing, electric, unbuilt, enames, lent = {}, [], [], set(), [], []
     for e in rows:
         try:
-            tiles = fkp.tiles_of(cat, e)
+            tiles = fkp.cells_of(cat, e, node)
+        except fkp.Mismatch:
+            raise                    # an entity of another node: the caller's to fix
         except (KeyError, ValueError):
             continue                                 # unknown or misplaced: invariants say so
         for t in sorted(tiles):
@@ -480,31 +552,30 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
             if e.key in lend:
                 # 91: a pole of the layout that is the cover's to build: a node in its place
                 # among the others (the order decides the main component and the bridges)
-                lent.append(_Node(float(e.x), float(e.y), cat.pole_supply(e.name),
-                                  cat.pole_reach(e.name), key=e.key))
+                lent.append(_pole_node(cat, e, node))
                 existing.append(lent[-1])
             continue
         if kind == "electric-pole":
-            existing.append(_Node(float(e.x), float(e.y), cat.pole_supply(e.name),
-                                  cat.pole_reach(e.name), key=e.key))
+            existing.append(_pole_node(cat, e, node))
         elif _needs_power(cat, e):
             if e.attrs.get("dnp"):
                 unbuilt.add(len(electric))
-            electric.append((e.key, _rect(tiles)))
+            electric.append((e.key, _box_of(tiles)))
             enames.append(e.name)
-    # the world grid's poles: wire roots that stand in the world (their tiles are taken), first,
+    # the world grid's poles: wire roots that stand in the world (their cells are taken), first,
     # so that their component is the main one every other is bridged to
     grid_nodes = []
     for r in roots:
         try:
-            for t in sorted(cat.tiles(r.name, float(r.x), float(r.y), 0)):
+            for t in sorted(cat.cells(r.name, tuple(r.cell))):
                 taken.setdefault(t, r.key)
+        except fkp.Mismatch:
+            raise                    # an entity of another node: the caller's to fix
         except (KeyError, ValueError):
             continue
-        grid_nodes.append(_Node(float(r.x), float(r.y), cat.pole_supply(r.name),
-                                cat.pole_reach(r.name), key=r.key, grid=r.grid))
-    ground = _Ground(taken, {(math.floor(x), math.floor(y)) for x, y in keep_out}, fkp.extent(lay),
-                     cat.size(pole), deny, s)
+        grid_nodes.append(_root_node(cat, r))
+    ground = _Ground(taken, {(x, y) for x, y in keep_out}, fkp.extent(lay), cat.size(pole), deny,
+                     s)
     if frame is not None:
         ground.bounds = tuple(frame)
     # 3.5: a ground per allowed kind (its footprint and supply), sharing the tiles poles stand on
@@ -522,7 +593,9 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
     kept, names = [], {}
     for e in sorted(pinned, key=lambda e: natural_key(e.key)):
         try:
-            tiles = fkp.tiles_of(cat, e)
+            tiles = fkp.cells_of(cat, e, node)
+        except fkp.Mismatch:
+            raise                    # an entity of another node: the caller's to fix
         except (KeyError, ValueError):
             continue
         spot = (min(x for x, _y in tiles), min(y for _x, y in tiles))
@@ -531,8 +604,8 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
         if not grounds[e.name].free(spot):
             continue
         grounds[e.name].place(spot)
-        kept.append(_Node(float(e.x), float(e.y), cat.pole_supply(e.name), cat.pole_reach(e.name),
-                          key=e.key, spot=spot, name=None if e.name == pole else e.name))
+        kept.append(_pole_node(cat, e, node, spot=spot,
+                               name=None if e.name == pole else e.name))
         names[e.key] = e.name
     keep_keys = {n.key for n in kept}
     own_poles = existing
@@ -541,16 +614,17 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
     existing = existing + kept
 
     def powered(rect, nodes):
-        return any(_overlap(rect, n.x, n.y, n.supply) for n in nodes)
+        return any(_overlap(rect, n.x2, n.y2, n.supply) for n in nodes)
 
     # 1. Cover: greedy over the free spots that power entities the existing poles do not.
     pending = [i for i, (_k, rect) in enumerate(electric) if not powered(rect, existing)]
     ref = None
-    # the tie-break's centroid is the design's own poles' (a root may stand far outside)
+    # the tie-break's centroid is the design's own poles' (a root may stand far outside), in
+    # doubled units as the centres are: a distance to compare, not a position
     near = own_poles + kept
     if near:
-        ref = (sum(n.x for n in near) / len(near),
-               sum(n.y for n in near) / len(near))
+        ref = (sum(n.x2 for n in near) / len(near),
+               sum(n.y2 for n in near) / len(near))
 
     def greedy(g, sup, reach, todo, kind=None):
         candidates = {}
@@ -567,16 +641,15 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
                     continue
                 dist = 0.0
                 if ref is not None:
-                    cx, cy = g.centre(spot)
-                    dist = (cx - ref[0]) ** 2 + (cy - ref[1]) ** 2
+                    cx2, cy2 = g.centre2(spot)
+                    dist = (cx2 - ref[0]) ** 2 + (cy2 - ref[1]) ** 2
                 key = (count, -dist, -spot[1], -spot[0])
                 if best_key is None or key > best_key:
                     best, best_key = spot, key
             if best is None:
                 break
             g.place(best)
-            cx, cy = g.centre(best)
-            got.append(_Node(cx, cy, sup, reach, spot=best, name=kind))
+            got.append(_spot_node(g, best, sup, reach, name=kind))
             left -= candidates[best]
         return got, left
 
@@ -595,7 +668,7 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
         main = groups[0]
         ranked = []
         for other in groups[1:]:
-            d = min((nodes[i].x - nodes[j].x) ** 2 + (nodes[i].y - nodes[j].y) ** 2
+            d = min((nodes[i].x2 - nodes[j].x2) ** 2 + (nodes[i].y2 - nodes[j].y2) ** 2
                     for i in main for j in other)
             ranked.append((d, other[0], other))
         ranked.sort(key=lambda r: (r[0], r[1]))
@@ -605,11 +678,11 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
             # walked out from every pole of a main grid hundreds strong, for each of 27 joins),
             # then, when that finds no chain, from them all
             src, dst = [nodes[i] for i in main], [nodes[i] for i in other]
-            lim = (math.sqrt(d) + 2 * wire) ** 2
+            lim = (math.sqrt(d) + 2 * (2 * wire)) ** 2           # doubled, as ``d`` is
             near_src = [a for a in src
-                        if min((a.x - b.x) ** 2 + (a.y - b.y) ** 2 for b in dst) <= lim]
+                        if min((a.x2 - b.x2) ** 2 + (a.y2 - b.y2) ** 2 for b in dst) <= lim]
             near_dst = [b for b in dst
-                        if min((a.x - b.x) ** 2 + (a.y - b.y) ** 2 for a in near_src) <= lim]
+                        if min((a.x2 - b.x2) ** 2 + (a.y2 - b.y2) ** 2 for a in near_src) <= lim]
             path = None
             if len(near_src) < len(src) or len(near_dst) < len(dst):
                 path = _search_links(ground, near_src, near_dst, s, wire)
@@ -649,10 +722,10 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
     pruned = 0
     while order:
         n = order.pop(0)
-        if n.key in keep_keys and any(_overlap(r, n.x, n.y, n.supply) for r in rects):
+        if n.key in keep_keys and any(_overlap(r, n.x2, n.y2, n.supply) for r in rects):
             continue
         rest = [m for m in nodes if m is not n]
-        if any(not powered(r, rest) for r in rects if _overlap(r, n.x, n.y, n.supply)):
+        if any(not powered(r, rest) for r in rects if _overlap(r, n.x2, n.y2, n.supply)):
             continue
         regrouped = _groups(rest)
         if len(regrouped) > len(groups):
@@ -663,7 +736,7 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
             # power nothing (fk-s3: a new bridge to a new chest made a standing one redundant,
             # and it moved a tile in the game)
             bare = {id(m) for m in rest if m.key not in keep_keys and m.spot is not None
-                    and not any(_overlap(r, m.x, m.y, m.supply) for r in rects)}
+                    and not any(_overlap(r, m.x2, m.y2, m.supply) for r in rects)}
             base = [m for m in nodes if id(m) not in bare]
             if len(_groups([m for m in base if m is not n])) > len(_groups(base)):
                 continue
@@ -694,15 +767,14 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
     new = sorted((n for n in nodes if n.spot is not None and n.key not in keep_keys),
                  key=lambda n: (n.spot[1], n.spot[0]))
     top = max([int(k.rsplit("/p", 1)[1]) for k in keep_keys] + [-1]) + 1
-    poles = [Entity(f"{owner}/p{top + k}", n.name or pole, n.x, n.y, None, dict(attrs or {}))
+    poles = [_pole(node, f"{owner}/p{top + k}", n.name or pole, n.cell, attrs)
              for k, n in enumerate(new)]
     key_of = {id(n): e.key for n, e in zip(new, poles)}
     for n in nodes:
         if n.key is not None:
             key_of[id(n)] = n.key
     still = [n for n in nodes if n.key in keep_keys]
-    poles += [Entity(n.key, names.get(n.key, pole), n.x, n.y, None, dict(attrs or {}))
-              for n in still]
+    poles += [_pole(node, n.key, names.get(n.key, pole), n.cell, attrs) for n in still]
     dnp_poles = 0
     if idle:
         for e, n in [(e, n) for n, e in zip(new, poles)] + [(e, n) for n, e in
@@ -731,7 +803,7 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
         checks.append(Check("power-split", f"cover {owner}",
                             f"{shown} ({len(keys)} pole{'s' if len(keys) != 1 else ''}) cannot be "
                             f"wired to the {'world' if grid_nodes else 'main'} grid: no chain of "
-                            f"free spots at most {fkp.fmt(wire)} tiles apart joins them"))
+                            f"free spots at most {_num(wire)} tiles apart joins them"))
     by_kind = {}
     for e in poles:
         by_kind[e.name] = by_kind.get(e.name, 0) + 1
@@ -761,12 +833,12 @@ def _dnp_poles(nodes, fixed, built, powered):
     left = [r for r in built if not powered(r, roots)]
     need = []
     while left:
-        best = max(ours, key=lambda n: sum(_overlap(r, n.x, n.y, n.supply) for r in left),
+        best = max(ours, key=lambda n: sum(_overlap(r, n.x2, n.y2, n.supply) for r in left),
                    default=None)
-        if best is None or not any(_overlap(r, best.x, best.y, best.supply) for r in left):
+        if best is None or not any(_overlap(r, best.x2, best.y2, best.supply) for r in left):
             break
         need.append(best)
-        left = [r for r in left if not _overlap(r, best.x, best.y, best.supply)]
+        left = [r for r in left if not _overlap(r, best.x2, best.y2, best.supply)]
     keep = {id(n) for n in need}
     for group in _groups(nodes):
         members = [nodes[i] for i in group]
@@ -816,8 +888,8 @@ def _keeps_power(nodes, fixed, built, idle):
     poles and the kept poles that power something built are still one wire component."""
     kept = [n for n in nodes if id(n) not in idle]
     for r in built:
-        if not any(_overlap(r, n.x, n.y, n.supply) for n in kept) \
-                and any(_overlap(r, n.x, n.y, n.supply) for n in nodes):
+        if not any(_overlap(r, n.x2, n.y2, n.supply) for n in kept) \
+                and any(_overlap(r, n.x2, n.y2, n.supply) for n in nodes):
             return False                 # (one no pole powers at all is NO_POWER's, not ours)
     root_ids = {id(n) for n in nodes[:fixed]}
     now = {}
@@ -827,7 +899,7 @@ def _keeps_power(nodes, fixed, built, idle):
     for group in _groups(nodes):
         terms = {now[id(nodes[i])] for i in group
                  if id(nodes[i]) in now and (id(nodes[i]) in root_ids
-                                             or any(_overlap(r, nodes[i].x, nodes[i].y,
+                                             or any(_overlap(r, nodes[i].x2, nodes[i].y2,
                                                              nodes[i].supply) for r in built))}
         if len(terms) > 1:
             return False
@@ -870,21 +942,25 @@ def _robust_net(cat, nodes, idle, electric, enames, unbuilt):
 
 
 class _InBox:
-    """A ground whose free spots are only those whose centre stands within box distance ``r``
-    of ``seed`` (P7's seed repair: a pole that joins a box's networks stands in that box)."""
+    """A ground whose free spots are only those whose centre stands within box distance ``r2``
+    (doubled) of the doubled point ``seed2`` (P7's seed repair: a pole that joins a box's
+    networks stands in that box)."""
 
-    def __init__(self, ground, seed, r):
-        self.g, self.seed, self.r = ground, seed, r
+    def __init__(self, ground, seed2, r2):
+        self.g, self.seed2, self.r2 = ground, seed2, r2
         self.pw, self.ph = ground.pw, ground.ph
 
-    def centre(self, spot):
-        return self.g.centre(spot)
+    def origin(self, spot):
+        return self.g.origin(spot)
+
+    def centre2(self, spot):
+        return self.g.centre2(spot)
 
     def free(self, spot):
         if not self.g.free(spot):
             return False
-        cx, cy = self.g.centre(spot)
-        return max(abs(cx - self.seed[0]), abs(cy - self.seed[1])) <= self.r + _EPS
+        cx2, cy2 = self.g.centre2(spot)
+        return max(abs(cx2 - self.seed2[0]), abs(cy2 - self.seed2[1])) <= self.r2 + 2 * _EPS
 
 
 def _hold(spec, nodes, idle, net_of, grounds, pole, more, cat):
@@ -896,15 +972,16 @@ def _hold(spec, nodes, idle, net_of, grounds, pole, more, cat):
     earlier repair of the round touched, then the network is judged again (11-12: one repair a
     round took 11 to 19 minutes on 600-pole factories). Appends the new nodes to ``nodes`` and
     returns them; a cut nothing can join is left for the report."""
+    from . import robust as robustmod
     added, stuck = [], set()
     for _round in range(2 * len(nodes) + 16):
         net = net_of()
         jobs = []
         if spec.seed is not None:
             sp = net.seed_split(spec.seed)
-            if sp is not None and ("seed", sp.r, tuple(sp.apart)) not in stuck:
-                jobs = [(("seed", sp.r, tuple(sp.apart)), sp.main, sp.apart, (spec.seed, sp.r),
-                         None, ())]
+            if sp is not None and ("seed", sp.r2, tuple(sp.apart)) not in stuck:
+                jobs = [(("seed", sp.r2, tuple(sp.apart)), sp.main, sp.apart,
+                     (robustmod.seed2(spec.seed), sp.r2), None, ())]
         if not jobs:
             jobs = [(("loss",) + f.key, f.fed, f.cut, None, f.pole, f.gone)
                     for f in net.faults(spec) if ("loss",) + f.key not in stuck]
@@ -941,15 +1018,16 @@ def _hold(spec, nodes, idle, net_of, grounds, pole, more, cat):
     return added
 
 
-def _in_area(x, y, reach, away):
-    """True when a pole of ``reach`` at x, y would go with ``away``'s loss ((the lost node,
-    the area's width or None for the poles in wire reach of it))."""
+def _in_area(x2, y2, reach, away):
+    """True when a pole of ``reach`` centred at the doubled point x2, y2 would go with
+    ``away``'s loss ((the lost node, the area's width or None for the poles in wire reach of
+    it))."""
     lost, width = away
     if width is None:
         r = min(reach, lost.reach) + _EPS
-        return (x - lost.x) ** 2 + (y - lost.y) ** 2 <= r * r
-    h = width / 2.0 + _EPS
-    return abs(x - lost.x) <= h and abs(y - lost.y) <= h
+        return (x2 - lost.x2) ** 2 + (y2 - lost.y2) ** 2 <= (2 * r) ** 2
+    h2 = 2 * (width / 2.0 + _EPS)
+    return abs(x2 - lost.x2) <= h2 and abs(y2 - lost.y2) <= h2
 
 
 class _Away:
@@ -960,23 +1038,27 @@ class _Away:
         self.g, self.away, self.reach = ground, away, reach
         self.pw, self.ph = ground.pw, ground.ph
 
-    def centre(self, spot):
-        return self.g.centre(spot)
+    def origin(self, spot):
+        return self.g.origin(spot)
+
+    def centre2(self, spot):
+        return self.g.centre2(spot)
 
     def free(self, spot):
         if not self.g.free(spot):
             return False
-        cx, cy = self.g.centre(spot)
-        return not _in_area(cx, cy, self.reach, self.away)
+        cx2, cy2 = self.g.centre2(spot)
+        return not _in_area(cx2, cy2, self.reach, self.away)
 
 
 def _wake(nodes, idle, src, dst, box, away=None):
     """The fewest DNP poles (``idle``) that join ``src`` to ``dst``, pole to pole in reach, all
-    inside ``box`` ((seed, r)) when given and none in ``away``'s lost area; None when they
-    cannot."""
+    inside ``box`` ((seed2, r2), doubled) when given and none in ``away``'s lost area; None when
+    they cannot."""
     pool = [n for n in nodes if id(n) in idle
-            and (box is None or max(abs(n.x - box[0][0]), abs(n.y - box[0][1])) <= box[1] + _EPS)
-            and (away is None or not _in_area(n.x, n.y, n.reach, away))]
+            and (box is None or max(abs(n.x2 - box[0][0]), abs(n.y2 - box[0][1]))
+                 <= box[1] + 2 * _EPS)
+            and (away is None or not _in_area(n.x2, n.y2, n.reach, away))]
     if not pool:
         return None
     prev, queue = {}, deque()
@@ -1009,9 +1091,10 @@ def _chain(grounds, pole, more, cat, src, dst, box, away=None):
             g = _InBox(g, box[0], box[1])
         if away is not None:
             g = _Away(g, away, reach)
-        d = min((a.x - b.x) ** 2 + (a.y - b.y) ** 2 for a in src for b in dst)
-        lim = (math.sqrt(d) + 2 * reach) ** 2
-        near = [a for a in src if min((a.x - b.x) ** 2 + (a.y - b.y) ** 2 for b in dst) <= lim]
+        d = min((a.x2 - b.x2) ** 2 + (a.y2 - b.y2) ** 2 for a in src for b in dst)
+        lim = (math.sqrt(d) + 2 * (2 * reach)) ** 2           # doubled, as ``d`` is
+        near = [a for a in src
+                if min((a.x2 - b.x2) ** 2 + (a.y2 - b.y2) ** 2 for b in dst) <= lim]
         path = _search_links(g, near, dst, sup, reach)
         if not path and len(near) < len(src):
             path = _search_links(g, src, dst, sup, reach)
@@ -1023,7 +1106,7 @@ def _chain(grounds, pole, more, cat, src, dst, box, away=None):
 
 
 def _at(n):
-    return f"{fkp.fmt(n.x)},{fkp.fmt(n.y)}"
+    return f"{n.cell[0]},{n.cell[1]}"
 
 
 def _robust_report(spec, net, nodes, pole, owner, added):
@@ -1041,7 +1124,7 @@ def _robust_report(spec, net, nodes, pole, owner, added):
         worst = net.worst(spec.area)
         head = f"robust {Spec(spec.tier, spec.budget, area=spec.area).text()}"
         lost = ("the poles in its reach" if spec.area is None
-                else f"the poles in the {fkp.fmt(spec.area)}-tile box round it")
+                else f"the poles in the {_num(spec.area)}-tile box round it")
         if worst is None:
             lines.append(f"{head}: holds; no pole's loss, with {lost}, darkens more than their "
                          "own supply areas")
@@ -1065,14 +1148,14 @@ def _robust_report(spec, net, nodes, pole, owner, added):
             checks.append(Check("power-fragile", f"cover {owner}",
                                 f"{len(faults) - _SHOW - 2} more poles break {spec.text()}{hint}"))
     if spec.seed is not None:
-        s = f"seed {fkp.fmt(spec.seed[0])},{fkp.fmt(spec.seed[1])}"
+        s = f"seed {spec.seed[0]},{spec.seed[1]}"
         sp = net.seed_split(spec.seed)
         if sp is None:
             lines.append(f"{s}: every box round it is one network")
         else:
             apart = ", ".join(_at(nodes[i]) for i in sp.apart[:_SHOW]) + \
                 (f" ... {len(sp.apart) - _SHOW} more" if len(sp.apart) > _SHOW else "")
-            msg = (f"in the box of radius {fkp.fmt(sp.r)} round it, the poles at {apart} stand "
+            msg = (f"in the box of radius {_num(sp.r2 / 2)} round it, the poles at {apart} stand "
                    f"apart from the seed's network: a build growing out from it is dark there "
                    f"until poles further out are built")
             lines.append(f"{s}: {msg}")
@@ -1094,7 +1177,7 @@ def wire_cap(lay, cat):
     from . import codec
     if codec.MAX_POLE_WIRES is None:
         return [], []
-    rows = [r for r in codec.rows_of(lay) if not (r.get("attrs") or {}).get("dnp")]
+    rows = [r for r in codec.rows_of(lay, cat) if not (r.get("attrs") or {}).get("dnp")]
     poles, edges = codec.pole_reach_edges(rows, cat)
     if len(poles) < 2:
         return [], []
@@ -1128,9 +1211,10 @@ def wire_cap(lay, cat):
         hub, off = (i, j) if degree[i] >= codec.MAX_POLE_WIRES else (j, i)
         r, o = rows[hub], rows[off]
         left = [k for k in poles if wired[k] == wired[off]]
+        at = lay.xy(lay.entities[r["src"]])
         checks.append(Check(
             "wire-cap", f"pole {r['src']}",
-            f"{r['name']} at {fkp.fmt(r['x'])},{fkp.fmt(r['y'])} has {degree[hub]} copper wires, "
+            f"{r['name']} at {at[0]},{at[1]} has {degree[hub]} copper wires, "
             f"the cap ({codec.MAX_POLE_WIRES}): {o['src']} and {len(left) - 1} more pole"
             f"{'s' if len(left) != 2 else ''} in reach of it get no wire to its network, so the "
             f"paste builds them as a network of their own; a pole beside it takes some of its "
@@ -1180,23 +1264,25 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
     ``trim``: as :func:`cover_power`'s, for every pass."""
     _check_args(lay, cat, pole, owner)
     from types import SimpleNamespace
+    node = lay.node
     S = 32
     own = [e for e in lay.entities.values() if not _is_own_pole(e, owner, cat)]
     tiles_of, buckets = {}, {}
     for e in own:
         try:
-            tiles_of[e.key] = fkp.tiles_of(cat, e)
+            tiles_of[e.key] = fkp.cells_of(cat, e, node)
+        except fkp.Mismatch:
+            raise                    # an entity of another node: the caller's to fix
         except (KeyError, ValueError):
             continue
-        xs = [t[0] for t in tiles_of[e.key]] or [math.floor(e.x)]
-        ys = [t[1] for t in tiles_of[e.key]] or [math.floor(e.y)]
+        xs = [t[0] for t in tiles_of[e.key]] or [e.xy(node)[0]]
+        ys = [t[1] for t in tiles_of[e.key]] or [e.xy(node)[1]]
         for bx in range(min(xs) // S, max(xs) // S + 1):
             for by in range(min(ys) // S, max(ys) // S + 1):
                 buckets.setdefault((bx, by), []).append(e)
     ko_b = {}
     for x, y in keep_out:
-        t = (math.floor(x), math.floor(y))
-        ko_b.setdefault((t[0] // S, t[1] // S), set()).add(t)
+        ko_b.setdefault((x // S, y // S), set()).add((x, y))
     paths = [u[0] for u in units]
     pset = set(paths)
 
@@ -1209,19 +1295,27 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
         return best
 
     def in_box(e, box):
+        """The entity's centre stands in the box (its cells, from its first cell's corner to
+        its last cell's far corner), doubled."""
+        x2, y2 = _centre2(cat, e, node)
         x0, y0, x1, y1 = box
-        return x0 <= e.x < x1 and y0 <= e.y < y1
+        return 2 * x0 <= x2 < 2 * x1 + 2 and 2 * y0 <= y2 < 2 * y1 + 2
+
+    def rel(e, x0, y0):
+        """An entity's origin cell, from the cell (x0, y0)."""
+        x, y = e.xy(node)
+        return x - x0, y - y0
 
     def near(box, extra=()):
         x0, y0, x1, y1 = box
         seen, out = set(), []
-        for bx in range(math.floor(x0) // S, math.floor(x1 - 1) // S + 1):
-            for by in range(math.floor(y0) // S, math.floor(y1 - 1) // S + 1):
+        for bx in range(x0 // S, x1 // S + 1):
+            for by in range(y0 // S, y1 // S + 1):
                 for e in buckets.get((bx, by), ()):
                     if e.key not in seen:
                         seen.add(e.key)
                         ts = tiles_of[e.key]
-                        if any(x0 <= t[0] < x1 and y0 <= t[1] < y1 for t in ts) or in_box(e, box):
+                        if any(cells.in_box(box, t) for t in ts) or in_box(e, box):
                             out.append(e)
         out += [p for p in extra if in_box(p, box)]
         return out
@@ -1229,10 +1323,14 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
     def ko_in(box):
         x0, y0, x1, y1 = box
         out = set()
-        for bx in range(math.floor(x0) // S, math.floor(x1 - 1) // S + 1):
-            for by in range(math.floor(y0) // S, math.floor(y1 - 1) // S + 1):
-                out |= {t for t in ko_b.get((bx, by), ()) if x0 <= t[0] < x1 and y0 <= t[1] < y1}
+        for bx in range(x0 // S, x1 // S + 1):
+            for by in range(y0 // S, y1 // S + 1):
+                out |= {t for t in ko_b.get((bx, by), ()) if cells.in_box(box, t)}
         return out
+
+    def stands(p):
+        """A pole as it stands: its kind and origin cell."""
+        return (p.name,) + p.xy(node)
 
     mine = {}
     for e in own:
@@ -1253,27 +1351,31 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
         key = None
         if twin is not None:
             key = (twin, box[2] - x0, box[3] - y0,
-                   tuple(sorted((e.name, e.x - x0, e.y - y0, -1 if e.dir is None else e.dir,
+                   tuple(sorted((e.name,) + rel(e, x0, y0) + (
+                                 -1 if e.d(node) is None else e.d(node),
                                  e.key in own_keys or e.key in kid_keys,
                                  # 4.0.1 (onebase 11-13, the Science island): a twin with other
                                  # cells built is not alike; its poles' dnp marks follow what it
                                  # builds
                                  bool((e.attrs or {}).get("dnp"))) for e in rows)),
                    tuple(sorted((t[0] - x0, t[1] - y0) for t in ko)),
-                   tuple(sorted((p.name, p.x - x0, p.y - y0) for p in pins)))
+                   tuple(sorted((p.name,) + rel(p, x0, y0) for p in pins)))
         if key is not None and key in twins:
             src_x, src_y, src_poles, src_dark, src_woken = twins[key]
             for p in kids:               # the children's poles the twin's pass built, here too
-                if (p.x - x0, p.y - y0) in src_woken:
+                if rel(p, x0, y0) in src_woken:
                     p.attrs.pop("dnp", None)
-            got = [Entity(f"{owner}~{i}/p{k}", p.name, p.x - src_x + x0, p.y - src_y + y0,
-                          None, dict(p.attrs)) for k, p in enumerate(src_poles)]
+            got = []
+            for k, p in enumerate(src_poles):
+                x, y = p.xy(node)
+                got.append(_pole(node, f"{owner}~{i}/p{k}", p.name,
+                                 (x - src_x + x0, y - src_y + y0), p.attrs))
             reused += 1
-            at = {(e.x - x0, e.y - y0): e.key for e in rows if e.key in own_keys}
-            dark = [(at[rel], why) for rel, why in src_dark if rel in at]
+            at = {rel(e, x0, y0): e.key for e in rows if e.key in own_keys}
+            dark = [(at[r], why) for r, why in src_dark if r in at]
         else:
             sub = SimpleNamespace(name=lay.name, size=None, insts={}, covers={},
-                                  entities={e.key: e for e in rows})
+                                  entities={e.key: e for e in rows}, node=node)
             only = own_keys | {p.key for p in kids}
             asleep = {p.key: p for p in kids if p.attrs.get("dnp")}
             poles = None
@@ -1285,11 +1387,11 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
                 # nothing changed. So where everything the unit would lay with nothing committed
                 # already stands, that is what it keeps, and the other committed poles in its
                 # frame stay the passes' above it
-                stood = {(p.name, p.x, p.y) for p in pins}
+                stood = {stands(p) for p in pins}
                 poles, urep = cover_power(sub, cat, pole=pole, owner=f"pw{i}", keep_out=ko,
                                           only=only, attrs=attrs, frame=box, more=more,
                                           lend=asleep, trim=trim)
-                if not all((p.name, p.x, p.y) in stood for p in poles):
+                if not all(stands(p) in stood for p in poles):
                     poles = None
             if poles is None:
                 poles, urep = cover_power(sub, cat, pole=pole, owner=f"pw{i}", keep_out=ko,
@@ -1297,7 +1399,7 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
                                           lend=asleep, pinned=pins, trim=trim)
             for k in urep.woken:
                 asleep[k].attrs.pop("dnp", None)
-            got = [Entity(f"{owner}~{i}/p{k}", p.name, p.x, p.y, None, dict(p.attrs))
+            got = [_pole(node, f"{owner}~{i}/p{k}", p.name, p.xy(node), p.attrs)
                    for k, p in enumerate(poles)]
             laid += 1
             # 43-hierarchy (PLAN-ORGANIC D3): an entity of the unit no spot inside its frame
@@ -1306,19 +1408,18 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
             dark = [(k, why) for k, why in urep.uncovered if k in own_keys]
             if key is not None:
                 # (copies: a pass above may build a DNP pole of ``got`` later)
-                twins[key] = (x0, y0, [Entity(p.key, p.name, p.x, p.y, None, dict(p.attrs))
-                                       for p in got],
-                              [((sub.entities[k].x - x0, sub.entities[k].y - y0), why)
-                               for k, why in dark],
-                              {(asleep[k].x - x0, asleep[k].y - y0) for k in urep.woken})
+                twins[key] = (x0, y0, [dataclasses.replace(p, attrs=dict(p.attrs)) for p in got],
+                              [(rel(sub.entities[k], x0, y0), why) for k, why in dark],
+                              {rel(asleep[k], x0, y0) for k in urep.woken})
         nospot += [(path, box, k, why) for k, why in dark]
-        here = {(p.name, p.x, p.y) for p in got}
-        pool = [p for p in pool if (p.name, p.x, p.y) not in here]
+        here = {stands(p) for p in got}
+        pool = [p for p in pool if stands(p) not in here]
         placed += got
         for p in got:
-            tiles_of[p.key] = fkp.tiles_of(cat, p)
+            tiles_of[p.key] = fkp.cells_of(cat, p, node)
     # the last pass: the whole layout, the units' poles standing as wire nodes
     whole = SimpleNamespace(name=lay.name, size=lay.size, insts=lay.insts, covers=lay.covers,
+                            node=node,
                             entities={**{e.key: e for e in own}, **{p.key: p for p in placed}})
     top = pool
     asleep = {p.key: p for p in placed if p.attrs.get("dnp")}
@@ -1328,22 +1429,24 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
     for k in rep.woken:
         asleep[k].attrs.pop("dnp", None)
     for path, box, k, why in nospot:
-        x0, y0, x1, y1 = box
+        x0, y0 = box[0], box[1]
+        w, h = cells.box_size(box)
         rep.checks.append(Check(
             "no-pole-spot", k,
-            f"no free tile inside {path}'s {x1 - x0}x{y1 - y0} frame at {x0},{y0} holds a {pole} "
+            f"no free tile inside {path}'s {w}x{h} frame at {x0},{y0} holds a {pole} "
             f"that powers it ({why.split(': ', 1)[-1]}); a sealed module powers its own frame: "
             "move it into the parent, or leave a tile free beside it"))
     # Keys: a pole that stands where a committed one of its kind stood keeps that one's key (91:
     # one pole more in the mall renumbered every pole south of it); the others north to south,
-    # then west to east, after them. With nothing committed that is p0.. by place, as before.
-    was = {(p.name, p.x, p.y): p.key for p in pinned if _is_own_pole(p, owner, cat)}
-    allp = sorted(placed + last, key=lambda p: (p.y, p.x))
-    old = [p for p in allp if (p.name, p.x, p.y) in was]
-    top = max([int(was[p.name, p.x, p.y].rsplit("/p", 1)[1]) for p in old] + [-1]) + 1
+    # then west to east (by their centres), after them. With nothing committed that is p0.. by
+    # place, as before.
+    was = {stands(p): p.key for p in pinned if _is_own_pole(p, owner, cat)}
+    allp = sorted(placed + last, key=lambda p: _centre2(cat, p, node)[::-1])
+    old = [p for p in allp if stands(p) in was]
+    top = max([int(was[stands(p)].rsplit("/p", 1)[1]) for p in old] + [-1]) + 1
     fresh = iter(range(top, top + len(allp)))
-    poles = [Entity(was.get((p.name, p.x, p.y)) or f"{owner}/p{next(fresh)}", p.name, p.x, p.y,
-                    None, dict(p.attrs)) for p in allp]
+    poles = [dataclasses.replace(p, key=was.get(stands(p)) or f"{owner}/p{next(fresh)}",
+                                 attrs=dict(p.attrs)) for p in allp]
     poles.sort(key=lambda p: natural_key(p.key))
     rep.poles = [p.key for p in poles]
     rep.dnp = sum(1 for p in poles if p.attrs.get("dnp"))       # the units' among them
@@ -1360,35 +1463,37 @@ def power_state(lay, cat, owner=None, roots=()):
     """The design's own poles judged, as data (:func:`check_power`'s and ``power.check``'s):
     ``(nodes, loads, dark, groups)``. ``nodes``: the wire nodes, the built poles of ``lay`` that
     are not ``owner``'s ``p<k>`` (None: every pole) and then ``roots`` (``power.Root``);
-    ``loads``: [(entity, tile rect)] of the built electric entities; ``dark``: [(entity,
+    ``loads``: [(entity, box)] of the built electric entities; ``dark``: [(entity,
     reason)] of those outside every supply area, the reason naming the nearest pole;
     ``groups``: the wire networks, as lists of indices into ``nodes``. DNP rows are not built:
     neither judged nor counted."""
+    node = lay.node
     nodes, loads = [], []
     for e in sorted(lay.entities.values(), key=lambda e: natural_key(e.key)):
         if (owner is not None and _is_own_pole(e, owner, cat)) or e.attrs.get("dnp"):
             continue
         if _kind(cat, e) == "electric-pole":
-            nodes.append(_Node(float(e.x), float(e.y), cat.pole_supply(e.name),
-                               cat.pole_reach(e.name), key=e.key))
+            nodes.append(_pole_node(cat, e, node))
         elif _needs_power(cat, e):
             try:
-                loads.append((e, _rect(fkp.tiles_of(cat, e))))
+                loads.append((e, _box_of(fkp.cells_of(cat, e, node))))
+            except fkp.Mismatch:
+                raise                    # an entity of another node: the caller's to fix
             except (KeyError, ValueError):
                 continue
     for r in roots:
-        nodes.append(_Node(float(r.x), float(r.y), cat.pole_supply(r.name),
-                           cat.pole_reach(r.name), key=r.key, grid=r.grid))
+        nodes.append(_root_node(cat, r))
     dark = []
     for e, rect in loads:
-        if any(_overlap(rect, n.x, n.y, n.supply) for n in nodes):
+        if any(_overlap(rect, n.x2, n.y2, n.supply) for n in nodes):
             continue
-        near = min(nodes, key=lambda n: (n.x - e.x) ** 2 + (n.y - e.y) ** 2, default=None)
+        ex2, ey2 = _centre2(cat, e, node)
+        near = min(nodes, key=lambda n: (n.x2 - ex2) ** 2 + (n.y2 - ey2) ** 2, default=None)
         where = "the design has no pole" if near is None else (
-            f"the nearest is {near.key} at {fkp.fmt(near.x)},{fkp.fmt(near.y)}, "
-            f"{fkp.fmt(round(math.hypot(near.x - e.x, near.y - e.y), 1))} tiles away")
-        dark.append((e, f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)} is in no pole's supply "
-                        f"area ({where})"))
+            f"the nearest is {near.key} at {_at(near)}, "
+            f"{_num(round(math.hypot(near.x2 - ex2, near.y2 - ey2) / 2, 1))} tiles away")
+        x, y = e.xy(node)
+        dark.append((e, f"{e.name} at {x},{y} is in no pole's supply area ({where})"))
     return nodes, loads, dark, _groups(nodes)
 
 
@@ -1417,7 +1522,8 @@ def check_power(lay, cat, owner="power", roots=()):
 
 
 def _why_not(ground, rect, s, pole, size, frame=None, sealed=False):
-    """Why no pole powers an entity: what takes each spot that could. ``frame``: the box the
+    """Why no pole powers an entity (``rect``: its box): what takes each spot that could.
+    ``size``: the layout's frame as a box (``fkp.extent``) or None. ``frame``: the box the
     poles stand in when it is not the layout's (a sealed unit's, ``cover_power_units``; 43-
     hierarchy: a cell's cover has ``size`` None, and the beacon on fen's cell edge that no spot
     inside the cell could power crashed here, FRICTION 11-08). ``sealed``: the pass is one
@@ -1446,12 +1552,13 @@ def _why_not(ground, rect, s, pole, size, frame=None, sealed=False):
         parts.append(f"{count['pole']} under other poles")
     if count.get("frame"):
         if frame is not None:
-            x0, y0, x1, y1 = frame
-            where = f"the {x1 - x0}x{y1 - y0} frame at {x0},{y0}"
-        elif size is not None and len(size) == 4 and tuple(size[:2]) != (0, 0):
-            where = f"the frame {size[0]},{size[1]}..{size[2] - 1},{size[3] - 1}"
+            w, h = cells.box_size(frame)
+            where = f"the {w}x{h} frame at {frame[0]},{frame[1]}"
+        elif size is not None and tuple(size[:2]) != (0, 0):
+            where = f"the frame {size[0]},{size[1]}..{size[2]},{size[3]}"
         elif size is not None:
-            where = f"the {size[-2]}x{size[-1]} frame"
+            w, h = cells.box_size(size)
+            where = f"the {w}x{h} frame"
         else:
             where = "the frame"
         parts.append(f"{count['frame']} outside {where}"
@@ -1473,7 +1580,7 @@ def apply_cover(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
     if poles is None:
         poles, _rep = cover_power(lay, cat, pole, owner, keep_out, pinned, only, deny, attrs,
                                   more=more, roots=roots)
-    out = copy.deepcopy(lay)
+    out = lay.copy()
     out.entities = {k: e for k, e in out.entities.items() if not _is_own_pole(e, owner, cat)}
     old = out.covers.get(owner)
     params = dict(old.params) if old is not None else {}

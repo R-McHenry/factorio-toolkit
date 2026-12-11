@@ -30,6 +30,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
 from fkcore import fkp, oracle  # noqa: E402
+from fkcore.catalog import Catalog  # noqa: E402
 
 OUT = os.path.join(ROOT, "out", "lab-lanes-oracle.json")
 CELL = 24
@@ -37,10 +38,12 @@ ROWS = {"drop": 0, "sideload": 1, "ugside": 2, "splitter": 3, "pickup": 4, "rate
 _DIRS = {(0, -1): 0, (1, 0): 4, (0, 1): 8, (-1, 0): 12}
 _LEFT = {(0, -1): (-1, 0), (1, 0): (0, -1), (0, 1): (1, 0), (-1, 0): (0, 1)}
 SETTLE_TICKS = 600            # lane facts: read after this long (the belts stand full)
+CAT = Catalog.load()
 
 
 class Fixture:
-    """A small layout in the oracle's own words: chests that are supplied, arms, belts."""
+    """A small layout in the oracle's own words: chests that are supplied, arms, belts. Every
+    entity is put by its origin cell and direction."""
 
     def __init__(self, name):
         self.lay = fkp.Layout(level="factory", name=name, size=None)
@@ -51,18 +54,18 @@ class Fixture:
         self.n += 1
         key = f"~x/e{self.n}"
         attrs.setdefault("net", "x")
-        self.lay.add(fkp.Entity(key, name, x, y, d, {k: str(v) for k, v in attrs.items()}))
+        self.lay.put(key, name, x, y, d, {k: str(v) for k, v in attrs.items()})
         return key
 
     def belt(self, x, y, d, name="transport-belt"):
-        return self.add(name, x + 0.5, y + 0.5, _DIRS[d])
+        return self.add(name, x, y, _DIRS[d])
 
     def source(self, item, x, y, side):
         """A chest of ``item`` and a fast inserter on side ``side`` of tile (x, y), dropping on
         it. -> the chest's key."""
         sx, sy = side
-        self.add("fast-inserter", x + sx + 0.5, y + sy + 0.5, _DIRS[(sx, sy)])
-        key = self.add("steel-chest", x + 2 * sx + 0.5, y + 2 * sy + 0.5, item=item, net="")
+        self.add("fast-inserter", x + sx, y + sy, _DIRS[(sx, sy)])
+        key = self.add("steel-chest", x + 2 * sx, y + 2 * sy, item=item, net="")
         self.supplied[key] = item
         return key
 
@@ -145,12 +148,12 @@ def t_drop(o):
             ("onto an underground exit (east), inserter ahead of it (its open half)", "out", -3,
              (1, 0))):
         fx = Fixture("drop-ug")
-        b = fx.add("underground-belt", 6.5, 6.5, 4, ug=ug)
-        fx.add("underground-belt", 6.5 + other, 6.5, 4, ug="out" if ug == "in" else "in")
+        b = fx.add("underground-belt", 6, 6, 4, ug=ug)
+        fx.add("underground-belt", 6 + other, 6, 4, ug="out" if ug == "in" else "in")
         fx.source("iron-plate", 6, 6, side)
         extras.append((label, fx, b))
     fx = Fixture("drop-splitter")
-    b = fx.add("splitter", 6.5, 7.0, 4)
+    b = fx.add("splitter", 6, 7, 4)                  # its cells 6,6 and 6,7
     fx.source("iron-plate", 6, 6, (0, -1))
     extras.append(("onto a splitter's left half (east), inserter on its left", fx, b))
     for label, fx, b in extras:
@@ -217,8 +220,8 @@ def t_ugside(o):
     cases = []
     for i, (label, uin, uout, north, behind, want) in enumerate(specs):
         fx = Fixture("ugside")
-        fx.add("underground-belt", uin + 0.5, 8.5, 4, ug="in")
-        fx.add("underground-belt", uout + 0.5, 8.5, 4, ug="out")
+        fx.add("underground-belt", uin, 8, 4, ug="in")
+        fx.add("underground-belt", uout, 8, 4, ug="out")
         after = [fx.belt(x, 8, (1, 0)) for x in range(uout + 1, uout + 5)]
         if behind:
             fx.belt(4, 8, (1, 0))
@@ -239,7 +242,7 @@ def t_ugside(o):
 
 def t_splitter(o):
     fx = Fixture("splitter")
-    fx.add("splitter", 5.5, 9.0, 4)
+    fx.add("splitter", 5, 9, 4)                      # its cells 5,8 and 5,9
     for x in range(-2, 5):
         fx.belt(x, 8, (1, 0))
     fx.lanes_source(-2, 8, (1, 0), "iron-plate", "copper-plate")
@@ -262,16 +265,16 @@ def t_splitter(o):
 
 def t_pickup(o):
     specs = [("into a stone furnace from iron-ore L | coal R", "iron-ore", "coal",
-              ("stone-furnace", 6.0, 6.0, None, {})),
+              ("stone-furnace", 6, 6, None, {})),
              ("into an assembler on gears from iron-plate L | copper-plate R", "iron-plate",
-              "copper-plate", ("assembling-machine-1", 5.5, 5.5, 0, {"recipe": "iron-gear-wheel"})),
+              "copper-plate", ("assembling-machine-1", 5, 5, 0, {"recipe": "iron-gear-wheel"})),
              ("into a chest from iron-plate L | copper-plate R", "iron-plate", "copper-plate",
-              ("steel-chest", 5.5, 6.5, None, {}))]
+              ("steel-chest", 5, 6, None, {}))]
     cases = []
     for i, (label, left, right, (name, mx, my, md, attrs)) in enumerate(specs):
         fx = Fixture("pickup")
         m = fx.add(name, mx, my, md, **attrs)
-        fx.add("fast-inserter", 5.5, 7.5, 8)            # picks from the belt to its south
+        fx.add("fast-inserter", 5, 7, 8)                # picks from the belt to its south
         for x in range(2, 10):
             fx.belt(x, 8, (1, 0))
         fx.lanes_source(2, 8, (1, 0), left, right)
@@ -304,26 +307,26 @@ def t_rates(o, ticks=3600):
     for name in TYPES:
         reach = 2 if name == "long-handed-inserter" else 1
         fx = Fixture(f"rate-{name}")
-        fx.add(name, 5.5, 5.5, 12)                      # picks from the west
-        src = fx.add("steel-chest", 5.5 - reach, 5.5, item="iron-plate", net="")
+        fx.add(name, 5, 5, 12)                          # picks from the west
+        src = fx.add("steel-chest", 5 - reach, 5, item="iron-plate", net="")
         fx.supplied[src] = "iron-plate"
-        dst = fx.add("steel-chest", 5.5 + reach, 5.5, net="")
+        dst = fx.add("steel-chest", 5 + reach, 5, net="")
         p = place(o, "rates", i, fx)
         o.sink(p, dst, cap=math.inf)
         m = o.measure(p, ticks, warm=600)
         out.append({"case": f"{name}: chest to chest", "type": name,
-                    "got": round(next(r.got for r in m if r.end == dst), 3)})
+                    "got": round(next(r.got for r in m if r.end == dst), 3)})  # scan: a rate
         i += 1
     for name in ("inserter", "fast-inserter", "bulk-inserter"):
         for mode in ("belt to chest", "chest to belt"):
             fx = Fixture(f"rate-{name}-{mode}")
             keys = _belt_line(fx, 2, 6, 12)
             if mode == "belt to chest":
-                fx.add(name, 7.5, 5.5, 8)               # picks from the belt to its south
-                meter = fx.add("steel-chest", 7.5, 4.5, net="")
+                fx.add(name, 7, 5, 8)                   # picks from the belt to its south
+                meter = fx.add("steel-chest", 7, 4, net="")
             else:
-                fx.add(name, 7.5, 5.5, 0)               # picks from the chest to its north
-                src = fx.add("steel-chest", 7.5, 4.5, item="iron-plate", net="")
+                fx.add(name, 7, 5, 0)                   # picks from the chest to its north
+                src = fx.add("steel-chest", 7, 4, item="iron-plate", net="")
                 fx.supplied[src] = "iron-plate"
                 meter = keys[-1] + ".out"
             p = place(o, "rates", i, fx)
@@ -336,7 +339,7 @@ def t_rates(o, ticks=3600):
             out.append({"case": f"{name}: {mode} ("
                         + ("a full belt, moving)" if mode == "belt to chest"
                            else "an empty belt, moving)"),
-                        "type": name, "got": round(next(r.got for r in m if r.end == meter), 3)})
+                        "type": name, "got": round(next(r.got for r in m if r.end == meter), 3)})  # scan: a rate
             i += 1
     fx = Fixture("rate-belt")
     keys = _belt_line(fx, 2, 6, 12)
@@ -345,7 +348,7 @@ def t_rates(o, ticks=3600):
     o.sink(p, keys[-1] + ".out", cap=math.inf)
     m = o.measure(p, ticks, warm=600)
     out.append({"case": "transport-belt: loader to loader, both lanes", "type": None,
-                "got": round(next(r.got for r in m if r.end == keys[-1] + ".out"), 3)})
+                "got": round(next(r.got for r in m if r.end == keys[-1] + ".out"), 3)})  # scan: a rate
     return out
 
 
@@ -364,16 +367,19 @@ def stack_layout(units, bands, coal="loader"):
     the bottom of each unit's ore belt, plates out at the bottom of its plate belt, coal in from
     the east (a full belt, or ``coal="inserter"``: one fast inserter from a chest). -> (layout,
     {"ore": [tiles], "plates": [tiles], "coal": tile, "coal_chest": key or None})."""
-    unit = [g for g in _ghosts("smelter-stack-ghosts.json") if 86 <= g["x"] < 97]
-    band = [g for g in unit if 108 <= g["y"] < 112 and g["n"] not in ("transport-belt",
-                                                                      "underground-belt")]
+    # the ghosts hold the game's positions: each is read as its origin cell (the game boundary)
+    ghosts = [dict(g, cell=CAT.origin_of(g["n"], g["x"], g["y"], g["d"]))
+              for g in _ghosts("smelter-stack-ghosts.json")]
+    unit = [g for g in ghosts if 86 <= g["cell"][0] <= 96]
+    band = [g for g in unit if 108 <= g["cell"][1] <= 111 and g["n"] not in ("transport-belt",
+                                                                              "underground-belt")]
     fx = Fixture(f"stack-{units}x{bands}-{coal}")
     east = 11 * (units - 1)
     ug = {"input": "in", "output": "out"}
 
     def put(g, dx, dy):
         attrs = {"ug": ug[g["ug"]]} if g.get("ug") else {}
-        fx.add(g["n"], g["x"] - 86 + dx, g["y"] - 100 + dy, g["d"], **attrs)
+        fx.add(g["n"], g["cell"][0] - 86 + dx, g["cell"][1] - 100 + dy, g["d"], **attrs)
 
     for u in range(units):
         dx = 11 * u
@@ -387,18 +393,18 @@ def stack_layout(units, bands, coal="loader"):
                 for x, d in ((86, (0, -1)), (91, (0, 1)), (96, (0, -1))):
                     fx.belt(x - 86 + dx, y - 100 + dy, d)
         for b in range(bands):
-            for x in (90.5, 95.5):
-                fx.add("medium-electric-pole", x - 86 + dx, 108.5 - 100 + 4 * (bands - 1) - 4 * b)
+            for x in (90, 95):
+                fx.add("medium-electric-pole", x - 86 + dx, 108 - 100 + 4 * (bands - 1) - 4 * b)
     yb = 4 * (bands - 1) - 100
-    fx.add("underground-belt", 98.5 - 86 + east, 113.5 + yb, 12, ug="in")
+    fx.add("underground-belt", 98 - 86 + east, 113 + yb, 12, ug="in")
     fx.belt(99 - 86 + east, 113 + yb, (-1, 0))
-    fx.add("medium-electric-pole", 85.5 - 86, 108.5 + yb)
+    fx.add("medium-electric-pole", 85 - 86, 108 + yb)
     chest = None
     if coal == "inserter":
-        fx.add("fast-inserter", 100.5 - 86 + east, 113.5 + yb, 4)       # picks from the east
-        chest = fx.add("steel-chest", 101.5 - 86 + east, 113.5 + yb, item="coal", net="")
+        fx.add("fast-inserter", 100 - 86 + east, 113 + yb, 4)           # picks from the east
+        chest = fx.add("steel-chest", 101 - 86 + east, 113 + yb, item="coal", net="")
         fx.supplied[chest] = "coal"
-        fx.add("medium-electric-pole", 100.5 - 86 + east, 112.5 + yb)
+        fx.add("medium-electric-pole", 100 - 86 + east, 112 + yb)
     return fx, {"ore": [(89 - 86 + 11 * u, 117 + yb) for u in range(units)],
                 "plates": [(91 - 86 + 11 * u, 117 + yb) for u in range(units)],
                 "coal": (99 - 86 + east, 113 + yb), "coal_chest": chest}
@@ -428,7 +434,7 @@ def t_stack(o, ticks=3600):
         for u, h in enumerate(heads):
             got = sum(r.got for r in m if r.end == h)
             out.append({"case": f"stack {units}x{bands} bands, coal by {coal}: unit {u + 1} "
-                                f"plates", "got": round(got, 3), "settled": m.settled,
+                                f"plates", "got": round(got, 3), "settled": m.settled,  # scan: a rate
                         "windows": m.windows, "dark": p.dark})
     return out
 

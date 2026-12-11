@@ -28,16 +28,16 @@ class TerrainMergeTest(unittest.TestCase):
     """10-29 run: ``fk read-terrain --area`` of the north copper replaced the whole base's
     terrain with that one area."""
 
-    BASE = terrain.merge("nauvis", (-10, -10, 10, 10), [block(
-        (-10, -10, 10, 10), water=[(-5, -5), (5, 5)],
+    BASE = terrain.merge("nauvis", (-10, -10, 9, 9), [block(
+        (-10, -10, 9, 9), water=[(-5, -5), (5, 5)],
         resources={"iron-ore": [[0, 0, 500], [1, 0, 600]]})])
 
     def test_an_area_reads_into_the_file(self):
-        north = terrain.merge("nauvis", (-10, -40, 10, -20), [block(
-            (-10, -40, 10, -20), water=[(0, -30)], resources={"copper-ore": [[2, -25, 900]]},
+        north = terrain.merge("nauvis", (-10, -40, 9, -21), [block(
+            (-10, -40, 9, -21), water=[(0, -30)], resources={"copper-ore": [[2, -25, 900]]},
             tick=99)])
         got = terrain.combine(self.BASE, north)
-        self.assertEqual(got.area, (-10, -40, 10, 10))
+        self.assertEqual(got.area, (-10, -40, 9, 9))
         self.assertEqual(got.water, frozenset({(-5, -5), (5, 5), (0, -30)}))
         self.assertEqual(got.resources["iron-ore"], {(0, 0): 500, (1, 0): 600})
         self.assertEqual(got.resources["copper-ore"], {(2, -25): 900})
@@ -45,10 +45,10 @@ class TerrainMergeTest(unittest.TestCase):
         self.assertEqual(got.tiles, {"water": 3})          # apart: the counts add up
 
     def test_inside_the_new_area_the_new_read_wins(self):
-        again = terrain.merge("nauvis", (0, 0, 10, 10), [block(
-            (0, 0, 10, 10), resources={"iron-ore": [[0, 0, 450]]})])     # (1,0) mined out, (5,5) filled
+        again = terrain.merge("nauvis", (0, 0, 9, 9), [block(
+            (0, 0, 9, 9), resources={"iron-ore": [[0, 0, 450]]})])     # (1,0) mined out, (5,5) filled
         got = terrain.combine(self.BASE, again)
-        self.assertEqual(got.area, (-10, -10, 10, 10))
+        self.assertEqual(got.area, (-10, -10, 9, 9))
         self.assertEqual(got.water, frozenset({(-5, -5)}))
         self.assertEqual(got.resources["iron-ore"], {(0, 0): 450})
 
@@ -56,8 +56,8 @@ class TerrainMergeTest(unittest.TestCase):
         folder = tempfile.mkdtemp(prefix="fkterrain-merge-")
         try:
             terrain.save(self.BASE, os.path.join(folder, "map.terrain.json"))
-            north = terrain.merge("nauvis", (-10, -40, 10, -20),
-                                  [block((-10, -40, 10, -20), water=[(0, -30)])]).to_dict()
+            north = terrain.merge("nauvis", (-10, -40, 9, -21),
+                                  [block((-10, -40, 9, -21), water=[(0, -30)])]).to_dict()
 
             class Rcon:
                 def __enter__(self):
@@ -78,11 +78,11 @@ class TerrainMergeTest(unittest.TestCase):
                     return json.load(fh), out.getvalue()
 
             d, text = run()
-            self.assertEqual(d["area"], [-10, -40, 10, 10])
+            self.assertEqual(d["area"], [-10, -40, 9, 9])
             self.assertEqual(d["water"], [[0, -30], [-5, -5], [5, 5]])
             self.assertIn("merged into the old -10,-10,9,9", text)
             d, _text = run("--replace")
-            self.assertEqual(d["area"], [-10, -40, 10, -20])
+            self.assertEqual(d["area"], [-10, -40, 9, -21])
             self.assertEqual(d["water"], [[0, -30]])
         finally:
             shutil.rmtree(folder, ignore_errors=True)
@@ -118,7 +118,7 @@ class CaptureTest(unittest.TestCase):
     def test_only_what_stands_in_the_slot(self):
         # 10-31: `fk capture lab u0` took a drill of the next slot, whose box reached over the edge
         from fkcore import capture, link
-        lua = capture.lua_capture("lab", "lab", (0, 0, 20, 20), "t")
+        lua = capture.lua_capture("lab", "lab", (0, 0, 19, 19), "t")      # cells 0..19
         link.assert_safe(lua)
         self.assertIn("inside(src[b.entity_number])", lua)
         self.assertIn("p.x >= 0 and p.x < 20 and p.y >= 0 and p.y < 20", lua)

@@ -271,6 +271,10 @@ class _Value:
     def __hash__(self):
         return hash((type(self).__name__, self._key(), id(self._node)))
 
+    def __reduce__(self):
+        """Saved and loaded with its node: values of one node saved together load into one."""
+        return type(self), (*self._key(), self._node)
+
     def __repr__(self):
         body = ", ".join(repr(v) for v in self._key())
         return f"{type(self).__name__}({body}, {self._node.path})"
@@ -412,6 +416,9 @@ class Box(_Value):
     """A closed pair of cells: columns x0..x1 and rows y0..y1, both ends included."""
     __slots__ = ("_b",)
     _fields = ("_b",)
+
+    def __reduce__(self):
+        return Box, (*self._b, self._node)
 
     def __init__(self, x0, y0, x1, y1, node):
         b = tuple(_whole(v, n) for v, n in zip((x0, y0, x1, y1), ("x0", "y0", "x1", "y1")))

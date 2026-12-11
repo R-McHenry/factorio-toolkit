@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import connect, flow, merge
+from fkcore import centres, connect, flow, merge
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
@@ -42,7 +42,9 @@ class MergeTest(unittest.TestCase):
 
     def connected(self, ctx, factory):
         flat = elaborate_file(os.path.join(self.dir, f"{factory}.fk"), CAT)
-        rep = connect.connect(ctx.layouts[factory], CAT, connect.endpoints(flat))
+        # the judge is the router's side: the layout goes in by its centres
+        rep = connect.connect(centres.enter(ctx.layouts[factory], CAT), CAT,
+                              connect.endpoints(flat))
         return {n: r.status for n, r in rep.nets.items()}, rep.leaks
 
     def test_merge_then_chests_to_net_then_back(self):

@@ -13,7 +13,7 @@ import tempfile
 import time
 import unittest
 
-from fkcore import flow, fkp, lanes, link
+from fkcore import centres, flow, fkp, lanes, link
 from fkcore import throughput as tp
 from fkcore.catalog import Catalog
 from fkcore.sense import Verdict
@@ -48,14 +48,15 @@ class LuaOneLineTest(unittest.TestCase):
 
 def ring_layout():
     """A belt ring 5x5 (east on top, south on the right, west at the bottom, north on the left),
-    fed by a side-load onto its top and taken from by an inserter on its right."""
-    rows = [f"e r/t{x} transport-belt {x}.5,0.5 E net=a" for x in range(0, 4)]
-    rows += [f"e r/r{y} transport-belt 4.5,{y}.5 S net=a" for y in range(0, 4)]
-    rows += [f"e r/b{x} transport-belt {x}.5,4.5 W net=a" for x in range(4, 0, -1)]
-    rows += [f"e r/l{y} transport-belt 0.5,{y}.5 N net=a" for y in range(4, 0, -1)]
-    rows += [f"e s/b{j} transport-belt 2.5,{-j - 0.5} S net=a" for j in range(4)]
-    rows += ["e r/i0 inserter 5.5,2.5 W net=a", "e c/c0 wooden-chest 6.5,2.5"]
-    return fkp.loads("fkp 1 factory t\n" + "\n".join(rows))
+    fed by a side-load onto its top and taken from by an inserter on its right. The lane graph
+    is the router's: the layout goes to it as the router holds it."""
+    rows = [f"e r/t{x} transport-belt {x},0 E net=a" for x in range(0, 4)]
+    rows += [f"e r/r{y} transport-belt 4,{y} S net=a" for y in range(0, 4)]
+    rows += [f"e r/b{x} transport-belt {x},4 W net=a" for x in range(4, 0, -1)]
+    rows += [f"e r/l{y} transport-belt 0,{y} N net=a" for y in range(4, 0, -1)]
+    rows += [f"e s/b{j} transport-belt 2,{-j - 1} S net=a" for j in range(4)]
+    rows += ["e r/i0 inserter 5,2 W net=a", "e c/c0 wooden-chest 6,2"]
+    return centres.enter(fkp.loads("fkp 2 factory t\n" + "\n".join(rows)), CAT)
 
 
 class RingTest(unittest.TestCase):

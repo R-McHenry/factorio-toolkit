@@ -17,6 +17,7 @@ module Gears size %dx10 {
   c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
   a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(18, 5)
+  acc = Entity<name=accumulator> @(4, 6)
 }
 """
 
@@ -25,7 +26,7 @@ def laid(text):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay = expand.expand_factory(flat, CAT)[0]
-    return {k: (e.x, e.y) for k, e in lay.entities.items()}
+    return {k: lay.xy(e) for k, e in lay.entities.items()}
 
 
 def turned(x, y, rot):
@@ -34,14 +35,33 @@ def turned(x, y, rot):
     return x, y
 
 
+def origin(cells):
+    """The origin cell of a footprint that has no direction (G11): on each axis the middle
+    cell, the higher of the two middle ones on an even side."""
+    xs, ys = sorted({x for x, _ in cells}), sorted({y for _, y in cells})
+    return xs[len(xs) // 2], ys[len(ys) // 2]
+
+
+def footprint(x, y, w, h):
+    """The cells of a w x h piece whose origin cell is (x, y)."""
+    return [(x - w // 2 + i, y - h // 2 + j) for i in range(w) for j in range(h)]
+
+
 class OriginsTest(unittest.TestCase):
     def test_a_turned_module_turns_about_its_origin(self):
-        local = {"ga/c/c0": (1.5, 1.5), "ga/a/m0": (9.5, 2.5), "ga/b/c0": (18.5, 5.5)}
+        # footprints in the module: two chests, a 3x3 assembler and a 2x2 accumulator, whose
+        # origin is the higher middle cell, so a turn moves it within the footprint
+        local = {"ga/c/c0": footprint(1, 1, 1, 1), "ga/a/m0": footprint(9, 2, 3, 3),
+                 "ga/b/c0": footprint(18, 5, 1, 1), "ga/acc/m0": footprint(4, 6, 2, 2)}
         for rot in range(4):
             got = laid(GEARS % 20 + f"ga = Gears @(40, 40, rot {rot})\n")
-            for key, (x, y) in local.items():
-                tx, ty = turned(x - 0.5, y - 0.5, rot)          # about the middle of its cell
-                self.assertEqual(got[key], (40.5 + tx, 40.5 + ty), (rot, key))
+            for key, cells in local.items():
+                # every cell turned about the module's origin cell
+                want = origin([(40 + tx, 40 + ty) for tx, ty in
+                               (turned(x, y, rot) for x, y in cells)])
+                self.assertEqual(got[key], want, (rot, key))
+        # rot 3: cells 45..46 x 36..37, the origin cell (4, 6) itself at (46, 36)
+        self.assertEqual(got["ga/acc/m0"], (46, 37))
 
     def test_a_turned_module_that_grows_keeps_its_pieces(self):
         for rot in range(4):
@@ -57,9 +77,9 @@ module Pair size 40x30 {
 p = Pair @(99, 99, rot 2)
 """
         got = laid(text)
-        x, y = turned(1.5, 1.5, 1)
-        x, y = turned(x + 5, y, 2)
-        self.assertEqual(got["p/g/c/c0"], (100 + x, 100 + y))
+        x, y = turned(1, 1, 1)
+        x, y = turned(x + 4, y, 2)
+        self.assertEqual(got["p/g/c/c0"], (99 + x, 99 + y))
 
     def test_a_literal_is_placed_by_its_files_origin(self):
         with tempfile.TemporaryDirectory() as d:
@@ -73,16 +93,16 @@ p = Pair @(99, 99, rot 2)
                 fh.write(text)
             flat = elaborate_file(path, CAT)
             lay = expand.expand_factory(flat, CAT)[0]
-            got = sorted((e.x, e.y) for e in lay.entities.values())
-            self.assertEqual(got, [(105.5, 103.5), (108.5, 103.5)])
+            got = sorted(lay.xy(e) for e in lay.entities.values())
+            self.assertEqual(got, [(105, 103), (108, 103)])
             # a chest added west of them moves nothing that stood
             rows.insert(0, {"name": "wooden-chest", "x": 1.5, "y": 3.5})
             with open(os.path.join(d, "two.json"), "w") as fh:
                 json.dump(rows, fh)
             flat = elaborate_file(path, CAT)
             lay = expand.expand_factory(flat, CAT)[0]
-            got = sorted((e.x, e.y) for e in lay.entities.values())
-            self.assertEqual(got, [(101.5, 103.5), (105.5, 103.5), (108.5, 103.5)])
+            got = sorted(lay.xy(e) for e in lay.entities.values())
+            self.assertEqual(got, [(101, 103), (105, 103), (108, 103)])
 
 
 if __name__ == "__main__":

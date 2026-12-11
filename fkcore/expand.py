@@ -39,12 +39,13 @@ from dataclasses import dataclass
 
 from . import arms as armsmod
 from . import avail as availmod
+from . import cells
 from . import fkp as fkpmod
 from . import quality as _quality
 from . import placer
 from .codec import config_text
 from . import frames
-from .compose import turn, turn_rigid, unturn
+from .compose import turn_cell, turn_piece, unturn
 from .frame import Frame
 from . import hull as hullmod
 from .fragments import E, N, S, W, FEnt, Fragment, FragmentError, Role, _finish, fragment
@@ -160,28 +161,12 @@ _LEFT = {N: W, E: N, S: E, W: S}          # the lane on the left of a belt headi
 _STEP = {N: (0, -1), E: (1, 0), S: (0, 1), W: (-1, 0)}
 
 
-def _unturn(x, y, size, rot):
-    """A point in the factory frame -> the instance's own frame (the inverse of ``compose.turn``):
-    ``turn`` of this is ``(x, y)`` again. ``size`` is the instance's unturned (w, h). Through
-    ``frames`` (``compose.unturn``): before, a frame that isn't square came back a tile off at rot
-    1 and 3 (ISOTROPY-AUDIT rule 5)."""
-    return unturn(x, y, rot, size)
-
-
-def _turn_entity(cat, name, x, y, d, rot, size):
-    """(x, y, d): an entity of a fragment (or a Literal) at centre (x, y) facing ``d`` in its
-    instance's frame of ``size``, turned ``rot`` as ``compose.turn`` turns the frame. Its
-    footprint turns whole (``frames.Footprint``), centre and size together: an entity with no
-    direction (``d`` None, the game's north) whose footprint isn't square (a combinator, 1x2)
-    takes the turned direction, so it covers 2x1 at rot 1 and 3 where its centre now is; a square
-    one keeps None (ISOTROPY-AUDIT rule 6)."""
-    r = turn_rigid(rot % 4, (size[0], size[1]))
-    if d is not None or not rot % 4 or cat is None or not cat.has_entity(name):
-        x, y = r.point(x, y)
-        return x, y, (None if d is None else r.dir(d))
-    w, h = cat.size(name)
-    fp = frames.apply(r, frames.Footprint(x, y, w, h, frames.N))
-    return fp.x, fp.y, (fp.dir if w != h else None)
+def _unturn2(x2, y2, size, rot):
+    """A point in doubled integers (``cells.centre2``) in the factory frame -> the instance's
+    own frame, the same way (the inverse of ``compose.turn``, every number doubled). ``size`` is
+    the instance's unturned (w, h)."""
+    x, y = unturn(x2, y2, rot, (2 * size[0], 2 * size[1]))
+    return int(x), int(y)
 
 
 def _port_tile(port, frame, choice=None):
@@ -204,7 +189,7 @@ def _port_tile(port, frame, choice=None):
     side = port.side
     w, h = frame.box[2], frame.box[3]
     along = h if side in ("e", "w") else w
-    k = port.pos if port.pos is not None else along // 2
+    k = port.pos if port.pos is not None else along // 2  # scan: the middle cell, whole
     if frame.is_box and frame.box[0] == 0 and frame.box[1] == 0:
         if not 0 <= k < along:
             raise FragmentError(f"port {port.name}: {port.at()} is off the frame (its {side} "
@@ -298,22 +283,26 @@ def _port_choice(flat, key):
 
 
 def _point_of(flat, lay, key, cat):
-    """Where a netlist endpoint stands in the factory frame: its entity's position, or for a port
-    (2.0.48: an edge, no entity of its own) the tile just inside its edge."""
+    """Where a netlist endpoint stands in the factory frame, its centre in doubled integers
+    (``cells.centre2``): its entity's, or for a port (2.0.48: an edge, no entity of its own) the
+    cell's just inside its edge."""
     if key in flat.ports:
         if cat is None:
             return None
         # 2.1.28: only the port's own module (port_edges of every module, for each partner, was
         # ~30 s of the 20261030-2352 world's place step)
         edge = _module_edges(flat, lay, key.rsplit("/", 1)[0], cat, {}).get(key)
-        return None if edge is None else (edge.inside[0] + 0.5, edge.inside[1] + 0.5)
+        return None if edge is None else cells.centre2(edge.inside)
     e = lay.entities.get(key)
-    return None if e is None else (float(e.x), float(e.y))
+    if e is None or cat is None:
+        return None
+    return cells.centre2(lay.xy(e), cat.size(e.name), lay.dir(e))
 
 
 def _partner_points(flat, lay, key, cat=None):
-    """The factory positions of the other ends of the nets that name port ``key``: what the port
-    faces, and so which tile of its side the build chooses. The **outside** nets come first (the
+    """The factory centres (doubled, ``_point_of``) of the other ends of the nets that name port
+    ``key``: what the port faces, and so which tile of its side the build chooses. The
+    **outside** nets come first (the
     parent's end is the partner a plot's port lines up with; the module's own route bends inside
     its frame), the inside ones only when no outside end is placed."""
     outside, inside = [], []
@@ -345,7 +334,8 @@ def _side_tiles(port, frame, taken):
 
 def _lane_facing(belt, center, targets):
     """The lane of a one-lane port that faces its partner: L when the partner lies on the left of
-    the belt's travel, R when it lies on the right (as ``fkcore.lanes`` names the lanes)."""
+    the belt's travel, R when it lies on the right (as ``fkcore.lanes`` names the lanes).
+    ``center`` and ``targets`` are points in doubled integers."""
     if not targets:
         return "L"
     tx = sum(t[0] for t in targets) / len(targets)
@@ -392,12 +382,12 @@ def _choose_port_tiles(flat, lay, cat=None):
                 continue
             port = flat.ports[key]
             x, y, out = _port_tile(port, frame)
-            own = [_unturn(tx - at[0], ty - at[1], (w, h), at[2])
+            own = [_unturn2(tx - 2 * at[0], ty - 2 * at[1], (w, h), at[2])
                    for tx, ty in _partner_points(flat, lay, key, cat)]
             if port.pos is None:
                 cands = _side_tiles(port, frame, used) or _side_tiles(port, frame, set())
                 if own:
-                    x, y = min(cands, key=lambda t: (round(_dist(t, own), 6), t[1], t[0]))
+                    x, y = min(cands, key=lambda t: (_dist(t, own), t[1], t[0]))
                 elif (x, y) in used:            # the middle is another port's: step aside
                     x, y = cands[0]
                 out = _PORT_OUT[port.side]
@@ -407,14 +397,15 @@ def _choose_port_tiles(flat, lay, cat=None):
             elif port.lane is not None:
                 lane = port.lane
             else:
-                lane = _lane_facing(belt, (x + 0.5, y + 0.5), own)
+                lane = _lane_facing(belt, cells.centre2((x, y)), own)
             tiles[key] = (x, y, out, lane)
             used.add((x, y))
 
 
 def _dist(tile, points):
-    """The squared distance from a tile's center to the nearest of ``points``."""
-    cx, cy = tile[0] + 0.5, tile[1] + 0.5
+    """The squared distance from a cell's centre to the nearest of ``points``, in doubled
+    integers (four times the distance squared)."""
+    cx, cy = cells.centre2(tile)
     return min((cx - x) ** 2 + (cy - y) ** 2 for x, y in points)
 
 
@@ -484,7 +475,7 @@ def _module_edges(flat, lay, path, cat, out):
             if port is None or d is None:
                 continue
             dx, dy = _STEP[d]
-            here = (math.floor(x), math.floor(y))           # the inside role's virtual belt: outside
+            here = (x, y)                     # the inside role's virtual belt: outside
             ahead = (here[0] + dx, here[1] + dy)
             behind = (here[0] - dx, here[1] - dy)
             fluid = port.items[0] if len(port.items) == 1 and port.right is None \
@@ -524,7 +515,7 @@ def _module_fragment(flat, path, cat):
             # middle
             free = _side_tiles(port, frame, set(seen))
             if free:
-                mid = (w if port.side in ("n", "s") else h) // 2
+                mid = (w if port.side in ("n", "s") else h) // 2  # scan: the middle cell
                 x, y = min(free, key=lambda t: (abs((t[0] if port.side in ("n", "s") else t[1])
                                                     - mid), t))
         if (x, y) in seen:
@@ -550,9 +541,9 @@ def _module_fragment(flat, path, cat):
             inner, outer = held(flat._in_hold), held(flat._out_hold)
             inside_side, outside_side = "in", "out"
         roles[inside_role] = Role(inside_role, inside_side, [item] if item else [], [key],
-                                  [(ox + 0.5, oy + 0.5, belt)])
+                                  [(ox, oy, belt)])
         roles[outside_role] = Role(outside_role, outside_side, [item] if item else [], [key],
-                                   [(x + 0.5, y + 0.5, belt)])
+                                   [(x, y, belt)])
         # 2.0.48: a paired port's lanes are a ``lanes A | B`` pair on one side: its role is the
         # pair's (both lanes come in, or go out, on the one belt across the edge). A one-item
         # port that drives one lane of a pair drives that lane's own net, as a machine does
@@ -642,10 +633,11 @@ def _row_belt_leaves(flat, path, frag):
         return False
     w, h = parent.size
     for ax, ay, ad in frag.roles["out"].attach:
-        x, y, d = turn(float(ax), float(ay), ad, int(hint[2]) % 4, frag.size)
-        hd = int(d) // 4
-        tx = math.floor(x + hint[0]) + (0, 1, 0, -1)[hd]
-        ty = math.floor(y + hint[1]) + (-1, 0, 1, 0)[hd]
+        rot = int(hint[2]) % 4
+        x, y = turn_cell(ax, ay, rot, frag.size)
+        hd = cells.quarters(cells.turn_dir(ad, rot))
+        tx = x + hint[0] + (0, 1, 0, -1)[hd]
+        ty = y + hint[1] + (-1, 0, 1, 0)[hd]
         if not (0 <= tx < w and 0 <= ty < h):
             return True
     return False
@@ -656,8 +648,7 @@ def _drills_only(frag):
     and the router lays the belt over them (``lanesearch.LaneJob.mines``)."""
     ents = [e for e in frag.entities if e.role != "out"]
     out = frag.roles["out"]
-    roles = dict(frag.roles, out=Role("out", "out", out.items, out.machines,
-                                       [(frag.size[0] / 2, frag.size[1] / 2, None)]))
+    roles = dict(frag.roles, out=Role("out", "out", out.items, out.machines, [(0, 0, None)]))
     return _finish(Fragment(frag.kind, dict(frag.params), ents, roles, frag.size))
 
 
@@ -761,13 +752,16 @@ def _single(flat, keys, cat, ins, outs):
     fields = _module_fields(m, cat)
     if fields:
         attrs["config"] = config_text(fields)
-    ents = [FEnt(local, m.prototype, w / 2, h / 2, _facing(m, cat), None, attrs)]
+    # facing north, its frame's first cell is its footprint's: the origin is that far in
+    nb = cells.north_box((w, h))
+    at = (-nb[0], -nb[1])
+    ents = [FEnt(local, m.prototype, at, _facing(m, cat), None, attrs)]
     roles = {}
     for i, (_net, items) in enumerate(ins):
-        roles[f"in{i + 1}"] = Role(f"in{i + 1}", "in", items, [local], [(w / 2, h / 2, None)])
+        roles[f"in{i + 1}"] = Role(f"in{i + 1}", "in", items, [local], [at + (None,)])
     for i, (_net, items) in enumerate(outs):
         name = "out" if i == 0 else f"out{i + 1}"
-        roles[name] = Role(name, "out", items, [local], [(w / 2, h / 2, None)])
+        roles[name] = Role(name, "out", items, [local], [at + (None,)])
     return _finish(Fragment(flat.insts[keys[0].rsplit("/", 1)[0]].kind, {}, ents, roles, (w, h)))
 
 
@@ -791,9 +785,9 @@ def _machine_attrs(m):
         if k in m.extra:
             attrs[k] = m.extra[k]
     if m.drain is not None:
-        attrs["rate"] = fkpmod.fmt(m.drain)
+        attrs["rate"] = _num(m.drain)
     if m.makes and not m.recipe and not m.source and "resource" not in m.extra:
-        attrs["rate"] = fkpmod.fmt(next(iter(m.makes.values())))
+        attrs["rate"] = _num(next(iter(m.makes.values())))
     if m.source and "item" not in attrs and m.makes and not m.extra.get("buffer"):
         attrs["item"] = next(iter(m.makes))
     if m.takes is not None and m.sink and len(m.takes) == 1:
@@ -839,7 +833,7 @@ def _request_fields(item, request, rate, most=None):
     if request is not None:
         count = int(request)
     elif rate is not None and not math.isinf(rate):
-        count = max(10, math.ceil(rate * 60))
+        count = max(10, math.ceil(rate * 60))  # scan: an item count
     else:
         count = 100
     items = item if isinstance(item, list) else [item]
@@ -863,8 +857,14 @@ def _param_text(v):
     if isinstance(v, list):
         return "|".join(str(x) for x in v)
     if isinstance(v, float):
-        return fkpmod.fmt(v)
+        return _num(v)
     return str(v)
+
+
+def _num(v):
+    """A real number (a rate, a parameter) as the text writes it: a whole one without a point."""
+    v = float(v)
+    return str(int(v)) if v == int(v) else repr(v)
 
 
 def _turned_frame(frame, rot):
@@ -917,12 +917,12 @@ def cell_of_hint(flat, cat, path, hint):
     """The ``@(x, y, rot r)`` to write for instance ``path`` whose origin hint, as the layout code
     holds it, is ``hint``: its origin cell (``lang.cell_hint`` and ``elaborate._machine_hint``,
     undone)."""
-    from . import cells, lang
+    from . import lang
     x, y, rot = lang.hint_cell(*hint)
     inst = flat.insts.get(path)
     if inst is not None and is_single(inst) and len(inst.machines) == 1:
-        w, h = cat.size(flat.machines[inst.machines[0]].prototype)
-        dx, dy = cells.turn(-(w // 2), -(h // 2), int(rot))
+        nb = cells.north_box(cat.size(flat.machines[inst.machines[0]].prototype))
+        dx, dy = cells.turn(nb[0], nb[1], int(rot))
         x, y = x - dx, y - dy
     return _clean(x), _clean(y), rot
 
@@ -1102,11 +1102,12 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
                 notes.append(f"{path}: {exc}")
                 continue
             for e in _put(lay, path, inst, frag, binding, at, notes, cat):
-                xmax, ymax = _grow(cat, e, xmax, ymax)
+                xmax, ymax = _grow(cat, lay, e, xmax, ymax)
             # 2.0.48: a port lays nothing, so the frame itself counts toward the layout's size
+            # (``frame_of``: its last column and row left out, as the router reads it)
             fx0, fy0, fx1, fy1 = frame_of(flat, lay, path, cat)
             xmax, ymax = max(xmax, fx1), max(ymax, fy1)
-            xmin, ymin = min(xmin, math.floor(fx0)), min(ymin, math.floor(fy0))
+            xmin, ymin = min(xmin, fx0), min(ymin, fy0)
             continue
         if inst.kind == "Literal" and inst.literal is not None:
             # imported from a file: placed by its hint like any fragment, keys from the import
@@ -1117,13 +1118,13 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
             lay.insts[path] = fkpmod.Inst(path, "Literal", params, x0, y0, rot, sig)
             carry = _port_carriers(flat, path, ents)
             for e in ents:
-                x, y, d = _turn_entity(cat, e.name, float(e.x), float(e.y), e.dir, rot, size)
+                # a Literal's entities stand in its own frame (their own node)
+                (x, y), d = turn_piece(cat, e.name, e.xy(e.node), e.d(e.node), rot, size)
                 attrs = dict(armsmod.turned(e.attrs, rot))
                 if attrs.get("net") in carry:
                     attrs["net"] = carry[attrs["net"]]
-                placed = fkpmod.Entity(e.key, e.name, _clean(x + x0), _clean(y + y0), d, attrs)
-                lay.add(placed)
-                xmax, ymax = _grow(cat, placed, xmax, ymax)
+                placed = lay.put(e.key, e.name, x + x0, y + y0, d, attrs)
+                xmax, ymax = _grow(cat, lay, placed, xmax, ymax)
             continue
         if inst.kind == "Literal":
             if previous is None or path not in previous.insts:
@@ -1132,8 +1133,9 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
             lay.insts[path] = previous.insts[path]
             for key, e in previous.entities.items():
                 if e.owner == path:
-                    lay.add(fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs)))
-                    xmax, ymax = _grow(cat, e, xmax, ymax)
+                    x, y = previous.xy(e)
+                    placed = lay.put(e.key, e.name, x, y, previous.dir(e), dict(e.attrs))
+                    xmax, ymax = _grow(cat, lay, placed, xmax, ymax)
             continue
         if "at" not in inst.hints and "patch" in inst.hints:
             on_patch.append(path)
@@ -1148,7 +1150,7 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
             continue
         at = _origin(flat, path, cat, frag.size, frames)
         for e in _put(lay, path, inst, frag, binding, at, notes, cat):
-            xmax, ymax = _grow(cat, e, xmax, ymax)
+            xmax, ymax = _grow(cat, lay, e, xmax, ymax)
     for path in on_patch:
         at, line, frag, binding, more = _on_patch(flat, lay, path, cat, ground)
         if at is None:
@@ -1160,13 +1162,13 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
             checks.append(more["check"])
         for e in _put(lay, path, flat.insts[path], frag, binding, at, notes, cat,
                       skip=more.get("skip", ()), extra=more.get("attrs")):
-            xmax, ymax = _grow(cat, e, xmax, ymax)
+            xmax, ymax = _grow(cat, lay, e, xmax, ymax)
     # 2.0.41 (PLAN-GLOBAL phase A): every port's tile, chosen facing its partner where neither a
     # pin nor a committed record holds it, and recorded in the .fkp under the port's own key
     _choose_port_tiles(flat, lay, cat)
     lay.ports = _port_records(flat, lay)
     for e in lay.entities.values():
-        for tx, ty in fkpmod.tiles_of(cat, e):
+        for tx, ty in lay.cells(cat, e):
             xmin, ymin = min(xmin, tx), min(ymin, ty)
     lay.size = (xmax, ymax)
     lay.low = (int(xmin), int(ymin))           # 5.1 (ISOTROPY-AUDIT rule 1): the extent box
@@ -1193,7 +1195,7 @@ def _put(lay, path, inst, frag, binding, at, notes, cat=None, skip=(), extra=Non
     for fe in frag.entities:
         if fe.local in skip:
             continue
-        x, y, d = _turn_entity(cat, fe.name, float(fe.x), float(fe.y), fe.dir, rot, frag.size)
+        (x, y), d = turn_piece(cat, fe.name, fe.cell, fe.d, rot, frag.size)
         attrs = dict(armsmod.turned(fe.attrs, rot))
         if extra and fe.local in extra:
             attrs.update(extra[fe.local])
@@ -1206,9 +1208,7 @@ def _put(lay, path, inst, frag, binding, at, notes, cat=None, skip=(), extra=Non
                     and cat.kind(fe.name) not in fkpmod.LANE_TYPES:
                 net = fkpmod.hand_net(net)
             attrs["net"] = net
-        e = fkpmod.Entity(f"{path}/{fe.local}", fe.name, _clean(x + x0), _clean(y + y0), d, attrs)
-        lay.add(e)
-        added.append(e)
+        added.append(lay.put(f"{path}/{fe.local}", fe.name, x + x0, y + y0, d, attrs))
     return added
 
 
@@ -1217,16 +1217,16 @@ def _taken(flat, lay, cat):
     and the tiles its routes start or end on."""
     taken = set()
     for e in lay.entities.values():
-        taken |= fkpmod.tiles_of(cat, e)
+        taken |= lay.cells(cat, e)
     for path, rec in lay.insts.items():
         if rec.kind == "Literal" or path not in flat.insts:
             continue
-        taken |= frame_shape_of(flat, lay, path, cat).tiles()
+        taken |= frame_shape_of(flat, lay, path, cat).tiles()  # scan: a Frame's cells
         for _role, side, _net, (x, y, d) in attach_points(flat, lay, path, cat):
             if d is None:
                 continue
             k, sign = _H[int(d)], (1 if side == "out" else -1)
-            taken.add((math.floor(x) + sign * _DX[k], math.floor(y) + sign * _DY[k]))
+            taken.add((x + sign * _DX[k], y + sign * _DY[k]))
     return taken
 
 
@@ -1341,9 +1341,8 @@ def patch_cover(flat, path, cat, ground, lo, hi):
         if other_path == path:
             continue
         box = planned_frame(flat, other_path, cat, cache)
-        if box is not None:
-            taken |= {(x, y) for x in range(int(box[0]), int(math.ceil(box[2])))
-                      for y in range(int(box[1]), int(math.ceil(box[3])))}
+        if box is not None:                     # a Frame's box: its last column and row left out
+            taken |= {(x, y) for x in range(box[0], box[2]) for y in range(box[1], box[3])}
     other = placer.others(_drill_of(frag, cat), res, ground.ore)
     k, spot = placer.cover(_row_maker(flat, inst, frag), lo, hi, cat, ore, ground.blocked, taken,
                            ground.box, other)
@@ -1358,8 +1357,10 @@ def patch_cover(flat, path, cat, ground, lo, hi):
     return k, spot, text
 
 
-def _grow(cat, e, xmax, ymax):
-    for tx, ty in fkpmod.tiles_of(cat, e):
+def _grow(cat, lay, e, xmax, ymax):
+    """(xmax, ymax) grown to hold entity ``e`` of ``lay``: the frame's size, its column and row
+    counts from the origin."""
+    for tx, ty in lay.cells(cat, e):
         xmax, ymax = max(xmax, tx + 1), max(ymax, ty + 1)
     return xmax, ymax
 
@@ -1369,15 +1370,19 @@ def _clean(v):
 
 
 def attach_points(flat, lay, path, cat):
-    """[(role, side, net, (x, y, dir))] of a placed instance, in the factory frame."""
+    """[(role, side, net, (x, y, dir))] of a placed instance, in the factory frame: (x, y) the
+    cell the route meets (whole numbers), dir the way its carrier runs; dir None: the machine
+    itself, (x, y) no cell the route reads. It reads the layout's instance records only, so a
+    centre layout (``centres.enter``) gives the same answer."""
     rec = lay.insts[path]
     frag, binding = fragment_of(flat, path, cat)
     out = []
     for name, role in frag.roles.items():
         net = binding.get(name)
         for ax, ay, ad in role.attach:
-            x, y, d = turn(float(ax), float(ay), ad, rec.rot, frag.size)
-            out.append((name, role.side, net, (_clean(x + rec.x), _clean(y + rec.y), d)))
+            x, y = turn_cell(ax, ay, rec.rot, frag.size)
+            d = None if ad is None else cells.turn_dir(ad, rec.rot)
+            out.append((name, role.side, net, (x + rec.x, y + rec.y, d)))
     return out
 
 
@@ -1492,9 +1497,9 @@ def frame_of(flat, lay, path, cat):
 
 def frame_overlaps(flat, lay, cat, claims=False):
     """[(a, b, (x0, y0, x1, y1), n)]: every two placed sealed modules whose frames share tiles,
-    neither inside the other, with the box of the shared tiles and their count ``n`` (2.0.75: a
-    warning, never a stop; the router lets either module's nets use the shared tiles, each in the
-    way of the other's). 41-hull: two polygons whose boxes meet but whose tiles do not are no
+    neither inside the other, with the box of the shared tiles (its first and last cells) and
+    their count ``n`` (2.0.75: a warning, never a stop; the router lets either module's nets use
+    the shared tiles, each in the way of the other's). 41-hull: two polygons whose boxes meet but whose tiles do not are no
     overlap; ``n`` is the box's area when both are boxes. ``claims``: judge what each declares
     (``claim_shape_of``, its territory or declaration) in place of its achieved hull (3.4: the
     bootstrap's Blue1 sat on Sci's declared top rows while their hulls shared nothing yet, and
@@ -1517,7 +1522,7 @@ def frame_overlaps(flat, lay, cat, claims=False):
                 continue
             shared = p.overlap(q)
             if shared:
-                out.append((a, b, shared.box, shared.area))
+                out.append((a, b, shared.cell_box, shared.area))
     return out
 
 
@@ -1734,7 +1739,8 @@ def explain(flat, lay, path, cat) -> str:
         carriers = [k for k in mine if lay.entities[k].net == net
                     and k.rsplit("/", 1)[1] in {e.local for e in frag.entities if e.role == name}]
         (ax, ay, ad), = role.attach[:1] or [(0, 0, None)]
-        x, y, d = turn(ax, ay, ad, rec.rot, frag.size)
+        x, y = turn_cell(ax, ay, rec.rot, frag.size)
+        d = None if ad is None else cells.turn_dir(ad, rec.rot)
         where = f"{fkpmod.fmt(x + rec.x)},{fkpmod.fmt(y + rec.y)}"
         if d is not None:
             where += " " + fkpmod.DIRS[d]
@@ -1837,7 +1843,8 @@ def _explain_bus(flat, lay, path, frag, binding):
                        f"{_span(sorted(stair, key=fkpmod.natural_key))} only")
             continue
         (ax, ay, ad), = role.attach
-        x, y, d = turn(ax, ay, ad, rec.rot, frag.size)
+        x, y = turn_cell(ax, ay, rec.rot, frag.size)
+        d = cells.turn_dir(ad, rec.rot)
         where = f"{fkpmod.fmt(x + rec.x)},{fkpmod.fmt(y + rec.y)} {fkpmod.DIRS[d]}"
         out.append(f"  {side:<4} {local:<5} {m.extra['at']:<4} net {binding[local]:<14} attach "
                    f"{where:<11} carriers {path}/{local}, staircase "

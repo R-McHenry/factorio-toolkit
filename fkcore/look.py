@@ -7,7 +7,7 @@ summary, every verdict that is not ok, the "changes here" list, and the live ren
 design render (``compose.render_scene`` of ``scene.from_capture`` and of ``scene.design_scene``;
 after a finished apply both render the same text: look parity). A built underground belt with no
 partner (or with an end of the same kind, so no tunnel forms) also gets a warning line,
-``UNPAIRED``, with its position: a report line, never a gate. ``--write-marks`` writes the new
+``UNPAIRED``, with its cell: a report line, never a gate. ``--write-marks`` writes the new
 marks into the surface ``.fkp``, as the offline ``sense`` command does, so the next look says
 ``marked`` for them.
 
@@ -57,7 +57,7 @@ class LookError(ValueError):
 @dataclass
 class Look:
     surface: str
-    area: tuple
+    area: tuple                      # a box, its first and last cells
     policy: dict
     rep: sense.SenseReport
     design: str                      # the design render of the area
@@ -80,12 +80,12 @@ class Look:
 
     def lines(self):
         p = self.policy
-        a = cells.area_text(cells.from_half_open(self.area))
+        a = cells.area_text(self.area)
         out = [f"look {self.surface} --source world, area {a}, tick {self.rep.tick}: ok "
                f"{self.ok}/{self.designed} designed entities (notify {p['notify']}; watch plots "
                f"{p['plots']}, sanctioned {p['sanctioned']})"]
         out += self.rep.lines()
-        out += [f"  UNPAIRED {u['name']} {scene.num(u['x'])},{scene.num(u['y'])} "
+        out += [f"  UNPAIRED {u['name']} {u['x']},{u['y']} "
                 f"({u['ug']}; {u['why']})" for u in self.unpaired]
         stale = sum(1 for v in self.rep.verdicts if v.wrong_items)
         relay = sum(1 for v in self.rep.verdicts if v.wrong_items and v.renet)
@@ -172,13 +172,14 @@ def policy(sf, notify=None, watch=None):
 
 
 def default_area(s, cat):
-    """The tile box of everything designed on the surface, plus a 2-tile margin."""
+    """The box (first and last cells) of everything designed on the surface, plus a 2-cell
+    margin."""
     from .apply import scope_area
     return scope_area(s.rows(), cat)
 
 
 def _ug_step(direction):
-    """The unit step of a cardinal direction, or None (scene.DIRS; 0 N, 4 E, 8 S, 12 W)."""
+    """The step of a cardinal direction, or None (scene.DIRS; 0 N, 4 E, 8 S, 12 W)."""
     d = scene.DIRS.get(int(direction))
     return d[1] if d else None
 
@@ -193,9 +194,9 @@ def _ug_walk(t, index):
     dx, dy = step
     if t["ug"] == "output":
         dx, dy = -dx, -dy
-    x, y = float(t["x"]), float(t["y"])
+    x, y = t["x"], t["y"]
     for k in range(1, int(scene.UG_MAX.get(t["name"], 5)) + 1):
-        for other in index.get((round(x + k * dx, 2), round(y + k * dy, 2)), ()):
+        for other in index.get((x + k * dx, y + k * dy), ()):
             if other is not t and other["name"] == t["name"] \
                     and int(other["direction"]) == int(t["direction"]):
                 return other
@@ -204,7 +205,7 @@ def _ug_walk(t, index):
 
 def unpaired(live):
     """The built underground belts of a live scene with no partner: one dict each, with name,
-    position, its end kind and why. The game's ``pair`` is trusted when the capture has it; on a
+    cell, its end kind and why. The game's ``pair`` is trusted when the capture has it; on a
     capture without it the walk pairs an input ahead with an output (and an output behind with an
     input). A ghost is never judged: a ghost pair is not built, and a ghost is no partner. This is
     a warning in the look's report, never a gate."""
@@ -212,8 +213,7 @@ def unpaired(live):
     for t in live["things"]:
         if t["type"] == "underground-belt" and not t["ghost"] \
                 and t.get("ug") in ("input", "output"):
-            key = (round(float(t["x"]), 2), round(float(t["y"]), 2))
-            index.setdefault(key, []).append(t)
+            index.setdefault((t["x"], t["y"]), []).append(t)
     out = []
     for t in live["things"]:
         if t["type"] != "underground-belt" or t["ghost"] \
@@ -223,7 +223,7 @@ def unpaired(live):
         if other is None:
             why = f"no partner within {int(scene.UG_MAX.get(t['name'], 5))} tiles"
         elif other["ug"] == t["ug"]:
-            why = (f"partner at {scene.num(other['x'])},{scene.num(other['y'])} is another "
+            why = (f"partner at {other['x']},{other['y']} is another "
                    f"{other['ug']}, so it points the same way")
         else:
             continue                      # a capture without `pair`: the walk found the partner
@@ -233,12 +233,13 @@ def unpaired(live):
 
 def report(s, live, cat, area, pol, net_items=None, own=None, view=None, facts=None,
            tags=None, placements=None) -> Look:
-    """The look at ``area`` of the composed ``s`` against the ``live`` scene. Pure. ``own``: the
+    """The look at ``area`` (a box, its first and last cells) of the composed ``s`` against the
+    ``live`` scene. Pure. ``own``: the
     toolkit's own entities (``fkcore.own``): those the design dropped read unowned. ``view``
     (``vision.View``): zoom, layers and image; ``facts``: the game's vision read
     (``vision.facts_from_read``); ``tags``: ``vision.design_tags``; ``placements`` (3.1): the
     registry's records that are not this design's (``placements.explaining``)."""
-    area = tuple(int(v) for v in area)
+    area = tuple(cells.area(cells.area_text(area)))
     rep = sense.sense(s, live, cat, list(area), pol, net_items=net_items, own=own,
                       placements=placements)
     dsc = scene.design_scene(s, cat, list(area))
@@ -268,7 +269,7 @@ class MapLook:
     notes: list = field(default_factory=list)
 
     def lines(self):
-        a = cells.area_text(cells.from_half_open(self.area))
+        a = cells.area_text(self.area)
         out = [f"look {self.surface} --source world, area {a}, tick {self.tick}: map view at "
                f"zoom {self.zoom}, counts per cell (verdicts come from a look at zoom 1 to 4 "
                f"of {vision.MAP_TILES} tiles or fewer)"]
@@ -282,7 +283,7 @@ class MapLook:
 
 def image_path(game, area, zoom):
     """Where ``--image`` writes when no path is given: ``<game>/out/look-X0_Y0_X1_Y1-zN.png``."""
-    a = cells.area_text(cells.from_half_open(area), "_")
+    a = cells.area_text(area, "_")
     return os.path.join(game, "out", f"look-{a}-z{zoom}.png")
 
 
@@ -306,13 +307,14 @@ def _rows(text, w, h):
 
 
 def side_by_side(design, live, area, max_width=MAX_WIDTH):
-    """-> (lines, tiles that differ): the two renders next to each other, each row labelled with
-    its y; one above the other when two would not fit in ``max_width`` columns."""
-    x0, y0, x1, y1 = (int(v) for v in area)
-    w, h = x1 - x0, y1 - y0
+    """-> (lines, tiles that differ): the two renders of ``area`` (a box, its first and last
+    cells) next to each other, each row labelled with its y; one above the other when two would
+    not fit in ``max_width`` columns."""
+    x0, y0, x1, y1 = area
+    w, h = cells.box_size(area)
     d, l = _rows(design, w, h), _rows(live, w, h)
     differ = sum(1 for dr, lr in zip(d, l) for a, b in zip(dr, lr) if a != b)
-    out = [f"render: design | live, x {x0}..{x1 - 1}, y {y0}..{y1 - 1} (. a free tile): "
+    out = [f"render: design | live, x {x0}..{x1}, y {y0}..{y1} (. a free tile): "
            f"{differ} tiles differ"]
     if 2 * w + 9 <= max_width:
         out += [f"{y0 + i:>5} {dr} | {lr}" for i, (dr, lr) in enumerate(zip(d, l))]
@@ -324,7 +326,8 @@ def side_by_side(design, live, area, max_width=MAX_WIDTH):
 
 def run(r, game, cat, area=None, notify=None, watch=None, write_marks=False, tag="look",
         view=None, surface=None, force=None):
-    """Look at ``area`` of the game codebase ``game`` in the game: snapshot, sense, render; write
+    """Look at ``area`` (a box, its first and last cells) of the game codebase ``game`` in the
+    game: snapshot, sense, render; write
     the marks (``write_marks``) and push (notify all). ``view`` (``vision.View``): zoom, layers,
     image; a map look returns a :class:`MapLook`. ``surface`` (3.1.1): another surface than the
     game's own (a placement's, the lab's): read there, against an empty design, with ``force``."""
@@ -345,11 +348,11 @@ def run(r, game, cat, area=None, notify=None, watch=None, write_marks=False, tag
         view = dataclasses.replace(view, image=image_path(game, area, view.zoom))
     if view is not None and not view.plain:
         tags = vision.design_tags(game, sf, s)
-        area = tuple(int(v) for v in area)
+        area = tuple(cells.area(cells.area_text(area)))
         timings = []
         if vision.map_mode(area, view.zoom):
             raw = _vision_facts(r, sf, s, area, view, tags[0], True, timings)
-            facts = vision.facts_from_read(raw)
+            facts = vision.facts_from_read(raw, cat)
             dsc = scene.design_scene(s, cat, list(area))
             lines, image = vision.compose_view(view, vision.Frame(area, view.zoom), cat, dsc,
                                                None, facts, tags[0], tags,
@@ -358,14 +361,14 @@ def run(r, game, cat, area=None, notify=None, watch=None, write_marks=False, tag
                            [f"composed surface: {p}" for p in s.problems])
     items, notes = net_items(game, sf, cat)
     pol = policy(sf, notify, watch)
-    live = scene.from_capture(link.snapshot(r, sf.name, area, tag, keep=False))
+    live = scene.from_capture(link.snapshot(r, sf.name, area, tag, keep=False), cat)
     facts = tags = None
     if view is not None and not view.plain:
         raw = _vision_facts(r, sf, s, area, view, (), False, timings)
         tags = vision.design_tags(game, sf, s)
-        facts = vision.facts_from_read(raw, live, tags[0]) if raw is not None else None
+        facts = vision.facts_from_read(raw, cat, live, tags[0]) if raw is not None else None
         if facts is None and view.layers:
-            facts = vision.facts_from_read({}, live, tags[0])
+            facts = vision.facts_from_read({}, cat, live, tags[0])
     from . import placements as placementsmod
     recs = placementsmod.explaining(placementsmod.load(game, sf.name), s)
     lk = report(s, live, cat, area, pol, items, ownmod.load(game, sf.name), view, facts, tags,

@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import avail, expand, lang, route, settingwords
+from fkcore import avail, centres, expand, lang, route, settingwords
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -32,7 +32,7 @@ GLASS = "module Glass size 30x28 {\n" + GLASS_BODY + "}\nm = Glass @(0, 0)\n"
 def _layout(src):
     f = lang.parse(src, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
-    lay, _ = expand.expand_factory(flat, CAT)
+    lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
     return flat, lay
 
 

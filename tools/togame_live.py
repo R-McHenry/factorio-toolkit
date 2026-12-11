@@ -44,7 +44,7 @@ watch plots:      keep
 watch sanctioned: mark 2h
 notify            off
 """
-AREA = (190, 590, 252, 642)
+AREA = (190, 590, 251, 641)              # its first and last cells
 RESULTS = []
 
 
@@ -68,7 +68,7 @@ def game(d, name):
 
 def count(r, what):
     """How many things of the lab force stand in AREA: ``ghost``, ``built`` or a prototype."""
-    x0, y0, x1, y1 = AREA
+    x0, y0, x1, y1 = link.game_area(AREA)
     area = f"area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, force = 'lab'"
     if what == "ghost":
         body = f"s.count_entities_filtered{{{area}, type = 'entity-ghost'}}"
@@ -80,7 +80,10 @@ def count(r, what):
     return int(r.lua(f"local s = game.get_surface('lab') rcon.print({body})").strip())
 
 
-def recipe(r, x, y, to=None):
+def recipe(r, cat, m, to=None):
+    """The recipe of composed machine ``m`` as the game has it (found at its game position);
+    ``to`` sets it first."""
+    x, y = cat.centre_of(m.name, (m.x, m.y), m.dir)              # scan: compose.Placed's cell
     setit = f"e.set_recipe('{to}') " if to else ""
     return r.lua("local e = game.get_surface('lab').find_entities_filtered{position = "
                  f"{{{x}, {y}}}, radius = 0.3, type = 'assembling-machine'}}[1] {setit}"
@@ -90,7 +93,7 @@ def recipe(r, x, y, to=None):
 def records(root):
     own = ownmod.load(root, "lab") or {}
     recs = placements.load(root, "lab")
-    return (sorted((r.key, r.name, r.x, r.y, r.dir, r.net) for r in own.values()),
+    return (sorted((r.key, r.name, r.x, r.y, r.dir, r.net) for r in own.values()),  # scan: own.Row's cell
             sorted((k, v.module, tuple(v.area), v.label) for k, v in recs.items()))
 
 
@@ -136,12 +139,12 @@ def main():
                     f"{len(after_paste[0])} own rows; placements {after_paste[1]}")
                 # 4. a hand edit holds the paste; --yes pastes
                 m = next(e for e in design if e.attrs.get("recipe") == "iron-gear-wheel")
-                had = recipe(r, m.x, m.y)
-                recipe(r, m.x, m.y, to="copper-cable")
+                had = recipe(r, cat, m)
+                recipe(r, cat, m, to="copper-cable")
                 said = []
                 code, ctx = togame.run("apply", root, script="lab.build.fkb", cat=cat, link=r,
                                        echo=said.append)
-                held = recipe(r, m.x, m.y)
+                held = recipe(r, cat, m)
                 ran = [s.split()[1] for s in said if s.startswith("[game]")]
                 say(had == "iron-gear-wheel" and code == 1 and ran == ["diff"]
                     and held == "copper-cable" and any("by-hand" in s for s in said),
@@ -151,7 +154,7 @@ def main():
                 said = []
                 code, ctx = togame.run("apply", root, script="lab.build.fkb", cat=cat, link=r,
                                        extra=["diff --yes"], echo=said.append)
-                back = recipe(r, m.x, m.y)
+                back = recipe(r, cat, m)
                 ran = [s.split()[1] for s in said if s.startswith("[game]")]
                 code2, ctx = togame.diff(root, cat=cat, link=r, echo=quiet)
                 # (the exit is 1: the apply names what it replaced as by-hand too, and the

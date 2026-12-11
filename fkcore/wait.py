@@ -56,7 +56,8 @@ def ghost_counts(capture, names=None):
 
 
 def _area_text(area):
-    return cells.area_text(cells.from_half_open(area))
+    """``area``, a box (its first and last cells), as an area is written."""
+    return cells.area_text(area)
 
 
 def clear_line(area, names=None):
@@ -77,7 +78,8 @@ def left_line(area, counts, names=None):
 
 def run(r, surface, area, names=None, max_s=DEFAULT_MAX, poll_s=DEFAULT_POLL,
         clock=None, sleep=None, tag="wait"):
-    """Poll ``area`` until its ghosts are gone or ``max_s`` has passed -> (exit code, lines).
+    """Poll ``area`` (a box: its first and last cells) until its ghosts are gone or ``max_s``
+    has passed -> (exit code, lines).
 
     ``link.snapshot(..., keep=False)`` is the read (the same capture a look takes, without the
     report or the render). ``clock``/``sleep`` default to ``time.monotonic``/``time.sleep``; the

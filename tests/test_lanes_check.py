@@ -12,7 +12,7 @@ nets into the same machines, whoever drives them.
 """
 import unittest
 
-from fkcore import expand, lang, route
+from fkcore import expand, lang, steps
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -117,7 +117,7 @@ class LanesCheckTest(unittest.TestCase):
             f = lang.parse(src, "t.fk")
             flat = elaborate(f, dict(f.modules), CAT, "t")
             lay, _notes = expand.expand_factory(flat, CAT)
-            r = route.route_layout(flat, lay, CAT)
+            r = steps.route(flat, lay, CAT)
             counts.append(sum(1 for e in r.layout.entities.values()
                               if e.name == "transport-belt"))
         self.assertLess(counts[1], counts[0])

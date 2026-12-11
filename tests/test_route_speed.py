@@ -6,7 +6,7 @@ import random
 import unittest
 from unittest import mock
 
-from fkcore import expand, lang, lanephys, lanesearch as ls, route, unitroute
+from fkcore import centres, expand, lang, lanephys, lanesearch as ls, route, unitroute
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.steiner import Grid
@@ -46,7 +46,7 @@ class SameSearchOnce(unittest.TestCase):
         cat = Catalog.load()
         f = lang.parse(GREEN_CELL, "g.fk")
         flat = elaborate(f, dict(f.modules), cat, "g")
-        lay, _n = expand.expand_factory(flat, cat)
+        lay = centres.enter(expand.expand_factory(flat, cat)[0], cat)
         real, n = route._route_one, [0]
 
         def counted(*a, **kw):
@@ -71,15 +71,14 @@ class SameSearchOnce(unittest.TestCase):
     def test_far_ground_not_handed_on(self):
         """What stands far outside the unit's box is in no ground its searches are handed
         (negotiation[2]: every ground was the whole layout), and the routes are the same."""
-        from fkcore import fkp
         cat = Catalog.load()
         f = lang.parse(GREEN_CELL, "g.fk")
         flat = elaborate(f, dict(f.modules), cat, "g")
-        lay0, _n = expand.expand_factory(flat, cat)
-        lay1, _n = expand.expand_factory(flat, cat)
+        lay0 = centres.enter(expand.expand_factory(flat, cat)[0], cat)
+        lay1 = centres.enter(expand.expand_factory(flat, cat)[0], cat)
         w, h = lay1.size
         for i in range(300):
-            lay1.add(fkp.Entity(f"far/c{i}", "wooden-chest", w + 100 + (i % 30) + 0.5,
+            lay1.add(centres.Entity(f"far/c{i}", "wooden-chest", w + 100 + (i % 30) + 0.5,
                                 h + 100 + i // 30 + 0.5, None, {}))
         real, sizes = route._route_one, []
 
@@ -115,7 +114,7 @@ class RateModelOnce(unittest.TestCase):
         cat = Catalog.load()
         f = lang.parse(GREEN_CELL, "g.fk")
         flat = elaborate(f, dict(f.modules), cat, "g")
-        lay, _n = expand.expand_factory(flat, cat)
+        lay = centres.enter(expand.expand_factory(flat, cat)[0], cat)
         real, calls = rates.solve, []
 
         def solve(flat_, *a, **kw):

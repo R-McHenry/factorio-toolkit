@@ -33,13 +33,14 @@ NAMES = {"early-mall": "agent/docs/examples/early-mall.fk",
 
 
 def placed(path, cat):
-    """(flat, layout) of the source at ``path``, placed by its hints (nothing routed)."""
-    from fkcore import expand, lang
+    """(flat, layout) of the source at ``path``, placed by its hints (nothing routed). The
+    layout is the router's (``centres.enter``): this tool only routes."""
+    from fkcore import centres, expand, lang
     from fkcore.elaborate import elaborate
     with open(path, encoding="utf-8") as fh:
         f = lang.parse(fh.read(), path)
     flat = elaborate(f, dict(f.modules), cat, os.path.splitext(os.path.basename(path))[0])
-    return flat, expand.expand_factory(flat, cat)[0]
+    return flat, centres.enter(expand.expand_factory(flat, cat)[0], cat)
 
 
 def order_of(flat, seed):

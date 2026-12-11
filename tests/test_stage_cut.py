@@ -61,7 +61,7 @@ def dnp(lay):
 
 
 def places(lay):
-    return {k: (e.name, e.x, e.y, e.dir) for k, e in lay.entities.items()}
+    return {k: (e.name, *lay.xy(e), lay.dir(e)) for k, e in lay.entities.items()}
 
 
 class Cut(unittest.TestCase):

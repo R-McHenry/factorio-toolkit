@@ -6,7 +6,7 @@
   connectivity), so every hand of a captured hub read SPILL."""
 import unittest
 
-from fkcore import fkp
+from fkcore import centres, fkp
 from fkcore.catalog import Catalog
 from fkcore.connect import connect, graph
 
@@ -14,7 +14,7 @@ CAT = Catalog.load()
 
 
 def L(text, name="t"):
-    return fkp.loads(f"fkp 1 factory {name}\n" + "\n".join(l.strip() for l in text.splitlines()))
+    return fkp.loads(f"fkp 2 factory {name}\n" + "\n".join(l.strip() for l in text.splitlines()))
 
 
 def clashes(lines):
@@ -31,20 +31,20 @@ class RailsShareTiles(unittest.TestCase):
         self.assertFalse(fkp.rails_share("straight-rail", "transport-belt"))
         lay = L(self.LAY)
         self.assertEqual(clashes(fkp.invariants(lay, CAT)), [])
-        self.assertEqual(clashes(graph(lay, CAT).problems), [])
+        self.assertEqual(clashes(graph(centres.enter(lay, CAT), CAT).problems), [])
 
     def test_a_rail_and_a_belt_still_clash(self):
-        lay = L(self.LAY + "\n e r/b0 transport-belt 0.5,1.5 E net=a")
+        lay = L(self.LAY + "\n e r/b0 transport-belt 0,1 E net=a")
         self.assertTrue(clashes(fkp.invariants(lay, CAT)))
 
 
 class LiteralCarriers(unittest.TestCase):
     def leaks(self, hand):
         lay = L(f"""
-            e W/b0 transport-belt 0.5,-0.5 E net=W/belt0
-            e W/i0 bulk-inserter 0.5,0.5 N net={hand}
-            e W/b1 transport-belt 0.5,1.5 E net=W/belt1""")
-        return connect(lay, CAT).leaks
+            e W/b0 transport-belt 0,-1 E net=W/belt0
+            e W/i0 bulk-inserter 0,0 N net={hand}
+            e W/b1 transport-belt 0,1 E net=W/belt1""")
+        return connect(centres.enter(lay, CAT), CAT).leaks          # the router's side
 
     def test_a_literals_hand_onto_its_own_belt_is_no_spill(self):
         self.assertEqual(self.leaks("W/hand0"), [])
@@ -61,9 +61,9 @@ class LiteralWiresOnPoles(unittest.TestCase):
         from types import SimpleNamespace
         from fkcore import circuits
         lay = L("""
-            e E/medium-electric-pole0 medium-electric-pole 0.5,0.5
-            e E/medium-electric-pole1 medium-electric-pole 5.5,0.5
-            e E/bulk-inserter0 bulk-inserter 2.5,2.5 N wire=2,medium-electric-pole0,2""")
+            e E/medium-electric-pole0 medium-electric-pole 0,0
+            e E/medium-electric-pole1 medium-electric-pole 5,0
+            e E/bulk-inserter0 bulk-inserter 2,2 N wire=2,medium-electric-pole0,2""")
         layer = SimpleNamespace(lay=lay, members={}, wires={})
         used = lambda k, c: circuits._Layer._pole_used(layer, k, c, "pstock")
         layer._literal_colours = lambda: circuits._Layer._literal_colours(layer)

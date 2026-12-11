@@ -68,7 +68,7 @@ class _Game(unittest.TestCase):
 
     def carriers(self, net, lay=None):
         lay = lay or self.layout()
-        return sorted((e.name, e.x, e.y, e.dir) for e in lay.entities.values()
+        return sorted((e.name, *lay.xy(e), lay.dir(e)) for e in lay.entities.values()
                       if e.owner == f"~{net}")
 
     def route_txt(self):
@@ -181,7 +181,7 @@ class RenameTest(_Game):
         out = {}
         for e in lay.entities.values():
             if e.owner.startswith("~"):
-                out.setdefault(e.owner[1:], []).append((e.name, e.x, e.y, e.dir))
+                out.setdefault(e.owner[1:], []).append((e.name, *lay.xy(e), lay.dir(e)))
         return {n: sorted(v) for n, v in out.items()}
 
     def test_a_renamed_sealed_instance_keeps_every_route(self):
@@ -226,7 +226,7 @@ def nets_of(lay):
     out = {}
     for e in lay.entities.values():
         if e.owner.startswith("~"):
-            out.setdefault(e.owner[1:], []).append((e.name, e.x, e.y, e.dir))
+            out.setdefault(e.owner[1:], []).append((e.name, *lay.xy(e), lay.dir(e)))
     return {n: sorted(v) for n, v in out.items()}
 
 
@@ -313,7 +313,8 @@ class StandingPolesTest(_Game):
     cover = "cover power\n"
 
     def poles(self):
-        return sorted((e.name, e.x, e.y) for e in self.layout().entities.values()
+        lay = self.layout()
+        return sorted((e.name, *lay.xy(e)) for e in lay.entities.values()
                       if e.owner == "power")
 
     def test_a_new_net_moves_no_standing_pole(self):

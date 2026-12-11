@@ -17,12 +17,12 @@ from fkcore.catalog import Catalog
 from fkcore.sense import Verdict
 
 CAT = Catalog.load()
-WIDE = ("fkp 1 factory t\nsize 300x20\ninst m Literal at 0,0 rot 0 sig -\n"
-        "e m/c0 passive-provider-chest 250.5,10.5\n")
+WIDE = ("fkp 2 factory t\nsize 300x20\ninst m Literal at 0,0 rot 0 sig -\n"
+        "e m/c0 passive-provider-chest 250,10\n")
 
 
 def ports(lay):
-    return sorted((float(e.x), float(e.y)) for e in lay.entities.values() if e.name == "roboport")
+    return sorted(lay.xy(e) for e in lay.entities.values() if e.name == "roboport")
 
 
 class CoverIsPureTest(unittest.TestCase):
@@ -40,23 +40,25 @@ class CoverIsPureTest(unittest.TestCase):
 
 
 class ReachTest(unittest.TestCase):
-    STANDING = [(0.0, 0.0, 25.0, 55.0)]
+    """Rows and roboports by their origin cells (a roboport's sides are even: its origin cell is
+    its middle)."""
+    STANDING = [(0, 0, 25.0, 55.0)]
 
     def test_out_of_every_area(self):
-        rows = [("a", "wooden-chest", 50.5, 0.5), ("b", "wooden-chest", 60.5, 0.5)]
+        rows = [("a", "wooden-chest", 50, 0), ("b", "wooden-chest", 60, 0)]
         self.assertEqual(robots.paste_reach(rows, self.STANDING, CAT), [rows[1]])
 
     def test_the_paste_roboport_gives_its_area_when_it_joins(self):
-        rows = [("b", "wooden-chest", 90.5, 0.5), ("r", "roboport", 48, 0)]
+        rows = [("b", "wooden-chest", 90, 0), ("r", "roboport", 48, 0)]
         self.assertEqual(robots.paste_reach(rows, self.STANDING, CAT), [])
 
     def test_one_built_out_of_its_network_gives_nothing(self):
         # inside the construction area (robots build it) but 52 away: a network of its own
-        rows = [("b", "wooden-chest", 90.5, 0.5), ("r", "roboport", 52, 0)]
+        rows = [("b", "wooden-chest", 90, 0), ("r", "roboport", 52, 0)]
         self.assertEqual(robots.paste_reach(rows, self.STANDING, CAT), [rows[0]])
 
     def test_a_roboport_out_of_reach_comes_first(self):
-        rows = [("a", "wooden-chest", 200.5, 0.5), ("z", "roboport", 200, 10)]
+        rows = [("a", "wooden-chest", 200, 0), ("z", "roboport", 200, 10)]
         self.assertEqual([r[0] for r in robots.paste_reach(rows, self.STANDING, CAT)], ["z", "a"])
 
 
@@ -68,25 +70,25 @@ def _ctx(verdicts, roboports, free=False):
 
 class ReportBomReachTest(unittest.TestCase):
     def test_a_reach_check_names_them(self):
-        vs = [Verdict("not-placed", "wooden-chest", 60.5, 0.5, "nauvis:world/c0"),
-              Verdict("ghost", "wooden-chest", 10.5, 0.5, "nauvis:world/c1"),
-              Verdict("ok", "wooden-chest", 70.5, 0.5, "nauvis:world/c2")]
-        lines, check = flow._reach(_ctx(vs, [(0.0, 0.0, 25.0, 55.0)]))
+        vs = [Verdict("not-placed", "wooden-chest", 60, 0, "nauvis:world/c0"),
+              Verdict("ghost", "wooden-chest", 10, 0, "nauvis:world/c1"),
+              Verdict("ok", "wooden-chest", 70, 0, "nauvis:world/c2")]
+        lines, check = flow._reach(_ctx(vs, [(0, 0, 25.0, 55.0)]))
         self.assertEqual(check.code, "REACH")
         self.assertIn("1 of the 2 ghosts the paste lays", check.msg)
         self.assertIn("world/c0", lines[1])
         self.assertTrue(flow._stopping(types.SimpleNamespace(stop_on={"reach"}), [check]))
 
     def test_nothing_read_nothing_said(self):
-        vs = [Verdict("not-placed", "wooden-chest", 600.5, 0.5, "k")]
+        vs = [Verdict("not-placed", "wooden-chest", 600, 0, "k")]
         self.assertIsNone(flow._reach(_ctx(vs, None)))
-        self.assertIsNone(flow._reach(_ctx(vs, [(0.0, 0.0, 25.0, 55.0)], free=True)))
-        self.assertIsNone(flow._reach(_ctx(vs, [(600.0, 0.0, 25.0, 55.0)])))
+        self.assertIsNone(flow._reach(_ctx(vs, [(0, 0, 25.0, 55.0)], free=True)))
+        self.assertIsNone(flow._reach(_ctx(vs, [(600, 0, 25.0, 55.0)])))
 
 
 def _design(text):
-    return compose.compose(fkp.loads("fkp 1 surface lab\nplot sa at 0,0 rot 0 size 40x20\n"),
-                           {"sa": fkp.loads("fkp 1 factory sa\nsize 40x20\n"
+    return compose.compose(fkp.loads("fkp 2 surface lab\nplot sa at 0,0 rot 0 size 40x20\n"),
+                           {"sa": fkp.loads("fkp 2 factory sa\nsize 40x20\n"
                                             "cover robots robots roboport=roboport\n" + text)},
                            CAT)
 
@@ -96,7 +98,7 @@ class ScaffoldTest(unittest.TestCase):
     items were what its replacements waited for. 3.1: a moved roboport of the toolkit's is no
     exception any more (2.1.3 had ordered it out at once)."""
     S = _design("e robots/r0 roboport 18,6\n")
-    AREA = (0, 0, 40, 20)
+    AREA = (0, 0, 39, 19)                       # first and last cells
 
     def before(self, action):
         return types.SimpleNamespace(verdicts=[

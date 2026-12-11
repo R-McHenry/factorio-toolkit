@@ -91,7 +91,7 @@ from . import arms as armsmod
 from . import fkp as fkpmod
 from . import quality as _quality
 
-__all__ = ["CodecError", "BLUEPRINT_VERSION", "rows_of", "blueprint", "read_blueprint",
+__all__ = ["CodecError", "BLUEPRINT_VERSION", "rows_of", "entity_of", "blueprint", "read_blueprint",
            "parse_blueprint", "fkp_to_blueprint", "blueprint_to_fkp", "pole_wires",
            "circuit_wires", "wire_attrs", "POLE_COPPER", "CIRCUIT_ATTRS", "control_behavior",
            "parse_condition", "signal_type", "connector", "links_of", "RAW_ATTRS", "BP_REFUSED",
@@ -161,14 +161,47 @@ class CodecError(ValueError):
     """A malformed blueprint string."""
 
 
-def rows_of(lay):
-    """The layout's entities as codec rows, in canonical key order."""
+_CAT = []
+
+
+def default_catalog(cat=None):
+    """``cat``, or the default catalog (loaded once) for a caller without one: an entity's game
+    position needs its prototype's size."""
+    if cat is not None:
+        return cat
+    if not _CAT:
+        from .catalog import Catalog
+        _CAT.append(Catalog.load())
+    return _CAT[0]
+
+
+_catalog = default_catalog
+
+
+def rows_of(lay, cat=None):
+    """The layout's entities as codec rows, in canonical key order. A row is the game's side of
+    the record: ``x``, ``y`` are the entity's game position (``cat.centre_of`` of its origin cell,
+    by its prototype's size; ``cat`` None takes the default catalog)."""
+    cat = _catalog(cat)
     out = []
     for key in sorted(lay.entities, key=fkpmod.natural_key):
         e = lay.entities[key]
-        out.append({"src": e.key, "name": e.name, "x": e.x, "y": e.y, "direction": e.dir,
+        d = lay.dir(e)
+        x, y = cat.centre_of(e.name, lay.xy(e), d)
+        out.append({"src": e.key, "name": e.name, "x": _num(x), "y": _num(y), "direction": d,
                     "attrs": dict(e.attrs)})
     return out
+
+
+def entity_of(lay, cat, row):
+    """A codec row (its game position) -> the entity of ``lay`` at its origin cell, not added.
+    A position its prototype can't stand at is a ``CodecError``."""
+    d = row.get("direction")
+    try:
+        x, y = cat.origin_of(row["name"], row["x"], row["y"], d)
+    except ValueError as exc:
+        raise CodecError(f"{row.get('src') or row['name']}: {exc}") from None
+    return lay.entity(row["src"], row["name"], x, y, d, row["attrs"])
 
 
 def signal_type(name):
@@ -632,7 +665,9 @@ def pole_reach_edges(rows, cat):
     at = {i: (float(rows[i]["x"]), float(rows[i]["y"])) for i in poles}
     grid = {}
     for i in poles:
-        grid.setdefault((math.floor(at[i][0] / cell), math.floor(at[i][1] / cell)), []).append(i)
+        # a bucket of the blueprint's game positions, as wide as the longest reach
+        bucket = (math.floor(at[i][0] / cell), math.floor(at[i][1] / cell))  # scan: a bucket
+        grid.setdefault(bucket, []).append(i)
     edges = []
     for (cx, cy), here in grid.items():
         near = [j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((cx + dx, cy + dy), ())]
@@ -794,15 +829,19 @@ def _num(v):
 
 
 def fkp_to_blueprint(lay, cat=None) -> str:
-    """With ``cat``, the poles are wired (derived wires; reading drops them again). The layout's
-    ``w`` records are its circuit wires."""
-    rows = rows_of(lay)
+    """With ``cat``, the poles are wired (derived wires; reading drops them again); without, the
+    default catalog places the entities and no pole is wired. The layout's ``w`` records are its
+    circuit wires."""
+    rows = rows_of(lay, cat)
     return blueprint(rows, description="\n".join(fkpmod.record_lines(lay)),
                      label=f"{lay.level} {lay.name}", wires=pole_wires(rows, cat) if cat else None,
                      links=links_of(rows, lay.wires))
 
 
-def blueprint_to_fkp(s, path="<blueprint>"):
+def blueprint_to_fkp(s, path="<blueprint>", cat=None):
+    """A blueprint carrying its .fkp records -> the layout, each entity at the origin cell of
+    its game position (``cat`` None takes the default catalog)."""
+    cat = _catalog(cat)
     rows, description, wires = parse_blueprint(s)
     if not description:
         raise CodecError("the blueprint carries no .fkp records in its description")
@@ -814,6 +853,5 @@ def blueprint_to_fkp(s, path="<blueprint>"):
     for row in rows:
         if row["src"] is None:
             raise CodecError(f"{row['name']} at {row['x']},{row['y']} has no tags.src key")
-        lay.add(fkpmod.Entity(row["src"], row["name"], row["x"], row["y"], row["direction"],
-                              row["attrs"]))
+        lay.add(entity_of(lay, cat, row))
     return lay

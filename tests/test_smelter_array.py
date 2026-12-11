@@ -5,7 +5,7 @@ import json
 import os
 import unittest
 
-from fkcore import connect, expand, fkp, fragments, lang, route, routed, size
+from fkcore import centres, connect, expand, fkp, fragments, lang, route, routed, size
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -30,7 +30,7 @@ def built(text):
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, notes = expand.expand_factory(flat, CAT)
     assert notes == [], notes
-    r = route.route_layout(flat, lay, CAT)
+    r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
     return flat, r, routed.solve(flat, r.layout, CAT)
 
 
@@ -42,18 +42,20 @@ class GeometryTest(unittest.TestCase):
                                                      [["iron-plate"]], fuel="coal", units=2)
         ug = {"input": "in", "output": "out"}
         with open(os.path.join(BENCH, "smelter-stack-ghosts.json"), encoding="utf-8") as fh:
-            ghost = {(g["n"], float(g["x"]), float(g["y"]), g["d"], ug.get(g.get("ug")))
+            # the ghosts are game positions: each read as its origin cell
+            ghost = {(g["n"], *CAT.origin_of(g["n"], g["x"], g["y"], g["d"]), g["d"],
+                      ug.get(g.get("ug")))
                      for g in json.load(fh)["ghosts"] if 86 <= g["x"] < 108}
-        mine = {(e.name, float(e.x) + 86, float(e.y) + 108, e.dir or 0, e.attrs.get("ug"))
+        mine = {(e.name, e.cell[0] + 86, e.cell[1] + 108, e.d or 0, e.attrs.get("ug"))
                 for e in ents}
-        self.assertEqual(mine - ghost, {("underground-belt", 108.5, 113.5, 12, "in")})
-        self.assertEqual(ghost - mine, {("underground-belt", 87.5, 113.5, 12, "in"),
-                                        ("underground-belt", 88.5, 113.5, 12, "out"),
-                                        ("underground-belt", 91.5, 113.5, 12, "in")})
+        self.assertEqual(mine - ghost, {("underground-belt", 108, 113, 12, "in")})
+        self.assertEqual(ghost - mine, {("underground-belt", 87, 113, 12, "in"),
+                                        ("underground-belt", 88, 113, 12, "out"),
+                                        ("underground-belt", 91, 113, 12, "in")})
         self.assertEqual(size_, (23, 10))
-        self.assertEqual(roles["in1"].attach, [(3.5, 9.5, 0), (14.5, 9.5, 0)])
-        self.assertEqual(roles["in2"].attach, [(22.5, 5.5, 12)])
-        self.assertEqual(roles["out"].attach, [(5.5, 9.5, 8), (16.5, 9.5, 8)])
+        self.assertEqual(roles["in1"].attach, [(3, 9, 0), (14, 9, 0)])
+        self.assertEqual(roles["in2"].attach, [(22, 5, 12)])
+        self.assertEqual(roles["out"].attach, [(5, 9, 8), (16, 9, 8)])
 
     def test_the_feed_belts_carry_both_nets(self):
         ents, _roles, _size = fragments.smelter_array(4, "iron-plate", [["iron-ore"], ["coal"]],
@@ -71,7 +73,7 @@ class GeometryTest(unittest.TestCase):
             ents, _roles, (w, h) = fragments.smelter_array(
                 n, "iron-plate", [["iron-ore"], ["coal"]], [["iron-plate"]], fuel="coal")
             self.assertEqual(sum(1 for e in ents if e.name == "stone-furnace"), n)
-            tiles = [t for e in ents for t in CAT.tiles(e.name, e.x, e.y, e.dir or 0)]
+            tiles = [t for e in ents for t in CAT.cells(e.name, e.cell, e.d or 0)]
             self.assertEqual(len(tiles), len(set(tiles)), n)
             self.assertTrue(all(0 <= x < w and 0 <= y < h for x, y in tiles), n)
 
@@ -112,7 +114,8 @@ class RatesTest(unittest.TestCase):
 
     def test_routed_and_connected(self):
         self.assertEqual(self.r.failed, {})
-        self.assertEqual(fkp.invariants(self.r.layout, CAT, nets=self.flat.nets), [])
+        self.assertEqual(fkp.invariants(centres.leave(self.r.layout, CAT), CAT,
+                                        nets=self.flat.nets), [])
         rep = connect.connect(self.r.layout, CAT, connect.endpoints(self.flat))
         self.assertEqual(rep.checks, [])
 
@@ -156,7 +159,7 @@ class ExampleTest(unittest.TestCase):
                             "smelter-array.fk")
         flat = elaborate_file(path, CAT)
         lay, notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual((notes, r.failed), ([], {}))
         self.assertEqual(connect.connect(r.layout, CAT, connect.endpoints(flat)).checks, [])
         rr = routed.solve(flat, r.layout, CAT)

@@ -4,7 +4,7 @@ import os
 import re
 import unittest
 
-from fkcore import avail, connect, expand, fkp, lang, route, routed
+from fkcore import avail, centres, connect, expand, fkp, lang, route, routed
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, elaborate_file
 
@@ -33,7 +33,7 @@ class CircuitRowTest(unittest.TestCase):
         avail.install(None)     # nothing read: hands counted in the fast inserter (route._sizing_hand)
         f = lang.parse(CIRCUITS, "t.fk")
         cls.flat = elaborate(f, dict(f.modules), CAT, "t")
-        lay, _notes = expand.expand_factory(cls.flat, CAT)
+        lay = centres.enter(expand.expand_factory(cls.flat, CAT)[0], CAT)
         cls.lay = route.route_layout(cls.flat, lay, CAT).layout
         cls.r = routed.solve(cls.flat, cls.lay, CAT)
         cls.lines, cls.checks = routed.report(cls.r, "t")
@@ -87,7 +87,7 @@ class RedgreenRoutedTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.flat = elaborate_file(os.path.join(REDGREEN, "main.fk"), CAT)
-        cls.lay = fkp.load(os.path.join(REDGREEN, "main.fkp"))
+        cls.lay = centres.enter(fkp.load(os.path.join(REDGREEN, "main.fkp")), CAT)
         cls.r = routed.solve(cls.flat, cls.lay, CAT)
         cls.lines, cls.checks = routed.report(cls.r, "main")
 
@@ -118,7 +118,7 @@ class RedgreenRoutedTest(unittest.TestCase):
 def _routed(src):
     f = lang.parse(src, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
-    lay, _notes = expand.expand_factory(flat, CAT)
+    lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
     lay = route.route_layout(flat, lay, CAT).layout
     return routed.solve(flat, lay, CAT)
 

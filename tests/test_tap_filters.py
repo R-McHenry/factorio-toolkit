@@ -5,7 +5,7 @@ netlist sends the chest. A hand into an assembler, or off a belt of only the che
 left alone."""
 import unittest
 
-from fkcore import expand, lang, route
+from fkcore import centres, expand, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -29,7 +29,7 @@ t = Tap @(0, 0)
 def placed(text):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
-    return flat, expand.expand_factory(flat, CAT)[0]
+    return flat, centres.enter(expand.expand_factory(flat, CAT)[0], CAT)     # the router's side
 
 
 def into(lay, chest):

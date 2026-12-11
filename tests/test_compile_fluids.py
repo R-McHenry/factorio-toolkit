@@ -8,7 +8,7 @@ import os
 import tempfile
 import unittest
 
-from fkcore import compiled, connect, expand, fkp as fkpmod, fluid_route, lang, route
+from fkcore import centres, compiled, connect, expand, fkp as fkpmod, fluid_route, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -69,7 +69,7 @@ net w2: wb.w_out -> sink
 def placed(text):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
-    return flat, expand.expand_factory(flat, CAT)[0]
+    return flat, centres.enter(expand.expand_factory(flat, CAT)[0], CAT)   # the router's side
 
 
 def carriers(lay, prefix, dx=0, dy=0):
@@ -126,7 +126,7 @@ class FluidUnitsTest(unittest.TestCase):
         statuses, checks = connected(flat, r.layout)
         self.assertEqual(set(statuses.values()), {"connected"})
         self.assertEqual(checks, [])
-        self.assertEqual(fkpmod.invariants(r.layout, CAT, nets=flat.nets), [])
+        self.assertEqual(fkpmod.invariants(centres.leave(r.layout, CAT), CAT, nets=flat.nets), [])
         self.assertEqual(route.seal_checks(flat, r.layout, CAT), [])
 
     def test_the_store_holds_the_cell_whole_and_lays_its_pipe_from_there(self):

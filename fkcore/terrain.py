@@ -4,7 +4,7 @@ The terrain is what layout designs against (§8: layout never reads the live wor
 once from the game (:func:`read`, ``python -m fkcore read-terrain``), written into the game
 codebase as ``<name>.terrain.json``, and loaded by the flow's ``read_terrain`` step::
 
-    {"fk_terrain": 1, "surface": "nauvis", "area": [x0, y0, x1, y1], "tick": 146760,
+    {"fk_terrain": 2, "surface": "nauvis", "area": [x0, y0, x1, y1], "tick": 146760,
      "resources": {name: [[x, y, amount], ...]},       one row per resource tile
      "patches":   {name: [{"n", "tiles", "amount", "box"}, ...]},
      "water":     [[x, y], ...],
@@ -18,6 +18,11 @@ codebase as ``<name>.terrain.json``, and loaded by the flow's ``read_terrain`` s
      "entities":  {"tick": n, "area": [...], "count": n, "names": {name: n},
                    "tiles": [[x, y], ...]},             3.1: standing entities read as obstacles
      "blocked":   [[x, y], ...]}                        water + other + cliff (+ entity) tiles
+
+Every ``area`` and ``box`` is a box of cells, its first and last (SPEC G3); a tile is its cell.
+A cliff's ``x``, ``y`` and ``box``, and a removable's ``at``, are the game's positions as read.
+An ``fk_terrain 1`` file holds its areas and boxes with the last column and row left out and
+is refused: the terrain is read again.
 
 **Entities as obstacles** (3.1, Rory 2026-11-08: the world never feeds a step unless the agent
 asks): ``read-terrain --entities`` reads what stands in the area (``link.snapshot``) and puts the
@@ -113,7 +118,7 @@ class Patch:
     n: int
     tiles: frozenset
     amount: int
-    box: tuple                       # (x0, y0, x1, y1), half-open
+    box: tuple                       # (x0, y0, x1, y1): its first and last cells
 
     @property
     def name(self):
@@ -121,13 +126,13 @@ class Patch:
 
     @property
     def size(self):
-        return self.box[2] - self.box[0], self.box[3] - self.box[1]
+        return cells.box_size(self.box)
 
 
 @dataclass
 class Terrain:
     surface: str
-    area: tuple
+    area: tuple                                       # the box read: first and last cells
     tick: int | None = None
     resources: dict = field(default_factory=dict)     # name -> {(x, y): amount}
     water: frozenset = frozenset()
@@ -142,10 +147,9 @@ class Terrain:
 
     @cached_property
     def cliff_tiles(self):
-        x0, y0, x1, y1 = self.area
         out = set()
         for c in self.cliffs:
-            out |= {t for t in c.tiles() if x0 <= t[0] < x1 and y0 <= t[1] < y1}
+            out |= {t for t in c.tiles() if cells.in_box(self.area, t)}  # scan: a cliff's cells
         return frozenset(out)
 
     @cached_property
@@ -165,7 +169,7 @@ class Terrain:
         pats = {name: [{"n": p.n, "tiles": len(p.tiles), "amount": p.amount, "box": list(p.box)}
                        for p in ps] for name, ps in sorted(self.patches.items())}
         return {
-            "fk_terrain": 1, "surface": self.surface, "area": list(self.area), "tick": self.tick,
+            "fk_terrain": 2, "surface": self.surface, "area": list(self.area), "tick": self.tick,
             "resources": {name: [[x, y, a] for (x, y), a in sorted(tiles.items(),
                                                                    key=lambda r: (r[0][1], r[0][0]))]
                           for name, tiles in sorted(self.resources.items())},
@@ -198,8 +202,11 @@ def _q(s):
 
 
 def lua_block(surface, area, tag):
-    """Lua reading one block of ``area`` into script-output ``fk5/<tag>.json``; prints ``ok``."""
-    x0, y0, x1, y1 = (int(v) for v in area)
+    """Lua reading one block of ``area`` (a box of cells) into script-output ``fk5/<tag>.json``;
+    prints ``ok``. The block's ``area`` comes back as that box."""
+    ax0, ay0, ax1, ay1 = (int(v) for v in area)
+    # the game's area: its far corner is the far edge of the last cell
+    x0, y0, x1, y1 = ax0, ay0, ax1 + 1, ay1 + 1
     refs = ", ".join(_q(n) for n in REFERENCE)
     return f"""
 local s = game.get_surface({_q(surface)})
@@ -216,7 +223,7 @@ for name, tp in pairs(prototypes.tile) do
   for l in pairs(layers) do if ref[l] then block[#block + 1] = name break end end
   if layers.water_tile then water[name] = true end
 end
-local out = {{tick = game.tick, area = {{x0, y0, x1, y1}}, water = {{}}, other = {{}}, tiles = {{}},
+local out = {{tick = game.tick, area = {{{ax0}, {ay0}, {ax1}, {ay1}}}, water = {{}}, other = {{}}, tiles = {{}},
   resources = {{}}, removable = {{}}, cliffs = {{}}, enemies = {{}}, ungenerated = {{}}}}
 for cx = math.floor(x0 / 32), math.floor((x1 - 1) / 32) do
   for cy = math.floor(y0 / 32), math.floor((y1 - 1) / 32) do
@@ -264,14 +271,14 @@ rcon.print('ok ' .. #out.water .. ' ' .. #out.cliffs)
 
 
 def read(rcon, surface, area, tag="terrain", block=BLOCK, out_dir=None) -> dict:
-    """Read ``area`` of ``surface`` block by block; -> the terrain file's dict (see the module
-    docstring). Only reads; one RCON command per block."""
+    """Read ``area`` (a box of cells) of ``surface`` block by block; -> the terrain file's dict
+    (see the module docstring). Only reads; one RCON command per block."""
     from . import link
     x0, y0, x1, y1 = (int(v) for v in area)
     parts = []
-    for by in range(y0, y1, block):
-        for bx in range(x0, x1, block):
-            sub = (bx, by, min(bx + block, x1), min(by + block, y1))
+    for by in range(y0, y1 + 1, block):
+        for bx in range(x0, x1 + 1, block):
+            sub = (bx, by, min(bx + block - 1, x1), min(by + block - 1, y1))
             name = f"{tag}-{os.getpid()}-{len(parts)}"
             reply = rcon.lua(lua_block(surface, sub, name)).strip()
             if not reply.startswith("ok"):
@@ -334,7 +341,7 @@ def combine(old: "Terrain", new: "Terrain") -> "Terrain":
     nx0, ny0, nx1, ny1 = new.area
 
     def outside(x, y):
-        return not (nx0 <= x < nx1 and ny0 <= y < ny1)
+        return not cells.in_box(new.area, (x, y))
 
     resources = {}
     for name, tiles in old.resources.items():
@@ -345,17 +352,17 @@ def combine(old: "Terrain", new: "Terrain") -> "Terrain":
         resources.setdefault(name, {}).update(tiles)
     water = frozenset({t for t in old.water if outside(*t)} | set(new.water))
     other = frozenset({t for t in old.other if outside(*t)} | set(new.other))
-    cliffs = {(c.name, c.x, c.y): c for c in old.cliffs if outside(math.floor(c.x),
-                                                                    math.floor(c.y))}
+    # a cliff and a removable stand at the game's positions: the cell under each
+    cliffs = {(c.name, c.x, c.y): c for c in old.cliffs if outside(*cells.cell_of(c.x, c.y))}
     cliffs.update({(c.name, c.x, c.y): c for c in new.cliffs})
     removable = {}
     for src, keep in ((old.removable, True), (new.removable, False)):
         for name, r in src.items():
-            at = [p for p in r["at"] if not keep or outside(math.floor(p[0]), math.floor(p[1]))]
+            at = [p for p in r["at"] if not keep or outside(*cells.cell_of(p[0], p[1]))]
             if at:
                 removable.setdefault(name, {"type": r["type"], "at": []})["at"] += at
     ox0, oy0, ox1, oy1 = old.area
-    meet = ox0 < nx1 and nx0 < ox1 and oy0 < ny1 and ny0 < oy1
+    meet = ox0 <= nx1 and nx0 <= ox1 and oy0 <= ny1 and ny0 <= oy1
 
     def counts(a, b):
         out = dict(a)
@@ -395,20 +402,21 @@ def combine(old: "Terrain", new: "Terrain") -> "Terrain":
 def owned_tiles(composed, own_rows=(), cat=None):
     """The tiles the design accounts for: every tile of the composed surface's entities
     (``compose.Surface``, its ``tiles`` index) plus those of the toolkit's own record rows
-    (``own.Row``: what it pasted, which the next apply takes up where the design dropped it)."""
+    (``own.Row``, at their origin cells: what it pasted, which the next apply takes up where
+    the design dropped it)."""
     out = set(composed.tiles) if composed is not None else set()
     for row in own_rows:
         if cat is not None and cat.has_entity(row.name):
-            out |= set(cat.tiles(row.name, float(row.x), float(row.y), row.dir or 0))
+            out |= cat.cells(row.name, (row.x, row.y), row.dir)
         else:
-            out.add((math.floor(float(row.x)), math.floor(float(row.y))))
+            out.add((row.x, row.y))
     return out
 
 
 def obstacles(things, owned, area=None):
     """(tiles, names) of the built entities among ``things`` (snapshot rows: ``n``, ``t``, ``g``,
     ``box``) that are not :data:`NOT_OBSTACLES` and stand on no ``owned`` tile: their box tiles
-    inside ``area``, and {name: count}."""
+    inside ``area`` (a box of cells), and {name: count}."""
     from .scene import box_tiles
     tiles, names = set(), {}
     for row in things or ():
@@ -418,8 +426,7 @@ def obstacles(things, owned, area=None):
         if not mine or mine & owned:
             continue
         if area is not None:
-            x0, y0, x1, y1 = area
-            mine = {t for t in mine if x0 <= t[0] < x1 and y0 <= t[1] < y1}
+            mine = {t for t in mine if cells.in_box(area, t)}
             if not mine:
                 continue
         tiles |= mine
@@ -447,14 +454,18 @@ def fluid_joins(things, owned, cat, area=None):
         if not mine or mine & owned:
             continue
         if area is not None:
-            x0, y0, x1, y1 = area
-            if not any(x0 <= t[0] < x1 and y0 <= t[1] < y1 for t in mine):
+            if not any(cells.in_box(area, t) for t in mine):
                 continue
         d = int(row.get("d") or 0)
-        for b in cat.fluid_boxes_at(name, float(row["x"]), float(row["y"]), d, row.get("rc")):
+        # a snapshot row holds the game's position: its origin cell is the game boundary's
+        try:
+            cell = cat.origin_of(name, float(row["x"]), float(row["y"]), d)
+        except ValueError:
+            continue
+        for b in cat.fluid_boxes(name, cell, d, row.get("rc")):
             joins |= {tuple(c.target) + tuple(c.tile) for c in b.conns if c.type == "normal"}
         if cat.kind(name) == "pipe-to-ground":
-            ptg.add((math.floor(float(row["x"])), math.floor(float(row["y"])), d % 16))
+            ptg.add((cell[0], cell[1], d % 16))
     return ([list(j) for j in sorted(joins, key=lambda j: (j[1], j[0], j[3], j[2]))],
             [list(p) for p in sorted(ptg, key=lambda p: (p[1], p[0], p[2]))])
 
@@ -468,11 +479,10 @@ def frame_fluid(t, plot, size=None, margin=8):
     if not er or not isinstance(er.get("fluid"), list):
         return None
     size = size or frame_size(plot)
-    x0, y0 = plot.x - margin, plot.y - margin
-    x1, y1 = plot.x + plot.w + margin, plot.y + plot.h + margin
+    box = _grown(plot.box(), margin)
 
     def near(x, y):
-        return x0 <= x < x1 and y0 <= y < y1
+        return cells.in_box(box, (x, y))
     joins = tuple((to_frame((int(x), int(y)), plot, size), to_frame((int(fx), int(fy)), plot, size))
                   for x, y, fx, fy in er["fluid"] if near(x, y))
     ends = tuple((to_frame((int(x), int(y)), plot, size), (int(d) - 4 * (plot.rot % 4)) % 16)
@@ -502,7 +512,7 @@ def read_entities(rcon, surface, area, owned, tag="terrain-entities", force="pla
         ports = [list(p[:6]) for p in (got if isinstance(got, list) else []) if len(p) >= 6]
     except (link.LinkError, OSError, ValueError):
         ports = None
-    out = {"tick": cap.get("tick"), "area": [int(v) for v in area],
+    out = {"tick": cap.get("tick"), "area": [int(v) for v in area],     # a box of cells
            "count": sum(names.values()), "names": dict(sorted(names.items()))}
     if cat is not None:
         out["fluid"], out["ptg"] = fluid_joins(cap.get("things"), owned, cat, area)
@@ -543,23 +553,24 @@ def with_entities(t, tiles, read):
 
 # -- geometry -------------------------------------------------------------------------------------
 def cliff_tiles(box, orientation=0.0, inset=CLIFF_INSET):
-    """The tiles a (possibly turned) collision box overlaps, each tile taken ``inset`` inside
+    """The game boundary for a cliff: the cells its (possibly turned) collision box, in the
+    game's positions, overlaps, each tile taken ``inset`` inside
     its edges (0: any overlap with positive area).
 
     ``box`` is (left, top, right, bottom) before the turn; ``orientation`` turns it clockwise
     about its centre by that fraction of a full turn (the game's BoundingBox orientation)."""
     left, top, right, bottom = (float(v) for v in box)
-    cx, cy = (left + right) / 2, (top + bottom) / 2
-    hx, hy = (right - left) / 2, (bottom - top) / 2
+    cx, cy = (left + right) / 2, (top + bottom) / 2  # scan: the game's box, real
+    hx, hy = (right - left) / 2, (bottom - top) / 2  # scan: the game's box, real
     a = float(orientation) * 2 * math.pi
     ux, uy = math.cos(a), math.sin(a)                 # the box's own x axis, turned clockwise
     vx, vy = -uy, ux                                  # its y axis
     ex = hx * abs(ux) + hy * abs(vx)                  # half extents of the turned box on x and y
     ey = hx * abs(uy) + hy * abs(vy)
     out = set()
-    for j in range(math.floor(cy - ey), math.ceil(cy + ey)):
-        for i in range(math.floor(cx - ex), math.ceil(cx + ex)):
-            if _overlaps(i, j, 0.5 - inset, (cx, cy, hx, hy), (ux, uy, vx, vy), (ex, ey)):
+    for j in range(math.floor(cy - ey), math.ceil(cy + ey)):  # scan: the game's box -> cells
+        for i in range(math.floor(cx - ex), math.ceil(cx + ex)):  # scan: the game's box -> cells
+            if _overlaps(i, j, 0.5 - inset, (cx, cy, hx, hy), (ux, uy, vx, vy), (ex, ey)):  # scan: half
                 out.add((i, j))
     return out
 
@@ -569,7 +580,7 @@ def _overlaps(i, j, s, box, axes, ext):
     overlap with positive area."""
     cx, cy, hx, hy = box
     ux, uy, vx, vy = axes
-    sx, sy = i + 0.5, j + 0.5
+    sx, sy = i + 0.5, j + 0.5  # scan: a cell's centre against the game's box
     if abs(sx - cx) >= ext[0] + s - _EPS or abs(sy - cy) >= ext[1] + s - _EPS:
         return False
     for ax, ay, h in ((ux, uy, hx), (vx, vy, hy)):
@@ -602,13 +613,17 @@ def patches(resources) -> dict:
                                   min((t[1], t[0]) for t in c)))
         out[name] = [Patch(name, k + 1, frozenset(c), sum(tiles[t] for t in c),
                            (min(t[0] for t in c), min(t[1] for t in c),
-                            max(t[0] for t in c) + 1, max(t[1] for t in c) + 1))
+                            max(t[0] for t in c), max(t[1] for t in c)))
                      for k, c in enumerate(comps)]
     return out
 
 
 # -- the file -------------------------------------------------------------------------------------
 def from_dict(d) -> Terrain:
+    """A terrain file's dict -> Terrain. Anything but ``fk_terrain 2`` is a ValueError."""
+    if d.get("fk_terrain") != 2:
+        raise ValueError(f"a terrain file is fk_terrain 2 (boxes of cells), got "
+                         f"{d.get('fk_terrain')!r}: read the terrain again")
     resources = {name: {(int(x), int(y)): int(a) for x, y, a in rows}
                  for name, rows in _table(d.get("resources")).items()}
     removable = {}
@@ -622,7 +637,8 @@ def from_dict(d) -> Terrain:
     if isinstance(ents, dict):
         ents_tiles = frozenset((int(x), int(y)) for x, y in ents.get("tiles") or ())
         ents_read = {k: v for k, v in ents.items() if k != "tiles"}
-    return Terrain(d["surface"], tuple(int(v) for v in d["area"]), d.get("tick"), resources,
+    area = tuple(int(v) for v in d["area"])
+    return Terrain(d["surface"], area, d.get("tick"), resources,
                    frozenset((int(x), int(y)) for x, y in d.get("water") or ()),
                    frozenset((int(x), int(y)) for x, y in d.get("other") or ()), cliffs,
                    removable, dict(_table(d.get("enemies"))), dict(_table(d.get("tiles"))),
@@ -689,7 +705,7 @@ class FrameGround:
     """A terrain as one plot sees it, in the factory frame."""
     blocked: frozenset                  # tiles no entity may use
     ore: dict                           # resource -> {tile: amount}
-    box: tuple                          # the plot, (0, 0, W, H) in the frame
+    box: tuple                          # the plot in the frame: (0, 0, W - 1, H - 1)
     patch: str | None = None            # the plot's patch (``iron-ore#2``): ore is that patch only
     water: int = 0                      # blocked tiles inside the plot, by kind (for reports)
     cliff: int = 0
@@ -697,14 +713,16 @@ class FrameGround:
     entities: int = 0                   # 3.1: standing entities' tiles (read-terrain --entities)
 
 
+def _grown(box, margin):
+    return box[0] - margin, box[1] - margin, box[2] + margin, box[3] + margin
+
+
 def frame_blocked(t: Terrain, plot, size=None, margin=8) -> frozenset:
     """The terrain's blocked tiles inside ``plot`` plus ``margin`` tiles around it (where a
     route may stray), in the factory frame of ``size`` (default: the plot's own extent)."""
     size = size or frame_size(plot)
-    x0, y0 = plot.x - margin, plot.y - margin
-    x1, y1 = plot.x + plot.w + margin, plot.y + plot.h + margin
-    return frozenset(to_frame(b, plot, size) for b in t.blocked
-                     if x0 <= b[0] < x1 and y0 <= b[1] < y1)
+    box = _grown(plot.box(), margin)
+    return frozenset(to_frame(b, plot, size) for b in t.blocked if cells.in_box(box, b))
 
 
 def frame_ground(t: Terrain, plot, size=None, margin=8, patch=None) -> FrameGround:
@@ -714,7 +732,7 @@ def frame_ground(t: Terrain, plot, size=None, margin=8, patch=None) -> FrameGrou
     size = size or frame_size(plot)
 
     def inside(tile):
-        return plot.x <= tile[0] < plot.x + plot.w and plot.y <= tile[1] < plot.y + plot.h
+        return cells.in_box(plot.box(), tile)
 
     blocked = frame_blocked(t, plot, size, margin)
     keep = None
@@ -728,7 +746,8 @@ def frame_ground(t: Terrain, plot, size=None, margin=8, patch=None) -> FrameGrou
                 and (keep is None or keep[0] != res or k in keep[1])}
         if mine:
             ore[res] = mine
-    return FrameGround(blocked, ore, (0, 0) + tuple(frame_size(plot)), patch,
+    fw, fh = frame_size(plot)
+    return FrameGround(blocked, ore, (0, 0, fw - 1, fh - 1), patch,
                        sum(1 for b in t.water if inside(b)),
                        sum(1 for b in t.cliff_tiles if inside(b)),
                        sum(1 for b in t.other if inside(b)),
@@ -751,13 +770,13 @@ def fmt_amount(a):
 
 
 def _box_text(box):
-    return f"{box[0]},{box[1]}..{box[2] - 1},{box[3] - 1}"
+    return f"{box[0]},{box[1]}..{box[2]},{box[3]}"
 
 
 def summary(t: Terrain, name="map", show=3) -> list:
     """Report lines: the area, blocked ground, resources and patches, removable, enemies."""
-    x0, y0, x1, y1 = t.area
-    lines = [f"terrain {name}: {t.surface} area {cells.area_text(cells.from_half_open(t.area))} ({x1 - x0}x{y1 - y0}) at tick "
+    w, h = cells.box_size(t.area)
+    lines = [f"terrain {name}: {t.surface} area {cells.area_text(t.area)} ({w}x{h}) at tick "
              f"{t.tick}; {len(t.ungenerated)} chunk{'s' if len(t.ungenerated) != 1 else ''} not "
              "generated (unknown ground)",
              f"  blocked {len(t.blocked)} tiles: water {len(t.water)}, cliffs {len(t.cliffs)} "
@@ -780,7 +799,7 @@ def summary(t: Terrain, name="map", show=3) -> list:
         names = ", ".join(f"{n} {k}" for k, n in sorted(er.get("names", {}).items(),
                                                        key=lambda kv: (-kv[1], kv[0]))[:show])
         lines.append(f"  entities as obstacles (read-terrain --entities at tick {er.get('tick')}, "
-                     f"area {cells.area_text(cells.from_half_open(er.get('area', t.area)))}): "
+                     f"area {cells.area_text(er.get('area', t.area))}): "
                      f"{er.get('count', 0)} standing entities the design does not own, "
                      f"{len(t.entities)} tiles" + (f" ({names})" if names else ""))
         if isinstance(er.get("fluid"), list):

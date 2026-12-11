@@ -10,7 +10,7 @@
     place <factory> = <module> plot <x>,<y> <W>x<H> [rot <r>] [patch <resource>[#<n>]]
           [gap <tiles>] [temporary until <condition or tick>] [retired]
     robots <name>: cover <factory>, ...
-    claim <name> box <x0>,<y0> <x1>,<y1> [until <tick>] ["reason"]
+    claim <name> box <x0>,<y0> <x1>,<y1> [until <tick>] ["reason"]   # its first and last cells
     watch plots|sanctioned: keep | revert | strict | mark [<duration>]
     notify   nearby | all | off
     remind   <duration>                       # 2h, 10min, 20s: the alert reminder cadence
@@ -95,6 +95,10 @@ class Place:
     lifecycle: str = "placed"          # placed | temporary until ... | retired
     line: int = 0
     gap: int = 0                       # tiles kept free around the plot for the root's routes
+
+    def box(self):
+        """The plot's first and last cells on the surface."""
+        return (self.x, self.y, self.x + self.w - 1, self.y + self.h - 1)
 
 
 @dataclass
@@ -232,7 +236,7 @@ def loads(text, path="<surface>") -> SurfaceFile:
                     raise SurfaceError(f"{where}: robots <name>: cover <factory>, ...")
                 sf.robots[name] = [w.strip(",") for w in t[3:] if w.strip(",")]
             elif head == "claim":
-                lay = fkpmod.loads("fkp 1 surface s\n" + line, where)
+                lay = fkpmod.loads("fkp 2 surface s\n" + line, where)
                 (c,) = lay.claims.values()
                 sf.claims[c.name] = c
             elif head == "watch":
@@ -355,7 +359,8 @@ def floorplan(sf: SurfaceFile, infra=None) -> fkpmod.Layout:
         lay.covers.update(infra.covers)
         lay.marks.update(infra.marks)
         for e in infra.entities.values():
-            lay.add(e)
+            x, y = infra.xy(e)
+            lay.put(e.key, e.name, x, y, infra.dir(e), dict(e.attrs))
     return lay
 
 

@@ -61,7 +61,7 @@ LIVE_TURNED = {
 def composed(plot, module, at, size):
     with open(os.path.join(DATA, f"{module}.fkp"), encoding="utf-8") as fh:
         lay = fkp.loads(fh.read())
-    return compose.compose(fkp.loads(f"fkp 1 surface nauvis\nplot {plot} at {at} rot 0 size "
+    return compose.compose(fkp.loads(f"fkp 2 surface nauvis\nplot {plot} at {at} rot 0 size "
                                      f"{size} module={module}\n"), {plot: lay}, CAT)
 
 
@@ -71,17 +71,20 @@ def local(key):
 
 class World:
     """The uncharted map, as far as an apply sees it: the paste places nothing; an order out
-    marks a built entity (a ghost ordered out goes at once); single ghosts stand where placed."""
+    marks a built entity (a ghost ordered out goes at once); single ghosts stand where placed.
+    It is the game: its things stand at game positions, and what the apply orders out by cells
+    is found at the thing whose origin cell it is."""
 
     def __init__(self, s, items=None):
         self.things, self.orders, self.alone = [], [], []
         for e in s.entities.values():
-            self.add(e.name, e.x, e.y, e.dir or 0, ghost=False,
+            gx, gy = CAT.centre_of(e.name, (e.x, e.y), e.dir)
+            self.add(e.name, gx, gy, e.dir or 0, ghost=False,
                      ug={"in": "input", "out": "output"}.get(e.attrs.get("ug")),
                      items=(items or {}).get(sense._net(e)))
 
     def add(self, name, x, y, d, ghost, ug=None, items=None):
-        tiles = CAT.tiles(name, float(x), float(y), d)
+        tiles = CAT.cells(name, CAT.origin_of(name, float(x), float(y), d), d)
         xs, ys = [t[0] for t in tiles], [t[1] for t in tiles]
         row = {"n": name, "t": CAT.kind(name), "x": float(x), "y": float(y), "d": d, "g": ghost,
                "dc": False, "force": "player",
@@ -101,11 +104,15 @@ class World:
     def snapshot(self, r, surface_name, area, tag="snap"):
         return {"tick": 1, "area": list(area), "things": copy.deepcopy(self.things)}
 
-    def decon(self, r, surface, force, things):
+    def at(self, t):
+        """A thing's (name, origin cell)."""
+        return (t["n"], *CAT.origin_of(t["n"], t["x"], t["y"], t["d"]))
+
+    def decon(self, r, surface, force, things, cat=None):
         self.orders.append(list(things))
-        for name, x, y in things:
+        for name, x, y, _d in things:
             for t in list(self.things):
-                if (t["n"], t["x"], t["y"]) == (name, float(x), float(y)):
+                if self.at(t) == (name, x, y):
                     if t["g"]:
                         self.things.remove(t)
                     else:
@@ -133,7 +140,7 @@ class TurnedTest(unittest.TestCase):
         self.own = ownmod.rows_of(self.old)          # the old block: the toolkit's own pasting
 
     def sense_old_block(self):
-        live = scene.from_capture(World(self.old, OLD_ITEMS).snapshot(None, "nauvis", AREA))
+        live = scene.from_capture(World(self.old, OLD_ITEMS).snapshot(None, "nauvis", AREA), CAT)
         return sense.sense(self.new, live, CAT, AREA, WATCH, net_items=NEW_ITEMS, own=self.own)
 
     def test_the_old_blocks_belts_stand_turned_on_the_new_ones_tiles(self):
@@ -168,11 +175,12 @@ class TurnedTest(unittest.TestCase):
         self.assertEqual({local(k) for k in rep.turned}, LIVE_TURNED)
         turned_order = world.orders[-1]
         self.assertEqual(len(turned_order), 26)
-        self.assertIn(("transport-belt", 23.5, 104.5), turned_order)     # iore/outb0
-        # each gets its single ghost, facing as designed
-        alone = {(e["name"], e["position"]["x"], e["position"]["y"]): e for e in world.alone}
-        design = {(e.name, float(e.x), float(e.y)): e for e in self.new.entities.values()}
-        for name, x, y in turned_order:
+        self.assertIn(("transport-belt", 23, 104), [t[:3] for t in turned_order])   # iore/outb0
+        # each gets its single ghost, facing as designed (a ghost at its game position)
+        alone = {(e["name"], *CAT.origin_of(e["name"], e["position"]["x"], e["position"]["y"],
+                                            e.get("direction"))): e for e in world.alone}
+        design = {(e.name, e.x, e.y): e for e in self.new.entities.values()}
+        for name, x, y, _d in turned_order:
             self.assertEqual(alone[(name, x, y)].get("direction", 0),
                              design[(name, x, y)].dir or 0, (name, x, y))
         self.assertIn("re-laid 26 stood on their design tiles facing another way",
@@ -180,7 +188,7 @@ class TurnedTest(unittest.TestCase):
         # robots take the old ones up and build the ghosts: the next diff has nothing turned, and
         # the next apply orders nothing out for a turn
         world.robots()
-        live = scene.from_capture(world.snapshot(None, "nauvis", AREA))
+        live = scene.from_capture(world.snapshot(None, "nauvis", AREA), CAT)
         after = sense.sense(self.new, live, CAT, AREA, WATCH, net_items=NEW_ITEMS, own=rep.own)
         self.assertEqual([v.key for v in after.verdicts if v.turned], [])
         self.assertEqual(self.run_apply(world, rep.own).turned, [])
@@ -191,11 +199,10 @@ class TurnedTest(unittest.TestCase):
         world = World(self.old, OLD_ITEMS)
         gone = []
 
-        def destroy(r, surface, things):
+        def destroy(r, surface, things, cat=None):
             gone.append(list(things))
-            for name, x, y in things:
-                world.things = [t for t in world.things
-                                if (t["n"], t["x"], t["y"]) != (name, float(x), float(y))]
+            for name, x, y, _d in things:
+                world.things = [t for t in world.things if world.at(t) != (name, x, y)]
             return len(things)
         with mock.patch.object(link, "snapshot", world.snapshot), \
                 mock.patch.object(link, "paste", world.paste), \
@@ -209,7 +216,8 @@ class TurnedTest(unittest.TestCase):
         # the paste left turned in the one batch. All 43 are destroyed and laid fresh
         self.assertEqual({local(k) for k in rep.turned}, LIVE_TURNED)
         self.assertEqual(len(rep.turned), 26)
-        turned = next(g for g in gone if ("transport-belt", 23.5, 104.5) in g)   # iore/outb0
+        turned = next([t[:3] for t in g] for g in gone
+                      if ("transport-belt", 23, 104) in [t[:3] for t in g])      # iore/outb0
         self.assertEqual(len(turned), 26)
         both = {v.key for v in self.sense_old_block().verdicts
                 if v.turned and v.renet and v.wrong_items}
@@ -217,7 +225,8 @@ class TurnedTest(unittest.TestCase):
         self.assertEqual(len(both), 17)
         self.assertTrue(both <= held, both - held)
         self.assertFalse(both & set(rep.turned))
-        alone = {(e["name"], e["position"]["x"], e["position"]["y"]) for e in world.alone}
+        alone = {(e["name"], *CAT.origin_of(e["name"], e["position"]["x"], e["position"]["y"],
+                                            e.get("direction"))) for e in world.alone}
         self.assertTrue(set(turned) <= alone)                  # each gets its single ghost
 
     def test_where_things_are_free_the_belt_under_the_designs_ghost_is_judged(self):
@@ -230,12 +239,12 @@ class TurnedTest(unittest.TestCase):
             {"n": "transport-belt", "x": 1.5, "y": 0.5, "d": 4, "g": True}]}
         rows = [{"src": f"t/b{i}", "name": "transport-belt", "x": i + 0.5, "y": 0.5,
                  "direction": 4, "attrs": {}} for i in range(2)]
-        self.assertEqual(applymod.turned_rows(rows, cap, CAT), [])
-        self.assertEqual(applymod.turned_rows(rows, cap, CAT, built_first=True), [0])
+        self.assertEqual(applymod.turned_rows(rows, scene.from_capture(cap, CAT), CAT), [])
+        self.assertEqual(applymod.turned_rows(rows, scene.from_capture(cap, CAT), CAT, built_first=True), [0])
         # 51: the superforced paste marks it for deconstruction too (the lab, 3.2.5 missed all 20)
         cap["things"][0]["dc"] = True
-        self.assertEqual(applymod.turned_rows(rows, cap, CAT), [])
-        self.assertEqual(applymod.turned_rows(rows, cap, CAT, built_first=True), [0])
+        self.assertEqual(applymod.turned_rows(rows, scene.from_capture(cap, CAT), CAT), [])
+        self.assertEqual(applymod.turned_rows(rows, scene.from_capture(cap, CAT), CAT, built_first=True), [0])
 
     def test_where_the_paste_lands_it_turns_them_itself(self):
         # charted ground (a laptop test server, 2.0.77): a belt, an inserter or a splitter is
@@ -246,7 +255,7 @@ class TurnedTest(unittest.TestCase):
             {"n": "transport-belt", "x": 1.5, "y": 0.5, "d": 4, "g": True}]}
         rows = [{"src": f"t/b{i}", "name": "transport-belt", "x": i + 0.5, "y": 0.5,
                  "direction": 4, "attrs": {}} for i in range(2)]
-        self.assertEqual(applymod.turned_rows(rows, cap, CAT), [])
+        self.assertEqual(applymod.turned_rows(rows, scene.from_capture(cap, CAT), CAT), [])
 
     def test_what_counts_as_turned(self):
         rows = [
@@ -272,20 +281,20 @@ class TurnedTest(unittest.TestCase):
             {"n": "steam-engine", "x": 10.5, "y": 2.5, "d": 4, "g": False},
             # a ghost an earlier build left, of an older design
             {"n": "transport-belt", "x": 4.5, "y": 0.5, "d": 8, "g": True}]}
-        self.assertEqual(applymod.turned_rows(rows, cap, CAT), [0, 1, 2, 5])
+        self.assertEqual(applymod.turned_rows(rows, scene.from_capture(cap, CAT), CAT), [0, 1, 2, 5])
         # a snapshot that doesn't read a direction judges none
         bare = {"things": [{k: v for k, v in t.items() if k != "d"} for t in cap["things"]]}
-        self.assertEqual(applymod.turned_rows(rows, bare, CAT), [1])
+        self.assertEqual(applymod.turned_rows(rows, scene.from_capture(bare, CAT), CAT), [1])
 
     def test_a_belt_a_player_turned_is_a_hand_edit(self):
         # Rory's rule (2.0): the source wins, so the build turns it back, and says so
-        live = scene.from_capture(World(self.old, OLD_ITEMS).snapshot(None, "nauvis", AREA))
-        belt = next(t for t in live["things"] if (t["x"], t["y"]) == (23.5, 104.5))
+        live = scene.from_capture(World(self.old, OLD_ITEMS).snapshot(None, "nauvis", AREA), CAT)
+        belt = next(t for t in live["things"] if (t["x"], t["y"]) == (23, 104))
         belt["last_user"] = "Rory_618"
         rep = sense.sense(self.new, live, CAT, AREA, WATCH, net_items=NEW_ITEMS, own=self.own)
         self.assertEqual(
             [line for line in sense.hand_edits(rep) if "turned" in line],
-            ["Rory_618 turned transport-belt at 23.5,104.5 (south/iore/outb0: faces 12, designed "
+            ["Rory_618 turned transport-belt at 23,104 (south/iore/outb0: faces 12, designed "
              "4); this build lays it fresh as designed"])
 
     def test_the_diff_says_turned(self):

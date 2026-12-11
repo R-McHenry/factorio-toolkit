@@ -9,7 +9,7 @@ route-once loop as any.
 import unittest
 from unittest import mock
 
-from fkcore import expand, fkp as fkpmod, lang, route, unitroute
+from fkcore import centres, expand, lang, route, unitroute
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -32,7 +32,7 @@ net top: s -> t
 def placed(text):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
-    return flat, expand.expand_factory(flat, CAT)[0]
+    return flat, centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
 
 
 class UnitsTest(unittest.TestCase):
@@ -85,7 +85,7 @@ class UnitsTest(unittest.TestCase):
             negotiated.extend(order)
             return real(state, order, *a, **kw)
 
-        seed = [fkpmod.Entity("~top/seed0", "transport-belt", 1.5, 4.5, 8, {})]
+        seed = [centres.Entity("~top/seed0", "transport-belt", 1.5, 4.5, 8, {})]
         with mock.patch.object(unitroute, "negotiate", spy):
             route.route_layout(flat, lay, CAT, seeds={"top": seed})
         self.assertIn("m/e", negotiated)             # the module's own net negotiates

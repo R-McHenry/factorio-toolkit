@@ -30,7 +30,7 @@ COPPER_WEST = {(x, 17): 500 for x in range(0, 6)}
 COPPER_BOTH = {**COPPER_SOUTH, **{(x, 9): 500 for x in range(0, 30)}}
 
 
-def ground(ore, box=(0, 0, 60, 60)):
+def ground(ore, box=(0, 0, 59, 59)):                   # the plot: first and last cells
     return terrain.FrameGround(frozenset(), ore, box)
 
 
@@ -50,7 +50,7 @@ def drills(lay):
 def areas_touch(lay, tiles):
     """The drills whose mining area holds a tile of ``tiles``."""
     return sorted(k for k, e in drills(lay).items()
-                  if placer.mining_area(e.name, float(e.x), float(e.y)) & set(tiles))
+                  if placer.mining_area(CAT, e.name, lay.xy(e), lay.dir(e)) & set(tiles))
 
 
 ROW = """
@@ -168,7 +168,7 @@ class MixedPatchTest(unittest.TestCase):
 
 class CoverTest(unittest.TestCase):
     def test_the_most_clean_drills_on_a_patch_of_known_size(self):
-        box = (0, 0, 60, 60)
+        box = (0, 0, 59, 59)
         k, spot = placer.cover(make, 1, 100, CAT, IRON, frozenset(), set(), box)
         self.assertEqual((k, spot.rot, spot.drills, spot.size), (20, 0, 20, (30, 7)))
         self.assertTrue(spot.clean)
@@ -194,7 +194,7 @@ class CoverTest(unittest.TestCase):
 
     def test_a_tall_patch_turns_the_row(self):
         tall = strip(10, 17, 0, 30)
-        k, spot = placer.cover(make, 1, 100, CAT, tall, frozenset(), set(), (0, 0, 60, 60))
+        k, spot = placer.cover(make, 1, 100, CAT, tall, frozenset(), set(), (0, 0, 59, 59))
         self.assertEqual((k, spot.rot % 2), (20, 1))
 
 
@@ -205,15 +205,15 @@ class PatchesTest(unittest.TestCase):
     def setUp(self):
         # two iron patches (the strip, and a 4x4 block east of it) and the copper streak
         block = strip(40, 44, 10, 14, amount=100)
-        self.t = terrain.Terrain("nauvis", (-10, -10, 110, 90), 1,
+        self.t = terrain.Terrain("nauvis", (-10, -10, 109, 89), 1,
                                  {"iron-ore": {**IRON, **block}, "copper-ore": COPPER_WEST},
                                  frozenset(), frozenset(), [], {})
 
     def test_every_patch_of_a_resource_largest_first_with_its_centroid(self):
         got = placer.patches(self.t, "iron-ore")
         self.assertEqual([(p.name, len(p), p.amount, p.box) for p in got],
-                         [("iron-ore#1", 210, 105000, (0, 10, 30, 17)),
-                          ("iron-ore#2", 16, 1600, (40, 10, 44, 14))])
+                         [("iron-ore#1", 210, 105000, (0, 10, 29, 16)),
+                          ("iron-ore#2", 16, 1600, (40, 10, 43, 13))])
         self.assertEqual(got[0].centroid, (15.0, 13.5))
         self.assertEqual(got[1].centroid, (42.0, 12.0))
         self.assertEqual((got[0].size, got[0].resource, got[0].n), ((30, 7), "iron-ore", 1))
@@ -224,7 +224,7 @@ class PatchesTest(unittest.TestCase):
         self.assertEqual(placer.patches(self.t, "stone"), [])
 
     def test_the_named_one_the_nearest_one_and_the_terrain_in_any_form(self):
-        self.assertEqual(placer.patch(self.t, "iron-ore#2").box, (40, 10, 44, 14))
+        self.assertEqual(placer.patch(self.t, "iron-ore#2").box, (40, 10, 43, 13))
         self.assertEqual(placer.patch(self.t, "iron-ore").n, 1)
         self.assertIsNone(placer.patch(self.t, "iron-ore#3"))
         self.assertIsNone(placer.patch(self.t, "stone#1"))

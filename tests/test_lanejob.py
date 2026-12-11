@@ -6,7 +6,7 @@ laid by no other engine."""
 import unittest
 from unittest import mock
 
-from fkcore import expand, lanejob, lang, pairs, route
+from fkcore import centres, expand, lanejob, lang, pairs, route
 from fkcore import lanesearch as ls
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
@@ -29,10 +29,11 @@ PIN = LanePinTest.TEXT.format(pin=" lane L")
 
 
 def laid_out(text):
+    """(flat, the expanded layout as the router's side holds it)."""
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _notes = expand.expand_factory(flat, CAT)
-    return flat, lay
+    return flat, centres.enter(lay, CAT)
 
 
 def jobs_of(text):
@@ -63,7 +64,7 @@ class KindTest(unittest.TestCase):
     def test_a_pair_that_comes_in_on_one_belt_is_paired(self):
         from tests.test_stacks import flat_of
         flat = flat_of(PAIRED)
-        lay, _n = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         js = route.jobs(flat, lay, CAT)
         kinds = {n: lanejob.kind(j) for n, j in js.items() if j.parts}
         self.assertIn("paired", kinds.values(), kinds)

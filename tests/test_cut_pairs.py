@@ -17,7 +17,9 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tests"))
-from fkcore import connect, expand, fkp, script, stage, steps  # noqa: E402
+import dataclasses  # noqa: E402
+
+from fkcore import centres, connect, expand, fkp, script, stage, steps  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from test_script import game, read  # noqa: E402
 from test_stage_cut import routed  # noqa: E402
@@ -73,18 +75,16 @@ class PieceOfAPair(unittest.TestCase):
         a = stage.settings_of(self.lay, self.coal)
         rb0 = a.entities[PAIR + "/rb0"]
         # a branch of a pair whose other net the whole has nowhere
-        stray = fkp.Entity("~iron|fuel/rb0", "transport-belt", 30.5, 30.5, 0, {"net": "fuel"})
+        stray = self.lay.entity("~iron|fuel/rb0", "transport-belt", 30, 30, 0, {"net": "fuel"})
         got = stage.settings_of(self.lay.with_([stray]), self.coal + [stray.key])
         self.assertNotIn("iron", got.nets)
         self.assertIn("~iron|fuel/rb0: owner ~iron|fuel is not a net of this factory",
                       fkp.invariants(got, CAT))
         # two on one tile, three lanes, no net: as in any layout
-        two = a.with_([fkp.Entity(PAIR + "/x0", "transport-belt", rb0.x, rb0.y, 0,
-                                  {"net": "fuel"})])
+        two = a.with_([a.entity(PAIR + "/x0", "transport-belt", *a.xy(rb0), 0, {"net": "fuel"})])
         self.assertTrue(any("is already" in p for p in fkp.invariants(two, CAT)))
         three = a.copy(entities=dict(a.entities))
-        three.entities[rb0.key] = fkp.Entity(rb0.key, rb0.name, rb0.x, rb0.y, rb0.dir,
-                                             {"net": "ore_|fuel|x"})
+        three.entities[rb0.key] = dataclasses.replace(rb0, attrs={"net": "ore_|fuel|x"})
         self.assertTrue(any("two lanes" in p for p in fkp.invariants(three, CAT)))
         # the strict check (the factory's own nets given) is the source's, record or not
         self.assertTrue(fkp.invariants(a, CAT, nets=["fuel"]))
@@ -92,22 +92,22 @@ class PieceOfAPair(unittest.TestCase):
 
     def test_a_net_line_is_read_once(self):
         with self.assertRaisesRegex(fkp.FkpError, "given twice"):
-            fkp.loads("fkp 1 factory t\nnet a\nnet a\n")
+            fkp.loads("fkp 2 factory t\nnet a\nnet a\n")
         with self.assertRaisesRegex(fkp.FkpError, "net <name>"):
-            fkp.loads("fkp 1 factory t\nnet a b\n")
+            fkp.loads("fkp 2 factory t\nnet a b\n")
 
 
 # -- 2. an out port no carrier takes from ----------------------------------------------------------
 def port_graph(outside, belt_dir="S"):
     """A module's belt on the inside tile 0,0 of an out port whose outside tile is 0,1."""
-    rows = [f"e ~c/b0 transport-belt 0.5,0.5 {belt_dir} net=c"]
+    rows = [f"e ~c/b0 transport-belt 0,0 {belt_dir} net=c"]
     if outside == "drill":
-        rows.append("e x/m0 electric-mining-drill 0.5,2.5 S")          # tiles -1..1, 1..3
+        rows.append("e x/m0 electric-mining-drill 0,2 S")              # tiles -1..1, 1..3
     elif outside:
-        rows.append(f"e ~o/b0 transport-belt 0.5,1.5 {outside} net=o")
-    lay = fkp.loads("fkp 1 factory t\n" + "\n".join(rows) + "\n")
+        rows.append(f"e ~o/b0 transport-belt 0,1 {outside} net=o")
+    lay = fkp.loads("fkp 2 factory t\n" + "\n".join(rows) + "\n")
     pe = expand.PortEdge(inside=(0, 0), outside=(0, 1), src=(0, 0), dst=(0, 1))
-    return connect.graph(lay, CAT, {"cell/c_out": pe})
+    return connect.graph(centres.enter(lay, CAT), CAT, {"cell/c_out": pe})
 
 
 def reaches_port(g):
@@ -126,14 +126,14 @@ class OpenOutPort(unittest.TestCase):
         self.assertFalse(reaches_port(port_graph("drill", belt_dir="N")))
 
     def test_rotated_the_same(self):
-        for d, inside, outside, drill in (("N", (0, 0), (0, -1), (0.5, -1.5)),
-                                          ("E", (0, 0), (1, 0), (2.5, 0.5)),
-                                          ("W", (0, 0), (-1, 0), (-1.5, 0.5))):
-            lay = fkp.loads("fkp 1 factory t\n"
-                            f"e ~c/b0 transport-belt 0.5,0.5 {d} net=c\n"
+        for d, inside, outside, drill in (("N", (0, 0), (0, -1), (0, -2)),
+                                          ("E", (0, 0), (1, 0), (2, 0)),
+                                          ("W", (0, 0), (-1, 0), (-2, 0))):
+            lay = fkp.loads("fkp 2 factory t\n"
+                            f"e ~c/b0 transport-belt 0,0 {d} net=c\n"
                             f"e x/m0 electric-mining-drill {drill[0]},{drill[1]} S\n")
             pe = expand.PortEdge(inside=inside, outside=outside, src=inside, dst=outside)
-            g = connect.graph(lay, CAT, {"cell/c_out": pe})
+            g = connect.graph(centres.enter(lay, CAT), CAT, {"cell/c_out": pe})
             self.assertTrue(reaches_port(g), d)
 
     def test_a_carrier_outside_must_still_take_from_it(self):
@@ -161,7 +161,8 @@ class StackEndAgainstAMachine(unittest.TestCase):
     def test_the_last_cells_chain_end_routes_with_a_machine_outside(self):
         lay, flat = routed(STACK, "12x14", files=())
         self.assertIn("s/1/c", flat.nets)
-        rep = connect.connect(lay, CAT, connect.endpoints(flat), expand.port_edges(flat, lay, CAT))
+        rep = steps.connect_layout(lay, CAT, connect.endpoints(flat),
+                                   expand.port_edges(flat, lay, CAT))
         self.assertEqual(rep.nets["s/1/c"].status, "connected", rep.nets["s/1/c"])
         self.assertEqual(fkp.invariants(lay, CAT, nets=flat.nets), [])
 

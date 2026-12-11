@@ -3,7 +3,7 @@ module's nets may use the tiles the frames share, and what the other has laid th
 """
 import unittest
 
-from fkcore import expand, fkp as fkpmod, flow, lang, route
+from fkcore import centres, expand, fkp as fkpmod, flow, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -44,8 +44,9 @@ def placed(text):
 class OverlapTest(unittest.TestCase):
     def test_the_shared_box_is_found(self):
         flat, lay = placed(TWO)
-        # 41-hull: the shared tiles' box and their count (a box overlap's count is its area)
-        self.assertEqual(expand.frame_overlaps(flat, lay, CAT), [("pa", "pb", (26, 10, 30, 20), 40)])
+        # 41-hull: the shared tiles' box (its first and last cells) and their count (a box
+        # overlap's count is its area)
+        self.assertEqual(expand.frame_overlaps(flat, lay, CAT), [("pa", "pb", (26, 10, 29, 19), 40)])
 
     def test_it_is_a_warning_at_place(self):
         flat, lay = placed(TWO)
@@ -57,25 +58,25 @@ class OverlapTest(unittest.TestCase):
 
     def test_both_route_through_the_shared_tiles(self):
         flat, lay = placed(TWO)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)      # the router's side
         self.assertEqual(r.failed, {})
         self.assertEqual([ln for ln in r.lines if ln.startswith(("crosses-frame", "FRAME"))], [])
         self.assertEqual(route.seal_checks(flat, r.layout, CAT), [])
         shared = [k for k, e in r.layout.entities.items() if e.attrs.get("net") == "pa/g"
                   and k.startswith("~") and 26 <= e.x < 30]
         self.assertTrue(shared)                       # pa's route stands in the shared columns
-        self.assertEqual(fkpmod.invariants(r.layout, CAT), [])     # and on none of pb's tiles
+        self.assertEqual(fkpmod.invariants(centres.leave(r.layout, CAT), CAT), [])  # none of pb's
 
     def test_the_other_modules_entities_are_in_the_way(self):
         # pb's chest moved onto the tile beside pa's: pa's route must go round it
         text = TWO.replace("c = Chest<requester, item=iron-plate, rate=1> @(6, 5)",
                            "c = Chest<requester, item=iron-plate, rate=1> @(1, 5)")
         flat, lay = placed(text)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)      # the router's side
         self.assertEqual(r.failed, {})
-        self.assertEqual(fkpmod.invariants(r.layout, CAT), [])
+        self.assertEqual(fkpmod.invariants(centres.leave(r.layout, CAT), CAT), [])
         self.assertNotIn((27, 15), {t for k, e in r.layout.entities.items() if k.startswith("~pa/")
-                                    for t in fkpmod.tiles_of(CAT, e)})
+                                    for t in centres.tiles_of(CAT, e)})
 
     def test_two_entities_on_one_tile_still_stop(self):
         text = TWO.replace("c = Chest<requester, item=iron-plate, rate=1> @(6, 5)",

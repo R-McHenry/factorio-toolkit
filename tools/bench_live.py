@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import sys
 import time
@@ -30,7 +29,8 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-from fkcore import adopt, codec, compose, fkp, lang, link, rates, scene, sense  # noqa: E402
+from fkcore import adopt, cells, codec, compose, fkp, lang, link, rates, scene, sense  # noqa: E402
+from fkcore import apply as applymod  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from fkcore.elaborate import elaborate, elaborate_file  # noqa: E402
 
@@ -45,12 +45,28 @@ def out(step, **kw):
 
 
 def bbox_center(rows, cat):
-    xs, ys = [], []
-    for r in rows:
-        for x, y in cat.tiles(r["name"], float(r["x"]), float(r["y"]), r["direction"] or 0):
-            xs.append(x)
-            ys.append(y)
-    return (min(xs) + max(xs) + 1) / 2, (min(ys) + max(ys) + 1) / 2
+    """Where a blueprint of codec ``rows`` is pasted so each lands on its own position: the
+    game position at the middle of their cells' box (``apply._anchor``)."""
+    return applymod._anchor(rows, cat)
+
+
+def row_at(cat, name, cell, d=None, **attrs):
+    """A codec row (the game's side) of an entity at origin ``cell``: its game position."""
+    x, y = cat.centre_of(name, cell, d)
+    return {"src": attrs.pop("src"), "name": name, "x": x, "y": y, "direction": d,
+            "attrs": attrs}
+
+
+def cells_of(cat, cap, ghosts=True):
+    """{(name, cell)} of a snapshot's things (ghosts or built), by their cells."""
+    return {(t["n"], scene.cell_of_thing(cat, t["n"], t["x"], t["y"], t.get("d")))
+            for t in cap["things"] if bool(t["g"]) == ghosts}
+
+
+def rows_cells(cat, rows):
+    """{(name, cell)} of codec rows: their origin cells."""
+    return {(row["name"], cat.origin_of(row["name"], row["x"], row["y"], row["direction"]))
+            for row in rows}
 
 
 def lua_json(r, body):
@@ -83,23 +99,20 @@ rcon.print(helpers.table_to_json({tick = game.tick, level = script.level.level_n
 
 def step_link(r, cat, a):
     ax, ay = a.plot[0] - 40, a.plot[1]
-    area = (ax - 2, ay - 2, ax + 8, ay + 4)
+    area = (ax - 2, ay - 2, ax + 7, ay + 3)
     empty = link.snapshot(r, SURF, area, "bench-empty")
-    rows = [{"src": "t/b0", "name": "transport-belt", "x": ax + 0.5, "y": ay + 0.5, "direction": 4,
-             "attrs": {}},
-            {"src": "t/b1", "name": "transport-belt", "x": ax + 1.5, "y": ay + 0.5, "direction": 4,
-             "attrs": {}},
-            {"src": "t/c0", "name": "wooden-chest", "x": ax + 2.5, "y": ay + 0.5, "direction": None,
-             "attrs": {}}]
+    rows = [row_at(cat, "transport-belt", (ax, ay), 4, src="t/b0"),
+            row_at(cat, "transport-belt", (ax + 1, ay), 4, src="t/b1"),
+            row_at(cat, "wooden-chest", (ax + 2, ay), None, src="t/c0")]
     at = bbox_center(rows, cat)
     built = r.lua(link.lua_paste(SURF, FORCE, codec.blueprint(rows), at))
     cap = link.snapshot(r, SURF, area, "bench-paste")
-    got = {(t["n"], t["x"], t["y"]) for t in cap["things"] if t["g"]}
-    want = {(row["name"], row["x"], row["y"]) for row in rows}
+    got = cells_of(cat, cap)
+    want = rows_cells(cat, rows)
     dx = dy = None
     if got:
         gb = min(t for t in got if t[0] == "transport-belt")
-        dx, dy = gb[1] - (ax + 0.5), gb[2] - (ay + 0.5)
+        dx, dy = gb[1][0] - ax, gb[1][1] - ay                # the step it landed off by
     revived = r.lua(link.lua_revive(SURF, area))
     marked = r.lua(link.lua_decon(SURF, FORCE, area))
     removed = r.lua(link.lua_destroy(SURF, area))
@@ -107,7 +120,7 @@ def step_link(r, cat, a):
     out("link", empty=len(empty["things"]), pasted=built.strip(), ghosts=len(got),
         exact=got == want, offset=(dx, dy), revived=revived.strip(), decon_marked=marked.strip(),
         destroyed=removed.strip(), left=len(left["things"]), paste_at=at)
-    return (dx or 0.0, dy or 0.0)
+    return (dx or 0, dy or 0)
 
 
 def _surface(cat, a):
@@ -115,16 +128,15 @@ def _surface(cat, a):
     main = fkp.load(os.path.join(game, "main.fkp"))
     main.name = "main"
     w, h = main.size
-    lay = fkp.loads(f"fkp 1 surface lab\nplot main at {a.plot[0]},{a.plot[1]} rot 0 size {w}x{h}\n")
+    lay = fkp.loads(f"fkp 2 surface lab\nplot main at {a.plot[0]},{a.plot[1]} rot 0 size {w}x{h}\n")
     flat = elaborate_file(os.path.join(game, "main.fk"), cat)
     nets = {f"main/{n}": net.items for n, net in flat.nets.items()}
-    return lay, main, compose.compose(lay, {"main": main}, cat), nets, (a.plot[0], a.plot[1],
-                                                                         a.plot[0] + w, a.plot[1] + h)
+    return lay, main, compose.compose(lay, {"main": main}, cat), nets, lay.plots["main"].box()
 
 
 def step_apply(r, cat, a, offset):
     lay, main, s, nets, box = _surface(cat, a)
-    rows = s.rows()
+    rows = s.rows(cat)                       # the game's side: each row at its game position
     bp = codec.blueprint(rows, label="apply main (redgreen) on lab",
                          wires=codec.pole_wires(rows, cat))
     at = bbox_center(rows, cat)
@@ -139,14 +151,14 @@ def step_apply(r, cat, a, offset):
     seeded = r.lua(link.lua_seed(SURF, ore)).strip()
     built = link.paste(r, SURF, FORCE, bp, (at[0] - offset[0], at[1] - offset[1]))
     cap = link.snapshot(r, SURF, area, "bench-apply-ghosts")
-    want = {(row["name"], float(row["x"]), float(row["y"])) for row in rows}
-    got = {(t["n"], float(t["x"]), float(t["y"])) for t in cap["things"] if t["g"]}
+    want = rows_cells(cat, rows)
+    got = cells_of(cat, cap)
     corrected = None
     if want != got and got:
-        # measure where it landed (the most common shift of same-name entities) and re-paste
+        # measure where it landed (the most common step of same-name entities) and re-paste
         shifts = {}
-        for n, x, y in got:
-            for wn, wx, wy in want:
+        for n, (x, y) in got:
+            for wn, (wx, wy) in want:
                 if wn == n and abs(wx - x) <= 3 and abs(wy - y) <= 3:
                     shifts[(x - wx, y - wy)] = shifts.get((x - wx, y - wy), 0) + 1
         corrected = max(shifts, key=shifts.get) if shifts else None
@@ -155,9 +167,9 @@ def step_apply(r, cat, a, offset):
             link.paste(r, SURF, FORCE, bp, (at[0] - offset[0] - corrected[0],
                                             at[1] - offset[1] - corrected[1]))
         cap = link.snapshot(r, SURF, area, "bench-apply-ghosts")
-        got = {(t["n"], float(t["x"]), float(t["y"])) for t in cap["things"] if t["g"]}
+        got = cells_of(cat, cap)
     revived = r.lua(link.lua_revive(SURF, area)).split()
-    live = scene.from_capture(link.snapshot(r, SURF, area, "bench-apply-built"))
+    live = scene.from_capture(link.snapshot(r, SURF, area, "bench-apply-built"), cat)
     rep = sense.sense(s, live, cat, list(area), LAB_POLICY, net_items=nets)
     with open("/tmp/fk5-bench-apply.txt", "w") as fh:
         fh.write("\n".join(rep.lines()) + "\n")
@@ -168,7 +180,8 @@ def step_apply(r, cat, a, offset):
         ghosts_where_designed=len(want & got),
         corrected=corrected, revived=revived[0] if revived else "?",
         revive_failed=revived[1] if len(revived) > 1 else "?",
-        verdicts=rep.counts(), changes=len(rep.changes), seconds=round(time.time() - t0, 1))
+        verdicts=rep.counts(), changes=len(rep.changes),
+        seconds=round(time.time() - t0, 1))                     # scan: seconds
     return lay, main, s, nets, box, area, live
 
 
@@ -176,22 +189,24 @@ def step_look(r, cat, a, s, area, live):
     design = scene.design_scene(s, cat, list(area))
     d_txt = compose.render_scene(design, cat, area)
     l_txt = compose.render_scene(live, cat, area)
+    w = cells.box_size(area)[0]
     diff = sum(1 for dl, ll in zip(d_txt.splitlines(), l_txt.splitlines()) for x, y in
-               zip(dl.ljust(area[2] - area[0], "."), ll.ljust(area[2] - area[0], ".")) if x != y)
+               zip(dl.ljust(w, "."), ll.ljust(w, ".")) if x != y)
     with open("/tmp/fk5-bench-look.txt", "w") as fh:
         fh.write("--source design\n" + d_txt + "\n\n--source live\n" + l_txt + "\n")
     out("look", rows=len(d_txt.splitlines()), identical=d_txt == l_txt, tiles_differ=diff)
 
 
 def _free_next_to_route(s, box):
-    """A free tile inside the plot, next to a route belt, outside every row frame: (tile, net)."""
+    """A free cell inside the plot (``box``, first and last cells), next to a route belt,
+    outside every row frame: (cell, net)."""
     for key in sorted(s.entities):
         e = s.entities[key]
         if "/~" not in key or e.name != "transport-belt":
             continue
         for tx, ty in e.tiles:
             for nx, ny in ((tx + 1, ty), (tx - 1, ty), (tx, ty + 1), (tx, ty - 1)):
-                if (nx, ny) in s.tiles or not (box[0] <= nx < box[2] and box[1] <= ny < box[3]):
+                if (nx, ny) in s.tiles or not cells.in_box(box, (nx, ny)):
                     continue
                 return (nx, ny), e.attrs["net"]
     return None, None
@@ -200,16 +215,18 @@ def _free_next_to_route(s, box):
 def step_watch(r, cat, a, lay, main, s, nets, box, area):
     outside = (box[0] - 1, box[1] + 3)          # inside the looked-at area, outside the plot
     fix_tile, fix_net = _free_next_to_route(s, box)
+    ox, oy = cat.centre_of("transport-belt", outside, 4)
+    fx, fy = cat.centre_of("transport-belt", fix_tile, 8)
     r.lua(f"""
 local s = game.get_surface('lab')
-s.create_entity{{name = 'transport-belt', position = {{{outside[0] + 0.5}, {outside[1] + 0.5}}}, direction = defines.direction.east, force = 'lab'}}
-s.create_entity{{name = 'transport-belt', position = {{{fix_tile[0] + 0.5}, {fix_tile[1] + 0.5}}}, direction = defines.direction.south, force = 'lab'}}
+s.create_entity{{name = 'transport-belt', position = {{{ox}, {oy}}}, direction = defines.direction.east, force = 'lab'}}
+s.create_entity{{name = 'transport-belt', position = {{{fx}, {fy}}}, direction = defines.direction.south, force = 'lab'}}
 rcon.print('ok')""")
-    live = scene.from_capture(link.snapshot(r, SURF, area, "bench-watch"))
+    live = scene.from_capture(link.snapshot(r, SURF, area, "bench-watch"), cat)
     kept = sense.sense(s, live, cat, list(area), LAB_POLICY, net_items=nets)
     strict = sense.sense(s, live, cat, list(area), {"plots": "strict", "sanctioned": "strict"},
                          net_items=nets)
-    fix = next(t for t in live["things"] if (math.floor(t["x"]), math.floor(t["y"])) == fix_tile)
+    fix = next(t for t in live["things"] if (t["x"], t["y"]) == fix_tile)
     for m in kept.marks:
         lay.marks[m.name] = m
     keys, covered = adopt.adopt(main, lay.plots["main"], [fix], fix_net, cat, lay.marks)
@@ -221,7 +238,7 @@ rcon.print('ok')""")
         kept=kept.counts().get("MARKED", 0), strict_nobody=strict.counts().get("NOBODY", 0),
         pushed=len(kept.push), changes=kept.changes, adopted=keys, adopted_net=fix_net,
         after_adopt=after.counts(), invariants_after=len(fkp.invariants(main, cat)))
-    r.lua(link.lua_destroy(SURF, (outside[0], outside[1], outside[0] + 1, outside[1] + 1)))
+    r.lua(link.lua_destroy(SURF, (*outside, *outside)))
 
 
 MEASURE_FK = """
@@ -238,18 +255,22 @@ def step_measure(r, cat, a):
     model = rates.solve(elaborate(f, {}, cat, "measure"))
     want = model.inst_rate("gears")
     x, y = a.plot[0] - 40, a.plot[1] + 20
+
+    def at(name, cell, d=None):
+        gx, gy = cat.centre_of(name, cell, d)
+        return f"{{{gx}, {gy}}}"
     r.lua(f"""
 local s = game.get_surface('lab')
-local c = s.create_entity{{name = 'infinity-chest', position = {{{x + 0.5}, {y + 1.5}}}, force = 'lab'}}
+local c = s.create_entity{{name = 'infinity-chest', position = {at('infinity-chest', (x, y + 1))}, force = 'lab'}}
 c.set_infinity_container_filter(1, {{name = 'iron-plate', count = 100, mode = 'at-least'}})
-s.create_entity{{name = 'fast-inserter', position = {{{x + 1.5}, {y + 1.5}}}, direction = defines.direction.west, force = 'lab'}}
-s.create_entity{{name = 'assembling-machine-1', position = {{{x + 3.5}, {y + 1.5}}}, recipe = 'iron-gear-wheel', force = 'lab'}}
-s.create_entity{{name = 'fast-inserter', position = {{{x + 5.5}, {y + 1.5}}}, direction = defines.direction.west, force = 'lab'}}
-s.create_entity{{name = 'iron-chest', position = {{{x + 6.5}, {y + 1.5}}}, force = 'lab'}}
-local ei = s.create_entity{{name = 'electric-energy-interface', position = {{{x + 3}, {y + 5}}}, force = 'lab'}}
+s.create_entity{{name = 'fast-inserter', position = {at('fast-inserter', (x + 1, y + 1), 12)}, direction = defines.direction.west, force = 'lab'}}
+s.create_entity{{name = 'assembling-machine-1', position = {at('assembling-machine-1', (x + 3, y + 1))}, recipe = 'iron-gear-wheel', force = 'lab'}}
+s.create_entity{{name = 'fast-inserter', position = {at('fast-inserter', (x + 5, y + 1), 12)}, direction = defines.direction.west, force = 'lab'}}
+s.create_entity{{name = 'iron-chest', position = {at('iron-chest', (x + 6, y + 1))}, force = 'lab'}}
+local ei = s.create_entity{{name = 'electric-energy-interface', position = {at('electric-energy-interface', (x + 3, y + 5))}, force = 'lab'}}
 ei.power_production = 1000000
 ei.electric_buffer_size = 1000000
-s.create_entity{{name = 'medium-electric-pole', position = {{{x + 3.5}, {y + 3.5}}}, force = 'lab'}}
+s.create_entity{{name = 'medium-electric-pole', position = {at('medium-electric-pole', (x + 3, y + 3))}, force = 'lab'}}
 rcon.print('ok')""")
     time.sleep(4)
     s0 = lua_json(r, link.lua_produced(FORCE, SURF, ["iron-gear-wheel"]))
@@ -257,10 +278,10 @@ rcon.print('ok')""")
     s1 = lua_json(r, link.lua_produced(FORCE, SURF, ["iron-gear-wheel"]))
     ticks = s1["tick"] - s0["tick"]
     got = (s1["iron-gear-wheel"] - s0["iron-gear-wheel"]) / (ticks / 60.0) if ticks else 0.0
-    out("measure", model_per_s=round(want, 4), measured_per_s=round(got, 4), ticks=ticks,
-        crafted=s1["iron-gear-wheel"] - s0["iron-gear-wheel"],
-        ratio=round(got / want, 3) if want else None)
-    r.lua(link.lua_destroy(SURF, (x - 1, y - 1, x + 9, y + 8)))
+    out("measure", model_per_s=round(want, 4), measured_per_s=round(got, 4),  # scan: rates
+        ticks=ticks, crafted=s1["iron-gear-wheel"] - s0["iron-gear-wheel"],
+        ratio=round(got / want, 3) if want else None)            # scan: a rate
+    r.lua(link.lua_destroy(SURF, (x - 1, y - 1, x + 8, y + 7)))
 
 
 def step_alerts(r, cat, a):

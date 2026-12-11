@@ -84,7 +84,6 @@ Checks it can run on its own (each starts a server, checks, stops it):
 """
 from __future__ import annotations
 
-import math
 import os
 import secrets
 import shutil
@@ -208,6 +207,32 @@ class LaptopServer:
         return False
 
 
+def _lua_area(box):
+    """A box (its first and last cells) as Lua's area of game positions: ``{{x0, y0}, {x1,
+    y1}}``, the corners of the tiles it covers (``link.game_area``)."""
+    x0, y0, x1, y1 = link.game_area(box)
+    return f"{{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}"
+
+
+def _slot_box(slot, margin=0):
+    """A lab slot (x, y, w, h) as a box, its first and last cells, grown by ``margin``."""
+    x, y, w, h = slot
+    return x - margin, y - margin, x + w - 1 + margin, y + h - 1 + margin
+
+
+def _moved(rows, cat, dx, dy, head):
+    """Codec rows (at game positions) moved ``dx``, ``dy`` cells, their keys under ``head``:
+    each row's origin cell (``cat.origin_of``) is moved and its game position written from it
+    (``cat.centre_of``)."""
+    out = []
+    for row in rows:
+        d = row.get("direction")
+        x, y = cat.origin_of(row["name"], float(row["x"]), float(row["y"]), d)
+        gx, gy = cat.centre_of(row["name"], (x + dx, y + dy), d)
+        out.append(dict(row, x=gx, y=gy, src=f"{head}/{row['src']}"))
+    return out
+
+
 def check_chat():
     from fkcore import chat
     with LaptopServer("chat", scenario="fk-play") as srv:
@@ -233,41 +258,48 @@ def check_own():
     m1 and the chest and lays the iron belt row under net cable while belt b2 holds iron plates."""
     from fkcore import apply as applymod, compose, fkp
     from fkcore.catalog import Catalog
-    from tests.test_fkp import MINI
+    from tests import test_fkp
+    from tools.fkp_cells import convert
     cat, s, f = Catalog.load(), "lab", "lab"
+    MINI = convert(test_fkp.MINI, cat)[0]
     watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
 
     def composed(text):
-        return compose.compose(fkp.loads("fkp 1 surface lab\nplot mini at 10,0 rot 0 size 7x7\n"),
+        return compose.compose(fkp.loads("fkp 2 surface lab\nplot mini at 10,0 rot 0 size 7x7\n"),
                                {"mini": fkp.loads(text)}, cat)
 
-    def at(r, x, y):
+    def at(r, name, cell):
+        """What stands (built or ghost, of any name) where a ``name`` at origin ``cell`` stands."""
+        x, y = cat.centre_of(name, cell)
         return r.lua(f"local o = {{}} for _, e in pairs(game.get_surface('{s}').find_entities_filtered"
                      f"{{position = {{{x}, {y}}}, radius = 0.3}}) do o[#o + 1] = (e.type == "
                      "'entity-ghost' and ('ghost:' .. e.ghost_name) or e.name) .. "
                      "(e.to_be_deconstructed() and '(decon)' or '') end "
                      "rcon.print(table.concat(o, ' '))").strip()
 
-    v2 = (MINI.replace("e gears/m1 assembling-machine-1 4.5,3.5 recipe=iron-gear-wheel\n", "")
+    v2 = (MINI.replace("e gears/m1 assembling-machine-1 4,3 recipe=iron-gear-wheel\n", "")
           .replace("~iron/", "~cable/").replace("net=iron", "net=cable"))
     nets1 = {"mini/iron": ["iron-plate"], "mini/gear": ["iron-gear-wheel"]}
     nets2 = {"mini/cable": ["copper-cable"], "mini/gear": ["iron-gear-wheel"]}
+    chest, m1, b2 = ("wooden-chest", (26, 5)), ("assembling-machine-1", (14, 3)), \
+        ("transport-belt", (14, 0))                       # on the surface: the plot is at 10,0
+    bx, by = cat.centre_of(*b2)
     with LaptopServer("own", scenario="fk-play") as srv:
         with srv.rcon() as r:
-            r.lua(link.lua_generate_area(s, f, (-32, -32, 64, 64)))
+            r.lua(link.lua_generate_area(s, f, (-32, -32, 63, 63)))
             rep = applymod.apply(r, composed(MINI), cat, force=f, policy=watch,
                                  net_items=nets1)
-            r.lua(link.lua_revive(s, (0, -10, 40, 20)))
-            rep = applymod.apply(r, composed(MINI + "e extra/c0 wooden-chest 16.5,5.5\n"), cat,
+            r.lua(link.lua_revive(s, (0, -10, 39, 19)))
+            rep = applymod.apply(r, composed(MINI + "e extra/c0 wooden-chest 16,5\n"), cat,
                                  force=f, policy=watch, net_items=nets1, own=rep.own)
-            ghost = at(r, 26.5, 5.5)
-            r.lua(f"local b = game.get_surface('{s}').find_entity('transport-belt', {{14.5, 0.5}}) "
+            ghost = at(r, *chest)
+            r.lua(f"local b = game.get_surface('{s}').find_entity('transport-belt', {{{bx}, {by}}}) "
                   "b.get_transport_line(1).insert_at_back({name = 'iron-plate', count = 1}) "
                   "rcon.print('ok')")
             rep = applymod.apply(r, composed(v2), cat, force=f, policy=watch,
                                  net_items=nets2, own=rep.own)
-            got = {"chest before": ghost, "m1": at(r, 14.5, 3.5), "chest": at(r, 26.5, 5.5),
-                   "b2": at(r, 14.5, 0.5)}
+            got = {"chest before": ghost, "m1": at(r, *m1), "chest": at(r, *chest),
+                   "b2": at(r, *b2)}
     print("\n".join(rep.lines()))
     want = {"chest before": "ghost:wooden-chest", "m1": "assembling-machine-1(decon)",
             "chest": "", "b2": "ghost:transport-belt transport-belt(decon)"}
@@ -355,18 +387,18 @@ def check_ghosts():
         {"index": 1, "filters": [{"index": 1, "name": "iron-plate", "quality": "normal",
                                   "comparator": "=", "count": 12, "max_count": 10}]}]}},
                      separators=(",", ":"))
-    text = ("fkp 1 factory gh\nsize 12x6\nwire w red\n"
+    text = ("fkp 2 factory gh\nsize 12x6\nwire w red\n"
             "w w red box/c0 ~n/i0\n"
-            "e m/m0 assembling-machine-2 1.5,1.5 recipe=iron-gear-wheel\n"
-            f"e box/c0 requester-chest 3.5,0.5 config='{req}'\n"
-            "e ~n/i0 inserter 4.5,0.5 E net=n if=iron-plate<5\n"
-            "e ~n/i1 fast-inserter 4.5,1.5 E net=n filter=iron-plate|copper-plate\n"
-            "e cc/k0 constant-combinator 6.5,0.5 N signals=signal-A:7\n"
-            "e ~b/b0 transport-belt 6.5,2.5 E net=b read=hold\n"
-            "e ~b/u0 underground-belt 7.5,2.5 E net=b ug=in\n"
-            "e ~b/u1 underground-belt 9.5,2.5 E net=b ug=out\n"
-            "e power/p0 small-electric-pole 0.5,4.5\n"
-            "e power/p1 small-electric-pole 5.5,4.5\n")
+            "e m/m0 assembling-machine-2 1,1 recipe=iron-gear-wheel\n"
+            f"e box/c0 requester-chest 3,0 config='{req}'\n"
+            "e ~n/i0 inserter 4,0 E net=n if=iron-plate<5\n"
+            "e ~n/i1 fast-inserter 4,1 E net=n filter=iron-plate|copper-plate\n"
+            "e cc/k0 constant-combinator 6,0 N signals=signal-A:7\n"
+            "e ~b/b0 transport-belt 6,2 E net=b read=hold\n"
+            "e ~b/u0 underground-belt 7,2 E net=b ug=in\n"
+            "e ~b/u1 underground-belt 9,2 E net=b ug=out\n"
+            "e power/p0 small-electric-pole 0,4\n"
+            "e power/p1 small-electric-pole 5,4\n")
     # a ghost has no requester point, so trash_not_requested cannot ride on it: the apply must
     # name that as a setting the ghost would not take (checked below), not lose it silently
     want = {"m/m0": {"recipe": "iron-gear-wheel"},
@@ -377,13 +409,14 @@ def check_ghosts():
             "~b/b0": {"read": True, "read_mode": 1},
             "~b/u0": {"ug": "input", "d": 4}, "~b/u1": {"ug": "output", "d": 4},
             "power/p0": {"wires": "5x1"}, "power/p1": {"wires": "5x1"}}
-    sur = compose.compose(fkp.loads("fkp 1 surface lab\nplot gh at 320,320 rot 0 size 12x6\n"),
+    sur = compose.compose(fkp.loads("fkp 2 surface lab\nplot gh at 320,320 rot 0 size 12x6\n"),
                           {"gh": fkp.loads(text)}, cat)
-    rows = applymod.scope_rows(sur)
+    rows = applymod.scope_rows(sur, cat=cat)
     pos = json.dumps([[r["name"], float(r["x"]), float(r["y"]), r["src"].split(":gh/")[-1]]
                       for r in rows])
-    area = (300, 300, 350, 340)
-    ins = "{324.5, 320.5}"                    # ~n/i0
+    area = (300, 300, 349, 339)
+    i0 = next(r for r in rows if r["src"].endswith("/~n/i0"))
+    ins = f"{{{i0['x']}, {i0['y']}}}"         # ~n/i0's game position
 
     def read(r, ghost):
         body = _READ.replace("__SURFACE__", link._q(s)).replace("__POS__", link._q(pos))
@@ -448,7 +481,7 @@ def check_cells():
     it), and a pump's direction with its rot."""
     import json
     import tempfile
-    from fkcore import apply as applymod, expand, fkp, lang
+    from fkcore import apply as applymod, expand, fkp, lang, scene
     from fkcore.catalog import Catalog
     from fkcore.elaborate import elaborate
     from fkcore.sim import Sim
@@ -467,8 +500,8 @@ def check_cells():
     def cells(k, ox, oy, r):
         _kind, w, h = kinds[k]
         return {(ox + turn(dx, dy, r)[0], oy + turn(dx, dy, r)[1])
-                for dx in range(-(w // 2), (w - 1) // 2 + 1)
-                for dy in range(-(h // 2), (h - 1) // 2 + 1)}
+                for dx in range(-(w // 2), (w - 1) // 2 + 1)  # scan: G11's north columns, apart from cells.py
+                for dy in range(-(h // 2), (h - 1) // 2 + 1)}  # scan: G11's north rows, apart from cells.py
 
     src = ["module M {"] + [f"  {k} = {kinds[k][0]} @({x}, {y}, rot {r})"
                             for k, (x, y, r) in inside.items()] + ["}"]
@@ -490,11 +523,10 @@ def check_cells():
         fh.write(fkp.dumps(lay))
     got, _records = Sim._rows(None, path, cat)
     x0, y0 = -40, -60                               # where the design's cell (0, 0) goes
-    rows = [dict(row, x=float(row["x"]) + x0, y=float(row["y"]) + y0, src=f"ce/{row['src']}")
-            for row in got]
+    rows = _moved(got, cat, x0, y0, "ce")
     x, y, x1, y1 = applymod.scope_area(rows, cat, margin=0)
     area = (x - 2, y - 2, x1 + 2, y1 + 2)
-    a = f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}"
+    a = _lua_area(area)
     read = ("local s = game.get_surface('lab') local n = 0 "
             f"for _, g in pairs(s.find_entities_filtered{{area = {a}, type = 'entity-ghost'}}) do "
             "local _, e = g.revive() if e then n = n + 1 end end local o = {} "
@@ -505,7 +537,7 @@ def check_cells():
             "rcon.print(helpers.table_to_json({revived = n, e = o}))")
     with LaptopServer("cells", scenario="fk-play") as srv:
         with srv.rcon() as r:
-            r.lua(link.lua_generate_area("lab", "lab", (-96, -96, 96, 96)))
+            r.lua(link.lua_generate_area("lab", "lab", (-96, -96, 95, 95)))
             rep, _own = applymod.paste_at(r, "lab", "ce", rows, cat, area, force="lab", tag="ce")
             reply = json.loads(r.lua(read).strip())
     stand = [e for e in reply["e"] if e["t"] != "entity-ghost"]
@@ -517,8 +549,7 @@ def check_cells():
         there = [e for row in mine for e in stand
                  if (e["n"], e["x"], e["y"]) == (row["name"], row["x"], row["y"])]
         seen = {(tx - x0, ty - y0) for e in there
-                for tx in range(math.floor(e["x0"] + 0.01), math.ceil(e["x1"] - 0.01))
-                for ty in range(math.floor(e["y0"] + 0.01), math.ceil(e["y1"] - 0.01))}
+                for tx, ty in scene.box_tiles((e["x0"], e["y0"], e["x1"], e["y1"]))}
         pump = [e["d"] for e in there if e["n"] == "pump"]
         ok = len(mine) == len(there) == 1 and seen == tiles and all(d == rot * 4 for d in pump)
         bad += not ok
@@ -545,30 +576,34 @@ def check_turned():
     from fkcore import apply as applymod, compose, fkp
     from fkcore.catalog import Catalog
     cat, s, f = Catalog.load(), "lab", "lab"
-    text = ("fkp 1 factory tu\nsize 10x3\n"
-            "e ~b/b0 transport-belt 0.5,0.5 E net=b\n"
-            "e ~b/b1 transport-belt 1.5,0.5 E net=b\n"
-            "e ~b/b2 transport-belt 2.5,0.5 E net=b\n"
-            "e ~b/u0 underground-belt 3.5,0.5 E net=b ug=in\n"
-            "e ~b/u1 underground-belt 6.5,0.5 E net=b ug=out\n"
-            "e ~b/b3 transport-belt 7.5,0.5 E net=b\n"
-            "e ~b/s0 splitter 8.5,1 E net=b\n"
-            "e ~b/i0 inserter 2.5,1.5 N net=b\n")
-    sur = compose.compose(fkp.loads("fkp 1 surface lab\nplot tu at 320,320 rot 0 size 10x3\n"),
+    text = ("fkp 2 factory tu\nsize 10x3\n"
+            "e ~b/b0 transport-belt 0,0 E net=b\n"
+            "e ~b/b1 transport-belt 1,0 E net=b\n"
+            "e ~b/b2 transport-belt 2,0 E net=b\n"
+            "e ~b/u0 underground-belt 3,0 E net=b ug=in\n"
+            "e ~b/u1 underground-belt 6,0 E net=b ug=out\n"
+            "e ~b/b3 transport-belt 7,0 E net=b\n"
+            "e ~b/s0 splitter 8,1 E net=b\n"
+            "e ~b/i0 inserter 2,1 N net=b\n")
+    sur = compose.compose(fkp.loads("fkp 2 surface lab\nplot tu at 320,320 rot 0 size 10x3\n"),
                           {"tu": fkp.loads(text)}, cat)
-    # what stands first: b0 turned round, b1 a quarter turn off, b2 as designed, the two
-    # underground ends swapped, b3 as designed, the splitter turned round, the inserter too
-    stand = [["transport-belt", 320.5, 320.5, 12, None], ["transport-belt", 321.5, 320.5, 0, None],
-             ["transport-belt", 322.5, 320.5, 4, None],
-             ["underground-belt", 323.5, 320.5, 4, "output"],
-             ["underground-belt", 326.5, 320.5, 4, "input"],
-             ["transport-belt", 327.5, 320.5, 4, None], ["splitter", 328.5, 321, 12, None],
-             ["inserter", 322.5, 321.5, 8, None]]
-    want = {(r["name"], float(r["x"]), float(r["y"])): (r["direction"] or 0,
-                                                        {"in": "input", "out": "output"}.get(
-                                                            r["attrs"].get("ug")))
-            for r in applymod.scope_rows(sur)}
-    area = (300, 300, 350, 340)
+    # what stands first (name, origin cell, direction, underground end): b0 turned round, b1 a
+    # quarter turn off, b2 as designed, the two underground ends swapped, b3 as designed, the
+    # splitter turned round (on the design's two cells), the inserter too
+    old = [("transport-belt", (320, 320), 12, None), ("transport-belt", (321, 320), 0, None),
+           ("transport-belt", (322, 320), 4, None),
+           ("underground-belt", (323, 320), 4, "output"),
+           ("underground-belt", (326, 320), 4, "input"),
+           ("transport-belt", (327, 320), 4, None), ("splitter", (328, 320), 12, None),
+           ("inserter", (322, 321), 8, None)]
+    stand = [[name, *cat.centre_of(name, cell, d), d, ug] for name, cell, d, ug in old]
+    # each design row by its game position (what the game reads back): its direction, its
+    # underground end and its origin cell
+    want = {(r["name"], float(r["x"]), float(r["y"])): (
+                r["direction"] or 0, {"in": "input", "out": "output"}.get(r["attrs"].get("ug")),
+                cat.origin_of(r["name"], float(r["x"]), float(r["y"]), r["direction"]))
+            for r in applymod.scope_rows(sur, cat=cat)}
+    area = (300, 300, 349, 339)
     read_lua = ("local s = game.get_surface('lab') local o = {} "
                 "for _, p in pairs(helpers.json_to_table(__P__)) do "
                 "for _, e in pairs(s.find_entities_filtered{position = {p[2], p[3]}, radius = 0.3}) do "
@@ -586,12 +621,12 @@ def check_turned():
     def judge(stage, got, built):
         """Each design tile holds one thing not ordered out (built, when ``built``), as designed."""
         bad = 0
-        for (name, x, y), (d, ug) in sorted(want.items()):
+        for (name, x, y), (d, ug, (cx, cy)) in sorted(want.items()):
             here = [t for t in got if (t["n"], t["x"], t["y"]) == (name, x, y)]
             lay = [t for t in here if not t["dc"] and not (built and t["g"])]
             ok = len(lay) == 1 and lay[0]["d"] == d and (ug is None or lay[0]["ug"] == ug)
             bad += not ok
-            print(f"  {stage:<7} {name} {x},{y}: " + " + ".join(
+            print(f"  {stage:<7} {name} {cx},{cy}: " + " + ".join(
                 f"{'ghost ' if t['g'] else ''}d{t['d']}{' ' + t['ug'] if t.get('ug') else ''}"
                 f"{' (decon)' if t['dc'] else ''}" for t in here) + f"  {'OK' if ok else 'NOT'}")
         return bad
@@ -617,11 +652,11 @@ rcon.print(c)""").strip()
             bad = judge("ghosts", read(r), False)
             r.lua(f"""
 local s = game.get_surface('{s}')
-for _, e in pairs(s.find_entities_filtered{{area = {{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}}}) do
+for _, e in pairs(s.find_entities_filtered{{area = {_lua_area(area)}}}) do
   if e.valid and e.type ~= 'entity-ghost' and e.to_be_deconstructed() then e.destroy() end
 end
 local n = 0
-for _, g in pairs(s.find_entities_filtered{{area = {{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}, type = 'entity-ghost'}}) do
+for _, g in pairs(s.find_entities_filtered{{area = {_lua_area(area)}, type = 'entity-ghost'}}) do
   local _, e = g.revive() if e then n = n + 1 end
 end
 rcon.print(n)""")
@@ -685,7 +720,7 @@ rcon.print(string.format('drop %.1f,%.1f pickup %.1f,%.1f', i.drop_position.x, i
             tick = int(r.lua("game.speed = 30 rcon.print(game.tick)").strip())
             while int(r.lua("rcon.print(game.tick)").strip()) < tick + 75 * 60 \
                     and time.time() - t0 < 60:
-                time.sleep(0.5)
+                time.sleep(0.5)                   # scan: seconds between polls
             r.lua("game.speed = 1 rcon.print(1)")
             later = r.lua(claude_loop.STATUS_LUA.replace("CURSOR", "0"))
     st = json.loads([ln for ln in out.splitlines() if ln.startswith("{")][-1])
@@ -712,18 +747,18 @@ rcon.print(string.format('drop %.1f,%.1f pickup %.1f,%.1f', i.drop_position.x, i
 #: check_settings' design: a condition, a filter, a reading on a wire, a request, a slot limit,
 #: a storage chest's filter and a constant combinator
 SET = """\
-fkp 1 factory set
+fkp 2 factory set
 size 12x6
 wire w red
-e m/m0 assembling-machine-2 1.5,1.5 recipe=iron-gear-wheel read=contents
-e m/i0 inserter 4.5,0.5 E logistic=iron-plate<50
-e m/i1 inserter 4.5,1.5 E filter=iron-plate|copper-plate
-e m/i2 inserter 4.5,2.5 E if=iron-gear-wheel<100
-e m/i3 inserter 6.5,0.5 E
-e m/c0 requester-chest 8.5,0.5
-e m/c1 wooden-chest 8.5,2.5
-e m/c2 storage-chest 10.5,2.5
-e m/k0 constant-combinator 10.5,0.5 signals=signal-A:5
+e m/m0 assembling-machine-2 1,1 recipe=iron-gear-wheel read=contents
+e m/i0 inserter 4,0 E logistic=iron-plate<50
+e m/i1 inserter 4,1 E filter=iron-plate|copper-plate
+e m/i2 inserter 4,2 E if=iron-gear-wheel<100
+e m/i3 inserter 6,0 E
+e m/c0 requester-chest 8,0
+e m/c1 wooden-chest 8,2
+e m/c2 storage-chest 10,2
+e m/k0 constant-combinator 10,0 signals=signal-A:5
 w w red m/m0 m/i2
 """
 
@@ -744,9 +779,9 @@ def check_settings():
         {"index": 1, "filters": [{"index": 1, "name": "iron-plate", "quality": "normal",
                                   "comparator": "=", "count": 100}]}]}})
     lay.entities["m/c1"].attrs["config"] = codec.config_text({"bar": 2})
-    composed = compose.compose(fkp.loads("fkp 1 surface lab\nplot set at 10,0 rot 0 size 12x6\n"),
+    composed = compose.compose(fkp.loads("fkp 2 surface lab\nplot set at 10,0 rot 0 size 12x6\n"),
                                {"set": lay}, cat)
-    area = (8, -2, 24, 8)
+    area = (8, -2, 23, 7)
     tweak = """
 local s = game.get_surface('lab')
 local function at(n, x, y) return s.find_entity(n, {x, y}) end
@@ -784,7 +819,7 @@ rcon.print(c.first_signal.name .. c.comparator .. c.constant .. ' ' .. tostring(
   .. tostring(k.value and k.value.name) .. ':' .. tostring(k.min) .. ' ghosts=' .. n .. ' decon=' .. dc)"""
     with LaptopServer("settings", scenario="fk-play") as srv:
         with srv.rcon() as r:
-            r.lua(link.lua_generate_area(s, f, (-32, -32, 64, 64)))
+            r.lua(link.lua_generate_area(s, f, (-32, -32, 63, 63)))
             rep = applymod.apply(r, composed, cat, area=area, force=f, policy=watch)
             r.lua(link.lua_revive(s, area))
             clean = applymod.diff(r, composed, cat, area, watch, force=f)
@@ -894,36 +929,38 @@ rcon.print('ok')"""
     for k, (name, d, lua, recipe) in enumerate(_HAND):
         for v, version in enumerate(("2.0.78", "2.1")):
             for wired in (False, True):
-                x, y = 2.5 + 10 * k, 2.5 + 12 * (2 * v + wired)
-                if name in ("pump", "decider-combinator"):        # 1x2: centred on a tile edge
-                    y += 0.5
-                spots.append((name, d, lua, wired, version, x, y))
+                cell = (2 + 10 * k, 2 + 12 * (2 * v + wired))
+                if name in ("pump", "decider-combinator"):        # 1x2: its cell and the one
+                    cell = (cell[0], cell[1] + 1)                 # below it, the origin the lower
+                x, y = cat.centre_of(name, cell, d)               # its game position
+                spots.append((name, d, lua, wired, version, cell, x, y))
                 rows[version].append({"src": f"d/{name}-{int(wired)}", "name": name, "x": x, "y": y,
                                       "direction": d,
                                       "attrs": {"recipe": recipe} if recipe else {}})
     bad = 0
     with LaptopServer("settings-defaults", scenario="fk-play") as srv:
         with srv.rcon() as r:
-            r.lua(link.lua_generate_area(s, f, (-32, -32, 160, 64)))
-            for name, d, lua, wired, _version, x, y in spots:
+            r.lua(link.lua_generate_area(s, f, (-32, -32, 159, 63)))
+            for name, d, lua, wired, _version, _cell, x, y in spots:
                 got = r.lua(place.replace("__N__", json.dumps(name)).replace("__X__", str(x))
                             .replace("__Y__", str(y)).replace("__D__", "nil" if d is None else str(d))
                             .replace("__LUA__", lua).replace("__WIRED__", str(wired).lower()))
                 if got.strip() != "ok":
                     print(f"  {name}: not set up: {got.strip()}")
-            before = settings.read(r, s, f, (0, 0, 140, 48), "defaults-before")
+            before = settings.read(r, s, f, (0, 0, 139, 47), "defaults-before", cat)
             for version, part in rows.items():
                 bp = codec.blueprint(part)
                 if version == "2.0.78":     # the codec as it was: no reset control behaviour
                     bp = _strip_reset(bp)
                 link.paste(r, s, f, bp, applymod._anchor(part, cat))
-            after = settings.read(r, s, f, (0, 0, 140, 48), "defaults-after")
+            after = settings.read(r, s, f, (0, 0, 139, 47), "defaults-after", cat)
     print(f"{'entity':<22} {'wired':<6} {'set by hand':<52} {'2.0.78 paste':<22} 2.1 paste")
     by = {}
-    design = {settings._at(row["name"], row["x"], row["y"]): settings._fields(codec.entity_json(row, 1))
+    design = {settings._game_at(cat, row["name"], row["x"], row["y"], row["direction"]):
+              settings._fields(codec.entity_json(row, 1))
               for part in rows.values() for row in part}
-    for name, _d, _lua, wired, version, x, y in spots:
-        at = settings._at(name, x, y)
+    for name, _d, _lua, wired, version, cell, _x, _y in spots:
+        at = settings._at(name, *cell)
         by.setdefault((name, wired), {})[version] = (before.get(at, ({}, set()))[0],
                                                      after.get(at, ({}, set()))[0], design[at])
     for (name, wired), got in by.items():
@@ -936,8 +973,8 @@ rcon.print('ok')"""
         print(f"{name:<22} {str(wired):<6} {hand[:52]:<52} {old[:22]:<22} {new}"
               f"{'' if ok else '  NOT as designed'}{'  (laid fresh by the apply)' if skip else ''}")
     if os.environ.get("FK_RAW"):
-        for name, _d, _lua, wired, version, x, y in spots:
-            print("RAW", version, name, wired, after.get(settings._at(name, x, y)))
+        for name, _d, _lua, wired, version, cell, _x, _y in spots:
+            print("RAW", version, name, wired, after.get(settings._at(name, *cell)))
     print("a paste of the design's defaults sets the whole state:", "OK" if not bad else "NOT")
     return 0 if not bad else 1
 
@@ -959,24 +996,24 @@ def _strip_reset(bp):
 #: place, lays i2 fresh (a long-handed inserter is in no inserter's fast-replace group), and sets
 #: a condition on i1; three poles stand in each other's reach (two wires in the design)
 ROBOTS_V1 = """\
-fkp 1 factory rb
+fkp 2 factory rb
 size 20x12
 wire w red
 w w red box/c0 ~n/i0
-e power/p0 small-electric-pole 2.5,2.5
-e power/p1 small-electric-pole 7.5,2.5
-e power/p2 small-electric-pole 5.5,6.5
-e box/c0 wooden-chest 10.5,2.5
-e ~n/i0 inserter 11.5,2.5 E net=n if=iron-plate<5
-e ~n/i1 inserter 11.5,4.5 E net=n
-e m/m0 assembling-machine-1 14.5,3.5 recipe=iron-gear-wheel
-e ~b/b0 transport-belt 10.5,7.5 E net=b
-e ~b/b1 transport-belt 11.5,7.5 E net=b
-e ~n/i2 inserter 13.5,7.5 E net=n
+e power/p0 small-electric-pole 2,2
+e power/p1 small-electric-pole 7,2
+e power/p2 small-electric-pole 5,6
+e box/c0 wooden-chest 10,2
+e ~n/i0 inserter 11,2 E net=n if=iron-plate<5
+e ~n/i1 inserter 11,4 E net=n
+e m/m0 assembling-machine-1 14,3 recipe=iron-gear-wheel
+e ~b/b0 transport-belt 10,7 E net=b
+e ~b/b1 transport-belt 11,7 E net=b
+e ~n/i2 inserter 13,7 E net=n
 """
 ROBOTS_V2 = (ROBOTS_V1.replace("box/c0 wooden-chest", "box/c0 iron-chest")
              .replace("~n/i0 inserter", "~n/i0 fast-inserter")
-             .replace("~n/i1 inserter 11.5,4.5 E net=n", "~n/i1 inserter 11.5,4.5 E net=n if=copper-plate>3")
+             .replace("~n/i1 inserter 11,4 E net=n", "~n/i1 inserter 11,4 E net=n if=copper-plate>3")
              .replace("assembling-machine-1", "assembling-machine-2")
              .replace("transport-belt", "fast-transport-belt")
              .replace("~n/i2 inserter", "~n/i2 long-handed-inserter"))
@@ -1000,8 +1037,9 @@ rcon.print('ok')"""
 
 
 def _robots_wait(r, area, limit=120):
-    """Run the game fast until no ghost, no upgrade and no decon order is left in ``area``."""
-    a = f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}"
+    """Run the game fast until no ghost, no upgrade and no decon order is left in ``area`` (a
+    box, its first and last cells)."""
+    a = _lua_area(area)
     left = (f"local s = game.get_surface('lab') rcon.print("
             f"s.count_entities_filtered{{area = {a}, type = 'entity-ghost'}} + "
             f"s.count_entities_filtered{{area = {a}, to_be_upgraded = true}} + "
@@ -1030,15 +1068,15 @@ def check_robots():
     from fkcore.catalog import Catalog
     cat, s, f = Catalog.load(), "lab", "lab"
     watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
-    plots = ("fkp 1 surface lab\nplot rb at 0,0 rot 0 size 20x12\n"
+    plots = ("fkp 2 surface lab\nplot rb at 0,0 rot 0 size 20x12\n"
              "plot pb at 0,12 rot 0 size 20x4\n")
-    pb = ("fkp 1 factory pb\nsize 20x4\ne power/q0 small-electric-pole 4.5,0.5\n"
-          "e power/q1 small-electric-pole 8.5,0.5\n")
+    pb = ("fkp 2 factory pb\nsize 20x4\ne power/q0 small-electric-pole 4,0\n"
+          "e power/q1 small-electric-pole 8,0\n")
 
     def composed(text):
         return compose.compose(fkp.loads(plots), {"rb": fkp.loads(text), "pb": fkp.loads(pb)}, cat)
     v1, v2 = composed(ROBOTS_V1), composed(ROBOTS_V2)
-    area = (-2, -2, 22, 18)
+    area = (-2, -2, 21, 17)
     poles = """
 local s = game.get_surface('lab')
 local p = {}
@@ -1078,7 +1116,7 @@ o.i2 = one(13.5, 7.5).name
 rcon.print(helpers.table_to_json(o))"""
     with LaptopServer("robots", scenario="fk-play") as srv:
         with srv.rcon() as r:
-            r.lua(link.lua_generate_area(s, f, (-64, -64, 64, 64)))
+            r.lua(link.lua_generate_area(s, f, (-64, -64, 63, 63)))
             print("base:", r.lua(_ROBOT_BASE).strip())
             rep1 = applymod.apply(r, v1, cat, force=f, policy=watch,
                                   keys=["lab:rb/"])
@@ -1136,12 +1174,12 @@ rcon.print(helpers.table_to_json(o))"""
 #: 5.0.11 (exp10 finding 17): two combinators and two chests with red and green wires, as a stage
 #: file a sim play pastes; k1 is also built by test setup before the paste (an end that stands)
 GHOST_WIRES = """\
-fkp 1 factory gw
+fkp 2 factory gw
 size 10x3
-e c/d0 decider-combinator 0.5,1
-e c/a0 arithmetic-combinator 2.5,1
-e k/k0 wooden-chest 4.5,0.5
-e k/k1 wooden-chest 6.5,0.5
+e c/d0 decider-combinator 0,1
+e c/a0 arithmetic-combinator 2,1
+e k/k0 wooden-chest 4,0
+e k/k1 wooden-chest 6,0
 wire gw_sum red
 wire gw_net green
 w gw_sum red c/d0.out c/a0.in
@@ -1186,7 +1224,7 @@ def check_ghost_wires():
     results = {}
     with LaptopServer("ghostwires", scenario="fk-play") as srv:
         with srv.rcon() as r:
-            r.lua(link.lua_generate_area("lab", "lab", (-64, -64, 64, 64)))
+            r.lua(link.lua_generate_area("lab", "lab", (-64, -64, 63, 63)))
             print("base:", r.lua(_ROBOT_BASE).strip(), r.lua(stock).strip())
             # the third: a blueprint without wires, and the wire pass after the paste lays the
             # design's wires on the ghosts by Lua (as for a wire to what another paste or plot
@@ -1196,8 +1234,7 @@ def check_ghost_wires():
             for label, x0, wires in (("before (5.0.10: no w records)", 10, ()),
                                      ("after", 25, records),
                                      ("the wire pass on ghosts", -40, "pass")):
-                rows = [dict(row, x=float(row["x"]) + x0, y=float(row["y"]) + 20,
-                             src=f"gw{x0}/{row['src']}") for row in got]
+                rows = _moved(got, cat, x0, 20, f"gw{x0}")
                 k1 = next(row for row in rows if row["src"].endswith("k/k1"))
                 r.lua(f"game.get_surface('lab').create_entity{{name = 'wooden-chest', "
                       f"position = {{{k1['x']}, {k1['y']}}}, force = 'lab'}} rcon.print('ok')")
@@ -1211,7 +1248,7 @@ def check_ghost_wires():
                 if wires == "pass":
                     laid = wiresmod.run(r, rep_design(rows, records, cat), cat, area)
                     print(f"{label}: the wire pass:", laid.line())
-                a = f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}"
+                a = _lua_area(area)
                 print(f"{label}: as pasted:", r.lua(_GW_READ.replace("AREA", a)).strip())
                 left, secs = _robots_wait(r, area)
                 built = r.lua(_GW_READ.replace("AREA", a)).strip()
@@ -1222,13 +1259,12 @@ def check_ghost_wires():
             # the 1:19 case: the stage pasted again over what robots built, unwired (the
             # "before" leg), now with the layout's wires: they go on the built entities (2.1.27:
             # the paste's blueprint connects them itself; the wire pass lays what it doesn't)
-            rows = [dict(row, x=float(row["x"]) + 10, y=float(row["y"]) + 20,
-                         src=f"gw10/{row['src']}") for row in got]
+            rows = _moved(got, cat, 10, 20, "gw10")
             x, y, x1, y1 = applymod.scope_area(rows, cat, margin=0)
             area = (x - 1, y - 1, x1 + 1, y1 + 1)
             rep, _own = applymod.paste_at(r, "lab", "gw10", rows, cat, area, force="lab",
                                           own=owns[10], tag="gw10b", wires=records)
-            a = f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}"
+            a = _lua_area(area)
             again = r.lua(_GW_READ.replace("AREA", a)).strip()
             print("pasted again over the built, unwired leg with its wires: paste:",
                   rep.pasted, "ghosts;", rep.wires.summary(), "->", again)
@@ -1292,14 +1328,14 @@ def check_wire_ports(ticks=300):
     hand stands, at 1 (< 5) it moves plates."""
     import json
     import tempfile
-    from fkcore import apply as applymod, circuits, elaborate, expand, fkp, lang, route
+    from fkcore import apply as applymod, circuits, elaborate, expand, fkp, lang, steps
     from fkcore.catalog import Catalog
     from fkcore.sim import Sim
     cat = Catalog.load()
     f = lang.parse(WIRE_PORT, "wp.fk")
     flat = elaborate.elaborate(f, dict(f.modules), cat, "wp")
     lay, _notes = expand.expand_factory(flat, cat)
-    out, lines, cks = circuits.lay(flat, route.route_layout(flat, lay, cat).layout, cat)
+    out, lines, cks = circuits.lay(flat, steps.route(flat, lay, cat).layout, cat)
     print("\n".join(lines))
     print("checks:", [c.code for c in cks] or "none")
     path = os.path.join(tempfile.mkdtemp(prefix="fkwp-"), "wp.fkp")
@@ -1308,11 +1344,10 @@ def check_wire_ports(ticks=300):
     got, records = Sim._rows(None, path, cat)
     # inside the base's substation (x -26..-8, y -13..5) and the roboport's reach
     x0, y0 = -26, -2
-    rows = [dict(row, x=float(row["x"]) + x0, y=float(row["y"]) + y0, src=f"wp/{row['src']}")
-            for row in got]
+    rows = _moved(got, cat, x0, y0, "wp")
     x, y, x1, y1 = applymod.scope_area(rows, cat, margin=0)
     area = (x - 1, y - 1, x1 + 1, y1 + 1)
-    a = f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}"
+    a = _lua_area(area)
     src = next(row for row in rows if row["src"].endswith("g/src/c0"))
     dst = next(row for row in rows if row["src"].endswith("g/dst/c0"))
     read = (_WP_READ.replace("AREA", a).replace("SRC", f"{{{src['x']}, {src['y']}}}")
@@ -1327,7 +1362,7 @@ def check_wire_ports(ticks=300):
     steps = []
     with LaptopServer("wireports", scenario="fk-play") as srv:
         with srv.rcon() as r:
-            r.lua(link.lua_generate_area("lab", "lab", (-64, -64, 64, 64)))
+            r.lua(link.lua_generate_area("lab", "lab", (-64, -64, 63, 63)))
             print("base:", r.lua(_ROBOT_BASE).strip(), r.lua(stock).strip())
             rep, _own = applymod.paste_at(r, "lab", "wp", rows, cat, area, force="lab", tag="wp",
                                           wires=records)
@@ -1368,20 +1403,20 @@ def rep_design(rows, records, cat):
 
 
 STALE_V1 = """\
-fkp 1 factory rb
+fkp 2 factory rb
 size 12x10
-e power/p0 small-electric-pole 1.5,4.5
-e power/p1 small-electric-pole 7.5,4.5
-e box/c0 wooden-chest 2.5,2.5
-e ~n/i0 fast-inserter 3.5,2.5 W net=n
-e m/m0 assembling-machine-1 5.5,2.5 recipe=stone-furnace
-e box/c1 wooden-chest 2.5,6.5
-e ~n/i1 fast-inserter 3.5,6.5 W net=n
-e m/m1 assembling-machine-1 5.5,6.5 recipe=iron-gear-wheel
+e power/p0 small-electric-pole 1,4
+e power/p1 small-electric-pole 7,4
+e box/c0 wooden-chest 2,2
+e ~n/i0 fast-inserter 3,2 W net=n
+e m/m0 assembling-machine-1 5,2 recipe=stone-furnace
+e box/c1 wooden-chest 2,6
+e ~n/i1 fast-inserter 3,6 W net=n
+e m/m1 assembling-machine-1 5,6 recipe=iron-gear-wheel
 """
 STALE_V2 = (STALE_V1.replace("recipe=stone-furnace", "recipe=electronic-circuit")
-            .replace("m/m1 assembling-machine-1 5.5,6.5 recipe=iron-gear-wheel",
-                     "m/m1 assembling-machine-2 5.5,6.5 recipe=copper-cable"))
+            .replace("m/m1 assembling-machine-1 5,6 recipe=iron-gear-wheel",
+                     "m/m1 assembling-machine-2 5,6 recipe=copper-cable"))
 _STALE_READ = """
 local s = game.get_surface('lab')
 local o = {}
@@ -1418,11 +1453,11 @@ def check_stale_hands():
     from fkcore.catalog import Catalog
     cat, f = Catalog.load(), "lab"
     watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
-    plots = "fkp 1 surface lab\nplot rb at 0,0 rot 0 size 12x10\n"
+    plots = "fkp 2 surface lab\nplot rb at 0,0 rot 0 size 12x10\n"
 
     def composed(text):
         return compose.compose(fkp.loads(plots), {"rb": fkp.loads(text)}, cat)
-    area = (-2, -2, 14, 12)
+    area = (-2, -2, 13, 11)
     # test setup, never toolkit code: items put into the chests by script
     feed = ("local s = game.get_surface('lab') "
             "s.find_entity('wooden-chest', {2.5, 2.5}).insert{name = 'stone', count = 50} "
@@ -1441,7 +1476,7 @@ def check_stale_hands():
     seen = {}
     with LaptopServer("stalehands", scenario="fk-play") as srv:
         with srv.rcon() as r:
-            r.lua(link.lua_generate_area("lab", f, (-64, -64, 64, 64)))
+            r.lua(link.lua_generate_area("lab", f, (-64, -64, 63, 63)))
             print("base:", r.lua(_ROBOT_BASE).strip(),
                   r.lua("game.get_surface('lab').create_entity{name = 'substation', "
                         "position = {-1, 4}, force = 'lab'} rcon.print('substation')").strip())
@@ -1543,10 +1578,10 @@ def check_lab():
             t0 = time.time()
             lines = lab.build(r, game, "iron", size=(450, 300))
             took = time.time() - t0
-            x, y, w, h = lab.slots(game)["iron"]
+            x, y, w, h = slot = lab.slots(game)["iron"]
             far = r.lua(f"local s = game.get_surface('lab') "
                         f"rcon.print(s.get_tile({x + w - 20}, {y + h - 20}).name .. ' ' .. "
-                        f"s.count_entities_filtered{{area = {{{{{x}, {y}}}, {{{x + w}, {y + h}}}}}, "
+                        f"s.count_entities_filtered{{area = {_lua_area(_slot_box(slot))}, "
                         f"force = 'lab'}})").strip()
     print("\n".join(lines))
     print(f"slot {x},{y} {w}x{h}; tile and entities there: {far}; {took:.1f} s")
@@ -1581,7 +1616,7 @@ def check_capital(save=None):
                 if i == 0:
                     tick = int(r.lua("rcon.print(game.tick)").strip())
                     while int(r.lua("rcon.print(game.tick)").strip()) < tick + 30 * 60:
-                        time.sleep(0.5)
+                        time.sleep(0.5)           # scan: seconds between polls
     print("\n".join(out))
     print(f"reads took {', '.join(f'{t:.2f}' for t in took)} s")
     shutil.rmtree(game, True)
@@ -1599,19 +1634,23 @@ def check_fixes():
     - scaffold: a roboport the design moved is ordered out, and so is an old one when the
       network holds no roboport for the design's; with stock, an old one is held as before."""
     import json as jsonmod
-    from fkcore import apply as applymod, capture, compose, fkp, link as linkmod, robots
+    from fkcore import apply as applymod, capture, cells, compose, fkp, link as linkmod, robots
     from fkcore.catalog import Catalog
     cat, s, f = Catalog.load(), "lab", "lab"
     watch = {"plots": "revert", "sanctioned": "revert", "notify": "off"}
     results = {}
 
-    def make(r, name, x, y, **kw):
+    def make(r, name, cell, **kw):
+        """A ``name`` at origin ``cell``, made by Lua (test setup)."""
+        x, y = cat.centre_of(name, cell)
         extra = "".join(f", {k} = {v}" for k, v in kw.items())
         return r.lua(f"local e = game.get_surface('{s}').create_entity{{name = '{name}', "
                      f"position = {{{x}, {y}}}, force = '{f}'{extra}}} "
                      "rcon.print(e and 'ok' or 'no')").strip()
 
-    def at(r, name, x, y):
+    def at(r, name, cell):
+        """What of ``name`` stands at origin ``cell``: built or ghost, ordered out or not."""
+        x, y = cat.centre_of(name, cell)
         return r.lua(f"local o = {{}} for _, e in pairs(game.get_surface('{s}').find_entities_filtered"
                      f"{{position = {{{x}, {y}}}, radius = 0.3}}) do if e.name == '{name}' or "
                      f"(e.type == 'entity-ghost' and e.ghost_name == '{name}') then o[#o + 1] = "
@@ -1620,56 +1659,60 @@ def check_fixes():
                      "rcon.print(table.concat(o, ' '))").strip()
 
     def design(plot, x, y, w, h, text):
-        return compose.compose(fkp.loads(f"fkp 1 surface lab\nplot {plot} at {x},{y} rot 0 size "
+        return compose.compose(fkp.loads(f"fkp 2 surface lab\nplot {plot} at {x},{y} rot 0 size "
                                          f"{w}x{h}\n"),
-                               {plot: fkp.loads(f"fkp 1 factory {plot}\nsize {w}x{h}\n"
+                               {plot: fkp.loads(f"fkp 2 factory {plot}\nsize {w}x{h}\n"
                                                 "cover robots robots roboport=roboport\n" + text)},
                                cat)
 
     with LaptopServer("fixes", scenario="fk-play") as srv:
         with srv.rcon() as r:
-            r.lua(linkmod.lua_generate_area(s, f, (-32, -32, 400, 64)))
-            # -- capture: slot (0,0)-(20,20); a drill of the next slot at 20.5 reaches over the edge
-            make(r, "wooden-chest", 5.5, 5.5)
-            make(r, "electric-mining-drill", 20.5, 10.5)
-            got = capture.from_game(r, s, f, (0, 0, 20, 20))
+            r.lua(linkmod.lua_generate_area(s, f, (-32, -32, 399, 63)))
+            # -- capture: slot 0,0..19,19; a drill of the next slot at cell 20 (its cells 19..21)
+            # reaches over the edge
+            make(r, "wooden-chest", (5, 5))
+            make(r, "electric-mining-drill", (20, 10))
+            got = capture.from_game(r, s, f, (0, 0, 19, 19))
             results["capture takes its own slot only"] = (got.get("names"), {"wooden-chest": 1})
 
             # -- a network with stock, power and robots (setup only), x 300..330
-            make(r, "roboport", 318, 10)
-            make(r, "small-electric-pole", 321.5, 12.5)
+            make(r, "roboport", (318, 10))
+            make(r, "small-electric-pole", (321, 12))
             r.lua(f"local e = game.get_surface('{s}').create_entity{{name = 'electric-energy-"
                   f"interface', position = {{323, 12}}, force = '{f}'}} e.power_production = "
                   "2000000 e.electric_buffer_size = 2000000 rcon.print(1)")
-            make(r, "storage-chest", 325.5, 10.5)
+            make(r, "storage-chest", (325, 10))
             r.lua(f"local s = game.get_surface('{s}') "
                   "local c = s.find_entity('storage-chest', {325.5, 10.5}) "
                   "c.insert{name = 'piercing-rounds-magazine', count = 20} "
                   "c.insert{name = 'roboport', count = 5} "
                   "s.find_entity('roboport', {318, 10}).insert{name = 'construction-robot', "
                   "count = 10} rcon.print(1)")
-            make(r, "gun-turret", 331, 17)
+            make(r, "gun-turret", (331, 17))
             time.sleep(2)
-            # -- REACH: the read of what stands with power
+            # -- REACH: the read of what stands with power, each roboport at its origin cell
             tag = f"fixes-ports-{os.getpid()}"
             ports = linkmod.read_output(r, robots.lua_roboports(s, f, tag), tag, "roboports")
-            ports = [tuple(p) for p in (ports if isinstance(ports, list) else [])]
+            ports = [(*cat.origin_of("roboport", x, y), lr, cr)
+                     for x, y, lr, cr in (ports if isinstance(ports, list) else [])]
             results["roboports read"] = (ports, [(318, 10, 25, 55)])
-            rows = [("in", "wooden-chest", 360.5, 10.5), ("out", "wooden-chest", 380.5, 10.5),
-                    ("far", "wooden-chest", 410.5, 10.5)]
-            results["REACH alone"] = (sorted(row[0] for row in robots.reach(rows, ports, cat)),
-                                      ["far", "out"])
+            rows = [("in", "wooden-chest", 360, 10), ("out", "wooden-chest", 380, 10),
+                    ("far", "wooden-chest", 410, 10)]
+            results["REACH alone"] = (
+                sorted(row[0] for row in robots.paste_reach(rows, ports, cat)), ["far", "out"])
             rows.append(("hop", "roboport", 362, 10))
             results["REACH with the paste's roboport"] = (
-                [row[0] for row in robots.reach(rows, ports, cat)], [])
+                [row[0] for row in robots.paste_reach(rows, ports, cat)], [])
 
-            # -- fk request
+            # -- fk request: the turret named by its game position
+            turret = cat.centre_of("gun-turret", (331, 17))
+
             def request(pos, item, n, **kw):
                 return jsonmod.loads(r.lua(linkmod.lua_request(s, f, pos, item, n, **kw)).strip())
-            got = request((331, 17), "piercing-rounds-magazine", 10)
+            got = request(turret, "piercing-rounds-magazine", 10)
             results["request asks"] = ((got.get("ok"), got.get("asked"), got.get("stock"),
                                        got.get("reach")), (True, 10, 20, True))
-            short = request((331, 17), "firearm-magazine", 5)
+            short = request(turret, "firearm-magazine", 5)
             results["request says the network is short"] = ((short.get("asked"),
                                                             short.get("stock")), (5, 0))
             proxy = r.lua(f"local p = game.get_surface('{s}').find_entities_filtered{{type = "
@@ -1685,32 +1728,33 @@ def check_fixes():
                     break
                 time.sleep(1)
             results["robots bring the ammo"] = (ammo, "10")
-            nothing = r.lua(linkmod.lua_request(s, f, (200.5, 40.5), "coal", 5)).strip()
+            nothing = r.lua(linkmod.lua_request(s, f, cells.centre_of((200, 40)), "coal",
+                                                5)).strip()
             results["request on empty ground"] = (jsonmod.loads(nothing).get("ok"), False)
 
             # -- scaffold, no stock: plot sa at 200,0 (40x20)
             v1 = "e robots/r0 roboport 6,6\n"
-            area = (200, 0, 240, 20)
+            area = (200, 0, 239, 19)
             rep = applymod.apply(r, design("sa", 200, 0, 40, 20, v1), cat, area,
                                  force=f, policy=watch)
             r.lua(linkmod.lua_revive(s, area))
-            make(r, "roboport", 230, 14)              # an old roboport, not the toolkit's
+            make(r, "roboport", (230, 14))            # an old roboport, not the toolkit's
             v2 = "e robots/r0 roboport 18,6\n"
             rep = applymod.apply(r, design("sa", 200, 0, 40, 20, v2), cat, area,
                                  force=f, policy=watch, own=rep.own)
-            results["moved roboport ordered out"] = (at(r, "roboport", 206, 6), "built(decon)")
-            results["old roboport, no stock: ordered out"] = (at(r, "roboport", 230, 14),
+            results["moved roboport ordered out"] = (at(r, "roboport", (206, 6)), "built(decon)")
+            results["old roboport, no stock: ordered out"] = (at(r, "roboport", (230, 14)),
                                                               "built(decon)")
-            results["the new one laid"] = (at(r, "roboport", 218, 6), "ghost")
+            results["the new one laid"] = (at(r, "roboport", (218, 6)), "ghost")
             results["report says why"] = (sorted(rep.released), sorted([applymod.MOVED_OUT,
                                                                         applymod.STOCK_OUT]))
             sa_lines = rep.lines()
 
             # -- scaffold with stock: plot sb at 300,0 (20x20); the network holds 5 roboports
-            area = (300, 0, 320, 20)
+            area = (300, 0, 319, 19)
             rep = applymod.apply(r, design("sb", 300, 0, 20, 20, "e robots/r0 roboport 6,6\n"),
                                  cat, area, force=f, policy=watch)
-            results["with stock, the old one is held"] = (at(r, "roboport", 318, 10), "built")
+            results["with stock, the old one is held"] = (at(r, "roboport", (318, 10)), "built")
             results["held"] = (rep.held, 1)
     bad = 0
     print("\n".join(sa_lines))
@@ -1885,8 +1929,8 @@ def check_vision():
     os.makedirs(play)
     with open(os.path.join(play, "nauvis.surface"), "w", encoding="utf-8") as fh:
         fh.write("surface  nauvis\nmode     play\nterrain  none\ncatalog  base\n")
-    area = (270, 410, 420, 500)
-    big = (1024, -512, 2048, 512)
+    area = (270, 410, 419, 499)
+    big = (1024, -512, 2047, 511)                  # chunks 32..63, -16..15
     results, ok = {}, True
 
     def save(name, lines):
@@ -1926,10 +1970,10 @@ def check_vision():
             # the big base
             r.lua(link.lua_generate_area("lab", "lab", big))
             laid, t0 = 0, time.time()
-            cxs = list(range(big[0] // 32, big[2] // 32))
+            cxs = list(range(big[0] // 32, big[2] // 32 + 1))
             for k in range(0, len(cxs), 2):
                 lua = (VISION_BIG.replace("CX0", str(cxs[k])).replace("CX1", str(cxs[min(k + 1, len(cxs) - 1)]))
-                       .replace("CY0", str(big[1] // 32)).replace("CY1", str(big[3] // 32 - 1)))
+                       .replace("CY0", str(big[1] // 32)).replace("CY1", str(big[3] // 32)))
                 laid += int(r.lua(lua).strip())
             print(f"big base: {laid} entities laid in {time.time() - t0:.1f} s")
             for z, layers in ((32, ()), (16, ()), (16, vision.LAYERS), (8, ())):
@@ -1964,7 +2008,7 @@ rcon.print(tostring(f.is_chunk_charted(s, {32, 0})) .. ' ' .. tostring(f.is_chun
 """
             print("play setup (chunk 32,0 and 33,0 charted):", r.lua(setup).strip())
             time.sleep(1)
-            pl = look.run(r, play, cat, (1024, 0, 1088, 32), notify="off",
+            pl = look.run(r, play, cat, (1024, 0, 1087, 31), notify="off",
                           view=vision.View(8, ("recipes", "power")))
             save("play-z8.txt", pl.lines())
             rows = [ln for ln in pl.lines() if ln[:5].strip().lstrip("-").isdigit()]
@@ -2161,8 +2205,7 @@ def check_circuits():
         with srv.rcon() as r:
             lines = lab.build(r, game, "alert", size=(48, 12))
             print("\n".join(lines))
-            x, y, w, h = lab.slots(game)["alert"]
-            box = "{{%d, %d}, {%d, %d}}" % (x - 1, y - 1, x + w + 1, y + h + 1)
+            box = _lua_area(_slot_box(lab.slots(game)["alert"], 1))
             chain = json.loads(r.lua(wires.replace("AREA", box)).strip())
             print("red wires read back from the game, west to east:")
             for row in chain:
@@ -2253,7 +2296,7 @@ def check_fluidports(seconds=60):
     def wait(r, s):
         t = tick(r)
         while tick(r) < t + s * 60:
-            time.sleep(0.5)
+            time.sleep(0.5)                       # scan: seconds between polls
 
     with LaptopServer("fluidports", scenario="fk-play") as srv:
         with srv.rcon() as r:
@@ -2299,8 +2342,8 @@ def check_fluidports(seconds=60):
             lab.build(r, game, "acid", cat=cat)
             out += lab.ore(r, game, "acid", copy=f"{bx},{by},{bx + 22},{by + 7}", to=(2, 0))
             out += lab.build(r, game, "acid", cat=cat)
-            sx, sy, sw, sh = lab.slots(game)["acid"]
-            area = f"{{{{{sx - 2}, {sy - 2}}}, {{{sx + 40}, {sy + 14}}}}}"
+            sx, sy, _sw, _sh = lab.slots(game)["acid"]
+            area = _lua_area((sx - 2, sy - 2, sx + 39, sy + 13))
             got = r.lua(f"local n = 0 for _, e in pairs(game.get_surface('lab')."
                         f"find_entities_filtered{{area = {area}, name = 'infinity-pipe'}}) do "
                         "e.set_infinity_pipe_filter{name = 'sulfuric-acid', percentage = 1, "
@@ -2316,7 +2359,8 @@ def check_fluidports(seconds=60):
                 "e.status} end rcon.print(helpers.table_to_json(o))").strip())
             working = 1        # defines.entity_status.working
             for x, y, fl, amount, status in drills:
-                out.append(f"drill at {x},{y}: {fl or 'no fluid'} {amount:.1f}, status {status}"
+                cx, cy = cat.origin_of("electric-mining-drill", x, y)      # 3x3: any direction
+                out.append(f"drill at {cx},{cy}: {fl or 'no fluid'} {amount:.1f}, status {status}"
                            + (" (working)" if status == working else ""))
             ok["acid in every drill"] = (len(drills) == 3 and all(
                 fl == "sulfuric-acid" and amount > 0 and status == working
@@ -2422,12 +2466,14 @@ def check_domains():
     lay, _ctx = _flow_build({"pair.fk": PAIR_FK, "nauvis.surface":
                              "surface nauvis\nmode play\nterrain none\n"
                              "place pair = pair plot 0,0 16x10\n"}, "pair")
-    plots = fkp.loads("fkp 1 surface lab\nplot one at 0,0 rot 0 size 16x10\n"
+    plots = fkp.loads("fkp 2 surface lab\nplot one at 0,0 rot 0 size 16x10\n"
                       "plot two at 0,20 rot 0 size 16x10\n")
     s = compose.compose(plots, {"one": lay, "two": lay}, cat)
-    poles = {k: (float(e.x), float(e.y), e.attrs.get("domain") or "a")
+    # each design pole's origin cell and domain
+    poles = {k: ((e.x, e.y), e.attrs.get("domain") or "a")  # scan: compose.Placed holds its origin cell
              for k, e in s.entities.items() if e.name == "medium-electric-pole"}
-    print("design poles:", ", ".join(f"{k} {x},{y} ({d})" for k, (x, y, d) in sorted(poles.items())))
+    print("design poles:", ", ".join(f"{k} {x},{y} ({d})"
+                                     for k, ((x, y), d) in sorted(poles.items())))
     probe = ("local s = game.get_surface('lab') local o = {tick = game.tick, ghosts = "
              "s.count_entities_filtered{area = {{-2, -2}, {18, 32}}, type = 'entity-ghost'}, p = {}} "
              "for _, e in pairs(s.find_entities_filtered{area = {{-2, -2}, {18, 32}}, "
@@ -2438,8 +2484,9 @@ def check_domains():
         """{domain: {network ids}} of the plot's built poles."""
         out = {}
         for x, y, nid in got["p"]:
-            for k, (px, py, d) in poles.items():
-                if k.startswith(f"lab:{plot}/") and abs(px - x) < 0.01 and abs(py - y) < 0.01:
+            cell = cat.origin_of("medium-electric-pole", x, y)
+            for k, (pc, d) in poles.items():
+                if k.startswith(f"lab:{plot}/") and pc == cell:
                     out.setdefault(d, set()).add(nid)
         return out
 
@@ -2467,7 +2514,7 @@ def check_domains():
     ok = True
     with LaptopServer("power", scenario="fk-play") as srv:
         with srv.rcon() as r:
-            r.lua(link.lua_generate_area("lab", f, (-64, -64, 64, 64)))
+            r.lua(link.lua_generate_area("lab", f, (-64, -64, 63, 63)))
             print("base:", r.lua(_DOMAIN_BASE).strip())
             for plot, steps in (("one", [["lab:one/"]]),
                                 ("two", [["lab:two/power/", "lab:two/a1/", "lab:two/a2/"],
@@ -2485,7 +2532,7 @@ def check_domains():
                           f"{j}" if j is not None else f"  robots done at tick {done}; the "
                           "domains never one network")
                 before = nets(json.loads(r.lua(probe).strip()), plot)
-                area = (-1, -1 + (20 if plot == "two" else 0), 17, 11 + (20 if plot == "two" else 0))
+                area = (-1, -1 + (20 if plot == "two" else 0), 16, 10 + (20 if plot == "two" else 0))
                 t_pass = int(r.lua("rcon.print(game.tick)").strip())
                 p = wiresmod.run(r, s, cat, area)
                 after = nets(json.loads(r.lua(probe).strip()), plot)
@@ -2553,8 +2600,7 @@ def check_powershed():
                                       or "copper" in ln or "wires:" in ln or "  " in ln[:4]))
                 except OSError:
                     pass
-            x, y, w, h = lab.slots(game)["shed"]
-            box = "{{%d, %d}, {%d, %d}}" % (x - 1, y - 1, x + w + 1, y + h + 1)
+            box = _lua_area(_slot_box(lab.slots(game)["shed"], 1))
             # the lab's supply goes; ours stands beside main's pole (the one by the accumulators)
             setup = ("local s = game.get_surface('lab') local B = BOX "
                      "for _, e in pairs(s.find_entities_filtered{area = B, name = 'electric-energy-interface'}) do e.destroy() end "
@@ -2656,7 +2702,8 @@ def check_drops(seconds=20):
       items on each lane after ``seconds``; and a drill dropping straight into a chest."""
     import json as jsonmod
     from fkcore import link as linkmod
-    s, f = "lab", "lab"
+    from fkcore.catalog import Catalog
+    cat, s, f = Catalog.load(), "lab", "lab"
     ok = {}
     with LaptopServer("drops", scenario="fk-play") as srv:
         with srv.rcon() as r:
@@ -2671,57 +2718,69 @@ def check_drops(seconds=20):
                 vx, vy, size, kind = rest.split(",")
                 vectors[name] = {"vector": [float(vx), float(vy)], "size": size, "type": kind}
             print("VECTORS " + jsonmod.dumps(vectors, sort_keys=True))
-            r.lua(linkmod.lua_generate_area(s, f, (-40, -40, 80, 40)))
-            # drill centre, direction, belt tiles (x, y, direction), or a chest at the drop tile
+            r.lua(linkmod.lua_generate_area(s, f, (-40, -40, 79, 39)))
+            # drill origin cell, direction, belts (origin cell, direction), or "chest": a chest
+            # at the drop cell, two cells north of the drill's origin
             cases = {
-                "across": ((0.5, 0.5), 0, [(x + 0.5, -1.5, 4) for x in range(0, 4)]),
-                "in line, away": ((10.5, 0.5), 0, [(10.5, -y - 0.5, 0) for y in range(1, 5)]),
-                "in line, toward": ((20.5, 0.5), 0, [(20.5, -y - 0.5, 8) for y in range(1, 5)]),
-                "east, across": ((30.5, 0.5), 4, [(32.5, y + 0.5, 8) for y in range(0, 4)]),
-                "chest": ((40.5, 0.5), 0, "chest"),
+                "across": ((0, 0), 0, [((x, -2), 4) for x in range(0, 4)]),
+                "in line, away": ((10, 0), 0, [((10, -y - 1), 0) for y in range(1, 5)]),
+                "in line, toward": ((20, 0), 0, [((20, -y - 1), 8) for y in range(1, 5)]),
+                "east, across": ((30, 0), 4, [((32, y), 8) for y in range(0, 4)]),
+                "chest": ((40, 0), 0, "chest"),
             }
+            # the same at game positions: the drill's, its direction, [(belt x, y, direction)],
+            # the chest's or None
+            spots = {}
+            for name, (cell, d, what) in cases.items():
+                drill = cat.centre_of("electric-mining-drill", cell, d)
+                if what == "chest":
+                    spots[name] = (drill, d, [],
+                                   cat.centre_of("wooden-chest", (cell[0], cell[1] - 2)))
+                else:
+                    spots[name] = (drill, d, [(*cat.centre_of("transport-belt", c, bd), bd)
+                                              for c, bd in what], None)
             lua = [f"local s = game.get_surface('{s}')"]
-            for (cx, cy), d, what in cases.values():
+            for (cx, cy), d, belts, chest in spots.values():
                 lua.append(f"for x = -2, 2 do for y = -2, 2 do s.create_entity{{name = 'iron-ore', "
                            f"position = {{{cx} + x, {cy} + y}}, amount = 5000}} end end")
                 lua.append(f"s.create_entity{{name = 'electric-mining-drill', position = {{{cx}, "
                            f"{cy}}}, direction = {d}, force = '{f}'}}")
-                if what == "chest":
-                    lua.append(f"s.create_entity{{name = 'wooden-chest', position = {{{cx}, "
-                               f"{cy - 2}}}, force = '{f}'}}")
-                else:
-                    for bx, by, bd in what:
-                        lua.append(f"s.create_entity{{name = 'transport-belt', position = "
-                                   f"{{{bx}, {by}}}, direction = {bd}, force = '{f}'}}")
+                if chest:
+                    lua.append(f"s.create_entity{{name = 'wooden-chest', position = {{{chest[0]}, "
+                               f"{chest[1]}}}, force = '{f}'}}")
+                for bx, by, bd in belts:
+                    lua.append(f"s.create_entity{{name = 'transport-belt', position = "
+                               f"{{{bx}, {by}}}, direction = {bd}, force = '{f}'}}")
             lua.append(f"local e = s.create_entity{{name = 'electric-energy-interface', position = "
                        f"{{20, 6}}, force = '{f}'}} e.power_production = 5000000 "
                        "e.electric_buffer_size = 5000000")
             for x in range(-4, 48, 6):
-                lua.append(f"s.create_entity{{name = 'medium-electric-pole', position = {{{x}.5, "
-                           f"3.5}}, force = '{f}'}}")
+                px, py = cat.centre_of("medium-electric-pole", (x, 3))
+                lua.append(f"s.create_entity{{name = 'medium-electric-pole', position = {{{px}, "
+                           f"{py}}}, force = '{f}'}}")
             lua.append("rcon.print(1)")
             r.lua(" ".join(lua))
             time.sleep(seconds)
             got = {}
-            for name, ((cx, cy), d, what) in cases.items():
-                if what == "chest":
+            for name, (_drill, _d, belts, chest) in spots.items():
+                if chest:
                     got[name] = r.lua(f"local c = game.get_surface('{s}').find_entity('wooden-"
-                                      f"chest', {{{cx}, {cy - 2}}}) rcon.print(c and "
+                                      f"chest', {{{chest[0]}, {chest[1]}}}) rcon.print(c and "
                                       "c.get_item_count('iron-ore') or -1)").strip()
                     continue
                 q = " ".join(f"local b = s.find_entity('transport-belt', {{{bx}, {by}}}) if b then "
                              "l = l + b.get_transport_line(1).get_item_count() r = r + "
                              "b.get_transport_line(2).get_item_count() end"
-                             for bx, by, _bd in what)
+                             for bx, by, _bd in belts)
                 got[name] = r.lua(f"local s = game.get_surface('{s}') local l, r = 0, 0 {q} "
                                   "rcon.print(l .. ' L, ' .. r .. ' R')").strip()
-            for name, ((cx, cy), _d, what) in cases.items():
+            for name, ((cx, cy), _d, belts, _chest) in spots.items():
                 got[name] += " | " + r.lua(
                     f"local s = game.get_surface('{s}') local d = s.find_entity("
                     f"'electric-mining-drill', {{{cx}, {cy}}}) local n = 0 "
-                    + ("" if what == "chest" else " ".join(
+                    + " ".join(
                         f"if s.find_entity('transport-belt', {{{bx}, {by}}}) then n = n + 1 end"
-                        for bx, by, _bd in what))
+                        for bx, by, _bd in belts)
                     + " local st = '' if d then for k, v in pairs(defines.entity_status) do if v == "
                     "d.status then st = k end end end rcon.print((d and 'drill ' .. st or 'no drill')"
                     " .. ', ' .. n .. ' belts')").strip()
@@ -2838,7 +2897,7 @@ def _recipe_box_jobs(cat):
 def check_recipe_boxes(which=None):
     """3.0 (machines): each fluid crafter of a game built once with each of its fluid recipes on
     a scratch surface of this test server; the fluid boxes the game makes live (fluid and
-    prototype boxes of each) against ``Catalog.fluid_boxes_at``'s recipe rule. ``which``:
+    prototype boxes of each) against ``Catalog.fluid_boxes``' recipe rule. ``which``:
     "space-age" (base + the overlay ``fk catalog learn --mod space-age`` makes) or "seablock"
     (FK_PACK=seablock, its mods from C:\\fk-mods\\sb-mods); argv[2], both by default. Writes the
     disagreements to out/laptop-server/recipeboxes-<which>.json."""
@@ -2956,15 +3015,13 @@ def check_machines(seconds=30):
                 lines.append(f"learned in {time.time() - t0:.2f} s")
                 lines += lab.build(r, game, "line", size=(24, 12))
                 lines += lab.build(r, game, "piped", size=(28, 12))
-                x, y, w, h = lab.slots(game)["line"]
                 q = (f"local o = {{}} for _, e in pairs(game.get_surface('lab').find_entities_filtered"
-                     f"{{area = {{{{{x}, {y}}}, {{{x + w}, {y + h}}}}}, name = 'foundry'}}) do "
+                     f"{{area = {_lua_area(_slot_box(lab.slots(game)['line']))}, name = 'foundry'}}) do "
                      "local b = e.fluidbox[1] o[#o + 1] = {x = e.position.x, made = "
                      "e.products_finished, fluid = b and b.name or 'none'} end "
                      "rcon.print(helpers.table_to_json({tick = game.tick, f = o}))")
-                px, py, pw, ph = lab.slots(game)["piped"]
                 pq = ("local o = {pipes = {}, f = {}} local s = game.get_surface('lab') "
-                      f"local a = {{{{{px}, {py}}}, {{{px + pw}, {py + ph}}}}} "
+                      f"local a = {_lua_area(_slot_box(lab.slots(game)['piped']))} "
                       "for _, e in pairs(s.find_entities_filtered{area = a, name = 'infinity-pipe'}) "
                       "do local f = e.get_infinity_pipe_filter() "
                       "o.pipes[#o.pipes + 1] = f and f.name or 'none' end "
@@ -3002,17 +3059,17 @@ def check_machines(seconds=30):
 #: 3.0 (Bob's adjustable inserters): a corner inserter (picks north, drops east), a plain
 #: inserter reaching 1 west and 2 east (bob-long-inserters-1's range), and one with no vectors
 BOBINS = """\
-fkp 1 factory bi
+fkp 2 factory bi
 size 20x8
-e box/a wooden-chest 2.5,2.5
-e ~n/i0 inserter 2.5,3.5 N net=n pick=0,-1 drop=1,0
-e box/b wooden-chest 3.5,3.5
-e box/c wooden-chest 6.5,2.5
-e ~n/i1 inserter 7.5,2.5 W net=n pick=-1,0 drop=2,0
-e box/d wooden-chest 9.5,2.5
-e box/e wooden-chest 12.5,2.5
-e ~n/i2 inserter 12.5,3.5 N net=n
-e box/f wooden-chest 12.5,4.5
+e box/a wooden-chest 2,2
+e ~n/i0 inserter 2,3 N net=n pick=0,-1 drop=1,0
+e box/b wooden-chest 3,3
+e box/c wooden-chest 6,2
+e ~n/i1 inserter 7,2 W net=n pick=-1,0 drop=2,0
+e box/d wooden-chest 9,2
+e box/e wooden-chest 12,2
+e ~n/i2 inserter 12,3 N net=n
+e box/f wooden-chest 12,4
 """
 _BOB_BASE = """
 local s, f = game.get_surface('lab'), game.forces['lab']
@@ -3058,16 +3115,17 @@ def check_bobinserters():
         cat, s, f = Catalog.load(), "lab", "lab"
         watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
         lay = fkp.loads(BOBINS)
-        v1 = compose.compose(fkp.loads("fkp 1 surface lab\nplot bi at 0,0 rot 0 size 20x8\n"),
+        v1 = compose.compose(fkp.loads("fkp 2 surface lab\nplot bi at 0,0 rot 0 size 20x8\n"),
                              {"bi": lay}, cat)
-        area = (-2, -2, 22, 12)
-        alone = codec.entity_json({"src": "lab:alone/i3", "name": "inserter", "x": 16.5, "y": 3.5,
+        area = (-2, -2, 21, 11)
+        ax, ay = cat.centre_of("inserter", (16, 3), 0)       # the single ghost at cell 16,3
+        alone = codec.entity_json({"src": "lab:alone/i3", "name": "inserter", "x": ax, "y": ay,
                                    "direction": 0, "attrs": {"pick": "0,-1", "drop": "1,0"}}, 1)
         with LaptopServer("bobins", scenario="fk-play", mods=(),
                           mod_dir=os.environ.get("FK_SB_MODS", r"C:\fk-mods\sb-mods"),
                           boot_s=150) as srv:
             with srv.rcon() as r:
-                r.lua(link.lua_generate_area(s, f, (-64, -64, 64, 64)))
+                r.lua(link.lua_generate_area(s, f, (-64, -64, 63, 63)))
                 print("base:", r.lua(_BOB_BASE).strip())
                 rep = applymod.apply(r, v1, cat, force=f, policy=watch)
                 print("\n".join(rep.lines()))
@@ -3087,8 +3145,8 @@ def check_bobinserters():
                            "force = 'lab', area = {{-2, -2}, {22, 12}}} "
                            "rcon.print(inv[1].export_stack()) inv.destroy()").strip()
                 rows, _d, _w = codec.parse_blueprint(bp)
-                back = {(r_["x"], r_["y"]): {k: v for k, v in r_["attrs"].items()
-                                             if k in ("pick", "drop")}
+                back = {cat.origin_of(r_["name"], r_["x"], r_["y"], r_.get("direction")):
+                        {k: v for k, v in r_["attrs"].items() if k in ("pick", "drop")}
                         for r_ in rows if r_["name"] == "inserter"}
                 print("read back:", back)
                 r.lua("local s = game.get_surface('lab') local i = s.find_entity('inserter', {12.5, 3.5}) "
@@ -3107,8 +3165,8 @@ def check_bobinserters():
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
-    want = {(2.5, 3.5): {"pick": "0,-1", "drop": "1,0"}, (7.5, 2.5): {"pick": "-1,0", "drop": "2,0"},
-            (12.5, 3.5): {}, (16.5, 3.5): {"pick": "0,-1", "drop": "1,0"}}
+    want = {(2, 3): {"pick": "0,-1", "drop": "1,0"}, (7, 2): {"pick": "-1,0", "drop": "2,0"},
+            (12, 3): {}, (16, 3): {"pick": "0,-1", "drop": "1,0"}}
     got = {"built": left == 0,
            "vectors stand": any("2.5,3.5 dir 0 pick 0,-1 drop 1.20,0.00" in x for x in built)
            and any("7.5,2.5 dir 12 pick -1,0 drop 2.20,0.00" in x for x in built)

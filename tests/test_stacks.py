@@ -18,7 +18,7 @@ routing as 3 belts in a row, no bends or undergrounds".
 import os
 import unittest
 
-from fkcore import connect, expand, lang, rates, route
+from fkcore import centres, connect, expand, lang, rates, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate, load
 
@@ -54,7 +54,7 @@ def flat_of(text):
 
 def routed(flat):
     lay, _ = expand.expand_factory(flat, CAT)
-    return route.route_layout(flat, lay, CAT)
+    return route.route_layout(flat, centres.enter(lay, CAT), CAT)
 
 
 class ElaborationTest(unittest.TestCase):

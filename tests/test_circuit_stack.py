@@ -7,7 +7,7 @@ the two cable assemblers above and below it, iron and copper on the lanes of its
 """
 import unittest
 
-from fkcore import connect, expand, lang, rates, route
+from fkcore import centres, connect, expand, lang, rates, steps
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.templates import TemplateError
@@ -29,7 +29,7 @@ def build(text):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _ = expand.expand_factory(flat, CAT)
-    return flat, lay, route.route_layout(flat, lay, CAT)
+    return flat, lay, steps.route(flat, lay, CAT)
 
 
 class CircuitStackTest(unittest.TestCase):
@@ -49,8 +49,9 @@ class CircuitStackTest(unittest.TestCase):
         ents = self.lay.entities
         outs = [e for k, e in ents.items() if k.startswith("cs/o") and "inserter" in e.name]
         self.assertEqual(len(outs), 6)
-        belt_x = 4 + 6.5
-        self.assertEqual(sorted({e.x for e in outs}), [belt_x - 1, belt_x + 1])  # one each side
+        belt_x = 4 + 6                                           # the belt's column
+        self.assertEqual(sorted({self.lay.xy(e)[0] for e in outs}),
+                         [belt_x - 1, belt_x + 1])               # one each side
         self.assertTrue(all(e.attrs.get("net") == "out" for e in outs))
         cable = [e for k, e in ents.items() if k.startswith("cs/k") and e.name.startswith("assembling")]
         self.assertEqual(len(cable), 12)                         # two cable assemblers a circuit
@@ -58,7 +59,9 @@ class CircuitStackTest(unittest.TestCase):
 
     def test_it_routes_and_judges_clean(self):
         self.assertEqual(self.r.failed, {})
-        rep = connect.connect(self.r.layout, CAT, connect.endpoints(self.flat))
+        # the judge is the router's side: the layout goes across by its centres
+        rep = connect.connect(centres.enter(self.r.layout, CAT), CAT,
+                              connect.endpoints(self.flat))
         self.assertEqual([ln for ln in rep.lines() if "SPILL" in ln], [])
 
     def test_the_rate_model_feeds_it_iron_and_copper(self):
@@ -80,7 +83,7 @@ class RelayTest(unittest.TestCase):
         flat, lay, r = build(STACK)
         table = {n: ([k for k, _i in net.drivers], [k for k, _i in net.consumers])
                  for n, net in flat.nets.items()}
-        g = connect.graph(r.layout, CAT)
+        g = connect.graph(centres.enter(r.layout, CAT), CAT)
         self.assertTrue(connect._relay(g, "cs/k0", ["cun"], table, CAT))
         self.assertFalse(connect._relay(g, "cs/m0", ["cun"], table, CAT))   # a netlist machine
         self.assertFalse(connect._relay(g, "cs/k0", ["out"], table, CAT))   # box takes no cable

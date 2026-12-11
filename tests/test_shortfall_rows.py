@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import route_bench       # noqa: E402
 import shortfall         # noqa: E402
 
-from fkcore import expand, flowcut, lang, route, routed   # noqa: E402
+from fkcore import centres, expand, flowcut, lang, route, routed   # noqa: E402
 from fkcore.catalog import Catalog       # noqa: E402
 from fkcore.elaborate import elaborate   # noqa: E402
 
@@ -23,7 +23,7 @@ JOBS = {j.name: j for j in route_bench.JOBS}
 def judged(text, name, bounds=None):
     f = lang.parse(text, f"{name}.fk")
     flat = elaborate(f, dict(f.modules), CAT, name)
-    lay, _notes = expand.expand_factory(flat, CAT)
+    lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
     r = route.route_layout(flat, lay, CAT, bounds=bounds)
     return flat, flowcut.judge_unit(flat, r.layout, CAT, None, None, bounds=bounds,
                                     failed=dict(r.failed))

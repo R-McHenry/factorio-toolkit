@@ -7,10 +7,10 @@ a column's paired belt runs on out of a one-item port, and its leftovers would r
 import types
 import unittest
 
-from fkcore import connect, expand, fkp, flow, lanes, lang, route
+from fkcore import centres, connect, expand, fkp, flow, lanes, lang, route
 from fkcore.catalog import Catalog
+from fkcore.centres import Entity
 from fkcore.elaborate import elaborate
-from fkcore.fkp import Entity
 from tests.test_lanes_pairs import SMELT
 
 CAT = Catalog.load()
@@ -18,6 +18,7 @@ N, E, S, W = 0, 4, 8, 12
 
 
 def belt(key, x, y, d):
+    """A belt on tile (x, y), a row of the router's side (its game centre)."""
     return Entity(key, "transport-belt", x + 0.5, y + 0.5, d, {})
 
 
@@ -60,7 +61,7 @@ class Contents(unittest.TestCase):
         """The smelter pair routed: plates come off the smelters, no ore or coal rides onto the
         plate belt, and the trunk's lanes hold ore and coal apart."""
         flat = elaborate(*_parsed(SMELT), CAT, "t")
-        lay, _n = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)     # the router's side
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         lg = lanes.build(list(r.layout.entities.values()), CAT)
@@ -80,7 +81,9 @@ def _parsed(text):
 
 
 def _mix(flat, lay):
-    ports = expand.port_edges(flat, lay, CAT) if flat.ports else None
+    """The foreign ends of the router's layout ``lay``; the port edges are the build's (tiles,
+    the same on both sides)."""
+    ports = expand.port_edges(flat, centres.leave(lay, CAT), CAT) if flat.ports else None
     return lanes.foreign_ends(lay, CAT, flat, ports)
 
 
@@ -123,7 +126,7 @@ class LaneMix(unittest.TestCase):
         closed side stops the iron, which backs up past its net's last end (5.0.2; 5.0.1 failed
         the net, 5.0.0 laid it and report_checks warned)."""
         flat = elaborate(*_parsed(LEAK), CAT, "t")
-        lay, _n = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)     # the router's side
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         self.assertEqual(sum(1 for k, e in r.layout.entities.items()
@@ -146,14 +149,14 @@ class PairJudge(unittest.TestCase):
         connector above), so the coal | copper pair it feeds routes with nothing foreign on any
         lane (before 5.0.2 the iron rode on and the pair was refused)."""
         flat = elaborate(*_parsed(PAIRED_LEAK), CAT, "t")
-        lay, _n = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)     # the router's side
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         self.assertEqual(_mix(flat, r.layout), {})
 
     def test_a_pair_after_the_nets_that_feed_its_unit(self):
         flat = elaborate(*_parsed(PAIRED_LEAK), CAT, "t")
-        lay, _n = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         js = route.jobs(flat, lay, CAT)
         order = route._feed_order(js, ["coal_in|cu_out", "fe_in|cu_in"])
         self.assertEqual(order, ["fe_in|cu_in", "coal_in|cu_out"])

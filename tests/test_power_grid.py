@@ -26,20 +26,26 @@ SMALL, MEDIUM, BIG = "small-electric-pole", "medium-electric-pole", "big-electri
 
 
 def _lay(size, *rows):
+    """A factory layout from (key, name, x, y, d) rows: origin cells."""
     lay = fkp.Layout("factory", "t", size=size)
     for key, name, x, y, d in rows:
-        lay.add(fkp.Entity(key, name, x, y, d, {}))
+        lay.put(key, name, x, y, d, {})
     return lay
+
+
+def node(cell, grid=None, **kw):
+    """A medium pole as the cover's wire node, at origin ``cell``."""
+    return _Node(cell, (1, 1), 3.5, 9, grid=grid, **kw)
 
 
 def boxed(free=()):
     """An inserter at tile 5,5 boxed in by belts on every other tile of 3..7 x 3..7 (the 25 tiles
     a small pole could power it from) but ``free``: FRICTION 11-11's "all 25 spots taken"."""
-    rows = [("a/ins", "inserter", 5.5, 5.5, 0)]
+    rows = [("a/ins", "inserter", 5, 5, 0)]
     for x in range(3, 8):
         for y in range(3, 8):
             if (x, y) != (5, 5) and (x, y) not in free:
-                rows.append((f"b/t{x}_{y}", "transport-belt", x + 0.5, y + 0.5, 0))
+                rows.append((f"b/t{x}_{y}", "transport-belt", x, y, 0))
     return _lay((20, 20), *rows)
 
 
@@ -75,16 +81,15 @@ class SurfaceLineTest(unittest.TestCase):
 
 
 class FrameTest(unittest.TestCase):
-    def test_a_point_lands_where_compose_turns_it_from(self):
-        from fkcore.compose import plot_frame, turn
+    def test_a_cell_lands_where_compose_turns_it_from(self):
+        from fkcore.compose import plot_frame, turn_cell
         for rot in range(4):
             p = surface.Place("f", "f", 30, -20, 12, 9, rot)
-            for x, y in ((0.5, 0.5), (11.5, 3.5), (4, 6), (6.5, 2)):
+            for x, y in ((0, 0), (11, 3), (4, 6), (6, 2), (8, 0)):
                 # 5.1: a plot turns its factory about the plot's own frame
-                tx, ty, _d = turn(x, y, None, rot, plot_frame(p))
+                tx, ty = turn_cell(x, y, rot, plot_frame(p))
                 back = power.point_to_frame(tx + p.x, ty + p.y, p)
-                self.assertAlmostEqual(back[0], x)
-                self.assertAlmostEqual(back[1], y)
+                self.assertEqual(back, (x, y))
 
     def test_only_poles_in_reach_of_the_plot_are_roots(self):
         p = surface.Place("f", "f", 100, 100, 20, 10)
@@ -93,24 +98,24 @@ class FrameTest(unittest.TestCase):
         roots = power.grid_roots(g, p, (20, 10), CAT, (MEDIUM,))
         # 4.5 tiles west of the plot, and 5.5 east of it: in a medium's 9; 9.5 west: out; a big
         # pole 20 north, beyond the medium's reach; a kind the catalog does not know: left out
-        self.assertEqual([(r.key, r.x, r.y) for r in roots],
-                         [("grid#7/p0", -4.5, 4.5), ("grid#7/p2", 25.5, 9.5)])
+        self.assertEqual([(r.key, r.cell) for r in roots],
+                         [("grid#7/p0", (-5, 4)), ("grid#7/p2", (25, 9))])
         self.assertTrue(all(r.grid == 7 for r in roots))
         self.assertEqual(len(power.grid_roots(g, p, (20, 10), CAT, (BIG,))), 3)   # reach 32
 
 
 class GridRootsCoverTest(unittest.TestCase):
-    ROOT = power.Root("grid#7/p0", MEDIUM, -3.5, 2.5, 7)
+    ROOT = power.Root("grid#7/p0", MEDIUM, (-4, 2), 7)
 
     def test_the_cover_bridges_to_a_grid_pole_and_never_lays_it(self):
-        lay = _lay((30, 8), ("a/m0", "assembling-machine-1", 20.5, 3.5, 0))
+        lay = _lay((30, 8), ("a/m0", "assembling-machine-1", 20, 3, 0))
         poles, rep = cover_power(lay, CAT)
         self.assertEqual(len(poles), 1)                  # today: one pole, on its own
         poles, rep = cover_power(lay, CAT, roots=[self.ROOT])
         self.assertEqual(rep.components, 1)
         self.assertEqual(rep.grid, 1)
         self.assertNotIn("grid#7/p0", [p.key for p in poles])
-        nodes = [_Node(-3.5, 2.5, 3.5, 9)] + [_Node(p.x, p.y, 3.5, 9) for p in poles]
+        nodes = [node((-4, 2))] + [node(lay.xy(p)) for p in poles]
         self.assertEqual(len(_groups(nodes)), 1)         # wired back to the grid
         self.assertGreater(len(poles), 1)
         self.assertIn("roots: 1 pole of the world grid, joined", rep.summary())
@@ -118,53 +123,52 @@ class GridRootsCoverTest(unittest.TestCase):
         self.assertFalse([k for k in new.entities if k.startswith("grid#")])
 
     def test_a_grid_pole_powers_what_its_supply_reaches(self):
-        lay = _lay((12, 8), ("a/m0", "assembling-machine-1", 1.5, 2.5, 0))
-        poles, rep = cover_power(lay, CAT, roots=[power.Root("grid#7/p0", MEDIUM, -1.5, 2.5, 7)])
+        lay = _lay((12, 8), ("a/m0", "assembling-machine-1", 1, 2, 0))
+        poles, rep = cover_power(lay, CAT, roots=[power.Root("grid#7/p0", MEDIUM, (-2, 2), 7)])
         self.assertEqual(poles, [])
         self.assertEqual(rep.covered, rep.total)
 
     def test_no_roots_is_todays_cover(self):
-        lay = _lay((30, 8), ("a/m0", "assembling-machine-1", 20.5, 3.5, 0),
-                   ("b/m0", "assembling-machine-1", 4.5, 3.5, 0))
+        lay = _lay((30, 8), ("a/m0", "assembling-machine-1", 20, 3, 0),
+                   ("b/m0", "assembling-machine-1", 4, 3, 0))
         a, ra = cover_power(lay, CAT)
         b, rb = cover_power(lay, CAT, roots=(), more=())
-        self.assertEqual([(p.key, p.name, p.x, p.y) for p in a],
-                         [(p.key, p.name, p.x, p.y) for p in b])
+        self.assertEqual([(p.key, p.name) + lay.xy(p) for p in a],
+                         [(p.key, p.name) + lay.xy(p) for p in b])
         self.assertEqual(ra.summary(), rb.summary())
         self.assertNotIn("roots", ra.summary())
 
     def test_one_grid_id_is_one_wire_component_however_far_apart(self):
-        far = [_Node(0.5, 0.5, 3.5, 9, key="g0", grid=7), _Node(200.5, 0.5, 3.5, 9, key="g1",
-                                                               grid=7)]
+        far = [node((0, 0), key="g0", grid=7), node((200, 0), key="g1", grid=7)]
         self.assertEqual(len(_groups(far)), 1)
-        self.assertEqual(len(_groups([_Node(0.5, 0.5, 3.5, 9), _Node(200.5, 0.5, 3.5, 9)])), 2)
+        self.assertEqual(len(_groups([node((0, 0)), node((200, 0))])), 2)
 
     def test_keeps_power_counts_grid_poles_as_roots(self):
         # Rory 11-11: the reducer never depowers anything. A grid root is a root: the bridge
         # between it and the pole that powers a/m0 stays built
-        root = _Node(-3.5, 0.5, 3.5, 9, key="grid#7/p0", grid=7)
-        a_pole = _Node(12.5, 0.5, 3.5, 9, spot=(12, 0))
-        link = _Node(4.5, 0.5, 3.5, 9, spot=(4, 0))
-        far = _Node(40.5, 0.5, 3.5, 9, spot=(40, 0))
-        nodes, rects = [root, a_pole, link, far], [(11, 14, 1, 4)]
+        root = node((-4, 0), key="grid#7/p0", grid=7)
+        a_pole = node((12, 0), spot=(12, 0))
+        link = node((4, 0), spot=(4, 0))
+        far = node((40, 0), spot=(40, 0))
+        nodes, rects = [root, a_pole, link, far], [(11, 1, 13, 3)]
         self.assertTrue(_keeps_power(nodes, 1, rects, {id(far)}))
         self.assertFalse(_keeps_power(nodes, 1, rects, {id(link)}))
         # two grid poles far apart, one network: a pole by either one keeps it powered
-        other = _Node(30.5, 0.5, 3.5, 9, key="grid#7/p1", grid=7)
-        b_pole = _Node(36.5, 0.5, 3.5, 9, spot=(36, 0))
+        other = node((30, 0), key="grid#7/p1", grid=7)
+        b_pole = node((36, 0), spot=(36, 0))
         nodes = [root, other, a_pole, link, b_pole]
-        self.assertTrue(_keeps_power(nodes, 2, [(11, 14, 1, 4), (36, 39, 1, 4)], set()))
+        self.assertTrue(_keeps_power(nodes, 2, [(11, 1, 13, 3), (36, 1, 38, 3)], set()))
 
     def test_dnp_poles_wire_the_built_part_to_the_grid(self):
-        lay = _lay((60, 8), ("a/m0", "assembling-machine-1", 12.5, 2.5, 0),
-                   ("b/m0", "assembling-machine-1", 40.5, 2.5, 0))
+        lay = _lay((60, 8), ("a/m0", "assembling-machine-1", 12, 2, 0),
+                   ("b/m0", "assembling-machine-1", 40, 2, 0))
         lay.entities["b/m0"].attrs["dnp"] = 1
-        poles, rep = cover_power(lay, CAT, roots=[power.Root("grid#7/p0", MEDIUM, -3.5, 0.5, 7)])
+        poles, rep = cover_power(lay, CAT, roots=[power.Root("grid#7/p0", MEDIUM, (-4, 0), 7)])
         built = [p for p in poles if not p.attrs.get("dnp")]
         self.assertTrue(rep.dnp and built)
-        nodes = [_Node(-3.5, 0.5, 3.5, 9, grid=7)] + [_Node(p.x, p.y, 3.5, 9) for p in built]
+        nodes = [node((-4, 0), grid=7)] + [node(lay.xy(p)) for p in built]
         self.assertEqual(len(_groups(nodes)), 1)
-        self.assertTrue(all(p.x < 20 for p in built))
+        self.assertTrue(all(lay.xy(p)[0] < 20 for p in built))
 
 
 class KindLadderTest(unittest.TestCase):
@@ -186,7 +190,7 @@ class KindLadderTest(unittest.TestCase):
         _poles, rep = cover_power(lay, CAT, pole=BIG)
         self.assertEqual([c.code for c in rep.checks], ["NO_POWER"])
         poles, rep = cover_power(lay, CAT, pole=BIG, more=(SMALL,))
-        self.assertEqual([(p.name, p.x, p.y) for p in poles], [(SMALL, 7.5, 5.5)])
+        self.assertEqual([(p.name,) + lay.xy(p) for p in poles], [(SMALL, 7, 5)])
         self.assertEqual(rep.covered, rep.total)
         self.assertEqual(rep.checks, [])
 
@@ -195,23 +199,24 @@ class KindLadderTest(unittest.TestCase):
         # medium-then-small changes the answer only where the medium's wider supply is denied.
         # Every medium spot near the inserter reaches another domain's machine (deny), or is
         # taken; a small one at the ring's edge does not
-        rows = [("a/ins", "inserter", 5.5, 5.5, 0)]
-        rows += [(f"b/t{x}_{y}", "transport-belt", x + 0.5, y + 0.5, 0)
+        rows = [("a/ins", "inserter", 5, 5, 0)]
+        rows += [(f"b/t{x}_{y}", "transport-belt", x, y, 0)
                  for x in range(4, 7) for y in range(4, 7) if (x, y) != (5, 5)]
         lay = _lay((12, 12), *rows)
-        deny = [(0, 1, 5, 6), (10, 11, 5, 6), (5, 6, 0, 1), (5, 6, 10, 11)]
+        deny = [(0, 5, 0, 5), (10, 5, 10, 5), (5, 0, 5, 0), (5, 10, 5, 10)]     # boxes
         _poles, rep = cover_power(lay, CAT, pole=MEDIUM, deny=deny)
         self.assertEqual([c.code for c in rep.checks], ["domain-overlap"])
         poles, rep = cover_power(lay, CAT, pole=MEDIUM, more=(SMALL,), deny=deny)
         self.assertEqual(rep.checks, [])
         self.assertEqual({p.name for p in poles}, {SMALL})
         for p in poles:                                   # the deny set holds on the ladder
-            self.assertFalse(any(_overlap(r, p.x, p.y, 2.5) for r in deny))
+            x, y = lay.xy(p)                              # a 1x1 pole: twice its centre below
+            self.assertFalse(any(_overlap(r, 2 * x + 1, 2 * y + 1, 2.5) for r in deny))
 
     def test_a_component_the_first_kind_cannot_join_is_bridged_with_the_next(self):
         wall = {(x, y) for x in range(2, 10) for y in range(8)}
-        lay = _lay((30, 8), ("src/p", MEDIUM, 0.5, 3.5, None),
-                   ("a/m0", "assembling-machine-1", 20.5, 3.5, 0))
+        lay = _lay((30, 8), ("src/p", MEDIUM, 0, 3, None),
+                   ("a/m0", "assembling-machine-1", 20, 3, 0))
         _poles, rep = cover_power(lay, CAT, pole=SMALL, keep_out=wall)
         self.assertIn("power-split", [c.code for c in rep.checks])
         poles, rep = cover_power(lay, CAT, pole=SMALL, more=(MEDIUM,), keep_out=wall)
@@ -221,35 +226,36 @@ class KindLadderTest(unittest.TestCase):
         self.assertRegex(rep.summary(), r"\(\d+ small-electric-pole, \d+ medium-electric-pole; ")
 
     def test_mixing_only_adds_poles_where_the_first_kind_left_a_gap(self):
-        lay = _lay((40, 12), ("a/m0", "assembling-machine-1", 4.5, 4.5, 0),
-                   ("b/m0", "assembling-machine-1", 14.5, 4.5, 0),
-                   ("c/m0", "assembling-machine-1", 30.5, 8.5, 0))
+        lay = _lay((40, 12), ("a/m0", "assembling-machine-1", 4, 4, 0),
+                   ("b/m0", "assembling-machine-1", 14, 4, 0),
+                   ("c/m0", "assembling-machine-1", 30, 8, 0))
         one, r1 = cover_power(lay, CAT)
         two, r2 = cover_power(lay, CAT, more=(SMALL,))
-        self.assertEqual([(p.key, p.name, p.x, p.y) for p in one],
-                         [(p.key, p.name, p.x, p.y) for p in two])
+        self.assertEqual([(p.key, p.name) + lay.xy(p) for p in one],
+                         [(p.key, p.name) + lay.xy(p) for p in two])
         self.assertIn("pole=medium-electric-pole: ", r1.summary())
         self.assertIn("pole=medium-electric-pole,small-electric-pole: ", r2.summary())
 
     def test_the_record_names_the_kinds_and_pinned_poles_of_an_allowed_kind_stay(self):
-        poles, _rep = cover_power(boxed(), CAT, pole=SMALL, more=(MEDIUM,))
-        new = apply_cover(boxed(), CAT, pole=SMALL, poles=poles, more=(MEDIUM,))
+        box = boxed()
+        poles, _rep = cover_power(box, CAT, pole=SMALL, more=(MEDIUM,))
+        new = apply_cover(box, CAT, pole=SMALL, poles=poles, more=(MEDIUM,))
         self.assertEqual(new.covers["power"].params,
                          {"pole": SMALL, "poles": "small-electric-pole,medium-electric-pole"})
-        again, rep = cover_power(boxed(), CAT, pole=SMALL, more=(MEDIUM,), pinned=poles)
-        self.assertEqual([(p.key, p.name, p.x, p.y) for p in again],
-                         [(p.key, p.name, p.x, p.y) for p in poles])
+        again, rep = cover_power(box, CAT, pole=SMALL, more=(MEDIUM,), pinned=poles)
+        self.assertEqual([(p.key, p.name) + box.xy(p) for p in again],
+                         [(p.key, p.name) + box.xy(p) for p in poles])
         self.assertEqual(rep.pinned, 1)
         one = apply_cover(boxed(), CAT, pole=MEDIUM)
         self.assertEqual(one.covers["power"].params, {"pole": MEDIUM})
 
     def test_bridge_power_takes_the_grid_as_a_source(self):
-        ents = [fkp.Entity("grid#7/p0", MEDIUM, 0.5, 0.5, None, {}),
-                fkp.Entity("s:f/power/p0", MEDIUM, 20.5, 0.5, None, {})]
-        poles, lines = bridge(ents, CAT, (), MEDIUM, grid={"grid#7/p0"})
+        s = fkp.Layout("surface", "s")
+        ents = [s.entity("grid#7/p0", MEDIUM, 0, 0), s.entity("s:f/power/p0", MEDIUM, 20, 0)]
+        poles, lines = bridge(ents, CAT, (), MEDIUM, grid={"grid#7/p0"}, node=s.node)
         self.assertEqual(len(poles), 2)                 # 20 tiles: two hops of at most 9
         self.assertIn("bridged the network of s:f/power/p0", lines[0])
-        _poles, lines = bridge(ents, CAT, (), MEDIUM)
+        _poles, lines = bridge(ents, CAT, (), MEDIUM, node=s.node)
         self.assertIn("nothing to bridge to", lines[0])
 
 
@@ -411,7 +417,7 @@ class GridFlowTest(unittest.TestCase):
                       self.read("read_terrain.txt"))
         lay = ctx.layouts["iron"]
         self.assertFalse([k for k in lay.entities if k.startswith("grid#")])
-        self.assertFalse([e for e in lay.entities.values() if (e.x, e.y) == (-3.5, 10.5)])
+        self.assertFalse([e for e in lay.entities.values() if lay.xy(e) == (-4, 10)])
         # power-short: 1.8 MW rated, nothing used: the iron row fits, said in one line
         self.assertIn("power-short (offline, nominal)", fp)
         self.assertRegex(fp, r"iron: draws \d+ kW at full load, against 1\.80 MW spare")

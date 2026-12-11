@@ -89,6 +89,12 @@ construction robots need to carry it all to storage. A big one is a ``taken-up``
 make it faster (stop the input and let the factory drain first) and, when the taken-up things come
 back as new ghosts of the same names, the hint that a factory moved (``fk merge`` joins
 factories where they stand).
+
+Cells and the game: an area is a box (its first and last cells); the design, the diff's verdicts,
+the paste's moves and the own record hold each entity by its origin cell and direction. The
+codec rows a paste lays (``scope_rows``) are the blueprint's side and hold game positions
+(``cat.centre_of``); a snapshot is read through ``scene.from_capture``, and every list of things
+sent to Lua goes out through ``cat.centre_of`` (``_game``). Nothing else converts.
 """
 from __future__ import annotations
 
@@ -156,9 +162,9 @@ class ApplyReport:
     rotated: list = field(default_factory=list)   # (key, name, direction): turned by a direction write
     replaced: list = field(default_factory=list)  # (key, old, new): free, fast-replaced (another box)
     stuck: list = field(default_factory=list)     # free: marks nothing carries out (paste.Move stuck)
-    unrevived: list = field(default_factory=list)  # free: (name, x, y) ghosts the revive left
+    unrevived: list = field(default_factory=list)  # free: (name, x, y) ghosts left, by cell
     taken: list = field(default_factory=list)     # --over-foreign: (verdict, under thing) taken
-    held_carriers: list = field(default_factory=list)  # --hold: (name, x, y) old carriers kept up
+    held_carriers: list = field(default_factory=list)  # --hold: (name, x, y, d) kept up, cells
     rows: list = field(default_factory=list)      # 3.1: the codec rows pasted (for placements)
     tick: int | None = None                       # the game tick after the paste
     dnp_kept: int = 0                  # built on DNP entities, kept standing (2.0.63)
@@ -190,7 +196,7 @@ class ApplyReport:
                 f"stand ({shown}{more})")
 
     def lines(self):
-        a = cells.area_text(cells.from_half_open(self.area))
+        a = cells.area_text(self.area)
         head = (f"apply {self.surface} area {a} ({'free' if self.free else 'robots'}, force "
                 f"{self.force}): {self.design} entities designed, {self.pasted} ghosts placed, "
                 f"{self.present} where designed")
@@ -257,12 +263,12 @@ class ApplyReport:
                        "of their nets stand; fk wait built takes them up then")
         out += self.change_lines()
         if self.stuck:
-            shown = "; ".join(f"{m.name} at {_fmt(m.x)},{_fmt(m.y)} ({m.why.split(';')[0]})"
+            shown = "; ".join(f"{m.name} at {m.x},{m.y} ({m.why.split(';')[0]})"
                               for m in self.stuck[:6])
             out.append(f"  stuck {len(self.stuck)} (marks nothing carries out here): {shown}"
                        + (" ..." if len(self.stuck) > 6 else ""))
         if self.unrevived:
-            shown = ", ".join(f"{n} {_fmt(x)},{_fmt(y)}" for n, x, y in self.unrevived[:6])
+            shown = ", ".join(f"{n} {x},{y}" for n, x, y in self.unrevived[:6])
             out.append(f"  not revived {self.revive_failed}: something stands in their way "
                        f"({shown}{' ...' if self.revive_failed > 6 else ''}); the diff names it")
         if self.turned:
@@ -324,9 +330,12 @@ def _local(key):
     return (key or "").split(":", 1)[-1]
 
 
-def scope_rows(s, area=None, keys=None, dnp=False):
-    """The codec rows of ``s`` inside ``area`` (any tile in it) and under a key prefix in ``keys``.
-    2.0.63: the DNP entities (do not populate) only with ``dnp``: they are never pasted."""
+def scope_rows(s, area=None, keys=None, dnp=False, cat=None):
+    """The codec rows of ``s`` inside ``area`` (a box: any of an entity's cells in it) and under
+    a key prefix in ``keys``: the blueprint's side, each at its game position (``cat.centre_of``
+    of its origin cell; ``cat`` None takes the default catalog). 2.0.63: the DNP entities (do not
+    populate) only with ``dnp``: they are never pasted."""
+    cat = codec.default_catalog(cat)
     out = []
     for e in sorted(s.entities.values(), key=lambda e: natural_key(e.key)):
         if e.attrs.get("dnp") and not dnp:
@@ -335,36 +344,73 @@ def scope_rows(s, area=None, keys=None, dnp=False):
             continue
         if keys and not any(e.key.startswith(k) for k in keys):
             continue
-        out.append({"src": e.key, "name": e.name, "x": e.x, "y": e.y, "direction": e.dir,
+        cell, d = (e.x, e.y), e.dir    # scan: compose.Placed holds its origin cell and direction
+        x, y = cat.centre_of(e.name, cell, d)
+        out.append({"src": e.key, "name": e.name, "x": _num(x), "y": _num(y), "direction": d,
                     "attrs": dict(e.attrs)})
     return out
 
 
+def _num(v):
+    return int(v) if v == int(v) else v
+
+
 def _touches(tiles, area):
-    return any(area[0] <= t[0] < area[2] and area[1] <= t[1] < area[3] for t in tiles)
+    """Does any of ``tiles`` lie in ``area``, a box (its first and last cells)?"""
+    return any(cells.in_box(area, t) for t in tiles)
+
+
+def _row_at(cat, row):
+    """A codec row (its game position) -> (name, x, y): its name and origin cell, through
+    ``cat.origin_of`` (the game boundary)."""
+    x, y = cat.origin_of(row["name"], float(row["x"]), float(row["y"]), row.get("direction"))
+    return row["name"], x, y
+
+
+def _game(cat, name, x, y, d=None):
+    """An entity of ``name`` at origin cell (x, y) facing ``d`` -> its game position, as Lua
+    finds it (``cat.centre_of``); a name the catalog lacks is at its cell's middle."""
+    try:
+        return cat.centre_of(name, (x, y), d)
+    except (KeyError, ValueError):
+        return cells.centre_of((x, y))
+
+
+def _game_things(cat, things):
+    """[(name, x, y[, d])] at origin cells -> [(name, game x, game y)], what Lua takes."""
+    return [(t[0],) + tuple(_game(cat, t[0], t[1], t[2], t[3] if len(t) > 3 else None))
+            for t in things]
+
+
+def _scene(cap, cat):
+    """A snapshot (``link.snapshot``) as a scene: its things at their cells."""
+    return scene.from_capture(cap if isinstance(cap, dict) else {}, cat)
 
 
 def default_area(s, cat, keys=None, own=None):
     """An apply's area when none is given: the design in scope plus the toolkit's own entities
     it dropped (``own``), wherever they stand (a moved plot's old ground). None: nothing."""
-    rows = scope_rows(s, None, keys, dnp=True)       # a DNP entity that stands is judged there
+    rows = scope_rows(s, None, keys, dnp=True, cat=cat)  # a DNP entity that stands is judged
     for row in ownmod.dropped(own, s):
         if ownmod.in_scope(row, cat, None, keys):
-            rows.append({"src": row.key, "name": row.name, "x": row.x, "y": row.y,
+            x, y = cat.centre_of(row.name, (row.x, row.y), row.dir)
+            rows.append({"src": row.key, "name": row.name, "x": x, "y": y,
                          "direction": row.dir, "attrs": {}})
     return scope_area(rows, cat)
 
 
 def scope_area(rows, cat, margin=2):
-    """The bounding box of ``rows``' tiles, plus ``margin``."""
+    """The box (first and last cells) of the cells ``rows`` (codec rows, at their game
+    positions) cover, grown by ``margin``."""
     xs, ys = [], []
     for r in rows:
-        for x, y in cat.tiles(r["name"], float(r["x"]), float(r["y"]), r["direction"] or 0):
-            xs.append(x)
-            ys.append(y)
+        name, x, y = _row_at(cat, r)
+        for cx, cy in cat.cells(name, (x, y), r.get("direction")):
+            xs.append(cx)
+            ys.append(cy)
     if not xs:
         return None
-    return (min(xs) - margin, min(ys) - margin, max(xs) + 1 + margin, max(ys) + 1 + margin)
+    return (min(xs) - margin, min(ys) - margin, max(xs) + margin, max(ys) + margin)
 
 
 def paste_blueprint(rows, s, cat, description=None, label=None, poles=None):
@@ -380,7 +426,7 @@ def design_poles(s, cat):
     """(the whole design's codec rows, the copper wires between their poles as row index pairs):
     one spanning forest for the surface, so an apply of one plot lays the wires an apply of the
     whole lays, and the wire pass never cuts one of them (2.1)."""
-    rows = scope_rows(s)
+    rows = scope_rows(s, cat=cat)
     return rows, codec.pole_wires(rows, cat)
 
 
@@ -391,65 +437,97 @@ def pole_wires(rows, s, cat, poles=None):
     if poles is None:
         return codec.pole_wires(rows, cat)
     full, edges = poles
-    index = {(r["name"], float(r["x"]), float(r["y"])): i for i, r in enumerate(rows)}
+    index = {_row_at(cat, r): i for i, r in enumerate(rows)}
     out = []
     for i, j in edges:
-        a, b = full[i], full[j]
-        ka = index.get((a["name"], float(a["x"]), float(a["y"])))
-        kb = index.get((b["name"], float(b["x"]), float(b["y"])))
+        ka = index.get(_row_at(cat, full[i]))
+        kb = index.get(_row_at(cat, full[j]))
         if ka is not None and kb is not None:
             out.append((ka, kb))
     return out
 
 
 def _anchor(rows, cat):
-    """Where build_blueprint is called so every entity lands on its own position: the centre of
-    the rows' tile box (the game centres a blueprint on the cursor; found exact on the lab bench)."""
-    x0, y0, x1, y1 = scope_area(rows, cat, margin=0)
-    return (x0 + x1) / 2, (y0 + y1) / 2
+    """Where build_blueprint is called so every entity lands on its own position: the middle of
+    the box of the rows' cells, as a game position (the game centres a blueprint on the cursor;
+    found exact on the lab bench): the centre of an entity as big as the box."""
+    box = scope_area(rows, cat, margin=0)
+    size = cells.box_size(box)
+    low = cells.north_box(size)                 # the box about its origin cell (G11)
+    return cells.centre_of((box[0] - low[0], box[1] - low[1]), size)
 
 
-def _things(cap):
+def _things(live):
+    """{(name, x, y): [ghost?]} of a scene's things by their cells."""
     want = {}
-    for t in cap["things"]:
-        want.setdefault((t["n"], float(t["x"]), float(t["y"])), []).append(bool(t["g"]))
+    for t in live["things"]:
+        want.setdefault((t["name"], t["x"], t["y"]), []).append(bool(t["ghost"]))
     return want
 
 
-def _placed(cap):
-    """What stands for the design after a paste: a ghost, or a built entity not ordered out. One
-    ordered out goes, so its row still needs a ghost (2026-10-22: an inserter ordered up for a new
-    condition on uncharted ground went, and nothing took its place)."""
-    return {(t["n"], float(t["x"]), float(t["y"])) for t in cap["things"]
-            if t["g"] or not t.get("dc")}
+def _placed(live):
+    """What stands for the design after a paste (a scene's things, by their cells): a ghost, or a
+    built entity not ordered out. One ordered out goes, so its row still needs a ghost
+    (2026-10-22: an inserter ordered up for a new condition on uncharted ground went, and nothing
+    took its place)."""
+    return {(t["name"], t["x"], t["y"]) for t in live["things"]
+            if t["ghost"] or not t.get("decon")}
 
 
-def turned_rows(rows, cap, cat, built_first=False):
+def turned_rows(rows, live, cat, built_first=False):
     """The indices of ``rows`` (one of ``sense.TURN_KINDS``) whose ghost, or with no ghost their
     entity built and not ordered out, stands on the row's position under its name facing another
-    way or as the other underground end, in a snapshot ``cap`` taken after the paste: the paste
-    was refused there, so nothing will turn it. A ghost an earlier build left of an older design
-    is one too (ordered out, the game removes it at once). ``built_first`` (3.2.5, where things
-    are free): the built entity is judged even under a ghost or marked for deconstruction; a
-    superforced paste marks a belt facing another way (no robot comes) and the revive then
-    fails on it (3.2.6: the mark hid it from 3.2.5)."""
+    way or as the other underground end, in a scene ``live`` of a snapshot taken after the paste
+    (``scene.from_capture``): the paste was refused there, so nothing will turn it. A thing
+    stands on a row's place when the two have one middle (``paste._place``): one turned there
+    has another origin cell. A ghost an earlier build left of an older design is one too
+    (ordered out, the game removes it at once). ``built_first`` (3.2.5, where things are free):
+    the built entity is judged even under a ghost or marked for deconstruction; a superforced
+    paste marks a belt facing another way (no robot comes) and the revive then fails on it
+    (3.2.6: the mark hid it from 3.2.5)."""
+    from .paste import _place
     built, ghosts = {}, {}
-    for t in cap["things"]:
-        k = (t["n"], float(t["x"]), float(t["y"]))
-        if t.get("g"):
+    for t in live["things"]:
+        k = _place(cat, t["name"], (t["x"], t["y"]), t.get("direction"))
+        if t.get("ghost"):
             ghosts[k] = t
-        elif built_first or not t.get("dc"):
+        elif built_first or not t.get("decon"):
             built[k] = t
     out = []
     for i, row in enumerate(rows):
-        k = (row["name"], float(row["x"]), float(row["y"]))
-        t = (built.get(k) or ghosts.get(k)) if built_first else (ghosts.get(k) or built.get(k))
-        if t is None or not cat.has_entity(row["name"]) \
-                or cat.kind(row["name"]) not in sense.TURN_KINDS:
+        if not cat.has_entity(row["name"]) or cat.kind(row["name"]) not in sense.TURN_KINDS:
             continue
+        name, x, y = _row_at(cat, row)
+        k = _place(cat, name, (x, y), row.get("direction"))
+        t = (built.get(k) or ghosts.get(k)) if built_first else (ghosts.get(k) or built.get(k))
+        if t is None:
+            continue
+        # a direction the snapshot did not read judges nothing: only the underground end is left
+        seen = t.get("direction") if t.get("direction_read", True) else None
         if sense.turn(cat, row["name"], row.get("direction"), (row.get("attrs") or {}).get("ug"),
-                      t.get("d"), t.get("ug")):
+                      seen, t.get("ug")):
             out.append(i)
+    return out
+
+
+def _turned_things(rows, live, cat, bad, built_first=False):
+    """The things that stand turned on the rows at indices ``bad`` (:func:`turned_rows`), as
+    (name, x, y, d) at their cells: what is ordered out."""
+    from .paste import _place
+    built, ghosts = {}, {}
+    for t in live["things"]:
+        k = _place(cat, t["name"], (t["x"], t["y"]), t.get("direction"))
+        if t.get("ghost"):
+            ghosts[k] = t
+        elif built_first or not t.get("decon"):
+            built[k] = t
+    out = []
+    for i in bad:
+        name, x, y = _row_at(cat, rows[i])
+        k = _place(cat, name, (x, y), rows[i].get("direction"))
+        t = (built.get(k) or ghosts.get(k)) if built_first else (ghosts.get(k) or built.get(k))
+        out.append((t["name"], t["x"], t["y"], t.get("direction")) if t is not None
+                   else (name, x, y, rows[i].get("direction")))
     return out
 
 
@@ -462,7 +540,7 @@ def single_ghosts(rows, s, cat, refused, poles=None):
                             codec.links_of(rows, getattr(s, "wires", ())))
 
     def end(n):
-        row = rows[n - 1]
+        row = rows[n - 1]                  # a codec row: its game position, as Lua finds it
         return [row["name"], float(row["x"]), float(row["y"])]
     return entities, [[end(a), ca, end(b), cb] for a, ca, b, cb in wires
                       if a - 1 in alone or b - 1 in alone]
@@ -475,17 +553,18 @@ def diff(r, s, cat, area, policy, net_items=None, tag="diff", own=None, force=No
     differ from the design's are in the report's ``settings``, and so in its hand edits.
     ``confirm`` (2.0.63): what stands on a DNP entity is taken up (``sense``). ``placements``
     (3.1): the registry's records that explain what stands (``placements.explaining``)."""
-    live = scene.from_capture(link.snapshot(r, s.name, area, tag))
+    live = _scene(link.snapshot(r, s.name, area, tag), cat)
     rep = sense.sense(s, live, cat, list(area), policy, net_items=net_items, own=own,
                       confirm=confirm, placements=placements)
     rep.live = live                    # 68-paste: the classifier reads directions and marks
     if force is not None:
         try:
-            have = settingsmod.read(r, s.name, force, area, f"{tag}-settings")
+            have = settingsmod.read(r, s.name, force, area, f"{tag}-settings", cat)
             users = {ownmod.at(t["name"], t["x"], t["y"]): t.get("last_user")
                      for t in live["things"] if not t["ghost"]}
-            rep.settings = settingsmod.drifts(settingsmod.design(scope_rows(s, area), s), have,
-                                              rep.verdicts, users)
+            rep.settings = settingsmod.drifts(
+                settingsmod.design(scope_rows(s, area, cat=cat), s, cat), have, rep.verdicts,
+                users)
         except (link.LinkError, OSError, ValueError, KeyError, TypeError) as exc:
             rep.settings_error = f"{type(exc).__name__}: {exc}"
     return rep
@@ -518,7 +597,7 @@ def keep_standing(plan, before, own, unread=False):
     kept, out = {}, set()
     moves = []
     for m in plan.moves:
-        mine = (own or {}).get(ownmod.at(m.name, m.x, m.y)) if m.key else None
+        mine = (own or {}).get(ownmod.at(m.name, m.x, m.y)) if m.key else None   # by its cell
         if m.verdict not in ("same", "settings") or mine is None or mine.key != m.key:
             moves.append(m)
             continue
@@ -577,7 +656,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
     from . import paste as pastemod
     t0 = time.time()
     given = area
-    rows = scope_rows(s, area, keys)
+    rows = scope_rows(s, area, keys, cat=cat)
     if area is None:
         area = default_area(s, cat, keys, own)
     force = force or DEFAULT_FORCE
@@ -610,7 +689,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
             rep.design = len(rows)
         if over_foreign:
             rep.taken = _taken_foreign(before)
-            rep.hand += [f"{u[3] or 'someone'}'s {u[0]} at {_fmt(u[1])},{_fmt(u[2])} on "
+            rep.hand += [f"{u[3] or 'someone'}'s {u[0]} at {u[1]},{u[2]} on "
                          f"{_local(v.key)}'s tiles: taken by --over-foreign, the paste goes over "
                          "it" for v, u in rep.taken]
         rep.dnp_kept = sum(1 for v in before.verdicts if v.verdict == "dnp-standing")
@@ -622,7 +701,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         rep.hand += sense.hand_edits(before, held)
         # 2.1: another entity on a design entity's position goes up to it where the game allows
         cands = [_cand(m, s) for m in plan.of("upgrade")]
-        why = _upgrade(r, s.name, force, cands)
+        why = _upgrade(r, s.name, force, cands, cat)
         for c in cands:
             got = why.get((c["old"], c["x"], c["y"]))
             if got == "up":
@@ -636,17 +715,17 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
                       if not m.dropped and not m.ghost
                       and not m.why.startswith(("held ", "stood turned"))]
         # 68-paste: turned the way the design has it by a direction write, never re-laid
-        rep.rotated = _rotate(r, s.name, plan.of("rotate"))
+        rep.rotated = _rotate(r, s.name, plan.of("rotate"), cat)
         # what a design row keeps where it stands (an upgrade in flight, a row upgraded or
         # rotated) is that row's, never ordered out as dropped
         under_rows = {_ownat(n, x, y) for m in plan.of("same", "upgrade", "rotate", "settings")
-                      for n, x, y in m.under}
+                      for n, x, y, _d in m.under}
         gone = [v for v in before.verdicts if v.verdict == "unowned"
                 and (v.name, v.x, v.y) not in held and (v.name, v.x, v.y) not in upped
                 and _ownat(v.name, v.x, v.y) not in under_rows]
         if hold:
             rep.held_carriers = hold_carriers(before, s, cat, gone, own)
-            keep = {(n, x, y) for n, x, y in rep.held_carriers}
+            keep = {(n, x, y) for n, x, y, _d in rep.held_carriers}
             gone = [v for v in gone if (v.name, v.x, v.y) not in keep]
         # the toolkit's own that still stand stay in the record: ordered out, held up or upgrading
         standing = [ownmod.at(v.name, v.x, v.y) for v in before.verdicts
@@ -657,12 +736,12 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
                      and (v.detail or "").startswith("as placement ")]
         rep.dropped = sum(1 for v in gone if v.action == "own")
         rep.held = len(held)
-        rep.decon = _decon(r, s.name, force, [(v.name, v.x, v.y) for v in gone])
+        rep.decon = _decon(r, s.name, force, [_verdict_thing(v) for v in gone], cat)
         # ordered out before the paste, so the paste lays a fresh one on each (a paste over the
         # same entity not ordered out places nothing, and the old items stay)
         rep.relaid = [v for v in before.verdicts if v.renet and v.wrong_items
                       and v.verdict in ("ok", "settings-changed")]
-        _decon(r, s.name, force, [(v.name, v.x, v.y) for v in rep.relaid])
+        _decon(r, s.name, force, [_verdict_thing(v) for v in rep.relaid], cat)
         rep.fresh += [(v.key, f"held {', '.join(v.wrong_items)} under net {v.renet} before")
                       for v in rep.relaid]
         # exp10: a recipe written in place leaves the input hand holding the old one's item;
@@ -683,7 +762,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
             at = ownmod.at(u[0], u[1], u[2])
             if at not in rep.own:
                 rep.own[at] = ownmod.Row(f"{s.name}:owned/over-foreign/{u[0]}{k}", u[0],
-                                         float(u[1]), float(u[2]), None, None, None)
+                                         at[1], at[2], None, None, None)
     elif free:
         # 47-cleanpaste: where things are free the toolkit's own entities that the design dropped
         # are destroyed where they stand (no robots to order), and the record is kept up to
@@ -705,14 +784,15 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
             kept, unpasted = keep_standing(plan, before, own, unread=True)
         # what a design row upgrades or replaces where it stands is not dropped: it is swapped
         swapped = {ownmod.at(n, x, y) for m in (plan.of("upgrade", "replace") if plan else ())
-                   for n, x, y in m.under}
+                   for n, x, y, _d in m.under}
         pasted = _pasted_rows(own, placements, s.name)
         gone = [row for row in ownmod.dropped(own, s)
                 if ownmod.in_scope(row, cat, None if given is None else area, keys)
                 and ownmod.at(row.name, row.x, row.y) not in swapped
                 and ownmod.at(row.name, row.x, row.y) not in pasted]
         if gone:
-            rep.dropped = _destroy(r, s.name, [(row.name, row.x, row.y) for row in gone])
+            rep.dropped = _destroy(r, s.name, [(row.name, row.x, row.y, row.dir) for row in gone],
+                                   cat)
             rep.notes.append(f"free: {rep.dropped} of the toolkit's own that the design dropped "
                              f"destroyed where they stood ({len(gone)} in the record)")
         rep.own = ownmod.update(own, s, cat, None if given is None else area, keys,
@@ -725,13 +805,14 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
                 rows = [row for row in rows if row["src"] not in bad]
                 rep.design = len(rows)
             rep.stuck = plan.of("stuck")
-            rep.rotated = _rotate(r, s.name, plan.of("rotate"))
+            rep.rotated = _rotate(r, s.name, plan.of("rotate"), cat)
             # upgrade: the same box, contents kept (spill=false); replace: another box, the old
             # carrier's items onto the new one (spill=true); clear: what stands goes
             ups = plan.of("upgrade")
             reps = [m for m in plan.of("replace") if not m.ghost]
             got = _batched(r, lambda part: lua_fast_replace(s.name, force, part),
-                           [_fast(m, s, False) for m in ups] + [_fast(m, s, True) for m in reps])
+                           [_fast(m, s, False, cat) for m in ups]
+                           + [_fast(m, s, True, cat) for m in reps])
             for m, said in zip(ups + reps, got):
                 if said == "ok":
                     (rep.upgraded if m.verdict == "upgrade" else rep.replaced).append(
@@ -739,10 +820,10 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
                 else:
                     rep.fresh.append((m.key, f"{m.why}; the game took no fast-replace: "
                                              "destroyed and laid new"))
-                    _destroy(r, s.name, m.under)
+                    _destroy(r, s.name, m.under, cat)
             clear = [u for m in plan.of("clear") if not m.dropped for u in m.under]
             if clear:
-                n = _destroy(r, s.name, clear)
+                n = _destroy(r, s.name, clear, cat)
                 rep.notes.append(f"free: {n} in the way of design rows (another group) "
                                  "destroyed where they stood")
             rep.written = [(m.key, m.why) for m in plan.of("settings") if not m.lua]
@@ -756,7 +837,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         # next paste of a file with other settings sees them as a change
         for k in kept:
             e = s.entities.get(k)
-            at = ownmod.at(e.name, e.x, e.y) if e is not None else None
+            at = ownmod.at(e.name, e.x, e.y) if e is not None else None  # scan: Placed's cell
             old, new = (own or {}).get(at), rep.own.get(at)
             if old is not None and new is not None:
                 rep.own[at] = ownmod.Row(new.key, new.name, new.x, new.y, new.dir, new.net,
@@ -777,12 +858,12 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         for e in s.entities.values():
             if e.attrs.get("resource") and cat.kind(e.name) == "mining-drill" \
                     and _touches(e.tiles, area):
-                ore.setdefault(e.attrs["resource"], []).extend(e.tiles)
+                ore.setdefault(e.attrs["resource"], []).extend(e.tiles)   # its cells
         if ore and seed:
             rep.seeded = int(r.lua(link.lua_seed(s.name, ore)).strip() or 0)
         elif ore:
             rep.notes.append("no ore seeded: the drills stand on the terrain's ore")
-    desc = f"fk apply {s.name} area {cells.area_text(cells.from_half_open(area))} ({len(rows)} entities)"
+    desc = f"fk apply {s.name} area {cells.area_text(area)} ({len(rows)} entities)"
     # 5.0.16 keep-settings: a standing row whose settings stay is left out of the blueprint (a
     # paste over it would write the file's); the wire pass lays its wires
     bp_rows = [row for row in rows if row["src"] not in unpasted]
@@ -791,15 +872,16 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         bp = paste_blueprint(bp_rows, s, cat, desc, label or f"apply {s.name}", poles=poles)
         at = _anchor(bp_rows, cat)
         rep.pasted = _int(link.paste(r, s.name, force, bp, at))
-    want = {(row["name"], float(row["x"]), float(row["y"])) for row in rows}
+    row_at = [_row_at(cat, row) for row in rows]
+    want = set(row_at)
     rep.rows = rows
-    cap = link.snapshot(r, s.name, area, f"{tag}-ghosts")
-    rep.tick = cap.get("tick") if isinstance(cap, dict) else None
+    live = _scene(link.snapshot(r, s.name, area, f"{tag}-ghosts"), cat)
+    rep.tick = live.get("tick")
     # an entity ordered up stands for its design entity until robots swap it
-    up_now = {(c["new"], float(c["x"]), float(c["y"])) for (o, x, y), c in upped.items()
-              if any(t["n"] == o and float(t["x"]) == float(x) and float(t["y"]) == float(y)
-                     and not t.get("g") and not t.get("dc") for t in cap["things"])}
-    seen = _things(cap)
+    up_now = {(c["new"], c["x"], c["y"]) for (o, x, y), c in upped.items()
+              if any(t["name"] == o and (t["x"], t["y"]) == (x, y)
+                     and not t["ghost"] and not t["decon"] for t in live["things"])}
+    seen = _things(live)
     rep.present = len(want & (set(seen) | up_now))
     ghosts = {k for k, gs in seen.items() if any(gs)}
     stray = ghosts - want
@@ -807,30 +889,31 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         shift = _shift(stray, want)
         if shift:
             r.lua(link.lua_destroy(s.name, area, names=["entity-ghost"]))
+            # a shift of whole cells moves every game position by as much
             link.paste(r, s.name, force, bp, (at[0] - shift[0], at[1] - shift[1]))
             rep.corrected = shift
-            cap = link.snapshot(r, s.name, area, f"{tag}-ghosts")
-            seen = _things(cap)
+            live = _scene(link.snapshot(r, s.name, area, f"{tag}-ghosts"), cat)
+            seen = _things(live)
             rep.present = len(want & set(seen))
             stray = {k for k, gs in seen.items() if any(gs)} - want
     if not free:
         rep.misplaced = len(stray)
-    placed = _placed(cap) | up_now
+    placed = _placed(live) | up_now
     if not rep.misplaced:
         # what the paste left turned goes, and its single ghost takes its place (2.0.5); where
         # things are free it is destroyed where it stands (49-pairleak: no robot takes it up, and
         # every build left the T6 flower's re-routed mesa belts facing their old ways)
-        bad = turned_rows(rows, cap, cat, built_first=free)
+        bad = turned_rows(rows, live, cat, built_first=free)
         if bad:
-            out = [(rows[i]["name"], float(rows[i]["x"]), float(rows[i]["y"])) for i in bad]
+            out = _turned_things(rows, live, cat, bad, built_first=free)
             if free:
-                _destroy(r, s.name, out)
+                _destroy(r, s.name, out, cat)
             else:
-                _decon(r, s.name, force, out)
+                _decon(r, s.name, force, out, cat)
             rep.turned = [rows[i]["src"] for i in bad]
             rep.fresh += [(k, "stood turned, or as the other underground end")
                           for k in rep.turned]
-            placed -= set(out)
+            placed -= {t[:3] for t in out} | {row_at[i] for i in bad}
         # exp10 (5.0.9): a crafter whose recipe this paste changed in place gets every input
         # hand laid fresh, whatever it holds. 5.0.2 read the hands before the paste and 5.0.8
         # right after the write; a hand the read passed by stalled with the old ingredient
@@ -855,18 +938,19 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
                     f"{' ...' if len(swapped) > 6 else ''}): their input hands are left as they "
                     "stand, and a hand holding the old recipe's item waits until the game clears it")
         if recipe_moves and relay_hands:
-            rep.stale_hands = stale_hands(r, s, recipe_moves, rows, was_recipe)
+            rep.stale_hands = stale_hands(r, s, recipe_moves, rows, was_recipe, cat)
             out = [(n, x, y) for _k, n, x, y, *_ in rep.stale_hands]
             if out:
+                dirs = {at: row.get("direction") for at, row in zip(row_at, rows)}
+                gone_hands = [(n, x, y, dirs.get((n, x, y))) for n, x, y in out]
                 if free:
-                    _destroy(r, s.name, out)
+                    _destroy(r, s.name, gone_hands, cat)
                 else:
-                    _decon(r, s.name, force, out)
+                    _decon(r, s.name, force, gone_hands, cat)
                 rep.fresh += [(k, _hand_why(held, c, rec, sw))
                               for k, _n, _x, _y, held, c, rec, sw in rep.stale_hands]
                 placed -= set(out)
-    refused = [i for i, row in enumerate(rows)
-               if (row["name"], float(row["x"]), float(row["y"])) not in placed]
+    refused = [i for i, k in enumerate(row_at) if k not in placed]
     if refused and not rep.misplaced:
         entities, wires = single_ghosts(rows, s, cat, refused, poles)
         try:
@@ -876,7 +960,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         except link.LinkError as exc:
             rep.notes.append(str(exc))
         if rep.placed_alone:
-            seen = _things(link.snapshot(r, s.name, area, f"{tag}-ghosts"))
+            seen = _things(_scene(link.snapshot(r, s.name, area, f"{tag}-ghosts"), cat))
             rep.present = len(want & (set(seen) | up_now))
     if free:
         said = r.lua(link.lua_revive(s.name, area))
@@ -890,7 +974,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         # 68-paste P2: a ghost that would not revive is named before the unmark below takes it
         # (measured: cancelling its obstacle's mark removes a superforced ghost)
         if rep.revive_failed:
-            rep.unrevived = _unrevived(r, s.name, area)
+            rep.unrevived = _unrevived(r, s.name, area, cat)
         # 47-cleanpaste: what stood in a ghost's way was marked for deconstruction by the
         # superforced paste; no robots come here, so the mark is cancelled (the diff names what
         # stands there), and nothing looks stuck
@@ -910,7 +994,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
     if after_lua:
         # 68-paste P1: drills, pumpjacks and offshore pumps take no settings from a paste: set
         # by Lua on what stands (or its ghost), nothing ordered out
-        things = settings_rows(after_lua, rep.rows)
+        things = settings_rows(after_lua, rep.rows)          # the codec rows' game positions
         got = _batched(r, lambda part: lua_settings(s.name, part), things)
         for m, said in zip([m for m in after_lua if m.key in {row["src"] for row in rep.rows}],
                            got):
@@ -1035,11 +1119,12 @@ rcon.print(n)
 """
 
 
-def _stand_index(cap):
-    """{(name, x, y): [thing]} of a snapshot, a ghost under its entity's name."""
+def _stand_index(live):
+    """{(name, x, y): [thing]} of a scene's things by their cells, a ghost under its entity's
+    name."""
     out = {}
-    for t in (cap or {}).get("things") or ():
-        out.setdefault(ownmod.at(t["n"], t["x"], t["y"]), []).append(t)
+    for t in (live or {}).get("things") or ():
+        out.setdefault(ownmod.at(t["name"], t["x"], t["y"]), []).append(t)
     return out
 
 
@@ -1063,22 +1148,22 @@ def settings_at(r, surface, pid, rows, cat, area, force=None, own=None, wires=()
     head = placemod.paste_head(surface, pid)
     rep = SettingsReport(pid)
     own = dict(own or {})
-    cap = link.snapshot(r, surface, area, f"{tag}-before")
-    rep.tick = cap.get("tick") if isinstance(cap, dict) else None
-    stands = _stand_index(cap)
-    design = scope_rows(ps, dnp=True)
+    live = _scene(link.snapshot(r, surface, area, f"{tag}-before"), cat)
+    rep.tick = live.get("tick")
+    stands = _stand_index(live)
+    design = scope_rows(ps, dnp=True, cat=cat)
     standing = []                                   # (codec row, the thing standing)
     for row in design:
         local = row["src"][len(head):]
         if row["attrs"].get("dnp"):
             rep.skipped.append((local, "dnp in the file"))
             continue
-        k = ownmod.at(row["name"], row["x"], row["y"])
-        here = [t for t in stands.get(k, ()) if not t.get("dc")]
+        k = ownmod.at(*_row_at(cat, row))
+        here = [t for t in stands.get(k, ()) if not t["decon"]]
         if not here:
             rep.skipped.append((local, NOT_STANDING))
             continue
-        t = sorted(here, key=lambda t: bool(t.get("g")))[0]
+        t = sorted(here, key=lambda t: bool(t["ghost"]))[0]
         mine = own.get(k)
         if mine is None or not (mine.key or "").startswith(head):
             whose = ("no paste's (the kit, a hand or a build)" if mine is None else
@@ -1089,18 +1174,18 @@ def settings_at(r, surface, pid, rows, cat, area, force=None, own=None, wires=()
         kind = cat.kind(row["name"]) if cat.has_entity(row["name"]) else None
         if kind in sense.TURN_KINDS:
             turned = sense.turn(cat, row["name"], row.get("direction"), row["attrs"].get("ug"),
-                                t.get("d"), t.get("ug"))
+                                t.get("direction"), t.get("ug"))
         else:
-            turned = (int(row.get("direction") or 0) != int(t.get("d") or 0)
+            turned = (int(row.get("direction") or 0) != int(t.get("direction") or 0)
                       and kind not in (None, "container", "logistic-container"))
         if turned:
             rep.skipped.append((local, "stands facing another way"))
             continue
         standing.append((row, t))
     # what stands against what the file has (a ghost reads as nothing set: written all the same)
-    want = settingsmod.design([row for row, _t in standing], ps)
+    want = settingsmod.design([row for row, _t in standing], ps, cat)
     try:
-        have = settingsmod.read(r, surface, force, area, f"{tag}-settings")
+        have = settingsmod.read(r, surface, force, area, f"{tag}-settings", cat)
     except (link.LinkError, OSError, ValueError, KeyError, TypeError) as exc:
         have = {}
         rep.notes.append(f"settings not read before ({type(exc).__name__}: {exc}): every "
@@ -1108,13 +1193,13 @@ def settings_at(r, surface, pid, rows, cat, area, force=None, own=None, wires=()
     write, was = [], {}
     for row, t in standing:
         local = row["src"][len(head):]
-        k = settingsmod._at(row["name"], row["x"], row["y"])
+        k = settingsmod._at(*_row_at(cat, row))
         wf = want[k][0]
         hf = have.get(k, ({}, set()))[0]
         keys = [f for f in list(settingsmod.KEYS) + sorted(set(wf) - set(settingsmod.KEYS))
                 if wf.get(f) != hf.get(f)]
         if "recipe" in keys and not hf.get("recipe") and settingsmod._is_furnace(row["name"]) \
-                and not t.get("g"):
+                and not t["ghost"]:
             keys.remove("recipe")              # a furnace picks its recipe from what it's fed
         if not keys:
             rep.same.append(local)
@@ -1123,9 +1208,9 @@ def settings_at(r, surface, pid, rows, cat, area, force=None, own=None, wires=()
         new = settingsmod.describe({f: wf[f] for f in keys if f in wf}) or "none"
         if old.startswith("recipe ") and new.startswith("recipe "):
             new = new[len("recipe "):]
-        write.append((row, t, local, f"{old} -> {new}" + (" (on its ghost)" if t.get("g")
+        write.append((row, t, local, f"{old} -> {new}" + (" (on its ghost)" if t["ghost"]
                                                            else "")))
-        if "recipe" in keys and hf.get("recipe") and wf.get("recipe") and not t.get("g"):
+        if "recipe" in keys and hf.get("recipe") and wf.get("recipe") and not t["ghost"]:
             was[local] = (hf["recipe"], wf["recipe"])
     by_lua = [w for w in write if codec.entity_type(w[0]["name"]) in codec.PASTE_SKIPS]
     by_paste = [w for w in write if w not in by_lua]
@@ -1134,22 +1219,24 @@ def settings_at(r, surface, pid, rows, cat, area, force=None, own=None, wires=()
         bp_rows = [w[0] for w in by_paste]
         placed = _int(link.paste(r, surface, force, _settings_blueprint(bp_rows),
                                  _anchor(bp_rows, cat)))
-        after = link.snapshot(r, surface, area, f"{tag}-after")
-        rep.tick = after.get("tick") if isinstance(after, dict) else rep.tick
+        after = _scene(link.snapshot(r, surface, area, f"{tag}-after"), cat)
+        rep.tick = after.get("tick") if after.get("tick") is not None else rep.tick
         then = _stand_index(after)
         ghosts, marked = [], []
         for k, things in then.items():
             before = stands.get(k, ())
-            if sum(1 for t in things if t.get("g")) > sum(1 for t in before if t.get("g")):
-                ghosts.append(list(k))
-            if any(t.get("dc") for t in things) and not any(t.get("dc") for t in before):
-                marked.append(list(k))
+            d = things[0].get("direction")
+            if sum(1 for t in things if t["ghost"]) > sum(1 for t in before if t["ghost"]):
+                ghosts.append(k + (d,))
+            if any(t["decon"] for t in things) and not any(t["decon"] for t in before):
+                marked.append(k + (d,))
         if placed or ghosts or marked:
             rep.placed, rep.marked = max(placed, len(ghosts)), len(marked)
-            r.lua(_lua_take_back(surface, ghosts, marked))
+            r.lua(_lua_take_back(surface, [list(g) for g in _game_things(cat, ghosts)],
+                                 [list(m) for m in _game_things(cat, marked)]))
         done |= {w[2] for w in by_paste}
     if by_lua:
-        things = [[w[0]["name"], float(w[0]["x"]), float(w[0]["y"]),
+        things = [[w[0]["name"], float(w[0]["x"]), float(w[0]["y"]),     # the game position
                    codec.entity_json(w[0], 1).get("control_behavior") or {}] for w in by_lua]
         got = _batched(r, lambda part: lua_settings(surface, part), things)
         for w, said in zip(by_lua, got):
@@ -1168,7 +1255,7 @@ def settings_at(r, surface, pid, rows, cat, area, force=None, own=None, wires=()
     # the own record: every row as it was, the written ones with their new settings' signature
     sigs = ownmod.rows_of(ps)
     for row, _t in standing:
-        k = ownmod.at(row["name"], row["x"], row["y"])
+        k = ownmod.at(*_row_at(cat, row))
         if row["src"][len(head):] in done and k in own and k in sigs:
             own[k] = ownmod.Row(own[k].key, own[k].name, own[k].x, own[k].y, own[k].dir,
                                 own[k].net, sigs[k].sig)
@@ -1239,10 +1326,11 @@ def _pasted_rows(own, placements, surface):
 
 
 def _row_tiles(row, cat):
+    """The cells an own record's row covers (its one cell for a name the catalog lacks)."""
     try:
-        return cat.tiles(row.name, float(row.x), float(row.y), row.dir or 0)
+        return cat.cells(row.name, (row.x, row.y), row.dir)
     except (KeyError, ValueError):
-        return [(math.floor(float(row.x)), math.floor(float(row.y)))]
+        return [(row.x, row.y)]
 
 
 def held_path(game, surface):
@@ -1250,55 +1338,67 @@ def held_path(game, surface):
     return os.path.join(game, "out", "held", f"{surface}.json")
 
 
-def release_held(r, game, surface):
+def release_held(r, game, surface, cat=None):
     """68-paste P4 (make-before-break): once the new rows stand (``fk wait built`` found no
     ghosts), the old carriers ``apply --hold`` kept up are ordered out (taken up where things are
-    free) and the file goes. -> report lines (none when nothing was held)."""
+    free) and the file goes. The file holds each as ``[name, x, y, direction]`` at its origin
+    cell (``cat`` None takes the default catalog). -> report lines (none when nothing was
+    held)."""
     path = held_path(game, surface)
     if not os.path.exists(path):
         return []
     with open(path, encoding="utf-8") as fh:
         got = json.load(fh)
-    things = [(n, float(x), float(y)) for n, x, y in got.get("held") or ()]
+    cat = codec.default_catalog(cat)
+    things = [tuple(t) for t in got.get("held") or ()]
     force = got.get("force") or DEFAULT_FORCE
     if got.get("free"):
-        n = _destroy(r, surface, things)
+        n = _destroy(r, surface, things, cat)
     else:
-        n = _decon(r, surface, force, things)
+        n = _decon(r, surface, force, things, cat)
     os.remove(path)
     return [f"held: {n} of {len(things)} old carriers kept up by apply --hold "
             + ("taken up" if got.get("free") else "ordered out")
             + " now that the new rows stand"]
 
 
-def _fmt(v):
-    v = float(v)
-    return str(int(v)) if v == int(v) else f"{v:g}"
+def _verdict_thing(v):
+    """A verdict as a thing to order out: (name, x, y, d) at its cell."""
+    return (v.name, v.x, v.y, getattr(v, "d", None))
 
 
 def _cand(m, s):
-    """An upgrade move as ``lua_upgrade`` takes a candidate."""
+    """An upgrade move as ``lua_upgrade`` takes a candidate: the design row's origin cell
+    (``x``, ``y``) and direction, and what stands there (``at``: the old thing's cell and
+    direction, as the move's ``under`` has it)."""
     e = s.entities.get(m.key)
-    return {"old": m.old, "x": float(m.x), "y": float(m.y), "new": m.name, "key": m.key,
-            "dir": e.dir if e is not None else None,
-            "ug": (e.attrs.get("ug") if e is not None else None)}
+    old = next((u for u in m.under if u[0] == m.old), None)
+    return {"old": m.old, "x": m.x, "y": m.y, "new": m.name, "key": m.key,
+            "dir": e.dir if e is not None else None,     # scan: compose.Placed's direction
+            "ug": (e.attrs.get("ug") if e is not None else None),
+            "at": old[1:] if old is not None else (m.x, m.y, m.d)}
 
 
-def _fast(m, s, spill):
-    """A move as ``lua_fast_replace`` takes it."""
+def _fast(m, s, spill, cat):
+    """A move as ``lua_fast_replace`` takes it: the design entity at its game position."""
     e = s.entities.get(m.key)
-    d = e.dir if e is not None else None
+    d = e.dir if e is not None else None                  # scan: compose.Placed's direction
     ug = {"in": "input", "out": "output"}.get(e.attrs.get("ug")) if e is not None else None
-    return [m.name, float(m.x), float(m.y), d, ug, bool(spill)]
+    x, y = _game(cat, m.name, m.x, m.y, d)
+    return [m.name, x, y, d, ug, bool(spill)]
 
 
-def _rotate(r, surface, moves):
+def _rotate(r, surface, moves, cat):
     """The ``rotate`` moves by ``lua_rotate``: -> [(key, name, direction)] turned; what the game
-    refused stays turned, and the paste's turned pass after it re-lays it."""
+    refused stays turned, and the paste's turned pass after it re-lays it. Each is found where it
+    stands (its ``under`` thing's game position)."""
     if not moves:
         return []
-    got = _batched(r, lambda part: lua_rotate(surface, part),
-                   [(m.name, m.x, m.y, m.dir) for m in moves])
+
+    def stands(m):
+        u = m.under[0] if m.under else (m.name, m.x, m.y, m.d)
+        return (m.name,) + tuple(_game(cat, m.name, u[1], u[2], u[3])) + (m.dir,)
+    got = _batched(r, lambda part: lua_rotate(surface, part), [stands(m) for m in moves])
     return [(m.key, m.name, m.dir) for m, said in zip(moves, got) if said == "ok"]
 
 
@@ -1317,8 +1417,8 @@ def hold_carriers(before, s, cat, gone, own):
     """68-paste P4, make-before-break (fk-sim ``replay.hold_gone``): of the things an apply would
     order out (``gone``, unowned verdicts), the toolkit's own carriers whose tiles no design row
     needs, while a design row of the same net in this diff is not built yet (a ghost, not placed,
-    or something else on its tiles). -> [(name, x, y)] left standing. A rerouted main line then
-    keeps running while robots lay the new one."""
+    or something else on its tiles). -> [(name, x, y, d)] left standing, each at its cell. A
+    rerouted main line then keeps running while robots lay the new one."""
     waiting = set()
     for v in before.verdicts:
         if v.verdict in ("ghost", "not-placed", "other-entity") and v.key in s.entities:
@@ -1336,26 +1436,30 @@ def hold_carriers(before, s, cat, gone, own):
         row = (own or {}).get(ownmod.at(v.name, v.x, v.y))
         if row is None or not row.net or row.net not in waiting:
             continue
-        tiles = cat.tiles(v.name, float(v.x), float(v.y), row.dir or 0)
+        tiles = cat.cells(v.name, (v.x, v.y), row.dir)
         if any(tuple(t) in s.tiles for t in tiles):
             continue
-        out.append((v.name, v.x, v.y))
+        out.append((v.name, v.x, v.y, row.dir))
     return out
 
 
-def _unrevived(r, surface, area, most=40):
-    """(free) The ghosts in ``area`` still standing after the revive: [(name, x, y)], at most
-    ``most``."""
+def _unrevived(r, surface, area, cat, most=40):
+    """(free) The ghosts in ``area`` still standing after the revive: [(name, x, y)] at their
+    cells (``scene.cell_of_thing``), at most ``most``."""
     lua = (f"local s = game.get_surface({link._q(surface)}) local o = {{}} "
            f"for _, g in pairs(s.find_entities_filtered{{area = {link._area(area)}, "
            "type = 'entity-ghost'}) do if #o < " + str(most) + " then "
-           "o[#o + 1] = {g.ghost_name, g.position.x, g.position.y} end end "
+           "o[#o + 1] = {g.ghost_name, g.position.x, g.position.y, g.direction} end end "
            "rcon.print(helpers.table_to_json(o))")
     try:
         got = json.loads(r.lua(lua).strip() or "[]")
     except (ValueError, link.LinkError, OSError):
         return []
-    return [tuple(g) for g in got] if isinstance(got, list) else []
+    out = []
+    for g in got if isinstance(got, list) else ():
+        x, y = scene.cell_of_thing(cat, g[0], g[1], g[2], g[3] if len(g) > 3 else None)
+        out.append((g[0], x, y))
+    return out
 
 
 #: why the game won't swap an entity in place (``_upgrade``)
@@ -1371,31 +1475,37 @@ def _skips(name):
 
 def upgrade_candidates(before, s):
     """What could go up to its design entity (2.1): a built entity of another name standing on a
-    design entity's position (``other-entity`` in the diff ``before``), not ordered out. 3.1: the
-    toolkit's own only (the ``own`` record has it); anything else there is a MISMATCH, refused.
-    -> [{old, x, y, new, key, dir, ug}]."""
+    design entity's origin cell (``other-entity`` in the diff ``before``), not ordered out. 3.1:
+    the toolkit's own only (the ``own`` record has it); anything else there is a MISMATCH,
+    refused. -> [{old, x, y, new, key, dir, ug, at}], ``at`` the old one's (x, y, d)."""
     out = []
     for v in before.verdicts:
         if v.verdict != "other-entity" or v.owner:
             continue
         e = s.entities.get(v.key)
         for name, x, y, _user, ghost, mine in v.under:
-            if ghost or not mine or name == v.name \
-                    or (float(x), float(y)) != (float(v.x), float(v.y)):
+            if ghost or not mine or name == v.name or (x, y) != (v.x, v.y):
                 continue
-            out.append({"old": name, "x": float(x), "y": float(y), "new": v.name, "key": v.key,
-                        "dir": e.dir if e is not None else None,
-                        "ug": (e.attrs.get("ug") if e is not None else None)})
+            d = e.dir if e is not None else None          # scan: compose.Placed's direction
+            out.append({"old": name, "x": x, "y": y, "new": v.name, "key": v.key,
+                        "dir": d, "ug": (e.attrs.get("ug") if e is not None else None),
+                        "at": (x, y, d)})
     return out
 
 
-def lua_upgrade(surface, force, cands):
+def lua_upgrade(surface, force, cands, cat=None):
     """Lua that orders each candidate up to its design entity where the game allows a swap in
     place: the same fast-replace group and the same collision box (measured on a laptop server,
     2.1: then a paste orders the same upgrade itself; otherwise it lays a ghost and orders the old
-    one out), facing the design's way. Replies JSON, per candidate: up, group, size, turned,
-    refused or gone."""
-    data = json.dumps([[c["old"], c["x"], c["y"], c["new"], c["dir"],
+    one out), facing the design's way. Each old one is found at its game position
+    (``cat.centre_of`` of its cell, ``cat`` None the default catalog). Replies JSON, per
+    candidate: up, group, size, turned, refused or gone."""
+    cat = codec.default_catalog(cat)
+
+    def where(c):
+        x, y, d = c.get("at") or (c["x"], c["y"], c["dir"])
+        return _game(cat, c["old"], x, y, d)
+    data = json.dumps([[c["old"], *where(c), c["new"], c["dir"],
                         {"in": "input", "out": "output"}.get(c["ug"])] for c in cands],
                       separators=(",", ":"))
     return f"""
@@ -1434,7 +1544,8 @@ CB_FIELDS = {"circuit_enabled": "circuit_enable_disable",
 
 def settings_rows(moves, rows):
     """[[name, x, y, control behaviour]] for the ``settings`` moves written by Lua (``lua``):
-    the control behaviour the design's row makes (``codec.entity_json``), {} for none."""
+    the row's game position (a codec row's) and the control behaviour it makes
+    (``codec.entity_json``), {} for none."""
     by = {row["src"]: row for row in rows}
     out = []
     for m in moves:
@@ -1442,7 +1553,7 @@ def settings_rows(moves, rows):
         if row is None or not m.lua:
             continue
         cb = codec.entity_json(row, 1).get("control_behavior") or {}
-        out.append([m.name, float(m.x), float(m.y), cb])
+        out.append([m.name, float(row["x"]), float(row["y"]), cb])
     return out
 
 
@@ -1565,15 +1676,16 @@ def _kind(cat, name):
 
 
 def _waiting(before, cat):
-    """[(name, x, y)] of the design's roboports the paste lays (not built yet)."""
-    return [(v.name, v.x, v.y) for v in before.verdicts
+    """[(name, x, y, d)] of the design's roboports the paste lays (not built yet), at their
+    cells."""
+    return [_verdict_thing(v) for v in before.verdicts
             if v.verdict in ("ghost", "not-placed", "other-entity") and _kind(cat, v.name) == "roboport"]
 
 
 def _waiting_roboports(before, cat):
     """{name: count} of the design's roboports the paste lays (not built yet)."""
     out = {}
-    for name, _x, _y in _waiting(before, cat):
+    for name, *_where in _waiting(before, cat):
         out[name] = out.get(name, 0) + 1
     return out
 
@@ -1585,16 +1697,17 @@ def _scaffold_stock(r, surface, force, before, cat):
     if not waiting:
         return None
     try:
-        got = json.loads(r.lua(_lua_build_stock(surface, force, waiting)).strip())
-        return {n: int(got.get(n, 0)) for n, _x, _y in waiting} if isinstance(got, dict) else \
-            {n: 0 for n, _x, _y in waiting}
+        got = json.loads(r.lua(_lua_build_stock(surface, force,
+                                                _game_things(cat, waiting))).strip())
+        return {t[0]: int(got.get(t[0], 0)) for t in waiting} if isinstance(got, dict) else \
+            {t[0]: 0 for t in waiting}
     except (link.LinkError, OSError, ValueError, KeyError, TypeError, IndexError):
         return None
 
 
 def _lua_build_stock(surface, force, things):
     """{name: items of it} in the logistic networks whose construction areas reach ``things``
-    [(name, x, y)], each network counted once (a free read)."""
+    [(name, x, y)] at their game positions, each network counted once (a free read)."""
     data = json.dumps([[n, float(x), float(y)] for n, x, y in things])
     q = link._q
     return f"""
@@ -1614,13 +1727,14 @@ rcon.print(helpers.table_to_json(out))
 """
 
 
-def _upgrade(r, surface, force, cands, batch=40):
-    """``lua_upgrade`` in batches: -> {(old, x, y): why}; {} when the game can't be asked."""
+def _upgrade(r, surface, force, cands, cat, batch=40):
+    """``lua_upgrade`` in batches: -> {(old, x, y): why}, at the design row's origin cell; {}
+    when the game can't be asked."""
     out = {}
     for i in range(0, len(cands), batch):
         part = cands[i:i + batch]
         try:
-            got = json.loads(r.lua(lua_upgrade(surface, force, part)).strip() or "[]")
+            got = json.loads(r.lua(lua_upgrade(surface, force, part, cat)).strip() or "[]")
         except (ValueError, link.LinkError):
             return out
         if not isinstance(got, list):
@@ -1655,7 +1769,8 @@ def scaffold(before, s, cat, area, stock=None):
     holds it until the design's own stand). ``stock``: {roboport name: items in the network} for
     the design's roboports waiting; no old roboport is held while the network holds fewer than
     they need: the old ones are taken up first and their items build the new (10-29: the
-    replacements waited as ghosts for the scaffold's own items, a deadlock)."""
+    replacements waited as ghosts for the scaffold's own items, a deadlock). Each is at its
+    cell, as the verdict has it."""
     def kind(name):
         return _kind(cat, name)
 
@@ -1675,7 +1790,7 @@ def scaffold(before, s, cat, area, stock=None):
     for v in before.verdicts:
         if v.verdict != "unowned" or v.ghost or kind(v.name) not in waiting:
             continue
-        tiles = {tuple(t) for t in cat.tiles(v.name, float(v.x), float(v.y), 0)}
+        tiles = {tuple(t) for t in cat.cells(v.name, (v.x, v.y), getattr(v, "d", None))}
         if not tiles & taken:
             out.add((v.name, v.x, v.y))
     return out
@@ -1697,8 +1812,9 @@ def lua_stale_hands(surface, crafters):
     hand drops into the crafter if its drop target is it, or its
     drop position lies inside the crafter's box and its pickup position doesn't: the game
     reports no drop target for an empty hand in the tick its target's recipe changed (5.0.9,
-    measured on the laptop server). It only reads. Replies JSON ``[[inserter name, x, y, held item
-    or '', crafter index (1-based)]]``."""
+    measured on the laptop server). It only reads. Each crafter is at its game position. Replies
+    JSON ``[[inserter name, x, y, held item or '', crafter index (1-based), direction]]``, x, y
+    the hand's game position."""
     data = json.dumps(crafters, separators=(",", ":"), ensure_ascii=True)
     return f"""
 local s = game.get_surface({link._q(surface)})
@@ -1724,7 +1840,7 @@ for i, t in pairs(helpers.json_to_table({link._q(data)})) do
           local held = h and h.valid_for_read and h.name or ''
           local fuel = e.burner and (held == '' or h.prototype.fuel_value > 0)
           if not fuel and (t[6] or (held ~= '' and not need[held])) then
-            out[#out + 1] = {{ins.name, ins.position.x, ins.position.y, held, i}}
+            out[#out + 1] = {{ins.name, ins.position.x, ins.position.y, held, i, ins.direction}}
           end
         end
       end
@@ -1748,17 +1864,18 @@ def swapped_recipes(before, moves):
     the diff before it read on what stands (``before.live``; under the move's old name for an
     upgrade). :func:`stale_hands` compares it with the design's. -> {key: recipe}."""
     from . import paste as pastemod, quality as qualmod
-    live = pastemod._index(getattr(before, "live", None))
+    live = pastemod._cell_index(getattr(before, "live", None))
     out = {}
     for m in moves:
         old = m.old if m.verdict == "upgrade" and m.old else m.name
-        t = (live.get(pastemod._at(old, m.x, m.y)) or [None])[0]
+        u = next((u for u in m.under if u[0] == old), (old, m.x, m.y, m.d))
+        t = (live.get(pastemod._at(old, u[1], u[2])) or [None])[0]
         if t is not None and m.key and t.get("recipe"):
             out[m.key] = qualmod.split(t["recipe"])[0]
     return out
 
 
-def stale_hands(r, s, moves, rows, swapped=None):
+def stale_hands(r, s, moves, rows, swapped=None, cat=None):
     """exp10: the design's input inserters to lay fresh on a crafter whose recipe this paste
     wrote in place (``moves``: the plan's settings and upgrade moves; an upgrade is found under
     its old name or its new one). ``swapped``: {crafter key: the recipe it had before the
@@ -1767,9 +1884,12 @@ def stale_hands(r, s, moves, rows, swapped=None):
     5.0.8: no hand named, iron-plate in it for ever after). Robots take it up with its item and
     build it again: no script moves the item (FAIR-PLAY). Where the recipe is the same, only a
     hand holding an item the recipe never takes is (5.0.8's read). Output hands and a burner crafter's fuel hand are left alone, one
-    already ordered out too, and a ghost has no hand. -> [(inserter key, name, x, y, held or '',
-    crafter key, new recipe, swapped)]"""
+    already ordered out too, and a ghost has no hand. Each crafter is found at its game position
+    (``cat.centre_of`` of what stands, ``cat`` None the default catalog), and each hand read back
+    is matched to the design's rows by its origin cell (``cat.origin_of``). -> [(inserter key,
+    name, x, y, held or '', crafter key, new recipe, swapped)], x, y the hand's origin cell"""
     from . import quality as qualmod
+    cat = codec.default_catalog(cat)
     swapped = swapped or {}
     crafters = []
     for m in moves:
@@ -1780,7 +1900,9 @@ def stale_hands(r, s, moves, rows, swapped=None):
         rec = qualmod.split(rec)[0]
         old = m.old if m.verdict == "upgrade" and m.old else m.name
         was = swapped.get(m.key)
-        crafters.append([old, float(m.x), float(m.y), rec, m.name if m.name != old else "",
+        u = next((u for u in m.under if u[0] == old), (old, m.x, m.y, m.d))
+        gx, gy = _game(cat, old, u[1], u[2], u[3])
+        crafters.append([old, gx, gy, rec, m.name if m.name != old else "",
                          bool(was) and was != rec, m.key])
     if not crafters:
         return []
@@ -1789,26 +1911,36 @@ def stale_hands(r, s, moves, rows, swapped=None):
                          or "[]")
     except (ValueError, link.LinkError, OSError):
         return []
-    design = {(row["name"], float(row["x"]), float(row["y"])): row["src"] for row in rows}
+    design = {_row_at(cat, row): row["src"] for row in rows}
     out = []
-    for n, x, y, held, i in got if isinstance(got, list) else ():
-        k = design.get((n, float(x), float(y)))
+    for hand in got if isinstance(got, list) else ():
+        n, gx, gy, held, i = hand[:5]
+        d = hand[5] if len(hand) > 5 else None
+        try:
+            x, y = cat.origin_of(n, float(gx), float(gy), d)
+        except (KeyError, ValueError):
+            continue
+        k = design.get((n, x, y))
         c = crafters[int(i) - 1] if 0 < int(i) <= len(crafters) else None
         if k and c:
-            out.append((k, n, float(x), float(y), held or "", c[6], c[3], c[5]))
+            out.append((k, n, x, y, held or "", c[6], c[3], c[5]))
     return out
 
 
-def _decon(r, surface, force, things):
-    """Order ``things`` [(name, x, y)] out in batches; -> how many the game took."""
+def _decon(r, surface, force, things, cat=None):
+    """Order ``things`` [(name, x, y, d)] at their cells out in batches (each found at its game
+    position, ``_game``); -> how many the game took."""
+    things = _game_things(codec.default_catalog(cat), things)
     n = 0
     for i in range(0, len(things), DECON_BATCH):
         n += _int(r.lua(link.lua_decon_list(surface, force, things[i:i + DECON_BATCH])))
     return n
 
 
-def _destroy(r, surface, things):
-    """Where things are free: destroy ``things`` [(name, x, y)] in batches; -> how many."""
+def _destroy(r, surface, things, cat=None):
+    """Where things are free: destroy ``things`` [(name, x, y, d)] at their cells in batches
+    (each found at its game position, ``_game``); -> how many."""
+    things = _game_things(codec.default_catalog(cat), things)
     n = 0
     for i in range(0, len(things), DECON_BATCH):
         n += _int(r.lua(link.lua_destroy_list(surface, things[i:i + DECON_BATCH])))
@@ -1816,16 +1948,18 @@ def _destroy(r, surface, things):
 
 
 def rip_points(rep):
-    """The positions of what the next apply takes up, from a diff (a ``sense.SenseReport``):
+    """The cells of what the next apply takes up, from a diff (a ``sense.SenseReport``):
     unowned and other-entity, and the carriers it lays fresh under another net (1.2)."""
     return [(v.x, v.y) for v in rep.verdicts if v.verdict.split()[0] in RIP_VERDICTS
             or (v.renet and v.wrong_items)]
 
 
 def rip_load(r, surface, force, points, batch=80):
-    """``link.lua_rip_load`` over ``points`` in batches that fit one RCON command (pastes go in
+    """``link.lua_rip_load`` over ``points`` (cells: each read at its middle, a game position
+    inside the thing standing there) in batches that fit one RCON command (pastes go in
     3000-character chunks for the same reason): the counts summed, the network's numbers from
     the first batch that has them."""
+    points = [cells.centre_of(p) for p in points]
     total = {"n": 0, "items": 0}
     for i in range(0, len(points), batch):
         got = json.loads(r.lua(link.lua_rip_load(surface, force, points[i:i + batch])).strip()
@@ -1845,8 +1979,9 @@ def rip_minutes(load):
     n, items = int(load.get("n") or 0), int(load.get("items") or 0)
     if not n:
         return 0.0
-    trips = n + math.ceil(items / max(1, int(load.get("cargo") or 1)))
-    trip = 2 * max(5.0, float(load.get("dist") or 50.0)) / max(0.5, float(load.get("speed") or 3.6))
+    trips = n + math.ceil(items / max(1, int(load.get("cargo") or 1)))  # scan: a count of trips
+    dist, speed = float(load.get("dist") or 50.0), float(load.get("speed") or 3.6)
+    trip = 2 * max(5.0, dist) / max(0.5, speed)                # scan: seconds a trip takes
     return trips * (trip + 2) / max(1, int(load.get("robots") or 1)) / 60
 
 
@@ -1892,7 +2027,8 @@ def _int(text):
 
 
 def _shift(stray, want):
-    """The most common offset between stray ghosts and design entities of the same name."""
+    """The most common step between stray ghosts and design entities of the same name, each at
+    its cell."""
     shifts = {}
     for n, x, y in stray:
         for wn, wx, wy in want:

@@ -561,7 +561,7 @@
   "bulk_hand": 1,
   "belt_stack": 1
  },
- "layout_sha256": "f9722713c0a5131bde271852f7a4f9a2d7779025a294a3a93f1578c53a2b74e0",
+ "layout_sha256": "e674529e7c6c9530239a4e0c82841e9f84c87bcb285c41e4cc36759ebef92739",
  "asks_sha256": "28fcd5ef2dfdb969bf2b580b893261d059d32914df4a1fbe300ebd6b8a1468e7",
  "date": "2026-12-08T08:41:17",
  "toolkit": {

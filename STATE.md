@@ -4,7 +4,27 @@
 
 - `SPEC.md` is the one spec (12-10).
 - `WORK-PLAN.md` is the plan: the rework's boundary, keep or throw, and the order. Steps 1 and 2
-  are done; step 3 (the entity record) has not started.
+  are done; step 3 (the entity record) is on branch `cells-record`, not on `main`.
+- **Step 3, the entity record (12-10), on `cells-record`.** An entity is an origin cell and a
+  direction in its layout's node (`fkp.Entity.piece`); `.fkp` text is `fkp 2` and `fkp 1` is
+  refused, as are own, placements, terrain and net files in the old form. The router side
+  holds game centres and open-sided boxes behind `fkcore\centres.py`; the cell side reaches it
+  through the door functions in `steps.py`. One commit (`74042e15`) holds the core; the area
+  conversions, tests and stored data are in the working tree.
+  - Tests: 12 of 290 modules fail, the same 12 as before the change (`test_build_speed_2126`,
+    `test_circuit_poles_order`, `test_compact`, `test_compiled`, `test_contract`,
+    `test_design`, `test_examples_docs`, `test_flow`, `test_fluid_route`, `test_route_orders`,
+    `test_steps_golden`, `test_width2`). The full suite has not run since the last fixes.
+  - Open-sided still, because the router reads them: `Frame.box`, `expand.frame_of`,
+    `placed_box`, `stack_geometry`. A cell-side reader takes `Frame.cell_box`. Three faults
+    came from readers that took `Frame.box` as closed. Step 5 closes them.
+  - `frames.json` and `territories.json` store a `"box"` open-sided that nothing reads.
+  - Stored layouts hold instance signatures from before cells, except the ones a test
+    compares; a build rewrites them (step 7).
+  - `tools\cell_scan.py` lists about 22 lines in `flow.py` and `steps.py`;
+    `tools\cells_converted.txt` names only `fkcore/fkp.py`.
+- Notes on the run and play code (zone 3), its duplicates and what is removable:
+  `C:\Users\Admin\zybo\factorio-design\assessment-20261210\RUN-PLAY-NOTES.md`.
 - **Step 2, the basis tightened (12-10).** `fkcore\transform.py` values are always in a node,
   refuse a cell plus a cell and any fraction, and give their numbers only to a reader that
   names the node (SPEC G20 to G24). `cells.area()` returns a closed box; the callers that still

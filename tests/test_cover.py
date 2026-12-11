@@ -1,9 +1,10 @@
 """Power coverage (CORE-V1.md §4.2 "Coverage", §9): poles on free tiles, every electric entity
 in a pole's supply area, every pole on one wire network.
 
-Each case is a small hand-built layout in .fkp text. A medium pole powers the 7x7 tiles around it
-(supply 3.5) and wires to poles up to 9 tiles away. :func:`audit` re-checks every result from
-scratch, without the module's own geometry.
+Each case is a small hand-built layout in .fkp text (origin cells). A medium pole powers the 7x7
+tiles around it (supply 3.5) and wires to poles up to 9 tiles away. :func:`audit` re-checks every
+result from scratch, without the module's own geometry: from the game positions the catalog's
+boundary gives (``centre_of``).
 """
 import inspect
 import math
@@ -25,7 +26,7 @@ def L(text, size=None, name="t"):
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     owners = sorted({l.split()[1].rsplit("/", 1)[0] for l in lines if l.startswith("e ")}
                     - {"power"})
-    head = [f"fkp 1 factory {name}"] + ([f"size {size}"] if size else [])
+    head = [f"fkp 2 factory {name}"] + ([f"size {size}"] if size else [])
     head += [f"inst {o} Literal at 0,0 rot 0 sig -" for o in owners if not o.startswith("~")]
     return fkp.loads("\n".join(head + lines) + "\n")
 
@@ -35,25 +36,27 @@ def audit(lay, poles, keep_out=(), wires=True):
     stands on free tiles inside the frame and carries no net. ``wires=False`` skips the wiring."""
     taken = set()
     for e in lay.entities.values():
-        taken |= CAT.tiles(e.name, e.x, e.y, e.dir)
+        taken |= lay.cells(CAT, e)
     keep_out = set(keep_out)
     for p in poles:
-        tiles = CAT.tiles(p.name, p.x, p.y)
+        tiles = lay.cells(CAT, p)
         assert not tiles & taken, f"{p.key} stands on an entity"
         assert not tiles & keep_out, f"{p.key} stands on keep-out"
         if lay.size:
             assert all(0 <= x < lay.size[0] and 0 <= y < lay.size[1] for x, y in tiles), p.key
-        assert p.net is None and p.attrs == {} and p.dir is None, p.key
+        assert p.net is None and p.attrs == {} and lay.dir(p) is None, p.key
         taken |= tiles
     every = [e for e in lay.entities.values() if CAT.kind(e.name) == "electric-pole"] + list(poles)
+    at = {id(p): CAT.centre_of(p.name, lay.xy(p)) for p in every}
     # A supply square has whole-tile edges: it powers an entity that shares a tile with it.
     area = []
     for p in every:
         s = CAT.pole_supply(p.name)
-        area.append({(x, y) for x in range(math.floor(p.x - s), math.ceil(p.x + s))
-                     for y in range(math.floor(p.y - s), math.ceil(p.y + s))})
+        px, py = at[id(p)]
+        area.append({(x, y) for x in range(math.floor(px - s), math.ceil(px + s))
+                     for y in range(math.floor(py - s), math.ceil(py + s))})
     unpowered = sorted(k for k, e in lay.entities.items() if CAT.is_electric(e.name)
-                       and not any(CAT.tiles(e.name, e.x, e.y, e.dir) & a for a in area))
+                       and not any(lay.cells(CAT, e) & a for a in area))
     if not wires:
         return unpowered
     seen, groups = set(), 0
@@ -67,40 +70,41 @@ def audit(lay, poles, keep_out=(), wires=True):
             a = every[todo.pop()]
             for j, b in enumerate(every):
                 reach = min(CAT.pole_reach(a.name), CAT.pole_reach(b.name))
-                if j not in seen and math.hypot(a.x - b.x, a.y - b.y) <= reach + 1e-9:
+                (ax, ay), (bx, by) = at[id(a)], at[id(b)]
+                if j not in seen and math.hypot(ax - bx, ay - by) <= reach + 1e-9:
                     seen.add(j)
                     todo.append(j)
     return unpowered, groups
 
 
 ROW = """
-    e r/i0 fast-inserter 1.5,1.5 N net=a
-    e r/i1 fast-inserter 4.5,1.5 N net=a
-    e r/i2 fast-inserter 7.5,1.5 N net=a
-    e r/i3 fast-inserter 10.5,1.5 N net=a
-    e r/m0 assembling-machine-1 1.5,3.5 recipe=iron-gear-wheel
-    e r/m1 assembling-machine-1 4.5,3.5 recipe=iron-gear-wheel
-    e r/m2 assembling-machine-1 7.5,3.5 recipe=iron-gear-wheel
-    e r/m3 assembling-machine-1 10.5,3.5 recipe=iron-gear-wheel
-    e r/o0 fast-inserter 1.5,5.5 N net=g
-    e r/o1 fast-inserter 4.5,5.5 N net=g
-    e r/o2 fast-inserter 7.5,5.5 N net=g
-    e r/o3 fast-inserter 10.5,5.5 N net=g
-""" + "".join(f"e r/a{x} transport-belt {x}.5,0.5 E net=a\n" for x in range(12)) \
-    + "".join(f"e r/g{x} transport-belt {x}.5,6.5 W net=g\n" for x in range(12))
+    e r/i0 fast-inserter 1,1 N net=a
+    e r/i1 fast-inserter 4,1 N net=a
+    e r/i2 fast-inserter 7,1 N net=a
+    e r/i3 fast-inserter 10,1 N net=a
+    e r/m0 assembling-machine-1 1,3 recipe=iron-gear-wheel
+    e r/m1 assembling-machine-1 4,3 recipe=iron-gear-wheel
+    e r/m2 assembling-machine-1 7,3 recipe=iron-gear-wheel
+    e r/m3 assembling-machine-1 10,3 recipe=iron-gear-wheel
+    e r/o0 fast-inserter 1,5 N net=g
+    e r/o1 fast-inserter 4,5 N net=g
+    e r/o2 fast-inserter 7,5 N net=g
+    e r/o3 fast-inserter 10,5 N net=g
+""" + "".join(f"e r/a{x} transport-belt {x},0 E net=a\n" for x in range(12)) \
+    + "".join(f"e r/g{x} transport-belt {x},6 W net=g\n" for x in range(12))
 
 # Two assemblers 29 tiles apart in a strip three tiles high: their poles are 23 apart.
 GAP = """
-    e m/a assembling-machine-1 1.5,1.5 recipe=iron-gear-wheel
-    e m/b assembling-machine-1 30.5,1.5 recipe=iron-gear-wheel"""
+    e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel
+    e m/b assembling-machine-1 30,1 recipe=iron-gear-wheel"""
 
 
 class CoverTest(unittest.TestCase):
     def test_single_machine(self):
-        lay = L("e m/a assembling-machine-1 1.5,1.5 recipe=iron-gear-wheel", "6x6")
+        lay = L("e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel", "6x6")
         poles, rep = cover_power(lay, CAT)
-        self.assertEqual([(p.key, p.name, p.x, p.y) for p in poles],
-                         [("power/p0", MEDIUM, 3.5, 0.5)])       # the most, then north, then west
+        self.assertEqual([(p.key, p.name) + lay.xy(p) for p in poles],
+                         [("power/p0", MEDIUM, 3, 0)])           # the most, then north, then west
         self.assertEqual((rep.poles, rep.total, rep.covered, rep.components, rep.uncovered),
                          (["power/p0"], 1, 1, 1, []))
         self.assertEqual((rep.bridges, rep.pruned, rep.existing, rep.checks), (0, 0, 0, []))
@@ -114,13 +118,15 @@ class CoverTest(unittest.TestCase):
         # stand and adds one only where the new machine has none (it used to re-lay all of them)
         lay = L(ROW, "12x7")
         first, _rep = cover_power(lay, CAT)
-        grown = L(ROW + "e r/m4 assembling-machine-1 13.5,3.5 recipe=iron-gear-wheel\n", "16x7")
+        grown = L(ROW + "e r/m4 assembling-machine-1 13,3 recipe=iron-gear-wheel\n", "16x7")
+        # the committed poles, brought into the new layout's node
+        first = [grown.entity(p.key, p.name, *lay.xy(p), attrs=dict(p.attrs)) for p in first]
         poles, rep = cover_power(grown, CAT, pinned=first)
-        kept = {(p.key, p.x, p.y) for p in first}
-        self.assertTrue(kept <= {(p.key, p.x, p.y) for p in poles})
+        kept = {(p.key,) + grown.xy(p) for p in first}
+        self.assertTrue(kept <= {(p.key,) + grown.xy(p) for p in poles})
         self.assertEqual(rep.pinned, len(first))
         self.assertEqual(audit(grown, poles), ([], 1))
-        new = [p for p in poles if (p.key, p.x, p.y) not in kept]
+        new = [p for p in poles if (p.key,) + grown.xy(p) not in kept]
         self.assertTrue(all(int(p.key.rsplit("p", 1)[1]) >= len(first) for p in new))
         self.assertIn(f"{len(first)} kept where they stand", rep.summary())
 
@@ -137,30 +143,31 @@ class CoverTest(unittest.TestCase):
         self.assertNotIn("standing", repr(inspect.signature(cover_power)))
 
     def test_a_pinned_pole_under_a_new_entity_goes(self):
-        lay = L("e m/a assembling-machine-1 1.5,1.5 recipe=iron-gear-wheel", "6x6")
-        first, _rep = cover_power(lay, CAT)                       # power/p0 at 3.5,0.5
-        moved = L("e m/a assembling-machine-1 1.5,1.5 recipe=iron-gear-wheel\n"
-                  "e m/c wooden-chest 3.5,0.5", "6x6")
+        lay = L("e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel", "6x6")
+        first, _rep = cover_power(lay, CAT)                       # power/p0 at 3,0
+        moved = L("e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel\n"
+                  "e m/c wooden-chest 3,0", "6x6")
+        first = [moved.entity(p.key, p.name, *lay.xy(p)) for p in first]
         poles, rep = cover_power(moved, CAT, pinned=first)
         self.assertEqual(rep.pinned, 0)
-        self.assertNotIn((3.5, 0.5), {(p.x, p.y) for p in poles})
+        self.assertNotIn((3, 0), {moved.xy(p) for p in poles})
         self.assertEqual(audit(moved, poles), ([], 1))
 
     def test_a_pinned_pole_that_powers_nothing_goes(self):
-        far = [fkp.Entity("power/p0", MEDIUM, 3.5, 0.5), fkp.Entity("power/p1", MEDIUM, 20.5, 0.5)]
-        lay = L("e m/a assembling-machine-1 1.5,1.5 recipe=iron-gear-wheel", "24x6")
+        lay = L("e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel", "24x6")
+        far = [lay.entity("power/p0", MEDIUM, 3, 0), lay.entity("power/p1", MEDIUM, 20, 0)]
         poles, rep = cover_power(lay, CAT, pinned=far)
-        self.assertEqual([(p.key, p.x, p.y) for p in poles], [("power/p0", 3.5, 0.5)])
+        self.assertEqual([(p.key,) + lay.xy(p) for p in poles], [("power/p0", 3, 0)])
         self.assertEqual((rep.pinned, rep.pruned), (1, 2))        # p1, and the bridge laid to it
 
     def test_apply_adds_the_poles_and_the_record(self):
-        lay = L("e m/a assembling-machine-1 1.5,1.5 recipe=iron-gear-wheel", "6x6")
+        lay = L("e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel", "6x6")
         out = apply_cover(lay, CAT)
         self.assertEqual(fkp.dumps(out, CAT), (
-            "fkp 1 factory t\nsize 6x6\ninst m Literal at 0,0 rot 0 sig -\n"
+            "fkp 2 factory t\nsize 6x6\ninst m Literal at 0,0 rot 0 sig -\n"
             "cover power power pole=medium-electric-pole\n"
-            "e m/a assembling-machine-1 1.5,1.5 recipe=iron-gear-wheel\n"
-            "e power/p0 medium-electric-pole 3.5,0.5\n"))
+            "e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel\n"
+            "e power/p0 medium-electric-pole 3,0\n"))
         self.assertNotIn("power/p0", lay.entities)                # the input is left alone
         self.assertEqual(lay.covers, {})
 
@@ -170,11 +177,11 @@ class CoverTest(unittest.TestCase):
         # Rows 0, 2-4 and 6 are full; the inserter rows each need two poles of their own.
         self.assertEqual((len(poles), rep.total, rep.covered, rep.components), (4, 12, 12, 1))
         self.assertEqual(audit(lay, poles), ([], 1))
-        self.assertEqual({p.y for p in poles}, {1.5, 5.5})
+        self.assertEqual({lay.xy(p)[1] for p in poles}, {1, 5})
         self.assertEqual(fkp.invariants(apply_cover(lay, CAT), CAT), [])
 
     def test_every_pole_prototype(self):
-        lay = L("e m/a assembling-machine-1 4.5,4.5 recipe=iron-gear-wheel", "10x10")
+        lay = L("e m/a assembling-machine-1 4,4 recipe=iron-gear-wheel", "10x10")
         for pole in ("small-electric-pole", MEDIUM, "big-electric-pole", "substation"):
             with self.subTest(pole=pole):
                 poles, rep = cover_power(lay, CAT, pole=pole)
@@ -189,8 +196,8 @@ class CoverTest(unittest.TestCase):
         self.assertEqual((len(poles), rep.bridges, rep.covered, rep.components), (4, 2, 2, 1))
         self.assertEqual(audit(lay, poles), ([], 1))
         self.assertEqual(rep.checks, [])
-        xs = sorted(p.x for p in poles)
-        self.assertEqual((xs[0], xs[-1]), (3.5, 26.5))
+        xs = sorted(lay.xy(p)[0] for p in poles)
+        self.assertEqual((xs[0], xs[-1]), (3, 26))
         self.assertTrue(all(b - a <= 9 for a, b in zip(xs, xs[1:])))
 
     def test_a_gap_nothing_can_bridge_is_reported(self):
@@ -207,10 +214,10 @@ class CoverTest(unittest.TestCase):
         self.assertEqual(fkp.invariants(apply_cover(lay, CAT, keep_out=wall), CAT), [])
 
     def test_an_entity_with_every_nearby_tile_taken_is_reported(self):
-        ring = "\n".join(f"e b/b{k} transport-belt {x + 0.5},{y + 0.5} E net=a"
+        ring = "\n".join(f"e b/b{k} transport-belt {x},{y} E net=a"
                          for k, (x, y) in enumerate((x, y) for y in range(3) for x in range(3)
                                                     if (x, y) != (1, 1)))
-        lay = L(ring + "\ne i/x fast-inserter 1.5,1.5 N net=a", "3x3")
+        lay = L(ring + "\ne i/x fast-inserter 1,1 N net=a", "3x3")
         poles, rep = cover_power(lay, CAT)
         self.assertEqual((poles, rep.total, rep.covered, rep.components), ([], 1, 0, 0))
         reason = ("all 49 spots a medium-electric-pole could power it from are taken: 9 on "
@@ -221,8 +228,8 @@ class CoverTest(unittest.TestCase):
 
     def test_keep_out_blocks_like_an_entity(self):
         lay = L("""
-            e i/x fast-inserter 0.5,0.5 N net=a
-            e m/a assembling-machine-1 20.5,1.5 recipe=iron-gear-wheel""")       # no frame
+            e i/x fast-inserter 0,0 N net=a
+            e m/a assembling-machine-1 20,1 recipe=iron-gear-wheel""")       # no frame
         near = [(x, y) for x in range(-3, 4) for y in range(-3, 4) if (x, y) != (0, 0)]
         poles, rep = cover_power(lay, CAT, keep_out=near)
         self.assertEqual((len(poles), rep.total, rep.covered), (1, 2, 1))
@@ -233,10 +240,10 @@ class CoverTest(unittest.TestCase):
     def test_a_pick_later_poles_make_redundant_is_pruned(self):
         # Greedy takes x=6 first (four inserters), then x=1 and x=10 for the ends, which power
         # those four as well and wire to each other (9 apart): x=6 goes again.
-        lay = L("\n".join(f"e i/x{x} fast-inserter {x}.5,0.5 N net=a" for x in (0, 3, 4, 8, 9, 12)),
+        lay = L("\n".join(f"e i/x{x} fast-inserter {x},0 N net=a" for x in (0, 3, 4, 8, 9, 12)),
                 "13x1")
         poles, rep = cover_power(lay, CAT)
-        self.assertEqual([(p.x, p.y) for p in poles], [(1.5, 0.5), (10.5, 0.5)])
+        self.assertEqual([lay.xy(p) for p in poles], [(1, 0), (10, 0)])
         self.assertEqual((rep.pruned, rep.covered, rep.components), (1, 6, 1))
         self.assertEqual(audit(lay, poles), ([], 1))
 
@@ -251,14 +258,15 @@ class UnitsTest(unittest.TestCase):
             for line in ROW.strip().splitlines():
                 _e, key, name, pos, *rest = line.split()
                 x, y = pos.split(",")
-                text += f"e u{k}/{key} {name} {float(x) + dx},{y} {' '.join(rest)}\n"
+                text += f"e u{k}/{key} {name} {int(x) + dx},{y} {' '.join(rest)}\n"
         lay = L(text, "52x7")
-        units = [(f"u{k}", (dx, 0, dx + 12, 7), ("Row", 0)) for k, dx in enumerate((0, 20, 40))]
+        units = [(f"u{k}", (dx, 0, dx + 11, 6), ("Row", 0)) for k, dx in enumerate((0, 20, 40))]
         poles, rep = cover_power_units(lay, CAT, units)
         self.assertEqual(rep.units, (1, 2))
         self.assertEqual(audit(lay, poles), ([], 1))
         self.assertEqual((rep.covered, rep.total, rep.components), (36, 36, 1))
-        inside = [sorted((p.x - dx, p.y) for p in poles if dx <= p.x < dx + 12)
+        inside = [sorted((lay.xy(p)[0] - dx, lay.xy(p)[1]) for p in poles
+                         if dx <= lay.xy(p)[0] < dx + 12)
                   for dx in (0, 20, 40)]
         self.assertEqual(inside[0], inside[1])
         self.assertEqual(inside[1], inside[2])
@@ -272,15 +280,14 @@ class UnitsTest(unittest.TestCase):
                 _e, key, name, pos, *rest = line.split()
                 x, y = pos.split(",")
                 more = " dnp=1" if k in dnp_units else ""
-                text += f"e u{k}/{key} {name} {float(x) + dx},{y} {' '.join(rest)}{more}\n"
-        units = [(f"u{k}", (dx, 0, dx + 12, 7), ("Row", 0)) for k, dx in enumerate((0, 20, 40))]
+                text += f"e u{k}/{key} {name} {int(x) + dx},{y} {' '.join(rest)}{more}\n"
+        units = [(f"u{k}", (dx, 0, dx + 11, 6), ("Row", 0)) for k, dx in enumerate((0, 20, 40))]
         return L(text, "52x7"), units
 
     def _built_grid(self, lay, poles, dnp_units):
         # what stands in the game: the built entities and the built poles only
-        built = fkp.loads(fkp.dumps(lay))
-        built.entities = {k: e for k, e in lay.entities.items()
-                          if int(k[1]) not in dnp_units}
+        built = lay.copy(entities={k: e for k, e in lay.entities.items()
+                                   if int(k[1]) not in dnp_units})
         return audit(built, [p for p in poles if not p.attrs.get("dnp")])
 
     def test_a_twin_with_other_cells_built_is_not_alike(self):
@@ -293,7 +300,8 @@ class UnitsTest(unittest.TestCase):
             poles, rep = cover_power_units(lay, CAT, units)
             self.assertEqual(rep.units, (2, 1), dnp)
             for k, dx in enumerate((0, 20, 40)):
-                inside = [p for p in poles if dx <= p.x < dx + 12 and 0 <= p.y < 7]
+                inside = [p for p in poles if dx <= lay.xy(p)[0] < dx + 12
+                          and 0 <= lay.xy(p)[1] < 7]
                 marks = {bool(p.attrs.get("dnp")) for p in inside}
                 if k in dnp:
                     self.assertIn(True, marks, (dnp, k))
@@ -309,11 +317,11 @@ class UnitsTest(unittest.TestCase):
         # now it is a `no-pole-spot` line naming the entity and the frame, the last pass still
         # powers it from outside, and a twin cell gets the line too
         from fkcore.cover import cover_power_units
-        text = ("e c0/b beacon 1.5,1.5\n"
-                "e c1/b beacon 11.5,1.5\n"
-                "e m/a assembling-machine-1 6.5,6.5 recipe=iron-gear-wheel\n")
+        text = ("e c0/b beacon 1,1\n"
+                "e c1/b beacon 11,1\n"
+                "e m/a assembling-machine-1 6,6 recipe=iron-gear-wheel\n")
         lay = L(text, "20x10")
-        units = [("c0", (0, 0, 3, 3), ("Cell", 0)), ("c1", (10, 0, 13, 3), ("Cell", 0))]
+        units = [("c0", (0, 0, 2, 2), ("Cell", 0)), ("c1", (10, 0, 12, 2), ("Cell", 0))]
         poles, rep = cover_power_units(lay, CAT, units)
         self.assertEqual(rep.units, (1, 1))
         spots = [c for c in rep.checks if c.code == "no-pole-spot"]
@@ -330,11 +338,11 @@ class UnitsTest(unittest.TestCase):
 class ExistingPolesTest(unittest.TestCase):
     def test_existing_poles_power_and_anchor_the_grid(self):
         lay = L("""
-            e lit/m assembling-machine-1 1.5,1.5 recipe=iron-gear-wheel
-            e lit/p0 medium-electric-pole 3.5,0.5
-            e m/b assembling-machine-1 20.5,1.5 recipe=iron-gear-wheel""", "23x3")
+            e lit/m assembling-machine-1 1,1 recipe=iron-gear-wheel
+            e lit/p0 medium-electric-pole 3,0
+            e m/b assembling-machine-1 20,1 recipe=iron-gear-wheel""", "23x3")
         poles, rep = cover_power(lay, CAT)
-        # m/b's pole stands as near lit/p0 as it can (16.5, 13 tiles off); one pole bridges.
+        # m/b's pole stands as near lit/p0 as it can (16, 13 tiles off); one pole bridges.
         self.assertEqual((len(poles), rep.bridges, rep.existing), (2, 1, 1))
         self.assertEqual((rep.covered, rep.components), (2, 1))
         self.assertEqual(audit(lay, poles), ([], 1))
@@ -343,24 +351,26 @@ class ExistingPolesTest(unittest.TestCase):
 
     def test_a_rerun_replaces_its_own_poles_and_keeps_the_rest(self):
         lay = L("""
-            e m/a assembling-machine-1 1.5,1.5 recipe=iron-gear-wheel
-            e m/b assembling-machine-1 1.5,8.5 recipe=iron-gear-wheel
-            e power/p0 medium-electric-pole 9.5,9.5
-            e power/tie small-electric-pole 4.5,8.5""", "12x12")
+            e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel
+            e m/b assembling-machine-1 1,8 recipe=iron-gear-wheel
+            e power/p0 medium-electric-pole 9,9
+            e power/tie small-electric-pole 4,8""", "12x12")
         lay.covers["power"] = fkp.Cover("power", "power", {"pole": "small-electric-pole"})
         out = apply_cover(lay, CAT)
         self.assertEqual(fkp.invariants(out, CAT), [])
         self.assertEqual(out.covers["power"].params, {"pole": MEDIUM})
         self.assertIn("power/tie", out.entities)                   # hand-placed: a wire node
-        self.assertNotEqual((out.entities["power/p0"].x, out.entities["power/p0"].y), (9.5, 9.5))
-        self.assertEqual(audit(L("""
-            e m/a assembling-machine-1 1.5,1.5 recipe=iron-gear-wheel
-            e m/b assembling-machine-1 1.5,8.5 recipe=iron-gear-wheel"""),
-            [e for e in out.entities.values() if e.owner == "power"]), ([], 1))
+        self.assertNotEqual(out.xy(out.entities["power/p0"]), (9, 9))
+        bare = L("""
+            e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel
+            e m/b assembling-machine-1 1,8 recipe=iron-gear-wheel""")
+        self.assertEqual(audit(bare, [bare.entity(e.key, e.name, *out.xy(e), attrs=e.attrs)
+                                      for e in out.entities.values() if e.owner == "power"]),
+                         ([], 1))
         self.assertEqual(fkp.dumps(apply_cover(out, CAT)), fkp.dumps(out))     # idempotent
 
     def test_bad_arguments_raise(self):
-        lay = L("e m/a assembling-machine-1 1.5,1.5 recipe=iron-gear-wheel")
+        lay = L("e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel")
         with self.assertRaises(ValueError):
             cover_power(lay, CAT, pole="assembling-machine-1")
         with self.assertRaises(ValueError):
@@ -379,7 +389,7 @@ class DeterminismTest(unittest.TestCase):
         keys = list(lay.entities)
         random.Random(7).shuffle(keys)
         shuffled = fkp.Layout(lay.level, lay.name, lay.size, dict(lay.insts), dict(lay.covers),
-                              entities={k: lay.entities[k] for k in keys})
+                              entities={k: lay.entities[k] for k in keys}, node=lay.node)
         self.assertEqual(cover_power(shuffled, CAT)[0], first)    # whatever the entity order
         self.assertEqual(fkp.dumps(apply_cover(shuffled, CAT)), fkp.dumps(apply_cover(lay, CAT)))
 
@@ -396,8 +406,8 @@ class ElectricTest(unittest.TestCase):
 
     def test_a_pumpjack_and_an_electric_furnace_get_power(self):
         lay = L("""
-            e o/j pumpjack 1.5,1.5 N
-            e s/f electric-furnace 12.5,1.5 recipe=iron-plate
+            e o/j pumpjack 1,1 N
+            e s/f electric-furnace 12,1 recipe=iron-plate
             e s/g stone-furnace 20,1 recipe=iron-plate""", "22x3")
         poles, rep = cover_power(lay, CAT)
         self.assertEqual((rep.total, rep.covered, rep.components), (2, 2, 1))
@@ -429,11 +439,11 @@ class RedgreenTest(unittest.TestCase):
         self.assertEqual(self.rep.uncovered, [("iron_mine/m2", reason), ("iron_mine/m3", reason)])
         self.assertEqual([c.code for c in self.rep.checks], ["NO_POWER", "NO_POWER"])
         free = [(x, y) for x in range(46) for y in range(43)]
-        everywhere = [fkp.Entity(f"x/{x}_{y}", MEDIUM, x + 0.5, y + 0.5) for x, y in free]
+        everywhere = [self.lay.entity(f"x/{x}_{y}", MEDIUM, x, y) for x, y in free]
         taken = set()
         for e in self.lay.entities.values():
-            taken |= fkp.tiles_of(CAT, e)
-        everywhere = [p for p in everywhere if (int(p.x), int(p.y)) not in taken]
+            taken |= self.lay.cells(CAT, e)
+        everywhere = [p for p in everywhere if self.lay.xy(p) not in taken]
         self.assertEqual(audit(self.lay, everywhere, wires=False),
                          [k for k, _r in self.rep.uncovered])
 

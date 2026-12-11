@@ -365,15 +365,15 @@ class SingleMachineTest(unittest.TestCase):
            "net a: src -> gm\nnet b: gm -> box\n")
 
     def build(self, extra):
-        from fkcore import expand, lang, lanes, route, steps
+        from fkcore import expand, lang, steps
         from fkcore.elaborate import elaborate
         f = lang.parse(self.SRC.format(x=extra), "t.fk")
         flat = elaborate(f, dict(f.modules), CAT, "t")
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = steps.route(flat, lay, CAT)
         got = steps.hands({"t": r.layout}, {"t": flat}, CAT, mode="minimize")
         lay = got.layouts["t"]
-        g = lanes.build(lay, CAT).graph
+        g = steps.lane_graph(lay, CAT).graph
         own = {k for k, e in lay.entities.items() if e.owner == "gm"}
         at = {k for k, n in g.nodes.items() if n.kind == "inserter" and own & (
             {d for d, _v in g.succ.get(k, ())} | {a for a, o in g.succ.items()

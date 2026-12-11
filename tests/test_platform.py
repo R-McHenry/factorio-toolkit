@@ -27,38 +27,38 @@ def found(*rows, standing=None):
 
 class FoundationTest(unittest.TestCase):
     def test_no_hub_is_no_platform(self):
-        rows = [Row("p", "solar-panel", 1.5, 1.5)]
+        rows = [Row("p", "solar-panel", 1, 1)]
         self.assertFalse(platform.is_platform(rows))
         self.assertIsNone(platform.foundation(rows, CAT))
 
     def test_the_hubs_pack_stands_and_a_tile_goes_under_every_entity(self):
-        f = found(Row("p", "solar-panel", 6.5, 0.5))         # tiles 5..7, touching the pack
+        f = found(Row("p", "solar-panel", 6, 0))             # tiles 5..7, touching the pack
         self.assertEqual(len(f.standing), 100)
         self.assertEqual(f.new, {(x, y) for x in (5, 6, 7) for y in (-1, 0, 1)})
         self.assertEqual(f.problems, [])
         self.assertIn("109 tiles: 100 stand, 9 to lay", f.summary())
 
     def test_a_collectors_mouth_stays_empty(self):
-        # facing east at 6.5,0.5: its box is 5..7; the two back columns get foundation, its front
+        # facing east at 6,0: its box is 5..7; the two back columns get foundation, its front
         # column and three beyond stay space
-        f = found(Row("c", "asteroid-collector", 6.5, 0.5, 4))
+        f = found(Row("c", "asteroid-collector", 6, 0, 4))
         self.assertEqual(f.new, {(x, y) for x in (5, 6) for y in (-1, 0, 1)})
         self.assertEqual(set(f.mouth), {(x, y) for x in (7, 8, 9, 10) for y in (-1, 0, 1)})
         self.assertEqual(f.problems, [])
-        west = found(Row("c", "asteroid-collector", -7.5, 0.5, 12))      # box -9..-7
+        west = found(Row("c", "asteroid-collector", -8, 0, 12))      # box -9..-7
         self.assertEqual(west.new, {(x, y) for x in (-8, -7) for y in (-1, 0, 1)})
         self.assertEqual(min(x for x, _ in west.mouth), -12)
 
     def test_foundation_in_a_mouth_is_said(self):
-        f = found(Row("c", "asteroid-collector", 6.5, 0.5, 4),
-                  Row("belt", "transport-belt", 9.5, 0.5))
+        f = found(Row("c", "asteroid-collector", 6, 0, 4),
+                  Row("belt", "transport-belt", 9, 0))
         (code, where, msg), = [p for p in f.problems if p[0] == "platform-mouth"]
         self.assertEqual(where, "c")
         self.assertIn("hold belt (first 9,0)", msg)
 
     def test_an_enclosed_empty_tile_is_filled(self):
         # a ring of belts round 7,0 beside the pack: the tile in the middle is closed in
-        ring = [Row(f"b{i}", "transport-belt", x + 0.5, y + 0.5) for i, (x, y) in enumerate(
+        ring = [Row(f"b{i}", "transport-belt", x, y) for i, (x, y) in enumerate(
             [(5, -1), (6, -1), (7, -1), (8, -1), (8, 0), (8, 1), (7, 1), (6, 1), (5, 1), (5, 0),
              (6, 0)])]
         f = found(*ring)
@@ -70,8 +70,8 @@ class FoundationTest(unittest.TestCase):
     def test_a_closed_in_mouth_is_said_not_filled(self):
         # the collector faces east; a wall of belts closes its mouth in on every side
         wall = [(x, y) for x in range(7, 12) for y in (-2, 2)] + [(11, y) for y in (-1, 0, 1)]
-        f = found(Row("c", "asteroid-collector", 6.5, 0.5, 4),
-                  *[Row(f"w{i}", "transport-belt", x + 0.5, y + 0.5)
+        f = found(Row("c", "asteroid-collector", 6, 0, 4),
+                  *[Row(f"w{i}", "transport-belt", x, y)
                     for i, (x, y) in enumerate(wall)])
         self.assertEqual(f.fills, [])
         (code, where, msg), = [p for p in f.problems if p[0] == "platform-mouth"]
@@ -79,28 +79,28 @@ class FoundationTest(unittest.TestCase):
         self.assertNotIn((8, 0), f.tiles)
 
     def test_an_island_is_named_with_its_entity_and_its_gap(self):
-        f = found(Row("near", "solar-panel", 6.5, 0.5), Row("far", "solar-panel", 12.5, 0.5))
+        f = found(Row("near", "solar-panel", 6, 0), Row("far", "solar-panel", 12, 0))
         self.assertEqual([i[0] for i in f.islands], ["far"])
         (code, where, msg), = f.problems
         self.assertEqual((code, where), ("platform-island", "far"))
-        self.assertIn("solar-panel at 12.5,0.5", msg)
+        self.assertIn("solar-panel at 12,0", msg)
         self.assertIn("3 empty tiles from 7,", msg)          # near's tiles end at 7, far's start at 11
         self.assertIn("stay ghosts", msg)
 
     def test_tiles_join_by_their_sides_not_their_corners(self):
-        f = found(Row("b", "transport-belt", 5.5, 5.5))      # corner to corner with the pack's 4,4
+        f = found(Row("b", "transport-belt", 5, 5))          # corner to corner with the pack's 4,4
         self.assertEqual([i[0] for i in f.islands], ["b"])
-        self.assertEqual(found(Row("b", "transport-belt", 5.5, 4.5)).islands, [])
+        self.assertEqual(found(Row("b", "transport-belt", 5, 4)).islands, [])
 
     def test_what_stands_in_the_game_is_what_stands(self):
         pack = {(x, y) for x in range(-5, 5) for y in range(-5, 5)}
         bridge = {(x, 0) for x in range(5, 11)}
-        f = found(Row("far", "solar-panel", 12.5, 0.5), standing=pack | bridge)
+        f = found(Row("far", "solar-panel", 12, 0), standing=pack | bridge)
         self.assertEqual(f.islands, [])
         self.assertEqual(len(f.new), 9)
 
     def test_a_part_never_built_takes_no_foundation(self):
-        f = found(Row("far", "solar-panel", 12.5, 0.5, 0, {"dnp": 1}))
+        f = found(Row("far", "solar-panel", 12, 0, 0, {"dnp": 1}))
         self.assertEqual((f.new, f.problems), (set(), []))
 
     def test_rows_of_a_paste_read_the_same(self):
@@ -108,6 +108,17 @@ class FoundationTest(unittest.TestCase):
                 {"src": "x/c", "name": "asteroid-collector", "x": 6.5, "y": 0.5, "direction": 4}]
         self.assertTrue(platform.is_platform(rows))
         self.assertEqual(len(platform.foundation(rows, CAT).new), 6)
+
+    def test_a_layouts_entities_read_by_their_cells(self):
+        lay = fkp.Layout("factory", "plat")
+        lay.put("hub/c0", "space-platform-hub", 0, 0)
+        lay.put("c/m0", "asteroid-collector", 6, 0, 4)
+        lay.put("p/m0", "pump", 5, 3, 8, {"net": "x"})          # 1x2 facing south: 5,3..5,4
+        f = platform.foundation(lay.entities.values(), CAT)
+        self.assertEqual(f.hub, (0, 0))
+        self.assertEqual(f.under[(5, 3)], "p/m0")
+        self.assertEqual(f.under[(5, 4)], "p/m0")
+        self.assertNotIn((5, 2), f.under)
 
 
 SRC = """hub = Chest<plain, hold, chest=space-platform-hub> @(14, 14)
@@ -143,7 +154,7 @@ class ReportTest(unittest.TestCase):
     def test_the_island_is_loud_and_named(self):
         self.assertIn("!! PLATFORM ISLAND: 1 entity of t", self.report)
         line = [ln for ln in self.report.splitlines() if "platform-island t far/" in ln][0]
-        self.assertIn("solar-panel at 23.5,11.5", line)
+        self.assertIn("solar-panel at 23,11", line)
         self.assertIn("3 empty tiles", line)
         self.assertNotIn("platform-island t near", self.report)
         self.assertIn("platform-island 1", self.report)
@@ -232,7 +243,7 @@ class PlatformPasteTest(unittest.TestCase):
         self.assertIn("sim: foundation on platform-1 (probe): foundation 118 tiles: 100 stand, "
                       "18 to lay", lines[0])
         self.assertIn("18 new tile ghosts, 18 open on the surface", lines[0])
-        self.assertTrue(lines[1].startswith("  !! platform-island far/m0: solar-panel at 12.5,0.5"))
+        self.assertTrue(lines[1].startswith("  !! platform-island far/m0: solar-panel at 12,0"))
         self.assertEqual(len(lines), 2)
         self.assertIn("space-platform-foundation", r.sent[-1])
 

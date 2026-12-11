@@ -36,7 +36,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-from fkcore import connect, expand, lang, maxflow, route        # noqa: E402
+from fkcore import cells, connect, expand, lang, steps           # noqa: E402
 from fkcore.catalog import Catalog                               # noqa: E402
 from fkcore.elaborate import elaborate                           # noqa: E402
 from fkcore.steiner import COSTS                                 # noqa: E402
@@ -84,20 +84,21 @@ def source(rates, consumers, gap=GAP):
 
 
 def build(name, cat, gap=GAP):
-    """(flat, layout, bounds, blocked tiles, midline x) of a case."""
+    """(flat, layout, bounds, blocked tiles, midline x) of a case. ``bounds`` is a box, its
+    first and last cells."""
     rates, consumers, wall = spec(name)
     f = lang.parse(source(rates, consumers, gap), f"{name}.fk")
     flat = elaborate(f, dict(f.modules), cat, name)
     lay, _notes = expand.expand_factory(flat, cat)
     height = max(len(rates), consumers) * SPACING
-    bounds = (-MARGIN, -MARGIN, gap + 1 + MARGIN, height + MARGIN)
+    bounds = (-MARGIN, -MARGIN, gap + MARGIN, height + MARGIN - 1)
     mid = gap // 2                     # the line between tile columns mid and mid + 1
     blocked = set()
     if wall:
         # a wall three tiles thick across the whole gap's height, with one free tile in the middle
         hole = (height // 2) - 1
         for x in (mid - 1, mid, mid + 1):
-            for y in range(bounds[1], bounds[3]):
+            for y in range(bounds[1], bounds[3] + 1):
                 if y != hole:
                     blocked.add((x, y))
     return flat, lay, bounds, blocked, mid
@@ -142,14 +143,14 @@ def measure(name, cat, gap=GAP, router="width"):
         raise ValueError(f"router is width or today, got {router!r}")
     flat, lay, bounds, blocked, mid = build(name, cat, gap)
     t0 = time.time()
-    r = route.route_layout(flat, lay, cat, bounds=bounds, blocked=sorted(blocked))
+    r = steps.route(flat, lay, cat, bounds=bounds, blocked=sorted(blocked))
     secs = time.time() - t0
     ends = {n: tuple(v) for n, v in connect.endpoints(flat).items()}      # every pair, not dealt
-    rep = connect.connect(r.layout, cat, ends)
+    rep = steps.connect_layout(r.layout, cat, ends)
     nr = rep.nets.get(NET)
     reach = bool(nr and nr.connected and not nr.leaks)
     mine = [e for e in r.layout.entities.values() if e.owner == f"~{NET}"]
-    flow = maxflow.of_net(flat, r.layout, cat, NET, lanes=True)
+    flow = steps.net_flow(flat, r.layout, cat, NET, lanes=True)
     keys = {e.key for e in mine}
     g = rep.graph
     waist = _crossing(g, keys, mid)
@@ -180,8 +181,7 @@ def rules(flat, layout, cat):
     """What the consumers get under the game's rules (``fkcore.routed``: a splitter splits
     evenly until an output backs up; a lane serves its first inserters first): the lab measures
     the same (``tools/hourglass_live.py``, 2.1.24)."""
-    from fkcore import routed
-    r = routed.solve(flat, layout, cat)
+    r = steps.routed_rates(flat, layout, cat)
     return sum(sum(r.res.delivered.get((k, ""), {}).values()) for k in flat.machines
                if k.startswith("c"))
 
@@ -191,17 +191,19 @@ def balancer_plan(n, x0, y0, layers=None):
     """A balancer of ``n`` belts heading east, belt k on row y0 + k (Rory, 2026-10-31): an input
     column at x0, then ``layers`` columns of splitters alternating by one, the first pairing belts
     (0, 1), (2, 3) ..., the next (1, 2), (3, 4) ..., then an output column. Default n - 1 layers.
+    A plan entity is its name, its origin cell (x, y) and its direction: a splitter heading
+    east over rows a and a + 1 has its origin on row a + 1.
     -> (plan entities, input tiles, output tiles)."""
     layers = n - 1 if layers is None else layers
 
     def belt(x, y):
-        return {"name": "transport-belt", "x": x + 0.5, "y": y + 0.5, "direction": 4}
+        return {"name": "transport-belt", "x": x, "y": y, "direction": 4}
 
     plan = [belt(x0, y0 + k) for k in range(n)]
     for j in range(layers):
         x, paired = x0 + 1 + j, set()
         for a in range(j % 2, n - 1, 2):
-            plan.append({"name": "splitter", "x": x + 0.5, "y": y0 + a + 1.0, "direction": 4})
+            plan.append({"name": "splitter", "x": x, "y": y0 + a + 1, "direction": 4})
             paired |= {a, a + 1}
         plan += [belt(x, y0 + k) for k in range(n) if k not in paired]
     xo = x0 + 1 + layers
@@ -237,14 +239,13 @@ def balancer_layers(n):
 def draw(m, cat):
     """The case as laid, in text: belts ^ > v <, splitters S, underground ends U (in) and u
     (out), inserters i, producers P, consumers C, the wall #, the midline : where it is free."""
-    from fkcore import fkp
     lay = m["layout"]
     _f, _l, bounds, blocked, mid = build(m["case"], cat)
     grid = {}
     for e in lay.entities.values():
-        for t in fkp.tiles_of(cat, e):
+        for t in lay.cells(cat, e):
             if e.name == "transport-belt":
-                c = "^>v<"[int(e.dir or 0) // 4]
+                c = "^>v<"[cells.quarters(lay.dir(e))]
             elif e.name == "underground-belt":
                 c = "U" if e.attrs.get("ug") == "in" else "u"
             elif e.name == "splitter":
@@ -257,10 +258,10 @@ def draw(m, cat):
                 c = "C"
             grid[t] = c
     rows = []
-    for y in range(bounds[1], bounds[3]):
+    for y in range(bounds[1], bounds[3] + 1):
         rows.append("".join(grid.get((x, y), "#" if (x, y) in blocked else
                                       ":" if x == mid else ".")
-                            for x in range(bounds[0], bounds[2])))
+                            for x in range(bounds[0], bounds[2] + 1)))
     return "\n".join(rows)
 
 
@@ -310,7 +311,9 @@ def main(argv=None):
                 for ln in m["lines"]:
                     print("  " + ln)
             if a.draw:
-                print(f"-- {name} ({m['router']}), the midline at x={build(name, cat)[4]}.5")
+                mid = build(name, cat)[4]
+                print(f"-- {name} ({m['router']}), the midline between columns {mid} and "
+                      f"{mid + 1}")
                 print(draw(m, cat))
     print(table(rows))
     return 0

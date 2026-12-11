@@ -3,6 +3,7 @@ import math
 import unittest
 
 from fkcore import arms as armsmod
+from fkcore import centres
 from fkcore import route
 from tests.test_stacks import CAT
 
@@ -57,6 +58,7 @@ class PairedPairs(unittest.TestCase):
         from tests.test_stacks import flat_of
         flat = flat_of(PAIR)
         lay, _ = expand.expand_factory(flat, CAT)
+        lay = centres.enter(lay, CAT)
         r = route.route_layout(flat, lay, CAT, costs={"carry": 3.0})
         self.assertEqual(r.failed, {})
 
@@ -135,6 +137,7 @@ class StraightNets(unittest.TestCase):
         from tests.test_stacks import flat_of, LINE
         flat = flat_of(LINE)
         lay, _ = expand.expand_factory(flat, CAT)
+        lay = centres.enter(lay, CAT)
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         line = next(ln for ln in r.lines if ln.startswith("routed    line/0/f"))

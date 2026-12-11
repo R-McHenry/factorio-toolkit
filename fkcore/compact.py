@@ -45,7 +45,6 @@ Stdlib only; the Lagrangian runs in the kernel when it has ``pull`` (fkroute 0.5
 from __future__ import annotations
 
 import json
-import math
 import os
 import re
 import shutil
@@ -54,7 +53,7 @@ import sys
 import time
 from dataclasses import dataclass, field
 
-from . import layout
+from . import cells, layout
 from .layout import Params, Spec, SpecInst
 
 __all__ = ["CParams", "Body", "Compaction", "bodies_of", "compaction", "squeeze", "write",
@@ -627,6 +626,16 @@ _COUNT = {"belts": ("transport-belt", "underground-belt", "splitter"),
           "beacons": ("beacon",), "roboports": ("roboport",)}
 
 
+def _centre2(cat, lay, e):
+    """An entity's centre in doubled integers: a rail's is its cell's corner (its position), a
+    prototype the catalog lacks reads as one cell."""
+    cell, d = lay.xy(e), lay.dir(e)
+    if cat.has_entity(e.name) and cat.is_rail(e.name):
+        return 2 * cell[0], 2 * cell[1]
+    size = cat.size(e.name) if cat.has_entity(e.name) else (1, 1)
+    return cells.centre2(cell, size, d)
+
+
 def measure(fkp_path, report_checks=None, timings=None):
     """The numbers of a built layout: entities, belts (every belt, underground end and splitter),
     poles, beacons, roboports, used tiles (entity footprints), the box round the top level's
@@ -644,15 +653,9 @@ def measure(fkp_path, report_checks=None, timings=None):
             if e.name.endswith(names):
                 out[key] += 1
         try:
-            w, h = cat.size(e.name)
-        except Exception:
-            w, h = 1, 1
-        if e.dir in (4, 12):
-            w, h = h, w
-        x0, y0 = math.floor(e.x - w / 2 + 1e-6), math.floor(e.y - h / 2 + 1e-6)
-        for yy in range(y0, y0 + max(1, int(h))):
-            for xx in range(x0, x0 + max(1, int(w))):
-                used.add((xx, yy))
+            used |= lay.cells(cat, e)
+        except Exception:            # a prototype the catalog lacks: its origin cell
+            used.add(lay.xy(e))
     out["used_tiles"] = len(used)
     box = None
     by_top = {}
@@ -664,13 +667,15 @@ def measure(fkp_path, report_checks=None, timings=None):
         ents = by_top.get(p, [])
         if not ents:
             continue
-        xs = [e.x for e in ents]
-        ys = [e.y for e in ents]
+        # the span of the entities' centres, in doubled integers (``cells.centre2``)
+        twice = [_centre2(cat, lay, e) for e in ents]
+        xs = [c[0] for c in twice]
+        ys = [c[1] for c in twice]
         b = (min(xs), min(ys), max(xs), max(ys))
         box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]),
                                      max(box[2], b[2]), max(box[3], b[3]))
     if box is not None:
-        out["module_box"] = f"{int(box[2] - box[0]) + 1}x{int(box[3] - box[1]) + 1}"
+        out["module_box"] = f"{(box[2] - box[0]) // 2 + 1}x{(box[3] - box[1]) // 2 + 1}"  # scan: doubled
     if report_checks and os.path.exists(report_checks):
         with open(report_checks, encoding="utf-8") as fh:
             text = fh.read()
@@ -795,7 +800,7 @@ def alone_build(path, module, dest, script=ALONE_SCRIPT):
         if code == 0 or os.path.exists(os.path.join(outd, "report_checks.txt")):
             break
         shutil.rmtree(outd, ignore_errors=True)
-    got = {"exit": code, "build_s": round(secs)}
+    got = {"exit": code, "build_s": round(secs)}  # scan: seconds
     rc = os.path.join(outd, "report_checks.txt")
     if os.path.exists(rc):
         with open(rc, encoding="utf-8") as fh:
@@ -960,7 +965,7 @@ def loop(path, cat, fkb, rounds=3, modules=None, cp=None, log=print, to="write_l
             break
         bcode, secs = build(folder, fkb, to, os.path.join(root, f"build-r{k}.log"))
         nums = numbers()
-        nums["build_s"] = round(secs)
+        nums["build_s"] = round(secs)  # scan: seconds
         levels = route_levels(os.path.join(outd, "route.txt"))
         ok = bcode == 0 and nums.get("unrouted", 1) == 0 and nums.get("open", 1) == 0
         _snapshot(folder, os.path.join(root, f"r{k}"), [name + ".fkp"])

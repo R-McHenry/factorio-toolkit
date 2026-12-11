@@ -11,8 +11,7 @@ from unittest import mock
 
 from fkcore import apply as applymod, codec, compose, fkp, flow, link, own, scene, sense
 from fkcore.catalog import Catalog
-from tests.test_fkp import MINI
-from tests.test_sense import AREA, NETS, SURFACE, WATCH, find, live_as_designed, surface
+from tests.test_sense import AREA, MINI, NETS, SURFACE, WATCH, find, live_as_designed, surface
 
 
 def setUpModule():
@@ -30,8 +29,9 @@ def tearDownModule():
 
 
 CAT = Catalog.load()
-OLD_BELT = own.Row("nauvis:mini/~old/b0", "transport-belt", 16.5, 1.5, 4, "mini/old")
-OLD_GHOST = own.Row("nauvis:mini/old/m0", "assembling-machine-1", 25.5, 3.5, None, None)
+# the record holds origin cells; a game read and a Lua order hold game positions
+OLD_BELT = own.Row("nauvis:mini/~old/b0", "transport-belt", 16, 1, 4, "mini/old")
+OLD_GHOST = own.Row("nauvis:mini/old/m0", "assembling-machine-1", 25, 3, None, None)
 
 
 def record_of(s, *extra):
@@ -44,10 +44,10 @@ def record_of(s, *extra):
 def with_old(live, belt_user=None):
     """The design built, plus the old belt (in the plot) and the old ghost (sanctioned)."""
     live = copy.deepcopy(live)
-    live["things"] += [scene.thing(name="transport-belt", type="transport-belt", x=16.5, y=1.5,
+    live["things"] += [scene.thing(name="transport-belt", type="transport-belt", x=16, y=1,
                                    direction=4, last_user=belt_user),
                        scene.thing(name="assembling-machine-1", type="assembling-machine",
-                                   x=25.5, y=3.5, tiles=[[x, y] for x in (24, 25, 26)
+                                   x=25, y=3, tiles=[[x, y] for x in (24, 25, 26)
                                                          for y in (2, 3, 4)], ghost=True)]
     return live
 
@@ -64,24 +64,35 @@ class RecordTest(unittest.TestCase):
             fh.write(MINI)
         rec = own.seed(self.dir, "nauvis", CAT)
         self.assertEqual(len(rec), 20)                           # mini's 19 and the roboport
-        belt = rec[own.at("transport-belt", 10.5, 0.5)]
+        belt = rec[own.at("transport-belt", 10, 0)]
         self.assertEqual((belt.key, belt.net), ("nauvis:mini/~iron/b0", "mini/iron"))
         self.assertIsNone(rec[own.at("roboport", 2, 10)].net)
         own.save(self.dir, "nauvis", rec)
         self.assertEqual(own.load(self.dir, "nauvis"), rec)
         self.assertEqual(own.seed(tempfile.gettempdir() + "/no-such-game", "nauvis", CAT), {})
 
+    def test_a_record_of_game_positions_is_refused(self):
+        p = own.path(self.dir, "nauvis")
+        os.makedirs(os.path.dirname(p))
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump({"surface": "nauvis", "sigs": True, "rows": [
+                ["nauvis:m/~a/s0", "splitter", 6, 3.5, 8, "m/a"]]}, fh)
+        with self.assertRaisesRegex(ValueError, "game positions"):
+            own.load(self.dir, "nauvis", CAT)
+        with self.assertRaises(ValueError):
+            own.at("splitter", 5.5, 3)
+
     def test_an_apply_keeps_what_is_outside_and_what_still_stands(self):
         s = surface()
-        far = own.Row("nauvis:mini/~old/b9", "transport-belt", 90.5, 3.5, 4, "mini/old")
-        gone = own.Row("nauvis:mini/~old/b8", "transport-belt", 20.5, 9.5, 4, "mini/old")
+        far = own.Row("nauvis:mini/~old/b9", "transport-belt", 90, 3, 4, "mini/old")
+        gone = own.Row("nauvis:mini/~old/b8", "transport-belt", 20, 9, 4, "mini/old")
         rec = record_of(s, OLD_BELT, far, gone)
         self.assertEqual({r.key for r in own.dropped(rec, s)},
                          {OLD_BELT.key, far.key, gone.key})
-        after = own.update(rec, s, CAT, AREA, None, standing=[own.at("transport-belt", 16.5, 1.5)])
-        self.assertIn(own.at("transport-belt", 90.5, 3.5), after)       # outside the scope
-        self.assertIn(own.at("transport-belt", 16.5, 1.5), after)       # still stood: ordered out
-        self.assertNotIn(own.at("transport-belt", 20.5, 9.5), after)    # gone already
+        after = own.update(rec, s, CAT, AREA, None, standing=[own.at("transport-belt", 16, 1)])
+        self.assertIn(own.at("transport-belt", 90, 3), after)           # outside the scope
+        self.assertIn(own.at("transport-belt", 16, 1), after)           # still stood: ordered out
+        self.assertNotIn(own.at("transport-belt", 20, 9), after)        # gone already
         self.assertTrue(set(own.rows_of(s)) <= set(after))              # the design, pasted
 
 
@@ -89,8 +100,8 @@ class RequesterSettingsTest(unittest.TestCase):
     """A3 (2.0.4): a requester's request is a setting of the standing chest: a changed one is laid
     fresh by the next apply (raising max= in the source left the game's request as it was)."""
 
-    SURF = "fkp 1 surface nauvis\nplot asks at 0,0 rot 0 size 3x1\n"
-    V = sense.Verdict("ok", "requester-chest", 0.5, 0.5, key="nauvis:asks/c/req0")
+    SURF = "fkp 2 surface nauvis\nplot asks at 0,0 rot 0 size 3x1\n"
+    V = sense.Verdict("ok", "requester-chest", 0, 0, key="nauvis:asks/c/req0")
 
     def design(self, most=10, trash=False):
         req = {"sections": [{"index": 1, "filters": [
@@ -99,12 +110,12 @@ class RequesterSettingsTest(unittest.TestCase):
         if trash:
             req["trash_not_requested"] = True
         fac = fkp.Layout("factory", "asks", (3, 1))
-        fac.add(fkp.Entity("c/req0", "requester-chest", 0.5, 0.5,
-                           attrs={"config": codec.config_text({"request_filters": req})}))
+        fac.put("c/req0", "requester-chest", 0, 0,
+                attrs={"config": codec.config_text({"request_filters": req})})
         return compose.compose(fkp.loads(self.SURF), {"asks": fac}, CAT)
 
     def sig(self, s):
-        return own.rows_of(s)[own.at("requester-chest", 0.5, 0.5)].sig
+        return own.rows_of(s)[own.at("requester-chest", 0, 0)].sig
 
     def test_a_changed_max_or_trash_is_a_changed_signature(self):
         old = self.design()
@@ -138,22 +149,22 @@ class SenseTest(unittest.TestCase):
         self.assertEqual(set(nobody), {OLD_BELT.key, OLD_GHOST.key})
         self.assertEqual({v.action for v in nobody.values()}, {"own"})
         self.assertEqual(rep.marks, [])                                  # nothing is kept
-        self.assertIn("transport-belt at 16.5,1.5: the toolkit's own (nauvis:mini/~old/b0), "
+        self.assertIn("transport-belt at 16,1: the toolkit's own (nauvis:mini/~old/b0), "
                       "dropped from the design (plots); the next apply removes it", rep.changes)
-        self.assertIn("a ghost of assembling-machine-1 at 25.5,3.5: the toolkit's own "
+        self.assertIn("a ghost of assembling-machine-1 at 25,3: the toolkit's own "
                       "(nauvis:mini/old/m0), dropped from the design (sanctioned); the next "
                       "apply removes it", rep.changes)
 
     def test_a_row_a_player_touched_is_a_foreign_change(self):
         live = with_old(live_as_designed(self.s), belt_user="Rory_618")
         rep = self.run_sense(live, record_of(self.s, OLD_BELT, OLD_GHOST))
-        belt = next(v for v in rep.verdicts if v.x == 16.5 and v.y == 1.5)
+        belt = next(v for v in rep.verdicts if (v.x, v.y) == (16, 1))
         self.assertEqual((belt.verdict, belt.actor), ("marked", "Rory_618"))
 
     def test_a_claim_still_explains_it(self):
         live = copy.deepcopy(live_as_designed(self.s))
-        live["things"].append(scene.thing(name="iron-chest", x=31.5, y=1.5))
-        rec = record_of(self.s, own.Row("nauvis:kit/c0", "iron-chest", 31.5, 1.5))
+        live["things"].append(scene.thing(name="iron-chest", x=31, y=1))
+        rec = record_of(self.s, own.Row("nauvis:kit/c0", "iron-chest", 31, 1))
         rep = self.run_sense(live, rec)
         self.assertIn("claimed", rep.counts())
         self.assertNotIn("unowned", rep.counts())
@@ -175,10 +186,14 @@ class FakeRcon:
 
 
 def snapshot_of(live):
+    """A fake ``link.snapshot``: the scene's things as the game reports them, at their game
+    positions (``CAT.centre_of`` of their cells) with their bounding boxes."""
     def snap(r, surface_name, area, tag="snap", keep=True):
         rows = []
         for t in live["things"]:
-            row = {"n": t["name"], "t": t["type"], "x": t["x"], "y": t["y"], "d": t["direction"],
+            gx, gy = CAT.centre_of(t["name"], (t["x"], t["y"]), t["direction"]) \
+                if CAT.has_entity(t["name"]) else (t["x"], t["y"])
+            row = {"n": t["name"], "t": t["type"], "x": gx, "y": gy, "d": t["direction"],
                    "g": t["ghost"], "dc": t["decon"], "force": t["force"]}
             if t.get("last_user"):
                 row["lu"] = t["last_user"]
@@ -212,56 +227,56 @@ class ApplyTest(unittest.TestCase):
         self.assertEqual((rep.decon, rep.dropped), (2, 2))
         self.assertIn("2 unowned entities ordered for deconstruction (2 of them the toolkit's own, "
                       "dropped from the design)", "\n".join(rep.lines()))
-        self.assertIn(own.at("transport-belt", 16.5, 1.5), rep.own)    # until robots took it
+        self.assertIn(own.at("transport-belt", 16, 1), rep.own)        # until robots took it
         # robots took them up: the next apply finds nothing, and the record forgets them
         r, rep = self.run_apply(live_as_designed(self.s), rep.own)
         self.assertEqual((r.ordered, rep.dropped), ([], 0))
         self.assertEqual(set(rep.own), set(own.rows_of(self.s)))
 
     def test_a_moved_plot_s_old_ground_is_in_the_default_area(self):
-        far = own.Row("nauvis:mini/~old/b9", "transport-belt", 90.5, 3.5, 4, "mini/old")
+        far = own.Row("nauvis:mini/~old/b9", "transport-belt", 90, 3, 4, "mini/old")
         rec = record_of(self.s, far)
-        self.assertEqual(applymod.default_area(self.s, CAT, None, None)[2], 19)
-        self.assertEqual(applymod.default_area(self.s, CAT, None, rec)[2], 93)
+        self.assertEqual(applymod.default_area(self.s, CAT, None, None)[2], 18)   # last cell
+        self.assertEqual(applymod.default_area(self.s, CAT, None, rec)[2], 92)
         live = copy.deepcopy(live_as_designed(self.s))
-        live["things"].append(scene.thing(name="transport-belt", x=90.5, y=3.5, direction=4))
+        live["things"].append(scene.thing(name="transport-belt", x=90, y=3, direction=4))
         r, rep = self.run_apply(live, rec)
-        self.assertEqual(r.ordered, [("transport-belt", 90.5, 3.5)])
-        self.assertEqual(rep.area[2], 93)
+        self.assertEqual(r.ordered, [("transport-belt", 90.5, 3.5)])          # its game position
+        self.assertEqual(rep.area[2], 92)
 
     def test_an_emptied_scope_still_takes_its_rows_up(self):
         live = with_old(live_as_designed(self.s))
         rec = record_of(self.s, OLD_BELT)
-        r, rep = self.run_apply(live, rec, area=(16, 0, 18, 3))      # only the old belt's tile
+        r, rep = self.run_apply(live, rec, area=(16, 0, 17, 2))      # only the old belt's cells
         self.assertEqual(r.ordered, [("transport-belt", 16.5, 1.5)])
 
     def test_old_poles_stay_up_until_the_new_ones_stand(self):
         # 1.7 (Rory, 2026-10-21): scaffolding. The design's pole is still a ghost, so the old one
         # stays up and power keeps running; once the new one stands, the next apply takes it up
         live = copy.deepcopy(live_as_designed(self.s))
-        find(live, "small-electric-pole", 13.5, 1.5)["ghost"] = True
+        find(live, "small-electric-pole", 13, 1)["ghost"] = True
         live["things"].append(scene.thing(name="small-electric-pole", type="electric-pole",
-                                          x=16.5, y=3.5))
-        old = own.Row("nauvis:mini/power/p7", "small-electric-pole", 16.5, 3.5, None, None)
+                                          x=16, y=3))
+        old = own.Row("nauvis:mini/power/p7", "small-electric-pole", 16, 3, None, None)
         r, rep = self.run_apply(live, record_of(self.s, old))
         self.assertEqual((r.ordered, rep.held, rep.decon, rep.dropped), ([], 1, 0, 0))
         self.assertIn("scaffold: 1 old poles and roboports stay up until the design's own stand",
                       "\n".join(rep.lines()))
-        self.assertIn(own.at("small-electric-pole", 16.5, 3.5), rep.own)   # still the toolkit's
-        find(live, "small-electric-pole", 13.5, 1.5)["ghost"] = False         # the new one stands
+        self.assertIn(own.at("small-electric-pole", 16, 3), rep.own)       # still the toolkit's
+        find(live, "small-electric-pole", 13, 1)["ghost"] = False         # the new one stands
         r, rep = self.run_apply(live, rep.own)
         self.assertEqual((r.ordered, rep.held, rep.dropped),
                          ([("small-electric-pole", 16.5, 3.5)], 0, 1))
 
     def test_an_old_pole_on_the_design_s_ground_or_a_ghost_goes_at_once(self):
         live = copy.deepcopy(live_as_designed(self.s))
-        find(live, "small-electric-pole", 13.5, 1.5)["ghost"] = True
-        live["things"].remove(find(live, "assembling-machine-1", 11.5, 3.5))  # m0 not built yet
-        under = own.Row("nauvis:mini/power/p8", "small-electric-pole", 11.5, 3.5, None, None)
-        ghost = own.Row("nauvis:mini/power/p9", "small-electric-pole", 16.5, 4.5, None, None)
+        find(live, "small-electric-pole", 13, 1)["ghost"] = True
+        live["things"].remove(find(live, "assembling-machine-1", 11, 3))  # m0 not built yet
+        under = own.Row("nauvis:mini/power/p8", "small-electric-pole", 11, 3, None, None)
+        ghost = own.Row("nauvis:mini/power/p9", "small-electric-pole", 16, 4, None, None)
         live["things"] += [
-            scene.thing(name="small-electric-pole", type="electric-pole", x=11.5, y=3.5),
-            scene.thing(name="small-electric-pole", type="electric-pole", x=16.5, y=4.5,
+            scene.thing(name="small-electric-pole", type="electric-pole", x=11, y=3),
+            scene.thing(name="small-electric-pole", type="electric-pole", x=16, y=4,
                         ghost=True)]
         r, rep = self.run_apply(live, record_of(self.s, under, ghost))
         self.assertEqual(sorted(r.ordered), [("small-electric-pole", 11.5, 3.5),
@@ -274,9 +289,9 @@ class ApplyTest(unittest.TestCase):
         # 11-08): a conflicting design is a MISMATCH, never a build over: the tile is refused, the
         # rest is pasted, and the owner is named (the game named no one on that map)
         live = copy.deepcopy(live_as_designed(self.s))
-        live["things"].remove(find(live, "transport-belt", 10.5, 0.5))
+        live["things"].remove(find(live, "transport-belt", 10, 0))
         live["things"].append(scene.thing(name="long-handed-inserter", type="inserter",
-                                          x=10.5, y=0.5))
+                                          x=10, y=0))
         r, rep = self.run_apply(live, record_of(self.s))
         self.assertEqual(rep.hand, [])
         (c,) = rep.refused
@@ -287,20 +302,20 @@ class ApplyTest(unittest.TestCase):
         self.assertNotIn(("long-handed-inserter", 10.5, 0.5), r.ordered)   # not taken up either
         text = "\n".join(rep.lines())
         self.assertIn("foreign: 1 design rows have something standing on them", text)
-        self.assertIn("foreign mini/~iron/b0 (transport-belt at 10.5,0.5): long-handed-inserter "
+        self.assertIn("foreign mini/~iron/b0 (transport-belt at 10,0): long-handed-inserter "
                       "stands there, unknown; held, not pasted. fk adopt 10,0,10,0 --write",
                       text)
         named = copy.deepcopy(live)
-        find(named, "long-handed-inserter", 10.5, 0.5)["last_user"] = "Rory_618"
+        find(named, "long-handed-inserter", 10, 0)["last_user"] = "Rory_618"
         r, rep = self.run_apply(named, record_of(self.s))
         (c,) = rep.refused
         self.assertEqual(c.owner, "hand edit by Rory_618")
 
     def test_the_toolkits_own_under_a_design_tile_is_no_hand_edit(self):
         live = copy.deepcopy(live_as_designed(self.s))
-        live["things"].remove(find(live, "transport-belt", 10.5, 0.5))
-        live["things"].append(scene.thing(name="wooden-chest", type="container", x=10.5, y=0.5))
-        mine = own.Row("nauvis:mini/old/c0", "wooden-chest", 10.5, 0.5, None, None)
+        live["things"].remove(find(live, "transport-belt", 10, 0))
+        live["things"].append(scene.thing(name="wooden-chest", type="container", x=10, y=0))
+        mine = own.Row("nauvis:mini/old/c0", "wooden-chest", 10, 0, None, None)
         r, rep = self.run_apply(live, record_of(self.s, mine))
         self.assertEqual(rep.hand, [])
 
@@ -318,11 +333,11 @@ class RelayTest(unittest.TestCase):
 
     def setUp(self):
         self.s = surface()
-        old = own.Row("nauvis:mini/~iron/b2", "transport-belt", 14.5, 0.5, 4, "mini/copper")
+        old = own.Row("nauvis:mini/~iron/b2", "transport-belt", 14, 0, 4, "mini/copper")
         self.rec = record_of(self.s)
-        self.rec[own.at("transport-belt", 14.5, 0.5)] = old
+        self.rec[own.at("transport-belt", 14, 0)] = old
         self.live = copy.deepcopy(live_as_designed(self.s))
-        belt = next(t for t in self.live["things"] if (t["x"], t["y"]) == (14.5, 0.5))
+        belt = next(t for t in self.live["things"] if (t["x"], t["y"]) == (14, 0))
         belt["items"] = {"copper-plate": 5}
 
     def test_the_diff_says_a_carrier_was_laid_under_another_net(self):
@@ -351,12 +366,12 @@ class RelayTest(unittest.TestCase):
         self.assertEqual(len(rep.relaid), 1)
         self.assertIn("1 carriers laid under another net held copper-plate: ordered up, and the "
                       "paste lays them fresh", "\n".join(rep.lines()))
-        self.assertEqual(rep.own[own.at("transport-belt", 14.5, 0.5)].net, "mini/iron")
+        self.assertEqual(rep.own[own.at("transport-belt", 14, 0)].net, "mini/iron")
         self.assertEqual(applymod.rip_points(sense.sense(
-            self.s, self.live, CAT, AREA, WATCH, net_items=NETS, own=self.rec)), [(14.5, 0.5)])
+            self.s, self.live, CAT, AREA, WATCH, net_items=NETS, own=self.rec)), [(14, 0)])
 
     def test_without_stale_items_nothing_is_taken_up(self):
-        belt = next(t for t in self.live["things"] if (t["x"], t["y"]) == (14.5, 0.5))
+        belt = next(t for t in self.live["things"] if (t["x"], t["y"]) == (14, 0))
         belt["items"] = {"iron-plate": 5}                       # what its new net carries
         r = FakeRcon()
         with mock.patch.object(link, "snapshot", snapshot_of(self.live)), \
@@ -368,12 +383,12 @@ class RelayTest(unittest.TestCase):
     def test_the_fresh_ghost_on_the_old_belt_is_the_design(self):
         # after the apply: the old belt ordered out, the paste's ghost on it
         live = copy.deepcopy(self.live)
-        belt = next(t for t in live["things"] if (t["x"], t["y"]) == (14.5, 0.5))
+        belt = next(t for t in live["things"] if (t["x"], t["y"]) == (14, 0))
         belt["decon"] = True
         live["things"].append(dict(belt, ghost=True, decon=False, items={}))
         after = own.update(self.rec, self.s, CAT)
         rep = sense.sense(self.s, live, CAT, AREA, WATCH, net_items=NETS, own=after)
-        at = {(v.verdict, v.key) for v in rep.verdicts if (v.x, v.y) == (14.5, 0.5)}
+        at = {(v.verdict, v.key) for v in rep.verdicts if (v.x, v.y) == (14, 0)}
         self.assertEqual(at, {("ghost", "nauvis:mini/~iron/b2"),
                               ("unowned", "nauvis:mini/~iron/b2")})
         old = next(v for v in rep.verdicts if v.verdict == "unowned")

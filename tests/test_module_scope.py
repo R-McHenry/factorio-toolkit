@@ -5,7 +5,7 @@ route is kept as it stands.
 """
 import unittest
 
-from fkcore import expand, flow, lang, route
+from fkcore import expand, flow, lang, steps
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -44,11 +44,12 @@ def build(text):
 
 def routed(text):
     flat, lay = build(text)
-    return flat, route.route_layout(flat, lay, CAT).layout
+    return flat, steps.route(flat, lay, CAT).layout
 
 
 def carriers(lay, net):
-    return sorted((e.key.rsplit("/", 1)[-1], e.name, e.x, e.y, e.dir)
+    """The carriers of ``net``: (local key, name, origin cell, direction)."""
+    return sorted((e.key.rsplit("/", 1)[-1], e.name) + lay.xy(e) + (lay.dir(e),)
                   for e in lay.entities.values() if e.owner == "~" + net)
 
 
@@ -67,7 +68,7 @@ class ModuleScopeTest(unittest.TestCase):
         _flat, prev = routed(DESIGN)
         flat2, lay2 = build(MOVED)
         pinned, _again = flow._module_pinned(flat2, prev, CAT, "rib0")
-        r = route.route_layout(flat2, lay2, CAT, patch=pinned)
+        r = steps.route(flat2, lay2, CAT, patch=pinned)
         self.assertEqual(r.failed, {})
         self.assertFalse([ln for ln in r.lines if ln.startswith(("crosses-frame", "port"))], r.lines)
         self.assertEqual([lk.text for lk in []], [])

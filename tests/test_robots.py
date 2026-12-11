@@ -28,7 +28,7 @@ def gears_layout():
 
 def surface(lay, at, kit=True):
     w, h = lay.size
-    text = f"fkp 1 surface nauvis\nplot gears at {at[0]},{at[1]} rot 0 size {w}x{h}\n"
+    text = f"fkp 2 surface nauvis\nplot gears at {at[0]},{at[1]} rot 0 size {w}x{h}\n"
     if kit:
         text += "cover kit robots\ne kit/r0 roboport 8,8\n"
     return compose.compose(fkp.loads(text), {"gears": lay}, CAT)
@@ -65,16 +65,16 @@ class RobotsTest(unittest.TestCase):
         self.assertIn("nothing to judge against", lines[0])
 
 
-GATED = ("fkp 1 factory t\nsize 80x12\ninst m Literal at 0,0 rot 0 sig -\n"
-         "e m/c0 passive-provider-chest 2.5,2.5\n"
-         "e m/i0 long-handed-inserter 2.5,3.5 N logistic=pipe<100\n"
-         "e m/i1 long-handed-inserter 70.5,3.5 N logistic=iron-chest<20\n")
+GATED = ("fkp 2 factory t\nsize 80x12\ninst m Literal at 0,0 rot 0 sig -\n"
+         "e m/c0 passive-provider-chest 2,2\n"
+         "e m/i0 long-handed-inserter 2,3 N logistic=pipe<100\n"
+         "e m/i1 long-handed-inserter 70,3 N logistic=iron-chest<20\n")
 
 
 def lab_surface(lay):
     """``lay`` as the one plot of a surface with no roboport of its own (a lab slot)."""
     w, h = lay.size
-    return compose.compose(fkp.loads(f"fkp 1 surface lab\nplot t at 0,0 rot 0 size {w}x{h}\n"),
+    return compose.compose(fkp.loads(f"fkp 2 surface lab\nplot t at 0,0 rot 0 size {w}x{h}\n"),
                            {"t": lay}, CAT)
 
 
@@ -87,9 +87,12 @@ class LogisticGateTest(unittest.TestCase):
         lay, rep = robots.apply_robots(fkp.loads(GATED), CAT)
         ports = [e for e in lay.entities.values() if e.name == "roboport"]
         self.assertEqual(len(ports), 2)                       # one by the chest, one by the far hand
+        def at(e):                                            # the game's position of it
+            return CAT.centre_of(e.name, lay.xy(e), lay.dir(e))
         for key in ("m/i0", "m/i1"):
-            e = lay.entities[key]
-            self.assertTrue(any(abs(e.x - p.x) <= 25 and abs(e.y - p.y) <= 25 for p in ports), key)
+            ex, ey = at(lay.entities[key])
+            self.assertTrue(any(abs(ex - at(p)[0]) <= 25 and abs(ey - at(p)[1]) <= 25
+                                for p in ports), key)
         self.assertEqual((rep.chests, rep.covered, rep.gates, rep.gates_covered, rep.checks),
                          (1, 1, 2, 2, []))
         self.assertIn("1/1 logistic chests inside a logistic area; 2/2 logistic= gates inside "
@@ -110,7 +113,7 @@ class LogisticGateTest(unittest.TestCase):
         self.assertEqual((len(rep.roboports), rep.dnp, rep.gates, rep.gates_covered, rep.checks),
                          (2, 1, 1, 1, []))
         full, _rep = robots.apply_robots(fkp.loads(GATED), CAT)
-        where = lambda l: sorted((e.x, e.y) for e in l.entities.values() if e.name == "roboport")
+        where = lambda l: sorted(l.xy(e) for e in l.entities.values() if e.name == "roboport")
         self.assertEqual(where(lay), where(full))
         self.assertEqual(sorted(bool(e.attrs.get("dnp")) for e in lay.entities.values()
                                 if e.name == "roboport"), [False, True])
@@ -139,7 +142,7 @@ class LogisticGateTest(unittest.TestCase):
                       "LOGISTIC OUT OF RANGE: 1 never fire", lines)
         c, = checks
         self.assertEqual((c.code, c.where), ("logistic-out-of-range", "lab lab:t/m/i1"))
-        self.assertIn("LOGISTIC OUT OF RANGE: long-handed-inserter at 70.5,3.5 has logistic=iron-chest<20 and is outside "
+        self.assertIn("LOGISTIC OUT OF RANGE: long-handed-inserter at 70,3 has logistic=iron-chest<20 and is outside "
                       "every logistic area: it reads no network, so it never fires", c.msg)
         self.assertIn("put a `Roboport` in the design within 25 tiles", c.msg)
 
@@ -202,8 +205,8 @@ class LogisticGateTest(unittest.TestCase):
         self.assertIn("put a `Roboport` in the design", dead[0].msg)
 
 
-FAR = ("fkp 1 factory t\nsize 80x12\ninst m Literal at 0,0 rot 0 sig -\n"
-       "e m/c0 passive-provider-chest 2.5,2.5\n")
+FAR = ("fkp 2 factory t\nsize 80x12\ninst m Literal at 0,0 rot 0 sig -\n"
+       "e m/c0 passive-provider-chest 2,2\n")
 
 
 class PinnedRoboportsTest(unittest.TestCase):
@@ -211,13 +214,15 @@ class PinnedRoboportsTest(unittest.TestCase):
     robot network doesn't move under a factory that only grew."""
 
     def own(self, lay):
-        return {(e.key, e.name, e.x, e.y) for e in lay.entities.values() if e.owner == "robots"}
+        return {(e.key, e.name) + lay.xy(e) for e in lay.entities.values() if e.owner == "robots"}
 
     def test_a_pinned_roboport_and_its_chest_stay_and_new_ones_only_fill_gaps(self):
         first, _rep = robots.apply_robots(fkp.loads(FAR), CAT, storage="storage-chest")
         self.assertEqual({k for k, *_r in self.own(first)}, {"robots/r0", "robots/s0"})
-        grown = fkp.loads(FAR + "e m/c1 passive-provider-chest 70.5,2.5\n")
-        pinned = [e for e in first.entities.values() if e.owner == "robots"]
+        grown = fkp.loads(FAR + "e m/c1 passive-provider-chest 70,2\n")
+        # the committed ones, brought into the new layout's node
+        pinned = [grown.entity(e.key, e.name, *first.xy(e), attrs=dict(e.attrs))
+                  for e in first.entities.values() if e.owner == "robots"]
         out, rep = robots.apply_robots(grown, CAT, storage="storage-chest", pinned=pinned)
         self.assertTrue(self.own(first) <= self.own(out))
         self.assertEqual({k for k, *_r in self.own(out)},
@@ -227,27 +232,30 @@ class PinnedRoboportsTest(unittest.TestCase):
         self.assertEqual(fkp.invariants(out, CAT), [])
 
     def test_a_pinned_roboport_that_reaches_no_chest_goes(self):
-        far = [fkp.Entity("robots/r0", "roboport", 70, 6), fkp.Entity("robots/s0", "storage-chest",
-                                                                       67.5, 4.5)]
-        out, rep = robots.apply_robots(fkp.loads(FAR), CAT, storage="storage-chest", pinned=far)
+        lay = fkp.loads(FAR)
+        far = [lay.entity("robots/r0", "roboport", 70, 6),
+               lay.entity("robots/s0", "storage-chest", 67, 4)]
+        out, rep = robots.apply_robots(lay, CAT, storage="storage-chest", pinned=far)
         port, = [e for e in out.entities.values() if e.name == "roboport"]
-        self.assertLess(port.x, 30)                               # by the chest, laid anew
+        self.assertLess(out.xy(port)[0], 30)                      # by the chest, laid anew
         self.assertEqual(rep.pinned, 0)
-        self.assertNotIn(("robots/s0", "storage-chest", 67.5, 4.5), self.own(out))
+        self.assertNotIn(("robots/s0", "storage-chest", 67, 4), self.own(out))
 
     def test_a_pinned_roboport_under_a_new_entity_goes(self):
         first, _rep = robots.apply_robots(fkp.loads(FAR), CAT)
         port, = [e for e in first.entities.values() if e.name == "roboport"]
-        over = fkp.loads(FAR + f"e m/a assembling-machine-1 {port.x - 0.5},{port.y - 0.5} "
+        px, py = first.xy(port)
+        # an assembler over the roboport's middle (its origin cell, the roboport's sides even)
+        over = fkp.loads(FAR + f"e m/a assembling-machine-1 {px - 1},{py - 1} "
                                "recipe=iron-gear-wheel\n")
-        out, rep = robots.apply_robots(over, CAT, pinned=[port])
+        out, rep = robots.apply_robots(over, CAT, pinned=[over.entity(port.key, port.name, px, py)])
         self.assertEqual(rep.pinned, 0)
-        self.assertNotIn((port.x, port.y), {(e.x, e.y) for e in out.entities.values()
-                                            if e.name == "roboport"})
+        self.assertNotIn((px, py), {out.xy(e) for e in out.entities.values()
+                                    if e.name == "roboport"})
         self.assertEqual(fkp.invariants(out, CAT), [])
 
 
-KIT = [fkp.Entity("kit/r0", "roboport", 8, 8)]
+KIT = [fkp.Layout("surface", "nauvis").entity("kit/r0", "roboport", 8, 8)]
 
 
 def places(at, rot=0, size=(14, 14)):
@@ -262,7 +270,7 @@ class SurfaceNetworkTest(unittest.TestCase):
     def test_the_kit_network_serves_a_factory_in_its_square(self):
         lay = gears_layout()
         near = robots.served(places((14, -14)), KIT, {"gears": lay}, "gears", CAT)
-        self.assertEqual(near, [(-6.0, 22.0, 25.0)])         # the kit's centre, in gears' frame
+        self.assertEqual(near, [(-6, 22, 25.0)])             # the kit's origin, in gears' frame
         out, rep = robots.apply_robots(lay, CAT, served=near, storage="storage-chest")
         self.assertEqual([e for e in out.entities.values() if e.owner == "robots"], [])
         self.assertEqual((rep.chests, rep.covered, rep.served), (2, 2, 2))
@@ -277,9 +285,10 @@ class SurfaceNetworkTest(unittest.TestCase):
         port, = [e for e in out.entities.values() if e.name == "roboport"]
         chest, = [e for e in out.entities.values() if e.key == "robots/s0"]
         self.assertEqual(chest.name, "storage-chest")
-        ring = {(x, y) for x in range(int(port.x) - 3, int(port.x) + 3)
-                for y in range(int(port.y) - 3, int(port.y) + 3)} - fkp.tiles_of(CAT, port)
-        self.assertIn((int(chest.x), int(chest.y)), ring)       # beside the roboport
+        px, py = out.xy(port)
+        ring = {(x, y) for x in range(px - 3, px + 3)
+                for y in range(py - 3, py + 3)} - out.cells(CAT, port)
+        self.assertIn(out.xy(chest), ring)                       # beside the roboport
         self.assertEqual(fkp.invariants(out, CAT), [])
         self.assertIn("1 roboports, 1 storage chests beside them", rep.summary())
         again, rep2 = robots.apply_robots(out, CAT, served=near, storage="storage-chest")
@@ -292,7 +301,8 @@ class SurfaceNetworkTest(unittest.TestCase):
             where = places((14, -14), rot)
             (fx, fy, _r), = robots.served(where, KIT, {"gears": lay}, "gears", CAT)
             # 5.1: a plot turns its factory about the plot's own frame (compose.plot_frame)
-            x, y, _d = compose.turn(fx, fy, None, rot, compose.plot_frame(where["gears"]))
+            (x, y), _d = compose.turn_piece(CAT, "roboport", (fx, fy), None, rot,
+                                            compose.plot_frame(where["gears"]))
             self.assertEqual((x + 14, y - 14), (8, 8), rot)
 
     def test_the_flow_counts_the_kit_roboport_of_the_surface_fkp(self):
@@ -301,7 +311,7 @@ class SurfaceNetworkTest(unittest.TestCase):
         files = {"gears.fk": GEARS,
                  "nauvis.surface": "surface nauvis\nterrain none\n"
                                    "place gears = gears plot 14,-14 20x16\n",
-                 "nauvis.fkp": "fkp 1 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
+                 "nauvis.fkp": "fkp 2 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
                  "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
                                      "place\nroute\ncover robots\nfloorplan\nreport_checks\n"}
         for name, text in files.items():
@@ -343,7 +353,7 @@ class OverStockTest(unittest.TestCase):
         files = {"gears.fk": GEARS,
                  "nauvis.surface": "surface nauvis\nterrain none\n"
                                    "place gears = gears plot 200,-14 20x16\n",
-                 "nauvis.fkp": "fkp 1 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
+                 "nauvis.fkp": "fkp 2 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
                  "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
                                      "place\nroute\ncover robots\nfloorplan\nreport_checks\n"
                                      "write_layout\n",
@@ -367,7 +377,7 @@ class OverStockTest(unittest.TestCase):
         self.assertEqual(len(over), 1, over)
         self.assertEqual(over[0].where, "gears roboport")
         msg = ("cover robots: 1 roboport laid, stock 0: 1 over the kit (robots/r0 added for "
-               "passive-provider-chest box/c0 at 2.5,12.5 (map 202.5,-1.5) outside every other "
+               "passive-provider-chest box/c0 at 2,12 (map 202,-2) outside every other "
                "logistic area, and 1 more)")
         self.assertIn(msg, over[0].msg)
         self.assertIn(msg, text)
@@ -441,10 +451,11 @@ def standing(x, y, powered=True):
 class StandingReportTest(unittest.TestCase):
     """3.1 (Rory 11-08): an agent that built too many roboports runs ``fk robots`` and sees how
     few would do. A pure read: the surface's roboports against the design's logistic chests."""
-    CHESTS = [("nauvis:a/in/c0", "requester-chest", 10.5, 10.5),
-              ("nauvis:a/out/c1", "passive-provider-chest", 40.5, 10.5),
-              ("nauvis:b/in/c0", "requester-chest", 90.5, 10.5),
-              ("nauvis:far/c0", "requester-chest", 300.5, 10.5)]
+    CHESTS = [("nauvis:a/in/c0", "requester-chest", 10, 10),            # origin cells
+              ("nauvis:a/out/c1", "passive-provider-chest", 40, 10),
+              ("nauvis:b/in/c0", "requester-chest", 90, 10),
+              ("nauvis:far/c0", "requester-chest", 300, 10)]
+    # (a roboport's origin cell is its middle: its sides are even)
     # 20,10 and 30,10 both cover c0 and c1; 50,10 covers c1 only; 80,10 covers b/c0; 120,10
     # covers nothing but bridges 80,10 to 160,10, which covers nothing either; 300,10 has no power
     PORTS = [standing(20, 10), standing(30, 10), standing(50, 10), standing(80, 10),
@@ -467,7 +478,7 @@ class StandingReportTest(unittest.TestCase):
         self.assertIn("robots nauvis: 7 roboports stand (6 with power, 1 network); 4 logistic "
                       "chests in the design", lines[0])
         self.assertIn("covered: 3 of 4 chests inside a powered roboport's logistic square; "
-                      "uncovered: far/c0 at 300.5,10.5", lines[1])
+                      "uncovered: far/c0 at 300,10", lines[1])
         self.assertIn("redundant: 4 of the 6 powered", lines[2])
         self.assertIn("2 of them reach no chest", lines[2])
         self.assertIn("minimal: 3 roboports would cover every chest", lines[3])
@@ -476,19 +487,19 @@ class StandingReportTest(unittest.TestCase):
 
     def test_a_bridge_between_covering_roboports_is_not_redundant(self):
         # 20,10 covers c0; 120,10 covers a chest of its own; 70,10 covers nothing but joins them
-        chests = [self.CHESTS[0], ("nauvis:b/c", "requester-chest", 130.5, 10.5)]
+        chests = [self.CHESTS[0], ("nauvis:b/c", "requester-chest", 130, 10)]
         rep = robots.report([standing(20, 10), standing(70, 10), standing(120, 10)], chests, CAT)
         self.assertEqual(rep.networks, 1)
         self.assertEqual(rep.redundant, [])
         self.assertEqual(len(rep.minimal), 2)
 
     def test_an_area_cuts_chests_and_the_roboports_that_serve_it(self):
-        rep = robots.report(self.PORTS, self.CHESTS, CAT, area=(0, 0, 60, 20))
+        rep = robots.report(self.PORTS, self.CHESTS, CAT, area=(0, 0, 59, 19))
         self.assertEqual([c[0] for c in rep.chests], ["nauvis:a/in/c0", "nauvis:a/out/c1"])
         self.assertEqual({p.at for p in rep.standing}, {"20,10", "30,10", "50,10", "80,10"})
         self.assertEqual(rep.uncovered, [])
         self.assertIn("area 0,0,59,19", rep.lines("nauvis")[0])
-        empty = robots.report(self.PORTS, self.CHESTS, CAT, area=(500, 0, 600, 20))
+        empty = robots.report(self.PORTS, self.CHESTS, CAT, area=(500, 0, 599, 19))
         self.assertIn("no logistic chest to cover here", empty.lines("nauvis")[1])
         self.assertEqual(empty.minimal, [])
 
@@ -503,8 +514,8 @@ class StandingReportTest(unittest.TestCase):
         for word in ("create_entity", "destroy", "order_deconstruction", "build_blueprint"):
             self.assertNotIn(word, lua)
         self.assertNotIn("area =", lua)
-        self.assertIn("area = {{0.0, 0.0}, {10.0, 10.0}}",
-                      robots.lua_standing("nauvis", "player", "t", (0, 0, 10, 10)))
+        self.assertIn("area = {{0, 0}, {10, 10}}",            # the box's cells, corner to corner
+                      robots.lua_standing("nauvis", "player", "t", (0, 0, 9, 9)))
 
 
 if __name__ == "__main__":

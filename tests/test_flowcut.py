@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import route_bench       # noqa: E402
 import shortfall         # noqa: E402
 
-from fkcore import expand, flowcut, lang, maxflow, rates, route, routed   # noqa: E402
+from fkcore import centres, expand, flowcut, lang, maxflow, rates, route, routed   # noqa: E402
 from fkcore import lanes                                                  # noqa: E402
 from fkcore.catalog import Catalog                                        # noqa: E402
 from fkcore.elaborate import elaborate                                    # noqa: E402
@@ -31,13 +31,15 @@ INF = float("inf")
 
 
 def routed_job(name):
-    """(job, flat, layout, failed) of a bench job, routed once per run."""
+    """(job, flat, layout, failed) of a bench job, routed once per run. The layout is the
+    router's (``centres.enter`` of the expanded one): the judge code under test stands behind
+    the router's door, and the bench's ``bounds`` are the router's boxes."""
     if name not in _ROUTED:
         job = JOBS[name]
         f = lang.parse(job.text, f"{name}.fk")
         flat = elaborate(f, dict(f.modules), CAT, name)
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT, bounds=job.bounds)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT, bounds=job.bounds)
         _ROUTED[name] = (job, flat, r.layout, dict(r.failed))
     return _ROUTED[name]
 
@@ -242,7 +244,7 @@ class CutTest(unittest.TestCase):
         self.assertTrue(all(e.own == "design" for e in els if e.why == "at capacity"))
 
     def test_maxflow_names_its_cut_as_elements(self):
-        from fkcore.fkp import Entity
+        from fkcore.centres import Entity      # the judge's side: the router's rows
         ents = [Entity("src", "steel-chest", 0.5, 0.5, 0, {}),
                 Entity("i0", "fast-inserter", 1.5, 0.5, 6, {}),
                 Entity("b0", "transport-belt", 2.5, 0.5, 2, {}),

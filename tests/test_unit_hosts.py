@@ -16,7 +16,7 @@ there."""
 import os
 import unittest
 
-from fkcore import connect, expand, fkp, lang, lanes, route, unitroute
+from fkcore import centres, connect, expand, fkp, lang, lanes, route, unitroute
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.routesettings import Choice, NetSettings
@@ -60,9 +60,10 @@ net gw items iron-gear-wheel: q -> e
 
 
 def build(text):
+    """-> (flat, its placed layout as the router holds it)."""
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
-    return flat, expand.expand_factory(flat, CAT)[0]
+    return flat, centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
 
 
 def routed(text, **kw):
@@ -119,7 +120,7 @@ def wrong_picks(flat, layout):
 class Judged(unittest.TestCase):
     def assert_sound(self, flat, r):
         self.assertEqual(r.failed, {}, r.lines)
-        self.assertEqual(fkp.invariants(r.layout, CAT, nets=flat.nets), [])
+        self.assertEqual(fkp.invariants(centres.leave(r.layout, CAT), CAT, nets=flat.nets), [])
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual({n: x.status for n, x in rep.nets.items() if x.status != "connected"},
                          {}, rep.lines())
@@ -250,7 +251,7 @@ class RideTest(Judged):
         graded = {}
         for word, ladders in (("shared", None), ("apart", {"": NetSettings(share=Choice("off"))})):
             flat, r = routed(text, net_settings=ladders)
-            j = steps.judge(flat, r.layout, CAT, steps.asks(flat, CAT))
+            j = steps.judge(flat, centres.leave(r.layout, CAT), CAT, steps.asks(flat, CAT))
             graded[word] = (bool(r.rides), {(x.net, x.end, x.role): x.asked for x in j.rows},
                             [(x.net, x.end) for x in j.rows if not x.met], j.verdict.complete)
         self.assertEqual(graded["shared"][0], True)
@@ -267,14 +268,15 @@ class RideTest(Judged):
         _flat, r = routed(text)
         b = r.layout.entities["~fe_/b10"]
         self.assertEqual(b.attrs["net"], "cu_|fe_")
-        seed = fkp.Entity(b.key, "fast-transport-belt", b.x, b.y, b.dir, {"net": "fe_"})
+        seed = centres.Entity(b.key, "fast-transport-belt", b.x, b.y, b.dir, {"net": "fe_"})
         flat, r = routed(text, seeds={"fe_": [seed]})
         self.assert_sound(flat, r)
         self.assertEqual((r.failed, r.rides), ({}, {"cu_": ["fe_"]}))
         e = r.layout.entities[b.key]
         self.assertEqual((e.name, e.x, e.y, e.dir, e.attrs["net"]),
                          ("fast-transport-belt", b.x, b.y, b.dir, "cu_|fe_"))
-        self.assertTrue(steps.judge(flat, r.layout, CAT, steps.asks(flat, CAT)).verdict.complete)
+        self.assertTrue(steps.judge(flat, centres.leave(r.layout, CAT), CAT,
+                                    steps.asks(flat, CAT)).verdict.complete)
 
     def test_sharing_off_for_a_net_a_module_or_a_build(self):
         """SPEC H3: ``Ladder.share`` off on a net (the rider's or the host's: neither rides nor
@@ -415,11 +417,11 @@ class RecordTest(unittest.TestCase):
     def test_a_host_laid_again_marks_its_riders_stale(self):
         """SPEC H2: a rider records its host; the host laid again makes the rider stale."""
         state = unitroute.UnitState(CAT)
-        belt = fkp.Entity("~a/b0", "transport-belt", 2.5, 2.5, 4, {"net": "a"})
+        belt = centres.Entity("~a/b0", "transport-belt", 2.5, 2.5, 4, {"net": "a"})
         state.land("a", [belt], "")
         ride = unitroute.Ride([((2, 2), (False, True))], key_at={(2, 2): "~a/b0"})
         self.assertEqual(ride.hosts, {"a"})
-        mine = fkp.Entity("~b/b0", "transport-belt", 2.5, 1.5, 8, {"net": "b"})
+        mine = centres.Entity("~b/b0", "transport-belt", 2.5, 1.5, 8, {"net": "b"})
         state.land("b", [mine], "", ride)
         self.assertEqual(state.riders_of("a"), ["b"])
         self.assertEqual(state.stale(), [])

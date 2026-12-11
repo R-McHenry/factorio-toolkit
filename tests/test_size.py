@@ -97,7 +97,7 @@ class LanguageTest(unittest.TestCase):
         flat = elaborate(f, {}, CAT, "t")
         self.assertEqual((len(flat.insts["r"].machines), flat.insts["r"].params["n"],
                           flat.insts["r"].auto), (2, 2, (2, 9)))
-        lay = fkp.loads("fkp 1 factory t\nsize 30x9\ninst r AsmRow n=7 recipe=pipe at 0,0 rot 0 "
+        lay = fkp.loads("fkp 2 factory t\nsize 30x9\ninst r AsmRow n=7 recipe=pipe at 0,0 rot 0 "
                         "sig 0\n")
         self.assertEqual(len(elaborate(f, {}, CAT, "t", lay).insts["r"].machines), 7)
         self.assertEqual(len(elaborate(f, {}, CAT, "t", lay, {"r": 5}).insts["r"].machines), 5)

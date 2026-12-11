@@ -22,27 +22,34 @@ DX = (0, 20, 40)
 def rows(dnp_units=(), more=""):
     """Three sealed rows of four assemblers side by side, and a built machine of the top level
     under the middle one."""
-    text = "e top/m assembling-machine-1 26.5,10.5 recipe=iron-gear-wheel\n" + more
+    text = "e top/m assembling-machine-1 26,10 recipe=iron-gear-wheel\n" + more
     for k, dx in enumerate(DX):
         for line in ROW.strip().splitlines():
             _e, key, name, pos, *rest = line.split()
             x, y = pos.split(",")
             mark = " dnp=1" if k in dnp_units else ""
-            text += f"e u{k}/{key} {name} {float(x) + dx},{y} {' '.join(rest)}{mark}\n"
-    units = [(f"u{k}", (dx, 0, dx + 16, 7), ("Row", 0)) for k, dx in enumerate(DX)]
+            text += f"e u{k}/{key} {name} {int(x) + dx},{y} {' '.join(rest)}{mark}\n"
+    units = [(f"u{k}", (dx, 0, dx + 15, 6), ("Row", 0)) for k, dx in enumerate(DX)]
     return L(text, "58x13"), units
 
 
 def spots(poles, built=None):
-    return {(p.key, p.name, p.x, p.y) for p in poles
+    """(key, name, x, y) of each pole, its origin cell read in the layout it was laid for."""
+    return {(p.key, p.name, *p.xy(p.node)) for p in poles
             if built is None or bool(p.attrs.get("dnp")) != built}
+
+
+def moved(ents, lay):
+    """Entities of another layout made again in ``lay``, on the same cells (every layout here
+    is laid in one frame)."""
+    return [lay.entity(e.key, e.name, *e.xy(e.node), e.d(e.node), dict(e.attrs)) for e in ents]
 
 
 def built_grid(lay, poles):
     """(unpowered keys, wire components) of what stands in the game: the built rows only."""
     game = fkp.loads(fkp.dumps(lay))
-    game.entities = {k: e for k, e in lay.entities.items() if not e.attrs.get("dnp")}
-    return audit(game, [fkp.Entity(p.key, p.name, p.x, p.y, None, {})
+    game.entities = {k: e for k, e in game.entities.items() if not e.attrs.get("dnp")}
+    return audit(game, [game.entity(p.key, p.name, *p.xy(p.node))
                         for p in poles if not p.attrs.get("dnp")])
 
 
@@ -54,7 +61,7 @@ class StagePowerTest(unittest.TestCase):
         for dnp in ({1}, {2}, {1, 2}, {0, 1}):
             for pinned in ((), full):                 # the stage built first, and after the full
                 lay, units = rows(dnp)
-                stage, rep = cover_power_units(lay, CAT, units, pinned=pinned)
+                stage, rep = cover_power_units(lay, CAT, units, pinned=moved(pinned, lay))
                 self.assertEqual(spots(stage), spots(full), (dnp, bool(pinned)))
                 asleep = [p for p in stage if p.attrs.get("dnp")]
                 self.assertTrue(asleep, dnp)
@@ -67,16 +74,16 @@ class StagePowerTest(unittest.TestCase):
         # 4.0.22 left them all DNP and laid new poles for both jobs
         lay, units = rows({1})
         stage, _rep = cover_power_units(lay, CAT, units)
-        inside = [p for p in stage if 20 <= p.x < 36 and p.y < 7]
+        inside = [p for p in stage if 20 <= lay.xy(p)[0] < 36 and lay.xy(p)[1] < 7]
         self.assertTrue([p for p in inside if not p.attrs.get("dnp")])
         self.assertTrue([p for p in inside if p.attrs.get("dnp")])
 
     def test_cover_power_lends_and_reports_what_it_builds(self):
         # the flat step: a DNP pole of the layout is no node unless lent; lent, it is built in
         # place of a new pole when the built part needs it, and left DNP when it does not
-        text = ("e a/m0 assembling-machine-1 2.5,2.5\n"
-                "e u/p0 medium-electric-pole 4.5,2.5 dnp=1\n"
-                "e u/p1 medium-electric-pole 12.5,2.5 dnp=1\n")
+        text = ("e a/m0 assembling-machine-1 2,2\n"
+                "e u/p0 medium-electric-pole 4,2 dnp=1\n"
+                "e u/p1 medium-electric-pole 12,2 dnp=1\n")
         lay = L(text, "40x6")
         poles, rep = cover_power(lay, CAT)
         self.assertEqual((len(poles), rep.woken), (1, []))
@@ -89,7 +96,7 @@ class StagePowerTest(unittest.TestCase):
         pinned, before = (), None
         for dnp in ({1, 2}, {2}, set()):
             lay, units = rows(dnp)
-            poles, _rep = cover_power_units(lay, CAT, units, pinned=pinned)
+            poles, _rep = cover_power_units(lay, CAT, units, pinned=moved(pinned, lay))
             if before is not None:
                 self.assertEqual(spots(poles), spots(before), dnp)
                 self.assertLessEqual(spots(before, built=True), spots(poles, built=True), dnp)
@@ -100,11 +107,11 @@ class StagePowerTest(unittest.TestCase):
     def test_one_machine_more_in_a_unit_moves_no_committed_pole(self):
         lay, units = rows()
         full, _rep = cover_power_units(lay, CAT, units)
-        more = "e u1/m4 assembling-machine-1 34.5,3.5 recipe=iron-gear-wheel\n"
+        more = "e u1/m4 assembling-machine-1 34,3 recipe=iron-gear-wheel\n"
         lay2, units = rows(more=more)
         fresh, _rep = cover_power_units(lay2, CAT, units)
         self.assertFalse(spots(full) <= spots(fresh))           # laid fresh, poles move
-        grown, _rep = cover_power_units(lay2, CAT, units, pinned=full)
+        grown, _rep = cover_power_units(lay2, CAT, units, pinned=moved(full, lay2))
         self.assertLessEqual(spots(full), spots(grown))         # pinned: they stay, keys too
         new = spots(grown) - spots(full)
         self.assertLessEqual(len(new), 1)
@@ -122,11 +129,12 @@ class StagePowerTest(unittest.TestCase):
         full, _rep = cover_power_units(lay, CAT, units)
         for pinned in ((), full):
             lay, units = rows({1, 2})
-            stage, rep = cover_power_units(lay, CAT, units, pinned=pinned, trim=False)
+            stage, rep = cover_power_units(lay, CAT, units, pinned=moved(pinned, lay),
+                                           trim=False)
             self.assertEqual(spots(stage), spots(full))
             self.assertEqual((rep.dnp, [p for p in stage if p.attrs.get("dnp")]), (0, []))
-        lay = L("e a/m0 assembling-machine-1 2.5,2.5\n"
-                "e b/m0 assembling-machine-1 30.5,2.5 dnp=1\n", "40x6")
+        lay = L("e a/m0 assembling-machine-1 2,2\n"
+                "e b/m0 assembling-machine-1 30,2 dnp=1\n", "40x6")
         self.assertTrue([p for p in cover_power(lay, CAT)[0] if p.attrs.get("dnp")])
         self.assertFalse([p for p in cover_power(lay, CAT, trim=False)[0] if p.attrs.get("dnp")])
 
@@ -157,11 +165,11 @@ class TrimOptionTest(unittest.TestCase):
 class CheckPowerTest(unittest.TestCase):
     """``cover power --check``: the design's own poles judged, none laid."""
 
-    TEXT = ("e a/m0 assembling-machine-1 2.5,2.5\n"
-            "e a/m1 assembling-machine-1 20.5,2.5\n"
-            "e b/m0 assembling-machine-1 34.5,2.5 dnp=1\n"
-            "e hp/p medium-electric-pole 4.5,2.5\n"
-            "e power/p0 medium-electric-pole 18.5,2.5\n")
+    TEXT = ("e a/m0 assembling-machine-1 2,2\n"
+            "e a/m1 assembling-machine-1 20,2\n"
+            "e b/m0 assembling-machine-1 34,2 dnp=1\n"
+            "e hp/p medium-electric-pole 4,2\n"
+            "e power/p0 medium-electric-pole 18,2\n")
 
     def test_it_names_the_machine_no_pole_of_the_design_powers(self):
         from fkcore.cover import check_power
@@ -170,34 +178,34 @@ class CheckPowerTest(unittest.TestCase):
         self.assertEqual(lines, ["cover power power --check: no pole laid; 1 poles of the "
                                  "design, 1/2 built electric entities powered, 1 wire network"])
         self.assertEqual([(c.code, c.where) for c in checks], [("NO_POWER", "a/m1")])
-        self.assertIn("assembling-machine-1 at 20.5,2.5 is in no pole's supply area (the "
-                      "nearest is hp/p at 4.5,2.5, 16 tiles away)", checks[0].msg)
+        self.assertIn("assembling-machine-1 at 20,2 is in no pole's supply area (the "
+                      "nearest is hp/p at 4,2, 16 tiles away)", checks[0].msg)
         # enough poles, in reach of each other: nothing to say; out of reach: power-split
-        lay.add(fkp.Entity("hq/p", "medium-electric-pole", 22.5, 2.5, None, {}))
+        lay.put("hq/p", "medium-electric-pole", 22, 2)
         lines, checks = check_power(lay, CAT)
         self.assertIn("2/2 built electric entities powered, 2 wire networks", lines[0])
         self.assertEqual([c.code for c in checks], ["power-split"])
-        lay.add(fkp.Entity("hr/p", "medium-electric-pole", 13.5, 2.5, None, {}))
+        lay.put("hr/p", "medium-electric-pole", 13, 2)
         self.assertEqual(check_power(lay, CAT)[1], [])
 
     def test_pinned_poles_that_suffice_get_no_pole_from_the_cover(self):
-        lay = L(self.TEXT.replace("e power/p0 medium-electric-pole 18.5,2.5\n", "")
-                + "e hq/p medium-electric-pole 13.5,2.5\ne hr/p medium-electric-pole 22.5,2.5\n"
-                + "e hs/p medium-electric-pole 31.5,2.5\n", "40x6")
+        lay = L(self.TEXT.replace("e power/p0 medium-electric-pole 18,2\n", "")
+                + "e hq/p medium-electric-pole 13,2\ne hr/p medium-electric-pole 22,2\n"
+                + "e hs/p medium-electric-pole 31,2\n", "40x6")
         poles, rep = cover_power(lay, CAT)
         self.assertEqual((poles, rep.covered, rep.total, rep.components), ([], 3, 3, 1))
 
 
 def chests(far_dnp, port=True, near_dnp=False):
-    text = ("e a/c0 passive-provider-chest 6.5,6.5" + (" dnp=1" if near_dnp else "") + "\n"
-            "e b/c0 passive-provider-chest 150.5,6.5" + (" dnp=1" if far_dnp else "") + "\n")
+    text = ("e a/c0 passive-provider-chest 6,6" + (" dnp=1" if near_dnp else "") + "\n"
+            "e b/c0 passive-provider-chest 150,6" + (" dnp=1" if far_dnp else "") + "\n")
     if port:
         text += "e hub/r roboport 12,8\n"
     return L(text, "160x14")
 
 
 def own(lay):
-    return sorted(((e.key, e.name, e.x, e.y, bool(e.attrs.get("dnp")))
+    return sorted(((e.key, e.name, *lay.xy(e), bool(e.attrs.get("dnp")))
                    for e in lay.entities.values() if e.owner == "robots"))
 
 
@@ -208,8 +216,9 @@ class StageRobotsTest(unittest.TestCase):
         self.assertEqual((rep.chests, rep.covered, rep.dnp), (2, 2, 0))
         pinned = [e for e in full.entities.values() if e.owner == "robots"]
         for pins in ((), pinned):
-            stage, rep = robots.apply_robots(chests(True), CAT, storage="storage-chest",
-                                             pinned=pins)
+            lay = chests(True)
+            stage, rep = robots.apply_robots(lay, CAT, storage="storage-chest",
+                                             pinned=moved(pins, lay))
             self.assertEqual([r[:4] for r in own(stage)], [r[:4] for r in own(full)])
             self.assertEqual([r[4] for r in own(stage)], [True, True])
             self.assertEqual((rep.chests, rep.covered, rep.dnp, rep.checks), (1, 1, 1, []))
@@ -220,19 +229,20 @@ class StageRobotsTest(unittest.TestCase):
         self.assertEqual((own(kept), rep.dnp), (own(full), 0))
         # the stage first, then the full design: the roboport stays and is built
         pinned = [e for e in stage.entities.values() if e.owner == "robots"]
-        later, rep = robots.apply_robots(chests(False), CAT, storage="storage-chest",
-                                         pinned=pinned)
+        lay = chests(False)
+        later, rep = robots.apply_robots(lay, CAT, storage="storage-chest",
+                                         pinned=moved(pinned, lay))
         self.assertEqual(own(later), own(full))
         self.assertEqual(rep.pinned, 1)
 
     def test_a_committed_roboport_with_built_chests_in_its_square_too(self):
         # t1: r0 was laid for four far chests; with those DNP it stayed built, because built
         # chests the mall's own roboport serves stand in its square as well
-        text = ("e a/c0 passive-provider-chest 6.5,6.5\n"
-                "e a/c1 passive-provider-chest 40.5,6.5 dnp=1\n"
+        text = ("e a/c0 passive-provider-chest 6,6\n"
+                "e a/c1 passive-provider-chest 40,6 dnp=1\n"
                 "e hub/r roboport 12,8\n")
         lay = L(text, "60x14")
-        pinned = [fkp.Entity("robots/r0", "roboport", 30, 4, None, {})]
+        pinned = [lay.entity("robots/r0", "roboport", 30, 4)]
         out, rep = robots.apply_robots(lay, CAT, pinned=pinned)
         self.assertEqual(own(out), [("robots/r0", "roboport", 30, 4, True)])
         self.assertEqual((rep.pinned, rep.dnp), (1, 1))
@@ -243,8 +253,8 @@ class StageRobotsTest(unittest.TestCase):
 
     def test_a_roboport_a_built_chest_needs_is_built(self):
         # both chests far from the layout's roboport, one of them DNP: one roboport, built
-        text = ("e b/c0 passive-provider-chest 150.5,6.5\n"
-                "e b/c1 passive-provider-chest 152.5,6.5 dnp=1\n"
+        text = ("e b/c0 passive-provider-chest 150,6\n"
+                "e b/c1 passive-provider-chest 152,6 dnp=1\n"
                 "e hub/r roboport 12,8\n")
         out, rep = robots.apply_robots(L(text, "160x14"), CAT)
         self.assertEqual([r[4] for r in own(out)], [False])
@@ -252,7 +262,7 @@ class StageRobotsTest(unittest.TestCase):
 
     def test_a_built_chest_only_a_dnp_roboport_reaches_gets_one_of_its_own(self):
         lay = chests(False, port=False)
-        lay.add(fkp.Entity("hub/r", "roboport", 12, 8, None, {"dnp": 1}))
+        lay.put("hub/r", "roboport", 12, 8, None, {"dnp": 1})
         lay.entities.pop("b/c0")
         out, rep = robots.apply_robots(lay, CAT)
         self.assertEqual([r[4] for r in own(out)], [False])
@@ -261,10 +271,10 @@ class StageRobotsTest(unittest.TestCase):
     def test_the_poles_only_a_dnp_roboport_needs_are_dnp(self):
         stage, _rep = robots.apply_robots(chests(True), CAT)
         poles, rep = cover_power(stage, CAT)
-        far = [p for p in poles if p.x > 100]
+        far = [p for p in poles if stage.xy(p)[0] >= 100]
         self.assertTrue(far)
         self.assertTrue(all(p.attrs.get("dnp") for p in far))
-        self.assertTrue([p for p in poles if p.x < 20 and not p.attrs.get("dnp")])
+        self.assertTrue([p for p in poles if stage.xy(p)[0] < 20 and not p.attrs.get("dnp")])
         self.assertEqual(built_grid(stage, poles), ([], 1))
 
 

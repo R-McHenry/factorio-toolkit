@@ -74,7 +74,8 @@ class FakeGame:
 
 
 def design(recipe):
-    """A design of one assembler at 2.5,2.5 making ``recipe``, fed by an inserter at 2.5,0.5."""
+    """A design of one assembler at 2.5,2.5 making ``recipe``, fed by an inserter at 2.5,0.5 (the
+    codec's rows: game positions; their origin cells 2,2 and 2,0)."""
     asm = types.SimpleNamespace(attrs={"recipe": recipe})
     s = types.SimpleNamespace(name="nauvis", entities={"f:asm": asm})
     rows = [{"src": "f:asm", "name": "assembling-machine-1", "x": 2.5, "y": 2.5},
@@ -83,7 +84,7 @@ def design(recipe):
 
 
 def settings_move(name="assembling-machine-1"):
-    return Move("settings", "f:asm", name, 2.5, 2.5, name, "recipe copper-cable -> iron-gear-wheel")
+    return Move("settings", "f:asm", name, 2, 2, name, "recipe copper-cable -> iron-gear-wheel")
 
 
 class StaleHandsTest(unittest.TestCase):
@@ -92,7 +93,7 @@ class StaleHandsTest(unittest.TestCase):
         g = FakeGame({("assembling-machine-1", 2.5, 2.5):
                       ("iron-gear-wheel", [("inserter", 2.5, 0.5, "copper-plate")])})
         got = applymod.stale_hands(g, s, [settings_move()], rows)
-        self.assertEqual(got, [("f:ins", "inserter", 2.5, 0.5, "copper-plate", "f:asm",
+        self.assertEqual(got, [("f:ins", "inserter", 2, 0, "copper-plate", "f:asm",
                                 "iron-gear-wheel", False)])
         rep = applymod.ApplyReport("nauvis", "player", False, (0, 0, 5, 5), stale_hands=got)
         self.assertTrue(any("inserters held the old recipe's item" in ln for ln in rep.lines()))
@@ -119,7 +120,7 @@ class StaleHandsTest(unittest.TestCase):
 
     def test_an_upgrade_is_read_under_either_name_and_a_ghost_not_at_all(self):
         s, rows = design("iron-gear-wheel")
-        up = Move("upgrade", "f:asm", "assembling-machine-2", 2.5, 2.5, "assembling-machine-1")
+        up = Move("upgrade", "f:asm", "assembling-machine-2", 2, 2, "assembling-machine-1")
         for standing in ("assembling-machine-1", "assembling-machine-2"):
             # ordered to upgrade (robots), or fast-replaced already (where things are free)
             g = FakeGame({(standing, 2.5, 2.5):
@@ -153,7 +154,7 @@ class SwapTest(unittest.TestCase):
                                                ("inserter", 4.5, 2.5, "iron-gear-wheel", "out")])})
             got = applymod.stale_hands(g, s, [settings_move()], rows,
                                        {"f:asm": "copper-cable"})
-            self.assertEqual(got, [("f:ins", "inserter", 2.5, 0.5, held or "", "f:asm",
+            self.assertEqual(got, [("f:ins", "inserter", 2, 0, held or "", "f:asm",
                                     "iron-gear-wheel", True)], held)
         rep = applymod.ApplyReport("nauvis", "player", False, (0, 0, 5, 5), stale_hands=got)
         lines = "\n".join(rep.lines())
@@ -172,11 +173,11 @@ class SwapTest(unittest.TestCase):
             self.assertIs(g.asked[0][5], False)
 
     def test_the_old_recipe_is_read_from_the_scene_before_the_paste(self):
-        up = Move("upgrade", "f:asm", "assembling-machine-2", 2.5, 2.5, "assembling-machine-1")
-        same = Move("settings", "f:b", "assembling-machine-1", 8.5, 2.5, "assembling-machine-1")
+        up = Move("upgrade", "f:asm", "assembling-machine-2", 2, 2, "assembling-machine-1")
+        same = Move("settings", "f:b", "assembling-machine-1", 8, 2, "assembling-machine-1")
         before = types.SimpleNamespace(live={"things": [
-            {"name": "assembling-machine-1", "x": 2.5, "y": 2.5, "recipe": "copper-cable"},
-            {"name": "assembling-machine-1", "x": 8.5, "y": 2.5}]})
+            {"name": "assembling-machine-1", "x": 2, "y": 2, "recipe": "copper-cable"},
+            {"name": "assembling-machine-1", "x": 8, "y": 2}]})
         self.assertEqual(applymod.swapped_recipes(before, [up, same]),
                          {"f:asm": "copper-cable"})
 
@@ -186,12 +187,12 @@ CAT = Catalog.load()
 
 def boot(recipe):
     """exp10's boot_a in small: a chest, its fast inserter and an assembler making ``recipe``."""
-    lay = fkp.loads("fkp 1 factory b\nsize 7x3\ne box/c0 wooden-chest 0.5,1.5\n"
-                    "e ~n/i0 fast-inserter 1.5,1.5 W net=n\n"
-                    f"e m/m0 assembling-machine-1 3.5,1.5 recipe={recipe}\n"
-                    "e ~o/o0 fast-inserter 5.5,1.5 W net=o\n"
-                    "e box/c1 wooden-chest 6.5,1.5\n")
-    return compose.compose(fkp.loads("fkp 1 surface nauvis\nplot b at 0,0 rot 0 size 7x3\n"),
+    lay = fkp.loads("fkp 2 factory b\nsize 7x3\ne box/c0 wooden-chest 0,1\n"
+                    "e ~n/i0 fast-inserter 1,1 W net=n\n"
+                    f"e m/m0 assembling-machine-1 3,1 recipe={recipe}\n"
+                    "e ~o/o0 fast-inserter 5,1 W net=o\n"
+                    "e box/c1 wooden-chest 6,1\n")
+    return compose.compose(fkp.loads("fkp 2 surface nauvis\nplot b at 0,0 rot 0 size 7x3\n"),
                            {"b": lay}, CAT)
 
 

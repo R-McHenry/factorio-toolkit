@@ -12,7 +12,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
-from fkcore import expand, flowcut, lang, route   # noqa: E402
+from fkcore import centres, expand, flowcut, lang, route   # noqa: E402
 from fkcore.catalog import Catalog                # noqa: E402
 from fkcore.elaborate import elaborate            # noqa: E402
 
@@ -32,7 +32,7 @@ def routed(name, text):
         f = lang.parse(text, f"{name}.fk")
         flat = elaborate(f, dict(f.modules), CAT, name)
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)   # the router's side
         _ROUTED[name] = (flat, r)
     return _ROUTED[name]
 

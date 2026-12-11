@@ -1,10 +1,16 @@
 """fkcore.spots: where a placing tool may put an entity, and what such a tool returns.
 
 The ground a placement searches (:class:`Spots`, cover.py's ``_Ground`` since V1): the frame, the
-tiles entities take, the keep-out tiles, what was placed so far, and a footprint; a **spot** is
-the footprint's top-left tile. :func:`rect` and :func:`overlap` are the supply-area fit (a tile
-rectangle against a square round a centre, positive area). Poles (``fkcore.cover``,
-``fkcore.power``) and roboports (``fkcore.robots``) search it; nothing here is power's alone.
+cells entities take, the keep-out cells, what was placed so far, and a footprint; a **spot** is
+the footprint's first cell (its north-west corner), and :meth:`Spots.origin` the origin cell of
+the entity standing there (SPEC G11). Poles (``fkcore.cover``, ``fkcore.power``) and roboports
+(``fkcore.robots``) search it; nothing here is power's alone.
+
+**Reach in doubled integers** (SPEC G6). An entity's centre is never held: where a reach or a
+distance needs it, it is worked out from the origin cell and size as twice the centre
+(``cells.centre2``), and every distance it is compared with is doubled too. :func:`overlap` is
+the supply-area fit: a box (first and last cells) against the square of half-width ``s`` round
+a doubled centre, with positive area.
 
 :class:`Placed` is the result shape every placing tool shares (``power.poles``, ``power.check``,
 ``robots.ports``): the new entities, what could not be done and why, their bill, and counts. Pure,
@@ -15,17 +21,19 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-__all__ = ["Spots", "Placed", "rect", "overlap"]
+from . import cells
+
+__all__ = ["Spots", "Placed", "box_of", "overlap"]
 
 
 @dataclass
 class Placed:
     """What a placing tool returns. ``new``: the entities to add (``fkp.Entity``, keys under one
-    owner); the layout it was given is never changed. ``missed``: [(entity key, reason)] for
-    what it could not serve. ``bill``: {item: count} of ``new``. ``counts``: {name: number}, the
-    tool's own (networks, chests covered, ...). ``set_aside``: keys of the layout's entities the
-    tool was told not to keep, laid without (the script takes them out). ``cover``: the record
-    (``fkp.Cover``) that owns the new keys, for a layout that has none yet.
+    owner, in the layout's node); the layout it was given is never changed. ``missed``: [(entity
+    key, reason)] for what it could not serve. ``bill``: {item: count} of ``new``. ``counts``:
+    {name: number}, the tool's own (networks, chests covered, ...). ``set_aside``: keys of the
+    layout's entities the tool was told not to keep, laid without (the script takes them out).
+    ``cover``: the record (``fkp.Cover``) that owns the new keys, for a layout that has none yet.
     ``layout.with_(result)`` adds ``new``, takes ``set_aside`` out and records ``cover``."""
     new: list = field(default_factory=list)
     missed: list = field(default_factory=list)
@@ -40,35 +48,38 @@ class Placed:
         return not self.missed
 
 
-def rect(tiles):
-    """Half-open tile rectangle ``(x0, x1, y0, y1)`` around a set of tiles."""
+def box_of(tiles):
+    """The box ``(x0, y0, x1, y1)`` round a set of cells: its first and last cells."""
     xs = [t[0] for t in tiles]
     ys = [t[1] for t in tiles]
-    return (min(xs), max(xs) + 1, min(ys), max(ys) + 1)
+    return (min(xs), min(ys), max(xs), max(ys))
 
 
-def overlap(rect, px, py, s):
-    """True when the tile rectangle overlaps the supply square with positive area (v4)."""
-    x0, x1, y0, y1 = rect
-    return x0 < px + s and x1 > px - s and y0 < py + s and y1 > py - s
+def overlap(box, x2, y2, s):
+    """True when the cells of ``box`` (first and last cells) overlap the square of half-width
+    ``s`` (a supply distance, in tiles) round the doubled centre ``(x2, y2)`` with positive
+    area."""
+    x0, y0, x1, y1 = box
+    s2 = 2 * s
+    return 2 * x0 < x2 + s2 and 2 * x1 + 2 > x2 - s2 and 2 * y0 < y2 + s2 and 2 * y1 + 2 > y2 - s2
 
 
 class Spots:
-    """Where a new entity of one footprint (``pole_size``, W x H) may stand: the frame, the
-    entities' tiles (``taken``, tile -> key), keep_out, what was placed so far (``placed``, a tile
-    set placements of several footprints may share). Poles and roboports search it.
-    2.1 (power domains): ``deny``, the tile rectangles of another domain's machines, which a new
+    """Where a new entity of one footprint (``pole_size``, W x H, facing north) may stand: the
+    frame, the entities' cells (``taken``, cell -> key), keep_out, what was placed so far
+    (``placed``, a cell set placements of several footprints may share). Poles and roboports
+    search it. 2.1 (power domains): ``deny``, the boxes of another domain's machines, which a new
     pole's supply square (``supply``) may not reach."""
 
     def __init__(self, taken, keep_out, size, pole_size, deny=(), supply=0.0):
-        self.taken = taken                       # tile -> entity key
+        self.taken = taken                       # cell -> entity key
         self.keep_out = keep_out
-        self.size = size                         # (W, H), an extent box (5.1), or None
-        # 2.1.35: the box new poles stand in, (x0, y0, x1, y1): the frame, or a sealed unit's.
-        # 5.1 (ISOTROPY-AUDIT rule 1): ``size`` may be the layout's extent box (``fkp.extent``),
-        # which reaches behind the origin
+        self.size = size                         # (W, H), an extent box, or None
+        # the box new entities stand in, (x0, y0, x1, y1), its first and last cells: the frame
+        # (``size`` cells from the origin, or the layout's extent box, which may reach behind
+        # the origin), or a sealed unit's (the caller sets ``bounds``)
         self.bounds = None if size is None else \
-            tuple(size) if len(size) == 4 else (0, 0, size[0], size[1])
+            tuple(size) if len(size) == 4 else (0, 0, size[0] - 1, size[1] - 1)
         self.pw, self.ph = pole_size
         self.placed = set()
         self.deny = list(deny)
@@ -78,14 +89,24 @@ class Spots:
         i, j = spot
         return [(i + dx, j + dy) for dy in range(self.ph) for dx in range(self.pw)]
 
-    def centre(self, spot):
-        return spot[0] + self.pw / 2, spot[1] + self.ph / 2
+    def origin(self, spot):
+        """The origin cell of the entity whose footprint starts at ``spot`` (SPEC G11)."""
+        return spot[0] + self.pw // 2, spot[1] + self.ph // 2
+
+    def spot_of(self, cell):
+        """The spot (first cell) of the entity whose origin is ``cell``: :meth:`origin` undone."""
+        return cell[0] - self.pw // 2, cell[1] - self.ph // 2
+
+    def centre2(self, spot):
+        """Twice the centre of the entity standing on ``spot`` (``cells.centre2``)."""
+        return cells.centre2(self.origin(spot), (self.pw, self.ph))
 
     def why(self, spot):
-        """None when a pole fits on ``spot``, else what stops it: frame, entity, keep_out, pole."""
+        """None when the entity fits on ``spot``, else what stops it: frame, entity, keep_out,
+        pole."""
         if self.bounds is not None:
-            x0, y0, x1, y1 = self.bounds
-            if any(not (x0 <= x < x1 and y0 <= y < y1) for x, y in self.tiles(spot)):
+            b = self.bounds
+            if any(not cells.in_box(b, t) for t in self.tiles(spot)):
                 return "frame"
         for t in self.tiles(spot):
             if t in self.taken:
@@ -97,19 +118,19 @@ class Spots:
             if t in self.placed:
                 return "pole"
         if self.deny:
-            cx, cy = self.centre(spot)
-            if any(overlap(r, cx, cy, self.supply) for r in self.deny):
+            cx2, cy2 = self.centre2(spot)
+            if any(overlap(r, cx2, cy2, self.supply) for r in self.deny):
                 return "domain"
         return None
 
     def free(self, spot):
         """``why(spot) is None``, in one pass (2.1.26: the bridge search asks it of every spot
-        within wire reach of every pole it walks from, and ``why`` built the tiles four times)."""
+        within wire reach of every pole it walks from, and ``why`` built the cells four times)."""
         i, j = spot
         pw, ph = self.pw, self.ph
         if self.bounds is not None:
             x0, y0, x1, y1 = self.bounds
-            if i < x0 or j < y0 or i + pw > x1 or j + ph > y1:
+            if i < x0 or j < y0 or i + pw - 1 > x1 or j + ph - 1 > y1:
                 return False
         taken, keep_out, placed = self.taken, self.keep_out, self.placed
         for y in range(j, j + ph):
@@ -118,8 +139,8 @@ class Spots:
                 if t in taken or t in keep_out or t in placed:
                     return False
         if self.deny:
-            cx, cy = i + pw / 2, j + ph / 2
-            if any(overlap(r, cx, cy, self.supply) for r in self.deny):
+            cx2, cy2 = self.centre2(spot)
+            if any(overlap(r, cx2, cy2, self.supply) for r in self.deny):
                 return False
         return True
 
@@ -129,15 +150,17 @@ class Spots:
     def lift(self, spot):
         self.placed.difference_update(self.tiles(spot))
 
-    def spots_reaching(self, rect, s):
+    def spots_reaching(self, box, s):
         """Every spot (free or not) from which a square of half-width ``s`` round the
-        footprint's centre (a pole's supply area) overlaps ``rect``."""
-        x0, x1, y0, y1 = rect
+        footprint's centre (a pole's supply area) overlaps ``box`` (first and last cells), north
+        to south, then west to east."""
+        x0, y0, x1, y1 = box
+        r = math.ceil(s)                         # the reach in whole cells, for the scan's edges
         out = []
-        for j in range(math.floor(y0 - s - self.ph), math.ceil(y1 + s) + 1):
-            for i in range(math.floor(x0 - s - self.pw), math.ceil(x1 + s) + 1):
-                cx, cy = self.centre((i, j))
-                if overlap(rect, cx, cy, s):
+        for j in range(y0 - r - self.ph, y1 + r + 2):
+            for i in range(x0 - r - self.pw, x1 + r + 2):
+                cx2, cy2 = self.centre2((i, j))
+                if overlap(box, cx2, cy2, s):
                     out.append((i, j))
         return out
 

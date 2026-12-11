@@ -2213,7 +2213,7 @@ def _seed_blocker(cat, job, seed, route):
                     edge.append(n)
         return seen
     for e in changed:
-        (x, y) = (e.x, e.y)
+        at_e = _cell_text(cat, e)
         tiles = fkpmod.tiles_of(cat, e)
         how = "turning it" if e.key in by_key else "taking it up"
         best = None
@@ -2222,7 +2222,7 @@ def _seed_blocker(cat, job, seed, route):
                 for way, at in (("into", drop), ("out of", pick)):
                     name = _end_at(job, at, way)
                     if name is not None:
-                        return (f"the seed's piece at {x},{y} takes the tile the inserter "
+                        return (f"the seed's piece at {at_e} takes the tile the inserter "
                                 f"{way} {name} needs (the search would stand that hand on it, "
                                 f"{how})")
         for t in tiles:
@@ -2235,12 +2235,19 @@ def _seed_blocker(cat, job, seed, route):
                         best = (along, way, name, h)
         if best is not None:
             _n, way, name, h = best
-            return (f"the seed's piece at {x},{y} takes the tile the inserter {way} {name} "
+            return (f"the seed's piece at {at_e} takes the tile the inserter {way} {name} "
                     f"needs (the search reaches that end only by {how}, its hand at "
-                    f"{h.x},{h.y})")
+                    f"{_cell_text(cat, h)})")
     e = changed[0]
     return (f"the lane search reaches the net's ends only by "
-            f"{'turning' if e.key in by_key else 'taking up'} the seed's piece at {e.x},{e.y}")
+            f"{'turning' if e.key in by_key else 'taking up'} the seed's piece at "
+            f"{_cell_text(cat, e)}")
+
+
+def _cell_text(cat, e):
+    """``e``'s origin cell as text, ``X,Y``: what a failure line prints for a piece."""
+    x, y = cat.origin_of(e.name, e.x, e.y, e.dir)
+    return f"{x},{y}"
 
 
 def _seed_butts(cat, job, seed):
@@ -2256,7 +2263,8 @@ def _seed_butts(cat, job, seed):
             name = _end_at(job, front, "into") or _end_at(job, front, "out of")
             if name is not None:
                 way = "into" if _end_at(job, front, "into") else "out of"
-                return (f"the seed's piece at {e.x},{e.y} takes the tile the inserter {way} "
+                return (f"the seed's piece at {_cell_text(cat, e)} takes the tile the inserter "
+                        f"{way} "
                         f"{name} needs (it points straight into {name}, with no tile for a "
                         f"hand between)")
     return None
@@ -2312,7 +2320,7 @@ def _seed_pair(cat, job, ents, frames, js, box, limit, terrain, avoid, pinned, *
         used.add(e.key)
         out.append(e)
     if at:
-        moved = sorted(f"{p.name} {p.x},{p.y}" for p in at.values())
+        moved = sorted(f"{p.name} {_cell_text(cat, p)}" for p in at.values())
         return None, f"the search did not keep the seed's {', '.join(moved[:3])}"
     return out, f"through your seed, {len(pinned)} carriers; the pair searched whole over it: {how}"
 
@@ -3762,7 +3770,8 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
     for e in laid:
         ts = fkpmod.tiles_of(cat, e)
         if ts & seen:
-            return None, f"the growth lays two pieces on one tile ({e.name} at {e.x},{e.y})", kept
+            return None, (f"the growth lays two pieces on one tile ({e.name} at "
+                          f"{_cell_text(cat, e)})"), kept
         seen |= ts
     route = out + laid
     if seed and (turned or {e.key for e in out} != mine):

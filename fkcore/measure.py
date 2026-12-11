@@ -3,10 +3,11 @@
 Fair play: only the area the agent names. Two reads of every crafting machine there (assemblers and
 furnaces: ``LuaEntity.products_finished``, the crafts it finished in its life), ``seconds`` apart.
 A machine's rate is its crafts per second times its recipe's products. Each machine is matched to
-the design by position and name, so its rate lands on its instance (``<factory>/<instance>``),
-and is compared with the rate model's rate for that instance (``rates.solve``: utilization times
-full speed). Drills and labs are not measured in V1 (they finish no products). The reads go
-through ``helpers.write_file`` like a snapshot; nothing is written to the world.
+the design by its origin cell and name (its game position read through ``cat.origin_of``), so its
+rate lands on its instance (``<factory>/<instance>``), and is compared with the rate model's rate
+for that instance (``rates.solve``: utilization times full speed). Drills and labs are not measured
+in V1 (they finish no products). The reads go through ``helpers.write_file`` like a snapshot;
+nothing is written to the world.
 """
 from __future__ import annotations
 
@@ -21,14 +22,15 @@ __all__ = ["lua_read", "read", "measure", "Measure"]
 
 
 def lua_read(surface, area, tag):
-    x0, y0, x1, y1 = area
+    """Lua that reads the crafting machines in ``area`` (a box: its first and last cells)."""
+    x0, y0, x1, y1 = link.game_area(area)
     return f"""
 local s = game.get_surface({json.dumps(surface)})
 local out = {{}}
 for _, e in pairs(s.find_entities_filtered{{area = {{{{{x0},{y0}}},{{{x1},{y1}}}}}, type = {{'assembling-machine', 'furnace'}}}}) do
   local ok, r = pcall(e.get_recipe)
-  out[#out + 1] = {{n = e.name, x = e.position.x, y = e.position.y, pf = e.products_finished,
-    rc = ok and r and r.name or nil, st = e.status}}
+  out[#out + 1] = {{n = e.name, x = e.position.x, y = e.position.y, d = e.direction,
+    pf = e.products_finished, rc = ok and r and r.name or nil, st = e.status}}
 end
 helpers.write_file('fk5/{tag}.json', helpers.table_to_json({{tick = game.tick, machines = out}}), false)
 rcon.print(#out)
@@ -52,7 +54,7 @@ class Measure:
                                                                           rows, unmatched)
 
     def lines(self):
-        head = (f"measure area {cells.area_text(cells.from_half_open(self.area))}: {self.ticks} ticks "
+        head = (f"measure area {cells.area_text(self.area)}: {self.ticks} ticks "
                 f"({self.ticks / 60:.1f} s), {sum(r['machines'] for r in self.rows)} machines "
                 f"matched to the design, {self.unmatched} not")
         out = [head, f"  {'instance':<26} {'item':<28} {'measured/min':>13} {'model/min':>10} "
@@ -66,17 +68,31 @@ class Measure:
         return out
 
 
+def _machine_at(cat, m):
+    """A machine read from the game -> (name, origin x, origin y); None for a position its
+    prototype can't stand at, or a name the catalog lacks."""
+    try:
+        return (m["n"],) + tuple(cat.origin_of(m["n"], float(m["x"]), float(m["y"]), m.get("d")))
+    except (KeyError, ValueError):
+        return None
+
+
 def measure(r, s, cat, area, flats, models, seconds=30.0):
-    """``s`` the composed surface, ``flats``/``models`` per factory (``rates.solve``). -> Measure."""
+    """``s`` the composed surface (its entities by origin cell, ``x``, ``y``), ``area`` a box (its
+    first and last cells), ``flats``/``models`` per factory (``rates.solve``). -> Measure."""
     a = read(r, s.name, area, "measure-a")
     time.sleep(seconds)
     b = read(r, s.name, area, "measure-b")
     ticks = int(b["tick"]) - int(a["tick"])
-    first = {(m["n"], round(float(m["x"]), 3), round(float(m["y"]), 3)): m for m in a["machines"]}
-    design = {(e.name, round(float(e.x), 3), round(float(e.y), 3)): e for e in s.entities.values()}
+    first = {}
+    for m in a["machines"]:
+        k = _machine_at(cat, m)
+        if k is not None:
+            first[k] = m
+    design = {(e.name, e.x, e.y): e for e in s.entities.values()}  # scan: Placed's origin cell
     per, unmatched = {}, 0
     for m in b["machines"]:
-        k = (m["n"], round(float(m["x"]), 3), round(float(m["y"]), 3))
+        k = _machine_at(cat, m)
         e, m0 = design.get(k), first.get(k)
         if e is None or m0 is None or e.plot is None:
             unmatched += 1

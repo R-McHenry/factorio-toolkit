@@ -22,14 +22,15 @@ class DesignFilesTest(unittest.TestCase):
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def test_a_net_file_round_trips(self):
-        e = fkp.Entity("~a|b/b0", "transport-belt", 1.5, 2.5, 4, {"net": "a|b"})
+        e = fkp.Layout("factory", "main").entity("~a|b/b0", "transport-belt", 1, 2, 4,
+                                                 {"net": "a|b"})
         design.write_net(self.out, "main", "a|b", "unrouted", [e], "no way\npast x", 2.25, "k1")
         path = design.net_path(self.out, "main", "a|b")
         self.assertNotIn("|", os.path.basename(path))
         rec = design.read_net(path)
         self.assertEqual((rec["net"], rec["status"], rec["why"], rec["took"], rec["key"]),
                          ("a|b", "unrouted", "no way past x", 2.2, "k1"))
-        self.assertEqual([(x.key, x.x, x.y) for x in rec["ents"]], [("~a|b/b0", 1.5, 2.5)])
+        self.assertEqual([(x.key, rec["lay"].xy(x)) for x in rec["ents"]], [("~a|b/b0", (1, 2))])
         design.write_net(self.out, "main", "mall/fe", "routed", [])
         self.assertTrue(os.path.exists(os.path.join(self.out, "design", "main", "nets", "mall",
                                                     "fe.net")))
@@ -182,7 +183,8 @@ class DesignFlowTest(unittest.TestCase):
         # the rest of gear through it, and later builds keep the seed
         from fkcore.__main__ import main
         self.build(to="route")
-        self.assertEqual(main(["seed", self.dir, "gear", "splitter 9,30.5 S"]), 0)
+        # a splitter facing south on cells 8..9 of row 30: its origin cell is 8,30
+        self.assertEqual(main(["seed", self.dir, "gear", "splitter 8,30 S"]), 0)
         rec = design.read_all(self.out, "main")["gear"]
         self.assertEqual((rec["status"], rec["seed"]), ("seeded", ["~gear/p0"]))
         self.assertEqual(main(["step", self.script, "route"]), 0)
@@ -194,7 +196,7 @@ class DesignFlowTest(unittest.TestCase):
                                     r"gears\.out: .*into the back of ~gear/")
         rec = design.read_all(self.out, "main")["gear"]
         self.assertEqual((rec["status"], rec["seed"]), ("routed", ["~gear/p0"]))
-        self.assertIn(("splitter", 9, 30.5), {(e.name, e.x, e.y) for e in rec["ents"]})
+        self.assertIn(("splitter", (8, 30)), {(e.name, rec["lay"].xy(e)) for e in rec["ents"]})
         self.build(to="report_checks")
         self.assertIn("12 nets: 12 connected", self.read("out/report_checks.txt"))
         self.assertEqual(design.read_all(self.out, "main")["gear"]["seed"], ["~gear/p0"])
@@ -204,7 +206,7 @@ class DesignFlowTest(unittest.TestCase):
         # route --area: pin everything outside an area, work within it
         from fkcore.__main__ import main
         self.build(to="route")
-        before = {n: sorted((e.x, e.y) for e in r["ents"])
+        before = {n: sorted(r["lay"].xy(e) for e in r["ents"])
                   for n, r in design.read_all(self.out, "main").items()}
         self.assertEqual(main(["step", self.script, "route", "--with",
                                "route --area 14,20,27,33"]), 0)
@@ -219,7 +221,7 @@ class DesignFlowTest(unittest.TestCase):
         stood = [n for n, r in recs.items() if r["status"] == "kept"]
         self.assertEqual(len(stood), outside)
         for n in stood:                                  # exactly as they were
-            self.assertEqual(sorted((e.x, e.y) for e in recs[n]["ents"]), before[n])
+            self.assertEqual(sorted(recs[n]["lay"].xy(e) for e in recs[n]["ents"]), before[n])
         self.assertEqual(main(["step", self.script, "route", "--with", "route --area 1,2,3"]), 2)
 
     def test_a_net_that_fails_keeps_the_route_that_stands(self):
@@ -252,7 +254,7 @@ class DesignFlowTest(unittest.TestCase):
         self.assertEqual(main(["step", self.script, "route", "--try", "0,52", "20,52"]), 0)
         text = self.read("out/route.txt")
         self.assertRegex(text, r"main: try 0,52 -> 20,52: \d+ carriers, .*nothing laid")
-        self.assertIn("transport-belt 0.5,52.5", text)
+        self.assertIn("transport-belt 0,52", text)                  # its origin cell
         after = {n: (r["status"], len(r["ents"])) for n, r in design.read_all(self.out, "main").items()}
         self.assertEqual(after, before)
         self.assertEqual(main(["step", self.script, "route", "--try", "0,52", "x"]), 2)

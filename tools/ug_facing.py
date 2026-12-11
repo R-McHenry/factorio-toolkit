@@ -31,7 +31,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from fkcore import fkp  # noqa: E402
+from fkcore import centres, fkp  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from fkcore.connect import graph  # noqa: E402
 from tools.laptop_server import LaptopServer  # noqa: E402
@@ -128,8 +128,9 @@ def _spec(rows):
 def _judge(rows):
     lines = []
     for i, (y, ug, d, *rest) in enumerate(rows):
-        lines.append(f"e u/{i} {rest[0] if rest else U} 0.5,{y + 0.5} {d} ug={ug}")
-    g = graph(fkp.loads("fkp 1 factory t\n" + "\n".join(lines)), CAT)
+        lines.append(f"e u/{i} {rest[0] if rest else U} 0,{y} {d} ug={ug}")
+    # the judge is the router's side: it takes the layout by game centres (centres.enter)
+    g = graph(centres.enter(fkp.loads("fkp 2 factory t\n" + "\n".join(lines)), CAT), CAT)
     key_y = {f"u/{i}": row[0] for i, row in enumerate(rows)}
     pairs = {frozenset((key_y[a], key_y[b])) for a, b in g.pairs.items()}
     return pairs, bool(g.facing), bool(g.order)

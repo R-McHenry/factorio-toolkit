@@ -15,7 +15,7 @@ import os
 import unittest
 from unittest import mock
 
-from fkcore import circuits, expand, facts, fkp, lang, learn, route, templates
+from fkcore import circuits, expand, facts, fkp, lang, learn, steps, templates
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -75,7 +75,7 @@ class SpoilDriverTest(unittest.TestCase):
     def test_spoilage_stays_off_the_product_hand(self):
         flat = flat_of(CHAMBER, self.cat)
         lay, _notes = expand.expand_factory(flat, self.cat)
-        r = route.route_layout(flat, lay, self.cat)
+        r = steps.route(flat, lay, self.cat)
         self.assertEqual(r.failed, {})
         hands = {e.attrs.get("net"): e.attrs.get("filter") for e in r.layout.entities.values()
                  if "inserter" in e.name and e.attrs.get("net") in ("m", "sp")}
@@ -107,7 +107,7 @@ net eng items engine-unit: bq -> bsc
         cat = Catalog.load()
         flat = flat_of(self.SRC, cat)
         lay, _notes = expand.expand_factory(flat, cat)
-        r = route.route_layout(flat, lay, cat)
+        r = steps.route(flat, lay, cat)
         before = {k: e.attrs.get("filter") for k, e in r.layout.entities.items()
                   if e.attrs.get("filter")}
         self.assertTrue(before)
@@ -140,8 +140,7 @@ class BeltReaderTest(unittest.TestCase):
     def test_a_both_lanes_net_is_read(self):
         lay = fkp.Layout("factory", "t", size=(4, 4))
         for i in range(3):
-            lay.add(fkp.Entity(f"~g/s/b{i}", "transport-belt", 0.5, i + 0.5, 0,
-                               {"net": "g/s|g/s"}))
+            lay.put(f"~g/s/b{i}", "transport-belt", 0, i, 0, {"net": "g/s|g/s"})
         cat = Catalog.load()
         flat = flat_of("a = Chest<plain>\n", cat)
         L = circuits._Layer(flat, lay, cat)

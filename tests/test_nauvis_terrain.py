@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import connect, fkp, flow, terrain
+from fkcore import connect, fkp, flow, steps, terrain
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate_file
 
@@ -38,7 +38,7 @@ class NauvisTerrainTest(unittest.TestCase):
     def test_the_terrain_numbers(self):
         t = self.t
         self.assertEqual((t.surface, t.area, len(t.water), len(t.cliffs), len(t.cliff_tiles)),
-                         ("nauvis", (-176, 56, 216, 288), 644, 6, 42))
+                         ("nauvis", (-176, 56, 215, 287), 644, 6, 42))
         self.assertEqual([(p.n, len(p.tiles), p.amount) for p in t.patches["iron-ore"]],
                          [(1, 874, 450303), (2, 329, 876377)])
 
@@ -64,7 +64,7 @@ class NauvisTerrainTest(unittest.TestCase):
         for factory in ("iron", "gears"):
             lay = self.ctx.layouts[factory]
             flat = elaborate_file(os.path.join(self.dir, f"{factory}.fk"), CAT)
-            rep = connect.connect(lay, CAT, connect.endpoints(flat))
+            rep = steps.connect_layout(lay, CAT, connect.endpoints(flat))
             self.assertEqual({r.status for r in rep.nets.values()}, {"connected"}, factory)
             self.assertEqual(rep.leaks, [])
             self.assertEqual(fkp.invariants(lay, CAT, nets=flat.nets), [])

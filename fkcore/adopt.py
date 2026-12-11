@@ -19,7 +19,6 @@ source rewriter. Pure, stdlib only.
 """
 from __future__ import annotations
 
-import math
 import re
 from dataclasses import dataclass
 
@@ -36,8 +35,9 @@ class AdoptError(ValueError):
 
 
 def adopt(lay, plot, things, net, cat, marks=None):
-    """Add ``things`` (scene Things on the surface) to factory layout ``lay`` as carriers of
-    ``net``. -> (new keys, names of the marks that covered only them)."""
+    """Add ``things`` (scene Things on the surface, each at its origin cell) to factory layout
+    ``lay`` as carriers of ``net``: the plot is unturned, so a surface cell less the plot's first
+    cell is the factory's cell. -> (new keys, names of the marks that covered only them)."""
     if plot.rot:
         raise AdoptError(f"plot {plot.factory} is turned; adopt takes unturned plots only")
     used = [int(k.rsplit("/a", 1)[1]) for k in lay.entities
@@ -51,23 +51,17 @@ def adopt(lay, plot, things, net, cat, marks=None):
         attrs = {"net": net}
         if t.get("ug"):
             attrs["ug"] = _UG.get(t["ug"], t["ug"])
-        e = fkpmod.Entity(f"~{net}/a{k}", t["name"], _clean(t["x"] - plot.x),
-                          _clean(t["y"] - plot.y), int(t.get("direction") or 0), attrs)
-        lay.add(e)
+        e = lay.put(f"~{net}/a{k}", t["name"], t["x"] - plot.x, t["y"] - plot.y,
+                    int(t.get("direction") or 0), attrs)
         keys.append(e.key)
         k += 1
         tiles |= {(int(a), int(b)) for a, b in t["tiles"]}
     covered = []
     for name, m in (marks or {}).items():
-        mt = {(math.floor(x), math.floor(y)) for x, y in m.tiles}
+        mt = {tuple(c) for c in m.tiles}                 # a mark's cells
         if mt and mt <= tiles:
             covered.append(name)
     return keys, covered
-
-
-def _clean(v):
-    v = float(v)
-    return int(v) if v.is_integer() else v
 
 
 #: the blueprint fields a ``set`` line writes as a raw ``bp.`` setting (2.1)

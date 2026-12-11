@@ -6,7 +6,7 @@ import os
 import tempfile
 import unittest
 
-from fkcore import compiled, expand, fkp as fkpmod, lang, route
+from fkcore import centres, compiled, expand, fkp as fkpmod, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -64,7 +64,7 @@ gb = Gears @(19, 21, rot 2)
 def placed(text):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
-    return flat, expand.expand_factory(flat, CAT)[0]
+    return flat, centres.enter(expand.expand_factory(flat, CAT)[0], CAT)   # the router's side
 
 
 def carriers(lay, prefix, dx=0, dy=0):
@@ -86,7 +86,7 @@ class CompileOnceTest(unittest.TestCase):
         self.assertEqual(carriers(r.layout, "ga/"), carriers(r.layout, "gb/", 0, 12))
         self.assertEqual(carriers(r.layout, "ga/"), carriers(r.layout, "gc/", 24, 0))
         self.assertTrue(carriers(r.layout, "ga/"))
-        self.assertEqual(fkpmod.invariants(r.layout, CAT), [])
+        self.assertEqual(fkpmod.invariants(centres.leave(r.layout, CAT), CAT), [])
         self.assertEqual(route.seal_checks(flat, r.layout, CAT), [])
         self.assertIn("compiled once", next(ln for ln in r.lines if ln.startswith("routed    gb/g")))
 
@@ -99,7 +99,7 @@ class CompileOnceTest(unittest.TestCase):
         turned = sorted((k, n, 20 - x, 10 - (y - 12), None if d is None else (d + 8) % 16)
                         for k, n, x, y, d in carriers(r.layout, "gb/"))
         self.assertEqual(carriers(r.layout, "ga/"), turned)
-        self.assertEqual(fkpmod.invariants(r.layout, CAT), [])
+        self.assertEqual(fkpmod.invariants(centres.leave(r.layout, CAT), CAT), [])
         self.assertEqual(route.seal_checks(flat, r.layout, CAT), [])
         with tempfile.TemporaryDirectory() as store:
             first = route.route_layout(flat, lay, CAT, store=store)
@@ -123,7 +123,7 @@ class CompileOnceTest(unittest.TestCase):
         self.assertIn("6 sealed modules", compile_line(r))
         self.assertIn("4 laid as a twin", compile_line(r))
         self.assertEqual(carriers(r.layout, "pa/"), carriers(r.layout, "pb/", 0, 20))
-        self.assertEqual(fkpmod.invariants(r.layout, CAT), [])
+        self.assertEqual(fkpmod.invariants(centres.leave(r.layout, CAT), CAT), [])
         self.assertEqual(route.seal_checks(flat, r.layout, CAT), [])
 
     def test_the_store_keeps_a_compiled_module_for_the_next_build(self):
@@ -138,7 +138,7 @@ class CompileOnceTest(unittest.TestCase):
             self.assertEqual(r.failed, {})
             self.assertIn("1 from the compiled store", compile_line(r))
             self.assertEqual(carriers(first.layout, "ga/"), carriers(r.layout, "gz/", 40, 30))
-            self.assertEqual(fkpmod.invariants(r.layout, CAT), [])
+            self.assertEqual(fkpmod.invariants(centres.leave(r.layout, CAT), CAT), [])
 
     def test_a_stored_module_of_another_router_version_is_laid_again(self):
         # 3.1: compiled.ROUTER is the one version; it is in the key, so a stored entry of another
@@ -227,7 +227,7 @@ class CompileOnceTest(unittest.TestCase):
         none = frozenset()
         self.assertTrue(route._fits(CAT, got, ground, sealed["gb"], none, none))
         first = got["gb/g"][0]
-        tile = next(iter(fkpmod.tiles_of(CAT, first)))
+        tile = next(iter(centres.tiles_of(CAT, first)))
         self.assertFalse(route._fits(CAT, got, ground, sealed["gb"], none, frozenset({tile})))
         self.assertFalse(route._fits(CAT, got, ground, sealed["gb"], frozenset({tile}), none))
         self.assertFalse(route._fits(CAT, got, ground + [first], sealed["gb"], none, none))
@@ -255,7 +255,7 @@ class CompileOnceTest(unittest.TestCase):
             with open(os.path.join(d, "out", "frames.json"), "w", encoding="utf-8") as fh:
                 json.dump({"design": "t.fk", "hulls": stale}, fh)
             flat = elaborate(f, dict(f.modules), CAT, "t")      # bound afresh: reads the file
-            lay = expand.expand_factory(flat, CAT)[0]
+            lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
             self.assertEqual(hull.bind(flat).source("gb"), "hull")
             r = route.route_layout(flat, lay, CAT)
             self.assertEqual(r.failed, {})
@@ -275,7 +275,7 @@ class CompileOnceTest(unittest.TestCase):
 
     def test_a_lane_pairs_inserter_keeps_its_plus(self):
         # the megaloop's twins: a lane pair's inserter is written a+b, its job (and key) a|b
-        e = fkpmod.Entity("~u/x|u/y/i0", "fast-inserter", 1.5, 2.5, 4, {"net": "u/x+u/y"})
+        e = centres.Entity("~u/x|u/y/i0", "fast-inserter", 1.5, 2.5, 4, {"net": "u/x+u/y"})
         got = route._moved_entity(e, "u/x|u/y", "v/x|v/y", 10, 0, "u", "v")
         self.assertEqual((got.key, got.attrs["net"], got.x), ("~v/x|v/y/i0", "v/x+v/y", 11.5))
         with tempfile.TemporaryDirectory() as store:

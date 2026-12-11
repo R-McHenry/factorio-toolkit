@@ -116,10 +116,10 @@ class DnpBuildTest(unittest.TestCase):
 
     def test_a_scaling_row_grows_where_it_stands(self):
         _ctx, lay = self.build()
-        before = {(e.name, e.x, e.y, e.dir) for e in lay.entities.values()}
+        before = {(e.name, *lay.xy(e), lay.dir(e)) for e in lay.entities.values()}
         self.write("t.fk", SRC.replace("built=2", "built=3").replace("dnp gears\n", ""))
         _ctx, lay = self.build()
-        self.assertEqual({(e.name, e.x, e.y, e.dir) for e in lay.entities.values()}, before)
+        self.assertEqual({(e.name, *lay.xy(e), lay.dir(e)) for e in lay.entities.values()}, before)
         # every net stands as it was laid: nothing routed again (the summary also counts the
         # pass-through nets, which lay nothing, between "kept" and the pinned count)
         self.assertRegex(self.read("out/route.txt"), r"t: 0 routed, \d+ kept[,(]")
@@ -189,8 +189,8 @@ class DnpCoverTest(unittest.TestCase):
     def test_a_dnp_pole_powers_nothing(self):
         from fkcore.cover import cover_power
         lay = fkp.Layout("factory", "t", size=(12, 8))
-        lay.add(fkp.Entity("a/m0", "assembling-machine-1", 2.5, 2.5, 0, {}))
-        lay.add(fkp.Entity("p/m0", "medium-electric-pole", 4.5, 2.5, 0, {}))
+        lay.put("a/m0", "assembling-machine-1", 2, 2, 0)          # cells 1..3, 1..3
+        lay.put("p/m0", "medium-electric-pole", 4, 2, 0)
         poles, _rep = cover_power(lay, CAT)
         self.assertEqual(poles, [])                      # its own pole powers it
         lay.entities["p/m0"].attrs["dnp"] = 1
@@ -202,9 +202,9 @@ class DnpCoverTest(unittest.TestCase):
         # poles. The cover still lays them all, ready; only the ones the built part needs are built
         from fkcore.cover import cover_power
         lay = fkp.Layout("factory", "t", size=(60, 8))
-        lay.add(fkp.Entity("src/p", "medium-electric-pole", 0.5, 0.5, 0, {}))
-        lay.add(fkp.Entity("a/m0", "assembling-machine-1", 12.5, 2.5, 0, {}))
-        lay.add(fkp.Entity("b/m0", "assembling-machine-1", 40.5, 2.5, 0, {"dnp": 1}))
+        lay.put("src/p", "medium-electric-pole", 0, 0, 0)
+        lay.put("a/m0", "assembling-machine-1", 12, 2, 0)         # cells 11..13, 1..3
+        lay.put("b/m0", "assembling-machine-1", 40, 2, 0, {"dnp": 1})   # cells 39..41, 1..3
         poles, rep = cover_power(lay, CAT)
         built = [p for p in poles if not p.attrs.get("dnp")]
         idle = [p for p in poles if p.attrs.get("dnp")]
@@ -214,19 +214,23 @@ class DnpCoverTest(unittest.TestCase):
         self.assertIn("only for DNP pieces", rep.summary())
         # what is built powers a/m0 and wires back to src/p, and needs nothing past it
         from fkcore.cover import _Node, _groups, _overlap
-        nodes = [_Node(0.5, 0.5, 3.5, 9)] + [_Node(p.x, p.y, 3.5, 9) for p in built]
+
+        def node(p):
+            return _Node(lay.xy(p), (1, 1), 3.5, 9)
+        nodes = [_Node((0, 0), (1, 1), 3.5, 9)] + [node(p) for p in built]
         self.assertEqual(len(_groups(nodes)), 1)
-        self.assertTrue(any(_overlap((11, 14, 1, 4), p.x, p.y, 3.5) for p in built))
-        self.assertTrue(all(p.x < 20 for p in built))
-        self.assertTrue(any(_overlap((39, 42, 1, 4), p.x, p.y, 3.5) for p in idle))
+        a_box, b_box = (11, 1, 13, 3), (39, 1, 41, 3)
+        self.assertTrue(any(_overlap(a_box, node(p).x2, node(p).y2, 3.5) for p in built))
+        self.assertTrue(all(lay.xy(p)[0] < 20 for p in built))
+        self.assertTrue(any(_overlap(b_box, node(p).x2, node(p).y2, 3.5) for p in idle))
         # Rory 11-11: the reducer never depowers anything. Taking the bridge between a/m0's pole
         # and the root, or a/m0's own pole, fails the check; the pick passes it
         from fkcore.cover import _keeps_power
-        root = _Node(0.5, 0.5, 3.5, 9, key="src/p")
-        a_pole = _Node(12.5, 0.5, 3.5, 9, spot=(12, 0))
-        bridge = _Node(6.5, 0.5, 3.5, 9, spot=(6, 0))
-        far = _Node(40.5, 0.5, 3.5, 9, spot=(40, 0))
-        nodes, rects = [root, a_pole, bridge, far], [(11, 14, 1, 4)]
+        root = _Node((0, 0), (1, 1), 3.5, 9, key="src/p")
+        a_pole = _Node((12, 0), (1, 1), 3.5, 9, spot=(12, 0))
+        bridge = _Node((6, 0), (1, 1), 3.5, 9, spot=(6, 0))
+        far = _Node((40, 0), (1, 1), 3.5, 9, spot=(40, 0))
+        nodes, rects = [root, a_pole, bridge, far], [a_box]
         self.assertTrue(_keeps_power(nodes, 1, rects, {id(far)}))
         self.assertFalse(_keeps_power(nodes, 1, rects, {id(far), id(bridge)}))
         self.assertFalse(_keeps_power(nodes, 1, rects, {id(a_pole)}))
@@ -316,7 +320,9 @@ class DnpGameTest(unittest.TestCase):
                 rep = applymod.apply(r, self.s, CAT, None, policy=WATCH,
                                      net_items=NETS, own=self.rec, confirm=confirm)
             self.assertNotIn(self.key, [row["src"] for row in pasted])
-            took = (self.e.name, float(self.e.x), float(self.e.y)) in \
+            # the order names it at its game position (a composed entity holds its origin cell)
+            gx, gy = CAT.centre_of(self.e.name, (self.e.x, self.e.y), self.e.dir)
+            took = (self.e.name, float(gx), float(gy)) in \
                 {(n, float(x), float(y)) for n, x, y in r.ordered}
             self.assertTrue(took)
             self.assertEqual((rep.dnp_kept, rep.dnp_taken), (0, 1))

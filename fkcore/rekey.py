@@ -15,6 +15,7 @@ Only an exact pair is a rename: two candidates for one name, a move, or a change
 """
 from __future__ import annotations
 
+import dataclasses
 import re
 
 from . import fkp as fkpmod
@@ -81,10 +82,11 @@ def key(k, ren):
 
 
 def entity(e, ren):
+    """``e`` under its new key and nets, at the same place: its piece kept, in its node."""
     attrs = dict(e.attrs)
     if "net" in attrs:
         attrs["net"] = net(attrs["net"], ren)
-    return fkpmod.Entity(key(e.key, ren), e.name, e.x, e.y, e.dir, attrs)
+    return dataclasses.replace(e, key=key(e.key, ren), attrs=attrs)
 
 
 def _end(end, ren):

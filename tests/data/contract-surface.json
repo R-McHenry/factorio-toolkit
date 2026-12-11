@@ -402,6 +402,13 @@
    "which",
    "extra"
   ],
+  "connect_layout": [
+   "args",
+   "layout",
+   "cat",
+   "ends",
+   "ports"
+  ],
   "cover_power": [
    "args",
    "layouts",
@@ -453,6 +460,14 @@
    "previous",
    "blocked"
   ],
+  "foreign_ends": [
+   "args",
+   "layout",
+   "cat",
+   "flat",
+   "ports",
+   "nets"
+  ],
   "hands": [
    "args",
    "layouts",
@@ -483,6 +498,13 @@
    "only",
    "settings"
   ],
+  "lane_graph": [
+   "args",
+   "layout",
+   "cat",
+   "hand",
+   "bulk_hand"
+  ],
   "modules_of": [
    "args",
    "surface",
@@ -491,6 +513,21 @@
   "need_of": [
    "args",
    "table"
+  ],
+  "net_flow": [
+   "args",
+   "flat",
+   "layout",
+   "cat",
+   "net",
+   "unbounded",
+   "lanes"
+  ],
+  "one_inserter": [
+   "args",
+   "layout",
+   "cat",
+   "nets"
   ],
   "place": [
    "args",
@@ -514,6 +551,12 @@
    "cat",
    "reach",
    "surface"
+  ],
+  "region_ground": [
+   "args",
+   "flat",
+   "jobs",
+   "regions"
   ],
   "report_bom": [
    "args",
@@ -570,7 +613,14 @@
    "net_settings",
    "asks",
    "only",
-   "kept_seeds"
+   "kept_seeds",
+   "hands_allow"
+  ],
+  "route_jobs": [
+   "args",
+   "flat",
+   "layout",
+   "cat"
   ],
   "route_net": [
    "args",
@@ -587,6 +637,25 @@
    "cat",
    "unit",
    "settings"
+  ],
+  "routed_ends": [
+   "args",
+   "flat",
+   "layout",
+   "cat",
+   "model",
+   "lg",
+   "nominal"
+  ],
+  "routed_rates": [
+   "args",
+   "flat",
+   "layout",
+   "cat",
+   "model",
+   "hand",
+   "bulk_hand",
+   "more"
   ],
   "search": [
    "args",
@@ -608,6 +677,21 @@
    "ground",
    "payback"
   ],
+  "table_required": [
+   "args",
+   "flat",
+   "layout",
+   "cat",
+   "table",
+   "hand",
+   "bulk_hand"
+  ],
+  "tag_dnp": [
+   "args",
+   "flat",
+   "layout",
+   "cat"
+  ],
   "tier": [
    "args",
    "layouts",
@@ -623,6 +707,15 @@
    "models",
    "note",
    "tables"
+  ],
+  "try_route": [
+   "args",
+   "flat",
+   "layout",
+   "cat",
+   "a",
+   "b",
+   "blocked"
   ],
   "write_layout": [
    "args",

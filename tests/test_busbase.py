@@ -14,7 +14,7 @@ by a spine factory that uses copper and iron from the bus". It needed three thin
 import os
 import unittest
 
-from fkcore import contract, expand, lang, route
+from fkcore import centres, contract, expand, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, load
 
@@ -32,7 +32,7 @@ class BusBaseTest(unittest.TestCase):
     def setUpClass(cls):
         cls.flat = flat_of_file(BASE)
         lay, _notes = expand.expand_factory(cls.flat, CAT)
-        cls.routed = route.route_layout(cls.flat, lay, CAT)
+        cls.routed = route.route_layout(cls.flat, centres.enter(lay, CAT), CAT)
 
     def test_it_routes_clean(self):
         self.assertEqual(self.routed.failed, {})

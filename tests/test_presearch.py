@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import flow, fkp, route
+from fkcore import centres, flow, fkp, route
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -70,7 +70,7 @@ def _seal_checks_whole(flat, lay, cat):
             f"{x0},{y0}..{x1 - 1},{y1 - 1} ({claim.area} tiles of the box: its shape)"
         for key, e in lay.entities.items():
             net = e.attrs.get("net")
-            tiles = fkp.tiles_of(cat, e)
+            tiles = centres.tiles_of(cat, e)
             inside = all(t in frame for t in tiles)
             within = all(t in claim for t in tiles)
             if key.startswith(path + "/") and not within:
@@ -132,7 +132,7 @@ class PresearchTest(unittest.TestCase):
                 self.build()
             text = self.read("out/route.txt")
             lay = fkp.load(os.path.join(self.dir, "t.fkp"))
-            got.append((text, sorted((e.key, e.name, e.x, e.y, e.dir)
+            got.append((text, sorted((e.key, e.name, lay.xy(e), lay.dir(e))
                                      for e in lay.entities.values())))
         return got
 
@@ -148,7 +148,7 @@ class PresearchTest(unittest.TestCase):
 
     def test_seal_checks_are_the_whole_walks(self):
         ctx = self.build_mods()
-        flat, lay = ctx.flats["t"], ctx.layouts["t"]
+        flat, lay = ctx.flats["t"], centres.enter(ctx.layouts["t"], CAT)   # the router's
         self.assertEqual(route.seal_checks(flat, lay, CAT), _seal_checks_whole(flat, lay, CAT))
         # a carrier of the parent's net inside the module, the module's own net and machine
         # outside it: a crossing, a carrier out of its frame and a FRAME line
@@ -157,10 +157,12 @@ class PresearchTest(unittest.TestCase):
         from fkcore.expand import frame_shape_of
         hx, hy = min(frame_shape_of(flat, lay, "m", CAT).tiles())
         lay = lay.copy()
-        lay.add(fkp.Entity("~feed/zz9", "transport-belt", hx + 0.5, hy + 0.5, 0, {"net": "feed"}))
-        lay.add(fkp.Entity("~m/g/zz9", "transport-belt", 5.5, 40.5, 0, {"net": "m/g"}))
+        lay.add(centres.Entity("~feed/zz9", "transport-belt", hx + 0.5, hy + 0.5, 0,
+                               {"net": "feed"}))
+        lay.add(centres.Entity("~m/g/zz9", "transport-belt", 5.5, 40.5, 0, {"net": "m/g"}))
         box = next(e for e in lay.entities.values() if e.key.startswith("m/box"))
-        lay.entities[box.key] = fkp.Entity(box.key, box.name, 50.5, 50.5, box.dir, dict(box.attrs))
+        lay.entities[box.key] = centres.Entity(box.key, box.name, 50.5, 50.5, box.dir,
+                                               dict(box.attrs))
         got = route.seal_checks(flat, lay, CAT)
         self.assertEqual(got, _seal_checks_whole(flat, lay, CAT))
         self.assertTrue(any(ln.startswith("FRAME") for ln in got))

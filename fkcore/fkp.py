@@ -77,7 +77,6 @@ comma, more than two lanes, or lanes on a carrier that has none. The writer (:fu
 from __future__ import annotations
 
 import functools
-import math
 import re
 import shlex
 from dataclasses import dataclass, field
@@ -226,8 +225,8 @@ class Inst:
     path: str
     kind: str
     params: dict
-    x: float
-    y: float
+    x: int
+    y: int
     rot: int
     sig: str
 
@@ -387,6 +386,9 @@ class Layout:
         return [self.entities[k].row(self.node) for k in sorted(self.entities, key=natural_key)]
 
     def _own(self, e: Entity):
+        if type(e) is not Entity:
+            raise Mismatch(f"{getattr(e, 'key', e)!r}: a layout's rows are fkp.Entity, got a "
+                           f"{type(e).__name__}")
         if e.piece.node is not self.node:
             raise Mismatch(f"{e.key} is in {e.piece.node.path}, not in the layout's "
                            f"{self.node.path}: convert its piece with .in_(layout.node) first")
@@ -394,7 +396,7 @@ class Layout:
 
     def __eq__(self, other):
         """The same record: every field but the node, the entities by their plain values."""
-        if not isinstance(other, Layout):
+        if type(other) is not type(self):
             return NotImplemented
         names = ("level", "name", "size", "insts", "covers", "plots", "claims", "marks",
                  "wirenets", "wires", "ports", "nets")
@@ -587,6 +589,8 @@ def loads(text, path="<fkp>") -> Layout:
                     raise FkpError(where, "claim <name> box x0,y0 x1,y1 [until t] [\"reason\"]")
                 x0, y0 = _pair(t[3], where)
                 x1, y1 = _pair(t[4], where)
+                if x1 < x0 or y1 < y0:
+                    raise FkpError(where, "a claim's box is its first and last cells")
                 rest, until, reason = t[5:], None, ""
                 if rest[:1] == ["until"]:
                     until, rest = _int(rest[1], where), rest[2:]
@@ -758,18 +762,18 @@ def _frame_text(lay):
 
 
 def port_tile(rec: Inst, port: PortRec, size=None):
-    """(x, y): a port record's tile (in its module's own frame) in the layout's frame, turned
+    """(x, y): a port record's cell (in its module's own frame) in the layout's frame, turned
     with the module as ``compose.turn`` turns it (the record's corner placed by its unturned
-    ``size`` (w, h)); None for a turned module whose size isn't given (5.1, ISOTROPY-AUDIT rule
-    7: before, rot 2 checked the tile unturned and rot 1 and 3 nothing)."""
+    ``size`` (w, h)); None for a turned module whose size isn't given."""
     rot = int(rec.rot) % 4
     if not rot:
-        return port.x + int(rec.x), port.y + int(rec.y)
+        return port.x + rec.x, port.y + rec.y
     if size is None:
         return None
-    from .compose import turn_rigid
-    x, y = turn_rigid(rot, (int(size[0]), int(size[1]))).point(port.x + 0.5, port.y + 0.5)
-    return math.floor(x) + int(rec.x), math.floor(y) + int(rec.y)
+    # the frame turned about its cell (0, 0), then set back with its first cell on the corner
+    x, y = _cells.turn(port.x, port.y, rot)
+    low = _cells.turn_box((0, 0, size[0] - 1, size[1] - 1), rot)
+    return x - low[0] + rec.x, y - low[1] + rec.y
 
 
 def invariants(lay: Layout, cat, nets=None, sizes=None) -> list:

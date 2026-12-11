@@ -175,7 +175,7 @@ def main(names):
 def _worst(name, n):
     """(inputs, outputs, flow, want) of the subset pair with the lowest max-flow, by index, or
     None for a throughput-unlimited template."""
-    from fkcore import balance, lanes, literal
+    from fkcore import balance, centres, lanes, literal
     from fkcore.catalog import Catalog
     cat = Catalog.load()
     path = os.path.join(DATA, name)
@@ -183,7 +183,8 @@ def _worst(name, n):
     names = literal.names_of(path, es, None)
     ins = [names[f"i{k}"] for k in range(n)]
     outs = [names[f"o{k}"] for k in range(n)]
-    ok, short = balance.unlimited(lanes.build(es, cat), ins, outs)
+    ok, short = balance.unlimited(lanes.build([centres.entity_in(cat, e, e.node) for e in es], cat),
+                                  ins, outs)
     if ok:
         return None
     S, T, flow, want = min(short, key=lambda w: w[2] / w[3])

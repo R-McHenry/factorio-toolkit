@@ -30,6 +30,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
+from . import centres
 from . import cover as covermod
 from . import fkp
 from .elaborate import Check
@@ -86,8 +87,14 @@ def _kind(cat, name):
         return None
 
 
-def _rect(cat, e):
-    return covermod._rect(fkp.tiles_of(cat, e))
+def _rect(cat, e, node):
+    """An entity's box (its first and last cells)."""
+    return covermod._box_of(fkp.cells_of(cat, e, node))
+
+
+def _switch_node(cat, e, node):
+    """A power switch as the end a copper line reaches (a wire node of reach SWITCH_REACH)."""
+    return covermod._Node(e.xy(node), cat.size(e.name), 0.0, SWITCH_REACH, e.key)
 
 
 def assign(flat, lay, cat, doms):
@@ -136,7 +143,9 @@ def assign(flat, lay, cat, doms):
         d = by_owner(key)
         if d is None and e.owner.startswith("~"):
             if graph is None:
-                graph = connect.graph(lay, cat)
+                # the router's side holds centres: the layout goes across (fkcore.centres); the
+                # graph's nodes are keys, so nothing comes back to convert
+                graph = connect.graph(centres.enter(lay, cat), cat)
             for via in ("drop", "pickup"):
                 if via == "drop":
                     near = [k for k, v in graph.succ.get(key, ()) if v == "drop"]
@@ -179,7 +188,8 @@ def cover_domains(flat, lay, cat, doms, pole, keep_out=(), pinned_of=None, more=
     for d in doms:
         dpole = d.pole or pole
         dmore = () if d.pole else tuple(more)
-        others = [_rect(cat, out.entities[k]) for o in doms if o is not d for k in sorted(o.keys)
+        others = [_rect(cat, out.entities[k], out.node) for o in doms if o is not d
+                  for k in sorted(o.keys)
                   if k in out.entities and _electric(cat, out.entities[k])
                   and _kind(cat, out.entities[k].name) != "electric-pole"]
         pinned = pinned_of(d.owner) if pinned_of else ()
@@ -198,10 +208,11 @@ def cover_domains(flat, lay, cat, doms, pole, keep_out=(), pinned_of=None, more=
             if e is None or _kind(cat, e.name) != "electric-pole" or e.owner == d.owner:
                 continue
             s = cat.pole_supply(e.name)
+            pn = covermod._pole_node(cat, e, out.node)
             hit = [o for o in doms if o is not d for m in o.keys if m in out.entities
                    and _kind(cat, out.entities[m].name) != "electric-pole"
                    and _electric(cat, out.entities[m])
-                   and covermod._overlap(_rect(cat, out.entities[m]), float(e.x), float(e.y), s)]
+                   and covermod._overlap(_rect(cat, out.entities[m], out.node), pn.x2, pn.y2, s)]
             if hit:
                 checks.append(Check("domain-overlap", k, f"this pole of power {d.name} reaches "
                                     f"machines of power {hit[0].name}: they get both networks"))
@@ -242,15 +253,17 @@ def _ground(lay, cat, doms, d, pole, keep_out, also=()):
     taken = {}
     for e in lay.entities.values():
         try:
-            for t in fkp.tiles_of(cat, e):
+            for t in lay.cells(cat, e):
                 taken.setdefault(t, e.key)
+        except fkp.Mismatch:
+            raise                    # an entity of another node: the caller's to fix
         except (KeyError, ValueError):
             continue
-    deny = [_rect(cat, lay.entities[k]) for o in doms if o is not d and o not in also
+    deny = [_rect(cat, lay.entities[k], lay.node) for o in doms if o is not d and o not in also
             for k in sorted(o.keys) if k in lay.entities and _electric(cat, lay.entities[k])
             and _kind(cat, lay.entities[k].name) != "electric-pole"]
-    return covermod._Ground(taken, {(math.floor(x), math.floor(y)) for x, y in keep_out},
-                            fkp.extent(lay), cat.size(pole), deny, cat.pole_supply(pole))
+    return covermod._Ground(taken, {(x, y) for x, y in keep_out}, fkp.extent(lay),
+                            cat.size(pole), deny, cat.pole_supply(pole))
 
 
 def _join(lay, cat, doms, d, target, pole, keep_out, also=()):
@@ -260,13 +273,13 @@ def _join(lay, cat, doms, d, target, pole, keep_out, also=()):
     best = None
     for e in _poles_of(lay, cat, d):
         reach = min(cat.pole_reach(e.name), target.reach)
-        dd = (float(e.x) - target.x) ** 2 + (float(e.y) - target.y) ** 2
-        if dd <= reach * reach + 1e-9 and (best is None or dd < best[0]):
+        n = covermod._pole_node(cat, e, lay.node)
+        dd = (n.x2 - target.x2) ** 2 + (n.y2 - target.y2) ** 2          # doubled, squared
+        if dd <= 4 * (reach * reach + 1e-9) and (best is None or dd < best[0]):
             best = (dd, e.key)
     if best is not None:
         return best[1], []
-    srcs = [covermod._Node(float(e.x), float(e.y), cat.pole_supply(e.name), cat.pole_reach(e.name),
-                           e.key) for e in _poles_of(lay, cat, d)]
+    srcs = [covermod._pole_node(cat, e, lay.node) for e in _poles_of(lay, cat, d)]
     if not srcs:
         return None, f"power {d.name} has no pole to start from"
     ground = _ground(lay, cat, doms, d, pole, keep_out, also)
@@ -274,15 +287,14 @@ def _join(lay, cat, doms, d, target, pole, keep_out, also=()):
                                   cat.pole_reach(pole))
     if not path:
         return None, (f"no chain of free tiles joins power {d.name}'s poles to it within "
-                      f"{fkp.fmt(cat.pole_reach(pole))} tiles a step (away from other domains' "
-                      "machines)")
+                      f"{covermod._num(cat.pole_reach(pole))} tiles a step (away from other "
+                      "domains' machines)")
     k = _next_key(lay, d.owner)
     new = []
     for n in path:
         key = f"{d.owner}/p{k}"
         k += 1
-        lay.add(fkp.Entity(key, pole, covermod._clean(n.x), covermod._clean(n.y), None,
-                           dict(d.attrs)))
+        lay.add(covermod._pole(lay.node, key, pole, n.cell, d.attrs))
         d.keys.add(key)
         new.append(key)
     return new[-1], new
@@ -290,8 +302,7 @@ def _join(lay, cat, doms, d, target, pole, keep_out, also=()):
 
 def _coppers(flat, lay, cat, doms, pole, keep_out):
     """Lay each ``copper`` line. -> (layout, lines, checks, joins [(a, b, switch key or None)])."""
-    import copy
-    lay = copy.deepcopy(lay)
+    lay = lay.copy()
     names = {d.name: d for d in doms}
     lines, checks, joins = [], [], []
     for c in getattr(flat, "coppers", ()):
@@ -309,17 +320,17 @@ def _coppers(flat, lay, cat, doms, pole, keep_out):
         added = []
         if kinds == ["switch", "switch"]:
             a, b = (lay.entities[e[1]] for e in ends)
-            if math.hypot(float(a.x) - float(b.x), float(a.y) - float(b.y)) > SWITCH_REACH + 1e-9:
+            na, nb = (_switch_node(cat, x, lay.node) for x in (a, b))
+            if math.hypot(na.x2 - nb.x2, na.y2 - nb.y2) > 2 * (SWITCH_REACH + 1e-9):
                 checks.append(Check("copper", where, f"{a.key} and {b.key} stand more than "
-                                    f"{fkp.fmt(SWITCH_REACH)} tiles apart"))
+                                    f"{covermod._num(SWITCH_REACH)} tiles apart"))
                 continue
             wire = (f"{a.key}.{ends[0][2]}", f"{b.key}.{ends[1][2]}")
             joins.append((None, None, (a.key, b.key)))
         elif "switch" in kinds:
             dom = next(e[1] for e in ends if e[0] == "domain")
             _k, sw, side = next(e for e in ends if e[0] == "switch")
-            s = lay.entities[sw]
-            target = covermod._Node(float(s.x), float(s.y), 0.0, SWITCH_REACH, sw)
+            target = _switch_node(cat, lay.entities[sw], lay.node)
             got, new = _join(lay, cat, doms, dom, target, dom.pole or pole, keep_out)
             if got is None:
                 checks.append(Check("copper", where, f"{sw}.{side}: {new}"))
@@ -334,12 +345,11 @@ def _coppers(flat, lay, cat, doms, pole, keep_out):
                 continue
             got = None
             for eb in _poles_of(lay, cat, db):
-                target = covermod._Node(float(eb.x), float(eb.y), cat.pole_supply(eb.name),
-                                        cat.pole_reach(eb.name), eb.key)
+                target = covermod._pole_node(cat, eb, lay.node)
                 k, new = _join(lay, cat, doms, da, target, da.pole or pole, keep_out)
                 if k is not None and not new:
-                    d2 = (float(lay.entities[k].x) - target.x) ** 2 + \
-                         (float(lay.entities[k].y) - target.y) ** 2
+                    nk = covermod._pole_node(cat, lay.entities[k], lay.node)
+                    d2 = (nk.x2 - target.x2) ** 2 + (nk.y2 - target.y2) ** 2
                     if got is None or d2 < got[0]:
                         got = (d2, k, eb.key)
             if got is None:
@@ -347,8 +357,7 @@ def _coppers(flat, lay, cat, doms, pole, keep_out):
                 if not pb:
                     checks.append(Check("copper", where, f"power {db.name} has no pole"))
                     continue
-                target = covermod._Node(float(pb[0].x), float(pb[0].y), cat.pole_supply(pb[0].name),
-                                        cat.pole_reach(pb[0].name), pb[0].key)
+                target = covermod._pole_node(cat, pb[0], lay.node)
                 k, new = _join(lay, cat, doms, da, target, da.pole or pole, keep_out, also=(db,))
                 if k is None:
                     checks.append(Check("copper", where, new))

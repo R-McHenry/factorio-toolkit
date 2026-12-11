@@ -5,7 +5,7 @@ the machine, jumping straight away from it. Before, no jump started on a connect
 net failed: chain-puchain, bay-pubay (acid), chain-rfchain and bay-rfbay (lube)."""
 import unittest
 
-from fkcore import connect, expand, fluid_route, lang
+from fkcore import centres, connect, expand, fluid_route, lang
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -35,7 +35,8 @@ def tile(e):
 
 class BoxedPortTest(unittest.TestCase):
     def test_a_walled_in_connection_tile_starts_a_pipe_to_ground(self):
-        flat, lay = placed()
+        flat, cells = placed()
+        lay = centres.enter(cells, CAT)               # the fluid router's side: game centres
         added, _how, failed = fluid_route.route(flat, lay, CAT, ["g"])
         self.assertEqual(failed, {})
         # the plant's gas connection tile: where the search from the plant's group starts (the
@@ -76,10 +77,10 @@ class FluidJudgeTest(unittest.TestCase):
         """SPEC N4 (part 6 for fluids): the gas ends of a routed chemical plant are graded like
         any end: their figure carried where the pipes join them, nothing where no pipe does,
         and the net not-routed then."""
-        from fkcore import route, steps
+        from fkcore import steps
         flat, lay = placed()
         table = steps.asks(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = steps.route(flat, lay, CAT)
         j = steps.judge(flat, r.layout, CAT, table)
         gas = j.of("g")
         self.assertEqual(len(gas), 2)

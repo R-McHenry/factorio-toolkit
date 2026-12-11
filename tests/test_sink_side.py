@@ -11,7 +11,7 @@ import os
 import unittest
 from unittest import mock
 
-from fkcore import avail, expand, lang, lanephys, route
+from fkcore import avail, centres, expand, lang, lanephys, route
 from fkcore import lanesearch as ls
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
@@ -49,7 +49,7 @@ net a: s1, s2, s3 -> dst
 def routed(text, **kw):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
-    lay, _notes = expand.expand_factory(flat, CAT)
+    lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
     return flat, route.route_layout(flat, lay, CAT, **kw)
 
 

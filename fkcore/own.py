@@ -2,7 +2,7 @@
 
 The world can't say which entities are the toolkit's: robots build a pasted ghost with no
 last_user, as they built the kit. ``out/own/<surface>.json`` remembers them: every composed entity
-an apply pasted (its key, name, position, direction and, for a carrier, its surface net
+an apply pasted (its key, name, origin cell, direction and, for a carrier, its surface net
 ``<factory>/<net>``). With it:
 
 - an entity of the toolkit's that the design has dropped (a row replaced, a plot moved, shrunk or
@@ -25,8 +25,12 @@ The record is seeded once, when there is none, from the .fkp files last written 
 flow's write_layout does it before writing the new ones, so a run upgraded from 1.1 starts from
 what it built, and drops nothing it dropped before). Each play apply updates it (``update``):
 inside the apply's scope it becomes the design that was pasted, plus the toolkit's dropped
-entities that still stood (ordered out; robots take them up); outside the scope it stays. Pure
-but for ``load`` and ``save``; stdlib only.
+entities that still stood (ordered out; robots take them up); outside the scope it stays.
+
+The record is indexed by name and origin cell (``at``), as the composed design, the diff's
+verdicts and the scene's things are. The file says so (``"cells": true``); a file that does
+not holds the game's positions and ``load`` refuses it. Pure but for ``load`` and ``save``;
+stdlib only.
 """
 from __future__ import annotations
 
@@ -35,6 +39,7 @@ import json
 import os
 from dataclasses import dataclass
 
+from . import cells
 from . import compose
 from . import fkp as fkpmod
 
@@ -49,16 +54,19 @@ UNKNOWN = "?"
 class Row:
     key: str                          # the composed key it was pasted under
     name: str
-    x: float
-    y: float
+    x: int                            # its origin cell
+    y: int
     dir: int | None = None
     net: str | None = None            # a carrier's surface net, "<factory>/<net>"
     sig: str | None = None            # its circuit settings' signature (2.0), None: it has none
 
 
 def at(name, x, y):
-    """The record's index: name and position, as a diff matches the world."""
-    return (name, round(float(x), 3), round(float(y), 3))
+    """The record's index: name and origin cell, as a diff matches the world. A fraction is an
+    error."""
+    if x != int(x) or y != int(y):
+        raise ValueError(f"{name} at ({x}, {y}): an entity is at its origin cell")
+    return (name, int(x), int(y))
 
 
 def path(game, surface):
@@ -67,8 +75,9 @@ def path(game, surface):
     return os.path.join(os.environ.get("FK_RECORDS") or game, "out", "own", f"{surface}.json")
 
 
-def load(game, surface):
-    """The record {at: Row}, or None when there is none yet."""
+def load(game, surface, cat=None):
+    """The record {at: Row}, or None when there is none yet. A file without ``"cells": true``
+    holds the game's positions, not cells, and is a ValueError."""
     p = path(game, surface)
     if not os.path.exists(p):
         return None
@@ -76,6 +85,9 @@ def load(game, surface):
         data = json.load(fh)
     out = {}
     known = data.get("sigs") is True
+    if data.get("cells") is not True:
+        raise ValueError(f"{p}: this own record holds game positions, not cells: delete it and "
+                         "apply again")
     for key, name, x, y, d, net, *rest in data.get("rows") or ():
         row = Row(key, name, x, y, d, net, rest[0] if rest else (None if known else UNKNOWN))
         out[at(name, x, y)] = row
@@ -88,7 +100,7 @@ def save(game, surface, record):
     rows = sorted(record.values(), key=lambda r: (fkpmod.natural_key(r.key), r.x, r.y))
     head = json.dumps({"surface": surface,
                        "about": "the toolkit's own entities: what the applies pasted (fkcore.own)",
-                       "sigs": True})
+                       "sigs": True, "cells": True})
     body = ",\n".join(json.dumps([r.key, r.name, r.x, r.y, r.dir, r.net]
                                  + ([r.sig] if r.sig is not None else []))
                       for r in rows)
@@ -134,7 +146,8 @@ def settings(e, wires=()):
 
 
 def rows_of(s):
-    """{at: Row} of every entity of a composed surface (``compose.Surface``)."""
+    """{at: Row} of every entity of a composed surface (``compose.Surface``: its entities by
+    origin cell and direction)."""
     out = {}
     touch = {}
     for w in getattr(s, "wires", ()):
@@ -142,8 +155,9 @@ def rows_of(s):
             touch.setdefault(fkpmod.split_end(end)[0], []).append(w)
     for key in sorted(s.entities, key=fkpmod.natural_key):
         e = s.entities[key]
-        out[at(e.name, e.x, e.y)] = Row(key, e.name, e.x, e.y, e.dir, _net(e),
-                                        settings(e, touch.get(key, ())))
+        x, y, d = e.x, e.y, e.dir  # scan: compose.Placed holds its origin cell and direction
+        out[at(e.name, x, y)] = Row(key, e.name, x, y, d, _net(e),
+                                    settings(e, touch.get(key, ())))
     return out
 
 
@@ -186,23 +200,23 @@ def seed(game, surface, cat):
 
 def dropped(record, s):
     """The record's rows that the composed design ``s`` no longer holds (by name and position)."""
-    design = {at(e.name, e.x, e.y) for e in s.entities.values()}
+    design = {at(e.name, e.x, e.y) for e in s.entities.values()}  # scan: Placed's origin cell
     return [row for k, row in sorted((record or {}).items(), key=lambda kv: kv[1].key)
             if k not in design]
 
 
 def in_scope(row, cat, area=None, keys=None):
-    """True when ``row`` is inside an apply's scope: a tile in ``area`` and a key prefix in
-    ``keys`` (None = everywhere)."""
+    """True when ``row`` is inside an apply's scope: a cell in ``area`` (a box, its first and
+    last cells) and a key prefix in ``keys`` (None = everywhere)."""
     if keys and not any(row.key.startswith(k) for k in keys):
         return False
     if area is None:
         return True
     try:
-        tiles = cat.tiles(row.name, float(row.x), float(row.y), row.dir or 0)
+        tiles = cat.cells(row.name, (row.x, row.y), row.dir)
     except (KeyError, ValueError):
-        tiles = [(int(float(row.x) // 1), int(float(row.y) // 1))]
-    return any(area[0] <= t[0] < area[2] and area[1] <= t[1] < area[3] for t in tiles)
+        tiles = [(row.x, row.y)]
+    return any(cells.in_box(area, t) for t in tiles)
 
 
 def update(record, s, cat, area=None, keys=None, standing=()):
@@ -231,15 +245,17 @@ def take(record, surface, things, area):
     record yet gets a row keyed ``<surface>:owned/<x0>_<y0>/<name><k>``, so a diff no longer
     reads it as foreign (``sense.taken_row``: its last_user doesn't count) and the design decides
     it as it does its own: an identical row mates, the same group is upgraded, another size is
-    replaced, and what the design doesn't have is taken up. -> (record, rows added, already own)."""
+    replaced, and what the design doesn't have is taken up. A thing is at its origin cell, its
+    ``tiles`` the cells it covers; ``area`` is a box, its first and last cells.
+    -> (record, rows added, already own)."""
     out = dict(record or {})
-    x0, y0 = int(area[0]), int(area[1])
+    x0, y0 = area[0], area[1]
     added, had, count = [], 0, {}
     for t in sorted(things, key=lambda t: (t["name"], t["y"], t["x"])):
         if t.get("ghost") or t.get("force") in ("enemy", "neutral"):
             continue
-        tiles = t.get("tiles") or [(int(t["x"] // 1), int(t["y"] // 1))]
-        if not any(area[0] <= a < area[2] and area[1] <= b < area[3] for a, b in tiles):
+        tiles = t.get("tiles") or [(t["x"], t["y"])]
+        if not any(cells.in_box(area, c) for c in tiles):
             continue
         k = at(t["name"], t["x"], t["y"])
         if k in out:
@@ -247,7 +263,7 @@ def take(record, surface, things, area):
             continue
         n = count.get(t["name"], 0)
         count[t["name"]] = n + 1
-        out[k] = Row(f"{surface}:owned/{x0}_{y0}/{t['name']}{n}", t["name"], float(t["x"]),
-                     float(t["y"]), t.get("direction"))
+        out[k] = Row(f"{surface}:owned/{x0}_{y0}/{t['name']}{n}", t["name"], k[1], k[2],
+                     t.get("direction"))
         added.append(out[k])
     return out, added, had

@@ -190,8 +190,12 @@ class Catalog:
         """The prototype has fluid boxes (pipes, pumps, boilers, engines, chemical plants ...)."""
         return bool(self.fluid_boxes(name))
 
-    def fluid_boxes(self, name) -> list:
-        """The prototype's fluid boxes as read from the game (``fluidboxes.json``), [] if none."""
+    def fluid_boxes(self, name, cell=None, d=None, recipe=None, resource=None) -> list:
+        """The prototype's fluid boxes as read from the game (``fluidboxes.json``), [] if none.
+        With ``cell``: [FluidBox] of an entity at that origin cell facing ``d``
+        (:meth:`fluid_boxes_at`), its connections in cells."""
+        if cell is not None:
+            return self.fluid_boxes_at(name, *self.centre_of(name, cell, d), d, recipe, resource)
         row = (self._fluid.get("entities") or {}).get(_quality.base(name))
         return list(row["boxes"]) if row else []
 
@@ -409,7 +413,8 @@ class Catalog:
             from . import railtiles
             got = railtiles.tiles(name, 0, 0, d)
             if got is None:
-                got = _cells.box_cells(_cells.footprint((0, 0), self.size(name), d))
+                got = _cells.box_cells(_cells.footprint((0, 0), self.size(name),
+                                                        self._facing(name, d)))
             shape = memo[key] = tuple(got)
         x, y = cell
         return {(x + dx, y + dy) for dx, dy in shape}
@@ -420,14 +425,20 @@ class Catalog:
             cs = self.cells(name, cell, d)
             return (min(c[0] for c in cs), min(c[1] for c in cs),
                     max(c[0] for c in cs), max(c[1] for c in cs))
-        return _cells.footprint(cell, self.size(name), d)
+        return _cells.footprint(cell, self.size(name), self._facing(name, d))
+
+    def _facing(self, name, d):
+        """The direction an entity's footprint turns by. A one-cell entity covers its cell
+        whichever way it faces, the directions between the compass points included (a rail
+        signal)."""
+        return None if self.size(name) == (1, 1) else d
 
     def centre_of(self, name, cell, d=None) -> tuple:
         """The game position of an entity of ``name`` at origin ``cell`` facing ``d``: the game
         boundary (G7), with the prototype's size."""
         if self.is_rail(name):
             return float(cell[0]), float(cell[1])
-        return _cells.centre_of(cell, self.size(name), d)
+        return _cells.centre_of(cell, self.size(name), self._facing(name, d))
 
     def origin_of(self, name, gx, gy, d=None) -> tuple:
         """The origin cell of an entity of ``name`` at game position (gx, gy) facing ``d``: the
@@ -437,17 +448,12 @@ class Catalog:
                 raise ValueError(f"position ({gx}, {gy}) is not a {name}'s: a rail stands on "
                                  "whole positions")
             return int(gx), int(gy)
-        return _cells.origin_of(gx, gy, self.size(name), d)
+        return _cells.origin_of(gx, gy, self.size(name), self._facing(name, d))
 
     def drop_cell(self, name, cell, d=None):
         """The cell an entity at origin ``cell`` facing ``d`` puts its output down on itself (a
         drill, a recycler), or None."""
         return self.drop_tile(name, *self.centre_of(name, cell, d), d)
-
-    def fluid_boxes(self, name, cell, d=None, recipe=None, resource=None) -> list:
-        """[FluidBox] of an entity at origin ``cell`` facing ``d``: :meth:`fluid_boxes_at`, its
-        connections in cells."""
-        return self.fluid_boxes_at(name, *self.centre_of(name, cell, d), d, recipe, resource)
 
     def water_cells(self, name, cell, d=None) -> set:
         """The cells that must be water for an offshore pump at origin ``cell`` facing ``d``."""

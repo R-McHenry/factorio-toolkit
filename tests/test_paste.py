@@ -55,13 +55,18 @@ def snapshot_of(live):
 
 
 def swap_thing(live, at_name, x, y, **kw):
-    """The thing of ``name`` at x, y in ``live`` replaced by one made of ``kw`` (same place)."""
+    """The thing of ``name`` on cell x, y in ``live`` replaced by one made of ``kw``, standing in
+    the same place: turned, its origin cell is the one of its game position facing the new way
+    (a splitter turned a half turn on its two cells has another origin cell)."""
     live = copy.deepcopy(live)
     t = find(live, at_name, x, y)
     live["things"].remove(t)
     fields = {"name": t["name"], "type": t["type"], "x": t["x"], "y": t["y"],
               "direction": t["direction"], "tiles": t["tiles"], "ug": t.get("ug")}
     fields.update(kw)
+    if fields["direction"] != t["direction"]:
+        g = CAT.centre_of(t["name"], (t["x"], t["y"]), t["direction"])
+        fields["x"], fields["y"] = CAT.origin_of(fields["name"], *g, fields["direction"])
     live["things"].append(scene.thing(**fields))
     return live
 
@@ -105,10 +110,10 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(plan.line(), f"paste: {len(self.s.entities)} same")
 
     def test_turned_ones_are_turned_and_the_other_end_is_replaced(self):
-        live = swap_thing(self.live, "transport-belt", 10.5, 0.5, direction=0)      # b0 E
-        live = swap_thing(live, "splitter", 15.5, 6, direction=12)                  # s0 E
-        live = swap_thing(live, "underground-belt", 12.5, 0.5, direction=12, ug="output")  # u0
-        live = swap_thing(live, "underground-belt", 13.5, 0.5, ug="input")          # u1 out E
+        live = swap_thing(self.live, "transport-belt", 10, 0, direction=0)          # b0 E
+        live = swap_thing(live, "splitter", 15, 6, direction=12)                    # s0 E
+        live = swap_thing(live, "underground-belt", 12, 0, direction=12, ug="output")  # u0
+        live = swap_thing(live, "underground-belt", 13, 0, ug="input")              # u1 out E
         plan = paste.classify(diff(self.s, live, self.rec), self.s, CAT, own=self.rec)
         self.assertEqual((move(plan, "~iron/b0").verdict, move(plan, "~iron/b0").dir), ("rotate", 4))
         self.assertEqual((move(plan, "~gear/s0").verdict, move(plan, "~gear/s0").dir), ("rotate", 4))
@@ -130,8 +135,8 @@ class ClassifyTest(unittest.TestCase):
     def test_a_t2_over_a_foreign_t1_is_held_until_it_is_owned(self):
         s = self.asm2()
         rec = dict(self.rec)
-        del rec[own.at("assembling-machine-1", 11.5, 3.5)]
-        live = swap_thing(self.live, "assembling-machine-1", 11.5, 3.5, last_user="Rory_618")
+        del rec[own.at("assembling-machine-1", 11, 3)]
+        live = swap_thing(self.live, "assembling-machine-1", 11, 3, last_user="Rory_618")
         m = move(paste.classify(diff(s, live, rec), s, CAT, own=rec), "gears/m0")
         self.assertEqual((m.verdict, m.owner), ("refuse", "hand edit by Rory_618"))
         self.assertEqual(min(m.tiles), [10, 2])
@@ -143,16 +148,16 @@ class ClassifyTest(unittest.TestCase):
         m = move(paste.classify(diff(s, live, rec), s, CAT, own=rec, over_foreign=True), "gears/m0")
         self.assertEqual(m.verdict, "upgrade")
         # fk own: in the record under an owned/ key, its last_user no longer makes it foreign
-        rec[own.at("assembling-machine-1", 11.5, 3.5)] = own.Row(
-            "nauvis:owned/10_2/assembling-machine-10", "assembling-machine-1", 11.5, 3.5)
+        rec[own.at("assembling-machine-1", 11, 3)] = own.Row(
+            "nauvis:owned/10_2/assembling-machine-10", "assembling-machine-1", 11, 3)
         m = move(paste.classify(diff(s, live, rec), s, CAT, own=rec), "gears/m0")
         self.assertEqual(m.verdict, "upgrade")
 
     def test_a_splitter_over_the_toolkit_s_belts_is_a_replace(self):
         live = copy.deepcopy(self.live)
-        live["things"].remove(find(live, "splitter", 15.5, 6))
-        belts = [own.Row(f"nauvis:mini/old/b{k}", "transport-belt", 15.5, y, 4)
-                 for k, y in enumerate((5.5, 6.5))]
+        live["things"].remove(find(live, "splitter", 15, 6))
+        belts = [own.Row(f"nauvis:mini/old/b{k}", "transport-belt", 15, y, 4)
+                 for k, y in enumerate((5, 6))]
         for b in belts:
             live["things"].append(scene.thing(name="transport-belt", type="transport-belt",
                                               x=b.x, y=b.y, direction=4))
@@ -162,12 +167,12 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(len(m.under), 2)
 
     def test_another_group_in_the_way_is_cleared_and_a_foreign_ghost_holds_nothing(self):
-        live = swap_thing(self.live, "transport-belt", 10.5, 0.5, name="wooden-chest",
+        live = swap_thing(self.live, "transport-belt", 10, 0, name="wooden-chest",
                           type="container")
-        rec = record_of(self.s, own.Row("nauvis:mini/old/c0", "wooden-chest", 10.5, 0.5))
+        rec = record_of(self.s, own.Row("nauvis:mini/old/c0", "wooden-chest", 10, 0))
         m = move(paste.classify(diff(self.s, live, rec), self.s, CAT, own=rec), "~iron/b0")
         self.assertEqual(m.verdict, "clear")
-        ghost = swap_thing(self.live, "transport-belt", 10.5, 0.5, name="wooden-chest",
+        ghost = swap_thing(self.live, "transport-belt", 10, 0, name="wooden-chest",
                            type="container", ghost=True)
         m = move(paste.classify(diff(self.s, ghost, self.rec), self.s, CAT, own=self.rec),
                  "~iron/b0")
@@ -177,11 +182,11 @@ class ClassifyTest(unittest.TestCase):
         s0, s1 = drill_design(), drill_design("if=iron-plate<5")
         rec = own.rows_of(s0)
         live = live_as_designed(s0)
-        m = move(paste.classify(diff(s1, live, rec, (0, 0, 10, 10)), s1, CAT, own=rec), "m/m0")
+        m = move(paste.classify(diff(s1, live, rec, (0, 0, 9, 9)), s1, CAT, own=rec), "m/m0")
         self.assertEqual((m.verdict, m.lua), ("settings", True))
 
     def test_a_free_surface_names_a_mark_nothing_carries_out(self):
-        live = swap_thing(self.live, "assembling-machine-1", 11.5, 3.5,
+        live = swap_thing(self.live, "assembling-machine-1", 11, 3,
                           upgrade="assembling-machine-2")
         plan = paste.classify(diff(self.s, live, self.rec), self.s, CAT, own=self.rec, free=True)
         (m,) = plan.of("stuck")
@@ -191,9 +196,9 @@ class ClassifyTest(unittest.TestCase):
 
 
 def drill_design(attrs=""):
-    lay = fkp.loads("fkp 1 factory d\nsize 3x3\n"
-                    f"e m/m0 electric-mining-drill 1.5,1.5 S resource=iron-ore {attrs}\n")
-    return compose.compose(fkp.loads("fkp 1 surface nauvis\nplot d at 0,0 rot 0 size 3x3\n"),
+    lay = fkp.loads("fkp 2 factory d\nsize 3x3\n"
+                    f"e m/m0 electric-mining-drill 1,1 S resource=iron-ore {attrs}\n")
+    return compose.compose(fkp.loads("fkp 2 surface nauvis\nplot d at 0,0 rot 0 size 3x3\n"),
                            {"d": lay}, CAT)
 
 
@@ -233,7 +238,7 @@ class FakeGame:
         if "g.revive()" in body:
             return "0 2" if self.fail else "0 0"
         if "type = 'entity-ghost'}) do if #o" in body:
-            return json.dumps([["splitter", 15.5, 6]])
+            return json.dumps([["splitter", 15.5, 6, 4]])          # the game's position
         return "0"
 
 
@@ -274,7 +279,7 @@ class PlayExecutorTest(unittest.TestCase):
 
     def test_a_turned_belt_is_turned_not_relaid(self):
         s = surface()
-        live = swap_thing(live_as_designed(s), "transport-belt", 10.5, 0.5, direction=0)
+        live = swap_thing(live_as_designed(s), "transport-belt", 10, 0, direction=0)
         r, rep = run(s, live, record_of(s), after=live_as_designed(s))
         self.assertEqual(r.turned, [["transport-belt", 10.5, 0.5, 4]])
         self.assertEqual(rep.rotated, [("nauvis:mini/~iron/b0", "transport-belt", 4)])
@@ -286,7 +291,7 @@ class PlayExecutorTest(unittest.TestCase):
         s = surface()
         s.entities["nauvis:mini/gears/m0"].name = "assembling-machine-2"
         rec = record_of(s)
-        live = swap_thing(live_as_designed(s), "assembling-machine-2", 11.5, 3.5,
+        live = swap_thing(live_as_designed(s), "assembling-machine-2", 11, 3,
                           name="assembling-machine-1", last_user="Rory_618")
         r, rep = run(s, live, rec)
         (m,) = rep.refused
@@ -303,16 +308,16 @@ class PlayExecutorTest(unittest.TestCase):
     def test_hold_keeps_the_old_carriers_until_the_new_net_stands(self):
         s = surface()
         live = copy.deepcopy(live_as_designed(s))
-        live["things"].remove(find(live, "transport-belt", 11.5, 0.5))      # ~iron/b1 not built
-        old = own.Row("nauvis:mini/~iron/b99", "transport-belt", 16.5, 1.5, 4, "mini/iron")
+        live["things"].remove(find(live, "transport-belt", 11, 0))          # ~iron/b1 not built
+        old = own.Row("nauvis:mini/~iron/b99", "transport-belt", 16, 1, 4, "mini/iron")
         live["things"].append(scene.thing(name="transport-belt", type="transport-belt",
-                                          x=16.5, y=1.5, direction=4))
+                                          x=16, y=1, direction=4))
         rec = record_of(s, old)
         r, rep = run(s, live, rec)
         self.assertIn(("transport-belt", 16.5, 1.5), r.ordered)
         r, rep = run(s, live, rec, hold=True)
         self.assertNotIn(("transport-belt", 16.5, 1.5), r.ordered)
-        self.assertEqual(rep.held_carriers, [("transport-belt", 16.5, 1.5)])
+        self.assertEqual(rep.held_carriers, [("transport-belt", 16, 1, 4)])   # its cell
         self.assertIn("hold: 1 old carriers stay up", "\n".join(rep.lines()))
 
 
@@ -322,7 +327,7 @@ class FreeExecutorTest(unittest.TestCase):
         # fast_replace, spill=false: measured, notes-68-paste 2)
         s = surface()
         s.entities["nauvis:mini/gears/m0"].name = "assembling-machine-2"
-        live = swap_thing(live_as_designed(s), "assembling-machine-2", 11.5, 3.5,
+        live = swap_thing(live_as_designed(s), "assembling-machine-2", 11, 3,
                           name="assembling-machine-1")
         rec = record_of(surface())
         r, rep = run(s, live, rec, free=True)
@@ -336,9 +341,9 @@ class FreeExecutorTest(unittest.TestCase):
     def test_a_splitter_over_belts_is_replaced_with_their_items(self):
         s = surface()
         live = copy.deepcopy(live_as_designed(s))
-        live["things"].remove(find(live, "splitter", 15.5, 6))
-        belts = [own.Row(f"nauvis:mini/old/b{k}", "transport-belt", 15.5, y, 4)
-                 for k, y in enumerate((5.5, 6.5))]
+        live["things"].remove(find(live, "splitter", 15, 6))
+        belts = [own.Row(f"nauvis:mini/old/b{k}", "transport-belt", 15, y, 4)
+                 for k, y in enumerate((5, 6))]
         for b in belts:
             live["things"].append(scene.thing(name="transport-belt", type="transport-belt",
                                               x=b.x, y=b.y, direction=4))
@@ -349,18 +354,18 @@ class FreeExecutorTest(unittest.TestCase):
     def test_what_will_not_revive_is_named(self):
         s = surface()
         s.entities["nauvis:mini/gears/m0"].name = "assembling-machine-2"
-        live = swap_thing(live_as_designed(s), "assembling-machine-2", 11.5, 3.5,
+        live = swap_thing(live_as_designed(s), "assembling-machine-2", 11, 3,
                           name="assembling-machine-1")
         r, rep = run(s, live, record_of(surface()), free=True, fail={"assembling-machine-2"})
         self.assertTrue(any(k == "nauvis:mini/gears/m0" and "destroyed and laid new" in why
                             for k, why in rep.fresh))
-        self.assertEqual(rep.unrevived, [("splitter", 15.5, 6)])
-        self.assertIn("not revived 2: something stands in their way (splitter 15.5,6",
+        self.assertEqual(rep.unrevived, [("splitter", 15, 6)])                # its cell
+        self.assertIn("not revived 2: something stands in their way (splitter 15,6",
                       "\n".join(rep.lines()))
 
     def test_foreign_things_hold_their_rows_on_the_lab_too(self):
         s = surface()
-        live = swap_thing(live_as_designed(s), "transport-belt", 10.5, 0.5, name="wooden-chest",
+        live = swap_thing(live_as_designed(s), "transport-belt", 10, 0, name="wooden-chest",
                           type="container", last_user="Rory_618")
         r, rep = run(s, live, record_of(s), free=True)
         (m,) = rep.refused
@@ -383,7 +388,8 @@ class PasteWorld:
 
     @staticmethod
     def row(name, x, y, d=0, ghost=False, lu=None, rc=None):
-        tiles = CAT.tiles(name, float(x), float(y), d or 0)
+        """A snapshot row of ``name`` at game position (x, y), its box from its cells."""
+        tiles = CAT.cells(name, CAT.origin_of(name, float(x), float(y), d or 0), d or 0)
         return {"n": name, "t": CAT.kind(name), "x": float(x), "y": float(y), "d": d or 0,
                 "g": ghost, "force": "player", "lu": lu, "rc": rc,
                 "box": [min(a for a, _b in tiles) + 0.1, min(b for _a, b in tiles) + 0.1,
@@ -397,8 +403,10 @@ class PasteWorld:
         self.pastes.append(rows)
         n = 0
         for row in rows:
-            tiles = set(CAT.tiles(row["name"], float(row["x"]), float(row["y"]),
-                                  row["direction"] or 0))
+            d = row["direction"] or 0
+            tiles = set(CAT.cells(row["name"],
+                                  CAT.origin_of(row["name"], float(row["x"]), float(row["y"]), d),
+                                  d))
             if any(set(map(tuple, scene.box_tiles(t["box"]))) & tiles for t in self.things):
                 continue
             self.things.append(self.row(row["name"], row["x"], row["y"], row["direction"],
@@ -424,7 +432,7 @@ class PasteCommandTest(unittest.TestCase):
 
     def paste(self, world, rows=BLOCK, own_rec=None, free=False, **kw):
         r = FakeGame()
-        area = (0, 0, 20, 20)
+        area = (0, 0, 19, 19)
         stack = [p for p in world.patches()]
         for p in stack:
             p.start()
@@ -449,14 +457,14 @@ class PasteCommandTest(unittest.TestCase):
     def test_the_base_s_own_on_its_tiles_is_foreign_to_it_and_never_taken_up(self):
         # the base's design owns a chest where the paste puts its chest: held, not ordered out
         world = PasteWorld([PasteWorld.row("wooden-chest", 13.5, 10.5)])
-        base = {own.at("wooden-chest", 13.5, 10.5): own.Row("nauvis:mini/x/c0", "wooden-chest",
-                                                            13.5, 10.5)}
+        base = {own.at("wooden-chest", 13, 10): own.Row("nauvis:mini/x/c0", "wooden-chest",
+                                                        13, 10)}
         rep, rec = self.paste(world, own_rec=base)
         (m,) = rep.refused
         self.assertEqual(m.key, "nauvis:paste/std/iron-chest0")
         self.assertIn("fk own 13,10,13,10", paste.foreign_line(m))
         self.assertEqual(rep.decon, 0)
-        self.assertEqual(rec[own.at("wooden-chest", 13.5, 10.5)].key, "nauvis:mini/x/c0")
+        self.assertEqual(rec[own.at("wooden-chest", 13, 10)].key, "nauvis:mini/x/c0")
         self.assertEqual(rep.pasted, 1)
 
     def test_a_t2_paste_over_its_own_t1_upgrades_it(self):
@@ -470,23 +478,22 @@ class PasteCommandTest(unittest.TestCase):
 
     def test_a_dropped_row_of_this_paste_is_taken_up_and_nothing_else(self):
         world = PasteWorld([PasteWorld.row("wooden-chest", 3.5, 3.5)])
-        base = {own.at("wooden-chest", 3.5, 3.5): own.Row("nauvis:mini/x/c0", "wooden-chest",
-                                                          3.5, 3.5)}
+        base = {own.at("wooden-chest", 3, 3): own.Row("nauvis:mini/x/c0", "wooden-chest", 3, 3)}
         _rep, rec = self.paste(world, own_rec=base)
         rep, rec = self.paste(world, rows=BLOCK[:1], own_rec=rec)
         self.assertEqual(rep.dropped, 1)                           # the chest of this paste
-        self.assertIn(own.at("wooden-chest", 3.5, 3.5), rec)        # the base's stays its own
-        self.assertNotIn(own.at("iron-chest", 13.5, 10.5),
+        self.assertIn(own.at("wooden-chest", 3, 3), rec)            # the base's stays its own
+        self.assertNotIn(own.at("iron-chest", 13, 10),
                          {k for k, v in rec.items() if not v.key.startswith("nauvis:paste/")})
 
 
 def gear_design(machine="assembling-machine-2"):
     """One gear assembler instance (``gears = Assembler<...>``) on a 5x5 factory."""
-    lay = fkp.loads("fkp 1 factory g\nsize 5x5\n"
+    lay = fkp.loads("fkp 2 factory g\nsize 5x5\n"
                     f"inst gears Assembler machine={machine} recipe=iron-gear-wheel at 1,1 rot 0 "
                     "sig 0123456789\n"
-                    f"e gears/m0 {machine} 2.5,2.5 recipe=iron-gear-wheel\n")
-    return compose.compose(fkp.loads("fkp 1 surface nauvis\nplot g at 0,0 rot 0 size 5x5\n"),
+                    f"e gears/m0 {machine} 2,2 recipe=iron-gear-wheel\n")
+    return compose.compose(fkp.loads("fkp 2 surface nauvis\nplot g at 0,0 rot 0 size 5x5\n"),
                            {"g": lay}, CAT)
 
 
@@ -503,22 +510,22 @@ class ForeignDoneTest(unittest.TestCase):
 
     def test_held_then_owned_then_adopted(self):
         # held, one foreign line naming both ways out
-        r, rep = run(self.s, self.live, {}, area=(0, 0, 5, 5))
+        r, rep = run(self.s, self.live, {}, area=(0, 0, 4, 4))
         (m,) = rep.refused
         self.assertEqual(m.key, "nauvis:g/gears/m0")
         foreign = [ln for ln in rep.lines() if "foreign" in ln]
         self.assertEqual(len([ln for ln in foreign if "stands there" in ln]), 1, foreign)
         self.assertEqual(r.ordered, [])
         # fk own: the next build upgrades it
-        rec, added, had = own.take({}, "nauvis", self.live["things"], (0, 0, 5, 5))
+        rec, added, had = own.take({}, "nauvis", self.live["things"], (0, 0, 4, 4))
         self.assertEqual(([a.name for a in added], had), (["assembling-machine-1"], 0))
         self.assertTrue(added[0].key.startswith("nauvis:owned/0_0/"))
-        r, rep = run(self.s, self.live, rec, area=(0, 0, 5, 5))
+        r, rep = run(self.s, self.live, rec, area=(0, 0, 4, 4))
         self.assertEqual(rep.refused, [])
         (up,) = rep.plan.of("upgrade")
         self.assertEqual((up.old, up.name), ("assembling-machine-1", "assembling-machine-2"))
         # fk adopt: the instance's building becomes the T1 that stands, and nothing is laid
-        plan = paste.classify(diff(self.s, self.live, {}, (0, 0, 5, 5)), self.s, CAT, own={})
+        plan = paste.classify(diff(self.s, self.live, {}, (0, 0, 4, 4)), self.s, CAT, own={})
         (p,) = adopt.machine_proposals(plan.of("refuse"), self.s, CAT, {"g": "g"})
         self.assertEqual((p.module, p.inst, p.line), ("g", "gears", "machine=assembling-machine-1"))
         game = tempfile.mkdtemp(prefix="fkadopt-")
@@ -530,7 +537,7 @@ class ForeignDoneTest(unittest.TestCase):
         self.assertEqual(done[2], "gears = Assembler<recipe=iron-gear-wheel, "
                                   "machine=assembling-machine-1> @(1, 1)")
         s1 = gear_design("assembling-machine-1")        # the source built again
-        r, rep = run(s1, self.live, {}, area=(0, 0, 5, 5))
+        r, rep = run(s1, self.live, {}, area=(0, 0, 4, 4))
         self.assertEqual(rep.plan.line(), "paste: 1 same")
         self.assertEqual((rep.refused, r.ordered, rep.written), ([], [], []))
 
@@ -555,7 +562,7 @@ class HeldReleaseTest(unittest.TestCase):
         os.makedirs(os.path.dirname(path))
         with open(path, "w") as fh:
             json.dump({"surface": "nauvis", "force": "player", "free": False,
-                       "held": [["transport-belt", 1.5, 0.5], ["transport-belt", 2.5, 0.5]]}, fh)
+                       "held": [["transport-belt", 1, 0, 4], ["transport-belt", 2, 0, 4]]}, fh)
         r = FakeGame()
         lines = applymod.release_held(r, game, "nauvis")
         self.assertEqual(r.ordered, [("transport-belt", 1.5, 0.5), ("transport-belt", 2.5, 0.5)])
@@ -574,8 +581,8 @@ class FoundOnTheLaptopServerTest(unittest.TestCase):
         t2 = [dict(BLOCK[0], name="assembling-machine-2"), BLOCK[1]]
         rep, rec = PasteCommandTest.paste(None, world, rows=t2, own_rec={})
         self.assertEqual(len(rep.refused), 1)
-        live = scene.from_capture(world.snapshot(None, "nauvis", (0, 0, 20, 20)))
-        rec, added, _had = own.take(rec, "nauvis", live["things"], (10, 10, 13, 13))
+        live = scene.from_capture(world.snapshot(None, "nauvis", (0, 0, 19, 19)), CAT)
+        rec, added, _had = own.take(rec, "nauvis", live["things"], (10, 10, 12, 12))
         self.assertEqual(len(added), 1)
         rep, rec = PasteCommandTest.paste(None, world, rows=t2, own_rec=rec)
         self.assertEqual(rep.refused, [])
@@ -585,8 +592,8 @@ class FoundOnTheLaptopServerTest(unittest.TestCase):
     def test_an_upgrade_in_flight_stands_for_its_row(self):
         s = ClassifyTest.asm2(mock.Mock(s=surface()))
         rec = record_of(surface())
-        del rec[own.at("assembling-machine-1", 11.5, 3.5)]          # the apply let it go
-        live = swap_thing(live_as_designed(surface()), "assembling-machine-1", 11.5, 3.5,
+        del rec[own.at("assembling-machine-1", 11, 3)]              # the apply let it go
+        live = swap_thing(live_as_designed(surface()), "assembling-machine-1", 11, 3,
                           upgrade="assembling-machine-2")
         m = move(paste.classify(diff(s, live, rec), s, CAT, own=rec), "gears/m0")
         self.assertEqual(m.verdict, "same")
@@ -596,8 +603,8 @@ class FoundOnTheLaptopServerTest(unittest.TestCase):
         world = PasteWorld([PasteWorld.row("assembling-machine-1", 11.5, 11.5,
                                            rc="iron-gear-wheel")])
         t2 = [dict(BLOCK[0], name="assembling-machine-2"), BLOCK[1]]
-        rec = {own.at("assembling-machine-1", 11.5, 11.5): own.Row(
-            "nauvis:owned/10_10/assembling-machine-10", "assembling-machine-1", 11.5, 11.5)}
+        rec = {own.at("assembling-machine-1", 11, 11): own.Row(
+            "nauvis:owned/10_10/assembling-machine-10", "assembling-machine-1", 11, 11)}
         rep, rec = PasteCommandTest.paste(None, world, rows=t2, own_rec=rec)
         self.assertEqual(len(rep.plan.of("upgrade")), 1)
         world.things[0]["up"] = "assembling-machine-2"         # ordered up; no robot yet

@@ -88,7 +88,7 @@ class MapTest(unittest.TestCase):
         self.assertFalse([n for n in notes if n.startswith("bus")], notes)
         frag, binding = expand.fragment_of(flat, "bus", CAT)
         self.assertEqual(binding["in1"], "in1")
-        self.assertEqual(frag.roles["in1"].attach, [(0.5, 1.5, 4)])   # the head tile, facing east
+        self.assertEqual(frag.roles["in1"].attach, [(0, 1, 4)])   # the head cell, facing east
 
     def test_the_bus_pools_the_list_the_way_it_pools_penned_ports(self):
         listed, hand = flat_of(RIB + MAP), flat_of(RIB + HAND)
@@ -162,7 +162,7 @@ m = M @(40, 0)
         self.assertEqual(len(stub), 1)
         self.assertEqual(stub[0].name, "underground-belt")
         self.assertEqual(stub[0].attrs, {"ug": "out"})
-        self.assertEqual(frag.roles["tap1"].attach, [(9.5, 0.5, 0)])   # the stub tile, facing north
+        self.assertEqual(frag.roles["tap1"].attach, [(9, 0, 0)])   # the stub cell, facing north
         self.assertEqual(binding["tap1"], "fg")
 
     def test_a_right_tap_is_an_entrance_and_its_exit(self):
@@ -175,10 +175,10 @@ m = M @(40, 0)
         self.assertEqual(len(stub), 1)
         self.assertEqual(stub[0].name, "underground-belt")
         self.assertEqual(stub[0].attrs, {"ug": "in"})
-        self.assertEqual(stub[0].y, 1.5)             # shifted down: the stub is row 1
+        self.assertEqual(stub[0].cell[1], 1)         # shifted down: the stub is row 1
         self.assertEqual(ex[0].attrs, {"ug": "out"})
-        self.assertEqual(ex[0].y, 0.5)               # the exit, one row out
-        self.assertEqual(frag.roles["tap1"].attach, [(9.5, 0.5, 0)])   # the route meets the exit
+        self.assertEqual(ex[0].cell[1], 0)           # the exit, one row out
+        self.assertEqual(frag.roles["tap1"].attach, [(9, 0, 0)])   # the route meets the exit
         self.assertEqual(frag.size[1], 5)            # belts=2: the frame grew a row
         self.assertEqual(binding["tap1"], "fg")
 

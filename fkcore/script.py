@@ -55,7 +55,7 @@ keyed by the content of its inputs (``fkcore.stepstore``); a build run again tak
 whose inputs are as they were and runs from the first one that differs. A step taken says so on
 its summary line. The steps that talk to a game are never saved, and nothing after one is.
 
-**Patches** (B14, B15, S7). ``b.after("route", fn, module="main/belts", at=(0.5, 2.5),
+**Patches** (B14, B15, S7). ``b.after("route", fn, module="main/belts", at=(0, 2),
 kind="inserter")`` registers script code that runs after that step on every build, on the one
 piece standing at that place of that module. It gets a ``Piece`` and may re-set or replace the
 entity. No piece there, or another kind: a ``patch`` finding by the patch's name, on every
@@ -72,6 +72,7 @@ commands, on the layout the build wrote.
 """
 from __future__ import annotations
 
+import copyreg
 import dataclasses
 import os
 import pickle
@@ -80,11 +81,22 @@ import time
 from . import avail as availmod
 from . import flow, snapshot, stepstore
 from . import steps as stepsmod
+from . import transform
 from .catalog import Catalog
 from .elaborate import Check
 
 __all__ = ["Build", "Stopped", "run", "run_fkb", "calls", "to_python", "read_force", "Call",
            "Target", "Patch", "Piece", "PATCH_ATTR", "PATCH_AFTER"]
+
+def _piece_args(p):
+    """How a saved step's state stores an entity's piece: made again from its numbers, read in
+    its own node (a ``transform`` value is immutable, so pickle's default, setting its fields one
+    by one, can't rebuild it)."""
+    x, y = p.xy(p.node)
+    return transform.Piece, (x, y, p.dir(p.node), p.node)
+
+
+copyreg.pickle(transform.Piece, _piece_args)
 
 #: the steps whose result is saved (B17): the ones that read no game
 SAVED = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "asks", "judge",
@@ -119,9 +131,8 @@ class Target:
     the kind expected there.
 
     ``module``: ``<factory>`` or ``<factory>/<instance path>`` (``main/belts``). ``at``: (dx,
-    dy), the piece's position as its ``.fkp`` row gives it (an entity's centre) less the
-    module's origin (the instance's ``at`` in the factory's layout; a factory's is 0, 0), in the
-    factory's axes: the target moves with the module, and a module turned is another target.
+    dy), the piece's origin cell as its ``.fkp`` row gives it, less the module's origin (the
+    instance's ``at`` in the factory's layout; a factory's is 0, 0), in the factory's axes: the target moves with the module, and a module turned is another target.
     ``kind``: the catalog kind expected (``inserter``, ``transport-belt``, ``splitter``), or an
     entity's name."""
     module: str
@@ -150,8 +161,9 @@ class Piece:
     object). ``factory``, ``layout``: where it stands (the layout as the step left it).
     ``origin``: the module's origin there. ``step``, ``result``: the step the patch follows and
     what it returned (``Build.step``'s value: for ``route`` the layouts). ``build``: the Build.
-    ``set`` re-sets attributes of the piece; ``replace`` puts another entity on its tile. The
-    function may also return an ``fkp.Entity`` to stand in its place (same key)."""
+    ``set`` re-sets attributes of the piece; ``replace`` puts another entity on its cell. The
+    function may also return an ``fkp.Entity`` of ``layout`` (``layout.entity(...)``) to stand
+    in its place (same key)."""
 
     def __init__(self, build, patch, step, result, factory, layout, entity, origin):
         self.build, self.patch, self.step, self.result = build, patch, step, result
@@ -167,12 +179,13 @@ class Piece:
         return self.entity
 
     def replace(self, name=None, dir=None, **attrs):          # noqa: A002 - the row's word
-        """Another entity on the piece's tile: its ``name`` and direction (``dir``, 0 to 12 as
-        the layout has it), attributes as ``set``. The key and the position stay."""
+        """Another entity on the piece's cell: its ``name`` and direction (``dir``, 0 to 12 as
+        the layout has it), attributes as ``set``. The key and the origin cell stay."""
         if name is not None:
             self.entity.name = name
         if dir is not None:
-            self.entity.dir = dir
+            x, y = self.layout.xy(self.entity)
+            self.entity.piece = self.layout.node.piece(x, y, dir)
         return self.set(**attrs)
 
 
@@ -429,10 +442,10 @@ class Build:
             return factory, None, None, None, f"no factory {factory!r} is laid out"
         if path and path not in lay.insts:
             return factory, lay, None, None, f"{factory} has no instance {path!r}"
-        ox, oy = (lay.insts[path].x, lay.insts[path].y) if path else (0.0, 0.0)
+        ox, oy = (lay.insts[path].x, lay.insts[path].y) if path else (0, 0)
         x, y = ox + target.at[0], oy + target.at[1]
         for e in lay.entities.values():
-            if abs(e.x - x) < 1e-6 and abs(e.y - y) < 1e-6:
+            if lay.xy(e) == (x, y):
                 return factory, lay, (ox, oy), e, None
         return (factory, lay, (ox, oy), None,
                 f"nothing stands at {target.at[0]:g},{target.at[1]:g} of {target.module} "
@@ -471,9 +484,7 @@ class Build:
             else:
                 mine = piece.entity
             mine.attrs[PATCH_ATTR] = p.name
-            ents = dict(lay.entities)
-            ents[e.key] = mine
-            ctx.layouts[factory] = lay.copy(entities=ents)
+            ctx.layouts[factory] = lay.with_([mine], without=[e.key])
             p.found, p.finding, p.key = True, None, e.key
             was = f"{e.name}" + ("" if e.name == mine.name else f" -> {mine.name}")
             lines.append(f"patch {p.name}: {factory} {e.key} ({was}) at "
@@ -793,7 +804,10 @@ class Build:
                 was = old.entities if old is not None else {}
                 ents = {}
                 for key, e in lay.entities.items():
-                    if e.attrs.get(PATCH_ATTR) or (old is not None and was.get(key) == e):
+                    # the same row: its numbers, each read in its own layout
+                    same = old is not None and key in was and \
+                        was[key].row(old.node) == e.row(lay.node)
+                    if e.attrs.get(PATCH_ATTR) or same:
                         ents[key] = e
                     elif old is None:
                         ents[key] = e                  # a whole layout of the script's: no base

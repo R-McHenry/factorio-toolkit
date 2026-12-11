@@ -15,7 +15,7 @@
 import types
 import unittest
 
-from fkcore import expand, fkp as fkpmod, lang, route, routed, steps
+from fkcore import centres, expand, fkp as fkpmod, lang, route, routed, steps
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -67,20 +67,20 @@ def flat_of(text):
 
 
 def build(text, previous=None):
-    """(flat, the placed layout, the routed layout): one build of ``text``, reading ``previous``'s
-    port records and pinned entities like a rebuild does."""
+    """(flat, the placed layout, the route step's result, its layout the router's): one build
+    of ``text``, reading ``previous``'s port records and pinned entities like a rebuild does."""
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t", layout=previous)
     lay, notes = expand.expand_factory(flat, CAT, previous)
-    return flat, lay, route.route_layout(flat, lay, CAT)
+    return flat, lay, route.route_layout(flat, centres.enter(lay, CAT), CAT)
 
 
 def port_at(flat, lay, key):
-    """2.0.48: a port is an edge; this is the tile just inside it (as x, y centers) and the
-    direction the items cross it (0 N, 4 E, 8 S, 12 W), as the carrier belt of 2.0.41 had them."""
+    """2.0.48: a port is an edge; this is the cell just inside it (x, y) and the direction the
+    items cross it (0 N, 4 E, 8 S, 12 W), as the carrier belt of 2.0.41 had them."""
     pe = expand.port_edges(flat, lay, CAT)[key]
     d = {(0, -1): 0, (1, 0): 4, (0, 1): 8, (-1, 0): 12}[(pe.dst[0] - pe.src[0], pe.dst[1] - pe.src[1])]
-    return types.SimpleNamespace(x=pe.inside[0] + 0.5, y=pe.inside[1] + 0.5, dir=d)
+    return types.SimpleNamespace(x=pe.inside[0], y=pe.inside[1], dir=d)
 
 
 def inside_belt(flat, lay, key):
@@ -171,10 +171,10 @@ class PortTileTest(unittest.TestCase):
 
     def test_an_unpinned_port_faces_its_partner(self):
         flat, lay, _r = build(RIB)
-        # the feed stands at y 14.5; the module at (40, 10) is 16x10, so the middle would be 15
+        # the feed stands at y 14; the module at (40, 10) is 16x10, so the middle would be 15
         self.assertEqual(flat.port_tiles["rib/iron"], (0, 4, 12, "R"))
         self.assertEqual((port_at(flat, lay, "rib/iron").x, port_at(flat, lay, "rib/iron").y),
-                         (40.5, 14.5))
+                         (40, 14))
         self.assertEqual(lay.ports["rib.iron"], fkpmod.PortRec("rib.iron", 0, 4, 4, "R",
                                                                "iron-plate"))
 
@@ -184,7 +184,7 @@ class PortTileTest(unittest.TestCase):
         self.assertEqual(lay.ports["rib.iron"], fkpmod.PortRec("rib.iron", 0, 2, 4, "R",
                                                                "iron-plate"))
         self.assertEqual((port_at(flat, lay, "rib/iron").x, port_at(flat, lay, "rib/iron").y),
-                         (40.5, 12.5))
+                         (40, 12))
         self.assertFalse([ln for ln in r.lines if ln.startswith("port")])
 
     def test_a_turned_module_keeps_its_recorded_tile(self):
@@ -198,7 +198,7 @@ class PortTileTest(unittest.TestCase):
                                                                 "iron-plate"))
         self.assertEqual(port_at(_f2, lay2, "rib/iron").dir, 8)     # E in the own frame, turned
         self.assertEqual((port_at(_f2, lay2, "rib/iron").x, port_at(_f2, lay2, "rib/iron").y),
-                         (45.5, 10.5))
+                         (45, 10))
         self.assertEqual([ln for ln in r2.lines if ln.startswith(("crosses-frame", "FRAME", "port"))], [])
         # a fresh build of the turned design (no record) chooses to face its partner instead
         _f3, lay3, _r3 = build(turned)
@@ -225,7 +225,7 @@ class RecordTest(unittest.TestCase):
         self.assertEqual(r2.failed, {})
         self.assertEqual(inside(r1, "~rib/", 10), inside(r2, "~rib/", 60))
         self.assertEqual((port_at(_f2, lay2, "rib/iron").x, port_at(_f2, lay2, "rib/iron").y),
-                         (40.5, 64.5))
+                         (40, 64))
         self.assertEqual([ln for ln in r2.lines if ln.startswith(("crosses-frame", "FRAME", "port"))], [])
 
     def test_a_pin_and_a_record_that_disagree_is_a_port_line(self):
@@ -242,7 +242,7 @@ class RecordTest(unittest.TestCase):
         _f1, lay1, _r1 = build(RIB)
         _f2, lay2, r2 = build(RIB.replace("iron-plate @w", "iron-plate @(0, 2, w)"), lay1)
         self.assertEqual((port_at(_f2, lay2, "rib/iron").x, port_at(_f2, lay2, "rib/iron").y),
-                         (40.5, 12.5))
+                         (40, 12))
         self.assertEqual((lay2.ports["rib.iron"].x, lay2.ports["rib.iron"].y), (0, 2))
         self.assertEqual(r2.failed, {})
         # the next build reads the new record: the line is gone
@@ -254,7 +254,7 @@ class RecordTest(unittest.TestCase):
         _f2, lay2, r2 = build(RIB.replace("iron-plate @w", "iron-plate @n"), lay1)
         rec = lay2.ports["rib.iron"]
         self.assertEqual(rec.y, 0)                              # on the north edge now
-        self.assertEqual(port_at(_f2, lay2, "rib/iron").y, 10.5)
+        self.assertEqual(port_at(_f2, lay2, "rib/iron").y, 10)
         lines = [ln for ln in r2.lines if ln.startswith("port")]
         self.assertEqual(len(lines), 1, r2.lines)
         self.assertIn("not on the n edge", lines[0])

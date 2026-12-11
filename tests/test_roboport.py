@@ -8,7 +8,7 @@ lays the direct inserter between the chest and the roboport like it does between
 """
 import unittest
 
-from fkcore import connect, expand, fkp, lang, route
+from fkcore import centres, connect, expand, fkp, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -30,7 +30,10 @@ class RoboportTest(unittest.TestCase):
     def test_the_roboport_stands_4x4(self):
         ports = [e for e in self.lay.entities.values() if e.name == "roboport"]
         self.assertEqual(len(ports), 1)
-        self.assertEqual((ports[0].x, ports[0].y), (2, 2))
+        self.assertEqual(self.lay.xy(ports[0]), (2, 2))         # its origin cell
+        # 4x4: the origin is the higher of the two middle cells on each side
+        self.assertEqual(self.lay.cells(CAT, ports[0]),
+                         {(x, y) for x in range(4) for y in range(4)})
 
     def test_the_chest_asks_for_robots(self):
         chest = [e for e in self.lay.entities.values() if e.name == "requester-chest"]
@@ -41,7 +44,7 @@ class RoboportTest(unittest.TestCase):
 
     def test_the_router_lays_the_inserter(self):
         self.assertEqual(fkp.invariants(self.lay, CAT), [])
-        r = route.route_layout(self.flat, self.lay, CAT)
+        r = route.route_layout(self.flat, centres.enter(self.lay, CAT), CAT)
         self.assertEqual(r.failed, {})
         hands = [e for e in r.layout.entities.values() if e.name == "fast-inserter"]
         self.assertEqual(len(hands), 1, f"one direct inserter, got {sorted(e.key for e in r.layout.entities.values())}")

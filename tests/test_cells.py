@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-from fkcore import connect, expand, lang, route
+from fkcore import centres, connect, expand, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
@@ -123,7 +123,7 @@ class StarterCellsTest(unittest.TestCase):
             with self.subTest(cell=cell):
                 flat = self.line(cell)
                 lay, _notes = expand.expand_factory(flat, CAT)
-                r = route.route_layout(flat, lay, CAT)
+                r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
                 self.assertEqual(r.failed, {})
                 rep = connect.connect(r.layout, CAT, connect.endpoints(flat), flat._port_edges)
                 self.assertEqual({n for n, x in rep.nets.items() if x.status != "connected"},

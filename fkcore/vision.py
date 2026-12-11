@@ -1,10 +1,16 @@
 """fkcore.vision: `fk look` zoomed out, with layers, as text or a PNG (2.1, "Vision").
 
-One render model drives both outputs. A look is a :class:`Frame` (the area and ``zoom``, the
-tiles a cell is wide), a base grid (one glyph a cell) and the layers asked for, each a
-:class:`Layer`: marks on free cells (an ``area`` function read at a cell's centre), marks on
-points (a ghost, a stalled machine, a pipe), shapes for the image (squares, circles, boxes) and
-legend lines. Text draws one panel per layer; ``--image`` draws them all over one picture.
+One render model drives both outputs. A look is a :class:`Frame` (the area, a box of first and
+last cells, and ``zoom``, the tiles a view cell is wide), a base grid (one glyph a view cell) and
+the layers asked for, each a :class:`Layer`: marks on free view cells (an ``area`` function of a
+view cell), marks on points (a ghost, a stalled machine, a pipe), shapes for the image (squares,
+circles, boxes) and legend lines. Text draws one panel per layer; ``--image`` draws them all over
+one picture.
+
+Every thing a layer knows (a roboport, a pole, a machine...) is held by its cell (an entity's
+origin cell), its name and its direction. A reach or a range is measured from its middle,
+worked out when needed in doubled integers (``cells.centre2``), against a view cell's middle
+(``Frame.middle2``) in the same units.
 
 Zoom:
 - 1, no layers: the look renders as before, byte for byte (``compose.render_scene``).
@@ -34,6 +40,7 @@ import math
 import os
 from dataclasses import dataclass, field
 
+from . import cells as cellsmod
 from . import compose
 from . import scene as scenemod
 
@@ -165,54 +172,62 @@ def parse_layers(text):
 
 
 def map_mode(area, zoom):
-    """True when the look reads counts per cell: zoom 8 and up, or a big area above zoom 1."""
-    x0, y0, x1, y1 = area
-    return zoom >= PLOT_ZOOM or (zoom > 1 and (x1 - x0) * (y1 - y0) > MAP_TILES)
+    """True when the look reads counts per cell: zoom 8 and up, or a big area above zoom 1.
+    ``area``: a box, its first and last cells."""
+    w, h = cellsmod.box_size(area)
+    return zoom >= PLOT_ZOOM or (zoom > 1 and w * h > MAP_TILES)
 
 
 class Frame:
-    """The area cut into cells ``zoom`` tiles wide (the last row and column may be narrower)."""
+    """The area (a box: cells x0..x1, y0..y1, both ends included) cut into view cells ``zoom``
+    cells wide (the last row and column may be narrower)."""
 
     def __init__(self, area, zoom):
-        self.x0, self.y0, self.x1, self.y1 = (int(v) for v in area)
+        self.x0, self.y0, self.x1, self.y1 = cellsmod.area(cellsmod.area_text(area))
         self.z = int(zoom)
-        self.cols = -(-(self.x1 - self.x0) // self.z)
-        self.rows = -(-(self.y1 - self.y0) // self.z)
+        w, h = cellsmod.box_size(self.box)
+        self.cols = -(-w // self.z)
+        self.rows = -(-h // self.z)
+
+    @property
+    def box(self):
+        return self.x0, self.y0, self.x1, self.y1
 
     def inside(self, i, j):
-        return self.x0 <= i < self.x1 and self.y0 <= j < self.y1
+        return cellsmod.in_box(self.box, (i, j))
 
     def cell(self, i, j):
-        """The cell of tile (i, j)."""
+        """The view cell of cell (i, j)."""
         return ((int(i) - self.x0) // self.z, (int(j) - self.y0) // self.z)
 
-    def cell_at(self, x, y):
-        return self.cell(math.floor(x), math.floor(y))
-
-    def centre(self, ci, cj):
-        """The point at a cell's centre (a tile's centre at zoom 1)."""
-        w = min(self.z, self.x1 - self.x0 - ci * self.z)
-        h = min(self.z, self.y1 - self.y0 - cj * self.z)
-        return self.x0 + ci * self.z + w / 2.0, self.y0 + cj * self.z + h / 2.0
+    def middle2(self, ci, cj):
+        """A view cell's middle, in doubled integers (a cell's ``cells.centre2`` at zoom 1)."""
+        w = min(self.z, self.x1 + 1 - self.x0 - ci * self.z)
+        h = min(self.z, self.y1 + 1 - self.y0 - cj * self.z)
+        return 2 * (self.x0 + ci * self.z) + w, 2 * (self.y0 + cj * self.z) + h
 
     def cells(self):
         return ((ci, cj) for cj in range(self.rows) for ci in range(self.cols))
 
     def chunks(self):
         """The chunks the area touches, row by row."""
-        return [(cx, cy) for cy in range(math.floor(self.y0 / CHUNK), math.floor((self.y1 - 1) / CHUNK) + 1)
-                for cx in range(math.floor(self.x0 / CHUNK), math.floor((self.x1 - 1) / CHUNK) + 1)]
+        return [(cx, cy) for cy in range(self.y0 // CHUNK, self.y1 // CHUNK + 1)
+                for cx in range(self.x0 // CHUNK, self.x1 // CHUNK + 1)]
 
     def dark_cells(self, dark_chunks):
-        """The cells whose centre lies in an uncharted chunk."""
+        """The view cells whose middle lies in an uncharted chunk."""
         if not dark_chunks:
             return set()
         out = set()
         for ci, cj in self.cells():
-            px, py = self.centre(ci, cj)
-            if (math.floor(px / CHUNK), math.floor(py / CHUNK)) in dark_chunks:
+            if _chunk2(*self.middle2(ci, cj)) in dark_chunks:
                 out.add((ci, cj))
         return out
+
+
+def _chunk2(x2, y2):
+    """The chunk holding a point given in doubled integers."""
+    return x2 // (2 * CHUNK), y2 // (2 * CHUNK)
 
 
 def _drawn(t):
@@ -273,19 +288,20 @@ _RECIPE_MACHINES = ("assembling-machine", "furnace", "rocket-silo")
 
 @dataclass
 class Facts:
-    """What the layers draw from, the same shape for the game and the design."""
+    """What the layers draw from, the same shape for the game and the design. Every ``x, y`` is
+    a cell: an entity's origin cell (with its ``name`` and ``dir``), a nest's the cell under it."""
     source: str                                      # "live" | "design"
     knows: tuple = LAYERS
-    roboports: list = field(default_factory=list)    # {x, y, name, lr, cr, net, ldock, cdock, charging, waiting}
+    roboports: list = field(default_factory=list)    # {x, y, name, dir, lr, cr, net, ldock, cdock, charging, waiting}
     networks: dict = field(default_factory=dict)     # net -> {lall, lfree, call, cfree}
-    ghosts: list = field(default_factory=list)       # (x, y, name)
+    ghosts: list = field(default_factory=list)       # (x, y, name, dir)
     nghosts: int = 0
-    poles: list = field(default_factory=list)        # {x, y, name, supply, net}
+    poles: list = field(default_factory=list)        # {x, y, name, dir, supply, net}
     machines: list = field(default_factory=list)     # {x, y, name, type, dir, status, recipe, net}
-    switches: list = field(default_factory=list)     # {x, y, on}
-    turrets: list = field(default_factory=list)      # {x, y, name, type, range, ammo: {item: n} | None}
-    mines: list = field(default_factory=list)        # (x, y)
-    walls: list = field(default_factory=list)        # (x, y, type)
+    switches: list = field(default_factory=list)     # {x, y, name, dir, on}
+    turrets: list = field(default_factory=list)      # {x, y, name, dir, type, range, ammo: {item: n} | None}
+    mines: list = field(default_factory=list)        # (x, y): one cell
+    walls: list = field(default_factory=list)        # (x, y, type): one cell
     nests: list = field(default_factory=list)        # {x, y, name, type}
     pipes: list = field(default_factory=list)        # {x, y, name, type, dir, seg, fluid, amount, cap}
     opens: list = field(default_factory=list)        # (x, y, name, n)
@@ -318,89 +334,133 @@ def _components(items, linked):
     return [out[r] for r in sorted(out)]
 
 
+def _mid(cat, name, x, y, d=None):
+    """A thing's middle in doubled integers (``cells.centre2``): an entity of the catalog from
+    its origin cell, size and direction; anything else (a nest, a thing off the grid) from its
+    cell."""
+    if cat.has_entity(name) and not cat.is_rail(name):
+        try:
+            return cellsmod.centre2((x, y), cat.size(name), d)
+        except ValueError:
+            pass
+    return cellsmod.centre2((x, y))
+
+
+def _in_plot(p, m2):
+    """Does a middle (doubled integers) lie in plot ``p`` (name, x0, y0, x1, y1, ...), a box?"""
+    return 2 * p[1] <= m2[0] < 2 * (p[3] + 1) and 2 * p[2] <= m2[1] < 2 * (p[4] + 1)
+
+
 def facts_from_design(sc, cat, plots=()):
     """The design's facts (``scene.design_scene``): roboports with the catalog's radii and their
     logistic networks (areas that touch join), poles with their wire components as networks,
     machines with recipes, turrets with ``TURRET_RANGE``, mines and walls. No status, robots,
-    ghosts, pollution or pipes: the design doesn't know them."""
+    ghosts, pollution or pipes: the design doesn't know them. ``plots``: (name, x0, y0, x1, y1,
+    ...), boxes; a machine counts in the plot that holds its middle."""
     f = Facts("design", knows=DESIGN_LAYERS)
     for t in sc["things"]:
-        typ, name, x, y = t["type"], t["name"], t["x"], t["y"]
+        typ, name, x, y, d = t["type"], t["name"], t["x"], t["y"], t["direction"]
         row = cat.entity(name) if cat.has_entity(name) else {}
         if typ == "roboport":
-            f.roboports.append({"x": x, "y": y, "name": name,
+            f.roboports.append({"x": x, "y": y, "name": name, "dir": d,
                                 "lr": float(row.get("logistic_radius") or 25),
                                 "cr": float(row.get("construction_radius") or 55), "net": None})
         elif typ == "electric-pole":
-            f.poles.append({"x": x, "y": y, "name": name,
+            f.poles.append({"x": x, "y": y, "name": name, "dir": d,
                             "supply": float(row.get("supply_area_distance") or 2.5),
                             "reach": float(row.get("max_wire_distance") or 7.5), "net": None})
         elif typ in _TURRET_KIND:
-            f.turrets.append({"x": x, "y": y, "name": name, "type": typ,
+            f.turrets.append({"x": x, "y": y, "name": name, "dir": d, "type": typ,
                               "range": TURRET_RANGE.get(name), "ammo": None})
         elif typ == "land-mine":
             f.mines.append((x, y))
         elif typ in ("wall", "gate"):
             f.walls.append((x, y, typ))
         elif typ == "power-switch":
-            f.switches.append({"x": x, "y": y, "on": None})
+            f.switches.append({"x": x, "y": y, "name": name, "dir": d, "on": None})
         if _machine(typ, name):
-            f.machines.append({"x": x, "y": y, "name": name, "type": typ, "dir": t["direction"],
+            f.machines.append({"x": x, "y": y, "name": name, "type": typ, "dir": d,
                                "status": None, "recipe": t["recipe"], "net": None})
+
+    def mid(it):
+        return _mid(cat, it["name"], it["x"], it["y"], it.get("dir"))
+
     for k, group in enumerate(_components(
-            f.roboports, lambda a, b: abs(a["x"] - b["x"]) <= a["lr"] + b["lr"]
-            and abs(a["y"] - b["y"]) <= a["lr"] + b["lr"]), start=1):
+            f.roboports, lambda a, b: _within(mid(a), mid(b), a["lr"] + b["lr"])), start=1):
         for i in group:
             f.roboports[i]["net"] = k
     for k, group in enumerate(_components(
-            f.poles, lambda a, b: (a["x"] - b["x"]) ** 2 + (a["y"] - b["y"]) ** 2
-            <= (min(a["reach"], b["reach"]) + 1e-6) ** 2), start=1):
+            f.poles, lambda a, b: _dist2(mid(a), mid(b))
+            <= (2 * (min(a["reach"], b["reach"]) + 1e-6)) ** 2), start=1):
         for i in group:
             f.poles[i]["net"] = k
     for m in f.machines:
-        m["net"] = next((p["net"] for p in f.poles if abs(m["x"] - p["x"]) <= p["supply"] + 1
-                         and abs(m["y"] - p["y"]) <= p["supply"] + 1), None)
+        m["net"] = next((p["net"] for p in f.poles
+                         if _within(mid(m), mid(p), p["supply"] + 1)), None)
     for p in plots:
         f.plot_machines[p[0]] = sum(1 for t in sc["things"]
                                     if _machine(t["type"], t["name"])
-                                    and p[1] <= t["x"] < p[3] and p[2] <= t["y"] < p[4])
+                                    and _in_plot(p, _mid(cat, t["name"], t["x"], t["y"],
+                                                         t["direction"])))
     return f
+
+
+def _within(a2, b2, r):
+    """Are two middles (doubled integers) within ``r`` cells of each other on both axes?"""
+    return abs(a2[0] - b2[0]) <= 2 * r and abs(a2[1] - b2[1]) <= 2 * r
+
+
+def _dist2(a2, b2):
+    """The squared distance between two middles, in doubled units."""
+    return (a2[0] - b2[0]) ** 2 + (a2[1] - b2[1]) ** 2
 
 
 def _net(v):
     return None if v is None or int(v) < 0 else int(v)
 
 
-def facts_from_read(raw, sc=None, plots=()):
-    """The game's facts from ``link.vision_read``'s merged reply; ``sc`` (the look's snapshot
-    scene, when there is one) gives the machine counts per plot."""
+#: the prototype a vision read's power-switch row stands for (the row carries no name)
+POWER_SWITCH = "power-switch"
+
+
+def facts_from_read(raw, cat, sc=None, plots=()):
+    """The game's facts from ``link.vision_read``'s merged reply, its game positions turned into
+    cells (``scene.cell_of_thing``, the game boundary); ``sc`` (the look's snapshot scene, when
+    there is one) gives the machine counts per plot."""
+    def at(name, x, y, d=None):
+        return scenemod.cell_of_thing(cat, name, x, y, d)
+
     f = Facts("live", tick=raw.get("tick"))
     f.dark = {tuple(c) for c in raw.get("dark") or ()}
     for r in raw.get("roboports") or ():
-        f.roboports.append({"x": r[0], "y": r[1], "name": r[2], "lr": r[3], "cr": r[4],
+        x, y = at(r[2], r[0], r[1])
+        f.roboports.append({"x": x, "y": y, "name": r[2], "dir": None, "lr": r[3], "cr": r[4],
                             "net": _net(r[5]), "ldock": r[6], "cdock": r[7], "charging": r[8],
                             "waiting": r[9]})
     for k, v in (raw.get("networks") or {}).items():
         f.networks[int(k)] = {"lall": v[0], "lfree": v[1], "call": v[2], "cfree": v[3]}
-    f.ghosts = [tuple(g) for g in raw.get("ghosts") or ()]
+    f.ghosts = [(*at(g[2], g[0], g[1], g[3]), g[2], g[3]) for g in raw.get("ghosts") or ()]
     f.nghosts = int(raw.get("nghosts") or len(f.ghosts))
-    f.poles = [{"x": p[0], "y": p[1], "name": p[2], "supply": p[3], "net": _net(p[4])}
-               for p in raw.get("poles") or ()]
-    f.machines = [{"x": m[0], "y": m[1], "name": m[2], "type": m[3], "dir": m[4],
-                   "status": m[5] or None, "recipe": m[6] or None, "net": _net(m[7])}
+    f.poles = [dict(zip(("x", "y"), at(p[2], p[0], p[1])), name=p[2], dir=None, supply=p[3],
+                    net=_net(p[4])) for p in raw.get("poles") or ()]
+    f.machines = [dict(zip(("x", "y"), at(m[2], m[0], m[1], m[4])), name=m[2], type=m[3],
+                       dir=m[4], status=m[5] or None, recipe=m[6] or None, net=_net(m[7]))
                   for m in raw.get("machines") or ()]
-    f.switches = [{"x": s[0], "y": s[1], "on": bool(s[2])} for s in raw.get("switches") or ()]
-    f.turrets = [{"x": t[0], "y": t[1], "name": t[2], "type": t[3],
-                  "range": t[4] or TURRET_RANGE.get(t[2]),
-                  "ammo": (dict(t[5]) if isinstance(t[5], dict) else {})
-                  if t[3] == "ammo-turret" else None} for t in raw.get("turrets") or ()]
-    f.mines = [tuple(m) for m in raw.get("mines") or ()]
-    f.walls = [tuple(w) for w in raw.get("walls") or ()]
-    f.nests = [{"x": n[0], "y": n[1], "name": n[2], "type": n[3]} for n in raw.get("nests") or ()]
-    f.pipes = [{"x": p[0], "y": p[1], "name": p[2], "type": p[3], "dir": p[4], "seg": p[5],
-                "fluid": p[6] or None, "amount": p[7] or 0, "cap": p[8] or 0}
+    f.switches = [dict(zip(("x", "y"), at(POWER_SWITCH, s[0], s[1])), name=POWER_SWITCH,
+                       dir=None, on=bool(s[2])) for s in raw.get("switches") or ()]
+    f.turrets = [dict(zip(("x", "y"), at(t[2], t[0], t[1])), name=t[2], dir=None, type=t[3],
+                      range=t[4] or TURRET_RANGE.get(t[2]),
+                      ammo=(dict(t[5]) if isinstance(t[5], dict) else {})
+                      if t[3] == "ammo-turret" else None) for t in raw.get("turrets") or ()]
+    # a mine, a wall and a gate are one cell: the cell under the position is the origin
+    f.mines = [cellsmod.cell_of(m[0], m[1]) for m in raw.get("mines") or ()]
+    f.walls = [(*cellsmod.cell_of(w[0], w[1]), w[2]) for w in raw.get("walls") or ()]
+    f.nests = [dict(zip(("x", "y"), cellsmod.cell_of(n[0], n[1])), name=n[2], type=n[3])
+               for n in raw.get("nests") or ()]
+    f.pipes = [dict(zip(("x", "y"), at(p[2], p[0], p[1], p[4])), name=p[2], type=p[3], dir=p[4],
+                    seg=p[5], fluid=p[6] or None, amount=p[7] or 0, cap=p[8] or 0)
                for p in raw.get("pipes") or ()]
-    f.opens = [tuple(o) for o in raw.get("opens") or ()]
+    f.opens = [(*at(o[2], o[0], o[1]), o[2], o[3]) for o in raw.get("opens") or ()]
     f.pollution = {(p[0], p[1]): (p[2], p[3]) for p in raw.get("pollution") or ()}
     if raw.get("cells") is not None:
         f.cells = {tuple(int(v) for v in k.split(",")): dict(v)
@@ -410,7 +470,8 @@ def facts_from_read(raw, sc=None, plots=()):
         for p in plots:
             f.plot_machines[p[0]] = sum(1 for t in sc["things"] if not t["ghost"] and _drawn(t)
                                         and _machine(t["type"], t["name"])
-                                        and p[1] <= t["x"] < p[3] and p[2] <= t["y"] < p[4])
+                                        and _in_plot(p, _mid(cat, t["name"], t["x"], t["y"],
+                                                             t["direction"])))
     return f
 
 
@@ -481,57 +542,60 @@ class Layer:
     tint: tuple = (0.2, 0.08)                         # the image's area tint: free, over a thing
 
 
-class _Index:
-    """Items that reach ``reach(item)`` tiles around their (x, y), bucketed by 32-tile squares,
-    so a point asks only the items near it (a whole-base look has thousands of poles)."""
+#: an index bucket's side, 32 cells, in doubled units
+_BUCKET2 = 64
 
-    def __init__(self, items, reach):
+
+class _Index:
+    """Items that reach ``reach(item)`` cells around their middle (``mid(item)``, doubled
+    integers), bucketed by 32-cell squares, so a view cell asks only the items near it (a
+    whole-base look has thousands of poles)."""
+
+    def __init__(self, items, reach, mid):
         self.buckets = {}
         for it in items:
-            r = reach(it)
-            for bx in range(math.floor((it["x"] - r) / 32), math.floor((it["x"] + r) / 32) + 1):
-                for by in range(math.floor((it["y"] - r) / 32),
-                                math.floor((it["y"] + r) / 32) + 1):
+            r2 = 2 * (math.ceil(reach(it)) + 1)   # scan: a reach in whole cells, not a position
+            x2, y2 = mid(it)
+            for bx in range((x2 - r2) // _BUCKET2, (x2 + r2) // _BUCKET2 + 1):
+                for by in range((y2 - r2) // _BUCKET2, (y2 + r2) // _BUCKET2 + 1):
                     self.buckets.setdefault((bx, by), []).append(it)
 
-    def near(self, px, py):
-        """The items whose reach may hold the point, in their list order."""
-        return self.buckets.get((math.floor(px / 32), math.floor(py / 32)), ())
+    def near(self, x2, y2):
+        """The items whose reach may hold a middle (doubled integers), in their list order."""
+        return self.buckets.get((x2 // _BUCKET2, y2 // _BUCKET2), ())
 
 
-def _pt(x, y):
-    return math.floor(float(x)), math.floor(float(y))
-
-
-def _robots(f, frame):
+def _robots(f, frame, cat):
     ports = sorted(f.roboports, key=lambda r: (r["x"], r["y"]))
     nets = sorted({r["net"] for r in ports if r["net"] is not None})
     key = {n: k for k, n in enumerate(nets)}
     lay = Layer("robots")
 
-    idx = _Index(ports, lambda r: r["cr"])
+    def mid(r):
+        return _mid(cat, r["name"], r["x"], r["y"], r.get("dir"))
 
-    def area(px, py):
+    idx = _Index(ports, lambda r: r["cr"], mid)
+
+    def area(c):
+        x2, y2 = frame.middle2(*c)
         best = None
-        for r in idx.near(px, py):
-            dx, dy = abs(px - r["x"]), abs(py - r["y"])
-            if r["net"] is not None and dx <= r["lr"] and dy <= r["lr"]:
+        for r in idx.near(x2, y2):
+            if r["net"] is not None and _within((x2, y2), mid(r), r["lr"]):
                 return _key(key[r["net"]]), _net_rgb(key[r["net"]])
-            if dx <= r["cr"] and dy <= r["cr"]:
+            if _within((x2, y2), mid(r), r["cr"]):
                 best = (",", None)              # the image draws its orange square only
         return best
 
     lay.area = area
     for r in ports:
-        lay.shapes.append(("square", r["x"], r["y"], r["cr"], (240, 150, 40)))
+        lay.shapes.append(("square", *mid(r), r["cr"], (240, 150, 40)))
         if r["net"] is not None:
-            lay.shapes.append(("square", r["x"], r["y"], r["lr"], _net_rgb(key[r["net"]])))
+            lay.shapes.append(("square", *mid(r), r["lr"], _net_rgb(key[r["net"]])))
     outside = [g for g in f.ghosts
-               if not any(abs(g[0] - r["x"]) <= r["cr"] and abs(g[1] - r["y"]) <= r["cr"]
+               if not any(_within(_mid(cat, g[2], g[0], g[1], g[3]), mid(r), r["cr"])
                           for r in ports)]
     for g in outside:
-        i, j = _pt(g[0], g[1])
-        lay.points.append((i, j, "!", 9, (255, 60, 220)))
+        lay.points.append((g[0], g[1], "!", 9, (255, 60, 220)))
     if not ports:
         lay.legend.append("robots: no roboport here")
     if len(nets) > _MAX_NETS:
@@ -561,8 +625,7 @@ def _robots(f, frame):
                           "squares), , construction area only (orange squares)")
     if f.source == "live":
         if outside:
-            where = ", ".join(f"{g[2]} {scenemod.num(g[0])},{scenemod.num(g[1])}"
-                              for g in outside[:6])
+            where = ", ".join(f"{g[2]} {g[0]},{g[1]}" for g in outside[:6])
             more = f" and {len(outside) - 6} more" if len(outside) > 6 else ""
             lay.legend.append(f"robots: ! {len(outside)} ghost(s) outside every construction "
                               f"area, robots never build them: {where}{more}")
@@ -578,30 +641,31 @@ def _power(f, frame, cat):
     key = {n: k for k, n in enumerate(nets)}
     lay = Layer("power")
 
-    idx = _Index(poles, lambda p: p["supply"])
+    def mid(p):
+        return _mid(cat, p["name"], p["x"], p["y"], p.get("dir"))
 
-    def area(px, py):
-        for p in idx.near(px, py):
-            if p["net"] is not None and abs(px - p["x"]) <= p["supply"] \
-                    and abs(py - p["y"]) <= p["supply"]:
+    idx = _Index(poles, lambda p: p["supply"], mid)
+
+    def area(c):
+        x2, y2 = frame.middle2(*c)
+        for p in idx.near(x2, y2):
+            if p["net"] is not None and _within((x2, y2), mid(p), p["supply"]):
                 return _key(key[p["net"]]), _net_rgb(key[p["net"]])
         return None
 
     lay.area = area
     for p in poles:
         if p["net"] is not None:
-            lay.shapes.append(("fill", p["x"], p["y"], p["supply"], _net_rgb(key[p["net"]])))
+            lay.shapes.append(("fill", *mid(p), p["supply"], _net_rgb(key[p["net"]])))
     bad = {"no_power": ("X", (255, 50, 50)), "low_power": ("~", (255, 210, 40))}
     stalled = {}
     for m in f.machines:
         if m["status"] in bad:
             g, rgb = bad[m["status"]]
-            i, j = _pt(m["x"], m["y"])
-            lay.points.append((i, j, g, 8, rgb))
+            lay.points.append((m["x"], m["y"], g, 8, rgb))
             stalled.setdefault(m["status"], []).append(m)
     for s in f.switches:
-        i, j = _pt(s["x"], s["y"])
-        lay.points.append((i, j, "$" if s["on"] is not False else "/", 7,
+        lay.points.append((s["x"], s["y"], "$" if s["on"] is not False else "/", 7,
                            (240, 240, 240) if s["on"] is not False else (255, 120, 60)))
     if not poles:
         lay.legend.append("power: no pole here")
@@ -619,26 +683,33 @@ def _power(f, frame, cat):
         lay.legend.append("power: a digit or letter is that network's pole supply area")
     for st, ms in sorted(stalled.items()):
         g = bad[st][0]
-        where = ", ".join(f"{m['name']} {scenemod.num(m['x'])},{scenemod.num(m['y'])}"
-                          for m in ms[:6])
+        where = ", ".join(f"{m['name']} {m['x']},{m['y']}" for m in ms[:6])
         lay.legend.append(f"power: {g} {st} {len(ms)}: {where}")
     if f.source == "live" and f.machines and not stalled:
         lay.legend.append("power: no machine here is without power or short of it")
     for s in f.switches:
         state = "unknown" if s["on"] is None else ("on (closed)" if s["on"] else "off (open)")
-        lay.legend.append(f"power: switch {scenemod.num(s['x'])},{scenemod.num(s['y'])} {state} "
+        lay.legend.append(f"power: switch {s['x']},{s['y']} {state} "
                           f"($ on, / off)")
     return lay
 
 
-def _defense(f, frame):
+def _defense(f, frame, cat):
     lay = Layer("defense")
     turrets = [t for t in f.turrets if t["range"]]
-    idx = _Index(turrets, lambda t: t["range"])
 
-    def area(px, py):
-        kinds = {_TURRET_KIND.get(t["type"], "a") for t in idx.near(px, py)
-                 if (px - t["x"]) ** 2 + (py - t["y"]) ** 2 <= t["range"] ** 2}
+    def mid(t):
+        return _mid(cat, t["name"], t["x"], t["y"], t.get("dir"))
+
+    def reaches(t, p2):
+        return _dist2(p2, mid(t)) <= (2 * t["range"]) ** 2
+
+    idx = _Index(turrets, lambda t: t["range"], mid)
+
+    def area(c):
+        x2, y2 = frame.middle2(*c)
+        kinds = {_TURRET_KIND.get(t["type"], "a") for t in idx.near(x2, y2)
+                 if reaches(t, (x2, y2))}
         if not kinds:
             return None
         return ("*" if len(kinds) > 1 else kinds.pop()), None    # the image draws circles
@@ -647,28 +718,25 @@ def _defense(f, frame):
     for t in turrets:
         rgb = {"g": (240, 200, 60), "l": (255, 90, 90), "f": (255, 150, 40)}.get(
             _TURRET_KIND.get(t["type"]), (180, 180, 255))
-        lay.shapes.append(("circle", t["x"], t["y"], t["range"], rgb))
+        lay.shapes.append(("circle", *mid(t), t["range"], rgb))
     for t in f.turrets:
-        i, j = _pt(t["x"], t["y"])
         empty = t["ammo"] is not None and not sum(t["ammo"].values())
-        lay.points.append((i, j, "0" if empty else "T", 6,
+        lay.points.append((t["x"], t["y"], "0" if empty else "T", 6,
                            (255, 60, 60) if empty else (230, 230, 230)))
     for x, y in f.mines:
-        i, j = _pt(x, y)
-        lay.points.append((i, j, "x", 4, (255, 170, 0)))
+        lay.points.append((x, y, "x", 4, (255, 170, 0)))
     open_walls = []
     for x, y, typ in f.walls:
-        i, j = _pt(x, y)
-        covered = any((x - t["x"]) ** 2 + (y - t["y"]) ** 2 <= t["range"] ** 2
-                      for t in idx.near(x, y))
+        w2 = cellsmod.centre2((x, y))
+        covered = any(reaches(t, w2) for t in idx.near(*w2))
         if not covered:
             open_walls.append((x, y))
-        lay.points.append((i, j, "!" if not covered else ("G" if typ == "gate" else "#"),
+        lay.points.append((x, y, "!" if not covered else ("G" if typ == "gate" else "#"),
                            5 if not covered else 3,
                            (255, 50, 50) if not covered else (170, 170, 170)))
     for n in f.nests:
-        i, j = _pt(n["x"], n["y"])
-        lay.points.append((i, j, "@" if n["type"] == "unit-spawner" else "w", 9, (255, 40, 40)))
+        lay.points.append((n["x"], n["y"], "@" if n["type"] == "unit-spawner" else "w", 9,
+                           (255, 40, 40)))
     by = {}
     for t in f.turrets:
         by.setdefault(t["name"], []).append(t)
@@ -722,8 +790,8 @@ def _pollution(f, frame):
     lay = Layer("pollution")
     tint = {"1": 0.08, "2": 0.16, "3": 0.26, "4": 0.38}
 
-    def area(px, py):
-        v = f.pollution.get((math.floor(px / CHUNK), math.floor(py / CHUNK)))
+    def area(c):
+        v = f.pollution.get(_chunk2(*frame.middle2(*c)))
         g = _band(v[0]) if v else None
         return (g, None) if g else None
 
@@ -735,9 +803,9 @@ def _pollution(f, frame):
     reached = sorted((c, v, n) for c, (v, n) in f.pollution.items() if n and v > 0)
     hot = {c for c, _v, _n in reached}
     for n in f.nests:
-        i, j = _pt(n["x"], n["y"])
-        hit = (math.floor(n["x"] / CHUNK), math.floor(n["y"] / CHUNK)) in hot
-        lay.points.append((i, j, "!" if hit else "@", 9, (255, 40, 40) if hit else (200, 80, 80)))
+        hit = (n["x"] // CHUNK, n["y"] // CHUNK) in hot
+        lay.points.append((n["x"], n["y"], "!" if hit else "@", 9,
+                           (255, 40, 40) if hit else (200, 80, 80)))
     vals = [v for v, _n in f.pollution.values()]
     if not vals:
         lay.legend.append("pollution: no chunk read")
@@ -781,13 +849,10 @@ def _pipes(f, frame, cat):
                                                    letters[k] if k < len(letters) else "*")
         s = segs[p["seg"]]
         rgb = _FLUID_RGB.get(s["fluid"], (150, 150, 170)) if s["fluid"] else (90, 90, 90)
-        tiles = scenemod.footprint(p["name"], p["x"], p["y"], p["dir"], cat) \
-            if cat is not None else [list(_pt(p["x"], p["y"]))]
-        for i, j in tiles:
+        for i, j in scenemod.footprint(cat, p["name"], (p["x"], p["y"]), p["dir"]):
             lay.points.append((i, j, g, 4 if p["type"] == "pump" else 2, rgb))
     for x, y, name, n in f.opens:
-        i, j = _pt(x, y)
-        lay.points.append((i, j, "!", 9, (255, 50, 50)))
+        lay.points.append((x, y, "!", 9, (255, 50, 50)))
     for s in order:
         d = segs[s]
         k = key[s]
@@ -799,8 +864,7 @@ def _pipes(f, frame, cat):
     if not f.pipes:
         lay.legend.append("pipes: no pipe here")
     if f.opens:
-        where = ", ".join(f"{name} {scenemod.num(x)},{scenemod.num(y)} ({n})"
-                          for x, y, name, n in f.opens[:6])
+        where = ", ".join(f"{name} {x},{y} ({n})" for x, y, name, n in f.opens[:6])
         lay.legend.append(f"pipes: ! {len(f.opens)} machine(s) with a fluid connection that "
                           f"nothing meets: {where}")
     elif f.source == "live":
@@ -837,9 +901,8 @@ def _recipes(f, frame, cat, key=None):
         rgb = (120, 230, 120) if m["status"] in ("working", "normal") else \
             (200, 200, 200) if m["status"] is None else \
             (255, 70, 70) if m["status"] in ("no_power", "low_power") else (255, 200, 60)
+        tiles = scenemod.footprint(cat, m["name"], (m["x"], m["y"]), m["dir"])
         if frame.z == 1:
-            tiles = sorted(scenemod.footprint(m["name"], m["x"], m["y"], m["dir"], cat),
-                           key=lambda t: (t[1], t[0]))
             top = min(t[1] for t in tiles)
             row = [t for t in tiles if t[1] == top]
             for (i, j), ch in zip(row, tag):
@@ -849,12 +912,10 @@ def _recipes(f, frame, cat, key=None):
                     if j != top:
                         lay.points.append((i, j, STATUS_MARK.get(m["status"], "?"), 4, rgb))
         else:
-            i, j = _pt(m["x"], m["y"])
-            lay.points.append((i, j, _key(key[tag]) if working else "!", 5 if working else 6,
-                               rgb))
-        tiles = scenemod.footprint(m["name"], m["x"], m["y"], m["dir"], cat)
+            lay.points.append((m["x"], m["y"], _key(key[tag]) if working else "!",
+                               5 if working else 6, rgb))
         lay.shapes.append(("label", min(t[0] for t in tiles), min(t[1] for t in tiles),
-                           max(t[0] for t in tiles) + 1, max(t[1] for t in tiles) + 1, tag, rgb))
+                           max(t[0] for t in tiles), max(t[1] for t in tiles), tag, rgb))
         m["_tag"] = tag
     for t in tags:
         mine = [m for m in ms if m["_tag"] == t]
@@ -886,14 +947,17 @@ def _recipes(f, frame, cat, key=None):
 
 
 def plots_of(s):
-    """A composed surface's plots: [(name, x0, y0, x1, y1, module)], top to bottom."""
-    return [(p.factory, *p.box(), (p.params or {}).get("module", p.factory))
-            for p in sorted(s.plots.values(), key=lambda p: (p.y, p.x, p.factory))]
+    """A composed surface's plots: [(name, x0, y0, x1, y1, module)], each its box (first and
+    last cells), top to bottom."""
+    plots = [(p.factory, *p.box(), (p.params or {}).get("module", p.factory))
+             for p in s.plots.values()]
+    return sorted(plots, key=lambda p: (p[2], p[1], p[0]))
 
 
 def design_tags(game, sf, s):
     """(plots, insts) of a composed surface: plots [(name, x0, y0, x1, y1, module)], insts
-    [(name, kind, x0, y0, x1, y1)], an instance's box being its entities' tiles."""
+    [(name, kind, x0, y0, x1, y1)], each a box (first and last cells), an instance's the box
+    of its entities' cells."""
     from . import fkp
     plots = plots_of(s)
     insts = []
@@ -919,8 +983,8 @@ def design_tags(game, sf, s):
                     tiles.extend(e.tiles)
             if tiles:
                 insts.append((f"{name}/{ipath}", inst.kind, min(t[0] for t in tiles),
-                              min(t[1] for t in tiles), max(t[0] for t in tiles) + 1,
-                              max(t[1] for t in tiles) + 1))
+                              min(t[1] for t in tiles), max(t[0] for t in tiles),
+                              max(t[1] for t in tiles)))
     return plots, insts
 
 
@@ -932,7 +996,7 @@ def _tags(tags, frame):
     border = {}
     for name, x0, y0, x1, y1, _module in plots:
         c0, r0 = frame.cell(x0, y0)
-        c1, r1 = frame.cell(x1 - 1, y1 - 1)
+        c1, r1 = frame.cell(x1, y1)
         for ci in range(c0, c1 + 1):
             border[(ci, r0)] = border[(ci, r1)] = "-"
         for cj in range(r0, r1 + 1):
@@ -944,19 +1008,20 @@ def _tags(tags, frame):
         lay.points.append((x0, y0, g, 8, (110, 220, 230)))
         lay.shapes.append(("box", x0, y0, x1, y1, (110, 220, 230), name.split("/", 1)[1], 1))
         for cj in range(max(0, (y0 - frame.y0) // frame.z),
-                        min(frame.rows, (y1 - 1 - frame.y0) // frame.z + 1)):
+                        min(frame.rows, (y1 - frame.y0) // frame.z + 1)):
             for ci in range(max(0, (x0 - frame.x0) // frame.z),
-                            min(frame.cols, (x1 - 1 - frame.x0) // frame.z + 1)):
+                            min(frame.cols, (x1 - frame.x0) // frame.z + 1)):
                 inside.setdefault((ci, cj), g)
-        lay.legend.append(f"tags {g}: instance {name} ({kind}) at {x0},{y0} {x1 - x0}x{y1 - y0}")
+        w, h = cellsmod.box_size((x0, y0, x1, y1))
+        lay.legend.append(f"tags {g}: instance {name} ({kind}) at {x0},{y0} {w}x{h}")
     for name, x0, y0, x1, y1, module in plots:
         lay.shapes.append(("box", x0, y0, x1, y1, (255, 255, 255), name, 2))
-        lay.legend.append(f"tags: plot {name} ({module}) at {x0},{y0} {x1 - x0}x{y1 - y0}")
+        w, h = cellsmod.box_size((x0, y0, x1, y1))
+        lay.legend.append(f"tags: plot {name} ({module}) at {x0},{y0} {w}x{h}")
     if not plots and not insts:
         lay.legend.append("tags: no plot or instance in the design")
 
-    def area(px, py):
-        c = frame.cell_at(px, py)
+    def area(c):
         g = border.get(c) or inside.get(c)
         return (g, None) if g else None
 
@@ -968,7 +1033,7 @@ def _tags(tags, frame):
     return lay
 
 
-def layers_for(f, frame, names, cat=None, tags=None, rkeys=None):
+def layers_for(f, frame, names, cat, tags=None, rkeys=None):
     """The ``names`` layers of one source's facts; those the source doesn't know are left out.
     ``rkeys``: the recipe keys both sources share (``recipe_keys``)."""
     out = []
@@ -976,11 +1041,11 @@ def layers_for(f, frame, names, cat=None, tags=None, rkeys=None):
         if n not in f.knows:
             continue
         if n == "robots":
-            out.append(_robots(f, frame))
+            out.append(_robots(f, frame, cat))
         elif n == "power":
             out.append(_power(f, frame, cat))
         elif n == "defense":
-            out.append(_defense(f, frame))
+            out.append(_defense(f, frame, cat))
         elif n == "pollution":
             out.append(_pollution(f, frame))
         elif n == "pipes":
@@ -1002,8 +1067,8 @@ def footprint_layer(label, tiles, rgb, frame, grid):
             cells.setdefault(frame.cell(*t), t)
     lay = Layer(f"fp {label}", image_points=False, tint=(0.55, 0.45))
 
-    def area(x, y):
-        return ("~", rgb) if frame.cell_at(x, y) in cells else None
+    def area(c):
+        return ("~", rgb) if c in cells else None
 
     lay.area = area
     over = [c for c in cells if (grid or {}).get(c, ".") not in (".", " ")]
@@ -1047,8 +1112,8 @@ def terrain_layer(parts, frame, grid):
         counts[name] = n
     lay = Layer("terrain", image_points=False, tint=(0.55, 0.45))
 
-    def area(x, y):
-        got = cells.get(frame.cell_at(x, y))
+    def area(c):
+        got = cells.get(c)
         return (got[0], got[1]) if got else None
 
     lay.area = area
@@ -1070,10 +1135,11 @@ def with_plots(frame, grid, plots, counts):
     for name, x0, y0, x1, y1, _module in plots:
         n = counts.get(name)
         label = f"{name} {n}" if n is not None else name
+        w, h = cellsmod.box_size((x0, y0, x1, y1))
         legend.append(f"plot {name}: {n if n is not None else '?'} machine(s), at {x0},{y0} "
-                      f"{x1 - x0}x{y1 - y0}")
-        c0, r0 = (x0 - frame.x0) // frame.z, (y0 - frame.y0) // frame.z
-        c1, r1 = (x1 - 1 - frame.x0) // frame.z, (y1 - 1 - frame.y0) // frame.z
+                      f"{w}x{h}")
+        c0, r0 = frame.cell(x0, y0)
+        c1, r1 = frame.cell(x1, y1)
         if c1 - c0 + 1 < 3 or r1 - r0 + 1 < 2:
             continue
         for ci in range(c0, c1 + 1):
@@ -1106,7 +1172,7 @@ def overlay(frame, grid, lay, dark=()):
         for c in frame.cells():
             if c in best or c in dark or g.get(c, ".") != ".":
                 continue
-            m = lay.area(*frame.centre(*c))
+            m = lay.area(c)
             if m:
                 g[c] = m[0]
     for c, (_r, ch) in best.items():
@@ -1130,7 +1196,7 @@ def panel_lines(frame, title, design_rows, live_rows, max_width=160):
     above the other when two would not fit; one render when ``design_rows`` is None. -> (lines,
     cells that differ)."""
     z = frame.z
-    head = f"x {frame.x0}..{frame.x1 - 1}, y {frame.y0}..{frame.y1 - 1}"
+    head = f"x {frame.x0}..{frame.x1}, y {frame.y0}..{frame.y1}"
     if z > 1:
         head = f"zoom {z} (a cell is {z}x{z} tiles), " + head
     if design_rows is None:
@@ -1180,11 +1246,18 @@ def _panel(cv, frame, grid, layers, ox, oy, cp, plots=(), counts=None, dark=()):
     from .png import FONT_H, FONT_W
     z = frame.z
 
+    # pixels: a cell's west or north edge, and a middle in doubled integers (cells.centre2)
     def px(x):
         return ox + (x - frame.x0) / z * cp
 
     def py(y):
         return oy + (y - frame.y0) / z * cp
+
+    def px2(x2):
+        return ox + (x2 - 2 * frame.x0) / (2 * z) * cp            # scan: a pixel
+
+    def py2(y2):
+        return oy + (y2 - 2 * frame.y0) / (2 * z) * cp            # scan: a pixel
 
     W, H = frame.cols * cp, frame.rows * cp
     cv.rect(ox, oy, W, H, _FREE)
@@ -1195,13 +1268,13 @@ def _panel(cv, frame, grid, layers, ox, oy, cp, plots=(), counts=None, dark=()):
     for lay in layers:
         for (cx, cy), (rgb, a) in lay.chunk_tint.items():
             x0, y0 = px(max(cx * CHUNK, frame.x0)), py(max(cy * CHUNK, frame.y0))
-            x1, y1 = px(min((cx + 1) * CHUNK, frame.x1)), py(min((cy + 1) * CHUNK, frame.y1))
+            x1, y1 = px(min((cx + 1) * CHUNK, frame.x1 + 1)), py(min((cy + 1) * CHUNK, frame.y1 + 1))
             cv.rect(x0, y0, x1 - x0, y1 - y0, rgb, a)
         if lay.area is not None and not lay.chunk_tint and lay.name != "tags":
             for c in frame.cells():
                 if c in dark:
                     continue
-                m = lay.area(*frame.centre(*c))
+                m = lay.area(c)
                 if m and m[1] is not None:
                     free = grid.get(c, ".") == "."
                     cv.rect(ox + c[0] * cp, oy + c[1] * cp, cp, cp, m[1],
@@ -1209,19 +1282,21 @@ def _panel(cv, frame, grid, layers, ox, oy, cp, plots=(), counts=None, dark=()):
     if cp >= FONT_H:
         for (ci, cj), gl in grid.items():
             if gl not in ". ":
-                cv.text(ox + ci * cp + (cp - FONT_W) // 2 + 1,
-                        oy + cj * cp + (cp - FONT_H) // 2 + 1, gl, _INK)
+                cv.text(ox + ci * cp + (cp - FONT_W) // 2 + 1,       # scan: a pixel
+                        oy + cj * cp + (cp - FONT_H) // 2 + 1, gl, _INK)     # scan: a pixel
     clip = (ox, oy, ox + W, oy + H)
     for lay in layers:
         for sh in lay.shapes:
             if sh[0] == "square":
-                _, x, y, r, rgb = sh
-                _clipped_outline(cv, px(x - r), py(y - r), px(x + r), py(y + r), rgb, clip)
+                _, x2, y2, r, rgb = sh
+                _clipped_outline(cv, px2(x2 - 2 * r), py2(y2 - 2 * r), px2(x2 + 2 * r),
+                                 py2(y2 + 2 * r), rgb, clip)
             elif sh[0] == "circle":
-                _, x, y, r, rgb = sh
-                _clipped_circle(cv, px(x), py(y), r / z * cp, rgb, clip)
+                _, x2, y2, r, rgb = sh
+                _clipped_circle(cv, px2(x2), py2(y2), r / z * cp, rgb, clip)
             elif sh[0] == "label":
                 _, x0, y0, x1, y1, label, rgb = sh
+                x1, y1 = x1 + 1, y1 + 1                  # pixels: the box's far edge
                 w = int((px(x1) - px(x0)) // FONT_W)
                 if w >= 1 and frame.inside(x0, y0) and px(x1) - px(x0) >= FONT_W:
                     cv.outline(px(x0), py(y0), px(x1) - px(x0), py(y1) - py(y0), rgb)
@@ -1231,8 +1306,9 @@ def _panel(cv, frame, grid, layers, ox, oy, cp, plots=(), counts=None, dark=()):
                             rgb, 0.6)
             elif sh[0] == "box":
                 _, x0, y0, x1, y1, rgb, label, w = sh
-                if not (x0 < frame.x1 and frame.x0 < x1 and y0 < frame.y1 and frame.y0 < y1):
+                if not _meets(frame.box, (x0, y0, x1, y1)):
                     continue
+                x1, y1 = x1 + 1, y1 + 1                  # pixels: the box's far edge
                 _clipped_outline(cv, px(x0), py(y0), px(x1), py(y1), rgb, clip, w)
                 if label and px(x0) + 2 >= ox and py(y0) + 2 >= oy:
                     cv.text(px(x0) + 3, py(y0) + 3, label[:max(1, int((px(x1) - px(x0)) // FONT_W))],
@@ -1253,18 +1329,25 @@ def _panel(cv, frame, grid, layers, ox, oy, cp, plots=(), counts=None, dark=()):
             x, y = ox + ci * cp, oy + cj * cp
             if cp >= FONT_H:
                 cv.rect(x, y, cp, cp, (0, 0, 0), 0.55)
-                cv.text(x + (cp - FONT_W) // 2 + 1, y + (cp - FONT_H) // 2 + 1, ch, rgb)
+                cv.text(x + (cp - FONT_W) // 2 + 1, y + (cp - FONT_H) // 2 + 1, ch,  # scan: a pixel
+                        rgb)
             else:
                 cv.rect(x, y, cp, cp, rgb)
     for name, x0, y0, x1, y1, _m in plots:
-        if not (x0 < frame.x1 and frame.x0 < x1 and y0 < frame.y1 and frame.y0 < y1):
+        if not _meets(frame.box, (x0, y0, x1, y1)):
             continue
+        x1, y1 = x1 + 1, y1 + 1                          # pixels: the plot's far edge
         _clipped_outline(cv, px(x0), py(y0), px(x1), py(y1), (255, 255, 255), clip, 2)
         n = (counts or {}).get(name)
         label = f"{name} {n}" if n is not None else name
         if px(x0) + 3 < ox + W and py(y0) + 3 < oy + H:
             cv.text(max(ox, px(x0)) + 4, max(oy, py(y0)) + 4, label, (255, 255, 255),
                     bg=(0, 0, 0))
+
+
+def _meets(a, b):
+    """Do two boxes (first and last cells) share a cell?"""
+    return a[0] <= b[2] and b[0] <= a[2] and a[1] <= b[3] and b[1] <= a[3]
 
 
 def _clipped_outline(cv, x0, y0, x1, y1, rgb, clip, w=1):
@@ -1306,7 +1389,7 @@ def render_image(path, frame, title, panels, legend):
     for line in [title] + list(legend):
         while len(line) > chars:
             cut = line.rfind(" ", 0, chars)
-            cut = cut if cut > chars // 2 else chars
+            cut = cut if cut > chars // 2 else chars          # scan: a text width
             wrapped.append(line[:cut])
             line = "    " + line[cut:].lstrip()
         wrapped.append(line)
@@ -1326,17 +1409,20 @@ def render_image(path, frame, title, panels, legend):
 # -- one look -------------------------------------------------------------------------------------
 def read_config(surface, force, frame, layers, play, plots, cells, skip):
     """The ``link.vision_read`` config of one look: what to read in which chunks, and the cell
-    classes (this module's, so the game counts exactly as ``scene_cells`` does)."""
+    classes (this module's, so the game counts exactly as ``scene_cells`` does). The area and
+    the plots go to the game as game areas (``link.game_area``)."""
+    from .link import game_area
     want = {n: n in layers for n in LAYERS if n != "tags"}
     want["cells"] = bool(cells)
     return {"surface": surface, "force": force,
-            "area": [frame.x0, frame.y0, frame.x1, frame.y1],
+            "area": list(game_area(frame.box)),
             "chunks": [list(c) for c in frame.chunks()], "zoom": frame.z, "play": bool(play),
             "want": want,
             "classes": {"types": {k: (v if v is not None else "") for k, v in _TYPE_CLASS.items()},
                         "names": dict(_NAME_CLASS),
                         "dirs": {str(k): v for k, v in _ARROWS.items()}},
-            "machines": list(MACHINES), "plots": [list(p[:5]) for p in plots],
+            "machines": list(MACHINES),
+            "plots": [[p[0], *game_area(p[1:5])] for p in plots],
             "skip": list(skip), "scan": any(want.values()) or bool(plots)}
 
 
@@ -1348,12 +1434,9 @@ def compose_view(view, frame, cat, design_sc=None, live_sc=None, live=None, plot
     zoom-1 base lines the caller already has (``look.side_by_side``), kept as they are. Text: the
     base render, then a panel a layer, each with its legend lines. Image: the legend lines and the
     PNG's path."""
-    def meets(b):
-        return b[0] < frame.x1 and frame.x0 < b[2] and b[1] < frame.y1 and frame.y0 < b[3]
-
-    plots = [p for p in plots if meets(p[1:5])]
+    plots = [p for p in plots if _meets(frame.box, p[1:5])]
     if tags is not None:
-        tags = (plots, [i for i in tags[1] if meets(i[2:6])])
+        tags = (plots, [i for i in tags[1] if _meets(frame.box, i[2:6])])
     dark = frame.dark_cells(live.dark) if live is not None and frame.z > 1 else set()
     dfacts = facts_from_design(design_sc, cat, plots) if design_sc is not None else None
     rkeys = recipe_keys(dfacts, live)
@@ -1444,7 +1527,7 @@ def compose_view(view, frame, cat, design_sc=None, live_sc=None, live=None, plot
     if lgrid is not None:
         panels.append(("live", lgrid, panels_l, zoomed_plots,
                        live.plot_machines if live else {}, dark))
-    head = (f"{title}: x {frame.x0}..{frame.x1 - 1}, y {frame.y0}..{frame.y1 - 1}, zoom "
+    head = (f"{title}: x {frame.x0}..{frame.x1}, y {frame.y0}..{frame.y1}, zoom "
             f"{frame.z}" + (f", layers {','.join(view.layers)}" if view.layers else ""))
     path = render_image(view.image, frame, head, panels, legend)
     full = os.path.abspath(path)

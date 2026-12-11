@@ -13,7 +13,7 @@ import unittest
 from collections import Counter
 from unittest import mock
 
-from fkcore import avail, connect, expand, handopts, routesettings, lang, route, supply
+from fkcore import avail, centres, connect, expand, handopts, routesettings, lang, route, supply
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -79,7 +79,8 @@ def routed(src, rate, settings=None, **kw):
     # 5.0 step 7: the hand settings are the build ladder's ``hands`` (``route_layout(net_settings=)``)
     if settings is not None:
         kw["net_settings"] = {"": routesettings.NetSettings(hands=settings)}
-    return flat, route.route_layout(flat, lay, CAT, **kw)
+    # the router holds game centres: the layout goes in through centres.enter
+    return flat, route.route_layout(flat, centres.enter(lay, CAT), CAT, **kw)
 
 
 def hands_on(r, machine, owner):

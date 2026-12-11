@@ -78,7 +78,7 @@ class FootprintError(ValueError):
 # -- the file ---------------------------------------------------------------------------------
 def to_dict(f, name=None, surface=None, made=None):
     d = {"fk_footprint": 1, "name": name, "surface": surface, "made": made,
-         "box": list(f.box) if f.box else None, "area": f.area,
+         "box": list(f.cell_box) if f.box else None, "area": f.area,
          "runs": [list(r) for r in f.runs()]}
     if f.box and f.size[0] <= ART_MAX and f.size[1] <= ART_MAX:
         d["art"] = f.rows_text()
@@ -97,7 +97,7 @@ def from_dict(d):
         if d.get("boxes") is not None:
             out = Frame({})
             for b in d["boxes"]:
-                out = out | Frame.from_box(*cells.half_open(cells.area(",".join(str(v) for v in b))))
+                out = out | Frame.from_cell_box(cells.area(",".join(str(v) for v in b)))
             return out
         if d.get("shape") is not None:
             return Frame.from_polygon([tuple(v) for v in d["shape"]])
@@ -153,7 +153,8 @@ def save(f, path, name=None, surface=None, made=None):
 class Sources:
     """What atoms read, each loaded on first use: the surface file, the composed design (every
     placed factory's .fkp), the terrain file, a factory's netlist (frames), the game (``rcon``,
-    for ``live``). ``area`` clips ``free`` and ``live``. Tests pass ``composed``/``terrain``."""
+    for ``live``). ``area`` (a box, its first and last cells) clips ``free`` and ``live``. Tests
+    pass ``composed``/``terrain``."""
 
     def __init__(self, game=None, cat=None, area=None, rcon=None, surface_file=None,
                  composed=None, terrain=None, layouts=None):
@@ -309,7 +310,7 @@ def _a_plot(src, arg):
     s = src.composed
     for name, p in s.plots.items():
         if _match(arg, name):
-            out = out | Frame.from_box(*p.box())
+            out = out | Frame.from_cell_box(p.box())
     return out
 
 
@@ -382,9 +383,9 @@ def _a_live(src, arg):
     pats = [p for p in (arg or "").split(",") if p]
     x0, y0, x1, y1 = src.area
     rows = {}
-    for bx in range(x0, x1, BLOCK):
-        for by in range(y0, y1, BLOCK):
-            box = [bx, by, min(bx + BLOCK, x1), min(by + BLOCK, y1)]
+    for bx in range(x0, x1 + 1, BLOCK):
+        for by in range(y0, y1 + 1, BLOCK):
+            box = [bx, by, min(bx + BLOCK - 1, x1), min(by + BLOCK - 1, y1)]
             snap = link.snapshot(src.rcon, src.sf.name, box, tag="fp", keep=False)
             for row in snap.get("things") or ():
                 if not row.get("box") or row.get("t") in NOT_OBSTACLES and not pats:
@@ -394,7 +395,7 @@ def _a_live(src, arg):
                 for x, y in box_tiles(row["box"]):
                     rows.setdefault(y, []).append((x, x + 1))
     src.used.add("live")
-    return Frame(rows).clip(src.area)
+    return Frame(rows).overlap(Frame.from_cell_box(src.area))
 
 
 def atom(src, text):
@@ -417,7 +418,7 @@ def _atom(src, text):
             return _a_terrain(src, text)
         if text == "free":
             box = src.area
-            base = Frame.from_box(*box) if box else _a_plot(src, "*")
+            base = Frame.from_cell_box(box) if box else _a_plot(src, "*")
             got = base - _entities(src, lambda e: True)
             try:
                 got = got - _a_terrain(src, "blocked")
@@ -432,10 +433,10 @@ def _atom(src, text):
         return f
     if kind == "box":
         try:
-            x0, y0, x1, y1 = cells.half_open(cells.area(arg))
+            b = cells.area(arg)
         except ValueError:
             raise FootprintError(f"box:{arg}: box:X0,Y0,X1,Y1, its first and last cells") from None
-        return Frame.from_box(x0, y0, x1, y1)
+        return Frame.from_cell_box(b)
     if kind == "tiles":
         try:
             return Frame.from_tiles(tuple(int(float(v)) for v in p.split(","))
@@ -534,7 +535,7 @@ def _eval(src, node):
 def evaluate(text, src):
     """The footprint an expression names, clipped to ``src.area`` when there is one."""
     f = _eval(src, parse(text))
-    return f.clip(src.area) if src.area is not None else f
+    return f.overlap(Frame.from_cell_box(src.area)) if src.area is not None else f
 
 
 def has_live(text):
@@ -555,7 +556,7 @@ def _atoms(node):
 def pieces(f):
     """How many 4-connected pieces the footprint has."""
     seen, n = set(), 0
-    tiles = f.tiles()
+    tiles = set(f)
     for t in tiles:
         if t in seen:
             continue
@@ -574,13 +575,15 @@ def pieces(f):
 def summary(label, f):
     if not f:
         return f"fp {label}: empty"
-    b = f.box
-    return (f"fp {label}: {f.area} tiles, box {cells.area_text(cells.from_half_open(b))} "
-            f"({b[2] - b[0]}x{b[3] - b[1]}), {pieces(f)} piece(s)")
+    b = f.cell_box
+    w, h = cells.box_size(b)
+    return (f"fp {label}: {f.area} tiles, box {cells.area_text(b)} ({w}x{h}), "
+            f"{pieces(f)} piece(s)")
 
 
 def auto_zoom(box, w=TEXT_W, h=TEXT_H):
-    bw, bh = box[2] - box[0], box[3] - box[1]
+    """The smallest zoom that fits ``box`` (its first and last cells) in w x h characters."""
+    bw, bh = cells.box_size(box)
     for z in ZOOMS:
         if -(-bw // z) <= w and -(-bh // z) <= h:
             return z
@@ -588,29 +591,32 @@ def auto_zoom(box, w=TEXT_W, h=TEXT_H):
 
 
 def _cells(f, box, zoom):
-    """{(col, row): tiles of f in that cell} over ``box`` at ``zoom``."""
+    """{(col, row): tiles of f in that cell} over ``box`` (its first and last cells) at
+    ``zoom``."""
     x0, y0, x1, y1 = box
     out = {}
     for y, runs in f.rows.items():
-        if not y0 <= y < y1:
+        if not y0 <= y <= y1:
             continue
         r = (y - y0) // zoom
-        for a, b in runs:
-            for x in range(max(a, x0), min(b, x1)):
+        for a, b in runs:                       # a run's b is one past its last cell
+            for x in range(max(a, x0), min(b - 1, x1) + 1):
                 k = ((x - x0) // zoom, r)
                 out[k] = out.get(k, 0) + 1
     return out
 
 
 def render_text(layers, box, zoom=1, base=None):
-    """Rows over ``box`` at ``zoom``, with x labels on top and each row's top-tile y on its left.
+    """Rows over ``box`` (its first and last cells) at ``zoom``, with x labels on top and each
+    row's top-tile y on its left.
     One layer: ``#`` a full cell, ``+`` a partly full one, ``.`` none. Several: the layer's digit
     (1 the first), ``*`` where two or more meet. ``base`` (a Frame, the design) draws ``o`` where
     no layer is."""
-    x0, y0, x1, y1 = box
-    cols, rows = -(-(x1 - x0) // zoom), -(-(y1 - y0) // zoom)
+    x0, y0 = box[0], box[1]
+    bw, bh = cells.box_size(box)
+    cols, rows = -(-bw // zoom), -(-bh // zoom)
     full = zoom * zoom
-    cells = [_cells(f, box, zoom) for _l, f in layers]
+    got = [_cells(f, box, zoom) for _l, f in layers]
     under = _cells(base, box, zoom) if base is not None else {}
     lab_w = max(len(str(y0)), len(str(y0 + (rows - 1) * zoom))) + 1
     head = [" "] * cols
@@ -623,10 +629,10 @@ def render_text(layers, box, zoom=1, base=None):
     for r in range(rows):
         line = []
         for c in range(cols):
-            hit = [i for i, cl in enumerate(cells) if (c, r) in cl]
+            hit = [i for i, cl in enumerate(got) if (c, r) in cl]
             if len(layers) == 1:
                 if hit:
-                    line.append("#" if cells[0][(c, r)] >= min(full, _cap(box, zoom, c, r))
+                    line.append("#" if got[0][(c, r)] >= min(full, _cap(box, zoom, c, r))
                                 else "+")
                 else:
                     line.append("o" if (c, r) in under else ".")
@@ -643,8 +649,8 @@ def render_text(layers, box, zoom=1, base=None):
 def _cap(box, zoom, c, r):
     """The tiles a cell of ``box`` holds (an edge cell can be cut short)."""
     x0, y0, x1, y1 = box
-    w = min(zoom, x1 - (x0 + c * zoom))
-    h = min(zoom, y1 - (y0 + r * zoom))
+    w = min(zoom, x1 + 1 - (x0 + c * zoom))
+    h = min(zoom, y1 + 1 - (y0 + r * zoom))
     return w * h
 
 
@@ -655,22 +661,23 @@ _BG, _DESIGN, _WATER, _CLIFF, _ORE = (16, 16, 18), (70, 70, 74), (28, 56, 104), 
 
 
 def render_png(path, layers, box, design=None, terrain=None, title=None):
-    """A PNG of ``layers`` [(label, Frame)] over ``box``: the design's tiles grey and the terrain
+    """A PNG of ``layers`` [(label, Frame)] over ``box`` (its first and last cells): the
+    design's tiles grey and the terrain
     (water, cliffs, ore) under them, each layer tinted in :data:`PALETTE`, a legend below.
     -> (path, pixels a tile)."""
     from .png import FONT_H, Canvas
     x0, y0, x1, y1 = box
-    w, h = x1 - x0, y1 - y0
+    w, h = cells.box_size(box)
     px = max(1, min(16, 1600 // max(w, 1), 1200 // max(h, 1)))
     legend = 12 + (FONT_H + 4) * (len(layers) + (1 if title else 0))
     c = Canvas(w * px, h * px + legend, _BG)
 
     def paint(f, rgb, alpha=1.0):
         for y, runs in f.rows.items():
-            if not y0 <= y < y1:
+            if not y0 <= y <= y1:
                 continue
-            for a, b in runs:
-                a, b = max(a, x0), min(b, x1)
+            for a, b in runs:                   # b is one past the run's last cell
+                a, b = max(a, x0), min(b, x1 + 1)
                 if a < b:
                     c.rect((a - x0) * px, (y - y0) * px, (b - a) * px, px, rgb, alpha)
     if terrain:

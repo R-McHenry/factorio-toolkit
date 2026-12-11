@@ -8,7 +8,7 @@ when that fails, so bounding never loses a route the frame allowed.
 """
 import unittest
 
-from fkcore import expand, lang, route
+from fkcore import centres, expand, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -19,6 +19,7 @@ def routed(text, blocked=()):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _ = expand.expand_factory(flat, CAT)
+    lay = centres.enter(lay, CAT)
     return lay, route.route_layout(flat, lay, CAT, blocked=blocked)
 
 

@@ -14,7 +14,7 @@ def ellipse(cx, cy, rx, ry, amount=1000):
             if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1}
 
 
-def ground(ore, blocked=(), box=(0, 0, 60, 60)):
+def ground(ore, blocked=(), box=(0, 0, 59, 59)):          # the plot: first and last cells
     return terrain.FrameGround(frozenset(blocked), {"iron-ore": ore}, box)
 
 
@@ -27,7 +27,7 @@ def drills_on_ore(lay, ore):
     out = []
     for e in lay.entities.values():
         if e.name == "electric-mining-drill":
-            out.append(all(t in ore for t in fkp.tiles_of(CAT, e)))
+            out.append(all(t in ore for t in lay.cells(CAT, e)))
     return out
 
 
@@ -58,7 +58,7 @@ class PlacerTest(unittest.TestCase):
         used = set()
         for k, e in lay.entities.items():
             if k.startswith("ore/"):
-                used |= fkp.tiles_of(CAT, e)
+                used |= lay.cells(CAT, e)
         self.assertFalse(used & water)
         self.assertEqual(fkp.invariants(lay, CAT), [])
         (line,) = log
@@ -109,7 +109,7 @@ class PlacerTest(unittest.TestCase):
         ore = {(x, y): 100 for x in range(0, 6) for y in range(0, 7)}          # just the row
         ore.update({(x, y): 100 for x in range(28, 40) for y in range(20, 33)})  # a wide field
         frag = fragment("MinerRow", {"n": 4, "resource": "iron-ore"}, [], [["iron-ore"]])
-        spot = placer.place_on_patch(frag, CAT, ore, frozenset(), set(), (0, 0, 60, 60))
+        spot = placer.place_on_patch(frag, CAT, ore, frozenset(), set(), (0, 0, 59, 59))
         self.assertTrue(28 <= spot.x and 20 <= spot.y, spot)
         self.assertEqual((spot.drills, spot.under), (4, 36))
         self.assertGreater(spot.reach, 42)

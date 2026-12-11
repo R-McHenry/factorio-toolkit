@@ -1,6 +1,9 @@
 """fkcore.maxflow: the max-flow of one net's laid carriers, one lane a run (DESIGN-M2M.md, 2.1 m2m).
 
-``solve(ents, cat, supply, take)`` takes a net's carriers and its machines (fkp entities: belts,
+This is judge code behind the router's door: its entities and layouts are the router's
+(``fkcore.centres``), and a cell layout reaches it through ``steps.net_flow``.
+
+``solve(ents, cat, supply, take)`` takes a net's carriers and its machines (entities: belts,
 undergrounds, splitters, inserters, the driver and consumer machines), what each driver puts on
 (``supply``: {key: items/s}) and what each consumer takes (``take``), and answers with the most
 the carriers move from all drivers to all consumers at once (``Flow.value``), against ``demand``
@@ -33,6 +36,7 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass, field
 
+from . import cells
 from . import lanes as lanesmod
 
 __all__ = ["Flow", "solve", "of_net", "rates_of"]
@@ -196,7 +200,7 @@ def solve(ents, cat, supply, take, demand=None, unbounded=False, hand=1, lane=No
         g = lg.graph.nodes[k]
         kind = "hand" if g.kind == "inserter" else "splitter" if g.kind == "splitter" else \
             ("lane" if lanes else "belt")
-        return (k, n[1] if lanes else "", kind, (int(g.x // 1), int(g.y // 1)), carries)
+        return (k, n[1] if lanes else "", kind, cells.cell_of(g.x, g.y), carries)
 
     cut, elements = [], []
     for n in sorted(cap, key=str):

@@ -117,7 +117,7 @@ class HullRecordTest(unittest.TestCase):
         tiles = set()
         for e in lay.entities.values():
             if e.owner.startswith("ell/") or e.owner.startswith("~ell/"):
-                tiles |= {(int(x), int(y)) for x, y in fkpmod.tiles_of(CAT, e)}
+                tiles |= lay.cells(CAT, e)
         want = Frame.from_tiles(tiles).grow(1).overlap(poly.moved(2, 2)).moved(-2, -2)
         self.assertEqual(got, want)
         self.assertEqual(entry["area"], want.area)
@@ -182,7 +182,7 @@ class HullRecordTest(unittest.TestCase):
         # the module's own machine stands inside the placed hull
         for key, e in lay.entities.items():
             if key.startswith("ell/"):
-                self.assertTrue(all(t in placed for t in fkpmod.tiles_of(CAT, e)), key)
+                self.assertTrue(all(t in placed for t in lay.cells(CAT, e)), key)
 
 
 class HullRefinesTest(unittest.TestCase):
@@ -341,7 +341,7 @@ class ShapeExampleTest(unittest.TestCase):
         final = fkpmod.load(os.path.join(d, "shape.fkp"))
         placed_poly, placed_hull = poly.moved(2, 2), own.moved(2, 2)
         through = [e for e in final.entities.values() if e.attrs.get("net") == "gears"
-                   and (int(e.x), int(e.y)) in placed_poly and (int(e.x), int(e.y)) not in placed_hull]
+                   and final.xy(e) in placed_poly and final.xy(e) not in placed_hull]
         self.assertTrue(through, "gears runs through what m left free")
         self.assertEqual(frames(d)["m"]["runs"], entry["runs"])
 

@@ -2,8 +2,8 @@
 and the kind expected there (fkcore.script, ``Build.after``).
 
 SPEC B14, B15, and the mark that promise S7 needs. Offline, ``games/nauvis`` (about a second a build); sized at about fifteen
-seconds. The pieces: ``main/belts``' inserter ``belts/f0`` (a fast-inserter at 0.5,2.5 of the
-instance, which stands at 52,22) and the routed belt ``~belt/b0`` of net ``belt`` (51.5,29.5 of
+seconds. The pieces: ``main/belts``' inserter ``belts/f0`` (a fast-inserter at origin cell 0,2 of
+the instance, which stands at 52,22) and the routed belt ``~belt/b0`` of net ``belt`` (51,29 of
 the factory)."""
 import os
 import shutil
@@ -15,8 +15,8 @@ from fkcore.catalog import Catalog
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = Catalog.load()
-HAND = dict(module="main/belts", at=(0.5, 2.5), kind="inserter")
-BELT = dict(module="main", at=(51.5, 29.5), kind="transport-belt")
+HAND = dict(module="main/belts", at=(0, 2), kind="inserter")
+BELT = dict(module="main", at=(51, 29), kind="transport-belt")
 
 
 def slow(piece):
@@ -60,6 +60,11 @@ class Case(unittest.TestCase):
     def row(self, key, name="main.fkp"):
         return fkp.load(os.path.join(self.root, name)).entities[key]
 
+    def cell(self, key, name="main.fkp"):
+        """The origin cell of the row ``key`` of the committed layout."""
+        lay = fkp.load(os.path.join(self.root, name))
+        return lay.xy(lay.entities[key])
+
     def report(self, name):
         with open(os.path.join(self.root, "out", name), encoding="utf-8") as fh:
             return fh.read()
@@ -82,10 +87,11 @@ class PatchTest(Case):
         self.assertEqual(seen, [("route", "main", "belts/f0", "fast-inserter", (52, 22),
                                  ["boot", "main", "plant"], "iron")])
         got = self.row("belts/f0")
-        self.assertEqual((got.name, got.x, got.y, got.attrs["net"]), ("inserter", 52.5, 24.5, "iron"))
+        self.assertEqual((got.name, self.cell("belts/f0"), got.attrs["net"]),
+                         ("inserter", (52, 24), "iron"))
         p, = b.patches
         self.assertEqual((p.name, p.found, p.key, p.finding), ("slow hand", True, "belts/f0", None))
-        self.assertIn("patch slow hand: main belts/f0 (fast-inserter -> inserter) at 0.5,2.5 of "
+        self.assertIn("patch slow hand: main belts/f0 (fast-inserter -> inserter) at 0,2 of "
                       "main/belts", self.report("route.txt"))
         self.assertTrue(any("patch slow hand: main belts/f0" in s for s in self.said))
         # the step's checkpoint is the layout as patched
@@ -120,12 +126,13 @@ class PatchTest(Case):
         code, b = self.build([(slow, HAND, "slow hand")], fresh=True)
         self.assertEqual((code, b.patches[0].found), (0, True))
         got = self.row("belts/f0")
-        self.assertEqual((got.name, got.x, got.y), ("inserter", 52.5, 25.5))
+        self.assertEqual((got.name, self.cell("belts/f0")), ("inserter", (52, 25)))
 
     def test_a_function_may_return_the_entity_to_stand_there(self):
         def fn(piece):
-            return fkp.Entity("whatever", "long-handed-inserter", piece.entity.x, piece.entity.y,
-                              piece.entity.dir, {"net": "iron"})
+            lay = piece.layout
+            return lay.entity("whatever", "long-handed-inserter", *lay.xy(piece.entity),
+                              lay.dir(piece.entity), {"net": "iron"})
         code, _b = self.build([(fn, HAND, "long hand")])
         got = self.row("belts/f0")                           # its key stays the piece's
         self.assertEqual((code, got.name, got.attrs["patch"]), (0, "long-handed-inserter",
@@ -144,10 +151,10 @@ class PatchTest(Case):
                 b.after("floorplan", slow, **HAND)
             with self.assertRaises(flow.FlowError):
                 b.after("route", slow, module="main/belts")
-            b.after("route", slow, script.Target("main/belts", (0.5, 2.5), "inserter"))
+            b.after("route", slow, script.Target("main/belts", (0, 2), "inserter"))
             with self.assertRaises(flow.FlowError):          # the default name, twice
                 b.after("route", slow, **HAND)
-        self.assertEqual(b.patches[0].name, "slow@main/belts:0.5,2.5")
+        self.assertEqual(b.patches[0].name, "slow@main/belts:0,2")
 
 
 class MissedPatchTest(Case):
@@ -157,12 +164,12 @@ class MissedPatchTest(Case):
     def test_nothing_at_the_target(self):
         calls = []
         for _build in range(2):                              # on every build
-            code, b = self.build([(calls.append, dict(HAND, at=(0.5, 40.5)), "slow hand")])
+            code, b = self.build([(calls.append, dict(HAND, at=(0, 40)), "slow hand")])
             self.assertEqual(code, 0)
             p, = b.patches
             self.assertEqual((p.found, p.finding.code, p.finding.where), (False, "patch",
                                                                          "slow hand"))
-            self.assertIn("nothing stands at 0.5,40.5 of main/belts (52.5,62.5 in main)",
+            self.assertIn("nothing stands at 0,40 of main/belts (52,62 in main)",
                           p.finding.msg)
             self.assertIn(p.finding, b.findings)
             self.assertTrue(any("patch slow hand: NOT APPLIED" in s for s in self.said))
@@ -175,7 +182,7 @@ class MissedPatchTest(Case):
         code, b = self.build([(calls.append, dict(HAND, kind="splitter"), "split here")])
         p, = b.patches
         self.assertEqual((code, calls, p.found), (0, [], False))
-        self.assertIn("fast-inserter (inserter) stands at 0.5,2.5 of main/belts (belts/f0), not "
+        self.assertIn("fast-inserter (inserter) stands at 0,2 of main/belts (belts/f0), not "
                       "a splitter", p.finding.msg)
         self.assertEqual(self.row("belts/f0").name, "fast-inserter")
 
@@ -187,7 +194,7 @@ class MissedPatchTest(Case):
                          ["main has no instance 'nowhere'", "no factory 'mars' is laid out"])
 
     def test_a_script_may_stop_on_it(self):
-        code, b = self.build([(slow, dict(HAND, at=(0.5, 40.5)), "slow hand")],
+        code, b = self.build([(slow, dict(HAND, at=(0, 40)), "slow hand")],
                              stop_on=("patch",))
         self.assertEqual(code, 1)
         self.assertTrue(any("stopped at" in s and "patch" in s for s in self.said))

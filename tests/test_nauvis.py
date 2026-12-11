@@ -7,7 +7,7 @@ import tempfile
 import unittest
 import zlib
 
-from fkcore import codec, compose, connect, cover, fkp, flow
+from fkcore import codec, compose, connect, cover, fkp, flow, steps
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate_file
 
@@ -16,15 +16,15 @@ GAME = os.path.join(os.path.dirname(__file__), "..", "games", "nauvis")
 SOURCES = ("main.fk", "plant.fk", "boot.fk", "plant-w3.json", "nauvis.surface",
            "nauvis.build.fkb")
 CHAIN = """\
-fkp 1 surface nauvis
+fkp 2 surface nauvis
 cover bridge power
-e bridge/p0 medium-electric-pole -21.5,-21.5
-e bridge/p1 medium-electric-pole -16.5,-16.5
-e bridge/p2 medium-electric-pole -11.5,-11.5
-e bridge/p3 medium-electric-pole -6.5,-6.5
-e bridge/p4 medium-electric-pole -1.5,-1.5
-e bridge/p5 medium-electric-pole 3.5,3.5
-e bridge/p6 medium-electric-pole 5.5,7.5
+e bridge/p0 medium-electric-pole -22,-22
+e bridge/p1 medium-electric-pole -17,-17
+e bridge/p2 medium-electric-pole -12,-12
+e bridge/p3 medium-electric-pole -7,-7
+e bridge/p4 medium-electric-pole -2,-2
+e bridge/p5 medium-electric-pole 3,3
+e bridge/p6 medium-electric-pole 5,7
 """
 
 
@@ -69,7 +69,7 @@ class NauvisTest(unittest.TestCase):
     def test_boot_feeds_its_chest_by_direct_insertion(self):
         lay = self.ctx.layouts["boot"]
         flat = elaborate_file(os.path.join(self.dir, "boot.fk"), CAT)
-        rep = connect.connect(lay, CAT, connect.endpoints(flat))
+        rep = steps.connect_layout(lay, CAT, connect.endpoints(flat))
         self.assertEqual({n: r.status for n, r in rep.nets.items()},
                          {"fuel": "connected", "ore": "connected", "plates": "connected"})
         self.assertEqual([e.name for k, e in lay.entities.items() if k.startswith("~plates/i")],

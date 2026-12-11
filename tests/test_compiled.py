@@ -14,7 +14,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import compiled, design, expand, flow, fkp, route
+from fkcore import compiled, design, expand, flow, fkp, steps
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
@@ -98,7 +98,7 @@ class CompiledTest(unittest.TestCase):
         self.assertEqual(len(self.entries()), 1)
         self.assertIn("6 nets: 6 connected", checks3)
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))
-        ys = sorted({float(e.y) for e in lay.entities.values() if e.owner == "~b/g"})
+        ys = sorted({lay.xy(e)[1] for e in lay.entities.values() if e.owner == "~b/g"})
         self.assertTrue(ys and min(ys) >= 30, ys)
 
     def test_a_store_miss_says_which_part_of_the_key_changed(self):
@@ -138,7 +138,7 @@ class CompiledTest(unittest.TestCase):
         path = os.path.join(self.dir, "t.fk")
         flat = elaborate_file(path, CAT)
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = steps.route(flat, lay, CAT)
         self.assertEqual(sorted(r.compiled), ["a", "b"])
         ka, kb = (r.compiled[p]["key"] for p in ("a", "b"))
         self.assertEqual(ka, kb)
@@ -149,16 +149,16 @@ class CompiledTest(unittest.TestCase):
                                          "gb = Assembler<recipe=iron-gear-wheel> @(11, 4)"))
         flat = elaborate_file(path, CAT)
         lay, _notes = expand.expand_factory(flat, CAT)
-        self.assertNotEqual(route.route_layout(flat, lay, CAT).compiled["a"]["key"], ka)
+        self.assertNotEqual(steps.route(flat, lay, CAT).compiled["a"]["key"], ka)
 
     def test_a_seed_is_in_the_key(self):
         # a seed (fk seed) is a player input of the net: with one, the module keys otherwise
         path = os.path.join(self.dir, "t.fk")
         flat = elaborate_file(path, CAT)
         lay, _notes = expand.expand_factory(flat, CAT)
-        plain = route.route_layout(flat, lay, CAT).compiled["a"]["key"]
-        seed = fkp.Entity("~a/g/p0", "transport-belt", 17.5, 8.5, 4, {"net": "a/g"})
-        seeded = route.route_layout(flat, lay, CAT, seeds={"a/g": [seed]}).compiled
+        plain = steps.route(flat, lay, CAT).compiled["a"]["key"]
+        seed = lay.entity("~a/g/p0", "transport-belt", 17, 8, 4, {"net": "a/g"})
+        seeded = steps.route(flat, lay, CAT, seeds={"a/g": [seed]}).compiled
         self.assertNotEqual(seeded["a"]["key"], plain)
         self.assertEqual(seeded["b"]["key"], plain)       # b has no seed: its key is the plain one
 
@@ -192,8 +192,10 @@ class CompiledTest(unittest.TestCase):
         # it around the held pieces: every one stands as edited, and one belt of the router's
         # stands where the cut one was
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))
-        mine = {(e.name, e.x, e.y, e.dir) for e in lay.entities.values() if e.owner == "~a/g"}
-        self.assertTrue({(e.name, e.x, e.y, e.dir) for e in kept} < mine)
+        mine = {(e.name, *lay.xy(e), lay.dir(e))
+                for e in lay.entities.values() if e.owner == "~a/g"}
+        held = rec["lay"]                              # the net file's own layout
+        self.assertTrue({(e.name, *held.xy(e), held.dir(e)) for e in kept} < mine)
         self.assertEqual(len(mine), len(kept) + 1)
         self.assertIn("held      a/g: its route does not connect: the router completed it", text)
         self.assertEqual(design.read_net(net_file)["status"], "held")

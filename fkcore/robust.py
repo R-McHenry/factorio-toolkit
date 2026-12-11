@@ -22,21 +22,28 @@ The measures (``cover power --robust`` / ``--area`` / ``--seed``):
 - **tier 1**: no loss strands anything. (Tier 2, two losses at once, is withdrawn: n^2 checks,
   and with the poles round it gone one loss already takes several poles.)
 - **budget x%**: no loss strands more than x% of the draw the network powers.
-- **seed X,Y**: for every r, the poles within the box of radius r round the seed (box distance:
-  the square of the supply areas and of the robots' build areas) are one network, so a design
+- **seed X,Y**: a cell; for every r, the poles within the box of radius r round the seed cell's
+  centre (box distance: the square of the supply areas and of the robots' build areas) are one
+  network, so a design
   built, or grown, outward from the seed is powered at every step. It says nothing about loss: a
   chain grown outward from the seed passes it and fails tier 1.
 
-The poles are any objects with ``x``, ``y``, ``supply``, ``reach`` and optionally ``dom`` (a power
-domain: poles of two domains never join) and ``grid`` (a world network id). Pure, stdlib only,
-deterministic: the same poles in the same order give the same answer.
+The poles are any objects with ``x2``, ``y2`` (twice the pole's centre, in integers: SPEC G6,
+``cells.centre2``), ``supply``, ``reach`` and optionally ``dom`` (a power domain: poles of two
+domains never join) and ``grid`` (a world network id). Every distance worked out here is doubled
+as the centres are; ``supply``, ``reach`` and an area's width stay in tiles. A load or a source
+is a box, its first and last cells. Pure, stdlib only, deterministic: the same poles in the same
+order give the same answer.
 """
 from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
 
-__all__ = ["Spec", "parse", "Net", "Fault", "SeedSplit", "MAX_TIER"]
+from . import cells
+from .spots import overlap as _overlap
+
+__all__ = ["Spec", "parse", "Net", "Fault", "SeedSplit", "MAX_TIER", "seed2"]
 
 _EPS = 1e-9
 #: tiers offered: tier 2 (two losses at once) is n^2 checks (P7, 11-12)
@@ -46,8 +53,8 @@ MAX_TIER = 1
 @dataclass(frozen=True)
 class Spec:
     """What the build script asked for: ``tier`` (0 none, 1), ``budget`` (a fraction of the
-    draw one loss may strand, None for none), ``seed`` ((x, y) in the factory frame, "grid" for
-    the ``power grid`` pole, None for none), ``area`` (the width in tiles of the box a loss
+    draw one loss may strand, None for none), ``seed`` (a cell (x, y) in the factory frame,
+    "grid" for the ``power grid`` pole, None for none), ``area`` (the width in tiles of the box a loss
     blanks, None for the poles in wire reach of the lost one)."""
     tier: int = 0
     budget: float | None = None
@@ -72,14 +79,14 @@ class Spec:
             parts.append(f"area {_num(self.area)}")
         if self.seed is not None:
             parts.append("seed " + ("grid" if self.seed == "grid"
-                                    else f"{_num(self.seed[0])},{_num(self.seed[1])}"))
+                                    else f"{self.seed[0]},{self.seed[1]}"))
         return ", ".join(parts)
 
 
 def parse(robust=None, seed=None, area=None):
     """``--robust``, ``--seed`` and ``--area`` as a :class:`Spec`. ``robust``: None, True (the
     flag alone: tier 1), "1" or "x%"; ``seed``: None, True (the flag alone: the ``power grid``
-    pole) or "X,Y"; ``area``: None or a width in tiles (alone, it asks for tier 1). ValueError
+    pole) or "X,Y", a cell (a fraction is an error); ``area``: None or a width in tiles (alone, it asks for tier 1). ValueError
     says what is wrong."""
     tier, budget = 0, None
     width = None
@@ -122,9 +129,10 @@ def parse(robust=None, seed=None, area=None):
         try:
             if len(bits) != 2:
                 raise ValueError
-            at = (float(bits[0]), float(bits[1]))
+            at = tuple(int(b) for b in bits)
         except ValueError:
-            raise ValueError(f"--seed {seed}: X,Y in the factory's frame, or grid") from None
+            raise ValueError(f"--seed {seed}: X,Y, a cell in the factory's frame (whole numbers), "
+                             "or grid") from None
     return Spec(tier, budget, at, width)
 
 
@@ -144,20 +152,20 @@ def _watts(w):
     return f"{w / 1e3:.3g} kW"
 
 
-def _overlap(rect, px, py, s):
-    x0, x1, y0, y1 = rect
-    return x0 < px + s and x1 > px - s and y0 < py + s and y1 > py - s
-
-
 def _wired(a, b):
     limit = min(a.reach, b.reach)
-    dx, dy = a.x - b.x, a.y - b.y
-    return dx * dx + dy * dy <= (limit + _EPS) ** 2
+    dx, dy = a.x2 - b.x2, a.y2 - b.y2
+    return dx * dx + dy * dy <= (2 * (limit + _EPS)) ** 2
 
 
-def box_distance(p, seed):
-    """The box (Chebyshev) distance of a pole from the seed."""
-    return max(abs(p.x - seed[0]), abs(p.y - seed[1]))
+def seed2(seed):
+    """Twice the centre of the seed cell."""
+    return cells.centre2(tuple(seed))
+
+
+def box_distance(p, s2):
+    """The box (Chebyshev) distance of a pole from the doubled point ``s2``, doubled."""
+    return max(abs(p.x2 - s2[0]), abs(p.y2 - s2[1]))
 
 
 @dataclass
@@ -180,9 +188,10 @@ class Fault:
 
 @dataclass
 class SeedSplit:
-    """The first box round the seed whose poles are not one network: ``r`` its radius, ``main``
-    the poles of the seed's network inside it, ``apart`` those of another network inside it."""
-    r: float
+    """The first box round the seed whose poles are not one network: ``r2`` its radius, doubled
+    (half tiles), ``main`` the poles of the seed's network inside it, ``apart`` those of another
+    network inside it."""
+    r2: float
     main: list
     apart: list
 
@@ -190,8 +199,8 @@ class SeedSplit:
 class Net:
     """The reach graph of ``poles`` with a root, and the loads they power.
 
-    ``loads``: [(rect, watts)] the built loads (rect = (x0, x1, y0, y1) half-open tiles);
-    ``sources``: [rect] the grid sources (their poles join the root); ``absent``: indices of
+    ``loads``: [(box, watts)] the built loads (box = (x0, y0, x1, y1), first and last cells);
+    ``sources``: [box] the grid sources (their poles join the root); ``absent``: indices of
     poles that do not stand (DNP poles: laid out, not built)."""
 
     def __init__(self, poles, loads, sources=(), absent=()):
@@ -203,10 +212,12 @@ class Net:
         self.adj = [[] for _ in range(n + 1)]
         self.here = [i not in absent for i in range(n)]
         cell = max([p.reach for p in self.poles] + [1.0]) + _EPS
+        cell2 = 2 * cell                         # a grid cell, in the doubled centres' units
         grid = {}
         for i, p in enumerate(self.poles):
             if self.here[i]:
-                grid.setdefault((math.floor(p.x / cell), math.floor(p.y / cell)), []).append(i)
+                grid.setdefault((math.floor(p.x2 / cell2), math.floor(p.y2 / cell2)),
+                                []).append(i)
         for (cx, cy), cell_poles in sorted(grid.items()):
             near = [j for dx in (-1, 0, 1) for dy in (-1, 0, 1)
                     for j in grid.get((cx + dx, cy + dy), ())]
@@ -225,7 +236,7 @@ class Net:
                 continue
             if getattr(p, "grid", None) is not None:
                 rooted.add(i)
-            elif any(_overlap(r, p.x, p.y, p.supply) for r in sources):
+            elif any(_overlap(r, p.x2, p.y2, p.supply) for r in sources):
                 rooted.add(i)
         for i in sorted(rooted):
             self.adj[i].append(n)
@@ -236,20 +247,24 @@ class Net:
         # which standing poles power each load, and each pole's loads
         self.cov = []
         self.of = [[] for _ in range(n)]
+        # buckets 16 tiles wide (32 doubled units) of the poles' centres, and a load's scan
+        # over the buckets its box, grown by the longest supply, reaches
         sgrid = {}
-        S = 16
+        S2 = 32
         for i, p in enumerate(self.poles):
             if self.here[i]:
-                sgrid.setdefault((math.floor(p.x / S), math.floor(p.y / S)), []).append(i)
-        reach = max([p.supply for p in self.poles] + [0.0])
+                sgrid.setdefault((math.floor(p.x2 / S2), math.floor(p.y2 / S2)), []).append(i)
+        reach2 = 2 * max([p.supply for p in self.poles] + [0.0])
         for li, (rect, _w) in enumerate(self.loads):
-            x0, x1, y0, y1 = rect
+            x0, y0, x1, y1 = rect
             got = []
-            for bx in range(math.floor((x0 - reach) / S), math.floor((x1 + reach) / S) + 1):
-                for by in range(math.floor((y0 - reach) / S), math.floor((y1 + reach) / S) + 1):
+            for bx in range(math.floor((2 * x0 - reach2) / S2),
+                            math.floor((2 * x1 + 2 + reach2) / S2) + 1):
+                for by in range(math.floor((2 * y0 - reach2) / S2),
+                                math.floor((2 * y1 + 2 + reach2) / S2) + 1):
                     for i in sgrid.get((bx, by), ()):
                         p = self.poles[i]
-                        if _overlap(rect, p.x, p.y, p.supply):
+                        if _overlap(rect, p.x2, p.y2, p.supply):
                             got.append(i)
             got.sort()
             self.cov.append(got)
@@ -380,14 +395,17 @@ class Net:
         if width is None:
             near = [u for u in self.adj[v] if u != self.R]
         else:
-            h = width / 2.0
+            h2 = width                               # half the width, doubled
             p = self.poles[v]
-            c = self._cell
-            near = [u for cx in range(math.floor((p.x - h) / c), math.floor((p.x + h) / c) + 1)
-                    for cy in range(math.floor((p.y - h) / c), math.floor((p.y + h) / c) + 1)
+            c2 = 2 * self._cell
+            lim = 2 * (width / 2.0 + _EPS)
+            near = [u for cx in range(math.floor((p.x2 - h2) / c2),
+                                      math.floor((p.x2 + h2) / c2) + 1)
+                    for cy in range(math.floor((p.y2 - h2) / c2),
+                                    math.floor((p.y2 + h2) / c2) + 1)
                     for u in self._cells.get((cx, cy), ())
-                    if abs(self.poles[u].x - p.x) <= h + _EPS
-                    and abs(self.poles[u].y - p.y) <= h + _EPS]
+                    if abs(self.poles[u].x2 - p.x2) <= lim
+                    and abs(self.poles[u].y2 - p.y2) <= lim]
         return frozenset([v] + [u for u in near if self.here[u]
                                 and getattr(self.poles[u], "grid", None) is None])
 
@@ -403,7 +421,7 @@ class Net:
         if len(edge) <= 1:
             return False
         p = self.poles[v]
-        win = (width / 2.0 if width is not None else self._reach) + 3 * self._reach
+        win2 = 2 * ((width / 2.0 if width is not None else self._reach) + 3 * self._reach)
         start = next(iter(edge))
         seen, stack = {start}, [start]
         left = len(edge) - 1
@@ -414,7 +432,7 @@ class Net:
                     continue
                 if b != self.R:
                     q = self.poles[b]
-                    if abs(q.x - p.x) > win or abs(q.y - p.y) > win:
+                    if abs(q.x2 - p.x2) > win2 or abs(q.y2 - p.y2) > win2:
                         continue
                 seen.add(b)
                 if b in edge:
@@ -469,10 +487,11 @@ class Net:
 
     # -- the seed ---------------------------------------------------------------------------------
     def seed_split(self, seed):
-        """The first box round ``seed`` (radius r, growing) whose standing poles are not one
-        network, as a :class:`SeedSplit`; None when every box is one. The world grid's poles of
-        one id count as joined (the world joins them outside the box)."""
-        order = sorted((box_distance(self.poles[i], seed), i) for i in range(len(self.poles))
+        """The first box round the centre of the ``seed`` cell (radius r, growing) whose standing
+        poles are not one network, as a :class:`SeedSplit`; None when every box is one. The world
+        grid's poles of one id count as joined (the world joins them outside the box)."""
+        s2 = seed2(seed)
+        order = sorted((box_distance(self.poles[i], s2), i) for i in range(len(self.poles))
                        if self.here[i])
         parent = {}
 
@@ -485,7 +504,7 @@ class Net:
         comps, first_of_grid, k = 0, {}, 0
         while k < len(order):
             r = order[k][0]
-            while k < len(order) and order[k][0] <= r + _EPS:
+            while k < len(order) and order[k][0] <= r + 2 * _EPS:
                 i = order[k][1]
                 parent[i] = i
                 comps += 1
@@ -511,7 +530,7 @@ class Net:
                 main = [i for i in inside if find(i) == home]
                 # the other network nearest the seed is the one to join next
                 other = min((i for i in inside if find(i) != home),
-                            key=lambda i: (box_distance(self.poles[i], seed), i))
+                            key=lambda i: (box_distance(self.poles[i], s2), i))
                 apart = [i for i in inside if find(i) == find(other)]
                 return SeedSplit(r, sorted(main), sorted(apart))
         return None

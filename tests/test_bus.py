@@ -12,7 +12,7 @@ import json
 import os
 import unittest
 
-from fkcore import connect, expand, fkp, lang, lanes, literal, rates, route, routed
+from fkcore import centres, connect, expand, fkp, lang, lanes, literal, rates, route, routed
 from fkcore import throughput as tp
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, ElabError, elaborate, elaborate_file
@@ -68,22 +68,22 @@ class TemplateTest(unittest.TestCase):
         self.assertEqual(frag.size, (54, 6))
         rows, _wires = literal.read_entities(os.path.join(EXAMPLES, "bus4.json"))
         his = {(r[0], r[1], r[2]): r for r in rows}
-        mine = {(e.name, e.x, e.y + 7): e for e in ents}
+        mine = {(e.name, e.cell[0], e.cell[1] + 7): e for e in ents}
         self.assertEqual(len(mine), 210)                    # 195 belts, 12 splitters, 3 stubs
         self.assertEqual(set(mine) - set(his), set())
         for k, e in mine.items():
-            self.assertEqual(his[k][3] or 0, e.dir or 0, k)
+            self.assertEqual(his[k][3] or 0, e.d or 0, k)
             if e.name == "splitter":
                 self.assertEqual(json.loads(his[k][4]["config"]), json.loads(e.attrs["config"]), k)
         # his other 17 belts are the feeder's and the taps' beyond the bus: the routes' belts
         rest = sorted((k[1], k[2], his[k][3] or 0) for k in set(his) - set(mine))
         self.assertEqual(len(rest), 17)
-        self.assertEqual({(x, d) for x, _y, d in rest}, {(11.5, 0), (26.5, 0), (33.5, 8)})
+        self.assertEqual({(x, d) for x, _y, d in rest}, {(11, 0), (26, 0), (33, 8)})
         self.assertEqual(sorted(frag.roles), ["load1", "pool", "tap1", "tap2"])
-        # each port's attach point is its stub, items moving away from the bus or into it
-        self.assertEqual(frag.roles["load1"].attach, [(11.5, 5.5, 0)])
-        self.assertEqual(frag.roles["tap1"].attach, [(26.5, 0.5, 0)])
-        self.assertEqual(frag.roles["tap2"].attach, [(33.5, 5.5, 8)])
+        # each port's attach point is its stub's cell, items moving away from the bus or into it
+        self.assertEqual(frag.roles["load1"].attach, [(11, 5, 0)])
+        self.assertEqual(frag.roles["tap1"].attach, [(26, 0, 0)])
+        self.assertEqual(frag.roles["tap2"].attach, [(33, 5, 8)])
 
     def test_the_staircases_priorities(self):
         frag = fragment("Bus", dict(RORY), [], [])
@@ -160,16 +160,16 @@ class TemplateTest(unittest.TestCase):
         """)
         self.assertEqual(notes, [])
         self.assertEqual(expand.frame_of(flat, lay, "bus", CAT), (4, 0, 8, 12))
-        self.assertEqual(lay.entities["bus/b1_0"].dir, 8)                   # its belts run south
-        self.assertEqual({e.dir for e in lay.entities.values() if e.name == "splitter"}, {8})
+        self.assertEqual(lay.dir(lay.entities["bus/b1_0"]), 8)              # its belts run south
+        self.assertEqual({lay.dir(e) for e in lay.entities.values() if e.name == "splitter"}, {8})
         # turned clockwise, its own south is the west: the load's belt on the west column, the
         # route coming from the west; the tap's on the east, the route leaving east
-        self.assertEqual((lay.entities["bus/load1"].x, lay.entities["bus/load1"].y), (4.5, 1.5))
-        self.assertEqual((lay.entities["bus/tap1"].x, lay.entities["bus/tap1"].y), (7.5, 9.5))
+        self.assertEqual(lay.xy(lay.entities["bus/load1"]), (4, 1))
+        self.assertEqual(lay.xy(lay.entities["bus/tap1"]), (7, 9))
         attach = {role: (x, y, d) for role, _s, _n, (x, y, d)
                   in expand.attach_points(flat, lay, "bus", CAT)}
-        self.assertEqual(attach, {"load1": (4.5, 1.5, 4), "tap1": (7.5, 9.5, 4)})
-        r = route.route_layout(flat, lay, CAT)
+        self.assertEqual(attach, {"load1": (4, 1, 4), "tap1": (7, 9, 4)})
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {}, r.lines)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual((rep.checks, rep.leaks), ([], []))
@@ -189,22 +189,22 @@ class TemplateTest(unittest.TestCase):
         for rot in range(4):
             flat, lay, notes = laid(text.replace("ROT", str(rot)))
             self.assertEqual(notes, [], rot)
-            r = route.route_layout(flat, lay, CAT)
+            r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
             self.assertEqual(r.failed, {}, (rot, r.lines))
             rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
             self.assertEqual((rep.checks, rep.leaks), ([], []), rot)
             # the load's belt points into the staircase's first splitter, turned with it
             stub, s0 = lay.entities["iron/bus/load1"], lay.entities["iron/bus/load1s0"]
-            self.assertEqual(stub.dir, s0.dir, rot)
-            self.assertEqual(s0.dir, (4 + 4 * rot) % 16, rot)          # east, turned
+            self.assertEqual(lay.dir(stub), lay.dir(s0), rot)
+            self.assertEqual(lay.dir(s0), (4 + 4 * rot) % 16, rot)          # east, turned
 
     def test_explain(self):
         flat, lay, _notes = laid(LOADED)
         text = expand.explain(flat, lay, "bus", CAT)
         self.assertIn("iron-plate on 4 belts, 40 tiles, running east: net bus (its own: 139 "
                       "belts, 12 splitters)", text)
-        self.assertIn("in   load1 s4   net iron1          attach 4.5,19.5 N", text)
-        self.assertIn("out  tap2  s30  net spare          attach 30.5,19.5 S", text)
+        self.assertIn("in   load1 s4   net iron1          attach 4,19 N", text)
+        self.assertIn("out  tap2  s30  net spare          attach 30,19 S", text)
         with self.assertRaises(ValueError):
             expand.unfold("", flat, lay, "bus")
 
@@ -289,7 +289,7 @@ class RatesTest(unittest.TestCase):
 class ConnectTest(unittest.TestCase):
     def setUp(self):
         self.flat, lay, _notes = laid(LOADED)
-        self.r = route.route_layout(self.flat, lay, CAT)
+        self.r = route.route_layout(self.flat, centres.enter(lay, CAT), CAT)
 
     def test_ports_are_joints_not_leaks(self):
         rep = connect.connect(self.r.layout, CAT, connect.endpoints(self.flat))
@@ -302,8 +302,8 @@ class ConnectTest(unittest.TestCase):
     def test_a_belt_into_the_bus_from_elsewhere_still_leaks(self):
         lay = self.r.layout
         bus = lay.insts["bus"]
-        lay.add(fkp.Entity("~fuel/b99", "transport-belt", bus.x + 2.5, bus.y + 0.5, 8,
-                           {"net": "fuel"}))
+        lay.add(centres.Entity("~fuel/b99", "transport-belt", bus.x + 2.5, bus.y + 0.5, 8,
+                               {"net": "fuel"}))
         rep = connect.connect(lay, CAT, connect.endpoints(self.flat))
         self.assertEqual([lk.text for lk in rep.leaks],
                          ["~fuel/b99 side-loads onto bus/b1_2 (net bus)"])
@@ -318,7 +318,7 @@ class ConnectTest(unittest.TestCase):
             net lb: b -> bus.load2
             net t:  bus.tap1 -> box
         """)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual(rep.nets["bus"].status, "open")
         self.assertEqual(rep.nets["bus"].unreached, [("bus/load2", "bus/tap1")])
@@ -331,15 +331,15 @@ class RouteTest(unittest.TestCase):
 
     def test_a_smelter_loads_and_a_factory_taps(self):
         flat, lay, _notes = laid(LOADED)
-        before = {k: e for k, e in lay.entities.items() if e.owner == "bus"}
-        r = route.route_layout(flat, lay, CAT)
+        before = {k: e for k, e in centres.enter(lay, CAT).entities.items() if e.owner == "bus"}
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {}, r.lines)
         self.assertEqual(sorted(r.routed), ["fe", "fuel", "gear", "iron1", "ore_", "spare"])
         self.assertFalse(any(k.startswith("~bus/") for k in r.layout.entities))
         self.assertFalse(any("bus:" in line for line in r.lines))
         after = {k: e for k, e in r.layout.entities.items() if e.owner == "bus"}
         self.assertEqual(after, before)
-        self.assertEqual(fkp.invariants(r.layout, CAT, nets=flat.nets), [])
+        self.assertEqual(fkp.invariants(centres.leave(r.layout, CAT), CAT, nets=flat.nets), [])
         # the smelter's route ends just south of the load's belt, pointing north into it
         stub = r.layout.entities["bus/load1"]
         last = [e for k, e in r.layout.entities.items() if k.startswith("~iron1/")
@@ -370,7 +370,7 @@ class RouteTest(unittest.TestCase):
             net f2:  fe.tap1 -> fbox
             net cab: wire -> cbox
         """)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {}, r.lines)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual((rep.checks, rep.leaks), ([], []))
@@ -385,7 +385,7 @@ class RouteTest(unittest.TestCase):
         self.assertEqual([c for c in flat.checks if c.code not in ADVICE], [])
         lay, notes = expand.expand_factory(flat, CAT)
         self.assertEqual(notes, [])
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {}, r.lines)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual(set(x.status for x in rep.nets.values()), {"connected"}, rep.lines())
@@ -393,7 +393,8 @@ class RouteTest(unittest.TestCase):
         # the bus is his demo's: the same 210 entities where he put them, 10 tiles further down
         rows, _wires = literal.read_entities(os.path.join(EXAMPLES, "bus4.json"))
         his = {(n, x, y) for n, x, y, _d, _s in rows}
-        mine = {(e.name, e.x, e.y - 3) for e in lay.entities.values() if e.owner == "bus"}
+        mine = {(e.name, lay.xy(e)[0], lay.xy(e)[1] - 3) for e in lay.entities.values()
+                if e.owner == "bus"}
         self.assertEqual(len(mine), 210)
         self.assertEqual(mine - his, set())
         m = rates.solve(flat)
@@ -406,11 +407,11 @@ class LaneTest(unittest.TestCase):
     """The V2 lane graph keeps a splitter's priorities (its game settings, ``config``)."""
 
     def splitter(self, prio):
-        rows = ["fkp 1 factory t",
-                "e a/x0 transport-belt 0.5,0.5 E net=a", "e a/y0 transport-belt 0.5,1.5 E net=a",
-                f"e a/s splitter 1.5,1 E net=a config='{json.dumps(prio)}'",
-                "e a/x1 transport-belt 2.5,0.5 E net=a", "e a/y1 transport-belt 2.5,1.5 E net=a"]
-        return lanes.build(fkp.loads("\n".join(rows)), CAT)
+        rows = ["fkp 2 factory t",
+                "e a/x0 transport-belt 0,0 E net=a", "e a/y0 transport-belt 0,1 E net=a",
+                f"e a/s splitter 1,1 E net=a config='{json.dumps(prio)}'",
+                "e a/x1 transport-belt 2,0 E net=a", "e a/y1 transport-belt 2,1 E net=a"]
+        return lanes.build(centres.enter(fkp.loads("\n".join(rows)), CAT), CAT)
 
     def test_priorities_rank_inputs_and_order_outputs(self):
         lg = self.splitter({"input_priority": "right", "output_priority": "left"})
@@ -418,7 +419,8 @@ class LaneTest(unittest.TestCase):
         self.assertEqual(into, {"a/y0": 0, "a/x0": 1})        # facing east, right is south
         out = {e.dst[0]: e.first for e in lg.out[("a/s", "L")]}
         self.assertEqual(out, {"a/x1": True, "a/y1": False})  # left is north
-        plain = lanes.build(fkp.loads("fkp 1 factory t\ne a/s splitter 1.5,1 E net=a"), CAT)
+        plain = lanes.build(centres.enter(fkp.loads("fkp 2 factory t\ne a/s splitter 1,1 E net=a"),
+                                          CAT), CAT)
         self.assertEqual(plain.graph.nodes["a/s"].prio, None)
 
     def test_the_preferred_output_fills_first(self):
@@ -451,16 +453,16 @@ class BusFlowTest(unittest.TestCase):
         frag = fragment("Bus", dict(RORY), [], [])
         lay = fkp.Layout("factory", "t")
         for e in frag.entities:
-            lay.add(fkp.Entity(f"bus/{e.local}", e.name, e.x, e.y + 10, e.dir,
-                               dict(e.attrs, net="bus")))
+            lay.put(f"bus/{e.local}", e.name, e.cell[0], e.cell[1] + 10, e.d,
+                    dict(e.attrs, net="bus"))
         # the feeder from the south into the load, the taps' belts out, as in his demo
         for y in range(16, 20):
-            lay.add(fkp.Entity(f"f/b{y}", "transport-belt", 11.5, y + 0.5, 0, {"net": "f"}))
+            lay.put(f"f/b{y}", "transport-belt", 11, y, 0, {"net": "f"})
         for y in range(4, 10):
-            lay.add(fkp.Entity(f"n/b{y}", "transport-belt", 26.5, y + 0.5, 0, {"net": "n"}))
+            lay.put(f"n/b{y}", "transport-belt", 26, y, 0, {"net": "n"})
         for y in range(16, 22):
-            lay.add(fkp.Entity(f"s/b{y}", "transport-belt", 33.5, y + 0.5, 8, {"net": "s"}))
-        cls.lg = lanes.build(lay, CAT)
+            lay.put(f"s/b{y}", "transport-belt", 33, y, 8, {"net": "s"})
+        cls.lg = lanes.build(centres.enter(lay, CAT), CAT)
 
     def solve(self, feed, north, south):
         supply = {("f/b19", lane): {PLATE: feed} for lane in ("L", "R")}
@@ -501,7 +503,7 @@ class RoutedTest(unittest.TestCase):
 
     def test_port_rows_count_what_crosses_the_belt(self):
         flat, lay, _notes = laid(LOADED)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         rr = routed.solve(flat, r.layout, CAT)
         lines, checks = routed.report(rr, "t")
         rows = {l.split()[0]: l.split() for l in lines if l.startswith("  ") and len(l.split()) > 3}
@@ -532,7 +534,7 @@ class RoutedTest(unittest.TestCase):
         # can't take, so none of them binds
         flat, lay, notes = laid(self.ONE_LANE)
         self.assertEqual(notes, [])
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {}, r.lines)
         rr = routed.solve(flat, r.layout, CAT)
         _lines, checks = routed.report(rr)

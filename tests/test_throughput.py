@@ -10,7 +10,7 @@ import json
 import os
 import unittest
 
-from fkcore import fkp, lanes
+from fkcore import fkp, lanes, steps
 from fkcore import throughput as tp
 from fkcore.catalog import Catalog
 
@@ -21,11 +21,17 @@ ORE, COAL, PLATE = "iron-ore", "coal", "iron-plate"
 
 
 def L(rows):
-    return fkp.loads("fkp 1 factory t\n" + "\n".join(rows))
+    """A layout of ``rows``, each entity at its origin cell."""
+    return fkp.loads("fkp 2 factory t\n" + "\n".join(rows))
+
+
+def graph(lay):
+    """The lane graph of a cell layout, through the router's door."""
+    return steps.lane_graph(lay, CAT)
 
 
 def belt_row(prefix, y, x0, x1, d="E", name="transport-belt"):
-    return [f"e {prefix}{x} {name} {x}.5,{y}.5 {d} net=a" for x in range(x0, x1)]
+    return [f"e {prefix}{x} {name} {x},{y} {d} net=a" for x in range(x0, x1)]
 
 
 def both(rate, item=PLATE):
@@ -45,23 +51,23 @@ class LaneRulesTest(unittest.TestCase):
     """The edges of the lane graph, one measured rule each."""
 
     def edges(self, rows, via):
-        lg = lanes.build(L(rows), CAT)
+        lg = graph(L(rows))
         return {(e.src, e.dst) for e in lg.edges() if e.via == via}
 
     def test_drop_across_fills_the_far_lane(self):
-        rows = ["e a/b0 transport-belt 0.5,0.5 E net=a",
-                "e a/i0 fast-inserter 0.5,-0.5 N net=a",       # on the belt's left, drops south
-                "e a/i1 fast-inserter 1.5,1.5 S net=a",        # a second belt, from its right
-                "e a/b1 transport-belt 1.5,0.5 E net=a"]
+        rows = ["e a/b0 transport-belt 0,0 E net=a",
+                "e a/i0 fast-inserter 0,-1 N net=a",       # on the belt's left, drops south
+                "e a/i1 fast-inserter 1,1 S net=a",        # a second belt, from its right
+                "e a/b1 transport-belt 1,0 E net=a"]
         drops = self.edges(rows, "drop")
         self.assertIn((("a/i0", ""), ("a/b0", "R")), drops)
         self.assertIn((("a/i1", ""), ("a/b1", "L")), drops)
 
     def test_drop_in_line_fills_the_right_lane(self):
-        rows = ["e a/b0 transport-belt 1.5,0.5 E net=a",
-                "e a/i0 fast-inserter 0.5,0.5 W net=a",        # behind it: the belt flows away
-                "e a/b1 transport-belt 3.5,0.5 E net=a",
-                "e a/i1 fast-inserter 4.5,0.5 E net=a"]        # ahead of it: the belt flows toward
+        rows = ["e a/b0 transport-belt 1,0 E net=a",
+                "e a/i0 fast-inserter 0,0 W net=a",        # behind it: the belt flows away
+                "e a/b1 transport-belt 3,0 E net=a",
+                "e a/i1 fast-inserter 4,0 E net=a"]        # ahead of it: the belt flows toward
         drops = self.edges(rows, "drop")
         self.assertIn((("a/i0", ""), ("a/b0", "R")), drops)
         self.assertIn((("a/i1", ""), ("a/b1", "R")), drops)
@@ -69,50 +75,50 @@ class LaneRulesTest(unittest.TestCase):
     def test_drop_onto_a_turn_fills_the_inside_lane(self):
         # 2.1.25, measured on 2.0.77: from either outer side of a turn, the inside lane (the m2m
         # 4to16 hub's last producer dropped onto its corner, the lab saw it on the full lane)
-        left = ["e a/b0 transport-belt 0.5,-0.5 S net=a",       # south, then east: a left turn
-                "e a/b1 transport-belt 0.5,0.5 E net=a",
-                "e a/b2 transport-belt 1.5,0.5 E net=a",
-                "e a/i0 fast-inserter -0.5,0.5 W net=a",        # behind the turn's way out
-                "e a/i1 fast-inserter 0.5,1.5 S net=a"]         # below it
+        left = ["e a/b0 transport-belt 0,-1 S net=a",       # south, then east: a left turn
+                "e a/b1 transport-belt 0,0 E net=a",
+                "e a/b2 transport-belt 1,0 E net=a",
+                "e a/i0 fast-inserter -1,0 W net=a",        # behind the turn's way out
+                "e a/i1 fast-inserter 0,1 S net=a"]         # below it
         drops = self.edges(left, "drop")
         self.assertIn((("a/i0", ""), ("a/b1", "L")), drops)
         self.assertIn((("a/i1", ""), ("a/b1", "L")), drops)
-        right = ["e a/b0 transport-belt 0.5,-0.5 S net=a",      # south, then west: a right turn
-                 "e a/b1 transport-belt 0.5,0.5 W net=a",
-                 "e a/b2 transport-belt -0.5,0.5 W net=a",
-                 "e a/i0 fast-inserter 1.5,0.5 E net=a",
-                 "e a/i1 fast-inserter 0.5,1.5 S net=a"]
+        right = ["e a/b0 transport-belt 0,-1 S net=a",      # south, then west: a right turn
+                 "e a/b1 transport-belt 0,0 W net=a",
+                 "e a/b2 transport-belt -1,0 W net=a",
+                 "e a/i0 fast-inserter 1,0 E net=a",
+                 "e a/i1 fast-inserter 0,1 S net=a"]
         drops = self.edges(right, "drop")
         self.assertIn((("a/i0", ""), ("a/b1", "R")), drops)
         self.assertIn((("a/i1", ""), ("a/b1", "R")), drops)
         # from its inner sides, over the belt coming in or going out: the outside lane (the
         # m2m hub's corner producer, a long-handed inserter over the belt coming in)
-        inner = ["e a/b0 transport-belt -0.5,0.5 E net=a",      # east, then south: a right turn
-                 "e a/b1 transport-belt 0.5,0.5 S net=a",
-                 "e a/b2 transport-belt 0.5,1.5 S net=a",
-                 "e a/i0 long-handed-inserter -1.5,0.5 W net=a",
-                 "e a/i1 long-handed-inserter 0.5,2.5 S net=a"]
+        inner = ["e a/b0 transport-belt -1,0 E net=a",      # east, then south: a right turn
+                 "e a/b1 transport-belt 0,0 S net=a",
+                 "e a/b2 transport-belt 0,1 S net=a",
+                 "e a/i0 long-handed-inserter -2,0 W net=a",
+                 "e a/i1 long-handed-inserter 0,2 S net=a"]
         drops = self.edges(inner, "drop")
         self.assertIn((("a/i0", ""), ("a/b1", "L")), drops)
         self.assertIn((("a/i1", ""), ("a/b1", "L")), drops)
 
     def test_an_underground_exit_takes_a_drop(self):
-        rows = ["e a/u0 underground-belt 0.5,0.5 E net=a ug=in",
-                "e a/u1 underground-belt 3.5,0.5 E net=a ug=out",
-                "e a/i0 fast-inserter 3.5,-0.5 N net=a"]
+        rows = ["e a/u0 underground-belt 0,0 E net=a ug=in",
+                "e a/u1 underground-belt 3,0 E net=a ug=out",
+                "e a/i0 fast-inserter 3,-1 N net=a"]
         self.assertIn((("a/i0", ""), ("a/u1", "R")), self.edges(rows, "drop"))
 
     def test_drill_drops_on_its_near_lane(self):
-        rows = belt_row("a/b", 3, 0, 4) + ["e d/m0 electric-mining-drill 1.5,1.5 S",
-                                           "e d/m1 electric-mining-drill 1.5,5.5 N"]
+        rows = belt_row("a/b", 3, 0, 4) + ["e d/m0 electric-mining-drill 1,1 S",
+                                           "e d/m1 electric-mining-drill 1,5 N"]
         mines = self.edges(rows, "mine")
         self.assertIn((("d/m0", ""), ("a/b1", "L")), mines)
         self.assertIn((("d/m1", ""), ("a/b1", "R")), mines)
 
     def test_side_load_is_two_to_one_upstream_lane_first(self):
-        rows = belt_row("a/b", 0, 0, 4) + [f"e s/b{j} transport-belt 2.5,{-j - 0.5} S net=s"
+        rows = belt_row("a/b", 0, 0, 4) + [f"e s/b{j} transport-belt 2,{-j - 1} S net=s"
                                             for j in range(2)]
-        lg = lanes.build(L(rows), CAT)
+        lg = graph(L(rows))
         side = {(e.src, e.dst): e.rank for e in lg.edges() if e.via == "side"}
         # the source flows south onto an east belt: both its lanes onto L; its R lane (the west
         # half) enters further upstream, so it goes first (measured: 14 to 2)
@@ -120,12 +126,12 @@ class LaneRulesTest(unittest.TestCase):
                                 (("s/b0", "L"), ("a/b2", "L")): 2})
 
     def test_underground_side_load_passes_the_open_side_only(self):
-        entrance = ["e a/u0 underground-belt 2.5,0.5 E net=a ug=in",
-                    "e a/u1 underground-belt 5.5,0.5 E net=a ug=out"]
-        src = [f"e s/b{j} transport-belt 2.5,{-j - 0.5} S net=s" for j in range(2)]
+        entrance = ["e a/u0 underground-belt 2,0 E net=a ug=in",
+                    "e a/u1 underground-belt 5,0 E net=a ug=out"]
+        src = [f"e s/b{j} transport-belt 2,{-j - 1} S net=s" for j in range(2)]
         self.assertEqual(self.edges(entrance + src, "ug_side"), {(("s/b0", "R"), ("a/u0", "L"))})
-        exit_ = ["e a/u0 underground-belt -0.5,0.5 E net=a ug=in",
-                 "e a/u1 underground-belt 2.5,0.5 E net=a ug=out"]
+        exit_ = ["e a/u0 underground-belt -1,0 E net=a ug=in",
+                 "e a/u1 underground-belt 2,0 E net=a ug=out"]
         self.assertEqual(self.edges(exit_ + src, "ug_side"), {(("s/b0", "L"), ("a/u1", "L"))})
 
     def test_inserter_rates_as_measured(self):
@@ -145,7 +151,7 @@ class LaneRulesTest(unittest.TestCase):
 
 class SolverTest(unittest.TestCase):
     def test_a_lane_caps_its_source(self):
-        lg = lanes.build(L(belt_row("a/b", 0, 0, 5)), CAT)
+        lg = graph(L(belt_row("a/b", 0, 0, 5)))
         r = tp.solve(lg, supply={("a/b0", "L"): {PLATE: 10}},
                      demand={("a/b4", "L"): {PLATE: INF}})
         self.assertAlmostEqual(got(r, "a/b4"), 7.5)
@@ -157,8 +163,8 @@ class SolverTest(unittest.TestCase):
     def test_belt_order_serves_the_first_machines_first(self):
         rows = belt_row("a/b", 0, 0, 8)
         for k, x in enumerate((1, 3, 5)):
-            rows += [f"e a/i{k} fast-inserter {x}.5,-0.5 S net=a", f"e c{k}/c0 wooden-chest {x}.5,-1.5"]
-        lg = lanes.build(L(rows), CAT)
+            rows += [f"e a/i{k} fast-inserter {x},-1 S net=a", f"e c{k}/c0 wooden-chest {x},-2"]
+        lg = graph(L(rows))
         r = tp.solve(lg, supply={("a/b0", "L"): {PLATE: 5}},
                      demand={(f"c{k}/c0", ""): {PLATE: 2} for k in range(3)})
         self.assertEqual([round(got(r, f"c{k}/c0"), 6) for k in range(3)], [2.0, 2.0, 1.0])
@@ -169,8 +175,8 @@ class SolverTest(unittest.TestCase):
         # a belt end that takes 1/s after it. In belt order the first hand would take its fill
         rows = belt_row("a/b", 0, 0, 8)
         for k, x in enumerate((1, 5)):
-            rows += [f"e a/i{k} fast-inserter {x}.5,-0.5 S net=a", f"e c{k}/c0 wooden-chest {x}.5,-1.5"]
-        lg = lanes.build(L(rows), CAT)
+            rows += [f"e a/i{k} fast-inserter {x},-1 S net=a", f"e c{k}/c0 wooden-chest {x},-2"]
+        lg = graph(L(rows))
         supply = {("a/b0", "L"): {PLATE: 4}}
         demand = {("c0/c0", ""): {PLATE: INF}, ("c1/c0", ""): {PLATE: 2},
                   ("a/b7", "L"): {PLATE: 1}}
@@ -191,27 +197,27 @@ class SolverTest(unittest.TestCase):
 
     def test_inserter_rate_binds(self):
         # one fast inserter (2.5/s) feeds a chest that would take 4/s
-        rows = belt_row("a/b", 0, 0, 3) + ["e a/i0 fast-inserter 1.5,-0.5 S net=a",
-                                           "e c/c0 wooden-chest 1.5,-1.5"]
-        lg = lanes.build(L(rows), CAT)
+        rows = belt_row("a/b", 0, 0, 3) + ["e a/i0 fast-inserter 1,-1 S net=a",
+                                           "e c/c0 wooden-chest 1,-2"]
+        lg = graph(L(rows))
         r = tp.solve(lg, supply={("a/b0", "L"): {PLATE: 7}}, demand={("c/c0", ""): {PLATE: 4}})
         self.assertAlmostEqual(got(r, "c/c0"), 2.5)
         self.assertTrue(r.binds(("a/i0", "")))
 
     def test_splitter_sends_what_one_side_refuses_to_the_other(self):
-        rows = belt_row("a/b", 0, 0, 3) + ["e a/s0 splitter 3.5,1 E net=a"]
+        rows = belt_row("a/b", 0, 0, 3) + ["e a/s0 splitter 3,1 E net=a"]     # cells 3,0 and 3,1
         rows += belt_row("a/t", 0, 4, 8) + belt_row("a/u", 1, 4, 8)
-        rows += ["e a/i0 fast-inserter 7.5,-0.5 S net=a", "e c/c0 wooden-chest 7.5,-1.5"]
-        lg = lanes.build(L(rows), CAT)
+        rows += ["e a/i0 fast-inserter 7,-1 S net=a", "e c/c0 wooden-chest 7,-2"]
+        lg = graph(L(rows))
         r = tp.solve(lg, supply={("a/b0", "L"): {PLATE: 6}},
                      demand={("c/c0", ""): {PLATE: 1}, ("a/u7", "L"): {PLATE: INF}})
         self.assertAlmostEqual(got(r, "c/c0"), 1.0)
         self.assertAlmostEqual(got(r, "a/u7"), 5.0)
 
     def test_side_load_squeezes_two_lanes_into_one_upstream_first(self):
-        rows = belt_row("a/b", 0, 0, 6) + [f"e s/b{j} transport-belt 2.5,{-j - 0.5} S net=s"
+        rows = belt_row("a/b", 0, 0, 6) + [f"e s/b{j} transport-belt 2,{-j - 1} S net=s"
                                             for j in range(4)]
-        lg = lanes.build(L(rows), CAT)
+        lg = graph(L(rows))
         r = tp.solve(lg, supply={("s/b3", "L"): {PLATE: 5}, ("s/b3", "R"): {"copper-plate": 5}},
                      demand=at("a/b5", {"L": {PLATE: INF, "copper-plate": INF},
                                         "R": {PLATE: INF, "copper-plate": INF}}))
@@ -221,10 +227,10 @@ class SolverTest(unittest.TestCase):
         self.assertNotIn(("a/b5", "R"), r.delivered)
 
     def test_underground_side_load_blocks_the_closed_side(self):
-        rows = ["e a/u0 underground-belt 2.5,0.5 E net=a ug=in",
-                "e a/u1 underground-belt 5.5,0.5 E net=a ug=out"] + belt_row("a/b", 0, 6, 9)
-        rows += [f"e s/b{j} transport-belt 2.5,{-j - 0.5} S net=s" for j in range(4)]
-        lg = lanes.build(L(rows), CAT)
+        rows = ["e a/u0 underground-belt 2,0 E net=a ug=in",
+                "e a/u1 underground-belt 5,0 E net=a ug=out"] + belt_row("a/b", 0, 6, 9)
+        rows += [f"e s/b{j} transport-belt 2,{-j - 1} S net=s" for j in range(4)]
+        lg = graph(L(rows))
         r = tp.solve(lg, supply={("s/b3", "L"): {PLATE: 5}, ("s/b3", "R"): {"copper-plate": 5}},
                      demand=at("a/b8", {"L": {PLATE: INF, "copper-plate": INF}}))
         self.assertEqual(r.delivered.get(("a/b8", "L")), {"copper-plate": 5.0})
@@ -236,16 +242,16 @@ def miner_line(tiers):
     inserters: 9 ore/s made, 9.06 asked, all on the belt's left lane. ``tiers``: {x: belt name}."""
     rows, machines = [], {}
     for k in range(18):
-        rows.append(f"e d/m{k} electric-mining-drill {3 * k + 1.5},1.5 S")
+        rows.append(f"e d/m{k} electric-mining-drill {3 * k + 1},1 S")
         machines[(f"d/m{k}", "")] = tp.Machine({}, {ORE: 0.5})
     start = 3 * 18
     for k in range(29):
         x = start + 2 * k
-        rows += [f"e f/i{k} fast-inserter {x}.5,4.5 N net=ore", f"e f/m{k} stone-furnace {x + 1},6"]
+        rows += [f"e f/i{k} fast-inserter {x},4 N net=ore", f"e f/m{k} stone-furnace {x + 1},6"]
         machines[(f"f/m{k}", "")] = tp.Machine({ORE: 0.3125})
     for x in range(0, start + 2 * 29):
-        rows.append(f"e a/b{x} {tiers.get(x, 'transport-belt')} {x}.5,3.5 E net=ore")
-    return lanes.build(L(rows), CAT), machines
+        rows.append(f"e a/b{x} {tiers.get(x, 'transport-belt')} {x},3 E net=ore")
+    return graph(L(rows)), machines
 
 
 class MinerLineTest(unittest.TestCase):
@@ -275,40 +281,40 @@ def ghost_entities(name):
         return json.load(fh)["ghosts"]
 
 
-class _Ent:
-    def __init__(self, key, name, x, y, d, ug=None):
-        self.key, self.name, self.x, self.y, self.dir = key, name, x, y, d
-        self.attrs = {"ug": ug} if ug else {}
-
-
-def _ug(g):
-    return {"input": "in", "output": "out"}.get(g.get("ug"))
+def ghost_rows(name):
+    """The ghosts of a bench file as (name, origin cell x, y, direction, attrs). The file is
+    the game's read, each ghost at its game position: the game boundary, ``CAT.origin_of``."""
+    rows = []
+    for g in ghost_entities(name):
+        ug = {"input": "in", "output": "out"}.get(g.get("ug"))
+        x, y = CAT.origin_of(g["n"], g["x"], g["y"], g["d"])
+        rows.append((g["n"], x, y, g["d"], {"ug": ug} if ug else {}))
+    return rows
 
 
 def smelter_stack(units, bands):
     """Rory's unit (x 86..96 of his ghost), tiled ``units`` times westward of its own coal, with
     ``bands`` bands of 2 furnaces per column (the ghost's bottom band, repeated north)."""
-    unit = [g for g in ghost_entities("smelter-stack-ghosts.json") if 86 <= g["x"] < 97]
-    ents = []
+    unit = [r for r in ghost_rows("smelter-stack-ghosts.json") if 86 <= r[1] < 97]
+    lay = L([])
     for u in range(units):
         dx = 11 * u
-        for i, g in enumerate(unit):
-            ents.append(_Ent(f"u{u}/{g['n']}{i}", g["n"], g["x"] + dx, g["y"], g["d"], _ug(g)))
+        for i, (name, x, y, d, attrs) in enumerate(unit):
+            lay.put(f"u{u}/{name}{i}", name, x + dx, y, d, dict(attrs))
         for b in range(1, bands):
             dy = -4 * b
-            for i, g in enumerate(unit):
-                if 108 <= g["y"] < 112 and g["n"] not in ("transport-belt", "underground-belt"):
-                    ents.append(_Ent(f"u{u}/b{b}/{g['n']}{i}", g["n"], g["x"] + dx, g["y"] + dy,
-                                     g["d"]))
+            for i, (name, x, y, d, _attrs) in enumerate(unit):
+                if 108 <= y < 112 and name not in ("transport-belt", "underground-belt"):
+                    lay.put(f"u{u}/b{b}/{name}{i}", name, x + dx, y + dy, d)
             for y in range(108, 112):
                 for x, d in ((86, 0), (91, 8), (96, 0)):
-                    ents.append(_Ent(f"u{u}/b{b}/belt{x}_{y}", "transport-belt", x + dx + 0.5,
-                                     y + dy + 0.5, d))
+                    lay.put(f"u{u}/b{b}/belt{x}_{y}", "transport-belt", x + dx, y + dy, d)
+    ents = list(lay.entities.values())
     tile = {}
     for e in ents:
-        for t in CAT.tiles(e.name, e.x, e.y, e.dir):
+        for t in lay.cells(CAT, e):
             tile[t] = e.key
-    lg = lanes.build(ents, CAT)
+    lg = graph(lay)
     supply, demand = {}, {}
     for u in range(units):
         dx = 11 * u
@@ -388,11 +394,12 @@ class BalancerTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        ghosts = sorted(ghost_entities("balancer-4x4-ghosts.json"), key=lambda g: (g["y"], g["x"]))
-        ents = [_Ent(f"g/{g['n']}{i}", g["n"], g["x"], g["y"], g["d"], _ug(g))
-                for i, g in enumerate(ghosts)]
-        cls.lg = lanes.build(ents, CAT)
-        tile = {(int(e.x // 1), int(e.y // 1)): e.key for e in ents}
+        lay = L([])
+        rows = sorted(ghost_rows("balancer-4x4-ghosts.json"), key=lambda r: (r[2], r[1]))
+        for i, (name, x, y, d, attrs) in enumerate(rows):
+            lay.put(f"g/{name}{i}", name, x, y, d, attrs)
+        cls.lg = graph(lay)
+        tile = {lay.xy(e): e.key for e in lay.entities.values()}
         cls.ins = [tile[(x, 134)] for x in range(106, 110)]
         cls.outs = [tile[(x, 120)] for x in range(106, 110)]
 

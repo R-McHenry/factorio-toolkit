@@ -16,6 +16,7 @@ import os
 import shutil
 import tempfile
 import unittest
+from collections import namedtuple
 
 from fkcore import flow, fkp
 from fkcore.catalog import Catalog
@@ -30,6 +31,8 @@ X = "x = Chest<requester, item=iron-plate, rate=2/s> @(16, 20)\n"
 STAGES = (A + "net fe: a -> b\n", A + C + "net fe: a -> b, c\n", A + C + X + "net fe: a, x -> b, c\n")
 FINAL = STAGES[-1]
 _V = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
+#: an entity of the net as the layout reads it: its origin cell and direction
+Row = namedtuple("Row", "key name x y d attrs")
 
 
 class _Builds(unittest.TestCase):
@@ -49,7 +52,7 @@ class _Builds(unittest.TestCase):
                              echo=lambda _l: None)
         self.assertEqual(code, 0, ctx.log[-2:])
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))
-        live = [e for e in lay.entities.values()
+        live = [Row(*e.row(lay.node)) for e in lay.entities.values()
                 if (e.owner == "~fe" or e.owner.startswith("~fe/")) and not e.attrs.get("dnp")]
         with open(os.path.join(self.dir, "out", "route.txt"), encoding="utf-8") as fh:
             text = fh.read()
@@ -57,26 +60,26 @@ class _Builds(unittest.TestCase):
 
     @staticmethod
     def side_loads(ents):
-        """Belts that run into the side of a belt of the net that is fed from behind."""
-        belts = {(int(e.x // 1), int(e.y // 1)): e for e in ents
-                 if e.name in ("transport-belt", "underground-belt")}
+        """Belts that run into the side of a belt of the net that is fed from behind (a belt's
+        one cell is its origin cell)."""
+        belts = {(e.x, e.y): e for e in ents if e.name in ("transport-belt", "underground-belt")}
         n = 0
         for (x, y), e in belts.items():
             if e.name != "transport-belt":
                 continue
-            dx, dy = _V[e.dir or 0]
+            dx, dy = _V[e.d or 0]
             o = belts.get((x + dx, y + dy))
-            if o is None or (o.dir or 0) % 8 == (e.dir or 0) % 8:
+            if o is None or (o.d or 0) % 8 == (e.d or 0) % 8:
                 continue
-            ox, oy = _V[o.dir or 0]
+            ox, oy = _V[o.d or 0]
             behind = belts.get((x + dx - ox, y + dy - oy))
-            if behind is not None and behind.dir == o.dir:
+            if behind is not None and behind.d == o.d:
                 n += 1
         return n
 
     @staticmethod
     def keys(ents):
-        return {(e.name, e.x, e.y, e.dir) for e in ents}
+        return {(e.name, e.x, e.y, e.d) for e in ents}
 
     @staticmethod
     def line(text):

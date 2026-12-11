@@ -207,9 +207,8 @@ class ModuleLayoutTest(unittest.TestCase):
         self.assertNotIn("on-water-or-cliff", checks)
         self.assertIn("base: 4 nets: 4 connected, 0 open, 0 unrouted", checks)
         lay = ctx.layouts["base"]
-        from fkcore import fkp
         on = [e.key for e in lay.entities.values()
-              if fkp.tiles_of(CAT, e) & ctx.terrain]
+              if lay.cells(CAT, e) & ctx.terrain]
         self.assertEqual(on, [])
 
     def test_a_port_on_the_cliff_is_a_line(self):
@@ -233,14 +232,14 @@ class BuildRouteTest(unittest.TestCase):
         checks = g.read("report_checks.txt")
         self.assertNotIn("on-water-or-cliff", checks)
         self.assertIn("base: 4 nets: 4 connected, 0 open, 0 unrouted", checks)
-        from fkcore import fkp
         lay = ctx.layouts["base"]
         fe = [e for e in lay.entities.values() if e.attrs.get("net") == "m/fe_"]
         # the line spans the whole frame: the net goes under it (3.4.3: world x 110 -> 115)
-        ug = sorted(e.x + PLOT[0] for e in fe if e.name == "underground-belt")
+        ug = sorted(lay.xy(e)[0] + PLOT[0] for e in fe if e.name == "underground-belt")
         self.assertEqual(len(ug), 2, ug)
-        self.assertTrue(ug[0] < 112 and ug[1] > 114, ug)
-        self.assertEqual([e.key for e in lay.entities.values() if fkp.tiles_of(CAT, e) & ctx.terrain], [])
+        self.assertTrue(ug[0] < 112 and ug[1] >= 114, ug)
+        self.assertEqual([e.key for e in lay.entities.values() if lay.cells(CAT, e) & ctx.terrain],
+                         [])
 
 
 class ModuleTerritoryTest(unittest.TestCase):

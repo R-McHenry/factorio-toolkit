@@ -6,7 +6,8 @@ import os
 import tempfile
 import unittest
 
-from fkcore import compose, expand, fkp, footprint as fpmod, lang, route, terrain as terrainmod
+from fkcore import cells, centres, compose, expand, footprint as fpmod, lang, route
+from fkcore import terrain as terrainmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.frame import Frame
@@ -60,22 +61,23 @@ class FileTest(unittest.TestCase):
 
 
 def _placed(key, name, x, y, net=None, plot="f"):
-    tiles = tuple(sorted(CAT.tiles(name, x, y, 0)))
+    """A composed entity at origin cell (x, y), facing north."""
+    tiles = tuple(sorted(CAT.cells(name, (x, y), 0)))
     return compose.Placed(key, name, x, y, 0, {"net": net} if net else {}, plot, tiles)
 
 
 def _sources(game=None):
     s = compose.Surface("nauvis")
-    for p in (_placed("nauvis:f/smelt/m0", "stone-furnace", 1, 1),
+    for p in (_placed("nauvis:f/smelt/m0", "stone-furnace", 1, 1),       # a 2x2 on 0..1, 0..1
               _placed("nauvis:f/smelt/m1", "stone-furnace", 3, 1),
-              _placed("nauvis:f/~ore/b0", "transport-belt", 0.5, 3.5, net="ore"),
-              _placed("nauvis:f/~ore/b1", "transport-belt", 1.5, 3.5, net="ore"),
-              _placed("nauvis:f/~coal/b0", "transport-belt", 5.5, 3.5, net="coal"),
-              _placed("nauvis:f/mall/a/m0", "beacon", 8.5, 8.5),
-              _placed("nauvis:f/~smelt/out/b0", "transport-belt", 5.5, 0.5, net="smelt/out")):
+              _placed("nauvis:f/~ore/b0", "transport-belt", 0, 3, net="ore"),
+              _placed("nauvis:f/~ore/b1", "transport-belt", 1, 3, net="ore"),
+              _placed("nauvis:f/~coal/b0", "transport-belt", 5, 3, net="coal"),
+              _placed("nauvis:f/mall/a/m0", "beacon", 8, 8),                # a 3x3 on 7..9
+              _placed("nauvis:f/~smelt/out/b0", "transport-belt", 5, 0, net="smelt/out")):
         s.entities[p.key] = p
-    s.plots["f"] = type("P", (), {"box": lambda self: (0, 0, 12, 12)})()
-    t = terrainmod.from_dict({"fk_terrain": 1, "surface": "nauvis", "area": [0, 0, 12, 12],
+    s.plots["f"] = type("P", (), {"box": lambda self: (0, 0, 11, 11)})()   # first, last cells
+    t = terrainmod.from_dict({"fk_terrain": 2, "surface": "nauvis", "area": [0, 0, 11, 11],
                               "water": [[10, 0], [11, 0]], "other": [],
                               "resources": {"iron-ore": [[0, 10, 500], [1, 10, 500]]}})
     return fpmod.Sources(game, CAT, composed=s, terrain=t)
@@ -112,7 +114,7 @@ class ExpressionTest(unittest.TestCase):
 
     def test_free_is_the_area_minus_design_and_blocked(self):
         src = _sources()
-        src.area = (0, 0, 12, 12)
+        src.area = (0, 0, 11, 11)
         self.assertEqual(fpmod.evaluate("free", src).area, 144 - 21 - 2)
 
     def test_errors_say_what(self):
@@ -131,17 +133,17 @@ class ExpressionTest(unittest.TestCase):
 class PictureTest(unittest.TestCase):
     def test_text(self):
         f = Frame.from_box(0, 0, 3, 2)
-        rows = fpmod.render_text([("x", f)], (0, 0, 4, 2), 1)
+        rows = fpmod.render_text([("x", f)], (0, 0, 3, 1), 1)
         self.assertEqual(rows[1:], ["0 ###.", "1 ###."])
-        rows = fpmod.render_text([("x", f)], (0, 0, 4, 2), 2)
+        rows = fpmod.render_text([("x", f)], (0, 0, 3, 1), 2)
         self.assertEqual(rows[1:], ["0 #+"])
-        two = fpmod.render_text([("a", f), ("b", Frame.from_box(2, 0, 4, 1))], (0, 0, 4, 2), 1)
+        two = fpmod.render_text([("a", f), ("b", Frame.from_box(2, 0, 4, 1))], (0, 0, 3, 1), 1)
         self.assertEqual(two[1:], ["0 11*2", "1 111."])
 
     def test_png(self):
         with tempfile.TemporaryDirectory() as d:
             path, px = fpmod.render_png(os.path.join(d, "a.png"),
-                                        [("a", Frame.from_box(0, 0, 3, 3))], (0, 0, 10, 10),
+                                        [("a", Frame.from_box(0, 0, 3, 3))], (0, 0, 9, 9),
                                         design=Frame.from_box(5, 5, 6, 6), title="t")
             with open(path, "rb") as fh:
                 self.assertEqual(fh.read(8), b"\x89PNG\r\n\x1a\n")
@@ -160,10 +162,11 @@ net plate: smelt -> pipes
 
 
 def _build():
+    """The netlist and its layout as the router takes it (game centres: ``centres.enter``)."""
     f = lang.parse(BASE, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _notes = expand.expand_factory(flat, CAT)
-    return flat, lay
+    return flat, centres.enter(lay, CAT)
 
 
 def _tiles(r, net):
@@ -249,7 +252,7 @@ net p: plas -> pbx
 def _laid(text):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
-    return flat, expand.expand_factory(flat, CAT)[0]
+    return flat, centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
 
 
 class Wave2RegionTest(unittest.TestCase):
@@ -359,7 +362,7 @@ class SourceRegionTest(unittest.TestCase):
     route runs along y=31 from x=15 to 40, pinned from the committed main.fkp): a surface file's
     ``keep-out`` line and ``claim`` box, the factory file's top-level ``keep-out "EXPR"``, and a
     net line's ``avoid "EXPR"`` each move the pinned gear route off the box."""
-    BOX = (24, 29, 32, 34)
+    BOX = (24, 29, 31, 33)                       # its first and last cells
 
     def _game(self, surface_more="", fk_edit=None):
         import shutil
@@ -385,14 +388,13 @@ class SourceRegionTest(unittest.TestCase):
         self.assertEqual(code, 0)
         lay = ctx.layouts["main"]
         tiles = {t for e in lay.entities.values() if e.owner == "~gear"
-                 for t in fkp.tiles_of(CAT, e)}
+                 for t in lay.cells(CAT, e)}
         with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
             text = fh.read()
         return tiles, text
 
     def _off(self, tiles):
-        x0, y0, x1, y1 = self.BOX
-        return {t for t in tiles if x0 <= t[0] < x1 and y0 <= t[1] < y1}
+        return {t for t in tiles if cells.in_box(self.BOX, t)}
 
     def test_plain_gear_crosses_the_box(self):
         tiles, _text = self._gear(self._game())
@@ -406,9 +408,9 @@ class SourceRegionTest(unittest.TestCase):
         self.assertIn("stale     gear: routed again: its route stands on", text)
 
     def test_surface_claim_box(self):
-        tiles, text = self._gear(self._game('claim road box 24,29 32,34 "a road"'))
+        tiles, text = self._gear(self._game('claim road box 24,29 31,33 "a road"'))
         self.assertFalse(self._off(tiles), text)
-        self.assertIn("claim road (24,29 32,34): kept clear (a road)", text)
+        self.assertIn("claim road (24,29 31,33): kept clear (a road)", text)
 
     def test_fk_top_level_keep_out(self):
         d = self._game(fk_edit=lambda s: s + '\nkeep-out "box:24,29,31,33"\n')

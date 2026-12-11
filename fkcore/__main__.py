@@ -190,7 +190,6 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import json
-import math
 import os
 import re
 import sys
@@ -229,12 +228,28 @@ def _flat(path, layout=None):
 
 
 def _area(text):
+    """An area a command reads, ``X0,Y0,X1,Y1`` -> the box, its first and last cells; None for
+    no text. A bad area exits with the form."""
     if not text:
         return None
     try:
-        return cellsmod.half_open(cellsmod.area(text))
+        return cellsmod.area(text)
     except ValueError as exc:
         raise SystemExit(f"error: {exc}") from None
+
+
+def _cell(text):
+    """``X,Y`` as a command reads a point of the map -> the cell under it (``cells.cell_of``).
+    ValueError for anything else."""
+    x, y = (float(v) for v in text.split(","))
+    return cellsmod.cell_of(x, y)
+
+
+def _origin_text(cat, name, gx, gy, d=None):
+    """An entity the game reports at position (gx, gy), as a line names it: its origin cell
+    ``X,Y`` (the game boundary, ``scene.cell_of_thing``)."""
+    from . import scene
+    return "%d,%d" % scene.cell_of_thing(cat, name, gx, gy, d)
 
 
 def _game_link(what):
@@ -322,7 +337,7 @@ def _view(a, cat=None):
                 f = fpmod.evaluate(expr, src)
             except fpmod.FootprintError as exc:
                 raise SystemExit(f"error: look --fp {expr}: {exc}") from None
-            fps.append((expr, frozenset(f.tiles())))
+            fps.append((expr, frozenset(f.tiles())))      # scan: a footprint's cells
     return vision.View(a.zoom, layers, a.image, tuple(fps), terrain)
 
 
@@ -423,8 +438,8 @@ def _paste(a, cat):
     rel = os.path.relpath(file, a.game).replace(os.sep, "/") if not os.path.isabs(a.file) else a.file
     free = _is_free(a.game, surface)
     box = applymod.scope_area(rows, cat, margin=0)
-    # the record's area spans the origin too: a paste at the same origin is the rebuild
-    area = (min(x, box[0]), min(y, box[1]), max(x + 1, box[2]), max(y + 1, box[3]))
+    # the record's area spans the origin cell too: a paste at the same origin is the rebuild
+    area = cellsmod.union(box, (x, y, x, y))
     recs = placements.load(a.game, surface)
     pid = a.as_name or placements.unique_id(recs, stem, stem, (x, y))
     others = {k: rec for k, rec in recs.items() if k != pid}
@@ -467,7 +482,7 @@ def _own(a, cat):
     force, surface = _surface_force(a.game, a.surface)
 
     def body(r):
-        live = scene.from_capture(link.snapshot(r, surface, area, "own"))
+        live = scene.from_capture(link.snapshot(r, surface, area, "own"), cat)
         record = ownmod.load(a.game, surface) or {}
         record, added, had = ownmod.take(record, surface, live["things"], area)
         ownmod.save(a.game, surface, record)
@@ -506,10 +521,10 @@ def _register(a, cat):
             module = place.module
 
     def inside(t):
-        return any(area[0] <= tx < area[2] and area[1] <= ty < area[3] for tx, ty in t["tiles"])
+        return any(cellsmod.in_box(area, c) for c in t["tiles"])
 
     def body(r):
-        live = scene.from_capture(link.snapshot(r, sf.name, area, "register"))
+        live = scene.from_capture(link.snapshot(r, sf.name, area, "register"), cat)
         things = [t for t in live["things"] if t["force"] not in ("enemy", "neutral")
                   and inside(t) and not t["ghost"]]
         own = ownmod.load(a.game, sf.name) or {}
@@ -651,7 +666,7 @@ def _free_read(a, cat):
     if a.network is not None and a.at:
         print("error: --network or --at, not both", file=sys.stderr)
         return 2
-    at = _point(a.at) if a.at else None
+    at = _point(a.at) if a.at else None            # the game boundary: a point for the Lua
     if a.at and at is None:
         print(f"error: --at is X,Y, got {a.at!r}", file=sys.stderr)
         return 2
@@ -662,11 +677,12 @@ def _free_read(a, cat):
 
 
 def _point(text):
+    """``X,Y`` -> the game position in the middle of the cell under it (what the Lua takes to
+    find the entity standing on that cell), or None for anything else."""
     try:
-        x, y = (float(v) for v in text.split(","))
+        return cellsmod.centre_of(_cell(text))
     except ValueError:
         return None
-    return x, y
 
 
 def _run_stats(a, cat, force, surface):
@@ -748,7 +764,7 @@ def _material(a, cat):
                 continue
             lines.append(f"  {material.share_text(bd, what, top=6, detail=3)}")
             lines.append("  by material: " + ", ".join(
-                f"{m} {material.num(bd.totals[m])}" for m in bd.main() if bd.totals[m] >= 0.5))
+                f"{m} {material.num(bd.totals[m])}" for m in bd.main() if bd.totals[m] >= 0.5))    # scan: an item count
             lines.append("  by group: " + ", ".join(
                 f"{g} {material.num(n)}" for g, n in sorted(bd.count.items(),
                                                          key=lambda kv: (-kv[1], kv[0]))))
@@ -896,7 +912,7 @@ def _fp(a, cat):
             stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", name or a.save or exprs[0])[:60].strip("_")
             path = a.image or os.path.join(a.game, "out", f"fp-{stem or 'footprint'}.png")
             got, px = fpmod.render_png(path, layers, box, design=design, terrain=terrain,
-                                       title=f"fk fp {cellsmod.area_text(cellsmod.from_half_open(box))}")
+                                       title=f"fk fp {cellsmod.area_text(box)}")
             out.append(f"image: {got} ({px} px a tile)")
         if a.save:
             if len(layers) > 1:
@@ -1028,7 +1044,7 @@ def _sense(a, cat):
     from . import own, scene, sense
     sf, surface_lay, lay_path, s = _composed(a.game, cat)
     with open(a.capture, encoding="utf-8") as fh:
-        live = scene.from_capture(json.load(fh))
+        live = scene.from_capture(json.load(fh), cat)
     area = list(_area(a.area))
     rep = sense.sense(s, live, cat, area, sf, own=own.load(a.game, sf.name))
     print("\n".join(rep.lines()))
@@ -1254,19 +1270,23 @@ def _dnp(a, cat):
 
 
 def _request_at(a, cat):
-    """``fk request``'s ENTITY: ``X,Y`` (map position), or a design key (``world/ab``, as the
-    .fkp and ``fk look --design`` name it) found in the composed design. -> (x, y, name or None)."""
+    """``fk request``'s ENTITY: ``X,Y`` (a cell the entity stands on), or a design key
+    (``world/ab``, as the .fkp and ``fk look --design`` name it) found in the composed design.
+    -> (gx, gy, name or None): the game position the Lua finds the entity at (the game
+    boundary): the middle of the cell, or the design entity's own position."""
     m = re.fullmatch(r"\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*", a.entity)
     if m:
-        return float(m.group(1)), float(m.group(2)), a.name or None
+        gx, gy = cellsmod.centre_of(_cell(a.entity))
+        return gx, gy, a.name or None
     from . import look
     _sf, _lay, _path, s = look.composed(a.game, cat)
     hits = [e for k, e in s.entities.items() if k == a.entity or k.split(":", 1)[-1] == a.entity]
     if len(hits) != 1:
         raise SystemExit(f"error: request: {a.entity} is no X,Y and names "
                          f"{'no' if not hits else len(hits)} entities of the design")
-    e = hits[0]
-    return float(e.x), float(e.y), a.name or e.name
+    pe = hits[0]                     # a compose.Placed: its origin cell and direction
+    gx, gy = cat.centre_of(pe.name, (pe.x, pe.y), pe.dir)
+    return gx, gy, a.name or pe.name
 
 
 def _inspect(a, cat):
@@ -1280,9 +1300,10 @@ def _inspect(a, cat):
         except ValueError:
             raise SystemExit(f"error: inspect: {text} is no X0,Y0,X1,Y1 or X,Y")
         if len(v) == 2:
-            area = (v[0] - 0.49, v[1] - 0.49, v[0] + 0.49, v[1] + 0.49)
+            cx, cy = cellsmod.cell_of(v[0], v[1])
+            area = (cx, cy, cx, cy)
         elif len(v) == 4:
-            area = tuple(float(c) for c in _area(text))
+            area = _area(text)
         else:
             raise SystemExit(f"error: inspect: an area is {cellsmod.AREA}, or X,Y; got {text}")
     # exp10: the surface's own force (the lab's is lab); --surface lab read 0 of its 261 entities
@@ -1300,13 +1321,13 @@ def _inspect(a, cat):
 
         def body(r):
             return probe.room_lines(probe.room(r, surface, force, area, w, h, max(1, a.step)),
-                                    area, w, h, a.limit if a.limit != 150 else 12)
+                                    area, w, h, a.limit if a.limit != 150 else 12, cat=cat)
         return _world(a, cat, "inspect", body)
 
     def body(r):
         dump = probe.read(r, surface, force, area, names, types,
                           light=(a.count or a.ghosts) and not carry, taps=a.taps)
-        return probe.lines(dump, area, a.count, a.ghosts, a.limit, carry)
+        return probe.lines(dump, area, a.count, a.ghosts, a.limit, carry, cat=cat)
     return _world(a, cat, "inspect", body)
 
 
@@ -1333,7 +1354,8 @@ def _request(a, cat):
             raise link.LinkError(got[:300]) from None
         if not d.get("ok"):
             raise link.LinkError(d.get("why") or got[:300])
-        where = ("the ghost of " if d.get("ghost") else "") + f"{d['name']} at {_fmt_xy(d['x'], d['y'])}"
+        where = ("the ghost of " if d.get("ghost") else "") \
+            + f"{d['name']} at {_origin_text(cat, d['name'], d['x'], d['y'], d.get('direction'))}"
         asked, stock = int(d["asked"]), int(d["stock"])
         if not asked:
             return [f"request: nothing asked: {where} has no room for {a.item} "
@@ -1355,10 +1377,6 @@ def _request(a, cat):
                        "no robot comes until one does")
         return out
     return _world(a, cat, "request", body)
-
-
-def _fmt_xy(x, y):
-    return ",".join(str(int(v)) if float(v).is_integer() else f"{float(v):g}" for v in (x, y))
 
 
 def _decon(a, cat):
@@ -1429,7 +1447,7 @@ def _capture_from(a, cat):
             text, n, left = handmod.dump_text(
                 got["bp"], got.get("at"), cat, anchor, ports=True,
                 head=(f"placement {rec.id}" if rec is not None else
-                      f"area {cellsmod.area_text(cellsmod.from_half_open(area))}") + f" on {surface} (fk capture)")
+                      f"area {cellsmod.area_text(area)}") + f" on {surface} (fk capture)")
             os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
             code = _hand_out(text, n, left, dest)
             print(f"  in a module whose frame is the world's: {stem} = Literal<file=\"{rel}\"> "
@@ -1440,7 +1458,7 @@ def _capture_from(a, cat):
         print(f"error: capture: {exc}", file=sys.stderr)
         return 2
     data["from"] = (f"placement {rec.id} on {surface}" if rec is not None
-                    else f"area {cellsmod.area_text(cellsmod.from_half_open(area))} on {surface}")
+                    else f"area {cellsmod.area_text(area)} on {surface}")
     data["surface"] = surface
     capture.write(dest, data)
     names = got.get("names") or {}
@@ -1499,8 +1517,8 @@ def _capture(a, cat):
             named = capture.names([row["name"] for row in rows], cat)
             if named:
                 data["names"] = named
-            edge = capture.ports([(row["name"], float(row["x"]), float(row["y"]),
-                                   row.get("direction")) for row in rows], cat)
+            edge = capture.ports([(row["name"], row["x"], row["y"], row.get("direction"))
+                                  for row in rows], cat)
             if edge:
                 data["ports"] = edge
             capture.write(dest, data)
@@ -1522,7 +1540,7 @@ def _capture(a, cat):
                             f"no slot {a.what} on {surface} (slots: "
                             f"{', '.join(sorted(held)) or 'none'})")
                     x, y, w, h = held[a.what]
-                    area = (x, y, x + w, y + h)
+                    area = (x, y, x + w - 1, y + h - 1)
                     force = alone.surface_of(a.game, a.what, surface).force_name
                     if getattr(a, "force_name", None):
                         force = a.force_name
@@ -1608,7 +1626,7 @@ def _hand_dump(a, cat, game, area, to=None):
         return 2
     text, n, left = handmod.dump_text(
         got["bp"], got.get("at"), cat, origin, centre=not getattr(a, "corner", False),
-        ports=True, head=f"{surface} {cellsmod.area_text(cellsmod.from_half_open(area))} as it stands (fk hand dump)")
+        ports=True, head=f"{surface} {cellsmod.area_text(area)} as it stands (fk hand dump)")
     return _hand_out(text, n, left, to)
 
 
@@ -1692,14 +1710,13 @@ def _hand(a):
     if game is not None and not a.offline:
         probe = handmod.check(text, cat)
         tiles = set()
-        for e in probe.entities:
-            tiles |= fkp.tiles_of(cat, e)
+        for row in probe.entities:                    # the file's entities, in its own node
+            tiles |= fkp.cells_of(cat, row, row.node)
         r = _game_link("hand check: the world") if tiles else None
         if r is not None:
             m = a.margin
             area = (min(t[0] for t in tiles) + at[0] - m, min(t[1] for t in tiles) + at[1] - m,
-                    max(t[0] for t in tiles) + at[0] + 1 + m,
-                    max(t[1] for t in tiles) + at[1] + 1 + m)
+                    max(t[0] for t in tiles) + at[0] + m, max(t[1] for t in tiles) + at[1] + m)
             try:
                 _force, surface = _surface_force(game, a.surface)
                 with r:
@@ -1912,7 +1929,7 @@ def _clear(a):
     from . import alone
     surface = a.surface or alone.LAB
     try:
-        area = cellsmod.half_open(cellsmod.area(a.area))
+        area = cellsmod.area(a.area)
     except ValueError:
         print(f"clear AREA: {cellsmod.AREA}, in map tiles; got {a.area!r}")
         return 2
@@ -1930,7 +1947,7 @@ def _clear(a):
         return 2
     with r:
         got = r.lua(alone.lua_clear(surface, area)).strip()
-    print(f"clear {surface} area {cellsmod.area_text(cellsmod.from_half_open(area))}: {got} entities destroyed "
+    print(f"clear {surface} area {cellsmod.area_text(area)}: {got} entities destroyed "
           "(characters and resources kept)")
     return 0
 
@@ -1956,7 +1973,7 @@ def _standin(a, cat):
                 lines = [ln.strip() for ln in standin.feed(r, ctx, a.name, surface, sf.force_name,
                                                            px, py)] or ["no open port to feed"]
             else:
-                to = tuple(int(float(v)) for v in a.to.split(","))
+                to = _cell(a.to)
                 lines = standin.ore(r, a.game, a.name, surface, a.ore, a.area, a.amount,
                                     a.copy_ore, to, a.clear_ore)
     except (alone.AloneError, standin.StandinError, surfacemod.SurfaceError) as exc:
@@ -1981,7 +1998,7 @@ def _lab(a, cat):
             if a.clear:
                 lines = lab.clear(r, a.game, a.name)
             elif a.ore or a.copy_ore or a.clear_ore:
-                to = tuple(int(float(v)) for v in a.to.split(","))
+                to = _cell(a.to)
                 lines = lab.ore(r, a.game, a.name, a.ore, a.area, a.amount, a.copy_ore, to,
                                 a.clear_ore)
             elif a.measure is not None:
@@ -2354,12 +2371,12 @@ def _walk(a, cat):
         area = _area(a.what)
     else:
         try:
-            x, y = (float(v) for v in parts)
+            cx, cy = _cell(a.what)
         except ValueError:
             raise SystemExit("error: walk from the game takes X,Y or X0,Y0,X1,Y1 (a net or a key "
                              "needs --from)")
         r = a.radius
-        area = (math.floor(x) - r, math.floor(y) - r, math.floor(x) + r + 1, math.floor(y) + r + 1)
+        area = (cx - r, cy - r, cx + r, cy + r)
 
     def run(r):
         dump = walk.read(r, a.surface, area)
@@ -2375,7 +2392,6 @@ def _adopt_edits(a, cat):
     into source as far as a small step goes (fkcore.adopt.propose): a changed setting is a
     proposed set line (a diff of the module source; --write appends it), a carrier next to a net
     is V1's carrier adoption (--into), the rest needs a Literal patch."""
-    import math
     from . import adopt, apply as applymod, look, own as ownmod, paste as pastemod, placements
     sf, _surface_lay, _lay_path, s = _composed(a.game, cat)
     text = a.what
@@ -2384,10 +2400,9 @@ def _adopt_edits(a, cat):
         if rec is not None and rec.surface != sf.name:
             sf, s = _scope(a.game, cat, None, rec)
     else:
-        tiles = [tuple(math.floor(float(v)) for v in t.split(","))
-                 for t in text.replace(";", " ").split()]
+        tiles = [_cell(t) for t in text.replace(";", " ").split()]
         xs, ys = [t[0] for t in tiles], [t[1] for t in tiles]
-        area, head = (min(xs) - 1, min(ys) - 1, max(xs) + 2, max(ys) + 2), None
+        area, head = (min(xs) - 1, min(ys) - 1, max(xs) + 1, max(ys) + 1), None
     carriers = fkp.CARRIER_TYPES
 
     def nets_near(t):
@@ -2447,11 +2462,11 @@ def _adopt_edits(a, cat):
         if foreign:
             lines.append(f"  {len(foreign)} things stand here that the design does not have:")
         for v in foreign:
-            t = {"tiles": cat.tiles(v.name, float(v.x), float(v.y), 0) if cat.has_entity(v.name)
-                 else [(math.floor(v.x), math.floor(v.y))]}
             who = v.owner or (f"hand edit by {v.actor}" if v.actor and v.actor != "unknown"
                               else "unknown")
-            near = nets_near(t) if cat.has_entity(v.name) and cat.kind(v.name) in carriers else []
+            near = []
+            if cat.has_entity(v.name) and cat.kind(v.name) in carriers:
+                near = nets_near({"tiles": cat.cells(v.name, (v.x, v.y), v.d)})
             where = f"{fkp.fmt(v.x)},{fkp.fmt(v.y)}"
             if near:
                 lines.append(f"    {v.name} at {where} ({who}): a carrier next to net "
@@ -2459,7 +2474,7 @@ def _adopt_edits(a, cat):
                              "the net")
             else:
                 lines.append(f"    {v.name} at {where} ({who}): needs a Literal patch: fk capture "
-                             f"--from {cellsmod.area_text(cellsmod.from_half_open(area))} --into captured/patch.json, "
+                             f"--from {cellsmod.area_text(area)} --into captured/patch.json, "
                              "then Literal<file=\"captured/patch.json\"> @(x, y) in the module")
         if a.write:
             done = adopt.write_proposals(a.game, props)
@@ -2480,7 +2495,6 @@ def _adopt_edits(a, cat):
 
 
 def _adopt(a, cat):
-    import math
     from . import adopt, link, scene
     if not a.into:
         return _adopt_edits(a, cat)
@@ -2488,9 +2502,8 @@ def _adopt(a, cat):
     if not net:
         print("error: --into FACTORY/NET", file=sys.stderr)
         return 2
-    # 2.2 (FRICTION ~4480k): a tile is the floor of a position, so -128.5 is tile -129 (int()
-    # truncated it to -128, the tile beside it)
-    tiles = [tuple(math.floor(float(v)) for v in t.split(",")) for t in a.what.replace(";", " ").split()]
+    # each X,Y names the cell under it (cells.cell_of: -128.5 is in cell -129)
+    tiles = [_cell(t) for t in a.what.replace(";", " ").split()]
     sf, surface_lay, lay_path, s = _composed(a.game, cat)
     place = next((p for p in sf.places.values() if p.factory == factory), None)
     if place is None or factory not in surface_lay.plots:
@@ -2502,8 +2515,11 @@ def _adopt(a, cat):
     xs, ys = [t[0] for t in tiles], [t[1] for t in tiles]
     with r:
         live = scene.from_capture(link.snapshot(r, sf.name, (min(xs) - 1, min(ys) - 1,
-                                                            max(xs) + 2, max(ys) + 2), "adopt"))
-    things = [t for t in live["things"] if (math.floor(t["x"]), math.floor(t["y"])) in set(tiles)
+                                                            max(xs) + 1, max(ys) + 1), "adopt"),
+                                  cat)
+    # a built thing is named by any cell it covers
+    named = set(tiles)
+    things = [t for t in live["things"] if any(tuple(c) in named for c in t["tiles"])
               and not t["ghost"]]
     if len(things) != len(tiles):
         print(f"error: found {len(things)} built entities on {len(tiles)} tiles", file=sys.stderr)
@@ -2533,7 +2549,7 @@ def _read_terrain(a):
               file=sys.stderr)
         return 2
     try:
-        area = cellsmod.half_open(cellsmod.area(a.area))
+        area = cellsmod.area(a.area)
     except ValueError as exc:
         print(f"error: --area: {exc}", file=sys.stderr)
         return 2
@@ -2580,7 +2596,7 @@ def _read_terrain(a):
             had, note = None, f"the old file is of surface {had.surface}: replaced"
         if had is not None:
             got = terrain.combine(had, got)
-            note = f"merged into the old {cellsmod.area_text(cellsmod.from_half_open(had.area))}"
+            note = f"merged into the old {cellsmod.area_text(had.area)}"
     terrain.save(got, path)
     print("\n".join(terrain.summary(got, a.name)))
     if note:
@@ -2596,8 +2612,9 @@ def _robots(a, cat):
     area = _area(a.area)
     sf, s = _scope(a.game, cat, getattr(a, "surface", None))
     force = a.force or sf.force_name
-    chests = [(k, e.name, float(e.x), float(e.y)) for k, e in s.entities.items()
-              if e.name in robots.LOGISTIC_CHESTS and not e.attrs.get("dnp")]
+    # the design's logistic chests, each at its origin cell (compose.Placed)
+    chests = [(k, pe.name, pe.x, pe.y) for k, pe in s.entities.items()
+              if pe.name in robots.LOGISTIC_CHESTS and not pe.attrs.get("dnp")]
 
     def body(r):
         tag = f"robots-{os.getpid()}"
@@ -2640,8 +2657,9 @@ def _plan(a, cat):
 
 def _render(lay, cat):
     w, h = lay.size
-    surface = fkp.loads(f"fkp 1 surface view\nplot {lay.name} at 0,0 rot 0 size {w}x{h}\n")
-    return compose.render(compose.compose(surface, {lay.name: lay}, cat), cat, (0, 0, w, h))
+    surface = fkp.loads(f"fkp 2 surface view\nplot {lay.name} at 0,0 rot 0 size {w}x{h}\n")
+    return compose.render(compose.compose(surface, {lay.name: lay}, cat), cat,
+                          (0, 0, w - 1, h - 1))
 
 
 #: 5.0.1 (exp10): what argparse takes for a negative number, not an option: a coordinate list too
@@ -2865,7 +2883,7 @@ def _design(a):
         ents = None
         if a.pieces:
             try:
-                lay = fkp.loads("fkp 1 factory x\n" + "\n".join(
+                lay = fkp.loads("fkp 2 factory x\n" + "\n".join(
                     f"e ~seed/{k} {p}" for k, p in enumerate(a.pieces)) + "\n")
             except ValueError as exc:
                 print(f"error: a piece is 'NAME X,Y DIR [ug=in|out]', as a net file writes "
@@ -3873,7 +3891,7 @@ def _routed_rates(a, flat, model, cat):
     build laid it out, through the flow solver, as the build's second ``report_rates`` shows it.
     The hands: ``--hand``/``--bulk-hand``, else the force's as the last diff saved them
     (``out/force.json`` beside the file), else 1."""
-    from . import routed
+    from . import routed, steps as stepsmod
     path = _fkp_path(a.file)
     lay = fkp.load(path) if os.path.exists(path) else None
     if lay is None or not any(e.owner.startswith("~") for e in lay.entities.values()):
@@ -3894,8 +3912,9 @@ def _routed_rates(a, flat, model, cat):
             note = "inserter hands 1 (no diff has saved the force's yet; --hand N sets them)"
         hand = hand or int(saved.get("hand", 1))
         bulk = bulk or int(saved.get("bulk_hand", 1))
-    r_ = routed.solve(flat, lay, cat, model, hand=hand, bulk_hand=bulk)
-    from . import steps as stepsmod
+    # the router's door (steps.routed_rates): the cell layout crosses there, and the result's
+    # layout and lane graph are the router's own, which routed.report reads as they are
+    r_ = stepsmod.routed_rates(flat, lay, cat, model, hand=hand, bulk_hand=bulk)
     try:
         table = stepsmod.asks(flat, cat)       # 5.0.26: port rows off their edge belts
     except Exception:                          # a view the table can't be worked for: as before

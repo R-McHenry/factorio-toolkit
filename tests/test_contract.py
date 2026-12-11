@@ -17,7 +17,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from fkcore import default_build, fkp, script, steps  # noqa: E402
+from fkcore import cells, default_build, fkp, script, steps  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from tests.test_script import Recorder, game, offline  # noqa: E402
 from tests import test_judge  # noqa: E402
@@ -94,10 +94,16 @@ class Search(test_judge._Case):
                          [e for e in hands if e.attrs["net"] == hands[0].attrs["net"]
                           and e.name == hands[0].name])
         e = carriers[0]
-        box = (e.x - 0.5, e.y - 0.5, e.x + 0.5, e.y + 0.5)
+        box = (*lay.xy(e), *lay.xy(e))               # one cell: its first and last are the same
         there = steps.search(lay, CAT, area=box)
         self.assertIn(e, there)
-        self.assertTrue(all(box[0] <= x.x <= box[2] and box[1] <= x.y <= box[3] for x in there))
+        self.assertEqual({x.key for x in there},
+                         {x.key for x in lay.entities.values() if cells.in_box(box, lay.xy(x))})
+        # a box two cells wide and one high: the cell beside it is in, the row below is not
+        x, y = lay.xy(e)
+        wide = steps.search(lay, CAT, area=(x, y, x + 1, y))
+        self.assertEqual({k.key for k in wide}, {k.key for k in lay.entities.values()
+                                                 if lay.xy(k) in ((x, y), (x + 1, y))})
         self.assertLess(len(there), len(lay.entities))
         self.assertEqual(steps.search(lay, CAT, flat=flat, net="fe", role="carrier", area=box,
                                       kind=e.name), [e])
@@ -168,7 +174,10 @@ class OnlyTheDataPassedIn(unittest.TestCase):
         here = os.getcwd()
         os.chdir(os.path.dirname(ROOT))
         self.addCleanup(os.chdir, here)
-        f2, l2 = copy.deepcopy(flat), copy.deepcopy(lay)
+        # a second layout of the same text, in a node of its own (a piece is bound to its node
+        # and is not copied out of it)
+        f2, l2 = copy.deepcopy(flat), fkp.loads(fkp.dumps(lay))
+        self.assertIsNot(l2.node, lay.node)
         t2 = steps.asks(f2, CAT)
         self.assertEqual((t2.rows, t2.nets, t2.lines), (table.rows, table.nets, table.lines))
         again = steps.judge(f2, l2, CAT, t2, failed=dict(failed or {}))

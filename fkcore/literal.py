@@ -26,11 +26,17 @@ reactor's temperature read), and each circuit wire between two entities inside t
 ``wire``. V1 has no circuit model, so only a Literal carries them. Copper wires are not kept: the
 codec derives them.
 
-``box`` keeps the entities whose position lies inside it (tile coordinates, x0 <= x < x1) and is
-the Literal's frame. Without a box the frame is the entities' tiles. 3.0.1 (origins, not edges):
-the frame is only the Literal's extent. Its origin is the file's own (0, 0), and ``@(x, y)`` puts
-that point at (x, y) (``expand.origin_hints``), so a file that grows west or north moves nothing
-that stood, and several Literals cut from one capture at one ``@(x, y)`` sit as they stood.
+The file holds the game's positions; the reader turns each into its origin cell and direction
+(``cat.origin_of``, the game boundary: blueprint tile (x, y) is cell (x, y), SPEC G19), and
+everything after it is cells. A position the entity's size can't stand at (old blueprint formats
+put some half a tile off) is taken at the nearest one it can, and the import says so.
+
+``box`` (``x0,y0,x1,y1``, its first and last cells) keeps the entities whose origin cell lies
+inside it and is the Literal's frame. Without a box the frame is the box of the entities' cells.
+3.0.1 (origins, not edges): the frame is only the Literal's extent. Its origin is the file's own
+cell (0, 0), and ``@(x, y)`` puts that cell at (x, y) (``expand.origin_hints``), so a file that
+grows west or north moves nothing that stood, and several Literals cut from one capture at one
+``@(x, y)`` sit as they stood.
 
 2.1 (PLAN-2.1 H): a JSON file may name its machines, ``"names": {"asm10": 37}``, a name to the
 index of an entity in the file's list (from 0; a blueprint's entity order when the file holds
@@ -53,7 +59,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import os
 import re
 
@@ -61,9 +66,10 @@ from . import cells
 from . import codec
 from . import fkp as fkpmod
 from . import snapshot
+from .transform import Node
 
-__all__ = ["LiteralError", "read_entities", "import_entities", "signature", "names_of",
-           "machine_names", "ports_of", "SIDES"]
+__all__ = ["LiteralError", "read_entities", "cell_rows", "import_entities", "signature",
+           "names_of", "machine_names", "ports_of", "SIDES"]
 
 #: a port's side: the frame edge, as a heading (N E S W = 0..3)
 SIDES = {"n": 0, "e": 1, "s": 2, "w": 3}
@@ -87,9 +93,11 @@ class LiteralError(ValueError):
 _PARSED = {}
 
 
-def read_entities(path):
-    """:func:`_read_entities`, parsed once per file text (callers get their own lists)."""
-    rows, wires, _drops = _parsed(path)
+def read_entities(path, cat=None):
+    """The file's entities as [(name, x, y, dir, settings)], x, y each one's origin cell, and its
+    circuit wires: :func:`_read_entities` read through the game boundary (:func:`cell_rows`),
+    once per file text (callers get their own lists). ``cat`` None takes the default catalog."""
+    rows, wires, _drops, _snaps = _parsed(path, cat)
     return [(n, x, y, d, dict(st)) for n, x, y, d, st in rows], list(wires)
 
 
@@ -99,16 +107,37 @@ def read_drops(path):
     return {k: list(v) for k, v in _parsed(path)[2].items()}
 
 
-def _parsed(path):
+def _parsed(path, cat=None):
+    cat = codec.default_catalog(cat)
     text = snapshot.read(path)
-    key = (os.path.abspath(path), hashlib.sha1(text.encode("utf-8")).hexdigest())
+    key = (os.path.abspath(path), hashlib.sha1(text.encode("utf-8")).hexdigest(), id(cat))
     if key not in _PARSED:
         if len(_PARSED) > 256:
             _PARSED.clear()
         drops = {}
         rows, wires = _read_entities(path, drops)
-        _PARSED[key] = (rows, wires, drops)
+        rows, snaps = cell_rows(rows, cat)
+        _PARSED[key] = (rows, wires, drops, snaps)
     return _PARSED[key]
+
+
+def cell_rows(rows, cat):
+    """Rows at the game's positions -> (rows at their origin cells, {row index: the position it
+    was snapped from}). The game boundary (``cat.origin_of``); a position the entity's size can't
+    stand at is snapped to the nearest one it can (:func:`_snap`). A name the catalog lacks is at
+    the cell under its position (the import refuses it)."""
+    out, snaps = [], {}
+    for k, (name, gx, gy, d, settings) in enumerate(rows):
+        if not cat.has_entity(name):
+            x, y = cells.cell_of(gx, gy)
+        else:
+            try:
+                x, y = cat.origin_of(name, gx, gy, d)
+            except ValueError:
+                x, y = _snap(cat, name, gx, gy, d)
+                snaps[k] = (gx, gy)
+        out.append((name, x, y, d, settings))
+    return out, snaps
 
 
 def _read_entities(path, drops=None):
@@ -282,8 +311,9 @@ def _settings(attrs):
 
 
 def _box(text):
+    """A ``box="x0,y0,x1,y1"`` parameter -> the box, its first and last cells."""
     try:
-        return cells.half_open(cells.area(text))
+        return cells.area(text)
     except ValueError:
         raise LiteralError(f"box must be \"x0,y0,x1,y1\", its first and last cells, got "
                            f"{text!r}") from None
@@ -302,62 +332,68 @@ FACING = frozenset({"train-stop", "rail-signal", "rail-chain-signal", "straight-
 
 
 
-def import_entities(path, inst, cat, box=None, notes=None, rows=None, dropped=None):
-    """-> (entities in the Literal's own frame, frame size, frame origin in file coordinates).
-    ``rows``: (rows, wires) already read (``fkcore.hand``'s check), ``path`` then only a label.
-    ``dropped`` (exp10 finding 16): gets ``(entity key, text)`` for each key of a listed entity that the
-    Literal can't carry (:func:`read_drops`).
+def _kept(rows, box):
+    """The indices of ``rows`` whose origin cell lies in ``box`` (the parameter's text; None:
+    all)."""
+    if box is None:
+        return list(range(len(rows)))
+    b = _box(box)
+    return [k for k, r in enumerate(rows) if cells.in_box(b, (r[1], r[2]))]
 
-    3.0 (the walker's blueprints): an entity whose centre doesn't fit its size (old blueprint
-    formats put some half a tile off) is snapped to the nearest centre that fits, and ``notes``
-    gets a line naming it, instead of the build stopping on a ValueError."""
+
+def import_entities(path, inst, cat, box=None, notes=None, rows=None, dropped=None, node=None):
+    """-> (entities in the Literal's own frame, frame size, frame origin in file cells): each
+    entity at its origin cell less the frame's first cell, in ``node`` (default: a node of its
+    own, ``literal:<inst>``), the frame's (w, h) and its first cell in the file. ``rows``:
+    (rows, wires) already read at their origin cells (``fkcore.hand``'s check), ``path`` then
+    only a label. ``dropped`` (exp10 finding 16): gets ``(entity key, text)`` for each key of a
+    listed entity that the Literal can't carry (:func:`read_drops`).
+
+    3.0 (the walker's blueprints): an entity whose position doesn't fit its size (old blueprint
+    formats put some half a tile off) is taken at the nearest one that fits (the reader's
+    :func:`_snap`), and ``notes`` gets a line naming it, instead of the build stopping on a
+    ValueError."""
+    node = Node(f"literal:{inst}") if node is None else node
     drops = read_drops(path) if rows is None else {}
-    rows, wires = read_entities(path) if rows is None else rows
-    kept = list(range(len(rows)))
-    if box is not None:
-        x0, y0, x1, y1 = _box(box)
-        kept = [k for k in kept if x0 <= math.floor(rows[k][1]) < x1
-                and y0 <= math.floor(rows[k][2]) < y1]
+    snaps = _parsed(path, cat)[3] if rows is None else {}
+    rows, wires = read_entities(path, cat) if rows is None else rows
+    kept = _kept(rows, box)
     pos = {k: n for n, k in enumerate(kept)}
     wires = [(pos[i], ci, pos[j], cj) for i, ci, j, cj in wires if i in pos and j in pos]
     lost = {pos[k]: texts for k, texts in drops.items() if k in pos}
+    if notes is not None:
+        for k in kept:
+            if k in snaps:
+                name, x, y = rows[k][:3]
+                notes.append(f"{path}: {name} at ({snaps[k][0]}, {snaps[k][1]}) doesn't fit its "
+                             f"size; placed with its origin cell at ({x}, {y})")
     rows = [rows[k] for k in kept]
     if not rows:
         raise LiteralError(f"{path}: no entities" + (f" inside box {box}" if box else ""))
     unknown = sorted({r[0] for r in rows if not cat.has_entity(r[0])})
     if unknown:
         raise LiteralError(f"{path}: prototypes the catalog lacks: {', '.join(unknown)}")
-    tiles = []
-    for r in rows:
-        try:
-            tiles.append((r, cat.tiles(r[0], r[1], r[2], r[3] if r[3] is not None else 0)))
-        except ValueError:
-            name, x, y, d, settings = r
-            sx, sy = _snap(cat, name, x, y, d)
-            if notes is not None:
-                notes.append(f"{path}: {name} at ({x}, {y}) doesn't fit its size; placed at "
-                             f"({sx}, {sy})")
-            r = (name, sx, sy, d, settings)
-            tiles.append((r, cat.tiles(name, sx, sy, d if d is not None else 0)))
-    if box is None:
-        x0 = min(t[0] for _r, ts in tiles for t in ts)
-        y0 = min(t[1] for _r, ts in tiles for t in ts)
-        x1 = max(t[0] for _r, ts in tiles for t in ts) + 1
-        y1 = max(t[1] for _r, ts in tiles for t in ts) + 1
+    if box is not None:
+        frame = _box(box)
+    else:
+        every = [c for r in rows for c in cat.cells(r[0], (r[1], r[2]), r[3])]
+        frame = (min(c[0] for c in every), min(c[1] for c in every),
+                 max(c[0] for c in every), max(c[1] for c in every))
+    x0, y0 = frame[0], frame[1]
     count, out = {}, []
-    for n, ((name, x, y, d, settings), _ts) in enumerate(tiles):
+    for n, (name, x, y, d, settings) in enumerate(rows):
         if dropped is not None:
             dropped.extend((f"{inst}/{name}{count.get(name, 0)}", t) for t in lost.get(n, ()))
         k = count.get(name, 0)
         count[name] = k + 1
         if d is None and cat.kind(name) in FACING:
             d = 0            # 2.1.32: north, which a blueprint leaves out, so a turn turns it too
-        out.append(fkpmod.Entity(f"{inst}/{name}{k}", name, _clean(x - x0), _clean(y - y0),
-                                 d if d in _DIRS or d is None else d, dict(settings)))
+        out.append(fkpmod.Entity(f"{inst}/{name}{k}", name, node.piece(x - x0, y - y0, d),
+                                 dict(settings)))
     for n, text in codec.wire_attrs([e.key for e in out], wires).items():
         out[n].attrs["wire"] = text
     _name_nets(out, inst, cat)
-    return out, (x1 - x0, y1 - y0), (x0, y0)
+    return out, cells.box_size(frame), (x0, y0)
 
 
 def row_keys(path, inst, box=None):
@@ -365,11 +401,7 @@ def row_keys(path, inst, box=None):
     keys them (``inst/<name><k>``), so a capture wire's ends can be found in the Literals cut
     from it."""
     rows, _wires = read_entities(path)
-    kept = list(range(len(rows)))
-    if box is not None:
-        x0, y0, x1, y1 = _box(box)
-        kept = [k for k in kept if x0 <= math.floor(rows[k][1]) < x1
-                and y0 <= math.floor(rows[k][2]) < y1]
+    kept = _kept(rows, box)
     count, out = {}, {}
     for k in kept:
         name = rows[k][0]
@@ -380,41 +412,53 @@ def row_keys(path, inst, box=None):
 
 
 def box_cuts(path, box, cat):
-    """2.1.33 (lab FRICTION 30): [(name, x, y, kept)] of every entity of ``path`` whose tiles lie
-    both inside and outside ``box``. A Literal keeps an entity by its position, so a cut one is
-    either left out (a hole: the station unit lost the last curve of each turn, and no train
-    found a path) or kept sticking out over its neighbour."""
-    rows, _wires = read_entities(path)
-    x0, y0, x1, y1 = _box(box)
+    """2.1.33 (lab FRICTION 30): [(name, x, y, kept)] of every entity of ``path`` whose cells lie
+    both inside and outside ``box``, x, y its origin cell. A Literal keeps an entity by its
+    origin cell, so a cut one is either left out (a hole: the station unit lost the last curve of
+    each turn, and no train found a path) or kept sticking out over its neighbour."""
+    rows, _wires = read_entities(path, cat)
+    b = _box(box)
+    near = (b[0] - 8, b[1] - 8, b[2] + 8, b[3] + 8)
     out = []
     for name, x, y, d, _settings in rows:
-        if not (x0 - 8 <= x < x1 + 8 and y0 - 8 <= y < y1 + 8) or not cat.has_entity(name):
+        if not cells.in_box(near, (x, y)) or not cat.has_entity(name):
             continue
-        ts = cat.tiles(name, x, y, d if d is not None else 0)
-        inside = sum(1 for tx, ty in ts if x0 <= tx < x1 and y0 <= ty < y1)
+        ts = cat.cells(name, (x, y), d)
+        inside = sum(1 for c in ts if cells.in_box(b, c))
         if 0 < inside < len(ts):
-            kept = x0 <= math.floor(x) < x1 and y0 <= math.floor(y) < y1
-            out.append((name, _clean(x), _clean(y), kept))
+            out.append((name, x, y, cells.in_box(b, (x, y))))
     return out
 
 
-def _snap(cat, name, x, y, d):
-    """The centre nearest (x, y) that fits the entity's size: a whole number on an even side, a
-    half on an odd one."""
-    w, h = cat.size(name)
-    if d is not None and int(d) % 8 == 4:
-        w, h = h, w
+def _snap(cat, name, gx, gy, d):
+    """The origin cell of the entity of ``name`` facing ``d`` whose game position is nearest
+    (gx, gy), a position its size can't stand at (the game boundary: each candidate's position is
+    ``cat.centre_of``'s). A tie goes to the cell further east, then south."""
+    cx, cy = cells.cell_of(gx, gy)
+    best = None
+    for x in (cx - 1, cx, cx + 1):
+        for y in (cy - 1, cy, cy + 1):
+            px, py = cat.centre_of(name, (x, y), d)
+            far = (px - gx) ** 2 + (py - gy) ** 2       # scan: a distance in the game's units
+            if best is None or (far, -x, -y) < best[0]:
+                best = ((far, -x, -y), (x, y))
+    return best[1]
 
-    def fit(v, n):
-        return round(v) if n % 2 == 0 else math.floor(v) + 0.5
-    return fit(x, w), fit(y, h)
+
+def _nodes(ents):
+    """The node a Literal's entities stand in (``import_entities`` makes them in one)."""
+    nodes = {id(e.node): e.node for e in ents}
+    if len(nodes) > 1:
+        raise LiteralError("a Literal's entities stand in one node")
+    return next(iter(nodes.values()), None)
 
 
 def _name_nets(ents, inst, cat):
     """Give every carrier one net: touching pipes / belts group, each inserter alone."""
+    node = _nodes(ents)
     by_tile = {}
     for e in ents:
-        for t in fkpmod.tiles_of(cat, e):
+        for t in fkpmod.cells_of(cat, e, node):
             by_tile[t] = e
     groups = {"fluid": [], "belt": []}
     seen = set()
@@ -425,9 +469,11 @@ def _name_nets(ents, inst, cat):
     joined = {}
     by_key = {e.key: e for e in ents}
     try:
+        from . import centres
         from . import connect as connectmod
-        g = connectmod.graph([e for e in ents if e.name in _PIPES or cat.kind(e.name) in _PIPES],
-                             cat)
+        # the router's side holds centres (``fkcore.centres``): the pipes go in that way
+        g = connectmod.graph([centres.entity_in(cat, e, node) for e in ents
+                              if e.name in _PIPES or cat.kind(e.name) in _PIPES], cat)
         for (ka, _ba), (kb, _bb), _via in g.joins:
             joined.setdefault(ka, set()).add(kb)
             joined.setdefault(kb, set()).add(ka)
@@ -461,7 +507,7 @@ def _name_nets(ents, inst, cat):
                 todo += [by_key[k] for k in sorted(joined.get(cur.key, ()), key=fkpmod.natural_key)
                          if k not in seen and not by_key[k].attrs.get("net")]
                 continue
-            for tx, ty in fkpmod.tiles_of(cat, cur):
+            for tx, ty in fkpmod.cells_of(cat, cur, node):
                 for nx, ny in ((tx + 1, ty), (tx - 1, ty), (tx, ty + 1), (tx, ty - 1)):
                     o = by_tile.get((nx, ny))
                     if o is None or o.key in seen or o.attrs.get("net"):
@@ -520,12 +566,7 @@ def names_of(path, ents, box=None):
         raise LiteralError(f'{path}: "names" maps a name to an entity\'s index, like '
                            '{"asm10": 37}')
     rows, _wires = read_entities(path)
-    kept = list(range(len(rows)))
-    if box is not None:
-        x0, y0, x1, y1 = _box(box)
-        kept = [k for k in kept if x0 <= math.floor(rows[k][1]) < x1
-                and y0 <= math.floor(rows[k][2]) < y1]
-    pos = {k: n for n, k in enumerate(kept)}
+    pos = {k: n for n, k in enumerate(_kept(rows, box))}
     out = {}
     for name, idx in names.items():
         if not _NAME.match(str(name)):
@@ -560,13 +601,8 @@ def ports_of(path, ents, cat, box=None):
     ports = data["ports"]
     if not isinstance(ports, dict):
         raise LiteralError(f'{path}: "ports" maps a name to {{"carrier": index, "side": "e"}}')
-    rows, _wires = read_entities(path)
-    kept = list(range(len(rows)))
-    if box is not None:
-        x0, y0, x1, y1 = _box(box)
-        kept = [k for k in kept if x0 <= math.floor(rows[k][1]) < x1
-                and y0 <= math.floor(rows[k][2]) < y1]
-    pos = {k: n for n, k in enumerate(kept)}
+    rows, _wires = read_entities(path, cat)
+    pos = {k: n for n, k in enumerate(_kept(rows, box))}
     out = {}
     for name, spec in ports.items():
         if not _NAME.match(str(name)):
@@ -601,8 +637,11 @@ def port_items(ents, key, cat):
     gives, an input box takes). A belt: what inserters put on its belts from a machine's recipe
     or a drill's ore (gives), and the solid ingredients of the machines inserters feed from
     them (takes). Both empty when nothing in the file says."""
-    from . import connect
-    g = connect.graph(ents, cat)
+    from . import centres, connect
+    node = _nodes(ents)
+    # the router's side holds centres (``fkcore.centres``): the entities go in that way, and
+    # what comes back is keys, kinds and fluids
+    g = connect.graph([centres.entity_in(cat, e, node) for e in ents], cat)
     gives, takes = {}, {}
     if key not in g.nodes:
         return gives, takes
@@ -665,15 +704,17 @@ def port_items(ents, key, cat):
 
 
 def signature(ents, size):
-    """Over keys, positions, directions, attrs (nets and game settings) and the frame: a file
+    """Over keys, origin cells, directions, attrs (nets and game settings) and the frame: a file
     edit that changes any of them makes the instance stale."""
-    rows = sorted((e.key, e.name, float(e.x), float(e.y), e.dir, sorted(e.attrs.items()))
-                  for e in ents)
+    node = _nodes(ents)
+    rows = sorted([e.row(node) for e in ents], key=lambda r: r[0])
+    rows = [[k, n, x, y, d, sorted(a.items())] for k, n, x, y, d, a in rows]
     blob = json.dumps([rows, list(size)], separators=(",", ":"))
     return hashlib.sha1(blob.encode()).hexdigest()[:10]
 
 
 def _clean(v):
+    """A whole number as an int (a cell read from text)."""
     return int(v) if float(v).is_integer() else v
 
 

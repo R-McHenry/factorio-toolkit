@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import connect, expand, fkp, flow, lang, rates, route
+from fkcore import centres, connect, expand, fkp, flow, lang, rates, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -33,8 +33,11 @@ class BurnerRowTest(unittest.TestCase):
         self.assertEqual(fkp.invariants(self.lay, CAT), [])
         drills = [e for e in self.lay.entities.values() if e.name == "burner-mining-drill"]
         self.assertEqual(len(drills), 4)
-        self.assertEqual({(e.x, e.y) for e in drills}, {(5, 5), (7, 5), (9, 5), (11, 5)})
-        r = route.route_layout(self.flat, self.lay, CAT)
+        # 2x2 drills facing south: the north footprint turned about the origin, so the origin is
+        # the footprint's first cell
+        self.assertEqual({(self.lay.xy(e), self.lay.dir(e)) for e in drills},
+                         {((4, 4), 8), ((6, 4), 8), ((8, 4), 8), ((10, 4), 8)})
+        r = route.route_layout(self.flat, centres.enter(self.lay, CAT), CAT)
         self.assertEqual(r.failed, {})
         rep = connect.connect(r.layout, CAT, connect.endpoints(self.flat))
         self.assertEqual({n: x.status for n, x in rep.nets.items()},
@@ -72,7 +75,7 @@ class LabsFromAChestTest(unittest.TestCase):
     def test_labs_around_a_requester_take_their_packs_by_one_inserter_each(self):
         flat, lay = self.build(LABS)
         self.assertEqual([(c.code, c.where) for c in flat.checks], [("CLOG", "net sci")])
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.lines, ["routed    sci: 1 -> 3, 3 inserters (direct insertion)"])
         self.assertFalse([k for k, e in r.layout.entities.items()
                           if k.startswith("~") and e.name == "transport-belt"])

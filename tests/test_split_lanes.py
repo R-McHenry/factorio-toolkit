@@ -3,7 +3,7 @@ that loads from a chest of several items is filtered to its net's items, and ``n
 puts each item on a lane of its own, one filtered inserter per lane, side-loaded together."""
 import unittest
 
-from fkcore import codec, expand, fkp, lang, route
+from fkcore import centres, codec, expand, fkp, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -31,7 +31,7 @@ def flat_of(text):
 
 def routed(text):
     flat = flat_of(text)
-    lay, _notes = expand.expand_factory(flat, CAT)
+    lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
     return flat, route.route_layout(flat, lay, CAT)
 
 
@@ -64,7 +64,7 @@ net fe: fe -> gear
 
     def test_the_filter_reaches_the_blueprint(self):
         _flat, r = routed(PAIR)
-        text = fkp.dumps(r.layout)
+        text = fkp.dumps(centres.leave(r.layout, CAT))       # the layout as a file holds it
         back = fkp.loads(text)
         ins = [e for e in back.entities.values() if e.attrs.get("filter") == "sulfur"]
         self.assertEqual(len(ins), 1)
@@ -148,7 +148,7 @@ class LongHandTest(unittest.TestCase):
     def test_a_plain_or_long_handed_loader_is_filtered(self):
         # every inserter filters (2.x, Rory 11-14), long-handed and plain ones too
         flat = flat_of(BLUE.format(split=""))
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r = route.route_layout(flat, lay, CAT)
         ins = next(e for e in r.layout.entities.values() if e.attrs.get("filter"))
         want = ins.attrs["filter"]
@@ -168,7 +168,7 @@ class LongHandTest(unittest.TestCase):
     def test_more_items_than_filter_slots_says_so(self):
         from unittest import mock
         flat = flat_of(BLUE.format(split=""))
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r = route.route_layout(flat, lay, CAT)
         ins = next(e for e in r.layout.entities.values() if e.attrs.get("filter"))
         del ins.attrs["filter"]

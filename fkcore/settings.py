@@ -9,8 +9,9 @@ standing inserter and requester chest wrote the design's logistic condition and 
 the ones set by hand, and placed nothing.
 
 ``lua_read`` blueprints the area in the game and writes each entity's blueprint fields with its
-position (the game's own export of its settings, as a paste reads them). ``design`` gives the same
-fields for the design's rows (``codec``, as the paste writes them), and ``drifts`` compares them
+position (the game's own export of its settings, as a paste reads them); ``live`` keys each by
+its name and origin cell (``cat.origin_of``). ``design`` gives the same fields for the design's
+rows (``codec``, as the paste writes them, keyed the same way), and ``drifts`` compares them
 for the entities that stand where the design has them (a diff's ok and settings-changed): ``KEYS``
 (recipe, control behaviour, filters, requests, a chest's limit) and the circuit wires between
 them. Before comparing, what the game exports by default is dropped. Each difference is a line
@@ -89,8 +90,8 @@ _COLOUR = {1: "red", 3: "red", 2: "green", 4: "green"}
 class Drift:
     key: str                      # the design entity's composed key
     name: str
-    x: float
-    y: float
+    x: int                        # its origin cell
+    y: int
     user: str | None              # the standing entity's last_user
     have: str                     # what stands, as describe() says it
     want: str                     # what the design has ("" for none)
@@ -102,7 +103,7 @@ class Drift:
     def line(self):
         who = (f"{self.user} changed" if self.user else
                "Someone changed (the game names no one: a script, or the map editor)")
-        where = f"{_fmt(self.x)},{_fmt(self.y)}"
+        where = f"{self.x},{self.y}"
         if self.wires:
             then = (f"the build wires it as designed: {self.want}" if self.want else
                     "the design has none: the build cuts them")
@@ -116,9 +117,11 @@ class Drift:
 
 
 def lua_read(surface, force, area, tag):
-    """Lua that blueprints ``area`` and writes ``fk5/<tag>.json``: each blueprint entity with its
-    position in the world, and its fields (wires among them, as the blueprint numbers them)."""
-    x0, y0, x1, y1 = area
+    """Lua that blueprints ``area`` (a box: its first and last cells) and writes
+    ``fk5/<tag>.json``: each blueprint entity with its position and direction in the world, and
+    its fields (wires among them, as the blueprint numbers them)."""
+    from .link import game_area
+    x0, y0, x1, y1 = game_area(area)
     return f"""
 local s, f = game.get_surface({_q(surface)}), game.forces[{_q(force)}]
 if not s or not f then rcon.print('no surface or force') return end
@@ -129,12 +132,12 @@ local map = st.create_blueprint{{surface = s, force = f, area = {{{{{x0}, {y0}}}
   include_trains = false, include_fuel = false}} or {{}}
 local at = {{}}
 for n, e in pairs(map) do
-  if e.valid and e.type ~= 'entity-ghost' then at[n] = {{name = e.name, x = e.position.x, y = e.position.y}} end
+  if e.valid and e.type ~= 'entity-ghost' then at[n] = {{name = e.name, x = e.position.x, y = e.position.y, d = e.direction}} end
 end
 local rows = {{}}
 for _, b in pairs(st.is_blueprint_setup() and st.get_blueprint_entities() or {{}}) do
   local w = at[b.entity_number]
-  if w then rows[#rows + 1] = {{n = b.entity_number, name = w.name, x = w.x, y = w.y, e = b}} end
+  if w then rows[#rows + 1] = {{n = b.entity_number, name = w.name, x = w.x, y = w.y, d = w.d, e = b}} end
 end
 inv.destroy()
 helpers.write_file('fk5/{tag}.json', helpers.table_to_json({{tick = game.tick, rows = rows}}), false)
@@ -146,17 +149,30 @@ def _q(text):
     return "'" + str(text).replace("\\", "\\\\").replace("'", "\\'") + "'"
 
 
-def read(r, surface, force, area, tag="settings"):
-    """The standing entities' settings in ``area`` (``live``)."""
+def read(r, surface, force, area, tag="settings", cat=None):
+    """The standing entities' settings in ``area``, a box (``live``)."""
     import os
     from . import link
     tag = f"{tag}-{os.getpid()}"
     return live(link.read_output(r, lua_read(surface, force, area, tag), tag, "settings",
-                                 keep=False))
+                                 keep=False), cat)
 
 
 def _at(name, x, y):
-    return (name, round(float(x), 3), round(float(y), 3))
+    """The index of an entity: its name and origin cell. A fraction is an error."""
+    return (name,) + _cell(x, y)
+
+
+def _cell(x, y):
+    if x != int(x) or y != int(y):
+        raise ValueError(f"({x}, {y}) is not a cell")
+    return int(x), int(y)
+
+
+def _game_at(cat, name, gx, gy, d):
+    """The index of an entity at a game position (a codec row, a game read): its origin cell
+    through ``cat.origin_of``, the game boundary."""
+    return (name,) + tuple(cat.origin_of(name, float(gx), float(gy), d))
 
 
 def _clean(v):
@@ -180,7 +196,7 @@ def _clean(v):
     if isinstance(v, list):
         return [x for x in (_clean(x) for x in v) if not _empty(x)]
     if isinstance(v, float):
-        v = round(v, 6)
+        v = round(v, 6)                 # scan: a setting's value (a volume, a colour)
         return int(v) if v.is_integer() else v
     return v
 
@@ -205,11 +221,15 @@ def _fields(entity, extra=()):
     return codec._normal(_clean(got))
 
 
-def live(data):
-    """{at: (fields, wires)} from ``lua_read``'s file; wires {(own connector, other at, its
-    connector)} without copper ones."""
+def live(data, cat=None):
+    """{at: (fields, wires)} from ``lua_read``'s file, each entity at its name and origin cell
+    (``cat`` None takes the default catalog); wires {(own connector, other at, its connector)}
+    without copper ones."""
+    cat = codec.default_catalog(cat)
     rows = data.get("rows") or []
-    by_n = {int(r["n"]): _at(r["name"], r["x"], r["y"]) for r in rows}
+    by_n = {int(r["n"]): _game_at(cat, r["name"], r["x"], r["y"],
+                                  r.get("d", (r.get("e") or {}).get("direction")))
+            for r in rows}
     out = {}
     for r in rows:
         e = r.get("e") or {}
@@ -228,13 +248,15 @@ def live(data):
     return out
 
 
-def design(rows, s):
-    """{at: (fields, wires)} of the codec rows the paste writes, with the surface's circuit
-    wires among them (``w`` records)."""
+def design(rows, s, cat=None):
+    """{at: (fields, wires)} of the codec rows the paste writes (each at its name and origin
+    cell; ``cat`` None takes the default catalog), with the surface's circuit wires among them
+    (``w`` records)."""
+    cat = codec.default_catalog(cat)
     out, ats = {}, []
     for i, row in enumerate(rows):
         e = codec.entity_json(row, i + 1)
-        ats.append(_at(row["name"], row["x"], row["y"]))
+        ats.append(_game_at(cat, row["name"], row["x"], row["y"], row.get("direction")))
         _cb, bp = codec.raw_fields(row.get("attrs") or {}, row.get("src"))
         out[ats[-1]] = (_fields(e, sorted(bp)), set())
     for a, ca, b, cb in codec.wire_list(rows, None, codec.links_of(rows, getattr(s, "wires", ()))):
@@ -253,7 +275,7 @@ def _is_furnace(name):
 def drifts(want, have, verdicts, users):
     """The design's entities that stand (a diff's ok or settings-changed verdicts) with other settings than
     ``want`` (``design``) has, in ``have`` (``live``): [Drift]. ``users``: {at: last_user}. Wires
-    count only between entities both sides judge."""
+    count only between entities both sides judge. A verdict is at its origin cell."""
     judged = {_at(v.name, v.x, v.y): v for v in verdicts if v.verdict in ("ok", "settings-changed")}
     both = {k for k in judged if k in want and k in have}
     out = []
@@ -331,7 +353,7 @@ def describe(fields, wires=None):
     if fields.get("vectors"):
         parts.append(fields["vectors"])
     if wires is not None:
-        parts.append(", ".join(f"{_COLOUR.get(c, c)} wire to {o[0]} at {_fmt(o[1])},{_fmt(o[2])}"
+        parts.append(", ".join(f"{_COLOUR.get(c, c)} wire to {o[0]} at {o[1]},{o[2]}"
                                for c, o, _oc in sorted(wires)) or "no circuit wires")
     return "; ".join(parts)
 
@@ -341,11 +363,6 @@ def _condition(c):
     op = _COMPARATOR.get(c.get("comparator", "<"), c.get("comparator", "<"))
     b = (c.get("second_signal") or {}).get("name") if c.get("second_signal") else c.get("constant", 0)
     return f"{a}{op}{b}"
-
-
-def _fmt(v):
-    v = float(v)
-    return str(int(v)) if v.is_integer() else repr(v)
 
 
 def _local(key):

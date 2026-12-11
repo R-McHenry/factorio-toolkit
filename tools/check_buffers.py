@@ -33,7 +33,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 
-from fkcore import codec, lab, rates, standin  # noqa: E402
+from fkcore import cells, codec, lab, link, rates, standin  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from fkcore.elaborate import elaborate_file  # noqa: E402
 from laptop_server import LaptopServer, _run_to  # noqa: E402
@@ -89,13 +89,15 @@ def _model(game, name):
 
 
 def _box(game, name):
+    """The box a design's reads cover, its first and last cells."""
     x, y, w, h = lab.slots(game)[name]
-    return x - 2, y - 2, x + w, y + h
+    return x - 2, y - 2, x + w - 1, y + h - 1
 
 
 def lua_read(box, chests=("steel-chest",)):
-    """{tick, chests: [{n, x, y, items}], crafters: [{n, r, pf, st}], belts: count of items}."""
-    x0, y0, x1, y1 = box
+    """{tick, chests: [{n, x, y, items}], crafters: [{n, r, pf, st}], belts: count of items} of
+    what stands in box (its first and last cells); x, y are the game's positions."""
+    x0, y0, x1, y1 = link.game_area(box)
     names = ", ".join(f"'{n}'" for n in chests)
     return f"""
 local s = game.get_surface('lab')
@@ -160,7 +162,7 @@ def check_line():
                 ok = _build(r, game, name, out) and ok
             r.lua("game.tick_paused = true rcon.print(1)")
             # the drain's buffer gets a stock to drain (lab rules: free materials)
-            bx = _box(game, "drain")
+            bx = link.game_area(_box(game, "drain"))
             r.lua(f"local s = game.get_surface('lab') for _, c in pairs(s.find_entities_filtered"
                   f"{{area = {{{{{bx[0]}, {bx[1]}}}, {{{bx[2]}, {bx[3]}}}}}, name = 'steel-chest'}}) "
                   "do c.insert{name = 'iron-ore', count = 3000} end rcon.print(1)")
@@ -186,7 +188,9 @@ def check_line():
                    f"({abs(meas - adj) / max(abs(adj), 1e-9) * 100:.0f}% apart)")
         crafted = {c["r"]: 0 for c in b[name]["crafters"]}
         for c in b[name]["crafters"]:
-            c0 = next((x for x in a[name]["crafters"] if (x["x"], x["y"]) == (c["x"], c["y"])), None)
+            at = cells.cell_of(c["x"], c["y"])    # which crafter: the cell under its position
+            c0 = next((x for x in a[name]["crafters"]
+                       if cells.cell_of(x["x"], x["y"]) == at), None)
             if c0 is not None:
                 crafted[c["r"]] += c["pf"] - c0["pf"]
         if crafted:
@@ -234,11 +238,12 @@ def check_one():
 
 
 # -- the sushi loop ---------------------------------------------------------------------------------
-#: four AM1s on one loop of fast belt: (recipe, x of the machine's centre, items a craft makes).
+#: four AM1s on one loop of fast belt: (recipe, x of the machine's origin cell, items a craft
+#: makes).
 #: Ingredients per second at speed 0.5: gears 2 iron, cable 1 copper, belts 1 iron + 1 gear,
 #: pipe 1 iron: 4 iron, 1 copper and 1 gear a second in all.
-LOOP_MACHINES = (("iron-gear-wheel", 4.5, 1), ("copper-cable", 8.5, 2), ("transport-belt", 12.5, 2),
-                 ("pipe", 16.5, 1))
+LOOP_MACHINES = (("iron-gear-wheel", 4, 1), ("copper-cable", 8, 2), ("transport-belt", 12, 2),
+                 ("pipe", 16, 1))
 #: each source's item and how much of it the loop (belt and end buffer) may hold; a source is a
 #: bulk inserter (a fast one brings iron at about 2/s, half what the machines take)
 LOOP_GATES = (("iron-plate", 80), ("copper-plate", 40), ("iron-gear-wheel", 40))
@@ -247,45 +252,48 @@ LOOP_GATES = (("iron-plate", 80), ("copper-plate", 40), ("iron-gear-wheel", 40))
 def loop_literal():
     """The loop as a Literal file's content: ``{"bp": ..., "names": {"asm1": i, ...}}``.
 
-    The belt runs east along y=5.5 (x 0..20), its end into the end buffer (a steel chest at
-    22.5,5.5, filled by an inserter at 21.5,5.5), the buffer emptied by an inserter at 22.5,6.5
-    onto the return belt (y=7.5, west), which curves north at x=0.5 into the head: one transport
-    line, read ``hold-all`` (at 19.5,5.5). The three sources (infinity chests at y=9.5, x 13.5 to
-    19.5) load the return belt through inserters at y=8.5, each enabled while the wire (the belt
-    and the end buffer, chained since a wire reaches 9 tiles) holds less than its amount. The four assemblers stand north of the belt, each fed by an inserter at
-    y=4.5; their tops stay free for the router's output inserters."""
+    Every place here is a cell. The belt runs east along row 5 (x 0..20), its end into the end
+    buffer (a steel chest at 22,5, filled by an inserter at 21,5), the buffer emptied by an
+    inserter at 22,6 onto the return belt (row 7, west), which curves north at x=0 into the
+    head: one transport line, read ``hold-all`` (at 19,5). The three sources (infinity chests on
+    row 9, x 13 to 19) load the return belt through inserters on row 8, each enabled while the
+    wire (the belt and the end buffer, chained since a wire reaches 9 tiles) holds less than its
+    amount. The four assemblers stand north of the belt (origins on row 2), each fed by an
+    inserter on row 4; their tops stay free for the router's output inserters."""
     rows = []
 
     def add(name, x, y, d=None, **attrs):
-        rows.append({"name": name, "x": x, "y": y, "direction": d, "attrs": dict(attrs)})
+        # a blueprint's row holds the game's position of the entity at origin cell (x, y)
+        gx, gy = CAT.centre_of(name, (x, y), d)
+        rows.append({"name": name, "x": gx, "y": gy, "direction": d, "attrs": dict(attrs)})
         return len(rows) - 1
     E, W, N, S = 4, 12, 0, 8                         # an inserter's direction is its pickup side
     reader = None
     for x in range(0, 21):
-        i = add("fast-transport-belt", x + 0.5, 5.5, E)
+        i = add("fast-transport-belt", x, 5, E)
         if x == 19:
             reader = i
             rows[i]["attrs"]["read"] = "hold-all"
-    add("fast-inserter", 21.5, 5.5, W)              # the belt's end -> the end buffer
-    end = add("steel-chest", 22.5, 5.5)
-    add("fast-inserter", 22.5, 6.5, N)              # the end buffer -> the return belt
+    add("fast-inserter", 21, 5, W)                  # the belt's end -> the end buffer
+    end = add("steel-chest", 22, 5)
+    add("fast-inserter", 22, 6, N)                  # the end buffer -> the return belt
     for x in range(22, 0, -1):
-        add("fast-transport-belt", x + 0.5, 7.5, W)
-    add("fast-transport-belt", 0.5, 7.5, N)
-    add("fast-transport-belt", 0.5, 6.5, N)         # up into the head (a curve)
+        add("fast-transport-belt", x, 7, W)
+    add("fast-transport-belt", 0, 7, N)
+    add("fast-transport-belt", 0, 6, N)             # up into the head (a curve)
     gates = []
     for k, (item, top) in enumerate(LOOP_GATES):
-        sx = 13.5 + 3 * k
-        src = add("infinity-chest", sx, 9.5)
+        sx = 13 + 3 * k
+        src = add("infinity-chest", sx, 9)
         rows[src]["attrs"]["config"] = json.dumps({"infinity_settings": {
             "filters": [{"index": 1, "name": item, "count": 100, "mode": "exactly",
                          "quality": "normal"}], "remove_unfiltered_items": False}},
             sort_keys=True, separators=(",", ":"))
-        gates.append(add("bulk-inserter", sx, 8.5, S, **{"if": f"{item}<{top}"}))
+        gates.append(add("bulk-inserter", sx, 8, S, **{"if": f"{item}<{top}"}))
     names = {}
     for k, (recipe, x, _n) in enumerate(LOOP_MACHINES, 1):
-        names[f"asm{k}"] = add("assembling-machine-1", x, 2.5, recipe=recipe)
-        add("fast-inserter", x, 4.5, S)             # from the belt up into the machine
+        names[f"asm{k}"] = add("assembling-machine-1", x, 2, recipe=recipe)
+        add("fast-inserter", x, 4, S)             # from the belt up into the machine
     red = codec.connector("red")
     # a red wire reaches 9 tiles: a chain from the reader belt by the end buffer to the sources
     chain = [reader, end] + gates[::-1]
@@ -336,7 +344,7 @@ net d4: m4 -> b4
 
 def _clear(box, name):
     """Lua: empty every NAME chest in box (the products' chest, so the machines never back up)."""
-    x0, y0, x1, y1 = box
+    x0, y0, x1, y1 = link.game_area(box)
     return (f"local s = game.get_surface('lab') for _, c in pairs(s.find_entities_filtered"
             f"{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, name = '{name}'}}) do "
             "c.get_inventory(defines.inventory.chest).clear() end rcon.print(1)")

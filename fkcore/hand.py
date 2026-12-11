@@ -46,17 +46,22 @@ stands in the world around it:
 :func:`dump_text` writes blueprint entities (a capture of the world) as these lines,
 :func:`eject` a built instance of a layout. :func:`blueprint` is hand/bp.py's ``.bp`` text for a
 file in its format. Checks warn and never gate. Pure, stdlib only.
+
+A hand file holds the game's own numbers, as a blueprint does: its lines are a game boundary
+(SPEC G7). The checks read the file's entities as cells (``cat.origin_of`` of each centre), in
+a layout of the file's own frame, and hand the carrier graph (``fkcore.connect``, the router's
+side) their centres (``centres.entity_in``).
 """
 from __future__ import annotations
 
 import base64
 import json
-import math
 import re
 import zlib
 from dataclasses import dataclass, field
 
-from . import codec, connect, cover, literal
+from . import cells, codec, connect, cover, literal
+from . import centres
 from . import fkp as fkpmod
 from . import quality as _quality
 
@@ -186,7 +191,7 @@ def parse_file(text):
             # on purpose (lava, or empty space off a platform's edge)
             if len(p) > 3:
                 problems.append(f"line {n}: {line!r}: void X Y takes nothing more")
-            f.voids[(math.floor(x), math.floor(y))] = n
+            f.voids[cells.cell_of(x, y)] = n            # the cell under the point
             return
         d, kv = ("N" if f.centre else "n"), {}
         for w in p[3:]:
@@ -348,8 +353,8 @@ def game_fields(name, direction, attrs):
     """The game's own fields (a blueprint entity's, without name, position, direction and tags)
     that ``attrs`` make, as the codec writes them; the control behaviour the codec gives a machine
     that sets none is left out."""
-    e = codec.entity_json({"src": None, "name": name, "x": 0.5, "y": 0.5, "direction": direction,
-                           "attrs": dict(attrs)}, 1)
+    e = codec.entity_json({"src": None, "name": name, "x": 0.5, "y": 0.5,  # scan: dropped
+                           "direction": direction, "attrs": dict(attrs)}, 1)
     out = {k: v for k, v in e.items()
            if k not in ("entity_number", "name", "position", "direction", "tags")}
     if codec.is_reset(out.get("control_behavior")):
@@ -383,10 +388,11 @@ def build(f, cat):
                 d = (d + 8) % 16                 # an inserter faces where it picks from
             if facing is not None:
                 d = facing
-            w, h = cat.size(r.name)
-            if d % 8 == 4:
-                w, h = h, w
-            cx, cy = r.x + w / 2, r.y + h / 2
+            try:
+                cx, cy = _corner_centre(cat, r.name, r.x, r.y, d)
+            except ValueError as exc:
+                say(f"{exc}; not in the Literal")
+                continue
         attrs = _attrs(r.name, inserter, r.kv, say)
         if attrs.get("recipe") and not cat.has_recipe(attrs["recipe"]):
             say(f"unknown recipe {attrs['recipe']!r}")
@@ -423,6 +429,15 @@ def build(f, cat):
         else:
             wires.append(min(ends[0] + ends[1], ends[1] + ends[0]))
     return Built(items, names, ports, sorted(set(wires)))
+
+
+def _corner_centre(cat, name, x, y, d):
+    """The game position of an entity whose top-left tile is (x, y), facing ``d``: its origin
+    is that far inside its footprint (SPEC G11). ValueError for a tile that is not whole."""
+    if x != int(x) or y != int(y):
+        raise ValueError(f"positions corner: {x},{y} is no tile (whole numbers)")
+    f = cells.footprint((0, 0), cat.size(name), d)
+    return cat.centre_of(name, (int(x) - f[0], int(y) - f[1]), d)  # scan: whole, checked
 
 
 def _fatal(problems):
@@ -482,12 +497,13 @@ def _entity(r, cat, problems):
     catalog's size), or None when the catalog does not know the name."""
     if not cat.has_entity(r.name) or r.d not in DIR:
         return None
-    w, h = cat.size(r.name)
     dd = DIR[r.d]
-    if dd in (4, 12):
-        w, h = h, w
     kv = r.kv
-    e = {"name": r.name, "position": {"x": r.x + w / 2, "y": r.y + h / 2}}
+    try:
+        cx, cy = _corner_centre(cat, r.name, r.x, r.y, dd)
+    except ValueError:
+        return None
+    e = {"name": r.name, "position": {"x": cx, "y": cy}}
     inserter = cat.kind(r.name) == "inserter"
     if inserter:
         dd = (dd + 8) % 16                  # a blueprint inserter faces where it picks from
@@ -629,6 +645,11 @@ def check(text, cat, label="hand", literal_path=None, world=None, at=None, void=
     if not b.items:
         return res
     rows = [(name, cx, cy, d, dict(attrs)) for _r, name, cx, cy, d, attrs in b.items]
+    rows, snaps = literal.cell_rows(rows, cat)             # the game boundary: origin cells
+    for k, (gx, gy) in sorted(snaps.items()):
+        name, x, y = rows[k][:3]
+        res.notes.append(f"{label}: {name} at ({gx}, {gy}) doesn't fit its size; placed with "
+                         f"its origin cell at ({x}, {y})")
     try:
         ents, _size, (ox, oy) = literal.import_entities(label, "hand", cat, notes=res.notes,
                                                         rows=(rows, list(b.wires)))
@@ -636,19 +657,23 @@ def check(text, cat, label="hand", literal_path=None, world=None, at=None, void=
         problems.append(f"the Literal does not read: {exc}")
         return res
     who = {}
-    ents = [fkpmod.Entity(e.key, e.name, e.x + ox, e.y + oy, e.dir, e.attrs) for e in ents]
+    # the file's frame: the Literal's entities, its frame's first cell set back on the file's
+    lay = fkpmod.Layout("factory", label)
+    ents = [lay.entity(e.key, e.name, e.xy(e.node)[0] + ox, e.xy(e.node)[1] + oy, e.d(e.node),
+                       e.attrs) for e in ents]
     for it, ent in zip(b.items, ents):
         who[ent.key] = it[0]
     res.entities = ents
+    res.layout = lay
     around = []
     if world is not None:
-        around = _world(res, ents, world, at, cat)
+        around = _world(res, lay, ents, world, at, cat)
         res.read_world = True
     res.world = around
     res.void = {(x - at[0], y - at[1]): n for (x, y), n in res_void.items()}
-    _overlaps(res, ents + around, who, cat)
+    _overlaps(res, lay, ents + around, who, cat)
     _inserters(res, ents, who, cat)
-    _power(res, ents + around, who, cat, split=world is None)
+    _power(res, lay, ents + around, who, cat, split=world is None)
     _nets(res, ents, cat)
     _undergrounds(res)
     return res
@@ -669,31 +694,38 @@ def _undergrounds(res):
         res.problems.append(f"{c.code.upper()} {label(a)} and {label(b)} are {msg}")
 
 
-def _world(res, ents, things, at, cat):
-    """The standing entities of a snapshot as context, in the file's coordinates: those the
-    catalog knows and that are not a file entity already standing (same name, same centre; the
-    summary counts those). Trees, rocks and the like on a file tile get one line."""
+def _world(res, lay, ents, things, at, cat):
+    """The standing entities of a snapshot as context, in the file's frame (``lay``'s): those
+    the catalog knows and that are not a file entity already standing (same name, same origin
+    cell; the summary counts those). Trees, rocks and the like on a file tile get one line. A
+    snapshot row holds the game's position: its cell is the game boundary's
+    (``cat.origin_of``)."""
+    from .scene import box_tiles
     ax, ay = at
-    mine = {(e.name, float(e.x), float(e.y)) for e in ents}
+    mine = {(e.name, lay.xy(e)) for e in ents}
     tiles = set()
     for e in ents:
-        tiles |= fkpmod.tiles_of(cat, e)
+        tiles |= lay.cells(cat, e)
     out, stand, count, natural = [], 0, {}, {}
     for t in things or ():
-        name, x, y = t.get("n"), float(t.get("x", 0)) - ax, float(t.get("y", 0)) - ay
+        name, gx, gy = t.get("n"), float(t.get("x", 0)), float(t.get("y", 0))
         if not name:
             continue
         if not cat.has_entity(name):
-            box = t.get("box") or [x + ax, y + ay, x + ax, y + ay]
-            hit = {(tx, ty) for tx in range(math.floor(box[0] - ax), math.ceil(box[2] - ax))
-                   for ty in range(math.floor(box[1] - ay), math.ceil(box[3] - ay))} & tiles
+            box = t.get("box") or [gx, gy, gx, gy]
+            hit = {(tx - ax, ty - ay) for tx, ty in box_tiles(box)} & tiles
             if hit:
                 natural[name] = natural.get(name, 0) + 1
             continue
-        if (name, x, y) in mine:
+        d = t.get("d")
+        d = int(d) if d is not None else 0
+        try:
+            wx, wy = cat.origin_of(name, gx, gy, d)
+        except ValueError:
+            continue
+        if (name, (wx - ax, wy - ay)) in mine:
             stand += 1
             continue
-        d = t.get("d")
         attrs = {}
         if t.get("rc"):
             attrs["recipe"] = t["rc"]
@@ -701,13 +733,9 @@ def _world(res, ents, things, at, cat):
             attrs["ug"] = "in" if t["ug"] == "input" else "out"
         k = count.get(name, 0)
         count[name] = k + 1
-        e = fkpmod.Entity(f"world/{name}{k}", name, x, y, int(d) if d is not None else 0, attrs)
-        try:
-            fkpmod.tiles_of(cat, e)
-        except ValueError:
-            continue
+        e = lay.entity(f"world/{name}{k}", name, wx - ax, wy - ay, d, attrs)
         e.ghost = bool(t.get("g"))
-        e.wx, e.wy = x + ax, y + ay          # said in world tiles, whatever --at is
+        e.wx, e.wy = wx, wy                  # said in world cells, whatever --at is
         out.append(e)
     res.standing = stand
     if natural:
@@ -721,13 +749,14 @@ _TILE = re.compile(r"^(\S+): tile (-?\d+),(-?\d+) is already (\S+)$")
 
 
 def _stands(e):
-    return (f"the world's {e.name} at {fkpmod.fmt(getattr(e, 'wx', e.x))},"
-            f"{fkpmod.fmt(getattr(e, 'wy', e.y))}"
+    """A standing entity of the world, by its world cell."""
+    return (f"the world's {e.name} at {e.wx},{e.wy}"
             + (" (a ghost)" if getattr(e, "ghost", False) else ""))
 
 
-def _overlaps(res, ents, who, cat):
-    g = connect.graph(ents, cat)
+def _overlaps(res, lay, ents, who, cat):
+    # the carrier graph is the router's side: it takes the entities by their centres
+    g = connect.graph([centres.entity_in(cat, e, lay.node) for e in ents], cat)
     by = {e.key: e for e in ents}
 
     def label(key):
@@ -797,10 +826,8 @@ def _inserters(res, ents, who, cat):
                     f"{'holds nothing to pick up' if via == 'pickup' else 'takes no items'}")
 
 
-def _power(res, ents, who, cat, split=True):
-    class Lay:
-        entities = {e.key: e for e in ents}
-    _lines, checks = cover.check_power(Lay, cat)
+def _power(res, lay, ents, who, cat, split=True):
+    _lines, checks = cover.check_power(lay.copy(entities={e.key: e for e in ents}), cat)
     by = {e.key: e for e in ents}
     for c in checks:
         if c.where.startswith("world/") or (not split and c.where not in who):
@@ -809,7 +836,7 @@ def _power(res, ents, who, cat, split=True):
         msg = msg.replace("; --check lays no pole", "")
         msg = re.sub(r"hand/[A-Za-z0-9_-]+", lambda m: f"line {who[m.group(0)].line}"
                      if m.group(0) in who else m.group(0), msg)
-        msg = re.sub(r"world/[A-Za-z0-9_-]+ at -?[\d.]+,-?[\d.]+", lambda m: _stands(
+        msg = re.sub(r"world/[A-Za-z0-9_-]+ at -?[\d.]+,-?[\d.]+", lambda m: _stands(  # scan: text
             by[m.group(0).split(" at ")[0]]) if m.group(0).split(" at ")[0] in by
             else m.group(0), msg)
         msg = msg.replace("the design has no pole", "no pole in the file" + (
@@ -931,21 +958,22 @@ def _line(name, cx, cy, d, words, rest, cat, centre=True):
     """One line. -> (line, None) or (None, why it cannot be written)."""
     d = int(d or 0)
     if centre:
-        out = [name, fkpmod.fmt(_clean(cx)), fkpmod.fmt(_clean(cy))]
+        out = [name, _num(cx), _num(cy)]
         if d:
             out.append(fkpmod.DIRS[d % 16])
     else:
         if not cat.has_entity(name):
             return None, f"{name}: the catalog has no such entity"
         inserter = cat.kind(name) == "inserter"
-        w, h = cat.size(name)
-        if d % 8 == 4:
-            w, h = h, w
-        tx, ty = cx - w / 2, cy - h / 2
-        if tx != int(tx) or ty != int(ty) or d % 4:
+        try:
+            if d % 4:
+                raise ValueError(d)
+            ox, oy = cat.origin_of(name, cx, cy, d)            # the game boundary
+        except ValueError:
             return None, f"{name} at {cx},{cy} facing {fkpmod.DIRS[d % 16]}: no top-left tile " \
                          "and n e s w say it (positions centre does)"
-        out = [name, str(int(tx)), str(int(ty))]
+        f = cells.footprint((ox, oy), cat.size(name), d)
+        out = [name, str(f[0]), str(f[1])]
         letter = _LETTER[(d + 8) % 16 if inserter else d]
         if letter != "n":
             out.append(letter)
@@ -957,6 +985,12 @@ def _line(name, cx, cy, d, words, rest, cat, centre=True):
 
 def _clean(v):
     return int(v) if float(v).is_integer() else v
+
+
+def _num(v):
+    """A game position's number as a line writes it: a whole one without a point."""
+    v = float(v)
+    return str(int(v)) if v == int(v) else repr(v)
 
 
 def line_of(e, cat, x=None, y=None, centre=True, more=None):
@@ -1067,13 +1101,15 @@ def eject(lay, cat, path):
     if not mine:
         raise capture.CaptureError(f"{path} has no entities in the layout")
     if rec.rot % 4 == 0 and rec.kind != "Literal":
-        x0, y0 = float(rec.x), float(rec.y)
+        x0, y0 = rec.x, rec.y
     else:
         tiles = set()
         for e in mine:
-            tiles |= fkpmod.tiles_of(cat, e)
+            tiles |= lay.cells(cat, e)
         x0, y0 = min(t[0] for t in tiles), min(t[1] for t in tiles)
-    mine.sort(key=lambda e: (float(e.y), float(e.x), fkpmod.natural_key(e.key)))
+    # a hand file holds the game's positions: each entity's centre (the game boundary)
+    at = {e.key: cat.centre_of(e.name, lay.xy(e), lay.dir(e)) for e in mine}
+    mine.sort(key=lambda e: (at[e.key][1], at[e.key][0], fkpmod.natural_key(e.key)))
     wired = {fkpmod.split_end(end)[0] for w in lay.wires for end in (w.a, w.b)}
     names, lines = {}, []
     for e in mine:
@@ -1100,7 +1136,8 @@ def eject(lay, cat, path):
                 name += "_"
             names[e.key] = name
             words["as"] = name
-        line, _why = _line(e.name, float(e.x) - x0, float(e.y) - y0, e.dir, words, rest, cat)
+        line, _why = _line(e.name, at[e.key][0] - x0, at[e.key][1] - y0, lay.dir(e), words,
+                           rest, cat)
         lines.append(line)
     wl = []
     for w in lay.wires:
@@ -1108,7 +1145,7 @@ def eject(lay, cat, path):
         if ka in names and kb in names and w.colour in ("red", "green"):
             wl.append(f"w {w.colour} {names[ka]}{'.' + pa if pa else ''} "
                       f"{names[kb]}{'.' + pb if pb else ''}")
-    head = [f"# {path} ({rec.kind}) as it was built, its origin at {fkpmod.fmt(_clean(x0))},"
-            f"{fkpmod.fmt(_clean(y0))} of its factory (fk hand dump --design)",
+    head = [f"# {path} ({rec.kind}) as it was built, its origin at {x0},{y0} of its factory "
+            "(fk hand dump --design)",
             "positions centre"]
     return "\n".join(head + lines + sorted(set(wl))) + "\n", len(lines), (_clean(x0), _clean(y0))

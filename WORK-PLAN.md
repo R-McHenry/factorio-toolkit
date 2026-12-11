@@ -69,7 +69,11 @@ rewritten); **reference** (read, not built on); **throw**.
 
 ## Order
 
-Loose. Each step leaves `main` whole.
+An order of development: what is converted first so that later work has ground to stand on. A
+step is not a checkpoint. Steps 2 to 7 are one change and run as one stretch on a branch:
+commits are frequent, the tests run are the ones near the work, and the full suite and the
+rebuild of stored data happen once, when the geometry is all on cells. `main` takes the stretch
+whole.
 
 1. **The ground.** The spec is committed. The pieces of prose that name a spec agree with it.
 2. **The basis tightened.** `transform.py` and `cells.py` refuse what has no meaning, before
@@ -128,7 +132,7 @@ the game. Local tests passing with a build that is not isotropic points at a cal
 passing with wrong centres in the game points at the game boundary. Fixtures are asymmetric:
 a one-cell or square piece hides a wrong rule.
 
-## Open before step 3
+## Known going in
 
 - `main` at 5.2.1 has 14 failing test modules of 288 (`STATE.md` lists them and their causes).
   Three of the nine that came with 5.2.1 are router faults from carry inserters being on by

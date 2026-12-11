@@ -5,29 +5,32 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import fkp, link, look, scene
+from fkcore import cells, fkp, link, look, scene
 from fkcore import surface as surfacemod
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
 GAME = os.path.join(os.path.dirname(__file__), "..", "games", "lab-sense")
-AREA = (305, 415, 353, 449)
+AREA = (305, 415, 352, 448)
 TICK = 200000
-SANCTIONED = (307.5, 430.5)          # west of the iron plot, inside the look
+SANCTIONED = (307.5, 430.5)          # west of the iron plot, inside the look: a game position
+SANCTIONED_CELL = (307, 430)
 
 
 def _touches(tiles, area):
-    return any(area[0] <= t[0] < area[2] and area[1] <= t[1] < area[3] for t in tiles)
+    return any(cells.in_box(area, t) for t in tiles)
 
 
 def capture(s, area=AREA, tick=TICK, extra=()):
-    """A capture dump (``link.snapshot`` rows) of the design as a finished apply leaves it."""
+    """A capture dump (``link.snapshot`` rows, game positions) of the design as a finished apply
+    leaves it."""
     rows = []
     for e in sorted(s.entities.values(), key=lambda e: e.key):
         if not _touches(e.tiles, area):
             continue
         xs, ys = [t[0] for t in e.tiles], [t[1] for t in e.tiles]
-        rows.append({"n": e.name, "t": CAT.kind(e.name), "x": e.x, "y": e.y, "d": e.dir or 0,
+        gx, gy = CAT.centre_of(e.name, (e.x, e.y), e.dir)
+        rows.append({"n": e.name, "t": CAT.kind(e.name), "x": gx, "y": gy, "d": e.dir or 0,
                      "g": False, "force": "lab", "rc": e.attrs.get("recipe"),
                      "box": [min(xs) + 0.1, min(ys) + 0.1, max(xs) + 0.9, max(ys) + 0.9]})
     return {"tick": tick, "area": list(area), "things": rows + list(extra)}
@@ -88,7 +91,7 @@ class LookTest(unittest.TestCase):
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def report(self, extra=(), notify=None, watch=None):
-        live = scene.from_capture(capture(self.s, extra=extra))
+        live = scene.from_capture(capture(self.s, extra=extra), CAT)
         return look.report(self.s, live, CAT, AREA, look.policy(self.sf, notify, watch))
 
     def run_look(self, extra=(), **kw):
@@ -141,10 +144,10 @@ class LookTest(unittest.TestCase):
         lk = self.report(self.foreign)
         marked = [v for v in lk.rep.verdicts if v.verdict == "marked"]
         self.assertEqual(len(marked), 2)
-        temp = next(v for v in marked if (v.x, v.y) == SANCTIONED)
+        temp = next(v for v in marked if (v.x, v.y) == SANCTIONED_CELL)
         self.assertEqual((temp.actor, temp.action, temp.key),
                          ("Rory_618", "mark", f"lab:mark/Rory_618@{TICK}"))
-        kept = next(v for v in marked if (v.x, v.y) != SANCTIONED)
+        kept = next(v for v in marked if (v.x, v.y) != SANCTIONED_CELL)
         self.assertEqual((kept.actor, kept.action), ("unknown", "keep"))
         marks = {m.name: m.until for m in lk.rep.marks}
         self.assertEqual(marks, {f"Rory_618@{TICK}": TICK + 2 * 3600 * 60,
@@ -154,15 +157,15 @@ class LookTest(unittest.TestCase):
         strict = self.report(self.foreign, watch="strict")
         self.assertEqual(strict.rep.counts().get("unowned"), 2)
         self.assertEqual((strict.rep.marks, strict.policy["plots"]), ([], "strict"))
-        self.assertIn("  unowned  transport-belt 307.5,430.5: unattributed (strict) by Rory_618",
+        self.assertIn("  unowned  transport-belt 307,430: unattributed (strict) by Rory_618",
                       strict.lines())
 
     def test_a_render_shows_the_foreign_belt_where_it_stands(self):
         lk = self.report(self.foreign)
         _lines, differ = look.side_by_side(lk.design, lk.live, AREA)
         self.assertEqual(differ, 2)
-        row = lk.live.split("\n")[int(SANCTIONED[1]) - AREA[1]]
-        self.assertEqual(row[int(SANCTIONED[0]) - AREA[0]], ">")
+        row = lk.live.split("\n")[SANCTIONED_CELL[1] - AREA[1]]
+        self.assertEqual(row[SANCTIONED_CELL[0] - AREA[0]], ">")
 
     def test_notify_all_pushes_each_change_once_nearby_and_off_do_not(self):
         r, lk = self.run_look(self.foreign)                       # the surface file says all
@@ -224,7 +227,7 @@ class LookTest(unittest.TestCase):
             return capture(self.s, area)
         with mock.patch.object(link, "snapshot", snap):
             lk = look.run(r, self.dir, CAT)
-        self.assertEqual(areas, [(308, 419, 346, 443)])           # every entity's tiles + 2
+        self.assertEqual(areas, [(308, 419, 345, 442)])           # every entity's cells + 2
         self.assertEqual((lk.ok, lk.designed), (120, 120))
 
     def unpaired_lines(self, extra):
@@ -240,8 +243,8 @@ class LookTest(unittest.TestCase):
         lines = self.unpaired_lines([ug(305.5, 430.5, "output"),
                                      ug(308.5, 430.5, "output")])
         self.assertEqual(lines, [
-            "  UNPAIRED underground-belt 305.5,430.5 (output; no partner within 5 tiles)",
-            "  UNPAIRED underground-belt 308.5,430.5 (output; partner at 305.5,430.5 is "
+            "  UNPAIRED underground-belt 305,430 (output; no partner within 5 tiles)",
+            "  UNPAIRED underground-belt 308,430 (output; partner at 305,430 is "
             "another output, so it points the same way)"])
         lk = self.report([ug(305.5, 430.5, "output"), ug(308.5, 430.5, "output")])
         self.assertFalse(any(v.verdict == "UNPAIRED" for v in lk.rep.verdicts))
@@ -249,7 +252,7 @@ class LookTest(unittest.TestCase):
 
     def test_a_lone_built_end_is_unpaired_with_its_position(self):
         self.assertEqual(self.unpaired_lines([ug(305.5, 446.5, "input")]),
-                         ["  UNPAIRED underground-belt 305.5,446.5 (input; no partner within "
+                         ["  UNPAIRED underground-belt 305,446 (input; no partner within "
                           "5 tiles)"])
 
     def test_a_ghost_pair_is_not_built_and_is_not_unpaired(self):
@@ -259,7 +262,7 @@ class LookTest(unittest.TestCase):
     def test_a_ghost_is_no_partner_for_a_built_end(self):
         self.assertEqual(self.unpaired_lines([ug(305.5, 430.5, "input"),
                                               ug(308.5, 430.5, "output", ghost=True)]),
-                         ["  UNPAIRED underground-belt 305.5,430.5 (input; no partner within "
+                         ["  UNPAIRED underground-belt 305,430 (input; no partner within "
                           "5 tiles)"])
 
     def test_the_games_pair_truth_is_trusted(self):
@@ -267,7 +270,7 @@ class LookTest(unittest.TestCase):
         lines = self.unpaired_lines([ug(305.5, 430.5, "output", pair=(308.5, 430.5)),
                                      ug(308.5, 430.5, "output")])
         self.assertEqual(lines, [
-            "  UNPAIRED underground-belt 308.5,430.5 (output; partner at 305.5,430.5 is "
+            "  UNPAIRED underground-belt 308,430 (output; partner at 305,430 is "
             "another output, so it points the same way)"])
 
     def test_policy_overrides(self):
@@ -281,7 +284,7 @@ class LookTest(unittest.TestCase):
                 look.policy(sf, watch=bad)
 
     def test_wide_renders_stack(self):
-        lines, differ = look.side_by_side("^>\nv<", "^>\nvv", (0, 0, 2, 2), max_width=8)
+        lines, differ = look.side_by_side("^>\nv<", "^>\nvv", (0, 0, 1, 1), max_width=8)
         self.assertEqual(differ, 1)
         self.assertEqual(lines[1:], ["design:", "    0 ^>", "    1 v<", "live:", "    0 ^>",
                                      "    1 vv"])
@@ -303,7 +306,7 @@ class PlannerChartTest(unittest.TestCase):
                 mock.patch.object(link, "vision_read", lambda r, cfg, timings=None: got.update(cfg) or {}):
             if "FK_PLANNER" not in env:
                 os.environ.pop("FK_PLANNER", None)
-            look._vision_facts(None, sf, None, (0, 0, 32, 32), vision.View(1, ("recipes",)), (), False, [])
+            look._vision_facts(None, sf, None, (0, 0, 31, 31), vision.View(1, ("recipes",)), (), False, [])
         return got
 
     def test_planner_reads_uncharted_chunks(self):

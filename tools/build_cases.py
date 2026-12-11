@@ -191,13 +191,15 @@ def entities(folder):
         if not f.endswith(".fkp"):
             continue
         lay = fkp.load(os.path.join(folder, f))
-        out[f] = {k: _row(e) for k, e in lay.entities.items()}
+        out[f] = {row[0]: _row(row) for row in lay.rows()}
     return out
 
 
-def _row(e):
-    attrs = " ".join(f"{k}={e.attrs[k]!r}" for k in sorted(e.attrs))
-    return f"{e.name} {e.x:g},{e.y:g} dir={e.dir} {attrs}".rstrip()
+def _row(row):
+    """An entity's row text: its name, origin cell, direction and settings."""
+    _key, name, x, y, d, attrs = row
+    text = " ".join(f"{k}={attrs[k]!r}" for k in sorted(attrs))
+    return f"{name} {x},{y} dir={d} {text}".rstrip()
 
 
 _SECONDS = re.compile(r"\b\d+(?:\.\d+)? s\b")

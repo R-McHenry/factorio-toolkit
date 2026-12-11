@@ -26,7 +26,6 @@ from __future__ import annotations
 import argparse
 import base64
 import json
-import math
 import os
 import re
 import shutil
@@ -38,11 +37,13 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-from fkcore import design, fkp, flow, lanes, walk  # noqa: E402
+from fkcore import cells, design, fkp, flow, lanes, link, walk  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
 MARGIN = 6
+#: the built factory's frame: every held, seeded and drawn piece is an entity of it
+MAIN = fkp.Layout("factory", "main")
 #: 1.x names the 2.0 game renames on import
 RENAME = {"stack-inserter": "bulk-inserter", "filter-inserter": "fast-inserter",
           "stack-filter-inserter": "bulk-inserter",
@@ -82,53 +83,85 @@ def blueprints(post):
 
 
 def normalise(version, ents):
-    """-> [{name, x, y, direction, recipe?, ug?}] as 2.0 has them, top-left tile at 0,0, and the
-    names the catalog doesn't know."""
+    """-> [{name, x, y, direction, recipe?, ug?}] as 2.0 has them, each at its origin cell, the
+    first cell of the piece at 0,0; and what was dropped: the names the catalog doesn't know and
+    the entities at a position their size can't stand at."""
     major = (version >> 48) & 0xffff
-    rows, unknown = [], set()
+    read, unknown = [], set()
     for e in ents:
         name = RENAME.get(e["name"], e["name"])
         if not CAT.has_entity(name):
             unknown.add(name)
             continue
         d = int(e.get("direction") or 0) * (2 if major < 2 else 1)
-        row = {"name": name, "x": e["position"]["x"], "y": e["position"]["y"], "direction": d}
+        read.append((name, e["position"]["x"], e["position"]["y"], d, e))
+    # some pre-2.0 strings put every position half a tile up-left (a 1x1 at a whole number):
+    # they hold a cell's corner where the game holds its middle
+    ones = [r for r in read if CAT.size(r[0]) == (1, 1)]
+    hx, hy = (0, 0)
+    if ones and 2 * sum(r[1] % 1 == 0 for r in ones) > len(ones):
+        hx, hy = cells.centre_of((0, 0))
+    rows = []
+    for name, gx, gy, d, e in read:
+        try:
+            x, y = CAT.origin_of(name, gx + hx, gy + hy, d)      # the game boundary
+        except ValueError:
+            unknown.add(f"{name} at {gx},{gy} (no place its size stands at)")
+            continue
+        row = {"name": name, "x": x, "y": y, "direction": d}
         if e.get("recipe"):
             row["recipe"] = RENAME.get(e["recipe"], e["recipe"])
         if CAT.kind(name) == "underground-belt":
             row["ug"] = {"input": "in", "output": "out"}.get(e.get("type"), "in")
         rows.append(row)
-    # some pre-2.0 strings put every centre half a tile up-left (a 1x1 at a whole number)
-    ones = [r for r in rows if _size(r) == (1, 1)]
-    if ones and sum(r["x"] % 1 == 0 for r in ones) > len(ones) / 2:
-        for r in rows:
-            r["x"], r["y"] = r["x"] + 0.5, r["y"] + 0.5
-    x0 = min(math.floor(r["x"] - _size(r)[0] / 2) for r in rows)
-    y0 = min(math.floor(r["y"] - _size(r)[1] / 2) for r in rows)
+    x0 = min(_row_box(r)[0] for r in rows)
+    y0 = min(_row_box(r)[1] for r in rows)
     for r in rows:
         r["x"], r["y"] = r["x"] - x0, r["y"] - y0
     return rows, sorted(unknown)
 
 
-def _size(r):
-    w, h = CAT.size(r["name"])
-    return (h, w) if r.get("direction", 0) in (4, 12) else (w, h)
+def _row_box(r):
+    """The box a row's entity covers, its first and last cells."""
+    return CAT.box(r["name"], (r["x"], r["y"]), r["direction"])
 
 
 def as_dump(rows, at=0):
-    """A walker read of entity rows (no live state): the same inference as on a live base."""
+    """A walker read of entity rows (no live state): the same inference as on a live base. A
+    read holds what the game reports: each row's game position and bounding box (the game
+    boundary), the piece moved by (at, at)."""
     out = []
     for i, r in enumerate(rows):
-        w, h = _size(r)
-        x, y = r["x"] + at, r["y"] + at
-        row = {"n": r["name"], "t": CAT.kind(r["name"]), "x": x, "y": y, "d": r["direction"],
-               "u": i, "box": [x - w / 2, y - h / 2, x + w / 2, y + h / 2]}
+        name, cell, d = r["name"], (r["x"] + at, r["y"] + at), r["direction"]
+        gx, gy = CAT.centre_of(name, cell, d)
+        row = {"n": name, "t": CAT.kind(name), "x": gx, "y": gy, "d": d,
+               "u": i, "box": list(link.game_area(CAT.box(name, cell, d)))}
         if r.get("recipe"):
             row["rc"] = r["recipe"]
         if r.get("ug"):
             row["ug"] = {"in": "input", "out": "output"}[r["ug"]]
         out.append(row)
     return {"rows": out, "area": None, "protos": {}, "recipes": {}}
+
+
+def _cell(e):
+    """A walker entity's origin cell and direction."""
+    return (e.x, e.y), e.dir                # scan: walk.Ent holds its origin cell and direction
+
+
+def _low(e):
+    """The first cell of the box a walker entity covers."""
+    cell, d = _cell(e)
+    return CAT.box(e.name, cell, d)[:2]
+
+
+def _file_row(name, cell, d, ug=None):
+    """An entity as a Literal's JSON file holds it: at its game position (the file's form)."""
+    gx, gy = CAT.centre_of(name, cell, d)
+    row = {"name": name, "x": _num(gx), "y": _num(gy), "direction": d}
+    if ug:
+        row["ug"] = ug
+    return row
 
 
 # -- the design of a rung ------------------------------------------------------------------------
@@ -141,8 +174,14 @@ def design_rung(rows, w, rung, furnace_recipe, gdir):
     """-> (main.fk text, {net: [fkp.Entity]} to hold, {net: [Entity]} to seed, notes)."""
     notes = []
     if rung == "literal":
+        file_rows = []
+        for r in rows:
+            row = _file_row(r["name"], (r["x"], r["y"]), r["direction"], r.get("ug"))
+            if r.get("recipe"):
+                row["recipe"] = r["recipe"]
+            file_rows.append(row)
         with open(os.path.join(gdir, "piece.json"), "w", encoding="utf-8") as fh:
-            json.dump({"entities": rows}, fh)
+            json.dump({"entities": file_rows}, fh)
         return f'blk = Literal<file="piece.json"> @({MARGIN}, {MARGIN})\n', {}, {}, notes
     lines, inst = [], {}
     k = 0
@@ -152,8 +191,7 @@ def design_rung(rows, w, rung, furnace_recipe, gdir):
             continue
         k += 1
         name = f"m{k}"
-        w_, h_ = (abs(e.row["box"][2] - e.row["box"][0]), abs(e.row["box"][3] - e.row["box"][1]))
-        tx, ty = math.floor(e.x - w_ / 2 + 0.01), math.floor(e.y - h_ / 2 + 0.01)
+        tx, ty = _low(e)
         if kind in ("assembling-machine", "furnace", "chemical-plant", "oil-refinery"):
             rc = e.row.get("rc")
             if not rc and kind == "furnace":
@@ -241,10 +279,11 @@ def module_rung(rows, w, furnace_recipe, gdir, size):
     bounding box, every net held as extracted (its belts and its hands), a port where a belt
     crosses the frame, poles and the rest a Literal; outside, a DNP chest a few tiles past each
     port is the end the language can name, and only the outside nets are routed.
-    -> (main.fk text, held {net: [Entity]}, notes, frame (x0, y0, x1, y1) on the surface)."""
+    -> (main.fk text, held {net: [Entity]}, notes, the frame on the surface: a box, its first
+    and last cells)."""
     notes = []
     W, H = size
-    frame = (MARGIN, MARGIN, MARGIN + W, MARGIN + H)
+    frame = (MARGIN, MARGIN, MARGIN + W - 1, MARGIN + H - 1)
     body, inst, outer, held = [], {}, [], {}
     on_belts = {m for n in w.nets.values() if not n.fluid for m in n.drivers + n.consumers}
     k = 0
@@ -254,8 +293,7 @@ def module_rung(rows, w, furnace_recipe, gdir, size):
             continue
         k += 1
         name = f"m{k}"
-        bw, bh = abs(e.row["box"][2] - e.row["box"][0]), abs(e.row["box"][3] - e.row["box"][1])
-        tx, ty = math.floor(e.x - bw / 2 + 0.01) - MARGIN, math.floor(e.y - bh / 2 + 0.01) - MARGIN
+        tx, ty = (v - MARGIN for v in _low(e))
         if kind in ("assembling-machine", "furnace", "chemical-plant", "oil-refinery"):
             rc = e.row.get("rc")
             if not rc and kind == "furnace":
@@ -288,15 +326,12 @@ def module_rung(rows, w, furnace_recipe, gdir, size):
     used = set()
     ports, nets = [], []
     np_ = 0
-    occ = set()
-    for e in w.ents.values():
-        b = e.row["box"]
-        occ.update((x, y) for x in range(math.floor(b[0] + 0.01), math.ceil(b[2] - 0.01))
-                   for y in range(math.floor(b[1] + 0.01), math.ceil(b[3] - 0.01)))
-    drawn = defaultdict(list)          # net -> [(name, x, y, dir, ug)] drawn in to reach the frame
+    occ = {t for e in w.ents.values() for t in e.tiles}
+    # net -> [(name, x, y, dir, ug)] drawn in to reach the frame, each at its cell
+    drawn = defaultdict(list)
 
     def inside(x, y):
-        return frame[0] <= x < frame[2] and frame[1] <= y < frame[3]
+        return cells.in_box(frame, (x, y))
 
     def port(nname, ck, head, items):
         """A port where the line of carrier ``ck`` meets the frame (into it when ``head``),
@@ -325,11 +360,10 @@ def module_rung(rows, w, furnace_recipe, gdir, size):
                                  f"outside the piece; no tile on the edge for its partner")
                     return None
                 ex, ey = path[-1]
-                drawn[nname].append((n.name, ex + 0.5, ey + 0.5, n.dir,
-                                     "in" if head else "out"))
+                drawn[nname].append((n.name, ex, ey, n.dir, "in" if head else "out"))
             else:
-                drawn[nname] += [(belt, px + 0.5, py + 0.5, n.dir, None) for px, py in path]
-            side = "w" if x < frame[0] else "e" if x >= frame[2] else "n" if y < frame[1] \
+                drawn[nname] += [(belt, px, py, n.dir, None) for px, py in path]
+            side = "w" if x < frame[0] else "e" if x > frame[2] else "n" if y < frame[1] \
                 else "s"
             ix, iy = x - dx, y - dy                         # the tile just inside
             pos = (iy - frame[1]) if side in "we" else (ix - frame[0])
@@ -344,7 +378,7 @@ def module_rung(rows, w, furnace_recipe, gdir, size):
         return None
 
     pinfo = {}
-    lg = lanes.build(g, CAT)
+    lg = lanes.build(g, CAT)           # the walker's own graph (the router's form): no layout
 
     def dnp_ends(pn):
         """The outside of port ``pn``: a DNP chest past it as the end the language can name (a
@@ -463,7 +497,7 @@ def module_rung(rows, w, furnace_recipe, gdir, size):
         held[hkey] = [_entity(w, c, hnet.replace("|", "+") if c in hands else hnet, i)
                       for i, c in enumerate(mine)]
         for j, (dn, x, y, d, ug) in enumerate(drawn.get(nname, ())):
-            held[hkey].append(fkp.Entity(
+            held[hkey].append(MAIN.entity(
                 f"~{hkey}/d{j}", dn, x, y, d, dict({"net": hnet}, **({"ug": ug} if ug else {}))))
         if drawn.get(nname):
             notes.append(f"{nname}: drew {len(drawn[nname])} carriers in to reach the frame")
@@ -484,14 +518,12 @@ def module_rung(rows, w, furnace_recipe, gdir, size):
     # kind here: turrets, heating towers, fluid machines the catalog can't plumb) as one Literal
     rest = [e for key, e in w.ents.items() if key not in inst and key not in used]
     if rest:
-        x0 = min(math.floor(e.row["box"][0] + 0.01) for e in rest)
-        y0 = min(math.floor(e.row["box"][1] + 0.01) for e in rest)
+        x0 = min(_low(e)[0] for e in rest)
+        y0 = min(_low(e)[1] for e in rest)
         lrows = []
         for e in rest:
-            row = {"name": e.name, "x": _num(e.x - x0), "y": _num(e.y - y0), "direction": e.dir}
-            if e.attrs.get("ug"):
-                row["ug"] = e.attrs["ug"]
-            lrows.append(row)
+            (ex, ey), d = _cell(e)
+            lrows.append(_file_row(e.name, (ex - x0, ey - y0), d, e.attrs.get("ug")))
         with open(os.path.join(gdir, "rest.json"), "w", encoding="utf-8") as fh:
             json.dump({"entities": lrows}, fh)
         body.append(f'  rest = Literal<file="rest.json"> @({x0 - MARGIN}, {y0 - MARGIN})')
@@ -527,14 +559,12 @@ def _edge_lit(w, key, name, gdir, lines, edge, head, notes):
         notes.append(f"{name}: the edge {g.nodes[key].kind} {key} can't be a named end; the "
                      f"Literal takes {len(chain)} carriers and names {k}")
     ents = [w.ents[c] for c in chain]
-    x0 = min(math.floor(e.row["box"][0] + 0.01) for e in ents)
-    y0 = min(math.floor(e.row["box"][1] + 0.01) for e in ents)
+    x0 = min(_low(e)[0] for e in ents)
+    y0 = min(_low(e)[1] for e in ents)
     rows = []
     for e in ents:
-        row = {"name": e.name, "x": _num(e.x - x0), "y": _num(e.y - y0), "direction": e.dir}
-        if e.attrs.get("ug"):
-            row["ug"] = e.attrs["ug"]
-        rows.append(row)
+        (ex, ey), d = _cell(e)
+        rows.append(_file_row(e.name, (ex - x0, ey - y0), d, e.attrs.get("ug")))
         edge[e.key] = name
     with open(os.path.join(gdir, f"{name}.json"), "w", encoding="utf-8") as fh:
         json.dump({"entities": rows, "names": {"b": len(chain) - 1}}, fh)
@@ -543,11 +573,13 @@ def _edge_lit(w, key, name, gdir, lines, edge, head, notes):
 
 
 def _entity(w, key, net, i, pre="h"):
+    """A walker entity as a carrier of ``net`` in the factory's frame, at its origin cell."""
     e = w.ents[key]
     attrs = {"net": net}
     if e.attrs.get("ug"):
         attrs["ug"] = e.attrs["ug"]
-    return fkp.Entity(f"~{net}/{pre}{i}", e.name, _num(e.x), _num(e.y), e.dir, attrs)
+    (x, y), d = _cell(e)
+    return MAIN.entity(f"~{net}/{pre}{i}", e.name, x, y, d, attrs)
 
 
 # -- build and score ------------------------------------------------------------------------------
@@ -579,31 +611,35 @@ def build(gdir, fk_text, held, seeds, size):
 
 def score(rows, lay, frame=None):
     """{category: {exact, other, missing}} plus extra: the original against the layout (within
-    ``frame`` when one is given: what a module rung lays outside it is its DNP ends)."""
+    ``frame``, a box, when one is given: what a module rung lays outside it is its DNP ends).
+    An entity is (name, x, y, direction, ug), (x, y) its origin cell."""
     want = []
     for r in rows:
         want.append((r["name"], r["x"] + MARGIN, r["y"] + MARGIN, r.get("direction", 0),
                      r.get("ug")))
     got = []
     for e in (lay.entities.values() if lay else ()):
-        if frame and not (frame[0] <= float(e.x) < frame[2] and frame[1] <= float(e.y) < frame[3]):
+        x, y = lay.xy(e)
+        g = (e.name, x, y, int(lay.dir(e) or 0), e.attrs.get("ug"))
+        if frame and not cells.in_box(frame, _middle(g)):
             continue
-        got.append((e.name, float(e.x), float(e.y), int(e.dir or 0), e.attrs.get("ug")))
+        got.append(g)
     tiles = {}
     for g in got:
         for t in _tiles(g):
             tiles[t] = g
     exact_set = set(got)
+    stands = {_stand(g) for g in got}
     res = defaultdict(lambda: defaultdict(int))
     matched = set()
     for wnt in want:
         cat = _cat(wnt[0])
         directional = cat == "carrier"
-        hit = wnt in exact_set or (not directional and any(
-            g[0] == wnt[0] and g[1] == wnt[1] and g[2] == wnt[2] for g in got))
+        # a machine is the same machine on the same cells, whatever way it faces
+        hit = wnt in exact_set or (not directional and _stand(wnt) in stands)
         if hit:
             res[cat]["exact"] += 1
-            matched.add(wnt[:3])
+            matched.add(_stand(wnt))
             continue
         on = {tiles.get(t) for t in _tiles(wnt)} - {None}
         if any(_cat(o[0]) == cat for o in on):
@@ -611,8 +647,9 @@ def score(rows, lay, frame=None):
         else:
             res[cat]["missing"] += 1
     extra = defaultdict(int)
+    wanted = set(want)
     for g in got:
-        if g[:3] not in matched and g not in set(want):
+        if _stand(g) not in matched and g not in wanted:
             extra[_cat(g[0])] += 1
     return res, extra
 
@@ -622,13 +659,37 @@ def _cat(name):
     return "machine" if k in MACHINES else "carrier" if k in CARRIERS else "other"
 
 
-def _tiles(t):
+def _box(t):
+    """The box an entity (name, x, y, direction, ...) covers, its first and last cells."""
     name, x, y, d = t[0], t[1], t[2], t[3]
-    w, h = CAT.size(name) if CAT.has_entity(name) else (1, 1)
-    if d in (4, 12):
-        w, h = h, w
-    return {(math.floor(x - w / 2 + 0.01) + i, math.floor(y - h / 2 + 0.01) + j)
-            for i in range(w) for j in range(h)}
+    return CAT.box(name, (x, y), d) if CAT.has_entity(name) else (x, y, x, y)
+
+
+def _stand(t):
+    """Where an entity stands, whatever way it faces: its name and the box it covers."""
+    return t[0], _box(t)
+
+
+def _tiles(t):
+    return set(cells.box_cells(_box(t)))
+
+
+def _middle(t):
+    """The cell under the middle of an entity (name, x, y, direction, ...), from its doubled
+    centre."""
+    name, x, y, d = t[0], t[1], t[2], t[3]
+    size = CAT.size(name) if CAT.has_entity(name) else (1, 1)
+    cx2, cy2 = cells.centre2((x, y), size, d)
+    return cx2 // 2, cy2 // 2
+
+
+def _span(rows, axis):
+    """The piece's extent along ``axis`` (0: x, 1: y) as the plot is sized from it: the furthest
+    entity middle plus one, rounded up to whole cells (a piece whose last column holds a
+    one-cell entity gets one column more than its box). Worked in doubled whole numbers."""
+    far = max(cells.centre2((r["x"], r["y"]), CAT.size(r["name"]), r["direction"])[axis]
+              for r in rows)
+    return (far + 3) // 2
 
 
 def main(argv=None):
@@ -652,8 +713,7 @@ def main(argv=None):
             r["recipe"] = a.furnace_recipe
     os.makedirs(a.out, exist_ok=True)
     w = walk.infer(as_dump(rows), CAT)
-    size = (max(math.ceil(r["x"] + 1) for r in rows) + 2 * MARGIN,
-            max(math.ceil(r["y"] + 1) for r in rows) + 2 * MARGIN)
+    size = (_span(rows, 0) + 2 * MARGIN, _span(rows, 1) + 2 * MARGIN)
     report = [f"# {post['title']}: {label} ({len(rows)} entities"
               + (f"; not in the catalog, dropped: {', '.join(unknown)}" if unknown else "") + ")",
               f"walker: {walk.summary(w)[0]}",

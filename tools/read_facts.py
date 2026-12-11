@@ -383,7 +383,7 @@ def watts(per_tick):
     """J per tick -> W, rounded to the mW."""
     if per_tick is None:
         return None
-    return clean(round(float(per_tick) * 60, 3))
+    return clean(round(float(per_tick) * 60, 3))                 # scan: a power, not a position
 
 
 def _list(v):
@@ -528,7 +528,7 @@ def build_facts(ents, things, conns, sset, sread):
             row["drop_vector"] = [clean(v) for v in e["drop_vector"]]
         if e.get("pickup"):
             # 4.0.10: an inserter's reach, its pickup position's distance from its centre
-            row["reach"] = int(round(max(abs(v) for v in e["pickup"])))
+            row["reach"] = int(round(max(abs(v) for v in e["pickup"])))   # scan: a reach
         c = cmap.get(name) or {}
         if c.get("enable") and _list(c.get("connectors")):
             # 4.0.10: its control behavior takes ``circuit_enable_disable`` and it has a wire

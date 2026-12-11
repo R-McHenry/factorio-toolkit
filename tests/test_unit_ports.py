@@ -9,7 +9,7 @@ import unittest
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 
-from fkcore import avail, expand, flowcut, lang, rates, route, routed as routedmod  # noqa: E402
+from fkcore import avail, centres, expand, flowcut, lang, rates, route, routed as routedmod  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from fkcore.elaborate import elaborate  # noqa: E402
 
@@ -21,7 +21,7 @@ def build(src, lad=None, name="t"):
     flat = elaborate(f, dict(f.modules), CAT, name)
     lay, _ = expand.expand_factory(flat, CAT)
     kw = {"net_settings": {"": lad}} if lad is not None else {}
-    return flat, route.route_layout(flat, lay, CAT, **kw)
+    return flat, route.route_layout(flat, centres.enter(lay, CAT), CAT, **kw)
 
 
 class _Fresh(unittest.TestCase):

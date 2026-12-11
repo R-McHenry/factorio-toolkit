@@ -28,7 +28,7 @@ import os
 import tempfile
 import unittest
 
-from fkcore import avail, expand, fluid_route, hull, routesettings, lanesearch, lang, ribbons, route
+from fkcore import avail, centres, expand, fluid_route, hull, routesettings, lanesearch, lang, ribbons, route
 from fkcore import steiner
 from fkcore.elaborate import elaborate
 from tests.test_compile_once import CAT, THREE, carriers, placed
@@ -192,7 +192,8 @@ class FramesFileTest(unittest.TestCase):
         def build():
             f = lang.parse(THREE, os.path.join(self.dir, "t.fk"))
             flat = elaborate(f, dict(f.modules), CAT, "t")
-            r = route.route_layout(flat, expand.expand_factory(flat, CAT)[0], CAT, store=store)
+            lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
+            r = route.route_layout(flat, lay, CAT, store=store)
             return r, route.seal_checks(flat, r.layout, CAT), flat
 
         avail.install(supply_of(row("inserter", 60), row("fast-inserter", 0, enabled=False)))

@@ -320,14 +320,16 @@ class PortLanes(unittest.TestCase):
     def setUpClass(cls):
         sys.path.insert(0, os.path.join(ROOT, "tools"))
         import corpus as C
-        from fkcore import lanes as lanesmod
+        from fkcore import centres, lanes as lanesmod
         e = next(x for x in C.entries() if x.name == "chain-pmchain")
         cls.lay = fkp.load(e.path("layout.fkp"))
         cls.flat = C.elaborate(e, CAT, layout=cls.lay)
         cls.table = steps.asks(cls.flat, CAT)
         cls.force = steps.Force(*C.force_hands(e))
-        lg = lanesmod.build(cls.lay, CAT, hand=cls.force.hand, bulk_hand=cls.force.bulk_hand)
-        nodes = steps._end_nodes(cls.flat, cls.lay, CAT, lg, cls.table)
+        # the lane graph and the end nodes are behind the router's door: its layout
+        clay = centres.enter(cls.lay, CAT)
+        lg = lanesmod.build(clay, CAT, hand=cls.force.hand, bulk_hand=cls.force.bulk_hand)
+        nodes = steps._end_nodes(cls.flat, clay, CAT, lg, cls.table)
         live = [r for r in cls.table.rows if r.rate is not None and not CAT.is_fluid(r.item)
                 and (r.net, r.end, r.role, r.item) in nodes]
         cls.lanes = steps._port_lanes(lg, nodes, live)

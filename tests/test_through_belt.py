@@ -15,7 +15,7 @@ from unittest import mock
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
-from fkcore import expand, flowcut, lanejob, lang, route   # noqa: E402
+from fkcore import centres, expand, flowcut, lanejob, lang, route  # noqa: E402
 from fkcore.catalog import Catalog                         # noqa: E402
 from fkcore.elaborate import elaborate                     # noqa: E402
 
@@ -34,7 +34,7 @@ def routed(apart=True):
     if apart not in _ROUTED:
         f = lang.parse(plastic_cell(), "plastic-cell.fk")
         flat = elaborate(f, dict(f.modules), CAT, "plastic-cell")
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         if apart:
             r = route.route_layout(flat, lay, CAT)
         else:

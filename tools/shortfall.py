@@ -70,12 +70,12 @@ def _best(fn, repeat):
 def check_job(job, cat, repeat=3, verbose=False, echo=print):
     """Route one bench job and compare its judges -> {job, whole_ms, units: [{unit, ms,
     classify_ms, rows, same}], differs: [text]}."""
-    from fkcore import expand, lang, rates, route, routed
+    from fkcore import centres, expand, lang, rates, route, routed
     from fkcore.elaborate import elaborate
     f = lang.parse(job.text, f"{job.name}.fk")
     flat = elaborate(f, dict(f.modules), cat, job.name)
     lay, _notes = expand.expand_factory(flat, cat)
-    r = route.route_layout(flat, lay, cat, bounds=job.bounds)
+    r = route.route_layout(flat, centres.enter(lay, cat), cat, bounds=job.bounds)
     lay = r.layout
     model = rates.solve(flat)       # the design's rates: one per netlist, as a caller has it
 

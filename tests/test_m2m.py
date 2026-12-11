@@ -7,7 +7,7 @@ import os
 import sys
 import unittest
 
-from fkcore import expand, fkp, flow, lanephys, lanesearch, lang, m2m, maxflow, route
+from fkcore import centres, expand, flow, lanephys, lanesearch, lang, m2m, maxflow, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -27,7 +27,7 @@ class DefaultTest(unittest.TestCase):
     def test_a_width_above_two_is_a_ribbon(self):
         src = hourglass.source([0.8] * 8, 8).replace("net plates:", "net plates width 4:")
         flat = flat_of(src)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)     # the router's side
         r = route.route_layout(flat, lay, CAT, bounds=(-8, -8, 29, 24))
         self.assertTrue(any(ln.startswith("ribbon") for ln in r.lines))
         self.assertFalse(any(ln.startswith("MAXFLOW") for ln in r.lines))
@@ -150,7 +150,7 @@ class NetTest(unittest.TestCase):
     """``m2m.Net``: a net's carriers by key, with the runs added."""
 
     def test_a_run_laid_keeps_the_keys_that_stand(self):
-        laid = [fkp.Entity(f"~n/b{x}", "transport-belt", x + 0.5, 0.5, 4, {"net": "n"})
+        laid = [centres.Entity(f"~n/b{x}", "transport-belt", x + 0.5, 0.5, 4, {"net": "n"})
                 for x in range(10)]
         cut = lanesearch.Cut(up={("~n/b2", "L")}, down={("~n/b7", "L")})
         net = m2m.Net(CAT, "n", laid)
@@ -194,23 +194,24 @@ class MaxflowTest(unittest.TestCase):
     """fkcore.maxflow on hand-laid nets."""
 
     def lay(self, ents):
+        """(flat, the layout as the router's side holds it, with ``ents`` laid in it)."""
         flat = flat_of("a = Chest<requester, item=iron-plate, rate=2/s> @(0, 0)\n"
                        "b = Chest<requester, item=iron-plate, rate=2/s> @(0, 2)\n"
                        "c = Chest<provider, rate=2/s> @(6, 0)\n"
                        "d = Chest<provider, rate=2/s> @(6, 2)\n"
                        "net n: a, b -> c, d\n")
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         for e in ents:
             lay.add(e)
         return flat, lay
 
     @staticmethod
     def belt(k, x, y, d, name="transport-belt"):
-        return fkp.Entity(f"~n/b{k}", name, x + 0.5, y + 0.5, d, {"net": "n"})
+        return centres.Entity(f"~n/b{k}", name, x + 0.5, y + 0.5, d, {"net": "n"})
 
     @staticmethod
     def ins(k, x, y, d):
-        return fkp.Entity(f"~n/i{k}", "fast-inserter", x + 0.5, y + 0.5, d, {"net": "n"})
+        return centres.Entity(f"~n/i{k}", "fast-inserter", x + 0.5, y + 0.5, d, {"net": "n"})
 
     def test_one_belt_past_every_machine(self):
         # a belt down x=2 then east along y=3 and up x=4: a and b drop on it, c and d take off it

@@ -1,0 +1,3 @@
+# The files that are on cells: tools/cell_scan.py reads this list. One path a line, from the
+# repo root. The basis (cells.py, transform.py) and the router's side are not listed.
+fkcore/fkp.py

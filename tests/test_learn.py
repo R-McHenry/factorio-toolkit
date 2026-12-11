@@ -16,7 +16,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import connect, expand, facts, lang, learn, learned, route
+from fkcore import centres, connect, expand, facts, lang, learn, learned, route
 from fkcore.catalog import DEFAULT_PATH, Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -212,7 +212,7 @@ class MachineTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {"FK_LEARNED": FIXTURE}):
             flat, cat = self.elaborate(LINE)
             lay, _notes = expand.expand_factory(flat, cat)
-            r = route.route_layout(flat, lay, cat)
+            r = route.route_layout(flat, centres.enter(lay, cat), cat)   # the router's side
             rep = connect.connect(r.layout, cat, connect.endpoints(flat),
                                   getattr(flat, "_port_edges", None))
         self.assertEqual(r.failed, {})

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import compose, connect, fkp, flow, look, scene
+from fkcore import compose, connect, fkp, flow, look, scene, steps
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate_file
 
@@ -125,7 +125,7 @@ class FlowTest(unittest.TestCase):
         lay = fkp.load(os.path.join(self.dir, "main.fkp"))
         flat = elaborate_file(os.path.join(self.dir, "main.fk"), CAT)
         self.assertEqual(fkp.invariants(lay, CAT, nets=flat.nets), [])
-        rep = connect.connect(lay, CAT, connect.endpoints(flat))
+        rep = steps.connect_layout(lay, CAT, connect.endpoints(flat))
         self.assertEqual({r.status for r in rep.nets.values()}, {"connected"})
         self.assertEqual((len(rep.nets), rep.leaks), (12, []))
         self.assertIn("power", lay.covers)
@@ -177,7 +177,7 @@ class FlowTest(unittest.TestCase):
         # still fit, so the grid that stands is not re-laid; cover power --fresh lays it anew
         def poles():
             lay = fkp.load(os.path.join(self.dir, "main.fkp"))
-            return {(e.key, e.x, e.y) for e in lay.entities.values() if e.owner == "power"}
+            return {(e.key, *lay.xy(e)) for e in lay.entities.values() if e.owner == "power"}
 
         self.build()
         first = poles()
@@ -374,7 +374,7 @@ class FlowTest(unittest.TestCase):
             self.assertEqual(attrs["gear/m0"].get("read"), "ingredients", parts)
             # the guard's filter is on the hand that feeds the crafter and on no other carrier
             # (which of in's two hands that is, i0 or i1, is the router's naming)
-            feeds = [k for k, _via in connect.graph(lay, CAT).pred.get("gear/m0", ())]
+            feeds = [k for k, _via in steps.connect_layout(lay, CAT).graph.pred.get("gear/m0", ())]
             self.assertEqual(len(feeds), 1, parts)
             self.assertTrue(feeds[0].startswith("~in/i"), feeds)
             self.assertEqual({k: a["filter"] for k, a in attrs.items() if "filter" in a},
@@ -431,11 +431,11 @@ class FlowTest(unittest.TestCase):
 
         class Rep:
             verdicts = [Verdict("unowned", "burner-mining-drill", 1, 1),
-                        Verdict("unowned", "assembling-machine-1", 5.5, 5.5, ghost=True),
-                        Verdict("unowned", "transport-belt", 2.5, 2.5),
-                        Verdict("other-entity", "transport-belt", 9.5, 9.5,
+                        Verdict("unowned", "assembling-machine-1", 5, 5, ghost=True),
+                        Verdict("unowned", "transport-belt", 2, 2),
+                        Verdict("other-entity", "transport-belt", 9, 9,
                                 under=[("stone-furnace", 9, 9, None, False, True)]),
-                        Verdict("ok", "electric-mining-drill", 20.5, 20.5)]
+                        Verdict("ok", "electric-mining-drill", 20, 20)]
         ctx = flow.Ctx(self.dir, self.script, CAT, os.path.join(self.dir, "out"))
         self.assertEqual(flow._machines_taken_up(ctx), [])
         ctx.last_diff = Rep
@@ -448,9 +448,9 @@ class FlowTest(unittest.TestCase):
         from fkcore.sense import Verdict
 
         class Rep:
-            verdicts = [Verdict("ghost", "medium-electric-pole", 63.5, 34.5, "nauvis:bridge/p0"),
+            verdicts = [Verdict("ghost", "medium-electric-pole", 63, 34, "nauvis:bridge/p0"),
                         Verdict("not-placed", "roboport", 100, 100, "nauvis:out/robots/r0"),
-                        Verdict("not-placed", "assembling-machine-1", 130.5, 100.5, "nauvis:out/a/m0"),
+                        Verdict("not-placed", "assembling-machine-1", 130, 100, "nauvis:out/a/m0"),
                         Verdict("ok", "roboport", 57, 52, "nauvis:relay/r0")]
 
         class Link:
@@ -468,7 +468,7 @@ class FlowTest(unittest.TestCase):
         c = flow._unreached(ctx, Link([1, 3]), Rep)
         self.assertEqual(c.code, "UNREACHED")
         self.assertIn("1 of the 3 entities the paste lays", c.msg)
-        self.assertIn("medium-electric-pole 63.5,34.5", c.msg)
+        self.assertIn("medium-electric-pole 63,34", c.msg)
         self.assertIn("1 of them are power-bridge poles", c.msg)
         self.assertIsNone(flow._unreached(ctx, Link([]), Rep))
 
@@ -564,7 +564,7 @@ class FlowTest(unittest.TestCase):
             out = {}
             for e in lay.entities.values():
                 if e.owner.startswith("~"):
-                    out.setdefault(e.owner[1:], set()).add((e.name, e.x, e.y, e.dir))
+                    out.setdefault(e.owner[1:], set()).add((e.name, *lay.xy(e), lay.dir(e)))
             return out
 
         self.build()
@@ -642,7 +642,7 @@ class FlowTest(unittest.TestCase):
         self.assertIn("kept      xin: its carriers are already laid (pinned)", route_txt)
         self.assertIn("2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL", checks_txt)
         lay = fkp.load(os.path.join(small, "shop.fkp"))
-        g = connect.graph(lay, CAT)
+        g = steps.connect_layout(lay, CAT).graph
         self.assertEqual([k for k, _via in g.pred.get("lab/m0", ())], [])  # nothing feeds the lab
         self.assertEqual([k for k, _via in g.pred.get("px/c0", ())], ["~packs/i0"])
 

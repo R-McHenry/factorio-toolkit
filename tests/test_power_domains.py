@@ -208,10 +208,10 @@ class CombinatorTest(unittest.TestCase):
     def test_a_latch_wire_is_no_drift(self):
         rows = [{"n": 1, "name": "decider-combinator", "x": 0.5, "y": 1,
                  "e": {"name": "decider-combinator", "wires": [[1, 1, 1, 3]]}}]
-        got = settings.live({"rows": rows})
-        self.assertEqual(got[("decider-combinator", 0.5, 1.0)][1],
-                         {(1, ("decider-combinator", 0.5, 1.0), 3),
-                          (3, ("decider-combinator", 0.5, 1.0), 1)})
+        got = settings.live({"rows": rows})              # keyed by the origin cell
+        self.assertEqual(got[("decider-combinator", 0, 1)][1],
+                         {(1, ("decider-combinator", 0, 1), 3),
+                          (3, ("decider-combinator", 0, 1), 1)})
 
 
 class DomainTest(unittest.TestCase):
@@ -232,19 +232,21 @@ class DomainTest(unittest.TestCase):
         self.assertNotIn("domain", poles["power/p0"].attrs)
         self.assertIn("cover power-b power pole=medium-electric-pole", fkp.dumps(b.lay))
         # in each other's reach, and still not wired: two networks
-        rows = codec.rows_of(b.lay)
+        rows = codec.rows_of(b.lay, CAT)
         self.assertEqual(codec.pole_wires(rows, CAT), [])
-        self.assertEqual(len(cover.networks(list(b.lay.entities.values()), CAT)), 2)
+        self.assertEqual(len(cover.networks(list(b.lay.entities.values()), CAT, b.lay.node)), 2)
         # no pole reaches the other domain's machines
         for k, e in poles.items():
             mine = "b" if k.startswith("power-b") else "a"
+            pn = cover._pole_node(CAT, e, b.lay.node)
             for m in ("a1", "a2", "b1", "b2"):
                 if m[0] == mine:
                     continue
                 me = b.lay.entities[f"{m}/m0"]
-                self.assertFalse(cover._overlap(cover._rect(fkp.tiles_of(CAT, me)), float(e.x),
-                                                float(e.y), CAT.pole_supply(e.name)), (k, m))
+                self.assertFalse(cover._overlap(cover._box_of(b.lay.cells(CAT, me)), pn.x2,
+                                                pn.y2, CAT.pole_supply(e.name)), (k, m))
         with open(os.path.join(b.dir, "out", "power-domains.json"), encoding="utf-8") as fh:
+            # the game boundary: matched against the poles the game reports, at game positions
             self.assertEqual(json.load(fh), {"domains": {"a": [[3.5, 3.5]], "b": [[7.5, 3.5]]}})
 
     def test_two_plots_domains_of_one_name_stay_apart(self):

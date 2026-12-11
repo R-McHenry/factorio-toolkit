@@ -17,8 +17,7 @@ from fkcore import adopt, alone, apply as applymod, capture, codec, flow, link, 
 from fkcore import surface as surfacemod
 from fkcore.catalog import Catalog
 from tests.test_apply import FakeRcon, fake_snapshot
-from tests.test_fkp import MINI
-from tests.test_sense import AREA, NETS, SURFACE, WATCH, find, live_as_designed, surface
+from tests.test_sense import AREA, MINI, NETS, SURFACE, WATCH, find, live_as_designed, surface
 
 
 def setUpModule():
@@ -36,13 +35,14 @@ def tearDownModule():
 
 
 CAT = Catalog.load()
-#: a captured block standing in the world: an assembler with a chest beside it
+#: a captured block standing in the world: an assembler with a chest beside it (codec rows, the
+#: game's positions: the assembler's origin cell is 11,11 and the chest's 13,10)
 BLOCK = [{"src": None, "name": "assembling-machine-1", "x": 11.5, "y": 11.5, "direction": None,
           "attrs": {"recipe": "iron-gear-wheel"}},
          {"src": None, "name": "iron-chest", "x": 13.5, "y": 10.5, "direction": None, "attrs": {}}]
 
 
-def rec(pid="std", module="std", area=(100, 100, 110, 110), **kw):
+def rec(pid="std", module="std", area=(100, 100, 109, 109), **kw):
     fields = dict(id=pid, surface="nauvis", module=module, origin=[area[0], area[1]],
                   area=list(area), source="paste", count=2)
     fields.update(kw)
@@ -114,17 +114,18 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(placements.unique_id({}, "a b.json", "x", (0, 0)), "a-b.json")
 
     def test_rows_key_is_relative_to_the_origin(self):
-        here = placements.rows_key(BLOCK, (10, 10))
-        moved = [dict(r, x=r["x"] + 50) for r in BLOCK]
+        block = placements.cell_rows(BLOCK, CAT)
+        here = placements.rows_key(block, (10, 10))
+        moved = [dict(r, x=r["x"] + 50) for r in block]
         self.assertEqual(placements.rows_key(moved, (60, 10)), here)
         self.assertNotEqual(placements.rows_key(moved, (10, 10)), here)
         self.assertTrue(here.startswith("rows:"))
 
     def test_resolve_an_area_or_an_id(self):
         placements.put_all(self.game, "nauvis", [rec()])
-        self.assertEqual(placements.resolve(self.game, "1,2,2,3"), (None, (1, 2, 3, 4)))
+        self.assertEqual(placements.resolve(self.game, "1,2,2,3"), (None, (1, 2, 2, 3)))
         r, area = placements.resolve(self.game, "std")
-        self.assertEqual((r.id, area), ("std", (100, 100, 110, 110)))
+        self.assertEqual((r.id, area), ("std", (100, 100, 109, 109)))
         with self.assertRaisesRegex(KeyError, "no placement 'x' \\(placements: std\\)"):
             placements.resolve(self.game, "x")
         self.assertIn("placement std: std at 100,100, area 100,100,109,109, 2 entities (paste)",
@@ -148,7 +149,7 @@ class ApplyRecordsTest(unittest.TestCase):
         self.assertEqual((m.module, m.instance, m.origin, m.rot, m.count, m.tick, m.source),
                          ("gearbox", "mini", [10, 0], 0, 19, 42, "build"))
         self.assertEqual(m.area[:2], [10, 0])                    # the plot's box, grown to its rows
-        self.assertGreaterEqual(m.area[2], 17)
+        self.assertGreaterEqual(m.area[2], 16)                   # its last cell
         self.assertTrue(m.artifact.startswith("rows:"))          # no compile store entry
         self.assertEqual((by["shared"].module, by["shared"].count), ("nauvis", 1))
         # the design's own placements explain nothing in its own diff; another one does
@@ -157,7 +158,7 @@ class ApplyRecordsTest(unittest.TestCase):
 
     def test_the_apply_reports_its_rows_and_tick_and_a_rebuild_replaces(self):
         rows = applymod.scope_rows(self.s, keys=["nauvis:mini/"])
-        want = [(r["name"], float(r["x"]), float(r["y"])) for r in rows]
+        want = [(r["name"], float(r["x"]), float(r["y"]), r["direction"]) for r in rows]
         for _ in range(2):
             r = FakeRcon(want)
             with mock.patch.object(link, "snapshot", fake_snapshot(want)):
@@ -226,8 +227,9 @@ class PasteTest(unittest.TestCase):
         self.assertEqual(rows[0]["attrs"]["recipe"], "iron-gear-wheel")
         self.assertEqual(rows[0]["src"], "std/assembling-machine-10")
         turned = placements.paste_rows(self.file, "std", CAT, (0, 0), 1)
-        # (11.5, 11.5) a quarter turn clockwise about the origin is (-11.5, 11.5)
-        self.assertEqual([(r["x"], r["y"]) for r in turned], [(-11.5, 11.5), (-10.5, 13.5)])
+        # cell (11, 11) a quarter turn clockwise about cell (0, 0) is (-11, 11) (SPEC G9), the
+        # assembler's game position (-10.5, 11.5); the chest's cell (13, 10) is (-10, 13)
+        self.assertEqual([(r["x"], r["y"]) for r in turned], [(-10.5, 11.5), (-9.5, 13.5)])
 
     def cli(self, argv, world, lk=None):
         from tests.test_paste import PasteWorld  # noqa: F401  (the world's fake)
@@ -290,9 +292,9 @@ class MismatchTest(unittest.TestCase):
 
     def test_a_placement_on_a_design_tile_is_the_owner(self):
         live = copy.deepcopy(live_as_designed(self.s))
-        live["things"].remove(find(live, "transport-belt", 10.5, 0.5))
-        live["things"].append(scene.thing(name="iron-chest", type="container", x=10.5, y=0.5))
-        std = rec(area=(10, 0, 12, 2))
+        live["things"].remove(find(live, "transport-belt", 10, 0))
+        live["things"].append(scene.thing(name="iron-chest", type="container", x=10, y=0))
+        std = rec(area=(10, 0, 11, 1))
         rep = self.run_sense(live, [std])
         (c,) = sense.conflicts(rep)
         self.assertEqual((c.key, c.stands, c.owner),
@@ -303,8 +305,8 @@ class MismatchTest(unittest.TestCase):
 
     def test_inside_another_placement_is_placed_not_a_foreign_change(self):
         live = copy.deepcopy(live_as_designed(self.s))
-        live["things"].append(scene.thing(name="iron-chest", type="container", x=45.5, y=2.5))
-        rep = self.run_sense(live, [rec(area=(44, 0, 48, 6))])
+        live["things"].append(scene.thing(name="iron-chest", type="container", x=45, y=2))
+        rep = self.run_sense(live, [rec(area=(44, 0, 47, 5))])
         v = next(v for v in rep.verdicts if v.name == "iron-chest")
         self.assertEqual((v.verdict, v.key), ("placed", "nauvis:placement/std"))
         self.assertIn("inside placement std (std), not this design's: fk look std", v.detail)
@@ -314,14 +316,14 @@ class MismatchTest(unittest.TestCase):
 
     def test_mating_is_ok_and_the_toolkits_own_still_upgrades(self):
         live = copy.deepcopy(live_as_designed(self.s))
-        rep = self.run_sense(live, [rec(area=(8, -2, 20, 10))])       # a placement over the plot
+        rep = self.run_sense(live, [rec(area=(8, -2, 19, 9))])        # a placement over the plot
         self.assertEqual(rep.counts(), {"ok": 20})
         self.assertEqual(sense.conflicts(rep), [])
         # the toolkit's own on a design tile (the own record has it) goes up or fresh, no mismatch
-        live["things"].remove(find(live, "transport-belt", 10.5, 0.5))
-        live["things"].append(scene.thing(name="iron-chest", type="container", x=10.5, y=0.5))
-        mine = {own.at("iron-chest", 10.5, 0.5): own.Row("nauvis:mini/old/c0", "iron-chest",
-                                                           10.5, 0.5, None, None)}
+        live["things"].remove(find(live, "transport-belt", 10, 0))
+        live["things"].append(scene.thing(name="iron-chest", type="container", x=10, y=0))
+        mine = {own.at("iron-chest", 10, 0): own.Row("nauvis:mini/old/c0", "iron-chest",
+                                                     10, 0, None, None)}
         rep = self.run_sense(live, [], mine)
         self.assertEqual(sense.conflicts(rep), [])
         self.assertEqual(rep.counts().get("other-entity"), 1)
@@ -330,10 +332,10 @@ class MismatchTest(unittest.TestCase):
         """exp10: what a placement's paste wrote into the own record (key nauvis:paste/ID/...)
         is as that placement pasted it, not dropped from the design."""
         live = copy.deepcopy(live_as_designed(self.s))
-        live["things"].append(scene.thing(name="iron-chest", type="container", x=45.5, y=2.5))
-        mine = {own.at("iron-chest", 45.5, 2.5): own.Row("nauvis:paste/std/std/c0", "iron-chest",
-                                                         45.5, 2.5, None, None)}
-        rep = self.run_sense(live, [rec(area=(44, 0, 48, 6))], mine)
+        live["things"].append(scene.thing(name="iron-chest", type="container", x=45, y=2))
+        mine = {own.at("iron-chest", 45, 2): own.Row("nauvis:paste/std/std/c0", "iron-chest",
+                                                     45, 2, None, None)}
+        rep = self.run_sense(live, [rec(area=(44, 0, 47, 5))], mine)
         v = next(v for v in rep.verdicts if v.name == "iron-chest")
         self.assertEqual((v.verdict, v.key, v.detail),
                          ("ok", "nauvis:paste/std/std/c0", "as placement std pasted it"))
@@ -345,14 +347,14 @@ class MismatchTest(unittest.TestCase):
 
     def test_a_build_keeps_other_placements_rows(self):
         """exp10: the rows another placement pasted are not the design's to drop."""
-        mine = {own.at("iron-chest", 45.5, 2.5): own.Row("nauvis:paste/std/std/c0", "iron-chest",
-                                                         45.5, 2.5, None, None),
-                own.at("iron-chest", 46.5, 2.5): own.Row("nauvis:paste/gone/c0", "iron-chest",
-                                                         46.5, 2.5, None, None),
-                own.at("iron-chest", 47.5, 2.5): own.Row("nauvis:mini/x/c0", "iron-chest",
-                                                         47.5, 2.5, None, None)}
-        self.assertEqual(applymod._pasted_rows(mine, [rec(area=(44, 0, 48, 6))], "nauvis"),
-                         {own.at("iron-chest", 45.5, 2.5)})
+        mine = {own.at("iron-chest", 45, 2): own.Row("nauvis:paste/std/std/c0", "iron-chest",
+                                                     45, 2, None, None),
+                own.at("iron-chest", 46, 2): own.Row("nauvis:paste/gone/c0", "iron-chest",
+                                                     46, 2, None, None),
+                own.at("iron-chest", 47, 2): own.Row("nauvis:mini/x/c0", "iron-chest",
+                                                     47, 2, None, None)}
+        self.assertEqual(applymod._pasted_rows(mine, [rec(area=(44, 0, 47, 5))], "nauvis"),
+                         {own.at("iron-chest", 45, 2)})
         self.assertEqual(applymod._pasted_rows(mine, [], "nauvis"), set())
 
     def test_the_planner_records(self):
@@ -369,11 +371,11 @@ class MismatchTest(unittest.TestCase):
 
     def test_the_apply_refuses_the_tile_and_pastes_the_rest(self):
         live = copy.deepcopy(live_as_designed(self.s))
-        live["things"].remove(find(live, "transport-belt", 10.5, 0.5))
-        live["things"].append(scene.thing(name="iron-chest", type="container", x=10.5, y=0.5))
-        std = rec(area=(10, 0, 12, 2))
+        live["things"].remove(find(live, "transport-belt", 10, 0))
+        live["things"].append(scene.thing(name="iron-chest", type="container", x=10, y=0))
+        std = rec(area=(10, 0, 11, 1))
         rows = applymod.scope_rows(self.s, keys=["nauvis:mini/"])
-        things = [(r["name"], float(r["x"]), float(r["y"])) for r in rows]
+        things = [(r["name"], float(r["x"]), float(r["y"]), r["direction"]) for r in rows]
         r = FakeRcon(things)
         with mock.patch.object(link, "snapshot", fake_snapshot(things)), \
                 mock.patch.object(applymod.scene, "from_capture", return_value=live), \
@@ -417,10 +419,14 @@ class GameBase(unittest.TestCase):
             return fh.read()
 
     def snap(self, live):
-        """``link.snapshot`` answering with ``live`` (a scene) as a capture dump."""
+        """``link.snapshot`` answering with ``live`` (a scene) as a capture dump: each thing at
+        its game position (``CAT.centre_of`` of its cell)."""
+        def at(t):
+            return CAT.centre_of(t["name"], (t["x"], t["y"]), t["direction"])
+
         def fake(r, surface_name, area, tag="snap", keep=True):
             return {"tick": live.get("tick"), "area": list(area), "things": [
-                {"n": t["name"], "t": t["type"], "x": t["x"], "y": t["y"], "d": t["direction"],
+                {"n": t["name"], "t": t["type"], "x": at(t)[0], "y": at(t)[1], "d": t["direction"],
                  "g": t["ghost"], "dc": t["decon"], "force": t["force"], "rc": t["recipe"],
                  "lu": t["last_user"], "ug": t["ug"], "it": t["items"],
                  "box": [min(a for a, _b in t["tiles"]) + 0.1, min(b for _a, b in t["tiles"]) + 0.1,
@@ -434,7 +440,7 @@ class RegisterTest(GameBase):
 
     def test_register_a_factory_records_and_owns_what_stands(self):
         live = copy.deepcopy(live_as_designed(self.s))
-        live["things"].append(scene.thing(name="wooden-chest", type="container", x=12.5, y=4.5))
+        live["things"].append(scene.thing(name="wooden-chest", type="container", x=12, y=4))
         with mock.patch.object(link, "snapshot", self.snap(live)):
             code, out = run_cli(["register", self.game, "8,-2,19,9", "mini"])
         self.assertEqual(code, 0, out)
@@ -446,24 +452,24 @@ class RegisterTest(GameBase):
         self.assertEqual((got.module, got.instance, got.origin, got.source, got.count),
                          ("mini", "mini", [10, 0], "register", 20))
         mine = own.load(self.game, "nauvis")
-        self.assertEqual(mine[own.at("wooden-chest", 12.5, 4.5)].key,
+        self.assertEqual(mine[own.at("wooden-chest", 12, 4)].key,
                          "nauvis:mini/registered/wooden-chest0")
-        self.assertEqual(mine[own.at("transport-belt", 10.5, 0.5)].key, "nauvis:mini/~iron/b0")
+        self.assertEqual(mine[own.at("transport-belt", 10, 0)].key, "nauvis:mini/~iron/b0")
         # the differences, as a diff says them: the chest is the toolkit's own now, dropped
         self.assertIn("differences against the design", out)
-        self.assertIn("unowned  wooden-chest 12.5,4.5 nauvis:mini/registered/wooden-chest0: the "
+        self.assertIn("unowned  wooden-chest 12,4 nauvis:mini/registered/wooden-chest0: the "
                       "toolkit's own, dropped from the design", out)
 
     def test_register_as_a_name_is_a_placement_only(self):
         live = copy.deepcopy(live_as_designed(self.s))
-        live["things"].append(scene.thing(name="wooden-chest", type="container", x=45.5, y=2.5))
+        live["things"].append(scene.thing(name="wooden-chest", type="container", x=45, y=2))
         with mock.patch.object(link, "snapshot", self.snap(live)):
             code, out = run_cli(["register", self.game, "44,0,47,5", "--as", "box"])
         self.assertEqual(code, 0, out)
         self.assertIn("recorded as box (no factory of this surface places it: a placement only)", out)
         self.assertIsNone(own.load(self.game, "nauvis"))
         got = placements.load(self.game, "nauvis")["box"]
-        self.assertEqual((got.module, got.instance, got.area), ("box", None, [44, 0, 48, 6]))
+        self.assertEqual((got.module, got.instance, got.area), ("box", None, [44, 0, 47, 5]))
         code, out = run_cli(["register", self.game, "44,0,47,5"])
         self.assertEqual(code, 2)
 
@@ -473,17 +479,17 @@ class LookDiffByIdTest(GameBase):
 
     def setUp(self):
         super().setUp()
-        placements.put_all(self.game, "nauvis", [rec("std", area=(44, 0, 48, 6))])
+        placements.put_all(self.game, "nauvis", [rec("std", area=(44, 0, 47, 5))])
 
     def test_diff_by_id_is_headed_by_the_placement(self):
         live = copy.deepcopy(live_as_designed(self.s))
-        live["things"].append(scene.thing(name="wooden-chest", type="container", x=45.5, y=2.5))
+        live["things"].append(scene.thing(name="wooden-chest", type="container", x=45, y=2))
         with mock.patch.object(link, "snapshot", self.snap(live)):
             code, out = run_cli(["diff", self.game, "std"])
         self.assertEqual(code, 0, out)
         self.assertTrue(out.startswith("placement std: std at 44,0, area 44,0,47,5, 2 entities (paste)\n"
                                        "sense area 44,0,47,5 tick 4200000: placed 1\n"), out)
-        self.assertIn("placed   wooden-chest 45.5,2.5 nauvis:placement/std: inside placement std", out)
+        self.assertIn("placed   wooden-chest 45,2 nauvis:placement/std: inside placement std", out)
         with self.assertRaisesRegex(SystemExit, "no placement 'nope' \\(placements: std\\)"):
             run_cli(["diff", self.game, "nope"])
 
@@ -497,7 +503,7 @@ class LookDiffByIdTest(GameBase):
             return lk
         with mock.patch.object(look, "run", side_effect=fake_run):
             code, out = run_cli(["look", self.game, "--source", "world", "--area", "std"])
-        self.assertEqual((code, seen["area"]), (0, (44, 0, 48, 6)))
+        self.assertEqual((code, seen["area"]), (0, (44, 0, 47, 5)))
         self.assertTrue(out.startswith("placement std: std at 44,0"), out)
 
 
@@ -512,7 +518,7 @@ class CaptureFromTest(GameBase):
             code, out = run_cli(["capture", self.game, "--from", "10,10,15,13", "--into",
                                  "captured/std.json"])
         self.assertEqual(code, 0, out)
-        self.assertEqual(fg.call_args.args[1:], ("nauvis", "player", (10, 10, 16, 14)))
+        self.assertEqual(fg.call_args.args[1:], ("nauvis", "player", (10, 10, 15, 13)))
         data = json.loads(self.read(os.path.join("captured", "std.json")))
         self.assertEqual(data["anchor"], [10, 10])
         self.assertEqual([(e["name"], e["wx"], e["wy"], e["bx"], e["by"]) for e in data["entities"]],
@@ -523,7 +529,7 @@ class CaptureFromTest(GameBase):
         self.assertIn("    net out: std.asm1 -> <your new instance>", out)
         self.assertIn("on a plot at X,Y: @(10 - X, 10 - Y)", out)
         # by placement id: the anchor is the placement's origin
-        placements.put_all(self.game, "nauvis", [rec("std", area=(10, 10, 16, 14), origin=[10, 10])])
+        placements.put_all(self.game, "nauvis", [rec("std", area=(10, 10, 15, 13), origin=[10, 10])])
         with mock.patch.object(capture, "from_game", return_value=got):
             code, out = run_cli(["capture", self.game, "--from", "std"])
         self.assertEqual(code, 0, out)
@@ -543,11 +549,14 @@ class MateRoundTripTest(unittest.TestCase):
         self.write("nauvis.build.fkb", "read_surface    nauvis\nread_terrain    none\nelaborate\n"
                    "size\nplace           --keep pinned\nroute           --only stale\n"
                    "floorplan\nwrite_layout\napply           --scope all\ndiff --scope all\n")
-        # the standing block, built in the world (by hand, say)
-        self.standing = [scene.thing(name=r["name"], type=CAT.kind(r["name"]), x=r["x"], y=r["y"],
-                                     tiles=[list(t) for t in CAT.tiles(r["name"], r["x"], r["y"], 0)],
-                                     recipe=r["attrs"].get("recipe"), force="player")
-                         for r in BLOCK]
+        # the standing block, built in the world (by hand, say), at its cells
+        self.standing = []
+        for r in BLOCK:
+            cell = CAT.origin_of(r["name"], r["x"], r["y"], 0)
+            self.standing.append(scene.thing(
+                name=r["name"], type=CAT.kind(r["name"]), x=cell[0], y=cell[1],
+                tiles=[list(t) for t in sorted(CAT.cells(r["name"], cell, 0))],
+                recipe=r["attrs"].get("recipe"), force="player"))
         self.pasted = []
 
     def write(self, name, text):
@@ -556,7 +565,9 @@ class MateRoundTripTest(unittest.TestCase):
 
     def snapshot(self, r, surface_name, area, tag="snap", keep=True):
         """What stands: the block, plus a ghost of every row pasted so far."""
-        things = [{"n": t["name"], "t": t["type"], "x": t["x"], "y": t["y"], "d": 0, "g": False,
+        things = [{"n": t["name"], "t": t["type"],
+                   "x": CAT.centre_of(t["name"], (t["x"], t["y"]), 0)[0],
+                   "y": CAT.centre_of(t["name"], (t["x"], t["y"]), 0)[1], "d": 0, "g": False,
                    "force": "player", "rc": t["recipe"],
                    "box": [min(a for a, _b in t["tiles"]) + 0.1, min(b for _a, b in t["tiles"]) + 0.1,
                            max(a for a, _b in t["tiles"]) + 0.9, max(b for _a, b in t["tiles"]) + 0.9]}
@@ -565,7 +576,9 @@ class MateRoundTripTest(unittest.TestCase):
         for row in self.pasted:
             if (row["name"], float(row["x"]), float(row["y"])) in built:
                 continue
-            tiles = CAT.tiles(row["name"], float(row["x"]), float(row["y"]), row["direction"] or 0)
+            d = row["direction"] or 0
+            tiles = CAT.cells(row["name"], CAT.origin_of(row["name"], float(row["x"]),
+                                                          float(row["y"]), d), d)
             things.append({"n": row["name"], "t": CAT.kind(row["name"]), "x": float(row["x"]),
                            "y": float(row["y"]), "d": row["direction"] or 0, "g": True,
                            "force": "player",
@@ -629,7 +642,7 @@ class AdoptProposalTest(GameBase):
     """fk adopt PLACEMENT|AREA: a changed setting becomes a proposed set line."""
 
     def drift(self, key, name, fields):
-        return settings.Drift(key, name, 11.5, 3.5, "Rory_618", "x", "y", fields=fields)
+        return settings.Drift(key, name, 11, 3, "Rory_618", "x", "y", fields=fields)
 
     def test_propose_set_lines_and_notes(self):
         modules = {"mini": "mini"}
@@ -659,9 +672,9 @@ class AdoptProposalTest(GameBase):
             'set gears.out: cb.circuit_condition={"constant":5}    # fk adopt'])
 
     def test_the_command_prints_the_diff_and_writes_on_request(self):
-        placements.put_all(self.game, "nauvis", [rec("mini", module="mini", area=(8, -2, 20, 10),
+        placements.put_all(self.game, "nauvis", [rec("mini", module="mini", area=(8, -2, 19, 9),
                                                       origin=[10, 0], source="build")])
-        rep = sense.SenseReport([8, -2, 20, 10], 1, [], [], [], [], [], {})
+        rep = sense.SenseReport([8, -2, 19, 9], 1, [], [], [], [], [], {})
         rep.settings = [self.drift("nauvis:mini/gears/m0", "assembling-machine-1", {"bar": 4})]
         with mock.patch.object(applymod, "diff", return_value=rep):
             code, out = run_cli(["adopt", self.game, "mini"])
@@ -679,17 +692,17 @@ class AdoptProposalTest(GameBase):
     def test_a_foreign_carrier_is_v1_adoption_and_a_machine_needs_a_literal_patch(self):
         live = copy.deepcopy(live_as_designed(self.s))
         # a belt next to the iron belt row (a fix), and a chest in the plot
-        live["things"] += [scene.thing(name="transport-belt", type="transport-belt", x=10.5,
-                                       y=1.5, direction=4, last_user="Rory_618"),
-                           scene.thing(name="wooden-chest", type="container", x=15.5, y=4.5)]
-        rep = sense.sense(self.s, live, CAT, [8, -2, 20, 10], WATCH)
+        live["things"] += [scene.thing(name="transport-belt", type="transport-belt", x=10,
+                                       y=1, direction=4, last_user="Rory_618"),
+                           scene.thing(name="wooden-chest", type="container", x=15, y=4)]
+        rep = sense.sense(self.s, live, CAT, [8, -2, 19, 9], WATCH)
         with mock.patch.object(applymod, "diff", return_value=rep):
             code, out = run_cli(["adopt", self.game, "8,-2,19,9"])
         self.assertEqual(code, 0, out)
         self.assertIn("2 things stand here that the design does not have", out)
-        self.assertIn("transport-belt at 10.5,1.5 (hand edit by Rory_618): a carrier next to net "
-                      "mini/iron: fk adopt 10.5,1.5 --into mini/iron", out)
-        self.assertIn("wooden-chest at 15.5,4.5 (unknown): needs a Literal patch: fk capture "
+        self.assertIn("transport-belt at 10,1 (hand edit by Rory_618): a carrier next to net "
+                      "mini/iron: fk adopt 10,1 --into mini/iron", out)
+        self.assertIn("wooden-chest at 15,4 (unknown): needs a Literal patch: fk capture "
                       "--from 8,-2,19,9 --into captured/patch.json", out)
 
 

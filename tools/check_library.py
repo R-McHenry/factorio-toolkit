@@ -38,7 +38,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 
-from fkcore import lab, rates, standin  # noqa: E402
+from fkcore import cells, lab, link, rates, standin  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from fkcore.elaborate import elaborate_file  # noqa: E402
 from laptop_server import LaptopServer, _run_to  # noqa: E402
@@ -67,14 +67,22 @@ def _game(names):
 
 
 def _box(game, name):
+    """The box a design's reads cover, its first and last cells."""
     x, y, w, h = lab.slots(game)[name]
-    return x - 2, y - 2, x + 100, y + 100
+    return x - 2, y - 2, x + 99, y + 99
+
+
+def _at(row):
+    """The cell under a read entity's game position: which entity a row is, from one read to
+    the next."""
+    return cells.cell_of(row["x"], row["y"])
 
 
 def lua_read(box):
     """{tick, crafters: [{n, r, pf, st, x, y}], chests: {name: {item: n}}, belt: {item: n},
-    labs: [{x, y, st}]} of what stands in box."""
-    x0, y0, x1, y1 = box
+    labs: [{x, y, st}]} of what stands in box (its first and last cells); x, y are the game's
+    positions."""
+    x0, y0, x1, y1 = link.game_area(box)
     return f"""
 local s = game.get_surface('lab')
 local area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}
@@ -124,7 +132,7 @@ def _read(r, box):
 
 
 def _clear(box, names=("passive-provider-chest",)):
-    x0, y0, x1, y1 = box
+    x0, y0, x1, y1 = link.game_area(box)
     ns = ", ".join(f"'{n}'" for n in names)
     return (f"local s = game.get_surface('lab') for _, c in pairs(s.find_entities_filtered"
             f"{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, name = {{{ns}}}}}) do "
@@ -135,7 +143,7 @@ def _made(a, b):
     """Crafts finished between two reads, per recipe (a crafter matched by its position)."""
     out = {}
     for c in b["crafters"]:
-        c0 = next((x for x in a["crafters"] if (x["x"], x["y"]) == (c["x"], c["y"])), None)
+        c0 = next((x for x in a["crafters"] if _at(x) == _at(c)), None)
         if c0 is not None:
             out[c["r"]] = out.get(c["r"], 0) + c["pf"] - c0["pf"]
     return out
@@ -265,7 +273,7 @@ def check_labs(seconds=60):
                 r.lua("game.forces.lab.research_progress = 0 rcon.print(1)")
                 for n in names:
                     for l in _read(r, boxes[n])["labs"]:
-                        key = (l["x"], l["y"])
+                        key = _at(l)
                         share[n][key] = share[n].get(key, 0) + (1 if l["st"] == 1 else 0)
                 samples += 1
                 time.sleep(0.5)
@@ -300,7 +308,7 @@ def check_acid(minutes=5):
                                amount=200000)
             ok = _build(r, game, names, out)
             for n in names:
-                x0, y0, x1, y1 = _box(game, n)
+                x0, y0, x1, y1 = link.game_area(_box(game, n))
                 got = r.lua(f"local n = 0 for _, e in pairs(game.get_surface('lab')."
                             f"find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, "
                             "name = 'infinity-pipe'}) do e.set_infinity_pipe_filter{name = "

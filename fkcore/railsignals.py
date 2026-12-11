@@ -17,10 +17,15 @@ and signals it: a chain signal at every junction's entrance (so inside an inters
 only chain signals), and a rail signal at the first joint of every segment at least ``long``
 tiles long (the exit onto it), where a whole train fits. A signal on a tile a rail takes moves to
 the joint's alternative spot, or is left out (reported).
-"""
-import math
 
-from . import railtiles
+**Records and rail geometry.** Rails are not covered by the spec's cells: a rail piece's record
+cell is its game position (whole numbers), so ``pieces`` are the rails' records as they stand,
+and the joints, ends and signal spots below (``RAIL_ENDS``) stay in the game's positions. The
+other entities are records like any other: a stop comes in as its origin cell and direction
+(SPEC G11) and is taken to its game position (``Catalog.centre_of``), and a signal goes out as
+its origin cell (``Catalog.origin_of``).
+"""
+from . import cells, railtiles
 
 #: 2.1.32: measured on the lab (2.1.24): each rail piece facing d (as the game stores it), its two
 #: ends relative to its position: ((x, y, outward direction), out signal, in signal, alternative
@@ -80,7 +85,9 @@ def piece_ends(name, x, y, d):
 
 
 class Network:
-    """A one-way rail network: ``pieces`` [(name, x, y, d)], ``stops`` [(x, y, d)]."""
+    """A one-way rail network: ``pieces`` [(name, x, y, d)], the rails' records (their game
+    positions); ``stops`` [(x, y, d)], the train stops' game positions (:func:`plan` takes their
+    records)."""
 
     def __init__(self, pieces, stops=()):
         self.pieces = [p for p in pieces if p[0] in RAILS]
@@ -146,6 +153,7 @@ class Network:
         return len(ins) > 1 or len(outs) > 1
 
     def length(self, i):
+        import math
         (a, *_r), (b, *_s) = self.ends[i]
         return math.hypot(a[0] - b[0], a[1] - b[1])
 
@@ -221,8 +229,10 @@ class Network:
         return []
 
 
-def plan(pieces, stops=(), long=42.0, taken=None, gap=8.0, pitch=25.0):
-    """-> (signals [{name, x, y, d}], notes). Every segment between two junctions gets two
+def plan(pieces, stops=(), long=42.0, taken=None, gap=8.0, pitch=25.0, cat=None):
+    """-> (signals [{name, x, y, d}], notes): each signal's record, its origin cell (x, y) and
+    direction. ``pieces``: the rails' records (name, x, y, d); ``stops``: the train stops'
+    records (x, y, d), origin cells; ``cat``: the catalog (None: the default). Every segment between two junctions gets two
     signals, outside both intersections: an exit signal just past the last piece of the
     intersection it leaves (a rail signal when a train fits between it and the next, else a chain
     signal) and a chain signal just before the first piece of the intersection it enters. An
@@ -234,7 +244,11 @@ def plan(pieces, stops=(), long=42.0, taken=None, gap=8.0, pitch=25.0):
     segment, away from the junction. Past its exit signal a segment is cut into blocks of at
     least ``pitch`` tiles by rail signals (a 1-2 train and a little), so as many trains as fit
     can stand on it."""
-    net = Network(pieces, stops)
+    if cat is None:
+        from .catalog import Catalog
+        cat = Catalog.load()
+    at = [cat.centre_of("train-stop", (x, y), d) + (d,) for x, y, d in stops]
+    net = Network(pieces, at)
     notes = []
     taken = set(taken or ())
     railed = {}                                # tile -> the pieces on it
@@ -254,8 +268,9 @@ def plan(pieces, stops=(), long=42.0, taken=None, gap=8.0, pitch=25.0):
 
     def put(j, name, share=False):
         for x, y, d in net.signal_spots(j):
-            t = (math.floor(x), math.floor(y))
-            if share and t in used and any(s["x"] == x and s["y"] == y and s["d"] == d for s in signals):
+            t = cells.cell_of(x, y)            # the tile under the spot
+            if share and t in used and any((s["x"], s["y"], s["d"]) == (x, y, d)
+                                           for s in signals):
                 return True                    # the same spot (two branches into one merge)
             if t not in taken and t not in used and t not in railed:
                 used.add(t)
@@ -326,6 +341,11 @@ def plan(pieces, stops=(), long=42.0, taken=None, gap=8.0, pitch=25.0):
                 if put(joints[xt + i], "rail-signal"):
                     middles += 1
                     last = along[i]
+    # each signal's record: the origin cell of its game position (the boundary, G7). A signal
+    # is one cell whatever way it faces (a diagonal too), so its origin is the cell under it
+    signals = [dict(s, x=c[0], y=c[1]) for s in signals
+               for c in (cells.cell_of(s["x"], s["y"]) if cat.size(s["name"]) == (1, 1)
+                         else cat.origin_of(s["name"], s["x"], s["y"], s["d"]),)]
     chains = sum(1 for s in signals if s["name"] == "rail-chain-signal")
     notes.append(f"{len(segs)} segments, {sum(1 for s in segs if s[3] >= long)} of them "
                  f"{long:g}+ tiles; {chains} chain signals, {len(signals) - chains} rail signals"

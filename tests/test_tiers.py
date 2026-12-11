@@ -3,7 +3,7 @@ maximize and only yellow, with budgets, from the flow solver's required flows.""
 import unittest
 from dataclasses import replace
 
-from fkcore import connect, expand, fkp, lanes, lang, route, routed, tiers
+from fkcore import centres, connect, expand, fkp, lanes, lang, route, routed, tiers
 from fkcore import throughput as tp
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
@@ -13,7 +13,8 @@ ORE = "iron-ore"
 
 
 def L(rows):
-    return fkp.loads("fkp 1 factory t\n" + "\n".join(rows))
+    """A layout from ``e`` lines (origin cells), as the router holds it (game centres)."""
+    return centres.enter(fkp.loads("fkp 2 factory t\n" + "\n".join(rows)), CAT)
 
 
 def miner_line(red=()):
@@ -22,15 +23,15 @@ def miner_line(red=()):
     demand)."""
     rows, supply, demand = [], {}, {}
     for k in range(18):
-        rows.append(f"e d/m{k} electric-mining-drill {3 * k + 1.5},1.5 S")
+        rows.append(f"e d/m{k} electric-mining-drill {3 * k + 1},1 S")
         supply[(f"d/m{k}", "")] = {ORE: 0.5}
     for k in range(29):
         x = 54 + 2 * k
-        rows += [f"e f/i{k} fast-inserter {x}.5,4.5 N net=ore", f"e f/m{k} stone-furnace {x + 1},6"]
+        rows += [f"e f/i{k} fast-inserter {x},4 N net=ore", f"e f/m{k} stone-furnace {x + 1},6"]
         demand[(f"f/m{k}", "")] = {ORE: 0.3125}
     for x in range(112):
         name = "fast-transport-belt" if x in red else "transport-belt"
-        rows.append(f"e a/b{x} {name} {x}.5,3.5 E net=ore")
+        rows.append(f"e a/b{x} {name} {x},3 E net=ore")
     lay = L(rows)
     return lay, lanes.build(lay, CAT), supply, demand
 
@@ -119,9 +120,9 @@ class MinerLineTest(unittest.TestCase):
 class UndergroundPairTest(unittest.TestCase):
     def test_a_tunnel_changes_tier_as_one(self):
         # 10/s on one lane through a tunnel under a wall of chests: both ends go red together
-        rows = ["e a/b0 transport-belt 0.5,0.5 E net=a", "e a/u0 underground-belt 1.5,0.5 E net=a ug=in",
-                "e a/u1 underground-belt 4.5,0.5 E net=a ug=out", "e a/b1 transport-belt 5.5,0.5 E net=a"]
-        rows += [f"e w/c{k} wooden-chest {x}.5,0.5" for k, x in enumerate((2, 3))]
+        rows = ["e a/b0 transport-belt 0,0 E net=a", "e a/u0 underground-belt 1,0 E net=a ug=in",
+                "e a/u1 underground-belt 4,0 E net=a ug=out", "e a/b1 transport-belt 5,0 E net=a"]
+        rows += [f"e w/c{k} wooden-chest {x},0" for k, x in enumerate((2, 3))]
         lay = L(rows)
         lg = lanes.build(lay, CAT)
         req = tp.solve(lg, supply={("a/b0", "L"): {ORE: 10}},
@@ -141,7 +142,7 @@ class NoDowngradeTest(unittest.TestCase):
     """minimize and maximize never take a tier away unless asked (downgrade=True)."""
 
     def setUp(self):
-        rows = [f"e a/b{x} fast-transport-belt {x}.5,0.5 E net=a" for x in range(4)]
+        rows = [f"e a/b{x} fast-transport-belt {x},0 E net=a" for x in range(4)]
         self.lay, self.lg, self.req = line(rows, {"a/b0": 2}, ["a/b3"])
 
     def choose(self, **kw):
@@ -167,10 +168,10 @@ class NoDowngradeTest(unittest.TestCase):
 class TunnelReachTest(unittest.TestCase):
     def test_a_red_tunnel_longer_than_yellow_reaches(self):
         # red ends 6 apart (yellow reaches 5), 1/s: the belts go yellow, the pair stays red
-        rows = ["e a/b0 fast-transport-belt 0.5,0.5 E net=a",
-                "e a/u0 fast-underground-belt 1.5,0.5 E net=a ug=in",
-                "e a/u1 fast-underground-belt 7.5,0.5 E net=a ug=out",
-                "e a/b1 fast-transport-belt 8.5,0.5 E net=a"]
+        rows = ["e a/b0 fast-transport-belt 0,0 E net=a",
+                "e a/u0 fast-underground-belt 1,0 E net=a ug=in",
+                "e a/u1 fast-underground-belt 7,0 E net=a ug=out",
+                "e a/b1 fast-transport-belt 8,0 E net=a"]
         lay, lg, req = line(rows, {"a/b0": 1}, ["a/b1"])
         self.assertEqual(lg.graph.pairs["a/u0"], "a/u1")
         for mode in ("minimize", "yellow"):
@@ -186,14 +187,14 @@ class PairingTest(unittest.TestCase):
     meet B's red entrance first and lose its exit to it, so A goes back to yellow."""
 
     def setUp(self):
-        rows = ["e a/b0 transport-belt 0.5,0.5 E net=a",
-                "e a/u0 underground-belt 1.5,0.5 E net=a ug=in",
-                "e b/b0 fast-transport-belt 2.5,0.5 E net=b",
-                "e b/u0 fast-underground-belt 3.5,0.5 E net=b ug=in",
-                "e a/u1 underground-belt 4.5,0.5 E net=a ug=out",
-                "e a/b1 transport-belt 5.5,0.5 E net=a",
-                "e b/u1 fast-underground-belt 7.5,0.5 E net=b ug=out",
-                "e b/b1 fast-transport-belt 8.5,0.5 E net=b"]
+        rows = ["e a/b0 transport-belt 0,0 E net=a",
+                "e a/u0 underground-belt 1,0 E net=a ug=in",
+                "e b/b0 fast-transport-belt 2,0 E net=b",
+                "e b/u0 fast-underground-belt 3,0 E net=b ug=in",
+                "e a/u1 underground-belt 4,0 E net=a ug=out",
+                "e a/b1 transport-belt 5,0 E net=a",
+                "e b/u1 fast-underground-belt 7,0 E net=b ug=out",
+                "e b/b1 fast-transport-belt 8,0 E net=b"]
         self.lay, self.lg, self.req = line(rows, {"a/b0": 10, "b/b0": 1}, ["a/b1", "b/b1"])
         self.pairs = connect.graph(self.lay, CAT).pairs
         self.assertEqual((self.pairs["a/u0"], self.pairs["b/u0"]), ("a/u1", "b/u1"))
@@ -220,11 +221,11 @@ class PinnedTest(unittest.TestCase):
     def test_pinned_entities_keep_their_tier(self):
         # assign pins a Literal's entities: fixed = the keys whose owner is a Literal instance.
         # A pinned underground end pins its partner.
-        rows = ["e a/b0 fast-transport-belt 0.5,0.5 E net=a",
-                "e a/u0 fast-underground-belt 1.5,0.5 E net=a ug=in",
-                "e a/u1 fast-underground-belt 4.5,0.5 E net=a ug=out",
-                "e a/b1 fast-transport-belt 5.5,0.5 E net=a",
-                "e a/b2 fast-transport-belt 6.5,0.5 E net=a"]
+        rows = ["e a/b0 fast-transport-belt 0,0 E net=a",
+                "e a/u0 fast-underground-belt 1,0 E net=a ug=in",
+                "e a/u1 fast-underground-belt 4,0 E net=a ug=out",
+                "e a/b1 fast-transport-belt 5,0 E net=a",
+                "e a/b2 fast-transport-belt 6,0 E net=a"]
         lay, lg, req = line(rows, {"a/b0": 1}, ["a/b2"])
         chosen, _notes = tiers.choose(lg, req, CAT, lay.entities, downgrade=True,
                                       fixed={"a/b0", "a/u0"})
@@ -256,7 +257,7 @@ class SmelterRowTest(unittest.TestCase):
     def setUpClass(cls):
         f = lang.parse(SMELTER, "t.fk")
         cls.flat = elaborate(f, dict(f.modules), CAT, "t")
-        lay, _notes = expand.expand_factory(cls.flat, CAT)
+        lay = centres.enter(expand.expand_factory(cls.flat, CAT)[0], CAT)
         cls.lay = route.route_layout(cls.flat, lay, CAT).layout
 
     def plates(self, lay):
@@ -281,7 +282,7 @@ class SmelterRowTest(unittest.TestCase):
         got, r = self.plates(new)
         self.assertAlmostEqual(got, 26 * 0.3125, places=3)
         self.assertEqual(routed.report(r, "t")[1], [])
-        self.assertEqual(fkp.invariants(new, CAT, nets=self.flat.nets), [])
+        self.assertEqual(fkp.invariants(centres.leave(new, CAT), CAT, nets=self.flat.nets), [])
 
     def test_a_short_red_budget(self):
         new, lines, changed = tiers.assign(self.flat, self.lay, CAT, "minimize",

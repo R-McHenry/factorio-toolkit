@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import connect, expand, lanephys, lanes, route
+from fkcore import centres, connect, expand, lanephys, lanes, route
 from fkcore import lanesearch as ls
 from fkcore import steiner
 from fkcore.catalog import Catalog
@@ -39,7 +39,7 @@ class _Built(unittest.TestCase):
             fh.write(text)
         flat = elaborate_file(path, CAT)
         lay, _notes = expand.expand_factory(flat, CAT)
-        return flat, lay, route.route_layout(flat, lay, CAT, **kw)
+        return flat, lay, route.route_layout(flat, centres.enter(lay, CAT), CAT, **kw)
 
     def laid(self, r, net):
         return [e for k, e in r.layout.entities.items() if k.startswith(f"~{net}/")]
@@ -63,7 +63,7 @@ class DrillRowTest(_Built):
     def test_one_belt_through_the_drop_tiles_and_no_inserter_at_a_drill(self):
         flat, lay, r = self.row()
         self.assertEqual(r.failed, {})
-        job = route.jobs(flat, lay, CAT)["o"]
+        job = route.jobs(flat, centres.enter(lay, CAT), CAT)["o"]
         drops = sorted(tuple(t) for t in job.drops.values())
         self.assertEqual(len(drops), self.N)
         self.assertEqual({y for _x, y in drops}, {13})          # one line, under the row
@@ -280,10 +280,9 @@ class TunnelUnderASourceTest(unittest.TestCase):
         self.assertEqual((gate[:2], tree.lanes[gate]), ((0, -2), (0, 1)))
 
     def test_the_judge_takes_a_drop_onto_either_underground_end(self):
-        from fkcore import fkp
         res = ls.route(_grid({(0, 0)}), self.job(True))
         laid = route._carriers(None, res.trees[1].entities("n"), "n")
-        chest = fkp.Entity("s", "wooden-chest", 0.5, 0.5, 0, {})
+        chest = centres.Entity("s", "wooden-chest", 0.5, 0.5, 0, {})
         lg = lanes.build([chest] + laid, CAT)
         self.assertEqual(lg.problems, [])
         ug = {e.key: e.attrs["ug"] for e in laid if e.name == "underground-belt"}
@@ -322,7 +321,7 @@ class TunnelUnderASourceTest(unittest.TestCase):
             return res
 
         with mock.patch.object(ls, "route", both):
-            r = route.route_layout(flat, lay, CAT)
+            r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {})
         self.assertEqual(set(seen), {False, True})
         # the tunnel job lays the tunnel (the first hand onto its entrance, the second onto

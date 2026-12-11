@@ -21,8 +21,9 @@ An entry is ``corpus/<name>/``:
   a sealed module port's key as ``flat.ports`` holds it (``bay/out_a``). The figures are chosen
   once from the design's intent and never lowered (C4).
 - ``layout.fkp``: the admitting layout; ``layout.meta.json`` says which toolkit laid it and how.
-- ``build.json`` (optional): the route call's settings (``route``: keyword arguments of
-  ``route.route_layout``, kept only where this toolkit's ``route_layout`` takes them; ``ladder``:
+- ``build.json`` (optional): the route call's settings (``route``: keyword arguments of the
+  route step, ``steps.route``, kept only where this toolkit's takes them; ``bounds`` is a box,
+  its first and last cells; ``ladder``:
   ``{"width": "auto", "effort": 8}``, used where ``route_layout`` takes ``ladders``).
 - ``README.md``: where it came from, what rates and why.
 - ``admitted.json``: the oracle's record, written by ``admit`` on a pass only.
@@ -247,7 +248,8 @@ def keep_out_tiles(flat, cat):
 
 
 def route_kwargs(route_layout, build):
-    """build.json's settings, kept only where this toolkit's ``route_layout`` takes them."""
+    """build.json's settings, kept only where this toolkit's route step (``steps.route``) takes
+    them. ``bounds`` is a box, its first and last cells."""
     params = inspect.signature(route_layout).parameters
     kw, dropped = {}, []
     for k, v in (build.get("route") or {}).items():
@@ -281,9 +283,9 @@ def judge_rows(entry, flat, lay, cat):
     ports = getattr(flat, "ports", {}) or {}
     if any(end in ports for end in entry.ends):
         return port_rows(entry, flat, lay, cat)
-    from fkcore import routed
+    from fkcore import steps
     hand, bulk = force_hands(entry)
-    rr = routed.solve(flat, lay, cat, hand=hand, bulk_hand=bulk)
+    rr = steps.routed_rates(flat, lay, cat, hand=hand, bulk_hand=bulk)
     rows = []
     for end, a in entry.ends.items():
         item, role = a.get("item"), a.get("role")
@@ -321,18 +323,20 @@ def port_rows(entry, flat, lay, cat):
     and chests as ``fkcore.routed`` sets them up, free supply on the belt just inside every
     ``in`` port and an unlimited sink on the one inside every ``out`` port (what the oracle's
     ``feed`` stands there). ``judged``: what crosses each port."""
-    from fkcore import expand, lanes, rates, routed
+    from fkcore import cells, expand, rates, steps
     from fkcore import throughput as tp
     edges = expand.port_edges(flat, lay, cat)
     hand, bulk = force_hands(entry)
-    lg = lanes.build(lay, cat, hand=hand, bulk_hand=bulk)
+    lg = steps.lane_graph(lay, cat, hand=hand, bulk_hand=bulk)
     view, _ins, _outs = rates.open_ports(flat)      # as fk lab's rate model sees a module alone
     model = rates.solve(view)
     flat._port_edges = edges
-    machines, supply, demand, _base = routed._ends(view, lay, cat, model, lg)
+    machines, supply, demand, _base = steps.routed_ends(view, lay, cat, model, lg)
     at = {}
     for e in lay.entities.values():
-        at.setdefault((int(float(e.x) // 1), int(float(e.y) // 1)), e.key)
+        # the cell under the entity's middle, from its doubled centre
+        cx2, cy2 = cells.centre2(lay.xy(e), cat.size(e.name), lay.dir(e))
+        at.setdefault((cx2 // 2, cy2 // 2), e.key)
     lanes_of = {}
     for key, pe in edges.items():
         if key not in entry.ends:
@@ -515,18 +519,18 @@ def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None)
     """Build the design with this toolkit at round ``rnd`` (a ROUNDS.json row; None: the
     toolkit's defaults), judge it. ``out``: write the layout there (no meta) instead of the
     entry's own layout.fkp. -> (all met, seconds, routed layout, rows)."""
-    from fkcore import expand, route
+    from fkcore import expand, steps
     flat = elaborate(e, cat)
     lay, _notes = expand.expand_factory(flat, cat)
     build = round_build(e, rnd, ladder)
-    kw, dropped, _key = effective(route.route_layout, build)
-    if build.get("force") and "hand_size" in inspect.signature(route.route_layout).parameters:
+    kw, dropped, _key = effective(steps.route, build)
+    if build.get("force") and "hand_size" in inspect.signature(steps.route).parameters:
         kw["hand_size"] = force_hands(e)
     blocked = keep_out_tiles(flat, cat)
     if blocked:
         kw["blocked"] = sorted(set(kw.get("blocked", ())) | set(map(tuple, blocked)))
     t0 = time.time()
-    r = route.route_layout(flat, lay, cat, **kw)
+    r = steps.route(flat, lay, cat, **kw)
     built, steps_lines = after_route(e, flat, r.layout, cat, build)
     r.layout = built
     secs = time.time() - t0
@@ -607,10 +611,9 @@ def add_power(lay, cat):
 def grow_frame(lay, cat):
     """Grow a factory layout's frame to hold every tile laid (a route may leave the frame inside
     the call's ``bounds``). -> [old, new] size, or None when it held them already."""
-    from fkcore import fkp
     xs, ys = [], []
     for e in lay.entities.values():
-        for x, y in fkp.tiles_of(cat, e):
+        for x, y in lay.cells(cat, e):
             xs.append(x)
             ys.append(y)
     if not xs or lay.size is None:
@@ -629,14 +632,14 @@ def run_rounds(e, cat, rounds, only=None, all_rounds=False, ladder=None, out_dir
     judge meets at 99%, unless ``all_rounds``. A round this toolkit cannot tell from an earlier
     one (same effective settings) is not run again: it is reported as the same. -> [row]: {round,
     same_as, met, secs, short, failed, dropped, layout}."""
-    from fkcore import route
+    from fkcore import steps
     out, seen = [], {}
     for rnd in rounds:
         n = rnd["n"]
         if only is not None and n != only:
             continue
         build = round_build(e, rnd, ladder)
-        _kw, dropped, key = effective(route.route_layout, build)
+        _kw, dropped, key = effective(steps.route, build)
         if key in seen:
             first = seen[key]
             out.append(dict(first, round=n, same_as=first["round"], secs=0.0))
@@ -1081,7 +1084,8 @@ items reach every consumer).
 {wall}
 ## Route settings (`build.json`)
 
-The bench's routing box: `bounds` {bounds} (the two columns and a {margin}-tile margin). The
+The bench's routing box: `bounds` {bounds}, its first and last cells (the two columns and a
+{margin}-tile margin). The
 effort is not the entry's: `corpus.py route` runs the rounds of `corpus/ROUNDS.json` (SPEC C6)
 and the entry passes at the first round that meets its asks. The bench's own setting (`m2m` on
 main, the width rung on the branch) is round 2 on main and round 3 on the branch.
@@ -1128,16 +1132,16 @@ def make_hourglass(root=CORPUS, names=None):
         o = hg.MARGIN
         src = "".join(_shift(ln, o) + "\n" for ln in hg.source(rates, nc, gap).splitlines())
         height = max(len(rates), nc) * hg.SPACING
-        bounds = [0, 0, gap + 1 + 2 * o, height + 2 * o]
+        bounds = [0, 0, gap + 2 * o, height + 2 * o - 1]       # first and last cells
         wall_txt = ""
         if wall:
             mid = gap // 2 + o
             hole = height // 2 - 1 + o
-            x0, x1 = mid - 1, mid + 2
-            ko = f"box:{x0},{bounds[1]},{x1},{hole} + box:{x0},{hole + 1},{x1},{bounds[3]}"
+            x0, x1 = mid - 1, mid + 1
+            ko = f"box:{x0},{bounds[1]},{x1},{hole - 1} + box:{x0},{hole + 1},{x1},{bounds[3]}"
             src = f'keep-out "{ko}"\n' + src
             wall_txt = (f"\n## The wall\n\nThe bench's `blocked` tiles, written as a keep-out: three "
-                        f"tiles thick (x {x0}..{x1 - 1}) across the whole routing box, one free "
+                        f"tiles thick (x {x0}..{x1}) across the whole routing box, one free "
                         f"tile at y {hole}. `{ko}`. It is ground the router may not use; nothing "
                         f"stands there in a game, so the oracle measures the layout without it.\n")
         d = os.path.join(root, f"hourglass-{name}")

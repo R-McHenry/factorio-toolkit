@@ -1,7 +1,7 @@
 """robot_kit: a robot kit on the lab surface, so robot builds can be watched there (Rory: "I like
 to see stuff happening"; 3.1: was lab_kit).
 
-    python3 tools/robot_kit.py GAME_DIR [--clear X0,Y0,X1,Y1]
+    python3 tools/robot_kit.py GAME_DIR [--clear X0,Y0,X1,Y1]       (its first and last cells)
 
 Built directly (a free surface: the lab force, free materials), from the game codebase's own design:
 the surface .fkp's ``kit/r0`` roboport (with 50 construction and 20 logistic robots),
@@ -21,8 +21,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-from fkcore import fkp, link  # noqa: E402
+from fkcore import cells, fkp, link  # noqa: E402
 from fkcore import surface as surfacemod  # noqa: E402
+from fkcore.catalog import Catalog  # noqa: E402
 
 SURF, FORCE = "lab", "lab"
 PLATES = {"iron-plate": 800, "copper-plate": 800}
@@ -45,10 +46,20 @@ def main(argv=None):
     a = ap.parse_args(argv)
     surfaces = [f for f in os.listdir(a.game) if f.endswith(".surface")]
     sf = surfacemod.load(os.path.join(a.game, surfaces[0]))
-    infra = fkp.load(os.path.join(a.game, f"{sf.name}.fkp")).entities
-    port, eei, pole = infra["kit/r0"], infra["kitpower/e0"], infra["kitpower/p0"]
+    cat = Catalog.load()
+    lay = fkp.load(os.path.join(a.game, f"{sf.name}.fkp"))
+    infra = lay.entities
+
+    def game_pos(key):
+        """An entity of the surface .fkp at its game position (the game boundary)."""
+        e = infra[key]
+        return list(cat.centre_of(e.name, lay.xy(e), lay.dir(e)))
+
+    port_cell = lay.xy(infra["kit/r0"])
+    port, eei, pole = game_pos("kit/r0"), game_pos("kitpower/e0"), game_pos("kitpower/p0")
     claim = sf.claims["kit"]
-    chests = [(claim.x0 + 1.5, claim.y0 + 1.5), (claim.x0 + 2.5, claim.y0 + 1.5)]
+    chests = [list(cat.centre_of("storage-chest", (claim.x0 + dx, claim.y0 + 1)))
+              for dx in (1, 2)]
     need = bom(a.game, sf)
     stock = {name: 2 * n + 10 for name, n in need.items()}
     stock.update({k: v for k, v in PLATES.items()})
@@ -56,14 +67,13 @@ def main(argv=None):
     stock["medium-electric-pole"] = stock.get("medium-electric-pole", 0) + 20
     with link.Rcon() as r:
         if a.clear:
-            x0, y0, x1, y1 = (int(v) for v in a.clear.split(","))
-            print("cleared", r.lua(link.lua_destroy(SURF, (x0, y0, x1, y1))).strip())
-        print("chunks", r.lua(link.lua_generate(SURF, FORCE, (float(port.x), float(port.y)), 3)).strip())
+            print("cleared", r.lua(link.lua_destroy(SURF, cells.area(a.clear))).strip())
+        print("chunks", r.lua(link.lua_generate(SURF, FORCE, port_cell, 3)).strip())
         body = f"""
 local s = game.get_surface('lab') local f = game.forces['lab']
-local P = helpers.json_to_table({json.dumps(json.dumps([float(port.x), float(port.y)]))})
-local E = helpers.json_to_table({json.dumps(json.dumps([float(eei.x), float(eei.y)]))})
-local L = helpers.json_to_table({json.dumps(json.dumps([float(pole.x), float(pole.y)]))})
+local P = helpers.json_to_table({json.dumps(json.dumps(port))})
+local E = helpers.json_to_table({json.dumps(json.dumps(eei))})
+local L = helpers.json_to_table({json.dumps(json.dumps(pole))})
 local C = helpers.json_to_table({json.dumps(json.dumps(chests))})
 local S = helpers.json_to_table({json.dumps(json.dumps(sorted(stock.items())))})
 local out = {{}}
@@ -92,7 +102,8 @@ rcon.print(table.concat(out, ' | '))
 """
         print("kit", r.lua(body).strip())
         print(r.lua(link.lua_say(f"[fk5 lead] play rules on the lab surface: a robot kit at "
-                                 f"{port.x},{port.y}; fk build pastes ghosts, the robots build "
+                                 f"{port_cell[0]},{port_cell[1]}; fk build pastes ghosts, the "
+                                 "robots build "
                                  "the factories. /lab to watch.")).strip())
     return 0
 

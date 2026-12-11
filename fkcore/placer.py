@@ -33,13 +33,13 @@ here reads the world.
 """
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
 
+from . import cells
 from . import facts as _facts
 from . import terrain as _terrain
 from .catalog import MINING_RADIUS
-from .compose import turn
+from .compose import turn_cell, turn_piece
 
 __all__ = ["Spot", "shape", "mining_area", "place_on_patch", "largest_fit", "cover", "others",
            "filter_slots", "OrePatch", "patches", "patch", "nearest_patch"]
@@ -85,8 +85,8 @@ class OrePatch:
     n: int                   # 1 is the largest patch of the resource: the ``#k`` of ``iron-ore#k``
     tiles: frozenset         # {(x, y)}: every tile of the patch (8-connected, ``terrain.patches``)
     amount: int              # the ore on it
-    box: tuple               # (x0, y0, x1, y1), half-open
-    centroid: tuple          # (x, y): the mean of the tile centres, floats
+    box: tuple               # (x0, y0, x1, y1): its first and last cells
+    centroid: tuple          # (x, y): the mean of the cells' centres, a real point (floats)
 
     @property
     def name(self):
@@ -94,7 +94,7 @@ class OrePatch:
 
     @property
     def size(self):
-        return self.box[2] - self.box[0], self.box[3] - self.box[1]
+        return cells.box_size(self.box)
 
     def __len__(self):
         return len(self.tiles)
@@ -128,9 +128,11 @@ def patches(terrain, resource=None):
     out = []
     for name, ps in sorted(_terrain.patches(res).items()):
         for p in ps:
-            xs = sum(t[0] + 0.5 for t in p.tiles) / len(p.tiles)
-            ys = sum(t[1] + 0.5 for t in p.tiles) / len(p.tiles)
-            out.append(OrePatch(name, p.n, p.tiles, p.amount, p.box, (xs, ys)))
+            # the centroid is a mean, not a cell: the cells' centres in doubled integers, summed
+            x2 = sum(cells.centre2(t)[0] for t in p.tiles)
+            y2 = sum(cells.centre2(t)[1] for t in p.tiles)
+            out.append(OrePatch(name, p.n, p.tiles, p.amount, p.box,
+                                (x2 / (2 * len(p.tiles)), y2 / (2 * len(p.tiles)))))
     return out
 
 
@@ -154,12 +156,18 @@ def nearest_patch(terrain, resource, point, need=0):
                                    -len(p.tiles), p.n))
 
 
-def mining_area(name, x, y):
-    """The tiles a drill of ``name`` centred at (x, y) mines (``catalog.MINING_RADIUS``)."""
-    r = MINING_RADIUS.get(name, 2.49)
-    return frozenset((i, j) for i in range(math.floor(x - r) - 1, math.ceil(x + r) + 1)
-                     for j in range(math.floor(y - r) - 1, math.ceil(y + r) + 1)
-                     if abs(i + 0.5 - x) <= r and abs(j + 0.5 - y) <= r)
+def mining_area(cat, name, cell, d=None):
+    """The cells a drill of ``name`` at origin ``cell`` facing ``d`` mines: those whose centre
+    lies within ``catalog.MINING_RADIUS`` of the drill's along each axis, measured in doubled
+    integers (``cells.centre2``)."""
+    r2 = 2 * MINING_RADIUS.get(name, 2.49)
+    cx2, cy2 = cells.centre2(cell, cat.size(name), d)
+    reach = int(MINING_RADIUS.get(name, 2.49)) + 2
+    x0, y0, x1, y1 = cat.box(name, cell, d)
+    return frozenset((i, j) for i in range(x0 - reach, x1 + reach + 1)
+                     for j in range(y0 - reach, y1 + reach + 1)
+                     if abs(cells.centre2((i, j))[0] - cx2) <= r2
+                     and abs(cells.centre2((i, j))[1] - cy2) <= r2)
 
 
 def shape(frag, cat, rot) -> _Shape:
@@ -167,20 +175,19 @@ def shape(frag, cat, rot) -> _Shape:
     w, h = frag.size if rot % 2 == 0 else frag.size[::-1]
     ents, bodies, areas = set(), [], []
     for fe in frag.entities:
-        x, y, d = turn(float(fe.x), float(fe.y), fe.dir, rot, frag.size)
-        tiles = cat.tiles(fe.name, x, y, d if d is not None else 0)
+        cell, d = turn_piece(cat, fe.name, fe.cell, fe.d, rot, frag.size)
+        tiles = cat.cells(fe.name, cell, d)
         ents |= tiles
         if cat.kind(fe.name) == "mining-drill":
             bodies.append(frozenset(tiles))
-            areas.append(mining_area(fe.name, x, y))
+            areas.append(mining_area(cat, fe.name, cell, d))
     ends = set()
     for role in frag.roles.values():
         for ax, ay, ad in role.attach:
             if ad is None:
                 continue
-            x, y, d = turn(float(ax), float(ay), ad, rot, frag.size)
-            k = _H[int(d)]
-            tx, ty = math.floor(x), math.floor(y)
+            tx, ty = turn_cell(ax, ay, rot, frag.size)
+            k = _H[cells.turn_dir(ad, rot)]
             sign = 1 if role.side == "out" else -1
             ends.add((tx + sign * _DX[k], ty + sign * _DY[k]))
     return _Shape(w, h, frozenset(ents), bodies, areas, frozenset(ends - ents))
@@ -217,7 +224,8 @@ def place_on_patch(frag, cat, ore, blocked, taken, box, other=None):
     """The best :class:`Spot` for ``frag`` (a MinerRow fragment), or None.
 
     ``ore``: {tile: amount} of the row's resource in the factory frame; ``blocked``: terrain
-    tiles; ``taken``: tiles held by what is placed already; ``box``: the plot, (x0, y0, x1, y1);
+    tiles; ``taken``: tiles held by what is placed already; ``box``: the plot, (x0, y0, x1, y1),
+    its first and last cells;
     ``other``: {tile: resource} of the other resources the drills would mine (:func:`others`).
     A clean spot (no mining area on another resource) beats every mixed one; among mixed spots
     the fewest drills touching wins."""
@@ -249,7 +257,7 @@ def place_on_patch(frag, cat, ore, blocked, taken, box, other=None):
 
 def _judge(sh, ox, oy, rot, ore, blocked, taken, box, other=None):
     bx0, by0, bx1, by1 = box
-    if not (bx0 <= ox and by0 <= oy and ox + sh.w <= bx1 and oy + sh.h <= by1):
+    if not (bx0 <= ox and by0 <= oy and ox + sh.w - 1 <= bx1 and oy + sh.h - 1 <= by1):
         return None
     under = amount = 0
     for body in sh.bodies:
@@ -265,7 +273,7 @@ def _judge(sh, ox, oy, rot, ore, blocked, taken, box, other=None):
             return None
     for i, j in sh.ends:
         t = (ox + i, oy + j)
-        if t in blocked or t in taken or not (bx0 <= t[0] < bx1 and by0 <= t[1] < by1):
+        if t in blocked or t in taken or not cells.in_box(box, t):
             return None
     for j in range(oy, oy + sh.h):
         for i in range(ox, ox + sh.w):
@@ -328,7 +336,7 @@ def cover(make, lo, hi, cat, ore, blocked, taken, box, other=None):
         return 0, None
     a, b = lo, hi                     # a fits clean, b does not
     while b - a > 1:
-        m = (a + b) // 2
+        m = (a + b) // 2              # scan: a count of drills
         spot = clean(m)
         if spot is not None:
             a, good = m, spot

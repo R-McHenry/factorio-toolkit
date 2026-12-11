@@ -47,9 +47,11 @@ class FakeRcon:
 
 
 def fake_snapshot(things):
+    """Ghosts of ``things`` [(name, x, y, direction)] at their game positions, as the game
+    reports them."""
     def snap(r, surface_name, area, tag="snap"):
         return {"tick": 1, "area": list(area),
-                "things": [{"n": n, "x": x, "y": y, "g": True} for n, x, y in things]}
+                "things": [{"n": n, "x": x, "y": y, "d": d, "g": True} for n, x, y, d in things]}
     return snap
 
 
@@ -57,7 +59,8 @@ class ApplyTest(unittest.TestCase):
     def setUp(self):
         self.s = surface()
         self.rows = applymod.scope_rows(self.s, keys=["nauvis:mini/"])
-        self.want = [(r["name"], float(r["x"]), float(r["y"])) for r in self.rows]
+        self.want = [(r["name"], float(r["x"]), float(r["y"]), r["direction"])
+                     for r in self.rows]
 
     def run_apply(self, things, free):
         r = FakeRcon(things)
@@ -91,7 +94,7 @@ class ApplyTest(unittest.TestCase):
         self.assertIn(f"revive: {said}", rep.notes)
 
     def test_lab_shifted_paste_is_measured_and_pasted_again(self):
-        shifted = [(n, x + 1, y) for n, x, y in self.want]
+        shifted = [(n, x + 1, y, d) for n, x, y, d in self.want]
         r, rep = self.run_apply(shifted, True)
         self.assertEqual(rep.corrected, (1.0, 0.0))
         self.assertEqual(len(r.pastes), 2)
@@ -99,7 +102,7 @@ class ApplyTest(unittest.TestCase):
 
     def test_play_reports_a_shifted_paste_and_cleans_nothing(self):
         # shifted clear of the design (a 1-tile shift of a belt row lands on its own belts)
-        shifted = [(n, x, y + 10) for n, x, y in self.want]
+        shifted = [(n, x, y + 10, d) for n, x, y, d in self.want]
         r, rep = self.run_apply(shifted, False)
         self.assertEqual((rep.force, rep.misplaced, rep.revived), ("player", 19, 0))
         # (the paste's own script inventory is destroyed; no entity is)
@@ -108,11 +111,11 @@ class ApplyTest(unittest.TestCase):
 
     def test_lab_seeds_ore_only_without_a_terrain(self):
         # a real terrain (transplanted ore) is under the drills already: nothing is seeded
-        lay = fkp.loads("fkp 1 factory d\nsize 3x3\ninst m MinerRow n=1 resource=iron-ore at 0,0 "
-                        "rot 0 sig x\ne m/m0 electric-mining-drill 1.5,1.5 S resource=iron-ore\n")
-        s = compose.compose(fkp.loads("fkp 1 surface lab\nplot d at 0,0 rot 0 size 3x3\n"),
+        lay = fkp.loads("fkp 2 factory d\nsize 3x3\ninst m MinerRow n=1 resource=iron-ore at 0,0 "
+                        "rot 0 sig x\ne m/m0 electric-mining-drill 1,1 S resource=iron-ore\n")
+        s = compose.compose(fkp.loads("fkp 2 surface lab\nplot d at 0,0 rot 0 size 3x3\n"),
                             {"d": lay}, CAT)
-        want = [("electric-mining-drill", 1.5, 1.5)]
+        want = [("electric-mining-drill", 1.5, 1.5, 8)]
         for seed, seeds in ((True, 1), (False, 0)):
             r = FakeRcon(want)
             with mock.patch.object(link, "snapshot", fake_snapshot(want)):
@@ -123,9 +126,10 @@ class ApplyTest(unittest.TestCase):
         self.assertIn("no ore seeded: the drills stand on the terrain's ore", rep.notes)
 
     def test_anchor_is_the_tile_box_centre(self):
-        x0, y0, x1, y1 = applymod.scope_area(self.rows, CAT, margin=0)
+        x0, y0, x1, y1 = applymod.scope_area(self.rows, CAT, margin=0)    # first, last cells
         r, _rep = self.run_apply(self.want, True)
-        self.assertEqual(r.pastes[0], ((x0 + x1) / 2, (y0 + y1) / 2))
+        # the middle of the box's cells, as a game position
+        self.assertEqual(r.pastes[0], ((x0 + x1 + 1) / 2, (y0 + y1 + 1) / 2))
 
     def test_a_built_entity_ordered_out_still_needs_its_ghost(self):
         # 2026-10-22: an inserter ordered up for a new condition went, so nothing took its place
@@ -134,10 +138,10 @@ class ApplyTest(unittest.TestCase):
             {"n": "inserter", "x": 2.5, "y": 1.5, "g": False, "dc": True},
             {"n": "transport-belt", "x": 3.5, "y": 1.5, "g": True, "dc": True},
             {"n": "small-electric-pole", "x": 4.5, "y": 1.5, "g": False}]}
-        self.assertEqual(applymod._placed(cap),
-                         {("assembling-machine-1", 1.5, 1.5),
-                          ("transport-belt", 3.5, 1.5),
-                          ("small-electric-pole", 4.5, 1.5)})
+        self.assertEqual(applymod._placed(applymod._scene(cap, CAT)),       # at their cells
+                         {("assembling-machine-1", 1, 1),
+                          ("transport-belt", 3, 1),
+                          ("small-electric-pole", 4, 1)})
 
     def test_single_ghosts_are_the_refused_rows_and_wires_that_touch_them(self):
         rows = [
@@ -172,7 +176,7 @@ class ApplyTest(unittest.TestCase):
                       "request_filters.trash_not_requested x1", "\n".join(lines))
 
     def test_apply_places_a_refused_row_alone_with_its_settings(self):
-        things = [{"n": n, "x": x, "y": y, "g": True} for n, x, y in self.want]
+        things = [{"n": n, "x": x, "y": y, "d": d, "g": True} for n, x, y, d in self.want]
         things[0].update(g=False, dc=True)          # built, then ordered out for new settings
 
         def snap(r, surface_name, area, tag="snap"):

@@ -22,7 +22,7 @@ def setup():
     lay, _ = expand.expand_factory(flat, CAT)
     lay.name = "gears"
     w, h = lay.size
-    surface = fkp.loads(f"fkp 1 surface nauvis\nplot gears at 30,-20 rot 0 size {w}x{h}\n")
+    surface = fkp.loads(f"fkp 2 surface nauvis\nplot gears at 30,-20 rot 0 size {w}x{h}\n")
     s = compose.compose(surface, {"gears": lay}, CAT)
     return s, {"gears": flat}, {"gears": rates.solve(flat)}
 
@@ -32,12 +32,14 @@ class MeasureTest(unittest.TestCase):
         s, flats, models = setup()
         asm = sorted((e for e in s.entities.values() if e.name == "assembling-machine-1"),
                      key=lambda e: e.key)
-        a = {"tick": 1000, "machines": [{"n": e.name, "x": e.x, "y": e.y, "pf": 10,
-                                          "rc": "iron-gear-wheel"} for e in asm]}
+        # the game's read: each machine at its game position (compose.Placed holds its cell)
+        at = [CAT.centre_of(e.name, (e.x, e.y), e.dir) for e in asm]
+        a = {"tick": 1000, "machines": [{"n": e.name, "x": x, "y": y, "pf": 10,
+                                          "rc": "iron-gear-wheel"} for e, (x, y) in zip(asm, at)]}
         # 30 s later: each assembler finished 9 more gears, 0.3/s (the model says 0.3125/s each)
-        b = {"tick": 2800, "machines": [{"n": e.name, "x": e.x, "y": e.y, "pf": 19,
-                                          "rc": "iron-gear-wheel"} for e in asm]
-                                       + [{"n": "assembling-machine-1", "x": 0.5, "y": 0.5,
+        b = {"tick": 2800, "machines": [{"n": e.name, "x": x, "y": y, "pf": 19,
+                                          "rc": "iron-gear-wheel"} for e, (x, y) in zip(asm, at)]
+                                       + [{"n": "assembling-machine-1", "x": 1.5, "y": 1.5,
                                            "pf": 3, "rc": "iron-gear-wheel"}]}       # not designed
         with mock.patch.object(measure, "read", side_effect=[a, b]), \
                 mock.patch.object(measure.time, "sleep"):

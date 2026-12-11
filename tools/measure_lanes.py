@@ -14,6 +14,10 @@ underground halves, a splitter has 8). Nothing registers a handler: build, wait,
 
 A case's ``want`` is the rule as CORE-V2.md has it (Rory, 2026-10-20); ``got`` is what the game
 did. Lanes are written L (line 1) and R (line 2).
+
+The fixtures are Lua, written in the game's positions. What Python keeps of them (a probe, a
+meter, a machine to read) is an entity's origin cell; its game position is worked out where the
+reading Lua is written (``cat.centre_of``, the game boundary).
 """
 from __future__ import annotations
 
@@ -27,7 +31,10 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
 from fkcore import link  # noqa: E402
+from fkcore.catalog import Catalog  # noqa: E402
 from tools.laptop_server import LaptopServer  # noqa: E402
+
+CAT = Catalog.load()
 
 SURF, FORCE = "lab", "v2lab"
 SPEED = 10
@@ -110,15 +117,22 @@ def origin(test, i):
     return i * CELL, ROWS[test] * CELL + 40
 
 
-def probe(label, name, x, y):
-    return {"label": label, "name": name, "x": x, "y": y}
+def probe(label, name, cell, d=None):
+    """A probe of the entity of ``name`` at origin ``cell`` facing ``d``."""
+    return {"label": label, "name": name, "cell": tuple(cell), "d": d}
+
+
+def _pos(name, cell, d=None):
+    """An entity's game position (the game boundary): what ``find_entity`` takes."""
+    return CAT.centre_of(name, tuple(cell), d)
 
 
 def read(r, probes):
     """{label: [per transport line {item: count}]} of the entities at the probes (summed per
     label, line by line)."""
     rows = ", ".join("{label = %s, name = %s, x = %s, y = %s}" % (
-        json.dumps(p["label"]), json.dumps(p["name"]), p["x"], p["y"]) for p in probes)
+        json.dumps(p["label"]), json.dumps(p["name"]), *_pos(p["name"], p["cell"], p["d"]))
+        for p in probes)
     got = run(r, "local P = {" + rows + "} local o = {} for _, p in pairs(P) do "
                  "local e = s.find_entity(p.name, {p.x, p.y}) "
                  "o[#o + 1] = {label = p.label, lanes = e and lanes(e) or 'missing'} end out(o)")
@@ -201,7 +215,7 @@ out(o)""")
         rows.append({"case": name, "rotation": rot, "extension": p.get("extension"),
                      "bulk": p.get("bulk"), "filters": p.get("filters"),
                      "hand_bonus": p.get("hand_bonus"), "chases": p.get("chases"),
-                     "rule_of_thumb_per_s": round(60 * rot, 3) if rot else None})
+                     "rule_of_thumb_per_s": round(60 * rot, 3) if rot else None})  # scan: rate
     return {"raw": got, "rows": rows}
 
 
@@ -232,55 +246,55 @@ power(@ox@ + 10, @oy@ + 10)
 out({ok = true})""", bx=bx, by=by, dir=_DIR[flow], ix=bx + sx, iy=by + sy, ox=ox, oy=oy)
             label = f"belt {flow}, inserter on its {side}"
             cases.append({"case": label, "want": want})
-            probes.append(probe(label, "transport-belt", bx + 0.5, by + 0.5))
+            probes.append(probe(label, "transport-belt", (bx, by), 4 if flow == "east" else 0))
             i += 1
     extras = [
         ("onto a turn (fed from its right, nothing behind), inserter on its left", """
 E('transport-belt', @bx@ + 0.5, @by@ + 0.5, D.east)
 E('transport-belt', @bx@ + 0.5, @by@ + 1.5, D.north)
 local ins = inserter('fast-inserter', @bx@ + 0.5, @by@ - 0.5, @bx@, @by@)
-source(ins, 'iron-plate')""", "transport-belt", 0.5, 0.5),
+source(ins, 'iron-plate')""", "transport-belt", (0, 0), 4),
         ("onto an underground entrance (east), inserter on its left", """
 E('underground-belt', @bx@ + 0.5, @by@ + 0.5, D.east, {type = 'input'})
 E('underground-belt', @bx@ + 3.5, @by@ + 0.5, D.east, {type = 'output'})
 local ins = inserter('fast-inserter', @bx@ + 0.5, @by@ - 0.5, @bx@, @by@)
-source(ins, 'iron-plate')""", "underground-belt", 0.5, 0.5),
+source(ins, 'iron-plate')""", "underground-belt", (0, 0), 4),
         ("onto an underground exit (east), inserter on its left", """
 E('underground-belt', @bx@ - 2.5, @by@ + 0.5, D.east, {type = 'input'})
 E('underground-belt', @bx@ + 0.5, @by@ + 0.5, D.east, {type = 'output'})
 local ins = inserter('fast-inserter', @bx@ + 0.5, @by@ - 0.5, @bx@, @by@)
-source(ins, 'iron-plate')""", "underground-belt", 0.5, 0.5),
+source(ins, 'iron-plate')""", "underground-belt", (0, 0), 4),
         ("onto a splitter's left half (east), inserter on its left", """
 E('splitter', @bx@ + 0.5, @by@ + 1, D.east)
 local ins = inserter('fast-inserter', @bx@ + 0.5, @by@ - 0.5, @bx@, @by@)
-source(ins, 'iron-plate')""", "splitter", 0.5, 1.0),
+source(ins, 'iron-plate')""", "splitter", (0, 1), 4),
         ("onto an underground entrance (east), inserter behind it (its open half)", """
 E('underground-belt', @bx@ + 0.5, @by@ + 0.5, D.east, {type = 'input'})
 E('underground-belt', @bx@ + 3.5, @by@ + 0.5, D.east, {type = 'output'})
 local ins = inserter('fast-inserter', @bx@ - 0.5, @by@ + 0.5, @bx@, @by@)
-source(ins, 'iron-plate')""", "underground-belt", 0.5, 0.5),
+source(ins, 'iron-plate')""", "underground-belt", (0, 0), 4),
         ("onto an underground entrance (east), inserter ahead of it (its hood)", """
 E('underground-belt', @bx@ + 0.5, @by@ + 0.5, D.east, {type = 'input'})
 E('underground-belt', @bx@ + 3.5, @by@ + 0.5, D.east, {type = 'output'})
 local ins = inserter('fast-inserter', @bx@ + 1.5, @by@ + 0.5, @bx@, @by@)
-source(ins, 'iron-plate')""", "underground-belt", 0.5, 0.5),
+source(ins, 'iron-plate')""", "underground-belt", (0, 0), 4),
         ("onto an underground exit (east), inserter behind it (its hood)", """
 E('underground-belt', @bx@ - 2.5, @by@ + 0.5, D.east, {type = 'input'})
 E('underground-belt', @bx@ + 0.5, @by@ + 0.5, D.east, {type = 'output'})
 local ins = inserter('fast-inserter', @bx@ - 0.5, @by@ + 0.5, @bx@, @by@)
-source(ins, 'iron-plate')""", "underground-belt", 0.5, 0.5),
+source(ins, 'iron-plate')""", "underground-belt", (0, 0), 4),
         ("onto an underground exit (east), inserter ahead of it (its open half)", """
 E('underground-belt', @bx@ - 2.5, @by@ + 0.5, D.east, {type = 'input'})
 E('underground-belt', @bx@ + 0.5, @by@ + 0.5, D.east, {type = 'output'})
 local ins = inserter('fast-inserter', @bx@ + 1.5, @by@ + 0.5, @bx@, @by@)
-source(ins, 'iron-plate')""", "underground-belt", 0.5, 0.5),
+source(ins, 'iron-plate')""", "underground-belt", (0, 0), 4),
     ]
-    for label, code, name, px, py in extras:
+    for label, code, name, (px, py), d in extras:
         ox, oy = origin("drop", i)
         bx, by = ox + 6, oy + 6
         run(r, code + " power(@ox@ + 10, @oy@ + 10) out({ok = true})", bx=bx, by=by, ox=ox, oy=oy)
         cases.append({"case": label, "want": None})
-        probes.append(probe(label, name, bx + px, by + py))
+        probes.append(probe(label, name, (bx + px, by + py), d))
         i += 1
     return cases, probes
 
@@ -291,7 +305,7 @@ _SRC_S = """for y = 9, 14 do local b = E('transport-belt', @ox@ + @sx@ + 0.5, @o
 
 
 def _row(ox, oy, x0, x1, name="transport-belt"):
-    return [probe("", name, ox + x + 0.5, oy + 8.5) for x in range(x0, x1 + 1)]
+    return [probe("", name, (ox + x, oy + 8), 4) for x in range(x0, x1 + 1)]
 
 
 def t_sideload(r):
@@ -313,8 +327,9 @@ def t_sideload(r):
         for p in _row(ox, oy, 5, 8):
             p["label"] = label
             probes.append(p)
-        sy = 7.5 if src is _SRC_N else 9.5
-        probes.append(probe(label + " | source's last tile", "transport-belt", ox + 5.5, oy + sy))
+        sy, sd = (7, 8) if src is _SRC_N else (9, 0)
+        probes.append(probe(label + " | source's last tile", "transport-belt", (ox + 5, oy + sy),
+                            sd))
     return cases, probes
 
 
@@ -339,8 +354,9 @@ for x = @uout@ + 1, @uout@ + 4 do E('transport-belt', @ox@ + x + 0.5, @oy@ + 8.5
         for p in _row(ox, oy, uout + 1, uout + 4):
             p["label"] = label + " | after the exit"
             probes.append(p)
-        sy = 7.5 if src is _SRC_N else 9.5
-        probes.append(probe(label + " | source's last tile", "transport-belt", ox + sx + 0.5, oy + sy))
+        sy, sd = (7, 8) if src is _SRC_N else (9, 0)
+        probes.append(probe(label + " | source's last tile", "transport-belt", (ox + sx, oy + sy),
+                            sd))
     return cases, probes
 
 
@@ -353,10 +369,10 @@ for x = 0, 4 do E('transport-belt', @ox@ + x + 0.5, @oy@ + 9.5, D.east) end
 for x = 6, 10 do E('transport-belt', @ox@ + x + 0.5, @oy@ + 8.5, D.east) E('transport-belt', @ox@ + x + 0.5, @oy@ + 9.5, D.east) end
 out({ok = true})""", ox=ox, oy=oy)
     probes = []
-    for row, y in (("left output", 8.5), ("right output", 9.5)):
+    for row, y in (("left output", 8), ("right output", 9)):
         for x in range(6, 11):
             probes.append(probe(f"splitter, iron L and copper R in | {row}", "transport-belt",
-                                ox + x + 0.5, oy + y))
+                                (ox + x, oy + y), 4))
     return [{"case": "splitter, iron L and copper R in", "want": "lanes kept on both outputs"}], \
         probes
 
@@ -368,24 +384,24 @@ def t_drill(r):
 for x = 3, 7 do for y = 3, 7 do s.create_entity{name = 'iron-ore', position = {@ox@ + x + 0.5, @oy@ + y + 0.5}, amount = 5000} end end
 E('electric-mining-drill', @ox@ + 5.5, @oy@ + 5.5, D.south)
 for x = 3, 9 do E('transport-belt', @ox@ + x + 0.5, @oy@ + 7.5, D.east) end
-power(@ox@ + 10, @oy@ + 3)""", 7.5, "L (its near lane)"),
+power(@ox@ + 10, @oy@ + 3)""", 7, "L (its near lane)"),
         ("electric drill facing north onto a belt above it (flowing east)", """
 for x = 3, 7 do for y = 7, 11 do s.create_entity{name = 'iron-ore', position = {@ox@ + x + 0.5, @oy@ + y + 0.5}, amount = 5000} end end
 E('electric-mining-drill', @ox@ + 5.5, @oy@ + 9.5, D.north)
 for x = 3, 9 do E('transport-belt', @ox@ + x + 0.5, @oy@ + 7.5, D.east) end
-power(@ox@ + 10, @oy@ + 12)""", 7.5, "R (its near lane)"),
+power(@ox@ + 10, @oy@ + 12)""", 7, "R (its near lane)"),
         ("burner drill facing south onto a belt below it (flowing east)", """
 for x = 4, 5 do for y = 5, 6 do s.create_entity{name = 'iron-ore', position = {@ox@ + x + 0.5, @oy@ + y + 0.5}, amount = 5000} end end
 local d = E('burner-mining-drill', @ox@ + 5, @oy@ + 6, D.south)
 d.insert{name = 'coal', count = 20}
-for x = 2, 8 do E('transport-belt', @ox@ + x + 0.5, @oy@ + 7.5, D.east) end""", 7.5, "L (its near lane)"),
+for x = 2, 8 do E('transport-belt', @ox@ + x + 0.5, @oy@ + 7.5, D.east) end""", 7, "L (its near lane)"),
     ]
     for i, (label, code, y, want) in enumerate(specs):
         ox, oy = origin("drill", i)
         run(r, code + " out({ok = true})", ox=ox, oy=oy)
         cases.append({"case": label, "want": want})
         for x in range(2, 10):
-            probes.append(probe(label, "transport-belt", ox + x + 0.5, oy + y))
+            probes.append(probe(label, "transport-belt", (ox + x, oy + y), 4))
     return cases, probes
 
 
@@ -397,31 +413,31 @@ def t_pickup(r):
         ("into a stone furnace from iron-ore L | coal R", "iron-ore", "coal", """
 E('stone-furnace', @ox@ + 6, @oy@ + 6)
 local ins = inserter('fast-inserter', @ox@ + 5.5, @oy@ + 7.5, @ox@ + 5, @oy@ + 6)""",
-         "stone-furnace", 6, 6),
+         "stone-furnace", (6, 6)),
         ("into an assembler on gears from iron-plate L | copper-plate R", "iron-plate",
          "copper-plate", """
 E('assembling-machine-1', @ox@ + 5.5, @oy@ + 5.5, nil, {recipe = 'iron-gear-wheel'})
 local ins = inserter('fast-inserter', @ox@ + 5.5, @oy@ + 7.5, @ox@ + 5, @oy@ + 6)""",
-         "assembling-machine-1", 5.5, 5.5),
+         "assembling-machine-1", (5, 5)),
         ("into a chest from iron-plate L | copper-plate R", "iron-plate", "copper-plate", """
 E('steel-chest', @ox@ + 5.5, @oy@ + 6.5)
 local ins = inserter('fast-inserter', @ox@ + 5.5, @oy@ + 7.5, @ox@ + 5, @oy@ + 6)""",
-         "steel-chest", 5.5, 6.5),
+         "steel-chest", (5, 6)),
     ]
     cases = []
-    for i, (label, left, right, code, name, mx, my) in enumerate(specs):
+    for i, (label, left, right, code, name, (mx, my)) in enumerate(specs):
         ox, oy = origin("pickup", i)
         run(r, code + """
 for x = 2, 9 do local b = E('transport-belt', @ox@ + x + 0.5, @oy@ + 8.5, D.east) fill(b, 1, '@left@') fill(b, 2, '@right@') end
 power(@ox@ + 12, @oy@ + 4)
 out({ok = true})""", ox=ox, oy=oy, left=left, right=right)
-        cases.append({"case": label, "machine": (name, ox + mx, oy + my)})
+        cases.append({"case": label, "machine": (name, (ox + mx, oy + my))})
     return cases
 
 
 def read_machines(r, cases):
     rows = ", ".join("{label = %s, name = %s, x = %s, y = %s}" % (
-        json.dumps(c["case"]), json.dumps(c["machine"][0]), c["machine"][1], c["machine"][2])
+        json.dumps(c["case"]), json.dumps(c["machine"][0]), *_pos(*c["machine"]))
         for c in cases)
     return run(r, "local P = {" + rows + "} local o = {} for _, p in pairs(P) do "
                   "local e = s.find_entity(p.name, {p.x, p.y}) local c = {} "
@@ -469,7 +485,7 @@ if '@name@' == 'burner-inserter' then ins.insert{name = 'coal', count = 50} end
 power(@ox@ + 10, @oy@ + 10)
 out({ok = true})""", name=name, ox=ox, oy=oy, tx=ox + 5 + reach)
         meters.append({"case": f"{name}: chest to chest", "type": name, "kind": "chest",
-                       "x": ox + 5 + reach + 0.5, "y": oy + 5.5})
+                       "cell": (ox + 5 + reach, oy + 5)})
         i += 1
     for name in ("inserter", "fast-inserter", "bulk-inserter"):
         for mode in ("belt to chest", "chest to belt"):
@@ -484,27 +500,29 @@ power(@ox@ + 8, @oy@ + 12)
 out({ok = true})""", name=name, ox=ox, oy=oy, full=full)
             if mode == "belt to chest":
                 meters.append({"case": f"{name}: {mode} (a full belt, moving)", "type": name,
-                               "kind": "chest", "x": ox + 7.5, "y": oy + 4.5})
+                               "kind": "chest", "cell": (ox + 7, oy + 4)})
             else:
                 meters.append({"case": f"{name}: {mode} (an empty belt, moving)", "type": name,
-                               "kind": "chest", "x": ox + 15.5, "y": oy + 6.5})
+                               "kind": "chest", "cell": (ox + 15, oy + 6)})
             i += 1
     ox, oy = origin("rates", i)
     run(r, _LINE + "line(@ox@, @oy@ + 6, 12, 'iron-plate') out({ok = true})", ox=ox, oy=oy)
     meters.append({"case": "transport-belt: loader to loader, both lanes", "type": None,
-                   "kind": "chest", "x": ox + 15.5, "y": oy + 6.5})
+                   "kind": "chest", "cell": (ox + 15, oy + 6)})
     return meters
 
 
 def read_meters(r, meters):
+    """Each meter's count now: a chest (``cell``: the steel chest's origin cell) or a ring of
+    belts (``box``: its first and last cells)."""
     rows = []
     for m in meters:
         if m["kind"] == "chest":
             rows.append("{label = %s, kind = 'chest', x = %s, y = %s}" % (
-                json.dumps(m["case"]), m["x"], m["y"]))
+                json.dumps(m["case"]), *_pos("steel-chest", m["cell"])))
         else:
             rows.append("{label = %s, kind = 'ring', x0 = %s, y0 = %s, x1 = %s, y1 = %s}" % (
-                json.dumps(m["case"]), m["x0"], m["y0"], m["x1"], m["y1"]))
+                json.dumps(m["case"]), *link.game_area(m["box"])))
     return run(r, "local P = {" + ", ".join(rows) + "} local o = {tick = game.tick, n = {}} "
                   "for _, p in pairs(P) do local v = -1 "
                   "if p.kind == 'chest' then local c = s.find_entity('steel-chest', {p.x, p.y}) "
@@ -518,7 +536,8 @@ def read_meters(r, meters):
 
 def measure(r, meters, seconds, clear=False):
     if clear:                                       # a lab fixture: empty the sinks first
-        rows = ", ".join("{%s, %s}" % (m["x"], m["y"]) for m in meters if m["kind"] == "chest")
+        rows = ", ".join("{%s, %s}" % _pos("steel-chest", m["cell"]) for m in meters
+                         if m["kind"] == "chest")
         run(r, "for _, p in pairs({" + rows + "}) do local c = s.find_entity('steel-chest', "
                "{p[1], p[2]}) if c then c.clear_items_inside() end end out({ok = true})")
     a = read_meters(r, meters)
@@ -527,7 +546,7 @@ def measure(r, meters, seconds, clear=False):
     ticks = b["tick"] - a["tick"]
     out = {}
     for x, y in zip(a["n"], b["n"]):
-        out[x["label"]] = round((y["v"] - x["v"]) / (ticks / 60.0), 3) if ticks else None
+        out[x["label"]] = round((y["v"] - x["v"]) / (ticks / 60.0), 3) if ticks else None  # scan: rate
     return out, ticks
 
 
@@ -590,7 +609,7 @@ out({ok = true})""", rows=_rows(ghosts), dx=dx, dy=dy, fed=", ".join(map(str, fe
             taken=", ".join(map(str, taken)))
         for k in taken:
             meters.append({"case": f"balancer {label}: out {k}", "kind": "chest",
-                           "x": 105 + k + dx + 0.5, "y": 118.5 + dy})
+                           "cell": (105 + k + dx, 118 + dy)})
     return meters
 
 
@@ -599,9 +618,14 @@ def t_stack(r, units, bands, x0, coal="loader"):
     ``bands`` bands of 2 furnaces per column; ore by a loader at the bottom of each unit, plates
     into a chest by a loader, coal from the east (a loader: a full belt, or ``coal="inserter"``:
     one fast inserter, 2.5/s on one lane); medium poles on an energy interface."""
-    unit = [g for g in _ghosts("smelter-stack-ghosts.json") if 86 <= g["x"] < 97]
-    band = [g for g in unit if 108 <= g["y"] < 112 and g["n"] not in ("transport-belt",
-                                                                      "underground-belt")]
+    # the ghosts hold the game's positions (they go to the Lua as they are); a ghost is in the
+    # unit or the band by its origin cell (the game boundary)
+    def cell(g):
+        return CAT.origin_of(g["n"], g["x"], g["y"], g["d"])
+
+    unit = [g for g in _ghosts("smelter-stack-ghosts.json") if 86 <= cell(g)[0] <= 96]
+    band = [g for g in unit if 108 <= cell(g)[1] <= 111 and g["n"] not in ("transport-belt",
+                                                                            "underground-belt")]
     dx0, dy = x0 - 86, STACK_Y - 118
     east = dx0 + 11 * (units - 1)
     coal_lua = ("""
@@ -643,12 +667,14 @@ ei.electric_buffer_size = 100000000
 out({ok = true})""", units=units, bands=bands, unit=_rows(unit), band=_rows(band), dx0=dx0, dy=dy,
         east=east)
     return [{"case": f"stack {units}x{bands} bands, coal by {coal}: unit {u + 1} plates",
-             "kind": "chest", "x": 91.5 + dx0 + 11 * u, "y": 119.5 + dy,
+             "kind": "chest", "cell": (91 + dx0 + 11 * u, 119 + dy),
              "item": "iron-plate"} for u in range(units)]
 
 
-def powered(r, x0, y0, x1, y1):
-    """How many inserters in the box have no power (an inserter's electric network)."""
+def powered(r, box):
+    """How many inserters in ``box`` (its first and last cells) have no power (an inserter's
+    electric network)."""
+    x0, y0, x1, y1 = link.game_area(box)
     return run(r, "local n, off = 0, 0 for _, e in pairs(s.find_entities_filtered{area = "
                   "{{@x0@, @y0@}, {@x1@, @y1@}}, type = 'inserter', force = F}) do n = n + 1 "
                   "if not e.electric_network_id then off = off + 1 end end "
@@ -685,7 +711,7 @@ def main(argv):
         with srv.rcon() as r:
             r.lua(f"if not game.forces['{FORCE}'] then game.create_force('{FORCE}') end "
                   "rcon.print('ok')")
-            r.lua(link.lua_generate_area(SURF, FORCE, (-8, 0, 20 * CELL, STACK_Y + 16)))
+            r.lua(link.lua_generate_area(SURF, FORCE, (-8, 0, 20 * CELL - 1, STACK_Y + 15)))
             if "protos" in tests:
                 report["protos"] = t_protos(r)
                 for row in report["protos"]["rows"]:
@@ -769,7 +795,7 @@ def main(argv):
                     meters += t_stack(r, 2, 12, 20)
                     meters += t_stack(r, 1, 13, 60)
                     meters += t_stack(r, 3, 12, 100, coal="inserter")
-                    report["stack_power"] = powered(r, 0, STACK_Y - 80, 160, STACK_Y + 4)
+                    report["stack_power"] = powered(r, (0, STACK_Y - 80, 159, STACK_Y + 3))
                     print(f"stack inserters: {report['stack_power']}")
                 r.lua(f"game.speed = {SPEED} rcon.print('ok')")
                 time.sleep(12)                               # 120 game seconds to fill up

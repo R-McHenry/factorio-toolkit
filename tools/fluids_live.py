@@ -33,13 +33,13 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-from fkcore import compose, fkp, link  # noqa: E402
+from fkcore import cells, compose, fkp, link  # noqa: E402
 from fkcore import surface as surfacemod  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 GAME = os.path.join(os.path.dirname(HERE), "games", "lab-fluids")
 SURF, FORCE = "lab", "lab"
-REGION = (740, 400, 860, 560)          # x0, y0, x1, y1: the fluids worker's lab region
+REGION = (740, 400, 859, 559)          # the fluids worker's lab region: first and last cells
 COAL = 50
 
 
@@ -48,16 +48,17 @@ def say(r, text):
 
 
 def inside(x, y):
-    return REGION[0] <= x < REGION[2] and REGION[1] <= y < REGION[3]
+    return cells.in_box(REGION, (x, y))
 
 
 def lakes(game=GAME):
-    """{claim name: [(x, y)]} of the surface file's lake-* claims (the pumps' water)."""
+    """{claim name: [(x, y)]} of the surface file's lake-* claims (the pumps' water), each claim
+    its box's cells."""
     sf = surfacemod.load(os.path.join(game, "lab.surface"))
     out = {}
     for name, c in sorted(sf.claims.items()):
         if name.startswith("lake-"):
-            out[name] = [(x, y) for x in range(c.x0, c.x1) for y in range(c.y0, c.y1)]
+            out[name] = sorted(cells.box_cells((c.x0, c.y0, c.x1, c.y1)))
     return out
 
 
@@ -73,21 +74,25 @@ def composed(game=GAME, cat=None):
     return compose.compose(lay, facs, cat)
 
 
-def fixtures(s):
+def fixtures(s, cat):
     """(boilers [(x, y)], infinity pipes [(x, y, fluid)], machines {key: (name, x, y)}) of the
-    composed design, all inside REGION."""
+    composed design, all inside REGION, each at its game position (``cat.centre_of`` of its
+    origin cell: what the Lua finds it by)."""
     boilers, pipes, machines = [], [], {}
     for key in sorted(s.entities, key=fkp.natural_key):
         e = s.entities[key]
-        if not inside(e.x, e.y):
-            raise SystemExit(f"{key} at {e.x},{e.y} is outside the region {REGION}")
+        at, d = (e.x, e.y), e.dir                       # scan: compose.Placed's cell
+        if not inside(*at):
+            raise SystemExit(f"{key} at {at[0]},{at[1]} is outside the region "
+                             f"{cells.area_text(REGION)}")
+        gx, gy = cat.centre_of(e.name, at, d)
         if e.name == "boiler":
-            boilers.append((float(e.x), float(e.y)))
+            boilers.append((gx, gy))
         elif e.name == "infinity-pipe":
-            pipes.append((float(e.x), float(e.y), e.attrs["fluid"]))
+            pipes.append((gx, gy, e.attrs["fluid"]))
         if e.name in ("offshore-pump", "boiler", "steam-engine", "chemical-plant",
                       "infinity-pipe"):
-            machines[key] = (e.name, float(e.x), float(e.y))
+            machines[key] = (e.name, gx, gy)
     return boilers, pipes, machines
 
 
@@ -197,7 +202,8 @@ def step_water(r, a):
 
 
 def step_start(r, a):
-    boilers, pipes, _m = fixtures(composed())
+    cat = Catalog.load()
+    boilers, pipes, _m = fixtures(composed(cat=cat), cat)
     got = r.lua(lua_start(boilers, pipes)).split()
     say(r, f"lab fixtures: {got[0]} coal into {len(boilers)} boilers, {got[1]} infinity pipe(s) "
            f"set to {', '.join(f for _x, _y, f in pipes)}")
@@ -205,7 +211,8 @@ def step_start(r, a):
 
 
 def step_measure(r, a):
-    _b, _p, machines = fixtures(composed())
+    cat = Catalog.load()
+    _b, _p, machines = fixtures(composed(cat=cat), cat)
     taken = int(r.lua(lua_empty(machines)).strip() or 0)
     print(f"measure: {taken} items taken out of the chemical plant's output first")
     s0 = json.loads(r.lua(lua_sample(machines)))
@@ -231,7 +238,7 @@ def step_measure(r, a):
 
 
 def step_info(r, a):
-    x0, y0, x1, y1 = REGION
+    x0, y0, x1, y1 = link.game_area(REGION)
     cx, cy = a.chunk
     got = json.loads(r.lua(LUA_INFO % (x0, y0, x1, y1, cx - 2, cx + 2, cy - 2, cy + 2)))
     print(f"info: {got['entities']} entities in the region; chunks of the square around "

@@ -115,8 +115,9 @@ def _write(path, text):
         fh.write(text)
 
 
-def _rename(e, prefix, nets, dx, dy, owner_cover="power"):
-    """An entity of a merged factory, renamed under ``prefix`` and moved by (dx, dy)."""
+def _rename(e, sub, lay, prefix, nets, dx, dy):
+    """An entity of the merged factory ``sub``, renamed under ``prefix`` and moved by the step
+    (dx, dy): the entity of ``lay`` at its origin cell plus the step, its direction kept."""
     owner, local = e.key.rsplit("/", 1)
     attrs = dict(e.attrs)
     if attrs.get("net"):                    # each net of a belt of two (a|b: prefix/a|prefix/b)
@@ -127,12 +128,8 @@ def _rename(e, prefix, nets, dx, dy, owner_cover="power"):
         key = f"{owner}/{prefix}-{local}"
     else:
         key = f"{prefix}/{e.key}"
-    return fkpmod.Entity(key, e.name, _clean(float(e.x) + dx), _clean(float(e.y) + dy), e.dir,
-                         attrs)
-
-
-def _clean(v):
-    return int(v) if float(v).is_integer() else v
+    x, y = sub.xy(e)
+    return lay.entity(key, e.name, x + dx, y + dy, sub.dir(e), attrs)
 
 
 def _fold(game, sources, into, plot, change, existing=None):
@@ -154,12 +151,11 @@ def _fold(game, sources, into, plot, change, existing=None):
         covers = set(sub.covers)
         for path, rec in sub.insts.items():
             lay.insts[f"{name}/{path}"] = fkpmod.Inst(f"{name}/{path}", rec.kind, dict(rec.params),
-                                                     _clean(rec.x + dx), _clean(rec.y + dy), rec.rot,
-                                                     rec.sig)
+                                                     rec.x + dx, rec.y + dy, rec.rot, rec.sig)
         for c in sub.covers.values():
             lay.covers.setdefault(c.name, fkpmod.Cover(c.name, c.kind, dict(c.params)))
         for e in sub.entities.values():
-            lay.add(_rename(e, name, {"covers": covers}, dx, dy))
+            lay.add(_rename(e, sub, lay, name, {"covers": covers}, dx, dy))
         change.add(f"{name}: {len(sub.insts)} instances and {len(sub.entities)} entities moved "
                    f"into {into}.fkp under {name}/ (offset {dx},{dy}), keys renamed, nothing moved "
                    "in the world")
@@ -243,10 +239,10 @@ def insert(game, component_dir, name, into, at) -> Change:
         covers = set(sub.covers)
         for path, rec in sub.insts.items():
             lay.insts[f"{name}/{path}"] = fkpmod.Inst(f"{name}/{path}", rec.kind, dict(rec.params),
-                                                     _clean(rec.x + at[0]),
-                                                     _clean(rec.y + at[1]), rec.rot, rec.sig)
+                                                     rec.x + at[0], rec.y + at[1], rec.rot,
+                                                     rec.sig)
         for e in sub.entities.values():
-            lay.add(_rename(e, name, {"covers": covers}, at[0], at[1]))
+            lay.add(_rename(e, sub, lay, name, {"covers": covers}, at[0], at[1]))
         _write(lay_path, fkpmod.dumps(lay))
         change.add(f"{into}.fkp: its {len(sub.entities)} entities copied under {name}/")
     return change

@@ -6,7 +6,7 @@ branch hung off the hidden entrance. An overlap among this run's carriers is now
 failure of its own."""
 import unittest
 
-from fkcore import expand, fkp, route
+from fkcore import centres, expand, route
 from tests.test_stacks import CAT, LINE, flat_of
 
 
@@ -15,12 +15,12 @@ class JudgeSeesOverlaps(unittest.TestCase):
     def setUpClass(cls):
         cls.flat = flat_of(LINE)
         lay, _ = expand.expand_factory(cls.flat, CAT)
-        cls.lay = route.route_layout(cls.flat, lay, CAT).layout
+        cls.lay = route.route_layout(cls.flat, centres.enter(lay, CAT), CAT).layout
         cls.js = {"fe": route.NetJob("fe"), "line/0/f": route.NetJob("line/0/f")}
 
     def with_extra(self, key, like):
         e = self.lay.entities[like]
-        extra = fkp.Entity(key, "transport-belt", e.x, e.y, (e.dir + 4) % 16, dict(e.attrs))
+        extra = centres.Entity(key, "transport-belt", e.x, e.y, (e.dir + 4) % 16, dict(e.attrs))
         self.lay.entities[key] = extra
         return extra
 

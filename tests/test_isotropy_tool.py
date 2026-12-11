@@ -41,20 +41,27 @@ class IsotropyToolTest(unittest.TestCase):
         self.assertIn("a = Assembler<recipe=iron-gear-wheel> @(0, 0, rot 1)", text)
 
     def test_undo_inverts_the_turn(self):
+        from fkcore.catalog import Catalog
+        cat = Catalog.load()
         for rot in range(4):
             u = isotropy.Undo((100, 100), rot, (100, 100))
-            for x, y in ((103.5, 102.5), (90, 117), (100, 100)):      # about cell (100, 100)
-                tx, ty = isotropy.turn_pt(x - 100.5, y - 100.5, rot)
-                self.assertEqual(u.pt(tx + 100.5, ty + 100.5), (x, y))
+            for x, y in ((103, 102), (90, 117), (100, 100)):          # about cell (100, 100)
+                tx, ty = isotropy.turn_pt(x - 100, y - 100, rot)
+                self.assertEqual(u.tile((tx + 100, ty + 100)), (x, y))
             self.assertEqual(u.tile(tuple(v + 100 for v in isotropy.turn_pt(3, -2, rot))),
                              (103, 98))
             self.assertEqual(u.tile((100, 100)), (100, 100))
             self.assertEqual(u.dir((4 + 4 * rot) % 16), 4)
-            ax, ay = isotropy.turn_pt(-0.5, -0.5, rot)
-            bx, by = isotropy.turn_pt(2.5, 0.5, rot)
-            turned = (min(ax, bx) + 100.5, min(ay, by) + 100.5, max(ax, bx) + 100.5,
-                      max(ay, by) + 100.5)
+            # a box, its first and last cells
+            ax, ay = isotropy.turn_pt(0, 0, rot)
+            bx, by = isotropy.turn_pt(3, 1, rot)
+            turned = (min(ax, bx) + 100, min(ay, by) + 100, max(ax, bx) + 100,
+                      max(ay, by) + 100)
             self.assertEqual(u.box(turned), (100, 100, 103, 101))
+            # an uneven entity (a 3x2 boiler, facing E at rot 0) turned with its build
+            ox, oy = isotropy.turn_pt(2, 1, rot)
+            self.assertEqual(u.entity(cat, "boiler", (ox + 100, oy + 100), (4 + 4 * rot) % 16),
+                             ((102, 101), 4))
 
     def test_a_clean_design_reads_the_same_at_rot_2(self):
         _ok, results, builds = isotropy.run_design(

@@ -1,10 +1,9 @@
 """A sub-module instance's rot turns its whole contents about the module's origin cell, its
 @(x, y)."""
-import math
 import os
 import unittest
 
-from fkcore import connect, expand, fkp, lang, route
+from fkcore import cells, centres, connect, expand, fkp, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -37,28 +36,31 @@ def placed(rot):
     return build(BLOCK + f"b = Block @({X0}, {Y0}, rot {rot})\n")
 
 
-def about(x, y, d, rot):
-    """(x, y) and direction d turned ``rot`` quarter turns clockwise about (0, 0)."""
-    for _ in range(rot % 4):
-        x, y = -y, x
-        if d is not None:
-            d = (d + 4) % 16
-    return x, y, d
+def turn_dir(d, rot):
+    """Direction ``d`` turned ``rot`` quarter turns clockwise (None stays None)."""
+    return None if d is None else cells.turn_dir(d, rot)
 
 
-def turned(x, y, d, rot, size=None):
-    """A point of the rot-0 layout where turning the module ``rot`` about its origin cell (the
-    middle of cell (X0, Y0)) puts it."""
-    tx, ty, td = about(float(x) - X0 - 0.5, float(y) - Y0 - 0.5, d, rot)
-    return tx + X0 + 0.5, ty + Y0 + 0.5, td
+def turned(x, y, rot, at=(X0, Y0)):
+    """Cell (x, y) of the rot-0 layout where turning the module ``rot`` quarter turns clockwise
+    about its origin cell ``at`` puts it."""
+    tx, ty = cells.turn(x - at[0], y - at[1], rot)
+    return tx + at[0], ty + at[1]
 
 
 def tiles(lay):
-    return {t: k for k, e in lay.entities.items() for t in fkp.tiles_of(CAT, e)}
+    return {t: k for k, e in lay.entities.items() for t in lay.cells(CAT, e)}
 
 
-def where(e):
-    return e.name, float(e.x), float(e.y), e.dir
+def where(lay, e):
+    """An entity as laid: its name, the cells it covers and its direction."""
+    return e.name, frozenset(lay.cells(CAT, e)), lay.dir(e)
+
+
+def turned_where(lay, e, rot, at=(X0, Y0)):
+    """``where`` of entity ``e`` of the rot-0 layout ``lay``, turned with its module."""
+    return (e.name, frozenset(turned(x, y, rot, at) for x, y in lay.cells(CAT, e)),
+            turn_dir(lay.dir(e), rot))
 
 
 class ModuleRotTest(unittest.TestCase):
@@ -82,8 +84,8 @@ class ModuleRotTest(unittest.TestCase):
             self.assertEqual(fkp.invariants(lay, CAT), [], rot)
             self.assertEqual(sorted(lay.entities), sorted(self.lay0.entities), rot)
             for key, e in self.lay0.entities.items():
-                self.assertEqual(where(lay.entities[key]),
-                                 (e.name,) + turned(e.x, e.y, e.dir, rot, self.size), (rot, key))
+                self.assertEqual(where(lay, lay.entities[key]),
+                                 turned_where(self.lay0, e, rot), (rot, key))
 
     def test_tile_by_tile(self):
         before = tiles(self.lay0)
@@ -91,8 +93,7 @@ class ModuleRotTest(unittest.TestCase):
             _flat, lay, _notes = placed(rot)
             want = {}
             for (tx, ty), key in before.items():
-                x, y, _d = turned(tx + 0.5, ty + 0.5, None, rot, self.size)
-                want[(math.floor(x), math.floor(y))] = key
+                want[turned(tx, ty, rot)] = key
             self.assertEqual(tiles(lay), want, rot)
 
     def test_rows_turn_with_the_module(self):
@@ -101,26 +102,28 @@ class ModuleRotTest(unittest.TestCase):
             for path in ROWS:
                 rec0, rec = self.lay0.insts[path], lay.insts[path]
                 self.assertEqual(rec.rot, (rec0.rot + rot) % 4, (rot, path))
-                want = [(role, side, net, turned(x, y, d, rot, self.size))
+                want = [(role, side, net, turned(x, y, rot) + (turn_dir(d, rot),))
                         for role, side, net, (x, y, d)
                         in expand.attach_points(self.flat0, self.lay0, path, CAT)]
-                got = [(role, side, net, (float(x), float(y), d))
+                got = [(role, side, net, (x, y, d))
                        for role, side, net, (x, y, d) in expand.attach_points(flat, lay, path, CAT)]
                 self.assertEqual(got, want, (rot, path))
 
     def test_nested_modules_compose(self):
-        # Outer turns Block a quarter about Block's origin, then is turned a quarter itself; a
-        # quarter turn about cell (39, 3) is one about the grid corner (40, 3), and (59, 50)'s is
-        # (60, 50)'s
+        # Outer turns Block a quarter about Block's origin cell (39, 3), then is turned a quarter
+        # itself about its own (59, 50)
         flat, lay, notes = build(BLOCK + "module Outer {\n    blk = Block @(39, 3, rot 1)\n}\n"
                                  "o = Outer @(59, 50, rot 1)\n")
         self.assertEqual(notes, [n.replace("b/", "o/blk/", 1) for n in self.notes0])
         self.assertEqual(fkp.invariants(lay, CAT), [])
         for key, e in self.lay0.entities.items():
-            x, y, d = about(float(e.x) - X0, float(e.y) - Y0, e.dir, 1)
-            x, y, d = about(x + 40, y + 3, d, 1)
-            self.assertEqual(where(lay.entities["o/blk/" + key[2:]]), (e.name, x + 60, y + 50, d),
-                             key)
+            got = set()
+            for x, y in self.lay0.cells(CAT, e):
+                x, y = cells.turn(x - X0, y - Y0, 1)            # Block's own, turned in Outer
+                x, y = cells.turn(x + 39, y + 3, 1)              # Outer's, turned on the factory
+                got.add((x + 59, y + 50))
+            self.assertEqual(where(lay, lay.entities["o/blk/" + key[2:]]),
+                             (e.name, frozenset(got), turn_dir(self.lay0.dir(e), 2)), key)
         self.assertEqual(lay.insts["o/blk/ore"].rot, 0)        # 2 + 1 + 1
 
     def test_an_imported_literal_turns_with_its_module(self):
@@ -132,15 +135,15 @@ class ModuleRotTest(unittest.TestCase):
         self.assertEqual(lay1.insts["p/r"].rot, 1)
         self.assertTrue(lay0.entities)
         for key, e in lay0.entities.items():
-            self.assertEqual(where(lay1.entities[key]),
-                             (e.name,) + turned(e.x, e.y, e.dir, 1), key)
+            self.assertEqual(where(lay1, lay1.entities[key]), turned_where(lay0, e, 1), key)
 
     def test_nets_connect_after_routing_in_every_rot(self):
         for rot in range(4):
             flat, lay, _notes = placed(rot)
-            r = route.route_layout(flat, lay, CAT)
+            r = route.route_layout(flat, centres.enter(lay, CAT), CAT)   # the router's side
             self.assertEqual(r.failed, {}, (rot, r.lines))
-            self.assertEqual(fkp.invariants(r.layout, CAT, nets=flat.nets), [], rot)
+            self.assertEqual(fkp.invariants(centres.leave(r.layout, CAT), CAT, nets=flat.nets), [],
+                             rot)
             rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
             self.assertEqual({n: x.status for n, x in rep.nets.items()},
                              {n: "connected" for n in flat.nets}, (rot, rep.lines()))

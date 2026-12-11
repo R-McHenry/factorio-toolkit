@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import connect, expand, route, routed
+from fkcore import centres, connect, expand, route, routed
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
@@ -88,13 +88,15 @@ class DropsTest(unittest.TestCase):
                                    if a == "r/m0" and via == "pickup"]), bool(picks), wall)
 
     def test_a_drill_s_lane_is_measured(self):
-        from fkcore import fkp, lanes
+        from fkcore import lanes
         for belt, tiles, lane in ((4, [(0.5, -1.5), (1.5, -1.5)], "R"),     # across: the near one
                                   (12, [(0.5, -1.5), (-0.5, -1.5)], "L"),
                                   (0, [(0.5, -1.5), (0.5, -2.5)], "R"),     # in line: the right
                                   (8, [(0.5, -1.5), (0.5, -2.5)], "R")):
-            ents = [fkp.Entity("d", "electric-mining-drill", 0.5, 0.5, 0, {"resource": "iron-ore"})]
-            ents += [fkp.Entity(f"b{i}", "transport-belt", x, y, belt, {})
+            # the router's rows, at their game centres
+            ents = [centres.Entity("d", "electric-mining-drill", 0.5, 0.5, 0,
+                                   {"resource": "iron-ore"})]
+            ents += [centres.Entity(f"b{i}", "transport-belt", x, y, belt, {})
                      for i, (x, y) in enumerate(tiles)]
             got = [e.dst for e in lanes.build(ents, CAT).edges() if e.via == "mine"]
             self.assertEqual(got, [("b0", lane)], belt)
@@ -145,7 +147,7 @@ class DrillCellsTest(unittest.TestCase):
             fh.write(text)
         flat = elaborate_file(path, CAT)
         lay, _notes = expand.expand_factory(flat, CAT)
-        return flat, lay, route.route_layout(flat, lay, CAT)
+        return flat, lay, route.route_layout(flat, centres.enter(lay, CAT), CAT)
 
     def connected(self, flat, r):
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat), flat._port_edges)
@@ -166,7 +168,7 @@ class DrillCellsTest(unittest.TestCase):
     def test_the_cell_row_lays_no_belt_and_its_drill_is_a_drop_driver(self):
         flat, lay, _r = self.build(CELL + LINE.format(cell="DrillCell"))
         self.assertFalse(any(k.startswith("col/0/d/outb") for k in lay.entities))
-        job = route.jobs(flat, lay, CAT)["col/0/o"]
+        job = route.jobs(flat, centres.enter(lay, CAT), CAT)["col/0/o"]
         self.assertEqual(job.drops, {"col/0/d/m0": (11, 11)})
         self.assertIn((11, 11), job.ends())
 

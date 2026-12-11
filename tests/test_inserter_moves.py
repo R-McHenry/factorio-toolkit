@@ -8,7 +8,7 @@ one hand passes what the goals below it take. One test a promise."""
 import math
 import unittest
 
-from fkcore import arms, avail, connect, expand, lang, lanesearch as ls, route, routed
+from fkcore import arms, avail, centres, connect, expand, lang, lanesearch as ls, route, routed
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.steiner import DX, DY, Grid
@@ -157,7 +157,7 @@ class CoalTest(unittest.TestCase):
         # on from the belt (no splitter), and every burner gets the coal it asks for
         f = lang.parse(BURNERS, "t.fk")
         flat = elaborate(f, dict(f.modules), CAT, "t")
-        lay = expand.expand_factory(flat, CAT)[0]
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)     # the router's side
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
@@ -186,7 +186,7 @@ class KindTest(unittest.TestCase):
     def routed(self, **kw):
         f = lang.parse(STEAM, "t.fk")
         flat = elaborate(f, dict(f.modules), CAT, "t")
-        lay = expand.expand_factory(flat, CAT)[0]
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)     # the router's side
         r = route.route_layout(flat, lay, CAT, **kw)
         self.assertEqual(r.failed, {})
         return r

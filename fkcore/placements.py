@@ -10,10 +10,10 @@ entity by entity). It lives in ``out`` because it is a record of the world, not 
 (nothing in ``game/`` reads it to lay anything out), and per surface because areas are.
 
 One record per paste, replaced on a rebuild (the same id, or the same module pasted inside its
-old area), never piled up:
+old area), never piled up. ``origin`` is a cell and ``area`` a box, its first and last cells:
 
     {"id": "iron", "surface": "nauvis", "module": "smelting", "instance": "iron",
-     "artifact": "store:3f2a...", "origin": [40, -20], "rot": 0, "area": [40, -20, 70, 10],
+     "artifact": "store:3f2a...", "origin": [40, -20], "rot": 0, "area": [40, -20, 69, 9],
      "tick": 123456, "label": "fk build nauvis.build.fkb", "source": "build",
      "file": null, "count": 212}
 
@@ -31,13 +31,14 @@ What reads it: ``sense`` (a standing entity inside a placement that is not this 
 ``placed``, explained, not a foreign change; on a design tile it is a MISMATCH whose owner is the
 placement), ``fk look ID`` / ``fk diff ID`` (the placement's area, headed by its module and
 origin), ``fk capture --from ID`` (the selection as source, anchored where it stands), ``fk adopt
-ID``. Pure but for ``load`` / ``save``; stdlib only.
+ID``. The file says it holds boxes of cells (``"cells": true``); ``load`` refuses one that does
+not. Pure but for ``load`` / ``save``;
+stdlib only.
 """
 from __future__ import annotations
 
 import hashlib
 import json
-import math
 import os
 import re
 from dataclasses import asdict, dataclass, field
@@ -45,7 +46,7 @@ from dataclasses import asdict, dataclass, field
 from . import cells
 from . import fkp as fkpmod
 
-__all__ = ["Record", "path", "load", "save", "put", "put_all", "unique_id", "rows_key",
+__all__ = ["Record", "path", "load", "save", "put", "put_all", "unique_id", "rows_key", "cell_rows",
            "artifact_of", "from_apply", "explaining", "at", "find", "resolve", "head", "lines",
            "paste_rows", "SHARED"]
 
@@ -60,26 +61,25 @@ class Record:
     module: str                        # the module (or --as NAME, or the surface for SHARED)
     instance: str | None = None        # the factory / instance on the surface, when it has one
     artifact: str | None = None        # store:<key> | rows:<sha> | None (register: unknown)
-    origin: list = field(default_factory=lambda: [0, 0])
+    origin: list = field(default_factory=lambda: [0, 0])     # a cell
     rot: int = 0
-    area: list = field(default_factory=lambda: [0, 0, 0, 0])
+    area: list = field(default_factory=lambda: [0, 0, 0, 0])  # a box: first and last cells
     tick: int | None = None
     label: str = ""
     source: str = "build"              # build | alone | paste | register
     file: str | None = None            # fk paste: the file pasted (relative to the game folder)
     count: int = 0                     # entities in the paste
-    #: 41-hull (PLAN-ORGANIC H4): the placement's frame as row runs ``[[y, x0, x1], ...]`` in
-    #: map coordinates when it is not its ``area`` box (a shaped module); None for a box
+    #: 41-hull (PLAN-ORGANIC H4): the placement's frame as row runs ``[[y, x0, x1], ...]``
+    #: (columns x0 to x1 of row y, both included) on the map when it is not its ``area`` box (a
+    #: shaped module); None for a box
     frame: list | None = None
 
     def contains(self, x, y):
-        """True when tile (x, y) (a position works too) is inside the record's area: its frame's
-        tiles when it has one, else its box."""
-        tx, ty = math.floor(float(x)), math.floor(float(y))
+        """True when cell (x, y) is inside the record's area: its frame's cells when it has one,
+        else its box."""
         if self.frame:
-            return any(ry == ty and a <= tx < b for ry, a, b in self.frame)
-        x0, y0, x1, y1 = self.area
-        return x0 <= tx < x1 and y0 <= ty < y1
+            return any(ry == y and a <= x <= b for ry, a, b in self.frame)
+        return cells.in_box(self.area, (x, y))
 
     def as_json(self):
         return asdict(self)
@@ -92,13 +92,17 @@ def path(game, surface):
 
 
 def load(game, surface):
-    """{id: Record} of ``surface``'s registry; {} when there is none yet."""
+    """{id: Record} of ``surface``'s registry; {} when there is none yet. A file without
+    ``"cells": true`` holds half-open areas and is a ValueError."""
     p = path(game, surface)
     if not os.path.exists(p):
         return {}
     with open(p, encoding="utf-8") as fh:
         data = json.load(fh)
     out = {}
+    if data.get("cells") is not True:
+        raise ValueError(f"{p}: this placements file does not hold boxes of cells: delete it and "
+                         "register the placements again")
     for row in data.get("placements") or ():
         try:
             rec = Record(**{k: row.get(k) for k in Record.__dataclass_fields__ if k in row})
@@ -115,7 +119,7 @@ def save(game, surface, records):
     with open(p, "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"surface": surface,
                    "about": "what was pasted, one record per artifact (fkcore.placements)",
-                   "placements": rows}, fh, indent=1)
+                   "cells": True, "placements": rows}, fh, indent=1)
         fh.write("\n")
 
 
@@ -150,25 +154,39 @@ def unique_id(records, stem, module, origin):
     return name
 
 
+def cell_rows(rows, cat=None):
+    """Codec rows (the game's positions) as the rows :func:`rows_key` takes: each ``x``, ``y``
+    its origin cell (``cat.origin_of``; ``cat`` None takes the default catalog)."""
+    from .codec import default_catalog
+    cat = default_catalog(cat)
+    out = []
+    for r in rows:
+        x, y = cat.origin_of(r["name"], float(r["x"]), float(r["y"]), r.get("direction"))
+        out.append({"name": r["name"], "x": x, "y": y, "direction": r.get("direction")})
+    return out
+
+
 def rows_key(rows, origin=(0, 0)):
-    """``rows:<sha>`` over the pasted rows' names, positions relative to ``origin`` and
-    directions: the artifact key of a paste no compile store entry stands for."""
+    """``rows:<sha>`` over the pasted rows' names, origin cells relative to the cell ``origin``
+    and directions: the artifact key of a paste no compile store entry stands for. ``rows``:
+    ``{name, x, y, direction}`` at their origin cells (scene things are; codec rows go through
+    :func:`cell_rows`)."""
     ox, oy = origin
-    rel = sorted((r["name"], round(float(r["x"]) - ox, 3), round(float(r["y"]) - oy, 3),
-                  r.get("direction")) for r in rows)
+    rel = sorted(((r["name"], r["x"] - ox, r["y"] - oy, r.get("direction")) for r in rows),
+                 key=lambda q: (q[0], q[1], q[2], -1 if q[3] is None else q[3]))
     blob = json.dumps(rel, separators=(",", ":"))
     return "rows:" + hashlib.sha1(blob.encode()).hexdigest()[:12]
 
 
-def artifact_of(out, module, rows, origin=(0, 0)):
+def artifact_of(out, module, rows, origin=(0, 0), cat=None):
     """The compile store's current key for ``module`` (``store:<key>``) when it has one under
-    ``out``, else :func:`rows_key`."""
+    ``out``, else :func:`rows_key` of the codec rows ``rows``."""
     if out and module:
         from . import compiled
         key = compiled.current(out, module)
         if key:
             return f"store:{key}"
-    return rows_key(rows, origin)
+    return rows_key(cell_rows(rows, cat), origin)
 
 
 def _factory_of(src, s):
@@ -191,16 +209,16 @@ def from_apply(s, rows, cat, modules=None, out=None, tick=None, label=""):
     for factory, mine in sorted(by.items(), key=lambda kv: (kv[0] is None, kv[0] or "")):
         box = scope_area(mine, cat, margin=0)
         if factory is None:
-            recs.append(Record(SHARED, s.name, s.name, None, rows_key(mine), [box[0], box[1]], 0,
-                               list(box), tick, label, "build", None, len(mine)))
+            recs.append(Record(SHARED, s.name, s.name, None, rows_key(cell_rows(mine, cat)),
+                               [box[0], box[1]], 0, list(box), tick, label, "build", None,
+                               len(mine)))
             continue
         p = s.plots[factory]
         module = (modules or {}).get(factory) or p.params.get("module") or factory
-        px, py, px1, py1 = p.box()
-        area = [min(px, box[0]), min(py, box[1]), max(px1, box[2]), max(py1, box[3])]
+        area = list(cells.union(p.box(), box))
         recs.append(Record(factory, s.name, module, factory,
-                           artifact_of(out, module, mine, (p.x, p.y)), [p.x, p.y], int(p.rot),
-                           area, tick, label, "build", None, len(mine)))
+                           artifact_of(out, module, mine, (p.x, p.y), cat), [p.x, p.y],
+                           int(p.rot), area, tick, label, "build", None, len(mine)))
     return recs
 
 
@@ -214,7 +232,7 @@ def explaining(records, s):
 
 
 def at(records, x, y):
-    """The first record (by id) whose area holds tile (x, y), or None."""
+    """The first record (by id) whose area holds cell (x, y), or None."""
     recs = list(records.values()) if isinstance(records, dict) else list(records or ())
     for rec in sorted(recs, key=lambda r: fkpmod.natural_key(r.id)):
         if rec.contains(x, y):
@@ -242,10 +260,11 @@ def is_area(text):
 
 
 def resolve(game, text, surface=None):
-    """``X0,Y0,X1,Y1`` -> (None, area); a placement id -> (its Record, its area). KeyError when
-    the id is unknown (its text names the ids there are)."""
+    """``X0,Y0,X1,Y1`` -> (None, area); a placement id -> (its Record, its area). An area is a
+    box, its first and last cells. KeyError when the id is unknown (its text names the ids there
+    are)."""
     if is_area(text):
-        return None, cells.half_open(cells.area(text))
+        return None, cells.area(text)
     got = find(game, text, surface)
     if got is None:
         have = []
@@ -266,7 +285,7 @@ def head(rec):
         else f"{rec.module} as {rec.instance}"
     out = (f"placement {rec.id}: {what} at {fkpmod.fmt(rec.origin[0])},{fkpmod.fmt(rec.origin[1])}"
            + (f" rot {rec.rot}" if rec.rot else "")
-           + f", area {cells.area_text(cells.from_half_open(rec.area))}, {rec.count} entities")
+           + f", area {cells.area_text(rec.area)}, {rec.count} entities")
     if rec.artifact:
         out += f", {rec.artifact}"
     out += f" ({rec.source}" + (f" of {rec.file}" if rec.file else "") \
@@ -282,35 +301,45 @@ def lines(records):
                                               for k in sorted(records, key=fkpmod.natural_key)]
 
 
-def _about_origin(x, y, rot):
-    for _ in range(rot % 4):
-        x, y = -y, x
-    return x, y
-
-
-def _clean(v):
-    v = float(v)
-    return int(v) if v.is_integer() else v
+def turned(cat, name, cell, d, rot):
+    """An entity of ``name`` at origin ``cell`` facing ``d``, turned ``rot`` quarter turns
+    clockwise about cell (0, 0) (G9): -> (its origin cell, its direction). Its cells turn with
+    it. One with no direction keeps none where its turned cells stand as its north footprint (a
+    square one, by the origin of the turned box); a turned one that isn't square gets the turn
+    as its direction."""
+    rot = int(rot) % 4
+    if not rot:
+        return tuple(cell), d
+    if d is not None:
+        return cells.turn(cell[0], cell[1], rot), cells.turn_dir(d, rot)
+    box = cells.turn_box(cat.box(name, tuple(cell), None), rot)
+    w, h = cat.size(name)
+    if cells.box_size(box) != (w, h):
+        return cells.turn(cell[0], cell[1], rot), cells.turn_dir(None, rot)
+    low = cells.north_box((w, h))
+    return (box[0] - low[0], box[1] - low[1]), None
 
 
 def paste_rows(file, inst, cat, at, rot=0):
     """The codec rows of a Literal file (``fkcore.literal``: a blueprint string, a ``{"bp"}`` or
-    an entity list, a capture's file) placed with its own origin, the file's (0, 0), at ``at``
-    and turned ``rot`` quarter turns clockwise about it (3.0.1: origins, not edges). Keyed
-    ``<inst>/<name><k>`` as a Literal's entities are, with their settings and circuit wires."""
+    an entity list, a capture's file) placed with its own origin, the file's cell (0, 0), on cell
+    ``at`` and turned ``rot`` quarter turns clockwise about it (3.0.1: origins, not edges; G17).
+    Keyed ``<inst>/<name><k>`` as a Literal's entities are, with their settings and circuit
+    wires; each row at its game position (``cat.centre_of``), the blueprint's side."""
     from . import literal
     ents, _size, (x0, y0) = literal.import_entities(file, inst, cat)
-    rot = int(rot) % 4
     rows = []
     for e in ents:
-        fx, fy = float(e.x) + x0, float(e.y) + y0
-        tx, ty = _about_origin(fx, fy, rot)
-        d = e.dir
-        if d is not None and rot:
-            d = (int(d) + 4 * rot) % 16
-        rows.append({"src": e.key, "name": e.name, "x": _clean(at[0] + tx),
-                     "y": _clean(at[1] + ty), "direction": d, "attrs": dict(e.attrs)})
+        ex, ey = e.xy(e.node)                   # the Literal's own frame, its first cell (0, 0)
+        (tx, ty), d = turned(cat, e.name, (ex + x0, ey + y0), e.d(e.node), rot)
+        gx, gy = cat.centre_of(e.name, (at[0] + tx, at[1] + ty), d)
+        rows.append({"src": e.key, "name": e.name, "x": _num(gx), "y": _num(gy),
+                     "direction": d, "attrs": dict(e.attrs)})
     return rows
+
+
+def _num(v):
+    return int(v) if v == int(v) else v
 
 
 #: 68-paste P3: the owner of an ``fk paste``'s rows in the own record and its design:
@@ -337,8 +366,10 @@ def paste_surface(surface, pid, rows, cat, wires=()):
     for row in rows:
         key = head + str(row["src"]).split("/", 1)[-1]
         d = row.get("direction")
-        tiles = tuple(cat.tiles(row["name"], float(row["x"]), float(row["y"]), d or 0))
-        ps.entities[key] = compose.Placed(key, row["name"], row["x"], row["y"], d,
+        # the codec row's game position -> the entity's origin cell (the game boundary)
+        x, y = cat.origin_of(row["name"], float(row["x"]), float(row["y"]), d)
+        tiles = tuple(sorted(cat.cells(row["name"], (x, y), d)))
+        ps.entities[key] = compose.Placed(key, row["name"], x, y, d,
                                           dict(row.get("attrs") or {}), None, tiles)
         for tile in tiles:
             ps.tiles[tile] = key

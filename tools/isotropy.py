@@ -53,7 +53,6 @@ Exit status: 0 when every build matches (routes and cover at ``equal cost`` coun
 1 otherwise, 2 when a build failed to run.
 """
 import argparse
-import math
 import os
 import re
 import shutil
@@ -66,7 +65,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from fkcore import expand, flow  # noqa: E402
+from fkcore import cells, expand, flow  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 EX = os.path.join(ROOT, "agent", "docs", "examples")
@@ -96,7 +95,7 @@ TOP_WORDS = ("import", "kind", "tiers", "keep-out", "power", "copper")
 WRAPPER = "IsoWrap"
 WRAP_INST = "iso"
 
-_HINT = re.compile(r"@\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*(?:,\s*rot\s+(-?\d+)\s*)?\)")
+_HINT = re.compile(r"@\(\s*(-?\d+)\s*,\s*(-?\d+)\s*(?:,\s*rot\s+(-?\d+)\s*)?\)")
 _NUM = re.compile(r"-?\d+(?:\.\d+)?")
 
 
@@ -104,41 +103,39 @@ _NUM = re.compile(r"-?\d+(?:\.\d+)?")
 
 def turn_pt(x, y, k):
     """(x, y) turned k quarter turns clockwise about (0, 0) (y down, as the game's map)."""
-    for _ in range(k % 4):
-        x, y = -y, x
-    return x, y
-
-
-def _clean(v):
-    v = round(v, 6)
-    return int(v) if v == int(v) else v
+    return cells.turn(x, y, k)
 
 
 class Undo:
-    """Undoes one build's placement: a turn of ``rot`` about the origin cell ``at`` (its middle)
-    -> the rot-0 frame at the baseline's cell ``base``. Points are entity centres or box corners
-    in the game's coordinates; tiles are whole tiles."""
+    """Undoes one build's placement: a turn of ``rot`` about the origin cell ``at`` -> the rot-0
+    frame at the baseline's cell ``base``. Everything is whole cells: a cell turns about ``at``
+    as a cell, a box by its first and last cells, an entity by the cells it covers."""
 
     def __init__(self, at, rot, base):
         self.at, self.rot, self.base = at, rot % 4, base
 
-    def pt(self, x, y):
-        x, y = turn_pt(float(x) - self.at[0] - 0.5, float(y) - self.at[1] - 0.5, -self.rot)
-        return _clean(x + self.base[0] + 0.5), _clean(y + self.base[1] + 0.5)
-
     def tile(self, t):
-        x, y = self.pt(t[0] + 0.5, t[1] + 0.5)
-        return math.floor(x), math.floor(y)
+        x, y = cells.turn(t[0] - self.at[0], t[1] - self.at[1], -self.rot)
+        return x + self.base[0], y + self.base[1]
 
     def box(self, b):
         if b is None:
             return None
-        ax, ay = self.pt(b[0], b[1])
-        bx, by = self.pt(b[2], b[3])
-        return min(ax, bx), min(ay, by), max(ax, bx), max(ay, by)
+        return cells.box(*self.tile(b[:2]), *self.tile(b[2:]))
 
     def dir(self, d):
-        return None if d is None else (int(d) - 4 * self.rot) % 16
+        return None if d is None else cells.turn_dir(d, -self.rot)
+
+    def entity(self, cat, name, cell, d):
+        """An entity's origin cell and direction, turned back: the cells it covers are turned
+        as cells, and the origin is the one an entity of that direction has over them (so one
+        with no direction reads the same however its build was turned)."""
+        back = self.dir(d)
+        if not cat.has_entity(name):
+            return self.tile(cell), back
+        box = self.box(cat.box(name, cell, d))
+        own = cat.box(name, (0, 0), back)
+        return (box[0] - own[0], box[1] - own[1]), back
 
     def attrs(self, attrs):
         out = dict(attrs)
@@ -146,11 +143,11 @@ class Undo:
             v = out.get(k)
             if v:
                 try:
-                    vx, vy = (float(p) for p in str(v).split(","))
+                    vx, vy = (int(p) for p in str(v).split(","))
                 except ValueError:
                     continue
-                vx, vy = turn_pt(vx, vy, -self.rot)
-                out[k] = f"{_clean(vx)},{_clean(vy)}"
+                vx, vy = cells.turn(vx, vy, -self.rot)
+                out[k] = f"{vx},{vy}"
         return out
 
 
@@ -197,10 +194,10 @@ def turn_source(text, at, rot):
     """The file with every top-level ``@(x, y[, rot r])`` turned ``rot`` about (0, 0) and moved by
     ``at`` (a module's insides are left as written: they turn with their instance)."""
     def sub(m):
-        x, y = float(m.group(1)), float(m.group(2))
+        x, y = int(m.group(1)), int(m.group(2))
         r = int(m.group(3) or 0)
-        tx, ty = turn_pt(x, y, rot)
-        return f"@({_clean(tx + at[0])}, {_clean(ty + at[1])}, rot {(r + rot) % 4})"
+        tx, ty = cells.turn(x, y, rot)
+        return f"@({tx + at[0]}, {ty + at[1]}, rot {(r + rot) % 4})"
     out = []
     for top, chunk in _statements(text):
         word = chunk[0].strip().split(" ", 1)[0]
@@ -220,10 +217,10 @@ class Build:
         self.label = label
         self.error = None
         self.code = None
-        self.entities = {}        # key -> (name, x, y, dir, attrs)
+        self.entities = {}        # key -> (name, x, y, dir, attrs); x, y the origin cell
         self.routes = {}          # net -> Counter((name, x, y, dir, ug))
         self.cover = Counter()    # (name, x, y)
-        self.boxes = {}           # path -> (box, rel rot)
+        self.boxes = {}           # path -> (box, rel rot); a box is its first and last cells
         self.frames = {}          # path -> frozenset(tiles)
         self.ports = {}           # port key -> (inside, outside)
         self.port_recs = {}       # port key -> (x, y, dir, lane)
@@ -279,11 +276,10 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
         b.raw_checks = [(s, c.code, c.where, c.msg) for s, c in ctx.checks]
         return b
     for key, e in lay.entities.items():
-        x, y = u.pt(e.x, e.y)
-        facing = e.dir
+        facing = lay.dir(e)
         if facing is None and cat.has_entity(e.name) and len(set(cat.size(e.name))) == 2:
             facing = 0   # a footprint that isn't square, with no direction, faces north
-        d16 = u.dir(facing)
+        (x, y), d16 = u.entity(cat, e.name, lay.xy(e), facing)
         net = _route_net(key, e)
         if net is not None:
             b.routes.setdefault(net, Counter())[(e.name, x, y, d16, e.attrs.get("ug"))] += 1
@@ -301,7 +297,9 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
         rec = lay.insts.get(path)
         rel = None if rec is None else (int(rec.rot) - rot) % 4
         base_rot[path] = rel
-        b.boxes[path] = (u.box(box) if isinstance(box, tuple) else box, rel)
+        # placed_box leaves out the last column and row; the undo turns first and last cells
+        b.boxes[path] = (u.box((box[0], box[1], box[2] - 1, box[3] - 1))
+                         if isinstance(box, tuple) else box, rel)
         inst = flat.insts[path]
         if inst.module is not None and rec is not None and (inst.size is not None
                                                              or getattr(inst, "shape", None)):

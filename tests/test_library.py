@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import connect, expand, lang, rates, route
+from fkcore import centres, connect, expand, lang, rates, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, advice, elaborate_file
 from tests.test_power_domains import Build
@@ -78,7 +78,7 @@ class LinesTest(_Dir):
             with self.subTest(line=name):
                 flat = self.flat(name)
                 lay, _notes = expand.expand_factory(flat, CAT)
-                r = route.route_layout(flat, lay, CAT)
+                r = route.route_layout(flat, centres.enter(lay, CAT), CAT)   # the router's side
                 self.assertEqual(r.failed, {})
                 rep = connect.connect(r.layout, CAT, connect.endpoints(flat), flat._port_edges)
                 self.assertEqual({n for n, x in rep.nets.items() if x.status != "connected"},

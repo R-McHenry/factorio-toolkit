@@ -28,7 +28,7 @@ def placed(name):
 
 
 def entities(lay):
-    return sorted((e.key, e.name, e.x, e.y, e.dir, e.owner, repr(sorted(e.attrs.items())))
+    return sorted((e.key, e.name, lay.xy(e), lay.dir(e), e.owner, repr(sorted(e.attrs.items())))
                   for e in lay.entities.values())
 
 

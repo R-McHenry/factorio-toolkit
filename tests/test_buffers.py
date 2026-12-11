@@ -7,7 +7,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import capture, circuits, codec, connect, expand, lang, literal, rates, route, settings
+from fkcore import capture, centres, circuits, codec, connect, expand, lang, literal, rates, route, settings
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, advice, elaborate
 
@@ -336,8 +336,8 @@ set feed: read=hold-all
 """
         flat = flat_of(src)
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
-        out, lines, cks = circuits.lay(flat, r.layout, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
+        out, lines, cks = circuits.lay(flat, centres.leave(r.layout, CAT), CAT)
         reads = {k: e.attrs["read"] for k, e in out.entities.items() if "read" in e.attrs}
         self.assertEqual(list(reads.values()), ["hold-all"])
         self.assertEqual(out.entities[next(iter(reads))].attrs["net"], "feed")
@@ -346,8 +346,8 @@ set feed: read=hold-all
         bad = src.replace("read=hold-all", "read=temperature")
         flat = flat_of(bad)
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
-        _out, _lines, cks = circuits.lay(flat, r.layout, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
+        _out, _lines, cks = circuits.lay(flat, centres.leave(r.layout, CAT), CAT)
         self.assertIn("no-match", [c.code for c in cks])
 
 
@@ -386,7 +386,7 @@ net out: lit.asm2 -> gb
                                                       "asm2": "lit/assembling-machine-11"}})
         self.assertEqual(flat.nets["in"].consumers, [("lit/assembling-machine-11", "iron-plate")])
         lay, _notes = expand.expand_factory(flat, CAT)
-        jobs = route.jobs(flat, lay, CAT)
+        jobs = route.jobs(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(jobs["in"].owners[-1], "lit.asm2")
         self.assertEqual([k for k, _r in jobs["in"].taps], ["lit/assembling-machine-11"])
         self.assertEqual([k for k, _r in jobs["out"].sources], ["lit/assembling-machine-11"])
@@ -397,7 +397,7 @@ net out: lit.asm2 -> gb
         self.write({"entities": self.ENTS, "names": {"asm2": 2}})
         flat = self.flat()
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         laid = {e.attrs.get("net") for e in r.layout.entities.values() if e.owner.startswith("~")}
         self.assertTrue({"in", "out"} <= laid, laid)
 
@@ -427,8 +427,8 @@ net out: lit.asm2 -> gb
         self.assertEqual(w.consumers, [("machine", "lit/arithmetic-combinator0")])
         self.assertNotIn("no-wire", [c.code for c in flat.checks])
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
-        out, _lines, _cks = circuits.lay(flat, r.layout, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
+        out, _lines, _cks = circuits.lay(flat, centres.leave(r.layout, CAT), CAT)
         ends = {e for wd in out.wires if wd.net == "stock" for e in (wd.a, wd.b)}
         self.assertIn("lit/arithmetic-combinator0.in", ends)
         # a captured selector drives a wire from its output side, to a captured inserter
@@ -448,10 +448,10 @@ net out: lit.asm2 -> gb
         flat = self.flat(self.SRC.replace("fein -> lit.asm2", "fein -> lit.belt"))
         self.assertEqual(flat.nets["in"].consumers, [("lit/transport-belt0", "iron-plate")])
         lay, _notes = expand.expand_factory(flat, CAT)
-        jobs = route.jobs(flat, lay, CAT)
+        jobs = route.jobs(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(jobs["in"].goals, [((5, 4), 1)])       # behind the belt at 6.5,4.5 east
         self.assertEqual(jobs["in"].taps, [])
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertNotIn("in", r.failed, r.failed)
         into = [e for e in r.layout.entities.values()
                 if e.attrs.get("net") == "in" and (float(e.x), float(e.y)) == (5.5, 4.5)]
@@ -468,8 +468,8 @@ net out: lit.asm2 -> gb
         self.assertEqual(flat.nets["out"].drivers, [("lit/transport-belt0", "iron-plate")])
         self.assertNotIn("cannot-carry", [c.code for c in flat.checks])
         lay, _notes = expand.expand_factory(flat, CAT)
-        self.assertEqual(route.jobs(flat, lay, CAT)["out"].starts, [((7, 4), 1)])  # in front
-        r = route.route_layout(flat, lay, CAT)
+        self.assertEqual(route.jobs(flat, centres.enter(lay, CAT), CAT)["out"].starts, [((7, 4), 1)])  # in front
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {})
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual((rep.nets["out"].status, rep.leaks), ("connected", []))

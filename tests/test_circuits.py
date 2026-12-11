@@ -10,7 +10,8 @@ import unittest
 import zlib
 from unittest import mock
 
-from fkcore import apply as applymod, circuits, codec, connect, expand, fkp, lang, link, own, route
+from fkcore import (apply as applymod, centres, circuits, codec, connect, expand, fkp, lang, link,
+                    own, steps)
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -72,7 +73,7 @@ def laid(src):
     """(flat, the routed layout with its circuits, report lines, check lines)."""
     flat = flat_of(src)
     lay, _notes = expand.expand_factory(flat, CAT)
-    r = route.route_layout(flat, lay, CAT)
+    r = steps.route(flat, lay, CAT)
     out, lines, cks = circuits.lay(flat, r.layout, CAT)
     return flat, out, lines, cks
 
@@ -270,7 +271,7 @@ class SetPropsTest(unittest.TestCase):
         src = mall(belt="") + "set belt.out: logistic=transport-belt<200\n"
         flat = flat_of(src)
         lay, _n = expand.expand_factory(flat, CAT)
-        routed = route.route_layout(flat, lay, CAT).layout
+        routed = steps.route(flat, lay, CAT).layout
         first, _l, _c = circuits.lay(flat, routed, CAT)
         self.assertEqual(with_attr(first, "logistic"), {"~belts/i0": "transport-belt<200"})
         again_src = mall(belt="") + "set belt.out: logistic=transport-belt<50\n"
@@ -286,7 +287,7 @@ class SetPropsTest(unittest.TestCase):
         src = mall(belt="") + "set belt.out: logistic=transport-belt<200\n"
         flat = flat_of(src)
         lay, _n = expand.expand_factory(flat, CAT)
-        first, _l, _c = circuits.lay(flat, route.route_layout(flat, lay, CAT).layout, CAT)
+        first, _l, _c = circuits.lay(flat, steps.route(flat, lay, CAT).layout, CAT)
         e = first.entities["~belts/i0"]
         first.entities["~belts/i0"] = dataclasses.replace(
             e, attrs=dict(e.attrs, logistic="inserter<10", patch="cap"))
@@ -303,7 +304,7 @@ class SetPropsTest(unittest.TestCase):
         # the feeding hands are read from the layout's graph, and between them they carry every
         # net into the machine)
         self.assertIn("~inss/i0", with_attr(lay, "if"))
-        g = connect.graph(lay, CAT)
+        g = connect.graph(centres.enter(lay, CAT), CAT)      # the router's side: centres
         m = next(k for k, e in lay.entities.items()
                  if k.startswith("ins/") and e.name.startswith("assembling-machine"))
         feeding = {k for k, how in g.pred.get(m, ()) if how == "drop"}
@@ -354,7 +355,7 @@ class GuardTest(unittest.TestCase):
         # every inserter filters (2.x, Rory 11-14): a guard on plain hands is wired like any other
         flat = flat_of(mall(gear=", guard"))
         lay, _n = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT, hand="inserter")
+        r = steps.route(flat, lay, CAT, hand="inserter")
         out, _lines, cks = circuits.lay(flat, r.layout, CAT)
         self.assertEqual(cks, [])
         hands = {k: e.name for k, e in out.entities.items() if e.attrs.get("filter") == "circuit"}
@@ -368,7 +369,7 @@ class GuardTest(unittest.TestCase):
         from unittest import mock
         flat = flat_of(mall(gear=", guard"))
         lay, _n = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT, hand="inserter")
+        r = steps.route(flat, lay, CAT, hand="inserter")
         with mock.patch.object(type(CAT), "filter_slots", lambda self, name: 0):
             _out, _lines, cks = circuits.lay(flat, r.layout, CAT)
         self.assertEqual([c.code for c in cks], ["cannot-filter"])
@@ -417,7 +418,7 @@ wire ctl red: k -> gate
         self.assertEqual(len(lay.wires), 4)
         for w in lay.wires:
             a, b = lay.entities[w.a], lay.entities[w.b]
-            self.assertLessEqual(circuits._distance(a, b), 9.0)
+            self.assertLessEqual(circuits._distance(CAT, lay.node, a, b), 9.0)
         self.assertIn("on poles: gate/m0 to k/m0 31.0 tiles over 3 poles (3 added)", lines[-1])
         self.assertEqual(fkp.invariants(lay, CAT), [])
         # laid again from the same layout: the same poles, no more
@@ -440,7 +441,7 @@ wire ctl red: k -> gate
     def test_a_long_wire_with_no_room_for_a_pole_is_a_wire_reach_line(self):
         flat = flat_of(self.SRC.replace("@(4, 1)", "@(31, 1)"))
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = steps.route(flat, lay, CAT)
         every = {(x, y) for x in range(-10, 50) for y in range(-10, 20)}
         _out, _lines, cks = circuits.lay(flat, r.layout, CAT, keep_out=every)
         self.assertEqual([c.code for c in cks], ["wire-too-far"])
@@ -550,13 +551,13 @@ p = Pass @(0, 0)
 
 class CodecTest(unittest.TestCase):
     def test_the_settings_and_wires_go_into_the_blueprint_and_come_back(self):
-        text = """fkp 1 factory plant
+        text = """fkp 2 factory plant
 size 16x16
 wire fuel_ctl red
 w fuel_ctl red ~fuel/i0 reactor/m0
-e reactor/m0 nuclear-reactor 4.5,7.5 read=temperature signal=signal-T
-e ~fuel/i0 inserter 1.5,6.5 W net=fuel if=signal-T<550
-e ~o/i0 fast-inserter 1.5,9.5 E net=o filter=circuit logistic=iron-gear-wheel>=100
+e reactor/m0 nuclear-reactor 4,7 read=temperature signal=signal-T
+e ~fuel/i0 inserter 1,6 W net=fuel if=signal-T<550
+e ~o/i0 fast-inserter 1,9 E net=o filter=circuit logistic=iron-gear-wheel>=100
 """
         lay = fkp.loads(text)
         bp = codec.fkp_to_blueprint(lay, CAT)
@@ -593,8 +594,8 @@ e ~o/i0 fast-inserter 1.5,9.5 E net=o filter=circuit logistic=iron-gear-wheel>=1
     def game_export(self, attrs, change=None):
         """A one-entity blueprint as the game exports it: its tags kept, an item signal's type
         dropped (the game's default); ``change`` edits its control_behavior first."""
-        lay = fkp.loads("fkp 1 factory f\nsize 4x4\n")
-        lay.add(fkp.Entity("~n/i0", "fast-inserter", 1.5, 1.5, 4, dict({"net": "n"}, **attrs)))
+        lay = fkp.loads("fkp 2 factory f\nsize 4x4\n")
+        lay.put("~n/i0", "fast-inserter", 1, 1, 4, dict({"net": "n"}, **attrs))
         bp = json.loads(zlib.decompress(base64.b64decode(codec.fkp_to_blueprint(lay)[1:])))
         cb = bp["blueprint"]["entities"][0]["control_behavior"]
         for cond in ("logistic_condition", "circuit_condition"):
@@ -682,7 +683,7 @@ class RelayTest(unittest.TestCase):
                          [(self.key, "the design changed its settings")])
         self.assertIn("written in place 3 (the paste sets them on what stands): mini/gears/i0 ",
                       "\n".join(rep.lines()))
-        self.assertIsNotNone(rep.own[own.at(e.name, e.x, e.y)].sig)
+        self.assertIsNotNone(rep.own[own.at(e.name, e.x, e.y)].sig)   # a composed entity's origin
 
     def test_the_record_keeps_signatures_on_disk(self):
         import os
@@ -701,14 +702,14 @@ class RelayTest(unittest.TestCase):
 class ComposeTest(unittest.TestCase):
     def test_wires_reach_the_surface_and_the_paste(self):
         from fkcore import compose
-        fac = fkp.loads("""fkp 1 factory mall
+        fac = fkp.loads("""fkp 2 factory mall
 size 6x2
 wire w red
 w w red a/c0 ~n/i0
-e a/c0 iron-chest 0.5,0.5
-e ~n/i0 inserter 1.5,0.5 E net=n if=iron-plate<5
+e a/c0 iron-chest 0,0
+e ~n/i0 inserter 1,0 E net=n if=iron-plate<5
 """)
-        surf = fkp.loads("fkp 1 surface nauvis\nplot mall at 10,10 rot 0 size 6x2\n")
+        surf = fkp.loads("fkp 2 surface nauvis\nplot mall at 10,10 rot 0 size 6x2\n")
         s = compose.compose(surf, {"mall": fac}, CAT)
         self.assertEqual(s.wires, [fkp.Wire("mall/w", "red", "nauvis:mall/a/c0",
                                             "nauvis:mall/~n/i0")])

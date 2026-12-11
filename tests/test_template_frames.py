@@ -7,7 +7,7 @@ rows of its 12x6 frame and leaves the bottom two free. A net from a chest left o
 right of it, bounded to the row's height, can only cross on those two rows."""
 import unittest
 
-from fkcore import connect, expand, fkp, lang, route
+from fkcore import centres, connect, expand, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -60,7 +60,7 @@ def tiles(r, owner):
     out = set()
     for e in r.layout.entities.values():
         if e.owner == owner:
-            out |= set(fkp.tiles_of(CAT, e))
+            out |= set(centres.tiles_of(CAT, e))
     return out
 
 
@@ -79,13 +79,13 @@ class TemplateFrameTest(unittest.TestCase):
     def test_a_net_crosses_a_templates_free_tiles(self):
         flat, lay = build(ROW)
         frame = expand.frame_shape_of(flat, lay, "row", CAT)
-        r = route.route_layout(flat, lay, CAT, bounds=BOUNDS)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT, bounds=BOUNDS)
         self.assertEqual(r.failed, {}, r.lines)
         laid = tiles(r, "~p")
         self.assertTrue(laid & set(frame.tiles()), "p went round the row")
         taken = set()
         for e in lay.entities.values():                  # the row's own entities stay clear
-            taken |= set(fkp.tiles_of(CAT, e))
+            taken |= lay.cells(CAT, e)
         self.assertFalse(laid & taken)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual(rep.nets["p"].status, "connected")
@@ -94,14 +94,14 @@ class TemplateFrameTest(unittest.TestCase):
     def test_a_sealed_frame_still_blocks(self):
         flat, lay = build(SEALED)
         frame = set(expand.frame_shape_of(flat, lay, "w", CAT).tiles())
-        r = route.route_layout(flat, lay, CAT, bounds=BOUNDS)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT, bounds=BOUNDS)
         self.assertIn("p", r.failed)                     # no way round, and none across
         self.assertFalse(tiles(r, "~p") & frame)
 
     def test_a_sealed_modules_net_crosses_its_templates_free_tiles(self):
         flat, lay = build(INSIDE)
         frame = expand.frame_shape_of(flat, lay, "works/row", CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {}, r.lines)
         self.assertTrue(tiles(r, "~works/p") & set(frame.tiles()))
         self.assertEqual(route.seal_checks(flat, r.layout, CAT), [])
@@ -112,16 +112,16 @@ class TemplateFrameTest(unittest.TestCase):
         # joins it from the side on the first tile a hand picks from, so every hand of the row
         # is downstream of where it comes on, and it lays no belt round to the row's west end
         flat, lay = build(FEED)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {}, r.lines)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual({n: x.status for n, x in rep.nets.items()},
                          {"fe_": "connected", "out": "connected"}, rep.lines())
         self.assertEqual(rep.leaks, [])
-        feed = sorted((e.x, e.y) for e in lay.entities.values()
+        feed = sorted(lay.xy(e) for e in lay.entities.values()
                       if e.key.startswith("gears/in1b"))
-        first = (int(feed[0][0]), int(feed[0][1]))
-        picks = sorted(int(e.x) for e in lay.entities.values() if e.key.startswith("gears/f"))
+        first = feed[0]
+        picks = sorted(lay.xy(e)[0] for e in lay.entities.values() if e.key.startswith("gears/f"))
         self.assertEqual(first[0], picks[0])        # the row's first hand picks its first tile
         mine = [e for e in r.layout.entities.values() if e.owner == "~fe_"
                 and e.name == "transport-belt"]

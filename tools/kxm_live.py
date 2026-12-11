@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import sys
 import time
@@ -26,13 +25,14 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-from fkcore import compose, fkp, link  # noqa: E402
+from fkcore import cells, compose, fkp, link, scene  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from fkcore.elaborate import elaborate_file  # noqa: E402
 
 GAME = os.path.join(os.path.dirname(HERE), "games", "lab-kxm")
 SURF, FORCE = "lab", "lab"
 TAG = "[fk5 router]"
+EEI = "electric-energy-interface"
 
 
 def say(r, text):
@@ -49,20 +49,24 @@ def design(cat):
 
 
 def eei_spot(s, plot, cat):
-    """A 2x2 spot inside the plot, free in the design, within a pole's supply area."""
-    x0, y0, x1, y1 = plot.box()
+    """The origin cell of a 2x2 energy interface inside the plot, free in the design, within a
+    pole's supply area (its middle within the supply distance of the pole's: doubled integers)."""
+    box = plot.box()
     poles = sorted((e for e in s.entities.values() if cat.kind(e.name) == "electric-pole"),
-                   key=lambda e: (e.y, e.x))
+                   key=lambda e: (e.y, e.x))                   # scan: compose.Placed's cell
     for p in poles:
         reach = cat.pole_supply(p.name)
+        px, py, pd = p.x, p.y, p.dir                           # scan: compose.Placed's cell
+        p2 = cells.centre2((px, py), cat.size(p.name), pd)
         for dx in (1, -2, 2, -3):
             for dy in (-1, 1, -2, 0):
-                cx, cy = math.floor(p.x) + dx + 1, math.floor(p.y) + dy + 1    # the 2x2 centre
-                tiles = {(cx - 1, cy - 1), (cx, cy - 1), (cx - 1, cy), (cx, cy)}
-                inside = all(x0 <= tx < x1 and y0 <= ty < y1 for tx, ty in tiles)
-                near = abs(cx - p.x) <= reach and abs(cy - p.y) <= reach    # it overlaps
+                spot = (px + dx + 1, py + dy + 1)
+                tiles = cat.cells(EEI, spot)
+                e2 = cells.centre2(spot, cat.size(EEI))
+                inside = all(cells.in_box(box, t) for t in tiles)
+                near = abs(e2[0] - p2[0]) <= 2 * reach and abs(e2[1] - p2[1]) <= 2 * reach
                 if inside and near and not tiles & set(s.tiles):
-                    return cx, cy
+                    return spot
     return None
 
 
@@ -90,12 +94,14 @@ def main(argv=None):
         say(r, f"kxm: powering the plot (an energy interface at {spot[0]},{spot[1]}), stocking "
                f"the gear chest; watching {', '.join(k.split('/')[1] for k in sinks)} for "
                f"{', '.join(sorted(set(src.values())))}")
+        ex, ey = cat.centre_of(EEI, spot)
+        cx, cy = cat.centre_of(chest.name, (chest.x, chest.y), chest.dir)  # scan: Placed's cell
         r.lua(f"""
 local s = game.get_surface('{SURF}')
-local ei = s.create_entity{{name = 'electric-energy-interface', position = {{{spot[0]}, {spot[1]}}}, force = '{FORCE}'}}
+local ei = s.create_entity{{name = '{EEI}', position = {{{ex}, {ey}}}, force = '{FORCE}'}}
 ei.power_production = 2000000
 ei.electric_buffer_size = 2000000
-local c = s.find_entity('requester-chest', {{{chest.x}, {chest.y}}})
+local c = s.find_entity('requester-chest', {{{cx}, {cy}}})
 rcon.print(c and c.insert{{name = 'iron-gear-wheel', count = {a.stock}}} or -1)""")
         t0, rows, done = time.time(), [], False
         want = set(src.values())
@@ -104,11 +110,12 @@ rcon.print(c and c.insert{{name = 'iron-gear-wheel', count = {a.stock}}} or -1)"
             cap = link.snapshot(r, SURF, area, "kxm-measure")
             held = {}
             for t in cap["things"]:
+                at = scene.cell_of_thing(cat, t["n"], t["x"], t["y"], t.get("d"))
                 for key, e in sinks.items():
-                    if t["n"] == e.name and float(t["x"]) == float(e.x) and \
-                            float(t["y"]) == float(e.y):
+                    if t["n"] == e.name and at == (e.x, e.y):          # scan: Placed's cell
                         held[key.split("/")[1]] = t.get("it") or {}
-            rows.append({"tick": cap["tick"], "s": round(time.time() - t0), "held": held})
+            rows.append({"tick": cap["tick"], "s": round(time.time() - t0),   # scan: seconds
+                         "held": held})
             print(json.dumps(rows[-1]), flush=True)
             done = len(held) == len(sinks) and all(want <= set(h) for h in held.values())
         last = rows[-1]["held"] if rows else {}

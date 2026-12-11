@@ -166,7 +166,7 @@ class Resolver:
         self._hull = {}
         self._cell = {}
         self._frames = None             # the files, read once per Flat: the overlay a build
-        self._cells = None              # reads is fixed for its life (the hulls it records are
+        self._territory = None          # reads is fixed for its life (the hulls it records are
                                         # the next build's, never a later step's of this one)
         # SPEC U1: once the route step runs on this Flat, a unit's hull is what that route laid
         # ({path: Frame in its own frame}, set by ``route._route_layout`` as each unit lands),
@@ -181,10 +181,10 @@ class Resolver:
         return self._frames
 
     def cells(self):
-        if self._cells is None:
-            self._cells = {} if self.design is None else \
+        if self._territory is None:
+            self._territory = {} if self.design is None else \
                 dict(_read_json(territories_path(self.design)).get("cells") or {})
-        return self._cells
+        return self._territory
 
     def sha(self, path):
         got = self._sha.get(path)

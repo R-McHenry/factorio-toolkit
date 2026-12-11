@@ -321,10 +321,13 @@ def build_view(game, surface="nauvis", cat=None):
                 typ, (w, h) = cat.kind(e.name), cat.size(e.name)
             except Exception:           # noqa: BLE001
                 typ, w, h = "", 1, 1
-            x, y = float(e.x) + p.x, float(e.y) + p.y
-            es.append([e.name, typ, x, y, e.dir or 0, w, h, False, e.key])
+            # the page draws at map positions: the entity's middle
+            d = lay.dir(e)
+            cx, cy = cat.centre_of(e.name, lay.xy(e), d)
+            x, y = float(cx) + p.x, float(cy) + p.y
+            es.append([e.name, typ, x, y, d, w, h, False, e.key])
             top = e.key.split("/", 1)[0]
-            if (e.dir or 0) in (4, 12):
+            if d in (4, 12):
                 w, h = h, w
             b = boxes.setdefault(top, [x - w / 2, y - h / 2, x + w / 2, y + h / 2])
             b[:] = [min(b[0], x - w / 2), min(b[1], y - h / 2), max(b[2], x + w / 2), max(b[3], y + h / 2)]

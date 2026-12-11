@@ -43,8 +43,8 @@ class BoxModuleTest(unittest.TestCase):
                              (want.x0, want.y0, want.x1, want.y1), f"rot {rot}")
             for k in ("c", "d"):
                 e = lay.entities[f"m/{k}/c0"]
-                fp = frames.Footprint.at_tile(frames.Tile(0, 0, flat.frames.find(f"m/{k}")), 1, 1)
-                self.assertEqual((e.x, e.y), (fp.in_(flat.frames).x, fp.in_(flat.frames).y))
+                cell = frames.Tile(0, 0, flat.frames.find(f"m/{k}")).in_(flat.frames)
+                self.assertEqual(lay.xy(e), (cell.x, cell.y))
             self.assertNotIn("bad-shape", [c.code for c in flat.checks])
 
     def test_a_port_counts_from_the_box_corner(self):
@@ -65,7 +65,7 @@ l = L @(30, 30)
         lay, _notes = expand.expand_factory(flat, CAT)
         self.assertNotIn("bad-shape", [c.code for c in flat.checks])
         self.assertEqual(expand.frame_shape_of(flat, lay, "l", CAT).box, (24, 26, 32, 32))
-        self.assertEqual((lay.entities["l/c/c0"].x, lay.entities["l/c/c0"].y), (25.5, 27.5))
+        self.assertEqual(lay.xy(lay.entities["l/c/c0"]), (25, 27))
 
 
 class WrittenHintTest(unittest.TestCase):
@@ -89,11 +89,11 @@ d = Chest<provider> @(3, 2)
 
     def test_a_factory_reaches_behind_its_origin(self):
         lay, _notes = expand.expand_factory(flat_of(self.SRC), CAT)
-        self.assertEqual(fkp.extent(lay), (-5, -7, 4, 3))
+        self.assertEqual(fkp.extent(lay), (-5, -7, 3, 2))
         self.assertEqual(fkp.invariants(lay, CAT), [])
         text = fkp.dumps(lay)
-        self.assertIn("\nbox -5,-7 4,3\n", text)
-        self.assertEqual(fkp.loads(text).extent(), (-5, -7, 4, 3))
+        self.assertIn("\nbox -5,-7 3,2\n", text)
+        self.assertEqual(fkp.loads(text).extent(), (-5, -7, 3, 2))
 
     def test_a_frame_from_the_origin_is_written_as_before(self):
         lay, _notes = expand.expand_factory(flat_of("d = Chest<provider> @(3, 2)"), CAT)
@@ -102,12 +102,12 @@ d = Chest<provider> @(3, 2)
 
 class PlotFrameTest(unittest.TestCase):
     def test_a_plot_turns_its_factory_about_its_own_frame(self):
-        surface = fkp.loads("fkp 1 surface s\nplot f at 100,50 rot 1 size 20x30\n")
+        surface = fkp.loads("fkp 2 surface s\nplot f at 100,50 rot 1 size 20x30\n")
         for size in ("3x2", "9x5"):          # the factory's size moves nothing
-            fac = fkp.loads(f"fkp 1 factory f\nsize {size}\ne c/c0 wooden-chest 0.5,0.5\n")
+            fac = fkp.loads(f"fkp 2 factory f\nsize {size}\ne c/c0 wooden-chest 0,0\n")
             s = compose.compose(surface, {"f": fac}, CAT)
             e = s.entities["s:f/c/c0"]
-            self.assertEqual((e.x, e.y), (119.5, 50.5), size)     # (0, 0) turns to the NE corner
+            self.assertEqual((e.x, e.y), (119, 50), size)     # (0, 0) turns to the NE corner
 
 
 if __name__ == "__main__":

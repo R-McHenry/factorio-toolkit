@@ -19,7 +19,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
 
 import hourglass                                                  # noqa: E402
-from fkcore import codec, fkp                                     # noqa: E402
+from fkcore import cells, codec                                   # noqa: E402
 from fkcore.catalog import Catalog                                # noqa: E402
 from fkcore.png import Canvas, FONT_H, text_width                 # noqa: E402
 
@@ -62,8 +62,8 @@ def panel(cv, ox, oy, m, cat, s):
     lay = m["layout"]
     _f, _l, bounds, blocked, mid = hourglass.build(m["case"], cat)
     x0, y0, x1, y1 = bounds
-    for y in range(y0, y1):
-        for x in range(x0, x1):
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
             px, py = ox + (x - x0) * s, oy + (y - y0) * s
             cv.rect(px, py, s - 1, s - 1, GRID)
             if (x, y) in blocked:
@@ -71,12 +71,12 @@ def panel(cv, ox, oy, m, cat, s):
             elif x == mid and y % 2 == 0:
                 cv.rect(px + s // 2 - 1, py, 2, s - 1, MID)
     for e in lay.entities.values():
-        ts = list(fkp.tiles_of(cat, e))
-        tx0, ty0 = min(t[0] for t in ts), min(t[1] for t in ts)
-        tx1, ty1 = max(t[0] for t in ts) + 1, max(t[1] for t in ts) + 1
-        px, py = ox + (tx0 - x0) * s, oy + (ty0 - y0) * s
-        w, h = (tx1 - tx0) * s - 1, (ty1 - ty0) * s - 1
-        d = int(e.dir or 0) // 4
+        d16 = lay.dir(e)
+        box = cat.box(e.name, lay.xy(e), d16)
+        cols, rows = cells.box_size(box)
+        px, py = ox + (box[0] - x0) * s, oy + (box[1] - y0) * s
+        w, h = cols * s - 1, rows * s - 1
+        d = cells.quarters(d16)
         if e.name == "transport-belt":
             cv.rect(px + 1, py + 1, w - 2, h - 2, BELT)
             _arrow(cv, px, py, s, d, BELT_DARK)
@@ -129,7 +129,8 @@ def main(argv=None):
         _f, _l, bounds, blocked, mid = hourglass.build(name, cat)
         if a.lanes:
             bounds = lanes_png.crop(bounds, [m["layout"] for m in ms], cat)
-        pw, ph = (bounds[2] - bounds[0]) * s, (bounds[3] - bounds[1]) * s
+        cols, rows = cells.box_size(bounds)
+        pw, ph = cols * s, rows * s
         head = 3 * FONT_H + 8
         gap = 24
         width = max(len(routers) * pw + (len(routers) - 1) * gap,

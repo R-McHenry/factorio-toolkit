@@ -57,8 +57,8 @@ class CodecTest(unittest.TestCase):
                          {"circuit_read_hand_contents": True})
 
     def test_the_reset_reads_back_as_nothing(self):
-        lay = fkp.loads("fkp 1 factory f\nsize 4x2\ne ~n/i0 inserter 0.5,0.5 E net=n\n"
-                        "e ~n/i1 inserter 1.5,0.5 E net=n if=iron-plate<5\n")
+        lay = fkp.loads("fkp 2 factory f\nsize 4x2\ne ~n/i0 inserter 0,0 E net=n\n"
+                        "e ~n/i1 inserter 1,0 E net=n if=iron-plate<5\n")
         bp = codec.fkp_to_blueprint(lay)
         back = codec.blueprint_to_fkp(bp)
         self.assertEqual(fkp.dumps(back), fkp.dumps(lay))
@@ -153,10 +153,10 @@ class WiresTest(unittest.TestCase):
         self.assertTrue(wires.Pass(error="LinkError: x").line().startswith("wires: not matched"))
 
     def test_run_edits_and_names_a_cut_circuit_wire(self):
-        lay = fkp.loads("fkp 1 factory f\nsize 12x6\ne p/p0 small-electric-pole 0.5,0.5\n"
-                        "e p/p1 small-electric-pole 4.5,0.5\ne m/c0 wooden-chest 2.5,2.5\n"
-                        "e m/i0 inserter 3.5,2.5 E\n")
-        s = compose.compose(fkp.loads("fkp 1 surface lab\nplot f at 0,0 rot 0 size 12x6\n"),
+        lay = fkp.loads("fkp 2 factory f\nsize 12x6\ne p/p0 small-electric-pole 0,0\n"
+                        "e p/p1 small-electric-pole 4,0\ne m/c0 wooden-chest 2,2\n"
+                        "e m/i0 inserter 3,2 E\n")
+        s = compose.compose(fkp.loads("fkp 2 surface lab\nplot f at 0,0 rot 0 size 12x6\n"),
                             {"f": lay}, CAT)
         world = [["wooden-chest", 2.5, 2.5, 1, "inserter", 3.5, 2.5, 1]]   # by hand
         calls = []
@@ -170,16 +170,16 @@ class WiresTest(unittest.TestCase):
             got = wires.run(R(), s, CAT, (0, 0, 12, 6))
         self.assertEqual((got.added, got.cut), (1, 1))     # the poles' wire, the hand's red one
         self.assertEqual(got.line(), "wires: 1 added, 1 cut")
-        self.assertEqual(got.hand, ["a red wire between inserter at 3.5,2.5 and wooden-chest at "
-                                    "2.5,2.5, which the design doesn't have: cut"])
+        self.assertEqual(got.hand, ["a red wire between inserter on cell 3,2 and wooden-chest on "
+                                    "cell 2,2, which the design doesn't have: cut"])
         self.assertTrue(all("register" not in c and "on_event" not in c for c in calls))
 
     def test_a_copper_wire_stays_until_the_pole_that_replaces_it_is_built(self):
         # 4.0.15: the old wire A-B, the design A-N-B. While N is a ghost the cut would split A
         # from B (p1, 2026-11-15: 230 poles on one network were five 3 s after a paste)
-        lay = fkp.loads("fkp 1 factory f\nsize 12x2\ne p/p0 small-electric-pole 0.5,0.5\n"
-                        "e p/p1 small-electric-pole 3.5,0.5\ne p/p2 small-electric-pole 6.5,0.5\n")
-        s = compose.compose(fkp.loads("fkp 1 surface lab\nplot f at 0,0 rot 0 size 12x2\n"),
+        lay = fkp.loads("fkp 2 factory f\nsize 12x2\ne p/p0 small-electric-pole 0,0\n"
+                        "e p/p1 small-electric-pole 3,0\ne p/p2 small-electric-pole 6,0\n")
+        s = compose.compose(fkp.loads("fkp 2 surface lab\nplot f at 0,0 rot 0 size 12x2\n"),
                             {"f": lay}, CAT)
         A, N, B = (["small-electric-pole", x, 0.5, 5] for x in (0.5, 3.5, 6.5))
         old = [A + B]
@@ -228,9 +228,9 @@ class WiresTest(unittest.TestCase):
         self.assertEqual(wires.hold([inside], want, want), ([inside], []))
 
     def test_a_partial_apply_lays_the_whole_designs_pole_wires(self):
-        lay = fkp.loads("fkp 1 factory f\nsize 12x2\ne p/p0 small-electric-pole 0.5,0.5\n"
-                        "e p/p1 small-electric-pole 3.5,0.5\ne p/p2 small-electric-pole 6.5,0.5\n")
-        s = compose.compose(fkp.loads("fkp 1 surface lab\nplot f at 0,0 rot 0 size 12x2\n"),
+        lay = fkp.loads("fkp 2 factory f\nsize 12x2\ne p/p0 small-electric-pole 0,0\n"
+                        "e p/p1 small-electric-pole 3,0\ne p/p2 small-electric-pole 6,0\n")
+        s = compose.compose(fkp.loads("fkp 2 surface lab\nplot f at 0,0 rot 0 size 12x2\n"),
                             {"f": lay}, CAT)
         poles = applymod.design_poles(s, CAT)
         rows = applymod.scope_rows(s)
@@ -242,19 +242,19 @@ class WiresTest(unittest.TestCase):
 
 class UpgradeTest(unittest.TestCase):
     def setUp(self):
-        lay = fkp.loads("fkp 1 factory f\nsize 6x2\ne ~n/i0 fast-inserter 0.5,0.5 E net=n\n"
-                        "e box/c0 iron-chest 2.5,0.5\n")
-        self.s = compose.compose(fkp.loads("fkp 1 surface lab\nplot f at 0,0 rot 0 size 6x2\n"),
+        lay = fkp.loads("fkp 2 factory f\nsize 6x2\ne ~n/i0 fast-inserter 0,0 E net=n\n"
+                        "e box/c0 iron-chest 2,0\n")
+        self.s = compose.compose(fkp.loads("fkp 2 surface lab\nplot f at 0,0 rot 0 size 6x2\n"),
                                  {"f": lay}, CAT)
 
     def before(self):
         return SenseReport([0, 0, 6, 2], 1, [
-            Verdict("other-entity", "fast-inserter", 0.5, 0.5, "lab:f/~n/i0", "inserter stands there",
-                    under=[("inserter", 0.5, 0.5, None, False, True)]),
-            Verdict("other-entity", "iron-chest", 2.5, 0.5, "lab:f/box/c0",
+            Verdict("other-entity", "fast-inserter", 0, 0, "lab:f/~n/i0", "inserter stands there",
+                    under=[("inserter", 0, 0, None, False, True)], d=4),
+            Verdict("other-entity", "iron-chest", 2, 0, "lab:f/box/c0",
                     "wooden-chest stands there",
-                    under=[("wooden-chest", 2.5, 0.5, None, True, True)]),     # a ghost: no
-            Verdict("unowned", "inserter", 0.5, 0.5, "lab:f/~n/i0", "dropped", None, "own")],
+                    under=[("wooden-chest", 2, 0, None, True, True)]),     # a ghost: no
+            Verdict("unowned", "inserter", 0, 0, "lab:f/~n/i0", "dropped", None, "own", d=4)],
             [], [], [], [], {})
 
     def test_candidates_stand_on_the_design_position_built(self):

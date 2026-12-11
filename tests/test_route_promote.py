@@ -1,7 +1,7 @@
 import unittest
 from unittest import mock
 
-from fkcore import connect, expand, fkp, lang, route
+from fkcore import centres, connect, expand, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -20,14 +20,14 @@ def walled(cols=range(11, 17), inserter_at=None):
     box: too wide for a yellow tunnel, so ``x`` crosses only by promoting them."""
     f = lang.parse(CROSS, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
-    lay, _notes = expand.expand_factory(flat, CAT)
+    lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)     # the router's rows
     for c in cols:
         for y in range(H):
-            lay.add(fkp.Entity(f"~w{c}/b{y}", "transport-belt", c + 0.5, y + 0.5, 8,
-                               {"net": f"w{c}"}))
+            lay.add(centres.Entity(f"~w{c}/b{y}", "transport-belt", c + 0.5, y + 0.5, 8,
+                                   {"net": f"w{c}"}))
     if inserter_at is not None:
         x, y = inserter_at
-        lay.add(fkp.Entity("~w99/i0", "inserter", x + 0.5, y + 0.5, 4, {"net": "w99"}))
+        lay.add(centres.Entity("~w99/i0", "inserter", x + 0.5, y + 0.5, 4, {"net": "w99"}))
     return flat, lay
 
 

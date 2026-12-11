@@ -7,7 +7,7 @@ a pin, and a seed for a pair and for a wide net."""
 import re
 import unittest
 
-from fkcore import connect, expand, fkp, lang, route
+from fkcore import centres, connect, expand, fkp, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from tests.test_lanejob import PIN, WIDE
@@ -20,13 +20,13 @@ def routed(text, **kw):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _notes = expand.expand_factory(flat, CAT)
-    return flat, route.route_layout(flat, lay, CAT, **kw)
+    return flat, route.route_layout(flat, centres.enter(lay, CAT), CAT, **kw)  # the router's side
 
 
 class Base(unittest.TestCase):
     def sound(self, flat, r):
         self.assertEqual(r.failed, {})
-        self.assertEqual(fkp.invariants(r.layout, CAT, nets=flat.nets), [])
+        self.assertEqual(fkp.invariants(centres.leave(r.layout, CAT), CAT, nets=flat.nets), [])
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual({n: x.status for n, x in rep.nets.items()},
                          {n: "connected" for n in flat.nets})
@@ -142,7 +142,7 @@ t = Chest<provider> @(1, 9)
 net top: s -> t
 """
         for x, y, d in ((3.5, 3.5, 12), (4.5, 4.5, 8)):
-            seed = [fkp.Entity("~top/seed0", "transport-belt", x, y, d, {})]
+            seed = [centres.Entity("~top/seed0", "transport-belt", x, y, d, {})]
             flat, r = routed(text, seeds={"top": seed})
             self.sound(flat, r)
             self.stands(r, seed)
@@ -160,12 +160,12 @@ s = Chest<requester, item=copper-plate, rate=1> @(1, 0)
 t = Chest<provider> @(1, 9)
 net top: s -> t
 """
-        seed = [fkp.Entity(f"~top/seed{i}", "transport-belt", 1.5, y + 0.5, 8, {})
+        seed = [centres.Entity(f"~top/seed{i}", "transport-belt", 1.5, y + 0.5, 8, {})
                 for i, y in enumerate(range(3, 9))]
         # (5.2.1: with the hands as carriers, a hand takes the net round the seed's last belt;
         # this is the seed no route gets round)
         _flat, r = routed(text, seeds={"top": seed}, costs="carry=off")
-        self.assertRegex(r.failed["top"], r"^through your seed: the seed's piece at 1\.5,8\.5 "
+        self.assertRegex(r.failed["top"], r"^through your seed: the seed's piece at 1,8 "
                                           r"takes the tile the inserter into t/c0 needs")
 
     def test_a_seed_for_a_wide_net(self):

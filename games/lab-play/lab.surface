@@ -12,7 +12,7 @@ catalog  base
 place gears = gears plot 200,600 16x16
 place red   = red   plot 222,590 30x30
 
-claim kit box 213,648 219,652 "the lab kit's chests (tools/lab_kit.py)"
+claim kit box 213,648 218,651 "the lab kit's chests (tools/lab_kit.py)"
 
 watch plots:      keep
 watch sanctioned: mark 2h

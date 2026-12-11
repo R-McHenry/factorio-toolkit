@@ -116,7 +116,7 @@ import time
 from dataclasses import dataclass, field
 from typing import NamedTuple
 
-from . import codec, link
+from . import cells, codec, link
 from . import fkp as fkpmod
 
 __all__ = ["pool", "Oracle", "Placement", "End", "Row", "Measurement", "OracleError", "EXE", "SURFACE",
@@ -153,6 +153,78 @@ _STEP = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
 _DIR_OF = {v: k for k, v in _STEP.items()}
 _LEFT = {(0, -1): (-1, 0), (1, 0): (0, -1), (0, 1): (1, 0), (-1, 0): (0, 1)}
 _DEFINES = {0: "north", 4: "east", 8: "south", 12: "west"}
+_DIR_NAMED = {v: k for k, v in _DEFINES.items()}
+#: the prototype whose size stands for each kind of standin.feeds' entities
+_STAND_NAME = {"chest": "steel-chest", "belt": "transport-belt", "loader": "loader",
+               "pipe": "pipe"}
+#: the counter of ``flow``: an arithmetic combinator facing south
+_COUNTER = ("arithmetic-combinator", 8)
+
+
+class Thing(NamedTuple):
+    """An entity of a placement as it stands in the world: its .fkp key, the prototype pasted
+    (the stand-in's, for a logistic chest), its origin cell, its direction and its attrs."""
+    key: str
+    name: str
+    cell: tuple
+    d: int | None
+    attrs: dict
+
+
+class Unit(NamedTuple):
+    """What the oracle finds in the game by name and place: a prototype, its origin cell and its
+    direction."""
+    name: str
+    cell: tuple
+    d: int | None = None
+
+
+# -- the game boundary -----------------------------------------------------------------------------
+# Cells become the game's positions, and the game's positions cells, in these helpers only. The
+# Lua texts do their own arithmetic on the game's side.
+def _game(cat, name, cell, d=None):
+    """An entity of ``name`` at origin ``cell`` facing ``d`` -> its game position, as Lua takes
+    it."""
+    return cat.centre_of(name, tuple(cell), d)
+
+
+def _cell(gx, gy):
+    """A game point (a tile, a pickup or drop point, an entity's position read back) -> the cell
+    under it. An entity's position is always on a cell it covers."""
+    return cells.cell_of(float(gx), float(gy))
+
+
+def _origin(cat, name, gx, gy, d=None):
+    """An entity's game position read back -> its origin cell."""
+    return cat.origin_of(name, float(gx), float(gy), d)
+
+
+def _lua_pos(cat, u):
+    """A Unit or Thing -> its game position as a Lua table ``{x, y}``."""
+    x, y = _game(cat, u.name, u.cell, u.d)
+    return f"{{{x}, {y}}}"
+
+
+def _lua_area(box):
+    """A box of cells (first and last) -> the game's area as a Lua table."""
+    x0, y0, x1, y1 = link.game_area(box)
+    return f"{{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}"
+
+
+def _stand_unit(cat, x):
+    """One of standin.feeds' entities (its ``at`` is its origin cell) -> the Unit."""
+    name = _STAND_NAME[x["k"]]
+    d = _DIR_NAMED.get(x.get("dir"))
+    return Unit(name, (x["at"][0], x["at"][1]), d)
+
+
+def _origin_on(cat, name, d, covered):
+    """The origin cell at which ``name`` facing ``d`` covers exactly the cells ``covered``."""
+    covered = set(covered)
+    for c in sorted(covered):
+        if cat.cells(name, c, d) == covered:
+            return c
+    raise OracleError(f"a {name} facing {d} does not cover {sorted(covered)}")
 
 
 class OracleError(RuntimeError):
@@ -205,22 +277,23 @@ class End:
     items: list = field(default_factory=list)
     rate: float | None = None         # the entity's rate= (the ask, when none is given)
     inst: str = ""
-    pos: tuple = (0.0, 0.0)           # the holder's (world) position
-    tile: tuple = (0, 0)              # a belt end: its tile
+    pos: tuple = (0, 0)               # the holder's origin cell (world)
+    tile: tuple = (0, 0)              # a belt end: its cell
     d: tuple = (0, 0)                 # a belt end: the belt's direction
     feed_tiles: list = field(default_factory=list)
     open: bool = False                # feed() stands something here
     why: str = ""                     # why an end is not open (not fed), when it is not
     feedable: bool = True             # a loose belt or pipe end: a stand-in could stand here
     parent: str = ""                  # a pair port's lane: the port's key (its rows' end name)
-    spec: list = field(default_factory=list)    # a pair lane's stand-in: standin.feeds' entities
+    # a pair lane's stand-in: the Units of its belt, chest and loader, and the loader's type
+    spec: list = field(default_factory=list)
     supply_items: list = field(default_factory=list)   # what a supply puts in (several: a share each)
     item_rates: dict = field(default_factory=dict)      # a metered supply's rate per item, if given
     item_allow: dict = field(default_factory=dict)
     # set by supply/sink
     mode: str | None = None           # "top" | "meter" | "drain" | "cap" | "machine-in" | "machine-out"
     figure: float | None = None       # the meter rate or the cap
-    unit: tuple | None = None         # the counted container (or machine): (name, x, y)
+    unit: tuple | None = None         # the counted container (or machine): a Unit
     item: str | None = None           # a supplied end's item
     # bookkeeping between boundaries
     allow: float = 0.0
@@ -242,13 +315,15 @@ class End:
 
 @dataclass
 class Placement:
-    """A layout placed in the oracle: ``ends`` by name, the world box, and the paste's counts."""
+    """A layout placed in the oracle: ``ends`` by name, ``box`` (the first and last cells of
+    what it covers, grown by 2), its entities as ``things`` (on world cells), and the paste's
+    counts."""
     id: int
     name: str
     at: tuple
     box: tuple
     ends: dict
-    rows: list
+    things: list
     built: int
     revived: int
     dark: int
@@ -514,22 +589,30 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
 
     # -- place ------------------------------------------------------------------------------------
     def place(self, layout, at=(0, 0), flat=None):
-        """Paste ``layout`` (an ``fkp.Layout`` or a .fkp path) with its origin at ``at`` (whole
-        tiles), revive it, put its module requests in, power it, and find its ends. -> a
+        """Paste ``layout`` (an ``fkp.Layout`` or a .fkp path) with its origin at cell ``at``,
+        revive it, put its module requests in, power it, and find its ends. -> a
         Placement. Raises when a ghost could not be built."""
         lay = fkpmod.load(os.fspath(layout)) if isinstance(layout, (str, os.PathLike)) else layout
         ox, oy = at
         if ox != int(ox) or oy != int(oy):
             raise OracleError(f"at={at}: whole tiles only")
+        ox, oy = int(ox), int(oy)
         cat = self.cat
         from .apply import _anchor, scope_area
-        rows, original = [], {}
-        for r in codec.rows_of(lay):
-            r = dict(r, x=float(r["x"]) + ox, y=float(r["y"]) + oy)
-            if r["name"] in LOGISTIC_CHESTS:
-                original[r["src"]] = (r["name"], dict(r["attrs"]))
-                r = dict(r, name="steel-chest", attrs={})
-            rows.append(r)
+        # things: the entities on world cells. rows: the same as codec rows, the game's side
+        # (each at its game position), for the blueprint and the paste only
+        things, rows, original = [], [], {}
+        for r in codec.rows_of(lay, cat):
+            e = lay.entities[r["src"]]
+            x, y = lay.xy(e)
+            name, attrs = r["name"], r["attrs"]
+            if name in LOGISTIC_CHESTS:
+                original[r["src"]] = (name, dict(attrs))
+                name, attrs = "steel-chest", {}
+            t = Thing(r["src"], name, (x + ox, y + oy), lay.dir(e), attrs)
+            gx, gy = _game(cat, t.name, t.cell, t.d)
+            things.append(t)
+            rows.append(dict(r, name=name, attrs=attrs, x=gx, y=gy))
         if not rows:
             raise OracleError(f"{lay.name}: the layout has no entity")
         area = scope_area(rows, cat, margin=2)
@@ -548,21 +631,20 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                               f"{revived} revived, {failed} could not be built")
         self._lua(_lua_modules(area))
         p = Placement(id=len(self.placements), name=lay.name, at=(ox, oy), box=area, ends={},
-                      rows=rows, built=int(built), revived=revived, dark=0, power={}, flat=flat,
-                      layout=lay)
-        self._ends(p, rows, original)
+                      things=things, built=int(built), revived=revived, dark=0, power={},
+                      flat=flat, layout=lay)
+        self._ends(p, things, original)
         self._power(p)
         self.placements.append(p)
         self._dirty = True
         return p
 
-    def _ends(self, p, rows, original):
+    def _ends(self, p, things, original):
         cat = self.cat
-        x0, y0, x1, y1 = p.box
         arms = json.loads(self._lua(f"""
 local s = game.get_surface('{SURFACE}')
 local out = {{}}
-for _, e in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}},
+for _, e in pairs(s.find_entities_filtered{{area = {_lua_area(p.box)},
                                            type = {{'inserter', 'loader', 'loader-1x1'}}}}) do
   if e.type == 'inserter' then
     out[#out + 1] = {{'i', e.position.x, e.position.y, e.pickup_position.x, e.pickup_position.y,
@@ -575,22 +657,22 @@ for _, e in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1
 end
 rcon.print(helpers.table_to_json(out))
 """) or "[]")
-        at_tile, by_pos = {}, {}
-        for r in rows:
-            for t in cat.tiles(r["name"], r["x"], r["y"], r["direction"] or 0):
+        at_tile = {}                     # cell -> the Thing that covers it
+        for r in things:
+            for t in cat.cells(r.name, r.cell, r.d):
                 at_tile[t] = r
-            by_pos[(r["x"], r["y"], r["name"])] = r
         ends = {}
-        drops, picks = {}, {}            # tile -> [arm row]
+        stands = {}                      # holder end -> the Unit that stands for it
+        drops, picks = {}, {}            # cell -> [arm]
         held = set()                     # (role, net) of every holder end
 
         def holder_end(r):
-            typ = cat.entity(r["name"])["type"]
+            typ = cat.entity(r.name)["type"]
             if typ not in CHEST_TYPES | MACHINE_TYPES:
                 return None
-            key = r["src"]
+            key = r.key
             if key not in ends:
-                name, attrs = original.get(key, (r["name"], r["attrs"]))
+                name, attrs = original.get(key, (r.name, r.attrs))
                 rate = attrs.get("rate")
                 try:
                     rate = float(str(rate).rstrip("/s")) if rate is not None else None
@@ -598,18 +680,21 @@ rcon.print(helpers.table_to_json(out))
                     rate = None
                 items = [i for i in str(attrs.get("item") or "").split(",") if i]
                 ends[key] = End(name=key, kind="chest" if typ in CHEST_TYPES else "machine",
-                                roles=set(), key=key, entity=name, stand=r["name"], rate=rate,
+                                roles=set(), key=key, entity=name, stand=r.name, rate=rate,
                                 items=items, inst=key.rsplit("/", 1)[0] if "/" in key else "",
-                                pos=(r["x"], r["y"]), attrs=dict(attrs))
+                                pos=tuple(r.cell), attrs=dict(attrs))
+                stands[key] = Unit(r.name, tuple(r.cell), r.d)
             return ends[key]
 
+        # the readbacks below are the game's positions: each is turned into its cell as it is
+        # read (_cell), and everything after works on cells
         for a in arms:
-            kind, x, y = a[0], float(a[1]), float(a[2])
-            arm = at_tile.get((math.floor(x), math.floor(y)))
-            nets = _nets(arm["attrs"].get("net")) if arm else set()
+            kind = a[0]
+            arm = at_tile.get(_cell(a[1], a[2]))
+            nets = _nets(arm.attrs.get("net")) if arm else set()
             if kind == "i":
-                pick = (math.floor(a[3]), math.floor(a[4]))
-                drop = (math.floor(a[5]), math.floor(a[6]))
+                pick = _cell(a[3], a[4])
+                drop = _cell(a[5], a[6])
                 picks.setdefault(pick, []).append(arm)
                 drops.setdefault(drop, []).append(arm)
                 for t, role in ((pick, "driver"), (drop, "consumer")):
@@ -620,7 +705,7 @@ rcon.print(helpers.table_to_json(out))
                         e.nets |= nets
                         held |= {(role, n) for n in nets}
             elif a[6]:
-                h = at_tile.get((math.floor(float(a[4])), math.floor(float(a[5]))))
+                h = at_tile.get(_cell(a[4], a[5]))
                 e = holder_end(h) if h else None
                 if e:
                     role = "driver" if a[3] == "output" else "consumer"
@@ -629,11 +714,10 @@ rcon.print(helpers.table_to_json(out))
                     held |= {(role, n) for n in nets}
         # machines joined by pipes: an input fluid box with a neighbour makes the machine a
         # consumer of the neighbours' net, an output one a driver
-        fluid = json.loads(self._lua(_LUA_FLUIDS.replace("__AREA__", (
-            f"{{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}")))) or {}
+        fluid = json.loads(self._lua(_LUA_FLUIDS.replace("__AREA__", _lua_area(p.box)))) or {}
         net_fluid = {}                    # net -> fluid, from the machines' boxes
         for m in fluid.get("machines") or []:
-            r = at_tile.get((math.floor(m["x"]), math.floor(m["y"])))
+            r = at_tile.get(_cell(m["x"], m["y"]))
             e = holder_end(r) if r else None
             if e is None:
                 continue
@@ -641,9 +725,9 @@ rcon.print(helpers.table_to_json(out))
                 role = {"input": "consumer", "output": "driver"}.get(box.get("type"))
                 nets = set()
                 for x, y in box.get("nb") or []:
-                    nr = at_tile.get((math.floor(x), math.floor(y)))
+                    nr = at_tile.get(_cell(x, y))
                     if nr:
-                        nets |= _nets(nr["attrs"].get("net"))
+                        nets |= _nets(nr.attrs.get("net"))
                 if role and box.get("nb"):
                     e.roles.add(role)
                     e.nets |= nets
@@ -655,7 +739,7 @@ rcon.print(helpers.table_to_json(out))
         ends = {k: e for k, e in ends.items() if e.roles}
         for e in ends.values():
             e.open = len(e.roles) == 1 and e.entity != "infinity-chest"
-        for e in _belt_ends(rows, cat, at_tile):
+        for e in _belt_ends(things, cat):
             # a head a consumer already picks from, or a tail a driver already drops on, is
             # mid-net, not an end
             touched = e.tile in (picks if "consumer" in e.roles else drops)
@@ -676,12 +760,12 @@ rcon.print(helpers.table_to_json(out))
             ends[e.name] = e
         # open pipe ends: a pipe's connection with nothing on its far tile
         for k, c in enumerate(fluid.get("open") or []):
-            r = at_tile.get((math.floor(c["x"]), math.floor(c["y"])))
-            far = (math.floor(c["tx"]), math.floor(c["ty"]))
+            here = _cell(c["x"], c["y"])
+            r = at_tile.get(here)
+            far = _cell(c["tx"], c["ty"])
             if r is None or far in at_tile:
                 continue
-            nets = _nets(r["attrs"].get("net"))
-            here = (math.floor(c["x"]), math.floor(c["y"]))
+            nets = _nets(r.attrs.get("net"))
             u = (far[0] - here[0], far[1] - here[1])
             side = {(0, -1): "n", (1, 0): "e", (0, 1): "s", (-1, 0): "w"}.get(u, str(k))
             has_c = any(("consumer", n) in held for n in nets)
@@ -689,8 +773,8 @@ rcon.print(helpers.table_to_json(out))
             role = "driver" if has_c and not has_d else ("consumer" if has_d and not has_c
                                                           else None)
             fl = next((net_fluid[n] for n in sorted(nets) if n in net_fluid), None)
-            e = End(name=f"{r['src']}.{side}", kind="fluid", roles={role or "driver"},
-                    key=r["src"], entity=r["name"], stand="", nets=nets,
+            e = End(name=f"{r.key}.{side}", kind="fluid", roles={role or "driver"},
+                    key=r.key, entity=r.name, stand="", nets=nets,
                     items=[fl] if fl else [], tile=far, d=u)
             room = [(far[0] + dx, far[1] + dy) for dx in range(-3, 4) for dy in range(-3, 4)
                     if dx * u[0] + dy * u[1] >= 0]
@@ -711,18 +795,22 @@ rcon.print(helpers.table_to_json(out))
         if p.flat is not None:
             self._apply_flat(p)
         if any(e.kind in ("chest", "machine") for e in p.ends.values()):
-            units = json.loads(self._lua(_lua_units([(e.stand, *e.pos) for e in p.ends.values()
-                                                     if e.kind in ("chest", "machine")])) or "[]")
-            for e, u in zip([e for e in p.ends.values() if e.kind in ("chest", "machine")], units):
+            holders = [e for e in p.ends.values() if e.kind in ("chest", "machine")]
+            units = json.loads(self._lua(_lua_units(cat, [stands[e.key] for e in holders]))
+                               or "[]")
+            for e, u in zip(holders, units):
                 if not u:
                     raise OracleError(f"{e.name}: no {e.stand} stands at {e.pos}")
-                e.unit = (e.stand, *e.pos)
+                e.unit = stands[e.key]
 
     def _apply_flat(self, p):
         """With the Flat: items from its nets, and each open port of a top-level sealed module
         named by its port key (``inst/port``) in place of the belt end at its edge. The feed
-        tiles are standin.feeds' (2.1.26: the loader's halves read from the game as there)."""
+        tiles are standin.feeds' (2.1.26: the loader's halves read from the game as there).
+        standin.feeds' entities hold game positions: each is read as a Unit on cells
+        (``_stand_unit``)."""
         from . import standin
+        cat = self.cat
         for e in p.ends.values():
             e.items = e.items or _flat_items(p.flat, e.key)
         try:
@@ -754,26 +842,28 @@ rcon.print(helpers.table_to_json(out))
                 p.ports[key] = f"an unknown stand-in ({', '.join(kinds)}): not fed"
                 continue
             ld = next(x for x in xs if x["k"] == "loader")
-            d = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}[ld["dir"]]
+            lu = _stand_unit(cat, ld)
+            d = _STEP[lu.d]
             sgn = 1 if ld["type"] == "output" else -1      # the belt half is ahead of an output
-            half = (math.floor(ld["at"][0] + sgn * d[0] * 0.5),
-                    math.floor(ld["at"][1] + sgn * d[1] * 0.5))
+            # the loader's two cells lie along d: its belt half is the one further along sgn * d
+            half = max(cat.cells(lu.name, lu.cell, lu.d),
+                       key=lambda c: sgn * (c[0] * d[0] + c[1] * d[1]))
             e = byfirst.get(half)
             if e is None:
                 # the port's first belt does not run straight out of the edge (a turn: chain-
                 # bluchain's sulfur_in enters from the south onto a belt facing west): stand the
                 # feed on standin.feeds' tiles, the loader along the port's own direction
                 inside = (half[0] + sgn * d[0], half[1] + sgn * d[1])
-                found = self._key_at(p, inside[0] + 0.5, inside[1] + 0.5)
-                row = next((r for r in p.rows if r["src"] == found), None)
-                if row is None or self.cat.entity(row["name"])["type"] not in BELT_TYPES:
-                    what = f"{row['name']} {found}" if row else "nothing"
+                found = self._key_at(p, inside)
+                row = next((r for r in p.things if r.key == found), None)
+                if row is None or cat.entity(row.name)["type"] not in BELT_TYPES:
+                    what = f"{row.name} {found}" if row else "nothing"
                     p.ports[key] = (f"no belt at the port's inside tile {inside} ({what} there)")
                     continue
                 role = "driver" if ld["type"] == "output" else "consumer"
                 step = (-d[0], -d[1]) if role == "driver" else d
-                e = End(name=key, kind="port", roles={role}, key=found, entity=row["name"],
-                        stand="", nets=_nets(row["attrs"].get("net")), tile=inside, d=d,
+                e = End(name=key, kind="port", roles={role}, key=found, entity=row.name,
+                        stand="", nets=_nets(row.attrs.get("net")), tile=inside, d=d,
                         feed_tiles=[half, (half[0] + step[0], half[1] + step[1]),
                                     (half[0] + 2 * step[0], half[1] + 2 * step[1])])
             ends.pop(e.name, None)
@@ -793,8 +883,9 @@ rcon.print(helpers.table_to_json(out))
         """An in port with an item per lane: one driver end per lane (``<port>.left`` /
         ``<port>.right``, rows under ``<port>``), each a chest and a loader side-loading
         standin.feeds' belt on the port's outside tile."""
-        belt = next(x for x in xs if x["k"] == "belt")
-        o = (math.floor(belt["at"][0]), math.floor(belt["at"][1]))
+        cat = self.cat
+        belt = _stand_unit(cat, next(x for x in xs if x["k"] == "belt"))
+        o = belt.cell
         old = byfirst.get(o)
         if old is not None:
             ends.pop(old.name, None)
@@ -804,32 +895,34 @@ rcon.print(helpers.table_to_json(out))
         names = []
         for side, c, ld in zip(("left", "right"), chests, loaders):
             name = f"{key}.{side}"
-            tiles = {(math.floor(c["at"][0]), math.floor(c["at"][1])), o,
-                     (math.floor(ld["at"][0] - 0.25), math.floor(ld["at"][1] - 0.25)),
-                     (math.floor(ld["at"][0] + 0.25), math.floor(ld["at"][1] + 0.25))}
+            cu, lu = _stand_unit(cat, c), _stand_unit(cat, ld)
+            tiles = {cu.cell, o} | cat.cells(lu.name, lu.cell, lu.d)
             ends[name] = End(name=name, kind="lane", roles={"driver"}, key=key, entity="",
                              stand="", items=list(c.get("items") or []), tile=o, open=True,
-                             parent=key, spec=[belt, c, ld], feed_tiles=sorted(tiles))
+                             parent=key, spec=[belt, cu, lu, ld["type"]],
+                             feed_tiles=sorted(tiles))
             names.append(name)
         p.groups[key] = names
 
     def _stand_lane_end(self, p, e):
         """A pair lane's stand-in (the port's belt once, a steel chest and its loader). -> the
-        chest's (name, x, y)."""
-        belt, c, ld = e.spec
+        chest's Unit."""
+        cat = self.cat
+        belt, c, ld, ltype = e.spec
+        bpos, cpos, lpos = _lua_pos(cat, belt), _lua_pos(cat, c), _lua_pos(cat, ld)
         got = self._lua(f"""
 local s, f = game.get_surface('{SURFACE}'), '{FORCE}'
 local function top(names) for _, n in ipairs(names) do if prototypes.entity[n] then return n end end end
 local bn = top{{'turbo-transport-belt', 'express-transport-belt', 'fast-transport-belt', 'transport-belt'}}
 local ln = top{{'turbo-loader', 'express-loader', 'fast-loader', 'loader'}}
-local b = s.find_entities_filtered{{position = {{{belt['at'][0]}, {belt['at'][1]}}}, type = 'transport-belt'}}[1]
+local b = s.find_entities_filtered{{position = {bpos}, type = 'transport-belt'}}[1]
 if not b then
-  b = s.create_entity{{name = bn, position = {{{belt['at'][0]}, {belt['at'][1]}}}, force = f,
-                      direction = defines.direction.{belt['dir']}}}
+  b = s.create_entity{{name = bn, position = {bpos}, force = f,
+                      direction = defines.direction.{_DEFINES[belt.d]}}}
 end
-local c = s.create_entity{{name = 'steel-chest', position = {{{c['at'][0]}, {c['at'][1]}}}, force = f}}
-local l = c and s.create_entity{{name = ln, position = {{{ld['at'][0]}, {ld['at'][1]}}}, force = f,
-                                direction = defines.direction.{ld['dir']}, type = '{ld['type']}'}}
+local c = s.create_entity{{name = 'steel-chest', position = {cpos}, force = f}}
+local l = c and s.create_entity{{name = ln, position = {lpos}, force = f,
+                                direction = defines.direction.{_DEFINES[ld.d]}, type = '{ltype}'}}
 if not (b and c and l) then rcon.print('blocked') return end
 l.update_connections()
 rcon.print(l.loader_container == c and 'ok' or 'loose')
@@ -838,21 +931,21 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
             raise OracleError(f"{e.name}: could not stand its lane feed: {got}")
         e.stand = "loader + steel-chest, side-loading the port's belt"
         p.__dict__.pop("_tiles", None)
-        return ("steel-chest", c["at"][0], c["at"][1])
+        return c
 
     def _fluid_end(self, p, key, x):
         """A fluid port's end: standin.feeds' pipe tile just outside the port, the module's own
         pipe the tile next to it on the inside. -> End, or None (in p.ports) when that fails."""
-        o = (math.floor(x["at"][0]), math.floor(x["at"][1]))
+        o = _stand_unit(self.cat, x).cell
         inside = [t for t in ((o[0] + 1, o[1]), (o[0] - 1, o[1]), (o[0], o[1] + 1),
-                              (o[0], o[1] - 1)) if self._key_at(p, t[0] + 0.5, t[1] + 0.5)]
-        if self._key_at(p, o[0] + 0.5, o[1] + 0.5) or len(inside) != 1:
+                              (o[0], o[1] - 1)) if self._key_at(p, t)]
+        if self._key_at(p, o) or len(inside) != 1:
             p.ports[key] = f"its outside tile {o} is taken or has {len(inside)} inside neighbours"
             return None
         u = (o[0] - inside[0][0], o[1] - inside[0][1])            # outward
         room = [(o[0] + dx, o[1] + dy) for dx in range(-3, 4) for dy in range(-3, 4)
                 if (dx * u[0] + dy * u[1]) >= 0]
-        room = [t for t in room if not self._key_at(p, t[0] + 0.5, t[1] + 0.5)]
+        room = [t for t in room if not self._key_at(p, t)]
         return End(name=key, kind="fluid", roles={"consumer" if x["out"] else "driver"}, key=key,
                    entity="pipe", stand="", items=[x["fluid"]], tile=o, d=u, open=True,
                    feed_tiles=[o] + [t for t in room if t != o])
@@ -860,19 +953,25 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
     def _stand_fluid_end(self, p, e):
         """A pipe on the port's outside tile and a storage tank joined to it (the first spot near
         it, outward, where the tank joins the pipe's fluid segment and merges no other): the
-        segment is the end's counted store. -> the pipe's (name, x, y)."""
+        segment is the end's counted store. -> the pipe's Unit."""
+        cat = self.cat
         ox, oy = e.tile
-        cands = sorted({(ox + dx + 0.5, oy + dy + 0.5) for dx in range(-3, 4) for dy in range(-3, 4)
+        pipe = Unit("pipe", (ox, oy))
+        # the tank's origin cells to try, nearest first (a 3 x 3 tank stands the same at either
+        # facing the Lua tries)
+        cands = sorted({(ox + dx, oy + dy) for dx in range(-3, 4) for dy in range(-3, 4)
                         if (dx * e.d[0] + dy * e.d[1]) >= 2},
-                       key=lambda c: (abs(c[0] - ox - 0.5) + abs(c[1] - oy - 0.5), c))
-        spots = ", ".join(f"{{{x}, {y}}}" for x, y in cands)
-        got = self._lua(_LUA_FLUID_STAND.replace("__X__", str(ox + 0.5))
-                        .replace("__Y__", str(oy + 0.5)).replace("__SPOTS__", spots))
+                       key=lambda c: (abs(c[0] - ox) + abs(c[1] - oy), c))
+        spots = ", ".join(_lua_pos(cat, Unit("storage-tank", c)) for c in cands)
+        px, py = _game(cat, pipe.name, pipe.cell)
+        got = self._lua(_LUA_FLUID_STAND.replace("__X__", str(px))
+                        .replace("__Y__", str(py)).replace("__SPOTS__", spots))
         if not got.startswith("ok"):
             raise OracleError(f"{e.name}: could not stand its fluid store: {got}")
-        e.stand = "pipe + storage-tank " + got.split()[1]
+        tx, ty = _origin(cat, "storage-tank", *got.split()[1].split(","))
+        e.stand = f"pipe + storage-tank {tx},{ty}"
         p.__dict__.pop("_tiles", None)
-        return ("pipe", ox + 0.5, oy + 0.5)
+        return pipe
 
     def _power(self, p):
         reserved = sorted({t for e in p.ends.values() for t in e.feed_tiles})
@@ -914,8 +1013,8 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         if e.kind == "fluid" and e.unit is None:
             e.unit = self._stand_fluid_end(p, e)
         # a supply starts empty: a metered one must not hand out old stock
-        self._lua(f"local e = game.get_surface('{SURFACE}').find_entity({_lua_q(e.unit[0])}, "
-                  f"{{{e.unit[1]}, {e.unit[2]}}}) "
+        self._lua(f"local e = game.get_surface('{SURFACE}').find_entity({_lua_q(e.unit.name)}, "
+                  f"{_lua_pos(self.cat, e.unit)}) "
                   + ("e.clear_fluid_segment_fluid(1) " if e.kind == "fluid" else
                      "e.get_inventory(defines.inventory.chest).clear() ") + "rcon.print(1)")
         e.mode = "top" if rate is None else "meter"
@@ -960,8 +1059,9 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
             e.unit = self._stand_belt_end(p, e, sink=True)
         if e.kind == "fluid":
             return self._sink_fluid(p, e, cap, intermittent)
-        find = (f"local e = game.get_surface('{SURFACE}').find_entity({_lua_q(e.unit[0])}, "
-                f"{{{e.unit[1]}, {e.unit[2]}}}) local inv = e.get_inventory(defines.inventory.chest) ")
+        find = (f"local e = game.get_surface('{SURFACE}').find_entity({_lua_q(e.unit.name)}, "
+                f"{_lua_pos(self.cat, e.unit)}) "
+                "local inv = e.get_inventory(defines.inventory.chest) ")
         e.allow = 0.0
         e.ask = None if cap is None or math.isinf(cap) else float(cap)
         e.intermittent = bool(intermittent)
@@ -982,7 +1082,7 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
                                   "is known: supply its drivers first, or pass item=")
             # room for a few chunks' worth above a pad of the item, so a consumer the route
             # over-serves fills its buffer within the warm-up, not within the window
-            room = math.ceil(e.figure * self.chunk / 60.0) + 2
+            room = math.ceil(e.figure * self.chunk / 60.0) + 2    # scan: a count of items
             e.pad = int(self._lua(find + "inv.clear() inv.set_bar(2) local n = 0 "
                                   + (f"n = math.max(0, prototypes.item[{_lua_q(e.item)}].stack_size"
                                      f" - {room}) if n > 0 then inv.insert{{name = "
@@ -1012,7 +1112,7 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
             # one chunk's worth (2.1.26, lubricant at a rate of 8) the cap held it at 7.08
             room = e.figure * self.chunk / 60.0 * 2 + 20
         find = (f"local e = game.get_surface('{SURFACE}').find_entity('pipe', "
-                f"{{{e.unit[1]}, {e.unit[2]}}}) ")
+                f"{_lua_pos(self.cat, e.unit)}) ")
         pad = float(self._lua(
             find + "e.clear_fluid_segment_fluid(1) local n = 0 "
             + (f"n = math.max(0, e.get_fluid_segment_capacity(1) - {room}) if n > 0 then "
@@ -1105,21 +1205,23 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         return None
 
     def _stand_belt_end(self, p, e, sink):
-        """A steel chest and a loader at belt end ``e``. -> the chest's (name, x, y)."""
-        (ax, ay), (bx, by), (cx, cy) = e.feed_tiles
-        dx, dy = e.d
+        """A steel chest and a loader at belt end ``e``. -> the chest's Unit."""
+        cat = self.cat
+        a, b, c = e.feed_tiles
         # the loader's belt half on a (just past the head, or just before the tail), its
         # container half on b, the chest on c; it faces along the belt either way
-        lx, ly, chest = (ax + bx) / 2 + 0.5, (ay + by) / 2 + 0.5, (cx + 0.5, cy + 0.5)
+        facing = _DIR_OF[tuple(e.d)]
+        loader = Unit("loader", _origin_on(cat, "loader", facing, (tuple(a), tuple(b))), facing)
+        chest = Unit("steel-chest", tuple(c))
         ltype = "input" if sink else "output"
         got = self._lua(f"""
 local s, f = game.get_surface('{SURFACE}'), '{FORCE}'
 local function top(names) for _, n in ipairs(names) do if prototypes.entity[n] then return n end end end
 local ln = top{{'turbo-loader', 'express-loader', 'fast-loader', 'loader'}}
-local c = s.create_entity{{name = 'steel-chest', position = {{{chest[0]}, {chest[1]}}}, force = f}}
+local c = s.create_entity{{name = 'steel-chest', position = {_lua_pos(cat, chest)}, force = f}}
 if not c then rcon.print('no chest') return end
-local l = s.create_entity{{name = ln, position = {{{lx}, {ly}}}, force = f,
-                          direction = defines.direction.{_DEFINES[_DIR_OF[(dx, dy)]]}, type = '{ltype}'}}
+local l = s.create_entity{{name = ln, position = {_lua_pos(cat, loader)}, force = f,
+                          direction = defines.direction.{_DEFINES[facing]}, type = '{ltype}'}}
 if not l then c.destroy() rcon.print('no loader') return end
 l.update_connections()
 rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and c.unit_number or 0))
@@ -1131,36 +1233,37 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
             raise OracleError(f"{e.name}: the loader ({parts[1]}) is not on its chest "
                               f"(container {parts[2]}, chest {parts[0]})")
         e.stand = f"{parts[1]} + steel-chest"
-        return ("steel-chest", chest[0], chest[1])
+        return chest
 
     # -- readings (O3: a reading a test needs is a call, not Lua) ---------------------------------
     # All read-only, at the tick the game stands at (a chunk boundary), nothing registered.
     def _row(self, p, key):
         key = p.alias.get(key, key)
         e = p.ends.get(key)
-        row = next((r for r in p.rows if r["src"] == (e.key if e else key)), None)
+        row = next((r for r in p.things if r.key == (e.key if e else key)), None)
         if row is None:
             raise OracleError(f"{p.name}: no entity {key!r}")
         return row
 
-    def _key_at(self, p, x, y):
-        """The .fkp key (or the stand-in's end name) of what stands on world point x, y."""
+    def _key_at(self, p, cell):
+        """The .fkp key (or the stand-in's end name) of what stands on world cell ``cell``."""
         if not hasattr(p, "_tiles"):
             tiles = {}
-            for r in p.rows:
-                for t in self.cat.tiles(r["name"], r["x"], r["y"], r["direction"] or 0):
-                    tiles[t] = r["src"]
+            for r in p.things:
+                for t in self.cat.cells(r.name, r.cell, r.d):
+                    tiles[t] = r.key
             for e in p.ends.values():
                 if e.unit and e.kind in ("belt", "port"):
-                    tiles[(math.floor(e.unit[1]), math.floor(e.unit[2]))] = e.name + " (stand-in)"
+                    tiles[tuple(e.unit.cell)] = e.name + " (stand-in)"
             p._tiles = tiles
-        return p._tiles.get((math.floor(x), math.floor(y)))
+        return p._tiles.get(tuple(cell))
 
     def inspect(self, p, key):
         """What stands for the layout entity ``key`` (an end name or any .fkp entity key) of
         ``p``, as a dict; fields an entity lacks are left out:
 
-        - every entity: name, position, status (``defines.entity_status`` name);
+        - every entity: name, position (its origin cell), status (``defines.entity_status``
+          name);
         - a machine or beacon: modules {item: n}, speed_bonus, productivity_bonus,
           consumption_bonus, recipe, products_finished, bonus_progress, and holds {item: n}
           over its other inventories (fuel, input, output);
@@ -1168,14 +1271,22 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
           line 1 is its left lane looking downstream, 2 its right; an underground and a splitter
           have more lines, in the game's order);
         - an inserter: held {item, count} (None when empty), pickup and drop: the .fkp key of
-          the entity there (or None), with pickup_position and drop_position;
+          the entity there (or None), with pickup_position and drop_position (the cells the
+          points are on);
         - a container: contents {item: n} and bar (usable slots)."""
         row = self._row(p, key)
-        got = json.loads(self._lua(_LUA_INSPECT.replace("__NAME__", _lua_q(row["name"]))
-                                   .replace("__X__", str(row["x"])).replace("__Y__", str(row["y"])))
+        gx, gy = _game(self.cat, row.name, row.cell, row.d)
+        got = json.loads(self._lua(_LUA_INSPECT.replace("__NAME__", _lua_q(row.name))
+                                   .replace("__X__", str(gx)).replace("__Y__", str(gy)))
                          or "{}")
         if not got:
             raise OracleError(f"{p.name}: {key} does not stand in the game")
+        # the game's positions in the reading, as cells: the entity's origin, and the cell each
+        # of an inserter's points is on
+        got["position"] = list(_origin(self.cat, row.name, *got["position"], row.d))
+        for k in ("pickup_position", "drop_position"):
+            if got.get(k):
+                got[k] = list(_cell(*got[k]))
         for k in ("modules", "contents", "holds"):
             if isinstance(got.get(k), list):
                 got[k] = _counts(got[k]) if got[k] else {}
@@ -1184,20 +1295,19 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
         for k in ("pickup", "drop"):
             if f"{k}_target" in got:
                 t = got.pop(f"{k}_target")
-                got[k] = self._key_at(p, t[1], t[2]) or t[0] if t else None
+                got[k] = self._key_at(p, _cell(t[1], t[2])) or t[0] if t else None
         return got
 
     def census(self, p):
         """{entity type: {status: n}} over the placement's box (the layout and the oracle's
         stand-ins in it): how many inserters wait for source items, for space, work, have no
         power; machines by status. Entities without a status count as ``-``."""
-        x0, y0, x1, y1 = p.box
         got = json.loads(self._lua(f"""
 local s = game.get_surface('{SURFACE}')
 local names = {{}}
 for k, v in pairs(defines.entity_status) do names[v] = k end
 local out = {{}}
-for _, e in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, force = '{FORCE}'}}) do
+for _, e in pairs(s.find_entities_filtered{{area = {_lua_area(p.box)}, force = '{FORCE}'}}) do
   local ok, st = pcall(function() return e.status end)
   local k = (ok and st and names[st]) or '-'
   out[e.type] = out[e.type] or {{}}
@@ -1229,18 +1339,20 @@ rcon.print(helpers.table_to_json(out))
         new = [k for k in keys if k not in counters]
         for k in new:
             row = self._row(p, k)
-            if row["name"] not in ("transport-belt", "fast-transport-belt",
-                                   "express-transport-belt", "turbo-transport-belt"):
-                raise OracleError(f"{k}: flow counts transport belts only ({row['name']})")
-            pos = self._lua(_LUA_COUNTER.replace("__NAME__", _lua_q(row["name"]))
-                            .replace("__X__", str(row["x"])).replace("__Y__", str(row["y"])))
+            if row.name not in ("transport-belt", "fast-transport-belt",
+                                "express-transport-belt", "turbo-transport-belt"):
+                raise OracleError(f"{k}: flow counts transport belts only ({row.name})")
+            gx, gy = _game(self.cat, row.name, row.cell, row.d)
+            pos = self._lua(_LUA_COUNTER.replace("__NAME__", _lua_q(row.name))
+                            .replace("__X__", str(gx)).replace("__Y__", str(gy)))
             if not pos or pos.startswith("no"):
                 if strict:
                     raise OracleError(f"{k}: no room for its counter within 3 tiles ({pos})")
                 counters[k] = None
                 continue
-            cx, cy = (float(v) for v in pos.split(","))
-            counters[k] = (cx, cy)
+            # the counter's position, read back: kept as its Unit on cells
+            counters[k] = Unit(_COUNTER[0], _origin(self.cat, _COUNTER[0], *pos.split(","),
+                                                    _COUNTER[1]), _COUNTER[1])
         if new:
             x0, y0, x1, y1 = p.box
             got = json.loads(self._lua(_lua_power((x0 - 4, y0 - 4, x1 + 4, y1 + 4), [])))
@@ -1255,7 +1367,7 @@ rcon.print(helpers.table_to_json(out))
         live = [k for k in keys if counters.get(k)]
 
         def read():
-            spots = ", ".join(f"{{{x}, {y}}}" for x, y in (counters[k] for k in live))
+            spots = ", ".join(_lua_pos(self.cat, counters[k]) for k in live)
             return json.loads(self._lua(_LUA_READ_COUNTERS.replace("__SPOTS__", spots)) or "[]")
 
         a = read()
@@ -1311,33 +1423,34 @@ rcon.print(helpers.table_to_json(out))
             return
         ops = []
         secs = dt / 60.0
+        cat = self.cat
         for e in ends:
             if e.kind == "machine":
-                ops.append(f"{{'k', {_ref(e.unit)}, {_lua_q(e.mode or '')}}}")
+                ops.append(f"{{'k', {_ref(cat, e.unit)}, {_lua_q(e.mode or '')}}}")
             elif e.kind == "fluid":
                 if e.mode in ("meter", "cap"):
                     e.allow += e.figure * secs
-                ops.append(f"{{'f', {_ref(e.unit)}, {_lua_q(e.item)}, {_lua_q(e.mode)}, "
+                ops.append(f"{{'f', {_ref(cat, e.unit)}, {_lua_q(e.item)}, {_lua_q(e.mode)}, "
                            f"{e.allow!r}, {e.pad!r}, {1 if reset else 0}}}")
             elif e.mode == "top":
-                ops.append(f"{{'t', {_ref(e.unit)}, {_lua_items(e.supply_items)}, -1}}")
+                ops.append(f"{{'t', {_ref(cat, e.unit)}, {_lua_items(e.supply_items)}, -1}}")
             elif e.mode == "meter" and e.item_rates:
                 for it, r in e.item_rates.items():
                     e.item_allow[it] = e.item_allow.get(it, 0.0) + r * secs
                 ns = "{" + ", ".join(str(int(e.item_allow[it])) for it in e.supply_items) + "}"
-                ops.append(f"{{'t', {_ref(e.unit)}, {_lua_items(e.supply_items)}, {ns}}}")
+                ops.append(f"{{'t', {_ref(cat, e.unit)}, {_lua_items(e.supply_items)}, {ns}}}")
             elif e.mode == "meter":
                 e.allow += e.figure * secs
-                ops.append(f"{{'t', {_ref(e.unit)}, {_lua_items(e.supply_items)}, "
+                ops.append(f"{{'t', {_ref(cat, e.unit)}, {_lua_items(e.supply_items)}, "
                            f"{int(e.allow)}}}")
             elif e.mode == "drain":
-                ops.append(f"{{'d', {_ref(e.unit)}, -1, '', 0}}")
+                ops.append(f"{{'d', {_ref(cat, e.unit)}, -1, '', 0}}")
             elif e.mode == "cap":
                 e.allow += e.figure * secs
-                ops.append(f"{{'d', {_ref(e.unit)}, {int(e.allow)}, {_lua_q(e.item or '')}, "
+                ops.append(f"{{'d', {_ref(cat, e.unit)}, {int(e.allow)}, {_lua_q(e.item or '')}, "
                            f"{e.pad}}}")
             elif e.mode == "intermittent":
-                ops.append(f"{{'p', {_ref(e.unit)}, {_lua_q(e.item)}, {1 if reset else 0}}}")
+                ops.append(f"{{'p', {_ref(cat, e.unit)}, {_lua_q(e.item)}, {1 if reset else 0}}}")
         got = json.loads(self._lua(_LUA_SERVICE.replace("__OPS__", ", ".join(ops))
                                    .replace("__TOP__", str(TOP_STACKS))))
         for e, g in zip(ends, got):
@@ -1571,7 +1684,7 @@ def _ask(asks, e, item):
         if e.parent in asks:
             v = asks[e.parent]
             v = v.get("rate") if isinstance(v, dict) else v
-            return None if v is None else float(v) / 2
+            return None if v is None else float(v) / 2    # scan: a rate
     if asks:
         for k in ((e.name, item), e.name, (e.inst, item), e.inst):
             if k in asks:
@@ -1604,26 +1717,28 @@ def _flat_items(flat, key):
     return sorted(items)
 
 
-def _belt_ends(rows, cat, at_tile):
-    """End candidates at the open tails and heads of the layout's belts (module docstring)."""
-    belts = {}                                   # tile -> (row, d, kind, ugtype)
-    for r in rows:
-        typ = cat.entity(r["name"])["type"]
+def _belt_ends(things, cat):
+    """End candidates at the open tails and heads of the belts among ``things`` (module
+    docstring)."""
+    belts = {}                                   # cell -> (thing, d, kind, ugtype, its cells)
+    for r in things:
+        typ = cat.entity(r.name)["type"]
         if typ not in BELT_TYPES:
             continue
-        d = _STEP.get(r["direction"] or 0)
+        d = _STEP.get(r.d or 0)
         if d is None:
             continue
-        ug = r["attrs"].get("ug") if typ == "underground-belt" else None
-        for t in cat.tiles(r["name"], r["x"], r["y"], r["direction"] or 0):
-            belts[t] = (r, d, typ, ug)
+        ug = r.attrs.get("ug") if typ == "underground-belt" else None
+        own = cat.cells(r.name, r.cell, r.d)
+        for t in own:
+            belts[t] = (r, d, typ, ug, own)
 
     def outputs_into(src, t):
         """The belt piece on ``src`` puts its items onto tile ``t``."""
         b = belts.get(src)
         if not b:
             return False
-        _r, d, typ, ug = b
+        _r, d, typ, ug, _own = b
         if typ == "underground-belt" and ug == "in":
             return False
         return (src[0] + d[0], src[1] + d[1]) == t
@@ -1633,7 +1748,7 @@ def _belt_ends(rows, cat, at_tile):
         b = belts.get(t)
         if not b:
             return False
-        _r, bd, typ, ug = b
+        _r, bd, typ, ug, _own = b
         if bd == (-d[0], -d[1]):
             return False
         if typ == "splitter":
@@ -1643,37 +1758,41 @@ def _belt_ends(rows, cat, at_tile):
         return True
 
     out = []
-    for t, (r, d, typ, ug) in sorted(belts.items()):
-        key = r["src"]
-        nets = _nets(r["attrs"].get("net"))
+    for t, (r, d, typ, ug, own) in sorted(belts.items(), key=lambda kv: kv[0]):
+        key = r.key
+        nets = _nets(r.attrs.get("net"))
         half = ""
         if typ == "splitter":
-            side = (t[0] + 0.5 - r["x"]) * _LEFT[d][0] + (t[1] + 0.5 - r["y"]) * _LEFT[d][1]
+            # a splitter's two cells lie across its direction: the left half is the one on the
+            # left of the other, looking downstream
+            other = next(c for c in own if c != t)
+            side = (t[0] - other[0]) * _LEFT[d][0] + (t[1] - other[1]) * _LEFT[d][1]
             half = ".left" if side > 0 else ".right"
         fed = any(outputs_into((t[0] + v[0], t[1] + v[1]), t) for v in _STEP.values())
         if not fed and not (typ == "underground-belt" and ug == "out"):
             a = (t[0] - d[0], t[1] - d[1])
             out.append(End(name=f"{key}.in{half}", kind="belt", roles={"driver"}, key=key,
-                           entity=r["name"], stand="", nets=nets, tile=t, d=d,
+                           entity=r.name, stand="", nets=nets, tile=t, d=d,
                            feed_tiles=[a, (a[0] - d[0], a[1] - d[1]),
                                        (a[0] - 2 * d[0], a[1] - 2 * d[1])]))
         if not (typ == "underground-belt" and ug == "in"):
             a = (t[0] + d[0], t[1] + d[1])
             if not accepts(a, d):
                 out.append(End(name=f"{key}.out{half}", kind="belt", roles={"consumer"}, key=key,
-                               entity=r["name"], stand="", nets=nets, tile=t, d=d,
+                               entity=r.name, stand="", nets=nets, tile=t, d=d,
                                feed_tiles=[a, (a[0] + d[0], a[1] + d[1]),
                                            (a[0] + 2 * d[0], a[1] + 2 * d[1])]))
     return out
 
 
-def _ref(u):
-    """(name, x, y) -> a Lua table {name, x, y}."""
-    return "{" + f"{_lua_q(u[0])}, {u[1]}, {u[2]}" + "}"
+def _ref(cat, u):
+    """A Unit -> a Lua table {name, x, y}: its name and game position."""
+    x, y = _game(cat, u.name, u.cell, u.d)
+    return "{" + f"{_lua_q(u.name)}, {x}, {y}" + "}"
 
 
-def _lua_units(things):
-    rows = ", ".join(f"{{{_lua_q(n)}, {x}, {y}}}" for n, x, y in things)
+def _lua_units(cat, units):
+    rows = ", ".join(_ref(cat, u) for u in units)
     return f"""
 local s = game.get_surface('{SURFACE}')
 local out = {{}}
@@ -1687,11 +1806,10 @@ rcon.print(helpers.table_to_json(out))
 
 def _lua_modules(area):
     """Put a paste's module requests (item-request proxies) straight in (standin.lua_supply's)."""
-    x0, y0, x1, y1 = area
     return f"""
 local s = game.get_surface('{SURFACE}')
 local n = 0
-for _, p in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, name = 'item-request-proxy'}}) do
+for _, p in pairs(s.find_entities_filtered{{area = {_lua_area(area)}, name = 'item-request-proxy'}}) do
   local t = p.proxy_target
   if t and t.valid then
     for _, plan in pairs(p.insert_plan or {{}}) do
@@ -1710,14 +1828,14 @@ rcon.print(n)
 
 
 def _lua_power(box, reserved):
-    """Free power over ``box``: an energy interface on each pole network of the layout that has
-    none, then a substation + energy interface (a 4 x 2 spot off the ``reserved`` tiles) near
-    each powered entity still unconnected. -> JSON {eei, subs, dark, darks}."""
-    x0, y0, x1, y1 = (int(math.floor(v)) for v in box)
+    """Free power over ``box`` (first and last cells): an energy interface on each pole network
+    of the layout that has none, then a substation + energy interface (a 4 x 2 spot off the
+    ``reserved`` cells) near each powered entity still unconnected. -> JSON {eei, subs, dark,
+    darks}; ``darks`` names up to five dark entities with the tile each stands on."""
     res = ", ".join(f"['{x},{y}'] = true" for x, y in reserved)
     return f"""
 local s, f = game.get_surface('{SURFACE}'), '{FORCE}'
-local area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}
+local area = {_lua_area(box)}
 local reserved = {{{res}}}
 local out = {{eei = 0, subs = 0, dark = 0, darks = {{}}}}
 local function eei(pos)
@@ -1787,7 +1905,7 @@ for _ = 1, 400 do
 end
 for _, e in pairs(unpowered()) do
   out.dark = out.dark + 1
-  if #out.darks < 5 then out.darks[#out.darks + 1] = e.name .. '@' .. e.position.x .. ',' .. e.position.y end
+  if #out.darks < 5 then out.darks[#out.darks + 1] = e.name .. '@' .. math.floor(e.position.x) .. ',' .. math.floor(e.position.y) end
 end
 rcon.print(helpers.table_to_json(out))
 """

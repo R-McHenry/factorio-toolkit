@@ -28,10 +28,10 @@ class FluidTemplateTest(unittest.TestCase):
             net steam: b -> e
         """)
         boiler = lay.entities["b/m0"]
-        self.assertEqual((boiler.dir, sorted(fkp.tiles_of(CAT, boiler))),
+        self.assertEqual((lay.dir(boiler), sorted(lay.cells(CAT, boiler))),
                          (4, [(2, 0), (2, 1), (2, 2), (3, 0), (3, 1), (3, 2)]))    # 2x3 facing E
-        self.assertEqual(lay.entities["pump/m0"].dir, 12)
-        self.assertIsNone(lay.entities["gas/m0"].dir)
+        self.assertEqual(lay.dir(lay.entities["pump/m0"]), 12)
+        self.assertIsNone(lay.dir(lay.entities["gas/m0"]))
         m = flat.machines
         self.assertEqual((m["b/m0"].needs, m["b/m0"].makes), ({"water": 60.0, "coal": 0.45},
                                                               {"steam": 60.0}))

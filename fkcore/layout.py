@@ -51,7 +51,8 @@ import sys
 import time
 from dataclasses import dataclass, field
 
-from .compose import turn
+from . import cells
+from .compose import turn_cell
 
 try:
     import fkroute as _native
@@ -203,7 +204,7 @@ class _State:
             return y * self.w + x
         return None
 
-    def tiles(self, i, at):
+    def cells_at(self, i, at):
         x, y, rot = at
         return [(x + dx, y + dy) for dx, dy in self.spec.insts[i].shapes[rot][0]]
 
@@ -268,7 +269,7 @@ class _State:
     def fits(self, i, at):
         """Inside the box, over free tiles only (its own footprint counts as free), covering no
         other instance's one-tile attach, and every attach group with a usable tile."""
-        for t in self.tiles(i, at):
+        for t in self.cells_at(i, at):
             k = self.idx(t)
             if k is None or self.owner[k] not in (-1, i) or self.pinned.get(t, i) != i:
                 return False
@@ -276,7 +277,7 @@ class _State:
             k = self.idx((at[0] + dx, at[1] + dy))
             if k is not None and self.owner[k] >= 0 and self.owner[k] != i:
                 return False
-        own = set(self.tiles(i, at))
+        own = set(self.cells_at(i, at))
         for gi, g in enumerate(self.groups(i, at)):
             if not any(t not in own and self.usable(i, at, gi, t, True) for t in g):
                 return False
@@ -286,7 +287,7 @@ class _State:
         """Move instance ``i`` to ``at`` (None: off the board). A tile outside the box (a fixed
         instance placed past the frame) is simply not on the board."""
         if self.at[i] is not None:
-            for t in self.tiles(i, self.at[i]):
+            for t in self.cells_at(i, self.at[i]):
                 k = self.idx(t)
                 if k is not None:
                     self.owner[k] = -1
@@ -295,7 +296,7 @@ class _State:
                     del self.pinned[g[0]]
         self.at[i] = at
         if at is not None:
-            for t in self.tiles(i, at):
+            for t in self.cells_at(i, at):
                 k = self.idx(t)
                 if k is not None:
                     self.owner[k] = i
@@ -660,10 +661,10 @@ def _shapes(frag, frame=None):
                 if ad is None:
                     groups.append(_ring(w, h))
                 else:
-                    x, y, d = turn(float(ax), float(ay), ad, rot, frag.size)
-                    k = _H[int(d) % 16]
+                    x, y = turn_cell(ax, ay, rot, frag.size)
+                    k = _H[cells.turn_dir(ad, rot)]
                     sign = 1 if role.side == "out" else -1
-                    groups.append([(math.floor(x) + sign * _DX[k], math.floor(y) + sign * _DY[k])])
+                    groups.append([(x + sign * _DX[k], y + sign * _DY[k])])
                 m.append((name, ai, role.side))
         shapes.append((tiles, groups))
         meta = m
@@ -671,10 +672,10 @@ def _shapes(frag, frame=None):
 
 
 def _child_attaches(flat, path, cat, scope):
-    """[(x, y, d, side, net)]: the directed attach points of module instance ``path``'s placed
-    descendants in its own unturned frame (a Stack's cells' belt ends, each at its hint inside the
-    stack), on the nets of ``scope`` only (a cell-to-cell net stays inside the body). A turned
-    module inside is left out (its frame turns with it; rare in a stack)."""
+    """[(x, y, d, side, net)]: the directed attach points (cells) of module instance ``path``'s
+    placed descendants in its own unturned frame (a Stack's cells' belt ends, each at its hint
+    inside the stack), on the nets of ``scope`` only (a cell-to-cell net stays inside the body).
+    A turned module inside is left out (its frame turns with it; rare in a stack)."""
     from .expand import fragment_of
     from .fragments import FragmentError
     out = []
@@ -702,8 +703,8 @@ def _child_attaches(flat, path, cat, scope):
             for ax, ay, ad in role.attach:
                 if ad is None:
                     continue
-                x, y, d = turn(float(ax), float(ay), ad, crot, frag.size)
-                out.append((x + cx, y + cy, d, role.side, net))
+                x, y = turn_cell(ax, ay, crot, frag.size)
+                out.append((x + cx, y + cy, cells.turn_dir(ad, crot), role.side, net))
     return out
 
 
@@ -726,10 +727,10 @@ def _rigid_shapes(flat, path, cat, scope):
         tiles = [(x, y) for y in range(h) for x in range(w)]
         groups, m = [], []
         for ax, ay, ad, side, net in attaches:
-            x, y, d = turn(float(ax), float(ay), ad, rot, size)
-            k = _H[int(d) % 16]
+            x, y = turn_cell(ax, ay, rot, size)
+            k = _H[cells.turn_dir(ad, rot)]
             sign = 1 if side == "out" else -1
-            groups.append([(math.floor(x) + sign * _DX[k], math.floor(y) + sign * _DY[k])])
+            groups.append([(x + sign * _DX[k], y + sign * _DY[k])])
             m.append((net, 0, side))
         shapes.append((tiles, groups))
         meta = m
@@ -747,7 +748,7 @@ def _weights(flat, cat):
     per = max(1e-9, cat.belt_throughput("transport-belt"))
     for (net, _item), ni in model.nets.items():
         out[net] = out.get(net, 0.0) + max(ni.supply, ni.delivered, ni.to_sinks)
-    return {n: max(1, int(math.ceil(r / per - 1e-9))) for n, r in out.items()}
+    return {n: max(1, int(math.ceil(r / per - 1e-9))) for n, r in out.items()}  # scan: a count
 
 
 def _placed_map(flat, cat, path, frames):
@@ -762,6 +763,7 @@ def _placed_map(flat, cat, path, frames):
             return None
 
     def land(tx, ty):
+        # the cell as the placement frames hold a box: its far edges one past it
         box = (tx, ty, tx + 1, ty + 1)
         for i in range(len(parts), 0, -1):
             mod = "/".join(parts[:i])
@@ -770,7 +772,7 @@ def _placed_map(flat, cat, path, frames):
             if mr:
                 box = _turn_box(box, mr, _module_frame(flat, mod, cat, frames))
             box = (box[0] + mx, box[1] + my, box[2] + mx, box[3] + my)
-        return int(round(box[0])), int(round(box[1]))
+        return int(box[0]), int(box[1])
 
     o, a, b = land(0, 0), land(1, 0), land(0, 1)
     return o, (a[0] - o[0], a[1] - o[1]), (b[0] - o[0], b[1] - o[1])
@@ -825,7 +827,6 @@ def instance_ground(flat, cat, module, terrain, place, name):
     landfill = terrainmod._pack.landfill()
     kinds_of = (("cliff", terrain.cliff_tiles), ("water", frozenset() if landfill else terrain.water),
                 ("other", terrain.other), ("entities", terrain.entities))
-    ax0, ay0, ax1, ay1 = terrain.area
     blocked, kinds, placed, unplaced, unknown = set(), {}, [], [], set()
     frames = {}
     for path in paths:
@@ -839,7 +840,7 @@ def instance_ground(flat, cat, module, terrain, place, name):
             for lx in range(w):
                 tile = (ox + lx * ex + ly * fx, oy + lx * ey + ly * fy)
                 wx, wy = terrainmod.from_frame(tile, place, fsize)
-                if not (ax0 <= wx < ax1 and ay0 <= wy < ay1):
+                if not cells.in_box(terrain.area, (wx, wy)):
                     unknown.add((lx, ly))
                     continue
                 if (wx, wy) not in terrain.blocked:
@@ -968,8 +969,8 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
         if own is not None and not own.is_box:
             # 41-hull: inside a polygon frame, what the box holds outside the shape is the
             # parent's ground: blocked for the layout
-            blocked = sorted(set(own.clip(box).tiles()) ^ {(x, y) for y in range(int(h))
-                                                                 for x in range(int(w))})
+            inner = own.clip(box).tiles()  # scan: a Frame's cells
+            blocked = sorted(set(inner) ^ {(x, y) for y in range(int(h)) for x in range(int(w))})
             box_from = f"the shape of {module} ({own.area} tiles in its {int(w)}x{int(h)} box)"
         if ground is not None:
             notes.append(ground.line(module, (int(w), int(h))))
@@ -1089,7 +1090,7 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
                     tiles = si.shapes[si.at[2]][0]
                     x1 = max(x1, si.at[0] + max((t[0] for t in tiles), default=0) + 1)
                     y1 = max(y1, si.at[1] + max((t[1] for t in tiles), default=0) + 1)
-            side = int(math.ceil(math.sqrt(3 * area))) + 2
+            side = int(math.ceil(math.sqrt(3 * area))) + 2  # scan: a length
             box, box_from = (0, 0, max(x1, side), max(y1, side)), "room for the instances"
     weights = _weights(flat, cat)
     pairs = set(lane_of.values())
@@ -1250,7 +1251,7 @@ def pressure_seed(built, out, factory, alpha):
                     + " (the route step writes design/" + factory
                     + "/pressure.json for the units it negotiates): the price field starts at zero")
     x0, y0 = built.spec.box[0], built.spec.box[1]
-    seeds = [((int(x) + x0, int(y) + y0), int(round(float(v) * alpha)))
+    seeds = [((int(x) + x0, int(y) + y0), int(round(float(v) * alpha)))  # scan: a price
              for x, y, v in rec.get("tiles", ())]
     seeds = [(t, p) for t, p in seeds if p > 0]
     rounds = f"{rec.get('rounds')} negotiation round{'s' if rec.get('rounds') != 1 else ''}"

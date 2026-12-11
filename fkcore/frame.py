@@ -111,7 +111,9 @@ def shape_problem(verts):
 
 class Frame:
     """A tile set, run-length by row. ``rows`` is {y: ((x0, x1), ...)} with sorted, merged,
-    half-open runs; ``box`` is (x0, y0, x1, y1), half-open, or None when empty."""
+    half-open runs; ``box`` is (x0, y0, x1, y1), half-open, or None when empty: the router
+    builds and reads frames in that form. ``cell_box`` is the box as its first and last cells,
+    and ``from_cell_box`` makes a frame from one (SPEC G3)."""
 
     __slots__ = ("rows", "box", "_area", "_hash", "_claim")
 
@@ -148,6 +150,18 @@ class Frame:
         f._hash = None
         f._claim = None
         return f
+
+    @classmethod
+    def from_cell_box(cls, b):
+        """The frame of box ``b`` (x0, y0, x1, y1), its first and last cells."""
+        return cls.from_box(b[0], b[1], b[2] + 1, b[3] + 1)
+
+    @property
+    def cell_box(self):
+        """The bounding box as its first and last cells, or None when empty."""
+        if self.box is None:
+            return None
+        return self.box[0], self.box[1], self.box[2] - 1, self.box[3] - 1
 
     def boxed(self, box):
         """This frame with ``box`` (x0, y0, x1, y1, holding every tile) as its ``box``: a hull
@@ -322,15 +336,15 @@ class Frame:
         i = 0 if side in ("n", "s") else 1
         return min(tiles, key=lambda t: (abs(t[i] - k), t[i]))
 
-    def nearest_boundary(self, point, side=None):
-        """The boundary tile nearest ``point`` (x, y, any position; tile centres are compared),
-        on ``side`` when given, else over all four sides. None for an empty frame."""
+    def nearest_boundary(self, cell, side=None):
+        """The boundary tile nearest ``cell`` (x, y; the cells' centres are compared), on
+        ``side`` when given, else over all four sides. None for an empty frame."""
         sides = (side,) if side else SIDES
         cands = {t for s in sides for t in self.boundary(s)}
         if not cands:
             return None
-        px, py = float(point[0]), float(point[1])
-        return min(cands, key=lambda t: ((t[0] + 0.5 - px) ** 2 + (t[1] + 0.5 - py) ** 2, t[1], t[0]))
+        px, py = cell
+        return min(cands, key=lambda t: ((t[0] - px) ** 2 + (t[1] - py) ** 2, t[1], t[0]))
 
     def overlap(self, other):
         """The tiles both frames hold, as a Frame."""

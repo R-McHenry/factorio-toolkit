@@ -953,12 +953,14 @@ def resolve(flat, cat) -> Circuit:
 
 
 # -- on the layout ---------------------------------------------------------------------------------
-def _distance(a, b):
-    return math.hypot(float(a.x) - float(b.x), float(a.y) - float(b.y))
-
-
-def _clean(v):
-    return int(v) if float(v).is_integer() else v
+def _distance(cat, node, a, b):
+    """How far apart two entities of ``node`` stand, centre to centre (a wire's reach is
+    measured so): worked out from their cells and sizes in doubled integers (SPEC G6), halved
+    only for the distance itself."""
+    from .cover import _centre2
+    ax2, ay2 = _centre2(cat, a, node)
+    bx2, by2 = _centre2(cat, b, node)
+    return math.hypot(ax2 - bx2, ay2 - by2) / 2
 
 
 class _Layer:
@@ -974,12 +976,24 @@ class _Layer:
         self.raw_seen = set()                          # (key, cb|bp, field) a set judged
         self.members = {}                              # wire -> [(entity key, port)]
         self.net_read = {}                             # 2.1: net -> its reader belt's read mode
-        self.g = connect.graph(out, cat)
+        # the router's side holds centres: the layout goes across (fkcore.centres); the
+        # graph's nodes and edges are entity keys, so nothing positional comes back
+        from . import centres
+        self.g = connect.graph(centres.enter(out, cat), cat)
         self.keep_out = set(keep_out)
         self.ground = None                             # where a hop pole may stand (2.1)
 
     def check(self, code, where, msg):
         self.checks.append(self.Check(code, where, msg))
+
+    def dist(self, a, b):
+        """Two entities of the layout, centre to centre (:func:`_distance`)."""
+        return _distance(self.cat, self.lay.node, a, b)
+
+    def c2(self, e):
+        """Twice an entity's centre, in integers (``cover._centre2``)."""
+        from .cover import _centre2
+        return _centre2(self.cat, e, self.lay.node)
 
     def kind(self, key):
         try:
@@ -1434,7 +1448,7 @@ class _Layer:
         others = [self.lay.entities[k] for k, _p in self.members.get(wire, ())]
         if not others:
             return min(belts, key=lambda e: fkpmod.natural_key(e.key)).key
-        return min(belts, key=lambda e: (min(_distance(e, o) for o in others),
+        return min(belts, key=lambda e: (min(self.dist(e, o) for o in others),
                                          fkpmod.natural_key(e.key))).key
 
     def wire_up(self):
@@ -1449,7 +1463,7 @@ class _Layer:
             for i in range(len(ends)):
                 for j in range(i + 1, len(ends)):
                     a, b = self.lay.entities[ends[i][0]], self.lay.entities[ends[j][0]]
-                    edges.append((round(_distance(a, b), 6), fkpmod.natural_key(a.key),
+                    edges.append((round(self.dist(a, b), 6), fkpmod.natural_key(a.key),
                                   fkpmod.natural_key(b.key), i, j))
             edges.sort()
             parent = list(range(len(ends)))
@@ -1503,19 +1517,19 @@ class _Layer:
 
     # wire ports (5.1)
     def port_point(self, key):
-        """The factory-frame centre of wire port ``key``'s tile (just inside its module's edge,
+        """The factory-frame cell of wire port ``key``'s tile (just inside its module's edge,
         as an item port's ``@n12`` is placed: ``expand._port_tile`` in the module's own frame,
         turned and moved as ``expand.attach_points`` turns a fragment), or None when the
         instance isn't placed.
 
         exp10, 12-09: the frame is the module's claim (its declaration, else its territory),
         never its achieved hull, as ``hull.Resolver.frame_of`` answers for a port. Read from
-        the hull, ``fe_start.gear_ctl @n7`` stood on the hull's edge (1033.5,1089.5) when this
-        build's route had laid the module whole and on the declared edge (1033.5,1084.5) when a
+        the hull, ``fe_start.gear_ctl @n7`` stood on the hull's edge (cell 1033,1089) when this
+        build's route had laid the module whole and on the declared edge (cell 1033,1084) when a
         net of it failed (the hull is only settled for a unit with no failed net), so the port
         pole, and the hop pole it then needed, came and went between builds."""
         from . import expand, hull
-        from .compose import turn
+        from .compose import turn_cell
         p = self.flat.wire_ports[key]
         inst = self.flat.insts.get(p.scope)
         rec = getattr(self.lay, "insts", {}).get(p.scope)
@@ -1528,8 +1542,8 @@ class _Layer:
             tx, ty, _out = expand._port_tile(p, frame)
         except Exception:
             return None
-        x, y, _d = turn(tx + 0.5, ty + 0.5, None, rec.rot, tuple(inst.size))
-        return x + float(rec.x), y + float(rec.y)
+        x, y = turn_cell(tx, ty, rec.rot, tuple(inst.size))
+        return x + int(rec.x), y + int(rec.y)
 
     def through_port(self, w, a, b, colour, net):
         """A wire from ``a`` to ``b`` too long for one span, where one end is inside a module
@@ -1549,7 +1563,9 @@ class _Layer:
                 continue
             pole = self._hop_pole()
             ground = self._ground(pole)
-            spot = (math.floor(at[0] - ground.pw / 2 + 0.5), math.floor(at[1] - ground.ph / 2 + 0.5))
+            # the pole's footprint on the port's cell: a side of 1 or 2 starts there, a longer
+            # one reaches back by (side - 1) // 2 cells
+            spot = (at[0] - (ground.pw - 1) // 2, at[1] - (ground.ph - 1) // 2)
             pkey = f"{POLE_OWNER}/port-{key.replace('/', '-')}"
             made = pkey not in self.lay.entities
             if made and not ground.free(spot):
@@ -1577,11 +1593,10 @@ class _Layer:
                         self.check("wire-port", f"wire {net}", msg)
                     continue
             if made:
-                e = fkpmod.Entity(pkey, pole, _clean(spot[0] + ground.pw / 2),
-                                  _clean(spot[1] + ground.ph / 2))
-                self.lay.add(e)
+                x, y = ground.origin(spot)
+                e = self.lay.put(pkey, pole, x, y)
                 ground.place(spot)
-                for t in fkpmod.tiles_of(self.cat, e):
+                for t in self.lay.cells(self.cat, e):
                     ground.taken[t] = pkey
                 if POLE_OWNER not in self.lay.covers:
                     self.lay.covers[POLE_OWNER] = fkpmod.Cover(POLE_OWNER, "wires",
@@ -1590,13 +1605,13 @@ class _Layer:
             for x, y in ((a, pkey), (pkey, b)):
                 ex, ey = self.lay.entities[x], self.lay.entities[y]
                 reach = min(self.cat.circuit_reach(ex.name), self.cat.circuit_reach(ey.name))
-                if _distance(ex, ey) <= reach + 1e-9:
+                if self.dist(ex, ey) <= reach + 1e-9:
                     leg = []
                 else:
                     leg = self.hops(x, y, colour, net)
                     if leg is None:
                         if made:
-                            for t in fkpmod.tiles_of(self.cat, self.lay.entities[pkey]):
+                            for t in self.lay.cells(self.cat, self.lay.entities[pkey]):
                                 ground.taken.pop(t, None)
                             ground.lift(spot)
                             self.lay.entities.pop(pkey)
@@ -1604,8 +1619,9 @@ class _Layer:
                 chain += leg + ([pkey] if x == a else [])
             else:
                 pe = self.lay.entities[pkey]
+                px, py = self.lay.xy(pe)
                 self.lines.append(f"wire {net}: through port {key.replace('/', '.')} on a "
-                                  f"{pe.name} at {pe.x},{pe.y}"
+                                  f"{pe.name} at {px},{py}"
                                   + ("" if pe.owner == POLE_OWNER else f" ({pkey}, standing "
                                      "on the port's tile)"))
                 return chain
@@ -1661,11 +1677,14 @@ class _Layer:
             taken = {}
             for e in self.lay.entities.values():
                 try:
-                    for t in fkpmod.tiles_of(self.cat, e):
+                    for t in self.lay.cells(self.cat, e):
                         taken[t] = e.key
+                except fkpmod.Mismatch:
+                    raise
                 except (KeyError, ValueError):
                     continue
-            self.ground = cover._Ground(taken, self.keep_out, fkpmod.extent(self.lay), self.cat.size(pole))
+            self.ground = cover._Ground(taken, self.keep_out, fkpmod.extent(self.lay),
+                                        self.cat.size(pole))
         return self.ground
 
     def hops(self, a, b, colour, net):
@@ -1674,12 +1693,15 @@ class _Layer:
         ``colour`` cost nothing; a new pole on a free tile (inside the frame, on no entity and
         no keep-out tile, within ``HOP_PAD`` of the box around a and b) costs one, and the chain
         with the fewest new ones wins, then the fewest steps. The new poles are added to the
-        layout (``circuit-poles/p<k>``). None when no chain exists."""
+        layout (``circuit-poles/p<k>``). None when no chain exists.
+
+        Every position here is twice an entity's centre, in integers, and every distance is
+        doubled with it (SPEC G6): a reach ``r`` is ``2 * r``, a path's length is halved back."""
         ents = self.lay.entities
         ea, eb = ents[a], ents[b]
-        ax, ay, bx, by = float(ea.x), float(ea.y), float(eb.x), float(eb.y)
-        x0, x1 = min(ax, bx) - HOP_PAD, max(ax, bx) + HOP_PAD
-        y0, y1 = min(ay, by) - HOP_PAD, max(ay, by) + HOP_PAD
+        (ax, ay), (bx, by) = self.c2(ea), self.c2(eb)
+        x0, x1 = min(ax, bx) - 2 * HOP_PAD, max(ax, bx) + 2 * HOP_PAD
+        y0, y1 = min(ay, by) - 2 * HOP_PAD, max(ay, by) + 2 * HOP_PAD
         pole = self._hop_pole()
         ground = self._ground(pole)
         pw, ph = ground.pw, ground.ph
@@ -1690,11 +1712,12 @@ class _Layer:
             e = ents[k]
             if k in (a, b) or self.kind(k) != "electric-pole":
                 continue
-            if not (x0 <= float(e.x) <= x1 and y0 <= float(e.y) <= y1):
+            ex, ey = self.c2(e)
+            if not (x0 <= ex <= x1 and y0 <= ey <= y1):
                 continue
             if self._pole_used(k, colour, net):
                 continue
-            poles.append((k, float(e.x), float(e.y), self.cat.circuit_reach(e.name)))
+            poles.append((k, ex, ey, self.cat.circuit_reach(e.name)))
         # nodes: ("a",) the start, ("p", index) a pole, ("s", spot) a free spot
         start = ("a",)
         info = {start: (ax, ay, self.cat.circuit_reach(ea.name))}
@@ -1710,7 +1733,7 @@ class _Layer:
                 continue
             done.add(node)
             x, y, r = info[node]
-            if math.hypot(x - bx, y - by) <= min(r, rb) + 1e-9 and node != start:
+            if math.hypot(x - bx, y - by) <= 2 * (min(r, rb) + 1e-9) and node != start:
                 chain, n = [], node
                 while n != start:
                     chain.append(n)
@@ -1718,22 +1741,25 @@ class _Layer:
                 return self._lay_chain(chain[::-1], poles, pole)
             cands = []
             for i, (_k, px, py, pr) in enumerate(poles):
-                if math.hypot(x - px, y - py) <= min(r, pr) + 1e-9:
+                if math.hypot(x - px, y - py) <= 2 * (min(r, pr) + 1e-9):
                     cands.append((("p", i), 0, (px, py, pr)))
             step = min(r, new_reach)
-            ox, oy = x - pw / 2, y - ph / 2
-            bi, bj = math.floor(ox), math.floor(oy)
-            fx, fy = ox - bi, oy - bj
+            # spots whose centre is within ``step`` of the node, as offsets from a base spot
+            # (``ox``: twice the first cell of a spot centred on the node; ``fx``: 0 or 1 half
+            # cell between the two grids), cached by the step and that half
+            ox, oy = x - pw, y - ph
+            bi, bj = ox // 2, oy // 2
+            fx, fy = ox - 2 * bi, oy - 2 * bj
             offs = offsets.get((step, fx, fy))
             if offs is None:
                 d = int(math.ceil(step)) + 1
-                lim2 = step * step + 1e-9
+                lim2 = 4 * (step * step + 1e-9)
                 offs = [(di, dj) for dj in range(-d, d + 1) for di in range(-d, d + 1)
-                        if (di - fx) ** 2 + (dj - fy) ** 2 <= lim2]
+                        if (2 * di - fx) ** 2 + (2 * dj - fy) ** 2 <= lim2]
                 offsets[(step, fx, fy)] = offs
             for di, dj in offs:
                 spot = (bi + di, bj + dj)
-                cx, cy = spot[0] + pw / 2, spot[1] + ph / 2
+                cx, cy = ground.centre2(spot)
                 if not (x0 <= cx <= x1 and y0 <= cy <= y1):
                     continue
                 if ("s", spot) in done or not ground.free(spot):
@@ -1744,7 +1770,7 @@ class _Layer:
                     continue
                 # the fewest new poles, then the fewest steps, then the shortest (the straightest)
                 score = (new + cost, steps + 1,
-                         round(length + math.hypot(where[0] - x, where[1] - y), 6))
+                         round(length + math.hypot(where[0] - x, where[1] - y) / 2, 6))
                 if nxt in best and best[nxt] <= score:
                     continue
                 best[nxt], back[nxt], info[nxt] = score, node, where
@@ -1766,11 +1792,10 @@ class _Layer:
             spot = node[1]
             key = f"{POLE_OWNER}/p{n}"
             n += 1
-            cx, cy = spot[0] + ground.pw / 2, spot[1] + ground.ph / 2
-            e = fkpmod.Entity(key, pole, _clean(cx), _clean(cy))
-            self.lay.add(e)
+            x, y = ground.origin(spot)
+            e = self.lay.put(key, pole, x, y)
             ground.place(spot)
-            for t in fkpmod.tiles_of(self.cat, e):
+            for t in self.lay.cells(self.cat, e):
                 ground.taken[t] = key
             out.append(key)
         if POLE_OWNER not in self.lay.covers and any(k.startswith(POLE_OWNER + "/") for k in out):
@@ -1820,8 +1845,14 @@ def lay(flat, layout, cat, keep_out=()):
     build (``circuit-poles``) are taken out and laid again; ``keep_out``: tiles no such pole may
     take (the terrain's)."""
     import copy
-    out = copy.deepcopy(layout)
-    out.entities = {k: e for k, e in out.entities.items() if e.owner != POLE_OWNER}
+    import dataclasses
+    # a deep copy of every record but the entities' pieces (immutable, and bound to the
+    # layout's node, which the copy keeps): their settings are copied
+    out = layout.copy(**{f: copy.deepcopy(getattr(layout, f))
+                         for f in ("insts", "covers", "plots", "claims", "marks", "wirenets",
+                                   "wires", "ports", "nets")})
+    out.entities = {k: dataclasses.replace(e, attrs=copy.deepcopy(e.attrs))
+                    for k, e in layout.entities.items() if e.owner != POLE_OWNER}
     patched = _patched_settings(out)
     out.covers.pop(POLE_OWNER, None)
     literal = {path for path, inst in flat.insts.items() if inst.kind == "Literal"}
@@ -1941,9 +1972,19 @@ def _netlist_filters(flat, out, cat):
     spoils into kept to its own net: ``route._filter_loads``), laid again after the circuit
     settings were cleared and written from the source, so a ``set ... filter=`` in the source
     wins. Cleared with the circuit settings, they never reached a built .fkp: a sushi loop's
-    biochambers put their spoilage back on the loop. -> report lines."""
+    biochambers put their spoilage back on the loop. -> report lines.
+
+    The router's side holds centres: the layout goes across (``centres.enter``), and the
+    filters it writes on the hands' settings come back to ``out``'s entities by key (nothing
+    moves)."""
+    from . import centres
     from . import route as routemod
-    return [line.strip() for line in routemod._filter_loads(flat, out, cat)]
+    clay = centres.enter(out, cat)
+    lines = [line.strip() for line in routemod._filter_loads(flat, clay, cat)]
+    for k, ce in clay.entities.items():
+        if ce.attrs != out.entities[k].attrs:
+            out.entities[k].attrs.update(ce.attrs)
+    return lines
 
 
 def limit_lines(flat):
@@ -2003,10 +2044,12 @@ _COMBINATORS = frozenset({"arithmetic-combinator", "decider-combinator", "select
 
 
 def _literal_fit(lay, keys, rows):
-    """The one rigid move (quarter turns ``r`` clockwise, then an offset) that takes a Literal's
-    capture positions to where its entities stand in ``lay``, or None. ``keys`` {row: key}."""
-    pairs = [(rows[k], lay.entities[key]) for k, key in sorted(keys.items())
-             if key in lay.entities][:24]
+    """The one rigid move (quarter turns ``r`` clockwise about the capture's cell (0, 0), then a
+    step) that takes a Literal's captured origin cells (``literal.read_entities``) to the cells
+    its entities stand on in ``lay``, or None. ``keys`` {row: key}. An entity turns about its
+    origin cell (SPEC G9, G12), so its origin moves as a cell does."""
+    pairs = [(rows[k], lay.xy(lay.entities[key]))
+             for k, key in sorted(keys.items()) if key in lay.entities][:24]
     if not pairs:
         return None
     for r in range(4):
@@ -2015,10 +2058,10 @@ def _literal_fit(lay, keys, rows):
                 x, y = -y, x
             return x, y
         fx, fy = turn(pairs[0][0][1], pairs[0][0][2])
-        off = (pairs[0][1].x - fx, pairs[0][1].y - fy)
-        if all(abs(e.x - (turn(row[1], row[2])[0] + off[0])) < 1e-6 and
-               abs(e.y - (turn(row[1], row[2])[1] + off[1])) < 1e-6 for row, e in pairs):
-            return r, round(off[0], 6), round(off[1], 6)
+        off = (pairs[0][1][0] - fx, pairs[0][1][1] - fy)
+        if all(e == (turn(row[1], row[2])[0] + off[0], turn(row[1], row[2])[1] + off[1])
+               for row, e in pairs):
+            return r, off[0], off[1]
     return None
 
 

@@ -55,7 +55,6 @@ game.
 """
 from __future__ import annotations
 
-import math
 import re
 from dataclasses import dataclass, field
 
@@ -79,10 +78,12 @@ TURN_KINDS = ("transport-belt", "underground-belt", "splitter", "inserter", "pip
 
 @dataclass
 class Verdict:
+    """One judged entity: ``x, y`` its cell (a design entity's origin cell, a world thing's
+    cell as the scene holds it) and ``d`` its direction."""
     verdict: str
     name: str
-    x: float
-    y: float
+    x: int
+    y: int
     key: str | None = None            # the layout key, or the claim/mark that explains it
     detail: str = ""
     actor: str | None = None
@@ -90,7 +91,8 @@ class Verdict:
     wrong_items: list = field(default_factory=list)
     renet: str | None = None          # the net the toolkit pasted this carrier under, if another
     ghost: bool = False               # NOBODY: an unbuilt ghost, not a built entity (1.7)
-    #: WRONG: what stands on the design entity's tiles, [(name, x, y, last_user, ghost, own)];
+    #: WRONG: what stands on the design entity's cells, [(name, x, y, last_user, ghost, own)],
+    #: each by its cell;
     #: ``own``: the toolkit pasted it (the record says so), so it is no hand edit (2.0)
     under: list = field(default_factory=list)
     #: DRIFT or GHOST: one of ``TURN_KINDS`` turned or the other underground end, which the next
@@ -100,9 +102,11 @@ class Verdict:
     #: ``conflict`` (that thing): who owns it, ``placement <id>`` | ``hand edit by <user>`` |
     #: ``unknown``. The apply refuses the tile.
     owner: str | None = None
+    #: its direction (None: it has none)
+    d: int | None = None
 
     def __str__(self):
-        where = f"{_fmt(self.x)},{_fmt(self.y)}"
+        where = f"{self.x},{self.y}"
         who = f" by {self.actor}" if self.actor else ""
         text = f"{self.verdict:<8} {self.name} {where}" + (f" {self.key}" if self.key else "")
         if self.detail:
@@ -178,22 +182,41 @@ def duration_ticks(text):
     if not m:
         raise ValueError(f"a duration is like 2h, 30min or 90s, got {text!r}")
     per = {"h": 3600, "min": 60, "m": 60, "s": 1}[m.group(2)]
-    return int(round(float(m.group(1)) * per * TICKS_PER_S))
-
-
-def _fmt(v):
-    v = float(v)
-    return str(int(v)) if v.is_integer() else repr(v)
+    return int(round(float(m.group(1)) * per * TICKS_PER_S))     # scan: ticks, not a position
 
 
 def _area_text(area):
-    return "area " + cells.area_text(cells.from_half_open(area)) if area else "everywhere"
+    return "area " + cells.area_text(area) if area else "everywhere"
 
 
 def _in_area(tiles, area):
+    """Does any of ``tiles`` lie in ``area`` (a box, its first and last cells; None: all)?"""
     if area is None:
         return True
-    return any(area[0] <= t[0] < area[2] and area[1] <= t[1] < area[3] for t in tiles)
+    return any(cells.in_box(area, t) for t in tiles)
+
+
+def _middle(cat, name, cell, d):
+    """Where an entity's middle lies, in doubled integers (``cells.centre2``), or None for a
+    name the catalog doesn't know or a thing off the build grid. Two entities of one name whose
+    middles meet stand in one place, one perhaps turned against the other: the match a look
+    makes between the design and the world."""
+    if not cat.has_entity(name):
+        return None
+    try:
+        if cat.is_rail(name):
+            return 2 * cell[0], 2 * cell[1]
+        return cells.centre2(cell, cat.size(name), d)
+    except ValueError:
+        return None
+
+
+def _own_row(own, name, cell):
+    """The own record's row (``fkcore.own``) of an entity of ``name`` at ``cell``, or None."""
+    if not own:
+        return None
+    from . import own as ownmod
+    return own.get(ownmod.at(name, cell[0], cell[1]))
 
 
 def _policy(text):
@@ -207,7 +230,10 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
     """``policy``: a ``surface.SurfaceFile`` (its watch and notify settings) or a dict
     {"plots": "keep", "sanctioned": "mark 2h", "notify": "nearby"}. ``net_items``: {net: items}
     for other-item, with surface net names (``<factory>/<net>``). ``own``: the toolkit's own
-    entities ({``own.at``: ``own.Row``}, ``fkcore.own.load``), or None.
+    entities ({``own.at``: ``own.Row``}, ``fkcore.own.load``, by name and origin cell), or None.
+    ``area``: a box, its first and last cells, or None for everywhere. A design entity and a
+    world thing match by name and place, the same middle (``_middle``): one standing turned on
+    the design entity's place is that entity turned.
 
     2.0.63, do not populate: a design entity with ``dnp`` is not built. Not there, it is ``dnp``
     (as designed; counted, not listed). A ghost of it is ``unowned`` (the apply cancels it).
@@ -237,7 +263,9 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
     at_pos, at_tile = {}, {}
     for i in judged:
         t = things[i]
-        at_pos.setdefault((t["name"], round(t["x"], 3), round(t["y"], 3)), []).append(i)
+        mid = _middle(cat, t["name"], (t["x"], t["y"]), t["direction"])
+        if mid is not None:
+            at_pos.setdefault((t["name"], mid), []).append(i)
         for tile in t["tiles"]:
             at_tile.setdefault(tuple(tile), []).append(i)
 
@@ -245,7 +273,8 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
     on_design = {}                    # 3.1: live index -> (design key, name) of a MISMATCH
     layout = [e for k, e in sorted(surface.entities.items()) if _in_area(e.tiles, area)]
     for e in layout:
-        cands = [i for i in at_pos.get((e.name, round(float(e.x), 3), round(float(e.y), 3)), ())
+        at, d = (e.x, e.y), e.dir      # scan: compose.Placed holds its origin cell and direction
+        cands = [i for i in at_pos.get((e.name, _middle(cat, e.name, at, d)), ())
                  if i not in used]
         if e.attrs.get("dnp"):
             built = [i for i in cands if not things[i]["ghost"]]
@@ -254,15 +283,16 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
                 owners[i] = e.key.rsplit("/", 1)[0]
                 t = things[i]
                 if t["ghost"]:
-                    verdicts.append(Verdict("unowned", e.name, e.x, e.y, e.key,
+                    verdicts.append(Verdict("unowned", e.name, *at, e.key,
                                             "a ghost of a DNP entity: the apply cancels it",
-                                            None, "own", ghost=True))
+                                            None, "own", ghost=True, d=d))
                 else:
-                    verdicts.append(Verdict("unowned", e.name, e.x, e.y, e.key,
+                    verdicts.append(Verdict("unowned", e.name, *at, e.key,
                                             "DNP: not in this stage, the apply takes it up",
-                                            t.get("last_user"), "own"))
+                                            t.get("last_user"), "own", d=d))
             if not built:
-                verdicts.append(Verdict("dnp", e.name, e.x, e.y, e.key, "not built, as designed"))
+                verdicts.append(Verdict("dnp", e.name, *at, e.key, "not built, as designed",
+                                        d=d))
             continue
         if cands:
             # an entity first, then a ghost; one ordered for deconstruction last: a ghost on it
@@ -272,14 +302,15 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
             t = things[i]
             owners[i] = e.key.rsplit("/", 1)[0]
             if t["ghost"]:
-                v = Verdict("ghost", e.name, e.x, e.y, e.key, "pending")
+                v = Verdict("ghost", e.name, *at, e.key, "pending", d=d)
                 v.turned = cat.kind(e.name) in TURN_KINDS and bool(
-                    turn(cat, e.name, e.dir, e.attrs.get("ug"), t["direction"], t["ug"]))
+                    turn(cat, e.name, d, e.attrs.get("ug"), t["direction"], t["ug"]))
                 verdicts.append(v)
                 continue
-            turned = turn(cat, e.name, e.dir, e.attrs.get("ug"), t["direction"], t["ug"])
+            turned = turn(cat, e.name, d, e.attrs.get("ug"), t["direction"], t["ug"])
             drift = "; ".join(turned + _recipe_drift(e, t, cat))
-            v = Verdict("settings-changed" if drift else "ok", e.name, e.x, e.y, e.key, drift)
+            v = Verdict("settings-changed" if drift else "ok", e.name, *at, e.key, drift,
+                        d=d)
             v.turned = bool(turned) and cat.kind(e.name) in TURN_KINDS
             if v.turned and t.get("last_user"):
                 v.actor = t["last_user"]          # a player turned it (or placed it so)
@@ -288,7 +319,7 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
             if names and net_items and all(n in net_items for n in names) \
                     and cat.kind(e.name) in _CARRIERS:
                 v.wrong_items = _wrong(net, t, net_items)
-                row = own.get((e.name, round(float(e.x), 3), round(float(e.y), 3))) if own else None
+                row = _own_row(own, e.name, at)
                 if row is not None and row.net and row.net != net:
                     v.renet = row.net
             verdicts.append(v)
@@ -296,10 +327,10 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
         others = sorted({i for tile in e.tiles for i in at_tile.get(tuple(tile), ()) if i not in used})
         if others:
             names = ", ".join(sorted({things[i]["name"] for i in others}))
-            v = Verdict("other-entity", e.name, e.x, e.y, e.key, f"{names} stands there")
+            v = Verdict("other-entity", e.name, *at, e.key, f"{names} stands there", d=d)
             for i in others:
                 t = things[i]
-                mine = own.get((t["name"], round(t["x"], 3), round(t["y"], 3))) if own else None
+                mine = _own_row(own, t["name"], (t["x"], t["y"]))
                 user = None if taken_row(mine) else t.get("last_user")
                 v.under.append((t["name"], t["x"], t["y"], user, bool(t["ghost"]),
                                 mine is not None))
@@ -311,8 +342,8 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
                         v.owner = _owner(t, placements)
             verdicts.append(v)
             continue
-        verdicts.append(Verdict("not-placed", e.name, e.x, e.y, e.key,
-                                "not built or destroyed; the next apply restores it"))
+        verdicts.append(Verdict("not-placed", e.name, *at, e.key,
+                                "not built or destroyed; the next apply restores it", d=d))
 
     pending, changes = {}, []         # (actor, action) -> the mark it writes, named at the end
     carrier_tiles = {}
@@ -324,46 +355,45 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
         if i in used:
             continue
         t = things[i]
-        kind, detail = surface.whose(t["x"], t["y"])
+        at, d = (t["x"], t["y"]), t["direction"]
+        kind, detail = surface.whose(*at)
         if kind == "claim":
             owners[i] = detail["key"]
-            verdicts.append(Verdict("claimed", t["name"], t["x"], t["y"], detail["key"]))
+            verdicts.append(Verdict("claimed", t["name"], *at, detail["key"], d=d))
             continue
         if kind == "mark":
             owners[i] = detail["key"]
-            verdicts.append(Verdict("marked", t["name"], t["x"], t["y"], detail["key"],
-                                    actor=detail["key"].rsplit("/", 1)[1].split("@")[0]))
+            verdicts.append(Verdict("marked", t["name"], *at, detail["key"],
+                                    actor=detail["key"].rsplit("/", 1)[1].split("@")[0], d=d))
             continue
-        cx, cy = math.floor(t["x"]), math.floor(t["y"])
-        in_plot = any(p.x <= cx < p.x + p.w and p.y <= cy < p.y + p.h
-                      for p in surface.plots.values())
+        in_plot = any(cells.in_box(p.box(), at) for p in surface.plots.values())
         region = "plots" if in_plot else "sanctioned"      # shared infra stands in sanctioned space
         action, dur = _policy(watch.get(region))
         actor = t.get("last_user") or "unknown"
         hint = _hint(t, cat, carrier_tiles)
-        what = f"{'a ghost of ' if t['ghost'] else ''}{t['name']} at {_fmt(t['x'])},{_fmt(t['y'])}"
-        mine = own.get((t["name"], round(t["x"], 3), round(t["y"], 3))) if own else None
+        what = f"{'a ghost of ' if t['ghost'] else ''}{t['name']} at {at[0]},{at[1]}"
+        mine = _own_row(own, t["name"], at)
         if i in on_design:
             # 3.1: it stands on a design tile and the toolkit did not paste it: a MISMATCH, not a
             # foreign change under the policy (no mark, not ordered out, not pasted over)
             key, want = on_design[i]
             owner = _owner(t, placements)
             owners[i] = "conflict"
-            verdicts.append(Verdict("conflict", t["name"], t["x"], t["y"], key,
+            verdicts.append(Verdict("conflict", t["name"], *at, key,
                                     f"on {_local(key)}'s tile ({want}), owner {owner}: MISMATCH, "
                                     "the apply refuses that tile", t.get("last_user"), "conflict",
-                                    ghost=bool(t["ghost"]), owner=owner))
+                                    ghost=bool(t["ghost"]), owner=owner, d=d))
             changes.append(f"{what}: on {_local(key)}'s tile, {owner} ({region}): MISMATCH, the "
                            f"apply refuses that tile; {resolution(owner, t)}")
             continue
         user = None if taken_row(mine) else t.get("last_user")
-        placed = _placement_at(placements, t["x"], t["y"])
+        placed = _placement_at(placements, at)
         if placed is not None and (mine is None or user):
             key = f"{surface.name}:placement/{placed.id}"
             owners[i] = key
-            verdicts.append(Verdict("placed", t["name"], t["x"], t["y"], key,
+            verdicts.append(Verdict("placed", t["name"], *at, key,
                                     f"inside placement {placed.id} ({placed.module}), not this "
-                                    f"design's: fk look {placed.id}", t.get("last_user")))
+                                    f"design's: fk look {placed.id}", t.get("last_user"), d=d))
             continue
         pasted = _pasted_by(mine, placements, surface.name) if mine is not None and not user \
             else None
@@ -372,17 +402,17 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
             # play's paste): as pasted, not dropped from the design (174 belts of the run's core
             # read "the next apply removes it")
             owners[i] = mine.key
-            verdicts.append(Verdict("ok", t["name"], t["x"], t["y"], mine.key,
+            verdicts.append(Verdict("ok", t["name"], *at, mine.key,
                                     f"as placement {pasted.id} pasted it", None, "own",
-                                    ghost=bool(t["ghost"])))
+                                    ghost=bool(t["ghost"]), d=d))
             continue
         if mine is not None and not user:
             owners[i] = "unowned"
             why = ("ordered out: robots take it up" if t.get("decon") else
                    "dropped from the design: the next apply removes it")
-            verdicts.append(Verdict("unowned", t["name"], t["x"], t["y"], mine.key,
+            verdicts.append(Verdict("unowned", t["name"], *at, mine.key,
                                     f"the toolkit's own, {why}", None, "own",
-                                    ghost=bool(t["ghost"])))
+                                    ghost=bool(t["ghost"]), d=d))
             changes.append(f"{what}: the toolkit's own ({mine.key}), {why.split(':')[0]} "
                            f"({region}); {why.split(': ')[1]}")
             continue
@@ -395,18 +425,19 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
             for tile in t["tiles"]:
                 if (tile[0], tile[1]) not in p["mark"].tiles:
                     p["mark"].tiles.append((tile[0], tile[1]))
-            v = Verdict("marked", t["name"], t["x"], t["y"], None,
+            v = Verdict("marked", t["name"], *at, None,
                         "kept in the plot until its owner decides" if action == "keep"
-                        else f"TEMP {actor}, marked for {dur or DEFAULT_MARK}", actor, action)
+                        else f"TEMP {actor}, marked for {dur or DEFAULT_MARK}", actor, action,
+                        d=d)
             p["verdicts"].append(v)
             p["things"].append(i)
             verdicts.append(v)
         else:
             owners[i] = "unowned"
-            verdicts.append(Verdict("unowned", t["name"], t["x"], t["y"], None,
+            verdicts.append(Verdict("unowned", t["name"], *at, None,
                                     "the next apply removes it" if action == "revert" else
                                     "unattributed (strict)", actor, action,
-                                    ghost=bool(t["ghost"])))
+                                    ghost=bool(t["ghost"]), d=d))
         changes.append(f"{what}: {'built by ' + actor if actor != 'unknown' else 'no last_user'}"
                        f" ({region}, {action}){'; ' + hint if hint else ''}")
     marks, taken = [], set(surface.marks)
@@ -424,7 +455,7 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
         marks.append(p["mark"])
     expired = sorted(m.name for m in surface.marks.values()
                      if m.until is not None and tick is not None and m.until < tick
-                     and _in_area([(math.floor(x), math.floor(y)) for x, y in m.tiles], area))
+                     and _in_area(m.tiles, area))
     push = list(changes) if notify == "all" else []
     return SenseReport(list(area) if area else None, tick, verdicts, marks, changes, expired,
                        push, owners)
@@ -455,9 +486,10 @@ def _pasted_by(mine, placements, surface):
     return None
 
 
-def _placement_at(placements, x, y):
+def _placement_at(placements, cell):
+    """The placement record whose area holds ``cell``, or None."""
     for rec in placements or ():
-        if rec.contains(x, y):
+        if rec.contains(*cell):
             return rec
     return None
 
@@ -465,7 +497,7 @@ def _placement_at(placements, x, y):
 def _owner(t, placements):
     """Who owns a world thing the toolkit did not paste: ``placement <id>`` (the registry's
     record whose area holds it), ``hand edit by <last_user>``, else ``unknown``."""
-    rec = _placement_at(placements, t["x"], t["y"])
+    rec = _placement_at(placements, (t["x"], t["y"]))
     if rec is not None:
         return f"placement {rec.id}"
     if t.get("last_user"):
@@ -475,8 +507,9 @@ def _owner(t, placements):
 
 def resolution(owner, t):
     """The command that would resolve a MISMATCH with ``owner`` over thing ``t`` (a dict with
-    name, x, y, tiles): put it in the source, take it as that artifact, or take it out."""
-    x, y = _fmt(t["x"]), _fmt(t["y"])
+    name, its cell x, y, tiles): put it in the source, take it as that artifact, or take it
+    out."""
+    x, y = t["x"], t["y"]
     xs, ys = [p[0] for p in t["tiles"]], [p[1] for p in t["tiles"]]
     area = f"{min(xs)},{min(ys)},{max(xs)},{max(ys)}"
     if owner.startswith("placement "):
@@ -495,14 +528,14 @@ class Conflict:
     """A design tile the apply refuses (3.1): what the design wants there, what stands, whose."""
     key: str
     name: str                         # the design entity
-    x: float
-    y: float
+    x: int                            # its origin cell
+    y: int
     stands: str                       # what stands there
     owner: str
     resolve: str
 
     def line(self):
-        return (f"MISMATCH {_local(self.key)} ({self.name} at {_fmt(self.x)},{_fmt(self.y)}): "
+        return (f"MISMATCH {_local(self.key)} ({self.name} at {self.x},{self.y}): "
                 f"{self.stands} stands there, {self.owner}; refused, not pasted. {self.resolve}")
 
 
@@ -519,10 +552,9 @@ def conflicts(rep):
         foreign = [u for u in v.under if not u[5] or u[3]]
         names = ", ".join(sorted({u[0] for u in foreign})) or v.detail.replace(" stands there", "")
         t = standing.get(v.key)
-        thing = ({"name": t.name, "x": t.x, "y": t.y,
-                  "tiles": [(math.floor(t.x), math.floor(t.y))]} if t is not None else
-                 {"name": foreign[0][0] if foreign else v.name, "x": v.x, "y": v.y,
-                  "tiles": [(math.floor(v.x), math.floor(v.y))]})
+        w = t if t is not None else v
+        thing = {"name": w.name if t is not None else foreign[0][0] if foreign else v.name,
+                 "x": w.x, "y": w.y, "tiles": [(w.x, w.y)]}
         out.append(Conflict(v.key, v.name, v.x, v.y, names, v.owner, resolution(v.owner, thing)))
     return out
 
@@ -536,7 +568,7 @@ def hand_edits(rep, held=()):
     - a thing on a design entity's tiles that the toolkit did not paste (the ``own`` record does
       not have it): the paste goes over it, kept by the watch policy or not;
     - a foreign ``unowned`` (``revert`` / ``strict``) the apply orders out, unless ``held``
-      (scaffolding, {(name, x, y)});
+      (scaffolding, {(name, x, y)}, each by its cell);
     - a ``turned`` one a player touched last (2.0.5): the build lays it fresh as designed;
     - a standing entity whose settings differ from the design's (2.0.12, ``rep.settings``): a
       condition, a wire, a filter, a request, a limit or a recipe, and what the paste does.
@@ -553,10 +585,10 @@ def hand_edits(rep, held=()):
         elif v.verdict == "unowned" and v.action in ("revert", "strict") \
                 and (v.name, v.x, v.y) not in held:
             out.append(f"{_who(v.actor)} {'a ghost of ' if v.ghost else ''}{v.name} at "
-                       f"{_fmt(v.x)},{_fmt(v.y)}, which the design doesn't have; this build "
+                       f"{v.x},{v.y}, which the design doesn't have; this build "
                        "removes it")
         elif v.turned and v.actor:
-            out.append(f"{v.actor} turned {v.name} at {_fmt(v.x)},{_fmt(v.y)} ({_local(v.key)}: "
+            out.append(f"{v.actor} turned {v.name} at {v.x},{v.y} ({_local(v.key)}: "
                        f"{v.detail}); this build lays it fresh as designed")
     out += [d.line() for d in getattr(rep, "settings", None) or ()]
     return out

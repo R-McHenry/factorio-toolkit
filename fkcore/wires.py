@@ -35,6 +35,10 @@ count line (``wires: 3 added, 1 cut``), not a check. A circuit wire it cuts was 
 a player or a script makes one), so ``Pass.hand`` names each; a copper wire is a pole's own more
 often than a hand's, and is cut without a word. Every game call is one RCON command; a wire is
 added with the game's reach check, as a player would make it. Stdlib only.
+
+A wire end here is the game's side of the record: an entity's name, its game position (as the
+read and ``codec.rows_of`` give it) and a connector, so the design's wires and the game's match
+exactly. ``area`` is a box, its first and last cells (``link.game_area`` sends it).
 """
 from __future__ import annotations
 
@@ -42,6 +46,7 @@ import json
 import os
 from dataclasses import dataclass, field
 
+from . import cells
 from . import codec
 from . import link
 
@@ -135,7 +140,9 @@ def world_wires(data, ghosts=None):
 
 
 def _inside(end, area):
-    return area[0] <= end[1] < area[2] and area[1] <= end[2] < area[3]
+    """A wire end (its entity's game position) stands on a cell of ``area`` (a box, its first
+    and last cells): the game boundary's ``cells.cell_of``."""
+    return cells.in_box(area, cells.cell_of(end[1], end[2]))
 
 
 def plan(want, have, ends, area):
@@ -269,14 +276,12 @@ def read(r, surface, area, tag="wires", ghosts=None):
 
 
 def _say(w):
+    """A game wire in words: each end's entity and the cell its game position stands on (the
+    read gives no direction, so not its origin cell)."""
     (an, ax, ay, ac), (bn, bx, by, _bc) = w
-    return (f"a {COLOUR.get(ac, 'circuit')} wire between {an} at {_fmt(ax)},{_fmt(ay)} and {bn} "
-            f"at {_fmt(bx)},{_fmt(by)}")
-
-
-def _fmt(v):
-    v = float(v)
-    return str(int(v)) if v.is_integer() else repr(v)
+    (ax, ay), (bx, by) = cells.cell_of(ax, ay), cells.cell_of(bx, by)
+    return (f"a {COLOUR.get(ac, 'circuit')} wire between {an} on cell {ax},{ay} and {bn} "
+            f"on cell {bx},{by}")
 
 
 def run(r, s, cat, area, poles=None, tag="wires", cut=True):

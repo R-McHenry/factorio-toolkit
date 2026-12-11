@@ -10,7 +10,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import connect, expand, fkp, lang, route
+from fkcore import centres, connect, expand, fkp, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -45,7 +45,7 @@ class TrunkTapTest(unittest.TestCase):
         f = lang.parse(src, os.path.join(self.dir, "main.fk"))
         flat = elaborate(f, dict(f.modules), CAT)
         lay, _notes = expand.expand_factory(flat, CAT)
-        return flat, lay
+        return flat, centres.enter(lay, CAT)
 
     def trunk(self):
         flat, lay = self.build()
@@ -58,7 +58,7 @@ class TrunkTapTest(unittest.TestCase):
 
     def sound(self, flat, r):
         self.assertEqual(r.failed, {})
-        self.assertEqual(fkp.invariants(r.layout, CAT, nets=flat.nets), [])
+        self.assertEqual(fkp.invariants(centres.leave(r.layout, CAT), CAT, nets=flat.nets), [])
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual((rep.nets["iron"].status, rep.leaks), ("connected", []))
 
@@ -140,7 +140,7 @@ class CornerEndTest(unittest.TestCase):
         f = lang.parse(src, os.path.join(self.dir, "main.fk"))
         flat = elaborate(f, dict(f.modules), CAT)
         lay, _notes = expand.expand_factory(flat, CAT)
-        return flat, lay
+        return flat, centres.enter(lay, CAT)
 
     def test_a_stretch_that_ends_on_a_corner(self):
         self.write("up", "fast-transport-belt 0.5 0.5 S as=last")

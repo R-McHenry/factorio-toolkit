@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import connect, expand, fkp, flow, lang, route
+from fkcore import centres, connect, expand, fkp, flow, lang, route, steps
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, elaborate_file
 
@@ -35,11 +35,22 @@ net fuel: coal -> smelt, smelt2
 
 
 def build(text):
+    """(flat, the placed layout as the router holds it)."""
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, notes = expand.expand_factory(flat, CAT)
     assert fkp.invariants(lay, CAT) == [], fkp.invariants(lay, CAT)
-    return flat, lay
+    return flat, centres.enter(lay, CAT)
+
+
+def invariants(r, nets=None):
+    """``fkp.invariants`` of a routed layout, read back as cells."""
+    return fkp.invariants(centres.leave(r.layout, CAT), CAT, nets=nets)
+
+
+def dumps(r):
+    """A routed layout's ``.fkp`` text."""
+    return fkp.dumps(centres.leave(r.layout, CAT))
 
 
 def judged(flat, r):
@@ -50,7 +61,7 @@ def judged(flat, r):
 def connected(test, flat, r):
     """Every net routed and connected, no SPILL, no check line at all, a well-formed layout."""
     test.assertEqual(r.failed, {}, r.lines)
-    test.assertEqual(fkp.invariants(r.layout, CAT, nets=flat.nets), [])
+    test.assertEqual(invariants(r, flat.nets), [])
     status, rep = judged(flat, r)
     test.assertEqual(set(status.values()), {"connected"}, rep.lines())
     test.assertEqual(rep.leaks, [])
@@ -70,7 +81,7 @@ class SmallTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         self.assertEqual(sorted(r.routed), ["fuel", "ore_", "plate"])
-        self.assertEqual(fkp.invariants(r.layout, CAT), [])
+        self.assertEqual(invariants(r), [])
         status, rep = judged(flat, r)
         self.assertEqual(set(status.values()), {"connected"}, rep.lines())
         self.assertEqual(rep.leaks, [])
@@ -123,7 +134,7 @@ class SmallTest(unittest.TestCase):
         again = route.route_layout(flat, first.layout, CAT)
         self.assertEqual(again.routed, [])
         self.assertEqual(sorted(again.kept), ["fuel", "ore_", "plate"])
-        self.assertEqual(fkp.dumps(again.layout), fkp.dumps(first.layout))
+        self.assertEqual(dumps(again), dumps(first))
 
     def test_blocked_ground_is_avoided(self):
         # terrain (water, cliffs) comes in as blocked tiles: the route goes round them
@@ -138,7 +149,7 @@ class SmallTest(unittest.TestCase):
         used = set()
         for k, x in r.layout.entities.items():
             if k.startswith("~"):
-                used |= fkp.tiles_of(CAT, x)
+                used |= centres.tiles_of(CAT, x)
         self.assertNotIn(tile, used)
         status, rep = judged(flat, r)
         self.assertEqual(set(status.values()), {"connected"}, rep.lines())
@@ -164,7 +175,7 @@ class SmallTest(unittest.TestCase):
         flat, lay = build(BASE + "net plate: smelt -> pipes\n")
         a = route.route_layout(flat, lay, CAT)
         b = route.route_layout(flat, lay, CAT)
-        self.assertEqual(fkp.dumps(a.layout), fkp.dumps(b.layout))
+        self.assertEqual(dumps(a), dumps(b))
 
 
 class SeveralDriversTest(unittest.TestCase):
@@ -293,7 +304,7 @@ class SeveralDriversTest(unittest.TestCase):
         path = os.path.join(os.path.dirname(__file__), "..", "agent", "docs", "examples",
                             "early-mall.fk")
         flat = elaborate_file(path, CAT)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         direct = {l.split()[1].rstrip(":") for l in r.lines if l.endswith("(direct insertion)")}
@@ -312,7 +323,7 @@ class SeveralDriversTest(unittest.TestCase):
         path = os.path.join(os.path.dirname(__file__), "..", "agent", "docs", "examples",
                             "compact-mall.fk")
         flat = elaborate_file(path, CAT)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         direct = {l.split()[1].rstrip(":") for l in r.lines if l.endswith("(direct insertion)")}
@@ -328,12 +339,12 @@ class SeveralDriversTest(unittest.TestCase):
         for n in belted:
             (drv, _i), = flat.nets[n].drivers
             (con, _j), = flat.nets[n].consumers
-            a, b = (fkp.tiles_of(CAT, lay.entities[k]) for k in (drv, con))
+            a, b = (centres.tiles_of(CAT, lay.entities[k]) for k in (drv, con))
             near = {(x + dx, y + dy) for x, y in a for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))}
             gap = {(x + dx, y + dy) for x, y in b for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))}
             gap &= near
             held = {e.owner for e in r.layout.entities.values() if e.owner.startswith("~")
-                    and e.owner != f"~{n}" and "belt" in e.name and fkp.tiles_of(CAT, e) & gap}
+                    and e.owner != f"~{n}" and "belt" in e.name and centres.tiles_of(CAT, e) & gap}
             self.assertTrue(held, n)
             self.assertNotIn(n, short)
         chests = [e for e in lay.entities.values() if e.name.endswith("-chest")]
@@ -374,7 +385,7 @@ class SeveralDriversTest(unittest.TestCase):
         """
         a = route.route_layout(*build(text), CAT)
         b = route.route_layout(*build(text), CAT)
-        self.assertEqual(fkp.dumps(a.layout), fkp.dumps(b.layout))
+        self.assertEqual(dumps(a), dumps(b))
 
 
 class Spm10Test(unittest.TestCase):
@@ -402,7 +413,7 @@ class Spm10Test(unittest.TestCase):
         for path, inst in flat.insts.items():
             if path not in mine and inst.module is None:
                 del inst.hints["at"]
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         cls.flat = flat
         cls.r = route.route_layout(flat, lay, CAT)
         cls.rep = connect.connect(cls.r.layout, CAT, connect.endpoints(flat))
@@ -419,7 +430,7 @@ class Spm10Test(unittest.TestCase):
         self.assertEqual((iron.status, iron.reached, iron.pairs), ("connected", 608, 608))
         self.assertEqual((out.status, out.reached, out.pairs), ("connected", 20, 20))
         self.assertEqual(self.rep.leaks, [])
-        self.assertEqual(fkp.invariants(self.r.layout, CAT, nets=self.flat.nets), [])
+        self.assertEqual(invariants(self.r, self.flat.nets), [])
         # every net the router laid connects its placed ends; the open ones lack unplaced ends
         for name in self.r.routed:
             net = self.rep.nets[name]
@@ -444,7 +455,7 @@ class LabKxmTest(unittest.TestCase):
                 with open(os.path.join(d, name), encoding="utf-8") as a, \
                         open(os.path.join(LAB_KXM, name), encoding="utf-8") as b:
                     self.assertEqual(a.read(), b.read(), name)
-        rep = connect.connect(ctx.layouts["kxm"], CAT, connect.endpoints(ctx.flats["kxm"]))
+        rep = steps.connect_layout(ctx.layouts["kxm"], CAT, connect.endpoints(ctx.flats["kxm"]))
         mix = rep.nets["mix"]
         self.assertEqual((mix.status, mix.reached, mix.pairs), ("connected", 6, 6))
         self.assertEqual(rep.leaks, [])
@@ -631,6 +642,7 @@ class RedgreenTest(unittest.TestCase):
     def setUpClass(cls):
         cls.flat = elaborate_file(REDGREEN, CAT)
         lay, cls.notes = expand.expand_factory(cls.flat, CAT)
+        lay = centres.enter(lay, CAT)
         # 3.0: redgreen is dense; its ins_ needs ~4-5 s of group work (its build script says so)
         cls.r = route.route_layout(cls.flat, lay, CAT, group_budget=10)
         cls.rep = connect.connect(cls.r.layout, CAT, connect.endpoints(cls.flat))
@@ -639,7 +651,7 @@ class RedgreenTest(unittest.TestCase):
         self.assertEqual(self.notes, [])
         self.assertEqual(self.r.failed, {})
         self.assertEqual(len(self.r.routed), 12)
-        self.assertEqual(fkp.invariants(self.r.layout, CAT, nets=self.flat.nets), [])
+        self.assertEqual(invariants(self.r, self.flat.nets), [])
         self.assertEqual({x.status for x in self.rep.nets.values()}, {"connected"})
         self.assertEqual(self.rep.leaks, [])
         self.assertEqual(self.rep.checks, [])          # no UNROUTED, OPEN or LEAK

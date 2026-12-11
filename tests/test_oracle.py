@@ -26,8 +26,7 @@ def belt_line(n=10, name="transport-belt"):
     """``n`` belts heading east on row 0, net iron: tail ``~iron/b0.in``, head ``~iron/b<n-1>.out``."""
     lay = fkp.Layout(level="factory", name=f"line-{name}", size=(n, 1))
     for i in range(n):
-        lay.add(fkp.Entity(key=f"~iron/b{i}", name=name, x=i + 0.5, y=0.5, dir=4,
-                           attrs={"net": "iron"}))
+        lay.put(f"~iron/b{i}", name, i, 0, 4, {"net": "iron"})
     return lay
 
 
@@ -36,15 +35,15 @@ def gear_cell(recipe="iron-gear-wheel", machine="assembling-machine-2", item="ir
     """A chest of plates -> two fast inserters -> an assembler -> two fast inserters -> a chest.
     The inserters face their pickup side (W: pick from the west, drop to the east)."""
     lay = fkp.Layout(level="factory", name=f"cell-{recipe}", size=(8, 3))
-    lay.add(fkp.Entity("src/c0", "steel-chest", 0.5, 0.5, None, {"item": item}))
-    lay.add(fkp.Entity("src/c1", "steel-chest", 0.5, 1.5, None, {"item": item}))
-    lay.add(fkp.Entity("~in/i0", "fast-inserter", 1.5, 0.5, 12, {"net": "in"}))
-    lay.add(fkp.Entity("~in/i1", "fast-inserter", 1.5, 1.5, 12, {"net": "in"}))
-    lay.add(fkp.Entity("cell/m0", machine, 3.5, 1.5, 0, {"recipe": recipe}))
-    lay.add(fkp.Entity("~out/i0", "fast-inserter", 5.5, 0.5, 12, {"net": "out"}))
-    lay.add(fkp.Entity("~out/i1", "fast-inserter", 5.5, 1.5, 12, {"net": "out"}))
-    lay.add(fkp.Entity("dst/c0", "steel-chest", 6.5, 0.5, None, {"rate": out_rate}))
-    lay.add(fkp.Entity("dst/c1", "steel-chest", 6.5, 1.5, None, {"rate": out_rate}))
+    lay.put("src/c0", "steel-chest", 0, 0, None, {"item": item})
+    lay.put("src/c1", "steel-chest", 0, 1, None, {"item": item})
+    lay.put("~in/i0", "fast-inserter", 1, 0, 12, {"net": "in"})
+    lay.put("~in/i1", "fast-inserter", 1, 1, 12, {"net": "in"})
+    lay.put("cell/m0", machine, 3, 1, 0, {"recipe": recipe})
+    lay.put("~out/i0", "fast-inserter", 5, 0, 12, {"net": "out"})
+    lay.put("~out/i1", "fast-inserter", 5, 1, 12, {"net": "out"})
+    lay.put("dst/c0", "steel-chest", 6, 0, None, {"rate": out_rate})
+    lay.put("dst/c1", "steel-chest", 6, 1, None, {"rate": out_rate})
     return lay
 
 
@@ -124,11 +123,10 @@ def two_arms(ins="fast-inserter", rate="4"):
     lay = fkp.Layout(level="factory", name="twoarms", size=(6, 5))
     for y in (0, 4):
         for i in range(6):
-            lay.add(fkp.Entity(f"~a/b{y}_{i}", "transport-belt", i + 0.5, y + 0.5, 4,
-                               {"net": "a"}))
-    lay.add(fkp.Entity("dst/c0", "steel-chest", 3.5, 2.5, None, {"rate": rate}))
-    lay.add(fkp.Entity("~a/i0", ins, 3.5, 1.5, 0, {"net": "a"}))
-    lay.add(fkp.Entity("~a/i1", ins, 3.5, 3.5, 8, {"net": "a"}))
+            lay.put(f"~a/b{y}_{i}", "transport-belt", i, y, 4, {"net": "a"})
+    lay.put("dst/c0", "steel-chest", 3, 2, None, {"rate": rate})
+    lay.put("~a/i0", ins, 3, 1, 0, {"net": "a"})
+    lay.put("~a/i1", ins, 3, 3, 8, {"net": "a"})
     return lay
 
 
@@ -318,10 +316,10 @@ module ProdT size 10x8 {
 def inserter_line(ins):
     """A chest of plates, one ``ins`` dropping onto a belt line heading east: head ``~iron/b9.out``."""
     lay = fkp.Layout(level="factory", name=f"onto-{ins}", size=(10, 1))
-    lay.add(fkp.Entity("src/c0", "steel-chest", 0.5, 0.5, None, {"item": "iron-plate"}))
-    lay.add(fkp.Entity("~iron/i0", ins, 1.5, 0.5, 12, {"net": "iron"}))
+    lay.put("src/c0", "steel-chest", 0, 0, None, {"item": "iron-plate"})
+    lay.put("~iron/i0", ins, 1, 0, 12, {"net": "iron"})
     for i in range(2, 10):
-        lay.add(fkp.Entity(f"~iron/b{i}", "transport-belt", i + 0.5, 0.5, 4, {"net": "iron"}))
+        lay.put(f"~iron/b{i}", "transport-belt", i, 0, 4, {"net": "iron"})
     return lay
 
 

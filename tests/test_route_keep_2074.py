@@ -67,7 +67,8 @@ class KeepTest(unittest.TestCase):
 
     def route_of(self, net):
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))
-        return {(e.name, e.x, e.y, e.dir) for e in lay.entities.values() if e.owner == f"~{net}"}
+        return {(e.name, lay.xy(e), lay.dir(e)) for e in lay.entities.values()
+                if e.owner == f"~{net}"}
 
     def test_a_new_module_port_is_patched_into_a_standing_net(self):
         self.write("t.fk", MODS)

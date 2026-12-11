@@ -69,8 +69,8 @@ class FreeApplyTest(unittest.TestCase):
     def test_a_free_apply_keeps_the_record_and_destroys_what_the_design_dropped(self):
         s = surface()
         rows = applymod.scope_rows(s, keys=["nauvis:mini/"])
-        want = [(r["name"], float(r["x"]), float(r["y"])) for r in rows]
-        old = own.Row("nauvis:mini/~old/b0", "transport-belt", 16.5, 1.5, 4, "mini/old")
+        want = [(r["name"], float(r["x"]), float(r["y"]), r["direction"]) for r in rows]
+        old = own.Row("nauvis:mini/~old/b0", "transport-belt", 16, 1, 4, "mini/old")   # its cell
         rec = own.rows_of(s)
         rec[own.at(old.name, old.x, old.y)] = old
         r = FakeRcon(want)
@@ -81,7 +81,7 @@ class FreeApplyTest(unittest.TestCase):
         self.assertTrue(set(own.rows_of(s)) <= set(rep.own))      # the design, pasted
         destroys = [c for c in r.calls if "e.destroy()" in c and "transport-belt" in c]
         self.assertEqual(len(destroys), 1)                        # one batch, the old belt
-        self.assertIn("16.5", destroys[0])
+        self.assertIn("16.5", destroys[0])                       # its game position
         self.assertTrue(any("dropped destroyed" in n for n in rep.notes))
         # and the marks a superforced paste leaves are cancelled after the revive (no robots here)
         self.assertTrue(any("cancel_deconstruction" in c for c in r.calls))

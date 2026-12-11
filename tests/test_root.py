@@ -31,15 +31,15 @@ SOURCES = ("main.fk", "plant.fk", "boot.fk", "plant-w3.json", "nauvis.surface",
            "nauvis.build.fkb")
 LAYOUTS = ("main.fkp", "plant.fkp", "boot.fkp")
 CHAIN = """\
-fkp 1 surface nauvis
+fkp 2 surface nauvis
 cover bridge power
-e bridge/p0 medium-electric-pole -21.5,-21.5
-e bridge/p1 medium-electric-pole -16.5,-16.5
-e bridge/p2 medium-electric-pole -11.5,-11.5
-e bridge/p3 medium-electric-pole -6.5,-6.5
-e bridge/p4 medium-electric-pole -1.5,-1.5
-e bridge/p5 medium-electric-pole 3.5,3.5
-e bridge/p6 medium-electric-pole 5.5,7.5
+e bridge/p0 medium-electric-pole -22,-22
+e bridge/p1 medium-electric-pole -17,-17
+e bridge/p2 medium-electric-pole -12,-12
+e bridge/p3 medium-electric-pole -7,-7
+e bridge/p4 medium-electric-pole -2,-2
+e bridge/p5 medium-electric-pole 3,3
+e bridge/p6 medium-electric-pole 5,7
 """
 
 

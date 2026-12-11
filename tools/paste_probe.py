@@ -7,6 +7,10 @@
 
 Each case stands on its own patch of the lab surface (force lab). "Foreign" is an entity made by
 ``create_entity`` (no ``own`` record would hold it). The answers go to ``docs/notes-68-paste.md``.
+
+The probe's Lua is written in the game's positions. A blueprint row here is an origin cell and a
+direction; its game position is worked out where the blueprint is made (``bp``, ``cat.centre_of``),
+and a box handed to the link is its first and last cells.
 """
 from __future__ import annotations
 
@@ -19,8 +23,11 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-from fkcore import codec, link  # noqa: E402
+from fkcore import cells, codec, link  # noqa: E402
+from fkcore.catalog import Catalog  # noqa: E402
 from tools.laptop_server import EXE, LaptopServer  # noqa: E402
+
+CAT = Catalog.load()
 
 S, F = "lab", "lab"
 N, E, SO, W = 0, 4, 8, 12
@@ -105,12 +112,18 @@ def lua(r, body):
         return {"error": got[:500]}
 
 
-def bp(rows):
+def codec_rows(rows):
+    """Rows (name, origin cell, direction, attrs) as codec rows: each at its game position."""
     out = []
-    for i, (name, x, y, d, attrs) in enumerate(rows):
+    for i, (name, cell, d, attrs) in enumerate(rows):
+        x, y = CAT.centre_of(name, cell, d)
         out.append({"src": f"p/{i}", "name": name, "x": x, "y": y, "direction": d,
                     "attrs": dict(attrs or {})})
-    return codec.blueprint(out)
+    return out
+
+
+def bp(rows):
+    return codec.blueprint(codec_rows(rows))
 
 
 def paste(r, rows, at, mode="superforced"):
@@ -122,86 +135,91 @@ def paste(r, rows, at, mode="superforced"):
 
 
 def centre(rows):
-    """The tile-box centre of rows of 1x1 and 2x1/3x3 things, as apply._anchor computes it."""
-    from fkcore.catalog import Catalog
+    """Where a blueprint of ``rows`` is pasted so each lands on its own place (apply._anchor):
+    a game position."""
     from fkcore import apply as applymod
-    cat = Catalog.load()
-    rs = [{"name": n, "x": x, "y": y, "direction": d} for n, x, y, d, _a in rows]
-    return applymod._anchor(rs, cat)
+    return applymod._anchor(codec_rows(rows), CAT)
 
 
-#: (label, setup Lua, blueprint rows, read area (x0, y0, x1, y1)); each case at its own place
+def game_area(box):
+    """A box of cells as the probe Lua's ``area(x0, y0, x1, y1)`` takes it (``link.game_area``)."""
+    return ", ".join(str(v) for v in link.game_area(box))
+
+
+#: (label, setup Lua, blueprint rows, read area: a box of cells); each case at its own place
 def cases():
     out = []
 
     def case(label, ox, setup, rows, pad=2):
-        rows = [(n, x + ox, y, d, a) for n, x, y, d, a in rows]
-        xs = [x for _n, x, _y, _d, _a in rows]
-        ys = [y for _n, _x, y, _d, _a in rows]
+        rows = [(n, (cell[0] + ox, cell[1]), d, a) for n, cell, d, a in rows]
+        box = None
+        for n, cell, d, _a in rows:
+            b = CAT.box(n, cell, d)
+            box = b if box is None else cells.union(box, b)
         out.append((label, setup.replace("OX", str(ox)), rows,
-                    (min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad)))
+                    (box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad)))
 
     # 1. splitter over two belts; underground over a belt
     case("splitter over 2 belts", 0,
          "mk('transport-belt', OX+0.5, 0.5, defines.direction.north)"
          " mk('transport-belt', OX+1.5, 0.5, defines.direction.north)",
-         [("splitter", 1.0, 0.5, N, None)])
+         [("splitter", (1, 0), N, None)])
     case("underground over a belt", 10,
          "mk('transport-belt', OX+0.5, 0.5, defines.direction.north)",
-         [("underground-belt", 0.5, 0.5, N, {"ug": "in"})])
+         [("underground-belt", (0, 0), N, {"ug": "in"})])
     # T1 under T2 (foreign) and the same group for a belt
     case("asm-2 over foreign asm-1", 20,
          "local a = mk('assembling-machine-1', OX+1.5, 1.5) a.set_recipe('iron-gear-wheel')"
          " a.insert{name='iron-plate', count=20}",
-         [("assembling-machine-2", 1.5, 1.5, None, {"recipe": "iron-gear-wheel"})])
+         [("assembling-machine-2", (1, 1), None, {"recipe": "iron-gear-wheel"})])
     case("fast belt over belt", 30,
          "mk('transport-belt', OX+0.5, 0.5, defines.direction.north)",
-         [("fast-transport-belt", 0.5, 0.5, N, None)])
+         [("fast-transport-belt", (0, 0), N, None)])
     case("identical belt", 40,
          "mk('transport-belt', OX+0.5, 0.5, defines.direction.north)",
-         [("transport-belt", 0.5, 0.5, N, None)])
+         [("transport-belt", (0, 0), N, None)])
     # turned
     case("belt quarter turn", 50,
          "mk('transport-belt', OX+0.5, 0.5, defines.direction.north)",
-         [("transport-belt", 0.5, 0.5, E, None)])
+         [("transport-belt", (0, 0), E, None)])
     case("belt half turn", 60,
          "mk('transport-belt', OX+0.5, 0.5, defines.direction.north)",
-         [("transport-belt", 0.5, 0.5, SO, None)])
+         [("transport-belt", (0, 0), SO, None)])
     case("inserter half turn", 70,
          "mk('inserter', OX+0.5, 0.5, defines.direction.north)",
-         [("inserter", 0.5, 0.5, SO, None)])
+         [("inserter", (0, 0), SO, None)])
     case("splitter half turn", 80,
          "mk('splitter', OX+1.0, 0.5, defines.direction.north)",
-         [("splitter", 1.0, 0.5, SO, None)])
+         [("splitter", (0, 0), SO, None)])            # facing south: its cells 0,0 and 1,0
     case("underground other end", 90,
          "mk('underground-belt', OX+0.5, 0.5, defines.direction.north, {type='input'})",
-         [("underground-belt", 0.5, 0.5, N, {"ug": "out"})])
+         [("underground-belt", (0, 0), N, {"ug": "out"})])
     # settings
     cond = json.dumps({"circuit_enabled": True, "circuit_condition": {
         "first_signal": {"name": "iron-plate"}, "comparator": "<", "constant": 5}})
     case("drill new condition", 100,
          "mk('electric-mining-drill', OX+1.5, 1.5, defines.direction.north)",
-         [("electric-mining-drill", 1.5, 1.5, N, {"config": json.dumps(
+         [("electric-mining-drill", (1, 1), N, {"config": json.dumps(
              {"control_behavior": json.loads(cond)})})])
     case("inserter new condition", 110,
          "mk('inserter', OX+0.5, 0.5, defines.direction.north)",
-         [("inserter", 0.5, 0.5, N, {"config": json.dumps(
+         [("inserter", (0, 0), N, {"config": json.dumps(
              {"control_behavior": json.loads(cond)})})])
     case("asm new recipe", 120,
          "local a = mk('assembling-machine-2', OX+1.5, 1.5) a.set_recipe('iron-gear-wheel')"
          " a.insert{name='iron-plate', count=20}",
-         [("assembling-machine-2", 1.5, 1.5, None, {"recipe": "copper-cable"})])
+         [("assembling-machine-2", (1, 1), None, {"recipe": "copper-cable"})])
     # ghost over ghost
     case("ghost new recipe", 130,
          "mk('entity-ghost', OX+1.5, 1.5, nil, {inner_name='assembling-machine-2'}).set_recipe('iron-gear-wheel')",
-         [("assembling-machine-2", 1.5, 1.5, None, {"recipe": "copper-cable"})])
+         [("assembling-machine-2", (1, 1), None, {"recipe": "copper-cable"})])
     # module change
     mods = json.dumps({"items": [{"id": {"name": "productivity-module"}, "items": {
         "in_inventory": [{"inventory": 4, "stack": 0}, {"inventory": 4, "stack": 1}]}}]})
     case("module change", 140,
          "local a = mk('assembling-machine-2', OX+1.5, 1.5) a.set_recipe('iron-gear-wheel')"
          " a.get_module_inventory().insert{name='speed-module', count=2}",
-         [("assembling-machine-2", 1.5, 1.5, None, {"recipe": "iron-gear-wheel",
+         [("assembling-machine-2", (1, 1), None, {"recipe": "iron-gear-wheel",
                                                      "config": mods})])
     return out
 
@@ -210,9 +228,9 @@ def run_paste_cases(r, label_prefix, paster):
     res = {}
     for label, setup, rows, a in cases():
         lua(r, setup + "\nOUT = {}")
-        before = lua(r, f"OUT = area({a[0]}, {a[1]}, {a[2]}, {a[3]})")
+        before = lua(r, f"OUT = area({game_area(a)})")
         got = paster(r, rows, centre(rows))
-        after = lua(r, f"OUT = area({a[0]}, {a[1]}, {a[2]}, {a[3]})")
+        after = lua(r, f"OUT = area({game_area(a)})")
         res[label] = {"before": before, "reply": got, "after": after}
         print(f"\n== {label_prefix} {label}: reply {got}")
         print("  before:", json.dumps(before, sort_keys=True))
@@ -222,14 +240,13 @@ def run_paste_cases(r, label_prefix, paster):
 
 def lab_followups(r):
     """What the free path then does (revive, unmark, fulfil) over all the cases; what is left."""
-    a = (-5, -5, 160, 8)
+    a = (-5, -5, 159, 7)
     rev = r.lua(link.lua_revive(S, a)).strip()
     un = r.lua(link.lua_unmark(S, a)).strip()
     fu = r.lua(link.lua_fulfil(S, a)).strip()
     print(f"\n== lab follow-ups: revive {rev}, unmark {un}, fulfil {fu}")
     for label, _setup, rows, b in cases():
-        print(f"  {label}:", json.dumps(lua(r, f"OUT = area({b[0]}, {b[1]}, {b[2]}, {b[3]})"),
-                                        sort_keys=True))
+        print(f"  {label}:", json.dumps(lua(r, f"OUT = area({game_area(b)})"), sort_keys=True))
 
 
 FAST = r"""
@@ -371,7 +388,7 @@ case('underground pair', function()
 
 
 def run_base(r):
-    r.lua(link.lua_generate_area(S, F, (-64, -64, 480, 64)))
+    r.lua(link.lua_generate_area(S, F, (-64, -64, 479, 63)))
     res = {"paste": run_paste_cases(r, "build_blueprint", paste)}
     lab_followups(r)
     print("\n== create_entity{fast_replace=true, spill=false}")
@@ -455,17 +472,19 @@ OUT.f = {ok = ok2, made = ok2 and e2 and e2.name or tostring(e2), after = area(5
 
 
 def run_more(r):
-    r.lua(link.lua_generate_area(S, F, (480, -64, 600, 64)))
+    r.lua(link.lua_generate_area(S, F, (480, -64, 599, 63)))
     out = {"a0": lua(r, MORE)}
-    out["paste_a"] = paste(r, [("splitter", 501.0, 0.5, N, None)], (501.0, 0.5))
+    one = [("splitter", (501, 0), N, None)]
+    out["paste_a"] = paste(r, one, centre(one))
     out.update(lua(r, MORE_A))
     lua(r, "mk('transport-belt', 540.5, 0.5, defines.direction.north) "
            "mk('transport-belt', 541.5, 0.5, defines.direction.north) "
            "local a = mk('assembling-machine-1', 551.5, 1.5) a.set_recipe('iron-gear-wheel') "
            "a.insert{name='iron-plate', count=20} OUT = {}")
-    out["paste_e"] = paste(r, [("splitter", 541.0, 0.5, N, None)], (541.0, 0.5))
-    out["paste_f"] = paste(r, [("assembling-machine-2", 551.5, 1.5, None,
-                                {"recipe": "iron-gear-wheel"})], (551.5, 1.5))
+    one = [("splitter", (541, 0), N, None)]
+    out["paste_e"] = paste(r, one, centre(one))
+    one = [("assembling-machine-2", (551, 1), None, {"recipe": "iron-gear-wheel"})]
+    out["paste_f"] = paste(r, one, centre(one))
     out.update(lua(r, MORE_E))
     print(json.dumps(out, indent=1, sort_keys=True))
     return out
@@ -549,24 +568,28 @@ def run_cursor(r, srv, wait_s=120):
         lua(r, f"local p = game.get_player({json.dumps(player)}) "
                "p.set_controller{type = defines.controllers.spectator} "
                "p.teleport({0, -200}, 'lab') p.force = 'lab' OUT = {p.surface.name}")
-        r.lua(link.lua_generate_area(S, F, (-64, -264, 480, 64)))
+        r.lua(link.lua_generate_area(S, F, (-64, -264, 479, 63)))
         res = {"player": info,
                "paste": run_paste_cases(r, "build_from_cursor", cursor_paster(player))}
         # reach and fog: a paste 2000 tiles off, on ground not generated
+        chest = [("wooden-chest", (2000, 0), None, None)]
+        cx, cy = centre(chest)
         far = lua(r, CURSOR.replace("__PLAYER__", json.dumps(player))
-                  .replace("__BP__", link._q(bp([("wooden-chest", 2000.5, 0.5, None, None)])))
-                  .replace("__X__", "2000.5").replace("__Y__", "0.5")
+                  .replace("__BP__", link._q(bp(chest)))
+                  .replace("__X__", str(cx)).replace("__Y__", str(cy))
                   .replace("__MODE__", "superforced"))
-        far["standing"] = lua(r, "OUT = at(2000.5, 0.5)")
+        far["standing"] = lua(r, f"OUT = at({cx}, {cy})")
         print("\n== far off, ungenerated:", json.dumps(far, sort_keys=True))
         res["far"] = far
         # another surface than the player's
         lua(r, f"game.get_player({json.dumps(player)}).teleport({{0, 0}}, 'nauvis') OUT = {{}}")
+        chest = [("wooden-chest", (600, 0), None, None)]
+        cx, cy = centre(chest)
         other = lua(r, CURSOR.replace("__PLAYER__", json.dumps(player))
-                    .replace("__BP__", link._q(bp([("wooden-chest", 600.5, 0.5, None, None)])))
-                    .replace("__X__", "600.5").replace("__Y__", "0.5")
+                    .replace("__BP__", link._q(bp(chest)))
+                    .replace("__X__", str(cx)).replace("__Y__", str(cy))
                     .replace("__MODE__", "superforced"))
-        other["standing_lab"] = lua(r, "OUT = at(600.5, 0.5)")
+        other["standing_lab"] = lua(r, f"OUT = at({cx}, {cy})")
         print("== from nauvis, aimed at lab coords:", json.dumps(other, sort_keys=True))
         res["other_surface"] = other
         return res
@@ -580,16 +603,18 @@ def run_engine(r):
     pasted twice under lab rules (free) then upgraded with plates in it; the same block pasted
     twice under robot rules; a T2 design over a foreign T1, held, then owned and upgraded."""
     from fkcore import apply as applymod, own as ownmod, scene
-    from fkcore.catalog import Catalog
-    cat = Catalog.load()
+    cat = CAT
 
     def rows(machine, ox, src="blk"):
-        return [{"src": f"{src}/m0", "name": machine, "x": ox + 1.5, "y": 1.5, "direction": None,
-                 "attrs": {"recipe": "iron-gear-wheel"}},
-                {"src": f"{src}/c0", "name": "iron-chest", "x": ox + 3.5, "y": 0.5,
-                 "direction": None, "attrs": {}}]
+        """Codec rows (the game's side) of a machine at cell (ox + 1, 1) and a chest at
+        (ox + 3, 0)."""
+        out = codec_rows([(machine, (ox + 1, 1), None, {"recipe": "iron-gear-wheel"}),
+                          ("iron-chest", (ox + 3, 0), None, {})])
+        out[0]["src"], out[1]["src"] = f"{src}/m0", f"{src}/c0"
+        return out
 
-    def one(x, y):
+    def one(name, cell):
+        x, y = cat.centre_of(name, cell)
         return lua(r, f"OUT = at({x}, {y})")
 
     def short(rep):
@@ -598,25 +623,26 @@ def run_engine(r):
                 "refused": len(rep.refused), "revived": rep.revived,
                 "foreign": [ln for ln in rep.lines() if "foreign" in ln]}
 
-    r.lua(link.lua_generate_area(S, F, (-32, -32, 96, 64)))
+    r.lua(link.lua_generate_area(S, F, (-32, -32, 95, 63)))
     res, own = {}, {}
     # A: lab rules
-    area = (0, 0, 6, 4)
+    area = (0, 0, 5, 3)
     rep, own = applymod.paste_at(r, S, "lab-blk", rows("assembling-machine-1", 0), cat, area,
                                  free=True, force=F, own=own)
     res["A1 first paste"] = short(rep)
     rep, own = applymod.paste_at(r, S, "lab-blk", rows("assembling-machine-1", 0), cat, area,
                                  free=True, force=F, own=own)
     res["A2 again"] = short(rep)
-    r.lua(f"local e = game.get_surface('{S}').find_entity('assembling-machine-1', {{1.5, 1.5}}) "
+    mx, my = cat.centre_of("assembling-machine-1", (1, 1))
+    r.lua(f"local e = game.get_surface('{S}').find_entity('assembling-machine-1', {{{mx}, {my}}}) "
           "rcon.print(e.insert({name = 'iron-plate', count = 10}))")
-    res["A before upgrade"] = one(1.5, 1.5)
+    res["A before upgrade"] = one("assembling-machine-1", (1, 1))
     rep, own = applymod.paste_at(r, S, "lab-blk", rows("assembling-machine-2", 0), cat, area,
                                  free=True, force=F, own=own)
     res["A3 asm-2"] = short(rep)
-    res["A after upgrade"] = one(1.5, 1.5)
+    res["A after upgrade"] = one("assembling-machine-2", (1, 1))
     # B: robot rules
-    area = (20, 0, 26, 4)
+    area = (20, 0, 25, 3)
     rep, own = applymod.paste_at(r, S, "bot-blk", rows("assembling-machine-1", 20), cat, area,
                                  force=F, own=own)
     res["B1 first paste"] = short(rep)
@@ -624,19 +650,20 @@ def run_engine(r):
                                  force=F, own=own)
     res["B2 again"] = short(rep)
     # C: a T2 over a foreign T1 (robot rules)
-    area = (40, 0, 46, 4)
+    area = (40, 0, 45, 3)
+    fx, fy = cat.centre_of("assembling-machine-1", (41, 1))
     r.lua(f"game.get_surface('{S}').create_entity{{name = 'assembling-machine-1', "
-          f"position = {{41.5, 1.5}}, force = '{F}', recipe = 'iron-gear-wheel'}} rcon.print('ok')")
+          f"position = {{{fx}, {fy}}}, force = '{F}', recipe = 'iron-gear-wheel'}} rcon.print('ok')")
     rep, own = applymod.paste_at(r, S, "t2", rows("assembling-machine-2", 40), cat, area,
                                  force=F, own=own)
     res["C1 over foreign"] = short(rep)
-    live = scene.from_capture(link.snapshot(r, S, area, "probe-own"))
+    live = scene.from_capture(link.snapshot(r, S, area, "probe-own"), cat)
     own, added, had = ownmod.take(own, S, live["things"], area)
     res["C own"] = [a.key for a in added]
     rep, own = applymod.paste_at(r, S, "t2", rows("assembling-machine-2", 40), cat, area,
                                  force=F, own=own)
     res["C2 after fk own"] = short(rep)
-    res["C after"] = one(41.5, 1.5)
+    res["C after"] = one("assembling-machine-2", (41, 1))
     rep, own = applymod.paste_at(r, S, "t2", rows("assembling-machine-2", 40), cat, area,
                                  force=F, own=own)
     res["C3 again, robots not there yet"] = short(rep)

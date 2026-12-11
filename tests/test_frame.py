@@ -9,7 +9,7 @@ polygon, and a parent's net routes through its notch with no ``crosses-frame``; 
 ``build_spec``) see the polygon."""
 import unittest
 
-from fkcore import expand, fkp as fkpmod, flow, lang, layout, route
+from fkcore import centres, expand, fkp as fkpmod, flow, lang, layout, route
 from fkcore.catalog import Catalog
 from fkcore.compose import turn
 from fkcore.elaborate import elaborate
@@ -119,8 +119,8 @@ class FrameTest(unittest.TestCase):
         self.assertEqual(f.boundary_at("s", 15), (15, 7))
         self.assertIsNone(f.boundary_at("n", 25))
         self.assertEqual(f.boundary_near("n", 25), (19, 0))
-        self.assertEqual(f.nearest_boundary((15.5, 12.5), "e"), (9, 12))
-        self.assertEqual(f.nearest_boundary((15.5, 12.5)), (15, 7))
+        self.assertEqual(f.nearest_boundary((15, 12), "e"), (9, 12))
+        self.assertEqual(f.nearest_boundary((15, 12)), (15, 7))
 
     def test_overlap_runs_tiles_and_clip(self):
         f = Frame.from_polygon(L_VERTS)
@@ -186,7 +186,9 @@ class ShapeLineTest(unittest.TestCase):
         self.assertTrue(expand.own_frame(fb.insts["m"]).is_box)
         self.assertEqual(expand.frame_shape_of(fb, lb, "m", CAT), expand.frame_shape_of(fa, la, "m", CAT))
         self.assertEqual({k: (p.x, p.y) for k, p in lb.ports.items()}, {k: (p.x, p.y) for k, p in la.ports.items()})
-        ra, rb = route.route_layout(fa, la, CAT), route.route_layout(fb, lb, CAT)
+        # the router holds game centres: a layout goes in through centres.enter
+        ra = route.route_layout(fa, centres.enter(la, CAT), CAT)
+        rb = route.route_layout(fb, centres.enter(lb, CAT), CAT)
         self.assertEqual(rb.failed, {})
         self.assertEqual(sorted((e.name, e.x, e.y, e.dir) for e in rb.layout.entities.values()),
                          sorted((e.name, e.x, e.y, e.dir) for e in ra.layout.entities.values()))
@@ -223,7 +225,7 @@ class PortsOnTheShapeTest(unittest.TestCase):
         self.assertIn((p.x, p.y), Frame.from_polygon(L_VERTS).boundary("e"))
         self.assertEqual(p.x, 9)
         self.assertGreaterEqual(p.y, 8)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {})
         self.assertEqual(route.seal_checks(flat, r.layout, CAT), [])
 
@@ -255,20 +257,21 @@ class ReadersTest(unittest.TestCase):
         # the module's own machine stands inside the polygon
         for key, e in lay.entities.items():
             if key.startswith("ell/"):
-                self.assertTrue(all(t in fr for t in fkpmod.tiles_of(CAT, e)), key)
-        r = route.route_layout(flat, lay, CAT)
+                self.assertTrue(all(t in fr for t in lay.cells(CAT, e)), key)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {})
         self.assertEqual([ln for ln in r.lines if ln.startswith(("crosses-frame", "FRAME"))], [])
         self.assertEqual(route.seal_checks(flat, r.layout, CAT), [])
-        self.assertEqual(fkpmod.invariants(r.layout, CAT), [])
+        routed = centres.leave(r.layout, CAT)
+        self.assertEqual(fkpmod.invariants(routed, CAT), [])
         notch = {(x, y) for x in range(12, 22) for y in range(10, 18)}
-        through = [k for k, e in r.layout.entities.items()
-                   if e.attrs.get("net") == "gears" and (int(e.x), int(e.y)) in notch]
+        through = [k for k, e in routed.entities.items()
+                   if e.attrs.get("net") == "gears" and routed.xy(e) in notch]
         self.assertTrue(through, "the parent's net routes through the notch")
         # and none of the module's own routes leave the polygon
-        for k, e in r.layout.entities.items():
+        for k, e in routed.entities.items():
             if e.attrs.get("net", "").startswith("ell/"):
-                self.assertTrue(all(t in fr for t in fkpmod.tiles_of(CAT, e)), k)
+                self.assertTrue(all(t in fr for t in routed.cells(CAT, e)), k)
 
     def test_overlap_counts_shared_tiles_not_boxes(self):
         text = ELL + """
@@ -287,7 +290,7 @@ module Box size 8x6 {
         flat, lay, _ = placed(text.replace("c = Chest<provider, limit=100> @(16, 14)",
                                            "c = Chest<provider, limit=100> @(30, 14)\nbx = Box @(8, 8)"))
         pairs = expand.frame_overlaps(flat, lay, CAT)
-        self.assertEqual(pairs, [("bx", "ell", (8, 8, 16, 14), 32)])
+        self.assertEqual(pairs, [("bx", "ell", (8, 8, 15, 13), 32)])       # first and last cells
         checks = flow._overlap_checks("t", flat, lay, CAT)
         self.assertIn("share 32 tiles in 8x6 at 8,8..15,13", checks[0].msg)
 

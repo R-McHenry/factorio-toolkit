@@ -7,7 +7,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import connect, expand, fkp, lang, route
+from fkcore import centres, connect, expand, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -26,7 +26,7 @@ class _Literal(unittest.TestCase):
     def build(self, src):
         f = lang.parse(src, os.path.join(self.dir, "main.fk"))
         flat = elaborate(f, dict(f.modules), CAT)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r = route.route_layout(flat, lay, CAT)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat),
                               getattr(flat, "_port_edges", None))
@@ -42,7 +42,7 @@ class LiteralEndsTest(_Literal):
         snaps = [c for c in flat.checks if c.code == "literal-snap"]
         self.assertEqual(len(snaps), 1)
         self.assertIn("constant-combinator at (1.0, 2.0)", snaps[0].msg)
-        self.assertIn("placed at (1.5, 2.5)", snaps[0].msg)
+        self.assertIn("placed with its origin cell at (1, 2)", snaps[0].msg)
 
     def test_a_named_underground_exit_drives_a_net(self):
         self.write({"entities": [
@@ -87,11 +87,11 @@ class SeedHandsTest(_Literal):
         self.write({"entities": self.ENTS, "names": {"asm2": 2}})
         f = lang.parse(self.SRC, os.path.join(self.dir, "main.fk"))
         flat = elaborate(f, dict(f.modules), CAT)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         (key, rect), = route.jobs(flat, lay, CAT)["in"].taps
         x = rect[0] + 1                                  # under the machine's middle column
-        seed = [fkp.Entity("~seed/0", "transport-belt", x + 0.5, rect[3] + 1.5, 4, {}),
-                fkp.Entity("~seed/1", "inserter", x + 0.5, rect[3] + 0.5, 8, {})]
+        seed = [centres.Entity("~seed/0", "transport-belt", x + 0.5, rect[3] + 1.5, 4, {}),
+                centres.Entity("~seed/1", "inserter", x + 0.5, rect[3] + 0.5, 8, {})]
         r = route.route_layout(flat, lay, CAT, seeds={"in": seed})
         self.assertEqual(r.failed, {})
         hands = [(e.x, e.y) for e in r.layout.entities.values()        # into the machine
@@ -105,9 +105,9 @@ class SeedHandsTest(_Literal):
         self.write({"entities": self.ENTS, "names": {"asm2": 2}})
         f = lang.parse(self.SRC, os.path.join(self.dir, "main.fk"))
         flat = elaborate(f, dict(f.modules), CAT)
-        lay, _notes = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r = route.route_layout(flat, lay, CAT, seeds={"in": [
-            fkp.Entity("~seed/0", "inserter", 12.5, 8.5, 8, {})]})
+            centres.Entity("~seed/0", "inserter", 12.5, 8.5, 8, {})]})
         self.assertIn("in", r.failed)
         self.assertIn("inserters alone", str(r.failed["in"]))
 

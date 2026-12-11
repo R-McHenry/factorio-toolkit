@@ -7,7 +7,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import connect, expand, flow, fkp, lang, route, routed
+from fkcore import centres, connect, expand, flow, fkp, lang, route, routed
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -39,7 +39,7 @@ def flat_of(text):
 
 def routed_of(text):
     flat = flat_of(text)
-    lay, _notes = expand.expand_factory(flat, CAT)
+    lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
     r = route.route_layout(flat, lay, CAT)
     return flat, r, routed.solve(flat, r.layout, CAT)
 

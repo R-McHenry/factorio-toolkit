@@ -19,7 +19,7 @@ import tempfile
 import types
 import unittest
 
-from fkcore import design, fkp, flow, route, steps
+from fkcore import centres, design, fkp, flow, route, steps
 from fkcore.catalog import Catalog
 from tests.test_route import PLATES, build, committed, connected, standing
 
@@ -31,16 +31,18 @@ STEP = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
 
 def tail_behind(cat, lay, belts):
     """A belt on the free tile behind the first belt of ``belts`` (none points into it), facing
-    the same way: a seed piece behind the net's driver, which carries nothing (exp10's dh_cd)."""
+    the same way: a seed piece behind the net's driver, which carries nothing (exp10's dh_cd).
+    ``lay`` and ``belts`` are the router's rows; so is the belt."""
     taken = set()
     for e in lay.entities.values():
-        taken |= fkp.tiles_of(cat, e)
+        taken |= centres.tiles_of(cat, e)
     at = {(e.x, e.y) for e in belts}
     for e in belts:
         dx, dy = STEP[e.dir]
         back = (e.x - dx, e.y - dy)
-        t = fkp.Entity("~plates/p0", "transport-belt", back[0], back[1], e.dir, {"net": "plates"})
-        if back not in at and not fkp.tiles_of(cat, t) & taken:
+        t = centres.Entity("~plates/p0", "transport-belt", back[0], back[1], e.dir,
+                           {"net": "plates"})
+        if back not in at and not centres.tiles_of(cat, t) & taken:
             return t
     raise AssertionError("no free tile behind a belt")
 
@@ -80,7 +82,7 @@ class FreshSeedTest(unittest.TestCase):
     def test_a_fresh_build_writes_the_seed_again(self):
         out = tempfile.mkdtemp(prefix="fkfreshseed-")
         self.addCleanup(shutil.rmtree, out, True)
-        texts = ["transport-belt 1.5,1.5 N", "transport-belt 1.5,0.5 N"]
+        texts = ["transport-belt 1,1 N", "transport-belt 1,0 N"]
         ctx = types.SimpleNamespace(out=out, fresh=False)
         self.assertIn("seeded with 2 pieces", flow._seed(ctx, "t", "n", texts, "seed"))
         path = design.net_path(out, "t", "n")
@@ -94,24 +96,24 @@ class FreshSeedTest(unittest.TestCase):
         self.assertEqual(design.read_net(path)["status"], "seeded")
 
 
-PREV = """fkp 1 factory world
+PREV = """fkp 2 factory world
 size 40x40
 cover power power pole=medium-electric-pole
 cover robots robots roboport=roboport
-e power/pole0 medium-electric-pole 3.5,3.5
-e power/pole1 medium-electric-pole 10.5,3.5
-e power/p2 medium-electric-pole 17.5,3.5
-e power/mine medium-electric-pole 24.5,3.5
+e power/pole0 medium-electric-pole 3,3
+e power/pole1 medium-electric-pole 10,3
+e power/p2 medium-electric-pole 17,3
+e power/mine medium-electric-pole 24,3
 e robots/port0 roboport 10,20
 cover circuit-poles circuit-poles
-e circuit-poles/port-fe_start-gear_ctl medium-electric-pole 30.5,30.5
+e circuit-poles/port-fe_start-gear_ctl medium-electric-pole 30,30
 """
 
 
 class ToolRowsTest(unittest.TestCase):
     def test_the_tools_poles_and_roboports_are_not_carried_over(self):
         prev = fkp.loads(PREV)
-        new = fkp.loads("fkp 1 factory world\nsize 40x40\n")
+        new = fkp.loads("fkp 2 factory world\nsize 40x40\n")
         self.assertEqual(steps._pinned_covers(new, prev, CAT), 1)
         self.assertEqual(sorted(new.entities), ["power/mine"])
         # 5.0.17: the circuits step's poles (a wire port's pole) are laid again each build too

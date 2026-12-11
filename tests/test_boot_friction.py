@@ -48,11 +48,11 @@ class CrowdedEndsTest(unittest.TestCase):
         line = str(c).split("`")[1]
         self.assertEqual(line, "net n0 items iron-gear-wheel, copper-cable, iron-stick, pipe: "
                                "a0, a1, a2, a3, a4, a5 -> box")
-        from fkcore import connect, expand, route
+        from fkcore import centres, connect, expand, route
         flat = flat_of(head + line + "\n")
         self.assertFalse([c for c in flat.checks if c.code == "crowded-ends"])
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual(rep.nets["n0"].status, "connected")
 
@@ -145,12 +145,12 @@ class PortFeedTest(unittest.TestCase):
     ``~w_cu/b271`` E under ``~sci/s_cu/b0`` N, counted connected, and Sci never saw copper)."""
 
     def graph_of(self, outside_dir):
-        from fkcore import connect, expand, fkp
-        lay = fkp.loads("fkp 1 factory t\n"
-                        f"e ~w/b0 transport-belt 0.5,1.5 {outside_dir} net=w\n"
-                        "e sci/b0 transport-belt 0.5,0.5 N net=s\n")
+        from fkcore import centres, connect, expand, fkp
+        lay = fkp.loads("fkp 2 factory t\n"
+                        f"e ~w/b0 transport-belt 0,1 {outside_dir} net=w\n"
+                        "e sci/b0 transport-belt 0,0 N net=s\n")
         port = expand.PortEdge(inside=(0, 0), outside=(0, 1), src=(0, 1), dst=(0, 0))
-        return connect.graph(lay, CAT, {"sci.cu": port})
+        return connect.graph(centres.enter(lay, CAT), CAT, {"sci.cu": port})
 
     def test_a_belt_heading_into_the_port_feeds_it(self):
         g = self.graph_of("N")

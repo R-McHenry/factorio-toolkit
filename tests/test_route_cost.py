@@ -4,7 +4,7 @@ import os
 import unittest
 from unittest import mock
 
-from fkcore import connect, expand, fkp, flow, lang, lanesearch, route, steiner
+from fkcore import centres, connect, expand, fkp, flow, lang, lanesearch, route, steiner
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.steiner import Grid
@@ -26,7 +26,7 @@ def build(text):
     f = lang.parse(text, "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _notes = expand.expand_factory(flat, CAT)
-    return flat, lay
+    return flat, centres.enter(lay, CAT)
 
 
 def count(r, name):
@@ -106,7 +106,7 @@ class RouteLayout(unittest.TestCase):
         self.assertEqual(r2.failed, {}, r2.lines)
         rep = connect.connect(r2.layout, CAT, connect.endpoints(flat))
         self.assertEqual({x.status for x in rep.nets.values()}, {"connected"}, rep.lines())
-        self.assertEqual(fkp.invariants(r2.layout, CAT, nets=flat.nets), [])
+        self.assertEqual(fkp.invariants(centres.leave(r2.layout, CAT), CAT, nets=flat.nets), [])
         self.assertGreater(count(r2, "underground-belt"), count(r0, "underground-belt"))
         self.assertLess(count(r2, "transport-belt"), count(r0, "transport-belt"))
 
@@ -137,7 +137,7 @@ class RouteLayout(unittest.TestCase):
         from fkcore.elaborate import elaborate_file
         flat = elaborate_file(os.path.join(os.path.dirname(__file__), "..", "games", "redgreen",
                                            "main.fk"), CAT)
-        lay, _ = expand.expand_factory(flat, CAT)
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
         r0 = route.route_layout(flat, lay, CAT)
         # (5.2.1: the hands as carriers off: this test is about tunnels)
         r2 = route.route_layout(flat, lay, CAT, costs={"belt": 2, "carry": None, "long_carry": None})

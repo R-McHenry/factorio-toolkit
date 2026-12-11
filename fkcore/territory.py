@@ -40,6 +40,8 @@ import os
 import time
 from dataclasses import dataclass, field
 
+from . import cells as cellsmod
+
 try:
     import fkroute as _native
 except ImportError:          # stdlib only: the native kernel is a speed-up, never a dependency
@@ -352,7 +354,7 @@ class Diagram:
             for y, x0, x1 in runs:
                 for k in grid.overlaps((x0, y, x1, y + 1)):
                     cx, cy = grid.centre(k)
-                    if (cx // 2, cy // 2) in tiles and self.fixed_owner[k] != i:
+                    if (cx // 2, cy // 2) in tiles and self.fixed_owner[k] != i:  # scan: doubled -> cell
                         self.fixed_owner[k] = i
                         self.wall[k] = False
                         self.areas[i] += grid.tiles[k]
@@ -373,7 +375,7 @@ class Diagram:
                 self.areas[i] = 0
                 continue
             sx, sy = self.points[i]
-            self.areas[i] = _prune(grid, self.owner, i, grid.cell_of(sx // 2, sy // 2))
+            self.areas[i] = _prune(grid, self.owner, i, grid.cell_of(sx // 2, sy // 2))  # scan: doubled
 
     def adapt(self, needs, iters, tol):
         """Capacity-constrained weights: ``iters`` rounds of recompute and step (a cell under its
@@ -400,11 +402,11 @@ class Diagram:
                 if last_dw[i]:
                     seen = (self.areas[i] - last_area[i]) * 256 // last_dw[i]
                     if seen > 0:
-                        rate[i] = max(8, min(4096, (rate[i] + seen) // 2))
+                        rate[i] = max(8, min(4096, (rate[i] + seen) // 2))  # scan: a rate
                     elif seen < 0:
                         rate[i] = min(4096, rate[i] * 2)
                     else:
-                        rate[i] = max(8, rate[i] // 2)
+                        rate[i] = max(8, rate[i] // 2)  # scan: a rate
                 last_dw[i] = 0
             for i in range(n):
                 if not self.static[i] and self.points[i] is not None and self.areas[i] >= needs[i] \
@@ -446,7 +448,7 @@ class Diagram:
             if self.frames[i] is not None:
                 continue
             sx, sy = self.points[i]
-            home = grid.cell_of(sx // 2, sy // 2)
+            home = grid.cell_of(sx // 2, sy // 2)  # scan: doubled -> cell
             if home is None or self.wall[home] or self.fixed_owner[home] >= 0:
                 continue
             cx, cy = grid.centre(home)
@@ -1352,7 +1354,7 @@ def surface_ground(path, flat):
     fg = terrainmod.frame_ground(t, place, size, margin=0)
     hard = (frozenset() if terrainmod._pack.landfill() else t.water) | t.other | t.entities
     cliffs = frozenset(terrainmod.to_frame(c, place, size) for c in t.cliff_tiles - hard
-                       if place.x <= c[0] < place.x + place.w and place.y <= c[1] < place.y + place.h)
+                       if cellsmod.in_box(place.box(), c))
     return Ground(fg.blocked, fg.ore, place, name, loaded=True, cliffs=cliffs)
 
 
@@ -1448,7 +1450,7 @@ def net_weights(flat, cat, spec):
                         have.append(sum(got))
                 if have:
                     rate += min(have)
-        out.append(1 if fluid else max(1, int(math.ceil(rate / per - 1e-9))))
+        out.append(1 if fluid else max(1, int(math.ceil(rate / per - 1e-9))))  # scan: a count
     return out
 
 
@@ -1561,7 +1563,7 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
             if "#" in res:
                 found = placer.patch(ground.ore, res)
             else:
-                point = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+                point = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2  # scan: a real point
                 found = placer.nearest_patch(ground.ore, res, point)
             if found is None:
                 notes.append(f"no-patch {path}: @patch({res}), but the plot holds no patch of "
@@ -1570,8 +1572,8 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
                 w, h = size
                 if at is None:
                     cx, cy = found.centroid
-                    ax = min(max(box[0], int(round(cx - w / 2))), box[2] - w)
-                    ay = min(max(box[1], int(round(cy - h / 2))), box[3] - h)
+                    ax = min(max(box[0], int(round(cx - w / 2))), box[2] - w)  # scan: centroid
+                    ay = min(max(box[1], int(round(cy - h / 2))), box[3] - h)  # scan: centroid
                     at = (ax, ay, 0)
                 frame_box = turned_box(at, size)
                 runs = pin_cell(found.tiles, frame_box, need, box, ground_blocked)
@@ -1613,7 +1615,7 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
             nets.append(TNet(name, 1, ts))
     if box is None:
         area = sum(sd.need for sd in seeds)
-        side = int(math.ceil(math.sqrt(2 * area))) + 2
+        side = int(math.ceil(math.sqrt(2 * area))) + 2  # scan: a length
         x1 = max([side] + [turned_box(sd.at, sd.size)[2] for sd in seeds if sd.at is not None])
         y1 = max([side] + [turned_box(sd.at, sd.size)[3] for sd in seeds if sd.at is not None])
         box = (0, 0, x1, y1)
