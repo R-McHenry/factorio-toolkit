@@ -567,15 +567,14 @@ class SinkTest(unittest.TestCase):
             "m/a": machine("m/a", "assembling-machine-1", {"iron-gear-wheel": 1}),
             "m/z": machine("m/z", "assembling-machine-1", {"iron-gear-wheel": 1}),
             "m/k": machine("m/k", "wooden-chest", {})})
-        ctx = SimpleNamespace(cat=CAT)
-        lines, checks = stepsmod._sinks(ctx, "mall", flat, connect(L(self.MAKERS), CAT, self.NETS))
+        lines, checks = stepsmod._sinks(CAT, "mall", flat, connect(L(self.MAKERS), CAT, self.NETS))
         self.assertEqual(lines, ["  sinks     1 of 2 makers on a net reach a sink with what they "
                                  "make; none reached: m/z (net g)"])
         self.assertEqual([str(c) for c in checks],
                          ["no-destination mall m/z: what it makes reaches none of the 1 consumer of "
                           "net g: it has nowhere to go"])
         # a net none of whose pairs connect: its UNROUTED line says it, the report line too
-        lines, checks = stepsmod._sinks(ctx, "mall", flat, connect(L(self.MAKERS.replace(
+        lines, checks = stepsmod._sinks(CAT, "mall", flat, connect(L(self.MAKERS.replace(
             "e x/i0 fast-inserter 3,1 W net=g", "")), CAT, self.NETS))
         self.assertIn("0 of 2 makers on a net reach a sink", lines[0])
         self.assertEqual(checks, [])

@@ -40,16 +40,35 @@
     untracked layouts under `games\*\out\` are in the old form and are refused until built.
   - The stock estimate reads a turned module's ports through its placement: the territory
     example's estimate went from 23 to 22 belt tiles.
-- **Steps 8 to 10 (12-11), started.** `fkcore\tolerances.py` holds the ask, oracle and judge
-  tolerances (A7, C7). The route step, the S2 check and the rate report take the build's
-  stored ask table (A3). A connection with a figure and no place on the route is graded not
-  met, and ends `connect` leaves out are findings (J1, E1). `Routed.maxflow` is gone. What
-  the code holds against the spec's judging, command and word promises, and the decisions
-  open: `C:\Users\Admin\zybo\factorio-design\assessment-20261210\JUDGE-COMMANDS-WORDS.md`.
-- **Corpus (12-11), offline:** 25 of 32 designs pass at some round as the corpus tool grades
-  (outer consumers at 99%); `bay-blubay`, `bay-purbay`, `chain-purchain`, `hourglass-24to24`,
-  `hourglass-32to16`, `hourglass-32to32` and `mod-redmod` do not. `steps.judge` on the 32
-  stored layouts: 16 complete, 16 short on interior nets the oracle does not measure.
+- **Steps 8 to 10 (12-11 and 12-12).** What the code holds against the spec and the decisions
+  taken: `C:\Users\Admin\zybo\factorio-design\assessment-20261210\JUDGE-COMMANDS-WORDS.md`.
+  - `fkcore\flow.py` is gone: the `.fkb` reader is `fkb.py`, the runner and steps are `Build`
+    methods in `script.py`, the route step is `routestep.route_factory` (data in, data out;
+    `read_design` and `write_design` beside it), the game steps are in `togame.py`, command
+    functions in `commands.py` and `design.py`.
+  - `fk build` resumes from saved steps, pastes nothing, opens no link, stays in the foreground,
+    stops only on `malformed`, and ends with a verdict line. `fk step`, `fk compile`, `--from`
+    and `--to` are removed. `fk seeds GAME NET` prints a net's route as seed lines.
+  - The judge: a failed reach mode is short; a mixed lane is a leak; boxed-in and a seed in the
+    way are design-bound only on proof; a two-lane consumer draws its figure across both lanes;
+    the rate report and hand sizing raise no findings. `steps.ends` finds every end.
+    `fkcore\tolerances.py` holds the three tolerances.
+  - Tests: 292 modules, 9 fail, all as before the stretch (`test_circuit_poles_order`,
+    `test_compact`, `test_compiled`, `test_contract`, `test_design`, `test_examples_docs`,
+    `test_fluid_route`, `test_route_orders`, `test_width2`). The golden is retaken; no layout
+    differs. `spec_status`: 105 promises, 80 tested, 25 untested (G 20, D 2, R 1, T 1, N 1).
+  - Not done: the code's "end" renamed "connection"; `SPEC.md` wording for the decisions;
+    `read_design` picks the last route layout by file time; the compile store and
+    `out\avail.json` are read outside the route core; `agent\` and `kickoff\` still name
+    removed commands and options.
+- **Corpus (12-12).** Read on the full verdict, as a measure. Stored layouts: 27 of 32
+  complete. Short: `bay-ldsbay` (one-lane plate nets ask 22.8/s of a 22.5/s lane),
+  `bay-pubay`, `chain-puchain`, `mod-redmod` (the judge rates a long-handed inserter onto a
+  belt at 2.88/s; the oracle measures 4.40 to 4.47/s; the factor is shared with the router),
+  `mod-engmod` (1.80 of 1.82/s). `hourglass-32to16` and `hourglass-32to32` need 64/s and the
+  router lays one trunk. `corpus\ROUNDS.json` has a round 5 (turbo). `mod-redmod`'s ask
+  changed, so its oracle record is stale. The rounds table in `corpus\BASELINE.md` predates
+  the two-lane judge fix.
 - Notes on the run and play code (zone 3), its duplicates and what is removable:
   `C:\Users\Admin\zybo\factorio-design\assessment-20261210\RUN-PLAY-NOTES.md`.
 - **Step 2, the basis tightened (12-10).** `fkcore\transform.py` values are always in a node,
