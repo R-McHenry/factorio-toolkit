@@ -170,7 +170,7 @@ class AdmitTest(unittest.TestCase):
         return ok, fake
 
     def test_every_end_at_95_percent_admits_and_records(self):
-        got = {f"c{j}": 0.8 * 0.95 for j in range(8)}
+        got = {f"c{j}": 0.8 * (1 - tolerances.ORACLE) for j in range(8)}
         ok, fake = self.run_admit(got)
         self.assertTrue(ok)
         rec = self.e.admitted
@@ -183,7 +183,7 @@ class AdmitTest(unittest.TestCase):
 
     def test_one_end_short_is_not_admitted_and_writes_nothing(self):
         got = {f"c{j}": 0.8 for j in range(8)}
-        got["c5"] = 0.8 * 0.94
+        got["c5"] = 0.8 * (1 - tolerances.ORACLE - 0.01)
         ok, _fake = self.run_admit(got)
         self.assertFalse(ok)
         self.assertIsNone(self.e.admitted)
@@ -253,6 +253,17 @@ class JudgeTest(unittest.TestCase):
                         continue
                     j = min(got, asked) if asked else got
                     self.assertLessEqual(abs(j - o[end]), tolerances.JUDGE * o[end] + 1e-9, end)
+
+    def test_the_judge_command_caps_the_judges_figure_at_the_ask(self):
+        """SPEC C5: ``corpus.py judge`` compares like with like: the judge's figure (what the
+        route can carry) capped at the ask before it is set against the oracle's (what the end
+        took), as the test above does."""
+        # a route that carries 1.5/s to an end asked 1/s that the oracle measured at 0.98/s
+        self.assertLess(corpus.judge_gap(1.0, 1.5, 0.98), tolerances.JUDGE)
+        self.assertAlmostEqual(corpus.judge_gap(1.0, 0.9, 1.0), 0.1)
+        self.assertAlmostEqual(corpus.judge_gap(None, 1.5, 1.0), 0.5)   # no ask: no cap
+        self.assertIsNone(corpus.judge_gap(1.0, None, 1.0))
+        self.assertIsNone(corpus.judge_gap(1.0, 1.0, None))
 
 
 class RoundsTest(unittest.TestCase):

@@ -51,7 +51,9 @@ def one(e, cat):
             if r.role != "consumer" or o is None or r.got is None:
                 continue
             seen += 1
-            gaps += abs(r.got - o) > 0.05 * max(o, 1e-9)
+            # C5 (fkcore/tolerances.py JUDGE): the judge's figure capped at the ask, as
+            # ``corpus.py judge`` compares it
+            gaps += C.judge_gap(r.asked, r.got, o) > C.JUDGE_TOL
     return {"entry": e.name, "verdict": j.verdict.line, "complete": j.verdict.complete,
             "nets": {n: [x.status, x.cls, x.why] for n, x in j.nets.items()},
             "findings": sorted({c.code for c in table.checks}),
@@ -90,7 +92,7 @@ def main(argv=None):
         print(f"{o['entry']:<22} {o['verdict']}; table against asks.json: {d} of {n} differ; "
               + ("no oracle record" if orc is None else
                  f"oracle ({'admitted' if orc['admitted'] else 'not admitted'}): "
-                 f"{orc['gaps']} of {orc['ends']} ends over 5%")
+                 f"{orc['gaps']} of {orc['ends']} ends over {C.JUDGE_TOL:.0%}")
               + (f"; {', '.join(o['findings'])}" if o["findings"] else ""))
         for net, (s, c, w) in o["nets"].items():
             if s != "complete" and show:

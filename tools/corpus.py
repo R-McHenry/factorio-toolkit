@@ -776,6 +776,16 @@ def judge_stored(e, cat):
     return judge_rows(e, flat, lay, cat)
 
 
+def judge_gap(asked, judged, oracle):
+    """C5: the judge's figure against the oracle's, as a share of the oracle's (None where either
+    has none). The judge's figure is what the route can carry and the oracle's what the end took,
+    which is at most its ask, so the judge's is capped at the ask first: like with like."""
+    if oracle is None or judged is None:
+        return None
+    j = min(judged, asked) if asked else judged
+    return abs(j - oracle) / max(oracle, 1e-9)
+
+
 def cmd_judge(es):
     from fkcore.catalog import Catalog
     cat = Catalog.load()
@@ -802,7 +812,7 @@ def cmd_judge(es):
             if role != "consumer":
                 continue
             o = got.get(end)
-            gap = None if (o is None or j is None) else abs(j - o) / max(o, 1e-9)
+            gap = judge_gap(asked, j, o)
             flag = "" if gap is None else ("GAP" if gap > JUDGE_TOL else "ok")
             n_gap += flag == "GAP"
             print(f"  {end:<16} {role:<8} {_fmt(asked):>8} judge {_fmt(j):>8} "
