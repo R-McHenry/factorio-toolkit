@@ -1,9 +1,11 @@
 """2.0.75: two sealed modules whose frames overlap are a warning (``overlap``), not a stop. Either
 module's nets may use the tiles the frames share, and what the other has laid there is in the way.
 """
+import tempfile
 import unittest
 
-from fkcore import centres, expand, fkp as fkpmod, flow, lang, route
+from fkcore import centres, expand, fkp as fkpmod, lang, route
+from fkcore import fkb as fkbmod, script as scriptmod, steps as stepsmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -50,10 +52,10 @@ class OverlapTest(unittest.TestCase):
 
     def test_it_is_a_warning_at_place(self):
         flat, lay = placed(TWO)
-        checks = flow._overlap_checks("base", flat, lay, CAT)
+        checks = stepsmod._overlap_checks("base", flat, lay, CAT)
         self.assertEqual([c.code for c in checks], ["overlap"])
         self.assertIn("pb's share 4x10 tiles at 26,10..29,19", checks[0].msg)
-        self.assertNotIn("overlap", flow.Ctx.__dataclass_fields__["stop_on"].default_factory())
+        self.assertNotIn("overlap", scriptmod.Build(tempfile.gettempdir(), resume=False).stops)
         self.assertEqual(fkpmod.invariants(lay, CAT), [])
 
     def test_both_route_through_the_shared_tiles(self):
@@ -107,7 +109,7 @@ box = Chest<provider> @(60, 15)
 net out: pa.gear -> box
 """
         flat, lay = placed(text)
-        texts = [c.msg for c in flow._overlap_checks("base", flat, lay, CAT)]
+        texts = [c.msg for c in stepsmod._overlap_checks("base", flat, lay, CAT)]
         self.assertTrue(any(t.startswith("port gear opens at 30,15, inside pb's frame")
                             for t in texts), texts)
 
@@ -131,12 +133,12 @@ class OverlapLeaveTest(unittest.TestCase):
             return real(flat, lay, cat, claims) if claims else []
         expand.frame_overlaps = hulls_apart
         try:
-            lines, checks = flow._overlap_report("base", flat, lay, CAT)
+            lines, checks = stepsmod._overlap_report("base", flat, lay, CAT)
             self.assertEqual([c.code for c in checks], ["overlap"])
             self.assertIn("its declared frame and pb's share 4x10 tiles at 26,10..29,19; their "
                           "built hulls don't yet", checks[0].msg)
             self.assertIn("`place --overlap pa+pb` when it is meant", checks[0].msg)
-            lines, checks = flow._overlap_report("base", flat, lay, CAT, {frozenset(("pa", "pb"))})
+            lines, checks = stepsmod._overlap_report("base", flat, lay, CAT, {frozenset(("pa", "pb"))})
             self.assertEqual(checks, [])
             self.assertIn("overlap by the script's leave", lines[0])
         finally:
@@ -144,7 +146,7 @@ class OverlapLeaveTest(unittest.TestCase):
 
     def test_a_named_pair_is_a_line_and_its_clashes_are_named(self):
         flat, lay = placed(TWO)
-        lines, checks = flow._overlap_report("base", flat, lay, CAT, {frozenset(("pb", "pa"))})
+        lines, checks = stepsmod._overlap_report("base", flat, lay, CAT, {frozenset(("pb", "pa"))})
         self.assertEqual(checks, [])
         self.assertIn("pa and pb overlap by the script's leave (place --overlap): 4x10 tiles at "
                       "26,10..29,19, routed by both, each in the other's way; 0 tiles where both "
@@ -152,14 +154,14 @@ class OverlapLeaveTest(unittest.TestCase):
         text = TWO.replace("c = Chest<requester, item=iron-plate, rate=1> @(6, 5)",
                            "c = Chest<requester, item=iron-plate, rate=1> @(2, 5)")
         flat, lay = placed(text)
-        _lines, checks = flow._overlap_report("base", flat, lay, CAT, {frozenset(("pa", "pb"))})
+        _lines, checks = stepsmod._overlap_report("base", flat, lay, CAT, {frozenset(("pa", "pb"))})
         self.assertEqual([c.code for c in checks], ["overlap-clash"])
         self.assertIn("pa/b/c0 and pb/c/c0 both stand on it", checks[0].msg)
         self.assertEqual(checks[0].where, "base 28,15")
 
     def test_a_pair_that_does_not_overlap_is_said(self):
         flat, lay = placed(TWO.replace("pb = PB @(26, 10)", "pb = PB @(40, 10)"))
-        lines, checks = flow._overlap_report("base", flat, lay, CAT, {frozenset(("pa", "pb")),
+        lines, checks = stepsmod._overlap_report("base", flat, lay, CAT, {frozenset(("pa", "pb")),
                                                                      frozenset(("pa", "zz"))})
         self.assertEqual(checks, [])
         self.assertEqual(sorted(lines), ["  place --overlap pa+pb: their frames do not overlap",
@@ -167,10 +169,10 @@ class OverlapLeaveTest(unittest.TestCase):
                                          "modules"])
 
     def test_the_option_wants_pairs(self):
-        self.assertEqual(flow._overlap_pairs(flow._opts(["--overlap", "a+b,c/d+e"])),
+        self.assertEqual(scriptmod._overlap_pairs(fkbmod.opts(["--overlap", "a+b,c/d+e"])),
                          {frozenset(("a", "b")), frozenset(("c/d", "e"))})
-        with self.assertRaises(flow.FlowError):
-            flow._overlap_pairs(flow._opts(["--overlap", "a"]))
+        with self.assertRaises(fkbmod.FkbError):
+            scriptmod._overlap_pairs(fkbmod.opts(["--overlap", "a"]))
 
 
 if __name__ == "__main__":

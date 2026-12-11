@@ -49,9 +49,9 @@ class StopsTest(unittest.TestCase):
     run's Mall4, 2026-10-23 23:15) doesn't go out; an upgrade adds the stops a script lacks."""
 
     def test_the_template_pastes_past_an_unrouted_net_and_stops_on_a_maker_without_a_sink(self):
-        from fkcore import flow
+        from fkcore import fkb as fkbmod
         with open(TEMPLATE, encoding="utf-8") as fh:
-            lines = flow.parse(fh.read(), TEMPLATE)
+            lines = fkbmod.parse(fh.read(), TEMPLATE)
         codes = {a.lower() for ln in lines if ln.cmd == "stop_on" for a in ln.args}
         self.assertEqual(codes, {"malformed", "no-destination", "cannot-carry",   # 3.0: no no-route,
                                  "by-hand"})                                   # and hand edits hold
@@ -82,8 +82,8 @@ class PolesTest(unittest.TestCase):
     def test_the_template_names_any_pole(self):
         with open(TEMPLATE, encoding="utf-8") as fh:
             text = fh.read()
-        from fkcore import flow
-        opts = {ln.cmd: ln.args for ln in flow.parse(text, TEMPLATE)}
+        from fkcore import fkb as fkbmod
+        opts = {ln.cmd: ln.args for ln in fkbmod.parse(text, TEMPLATE)}
         self.assertIn("any", opts["cover_power"])
         # 2.0.51: the template's world is one plot, and the plant's own pole line is in its design,
         # so floorplan has no bridge to lay; `_pole` still upgrades a run that has one
@@ -110,9 +110,9 @@ class HandsStepTest(unittest.TestCase):
     """2.0.15: an upgraded run gets the hands step, right after its route line."""
 
     def test_the_template_runs_hands_after_route(self):
-        from fkcore import flow
+        from fkcore import fkb as fkbmod
         with open(TEMPLATE, encoding="utf-8") as fh:
-            names = [ln.cmd for ln in flow.parse(fh.read(), TEMPLATE)]
+            names = [ln.cmd for ln in fkbmod.parse(fh.read(), TEMPLATE)]
         self.assertEqual(names[names.index("route") + 1], "hands")
 
     def test_an_old_script_gets_the_step(self):

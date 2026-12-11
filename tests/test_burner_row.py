@@ -6,7 +6,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import centres, connect, expand, fkp, flow, lang, rates, route
+from fkcore import centres, connect, expand, fkp, lang, rates, route
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -95,9 +96,9 @@ class LabsFromAChestTest(unittest.TestCase):
             for name, text in dict(files, **{"t.fk": src}).items():
                 with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                     fh.write(text)
-            code, ctx = flow.run(script, cat=CAT, echo=lambda _l: None)
+            code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
             self.assertEqual(code, 0, ctx.log)
-            clogs = [c.where for _s, c in ctx.checks if c.code == "CLOG"]
+            clogs = [c.where for _s, c in ctx.found if c.code == "CLOG"]
             with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
                 route_txt = fh.read()
             if hand:

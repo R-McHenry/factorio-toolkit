@@ -13,7 +13,8 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from fkcore import flow, fkp, stage  # noqa: E402
+from fkcore import fkp, stage  # noqa: E402
+from fkcore import script as scriptmod  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
@@ -49,7 +50,7 @@ def routed(src, plot, files=("cells.fk",)):
                                                 "route --only stale\n")):
             with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
         assert code == 0, ctx.log
         return ctx.layouts["t"], ctx.flats["t"]
     finally:

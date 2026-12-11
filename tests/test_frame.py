@@ -9,7 +9,8 @@ polygon, and a parent's net routes through its notch with no ``crosses-frame``; 
 ``build_spec``) see the polygon."""
 import unittest
 
-from fkcore import centres, expand, fkp as fkpmod, flow, lang, layout, route
+from fkcore import centres, expand, fkp as fkpmod, lang, layout, route
+from fkcore import steps as stepsmod
 from fkcore.catalog import Catalog
 from fkcore.compose import turn_cell
 from fkcore.transform import Transform
@@ -304,7 +305,7 @@ module Box size 8x6 {
                                            "c = Chest<provider, limit=100> @(30, 14)\nbx = Box @(8, 8)"))
         pairs = expand.frame_overlaps(flat, lay, CAT)
         self.assertEqual(pairs, [("bx", "ell", (8, 8, 15, 13), 32)])       # first and last cells
-        checks = flow._overlap_checks("t", flat, lay, CAT)
+        checks = stepsmod._overlap_checks("t", flat, lay, CAT)
         self.assertIn("share 32 tiles in 8x6 at 8,8..15,13", checks[0].msg)
 
     def test_explain_prints_the_frame_as_rows(self):

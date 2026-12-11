@@ -32,7 +32,7 @@ import subprocess
 import sys
 import time
 
-from . import flow, route
+from . import route, script
 
 __all__ = ["Watch", "start", "wait", "request_stop", "state", "status_lines", "running", "alive",
            "stopped_fresh",
@@ -175,22 +175,22 @@ class Watch:
         return os.path.exists(_path(self.root, STOP))
 
     def before(self, ln, label):
-        """A step is about to run (``flow._one``). Raises ``flow.StopRequest`` when a stop was
+        """A step is about to run (``Build.step``). Raises ``script.StopRequest`` when a stop was
         asked for."""
         if self.stop_asked():
-            raise flow.StopRequest(f"before {ln.cmd}, step {label.strip()}")
+            raise script.StopRequest(f"before {ln.cmd}, step {label.strip()}")
         self.st.update(step=ln.cmd, at=label.strip(), net=None, step_began=self._clock())
         _write_state(self.root, self.st)
 
     def after(self, ln, label, summary, took):
         """A step ended; ``summary`` is its line."""
         self.st["steps"] += 1
-        self._say(f"step {summary.strip()}" + (f"  [{took:.1f} s]" if took < flow.SLOW_STEP
+        self._say(f"step {summary.strip()}" + (f"  [{took:.1f} s]" if took < script.SLOW_STEP
                                                 and took >= 0.05 else ""))
 
     def echo(self, line):
         """The build's echo: the line goes on; a line of the router reaching a net is a progress
-        line too, and a stop asked for is taken there (``flow.StopRequest``)."""
+        line too, and a stop asked for is taken there (``script.StopRequest``)."""
         self._echo(line)
         m = _NET.match(line)
         if m is None:
@@ -200,7 +200,7 @@ class Watch:
         self._say(f"net  {self.st['net']}")
         _write_state(self.root, self.st)
         if self.stop_asked():
-            raise flow.StopRequest(f"between nets ({m.group(1)}: {m.group(2)})")
+            raise script.StopRequest(f"between nets ({m.group(1)}: {m.group(2)})")
 
 
 # -- the commands ---------------------------------------------------------------------------------
@@ -214,7 +214,7 @@ def stopped_fresh(root):
     if not st or "--fresh" not in str(st.get("label", "")).split():
         return False
     if st.get("state") == "done":
-        return st.get("exit") == 3                       # flow.STOPPED
+        return st.get("exit") == 3                       # script.STOPPED
     return not (st.get("pid") and alive(st["pid"]))
 
 

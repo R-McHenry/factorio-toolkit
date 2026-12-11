@@ -17,7 +17,8 @@ import unittest
 from types import SimpleNamespace
 from unittest import mock
 
-from fkcore import cover, flow, lang, route
+from fkcore import cover, lang, route
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import LEVEL_NETS, elaborate
 
@@ -129,8 +130,8 @@ class LevelLinesTest(unittest.TestCase):
             return fh.read()
 
     def build(self):
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         return self.read("out/route.txt"), self.read("out/report_checks.txt"), ctx
 
@@ -144,13 +145,13 @@ class LevelLinesTest(unittest.TestCase):
         self.assertTrue(any(l.startswith("level     the top level: 2 nets searched, 0 failed, ")
                             for l in levels), levels)
         self.assertNotIn("flat", rep)
-        self.assertEqual([c for _s, c in ctx.checks if c.code == "flat"], [])
+        self.assertEqual([c for _s, c in ctx.found if c.code == "flat"], [])
 
     def test_a_slow_level_is_flat_in_the_report(self):
         with mock.patch.object(route, "LEVEL_SECONDS", 0.0):
             rt, rep, ctx = self.build()
         self.assertIn("; flat: over 60 nets or 0 s", rt)
-        flat = [c for _s, c in ctx.checks if c.code == "flat"]
+        flat = [c for _s, c in ctx.found if c.code == "flat"]
         self.assertEqual(sorted(c.where for c in flat), ["t a", "t top level"])
         self.assertIn("Gears routes 2 nets at one level in 0 s (16x8 frame; the limit is 60 nets "
                       "or 0 s a level): seal a sub-unit", next(c.msg for c in flat

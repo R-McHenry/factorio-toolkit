@@ -11,7 +11,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, fkp, steps
+from fkcore import fkp, steps
+from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore import surface as surfacemod
 from fkcore.catalog import Catalog
 
@@ -19,7 +20,7 @@ CAT = Catalog.load()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EX = os.path.join(ROOT, "agent", "docs", "examples")
 
-#: the build the step functions are driven through below, as a script (what flow.run runs)
+#: the build the step functions are driven through below, as a script (what scriptmod.run_fkb runs)
 SCRIPT = """read_surface    nauvis
 read_terrain    none
 elaborate
@@ -99,8 +100,8 @@ class StepsAreFunctions(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.b, True)
 
     def test_the_step_functions_lay_what_the_build_lays(self):
-        code, _ctx = flow.run(os.path.join(self.a, "nauvis.build.fkb"), cat=CAT,
-                              echo=lambda _l: None)
+        code, _ctx = scriptmod.run_fkb(os.path.join(self.a, "nauvis.build.fkb"), cat=CAT,
+                              echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0)
         by_steps(self.b)
         for name in ("smelting.fkp", "nauvis.fkp"):
@@ -110,7 +111,7 @@ class StepsAreFunctions(unittest.TestCase):
                 self.assertEqual(fh.read(), want, name)
 
     def test_the_build_prints_what_the_functions_return(self):
-        flow.run(os.path.join(self.a, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+        scriptmod.run_fkb(os.path.join(self.a, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
         got = by_steps(self.b, write=False)
         for step in ("elaborate", "size", "place", "tier", "cover_robots", "cover_power",
                      "floorplan"):
@@ -280,7 +281,7 @@ class FindingsAreData(unittest.TestCase):
             steps.cover_power(lays, net.flats, CAT, pole="iron-chest")
         with self.assertRaises(steps.StepError):
             steps.cover_robots(lays, net.flats, CAT, trim="sometimes")
-        self.assertIs(flow.FlowError, steps.StepError)
+        self.assertIs(fkbmod.FkbError, steps.StepError)
 
 
 class _Asks(unittest.TestCase):
@@ -387,9 +388,9 @@ class AskTable(_Asks):
         fkb = os.path.join(d, "nauvis.build.fkb")
         with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(SCRIPT.replace("size\n", "size\nasks\n"))
-        code, ctx = flow.run(fkb, None, None, CAT, echo=lambda s: None)
+        code, ctx = scriptmod.run_fkb(fkb, CAT, echo=lambda s: None, resume=False)
         self.assertEqual(code, 0)
-        t = ctx.asks["smelting"]
+        t = ctx.tables["smelting"]
         flat = ctx.flats["smelting"]
         self.shape(flat, t)
         self.assertEqual([(r.net, r.end, r.rate) for r in t.rows],

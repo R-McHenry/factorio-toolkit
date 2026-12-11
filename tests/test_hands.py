@@ -13,7 +13,8 @@ import os
 import tempfile
 import unittest
 
-from fkcore import avail, flow, hands, supply
+from fkcore import avail, hands, supply
+from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.connect import REACH
 
@@ -129,8 +130,8 @@ class Codebase:
     def run(self, mode=None, to=None):
         if mode is not None:
             self.write("small.build.fkb", SCRIPT.format(mode=mode))
-        return flow.run(os.path.join(self.dir, "small.build.fkb"), None, to, CAT,
-                        echo=lambda _l: None)
+        return scriptmod.run_fkb(os.path.join(self.dir, "small.build.fkb"), CAT, to=to,
+                                 echo=lambda _l: None, resume=False)
 
     def text(self, step):
         with open(os.path.join(self.dir, "out", f"{step}.txt"), encoding="utf-8") as fh:
@@ -287,14 +288,14 @@ class ResearchReadTest(unittest.TestCase):
         self.assertIn("research not known:", txt)
         self.assertRegex(txt, r"keep the rung they have there \([1-9]\d* the flow would have "
                               r"changed\)")
-        self.assertFalse([c for _s, c in ctx.checks if c.code == "research-unknown"])
+        self.assertFalse([c for _s, c in ctx.found if c.code == "research-unknown"])
 
     def test_without_a_read_or_a_committed_layout_the_flow_rung_is_said(self):
         code = Codebase(self, GEARS.format(extra=""))
         self.unread(code)
         _c, ctx = code.run()
         self.assertIn("fast-inserter", hands_in(ctx.layouts["gear"]))     # the source's own ask
-        said = [c.msg for _s, c in ctx.checks if c.code == "research-unknown"]
+        said = [c.msg for _s, c in ctx.found if c.code == "research-unknown"]
         self.assertEqual(len(said), 1, said)
         self.assertIn("research not known (no out/avail.json)", said[0])
         self.assertIn("fast-inserter", said[0])
@@ -329,14 +330,14 @@ class ArgsTest(unittest.TestCase):
         code = Codebase(self, SMELT.format(extra=""), KIT)
         code.write("small.build.fkb",
                    SCRIPT.format(mode="minimize --allow inserter,long-handed-inserter"))
-        with self.assertRaises(flow.FlowError) as got:
+        with self.assertRaises(fkbmod.FkbError) as got:
             code.run()
         self.assertIn("not a short hand", str(got.exception))
 
     def test_a_bad_mode_is_a_script_error(self):
         code = Codebase(self, SMELT.format(extra=""), KIT)
         code.write("small.build.fkb", SCRIPT.format(mode="faster"))
-        with self.assertRaises(flow.FlowError):
+        with self.assertRaises(fkbmod.FkbError):
             code.run()
 
 

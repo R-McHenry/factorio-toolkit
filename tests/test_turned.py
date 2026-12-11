@@ -299,17 +299,17 @@ class TurnedTest(unittest.TestCase):
 
     def test_the_diff_says_turned(self):
         from types import SimpleNamespace
-        from fkcore import flow
+        from fkcore import togame as togamemod
         rep = self.sense_old_block()
         ctx = SimpleNamespace(surface=SimpleNamespace(name="nauvis", free=False))
-        check = flow._turned(ctx, rep)
+        check = togamemod._turned(ctx, rep)
         self.assertEqual(check.code, "re-laid")
         self.assertTrue(check.msg.startswith(
             "43 inserter, transport-belt, underground-belt stand on their design tiles facing "
             "another way or as the other underground end, so their lines stop there (south/iore/"
             "outb0 (faces 12, designed 4), "), check.msg)
         self.assertIn("the apply lays them fresh as designed", check.msg)
-        self.assertIsNone(flow._turned(ctx, SimpleNamespace(verdicts=[])))
+        self.assertIsNone(togamemod._turned(ctx, SimpleNamespace(verdicts=[])))
 
 
 if __name__ == "__main__":

@@ -113,10 +113,10 @@ class LookTest(unittest.TestCase):
         # 2.0.4 (the second lead run, 2026-10-22): a paste from stale checkpoints wrote red.fkp
         # with the old recipe, and the look, which judges against the .fkp, said OK
         import json
-        from fkcore import flow
+        from fkcore import script as scriptmod
         _r, lk = self.run_look()
         self.assertFalse([n for n in lk.notes if "since" in n])     # no build has said: quiet
-        files = flow._source_files(self.dir)
+        files = scriptmod._source_files(self.dir)
         os.makedirs(os.path.join(self.dir, "out"), exist_ok=True)
         with open(os.path.join(self.dir, "out", "layout-source.json"), "w") as fh:
             json.dump({"files": dict(files, **{"gears.fk": "0" * 40})}, fh)

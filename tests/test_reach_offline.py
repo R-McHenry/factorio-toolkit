@@ -11,7 +11,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import compose, flow, robots, terrain
+from fkcore import compose, robots, terrain
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from tests.test_terrain_flow import IRON, SCRIPT, SURFACE, fixture
 
@@ -88,8 +89,8 @@ class ReachFlowTest(unittest.TestCase):
         for name, text in (("t.surface", SURFACE), ("t.build.fkb", script), ("iron.fk", IRON)):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        _code, ctx = flow.run(os.path.join(self.dir, "t.build.fkb"), cat=CAT,
-                              echo=lambda _l: None)
+        _code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT,
+                              echo=lambda _l: None, resume=False)
         return ctx
 
     def read(self, name):
@@ -98,9 +99,9 @@ class ReachFlowTest(unittest.TestCase):
 
     def test_floorplan_names_the_rows_past_every_roboport(self):
         ctx = self.build([["roboport", 0, 0, 25, 55, True]])
-        codes = {(s, c.code) for s, c in ctx.checks}
+        codes = {(s, c.code) for s, c in ctx.found}
         self.assertIn(("floorplan", "out-of-reach"), codes)
-        far = [c for s, c in ctx.checks if c.code == "out-of-reach"][0]
+        far = [c for s, c in ctx.found if c.code == "out-of-reach"][0]
         self.assertIn("nauvis iron", far.where)
         self.assertIn("iron/out/c0 (passive-provider-chest 72,46)", far.msg)  # past x 55
         self.assertIn("robots (offline, the roboports read-terrain --entities found at tick 7)",
@@ -109,12 +110,12 @@ class ReachFlowTest(unittest.TestCase):
 
     def test_every_row_in_reach_says_so_and_checks_nothing(self):
         ctx = self.build([["roboport", 40, 40, 25, 55, True]])
-        self.assertNotIn("out-of-reach", {c.code for _s, c in ctx.checks})
+        self.assertNotIn("out-of-reach", {c.code for _s, c in ctx.found})
         self.assertRegex(self.read("floorplan.txt"), r"iron: (\d+)/\1 in a construction area")
 
     def test_without_a_roboport_read_floorplan_judges_as_before(self):
         ctx = self.build(None)
-        self.assertNotIn("out-of-reach", {c.code for _s, c in ctx.checks})
+        self.assertNotIn("out-of-reach", {c.code for _s, c in ctx.found})
         self.assertIn("robots: no roboport outside the plots", self.read("floorplan.txt"))
 
     def test_read_terrain_reach_blocks_the_ground_past_every_roboport(self):
@@ -130,7 +131,7 @@ class ReachFlowTest(unittest.TestCase):
     def test_reach_without_roboports_read_blocks_nothing_and_says_so(self):
         script = SCRIPT.replace("read_terrain    map", "read_terrain    map --reach")
         ctx = self.build(None, script)
-        self.assertIn(("read_terrain", "no-terrain"), {(s, c.code) for s, c in ctx.checks})
+        self.assertIn(("read_terrain", "no-terrain"), {(s, c.code) for s, c in ctx.found})
 
 
 

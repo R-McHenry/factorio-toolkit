@@ -14,7 +14,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import compiled, design, expand, flow, fkp, steps
+from fkcore import compiled, design, expand, fkp, steps
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
@@ -59,8 +60,8 @@ class CompiledTest(unittest.TestCase):
             return fh.read()
 
     def build(self, extra=None):
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, extra=extra)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, extra=extra, resume=False)
         self.assertEqual(code, 0, ctx.log)
         return self.read("out/route.txt"), self.read("out/report_checks.txt")
 
@@ -210,10 +211,12 @@ class CompiledTest(unittest.TestCase):
 
     def test_fk_compile_then_the_first_world_build_routes_no_inside(self):
         from fkcore.__main__ import main
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            code = main(["compile", os.path.join(self.dir, "nauvis.build.fkb"), "Gears"])
+        code, _b = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                                     echo=lambda _l: None, extra=["route --compile Gears"],
+                                     resume=False)
         self.assertEqual(code, 0)
+        # the build ends with the step that compiles: nothing is laid, no layout written
+        self.assertIn("not run: the build ended at line", self.read("out/write_layout.txt"))
         text = self.read("out/route.txt")
         self.assertIn("t: compile a: 2 nets routed and stored (Gears ", text)
         self.assertIn("t: compile b: the same inside as a", text)
@@ -225,9 +228,8 @@ class CompiledTest(unittest.TestCase):
         self.assertIn("6 nets: 6 connected", checks)
         self.assertEqual(len(self.entries()), 1)
         _again, _ = self.build()
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            main(["compile", os.path.join(self.dir, "nauvis.build.fkb"), "Gears"])
+        scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                          echo=lambda _l: None, extra=["route --compile Gears"], resume=False)
         self.assertIn("t: compile a: already compiled (Gears ", self.read("out/route.txt"))
         # fk status: the store beside the nets
         out = io.StringIO()
@@ -246,12 +248,12 @@ class CompiledTest(unittest.TestCase):
                 shutil.copy(os.path.join(self.dir, f), d)
         with open(os.path.join(ws, "t.fk"), "w", encoding="utf-8") as fh:
             fh.write(WORLD.replace("b = Gears @(6, 20)", "b = Gears @(30, 30)"))
-        code, _ctx = flow.run(os.path.join(ws, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+        code, _ctx = scriptmod.run_fkb(os.path.join(ws, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0)
         self.assertTrue(os.path.isdir(os.path.join(ws, "out", "compiled", "Gears")))
         shutil.copy(os.path.join(self.dir, "t.fk"), game)
-        code, _ctx = flow.run(os.path.join(game, "nauvis.build.fkb"), cat=CAT,
-                              echo=lambda _l: None, extra=["route --only stale --reuse-lab"])
+        code, _ctx = scriptmod.run_fkb(os.path.join(game, "nauvis.build.fkb"), cat=CAT,
+                              echo=lambda _l: None, extra=["route --only stale --reuse-lab"], resume=False)
         self.assertEqual(code, 0)
         with open(os.path.join(game, "out", "route.txt"), encoding="utf-8") as fh:
             text = fh.read()

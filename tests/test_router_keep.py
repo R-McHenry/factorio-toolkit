@@ -16,7 +16,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, fkp
+from fkcore import fkp
+from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -54,8 +55,8 @@ class _Game(unittest.TestCase):
     def build(self, src=None, fresh=False, extra=None):
         if src is not None:
             self.write("t.fk", src)
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, fresh=fresh, extra=extra)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, fresh=fresh, extra=extra, resume=False)
         if code != 0:
             last = ctx.log[-1].split()[1] if ctx.log else ""
             path = os.path.join(self.dir, "out", f"{last}.txt")
@@ -288,8 +289,8 @@ class KeepStandingTest(_Game):
     def test_a_bad_word_is_refused(self):
         self.script("--keep everything")
         self.write("t.fk", two())
-        with self.assertRaises(flow.FlowError):
-            flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+        with self.assertRaises(fkbmod.FkbError):
+            scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
 
 
 

@@ -697,7 +697,7 @@ def _script(folder):
 def build_folder(folder, cat, to=None):
     """One silent build of a game codebase in ``folder`` (a stage's folder), up to the step
     ``to``: its ``.fkb`` read into calls and run as a script (``fkcore.script``), with no game
-    (the game lines say they are left out, and no link is opened). -> (exit code, Ctx)."""
+    (the game lines say they are left out, and no link is opened). -> (exit code, the ``Build``)."""
     from . import script as scriptmod
     with _no_link():
         return scriptmod.run_fkb(_script(folder), cat, echo=lambda _line: None, game=False,
@@ -707,10 +707,10 @@ def build_folder(folder, cat, to=None):
 def _design_end(folder):
     """The last step a stage's check runs, as ``--to`` names it: ``report_checks``, else the
     step before the first that reads a game or writes the layout."""
-    from . import flow
+    from . import fkb
     script = _script(folder)
     with open(script, encoding="utf-8") as fh:
-        names = [ln.cmd for ln in flow.parse(fh.read(), script)]
+        names = [ln.cmd for ln in fkb.parse(fh.read(), script)]
     game_steps = [i for i, n in enumerate(names) if n in ("diff", "apply", "write_layout")]
     last = names.index("report_checks") if "report_checks" in names else \
         (game_steps[0] - 1 if game_steps else len(names) - 1)
@@ -768,7 +768,7 @@ def staged(p, only=None, out=None):
             one.code, one.error = 2, f"{type(exc).__name__}: {exc}"
             got.append(one)
             continue
-        one.layouts, one.surface_layout, one.checks = dict(ctx.layouts), ctx.surface_lay, ctx.checks
+        one.layouts, one.surface_layout, one.checks = dict(ctx.layouts), ctx.surface_lay, ctx.found
         plan = os.path.join(path, OUT, "floorplan")
         if ctx.composed is not None and os.path.isdir(plan):
             one.layout = plan
@@ -800,21 +800,21 @@ def cmd_build(p, a, out):
 
 def measure_folder(folder, cat):
     """measure_flats of a game codebase's source: its build script's source steps, up to size."""
-    from . import flow
+    from . import fkb
     from . import surface as surfacemod
     try:
         script = _script(folder)
         with open(script, encoding="utf-8") as fh:
-            names = [ln.cmd for ln in flow.parse(fh.read(), script)]
+            names = [ln.cmd for ln in fkb.parse(fh.read(), script)]
         to = "size" if "size" in names else "elaborate"
         _code, ctx = build_folder(folder, cat, to)
-    except (StageError, flow.FlowError, surfacemod.SurfaceError, OSError, ValueError) as exc:
+    except (StageError, fkb.FkbError, surfacemod.SurfaceError, OSError, ValueError) as exc:
         return {"plates": 0.0, "spm": {}, "made": {}, "errors": [str(exc)]}
     except Exception as exc:              # noqa: BLE001 - a measure is a report, never a crash
         return {"plates": 0.0, "spm": {}, "made": {}, "errors": [f"{type(exc).__name__}: {exc}"]}
     got = measure_flats(ctx.flats)
     got["errors"] = [f"{c.where}: {c.msg}".replace(os.path.join(folder, ""), "")
-                     for _s, c in ctx.checks if c.code == "malformed"] + got["errors"]
+                     for _s, c in ctx.found if c.code == "malformed"] + got["errors"]
     return got
 
 
@@ -1303,7 +1303,7 @@ def cmd_check(p, a, out):
         out(f"  the build stopped: {type(exc).__name__}: {exc}")
         return 1
     codes = {}
-    for _step, c in ctx.checks:
+    for _step, c in ctx.found:
         codes[c.code] = codes.get(c.code, 0) + 1
     stopped = None
     if code:
@@ -1314,7 +1314,7 @@ def cmd_check(p, a, out):
         + f" (stages\\{st.n}\\out\\report_checks.txt)")
     # 2.0.76: the loud advice (CLOG, SHARED_SINK, SUSHI_LIMIT) is shown too; hidden, the runs
     # built shared belts that jammed with the warning only in report_checks.txt
-    shown = [(s, c) for s, c in ctx.checks if c.code not in ADVICE or c.code.isupper()]
+    shown = [(s, c) for s, c in ctx.found if c.code not in ADVICE or c.code.isupper()]
     for s, c in shown[:12]:
         out(f"    {s:<13} {c}")
     if len(shown) > 12:

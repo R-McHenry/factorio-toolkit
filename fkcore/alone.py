@@ -50,7 +50,7 @@ import re
 import shutil
 from dataclasses import dataclass, field
 
-from . import flow, link, measure, rates
+from . import link, measure, rates, script
 from . import surface as surfacemod
 
 __all__ = ["AloneError", "Built", "DEFAULTS", "SCRIPT", "SLOT", "PAD", "workspace", "slots",
@@ -440,8 +440,9 @@ def build(r, game, name, src=None, size=None, cat=None, extra=None, keep=False,
     steps = []
     # PLAN-3.0 §4: a sealed module routed here is compiled into the game folder's store, so the
     # world build (and the next build alone) lays it from there
-    code, ctx = flow.run(os.path.join(ws, f"{surface}.build.fkb"), cat=cat, echo=steps.append,
-                         link=r, extra=extra, compiled=compiled_store(game))
+    code, ctx = script.run_fkb(os.path.join(ws, f"{surface}.build.fkb"), cat=cat,
+                               echo=steps.append, link=r, extra=extra,
+                               compiled=compiled_store(game), game=True)
     got.code, got.ctx = code, ctx
     if any(re.search(r"\]\s+apply\b", s) for s in steps):
         # 3.1: the slot is a placement of the game's (fkcore.placements): fk look NAME, fk diff
@@ -455,7 +456,7 @@ def build(r, game, name, src=None, size=None, cat=None, extra=None, keep=False,
     # and nothing else here says so (the lab's first Mall1 had no roboport: every capped maker
     # stopped after 3 crafts)
     from . import robots
-    said = getattr(ctx, "checks", None)
+    said = getattr(ctx, "found", None)
     dead = [c for _step, c in (said if isinstance(said, list) else [])
             if c.code == robots.OUT_OF_RANGE]
     if dead:
@@ -495,8 +496,8 @@ def layout(game, name, surface=LAB, cat=None):
     if name not in slots(game, surface) or not os.path.exists(os.path.join(ws, f"{surface}.build.fkb")):
         raise AloneError(f"{name}: not built alone on {surface} yet (fk alone {name} --surface "
                          f"{surface})")
-    code, ctx = flow.run(os.path.join(ws, f"{surface}.build.fkb"), to="report_checks", cat=cat,
-                         echo=lambda _l: None, compiled=compiled_store(game))
+    code, ctx = script.run_fkb(os.path.join(ws, f"{surface}.build.fkb"), to="report_checks",
+                               cat=cat, echo=lambda _l: None, compiled=compiled_store(game))
     if code != 0 or ctx.composed is None:
         raise AloneError(f"{name}: its design didn't lay out again (out\\*.txt in {ws})")
     return ctx

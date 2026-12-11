@@ -19,7 +19,8 @@ import tempfile
 import types
 import unittest
 
-from fkcore import centres, design, fkp, flow, route, steps
+from fkcore import centres, design, fkp, route, steps
+from fkcore import routestep
 from fkcore.catalog import Catalog
 from tests.test_route import PLATES, build, committed, connected, standing
 
@@ -83,16 +84,14 @@ class FreshSeedTest(unittest.TestCase):
         out = tempfile.mkdtemp(prefix="fkfreshseed-")
         self.addCleanup(shutil.rmtree, out, True)
         texts = ["transport-belt 1,1 N", "transport-belt 1,0 N"]
-        ctx = types.SimpleNamespace(out=out, fresh=False)
-        self.assertIn("seeded with 2 pieces", flow._seed(ctx, "t", "n", texts, "seed"))
+        self.assertIn("seeded with 2 pieces", routestep._seed(out, "t", "n", texts, "seed"))
         path = design.net_path(out, "t", "n")
         # the route step lays it: the file says routed, its seed line stands
         rec = design.read_net(path)
         design.write_net(out, "t", "n", "routed", rec["ents"], "", seed=rec["seed"], stamp=True)
-        self.assertIn("its seed stands", flow._seed(ctx, "t", "n", texts, "seed"))
+        self.assertIn("its seed stands", routestep._seed(out, "t", "n", texts, "seed"))
         self.assertEqual(design.read_net(path)["status"], "routed")
-        ctx.fresh = True
-        flow._seed(ctx, "t", "n", texts, "seed")
+        routestep._seed(out, "t", "n", texts, "seed", fresh=True)
         self.assertEqual(design.read_net(path)["status"], "seeded")
 
 

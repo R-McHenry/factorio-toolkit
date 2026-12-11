@@ -4,14 +4,15 @@ says what a ``Build`` is and what each call takes.
 
     python -m fkcore.default_build GAME_FOLDER
 
-``kickoff/template/game/nauvis.build.fkb`` is the same build as a ``.fkb`` file; a test holds
-the two equal (``fkcore.script.calls``).
+The build reads source files and writes layouts (SPEC B2): ``fk diff`` and ``fk apply`` hold
+the layout it wrote against a game.
 """
 from fkcore import script
 
-#: the findings that stop the build: malformed data; a maker whose product reaches no sink; a
-#: machine on a net whose items it takes none of; a paste over something changed by hand
-STOP_ON = ("malformed", "no-destination", "cannot-carry", "by-hand")
+#: the findings that stop the build (SPEC J6): source that does not parse or elaborate, and a
+#: layout the writer refuses. Every other finding is reported and the build goes on; a script
+#: of your own names more codes here
+STOP_ON = ("malformed",)
 
 
 def build(b):
@@ -35,15 +36,12 @@ def build(b):
     b.stock("after_cover")
     b.floorplan()                         # the plots composed: one owner of every tile
     b.checks()                            # steps.DEFAULT_CHECKS, and what b.find added
-    b.diff(scope="stale")                 # what stands in the game, against the design
-    b.report_bom(stock="live")            # still to build, against the network's stock
     b.write_layout()                      # the .fkp files: the design the next build keeps to
-    b.apply(scope="stale")                # the paste
     b.stop_on(*STOP_ON)
     b.report_rates(later=True)            # again, routed: the lanes and inserters as laid
 
 
 if __name__ == "__main__":
     import sys
-    code, _ctx = script.run(build, sys.argv[1], name="default_build.py", stop_on=STOP_ON)
+    code, _b = script.run(build, sys.argv[1], name="default_build.py", stop_on=STOP_ON)
     sys.exit(code)

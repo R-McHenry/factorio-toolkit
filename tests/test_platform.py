@@ -12,7 +12,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, fkp, platform, sim
+from fkcore import fkp, platform, sim
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.platform import Row
 from tests.test_sim import FakeSim
@@ -145,8 +146,8 @@ class ReportTest(unittest.TestCase):
                                      "report_checks\nwrite_layout\n")):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        code, self.ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                                  echo=lambda _l: None)
+        code, self.ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                                  echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, self.ctx.log)
         with open(os.path.join(self.dir, "out", "report_checks.txt"), encoding="utf-8") as fh:
             self.report = fh.read()

@@ -189,6 +189,22 @@ def read_net(path):
         mtime = os.path.getmtime(path)
     except OSError:
         return None
+    return parse_net(text, path, mtime)
+
+
+def record(factory, net, status, ents=(), why="", took=None, key=None, seed=(), stamp=False,
+           sum=None, pin=None, rides=(), ladder=None, used=None, accepted=None, asked=None):
+    """The record ``read_net`` gives of the file ``write_net`` writes with these arguments,
+    worked without a file (``mtime`` None)."""
+    ents = list(ents)
+    if stamp:
+        sum = carriers_sum(ents)
+    return parse_net(net_text(factory, net, status, ents, why, took, key, seed, sum, pin, rides,
+                              ladder or "", used, accepted, asked))
+
+
+def parse_net(text, path="<net>", mtime=None):
+    """A net file's text as its record (``read_net``), or None when it does not read."""
     rec = {"net": None, "status": None, "why": "", "took": None, "key": None, "seed": None,
            "sum": None, "pin": None, "rides": None, "ladder": "", "used": "", "accepted": "",
            "asked": None, "mtime": mtime}
@@ -557,3 +573,150 @@ def set_status(out, factory, net, status, why=""):
                     ladder=rec["ladder"], used=rec["used"] if ents else None)
     _write(path, text)
     return text
+
+
+# -- the commands (SPEC B7): fk status, hold, unhold, unroute, seed, seeds -------------------------
+class DesignError(Exception):
+    """A design command cannot do what it was asked: no net files, no such net, no pieces."""
+
+
+@dataclasses.dataclass
+class Status:
+    """What ``fk status GAME [NET]`` reads. ``build``: the lines of the build that runs or
+    ran there. ``factories``: {factory: {net: record}} (with ``net``, the factories that have
+    it). ``now``: {factory: what its route step is doing}. ``net``: the net asked for.
+    ``compiled``: the compile store's lines (no ``net``)."""
+    game: str
+    net: str | None = None
+    build: list = dataclasses.field(default_factory=list)
+    factories: dict = dataclasses.field(default_factory=dict)
+    now: dict = dataclasses.field(default_factory=dict)
+    compiled: list = dataclasses.field(default_factory=list)
+
+    def lines(self):
+        out = os.path.join(self.game, "out")
+        got = list(self.build)
+        for f in self.factories:
+            got += status_lines(out, f, self.net)
+        return got + list(self.compiled)
+
+
+@dataclasses.dataclass
+class Marked:
+    """What a design command changed: ``rows`` [(factory, net, the status its file has now,
+    its carriers)], and ``word``, the command."""
+    word: str
+    rows: list = dataclasses.field(default_factory=list)
+
+    _SAID = {"hold": "; its route stands as it is in every build until fk unhold",
+             "unhold": "; the next build judges its route as any other",
+             "unroute": "; the next build routes it again"}
+
+    def lines(self):
+        if self.word == "seed":
+            return [f"{f} net {net}: seeded with {n} carriers; the next build lays the rest "
+                    "of it through them" for f, net, _status, n in self.rows]
+        return [f"{f} net {net}: {status}{self._SAID[self.word]}"
+                for f, net, status, _n in self.rows]
+
+
+def _out(game):
+    out = os.path.join(game, "out")
+    got = factories(out)
+    if not got:
+        raise DesignError(f"no net files under {os.path.join(out, 'design')}: no route step "
+                          "has run here yet")
+    return out, got
+
+
+def _where(game, net):
+    out, every = _out(game)
+    where = [f for f in every if net in read_all(out, f)]
+    if not where:
+        raise DesignError(f"no net file for {net} (fk status {game} lists them)")
+    return out, where
+
+
+def status(game, net=None) -> Status:
+    """``fk status GAME [NET]``: the nets as the route step left them, read even while a build
+    runs. ``DesignError`` when no route step has run there and no build was started."""
+    from . import background
+    from . import compiled as compiledmod
+    got = Status(game, net)
+    if net is None:
+        got.build = background.status_lines(game)
+    out = os.path.join(game, "out")
+    every = factories(out)
+    if not every and not got.build:
+        _out(game)
+    for f in every:
+        recs = read_all(out, f)
+        if net is None or net in recs:
+            got.factories[f] = recs
+            got.now[f] = read_now(out, f)
+    if net is None and every:
+        got.compiled = compiledmod.status_lines(out)
+    return got
+
+
+def _mark(game, net, word, new, why=""):
+    out, where = _where(game, net)
+    got = Marked(word)
+    for f in where:
+        set_status(out, f, net, new, why)
+        got.rows.append((f, net, new, len(read_all(out, f)[net]["ents"])))
+    return got
+
+
+def hold(game, net) -> Marked:
+    """``fk hold GAME NET``: the net's route stands as it is in every build (SPEC S5); a hold
+    written while a build runs is taken when the router reaches the net."""
+    return _mark(game, net, "hold", "held")
+
+
+def unhold(game, net) -> Marked:
+    """``fk unhold GAME NET``: the router judges the held net's route again."""
+    return _mark(game, net, "unhold", "routed")
+
+
+def unroute(game, net) -> Marked:
+    """``fk unroute GAME NET``: the net's route is discarded; the next build lays it again
+    (SPEC S4)."""
+    return _mark(game, net, "unroute", "unrouted", UNROUTED_BY_YOU + " (fk unroute)")
+
+
+def seed_net(game, net, texts=()) -> Marked:
+    """``fk seed GAME NET [PIECE ...]``: ``texts`` (``'splitter 11,30 S'``, as a net file
+    writes its carriers) stand and the next build lays the rest of the net through them; with
+    no pieces, the carriers its file has (SPEC S4). ``DesignError`` for a piece that does not
+    read, or a net with no carriers and no pieces."""
+    out, every = _out(game)
+    where = [f for f in every if net in read_all(out, f)]
+    if texts and not where and len(every) == 1:
+        where = every
+    if not where:
+        raise DesignError(f"no net file for {net} (fk status {game} lists them)")
+    ents = None
+    if texts:
+        try:
+            ents = pieces(list(texts))
+        except ValueError as exc:
+            raise DesignError("a piece is 'NAME X,Y DIR [ug=in|out]', as a net file writes "
+                              f"its carriers: {exc}") from None
+    got = Marked("seed")
+    for f in where:
+        if seed(out, f, net, ents) is None:
+            raise DesignError(f"{f} net {net} has no carriers to keep: give the pieces "
+                              "(fk seed NET 'splitter 11,30 S')")
+        rec = read_all(out, f)[net]
+        got.rows.append((f, net, rec["status"],
+                         len(ents) if ents is not None else len(rec["ents"])))
+    return got
+
+
+def seeds(game, net) -> list:
+    """``fk seeds GAME NET``: the net's route as source, the ``seed`` line that stands its
+    carriers in the ``.fk`` file (``route_source``), one for each factory that has the net.
+    -> [(factory, [seed line])]; ``DesignError`` when no factory has a file for it."""
+    out, where = _where(game, net)
+    return [(f, route_source(read_all(out, f)[net])) for f in where]

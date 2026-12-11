@@ -10,7 +10,8 @@ import tempfile
 import time
 import unittest
 
-from fkcore import apply as applymod, flow, material
+from fkcore import apply as applymod, material
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -193,7 +194,7 @@ class BuildTest(unittest.TestCase):
 
     def build(self):
         said = []
-        code, _ctx = flow.run(self.script, None, None, CAT, echo=said.append)
+        code, _ctx = scriptmod.run_fkb(self.script, CAT, echo=said.append, resume=False)
         self.assertEqual(code, 0, said)
         return said
 

@@ -13,7 +13,8 @@ comparison of the build's steps). A case is one of:
 - ``game:<name>``: ``games/<name>`` copied whole, built with its own script up to ``write_layout``
   (no ``diff`` or ``apply``: nothing here talks to a game).
 
-``prepare(case, folder)`` writes the folder; ``build(folder, fresh)`` runs ``flow.run`` on it;
+``prepare(case, folder)`` writes the folder; ``build(folder, fresh)`` runs the script on it
+(``fkcore.script.run_fkb``);
 ``entities(folder)`` reads every ``.fkp`` the build wrote as rows, one per entity; ``reports``
 reads the step reports with the run-to-run parts (seconds, the folder's path, the order of the
 route report's ``level`` lines) masked.
@@ -99,7 +100,7 @@ def _read(path):
 def prepare(case, folder):
     """Write ``case``'s game folder into ``folder`` (which exists and is empty). -> the build
     script's path. An example its chapter builds in two steps has had its first step built."""
-    from fkcore import flow
+    from fkcore import script as scriptmod
     from fkcore.catalog import Catalog
     kind, name = case.split(":", 1)
     script = os.path.join(folder, SCRIPT_NAME)
@@ -146,7 +147,7 @@ def prepare(case, folder):
         src = os.path.join(folder, name + ".fk")
         whole = _read(src)
         _write(src, whole[:whole.index(STEPS[name])])
-        flow.run(script, cat=cat, echo=lambda _l: None)
+        scriptmod.run_fkb(script, cat=cat, echo=lambda _l: None, resume=False)
         _write(src, whole)
     return script
 
@@ -154,30 +155,27 @@ def prepare(case, folder):
 def build(script, fresh=False, cat=None, path=None, resume=False):
     """One build of a prepared folder's script. -> (exit code or the exception's text, the
     lines the build echoed). ``path`` (default: the environment's ``FK_BUILD_PATH``, else
-    ``fkb``): ``fkb`` is ``flow.run``; ``script`` is ``fkcore.script.run_fkb`` (the ``.fkb``
-    read into calls on a ``Build``); ``python`` is the script ``fkcore.script.to_python`` writes
-    from it, run. ``resume``: the script path saves its steps and takes the saved ones."""
-    from fkcore import flow
+    ``script``): ``script`` is ``fkcore.script.run_fkb`` (the ``.fkb`` read into calls on a
+    ``Build``); ``python`` is the script ``fkcore.script.to_python`` writes from it, run.
+    ``resume`` (or the environment's ``FK_BUILD_RESUME=1``): the build saves its steps and
+    takes the saved ones (SPEC U1: the second build is then the first's saved steps)."""
+    from fkcore import script as scriptmod
     from fkcore.catalog import Catalog
-    path = path or os.environ.get("FK_BUILD_PATH") or "fkb"
+    path = path or os.environ.get("FK_BUILD_PATH") or "script"
+    resume = resume or os.environ.get("FK_BUILD_RESUME") == "1"
     said = []
     try:
-        if path == "fkb":
-            code, _ctx = flow.run(script, cat=cat or Catalog.load(), echo=said.append,
-                                  fresh=fresh)
-        elif path == "script":
-            from fkcore import script as scriptmod
-            code, _ctx = scriptmod.run_fkb(script, cat=cat or Catalog.load(), echo=said.append,
-                                           fresh=fresh, resume=resume)
+        if path == "script":
+            code, _b = scriptmod.run_fkb(script, cat=cat or Catalog.load(), echo=said.append,
+                                         fresh=fresh, resume=resume)
         else:
-            from fkcore import script as scriptmod
             space = {}
             exec(compile(scriptmod.to_python(_read(script), script), script + ".py", "exec"),
                  space)
-            code, _ctx = scriptmod.run(space["build"], os.path.dirname(script),
-                                       cat=cat or Catalog.load(), echo=said.append, fresh=fresh,
-                                       stop_on=space["STOP_ON"], sized=space["SIZED"],
-                                       resume=resume, name=os.path.basename(script) + ".py")
+            code, _b = scriptmod.run(space["build"], os.path.dirname(script),
+                                     cat=cat or Catalog.load(), echo=said.append, fresh=fresh,
+                                     stop_on=space["STOP_ON"], sized=space["SIZED"],
+                                     resume=resume, name=os.path.basename(script) + ".py")
     except Exception as exc:                # noqa: BLE001 - the case's result
         code = f"{type(exc).__name__}: {exc}"
     return code, said

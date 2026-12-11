@@ -11,7 +11,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import connect, expand, flow, lang
+from fkcore import connect, expand, lang
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 from fkcore.templates import TemplateError, miner_row
@@ -100,7 +101,7 @@ def build(test, text, size="60x60"):
     for name, body in files.items():
         with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(body)
-    code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+    code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
     test.assertEqual(code, 0, ctx.log)
     out = []
     for name in ("route.txt", "report_checks.txt"):

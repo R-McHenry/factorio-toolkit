@@ -19,7 +19,8 @@ import sys
 import tempfile
 import unittest
 
-from fkcore import avail, expand, flow, supply
+from fkcore import avail, expand, supply
+from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.fragments import FragmentError
@@ -299,7 +300,7 @@ class ScriptTest(unittest.TestCase):
 
     def run_build(self, rows):
         avail.save(self.dir, sup(*rows), "test")
-        code, ctx = flow.run(self.script, None, None, CAT, echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(self.script, CAT, echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0)
         with open(os.path.join(self.dir, "out", "route.txt"), encoding="utf-8") as fh:
             route_txt = fh.read()
@@ -342,7 +343,7 @@ class ScriptTest(unittest.TestCase):
             fh.write(fast_script)
         avail.save(self.dir, sup(row("inserter", 50), row("fast-inserter", 40),
                                  row("medium-electric-pole", 93, enabled=False)), "test")
-        code, ctx = flow.run(path, None, None, CAT, echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(path, CAT, echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0)
         built = {e.name for e in ctx.layouts["gear"].entities.values()
                  if e.owner.startswith("~") and CAT.kind(e.name) == "inserter"}
@@ -368,8 +369,8 @@ class ScriptTest(unittest.TestCase):
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
         avail.save(self.dir, sup(*KIT.values()), "test")
-        with self.assertRaises(flow.FlowError) as got:
-            flow.run(self.script, None, None, CAT, echo=lambda _l: None)
+        with self.assertRaises(fkbmod.FkbError) as got:
+            scriptmod.run_fkb(self.script, CAT, echo=lambda _l: None, resume=False)
         self.assertIn("not an electric pole", str(got.exception))
 
 

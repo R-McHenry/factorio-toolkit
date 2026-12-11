@@ -12,7 +12,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, layout, terrain, territory
+from fkcore import layout, terrain, territory
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
@@ -87,7 +88,7 @@ class Game:
         return layout.layout_file(self.path, self.flat(), CAT, **kw)
 
     def build(self):
-        return flow.run(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None)
+        return scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
 
     def read(self, name):
         with open(os.path.join(self.dir, "out", name), encoding="utf-8") as fh:

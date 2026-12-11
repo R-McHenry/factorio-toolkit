@@ -9,7 +9,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, fkp, lanes, steps
+from fkcore import fkp, lanes, steps
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -38,12 +39,12 @@ class LabFieldTest(unittest.TestCase):
                                               "place t = t origin 0,0 rot 0 size 40x30\n")):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        code, self.ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                                  echo=lambda _l: None)
+        code, self.ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                                  echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0)
 
     def test_no_pack_reaches_the_other_packs_pass_through(self):
-        codes = sorted({c.code for _s, c in self.ctx.checks})
+        codes = sorted({c.code for _s, c in self.ctx.found})
         self.assertNotIn("pair-leak", codes)
         # the trace over the laid field: each one-item pass-through carries its own pack only
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))

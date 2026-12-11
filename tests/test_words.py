@@ -12,7 +12,8 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from fkcore import centres, design, fkp, flow, script  # noqa: E402
+from fkcore import centres, design, fkp, script  # noqa: E402
+from fkcore import fkb as fkbmod, script as scriptmod  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
@@ -46,7 +47,7 @@ class Case(unittest.TestCase):
         with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write("\n".join(out))
 
-    def build(self, d, runner=flow.run):
+    def build(self, d, runner=scriptmod.run_fkb):
         code, _ctx = runner(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
                             echo=lambda _line: None, to="route")
         self.assertEqual(code, 0)
@@ -122,7 +123,7 @@ class SeedTest(Case):
         self.source(d, f'seed gear "{PIECE}"')
         self.build(d)
         first = places(self.recs(d)["gear"])
-        for runner in (flow.run, script.run_fkb):
+        for runner in (scriptmod.run_fkb, script.run_fkb):
             txt = self.build(d, runner)
             self.assertIn("gear: its seed stands (1 pieces)", txt)
             self.assertNotIn("gear: routed again", txt)
@@ -139,17 +140,17 @@ class SeedTest(Case):
         d = self.game()
         self.source(d, 'seed nonet "splitter 8,30 S"\nseed gear "splitter nowhere"\n'
                        "unroute nonet")
-        code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _line: None, to="route")
+        code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _line: None, to="route", resume=False)
         self.assertEqual(code, 0)
-        got = sorted((c.code, c.where) for step, c in ctx.checks
+        got = sorted((c.code, c.where) for step, c in ctx.found
                      if step == "route" and c.code in ("seed", "unroute"))
         self.assertEqual(got, [("seed", "main net gear"), ("seed", "main net nonet"),
                                ("unroute", "main net nonet")])
         self.script(d, ["seed gear"])
-        with self.assertRaises(flow.FlowError):
-            flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _line: None,
-                     to="route")
+        with self.assertRaises(fkbmod.FkbError):
+            scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _line: None,
+                     to="route", resume=False)
 
     def test_seed_is_a_word_only_at_the_files_top_level(self):
         from fkcore import lang
@@ -177,7 +178,7 @@ class UnrouteTest(Case):
                     self.script(d, ["unroute gear"])
                 else:
                     self.source(d, "unroute gear")
-                txt = self.build(d, script.run_fkb if how == "script" else flow.run)
+                txt = self.build(d, script.run_fkb if how == "script" else scriptmod.run_fkb)
                 self.assertIn("gear: routed again: unrouted by you", txt)
                 rec = self.recs(d)["gear"]
                 self.assertEqual((rec["status"], rec["seed"]), ("routed", []))

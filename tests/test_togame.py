@@ -15,7 +15,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import apply as applymod, flow, link, script, sense, togame
+from fkcore import apply as applymod, link, script, sense, togame
+from fkcore import fkb as fkbmod, script as scriptmod, togame as togamemod
 from fkcore.__main__ import main
 from fkcore.catalog import Catalog
 
@@ -117,23 +118,30 @@ class BuildReadsNoGameTest(unittest.TestCase):
         self.assertEqual(code, 0)
         left = [s for s in said if "not part of the build" in s]
         self.assertEqual([s.split()[1] for s in left], ["report_bom", "diff", "apply"])
-        self.assertTrue(os.path.exists(os.path.join(root, "out", flow.LAYOUT_FILE)))
+        self.assertTrue(os.path.exists(os.path.join(root, "out", togamemod.LAYOUT_FILE)))
         with open(os.path.join(root, "out", "diff.txt"), encoding="utf-8") as fh:
             self.assertIn("fk diff runs it on the written layout", fh.read())
 
     def test_the_old_reader_too(self):
         _root, fkb = game(self)
-        code, _ctx = flow.run(fkb, None, None, CAT, echo=lambda s: None, link=NoGame(),
-                              game=False)
+        code, _ctx = scriptmod.run_fkb(fkb, CAT, echo=lambda s: None, link=NoGame(),
+                              game=False, resume=False)
         self.assertEqual(code, 0)
 
-    def test_fk_build_without_a_link_says_what_is_left(self):
+    def test_fk_build_opens_no_game_link_and_pastes_nothing(self):
+        """SPEC B2, B3: ``fk build`` reads source files and writes layouts; with a game link
+        on it opens none, and its script's game lines say they are left to ``fk diff`` and
+        ``fk apply``."""
         root, fkb = game(self)
         out = io.StringIO()
-        with mock.patch.dict(os.environ, {"FK_LINK": "off"}), contextlib.redirect_stdout(out):
+        with mock.patch.object(link, "enabled", lambda: True), \
+                mock.patch.object(link, "open_from_env",
+                                  side_effect=AssertionError("a build opens no link")), \
+                contextlib.redirect_stdout(out):
             self.assertEqual(main(["build", fkb]), 0)
-        self.assertIn("game: diff, apply left for a game (no game link", out.getvalue())
-        self.assertIn("fk apply nauvis --script nauvis.build.fkb runs them", out.getvalue())
+        self.assertNotIn("[game]", out.getvalue())
+        with open(os.path.join(root, "out", "apply.txt"), encoding="utf-8") as fh:
+            self.assertIn("fk apply runs it on the written layout", fh.read())
 
     def test_no_terrain_file_is_open_ground(self):
         # B2: with no terrain file the build designs for open ground
@@ -159,7 +167,8 @@ class WrittenLayoutTest(unittest.TestCase):
     def test_the_written_layout_is_the_design_the_build_held(self):
         got = togame.read(self.root, CAT)
         self.assertEqual(rows(got.composed), rows(self.built.composed))
-        self.assertEqual(got.net_items, flow._net_items(self.built))
+        self.assertEqual(got.net_items, togamemod._net_items(togame.Game(
+            self.root, self.fkb, CAT, self.built.out, flats=self.built.flats)))
         self.assertEqual((got.surface.name, got.surface.force_name),
                          (self.built.surface.name, self.built.surface.force_name))
         # any file of the layout names it, and so does the floorplan step's checkpoint
@@ -192,7 +201,8 @@ class WrittenLayoutTest(unittest.TestCase):
         (got_r, s, area, kw), = rec.calls
         self.assertIs(got_r, r)
         self.assertEqual(rows(s), rows(self.built.composed))
-        self.assertEqual(kw["net_items"], flow._net_items(self.built))
+        self.assertEqual(kw["net_items"], togamemod._net_items(togame.Game(
+            self.root, self.fkb, CAT, self.built.out, flats=self.built.flats)))
         self.assertEqual((kw["hold"], kw["confirm"], kw["seed"]), (True, False, True))
 
     def test_a_script_s_game_lines_run_in_its_order_and_its_stop_on_holds_the_paste(self):
@@ -222,7 +232,7 @@ class WrittenLayoutTest(unittest.TestCase):
                                     cat=CAT, link=r, echo=lambda s: None)
         self.assertEqual((code, len(rec.calls)), (0, 1))
 
-    def test_fk_build_with_a_link_builds_then_pastes_what_it_wrote(self):
+    def test_fk_apply_with_the_script_pastes_what_the_build_wrote(self):
         root, fkb = game(self)
         rec, r = Recorder(), FakeGame()
         r.close = lambda: None
@@ -233,9 +243,11 @@ class WrittenLayoutTest(unittest.TestCase):
                 mock.patch.object(link, "open_from_env", lambda: (r, None)), \
                 contextlib.redirect_stdout(out):
             self.assertEqual(main(["build", fkb, "--fresh"]), 0)
+            self.assertEqual(rec.calls, [])                       # the build pastes nothing
+            self.assertEqual(main(["apply", root, "--script", os.path.basename(fkb)]), 0)
         said = out.getvalue().splitlines()
-        order = [s.split()[1] for s in said if s.startswith("[") and "]" in s[:8]]
-        self.assertEqual(order[-5:], ["diff", "apply", "stop_on", "diff", "apply"])
+        order = [s.split()[1] for s in said if s.startswith("[game]")]
+        self.assertEqual(order[-2:], ["diff", "apply"])
         (_r, s, _area, _kw), = rec.calls
         written = togame.read(root, CAT)
         self.assertEqual(rows(s), rows(written.composed))
@@ -251,7 +263,9 @@ class WrittenLayoutTest(unittest.TestCase):
         with a, b, mock.patch.object(link, "enabled", lambda: True), \
                 mock.patch.object(link, "open_from_env", lambda: (r, None)), \
                 contextlib.redirect_stdout(out):
-            self.assertEqual(main(["build", fkb, "--fresh", "--to", "report_checks"]), 0)
+            code, _b = script.run_fkb(fkb, CAT, echo=lambda s: None, fresh=True,
+                                      to="report_checks", resume=False)
+            self.assertEqual(code, 0)
             code = main(["diff", os.path.join(root, "out", "floorplan")])
         self.assertEqual(code, 0, out.getvalue())
         with open(os.path.join(root, "main.fkp"), encoding="utf-8") as fh:
@@ -303,7 +317,7 @@ class PythonBuildGameTest(unittest.TestCase):
 
     def test_game_names_game_lines_only(self):
         py = self.write("c.py", "GAME = ('route --only all',)\n\ndef build(b):\n    pass\n")
-        with self.assertRaises(flow.FlowError):
+        with self.assertRaises(fkbmod.FkbError):
             togame.script_lines(py)
 
 

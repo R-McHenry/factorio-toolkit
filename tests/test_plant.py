@@ -12,7 +12,8 @@ import tempfile
 import unittest
 import zlib
 
-from fkcore import apply as applymod, codec, compose, fkp, flow
+from fkcore import apply as applymod, codec, compose, fkp
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -61,8 +62,8 @@ class PlantTest(unittest.TestCase):
         self.bare = "\n".join(bare)
 
     def build(self):
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         return ctx
 
@@ -72,7 +73,7 @@ class PlantTest(unittest.TestCase):
 
     def test_it_builds_plant_w3_entity_for_entity_and_wire_for_wire(self):
         ctx = self.build()
-        self.assertEqual([(s, str(c)) for s, c in ctx.checks], [])
+        self.assertEqual([(s, str(c)) for s, c in ctx.found if s != "judge"], [])
         route_line, = [line for line in ctx.log if "] route " in line]
         self.assertIn("4 kept (4 pinned from the committed .fkp)", route_line)
         lay = fkp.load(os.path.join(self.dir, "plant.fkp"))

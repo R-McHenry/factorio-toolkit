@@ -15,7 +15,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import avail, fkp, flow, power, supply, surface, terrain
+from fkcore import avail, fkp, power, supply, surface, terrain
+from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.cover import (_Node, _groups, _keeps_power, _overlap, apply_cover, bridge,
                           cover_power)
@@ -394,8 +395,8 @@ class GridFlowTest(unittest.TestCase):
                            ("t.build.fkb", script), ("iron.fk", IRON)):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        _code, ctx = flow.run(os.path.join(self.dir, "t.build.fkb"), cat=CAT,
-                              echo=lambda _l: None)
+        _code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT,
+                              echo=lambda _l: None, resume=False)
         return ctx
 
     def read(self, name):
@@ -405,7 +406,7 @@ class GridFlowTest(unittest.TestCase):
     def test_a_plot_near_the_grid_is_on_it(self):
         ctx = self.build(grid_read([[MEDIUM, -3.5, 10.5], [MEDIUM, -3.5, 1.5]],
                                    capacity=1.8e6))
-        self.assertNotIn(("floorplan", "NO_POWER"), {(s, c.code) for s, c in ctx.checks})
+        self.assertNotIn(("floorplan", "NO_POWER"), {(s, c.code) for s, c in ctx.found})
         cover_txt = self.read("cover_power.txt")
         self.assertIn("iron: the world grid #7 (2 poles;", cover_txt)
         self.assertIn("2 of its poles in reach of the plot, the cover's roots", cover_txt)
@@ -422,12 +423,12 @@ class GridFlowTest(unittest.TestCase):
         # power-short: 1.8 MW rated, nothing used: the iron row fits, said in one line
         self.assertIn("power-short (offline, nominal)", fp)
         self.assertRegex(fp, r"iron: draws \d+ kW at full load, against 1\.80 MW spare")
-        self.assertNotIn("power-short", {c.code for _s, c in ctx.checks})
+        self.assertNotIn("power-short", {c.code for _s, c in ctx.found})
 
     def test_a_plot_far_from_the_grid_names_it_in_no_power(self):
         ctx = self.build(grid_read([[MEDIUM, 300.5, 300.5]]))
-        bad = [c for s, c in ctx.checks if s == "floorplan" and c.code == "NO_POWER"]
-        self.assertEqual(len(bad), 1, [str(c) for _s, c in ctx.checks])
+        bad = [c for s, c in ctx.found if s == "floorplan" and c.code == "NO_POWER"]
+        self.assertEqual(len(bad), 1, [str(c) for _s, c in ctx.found])
         self.assertIn("its poles reach neither a generator nor the world grid #7", bad[0].msg)
         self.assertIn("0 of its poles in reach of the plot", self.read("cover_power.txt"))
         self.assertRegex(self.read("floorplan.txt"),
@@ -436,8 +437,8 @@ class GridFlowTest(unittest.TestCase):
     def test_power_short_when_the_grid_has_no_room(self):
         ctx = self.build(grid_read([[MEDIUM, -3.5, 10.5]], capacity=900000.0,
                                    used={"assembling-machine-2": 880000.0}))
-        short = [c for _s, c in ctx.checks if c.code == "power-short"]
-        self.assertEqual(len(short), 1, [str(c) for _s, c in ctx.checks])
+        short = [c for _s, c in ctx.found if c.code == "power-short"]
+        self.assertEqual(len(short), 1, [str(c) for _s, c in ctx.found])
         self.assertIn("the world grid #7 has 20 kW spare (900 kW rated less 880 kW used", short[0].msg)
         self.assertIn("nauvis iron", short[0].where)
 
@@ -445,7 +446,7 @@ class GridFlowTest(unittest.TestCase):
         ctx = self.build(grid_read([[MEDIUM, -3.5, 10.5]], capacity=None))
         self.assertIn("the grid's capacity is unknown, so it is not weighed",
                       self.read("floorplan.txt"))
-        self.assertNotIn("power-short", {c.code for _s, c in ctx.checks})
+        self.assertNotIn("power-short", {c.code for _s, c in ctx.found})
 
     def test_the_step_takes_a_list_and_reports_per_kind(self):
         script = SCRIPT.replace("--pole medium-electric-pole",
@@ -460,13 +461,13 @@ class GridFlowTest(unittest.TestCase):
         self.assertIn(SMALL, names)
         self.assertLessEqual(names, {SMALL, MEDIUM})
         bad = SCRIPT.replace("--pole medium-electric-pole", "--pole medium-electric-pole,nope")
-        with self.assertRaises(flow.FlowError) as got:
+        with self.assertRaises(fkbmod.FkbError) as got:
             self.build(None, bad)
         self.assertIn("--pole nope: not an electric pole", str(got.exception))
 
     def test_without_a_grid_read_floorplan_is_as_before(self):
         ctx = self.build(None)
-        bad = [c for s, c in ctx.checks if s == "floorplan" and c.code == "NO_POWER"]
+        bad = [c for s, c in ctx.found if s == "floorplan" and c.code == "NO_POWER"]
         self.assertEqual([c.msg for c in bad], ["its grid reaches no generator (bridge it: "
                                                 "floorplan --bridge-power)"])
         self.assertNotIn("world grid", self.read("floorplan.txt"))

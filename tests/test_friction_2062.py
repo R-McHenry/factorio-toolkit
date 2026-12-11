@@ -10,7 +10,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import capture, flow, fkp, link
+from fkcore import capture, fkp, link
+from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -64,8 +65,8 @@ class FrictionTest(unittest.TestCase):
             return fh.read()
 
     def build(self, extra=None):
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, extra=extra)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, extra=extra, resume=False)
         self.assertEqual(code, 0, ctx.log)
         return self.read("out/route.txt"), self.read("out/report_checks.txt")
 
@@ -164,16 +165,16 @@ class FrictionTest(unittest.TestCase):
             self.assertEqual(seen[-1][:2], want)
 
     def test_with_adds_options_for_one_build(self):
-        lines = flow.parse("route --only stale\ncover robots\n")
-        got = flow.with_options(lines, ["cover robots --fresh", "route --effort high"])
+        lines = fkbmod.parse("route --only stale\ncover robots\n")
+        got = fkbmod.with_options(lines, ["cover robots --fresh", "route --effort high"])
         self.assertEqual(got[0].args, ["--only", "stale", "--effort", "high"])
         self.assertEqual(got[1].cmd, "cover_robots")
         self.assertEqual(got[1].args, ["--fresh"])
         self.assertEqual(lines[1].args, [])
-        with self.assertRaises(flow.FlowError):
-            flow.with_options(lines, ["nonsense --x"])
-        with self.assertRaises(flow.FlowError):
-            flow.with_options(lines, ["tier --allow red"])          # not in this script
+        with self.assertRaises(fkbmod.FkbError):
+            fkbmod.with_options(lines, ["nonsense --x"])
+        with self.assertRaises(fkbmod.FkbError):
+            fkbmod.with_options(lines, ["tier --allow red"])          # not in this script
 
 
 if __name__ == "__main__":

@@ -12,7 +12,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import background, flow, route, script
+from fkcore import background, route, script
+from fkcore import script as scriptmod
 from fkcore.__main__ import main
 from fkcore.catalog import Catalog
 
@@ -82,13 +83,13 @@ class ProgressTest(unittest.TestCase):
         lines = read(root, background.PROGRESS).splitlines()
         steps = [ln for ln in lines if " step [" in ln]
         nets = [ln for ln in lines if " net  " in ln]
-        self.assertEqual(len(steps), len(ctx.steps))            # the script's 17 lines
+        self.assertEqual(len(steps), len(ctx.lines))        # the script's lines and the judge
         named = {ln.rsplit("(", 1)[-1].rstrip(")") for ln in nets}
         want = {n for flat in ctx.flats.values() for n in flat.nets}
         self.assertEqual(want - named, set())                   # every net was said as reached
         self.assertTrue(lines[-1].endswith("done, exit 0"))
         st = background.state(root)
-        self.assertEqual((st["state"], st["exit"], st["steps"]), ("done", 0, len(ctx.steps)))
+        self.assertEqual((st["state"], st["exit"], st["steps"]), ("done", 0, len(ctx.lines)))
         self.assertEqual(st["nets"], len(nets))
         # the same lines went to the build's echo (a background build's log)
         self.assertEqual(len([s for s in said if background._NET.match(s)]), len(nets))
@@ -111,22 +112,23 @@ class StopTest(unittest.TestCase):
         root, fkb = game(self)
         w = StopAt(root, step="place")
         code, ctx = build(fkb, w, fresh=True)
-        self.assertEqual(code, flow.STOPPED)
-        self.assertIn("stopped on request at line 10 (route): before route", w.said[-1])
+        self.assertEqual(code, scriptmod.STOPPED)
+        self.assertIn("stopped on request at line 10 (route): before route", w.said[-2])
+        self.assertTrue(w.said[-1].startswith("verdict: none (the build stopped at route"))
         self.assertIn("] place ", ctx.log[-1])                  # place ran, route did not
         self.assertIn("not run: the build stopped on request", read(root, "route.txt"))
         self.assertIn("not run: the build stopped on request", read(root, "write_layout.txt"))
         st = background.state(root)
-        self.assertEqual((st["state"], st["exit"]), ("done", flow.STOPPED))
+        self.assertEqual((st["state"], st["exit"]), ("done", scriptmod.STOPPED))
         self.assertFalse(os.path.exists(os.path.join(root, "out", background.STOP)))
 
     def test_a_stop_is_taken_between_two_nets(self):
         root, fkb = game(self, first=True)
         w = StopAt(root, net=11)            # boot's three nets say eight lines (two passes)
         code, ctx = build(fkb, w)
-        self.assertEqual(code, flow.STOPPED)
+        self.assertEqual(code, scriptmod.STOPPED)
         self.assertIn("stopped on request at line 10 (route): between nets (main: route:",
-                      w.said[-1])
+                      w.said[-2])
         self.assertEqual(background.state(root)["nets"], 11)
         # the nets routed before the stop keep their files; the layout was not written
         self.assertEqual(len(os.listdir(os.path.join(root, "out", "design", "boot", "nets"))), 3)
@@ -137,7 +139,7 @@ class StopTest(unittest.TestCase):
         code, ctx = build(fkb, background.Watch(root, echo=lambda s: None))
         self.assertEqual(code, 0)
         self.assertIn("boot: 0 routed, 3 kept", read(root, "route.txt"))
-        self.assertEqual([str(c) for _s, c in ctx.checks if c.code == "no-route"], [])
+        self.assertEqual([str(c) for _s, c in ctx.found if c.code == "no-route"], [])
         whole, _fkb = game(self, first=True)
         self.assertEqual(build(_fkb, background.Watch(whole, echo=lambda s: None))[0], 0)
         for name in ("boot.fkp", "main.fkp", "plant.fkp"):
@@ -153,7 +155,7 @@ class StopTest(unittest.TestCase):
         w = StopAt(root, net=6)
         w.label = w.st["label"] = "nauvis.build.fkb --fresh"
         code, _ctx = build(fkb, w, fresh=True)
-        self.assertEqual(code, flow.STOPPED)
+        self.assertEqual(code, scriptmod.STOPPED)
         self.assertTrue(background.stopped_fresh(root))
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -167,10 +169,10 @@ class StopTest(unittest.TestCase):
         root, fkb = game(self)
         w = StopAt(root, step="elaborate")
         with w:
-            code, _ctx = flow.run(fkb, None, None, CAT, echo=w.echo, watch=w, game=False)
+            code, _ctx = scriptmod.run_fkb(fkb, CAT, echo=w.echo, watch=w, game=False, resume=False)
             w.done(code)
-        self.assertEqual(code, flow.STOPPED)
-        self.assertIn("before size", w.said[-1])
+        self.assertEqual(code, scriptmod.STOPPED)
+        self.assertIn("before size", w.said[-2])
 
     def test_a_request_left_over_is_not_the_next_builds(self):
         root, fkb = game(self)

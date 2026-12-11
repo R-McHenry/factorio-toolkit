@@ -8,7 +8,7 @@ from unittest import mock
 
 from fkcore import link, pack
 from fkcore.catalog import Catalog
-from fkcore.flow import landfill_tiles
+from fkcore.steps import landfill_tiles
 from fkcore.terrain import Terrain
 
 E = namedtuple("E", "name x y dir tiles")

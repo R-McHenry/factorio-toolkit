@@ -5,7 +5,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import centres, connect, cover, fkp, flow, route, terrain
+from fkcore import centres, connect, cover, fkp, route, terrain
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate_file
 from tests.test_nauvis import CHAIN, GAME as NAUVIS, SOURCES as NAUVIS_SOURCES
@@ -69,7 +70,7 @@ class TerrainFlowTest(unittest.TestCase):
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def build(self):
-        return flow.run(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None)
+        return scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
 
     def read(self, name):
         with open(os.path.join(self.dir, "out", name), encoding="utf-8") as fh:
@@ -83,8 +84,8 @@ class TerrainFlowTest(unittest.TestCase):
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
         # the one check line: a paper factory has no generator (as in the redgreen flow test)
-        self.assertEqual([(s, c.code) for s, c in ctx.checks if c.code not in ADVICE],
-                         [("floorplan", "NO_POWER")], [str(c) for _s, c in ctx.checks])
+        self.assertEqual([(s, c.code) for s, c in ctx.found if c.code not in ADVICE],
+                         [("floorplan", "NO_POWER")], [str(c) for _s, c in ctx.found])
         lay = ctx.layouts["iron"]
         blocked = self.t.blocked
         on = {k for k, e in lay.entities.items() if lay.cells(CAT, e) & blocked}
@@ -157,7 +158,7 @@ class TerrainFlowTest(unittest.TestCase):
             fh.write(src)
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)                    # a check, not a gate
-        on = [c for _s, c in ctx.checks if c.code == "on-water-or-cliff"]
+        on = [c for _s, c in ctx.found if c.code == "on-water-or-cliff"]
         self.assertTrue(on)
         self.assertTrue(all(c.where.startswith("nauvis:iron/") for c in on), [str(c) for c in on])
         self.assertIn("stone-furnace at 33,34 stands on 4 water tiles (first 32,33)",
@@ -172,8 +173,8 @@ class TerrainFlowTest(unittest.TestCase):
         terrain.save(t, os.path.join(self.dir, "map.terrain.json"))
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
-        blind = [c for s, c in ctx.checks if c.code == "no-terrain" and s == "floorplan"]
-        self.assertEqual(len(blind), 1, [str(c) for _s, c in ctx.checks])
+        blind = [c for s, c in ctx.found if c.code == "no-terrain" and s == "floorplan"]
+        self.assertEqual(len(blind), 1, [str(c) for _s, c in ctx.found])
         self.assertIn("stand on ground the terrain has not read", blind[0].msg)
         self.assertIn("nauvis:iron/out", blind[0].msg)
         self.assertIn("fk read-terrain --area 62,", blind[0].msg)
@@ -185,8 +186,8 @@ class TerrainFlowTest(unittest.TestCase):
                 fh.write(IRON + f"pump = OffshorePump<rate=1200/s> {at}\n")
             code, ctx = self.build()
             self.assertEqual(code, 0, ctx.log)
-            off = [c.msg for _s, c in ctx.checks if c.code == "no-water"]
-            on = [c.msg for _s, c in ctx.checks if c.code == "on-water-or-cliff"]
+            off = [c.msg for _s, c in ctx.found if c.code == "no-water"]
+            on = [c.msg for _s, c in ctx.found if c.code == "on-water-or-cliff"]
             self.assertEqual(on, [])
             if dry:
                 self.assertEqual(off, ["offshore-pump at 50,40: 6 of the 6 tiles it pumps "
@@ -200,7 +201,7 @@ class TerrainFlowTest(unittest.TestCase):
             fh.write(src)
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
-        off = [c for _s, c in ctx.checks if c.code == "no-ore"]
+        off = [c for _s, c in ctx.found if c.code == "no-ore"]
         self.assertEqual(len(off), 4, [str(c) for c in off])
         self.assertIn("0/4 drills with ore under every tile", self.read("floorplan.txt"))
 
@@ -227,8 +228,8 @@ class BridgeTest(unittest.TestCase):
                 self.assertIn(old, text)
                 with open(path, "w", encoding="utf-8", newline="\n") as fh:
                     fh.write(text.replace(old, new))
-        code, ctx = flow.run(os.path.join(folder, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(folder, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         s = ctx.composed
         return s, {k: set(s.entities[k].tiles) for k in s.entities

@@ -12,7 +12,8 @@ per promise.
 import os
 import unittest
 
-from fkcore import circuits, expand, fkp, flow, hull, route, steps
+from fkcore import circuits, expand, fkp, hull, route, steps
+from fkcore import script as scriptmod
 from fkcore.frame import Frame
 
 from tests.test_circuits import CAT, flat_of
@@ -131,7 +132,7 @@ class FailedSeedIsSaid(test_words.Case):
     keep), and every later build says the seed is not in it and tries it again; never "its seed
     stands" over the old route (exp10, fe_start/gears|fe_start/plates)."""
 
-    def build(self, d, runner=flow.run):
+    def build(self, d, runner=scriptmod.run_fkb):
         """Built to its written layout: the committed .fkp holds what stood (the route step
         pins it on the next build)."""
         code, _ctx = runner(os.path.join(d, "nauvis.build.fkb"), cat=CAT,

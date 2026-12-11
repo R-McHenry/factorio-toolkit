@@ -7,7 +7,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import alone, flow
+from fkcore import alone
+from fkcore import script as scriptmod
 
 GAME = {
     "two.fk": """
@@ -52,9 +53,9 @@ class UnpinnedPortsTest(unittest.TestCase):
         with open(script, "w", encoding="utf-8") as fh:      # offline: no apply, no diff
             fh.write("\n".join(ln for ln in text.splitlines()
                                if not ln.startswith(("apply", "diff"))) + "\n")
-        code, ctx = flow.run(script, echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(script, echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
-        bad = [str(c) for _s, c in ctx.checks if c.code in ("no-route", "no-position")]
+        bad = [str(c) for _s, c in ctx.found if c.code in ("no-route", "no-position")]
         self.assertEqual(bad, [])
         ports = ctx.layouts["twolab"].ports
         ys = {k: p.y for k, p in ports.items() if k.startswith("t.")}

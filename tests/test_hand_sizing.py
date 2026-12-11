@@ -196,7 +196,7 @@ net fe: q -> c
         import os
         import shutil
         import tempfile
-        from fkcore import flow
+        from fkcore import script as scriptmod
         d = tempfile.mkdtemp(prefix="fkhands-")
         self.addCleanup(shutil.rmtree, d, True)
         os.makedirs(os.path.join(d, "out"))
@@ -212,12 +212,12 @@ net fe: q -> c
         if force:
             with open(os.path.join(d, "out", "force.json"), "w", encoding="utf-8") as fh:
                 json.dump(dict(force, force="player", tick=216000, **{"from": "fk sim play"}), fh)
-        code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         lay = ctx.layouts["t"]
         names = sorted(e.name for e in lay.entities.values()
                        if "inserter" in e.name and e.owner.startswith("~"))
-        thin = [c for _s, c in ctx.checks if c.code == "too-thin"]
+        thin = [c for _s, c in ctx.found if c.code == "too-thin"]
         return names, thin
 
     def test_research_means_fewer_hands_and_bulk_where_it_pays(self):

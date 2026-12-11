@@ -6,7 +6,8 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 
-from fkcore import design, flow, fkp
+from fkcore import design, fkp
+from fkcore import routestep, script as scriptmod
 from tests.test_unit_hosts import CABLE, CAT, RIDE
 
 # the host fe_ (iron into a gear maker) carries cu_ (copper into a cable maker) on its free
@@ -34,16 +35,16 @@ class KeptAskTest(unittest.TestCase):
     def test_the_ask_of_a_net_is_what_its_consumers_ask(self):
         need = {("a", "m", "in"): 2.0, ("a", "n", "in"): 1.5, ("a", "p", "out"): 9.0,
                 ("b", "m", "in"): 4.0, ("c", "m", "in"): float("inf")}
-        self.assertEqual(flow.net_ask(need, "a"), 3.5)
-        self.assertEqual(flow.net_ask(need, "a|b"), 7.5)            # a lane pair: both nets
-        self.assertIsNone(flow.net_ask(need, "c"))
-        self.assertIsNone(flow.net_ask(need, "z"))
+        self.assertEqual(routestep.net_ask(need, "a"), 3.5)
+        self.assertEqual(routestep.net_ask(need, "a|b"), 7.5)            # a lane pair: both nets
+        self.assertIsNone(routestep.net_ask(need, "c"))
+        self.assertIsNone(routestep.net_ask(need, "z"))
 
     def kept(self, was, now):
         r = SimpleNamespace(kept=["a"], sizing={"need": {("a", "m", "in"): now}},
                             lines=["routed    b: 1 -> 1, 3 belts",
                                    "kept      a: its carriers are already laid (pinned)"])
-        return r, flow.ask_rose(r, {"a": {"asked": was}})
+        return r, routestep.ask_rose(r, {"a": {"asked": was}})
 
     def test_a_kept_net_whose_ask_rose_says_so(self):
         r, rose = self.kept(2.5, 5.0)
@@ -60,16 +61,21 @@ class KeptAskTest(unittest.TestCase):
         lay = fkp.Layout("factory", "f", size=(4, 4))
         belt = lay.put("~a/b0", "transport-belt", 0, 0, 0)
         design.write_net(self.out, "f", "a", "routed", [belt], stamp=True, asked=2.5)
-        ctx = SimpleNamespace(out=self.out)
+
+        def write(r):
+            now = design.read_all(self.out, "f")
+            _gone, nets = routestep._net_writes("f", r, (), now)
+            for net, kw in nets:
+                design.write_net(self.out, "f", net, **kw)
 
         def r(kept):
             return SimpleNamespace(layout=lay, kept=["a"] if kept else [],
                                    routed=[] if kept else ["a"], failed={}, patched={},
                                    rides={}, memo={}, accepted={},
                                    sizing={"need": {("a", "m", "in"): 5.0}})
-        flow._write_nets(ctx, "f", r(True), ())
+        write(r(True))
         self.assertEqual(design.read_net(design.net_path(self.out, "f", "a"))["asked"], 2.5)
-        flow._write_nets(ctx, "f", r(False), ())             # laid again: today's ask
+        write(r(False))             # laid again: today's ask
         self.assertEqual(design.read_net(design.net_path(self.out, "f", "a"))["asked"], 5.0)
 
 
@@ -92,7 +98,7 @@ class AskRoseBuildTest(unittest.TestCase):
             fh.write("q = Chest<requester, item=iron-plate, rate=20/s> @(0, 5)\n"
                      f"b = Chest<provider, rate={rate}/s> @(20, 5)\n"
                      "net fe: q -> b\n")
-        flow.run(self.script, cat=CAT, echo=lambda _line: None, to="route")
+        scriptmod.run_fkb(self.script, cat=CAT, echo=lambda _line: None, to="route", resume=False)
         with open(os.path.join(self.dir, "out", "route.txt"), encoding="utf-8") as fh:
             return fh.read()
 

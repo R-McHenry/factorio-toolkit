@@ -5,7 +5,8 @@ route is kept as it stands.
 """
 import unittest
 
-from fkcore import expand, flow, lang, steps
+from fkcore import expand, lang, steps
+from fkcore import routestep
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -57,7 +58,7 @@ class ModuleScopeTest(unittest.TestCase):
     def test_the_scope_is_the_ribs_nets_and_its_port_segments(self):
         _flat, prev = routed(DESIGN)
         flat2, lay2 = build(MOVED)
-        pinned, again = flow._module_pinned(flat2, prev, CAT, "rib0")
+        pinned, again = routestep._module_pinned(flat2, prev, CAT, "rib0")
         for net in ("rib0/fe", "rib0/g", "r0", "g0"):
             self.assertIn(net, again)
         for net in ("rib1/fe", "rib1/g", "r1", "g1", "in1"):
@@ -67,7 +68,7 @@ class ModuleScopeTest(unittest.TestCase):
     def test_the_other_ribs_route_is_kept_as_it_stands(self):
         _flat, prev = routed(DESIGN)
         flat2, lay2 = build(MOVED)
-        pinned, _again = flow._module_pinned(flat2, prev, CAT, "rib0")
+        pinned, _again = routestep._module_pinned(flat2, prev, CAT, "rib0")
         r = steps.route(flat2, lay2, CAT, patch=pinned)
         self.assertEqual(r.failed, {})
         self.assertFalse([ln for ln in r.lines if ln.startswith(("crosses-frame", "port"))], r.lines)
@@ -80,7 +81,7 @@ class ModuleScopeTest(unittest.TestCase):
     def test_a_module_that_is_not_sealed_is_reported(self):
         _flat, prev = routed(DESIGN)
         flat2, lay2 = build(MOVED)
-        pinned, again = flow._module_pinned(flat2, prev, CAT, "nope")
+        pinned, again = routestep._module_pinned(flat2, prev, CAT, "nope")
         self.assertEqual(again, {})
         self.assertIn("rib1/fe", pinned)
 

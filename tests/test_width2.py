@@ -7,7 +7,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import centres, connect, expand, flow, fkp, lang, route, routed
+from fkcore import centres, connect, expand, fkp, lang, route, routed
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -110,10 +111,10 @@ class RebuildTest(unittest.TestCase):
                          "cover power --pole medium-electric-pole\nfloorplan\n"
                          "report_checks\nwrite_layout\n")
             script = os.path.join(d, "lab.build.fkb")
-            code, ctx = flow.run(script, cat=CAT, echo=lambda _l: None)
+            code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
             self.assertEqual(code, 0, ctx.log)
             first = open(os.path.join(d, "line.fkp"), encoding="utf-8").read()
-            code, ctx = flow.run(script, cat=CAT, echo=lambda _l: None)
+            code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
             self.assertEqual(code, 0, ctx.log)
             self.assertEqual(open(os.path.join(d, "line.fkp"), encoding="utf-8").read(), first)
         finally:

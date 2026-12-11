@@ -5,6 +5,7 @@ import os
 import tempfile
 import unittest
 
+from fkcore import script as scriptmod
 from fkcore import link, sim
 
 
@@ -392,13 +393,11 @@ class HandsTest(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.game, "out", "force.json")))
 
     def test_the_build_reads_them(self):
-        from fkcore import flow
         sim.play(self.sim(), "from tl-x\npaste s3/game/base.fkp @0,0\n", None,
                  os.path.join(self.run, "plan"))
-        ctx = flow.Ctx(root=self.game, script="", cat=None, out=os.path.join(self.game, "out"))
-        hand, bulk, note = flow._force_hands(ctx)
-        self.assertEqual((hand, bulk), (3, 4))
-        self.assertIn("in the plan's sim at tick 1879200", note)
+        force = scriptmod.read_force(self.game)
+        self.assertEqual((force.hand, force.bulk_hand), (3, 4))
+        self.assertIn("in the plan's sim at tick 1879200", force.note)
 
 
 class GameDirTest(unittest.TestCase):

@@ -8,7 +8,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import circuits, codec, cover, domains, fkp, flow, lang, runstats, settings
+from fkcore import circuits, codec, cover, domains, fkp, lang, runstats, settings
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -60,11 +61,11 @@ class Build:
                                                f"terrain none\nplace t = t origin 0,0 rot 0 size {size}\n"}).items():
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        self.code, self.ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                                       echo=lambda _l: None)
+        self.code, self.ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                                       echo=lambda _l: None, resume=False)
         path = os.path.join(self.dir, "t.fkp")
         self.lay = fkp.load(path) if os.path.exists(path) else None
-        self.checks = [(c.code, c.where, c.msg) for _step, c in self.ctx.checks]
+        self.checks = [(c.code, c.where, c.msg) for _step, c in self.ctx.found]
         with open(os.path.join(self.dir, "out", "cover_power.txt"), encoding="utf-8") as fh:
             self.cover = fh.read()
 
@@ -81,7 +82,7 @@ class Build:
 def build(test, src, **kw):
     b = Build(src, **kw)
     test.addCleanup(b.close)
-    test.assertEqual(b.code, 0, b.ctx.log if hasattr(b.ctx, "log") else "")
+    test.assertEqual(b.code, 0, b.ctx.log)
     return b
 
 

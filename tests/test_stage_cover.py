@@ -9,7 +9,8 @@ built for four chests of a later stage, and one maker more in the committed mall
 its poles (a unit's poles were laid fresh each build)."""
 import unittest
 
-from fkcore import flow, fkp, robots
+from fkcore import fkp, robots
+from fkcore import fkb as fkbmod, steps as stepsmod
 from fkcore.catalog import Catalog
 from fkcore.cover import cover_power, cover_power_units
 
@@ -153,12 +154,12 @@ class StagePowerTest(unittest.TestCase):
 
 class TrimOptionTest(unittest.TestCase):
     def test_the_steps_option(self):
-        self.assertTrue(flow._trim({}, "cover power"))
-        self.assertTrue(flow._trim({"trim": True}, "cover power"))
-        self.assertTrue(flow._trim({"trim": "on"}, "cover power"))
-        self.assertFalse(flow._trim({"trim": "off"}, "cover robots"))
-        with self.assertRaises(flow.FlowError) as cm:
-            flow._trim({"trim": "some"}, "cover power")
+        self.assertTrue(stepsmod._trim({}, "cover power"))
+        self.assertTrue(stepsmod._trim({"trim": True}, "cover power"))
+        self.assertTrue(stepsmod._trim({"trim": "on"}, "cover power"))
+        self.assertFalse(stepsmod._trim({"trim": "off"}, "cover robots"))
+        with self.assertRaises(fkbmod.FkbError) as cm:
+            stepsmod._trim({"trim": "some"}, "cover power")
         self.assertIn("cover power --trim some: on (the default", str(cm.exception))
 
 

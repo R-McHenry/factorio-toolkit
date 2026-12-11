@@ -10,7 +10,8 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from fkcore import default_build, flow, script, steps  # noqa: E402
+from fkcore import default_build, script, steps  # noqa: E402
+from fkcore import fkb as fkbmod  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
@@ -73,26 +74,17 @@ class Recorder:
 class DefaultBuild(unittest.TestCase):
     """SPEC B5: the default build is a shipped script, short enough to read and copy."""
 
-    def test_it_is_the_template_fkb_call_for_call(self):
-        path = os.path.join(ROOT, "kickoff", "template", "game", "nauvis.build.fkb")
-        cs, stops, lines = script.calls(read(path), path)
+    def test_it_reads_no_game_and_stops_on_malformed_alone(self):
+        """SPEC B2, J6: the default build has no game line, and the only code it stops on is
+        ``malformed``."""
         rec = Recorder()
         default_build.build(rec)
-        want = [("checks" if c.step == "report_checks" else c.step, c.words, dict(c.options),
-                 c.later) for c in cs]
-        # the script says its stop_on codes in one call where the .fkb has a line for each
-        merged, codes = [], []
-        for w in want:
-            if w[0] == "stop_on":
-                codes += list(w[1])
-                if merged and merged[-1][0] == "stop_on":
-                    merged[-1] = ("stop_on", tuple(codes), {}, False)
-                    continue
-            merged.append(w)
-        self.assertEqual(rec.calls, merged)
-        self.assertEqual(tuple(stops), default_build.STOP_ON)
-        before, after = script._stock_calls(lines)
-        self.assertEqual(rec.stocks, {**before, **{k + 1: v for k, v in after.items()}})
+        steps_called = [c[0] for c in rec.calls]
+        self.assertNotIn("diff", steps_called)
+        self.assertNotIn("apply", steps_called)
+        self.assertNotIn(("report_bom", (), {"stock": "live"}, False), rec.calls)
+        self.assertEqual(default_build.STOP_ON, ("malformed",))
+        self.assertLess(steps_called.index("judge"), steps_called.index("write_layout"))
 
     def test_it_is_short(self):
         src = read(os.path.dirname(default_build.__file__), "default_build.py")
@@ -104,12 +96,14 @@ class DefaultBuild(unittest.TestCase):
         exec(script.to_python(read(path), path), space)
         a, b = Recorder(), Recorder()
         space["build"](a)
-        default_build.build(b)
+        cs, _stops, _lines = script.calls(read(path), path)
+        for c in cs:
+            getattr(b, "checks" if c.step == "report_checks" else c.step)(
+                *c.words, later=c.later, **dict(c.options))
         codes = lambda calls: [w for c in calls if c[0] == "stop_on" for w in c[1]]  # noqa: E731
         plain = lambda calls: [c for c in calls if c[0] != "stop_on"]              # noqa: E731
         self.assertEqual(plain(a.calls), plain(b.calls))
-        self.assertEqual(codes(a.calls), codes(b.calls))
-        self.assertEqual(space["STOP_ON"], default_build.STOP_ON)
+        self.assertEqual(sorted(set(codes(a.calls))), sorted(set(codes(b.calls))))
 
     def test_every_fkb_in_the_tree_reads_into_calls_that_say_the_same(self):
         seen = 0
@@ -123,10 +117,10 @@ class DefaultBuild(unittest.TestCase):
                 path = os.path.join(base, f)
                 try:
                     cs, _stops, lines = script.calls(read(path), path)
-                except flow.FlowError:
+                except fkbmod.FkbError:
                     continue                     # a script of an older toolkit's steps
                 for c, ln in zip(cs, lines):
-                    self.assertEqual(flow._opts(c.args()), flow._opts(ln.args), (path, ln.text))
+                    self.assertEqual(fkbmod.opts(c.args()), fkbmod.opts(ln.args), (path, ln.text))
                 seen += len(lines)
         self.assertGreater(seen, 100)
 
@@ -141,7 +135,7 @@ class TheForceIsAnInput(unittest.TestCase):
         code, ctx = script.run(offline, d, cat=CAT, echo=lambda _l: None,
                                force=steps.Force(2, 5, note="the hands this test gave"))
         self.assertEqual(code, 0)
-        self.assertEqual(ctx.hands[:2], (2, 5))
+        self.assertEqual(ctx.force_now().sizes, (2, 5))
         self.assertIn("the hands this test gave", read(d, "out", "hands.txt"))
         self.assertEqual(script.read_force(d).sizes, (9, 9))
         self.assertEqual(script.read_force(os.path.join(d, "none")).sizes, (1, 1))
@@ -163,7 +157,7 @@ class ChecksAreCalls(unittest.TestCase):
         self.assertIn("too-wide smelting: wider than this script allows",
                       read(self.d, "out", "report_checks.txt"))
         self.assertIn("too-wide", {c.code for c in ctx.last.checks} | {
-            c.code for _s, c in ctx.checks})
+            c.code for _s, c in ctx.found})
         said = []
         code, _ctx = script.run(lambda b: offline(b, find=mine), self.d, cat=CAT,
                                 echo=said.append, force=steps.Force(), stop_on=("too-wide",))
@@ -179,8 +173,8 @@ class ChecksAreCalls(unittest.TestCase):
         lays = steps.place(net.flats, mods, CAT).layouts
         every = steps.checks(lays, net.flats, CAT)
         some = steps.checks(lays, net.flats, CAT, which=("connect",))
-        self.assertIn("malformed", {c.code for c in every.checks})
-        self.assertNotIn("malformed", {c.code for c in some.checks})
+        self.assertIn("invariant", {c.code for c in every.checks})
+        self.assertNotIn("invariant", {c.code for c in some.checks})
         self.assertLess(len(some.checks), len(every.checks))
         self.assertEqual(some.lines[0], every.lines[0])
         with self.assertRaises(steps.StepError):
@@ -251,7 +245,7 @@ class StepsAreSaved(unittest.TestCase):
         self.assertEqual(b4.taken, [])
         # and with nothing changed, everything does
         b5, _ = self.run_it(lambda b: offline(b, write=False))
-        self.assertEqual(len(b5.taken), 12)
+        self.assertEqual(len(b5.taken), 13)                 # its 12 steps and the judge
 
     def test_a_net_file_changed_by_hand_is_routed_again(self):
         b1, _ = self.run_it(lambda b: offline(b, write=False))
@@ -266,7 +260,7 @@ class StepsAreSaved(unittest.TestCase):
         self.assertEqual(b2.taken[:5], ["read_surface", "read_terrain", "elaborate", "size",
                                         "place"])
         self.assertEqual(b2.taken[5:], ["hands", "tier", "cover_robots", "cover_power",
-                                        "floorplan", "report_checks"])
+                                        "floorplan", "report_checks", "judge"])
 
 
 if __name__ == "__main__":

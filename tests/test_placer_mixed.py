@@ -7,7 +7,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import codec, expand, fkp, flow, lang, placer, size, terrain
+from fkcore import codec, expand, fkp, lang, placer, size, terrain
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.fragments import fragment
@@ -328,7 +329,7 @@ class SizeFromPatchTest(unittest.TestCase):
         self.write("t.surface", SURFACE)
         self.write("t.build.fkb", SCRIPT)
         self.write("iron.fk", AUTO)
-        flow.run(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None)
+        scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
         sized = self.read("size.txt")
         self.assertIn("sized: ore n=14 (auto 4..30)", sized)
         self.assertIn("14 drills stand on it with their mining areas off other resources", sized)
@@ -349,7 +350,7 @@ class SizeFromPatchTest(unittest.TestCase):
         self.write("t.surface", SURFACE)
         self.write("t.build.fkb", SCRIPT)
         self.write("iron.fk", AUTO.replace("n=auto 4..30", "n=8"))
-        flow.run(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None)
+        scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
         checks = self.read("checks.txt") if os.path.exists(
             os.path.join(self.dir, "out", "checks.txt")) else self.read("report_checks.txt")
         self.assertIn("mixed-patch", checks)

@@ -10,7 +10,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, fkp, script, togame
+from fkcore import fkp, script, togame
+from fkcore import fkb as fkbmod
 from fkcore.catalog import Catalog
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -147,12 +148,12 @@ class PatchTest(Case):
 
     def test_what_a_patch_may_follow_and_must_name(self):
         with script.Build(self.root, cat=CAT, echo=lambda s: None) as b:
-            with self.assertRaises(flow.FlowError):
+            with self.assertRaises(fkbmod.FkbError):
                 b.after("floorplan", slow, **HAND)
-            with self.assertRaises(flow.FlowError):
+            with self.assertRaises(fkbmod.FkbError):
                 b.after("route", slow, module="main/belts")
             b.after("route", slow, script.Target("main/belts", (0, 2), "inserter"))
-            with self.assertRaises(flow.FlowError):          # the default name, twice
+            with self.assertRaises(fkbmod.FkbError):          # the default name, twice
                 b.after("route", slow, **HAND)
         self.assertEqual(b.patches[0].name, "slow@main/belts:0,2")
 

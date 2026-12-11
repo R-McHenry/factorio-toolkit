@@ -35,26 +35,14 @@ CARRIERS = ("belts", "inserters", "poles", "pipes")
 _BELT, _PIPE, _HAND = "transport-belt", "pipe", "inserter"
 
 
-def stock(ctx):
-    """The stock this build talks about, read once: live when the game link is on (and kept in
-    out/stock.json), else the last saved read, else None."""
-    got = getattr(ctx, "_fk_stock", False)
+def stock(b):
+    """The stock this build talks about, read once: the last saved read
+    (``out/stock.json``, which ``fk diff --stock`` and ``fk apply`` write), else None."""
+    got = b.stock_read
     if got is not False:
         return got
-    got = None
-    if ctx.surface is not None:
-        if ctx.link is None and ctx.link_error is None:
-            from . import link as linkmod
-            ctx.link, ctx.link_error = linkmod.open_from_env()
-        if ctx.link is not None:
-            try:
-                got = mat.read_network(ctx.link, ctx.surface.force_name, ctx.surface.name)
-                mat.save_stock(ctx.root, got, "fk build")
-            except Exception:                        # noqa: BLE001 - a report, never a stop
-                got = None
-    if got is None:
-        got = mat.last_stock(ctx.root)
-    ctx._fk_stock = got
+    got = mat.last_stock(b.root)
+    b.stock_read = got
     return got
 
 
@@ -160,10 +148,10 @@ def _carried_text(c):
 
 
 # -- the lines ------------------------------------------------------------------------------------
-def _write(ctx, lines, first):
+def _write(b, lines, first):
     try:
-        os.makedirs(ctx.out, exist_ok=True)
-        with open(os.path.join(ctx.out, "stock.txt"), "w" if first else "a", encoding="utf-8",
+        os.makedirs(b.out, exist_ok=True)
+        with open(os.path.join(b.out, "stock.txt"), "w" if first else "a", encoding="utf-8",
                   newline="\n") as fh:
             fh.write(("" if first else "\n") + "\n".join(lines) + "\n")
     except OSError:
@@ -177,15 +165,15 @@ def _against(bill, st):
     return f" against {st.where()}; {mat.short_text(bill, st)}"
 
 
-def before_route(ctx):
+def before_route(b):
     """The lines a build prints before it routes (and keeps in out/stock.txt)."""
-    lines, st = [], stock(ctx)
+    lines, st = [], stock(b)
     est_all = {}
-    for factory, lay in ctx.layouts.items():
-        flat = ctx.flats.get(factory)
-        prev = ctx.previous.get(factory)
+    for factory, lay in b.layouts.items():
+        flat = b.flats.get(factory)
+        prev = b.previous.get(factory)
         ents = list(lay.entities.values())
-        added, dnp, kept = mat.added_bill(ctx.cat, lay, prev)
+        added, dnp, kept = mat.added_bill(b.cat, lay, prev)
         n = sum(added.values())
         sealed = len({k.rpartition(".")[0] for k in getattr(lay, "ports", {})})
         lines.append(f"stock before routing ({factory}): place laid {mat.num(len(ents))} "
@@ -194,7 +182,7 @@ def before_route(ctx):
                      + (f"; {sum(dnp.values())} dnp, never built, apart" if dnp else "") + ")")
         if added:
             lines.append(f"  {mat.bill_text(added, st, label='new')}{_against(added, st)}")
-        est = estimate(flat, lay, ctx.cat) if flat is not None else None
+        est = estimate(flat, lay, b.cat) if flat is not None else None
         est_all[factory] = est
         if est is not None:
             lines.append(
@@ -206,7 +194,7 @@ def before_route(ctx):
                 + f" apart (a spanning tree of the tile distances between ends: a rough size), about "
                 f"{mat.num(est['hands'])} inserters (one per machine end)")
         if prev is not None:
-            lines.append(f"  the committed layout carries {_carried_text(_carried(ctx.cat, prev))}"
+            lines.append(f"  the committed layout carries {_carried_text(_carried(b.cat, prev))}"
                          "; routes that still fit are kept, so a build adds less than the "
                          "estimate when few nets change")
         if est is not None:
@@ -215,24 +203,24 @@ def before_route(ctx):
                             (_HAND, est["hands"])):
                 if k:
                     guess[item] = guess.get(item, 0) + k
-            bd = mat.breakdown(ctx.cat, guess)
+            bd = mat.breakdown(b.cat, guess)
             lines.append("  material (estimate): " + mat.share_text(
                 bd, "what place laid new and every net routed anew", be="would be about"))
-    ctx._fk_estimate = est_all
+    b.stock_estimate = est_all
     if lines:
-        _write(ctx, lines, True)
+        _write(b, lines, True)
     return lines
 
 
-def after_cover(ctx):
+def after_cover(b):
     """The exact lines once the layout is routed and covered (and in out/stock.txt)."""
-    lines, st = [], stock(ctx)
-    est_all = getattr(ctx, "_fk_estimate", {}) or {}
-    for factory, lay in ctx.layouts.items():
-        prev = ctx.previous.get(factory)
+    lines, st = [], stock(b)
+    est_all = getattr(b, "stock_estimate", {}) or {}
+    for factory, lay in b.layouts.items():
+        prev = b.previous.get(factory)
         ents = list(lay.entities.values())
-        added, dnp, kept = mat.added_bill(ctx.cat, lay, prev)
-        whole = mat.bill_of(ctx.cat, ents)
+        added, dnp, kept = mat.added_bill(b.cat, lay, prev)
+        whole = mat.bill_of(b.cat, ents)
         lines.append(f"stock after routing and covering ({factory}): {mat.num(len(ents))} "
                      f"entities, {mat.num(sum(added.values()))} new against the committed layout "
                      f"({mat.num(kept)} stand as committed"
@@ -245,19 +233,19 @@ def after_cover(ctx):
             # was 1 new against the committed layout, never short)
             lines.append(f"  the whole layout against the kit (the stock read at tick 0): "
                          f"{mat.short_text(whole, st)}")
-        for step, said in sorted((getattr(ctx, "_fk_over", None) or {}).get(factory, {}).items()):
+        for step, said in sorted((getattr(b, "stock_over", None) or {}).get(factory, {}).items()):
             for o, text in said:
                 lines.append(f"  short[{o.item}={o.over}] {text}")
-        c = _carried(ctx.cat, lay)
+        c = _carried(b.cat, lay)
         est = est_all.get(factory)
         lines.append(f"  routed and covered: {_carried_text(c)}"
                      + (f" (the estimate before routing: about {mat.num(est['belt_tiles'])} belt "
                         f"tiles, {mat.num(est['hands'])} inserters)" if est else ""))
         if added:
-            lines.append(f"  material: {mat.share_text(mat.breakdown(ctx.cat, added), 'what this build adds')}")
+            lines.append(f"  material: {mat.share_text(mat.breakdown(b.cat, added), 'what this build adds')}")
         if whole != added:
-            lines.append(f"  material: {mat.share_text(mat.breakdown(ctx.cat, whole), 'the whole layout')}")
+            lines.append(f"  material: {mat.share_text(mat.breakdown(b.cat, whole), 'the whole layout')}")
     if lines:
-        _write(ctx, lines, not os.path.exists(os.path.join(ctx.out, "stock.txt"))
-               or not getattr(ctx, "_fk_estimate", None))
+        _write(b, lines, not os.path.exists(os.path.join(b.out, "stock.txt"))
+               or not getattr(b, "stock_estimate", None))
     return lines

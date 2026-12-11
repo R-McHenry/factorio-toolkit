@@ -6,7 +6,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import centres, codec, connect, expand, fkp, flow, lang, route
+from fkcore import centres, codec, connect, expand, fkp, lang, route
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, elaborate_file
 
@@ -154,8 +155,8 @@ class LabFluidsFlowTest(unittest.TestCase):
         cls.dir = tempfile.mkdtemp(prefix="fkfluids-")
         for name in ("steam.fk", "sulfur.fk", "lab.surface", "lab.build.fkb"):
             shutil.copy(os.path.join(GAME, name), cls.dir)
-        cls.code, cls.ctx = flow.run(os.path.join(cls.dir, "lab.build.fkb"), cat=CAT,
-                                     echo=lambda _l: None)
+        cls.code, cls.ctx = scriptmod.run_fkb(os.path.join(cls.dir, "lab.build.fkb"), cat=CAT,
+                                     echo=lambda _l: None, resume=False)
 
     @classmethod
     def tearDownClass(cls):
@@ -167,7 +168,7 @@ class LabFluidsFlowTest(unittest.TestCase):
 
     def test_it_builds_with_only_the_known_warnings(self):
         self.assertEqual(self.code, 0, self.ctx.log)
-        self.assertEqual(sorted((c.code, c.where) for _s, c in self.ctx.checks),
+        self.assertEqual(sorted((c.code, c.where) for _s, c in self.ctx.found),
                          [("no-feed", "steam b1"), ("no-feed", "steam b2"),
                           ("no-taker", "sulfur chem")])
         text = self.read("out/report_checks.txt")

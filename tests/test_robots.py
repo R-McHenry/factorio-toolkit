@@ -4,7 +4,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import compose, expand, fkp, flow, lang, robots
+from fkcore import compose, expand, fkp, lang, robots
+from fkcore import script as scriptmod
 from fkcore import surface as surfacemod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
@@ -174,13 +175,13 @@ class LogisticGateTest(unittest.TestCase):
             with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
         script = os.path.join(d, "nauvis.build.fkb")
-        code, ctx = flow.run(script, cat=CAT, echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         with open(os.path.join(d, "out", "cover_robots.txt"), encoding="utf-8") as fh:
             text = fh.read()
         self.assertIn("2 roboports; 1/1 logistic chests inside a logistic area; 1/1 logistic= "
                       "gates inside one", text)
-        self.assertEqual([c for _s, c in ctx.checks
+        self.assertEqual([c for _s, c in ctx.found
                           if c.code in ("no-robots", "logistic-out-of-range")], [])
         # the same design on a free surface: cover robots places nothing, the floorplan says so
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
@@ -189,9 +190,9 @@ class LogisticGateTest(unittest.TestCase):
         for name in os.listdir(d):
             if name.endswith(".fkp"):
                 os.remove(os.path.join(d, name))
-        code, ctx = flow.run(script, cat=CAT, echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
-        dead = [c for _s, c in ctx.checks if c.code == "logistic-out-of-range"]
+        dead = [c for _s, c in ctx.found if c.code == "logistic-out-of-range"]
         self.assertEqual(len(dead), 1, dead)
         self.assertTrue(any("!! LOGISTIC OUT OF RANGE: 1 never fire" in ln for ln in ctx.log),
                         ctx.log)                                  # the step's one-line summary
@@ -322,7 +323,7 @@ class SurfaceNetworkTest(unittest.TestCase):
         script = os.path.join(d, "nauvis.build.fkb")
 
         def cover_txt():
-            code, ctx = flow.run(script, cat=CAT, echo=lambda _l: None)
+            code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
             self.assertEqual(code, 0, ctx.log)
             with open(os.path.join(d, "out", "cover_robots.txt"), encoding="utf-8") as fh:
                 return fh.read(), ctx
@@ -330,7 +331,7 @@ class SurfaceNetworkTest(unittest.TestCase):
         text, ctx = cover_txt()
         self.assertIn("0 roboports; 2/2 logistic chests inside a logistic area (2 of them in "
                       "the surface network's)", text)
-        self.assertFalse([c for _s, c in ctx.checks if c.code == "no-robots"])
+        self.assertFalse([c for _s, c in ctx.found if c.code == "no-robots"])
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(files["nauvis.surface"].replace("14,-14", "200,-14"))
         text, ctx = cover_txt()
@@ -368,11 +369,11 @@ class OverStockTest(unittest.TestCase):
 
     def build(self, script):
         said = []
-        code, ctx = flow.run(script, cat=CAT, echo=said.append)
+        code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=said.append, resume=False)
         self.assertEqual(code, 0, ctx.log)
         with open(os.path.join(os.path.dirname(script), "out", "cover_robots.txt"),
                   encoding="utf-8") as fh:
-            return fh.read(), [c for _s, c in ctx.checks if c.code == "over-stock"], said
+            return fh.read(), [c for _s, c in ctx.found if c.code == "over-stock"], said
 
     def test_a_roboport_past_the_kit_is_a_check_and_short_in_the_bill(self):
         text, over, said = self.build(self.game('{"roboport": 0}', 0))

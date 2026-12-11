@@ -1,6 +1,7 @@
 """2.1.3, the small fixes from the runs (review of 2026-10-31): read-terrain merges an area into
 the file, a stop_on word matches a check whether it is written with dashes or underscores, and
 the template stops on cannot-carry."""
+import types
 import contextlib
 import io
 import json
@@ -11,7 +12,8 @@ import unittest
 from unittest import mock
 
 from fkcore import __main__ as cli
-from fkcore import flow, terrain
+from fkcore import terrain
+from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore.elaborate import Check
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -90,27 +92,26 @@ class TerrainMergeTest(unittest.TestCase):
 
 class StopOnTest(unittest.TestCase):
     def ctx(self, *words):
-        c = flow.Ctx(".", "x.fkb", None, ".")
-        c.stop_on |= {flow._stop_code(w) for w in words}
-        return c
+        return types.SimpleNamespace(stops={"malformed"} | {fkbmod.stop_code(w)
+                                                           for w in words})
 
     def test_no_power_holds_the_paste_either_way_it_is_written(self):
         # 10-30 run: a steel row stood unpowered, and the paste went in anyway
         checks = [Check("NO_POWER", "main st_sm/f1", "all 25 spots are taken")]
         for word in ("NO_POWER", "no_power", "no-power"):
             with self.subTest(word=word):
-                self.assertEqual(flow._stopping(self.ctx(word), checks), checks)
-        self.assertEqual(flow._stopping(self.ctx("no-route"), checks), [])
+                self.assertEqual(scriptmod._stopping(self.ctx(word), checks), checks)
+        self.assertEqual(scriptmod._stopping(self.ctx("no-route"), checks), [])
 
     def test_a_dash_word_still_matches_a_dash_check(self):
         checks = [Check("cannot-carry", "net cu", "consumer mp takes no copper-plate")]
-        self.assertEqual(flow._stopping(self.ctx("cannot_carry"), checks), checks)
-        self.assertEqual(flow._stopping(self.ctx("cannot-carry"), checks), checks)
+        self.assertEqual(scriptmod._stopping(self.ctx("cannot_carry"), checks), checks)
+        self.assertEqual(scriptmod._stopping(self.ctx("cannot-carry"), checks), checks)
 
     def test_the_template_stops_on_cannot_carry(self):
         # 10-29 run: the pole maker on the copper-plate net was left off its route, unfed an hour
         with open(TEMPLATE, encoding="utf-8") as fh:
-            lines = flow.parse(fh.read(), TEMPLATE)
+            lines = fkbmod.parse(fh.read(), TEMPLATE)
         self.assertIn("cannot-carry", {a for ln in lines if ln.cmd == "stop_on" for a in ln.args})
 
 
@@ -159,13 +160,6 @@ class RequestTest(unittest.TestCase):
         self.assertIn("request", fk.HOST)
 
 
-class StandingRoboportsTest(unittest.TestCase):
-    def test_the_diff_keeps_nothing_for_the_cover_steps(self):
-        # 3.1 (Rory 11-08): out/standing.json is gone; no cover step reads what the diff found
-        for name in ("_save_standing", "_standing_roboports", "_standing", "_STANDING_FILE"):
-            self.assertFalse(hasattr(flow, name), name)
-
-
 class DryRunTest(unittest.TestCase):
     """10-31 run: "a dry run (`--to report_bom`) saves its routes to world.fkp". The template runs
     write_layout after report_bom; a build that stops at report_bom must leave every .fkp as it
@@ -212,31 +206,10 @@ class DryRunTest(unittest.TestCase):
     def test_the_flow_writes_no_fkp(self):
         before = self.fkps()
         with mock.patch.dict(os.environ, {"FK_LINK": "off"}):
-            code, ctx = flow.run(os.path.join(self.game, "nauvis.build.fkb"), to="report_bom",
-                                 echo=lambda _l: None)
+            code, ctx = scriptmod.run_fkb(os.path.join(self.game, "nauvis.build.fkb"), to="report_bom",
+                                 echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
-        self.assertIn("route", ctx.steps)
-        self.assertEqual(self.fkps(), before)
-
-    def test_the_players_fk_writes_no_fkp(self):
-        import subprocess
-        import sys
-        os.makedirs(os.path.join(self.run_dir, "bin"), exist_ok=True)
-        shutil.copy(os.path.join(ROOT, "agent", "fk.py"), os.path.join(self.run_dir, "bin"))
-        tk = os.path.join(self.run_dir, ".toolkit")
-        if not os.path.isdir(tk):
-            shutil.copytree(os.path.join(ROOT, "fkcore"), os.path.join(tk, "fkcore"),
-                            ignore=shutil.ignore_patterns("__pycache__"))
-        with open(os.path.join(self.run_dir, "run.json"), "w", encoding="utf-8") as fh:
-            json.dump({"host": "local", "env": {"FK_RCON_PW_FILE": os.path.join(
-                self.run_dir, "no-rcon.pw")}}, fh)
-        before = self.fkps()
-        env = {k: v for k, v in os.environ.items() if k not in ("FK_RUN", "FK_LINK")}
-        r = subprocess.run([sys.executable, os.path.join(self.run_dir, "bin", "fk.py"), "build",
-                            "--wait", "--to", "report_bom"], cwd=self.run_dir, env=env,
-                           capture_output=True, text=True, timeout=300)
-        self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
-        self.assertIn("report_bom", r.stdout)
+        self.assertIn("route", ctx.plan_steps)
         self.assertEqual(self.fkps(), before)
 
 

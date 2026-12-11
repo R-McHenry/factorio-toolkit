@@ -488,7 +488,7 @@ def run_module(rec, mod):
 
 def run_fk(rec, path, plot="200x200"):
     sys.path.insert(0, ROOT)
-    from fkcore import flow
+    from fkcore import script as scriptmod
     from fkcore.catalog import Catalog
     from tests import test_examples_docs as ted
     path = os.path.abspath(path)
@@ -505,8 +505,8 @@ def run_fk(rec, path, plot="200x200"):
             fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size {plot}\n")
         rec.source = f"fk:{os.path.relpath(path, ROOT) if path.startswith(ROOT) else path}"
         said = []
-        code, _ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=Catalog.load(),
-                              echo=said.append)
+        code, _ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=Catalog.load(),
+                              echo=said.append, resume=False)
         last = next((str(s).strip() for s in reversed(said) if str(s).strip()), "")
         return f"exit {code}" + (f": {last[:120]}" if code else "")
     finally:

@@ -11,8 +11,10 @@ import unittest
 from contextlib import redirect_stdout
 from unittest import mock
 
+from fkcore import togame as togamemod
 from fkcore import __main__ as cli
-from fkcore import adopt, alone, apply as applymod, capture, codec, flow, link, look, own, \
+from fkcore import script as scriptmod
+from fkcore import adopt, alone, apply as applymod, capture, codec, link, look, own, \
     placements, scene, sense, settings, wires
 from fkcore import surface as surfacemod
 from fkcore.catalog import Catalog
@@ -193,16 +195,17 @@ class AloneRecordTest(unittest.TestCase):
         self.assertEqual((got.module, got.source, got.origin, got.surface),
                          ("smelting", "alone", [plot[0], plot[1]], "lab"))
         self.assertEqual(tuple(got.area), alone.box(*slot))
-        # the build records it once its apply step ran (flow.run echoed one), not before
+        # the build records it once its apply step ran (scriptmod.run_fkb echoed one), not before
         steps = ["[ 1/3] read_surface lab", "[12/13] apply lab area 0,0,1,1: 3 entities"]
 
-        def fake_run(script, cat=None, echo=None, link=None, extra=None, compiled=None):
+        def fake_run(script, cat=None, echo=None, link=None, extra=None, compiled=None,
+                     game=False):
             for s in steps:
                 echo(s)
             return 0, mock.Mock()
         r = mock.Mock()
         r.lua.return_value = "0"
-        with mock.patch.object(alone.flow, "run", side_effect=fake_run):
+        with mock.patch.object(alone.script, "run_fkb", side_effect=fake_run):
             built = alone.build(r, game, "iron")
         self.assertTrue(any("placement iron: recorded" in ln for ln in built.lines))
 
@@ -609,11 +612,11 @@ class MateRoundTripTest(unittest.TestCase):
                 mock.patch.object(link, "paste", self.paste), \
                 mock.patch.object(link, "ghosts", return_value={"n": 0, "missed": {}}), \
                 mock.patch.object(wires, "run", return_value=wires.Pass()), \
-                mock.patch.object(flow, "_read_roboports", return_value=[]), \
+                mock.patch.object(togamemod, "_read_roboports", return_value=[]), \
                 mock.patch("fkcore.supply.read", return_value=None), \
                 mock.patch("fkcore.supply.mark_ghosts"):
-            code, ctx = flow.run(os.path.join(self.game, "nauvis.build.fkb"), cat=CAT,
-                                 echo=said.append, link=lk)
+            code, ctx = scriptmod.run_fkb(os.path.join(self.game, "nauvis.build.fkb"), cat=CAT,
+                                 echo=said.append, link=lk, resume=False, game=True)
         self.assertEqual(code, 0, "\n".join(said))
         rep = ctx.last_diff
         by = {v.key: v for v in rep.verdicts}

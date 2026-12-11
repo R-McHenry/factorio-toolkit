@@ -1,10 +1,13 @@
 """4.0.17 ``route --cost``: the router's prices (belt a tile, turn, underground pair, splitter) set
 per route, and the open-ground tunnels a belt price above an underground's per-tile price opens."""
+import types
 import os
 import unittest
 from unittest import mock
 
-from fkcore import centres, connect, expand, fkp, flow, lang, lanesearch, route, steiner
+from fkcore import routestep
+from fkcore import centres, connect, expand, fkp, lang, lanesearch, route, steiner
+from fkcore import fkb as fkbmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.steiner import Grid
@@ -183,10 +186,10 @@ class RouteLayout(unittest.TestCase):
         self.assertNotEqual(a, b)
 
     def test_step_option(self):
-        with self.assertRaises(flow.FlowError):
-            flow.s_route(None, ["--cost", "tile=2"])
-        with self.assertRaises(flow.FlowError):
-            flow.s_route(None, ["--cost"])
+        with self.assertRaises(fkbmod.FkbError):
+            routestep.settings(types.SimpleNamespace(plan_steps=[], fresh=False, layouts={}, previous={}, cat=CAT), ["--cost", "tile=2"])
+        with self.assertRaises(fkbmod.FkbError):
+            routestep.settings(types.SimpleNamespace(plan_steps=[], fresh=False, layouts={}, previous={}, cat=CAT), ["--cost"])
 
 
 if __name__ == "__main__":

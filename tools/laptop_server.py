@@ -2160,7 +2160,8 @@ def check_circuits():
     text; then the diff, before and after raw fields are changed by hand."""
     import json
     import tempfile
-    from fkcore import flow, lab
+    from fkcore import lab
+    from fkcore import script as scriptmod
     run = tempfile.mkdtemp(prefix="fkcircuits-")
     game = os.path.join(run, "game")
     os.makedirs(game)
@@ -2230,9 +2231,9 @@ def check_circuits():
                 fh.write("\n".join(script) + "\n")
 
             def hand():
-                _code, ctx = flow.run(os.path.join(ws, "check.fkb"), echo=lambda _s: None,
-                                      link=r)
-                return [c.msg for _step, c in ctx.checks if c.code == "by-hand"]
+                _code, ctx = scriptmod.run_fkb(os.path.join(ws, "check.fkb"),
+                                               echo=lambda _s: None, link=r, game=True, resume=False)
+                return [c.msg for _step, c in ctx.found if c.code == "by-hand"]
             before = hand()
             print(f"hand edits after the build: {len(before)}")
             r.lua(edit.replace("AREA", box))
@@ -2437,7 +2438,8 @@ rcon.print('ok')"""
 def _flow_build(files, name):
     """Build a .fk on paper in a temp dir (the flow up to write_layout): -> its .fkp Layout."""
     import tempfile
-    from fkcore import flow, fkp
+    from fkcore import fkp
+    from fkcore import script as scriptmod
     d = tempfile.mkdtemp(prefix="fkpower-")
     files = dict(files)
     files.setdefault("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\nelaborate\n"
@@ -2447,7 +2449,7 @@ def _flow_build(files, name):
     for fn, text in files.items():
         with open(os.path.join(d, fn), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
-    code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), echo=lambda _l: None)
+    code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), echo=lambda _l: None, resume=False)
     lay = fkp.load(os.path.join(d, f"{name}.fkp"))
     shutil.rmtree(d, True)
     return lay, ctx

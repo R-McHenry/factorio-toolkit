@@ -9,13 +9,16 @@ A setting is written in three places, the later laid over the earlier: the build
 ``RouteCtx`` the router ran with: the settings a net is routed under are the ones written. The
 last class holds the compile key.
 """
+import types
 import os
 import shutil
 import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import centres, design, expand, flow, lang, route, routesettings, settingwords
+from fkcore import routestep
+from fkcore import centres, design, expand, lang, route, routesettings, settingwords
+from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -179,8 +182,8 @@ class RoutedTest(unittest.TestCase):
             fh.write(SRC.format(module="settings: far off", words="accept share",
                                 body="settings top: ground weight 2"))
         with _Ctx() as c:
-            code, _ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
-                                  echo=lambda _line: None, to="route")
+            code, _ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
+                                  echo=lambda _line: None, to="route", resume=False)
         self.assertEqual(code, 0)
         self.assertEqual(c.of("other"), "far auto, ground weight 3")                 # the build
         self.assertEqual(c.of("m/e"), "far off, ground weight 3")                    # its module
@@ -197,8 +200,8 @@ class RoutedTest(unittest.TestCase):
 
     def test_a_build_script_setting_that_does_not_read_stops_the_build(self):
         for opt in ("--settings", "--ladder"):
-            with self.assertRaises(flow.FlowError) as e:
-                flow.s_route(None, [opt, "far=maybe"])
+            with self.assertRaises(fkbmod.FkbError) as e:
+                routestep.settings(types.SimpleNamespace(plan_steps=[], fresh=False, layouts={}, previous={}, cat=CAT), [opt, "far=maybe"])
             self.assertIn("route --settings: far maybe: far takes", str(e.exception))
 
 

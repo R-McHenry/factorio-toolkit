@@ -382,9 +382,9 @@ class SourceRegionTest(unittest.TestCase):
         return d
 
     def _gear(self, d):
-        from fkcore import flow
-        code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), to="route", cat=CAT,
-                             echo=lambda _l: None)
+        from fkcore import fkb as fkbmod, script as scriptmod
+        code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), to="route", cat=CAT,
+                             echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0)
         lay = ctx.layouts["main"]
         tiles = {t for e in lay.entities.values() if e.owner == "~gear"
@@ -433,11 +433,11 @@ class SourceRegionTest(unittest.TestCase):
     def test_keep_out_in_a_module_and_live_are_refused(self):
         with self.assertRaises(lang.FkSyntaxError):
             lang.parse('module M size 4x4 {\n  keep-out "water"\n}\n', "t.fk")
-        from fkcore import flow
+        from fkcore import fkb as fkbmod, script as scriptmod
         d = self._game("keep-out live")
-        with self.assertRaises(flow.FlowError):
-            flow.run(os.path.join(d, "nauvis.build.fkb"), to="route", cat=CAT,
-                     echo=lambda _l: None, link=False)
+        with self.assertRaises(fkbmod.FkbError):
+            scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), to="route", cat=CAT,
+                     echo=lambda _l: None, link=False, resume=False)
 
 
 class LookFootprintTest(unittest.TestCase):

@@ -347,8 +347,10 @@ def _model(models, factory, flat):
 
 
 # -- helpers (moved from fkcore.flow as they were; their build context is now an argument) ------
-def _invariant_checks(where, problems):
-    return [Check("malformed", where, p) for p in problems]
+def _invariant_checks(where, problems, code="invariant"):
+    """The problems of a layout's invariants (``fkp.invariants``) as findings. ``invariant``
+    as a step finds them; ``malformed`` where the writer refuses the layout (SPEC I1, J6)."""
+    return [Check(code, where, p) for p in problems]
 
 
 def _classify(new, prev):
@@ -3614,7 +3616,7 @@ def write_layout(layouts, modules, cat, *, root, surface=None, surface_layout=No
                 keep_prior(path, fkp.dumps(lay, cat), history)
             fkp.save(lay, path, cat)
         except fkp.InvariantError as exc:
-            found.extend(_invariant_checks(where, exc.problems))
+            found.extend(_invariant_checks(where, exc.problems, "malformed"))
             return
         files.append((path, kind, count))
         lines.append(f"wrote {os.path.basename(path)}: {count} {word}")

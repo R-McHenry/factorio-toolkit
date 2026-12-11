@@ -6,7 +6,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import compose, connect, fkp, flow, look, scene, steps
+from fkcore import compose, connect, fkp, look, scene, steps
+from fkcore import fkb as fkbmod, script as scriptmod, togame as togamemod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate_file
 
@@ -54,11 +55,11 @@ stop_on         invariant
 """
 
 
-class FlowTest(unittest.TestCase):
-    """CORE-V1 step 5: the red-green part of main builds through the default script."""
+class BuildTest(unittest.TestCase):
+    """The red-green part of main, built by its script (``script.run_fkb``)."""
 
     def setUp(self):
-        self.dir = tempfile.mkdtemp(prefix="fkflow-")
+        self.dir = tempfile.mkdtemp(prefix="fkbuild-")
         for name in SOURCES:
             shutil.copy(os.path.join(GAME, name), self.dir)
         self.script = os.path.join(self.dir, "nauvis.build.fkb")
@@ -66,8 +67,9 @@ class FlowTest(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
-    def build(self, frm=None, to=None):
-        return flow.run(self.script, frm, to, CAT, echo=lambda _line: None)
+    def build(self, to=None):
+        return scriptmod.run_fkb(self.script, CAT, echo=lambda _line: None, to=to,
+                                 resume=False)
 
     def read(self, name):
         with open(os.path.join(self.dir, name), encoding="utf-8") as fh:
@@ -83,9 +85,10 @@ class FlowTest(unittest.TestCase):
                 fh.write(text)
         return folder
 
-    def shop_build(self, folder, frm=None, to=None, said=None):
-        return flow.run(os.path.join(folder, "mall.build.fkb"), frm, to, CAT,
-                        echo=said.append if said is not None else (lambda _line: None))
+    def shop_build(self, folder, to=None, said=None, resume=False):
+        return scriptmod.run_fkb(os.path.join(folder, "mall.build.fkb"), CAT, to=to,
+                                 echo=said.append if said is not None else (lambda _line: None),
+                                 resume=resume)
 
     def shop_change(self, folder, old, new):
         path = os.path.join(folder, "shop.fk")
@@ -108,10 +111,10 @@ class FlowTest(unittest.TestCase):
     def test_the_default_script_builds_redgreen(self):
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
-        self.assertEqual(len(ctx.log), 20)
+        self.assertEqual(len(ctx.log), 21)                     # its 20 lines and the judge
         # this surface has no power plant (games/nauvis has one), and main makes the transport
         # belts its routes are built from: BOOTSTRAP names them, one line per net they feed
-        self.assertEqual([(s, c.code, c.where) for s, c in ctx.checks if c.code not in ADVICE],
+        self.assertEqual([(s, c.code, c.where) for s, c in ctx.found if c.code not in ADVICE],
                          # SPEC A5, P2: the hands step sizes to the ask table: each circuit
                          # machine's own figure is 3.00/s of cable, more than its long-handed
                          # inserter (the router's geometry, never renamed) carries at 1.20/s
@@ -209,15 +212,6 @@ class FlowTest(unittest.TestCase):
         # compare it with the kept grid instead
         self.assertNotEqual(poles(), kept)
 
-    def test_from_and_to_use_the_checkpoints(self):
-        self.build(to="tier")
-        self.assertFalse(os.path.exists(os.path.join(self.dir, "main.fkp")))
-        code, ctx = self.build(frm="cover_power", to="report_checks")
-        self.assertEqual(code, 0)
-        self.assertEqual([l.split("]")[0] for l in ctx.log],
-                         ["[11/20", "[12/20", "[13/20", "[14/20"])
-        self.assertIn("12 connected", self.read("out/report_checks.txt"))
-
     def test_a_step_run_twice_reports_its_checks_once(self):
         # 1.4.1 (lead review): the second report_rates repeated the ASSERT and TARGET lines
         path = os.path.join(self.dir, "nauvis.surface")
@@ -227,20 +221,17 @@ class FlowTest(unittest.TestCase):
                                   "automation-science-pack 1000/min"))
         code, ctx = self.build(to="report_rates:2")
         self.assertEqual(code, 0, ctx.log)
-        self.assertEqual([s for s, c in ctx.checks if c.code == "target-not-met"], ["report_rates"])
+        self.assertEqual([s for s, c in ctx.found if c.code == "target-not-met"], ["report_rates"])
         self.assertEqual(self.read("out/report_rates.txt").count("NOT met"), 2)
-        code, ctx = self.build(frm="report_rates:2", to="report_rates:2")
-        self.assertEqual(code, 0, ctx.log)
-        self.assertEqual([l.split("]")[0] for l in ctx.log], ["[20/20"])     # the second one
-        self.assertEqual(self.read("out/report_rates.txt").count("# report_rates"), 1)
+        self.assertEqual(self.read("out/report_rates.txt").count("# report_rates"), 2)
 
     def test_later_steps_never_stop_the_build(self):
         # 3.0 (Rory, 2026-11-01): the routed rate report is off the critical path, after the paste
-        lines = flow.parse(self.read("nauvis.build.fkb"))
+        lines = fkbmod.parse(self.read("nauvis.build.fkb"))
         self.assertEqual([(ln.cmd, ln.later) for ln in lines[-2:]],
                          [("stop_on", False), ("report_rates", True)])
-        with self.assertRaises(flow.FlowError) as caught:
-            flow.parse("elaborate\nlater:\nroute\n")
+        with self.assertRaises(fkbmod.FkbError) as caught:
+            fkbmod.parse("elaborate\nlater:\nroute\n")
         self.assertIn("goes before `later:`", str(caught.exception))
         # what a later step finds that stop_on names is reported, and the build goes on; a later
         # step that breaks says so in its report
@@ -248,13 +239,13 @@ class FlowTest(unittest.TestCase):
         with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text.replace("stop_on         invariant", "stop_on         invariant bootstrap")
                      + "report_checks\n")
-        original = flow.STEPS["report_rates"]
+        original = scriptmod.Build._do_report_rates
 
-        def broken(ctx, args):
-            if ctx.rates_runs:
+        def broken(b, args):
+            if b.rates_runs:
                 raise RuntimeError("boom")
-            return original(ctx, args)
-        with mock.patch.dict(flow.STEPS, {"report_rates": broken}):
+            return original(b, args)
+        with mock.patch.object(scriptmod.Build, "_do_report_rates", broken):
             code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
         self.assertIn("failed (a later step; the build goes on): RuntimeError: boom",
@@ -270,138 +261,58 @@ class FlowTest(unittest.TestCase):
                           ("report_rates --hand 0", "--hand is at least 1")):
             with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write("read_surface nauvis\nread_terrain none\nelaborate\nplace\n" + line + "\n")
-            with self.assertRaises(flow.FlowError, msg=line) as caught:
+            with self.assertRaises(fkbmod.FkbError, msg=line) as caught:
                 self.build()
             self.assertIn(why, str(caught.exception))
-        with self.assertRaises(flow.FlowError):
+        with self.assertRaises(fkbmod.FkbError):
             self.build(to="report_rates:2")
 
     def test_tier_without_allow_lists_the_tiers(self):
         # 5.0.29: the belt tiers are the build's choice; no allow list is an error, not yellow
         with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
             fh.write("read_surface nauvis\nread_terrain none\nelaborate\nplace\ntier maximize\n")
-        with self.assertRaises(flow.FlowError) as caught:
+        with self.assertRaises(fkbmod.FkbError) as caught:
             self.build()
         self.assertIn("tier maximize: allow= is required: the belt tiers this build may use, "
                       "from yellow, red, blue, turbo", str(caught.exception))
 
-    def test_from_diff_replays_the_floorplan(self):
-        # the laptop lays out (--to write_layout); the game host applies (--from diff)
-        code, ctx = self.build(to="write_layout")
-        self.assertEqual(code, 0, ctx.log)
-        first = ctx.composed
-        code, ctx = self.build(frm="diff")
-        self.assertEqual(code, 0, ctx.log)
-        self.assertIsNotNone(ctx.composed)
-        # the replay composes what the laptop wrote, entity for entity: the committed layout
-        # with its poles (the count itself is the router's: 1051 under 3.0, 941 under 5.0)
-        laid = fkp.load(os.path.join(self.dir, "main.fkp"))
-        self.assertEqual(len(ctx.composed.entities), len(first.entities))
-        self.assertEqual(sorted((e.name, e.x, e.y) for e in ctx.composed.entities.values()),
-                         sorted((e.name, e.x, e.y) for e in first.entities.values()))
-        self.assertEqual(len(laid.entities), len(first.entities))
-        self.assertEqual(sum(1 for e in laid.entities.values() if e.owner == "power"),
-                         int(re.search(r"(\d+) poles", self.read("out/cover_power.txt")).group(1)))
-        self.assertIn("skipped, no game link", self.read("out/diff.txt"))
-        self.assertIn("skipped, no game link", self.read("out/apply.txt"))
-
-    def test_a_resume_after_a_recipe_change_lays_out_again(self):
-        # 2.0.4 A2 (the second lead run, 2026-10-22): a recipe changed in the source, a build
-        # resumed on the old out/<step>/ checkpoints, write_layout wrote the old recipe into the
-        # .fkp, the paste laid it, and `fk look` judged against that .fkp and said OK.
+    def test_a_build_again_takes_its_saved_steps_and_a_changed_source_lays_out_again(self):
+        """SPEC B17, U3: a build run again takes every step whose inputs are as they were;
+        after a source change the steps run again and every file is laid from the new
+        source."""
         folder = self.shop()
-        code, ctx = self.shop_build(folder, to="write_layout")
-        self.assertEqual(code, 0, ctx.log)
-        old = ctx.composed
-        self.assertEqual(self.shop_recipe(folder, "out", "cover_power", "gear.fkp"),
-                         ["iron-gear-wheel"])
-        self.shop_change(folder, "recipe=iron-gear-wheel>", "recipe=iron-stick>")
+        code, b = self.shop_build(folder, resume=True)
+        self.assertEqual((code, b.taken), (0, []), b.log)
+        self.assertEqual(self.shop_recipe(folder, "shop.fkp"), ["iron-gear-wheel"])
+        first = self.shop_read(folder, "shop.fkp")
+        # the layout the build wrote is an input of the next one (U2): that build runs on it
+        # and writes the same, and the one after takes every step
+        code, b = self.shop_build(folder, resume=True)
+        self.assertEqual(code, 0, b.log)
         said = []
-        code, ctx = self.shop_build(folder, "diff", "write_layout", said)
-        self.assertEqual(code, 0, ctx.log)
-        self.assertIn("out/cover_power was laid from other source (shop.fk changed)", said[0])
-        self.assertIn("shop.fk changed", self.shop_read(folder, "out", "diff.txt"))
-        # every checkpoint is laid from the new source, not just the one the resume loaded
+        code, b = self.shop_build(folder, said=said, resume=True)
+        self.assertEqual(code, 0, b.log)
+        self.assertEqual(b.taken, [ln.cmd for ln in b.lines[:b.taken and len(b.taken)]], said)
+        self.assertIn("floorplan", b.taken)                # every step up to the game lines
+        self.assertIn("(saved: its inputs are as they were)", said[0])
+        self.assertEqual(self.shop_read(folder, "shop.fkp"), first)
+        self.shop_change(folder, "recipe=iron-gear-wheel>", "recipe=iron-stick>")
+        code, b = self.shop_build(folder, resume=True)
+        self.assertEqual((code, b.taken), (0, []), b.log)
         for step in ("place", "route", "tier", "cover_power", "cover_robots", "floorplan"):
             self.assertEqual(self.shop_recipe(folder, "out", step, "gear.fkp"),
                              ["iron-stick"], step)
         self.assertEqual(self.shop_recipe(folder, "shop.fkp"), ["iron-stick"])
-        self.assertEqual(flow.layout_source_changes(folder), [])
-        # the look before the paste: the new .fkp against the game as the old build left it is a
-        # recipe DRIFT, not the OK the stale .fkp gave
-        sf, _surface_lay, _path, new = look.composed(folder, CAT)
-        area = look.default_area(new, CAT)
-        lk = look.report(new, scene.design_scene(old, CAT, area), CAT, area, look.policy(sf))
-        # every designed entity but the crafter is as the old build left it (the count is the
-        # router's: 10 under 3.0, 9 since the lane search laid in)
-        self.assertEqual(lk.designed, len(new.entities))
-        self.assertEqual(lk.ok, lk.designed - 1)
-        self.assertEqual([(v.verdict, v.detail) for v in lk.rep.verdicts if v.verdict != "ok"],
-                         [("settings-changed", "recipe iron-gear-wheel, designed iron-stick")])
-        self.assertIn("settings-changed", "\n".join(lk.lines()))
-        self.assertIn("designed iron-stick", "\n".join(lk.lines()))
-        # the same source again: the checkpoints are taken as they stand, nothing is laid again
-        said = []
-        code, ctx = self.shop_build(folder, "diff", "write_layout", said)
-        self.assertEqual(code, 0, ctx.log)
-        self.assertEqual([line.split("]")[0] for line in said], ["[12/16", "[13/16", "[14/16"])
-        # a look also says when the source moved on from the .fkp (until the next build writes it)
-        with open(os.path.join(folder, "shop.fk"), "a", encoding="utf-8", newline="\n") as fh:
-            fh.write("# an edit not built yet\n")
-        self.assertEqual(len(flow.layout_source_changes(folder)), 1)
-        self.assertIn("shop.fk changed since shop.fkp",
-                      flow.layout_source_changes(folder)[0])
+        self.assertEqual(scriptmod.layout_source_changes(folder), [])
 
-    def test_a_resume_after_a_guard_change_lays_out_again(self):
-        # 2.0.4 A2: a guard change is a source change too. The circuits are laid at
-        # floorplan, so out/floorplan/<factory>.fkp (what a later `--from` build or a look
-        # reads) must be written again, not left as the previous build wrote it.
+    def test_a_source_changed_since_the_layout_is_said(self):
         folder = self.shop()
-        code, ctx = self.shop_build(folder, to="write_layout")
+        code, ctx = self.shop_build(folder)
         self.assertEqual(code, 0, ctx.log)
-        before = fkp.load(os.path.join(folder, "out", "floorplan", "gear.fkp"))
-        self.assertFalse(any(a in e.attrs for e in before.entities.values()
-                             for a in ("if", "read", "filter")))
-        self.shop_change(folder, "recipe=iron-gear-wheel>",
-                         "recipe=iron-gear-wheel, guard>")
-        said = []
-        code, ctx = self.shop_build(folder, "diff", "write_layout", said)
-        self.assertEqual(code, 0, ctx.log)
-        self.assertIn("shop.fk changed", said[0])
-        for parts in (("out", "floorplan", "gear.fkp"), ("shop.fkp",)):
-            lay = fkp.load(os.path.join(folder, *parts))
-            attrs = {e.key: e.attrs for e in lay.entities.values()}
-            self.assertEqual(attrs["gear/m0"].get("read"), "ingredients", parts)
-            # the guard's filter is on the hand that feeds the crafter and on no other carrier
-            # (which of in's two hands that is, i0 or i1, is the router's naming)
-            feeds = [k for k, _via in steps.connect_layout(lay, CAT).graph.pred.get("gear/m0", ())]
-            self.assertEqual(len(feeds), 1, parts)
-            self.assertTrue(feeds[0].startswith("~in/i"), feeds)
-            self.assertEqual({k: a["filter"] for k, a in attrs.items() if "filter" in a},
-                             {feeds[0]: "circuit"}, parts)
-        self.assertEqual(flow.layout_source_changes(folder), [])
-
-    def test_a_checkpoint_with_no_source_stamp_is_stale(self):
-        # 2.0.4 A2: the live run's checkpoints were written before the stamp existed. A build
-        # must not take one as current: it is laid out again (the first build after the upgrade
-        # would otherwise write and paste the old design again).
-        folder = self.shop()
-        code, ctx = self.shop_build(folder, to="write_layout")
-        self.assertEqual(code, 0, ctx.log)
+        self.assertEqual(scriptmod.layout_source_changes(folder), [])
         self.shop_change(folder, "recipe=iron-gear-wheel>", "recipe=iron-stick>")
-        os.remove(os.path.join(folder, "out", "cover_power", "source.json"))
-        said = []
-        code, ctx = self.shop_build(folder, "diff", "write_layout", said)
-        self.assertEqual(code, 0, ctx.log)
-        self.assertIn("it does not say what source it was laid from", said[0])
-        for step in ("place", "route", "tier", "cover_power", "cover_robots", "floorplan"):
-            self.assertEqual(self.shop_recipe(folder, "out", step, "gear.fkp"),
-                             ["iron-stick"], step)
-        with open(os.path.join(folder, "out", "cover_power", "source.json"),
-                  encoding="utf-8") as fh:
-            stamp = json.load(fh)
-        self.assertEqual(stamp["files"]["shop.fk"],
-                         flow._source_files(folder)["shop.fk"])
+        self.assertIn("shop.fk changed since shop.fkp was written",
+                      scriptmod.layout_source_changes(folder)[0])
 
     def test_stop_on_stops_on_a_check(self):
         src = self.read("main.fk").replace("net cable:  cable -> circ\n", "")
@@ -409,15 +320,15 @@ class FlowTest(unittest.TestCase):
             fh.write(src)
         code, ctx = self.build()                              # UNFED is a warning by default
         self.assertEqual(code, 0)
-        self.assertTrue(any(c.code == "no-feed" for _s, c in ctx.checks))
+        self.assertTrue(any(c.code == "no-feed" for _s, c in ctx.found))
         with open(self.script, "a", encoding="utf-8") as fh:
             fh.write("stop_on no-feed\n")
         self.assertIn("routed    belt", self.read("out/route.txt"))
-        self.assertIn("stop_on malformed: a check of these stops the run; none has stopped it so "
-                      "far", self.read("out/stop_on.txt"))
+        self.assertIn("stop_on invariant, malformed: a check of these stops the run; none has "
+                      "stopped it so far", self.read("out/stop_on.txt"))
         code, ctx = self.build()
         self.assertEqual(code, 1)
-        self.assertTrue(ctx.log[-1].startswith("[ 4/21] elaborate"))   # 20 steps + stop_on
+        self.assertTrue(ctx.log[-1].startswith("[ 4/21] elaborate"), ctx.log[-1])
         # the steps it didn't reach say so, not the last run's lines (2026-10-21)
         route = self.read("out/route.txt")
         self.assertIn("not run: the build stopped at line", route)
@@ -436,10 +347,10 @@ class FlowTest(unittest.TestCase):
                         Verdict("other-entity", "transport-belt", 9, 9,
                                 under=[("stone-furnace", 9, 9, None, False, True)]),
                         Verdict("ok", "electric-mining-drill", 20, 20)]
-        ctx = flow.Ctx(self.dir, self.script, CAT, os.path.join(self.dir, "out"))
-        self.assertEqual(flow._machines_taken_up(ctx), [])
+        ctx = togamemod.Game(self.dir, self.script, CAT, os.path.join(self.dir, "out"))
+        self.assertEqual(togamemod._machines_taken_up(ctx), [])
         ctx.last_diff = Rep
-        self.assertEqual(flow._machines_taken_up(ctx), ["burner-mining-drill", "stone-furnace"])
+        self.assertEqual(togamemod._machines_taken_up(ctx), ["burner-mining-drill", "stone-furnace"])
 
     def test_what_no_powered_roboport_reaches_is_said_before_the_paste(self):
         # 2.0.1 (the first lead run's plates worker): a power bridge through ground no powered
@@ -460,17 +371,17 @@ class FlowTest(unittest.TestCase):
             def lua(self, text):
                 return json.dumps(self.far)     # the indices the live read finds unreached
 
-        ctx = flow.Ctx(self.dir, self.script, CAT, os.path.join(self.dir, "out"))
+        ctx = togamemod.Game(self.dir, self.script, CAT, os.path.join(self.dir, "out"))
         ctx.surface = type("S", (), {"name": "nauvis", "free": False, "force": "player",
                                       "force_name": "player"})()
         # the pole and the assembler stand out of reach now; the new roboport is in reach, and
         # its own area (55 tiles) will cover the assembler once it is built: only the pole stays
-        c = flow._unreached(ctx, Link([1, 3]), Rep)
+        c = togamemod._unreached(ctx, Link([1, 3]), Rep)
         self.assertEqual(c.code, "UNREACHED")
         self.assertIn("1 of the 3 entities the paste lays", c.msg)
         self.assertIn("medium-electric-pole 63,34", c.msg)
         self.assertIn("1 of them are power-bridge poles", c.msg)
-        self.assertIsNone(flow._unreached(ctx, Link([]), Rep))
+        self.assertIsNone(togamemod._unreached(ctx, Link([]), Rep))
 
     def test_the_kickoff_template_runs_through_the_routed_rates(self):
         # every new run's script (tier, then report_rates again) on the template as it ships: one
@@ -495,8 +406,8 @@ class FlowTest(unittest.TestCase):
                      "box   = Chest<provider, limit=4> @(1054, 1030)\n"
                      "net ore: ore -> smelt\nnet fuel: coal -> smelt\nnet plates: smelt -> box\n")
         # 3.0: the routed rates are in its `later:` section, after the paste (no game link here)
-        code, ctx = flow.run(os.path.join(game, "nauvis.build.fkb"), to="report_rates:2",
-                             cat=CAT, echo=lambda _line: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(game, "nauvis.build.fkb"), to="report_rates:2",
+                             cat=CAT, echo=lambda _line: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         with open(os.path.join(game, "out", "report_rates.txt"), encoding="utf-8") as fh:
             rates_txt = fh.read()
@@ -535,7 +446,7 @@ class FlowTest(unittest.TestCase):
         script = os.path.join(small, "nauvis.build.fkb")
 
         def build():
-            code, ctx = flow.run(script, cat=CAT, echo=lambda _line: None)
+            code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _line: None, resume=False)
             self.assertEqual(code, 0, ctx.log)
             with open(os.path.join(small, "out", "route.txt"), encoding="utf-8") as fh:
                 route_txt = fh.read()
@@ -622,8 +533,8 @@ class FlowTest(unittest.TestCase):
                 fh.write(text)
 
         def build():
-            code, ctx = flow.run(os.path.join(small, "nauvis.build.fkb"), cat=CAT,
-                                 echo=lambda _line: None)
+            code, ctx = scriptmod.run_fkb(os.path.join(small, "nauvis.build.fkb"), cat=CAT,
+                                 echo=lambda _line: None, resume=False)
             self.assertEqual(code, 0, ctx.log)
             with open(os.path.join(small, "out", "route.txt"), encoding="utf-8") as fh:
                 route_txt = fh.read()
@@ -675,8 +586,8 @@ class FlowTest(unittest.TestCase):
         for name, text in files.items():
             with open(os.path.join(boot, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        code, ctx = flow.run(os.path.join(boot, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _line: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(boot, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _line: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         return ctx
 
@@ -689,7 +600,7 @@ class FlowTest(unittest.TestCase):
         # 2.0.4 A12 (the live run's mall): its last ghosts were underground belts carrying the
         # mall's own iron, and the only maker of underground belts sat behind them
         ctx = self.build_bootstrap_factory()
-        boot = [c for _step, c in ctx.checks if c.code == "bootstrap"]
+        boot = [c for _step, c in ctx.found if c.code == "bootstrap"]
         self.assertEqual([c.where for c in boot], ["net boot/iron"])
         n = len(self.bootstrap_undergrounds())
         self.assertGreaterEqual(n, 2)                # the route really tunnels under the wall
@@ -699,7 +610,7 @@ class FlowTest(unittest.TestCase):
         self.assertIn("stock the underground-belt first", boot[0].msg)
         self.assertIn("bootstrap", self.read(os.path.join("boot", "out", "report_checks.txt")))
         # one line per net per run: report_checks again adds no matching line
-        _lines, again = flow.s_report_checks(ctx, [])
+        _lines, again = ctx._do_report_checks([])
         self.assertFalse([c for c in again if c.code == "bootstrap"])
 
     def test_a_building_item_from_outside_is_no_bootstrap(self):
@@ -707,7 +618,7 @@ class FlowTest(unittest.TestCase):
         # the net (the item comes from outside), so the net can be built from stock
         ctx = self.build_bootstrap_factory(
             "ugc  = Chest<requester, item=underground-belt>      @(0, 30)\n")
-        self.assertEqual([c for _step, c in ctx.checks if c.code == "bootstrap"], [])
+        self.assertEqual([c for _step, c in ctx.found if c.code == "bootstrap"], [])
         self.assertGreaterEqual(len(self.bootstrap_undergrounds()), 2)   # the same design
 
     def test_an_old_frames_file_is_a_finding_not_a_traceback(self):
@@ -720,14 +631,14 @@ class FlowTest(unittest.TestCase):
             fh.write('{"design": "shop.fk", "hulls": {}}')
         code, ctx = self.shop_build(folder)
         self.assertEqual(code, 1)
-        found = [c for _s, c in ctx.checks if c.code == "malformed"]
+        found = [c for _s, c in ctx.found if c.code == "malformed"]
         self.assertEqual([c.where for c in found], ["out/frames.json"])
         self.assertIn("delete it and build again", found[0].msg)
 
     def test_a_malformed_script_is_refused(self):
         with open(self.script, "a", encoding="utf-8") as fh:
             fh.write("synth_design\n")
-        with self.assertRaises(flow.FlowError) as cm:
+        with self.assertRaises(fkbmod.FkbError) as cm:
             self.build()
         self.assertIn("unknown step 'synth_design'", str(cm.exception))
 

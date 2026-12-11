@@ -439,13 +439,14 @@ class TunnelTest(unittest.TestCase):
         self.assertEqual(res["counts"]["under"], 2)
 
     def test_route_ug_option(self):
-        from fkcore import avail, flow
+        from fkcore import avail
+        from fkcore import fkb as fkbmod, routestep
         saved = avail.snapshot()
         avail.install(None)
         try:
-            self.assertEqual(flow._ribbon_ug("red"), ("red", None))
-            self.assertEqual(flow._ribbon_ug("any"), ("yellow", None))    # nothing read: yellow
-            with self.assertRaises(flow.FlowError):
-                flow._ribbon_ug("purple")
+            self.assertEqual(routestep._ribbon_ug("red"), ("red", None))
+            self.assertEqual(routestep._ribbon_ug("any"), ("yellow", None))    # nothing read: yellow
+            with self.assertRaises(fkbmod.FkbError):
+                routestep._ribbon_ug("purple")
         finally:
             avail.install(saved.sup, saved.when, saved.tick)

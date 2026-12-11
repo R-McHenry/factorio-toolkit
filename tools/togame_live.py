@@ -11,7 +11,8 @@ what ``tests/test_togame.py`` can only hold with fakes:
 2. ``fk apply LAYOUT --script`` pastes the written layout: a ghost for every design row, and
    once they are built (revived: test setup) ``fk diff LAYOUT`` finds every one ``ok``;
 3. the own-record and the placements it writes are the ones a build with the paste inside it
-   wrote (``flow.run`` with the link, on a second server and a second copy of the folder);
+   wrote (``script.run_fkb`` with the link and ``game=True``, on a second server and a second
+   copy of the folder);
 4. a recipe set by hand is a ``by-hand`` finding that holds the paste (the hand's recipe
    stands), and the same command with ``diff --yes`` pastes (the design's recipe is back; the
    exit is still 1, since the apply reports what it replaced under the same code);
@@ -29,7 +30,7 @@ import tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 
-from fkcore import flow, link, own as ownmod, placements, script, togame  # noqa: E402
+from fkcore import link, own as ownmod, placements, script, togame  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from tools.laptop_server import LaptopServer  # noqa: E402
 
@@ -114,7 +115,8 @@ def main():
         # 1. n=auto
         got = togame.read(root, cat)
         sized = lines_of(root, "size.txt")
-        say(got.net_items == flow._net_items(built) and "(auto)" in sized,
+        say(got.net_items == togame._net_items(togame.Game(root, fkb, cat, built.out,
+                                                           flats=built.flats)) and "(auto)" in sized,
             "net items of a sized (n=auto) build, from the written layout",
             f"{len(got.net_items)} nets; " + next((ln.strip() for ln in sized.splitlines()
                                                     if "(auto)" in ln), "no auto line"))
@@ -187,7 +189,7 @@ def main():
         with LaptopServer("togame-old", scenario="fk-play") as srv:
             with srv.rcon() as r:
                 r.lua(link.lua_generate_area("lab", "lab", AREA))
-                code, _ctx = flow.run(old_fkb, None, None, cat, echo=quiet, link=r)
+                code, _ctx = script.run_fkb(old_fkb, cat, echo=quiet, link=r, game=True)
                 ghosts_old = count(r, "ghost")
         was = records(old)
         say(code == 0 and ghosts_old == len(design) and was == after_paste,

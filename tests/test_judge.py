@@ -10,7 +10,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from fkcore import fkp, flow, script, steps  # noqa: E402
+from fkcore import fkp, script, steps  # noqa: E402
+from fkcore import script as scriptmod  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
@@ -343,7 +344,7 @@ class VerdictLine(_Case):
         with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(script_text)
         said = []
-        code, ctx = flow.run(fkb, None, None, CAT, echo=said.append)
+        code, ctx = scriptmod.run_fkb(fkb, CAT, echo=said.append, resume=False)
         return d, fkb, code, ctx, said
 
     SCRIPT = ("read_surface nauvis\nread_terrain none\nelaborate\nsize\nasks\nplace\n"

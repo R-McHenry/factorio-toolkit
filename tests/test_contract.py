@@ -44,7 +44,7 @@ def main(folder):
         for name, words, options in STEPS:
             getattr(b, name)(*words, **options)
         belts = b.search("smelting", kind="transport-belt")
-    print(f"code {b.code}; {len(belts)} belts; {b.ctx.verdict.line}")
+    print(f"code {b.code}; {len(belts)} belts; {b.verdict.line}")
     return b.code
 
 
@@ -160,7 +160,7 @@ class OnlyTheDataPassedIn(unittest.TestCase):
                 tables = b.asks()
                 b.place(keep="pinned")
                 got.append((b._key, {f: t.lines for f, t in tables.items()},
-                            {f: fkp.dumps(lay) for f, lay in b.ctx.layouts.items()}))
+                            {f: fkp.dumps(lay) for f, lay in b.layouts.items()}))
         self.assertIsNotNone(got[0][0])
         self.assertEqual(got[0], got[1])
 
@@ -300,7 +300,7 @@ class TheScriptsChanges(unittest.TestCase):
             before = fh.read()
         b, said = self.build(added=more)
         self.assertEqual(b.code, 0)
-        flat, lay = b.ctx.flats["smelting"], b.layouts["smelting"]
+        flat, lay = b.flats["smelting"], b.layouts["smelting"]
         self.assertIn("box2", flat.insts)
         self.assertIn("plates2", flat.nets)
         self.assertEqual(flat.by_script, {"insts": {"src2": "more plates", "box2": "more plates"},
@@ -314,18 +314,18 @@ class TheScriptsChanges(unittest.TestCase):
         self.assertFalse([ln for ln in said if "smelting.fk" in ln and "changed" in ln])
         # a build without the call has neither
         b2, _ = self.build()
-        self.assertNotIn("box2", b2.ctx.flats["smelting"].insts)
-        self.assertEqual(b2.ctx.flats["smelting"].by_script, {})
+        self.assertNotIn("box2", b2.flats["smelting"].insts)
+        self.assertEqual(b2.flats["smelting"].by_script, {})
 
     def test_what_add_refuses(self):
-        from fkcore import flow
+        from fkcore import fkb as fkbmod
         with script.Build(self.d, cat=CAT, echo=lambda _l: None, force=steps.Force()) as b:
-            with self.assertRaises(flow.FlowError):
+            with self.assertRaises(fkbmod.FkbError):
                 b.add("smelting", "x = Chest<provider> @(1, 1)\n")      # before read_surface
             b.read_surface("nauvis")
-            with self.assertRaises(flow.FlowError):
+            with self.assertRaises(fkbmod.FkbError):
                 b.add("nowhere", "x = Chest<provider> @(1, 1)\n")
-            with self.assertRaises(flow.FlowError):
+            with self.assertRaises(fkbmod.FkbError):
                 b.add("smelting", "net : ->\n")
 
 

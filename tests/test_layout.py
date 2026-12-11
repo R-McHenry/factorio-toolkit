@@ -13,7 +13,8 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 
-from fkcore import design, flow, layout
+from fkcore import design, layout
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 from fkcore.layout import Params, Spec, SpecInst, SpecNet, _place_py, place
@@ -347,7 +348,7 @@ def paper_build(folder, name, plot="34x44"):
         fh.write(SCRIPT)
     with open(os.path.join(folder, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size {plot}\n")
-    code, ctx = flow.run(os.path.join(folder, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+    code, ctx = scriptmod.run_fkb(os.path.join(folder, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
     summary = ""
     path = os.path.join(folder, "out", "report_checks.txt")
     if os.path.exists(path):

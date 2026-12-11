@@ -12,7 +12,8 @@ import types
 import unittest
 
 from fkcore import apply as applymod
-from fkcore import compose, fkp, flow, robots
+from fkcore import compose, fkp, robots
+from fkcore import script as scriptmod, togame as togamemod
 from fkcore.catalog import Catalog
 from fkcore.sense import Verdict
 
@@ -73,17 +74,17 @@ class ReportBomReachTest(unittest.TestCase):
         vs = [Verdict("not-placed", "wooden-chest", 60, 0, "nauvis:world/c0"),
               Verdict("ghost", "wooden-chest", 10, 0, "nauvis:world/c1"),
               Verdict("ok", "wooden-chest", 70, 0, "nauvis:world/c2")]
-        lines, check = flow._reach(_ctx(vs, [(0, 0, 25.0, 55.0)]))
+        lines, check = togamemod._reach(_ctx(vs, [(0, 0, 25.0, 55.0)]))
         self.assertEqual(check.code, "REACH")
         self.assertIn("1 of the 2 ghosts the paste lays", check.msg)
         self.assertIn("world/c0", lines[1])
-        self.assertTrue(flow._stopping(types.SimpleNamespace(stop_on={"reach"}), [check]))
+        self.assertTrue(scriptmod._stopping(types.SimpleNamespace(stops={"reach"}), [check]))
 
     def test_nothing_read_nothing_said(self):
         vs = [Verdict("not-placed", "wooden-chest", 600, 0, "k")]
-        self.assertIsNone(flow._reach(_ctx(vs, None)))
-        self.assertIsNone(flow._reach(_ctx(vs, [(0, 0, 25.0, 55.0)], free=True)))
-        self.assertIsNone(flow._reach(_ctx(vs, [(600, 0, 25.0, 55.0)])))
+        self.assertIsNone(togamemod._reach(_ctx(vs, None)))
+        self.assertIsNone(togamemod._reach(_ctx(vs, [(0, 0, 25.0, 55.0)], free=True)))
+        self.assertIsNone(togamemod._reach(_ctx(vs, [(600, 0, 25.0, 55.0)])))
 
 
 def _design(text):

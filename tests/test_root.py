@@ -21,7 +21,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import __main__ as cli, compose, fkp, flow, look, root, surface
+from fkcore import __main__ as cli, compose, fkp, look, root, surface
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, load
 
@@ -177,8 +178,8 @@ class FlowTest(World):
     """The migrated world builds the same layout: the flow, the .fkp files and the checks."""
 
     def build(self):
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, resume=False)
         return code, ctx
 
     def test_the_world_builds_the_same_before_and_after_the_migration(self):
@@ -200,7 +201,7 @@ class FlowTest(World):
         with open(os.path.join(self.dir, "out", "read_surface.txt"), encoding="utf-8") as fh:
             report = fh.read()
         self.assertIn("design nauvis.fk: 3 plots from its top-level sealed instances", report)
-        self.assertEqual([(s, c) for s, c in now.checks if c.code == "design"], [])
+        self.assertEqual([(s, c) for s, c in now.found if c.code == "design"], [])
         # `fk look` reads the same world: the derived plots, the committed surface .fkp
         sf, _lay, _path, seen = look.composed(self.dir, CAT)
         self.assertEqual(sf.design, "nauvis.fk")

@@ -8,7 +8,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, hand, lang, rates, terrain
+from fkcore import hand, lang, rates, terrain
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -88,7 +89,7 @@ class VoidBuildTest(unittest.TestCase):
 
     def build(self, src):
         self.write("dump.fk", src)
-        code, ctx = flow.run(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         return ctx
 
@@ -105,14 +106,14 @@ class VoidBuildTest(unittest.TestCase):
 
     def test_on_lava_no_terrain_line(self):
         ctx = self.build(DUMP)
-        got = [c.code for _s, c in ctx.checks]
+        got = [c.code for _s, c in ctx.found]
         self.assertNotIn("on-water-or-cliff", got)
         self.assertNotIn("void-ground", got)
 
     def test_on_ground_is_said(self):
         ctx = self.build(DUMP.replace("@(20, 10)", "@(16, 14)"))
-        lines = [c.msg for _s, c in ctx.checks if c.code == "void-ground"]
-        self.assertEqual(len(lines), 1, [str(c) for _s, c in ctx.checks])
+        lines = [c.msg for _s, c in ctx.found if c.code == "void-ground"]
+        self.assertEqual(len(lines), 1, [str(c) for _s, c in ctx.found])
         self.assertIn("plain ground", lines[0])
 
 

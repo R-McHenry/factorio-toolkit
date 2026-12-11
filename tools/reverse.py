@@ -37,7 +37,8 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-from fkcore import cells, design, fkp, flow, lanes, link, walk  # noqa: E402
+from fkcore import cells, design, fkp, lanes, link, walk  # noqa: E402
+from fkcore import script as scriptmod  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
@@ -600,7 +601,7 @@ def build(gdir, fk_text, held, seeds, size):
         design.seed(out, "main", net, ents)
     log = []
     t = time.time()
-    code, _ctx = flow.run(script, cat=CAT, echo=log.append, to="write_layout")
+    code, _ctx = scriptmod.run_fkb(script, cat=CAT, echo=log.append, to="write_layout", resume=False)
     took = time.time() - t
     lay = None
     path = os.path.join(gdir, "main.fkp")

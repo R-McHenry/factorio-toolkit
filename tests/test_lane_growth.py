@@ -18,7 +18,8 @@ import tempfile
 import unittest
 from collections import namedtuple
 
-from fkcore import flow, fkp
+from fkcore import fkp
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -48,8 +49,8 @@ class _Builds(unittest.TestCase):
 
     def build(self, src):
         self.write("t.fk", src)
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log[-2:])
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))
         live = [Row(*e.row(lay.node)) for e in lay.entities.values()

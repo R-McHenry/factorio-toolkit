@@ -9,7 +9,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import apply as applymod, codec, compose, fkp, flow, link, own, scene, sense
+from fkcore import apply as applymod, codec, compose, fkp, link, own, scene, sense
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from tests.test_sense import AREA, MINI, NETS, SURFACE, WATCH, find, live_as_designed, surface
 
@@ -421,7 +422,7 @@ class FlowSeedTest(unittest.TestCase):
         script = os.path.join(d, "nauvis.build.fkb")
 
         def build():
-            code, ctx = flow.run(script, cat=CAT, echo=lambda _l: None)
+            code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
             self.assertEqual(code, 0, ctx.log)
             with open(os.path.join(d, "out", "write_layout.txt"), encoding="utf-8") as fh:
                 return fh.read()

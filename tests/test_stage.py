@@ -15,7 +15,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import flow, stage
+from fkcore import stage
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
@@ -154,10 +155,13 @@ class StageTest(unittest.TestCase):
         self.add_gears(1)
         before = sorted(os.listdir(self.game))
         seen = []                                  # FK_LINK as each step of the build sees it
-        steps = {k: (lambda f: lambda ctx, args: seen.append(os.environ.get("FK_LINK"))
-                     or f(ctx, args))(f) for k, f in flow.STEPS.items()}
+        one = scriptmod.Build._one
+
+        def step(b, ln, label, where=None):
+            seen.append(os.environ.get("FK_LINK"))
+            return one(b, ln, label, where)
         with mock.patch.dict(os.environ, {"FK_LINK": "on"}), \
-                mock.patch.dict(flow.STEPS, steps):
+                mock.patch.object(scriptmod.Build, "_one", step):
             out = self.fk("check", "1")
             self.assertEqual(os.environ["FK_LINK"], "on")
         self.assertEqual(set(seen), {None})
@@ -502,7 +506,7 @@ class StagedBuildTest(StageTest):
 
     The plan here: stage 1, more smelting (8 furnaces); stage 2, gears beside it. The golden
     half: each stage's layout and reports are what the build with its game lines inline gave
-    (``flow.run`` up to report_checks, silenced), on a copy of the same folder."""
+    (``scriptmod.run_fkb`` up to report_checks, silenced), on a copy of the same folder."""
 
     def plan_two(self):
         self.fk("insert", "more smelting")
@@ -520,8 +524,8 @@ class StagedBuildTest(StageTest):
                         ignore=shutil.ignore_patterns("out"))
         script = os.path.join(copy, "nauvis.build.fkb")
         with stage._no_link():
-            code, ctx = flow.run(script, None, "report_checks", Catalog.load(),
-                                 echo=lambda _line: None)
+            code, ctx = scriptmod.run_fkb(script, Catalog.load(), to="report_checks",
+                                          echo=lambda _line: None, resume=False)
         return code, {f: fkp.dumps(lay) for f, lay in ctx.layouts.items()}, self.reports(copy)
 
     def reports(self, folder):

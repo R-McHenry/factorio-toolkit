@@ -13,7 +13,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import avail, flow, lanes, route
+from fkcore import avail, lanes, route
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -36,7 +37,7 @@ def _row(name, stock, enabled):
 
 
 def _run_keeping_sizing(path, sizing, **kw):
-    """flow.run(path) with ``sizing`` (a dict) given the last route's ``Routed.sizing``: the
+    """scriptmod.run_fkb(path) with ``sizing`` (a dict) given the last route's ``Routed.sizing``: the
     build's own sizing (its ``RouteCtx``'s need and hand rate), gone on return (5.0)."""
     real = route.route_layout
 
@@ -46,7 +47,7 @@ def _run_keeping_sizing(path, sizing, **kw):
         sizing.update(r.sizing)
         return r
     with mock.patch.object(route, "route_layout", spy):
-        return flow.run(path, **kw)
+        return scriptmod.run_fkb(path, resume=False, **kw)
 
 
 def hands_asked(sizing, net, key, side, hand):

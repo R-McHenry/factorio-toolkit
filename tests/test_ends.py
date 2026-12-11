@@ -160,7 +160,8 @@ class AsAStep(_Case):
     """SPEC E1 in a build: the ``ends`` step reports every end of each routed factory."""
 
     def test_a_build_reports_its_ends(self):
-        from fkcore import flow, script
+        from fkcore import script
+        from fkcore import script as scriptmod
         d = os.path.join(self.dir, "game")
         os.makedirs(d)
         with open(os.path.join(d, "t.fk"), "w", encoding="utf-8", newline="\n") as fh:
@@ -174,9 +175,9 @@ class AsAStep(_Case):
         with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
             fh.write("read_surface nauvis\nread_terrain none\nelaborate\nsize\nplace\n"
                      "route --store none\nends\n")
-        code, ctx = flow.run(fkb, None, None, CAT, echo=lambda _s: None)
+        code, ctx = scriptmod.run_fkb(fkb, CAT, echo=lambda _s: None, resume=False)
         self.assertEqual(code, 0)
-        got = ctx.ends["t"]
+        got = ctx.ends_found["t"]
         self.assertEqual(got.rows, steps.ends(ctx.flats["t"], ctx.layouts["t"], CAT).rows)
         with open(os.path.join(d, "out", "ends.txt"), encoding="utf-8") as fh:
             text = fh.read()

@@ -12,7 +12,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import __main__ as cli, flow, fkp, lang, rates, size
+from fkcore import __main__ as cli, fkp, lang, rates, size
+from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 from fkcore.lang import FkSyntaxError
@@ -365,7 +366,7 @@ class FlowTest(unittest.TestCase):
             return fh.read()
 
     def build(self, script, **kw):
-        code, ctx = flow.run(script, cat=CAT, echo=lambda _line: None, **kw)
+        code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _line: None, resume=False, **kw)
         self.assertEqual(code, 0, ctx.log)
         return ctx
 
@@ -384,7 +385,7 @@ class FlowTest(unittest.TestCase):
                              and e.name == "assembling-machine-1"), 10)
         self.assertIn("target automation-science-pack 60/min: met", self.read("out",
                                                                               "report_rates.txt"))
-        self.assertEqual([c.code for _s, c in ctx.checks if c.code in ("size", "does-not-fit", "target-not-met")],
+        self.assertEqual([c.code for _s, c in ctx.found if c.code in ("size", "does-not-fit", "target-not-met")],
                          [])
         first = self.read("main.fkp")
         self.build(script)
@@ -404,27 +405,23 @@ class FlowTest(unittest.TestCase):
         self.assertIn("red: stale", self.read("out", "place.txt"))
         self.assertEqual(len(ctx.flats["main"].insts["red"].machines), 12)
 
-    def test_from_place_sizes_again(self):
-        script = self.game(RED, "target automation-science-pack 1/s\n")
-        self.build(script, to="size")
-        ctx = self.build(script, frm="place", to="place")
-        self.assertEqual(len(ctx.flats["main"].insts["red"].machines), 10)
-        self.assertIn("red", fkp.load(os.path.join(self.dir, "out", "place", "main.fkp")).insts)
-
-    def test_a_row_grown_into_the_next_says_fit_and_place_stops(self):
+    def test_a_row_grown_into_the_next_says_fit_and_the_writer_refuses_it(self):
+        """SPEC J6, I1: two entities on a cell are a finding where a step finds them; the
+        writer refuses the layout, and that stops the build."""
         # 2 packs/s: 4 iron/s for the gears, 12.8 furnaces -> 13, x 16 to 42, into copper at 40
         script = self.game(RED.replace("@(46, 14)", "@(40, 14)"),
                            "target automation-science-pack 2/s\n")
-        code, ctx = flow.run(script, cat=CAT, echo=lambda _line: None)
-        self.assertEqual(code, 1)                               # place: two entities on a tile
+        code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _line: None, resume=False)
+        self.assertEqual(code, 1)                               # write_layout: two on a cell
         self.assertEqual(ctx.sized.counts("main"), dict(iron_ore=8, copper_ore=4, coal=1, iron=13,
                                                         copper=7, gears=2, red=20))
-        fit = [c for s, c in ctx.checks if c.code == "does-not-fit"]
+        fit = [c for s, c in ctx.found if c.code == "does-not-fit"]
         self.assertEqual([(c.where, c.msg) for c in fit], [
             ("main iron", "n=13 (auto) makes it 26x7 at @(16, 14): its frame overlaps copper's "
                           "(14x7 at @(40, 14)) on 2x7 tiles")])
-        self.assertTrue(ctx.log[-1].startswith("[ 6/9] place"), ctx.log)
-        self.assertEqual({c.code for s, c in ctx.checks if s == "place"}, {"malformed"})
+        self.assertEqual({c.code for s, c in ctx.found if s == "place"}, {"invariant"})
+        self.assertIn("write_layout", ctx.log[-1])
+        self.assertEqual({c.code for s, c in ctx.found if s == "write_layout"}, {"malformed"})
 
     def test_a_sized_net_past_a_yellow_lane_says_so_after_route(self):
         fk = ("ore   = MinerRow<n=auto, resource=iron-ore>      @(45, 8, rot 2)\n"
@@ -438,8 +435,8 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(ctx.sized.counts("main"), {"ore": 20, "coal": 2, "iron": 32})
         self.assertIn("net iron_p: 10.000/s at these counts (sized: iron), more than a yellow lane "
                       "carries (7.5/s)", self.read("out", "size.txt"))
-        size_lines = [c for s, c in ctx.checks if c.code == "size"]
-        self.assertEqual([(s, c.where) for s, c in ctx.checks if c.code == "size"],
+        size_lines = [c for s, c in ctx.found if c.code == "size"]
+        self.assertEqual([(s, c.where) for s, c in ctx.found if c.code == "size"],
                          [("report_rates", "main net iron_p")])
         self.assertIn("at the sized counts (iron n=32) it asks 10.00/s where its yellow lanes "
                       "carry 7.50/s (ratio 1.33)", size_lines[0].msg)
@@ -448,7 +445,7 @@ class FlowTest(unittest.TestCase):
         script = self.game(RED, "target automation-science-pack 1/s\n",
                            script="read_surface nauvis\nread_terrain none\nelaborate\n")
         ctx = self.build(script)
-        size_checks = [c for _s, c in ctx.checks if c.code == "size"]
+        size_checks = [c for _s, c in ctx.found if c.code == "size"]
         self.assertEqual(len(size_checks), 1)
         self.assertIn("no size step in the build script: each keeps the count its .fkp laid out "
                       "last, else its low bound", size_checks[0].msg)
@@ -471,14 +468,14 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(ctx.sized.counts("main"), {"gears": 1, "red": 10, "labs": 10})
         self.assertIn("main: 4 routed, 0 kept (0 pinned from the committed .fkp), 0 failed",
                       self.read("out", "route.txt"))
-        self.assertEqual([c.code for _s, c in ctx.checks if c.code in ("size", "does-not-fit", "no-route",
+        self.assertEqual([c.code for _s, c in ctx.found if c.code in ("size", "does-not-fit", "no-route",
                                                                         "too-thin")], [])
         # 1.5 packs/s: the requesters give what 1/s takes (2 iron, 1 copper a second)
         with open(os.path.join(self.dir, "nauvis.surface"), "a", encoding="utf-8") as fh:
             fh.write("target automation-science-pack 1.5/s\n")
-        code, ctx = flow.run(script, cat=CAT, echo=lambda _line: None, to="size")
+        code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _line: None, to="size", resume=False)
         self.assertEqual(code, 0)
-        checks = [(c.code, c.where, c.msg) for _s, c in ctx.checks if c.code in ("size", "does-not-fit")]
+        checks = [(c.code, c.where, c.msg) for _s, c in ctx.found if c.code in ("size", "does-not-fit")]
         self.assertEqual([c[:2] for c in checks], [("size", "target automation-science-pack 90/min")])
         self.assertIn("copper is a requester chest at 1.000/s (its rate=)", checks[0][2])
         self.assertEqual(ctx.sized.counts("main"), {"gears": 1, "red": 10, "labs": 10})
@@ -510,7 +507,7 @@ class ScriptsTest(unittest.TestCase):
         self.assertGreater(len(scripts), 5)
         for path in scripts:
             with open(path, encoding="utf-8") as fh:
-                steps = [ln.cmd for ln in flow.parse(fh.read(), path)]
+                steps = [ln.cmd for ln in fkbmod.parse(fh.read(), path)]
             self.assertEqual(steps[steps.index("elaborate") + 1], "size", path)
 
     def test_the_upgrade_adds_the_size_line_once(self):
@@ -519,7 +516,7 @@ class ScriptsTest(unittest.TestCase):
         import upgrade_run
         old = "read_surface nauvis\nelaborate                 # templates\nplace\n"
         new = upgrade_run._size(old)
-        self.assertEqual([ln.cmd for ln in flow.parse(new)], ["read_surface", "elaborate", "size",
+        self.assertEqual([ln.cmd for ln in fkbmod.parse(new)], ["read_surface", "elaborate", "size",
                                                               "place"])
         self.assertIsNone(upgrade_run._size(new))
         self.assertIsNone(upgrade_run._size("read_surface nauvis\n"))

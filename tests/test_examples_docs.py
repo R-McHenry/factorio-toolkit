@@ -11,7 +11,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, lang
+from fkcore import lang
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -111,17 +112,17 @@ def paper_build(name):
             whole = fh.read()
         with open(src, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(whole[:whole.index(STEPS[name])])
-        flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+        scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
         with open(src, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(whole)
-    code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+    code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
     summary = ""
     path = os.path.join(d, "out", "report_checks.txt")
     if os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
             lines = fh.read().splitlines()
         summary = next((l for l in lines if l.startswith(f"{name}: ")), "")
-    return code, summary, [(c.code, c.where, c.msg) for _s, c in ctx.checks], d
+    return code, summary, [(c.code, c.where, c.msg) for _s, c in ctx.found], d
 
 
 def squash(text):
@@ -246,7 +247,7 @@ class TwoRoundsTest(unittest.TestCase):
         self.assertIn("  p1 = Plas2 @(0, 0)\n", text)
         with open(src, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text.replace("  p1 = Plas2 @(0, 0)\n", "  p1 = Plas2 @(0, 1)\n"))
-        code, _ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+        code, _ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0)
         second = " ".join(self.quoted(read(d, "out", "route.txt"),
                                       ("red-chain: ",), docs, "round 2",
@@ -276,7 +277,7 @@ class TwoRoundsTest(unittest.TestCase):
                                              plot=(34, 44))
         self.assertEqual(code, 0)
         self.assertIn("estimated belts", "\n".join(lines1))
-        code, _ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+        code, _ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0)
         lines2, code = layoutmod.layout_file(path, elaborate_file(path, CAT), CAT, write=True,
                                              plot=(34, 44), from_out=os.path.join(d, "out"))
@@ -285,7 +286,7 @@ class TwoRoundsTest(unittest.TestCase):
                                                        "real belts"), docs, "round 2"))
         self.assertIn("0 placed now", got)                  # round 2 moves nothing
         self.assertIn("every net reaches its consumers", got)
-        code, _ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+        code, _ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0)
         route2 = self.quoted(read(d, "out", "route.txt"), ("layout: ",), docs, "build 2",
                              has=(" routed, ",))

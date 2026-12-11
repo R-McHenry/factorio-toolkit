@@ -5,7 +5,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import centres, connect, flow, merge
+from fkcore import centres, connect, merge
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
@@ -31,8 +32,8 @@ class MergeTest(unittest.TestCase):
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def build(self):
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         return ctx
 

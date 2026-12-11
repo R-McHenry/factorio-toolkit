@@ -196,7 +196,7 @@ import sys
 import time
 
 from . import cells as cellsmod
-from . import compose, expand, fkp, flow, plan, rates
+from . import compose, expand, fkb, fkp, plan, rates
 from . import size as sizemod
 from . import surface as surfacemod
 from .catalog import Catalog
@@ -2655,13 +2655,6 @@ def _plan(a, cat):
     return 0
 
 
-def _render(lay, cat):
-    w, h = lay.size
-    surface = fkp.loads(f"fkp 2 surface view\nplot {lay.name} at 0,0 rot 0 size {w}x{h}\n")
-    return compose.render(compose.compose(surface, {lay.name: lay}, cat), cat,
-                          (0, 0, w - 1, h - 1))
-
-
 #: 5.0.1 (exp10): what argparse takes for a negative number, not an option: a coordinate list too
 #: (``fk inspect -19,4,-3,14``, ``fk own . -40,-12,-20,0``), as well as -3 and -.5
 _NEGATIVE = re.compile(r"^-\d+(\.\d+)?(,-?\d+(\.\d+)?)*$|^-\d*\.\d+$")
@@ -2710,203 +2703,89 @@ def _glue(argv):
     return out
 
 
-def _build_extra(a):
-    """``fk build``'s options as ``--with`` specs for the script's lines."""
-    extra = list(a.extra) + ([f"route --again {a.reroute}"] if a.reroute else [])
-    if a.confirm or a.over_foreign or a.hold:
-        from . import togame
-        have = {ln.cmd for ln in flow.parse(togame.script_text(a.script), a.script)}
-        if a.confirm:
-            extra += [f"{s} --confirm" for s in ("diff", "apply") if s in have]
-        # 68-paste P4: fk own for this build's foreign things; make-before-break
-        if a.over_foreign:
-            extra += [f"{s} --over-foreign" for s in ("diff", "apply") if s in have]
-        if a.hold and "apply" in have:
-            extra.append("apply --hold")
-    return extra
-
-
-def _load_build(path):
-    """A ``.py`` build script's module: its ``build(b)`` function, and ``STOP_ON`` and
-    ``SIZED`` where it has them (``script.to_python`` writes both)."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location(
-        "fk_build_" + os.path.splitext(os.path.basename(path))[0].replace(".", "_"), path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    if not callable(getattr(mod, "build", None)):
-        raise flow.FlowError(f"{path}: a build script defines build(b)")
-    return mod
+#: what stands in place of the options and commands the saved steps replaced (SPEC B17)
+_GONE = {
+    "--from": "fk build runs from the first step whose inputs changed: every step before it "
+              "is taken from the saved ones (out/steps). --from is not an option",
+    "--to": "fk build runs the whole script. A build that ends early is a script of its own: "
+            "fk to-python writes the .fkb as a .py to cut; --to is not an option",
+    "--confirm": "fk build pastes nothing: fk apply LAYOUT --confirm",
+    "--over-foreign": "fk build pastes nothing: fk apply LAYOUT --over-foreign",
+    "--hold": "fk build pastes nothing: fk apply LAYOUT --hold",
+    "step": "fk step is not a command: fk build SCRIPT runs the script, and takes every step "
+            "whose inputs are as they were from the saved ones. To lay nets again: fk build "
+            "SCRIPT --reroute NET[,NET]; a step's options for one build: fk build SCRIPT "
+            "--with 'route --avoid FP --for NET'; how a belt would go: fk build SCRIPT --with "
+            "'route --try X,Y:X,Y'",
+    "compile": "fk compile is not a command: fk build SCRIPT --with 'route --compile MODULE' "
+               "routes and stores the module's insides",
+}
 
 
 def _build(a, cat):
-    """``fk build SCRIPT`` (SPEC B6, B2, B3): the script run as a build here, or started on its
-    own (``--background``), waited for (``--wait``) or asked to stop (``--stop``). A ``.py``
-    script is ``fkcore.script``'s; a ``.fkb`` is read into the same calls, and its game lines
-    run after the build, on the layout it wrote (``fkcore.togame``)."""
-    from . import background, script as scriptmod, togame
+    """``fk build SCRIPT`` (SPEC B6, B17, B2): the script run as a build here
+    (``script.build``), or started on its own (``--background``), waited for (``--wait``) or
+    asked to stop (``--stop``)."""
+    from . import background, script as scriptmod
     root = os.path.dirname(os.path.abspath(a.script))
+    for flag, on in (("--from", a.frm), ("--to", a.to), ("--confirm", a.confirm),
+                     ("--over-foreign", a.over_foreign), ("--hold", a.hold)):
+        if on:
+            print(f"error: {_GONE[flag]}", file=sys.stderr)
+            return 2
     if a.stop:
         return background.request_stop(root)
-    if not a.fresh and not a.wait and background.stopped_fresh(root):
-        # the nets a stopped --fresh build laid are not the committed layout's: fresh again
-        print("fk build: the last build here was --fresh and did not reach its end; this one is "
-              "--fresh too (the nets it laid were not laid for the committed layout)")
-        a.fresh = True
-    argv = []
-    for flag, val in (("--from", a.frm), ("--to", a.to), ("--reroute", a.reroute)):
-        argv += [flag, val] if val else []
+    argv = ["--reroute", a.reroute] if a.reroute else []
     for e in a.extra:
         argv += ["--with", e]
-    argv += [f for f, on in (("--confirm", a.confirm), ("--over-foreign", a.over_foreign),
-                             ("--hold", a.hold), ("--fresh", a.fresh),
-                             ("--no-game", a.no_game)) if on]
+    argv += [f for f, on in (("--fresh", a.fresh), ("--no-resume", a.no_resume)) if on]
     if a.background:
         code, _pid = background.start(a.script, argv)
         return background.wait(root, a.max) if a.wait and code == 0 else code
     if a.wait:
         return background.wait(root, a.max)
-    label = " ".join([os.path.basename(a.script)] + argv)
-    try:
-        with background.Watch(root, label=label) as w:
-            try:
-                extra = _build_extra(a)
-                if a.script.endswith(".py"):
-                    if a.frm or a.to or a.extra or a.reroute:
-                        raise flow.FlowError("a .py build takes no --from, --to, --with or "
-                                             "--reroute: it is its own script, change it there")
-                    mod = _load_build(a.script)
-                    code, _ctx = scriptmod.run(
-                        mod.build, root, name=os.path.basename(a.script), cat=cat, echo=w.echo,
-                        stop_on=getattr(mod, "STOP_ON", ()), sized=getattr(mod, "SIZED", True),
-                        fresh=a.fresh, watch=w, game=False)
-                    # 5.0.1: its GAME lines (none unless it names them) on the layout it wrote
-                    if code == 0 and not a.no_game:
-                        code = togame.after_build(a.script, cat, extra, echo=w.echo)
-                else:
-                    if a.frm or a.to:
-                        code, _ctx = flow.run(a.script, a.frm, a.to, cat, echo=w.echo,
-                                              extra=extra, fresh=a.fresh, watch=w, game=False)
-                    else:
-                        code, _ctx = scriptmod.run_fkb(a.script, cat, echo=w.echo, extra=extra,
-                                                       fresh=a.fresh, watch=w, game=False)
-                    if code == 0 and not a.no_game:
-                        code = togame.after_build(a.script, cat, extra, a.frm, a.to, echo=w.echo)
-            except (flow.FlowError, surfacemod.SurfaceError, OSError) as exc:
-                print(f"error: {exc}", file=sys.stderr)
-                code = 2
-                w.done(code, str(exc))
-            else:
-                w.done(code)
-    except OSError as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-    return code
+    got = scriptmod.build(a.script, extra=a.extra, reroute=a.reroute or None, fresh=a.fresh,
+                          resume=not a.no_resume, cat=cat,
+                          label=" ".join([os.path.basename(a.script)] + argv))
+    if got.error:
+        print(f"error: {got.error}", file=sys.stderr)
+    return got.code
 
 
 def _to_game(a, cat):
-    """``fk diff LAYOUT`` and ``fk apply LAYOUT`` (SPEC B3, ``fkcore.togame``): a written
-    layout against the game. 2 when there is no layout, or no game link (with ``--script`` a
-    line with no link says it was skipped and the exit is 0, as a build's own game lines did)."""
+    """``fk diff LAYOUT`` and ``fk apply LAYOUT`` (SPEC B3, ``togame.run``): a written layout
+    against the game. 2 when there is no layout, or no game link (with ``--script`` a line
+    with no link says it was skipped and the exit is 0)."""
     from . import togame
     layout = a.layout if a.cmd == "apply" else a.game
-    how = {"cat": cat}
-    try:
-        togame.folder(layout)
-    except togame.GameError as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-    if a.script:
-        extra = list(a.extra)
-        path = os.path.join(togame.folder(layout), a.script) if not os.path.isabs(a.script) \
-            else a.script
-        try:
-            have = {ln.cmd for ln in flow.parse(togame.script_text(path), a.script)}
-        except (OSError, flow.FlowError) as exc:
-            print(f"error: {exc}", file=sys.stderr)
-            return 2
-        for s in ("diff", "apply"):
-            if s in have:
-                extra += [f"{s} --confirm"] if a.confirm else []
-                extra += [f"{s} --over-foreign"] if a.over_foreign else []
-        if a.yes and "diff" in have:
-            extra.append("diff --yes")
-        if a.cmd == "apply" and a.hold and "apply" in have:
-            extra.append("apply --hold")
-        code, ctx = togame.run(a.cmd, layout, script=a.script, extra=extra, frm=a.frm, to=a.to,
-                               **how)
-    elif a.cmd == "apply":
-        code, ctx = togame.apply(layout, confirm=a.confirm, over_foreign=a.over_foreign,
-                                 hold=a.hold, area=a.area, plot=a.plot, **how)
-    else:
-        code, ctx = togame.diff(layout, stock=a.stock, confirm=a.confirm, yes=a.yes,
-                                over_foreign=a.over_foreign, area=a.area, plot=a.plot, **how)
-    if ctx is not None and ctx.link_error and not a.script:
+    code, game = togame.run(
+        a.cmd, layout, script=a.script, extra=a.extra, frm=a.frm, to=a.to, cat=cat,
+        confirm=a.confirm, over_foreign=a.over_foreign, area=a.area, plot=a.plot,
+        yes=getattr(a, "yes", False), hold=getattr(a, "hold", False),
+        stock=getattr(a, "stock", False),
+        echo=lambda line: print(line, file=sys.stderr if line.startswith("error: ") else None))
+    if game is not None and game.link_error and not a.script:
         return 2                               # nothing was read or written: no game
-    return code                                # a script's lines say they were skipped, as ever
+    return code
 
 
 def _design(a):
-    """3.0 ``fk status|hold|unhold|unroute|seed``: the design database's net files
-    (``fkcore.design``), read even while a build runs; a hold written now is taken when the router
-    reaches that net."""
-    from . import compiled as compiledmod
+    """``fk status|hold|unhold|unroute|seed|seeds`` (``fkcore.design``): the design database's
+    net files."""
     from . import design
-    out = os.path.join(a.game, "out")
-    factories = design.factories(out)
-    built = []
-    if a.cmd == "status" and a.net is None:
-        from . import background
-        built = background.status_lines(a.game)          # the build that runs or ran here
-        if built:
-            print("\n".join(built))
-    if not factories and built:
-        return 0
-    if not factories:
-        print(f"error: no net files under {os.path.join(out, 'design')}: no route step has run "
-              "here yet", file=sys.stderr)
+    try:
+        if a.cmd == "status":
+            got = design.status(a.game, a.net).lines()
+        elif a.cmd == "seed":
+            got = design.seed_net(a.game, a.net, a.pieces).lines()
+        elif a.cmd == "seeds":
+            got = [line for _f, lines in design.seeds(a.game, a.net) for line in lines]
+        else:
+            got = getattr(design, a.cmd)(a.game, a.net).lines()
+    except design.DesignError as exc:
+        print(f"error: {exc}", file=sys.stderr)
         return 2
-    if a.cmd == "status":
-        for f in factories:
-            if a.net is None or a.net in design.read_all(out, f):
-                print("\n".join(design.status_lines(out, f, a.net)))
-        if a.net is None:
-            print("\n".join(compiledmod.status_lines(out)))    # 3.1: the compile store
-        return 0
-    where = [f for f in factories if a.net in design.read_all(out, f)]
-    if a.cmd == "seed" and a.pieces and not where and len(factories) == 1:
-        where = factories
-    if not where:
-        print(f"error: no net file for {a.net} (fk status {a.game} lists them)", file=sys.stderr)
-        return 2
-    if a.cmd == "seed":
-        ents = None
-        if a.pieces:
-            try:
-                lay = fkp.loads("fkp 2 factory x\n" + "\n".join(
-                    f"e ~seed/{k} {p}" for k, p in enumerate(a.pieces)) + "\n")
-            except ValueError as exc:
-                print(f"error: a piece is 'NAME X,Y DIR [ug=in|out]', as a net file writes "
-                      f"its carriers: {exc}", file=sys.stderr)
-                return 2
-            ents = [lay.entities[f"~seed/{k}"] for k in range(len(a.pieces))]
-        for f in where:
-            if design.seed(out, f, a.net, ents) is None:
-                print(f"error: {f} net {a.net} has no carriers to keep: give the pieces "
-                      "(fk seed NET 'splitter 11,30 S')", file=sys.stderr)
-                return 2
-            n = len(ents) if ents is not None else len(design.read_all(out, f)[a.net]["ents"])
-            print(f"{f} net {a.net}: seeded with {n} carriers; the next build lays the rest of "
-                  "it through them (fk route NET does it now)")
-        return 0
-    status, why = {"hold": ("held", ""), "unhold": ("routed", ""),
-                   "unroute": ("unrouted", design.UNROUTED_BY_YOU + " (fk unroute)")}[a.cmd]
-    for f in where:
-        design.set_status(out, f, a.net, status, why)
-        print(f"{f} net {a.net}: {status}" + {
-            "hold": "; its route stands as it is in every build until fk unhold",
-            "unhold": "; the next build judges its route as any other",
-            "unroute": "; the next build routes it again"}[a.cmd])
+    print("\n".join(got))
     return 0
 
 
@@ -3031,21 +2910,18 @@ def main(argv=None):
     rd.add_argument("file")
     b = sub.add_parser("build")
     b.add_argument("script")
-    b.add_argument("--from", dest="frm")
-    b.add_argument("--to")
+    for gone in ("--from", "--to"):
+        b.add_argument(gone, dest={"--from": "frm"}.get(gone), help=argparse.SUPPRESS)
+    for gone in ("--confirm", "--over-foreign", "--hold"):
+        b.add_argument(gone, action="store_true", help=argparse.SUPPRESS)
     b.add_argument("--with", dest="extra", action="append", default=[], metavar="'STEP OPTS'",
                    help="options added to STEP for this build only (repeatable)")
     b.add_argument("--reroute", default="", metavar="NET[,NET]",
                    help="route these nets (or every net inside an instance) again: "
                         "--with 'route --again NET'")
-    b.add_argument("--confirm", action="store_true",
-                   help="take up what stands built on DNP pieces (diff and apply --confirm)")
-    b.add_argument("--over-foreign", action="store_true",
-                   help="what stands foreign on design rows is taken as the toolkit's "
-                        "for this build (fk own for one build), and the paste goes over it")
-    b.add_argument("--hold", action="store_true",
-                   help="make-before-break: the old carriers no new row needs stay up "
-                        "until the new rows stand; fk wait built takes them up")
+    b.add_argument("--no-resume", action="store_true",
+                   help="run every step: take none from the saved ones (out/steps) and save "
+                        "none")
     b.add_argument("--fresh", action="store_true",
                    help="read nothing of the builds before (committed .fkp, last routes, failure "
                         "memo, compiled store): a module's test from a clean slate")
@@ -3059,9 +2935,7 @@ def main(argv=None):
     b.add_argument("--stop", action="store_true",
                    help="ask the build that runs here to stop: it does before its next "
                         "step, or its next net in the route step (exit 3)")
-    b.add_argument("--no-game", action="store_true",
-                   help="the build only; the script's diff, apply and live stock lines are "
-                        "left to fk diff / fk apply")
+    b.add_argument("--no-game", action="store_true", help=argparse.SUPPRESS)
     apl = sub.add_parser("apply", description="paste a written layout into the game (the "
                         "link, FK_LINK=on). LAYOUT is what a build wrote: the game folder or a "
                         "file in it")
@@ -3080,30 +2954,12 @@ def main(argv=None):
     apl.add_argument("--yes", action="store_true", help="--script: the OK to paste over the hand "
                     "edits the diff lists")
     tp = sub.add_parser("to-python", help="a .fkb build script written out as a Python "
-                                           "build script (fkcore.script), its game lines as GAME")
+                                           "build script (fkcore.script)")
     tp.add_argument("script", help="the .fkb")
     tp.add_argument("--out", help="where to write it (default: SCRIPT with .py for .fkb)")
     tp.add_argument("--force", action="store_true", help="write over a .py that is there")
-    sp = sub.add_parser("step", help="one step of the build script alone, on what the steps "
-                                       "before it left (fk route NET, fk place)")
-    sp.add_argument("script")
-    sp.add_argument("step", help="a step of the script: route, place, report_checks, ...")
-    sp.add_argument("nets", nargs="?", default="",
-                    help="route only: NET[,NET] (or an instance, every net in it) to lay again")
-    sp.add_argument("--with", dest="extra", action="append", default=[], metavar="'STEP OPTS'")
-    sp.add_argument("--try", dest="try_", nargs=2, metavar="X,Y",
-                    help="how a belt would go from tile A to tile B here; nothing laid")
-    sp.add_argument("--avoid", metavar="FP", help="route only: the nets laid keep off this "
-                    "footprint (a saved name or an fk fp expression)")
-    sp.add_argument("--within", metavar="FP", help="route only: the nets laid stand only on this "
-                    "footprint (and beside their own ends)")
-    sp.add_argument("--for", dest="for_", metavar="NET[,NET]", help="route only: the nets "
-                    "--avoid / --within is for (patterns: mall/*)")
-    cp = sub.add_parser("compile", help="a sealed module's insides routed alone and stored "
-                                         "(out/compiled, the compile store); the next build "
-                                         "lays them from there")
-    cp.add_argument("script")
-    cp.add_argument("module")
+    for gone in ("step", "compile"):
+        sub.add_parser(gone, add_help=False).add_argument("rest", nargs=argparse.REMAINDER)
     st = sub.add_parser("status", help="the nets as the route step left them (out/design) "
                                         "and the compile store (out/compiled)")
     st.add_argument("game")
@@ -3120,6 +2976,10 @@ def main(argv=None):
     sd.add_argument("net")
     sd.add_argument("pieces", nargs="*", metavar="'NAME X,Y DIR'",
                     help="the carriers to pin (default: the net file's carriers as they stand)")
+    ss = sub.add_parser("seeds", help="a net's route as source: the seed line that stands "
+                                      "its carriers in the .fk file")
+    ss.add_argument("game")
+    ss.add_argument("net")
     lk = sub.add_parser("look")
     lk.add_argument("game")
     lk.add_argument("--source", default="design", choices=("design", "world"))
@@ -3655,63 +3515,28 @@ def main(argv=None):
     if a.cmd == "quality":
         return _quality_plan(a, cat)
     if a.cmd == "render":
-        print(_render(fkp.load(a.file), cat))
+        from . import commands
+        print(commands.render(a.file, cat))
         return 0
     if a.cmd == "build":
         return _build(a, cat)
     if a.cmd == "to-python":
         from . import script as scriptmod
-        out = a.out or (a.script[:-len(".fkb")] if a.script.endswith(".fkb") else a.script) + ".py"
-        if os.path.exists(out) and not a.force:
-            print(f"error: {out} is there: --force writes over it", file=sys.stderr)
-            return 2
         try:
-            with open(a.script, encoding="utf-8") as fh:
-                text = scriptmod.to_python(fh.read(), a.script)
-        except (OSError, flow.FlowError) as exc:
+            out = scriptmod.write_python(a.script, a.out, a.force)
+        except (OSError, fkb.FkbError) as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
-        with open(out, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
-        print(f"to-python: {out}, the same steps as {os.path.basename(a.script)} in build(b), its "
-              f"game lines as GAME and its stop_on as STOP_ON")
+        print(f"to-python: {out}, the same steps as {os.path.basename(a.script)} in build(b), "
+              f"its stop_on as STOP_ON")
         return 0
     if a.cmd == "apply" or (a.cmd == "diff" and not a.what):
         return _to_game(a, cat)
-    if a.cmd in ("status", "hold", "unhold", "unroute", "seed"):
+    if a.cmd in ("status", "hold", "unhold", "unroute", "seed", "seeds"):
         return _design(a)
-    if a.cmd == "compile":
-        # 3.0 (PLAN-3.0 §4): the script up to its route step, which routes and stores MODULE's
-        # insides alone (route --compile); nothing is pasted
-        try:
-            code, _ctx = flow.run(a.script, None, "route", cat,
-                                  extra=[f"route --compile {a.module}"])
-        except (flow.FlowError, surfacemod.SurfaceError, OSError) as exc:
-            print(f"error: {exc}", file=sys.stderr)
-            return 2
-        return code
-    if a.cmd == "step":
-        # 3.0 (PLAN-3.0 §2, every step a command): the script's own line for that step, alone;
-        # the nets named are laid again, every other route kept from the net files
-        try:
-            extra = list(a.extra) + ([f"route --again {a.nets}"] if a.nets else [])
-            import shlex
-            for flag, val in (("avoid", a.avoid), ("within", a.within), ("for", a.for_)):
-                if val:
-                    if a.step != "route":
-                        raise flow.FlowError(f"--{flag} goes with the route step only")
-                    extra.append(f"route --{flag} {shlex.quote(val)}")
-            if a.nets and a.step != "route":
-                raise flow.FlowError("nets go with the route step only")
-            if a.try_:
-                if a.step != "route" or a.nets:
-                    raise flow.FlowError("--try goes alone: fk route --try X,Y X,Y")
-                extra.append(f"route --try {a.try_[0]}:{a.try_[1]}")
-            code, _ctx = flow.run(a.script, a.step, a.step, cat, extra=extra)
-        except (flow.FlowError, surfacemod.SurfaceError, OSError) as exc:
-            print(f"error: {exc}", file=sys.stderr)
-            return 2
-        return code
+    if a.cmd in ("step", "compile"):
+        print(f"error: {_GONE[a.cmd]}", file=sys.stderr)
+        return 2
     if a.cmd == "look" and a.hand is not None:
         if not a.area:
             raise SystemExit("error: look --hand: --area X0,Y0,X1,Y1")
@@ -3746,25 +3571,18 @@ def main(argv=None):
             return 2
         print(ch)
         return 0
+    if a.cmd in ("check", "rates", "explain", "contract"):
+        return _file_command(a, cat)
     flat = _flat(a.file)
-    alone_title = None
-    if a.cmd in ("rates", "check"):
-        flat, alone_title = _module_alone(a, flat, cat)
-    if a.cmd in ("explain", "unfold"):
+    if a.cmd == "unfold":
         previous = fkp.load(_fkp_path(a.file)) if os.path.exists(_fkp_path(a.file)) else None
         lay, notes = expand.expand_factory(flat, cat, previous)
         net = a.inst.replace(".", "/")
         if a.inst not in flat.insts and net in flat.insts:
             a.inst = net                            # fe_line.m as the source writes it
-        if a.cmd == "explain" and a.inst not in flat.insts and net in flat.nets:
-            print(expand.explain_net(flat, net))      # 2.1: a net, and what limits it
-            return 0
         if a.inst not in flat.insts:
             print(f"error: no instance {a.inst}", file=sys.stderr)
             return 2
-        if a.cmd == "explain":
-            print(expand.explain(flat, lay, a.inst, cat))
-            return 0
         with open(a.file, encoding="utf-8") as fh:
             src = fh.read()
         new_src, new_lay = expand.unfold(src, flat, lay, a.inst)
@@ -3774,159 +3592,32 @@ def main(argv=None):
         print(f"unfold {a.inst}: now a Literal; {sum(1 for e in new_lay.entities.values() if e.owner == a.inst)} "
               "entities pinned, every key kept")
         return 0
-    if a.cmd == "check":
-        checks = flat.checks
-        if alone_title:
-            # the module alone: its open ports are the premise, not a finding
-            checks = [c for c in checks if not (getattr(c, "code", "") == "port"
-                                                and "not wired yet" in getattr(c, "msg", ""))]
-        print(f"check {alone_title or flat.name}: {len(flat.machines)} machines, "
-              f"{len(flat.nets)} nets, {len(checks)} check lines")
-        for line in checks:
-            print(f"  {line}")
-        from .elaborate import advice
-        for line in advice(flat):
-            print(f"  advice {line}")
-        for line in _stack_lines(a.file, flat, cat):
-            print(f"  {line}")
-        return 0
     if a.cmd == "layout":
         from . import layout as layoutmod
         return layoutmod.main(a, flat, cat)
-    if a.cmd == "contract":
-        from . import contract as contractmod
-        try:
-            model = rates.solve(flat)
-        except ValueError as exc:
-            print(f"error: {exc}", file=sys.stderr)
-            return 2
-        lines = contractmod.contract(flat, model)
-        print(f"contract {flat.name}: {len(lines)} sealed instances")
-        for line in lines:
-            print(f"  {line}")
-        return 0
-    unbounded = [n for n in a.unbounded.split(",") if n]
+    raise SystemExit(f"error: no command {a.cmd}")
+
+
+def _file_command(a, cat):
+    """``fk check``, ``fk rates``, ``fk explain``, ``fk contract`` (``fkcore.commands``)."""
+    from . import alone, commands
     try:
-        model = rates.solve(flat, share=a.share, unbounded=unbounded)
-    except ValueError as exc:
+        if a.cmd == "check":
+            out = commands.check(a.file, a.module, cat).lines()
+        elif a.cmd == "explain":
+            out = [commands.explain(a.file, a.inst, cat)]
+        elif a.cmd == "contract":
+            out = commands.contract(a.file, cat).lines()
+        else:
+            out = commands.rates_of(
+                a.file, module=a.module, share=a.share, unbounded=a.unbounded.split(","),
+                chain=a.chain.split(","), hand=a.hand, bulk_hand=a.bulk_hand, cat=cat).lines()
+    except (commands.CommandError, alone.AloneError, FkSyntaxError, ElabError, OSError,
+            surfacemod.SurfaceError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    title = (alone_title or flat.name) + (f" (unbounded: {', '.join(unbounded)})"
-                                          if unbounded else "")
-    sizing = getattr(flat, "_sizing", None)
-    if sizing is not None:
-        sz, note = sizing
-        lines, checks = sizemod.report(sz, cat)
-        print(f"{lines[0]}\n  sized {note}; fk build --to size writes out/size.txt, what "
-              "each count serves")
-        for c in checks:
-            print(f"  {c}")
-        print()
-    print(rates.report(model, title))
-    from . import circuits
-    lim = circuits.limit_lines(flat)
-    if lim:
-        print("limits:\n" + "\n".join(f"  {ln}" for ln in lim))
-    for path in [p for p in a.chain.split(",") if p]:
-        if path not in flat.insts:
-            print(f"error: no instance {path}", file=sys.stderr)
-            return 2
-        print()
-        print("\n".join("  " + line for line in rates.chain(model, path)))
-    checks = flat.checks
-    if alone_title:
-        checks = [c for c in checks if not (getattr(c, "code", "") == "port"
-                                            and "not wired yet" in getattr(c, "msg", ""))]
-    if checks:
-        print("\n  checks")
-        for line in checks:
-            print(f"  {line}")
-    if alone_title:
-        stem = os.path.splitext(os.path.basename(a.file))[0]
-        print(f"\n  no routed rates for a module alone: fk lab {stem} builds it with those "
-              f"stand-ins, and fk lab {stem} --measure 60 shows this model beside the game")
-        return 0
-    _routed_rates(a, flat, model, cat)
+    print("\n".join(out))
     return 0
-
-
-def _stack_lines(path, flat, cat):
-    """``fk check``'s line per Stack (P5-NOTES 11): its box, the way it grows and its head, as the
-    layout lays the file now (``expand.expand_factory``, the previous .fkp for its Literals)."""
-    if not getattr(flat, "stacks", None):
-        return []
-    previous = fkp.load(_fkp_path(path)) if os.path.exists(_fkp_path(path)) else None
-    try:
-        lay, _notes = expand.expand_factory(flat, cat, previous)
-    except Exception as exc:                 # noqa: BLE001 - check warns, never stops
-        return [f"stack (no boxes: the layout failed: {exc})"]
-    return [expand.stack_line(flat, lay, p, cat)
-            for p in sorted(flat.stacks, key=fkp.natural_key)]
-
-
-def _module_alone(a, flat, cat):
-    """``fk rates`` / ``fk check`` on a file that places nothing and defines a sealed module:
-    that module alone, as ``fk alone`` builds it (``alone.flat_alone``), each open in-port an
-    unlimited supply and each open out-port a sink (``rates.open_ports``). -> (the flat to
-    model, the report's title) or (``flat``, None) for a file modelled as written."""
-    from . import alone
-    want = getattr(a, "module", None)
-    if flat.insts and not want:
-        return flat, None
-    try:
-        got = alone.flat_alone(a.file, cat, want)
-    except (alone.AloneError, FkSyntaxError, ElabError, OSError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        raise SystemExit(2)
-    if got is None:
-        return flat, None
-    alone_flat, mod = got
-    view, ins, outs = rates.open_ports(alone_flat)
-    return view, (f"{mod} alone ({os.path.basename(a.file)} places nothing: its sealed module as "
-                  f"fk alone builds it, {rates.open_ports_line(ins, outs)})")
-
-
-def _routed_rates(a, flat, model, cat):
-    """``fk rates``' routed section (2.0, CORE-V2 "Open"): the netlist on FILE.fkp as the last
-    build laid it out, through the flow solver, as the build's second ``report_rates`` shows it.
-    The hands: ``--hand``/``--bulk-hand``, else the force's as the last diff saved them
-    (``out/force.json`` beside the file), else 1."""
-    from . import routed, steps as stepsmod
-    path = _fkp_path(a.file)
-    lay = fkp.load(path) if os.path.exists(path) else None
-    if lay is None or not any(e.owner.startswith("~") for e in lay.entities.values()):
-        print(f"\n  no routed rates: {os.path.basename(path)} has no routes yet (fk build lays "
-              "them; then this shows the lanes and inserters as laid)")
-        return
-    hand, bulk, note = a.hand, a.bulk_hand, "inserter hands as given"
-    if hand is None or bulk is None:
-        saved = {}
-        try:
-            with open(os.path.join(os.path.dirname(os.path.abspath(a.file)), "out",
-                                   "force.json"), encoding="utf-8") as fh:
-                saved = json.load(fh)
-            note = (f"inserter hands {saved['hand']}, bulk {saved['bulk_hand']} (the force's at "
-                    "the last diff, out/force.json)")
-        except (OSError, ValueError, KeyError, TypeError):
-            saved = {}
-            note = "inserter hands 1 (no diff has saved the force's yet; --hand N sets them)"
-        hand = hand or int(saved.get("hand", 1))
-        bulk = bulk or int(saved.get("bulk_hand", 1))
-    # the router's door (steps.routed_rates): the cell layout crosses there, and the result's
-    # layout and lane graph are the router's own, which routed.report reads as they are
-    r_ = stepsmod.routed_rates(flat, lay, cat, model, hand=hand, bulk_hand=bulk)
-    try:
-        table = stepsmod.asks(flat, cat)       # 5.0.26: port rows off their edge belts
-    except Exception:                          # a view the table can't be worked for: as before
-        table = None
-    lines, checks = routed.report(r_, None, table, cat)
-    print(f"\n{lines[0]}; on {os.path.basename(path)} as last laid out")
-    print("\n".join(lines[1:]))
-    if checks:
-        print("\n  routed checks")
-        for c in checks:
-            print(f"  {c}")
-    print(f"  {note}")
 
 
 if __name__ == "__main__":

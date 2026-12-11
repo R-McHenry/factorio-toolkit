@@ -51,7 +51,7 @@ def main(argv=None):
     ap.add_argument("--script", default="nauvis.build.fkb")
     a = ap.parse_args(argv)
     sys.path.insert(0, os.path.abspath(a.tree))
-    from fkcore import flow, route
+    from fkcore import fkb, route, script
     from fkcore.__main__ import main as fkmain
 
     if a.in_place:
@@ -88,18 +88,20 @@ def main(argv=None):
         else:
             shutil.rmtree(tmp, ignore_errors=True)
 
-    for name, fn in list(flow.STEPS.items()):
-        def timed(ctx, args, name=name, fn=fn):
+    for name in fkb.STEPS:
+        fn = getattr(script.Build, "_do_" + name)
+
+        def timed(b, args, name=name, fn=fn):
             where["step"], t = name, time.monotonic()
             try:
-                return fn(ctx, args)
+                return fn(b, args)
             finally:
                 net_done(time.monotonic())
                 took = time.monotonic() - t
                 say(f"step {name:<14} {took:8.1f} s")
                 if took >= a.slow:
                     hot(name)
-        flow.STEPS[name] = timed
+        setattr(script.Build, "_do_" + name, timed)
 
     def net_done(now):
         if where["net"] is not None and now - where["net_at"] >= a.slow:
@@ -128,7 +130,7 @@ def main(argv=None):
             seen = set()
             while f is not None:
                 c = f.f_code
-                if os.sep + "fkcore" + os.sep in c.co_filename and "flow.py" not in c.co_filename:
+                if os.sep + "fkcore" + os.sep in c.co_filename and "script.py" not in c.co_filename:
                     seen.add(f"{os.path.basename(c.co_filename)}:{c.co_name}:{f.f_lineno}")
                 f = f.f_back
             for x in seen:

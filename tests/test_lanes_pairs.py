@@ -11,7 +11,8 @@ import unittest
 from unittest import mock
 
 from fkcore import __main__ as cli
-from fkcore import (centres, compose, connect, expand, fkp, flow, lang, lanes, merge, route,
+from fkcore import routestep
+from fkcore import (centres, compose, connect, expand, fkp, lang, lanes, merge, route, 
                     routed, sense, steps)
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
@@ -230,7 +231,7 @@ class RouteTest(unittest.TestCase):
         # the build's side: cell layouts, the router behind steps.route
         new, _notes = expand.expand_factory(self.flat, CAT)
         prev = centres.leave(self.r.layout, CAT)
-        pinned, again = flow._pinned_routes(self.flat, new, prev, CAT)
+        pinned, again = routestep._pinned_routes(self.flat, new, prev, CAT)
         self.assertIn(PAIR, pinned)
         self.assertEqual(again, {})
         r2 = steps.route(self.flat, new, CAT, patch=pinned)

@@ -135,7 +135,7 @@ net cb items copper-cable: q -> w
     def test_a_rebuild_keeps_the_shared_hands(self):
         # route --only stale: a committed shared hand (filtered to both nets' items) stands, and
         # a rider with no carrier of its own to keep rides on it again instead of failing
-        from fkcore import flow
+        from fkcore import routestep
         text = HUB + """
 net fe items iron-plate: q -> n, e
 net gw items iron-gear-wheel: q -> e
@@ -145,7 +145,7 @@ net cb items copper-cable: q -> w
 """
         flat, r = routed(text)
         _flat, lay = build(text)
-        pinned, again = flow._pinned_routes(flat, lay, centres.leave(r.layout, CAT, lay.node), CAT)
+        pinned, again = routestep._pinned_routes(flat, lay, centres.leave(r.layout, CAT, lay.node), CAT)
         self.assertEqual(again, {})
         r2 = route.route_layout(flat, centres.enter(lay, CAT), CAT,
                                 patch={n: [centres.entity_in(CAT, e, e.node) for e in ents]

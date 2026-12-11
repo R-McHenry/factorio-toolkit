@@ -465,14 +465,14 @@ class BuildTest(unittest.TestCase):
         self.out = os.path.join(self.dir, "out")
 
     def build(self, again=None, to="route"):
-        from fkcore import flow
+        from fkcore import script as scriptmod
         with open(self.script, encoding="utf-8") as fh:
             text = fh.read()
         text = "\n".join(ln.split(" --again ")[0] + (f" --again {again}" if again else "")
                          if ln.startswith("route ") else ln for ln in text.splitlines()) + "\n"
         with open(self.script, "w", encoding="utf-8") as fh:
             fh.write(text)
-        flow.run(self.script, cat=CAT, echo=lambda _line: None, to=to)
+        scriptmod.run_fkb(self.script, cat=CAT, echo=lambda _line: None, to=to, resume=False)
         with open(os.path.join(self.out, f"{to}.txt"), encoding="utf-8") as fh:
             return fh.read()
 

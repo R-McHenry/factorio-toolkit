@@ -7,7 +7,8 @@ import os
 import sys
 import unittest
 
-from fkcore import centres, expand, flow, lanephys, lanesearch, lang, m2m, maxflow, route
+from fkcore import routestep
+from fkcore import centres, expand, lanephys, lanesearch, lang, m2m, maxflow, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -49,7 +50,7 @@ class GoneTest(unittest.TestCase):
         self.assertFalse(hasattr(route.route_ctx(CAT), "m2m"))
         self.assertFalse(hasattr(route, "_mark_m2m"))
         self.assertNotIn("m2m", {f for f in route.NetJob.__dataclass_fields__})
-        self.assertNotIn("m2m", inspect.getsource(flow))
+        self.assertNotIn("m2m", inspect.getsource(routestep))
 
 
 def _grid(blocked, box=(-4, -6, 16, 8)):

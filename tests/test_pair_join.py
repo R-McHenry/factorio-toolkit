@@ -8,7 +8,7 @@ the short legal move, its makers hand onto the belt it shares, and seeds on eith
 - **Seeds** (SPEC S4, S5, S7): a piece of one net of a pair is that net's own belt
   (``route._route_seeded``); with no trunk in the seed the pair is searched whole over it
   (``route._seed_pair``, ``lanejob.PairSeed``); the designer's words on a net of a pair go to
-  the pair's file (``flow.route_name``); a seed stands as laid or the net fails saying why.
+  the pair's file (``routestep.route_name``); a seed stands as laid or the net fails saying why.
 - **Makers along a shared belt** (SPEC J1, N3): a maker's hand drops onto a host stretch its tree
   rides already (``lanesearch._driver_starts``), a consumer that takes one net's item alone is
   that net's end only (``lanejob._asked``), a net ``any`` joins wherever its items reach a
@@ -17,7 +17,8 @@ the short legal move, its makers hand onto the belt it shares, and seeds on eith
 """
 import unittest
 
-from fkcore import centres, design, expand, flow, lang, route
+from fkcore import centres, design, expand, lang, route
+from fkcore import routestep
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from tests.test_lanes_pairs import PAIR, SMELT, committed
@@ -124,12 +125,12 @@ class MemberSeedTest(unittest.TestCase):
     def test_the_designers_words_on_a_net_of_a_pair_go_to_the_pairs_file(self):
         f = lang.parse(SMELT, "t.fk")
         flat = elaborate(f, dict(f.modules), CAT, "t")
-        self.assertEqual(flow.route_name(flat, "ore_"), PAIR)
-        self.assertEqual(flow.route_name(flat, "fuel"), PAIR)
-        self.assertEqual(flow.route_name(flat, "plates"), "plates")
-        self.assertTrue(flow._known(flat, PAIR))
+        self.assertEqual(routestep.route_name(flat, "ore_"), PAIR)
+        self.assertEqual(routestep.route_name(flat, "fuel"), PAIR)
+        self.assertEqual(routestep.route_name(flat, "plates"), "plates")
+        self.assertTrue(routestep._known(flat, PAIR))
         # SPEC S5: a held pair that does not connect is laid through its pieces
-        self.assertTrue(flow._seedable(flat, PAIR, CAT))
+        self.assertTrue(routestep._seedable(flat, PAIR, CAT))
 
     def test_a_seed_of_each_net_is_one_seed_of_the_pair(self):
         import tempfile

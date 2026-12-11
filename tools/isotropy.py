@@ -65,7 +65,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from fkcore import cells, expand, flow  # noqa: E402
+from fkcore import cells, expand  # noqa: E402
+from fkcore import script as scriptmod  # noqa: E402
 from fkcore.transform import Transform  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
@@ -263,8 +264,8 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
         fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin {px},{py} rot 0 size {pw}x{ph}\n")
     b.folder = d
     try:
-        code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=cat,
-                             echo=lambda _l: None, fresh=True)
+        code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=cat,
+                             echo=lambda _l: None, fresh=True, resume=False)
     except Exception as exc:                 # noqa: BLE001 - reported as the build's result
         where = [f"{os.path.basename(f.filename)}:{f.lineno} {f.name}"
                  for f in traceback.extract_tb(exc.__traceback__)
@@ -276,7 +277,7 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
     flat, lay = ctx.flats.get(name), ctx.layouts.get(name)
     if lay is None or flat is None:
         b.error = f"no layout (exit {code}); " + "; ".join(ctx.log[-3:])
-        b.raw_checks = [(s, c.code, c.where, c.msg) for s, c in ctx.checks]
+        b.raw_checks = [(s, c.code, c.where, c.msg) for s, c in ctx.found]
         return b
     for key, e in lay.entities.items():
         facing = lay.dir(e)
@@ -330,7 +331,7 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
             b.rates[k] = (round(v, 6), model.binding.get(k))
     except Exception as exc:                 # noqa: BLE001
         b.rates["!error"] = str(exc)
-    for s, c in ctx.checks:
+    for s, c in ctx.found:
         b.raw_checks.append((s, c.code, c.where, c.msg))
         b.checks[(s, c.code, str(c.where), _NUM.sub("#", c.msg))] += 1
     if not keep:

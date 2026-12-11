@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import centres, connect, expand, fkp, flow, lang, route, steps
+from fkcore import centres, connect, expand, fkp, lang, route, steps
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, elaborate_file
 
@@ -448,8 +449,8 @@ class LabKxmTest(unittest.TestCase):
             for name in ("kxm.fk", "lab.surface", "lab.build.fkb"):
                 shutil.copy(os.path.join(LAB_KXM, name), d)
             with mock.patch.dict(os.environ, {"FK_LINK": "off"}):
-                code, ctx = flow.run(os.path.join(d, "lab.build.fkb"), cat=CAT,
-                                     echo=lambda _l: None)
+                code, ctx = scriptmod.run_fkb(os.path.join(d, "lab.build.fkb"), cat=CAT,
+                                     echo=lambda _l: None, resume=False)
             self.assertEqual(code, 0, ctx.log)
             for name in ("kxm.fkp", "lab.fkp"):
                 with open(os.path.join(d, name), encoding="utf-8") as a, \

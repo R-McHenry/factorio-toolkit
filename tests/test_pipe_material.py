@@ -6,7 +6,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, fluid_route
+from fkcore import fluid_route
+from fkcore import script as scriptmod
 from fkcore import pack as packmod
 from fkcore.catalog import Catalog
 
@@ -41,8 +42,8 @@ class PipeTest(unittest.TestCase):
         with open(os.path.join(self.dir, "nauvis.build.fkb"), "w", encoding="utf-8") as fh:
             fh.write("read_surface nauvis\nread_terrain none\nelaborate\nplace --keep pinned\n"
                      f"route --only stale {opt}\nwrite_layout\n")
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=self.cat(),
-                             echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=self.cat(),
+                             echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         return {e.name for e in ctx.layouts["t"].entities.values() if e.owner == "~h/w"}
 

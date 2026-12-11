@@ -6,7 +6,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import connect, fkp, flow, steps, terrain
+from fkcore import connect, fkp, steps, terrain
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate_file
 
@@ -23,8 +24,8 @@ class NauvisTerrainTest(unittest.TestCase):
         cls.dir = tempfile.mkdtemp(prefix="fknauvisterrain-")
         for name in SOURCES:
             shutil.copy(os.path.join(GAME, name), cls.dir)
-        cls.code, cls.ctx = flow.run(os.path.join(cls.dir, "nauvis.build.fkb"), cat=CAT,
-                                     echo=lambda _l: None)
+        cls.code, cls.ctx = scriptmod.run_fkb(os.path.join(cls.dir, "nauvis.build.fkb"), cat=CAT,
+                                     echo=lambda _l: None, resume=False)
         cls.t = terrain.load(os.path.join(cls.dir, "map.terrain.json"))
 
     @classmethod
@@ -44,7 +45,7 @@ class NauvisTerrainTest(unittest.TestCase):
 
     def test_builds_with_only_the_no_power_lines(self):
         self.assertEqual(self.code, 0, self.ctx.log)
-        self.assertEqual(sorted((s, c.code, c.where) for s, c in self.ctx.checks
+        self.assertEqual(sorted((s, c.code, c.where) for s, c in self.ctx.found
                                 if c.code not in ADVICE),
                          [("floorplan", "NO_POWER", "nauvis gears"),
                           ("floorplan", "NO_POWER", "nauvis iron")])
@@ -92,10 +93,10 @@ class BadPlacementTest(unittest.TestCase):
                 src = fh.read()
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(src.replace("@(75, 60)", "@(95, 100)"))     # into the pond's body
-            code, ctx = flow.run(os.path.join(folder, "nauvis.build.fkb"), cat=CAT,
-                                 echo=lambda _l: None)
+            code, ctx = scriptmod.run_fkb(os.path.join(folder, "nauvis.build.fkb"), cat=CAT,
+                                 echo=lambda _l: None, resume=False)
             self.assertEqual(code, 0, ctx.log)                     # a check, never a gate
-            on = [c for _s, c in ctx.checks if c.code == "on-water-or-cliff"]
+            on = [c for _s, c in ctx.found if c.code == "on-water-or-cliff"]
             smelt = [c for c in on if c.where.startswith("nauvis:iron/smelt/")]
             # 77 of the row's 100 entities; the rest stand on the shore
             self.assertEqual(len(smelt), 77, [str(c) for c in on][:5])
@@ -122,10 +123,10 @@ class LabTerrainTest(unittest.TestCase):
             for name in LAB_SOURCES:
                 shutil.copy(os.path.join(LAB, name), folder)
             with mock.patch.dict(os.environ, {"FK_LINK": "off"}):
-                code, ctx = flow.run(os.path.join(folder, "lab.build.fkb"), cat=CAT,
-                                     echo=lambda _l: None)
+                code, ctx = scriptmod.run_fkb(os.path.join(folder, "lab.build.fkb"), cat=CAT,
+                                     echo=lambda _l: None, resume=False)
             self.assertEqual(code, 0, ctx.log)
-            self.assertEqual(sorted(c.code for _s, c in ctx.checks if c.code not in ADVICE),
+            self.assertEqual(sorted(c.code for _s, c in ctx.found if c.code not in ADVICE),
                              ["NO_POWER", "NO_POWER"])
             for factory in ("iron", "gears"):
                 with open(os.path.join(folder, f"{factory}.fkp"), encoding="utf-8") as fh:

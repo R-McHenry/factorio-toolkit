@@ -10,7 +10,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, lang
+from fkcore import lang
+from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -80,8 +81,8 @@ class NoMakerBomTest(unittest.TestCase):
                 fh.write(text)
 
     def test_the_bill_says_what_nothing_makes(self):
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         with open(os.path.join(self.dir, "out", "report_bom.txt"), encoding="utf-8") as fh:
             bom = fh.read()
@@ -89,7 +90,7 @@ class NoMakerBomTest(unittest.TestCase):
         self.assertIn("items come only from stock or the network", bom)
         # (which hands come short is the route's: 5.0 prices a long hand against a short one,
         # f652a77, and lays one fast hand here, which the stock has; the long ones are short)
-        short = [str(c) for _s, c in ctx.checks if c.code == "short-stock" and "inserter" in c.where]
+        short = [str(c) for _s, c in ctx.found if c.code == "short-stock" and "inserter" in c.where]
         self.assertTrue(short and all("nothing built in the design makes it" in s for s in short),
                         short)
 
@@ -115,8 +116,8 @@ class FreshBuildTest(unittest.TestCase):
                 fh.write(text)
 
     def build(self, **kw):
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, **kw)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, resume=False, **kw)
         self.assertEqual(code, 0, ctx.log)
         with open(os.path.join(self.dir, "out", "route.txt"), encoding="utf-8") as fh:
             return fh.read()
@@ -127,9 +128,6 @@ class FreshBuildTest(unittest.TestCase):
         txt = self.build(fresh=True)
         self.assertIn("fresh (fk build --fresh)", txt)
         self.assertIn("t: 1 routed, 0 kept", txt)
-        with self.assertRaises(flow.FlowError):
-            self.build(fresh=True, frm="route")
-        self.build(fresh=True, frm="read_surface")      # the first step: agent/fk.py passes it
 
     def test_the_command_has_the_flag(self):
         from fkcore.__main__ import main

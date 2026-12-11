@@ -14,7 +14,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, fkp
+from fkcore import fkp
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -60,8 +61,8 @@ class KeepTest(unittest.TestCase):
             return fh.read()
 
     def build(self):
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         return self.read("out/route.txt"), self.read("out/report_checks.txt")
 

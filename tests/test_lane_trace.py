@@ -7,7 +7,7 @@ a column's paired belt runs on out of a one-item port, and its leftovers would r
 import types
 import unittest
 
-from fkcore import centres, connect, expand, fkp, flow, lanes, lang, route
+from fkcore import centres, connect, expand, fkp, lanes, lang, route
 from fkcore.catalog import Catalog
 from fkcore.centres import Entity
 from fkcore.elaborate import elaborate

@@ -17,7 +17,8 @@ import tempfile
 import unittest
 from types import SimpleNamespace as P
 
-from fkcore import codec, flow, fkp, power, robust
+from fkcore import codec, fkp, power, robust
+from fkcore import fkb as fkbmod
 from fkcore.catalog import Catalog
 from fkcore.cover import cover_power, wire_cap
 from tests.test_power_grid import GridFlowTest, grid_read
@@ -371,7 +372,7 @@ class RobustFlowTest(unittest.TestCase):
     def test_a_bad_word_stops_the_script(self):
         script = SCRIPT.replace("--pole medium-electric-pole",
                                 "--pole medium-electric-pole --robust 3")
-        with self.assertRaises(flow.FlowError) as got:
+        with self.assertRaises(fkbmod.FkbError) as got:
             self.g.build(None, script)
         self.assertIn("tier 1 is offered", str(got.exception))
 

@@ -96,7 +96,8 @@ def sealed_build(name, text):
     """A file defining one sealed module, built alone (fkcore.alone, offline): (flat, layout)."""
     import shutil
     import tempfile
-    from fkcore import alone, flow
+    from fkcore import alone
+    from fkcore import script as scriptmod
     run = tempfile.mkdtemp(prefix=f"fk-oracle-{name}-")
     try:
         game = os.path.join(run, "game")
@@ -110,7 +111,7 @@ def sealed_build(name, text):
         with open(script, "w", encoding="utf-8") as fh:
             fh.write("\n".join(ln for ln in text.splitlines()
                                if not ln.startswith(("apply", "diff"))) + "\n")
-        code, ctx = flow.run(script, echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(script, echo=lambda _l: None, resume=False)
         assert code == 0
         return ctx.flats[name], ctx.layouts[name]
     finally:

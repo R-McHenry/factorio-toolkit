@@ -3,7 +3,8 @@
     python tools/steps_golden.py snapshot OUT.json [CASE ...] [--jobs N] [--dump DIR]
     python tools/steps_golden.py compare A.json B.json [--dump-a DIR --dump-b DIR]
     python tools/steps_golden.py check [CASE ...] [--golden tests/golden/steps.json]
-    python tools/steps_golden.py paths [CASE ...]      # .fkb, the script reader, the Python script
+    python tools/steps_golden.py check --resume        # the builds save and take their steps
+    python tools/steps_golden.py paths [CASE ...]      # the .fkb against the Python script
 
 The comparison ``fkcore/steps.py`` was built against (A1 of the SPEC work: the step wrappers of
 ``fkcore.flow`` became printers of what the step functions return, and ``fk build`` had to write
@@ -113,7 +114,7 @@ def _dump(folder, case, got):
 
 def snapshot(names, jobs=4, dump=None, quiet=False, path=None, mask=None):
     """{case: record} of ``names``. ``path``: which way the builds are run
-    (``build_cases.build``: ``fkb``, ``script``, ``python``)."""
+    (``build_cases.build``: ``script``, ``python``)."""
     out = {}
 
     def said(case, got):
@@ -140,16 +141,13 @@ def snapshot(names, jobs=4, dump=None, quiet=False, path=None, mask=None):
 
 
 def paths(names, jobs=4):
-    """The three ways a build is run, compared on ``names``: ``flow.run`` on the ``.fkb``
-    against ``fkcore.script.run_fkb`` (the same file read into calls: everything equal), and
-    against the Python script ``fkcore.script.to_python`` writes from it (the layouts equal,
-    the reports and the echo equal but for what names a step's place: ``loose``).
-    -> (differences fkb/script, differences fkb/python)."""
-    fkb = snapshot(names, jobs, quiet=True, path="fkb")
-    scr = snapshot(names, jobs, quiet=True, path="script")
-    fkb_l = snapshot(names, jobs, quiet=True, path="fkb", mask=loose)
-    py_l = snapshot(names, jobs, quiet=True, path="python", mask=loose)
-    return differences(fkb, scr), differences(fkb_l, py_l)
+    """The two ways a build is run, compared on ``names``: ``fkcore.script.run_fkb`` on the
+    ``.fkb`` against the Python script ``fkcore.script.to_python`` writes from it (the layouts
+    equal, the reports and the echo equal but for what names a step's place: ``loose``).
+    -> the differences."""
+    scr = snapshot(names, jobs, quiet=True, path="script", mask=loose)
+    py = snapshot(names, jobs, quiet=True, path="python", mask=loose)
+    return differences(scr, py)
 
 
 def differences(a, b):
@@ -210,6 +208,8 @@ def main(argv=None):
     k.add_argument("--golden", default=GOLDEN)
     k.add_argument("--jobs", type=int, default=4)
     k.add_argument("--dump")
+    k.add_argument("--resume", action="store_true",
+                   help="the builds save their steps and take the saved ones (SPEC U1)")
     w = sub.add_parser("paths")
     w.add_argument("cases", nargs="*")
     w.add_argument("--jobs", type=int, default=4)
@@ -217,14 +217,13 @@ def main(argv=None):
     t0 = time.time()
     if a.cmd == "paths":
         names = build_cases.pick(a.cases)
-        one, two = paths(names, a.jobs)
-        print(f"{len(names)} cases, three builds each, four runs in {time.time() - t0:.0f} s")
-        print("fkb against script (everything): " + ("identical" if not one else ""))
-        print("\n".join(one), end="\n" if one else "")
-        print("fkb against python (layouts; reports but for the step's place): "
-              + ("identical" if not two else ""))
-        print("\n".join(two), end="\n" if two else "")
-        return 1 if one or two else 0
+        one = paths(names, a.jobs)
+        print(f"{len(names)} cases, three builds each, two runs in {time.time() - t0:.0f} s")
+        print(".fkb against python (layouts; reports but for the step's place): "
+              + ("identical" if not one else ""))
+        for line in one:
+            print(line)
+        return 1 if one else 0
     if a.cmd == "snapshot":
         _save(a.out, snapshot(build_cases.pick(a.cases), a.jobs, a.dump), time.time() - t0)
         return 0
@@ -233,6 +232,8 @@ def main(argv=None):
     else:
         want = _load(a.golden)
         names = build_cases.pick(a.cases)
+        if a.resume:
+            os.environ["FK_BUILD_RESUME"] = "1"
         got = snapshot(names, a.jobs, a.dump, quiet=True)
         lines = differences({c: want[c] for c in names if c in want}, got)
         print(f"{len(names)} cases built three times in {time.time() - t0:.0f} s")

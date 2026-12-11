@@ -23,7 +23,8 @@ import time
 import unittest
 from unittest import mock
 
-from fkcore import centres, design, fkp, flow, route
+from fkcore import centres, design, fkp, route
+from fkcore import routestep, script as scriptmod
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -44,7 +45,7 @@ class _Game(unittest.TestCase):
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def build(self, **kw):
-        return flow.run(self.script, cat=CAT, echo=lambda _line: None, **kw)
+        return scriptmod.run_fkb(self.script, cat=CAT, echo=lambda _line: None, resume=False, **kw)
 
     def read(self, name):
         with open(os.path.join(self.dir, name), encoding="utf-8") as fh:
@@ -58,7 +59,7 @@ class _Game(unittest.TestCase):
 
 
 class HandEditTest(_Game):
-    """Finding 1: ``flow._with_last_routes`` reads the net files only when ``base.fkp`` is newer
+    """Finding 1: ``routestep._with_last_routes`` reads the net files only when ``base.fkp`` is newer
     than the committed ``.fkp``. A build that ran to ``write_layout`` writes the committed file
     after ``base.fkp``, so after it the files of routed nets were not read at all."""
 
@@ -146,7 +147,7 @@ class _Planted(unittest.TestCase):
             shutil.copy(os.path.join(GAME, name), cls.dir)
         cls.script = os.path.join(cls.dir, "nauvis.build.fkb")
         cls.out = os.path.join(cls.dir, "out")
-        flow.run(cls.script, cat=CAT, echo=lambda _l: None, to="route")
+        scriptmod.run_fkb(cls.script, cat=CAT, echo=lambda _l: None, to="route", resume=False)
         gear = design.read_all(cls.out, "main")["gear"]
         belts = [e for e in gear["ents"] if e.name == "transport-belt"]
         gone = belts[len(belts) // 2].key
@@ -172,7 +173,7 @@ class _Planted(unittest.TestCase):
 
     @classmethod
     def rebuild(cls):
-        flow.run(cls.script, cat=CAT, echo=lambda _l: None, to="report_checks")
+        scriptmod.run_fkb(cls.script, cat=CAT, echo=lambda _l: None, to="report_checks", resume=False)
 
     def assert_route_step_reports(self):
         """The route step counts gear as failed: its route.txt line and its net file say so."""

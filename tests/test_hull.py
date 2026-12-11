@@ -12,7 +12,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import expand, fkp as fkpmod, flow, hull, layout
+from fkcore import expand, fkp as fkpmod, hull, layout
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 from fkcore.frame import Frame
@@ -49,7 +50,7 @@ def game(d, name, plot, text=None):
 
 def build(d, name):
     """-> (exit code, out/route.txt lines, the summary line, the check codes)."""
-    code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+    code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
     with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
         route = fh.read().splitlines()
     summary = ""
@@ -57,7 +58,7 @@ def build(d, name):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
             summary = next((l for l in fh.read().splitlines() if l.startswith(f"{name}: ")), "")
-    return code, route, summary, sorted(c.code for _s, c in ctx.checks)
+    return code, route, summary, sorted(c.code for _s, c in ctx.found)
 
 
 def frames(d):

@@ -13,7 +13,8 @@ import unittest
 from unittest import mock
 
 from fkcore import apply as applymod
-from fkcore import flow, fkp, link, own, rates, sense, size
+from fkcore import fkp, link, own, rates, sense, size
+from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate_file
 
@@ -75,8 +76,8 @@ class DnpBuildTest(unittest.TestCase):
             return fh.read()
 
     def build(self):
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None)
+        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0, ctx.log)
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))
         return ctx, lay
