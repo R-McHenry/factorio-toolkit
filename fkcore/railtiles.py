@@ -3,6 +3,7 @@ orientation (curved-rail-b 2x2, curved-rail-a 2x4, a diagonal straight 2x2), so 
 laid belts on tiles a curve takes, the game refused the curve, and a station column lost its
 turn onto the lane. Measured on the lab (2.1.24): each piece in each direction, every tile
 within 6 of it a transport belt cannot be placed on. Elevated rails take no ground tile."""
+from . import cells
 
 #: 2.1.32: the tiles a rail piece takes, measured on 2.1.24 (a belt can't stand on them),
 #: by its direction (16-way, as the game stores it), relative to the floor of its centre
@@ -42,8 +43,9 @@ RAIL_TILES = {
 }
 
 
-def tiles(name, x, y, direction):
-    """The tiles ``name`` at (x, y) facing ``direction`` takes, or None for a piece not measured."""
+def shape(name, direction):
+    """The cells ``name`` facing ``direction`` takes, as steps from its record cell (the cell of
+    its game position), or None for a piece not measured."""
     shape = RAIL_TILES.get(name)
     if shape is None:
         return None
@@ -51,5 +53,20 @@ def tiles(name, x, y, direction):
     d -= d % 2
     if d not in shape:
         d %= 8
-    fx, fy = int(x // 1), int(y // 1)
-    return {(fx + dx, fy + dy) for dx, dy in shape[d]}
+    return shape[d]
+
+
+def cells_at(name, cell, direction):
+    """The cells ``name`` with record ``cell`` (its game position, whole numbers) facing
+    ``direction`` takes, or None for a piece not measured."""
+    steps = shape(name, direction)
+    if steps is None:
+        return None
+    x, y = cell
+    return {(x + dx, y + dy) for dx, dy in steps}
+
+
+def tiles(name, x, y, direction):
+    """The tiles ``name`` at game position (x, y) facing ``direction`` takes, or None for a piece
+    not measured: the router's form, from the cell under the position (``cells.cell_of``)."""
+    return cells_at(name, cells.cell_of(x, y), direction)

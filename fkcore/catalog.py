@@ -195,11 +195,14 @@ class Catalog:
         With ``cell``: [FluidBox] of an entity at that origin cell facing ``d``
         (:meth:`fluid_boxes_at`), its connections in cells."""
         if cell is not None:
-            return self.fluid_boxes_at(name, *self.centre_of(name, cell, d), d, recipe, resource)
+            # the game's box offsets are from the entity's game position: the boundary (G7)
+            gx, gy = self.centre_of(name, cell, d)
+            return self.fluid_boxes_at(name, gx, gy, d, recipe, resource)  # scan: game boundary
         row = (self._fluid.get("entities") or {}).get(_quality.base(name))
         return list(row["boxes"]) if row else []
 
-    def fluid_boxes_at(self, name, x, y, direction=None, recipe=None, resource=None) -> list:
+    def fluid_boxes_at(self, name, x, y, direction=None, recipe=None,  # scan: router form
+                       resource=None) -> list:
         """[FluidBox] of an entity of ``name`` centred at (x, y) facing ``direction`` (None = N)
         with ``recipe``, in world tiles: the boxes the game makes live, in its order.
 
@@ -239,7 +242,7 @@ class Catalog:
                 prods.add(b["production"])
                 c = b["connections"][ci - 1]
                 ax, ay = c["at"][k]
-                tile = (math.floor(float(x) + ax), math.floor(float(y) + ay))
+                tile = _cells.cell_of(float(x) + ax, float(y) + ay)
                 facing = (int(c["dir"]) + d) % 16 if d % 4 == 0 else int(c["dir"])
                 step = _STEP[facing]
                 target = None if c["type"] != "normal" else (tile[0] + step[0], tile[1] + step[1])
@@ -263,7 +266,7 @@ class Catalog:
             out = split
         return out
 
-    def water_tiles(self, name, x, y, direction=None) -> set:
+    def water_tiles(self, name, x, y, direction=None) -> set:  # scan: router form
         """The tiles that must be water for an offshore pump at (x, y) facing ``direction`` (its
         ``tile_buildability_rules``, read from the game); empty for anything else."""
         row = (self._fluid.get("entities") or {}).get(_quality.base(name)) or {}
@@ -277,9 +280,12 @@ class Catalog:
         lo_x, hi_x = sorted((ax, bx))
         lo_y, hi_y = sorted((ay, by))
         eps = 1e-6
-        return {(tx, ty)
-                for tx in range(math.floor(float(x) + lo_x + eps), math.ceil(float(x) + hi_x - eps))
-                for ty in range(math.floor(float(y) + lo_y + eps), math.ceil(float(y) + hi_y - eps))}
+        # the game's area round the game position -> the cells it covers (the boundary, G7)
+        xs = range(math.floor(float(x) + lo_x + eps),  # scan: game boundary
+                   math.ceil(float(x) + hi_x - eps))  # scan: game boundary
+        ys = range(math.floor(float(y) + lo_y + eps),  # scan: game boundary
+                   math.ceil(float(y) + hi_y - eps))  # scan: game boundary
+        return {(tx, ty) for tx in xs for ty in ys}
 
     def _recipe_boxes(self, name, row, recipe):
         """[(fluid, [[box, connection], ...])] a recipe makes live, or None (no recipe rule)."""
@@ -411,7 +417,7 @@ class Catalog:
         shape = memo.get(key)
         if shape is None:
             from . import railtiles
-            got = railtiles.tiles(name, 0, 0, d)
+            got = railtiles.shape(name, d)
             if got is None:
                 got = _cells.box_cells(_cells.footprint((0, 0), self.size(name),
                                                         self._facing(name, d)))
@@ -453,14 +459,14 @@ class Catalog:
     def drop_cell(self, name, cell, d=None):
         """The cell an entity at origin ``cell`` facing ``d`` puts its output down on itself (a
         drill, a recycler), or None."""
-        return self.drop_tile(name, *self.centre_of(name, cell, d), d)
+        return self.drop_tile(name, *self.centre_of(name, cell, d), d)  # scan: game boundary
 
     def water_cells(self, name, cell, d=None) -> set:
         """The cells that must be water for an offshore pump at origin ``cell`` facing ``d``."""
-        return self.water_tiles(name, *self.centre_of(name, cell, d), d)
+        return self.water_tiles(name, *self.centre_of(name, cell, d), d)  # scan: game boundary
 
     # -- by game centre: the router's side (fkcore.centres) -----------------------------------
-    def drop_tile(self, name, x, y, direction=None):
+    def drop_tile(self, name, x, y, direction=None):  # scan: router form
         """3.0: the tile an entity of ``name`` centred at (x, y) facing ``direction`` (0..15, a
         cardinal) puts its output down on itself (``facts.drop_vector``: a drill, a recycler), or
         None (it has none, or faces no cardinal)."""
@@ -471,7 +477,7 @@ class Catalog:
         vx, vy = v
         for _ in range(d // 4):
             vx, vy = -vy, vx                                       # a quarter turn clockwise
-        return math.floor(float(x) + vx), math.floor(float(y) + vy)
+        return _cells.cell_of(float(x) + vx, float(y) + vy)
 
     def tiles(self, name, x, y, direction=None) -> set[tuple[int, int]]:
         """Tiles occupied by an entity of `name` centred at (x, y).
@@ -494,24 +500,24 @@ class Catalog:
     def _tiles(self, name, x, y, direction):
         # 2.1.32: a rail piece takes the tiles measured for its direction, not its bounding box
         from . import railtiles
-        got = railtiles.tiles(name, x, y, direction)
+        got = railtiles.tiles(name, x, y, direction)  # scan: router form
         if got is not None:
             return got
         w, h = self.size(name)
         if direction is not None and int(direction) % 8 == 4:
             w, h = h, w
         elif direction is None and w != h:
-            fits = _is_integer(x - w / 2) and _is_integer(y - h / 2)
-            if not fits and _is_integer(x - h / 2) and _is_integer(y - w / 2):
+            fits = _is_integer(x - w / 2) and _is_integer(y - h / 2)  # scan: router form
+            if not fits and _is_integer(x - h / 2) and _is_integer(y - w / 2):  # scan: router form
                 w, h = h, w
-        lo_x = x - w / 2
-        lo_y = y - h / 2
+        lo_x = x - w / 2  # scan: router form
+        lo_y = y - h / 2  # scan: router form
         if not _is_integer(lo_x) or not _is_integer(lo_y):
             raise ValueError(
                 "centre (%r, %r) is inconsistent with size (%d, %d) of %s" % (x, y, w, h, name)
             )
-        x0 = int(math.floor(lo_x))
-        y0 = int(math.floor(lo_y))
+        x0 = int(math.floor(lo_x))  # scan: router form
+        y0 = int(math.floor(lo_y))  # scan: router form
         return {(x0 + dx, y0 + dy) for dx in range(w) for dy in range(h)}
 
     # -- gameplay facts -------------------------------------------------------------------
@@ -592,7 +598,7 @@ def expected(prod) -> float:
     if "amount" in prod:
         amount = float(prod["amount"])
     else:
-        amount = (float(prod.get("amount_min", 0)) + float(prod.get("amount_max", 0))) / 2
+        amount = (float(prod.get("amount_min", 0)) + float(prod.get("amount_max", 0))) / 2  # scan: an amount
     amount += float(prod.get("extra_count_fraction") or 0.0)
     return amount * float(prod.get("probability", 1.0))
 

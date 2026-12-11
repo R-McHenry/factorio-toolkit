@@ -73,3 +73,6 @@ fkcore/togame.py
 fkcore/vision.py
 fkcore/wait.py
 fkcore/walk.py
+fkcore/catalog.py
+fkcore/railsignals.py
+fkcore/railtiles.py

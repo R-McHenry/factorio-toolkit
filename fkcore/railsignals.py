@@ -20,48 +20,50 @@ the joint's alternative spot, or is left out (reported).
 
 **Records and rail geometry.** Rails are not covered by the spec's cells: a rail piece's record
 cell is its game position (whole numbers), so ``pieces`` are the rails' records as they stand,
-and the joints, ends and signal spots below (``RAIL_ENDS``) stay in the game's positions. The
-other entities are records like any other: a stop comes in as its origin cell and direction
-(SPEC G11) and is taken to its game position (``Catalog.centre_of``), and a signal goes out as
-its origin cell (``Catalog.origin_of``).
+and the joints and piece ends below (``RAIL_ENDS``) are the game's positions, whole numbers (the
+corners where two pieces meet). A signal is a one-cell entity: its spots in ``RAIL_ENDS`` are
+cells, relative to the rail's cell, and a signal goes out as its origin cell, the cell it stands
+on. A stop is a record like any other: it comes in as its origin cell and direction (SPEC G11)
+and is taken to its game position (``Catalog.centre_of``) to find the rail it stands beside.
 """
-from . import cells, railtiles
+from . import railtiles
 
 #: 2.1.32: measured on the lab (2.1.24): each rail piece facing d (as the game stores it), its two
 #: ends relative to its position: ((x, y, outward direction), out signal, in signal, alternative
-#: out, alternative in), a signal as (x, y, direction) or None
+#: out, alternative in). An end is a game position (whole numbers, a corner between cells); a
+#: signal is (x, y, direction), the step from the rail's cell to the signal's cell, or None
 RAIL_ENDS = {
     'straight-rail': {
-        0: (((0.0, -1.0, 0), (1.5, -0.5, 8), (-1.5, -0.5, 0), None, None), ((0.0, 1.0, 8), (-1.5, 0.5, 0), (1.5, 0.5, 8), None, None)),
-        2: (((-1.0, 1.0, 10), (-1.5, -0.5, 2), (0.5, 1.5, 10), None, None), ((1.0, -1.0, 2), (1.5, 0.5, 10), (-0.5, -1.5, 2), None, None)),
-        4: (((1.0, 0.0, 4), (0.5, 1.5, 12), (0.5, -1.5, 4), None, None), ((-1.0, 0.0, 12), (-0.5, -1.5, 4), (-0.5, 1.5, 12), None, None)),
-        6: (((-1.0, -1.0, 14), (0.5, -1.5, 6), (-1.5, 0.5, 14), None, None), ((1.0, 1.0, 6), (-0.5, 1.5, 14), (1.5, -0.5, 6), None, None)),
+        0: (((0, -1, 0), (1, -1, 8), (-2, -1, 0), None, None), ((0, 1, 8), (-2, 0, 0), (1, 0, 8), None, None)),
+        2: (((-1, 1, 10), (-2, -1, 2), (0, 1, 10), None, None), ((1, -1, 2), (1, 0, 10), (-1, -2, 2), None, None)),
+        4: (((1, 0, 4), (0, 1, 12), (0, -2, 4), None, None), ((-1, 0, 12), (-1, -2, 4), (-1, 1, 12), None, None)),
+        6: (((-1, -1, 14), (0, -2, 6), (-2, 0, 14), None, None), ((1, 1, 6), (-1, 1, 14), (1, -1, 6), None, None)),
     },
     'half-diagonal-rail': {
-        0: (((1.0, 2.0, 7), (-0.5, 1.5, 15), (1.5, 0.5, 7), None, (0.5, -0.5, 7)), ((-1.0, -2.0, 15), (0.5, -1.5, 7), (-1.5, -0.5, 15), None, (-0.5, 0.5, 15))),
-        2: (((-1.0, 2.0, 9), (-1.5, 0.5, 1), (0.5, 1.5, 9), (-0.5, -0.5, 1), None), ((1.0, -2.0, 1), (1.5, -0.5, 9), (-0.5, -1.5, 1), (0.5, 0.5, 9), None)),
-        4: (((-2.0, 1.0, 11), (-1.5, -0.5, 3), (-0.5, 1.5, 11), None, (0.5, 0.5, 11)), ((2.0, -1.0, 3), (1.5, 0.5, 11), (0.5, -1.5, 3), None, (-0.5, -0.5, 3))),
-        6: (((-2.0, -1.0, 13), (-0.5, -1.5, 5), (-1.5, 0.5, 13), (0.5, -0.5, 5), None), ((2.0, 1.0, 5), (0.5, 1.5, 13), (1.5, -0.5, 5), (-0.5, 0.5, 13), None)),
+        0: (((1, 2, 7), (-1, 1, 15), (1, 0, 7), None, (0, -1, 7)), ((-1, -2, 15), (0, -2, 7), (-2, -1, 15), None, (-1, 0, 15))),
+        2: (((-1, 2, 9), (-2, 0, 1), (0, 1, 9), (-1, -1, 1), None), ((1, -2, 1), (1, -1, 9), (-1, -2, 1), (0, 0, 9), None)),
+        4: (((-2, 1, 11), (-2, -1, 3), (-1, 1, 11), None, (0, 0, 11)), ((2, -1, 3), (1, 0, 11), (0, -2, 3), None, (-1, -1, 3))),
+        6: (((-2, -1, 13), (-1, -2, 5), (-2, 0, 13), (0, -1, 5), None), ((2, 1, 5), (0, 1, 13), (1, -1, 5), (-1, 0, 13), None)),
     },
     'curved-rail-a': {
-        0: (((0.0, 2.0, 8), (-1.5, 1.5, 0), (1.5, 1.5, 8), None, None), ((-1.0, -3.0, 15), (0.5, -2.5, 7), (-1.5, -1.5, 15), None, (-0.5, -0.5, 15))),
-        2: (((0.0, 2.0, 8), (-1.5, 1.5, 0), (1.5, 1.5, 8), None, None), ((1.0, -3.0, 1), (1.5, -1.5, 9), (-0.5, -2.5, 1), (0.5, -0.5, 9), None)),
-        4: (((-2.0, 0.0, 12), (-1.5, -1.5, 4), (-1.5, 1.5, 12), None, None), ((3.0, -1.0, 3), (2.5, 0.5, 11), (1.5, -1.5, 3), None, (0.5, -0.5, 3))),
-        6: (((-2.0, 0.0, 12), (-1.5, -1.5, 4), (-1.5, 1.5, 12), None, None), ((3.0, 1.0, 5), (1.5, 1.5, 13), (2.5, -0.5, 5), (0.5, 0.5, 13), None)),
-        8: (((0.0, -2.0, 0), (1.5, -1.5, 8), (-1.5, -1.5, 0), None, None), ((1.0, 3.0, 7), (-0.5, 2.5, 15), (1.5, 1.5, 7), None, (0.5, 0.5, 7))),
-        10: (((0.0, -2.0, 0), (1.5, -1.5, 8), (-1.5, -1.5, 0), None, None), ((-1.0, 3.0, 9), (-1.5, 1.5, 1), (0.5, 2.5, 9), (-0.5, 0.5, 1), None)),
-        12: (((2.0, 0.0, 4), (1.5, 1.5, 12), (1.5, -1.5, 4), None, None), ((-3.0, 1.0, 11), (-2.5, -0.5, 3), (-1.5, 1.5, 11), None, (-0.5, 0.5, 11))),
-        14: (((2.0, 0.0, 4), (1.5, 1.5, 12), (1.5, -1.5, 4), None, None), ((-3.0, -1.0, 13), (-1.5, -1.5, 5), (-2.5, 0.5, 13), (-0.5, -0.5, 5), None)),
+        0: (((0, 2, 8), (-2, 1, 0), (1, 1, 8), None, None), ((-1, -3, 15), (0, -3, 7), (-2, -2, 15), None, (-1, -1, 15))),
+        2: (((0, 2, 8), (-2, 1, 0), (1, 1, 8), None, None), ((1, -3, 1), (1, -2, 9), (-1, -3, 1), (0, -1, 9), None)),
+        4: (((-2, 0, 12), (-2, -2, 4), (-2, 1, 12), None, None), ((3, -1, 3), (2, 0, 11), (1, -2, 3), None, (0, -1, 3))),
+        6: (((-2, 0, 12), (-2, -2, 4), (-2, 1, 12), None, None), ((3, 1, 5), (1, 1, 13), (2, -1, 5), (0, 0, 13), None)),
+        8: (((0, -2, 0), (1, -2, 8), (-2, -2, 0), None, None), ((1, 3, 7), (-1, 2, 15), (1, 1, 7), None, (0, 0, 7))),
+        10: (((0, -2, 0), (1, -2, 8), (-2, -2, 0), None, None), ((-1, 3, 9), (-2, 1, 1), (0, 2, 9), (-1, 0, 1), None)),
+        12: (((2, 0, 4), (1, 1, 12), (1, -2, 4), None, None), ((-3, 1, 11), (-3, -1, 3), (-2, 1, 11), None, (-1, 0, 11))),
+        14: (((2, 0, 4), (1, 1, 12), (1, -2, 4), None, None), ((-3, -1, 13), (-2, -2, 5), (-3, 0, 13), (-1, -1, 5), None)),
     },
     'curved-rail-b': {
-        0: (((1.0, 2.0, 7), (-0.5, 1.5, 15), (1.5, 0.5, 7), None, (0.5, -0.5, 7)), ((-2.0, -2.0, 14), (-0.5, -2.5, 6), (-2.5, -0.5, 14), None, None)),
-        2: (((-1.0, 2.0, 9), (-1.5, 0.5, 1), (0.5, 1.5, 9), (-0.5, -0.5, 1), None), ((2.0, -2.0, 2), (2.5, -0.5, 10), (0.5, -2.5, 2), None, None)),
-        4: (((-2.0, 1.0, 11), (-1.5, -0.5, 3), (-0.5, 1.5, 11), None, (0.5, 0.5, 11)), ((2.0, -2.0, 2), (2.5, -0.5, 10), (0.5, -2.5, 2), None, None)),
-        6: (((-2.0, -1.0, 13), (-0.5, -1.5, 5), (-1.5, 0.5, 13), (0.5, -0.5, 5), None), ((2.0, 2.0, 6), (0.5, 2.5, 14), (2.5, 0.5, 6), None, None)),
-        8: (((-1.0, -2.0, 15), (0.5, -1.5, 7), (-1.5, -0.5, 15), None, (-0.5, 0.5, 15)), ((2.0, 2.0, 6), (0.5, 2.5, 14), (2.5, 0.5, 6), None, None)),
-        10: (((1.0, -2.0, 1), (1.5, -0.5, 9), (-0.5, -1.5, 1), (0.5, 0.5, 9), None), ((-2.0, 2.0, 10), (-2.5, 0.5, 2), (-0.5, 2.5, 10), None, None)),
-        12: (((2.0, -1.0, 3), (1.5, 0.5, 11), (0.5, -1.5, 3), None, (-0.5, -0.5, 3)), ((-2.0, 2.0, 10), (-2.5, 0.5, 2), (-0.5, 2.5, 10), None, None)),
-        14: (((2.0, 1.0, 5), (0.5, 1.5, 13), (1.5, -0.5, 5), (-0.5, 0.5, 13), None), ((-2.0, -2.0, 14), (-0.5, -2.5, 6), (-2.5, -0.5, 14), None, None)),
+        0: (((1, 2, 7), (-1, 1, 15), (1, 0, 7), None, (0, -1, 7)), ((-2, -2, 14), (-1, -3, 6), (-3, -1, 14), None, None)),
+        2: (((-1, 2, 9), (-2, 0, 1), (0, 1, 9), (-1, -1, 1), None), ((2, -2, 2), (2, -1, 10), (0, -3, 2), None, None)),
+        4: (((-2, 1, 11), (-2, -1, 3), (-1, 1, 11), None, (0, 0, 11)), ((2, -2, 2), (2, -1, 10), (0, -3, 2), None, None)),
+        6: (((-2, -1, 13), (-1, -2, 5), (-2, 0, 13), (0, -1, 5), None), ((2, 2, 6), (0, 2, 14), (2, 0, 6), None, None)),
+        8: (((-1, -2, 15), (0, -2, 7), (-2, -1, 15), None, (-1, 0, 15)), ((2, 2, 6), (0, 2, 14), (2, 0, 6), None, None)),
+        10: (((1, -2, 1), (1, -1, 9), (-1, -2, 1), (0, 0, 9), None), ((-2, 2, 10), (-3, 0, 2), (-1, 2, 10), None, None)),
+        12: (((2, -1, 3), (1, 0, 11), (0, -2, 3), None, (-1, -1, 3)), ((-2, 2, 10), (-3, 0, 2), (-1, 2, 10), None, None)),
+        14: (((2, 1, 5), (0, 1, 13), (1, -1, 5), (-1, 0, 13), None), ((-2, -2, 14), (-1, -3, 6), (-3, -1, 14), None, None)),
     },
 }
 
@@ -77,7 +79,8 @@ def _key(name, d):
 
 
 def piece_ends(name, x, y, d):
-    """[(end point (x, y, outward dir), out signal, in signal, alt out, alt in)] in world terms."""
+    """[(end point (x, y, outward dir), out signal, in signal, alt out, alt in)] in world terms:
+    the end a game position, each signal its cell and direction."""
     out = []
     for end in RAIL_ENDS[name][_key(name, d)]:
         out.append(tuple(None if loc is None else (x + loc[0], y + loc[1], loc[2]) for loc in end))
@@ -180,13 +183,14 @@ class Network:
                         break
         return out
 
-    def tiles(self, i):
-        if not hasattr(self, "_tiles"):
-            self._tiles = {}
-        if i not in self._tiles:
+    def cells_of(self, i):
+        """The cells piece ``i`` takes (``railtiles``, from its record cell)."""
+        if not hasattr(self, "_held"):
+            self._held = {}
+        if i not in self._held:
             name, x, y, d = self.pieces[i]
-            self._tiles[i] = railtiles.tiles(name, x, y, d) or set()
-        return self._tiles[i]
+            self._held[i] = railtiles.cells_at(name, (x, y), d) or set()
+        return self._held[i]
 
     def branch(self, i, k, up, reach=12):
         """The pieces along a branch from joint end (i, k), away from its junction: upstream
@@ -211,12 +215,12 @@ class Network:
         ins, outs = self.flow(j)
         branches = [self.branch(i, k, True) for i, k in ins]
         branches += [self.branch(i, k, False) for i, k in outs]
-        held = [set().union(*(self.tiles(p) for p in b)) if b else set() for b in branches]
+        held = [set().union(*(self.cells_of(p) for p in b)) if b else set() for b in branches]
         out = set()
         for n, b in enumerate(branches):
             others = set().union(*(h for m, h in enumerate(held) if m != n)) if len(held) > 1                 else set()
             for p in b:
-                if self.tiles(p) & others:
+                if self.cells_of(p) & others:
                     out.add(p)
         return out
 
@@ -253,7 +257,7 @@ def plan(pieces, stops=(), long=42.0, taken=None, gap=8.0, pitch=25.0, cat=None)
     taken = set(taken or ())
     railed = {}                                # tile -> the pieces on it
     for i in range(len(net.pieces)):
-        for t in net.tiles(i):
+        for t in net.cells_of(i):
             railed.setdefault(t, set()).add(i)
     unoriented = sum(1 for e in net.exit if e is None)
     if unoriented:
@@ -268,7 +272,7 @@ def plan(pieces, stops=(), long=42.0, taken=None, gap=8.0, pitch=25.0, cat=None)
 
     def put(j, name, share=False):
         for x, y, d in net.signal_spots(j):
-            t = cells.cell_of(x, y)            # the tile under the spot
+            t = (x, y)                         # the signal's cell
             if share and t in used and any((s["x"], s["y"], s["d"]) == (x, y, d)
                                            for s in signals):
                 return True                    # the same spot (two branches into one merge)
@@ -341,11 +345,6 @@ def plan(pieces, stops=(), long=42.0, taken=None, gap=8.0, pitch=25.0, cat=None)
                 if put(joints[xt + i], "rail-signal"):
                     middles += 1
                     last = along[i]
-    # each signal's record: the origin cell of its game position (the boundary, G7). A signal
-    # is one cell whatever way it faces (a diagonal too), so its origin is the cell under it
-    signals = [dict(s, x=c[0], y=c[1]) for s in signals
-               for c in (cells.cell_of(s["x"], s["y"]) if cat.size(s["name"]) == (1, 1)
-                         else cat.origin_of(s["name"], s["x"], s["y"], s["d"]),)]
     chains = sum(1 for s in signals if s["name"] == "rail-chain-signal")
     notes.append(f"{len(segs)} segments, {sum(1 for s in segs if s[3] >= long)} of them "
                  f"{long:g}+ tiles; {chains} chain signals, {len(signals) - chains} rail signals"
