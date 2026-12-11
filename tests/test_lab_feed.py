@@ -63,7 +63,7 @@ class LabFeedTest(unittest.TestCase):
         self.assertIn('import PairT from "pairt.fk"', wrap)
         self.assertIn(f"pairt = PairT @({alone.PAD}, {alone.PAD})", wrap)
         with open(os.path.join(ws, "lab.surface"), encoding="utf-8") as fh:
-            self.assertIn(f"place pairt = {alone.WRAP} plot", fh.read())
+            self.assertIn(f"place pairt = {alone.WRAP} origin", fh.read())
 
     def test_a_file_with_instances_is_built_as_it_is(self):
         with open(os.path.join(self.game, "pairlab.fk"), "w", encoding="utf-8") as fh:
