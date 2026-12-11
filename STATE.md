@@ -40,6 +40,16 @@
     untracked layouts under `games\*\out\` are in the old form and are refused until built.
   - The stock estimate reads a turned module's ports through its placement: the territory
     example's estimate went from 23 to 22 belt tiles.
+- **Steps 8 to 10 (12-11), started.** `fkcore\tolerances.py` holds the ask, oracle and judge
+  tolerances (A7, C7). The route step, the S2 check and the rate report take the build's
+  stored ask table (A3). A connection with a figure and no place on the route is graded not
+  met, and ends `connect` leaves out are findings (J1, E1). `Routed.maxflow` is gone. What
+  the code holds against the spec's judging, command and word promises, and the decisions
+  open: `C:\Users\Admin\zybo\factorio-design\assessment-20261210\JUDGE-COMMANDS-WORDS.md`.
+- **Corpus (12-11), offline:** 25 of 32 designs pass at some round as the corpus tool grades
+  (outer consumers at 99%); `bay-blubay`, `bay-purbay`, `chain-purchain`, `hourglass-24to24`,
+  `hourglass-32to16`, `hourglass-32to32` and `mod-redmod` do not. `steps.judge` on the 32
+  stored layouts: 16 complete, 16 short on interior nets the oracle does not measure.
 - Notes on the run and play code (zone 3), its duplicates and what is removable:
   `C:\Users\Admin\zybo\factorio-design\assessment-20261210\RUN-PLAY-NOTES.md`.
 - **Step 2, the basis tightened (12-10).** `fkcore\transform.py` values are always in a node,
