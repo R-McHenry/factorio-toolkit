@@ -729,7 +729,7 @@ defaults to `all`, `cover robots` places nothing; a file without `free` is a bas
 `design`, `notify`, `remind`, `watch`, `target`, `power grid X,Y` (one standing pole, in map
 coordinates, whose electric network is the world's grid), `robots`, `claim` (a box every factory's
 build keeps clear), `keep-out FP` (a footprint, Footprints below), and the older `place`
-lines (`place iron = iron plot 40,-20 30x30`; `fk migrate-surface` writes a world design from
+lines (`place iron = iron origin 40,-20 rot 0 size 30x30`; `fk migrate-surface` writes a world design from
 them). A
 file written before 3.1 had `mode play|lab`: still read with a note, `fk migrate-surface
 --mode-only` rewrites it. The lab's file is `surface lab`, `free`, `force lab`; it needs none.

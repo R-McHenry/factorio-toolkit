@@ -260,7 +260,7 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
         fh.write(SCRIPT)
     px, py, pw, ph = plot
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} plot {px},{py} {pw}x{ph}\n")
+        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin {px},{py} rot 0 size {pw}x{ph}\n")
     b.folder = d
     try:
         code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=cat,

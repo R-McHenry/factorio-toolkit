@@ -24,7 +24,7 @@ class LabOreTest(unittest.TestCase):
             json.dump({"mine": [2000, 800, 200, 200]}, fh)
         os.makedirs(os.path.join(self.run, "lab", "mine"))
         with open(os.path.join(self.run, "lab", "mine", "lab.surface"), "w", encoding="utf-8") as fh:
-            fh.write(alone.DEFAULTS["lab"] + "\nplace mine = mine plot 2000,800 20x20\n")
+            fh.write(alone.DEFAULTS["lab"] + "\nplace mine = mine origin 2000,800 rot 0 size 20x20\n")
 
     def fake(self, world=()):
         """A link whose world holds ``world`` [[name, x, y, amount]]; -> (link, the Lua it got)."""

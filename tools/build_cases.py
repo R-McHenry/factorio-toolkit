@@ -58,7 +58,8 @@ SIZES = {"gears": "16x16", "smelting": "26x26", "shared-belt": "26x23", "smelter
          "mate": "40x40", "layout": "34x44", "territory": "40x40", "shape": "36x30"}
 LAID_OUT = {"layout": None, "territory": None, "shape": "Mod"}
 STEPS = {"shape": "# -- step 2"}
-TERRAIN = {"ore-patch": "0,0 60x40", "mixed-patch": "0,40 60x40"}
+TERRAIN = {"ore-patch": "origin 0,0 rot 0 size 60x40",
+           "mixed-patch": "origin 0,40 rot 0 size 60x40"}
 #: the steps of a game's own script that are run (the ones after need a game)
 _GAME_STEPS_OFF = ("diff", "apply")
 
@@ -118,7 +119,7 @@ def prepare(case, folder):
         _write(os.path.join(folder, f"{name}.fk"), job.text.lstrip("\n"))
         _write(script, SCRIPT)
         _write(os.path.join(folder, "nauvis.surface"),
-               f"surface nauvis\nterrain none\nplace {name} = {name} plot 0,0 200x200\n")
+               f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size 200x200\n")
         return script
     for f in os.listdir(EX):
         p = os.path.join(EX, f)
@@ -126,13 +127,13 @@ def prepare(case, folder):
             shutil.copytree(p, os.path.join(folder, f))
         else:
             shutil.copy(p, folder)
-    text, terrain, plot = SCRIPT, "none", f"0,0 {SIZES.get(name, '200x200')}"
+    text, terrain, plot = SCRIPT, "none", f"origin 0,0 rot 0 size {SIZES.get(name, '200x200')}"
     if name in TERRAIN:
         text, terrain, plot = _read(os.path.join(EX, "patch.build.fkb")), "patch", TERRAIN[name]
         text += "write_layout\n"
     _write(script, text)
     _write(os.path.join(folder, "nauvis.surface"),
-           f"surface nauvis\nterrain {terrain}\nplace {name} = {name} plot {plot}\n")
+           f"surface nauvis\nterrain {terrain}\nplace {name} = {name} {plot}\n")
     cat = Catalog.load()
     if name in LAID_OUT:
         from fkcore import layout as layoutmod

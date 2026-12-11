@@ -22,7 +22,7 @@ class LadderScriptTest(unittest.TestCase):
             with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8",
                       newline="\n") as fh:
                 fh.write("surface nauvis\nterrain none\n"
-                         "place belt-switch = belt-switch plot 0,0 64x70\n")
+                         "place belt-switch = belt-switch origin 0,0 rot 0 size 64x70\n")
             p = subprocess.run([sys.executable, "-m", "fkcore", "build", "build-ladder.py",
                                 "--no-game"], cwd=d, env=dict(os.environ, PYTHONPATH=ROOT),
                                capture_output=True, text=True, timeout=300)

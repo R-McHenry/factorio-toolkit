@@ -506,7 +506,7 @@ class PinsTest(unittest.TestCase):
         with open(self.path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(PINS)
         with open(os.path.join(self.d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("surface nauvis\nterrain t\nplace world = world plot 0,0 120x120\n")
+            fh.write("surface nauvis\nterrain t\nplace world = world origin 0,0 rot 0 size 120x120\n")
         terrainmod.save(synthetic_terrain(), os.path.join(self.d, "t.terrain.json"))
 
     def test_pins_on_ore_and_the_ground(self):

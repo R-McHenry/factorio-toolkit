@@ -1563,7 +1563,7 @@ def check_lab():
     os.makedirs(game)
     shutil.copy(os.path.join(ROOT, "agent", "docs", "examples", "smelting.fk"), game)
     for name, text in (("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
-                        "catalog  base\n\nplace iron = smelting plot 10,90 26x26\n"),
+                        "catalog  base\n\nplace iron = smelting origin 10,90 rot 0 size 26x26\n"),
                        ("nauvis.build.fkb", "read_surface nauvis\n")):
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
@@ -2166,7 +2166,7 @@ def check_circuits():
     os.makedirs(game)
     for name, text in (("alert.fk", ALERT_FK),
                        ("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
-                        "catalog  base\n\nplace alert = alert plot 10,10 48x12\n"),
+                        "catalog  base\n\nplace alert = alert origin 10,10 rot 0 size 48x12\n"),
                        ("nauvis.build.fkb", "read_surface nauvis\n")):
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
@@ -2284,7 +2284,7 @@ def check_fluidports(seconds=60):
     os.makedirs(game)
     for name, text in (("acid.fk", FLUIDPORTS),
                        ("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
-                        "catalog  base\n\nplace acid = acid plot 0,0 34x10\n"),
+                        "catalog  base\n\nplace acid = acid origin 0,0 rot 0 size 34x10\n"),
                        ("nauvis.build.fkb", "read_surface nauvis\n")):
         with open(os.path.join(game, name), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
@@ -2465,7 +2465,7 @@ def check_domains():
     cat, f = Catalog.load(), "lab"
     lay, _ctx = _flow_build({"pair.fk": PAIR_FK, "nauvis.surface":
                              "surface nauvis\nmode play\nterrain none\n"
-                             "place pair = pair plot 0,0 16x10\n"}, "pair")
+                             "place pair = pair origin 0,0 rot 0 size 16x10\n"}, "pair")
     plots = fkp.loads("fkp 2 surface lab\nplot one origin 0,0 rot 0 size 16x10\n"
                       "plot two origin 0,20 rot 0 size 16x10\n")
     s = compose.compose(plots, {"one": lay, "two": lay}, cat)
@@ -2583,7 +2583,7 @@ def check_powershed():
     os.makedirs(game)
     for name, text in (("shed.fk", SHED_FK),
                        ("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
-                        "catalog  base\n\nplace shed = shed plot 10,10 30x12\n"),
+                        "catalog  base\n\nplace shed = shed origin 10,10 rot 0 size 30x12\n"),
                        ("nauvis.build.fkb", "read_surface nauvis\n")):
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
@@ -2997,8 +2997,8 @@ def check_machines(seconds=30):
                                                          "recipe": "casting-iron-gear-wheel"}],
                                            "names": {"f": 0}}),
              "nauvis.surface": "surface  nauvis\nmode     play\nterrain  none\ncatalog  base\n\n"
-                               "place line = foundries plot 0,0 24x12\n"
-                               "place piped = piped plot 0,14 28x12\n",
+                               "place line = foundries origin 0,0 rot 0 size 24x12\n"
+                               "place piped = piped origin 0,14 rot 0 size 28x12\n",
              "nauvis.build.fkb": "read_surface nauvis\n"}
     for name, text in files.items():
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:

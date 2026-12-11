@@ -43,7 +43,7 @@ class CompiledTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("t.fk", WORLD)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
-                                     "place t = t plot 0,0 60x50\n")
+                                     "place t = t origin 0,0 rot 0 size 60x50\n")
         self.write("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\nelaborate\n"
                                        "place --keep pinned\nroute --only stale\n"
                                        "report_checks\nwrite_layout\n")

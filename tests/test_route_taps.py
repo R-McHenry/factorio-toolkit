@@ -67,7 +67,7 @@ class TapsTest(unittest.TestCase):
         os.makedirs(os.path.join(self.dir, "out"))
         for name, text in (("t.fk", CABLE),
                            ("nauvis.surface", "surface nauvis\nterrain none\n"
-                                              "place t = t plot 0,0 30x30\n"),
+                                              "place t = t origin 0,0 rot 0 size 30x30\n"),
                            ("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\n"
                                                 "elaborate\nplace --keep pinned\n"
                                                 "route --only stale --hand any\nwrite_layout\n")):

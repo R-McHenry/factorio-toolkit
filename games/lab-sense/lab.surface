@@ -9,8 +9,8 @@ force    lab
 terrain  none
 catalog  base
 
-place iron  = iron  plot 310,420 20x24
-place gears = gears plot 332,420 16x16
+place iron  = iron  origin 310,420 rot 0 size 20x24
+place gears = gears origin 332,420 rot 0 size 16x16
 
 robots works: cover iron, gears
 

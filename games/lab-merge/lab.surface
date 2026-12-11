@@ -8,8 +8,8 @@ force    lab
 terrain  none
 catalog  base
 
-place iron  = iron  plot 200,400 19x24          # 19 wide: Rory's power at 219,408 stands beside it
-place gears = gears plot 222,400 16x16
+place iron  = iron  origin 200,400 rot 0 size 19x24          # 19 wide: Rory's power at 219,408 stands beside it
+place gears = gears origin 222,400 rot 0 size 16x16
 
 robots works: cover iron, gears
 

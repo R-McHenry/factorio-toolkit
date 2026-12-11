@@ -606,8 +606,7 @@ def _bridge_in_plots(ents, sf, cat):
     them, their keys). A plot laid over an old bridge takes its poles, and ``--bridge-power``
     lays the bridge again around the plots (1.2: the 0534 run's new plot stopped the build with
     malformed shared infrastructure)."""
-    boxes = [(p.x, p.y, p.x + p.w - 1, p.y + p.h - 1) for p in sf.places.values()
-             if p.lifecycle != "retired"]
+    boxes = [p.box() for p in sf.places.values() if p.lifecycle != "retired"]
     keep, gone = {}, []
     for key, e in ents.items():
         if _BRIDGE_POLE.fullmatch(key) and cat.has_entity(e.name) \
@@ -1057,7 +1056,8 @@ def read_surface(root, name, *, fresh=False) -> SurfaceRead:
                      f"instances" + (f" (the {len(sf.lines_places)} place lines are not read "
                                      "while a design is present)" if sf.lines_places else ""))
     for p in sf.places.values():
-        lines.append(f"  place {p.factory} = {p.module} plot {p.x},{p.y} {p.w}x{p.h} rot {p.rot}"
+        lines.append(f"  place {p.factory} = {p.module} origin {p.x},{p.y} rot {p.rot} "
+                     f"size {p.w}x{p.h}"
                      + (f" gap {p.gap}" if p.gap else "")
                      + (f" patch {p.patch}" if p.patch else "")
                      + f" ({p.lifecycle})")
@@ -1144,8 +1144,9 @@ def read_terrain(root, name="none", cat=None, *, reach=False, surface=None) -> G
     for p in surface.places.values():
         if p.lifecycle == "retired":
             continue
-        outside = p.w * p.h - (max(0, min(x1 + 1, p.x + p.w) - max(x0, p.x))
-                               * max(0, min(y1 + 1, p.y + p.h) - max(y0, p.y)))
+        px0, py0, px1, py1 = p.box()
+        outside = p.w * p.h - (max(0, min(x1, px1) - max(x0, px0) + 1)
+                               * max(0, min(y1, py1) - max(y0, py0) + 1))
         lines.append("  " + _plot_ground(t, p))
         if outside:
             found.append(Check("no-terrain", f"{name} plot {p.factory}",
@@ -1156,8 +1157,10 @@ def read_terrain(root, name="none", cat=None, *, reach=False, surface=None) -> G
 
 def _plot_ground(t, p):
     """One line: what the terrain holds inside a plot (blocked ground, ore by patch)."""
+    box = p.box()
+
     def inside(tile):
-        return p.x <= tile[0] < p.x + p.w and p.y <= tile[1] < p.y + p.h
+        return cells.in_box(box, tile)
 
     parts = [f"{sum(1 for b in t.water if inside(b))} water",
              f"{sum(1 for b in t.cliff_tiles if inside(b))} cliff",
@@ -1170,7 +1173,8 @@ def _plot_ground(t, p):
         held = [(n, k) for n, k in held if k]
         if held:
             parts.append(f"{res} " + ", ".join(f"#{n} {k} tiles" for n, k in held))
-    return f"plot {p.factory} at {p.x},{p.y} {p.w}x{p.h}: " + "; ".join(parts)
+    return (f"plot {p.factory} origin {p.x},{p.y} rot {p.rot} size {p.w}x{p.h}: "
+            + "; ".join(parts))
 
 
 def _dnp_lines(flat, factory):
@@ -2926,8 +2930,8 @@ def floorplan(surface, layouts, flats, cat, *, bridge_power=None, infra=None, gr
     for name, p in sorted(s.plots.items()):
         lay = out.get(name)
         size_ = f"{lay.size[0]}x{lay.size[1]}" if lay is not None and lay.size else "?"
-        cx, cy = p.corner()      # as the surface file's place line names it: its first cell
-        lines.append(f"  plot {name} at {cx},{cy} rot {p.rot} {p.w}x{p.h} (factory {size_})")
+        lines.append(f"  plot {name} origin {p.x},{p.y} rot {p.rot} size {p.w}x{p.h} "
+                     f"(factory {size_})")
     if grid is None:
         nets = cover.networks(list(s.entities.values()), cat)
         lines.append(f"power: {len(nets)} wire network{'s' if len(nets) != 1 else ''}, "

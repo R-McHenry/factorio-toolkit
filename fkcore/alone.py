@@ -280,7 +280,7 @@ def prepare(game, name, src=None, size=None, surface=LAB):
     with open(os.path.join(ws, f"{surface}.surface"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"# {surface}.surface (fkcore.alone): {name} from "
                  f"{os.path.relpath(source, _run_dir(game))} alone on its slot of {surface}\n"
-                 f"{props}\nplace {name} = {module} plot {x},{y} {w}x{h}\n")
+                 f"{props}\nplace {name} = {module} origin {x},{y} rot 0 size {w}x{h}\n")
     # 2.1.31: a build script of the source's own (game\\ or --from) replaces the default flow,
     # so a design can be built with its tier and hands steps (express belts, bulk inserters)
     own = os.path.join(source, f"{surface}.build.fkb")

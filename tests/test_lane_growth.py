@@ -39,7 +39,7 @@ class _Builds(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fklanegrow-")
         self.addCleanup(shutil.rmtree, self.dir, True)
-        self.write("nauvis.surface", "surface nauvis\nterrain none\nplace t = t plot 0,0 44x26\n")
+        self.write("nauvis.surface", "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 44x26\n")
         self.write("nauvis.build.fkb", SCRIPT)
 
     def write(self, name, text):

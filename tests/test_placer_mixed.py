@@ -251,7 +251,7 @@ surface  nauvis
 mode     play
 terrain  map
 catalog  base
-place iron = iron plot 0,0 60x40
+place iron = iron origin 0,0 rot 0 size 60x40
 """
 SCRIPT = """\
 read_surface    t

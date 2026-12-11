@@ -50,7 +50,7 @@ class FrictionTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("t.fk", MALL)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
-                                     "place t = t plot 0,0 50x50\n")
+                                     "place t = t origin 0,0 rot 0 size 50x50\n")
         self.write("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\nelaborate\n"
                                        "place --keep pinned\nroute --only stale\nfloorplan\n"
                                        "report_checks\nwrite_layout\n")

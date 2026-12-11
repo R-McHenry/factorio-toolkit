@@ -41,9 +41,9 @@ mode     play
 terrain  none
 catalog  base
 
-place iron  = iron  plot 0,0 20x24
+place iron  = iron  origin 0,0 rot 0 size 20x24
 """
-GEARS_PLACE = "place gears = gears plot 22,0 16x16\n"
+GEARS_PLACE = "place gears = gears origin 22,0 rot 0 size 16x16\n"
 
 
 def script_text():
@@ -226,7 +226,7 @@ class StageTest(unittest.TestCase):
         out = self.fk("next")
         self.assertIn("next: stage 1: gears", out)
         self.assertIn("+++ b/gears.fk", out)
-        self.assertIn("+place gears = gears plot 22,0 16x16", out)
+        self.assertIn("+place gears = gears origin 22,0 rot 0 size 16x16", out)
         self.assertFalse(os.path.exists(os.path.join(self.game, "gears.fk")))  # shown, not put
         out = self.fk("next", "--apply")
         self.assertIn("added game\\gears.fk", out)
@@ -304,7 +304,7 @@ class StageTest(unittest.TestCase):
         self.write("stages/1/relay.fk", '# a relay\nport = Literal<file="relay.json"> @(0, 0)\n')
         self.write("stages/1/relay.json",
                    '[{"name": "small-electric-pole", "x": 0.5, "y": 0.5}]\n')
-        self.write("stages/1/nauvis.surface", "place relay = relay plot 22,0 4x4\n", mode="a")
+        self.write("stages/1/nauvis.surface", "place relay = relay origin 22,0 rot 0 size 4x4\n", mode="a")
         out = self.fk("edit", "1")
         self.assertIn("stage 1 now holds source nauvis.surface, relay.fk, relay.json", out)
         self.assertNotIn("not taken", out)
@@ -338,7 +338,7 @@ class StageTest(unittest.TestCase):
         # surface conflict, which the replay should keep and the lead settle
         text = self.read("stages/1/nauvis.surface")
         self.write("stages/1/nauvis.surface",
-                   text.replace("place iron", "place plant = plant plot 40,0 4x4\nplace iron"))
+                   text.replace("place iron", "place plant = plant origin 40,0 rot 0 size 4x4\nplace iron"))
         out = self.fk("edit", "1")
         self.assertIn("plant.json", out)
         self.assertIn("the 1 stage after it replayed cleanly", out)
@@ -362,7 +362,7 @@ class StageTest(unittest.TestCase):
                    'reactor = Literal<file="plant-40mw.json"> @(0, 0)\n')
         self.write("stages/1/plant-40mw.json",
                    '[{"name": "small-electric-pole", "x": 0.5, "y": 0.5}]\n')
-        self.write("stages/1/nauvis.surface", "place plant = plant plot 40,0 4x4\n", mode="a")
+        self.write("stages/1/nauvis.surface", "place plant = plant origin 40,0 rot 0 size 4x4\n", mode="a")
         out = self.fk("edit", "1")
         self.assertIn("nauvis.surface, plant-40mw.json, plant.fk", out)
         self.assertNotIn("not taken", out)

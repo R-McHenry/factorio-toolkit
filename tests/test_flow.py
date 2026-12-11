@@ -30,7 +30,7 @@ surface  mall
 mode     lab
 terrain  none
 catalog  base
-place gear = shop plot 0,0 30x20
+place gear = shop origin 0,0 rot 0 size 30x20
 """
 #: the live run's script order: diff and report_bom before write_layout, robots before power, so
 #: a host `--from diff` (the reported failure) runs write_layout after the layout steps.
@@ -525,7 +525,7 @@ class FlowTest(unittest.TestCase):
                     "dst  = Chest<provider>                  @(20, 3)\n"
                     "net p: mine -> dst\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
-                              "place t = t plot 0,0 30x12\n",
+                              "place t = t origin 0,0 rot 0 size 30x12\n",
             "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
                                 "place --keep pinned\nroute --only stale\nfloorplan\n"
                                 "report_checks\nwrite_layout\n"}
@@ -613,7 +613,7 @@ class FlowTest(unittest.TestCase):
         files = {
             "shop.fk": shop + "net packs: X -> lab\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
-                              "place shop = shop plot 0,0 20x8\n",
+                              "place shop = shop origin 0,0 rot 0 size 20x8\n",
             "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
                                 "place --keep pinned\nroute --only stale\nfloorplan\n"
                                 "report_checks\nwrite_layout\n"}
@@ -668,7 +668,7 @@ class FlowTest(unittest.TestCase):
                     + extra
                     + "\nnet iron: fe -> ug, gear\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
-                              "place boot = t plot 0,0 50x32\n",
+                              "place boot = t origin 0,0 rot 0 size 50x32\n",
             "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
                                 "route\nreport_checks\nwrite_layout\n",
         }

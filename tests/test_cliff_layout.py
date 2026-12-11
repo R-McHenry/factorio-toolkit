@@ -24,7 +24,7 @@ surface  nauvis
 mode     play
 terrain  map
 catalog  base
-place base = base plot 100,50 48x26
+place base = base origin 100,50 rot 0 size 48x26
 """
 SCRIPT = """\
 read_surface    t

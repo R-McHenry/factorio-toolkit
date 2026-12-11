@@ -588,7 +588,7 @@ def build(gdir, fk_text, held, seeds, size):
         fh.write(fk_text)
     with open(os.path.join(gdir, "nauvis.surface"), "w", encoding="utf-8") as fh:
         fh.write("surface nauvis\nmode play\nterrain none\ncatalog base\n"
-                 f"place main = main plot 0,0 {size[0]}x{size[1]}\n")
+                 f"place main = main origin 0,0 rot 0 size {size[0]}x{size[1]}\n")
     script = os.path.join(gdir, "nauvis.build.fkb")
     with open(script, "w", encoding="utf-8") as fh:
         fh.write(SCRIPT)

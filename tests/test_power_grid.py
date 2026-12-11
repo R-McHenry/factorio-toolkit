@@ -88,7 +88,8 @@ class FrameTest(unittest.TestCase):
             for x, y in ((0, 0), (11, 3), (4, 6), (6, 2), (8, 0)):
                 # 5.1: a plot turns its factory about the plot's own frame
                 tx, ty = turn_cell(x, y, rot, plot_frame(p))
-                back = power.point_to_frame(tx + p.x, ty + p.y, p)
+                cx, cy = p.corner()
+                back = power.point_to_frame(tx + cx, ty + cy, p)
                 self.assertEqual(back, (x, y))
 
     def test_only_poles_in_reach_of_the_plot_are_roots(self):

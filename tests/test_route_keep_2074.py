@@ -46,7 +46,7 @@ class KeepTest(unittest.TestCase):
         self.dir = tempfile.mkdtemp(prefix="fk2074-")
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
-                                     "place t = t plot 0,0 60x60\n")
+                                     "place t = t origin 0,0 rot 0 size 60x60\n")
         self.write("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\nelaborate\n"
                                        "place --keep pinned\nroute --only stale\nfloorplan\n"
                                        "report_checks\nwrite_layout\n")

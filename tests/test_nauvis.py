@@ -127,7 +127,7 @@ class BridgeUnderAPlotTest(unittest.TestCase):
         with open(os.path.join(self.dir, "pad.fk"), "w", newline="\n") as fh:
             fh.write("# an empty plot\n")
         with open(os.path.join(self.dir, "nauvis.surface"), "a", newline="\n") as fh:
-            fh.write("place pad = pad plot -14,-14 6x6\n")
+            fh.write("place pad = pad origin -14,-14 rot 0 size 6x6\n")
         code, ctx = flow.run(self.script, cat=CAT, echo=lambda _l: None)
         self.assertEqual(code, 0, ctx.log)
         self.assertEqual([c for _s, c in ctx.checks if c.code == "malformed"], [])

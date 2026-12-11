@@ -52,7 +52,7 @@ def main():
         for name in ("smelting.fk", "red.fk"):
             shutil.copy(os.path.join(ROOT, "agent", "docs", "examples", name), os.path.join(game, name))
         with open(os.path.join(game, "nauvis.surface"), "a", encoding="utf-8") as fh:
-            fh.write("\nplace smelting = smelting plot 30,-40 26x26\nplace red = red plot 60,-40 30x30\n")
+            fh.write("\nplace smelting = smelting origin 30,-40 rot 0 size 26x26\nplace red = red origin 60,-40 rot 0 size 30x30\n")
         text = fk("build", "--wait")
         with open(os.path.join(game, "out", "report_bom.txt"), encoding="utf-8") as fh:
             OUT.append("== out/report_bom.txt\n" + fh.read())

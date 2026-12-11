@@ -10,8 +10,8 @@ surface  nauvis
 terrain  map                                    # map.terrain.json: -176,56 .. 216,288
 catalog  base
 
-place iron  = iron  plot -168,64 144x140 patch iron-ore#2
-place gears = gears plot 160,256 48x32
+place iron  = iron  origin -168,64 rot 0 size 144x140 patch iron-ore#2
+place gears = gears origin 160,256 rot 0 size 48x32
 
 watch plots:      keep
 watch sanctioned: mark 2h

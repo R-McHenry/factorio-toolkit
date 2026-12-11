@@ -54,7 +54,8 @@ STEPS = {"shape": "# -- step 2"}
 #: 43-mines (chapter 3): the examples that build on the terrain fixture `patch.terrain.json` with
 #: its own script `patch.build.fkb` (the template's steps through `place`): their plot on it. They
 #: are judged by the size, place and check lines the chapter quotes, not by a summary line
-TERRAIN = {"ore-patch": "0,0 60x40", "mixed-patch": "0,40 60x40"}
+TERRAIN = {"ore-patch": "origin 0,0 rot 0 size 60x40",
+           "mixed-patch": "origin 0,40 rot 0 size 60x40"}
 #: the fk wrapper's own commands (agent/fk.py) besides fkcore's subcommands
 WRAPPER = {"build", "look", "wait", "stage", "lab", "alone", "sim", "map", "capture", "catalog",
            "route", "place", "report", "compile", "lua", "stats", "script"}
@@ -90,13 +91,13 @@ def paper_build(name):
             shutil.copytree(p, os.path.join(d, f))
         else:
             shutil.copy(p, d)
-    script, terrain, plot = SCRIPT, "none", f"0,0 {SIZES.get(name, '200x200')}"
+    script, terrain, plot = SCRIPT, "none", f"origin 0,0 rot 0 size {SIZES.get(name, '200x200')}"
     if name in TERRAIN:
         script, terrain, plot = read(EX, "patch.build.fkb"), "patch", TERRAIN[name]
     with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(script)
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain {terrain}\nplace {name} = {name} plot {plot}\n")
+        fh.write(f"surface nauvis\nterrain {terrain}\nplace {name} = {name} {plot}\n")
     if name in LAID_OUT:
         from fkcore import layout as layoutmod
         from fkcore.elaborate import elaborate_file
@@ -270,7 +271,7 @@ class TwoRoundsTest(unittest.TestCase):
         with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(SCRIPT)
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("surface nauvis\nterrain none\nplace layout = layout plot 0,0 34x44\n")
+            fh.write("surface nauvis\nterrain none\nplace layout = layout origin 0,0 rot 0 size 34x44\n")
         lines1, code = layoutmod.layout_file(path, elaborate_file(path, CAT), CAT, write=True,
                                              plot=(34, 44))
         self.assertEqual(code, 0)

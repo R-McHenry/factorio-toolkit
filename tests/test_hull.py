@@ -44,7 +44,7 @@ def game(d, name, plot, text=None):
     with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(SCRIPT)
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} plot 0,0 {plot}\n")
+        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size {plot}\n")
 
 
 def build(d, name):

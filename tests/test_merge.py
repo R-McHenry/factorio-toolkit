@@ -167,7 +167,7 @@ class MergeTest(unittest.TestCase):
     def test_a_module_another_plot_places_stays(self):
         # the first lead run (2026-10-21): merging relay into south took relays.fk away from
         # relay2 and relay3, and the next build stopped with INVARIANT
-        self.add_place("place gears2 = gears plot 40,0 16x16")
+        self.add_place("place gears2 = gears origin 40,0 rot 0 size 16x16")
         ch = merge.merge(self.dir, ["iron", "gears"], "works")
         self.assertTrue(os.path.exists(os.path.join(self.dir, "gears.fk")))
         self.assertFalse(os.path.exists(os.path.join(self.dir, "iron.fk")))
@@ -177,7 +177,7 @@ class MergeTest(unittest.TestCase):
     def test_merging_into_a_merged_factory_names_its_modules_apart(self):
         # the stone designer (2026-10-21): coal,relay3 into coal, then coal,stone into coal wrote
         # a second module CoalFactory around the first one
-        self.add_place("place gears2 = gears plot 40,0 16x16")
+        self.add_place("place gears2 = gears origin 40,0 rot 0 size 16x16")
         merge.merge(self.dir, ["iron", "gears"], "iron")
         merge.merge(self.dir, ["iron", "gears2"], "iron")
         with open(os.path.join(self.dir, "iron.fk"), encoding="utf-8") as fh:

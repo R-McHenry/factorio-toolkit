@@ -346,7 +346,7 @@ def paper_build(folder, name, plot="34x44"):
     with open(os.path.join(folder, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(SCRIPT)
     with open(os.path.join(folder, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} plot 0,0 {plot}\n")
+        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size {plot}\n")
     code, ctx = flow.run(os.path.join(folder, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
     summary = ""
     path = os.path.join(folder, "out", "report_checks.txt")

@@ -212,7 +212,7 @@ class VerdictLine(_Case):
         with open(os.path.join(d, "t.fk"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(BASE % ("9", out_rate))
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("surface nauvis\nterrain none\nplace t = t plot 0,0 30x20\n")
+            fh.write("surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 30x20\n")
         fkb = os.path.join(d, "nauvis.build.fkb")
         with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(script_text)

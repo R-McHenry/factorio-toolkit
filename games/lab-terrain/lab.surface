@@ -10,5 +10,5 @@ force    lab
 terrain  lab
 catalog  base
 
-place iron  = iron  plot 480,416 144x140 patch iron-ore#1
-place gears = gears plot 480,576 48x32
+place iron  = iron  origin 480,416 rot 0 size 144x140 patch iron-ore#1
+place gears = gears origin 480,576 rot 0 size 48x32

@@ -24,7 +24,7 @@ surface  small
 mode     lab
 terrain  none
 catalog  base
-place gear = main plot 0,0 40x30
+place gear = main origin 0,0 rot 0 size 40x30
 """
 SCRIPT = """\
 read_surface    small

@@ -11,7 +11,7 @@ stands and a ``lanes`` line). Crude feeds are ``Well`` stands (a pumpjack, pinne
 Then, in a game folder with the flower files and the lab's terrain read east of x 2100
 (``fk read-terrain map --area 2100,-600,3099,599``), a surface file
 ``surface lab`` / ``free`` / ``force lab`` / ``terrain map`` /
-``place flower_ground = flower_ground plot 2100,-512 900x1024``, and
+``place flower_ground = flower_ground origin 2100,-512 rot 0 size 900x1024``, and
 ``fk layout flower_ground.fk --write``: the pinned stands on their patches, the rivers and the
 core tessellated round them, the water as obstacles.
 """

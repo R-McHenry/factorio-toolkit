@@ -72,7 +72,7 @@ class VoidBuildTest(unittest.TestCase):
         terrain.save(terrain.Terrain("vulcanus", (-10, -10, 59, 59), 1, {}, frozenset(), lava, [],
                                      {}), os.path.join(self.dir, "map.terrain.json"))
         files = {"t.surface": "surface  vulcanus\nmode     play\nterrain  map\ncatalog  base\n"
-                              "place dump = dump plot 0,0 40x30\n",
+                              "place dump = dump origin 0,0 rot 0 size 40x30\n",
                  "t.build.fkb": "read_surface t\nread_terrain map\nelaborate\nplace\nroute\n"
                                 "cover power --pole medium-electric-pole\nfloorplan\n"
                                 "report_checks\nwrite_layout\n"}

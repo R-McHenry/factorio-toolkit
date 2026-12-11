@@ -1315,8 +1315,8 @@ class Ground:
 
 def surface_terrain(path):
     """The plot and the terrain of the top-level design at ``path``: the surface file beside it
-    names the plot (``place <factory> = <module> plot x,y WxH``) and the terrain (``terrain
-    <name>``: ``<name>.terrain.json`` beside the design, the file ``read_terrain`` reads; nothing
+    names the plot (``place <factory> = <module> origin x,y rot r size WxH``) and the terrain
+    (``terrain <name>``: ``<name>.terrain.json`` beside the design, the file ``read_terrain`` reads; nothing
     is read from the world). -> (place or None, terrain name or None, ``terrain.Terrain`` or None,
     notes): the notes say what is missing."""
     from . import surface as surfacemod

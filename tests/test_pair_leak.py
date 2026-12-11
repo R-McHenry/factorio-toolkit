@@ -35,7 +35,7 @@ class LabFieldTest(unittest.TestCase):
         shutil.copy(os.path.join(ROOT, "kickoff", "template", "game", "cells.fk"), self.dir)
         for name, text in (("t.fk", SRC), ("nauvis.build.fkb", SCRIPT),
                            ("nauvis.surface", "surface nauvis\nterrain none\n"
-                                              "place t = t plot 0,0 40x30\n")):
+                                              "place t = t origin 0,0 rot 0 size 40x30\n")):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
         code, self.ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,

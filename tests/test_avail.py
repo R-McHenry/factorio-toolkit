@@ -53,7 +53,7 @@ surface  mall
 mode     lab
 terrain  none
 catalog  base
-place gear = shop plot 0,0 30x20
+place gear = shop origin 0,0 rot 0 size 30x20
 """
 SHOP_SCRIPT = """\
 read_surface    mall

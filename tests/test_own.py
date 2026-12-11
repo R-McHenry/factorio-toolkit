@@ -411,7 +411,7 @@ class FlowSeedTest(unittest.TestCase):
                          "dst  = Chest<provider>                  @(20, 3)\n"
                          "net p: mine -> dst\n",
                  "nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place t = t plot 0,0 30x12\n",
+                                   "place t = t origin 0,0 rot 0 size 30x12\n",
                  "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
                                      "place --keep pinned\nroute --only stale\nfloorplan\n"
                                      "write_layout\n"}

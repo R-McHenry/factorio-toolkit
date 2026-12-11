@@ -93,7 +93,7 @@ def build(test, text, size="60x60"):
     test.addCleanup(shutil.rmtree, d, True)
     files = {"t.fk": text,
              "nauvis.surface": f"surface nauvis\nterrain none\n"
-                               f"place t = t plot 0,0 {size}\n",
+                               f"place t = t origin 0,0 rot 0 size {size}\n",
              "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
                                  "place --keep pinned\nroute --only stale\nfloorplan\n"
                                  "report_checks\nwrite_layout\n"}

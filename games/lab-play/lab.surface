@@ -9,8 +9,8 @@ force    lab
 terrain  none
 catalog  base
 
-place gears = gears plot 200,600 16x16
-place red   = red   plot 222,590 30x30
+place gears = gears origin 200,600 rot 0 size 16x16
+place red   = red   origin 222,590 rot 0 size 30x30
 
 claim kit box 213,648 218,651 "the lab kit's chests (tools/lab_kit.py)"
 

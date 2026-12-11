@@ -34,6 +34,7 @@ import os
 import re
 from dataclasses import dataclass, field
 
+from . import cells
 from . import fkp as fkpmod
 from . import lang
 from . import surface as surfacemod
@@ -178,14 +179,19 @@ def merge(game, names, into) -> Change:
     if into in sf.places and into not in names:
         raise MergeError(f"{into} is already placed; insert into it instead")
     ps = [sf.places[n] for n in names]
-    x0, y0 = min(p.x for p in ps), min(p.y for p in ps)
-    x1, y1 = max(p.x + p.w for p in ps), max(p.y + p.h for p in ps)
-    plot = surfacemod.Place(into, into, x0, y0, x1 - x0, y1 - y0)
+    box = ps[0].box()
+    for p in ps[1:]:
+        box = cells.union(box, p.box())
+    x0, y0, x1, y1 = box
+    # unturned plots: the merged plot's origin is its first cell, and each old plot's origin a
+    # step from it
+    plot = surfacemod.Place(into, into, x0, y0, x1 - x0 + 1, y1 - y0 + 1)
     for other, p in sf.places.items():
         if other in names or p.lifecycle == "retired":
             continue
-        if p.x < x1 and x0 < p.x + p.w and p.y < y1 and y0 < p.y + p.h:
-            raise MergeError(f"the merged plot {x0},{y0} {x1 - x0}x{y1 - y0} would overlap {other}")
+        b = p.box()
+        if b[0] <= x1 and x0 <= b[2] and b[1] <= y1 and y0 <= b[3]:
+            raise MergeError(f"the merged plot {x0},{y0}..{x1},{y1} would overlap {other}")
     sources = []
     for n, p in zip(names, ps):
         fk = os.path.join(game, f"{p.module}.fk")
@@ -207,7 +213,8 @@ def merge(game, names, into) -> Change:
     if kept:
         change.add("kept " + ", ".join(f"{m}.fk" for m in kept) + ": other plots still place it")
     _rewrite_surface(sfile, names, plot)
-    change.add(f"surface: {', '.join(names)} -> {into} plot {x0},{y0} {x1 - x0}x{y1 - y0}; "
+    change.add(f"surface: {', '.join(names)} -> {into} plot origin {plot.x},{plot.y} size "
+               f"{plot.w}x{plot.h}; "
                f"robot covers renamed; the old .fk/.fkp files are folded into {into}")
     return change
 
@@ -261,8 +268,7 @@ def _rewrite_surface(path, names, plot):
         m = re.match(r"^\s*place\s+(\S+)\s*=", line)
         if m and m.group(1) in names:
             if not placed:
-                out.append(f"place {plot.factory} = {plot.module} plot {plot.x},{plot.y} "
-                           f"{plot.w}x{plot.h}    # merged from {', '.join(names)}")
+                out.append(f"{plot.text()}    # merged from {', '.join(names)}")
                 placed = True
             continue
         r = re.match(r"^(\s*robots\s+\S+\s+cover\s+)(.*)$", line)

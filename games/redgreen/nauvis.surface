@@ -4,7 +4,7 @@ surface  nauvis
 terrain  none                                   # a paper surface: no ore, water or cliffs yet
 catalog  base
 
-place main = main plot 0,0 80x60                # the red-green part of spm10's main
+place main = main origin 0,0 rot 0 size 80x60                # the red-green part of spm10's main
 
 watch plots:      keep
 watch sanctioned: mark 2h

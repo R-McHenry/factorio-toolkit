@@ -25,7 +25,7 @@ CAT = Catalog.load()
 def game(src, plot):
     d = tempfile.mkdtemp(prefix="fkunsized-")
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace t = t plot 0,0 {plot}\n")
+        fh.write(f"surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size {plot}\n")
     write(d, src)
     return d
 

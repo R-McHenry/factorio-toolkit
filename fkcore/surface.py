@@ -7,8 +7,12 @@
     terrain  <name> | none                    # the bare world the layout is made against
     catalog  <name>
     design   <file>                           # the root .fk: every plot is a sealed instance there
-    place <factory> = <module> plot <x>,<y> <W>x<H> [rot <r>] [patch <resource>[#<n>]]
+    place <factory> = <module> origin <x>,<y> rot <r> size <W>x<H> [patch <resource>[#<n>]]
           [gap <tiles>] [temporary until <condition or tick>] [retired]
+                                              # the plot as the .fkp plot line holds it: the
+                                              # surface cell the factory's cell (0, 0) stands
+                                              # on, its turn about that cell, and the columns
+                                              # and rows it covers on the surface
     robots <name>: cover <factory>, ...
     claim <name> box <x0>,<y0> <x1>,<y1> [until <tick>] ["reason"]   # its first and last cells
     watch plots|sanctioned: keep | revert | strict | mark [<duration>]
@@ -18,7 +22,9 @@
     power grid <x>,<y>                        # a standing pole: its network is the world's grid
 
 A ``#`` starts a comment at the start of a line or after a space. ``<module>`` is a factory file of the game codebase (``<module>.fk`` beside the surface file); its
-layout record is ``<module>.fkp``. :func:`floorplan` turns the place and claim lines into the
+layout record is ``<module>.fkp``. An old ``place ... plot <x>,<y> <W>x<H>`` line, which named the
+plot's first cell, is refused with the line to write (``tools/surface_origins.py`` rewrites a
+stored file). :func:`floorplan` turns the place and claim lines into the
 surface's own .fkp (plots and claims); composing it with the factories' layouts is
 ``fkcore.compose``. The defaults follow CORE-V1.md §6.4/6.5: watch ``plots: keep`` and
 ``sanctioned: mark``, notify ``nearby``, or ``all`` on a free surface.
@@ -84,6 +90,9 @@ class SurfaceError(ValueError):
 
 @dataclass
 class Place:
+    """A placed factory, as ``fkp.Plot`` holds one: ``(x, y)`` is its origin, the surface's cell
+    the factory's cell (0, 0) stands on; ``rot`` its quarter turns clockwise about that cell
+    (SPEC G8, G17); ``w`` and ``h`` the columns and rows the plot covers on the surface."""
     factory: str
     module: str
     x: int
@@ -96,23 +105,38 @@ class Place:
     line: int = 0
     gap: int = 0                       # tiles kept free around the plot for the root's routes
 
-    def box(self):
-        """The plot's first and last cells on the surface. A ``place`` line names the first:
-        turning the plot never moves it."""
-        return (self.x, self.y, self.x + self.w - 1, self.y + self.h - 1)
-
     def frame(self):
         """(W, H): the factory frame the plot holds, in the factory's own cells."""
         return (self.w, self.h) if self.rot % 2 == 0 else (self.h, self.w)
 
     def plot(self, params=None):
-        """The ``fkp.Plot`` of this place: the same box, held by the factory's origin."""
-        return fkpmod.Plot.at_corner(self.factory, self.x, self.y, self.rot % 4, self.w, self.h,
-                                     params)
+        """The ``fkp.Plot`` of this place."""
+        return fkpmod.Plot(self.factory, self.x, self.y, self.rot % 4, self.w, self.h,
+                           dict(params or {}))
 
     def transform(self):
-        """The factory's cells -> the surface's (``fkp.Plot.transform``)."""
+        """The factory's cells -> the surface's: ``transform().cell(cx, cy)``."""
         return self.plot().transform()
+
+    def box(self):
+        """The plot's first and last cells on the surface."""
+        return self.plot().box()
+
+    def corner(self):
+        """The first cell of the plot's box on the surface."""
+        return self.box()[:2]
+
+    def text(self):
+        """The ``place`` line that reads back as this place."""
+        out = (f"place {self.factory} = {self.module} origin {self.x},{self.y} rot {self.rot % 4} "
+               f"size {self.w}x{self.h}")
+        if self.patch:
+            out += f" patch {self.patch}"
+        if self.gap:
+            out += f" gap {self.gap}"
+        if self.lifecycle != "placed":
+            out += f" {self.lifecycle}"
+        return out
 
 
 @dataclass
@@ -160,6 +184,34 @@ def _pair(s, where):
         return int(x), int(y)
     except ValueError:
         raise SurfaceError(f"{where}: expected x,y, got {s!r}") from None
+
+
+def _size(s, where):
+    m = re.fullmatch(r"(\d+)x(\d+)", s)
+    if not m:
+        raise SurfaceError(f"{where}: expected WxH, got {s!r}")
+    return int(m.group(1)), int(m.group(2))
+
+
+def _old_place(t):
+    """What to say of an old ``place F = M plot X,Y WxH [rot R] ...`` line (tokens ``t``): it
+    named the plot's first cell; the line to write names its origin."""
+    try:
+        x, y = (int(v) for v in t[5].split(","))
+        w, h = (int(v) for v in t[6].split("x"))
+        rest = list(t[7:])
+        rot = 0
+        if "rot" in rest:
+            i = rest.index("rot")
+            rot = int(rest[i + 1]) % 4
+            del rest[i:i + 2]
+        p = fkpmod.Plot.at_corner(t[1], x, y, rot, w, h)
+        new = " ".join([f"place {t[1]} = {t[3]} origin {p.x},{p.y} rot {rot} size {w}x{h}"]
+                       + rest)
+    except (IndexError, ValueError):
+        new = "place <factory> = <module> origin x,y rot r size WxH ..."
+    return ("a place line names the plot's origin, the surface cell the factory's cell (0, 0) "
+            f"stands on: write `{new}` (tools/surface_origins.py rewrites a stored file)")
 
 
 def _point(s, where):
@@ -218,18 +270,18 @@ def loads(text, path="<surface>") -> SurfaceFile:
                     raise SurfaceError(f"{where}: notify is nearby, all or off")
                 setattr(sf, "name" if head == "surface" else head, t[1])
             elif head == "place":
-                if t[2] != "=" or t[4] != "plot":
-                    raise SurfaceError(f"{where}: place <factory> = <module> plot x,y WxH ...")
+                if len(t) > 4 and t[2] == "=" and t[4] == "plot":
+                    raise SurfaceError(f"{where}: {_old_place(t)}")
+                if len(t) < 10 or t[2] != "=" or t[4] != "origin" or t[6] != "rot" \
+                        or t[8] != "size":
+                    raise SurfaceError(f"{where}: place <factory> = <module> origin x,y rot r "
+                                       "size WxH ...")
                 x, y = _pair(t[5], where)
-                m = re.fullmatch(r"(\d+)x(\d+)", t[6])
-                if not m:
-                    raise SurfaceError(f"{where}: expected WxH, got {t[6]!r}")
-                p = Place(t[1], t[3], x, y, int(m.group(1)), int(m.group(2)), line=n)
-                rest = t[7:]
+                w, h = _size(t[9], where)
+                p = Place(t[1], t[3], x, y, w, h, int(t[7]) % 4, line=n)
+                rest = t[10:]
                 while rest:
-                    if rest[0] == "rot":
-                        p.rot, rest = int(rest[1]) % 4, rest[2:]
-                    elif rest[0] == "patch":
+                    if rest[0] == "patch":
                         p.patch, rest = rest[1], rest[2:]
                     elif rest[0] == "gap":
                         p.gap, rest = int(rest[1]), rest[2:]
@@ -367,7 +419,7 @@ def floorplan(sf: SurfaceFile, infra=None) -> fkpmod.Layout:
             params["patch"] = p.patch
         if p.gap:
             params["gap"] = str(p.gap)
-        lay.plots[name] = fkpmod.Plot.at_corner(name, p.x, p.y, p.rot, p.w, p.h, params)
+        lay.plots[name] = p.plot(params)
     lay.claims.update(sf.claims)
     if infra is not None:
         lay.covers.update(infra.covers)

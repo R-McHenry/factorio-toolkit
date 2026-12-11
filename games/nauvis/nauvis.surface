@@ -6,9 +6,9 @@ surface  nauvis
 terrain  none                                   # a paper surface: no ore, water or cliffs yet
 catalog  base
 
-place plant = plant plot -34,-39 17x16          # the kickoff's reactor plant (a Literal)
-place boot  = boot  plot -40,-10 20x26 temporary until main.running
-place main  = main  plot 8,12 70x56             # the red-green part of spm10's main
+place plant = plant origin -34,-39 rot 0 size 17x16          # the kickoff's reactor plant (a Literal)
+place boot  = boot  origin -40,-10 rot 0 size 20x26 temporary until main.running
+place main  = main  origin 8,12 rot 0 size 70x56             # the red-green part of spm10's main
 
 watch plots:      keep
 watch sanctioned: mark 2h

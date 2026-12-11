@@ -10,8 +10,8 @@ force    lab
 terrain  none
 catalog  base
 
-place steam  = steam  plot 780,452 20x24
-place sulfur = sulfur plot 810,455 20x16
+place steam  = steam  origin 780,452 rot 0 size 20x24
+place sulfur = sulfur origin 810,455 rot 0 size 20x16
 
 claim lake-steam box 774,464 779,474 "water for the steam pump (lab: set_tiles)"
 claim lake-sulfur box 820,448 828,454 "water for the sulfur pump (lab: set_tiles)"

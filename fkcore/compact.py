@@ -789,7 +789,7 @@ def alone_build(path, module, dest, script=ALONE_SCRIPT):
     flat = elaborate_file(os.path.join(dest, name + ".fk"), Catalog.load())
     w, h = flat.insts["m"].size
     with open(os.path.join(dest, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} plot 0,0 "
+        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size "
                  f"{int(w) + 2}x{int(h) + 2}\n")
     with open(os.path.join(dest, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(script)

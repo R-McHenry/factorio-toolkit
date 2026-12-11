@@ -43,7 +43,7 @@ def routed(src, plot, files=("cells.fk",)):
             shutil.copy(os.path.join(TEMPLATE, f), d)
         for name, text in (("t.fk", src),
                            ("nauvis.surface", f"surface nauvis\nterrain none\n"
-                                              f"place t = t plot 0,0 {plot}\n"),
+                                              f"place t = t origin 0,0 rot 0 size {plot}\n"),
                            ("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\n"
                                                 "elaborate\nplace --keep pinned\n"
                                                 "route --only stale\n")):

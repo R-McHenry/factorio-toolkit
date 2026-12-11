@@ -9,7 +9,7 @@ force    lab
 terrain  none
 catalog  base
 
-place main = main plot 200,200 63x50
+place main = main origin 200,200 rot 0 size 63x50
 
 watch plots:      keep
 watch sanctioned: mark 2h

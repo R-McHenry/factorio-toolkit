@@ -42,7 +42,7 @@ def game(example, plot):
         if f.endswith((".fk", ".json")):
             shutil.copy(os.path.join(EX, f), d)
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace {example} = {example} plot 0,0 {plot}\n")
+        fh.write(f"surface nauvis\nterrain none\nplace {example} = {example} origin 0,0 rot 0 size {plot}\n")
     with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(SCRIPT)
     return d

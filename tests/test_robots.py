@@ -167,7 +167,7 @@ class LogisticGateTest(unittest.TestCase):
                "set gears.out: logistic=iron-gear-wheel<50\n")
         files = {"gears.fk": src,
                  "nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place gears = gears plot 0,0 80x16\n",
+                                   "place gears = gears origin 0,0 rot 0 size 80x16\n",
                  "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
                                      "place\nroute\ncover robots\nfloorplan\nreport_checks\n"}
         for name, text in files.items():
@@ -184,7 +184,7 @@ class LogisticGateTest(unittest.TestCase):
                           if c.code in ("no-robots", "logistic-out-of-range")], [])
         # the same design on a free surface: cover robots places nothing, the floorplan says so
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("surface nauvis\nfree\nterrain none\nplace gears = gears plot 0,0 80x16\n")
+            fh.write("surface nauvis\nfree\nterrain none\nplace gears = gears origin 0,0 rot 0 size 80x16\n")
         shutil.rmtree(os.path.join(d, "out"), True)
         for name in os.listdir(d):
             if name.endswith(".fkp"):
@@ -259,7 +259,9 @@ KIT = [fkp.Layout("surface", "nauvis").entity("kit/r0", "roboport", 8, 8)]
 
 
 def places(at, rot=0, size=(14, 14)):
-    return {"gears": surfacemod.Place("gears", "gears", at[0], at[1], size[0], size[1], rot)}
+    """The gears plot whose box on the surface has ``at`` as its first cell."""
+    p = fkp.Plot.at_corner("gears", at[0], at[1], rot, size[0], size[1])
+    return {"gears": surfacemod.Place("gears", "gears", p.x, p.y, size[0], size[1], rot)}
 
 
 class SurfaceNetworkTest(unittest.TestCase):
@@ -310,7 +312,7 @@ class SurfaceNetworkTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, d, True)
         files = {"gears.fk": GEARS,
                  "nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place gears = gears plot 14,-14 20x16\n",
+                                   "place gears = gears origin 14,-14 rot 0 size 20x16\n",
                  "nauvis.fkp": "fkp 2 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
                  "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
                                      "place\nroute\ncover robots\nfloorplan\nreport_checks\n"}
@@ -352,7 +354,7 @@ class OverStockTest(unittest.TestCase):
         # out of the kit roboport's reach: the step lays one roboport of its own
         files = {"gears.fk": GEARS,
                  "nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place gears = gears plot 200,-14 20x16\n",
+                                   "place gears = gears origin 200,-14 rot 0 size 20x16\n",
                  "nauvis.fkp": "fkp 2 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
                  "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
                                      "place\nroute\ncover robots\nfloorplan\nreport_checks\n"

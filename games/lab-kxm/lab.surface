@@ -8,4 +8,4 @@ force    lab
 terrain  none
 catalog  base
 
-place kxm = kxm plot 890,410 30x24
+place kxm = kxm origin 890,410 rot 0 size 30x24

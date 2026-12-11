@@ -34,7 +34,7 @@ class _Game(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fkkeep-")
         self.addCleanup(shutil.rmtree, self.dir, True)
-        self.write("nauvis.surface", f"surface nauvis\nterrain none\nplace t = t plot 0,0 "
+        self.write("nauvis.surface", f"surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size "
                                      f"{self.plot}\n")
         self.script()
 

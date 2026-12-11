@@ -210,8 +210,8 @@ net ore_: ore -> box
 
 ```
 terrain patch
-place ore-patch   = ore-patch   plot 0,0  60x40
-place mixed-patch = mixed-patch plot 0,40 60x40
+place ore-patch   = ore-patch   origin 0,0 rot 0 size 60x40
+place mixed-patch = mixed-patch origin 0,40 rot 0 size 60x40
 ```
 
 ```

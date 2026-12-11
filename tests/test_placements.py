@@ -183,7 +183,7 @@ class AloneRecordTest(unittest.TestCase):
         shutil.copy(example, os.path.join(game, "smelting.fk"))
         with open(os.path.join(game, "nauvis.surface"), "w", newline="\n") as fh:
             fh.write("surface  nauvis\nterrain  none\ncatalog  base\n\n"
-                     "place iron = smelting plot 10,90 26x26\n")
+                     "place iron = smelting origin 10,90 rot 0 size 26x26\n")
         ws, plot = alone.prepare(game, "iron")
         sf = alone.surface_of(game, "iron")
         slot = alone.slots(game)["iron"]
@@ -404,7 +404,7 @@ class GameBase(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.game, True)
         self.write("nauvis.surface", "surface  nauvis\nterrain  none\ncatalog  base\n"
                    "watch plots: keep\nwatch sanctioned: mark 2h\n\n"
-                   "place mini = mini plot 10,0 7x7\n")
+                   "place mini = mini origin 10,0 rot 0 size 7x7\n")
         self.write("nauvis.fkp", SURFACE.replace("size 7x7", "size 7x7 module=mini"))
         self.write("mini.fkp", MINI)
         self.write("mini.fk", "gears = AsmRow<n=2, recipe=iron-gear-wheel> @(0, 2)\n")
@@ -545,7 +545,7 @@ class MateRoundTripTest(unittest.TestCase):
         self.game = tempfile.mkdtemp(prefix="fkmate-")
         self.addCleanup(shutil.rmtree, self.game, True)
         self.write("nauvis.surface", "surface  nauvis\nterrain  none\ncatalog  base\n\n"
-                   "place mate = mate plot 0,0 40x40\n")
+                   "place mate = mate origin 0,0 rot 0 size 40x40\n")
         self.write("nauvis.build.fkb", "read_surface    nauvis\nread_terrain    none\nelaborate\n"
                    "size\nplace           --keep pinned\nroute           --only stale\n"
                    "floorplan\nwrite_layout\napply           --scope all\ndiff --scope all\n")

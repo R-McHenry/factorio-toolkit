@@ -137,7 +137,7 @@ class MigrateTest(World):
         with open(os.path.join(self.dir, "pad.fk"), "w", newline="\n") as fh:
             fh.write("# an empty plot\n")
         with open(self.surface_path, "a", newline="\n") as fh:
-            fh.write("place later = pad plot 100,100 6x6\n")
+            fh.write("place later = pad origin 100,100 rot 0 size 6x6\n")
         sf = self.design()
         self.assertEqual(sorted(sf.places), ["boot", "main", "plant"])   # the design wins
         self.assertEqual(sorted(sf.lines_places), ["later"])
@@ -312,9 +312,9 @@ noat = C size 10x10
         # the rest with a DESIGN note, so a migration lost plots
         self.write("relay.fk", "size 6x5\n")
         with open(self.surface_path, "a", newline="\n") as fh:
-            fh.write("place relay1 = relay plot 200,0 6x5\n"
-                     "place relay2 = relay plot 220,0 6x5 rot 1\n"
-                     "place relay3 = relay plot 240,0 6x5\n")
+            fh.write("place relay1 = relay origin 200,0 rot 0 size 6x5\n"
+                     "place relay2 = relay origin 225,0 rot 1 size 6x5\n"
+                     "place relay3 = relay origin 240,0 rot 0 size 6x5\n")
         was = surface.load_game(self.dir, derive=False).places
         code, report = self.migrate()
         self.assertEqual(code, 0, report)
@@ -331,7 +331,7 @@ noat = C size 10x10
         # instance name cannot carry, so the root file does not parse; nothing may change
         self.write("pad.fk", "# a pad\n")
         with open(self.surface_path, "a", newline="\n") as fh:
-            fh.write("place pad-1 = pad plot 300,0 6x6\n")
+            fh.write("place pad-1 = pad origin 300,0 rot 0 size 6x6\n")
         with open(self.surface_path, encoding="utf-8") as fh:
             was = fh.read()
         code, report = self.migrate()
@@ -354,7 +354,7 @@ noat = C size 10x10
         self.assertEqual(plots["boot"].params.get("gap"), "7")
         self.assertNotIn("gap", plots["main"].params)
         # a place line's gap reads the same way (an old surface file may carry one)
-        old = surface.loads("surface s\nmode lab\nplace a = a plot 0,0 4x4 gap 3\n")
+        old = surface.loads("surface s\nmode lab\nplace a = a origin 0,0 rot 0 size 4x4 gap 3\n")
         self.assertEqual(old.places["a"].gap, 3)
         self.assertEqual(surface.floorplan(old).plots["a"].params["gap"], "3")
 

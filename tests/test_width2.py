@@ -103,7 +103,7 @@ class RebuildTest(unittest.TestCase):
                 fh.write(furnace_line(False))
             with open(os.path.join(d, "lab.surface"), "w", encoding="utf-8") as fh:
                 fh.write("surface  lab\nmode     lab\nterrain  none\ncatalog  base\n"
-                         "place line = line plot 780,452 90x60\n")
+                         "place line = line origin 780,452 rot 0 size 90x60\n")
             with open(os.path.join(d, "lab.build.fkb"), "w", encoding="utf-8") as fh:
                 fh.write("read_surface lab\nread_terrain none\nelaborate\nsize\n"
                          "place --keep pinned\nroute --only stale --effort normal\n"

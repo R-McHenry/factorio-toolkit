@@ -80,7 +80,7 @@ class Paper(unittest.TestCase):
         os.environ["FK_PACK"] = pack
         for name, body in (("t.fk", text),
                            ("nauvis.surface", "surface nauvis\nterrain none\n"
-                                              "place t = t plot 0,0 30x30\n"),
+                                              "place t = t origin 0,0 rot 0 size 30x30\n"),
                            ("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\n"
                                                 "elaborate\nplace --keep pinned\n"
                                                 "route --only stale --hand any\nwrite_layout\n")):

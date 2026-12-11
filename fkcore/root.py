@@ -86,14 +86,27 @@ def places(path):
         if at is None:
             notes.append(f"{inst.name}: no @(x, y) hint: a plot is placed at map coordinates")
             continue
-        at = expand.corner_hint(at, (0, 0, size[0] - 1, size[1] - 1))
-        x, y, rot = at
-        out[inst.name] = surfacemod.Place(factory=inst.name, module=stem, x=int(x), y=int(y),
-                                          w=int(size[0]), h=int(size[1]), rot=int(rot) % 4,
+        x, y, rot = plot_origin(at, size)
+        out[inst.name] = surfacemod.Place(factory=inst.name, module=stem, x=x, y=y,
+                                          w=int(size[0]), h=int(size[1]), rot=rot,
                                           patch=inst.hints.get("patch"),
                                           lifecycle=inst.lifecycle or "placed",
                                           line=inst.line, gap=int(inst.gap or 0))
     return out, notes
+
+
+def plot_origin(hint, size):
+    """(x, y, rot): the plot origin of a root instance whose hint, as the elaborator holds it, is
+    ``hint`` and whose ``size`` is (W, H). The instance's box is the box of ``size`` turned about
+    the hint's origin cell (``expand.corner_hint``); the plot covers that box as W columns and H
+    rows on the surface (``Place.w``, ``Place.h``), and its origin is the one that puts a frame
+    of those columns and rows, turned, on that box (``fkp.Plot.at_corner``). The two agree when
+    the plot is unturned or square."""
+    from . import fkp
+    w, h = int(size[0]), int(size[1])
+    x, y, rot = expand.corner_hint(hint, (0, 0, w - 1, h - 1))
+    p = fkp.Plot.at_corner("", int(x), int(y), int(rot) % 4, w, h)
+    return p.x, p.y, p.rot
 
 
 def module_name(factory, stem, used):
@@ -121,9 +134,9 @@ def migrate(places, surface="nauvis"):
             names[p.module] = module_name(p.factory, p.module, used)
             imports.append(f'import {names[p.module]} from "{p.module}.fk"')
         modname = names[p.module]
-        ox, oy, _r = expand.origin_hint((p.x, p.y, p.rot), (0, 0, p.w - 1, p.h - 1))
-        ox, oy, _r = lang.hint_cell(ox, oy, p.rot)
-        at = f"@({ox}, {oy}" + (f", rot {p.rot}" if p.rot else "") + ")"
+        cx, cy = p.corner()
+        o = expand.corner_transform((cx, cy, p.rot), (p.w, p.h))     # plot_origin, undone
+        at = f"@({o.x}, {o.y}" + (f", rot {p.rot}" if p.rot else "") + ")"
         line = f"{p.factory} = {modname} {at} size {p.w}x{p.h}"
         if p.gap:
             line += f" gap {p.gap}"

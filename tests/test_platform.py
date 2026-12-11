@@ -138,7 +138,7 @@ class ReportTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir, True)
         for name, text in (
                 ("t.fk", SRC),
-                ("nauvis.surface", "surface nauvis\nterrain none\nplace t = t plot 0,0 40x40\n"),
+                ("nauvis.surface", "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 40x40\n"),
                 ("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\nelaborate\n"
                                      "place --keep pinned\nroute --only stale\n"
                                      "cover power --pole medium-electric-pole\nfloorplan\n"

@@ -57,7 +57,7 @@ class Build:
         self.dir = tempfile.mkdtemp(prefix="fkdomains-")
         for name, text in dict(files or {}, **{"t.fk": src, "nauvis.build.fkb": SCRIPT,
                                                "nauvis.surface": "surface nauvis\n"
-                                               f"terrain none\nplace t = t plot 0,0 {size}\n"}).items():
+                                               f"terrain none\nplace t = t origin 0,0 rot 0 size {size}\n"}).items():
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
         self.code, self.ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
