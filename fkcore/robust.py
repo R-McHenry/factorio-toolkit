@@ -137,12 +137,12 @@ def parse(robust=None, seed=None, area=None):
 
 
 def _pct(f):
-    v = round(f * 100.0, 1)
+    v = round(f * 100.0, 1)                  # scan: a percentage
     return f"{int(v) if float(v).is_integer() else v}%"
 
 
 def _num(v):
-    v = round(float(v), 2)
+    v = round(float(v), 2)                   # scan: a printed number
     return str(int(v)) if v.is_integer() else f"{v:g}"
 
 
@@ -216,7 +216,7 @@ class Net:
         grid = {}
         for i, p in enumerate(self.poles):
             if self.here[i]:
-                grid.setdefault((math.floor(p.x2 / cell2), math.floor(p.y2 / cell2)),
+                grid.setdefault((math.floor(p.x2 / cell2), math.floor(p.y2 / cell2)),  # scan: reach buckets
                                 []).append(i)
         for (cx, cy), cell_poles in sorted(grid.items()):
             near = [j for dx in (-1, 0, 1) for dy in (-1, 0, 1)
@@ -228,7 +228,7 @@ class Net:
                             and _wired(self.poles[i], self.poles[j]):
                         self.adj[i].append(j)
                         self.adj[j].append(i)
-        self._cell, self._cells = cell, grid
+        self._bucket, self._buckets = cell, grid
         self._reach = cell - _EPS
         rooted = set()
         for i, p in enumerate(self.poles):
@@ -253,15 +253,16 @@ class Net:
         S2 = 32
         for i, p in enumerate(self.poles):
             if self.here[i]:
-                sgrid.setdefault((math.floor(p.x2 / S2), math.floor(p.y2 / S2)), []).append(i)
+                sgrid.setdefault((math.floor(p.x2 / S2), math.floor(p.y2 / S2)),  # scan: reach buckets
+                                 []).append(i)
         reach2 = 2 * max([p.supply for p in self.poles] + [0.0])
         for li, (rect, _w) in enumerate(self.loads):
             x0, y0, x1, y1 = rect
             got = []
-            for bx in range(math.floor((2 * x0 - reach2) / S2),
-                            math.floor((2 * x1 + 2 + reach2) / S2) + 1):
-                for by in range(math.floor((2 * y0 - reach2) / S2),
-                                math.floor((2 * y1 + 2 + reach2) / S2) + 1):
+            for bx in range(math.floor((2 * x0 - reach2) / S2),  # scan: reach buckets
+                            math.floor((2 * x1 + 2 + reach2) / S2) + 1):  # scan: reach buckets
+                for by in range(math.floor((2 * y0 - reach2) / S2),  # scan: reach buckets
+                                math.floor((2 * y1 + 2 + reach2) / S2) + 1):  # scan: reach buckets
                     for i in sgrid.get((bx, by), ()):
                         p = self.poles[i]
                         if _overlap(rect, p.x2, p.y2, p.supply):
@@ -397,13 +398,13 @@ class Net:
         else:
             h2 = width                               # half the width, doubled
             p = self.poles[v]
-            c2 = 2 * self._cell
-            lim = 2 * (width / 2.0 + _EPS)
-            near = [u for cx in range(math.floor((p.x2 - h2) / c2),
-                                      math.floor((p.x2 + h2) / c2) + 1)
-                    for cy in range(math.floor((p.y2 - h2) / c2),
-                                    math.floor((p.y2 + h2) / c2) + 1)
-                    for u in self._cells.get((cx, cy), ())
+            c2 = 2 * self._bucket
+            lim = 2 * (width / 2.0 + _EPS)  # scan: half the width, doubled (a reach)
+            near = [u for cx in range(math.floor((p.x2 - h2) / c2),  # scan: reach buckets
+                                      math.floor((p.x2 + h2) / c2) + 1)  # scan: reach buckets
+                    for cy in range(math.floor((p.y2 - h2) / c2),  # scan: reach buckets
+                                    math.floor((p.y2 + h2) / c2) + 1)  # scan: reach buckets
+                    for u in self._buckets.get((cx, cy), ())
                     if abs(self.poles[u].x2 - p.x2) <= lim
                     and abs(self.poles[u].y2 - p.y2) <= lim]
         return frozenset([v] + [u for u in near if self.here[u]
@@ -421,7 +422,7 @@ class Net:
         if len(edge) <= 1:
             return False
         p = self.poles[v]
-        win2 = 2 * ((width / 2.0 if width is not None else self._reach) + 3 * self._reach)
+        win2 = 2 * ((width / 2.0 if width is not None else self._reach) + 3 * self._reach)  # scan: a reach
         start = next(iter(edge))
         seen, stack = {start}, [start]
         left = len(edge) - 1

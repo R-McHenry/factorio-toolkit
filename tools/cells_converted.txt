@@ -8,6 +8,7 @@ fkcore/apply.py
 fkcore/avail.py
 fkcore/capture.py
 fkcore/catalog.py
+fkcore/circuits.py
 fkcore/codec.py
 fkcore/compact.py
 fkcore/compiled.py
@@ -55,6 +56,8 @@ fkcore/railtiles.py
 fkcore/rekey.py
 fkcore/replica.py
 fkcore/research_keep.py
+fkcore/robots.py
+fkcore/robust.py
 fkcore/root.py
 fkcore/routesettings.py
 fkcore/scene.py

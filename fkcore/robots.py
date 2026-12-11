@@ -143,7 +143,7 @@ def _ent2(cat, e, node):
 def _at2(cat, e):
     """Twice the centre of a composed entity (``compose.Placed``, ``_Port``, :class:`Standing`):
     its origin cell ``x``, ``y`` and its ``dir``."""
-    return _mid2(cat, e.name, (e.x, e.y), getattr(e, "dir", None))
+    return _mid2(cat, e.name, (e.x, e.y), getattr(e, "dir", None))  # scan: origin cell, direction
 
 
 def _sq2(x, y):
@@ -325,14 +325,14 @@ def _lay(ground, left, r, w, h, placed, at):
     if left:
         cx = sum(at(c)[0] for c in left) / len(left)
         cy = sum(at(c)[1] for c in left) / len(left)
-    reach = 2 * math.ceil(r)                    # the radius in whole cells, doubled: the scan
+    reach = 2 * math.ceil(r)                    # scan: the radius in whole cells, doubled
     while left:
         best = None
         # every spot whose square can reach a chest left (the scan's edges, in whole cells)
-        x0 = (min(at(c)[0] for c in left) - reach) // 2 - w - 1
-        x1 = (max(at(c)[0] for c in left) + reach) // 2 + 1
-        y0 = (min(at(c)[1] for c in left) - reach) // 2 - h - 1
-        y1 = (max(at(c)[1] for c in left) + reach) // 2 + 1
+        x0 = (min(at(c)[0] for c in left) - reach) // 2 - w - 1  # scan: doubled reach
+        x1 = (max(at(c)[0] for c in left) + reach) // 2 + 1  # scan: doubled reach
+        y0 = (min(at(c)[1] for c in left) - reach) // 2 - h - 1  # scan: doubled reach
+        y1 = (max(at(c)[1] for c in left) + reach) // 2 + 1  # scan: doubled reach
         for j in range(y0, y1 + 1):
             for i in range(x0, x1 + 1):
                 if not ground.free((i, j)):
@@ -919,7 +919,7 @@ def check_reach(s, standing, cat, read=""):
     judges the ghosts against the live read."""
     seeds = [(_at2(cat, p), p.lr, p.cr) for p in standing if p.powered]
     off = [p for p in standing if not p.powered]
-    rows = [(k, e.name, e.x, e.y, e.dir, e) for k, e in sorted(
+    rows = [(k, e.name, e.x, e.y, e.dir, e) for k, e in sorted(  # scan: compose.Placed holds its origin cell and direction
         s.entities.items(), key=lambda kv: natural_key(kv[0]))
         if cat.has_entity(e.name) and not e.attrs.get("dnp")]
     ports, never = _grow([r[:5] for r in rows], seeds, cat)
@@ -992,7 +992,7 @@ def check_gates(s, cat, free=False):
            "from cover robots)" if free else
            f"`cover robots` lays one for it, or put a `Roboport` within {r} tiles of it")
     checks = [Check(OUT_OF_RANGE, f"{s.name} {e.key}",
-                    f"{LOUD}: {e.name} at {e.x},{e.y} has logistic="
+                    f"{LOUD}: {e.name} at {e.x},{e.y} has logistic="  # scan: compose.Placed holds its origin cell and direction
                     f"{e.attrs['logistic']} and is outside every logistic area: it reads no "
                     f"network, so it never fires; {fix}") for e in out]
     return lines, checks

@@ -960,7 +960,7 @@ def _distance(cat, node, a, b):
     from .cover import _centre2
     ax2, ay2 = _centre2(cat, a, node)
     bx2, by2 = _centre2(cat, b, node)
-    return math.hypot(ax2 - bx2, ay2 - by2) / 2
+    return math.hypot(ax2 - bx2, ay2 - by2) / 2   # scan: a distance
 
 
 class _Layer:
@@ -1463,7 +1463,7 @@ class _Layer:
             for i in range(len(ends)):
                 for j in range(i + 1, len(ends)):
                     a, b = self.lay.entities[ends[i][0]], self.lay.entities[ends[j][0]]
-                    edges.append((round(self.dist(a, b), 6), fkpmod.natural_key(a.key),
+                    edges.append((round(self.dist(a, b), 6), fkpmod.natural_key(a.key),  # scan: a distance
                                   fkpmod.natural_key(b.key), i, j))
             edges.sort()
             parent = list(range(len(ends)))
@@ -1563,7 +1563,7 @@ class _Layer:
             ground = self._ground(pole)
             # the pole's footprint on the port's cell: a side of 1 or 2 starts there, a longer
             # one reaches back by (side - 1) // 2 cells
-            spot = (at[0] - (ground.pw - 1) // 2, at[1] - (ground.ph - 1) // 2)
+            spot = (at[0] - (ground.pw - 1) // 2, at[1] - (ground.ph - 1) // 2)  # scan: whole cells
             pkey = f"{POLE_OWNER}/port-{key.replace('/', '-')}"
             made = pkey not in self.lay.entities
             if made and not ground.free(spot):
@@ -1746,11 +1746,11 @@ class _Layer:
             # (``ox``: twice the first cell of a spot centred on the node; ``fx``: 0 or 1 half
             # cell between the two grids), cached by the step and that half
             ox, oy = x - pw, y - ph
-            bi, bj = ox // 2, oy // 2
+            bi, bj = ox // 2, oy // 2        # scan: doubled reach, the base spot's cell
             fx, fy = ox - 2 * bi, oy - 2 * bj
             offs = offsets.get((step, fx, fy))
             if offs is None:
-                d = int(math.ceil(step)) + 1
+                d = int(math.ceil(step)) + 1     # scan: a reach in whole cells
                 lim2 = 4 * (step * step + 1e-9)
                 offs = [(di, dj) for dj in range(-d, d + 1) for di in range(-d, d + 1)
                         if (2 * di - fx) ** 2 + (2 * dj - fy) ** 2 <= lim2]
@@ -1768,7 +1768,7 @@ class _Layer:
                     continue
                 # the fewest new poles, then the fewest steps, then the shortest (the straightest)
                 score = (new + cost, steps + 1,
-                         round(length + math.hypot(where[0] - x, where[1] - y) / 2, 6))
+                         round(length + math.hypot(where[0] - x, where[1] - y) / 2, 6))  # scan: a length
                 if nxt in best and best[nxt] <= score:
                     continue
                 best[nxt], back[nxt], info[nxt] = score, node, where
