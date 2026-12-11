@@ -109,7 +109,7 @@ class PinGrowthTest(Base):
         self.assertRegex(r.patched["plates"], r"^1 -> 2, gears2\.in1: .*; \d+ of \d+ carriers kept")
         # the pin still holds at both rows: plates on the left lane only
         from fkcore import routed as routedmod
-        self.assertEqual(routedmod.lane_checks(routedmod.solve(flat, r.layout, CAT)), [])
+        self.assertEqual(routedmod.lane_notes(routedmod.solve(flat, r.layout, CAT)), [])
 
 
 class SeedTest(Base):

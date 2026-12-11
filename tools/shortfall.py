@@ -81,7 +81,7 @@ def check_job(job, cat, repeat=3, verbose=False, echo=print):
 
     def whole():
         rr = routed.solve(flat, lay, cat, model)
-        _lines, checks = routed.report(rr, job.name)
+        checks = routed.notes(rr, job.name)
         return analyse(flat, lay, cat, rr=rr, checks=checks, bounds=job.bounds,
                        failed=r.failed)
     t_whole, rows = _best(whole, repeat)

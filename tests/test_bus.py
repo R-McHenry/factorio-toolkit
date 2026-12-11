@@ -505,7 +505,8 @@ class RoutedTest(unittest.TestCase):
         flat, lay, _notes = laid(LOADED)
         r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         rr = routed.solve(flat, r.layout, CAT)
-        lines, checks = routed.report(rr, "t")
+        lines, _none = routed.report(rr, "t")
+        checks = routed.notes(rr, "t")
         rows = {l.split()[0]: l.split() for l in lines if l.startswith("  ") and len(l.split()) > 3}
         self.assertEqual(rows["iron1"][2:4], ["1.250", "1.250"])
         self.assertEqual(rows["bus"][2:4], ["1.250", "1.250"])
@@ -537,7 +538,7 @@ class RoutedTest(unittest.TestCase):
         r = route.route_layout(flat, centres.enter(lay, CAT), CAT)
         self.assertEqual(r.failed, {}, r.lines)
         rr = routed.solve(flat, r.layout, CAT)
-        _lines, checks = routed.report(rr)
+        checks = routed.notes(rr)
         cap = {c.where: c.msg for c in checks if c.code == "too-thin"}
         self.assertEqual(sorted(cap), ["net bus", "net fe", "net iron1"])
         self.assertIn("8.12/s required where its yellow lanes carry 7.50/s", cap["net iron1"])
@@ -551,7 +552,7 @@ class RoutedTest(unittest.TestCase):
                          ["bus/load1s0", "bus/load1s1", "bus/tap1s2", "bus/tap1s3"])
         self.assertFalse(any(k.startswith("bus/b") for k in changed))
         rr = routed.solve(flat, new, CAT)
-        self.assertEqual([c for c in routed.report(rr, "t")[1] if c.code == "too-thin"], [])
+        self.assertEqual([c for c in routed.notes(rr, "t") if c.code == "too-thin"], [])
         self.assertAlmostEqual(sum(rr.res.flow.get(("bus/tap1", lane), {}).get(PLATE, 0.0)
                                    for lane in ("L", "R")), 8.125)
 

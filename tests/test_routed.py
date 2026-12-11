@@ -36,7 +36,8 @@ class CircuitRowTest(unittest.TestCase):
         lay = centres.enter(expand.expand_factory(cls.flat, CAT)[0], CAT)
         cls.lay = route.route_layout(cls.flat, lay, CAT).layout
         cls.r = routed.solve(cls.flat, cls.lay, CAT)
-        cls.lines, cls.checks = routed.report(cls.r, "t")
+        cls.lines, _none = routed.report(cls.r, "t")
+        cls.checks = routed.notes(cls.r, "t")
 
     def test_the_layout_connects(self):
         rep = connect.connect(self.lay, CAT, connect.endpoints(self.flat))
@@ -46,6 +47,20 @@ class CircuitRowTest(unittest.TestCase):
         hands = [e for e in self.lay.entities.values()
                  if e.owner == "~cable_in" and e.name == "fast-inserter"]
         self.assertEqual(len(hands), 4)             # ceil(9 / 2.5)
+
+    def test_the_report_is_a_prediction_with_no_findings(self):
+        """SPEC A1, A7: the rate report predicts flow and has no findings of its own; its notes
+        are lines of the report, and report_rates adds none of them to its checks."""
+        lines, found = routed.report(self.r, "t")
+        self.assertEqual(found, [])
+        self.assertTrue(self.checks)
+        for note in self.checks:
+            self.assertIsInstance(note, routed.Note)
+            self.assertIn(f"    {note}", lines)
+        from fkcore import steps
+        rated = steps.report_rates({"t": self.flat}, CAT, layouts={"t": centres.leave(
+            self.lay, CAT, None)}, force=steps.Force(1, 1))
+        self.assertEqual([c for c in rated.checks if c.code in ("too-thin", "WRONG-LANE")], [])
 
     def test_the_inserters_bind(self):
         # the chest's four hands carry the 9/s; the row's long-handed hands are what binds
@@ -75,7 +90,7 @@ class CircuitRowTest(unittest.TestCase):
         r = routed.solve(self.flat, self.lay, CAT, hand=2)
         made = sum(r.util(k) for k in self.flat.insts["circ"].machines)
         self.assertAlmostEqual(made, 3.0, places=3)
-        _lines, checks = routed.report(r, "t")
+        checks = routed.notes(r, "t")
         self.assertEqual(checks, [])
 
 
@@ -89,7 +104,8 @@ class RedgreenRoutedTest(unittest.TestCase):
         cls.flat = elaborate_file(os.path.join(REDGREEN, "main.fk"), CAT)
         cls.lay = centres.enter(fkp.load(os.path.join(REDGREEN, "main.fkp")), CAT)
         cls.r = routed.solve(cls.flat, cls.lay, CAT)
-        cls.lines, cls.checks = routed.report(cls.r, "main")
+        cls.lines, _none = routed.report(cls.r, "main")
+        cls.checks = routed.notes(cls.r, "main")
 
     def test_no_capacity_line(self):
         self.assertEqual(self.checks, [])
@@ -173,7 +189,7 @@ net cu: plates -> cable, box
 net cab: cable -> cbox
 """)
         self.assertEqual(r.asked(("box/c0", "")), 0.0)
-        _lines, checks = routed.report(r, "t")
+        checks = routed.notes(r, "t")
         self.assertEqual([c.where for c in checks], ["t net cab"])     # the chest at its end
         self.assertIn("cable/o0; it delivers 0.86/s of copper-cable to its consumers, 2.00/s "
                       "nominal; cbox/c0 gets 0.86/s, 2.00/s nominal", str(checks[0]))
@@ -192,7 +208,8 @@ net plastic: plast -> box
 """)
         self.assertAlmostEqual(r.base["plast/m0"], 0.25, places=6)
         self.assertAlmostEqual(r.util("plast/m0"), 0.25, places=6)
-        lines, checks = routed.report(r, "t")
+        lines, _none = routed.report(r, "t")
+        checks = routed.notes(r, "t")
         self.assertEqual(checks, [])
         coal = next(l for l in lines if l.strip().startswith("coaln "))
         # the requester is asked 0.25/s, not "unbounded", and the hand the search laid carries it.

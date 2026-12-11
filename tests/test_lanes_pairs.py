@@ -204,7 +204,8 @@ class RouteTest(unittest.TestCase):
         self.assertEqual(set(res.flow.get(("smelt/in1b0", "R"), {})), {"coal"})
 
     def test_routed_report_per_lane(self):
-        lines, checks = routed.report(self.rr)
+        lines, _none = routed.report(self.rr)
+        checks = routed.notes(self.rr)
         ore = next(x for x in lines if x.strip().startswith("ore_ "))
         self.assertRegex(ore, r"\.L \(yellow lanes\)")
         self.assertEqual([c for c in checks if c.code == "WRONG-LANE"], [])
@@ -218,7 +219,7 @@ class RouteTest(unittest.TestCase):
             if e.net == PAIR:
                 swapped.entities[k] = centres.Entity(e.key, e.name, e.x, e.y, e.dir,
                                                      dict(e.attrs, net="fuel|ore_"))
-        lines = [str(c) for c in routed.lane_checks(routed.solve(self.flat, swapped, CAT))]
+        lines = [str(c) for c in routed.lane_notes(routed.solve(self.flat, swapped, CAT))]
         self.assertTrue(any(x.startswith("WRONG-LANE net ore_: its iron-ore reaches the left "
                                          "lane of") and "which the layout gives net fuel" in x
                             for x in lines), lines)
@@ -260,7 +261,7 @@ class ClosedSideTest(unittest.TestCase):
         lay = centres.enter(lay, CAT)                       # the lane graph is the router's
         lg = lanes.build(lay, CAT)
         self.assertEqual(lg.closed, [(("r/b0", "R"), "r/u0")])
-        lines = [str(c) for c in routed.lane_checks(routed.solve(flat, lay, CAT))]
+        lines = [str(c) for c in routed.lane_notes(routed.solve(flat, lay, CAT))]
         self.assertEqual(len(lines), 1, lines)
         self.assertIn("iron-gear-wheel on the right lane of r/b0 reach underground r/u0 from its "
                       "closed side and stop there", lines[0])
@@ -328,7 +329,7 @@ class PatchPairTest(unittest.TestCase):
         self.assertEqual({n: x.status for n, x in rep.nets.items()},
                          {n: "connected" for n in flat.nets})
         self.assertEqual(rep.checks, [])                               # no LEAK
-        self.assertEqual(routed.lane_checks(routed.solve(flat, r.layout, CAT)), [])  # no LANE
+        self.assertEqual(routed.lane_notes(routed.solve(flat, r.layout, CAT)), [])  # no LANE
         return r
 
     def new_carriers(self, r):

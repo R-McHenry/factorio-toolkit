@@ -131,7 +131,7 @@ class RatesTest(unittest.TestCase):
         self.assertAlmostEqual(rr.ratio(west), 1.0, places=6)
         self.assertEqual(set(rr.res.flow[west]), {"iron-ore"})
         self.assertEqual(set(rr.res.flow[("smelt/feed0m2", "R")]), {"coal"})
-        _lines, checks = routed.report(rr)
+        checks = routed.notes(rr)
         self.assertEqual([c for c in checks if c.code in ("too-thin", "WRONG-LANE")], [])
 
     def test_a_25th_per_column_starves(self):
@@ -142,7 +142,8 @@ class RatesTest(unittest.TestCase):
         us = [rr.util(k) for k in flat.insts["smelt"].machines]
         self.assertAlmostEqual(sum(us), 48.0, places=4)
         self.assertEqual(sum(1 for u in us if u < 1 - 1e-3), 4)
-        lines, checks = routed.report(rr)
+        lines, _none = routed.report(rr)
+        checks = routed.notes(rr)
         self.assertIn("2 of 50 starved of iron-ore; 2 of 50 blocked (output backs up)",
                       next(x for x in lines if x.strip().startswith("smelt ")))
         where = {(c.where, c.msg.split(": ", 1)[0]) for c in checks if c.code == "too-thin"}
@@ -164,7 +165,8 @@ class ExampleTest(unittest.TestCase):
         self.assertEqual(connect.connect(r.layout, CAT, connect.endpoints(flat)).checks, [])
         rr = routed.solve(flat, r.layout, CAT)
         self.assertTrue(all(abs(rr.util(k) - 1) < 1e-6 for k in flat.insts["smelt"].machines))
-        lines, checks = routed.report(rr)
+        lines, _none = routed.report(rr)
+        checks = routed.notes(rr)
         self.assertIn("~plates/i", next(x for x in lines if x.strip().startswith("plates ")))
         self.assertEqual([c for c in checks if c.code in ("too-thin", "WRONG-LANE")], [])
 

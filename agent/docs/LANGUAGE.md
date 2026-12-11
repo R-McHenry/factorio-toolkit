@@ -357,7 +357,7 @@ net fe:    bus.tap1 -> gears, belts    # a tap feeds machines
 | `fk contract FILE` | every sealed module's ports with the rate each needs and gets (chapter 8, 12) |
 
 A yellow belt carries 15/s on its two lanes; a line that puts its plates on one lane brings 7.5/s
-to a load (`too-thin` says where a lane is full). A second item is a second bus beside it.
+to a load (the routed rates' `too-thin` note says where a lane is full). A second item is a second bus beside it.
 
 ## Circuits
 

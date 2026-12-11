@@ -324,10 +324,12 @@ side-loading each onto its lane, and every furnace's one inserter takes both. Th
 a lane that backs up holds only its own item, so a shared belt never gets `CLOG`. The `could-pair`
 line of chapter 3 is gone.
 
-**What goes wrong here.** `WRONG-LANE` is the loud line of lanes: items sit on a lane the layout
-gives another net, two nets on one lane go to different sinks, or items are on the closed side of
-a side-loaded underground. It comes from the routed rates after a build; the layout moved an
-inserter or a side-load onto the wrong lane, so give the join room or move the driver. On a
+**What goes wrong here.** A lane carrying items the player did not put together is a leak:
+judge.txt reads the net `leaking` and names the end and the foreign item. The routed rates' notes
+name the lane too (`WRONG-LANE`: items on a lane the layout gives another net, two nets on one
+lane going to different sinks, or items on the closed side of a side-loaded underground). The
+layout moved an inserter or a side-load onto the wrong lane, so give the join room or move the
+driver. On a
 short line the far machines starve first: `2 of 8 starved of iron-ore` is the belt order, and
 more drills is the answer.
 

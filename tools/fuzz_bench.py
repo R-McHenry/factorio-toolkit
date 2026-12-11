@@ -14,7 +14,7 @@ the first N designs of each set only.
 
 A line: ``i``, ``name``, ``secs`` (the route step alone), ``outcome`` (routed, failed, ERROR or
 TIMEOUT), ``failed`` {net: why}, ``hash`` (of every entity), ``n`` (the carriers: belt, ug,
-split, ins, other), ``open`` and ``leaks`` (``connect``), ``checks`` (``routed.report``), ``rates``
+split, ins, other), ``open`` and ``leaks`` (``connect``), ``checks`` (``routed.notes``, the rate prediction's notes), ``rates``
 {"net:item": [asked, got]} (``routed.solve`` and ``shortfall.design_asks``: the review's basis,
 so the figures compare with COMPARE.md's), ``shorts``; and where the toolkit has the 5.0 judge,
 ``verdict`` (its line) and ``classes`` {class: nets}.
@@ -89,7 +89,7 @@ def one(d, cat, mods):
         res["leaks"] = [str(x)[:160] for x in rep.leaks]
         try:
             rr = steps.routed_rates(flat, r.layout, cat)
-            _l, checks = routed.report(rr, d["name"])       # the router's own result
+            checks = routed.notes(rr, d["name"])       # the rate prediction's notes
             res["checks"] = sorted(f"{c.code} {c.where}: {c.msg}"[:240] for c in checks)
             rates = {}
             for net in flat.nets:

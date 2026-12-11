@@ -444,8 +444,8 @@ tweak it; leave `apply` out while you design.
   hand makes it faster; with `route --hand inserter`, the plain one). A mall (chests of things
   you build with, or of several products, and the machines that only feed them) keeps one
   inserter a link. `hands` takes the bulk inserter only where it carries more than a fast one. A hand that still carries less
-  than its link needs is a `too-thin` check from this step, long-handed ones too, each hand judged
-  at its share of the link. Its `research:` line says what it read: the hand sizes (`out\force.json`
+  than its link needs is a `too thin` line of this step's report, long-handed ones too, each hand
+  at its share of the link: a prediction, no finding (judge.txt grades the asks). Its `research:` line says what it read: the hand sizes (`out\force.json`
   and its tick, or hands of 1 assumed) and what robots can build (`out\avail.json` and its tick).
   Without `out\avail.json` (a copied folder: git keeps no `out\`) a hand the committed layout has
   keeps its kind, and new ones take the kind their flow needs with a `research-unknown` check; a hand the
@@ -663,7 +663,7 @@ setting that raises each and the line that says it binds:
 
 | option | rungs | raised by | the line that says it binds |
 |---|---|---|---|
-| hand kind | inserter, fast-inserter, bulk-inserter | `hands minimize --allow inserter,fast-inserter` (the build); `settings NET: fast-inserter only` (one net, in its source) | judge.txt `net N: limited-by-setting: ... the settings cap it: hands --allow inserter`; hands.txt `too-thin ... a faster rung (hands --allow ...)`; route.txt `short: M gets 0.86/s of 1.47/s by 1 inserter; 1 fast-inserter would meet it` |
+| hand kind | inserter, fast-inserter, bulk-inserter | `hands minimize --allow inserter,fast-inserter` (the build); `settings NET: fast-inserter only` (one net, in its source) | judge.txt `net N: limited-by-setting: ... the settings cap it: hands --allow inserter`; hands.txt `too thin: net N: ... a faster rung (hands --allow ...)`; route.txt `short: M gets 0.86/s of 1.47/s by 1 inserter; 1 fast-inserter would meet it` |
 | long hands | off, last (only where no short hand routes), auto | `settings NET: far auto` | judge.txt `... the settings cap it: far off` |
 | hands per end | 1 up to 6, as many as fit | the router lays the count the flow needs; `settings NET: count N` fixes it | route.txt `short: ... by 4 fast-inserter; no set of the force's hands meets it on the machine's perimeter`; judge.txt `count 2` or `accepted: count` |
 | belt tier | yellow, red, blue, turbo | `tier minimize --allow yellow,red` | judge.txt `... the settings cap it: tier --allow yellow`, or `port P carries 15/s as laid (2 lanes) and is asked 18.8/s, which its lanes carry at red; the settings cap it: tier --allow yellow`; tier.txt `158 entities need more than yellow carries (up to 21.07/s a lane)`; report_rates `~N/b2.L (yellow lanes): 11.985/s required of 7.500/s, ratio 1.60` |
@@ -1158,8 +1158,9 @@ will stop working. The chapters quote each where it first appears; this is the l
 **Loud:** `CLOG` (a mixed belt or chest an item can fill and stop; `limited "why"` or `split`,
 chapter 9), `SHARED_SINK` (a chest on a net with machines: whoever stands first gets its fill),
 `SUSHI_SINK` (a sushi net reaches a machine that doesn't take every item), `SUSHI_LIMIT` (a
-`limit=` on a mixed belt's chest), `SPILL` (a net's route touches another net), `WRONG-LANE`
-(chapter 4), `NO_POWER` (chapter 1), `no-source` / `power-short` / `switch-never` / `domain-overlap`
+`limit=` on a mixed belt's chest), `SPILL` (a net's route touches another net), `leak` (judge.txt: a
+net's items reach another net's end, or a lane carries items the player did not put together,
+chapter 4), `NO_POWER` (chapter 1), `no-source` / `power-short` / `switch-never` / `domain-overlap`
 / `copper` (chapter 10), `TILE_SHARED` (two pieces of one net on one tile), `UNREACHED` (diff:
 ghosts no powered roboport's construction area reaches), `REACH` (report_bom: the same per item;
 `stop_on reach`), `out-of-reach` (floorplan: the same offline, from the roboports
@@ -1187,10 +1188,10 @@ them: if the two are built first they link, and one stays turned round), `unreac
 `unbalanced` / `one-lane` (a net's `reach` or `balance` not met: drivers whose items miss a
 consumer, shares that differ, a consumer's belt that gets a driver's items on one lane only;
 LANGUAGE.md, `net ... reach / balance:`), `balancer-spare` (a `Balancer` output with no consumer:
-its belt fills and stops), `too-thin` (a lane or inserter
-runs full: `tier minimize --allow yellow,red`, a second belt; for hands, from the `hands` step:
-`hands --allow inserter,fast-inserter,bulk-inserter`, room for a second hand, or hand-size
-research), `no-route` / `partly-connected`
+its belt fills and stops), and no `too-thin` (the routed rates are a prediction:
+report_rates.txt's notes, and the `hands` report's `too thin` lines, say where a lane or inserter
+runs full: `tier minimize --allow yellow,red`, a second belt; `hands --allow
+inserter,fast-inserter,bulk-inserter`, room for a second hand, or hand-size research), `no-route` / `partly-connected`
 / `unused`, `no-destination` (a maker whose product reaches none of its sinks; the template stops
 on it), `bootstrap` (chapter 9), `no-robots` (a logistic chest outside every logistic area, chapter 2),
 `logistic-out-of-range` (a building with a `logistic=` condition outside every logistic area: it

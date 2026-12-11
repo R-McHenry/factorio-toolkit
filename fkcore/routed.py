@@ -15,18 +15,21 @@ netlist machine whose entity the layout holds on it (``fkcore.throughput``):
   would take every lab's packs), and an overflow chest (``overflow``) takes what the others
   leave: the ways into it are served last (``throughput.solve``'s ``last``).
 
-``report(routed)`` -> (lines, checks). The lines: per instance its nominal utilization (V1) and
-its routed one (mean, and the lowest machine), and what limits it; per net and item what its
-consumers asked and got, and its critical connector (the largest required ratio). The checks:
-``too-thin`` per net and kind of connector that binds (it runs at capacity while more is required
-through it): the required flow, what the connector carries, the ratio and the consumers it starves
-— and, 2.0.41, per **port** its declared width (one lane 7.5/s, an ``X | X`` port both, 15/s).
-Checks warn, never gate. Pure, stdlib only.
+``report(routed)`` -> (lines, []). The report is a prediction of flow (SPEC A1: an ask is a
+capacity, graded by ``steps.judge`` alone), so it has no findings of its own. The lines: per
+instance its nominal utilization (V1) and its routed one (mean, and the lowest machine), and what
+limits it; per net and item what its consumers asked and got, and its critical connector (the
+largest required ratio); then the prediction's notes (``notes``): ``too-thin`` per net and kind
+of connector that binds (it runs at capacity while more is required through it): the required
+flow, what the connector carries, the ratio and the consumers it starves; per **port** its
+declared width (one lane 7.5/s, an ``X | X`` port both, 15/s); ``WRONG-LANE`` per lane the
+prediction puts another net's items on. A note is text: nothing grades, stops or reaches a
+verdict on it. Pure, stdlib only.
 
 A net is one lane (2.0): a belt written ``net=A|B`` gives its left lane to A and its right to B
-(``fkcore.fkp``), so each net's critical connector and ``too-thin`` line count only its own lane,
+(``fkcore.fkp``), so each net's critical connector and ``too-thin`` note count only its own lane,
 7.5/s on yellow; a V1 ``net=A`` gives A both lanes, and an inserter ``A+B`` counts for both nets
-(they share its one hand). ``WRONG-LANE`` (a warning) is the lane-level ``SPILL``: what the design asks of
+(they share its one hand). A ``WRONG-LANE`` note is the lane-level ``SPILL``: what the design asks of
 a lane carries an item none of its nets carries (a pair's lanes swapped), a lane holds nets that go
 to different sinks, or a net's items reach the closed side of a side-loaded underground, where they
 stop (only the lane on its open side gets through: Rory; ``connect``'s 1.x ``UG_SIDELOAD`` line is
@@ -46,9 +49,9 @@ from . import centres as fkpmod
 from . import lanes as lanesmod
 from . import rates as ratesmod
 from . import throughput as tp
-from .elaborate import Check
 
-__all__ = ["Routed", "solve", "required", "report", "critical", "word", "TIER_WORD"]
+__all__ = ["Routed", "Note", "solve", "required", "report", "notes", "critical", "word",
+           "TIER_WORD"]
 
 INF = float("inf")
 #: what a belt tier is called in a report line
@@ -58,6 +61,18 @@ TIER_WORD = {"transport-belt": "yellow", "underground-belt": "yellow", "splitter
              "express-splitter": "blue", "turbo-transport-belt": "turbo",
              "turbo-underground-belt": "turbo", "turbo-splitter": "turbo"}
 _SHOW = 4
+
+
+@dataclass(frozen=True)
+class Note:
+    """One note of the rate prediction (``notes``): ``code`` (``too-thin``, ``WRONG-LANE``),
+    ``where`` and ``msg``, read as text. It is no finding: no step grades or stops on it."""
+    code: str
+    where: str
+    msg: str
+
+    def __str__(self):
+        return f"{self.code} {self.where}: {self.msg}"
 
 
 @dataclass
@@ -781,12 +796,12 @@ def _consumers(flat, net):
 
 
 def report(r: Routed, factory=None, asks=None, cat=None):
-    """-> (report lines, too-thin checks). ``asks``: the factory's ask table (``steps.asks``)
-    and ``cat``, with which a module port's row reads the belt at its edge (``_port_nodes``) and
-    a net whose consumers ask nothing as routed (starved upstream) shows the table's figure,
-    marked ``*`` (5.0.26)."""
+    """-> (report lines, []): the prediction's lines, its ``notes`` among them as text; the
+    second item is always empty (a prediction has no findings). ``asks``: the factory's ask
+    table (``steps.asks``) and ``cat``, with which a module port's row reads the belt at its
+    edge (``_port_nodes``) and a net whose consumers ask nothing as routed (starved upstream)
+    shows the table's figure, marked ``*`` (5.0.26)."""
     flat, res, lg = r.flat, r.res, r.lg
-    where = f"{factory} " if factory else ""
     head = (f"routed {factory or flat.name} (the lanes and inserters as laid): "
             f"{len(lg.nodes)} connectors and machines; ")
     if not r.machines:
@@ -828,7 +843,6 @@ def report(r: Routed, factory=None, asks=None, cat=None):
                      + ("; ".join(why) if why else ("as nominal" if mean >= nominal - 1e-6
                                                     else "")))
     lines += ["", f"  {'net':<16} {'item':<26} {'asked/s':>8} {'got/s':>8}  critical connector"]
-    checks = []
     ends = _port_nodes(r, asks, cat)
     starred = 0
     for net in flat.nets:
@@ -847,14 +861,29 @@ def report(r: Routed, factory=None, asks=None, cat=None):
                 ask, starred = f"{table:.3f}*", starred + 1
             lines.append(f"  {net:<16} {item:<26} {ask:>8} {got:>8.3f}  "
                          + _critical(r, mine))
-        checks += _capacity(r, net, mine, where)
     if starred:
         lines.append(f"  * the ask table's figure: {starred} net{'s' if starred != 1 else ''} "
                      "whose consumers ask nothing in the routed solve (a consumer starved "
                      "upstream, or held by another input, asks nothing there)")
-    checks += lane_checks(r, where)
-    checks += port_capacity(r, where)
-    return lines, checks
+    said = notes(r, factory)
+    if said:
+        lines += ["", "  prediction notes (no findings: steps.judge grades the asks):"]
+        lines += [f"    {n}" for n in said]
+    return lines, []
+
+
+def notes(r: Routed, factory=None):
+    """[Note] of the prediction ``r``: ``too-thin`` per net and kind of connector that binds,
+    ``WRONG-LANE`` per lane carrying items none of its nets carries (``lane_notes``),
+    ``too-thin`` per port asked more than its width (``port_notes``). Read by the report's lines
+    and by tools; no step grades on them."""
+    where = f"{factory} " if factory else ""
+    out = []
+    for net in r.flat.nets:
+        mine = r.nodes_of(net)
+        if mine:
+            out += _capacity(r, net, mine, where)
+    return out + lane_notes(r, where) + port_notes(r, where)
 
 
 def _port_nodes(r, asks, cat):
@@ -992,7 +1021,7 @@ def _short(r, net):
 
 
 def _capacity(r, net, mine, where):
-    """``too-thin`` lines of one net: one per kind of connector that binds on it, when the net
+    """``too-thin`` notes of one net: one per kind of connector that binds on it, when the net
     leaves something short of its nominal rate."""
     res, lg = r.res, r.lg
     short = _short(r, net)
@@ -1011,17 +1040,18 @@ def _capacity(r, net, mine, where):
                f"{cap:.2f}/s (ratio {r.ratio(top):.2f}): {_keys(nids)}; "
                + "; ".join(short[:_SHOW + 1])
                + (f" and {len(short) - _SHOW - 1} more" if len(short) > _SHOW + 1 else ""))
-        out.append(Check("too-thin", f"{where}net {net}", msg))
+        out.append(Note("too-thin", f"{where}net {net}", msg))
     return out
 
 
 _SIDE = {"L": "left", "R": "right"}
 
 
-def lane_checks(r, where=""):
-    """``WRONG-LANE`` lines (a warning, the lane-level SPILL): per item and lane what the design asks of a
-    lane that none of its nets carries; a lane given to nets that go to different sinks; the items
-    that reach the closed side of a side-loaded underground."""
+def lane_notes(r, where=""):
+    """``WRONG-LANE`` notes (the lane-level SPILL, as predicted): per item and lane what the
+    design asks of a lane that none of its nets carries; a lane given to nets that go to
+    different sinks; the items that reach the closed side of a side-loaded underground. The
+    judge grades a lane's items itself (``steps.judge``: a leak)."""
     flat, lg, lay, need = r.flat, r.lg, r.lay, r.need or {}
     items_of = {n: set(net.items) for n, net in flat.nets.items()}
     sinks_of = {n: {k for k, _i in net.consumers} for n, net in flat.nets.items()}
@@ -1047,11 +1077,11 @@ def lane_checks(r, where=""):
         there = f"which the layout gives net {' and '.join(nets)}" if nets else \
             "which the layout gives no net"
         who = net or (nets[0] if nets else "-")
-        out.append(Check("WRONG-LANE", f"{where}net {who}",
+        out.append(Note("WRONG-LANE", f"{where}net {who}",
                          f"its {item} reaches the {_SIDE[lane]} lane of {_keys(nids)}, {there}: "
                          "a lane carries its own nets' items only"))
     for (nets, lane), nids in sorted(mixed.items(), key=str):
-        out.append(Check("WRONG-LANE", f"{where}net {nets[0]}",
+        out.append(Note("WRONG-LANE", f"{where}net {nets[0]}",
                          f"nets {' and '.join(nets)} share the {_SIDE[lane]} lane of "
                          f"{_keys(nids)} but go to different sinks: one lane reaches the same "
                          "sinks for every net on it"))
@@ -1062,7 +1092,7 @@ def lane_checks(r, where=""):
         e = lay.entities.get(lane_nid[0])
         net = (e.attrs.get("net") if e is not None else None) or "no net"
         other = "R" if lane_nid[1] == "L" else "L"
-        out.append(Check("WRONG-LANE", f"{where}net {net}",
+        out.append(Note("WRONG-LANE", f"{where}net {net}",
                          f"{', '.join(items)} on the {_SIDE[lane_nid[1]]} lane of {lane_nid[0]} "
                          f"reach underground {ug} from its closed side and stop there: only the "
                          f"{_SIDE[other]} lane of a belt side-loaded onto an underground gets "
@@ -1070,8 +1100,8 @@ def lane_checks(r, where=""):
     return out
 
 
-def port_capacity(r, where=""):
-    """``too-thin`` lines for a sealed module's **ports** (2.0.41, PLAN-GLOBAL phase A): what the
+def port_notes(r, where=""):
+    """``too-thin`` notes for a sealed module's **ports** (2.0.41, PLAN-GLOBAL phase A): what the
     design asks through a port against the width the declaration gives it. A one-lane port
     (``@e4L``) is one lane of its belt end, 7.5/s on yellow; an ``X | X`` port is the whole belt
     end, both lanes, 15/s, and its carrier says so (``net=A|A``). A crossing net that asks more
@@ -1116,7 +1146,7 @@ def port_capacity(r, where=""):
                 msg = (f"{req:.2f}/s asked through it, and a both-lane port carries {cap:.2f}/s "
                        f"(both {what} lanes of its belt end): give it a wider belt or a second "
                        f"port")
-            out.append(Check("too-thin", f"{where}port {key}", msg))
+            out.append(Note("too-thin", f"{where}port {key}", msg))
     return out
 
 

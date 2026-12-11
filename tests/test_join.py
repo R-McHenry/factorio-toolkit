@@ -29,7 +29,8 @@ class _Joined:
         cls.layout = lay
         cls.rep = connect.connect(lay, CAT, connect.endpoints(cls.flat))
         cls.r = routed.solve(cls.flat, lay, CAT)
-        cls.lines, cls.checks = routed.report(cls.r, cls.NAME)
+        cls.lines, _none = routed.report(cls.r, cls.NAME)
+        cls.checks = routed.notes(cls.r, cls.NAME)
 
     def plates(self):
         """Iron plates/s the iron net's consumer machines get, in all."""
@@ -98,7 +99,7 @@ class JoinBigTest(_Joined, unittest.TestCase):
         keys = {k for k, _item in self.flat.nets["iron"].consumers}
         got = sum(r.res.delivered.get((k, ""), {}).get("iron-plate", 0.0) for k in keys)
         self.assertAlmostEqual(got, 15.0, places=3)
-        self.assertEqual(routed.report(r, self.NAME)[1], [])
+        self.assertEqual(routed.notes(r, self.NAME), [])
 
     def test_the_plates_ride_both_lanes(self):
         # 2.0.54: each group on its own lane of the trunk

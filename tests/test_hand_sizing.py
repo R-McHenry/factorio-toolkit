@@ -257,37 +257,36 @@ class NoMallRuleTest(_Fresh):
 
 
 class ThinCheckTest(_Fresh):
-    def test_a_hand_short_at_the_top_rung_is_a_too_thin_check(self):
+    """SPEC A1, A7: a hand short at the top rung is a ``too thin`` line of the hands step's
+    report, a prediction and no finding: the judge grades the asks."""
+
+    def test_a_hand_short_at_the_top_rung_is_a_too_thin_line(self):
         flat, lay = placed(CAB)
         # plain inserters alone (the far row off: with it, long-handed hands join them on the
-        # chest and the check names those, ``test_a_long_handed_hand_is_judged``)
+        # chest and the line names those, ``test_a_long_handed_hand_is_named``)
         plain = handopts.Settings(far=handopts.Choice("off"))
         r = route.route_layout(flat, lay, CAT, hand="inserter",
                                net_settings={"": routesettings.NetSettings(hands=plain)})
-        cks = []
-        _new, lines, _changed = hands.assign(r.layout, flat, CAT, allow=("inserter",),
-                                             checks=cks, where="t")
-        thin = [c for c in cks if c.code == "too-thin"]
+        _new, lines, _changed = hands.assign(r.layout, flat, CAT, allow=("inserter",))
+        thin = [ln for ln in lines if ln.startswith("  too thin: ")]
         self.assertTrue(thin, lines)
-        self.assertTrue(any(c.where == "t net h/k" for c in thin), thin)
-        self.assertTrue(all("required where its inserter carries 0.86/s" in c.msg for c in thin))
+        self.assertTrue(any(ln.startswith("  too thin: net h/k: ") for ln in thin), thin)
+        self.assertTrue(all("required where its inserter carries 0.86/s" in ln for ln in thin))
 
-    def test_no_check_where_the_hands_carry_the_link(self):
+    def test_no_line_where_the_hands_carry_the_link(self):
         flat, lay = placed(CAB)
         r = route.route_layout(flat, lay, CAT)
-        cks = []
-        hands.assign(r.layout, flat, CAT, checks=cks, where="t")
-        self.assertEqual([c for c in cks if c.where == "t net h/k"], [])
+        _new, lines, _changed = hands.assign(r.layout, flat, CAT)
+        self.assertEqual([ln for ln in lines if ln.startswith("  too thin: net h/k: ")], [])
 
-    def test_a_long_handed_hand_is_judged(self):
+    def test_a_long_handed_hand_is_named(self):
         lay = mock.MagicMock()
         e = mock.MagicMock()
         e.attrs, e.owner = {"net": "n"}, "~n"
         lay.entities = {"~n/i0": e}
-        (c,) = hands._thin_checks(lay, [("~n/i0", 3.0, 1.2, "long-handed-inserter")], "f")
-        self.assertEqual((c.code, c.where), ("too-thin", "f net n"))
-        self.assertIn("its long-handed-inserter carries 1.20/s (ratio 2.50)", c.msg)
-
+        (ln,) = hands._thin_lines(lay, [("~n/i0", 3.0, 1.2, "long-handed-inserter")])
+        self.assertTrue(ln.startswith("  too thin: net n: "), ln)
+        self.assertIn("its long-handed-inserter carries 1.20/s (ratio 2.50)", ln)
 
 if __name__ == "__main__":
     unittest.main()

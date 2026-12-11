@@ -128,7 +128,7 @@ class BothLaneTest(unittest.TestCase):
             need = [rr.need.get(nid, {}).get("iron-ore", 0.0) for nid in lanes]
             self.assertEqual([round(x, 3) for x in need], [7.5, 7.5], key)   # 15/s in all
             self.assertEqual([rr.lg.nodes[nid].cap for nid in lanes], [7.5, 7.5])
-        _lines, checks = routed.report(rr, "t")
+        checks = routed.notes(rr, "t")
         self.assertEqual([c for c in checks if c.code == "too-thin" and c.where.startswith("port")],
                          [])                      # a both-lane port carries the 15/s it is asked
 
@@ -138,7 +138,7 @@ class BothLaneTest(unittest.TestCase):
         flat, _lay, r = build(ONE_LANE)
         self.assertEqual(r.failed, {})
         rr = routed.solve(flat, r.layout, CAT)
-        _lines, checks = routed.report(rr)
+        checks = routed.notes(rr)
         self.assertEqual([c for c in checks if c.code == "too-thin" and c.where.startswith("port")],
                          [])
 
@@ -148,7 +148,7 @@ class BothLaneTest(unittest.TestCase):
         flat, _lay, r = build(pinned)
         self.assertEqual(r.failed, {})
         rr = routed.solve(flat, r.layout, CAT)
-        _lines, checks = routed.report(rr)
+        checks = routed.notes(rr)
         ports = [c for c in checks if c.code == "too-thin" and c.where.startswith("port")]
         self.assertEqual([c.where for c in ports], ["port base/ore", "port plot/ore"])
         for c in ports:

@@ -450,7 +450,7 @@ def run_job(job):
     try:
         import shortfall
         rr = routed.solve(flat, r.layout, cat)
-        _lines, checks = routed.report(rr, job.name)
+        checks = routed.notes(rr, job.name)
         rows, short = {}, []
         for net in flat.nets:
             for item in flat.nets[net].items:

@@ -1628,7 +1628,7 @@ def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, inner=False, bou
     ``ctx``: the build's ``RouteCtx`` (kept on the judge; the judge reads no
     setting from it: one judge for every setting). ``bounds``: the box the corridor bound cuts
     in (x0, y0, x1, y1); default the unit's frame, or the layout's frame and ``margin`` (4).
-    ``failed``: {net: why} the router failed. ``rr`` / ``checks``: a solve and its report
+    ``failed``: {net: why} the router failed. ``rr`` / ``checks``: a solve and its notes (``routed.notes``)
     already made (the bench has them)."""
     t0 = time.perf_counter()
     if rr is None:
@@ -1638,7 +1638,7 @@ def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, inner=False, bou
             rr = routed.solve(flat, lay, cat, model, hand=hand, bulk_hand=bulk_hand,
                               unit=unit or "", ents=ents, inner=inner)
     if checks is None:
-        _lines, checks = routed.report(rr, name)
+        checks = routed.notes(rr, name)
     if bounds is None and unit:
         try:
             from . import route

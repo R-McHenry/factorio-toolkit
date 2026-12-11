@@ -1201,20 +1201,22 @@ def _dnp_lines(flat, factory):
 def report_rates(flats, cat, *, models=None, layouts=None, surface=None, sizing=None,
                  force=None, again=False, tables=None) -> Rates:
     """The nominal rate model of each factory and, for each that has a layout, its routed rates
-    (``fkcore.routed``: the lanes and inserters as laid, ``too-thin`` where a carrier binds).
+    (``fkcore.routed``: the lanes and inserters as laid, a prediction of flow; its notes, such
+    as ``too-thin`` where a carrier binds, are report lines and no findings: SPEC A1, the judge
+    grades the asks).
 
     ``models``: {factory: rates model} or anything with ``get``; a factory without one is
     solved here. ``layouts``: factory -> Layout, or None before ``place``. ``surface``: the
     ``surface.SurfaceFile`` whose targets are judged. ``sizing``: the size step's
     ``size.Sizing`` (its belts are checked against the routed rates). ``force``: the ``Force``
     the routed rates are read with (needed with a layout). ``again``: a second report of the
-    build: it reports in full and finds only what is new (``too-thin``, and a
-    ``target-not-met`` the nominal rates met and the routed ones do not). ``tables``: factory ->
+    build: it reports in full and finds only what is new (a ``target-not-met`` the nominal
+    rates met and the routed ones do not). ``tables``: factory ->
     its stored ask table (``asks``; SPEC A3), the one the routed rates are read against; a
     factory without one has it worked here.
 
     Findings: ``rate-not-met``, ``short-feed``, ``feed-rides-on``, ``target-not-met``, the
-    routed model's own, the sizing's belts."""
+    sizing's belts."""
     from . import circuits
     layouts = layouts or {}
     lines, found, made, routed_made = [], [], {}, None
@@ -1258,9 +1260,8 @@ def report_rates(flats, cat, *, models=None, layouts=None, surface=None, sizing=
             # 5.0.26: the ask table reads a module port's row off the belt at its edge, and
             # gives a net whose consumers ask nothing as routed the design's figure
             table = (tables or {}).get(factory) or asks(flat, cat)
-            rlines, rchecks = routed.report(r_, factory, table, cat)
+            rlines, _none = routed.report(r_, factory, table, cat)
             lines += rlines + [""]
-            found += rchecks
             if sizing is not None:
                 from . import size as sizemod
                 found += sizemod.belts(sizing, factory, r_)
@@ -2999,8 +3000,9 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
     hands take the flow's rung unjudged gets a ``research-unknown`` finding (exp10 12-09: a copy
     of a game folder without ``out/avail.json`` built 5 fast hands its original built plain).
 
-    Findings: ``too-thin`` per net whose inserters top out below their link's need;
-    ``research-unknown``; ``malformed``."""
+    The report lines name each net whose inserters top out below their link's need (``too
+    thin``): a prediction, no finding (SPEC A1). Findings: ``research-unknown``;
+    ``malformed``."""
     from . import hands as handsmod
     allow = list(handsmod.HANDS if allow is None else allow)
     check_hands(cat, mode, allow)
@@ -3020,7 +3022,6 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
         cnew, hlines, ch = handsmod.assign(clay, flat, cat, _in(prev, cat), mode,
                                            allow, hand, bulk_hand, downgrade, fixed, buildable,
                                            model=_model(models, factory, flat),
-                                           checks=checks, where=factory,
                                            required=_table_required(flat, clay, cat, table,
                                                                     hand=hand,
                                                                     bulk_hand=bulk_hand),

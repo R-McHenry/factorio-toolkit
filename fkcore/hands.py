@@ -9,7 +9,7 @@ asks of it: the flow through an inserter with every machine at its nominal rate 
 capacities** (``fkcore.routed.required``), against ``fkcore.lanes.inserter_rate`` of each rung with
 the force's hand sizes and the drop-onto-a-belt derating. The required flows do not depend on the
 hand that is laid (they are the design's demand), so the answer is not circular, and it is the same
-question ``tiers`` asks of a belt lane and ``too-thin`` already reports for inserters.
+question ``tiers`` asks of a belt lane.
 
 Rungs, lowest first: ``inserter`` then ``fast-inserter`` (``--allow`` names others, and a rung the
 network cannot build now is skipped: ``fkcore.avail``). ``minimize`` (the default) never puts a hand
@@ -20,7 +20,8 @@ What the model does not see, and why the pass is raise-only by default: an inser
 moving belt is slower and more erratic than one picking from a chest, and a connector that binds on
 paper may be buffered in the game; a bulk inserter is a rung (3.9.6), taken only where it carries
 more than a fast one, which needs a bulk hand above 1 (``--bulk-hand``, or the force's). A connector that
-binds at the top rung is named here and reported again as ``too-thin``. Pure, stdlib only.
+binds at the top rung is named in the step's report lines, a ``too thin`` line per net: a
+prediction, no finding (the judge grades the asks, SPEC A1). Pure, stdlib only.
 """
 from __future__ import annotations
 
@@ -74,16 +75,14 @@ def choose(need, onto, hands=HANDS, hand=1, bulk_hand=1, cat=None, turn=0.5):
 
 
 def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk_hand=1,
-           downgrade=False, fixed=(), buildable=None, model=None, checks=None, where="",
-           required=None, hold=False):
+           downgrade=False, fixed=(), buildable=None, model=None, required=None, hold=False):
     """Every short hand of ``lay`` by what its connector carries: -> (new layout, report lines,
     {key: (old name, new name)}).
 
-    ``checks`` (a list): gets a ``too-thin`` check per net whose inserters carry less than their
-    links need at the rung they end on (3.9.5, Rory 11-14: the build said "163 connectors need
-    more than fast-inserter carries" in out\\hands.txt and nothing else): the short hands this
-    step tops out, the ones the design pinned, and the long-handed ones it never renames.
-    ``where``: the factory, for the check's place.
+    The lines end with a ``too thin`` line per net whose inserters carry less than their links
+    need at the rung they end on (``_thin_lines``): the short hands this step tops out, the ones
+    the design pinned, and the long-handed ones it never renames. They are a prediction and no
+    finding: the judge grades the asks (SPEC A1).
 
     ``prev``: the committed .fkp, whose hand an inserter never goes below unless ``downgrade``.
     ``fixed``: keys the design itself names (a row's ``inserter=fast-inserter``, or every tap when
@@ -256,7 +255,7 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
         lines.append(f"  {name} is not buildable now ({len(keys)} hands would take it): they stay "
                      f"{lower}" + (f" ({speed:.2f}/s a hand vs {rates[next(iter(keys))][lower]:.2f})"
                                    if speed and rates[next(iter(keys))].get(lower) else "")
-                     + "; too-thin says what that costs")
+                     + "; the too thin lines say what that costs")
     if over:
         top = max(n for _k, n, _r in over)
         lines.append(f"  {_many(len(over), 'connector')} need more than {hands[-1]} carries (up to "
@@ -275,13 +274,12 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
                      f"needs (up to {top:.2f}/s a hand): "
                      + ", ".join(k for k, _n, _r, _nm in sorted(longs, key=lambda o: -o[1])[:_SHOW])
                      + (f" and {len(longs) - _SHOW} more" if len(longs) > _SHOW else ""))
-    if checks is not None:
-        # every hand short at the rung it ends on: the ones this step chose (after the buildable
-        # cut), the pinned ones, the long-handed ones
-        short_at = [(k, need[k], rates[k].get(want[k]), want[k]) for k in want
-                    if rates[k].get(want[k]) is not None and rates[k][want[k]] < need[k] - _EPS]
-        short_at += thin + longs
-        checks += _thin_checks(lay, short_at, where)
+    # every hand short at the rung it ends on: the ones this step chose (after the buildable cut),
+    # the pinned ones, the long-handed ones
+    short_at = [(k, need[k], rates[k].get(want[k]), want[k]) for k in want
+                if rates[k].get(want[k]) is not None and rates[k][want[k]] < need[k] - _EPS]
+    short_at += thin + longs
+    lines += _thin_lines(lay, short_at)
     return new, lines, changed
 
 
@@ -316,23 +314,20 @@ def _shared(g, lay, need):
     return out
 
 
-def _thin_checks(lay, short_at, where=""):
-    """``too-thin`` checks of [(key, need, rate, name)]: one per net (an inserter's ``net=``),
-    its worst hand first."""
-    from .elaborate import Check
+def _thin_lines(lay, short_at):
+    """``too thin`` report lines of [(key, need, rate, name)]: one per net (an inserter's
+    ``net=``), its worst hand first."""
     by_net = {}
     for key, n, r, name in short_at:
         net = lay.entities[key].attrs.get("net") or lay.entities[key].owner or key
         by_net.setdefault(net, []).append((key, n, r, name))
     out = []
-    place = f"{where} " if where else ""
     for net in sorted(by_net):
         hs = sorted(by_net[net], key=lambda o: (-(o[1] / o[2]) if o[2] else 0, o[0]))
         key, n, r, name = hs[0]
-        out.append(Check("too-thin", f"{place}net {net}",
-                         f"{n:.2f}/s required where its {name} carries {r:.2f}/s (ratio "
-                         f"{n / r:.2f}): {key}"
-                         + (f" and {_many(len(hs) - 1, 'more hand')}" if len(hs) > 1 else "")
-                         + "; a second inserter on the link, a faster rung (`hands --allow "
-                         "inserter,fast-inserter,bulk-inserter`), or hand-size research"))
+        out.append(f"  too thin: net {net}: {n:.2f}/s required where its {name} carries "
+                   f"{r:.2f}/s (ratio {n / r:.2f}): {key}"
+                   + (f" and {_many(len(hs) - 1, 'more hand')}" if len(hs) > 1 else "")
+                   + "; a second inserter on the link, a faster rung (`hands --allow "
+                   "inserter,fast-inserter,bulk-inserter`), or hand-size research")
     return out

@@ -268,7 +268,7 @@ class SmelterRowTest(unittest.TestCase):
     def test_yellow_binds(self):
         got, r = self.plates(self.lay)
         self.assertAlmostEqual(got, 7.5, places=3)
-        _lines, checks = routed.report(r, "t")
+        checks = routed.notes(r, "t")
         self.assertEqual([c.where for c in checks], ["t net plates"])
         self.assertIn("8.12/s required where its yellow lanes carry 7.50/s (ratio 1.08)",
                       str(checks[0]))
@@ -281,7 +281,7 @@ class SmelterRowTest(unittest.TestCase):
         self.assertIn("11 changed", lines[0])
         got, r = self.plates(new)
         self.assertAlmostEqual(got, 26 * 0.3125, places=3)
-        self.assertEqual(routed.report(r, "t")[1], [])
+        self.assertEqual(routed.notes(r, "t"), [])
         self.assertEqual(fkp.invariants(centres.leave(new, CAT), CAT, nets=self.flat.nets), [])
 
     def test_a_short_red_budget(self):

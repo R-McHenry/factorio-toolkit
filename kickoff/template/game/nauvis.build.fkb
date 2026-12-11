@@ -35,4 +35,4 @@ stop_on         by-hand                   # or a paste that would replace, remov
                                           # (out/diff.txt lists each one: adopt it into the design, or fk build --yes)
 
 later:                                    # off the critical path: after the paste, reports only, never stops the build
-report_rates                              # again, routed: the lanes and inserters as laid (too-thin)
+report_rates                              # again, routed: the lanes and inserters as laid (a prediction: its notes say where one runs full)
