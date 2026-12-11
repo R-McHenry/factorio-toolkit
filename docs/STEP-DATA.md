@@ -218,6 +218,10 @@ How it grades:
   no machine in it: a machine's output is not scaled by what it is fed. A port is an end of the net
   on each of its sides, placed on that net's own belt at the edge. Nets that share an end are run
   in separate passes (a greedy colouring of the nets).
+- A consumer on two lanes (a port, a bus's belt) takes its figure at one sink both lanes hand
+  to, so its lanes together draw at most the figure and the ports after it on the belt get their
+  share (A4, C5). The sizing of `hands` and `tier` (`table_required`) still asks the whole
+  figure of each lane, the larger requirement their layouts are laid to.
 - A4: where one side's figures sum to more than the net's total (P1 has no split), each end of that
   side is run alone against the whole other side (`why == "alone"`); the total is read from the
   run with every end on. A driver is not asked to show more than its net takes.

@@ -501,6 +501,50 @@ class PortLanes(unittest.TestCase):
         self.assertFalse(row.met)
 
 
+class TwoLanePortsShareTheBelt(unittest.TestCase):
+    """SPEC A4, C5: a consumer on two lanes (a port's belt) takes its figure across both lanes
+    together, at one sink both lanes hand to, so the ports after it on the belt get their
+    share. chain-grnchain's ore net feeds three furnace columns' two-lane ports, 25.57/s in all:
+    with each lane taking the whole figure the first port drew 12.78/s of its 7.14/s and the
+    net read 19.92/s, no node of it full."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import corpus as C
+        from fkcore import centres, lanes as lanesmod
+        e = next(x for x in C.entries() if x.name == "chain-grnchain")
+        lay = fkp.load(e.path("layout.fkp"))
+        cls.flat = C.elaborate(e, CAT, layout=lay)
+        cls.table = steps.asks(cls.flat, CAT)
+        cls.force = steps.Force(*C.force_hands(e))
+        cls.judged = steps.judge(cls.flat, lay, CAT, cls.table, force=cls.force)
+        clay = centres.enter(lay, CAT)
+        cls.lg = lanesmod.build(clay, CAT, hand=cls.force.hand, bulk_hand=cls.force.bulk_hand)
+        cls.nodes = steps._end_nodes(cls.flat, clay, CAT, cls.lg, cls.table)
+        cls.rows = [r for r in cls.table.of("grnchain/fe") if r.rate is not None]
+
+    def test_the_net_carries_its_total_and_each_port_its_figure(self):
+        fe = self.judged.nets["grnchain/fe"]
+        self.assertEqual(fe.status, "complete", fe.why)
+        self.assertAlmostEqual(fe.got, fe.asked, places=3)
+        for r in self.judged.of("grnchain/fe"):
+            self.assertTrue(r.met, r)
+
+    def test_a_ports_lanes_together_draw_at_most_its_figure(self):
+        port = next(r for r in self.rows if r.end == "grnchain/fe1/0/ore_in")
+        k = (port.net, port.end, port.role, port.item)
+        self.assertEqual(len(self.nodes[k]), 2)
+        _got, res = steps._ask_run(self.lg, self.nodes, self.rows)
+        took = sum(t.get(port.item, 0.0) for n, t in res.delivered.items()
+                   if n[0].startswith(steps._JOINT) and port.end in n[0])
+        self.assertLessEqual(took, port.rate + 1e-6)
+        # each lane at the whole figure: the first port soaks up the surplus
+        _got, res = steps._ask_run(self.lg, self.nodes, self.rows, joint=False)
+        took = sum(res.delivered.get(n, {}).get(port.item, 0.0) for n in self.nodes[k])
+        self.assertGreater(took, port.rate * 1.5)
+
+
 class MixedLanes(unittest.TestCase):
     """SPEC J1, J5: a lane graded on what the lane trace puts on it, never on the net= labels.
     The two paired cells of test_paired_drivers as f5656f8 laid them (a held or hand-laid route

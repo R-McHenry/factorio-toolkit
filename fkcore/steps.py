@@ -1831,7 +1831,7 @@ def _port_lanes(lg, nodes, live):
     if not asked:
         return {}
     rows = [r for r in live if not (r.kind == "port" and r.end in crossing)]
-    _got, res = _ask_run(lg, nodes, rows)
+    _got, res = _ask_run(lg, nodes, rows, joint=False)
     out = {}
     for r in asked:
         k = (r.net, r.end, r.role, r.item)
@@ -1842,17 +1842,48 @@ def _port_lanes(lg, nodes, live):
     return out
 
 
-def _ask_run(lg, nodes, rows, lanes=None):
+#: the key of the sink ``_ask_run`` adds for a consumer row on more than one lane node
+_JOINT = "~ask"
+
+
+def _joint_graph(lg, joints):
+    """``lg`` with one sink node per consumer row of ``joints`` ({row key: [lane node]}): a
+    machine node each of the row's lanes hands to (a ``pickup`` edge, served before the belt
+    runs on, as a demand on the lane is). The graph ``lg`` is not changed; the copy shares its
+    nodes and edges. -> (graph, {row key: sink node})."""
+    g = lanesmod.LaneGraph(dict(lg.nodes), {v: list(es) for v, es in lg.out.items()},
+                           {v: list(es) for v, es in lg.inn.items()}, lg.graph, lg.problems,
+                           lg.closed)
+    sinks = {}
+    for k, at in joints.items():
+        sid = ("/".join((_JOINT,) + tuple(str(p) for p in k)), "")
+        g.nodes[sid] = lanesmod.Node(sid, "machine", sid[0], "", float("inf"))
+        for nid in at:
+            g.add(nid, sid, "pickup")
+        sinks[k] = sid
+    return g, sinks
+
+
+def _ask_run(lg, nodes, rows, lanes=None, joint=True):
     """The lane graph solved with ``rows`` of an ask table at their figures -> ({row key: what
-    the end carries}, the ``throughput.Result``). ``lanes``: ``_port_lanes``."""
-    supply, demand = {}, {}
+    the end carries}, the ``throughput.Result``). ``lanes``: ``_port_lanes``.
+
+    A driver offers its figure over its lanes as the belts before it carry it
+    (``_port_lanes``), else in equal parts. A consumer takes its figure: on one node there; on
+    two lanes (a port, a bus's belt) at one sink both lanes hand to (``_joint_graph``), so the
+    lanes together draw at most the figure (SPEC A4, C5: a two-lane port that drew its figure on
+    each lane took twice its share of what passes, and the ports after it on the belt went
+    short). The Result's ``delivered`` holds such a row at its sink. ``joint`` False: each
+    lane of such a row takes the whole figure, as the sizing of ``hands`` and ``tier`` reads
+    it (``_table_required``; a larger requirement, which their layouts are laid to)."""
+    supply, demand, joints = {}, {}, {}
     for r in rows:
         k = (r.net, r.end, r.role, r.item)
         at = nodes[k]
+        if joint and r.role != "driver" and len(at) > 1:
+            joints[k] = at
+            continue
         tab = supply if r.role == "driver" else demand
-        # a port offers its figure over its lanes as the belts before it carry it
-        # (``_port_lanes``), else in equal parts, and takes up to its figure on either (what
-        # it takes is capped at the figure below)
         share = (lanes or {}).get(k) if r.role == "driver" else None
         for nid in at:
             part = r.rate if r.role != "driver" else (
@@ -1861,16 +1892,22 @@ def _ask_run(lg, nodes, rows, lanes=None):
                 continue
             t = tab.setdefault(nid, {})
             t[r.item] = t.get(r.item, 0.0) + part
-    res = tp.solve(lg, supply=supply, demand=demand, machines={})
+    g, sinks = _joint_graph(lg, joints) if joints else (lg, {})
+    for k, sid in sinks.items():
+        t = demand.setdefault(sid, {})
+        rate = next(r.rate for r in rows if (r.net, r.end, r.role, r.item) == k)
+        t[k[3]] = t.get(k[3], 0.0) + rate
+    res = tp.solve(g, supply=supply, demand=demand, machines={})
     got = {}
     for r in rows:
+        k = (r.net, r.end, r.role, r.item)
         t = res.supplied if r.role == "driver" else res.delivered
-        at = nodes[(r.net, r.end, r.role, r.item)]
+        at = [sinks[k]] if k in sinks else nodes[k]
         v = sum(t.get(n, {}).get(r.item, 0.0) for n in at)
         if r.role == "driver":
             # a net of one tile: what its consumer takes there never leaves the tile
             v += sum(res.delivered.get(n, {}).get(r.item, 0.0) for n in at if n in demand)
-        got[(r.net, r.end, r.role, r.item)] = min(v, r.rate)
+        got[k] = min(v, r.rate)
     return got, res
 
 
@@ -1936,7 +1973,7 @@ def _table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
     runs += [rows for rows, _tested in apart]
     first, need, edge = None, {}, {}
     for rows in runs or [[]]:
-        _got, res = _ask_run(lg, nodes, rows, lanes)
+        _got, res = _ask_run(lg, nodes, rows, lanes, joint=False)
         first = first or res
         for into, src in ((need, res.required), (edge, res.required_edge or {})):
             for nid, items in src.items():
