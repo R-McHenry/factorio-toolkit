@@ -4,8 +4,8 @@
 
 - `SPEC.md` is the one spec (12-10).
 - `WORK-PLAN.md` is the plan: the rework's boundary, keep or throw, and the order. Steps 1 to 7
-  (the geometry change) are on branch `cells-record`, not on `main`.
-- **The geometry on cells (12-10 to 12-11), on `cells-record`.** An entity is an origin cell and
+  (the geometry change) are on `main`.
+- **The geometry on cells (12-10 to 12-11).** An entity is an origin cell and
   a direction in its layout's node (`fkp.Entity.piece`); `.fkp` text is `fkp 2` and `fkp 1` is
   refused, as are own, placements, terrain and net files in the old form. The router side
   holds game centres and open-sided boxes behind `fkcore\centres.py`; the cell side reaches it
