@@ -49,7 +49,7 @@ class Case(unittest.TestCase):
 
     def build(self, d, runner=scriptmod.run_fkb):
         code, _ctx = runner(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
-                            echo=lambda _line: None, to="route")
+                            echo=lambda _line: None, to="route", resume=False)
         self.assertEqual(code, 0)
         with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
             return fh.read()

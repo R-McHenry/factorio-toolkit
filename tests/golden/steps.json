@@ -1842,7 +1842,10 @@
     "files": {
      "mixed-patch.fkp": "118a4d261ce8905d"
     },
-    "verdicts": []
+    "verdicts": [
+     "mixed-patch: verdict: short (1 nets: 1 not routed, 0 design-bound, 0 limited by setting, 0 unresolved)",
+     "verdict: short (1 nets: 1 not routed, 0 design-bound, 0 limited by setting, 0 unresolved)"
+    ]
    },
    "fresh": {
     "code": 0,
@@ -1852,7 +1855,10 @@
     "files": {
      "mixed-patch.fkp": "118a4d261ce8905d"
     },
-    "verdicts": []
+    "verdicts": [
+     "mixed-patch: verdict: short (1 nets: 1 not routed, 0 design-bound, 0 limited by setting, 0 unresolved)",
+     "verdict: short (1 nets: 1 not routed, 0 design-bound, 0 limited by setting, 0 unresolved)"
+    ]
    },
    "second": {
     "code": 0,
@@ -1862,7 +1868,10 @@
     "files": {
      "mixed-patch.fkp": "118a4d261ce8905d"
     },
-    "verdicts": []
+    "verdicts": [
+     "mixed-patch: verdict: short (1 nets: 1 not routed, 0 design-bound, 0 limited by setting, 0 unresolved)",
+     "verdict: short (1 nets: 1 not routed, 0 design-bound, 0 limited by setting, 0 unresolved)"
+    ]
    }
   },
   "example:ore-patch": {
@@ -1874,7 +1883,10 @@
     "files": {
      "ore-patch.fkp": "9bd76f0bc07112e8"
     },
-    "verdicts": []
+    "verdicts": [
+     "ore-patch: verdict: short (1 nets: 1 not routed, 0 design-bound, 0 limited by setting, 0 unresolved)",
+     "verdict: short (1 nets: 1 not routed, 0 design-bound, 0 limited by setting, 0 unresolved)"
+    ]
    },
    "fresh": {
     "code": 0,
@@ -1884,7 +1896,10 @@
     "files": {
      "ore-patch.fkp": "9bd76f0bc07112e8"
     },
-    "verdicts": []
+    "verdicts": [
+     "ore-patch: verdict: short (1 nets: 1 not routed, 0 design-bound, 0 limited by setting, 0 unresolved)",
+     "verdict: short (1 nets: 1 not routed, 0 design-bound, 0 limited by setting, 0 unresolved)"
+    ]
    },
    "second": {
     "code": 0,
@@ -1894,7 +1909,10 @@
     "files": {
      "ore-patch.fkp": "9bd76f0bc07112e8"
     },
-    "verdicts": []
+    "verdicts": [
+     "ore-patch: verdict: short (1 nets: 1 not routed, 0 design-bound, 0 limited by setting, 0 unresolved)",
+     "verdict: short (1 nets: 1 not routed, 0 design-bound, 0 limited by setting, 0 unresolved)"
+    ]
    }
   },
   "example:plastic-cell": {
@@ -2523,7 +2541,12 @@
      "nauvis.fkp": "8aea40557bf48859",
      "plant.fkp": "abdea2fae4629cd1"
     },
-    "verdicts": []
+    "verdicts": [
+     "plant: verdict: complete (0 nets: every net connected, nothing leaking, every ask met)",
+     "boot: verdict: complete (3 nets: every net connected, nothing leaking, every ask met)",
+     "main: verdict: short (12 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
+     "verdict: short (15 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
+    ]
    },
    "fresh": {
     "code": 0,
@@ -2539,7 +2562,12 @@
      "nauvis.fkp": "8aea40557bf48859",
      "plant.fkp": "abdea2fae4629cd1"
     },
-    "verdicts": []
+    "verdicts": [
+     "plant: verdict: complete (0 nets: every net connected, nothing leaking, every ask met)",
+     "boot: verdict: complete (3 nets: every net connected, nothing leaking, every ask met)",
+     "main: verdict: short (12 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
+     "verdict: short (15 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
+    ]
    },
    "second": {
     "code": 0,
@@ -2555,7 +2583,12 @@
      "nauvis.fkp": "8aea40557bf48859",
      "plant.fkp": "abdea2fae4629cd1"
     },
-    "verdicts": []
+    "verdicts": [
+     "plant: verdict: complete (0 nets: every net connected, nothing leaking, every ask met)",
+     "boot: verdict: complete (3 nets: every net connected, nothing leaking, every ask met)",
+     "main: verdict: short (12 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
+     "verdict: short (15 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
+    ]
    }
   }
  },

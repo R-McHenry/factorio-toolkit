@@ -61,11 +61,9 @@ class Line:
 
 
 def parse(text, path="<fkb>") -> list:
-    """The script's lines. 3.0 (Rory, 2026-11-01: "a section for non critical path stuff that
-    wont block a paste, like the more expensive rate report"): the steps after a `later:` line run
-    once the rest has run, the paste too; what they find is reported and never stops the build,
-    and one that fails says so in its report. They only read the layout, so a layout step there
-    is a script error."""
+    """The script's lines. The steps after a ``later:`` line run once the rest has run; what
+    they find is reported and never stops the build, and one that fails says so in its report.
+    They only read the layout, so a layout step there is a script error."""
     out, later = [], False
     for n, raw in enumerate(text.splitlines(), 1):
         line = raw.split("#", 1)[0].strip()

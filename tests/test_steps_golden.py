@@ -1,16 +1,13 @@
-"""The build writes what it wrote before fkcore.steps (tools/steps_golden.py): for a sample of
-the cases of tools/build_cases.py, each built three times (normal, normal on its history, fresh),
-every ``.fkp`` byte for byte and every step report are the ones recorded in
-``tests/golden/steps.json`` on main 971f768, before ``fkcore.flow``'s step wrappers became
-printers of what the step functions return.
+"""A build writes what the golden file holds (tools/steps_golden.py): for a sample of the
+cases of tools/build_cases.py, each built three times (normal, normal on its history, fresh),
+every ``.fkp`` byte for byte and the verdict line are the ones in ``tests/golden/steps.json``.
 
-The whole set (54 cases, ~30 s on 6 processes) is ``python tools/steps_golden.py check``; here a
-sample chosen to fit ~10 s: the smallest example, sealed modules with a compile store, a bus, a
-fluid design, a terrain build, two bench jobs, and ``games/nauvis`` (three plots, committed
-layouts, a pole bridge). ``FK_GOLDEN=all`` runs every case.
+The whole set is ``python tools/steps_golden.py check``; here a sample chosen to fit ~10 s: the
+smallest example, sealed modules with a compile store, a bus, a fluid design, a terrain build,
+two bench jobs, and ``games/nauvis`` (three plots, committed layouts, a pole bridge).
+``FK_GOLDEN=all`` runs every case.
 
-(One case was taken again since: example compact's second build, when the cover's lost pole
-was mended, 12-07.) The golden file holds this tree's routes: a change that moves a belt on purpose takes it again
+The golden file holds this tree's routes: a change that moves a belt on purpose takes it again
 (``python tools/steps_golden.py snapshot tests/golden/steps.json``)."""
 import importlib.util
 import os
