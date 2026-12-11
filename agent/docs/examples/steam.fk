@@ -2,7 +2,7 @@
 # coal, four steam engines; the router lays the water and steam as pipes and the coal as a belt
 # with an inserter into each boiler. Place the plot so the pump stands on the shore with water
 # west of it (rot 3 faces west). Coal by belt from drills works the same way.
-# Run:  fk check steam.fk    fk rates steam.fk    fk build --to report_checks
+# Run:  fk check steam.fk    fk rates steam.fk    fk build
 # Expect: `check steam: 8 machines, 3 nets, 0 check lines`; the boilers at full speed (`steam
 # 3600.00` a minute each), the pump at 10%; no check line at all: `steam: 3 poles, on a grid with
 # generation` (out\floorplan.txt).

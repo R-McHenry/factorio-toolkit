@@ -25,10 +25,10 @@ Read what your task needs.
 ## How building works here
 
 A factory is a short file, `game\NAME.fk`: rows of machines and the nets that say which machines
-feed which. `fk build` lays it out, routes the belts, adds the poles, pastes it in one go, and the
+feed which. `fk build` lays it out, routes the belts and adds the poles, `fk apply` pastes it, and the
 robots build it from the network's stock; `fk look` shows how it turned out. A build replaces
 whatever is in the way and takes up what it built before that the design no longer has; what it
-replaces that someone placed by hand, it lists (`by-hand`), and the lead hears it too. Builds go one
+replaces that someone placed by hand, `fk apply` lists (`by-hand`), and the lead hears it too. Builds go one
 at a time in this folder: a second `fk build` waits for the first.
 
 The game's rules are in `docs\FAIR-PLAY.md`. Grow helpers in `helpers\` as reusable features
@@ -42,11 +42,11 @@ out by hand:
 - the design says one thing and the world another → `fk look X0,Y0,X1,Y1`: look small and often
 - a ghost that stays → `fk look` says `ghost SHORT` (the network has none of that item: make it) or
   `ghost needs-research` (its recipe needs research: `fk tech ITEM` says which)
-- can the network afford the next piece → `fk build` says it before it pastes
-  (`out\report_bom.txt`); `fk build --to diff` is a dry run that writes nothing
+- can the network afford the next piece → `fk diff --stock` says it before `fk apply` pastes
+  (`out\report_bom.txt`); `fk diff` is a dry run that writes nothing
 - how many machines, furnaces and drills a size takes → `fk plan ITEM 1/s`, or
   `fk plan chemical-science-pack --machines 15`; in a factory, `n=auto` on a row lets the build
-  count it (`fk build --to size` shows the counts)
+  count it (`fk build` shows the counts)
 - a machine is not running → `fk look` around it; `fk measure X0,Y0,X1,Y1` for what it really makes
 - old items left on a rebuilt belt, in an inserter's hand, or in a crafter or its chest after a
   recipe switch → `fk fresh X0,Y0,X1,Y1` takes those up, and the next `fk build` lays them fresh

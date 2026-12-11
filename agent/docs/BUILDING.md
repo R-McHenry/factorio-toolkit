@@ -82,7 +82,7 @@ with the starter base still running beside it until the new one carries the load
   file, or one sealed module) in its frame, and its time grows with the nets and the frame
   together, never with the base. `fk check` says `flat` for a level past 60 nets; the build's
   `level` lines in `out\route.txt` give every level that searched, its nets, seconds and frame,
-  the one with the most nets first, and one past 60 s is `flat` in the report (`stop_on flat` holds the paste on it).
+  the one with the most nets first, and one past 60 s is `flat` in the report (`stop_on flat` stops the build on it).
   The megabelt's flower had ten levels of 62 to 118 nets and took 35 minutes a build while every
   report read "all connected"; a module whose own level routes that many is not yet a module of
   modules. Read the `level` lines before you look at anything else in a slow build.
@@ -97,8 +97,8 @@ with the starter base still running beside it until the new one carries the load
 - **Leave room for the next size.** Frame each line for its next doubling (a Stack's `built=K`)
   without moving its ports, so growing it re-routes nothing outside.
 - **Paste one region at a time.** Change a module, build, look, then the next one.
-- **Read the verdict on paper.** `fk build --to report_checks` runs the `judge` step:
-  `out\judge.txt` grades every route against what its ends are owed (`out\asks.txt`) and says
+- **Read the verdict on paper.** `fk build` runs the `judge` step:
+  `out\judge.txt` grades every route against what its connections are owed (`out\asks.txt`) and says
   `complete` or `short`, with a reason for each short net. A short net found there costs no
   game time; the same net found by `fk measure` after the paste costs the robots' work.
 - **A hand-built area becomes a module** by drawing its frame: `fk walk X,Y --frame
@@ -119,7 +119,8 @@ with the starter base still running beside it until the new one carries the load
   so a stacked fluid cell runs its pipe straight through, past the plant.
 - **A column of fluid cells is a sealed unit like any other:** each refinery, cracking or
   lubricant column routes once, and every twin takes the first one's pipes.
-- A sealed module's inside routes once: the build (or `fk compile MODULE`) stores it in the one
+- A sealed module's inside routes once: the build (or `fk compile MODULE`, a build with `route
+  --compile MODULE`) stores it in the one
   compile store, and every later build, copy or move lays the stored inside, a lab build's
   included (TOOLKIT.md, "Sealed modules compile once").
   `--with "route --area ..."` reworks one region and leaves the rest standing.

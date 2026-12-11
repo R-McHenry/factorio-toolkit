@@ -23,8 +23,8 @@ class LadderScriptTest(unittest.TestCase):
                       newline="\n") as fh:
                 fh.write("surface nauvis\nterrain none\n"
                          "place belt-switch = belt-switch origin 0,0 rot 0 size 64x70\n")
-            p = subprocess.run([sys.executable, "-m", "fkcore", "build", "build-ladder.py",
-                                "--no-game"], cwd=d, env=dict(os.environ, PYTHONPATH=ROOT),
+            p = subprocess.run([sys.executable, "-m", "fkcore", "build", "build-ladder.py"],
+                                cwd=d, env=dict(os.environ, PYTHONPATH=ROOT),
                                capture_output=True, text=True, timeout=300)
             out = p.stdout + p.stderr
             self.assertEqual(p.returncode, 0, out[-3000:])

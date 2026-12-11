@@ -37,7 +37,7 @@ net gear:      gears -> box
 ```
 fk check gears.fk
 fk rates gears.fk
-fk build --to report_checks
+fk build
 ```
 
 ```
@@ -85,7 +85,7 @@ net packs: red -> lab1
 
 ```
 fk check beltless.fk
-fk build --to report_checks
+fk build
 ```
 
 ```
@@ -215,7 +215,7 @@ place mixed-patch = mixed-patch origin 0,40 rot 0 size 60x40
 ```
 
 ```
-fk build --to place
+fk build
 ```
 
 `out\size.txt`:
@@ -288,7 +288,7 @@ lanes ore_ | fuel
 
 ```
 fk check shared-belt.fk
-fk build --to report_checks
+fk build
 ```
 
 ```
@@ -373,7 +373,7 @@ red: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 88 entities, 84 edges, 0 
 ```
 
 `docs\examples\sized.fk`, plot 42x32, is the same file with `n=auto` on every row,
-`LabRow<n=auto, rate=6/min>` and `assert red.rate >= 60/min`. `fk build --to size` writes
+`LabRow<n=auto, rate=6/min>` and `assert red.rate >= 60/min`. `fk build` writes
 `out\size.txt`:
 
 ```
@@ -456,7 +456,7 @@ net plastic: line.p_out -> box
 ```
 fk check plastic-cell.fk
 fk rates plastic-cell.fk
-fk build --to report_checks
+fk build
 ```
 
 ```
@@ -570,7 +570,7 @@ layout shape Mod: 2 instances, 2 placed now, 0 kept, 0 fixed; 2 nets; frame 24x2
   estimated belts 21 -> 18 over 2 nets; every net reaches its consumers; 1 hot tiles: 0,4 x2; 3 sweeps
 ```
 
-`fk build --to report_checks` routes the module alone in its frame as always (chapter 11), and
+`fk build` routes the module alone in its frame as always (chapter 11), and
 then records what it actually covers, its **hull**: its machines and belts, one tile around them,
 clipped to the frame. `out\route.txt`'s compile lines end with:
 
@@ -622,7 +622,7 @@ s = Side @(10, 16)
 net gears: m.g_out -> s.i
 ```
 
-and `--overlap m+s` to the build script's `place` line, and `fk build --to report_checks` again.
+and `--overlap m+s` to the build script's `place` line, and `fk build` again.
 `s` stands inside `m`'s polygon, and `gears` runs from `m`'s east port down and across the
 polygon's free rows to `s`'s north port; there is no `crosses-frame`, because the frame the build
 reads for `m` is now its hull. Two declared frames that share tiles are an `overlap` warning
@@ -778,7 +778,7 @@ net each plates: cols[*].pl -> box
 (`Boxes` is a sealed module of four provider chests with an `in` port each; the file has it.)
 
 ```
-fk build --to report_checks
+fk build
 fk look --design --zoom 4
 ```
 
@@ -944,7 +944,7 @@ hub's flags on a universe channel, green for what the hub holds and red for what
 
 ```
 fk check belt-switch.fk
-fk build --to report_checks
+fk build
 ```
 
 ```
@@ -1041,8 +1041,7 @@ layout layout: 11 instances, 11 placed now, 0 kept, 0 fixed; 8 nets; frame 34x44
 
 One source line per instance it placed, in the file's own syntax, ready to paste; `--write` puts
 them into the file by each instance's line (an existing hint is replaced, a trailing comment kept),
-and prints `wrote 11 hints into layout.fk`. Then the file builds like any other: `fk build --to
-report_checks` gives `layout: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 65 entities, 62 edges, 1 underground pairs`, 52 belt pieces where the hand layout of mall.fk takes 132. The
+and prints `wrote 11 hints into layout.fk`. Then the file builds like any other: `fk build` gives `layout: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 65 entities, 62 edges, 1 underground pairs`, 52 belt pieces where the hand layout of mall.fk takes 132. The
 `--plot` is the frame the instances stay inside (the surface file's plot when one is beside the
 file); `--all` moves the placed instances too; `--sweeps N` caps the search (default 150; this
 file stops on its own after 13).
@@ -1069,7 +1068,7 @@ round starts from it. `fk layout layout.fk --from out --write` reads the last bu
 count stands for the relaxed `before`, and the build leaves the tiles its
 nets fought over in `out\design\layout\pressure.json`, which seeds the price field. The loop is by
 hand, each tool consuming the one before: round 1 is `fk layout layout.fk --write` (`estimated
-belts 62 -> 4 over 8 nets`) and `fk build --to report_checks` (15 belt pieces of the nets' own;
+belts 62 -> 4 over 8 nets`) and `fk build` (15 belt pieces of the nets' own;
 the AsmRow lays its own belt besides); round 2:
 
 ```
@@ -1131,7 +1130,7 @@ out of every placed frame, as the router does, crosses the two modules' own cell
 pays a tile per tile inside a third's. A declared frame is the module's claim inside its cell;
 the cell is the frame with room round it, so two neighbours' cells meet. The sweep refines its
 step (32 down to 1 tile) when nothing moves or the estimate has not fallen for five sweeps, and
-stops at the finest. `--write` puts the hints in, and `fk build --to report_checks` gives
+stops at the finest. `--write` puts the hints in, and `fk build` gives
 `territory: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 22 entities, 17 edges, 0 underground pairs` (30 entities and 25 edges in wave 1, when the two frames stood apart).
 
 **On a surface.** The same command on the top level of a surface's design, `fk layout
@@ -1203,8 +1202,8 @@ leave no room for the margin. Without a module it squeezes every sealed module o
 modules (a river's columns, the core's stacks; not a mine on ore or an oil field on its wells).
 `--world` then takes the squeezed modules' `@(x, y)` off the top level and lets the territory
 placer (`fk layout FILE --write`) place them again round what is pinned. `--build FKB --loop N`
-is the whole loop on paper: squeeze, build each squeezed module alone (its own plot, `fk build
---to write_layout` in `compact\alone-rN\<module>`), place, `fk build FKB --to write_layout`, read
+is the whole loop on paper: squeeze, build each squeezed module alone (its own plot, `fk build`
+in `compact\alone-rN\<module>`), place, `fk build FKB`, read
 `report_checks` and the layout, round after round, loose to tight (the first round a tile looser
 in gap and margin, then the margin a tile tighter each round, the pull doubling). A module that
 leaves a net unrouted alone, or on its own level in the world (the route's `level` lines), goes
@@ -1246,7 +1245,7 @@ net g: green -> field.g_in
 
 ```
 fk check power-shed.fk
-fk build --to report_checks
+fk build
 ```
 
 ```
@@ -1362,7 +1361,7 @@ coal requester, a provider chest on each output).
 
 ```
 fk check red-chain.fk
-fk build --to report_checks
+fk build
 fk status
 ```
 
@@ -1464,7 +1463,7 @@ port in line with the column it feeds (blue6.fk below prints four).
 **`flat`: the hierarchy measured.** `fk check` says `flat module NAME: N nets route at one level
 (the limit is 60)` for a level that routes more than 60 nets at once, and the route step says the
 same of a level that searched more than 60 nets or took more than 60 s (`level ...; flat: over 60
-nets or 60 s`, and the check `flat` in the report, which `stop_on flat` holds the paste on). The
+nets or 60 s`, and the check `flat` in the report, which `stop_on flat` stops the build on). The
 megabelt's flower (11-09) had ten levels of 62 to 118 nets and took 35 minutes a build while
 every report read "all connected"; this chapter's `RedMod` routes 35 nets of its own, 9 of them
 searched, in under 3 s. `ports-touch port X: @(3, 9, s) (water) and Y @(4, 9, s) (petroleum-gas) stand on
@@ -1504,7 +1503,7 @@ cubus = Bus<belts=1, item=copper-plate>(kl: cu.plate, cc: circ.copper, sc2: sci.
 
 ```
 fk check busbase.fk
-fk build --to report_checks
+fk build
 fk contract busbase.fk
 ```
 
@@ -1649,7 +1648,7 @@ the machine names (`"names": {"asm1": 0}`): `std.asm1` is a net end like any mac
 
 ```
 fk check mate.fk
-fk build --to report_checks
+fk build
 ```
 
 ```
@@ -1668,9 +1667,9 @@ mate: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 13 entities, 8 edges, 0 
 
 **The idea.** A **placement** is one paste: which module (or file) stands where. The registry is
 `out\placements\<surface>.json`, one record per paste (id, module, artifact, origin, rotation,
-area, tick, source), written by every `fk build` apply, every build alone and every `fk paste`; a
+area, tick, source), written by every `fk apply`, every build alone and every `fk paste`; a
 rebuild of the same id replaces its record. `fk placements` lists it (`placement ID: MODULE at
-X,Y, area X0,Y0,X1,Y1, N entities, store:KEY (build, tick T)`). A build pastes only onto tiles
+X,Y, area X0,Y0,X1,Y1, N entities, store:KEY (build, tick T)`). A paste goes only onto tiles
 it can explain. A world entity on a design entity's tiles that the toolkit did not paste there is
 **foreign**: named with its owner, it holds that row, and the apply pastes the rest. Mating is not
 foreign: an entity standing with the same name, position and direction as the design's is `ok`.
@@ -1768,7 +1767,7 @@ keep-out "box:5,8,9,11"
 ```
 
 ```
-fk build --to report_checks
+fk build
 ```
 
 ```
@@ -1855,7 +1854,7 @@ module BioLoop<recipe, items, out, amount> size 7x3 {
 
 ```
 fk check gleba-flux.fk
-fk build --to report_checks
+fk build
 ```
 
 ```

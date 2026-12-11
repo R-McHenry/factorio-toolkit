@@ -30,7 +30,7 @@ port's ``@(x, y, side)``, each member's ``@(x, y)`` hint, nothing else.
 
 **The loop with the build** (``fk compact FILE --build FKB --rounds N``): each round compacts
 every module named (or every sealed module at the top level with a frame of its own), re-places
-the world, builds on paper (``fk build FKB --to write_layout``), reads the result
+the world, builds on paper (``fk build FKB``), reads the result
 (``report_checks``: nets unrouted; the layout: entities, belts, poles, beacons, roboports, used
 tiles, the box round the modules) and keeps the round when every net routed. The rounds run loose
 to tight (``schedule``: the first a tile looser in gap and margin, then the margin a tile tighter

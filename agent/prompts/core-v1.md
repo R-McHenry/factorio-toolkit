@@ -78,10 +78,10 @@ out by hand:
 - the design says one thing and the world another → `fk look X0,Y0,X1,Y1`: look small and often
 - a ghost that stays → `fk look` says `ghost SHORT` (the network has none of that item: make it) or
   `ghost needs-research` (its recipe needs research: `fk tech ITEM` says which)
-- can you afford the next piece → `fk build` says it before it pastes (`out\report_bom.txt`)
+- can you afford the next piece → `fk diff --stock` says it before `fk apply` pastes (`out\report_bom.txt`)
 - how many machines, furnaces and drills the next size takes → `fk plan ITEM 1/s`, or
   `fk plan chemical-science-pack --machines 15`: every step of the recipe tree, down to the drills;
-  in a factory you write, `n=auto` on a row lets the build count it (`fk build --to size` shows
+  in a factory you write, `n=auto` on a row lets the build count it (`fk build` shows
   the counts and what each serves)
 - what to research → `fk research`, then `fk research TECH`
 - a machine is not running → `fk look` around it; `fk measure X0,Y0,X1,Y1` for what it really makes

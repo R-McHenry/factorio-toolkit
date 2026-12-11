@@ -62,9 +62,9 @@ Two labels per line below: what it means today, and the word I propose.
 | `SIZE` | an `n=auto` row cannot meet what is asked, or its net asks more than its belts carry | `size` |
 | `FIT` | a sized row runs past its plot or into another frame | `does-not-fit` |
 | `CAPACITY` | a machine runs short of a net's item as laid, with its lanes or inserters full | `too-thin` |
-| `TURNED` | belts or inserters stand under the right name facing another way; the build re-lays them | `re-laid` |
-| `RIP` | the build takes up a lot and the robots need minutes | `taken-up` |
-| `HAND` | the build replaces or removes something placed by hand | `by-hand` |
+| `TURNED` | belts or inserters stand under the right name facing another way; the paste re-lays them | `re-laid` |
+| `RIP` | the paste takes up a lot and the robots need minutes | `taken-up` |
+| `HAND` | the paste replaces or removes something placed by hand | `by-hand` |
 | `INVARIANT` | a structure is malformed (a tile owned twice, a plot outside its ground) | `malformed` |
 | `PORT` | a port is unused, misdirected or off its frame | `port` |
 | `SEAL` | a net crosses a sealed frame outside a port | `crosses-frame` |
@@ -104,11 +104,10 @@ Two labels per line below: what it means today, and the word I propose.
   (`ADVICE`, `stop_on`, `stage`'s filters, `_stops` in `upgrade_run`). About 90 literals.
 - `agent/docs`: the "The checks" glossary in `TOOLKIT.md`, plus every mention in `LANGUAGE.md`,
   `EXAMPLES.md`, `STRATEGY.md` and the three briefs (`LANES`, `CARRYOVER`, `GHOST SHORT`, ...).
-- Build scripts: `stop_on UNROUTED NO_SINK` becomes `stop_on no-route no-destination` in
-  `kickoff/template/game/nauvis.build.fkb`, and `upgrade_run._stops` learns the new words so it can
-  still patch an older run.
+- Build scripts: a `stop_on` line reads either word (`fkb.stop_code`: `stop_on UNROUTED NO_SINK`
+  is `stop_on no-route no-destination`), so an older run's script still stops where it did.
 - Tests: the codes asserted in `test_lanes_check`, `test_lanes_pairs`, `test_ports`, `test_apply`,
-  `test_look`, `test_flow` and friends, and `tests/data/elaboration-baseline.json` (its digest
+  `test_look`, `test_script` and friends, and `tests/data/elaboration-baseline.json` (its digest
   covers the check lines, so it is regenerated - 21 entries changed for `LANES` last time).
 - Pinned runs keep the old words: a run's toolkit is its own commit, so a live run keeps `MISSING`
   until it is upgraded. That is the one place the old voice stays, and it is the argument for doing

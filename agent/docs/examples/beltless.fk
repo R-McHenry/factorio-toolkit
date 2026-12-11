@@ -1,7 +1,7 @@
 # beltless.fk: a first cell with no belts at all. Plot 13x7. Shows: a machine one to three tiles
 # from the next gets one inserter and no belt (a fast one across a one-tile gap, a long-handed one
 # across two or three); request= on a chest.
-# Run:  fk check beltless.fk    fk build --to report_checks
+# Run:  fk check beltless.fk    fk build
 # Expect: two `no-rate` lines (the chests have no rate=); every net `1 inserter (direct
 # insertion)` in out\route.txt; 6 packs/min on paper, measured 6.00/min in the lab.
 fe   = Chest<requester, item=iron-plate, request=400>   @(0, 0)

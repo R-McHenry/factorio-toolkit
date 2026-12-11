@@ -1,7 +1,7 @@
 # beacon-cells.fk: beaconed lines, from the lab's processing-unit bay (pucells.fk, 11-07).
 # Shows: modules in every machine (prod2) and a beacon in every cell (speed2), both counted by
 # the rate model (2.1.33): a beacon reaches every machine whose box comes within 3 tiles of its own.
-# Run:  fk check beacon-cells.fk    fk rates beacon-cells.fk    fk build --to report_checks
+# Run:  fk check beacon-cells.fk    fk rates beacon-cells.fk    fk build
 # Expect: 0 check lines; a FurnB furnace makes 56.1 plates/min and a GreenB cell 134.8 circuits/min
 # (an unbeaconed assembling-machine-3 on prod2 would make 51.8); 29 nets connected.
 

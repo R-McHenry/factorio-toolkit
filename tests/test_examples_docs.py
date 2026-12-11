@@ -1,6 +1,6 @@
 """32-docs: the player docs are structured around examples (PLAN-DOCS, Rory 11-08), and tests keep
-them true. Every agent/docs/examples/*.fk builds on paper as a player's `fk build --to
-report_checks` does (the template's steps through report_checks, terrain none, the plot size the
+them true. Every agent/docs/examples/*.fk builds on paper as a player's `fk build` does up to
+report_checks (the template's steps through report_checks, terrain none, the plot size the
 chapter names), and the summary lines EXAMPLES.md (and START.md) quote for it are what the build
 prints; the chapter-7 library table lists exactly the cells of cells.fk; every `fk X` in START.md,
 EXAMPLES.md and TOOLKIT.md is a real command. The five-example test of 2.1 (test_examples_21) still

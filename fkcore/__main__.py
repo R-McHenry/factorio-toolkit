@@ -2710,6 +2710,8 @@ _GONE = {
     "--to": "fk build runs the whole script. A build that ends early is a script of its own: "
             "fk to-python writes the .fkb as a .py to cut; --to is not an option",
     "--confirm": "fk build pastes nothing: fk apply LAYOUT --confirm",
+    "--no-game": "fk build reads no game and pastes nothing: fk apply LAYOUT pastes what it "
+                 "wrote; --no-game is not an option",
     "--over-foreign": "fk build pastes nothing: fk apply LAYOUT --over-foreign",
     "--hold": "fk build pastes nothing: fk apply LAYOUT --hold",
     "step": "fk step is not a command: fk build SCRIPT runs the script, and takes every step "
@@ -2729,7 +2731,8 @@ def _build(a, cat):
     from . import background, script as scriptmod
     root = os.path.dirname(os.path.abspath(a.script))
     for flag, on in (("--from", a.frm), ("--to", a.to), ("--confirm", a.confirm),
-                     ("--over-foreign", a.over_foreign), ("--hold", a.hold)):
+                     ("--over-foreign", a.over_foreign), ("--hold", a.hold),
+                     ("--no-game", a.no_game)):
         if on:
             print(f"error: {_GONE[flag]}", file=sys.stderr)
             return 2

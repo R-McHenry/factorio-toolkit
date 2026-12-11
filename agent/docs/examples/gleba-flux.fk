@@ -3,7 +3,7 @@
 # Shows: a loop every cell reads whole on its own wire (read=hold-all); gates and makers that act
 # only while the loop is short of their item; a spoilage belt that every chamber puts its own
 # spoilage on (4.0.28), from a sink at the loop's head to a heating tower at its end.
-# Run:  fk check gleba-flux.fk    fk build --to report_checks
+# Run:  fk check gleba-flux.fk    fk build
 # Expect: `gleba-flux: 43 nets: 43 connected, 0 open, 0 unrouted`; in floorplan.txt a hold-all
 # reader and a gated hand or machine for every cell (`gated net gy/s: 1 carrier if=yumako<80`).
 # On the lab it ran with express belts (`tier maximize --allow yellow,red,blue --all`) and bulk

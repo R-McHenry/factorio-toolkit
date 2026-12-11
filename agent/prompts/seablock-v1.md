@@ -181,8 +181,8 @@ The build is a script of steps (`game\nauvis.build.fkb`), and each step is also 
   them, and the unrouted ones with their reasons. Routes are kept between builds, so a second
   build only lays what changed. `fk wait build` is the budgeted way to wait for its end when
   there's truly nothing else to do.
-- A build that would replace something changed in the game stops before the paste and lists
-  each one in `out\diff.txt`. Put the ones to keep into the design, then `fk build --yes`.
+- A paste that would replace something changed in the game stops before it pastes and lists
+  each one in `out\diff.txt`. Put the ones to keep into the design, then `fk apply --yes`.
 - `fk route NET` lays one net again. `fk route --try X,Y X,Y` asks how a belt would go.
   `fk seed NET 'splitter X,Y S'` pins a piece. `fk hold NET` freezes one.
 - A net that can't find its way goes through a piece from `game\routing.fk`.

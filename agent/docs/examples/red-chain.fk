@@ -1,8 +1,8 @@
 # red-chain.fk: red circuits from ore, one sealed module (the lab's redmod.fk, 11-07).
 # Shows: a sealed module with ports on its edges (ore and coal in on the south edge, petroleum
 # gas on a fluid port, two product belts out on the east edge), built of smaller sealed modules
-# and Stacks of beaconed cells. Its inside routes once and is stored (fk status, fk compile).
-# Run:  fk check red-chain.fk    fk rates red-chain.fk    fk build --to report_checks    fk status
+# and Stacks of beaconed cells. Its inside routes once and is stored (fk status; route --compile RedMod).
+# Run:  fk check red-chain.fk    fk rates red-chain.fk    fk build    fk status
 # Expect: 0 check lines; 8 nets outside the module, the module's own laid inside its 74x56 frame
 # and stored in out\compiled\RedMod\. Measured in the lab (11-07): about 6.9 red circuits/s from
 # the two output belts together.

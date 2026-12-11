@@ -1,7 +1,7 @@
 # red.fk: red science from plates the robots bring, into labs. Plot 30x30. Two input chests, a gear
 # row, a science row taking gears and copper on two belts, the labs at the end; every row's head
 # is at x = 8, so the router has columns 0..7. Shows: `assert INST.rate >= R`.
-# Run:  fk rates red.fk    fk build --to report_checks
+# Run:  fk rates red.fk    fk build
 # Expect: `PASS red.rate >= 9/min: 18.000/min`; `could-pair net copp and gear` (left as two belts
 # here); `red: 4 nets: 4 connected, 0 open, 0 unrouted`.
 iron   = Chest<requester, item=iron-plate, rate=1/s>   @(2, 2)

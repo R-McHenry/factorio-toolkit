@@ -1,6 +1,6 @@
 """2.1.3, the small fixes from the runs (review of 2026-10-31): read-terrain merges an area into
-the file, a stop_on word matches a check whether it is written with dashes or underscores, and
-the template stops on cannot-carry."""
+the file, and a stop_on word matches a check whether it is written with dashes or
+underscores."""
 import types
 import contextlib
 import io
@@ -107,12 +107,6 @@ class StopOnTest(unittest.TestCase):
         checks = [Check("cannot-carry", "net cu", "consumer mp takes no copper-plate")]
         self.assertEqual(scriptmod._stopping(self.ctx("cannot_carry"), checks), checks)
         self.assertEqual(scriptmod._stopping(self.ctx("cannot-carry"), checks), checks)
-
-    def test_the_template_stops_on_cannot_carry(self):
-        # 10-29 run: the pole maker on the copper-plate net was left off its route, unfed an hour
-        with open(TEMPLATE, encoding="utf-8") as fh:
-            lines = fkbmod.parse(fh.read(), TEMPLATE)
-        self.assertIn("cannot-carry", {a for ln in lines if ln.cmd == "stop_on" for a in ln.args})
 
 
 class CaptureTest(unittest.TestCase):

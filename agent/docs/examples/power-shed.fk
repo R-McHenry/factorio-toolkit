@@ -1,7 +1,7 @@
 # power-shed.fk: a lab field that sheds its load when the accumulators run low. Plot 200x200
 # (any). Shows: two power domains (`power main: cover all`, `power labs: cover field`), the
 # library's Hysteresis latch, a PowerSwitch gated on it, `copper` lines joining domains.
-# Run:  fk check power-shed.fk    fk build --to report_checks    (then read out\cover_power.txt)
+# Run:  fk check power-shed.fk    fk build    (then read out\cover_power.txt)
 # Expect: `check power-shed: 54 machines, 42 nets, 0 check lines`; `domain labs: cover power-labs
 # ... 4 poles`, `copper load: power-labs/p4 to sw/m0.right, 1 bridge pole added`; with the
 # template's roboport in main, `power-short ... want 220 kW ... 4 generators make 168 kW`. In

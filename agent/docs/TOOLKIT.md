@@ -33,15 +33,14 @@ The build and its steps:
 
 | command | example | chapter |
 |---|---|---|
-| `fk build [--to STEP] [--from STEP] [--with 'STEP OPTS'] [--reroute NET] [--fresh] [--confirm] [--yes] [--wait] [--stop]` | `fk build --to report_checks`: the build script in the background (`game\out\build.log`), design only up to that step; `fk build` pastes; `fk build --stop` asks the running build to stop | 1 |
-| `fk apply [--from STEP] [--to STEP] [--area X0,Y0,X1,Y1] [--plot NAME] [--yes]` | `fk build --to write_layout`, look at the layout, then `fk apply`: the build script's game lines alone (diff, live stock, apply and its `stop_on`) on the layout the last build wrote; it waits for a running build | 1 |
-| `fk script [--force]` | writes `game\<surface>.build.py`, the run's `.fkb` as a Python build script (`fkcore.script`): the same steps in `build(b)`, the game lines as `GAME`, the `stop_on` codes as `STOP_ON`. From then on `fk build` runs the `.py`: `build(b)` here, then its `GAME` lines in the game. It runs whole (no `--from`, `--to`, `--with`); `fk build --no-game` stops before the game. Delete the `.py` to go back to the `.fkb` | |
+| `fk build [--with 'STEP OPTS'] [--reroute NET] [--fresh] [--wait] [--stop]` | `fk build`: the build script in the background (`game\out\build.log`); it writes the layout and pastes nothing; `fk build --stop` asks the running build to stop | 1 |
+| `fk apply [--from STEP] [--to STEP] [--area X0,Y0,X1,Y1] [--plot NAME] [--yes]` | `fk build`, look at the layout, then `fk apply`: the paste of the layout the last build wrote (the build script's game lines, diff, live stock, apply and its `stop_on`, where it lists them; `--from`/`--to` pick among those); it waits for a running build | 1 |
+| `fk script [--force]` | writes `game\<surface>.build.py`, the run's `.fkb` as a Python build script (`fkcore.script`): the same steps in `build(b)`, the game lines as `GAME`, the `stop_on` codes as `STOP_ON`. From then on `fk build` runs the `.py`'s `build(b)` here, and `fk apply` its `GAME` lines in the game. It runs whole (no `--with`). Delete the `.py` to go back to the `.fkb` | |
 | `fk status [NET]` | `fk status`: the nets as the router left them, the unrouted with reasons, the compiled store, the log's last lines | 11 |
-| `fk route NET[,NET] [--with ...]` | `fk route coal`: lay those nets again now, every other route kept; nothing pasted. `fk route --try X,Y X,Y`: how a belt would go from tile A to B | 11 |
-| `fk place`, `fk report KIND` | `fk report checks`: one step of the script alone | |
+| `fk route NET[,NET] [--try X,Y X,Y] [--avoid FP] [--within FP]` | `fk route coal`: a build with those nets laid again (`fk build --reroute coal`), every other route kept. `fk route --try X,Y X,Y`: how a belt would go from tile A to B (`fk build --with 'route --try X,Y:X,Y'`) | 11 |
 | `fk hold NET`, `fk unhold NET`, `fk unroute NET` | `fk hold fe3p`: keep a net's route as it stands in every build; let it go; drop it | 11 |
 | `fk seed NET ['splitter X,Y S' ...]` | `fk seed iron1 'splitter 9,30.5 S'`: pin a piece of a net; the router lays the rest through it | 11 |
-| `fk compile MODULE` | `fk compile RedMod`: route a sealed module's inside once and store it | 11 |
+| `fk compile MODULE` | `fk compile RedMod`: route a sealed module's inside once and store it (`fk build --with 'route --compile RedMod'`) | 11 |
 | `fk wait 90s \| built AREA \| build \| 2m -- CMD` | `fk wait build`: the one way to wait, from a fixed budget (below) | 1 |
 
 Looking at the world:
@@ -116,14 +115,12 @@ once and writes one line per step to `game\out\build.log` (its last line `fk bui
 N`), and one line per step and per net the router reaches to `game\out\build.progress`. `fk
 status` says where the build is, and `fk build --stop` asks it to stop: it does before its next
 step, or its next net in the route step (exit 3), and the nets routed until then are kept for the
-next build. The build itself reads no game: every step but `diff`, `apply` and the live
-`report_bom` runs first and writes the layout, and those three then run on the written layout,
-in the script's order. One build at a time in a run: a second waits for the first. Each step writes
-`game\out\<step>.txt`; the ones to read are `report_checks.txt`, `route.txt`, `size.txt`,
-`cover_power.txt`, `diff.txt`, `report_bom.txt` and `apply.txt`. `fk build --to report_checks` is
-design only (START.md walks it); `fk build --to diff` is a dry run against the world, nothing
-written; `fk build --from route --to report_checks` runs part of it (`report_rates:2` names the
-second `report_rates`), from the layout the last build left unless a source changed since.
+next build. The build reads no game and pastes nothing: it writes the layout, and `fk apply`
+pastes it (`fk diff` compares it with what stands first). A build runs from the first step whose
+inputs changed: every step before it is taken from the saved ones (`game\out\steps`). One build
+at a time in a run: a second waits for the first. Each step writes `game\out\<step>.txt`; the
+ones to read are `report_checks.txt`, `route.txt`, `size.txt` and `cover_power.txt`, and after
+`fk apply` `diff.txt`, `report_bom.txt` and `apply.txt`. START.md walks a build.
 `out\timings.txt` gives each step's time.
 
 **A build changes only what changed in the source.** Unchanged rows and routes stay, a net is
@@ -144,14 +141,14 @@ before you trust it. `--with 'STEP OPTS'`
 adds options to a step for one build without editing the script (`--with 'cover power --fresh'`,
 `--with 'route --effort high'`, repeatable).
 
-**A build never quietly undoes what was changed in the game.** The diff step lists every hand
-edit the paste would replace, remove or set back, and the template's `stop_on by-hand` holds the
-paste there: put the ones to keep into the design (`fk adopt`, a Literal, a `set` line) and build
-again, or `fk build --yes` pastes over them once. A world entity on a design tile that the toolkit
+**A paste never quietly undoes what was changed in the game.** `fk diff` lists every hand edit
+the paste would replace, remove or set back, and a build script's `stop_on by-hand` holds `fk
+apply`'s paste there: put the ones to keep into the design (`fk adopt`, a Literal, a `set` line)
+and build again, or `fk apply --yes` pastes over them once. A world entity on a design tile that the toolkit
 did not paste is `foreign`: it holds its tiles, and one line names the two ways out, `fk adopt
 AREA` and `fk own AREA` (chapter 14).
 
-**What a paste does to what stands** (the build's apply, `fk paste`, and the lab alike): each
+**What a paste does to what stands** (`fk apply`, `fk paste`, and the lab alike): each
 design row gets one verdict against what stands, and the paste line counts them (`paste: 40 same,
 2 settings, 1 rotate, 1 upgrade`). `same` places nothing. `settings` is written where the entity
 stands: a recipe, a filter, a limit, a circuit condition, on a drill, a pumpjack and an offshore
@@ -368,7 +365,7 @@ a build without one (the design half of `fk build`, on this machine) reads that 
 old it is, or `out\avail.json`'s counts for the items a build read (`?` for the rest), or says
 `stock unread`. Every paste and `fk material --stock --live` keep the file fresh.
 
-**A paste** (`fk paste`, a build's apply, a sim play's `paste` line) says, as it pastes, what
+**A paste** (`fk paste`, `fk apply`, a sim play's `paste` line) says, as it pastes, what
 robots must now bring to its area (its ghosts and upgrades, by item, those of an earlier paste
 there included) against the network's stock, what is short and stays a ghost, and the material.
 Two lines, so a play's log reads as a stock history. From a sim play of the p1 plan:
@@ -421,14 +418,16 @@ plates the bill takes, not of the base.
 
 `game\nauvis.build.fkb` is the list of steps `fk build` runs, one per line, each reading what the
 steps before it made; the template is in your game folder with a comment per line. Keep it or
-tweak it; leave `apply` out while you design.
+tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are their own commands.
 
-- `stop_on no-destination cannot-carry by-hand` holds the paste on those checks (`malformed`
-  always does). Add `stop_on no-route` to hold it until every net routes, `stop_on reach` for
-  ghosts no robot reaches, `stop_on no-power`, `stop_on short-stock`.
-- `size` counts the `n=auto` lines (`fk build --to size`; `size --payback 2h` also counts what
+- `stop_on malformed` is the one stop the template names: source that does not read stops the
+  build, and every other finding is reported and the build goes on. A `stop_on CODE` line stops
+  it on that code's finding too (`stop_on no-route`, `stop_on no-power`); in a script with game
+  lines, `fk apply` stops on them as well (`stop_on by-hand` holds the paste on a hand edit,
+  `stop_on reach` on ghosts no robot reaches, `stop_on short-stock`).
+- `size` counts the `n=auto` lines (`fk build`; `size --payback 2h` also counts what
   the design draws over two hours).
-- `asks` writes the ask table, `out\asks.txt`: a figure for each end of each net, items a
+- `asks` writes the ask table, `out\asks.txt`: a figure for each connection of each net, items a
   second, and each net's total, with where each figure comes from (`recipe`: the machine at
   full speed; `stated`: your `rate=`; `net`: what the rest of the net makes or needs;
   `intermittent`: owed connection only). It is worked once, before the route, and the route,
@@ -799,7 +798,7 @@ look ID`, `fk diff ID`, `fk adopt ID` and `fk capture --from ID` read the surfac
 stands on; for an area on another surface give `--surface S`. A value that starts with a minus
 sign goes with `=`: `--from=-300,-300,-101,-101`, `--at=-300,-300`.
 
-**Foreign things hold their tiles.** A build pastes only onto tiles it can explain. A world
+**Foreign things hold their tiles.** A paste goes only onto tiles it can explain. A world
 entity on a design entity's tiles that the toolkit did not paste there (built by hand, by another
 paste, by an older toolkit) is `foreign`: the diff names it and its owner (`placement <id>`, `hand
 edit by <player>`, `unknown`), the apply holds that row and pastes the rest, and a `foreign` line
@@ -813,7 +812,7 @@ gives the area and the two ways out:
   decides it as it does its own: an identical row mates, the same group is upgraded, another size
   is replaced, and what the design doesn't have is taken up.
 
-`fk build --over-foreign` (and `fk paste --over-foreign`) does the `fk own` for one build.
+`fk apply --over-foreign` (and `fk paste --over-foreign`) does the `fk own` for one paste.
 `stop_on foreign` in the build script holds the whole paste instead of just those tiles. Mating
 is not foreign (same name, position and direction: `ok`); inside another placement's area what
 the design does not match is `placed`.
@@ -1168,8 +1167,7 @@ ghosts no powered roboport's construction area reaches), `REACH` (report_bom: th
 be held), `wire-cap` (a pole past a copper wire cap; only in a pack whose game has one).
 
 **What is where:** `no-feed` / `no-taker` (an input with no net; an output going nowhere),
-`short-feed` (chapter 1), `cannot-carry` (a net names a machine with no endpoint for its items;
-the template stops on it), `feed-rides-on` (chapter 9), `no-limit` (chapter 6), `no-rate` (chapter
+`short-feed` (chapter 1), `cannot-carry` (a net names a machine with no endpoint for its items), `feed-rides-on` (chapter 9), `no-limit` (chapter 6), `no-rate` (chapter
 2), `could-pair` (chapter 3), `no-match` (a `set` that matches nothing), `two-nets`, `port`,
 `crosses-frame`, `overlap`, `flat` (a level that routes more than 60 nets, or searched more than
 60 s: the hierarchy is missing there), `ports-touch` (two fluid ports of different fluids on
@@ -1192,8 +1190,7 @@ its belt fills and stops), and no `too-thin` (the routed rates are a prediction:
 report_rates.txt's notes, and the `hands` report's `too thin` lines, say where a lane or inserter
 runs full: `tier minimize --allow yellow,red`, a second belt; `hands --allow
 inserter,fast-inserter,bulk-inserter`, room for a second hand, or hand-size research), `no-route` / `partly-connected`
-/ `unused`, `no-destination` (a maker whose product reaches none of its sinks; the template stops
-on it), `bootstrap` (chapter 9), `no-robots` (a logistic chest outside every logistic area, chapter 2),
+/ `unused`, `no-destination` (a maker whose product reaches none of its sinks), `bootstrap` (chapter 9), `no-robots` (a logistic chest outside every logistic area, chapter 2),
 `logistic-out-of-range` (a building with a `logistic=` condition outside every logistic area: it
 never fires; `!! LOGISTIC OUT OF RANGE` in the step line, at the top of `report_checks`, and in
 `fk lab` / `fk alone`), `platform-island` / `platform-mouth` (a space platform: foundation joined

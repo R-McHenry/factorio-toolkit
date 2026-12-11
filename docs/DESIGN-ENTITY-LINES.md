@@ -168,6 +168,6 @@ the toolkit built.
   is written (step d) and `connect`'s leak checks run.
 - A hand file has no rates. `fk rates` needs recipes and nets, which d gives; whether to run it
   on a Literal is a later question.
-- Juniper's path finder (`hand/path.py`) and occupancy maps are a separate matter: `fk route
-  --try X,Y X,Y` and `fk hand dump` cover what they do, but nobody has checked that juniper
+- Juniper's path finder (`hand/path.py`) and occupancy maps are a separate matter: `fk build --with
+  'route --try X,Y:X,Y'` and `fk hand dump` cover what they do, but nobody has checked that juniper
   would get the same answers.

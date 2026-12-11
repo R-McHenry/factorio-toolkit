@@ -159,7 +159,7 @@ class StopTest(unittest.TestCase):
         self.assertTrue(background.stopped_fresh(root))
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            code = main(["build", fkb, "--no-game"])
+            code = main(["build", fkb])
         self.assertEqual(code, 0)
         self.assertIn("this one is --fresh too", out.getvalue())
         self.assertIn("fresh (fk build --fresh)", read(root, "route.txt"))

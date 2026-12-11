@@ -1,7 +1,7 @@
 # busbase.fk: a bus base, smelting, circuits, mall and science. Plot 172x82. Three buses run east
 # along the bottom (circuits, iron, copper); every spine is a sealed module north of them, its
 # machines in columns perpendicular to the bus, meeting the buses only at its ports.
-# Run:  fk check busbase.fk    fk build --to report_checks    fk contract busbase.fk
+# Run:  fk check busbase.fk    fk build    fk contract busbase.fk
 # Expect: `check busbase: 116 machines, 38 nets, 0 check lines`; `busbase: 38 nets: 38 connected,
 # 0 open, 0 unrouted; 0 SPILL; 1743 entities ...`, the route step about 1.4 s; the contract lines
 # `fe: out iron-plate 7.5/s via febus load n16 (got 4.3)` and the rest. In the lab it stood whole

@@ -130,9 +130,9 @@ out by hand:
 - the design says one thing and the world another → `fk look X0,Y0,X1,Y1`: look small and often
 - a ghost that stays → `fk look` says `ghost SHORT` (the network has none of that item: make it) or
   `ghost needs-research` (`fk tech ITEM` says which)
-- can you afford the next piece → `fk build` says it before it pastes (`out\report_bom.txt`)
+- can you afford the next piece → `fk diff --stock` says it before `fk apply` pastes (`out\report_bom.txt`)
 - how many machines, furnaces and drills the next size takes → `fk plan ITEM 1/s`, or `n=auto`
-  and `fk build --to size` (`out\size.txt` says what each count serves)
+  and `fk build` (`out\size.txt` says what each count serves)
 - a machine is not running → `fk look` around it; `fk measure X0,Y0,X1,Y1` for what it really makes
 - old items jamming a rebuilt belt or a switched crafter → `fk fresh X0,Y0,X1,Y1`
 - a factory makes less than its numbers on paper → `out\report_rates.txt` after `fk build`: a
@@ -144,7 +144,7 @@ out by hand:
 - one build with other step options → `fk build --with 'cover robots --fresh'`
 - taking things up → `fk decon X0,Y0,X1,Y1 [--name ENTITY]`, as the deconstruction planner does
 - a piece out for now, or room for a line to grow → `fk dnp world.fk NAME`, or a Stack's
-  `built=K` (laid out, not built; `fk build --confirm` takes up what stands there)
+  `built=K` (laid out, not built; `fk apply --confirm` takes up what stands there)
 - anything else → `fk lua` reads or does it for you
 
 ## How big

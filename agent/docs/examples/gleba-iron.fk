@@ -5,7 +5,7 @@
 # as the bacteria spoil on the belt (ore/s is about bacteria on the loop / 60 s), nutrients made
 # from bioflux on the loop, and a jelly starter that runs only while the loop has no bacteria.
 # Bacteria cultivation needs Gleba's pressure: the game sets no recipe elsewhere.
-# Run:  fk check gleba-iron.fk    fk build --to report_checks
+# Run:  fk check gleba-iron.fk    fk build
 # Expect: `gleba-iron: 39 nets: 39 connected, 0 open, 0 unrouted`; in floorplan.txt the
 # cultivators on `if=iron-bacteria<150` and the starter on `if=iron-bacteria<5`.
 #

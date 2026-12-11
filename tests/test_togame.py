@@ -322,7 +322,8 @@ class PythonBuildGameTest(unittest.TestCase):
 
 
 class AgentTest(unittest.TestCase):
-    """SPEC B3: a run's ``fk build`` is the build here and the paste where the game is."""
+    """SPEC B3: a run's ``fk build`` is the build here and pastes nothing; ``fk apply`` is the
+    paste where the game is."""
 
     def setUp(self):
         spec = importlib.util.spec_from_file_location("fk_agent_game",
@@ -343,18 +344,25 @@ class AgentTest(unittest.TestCase):
                 mock.patch.object(fk, "local", lambda cfg, a, link=False:
                                   log.append(("here", a)) or local_code), \
                 mock.patch.object(fk, "remote", lambda cfg, a, footer=True, data=None:
-                                  log.append(("host", a)) or 0):
+                                  log.append(("host", a)) or 0), \
+                contextlib.redirect_stdout(io.StringIO()):
             return fk.build({"host": "x"}, args)
 
-    def test_build_here_apply_there(self):
-        self.assertEqual(self.build(["--yes"]), 0)
-        self.assertEqual(self.calls, [
-            ("here", ["build", "nauvis.build.fkb", "--no-game"]), "push",
-            ("host", ["apply", ".", "--script", "nauvis.build.fkb", "--yes"]), "pull"])
+    def test_the_build_is_here_and_pastes_nothing(self):
+        self.assertEqual(self.build([]), 0)
+        self.assertEqual(self.calls, [("here", ["build", "nauvis.build.fkb"]), "push"])
+        del self.calls[:]
+        self.assertEqual(self.build(["--with", "route --effort high", "--reroute", "gear"]), 0)
+        self.assertEqual(self.calls, [("here", ["build", "nauvis.build.fkb", "--with",
+                                                "route --effort high", "--reroute", "gear"]),
+                                      "push"])
+        for gone in ("--from", "--to", "--no-game", "--yes", "--confirm"):
+            with self.assertRaises(SystemExit):
+                self.build([gone, "route"] if gone in ("--from", "--to") else [gone])
 
-    def test_a_python_build_runs_here_and_its_game_lines_there(self):
-        """5.0.1: game\\<surface>.build.py is the run's script when it is there (fk script
-        writes it); fk build runs build(b) here and its GAME lines on the host."""
+    def test_a_python_build_runs_here(self):
+        """game\\<surface>.build.py is the run's script when it is there (fk script writes it):
+        fk build runs its build(b) here."""
         with open(os.path.join(self.root, "nauvis.build.py"), "w", encoding="utf-8") as fh:
             fh.write("GAME = ('apply --scope stale',)\n\ndef build(b):\n    pass\n")
         fk = self.fk
@@ -362,70 +370,56 @@ class AgentTest(unittest.TestCase):
         with mock.patch.object(fk, "GAME", self.root), \
                 mock.patch.object(fk, "_avail_first", lambda cfg: None), \
                 mock.patch.object(fk, "push", lambda cfg: log.append("push")), \
-                mock.patch.object(fk, "pull", lambda cfg, stats=False: log.append("pull")), \
                 mock.patch.object(fk, "local", lambda cfg, a, link=False:
                                   log.append(("here", a)) or 0), \
-                mock.patch.object(fk, "remote", lambda cfg, a, footer=True, data=None:
-                                  log.append(("host", a)) or 0):
+                contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(fk._script(), "nauvis.build.py")
-            self.assertEqual(fk.build({"host": "x"}, ["--yes"]), 0)
-            self.assertEqual(self.calls, [
-                ("here", ["build", "nauvis.build.py", "--no-game"]), "push",
-                ("host", ["apply", ".", "--script", "nauvis.build.py", "--yes"]), "pull"])
-            del self.calls[:]
-            self.assertEqual(fk.build({"host": "x"}, ["--no-game"]), 0)
-            self.assertEqual(self.calls, [("here", ["build", "nauvis.build.py", "--no-game"]),
-                                          "push"])
-            with self.assertRaises(SystemExit):              # it runs whole: no --to
-                fk.build({"host": "x"}, ["--to", "route"])
+            self.assertTrue(fk._has_game_lines("nauvis.build.py"))
+            self.assertEqual(fk.build({"host": "x"}, []), 0)
+            self.assertEqual(self.calls, [("here", ["build", "nauvis.build.py"]), "push"])
+            with self.assertRaises(SystemExit):              # it runs whole: no --with
+                fk.build({"host": "x"}, ["--with", "route --effort high"])
 
-    def test_fk_apply_is_the_scripts_game_lines_alone(self):
-        """5.0.1: ``fk apply`` (absent in 5.0.0: "unknown command") pastes the layout the last
-        build wrote through the script's game lines and stop_on, as ``fk build``'s paste does."""
+    def apply(self, args):
         fk = self.fk
         log = self.calls
         with mock.patch.object(fk, "RUN", self.root), mock.patch.object(fk, "STAMP", self.root), \
+                mock.patch.object(fk, "GAME", self.root), \
                 mock.patch.object(fk, "_config", lambda: {"host": "x"}), \
                 mock.patch.object(fk, "_script", lambda: "nauvis.build.fkb"), \
                 mock.patch.object(fk, "push", lambda cfg: log.append("push")), \
                 mock.patch.object(fk, "pull", lambda cfg, stats=False: log.append("pull")), \
                 mock.patch.object(fk, "remote", lambda cfg, a, footer=True, data=None:
                                   log.append(("host", a)) or 0):
-            self.assertEqual(fk.main(["apply", "--yes"]), 0)
-        self.assertEqual(self.calls, ["push", ("host", [
-            "apply", ".", "--script", "nauvis.build.fkb", "--yes"]), "pull"])
+            return fk.main(["apply"] + args)
 
-    def test_a_build_that_stops_pastes_nothing(self):
-        self.assertEqual(self.build([], local_code=3), 3)
-        self.assertEqual([c for c in self.calls if c != "push"],
-                         [("here", ["build", "nauvis.build.fkb", "--no-game"])])
-
-    def test_the_steps_asked_for(self):
-        self.build(["--to", "report_checks"])                   # no game line: nothing on the host
-        self.assertEqual(self.calls, [
-            ("here", ["build", "nauvis.build.fkb", "--no-game", "--to", "report_checks"]), "push"])
-        del self.calls[:]
-        self.build(["--from", "apply", "--to", "apply"])        # the paste alone: nothing here
-        self.assertEqual(self.calls, ["push", ("host", [
-            "apply", ".", "--script", "nauvis.build.fkb", "--from", "apply", "--to", "apply"]),
-            "pull"])
-        del self.calls[:]
-        # a dry run: a script that writes its layout after the diff, built up to the diff
+    def test_fk_apply_is_the_paste(self):
+        """``fk apply`` pastes the layout the last build wrote: through the script's game lines
+        and stop_on where it lists them, else as it is."""
         fkb = os.path.join(self.root, "nauvis.build.fkb")
         with open(fkb, encoding="utf-8") as fh:
-            text = fh.read().splitlines()
-        text.insert(-2, text.pop(next(k for k, ln in enumerate(text)
-                                      if ln.startswith("write_layout"))))
-        self.assertTrue(text[-4].startswith("diff") and text[-3].startswith("write_layout"))
+            text = fh.read()
+        text = "".join(ln for ln in text.splitlines(True)
+                       if not ln.startswith(("diff", "apply")))
         with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("\n".join(text) + "\n")
-        os.makedirs(os.path.join(self.root, "out", "floorplan"))
-        self.build(["--to", "diff", "--with", "route --effort high"])
-        self.assertEqual(self.calls, [
-            ("here", ["build", "nauvis.build.fkb", "--no-game", "--to", "diff",
-                      "--with", "route --effort high"]), "push",
-            ("host", ["diff", "out/floorplan", "--script", "nauvis.build.fkb", "--to", "diff"]),
-            "pull"])
+            fh.write(text + "diff --scope stale\napply --scope stale\n")
+        self.assertEqual(self.apply(["--yes"]), 0)
+        self.assertEqual(self.calls, ["push", ("host", [
+            "apply", ".", "--script", "nauvis.build.fkb", "--yes"]), "pull"])
+        del self.calls[:]
+        with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        self.assertEqual(self.apply(["--area", "0,0,9,9"]), 0)
+        self.assertEqual(self.calls, ["push", ("host", ["apply", ".", "--area", "0,0,9,9"]),
+                                      "pull"])
+
+    def test_fk_route_and_compile_are_builds(self):
+        """``fk route NET`` and ``fk compile MODULE`` are builds with the route step's words."""
+        args = self.fk._route_args(["coal,iron", "--within", "north-lane"])
+        self.assertEqual(args, ["--reroute", "coal,iron", "--with",
+                                "route --within north-lane --for coal,iron"])
+        self.assertEqual(self.fk._route_args(["--try", "1,2", "9,2"]),
+                         ["--with", "route --try 1,2:9,2"])
 
 
 if __name__ == "__main__":

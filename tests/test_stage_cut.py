@@ -169,8 +169,8 @@ net gear: gears -> box
             shutil.copy(os.path.join(ROOT, "agent", "docs", "examples", "build-stages.py"), game)
             with open(os.path.join(game, "world.fk"), "a", encoding="utf-8") as fh:
                 fh.write(self.EXTRA)
-            p = subprocess.run([sys.executable, "-m", "fkcore", "build", "build-stages.py",
-                                "--no-game"], cwd=game, env=dict(os.environ, PYTHONPATH=ROOT),
+            p = subprocess.run([sys.executable, "-m", "fkcore", "build", "build-stages.py"],
+                                cwd=game, env=dict(os.environ, PYTHONPATH=ROOT),
                                capture_output=True, text=True, timeout=300)
             out = p.stdout + p.stderr
             self.assertEqual(p.returncode, 0, out)

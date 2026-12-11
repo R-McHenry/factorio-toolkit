@@ -109,11 +109,11 @@ gears = Gears @(6, 6) size 16x16
 ## 5. Build it on paper
 
 ```
-fk build --to report_checks
+fk build
 ```
 
 The build runs the steps of `game\nauvis.build.fkb` in the background and writes one line per
-step to `game\out\build.log`; `--to report_checks` stops before anything touches the game. The
+step to `game\out\build.log`; it reads no game and pastes nothing (`fk apply` pastes). The
 log, as the steps land (the right-hand part of each line is cut to the width here):
 
 ```

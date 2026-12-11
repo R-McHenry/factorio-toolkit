@@ -386,7 +386,7 @@ class EveryBuildIsJudged(unittest.TestCase):
             src = fh.read()
         self.assertLess(words.index("asks"), words.index("route"))
         self.assertLess(words.index("tier"), words.index("judge"))
-        self.assertLess(words.index("judge"), words.index("apply"))
+        self.assertLess(words.index("judge"), words.index("write_layout"))
         self.assertLess(src.index("b.asks("), src.index("b.route("))
         self.assertLess(src.index("b.tier("), src.index("b.judge("))
         self.assertLess(src.index("b.judge("), src.index("b.write_layout("))

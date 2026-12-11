@@ -20,17 +20,16 @@ Between two of the player's turns, from the commit SHA (git archive, like new_ru
   (`game\\out\\own\\<surface>.json`) starts at the next build, from the .fkp files last written.
   The host's toolkit must be 1.2 too: bin\\fk.py sends `fk lua` chunks to `fkcore lua --file -`.
 - 1.6: the build script gets the template's `size` line after `elaborate` (the build counts the
-  `n=auto` rows); a script without one says so when a factory has such a row. The host's
-  toolkit must be 1.6 too: it replays the size step for `--from diff`.
-- 1.7: the build script's `write_layout` moves to just before `apply`, as in the template, so
-  `fk build --to diff` writes nothing (a dry run had made its design the one the next build kept
-  to). A run without `helpers\\` gets the template's (the player's reusable features); one that
-  has it keeps its own. The host's toolkit must be 1.7 too: it runs `write_layout` now.
+  `n=auto` rows); a script without one says so when a factory has such a row.
+- 1.7: a build script with `diff` and `apply` lines gets its `write_layout` just before `apply`,
+  so the layout is written after the design steps and before the paste (`fk apply` runs the
+  script's game lines in its order). A run without `helpers\\` gets the template's (the
+  player's reusable features); one that has it keeps its own.
 - 2.0 (in progress): a run with workers (run.json `workers`) gets the new worker brief in
   `.claude\\agents\\worker.md` (the old one kept in `.upgrade-<old sha>\\`).
-- 2.0.12: the build script gets the template's `stop_on no-route no-destination` (the stops it lacks),
-  and a Claude player's `.toolkit` the loop's watchdog (watchdog.py), which the loop starts.
-- 2.1.3: and `cannot-carry`: no paste with a machine on a net whose items it takes none of.
+- 2.0.12: a Claude player's `.toolkit` gets the loop's watchdog (watchdog.py), which the loop
+  starts. The build script's `stop_on` lines stay as they are, and none is added: the template's
+  build stops on `malformed` alone.
 - 2.1.0 (run stats): a Claude player's `.toolkit` gets stats_sample.py and the loop that runs it every
   5 game minutes. The run's map keeps the script it was made with, so a map made before the fk-play
   recorder is read over RCON, read-only; its save is not changed and nothing is registered in it.
@@ -102,15 +101,15 @@ def _size(text):
 
 
 def _write_last(text):
-    """The build script with ``write_layout`` just before ``apply`` (1.7), so ``--to diff`` and
-    ``--to report_bom`` write nothing (None: nothing to change)."""
+    """The build script with ``write_layout`` just before ``apply`` (1.7): the layout is written
+    after every design step, before the paste (None: nothing to change)."""
     lines = text.splitlines(True)
     steps = [line.split("#")[0].split()[:1] for line in lines]
     if ["write_layout"] not in steps or ["apply"] not in steps:
         return None
     w, a = steps.index(["write_layout"]), steps.index(["apply"])
     if w > a or not any(steps[w + 1:a]):
-        return None                    # after the paste, or no step between: --to diff writes none
+        return None                    # after the paste, or no step between
     line = lines.pop(w)
     if not line.endswith("\n"):
         line += "\n"
@@ -118,12 +117,9 @@ def _write_last(text):
     return "".join(lines)
 
 
-#: the template's second stop_on line (2.0.12): no paste with a net unrouted, or a maker whose
-#: product reaches no sink; and (2.1.3) none with a machine on a net it takes nothing from (the
-#: 10-29 run's pole maker, dropped from its route, starved for an hour)
-#: 3.0 (Rory, 2026-11-01): no `no-route`: in a live game a net that doesn't route is pasted
-#: without its new belt and fixed after; a run's own `stop_on no-route` stays as it is
-STOPS = ("no-destination", "cannot-carry")
+#: the stops an upgrade adds to a build script that lacks them: none. The template's build stops
+#: on ``malformed`` alone (SPEC J6); a run's own ``stop_on`` lines stay as they are
+STOPS = ()
 #: what an older run's script may still say for a stop (2.0.52's rename): read either way, so an
 #: upgrade adds only the stops the run really lacks
 OLD_STOPS = {"unrouted": "no-route", "no_sink": "no-destination", "no sink": "no-destination",
@@ -230,7 +226,7 @@ def upgrade(run, sha, dry=False, kernel=True):
         last = _write_last(new_script or text)
         if last:
             new_script = last
-            changes.append("write_layout just before apply (--to diff writes nothing)")
+            changes.append("write_layout just before apply")
         stops = _stops(new_script or text)
         if stops:
             new_script = stops
@@ -351,8 +347,8 @@ TELL = """Tell the player (its next message; a Claude player's INBOX.md):
   Toolkit 1.7 is in: a rebuild keeps what stands. The poles and roboports a build laid stay
   where the new design leaves them room, new ones go only where something new needs them, and
   old ones stay up until the new ones stand, so power and robots keep running (`cover power
-  --fresh` lays them all anew). `fk build --to diff` is a dry run now: the design is written just
-  before the paste. `fk fresh` also takes up a crafter's old product (and its chest's). `Lab`
+  --fresh` lays them all anew). `fk diff` compares the written design with the game before
+  `fk apply` pastes it. `fk fresh` also takes up a crafter's old product (and its chest's). `Lab`
   beside a multi-item chest takes its packs by one inserter, and a products belt into chests that
   take anything draws no CLOG. `MinerRow<drill=burner-mining-drill>` mines on the coal its belt
   brings. docs\\STRATEGY.md is what worked in earlier runs; helpers\\ is the place for reusable

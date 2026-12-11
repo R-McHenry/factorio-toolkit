@@ -144,8 +144,8 @@ class TheExample(unittest.TestCase):
 
     def build(self, game):
         env = dict(os.environ, PYTHONPATH=ROOT)
-        p = subprocess.run([sys.executable, "-m", "fkcore", "build", "build-power.py",
-                            "--no-game"], cwd=game, env=env, capture_output=True, text=True,
+        p = subprocess.run([sys.executable, "-m", "fkcore", "build", "build-power.py"],
+                            cwd=game, env=env, capture_output=True, text=True,
                            timeout=300)
         with open(os.path.join(game, "out", "judge.txt"), encoding="utf-8") as fh:
             verdict = fh.read().strip().splitlines()[-1]

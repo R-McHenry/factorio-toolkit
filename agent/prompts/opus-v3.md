@@ -142,9 +142,9 @@ The build is a script of steps (`game\nauvis.build.fkb`), and each step is also 
   them, the unrouted ones with their reasons. Routes are kept between builds, so a second build
   only lays what changed. Keep working while it runs; `fk wait build` is the budgeted way to wait
   for its end when there is truly nothing else to do.
-- A build that would replace something changed in the game (a pump, an upgraded inserter, a
-  filter) stops before the paste and lists each one in `out\diff.txt`. Put the ones to keep into
-  the design, then `fk build --yes` pastes over the rest.
+- A paste that would replace something changed in the game (a pump, an upgraded inserter, a
+  filter) stops before it pastes and lists each one in `out\diff.txt`. Put the ones to keep into
+  the design, then `fk apply --yes` pastes over the rest.
 - `fk route NET` lays one net again, every other route kept; `fk route --try X,Y X,Y` asks how a
   belt would go; `fk seed NET 'splitter X,Y S'` pins a piece and the router lays the rest through it;
   `fk hold NET` freezes one.
