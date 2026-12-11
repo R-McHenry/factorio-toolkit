@@ -43,7 +43,7 @@ import time
 from dataclasses import dataclass, field
 
 from . import avail as availmod
-from . import cells, centres
+from . import cells, centres, tolerances
 from . import compose, connect, expand, fkp, rates, rekey
 from .catalog import MINING_RADIUS
 from . import lanes as lanesmod
@@ -185,7 +185,7 @@ class Force:
 
 #: the one tolerance (SPEC A7): an end is met when it gets this share of its figure. It stands
 #: beside the table; a judge reads it from here and has none of its own.
-ASK_TOLERANCE = 0.99
+ASK_TOLERANCE = tolerances.ASK
 #: decimals a figure of the table is rounded to (items a second)
 ASK_DIGITS = 9
 

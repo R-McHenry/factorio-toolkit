@@ -55,10 +55,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 CORPUS = os.path.join(REPO, "corpus")
 
+
+def _tolerances():
+    """fkcore/tolerances.py read as a file: the package itself is imported later, from whichever
+    checkout ``--toolkit`` names."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "_fk_tolerances", os.path.join(REPO, "fkcore", "tolerances.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+tolerances = _tolerances()
 #: A7: an ask is met at 99% of it, everywhere the offline judge compares
-MET = 0.99
-#: C2 / C5: the oracle's tolerance
-ORACLE_TOL = 0.05
+MET = tolerances.ASK
+#: C2: the oracle's tolerance; C5: the judge's, against the oracle
+ORACLE_TOL = tolerances.ORACLE
+JUDGE_TOL = tolerances.JUDGE
 INF = float("inf")
 
 
@@ -782,18 +796,18 @@ def cmd_judge(es):
             n_ok += print_rows(e, rows, label="judged")
             continue
         got = {d["end"]: d["got"] for d in map(oracle_row, adm.get("rows", []))}
-        print(f"-- {e.name}: judge against the oracle (C5, {ORACLE_TOL:.0%}; "
+        print(f"-- {e.name}: judge against the oracle (C5, {JUDGE_TOL:.0%}; "
               f"{'admitted' if e.admitted else 'last measurement, not admitted'})")
         for end, role, item, asked, j in rows:
             if role != "consumer":
                 continue
             o = got.get(end)
             gap = None if (o is None or j is None) else abs(j - o) / max(o, 1e-9)
-            flag = "" if gap is None else ("GAP" if gap > ORACLE_TOL else "ok")
+            flag = "" if gap is None else ("GAP" if gap > JUDGE_TOL else "ok")
             n_gap += flag == "GAP"
             print(f"  {end:<16} {role:<8} {_fmt(asked):>8} judge {_fmt(j):>8} "
                   f"oracle {_fmt(o):>8}  {flag}")
-    print(f"{len(es)} entries; offline met {n_ok}; judge gaps over {ORACLE_TOL:.0%}: {n_gap}")
+    print(f"{len(es)} entries; offline met {n_ok}; judge gaps over {JUDGE_TOL:.0%}: {n_gap}")
     return 0
 
 

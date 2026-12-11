@@ -70,10 +70,11 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 from . import routed
+from . import tolerances
 
 INF = float("inf")
 #: a row is short when it gets less than this share of what it asks (the bench's 1% slack)
-SLACK = 0.99
+SLACK = tolerances.ASK                  # scan: a share, SPEC A7
 BEST_HAND = "fast-inserter"
 LONG_HAND = "long-handed-inserter"
 #: an underground hop: tiles between its ends (yellow reaches 4; the slowest tier, so the cut is

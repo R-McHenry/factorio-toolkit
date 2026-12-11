@@ -37,7 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
-from fkcore import cells, fkp, oracle, steps  # noqa: E402
+from fkcore import cells, fkp, oracle, steps, tolerances  # noqa: E402
 sys.path.insert(0, HERE)
 import corpus as ct  # noqa: E402  (tools/corpus.py: the corpus's judge)
 from fkcore import throughput as tp  # noqa: E402
@@ -274,7 +274,7 @@ def walk(o, p, rr, end, role, ticks, records=None):
     return out
 
 
-def compare(entry, layout=None, ticks=3600, tol=0.05, tiles=False):
+def compare(entry, layout=None, ticks=3600, tol=tolerances.JUDGE, tiles=False):
     """-> (text, number of ends that differ, data): data is {"entry", "layout", "factorio",
     "settled", "windows", "ends": [{end, role, item, asked, judge, game, differs}], "elements":
     [{end, role, judge_end, game_end, element, kind, judge, game, why, ...}]}."""
@@ -366,7 +366,7 @@ def main(argv=None):
     ap.add_argument("entry")
     ap.add_argument("--layout")
     ap.add_argument("--ticks", type=int, default=3600)
-    ap.add_argument("--tol", type=float, default=0.05)
+    ap.add_argument("--tol", type=float, default=tolerances.JUDGE)
     ap.add_argument("--tiles", action="store_true",
                     help="also every belt tile's flow, judge and game (not determined)")
     ap.add_argument("--json", help="also write the findings as data to this file")

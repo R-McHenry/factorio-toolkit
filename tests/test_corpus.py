@@ -16,7 +16,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 import corpus  # noqa: E402
-from fkcore import fkp  # noqa: E402
+from fkcore import fkp, tolerances  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
@@ -252,7 +252,7 @@ class JudgeTest(unittest.TestCase):
                     if role != "consumer" or got is None or o.get(end) is None:
                         continue
                     j = min(got, asked) if asked else got
-                    self.assertLessEqual(abs(j - o[end]), 0.05 * o[end] + 1e-9, end)
+                    self.assertLessEqual(abs(j - o[end]), tolerances.JUDGE * o[end] + 1e-9, end)
 
 
 class RoundsTest(unittest.TestCase):

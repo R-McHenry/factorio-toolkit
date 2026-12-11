@@ -609,5 +609,24 @@ class SplitAndRounding(_Asks):
                                             for k, v in steps.need_of(t).items()})
 
 
+
+class OneToleranceInOnePlace(unittest.TestCase):
+    """SPEC A7 and C7: the ask, oracle and judge tolerances are held in fkcore.tolerances, and
+    every comparison reads them from there."""
+
+    def test_the_judges_read_the_one_ask_tolerance(self):
+        from fkcore import flowcut, tolerances
+        self.assertIs(steps.ASK_TOLERANCE, tolerances.ASK)
+        self.assertIs(flowcut.SLACK, tolerances.ASK)
+
+    def test_the_corpus_tool_reads_all_three(self):
+        import sys
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), "tools"))
+        import corpus
+        from fkcore import tolerances
+        self.assertEqual((corpus.MET, corpus.ORACLE_TOL, corpus.JUDGE_TOL),
+                         (tolerances.ASK, tolerances.ORACLE, tolerances.JUDGE))
+
+
 if __name__ == "__main__":
     unittest.main()
