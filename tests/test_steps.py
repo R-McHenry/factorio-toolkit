@@ -340,9 +340,9 @@ class _Asks(unittest.TestCase):
 
 class AskTable(_Asks):
     """SPEC A3, N1 (the table's shape, a row per end with its role, what it attaches to, its
-    item, its ask and its lane; a figure for each end and a total for each net; that the
-    router builds to it and the judge grades against it is not held yet,
-    docs/notes-spec-steps.md)."""
+    item, its ask and its lane; a figure for each end and a total for each net; the build's
+    route and routed-rates steps read the stored table, so a script's edit to it reaches
+    routing)."""
 
     def test_a_row_for_each_end_and_a_total_for_each_net(self):
         t = steps.asks(self.flat, CAT)
@@ -402,6 +402,47 @@ class AskTable(_Asks):
         from fkcore import script
         with open(fkb, encoding="utf-8") as fh:
             self.assertIn("b.asks()", script.to_python(fh.read(), fkb))
+
+    def test_the_router_builds_to_the_stored_table_and_a_scripts_edit_reaches_it(self):
+        """SPEC A3: one ask table. The route step passes the build's stored table to the
+        router, so a script that edits a row routes to the edited figure; the routed rates
+        are read against the same table."""
+        import dataclasses
+        from unittest import mock
+        from fkcore import routed as routedmod, script
+        d = game("smelting", "26x26")
+        self.addCleanup(shutil.rmtree, d, True)
+        seen, read = [], []
+        real_route, real_report = steps.route, routedmod.report
+
+        def spy(*a, **kw):
+            r = real_route(*a, **kw)
+            seen.append((kw.get("asks"), r.sizing.get("need", {})))
+            return r
+
+        def spy_report(r_, factory, table, cat):
+            read.append(table)
+            return real_report(r_, factory, table, cat)
+        with script.Build(d, cat=CAT, echo=lambda _l: None, force=steps.Force()) as b:
+            b.read_surface("nauvis")
+            b.read_terrain()
+            b.elaborate()
+            b.size()
+            tables = b.asks()
+            t = tables["smelting"]
+            k, row = next((k, r) for k, r in enumerate(t.rows)
+                          if r.role == "consumer" and r.rate is not None and r.kind == "holder")
+            t.rows[k] = dataclasses.replace(row, rate=round(row.rate * 3, 3), stated=True)
+            b.place(keep="pinned")
+            with mock.patch.object(steps, "route", side_effect=spy):
+                b.route(hand="inserter", store="none")
+            with mock.patch.object(routedmod, "report", side_effect=spy_report):
+                b.report_rates()
+        self.assertTrue(seen)
+        for given, need in seen:
+            self.assertIs(given, t)
+            self.assertAlmostEqual(need[(row.net, row.end, "in")], round(row.rate * 3, 3))
+        self.assertEqual(read, [t])
 
 
 class AsksAtNominalSpeed(_Asks):

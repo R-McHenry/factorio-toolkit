@@ -507,7 +507,7 @@ def s_report_rates(ctx, args):
         force = stepsmod.Force(hand, bulk, note=note)
     got = ctx.last = stepsmod.report_rates(
         ctx.flats, ctx.cat, models=_models(ctx), layouts=ctx.layouts, surface=ctx.surface,
-        sizing=ctx.sized, force=force, again=ctx.rates_runs > 1)
+        sizing=ctx.sized, force=force, again=ctx.rates_runs > 1, tables=ctx.asks)
     return got.lines, got.checks
 
 
@@ -1754,7 +1754,8 @@ def s_route(ctx, args):
                                    keep={n for n in pinned if not _inside(n, changed)}
                                    if keep else (),
                                    stale={n: w for n, w in stale_kept.items() if n in pinned},
-                                   regions=regions, costs=costs, manual=yours, net_settings=lads)
+                                   regions=regions, costs=costs, manual=yours, net_settings=lads,
+                                   asks=ctx.asks.get(factory))
         finally:
             route.PROGRESS = saved
             design.clear_now(ctx.out, factory)
@@ -1787,7 +1788,7 @@ def s_route(ctx, args):
                                 hand_size=_hands(ctx, {})[:2], seeds={net: mine},
                                 hands_allow=hands_allow,
                                 regions=regions, costs=costs, net_settings=lads,
-                                only=("net", [net]))
+                                asks=ctx.asks.get(factory), only=("net", [net]))
             line = next((k for k, ln in enumerate(r.lines)
                          if ln.startswith(("FAILED", "kept")) and ln.split()[1] == f"{net}:"),
                         None)
@@ -1835,15 +1836,18 @@ def s_route(ctx, args):
                         mixed[k] = lanesmod.foreign_text(n, end, role, node, extra)
         if rose or mixed:
             # SPEC S2: a kept route is judged against the net's ask as it is now; one that no
-            # longer carries it is laid again
-            table = stepsmod.asks(flat, ctx.cat)
+            # longer carries it is laid again. SPEC A3: the build's stored table where it has
+            # one, read with the build's hands
+            table = ctx.asks.get(factory) or stepsmod.asks(flat, ctx.cat)
+            s2_hand, s2_bulk, s2_note = _hands(ctx, {})
+            s2_force = stepsmod.Force(s2_hand, s2_bulk, note=s2_note)
             for net in sorted(set(rose) | set(mixed)):
                 was, now = rose.get(net, (0.0, 0.0))
                 head = f"kept      {net}:"
                 at = next((k for k, ln in enumerate(r.lines) if ln.startswith(head)), None)
                 if net not in mixed and all(
                         x.met for x in stepsmod.judge(flat, r.layout, ctx.cat, table,
-                                                      only=[net]).of(net)):
+                                                      force=s2_force, only=[net]).of(net)):
                     if at is not None:
                         r.lines[at] = (f"{head} its ask rose from {was:.2f} to {now:.2f}/s; "
                                        "its route carries it")
@@ -1858,7 +1862,7 @@ def s_route(ctx, args):
                                     pinned_hand=not availmod.is_any(ctx.hand_requested),
                                     hand_size=_hands(ctx, {})[:2], regions=regions,
                                     costs=costs, net_settings=lads, only=("net", [net]),
-                                    hands_allow=hands_allow)
+                                    hands_allow=hands_allow, asks=ctx.asks.get(factory))
                 if net in r2.failed and net in mixed:
                     # never a mix: the route goes, and the net fails with both reasons
                     r.layout = lay2
@@ -1988,7 +1992,8 @@ def _route_compile(ctx, module, hand_word, costs=None, ladder=()):
                                blocked=_frame_blocked(ctx, factory, lay.size),
                                standing=_frame_standing(ctx, factory, lay.size),
                                skip=[n for n in flat.nets if n not in inside], store=store,
-                               costs=costs, net_settings=wordsmod.resolve(flat, ladder))
+                               costs=costs, net_settings=wordsmod.resolve(flat, ladder),
+                               asks=ctx.asks.get(factory))
         took = time.time() - began
         for path in mine:
             c = r.compiled.get(path)

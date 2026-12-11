@@ -1199,7 +1199,7 @@ def _dnp_lines(flat, factory):
 
 
 def report_rates(flats, cat, *, models=None, layouts=None, surface=None, sizing=None,
-                 force=None, again=False) -> Rates:
+                 force=None, again=False, tables=None) -> Rates:
     """The nominal rate model of each factory and, for each that has a layout, its routed rates
     (``fkcore.routed``: the lanes and inserters as laid, ``too-thin`` where a carrier binds).
 
@@ -1209,7 +1209,9 @@ def report_rates(flats, cat, *, models=None, layouts=None, surface=None, sizing=
     ``size.Sizing`` (its belts are checked against the routed rates). ``force``: the ``Force``
     the routed rates are read with (needed with a layout). ``again``: a second report of the
     build: it reports in full and finds only what is new (``too-thin``, and a
-    ``target-not-met`` the nominal rates met and the routed ones do not).
+    ``target-not-met`` the nominal rates met and the routed ones do not). ``tables``: factory ->
+    its stored ask table (``asks``; SPEC A3), the one the routed rates are read against; a
+    factory without one has it worked here.
 
     Findings: ``rate-not-met``, ``short-feed``, ``feed-rides-on``, ``target-not-met``, the
     routed model's own, the sizing's belts."""
@@ -1255,7 +1257,8 @@ def report_rates(flats, cat, *, models=None, layouts=None, surface=None, sizing=
                                               bulk_hand=force.bulk_hand)
             # 5.0.26: the ask table reads a module port's row off the belt at its edge, and
             # gives a net whose consumers ask nothing as routed the design's figure
-            rlines, rchecks = routed.report(r_, factory, asks(flat, cat), cat)
+            table = (tables or {}).get(factory) or asks(flat, cat)
+            rlines, rchecks = routed.report(r_, factory, table, cat)
             lines += rlines + [""]
             found += rchecks
             if sizing is not None:
