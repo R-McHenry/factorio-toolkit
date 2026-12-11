@@ -374,8 +374,8 @@ class AskTable(_Asks):
                 seen += len(t.rows)
                 owed += sum(1 for r in t.rows if r.rate is not None)
                 ports += sum(1 for r in t.rows if r.kind == "port")
-                self.assertEqual({c.code for c in t.checks} - {"unrated-end", "unrated-net"},
-                                 set(), f)
+                self.assertEqual({c.code for c in t.checks}
+                                 - {"unrated-end", "unrated-net", "unrated-port"}, set(), f)
         self.assertGreater(seen, 3000)
         self.assertGreater(owed, 2000)
         self.assertGreater(ports, 500)
@@ -661,6 +661,40 @@ class EveryEndHasAFigure(_Asks):
         self.assertEqual([c.code for c in t.checks], ["unrated-net"])
         self.assertEqual({(r.basis, r.intermittent) for r in t.rows}, {("idle", True)})
         self.assertIsNone(t.nets["fe"].total)
+
+
+class UnratedPortAloneAndInPlace(_Asks):
+    """SPEC A8: an unrated port's figure has one derivation, P1 over both its nets, for its
+    module judged alone and in place; where the two figures differ, a finding advises rate=."""
+
+    RIB = ("module Rib size 16x10 {\n"
+           "  port iron : in iron-plate @w\n"
+           "  port gear : out iron-gear-wheel @e\n"
+           "  g = AsmRow<n=1, recipe=iron-gear-wheel> @(2, 1)\n"
+           "  net fe: iron -> g\n"
+           "  net g: g -> gear\n"
+           "}\n"
+           "feed = Chest<requester, item=iron-plate, rate=%s> @(0, 14)\n"
+           "rib = Rib @(40, 10)\n"
+           "box = Chest<provider> @(70, 10)\n"
+           "net ore: feed -> rib.iron\n"
+           "net out: rib.gear -> box\n")
+
+    def test_a_port_whose_outer_net_is_the_smaller_is_found(self):
+        t = self.table(self.RIB % "1/s")
+        # in place the feed's 1/s caps the port; alone the gear machine's need, 2/s
+        self.assertEqual(t.end("rib/fe", "rib/iron", "driver").rate, 1.0)
+        (c,) = [c for c in t.checks if c.code == "unrated-port"]
+        self.assertEqual(c.where, "port rib/iron")
+        self.assertIn("1/s in place", c.msg)
+        self.assertIn("2/s with its module judged alone", c.msg)
+        self.assertIn("write rate= on the port", c.msg)
+
+    def test_no_finding_where_both_figures_agree_or_the_port_is_rated(self):
+        t = self.table(self.RIB % "40/s")
+        self.assertEqual([c for c in t.checks if c.code == "unrated-port"], [])
+        t = self.table((self.RIB % "1/s").replace("in iron-plate @w", "in iron-plate @w rate=1/s"))
+        self.assertEqual([c for c in t.checks if c.code == "unrated-port"], [])
 
 
 class SplitAndRounding(_Asks):

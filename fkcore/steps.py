@@ -1590,6 +1590,7 @@ def asks(flat, cat, model=None) -> AskTable:
                 rows.append(AskRow(name, key, role, item, round(rate, ASK_DIGITS), stated, False,  # scan: a rate
                                    lane, basis, kind, w,
                                    None if own >= inf else round(own, ASK_DIGITS)))  # scan: a rate
+    found += _port_figures(flat, rows, tot, conduits)
     nets, by_net = {}, {}
     for r in rows:
         by_net.setdefault(r.net, []).append(r)
@@ -1620,6 +1621,44 @@ def asks(flat, cat, model=None) -> AskTable:
                   + f" ({r.basis})" + (f" lane {r.lane}" if r.lane else "")
                   for r in rows if r.net == name]
     return AskTable(rows, nets, ASKS_BASIS, lines, found)
+
+
+def _port_figures(flat, rows, tot, conduits):
+    """SPEC A8: ``unrated-port`` findings. An unrated port's figure has one derivation, P1 over
+    both its nets: alone (its module the top level, nothing beyond the port) the outer side has
+    no bound and the figure is what the module's own net needs of it (an ``in`` port) or
+    supplies through it (an ``out`` port); in place the outer net's supply (or need) caps it
+    too. Where the outer side is the smaller, the two figures differ, and the finding advises
+    writing ``rate=`` on the port so the module is graded on one figure alone and in place."""
+    inf = routemod.INF_RATE
+    out = []
+    for key in sorted(flat.ports, key=fkp.natural_key):
+        port = flat.ports[key]
+        inner = {"in": "driver", "out": "consumer"}.get(port.dir)
+        if inner is None or getattr(port, "rate", None) is not None \
+                or getattr(port, "intermittent", False):
+            continue
+        for item in dict.fromkeys(r.item for r in rows if r.end == key):
+            if (key, item) not in conduits:
+                continue
+            mine = [r for r in rows if r.end == key and r.item == item and r.role == inner]
+            if not mine or any(r.rate is None or r.stated for r in mine):
+                continue
+            k = 1 if inner == "driver" else 0
+            alone = [tot[(r.net, item)][k] for r in mine]
+            if any(a >= inf for a in alone):
+                continue
+            alone, here = sum(alone), sum(r.rate for r in mine)
+            if abs(alone - here) <= 1e-6 * max(1.0, alone):
+                continue
+            side = "supplies" if port.dir == "in" else "takes"
+            out.append(Check(
+                "unrated-port", f"port {key}",
+                f"{item}: no rate=, so its figure is {here:g}/s in place (what the net outside "
+                f"{side}) and {alone:g}/s with its module judged alone (what the net inside "
+                f"{'needs' if port.dir == 'in' else 'supplies'}): write rate= on the port so "
+                "both are graded on one figure (SPEC A8)", getattr(port, "line", None)))
+    return out
 
 
 def need_of(table):
