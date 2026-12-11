@@ -1,5 +1,15 @@
 # Router baseline (`tools/corpus.py baseline`)
 
+## 2026-12-11: in the oracle, an inserter onto a belt by the belt's speed
+
+Factorio 2.1.27. `python tools/corpus.py admit all`: 32 of 32 stored layouts admitted.
+`judge all`: 32 complete, no judge figure more than 5% from the oracle's. `route all`, rounds
+1 to 5: 29 of 32 complete at some round, 30 with the outer consumers met. Complete at round 1:
+12 (`bay-rfbay`, `bay-yelbay`, `chain-rfchain`, `chain-yelchain`, both balancers,
+`smelter-stack`, five hourglasses); round 2: `bay-pmbay`, `chain-pmchain`, `mod-redmod`;
+round 3: 12; round 5: `bay-ldsbay`, `hourglass-24to24`; no round: `bay-purbay`,
+`hourglass-32to16`, `hourglass-32to32`.
+
 ## 2026-12-12: the full verdict, a two-lane consumer judged across both lanes
 
 Main `bce4601c`. `python tools/corpus.py route all` (no oracle), rounds 1 to 5 of

@@ -45,3 +45,7 @@ No routing meets the ask. The ask stays as the plan states it (C4); the figure t
 carry is 2.834/s over its consumer ends, split as the asks are split. Oracle so far:
 1.47 + 1.22. Whether to lower the ask, add machines or leave the entry out is
 Rory's call.
+
+## The stored layout (2026-12-11)
+
+`layout.fkp` is the router's own, round 3 of `corpus/ROUNDS.json` (`tools/corpus.py route mod-engmod --write`), judged complete and admitted by the oracle at Factorio 2.1.27. It replaces the layout stored before: the judge read interior nets of the layout stored before as short, with the outer consumers met.

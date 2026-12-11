@@ -122,7 +122,7 @@ whole.
 9. **Commands as functions**, and the flat flow retired.
 10. **The spec's words in the language**: connection, the tolerances in one configuration place,
     ends found and reported.
-11. **The corpus measured** in the oracle. The router is finished when it passes (C1).
+11. **The corpus measured** in the oracle (C1).
 
 Steps 2 to 7 are the geometry change. Steps 8 to 11 do not depend on each other.
 

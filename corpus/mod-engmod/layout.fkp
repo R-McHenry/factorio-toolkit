@@ -1,105 +1,105 @@
 fkp 2 factory design
 size 78x44
-inst engmod EngMod origin 4,4 rot 0 sig 9ba0624d04
-inst engmod/e1/0 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,35 rot 0 sig 70998d9144
-inst engmod/e1/0/b Beacon origin 15,35 rot 0 sig 0ba690cc2a
-inst engmod/e1/0/u Asm3 recipe=engine-unit origin 20,37 rot 3 sig 36d44730b6
-inst engmod/e1/1 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,31 rot 0 sig 2b65dd404a
-inst engmod/e1/1/b Beacon origin 15,31 rot 0 sig 0ba690cc2a
-inst engmod/e1/1/u Asm3 recipe=engine-unit origin 20,33 rot 3 sig 36d44730b6
-inst engmod/e1/2 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,27 rot 0 sig 10a7411b4d
-inst engmod/e1/2/b Beacon origin 15,27 rot 0 sig 0ba690cc2a
-inst engmod/e1/2/u Asm3 recipe=engine-unit origin 20,29 rot 3 sig 36d44730b6
-inst engmod/e1/3 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,23 rot 0 sig d7f2e5de7c
-inst engmod/e1/3/b Beacon origin 15,23 rot 0 sig 0ba690cc2a
-inst engmod/e1/3/u Asm3 recipe=engine-unit origin 20,25 rot 3 sig 36d44730b6
-inst engmod/e1/4 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,19 rot 0 sig 7a01f57823
-inst engmod/e1/4/b Beacon origin 15,19 rot 0 sig 0ba690cc2a
-inst engmod/e1/4/u Asm3 recipe=engine-unit origin 20,21 rot 3 sig 36d44730b6
-inst engmod/e2/0 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 4,35 rot 0 sig 787e9db72d
-inst engmod/e2/0/b Beacon origin 4,35 rot 0 sig 0ba690cc2a
-inst engmod/e2/0/u Asm3 recipe=engine-unit origin 9,37 rot 3 sig 36d44730b6
-inst engmod/e2/1 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 4,31 rot 0 sig 01d60953d6
-inst engmod/e2/1/b Beacon origin 4,31 rot 0 sig 0ba690cc2a
-inst engmod/e2/1/u Asm3 recipe=engine-unit origin 9,33 rot 3 sig 36d44730b6
-inst engmod/e2/2 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 4,27 rot 0 sig 2aeec365d1
-inst engmod/e2/2/b Beacon origin 4,27 rot 0 sig 0ba690cc2a
-inst engmod/e2/2/u Asm3 recipe=engine-unit origin 9,29 rot 3 sig 36d44730b6
-inst engmod/e2/3 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 4,23 rot 0 sig 2c74fb4ba1
-inst engmod/e2/3/b Beacon origin 4,23 rot 0 sig 0ba690cc2a
-inst engmod/e2/3/u Asm3 recipe=engine-unit origin 9,25 rot 3 sig 36d44730b6
-inst engmod/fe/0 FurnB ore=iron-ore plate=iron-plate origin 68,36 rot 0 sig db6ddb0390
-inst engmod/fe/0/b Beacon origin 68,36 rot 0 sig 0ba690cc2a
-inst engmod/fe/0/f EFurn recipe=iron-plate origin 73,36 rot 0 sig e4c86cf0dd
-inst engmod/fe/1 FurnB ore=iron-ore plate=iron-plate origin 68,33 rot 0 sig 1a01e48883
-inst engmod/fe/1/b Beacon origin 68,33 rot 0 sig 0ba690cc2a
-inst engmod/fe/1/f EFurn recipe=iron-plate origin 73,33 rot 0 sig e4c86cf0dd
-inst engmod/fe/2 FurnB ore=iron-ore plate=iron-plate origin 68,30 rot 0 sig d6d56df109
-inst engmod/fe/2/b Beacon origin 68,30 rot 0 sig 0ba690cc2a
-inst engmod/fe/2/f EFurn recipe=iron-plate origin 73,30 rot 0 sig e4c86cf0dd
-inst engmod/fe/3 FurnB ore=iron-ore plate=iron-plate origin 68,27 rot 0 sig 916f615dc5
-inst engmod/fe/3/b Beacon origin 68,27 rot 0 sig 0ba690cc2a
-inst engmod/fe/3/f EFurn recipe=iron-plate origin 73,27 rot 0 sig e4c86cf0dd
-inst engmod/fe/4 FurnB ore=iron-ore plate=iron-plate origin 68,24 rot 0 sig 9bfb91135a
-inst engmod/fe/4/b Beacon origin 68,24 rot 0 sig 0ba690cc2a
-inst engmod/fe/4/f EFurn recipe=iron-plate origin 73,24 rot 0 sig e4c86cf0dd
-inst engmod/fes/0 FurnB ore=iron-ore plate=iron-plate origin 58,36 rot 0 sig ca457d7fdc
-inst engmod/fes/0/b Beacon origin 58,36 rot 0 sig 0ba690cc2a
-inst engmod/fes/0/f EFurn recipe=iron-plate origin 63,36 rot 0 sig e4c86cf0dd
-inst engmod/fes/1 FurnB ore=iron-ore plate=iron-plate origin 58,33 rot 0 sig 52ce2da510
-inst engmod/fes/1/b Beacon origin 58,33 rot 0 sig 0ba690cc2a
-inst engmod/fes/1/f EFurn recipe=iron-plate origin 63,33 rot 0 sig e4c86cf0dd
-inst engmod/fes/2 FurnB ore=iron-ore plate=iron-plate origin 58,30 rot 0 sig 5c57a16236
-inst engmod/fes/2/b Beacon origin 58,30 rot 0 sig 0ba690cc2a
-inst engmod/fes/2/f EFurn recipe=iron-plate origin 63,30 rot 0 sig e4c86cf0dd
-inst engmod/fes/3 FurnB ore=iron-ore plate=iron-plate origin 58,27 rot 0 sig fcc98afce5
-inst engmod/fes/3/b Beacon origin 58,27 rot 0 sig 0ba690cc2a
-inst engmod/fes/3/f EFurn recipe=iron-plate origin 63,27 rot 0 sig e4c86cf0dd
-inst engmod/fes/4 FurnB ore=iron-ore plate=iron-plate origin 58,24 rot 0 sig fac6f8e095
-inst engmod/fes/4/b Beacon origin 58,24 rot 0 sig 0ba690cc2a
-inst engmod/fes/4/f EFurn recipe=iron-plate origin 63,24 rot 0 sig e4c86cf0dd
-inst engmod/fes/5 FurnB ore=iron-ore plate=iron-plate origin 58,21 rot 0 sig 7729608b5a
-inst engmod/fes/5/b Beacon origin 58,21 rot 0 sig 0ba690cc2a
-inst engmod/fes/5/f EFurn recipe=iron-plate origin 63,21 rot 0 sig e4c86cf0dd
-inst engmod/fes/6 FurnB ore=iron-ore plate=iron-plate origin 58,18 rot 0 sig 62c5ea07c6
-inst engmod/fes/6/b Beacon origin 58,18 rot 0 sig 0ba690cc2a
-inst engmod/fes/6/f EFurn recipe=iron-plate origin 63,18 rot 0 sig e4c86cf0dd
-inst engmod/fes/7 FurnB ore=iron-ore plate=iron-plate origin 58,15 rot 0 sig 8dd9e57a27
-inst engmod/fes/7/b Beacon origin 58,15 rot 0 sig 0ba690cc2a
-inst engmod/fes/7/f EFurn recipe=iron-plate origin 63,15 rot 0 sig e4c86cf0dd
-inst engmod/gear/0 Asm1B a=iron-plate out=iron-gear-wheel recipe=iron-gear-wheel origin 37,35 rot 0 sig 0c8cb41125
-inst engmod/gear/0/b Beacon origin 37,35 rot 0 sig 0ba690cc2a
-inst engmod/gear/0/u Asm3 recipe=iron-gear-wheel origin 42,37 rot 3 sig 3bd947971b
-inst engmod/pipe/0 Asm1B a=iron-plate out=pipe recipe=pipe origin 26,35 rot 0 sig 4c155b333a
-inst engmod/pipe/0/b Beacon origin 26,35 rot 0 sig 0ba690cc2a
-inst engmod/pipe/0/u Asm3 recipe=pipe origin 31,37 rot 3 sig 3bd947971b
-inst engmod/st/0 FurnB ore=iron-plate plate=steel-plate origin 48,36 rot 0 sig 4d8dfc2fe4
-inst engmod/st/0/b Beacon origin 48,36 rot 0 sig 0ba690cc2a
-inst engmod/st/0/f EFurn recipe=steel-plate origin 53,36 rot 0 sig e4c86cf0dd
-inst engmod/st/1 FurnB ore=iron-plate plate=steel-plate origin 48,33 rot 0 sig 2dabca0ba8
-inst engmod/st/1/b Beacon origin 48,33 rot 0 sig 0ba690cc2a
-inst engmod/st/1/f EFurn recipe=steel-plate origin 53,33 rot 0 sig e4c86cf0dd
-inst engmod/st/2 FurnB ore=iron-plate plate=steel-plate origin 48,30 rot 0 sig be5e4063db
-inst engmod/st/2/b Beacon origin 48,30 rot 0 sig 0ba690cc2a
-inst engmod/st/2/f EFurn recipe=steel-plate origin 53,30 rot 0 sig e4c86cf0dd
-inst engmod/st/3 FurnB ore=iron-plate plate=steel-plate origin 48,27 rot 0 sig 50117d0d53
-inst engmod/st/3/b Beacon origin 48,27 rot 0 sig 0ba690cc2a
-inst engmod/st/3/f EFurn recipe=steel-plate origin 53,27 rot 0 sig e4c86cf0dd
-inst engmod/st/4 FurnB ore=iron-plate plate=steel-plate origin 48,24 rot 0 sig 635cd5774f
-inst engmod/st/4/b Beacon origin 48,24 rot 0 sig 0ba690cc2a
-inst engmod/st/4/f EFurn recipe=steel-plate origin 53,24 rot 0 sig e4c86cf0dd
-inst engmod/st/5 FurnB ore=iron-plate plate=steel-plate origin 48,21 rot 0 sig 0e97b414b5
-inst engmod/st/5/b Beacon origin 48,21 rot 0 sig 0ba690cc2a
-inst engmod/st/5/f EFurn recipe=steel-plate origin 53,21 rot 0 sig e4c86cf0dd
-inst engmod/st/6 FurnB ore=iron-plate plate=steel-plate origin 48,18 rot 0 sig aee3a0cead
-inst engmod/st/6/b Beacon origin 48,18 rot 0 sig 0ba690cc2a
-inst engmod/st/6/f EFurn recipe=steel-plate origin 53,18 rot 0 sig e4c86cf0dd
-inst engmod/st/7 FurnB ore=iron-plate plate=steel-plate origin 48,15 rot 0 sig cba8f4f367
-inst engmod/st/7/b Beacon origin 48,15 rot 0 sig 0ba690cc2a
-inst engmod/st/7/f EFurn recipe=steel-plate origin 53,15 rot 0 sig e4c86cf0dd
-inst engmod/st/8 FurnB ore=iron-plate plate=steel-plate origin 48,12 rot 0 sig 31351e70e7
-inst engmod/st/8/b Beacon origin 48,12 rot 0 sig 0ba690cc2a
-inst engmod/st/8/f EFurn recipe=steel-plate origin 53,12 rot 0 sig e4c86cf0dd
+inst engmod EngMod origin 4,4 rot 0 sig ea953850a2
+inst engmod/e1/0 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,35 rot 0 sig ddc6b7de5a
+inst engmod/e1/0/b Beacon origin 15,35 rot 0 sig 04425194f5
+inst engmod/e1/0/u Asm3 recipe=engine-unit origin 20,37 rot 3 sig dfd7c18fbe
+inst engmod/e1/1 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,31 rot 0 sig 35379df106
+inst engmod/e1/1/b Beacon origin 15,31 rot 0 sig 04425194f5
+inst engmod/e1/1/u Asm3 recipe=engine-unit origin 20,33 rot 3 sig dfd7c18fbe
+inst engmod/e1/2 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,27 rot 0 sig 96c63aeafa
+inst engmod/e1/2/b Beacon origin 15,27 rot 0 sig 04425194f5
+inst engmod/e1/2/u Asm3 recipe=engine-unit origin 20,29 rot 3 sig dfd7c18fbe
+inst engmod/e1/3 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,23 rot 0 sig 3a5564de0c
+inst engmod/e1/3/b Beacon origin 15,23 rot 0 sig 04425194f5
+inst engmod/e1/3/u Asm3 recipe=engine-unit origin 20,25 rot 3 sig dfd7c18fbe
+inst engmod/e1/4 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,19 rot 0 sig a24670edb7
+inst engmod/e1/4/b Beacon origin 15,19 rot 0 sig 04425194f5
+inst engmod/e1/4/u Asm3 recipe=engine-unit origin 20,21 rot 3 sig dfd7c18fbe
+inst engmod/e2/0 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 4,35 rot 0 sig c0eb6c9739
+inst engmod/e2/0/b Beacon origin 4,35 rot 0 sig 04425194f5
+inst engmod/e2/0/u Asm3 recipe=engine-unit origin 9,37 rot 3 sig dfd7c18fbe
+inst engmod/e2/1 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 4,31 rot 0 sig eaa6cd3cd0
+inst engmod/e2/1/b Beacon origin 4,31 rot 0 sig 04425194f5
+inst engmod/e2/1/u Asm3 recipe=engine-unit origin 9,33 rot 3 sig dfd7c18fbe
+inst engmod/e2/2 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 4,27 rot 0 sig 16cea5b5df
+inst engmod/e2/2/b Beacon origin 4,27 rot 0 sig 04425194f5
+inst engmod/e2/2/u Asm3 recipe=engine-unit origin 9,29 rot 3 sig dfd7c18fbe
+inst engmod/e2/3 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 4,23 rot 0 sig 5770df2f1f
+inst engmod/e2/3/b Beacon origin 4,23 rot 0 sig 04425194f5
+inst engmod/e2/3/u Asm3 recipe=engine-unit origin 9,25 rot 3 sig dfd7c18fbe
+inst engmod/fe/0 FurnB ore=iron-ore plate=iron-plate origin 68,36 rot 0 sig 40aa5895c8
+inst engmod/fe/0/b Beacon origin 68,36 rot 0 sig 04425194f5
+inst engmod/fe/0/f EFurn recipe=iron-plate origin 73,36 rot 0 sig 9f142ae886
+inst engmod/fe/1 FurnB ore=iron-ore plate=iron-plate origin 68,33 rot 0 sig 911af89801
+inst engmod/fe/1/b Beacon origin 68,33 rot 0 sig 04425194f5
+inst engmod/fe/1/f EFurn recipe=iron-plate origin 73,33 rot 0 sig 9f142ae886
+inst engmod/fe/2 FurnB ore=iron-ore plate=iron-plate origin 68,30 rot 0 sig 4035afbc30
+inst engmod/fe/2/b Beacon origin 68,30 rot 0 sig 04425194f5
+inst engmod/fe/2/f EFurn recipe=iron-plate origin 73,30 rot 0 sig 9f142ae886
+inst engmod/fe/3 FurnB ore=iron-ore plate=iron-plate origin 68,27 rot 0 sig 5a669d4f12
+inst engmod/fe/3/b Beacon origin 68,27 rot 0 sig 04425194f5
+inst engmod/fe/3/f EFurn recipe=iron-plate origin 73,27 rot 0 sig 9f142ae886
+inst engmod/fe/4 FurnB ore=iron-ore plate=iron-plate origin 68,24 rot 0 sig 25b084828f
+inst engmod/fe/4/b Beacon origin 68,24 rot 0 sig 04425194f5
+inst engmod/fe/4/f EFurn recipe=iron-plate origin 73,24 rot 0 sig 9f142ae886
+inst engmod/fes/0 FurnB ore=iron-ore plate=iron-plate origin 58,36 rot 0 sig 6b8f899d6b
+inst engmod/fes/0/b Beacon origin 58,36 rot 0 sig 04425194f5
+inst engmod/fes/0/f EFurn recipe=iron-plate origin 63,36 rot 0 sig 9f142ae886
+inst engmod/fes/1 FurnB ore=iron-ore plate=iron-plate origin 58,33 rot 0 sig 7626d7ec63
+inst engmod/fes/1/b Beacon origin 58,33 rot 0 sig 04425194f5
+inst engmod/fes/1/f EFurn recipe=iron-plate origin 63,33 rot 0 sig 9f142ae886
+inst engmod/fes/2 FurnB ore=iron-ore plate=iron-plate origin 58,30 rot 0 sig fb31ae2098
+inst engmod/fes/2/b Beacon origin 58,30 rot 0 sig 04425194f5
+inst engmod/fes/2/f EFurn recipe=iron-plate origin 63,30 rot 0 sig 9f142ae886
+inst engmod/fes/3 FurnB ore=iron-ore plate=iron-plate origin 58,27 rot 0 sig 020a36853d
+inst engmod/fes/3/b Beacon origin 58,27 rot 0 sig 04425194f5
+inst engmod/fes/3/f EFurn recipe=iron-plate origin 63,27 rot 0 sig 9f142ae886
+inst engmod/fes/4 FurnB ore=iron-ore plate=iron-plate origin 58,24 rot 0 sig 2c2b5672b7
+inst engmod/fes/4/b Beacon origin 58,24 rot 0 sig 04425194f5
+inst engmod/fes/4/f EFurn recipe=iron-plate origin 63,24 rot 0 sig 9f142ae886
+inst engmod/fes/5 FurnB ore=iron-ore plate=iron-plate origin 58,21 rot 0 sig db0dca64d9
+inst engmod/fes/5/b Beacon origin 58,21 rot 0 sig 04425194f5
+inst engmod/fes/5/f EFurn recipe=iron-plate origin 63,21 rot 0 sig 9f142ae886
+inst engmod/fes/6 FurnB ore=iron-ore plate=iron-plate origin 58,18 rot 0 sig c01dede5dc
+inst engmod/fes/6/b Beacon origin 58,18 rot 0 sig 04425194f5
+inst engmod/fes/6/f EFurn recipe=iron-plate origin 63,18 rot 0 sig 9f142ae886
+inst engmod/fes/7 FurnB ore=iron-ore plate=iron-plate origin 58,15 rot 0 sig 0915238381
+inst engmod/fes/7/b Beacon origin 58,15 rot 0 sig 04425194f5
+inst engmod/fes/7/f EFurn recipe=iron-plate origin 63,15 rot 0 sig 9f142ae886
+inst engmod/gear/0 Asm1B a=iron-plate out=iron-gear-wheel recipe=iron-gear-wheel origin 37,35 rot 0 sig a7697d3e08
+inst engmod/gear/0/b Beacon origin 37,35 rot 0 sig 04425194f5
+inst engmod/gear/0/u Asm3 recipe=iron-gear-wheel origin 42,37 rot 3 sig 2ed5995fc7
+inst engmod/pipe/0 Asm1B a=iron-plate out=pipe recipe=pipe origin 26,35 rot 0 sig 66e897db21
+inst engmod/pipe/0/b Beacon origin 26,35 rot 0 sig 04425194f5
+inst engmod/pipe/0/u Asm3 recipe=pipe origin 31,37 rot 3 sig 2ed5995fc7
+inst engmod/st/0 FurnB ore=iron-plate plate=steel-plate origin 48,36 rot 0 sig 4be54987c6
+inst engmod/st/0/b Beacon origin 48,36 rot 0 sig 04425194f5
+inst engmod/st/0/f EFurn recipe=steel-plate origin 53,36 rot 0 sig 9f142ae886
+inst engmod/st/1 FurnB ore=iron-plate plate=steel-plate origin 48,33 rot 0 sig 3eeffc7c3d
+inst engmod/st/1/b Beacon origin 48,33 rot 0 sig 04425194f5
+inst engmod/st/1/f EFurn recipe=steel-plate origin 53,33 rot 0 sig 9f142ae886
+inst engmod/st/2 FurnB ore=iron-plate plate=steel-plate origin 48,30 rot 0 sig b125b8923c
+inst engmod/st/2/b Beacon origin 48,30 rot 0 sig 04425194f5
+inst engmod/st/2/f EFurn recipe=steel-plate origin 53,30 rot 0 sig 9f142ae886
+inst engmod/st/3 FurnB ore=iron-plate plate=steel-plate origin 48,27 rot 0 sig 6b7882a9ca
+inst engmod/st/3/b Beacon origin 48,27 rot 0 sig 04425194f5
+inst engmod/st/3/f EFurn recipe=steel-plate origin 53,27 rot 0 sig 9f142ae886
+inst engmod/st/4 FurnB ore=iron-plate plate=steel-plate origin 48,24 rot 0 sig ffeebff465
+inst engmod/st/4/b Beacon origin 48,24 rot 0 sig 04425194f5
+inst engmod/st/4/f EFurn recipe=steel-plate origin 53,24 rot 0 sig 9f142ae886
+inst engmod/st/5 FurnB ore=iron-plate plate=steel-plate origin 48,21 rot 0 sig a9c8b835a7
+inst engmod/st/5/b Beacon origin 48,21 rot 0 sig 04425194f5
+inst engmod/st/5/f EFurn recipe=steel-plate origin 53,21 rot 0 sig 9f142ae886
+inst engmod/st/6 FurnB ore=iron-plate plate=steel-plate origin 48,18 rot 0 sig 3bfdc0fa16
+inst engmod/st/6/b Beacon origin 48,18 rot 0 sig 04425194f5
+inst engmod/st/6/f EFurn recipe=steel-plate origin 53,18 rot 0 sig 9f142ae886
+inst engmod/st/7 FurnB ore=iron-plate plate=steel-plate origin 48,15 rot 0 sig 64c41164fd
+inst engmod/st/7/b Beacon origin 48,15 rot 0 sig 04425194f5
+inst engmod/st/7/f EFurn recipe=steel-plate origin 53,15 rot 0 sig 9f142ae886
+inst engmod/st/8 FurnB ore=iron-plate plate=steel-plate origin 48,12 rot 0 sig 9a4de628ea
+inst engmod/st/8/b Beacon origin 48,12 rot 0 sig 04425194f5
+inst engmod/st/8/f EFurn recipe=steel-plate origin 53,12 rot 0 sig 9f142ae886
 cover power power pole=medium-electric-pole
 port engmod.eng_a at 21,39 dir S lane R items engine-unit
 port engmod.eng_b at 10,39 dir S lane R items engine-unit
@@ -355,6 +355,7 @@ e power/p31 medium-electric-pole 76,34
 e power/p32 medium-electric-pole 62,36
 e power/p33 medium-electric-pole 54,39
 e power/p34 medium-electric-pole 69,39
+e power/p35 medium-electric-pole 20,41
 e ~engmod/e1/0/o/b0 transport-belt 25,35 S net=engmod/e1/0/o
 e ~engmod/e1/0/o/b1 transport-belt 25,36 S net=engmod/e1/0/o
 e ~engmod/e1/0/o/b2 transport-belt 25,37 S net=engmod/e1/0/o
@@ -590,9 +591,9 @@ e ~engmod/fes/0/o/b0 transport-belt 61,38 N net=engmod/fes/0/o
 e ~engmod/fes/0/o/b1 transport-belt 61,37 N net=engmod/fes/0/o
 e ~engmod/fes/0/o/b2 transport-belt 61,36 N net=engmod/fes/0/o
 e ~engmod/fes/0/o/i0 inserter 62,38 W net=engmod/fes/0/o
-e ~engmod/fes/0/p/b0 fast-transport-belt 67,36 S net=engmod/fes/0/p
-e ~engmod/fes/0/p/b1 fast-transport-belt 67,37 S net=engmod/fes/0/p
-e ~engmod/fes/0/p/b2 fast-transport-belt 67,38 S net=engmod/fes/0/p
+e ~engmod/fes/0/p/b0 express-transport-belt 67,36 S net=engmod/fes/0/p
+e ~engmod/fes/0/p/b1 express-transport-belt 67,37 S net=engmod/fes/0/p
+e ~engmod/fes/0/p/b2 express-transport-belt 67,38 S net=engmod/fes/0/p
 e ~engmod/fes/0/p/i0 inserter 66,36 W net=engmod/fes/0/p
 e ~engmod/fes/1/o/b0 transport-belt 61,35 N net=engmod/fes/1/o
 e ~engmod/fes/1/o/b1 transport-belt 61,34 N net=engmod/fes/1/o
@@ -601,7 +602,7 @@ e ~engmod/fes/1/o/i0 inserter 62,35 W net=engmod/fes/1/o
 e ~engmod/fes/1/p/b0 fast-transport-belt 67,33 S net=engmod/fes/1/p
 e ~engmod/fes/1/p/b1 fast-transport-belt 67,34 S net=engmod/fes/1/p
 e ~engmod/fes/1/p/b2 fast-transport-belt 67,35 S net=engmod/fes/1/p
-e ~engmod/fes/1/p/i0 fast-inserter 66,33 W net=engmod/fes/1/p
+e ~engmod/fes/1/p/i0 inserter 66,33 W net=engmod/fes/1/p
 e ~engmod/fes/2/o/b0 transport-belt 61,32 N net=engmod/fes/2/o
 e ~engmod/fes/2/o/b1 transport-belt 61,31 N net=engmod/fes/2/o
 e ~engmod/fes/2/o/b2 transport-belt 61,30 N net=engmod/fes/2/o
@@ -609,7 +610,7 @@ e ~engmod/fes/2/o/i0 inserter 62,32 W net=engmod/fes/2/o
 e ~engmod/fes/2/p/b0 fast-transport-belt 67,30 S net=engmod/fes/2/p
 e ~engmod/fes/2/p/b1 fast-transport-belt 67,31 S net=engmod/fes/2/p
 e ~engmod/fes/2/p/b2 fast-transport-belt 67,32 S net=engmod/fes/2/p
-e ~engmod/fes/2/p/i0 fast-inserter 66,30 W net=engmod/fes/2/p
+e ~engmod/fes/2/p/i0 inserter 66,30 W net=engmod/fes/2/p
 e ~engmod/fes/3/o/b0 transport-belt 61,29 N net=engmod/fes/3/o
 e ~engmod/fes/3/o/b1 transport-belt 61,28 N net=engmod/fes/3/o
 e ~engmod/fes/3/o/b2 transport-belt 61,27 N net=engmod/fes/3/o
@@ -617,7 +618,7 @@ e ~engmod/fes/3/o/i0 inserter 62,29 W net=engmod/fes/3/o
 e ~engmod/fes/3/p/b0 fast-transport-belt 67,27 S net=engmod/fes/3/p
 e ~engmod/fes/3/p/b1 fast-transport-belt 67,28 S net=engmod/fes/3/p
 e ~engmod/fes/3/p/b2 fast-transport-belt 67,29 S net=engmod/fes/3/p
-e ~engmod/fes/3/p/i0 fast-inserter 66,27 W net=engmod/fes/3/p
+e ~engmod/fes/3/p/i0 inserter 66,27 W net=engmod/fes/3/p
 e ~engmod/fes/4/o/b0 transport-belt 61,26 N net=engmod/fes/4/o
 e ~engmod/fes/4/o/b1 transport-belt 61,25 N net=engmod/fes/4/o
 e ~engmod/fes/4/o/b2 transport-belt 61,24 N net=engmod/fes/4/o
@@ -650,20 +651,20 @@ e ~engmod/fes/7/p/b0 transport-belt 67,15 S net=engmod/fes/7/p
 e ~engmod/fes/7/p/b1 transport-belt 67,16 S net=engmod/fes/7/p
 e ~engmod/fes/7/p/b2 transport-belt 67,17 S net=engmod/fes/7/p
 e ~engmod/fes/7/p/i0 inserter 66,15 W net=engmod/fes/7/p
-e ~engmod/fs/b0 fast-transport-belt 67,42 W net=engmod/fs
-e ~engmod/fs/b1 fast-transport-belt 66,42 W net=engmod/fs
-e ~engmod/fs/b2 fast-transport-belt 59,42 N net=engmod/fs
-e ~engmod/fs/b3 fast-transport-belt 59,41 N net=engmod/fs
-e ~engmod/fs/b4 fast-transport-belt 59,40 N net=engmod/fs
-e ~engmod/fs/b5 fast-transport-belt 59,39 W net=engmod/fs
-e ~engmod/fs/b6 fast-transport-belt 52,39 W net=engmod/fs
-e ~engmod/fs/b7 fast-transport-belt 51,39 N net=engmod/fs
-e ~engmod/fs/u0 fast-underground-belt 67,39 S net=engmod/fs ug=in
-e ~engmod/fs/u1 fast-underground-belt 67,41 S net=engmod/fs ug=out
-e ~engmod/fs/u2 fast-underground-belt 65,42 W net=engmod/fs ug=in
-e ~engmod/fs/u3 fast-underground-belt 60,42 W net=engmod/fs ug=out
-e ~engmod/fs/u4 fast-underground-belt 58,39 W net=engmod/fs ug=in
-e ~engmod/fs/u5 fast-underground-belt 53,39 W net=engmod/fs ug=out
+e ~engmod/fs/b0 express-transport-belt 67,42 W net=engmod/fs
+e ~engmod/fs/b1 express-transport-belt 66,42 W net=engmod/fs
+e ~engmod/fs/b2 express-transport-belt 59,42 N net=engmod/fs
+e ~engmod/fs/b3 express-transport-belt 59,41 N net=engmod/fs
+e ~engmod/fs/b4 express-transport-belt 59,40 N net=engmod/fs
+e ~engmod/fs/b5 express-transport-belt 59,39 W net=engmod/fs
+e ~engmod/fs/b6 express-transport-belt 52,39 W net=engmod/fs
+e ~engmod/fs/b7 express-transport-belt 51,39 N net=engmod/fs
+e ~engmod/fs/u0 express-underground-belt 67,39 S net=engmod/fs ug=in
+e ~engmod/fs/u1 express-underground-belt 67,41 S net=engmod/fs ug=out
+e ~engmod/fs/u2 express-underground-belt 65,42 W net=engmod/fs ug=in
+e ~engmod/fs/u3 express-underground-belt 60,42 W net=engmod/fs ug=out
+e ~engmod/fs/u4 express-underground-belt 58,39 W net=engmod/fs ug=in
+e ~engmod/fs/u5 express-underground-belt 53,39 W net=engmod/fs ug=out
 e ~engmod/gear/0/o/b0 transport-belt 47,35 S net=engmod/gear/0/o
 e ~engmod/gear/0/o/b1 transport-belt 47,36 S net=engmod/gear/0/o
 e ~engmod/gear/0/o/b2 transport-belt 47,37 S net=engmod/gear/0/o
@@ -685,35 +686,34 @@ e ~engmod/pipe/0/x/b1 transport-belt 29,37 N net=engmod/pipe/0/x
 e ~engmod/pipe/0/x/b2 transport-belt 29,36 N net=engmod/pipe/0/x
 e ~engmod/pipe/0/x/b3 transport-belt 29,35 N net=engmod/pipe/0/x
 e ~engmod/pipe/0/x/i0 fast-inserter 30,37 W net=engmod/pipe/0/x
-e ~engmod/pipes/b0 transport-belt 36,42 W net=engmod/pipes
-e ~engmod/pipes/b1 transport-belt 35,42 W net=engmod/pipes
-e ~engmod/pipes/b2 transport-belt 34,42 W net=engmod/pipes
-e ~engmod/pipes/b3 transport-belt 33,42 W net=engmod/pipes
-e ~engmod/pipes/b4 transport-belt 32,42 W net=engmod/pipes
-e ~engmod/pipes/b5 transport-belt 31,42 W net=engmod/pipes
-e ~engmod/pipes/b6 transport-belt 30,42 W net=engmod/pipes
-e ~engmod/pipes/b7 transport-belt 29,42 W net=engmod/pipes
-e ~engmod/pipes/b8 transport-belt 28,42 W net=engmod/pipes
-e ~engmod/pipes/b9 transport-belt 26,42 W net=engmod/pipes
-e ~engmod/pipes/b10 transport-belt 25,42 W net=engmod/pipes
-e ~engmod/pipes/b11 transport-belt 24,42 N net=engmod/pipes
-e ~engmod/pipes/b12 transport-belt 20,43 W net=engmod/pipes
-e ~engmod/pipes/b13 transport-belt 19,43 W net=engmod/pipes
-e ~engmod/pipes/b14 transport-belt 12,43 N net=engmod/pipes
-e ~engmod/pipes/b15 transport-belt 12,39 E net=engmod/pipes
-e ~engmod/pipes/b16 transport-belt 13,39 N net=engmod/pipes
-e ~engmod/pipes/s0 splitter 27,42 W net=engmod/pipes
-e ~engmod/pipes/u0 underground-belt 36,39 S net=engmod/pipes ug=in
-e ~engmod/pipes/u1 underground-belt 36,41 S net=engmod/pipes ug=out
-e ~engmod/pipes/u2 underground-belt 24,41 N net=engmod/pipes ug=in
-e ~engmod/pipes/u3 underground-belt 24,39 N net=engmod/pipes ug=out
-e ~engmod/pipes/u4 underground-belt 26,43 W net=engmod/pipes ug=in
-e ~engmod/pipes/u5 underground-belt 21,43 W net=engmod/pipes ug=out
-e ~engmod/pipes/u6 underground-belt 18,43 W net=engmod/pipes ug=in
-e ~engmod/pipes/u7 underground-belt 13,43 W net=engmod/pipes ug=out
-e ~engmod/pipes/u8 underground-belt 12,42 N net=engmod/pipes ug=in
-e ~engmod/pipes/u9 underground-belt 12,40 N net=engmod/pipes ug=out
-e ~engmod/st/0/o/b0 fast-transport-belt 51,38 N net=engmod/st/0/o
+e ~engmod/pipes/b0 transport-belt 21,43 W net=engmod/pipes
+e ~engmod/pipes/b1 transport-belt 20,43 W net=engmod/pipes
+e ~engmod/pipes/b2 transport-belt 19,43 W net=engmod/pipes
+e ~engmod/pipes/b3 transport-belt 12,43 N net=engmod/pipes
+e ~engmod/pipes/b4 transport-belt 12,39 E net=engmod/pipes
+e ~engmod/pipes/b5 transport-belt 13,39 N net=engmod/pipes
+e ~engmod/pipes/b6 transport-belt 36,43 W net=engmod/pipes
+e ~engmod/pipes/b7 transport-belt 35,43 W net=engmod/pipes
+e ~engmod/pipes/b8 transport-belt 34,43 W net=engmod/pipes
+e ~engmod/pipes/b9 transport-belt 33,43 W net=engmod/pipes
+e ~engmod/pipes/b10 transport-belt 32,43 W net=engmod/pipes
+e ~engmod/pipes/b11 transport-belt 31,43 W net=engmod/pipes
+e ~engmod/pipes/b12 transport-belt 30,43 W net=engmod/pipes
+e ~engmod/pipes/b13 transport-belt 23,43 N net=engmod/pipes
+e ~engmod/pipes/b14 transport-belt 23,42 E net=engmod/pipes
+e ~engmod/pipes/b15 transport-belt 24,42 N net=engmod/pipes
+e ~engmod/pipes/i0 inserter 22,43 E net=engmod/pipes
+e ~engmod/pipes/u0 underground-belt 18,43 W net=engmod/pipes ug=in
+e ~engmod/pipes/u1 underground-belt 13,43 W net=engmod/pipes ug=out
+e ~engmod/pipes/u2 underground-belt 12,42 N net=engmod/pipes ug=in
+e ~engmod/pipes/u3 underground-belt 12,40 N net=engmod/pipes ug=out
+e ~engmod/pipes/u4 underground-belt 36,39 S net=engmod/pipes ug=in
+e ~engmod/pipes/u5 underground-belt 36,42 S net=engmod/pipes ug=out
+e ~engmod/pipes/u6 underground-belt 29,43 W net=engmod/pipes ug=in
+e ~engmod/pipes/u7 underground-belt 24,43 W net=engmod/pipes ug=out
+e ~engmod/pipes/u8 underground-belt 24,41 N net=engmod/pipes ug=in
+e ~engmod/pipes/u9 underground-belt 24,39 N net=engmod/pipes ug=out
+e ~engmod/st/0/o/b0 express-transport-belt 51,38 N net=engmod/st/0/o
 e ~engmod/st/0/o/b1 fast-transport-belt 51,37 N net=engmod/st/0/o
 e ~engmod/st/0/o/b2 fast-transport-belt 51,36 N net=engmod/st/0/o
 e ~engmod/st/0/o/i0 inserter 52,38 W net=engmod/st/0/o

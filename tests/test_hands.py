@@ -98,7 +98,7 @@ class RungTest(unittest.TestCase):
         self.assertAlmostEqual(rate, 2.5)
 
     def test_onto_a_belt_loses_nothing_at_hand_one(self):
-        # the derating starts at hand 3 (lanes._ONTO_BELT)
+        # a hand of 3 or more waits on the belt (lanes.inserter_rate)
         self.assertAlmostEqual(hands.choose(0.5, True, hand=1)[1],
                                hands.choose(0.5, False, hand=1)[1])
         self.assertLess(hands._rate("fast-inserter", 3, 1, True, CAT),

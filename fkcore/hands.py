@@ -113,10 +113,17 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
     for key, node in g.nodes.items():
         if node.kind != "inserter":
             continue
-        onto[key] = any(g.nodes[b].kind in lanesmod._BELTS
-                        for b, via in g.succ.get(key, ()) if via == "drop")
+        onto[key] = lanesmod.drops_onto(g, key, cat)
         need[key] = sum(res.required.get((key, ""), {}).values())
-    need = _shared(g, lay, need)
+    # a hand this step leaves as it is (a long-handed one, a pinned one) carries what it can
+    held = {}
+    for key in need:
+        e = lay.entities.get(key)
+        if e is not None and (key in fixed or e.name not in short) and cat.has_entity(e.name):
+            rate = _rate(e.name, hand, bulk_hand, onto[key], cat, lanesmod._turn_of(g.nodes[key]))
+            if rate is not None:
+                held[key] = rate
+    need = _shared(g, lay, need, held)
     mine, pinned, thin, longs = {}, 0, [], []
     for key, e in lay.entities.items():
         if key in need and key in fixed and e.name in short and cat.has_entity(e.name):
@@ -283,9 +290,11 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
     return new, lines, changed
 
 
-def _shared(g, lay, need):
+def _shared(g, lay, need, held=None):
     """Each hand's share of its link (3.9.5): the hands of one net into (or out of) one machine
-    work side by side, so each carries the link's flow over their number. The required flows
+    work side by side, so each carries the link's flow over their number. A hand of ``held``
+    ({key: items/s}: one whose rung is not this step's to choose) carries no more than its
+    rate, and the hands beside it share what that leaves. The required flows
     have no capacities, so the first hand along a belt takes it all, and judged alone it looked
     short while the second stood idle (two fast hands into a chest of 4/s: 4/s on the first)."""
     def machine(node_id):
@@ -308,9 +317,14 @@ def _shared(g, lay, need):
     out = dict(need)
     for keys in group.values():
         if len(keys) > 1:
-            share = sum(need[k] for k in keys) / len(keys)
-            for k in keys:
-                out[k] = share
+            left, free = sum(need[k] for k in keys), list(keys)
+            for k in sorted((k for k in keys if k in (held or {})), key=lambda k: held[k]):
+                if len(free) > 1 and held[k] < left / len(free):
+                    out[k] = held[k]
+                    left -= held[k]
+                    free.remove(k)
+            for k in free:
+                out[k] = left / len(free)
     return out
 
 

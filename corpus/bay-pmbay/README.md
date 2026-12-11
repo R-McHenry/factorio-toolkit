@@ -59,3 +59,7 @@ No routing meets the ask. The ask stays as the plan states it (C4); the figure t
 carry is 2.037/s over its consumer ends, split as the asks are split. Oracle so far:
 not measured. Whether to lower the ask, add machines or leave the entry out is
 Rory's call.
+
+## The stored layout (2026-12-11)
+
+`layout.fkp` is the router's own, round 2 of `corpus/ROUNDS.json` (`tools/corpus.py route bay-pmbay --write`), judged complete and admitted by the oracle at Factorio 2.1.27. It replaces the layout stored before: a maker in the layout stored before put less on its belt than its figure, by an inserter's measured rate onto a belt.

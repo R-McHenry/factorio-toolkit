@@ -1,119 +1,119 @@
 fkp 2 factory design
 size 88x60
-inst pmchain PMChain origin 4,4 rot 0 sig 4796126c88
-inst pmchain/cua/0 FurnB ore=copper-ore plate=copper-plate origin 4,35 rot 0 sig 337a56a7ba
-inst pmchain/cua/0/b Beacon origin 4,35 rot 0 sig 0ba690cc2a
-inst pmchain/cua/0/f EFurn recipe=copper-plate origin 9,35 rot 0 sig e4c86cf0dd
-inst pmchain/cua/1 FurnB ore=copper-ore plate=copper-plate origin 4,32 rot 0 sig 5e45cf3c19
-inst pmchain/cua/1/b Beacon origin 4,32 rot 0 sig 0ba690cc2a
-inst pmchain/cua/1/f EFurn recipe=copper-plate origin 9,32 rot 0 sig e4c86cf0dd
-inst pmchain/cua/2 FurnB ore=copper-ore plate=copper-plate origin 4,29 rot 0 sig a37cd32706
-inst pmchain/cua/2/b Beacon origin 4,29 rot 0 sig 0ba690cc2a
-inst pmchain/cua/2/f EFurn recipe=copper-plate origin 9,29 rot 0 sig e4c86cf0dd
-inst pmchain/cua/3 FurnB ore=copper-ore plate=copper-plate origin 4,26 rot 0 sig e8831ab137
-inst pmchain/cua/3/b Beacon origin 4,26 rot 0 sig 0ba690cc2a
-inst pmchain/cua/3/f EFurn recipe=copper-plate origin 9,26 rot 0 sig e4c86cf0dd
-inst pmchain/cua/4 FurnB ore=copper-ore plate=copper-plate origin 4,23 rot 0 sig 9bf18c9751
-inst pmchain/cua/4/b Beacon origin 4,23 rot 0 sig 0ba690cc2a
-inst pmchain/cua/4/f EFurn recipe=copper-plate origin 9,23 rot 0 sig e4c86cf0dd
-inst pmchain/cur/0 FurnB ore=copper-ore plate=copper-plate origin 44,35 rot 0 sig 5088eddb53
-inst pmchain/cur/0/b Beacon origin 44,35 rot 0 sig 0ba690cc2a
-inst pmchain/cur/0/f EFurn recipe=copper-plate origin 49,35 rot 0 sig e4c86cf0dd
-inst pmchain/cur/1 FurnB ore=copper-ore plate=copper-plate origin 44,32 rot 0 sig 471b457152
-inst pmchain/cur/1/b Beacon origin 44,32 rot 0 sig 0ba690cc2a
-inst pmchain/cur/1/f EFurn recipe=copper-plate origin 49,32 rot 0 sig e4c86cf0dd
-inst pmchain/cur/2 FurnB ore=copper-ore plate=copper-plate origin 44,29 rot 0 sig 890ec6a5a6
-inst pmchain/cur/2/b Beacon origin 44,29 rot 0 sig 0ba690cc2a
-inst pmchain/cur/2/f EFurn recipe=copper-plate origin 49,29 rot 0 sig e4c86cf0dd
-inst pmchain/fea/0 FurnB ore=iron-ore plate=iron-plate origin 14,35 rot 0 sig 9befc7625b
-inst pmchain/fea/0/b Beacon origin 14,35 rot 0 sig 0ba690cc2a
-inst pmchain/fea/0/f EFurn recipe=iron-plate origin 19,35 rot 0 sig e4c86cf0dd
-inst pmchain/fea/1 FurnB ore=iron-ore plate=iron-plate origin 14,32 rot 0 sig 97475ad925
-inst pmchain/fea/1/b Beacon origin 14,32 rot 0 sig 0ba690cc2a
-inst pmchain/fea/1/f EFurn recipe=iron-plate origin 19,32 rot 0 sig e4c86cf0dd
-inst pmchain/fea/2 FurnB ore=iron-ore plate=iron-plate origin 14,29 rot 0 sig bdd353e847
-inst pmchain/fea/2/b Beacon origin 14,29 rot 0 sig 0ba690cc2a
-inst pmchain/fea/2/f EFurn recipe=iron-plate origin 19,29 rot 0 sig e4c86cf0dd
-inst pmchain/fea/3 FurnB ore=iron-ore plate=iron-plate origin 14,26 rot 0 sig e2295e47ba
-inst pmchain/fea/3/b Beacon origin 14,26 rot 0 sig 0ba690cc2a
-inst pmchain/fea/3/f EFurn recipe=iron-plate origin 19,26 rot 0 sig e4c86cf0dd
-inst pmchain/ga/0 GreenB origin 24,31 rot 0 sig 4670e885da
-inst pmchain/ga/0/b1 Beacon origin 24,31 rot 0 sig 0ba690cc2a
-inst pmchain/ga/0/b2 Beacon origin 24,34 rot 0 sig 0ba690cc2a
-inst pmchain/ga/0/c Asm3 recipe=copper-cable origin 29,31 rot 0 sig 3bd947971b
-inst pmchain/ga/0/g Asm3 recipe=electronic-circuit origin 29,35 rot 0 sig 36d44730b6
-inst pmchain/ga/1 GreenB origin 24,24 rot 0 sig 9771398cd4
-inst pmchain/ga/1/b1 Beacon origin 24,24 rot 0 sig 0ba690cc2a
-inst pmchain/ga/1/b2 Beacon origin 24,27 rot 0 sig 0ba690cc2a
-inst pmchain/ga/1/c Asm3 recipe=copper-cable origin 29,24 rot 0 sig 3bd947971b
-inst pmchain/ga/1/g Asm3 recipe=electronic-circuit origin 29,28 rot 0 sig 36d44730b6
-inst pmchain/gb/0 GreenB origin 34,31 rot 0 sig ff63eded9f
-inst pmchain/gb/0/b1 Beacon origin 34,31 rot 0 sig 0ba690cc2a
-inst pmchain/gb/0/b2 Beacon origin 34,34 rot 0 sig 0ba690cc2a
-inst pmchain/gb/0/c Asm3 recipe=copper-cable origin 39,31 rot 0 sig 3bd947971b
-inst pmchain/gb/0/g Asm3 recipe=electronic-circuit origin 39,35 rot 0 sig 36d44730b6
-inst pmchain/pl PlasPair origin 54,46 rot 0 sig 0477692828
-inst pmchain/pl/p1 Plas2 origin 54,46 rot 0 sig 7b2550af29
-inst pmchain/pl/p1/b1 Beacon origin 54,46 rot 0 sig 0ba690cc2a
-inst pmchain/pl/p1/b2 Beacon origin 54,50 rot 0 sig 0ba690cc2a
-inst pmchain/pl/p1/m1 Chem recipe=plastic-bar origin 59,48 rot 3 sig 2bb1263c9b
-inst pmchain/pl/p1/m2 Chem recipe=plastic-bar origin 59,52 rot 3 sig 2bb1263c9b
-inst pmchain/pl/p2 Plas2 origin 66,46 rot 0 sig 6818a4c219
-inst pmchain/pl/p2/b1 Beacon origin 66,46 rot 0 sig 0ba690cc2a
-inst pmchain/pl/p2/b2 Beacon origin 66,50 rot 0 sig 0ba690cc2a
-inst pmchain/pl/p2/m1 Chem recipe=plastic-bar origin 71,48 rot 3 sig 2bb1263c9b
-inst pmchain/pl/p2/m2 Chem recipe=plastic-bar origin 71,52 rot 3 sig 2bb1263c9b
-inst pmchain/prod/0 ProdB origin 77,34 rot 0 sig 6d40d468c5
-inst pmchain/prod/0/b Beacon origin 77,34 rot 0 sig 0ba690cc2a
-inst pmchain/prod/0/u Asm3 recipe=productivity-module origin 82,36 rot 3 sig 3bd947971b
-inst pmchain/prod/1 ProdB origin 77,30 rot 0 sig 21e6f9423e
-inst pmchain/prod/1/b Beacon origin 77,30 rot 0 sig 0ba690cc2a
-inst pmchain/prod/1/u Asm3 recipe=productivity-module origin 82,32 rot 3 sig 3bd947971b
-inst pmchain/prod/2 ProdB origin 77,26 rot 0 sig cdec257447
-inst pmchain/prod/2/b Beacon origin 77,26 rot 0 sig 0ba690cc2a
-inst pmchain/prod/2/u Asm3 recipe=productivity-module origin 82,28 rot 3 sig 3bd947971b
-inst pmchain/prod/3 ProdB origin 77,22 rot 0 sig 082743727e
-inst pmchain/prod/3/b Beacon origin 77,22 rot 0 sig 0ba690cc2a
-inst pmchain/prod/3/u Asm3 recipe=productivity-module origin 82,24 rot 3 sig 3bd947971b
-inst pmchain/prod/4 ProdB origin 77,18 rot 0 sig 7c935e4966
-inst pmchain/prod/4/b Beacon origin 77,18 rot 0 sig 0ba690cc2a
-inst pmchain/prod/4/u Asm3 recipe=productivity-module origin 82,20 rot 3 sig 3bd947971b
-inst pmchain/rp RedPair origin 54,5 rot 0 sig 99993f0e4c
-inst pmchain/rp/red2/0 RedB origin 66,27 rot 0 sig 5a5b6ed1d5
-inst pmchain/rp/red2/0/b1 Beacon origin 66,27 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red2/0/b2 Beacon origin 66,30 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red2/0/b3 Beacon origin 66,33 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red2/0/c Asm3 recipe=copper-cable origin 71,31 rot 0 sig 3bd947971b
-inst pmchain/rp/red2/0/r1 Asm3 recipe=advanced-circuit origin 71,27 rot 0 sig 36d44730b6
-inst pmchain/rp/red2/0/r2 Asm3 recipe=advanced-circuit origin 71,35 rot 0 sig 36d44730b6
-inst pmchain/rp/red2/1 RedB origin 66,16 rot 0 sig 158b2ab095
-inst pmchain/rp/red2/1/b1 Beacon origin 66,16 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red2/1/b2 Beacon origin 66,19 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red2/1/b3 Beacon origin 66,22 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red2/1/c Asm3 recipe=copper-cable origin 71,20 rot 0 sig 3bd947971b
-inst pmchain/rp/red2/1/r1 Asm3 recipe=advanced-circuit origin 71,16 rot 0 sig 36d44730b6
-inst pmchain/rp/red2/1/r2 Asm3 recipe=advanced-circuit origin 71,24 rot 0 sig 36d44730b6
-inst pmchain/rp/red/0 RedB origin 54,27 rot 0 sig 2f19af7d6b
-inst pmchain/rp/red/0/b1 Beacon origin 54,27 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red/0/b2 Beacon origin 54,30 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red/0/b3 Beacon origin 54,33 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red/0/c Asm3 recipe=copper-cable origin 59,31 rot 0 sig 3bd947971b
-inst pmchain/rp/red/0/r1 Asm3 recipe=advanced-circuit origin 59,27 rot 0 sig 36d44730b6
-inst pmchain/rp/red/0/r2 Asm3 recipe=advanced-circuit origin 59,35 rot 0 sig 36d44730b6
-inst pmchain/rp/red/1 RedB origin 54,16 rot 0 sig 2248ad3b39
-inst pmchain/rp/red/1/b1 Beacon origin 54,16 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red/1/b2 Beacon origin 54,19 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red/1/b3 Beacon origin 54,22 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red/1/c Asm3 recipe=copper-cable origin 59,20 rot 0 sig 3bd947971b
-inst pmchain/rp/red/1/r1 Asm3 recipe=advanced-circuit origin 59,16 rot 0 sig 36d44730b6
-inst pmchain/rp/red/1/r2 Asm3 recipe=advanced-circuit origin 59,24 rot 0 sig 36d44730b6
-inst pmchain/rp/red/2 RedB origin 54,5 rot 0 sig 4390bda9a0
-inst pmchain/rp/red/2/b1 Beacon origin 54,5 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red/2/b2 Beacon origin 54,8 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red/2/b3 Beacon origin 54,11 rot 0 sig 0ba690cc2a
-inst pmchain/rp/red/2/c Asm3 recipe=copper-cable origin 59,9 rot 0 sig 3bd947971b
-inst pmchain/rp/red/2/r1 Asm3 recipe=advanced-circuit origin 59,5 rot 0 sig 36d44730b6
-inst pmchain/rp/red/2/r2 Asm3 recipe=advanced-circuit origin 59,13 rot 0 sig 36d44730b6
+inst pmchain PMChain origin 4,4 rot 0 sig 1b6079e300
+inst pmchain/cua/0 FurnB ore=copper-ore plate=copper-plate origin 4,35 rot 0 sig 24b672c2d8
+inst pmchain/cua/0/b Beacon origin 4,35 rot 0 sig 04425194f5
+inst pmchain/cua/0/f EFurn recipe=copper-plate origin 9,35 rot 0 sig 9f142ae886
+inst pmchain/cua/1 FurnB ore=copper-ore plate=copper-plate origin 4,32 rot 0 sig fcb4a10b31
+inst pmchain/cua/1/b Beacon origin 4,32 rot 0 sig 04425194f5
+inst pmchain/cua/1/f EFurn recipe=copper-plate origin 9,32 rot 0 sig 9f142ae886
+inst pmchain/cua/2 FurnB ore=copper-ore plate=copper-plate origin 4,29 rot 0 sig 1234d7a7f2
+inst pmchain/cua/2/b Beacon origin 4,29 rot 0 sig 04425194f5
+inst pmchain/cua/2/f EFurn recipe=copper-plate origin 9,29 rot 0 sig 9f142ae886
+inst pmchain/cua/3 FurnB ore=copper-ore plate=copper-plate origin 4,26 rot 0 sig 5b19e44a19
+inst pmchain/cua/3/b Beacon origin 4,26 rot 0 sig 04425194f5
+inst pmchain/cua/3/f EFurn recipe=copper-plate origin 9,26 rot 0 sig 9f142ae886
+inst pmchain/cua/4 FurnB ore=copper-ore plate=copper-plate origin 4,23 rot 0 sig b2a7d72f7b
+inst pmchain/cua/4/b Beacon origin 4,23 rot 0 sig 04425194f5
+inst pmchain/cua/4/f EFurn recipe=copper-plate origin 9,23 rot 0 sig 9f142ae886
+inst pmchain/cur/0 FurnB ore=copper-ore plate=copper-plate origin 44,35 rot 0 sig f61c287a4d
+inst pmchain/cur/0/b Beacon origin 44,35 rot 0 sig 04425194f5
+inst pmchain/cur/0/f EFurn recipe=copper-plate origin 49,35 rot 0 sig 9f142ae886
+inst pmchain/cur/1 FurnB ore=copper-ore plate=copper-plate origin 44,32 rot 0 sig db04893900
+inst pmchain/cur/1/b Beacon origin 44,32 rot 0 sig 04425194f5
+inst pmchain/cur/1/f EFurn recipe=copper-plate origin 49,32 rot 0 sig 9f142ae886
+inst pmchain/cur/2 FurnB ore=copper-ore plate=copper-plate origin 44,29 rot 0 sig f0277cb717
+inst pmchain/cur/2/b Beacon origin 44,29 rot 0 sig 04425194f5
+inst pmchain/cur/2/f EFurn recipe=copper-plate origin 49,29 rot 0 sig 9f142ae886
+inst pmchain/fea/0 FurnB ore=iron-ore plate=iron-plate origin 14,35 rot 0 sig 9a3ad8cfb8
+inst pmchain/fea/0/b Beacon origin 14,35 rot 0 sig 04425194f5
+inst pmchain/fea/0/f EFurn recipe=iron-plate origin 19,35 rot 0 sig 9f142ae886
+inst pmchain/fea/1 FurnB ore=iron-ore plate=iron-plate origin 14,32 rot 0 sig d9a919adad
+inst pmchain/fea/1/b Beacon origin 14,32 rot 0 sig 04425194f5
+inst pmchain/fea/1/f EFurn recipe=iron-plate origin 19,32 rot 0 sig 9f142ae886
+inst pmchain/fea/2 FurnB ore=iron-ore plate=iron-plate origin 14,29 rot 0 sig 26f3147314
+inst pmchain/fea/2/b Beacon origin 14,29 rot 0 sig 04425194f5
+inst pmchain/fea/2/f EFurn recipe=iron-plate origin 19,29 rot 0 sig 9f142ae886
+inst pmchain/fea/3 FurnB ore=iron-ore plate=iron-plate origin 14,26 rot 0 sig 7aef200f5d
+inst pmchain/fea/3/b Beacon origin 14,26 rot 0 sig 04425194f5
+inst pmchain/fea/3/f EFurn recipe=iron-plate origin 19,26 rot 0 sig 9f142ae886
+inst pmchain/ga/0 GreenB origin 24,31 rot 0 sig e182399d8c
+inst pmchain/ga/0/b1 Beacon origin 24,31 rot 0 sig 04425194f5
+inst pmchain/ga/0/b2 Beacon origin 24,34 rot 0 sig 04425194f5
+inst pmchain/ga/0/c Asm3 recipe=copper-cable origin 29,31 rot 0 sig 2ed5995fc7
+inst pmchain/ga/0/g Asm3 recipe=electronic-circuit origin 29,35 rot 0 sig dfd7c18fbe
+inst pmchain/ga/1 GreenB origin 24,24 rot 0 sig e4c472e83e
+inst pmchain/ga/1/b1 Beacon origin 24,24 rot 0 sig 04425194f5
+inst pmchain/ga/1/b2 Beacon origin 24,27 rot 0 sig 04425194f5
+inst pmchain/ga/1/c Asm3 recipe=copper-cable origin 29,24 rot 0 sig 2ed5995fc7
+inst pmchain/ga/1/g Asm3 recipe=electronic-circuit origin 29,28 rot 0 sig dfd7c18fbe
+inst pmchain/gb/0 GreenB origin 34,31 rot 0 sig 1e3e9b27ab
+inst pmchain/gb/0/b1 Beacon origin 34,31 rot 0 sig 04425194f5
+inst pmchain/gb/0/b2 Beacon origin 34,34 rot 0 sig 04425194f5
+inst pmchain/gb/0/c Asm3 recipe=copper-cable origin 39,31 rot 0 sig 2ed5995fc7
+inst pmchain/gb/0/g Asm3 recipe=electronic-circuit origin 39,35 rot 0 sig dfd7c18fbe
+inst pmchain/pl PlasPair origin 54,46 rot 0 sig f58d063991
+inst pmchain/pl/p1 Plas2 origin 54,46 rot 0 sig 98d28e0975
+inst pmchain/pl/p1/b1 Beacon origin 54,46 rot 0 sig 04425194f5
+inst pmchain/pl/p1/b2 Beacon origin 54,50 rot 0 sig 04425194f5
+inst pmchain/pl/p1/m1 Chem recipe=plastic-bar origin 59,48 rot 3 sig e8e4916671
+inst pmchain/pl/p1/m2 Chem recipe=plastic-bar origin 59,52 rot 3 sig e8e4916671
+inst pmchain/pl/p2 Plas2 origin 66,46 rot 0 sig ad966ff760
+inst pmchain/pl/p2/b1 Beacon origin 66,46 rot 0 sig 04425194f5
+inst pmchain/pl/p2/b2 Beacon origin 66,50 rot 0 sig 04425194f5
+inst pmchain/pl/p2/m1 Chem recipe=plastic-bar origin 71,48 rot 3 sig e8e4916671
+inst pmchain/pl/p2/m2 Chem recipe=plastic-bar origin 71,52 rot 3 sig e8e4916671
+inst pmchain/prod/0 ProdB origin 77,34 rot 0 sig 398335588a
+inst pmchain/prod/0/b Beacon origin 77,34 rot 0 sig 04425194f5
+inst pmchain/prod/0/u Asm3 recipe=productivity-module origin 82,36 rot 3 sig 2ed5995fc7
+inst pmchain/prod/1 ProdB origin 77,30 rot 0 sig 8f16807915
+inst pmchain/prod/1/b Beacon origin 77,30 rot 0 sig 04425194f5
+inst pmchain/prod/1/u Asm3 recipe=productivity-module origin 82,32 rot 3 sig 2ed5995fc7
+inst pmchain/prod/2 ProdB origin 77,26 rot 0 sig f25718b2e5
+inst pmchain/prod/2/b Beacon origin 77,26 rot 0 sig 04425194f5
+inst pmchain/prod/2/u Asm3 recipe=productivity-module origin 82,28 rot 3 sig 2ed5995fc7
+inst pmchain/prod/3 ProdB origin 77,22 rot 0 sig 5eb9c58e9c
+inst pmchain/prod/3/b Beacon origin 77,22 rot 0 sig 04425194f5
+inst pmchain/prod/3/u Asm3 recipe=productivity-module origin 82,24 rot 3 sig 2ed5995fc7
+inst pmchain/prod/4 ProdB origin 77,18 rot 0 sig c47196fc13
+inst pmchain/prod/4/b Beacon origin 77,18 rot 0 sig 04425194f5
+inst pmchain/prod/4/u Asm3 recipe=productivity-module origin 82,20 rot 3 sig 2ed5995fc7
+inst pmchain/rp RedPair origin 54,5 rot 0 sig 6273610f01
+inst pmchain/rp/red2/0 RedB origin 66,27 rot 0 sig dd5c9164aa
+inst pmchain/rp/red2/0/b1 Beacon origin 66,27 rot 0 sig 04425194f5
+inst pmchain/rp/red2/0/b2 Beacon origin 66,30 rot 0 sig 04425194f5
+inst pmchain/rp/red2/0/b3 Beacon origin 66,33 rot 0 sig 04425194f5
+inst pmchain/rp/red2/0/c Asm3 recipe=copper-cable origin 71,31 rot 0 sig 2ed5995fc7
+inst pmchain/rp/red2/0/r1 Asm3 recipe=advanced-circuit origin 71,27 rot 0 sig dfd7c18fbe
+inst pmchain/rp/red2/0/r2 Asm3 recipe=advanced-circuit origin 71,35 rot 0 sig dfd7c18fbe
+inst pmchain/rp/red2/1 RedB origin 66,16 rot 0 sig d4d86b5c31
+inst pmchain/rp/red2/1/b1 Beacon origin 66,16 rot 0 sig 04425194f5
+inst pmchain/rp/red2/1/b2 Beacon origin 66,19 rot 0 sig 04425194f5
+inst pmchain/rp/red2/1/b3 Beacon origin 66,22 rot 0 sig 04425194f5
+inst pmchain/rp/red2/1/c Asm3 recipe=copper-cable origin 71,20 rot 0 sig 2ed5995fc7
+inst pmchain/rp/red2/1/r1 Asm3 recipe=advanced-circuit origin 71,16 rot 0 sig dfd7c18fbe
+inst pmchain/rp/red2/1/r2 Asm3 recipe=advanced-circuit origin 71,24 rot 0 sig dfd7c18fbe
+inst pmchain/rp/red/0 RedB origin 54,27 rot 0 sig ed6fb56a1e
+inst pmchain/rp/red/0/b1 Beacon origin 54,27 rot 0 sig 04425194f5
+inst pmchain/rp/red/0/b2 Beacon origin 54,30 rot 0 sig 04425194f5
+inst pmchain/rp/red/0/b3 Beacon origin 54,33 rot 0 sig 04425194f5
+inst pmchain/rp/red/0/c Asm3 recipe=copper-cable origin 59,31 rot 0 sig 2ed5995fc7
+inst pmchain/rp/red/0/r1 Asm3 recipe=advanced-circuit origin 59,27 rot 0 sig dfd7c18fbe
+inst pmchain/rp/red/0/r2 Asm3 recipe=advanced-circuit origin 59,35 rot 0 sig dfd7c18fbe
+inst pmchain/rp/red/1 RedB origin 54,16 rot 0 sig d65a7db3c1
+inst pmchain/rp/red/1/b1 Beacon origin 54,16 rot 0 sig 04425194f5
+inst pmchain/rp/red/1/b2 Beacon origin 54,19 rot 0 sig 04425194f5
+inst pmchain/rp/red/1/b3 Beacon origin 54,22 rot 0 sig 04425194f5
+inst pmchain/rp/red/1/c Asm3 recipe=copper-cable origin 59,20 rot 0 sig 2ed5995fc7
+inst pmchain/rp/red/1/r1 Asm3 recipe=advanced-circuit origin 59,16 rot 0 sig dfd7c18fbe
+inst pmchain/rp/red/1/r2 Asm3 recipe=advanced-circuit origin 59,24 rot 0 sig dfd7c18fbe
+inst pmchain/rp/red/2 RedB origin 54,5 rot 0 sig b8215fd285
+inst pmchain/rp/red/2/b1 Beacon origin 54,5 rot 0 sig 04425194f5
+inst pmchain/rp/red/2/b2 Beacon origin 54,8 rot 0 sig 04425194f5
+inst pmchain/rp/red/2/b3 Beacon origin 54,11 rot 0 sig 04425194f5
+inst pmchain/rp/red/2/c Asm3 recipe=copper-cable origin 59,9 rot 0 sig 2ed5995fc7
+inst pmchain/rp/red/2/r1 Asm3 recipe=advanced-circuit origin 59,5 rot 0 sig dfd7c18fbe
+inst pmchain/rp/red/2/r2 Asm3 recipe=advanced-circuit origin 59,13 rot 0 sig dfd7c18fbe
 cover power power pole=medium-electric-pole
 port pmchain.coal_in at 59,55 dir N lane R items coal
 port pmchain.cu_in at 3,55 dir N lane LR items copper-ore|copper-ore
@@ -341,10 +341,10 @@ e power/p9 medium-electric-pole 14,23
 e power/p10 medium-electric-pole 60,23
 e power/p11 medium-electric-pole 72,23
 e power/p12 medium-electric-pole 65,24
-e power/p13 medium-electric-pole 32,25
-e power/p14 medium-electric-pole 41,25
-e power/p15 medium-electric-pole 74,25
-e power/p16 medium-electric-pole 8,26
+e power/p13 medium-electric-pole 74,25
+e power/p14 medium-electric-pole 8,26
+e power/p15 medium-electric-pole 32,26
+e power/p16 medium-electric-pole 37,26
 e power/p17 medium-electric-pole 12,27
 e power/p18 medium-electric-pole 22,27
 e power/p19 medium-electric-pole 28,28
@@ -365,10 +365,12 @@ e power/p33 medium-electric-pole 72,34
 e power/p34 medium-electric-pole 8,35
 e power/p35 medium-electric-pole 18,35
 e power/p36 medium-electric-pole 49,38
-e power/p37 medium-electric-pole 71,40
-e power/p38 medium-electric-pole 58,41
-e power/p39 medium-electric-pole 59,49
-e power/p40 medium-electric-pole 71,49
+e power/p37 medium-electric-pole 59,39
+e power/p38 medium-electric-pole 71,40
+e power/p39 medium-electric-pole 58,41
+e power/p40 medium-electric-pole 59,49
+e power/p41 medium-electric-pole 71,49
+e power/p42 medium-electric-pole 61,53
 e ~pmchain/coal_/b0 transport-belt 63,59 N net=pmchain/coal_
 e ~pmchain/cu1|pmchain/fe1/b0 fast-transport-belt 24,39 E net=pmchain/cu1|pmchain/fe1
 e ~pmchain/cu1|pmchain/fe1/b1 fast-transport-belt 25,39 E net=pmchain/cu1|pmchain/fe1
@@ -378,15 +380,9 @@ e ~pmchain/cu1|pmchain/fe1/b4 transport-belt 27,40 E net=pmchain/cu1|pmchain/fe1
 e ~pmchain/cu1|pmchain/fe1/b5 transport-belt 28,40 E net=pmchain/cu1|pmchain/fe1
 e ~pmchain/cu1|pmchain/fe1/b6 transport-belt 29,40 E net=pmchain/cu1|pmchain/fe1
 e ~pmchain/cu1|pmchain/fe1/b7 transport-belt 30,40 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b8 transport-belt 31,40 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b9 transport-belt 32,40 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b10 transport-belt 33,40 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b11 transport-belt 34,40 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b12 transport-belt 35,40 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b13 transport-belt 36,40 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b14 transport-belt 37,40 N net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b15 transport-belt 37,39 N net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b16 transport-belt 37,38 N net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b8 transport-belt 37,40 N net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b9 transport-belt 37,39 N net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b10 transport-belt 37,38 N net=pmchain/cu1|pmchain/fe1
 e ~pmchain/cu1|pmchain/fe1/lb0 fast-transport-belt 13,39 E net=pmchain/cu1
 e ~pmchain/cu1|pmchain/fe1/lb1 fast-transport-belt 14,39 E net=pmchain/cu1
 e ~pmchain/cu1|pmchain/fe1/lb2 fast-transport-belt 15,39 E net=pmchain/cu1
@@ -405,6 +401,8 @@ e ~pmchain/cu1|pmchain/fe1/rb2 fast-transport-belt 24,40 N net=pmchain/fe1
 e ~pmchain/cu1|pmchain/fe1/ru0 fast-underground-belt 23,38 S net=pmchain/fe1 ug=in
 e ~pmchain/cu1|pmchain/fe1/ru1 fast-underground-belt 23,40 S net=pmchain/fe1 ug=out
 e ~pmchain/cu1|pmchain/fe1/s0 fast-splitter 26,40 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/u0 underground-belt 31,40 E net=pmchain/cu1|pmchain/fe1 ug=in
+e ~pmchain/cu1|pmchain/fe1/u1 underground-belt 36,40 E net=pmchain/cu1|pmchain/fe1 ug=out
 e ~pmchain/cu1|pmchain/fe1/z0 transport-belt 12,39 E net=pmchain/cu1
 e ~pmchain/cu1|pmchain/fe1/z1 transport-belt 24,42 N net=pmchain/fe1
 e ~pmchain/cu5/b0 transport-belt 53,42 E net=pmchain/cu5
@@ -463,7 +461,7 @@ e ~pmchain/cua/1/o/i0 inserter 8,34 W net=pmchain/cua/1/o
 e ~pmchain/cua/1/p/b0 fast-transport-belt 13,32 S net=pmchain/cua/1/p
 e ~pmchain/cua/1/p/b1 fast-transport-belt 13,33 S net=pmchain/cua/1/p
 e ~pmchain/cua/1/p/b2 fast-transport-belt 13,34 S net=pmchain/cua/1/p
-e ~pmchain/cua/1/p/i0 fast-inserter 12,32 W net=pmchain/cua/1/p
+e ~pmchain/cua/1/p/i0 inserter 12,32 W net=pmchain/cua/1/p
 e ~pmchain/cua/2/o/b0 transport-belt 7,31 N net=pmchain/cua/2/o
 e ~pmchain/cua/2/o/b1 transport-belt 7,30 N net=pmchain/cua/2/o
 e ~pmchain/cua/2/o/b2 transport-belt 7,29 N net=pmchain/cua/2/o
@@ -471,7 +469,7 @@ e ~pmchain/cua/2/o/i0 inserter 8,31 W net=pmchain/cua/2/o
 e ~pmchain/cua/2/p/b0 transport-belt 13,29 S net=pmchain/cua/2/p
 e ~pmchain/cua/2/p/b1 transport-belt 13,30 S net=pmchain/cua/2/p
 e ~pmchain/cua/2/p/b2 transport-belt 13,31 S net=pmchain/cua/2/p
-e ~pmchain/cua/2/p/i0 fast-inserter 12,29 W net=pmchain/cua/2/p
+e ~pmchain/cua/2/p/i0 inserter 12,29 W net=pmchain/cua/2/p
 e ~pmchain/cua/3/o/b0 transport-belt 7,28 N net=pmchain/cua/3/o
 e ~pmchain/cua/3/o/b1 transport-belt 7,27 N net=pmchain/cua/3/o
 e ~pmchain/cua/3/o/b2 transport-belt 7,26 N net=pmchain/cua/3/o
@@ -503,7 +501,7 @@ e ~pmchain/cur/1/o/i0 inserter 48,34 W net=pmchain/cur/1/o
 e ~pmchain/cur/1/p/b0 transport-belt 53,32 S net=pmchain/cur/1/p
 e ~pmchain/cur/1/p/b1 transport-belt 53,33 S net=pmchain/cur/1/p
 e ~pmchain/cur/1/p/b2 transport-belt 53,34 S net=pmchain/cur/1/p
-e ~pmchain/cur/1/p/i0 fast-inserter 52,32 W net=pmchain/cur/1/p
+e ~pmchain/cur/1/p/i0 inserter 52,32 W net=pmchain/cur/1/p
 e ~pmchain/cur/2/o/b0 transport-belt 47,31 N net=pmchain/cur/2/o
 e ~pmchain/cur/2/o/b1 transport-belt 47,30 N net=pmchain/cur/2/o
 e ~pmchain/cur/2/o/b2 transport-belt 47,29 N net=pmchain/cur/2/o
@@ -545,7 +543,7 @@ e ~pmchain/fea/1/o/i0 inserter 18,34 W net=pmchain/fea/1/o
 e ~pmchain/fea/1/p/b0 transport-belt 23,32 S net=pmchain/fea/1/p
 e ~pmchain/fea/1/p/b1 transport-belt 23,33 S net=pmchain/fea/1/p
 e ~pmchain/fea/1/p/b2 transport-belt 23,34 S net=pmchain/fea/1/p
-e ~pmchain/fea/1/p/i0 fast-inserter 22,32 W net=pmchain/fea/1/p
+e ~pmchain/fea/1/p/i0 inserter 22,32 W net=pmchain/fea/1/p
 e ~pmchain/fea/2/o/b0 transport-belt 17,31 N net=pmchain/fea/2/o
 e ~pmchain/fea/2/o/b1 transport-belt 17,30 N net=pmchain/fea/2/o
 e ~pmchain/fea/2/o/b2 transport-belt 17,29 N net=pmchain/fea/2/o
@@ -553,7 +551,7 @@ e ~pmchain/fea/2/o/i0 inserter 18,31 W net=pmchain/fea/2/o
 e ~pmchain/fea/2/p/b0 transport-belt 23,29 S net=pmchain/fea/2/p
 e ~pmchain/fea/2/p/b1 transport-belt 23,30 S net=pmchain/fea/2/p
 e ~pmchain/fea/2/p/b2 transport-belt 23,31 S net=pmchain/fea/2/p
-e ~pmchain/fea/2/p/i0 fast-inserter 22,29 W net=pmchain/fea/2/p
+e ~pmchain/fea/2/p/i0 inserter 22,29 W net=pmchain/fea/2/p
 e ~pmchain/fea/3/o/b0 transport-belt 17,28 N net=pmchain/fea/3/o
 e ~pmchain/fea/3/o/b1 transport-belt 17,27 N net=pmchain/fea/3/o
 e ~pmchain/fea/3/o/b2 transport-belt 17,26 N net=pmchain/fea/3/o
@@ -579,7 +577,8 @@ e ~pmchain/ga/0/o/b3 transport-belt 33,34 S net=pmchain/ga/0/o
 e ~pmchain/ga/0/o/b4 fast-transport-belt 33,35 S net=pmchain/ga/0/o
 e ~pmchain/ga/0/o/b5 fast-transport-belt 33,36 S net=pmchain/ga/0/o
 e ~pmchain/ga/0/o/b6 fast-transport-belt 33,37 S net=pmchain/ga/0/o
-e ~pmchain/ga/0/o/i0 bulk-inserter 32,35 W net=pmchain/ga/0/o
+e ~pmchain/ga/0/o/i0 fast-inserter 32,35 W net=pmchain/ga/0/o
+e ~pmchain/ga/0/o/i1 fast-inserter 32,36 W net=pmchain/ga/0/o
 e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b0 transport-belt 27,30 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
 e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b1 transport-belt 27,29 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
 e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b2 transport-belt 27,28 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
@@ -597,7 +596,8 @@ e ~pmchain/ga/1/o/b3 transport-belt 33,27 S net=pmchain/ga/1/o
 e ~pmchain/ga/1/o/b4 transport-belt 33,28 S net=pmchain/ga/1/o
 e ~pmchain/ga/1/o/b5 transport-belt 33,29 S net=pmchain/ga/1/o
 e ~pmchain/ga/1/o/b6 transport-belt 33,30 S net=pmchain/ga/1/o
-e ~pmchain/ga/1/o/i0 bulk-inserter 32,28 W net=pmchain/ga/1/o
+e ~pmchain/ga/1/o/i0 fast-inserter 32,28 W net=pmchain/ga/1/o
+e ~pmchain/ga/1/o/i1 fast-inserter 32,29 W net=pmchain/ga/1/o
 e ~pmchain/gas/p0 pipe 57,59 net=pmchain/gas
 e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b0 transport-belt 37,37 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
 e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b1 transport-belt 37,36 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
@@ -622,101 +622,133 @@ e ~pmchain/green1|pmchain/plastic/b1 fast-transport-belt 53,39 E net=pmchain/gre
 e ~pmchain/green1|pmchain/plastic/lb0 fast-transport-belt 33,39 E net=pmchain/green1
 e ~pmchain/green1|pmchain/plastic/lb1 fast-transport-belt 34,39 E net=pmchain/green1
 e ~pmchain/green1|pmchain/plastic/lb2 fast-transport-belt 35,39 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb3 fast-transport-belt 48,39 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb4 fast-transport-belt 49,39 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb5 fast-transport-belt 50,39 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb6 fast-transport-belt 51,39 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb7 fast-transport-belt 33,38 S net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb3 fast-transport-belt 42,39 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb4 fast-transport-belt 43,39 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb5 fast-transport-belt 44,39 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb6 fast-transport-belt 45,39 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb7 fast-transport-belt 46,39 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb8 fast-transport-belt 47,39 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb9 fast-transport-belt 48,39 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb10 fast-transport-belt 49,39 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb11 fast-transport-belt 50,39 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb12 fast-transport-belt 51,39 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb13 fast-transport-belt 33,38 S net=pmchain/green1
 e ~pmchain/green1|pmchain/plastic/lu0 fast-underground-belt 36,39 E net=pmchain/green1 ug=in
 e ~pmchain/green1|pmchain/plastic/lu1 fast-underground-belt 41,39 E net=pmchain/green1 ug=out
-e ~pmchain/green1|pmchain/plastic/lu2 fast-underground-belt 42,39 E net=pmchain/green1 ug=in
-e ~pmchain/green1|pmchain/plastic/lu3 fast-underground-belt 47,39 E net=pmchain/green1 ug=out
-e ~pmchain/green1|pmchain/plastic/rb0 fast-transport-belt 65,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb1 fast-transport-belt 64,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb2 fast-transport-belt 63,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb3 fast-transport-belt 62,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb4 fast-transport-belt 61,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb5 fast-transport-belt 60,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb6 fast-transport-belt 59,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb7 fast-transport-belt 58,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb8 fast-transport-belt 57,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb9 fast-transport-belt 56,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb10 fast-transport-belt 55,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb11 fast-transport-belt 54,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb12 fast-transport-belt 53,45 S net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb13 fast-transport-belt 53,46 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb14 fast-transport-belt 52,46 N net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb15 fast-transport-belt 77,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb16 fast-transport-belt 76,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb17 fast-transport-belt 75,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb18 fast-transport-belt 74,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb19 fast-transport-belt 73,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb20 fast-transport-belt 66,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/ru0 fast-underground-belt 52,45 N net=pmchain/plastic ug=in
-e ~pmchain/green1|pmchain/plastic/ru1 fast-underground-belt 52,40 N net=pmchain/plastic ug=out
-e ~pmchain/green1|pmchain/plastic/ru2 fast-underground-belt 72,45 W net=pmchain/plastic ug=in
-e ~pmchain/green1|pmchain/plastic/ru3 fast-underground-belt 67,45 W net=pmchain/plastic ug=out
+e ~pmchain/green1|pmchain/plastic/rb0 fast-transport-belt 65,45 N net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb1 fast-transport-belt 65,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb2 fast-transport-belt 64,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb3 fast-transport-belt 63,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb4 fast-transport-belt 62,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb5 fast-transport-belt 61,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb6 fast-transport-belt 60,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb7 fast-transport-belt 59,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb8 fast-transport-belt 58,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb9 fast-transport-belt 57,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb10 fast-transport-belt 56,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb11 fast-transport-belt 55,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb12 fast-transport-belt 54,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb13 fast-transport-belt 53,44 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb14 fast-transport-belt 52,44 N net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb15 fast-transport-belt 52,43 N net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb16 fast-transport-belt 52,42 N net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb17 fast-transport-belt 52,41 N net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb18 fast-transport-belt 52,40 N net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb19 transport-belt 77,45 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb20 transport-belt 76,45 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb21 transport-belt 75,45 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb22 transport-belt 74,45 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb23 transport-belt 73,45 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb24 transport-belt 72,45 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb25 transport-belt 71,45 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb26 transport-belt 70,45 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb27 transport-belt 69,45 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb28 transport-belt 68,45 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb29 transport-belt 67,45 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb30 transport-belt 66,45 W net=pmchain/plastic
 e ~pmchain/green1|pmchain/plastic/z0 transport-belt 32,39 E net=pmchain/green1
-e ~pmchain/green2|pmchain/redc/b0 transport-belt 71,44 N net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b1 transport-belt 71,43 E net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b2 transport-belt 72,43 E net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b3 transport-belt 73,43 E net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b4 transport-belt 74,43 E net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b5 transport-belt 75,43 E net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b6 transport-belt 76,43 E net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b7 transport-belt 77,43 E net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b8 transport-belt 78,43 E net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b9 transport-belt 79,43 E net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b10 transport-belt 80,43 N net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b11 transport-belt 80,42 N net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b12 transport-belt 80,41 N net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b13 transport-belt 80,40 N net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b14 transport-belt 80,39 N net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b15 transport-belt 80,38 N net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/lb0 transport-belt 43,38 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb1 transport-belt 43,39 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb2 transport-belt 43,40 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb3 transport-belt 43,41 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb4 transport-belt 43,42 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb5 transport-belt 43,43 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb6 transport-belt 43,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb7 transport-belt 44,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb8 transport-belt 45,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb9 transport-belt 46,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb10 transport-belt 47,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb11 transport-belt 48,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb12 transport-belt 49,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb13 transport-belt 50,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb14 transport-belt 51,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb15 transport-belt 52,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb16 transport-belt 53,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb17 transport-belt 54,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb18 transport-belt 55,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb19 transport-belt 56,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb20 transport-belt 57,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb21 transport-belt 58,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb22 transport-belt 59,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb23 transport-belt 60,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb24 transport-belt 61,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb25 transport-belt 62,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb26 transport-belt 63,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb27 transport-belt 64,44 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lu0 underground-belt 65,44 E net=pmchain/green2 ug=in
-e ~pmchain/green2|pmchain/redc/lu1 underground-belt 70,44 E net=pmchain/green2 ug=out
+e ~pmchain/green2|pmchain/redc/b0 transport-belt 80,42 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b1 transport-belt 80,41 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b2 transport-belt 80,40 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b3 transport-belt 80,39 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b4 transport-belt 80,38 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/lb0 transport-belt 43,44 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb1 transport-belt 43,45 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb2 transport-belt 43,46 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb3 transport-belt 43,47 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb4 transport-belt 43,48 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb5 transport-belt 43,49 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb6 transport-belt 43,50 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb7 transport-belt 43,51 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb8 transport-belt 43,52 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb9 transport-belt 43,53 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb10 transport-belt 43,54 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb11 transport-belt 43,55 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb12 transport-belt 43,56 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb13 transport-belt 43,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb14 transport-belt 44,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb15 transport-belt 45,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb16 transport-belt 46,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb17 transport-belt 47,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb18 transport-belt 48,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb19 transport-belt 49,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb20 transport-belt 50,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb21 transport-belt 51,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb22 transport-belt 52,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb23 transport-belt 53,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb24 transport-belt 54,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb25 transport-belt 67,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb26 transport-belt 68,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb27 transport-belt 69,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb28 transport-belt 70,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb29 transport-belt 71,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb30 transport-belt 72,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb31 transport-belt 73,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb32 transport-belt 74,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb33 transport-belt 75,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb34 transport-belt 76,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb35 transport-belt 77,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb36 transport-belt 78,57 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb37 transport-belt 79,57 N net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb38 transport-belt 79,56 N net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb39 transport-belt 79,55 N net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb40 transport-belt 79,54 N net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb41 transport-belt 79,53 N net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb42 transport-belt 79,52 N net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb43 transport-belt 79,51 N net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb44 transport-belt 79,50 N net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb45 transport-belt 79,49 N net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb46 transport-belt 79,42 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lu0 underground-belt 43,38 S net=pmchain/green2 ug=in
+e ~pmchain/green2|pmchain/redc/lu1 underground-belt 43,43 S net=pmchain/green2 ug=out
+e ~pmchain/green2|pmchain/redc/lu2 underground-belt 55,57 E net=pmchain/green2 ug=in
+e ~pmchain/green2|pmchain/redc/lu3 underground-belt 60,57 E net=pmchain/green2 ug=out
+e ~pmchain/green2|pmchain/redc/lu4 underground-belt 61,57 E net=pmchain/green2 ug=in
+e ~pmchain/green2|pmchain/redc/lu5 underground-belt 66,57 E net=pmchain/green2 ug=out
+e ~pmchain/green2|pmchain/redc/lu6 underground-belt 79,48 N net=pmchain/green2 ug=in
+e ~pmchain/green2|pmchain/redc/lu7 underground-belt 79,43 N net=pmchain/green2 ug=out
 e ~pmchain/green2|pmchain/redc/rb0 transport-belt 66,44 E net=pmchain/redc
 e ~pmchain/green2|pmchain/redc/rb1 transport-belt 67,44 E net=pmchain/redc
 e ~pmchain/green2|pmchain/redc/rb2 transport-belt 68,44 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb3 transport-belt 69,44 S net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb4 transport-belt 69,45 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb5 transport-belt 70,45 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb6 transport-belt 82,40 N net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb7 transport-belt 82,39 W net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb8 transport-belt 81,39 W net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/ru0 underground-belt 77,40 E net=pmchain/redc ug=in
-e ~pmchain/green2|pmchain/redc/ru1 underground-belt 81,40 E net=pmchain/redc ug=out
-e ~pmchain/green2|pmchain/redc/z0 transport-belt 71,45 N net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/z1 transport-belt 69,43 S net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/z2 transport-belt 83,39 W net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb3 transport-belt 69,44 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb4 transport-belt 70,44 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb5 transport-belt 71,44 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb6 transport-belt 72,44 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb7 transport-belt 73,44 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb8 transport-belt 74,44 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb9 transport-belt 75,44 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb10 transport-belt 76,44 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb11 transport-belt 77,44 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb12 transport-belt 78,44 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb13 transport-belt 79,44 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb14 transport-belt 80,44 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb15 transport-belt 81,44 N net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb16 transport-belt 81,43 N net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb17 transport-belt 81,42 W net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb18 transport-belt 77,40 S net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb19 transport-belt 77,41 S net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb20 transport-belt 77,42 S net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb21 transport-belt 77,43 S net=pmchain/redc
 e ~pmchain/out/b0 transport-belt 87,17 N net=pmchain/out
 e ~pmchain/out/b1 transport-belt 87,16 N net=pmchain/out
 e ~pmchain/out/b2 transport-belt 87,15 N net=pmchain/out
@@ -733,9 +765,9 @@ e ~pmchain/out/b12 transport-belt 87,5 N net=pmchain/out
 e ~pmchain/out/b13 transport-belt 87,4 N net=pmchain/out
 e ~pmchain/pl/coal_/b0 transport-belt 63,58 N net=pmchain/pl/coal_
 e ~pmchain/pl/coal_/b1 transport-belt 63,57 N net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b2 transport-belt 63,55 N net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b3 transport-belt 63,54 N net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b4 transport-belt 64,55 E net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b2 transport-belt 63,56 N net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b3 transport-belt 63,55 N net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b4 transport-belt 63,54 N net=pmchain/pl/coal_
 e ~pmchain/pl/coal_/b5 transport-belt 65,55 E net=pmchain/pl/coal_
 e ~pmchain/pl/coal_/b6 transport-belt 66,55 E net=pmchain/pl/coal_
 e ~pmchain/pl/coal_/b7 transport-belt 67,55 E net=pmchain/pl/coal_
@@ -748,7 +780,7 @@ e ~pmchain/pl/coal_/b13 transport-belt 73,55 E net=pmchain/pl/coal_
 e ~pmchain/pl/coal_/b14 transport-belt 74,55 E net=pmchain/pl/coal_
 e ~pmchain/pl/coal_/b15 transport-belt 75,55 N net=pmchain/pl/coal_
 e ~pmchain/pl/coal_/b16 transport-belt 75,54 N net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/s0 splitter 64,56 N net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/i0 inserter 64,55 W net=pmchain/pl/coal_
 e ~pmchain/pl/gas/g0 pipe-to-ground 68,54 E net=pmchain/pl/gas
 e ~pmchain/pl/gas/g1 pipe-to-ground 58,54 W net=pmchain/pl/gas
 e ~pmchain/pl/gas/p0 pipe 57,54 net=pmchain/pl/gas
@@ -809,26 +841,26 @@ e ~pmchain/pl/p2/p/b9 transport-belt 76,48 W net=pmchain/pl/p2/p
 e ~pmchain/pl/p2/p/li0 fast-inserter 74,48 W net=pmchain/pl/p2/p
 e ~pmchain/pl/p2/p/li1 long-handed-inserter 74,50 W net=pmchain/pl/p2/p
 e ~pmchain/pl/p2/p/li2 long-handed-inserter 74,51 W net=pmchain/pl/p2/p
-e ~pmchain/pl/plastic_a_/b0 transport-belt 64,54 E net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b1 transport-belt 65,54 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b2 transport-belt 65,53 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b3 transport-belt 65,52 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b4 transport-belt 65,51 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b5 transport-belt 65,50 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b6 transport-belt 65,49 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b7 transport-belt 65,48 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b8 transport-belt 65,47 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b9 transport-belt 65,46 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_b_/b0 fast-transport-belt 76,54 E net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b1 fast-transport-belt 77,54 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b2 fast-transport-belt 77,53 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b3 fast-transport-belt 77,52 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b4 fast-transport-belt 77,51 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b5 fast-transport-belt 77,50 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b6 fast-transport-belt 77,49 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b7 fast-transport-belt 77,48 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b8 fast-transport-belt 77,47 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b9 fast-transport-belt 77,46 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_a_/b0 fast-transport-belt 64,54 E net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b1 fast-transport-belt 65,54 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b2 fast-transport-belt 65,53 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b3 fast-transport-belt 65,52 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b4 fast-transport-belt 65,51 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b5 fast-transport-belt 65,50 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b6 fast-transport-belt 65,49 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b7 fast-transport-belt 65,48 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b8 fast-transport-belt 65,47 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b9 fast-transport-belt 65,46 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_b_/b0 transport-belt 76,54 E net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b1 transport-belt 77,54 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b2 transport-belt 77,53 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b3 transport-belt 77,52 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b4 transport-belt 77,51 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b5 transport-belt 77,50 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b6 transport-belt 77,49 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b7 transport-belt 77,48 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b8 transport-belt 77,47 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b9 transport-belt 77,46 N net=pmchain/pl/plastic_b_
 e ~pmchain/prod/0/g|pmchain/prod/0/r/b0 transport-belt 80,37 N net=pmchain/prod/0/g|pmchain/prod/0/r
 e ~pmchain/prod/0/g|pmchain/prod/0/r/b1 transport-belt 80,36 N net=pmchain/prod/0/g|pmchain/prod/0/r
 e ~pmchain/prod/0/g|pmchain/prod/0/r/b2 transport-belt 80,35 N net=pmchain/prod/0/g|pmchain/prod/0/r
@@ -886,24 +918,24 @@ e ~pmchain/rp/cu/b3 transport-belt 57,42 E net=pmchain/rp/cu
 e ~pmchain/rp/cu/b4 transport-belt 58,42 E net=pmchain/rp/cu
 e ~pmchain/rp/cu/b5 transport-belt 59,42 E net=pmchain/rp/cu
 e ~pmchain/rp/cu/b6 transport-belt 60,42 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b7 transport-belt 62,42 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b8 transport-belt 63,42 N net=pmchain/rp/cu
-e ~pmchain/rp/cu/b9 transport-belt 68,41 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b10 transport-belt 69,41 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b11 transport-belt 70,41 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b12 transport-belt 71,41 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b13 transport-belt 72,41 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b14 transport-belt 73,41 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b15 transport-belt 74,41 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b7 transport-belt 67,42 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b8 transport-belt 68,42 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b9 transport-belt 69,42 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b10 transport-belt 70,42 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b11 transport-belt 71,42 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b12 transport-belt 72,42 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b13 transport-belt 73,42 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b14 transport-belt 74,42 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b15 transport-belt 75,42 N net=pmchain/rp/cu
 e ~pmchain/rp/cu/b16 transport-belt 75,41 N net=pmchain/rp/cu
 e ~pmchain/rp/cu/b17 transport-belt 75,40 N net=pmchain/rp/cu
 e ~pmchain/rp/cu/b18 transport-belt 75,39 N net=pmchain/rp/cu
 e ~pmchain/rp/cu/b19 transport-belt 75,38 N net=pmchain/rp/cu
-e ~pmchain/rp/cu/s0 splitter 61,42 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/u0 underground-belt 63,41 N net=pmchain/rp/cu ug=in
-e ~pmchain/rp/cu/u1 underground-belt 63,38 N net=pmchain/rp/cu ug=out
-e ~pmchain/rp/cu/u2 underground-belt 62,41 E net=pmchain/rp/cu ug=in
-e ~pmchain/rp/cu/u3 underground-belt 67,41 E net=pmchain/rp/cu ug=out
+e ~pmchain/rp/cu/i0 fast-inserter 62,42 W net=pmchain/rp/cu
+e ~pmchain/rp/cu/u0 underground-belt 61,42 E net=pmchain/rp/cu ug=in
+e ~pmchain/rp/cu/u1 underground-belt 66,42 E net=pmchain/rp/cu ug=out
+e ~pmchain/rp/cu/u2 underground-belt 63,42 N net=pmchain/rp/cu ug=in
+e ~pmchain/rp/cu/u3 underground-belt 63,38 N net=pmchain/rp/cu ug=out
 e ~pmchain/rp/gp/b0 fast-transport-belt 54,39 E net=pmchain/rp/gp
 e ~pmchain/rp/gp/b1 fast-transport-belt 55,39 E net=pmchain/rp/gp
 e ~pmchain/rp/gp/b2 transport-belt 57,39 N net=pmchain/rp/gp

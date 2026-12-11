@@ -65,15 +65,26 @@
   - The run wrapper (`agent\fk.py`): `fk place` and `fk report KIND` are gone (`fk build`
     resumes and writes every report). `fk apply` is the diff, the live stock, then the paste
     of what is stale, held by a hand edit (`fkcore apply . --diff-first`, `togame.checked`).
-- **Corpus (12-12).** Read on the full verdict, as a measure. Stored layouts: 27 of 32
-  complete. Short: `bay-ldsbay` (one-lane plate nets ask 22.8/s of a 22.5/s lane),
-  `bay-pubay`, `chain-puchain`, `mod-redmod` (the judge rates a long-handed inserter onto a
-  belt at 2.88/s; the oracle measures 4.40 to 4.47/s; the factor is shared with the router),
-  `mod-engmod` (1.80 of 1.82/s). `hourglass-32to16` and `hourglass-32to32` need 64/s and the
-  router lays one trunk. `corpus\ROUNDS.json` has a round 5 (turbo). `mod-redmod`'s ask
-  changed, so its oracle record is stale. Routed fresh in rounds 1 to 5: 29 of 32 complete at some
-  round (`bay-purbay` and the two 64/s hourglasses are not); the table is in
-  `corpus\BASELINE.md`.
+- **Corpus (12-11, in the oracle).** Factorio 2.1.27. Stored layouts: 32 of 32 admitted by
+  the oracle, 32 of 32 judged complete, no judge figure more than 5% from the oracle's.
+  Seven stored layouts are fresh ones: `bay-ldsbay` (round 5, turbo), `bay-pmbay`,
+  `bay-pubay`, `chain-pmchain`, `chain-puchain`, `mod-engmod`, `mod-redmod`. Routed fresh in
+  rounds 1 to 5: 29 of 32 complete at some round. `bay-purbay` and the two 64/s hourglasses
+  (`hourglass-32to16`, `hourglass-32to32`) are not, though their stored layouts are admitted;
+  the router lays one trunk where 64/s needs two. The table is in `corpus\BASELINE.md`.
+- **An inserter onto a belt (12-11).** `lanes.inserter_rate(onto_belt=BELT)`: a hand of n
+  takes (n - 2) item spacings of the belt longer a swing. Measured in the oracle for five
+  inserters, hands 1 to 16 and four belt tiers (`tools\measure_onto_belt.py`,
+  `out\onto-belt-oracle.json`): 124 of 125 figures within 5%, the worst 5.1%. A fixed table
+  stood there before: 2.88/s for a long-handed hand of 4 (measured 3.73 to 4.67/s) and 18/s
+  for a bulk hand of 12 (measured 6.92 to 16.37/s). The judge and the hands step name the
+  belt; the router's options assume the slowest. The hands step gives a long-handed or pinned
+  hand no more than it carries and the hands beside it the rest. Not measured: stack
+  inserters with belt stacking researched. Chest to chest, the model is 4% under for a
+  long-handed inserter (1.2 against 1.25/s).
+- A maker's own figure is its capacity: a net whose maker cannot put its whole output on the
+  belt reads short though every consumer downstream is met (the stored `chain-pmchain` did,
+  6.92 of 7.44/s, with its 0.75/s output measured whole).
 - Notes on the run and play code (zone 3), its duplicates and what is removable:
   `C:\Users\Admin\zybo\factorio-design\assessment-20261210\RUN-PLAY-NOTES.md`.
 - **Step 2, the basis tightened (12-10).** `fkcore\transform.py` values are always in a node,

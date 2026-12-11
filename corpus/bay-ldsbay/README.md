@@ -50,3 +50,7 @@ Driver ends are free supply in the oracle (O2); their figures are what the route
 ## Status
 
 See `docs/notes-corpus.md` (the bay triage): elaboration on main, the offline judge's figure on this layout, and the route step's figure.
+
+## The stored layout (2026-12-11)
+
+`layout.fkp` is the router's own, round 5 of `corpus/ROUNDS.json` (`tools/corpus.py route bay-ldsbay --write`), judged complete and admitted by the oracle at Factorio 2.1.27. It replaces the layout stored before: its one-lane plate nets ask 22.8/s, more than an express lane's 22.5/s.

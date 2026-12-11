@@ -66,9 +66,24 @@ ROTATION = {"burner-inserter": 0.013, "inserter": 0.014, "long-handed-inserter":
 #: A hand's own bonus over the force's (the stack inserter's +4: ``stack_size_bonus``).
 _OWN_HAND = {"stack-inserter": 4}
 _BULK = frozenset({"bulk-inserter", "stack-inserter"})
-#: Dropping onto a moving belt, the share of the chest rate a hand of n reaches (measured onto
-#: yellow: fast hand 3 0.75, bulk hand 4 0.60; hands 1 and 2 lose nothing worth counting).
-_ONTO_BELT = {1: 1.0, 2: 1.0, 3: 0.75, 4: 0.6}
+#: Dropping onto a moving belt: a hand of n puts its first two items down at once and waits for
+#: the belt to carry each one after them a quarter tile on, so a swing takes (n - 2) item
+#: spacings longer (measured in the oracle for every inserter, hand 1 to 16 and belt tier:
+#: ``tools/measure_onto_belt.py``; a fast hand of 4 moves 10/s chest to chest and 6.0/s onto a
+#: yellow belt, 8.6/s onto a turbo one).
+_ITEM_TILES = 0.25
+#: The belt assumed where a caller says only that the drop is onto a belt: the slowest.
+_SLOWEST_BELT = "transport-belt"
+_SLOWEST_SPEED = 0.03125
+
+
+def _belt_speed(cat, onto_belt):
+    """Tiles a tick of the belt an inserter drops onto: ``onto_belt`` names it, or is True for
+    the slowest belt."""
+    name = onto_belt if isinstance(onto_belt, str) else _SLOWEST_BELT
+    if cat is not None and cat.has_entity(name) and cat.entity(name).get("belt_speed"):
+        return float(cat.entity(name)["belt_speed"])
+    return _SLOWEST_SPEED
 #: Entity types an inserter or a drill reaches: the machines (connect's endpoints, and drills).
 HOLDERS = connectmod.HOLDER_TYPES | {"mining-drill", "infinity-container"}
 #: Holders connect leaves out that an inserter still picks from (53-lanetrace: the lab's
@@ -92,7 +107,8 @@ def _proto(cat, name):
 
 
 def inserter_rate(name, hand=1, bulk_hand=1, onto_belt=False, cat=None, turn=0.5):
-    """Items/s an inserter moves: one hand per swing. ``hand`` is the non-bulk hand size (1 + the
+    """Items/s an inserter moves: one hand per swing. ``onto_belt``: the drop is onto a moving
+    belt, of this name (True: the slowest belt). ``hand`` is the non-bulk hand size (1 + the
     force's inserter bonus), ``bulk_hand`` the bulk one (1 + the bulk bonus); a stack inserter
     adds its own 4. ``turn``: the share of a full turn from pickup to drop (3.0, Bob's vectors,
     ``fkcore.arms.turn``): a corner's 0.25 swings in about half the ticks (measured on a Sea Block
@@ -104,10 +120,9 @@ def inserter_rate(name, hand=1, bulk_hand=1, onto_belt=False, cat=None, turn=0.5
         return None
     n = (bulk_hand if bulk else hand) + own
     swing = max(2, 2 * math.floor(turn / rot + 1e-9))   # ticks per pick-and-drop
-    rate = 60.0 / swing * n
     if onto_belt:
-        rate *= _ONTO_BELT.get(n, 0.6)
-    return rate
+        swing += max(0, n - 2) * _ITEM_TILES / _belt_speed(cat, onto_belt)
+    return 60.0 / swing * n
 
 
 @dataclass
@@ -204,6 +219,16 @@ def _priorities(g, a, b):
     return rank, first
 
 
+def drops_onto(g, key, cat):
+    """The belt inserter ``key`` of a ``connect.Graph`` drops onto (the slowest, of several), or
+    False."""
+    names = [g.nodes[b].name for b, via in g.succ.get(key, ())
+             if via == "drop" and g.nodes[b].kind in _BELTS]
+    if not names:
+        return False
+    return min(names, key=lambda n: _belt_speed(cat, n))
+
+
 def build(ents, cat, hand=1, bulk_hand=1) -> LaneGraph:
     """The lane graph of a Layout, a Surface, a list of entities or a ``connect.Graph``."""
     g = ents if isinstance(ents, connectmod.Graph) else connectmod.graph(ents, cat)
@@ -221,7 +246,7 @@ def build(ents, cat, hand=1, bulk_hand=1) -> LaneGraph:
                                              rate * (2 if kind == "splitter" else 1), n.name, n.name)
             belts[key] = n
         elif n.kind == "inserter":
-            onto = any(g.nodes[b].kind in _BELTS for b, via in g.succ.get(key, ()) if via == "drop")
+            onto = drops_onto(g, key, cat)
             rate = inserter_rate(n.name, hand, bulk_hand, onto_belt=onto, cat=cat,
                                  turn=_turn_of(n))
             if rate is None:

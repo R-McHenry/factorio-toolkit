@@ -1,108 +1,108 @@
-fkp 2 factory redmod
+fkp 2 factory design
 size 78x60
-inst redmod RedMod origin 4,4 rot 0 sig 3c8f0fcb37
-inst redmod/cu2/0 FurnB ore=copper-ore plate=copper-plate origin 34,35 rot 0 sig 23db289926
-inst redmod/cu2/0/b Beacon origin 34,35 rot 0 sig 0ba690cc2a
-inst redmod/cu2/0/f EFurn recipe=copper-plate origin 39,35 rot 0 sig e4c86cf0dd
-inst redmod/cu2/1 FurnB ore=copper-ore plate=copper-plate origin 34,32 rot 0 sig 2bd20f26e5
-inst redmod/cu2/1/b Beacon origin 34,32 rot 0 sig 0ba690cc2a
-inst redmod/cu2/1/f EFurn recipe=copper-plate origin 39,32 rot 0 sig e4c86cf0dd
-inst redmod/cu2/2 FurnB ore=copper-ore plate=copper-plate origin 34,29 rot 0 sig 24d145b95f
-inst redmod/cu2/2/b Beacon origin 34,29 rot 0 sig 0ba690cc2a
-inst redmod/cu2/2/f EFurn recipe=copper-plate origin 39,29 rot 0 sig e4c86cf0dd
-inst redmod/cua/0 FurnB ore=copper-ore plate=copper-plate origin 4,35 rot 0 sig 70e1cb2139
-inst redmod/cua/0/b Beacon origin 4,35 rot 0 sig 0ba690cc2a
-inst redmod/cua/0/f EFurn recipe=copper-plate origin 9,35 rot 0 sig e4c86cf0dd
-inst redmod/cua/1 FurnB ore=copper-ore plate=copper-plate origin 4,32 rot 0 sig 6b80facd14
-inst redmod/cua/1/b Beacon origin 4,32 rot 0 sig 0ba690cc2a
-inst redmod/cua/1/f EFurn recipe=copper-plate origin 9,32 rot 0 sig e4c86cf0dd
-inst redmod/cua/2 FurnB ore=copper-ore plate=copper-plate origin 4,29 rot 0 sig 1b9a606936
-inst redmod/cua/2/b Beacon origin 4,29 rot 0 sig 0ba690cc2a
-inst redmod/cua/2/f EFurn recipe=copper-plate origin 9,29 rot 0 sig e4c86cf0dd
-inst redmod/cua/3 FurnB ore=copper-ore plate=copper-plate origin 4,26 rot 0 sig a269ebe929
-inst redmod/cua/3/b Beacon origin 4,26 rot 0 sig 0ba690cc2a
-inst redmod/cua/3/f EFurn recipe=copper-plate origin 9,26 rot 0 sig e4c86cf0dd
-inst redmod/cua/4 FurnB ore=copper-ore plate=copper-plate origin 4,23 rot 0 sig 1456f3750b
-inst redmod/cua/4/b Beacon origin 4,23 rot 0 sig 0ba690cc2a
-inst redmod/cua/4/f EFurn recipe=copper-plate origin 9,23 rot 0 sig e4c86cf0dd
-inst redmod/cur/0 FurnB ore=copper-ore plate=copper-plate origin 44,35 rot 0 sig 5783f8d125
-inst redmod/cur/0/b Beacon origin 44,35 rot 0 sig 0ba690cc2a
-inst redmod/cur/0/f EFurn recipe=copper-plate origin 49,35 rot 0 sig e4c86cf0dd
-inst redmod/cur/1 FurnB ore=copper-ore plate=copper-plate origin 44,32 rot 0 sig e55884cc88
-inst redmod/cur/1/b Beacon origin 44,32 rot 0 sig 0ba690cc2a
-inst redmod/cur/1/f EFurn recipe=copper-plate origin 49,32 rot 0 sig e4c86cf0dd
-inst redmod/cur/2 FurnB ore=copper-ore plate=copper-plate origin 44,29 rot 0 sig 29d765e3e3
-inst redmod/cur/2/b Beacon origin 44,29 rot 0 sig 0ba690cc2a
-inst redmod/cur/2/f EFurn recipe=copper-plate origin 49,29 rot 0 sig e4c86cf0dd
-inst redmod/fea/0 FurnB ore=iron-ore plate=iron-plate origin 14,35 rot 0 sig 0edd4c13ac
-inst redmod/fea/0/b Beacon origin 14,35 rot 0 sig 0ba690cc2a
-inst redmod/fea/0/f EFurn recipe=iron-plate origin 19,35 rot 0 sig e4c86cf0dd
-inst redmod/fea/1 FurnB ore=iron-ore plate=iron-plate origin 14,32 rot 0 sig 2175c03586
-inst redmod/fea/1/b Beacon origin 14,32 rot 0 sig 0ba690cc2a
-inst redmod/fea/1/f EFurn recipe=iron-plate origin 19,32 rot 0 sig e4c86cf0dd
-inst redmod/fea/2 FurnB ore=iron-ore plate=iron-plate origin 14,29 rot 0 sig f2e84cb94f
-inst redmod/fea/2/b Beacon origin 14,29 rot 0 sig 0ba690cc2a
-inst redmod/fea/2/f EFurn recipe=iron-plate origin 19,29 rot 0 sig e4c86cf0dd
-inst redmod/fea/3 FurnB ore=iron-ore plate=iron-plate origin 14,26 rot 0 sig b74062e8c8
-inst redmod/fea/3/b Beacon origin 14,26 rot 0 sig 0ba690cc2a
-inst redmod/fea/3/f EFurn recipe=iron-plate origin 19,26 rot 0 sig e4c86cf0dd
-inst redmod/ga/0 GreenB origin 24,31 rot 0 sig b763200279
-inst redmod/ga/0/b1 Beacon origin 24,31 rot 0 sig 0ba690cc2a
-inst redmod/ga/0/b2 Beacon origin 24,34 rot 0 sig 0ba690cc2a
-inst redmod/ga/0/c Asm3 recipe=copper-cable origin 29,31 rot 0 sig 3bd947971b
-inst redmod/ga/0/g Asm3 recipe=electronic-circuit origin 29,35 rot 0 sig 36d44730b6
-inst redmod/ga/1 GreenB origin 24,24 rot 0 sig 932013c656
-inst redmod/ga/1/b1 Beacon origin 24,24 rot 0 sig 0ba690cc2a
-inst redmod/ga/1/b2 Beacon origin 24,27 rot 0 sig 0ba690cc2a
-inst redmod/ga/1/c Asm3 recipe=copper-cable origin 29,24 rot 0 sig 3bd947971b
-inst redmod/ga/1/g Asm3 recipe=electronic-circuit origin 29,28 rot 0 sig 36d44730b6
-inst redmod/pl PlasPair origin 30,46 rot 0 sig f92edf7569
-inst redmod/pl/p1 Plas2 origin 30,46 rot 0 sig 6a2cc499f4
-inst redmod/pl/p1/b1 Beacon origin 30,46 rot 0 sig 0ba690cc2a
-inst redmod/pl/p1/b2 Beacon origin 30,50 rot 0 sig 0ba690cc2a
-inst redmod/pl/p1/m1 Chem recipe=plastic-bar origin 35,48 rot 3 sig 2bb1263c9b
-inst redmod/pl/p1/m2 Chem recipe=plastic-bar origin 35,52 rot 3 sig 2bb1263c9b
-inst redmod/pl/p2 Plas2 origin 42,46 rot 0 sig 25c997d4e8
-inst redmod/pl/p2/b1 Beacon origin 42,46 rot 0 sig 0ba690cc2a
-inst redmod/pl/p2/b2 Beacon origin 42,50 rot 0 sig 0ba690cc2a
-inst redmod/pl/p2/m1 Chem recipe=plastic-bar origin 47,48 rot 3 sig 2bb1263c9b
-inst redmod/pl/p2/m2 Chem recipe=plastic-bar origin 47,52 rot 3 sig 2bb1263c9b
-inst redmod/rp RedPair origin 54,5 rot 0 sig 98fa4ee138
-inst redmod/rp/red2/0 RedB origin 66,27 rot 0 sig d060eded1e
-inst redmod/rp/red2/0/b1 Beacon origin 66,27 rot 0 sig 0ba690cc2a
-inst redmod/rp/red2/0/b2 Beacon origin 66,30 rot 0 sig 0ba690cc2a
-inst redmod/rp/red2/0/b3 Beacon origin 66,33 rot 0 sig 0ba690cc2a
-inst redmod/rp/red2/0/c Asm3 recipe=copper-cable origin 71,31 rot 0 sig 3bd947971b
-inst redmod/rp/red2/0/r1 Asm3 recipe=advanced-circuit origin 71,27 rot 0 sig 36d44730b6
-inst redmod/rp/red2/0/r2 Asm3 recipe=advanced-circuit origin 71,35 rot 0 sig 36d44730b6
-inst redmod/rp/red2/1 RedB origin 66,16 rot 0 sig d67b7c6cca
-inst redmod/rp/red2/1/b1 Beacon origin 66,16 rot 0 sig 0ba690cc2a
-inst redmod/rp/red2/1/b2 Beacon origin 66,19 rot 0 sig 0ba690cc2a
-inst redmod/rp/red2/1/b3 Beacon origin 66,22 rot 0 sig 0ba690cc2a
-inst redmod/rp/red2/1/c Asm3 recipe=copper-cable origin 71,20 rot 0 sig 3bd947971b
-inst redmod/rp/red2/1/r1 Asm3 recipe=advanced-circuit origin 71,16 rot 0 sig 36d44730b6
-inst redmod/rp/red2/1/r2 Asm3 recipe=advanced-circuit origin 71,24 rot 0 sig 36d44730b6
-inst redmod/rp/red/0 RedB origin 54,27 rot 0 sig a83c214a7e
-inst redmod/rp/red/0/b1 Beacon origin 54,27 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/0/b2 Beacon origin 54,30 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/0/b3 Beacon origin 54,33 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/0/c Asm3 recipe=copper-cable origin 59,31 rot 0 sig 3bd947971b
-inst redmod/rp/red/0/r1 Asm3 recipe=advanced-circuit origin 59,27 rot 0 sig 36d44730b6
-inst redmod/rp/red/0/r2 Asm3 recipe=advanced-circuit origin 59,35 rot 0 sig 36d44730b6
-inst redmod/rp/red/1 RedB origin 54,16 rot 0 sig ef441c06e1
-inst redmod/rp/red/1/b1 Beacon origin 54,16 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/1/b2 Beacon origin 54,19 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/1/b3 Beacon origin 54,22 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/1/c Asm3 recipe=copper-cable origin 59,20 rot 0 sig 3bd947971b
-inst redmod/rp/red/1/r1 Asm3 recipe=advanced-circuit origin 59,16 rot 0 sig 36d44730b6
-inst redmod/rp/red/1/r2 Asm3 recipe=advanced-circuit origin 59,24 rot 0 sig 36d44730b6
-inst redmod/rp/red/2 RedB origin 54,5 rot 0 sig 7f673b9f03
-inst redmod/rp/red/2/b1 Beacon origin 54,5 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/2/b2 Beacon origin 54,8 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/2/b3 Beacon origin 54,11 rot 0 sig 0ba690cc2a
-inst redmod/rp/red/2/c Asm3 recipe=copper-cable origin 59,9 rot 0 sig 3bd947971b
-inst redmod/rp/red/2/r1 Asm3 recipe=advanced-circuit origin 59,5 rot 0 sig 36d44730b6
-inst redmod/rp/red/2/r2 Asm3 recipe=advanced-circuit origin 59,13 rot 0 sig 36d44730b6
+inst redmod RedMod origin 4,4 rot 0 sig f494de2862
+inst redmod/cu2/0 FurnB ore=copper-ore plate=copper-plate origin 34,35 rot 0 sig 6f3c73b127
+inst redmod/cu2/0/b Beacon origin 34,35 rot 0 sig 04425194f5
+inst redmod/cu2/0/f EFurn recipe=copper-plate origin 39,35 rot 0 sig 9f142ae886
+inst redmod/cu2/1 FurnB ore=copper-ore plate=copper-plate origin 34,32 rot 0 sig 4872b48e9f
+inst redmod/cu2/1/b Beacon origin 34,32 rot 0 sig 04425194f5
+inst redmod/cu2/1/f EFurn recipe=copper-plate origin 39,32 rot 0 sig 9f142ae886
+inst redmod/cu2/2 FurnB ore=copper-ore plate=copper-plate origin 34,29 rot 0 sig daa4087d36
+inst redmod/cu2/2/b Beacon origin 34,29 rot 0 sig 04425194f5
+inst redmod/cu2/2/f EFurn recipe=copper-plate origin 39,29 rot 0 sig 9f142ae886
+inst redmod/cua/0 FurnB ore=copper-ore plate=copper-plate origin 4,35 rot 0 sig 32e41ee684
+inst redmod/cua/0/b Beacon origin 4,35 rot 0 sig 04425194f5
+inst redmod/cua/0/f EFurn recipe=copper-plate origin 9,35 rot 0 sig 9f142ae886
+inst redmod/cua/1 FurnB ore=copper-ore plate=copper-plate origin 4,32 rot 0 sig 85bfb29059
+inst redmod/cua/1/b Beacon origin 4,32 rot 0 sig 04425194f5
+inst redmod/cua/1/f EFurn recipe=copper-plate origin 9,32 rot 0 sig 9f142ae886
+inst redmod/cua/2 FurnB ore=copper-ore plate=copper-plate origin 4,29 rot 0 sig d475ab6043
+inst redmod/cua/2/b Beacon origin 4,29 rot 0 sig 04425194f5
+inst redmod/cua/2/f EFurn recipe=copper-plate origin 9,29 rot 0 sig 9f142ae886
+inst redmod/cua/3 FurnB ore=copper-ore plate=copper-plate origin 4,26 rot 0 sig 067df7bf5a
+inst redmod/cua/3/b Beacon origin 4,26 rot 0 sig 04425194f5
+inst redmod/cua/3/f EFurn recipe=copper-plate origin 9,26 rot 0 sig 9f142ae886
+inst redmod/cua/4 FurnB ore=copper-ore plate=copper-plate origin 4,23 rot 0 sig 36316d4e79
+inst redmod/cua/4/b Beacon origin 4,23 rot 0 sig 04425194f5
+inst redmod/cua/4/f EFurn recipe=copper-plate origin 9,23 rot 0 sig 9f142ae886
+inst redmod/cur/0 FurnB ore=copper-ore plate=copper-plate origin 44,35 rot 0 sig c64c04a033
+inst redmod/cur/0/b Beacon origin 44,35 rot 0 sig 04425194f5
+inst redmod/cur/0/f EFurn recipe=copper-plate origin 49,35 rot 0 sig 9f142ae886
+inst redmod/cur/1 FurnB ore=copper-ore plate=copper-plate origin 44,32 rot 0 sig 3dc4adeba4
+inst redmod/cur/1/b Beacon origin 44,32 rot 0 sig 04425194f5
+inst redmod/cur/1/f EFurn recipe=copper-plate origin 49,32 rot 0 sig 9f142ae886
+inst redmod/cur/2 FurnB ore=copper-ore plate=copper-plate origin 44,29 rot 0 sig 59afac6c73
+inst redmod/cur/2/b Beacon origin 44,29 rot 0 sig 04425194f5
+inst redmod/cur/2/f EFurn recipe=copper-plate origin 49,29 rot 0 sig 9f142ae886
+inst redmod/fea/0 FurnB ore=iron-ore plate=iron-plate origin 14,35 rot 0 sig 4b0ca0c48a
+inst redmod/fea/0/b Beacon origin 14,35 rot 0 sig 04425194f5
+inst redmod/fea/0/f EFurn recipe=iron-plate origin 19,35 rot 0 sig 9f142ae886
+inst redmod/fea/1 FurnB ore=iron-ore plate=iron-plate origin 14,32 rot 0 sig 062a79261d
+inst redmod/fea/1/b Beacon origin 14,32 rot 0 sig 04425194f5
+inst redmod/fea/1/f EFurn recipe=iron-plate origin 19,32 rot 0 sig 9f142ae886
+inst redmod/fea/2 FurnB ore=iron-ore plate=iron-plate origin 14,29 rot 0 sig f7fd9da337
+inst redmod/fea/2/b Beacon origin 14,29 rot 0 sig 04425194f5
+inst redmod/fea/2/f EFurn recipe=iron-plate origin 19,29 rot 0 sig 9f142ae886
+inst redmod/fea/3 FurnB ore=iron-ore plate=iron-plate origin 14,26 rot 0 sig adfc879847
+inst redmod/fea/3/b Beacon origin 14,26 rot 0 sig 04425194f5
+inst redmod/fea/3/f EFurn recipe=iron-plate origin 19,26 rot 0 sig 9f142ae886
+inst redmod/ga/0 GreenB origin 24,31 rot 0 sig dcd73ca921
+inst redmod/ga/0/b1 Beacon origin 24,31 rot 0 sig 04425194f5
+inst redmod/ga/0/b2 Beacon origin 24,34 rot 0 sig 04425194f5
+inst redmod/ga/0/c Asm3 recipe=copper-cable origin 29,31 rot 0 sig 2ed5995fc7
+inst redmod/ga/0/g Asm3 recipe=electronic-circuit origin 29,35 rot 0 sig dfd7c18fbe
+inst redmod/ga/1 GreenB origin 24,24 rot 0 sig 173fa38794
+inst redmod/ga/1/b1 Beacon origin 24,24 rot 0 sig 04425194f5
+inst redmod/ga/1/b2 Beacon origin 24,27 rot 0 sig 04425194f5
+inst redmod/ga/1/c Asm3 recipe=copper-cable origin 29,24 rot 0 sig 2ed5995fc7
+inst redmod/ga/1/g Asm3 recipe=electronic-circuit origin 29,28 rot 0 sig dfd7c18fbe
+inst redmod/pl PlasPair origin 30,46 rot 0 sig b065754218
+inst redmod/pl/p1 Plas2 origin 30,46 rot 0 sig 330e51f438
+inst redmod/pl/p1/b1 Beacon origin 30,46 rot 0 sig 04425194f5
+inst redmod/pl/p1/b2 Beacon origin 30,50 rot 0 sig 04425194f5
+inst redmod/pl/p1/m1 Chem recipe=plastic-bar origin 35,48 rot 3 sig e8e4916671
+inst redmod/pl/p1/m2 Chem recipe=plastic-bar origin 35,52 rot 3 sig e8e4916671
+inst redmod/pl/p2 Plas2 origin 42,46 rot 0 sig 9a3b41f561
+inst redmod/pl/p2/b1 Beacon origin 42,46 rot 0 sig 04425194f5
+inst redmod/pl/p2/b2 Beacon origin 42,50 rot 0 sig 04425194f5
+inst redmod/pl/p2/m1 Chem recipe=plastic-bar origin 47,48 rot 3 sig e8e4916671
+inst redmod/pl/p2/m2 Chem recipe=plastic-bar origin 47,52 rot 3 sig e8e4916671
+inst redmod/rp RedPair origin 54,5 rot 0 sig 172045756d
+inst redmod/rp/red2/0 RedB origin 66,27 rot 0 sig 04df4b5307
+inst redmod/rp/red2/0/b1 Beacon origin 66,27 rot 0 sig 04425194f5
+inst redmod/rp/red2/0/b2 Beacon origin 66,30 rot 0 sig 04425194f5
+inst redmod/rp/red2/0/b3 Beacon origin 66,33 rot 0 sig 04425194f5
+inst redmod/rp/red2/0/c Asm3 recipe=copper-cable origin 71,31 rot 0 sig 2ed5995fc7
+inst redmod/rp/red2/0/r1 Asm3 recipe=advanced-circuit origin 71,27 rot 0 sig dfd7c18fbe
+inst redmod/rp/red2/0/r2 Asm3 recipe=advanced-circuit origin 71,35 rot 0 sig dfd7c18fbe
+inst redmod/rp/red2/1 RedB origin 66,16 rot 0 sig 7d1839b6a6
+inst redmod/rp/red2/1/b1 Beacon origin 66,16 rot 0 sig 04425194f5
+inst redmod/rp/red2/1/b2 Beacon origin 66,19 rot 0 sig 04425194f5
+inst redmod/rp/red2/1/b3 Beacon origin 66,22 rot 0 sig 04425194f5
+inst redmod/rp/red2/1/c Asm3 recipe=copper-cable origin 71,20 rot 0 sig 2ed5995fc7
+inst redmod/rp/red2/1/r1 Asm3 recipe=advanced-circuit origin 71,16 rot 0 sig dfd7c18fbe
+inst redmod/rp/red2/1/r2 Asm3 recipe=advanced-circuit origin 71,24 rot 0 sig dfd7c18fbe
+inst redmod/rp/red/0 RedB origin 54,27 rot 0 sig 02c55ace61
+inst redmod/rp/red/0/b1 Beacon origin 54,27 rot 0 sig 04425194f5
+inst redmod/rp/red/0/b2 Beacon origin 54,30 rot 0 sig 04425194f5
+inst redmod/rp/red/0/b3 Beacon origin 54,33 rot 0 sig 04425194f5
+inst redmod/rp/red/0/c Asm3 recipe=copper-cable origin 59,31 rot 0 sig 2ed5995fc7
+inst redmod/rp/red/0/r1 Asm3 recipe=advanced-circuit origin 59,27 rot 0 sig dfd7c18fbe
+inst redmod/rp/red/0/r2 Asm3 recipe=advanced-circuit origin 59,35 rot 0 sig dfd7c18fbe
+inst redmod/rp/red/1 RedB origin 54,16 rot 0 sig 742e347498
+inst redmod/rp/red/1/b1 Beacon origin 54,16 rot 0 sig 04425194f5
+inst redmod/rp/red/1/b2 Beacon origin 54,19 rot 0 sig 04425194f5
+inst redmod/rp/red/1/b3 Beacon origin 54,22 rot 0 sig 04425194f5
+inst redmod/rp/red/1/c Asm3 recipe=copper-cable origin 59,20 rot 0 sig 2ed5995fc7
+inst redmod/rp/red/1/r1 Asm3 recipe=advanced-circuit origin 59,16 rot 0 sig dfd7c18fbe
+inst redmod/rp/red/1/r2 Asm3 recipe=advanced-circuit origin 59,24 rot 0 sig dfd7c18fbe
+inst redmod/rp/red/2 RedB origin 54,5 rot 0 sig dda7c79c7a
+inst redmod/rp/red/2/b1 Beacon origin 54,5 rot 0 sig 04425194f5
+inst redmod/rp/red/2/b2 Beacon origin 54,8 rot 0 sig 04425194f5
+inst redmod/rp/red/2/b3 Beacon origin 54,11 rot 0 sig 04425194f5
+inst redmod/rp/red/2/c Asm3 recipe=copper-cable origin 59,9 rot 0 sig 2ed5995fc7
+inst redmod/rp/red/2/r1 Asm3 recipe=advanced-circuit origin 59,5 rot 0 sig dfd7c18fbe
+inst redmod/rp/red/2/r2 Asm3 recipe=advanced-circuit origin 59,13 rot 0 sig dfd7c18fbe
 cover power power pole=medium-electric-pole
 port redmod.coal_in at 35,55 dir N lane R items coal
 port redmod.cu_in at 3,55 dir N lane LR items copper-ore|copper-ore
@@ -222,58 +222,45 @@ port redmod/rp/red/2.gp_in at 3,10 dir N lane LR items electronic-circuit|plasti
 port redmod/rp/red/2.gp_out at 3,0 dir N lane LR items electronic-circuit|plastic-bar
 port redmod/rp/red/2.r_in at 10,0 dir S lane R items advanced-circuit
 port redmod/rp/red/2.r_out at 10,10 dir S lane R items advanced-circuit
-e power/p0 medium-electric-pole 60,8
+e power/p0 medium-electric-pole 59,2
 e power/p1 medium-electric-pole 58,10
-e power/p2 medium-electric-pole 58,12
-e power/p3 medium-electric-pole 62,14
-e power/p4 medium-electric-pole 72,19
+e power/p2 medium-electric-pole 60,12
+e power/p3 medium-electric-pole 65,13
+e power/p4 medium-electric-pole 71,13
 e power/p5 medium-electric-pole 58,21
 e power/p6 medium-electric-pole 70,21
-e power/p7 medium-electric-pole 8,23
+e power/p7 medium-electric-pole 14,23
 e power/p8 medium-electric-pole 58,23
-e power/p9 medium-electric-pole 60,23
-e power/p10 medium-electric-pole 72,23
-e power/p11 medium-electric-pole 15,25
-e power/p12 medium-electric-pole 23,25
-e power/p13 medium-electric-pole 28,25
-e power/p14 medium-electric-pole 53,25
-e power/p15 medium-electric-pole 8,26
-e power/p16 medium-electric-pole 18,26
-e power/p17 medium-electric-pole 34,27
-e power/p18 medium-electric-pole 44,27
-e power/p19 medium-electric-pole 65,27
-e power/p20 medium-electric-pole 8,29
-e power/p21 medium-electric-pole 18,29
-e power/p22 medium-electric-pole 38,29
-e power/p23 medium-electric-pole 48,29
-e power/p24 medium-electric-pole 12,30
-e power/p25 medium-electric-pole 25,30
-e power/p26 medium-electric-pole 52,30
-e power/p27 medium-electric-pole 72,30
-e power/p28 medium-electric-pole 8,32
-e power/p29 medium-electric-pole 18,32
-e power/p30 medium-electric-pole 28,32
-e power/p31 medium-electric-pole 38,32
-e power/p32 medium-electric-pole 48,32
-e power/p33 medium-electric-pole 58,32
-e power/p34 medium-electric-pole 70,32
-e power/p35 medium-electric-pole 42,33
-e power/p36 medium-electric-pole 52,33
-e power/p37 medium-electric-pole 31,34
-e power/p38 medium-electric-pole 60,34
-e power/p39 medium-electric-pole 72,34
-e power/p40 medium-electric-pole 8,35
-e power/p41 medium-electric-pole 18,35
-e power/p42 medium-electric-pole 38,35
-e power/p43 medium-electric-pole 48,35
-e power/p44 medium-electric-pole 25,37
-e power/p45 medium-electric-pole 15,38
-e power/p46 medium-electric-pole 38,38
-e power/p47 medium-electric-pole 38,46
-e power/p48 medium-electric-pole 33,47
-e power/p49 medium-electric-pole 45,47
-e power/p50 medium-electric-pole 36,49
-e power/p51 medium-electric-pole 47,49
+e power/p9 medium-electric-pole 72,23
+e power/p10 medium-electric-pole 77,24
+e power/p11 medium-electric-pole 65,25
+e power/p12 medium-electric-pole 8,26
+e power/p13 medium-electric-pole 32,26
+e power/p14 medium-electric-pole 12,27
+e power/p15 medium-electric-pole 22,27
+e power/p16 medium-electric-pole 28,28
+e power/p17 medium-electric-pole 18,29
+e power/p18 medium-electric-pole 42,30
+e power/p19 medium-electric-pole 52,30
+e power/p20 medium-electric-pole 8,32
+e power/p21 medium-electric-pole 38,32
+e power/p22 medium-electric-pole 48,32
+e power/p23 medium-electric-pole 58,32
+e power/p24 medium-electric-pole 70,32
+e power/p25 medium-electric-pole 12,33
+e power/p26 medium-electric-pole 22,33
+e power/p27 medium-electric-pole 31,34
+e power/p28 medium-electric-pole 60,34
+e power/p29 medium-electric-pole 72,34
+e power/p30 medium-electric-pole 8,35
+e power/p31 medium-electric-pole 18,35
+e power/p32 medium-electric-pole 39,38
+e power/p33 medium-electric-pole 49,38
+e power/p34 medium-electric-pole 35,40
+e power/p35 medium-electric-pole 48,41
+e power/p36 medium-electric-pole 35,49
+e power/p37 medium-electric-pole 47,49
+e power/p38 medium-electric-pole 37,53
 e redmod/cu2/0/b/m0 beacon 35,36 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
 e redmod/cu2/0/f/m0 electric-furnace 40,36 recipe=copper-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
 e redmod/cu2/1/b/m0 beacon 35,33 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
@@ -350,360 +337,334 @@ e redmod/rp/red/2/b3/m0 beacon 55,12 config='{"items":[{"id":{"name":"speed-modu
 e redmod/rp/red/2/c/m0 assembling-machine-3 60,10 recipe=copper-cable config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
 e redmod/rp/red/2/r1/m0 assembling-machine-3 60,6 recipe=advanced-circuit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
 e redmod/rp/red/2/r2/m0 assembling-machine-3 60,14 recipe=advanced-circuit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e ~redmod/coal_/b0 express-transport-belt 39,59 N net=redmod/coal_
-e ~redmod/cu1|redmod/fe1/b0 express-transport-belt 22,41 N net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b1 express-transport-belt 22,40 W net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b2 express-transport-belt 21,40 W net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b3 express-transport-belt 20,40 W net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b4 express-transport-belt 19,40 W net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b5 express-transport-belt 18,40 W net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b6 express-transport-belt 11,40 S net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b7 express-transport-belt 11,41 S net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b8 express-transport-belt 11,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b9 express-transport-belt 12,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b10 express-transport-belt 13,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b11 express-transport-belt 14,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b12 express-transport-belt 15,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b13 express-transport-belt 16,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b14 express-transport-belt 17,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b15 express-transport-belt 18,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b16 express-transport-belt 19,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b17 express-transport-belt 20,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b18 express-transport-belt 21,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b19 express-transport-belt 22,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b20 express-transport-belt 23,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b21 express-transport-belt 24,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b22 express-transport-belt 25,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b23 express-transport-belt 26,42 E net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/b24 express-transport-belt 27,42 N net=redmod/cu1|redmod/fe1
-e ~redmod/cu1|redmod/fe1/lb0 express-transport-belt 13,41 E net=redmod/cu1
-e ~redmod/cu1|redmod/fe1/lb1 express-transport-belt 14,41 E net=redmod/cu1
-e ~redmod/cu1|redmod/fe1/lb2 express-transport-belt 15,41 E net=redmod/cu1
-e ~redmod/cu1|redmod/fe1/lb3 express-transport-belt 16,41 E net=redmod/cu1
-e ~redmod/cu1|redmod/fe1/lb4 express-transport-belt 17,41 E net=redmod/cu1
-e ~redmod/cu1|redmod/fe1/lb5 express-transport-belt 18,41 E net=redmod/cu1
-e ~redmod/cu1|redmod/fe1/lb6 express-transport-belt 19,41 E net=redmod/cu1
-e ~redmod/cu1|redmod/fe1/lb7 express-transport-belt 20,41 E net=redmod/cu1
-e ~redmod/cu1|redmod/fe1/lb8 express-transport-belt 21,41 E net=redmod/cu1
-e ~redmod/cu1|redmod/fe1/lu0 express-underground-belt 13,38 S net=redmod/cu1 ug=in
-e ~redmod/cu1|redmod/fe1/lu1 express-underground-belt 13,40 S net=redmod/cu1 ug=out
-e ~redmod/cu1|redmod/fe1/rb0 express-transport-belt 23,41 W net=redmod/fe1
-e ~redmod/cu1|redmod/fe1/ru0 express-underground-belt 23,38 S net=redmod/fe1 ug=in
-e ~redmod/cu1|redmod/fe1/ru1 express-underground-belt 23,40 S net=redmod/fe1 ug=out
-e ~redmod/cu1|redmod/fe1/u0 express-underground-belt 17,40 W net=redmod/cu1|redmod/fe1 ug=in
-e ~redmod/cu1|redmod/fe1/u1 express-underground-belt 12,40 W net=redmod/cu1|redmod/fe1 ug=out
-e ~redmod/cu1|redmod/fe1/u2 express-underground-belt 27,41 N net=redmod/cu1|redmod/fe1 ug=in
-e ~redmod/cu1|redmod/fe1/u3 express-underground-belt 27,38 N net=redmod/cu1|redmod/fe1 ug=out
-e ~redmod/cu2/0/o/b0 express-transport-belt 37,37 N net=redmod/cu2/0/o
-e ~redmod/cu2/0/o/b1 express-transport-belt 37,36 N net=redmod/cu2/0/o
-e ~redmod/cu2/0/o/b2 express-transport-belt 37,35 N net=redmod/cu2/0/o
-e ~redmod/cu2/0/o/i0 bulk-inserter 38,37 W net=redmod/cu2/0/o
-e ~redmod/cu2/0/p/b0 express-transport-belt 43,35 S net=redmod/cu2/0/p
-e ~redmod/cu2/0/p/b1 express-transport-belt 43,36 S net=redmod/cu2/0/p
-e ~redmod/cu2/0/p/b2 express-transport-belt 43,37 S net=redmod/cu2/0/p
-e ~redmod/cu2/0/p/i0 bulk-inserter 42,35 W net=redmod/cu2/0/p
-e ~redmod/cu2/1/o/b0 express-transport-belt 37,34 N net=redmod/cu2/1/o
-e ~redmod/cu2/1/o/b1 express-transport-belt 37,33 N net=redmod/cu2/1/o
-e ~redmod/cu2/1/o/b2 express-transport-belt 37,32 N net=redmod/cu2/1/o
-e ~redmod/cu2/1/o/i0 bulk-inserter 38,34 W net=redmod/cu2/1/o
-e ~redmod/cu2/1/p/b0 express-transport-belt 43,32 S net=redmod/cu2/1/p
-e ~redmod/cu2/1/p/b1 express-transport-belt 43,33 S net=redmod/cu2/1/p
-e ~redmod/cu2/1/p/b2 express-transport-belt 43,34 S net=redmod/cu2/1/p
-e ~redmod/cu2/1/p/i0 bulk-inserter 42,32 W net=redmod/cu2/1/p
-e ~redmod/cu2/2/o/b0 express-transport-belt 37,31 N net=redmod/cu2/2/o
-e ~redmod/cu2/2/o/b1 express-transport-belt 37,30 N net=redmod/cu2/2/o
-e ~redmod/cu2/2/o/b2 express-transport-belt 37,29 N net=redmod/cu2/2/o
-e ~redmod/cu2/2/o/i0 bulk-inserter 38,31 W net=redmod/cu2/2/o
-e ~redmod/cu2/2/p/b0 express-transport-belt 43,29 S net=redmod/cu2/2/p
-e ~redmod/cu2/2/p/b1 express-transport-belt 43,30 S net=redmod/cu2/2/p
-e ~redmod/cu2/2/p/b2 express-transport-belt 43,31 S net=redmod/cu2/2/p
-e ~redmod/cu2/2/p/i0 bulk-inserter 42,29 W net=redmod/cu2/2/p
-e ~redmod/cu5/b0 express-transport-belt 53,42 E net=redmod/cu5
-e ~redmod/cu5/b1 express-transport-belt 52,42 E net=redmod/cu5
-e ~redmod/cu5/b2 express-transport-belt 52,41 S net=redmod/cu5
-e ~redmod/cu5/b3 express-transport-belt 52,40 S net=redmod/cu5
-e ~redmod/cu5/b4 express-transport-belt 51,38 S net=redmod/cu5
-e ~redmod/cu5/b5 express-transport-belt 50,38 E net=redmod/cu5
-e ~redmod/cu5/b6 express-transport-belt 43,38 E net=redmod/cu5
-e ~redmod/cu5/b7 express-transport-belt 52,38 S net=redmod/cu5
-e ~redmod/cu5/b8 express-transport-belt 53,38 W net=redmod/cu5
-e ~redmod/cu5/s0 express-splitter 51,39 S net=redmod/cu5
-e ~redmod/cu5/u0 express-underground-belt 49,38 E net=redmod/cu5 ug=out
-e ~redmod/cu5/u1 express-underground-belt 44,38 E net=redmod/cu5 ug=in
-e ~redmod/cu/b0 express-transport-belt 7,59 N net=redmod/cu
-e ~redmod/cu/b1 express-transport-belt 7,58 N net=redmod/cu
-e ~redmod/cu/b2 express-transport-belt 7,57 N net=redmod/cu
-e ~redmod/cu/b3 express-transport-belt 7,56 N net=redmod/cu
-e ~redmod/cu/b4 express-transport-belt 7,55 N net=redmod/cu
-e ~redmod/cu/b5 express-transport-belt 7,54 N net=redmod/cu
-e ~redmod/cu/b6 express-transport-belt 7,53 N net=redmod/cu
-e ~redmod/cu/b7 express-transport-belt 7,52 N net=redmod/cu
-e ~redmod/cu/b8 express-transport-belt 7,51 N net=redmod/cu
-e ~redmod/cu/b9 express-transport-belt 7,50 N net=redmod/cu
-e ~redmod/cu/b10 express-transport-belt 7,49 N net=redmod/cu
-e ~redmod/cu/b11 express-transport-belt 7,48 N net=redmod/cu
-e ~redmod/cu/b12 express-transport-belt 7,47 N net=redmod/cu
-e ~redmod/cu/b13 express-transport-belt 7,46 N net=redmod/cu
-e ~redmod/cu/b14 express-transport-belt 7,45 N net=redmod/cu
-e ~redmod/cu/b15 express-transport-belt 7,44 N net=redmod/cu
-e ~redmod/cu/b16 express-transport-belt 7,43 N net=redmod/cu
-e ~redmod/cu/b17 express-transport-belt 7,42 N net=redmod/cu
-e ~redmod/cu/b18 express-transport-belt 7,41 N net=redmod/cu
-e ~redmod/cu/b19 express-transport-belt 8,39 E net=redmod/cu
-e ~redmod/cu/b20 express-transport-belt 9,39 E net=redmod/cu
-e ~redmod/cu/b21 express-transport-belt 10,39 E net=redmod/cu
-e ~redmod/cu/b22 express-transport-belt 11,39 E net=redmod/cu
-e ~redmod/cu/b23 express-transport-belt 12,39 E net=redmod/cu
-e ~redmod/cu/b24 express-transport-belt 13,39 E net=redmod/cu
-e ~redmod/cu/b25 express-transport-belt 14,39 E net=redmod/cu
-e ~redmod/cu/b26 express-transport-belt 15,39 E net=redmod/cu
-e ~redmod/cu/b27 express-transport-belt 16,39 E net=redmod/cu
-e ~redmod/cu/b28 express-transport-belt 17,39 E net=redmod/cu
-e ~redmod/cu/b29 express-transport-belt 18,39 E net=redmod/cu
-e ~redmod/cu/b30 express-transport-belt 19,39 E net=redmod/cu
-e ~redmod/cu/b31 express-transport-belt 20,39 E net=redmod/cu
-e ~redmod/cu/b32 express-transport-belt 21,39 E net=redmod/cu
-e ~redmod/cu/b33 express-transport-belt 22,39 E net=redmod/cu
-e ~redmod/cu/b34 express-transport-belt 23,39 E net=redmod/cu
-e ~redmod/cu/b35 express-transport-belt 24,39 E net=redmod/cu
-e ~redmod/cu/b36 express-transport-belt 25,39 E net=redmod/cu
-e ~redmod/cu/b37 express-transport-belt 26,39 E net=redmod/cu
-e ~redmod/cu/b38 express-transport-belt 27,39 E net=redmod/cu
-e ~redmod/cu/b39 express-transport-belt 28,39 E net=redmod/cu
-e ~redmod/cu/b40 express-transport-belt 29,39 E net=redmod/cu
-e ~redmod/cu/b41 express-transport-belt 30,39 E net=redmod/cu
-e ~redmod/cu/b42 express-transport-belt 31,39 E net=redmod/cu
-e ~redmod/cu/b43 express-transport-belt 32,39 E net=redmod/cu
-e ~redmod/cu/b44 express-transport-belt 33,39 E net=redmod/cu
-e ~redmod/cu/b45 express-transport-belt 34,39 E net=redmod/cu
-e ~redmod/cu/b46 express-transport-belt 35,39 E net=redmod/cu
-e ~redmod/cu/b47 express-transport-belt 37,40 E net=redmod/cu
-e ~redmod/cu/b48 express-transport-belt 38,40 E net=redmod/cu
-e ~redmod/cu/b49 express-transport-belt 39,40 E net=redmod/cu
-e ~redmod/cu/b50 express-transport-belt 40,40 E net=redmod/cu
-e ~redmod/cu/b51 express-transport-belt 41,40 E net=redmod/cu
-e ~redmod/cu/b52 express-transport-belt 42,40 E net=redmod/cu
-e ~redmod/cu/b53 express-transport-belt 43,40 E net=redmod/cu
-e ~redmod/cu/b54 express-transport-belt 44,40 E net=redmod/cu
-e ~redmod/cu/b55 express-transport-belt 45,40 E net=redmod/cu
-e ~redmod/cu/b56 express-transport-belt 46,40 E net=redmod/cu
-e ~redmod/cu/b57 express-transport-belt 47,40 N net=redmod/cu
-e ~redmod/cu/b58 express-transport-belt 47,39 N net=redmod/cu
-e ~redmod/cu/b59 express-transport-belt 47,38 N net=redmod/cu
-e ~redmod/cu/b60 express-transport-belt 37,39 N net=redmod/cu
-e ~redmod/cu/b61 express-transport-belt 37,38 N net=redmod/cu
-e ~redmod/cu/b62 express-transport-belt 7,39 N net=redmod/cu
-e ~redmod/cu/b63 express-transport-belt 7,38 N net=redmod/cu
-e ~redmod/cu/s0 express-splitter 8,40 N net=redmod/cu
-e ~redmod/cu/s1 express-splitter 36,40 E net=redmod/cu
-e ~redmod/cua/0/o/b0 express-transport-belt 7,37 N net=redmod/cua/0/o
-e ~redmod/cua/0/o/b1 express-transport-belt 7,36 N net=redmod/cua/0/o
-e ~redmod/cua/0/o/b2 express-transport-belt 7,35 N net=redmod/cua/0/o
-e ~redmod/cua/0/o/i0 bulk-inserter 8,37 W net=redmod/cua/0/o
-e ~redmod/cua/0/p/b0 express-transport-belt 13,35 S net=redmod/cua/0/p
-e ~redmod/cua/0/p/b1 express-transport-belt 13,36 S net=redmod/cua/0/p
-e ~redmod/cua/0/p/b2 express-transport-belt 13,37 S net=redmod/cua/0/p
-e ~redmod/cua/0/p/i0 bulk-inserter 12,35 W net=redmod/cua/0/p
-e ~redmod/cua/1/o/b0 express-transport-belt 7,34 N net=redmod/cua/1/o
-e ~redmod/cua/1/o/b1 express-transport-belt 7,33 N net=redmod/cua/1/o
-e ~redmod/cua/1/o/b2 express-transport-belt 7,32 N net=redmod/cua/1/o
-e ~redmod/cua/1/o/i0 bulk-inserter 8,34 W net=redmod/cua/1/o
-e ~redmod/cua/1/p/b0 express-transport-belt 13,32 S net=redmod/cua/1/p
-e ~redmod/cua/1/p/b1 express-transport-belt 13,33 S net=redmod/cua/1/p
-e ~redmod/cua/1/p/b2 express-transport-belt 13,34 S net=redmod/cua/1/p
-e ~redmod/cua/1/p/i0 bulk-inserter 12,32 W net=redmod/cua/1/p
-e ~redmod/cua/2/o/b0 express-transport-belt 7,31 N net=redmod/cua/2/o
-e ~redmod/cua/2/o/b1 express-transport-belt 7,30 N net=redmod/cua/2/o
-e ~redmod/cua/2/o/b2 express-transport-belt 7,29 N net=redmod/cua/2/o
-e ~redmod/cua/2/o/i0 bulk-inserter 8,31 W net=redmod/cua/2/o
-e ~redmod/cua/2/p/b0 express-transport-belt 13,29 S net=redmod/cua/2/p
-e ~redmod/cua/2/p/b1 express-transport-belt 13,30 S net=redmod/cua/2/p
-e ~redmod/cua/2/p/b2 express-transport-belt 13,31 S net=redmod/cua/2/p
-e ~redmod/cua/2/p/i0 bulk-inserter 12,29 W net=redmod/cua/2/p
-e ~redmod/cua/3/o/b0 express-transport-belt 7,28 N net=redmod/cua/3/o
-e ~redmod/cua/3/o/b1 express-transport-belt 7,27 N net=redmod/cua/3/o
-e ~redmod/cua/3/o/b2 express-transport-belt 7,26 N net=redmod/cua/3/o
-e ~redmod/cua/3/o/i0 bulk-inserter 8,28 W net=redmod/cua/3/o
-e ~redmod/cua/3/p/b0 express-transport-belt 13,26 S net=redmod/cua/3/p
-e ~redmod/cua/3/p/b1 express-transport-belt 13,27 S net=redmod/cua/3/p
-e ~redmod/cua/3/p/b2 express-transport-belt 13,28 S net=redmod/cua/3/p
-e ~redmod/cua/3/p/i0 bulk-inserter 12,26 W net=redmod/cua/3/p
-e ~redmod/cua/4/o/b0 express-transport-belt 7,25 N net=redmod/cua/4/o
-e ~redmod/cua/4/o/b1 express-transport-belt 7,24 N net=redmod/cua/4/o
-e ~redmod/cua/4/o/b2 express-transport-belt 7,23 N net=redmod/cua/4/o
-e ~redmod/cua/4/o/i0 bulk-inserter 8,25 W net=redmod/cua/4/o
-e ~redmod/cua/4/p/b0 express-transport-belt 13,23 S net=redmod/cua/4/p
-e ~redmod/cua/4/p/b1 express-transport-belt 13,24 S net=redmod/cua/4/p
-e ~redmod/cua/4/p/b2 express-transport-belt 13,25 S net=redmod/cua/4/p
-e ~redmod/cua/4/p/i0 bulk-inserter 12,23 W net=redmod/cua/4/p
-e ~redmod/cur/0/o/b0 express-transport-belt 47,37 N net=redmod/cur/0/o
-e ~redmod/cur/0/o/b1 express-transport-belt 47,36 N net=redmod/cur/0/o
-e ~redmod/cur/0/o/b2 express-transport-belt 47,35 N net=redmod/cur/0/o
-e ~redmod/cur/0/o/i0 bulk-inserter 48,37 W net=redmod/cur/0/o
-e ~redmod/cur/0/p/b0 express-transport-belt 53,35 S net=redmod/cur/0/p
-e ~redmod/cur/0/p/b1 express-transport-belt 53,36 S net=redmod/cur/0/p
-e ~redmod/cur/0/p/b2 express-transport-belt 53,37 S net=redmod/cur/0/p
-e ~redmod/cur/0/p/i0 bulk-inserter 52,35 W net=redmod/cur/0/p
-e ~redmod/cur/1/o/b0 express-transport-belt 47,34 N net=redmod/cur/1/o
-e ~redmod/cur/1/o/b1 express-transport-belt 47,33 N net=redmod/cur/1/o
-e ~redmod/cur/1/o/b2 express-transport-belt 47,32 N net=redmod/cur/1/o
-e ~redmod/cur/1/o/i0 bulk-inserter 48,34 W net=redmod/cur/1/o
-e ~redmod/cur/1/p/b0 express-transport-belt 53,32 S net=redmod/cur/1/p
-e ~redmod/cur/1/p/b1 express-transport-belt 53,33 S net=redmod/cur/1/p
-e ~redmod/cur/1/p/b2 express-transport-belt 53,34 S net=redmod/cur/1/p
-e ~redmod/cur/1/p/i0 bulk-inserter 52,32 W net=redmod/cur/1/p
-e ~redmod/cur/2/o/b0 express-transport-belt 47,31 N net=redmod/cur/2/o
-e ~redmod/cur/2/o/b1 express-transport-belt 47,30 N net=redmod/cur/2/o
-e ~redmod/cur/2/o/b2 express-transport-belt 47,29 N net=redmod/cur/2/o
-e ~redmod/cur/2/o/i0 bulk-inserter 48,31 W net=redmod/cur/2/o
-e ~redmod/cur/2/p/b0 express-transport-belt 53,29 S net=redmod/cur/2/p
-e ~redmod/cur/2/p/b1 express-transport-belt 53,30 S net=redmod/cur/2/p
-e ~redmod/cur/2/p/b2 express-transport-belt 53,31 S net=redmod/cur/2/p
-e ~redmod/cur/2/p/i0 bulk-inserter 52,29 W net=redmod/cur/2/p
-e ~redmod/fe/b0 express-transport-belt 17,59 N net=redmod/fe
-e ~redmod/fe/b1 express-transport-belt 17,58 N net=redmod/fe
-e ~redmod/fe/b2 express-transport-belt 17,57 N net=redmod/fe
-e ~redmod/fe/b3 express-transport-belt 17,56 N net=redmod/fe
-e ~redmod/fe/b4 express-transport-belt 17,55 N net=redmod/fe
-e ~redmod/fe/b5 express-transport-belt 17,54 N net=redmod/fe
-e ~redmod/fe/b6 express-transport-belt 17,53 N net=redmod/fe
-e ~redmod/fe/b7 express-transport-belt 17,52 N net=redmod/fe
-e ~redmod/fe/b8 express-transport-belt 17,51 N net=redmod/fe
-e ~redmod/fe/b9 express-transport-belt 17,50 N net=redmod/fe
-e ~redmod/fe/b10 express-transport-belt 17,49 N net=redmod/fe
-e ~redmod/fe/b11 express-transport-belt 17,48 N net=redmod/fe
-e ~redmod/fe/b12 express-transport-belt 17,47 N net=redmod/fe
-e ~redmod/fe/b13 express-transport-belt 17,46 N net=redmod/fe
-e ~redmod/fe/b14 express-transport-belt 17,45 N net=redmod/fe
-e ~redmod/fe/b15 express-transport-belt 17,44 N net=redmod/fe
-e ~redmod/fe/u0 express-underground-belt 17,43 N net=redmod/fe ug=in
-e ~redmod/fe/u1 express-underground-belt 17,38 N net=redmod/fe ug=out
-e ~redmod/fea/0/o/b0 express-transport-belt 17,37 N net=redmod/fea/0/o
-e ~redmod/fea/0/o/b1 express-transport-belt 17,36 N net=redmod/fea/0/o
-e ~redmod/fea/0/o/b2 express-transport-belt 17,35 N net=redmod/fea/0/o
-e ~redmod/fea/0/o/i0 bulk-inserter 18,37 W net=redmod/fea/0/o
-e ~redmod/fea/0/p/b0 express-transport-belt 23,35 S net=redmod/fea/0/p
-e ~redmod/fea/0/p/b1 express-transport-belt 23,36 S net=redmod/fea/0/p
-e ~redmod/fea/0/p/b2 express-transport-belt 23,37 S net=redmod/fea/0/p
-e ~redmod/fea/0/p/i0 bulk-inserter 22,35 W net=redmod/fea/0/p
-e ~redmod/fea/1/o/b0 express-transport-belt 17,34 N net=redmod/fea/1/o
-e ~redmod/fea/1/o/b1 express-transport-belt 17,33 N net=redmod/fea/1/o
-e ~redmod/fea/1/o/b2 express-transport-belt 17,32 N net=redmod/fea/1/o
-e ~redmod/fea/1/o/i0 bulk-inserter 18,34 W net=redmod/fea/1/o
-e ~redmod/fea/1/p/b0 express-transport-belt 23,32 S net=redmod/fea/1/p
-e ~redmod/fea/1/p/b1 express-transport-belt 23,33 S net=redmod/fea/1/p
-e ~redmod/fea/1/p/b2 express-transport-belt 23,34 S net=redmod/fea/1/p
-e ~redmod/fea/1/p/i0 bulk-inserter 22,32 W net=redmod/fea/1/p
-e ~redmod/fea/2/o/b0 express-transport-belt 17,31 N net=redmod/fea/2/o
-e ~redmod/fea/2/o/b1 express-transport-belt 17,30 N net=redmod/fea/2/o
-e ~redmod/fea/2/o/b2 express-transport-belt 17,29 N net=redmod/fea/2/o
-e ~redmod/fea/2/o/i0 bulk-inserter 18,31 W net=redmod/fea/2/o
-e ~redmod/fea/2/p/b0 express-transport-belt 23,29 S net=redmod/fea/2/p
-e ~redmod/fea/2/p/b1 express-transport-belt 23,30 S net=redmod/fea/2/p
-e ~redmod/fea/2/p/b2 express-transport-belt 23,31 S net=redmod/fea/2/p
-e ~redmod/fea/2/p/i0 bulk-inserter 22,29 W net=redmod/fea/2/p
-e ~redmod/fea/3/o/b0 express-transport-belt 17,28 N net=redmod/fea/3/o
-e ~redmod/fea/3/o/b1 express-transport-belt 17,27 N net=redmod/fea/3/o
-e ~redmod/fea/3/o/b2 express-transport-belt 17,26 N net=redmod/fea/3/o
-e ~redmod/fea/3/o/i0 bulk-inserter 18,28 W net=redmod/fea/3/o
-e ~redmod/fea/3/p/b0 express-transport-belt 23,26 S net=redmod/fea/3/p
-e ~redmod/fea/3/p/b1 express-transport-belt 23,27 S net=redmod/fea/3/p
-e ~redmod/fea/3/p/b2 express-transport-belt 23,28 S net=redmod/fea/3/p
-e ~redmod/fea/3/p/i0 bulk-inserter 22,26 W net=redmod/fea/3/p
-e ~redmod/ga/0/cu|redmod/ga/0/fe/b0 express-transport-belt 27,37 N net=redmod/ga/0/cu|redmod/ga/0/fe
-e ~redmod/ga/0/cu|redmod/ga/0/fe/b1 express-transport-belt 27,36 N net=redmod/ga/0/cu|redmod/ga/0/fe
-e ~redmod/ga/0/cu|redmod/ga/0/fe/b2 express-transport-belt 27,35 N net=redmod/ga/0/cu|redmod/ga/0/fe
-e ~redmod/ga/0/cu|redmod/ga/0/fe/b3 express-transport-belt 27,34 N net=redmod/ga/0/cu|redmod/ga/0/fe
-e ~redmod/ga/0/cu|redmod/ga/0/fe/b4 express-transport-belt 27,33 N net=redmod/ga/0/cu|redmod/ga/0/fe
-e ~redmod/ga/0/cu|redmod/ga/0/fe/b5 express-transport-belt 27,32 N net=redmod/ga/0/cu|redmod/ga/0/fe
-e ~redmod/ga/0/cu|redmod/ga/0/fe/b6 express-transport-belt 27,31 N net=redmod/ga/0/cu|redmod/ga/0/fe
-e ~redmod/ga/0/cu|redmod/ga/0/fe/i0 bulk-inserter 28,33 W net=redmod/ga/0/cu+redmod/ga/0/fe
-e ~redmod/ga/0/cu|redmod/ga/0/fe/i1 bulk-inserter 28,37 W net=redmod/ga/0/cu+redmod/ga/0/fe
+e ~redmod/coal_/b0 transport-belt 39,59 N net=redmod/coal_
+e ~redmod/cu1|redmod/fe1/b0 fast-transport-belt 20,39 N net=redmod/cu1|redmod/fe1
+e ~redmod/cu1|redmod/fe1/b1 fast-transport-belt 20,38 E net=redmod/cu1|redmod/fe1
+e ~redmod/cu1|redmod/fe1/b2 fast-transport-belt 27,38 N net=redmod/cu1|redmod/fe1
+e ~redmod/cu1|redmod/fe1/lb0 fast-transport-belt 13,38 S net=redmod/cu1
+e ~redmod/cu1|redmod/fe1/lb1 fast-transport-belt 13,39 E net=redmod/cu1
+e ~redmod/cu1|redmod/fe1/lu0 fast-underground-belt 14,39 E net=redmod/cu1 ug=in
+e ~redmod/cu1|redmod/fe1/lu1 fast-underground-belt 19,39 E net=redmod/cu1 ug=out
+e ~redmod/cu1|redmod/fe1/rb0 fast-transport-belt 23,38 S net=redmod/fe1
+e ~redmod/cu1|redmod/fe1/rb1 fast-transport-belt 23,39 W net=redmod/fe1
+e ~redmod/cu1|redmod/fe1/rb2 fast-transport-belt 22,39 W net=redmod/fe1
+e ~redmod/cu1|redmod/fe1/rb3 fast-transport-belt 21,39 W net=redmod/fe1
+e ~redmod/cu1|redmod/fe1/u0 fast-underground-belt 21,38 E net=redmod/cu1|redmod/fe1 ug=in
+e ~redmod/cu1|redmod/fe1/u1 fast-underground-belt 26,38 E net=redmod/cu1|redmod/fe1 ug=out
+e ~redmod/cu2/0/o/b0 transport-belt 37,37 N net=redmod/cu2/0/o
+e ~redmod/cu2/0/o/b1 transport-belt 37,36 N net=redmod/cu2/0/o
+e ~redmod/cu2/0/o/b2 transport-belt 37,35 N net=redmod/cu2/0/o
+e ~redmod/cu2/0/o/i0 inserter 38,37 W net=redmod/cu2/0/o
+e ~redmod/cu2/0/p/b0 transport-belt 43,35 S net=redmod/cu2/0/p
+e ~redmod/cu2/0/p/b1 transport-belt 43,36 S net=redmod/cu2/0/p
+e ~redmod/cu2/0/p/b2 transport-belt 43,37 S net=redmod/cu2/0/p
+e ~redmod/cu2/0/p/i0 inserter 42,35 W net=redmod/cu2/0/p
+e ~redmod/cu2/1/o/b0 transport-belt 37,34 N net=redmod/cu2/1/o
+e ~redmod/cu2/1/o/b1 transport-belt 37,33 N net=redmod/cu2/1/o
+e ~redmod/cu2/1/o/b2 transport-belt 37,32 N net=redmod/cu2/1/o
+e ~redmod/cu2/1/o/i0 inserter 38,34 W net=redmod/cu2/1/o
+e ~redmod/cu2/1/p/b0 transport-belt 43,32 S net=redmod/cu2/1/p
+e ~redmod/cu2/1/p/b1 transport-belt 43,33 S net=redmod/cu2/1/p
+e ~redmod/cu2/1/p/b2 transport-belt 43,34 S net=redmod/cu2/1/p
+e ~redmod/cu2/1/p/i0 inserter 42,32 W net=redmod/cu2/1/p
+e ~redmod/cu2/2/o/b0 transport-belt 37,31 N net=redmod/cu2/2/o
+e ~redmod/cu2/2/o/b1 transport-belt 37,30 N net=redmod/cu2/2/o
+e ~redmod/cu2/2/o/b2 transport-belt 37,29 N net=redmod/cu2/2/o
+e ~redmod/cu2/2/o/i0 inserter 38,31 W net=redmod/cu2/2/o
+e ~redmod/cu2/2/p/b0 transport-belt 43,29 S net=redmod/cu2/2/p
+e ~redmod/cu2/2/p/b1 transport-belt 43,30 S net=redmod/cu2/2/p
+e ~redmod/cu2/2/p/b2 transport-belt 43,31 S net=redmod/cu2/2/p
+e ~redmod/cu2/2/p/i0 inserter 42,29 W net=redmod/cu2/2/p
+e ~redmod/cu5/b0 transport-belt 43,38 S net=redmod/cu5
+e ~redmod/cu5/b1 transport-belt 43,39 S net=redmod/cu5
+e ~redmod/cu5/b2 transport-belt 43,40 S net=redmod/cu5
+e ~redmod/cu5/b3 transport-belt 43,41 S net=redmod/cu5
+e ~redmod/cu5/b4 transport-belt 43,42 E net=redmod/cu5
+e ~redmod/cu5/b5 transport-belt 44,42 E net=redmod/cu5
+e ~redmod/cu5/b6 transport-belt 45,42 E net=redmod/cu5
+e ~redmod/cu5/b7 transport-belt 46,42 E net=redmod/cu5
+e ~redmod/cu5/b8 transport-belt 47,42 E net=redmod/cu5
+e ~redmod/cu5/b9 transport-belt 48,42 E net=redmod/cu5
+e ~redmod/cu5/b10 transport-belt 49,42 E net=redmod/cu5
+e ~redmod/cu5/b11 transport-belt 50,42 E net=redmod/cu5
+e ~redmod/cu5/b12 transport-belt 51,42 E net=redmod/cu5
+e ~redmod/cu5/b13 fast-transport-belt 52,42 E net=redmod/cu5
+e ~redmod/cu5/b14 fast-transport-belt 53,42 E net=redmod/cu5
+e ~redmod/cu5/b15 transport-belt 53,38 W net=redmod/cu5
+e ~redmod/cu5/b16 transport-belt 52,38 S net=redmod/cu5
+e ~redmod/cu5/b17 transport-belt 52,39 S net=redmod/cu5
+e ~redmod/cu5/b18 transport-belt 52,40 S net=redmod/cu5
+e ~redmod/cu5/b19 transport-belt 52,41 S net=redmod/cu5
+e ~redmod/cu/b0 transport-belt 7,59 N net=redmod/cu
+e ~redmod/cu/b1 transport-belt 7,58 N net=redmod/cu
+e ~redmod/cu/b2 transport-belt 7,57 N net=redmod/cu
+e ~redmod/cu/b3 transport-belt 7,56 N net=redmod/cu
+e ~redmod/cu/b4 transport-belt 7,55 N net=redmod/cu
+e ~redmod/cu/b5 transport-belt 7,54 N net=redmod/cu
+e ~redmod/cu/b6 transport-belt 7,53 N net=redmod/cu
+e ~redmod/cu/b7 transport-belt 7,52 N net=redmod/cu
+e ~redmod/cu/b8 transport-belt 7,51 N net=redmod/cu
+e ~redmod/cu/b9 transport-belt 7,50 N net=redmod/cu
+e ~redmod/cu/b10 transport-belt 7,49 N net=redmod/cu
+e ~redmod/cu/b11 transport-belt 7,48 N net=redmod/cu
+e ~redmod/cu/b12 transport-belt 7,47 N net=redmod/cu
+e ~redmod/cu/b13 transport-belt 7,46 N net=redmod/cu
+e ~redmod/cu/b14 transport-belt 7,45 N net=redmod/cu
+e ~redmod/cu/b15 transport-belt 7,44 N net=redmod/cu
+e ~redmod/cu/b16 transport-belt 7,43 N net=redmod/cu
+e ~redmod/cu/b17 transport-belt 7,42 N net=redmod/cu
+e ~redmod/cu/b18 transport-belt 7,40 N net=redmod/cu
+e ~redmod/cu/b19 transport-belt 7,39 N net=redmod/cu
+e ~redmod/cu/b20 transport-belt 7,38 N net=redmod/cu
+e ~redmod/cu/b21 transport-belt 8,40 E net=redmod/cu
+e ~redmod/cu/b22 transport-belt 9,40 E net=redmod/cu
+e ~redmod/cu/b23 transport-belt 10,40 E net=redmod/cu
+e ~redmod/cu/b24 transport-belt 11,40 E net=redmod/cu
+e ~redmod/cu/b25 transport-belt 12,40 E net=redmod/cu
+e ~redmod/cu/b26 transport-belt 13,40 E net=redmod/cu
+e ~redmod/cu/b27 transport-belt 14,40 E net=redmod/cu
+e ~redmod/cu/b28 transport-belt 15,40 E net=redmod/cu
+e ~redmod/cu/b29 transport-belt 22,40 E net=redmod/cu
+e ~redmod/cu/b30 transport-belt 23,40 E net=redmod/cu
+e ~redmod/cu/b31 transport-belt 24,40 E net=redmod/cu
+e ~redmod/cu/b32 transport-belt 25,40 E net=redmod/cu
+e ~redmod/cu/b33 transport-belt 26,40 E net=redmod/cu
+e ~redmod/cu/b34 transport-belt 27,40 E net=redmod/cu
+e ~redmod/cu/b35 transport-belt 28,40 E net=redmod/cu
+e ~redmod/cu/b36 transport-belt 30,40 N net=redmod/cu
+e ~redmod/cu/b37 transport-belt 30,39 N net=redmod/cu
+e ~redmod/cu/b38 transport-belt 30,38 E net=redmod/cu
+e ~redmod/cu/b39 transport-belt 37,38 N net=redmod/cu
+e ~redmod/cu/b40 transport-belt 30,41 E net=redmod/cu
+e ~redmod/cu/b41 transport-belt 31,41 E net=redmod/cu
+e ~redmod/cu/b42 transport-belt 32,41 E net=redmod/cu
+e ~redmod/cu/b43 transport-belt 33,41 E net=redmod/cu
+e ~redmod/cu/b44 transport-belt 34,41 E net=redmod/cu
+e ~redmod/cu/b45 transport-belt 35,41 E net=redmod/cu
+e ~redmod/cu/b46 transport-belt 36,41 E net=redmod/cu
+e ~redmod/cu/b47 transport-belt 37,41 E net=redmod/cu
+e ~redmod/cu/b48 transport-belt 38,41 E net=redmod/cu
+e ~redmod/cu/b49 transport-belt 39,41 E net=redmod/cu
+e ~redmod/cu/b50 transport-belt 46,41 E net=redmod/cu
+e ~redmod/cu/b51 transport-belt 47,41 N net=redmod/cu
+e ~redmod/cu/s0 splitter 8,41 N net=redmod/cu
+e ~redmod/cu/s1 splitter 29,41 E net=redmod/cu
+e ~redmod/cu/u0 underground-belt 16,40 E net=redmod/cu ug=in
+e ~redmod/cu/u1 underground-belt 21,40 E net=redmod/cu ug=out
+e ~redmod/cu/u2 underground-belt 31,38 E net=redmod/cu ug=in
+e ~redmod/cu/u3 underground-belt 36,38 E net=redmod/cu ug=out
+e ~redmod/cu/u4 underground-belt 40,41 E net=redmod/cu ug=in
+e ~redmod/cu/u5 underground-belt 45,41 E net=redmod/cu ug=out
+e ~redmod/cu/u6 underground-belt 47,40 N net=redmod/cu ug=in
+e ~redmod/cu/u7 underground-belt 47,38 N net=redmod/cu ug=out
+e ~redmod/cua/0/o/b0 transport-belt 7,37 N net=redmod/cua/0/o
+e ~redmod/cua/0/o/b1 transport-belt 7,36 N net=redmod/cua/0/o
+e ~redmod/cua/0/o/b2 transport-belt 7,35 N net=redmod/cua/0/o
+e ~redmod/cua/0/o/i0 inserter 8,37 W net=redmod/cua/0/o
+e ~redmod/cua/0/p/b0 fast-transport-belt 13,35 S net=redmod/cua/0/p
+e ~redmod/cua/0/p/b1 fast-transport-belt 13,36 S net=redmod/cua/0/p
+e ~redmod/cua/0/p/b2 fast-transport-belt 13,37 S net=redmod/cua/0/p
+e ~redmod/cua/0/p/i0 inserter 12,35 W net=redmod/cua/0/p
+e ~redmod/cua/1/o/b0 transport-belt 7,34 N net=redmod/cua/1/o
+e ~redmod/cua/1/o/b1 transport-belt 7,33 N net=redmod/cua/1/o
+e ~redmod/cua/1/o/b2 transport-belt 7,32 N net=redmod/cua/1/o
+e ~redmod/cua/1/o/i0 inserter 8,34 W net=redmod/cua/1/o
+e ~redmod/cua/1/p/b0 fast-transport-belt 13,32 S net=redmod/cua/1/p
+e ~redmod/cua/1/p/b1 fast-transport-belt 13,33 S net=redmod/cua/1/p
+e ~redmod/cua/1/p/b2 fast-transport-belt 13,34 S net=redmod/cua/1/p
+e ~redmod/cua/1/p/i0 inserter 12,32 W net=redmod/cua/1/p
+e ~redmod/cua/2/o/b0 transport-belt 7,31 N net=redmod/cua/2/o
+e ~redmod/cua/2/o/b1 transport-belt 7,30 N net=redmod/cua/2/o
+e ~redmod/cua/2/o/b2 transport-belt 7,29 N net=redmod/cua/2/o
+e ~redmod/cua/2/o/i0 inserter 8,31 W net=redmod/cua/2/o
+e ~redmod/cua/2/p/b0 transport-belt 13,29 S net=redmod/cua/2/p
+e ~redmod/cua/2/p/b1 transport-belt 13,30 S net=redmod/cua/2/p
+e ~redmod/cua/2/p/b2 transport-belt 13,31 S net=redmod/cua/2/p
+e ~redmod/cua/2/p/i0 inserter 12,29 W net=redmod/cua/2/p
+e ~redmod/cua/3/o/b0 transport-belt 7,28 N net=redmod/cua/3/o
+e ~redmod/cua/3/o/b1 transport-belt 7,27 N net=redmod/cua/3/o
+e ~redmod/cua/3/o/b2 transport-belt 7,26 N net=redmod/cua/3/o
+e ~redmod/cua/3/o/i0 inserter 8,28 W net=redmod/cua/3/o
+e ~redmod/cua/3/p/b0 transport-belt 13,26 S net=redmod/cua/3/p
+e ~redmod/cua/3/p/b1 transport-belt 13,27 S net=redmod/cua/3/p
+e ~redmod/cua/3/p/b2 transport-belt 13,28 S net=redmod/cua/3/p
+e ~redmod/cua/3/p/i0 inserter 12,26 W net=redmod/cua/3/p
+e ~redmod/cua/4/o/b0 transport-belt 7,25 N net=redmod/cua/4/o
+e ~redmod/cua/4/o/b1 transport-belt 7,24 N net=redmod/cua/4/o
+e ~redmod/cua/4/o/b2 transport-belt 7,23 N net=redmod/cua/4/o
+e ~redmod/cua/4/o/i0 inserter 8,25 W net=redmod/cua/4/o
+e ~redmod/cua/4/p/b0 transport-belt 13,23 S net=redmod/cua/4/p
+e ~redmod/cua/4/p/b1 transport-belt 13,24 S net=redmod/cua/4/p
+e ~redmod/cua/4/p/b2 transport-belt 13,25 S net=redmod/cua/4/p
+e ~redmod/cua/4/p/i0 inserter 12,23 W net=redmod/cua/4/p
+e ~redmod/cur/0/o/b0 transport-belt 47,37 N net=redmod/cur/0/o
+e ~redmod/cur/0/o/b1 transport-belt 47,36 N net=redmod/cur/0/o
+e ~redmod/cur/0/o/b2 transport-belt 47,35 N net=redmod/cur/0/o
+e ~redmod/cur/0/o/i0 inserter 48,37 W net=redmod/cur/0/o
+e ~redmod/cur/0/p/b0 transport-belt 53,35 S net=redmod/cur/0/p
+e ~redmod/cur/0/p/b1 transport-belt 53,36 S net=redmod/cur/0/p
+e ~redmod/cur/0/p/b2 transport-belt 53,37 S net=redmod/cur/0/p
+e ~redmod/cur/0/p/i0 inserter 52,35 W net=redmod/cur/0/p
+e ~redmod/cur/1/o/b0 transport-belt 47,34 N net=redmod/cur/1/o
+e ~redmod/cur/1/o/b1 transport-belt 47,33 N net=redmod/cur/1/o
+e ~redmod/cur/1/o/b2 transport-belt 47,32 N net=redmod/cur/1/o
+e ~redmod/cur/1/o/i0 inserter 48,34 W net=redmod/cur/1/o
+e ~redmod/cur/1/p/b0 transport-belt 53,32 S net=redmod/cur/1/p
+e ~redmod/cur/1/p/b1 transport-belt 53,33 S net=redmod/cur/1/p
+e ~redmod/cur/1/p/b2 transport-belt 53,34 S net=redmod/cur/1/p
+e ~redmod/cur/1/p/i0 inserter 52,32 W net=redmod/cur/1/p
+e ~redmod/cur/2/o/b0 transport-belt 47,31 N net=redmod/cur/2/o
+e ~redmod/cur/2/o/b1 transport-belt 47,30 N net=redmod/cur/2/o
+e ~redmod/cur/2/o/b2 transport-belt 47,29 N net=redmod/cur/2/o
+e ~redmod/cur/2/o/i0 inserter 48,31 W net=redmod/cur/2/o
+e ~redmod/cur/2/p/b0 transport-belt 53,29 S net=redmod/cur/2/p
+e ~redmod/cur/2/p/b1 transport-belt 53,30 S net=redmod/cur/2/p
+e ~redmod/cur/2/p/b2 transport-belt 53,31 S net=redmod/cur/2/p
+e ~redmod/cur/2/p/i0 inserter 52,29 W net=redmod/cur/2/p
+e ~redmod/fe/b0 transport-belt 17,59 N net=redmod/fe
+e ~redmod/fe/b1 transport-belt 17,58 N net=redmod/fe
+e ~redmod/fe/b2 transport-belt 17,57 N net=redmod/fe
+e ~redmod/fe/b3 transport-belt 17,56 N net=redmod/fe
+e ~redmod/fe/b4 transport-belt 17,55 N net=redmod/fe
+e ~redmod/fe/b5 transport-belt 17,54 N net=redmod/fe
+e ~redmod/fe/b6 transport-belt 17,53 N net=redmod/fe
+e ~redmod/fe/b7 transport-belt 17,52 N net=redmod/fe
+e ~redmod/fe/b8 transport-belt 17,51 N net=redmod/fe
+e ~redmod/fe/b9 transport-belt 17,50 N net=redmod/fe
+e ~redmod/fe/b10 transport-belt 17,49 N net=redmod/fe
+e ~redmod/fe/b11 transport-belt 17,48 N net=redmod/fe
+e ~redmod/fe/b12 transport-belt 17,47 N net=redmod/fe
+e ~redmod/fe/b13 transport-belt 17,46 N net=redmod/fe
+e ~redmod/fe/b14 transport-belt 17,45 N net=redmod/fe
+e ~redmod/fe/b15 transport-belt 17,44 N net=redmod/fe
+e ~redmod/fe/b16 transport-belt 17,43 N net=redmod/fe
+e ~redmod/fe/b17 transport-belt 17,42 N net=redmod/fe
+e ~redmod/fe/b18 transport-belt 17,41 N net=redmod/fe
+e ~redmod/fe/b19 transport-belt 17,40 N net=redmod/fe
+e ~redmod/fe/b20 transport-belt 17,39 N net=redmod/fe
+e ~redmod/fe/b21 transport-belt 17,38 N net=redmod/fe
+e ~redmod/fea/0/o/b0 transport-belt 17,37 N net=redmod/fea/0/o
+e ~redmod/fea/0/o/b1 transport-belt 17,36 N net=redmod/fea/0/o
+e ~redmod/fea/0/o/b2 transport-belt 17,35 N net=redmod/fea/0/o
+e ~redmod/fea/0/o/i0 inserter 18,37 W net=redmod/fea/0/o
+e ~redmod/fea/0/p/b0 fast-transport-belt 23,35 S net=redmod/fea/0/p
+e ~redmod/fea/0/p/b1 fast-transport-belt 23,36 S net=redmod/fea/0/p
+e ~redmod/fea/0/p/b2 fast-transport-belt 23,37 S net=redmod/fea/0/p
+e ~redmod/fea/0/p/i0 inserter 22,35 W net=redmod/fea/0/p
+e ~redmod/fea/1/o/b0 transport-belt 17,34 N net=redmod/fea/1/o
+e ~redmod/fea/1/o/b1 transport-belt 17,33 N net=redmod/fea/1/o
+e ~redmod/fea/1/o/b2 transport-belt 17,32 N net=redmod/fea/1/o
+e ~redmod/fea/1/o/i0 inserter 18,34 W net=redmod/fea/1/o
+e ~redmod/fea/1/p/b0 transport-belt 23,32 S net=redmod/fea/1/p
+e ~redmod/fea/1/p/b1 transport-belt 23,33 S net=redmod/fea/1/p
+e ~redmod/fea/1/p/b2 transport-belt 23,34 S net=redmod/fea/1/p
+e ~redmod/fea/1/p/i0 inserter 22,32 W net=redmod/fea/1/p
+e ~redmod/fea/2/o/b0 transport-belt 17,31 N net=redmod/fea/2/o
+e ~redmod/fea/2/o/b1 transport-belt 17,30 N net=redmod/fea/2/o
+e ~redmod/fea/2/o/b2 transport-belt 17,29 N net=redmod/fea/2/o
+e ~redmod/fea/2/o/i0 inserter 18,31 W net=redmod/fea/2/o
+e ~redmod/fea/2/p/b0 transport-belt 23,29 S net=redmod/fea/2/p
+e ~redmod/fea/2/p/b1 transport-belt 23,30 S net=redmod/fea/2/p
+e ~redmod/fea/2/p/b2 transport-belt 23,31 S net=redmod/fea/2/p
+e ~redmod/fea/2/p/i0 inserter 22,29 W net=redmod/fea/2/p
+e ~redmod/fea/3/o/b0 transport-belt 17,28 N net=redmod/fea/3/o
+e ~redmod/fea/3/o/b1 transport-belt 17,27 N net=redmod/fea/3/o
+e ~redmod/fea/3/o/b2 transport-belt 17,26 N net=redmod/fea/3/o
+e ~redmod/fea/3/o/i0 inserter 18,28 W net=redmod/fea/3/o
+e ~redmod/fea/3/p/b0 transport-belt 23,26 S net=redmod/fea/3/p
+e ~redmod/fea/3/p/b1 transport-belt 23,27 S net=redmod/fea/3/p
+e ~redmod/fea/3/p/b2 transport-belt 23,28 S net=redmod/fea/3/p
+e ~redmod/fea/3/p/i0 inserter 22,26 W net=redmod/fea/3/p
+e ~redmod/ga/0/cu|redmod/ga/0/fe/b0 fast-transport-belt 27,37 N net=redmod/ga/0/cu|redmod/ga/0/fe
+e ~redmod/ga/0/cu|redmod/ga/0/fe/b1 fast-transport-belt 27,36 N net=redmod/ga/0/cu|redmod/ga/0/fe
+e ~redmod/ga/0/cu|redmod/ga/0/fe/b2 fast-transport-belt 27,35 N net=redmod/ga/0/cu|redmod/ga/0/fe
+e ~redmod/ga/0/cu|redmod/ga/0/fe/b3 fast-transport-belt 27,34 N net=redmod/ga/0/cu|redmod/ga/0/fe
+e ~redmod/ga/0/cu|redmod/ga/0/fe/b4 fast-transport-belt 27,33 N net=redmod/ga/0/cu|redmod/ga/0/fe
+e ~redmod/ga/0/cu|redmod/ga/0/fe/b5 transport-belt 27,32 N net=redmod/ga/0/cu|redmod/ga/0/fe
+e ~redmod/ga/0/cu|redmod/ga/0/fe/b6 transport-belt 27,31 N net=redmod/ga/0/cu|redmod/ga/0/fe
+e ~redmod/ga/0/cu|redmod/ga/0/fe/i0 fast-inserter 28,37 W net=redmod/ga/0/cu+redmod/ga/0/fe
+e ~redmod/ga/0/cu|redmod/ga/0/fe/i1 fast-inserter 28,33 W net=redmod/ga/0/cu+redmod/ga/0/fe
 e ~redmod/ga/0/k/i0 bulk-inserter 29,34 N net=redmod/ga/0/k
-e ~redmod/ga/0/o/b0 express-transport-belt 33,31 S net=redmod/ga/0/o
-e ~redmod/ga/0/o/b1 express-transport-belt 33,32 S net=redmod/ga/0/o
-e ~redmod/ga/0/o/b2 express-transport-belt 33,33 S net=redmod/ga/0/o
-e ~redmod/ga/0/o/b3 express-transport-belt 33,34 S net=redmod/ga/0/o
-e ~redmod/ga/0/o/b4 express-transport-belt 33,35 S net=redmod/ga/0/o
-e ~redmod/ga/0/o/b5 express-transport-belt 33,36 S net=redmod/ga/0/o
-e ~redmod/ga/0/o/b6 express-transport-belt 33,37 S net=redmod/ga/0/o
-e ~redmod/ga/0/o/i0 bulk-inserter 32,35 W net=redmod/ga/0/o
-e ~redmod/ga/1/cu|redmod/ga/1/fe/b0 express-transport-belt 27,30 N net=redmod/ga/1/cu|redmod/ga/1/fe
-e ~redmod/ga/1/cu|redmod/ga/1/fe/b1 express-transport-belt 27,29 N net=redmod/ga/1/cu|redmod/ga/1/fe
-e ~redmod/ga/1/cu|redmod/ga/1/fe/b2 express-transport-belt 27,28 N net=redmod/ga/1/cu|redmod/ga/1/fe
-e ~redmod/ga/1/cu|redmod/ga/1/fe/b3 express-transport-belt 27,27 N net=redmod/ga/1/cu|redmod/ga/1/fe
-e ~redmod/ga/1/cu|redmod/ga/1/fe/b4 express-transport-belt 27,26 N net=redmod/ga/1/cu|redmod/ga/1/fe
-e ~redmod/ga/1/cu|redmod/ga/1/fe/b5 express-transport-belt 27,25 N net=redmod/ga/1/cu|redmod/ga/1/fe
-e ~redmod/ga/1/cu|redmod/ga/1/fe/b6 express-transport-belt 27,24 N net=redmod/ga/1/cu|redmod/ga/1/fe
-e ~redmod/ga/1/cu|redmod/ga/1/fe/i0 bulk-inserter 28,26 W net=redmod/ga/1/cu+redmod/ga/1/fe
-e ~redmod/ga/1/cu|redmod/ga/1/fe/i1 bulk-inserter 28,30 W net=redmod/ga/1/cu+redmod/ga/1/fe
+e ~redmod/ga/0/o/b0 fast-transport-belt 33,31 S net=redmod/ga/0/o
+e ~redmod/ga/0/o/b1 fast-transport-belt 33,32 S net=redmod/ga/0/o
+e ~redmod/ga/0/o/b2 fast-transport-belt 33,33 S net=redmod/ga/0/o
+e ~redmod/ga/0/o/b3 fast-transport-belt 33,34 S net=redmod/ga/0/o
+e ~redmod/ga/0/o/b4 fast-transport-belt 33,35 S net=redmod/ga/0/o
+e ~redmod/ga/0/o/b5 fast-transport-belt 33,36 S net=redmod/ga/0/o
+e ~redmod/ga/0/o/b6 fast-transport-belt 33,37 S net=redmod/ga/0/o
+e ~redmod/ga/0/o/i0 fast-inserter 32,35 W net=redmod/ga/0/o
+e ~redmod/ga/0/o/i1 fast-inserter 32,36 W net=redmod/ga/0/o
+e ~redmod/ga/1/cu|redmod/ga/1/fe/b0 transport-belt 27,30 N net=redmod/ga/1/cu|redmod/ga/1/fe
+e ~redmod/ga/1/cu|redmod/ga/1/fe/b1 transport-belt 27,29 N net=redmod/ga/1/cu|redmod/ga/1/fe
+e ~redmod/ga/1/cu|redmod/ga/1/fe/b2 transport-belt 27,28 N net=redmod/ga/1/cu|redmod/ga/1/fe
+e ~redmod/ga/1/cu|redmod/ga/1/fe/b3 transport-belt 27,27 N net=redmod/ga/1/cu|redmod/ga/1/fe
+e ~redmod/ga/1/cu|redmod/ga/1/fe/b4 transport-belt 27,26 N net=redmod/ga/1/cu|redmod/ga/1/fe
+e ~redmod/ga/1/cu|redmod/ga/1/fe/b5 transport-belt 27,25 N net=redmod/ga/1/cu|redmod/ga/1/fe
+e ~redmod/ga/1/cu|redmod/ga/1/fe/b6 transport-belt 27,24 N net=redmod/ga/1/cu|redmod/ga/1/fe
+e ~redmod/ga/1/cu|redmod/ga/1/fe/i0 fast-inserter 28,30 W net=redmod/ga/1/cu+redmod/ga/1/fe
+e ~redmod/ga/1/cu|redmod/ga/1/fe/i1 fast-inserter 28,26 W net=redmod/ga/1/cu+redmod/ga/1/fe
 e ~redmod/ga/1/k/i0 bulk-inserter 29,27 N net=redmod/ga/1/k
-e ~redmod/ga/1/o/b0 express-transport-belt 33,24 S net=redmod/ga/1/o
-e ~redmod/ga/1/o/b1 express-transport-belt 33,25 S net=redmod/ga/1/o
-e ~redmod/ga/1/o/b2 express-transport-belt 33,26 S net=redmod/ga/1/o
-e ~redmod/ga/1/o/b3 express-transport-belt 33,27 S net=redmod/ga/1/o
-e ~redmod/ga/1/o/b4 express-transport-belt 33,28 S net=redmod/ga/1/o
-e ~redmod/ga/1/o/b5 express-transport-belt 33,29 S net=redmod/ga/1/o
-e ~redmod/ga/1/o/b6 express-transport-belt 33,30 S net=redmod/ga/1/o
-e ~redmod/ga/1/o/i0 bulk-inserter 32,28 W net=redmod/ga/1/o
+e ~redmod/ga/1/o/b0 transport-belt 33,24 S net=redmod/ga/1/o|redmod/ga/1/o
+e ~redmod/ga/1/o/b1 transport-belt 33,25 S net=redmod/ga/1/o|redmod/ga/1/o
+e ~redmod/ga/1/o/b2 transport-belt 33,26 S net=redmod/ga/1/o|redmod/ga/1/o
+e ~redmod/ga/1/o/b3 transport-belt 33,27 S net=redmod/ga/1/o|redmod/ga/1/o
+e ~redmod/ga/1/o/b4 transport-belt 33,28 S net=redmod/ga/1/o|redmod/ga/1/o
+e ~redmod/ga/1/o/b5 fast-transport-belt 33,29 S net=redmod/ga/1/o|redmod/ga/1/o
+e ~redmod/ga/1/o/b6 fast-transport-belt 33,30 S net=redmod/ga/1/o|redmod/ga/1/o
+e ~redmod/ga/1/o/li0 fast-inserter 32,28 W net=redmod/ga/1/o
+e ~redmod/ga/1/o/li1 fast-inserter 32,29 W net=redmod/ga/1/o
 e ~redmod/gas/p0 pipe 33,59 net=redmod/gas
-e ~redmod/green1|redmod/plastic/b0 express-transport-belt 49,40 E net=redmod/green1|redmod/plastic
-e ~redmod/green1|redmod/plastic/b1 express-transport-belt 50,40 S net=redmod/green1|redmod/plastic
-e ~redmod/green1|redmod/plastic/b2 express-transport-belt 50,41 S net=redmod/green1|redmod/plastic
-e ~redmod/green1|redmod/plastic/b3 express-transport-belt 50,42 S net=redmod/green1|redmod/plastic
-e ~redmod/green1|redmod/plastic/b4 express-transport-belt 50,43 S net=redmod/green1|redmod/plastic
-e ~redmod/green1|redmod/plastic/b5 express-transport-belt 50,44 E net=redmod/green1|redmod/plastic
-e ~redmod/green1|redmod/plastic/b6 express-transport-belt 51,44 E net=redmod/green1|redmod/plastic
-e ~redmod/green1|redmod/plastic/b7 express-transport-belt 52,44 E net=redmod/green1|redmod/plastic
-e ~redmod/green1|redmod/plastic/b8 express-transport-belt 53,44 N net=redmod/green1|redmod/plastic
-e ~redmod/green1|redmod/plastic/b9 express-transport-belt 53,39 E net=redmod/green1|redmod/plastic
-e ~redmod/green1|redmod/plastic/lb0 express-transport-belt 33,38 E net=redmod/green1
-e ~redmod/green1|redmod/plastic/lb1 express-transport-belt 34,38 E net=redmod/green1
-e ~redmod/green1|redmod/plastic/lb2 express-transport-belt 35,38 E net=redmod/green1
-e ~redmod/green1|redmod/plastic/lb3 express-transport-belt 42,38 S net=redmod/green1
-e ~redmod/green1|redmod/plastic/lb4 express-transport-belt 42,39 E net=redmod/green1
-e ~redmod/green1|redmod/plastic/lb5 express-transport-belt 49,39 S net=redmod/green1
-e ~redmod/green1|redmod/plastic/lu0 express-underground-belt 36,38 E net=redmod/green1 ug=in
-e ~redmod/green1|redmod/plastic/lu1 express-underground-belt 41,38 E net=redmod/green1 ug=out
-e ~redmod/green1|redmod/plastic/lu2 express-underground-belt 43,39 E net=redmod/green1 ug=in
-e ~redmod/green1|redmod/plastic/lu3 express-underground-belt 48,39 E net=redmod/green1 ug=out
-e ~redmod/green1|redmod/plastic/rb0 express-transport-belt 49,41 N net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb1 express-transport-belt 49,42 N net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb2 express-transport-belt 49,43 N net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb3 express-transport-belt 48,45 N net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb4 express-transport-belt 47,45 E net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb5 express-transport-belt 46,45 E net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb6 express-transport-belt 45,45 E net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb7 express-transport-belt 44,45 E net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb8 express-transport-belt 43,45 E net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb9 express-transport-belt 42,45 E net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb10 express-transport-belt 41,45 E net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb11 express-transport-belt 49,45 N net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb12 express-transport-belt 50,45 W net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb13 express-transport-belt 51,45 W net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb14 express-transport-belt 52,45 W net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rb15 express-transport-belt 53,45 W net=redmod/plastic
-e ~redmod/green1|redmod/plastic/rs0 express-splitter 49,44 N net=redmod/plastic
-e ~redmod/green1|redmod/plastic/u0 express-underground-belt 53,43 N net=redmod/green1|redmod/plastic ug=in
-e ~redmod/green1|redmod/plastic/u1 express-underground-belt 53,40 N net=redmod/green1|redmod/plastic ug=out
-e ~redmod/pl/coal_/b0 express-transport-belt 39,58 N net=redmod/pl/coal_
-e ~redmod/pl/coal_/b1 express-transport-belt 39,57 N net=redmod/pl/coal_
-e ~redmod/pl/coal_/b2 express-transport-belt 40,55 E net=redmod/pl/coal_
-e ~redmod/pl/coal_/b3 express-transport-belt 41,55 E net=redmod/pl/coal_
-e ~redmod/pl/coal_/b4 express-transport-belt 42,55 E net=redmod/pl/coal_
-e ~redmod/pl/coal_/b5 express-transport-belt 43,55 E net=redmod/pl/coal_
-e ~redmod/pl/coal_/b6 express-transport-belt 44,55 E net=redmod/pl/coal_
-e ~redmod/pl/coal_/b7 express-transport-belt 45,55 E net=redmod/pl/coal_
-e ~redmod/pl/coal_/b8 express-transport-belt 46,55 E net=redmod/pl/coal_
-e ~redmod/pl/coal_/b9 express-transport-belt 47,55 E net=redmod/pl/coal_
-e ~redmod/pl/coal_/b10 express-transport-belt 48,55 E net=redmod/pl/coal_
-e ~redmod/pl/coal_/b11 express-transport-belt 49,55 E net=redmod/pl/coal_
-e ~redmod/pl/coal_/b12 express-transport-belt 50,55 E net=redmod/pl/coal_
-e ~redmod/pl/coal_/b13 express-transport-belt 51,55 N net=redmod/pl/coal_
-e ~redmod/pl/coal_/b14 express-transport-belt 51,54 N net=redmod/pl/coal_
-e ~redmod/pl/coal_/b15 express-transport-belt 39,55 N net=redmod/pl/coal_
-e ~redmod/pl/coal_/b16 express-transport-belt 39,54 N net=redmod/pl/coal_
-e ~redmod/pl/coal_/s0 express-splitter 40,56 N net=redmod/pl/coal_
+e ~redmod/green1|redmod/plastic/b0 fast-transport-belt 41,39 E net=redmod/green1|redmod/plastic
+e ~redmod/green1|redmod/plastic/lb0 fast-transport-belt 33,39 E net=redmod/green1
+e ~redmod/green1|redmod/plastic/lb1 fast-transport-belt 34,39 E net=redmod/green1
+e ~redmod/green1|redmod/plastic/lb2 fast-transport-belt 35,39 E net=redmod/green1
+e ~redmod/green1|redmod/plastic/lb3 fast-transport-belt 36,39 E net=redmod/green1
+e ~redmod/green1|redmod/plastic/lb4 fast-transport-belt 37,39 E net=redmod/green1
+e ~redmod/green1|redmod/plastic/lb5 fast-transport-belt 38,39 E net=redmod/green1
+e ~redmod/green1|redmod/plastic/lb6 fast-transport-belt 39,39 E net=redmod/green1
+e ~redmod/green1|redmod/plastic/lb7 fast-transport-belt 40,39 E net=redmod/green1
+e ~redmod/green1|redmod/plastic/lb8 fast-transport-belt 33,38 S net=redmod/green1
+e ~redmod/green1|redmod/plastic/rb0 fast-transport-belt 41,45 N net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb1 fast-transport-belt 41,44 N net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb2 fast-transport-belt 41,43 N net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb3 fast-transport-belt 41,42 N net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb4 fast-transport-belt 41,41 N net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb5 fast-transport-belt 41,40 N net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb6 transport-belt 53,45 W net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb7 transport-belt 52,45 W net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb8 transport-belt 51,45 W net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb9 transport-belt 50,45 W net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb10 transport-belt 49,45 W net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb11 transport-belt 48,45 W net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb12 transport-belt 47,45 W net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb13 transport-belt 46,45 W net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb14 transport-belt 45,45 W net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb15 transport-belt 44,45 W net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb16 transport-belt 43,45 W net=redmod/plastic
+e ~redmod/green1|redmod/plastic/rb17 transport-belt 42,45 W net=redmod/plastic
+e ~redmod/green1|redmod/plastic/u0 fast-underground-belt 42,39 E net=redmod/green1|redmod/plastic ug=in
+e ~redmod/green1|redmod/plastic/u1 fast-underground-belt 47,39 E net=redmod/green1|redmod/plastic ug=out
+e ~redmod/green1|redmod/plastic/u2 fast-underground-belt 48,39 E net=redmod/green1|redmod/plastic ug=in
+e ~redmod/green1|redmod/plastic/u3 fast-underground-belt 53,39 E net=redmod/green1|redmod/plastic ug=out
+e ~redmod/green1|redmod/plastic/z0 transport-belt 32,39 E net=redmod/green1
+e ~redmod/pl/coal_/b0 transport-belt 39,58 N net=redmod/pl/coal_
+e ~redmod/pl/coal_/b1 transport-belt 39,57 N net=redmod/pl/coal_
+e ~redmod/pl/coal_/b2 transport-belt 39,56 N net=redmod/pl/coal_
+e ~redmod/pl/coal_/b3 transport-belt 39,55 N net=redmod/pl/coal_
+e ~redmod/pl/coal_/b4 transport-belt 39,54 N net=redmod/pl/coal_
+e ~redmod/pl/coal_/b5 transport-belt 41,55 E net=redmod/pl/coal_
+e ~redmod/pl/coal_/b6 transport-belt 42,55 E net=redmod/pl/coal_
+e ~redmod/pl/coal_/b7 transport-belt 43,55 E net=redmod/pl/coal_
+e ~redmod/pl/coal_/b8 transport-belt 44,55 E net=redmod/pl/coal_
+e ~redmod/pl/coal_/b9 transport-belt 45,55 E net=redmod/pl/coal_
+e ~redmod/pl/coal_/b10 transport-belt 46,55 E net=redmod/pl/coal_
+e ~redmod/pl/coal_/b11 transport-belt 47,55 E net=redmod/pl/coal_
+e ~redmod/pl/coal_/b12 transport-belt 48,55 E net=redmod/pl/coal_
+e ~redmod/pl/coal_/b13 transport-belt 49,55 E net=redmod/pl/coal_
+e ~redmod/pl/coal_/b14 transport-belt 50,55 E net=redmod/pl/coal_
+e ~redmod/pl/coal_/b15 transport-belt 51,55 N net=redmod/pl/coal_
+e ~redmod/pl/coal_/b16 transport-belt 51,54 N net=redmod/pl/coal_
+e ~redmod/pl/coal_/i0 fast-inserter 40,55 W net=redmod/pl/coal_
 e ~redmod/pl/gas/g0 pipe-to-ground 44,54 E net=redmod/pl/gas
 e ~redmod/pl/gas/g1 pipe-to-ground 34,54 W net=redmod/pl/gas
 e ~redmod/pl/gas/p0 pipe 33,54 net=redmod/pl/gas
@@ -712,14 +673,11 @@ e ~redmod/pl/gas/p2 pipe 33,56 net=redmod/pl/gas
 e ~redmod/pl/gas/p3 pipe 33,57 net=redmod/pl/gas
 e ~redmod/pl/gas/p4 pipe 33,58 net=redmod/pl/gas
 e ~redmod/pl/gas/p5 pipe 45,54 net=redmod/pl/gas
-e ~redmod/pl/p1/c/b0 express-transport-belt 39,53 N net=redmod/pl/p1/c
-e ~redmod/pl/p1/c/b1 express-transport-belt 39,52 N net=redmod/pl/p1/c
-e ~redmod/pl/p1/c/b2 express-transport-belt 39,51 N net=redmod/pl/p1/c
-e ~redmod/pl/p1/c/b3 express-transport-belt 39,50 N net=redmod/pl/p1/c
-e ~redmod/pl/p1/c/b4 express-transport-belt 39,49 N net=redmod/pl/p1/c
-e ~redmod/pl/p1/c/b5 express-transport-belt 39,48 N net=redmod/pl/p1/c
-e ~redmod/pl/p1/c/i0 bulk-inserter 38,52 E net=redmod/pl/p1/c
-e ~redmod/pl/p1/c/i1 bulk-inserter 38,48 E net=redmod/pl/p1/c
+e ~redmod/pl/p1/c/b0 transport-belt 39,53 N net=redmod/pl/p1/c
+e ~redmod/pl/p1/c/i0 inserter 38,52 E net=redmod/pl/p1/c
+e ~redmod/pl/p1/c/i1 inserter 38,47 E net=redmod/pl/p1/c
+e ~redmod/pl/p1/c/u0 underground-belt 39,52 N net=redmod/pl/p1/c ug=in
+e ~redmod/pl/p1/c/u1 underground-belt 39,47 N net=redmod/pl/p1/c ug=out
 e ~redmod/pl/p1/g/p0 pipe 34,48 net=redmod/pl/p1/g
 e ~redmod/pl/p1/g/p1 pipe 33,48 net=redmod/pl/p1/g
 e ~redmod/pl/p1/g/p2 pipe 33,49 net=redmod/pl/p1/g
@@ -728,23 +686,24 @@ e ~redmod/pl/p1/g/p4 pipe 33,51 net=redmod/pl/p1/g
 e ~redmod/pl/p1/g/p5 pipe 33,52 net=redmod/pl/p1/g
 e ~redmod/pl/p1/g/p6 pipe 33,53 net=redmod/pl/p1/g
 e ~redmod/pl/p1/g/p7 pipe 34,50 net=redmod/pl/p1/g
-e ~redmod/pl/p1/p/b0 express-transport-belt 40,53 S net=redmod/pl/p1/p
-e ~redmod/pl/p1/p/b1 express-transport-belt 40,52 S net=redmod/pl/p1/p
-e ~redmod/pl/p1/p/b2 express-transport-belt 40,51 S net=redmod/pl/p1/p
-e ~redmod/pl/p1/p/b3 express-transport-belt 40,50 S net=redmod/pl/p1/p
-e ~redmod/pl/p1/p/b4 express-transport-belt 40,49 S net=redmod/pl/p1/p
-e ~redmod/pl/p1/p/b5 express-transport-belt 40,48 S net=redmod/pl/p1/p
-e ~redmod/pl/p1/p/b6 express-transport-belt 40,47 S net=redmod/pl/p1/p
-e ~redmod/pl/p1/p/i0 long-handed-inserter 38,51 W net=redmod/pl/p1/p
-e ~redmod/pl/p1/p/i1 long-handed-inserter 38,47 W net=redmod/pl/p1/p
-e ~redmod/pl/p2/c/b0 express-transport-belt 51,53 N net=redmod/pl/p2/c
-e ~redmod/pl/p2/c/b1 express-transport-belt 51,52 N net=redmod/pl/p2/c
-e ~redmod/pl/p2/c/b2 express-transport-belt 51,51 N net=redmod/pl/p2/c
-e ~redmod/pl/p2/c/b3 express-transport-belt 51,50 N net=redmod/pl/p2/c
-e ~redmod/pl/p2/c/b4 express-transport-belt 51,49 N net=redmod/pl/p2/c
-e ~redmod/pl/p2/c/b5 express-transport-belt 51,48 N net=redmod/pl/p2/c
-e ~redmod/pl/p2/c/i0 bulk-inserter 50,52 E net=redmod/pl/p2/c
-e ~redmod/pl/p2/c/i1 bulk-inserter 50,48 E net=redmod/pl/p2/c
+e ~redmod/pl/p1/p/b0 transport-belt 39,48 S net=redmod/pl/p1/p|redmod/pl/p1/p
+e ~redmod/pl/p1/p/b1 transport-belt 39,49 S net=redmod/pl/p1/p|redmod/pl/p1/p
+e ~redmod/pl/p1/p/b2 transport-belt 39,50 S net=redmod/pl/p1/p|redmod/pl/p1/p
+e ~redmod/pl/p1/p/b3 transport-belt 39,51 E net=redmod/pl/p1/p|redmod/pl/p1/p
+e ~redmod/pl/p1/p/b4 transport-belt 40,51 S net=redmod/pl/p1/p|redmod/pl/p1/p
+e ~redmod/pl/p1/p/b5 transport-belt 40,52 S net=redmod/pl/p1/p|redmod/pl/p1/p
+e ~redmod/pl/p1/p/b6 transport-belt 40,53 S net=redmod/pl/p1/p|redmod/pl/p1/p
+e ~redmod/pl/p1/p/b7 transport-belt 40,50 N net=redmod/pl/p1/p
+e ~redmod/pl/p1/p/b8 transport-belt 40,49 N net=redmod/pl/p1/p
+e ~redmod/pl/p1/p/b9 transport-belt 40,48 W net=redmod/pl/p1/p
+e ~redmod/pl/p1/p/li0 fast-inserter 38,48 W net=redmod/pl/p1/p
+e ~redmod/pl/p1/p/li1 long-handed-inserter 38,50 W net=redmod/pl/p1/p
+e ~redmod/pl/p1/p/li2 long-handed-inserter 38,51 W net=redmod/pl/p1/p
+e ~redmod/pl/p2/c/b0 transport-belt 51,53 N net=redmod/pl/p2/c
+e ~redmod/pl/p2/c/i0 inserter 50,52 E net=redmod/pl/p2/c
+e ~redmod/pl/p2/c/i1 inserter 50,47 E net=redmod/pl/p2/c
+e ~redmod/pl/p2/c/u0 underground-belt 51,52 N net=redmod/pl/p2/c ug=in
+e ~redmod/pl/p2/c/u1 underground-belt 51,47 N net=redmod/pl/p2/c ug=out
 e ~redmod/pl/p2/g/p0 pipe 46,48 net=redmod/pl/p2/g
 e ~redmod/pl/p2/g/p1 pipe 45,48 net=redmod/pl/p2/g
 e ~redmod/pl/p2/g/p2 pipe 45,49 net=redmod/pl/p2/g
@@ -753,296 +712,301 @@ e ~redmod/pl/p2/g/p4 pipe 45,51 net=redmod/pl/p2/g
 e ~redmod/pl/p2/g/p5 pipe 45,52 net=redmod/pl/p2/g
 e ~redmod/pl/p2/g/p6 pipe 45,53 net=redmod/pl/p2/g
 e ~redmod/pl/p2/g/p7 pipe 46,50 net=redmod/pl/p2/g
-e ~redmod/pl/p2/p/b0 express-transport-belt 52,53 S net=redmod/pl/p2/p
-e ~redmod/pl/p2/p/b1 express-transport-belt 52,52 S net=redmod/pl/p2/p
-e ~redmod/pl/p2/p/b2 express-transport-belt 52,51 S net=redmod/pl/p2/p
-e ~redmod/pl/p2/p/b3 express-transport-belt 52,50 S net=redmod/pl/p2/p
-e ~redmod/pl/p2/p/b4 express-transport-belt 52,49 S net=redmod/pl/p2/p
-e ~redmod/pl/p2/p/b5 express-transport-belt 52,48 S net=redmod/pl/p2/p
-e ~redmod/pl/p2/p/b6 express-transport-belt 52,47 S net=redmod/pl/p2/p
-e ~redmod/pl/p2/p/i0 long-handed-inserter 50,51 W net=redmod/pl/p2/p
-e ~redmod/pl/p2/p/i1 long-handed-inserter 50,47 W net=redmod/pl/p2/p
-e ~redmod/pl/plastic_a_/b0 express-transport-belt 40,54 E net=redmod/pl/plastic_a_
-e ~redmod/pl/plastic_a_/b1 express-transport-belt 41,54 N net=redmod/pl/plastic_a_
-e ~redmod/pl/plastic_a_/b2 express-transport-belt 41,53 N net=redmod/pl/plastic_a_
-e ~redmod/pl/plastic_a_/b3 express-transport-belt 41,52 N net=redmod/pl/plastic_a_
-e ~redmod/pl/plastic_a_/b4 express-transport-belt 41,51 N net=redmod/pl/plastic_a_
-e ~redmod/pl/plastic_a_/b5 express-transport-belt 41,50 N net=redmod/pl/plastic_a_
-e ~redmod/pl/plastic_a_/b6 express-transport-belt 41,49 N net=redmod/pl/plastic_a_
-e ~redmod/pl/plastic_a_/b7 express-transport-belt 41,48 N net=redmod/pl/plastic_a_
-e ~redmod/pl/plastic_a_/b8 express-transport-belt 41,47 N net=redmod/pl/plastic_a_
-e ~redmod/pl/plastic_a_/b9 express-transport-belt 41,46 N net=redmod/pl/plastic_a_
-e ~redmod/pl/plastic_b_/b0 express-transport-belt 52,54 E net=redmod/pl/plastic_b_
-e ~redmod/pl/plastic_b_/b1 express-transport-belt 53,54 N net=redmod/pl/plastic_b_
-e ~redmod/pl/plastic_b_/b2 express-transport-belt 53,53 N net=redmod/pl/plastic_b_
-e ~redmod/pl/plastic_b_/b3 express-transport-belt 53,52 N net=redmod/pl/plastic_b_
-e ~redmod/pl/plastic_b_/b4 express-transport-belt 53,51 N net=redmod/pl/plastic_b_
-e ~redmod/pl/plastic_b_/b5 express-transport-belt 53,50 N net=redmod/pl/plastic_b_
-e ~redmod/pl/plastic_b_/b6 express-transport-belt 53,49 N net=redmod/pl/plastic_b_
-e ~redmod/pl/plastic_b_/b7 express-transport-belt 53,48 N net=redmod/pl/plastic_b_
-e ~redmod/pl/plastic_b_/b8 express-transport-belt 53,47 N net=redmod/pl/plastic_b_
-e ~redmod/pl/plastic_b_/b9 express-transport-belt 53,46 N net=redmod/pl/plastic_b_
-e ~redmod/ra/b0 express-transport-belt 66,44 E net=redmod/ra
-e ~redmod/ra/b1 express-transport-belt 67,44 E net=redmod/ra
-e ~redmod/ra/b2 express-transport-belt 68,44 E net=redmod/ra
-e ~redmod/ra/b3 express-transport-belt 69,44 E net=redmod/ra
-e ~redmod/ra/b4 express-transport-belt 70,44 E net=redmod/ra
-e ~redmod/ra/b5 express-transport-belt 71,44 E net=redmod/ra
-e ~redmod/ra/b6 express-transport-belt 72,44 E net=redmod/ra
-e ~redmod/ra/b7 express-transport-belt 73,44 E net=redmod/ra
-e ~redmod/ra/b8 express-transport-belt 74,44 E net=redmod/ra
-e ~redmod/ra/b9 express-transport-belt 75,44 E net=redmod/ra
-e ~redmod/ra/b10 express-transport-belt 76,44 E net=redmod/ra
-e ~redmod/ra/b11 express-transport-belt 77,44 E net=redmod/ra
-e ~redmod/rb/b0 express-transport-belt 77,40 E net=redmod/rb
-e ~redmod/rp/cu/b0 express-transport-belt 54,42 E net=redmod/rp/cu
-e ~redmod/rp/cu/b1 express-transport-belt 55,42 E net=redmod/rp/cu
-e ~redmod/rp/cu/b2 express-transport-belt 56,42 E net=redmod/rp/cu
-e ~redmod/rp/cu/b3 express-transport-belt 57,42 E net=redmod/rp/cu
-e ~redmod/rp/cu/b4 express-transport-belt 58,42 E net=redmod/rp/cu
-e ~redmod/rp/cu/b5 express-transport-belt 59,42 E net=redmod/rp/cu
-e ~redmod/rp/cu/b6 express-transport-belt 60,42 E net=redmod/rp/cu
-e ~redmod/rp/cu/b7 express-transport-belt 61,42 E net=redmod/rp/cu
-e ~redmod/rp/cu/b8 express-transport-belt 62,42 E net=redmod/rp/cu
-e ~redmod/rp/cu/b9 express-transport-belt 63,42 N net=redmod/rp/cu
-e ~redmod/rp/cu/b10 express-transport-belt 63,41 N net=redmod/rp/cu
-e ~redmod/rp/cu/b11 express-transport-belt 64,39 E net=redmod/rp/cu
-e ~redmod/rp/cu/b12 express-transport-belt 65,39 E net=redmod/rp/cu
-e ~redmod/rp/cu/b13 express-transport-belt 66,39 E net=redmod/rp/cu
-e ~redmod/rp/cu/b14 express-transport-belt 67,39 E net=redmod/rp/cu
-e ~redmod/rp/cu/b15 express-transport-belt 68,39 E net=redmod/rp/cu
-e ~redmod/rp/cu/b16 express-transport-belt 69,39 E net=redmod/rp/cu
-e ~redmod/rp/cu/b17 express-transport-belt 70,39 E net=redmod/rp/cu
-e ~redmod/rp/cu/b18 express-transport-belt 71,39 E net=redmod/rp/cu
-e ~redmod/rp/cu/b19 express-transport-belt 72,39 E net=redmod/rp/cu
-e ~redmod/rp/cu/b20 express-transport-belt 73,39 E net=redmod/rp/cu
-e ~redmod/rp/cu/b21 express-transport-belt 74,39 E net=redmod/rp/cu
-e ~redmod/rp/cu/b22 express-transport-belt 75,39 N net=redmod/rp/cu
-e ~redmod/rp/cu/b23 express-transport-belt 75,38 N net=redmod/rp/cu
-e ~redmod/rp/cu/b24 express-transport-belt 63,39 N net=redmod/rp/cu
-e ~redmod/rp/cu/b25 express-transport-belt 63,38 N net=redmod/rp/cu
-e ~redmod/rp/cu/s0 express-splitter 64,40 N net=redmod/rp/cu
-e ~redmod/rp/gp/b0 express-transport-belt 54,39 E net=redmod/rp/gp
-e ~redmod/rp/gp/b1 express-transport-belt 55,39 E net=redmod/rp/gp
-e ~redmod/rp/gp/b2 express-transport-belt 57,40 E net=redmod/rp/gp
-e ~redmod/rp/gp/b3 express-transport-belt 58,40 E net=redmod/rp/gp
-e ~redmod/rp/gp/b4 express-transport-belt 59,40 E net=redmod/rp/gp
-e ~redmod/rp/gp/b5 express-transport-belt 60,40 E net=redmod/rp/gp
-e ~redmod/rp/gp/b6 express-transport-belt 61,40 N net=redmod/rp/gp
-e ~redmod/rp/gp/b7 express-transport-belt 61,39 N net=redmod/rp/gp
-e ~redmod/rp/gp/b8 express-transport-belt 61,38 E net=redmod/rp/gp
-e ~redmod/rp/gp/b9 express-transport-belt 68,38 E net=redmod/rp/gp
-e ~redmod/rp/gp/b10 express-transport-belt 69,38 N net=redmod/rp/gp
-e ~redmod/rp/gp/b11 express-transport-belt 57,39 N net=redmod/rp/gp
-e ~redmod/rp/gp/b12 express-transport-belt 57,38 N net=redmod/rp/gp
-e ~redmod/rp/gp/s0 express-splitter 56,40 E net=redmod/rp/gp
-e ~redmod/rp/gp/u0 express-underground-belt 62,38 E net=redmod/rp/gp ug=in
-e ~redmod/rp/gp/u1 express-underground-belt 67,38 E net=redmod/rp/gp ug=out
-e ~redmod/rp/ra/b0 express-transport-belt 64,43 E net=redmod/rp/ra
-e ~redmod/rp/ra/b1 express-transport-belt 65,43 E net=redmod/rp/ra
-e ~redmod/rp/ra/b2 express-transport-belt 66,43 S net=redmod/rp/ra
-e ~redmod/rp/ra/u0 express-underground-belt 64,38 S net=redmod/rp/ra ug=in
-e ~redmod/rp/ra/u1 express-underground-belt 64,42 S net=redmod/rp/ra ug=out
-e ~redmod/rp/rb/b0 express-transport-belt 76,38 S net=redmod/rp/rb
-e ~redmod/rp/rb/b1 express-transport-belt 76,39 S net=redmod/rp/rb
-e ~redmod/rp/rb/b2 express-transport-belt 76,40 E net=redmod/rp/rb
-e ~redmod/rp/red2/0/cu/b0 express-transport-belt 75,37 N net=redmod/rp/red2/0/cu
-e ~redmod/rp/red2/0/cu/b1 express-transport-belt 75,36 N net=redmod/rp/red2/0/cu
-e ~redmod/rp/red2/0/cu/b2 express-transport-belt 75,35 N net=redmod/rp/red2/0/cu
-e ~redmod/rp/red2/0/cu/b3 express-transport-belt 75,34 N net=redmod/rp/red2/0/cu
-e ~redmod/rp/red2/0/cu/b4 express-transport-belt 75,33 N net=redmod/rp/red2/0/cu
-e ~redmod/rp/red2/0/cu/b5 express-transport-belt 75,32 N net=redmod/rp/red2/0/cu
-e ~redmod/rp/red2/0/cu/b6 express-transport-belt 75,31 N net=redmod/rp/red2/0/cu
-e ~redmod/rp/red2/0/cu/b7 express-transport-belt 75,30 N net=redmod/rp/red2/0/cu
-e ~redmod/rp/red2/0/cu/b8 express-transport-belt 75,29 N net=redmod/rp/red2/0/cu
-e ~redmod/rp/red2/0/cu/b9 express-transport-belt 75,28 N net=redmod/rp/red2/0/cu
-e ~redmod/rp/red2/0/cu/b10 express-transport-belt 75,27 N net=redmod/rp/red2/0/cu
-e ~redmod/rp/red2/0/cu/i0 bulk-inserter 74,33 E net=redmod/rp/red2/0/cu
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b0 express-transport-belt 69,37 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b1 express-transport-belt 69,36 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b2 express-transport-belt 69,35 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b3 express-transport-belt 69,34 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b4 express-transport-belt 69,33 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b5 express-transport-belt 69,32 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b6 express-transport-belt 69,31 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b7 express-transport-belt 69,30 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b8 express-transport-belt 69,29 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b9 express-transport-belt 69,28 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b10 express-transport-belt 69,27 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/i0 bulk-inserter 70,29 W net=redmod/rp/red2/0/g+redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/i1 bulk-inserter 70,37 W net=redmod/rp/red2/0/g+redmod/rp/red2/0/p
-e ~redmod/rp/red2/0/k/i0 bulk-inserter 71,30 S net=redmod/rp/red2/0/k
-e ~redmod/rp/red2/0/k/i1 bulk-inserter 71,34 N net=redmod/rp/red2/0/k
-e ~redmod/rp/red2/0/r/b0 express-transport-belt 76,27 S net=redmod/rp/red2/0/r
-e ~redmod/rp/red2/0/r/b1 express-transport-belt 76,28 S net=redmod/rp/red2/0/r
-e ~redmod/rp/red2/0/r/b2 express-transport-belt 76,29 S net=redmod/rp/red2/0/r
-e ~redmod/rp/red2/0/r/b3 express-transport-belt 76,30 S net=redmod/rp/red2/0/r
-e ~redmod/rp/red2/0/r/b4 express-transport-belt 76,31 S net=redmod/rp/red2/0/r
-e ~redmod/rp/red2/0/r/b5 express-transport-belt 76,32 S net=redmod/rp/red2/0/r
-e ~redmod/rp/red2/0/r/b6 express-transport-belt 76,33 S net=redmod/rp/red2/0/r
-e ~redmod/rp/red2/0/r/b7 express-transport-belt 76,34 S net=redmod/rp/red2/0/r
-e ~redmod/rp/red2/0/r/b8 express-transport-belt 76,35 S net=redmod/rp/red2/0/r
-e ~redmod/rp/red2/0/r/b9 express-transport-belt 76,36 S net=redmod/rp/red2/0/r
-e ~redmod/rp/red2/0/r/b10 express-transport-belt 76,37 S net=redmod/rp/red2/0/r
+e ~redmod/pl/p2/p/b0 transport-belt 51,48 S net=redmod/pl/p2/p|redmod/pl/p2/p
+e ~redmod/pl/p2/p/b1 transport-belt 51,49 S net=redmod/pl/p2/p|redmod/pl/p2/p
+e ~redmod/pl/p2/p/b2 transport-belt 51,50 S net=redmod/pl/p2/p|redmod/pl/p2/p
+e ~redmod/pl/p2/p/b3 transport-belt 51,51 E net=redmod/pl/p2/p|redmod/pl/p2/p
+e ~redmod/pl/p2/p/b4 transport-belt 52,51 S net=redmod/pl/p2/p|redmod/pl/p2/p
+e ~redmod/pl/p2/p/b5 transport-belt 52,52 S net=redmod/pl/p2/p|redmod/pl/p2/p
+e ~redmod/pl/p2/p/b6 transport-belt 52,53 S net=redmod/pl/p2/p|redmod/pl/p2/p
+e ~redmod/pl/p2/p/b7 transport-belt 52,50 N net=redmod/pl/p2/p
+e ~redmod/pl/p2/p/b8 transport-belt 52,49 N net=redmod/pl/p2/p
+e ~redmod/pl/p2/p/b9 transport-belt 52,48 W net=redmod/pl/p2/p
+e ~redmod/pl/p2/p/li0 fast-inserter 50,48 W net=redmod/pl/p2/p
+e ~redmod/pl/p2/p/li1 long-handed-inserter 50,50 W net=redmod/pl/p2/p
+e ~redmod/pl/p2/p/li2 long-handed-inserter 50,51 W net=redmod/pl/p2/p
+e ~redmod/pl/plastic_a_/b0 fast-transport-belt 40,54 E net=redmod/pl/plastic_a_
+e ~redmod/pl/plastic_a_/b1 fast-transport-belt 41,54 N net=redmod/pl/plastic_a_
+e ~redmod/pl/plastic_a_/b2 fast-transport-belt 41,53 N net=redmod/pl/plastic_a_
+e ~redmod/pl/plastic_a_/b3 fast-transport-belt 41,52 N net=redmod/pl/plastic_a_
+e ~redmod/pl/plastic_a_/b4 fast-transport-belt 41,51 N net=redmod/pl/plastic_a_
+e ~redmod/pl/plastic_a_/b5 fast-transport-belt 41,50 N net=redmod/pl/plastic_a_
+e ~redmod/pl/plastic_a_/b6 fast-transport-belt 41,49 N net=redmod/pl/plastic_a_
+e ~redmod/pl/plastic_a_/b7 fast-transport-belt 41,48 N net=redmod/pl/plastic_a_
+e ~redmod/pl/plastic_a_/b8 fast-transport-belt 41,47 N net=redmod/pl/plastic_a_
+e ~redmod/pl/plastic_a_/b9 fast-transport-belt 41,46 N net=redmod/pl/plastic_a_
+e ~redmod/pl/plastic_b_/b0 transport-belt 52,54 E net=redmod/pl/plastic_b_
+e ~redmod/pl/plastic_b_/b1 transport-belt 53,54 N net=redmod/pl/plastic_b_
+e ~redmod/pl/plastic_b_/b2 transport-belt 53,53 N net=redmod/pl/plastic_b_
+e ~redmod/pl/plastic_b_/b3 transport-belt 53,52 N net=redmod/pl/plastic_b_
+e ~redmod/pl/plastic_b_/b4 transport-belt 53,51 N net=redmod/pl/plastic_b_
+e ~redmod/pl/plastic_b_/b5 transport-belt 53,50 N net=redmod/pl/plastic_b_
+e ~redmod/pl/plastic_b_/b6 transport-belt 53,49 N net=redmod/pl/plastic_b_
+e ~redmod/pl/plastic_b_/b7 transport-belt 53,48 N net=redmod/pl/plastic_b_
+e ~redmod/pl/plastic_b_/b8 transport-belt 53,47 N net=redmod/pl/plastic_b_
+e ~redmod/pl/plastic_b_/b9 transport-belt 53,46 N net=redmod/pl/plastic_b_
+e ~redmod/ra/b0 transport-belt 66,44 E net=redmod/ra
+e ~redmod/ra/b1 transport-belt 67,44 E net=redmod/ra
+e ~redmod/ra/b2 transport-belt 68,44 E net=redmod/ra
+e ~redmod/ra/b3 transport-belt 69,44 E net=redmod/ra
+e ~redmod/ra/b4 transport-belt 70,44 E net=redmod/ra
+e ~redmod/ra/b5 transport-belt 71,44 E net=redmod/ra
+e ~redmod/ra/b6 transport-belt 72,44 E net=redmod/ra
+e ~redmod/ra/b7 transport-belt 73,44 E net=redmod/ra
+e ~redmod/ra/b8 transport-belt 74,44 E net=redmod/ra
+e ~redmod/ra/b9 transport-belt 75,44 E net=redmod/ra
+e ~redmod/ra/b10 transport-belt 76,44 E net=redmod/ra
+e ~redmod/ra/b11 transport-belt 77,44 E net=redmod/ra
+e ~redmod/rb/b0 transport-belt 77,40 E net=redmod/rb
+e ~redmod/rp/cu/b0 fast-transport-belt 54,42 E net=redmod/rp/cu
+e ~redmod/rp/cu/b1 fast-transport-belt 55,42 E net=redmod/rp/cu
+e ~redmod/rp/cu/b2 fast-transport-belt 56,42 E net=redmod/rp/cu
+e ~redmod/rp/cu/b3 fast-transport-belt 57,42 E net=redmod/rp/cu
+e ~redmod/rp/cu/b4 fast-transport-belt 58,42 E net=redmod/rp/cu
+e ~redmod/rp/cu/b5 fast-transport-belt 59,42 E net=redmod/rp/cu
+e ~redmod/rp/cu/b6 fast-transport-belt 60,42 E net=redmod/rp/cu
+e ~redmod/rp/cu/b7 fast-transport-belt 62,42 E net=redmod/rp/cu
+e ~redmod/rp/cu/b8 fast-transport-belt 63,42 N net=redmod/rp/cu
+e ~redmod/rp/cu/b9 fast-transport-belt 68,41 E net=redmod/rp/cu
+e ~redmod/rp/cu/b10 fast-transport-belt 69,41 E net=redmod/rp/cu
+e ~redmod/rp/cu/b11 fast-transport-belt 70,41 E net=redmod/rp/cu
+e ~redmod/rp/cu/b12 fast-transport-belt 71,41 E net=redmod/rp/cu
+e ~redmod/rp/cu/b13 fast-transport-belt 72,41 E net=redmod/rp/cu
+e ~redmod/rp/cu/b14 fast-transport-belt 73,41 E net=redmod/rp/cu
+e ~redmod/rp/cu/b15 fast-transport-belt 74,41 E net=redmod/rp/cu
+e ~redmod/rp/cu/b16 fast-transport-belt 75,41 N net=redmod/rp/cu
+e ~redmod/rp/cu/b17 fast-transport-belt 75,40 N net=redmod/rp/cu
+e ~redmod/rp/cu/b18 fast-transport-belt 75,39 N net=redmod/rp/cu
+e ~redmod/rp/cu/b19 fast-transport-belt 75,38 N net=redmod/rp/cu
+e ~redmod/rp/cu/s0 fast-splitter 61,42 E net=redmod/rp/cu
+e ~redmod/rp/cu/u0 fast-underground-belt 63,41 N net=redmod/rp/cu ug=in
+e ~redmod/rp/cu/u1 fast-underground-belt 63,38 N net=redmod/rp/cu ug=out
+e ~redmod/rp/cu/u2 fast-underground-belt 62,41 E net=redmod/rp/cu ug=in
+e ~redmod/rp/cu/u3 fast-underground-belt 67,41 E net=redmod/rp/cu ug=out
+e ~redmod/rp/gp/b0 fast-transport-belt 54,39 E net=redmod/rp/gp
+e ~redmod/rp/gp/b1 fast-transport-belt 55,39 E net=redmod/rp/gp
+e ~redmod/rp/gp/b2 transport-belt 57,39 N net=redmod/rp/gp
+e ~redmod/rp/gp/b3 transport-belt 57,38 N net=redmod/rp/gp
+e ~redmod/rp/gp/b4 transport-belt 57,40 E net=redmod/rp/gp
+e ~redmod/rp/gp/b5 transport-belt 58,40 E net=redmod/rp/gp
+e ~redmod/rp/gp/b6 transport-belt 59,40 E net=redmod/rp/gp
+e ~redmod/rp/gp/b7 transport-belt 60,40 E net=redmod/rp/gp
+e ~redmod/rp/gp/b8 transport-belt 61,40 N net=redmod/rp/gp
+e ~redmod/rp/gp/b9 transport-belt 61,39 N net=redmod/rp/gp
+e ~redmod/rp/gp/b10 transport-belt 61,38 E net=redmod/rp/gp
+e ~redmod/rp/gp/b11 transport-belt 68,38 E net=redmod/rp/gp
+e ~redmod/rp/gp/b12 transport-belt 69,38 N net=redmod/rp/gp
+e ~redmod/rp/gp/s0 fast-splitter 56,40 E net=redmod/rp/gp
+e ~redmod/rp/gp/u0 underground-belt 62,38 E net=redmod/rp/gp ug=in
+e ~redmod/rp/gp/u1 underground-belt 67,38 E net=redmod/rp/gp ug=out
+e ~redmod/rp/ra/b0 transport-belt 64,38 S net=redmod/rp/ra
+e ~redmod/rp/ra/b1 transport-belt 64,39 S net=redmod/rp/ra
+e ~redmod/rp/ra/b2 transport-belt 64,40 S net=redmod/rp/ra
+e ~redmod/rp/ra/b3 transport-belt 64,41 S net=redmod/rp/ra
+e ~redmod/rp/ra/b4 transport-belt 64,42 S net=redmod/rp/ra
+e ~redmod/rp/ra/b5 transport-belt 64,43 E net=redmod/rp/ra
+e ~redmod/rp/ra/b6 transport-belt 65,43 E net=redmod/rp/ra
+e ~redmod/rp/ra/b7 transport-belt 66,43 S net=redmod/rp/ra
+e ~redmod/rp/rb/b0 transport-belt 76,38 S net=redmod/rp/rb
+e ~redmod/rp/rb/b1 transport-belt 76,39 S net=redmod/rp/rb
+e ~redmod/rp/rb/b2 transport-belt 76,40 E net=redmod/rp/rb
+e ~redmod/rp/red2/0/cu/b0 fast-transport-belt 75,37 N net=redmod/rp/red2/0/cu
+e ~redmod/rp/red2/0/cu/b1 fast-transport-belt 75,36 N net=redmod/rp/red2/0/cu
+e ~redmod/rp/red2/0/cu/b2 fast-transport-belt 75,35 N net=redmod/rp/red2/0/cu
+e ~redmod/rp/red2/0/cu/b3 fast-transport-belt 75,34 N net=redmod/rp/red2/0/cu
+e ~redmod/rp/red2/0/cu/b4 fast-transport-belt 75,33 N net=redmod/rp/red2/0/cu
+e ~redmod/rp/red2/0/cu/b5 transport-belt 75,32 N net=redmod/rp/red2/0/cu
+e ~redmod/rp/red2/0/cu/b6 transport-belt 75,31 N net=redmod/rp/red2/0/cu
+e ~redmod/rp/red2/0/cu/b7 transport-belt 75,30 N net=redmod/rp/red2/0/cu
+e ~redmod/rp/red2/0/cu/b8 transport-belt 75,29 N net=redmod/rp/red2/0/cu
+e ~redmod/rp/red2/0/cu/b9 transport-belt 75,28 N net=redmod/rp/red2/0/cu
+e ~redmod/rp/red2/0/cu/b10 transport-belt 75,27 N net=redmod/rp/red2/0/cu
+e ~redmod/rp/red2/0/cu/i0 fast-inserter 74,33 E net=redmod/rp/red2/0/cu
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b0 transport-belt 69,37 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b1 transport-belt 69,36 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b2 transport-belt 69,35 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b3 transport-belt 69,34 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b4 transport-belt 69,33 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b5 transport-belt 69,32 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b6 transport-belt 69,31 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b7 transport-belt 69,30 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b8 transport-belt 69,29 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b9 transport-belt 69,28 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/b10 transport-belt 69,27 N net=redmod/rp/red2/0/g|redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/i0 inserter 70,37 W net=redmod/rp/red2/0/g+redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/g|redmod/rp/red2/0/p/i1 inserter 70,29 W net=redmod/rp/red2/0/g+redmod/rp/red2/0/p
+e ~redmod/rp/red2/0/k/i0 inserter 71,30 S net=redmod/rp/red2/0/k
+e ~redmod/rp/red2/0/k/i1 inserter 71,34 N net=redmod/rp/red2/0/k
+e ~redmod/rp/red2/0/r/b0 transport-belt 76,27 S net=redmod/rp/red2/0/r
+e ~redmod/rp/red2/0/r/b1 transport-belt 76,28 S net=redmod/rp/red2/0/r
+e ~redmod/rp/red2/0/r/b2 transport-belt 76,29 S net=redmod/rp/red2/0/r
+e ~redmod/rp/red2/0/r/b3 transport-belt 76,30 S net=redmod/rp/red2/0/r
+e ~redmod/rp/red2/0/r/b4 transport-belt 76,31 S net=redmod/rp/red2/0/r
+e ~redmod/rp/red2/0/r/b5 transport-belt 76,32 S net=redmod/rp/red2/0/r
+e ~redmod/rp/red2/0/r/b6 transport-belt 76,33 S net=redmod/rp/red2/0/r
+e ~redmod/rp/red2/0/r/b7 transport-belt 76,34 S net=redmod/rp/red2/0/r
+e ~redmod/rp/red2/0/r/b8 transport-belt 76,35 S net=redmod/rp/red2/0/r
+e ~redmod/rp/red2/0/r/b9 transport-belt 76,36 S net=redmod/rp/red2/0/r
+e ~redmod/rp/red2/0/r/b10 transport-belt 76,37 S net=redmod/rp/red2/0/r
 e ~redmod/rp/red2/0/r/i0 long-handed-inserter 74,27 W net=redmod/rp/red2/0/r
 e ~redmod/rp/red2/0/r/i1 long-handed-inserter 74,35 W net=redmod/rp/red2/0/r
-e ~redmod/rp/red2/1/cu/b0 express-transport-belt 75,26 N net=redmod/rp/red2/1/cu
-e ~redmod/rp/red2/1/cu/b1 express-transport-belt 75,25 N net=redmod/rp/red2/1/cu
-e ~redmod/rp/red2/1/cu/b2 express-transport-belt 75,24 N net=redmod/rp/red2/1/cu
-e ~redmod/rp/red2/1/cu/b3 express-transport-belt 75,23 N net=redmod/rp/red2/1/cu
-e ~redmod/rp/red2/1/cu/b4 express-transport-belt 75,22 N net=redmod/rp/red2/1/cu
-e ~redmod/rp/red2/1/cu/b5 express-transport-belt 75,21 N net=redmod/rp/red2/1/cu
-e ~redmod/rp/red2/1/cu/b6 express-transport-belt 75,20 N net=redmod/rp/red2/1/cu
-e ~redmod/rp/red2/1/cu/b7 express-transport-belt 75,19 N net=redmod/rp/red2/1/cu
-e ~redmod/rp/red2/1/cu/b8 express-transport-belt 75,18 N net=redmod/rp/red2/1/cu
-e ~redmod/rp/red2/1/cu/b9 express-transport-belt 75,17 N net=redmod/rp/red2/1/cu
-e ~redmod/rp/red2/1/cu/b10 express-transport-belt 75,16 N net=redmod/rp/red2/1/cu
-e ~redmod/rp/red2/1/cu/i0 bulk-inserter 74,22 E net=redmod/rp/red2/1/cu
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b0 express-transport-belt 69,26 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b1 express-transport-belt 69,25 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b2 express-transport-belt 69,24 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b3 express-transport-belt 69,23 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b4 express-transport-belt 69,22 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b5 express-transport-belt 69,21 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b6 express-transport-belt 69,20 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b7 express-transport-belt 69,19 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b8 express-transport-belt 69,18 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b9 express-transport-belt 69,17 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b10 express-transport-belt 69,16 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/i0 bulk-inserter 70,18 W net=redmod/rp/red2/1/g+redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/i1 bulk-inserter 70,26 W net=redmod/rp/red2/1/g+redmod/rp/red2/1/p
-e ~redmod/rp/red2/1/k/i0 bulk-inserter 71,19 S net=redmod/rp/red2/1/k
-e ~redmod/rp/red2/1/k/i1 bulk-inserter 71,23 N net=redmod/rp/red2/1/k
-e ~redmod/rp/red2/1/r/b0 express-transport-belt 76,16 S net=redmod/rp/red2/1/r
-e ~redmod/rp/red2/1/r/b1 express-transport-belt 76,17 S net=redmod/rp/red2/1/r
-e ~redmod/rp/red2/1/r/b2 express-transport-belt 76,18 S net=redmod/rp/red2/1/r
-e ~redmod/rp/red2/1/r/b3 express-transport-belt 76,19 S net=redmod/rp/red2/1/r
-e ~redmod/rp/red2/1/r/b4 express-transport-belt 76,20 S net=redmod/rp/red2/1/r
-e ~redmod/rp/red2/1/r/b5 express-transport-belt 76,21 S net=redmod/rp/red2/1/r
-e ~redmod/rp/red2/1/r/b6 express-transport-belt 76,22 S net=redmod/rp/red2/1/r
-e ~redmod/rp/red2/1/r/b7 express-transport-belt 76,23 S net=redmod/rp/red2/1/r
-e ~redmod/rp/red2/1/r/b8 express-transport-belt 76,24 S net=redmod/rp/red2/1/r
-e ~redmod/rp/red2/1/r/b9 express-transport-belt 76,25 S net=redmod/rp/red2/1/r
-e ~redmod/rp/red2/1/r/b10 express-transport-belt 76,26 S net=redmod/rp/red2/1/r
+e ~redmod/rp/red2/1/cu/b0 transport-belt 75,26 N net=redmod/rp/red2/1/cu
+e ~redmod/rp/red2/1/cu/b1 transport-belt 75,25 N net=redmod/rp/red2/1/cu
+e ~redmod/rp/red2/1/cu/b2 transport-belt 75,24 N net=redmod/rp/red2/1/cu
+e ~redmod/rp/red2/1/cu/b3 transport-belt 75,23 N net=redmod/rp/red2/1/cu
+e ~redmod/rp/red2/1/cu/b4 transport-belt 75,22 N net=redmod/rp/red2/1/cu
+e ~redmod/rp/red2/1/cu/b5 transport-belt 75,21 N net=redmod/rp/red2/1/cu
+e ~redmod/rp/red2/1/cu/b6 transport-belt 75,20 N net=redmod/rp/red2/1/cu
+e ~redmod/rp/red2/1/cu/b7 transport-belt 75,19 N net=redmod/rp/red2/1/cu
+e ~redmod/rp/red2/1/cu/b8 transport-belt 75,18 N net=redmod/rp/red2/1/cu
+e ~redmod/rp/red2/1/cu/b9 transport-belt 75,17 N net=redmod/rp/red2/1/cu
+e ~redmod/rp/red2/1/cu/b10 transport-belt 75,16 N net=redmod/rp/red2/1/cu
+e ~redmod/rp/red2/1/cu/i0 fast-inserter 74,22 E net=redmod/rp/red2/1/cu
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b0 transport-belt 69,26 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b1 transport-belt 69,25 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b2 transport-belt 69,24 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b3 transport-belt 69,23 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b4 transport-belt 69,22 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b5 transport-belt 69,21 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b6 transport-belt 69,20 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b7 transport-belt 69,19 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b8 transport-belt 69,18 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b9 transport-belt 69,17 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/b10 transport-belt 69,16 N net=redmod/rp/red2/1/g|redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/i0 inserter 70,26 W net=redmod/rp/red2/1/g+redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/g|redmod/rp/red2/1/p/i1 inserter 70,18 W net=redmod/rp/red2/1/g+redmod/rp/red2/1/p
+e ~redmod/rp/red2/1/k/i0 inserter 71,19 S net=redmod/rp/red2/1/k
+e ~redmod/rp/red2/1/k/i1 inserter 71,23 N net=redmod/rp/red2/1/k
+e ~redmod/rp/red2/1/r/b0 transport-belt 76,16 S net=redmod/rp/red2/1/r
+e ~redmod/rp/red2/1/r/b1 transport-belt 76,17 S net=redmod/rp/red2/1/r
+e ~redmod/rp/red2/1/r/b2 transport-belt 76,18 S net=redmod/rp/red2/1/r
+e ~redmod/rp/red2/1/r/b3 transport-belt 76,19 S net=redmod/rp/red2/1/r
+e ~redmod/rp/red2/1/r/b4 transport-belt 76,20 S net=redmod/rp/red2/1/r
+e ~redmod/rp/red2/1/r/b5 transport-belt 76,21 S net=redmod/rp/red2/1/r
+e ~redmod/rp/red2/1/r/b6 transport-belt 76,22 S net=redmod/rp/red2/1/r
+e ~redmod/rp/red2/1/r/b7 transport-belt 76,23 S net=redmod/rp/red2/1/r
+e ~redmod/rp/red2/1/r/b8 transport-belt 76,24 S net=redmod/rp/red2/1/r
+e ~redmod/rp/red2/1/r/b9 transport-belt 76,25 S net=redmod/rp/red2/1/r
+e ~redmod/rp/red2/1/r/b10 transport-belt 76,26 S net=redmod/rp/red2/1/r
 e ~redmod/rp/red2/1/r/i0 long-handed-inserter 74,16 W net=redmod/rp/red2/1/r
 e ~redmod/rp/red2/1/r/i1 long-handed-inserter 74,24 W net=redmod/rp/red2/1/r
-e ~redmod/rp/red/0/cu/b0 express-transport-belt 63,37 N net=redmod/rp/red/0/cu
-e ~redmod/rp/red/0/cu/b1 express-transport-belt 63,36 N net=redmod/rp/red/0/cu
-e ~redmod/rp/red/0/cu/b2 express-transport-belt 63,35 N net=redmod/rp/red/0/cu
-e ~redmod/rp/red/0/cu/b3 express-transport-belt 63,34 N net=redmod/rp/red/0/cu
-e ~redmod/rp/red/0/cu/b4 express-transport-belt 63,33 N net=redmod/rp/red/0/cu
-e ~redmod/rp/red/0/cu/b5 express-transport-belt 63,32 N net=redmod/rp/red/0/cu
-e ~redmod/rp/red/0/cu/b6 express-transport-belt 63,31 N net=redmod/rp/red/0/cu
-e ~redmod/rp/red/0/cu/b7 express-transport-belt 63,30 N net=redmod/rp/red/0/cu
-e ~redmod/rp/red/0/cu/b8 express-transport-belt 63,29 N net=redmod/rp/red/0/cu
-e ~redmod/rp/red/0/cu/b9 express-transport-belt 63,28 N net=redmod/rp/red/0/cu
-e ~redmod/rp/red/0/cu/b10 express-transport-belt 63,27 N net=redmod/rp/red/0/cu
-e ~redmod/rp/red/0/cu/i0 bulk-inserter 62,33 E net=redmod/rp/red/0/cu
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b0 express-transport-belt 57,37 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b1 express-transport-belt 57,36 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b2 express-transport-belt 57,35 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b3 express-transport-belt 57,34 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b4 express-transport-belt 57,33 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b5 express-transport-belt 57,32 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b6 express-transport-belt 57,31 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b7 express-transport-belt 57,30 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b8 express-transport-belt 57,29 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b9 express-transport-belt 57,28 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b10 express-transport-belt 57,27 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/i0 bulk-inserter 58,29 W net=redmod/rp/red/0/g+redmod/rp/red/0/p
-e ~redmod/rp/red/0/g|redmod/rp/red/0/p/i1 bulk-inserter 58,37 W net=redmod/rp/red/0/g+redmod/rp/red/0/p
-e ~redmod/rp/red/0/k/i0 bulk-inserter 59,30 S net=redmod/rp/red/0/k
-e ~redmod/rp/red/0/k/i1 bulk-inserter 59,34 N net=redmod/rp/red/0/k
-e ~redmod/rp/red/0/r/b0 express-transport-belt 64,27 S net=redmod/rp/red/0/r
-e ~redmod/rp/red/0/r/b1 express-transport-belt 64,28 S net=redmod/rp/red/0/r
-e ~redmod/rp/red/0/r/b2 express-transport-belt 64,29 S net=redmod/rp/red/0/r
-e ~redmod/rp/red/0/r/b3 express-transport-belt 64,30 S net=redmod/rp/red/0/r
-e ~redmod/rp/red/0/r/b4 express-transport-belt 64,31 S net=redmod/rp/red/0/r
-e ~redmod/rp/red/0/r/b5 express-transport-belt 64,32 S net=redmod/rp/red/0/r
-e ~redmod/rp/red/0/r/b6 express-transport-belt 64,33 S net=redmod/rp/red/0/r
-e ~redmod/rp/red/0/r/b7 express-transport-belt 64,34 S net=redmod/rp/red/0/r
-e ~redmod/rp/red/0/r/b8 express-transport-belt 64,35 S net=redmod/rp/red/0/r
-e ~redmod/rp/red/0/r/b9 express-transport-belt 64,36 S net=redmod/rp/red/0/r
-e ~redmod/rp/red/0/r/b10 express-transport-belt 64,37 S net=redmod/rp/red/0/r
+e ~redmod/rp/red/0/cu/b0 fast-transport-belt 63,37 N net=redmod/rp/red/0/cu
+e ~redmod/rp/red/0/cu/b1 fast-transport-belt 63,36 N net=redmod/rp/red/0/cu
+e ~redmod/rp/red/0/cu/b2 fast-transport-belt 63,35 N net=redmod/rp/red/0/cu
+e ~redmod/rp/red/0/cu/b3 fast-transport-belt 63,34 N net=redmod/rp/red/0/cu
+e ~redmod/rp/red/0/cu/b4 fast-transport-belt 63,33 N net=redmod/rp/red/0/cu
+e ~redmod/rp/red/0/cu/b5 fast-transport-belt 63,32 N net=redmod/rp/red/0/cu
+e ~redmod/rp/red/0/cu/b6 fast-transport-belt 63,31 N net=redmod/rp/red/0/cu
+e ~redmod/rp/red/0/cu/b7 fast-transport-belt 63,30 N net=redmod/rp/red/0/cu
+e ~redmod/rp/red/0/cu/b8 fast-transport-belt 63,29 N net=redmod/rp/red/0/cu
+e ~redmod/rp/red/0/cu/b9 fast-transport-belt 63,28 N net=redmod/rp/red/0/cu
+e ~redmod/rp/red/0/cu/b10 fast-transport-belt 63,27 N net=redmod/rp/red/0/cu
+e ~redmod/rp/red/0/cu/i0 fast-inserter 62,33 E net=redmod/rp/red/0/cu
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b0 transport-belt 57,37 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b1 transport-belt 57,36 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b2 transport-belt 57,35 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b3 transport-belt 57,34 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b4 transport-belt 57,33 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b5 transport-belt 57,32 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b6 transport-belt 57,31 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b7 transport-belt 57,30 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b8 transport-belt 57,29 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b9 transport-belt 57,28 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/b10 transport-belt 57,27 N net=redmod/rp/red/0/g|redmod/rp/red/0/p
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/i0 inserter 58,37 W net=redmod/rp/red/0/g+redmod/rp/red/0/p
+e ~redmod/rp/red/0/g|redmod/rp/red/0/p/i1 inserter 58,29 W net=redmod/rp/red/0/g+redmod/rp/red/0/p
+e ~redmod/rp/red/0/k/i0 inserter 59,30 S net=redmod/rp/red/0/k
+e ~redmod/rp/red/0/k/i1 inserter 59,34 N net=redmod/rp/red/0/k
+e ~redmod/rp/red/0/r/b0 transport-belt 64,27 S net=redmod/rp/red/0/r
+e ~redmod/rp/red/0/r/b1 transport-belt 64,28 S net=redmod/rp/red/0/r
+e ~redmod/rp/red/0/r/b2 transport-belt 64,29 S net=redmod/rp/red/0/r
+e ~redmod/rp/red/0/r/b3 transport-belt 64,30 S net=redmod/rp/red/0/r
+e ~redmod/rp/red/0/r/b4 transport-belt 64,31 S net=redmod/rp/red/0/r
+e ~redmod/rp/red/0/r/b5 transport-belt 64,32 S net=redmod/rp/red/0/r
+e ~redmod/rp/red/0/r/b6 transport-belt 64,33 S net=redmod/rp/red/0/r
+e ~redmod/rp/red/0/r/b7 transport-belt 64,34 S net=redmod/rp/red/0/r
+e ~redmod/rp/red/0/r/b8 transport-belt 64,35 S net=redmod/rp/red/0/r
+e ~redmod/rp/red/0/r/b9 transport-belt 64,36 S net=redmod/rp/red/0/r
+e ~redmod/rp/red/0/r/b10 transport-belt 64,37 S net=redmod/rp/red/0/r
 e ~redmod/rp/red/0/r/i0 long-handed-inserter 62,27 W net=redmod/rp/red/0/r
 e ~redmod/rp/red/0/r/i1 long-handed-inserter 62,35 W net=redmod/rp/red/0/r
-e ~redmod/rp/red/1/cu/b0 express-transport-belt 63,26 N net=redmod/rp/red/1/cu
-e ~redmod/rp/red/1/cu/b1 express-transport-belt 63,25 N net=redmod/rp/red/1/cu
-e ~redmod/rp/red/1/cu/b2 express-transport-belt 63,24 N net=redmod/rp/red/1/cu
-e ~redmod/rp/red/1/cu/b3 express-transport-belt 63,23 N net=redmod/rp/red/1/cu
-e ~redmod/rp/red/1/cu/b4 express-transport-belt 63,22 N net=redmod/rp/red/1/cu
-e ~redmod/rp/red/1/cu/b5 express-transport-belt 63,21 N net=redmod/rp/red/1/cu
-e ~redmod/rp/red/1/cu/b6 express-transport-belt 63,20 N net=redmod/rp/red/1/cu
-e ~redmod/rp/red/1/cu/b7 express-transport-belt 63,19 N net=redmod/rp/red/1/cu
-e ~redmod/rp/red/1/cu/b8 express-transport-belt 63,18 N net=redmod/rp/red/1/cu
-e ~redmod/rp/red/1/cu/b9 express-transport-belt 63,17 N net=redmod/rp/red/1/cu
-e ~redmod/rp/red/1/cu/b10 express-transport-belt 63,16 N net=redmod/rp/red/1/cu
-e ~redmod/rp/red/1/cu/i0 bulk-inserter 62,22 E net=redmod/rp/red/1/cu
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b0 express-transport-belt 57,26 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b1 express-transport-belt 57,25 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b2 express-transport-belt 57,24 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b3 express-transport-belt 57,23 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b4 express-transport-belt 57,22 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b5 express-transport-belt 57,21 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b6 express-transport-belt 57,20 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b7 express-transport-belt 57,19 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b8 express-transport-belt 57,18 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b9 express-transport-belt 57,17 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b10 express-transport-belt 57,16 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/i0 bulk-inserter 58,18 W net=redmod/rp/red/1/g+redmod/rp/red/1/p
-e ~redmod/rp/red/1/g|redmod/rp/red/1/p/i1 bulk-inserter 58,26 W net=redmod/rp/red/1/g+redmod/rp/red/1/p
-e ~redmod/rp/red/1/k/i0 bulk-inserter 59,19 S net=redmod/rp/red/1/k
-e ~redmod/rp/red/1/k/i1 bulk-inserter 59,23 N net=redmod/rp/red/1/k
-e ~redmod/rp/red/1/r/b0 express-transport-belt 64,16 S net=redmod/rp/red/1/r
-e ~redmod/rp/red/1/r/b1 express-transport-belt 64,17 S net=redmod/rp/red/1/r
-e ~redmod/rp/red/1/r/b2 express-transport-belt 64,18 S net=redmod/rp/red/1/r
-e ~redmod/rp/red/1/r/b3 express-transport-belt 64,19 S net=redmod/rp/red/1/r
-e ~redmod/rp/red/1/r/b4 express-transport-belt 64,20 S net=redmod/rp/red/1/r
-e ~redmod/rp/red/1/r/b5 express-transport-belt 64,21 S net=redmod/rp/red/1/r
-e ~redmod/rp/red/1/r/b6 express-transport-belt 64,22 S net=redmod/rp/red/1/r
-e ~redmod/rp/red/1/r/b7 express-transport-belt 64,23 S net=redmod/rp/red/1/r
-e ~redmod/rp/red/1/r/b8 express-transport-belt 64,24 S net=redmod/rp/red/1/r
-e ~redmod/rp/red/1/r/b9 express-transport-belt 64,25 S net=redmod/rp/red/1/r
-e ~redmod/rp/red/1/r/b10 express-transport-belt 64,26 S net=redmod/rp/red/1/r
+e ~redmod/rp/red/1/cu/b0 fast-transport-belt 63,26 N net=redmod/rp/red/1/cu
+e ~redmod/rp/red/1/cu/b1 fast-transport-belt 63,25 N net=redmod/rp/red/1/cu
+e ~redmod/rp/red/1/cu/b2 fast-transport-belt 63,24 N net=redmod/rp/red/1/cu
+e ~redmod/rp/red/1/cu/b3 fast-transport-belt 63,23 N net=redmod/rp/red/1/cu
+e ~redmod/rp/red/1/cu/b4 fast-transport-belt 63,22 N net=redmod/rp/red/1/cu
+e ~redmod/rp/red/1/cu/b5 transport-belt 63,21 N net=redmod/rp/red/1/cu
+e ~redmod/rp/red/1/cu/b6 transport-belt 63,20 N net=redmod/rp/red/1/cu
+e ~redmod/rp/red/1/cu/b7 transport-belt 63,19 N net=redmod/rp/red/1/cu
+e ~redmod/rp/red/1/cu/b8 transport-belt 63,18 N net=redmod/rp/red/1/cu
+e ~redmod/rp/red/1/cu/b9 transport-belt 63,17 N net=redmod/rp/red/1/cu
+e ~redmod/rp/red/1/cu/b10 transport-belt 63,16 N net=redmod/rp/red/1/cu
+e ~redmod/rp/red/1/cu/i0 fast-inserter 62,22 E net=redmod/rp/red/1/cu
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b0 transport-belt 57,26 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b1 transport-belt 57,25 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b2 transport-belt 57,24 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b3 transport-belt 57,23 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b4 transport-belt 57,22 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b5 transport-belt 57,21 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b6 transport-belt 57,20 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b7 transport-belt 57,19 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b8 transport-belt 57,18 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b9 transport-belt 57,17 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/b10 transport-belt 57,16 N net=redmod/rp/red/1/g|redmod/rp/red/1/p
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/i0 inserter 58,26 W net=redmod/rp/red/1/g+redmod/rp/red/1/p
+e ~redmod/rp/red/1/g|redmod/rp/red/1/p/i1 inserter 58,18 W net=redmod/rp/red/1/g+redmod/rp/red/1/p
+e ~redmod/rp/red/1/k/i0 inserter 59,19 S net=redmod/rp/red/1/k
+e ~redmod/rp/red/1/k/i1 inserter 59,23 N net=redmod/rp/red/1/k
+e ~redmod/rp/red/1/r/b0 transport-belt 64,16 S net=redmod/rp/red/1/r
+e ~redmod/rp/red/1/r/b1 transport-belt 64,17 S net=redmod/rp/red/1/r
+e ~redmod/rp/red/1/r/b2 transport-belt 64,18 S net=redmod/rp/red/1/r
+e ~redmod/rp/red/1/r/b3 transport-belt 64,19 S net=redmod/rp/red/1/r
+e ~redmod/rp/red/1/r/b4 transport-belt 64,20 S net=redmod/rp/red/1/r
+e ~redmod/rp/red/1/r/b5 transport-belt 64,21 S net=redmod/rp/red/1/r
+e ~redmod/rp/red/1/r/b6 transport-belt 64,22 S net=redmod/rp/red/1/r
+e ~redmod/rp/red/1/r/b7 transport-belt 64,23 S net=redmod/rp/red/1/r
+e ~redmod/rp/red/1/r/b8 transport-belt 64,24 S net=redmod/rp/red/1/r
+e ~redmod/rp/red/1/r/b9 transport-belt 64,25 S net=redmod/rp/red/1/r
+e ~redmod/rp/red/1/r/b10 transport-belt 64,26 S net=redmod/rp/red/1/r
 e ~redmod/rp/red/1/r/i0 long-handed-inserter 62,16 W net=redmod/rp/red/1/r
 e ~redmod/rp/red/1/r/i1 long-handed-inserter 62,24 W net=redmod/rp/red/1/r
-e ~redmod/rp/red/2/cu/b0 express-transport-belt 63,15 N net=redmod/rp/red/2/cu
-e ~redmod/rp/red/2/cu/b1 express-transport-belt 63,14 N net=redmod/rp/red/2/cu
-e ~redmod/rp/red/2/cu/b2 express-transport-belt 63,13 N net=redmod/rp/red/2/cu
-e ~redmod/rp/red/2/cu/b3 express-transport-belt 63,12 N net=redmod/rp/red/2/cu
-e ~redmod/rp/red/2/cu/b4 express-transport-belt 63,11 N net=redmod/rp/red/2/cu
-e ~redmod/rp/red/2/cu/b5 express-transport-belt 63,10 N net=redmod/rp/red/2/cu
-e ~redmod/rp/red/2/cu/b6 express-transport-belt 63,9 N net=redmod/rp/red/2/cu
-e ~redmod/rp/red/2/cu/b7 express-transport-belt 63,8 N net=redmod/rp/red/2/cu
-e ~redmod/rp/red/2/cu/b8 express-transport-belt 63,7 N net=redmod/rp/red/2/cu
-e ~redmod/rp/red/2/cu/b9 express-transport-belt 63,6 N net=redmod/rp/red/2/cu
-e ~redmod/rp/red/2/cu/b10 express-transport-belt 63,5 N net=redmod/rp/red/2/cu
-e ~redmod/rp/red/2/cu/i0 bulk-inserter 62,11 E net=redmod/rp/red/2/cu
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b0 express-transport-belt 57,15 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b1 express-transport-belt 57,14 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b2 express-transport-belt 57,13 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b3 express-transport-belt 57,12 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b4 express-transport-belt 57,11 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b5 express-transport-belt 57,10 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b6 express-transport-belt 57,9 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b7 express-transport-belt 57,8 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b8 express-transport-belt 57,7 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b9 express-transport-belt 57,6 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b10 express-transport-belt 57,5 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/i0 bulk-inserter 58,7 W net=redmod/rp/red/2/g+redmod/rp/red/2/p
-e ~redmod/rp/red/2/g|redmod/rp/red/2/p/i1 bulk-inserter 58,15 W net=redmod/rp/red/2/g+redmod/rp/red/2/p
-e ~redmod/rp/red/2/k/i0 bulk-inserter 59,8 S net=redmod/rp/red/2/k
-e ~redmod/rp/red/2/k/i1 bulk-inserter 59,12 N net=redmod/rp/red/2/k
-e ~redmod/rp/red/2/r/b0 express-transport-belt 64,5 S net=redmod/rp/red/2/r
-e ~redmod/rp/red/2/r/b1 express-transport-belt 64,6 S net=redmod/rp/red/2/r
-e ~redmod/rp/red/2/r/b2 express-transport-belt 64,7 S net=redmod/rp/red/2/r
-e ~redmod/rp/red/2/r/b3 express-transport-belt 64,8 S net=redmod/rp/red/2/r
-e ~redmod/rp/red/2/r/b4 express-transport-belt 64,9 S net=redmod/rp/red/2/r
-e ~redmod/rp/red/2/r/b5 express-transport-belt 64,10 S net=redmod/rp/red/2/r
-e ~redmod/rp/red/2/r/b6 express-transport-belt 64,11 S net=redmod/rp/red/2/r
-e ~redmod/rp/red/2/r/b7 express-transport-belt 64,12 S net=redmod/rp/red/2/r
-e ~redmod/rp/red/2/r/b8 express-transport-belt 64,13 S net=redmod/rp/red/2/r
-e ~redmod/rp/red/2/r/b9 express-transport-belt 64,14 S net=redmod/rp/red/2/r
-e ~redmod/rp/red/2/r/b10 express-transport-belt 64,15 S net=redmod/rp/red/2/r
+e ~redmod/rp/red/2/cu/b0 transport-belt 63,15 N net=redmod/rp/red/2/cu
+e ~redmod/rp/red/2/cu/b1 transport-belt 63,14 N net=redmod/rp/red/2/cu
+e ~redmod/rp/red/2/cu/b2 transport-belt 63,13 N net=redmod/rp/red/2/cu
+e ~redmod/rp/red/2/cu/b3 transport-belt 63,12 N net=redmod/rp/red/2/cu
+e ~redmod/rp/red/2/cu/b4 transport-belt 63,11 N net=redmod/rp/red/2/cu
+e ~redmod/rp/red/2/cu/b5 transport-belt 63,10 N net=redmod/rp/red/2/cu
+e ~redmod/rp/red/2/cu/b6 transport-belt 63,9 N net=redmod/rp/red/2/cu
+e ~redmod/rp/red/2/cu/b7 transport-belt 63,8 N net=redmod/rp/red/2/cu
+e ~redmod/rp/red/2/cu/b8 transport-belt 63,7 N net=redmod/rp/red/2/cu
+e ~redmod/rp/red/2/cu/b9 transport-belt 63,6 N net=redmod/rp/red/2/cu
+e ~redmod/rp/red/2/cu/b10 transport-belt 63,5 N net=redmod/rp/red/2/cu
+e ~redmod/rp/red/2/cu/i0 fast-inserter 62,11 E net=redmod/rp/red/2/cu
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b0 transport-belt 57,15 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b1 transport-belt 57,14 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b2 transport-belt 57,13 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b3 transport-belt 57,12 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b4 transport-belt 57,11 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b5 transport-belt 57,10 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b6 transport-belt 57,9 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b7 transport-belt 57,8 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b8 transport-belt 57,7 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b9 transport-belt 57,6 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/b10 transport-belt 57,5 N net=redmod/rp/red/2/g|redmod/rp/red/2/p
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/i0 inserter 58,15 W net=redmod/rp/red/2/g+redmod/rp/red/2/p
+e ~redmod/rp/red/2/g|redmod/rp/red/2/p/i1 inserter 58,7 W net=redmod/rp/red/2/g+redmod/rp/red/2/p
+e ~redmod/rp/red/2/k/i0 inserter 59,8 S net=redmod/rp/red/2/k
+e ~redmod/rp/red/2/k/i1 inserter 59,12 N net=redmod/rp/red/2/k
+e ~redmod/rp/red/2/r/b0 transport-belt 64,5 S net=redmod/rp/red/2/r
+e ~redmod/rp/red/2/r/b1 transport-belt 64,6 S net=redmod/rp/red/2/r
+e ~redmod/rp/red/2/r/b2 transport-belt 64,7 S net=redmod/rp/red/2/r
+e ~redmod/rp/red/2/r/b3 transport-belt 64,8 S net=redmod/rp/red/2/r
+e ~redmod/rp/red/2/r/b4 transport-belt 64,9 S net=redmod/rp/red/2/r
+e ~redmod/rp/red/2/r/b5 transport-belt 64,10 S net=redmod/rp/red/2/r
+e ~redmod/rp/red/2/r/b6 transport-belt 64,11 S net=redmod/rp/red/2/r
+e ~redmod/rp/red/2/r/b7 transport-belt 64,12 S net=redmod/rp/red/2/r
+e ~redmod/rp/red/2/r/b8 transport-belt 64,13 S net=redmod/rp/red/2/r
+e ~redmod/rp/red/2/r/b9 transport-belt 64,14 S net=redmod/rp/red/2/r
+e ~redmod/rp/red/2/r/b10 transport-belt 64,15 S net=redmod/rp/red/2/r
 e ~redmod/rp/red/2/r/i0 long-handed-inserter 62,5 W net=redmod/rp/red/2/r
 e ~redmod/rp/red/2/r/i1 long-handed-inserter 62,13 W net=redmod/rp/red/2/r

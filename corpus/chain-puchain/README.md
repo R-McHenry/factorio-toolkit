@@ -56,3 +56,7 @@ stored layout shows the PU assemblers taking 39.8/s of electronic-circuit in all
 ## Status
 
 See `docs/notes-corpus.md` (the bay triage): elaboration on main, the offline judge's figure on this layout, and the route step's figure.
+
+## The stored layout (2026-12-11)
+
+`layout.fkp` is the router's own, round 3 of `corpus/ROUNDS.json` (`tools/corpus.py route chain-puchain --write`), judged complete and admitted by the oracle at Factorio 2.1.27. It replaces the layout stored before: the judge read interior nets of the layout stored before as short, with the outer consumers met.

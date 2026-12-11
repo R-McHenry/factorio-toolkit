@@ -54,5 +54,8 @@ the port make, and the judge graded it design-bound ("the net's drivers supply 2
 redmod/r_b asks 2.11/s"). The oracle measured 2.078/s at `r_b` on the stored layout, in line with
 2.083. `r_a` keeps 2.52/s, below the 3 cells' make. The outer asks now total 4.603/s.
 
-The oracle's record (`admitted.json`) was measured against 2.1128/s at `r_b`; the entry needs
-admitting again against 2.083/s.
+The oracle's record (`admitted.json`) is measured against 2.083/s at `r_b`.
+
+## The stored layout (2026-12-11)
+
+`layout.fkp` is the router's own, round 2 of `corpus/ROUNDS.json` (`tools/corpus.py route mod-redmod --write`), judged complete and admitted by the oracle at Factorio 2.1.27. It replaces the layout stored before: the judge read interior nets of the layout stored before as short, with the outer consumers met.

@@ -231,8 +231,8 @@ net fe: q -> c
         self.assertEqual(plain, ["fast-inserter"] * 7, plain)
         self.assertEqual(thin1, ["net fe"])
         # hand 3, bulk hand 4: into the provider one bulk hand (10/s); out of the requester two
-        # (a bulk hand of 4 drops onto a belt at 6/s), each at its share, 4.5/s, a fast one
-        self.assertEqual(researched, ["bulk-inserter", "fast-inserter", "fast-inserter"],
+        # onto a yellow belt, a long-handed one (3.1/s) and a bulk one for the rest (6/s)
+        self.assertEqual(researched, ["bulk-inserter", "bulk-inserter", "long-handed-inserter"],
                          researched)
         self.assertEqual(thin2, [])
 

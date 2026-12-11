@@ -1,234 +1,234 @@
 fkp 2 factory design
 size 98x132
-inst bay_pmbay Bay_pmbay origin 4,4 rot 0 sig e320197eb5
-inst bay_pmbay/c1 PMChain origin 8,7 rot 0 sig 208271098a
-inst bay_pmbay/c1/cua/0 FurnB ore=copper-ore plate=copper-plate origin 8,38 rot 0 sig 19a6124e69
-inst bay_pmbay/c1/cua/0/b Beacon origin 8,38 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cua/0/f EFurn recipe=copper-plate origin 13,38 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cua/1 FurnB ore=copper-ore plate=copper-plate origin 8,35 rot 0 sig abbb41da91
-inst bay_pmbay/c1/cua/1/b Beacon origin 8,35 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cua/1/f EFurn recipe=copper-plate origin 13,35 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cua/2 FurnB ore=copper-ore plate=copper-plate origin 8,32 rot 0 sig 07ac9a17d6
-inst bay_pmbay/c1/cua/2/b Beacon origin 8,32 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cua/2/f EFurn recipe=copper-plate origin 13,32 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cua/3 FurnB ore=copper-ore plate=copper-plate origin 8,29 rot 0 sig ccb72e1839
-inst bay_pmbay/c1/cua/3/b Beacon origin 8,29 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cua/3/f EFurn recipe=copper-plate origin 13,29 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cua/4 FurnB ore=copper-ore plate=copper-plate origin 8,26 rot 0 sig febd60e86c
-inst bay_pmbay/c1/cua/4/b Beacon origin 8,26 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cua/4/f EFurn recipe=copper-plate origin 13,26 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cur/0 FurnB ore=copper-ore plate=copper-plate origin 48,38 rot 0 sig 9d41635e8d
-inst bay_pmbay/c1/cur/0/b Beacon origin 48,38 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cur/0/f EFurn recipe=copper-plate origin 53,38 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cur/1 FurnB ore=copper-ore plate=copper-plate origin 48,35 rot 0 sig 80e7799894
-inst bay_pmbay/c1/cur/1/b Beacon origin 48,35 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cur/1/f EFurn recipe=copper-plate origin 53,35 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/cur/2 FurnB ore=copper-ore plate=copper-plate origin 48,32 rot 0 sig 7569183b8c
-inst bay_pmbay/c1/cur/2/b Beacon origin 48,32 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/cur/2/f EFurn recipe=copper-plate origin 53,32 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/fea/0 FurnB ore=iron-ore plate=iron-plate origin 18,38 rot 0 sig 474c14a1e9
-inst bay_pmbay/c1/fea/0/b Beacon origin 18,38 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/fea/0/f EFurn recipe=iron-plate origin 23,38 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/fea/1 FurnB ore=iron-ore plate=iron-plate origin 18,35 rot 0 sig e3669d8686
-inst bay_pmbay/c1/fea/1/b Beacon origin 18,35 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/fea/1/f EFurn recipe=iron-plate origin 23,35 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/fea/2 FurnB ore=iron-ore plate=iron-plate origin 18,32 rot 0 sig 7758ad33c5
-inst bay_pmbay/c1/fea/2/b Beacon origin 18,32 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/fea/2/f EFurn recipe=iron-plate origin 23,32 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/fea/3 FurnB ore=iron-ore plate=iron-plate origin 18,29 rot 0 sig fd8e7b0b23
-inst bay_pmbay/c1/fea/3/b Beacon origin 18,29 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/fea/3/f EFurn recipe=iron-plate origin 23,29 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c1/ga/0 GreenB origin 28,34 rot 0 sig ed59b5e990
-inst bay_pmbay/c1/ga/0/b1 Beacon origin 28,34 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/ga/0/b2 Beacon origin 28,37 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/ga/0/c Asm3 recipe=copper-cable origin 33,34 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/ga/0/g Asm3 recipe=electronic-circuit origin 33,38 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/ga/1 GreenB origin 28,27 rot 0 sig 14e20cb1e7
-inst bay_pmbay/c1/ga/1/b1 Beacon origin 28,27 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/ga/1/b2 Beacon origin 28,30 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/ga/1/c Asm3 recipe=copper-cable origin 33,27 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/ga/1/g Asm3 recipe=electronic-circuit origin 33,31 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/gb/0 GreenB origin 38,34 rot 0 sig 3a8ee141a4
-inst bay_pmbay/c1/gb/0/b1 Beacon origin 38,34 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/gb/0/b2 Beacon origin 38,37 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/gb/0/c Asm3 recipe=copper-cable origin 43,34 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/gb/0/g Asm3 recipe=electronic-circuit origin 43,38 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/pl PlasPair origin 58,49 rot 0 sig 15cec493d0
-inst bay_pmbay/c1/pl/p1 Plas2 origin 58,49 rot 0 sig 6d77e9e7d3
-inst bay_pmbay/c1/pl/p1/b1 Beacon origin 58,49 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/pl/p1/b2 Beacon origin 58,53 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/pl/p1/m1 Chem recipe=plastic-bar origin 63,51 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c1/pl/p1/m2 Chem recipe=plastic-bar origin 63,55 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c1/pl/p2 Plas2 origin 70,49 rot 0 sig 5e0d75de41
-inst bay_pmbay/c1/pl/p2/b1 Beacon origin 70,49 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/pl/p2/b2 Beacon origin 70,53 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/pl/p2/m1 Chem recipe=plastic-bar origin 75,51 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c1/pl/p2/m2 Chem recipe=plastic-bar origin 75,55 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c1/prod/0 ProdB origin 81,37 rot 0 sig 3618d4caaf
-inst bay_pmbay/c1/prod/0/b Beacon origin 81,37 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/prod/0/u Asm3 recipe=productivity-module origin 86,39 rot 3 sig 3bd947971b
-inst bay_pmbay/c1/prod/1 ProdB origin 81,33 rot 0 sig 5623fb7bc2
-inst bay_pmbay/c1/prod/1/b Beacon origin 81,33 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/prod/1/u Asm3 recipe=productivity-module origin 86,35 rot 3 sig 3bd947971b
-inst bay_pmbay/c1/prod/2 ProdB origin 81,29 rot 0 sig 29f5746af4
-inst bay_pmbay/c1/prod/2/b Beacon origin 81,29 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/prod/2/u Asm3 recipe=productivity-module origin 86,31 rot 3 sig 3bd947971b
-inst bay_pmbay/c1/prod/3 ProdB origin 81,25 rot 0 sig 79a387c67d
-inst bay_pmbay/c1/prod/3/b Beacon origin 81,25 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/prod/3/u Asm3 recipe=productivity-module origin 86,27 rot 3 sig 3bd947971b
-inst bay_pmbay/c1/prod/4 ProdB origin 81,21 rot 0 sig 545c567be0
-inst bay_pmbay/c1/prod/4/b Beacon origin 81,21 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/prod/4/u Asm3 recipe=productivity-module origin 86,23 rot 3 sig 3bd947971b
-inst bay_pmbay/c1/rp RedPair origin 58,8 rot 0 sig a129c7e996
-inst bay_pmbay/c1/rp/red2/0 RedB origin 70,30 rot 0 sig f4d2dcc5f1
-inst bay_pmbay/c1/rp/red2/0/b1 Beacon origin 70,30 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red2/0/b2 Beacon origin 70,33 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red2/0/b3 Beacon origin 70,36 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red2/0/c Asm3 recipe=copper-cable origin 75,34 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/rp/red2/0/r1 Asm3 recipe=advanced-circuit origin 75,30 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red2/0/r2 Asm3 recipe=advanced-circuit origin 75,38 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red2/1 RedB origin 70,19 rot 0 sig b2981f8b02
-inst bay_pmbay/c1/rp/red2/1/b1 Beacon origin 70,19 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red2/1/b2 Beacon origin 70,22 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red2/1/b3 Beacon origin 70,25 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red2/1/c Asm3 recipe=copper-cable origin 75,23 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/rp/red2/1/r1 Asm3 recipe=advanced-circuit origin 75,19 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red2/1/r2 Asm3 recipe=advanced-circuit origin 75,27 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red/0 RedB origin 58,30 rot 0 sig 00ec82ac7a
-inst bay_pmbay/c1/rp/red/0/b1 Beacon origin 58,30 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/0/b2 Beacon origin 58,33 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/0/b3 Beacon origin 58,36 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/0/c Asm3 recipe=copper-cable origin 63,34 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/rp/red/0/r1 Asm3 recipe=advanced-circuit origin 63,30 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red/0/r2 Asm3 recipe=advanced-circuit origin 63,38 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red/1 RedB origin 58,19 rot 0 sig 5d9ef52790
-inst bay_pmbay/c1/rp/red/1/b1 Beacon origin 58,19 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/1/b2 Beacon origin 58,22 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/1/b3 Beacon origin 58,25 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/1/c Asm3 recipe=copper-cable origin 63,23 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/rp/red/1/r1 Asm3 recipe=advanced-circuit origin 63,19 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red/1/r2 Asm3 recipe=advanced-circuit origin 63,27 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red/2 RedB origin 58,8 rot 0 sig 1d927d7c69
-inst bay_pmbay/c1/rp/red/2/b1 Beacon origin 58,8 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/2/b2 Beacon origin 58,11 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/2/b3 Beacon origin 58,14 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c1/rp/red/2/c Asm3 recipe=copper-cable origin 63,12 rot 0 sig 3bd947971b
-inst bay_pmbay/c1/rp/red/2/r1 Asm3 recipe=advanced-circuit origin 63,8 rot 0 sig 36d44730b6
-inst bay_pmbay/c1/rp/red/2/r2 Asm3 recipe=advanced-circuit origin 63,16 rot 0 sig 36d44730b6
-inst bay_pmbay/c2 PMChain origin 8,72 rot 0 sig a354780c0c
-inst bay_pmbay/c2/cua/0 FurnB ore=copper-ore plate=copper-plate origin 8,103 rot 0 sig 26b703baae
-inst bay_pmbay/c2/cua/0/b Beacon origin 8,103 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cua/0/f EFurn recipe=copper-plate origin 13,103 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cua/1 FurnB ore=copper-ore plate=copper-plate origin 8,100 rot 0 sig 8f592f4d7d
-inst bay_pmbay/c2/cua/1/b Beacon origin 8,100 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cua/1/f EFurn recipe=copper-plate origin 13,100 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cua/2 FurnB ore=copper-ore plate=copper-plate origin 8,97 rot 0 sig 69e60c91c4
-inst bay_pmbay/c2/cua/2/b Beacon origin 8,97 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cua/2/f EFurn recipe=copper-plate origin 13,97 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cua/3 FurnB ore=copper-ore plate=copper-plate origin 8,94 rot 0 sig 0b98862ae9
-inst bay_pmbay/c2/cua/3/b Beacon origin 8,94 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cua/3/f EFurn recipe=copper-plate origin 13,94 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cua/4 FurnB ore=copper-ore plate=copper-plate origin 8,91 rot 0 sig fb7dafbcc3
-inst bay_pmbay/c2/cua/4/b Beacon origin 8,91 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cua/4/f EFurn recipe=copper-plate origin 13,91 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cur/0 FurnB ore=copper-ore plate=copper-plate origin 48,103 rot 0 sig f3b6b3707c
-inst bay_pmbay/c2/cur/0/b Beacon origin 48,103 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cur/0/f EFurn recipe=copper-plate origin 53,103 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cur/1 FurnB ore=copper-ore plate=copper-plate origin 48,100 rot 0 sig 1b55acde09
-inst bay_pmbay/c2/cur/1/b Beacon origin 48,100 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cur/1/f EFurn recipe=copper-plate origin 53,100 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/cur/2 FurnB ore=copper-ore plate=copper-plate origin 48,97 rot 0 sig b4735439b7
-inst bay_pmbay/c2/cur/2/b Beacon origin 48,97 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/cur/2/f EFurn recipe=copper-plate origin 53,97 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/fea/0 FurnB ore=iron-ore plate=iron-plate origin 18,103 rot 0 sig e1ab3a78c0
-inst bay_pmbay/c2/fea/0/b Beacon origin 18,103 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/fea/0/f EFurn recipe=iron-plate origin 23,103 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/fea/1 FurnB ore=iron-ore plate=iron-plate origin 18,100 rot 0 sig e443656657
-inst bay_pmbay/c2/fea/1/b Beacon origin 18,100 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/fea/1/f EFurn recipe=iron-plate origin 23,100 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/fea/2 FurnB ore=iron-ore plate=iron-plate origin 18,97 rot 0 sig 23bf43ae28
-inst bay_pmbay/c2/fea/2/b Beacon origin 18,97 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/fea/2/f EFurn recipe=iron-plate origin 23,97 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/fea/3 FurnB ore=iron-ore plate=iron-plate origin 18,94 rot 0 sig cf2b96bffc
-inst bay_pmbay/c2/fea/3/b Beacon origin 18,94 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/fea/3/f EFurn recipe=iron-plate origin 23,94 rot 0 sig e4c86cf0dd
-inst bay_pmbay/c2/ga/0 GreenB origin 28,99 rot 0 sig b7b4f56cc3
-inst bay_pmbay/c2/ga/0/b1 Beacon origin 28,99 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/ga/0/b2 Beacon origin 28,102 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/ga/0/c Asm3 recipe=copper-cable origin 33,99 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/ga/0/g Asm3 recipe=electronic-circuit origin 33,103 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/ga/1 GreenB origin 28,92 rot 0 sig 3d53bc682c
-inst bay_pmbay/c2/ga/1/b1 Beacon origin 28,92 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/ga/1/b2 Beacon origin 28,95 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/ga/1/c Asm3 recipe=copper-cable origin 33,92 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/ga/1/g Asm3 recipe=electronic-circuit origin 33,96 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/gb/0 GreenB origin 38,99 rot 0 sig b91d815b4a
-inst bay_pmbay/c2/gb/0/b1 Beacon origin 38,99 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/gb/0/b2 Beacon origin 38,102 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/gb/0/c Asm3 recipe=copper-cable origin 43,99 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/gb/0/g Asm3 recipe=electronic-circuit origin 43,103 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/pl PlasPair origin 58,114 rot 0 sig 04b298dbd5
-inst bay_pmbay/c2/pl/p1 Plas2 origin 58,114 rot 0 sig 33a3b5ea1e
-inst bay_pmbay/c2/pl/p1/b1 Beacon origin 58,114 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/pl/p1/b2 Beacon origin 58,118 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/pl/p1/m1 Chem recipe=plastic-bar origin 63,116 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c2/pl/p1/m2 Chem recipe=plastic-bar origin 63,120 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c2/pl/p2 Plas2 origin 70,114 rot 0 sig 54684979ce
-inst bay_pmbay/c2/pl/p2/b1 Beacon origin 70,114 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/pl/p2/b2 Beacon origin 70,118 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/pl/p2/m1 Chem recipe=plastic-bar origin 75,116 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c2/pl/p2/m2 Chem recipe=plastic-bar origin 75,120 rot 3 sig 2bb1263c9b
-inst bay_pmbay/c2/prod/0 ProdB origin 81,102 rot 0 sig f6a7f8d8df
-inst bay_pmbay/c2/prod/0/b Beacon origin 81,102 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/prod/0/u Asm3 recipe=productivity-module origin 86,104 rot 3 sig 3bd947971b
-inst bay_pmbay/c2/prod/1 ProdB origin 81,98 rot 0 sig d7eda43898
-inst bay_pmbay/c2/prod/1/b Beacon origin 81,98 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/prod/1/u Asm3 recipe=productivity-module origin 86,100 rot 3 sig 3bd947971b
-inst bay_pmbay/c2/prod/2 ProdB origin 81,94 rot 0 sig 409a8e8b3a
-inst bay_pmbay/c2/prod/2/b Beacon origin 81,94 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/prod/2/u Asm3 recipe=productivity-module origin 86,96 rot 3 sig 3bd947971b
-inst bay_pmbay/c2/prod/3 ProdB origin 81,90 rot 0 sig faa40cf4b0
-inst bay_pmbay/c2/prod/3/b Beacon origin 81,90 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/prod/3/u Asm3 recipe=productivity-module origin 86,92 rot 3 sig 3bd947971b
-inst bay_pmbay/c2/prod/4 ProdB origin 81,86 rot 0 sig c4556c82ee
-inst bay_pmbay/c2/prod/4/b Beacon origin 81,86 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/prod/4/u Asm3 recipe=productivity-module origin 86,88 rot 3 sig 3bd947971b
-inst bay_pmbay/c2/rp RedPair origin 58,73 rot 0 sig 81707fa176
-inst bay_pmbay/c2/rp/red2/0 RedB origin 70,95 rot 0 sig fb8ed14210
-inst bay_pmbay/c2/rp/red2/0/b1 Beacon origin 70,95 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red2/0/b2 Beacon origin 70,98 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red2/0/b3 Beacon origin 70,101 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red2/0/c Asm3 recipe=copper-cable origin 75,99 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/rp/red2/0/r1 Asm3 recipe=advanced-circuit origin 75,95 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red2/0/r2 Asm3 recipe=advanced-circuit origin 75,103 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red2/1 RedB origin 70,84 rot 0 sig 6377456564
-inst bay_pmbay/c2/rp/red2/1/b1 Beacon origin 70,84 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red2/1/b2 Beacon origin 70,87 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red2/1/b3 Beacon origin 70,90 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red2/1/c Asm3 recipe=copper-cable origin 75,88 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/rp/red2/1/r1 Asm3 recipe=advanced-circuit origin 75,84 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red2/1/r2 Asm3 recipe=advanced-circuit origin 75,92 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red/0 RedB origin 58,95 rot 0 sig fca5535a3b
-inst bay_pmbay/c2/rp/red/0/b1 Beacon origin 58,95 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/0/b2 Beacon origin 58,98 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/0/b3 Beacon origin 58,101 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/0/c Asm3 recipe=copper-cable origin 63,99 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/rp/red/0/r1 Asm3 recipe=advanced-circuit origin 63,95 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red/0/r2 Asm3 recipe=advanced-circuit origin 63,103 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red/1 RedB origin 58,84 rot 0 sig a835532f11
-inst bay_pmbay/c2/rp/red/1/b1 Beacon origin 58,84 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/1/b2 Beacon origin 58,87 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/1/b3 Beacon origin 58,90 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/1/c Asm3 recipe=copper-cable origin 63,88 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/rp/red/1/r1 Asm3 recipe=advanced-circuit origin 63,84 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red/1/r2 Asm3 recipe=advanced-circuit origin 63,92 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red/2 RedB origin 58,73 rot 0 sig 0c8b70c570
-inst bay_pmbay/c2/rp/red/2/b1 Beacon origin 58,73 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/2/b2 Beacon origin 58,76 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/2/b3 Beacon origin 58,79 rot 0 sig 0ba690cc2a
-inst bay_pmbay/c2/rp/red/2/c Asm3 recipe=copper-cable origin 63,77 rot 0 sig 3bd947971b
-inst bay_pmbay/c2/rp/red/2/r1 Asm3 recipe=advanced-circuit origin 63,73 rot 0 sig 36d44730b6
-inst bay_pmbay/c2/rp/red/2/r2 Asm3 recipe=advanced-circuit origin 63,81 rot 0 sig 36d44730b6
+inst bay_pmbay Bay_pmbay origin 4,4 rot 0 sig 0d3c28f193
+inst bay_pmbay/c1 PMChain origin 8,7 rot 0 sig 12fdcb9733
+inst bay_pmbay/c1/cua/0 FurnB ore=copper-ore plate=copper-plate origin 8,38 rot 0 sig e7a2c153ff
+inst bay_pmbay/c1/cua/0/b Beacon origin 8,38 rot 0 sig 04425194f5
+inst bay_pmbay/c1/cua/0/f EFurn recipe=copper-plate origin 13,38 rot 0 sig 9f142ae886
+inst bay_pmbay/c1/cua/1 FurnB ore=copper-ore plate=copper-plate origin 8,35 rot 0 sig 6928f3195b
+inst bay_pmbay/c1/cua/1/b Beacon origin 8,35 rot 0 sig 04425194f5
+inst bay_pmbay/c1/cua/1/f EFurn recipe=copper-plate origin 13,35 rot 0 sig 9f142ae886
+inst bay_pmbay/c1/cua/2 FurnB ore=copper-ore plate=copper-plate origin 8,32 rot 0 sig 841d4ea787
+inst bay_pmbay/c1/cua/2/b Beacon origin 8,32 rot 0 sig 04425194f5
+inst bay_pmbay/c1/cua/2/f EFurn recipe=copper-plate origin 13,32 rot 0 sig 9f142ae886
+inst bay_pmbay/c1/cua/3 FurnB ore=copper-ore plate=copper-plate origin 8,29 rot 0 sig 38dabcc21b
+inst bay_pmbay/c1/cua/3/b Beacon origin 8,29 rot 0 sig 04425194f5
+inst bay_pmbay/c1/cua/3/f EFurn recipe=copper-plate origin 13,29 rot 0 sig 9f142ae886
+inst bay_pmbay/c1/cua/4 FurnB ore=copper-ore plate=copper-plate origin 8,26 rot 0 sig ffbb4fa325
+inst bay_pmbay/c1/cua/4/b Beacon origin 8,26 rot 0 sig 04425194f5
+inst bay_pmbay/c1/cua/4/f EFurn recipe=copper-plate origin 13,26 rot 0 sig 9f142ae886
+inst bay_pmbay/c1/cur/0 FurnB ore=copper-ore plate=copper-plate origin 48,38 rot 0 sig ebd614d390
+inst bay_pmbay/c1/cur/0/b Beacon origin 48,38 rot 0 sig 04425194f5
+inst bay_pmbay/c1/cur/0/f EFurn recipe=copper-plate origin 53,38 rot 0 sig 9f142ae886
+inst bay_pmbay/c1/cur/1 FurnB ore=copper-ore plate=copper-plate origin 48,35 rot 0 sig 7d42fcedb9
+inst bay_pmbay/c1/cur/1/b Beacon origin 48,35 rot 0 sig 04425194f5
+inst bay_pmbay/c1/cur/1/f EFurn recipe=copper-plate origin 53,35 rot 0 sig 9f142ae886
+inst bay_pmbay/c1/cur/2 FurnB ore=copper-ore plate=copper-plate origin 48,32 rot 0 sig 7fd843fadc
+inst bay_pmbay/c1/cur/2/b Beacon origin 48,32 rot 0 sig 04425194f5
+inst bay_pmbay/c1/cur/2/f EFurn recipe=copper-plate origin 53,32 rot 0 sig 9f142ae886
+inst bay_pmbay/c1/fea/0 FurnB ore=iron-ore plate=iron-plate origin 18,38 rot 0 sig 24f646e972
+inst bay_pmbay/c1/fea/0/b Beacon origin 18,38 rot 0 sig 04425194f5
+inst bay_pmbay/c1/fea/0/f EFurn recipe=iron-plate origin 23,38 rot 0 sig 9f142ae886
+inst bay_pmbay/c1/fea/1 FurnB ore=iron-ore plate=iron-plate origin 18,35 rot 0 sig 5f8558b124
+inst bay_pmbay/c1/fea/1/b Beacon origin 18,35 rot 0 sig 04425194f5
+inst bay_pmbay/c1/fea/1/f EFurn recipe=iron-plate origin 23,35 rot 0 sig 9f142ae886
+inst bay_pmbay/c1/fea/2 FurnB ore=iron-ore plate=iron-plate origin 18,32 rot 0 sig 0614336d59
+inst bay_pmbay/c1/fea/2/b Beacon origin 18,32 rot 0 sig 04425194f5
+inst bay_pmbay/c1/fea/2/f EFurn recipe=iron-plate origin 23,32 rot 0 sig 9f142ae886
+inst bay_pmbay/c1/fea/3 FurnB ore=iron-ore plate=iron-plate origin 18,29 rot 0 sig 7f7caf6e71
+inst bay_pmbay/c1/fea/3/b Beacon origin 18,29 rot 0 sig 04425194f5
+inst bay_pmbay/c1/fea/3/f EFurn recipe=iron-plate origin 23,29 rot 0 sig 9f142ae886
+inst bay_pmbay/c1/ga/0 GreenB origin 28,34 rot 0 sig 7878072054
+inst bay_pmbay/c1/ga/0/b1 Beacon origin 28,34 rot 0 sig 04425194f5
+inst bay_pmbay/c1/ga/0/b2 Beacon origin 28,37 rot 0 sig 04425194f5
+inst bay_pmbay/c1/ga/0/c Asm3 recipe=copper-cable origin 33,34 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c1/ga/0/g Asm3 recipe=electronic-circuit origin 33,38 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c1/ga/1 GreenB origin 28,27 rot 0 sig 111bacf4fa
+inst bay_pmbay/c1/ga/1/b1 Beacon origin 28,27 rot 0 sig 04425194f5
+inst bay_pmbay/c1/ga/1/b2 Beacon origin 28,30 rot 0 sig 04425194f5
+inst bay_pmbay/c1/ga/1/c Asm3 recipe=copper-cable origin 33,27 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c1/ga/1/g Asm3 recipe=electronic-circuit origin 33,31 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c1/gb/0 GreenB origin 38,34 rot 0 sig c3a683073a
+inst bay_pmbay/c1/gb/0/b1 Beacon origin 38,34 rot 0 sig 04425194f5
+inst bay_pmbay/c1/gb/0/b2 Beacon origin 38,37 rot 0 sig 04425194f5
+inst bay_pmbay/c1/gb/0/c Asm3 recipe=copper-cable origin 43,34 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c1/gb/0/g Asm3 recipe=electronic-circuit origin 43,38 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c1/pl PlasPair origin 58,49 rot 0 sig bc01a98b77
+inst bay_pmbay/c1/pl/p1 Plas2 origin 58,49 rot 0 sig ccf8576ee1
+inst bay_pmbay/c1/pl/p1/b1 Beacon origin 58,49 rot 0 sig 04425194f5
+inst bay_pmbay/c1/pl/p1/b2 Beacon origin 58,53 rot 0 sig 04425194f5
+inst bay_pmbay/c1/pl/p1/m1 Chem recipe=plastic-bar origin 63,51 rot 3 sig e8e4916671
+inst bay_pmbay/c1/pl/p1/m2 Chem recipe=plastic-bar origin 63,55 rot 3 sig e8e4916671
+inst bay_pmbay/c1/pl/p2 Plas2 origin 70,49 rot 0 sig 84e060a604
+inst bay_pmbay/c1/pl/p2/b1 Beacon origin 70,49 rot 0 sig 04425194f5
+inst bay_pmbay/c1/pl/p2/b2 Beacon origin 70,53 rot 0 sig 04425194f5
+inst bay_pmbay/c1/pl/p2/m1 Chem recipe=plastic-bar origin 75,51 rot 3 sig e8e4916671
+inst bay_pmbay/c1/pl/p2/m2 Chem recipe=plastic-bar origin 75,55 rot 3 sig e8e4916671
+inst bay_pmbay/c1/prod/0 ProdB origin 81,37 rot 0 sig 07352348cf
+inst bay_pmbay/c1/prod/0/b Beacon origin 81,37 rot 0 sig 04425194f5
+inst bay_pmbay/c1/prod/0/u Asm3 recipe=productivity-module origin 86,39 rot 3 sig 2ed5995fc7
+inst bay_pmbay/c1/prod/1 ProdB origin 81,33 rot 0 sig 71f6170a8d
+inst bay_pmbay/c1/prod/1/b Beacon origin 81,33 rot 0 sig 04425194f5
+inst bay_pmbay/c1/prod/1/u Asm3 recipe=productivity-module origin 86,35 rot 3 sig 2ed5995fc7
+inst bay_pmbay/c1/prod/2 ProdB origin 81,29 rot 0 sig 44d476acdf
+inst bay_pmbay/c1/prod/2/b Beacon origin 81,29 rot 0 sig 04425194f5
+inst bay_pmbay/c1/prod/2/u Asm3 recipe=productivity-module origin 86,31 rot 3 sig 2ed5995fc7
+inst bay_pmbay/c1/prod/3 ProdB origin 81,25 rot 0 sig 12f4882238
+inst bay_pmbay/c1/prod/3/b Beacon origin 81,25 rot 0 sig 04425194f5
+inst bay_pmbay/c1/prod/3/u Asm3 recipe=productivity-module origin 86,27 rot 3 sig 2ed5995fc7
+inst bay_pmbay/c1/prod/4 ProdB origin 81,21 rot 0 sig 7c8754efdf
+inst bay_pmbay/c1/prod/4/b Beacon origin 81,21 rot 0 sig 04425194f5
+inst bay_pmbay/c1/prod/4/u Asm3 recipe=productivity-module origin 86,23 rot 3 sig 2ed5995fc7
+inst bay_pmbay/c1/rp RedPair origin 58,8 rot 0 sig 3ddcb46b63
+inst bay_pmbay/c1/rp/red2/0 RedB origin 70,30 rot 0 sig 1aac1748a4
+inst bay_pmbay/c1/rp/red2/0/b1 Beacon origin 70,30 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red2/0/b2 Beacon origin 70,33 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red2/0/b3 Beacon origin 70,36 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red2/0/c Asm3 recipe=copper-cable origin 75,34 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c1/rp/red2/0/r1 Asm3 recipe=advanced-circuit origin 75,30 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c1/rp/red2/0/r2 Asm3 recipe=advanced-circuit origin 75,38 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c1/rp/red2/1 RedB origin 70,19 rot 0 sig cbc0bac021
+inst bay_pmbay/c1/rp/red2/1/b1 Beacon origin 70,19 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red2/1/b2 Beacon origin 70,22 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red2/1/b3 Beacon origin 70,25 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red2/1/c Asm3 recipe=copper-cable origin 75,23 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c1/rp/red2/1/r1 Asm3 recipe=advanced-circuit origin 75,19 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c1/rp/red2/1/r2 Asm3 recipe=advanced-circuit origin 75,27 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c1/rp/red/0 RedB origin 58,30 rot 0 sig af05aa5ca6
+inst bay_pmbay/c1/rp/red/0/b1 Beacon origin 58,30 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red/0/b2 Beacon origin 58,33 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red/0/b3 Beacon origin 58,36 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red/0/c Asm3 recipe=copper-cable origin 63,34 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c1/rp/red/0/r1 Asm3 recipe=advanced-circuit origin 63,30 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c1/rp/red/0/r2 Asm3 recipe=advanced-circuit origin 63,38 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c1/rp/red/1 RedB origin 58,19 rot 0 sig 2c961fc032
+inst bay_pmbay/c1/rp/red/1/b1 Beacon origin 58,19 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red/1/b2 Beacon origin 58,22 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red/1/b3 Beacon origin 58,25 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red/1/c Asm3 recipe=copper-cable origin 63,23 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c1/rp/red/1/r1 Asm3 recipe=advanced-circuit origin 63,19 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c1/rp/red/1/r2 Asm3 recipe=advanced-circuit origin 63,27 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c1/rp/red/2 RedB origin 58,8 rot 0 sig f1dbd09e1d
+inst bay_pmbay/c1/rp/red/2/b1 Beacon origin 58,8 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red/2/b2 Beacon origin 58,11 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red/2/b3 Beacon origin 58,14 rot 0 sig 04425194f5
+inst bay_pmbay/c1/rp/red/2/c Asm3 recipe=copper-cable origin 63,12 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c1/rp/red/2/r1 Asm3 recipe=advanced-circuit origin 63,8 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c1/rp/red/2/r2 Asm3 recipe=advanced-circuit origin 63,16 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2 PMChain origin 8,72 rot 0 sig 1d5c833a18
+inst bay_pmbay/c2/cua/0 FurnB ore=copper-ore plate=copper-plate origin 8,103 rot 0 sig f2a610a921
+inst bay_pmbay/c2/cua/0/b Beacon origin 8,103 rot 0 sig 04425194f5
+inst bay_pmbay/c2/cua/0/f EFurn recipe=copper-plate origin 13,103 rot 0 sig 9f142ae886
+inst bay_pmbay/c2/cua/1 FurnB ore=copper-ore plate=copper-plate origin 8,100 rot 0 sig 53be6661ae
+inst bay_pmbay/c2/cua/1/b Beacon origin 8,100 rot 0 sig 04425194f5
+inst bay_pmbay/c2/cua/1/f EFurn recipe=copper-plate origin 13,100 rot 0 sig 9f142ae886
+inst bay_pmbay/c2/cua/2 FurnB ore=copper-ore plate=copper-plate origin 8,97 rot 0 sig 3497063356
+inst bay_pmbay/c2/cua/2/b Beacon origin 8,97 rot 0 sig 04425194f5
+inst bay_pmbay/c2/cua/2/f EFurn recipe=copper-plate origin 13,97 rot 0 sig 9f142ae886
+inst bay_pmbay/c2/cua/3 FurnB ore=copper-ore plate=copper-plate origin 8,94 rot 0 sig d671fe65a6
+inst bay_pmbay/c2/cua/3/b Beacon origin 8,94 rot 0 sig 04425194f5
+inst bay_pmbay/c2/cua/3/f EFurn recipe=copper-plate origin 13,94 rot 0 sig 9f142ae886
+inst bay_pmbay/c2/cua/4 FurnB ore=copper-ore plate=copper-plate origin 8,91 rot 0 sig fa7704ac39
+inst bay_pmbay/c2/cua/4/b Beacon origin 8,91 rot 0 sig 04425194f5
+inst bay_pmbay/c2/cua/4/f EFurn recipe=copper-plate origin 13,91 rot 0 sig 9f142ae886
+inst bay_pmbay/c2/cur/0 FurnB ore=copper-ore plate=copper-plate origin 48,103 rot 0 sig 01cbf14652
+inst bay_pmbay/c2/cur/0/b Beacon origin 48,103 rot 0 sig 04425194f5
+inst bay_pmbay/c2/cur/0/f EFurn recipe=copper-plate origin 53,103 rot 0 sig 9f142ae886
+inst bay_pmbay/c2/cur/1 FurnB ore=copper-ore plate=copper-plate origin 48,100 rot 0 sig 25cceabf9f
+inst bay_pmbay/c2/cur/1/b Beacon origin 48,100 rot 0 sig 04425194f5
+inst bay_pmbay/c2/cur/1/f EFurn recipe=copper-plate origin 53,100 rot 0 sig 9f142ae886
+inst bay_pmbay/c2/cur/2 FurnB ore=copper-ore plate=copper-plate origin 48,97 rot 0 sig 16de1e27d5
+inst bay_pmbay/c2/cur/2/b Beacon origin 48,97 rot 0 sig 04425194f5
+inst bay_pmbay/c2/cur/2/f EFurn recipe=copper-plate origin 53,97 rot 0 sig 9f142ae886
+inst bay_pmbay/c2/fea/0 FurnB ore=iron-ore plate=iron-plate origin 18,103 rot 0 sig b52b42a6cc
+inst bay_pmbay/c2/fea/0/b Beacon origin 18,103 rot 0 sig 04425194f5
+inst bay_pmbay/c2/fea/0/f EFurn recipe=iron-plate origin 23,103 rot 0 sig 9f142ae886
+inst bay_pmbay/c2/fea/1 FurnB ore=iron-ore plate=iron-plate origin 18,100 rot 0 sig 09ecc7ae23
+inst bay_pmbay/c2/fea/1/b Beacon origin 18,100 rot 0 sig 04425194f5
+inst bay_pmbay/c2/fea/1/f EFurn recipe=iron-plate origin 23,100 rot 0 sig 9f142ae886
+inst bay_pmbay/c2/fea/2 FurnB ore=iron-ore plate=iron-plate origin 18,97 rot 0 sig 61f3152996
+inst bay_pmbay/c2/fea/2/b Beacon origin 18,97 rot 0 sig 04425194f5
+inst bay_pmbay/c2/fea/2/f EFurn recipe=iron-plate origin 23,97 rot 0 sig 9f142ae886
+inst bay_pmbay/c2/fea/3 FurnB ore=iron-ore plate=iron-plate origin 18,94 rot 0 sig 224b0c0f77
+inst bay_pmbay/c2/fea/3/b Beacon origin 18,94 rot 0 sig 04425194f5
+inst bay_pmbay/c2/fea/3/f EFurn recipe=iron-plate origin 23,94 rot 0 sig 9f142ae886
+inst bay_pmbay/c2/ga/0 GreenB origin 28,99 rot 0 sig 6b3677b3d3
+inst bay_pmbay/c2/ga/0/b1 Beacon origin 28,99 rot 0 sig 04425194f5
+inst bay_pmbay/c2/ga/0/b2 Beacon origin 28,102 rot 0 sig 04425194f5
+inst bay_pmbay/c2/ga/0/c Asm3 recipe=copper-cable origin 33,99 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c2/ga/0/g Asm3 recipe=electronic-circuit origin 33,103 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2/ga/1 GreenB origin 28,92 rot 0 sig 118f7a7a69
+inst bay_pmbay/c2/ga/1/b1 Beacon origin 28,92 rot 0 sig 04425194f5
+inst bay_pmbay/c2/ga/1/b2 Beacon origin 28,95 rot 0 sig 04425194f5
+inst bay_pmbay/c2/ga/1/c Asm3 recipe=copper-cable origin 33,92 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c2/ga/1/g Asm3 recipe=electronic-circuit origin 33,96 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2/gb/0 GreenB origin 38,99 rot 0 sig 4c75cf5437
+inst bay_pmbay/c2/gb/0/b1 Beacon origin 38,99 rot 0 sig 04425194f5
+inst bay_pmbay/c2/gb/0/b2 Beacon origin 38,102 rot 0 sig 04425194f5
+inst bay_pmbay/c2/gb/0/c Asm3 recipe=copper-cable origin 43,99 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c2/gb/0/g Asm3 recipe=electronic-circuit origin 43,103 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2/pl PlasPair origin 58,114 rot 0 sig 318d72d88a
+inst bay_pmbay/c2/pl/p1 Plas2 origin 58,114 rot 0 sig 2bce4593c2
+inst bay_pmbay/c2/pl/p1/b1 Beacon origin 58,114 rot 0 sig 04425194f5
+inst bay_pmbay/c2/pl/p1/b2 Beacon origin 58,118 rot 0 sig 04425194f5
+inst bay_pmbay/c2/pl/p1/m1 Chem recipe=plastic-bar origin 63,116 rot 3 sig e8e4916671
+inst bay_pmbay/c2/pl/p1/m2 Chem recipe=plastic-bar origin 63,120 rot 3 sig e8e4916671
+inst bay_pmbay/c2/pl/p2 Plas2 origin 70,114 rot 0 sig 73a57d57da
+inst bay_pmbay/c2/pl/p2/b1 Beacon origin 70,114 rot 0 sig 04425194f5
+inst bay_pmbay/c2/pl/p2/b2 Beacon origin 70,118 rot 0 sig 04425194f5
+inst bay_pmbay/c2/pl/p2/m1 Chem recipe=plastic-bar origin 75,116 rot 3 sig e8e4916671
+inst bay_pmbay/c2/pl/p2/m2 Chem recipe=plastic-bar origin 75,120 rot 3 sig e8e4916671
+inst bay_pmbay/c2/prod/0 ProdB origin 81,102 rot 0 sig 2683d96b1f
+inst bay_pmbay/c2/prod/0/b Beacon origin 81,102 rot 0 sig 04425194f5
+inst bay_pmbay/c2/prod/0/u Asm3 recipe=productivity-module origin 86,104 rot 3 sig 2ed5995fc7
+inst bay_pmbay/c2/prod/1 ProdB origin 81,98 rot 0 sig ebaf6b01df
+inst bay_pmbay/c2/prod/1/b Beacon origin 81,98 rot 0 sig 04425194f5
+inst bay_pmbay/c2/prod/1/u Asm3 recipe=productivity-module origin 86,100 rot 3 sig 2ed5995fc7
+inst bay_pmbay/c2/prod/2 ProdB origin 81,94 rot 0 sig d1f91e1fd7
+inst bay_pmbay/c2/prod/2/b Beacon origin 81,94 rot 0 sig 04425194f5
+inst bay_pmbay/c2/prod/2/u Asm3 recipe=productivity-module origin 86,96 rot 3 sig 2ed5995fc7
+inst bay_pmbay/c2/prod/3 ProdB origin 81,90 rot 0 sig b60ea7f003
+inst bay_pmbay/c2/prod/3/b Beacon origin 81,90 rot 0 sig 04425194f5
+inst bay_pmbay/c2/prod/3/u Asm3 recipe=productivity-module origin 86,92 rot 3 sig 2ed5995fc7
+inst bay_pmbay/c2/prod/4 ProdB origin 81,86 rot 0 sig 52dc293d8e
+inst bay_pmbay/c2/prod/4/b Beacon origin 81,86 rot 0 sig 04425194f5
+inst bay_pmbay/c2/prod/4/u Asm3 recipe=productivity-module origin 86,88 rot 3 sig 2ed5995fc7
+inst bay_pmbay/c2/rp RedPair origin 58,73 rot 0 sig 0268026354
+inst bay_pmbay/c2/rp/red2/0 RedB origin 70,95 rot 0 sig 9fc6b244a6
+inst bay_pmbay/c2/rp/red2/0/b1 Beacon origin 70,95 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red2/0/b2 Beacon origin 70,98 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red2/0/b3 Beacon origin 70,101 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red2/0/c Asm3 recipe=copper-cable origin 75,99 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c2/rp/red2/0/r1 Asm3 recipe=advanced-circuit origin 75,95 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2/rp/red2/0/r2 Asm3 recipe=advanced-circuit origin 75,103 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2/rp/red2/1 RedB origin 70,84 rot 0 sig 28064ff2c1
+inst bay_pmbay/c2/rp/red2/1/b1 Beacon origin 70,84 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red2/1/b2 Beacon origin 70,87 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red2/1/b3 Beacon origin 70,90 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red2/1/c Asm3 recipe=copper-cable origin 75,88 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c2/rp/red2/1/r1 Asm3 recipe=advanced-circuit origin 75,84 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2/rp/red2/1/r2 Asm3 recipe=advanced-circuit origin 75,92 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2/rp/red/0 RedB origin 58,95 rot 0 sig 4f9c867aaf
+inst bay_pmbay/c2/rp/red/0/b1 Beacon origin 58,95 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red/0/b2 Beacon origin 58,98 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red/0/b3 Beacon origin 58,101 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red/0/c Asm3 recipe=copper-cable origin 63,99 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c2/rp/red/0/r1 Asm3 recipe=advanced-circuit origin 63,95 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2/rp/red/0/r2 Asm3 recipe=advanced-circuit origin 63,103 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2/rp/red/1 RedB origin 58,84 rot 0 sig 7c8a1a12db
+inst bay_pmbay/c2/rp/red/1/b1 Beacon origin 58,84 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red/1/b2 Beacon origin 58,87 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red/1/b3 Beacon origin 58,90 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red/1/c Asm3 recipe=copper-cable origin 63,88 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c2/rp/red/1/r1 Asm3 recipe=advanced-circuit origin 63,84 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2/rp/red/1/r2 Asm3 recipe=advanced-circuit origin 63,92 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2/rp/red/2 RedB origin 58,73 rot 0 sig fa02489fc6
+inst bay_pmbay/c2/rp/red/2/b1 Beacon origin 58,73 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red/2/b2 Beacon origin 58,76 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red/2/b3 Beacon origin 58,79 rot 0 sig 04425194f5
+inst bay_pmbay/c2/rp/red/2/c Asm3 recipe=copper-cable origin 63,77 rot 0 sig 2ed5995fc7
+inst bay_pmbay/c2/rp/red/2/r1 Asm3 recipe=advanced-circuit origin 63,73 rot 0 sig dfd7c18fbe
+inst bay_pmbay/c2/rp/red/2/r2 Asm3 recipe=advanced-circuit origin 63,81 rot 0 sig dfd7c18fbe
 cover power power pole=medium-electric-pole
 port bay_pmbay.f_gas_in at 93,96 dir W lane R items petroleum-gas
 port bay_pmbay.out at 93,40 dir E lane L items productivity-module
@@ -677,10 +677,10 @@ e power/p9 medium-electric-pole 18,26
 e power/p10 medium-electric-pole 64,26
 e power/p11 medium-electric-pole 76,26
 e power/p12 medium-electric-pole 69,27
-e power/p13 medium-electric-pole 36,28
-e power/p14 medium-electric-pole 45,28
-e power/p15 medium-electric-pole 78,28
-e power/p16 medium-electric-pole 12,29
+e power/p13 medium-electric-pole 78,28
+e power/p14 medium-electric-pole 12,29
+e power/p15 medium-electric-pole 36,29
+e power/p16 medium-electric-pole 41,29
 e power/p17 medium-electric-pole 16,30
 e power/p18 medium-electric-pole 26,30
 e power/p19 medium-electric-pole 32,31
@@ -701,52 +701,63 @@ e power/p33 medium-electric-pole 76,37
 e power/p34 medium-electric-pole 12,38
 e power/p35 medium-electric-pole 22,38
 e power/p36 medium-electric-pole 53,41
-e power/p37 medium-electric-pole 75,43
-e power/p38 medium-electric-pole 62,44
-e power/p39 medium-electric-pole 63,52
-e power/p40 medium-electric-pole 75,52
-e power/p41 medium-electric-pole 63,61
-e power/p42 medium-electric-pole 63,70
-e power/p43 medium-electric-pole 62,78
-e power/p44 medium-electric-pole 64,80
-e power/p45 medium-electric-pole 69,81
-e power/p46 medium-electric-pole 75,81
-e power/p47 medium-electric-pole 56,89
-e power/p48 medium-electric-pole 62,89
-e power/p49 medium-electric-pole 74,89
-e power/p50 medium-electric-pole 86,89
-e power/p51 medium-electric-pole 18,91
-e power/p52 medium-electric-pole 64,91
-e power/p53 medium-electric-pole 76,91
-e power/p54 medium-electric-pole 69,92
-e power/p55 medium-electric-pole 36,93
-e power/p56 medium-electric-pole 45,93
-e power/p57 medium-electric-pole 78,93
-e power/p58 medium-electric-pole 12,94
-e power/p59 medium-electric-pole 16,95
-e power/p60 medium-electric-pole 26,95
-e power/p61 medium-electric-pole 32,96
-e power/p62 medium-electric-pole 22,97
-e power/p63 medium-electric-pole 86,97
-e power/p64 medium-electric-pole 56,98
-e power/p65 medium-electric-pole 12,100
-e power/p66 medium-electric-pole 52,100
-e power/p67 medium-electric-pole 62,100
-e power/p68 medium-electric-pole 74,100
-e power/p69 medium-electric-pole 16,101
-e power/p70 medium-electric-pole 26,101
-e power/p71 medium-electric-pole 86,101
-e power/p72 medium-electric-pole 35,102
-e power/p73 medium-electric-pole 45,102
-e power/p74 medium-electric-pole 64,102
-e power/p75 medium-electric-pole 76,102
-e power/p76 medium-electric-pole 12,103
-e power/p77 medium-electric-pole 22,103
-e power/p78 medium-electric-pole 53,106
-e power/p79 medium-electric-pole 75,108
-e power/p80 medium-electric-pole 62,109
-e power/p81 medium-electric-pole 63,117
-e power/p82 medium-electric-pole 75,117
+e power/p37 medium-electric-pole 63,42
+e power/p38 medium-electric-pole 8,43
+e power/p39 medium-electric-pole 75,43
+e power/p40 medium-electric-pole 62,44
+e power/p41 medium-electric-pole 3,50
+e power/p42 medium-electric-pole 63,52
+e power/p43 medium-electric-pole 75,52
+e power/p44 medium-electric-pole 65,56
+e power/p45 medium-electric-pole 3,59
+e power/p46 medium-electric-pole 63,61
+e power/p47 medium-electric-pole 63,70
+e power/p48 medium-electric-pole 62,78
+e power/p49 medium-electric-pole 64,80
+e power/p50 medium-electric-pole 69,81
+e power/p51 medium-electric-pole 75,81
+e power/p52 medium-electric-pole 56,89
+e power/p53 medium-electric-pole 62,89
+e power/p54 medium-electric-pole 74,89
+e power/p55 medium-electric-pole 86,89
+e power/p56 medium-electric-pole 18,91
+e power/p57 medium-electric-pole 64,91
+e power/p58 medium-electric-pole 76,91
+e power/p59 medium-electric-pole 69,92
+e power/p60 medium-electric-pole 78,93
+e power/p61 medium-electric-pole 12,94
+e power/p62 medium-electric-pole 36,94
+e power/p63 medium-electric-pole 41,94
+e power/p64 medium-electric-pole 16,95
+e power/p65 medium-electric-pole 26,95
+e power/p66 medium-electric-pole 32,96
+e power/p67 medium-electric-pole 22,97
+e power/p68 medium-electric-pole 86,97
+e power/p69 medium-electric-pole 56,98
+e power/p70 medium-electric-pole 12,100
+e power/p71 medium-electric-pole 52,100
+e power/p72 medium-electric-pole 62,100
+e power/p73 medium-electric-pole 74,100
+e power/p74 medium-electric-pole 16,101
+e power/p75 medium-electric-pole 26,101
+e power/p76 medium-electric-pole 86,101
+e power/p77 medium-electric-pole 35,102
+e power/p78 medium-electric-pole 45,102
+e power/p79 medium-electric-pole 64,102
+e power/p80 medium-electric-pole 76,102
+e power/p81 medium-electric-pole 12,103
+e power/p82 medium-electric-pole 22,103
+e power/p83 medium-electric-pole 53,106
+e power/p84 medium-electric-pole 63,107
+e power/p85 medium-electric-pole 8,108
+e power/p86 medium-electric-pole 75,108
+e power/p87 medium-electric-pole 62,109
+e power/p88 medium-electric-pole 3,115
+e power/p89 medium-electric-pole 63,117
+e power/p90 medium-electric-pole 75,117
+e power/p91 medium-electric-pole 65,121
+e power/p92 medium-electric-pole 3,124
+e power/p93 medium-electric-pole 60,125
 e ~bay_pmbay/c1/coal_/b0 transport-belt 67,62 N net=bay_pmbay/c1/coal_
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b0 fast-transport-belt 28,42 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b1 fast-transport-belt 29,42 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
@@ -756,15 +767,9 @@ e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b4 transport-belt 31,43 E net=bay_pmbay/c1/
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b5 transport-belt 32,43 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b6 transport-belt 33,43 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b7 transport-belt 34,43 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
-e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b8 transport-belt 35,43 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
-e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b9 transport-belt 36,43 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
-e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b10 transport-belt 37,43 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
-e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b11 transport-belt 38,43 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
-e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b12 transport-belt 39,43 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
-e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b13 transport-belt 40,43 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
-e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b14 transport-belt 41,43 N net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
-e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b15 transport-belt 41,42 N net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
-e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b16 transport-belt 41,41 N net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
+e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b8 transport-belt 41,43 N net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
+e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b9 transport-belt 41,42 N net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
+e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/b10 transport-belt 41,41 N net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/lb0 fast-transport-belt 17,42 E net=bay_pmbay/c1/cu1
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/lb1 fast-transport-belt 18,42 E net=bay_pmbay/c1/cu1
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/lb2 fast-transport-belt 19,42 E net=bay_pmbay/c1/cu1
@@ -783,6 +788,8 @@ e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/rb2 fast-transport-belt 28,43 N net=bay_pmb
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/ru0 fast-underground-belt 27,41 S net=bay_pmbay/c1/fe1 ug=in
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/ru1 fast-underground-belt 27,43 S net=bay_pmbay/c1/fe1 ug=out
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/s0 fast-splitter 30,43 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1
+e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/u0 underground-belt 35,43 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1 ug=in
+e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/u1 underground-belt 40,43 E net=bay_pmbay/c1/cu1|bay_pmbay/c1/fe1 ug=out
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/z0 transport-belt 16,42 E net=bay_pmbay/c1/cu1
 e ~bay_pmbay/c1/cu1|bay_pmbay/c1/fe1/z1 transport-belt 28,45 N net=bay_pmbay/c1/fe1
 e ~bay_pmbay/c1/cu5/b0 transport-belt 57,45 E net=bay_pmbay/c1/cu5
@@ -841,7 +848,7 @@ e ~bay_pmbay/c1/cua/1/o/i0 inserter 12,37 W net=bay_pmbay/c1/cua/1/o
 e ~bay_pmbay/c1/cua/1/p/b0 fast-transport-belt 17,35 S net=bay_pmbay/c1/cua/1/p
 e ~bay_pmbay/c1/cua/1/p/b1 fast-transport-belt 17,36 S net=bay_pmbay/c1/cua/1/p
 e ~bay_pmbay/c1/cua/1/p/b2 fast-transport-belt 17,37 S net=bay_pmbay/c1/cua/1/p
-e ~bay_pmbay/c1/cua/1/p/i0 fast-inserter 16,35 W net=bay_pmbay/c1/cua/1/p
+e ~bay_pmbay/c1/cua/1/p/i0 inserter 16,35 W net=bay_pmbay/c1/cua/1/p
 e ~bay_pmbay/c1/cua/2/o/b0 transport-belt 11,34 N net=bay_pmbay/c1/cua/2/o
 e ~bay_pmbay/c1/cua/2/o/b1 transport-belt 11,33 N net=bay_pmbay/c1/cua/2/o
 e ~bay_pmbay/c1/cua/2/o/b2 transport-belt 11,32 N net=bay_pmbay/c1/cua/2/o
@@ -849,7 +856,7 @@ e ~bay_pmbay/c1/cua/2/o/i0 inserter 12,34 W net=bay_pmbay/c1/cua/2/o
 e ~bay_pmbay/c1/cua/2/p/b0 transport-belt 17,32 S net=bay_pmbay/c1/cua/2/p
 e ~bay_pmbay/c1/cua/2/p/b1 transport-belt 17,33 S net=bay_pmbay/c1/cua/2/p
 e ~bay_pmbay/c1/cua/2/p/b2 transport-belt 17,34 S net=bay_pmbay/c1/cua/2/p
-e ~bay_pmbay/c1/cua/2/p/i0 fast-inserter 16,32 W net=bay_pmbay/c1/cua/2/p
+e ~bay_pmbay/c1/cua/2/p/i0 inserter 16,32 W net=bay_pmbay/c1/cua/2/p
 e ~bay_pmbay/c1/cua/3/o/b0 transport-belt 11,31 N net=bay_pmbay/c1/cua/3/o
 e ~bay_pmbay/c1/cua/3/o/b1 transport-belt 11,30 N net=bay_pmbay/c1/cua/3/o
 e ~bay_pmbay/c1/cua/3/o/b2 transport-belt 11,29 N net=bay_pmbay/c1/cua/3/o
@@ -881,7 +888,7 @@ e ~bay_pmbay/c1/cur/1/o/i0 inserter 52,37 W net=bay_pmbay/c1/cur/1/o
 e ~bay_pmbay/c1/cur/1/p/b0 transport-belt 57,35 S net=bay_pmbay/c1/cur/1/p
 e ~bay_pmbay/c1/cur/1/p/b1 transport-belt 57,36 S net=bay_pmbay/c1/cur/1/p
 e ~bay_pmbay/c1/cur/1/p/b2 transport-belt 57,37 S net=bay_pmbay/c1/cur/1/p
-e ~bay_pmbay/c1/cur/1/p/i0 fast-inserter 56,35 W net=bay_pmbay/c1/cur/1/p
+e ~bay_pmbay/c1/cur/1/p/i0 inserter 56,35 W net=bay_pmbay/c1/cur/1/p
 e ~bay_pmbay/c1/cur/2/o/b0 transport-belt 51,34 N net=bay_pmbay/c1/cur/2/o
 e ~bay_pmbay/c1/cur/2/o/b1 transport-belt 51,33 N net=bay_pmbay/c1/cur/2/o
 e ~bay_pmbay/c1/cur/2/o/b2 transport-belt 51,32 N net=bay_pmbay/c1/cur/2/o
@@ -923,7 +930,7 @@ e ~bay_pmbay/c1/fea/1/o/i0 inserter 22,37 W net=bay_pmbay/c1/fea/1/o
 e ~bay_pmbay/c1/fea/1/p/b0 transport-belt 27,35 S net=bay_pmbay/c1/fea/1/p
 e ~bay_pmbay/c1/fea/1/p/b1 transport-belt 27,36 S net=bay_pmbay/c1/fea/1/p
 e ~bay_pmbay/c1/fea/1/p/b2 transport-belt 27,37 S net=bay_pmbay/c1/fea/1/p
-e ~bay_pmbay/c1/fea/1/p/i0 fast-inserter 26,35 W net=bay_pmbay/c1/fea/1/p
+e ~bay_pmbay/c1/fea/1/p/i0 inserter 26,35 W net=bay_pmbay/c1/fea/1/p
 e ~bay_pmbay/c1/fea/2/o/b0 transport-belt 21,34 N net=bay_pmbay/c1/fea/2/o
 e ~bay_pmbay/c1/fea/2/o/b1 transport-belt 21,33 N net=bay_pmbay/c1/fea/2/o
 e ~bay_pmbay/c1/fea/2/o/b2 transport-belt 21,32 N net=bay_pmbay/c1/fea/2/o
@@ -931,7 +938,7 @@ e ~bay_pmbay/c1/fea/2/o/i0 inserter 22,34 W net=bay_pmbay/c1/fea/2/o
 e ~bay_pmbay/c1/fea/2/p/b0 transport-belt 27,32 S net=bay_pmbay/c1/fea/2/p
 e ~bay_pmbay/c1/fea/2/p/b1 transport-belt 27,33 S net=bay_pmbay/c1/fea/2/p
 e ~bay_pmbay/c1/fea/2/p/b2 transport-belt 27,34 S net=bay_pmbay/c1/fea/2/p
-e ~bay_pmbay/c1/fea/2/p/i0 fast-inserter 26,32 W net=bay_pmbay/c1/fea/2/p
+e ~bay_pmbay/c1/fea/2/p/i0 inserter 26,32 W net=bay_pmbay/c1/fea/2/p
 e ~bay_pmbay/c1/fea/3/o/b0 transport-belt 21,31 N net=bay_pmbay/c1/fea/3/o
 e ~bay_pmbay/c1/fea/3/o/b1 transport-belt 21,30 N net=bay_pmbay/c1/fea/3/o
 e ~bay_pmbay/c1/fea/3/o/b2 transport-belt 21,29 N net=bay_pmbay/c1/fea/3/o
@@ -957,7 +964,8 @@ e ~bay_pmbay/c1/ga/0/o/b3 transport-belt 37,37 S net=bay_pmbay/c1/ga/0/o
 e ~bay_pmbay/c1/ga/0/o/b4 fast-transport-belt 37,38 S net=bay_pmbay/c1/ga/0/o
 e ~bay_pmbay/c1/ga/0/o/b5 fast-transport-belt 37,39 S net=bay_pmbay/c1/ga/0/o
 e ~bay_pmbay/c1/ga/0/o/b6 fast-transport-belt 37,40 S net=bay_pmbay/c1/ga/0/o
-e ~bay_pmbay/c1/ga/0/o/i0 bulk-inserter 36,38 W net=bay_pmbay/c1/ga/0/o
+e ~bay_pmbay/c1/ga/0/o/i0 fast-inserter 36,38 W net=bay_pmbay/c1/ga/0/o
+e ~bay_pmbay/c1/ga/0/o/i1 fast-inserter 36,39 W net=bay_pmbay/c1/ga/0/o
 e ~bay_pmbay/c1/ga/1/cu|bay_pmbay/c1/ga/1/fe/b0 transport-belt 31,33 N net=bay_pmbay/c1/ga/1/cu|bay_pmbay/c1/ga/1/fe
 e ~bay_pmbay/c1/ga/1/cu|bay_pmbay/c1/ga/1/fe/b1 transport-belt 31,32 N net=bay_pmbay/c1/ga/1/cu|bay_pmbay/c1/ga/1/fe
 e ~bay_pmbay/c1/ga/1/cu|bay_pmbay/c1/ga/1/fe/b2 transport-belt 31,31 N net=bay_pmbay/c1/ga/1/cu|bay_pmbay/c1/ga/1/fe
@@ -975,7 +983,8 @@ e ~bay_pmbay/c1/ga/1/o/b3 transport-belt 37,30 S net=bay_pmbay/c1/ga/1/o
 e ~bay_pmbay/c1/ga/1/o/b4 transport-belt 37,31 S net=bay_pmbay/c1/ga/1/o
 e ~bay_pmbay/c1/ga/1/o/b5 transport-belt 37,32 S net=bay_pmbay/c1/ga/1/o
 e ~bay_pmbay/c1/ga/1/o/b6 transport-belt 37,33 S net=bay_pmbay/c1/ga/1/o
-e ~bay_pmbay/c1/ga/1/o/i0 bulk-inserter 36,31 W net=bay_pmbay/c1/ga/1/o
+e ~bay_pmbay/c1/ga/1/o/i0 fast-inserter 36,31 W net=bay_pmbay/c1/ga/1/o
+e ~bay_pmbay/c1/ga/1/o/i1 fast-inserter 36,32 W net=bay_pmbay/c1/ga/1/o
 e ~bay_pmbay/c1/gas/p0 pipe 61,62 net=bay_pmbay/c1/gas
 e ~bay_pmbay/c1/gb/0/cu|bay_pmbay/c1/gb/0/fe/b0 transport-belt 41,40 N net=bay_pmbay/c1/gb/0/cu|bay_pmbay/c1/gb/0/fe
 e ~bay_pmbay/c1/gb/0/cu|bay_pmbay/c1/gb/0/fe/b1 transport-belt 41,39 N net=bay_pmbay/c1/gb/0/cu|bay_pmbay/c1/gb/0/fe
@@ -1000,101 +1009,133 @@ e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/b1 fast-transport-belt 57,42 E net=b
 e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb0 fast-transport-belt 37,42 E net=bay_pmbay/c1/green1
 e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb1 fast-transport-belt 38,42 E net=bay_pmbay/c1/green1
 e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb2 fast-transport-belt 39,42 E net=bay_pmbay/c1/green1
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb3 fast-transport-belt 52,42 E net=bay_pmbay/c1/green1
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb4 fast-transport-belt 53,42 E net=bay_pmbay/c1/green1
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb5 fast-transport-belt 54,42 E net=bay_pmbay/c1/green1
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb6 fast-transport-belt 55,42 E net=bay_pmbay/c1/green1
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb7 fast-transport-belt 37,41 S net=bay_pmbay/c1/green1
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb3 fast-transport-belt 46,42 E net=bay_pmbay/c1/green1
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb4 fast-transport-belt 47,42 E net=bay_pmbay/c1/green1
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb5 fast-transport-belt 48,42 E net=bay_pmbay/c1/green1
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb6 fast-transport-belt 49,42 E net=bay_pmbay/c1/green1
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb7 fast-transport-belt 50,42 E net=bay_pmbay/c1/green1
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb8 fast-transport-belt 51,42 E net=bay_pmbay/c1/green1
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb9 fast-transport-belt 52,42 E net=bay_pmbay/c1/green1
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb10 fast-transport-belt 53,42 E net=bay_pmbay/c1/green1
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb11 fast-transport-belt 54,42 E net=bay_pmbay/c1/green1
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb12 fast-transport-belt 55,42 E net=bay_pmbay/c1/green1
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lb13 fast-transport-belt 37,41 S net=bay_pmbay/c1/green1
 e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lu0 fast-underground-belt 40,42 E net=bay_pmbay/c1/green1 ug=in
 e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lu1 fast-underground-belt 45,42 E net=bay_pmbay/c1/green1 ug=out
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lu2 fast-underground-belt 46,42 E net=bay_pmbay/c1/green1 ug=in
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/lu3 fast-underground-belt 51,42 E net=bay_pmbay/c1/green1 ug=out
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb0 fast-transport-belt 69,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb1 fast-transport-belt 68,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb2 fast-transport-belt 67,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb3 fast-transport-belt 66,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb4 fast-transport-belt 65,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb5 fast-transport-belt 64,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb6 fast-transport-belt 63,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb7 fast-transport-belt 62,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb8 fast-transport-belt 61,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb9 fast-transport-belt 60,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb10 fast-transport-belt 59,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb11 fast-transport-belt 58,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb12 fast-transport-belt 57,48 S net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb13 fast-transport-belt 57,49 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb14 fast-transport-belt 56,49 N net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb15 fast-transport-belt 81,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb16 fast-transport-belt 80,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb17 fast-transport-belt 79,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb18 fast-transport-belt 78,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb19 fast-transport-belt 77,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb20 fast-transport-belt 70,48 W net=bay_pmbay/c1/plastic
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/ru0 fast-underground-belt 56,48 N net=bay_pmbay/c1/plastic ug=in
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/ru1 fast-underground-belt 56,43 N net=bay_pmbay/c1/plastic ug=out
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/ru2 fast-underground-belt 76,48 W net=bay_pmbay/c1/plastic ug=in
-e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/ru3 fast-underground-belt 71,48 W net=bay_pmbay/c1/plastic ug=out
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb0 fast-transport-belt 69,48 N net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb1 fast-transport-belt 69,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb2 fast-transport-belt 68,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb3 fast-transport-belt 67,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb4 fast-transport-belt 66,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb5 fast-transport-belt 65,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb6 fast-transport-belt 64,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb7 fast-transport-belt 63,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb8 fast-transport-belt 62,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb9 fast-transport-belt 61,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb10 fast-transport-belt 60,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb11 fast-transport-belt 59,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb12 fast-transport-belt 58,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb13 fast-transport-belt 57,47 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb14 fast-transport-belt 56,47 N net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb15 fast-transport-belt 56,46 N net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb16 fast-transport-belt 56,45 N net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb17 fast-transport-belt 56,44 N net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb18 fast-transport-belt 56,43 N net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb19 transport-belt 81,48 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb20 transport-belt 80,48 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb21 transport-belt 79,48 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb22 transport-belt 78,48 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb23 transport-belt 77,48 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb24 transport-belt 76,48 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb25 transport-belt 75,48 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb26 transport-belt 74,48 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb27 transport-belt 73,48 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb28 transport-belt 72,48 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb29 transport-belt 71,48 W net=bay_pmbay/c1/plastic
+e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/rb30 transport-belt 70,48 W net=bay_pmbay/c1/plastic
 e ~bay_pmbay/c1/green1|bay_pmbay/c1/plastic/z0 transport-belt 36,42 E net=bay_pmbay/c1/green1
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b0 transport-belt 75,47 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b1 transport-belt 75,46 E net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b2 transport-belt 76,46 E net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b3 transport-belt 77,46 E net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b4 transport-belt 78,46 E net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b5 transport-belt 79,46 E net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b6 transport-belt 80,46 E net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b7 transport-belt 81,46 E net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b8 transport-belt 82,46 E net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b9 transport-belt 83,46 E net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b10 transport-belt 84,46 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b11 transport-belt 84,45 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b12 transport-belt 84,44 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b13 transport-belt 84,43 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b14 transport-belt 84,42 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b15 transport-belt 84,41 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb0 transport-belt 47,41 S net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb1 transport-belt 47,42 S net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb2 transport-belt 47,43 S net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb3 transport-belt 47,44 S net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb4 transport-belt 47,45 S net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb5 transport-belt 47,46 S net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb6 transport-belt 47,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb7 transport-belt 48,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb8 transport-belt 49,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb9 transport-belt 50,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb10 transport-belt 51,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb11 transport-belt 52,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb12 transport-belt 53,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb13 transport-belt 54,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb14 transport-belt 55,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb15 transport-belt 56,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb16 transport-belt 57,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb17 transport-belt 58,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb18 transport-belt 59,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb19 transport-belt 60,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb20 transport-belt 61,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb21 transport-belt 62,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb22 transport-belt 63,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb23 transport-belt 64,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb24 transport-belt 65,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb25 transport-belt 66,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb26 transport-belt 67,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb27 transport-belt 68,47 E net=bay_pmbay/c1/green2
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lu0 underground-belt 69,47 E net=bay_pmbay/c1/green2 ug=in
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lu1 underground-belt 74,47 E net=bay_pmbay/c1/green2 ug=out
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b0 transport-belt 84,45 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b1 transport-belt 84,44 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b2 transport-belt 84,43 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b3 transport-belt 84,42 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/b4 transport-belt 84,41 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb0 transport-belt 47,47 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb1 transport-belt 47,48 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb2 transport-belt 47,49 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb3 transport-belt 47,50 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb4 transport-belt 47,51 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb5 transport-belt 47,52 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb6 transport-belt 47,53 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb7 transport-belt 47,54 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb8 transport-belt 47,55 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb9 transport-belt 47,56 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb10 transport-belt 47,57 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb11 transport-belt 47,58 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb12 transport-belt 47,59 S net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb13 transport-belt 47,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb14 transport-belt 48,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb15 transport-belt 49,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb16 transport-belt 50,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb17 transport-belt 51,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb18 transport-belt 52,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb19 transport-belt 53,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb20 transport-belt 54,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb21 transport-belt 55,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb22 transport-belt 56,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb23 transport-belt 57,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb24 transport-belt 58,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb25 transport-belt 71,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb26 transport-belt 72,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb27 transport-belt 73,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb28 transport-belt 74,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb29 transport-belt 75,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb30 transport-belt 76,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb31 transport-belt 77,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb32 transport-belt 78,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb33 transport-belt 79,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb34 transport-belt 80,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb35 transport-belt 81,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb36 transport-belt 82,60 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb37 transport-belt 83,60 N net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb38 transport-belt 83,59 N net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb39 transport-belt 83,58 N net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb40 transport-belt 83,57 N net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb41 transport-belt 83,56 N net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb42 transport-belt 83,55 N net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb43 transport-belt 83,54 N net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb44 transport-belt 83,53 N net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb45 transport-belt 83,52 N net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lb46 transport-belt 83,45 E net=bay_pmbay/c1/green2
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lu0 underground-belt 47,41 S net=bay_pmbay/c1/green2 ug=in
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lu1 underground-belt 47,46 S net=bay_pmbay/c1/green2 ug=out
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lu2 underground-belt 59,60 E net=bay_pmbay/c1/green2 ug=in
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lu3 underground-belt 64,60 E net=bay_pmbay/c1/green2 ug=out
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lu4 underground-belt 65,60 E net=bay_pmbay/c1/green2 ug=in
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lu5 underground-belt 70,60 E net=bay_pmbay/c1/green2 ug=out
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lu6 underground-belt 83,51 N net=bay_pmbay/c1/green2 ug=in
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/lu7 underground-belt 83,46 N net=bay_pmbay/c1/green2 ug=out
 e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb0 transport-belt 70,47 E net=bay_pmbay/c1/redc
 e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb1 transport-belt 71,47 E net=bay_pmbay/c1/redc
 e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb2 transport-belt 72,47 E net=bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb3 transport-belt 73,47 S net=bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb4 transport-belt 73,48 E net=bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb5 transport-belt 74,48 E net=bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb6 transport-belt 86,43 N net=bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb7 transport-belt 86,42 W net=bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb8 transport-belt 85,42 W net=bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/ru0 underground-belt 81,43 E net=bay_pmbay/c1/redc ug=in
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/ru1 underground-belt 85,43 E net=bay_pmbay/c1/redc ug=out
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/z0 transport-belt 75,48 N net=bay_pmbay/c1/green2|bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/z1 transport-belt 73,46 S net=bay_pmbay/c1/redc
-e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/z2 transport-belt 87,42 W net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb3 transport-belt 73,47 E net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb4 transport-belt 74,47 E net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb5 transport-belt 75,47 E net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb6 transport-belt 76,47 E net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb7 transport-belt 77,47 E net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb8 transport-belt 78,47 E net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb9 transport-belt 79,47 E net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb10 transport-belt 80,47 E net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb11 transport-belt 81,47 E net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb12 transport-belt 82,47 E net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb13 transport-belt 83,47 E net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb14 transport-belt 84,47 E net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb15 transport-belt 85,47 N net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb16 transport-belt 85,46 N net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb17 transport-belt 85,45 W net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb18 transport-belt 81,43 S net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb19 transport-belt 81,44 S net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb20 transport-belt 81,45 S net=bay_pmbay/c1/redc
+e ~bay_pmbay/c1/green2|bay_pmbay/c1/redc/rb21 transport-belt 81,46 S net=bay_pmbay/c1/redc
 e ~bay_pmbay/c1/out/b0 transport-belt 91,20 N net=bay_pmbay/c1/out
 e ~bay_pmbay/c1/out/b1 transport-belt 91,19 N net=bay_pmbay/c1/out
 e ~bay_pmbay/c1/out/b2 transport-belt 91,18 N net=bay_pmbay/c1/out
@@ -1111,9 +1152,9 @@ e ~bay_pmbay/c1/out/b12 transport-belt 91,8 N net=bay_pmbay/c1/out
 e ~bay_pmbay/c1/out/b13 transport-belt 91,7 N net=bay_pmbay/c1/out
 e ~bay_pmbay/c1/pl/coal_/b0 transport-belt 67,61 N net=bay_pmbay/c1/pl/coal_
 e ~bay_pmbay/c1/pl/coal_/b1 transport-belt 67,60 N net=bay_pmbay/c1/pl/coal_
-e ~bay_pmbay/c1/pl/coal_/b2 transport-belt 67,58 N net=bay_pmbay/c1/pl/coal_
-e ~bay_pmbay/c1/pl/coal_/b3 transport-belt 67,57 N net=bay_pmbay/c1/pl/coal_
-e ~bay_pmbay/c1/pl/coal_/b4 transport-belt 68,58 E net=bay_pmbay/c1/pl/coal_
+e ~bay_pmbay/c1/pl/coal_/b2 transport-belt 67,59 N net=bay_pmbay/c1/pl/coal_
+e ~bay_pmbay/c1/pl/coal_/b3 transport-belt 67,58 N net=bay_pmbay/c1/pl/coal_
+e ~bay_pmbay/c1/pl/coal_/b4 transport-belt 67,57 N net=bay_pmbay/c1/pl/coal_
 e ~bay_pmbay/c1/pl/coal_/b5 transport-belt 69,58 E net=bay_pmbay/c1/pl/coal_
 e ~bay_pmbay/c1/pl/coal_/b6 transport-belt 70,58 E net=bay_pmbay/c1/pl/coal_
 e ~bay_pmbay/c1/pl/coal_/b7 transport-belt 71,58 E net=bay_pmbay/c1/pl/coal_
@@ -1126,7 +1167,7 @@ e ~bay_pmbay/c1/pl/coal_/b13 transport-belt 77,58 E net=bay_pmbay/c1/pl/coal_
 e ~bay_pmbay/c1/pl/coal_/b14 transport-belt 78,58 E net=bay_pmbay/c1/pl/coal_
 e ~bay_pmbay/c1/pl/coal_/b15 transport-belt 79,58 N net=bay_pmbay/c1/pl/coal_
 e ~bay_pmbay/c1/pl/coal_/b16 transport-belt 79,57 N net=bay_pmbay/c1/pl/coal_
-e ~bay_pmbay/c1/pl/coal_/s0 splitter 68,59 N net=bay_pmbay/c1/pl/coal_
+e ~bay_pmbay/c1/pl/coal_/i0 inserter 68,58 W net=bay_pmbay/c1/pl/coal_
 e ~bay_pmbay/c1/pl/gas/g0 pipe-to-ground 72,57 E net=bay_pmbay/c1/pl/gas
 e ~bay_pmbay/c1/pl/gas/g1 pipe-to-ground 62,57 W net=bay_pmbay/c1/pl/gas
 e ~bay_pmbay/c1/pl/gas/p0 pipe 61,57 net=bay_pmbay/c1/pl/gas
@@ -1187,26 +1228,26 @@ e ~bay_pmbay/c1/pl/p2/p/b9 transport-belt 80,51 W net=bay_pmbay/c1/pl/p2/p
 e ~bay_pmbay/c1/pl/p2/p/li0 fast-inserter 78,51 W net=bay_pmbay/c1/pl/p2/p
 e ~bay_pmbay/c1/pl/p2/p/li1 long-handed-inserter 78,53 W net=bay_pmbay/c1/pl/p2/p
 e ~bay_pmbay/c1/pl/p2/p/li2 long-handed-inserter 78,54 W net=bay_pmbay/c1/pl/p2/p
-e ~bay_pmbay/c1/pl/plastic_a_/b0 transport-belt 68,57 E net=bay_pmbay/c1/pl/plastic_a_
-e ~bay_pmbay/c1/pl/plastic_a_/b1 transport-belt 69,57 N net=bay_pmbay/c1/pl/plastic_a_
-e ~bay_pmbay/c1/pl/plastic_a_/b2 transport-belt 69,56 N net=bay_pmbay/c1/pl/plastic_a_
-e ~bay_pmbay/c1/pl/plastic_a_/b3 transport-belt 69,55 N net=bay_pmbay/c1/pl/plastic_a_
-e ~bay_pmbay/c1/pl/plastic_a_/b4 transport-belt 69,54 N net=bay_pmbay/c1/pl/plastic_a_
-e ~bay_pmbay/c1/pl/plastic_a_/b5 transport-belt 69,53 N net=bay_pmbay/c1/pl/plastic_a_
-e ~bay_pmbay/c1/pl/plastic_a_/b6 transport-belt 69,52 N net=bay_pmbay/c1/pl/plastic_a_
-e ~bay_pmbay/c1/pl/plastic_a_/b7 transport-belt 69,51 N net=bay_pmbay/c1/pl/plastic_a_
-e ~bay_pmbay/c1/pl/plastic_a_/b8 transport-belt 69,50 N net=bay_pmbay/c1/pl/plastic_a_
-e ~bay_pmbay/c1/pl/plastic_a_/b9 transport-belt 69,49 N net=bay_pmbay/c1/pl/plastic_a_
-e ~bay_pmbay/c1/pl/plastic_b_/b0 fast-transport-belt 80,57 E net=bay_pmbay/c1/pl/plastic_b_
-e ~bay_pmbay/c1/pl/plastic_b_/b1 fast-transport-belt 81,57 N net=bay_pmbay/c1/pl/plastic_b_
-e ~bay_pmbay/c1/pl/plastic_b_/b2 fast-transport-belt 81,56 N net=bay_pmbay/c1/pl/plastic_b_
-e ~bay_pmbay/c1/pl/plastic_b_/b3 fast-transport-belt 81,55 N net=bay_pmbay/c1/pl/plastic_b_
-e ~bay_pmbay/c1/pl/plastic_b_/b4 fast-transport-belt 81,54 N net=bay_pmbay/c1/pl/plastic_b_
-e ~bay_pmbay/c1/pl/plastic_b_/b5 fast-transport-belt 81,53 N net=bay_pmbay/c1/pl/plastic_b_
-e ~bay_pmbay/c1/pl/plastic_b_/b6 fast-transport-belt 81,52 N net=bay_pmbay/c1/pl/plastic_b_
-e ~bay_pmbay/c1/pl/plastic_b_/b7 fast-transport-belt 81,51 N net=bay_pmbay/c1/pl/plastic_b_
-e ~bay_pmbay/c1/pl/plastic_b_/b8 fast-transport-belt 81,50 N net=bay_pmbay/c1/pl/plastic_b_
-e ~bay_pmbay/c1/pl/plastic_b_/b9 fast-transport-belt 81,49 N net=bay_pmbay/c1/pl/plastic_b_
+e ~bay_pmbay/c1/pl/plastic_a_/b0 fast-transport-belt 68,57 E net=bay_pmbay/c1/pl/plastic_a_
+e ~bay_pmbay/c1/pl/plastic_a_/b1 fast-transport-belt 69,57 N net=bay_pmbay/c1/pl/plastic_a_
+e ~bay_pmbay/c1/pl/plastic_a_/b2 fast-transport-belt 69,56 N net=bay_pmbay/c1/pl/plastic_a_
+e ~bay_pmbay/c1/pl/plastic_a_/b3 fast-transport-belt 69,55 N net=bay_pmbay/c1/pl/plastic_a_
+e ~bay_pmbay/c1/pl/plastic_a_/b4 fast-transport-belt 69,54 N net=bay_pmbay/c1/pl/plastic_a_
+e ~bay_pmbay/c1/pl/plastic_a_/b5 fast-transport-belt 69,53 N net=bay_pmbay/c1/pl/plastic_a_
+e ~bay_pmbay/c1/pl/plastic_a_/b6 fast-transport-belt 69,52 N net=bay_pmbay/c1/pl/plastic_a_
+e ~bay_pmbay/c1/pl/plastic_a_/b7 fast-transport-belt 69,51 N net=bay_pmbay/c1/pl/plastic_a_
+e ~bay_pmbay/c1/pl/plastic_a_/b8 fast-transport-belt 69,50 N net=bay_pmbay/c1/pl/plastic_a_
+e ~bay_pmbay/c1/pl/plastic_a_/b9 fast-transport-belt 69,49 N net=bay_pmbay/c1/pl/plastic_a_
+e ~bay_pmbay/c1/pl/plastic_b_/b0 transport-belt 80,57 E net=bay_pmbay/c1/pl/plastic_b_
+e ~bay_pmbay/c1/pl/plastic_b_/b1 transport-belt 81,57 N net=bay_pmbay/c1/pl/plastic_b_
+e ~bay_pmbay/c1/pl/plastic_b_/b2 transport-belt 81,56 N net=bay_pmbay/c1/pl/plastic_b_
+e ~bay_pmbay/c1/pl/plastic_b_/b3 transport-belt 81,55 N net=bay_pmbay/c1/pl/plastic_b_
+e ~bay_pmbay/c1/pl/plastic_b_/b4 transport-belt 81,54 N net=bay_pmbay/c1/pl/plastic_b_
+e ~bay_pmbay/c1/pl/plastic_b_/b5 transport-belt 81,53 N net=bay_pmbay/c1/pl/plastic_b_
+e ~bay_pmbay/c1/pl/plastic_b_/b6 transport-belt 81,52 N net=bay_pmbay/c1/pl/plastic_b_
+e ~bay_pmbay/c1/pl/plastic_b_/b7 transport-belt 81,51 N net=bay_pmbay/c1/pl/plastic_b_
+e ~bay_pmbay/c1/pl/plastic_b_/b8 transport-belt 81,50 N net=bay_pmbay/c1/pl/plastic_b_
+e ~bay_pmbay/c1/pl/plastic_b_/b9 transport-belt 81,49 N net=bay_pmbay/c1/pl/plastic_b_
 e ~bay_pmbay/c1/prod/0/g|bay_pmbay/c1/prod/0/r/b0 transport-belt 84,40 N net=bay_pmbay/c1/prod/0/g|bay_pmbay/c1/prod/0/r
 e ~bay_pmbay/c1/prod/0/g|bay_pmbay/c1/prod/0/r/b1 transport-belt 84,39 N net=bay_pmbay/c1/prod/0/g|bay_pmbay/c1/prod/0/r
 e ~bay_pmbay/c1/prod/0/g|bay_pmbay/c1/prod/0/r/b2 transport-belt 84,38 N net=bay_pmbay/c1/prod/0/g|bay_pmbay/c1/prod/0/r
@@ -1264,24 +1305,24 @@ e ~bay_pmbay/c1/rp/cu/b3 transport-belt 61,45 E net=bay_pmbay/c1/rp/cu
 e ~bay_pmbay/c1/rp/cu/b4 transport-belt 62,45 E net=bay_pmbay/c1/rp/cu
 e ~bay_pmbay/c1/rp/cu/b5 transport-belt 63,45 E net=bay_pmbay/c1/rp/cu
 e ~bay_pmbay/c1/rp/cu/b6 transport-belt 64,45 E net=bay_pmbay/c1/rp/cu
-e ~bay_pmbay/c1/rp/cu/b7 transport-belt 66,45 E net=bay_pmbay/c1/rp/cu
-e ~bay_pmbay/c1/rp/cu/b8 transport-belt 67,45 N net=bay_pmbay/c1/rp/cu
-e ~bay_pmbay/c1/rp/cu/b9 transport-belt 72,44 E net=bay_pmbay/c1/rp/cu
-e ~bay_pmbay/c1/rp/cu/b10 transport-belt 73,44 E net=bay_pmbay/c1/rp/cu
-e ~bay_pmbay/c1/rp/cu/b11 transport-belt 74,44 E net=bay_pmbay/c1/rp/cu
-e ~bay_pmbay/c1/rp/cu/b12 transport-belt 75,44 E net=bay_pmbay/c1/rp/cu
-e ~bay_pmbay/c1/rp/cu/b13 transport-belt 76,44 E net=bay_pmbay/c1/rp/cu
-e ~bay_pmbay/c1/rp/cu/b14 transport-belt 77,44 E net=bay_pmbay/c1/rp/cu
-e ~bay_pmbay/c1/rp/cu/b15 transport-belt 78,44 E net=bay_pmbay/c1/rp/cu
+e ~bay_pmbay/c1/rp/cu/b7 transport-belt 71,45 E net=bay_pmbay/c1/rp/cu
+e ~bay_pmbay/c1/rp/cu/b8 transport-belt 72,45 E net=bay_pmbay/c1/rp/cu
+e ~bay_pmbay/c1/rp/cu/b9 transport-belt 73,45 E net=bay_pmbay/c1/rp/cu
+e ~bay_pmbay/c1/rp/cu/b10 transport-belt 74,45 E net=bay_pmbay/c1/rp/cu
+e ~bay_pmbay/c1/rp/cu/b11 transport-belt 75,45 E net=bay_pmbay/c1/rp/cu
+e ~bay_pmbay/c1/rp/cu/b12 transport-belt 76,45 E net=bay_pmbay/c1/rp/cu
+e ~bay_pmbay/c1/rp/cu/b13 transport-belt 77,45 E net=bay_pmbay/c1/rp/cu
+e ~bay_pmbay/c1/rp/cu/b14 transport-belt 78,45 E net=bay_pmbay/c1/rp/cu
+e ~bay_pmbay/c1/rp/cu/b15 transport-belt 79,45 N net=bay_pmbay/c1/rp/cu
 e ~bay_pmbay/c1/rp/cu/b16 transport-belt 79,44 N net=bay_pmbay/c1/rp/cu
 e ~bay_pmbay/c1/rp/cu/b17 transport-belt 79,43 N net=bay_pmbay/c1/rp/cu
 e ~bay_pmbay/c1/rp/cu/b18 transport-belt 79,42 N net=bay_pmbay/c1/rp/cu
 e ~bay_pmbay/c1/rp/cu/b19 transport-belt 79,41 N net=bay_pmbay/c1/rp/cu
-e ~bay_pmbay/c1/rp/cu/s0 splitter 65,45 E net=bay_pmbay/c1/rp/cu
-e ~bay_pmbay/c1/rp/cu/u0 underground-belt 67,44 N net=bay_pmbay/c1/rp/cu ug=in
-e ~bay_pmbay/c1/rp/cu/u1 underground-belt 67,41 N net=bay_pmbay/c1/rp/cu ug=out
-e ~bay_pmbay/c1/rp/cu/u2 underground-belt 66,44 E net=bay_pmbay/c1/rp/cu ug=in
-e ~bay_pmbay/c1/rp/cu/u3 underground-belt 71,44 E net=bay_pmbay/c1/rp/cu ug=out
+e ~bay_pmbay/c1/rp/cu/i0 fast-inserter 66,45 W net=bay_pmbay/c1/rp/cu
+e ~bay_pmbay/c1/rp/cu/u0 underground-belt 65,45 E net=bay_pmbay/c1/rp/cu ug=in
+e ~bay_pmbay/c1/rp/cu/u1 underground-belt 70,45 E net=bay_pmbay/c1/rp/cu ug=out
+e ~bay_pmbay/c1/rp/cu/u2 underground-belt 67,45 N net=bay_pmbay/c1/rp/cu ug=in
+e ~bay_pmbay/c1/rp/cu/u3 underground-belt 67,41 N net=bay_pmbay/c1/rp/cu ug=out
 e ~bay_pmbay/c1/rp/gp/b0 fast-transport-belt 58,42 E net=bay_pmbay/c1/rp/gp
 e ~bay_pmbay/c1/rp/gp/b1 fast-transport-belt 59,42 E net=bay_pmbay/c1/rp/gp
 e ~bay_pmbay/c1/rp/gp/b2 transport-belt 61,42 N net=bay_pmbay/c1/rp/gp
@@ -1518,15 +1559,9 @@ e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b4 transport-belt 31,108 E net=bay_pmbay/c2
 e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b5 transport-belt 32,108 E net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
 e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b6 transport-belt 33,108 E net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
 e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b7 transport-belt 34,108 E net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
-e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b8 transport-belt 35,108 E net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
-e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b9 transport-belt 36,108 E net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
-e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b10 transport-belt 37,108 E net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
-e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b11 transport-belt 38,108 E net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
-e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b12 transport-belt 39,108 E net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
-e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b13 transport-belt 40,108 E net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
-e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b14 transport-belt 41,108 N net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
-e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b15 transport-belt 41,107 N net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
-e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b16 transport-belt 41,106 N net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
+e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b8 transport-belt 41,108 N net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
+e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b9 transport-belt 41,107 N net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
+e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/b10 transport-belt 41,106 N net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
 e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/lb0 fast-transport-belt 17,107 E net=bay_pmbay/c2/cu1
 e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/lb1 fast-transport-belt 18,107 E net=bay_pmbay/c2/cu1
 e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/lb2 fast-transport-belt 19,107 E net=bay_pmbay/c2/cu1
@@ -1545,6 +1580,8 @@ e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/rb2 fast-transport-belt 28,108 N net=bay_pm
 e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/ru0 fast-underground-belt 27,106 S net=bay_pmbay/c2/fe1 ug=in
 e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/ru1 fast-underground-belt 27,108 S net=bay_pmbay/c2/fe1 ug=out
 e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/s0 fast-splitter 30,108 E net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1
+e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/u0 underground-belt 35,108 E net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1 ug=in
+e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/u1 underground-belt 40,108 E net=bay_pmbay/c2/cu1|bay_pmbay/c2/fe1 ug=out
 e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/z0 transport-belt 16,107 E net=bay_pmbay/c2/cu1
 e ~bay_pmbay/c2/cu1|bay_pmbay/c2/fe1/z1 transport-belt 28,110 N net=bay_pmbay/c2/fe1
 e ~bay_pmbay/c2/cu5/b0 transport-belt 57,110 E net=bay_pmbay/c2/cu5
@@ -1603,7 +1640,7 @@ e ~bay_pmbay/c2/cua/1/o/i0 inserter 12,102 W net=bay_pmbay/c2/cua/1/o
 e ~bay_pmbay/c2/cua/1/p/b0 fast-transport-belt 17,100 S net=bay_pmbay/c2/cua/1/p
 e ~bay_pmbay/c2/cua/1/p/b1 fast-transport-belt 17,101 S net=bay_pmbay/c2/cua/1/p
 e ~bay_pmbay/c2/cua/1/p/b2 fast-transport-belt 17,102 S net=bay_pmbay/c2/cua/1/p
-e ~bay_pmbay/c2/cua/1/p/i0 fast-inserter 16,100 W net=bay_pmbay/c2/cua/1/p
+e ~bay_pmbay/c2/cua/1/p/i0 inserter 16,100 W net=bay_pmbay/c2/cua/1/p
 e ~bay_pmbay/c2/cua/2/o/b0 transport-belt 11,99 N net=bay_pmbay/c2/cua/2/o
 e ~bay_pmbay/c2/cua/2/o/b1 transport-belt 11,98 N net=bay_pmbay/c2/cua/2/o
 e ~bay_pmbay/c2/cua/2/o/b2 transport-belt 11,97 N net=bay_pmbay/c2/cua/2/o
@@ -1611,7 +1648,7 @@ e ~bay_pmbay/c2/cua/2/o/i0 inserter 12,99 W net=bay_pmbay/c2/cua/2/o
 e ~bay_pmbay/c2/cua/2/p/b0 transport-belt 17,97 S net=bay_pmbay/c2/cua/2/p
 e ~bay_pmbay/c2/cua/2/p/b1 transport-belt 17,98 S net=bay_pmbay/c2/cua/2/p
 e ~bay_pmbay/c2/cua/2/p/b2 transport-belt 17,99 S net=bay_pmbay/c2/cua/2/p
-e ~bay_pmbay/c2/cua/2/p/i0 fast-inserter 16,97 W net=bay_pmbay/c2/cua/2/p
+e ~bay_pmbay/c2/cua/2/p/i0 inserter 16,97 W net=bay_pmbay/c2/cua/2/p
 e ~bay_pmbay/c2/cua/3/o/b0 transport-belt 11,96 N net=bay_pmbay/c2/cua/3/o
 e ~bay_pmbay/c2/cua/3/o/b1 transport-belt 11,95 N net=bay_pmbay/c2/cua/3/o
 e ~bay_pmbay/c2/cua/3/o/b2 transport-belt 11,94 N net=bay_pmbay/c2/cua/3/o
@@ -1643,7 +1680,7 @@ e ~bay_pmbay/c2/cur/1/o/i0 inserter 52,102 W net=bay_pmbay/c2/cur/1/o
 e ~bay_pmbay/c2/cur/1/p/b0 transport-belt 57,100 S net=bay_pmbay/c2/cur/1/p
 e ~bay_pmbay/c2/cur/1/p/b1 transport-belt 57,101 S net=bay_pmbay/c2/cur/1/p
 e ~bay_pmbay/c2/cur/1/p/b2 transport-belt 57,102 S net=bay_pmbay/c2/cur/1/p
-e ~bay_pmbay/c2/cur/1/p/i0 fast-inserter 56,100 W net=bay_pmbay/c2/cur/1/p
+e ~bay_pmbay/c2/cur/1/p/i0 inserter 56,100 W net=bay_pmbay/c2/cur/1/p
 e ~bay_pmbay/c2/cur/2/o/b0 transport-belt 51,99 N net=bay_pmbay/c2/cur/2/o
 e ~bay_pmbay/c2/cur/2/o/b1 transport-belt 51,98 N net=bay_pmbay/c2/cur/2/o
 e ~bay_pmbay/c2/cur/2/o/b2 transport-belt 51,97 N net=bay_pmbay/c2/cur/2/o
@@ -1685,7 +1722,7 @@ e ~bay_pmbay/c2/fea/1/o/i0 inserter 22,102 W net=bay_pmbay/c2/fea/1/o
 e ~bay_pmbay/c2/fea/1/p/b0 transport-belt 27,100 S net=bay_pmbay/c2/fea/1/p
 e ~bay_pmbay/c2/fea/1/p/b1 transport-belt 27,101 S net=bay_pmbay/c2/fea/1/p
 e ~bay_pmbay/c2/fea/1/p/b2 transport-belt 27,102 S net=bay_pmbay/c2/fea/1/p
-e ~bay_pmbay/c2/fea/1/p/i0 fast-inserter 26,100 W net=bay_pmbay/c2/fea/1/p
+e ~bay_pmbay/c2/fea/1/p/i0 inserter 26,100 W net=bay_pmbay/c2/fea/1/p
 e ~bay_pmbay/c2/fea/2/o/b0 transport-belt 21,99 N net=bay_pmbay/c2/fea/2/o
 e ~bay_pmbay/c2/fea/2/o/b1 transport-belt 21,98 N net=bay_pmbay/c2/fea/2/o
 e ~bay_pmbay/c2/fea/2/o/b2 transport-belt 21,97 N net=bay_pmbay/c2/fea/2/o
@@ -1693,7 +1730,7 @@ e ~bay_pmbay/c2/fea/2/o/i0 inserter 22,99 W net=bay_pmbay/c2/fea/2/o
 e ~bay_pmbay/c2/fea/2/p/b0 transport-belt 27,97 S net=bay_pmbay/c2/fea/2/p
 e ~bay_pmbay/c2/fea/2/p/b1 transport-belt 27,98 S net=bay_pmbay/c2/fea/2/p
 e ~bay_pmbay/c2/fea/2/p/b2 transport-belt 27,99 S net=bay_pmbay/c2/fea/2/p
-e ~bay_pmbay/c2/fea/2/p/i0 fast-inserter 26,97 W net=bay_pmbay/c2/fea/2/p
+e ~bay_pmbay/c2/fea/2/p/i0 inserter 26,97 W net=bay_pmbay/c2/fea/2/p
 e ~bay_pmbay/c2/fea/3/o/b0 transport-belt 21,96 N net=bay_pmbay/c2/fea/3/o
 e ~bay_pmbay/c2/fea/3/o/b1 transport-belt 21,95 N net=bay_pmbay/c2/fea/3/o
 e ~bay_pmbay/c2/fea/3/o/b2 transport-belt 21,94 N net=bay_pmbay/c2/fea/3/o
@@ -1719,7 +1756,8 @@ e ~bay_pmbay/c2/ga/0/o/b3 transport-belt 37,102 S net=bay_pmbay/c2/ga/0/o
 e ~bay_pmbay/c2/ga/0/o/b4 fast-transport-belt 37,103 S net=bay_pmbay/c2/ga/0/o
 e ~bay_pmbay/c2/ga/0/o/b5 fast-transport-belt 37,104 S net=bay_pmbay/c2/ga/0/o
 e ~bay_pmbay/c2/ga/0/o/b6 fast-transport-belt 37,105 S net=bay_pmbay/c2/ga/0/o
-e ~bay_pmbay/c2/ga/0/o/i0 bulk-inserter 36,103 W net=bay_pmbay/c2/ga/0/o
+e ~bay_pmbay/c2/ga/0/o/i0 fast-inserter 36,103 W net=bay_pmbay/c2/ga/0/o
+e ~bay_pmbay/c2/ga/0/o/i1 fast-inserter 36,104 W net=bay_pmbay/c2/ga/0/o
 e ~bay_pmbay/c2/ga/1/cu|bay_pmbay/c2/ga/1/fe/b0 transport-belt 31,98 N net=bay_pmbay/c2/ga/1/cu|bay_pmbay/c2/ga/1/fe
 e ~bay_pmbay/c2/ga/1/cu|bay_pmbay/c2/ga/1/fe/b1 transport-belt 31,97 N net=bay_pmbay/c2/ga/1/cu|bay_pmbay/c2/ga/1/fe
 e ~bay_pmbay/c2/ga/1/cu|bay_pmbay/c2/ga/1/fe/b2 transport-belt 31,96 N net=bay_pmbay/c2/ga/1/cu|bay_pmbay/c2/ga/1/fe
@@ -1737,7 +1775,8 @@ e ~bay_pmbay/c2/ga/1/o/b3 transport-belt 37,95 S net=bay_pmbay/c2/ga/1/o
 e ~bay_pmbay/c2/ga/1/o/b4 transport-belt 37,96 S net=bay_pmbay/c2/ga/1/o
 e ~bay_pmbay/c2/ga/1/o/b5 transport-belt 37,97 S net=bay_pmbay/c2/ga/1/o
 e ~bay_pmbay/c2/ga/1/o/b6 transport-belt 37,98 S net=bay_pmbay/c2/ga/1/o
-e ~bay_pmbay/c2/ga/1/o/i0 bulk-inserter 36,96 W net=bay_pmbay/c2/ga/1/o
+e ~bay_pmbay/c2/ga/1/o/i0 fast-inserter 36,96 W net=bay_pmbay/c2/ga/1/o
+e ~bay_pmbay/c2/ga/1/o/i1 fast-inserter 36,97 W net=bay_pmbay/c2/ga/1/o
 e ~bay_pmbay/c2/gas/p0 pipe 61,127 net=bay_pmbay/c2/gas
 e ~bay_pmbay/c2/gb/0/cu|bay_pmbay/c2/gb/0/fe/b0 transport-belt 41,105 N net=bay_pmbay/c2/gb/0/cu|bay_pmbay/c2/gb/0/fe
 e ~bay_pmbay/c2/gb/0/cu|bay_pmbay/c2/gb/0/fe/b1 transport-belt 41,104 N net=bay_pmbay/c2/gb/0/cu|bay_pmbay/c2/gb/0/fe
@@ -1762,101 +1801,133 @@ e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/b1 fast-transport-belt 57,107 E net=
 e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb0 fast-transport-belt 37,107 E net=bay_pmbay/c2/green1
 e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb1 fast-transport-belt 38,107 E net=bay_pmbay/c2/green1
 e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb2 fast-transport-belt 39,107 E net=bay_pmbay/c2/green1
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb3 fast-transport-belt 52,107 E net=bay_pmbay/c2/green1
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb4 fast-transport-belt 53,107 E net=bay_pmbay/c2/green1
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb5 fast-transport-belt 54,107 E net=bay_pmbay/c2/green1
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb6 fast-transport-belt 55,107 E net=bay_pmbay/c2/green1
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb7 fast-transport-belt 37,106 S net=bay_pmbay/c2/green1
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb3 fast-transport-belt 46,107 E net=bay_pmbay/c2/green1
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb4 fast-transport-belt 47,107 E net=bay_pmbay/c2/green1
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb5 fast-transport-belt 48,107 E net=bay_pmbay/c2/green1
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb6 fast-transport-belt 49,107 E net=bay_pmbay/c2/green1
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb7 fast-transport-belt 50,107 E net=bay_pmbay/c2/green1
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb8 fast-transport-belt 51,107 E net=bay_pmbay/c2/green1
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb9 fast-transport-belt 52,107 E net=bay_pmbay/c2/green1
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb10 fast-transport-belt 53,107 E net=bay_pmbay/c2/green1
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb11 fast-transport-belt 54,107 E net=bay_pmbay/c2/green1
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb12 fast-transport-belt 55,107 E net=bay_pmbay/c2/green1
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lb13 fast-transport-belt 37,106 S net=bay_pmbay/c2/green1
 e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lu0 fast-underground-belt 40,107 E net=bay_pmbay/c2/green1 ug=in
 e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lu1 fast-underground-belt 45,107 E net=bay_pmbay/c2/green1 ug=out
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lu2 fast-underground-belt 46,107 E net=bay_pmbay/c2/green1 ug=in
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/lu3 fast-underground-belt 51,107 E net=bay_pmbay/c2/green1 ug=out
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb0 fast-transport-belt 69,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb1 fast-transport-belt 68,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb2 fast-transport-belt 67,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb3 fast-transport-belt 66,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb4 fast-transport-belt 65,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb5 fast-transport-belt 64,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb6 fast-transport-belt 63,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb7 fast-transport-belt 62,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb8 fast-transport-belt 61,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb9 fast-transport-belt 60,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb10 fast-transport-belt 59,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb11 fast-transport-belt 58,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb12 fast-transport-belt 57,113 S net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb13 fast-transport-belt 57,114 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb14 fast-transport-belt 56,114 N net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb15 fast-transport-belt 81,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb16 fast-transport-belt 80,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb17 fast-transport-belt 79,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb18 fast-transport-belt 78,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb19 fast-transport-belt 77,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb20 fast-transport-belt 70,113 W net=bay_pmbay/c2/plastic
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/ru0 fast-underground-belt 56,113 N net=bay_pmbay/c2/plastic ug=in
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/ru1 fast-underground-belt 56,108 N net=bay_pmbay/c2/plastic ug=out
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/ru2 fast-underground-belt 76,113 W net=bay_pmbay/c2/plastic ug=in
-e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/ru3 fast-underground-belt 71,113 W net=bay_pmbay/c2/plastic ug=out
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb0 fast-transport-belt 69,113 N net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb1 fast-transport-belt 69,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb2 fast-transport-belt 68,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb3 fast-transport-belt 67,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb4 fast-transport-belt 66,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb5 fast-transport-belt 65,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb6 fast-transport-belt 64,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb7 fast-transport-belt 63,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb8 fast-transport-belt 62,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb9 fast-transport-belt 61,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb10 fast-transport-belt 60,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb11 fast-transport-belt 59,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb12 fast-transport-belt 58,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb13 fast-transport-belt 57,112 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb14 fast-transport-belt 56,112 N net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb15 fast-transport-belt 56,111 N net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb16 fast-transport-belt 56,110 N net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb17 fast-transport-belt 56,109 N net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb18 fast-transport-belt 56,108 N net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb19 transport-belt 81,113 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb20 transport-belt 80,113 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb21 transport-belt 79,113 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb22 transport-belt 78,113 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb23 transport-belt 77,113 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb24 transport-belt 76,113 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb25 transport-belt 75,113 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb26 transport-belt 74,113 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb27 transport-belt 73,113 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb28 transport-belt 72,113 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb29 transport-belt 71,113 W net=bay_pmbay/c2/plastic
+e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/rb30 transport-belt 70,113 W net=bay_pmbay/c2/plastic
 e ~bay_pmbay/c2/green1|bay_pmbay/c2/plastic/z0 transport-belt 36,107 E net=bay_pmbay/c2/green1
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b0 transport-belt 75,112 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b1 transport-belt 75,111 E net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b2 transport-belt 76,111 E net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b3 transport-belt 77,111 E net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b4 transport-belt 78,111 E net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b5 transport-belt 79,111 E net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b6 transport-belt 80,111 E net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b7 transport-belt 81,111 E net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b8 transport-belt 82,111 E net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b9 transport-belt 83,111 E net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b10 transport-belt 84,111 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b11 transport-belt 84,110 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b12 transport-belt 84,109 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b13 transport-belt 84,108 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b14 transport-belt 84,107 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b15 transport-belt 84,106 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb0 transport-belt 47,106 S net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb1 transport-belt 47,107 S net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb2 transport-belt 47,108 S net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb3 transport-belt 47,109 S net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb4 transport-belt 47,110 S net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb5 transport-belt 47,111 S net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb6 transport-belt 47,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb7 transport-belt 48,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb8 transport-belt 49,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb9 transport-belt 50,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb10 transport-belt 51,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb11 transport-belt 52,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb12 transport-belt 53,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb13 transport-belt 54,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb14 transport-belt 55,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb15 transport-belt 56,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb16 transport-belt 57,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb17 transport-belt 58,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb18 transport-belt 59,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb19 transport-belt 60,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb20 transport-belt 61,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb21 transport-belt 62,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb22 transport-belt 63,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb23 transport-belt 64,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb24 transport-belt 65,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb25 transport-belt 66,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb26 transport-belt 67,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb27 transport-belt 68,112 E net=bay_pmbay/c2/green2
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lu0 underground-belt 69,112 E net=bay_pmbay/c2/green2 ug=in
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lu1 underground-belt 74,112 E net=bay_pmbay/c2/green2 ug=out
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b0 transport-belt 84,110 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b1 transport-belt 84,109 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b2 transport-belt 84,108 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b3 transport-belt 84,107 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/b4 transport-belt 84,106 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb0 transport-belt 47,112 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb1 transport-belt 47,113 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb2 transport-belt 47,114 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb3 transport-belt 47,115 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb4 transport-belt 47,116 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb5 transport-belt 47,117 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb6 transport-belt 47,118 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb7 transport-belt 47,119 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb8 transport-belt 47,120 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb9 transport-belt 47,121 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb10 transport-belt 47,122 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb11 transport-belt 47,123 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb12 transport-belt 47,124 S net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb13 transport-belt 47,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb14 transport-belt 48,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb15 transport-belt 49,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb16 transport-belt 50,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb17 transport-belt 51,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb18 transport-belt 52,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb19 transport-belt 53,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb20 transport-belt 54,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb21 transport-belt 55,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb22 transport-belt 56,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb23 transport-belt 57,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb24 transport-belt 58,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb25 transport-belt 71,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb26 transport-belt 72,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb27 transport-belt 73,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb28 transport-belt 74,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb29 transport-belt 75,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb30 transport-belt 76,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb31 transport-belt 77,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb32 transport-belt 78,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb33 transport-belt 79,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb34 transport-belt 80,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb35 transport-belt 81,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb36 transport-belt 82,125 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb37 transport-belt 83,125 N net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb38 transport-belt 83,124 N net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb39 transport-belt 83,123 N net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb40 transport-belt 83,122 N net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb41 transport-belt 83,121 N net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb42 transport-belt 83,120 N net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb43 transport-belt 83,119 N net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb44 transport-belt 83,118 N net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb45 transport-belt 83,117 N net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lb46 transport-belt 83,110 E net=bay_pmbay/c2/green2
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lu0 underground-belt 47,106 S net=bay_pmbay/c2/green2 ug=in
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lu1 underground-belt 47,111 S net=bay_pmbay/c2/green2 ug=out
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lu2 underground-belt 59,125 E net=bay_pmbay/c2/green2 ug=in
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lu3 underground-belt 64,125 E net=bay_pmbay/c2/green2 ug=out
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lu4 underground-belt 65,125 E net=bay_pmbay/c2/green2 ug=in
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lu5 underground-belt 70,125 E net=bay_pmbay/c2/green2 ug=out
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lu6 underground-belt 83,116 N net=bay_pmbay/c2/green2 ug=in
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/lu7 underground-belt 83,111 N net=bay_pmbay/c2/green2 ug=out
 e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb0 transport-belt 70,112 E net=bay_pmbay/c2/redc
 e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb1 transport-belt 71,112 E net=bay_pmbay/c2/redc
 e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb2 transport-belt 72,112 E net=bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb3 transport-belt 73,112 S net=bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb4 transport-belt 73,113 E net=bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb5 transport-belt 74,113 E net=bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb6 transport-belt 86,108 N net=bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb7 transport-belt 86,107 W net=bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb8 transport-belt 85,107 W net=bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/ru0 underground-belt 81,108 E net=bay_pmbay/c2/redc ug=in
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/ru1 underground-belt 85,108 E net=bay_pmbay/c2/redc ug=out
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/z0 transport-belt 75,113 N net=bay_pmbay/c2/green2|bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/z1 transport-belt 73,111 S net=bay_pmbay/c2/redc
-e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/z2 transport-belt 87,107 W net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb3 transport-belt 73,112 E net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb4 transport-belt 74,112 E net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb5 transport-belt 75,112 E net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb6 transport-belt 76,112 E net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb7 transport-belt 77,112 E net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb8 transport-belt 78,112 E net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb9 transport-belt 79,112 E net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb10 transport-belt 80,112 E net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb11 transport-belt 81,112 E net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb12 transport-belt 82,112 E net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb13 transport-belt 83,112 E net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb14 transport-belt 84,112 E net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb15 transport-belt 85,112 N net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb16 transport-belt 85,111 N net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb17 transport-belt 85,110 W net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb18 transport-belt 81,108 S net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb19 transport-belt 81,109 S net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb20 transport-belt 81,110 S net=bay_pmbay/c2/redc
+e ~bay_pmbay/c2/green2|bay_pmbay/c2/redc/rb21 transport-belt 81,111 S net=bay_pmbay/c2/redc
 e ~bay_pmbay/c2/out/b0 transport-belt 91,85 N net=bay_pmbay/c2/out
 e ~bay_pmbay/c2/out/b1 transport-belt 91,84 N net=bay_pmbay/c2/out
 e ~bay_pmbay/c2/out/b2 transport-belt 91,83 N net=bay_pmbay/c2/out
@@ -1873,9 +1944,9 @@ e ~bay_pmbay/c2/out/b12 transport-belt 91,73 N net=bay_pmbay/c2/out
 e ~bay_pmbay/c2/out/b13 transport-belt 91,72 N net=bay_pmbay/c2/out
 e ~bay_pmbay/c2/pl/coal_/b0 transport-belt 67,126 N net=bay_pmbay/c2/pl/coal_
 e ~bay_pmbay/c2/pl/coal_/b1 transport-belt 67,125 N net=bay_pmbay/c2/pl/coal_
-e ~bay_pmbay/c2/pl/coal_/b2 transport-belt 67,123 N net=bay_pmbay/c2/pl/coal_
-e ~bay_pmbay/c2/pl/coal_/b3 transport-belt 67,122 N net=bay_pmbay/c2/pl/coal_
-e ~bay_pmbay/c2/pl/coal_/b4 transport-belt 68,123 E net=bay_pmbay/c2/pl/coal_
+e ~bay_pmbay/c2/pl/coal_/b2 transport-belt 67,124 N net=bay_pmbay/c2/pl/coal_
+e ~bay_pmbay/c2/pl/coal_/b3 transport-belt 67,123 N net=bay_pmbay/c2/pl/coal_
+e ~bay_pmbay/c2/pl/coal_/b4 transport-belt 67,122 N net=bay_pmbay/c2/pl/coal_
 e ~bay_pmbay/c2/pl/coal_/b5 transport-belt 69,123 E net=bay_pmbay/c2/pl/coal_
 e ~bay_pmbay/c2/pl/coal_/b6 transport-belt 70,123 E net=bay_pmbay/c2/pl/coal_
 e ~bay_pmbay/c2/pl/coal_/b7 transport-belt 71,123 E net=bay_pmbay/c2/pl/coal_
@@ -1888,7 +1959,7 @@ e ~bay_pmbay/c2/pl/coal_/b13 transport-belt 77,123 E net=bay_pmbay/c2/pl/coal_
 e ~bay_pmbay/c2/pl/coal_/b14 transport-belt 78,123 E net=bay_pmbay/c2/pl/coal_
 e ~bay_pmbay/c2/pl/coal_/b15 transport-belt 79,123 N net=bay_pmbay/c2/pl/coal_
 e ~bay_pmbay/c2/pl/coal_/b16 transport-belt 79,122 N net=bay_pmbay/c2/pl/coal_
-e ~bay_pmbay/c2/pl/coal_/s0 splitter 68,124 N net=bay_pmbay/c2/pl/coal_
+e ~bay_pmbay/c2/pl/coal_/i0 inserter 68,123 W net=bay_pmbay/c2/pl/coal_
 e ~bay_pmbay/c2/pl/gas/g0 pipe-to-ground 72,122 E net=bay_pmbay/c2/pl/gas
 e ~bay_pmbay/c2/pl/gas/g1 pipe-to-ground 62,122 W net=bay_pmbay/c2/pl/gas
 e ~bay_pmbay/c2/pl/gas/p0 pipe 61,122 net=bay_pmbay/c2/pl/gas
@@ -1949,26 +2020,26 @@ e ~bay_pmbay/c2/pl/p2/p/b9 transport-belt 80,116 W net=bay_pmbay/c2/pl/p2/p
 e ~bay_pmbay/c2/pl/p2/p/li0 fast-inserter 78,116 W net=bay_pmbay/c2/pl/p2/p
 e ~bay_pmbay/c2/pl/p2/p/li1 long-handed-inserter 78,118 W net=bay_pmbay/c2/pl/p2/p
 e ~bay_pmbay/c2/pl/p2/p/li2 long-handed-inserter 78,119 W net=bay_pmbay/c2/pl/p2/p
-e ~bay_pmbay/c2/pl/plastic_a_/b0 transport-belt 68,122 E net=bay_pmbay/c2/pl/plastic_a_
-e ~bay_pmbay/c2/pl/plastic_a_/b1 transport-belt 69,122 N net=bay_pmbay/c2/pl/plastic_a_
-e ~bay_pmbay/c2/pl/plastic_a_/b2 transport-belt 69,121 N net=bay_pmbay/c2/pl/plastic_a_
-e ~bay_pmbay/c2/pl/plastic_a_/b3 transport-belt 69,120 N net=bay_pmbay/c2/pl/plastic_a_
-e ~bay_pmbay/c2/pl/plastic_a_/b4 transport-belt 69,119 N net=bay_pmbay/c2/pl/plastic_a_
-e ~bay_pmbay/c2/pl/plastic_a_/b5 transport-belt 69,118 N net=bay_pmbay/c2/pl/plastic_a_
-e ~bay_pmbay/c2/pl/plastic_a_/b6 transport-belt 69,117 N net=bay_pmbay/c2/pl/plastic_a_
-e ~bay_pmbay/c2/pl/plastic_a_/b7 transport-belt 69,116 N net=bay_pmbay/c2/pl/plastic_a_
-e ~bay_pmbay/c2/pl/plastic_a_/b8 transport-belt 69,115 N net=bay_pmbay/c2/pl/plastic_a_
-e ~bay_pmbay/c2/pl/plastic_a_/b9 transport-belt 69,114 N net=bay_pmbay/c2/pl/plastic_a_
-e ~bay_pmbay/c2/pl/plastic_b_/b0 fast-transport-belt 80,122 E net=bay_pmbay/c2/pl/plastic_b_
-e ~bay_pmbay/c2/pl/plastic_b_/b1 fast-transport-belt 81,122 N net=bay_pmbay/c2/pl/plastic_b_
-e ~bay_pmbay/c2/pl/plastic_b_/b2 fast-transport-belt 81,121 N net=bay_pmbay/c2/pl/plastic_b_
-e ~bay_pmbay/c2/pl/plastic_b_/b3 fast-transport-belt 81,120 N net=bay_pmbay/c2/pl/plastic_b_
-e ~bay_pmbay/c2/pl/plastic_b_/b4 fast-transport-belt 81,119 N net=bay_pmbay/c2/pl/plastic_b_
-e ~bay_pmbay/c2/pl/plastic_b_/b5 fast-transport-belt 81,118 N net=bay_pmbay/c2/pl/plastic_b_
-e ~bay_pmbay/c2/pl/plastic_b_/b6 fast-transport-belt 81,117 N net=bay_pmbay/c2/pl/plastic_b_
-e ~bay_pmbay/c2/pl/plastic_b_/b7 fast-transport-belt 81,116 N net=bay_pmbay/c2/pl/plastic_b_
-e ~bay_pmbay/c2/pl/plastic_b_/b8 fast-transport-belt 81,115 N net=bay_pmbay/c2/pl/plastic_b_
-e ~bay_pmbay/c2/pl/plastic_b_/b9 fast-transport-belt 81,114 N net=bay_pmbay/c2/pl/plastic_b_
+e ~bay_pmbay/c2/pl/plastic_a_/b0 fast-transport-belt 68,122 E net=bay_pmbay/c2/pl/plastic_a_
+e ~bay_pmbay/c2/pl/plastic_a_/b1 fast-transport-belt 69,122 N net=bay_pmbay/c2/pl/plastic_a_
+e ~bay_pmbay/c2/pl/plastic_a_/b2 fast-transport-belt 69,121 N net=bay_pmbay/c2/pl/plastic_a_
+e ~bay_pmbay/c2/pl/plastic_a_/b3 fast-transport-belt 69,120 N net=bay_pmbay/c2/pl/plastic_a_
+e ~bay_pmbay/c2/pl/plastic_a_/b4 fast-transport-belt 69,119 N net=bay_pmbay/c2/pl/plastic_a_
+e ~bay_pmbay/c2/pl/plastic_a_/b5 fast-transport-belt 69,118 N net=bay_pmbay/c2/pl/plastic_a_
+e ~bay_pmbay/c2/pl/plastic_a_/b6 fast-transport-belt 69,117 N net=bay_pmbay/c2/pl/plastic_a_
+e ~bay_pmbay/c2/pl/plastic_a_/b7 fast-transport-belt 69,116 N net=bay_pmbay/c2/pl/plastic_a_
+e ~bay_pmbay/c2/pl/plastic_a_/b8 fast-transport-belt 69,115 N net=bay_pmbay/c2/pl/plastic_a_
+e ~bay_pmbay/c2/pl/plastic_a_/b9 fast-transport-belt 69,114 N net=bay_pmbay/c2/pl/plastic_a_
+e ~bay_pmbay/c2/pl/plastic_b_/b0 transport-belt 80,122 E net=bay_pmbay/c2/pl/plastic_b_
+e ~bay_pmbay/c2/pl/plastic_b_/b1 transport-belt 81,122 N net=bay_pmbay/c2/pl/plastic_b_
+e ~bay_pmbay/c2/pl/plastic_b_/b2 transport-belt 81,121 N net=bay_pmbay/c2/pl/plastic_b_
+e ~bay_pmbay/c2/pl/plastic_b_/b3 transport-belt 81,120 N net=bay_pmbay/c2/pl/plastic_b_
+e ~bay_pmbay/c2/pl/plastic_b_/b4 transport-belt 81,119 N net=bay_pmbay/c2/pl/plastic_b_
+e ~bay_pmbay/c2/pl/plastic_b_/b5 transport-belt 81,118 N net=bay_pmbay/c2/pl/plastic_b_
+e ~bay_pmbay/c2/pl/plastic_b_/b6 transport-belt 81,117 N net=bay_pmbay/c2/pl/plastic_b_
+e ~bay_pmbay/c2/pl/plastic_b_/b7 transport-belt 81,116 N net=bay_pmbay/c2/pl/plastic_b_
+e ~bay_pmbay/c2/pl/plastic_b_/b8 transport-belt 81,115 N net=bay_pmbay/c2/pl/plastic_b_
+e ~bay_pmbay/c2/pl/plastic_b_/b9 transport-belt 81,114 N net=bay_pmbay/c2/pl/plastic_b_
 e ~bay_pmbay/c2/prod/0/g|bay_pmbay/c2/prod/0/r/b0 transport-belt 84,105 N net=bay_pmbay/c2/prod/0/g|bay_pmbay/c2/prod/0/r
 e ~bay_pmbay/c2/prod/0/g|bay_pmbay/c2/prod/0/r/b1 transport-belt 84,104 N net=bay_pmbay/c2/prod/0/g|bay_pmbay/c2/prod/0/r
 e ~bay_pmbay/c2/prod/0/g|bay_pmbay/c2/prod/0/r/b2 transport-belt 84,103 N net=bay_pmbay/c2/prod/0/g|bay_pmbay/c2/prod/0/r
@@ -2026,24 +2097,24 @@ e ~bay_pmbay/c2/rp/cu/b3 transport-belt 61,110 E net=bay_pmbay/c2/rp/cu
 e ~bay_pmbay/c2/rp/cu/b4 transport-belt 62,110 E net=bay_pmbay/c2/rp/cu
 e ~bay_pmbay/c2/rp/cu/b5 transport-belt 63,110 E net=bay_pmbay/c2/rp/cu
 e ~bay_pmbay/c2/rp/cu/b6 transport-belt 64,110 E net=bay_pmbay/c2/rp/cu
-e ~bay_pmbay/c2/rp/cu/b7 transport-belt 66,110 E net=bay_pmbay/c2/rp/cu
-e ~bay_pmbay/c2/rp/cu/b8 transport-belt 67,110 N net=bay_pmbay/c2/rp/cu
-e ~bay_pmbay/c2/rp/cu/b9 transport-belt 72,109 E net=bay_pmbay/c2/rp/cu
-e ~bay_pmbay/c2/rp/cu/b10 transport-belt 73,109 E net=bay_pmbay/c2/rp/cu
-e ~bay_pmbay/c2/rp/cu/b11 transport-belt 74,109 E net=bay_pmbay/c2/rp/cu
-e ~bay_pmbay/c2/rp/cu/b12 transport-belt 75,109 E net=bay_pmbay/c2/rp/cu
-e ~bay_pmbay/c2/rp/cu/b13 transport-belt 76,109 E net=bay_pmbay/c2/rp/cu
-e ~bay_pmbay/c2/rp/cu/b14 transport-belt 77,109 E net=bay_pmbay/c2/rp/cu
-e ~bay_pmbay/c2/rp/cu/b15 transport-belt 78,109 E net=bay_pmbay/c2/rp/cu
+e ~bay_pmbay/c2/rp/cu/b7 transport-belt 71,110 E net=bay_pmbay/c2/rp/cu
+e ~bay_pmbay/c2/rp/cu/b8 transport-belt 72,110 E net=bay_pmbay/c2/rp/cu
+e ~bay_pmbay/c2/rp/cu/b9 transport-belt 73,110 E net=bay_pmbay/c2/rp/cu
+e ~bay_pmbay/c2/rp/cu/b10 transport-belt 74,110 E net=bay_pmbay/c2/rp/cu
+e ~bay_pmbay/c2/rp/cu/b11 transport-belt 75,110 E net=bay_pmbay/c2/rp/cu
+e ~bay_pmbay/c2/rp/cu/b12 transport-belt 76,110 E net=bay_pmbay/c2/rp/cu
+e ~bay_pmbay/c2/rp/cu/b13 transport-belt 77,110 E net=bay_pmbay/c2/rp/cu
+e ~bay_pmbay/c2/rp/cu/b14 transport-belt 78,110 E net=bay_pmbay/c2/rp/cu
+e ~bay_pmbay/c2/rp/cu/b15 transport-belt 79,110 N net=bay_pmbay/c2/rp/cu
 e ~bay_pmbay/c2/rp/cu/b16 transport-belt 79,109 N net=bay_pmbay/c2/rp/cu
 e ~bay_pmbay/c2/rp/cu/b17 transport-belt 79,108 N net=bay_pmbay/c2/rp/cu
 e ~bay_pmbay/c2/rp/cu/b18 transport-belt 79,107 N net=bay_pmbay/c2/rp/cu
 e ~bay_pmbay/c2/rp/cu/b19 transport-belt 79,106 N net=bay_pmbay/c2/rp/cu
-e ~bay_pmbay/c2/rp/cu/s0 splitter 65,110 E net=bay_pmbay/c2/rp/cu
-e ~bay_pmbay/c2/rp/cu/u0 underground-belt 67,109 N net=bay_pmbay/c2/rp/cu ug=in
-e ~bay_pmbay/c2/rp/cu/u1 underground-belt 67,106 N net=bay_pmbay/c2/rp/cu ug=out
-e ~bay_pmbay/c2/rp/cu/u2 underground-belt 66,109 E net=bay_pmbay/c2/rp/cu ug=in
-e ~bay_pmbay/c2/rp/cu/u3 underground-belt 71,109 E net=bay_pmbay/c2/rp/cu ug=out
+e ~bay_pmbay/c2/rp/cu/i0 fast-inserter 66,110 W net=bay_pmbay/c2/rp/cu
+e ~bay_pmbay/c2/rp/cu/u0 underground-belt 65,110 E net=bay_pmbay/c2/rp/cu ug=in
+e ~bay_pmbay/c2/rp/cu/u1 underground-belt 70,110 E net=bay_pmbay/c2/rp/cu ug=out
+e ~bay_pmbay/c2/rp/cu/u2 underground-belt 67,110 N net=bay_pmbay/c2/rp/cu ug=in
+e ~bay_pmbay/c2/rp/cu/u3 underground-belt 67,106 N net=bay_pmbay/c2/rp/cu ug=out
 e ~bay_pmbay/c2/rp/gp/b0 fast-transport-belt 58,107 E net=bay_pmbay/c2/rp/gp
 e ~bay_pmbay/c2/rp/gp/b1 fast-transport-belt 59,107 E net=bay_pmbay/c2/rp/gp
 e ~bay_pmbay/c2/rp/gp/b2 transport-belt 61,107 N net=bay_pmbay/c2/rp/gp
@@ -2271,44 +2342,42 @@ e ~bay_pmbay/c2/rp/red/2/r/b9 transport-belt 68,82 S net=bay_pmbay/c2/rp/red/2/r
 e ~bay_pmbay/c2/rp/red/2/r/b10 transport-belt 68,83 S net=bay_pmbay/c2/rp/red/2/r
 e ~bay_pmbay/c2/rp/red/2/r/i0 long-handed-inserter 66,73 W net=bay_pmbay/c2/rp/red/2/r
 e ~bay_pmbay/c2/rp/red/2/r/i1 long-handed-inserter 66,81 W net=bay_pmbay/c2/rp/red/2/r
-e ~bay_pmbay/f_gas_in_/g0 pipe-to-ground 62,128 W net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g1 pipe-to-ground 72,128 E net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g2 pipe-to-ground 73,128 W net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g3 pipe-to-ground 83,128 E net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g4 pipe-to-ground 84,128 W net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g5 pipe-to-ground 94,128 E net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g6 pipe-to-ground 96,127 S net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g7 pipe-to-ground 96,117 N net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g8 pipe-to-ground 96,116 S net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g9 pipe-to-ground 96,106 N net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g10 pipe-to-ground 62,63 W net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g11 pipe-to-ground 72,63 E net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g12 pipe-to-ground 73,63 W net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g13 pipe-to-ground 83,63 E net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g14 pipe-to-ground 84,63 W net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g15 pipe-to-ground 94,63 E net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g16 pipe-to-ground 95,64 N net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g17 pipe-to-ground 95,74 S net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g18 pipe-to-ground 95,75 N net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g19 pipe-to-ground 95,85 S net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g20 pipe-to-ground 95,86 N net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/g21 pipe-to-ground 95,96 S net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g0 pipe-to-ground 62,129 W net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g1 pipe-to-ground 72,129 E net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g2 pipe-to-ground 73,129 W net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g3 pipe-to-ground 83,129 E net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g4 pipe-to-ground 84,129 W net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g5 pipe-to-ground 94,129 E net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g6 pipe-to-ground 96,128 S net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g7 pipe-to-ground 96,119 N net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g8 pipe-to-ground 96,118 S net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g9 pipe-to-ground 96,110 N net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g10 pipe-to-ground 96,109 S net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g11 pipe-to-ground 96,101 N net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g12 pipe-to-ground 62,64 W net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g13 pipe-to-ground 72,64 E net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g14 pipe-to-ground 73,64 W net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g15 pipe-to-ground 83,64 E net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g16 pipe-to-ground 84,64 W net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g17 pipe-to-ground 94,64 E net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g18 pipe-to-ground 95,65 N net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g19 pipe-to-ground 95,75 S net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g20 pipe-to-ground 95,76 N net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g21 pipe-to-ground 95,86 S net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g22 pipe-to-ground 95,87 N net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/g23 pipe-to-ground 95,97 S net=bay_pmbay/f_gas_in_
 e ~bay_pmbay/f_gas_in_/p0 pipe 61,128 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p1 pipe 95,128 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p2 pipe 96,128 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p3 pipe 96,105 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p4 pipe 96,104 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p5 pipe 96,103 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p6 pipe 96,102 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p7 pipe 96,101 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p8 pipe 96,100 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p9 pipe 97,100 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p10 pipe 61,63 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p11 pipe 95,63 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p12 pipe 95,97 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p13 pipe 95,98 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p14 pipe 95,99 net=bay_pmbay/f_gas_in_
-e ~bay_pmbay/f_gas_in_/p15 pipe 95,100 net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/p1 pipe 61,129 net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/p2 pipe 95,129 net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/p3 pipe 96,129 net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/p4 pipe 96,100 net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/p5 pipe 97,100 net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/p6 pipe 61,63 net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/p7 pipe 61,64 net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/p8 pipe 95,64 net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/p9 pipe 95,98 net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/p10 pipe 95,99 net=bay_pmbay/f_gas_in_
+e ~bay_pmbay/f_gas_in_/p11 pipe 95,100 net=bay_pmbay/f_gas_in_
 e ~bay_pmbay/out_/b0 transport-belt 91,6 E net=bay_pmbay/out_
 e ~bay_pmbay/out_/b1 transport-belt 92,6 E net=bay_pmbay/out_
 e ~bay_pmbay/out_/b2 transport-belt 93,6 E net=bay_pmbay/out_
@@ -2436,74 +2505,60 @@ e ~bay_pmbay/s0n_/b45 transport-belt 4,59 S net=bay_pmbay/s0n_
 e ~bay_pmbay/s0n_/b46 transport-belt 4,60 S net=bay_pmbay/s0n_
 e ~bay_pmbay/s0n_/b47 transport-belt 4,61 S net=bay_pmbay/s0n_
 e ~bay_pmbay/s0n_/b48 transport-belt 4,62 S net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b49 transport-belt 4,63 S net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b50 transport-belt 4,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b51 transport-belt 5,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b52 transport-belt 6,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b53 transport-belt 7,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b54 transport-belt 8,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b55 transport-belt 9,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b56 transport-belt 10,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b57 transport-belt 11,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b58 transport-belt 12,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b59 transport-belt 13,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b60 transport-belt 14,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b61 transport-belt 15,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b62 transport-belt 16,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b63 transport-belt 17,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b64 transport-belt 18,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b65 transport-belt 19,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b66 transport-belt 20,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b67 transport-belt 21,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b68 transport-belt 22,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b69 transport-belt 23,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b70 transport-belt 24,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b71 transport-belt 25,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b72 transport-belt 26,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b73 transport-belt 27,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b74 transport-belt 28,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b75 transport-belt 29,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b76 transport-belt 30,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b77 transport-belt 31,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b78 transport-belt 32,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b79 transport-belt 33,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b80 transport-belt 34,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b81 transport-belt 35,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b82 transport-belt 36,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b83 transport-belt 37,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b84 transport-belt 38,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b85 transport-belt 39,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b86 transport-belt 40,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b87 transport-belt 41,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b88 transport-belt 42,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b89 transport-belt 43,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b90 transport-belt 44,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b91 transport-belt 45,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b92 transport-belt 46,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b93 transport-belt 47,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b94 transport-belt 48,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b95 transport-belt 49,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b96 transport-belt 50,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b97 transport-belt 51,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b98 transport-belt 52,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b99 transport-belt 53,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b100 transport-belt 54,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b101 transport-belt 55,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b102 transport-belt 56,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b103 transport-belt 57,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b104 transport-belt 58,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b105 transport-belt 59,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b106 transport-belt 60,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b107 transport-belt 61,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b108 transport-belt 62,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b109 transport-belt 63,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b110 transport-belt 64,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b111 transport-belt 65,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b112 transport-belt 66,64 E net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b113 transport-belt 67,64 N net=bay_pmbay/s0n_
-e ~bay_pmbay/s0n_/b114 transport-belt 67,63 N net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b49 transport-belt 8,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b50 transport-belt 15,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b51 transport-belt 16,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b52 transport-belt 17,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b53 transport-belt 18,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b54 transport-belt 25,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b55 transport-belt 26,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b56 transport-belt 27,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b57 transport-belt 28,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b58 transport-belt 29,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b59 transport-belt 30,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b60 transport-belt 31,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b61 transport-belt 32,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b62 transport-belt 33,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b63 transport-belt 34,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b64 transport-belt 35,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b65 transport-belt 36,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b66 transport-belt 37,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b67 transport-belt 38,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b68 transport-belt 39,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b69 transport-belt 40,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b70 transport-belt 41,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b71 transport-belt 42,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b72 transport-belt 43,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b73 transport-belt 44,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b74 transport-belt 45,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b75 transport-belt 46,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b76 transport-belt 47,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b77 transport-belt 48,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b78 transport-belt 49,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b79 transport-belt 50,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b80 transport-belt 51,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b81 transport-belt 52,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b82 transport-belt 53,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b83 transport-belt 54,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b84 transport-belt 55,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b85 transport-belt 56,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b86 transport-belt 57,62 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b87 transport-belt 58,62 S net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b88 transport-belt 58,63 S net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b89 transport-belt 62,63 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b90 transport-belt 63,63 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b91 transport-belt 64,63 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b92 transport-belt 65,63 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b93 transport-belt 66,63 E net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/b94 transport-belt 67,63 N net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/i0 long-handed-inserter 6,62 W net=bay_pmbay/s0n_
+e ~bay_pmbay/s0n_/i1 long-handed-inserter 60,63 W net=bay_pmbay/s0n_
 e ~bay_pmbay/s0n_/u0 underground-belt 4,9 S net=bay_pmbay/s0n_ ug=in
 e ~bay_pmbay/s0n_/u1 underground-belt 4,14 S net=bay_pmbay/s0n_ ug=out
+e ~bay_pmbay/s0n_/u2 underground-belt 9,62 E net=bay_pmbay/s0n_ ug=in
+e ~bay_pmbay/s0n_/u3 underground-belt 14,62 E net=bay_pmbay/s0n_ ug=out
+e ~bay_pmbay/s0n_/u4 underground-belt 19,62 E net=bay_pmbay/s0n_ ug=in
+e ~bay_pmbay/s0n_/u5 underground-belt 24,62 E net=bay_pmbay/s0n_ ug=out
 e ~bay_pmbay/s0s_/b0 transport-belt 4,72 S net=bay_pmbay/s0s_
 e ~bay_pmbay/s0s_/b1 transport-belt 4,79 S net=bay_pmbay/s0s_
 e ~bay_pmbay/s0s_/b2 transport-belt 4,80 S net=bay_pmbay/s0s_
@@ -2554,74 +2609,60 @@ e ~bay_pmbay/s0s_/b46 transport-belt 4,124 S net=bay_pmbay/s0s_
 e ~bay_pmbay/s0s_/b47 transport-belt 4,125 S net=bay_pmbay/s0s_
 e ~bay_pmbay/s0s_/b48 transport-belt 4,126 S net=bay_pmbay/s0s_
 e ~bay_pmbay/s0s_/b49 transport-belt 4,127 S net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b50 transport-belt 4,128 S net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b51 transport-belt 4,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b52 transport-belt 5,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b53 transport-belt 6,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b54 transport-belt 7,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b55 transport-belt 8,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b56 transport-belt 9,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b57 transport-belt 10,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b58 transport-belt 11,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b59 transport-belt 12,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b60 transport-belt 13,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b61 transport-belt 14,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b62 transport-belt 15,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b63 transport-belt 16,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b64 transport-belt 17,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b65 transport-belt 18,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b66 transport-belt 19,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b67 transport-belt 20,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b68 transport-belt 21,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b69 transport-belt 22,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b70 transport-belt 23,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b71 transport-belt 24,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b72 transport-belt 25,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b73 transport-belt 26,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b74 transport-belt 27,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b75 transport-belt 28,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b76 transport-belt 29,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b77 transport-belt 30,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b78 transport-belt 31,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b79 transport-belt 32,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b80 transport-belt 33,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b81 transport-belt 34,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b82 transport-belt 35,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b83 transport-belt 36,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b84 transport-belt 37,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b85 transport-belt 38,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b86 transport-belt 39,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b87 transport-belt 40,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b88 transport-belt 41,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b89 transport-belt 42,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b90 transport-belt 43,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b91 transport-belt 44,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b92 transport-belt 45,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b93 transport-belt 46,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b94 transport-belt 47,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b95 transport-belt 48,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b96 transport-belt 49,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b97 transport-belt 50,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b98 transport-belt 51,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b99 transport-belt 52,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b100 transport-belt 53,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b101 transport-belt 54,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b102 transport-belt 55,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b103 transport-belt 56,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b104 transport-belt 57,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b105 transport-belt 58,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b106 transport-belt 59,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b107 transport-belt 60,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b108 transport-belt 61,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b109 transport-belt 62,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b110 transport-belt 63,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b111 transport-belt 64,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b112 transport-belt 65,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b113 transport-belt 66,129 E net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b114 transport-belt 67,129 N net=bay_pmbay/s0s_
-e ~bay_pmbay/s0s_/b115 transport-belt 67,128 N net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b50 transport-belt 8,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b51 transport-belt 15,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b52 transport-belt 16,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b53 transport-belt 17,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b54 transport-belt 18,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b55 transport-belt 25,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b56 transport-belt 26,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b57 transport-belt 27,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b58 transport-belt 28,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b59 transport-belt 29,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b60 transport-belt 30,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b61 transport-belt 31,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b62 transport-belt 32,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b63 transport-belt 33,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b64 transport-belt 34,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b65 transport-belt 35,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b66 transport-belt 36,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b67 transport-belt 37,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b68 transport-belt 38,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b69 transport-belt 39,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b70 transport-belt 40,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b71 transport-belt 41,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b72 transport-belt 42,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b73 transport-belt 43,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b74 transport-belt 44,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b75 transport-belt 45,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b76 transport-belt 46,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b77 transport-belt 47,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b78 transport-belt 48,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b79 transport-belt 49,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b80 transport-belt 50,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b81 transport-belt 51,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b82 transport-belt 52,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b83 transport-belt 53,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b84 transport-belt 54,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b85 transport-belt 55,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b86 transport-belt 56,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b87 transport-belt 57,127 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b88 transport-belt 58,127 S net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b89 transport-belt 58,128 S net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b90 transport-belt 62,128 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b91 transport-belt 63,128 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b92 transport-belt 64,128 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b93 transport-belt 65,128 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b94 transport-belt 66,128 E net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/b95 transport-belt 67,128 N net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/i0 long-handed-inserter 6,127 W net=bay_pmbay/s0s_
+e ~bay_pmbay/s0s_/i1 long-handed-inserter 60,128 W net=bay_pmbay/s0s_
 e ~bay_pmbay/s0s_/u0 underground-belt 4,73 S net=bay_pmbay/s0s_ ug=in
 e ~bay_pmbay/s0s_/u1 underground-belt 4,78 S net=bay_pmbay/s0s_ ug=out
+e ~bay_pmbay/s0s_/u2 underground-belt 9,127 E net=bay_pmbay/s0s_ ug=in
+e ~bay_pmbay/s0s_/u3 underground-belt 14,127 E net=bay_pmbay/s0s_ ug=out
+e ~bay_pmbay/s0s_/u4 underground-belt 19,127 E net=bay_pmbay/s0s_ ug=in
+e ~bay_pmbay/s0s_/u5 underground-belt 24,127 E net=bay_pmbay/s0s_ ug=out
 e ~bay_pmbay/s1n_/b0 transport-belt 4,10 E net=bay_pmbay/s1n_
 e ~bay_pmbay/s1n_/b1 transport-belt 5,10 E net=bay_pmbay/s1n_
 e ~bay_pmbay/s1n_/b2 transport-belt 6,10 S net=bay_pmbay/s1n_

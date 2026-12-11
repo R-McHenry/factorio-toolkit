@@ -144,6 +144,14 @@ class LaneRulesTest(unittest.TestCase):
         self.assertAlmostEqual(lanes.inserter_rate("stack-inserter"), 12.5)
         self.assertAlmostEqual(lanes.inserter_rate("fast-inserter", hand=3, onto_belt=True),
                                7.5 * 0.75)
+        # measured in the oracle (tools/measure_onto_belt.py): 3.733, 4.667, 6.917 and 16.367
+        for name, hands, belt, got in (
+                ("long-handed-inserter", (4, 1), "transport-belt", 3.733),
+                ("long-handed-inserter", (4, 1), "turbo-transport-belt", 4.667),
+                ("bulk-inserter", (1, 12), "transport-belt", 6.917),
+                ("bulk-inserter", (1, 12), "turbo-transport-belt", 16.367)):
+            rate = lanes.inserter_rate(name, hands[0], hands[1], onto_belt=belt, cat=CAT)
+            self.assertLess(abs(rate - got) / got, 0.05, (name, belt, rate))
         self.assertIsNone(lanes.inserter_rate("modded-inserter"))
         self.assertAlmostEqual(lanes.lane_rate(CAT, "transport-belt"), 7.5)
         self.assertAlmostEqual(lanes.lane_rate(CAT, "turbo-transport-belt"), 30.0)
