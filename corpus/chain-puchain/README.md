@@ -40,6 +40,19 @@ The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserte
 
 Driver ends are free supply in the oracle (O2); their figures are what the routes inside must carry, and only the consumer ends are admitted on (C2).
 
+## Green circuit lanes
+
+`puchain.fk` writes `rate=18.1452/s` on `pu.g_in` in `net green1` and `net green2` (SPEC A5): the
+two lanes of the green belt into the PU stack (`lanes green1 | green2`) carry what the chain's
+purpose needs, half each. The figure is the plan's: `fkcore.plan.plan('processing-unit', 2.25/s)`
+(assembling machine 3, productivity module 2) takes 36.2903/s of electronic-circuit into the PU
+assemblers, 18.1452/s a lane. Without it the ask table gives each lane the need of all 8 PU
+cells at full speed with their beacons (SPEC A2), capped by that lane's own green cells' make:
+34.6/s a lane, more than one lane carries even at turbo (30/s), because P1 owes every feeder of a
+net the whole need and the PU cells are built for more than 2.25/s. The oracle's record of the
+stored layout shows the PU assemblers taking 39.8/s of electronic-circuit in all, under
+22.5/s a lane. The outer asks are unchanged, so `admitted.json` still holds.
+
 ## Status
 
 See `docs/notes-corpus.md` (the bay triage): elaboration on main, the offline judge's figure on this layout, and the route step's figure.

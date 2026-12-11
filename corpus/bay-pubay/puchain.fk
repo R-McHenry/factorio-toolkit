@@ -50,8 +50,8 @@ module PUChain size 140x52 {
   net cu3: cuc.pl_out -> g3.in_in
   net fe3: fec.pl_out -> g3.in_in
   # a lane each: on one belt the two lines' circuits shared a lane, 22.5/s for ~38/s of units
-  net green1 items electronic-circuit: g1.g_out -> pu.g_in
-  net green2 items electronic-circuit: g2.g_out -> pu.g_in
+  net green1 items electronic-circuit: g1.g_out -> pu.g_in rate=18.1452/s
+  net green2 items electronic-circuit: g2.g_out -> pu.g_in rate=18.1452/s
   lanes green1 | green2
   net green3: g3.g_out -> red.gp_in, red2.gp_in
   net plastic: plas.p_out -> red.gp_in, red2.gp_in
