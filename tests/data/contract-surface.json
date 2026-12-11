@@ -37,6 +37,9 @@
   "elaborate": [
    "o"
   ],
+  "ends": [
+   "o"
+  ],
   "find": [
    "code",
    "where",
@@ -221,6 +224,25 @@
     "bootstrap",
     "platform"
    ]
+  ],
+  "EndRow": [
+   "fields",
+   "cell",
+   "key",
+   "name",
+   "lanes",
+   "takers",
+   "machines",
+   "nets",
+   "fed",
+   "end",
+   "leaves"
+  ],
+  "Ends": [
+   "fields",
+   "rows",
+   "lines",
+   "checks"
   ],
   "Floorplan": [
    "fields",
@@ -447,6 +469,12 @@
    "cat",
    "previous",
    "sized"
+  ],
+  "ends": [
+   "args",
+   "flat",
+   "layout",
+   "cat"
   ],
   "floorplan": [
    "args",

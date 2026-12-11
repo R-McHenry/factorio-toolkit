@@ -2199,6 +2199,143 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     return Judged(rows, nets, verdict, lines, found)
 
 
+__all__ += ["ends", "Ends", "EndRow"]
+
+
+@dataclass(frozen=True)
+class EndRow:
+    """One cell of a layout that an inserter takes from into a machine (SPEC E1).
+
+    ``end`` true: the cell is an end (SPEC part 1): at least one inserter takes from it into a
+    machine and nothing else leaves it but inserters dropping into a machine. ``end`` false:
+    inserters take from it into a machine but something else leaves too (``leaves``: a belt it
+    runs on into, an underground's tunnel, an inserter dropping onto a carrier).
+
+    ``cell``: (x, y), the cell the inserters take from (a splitter's: the half they take from).
+    ``key`` and ``name``: the carrier on it (a belt, an underground end, a splitter, or a route's
+    own hold chest). ``lanes``: the lanes of it whose items the inserters take (L, R: a lane
+    that carries an item a taker moves, by the lane trace, so a filtered taker takes only its
+    items' lanes; a hold chest has none, ``()``). ``takers``: the keys of the inserters that
+    take from it into a machine; ``machines``: the key of the machine each drops into, in the
+    takers' order. ``nets``: the nets whose items arrive there, on either lane (the ``net=`` of
+    every laid carrier whose items the lane physics bring to the cell, kept where the net
+    carries an item that arrives). ``fed``: ((key, how), ...) what feeds it: ``straight`` | ``turn``
+    (a belt behind it), ``side`` | ``ug_side`` (a belt into its side), ``tunnel`` (its
+    underground entrance: the cell is an exit), ``drop`` (an inserter), ``mine`` (a drill).
+    ``leaves``: ((key, how), ...) what else leaves it, the same words, ``pickup`` for an
+    inserter that takes from it onto a carrier; () for an end."""
+    cell: tuple
+    key: str
+    name: str
+    lanes: tuple
+    takers: tuple
+    machines: tuple
+    nets: tuple
+    fed: tuple
+    end: bool = True
+    leaves: tuple = ()
+
+
+@dataclass
+class Ends:
+    """``ends``' result: ``rows`` [EndRow], the ends first (``end`` true), then the cells an
+    inserter takes from into a machine that are not ends, each group in cell order."""
+    rows: list
+    lines: list = field(default_factory=list)
+    checks: list = field(default_factory=list)
+
+    @property
+    def ends(self):
+        return [r for r in self.rows if r.end]
+
+
+def ends(flat, layout, cat) -> Ends:
+    """Every end of a laid-out factory (SPEC E1), from its lane graph. ``layout`` is the cell
+    layout and ``flat`` its netlist; the rows hold cells and keys.
+
+    An end (SPEC part 1) is a cell that at least one inserter takes from into a machine, and
+    that nothing else leaves except inserters dropping into a machine. What feeds it does not
+    matter: a belt, an underground exit, an inserter. Read on the lane graph (``lanes.build``):
+    a carrier (a belt, an underground end, a splitter, a route's own hold chest ``~net/c0``)
+    with a ``pickup`` edge into an inserter whose every drop is into a machine node. A machine
+    or a chest of the netlist is a connection, not an end, though an inserter takes from it.
+    A cell an inserter takes from into a machine that something else also leaves is a row with
+    ``end`` false. A splitter's lane node stands for both of its halves: what leaves either
+    half leaves it.
+
+    The lanes taken from are the lanes whose items the takers move, by the netlist's physics
+    (``lanes.traced``): an inserter picks from both lanes, so a lane nothing arrives on gives it
+    nothing, and a filtered one takes only its items' lanes. The nets are the laid carriers' ``net=`` carried along the lane graph
+    (``lanes.reach``), so a net that leaks onto the end is named there too."""
+    from . import routed as routedmod
+    clay = _in(layout, cat, flat)
+    lg = lanesmod.build(clay, cat)
+    g = lg.graph
+    ports = expand.port_edges(flat, layout, cat) if flat.ports else None
+    _lg, have = lanesmod.traced(clay, cat, flat, ports, lg)
+    labels = routedmod.lane_nets(clay, lg)
+    arrive = lanesmod.reach(lg, [(n, net) for n, nets in labels.items() for net in nets])
+    by_key = {}
+    for nid, n in lg.nodes.items():
+        if n.kind in ("lane", "splitter", "hold"):
+            by_key.setdefault(n.key, []).append(nid)
+    rows = []
+    for key, nids in by_key.items():
+        takers, leaves = {}, []
+        for nid in nids:
+            for e in lg.out.get(nid, ()):
+                dst = lg.nodes[e.dst]
+                if e.via == "pickup" and dst.kind == "inserter":
+                    drops = lg.out.get(e.dst, ())
+                    into = [d.dst[0] for d in drops if lg.nodes[d.dst].kind == "machine"]
+                    if drops and len(into) == len(drops):
+                        takers.setdefault(dst.key, into[0])
+                    elif drops and (dst.key, "pickup") not in leaves:
+                        leaves.append((dst.key, "pickup"))
+                    # an inserter that drops nowhere moves nothing
+                elif (e.dst[0], e.via) not in leaves:
+                    leaves.append((e.dst[0], e.via))
+        if not takers:
+            continue
+        fed = []
+        for nid in nids:
+            for e in lg.inn.get(nid, ()):
+                if e.via != "pickup" and (e.src[0], e.via) not in fed:
+                    fed.append((e.src[0], e.via))
+        took = set().union(*(have.get((i, ""), ()) for i in takers))
+        lanes = tuple(nid[1] for nid in nids if nid[1] and set(have.get(nid, ())) & took)
+        items = set().union(*(have.get(nid, ()) for nid in nids))
+        nets = set().union(*(arrive.get(nid, ()) for nid in nids))
+        nets = sorted(n for n in nets if n not in flat.nets or not items
+                      or items & set(flat.nets[n].items))
+        cells_of = {}
+        for ins in takers:
+            hand = g.inserter_tiles(ins)
+            tile = tuple(hand[0]) if hand is not None and g.at.get(tuple(hand[0])) == key \
+                else layout.xy(layout.entities[key])
+            cells_of.setdefault(tile, []).append(ins)
+        for cell, mine in sorted(cells_of.items(), key=lambda t: (t[0][1], t[0][0])):
+            rows.append(EndRow(cell, key, g.nodes[key].name, lanes, tuple(mine),
+                               tuple(takers[i] for i in mine), tuple(nets),
+                               tuple(fed), not leaves, tuple(leaves)))
+    rows.sort(key=lambda r: (not r.end, r.cell[1], r.cell[0]))
+    n_end = sum(1 for r in rows if r.end)
+    lines = [f"{n_end} end{'' if n_end == 1 else 's'}; {len(rows) - n_end} cell"
+             f"{'' if len(rows) - n_end == 1 else 's'} an inserter takes from into a machine "
+             "that something else also leaves"]
+    for r in rows:
+        x, y = r.cell
+        lines.append(
+            f"  {'end' if r.end else 'not an end'} ({x}, {y}) {r.key} {r.name}"
+            + (f" lanes {','.join(r.lanes)}" if r.lanes else "")
+            + ": taken by " + ", ".join(f"{i} into {m}" for i, m in zip(r.takers, r.machines))
+            + "; fed by " + (", ".join(f"{k} ({how})" for k, how in r.fed) or "nothing")
+            + "; nets " + (", ".join(r.nets) or "none")
+            + ("" if r.end else "; also leaves to "
+               + ", ".join(f"{k} ({how})" for k, how in r.leaves)))
+    return Ends(rows, lines, [])
+
+
 #: what a layout's entity is to a net (``search``'s ``role``)
 SEARCH_ROLES = ("driver", "consumer", "carrier")
 __all__ += ["search", "SEARCH_ROLES"]      # said here: the list above is the router branch's too
@@ -2208,7 +2345,7 @@ def search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=No
     """Step data searched by net, role, kind and area (SPEC B11). -> a list, in the data's order.
 
     ``data`` is a layout (``fkp.Layout``: its entities are searched) or a table of rows (an
-    ``AskTable``, a ``Judged``, or a list of rows).
+    ``AskTable``, a ``Judged``, an ``Ends``, or a list of rows).
 
     - ``net``: a net's name. An entity is on a net when it is a carrier of it (its ``net``
       attribute) or, with ``flat`` (the factory's netlist), an end of it.
@@ -2217,18 +2354,23 @@ def search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=No
     - ``kind``: of an entity, its name or its catalog kind (``inserter``, ``transport-belt``;
       ``cat``); of a row, its ``kind`` (``holder`` | ``port``).
     - ``area``: a box (x0, y0, x1, y1), its first and last cells: an entity's origin cell
-      inside it. Rows have no place: ``area`` with a table is a ValueError."""
+      inside it. Of an ``Ends``' rows (``EndRow``), its cell inside it; a ``net`` is one of its
+      ``nets``. Other rows have no place: ``area`` with them is a ValueError."""
     if role is not None and role not in SEARCH_ROLES:
         raise ValueError(f"search: role is one of {', '.join(SEARCH_ROLES)}, not {role!r}")
     ents = getattr(data, "entities", None)
     if ents is None:
-        if area is not None:
+        rows = list(getattr(data, "rows", data))
+        placed = isinstance(data, Ends) or bool(rows) and all(hasattr(r, "cell") for r in rows)
+        if area is not None and not placed:
             raise ValueError("search: rows have no place; area searches a layout")
         if role == "carrier":
             return []
-        return [r for r in getattr(data, "rows", data)
-                if (net is None or r.net == net) and (role is None or r.role == role)
-                and (kind is None or getattr(r, "kind", None) == kind)]
+        return [r for r in rows
+                if (net is None or getattr(r, "net", None) == net or net in getattr(r, "nets", ()))
+                and (role is None or getattr(r, "role", None) == role)
+                and (kind is None or getattr(r, "kind", None) == kind)
+                and (area is None or cells.in_box(cells.box(*area), r.cell))]
     ends = {}                                   # entity key -> {(net, role)}
     if flat is not None:
         for name, n in flat.nets.items():

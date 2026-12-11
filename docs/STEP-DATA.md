@@ -211,6 +211,35 @@ way and a missing pump as stated bounds. A lane holding an item its net does not
 trace, `lanes.foreign`) makes its net short, `unresolved`, naming where the item gets on. An end's
 `own` above its `rate` is not a shortfall: the judge's last line counts such ends.
 
+### ends(flat, layout, cat) -> Ends
+
+Every end of one laid-out factory (SPEC E1), read on its lane graph. As a script step, `ends`
+(`b.ends()`) reads every factory that has a layout, keeps `ctx.ends` `{factory: Ends}` and writes
+`out/ends.txt`. The default build does not call it.
+
+An end (SPEC part 1) is a cell that at least one inserter takes from into a machine and that
+nothing else leaves but inserters dropping into a machine; what feeds it does not matter. Here
+the cell holds a carrier: a belt, an underground end, a splitter, or a route's own hold chest
+(`~net/c0`, between two hands). A machine or a chest of the netlist is a connection, not an end,
+though an inserter takes from it; a single hand from one machine into another has no end. A cell
+an inserter takes from into a machine that something else also leaves (a belt that runs on, an
+underground entrance, a hand that drops onto a carrier) is a row with `end` false.
+
+`EndRow`, one per cell, the ends first, each group in cell order (`Ends.ends`: the ends alone):
+
+| Field | Meaning |
+|---|---|
+| `cell` | (x, y): the cell the inserters take from (a splitter's: the half) |
+| `key`, `name` | the carrier on it |
+| `lanes` | the lanes whose items the takers move (`L`, `R`), by the lane trace (`lanes.traced`): a lane nothing arrives on gives nothing, a filtered hand takes only its items' lanes; `()` for a hold chest |
+| `takers` | the keys of the inserters that take from it into a machine |
+| `machines` | the key of the machine each taker drops into, in the takers' order |
+| `nets` | the nets whose items arrive there, on either lane: every laid carrier's `net=` carried along the lane graph (`lanes.reach`), kept where the net carries an item that arrives; a net that leaks onto the end is named too |
+| `fed` | `((key, how), ...)`: what feeds it, `how` the lane graph's edge: `straight`, `turn`, `side`, `ug_side`, `tunnel` (the cell is an underground exit), `drop` (an inserter), `mine` |
+| `end` | true: an end; false: something else leaves too |
+| `leaves` | `((key, how), ...)` what else leaves, the same words, `pickup` for a hand that takes from it onto a carrier; `()` for an end |
+
+`steps.search(ends, net=, area=)` finds rows by one of their `nets` and by cell.
 
 ### place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placement
 

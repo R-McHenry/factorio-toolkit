@@ -132,6 +132,7 @@ class Ctx:
     asks: dict = field(default_factory=dict)         # factory -> steps.AskTable (the asks step)
     judged: dict = field(default_factory=dict)       # factory -> steps.Judged (the judge step)
     verdict: object = None                           # steps.Verdict over every factory
+    ends: dict = field(default_factory=dict)         # factory -> steps.Ends (the ends step)
     sized: object = None                             # the size step's fkcore.size.Sizing
     steps: list = field(default_factory=list)        # the script's step names, in order
     source: dict = field(default_factory=dict)       # {source file: sha1} as the run began
@@ -571,6 +572,25 @@ def s_judge(ctx, args):
     ctx.verdict = stepsmod.Verdict.of(nets)
     ctx.last = ctx.judged
     lines.append(ctx.verdict.line)
+    return lines, checks
+
+
+def s_ends(ctx, args):
+    """Every end of each laid-out factory (SPEC E1, ``steps.ends``): the cells an inserter
+    takes from into a machine that nothing else leaves, and the ones something else leaves
+    too, marked not ends. Kept as ``ctx.ends`` {factory: Ends}; the report lists them."""
+    _opts(args)
+    lines, checks = [], []
+    ctx.ends = {}
+    for factory, flat in ctx.flats.items():
+        lay = ctx.layouts.get(factory)
+        if lay is None:
+            continue
+        got = ctx.ends[factory] = stepsmod.ends(flat, lay, ctx.cat)
+        lines.append(f"{factory}: {got.lines[0]}")
+        lines += got.lines[1:]
+        checks += [Check(c.code, f"{factory} {c.where}", c.msg, c.line) for c in got.checks]
+    ctx.last = ctx.ends
     return lines, checks
 
 
@@ -3260,7 +3280,7 @@ def s_stop_on(ctx, args):
 STEPS = {
     "read_surface": s_read_surface, "read_terrain": s_read_terrain, "run_models": s_run_models,
     "elaborate": s_elaborate, "size": s_size, "asks": s_asks, "report_rates": s_report_rates,
-    "place": s_place, "judge": s_judge, "seed": s_seed, "unroute": s_unroute, "hold": s_hold,
+    "place": s_place, "judge": s_judge, "ends": s_ends, "seed": s_seed, "unroute": s_unroute, "hold": s_hold,
     "route": s_route, "hands": s_hands, "tier": s_tier,
     "cover_power": s_cover_power, "cover_robots": s_cover_robots, "floorplan": s_floorplan,
     "report_checks": s_report_checks, "report_bom": s_report_bom, "write_layout": s_write_layout,

@@ -100,6 +100,7 @@ copyreg.pickle(transform.Piece, _piece_args)
 
 #: the steps whose result is saved (B17): the ones that read no game
 SAVED = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "asks", "judge",
+         "ends",
          "report_rates",
          "place", "route", "hands", "tier", "cover_power", "cover_robots", "floorplan",
          "report_checks", "write_layout", "stop_on")
@@ -678,6 +679,11 @@ class Build:
         """``steps.judge`` for each factory laid out, and the build's verdict (SPEC part 6).
         ``capped=``. -> {factory: Judged}; the verdict is ``b.ctx.verdict``."""
         return self.step("judge", **o)
+
+    def ends(self, **o):
+        """``steps.ends`` for each factory laid out: every end (SPEC E1), and the cells an
+        inserter takes from into a machine that are not ends. -> {factory: Ends}"""
+        return self.step("ends", **o)
 
     def report_rates(self, **o):
         """``steps.report_rates``: the nominal rates, and the routed ones once laid. -> Rates"""
