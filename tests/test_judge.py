@@ -327,14 +327,13 @@ class AgainstTheOracle(unittest.TestCase):
 
     def test_admitted_hourglasses_and_the_stack(self):
         sys.path.insert(0, os.path.join(ROOT, "tools"))
-        import judge_corpus
         import corpus as C
         want = ("hourglass-8to8", "hourglass-16to4", "hourglass-uneven", "smelter-stack")
         seen = 0
         for e in C.entries(which="all"):
             if e.name not in want or not e.admitted:
                 continue
-            o = judge_corpus.one(e, CAT)
+            o = C.judge_summary(e, CAT)
             self.assertTrue(o["complete"], (e.name, o["verdict"]))
             # the table worked from the design is the entry's asks.json
             self.assertEqual(o["table_vs_asks_json"][0], 0, e.name)

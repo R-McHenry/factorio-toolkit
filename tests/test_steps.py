@@ -731,7 +731,7 @@ class OneToleranceInOnePlace(unittest.TestCase):
         import sys
         from fkcore import tolerances
         tools = os.path.join(ROOT, "tools")
-        for name in ("corpus.py", "judge_corpus.py", "hourglass_oracle.py",
+        for name in ("corpus.py", "hourglass_oracle.py",
                      "oracle_pool_bench.py", "fuzz_bench.py"):
             with open(os.path.join(tools, name), encoding="utf-8") as fh:
                 code = "\n".join(ln.split("#", 1)[0] for ln in fh.read().splitlines())

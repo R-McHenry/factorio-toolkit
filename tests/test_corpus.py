@@ -1,6 +1,6 @@
 """The corpus (SPEC part 12): every entry's format, admission's comparison against a fake oracle, the
-offline judge on stored layouts and the rounds. No game runs; two small hourglass cases are routed.
-Budget: 20 s."""
+build's one judge on stored layouts and the rounds. No game runs; two small hourglass cases are
+routed. Budget: 20 s."""
 from __future__ import annotations
 
 import json
@@ -97,11 +97,17 @@ class FormatTest(unittest.TestCase):
             self.assertTrue(any(p.startswith("c0: no rate") for p in got), got)
             asks["ends"]["c0"]["rate"] = 0.8
             del asks["ends"]["c99"]
+            # P1: the total is the lesser of supply and need; a consumer asked more than the
+            # drivers supply leaves it at the supply, a total off both is found
             asks["ends"]["c1"]["rate"] = 9.0
             with open(os.path.join(d, "asks.json"), "w", encoding="utf-8") as fh:
                 json.dump(asks, fh)
+            self.assertEqual(corpus.check_entry(corpus.Entry(d), CAT), [])
+            asks["nets"]["plates"]["total"] = 5.0
+            with open(os.path.join(d, "asks.json"), "w", encoding="utf-8") as fh:
+                json.dump(asks, fh)
             got = corpus.check_entry(corpus.Entry(d), CAT)
-            self.assertTrue(any("but its consumers ask" in p for p in got), got)
+            self.assertTrue(any("but P1 gives" in p for p in got), got)
         finally:
             shutil.rmtree(tmp)
 
@@ -225,11 +231,23 @@ class AdmitTest(unittest.TestCase):
 
 
 class JudgeTest(unittest.TestCase):
-    """SPEC C1, C5 and A7: the offline judge's figure per end, met at 99%."""
-    def test_the_stored_hourglass_layout_meets_its_asks_offline(self):
+    """SPEC C1, C5 and A7: the build's one judge (steps.judge against steps.asks) grades the
+    corpus; its figure per end, met at 99%."""
+    def test_the_stored_hourglass_layout_is_complete(self):
+        """SPEC C1: a design meets its asks when the one judge's verdict is complete."""
         e = next(x for x in ENTRIES if x.name == "hourglass-8to8")
-        rows = corpus.judge_stored(e, CAT)
-        self.assertTrue(all(corpus.met(a, g) for _e, role, _i, a, g in rows if role == "consumer"))
+        g, rows = corpus.grade_stored(e, CAT)
+        self.assertTrue(g.complete, g.verdict)
+        self.assertTrue(g.verdict.startswith("verdict: complete"))
+        self.assertTrue(all(corpus.met(a, x) for _e, role, _i, a, x in rows if role == "consumer"))
+
+    def test_the_rows_are_the_judge_s_own(self):
+        """SPEC A3: the asked figure of a row is the ask table's, the judged one the judge's."""
+        e = next(x for x in ENTRIES if x.name == "hourglass-8to8")
+        g, rows = corpus.grade_stored(e, CAT)
+        mine = {(g.names.get(r.end, r.end), r.role): (r.asked, r.got) for r in g.judged.rows}
+        for end, role, _i, asked, got in rows:
+            self.assertEqual(mine[(end, role)], (asked, got), end)
 
     def test_port_ends_are_judged(self):
         e = next(x for x in ENTRIES if x.name == "balancer-4x4")
@@ -286,6 +304,35 @@ class RoundsTest(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             rows = corpus.run_rounds(e, CAT, corpus.load_rounds())
         self.assertEqual([(r["round"], r["met"]) for r in rows], [(1, True)])
+        self.assertTrue(rows[0]["verdict"].startswith("verdict: complete"))
+        self.assertTrue(rows[0]["outer"])
+
+    def test_a_round_passes_on_the_full_verdict_not_the_outer_consumers(self):
+        """SPEC C1, C6: a round whose outer consumers are met but whose verdict is short (an
+        interior net short) does not pass; both readings are reported."""
+        import contextlib
+        import dataclasses
+        import io
+        from unittest import mock
+        from fkcore import steps
+        e = next(x for x in ENTRIES if x.name == "hourglass-8to8")
+        real = corpus.judge_build
+
+        def short_inside(*a, **k):
+            g = real(*a, **k)
+            net = next(iter(g.judged.nets))
+            g.judged.nets[net] = dataclasses.replace(
+                g.judged.nets[net], status="short", cls="unresolved", why="an interior net")
+            g.judged.verdict = steps.Verdict.of(g.judged.nets.values())
+            return g
+        with mock.patch.object(corpus, "judge_build", short_inside), \
+                contextlib.redirect_stdout(io.StringIO()):
+            rows = corpus.run_rounds(e, CAT, corpus.load_rounds()[:1])
+        (r,) = rows
+        self.assertFalse(r["met"])
+        self.assertTrue(r["outer"])
+        self.assertTrue(r["verdict"].startswith("verdict: short"))
+        self.assertEqual([n[:3] for n in r["nets"]], [["plates", "short", "unresolved"]])
 
     def test_a_round_the_toolkit_cannot_tell_apart_is_not_run_again(self):
         e = next(x for x in ENTRIES if x.name == "hourglass-16to4")

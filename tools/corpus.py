@@ -28,8 +28,13 @@ An entry is ``corpus/<name>/``:
 - ``README.md``: where it came from, what rates and why.
 - ``admitted.json``: the oracle's record, written by ``admit`` on a pass only.
 
-``route`` prints, per consumer end, asked (asks.json), judged (``fkcore.routed``: what the end
-gets as routed), the ratio and met at 99% (A7), then the net's total (A4); last one summary line.
+``route`` and ``judge`` grade a build with the build's one judge (``steps.judge`` against the
+design's own ask table, ``steps.asks``): a design passes a round when the verdict is complete,
+interior nets included (every net connected, nothing leaking, every ask met). Each round prints
+the verdict line, each net that is not complete with its class, reason and short rows, and
+beside it the outer consumers' reading (asks.json's consumer ends as the judge carries them, the
+ends the oracle measures). ``judge`` adds the oracle's record of the stored layout per consumer
+end (C5) and every end where the ask table and asks.json differ.
 ``admit`` places ``layout.fkp`` in the oracle, feeds it (free supply at drivers, a counted sink at
 consumers, capped at the ask; a no-ask end's sink only proves connection), measures, and passes
 when every consumer end
@@ -291,92 +296,86 @@ def force_hands(entry):
     return int(f.get("hand", 1)), int(f.get("bulk_hand", 1))
 
 
-def judge_rows(entry, flat, lay, cat):
-    """[(end, role, item, asked, judged)] for every end of asks.json, judged by fkcore.routed on
-    ``lay``; ``judged`` None where the judge has no figure for the end."""
-    ports = getattr(flat, "ports", {}) or {}
-    if any(end in ports for end in entry.ends):
-        return port_rows(entry, flat, lay, cat)
+class Graded:
+    """One build judged: ``table`` the design's ask table (``steps.asks``, SPEC A3), ``judged``
+    the one judge's result (``steps.judge``: rows, nets, verdict), ``names`` {end key: asks.json
+    end name} (``end_names``), ``flat`` the design."""
+
+    def __init__(self, flat, table, judged, names):
+        self.flat, self.table, self.judged, self.names = flat, table, judged, names
+
+    @property
+    def complete(self):
+        return self.judged.verdict.complete
+
+    @property
+    def verdict(self):
+        return self.judged.verdict.line
+
+    def short_nets(self):
+        """[(net, status, class, why, asked, got)] of every net that is not complete, as the
+        judge grades it (SPEC J3, J5)."""
+        return [(n, x.status, x.cls, x.why, x.asked, x.got)
+                for n, x in self.judged.nets.items() if x.status != "complete"]
+
+    def short_rows(self, net):
+        """The judge's rows of ``net`` that are not met, in the asks.json names where an end has
+        one: [(end, role, item, asked, got, why)]."""
+        return [(self.names.get(r.end, r.end), r.role, r.item, r.asked, r.got, r.why)
+                for r in self.judged.of(net) if r.met is False]
+
+
+def round_caps(build):
+    """The judge's ``capped`` words of a round (SPEC J3, J4): its ``hands`` and ``tier`` allow
+    lists where they leave a rung out, as ``fkcore.flow`` words them for the default build."""
+    words = []
+    h = build.get("hands") or {}
+    if h and h.get("mode") != "maximize" and h.get("allow"):
+        from fkcore import hands as handsmod
+        if not set(handsmod.HANDS) <= set(h["allow"]):
+            words.append(f"hands --allow {','.join(h['allow'])}")
+    t = build.get("tier") or {}
+    if t:
+        from fkcore import tiers
+        allow = t.get("allow") or []
+        if t.get("mode") == "yellow":
+            words.append("tier --allow yellow")
+        elif not set(tiers.TIERS) <= set(allow):
+            words.append(f"tier --allow {','.join(allow)}")
+    return tuple(words)
+
+
+def judge_build(entry, flat, lay, cat, capped=(), failed=None):
+    """The build's one judge (``steps.judge``, SPEC part 6) on ``lay`` against the design's own
+    ask table (``steps.asks``, A3), with the entry's force. -> Graded."""
     from fkcore import steps
+    table = steps.asks(flat, cat)
     hand, bulk = force_hands(entry)
-    rr = steps.routed_rates(flat, lay, cat, hand=hand, bulk_hand=bulk)
-    rows = []
-    for end, a in entry.ends.items():
-        item, role = a.get("item"), a.get("role")
-        got = None
-        key = end_key(flat, end) or end
-        nid = (key, "")
-        if role == "consumer":
-            if key in flat.machines and flat.machines[key].extra.get("port"):
-                got = sum(rr.res.flow.get((key, ln), {}).get(item, 0.0) for ln in ("L", "R"))
-            elif nid in rr.res.delivered or key in flat.machines:
-                got = rr.res.delivered.get(nid, {}).get(item, 0.0)
-        elif role == "driver":
-            if nid in rr.res.supplied or key in flat.machines:
-                got = rr.res.supplied.get(nid, {}).get(item, 0.0)
-        rows.append((end, role, item, a.get("rate"), got))
-    return rows
+    j = steps.judge(flat, lay, cat, table, force=steps.Force(hand, bulk), failed=failed,
+                    capped=tuple(capped))
+    return Graded(flat, table, j, end_names(flat))
 
 
-def _port_lanes(port, lg, ent):
-    """{lane node: [items]} of a port's belt end: a one-lane port its pinned lane, a pair each
-    lane its own items, else both lanes every item."""
-    out = {}
-    for ln in ("L", "R"):
-        nid = (ent, ln)
-        if nid not in lg.nodes or (port.lane and port.lane != ln):
-            continue
-        items = list(port.items) if ln == "L" or port.right is None else list(port.right)
-        out[nid] = items
-    return out
-
-
-def port_rows(entry, flat, lay, cat):
-    """The judge for a design whose ends are sealed ports (a bay, a module alone): the flow
-    solver (``fkcore.throughput``) over the layout's lane graph with the design's own machines
-    and chests as ``fkcore.routed`` sets them up, free supply on the belt just inside every
-    ``in`` port and an unlimited sink on the one inside every ``out`` port (what the oracle's
-    ``feed`` stands there). ``judged``: what crosses each port."""
-    from fkcore import cells, expand, rates, steps
-    from fkcore import throughput as tp
-    edges = expand.port_edges(flat, lay, cat)
-    hand, bulk = force_hands(entry)
-    lg = steps.lane_graph(lay, cat, hand=hand, bulk_hand=bulk)
-    view, _ins, _outs = rates.open_ports(flat)      # as fk lab's rate model sees a module alone
-    model = rates.solve(view)
-    flat._port_edges = edges
-    machines, supply, demand, _base = steps.routed_ends(view, lay, cat, model, lg)
-    at = {}
-    for e in lay.entities.values():
-        # the cell under the entity's middle, from its doubled centre
-        cx2, cy2 = cells.centre2(lay.xy(e), cat.size(e.name), lay.dir(e))
-        at.setdefault((cx2 // 2, cy2 // 2), e.key)
-    lanes_of = {}
-    for key, pe in edges.items():
-        if key not in entry.ends:
-            continue
-        port = flat.ports[key]
-        ent = at.get(tuple(pe.inside))
-        if ent is None or pe.fluid:
-            continue
-        lanes_of[key] = _port_lanes(port, lg, ent)
-        for nid, items in lanes_of[key].items():
-            table = supply if port.dir == "in" else demand
-            table[nid] = {i: INF for i in items}
-    res = tp.solve(lg, supply=supply, demand=demand, machines=machines)
-    rows = []
-    for end, a in entry.ends.items():
-        item, role = a.get("item"), a.get("role")
-        got = None
-        if end in lanes_of:
-            table = res.supplied if role == "driver" else res.delivered
-            got = sum(table.get(n, {}).get(item, 0.0) for n in lanes_of[end])
+def judge_rows(entry, flat, lay, cat, graded=None):
+    """[(end, role, item, asked, judged)] for every end of asks.json, from the one judge's rows
+    (``judge_build``): ``asked`` the ask table's figure, ``judged`` what the judge says the end
+    carries with its net at its figures (None where the judge has no figure for it). An end the
+    table holds on more than one row of the same item and role (a holder on two nets) sums
+    them."""
+    g = graded or judge_build(entry, flat, lay, cat)
+    by = {}
+    for r in g.judged.rows:
+        k = (g.names.get(r.end, r.end), r.role, r.item)
+        if k in by:
+            a, got = by[k]
+            by[k] = (None if a is None and r.asked is None else (a or 0.0) + (r.asked or 0.0),
+                     None if got is None and r.got is None else (got or 0.0) + (r.got or 0.0))
         else:
-            key = end_key(flat, end) or end
-            table = res.supplied if role == "driver" else res.delivered
-            if key in flat.machines:
-                got = table.get((key, ""), {}).get(item, 0.0)
-        rows.append((end, role, item, a.get("rate"), got))
+            by[k] = (r.asked, r.got)
+    rows = []
+    for end, a in entry.ends.items():
+        asked, got = by.get((end, a.get("role"), a.get("item")), (a.get("rate"), None))
+        rows.append((end, a.get("role"), a.get("item"), asked, got))
     return rows
 
 
@@ -392,38 +391,39 @@ def _fmt(x):
     return "-" if x is None else ("inf" if x == INF else f"{x:.2f}")
 
 
-def print_rows(entry, rows, label="judged", tol=MET, drivers=False):
-    """Consumers (and drivers when asked), then each net's total (A4). -> all consumer asks met."""
-    print(f"-- {entry.name}")
-    print(f"  {'end':<16} {'role':<8} {'item':<18} {'asked':>8} {label:>8} {'ratio':>6}  met")
-    ok = True
-    for end, role, item, asked, got in sorted(rows, key=lambda r: (r[1] != "consumer", _nat(r[0]))):
-        if role != "consumer" and not drivers:
+def print_graded(entry, g, rows=None, oracle=None, detail=True):
+    """The verdict line; each net that is not complete with its class, reason, asked and got
+    (the judge's own grade) and its rows that are not met; then, as detail, asks.json's
+    consumer ends as the judge carries them (with the oracle's figure where ``oracle`` {end:
+    got} has one, and the C5 gap). -> complete."""
+    print(f"-- {entry.name}: {g.verdict}")
+    for net, status, cls, why, asked, got in g.short_nets():
+        print(f"  net {net}: {cls or status} (asked {_fmt(asked)}, got {_fmt(got)}): {why}"[:300])
+        for end, role, item, a, got_, w in g.short_rows(net):
+            print(f"      {role:<8} {end:<30} {item:<20} asked {_fmt(a):>7} got {_fmt(got_):>7}"
+                  + (f"  {w}" if w else ""))
+    if not detail:
+        return g.complete
+    rows = rows if rows is not None else judge_rows(entry, g.flat, None, None, g)
+    head = f"  {'end':<22} {'item':<18} {'asked':>8} {'judged':>8} {'ratio':>6}  met"
+    if oracle is not None:
+        head += f"  {'oracle':>8}  C5"
+    print(head)
+    for end, role, item, asked, got in sorted(rows, key=lambda r: _nat(r[0])):
+        if role != "consumer":
             continue
-        m = met(asked, got, tol) if role == "consumer" else None
-        if role == "consumer" and m is False:
-            ok = False
+        m = met(asked, got)
         ratio = "" if not asked or got is None else f"{got / asked:.3f}"
-        word = "intermittent" if asked is None else ("yes" if m else "NO" if m is False else "")
-        print(f"  {end:<16} {role:<8} {str(item):<18} {_fmt(asked):>8} {_fmt(got):>8} "
-              f"{ratio:>6}  {word}")
-    for net, n in (entry.asks.get("nets") or {}).items():
-        ends = [r for r in rows if r[1] == "consumer"
-                and entry.ends.get(r[0], {}).get("net") == net]
-        side = "total"
-        if not ends:                      # its consumers are machines inside: what the drivers
-            side = "put on"               # put on is what the net carried
-            ends = [r for r in rows if r[1] == "driver"
-                    and entry.ends.get(r[0], {}).get("net") == net]
-        total = n.get("total")
-        got = sum(r[4] or 0.0 for r in ends)
-        m = met(total, got, tol)
-        if m is False:
-            ok = False
-        print(f"  {'net ' + net:<16} {side:<8} {str(n.get('item')):<18} {_fmt(total):>8} "
-              f"{_fmt(got):>8} {'' if not total else f'{got / total:.3f}':>6}  "
-              f"{'yes' if m else 'NO' if m is False else '-'}")
-    return ok
+        word = "intermittent" if asked is None else ("yes" if m else "NO")
+        line = (f"  {end:<22} {str(item):<18} {_fmt(asked):>8} {_fmt(got):>8} {ratio:>6}  "
+                f"{word:<4}")
+        if oracle is not None:
+            o = oracle.get(end)
+            gap = judge_gap(asked, got, o)
+            line += f"  {_fmt(o):>8}  " + ("" if gap is None else
+                                           "GAP" if gap > JUDGE_TOL else "ok")
+        print(line)
+    return g.complete
 
 
 def _nat(s):
@@ -532,7 +532,9 @@ def after_route(e, flat, lay, cat, build):
 def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None):
     """Build the design with this toolkit at round ``rnd`` (a ROUNDS.json row; None: the
     toolkit's defaults), judge it. ``out``: write the layout there (no meta) instead of the
-    entry's own layout.fkp. -> (all met, seconds, routed layout, rows)."""
+    entry's own layout.fkp. The build is graded by the one judge (``judge_build``) with the
+    round's settings as its capped words (``round_caps``) and the route's failed nets. -> (the
+    verdict is complete, seconds, routed layout, rows, Graded)."""
     from fkcore import expand, steps
     flat = elaborate(e, cat)
     lay, _notes = expand.expand_factory(flat, cat)
@@ -548,11 +550,11 @@ def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None)
     built, steps_lines = after_route(e, flat, r.layout, cat, build)
     r.layout = built
     secs = time.time() - t0
-    rows = judge_rows(e, flat, r.layout, cat)
-    if quiet:
-        ok = all(met(a, g) is not False for _e, role, _i, a, g in rows if role == "consumer")
-    else:
-        ok = print_rows(e, rows)
+    g = judge_build(e, flat, r.layout, cat, capped=round_caps(build), failed=r.failed)
+    rows = judge_rows(e, flat, r.layout, cat, g)
+    ok = g.complete
+    if not quiet:
+        print_graded(e, g, rows)
     for ln in steps_lines:
         print("  " + ln[:160])
     print(f"  built in {secs:.1f} s{'; settings not taken here: ' + ', '.join(dropped) if dropped else ''}"
@@ -573,9 +575,9 @@ def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None)
         except fkp.InvariantError as exc:
             print(f"  NOT written: {str(exc).splitlines()[0]} {len(exc.problems)} problems, "
                   f"first {exc.problems[:2]}")
-            return ok, secs, r, rows
+            return ok, secs, r, rows, g
         if out:
-            return ok, secs, r, rows
+            return ok, secs, r, rows, g
         meta = {"toolkit": toolkit_id(), "settings": build,
                 "settings_dropped": dropped, "seconds": round(secs, 1),
                 "laid": datetime.date.today().isoformat(),
@@ -587,7 +589,7 @@ def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None)
             json.dump(meta, fh, indent=1)
             fh.write("\n")
         print(f"  wrote {e.path('layout.fkp')}")
-    return ok, secs, r, rows
+    return ok, secs, r, rows, g
 
 
 def add_circuits(flat, lay, cat):
@@ -642,10 +644,14 @@ def grow_frame(lay, cat):
 
 def run_rounds(e, cat, rounds, only=None, all_rounds=False, ladder=None, out_dir=None,
                quiet=True):
-    """Route ``e`` round by round (C6): stop at the first round whose every consumer end the
-    judge meets at 99%, unless ``all_rounds``. A round this toolkit cannot tell from an earlier
-    one (same effective settings) is not run again: it is reported as the same. -> [row]: {round,
-    same_as, met, secs, short, failed, dropped, layout}."""
+    """Route ``e`` round by round (C6): stop at the first round whose build the one judge calls
+    complete (every net connected, nothing leaking, every ask met, interior nets included),
+    unless ``all_rounds``. A round this toolkit cannot tell from an earlier one (same effective
+    settings) is not run again: it is reported as the same. -> [row]: {round, same_as, met (the
+    verdict is complete), verdict (its line), nets (the nets not complete: [net, status, class,
+    why, asked, got, [short rows]]), outer (every asks.json consumer end met, the reading the
+    oracle measures), short (those consumer ends not met: [end, got, asked]), secs, failed,
+    dropped, layout}."""
     from fkcore import steps
     out, seen = [], {}
     for rnd in rounds:
@@ -661,10 +667,13 @@ def run_rounds(e, cat, rounds, only=None, all_rounds=False, ladder=None, out_dir
                 break
             continue
         lay = os.path.join(out_dir, f"{e.name}-r{n}.fkp") if out_dir else None
-        ok, secs, r, rows = route_one(e, cat, ladder=ladder, out=lay, quiet=quiet, rnd=rnd)
-        short = [[end, round(g or 0.0, 3), a] for end, role, _i, a, g in rows
-                 if role == "consumer" and met(a, g) is False]
-        row = {"round": n, "same_as": None, "met": ok, "secs": round(secs, 1),
+        ok, secs, r, rows, g = route_one(e, cat, ladder=ladder, out=lay, quiet=quiet, rnd=rnd)
+        short = [[end, round(got or 0.0, 3), a] for end, role, _i, a, got in rows
+                 if role == "consumer" and met(a, got) is False]
+        nets = [[net, status, cls, why, asked, got, [list(x) for x in g.short_rows(net)]]
+                for net, status, cls, why, asked, got in g.short_nets()]
+        row = {"round": n, "same_as": None, "met": ok, "verdict": g.verdict, "nets": nets,
+               "outer": not short, "secs": round(secs, 1),
                "short": sorted(short, key=lambda x: _nat(x[0])), "failed": sorted(r.failed),
                "dropped": dropped, "layout": lay}
         seen[key] = row
@@ -707,8 +716,22 @@ def oracle_verdict(e, layout_path, oracle=None):
         shutil.rmtree(d, ignore_errors=True)
 
 
+def _round_words(r):
+    """A round's result in words: the verdict, and beside it the outer consumers' reading."""
+    words = r.get("verdict") or ("met" if r["met"] else "short")
+    words += "; outer consumers " + ("met" if r.get("outer", not r["short"]) else
+                                     "short: " + _short_text(r["short"]))
+    if r["failed"]:
+        words += "; failed " + ", ".join(r["failed"])
+    return words
+
+
 def cmd_route(es, write=False, ladder=None, only=None, all_rounds=False, with_oracle=False,
-              root=None):
+              root=None, keep=None):
+    """Each entry round by round (``run_rounds``): per round the verdict line, the outer
+    consumers' reading beside it, and each net that is not complete with its class, reason and
+    rows; the round the full verdict passes at and the round the outer consumers alone are met
+    at. ``keep``: a folder that keeps every round's layout and a ``rounds.jsonl`` of the rows."""
     import shutil
     import tempfile
     from fkcore.catalog import Catalog
@@ -717,8 +740,9 @@ def cmd_route(es, write=False, ladder=None, only=None, all_rounds=False, with_or
     rounds = load_rounds(root)
     print(f"toolkit {tid['version']} {tid['sha']} router {tid['router']} at {tid['root']}; "
           f"rounds from ROUNDS.json: {len(rounds)}")
-    tmp = tempfile.mkdtemp(prefix="corpus-route-")
-    n_ok, summary = 0, []
+    tmp = keep or tempfile.mkdtemp(prefix="corpus-route-")
+    os.makedirs(tmp, exist_ok=True)
+    n_ok, n_outer, summary = 0, 0, []
     try:
         for e in es:
             if not e.has("design.fk"):
@@ -728,22 +752,32 @@ def cmd_route(es, write=False, ladder=None, only=None, all_rounds=False, with_or
                 rows = run_rounds(e, cat, rounds, only, all_rounds, ladder, tmp)
             except Exception as exc:         # noqa: BLE001 - a row, the run goes on
                 print(f"-- {e.name}: {type(exc).__name__}: {exc}")
-                summary.append((e.name, None, 0.0))
+                summary.append((e.name, None, None, 0.0))
                 continue
             print(f"-- {e.name}")
             passed = next((r["round"] for r in rows if r["met"]), None)
+            outer = next((r["round"] for r in rows if r.get("outer")), None)
             for r in rows:
-                words = "met" if r["met"] else "short: " + _short_text(r["short"])
-                if r["failed"]:
-                    words += "; failed " + ", ".join(r["failed"])
                 same = f" (as round {r['same_as']}: this toolkit takes nothing more)" \
                     if r["same_as"] else ""
                 orc = ""
                 if with_oracle and r["layout"] and os.path.exists(r["layout"]):
                     v, w = oracle_verdict(e, r["layout"])
                     orc = f" | oracle: {v} ({w})"
-                print(f"  round {r['round']}: {words}{same}, {r['secs']:.1f} s{orc}")
-            print(f"  passes at round {passed}" if passed else "  passes at no round")
+                print(f"  round {r['round']}: {_round_words(r)}{same}, {r['secs']:.1f} s{orc}")
+                if r["same_as"]:
+                    continue
+                for net, status, cls, why, asked, got, short in r.get("nets", ()):
+                    print(f"    net {net}: {cls or status} (asked {_fmt(asked)}, got "
+                          f"{_fmt(got)}): {why}"[:300])
+                    for end, role, item, a, g, w in short:
+                        print(f"        {role:<8} {end:<30} {item:<20} asked {_fmt(a):>7} got "
+                              f"{_fmt(g):>7}" + (f"  {w}" if w else ""))
+            print((f"  passes at round {passed}" if passed else "  passes at no round")
+                  + "; outer consumers met at " + (f"round {outer}" if outer else "no round"))
+            if keep:
+                with open(os.path.join(keep, "rounds.jsonl"), "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps({"entry": e.name, "rounds": rows}, default=str) + "\n")
             if write and rows:
                 pick = next((r for r in rows if r["met"]), rows[-1])
                 if pick["layout"] and os.path.exists(pick["layout"]):
@@ -761,19 +795,29 @@ def cmd_route(es, write=False, ladder=None, only=None, all_rounds=False, with_or
                         fh.write("\n")
                     print(f"  wrote round {pick['round']}'s layout")
             n_ok += passed is not None
-            summary.append((e.name, passed, sum(r["secs"] for r in rows)))
+            n_outer += outer is not None
+            summary.append((e.name, passed, outer, sum(r["secs"] for r in rows)))
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
-    print(f"{len(summary)} entries, {n_ok} pass at some round ("
-          + ", ".join(f"{n} r{p or '-'} {s:.1f}s" for n, p, s in summary) + ")")
+        if not keep:
+            shutil.rmtree(tmp, ignore_errors=True)
+    print(f"{len(summary)} entries, {n_ok} complete at some round, {n_outer} with the outer "
+          "consumers met at some round ("
+          + ", ".join(f"{n} r{p or '-'}/{o or '-'} {s:.1f}s" for n, p, o, s in summary) + ")")
     return 0
 
 
-def judge_stored(e, cat):
+def grade_stored(e, cat):
+    """The entry's stored layout through the one judge (``judge_build``). -> (Graded, rows)."""
     from fkcore import fkp
     lay = fkp.load(e.path("layout.fkp"))
     flat = elaborate(e, cat, layout=lay)
-    return judge_rows(e, flat, lay, cat)
+    g = judge_build(e, flat, lay, cat)
+    return g, judge_rows(e, flat, lay, cat, g)
+
+
+def judge_stored(e, cat):
+    """``judge_rows`` of the entry's stored layout."""
+    return grade_stored(e, cat)[1]
 
 
 def judge_gap(asked, judged, oracle):
@@ -786,38 +830,98 @@ def judge_gap(asked, judged, oracle):
     return abs(j - oracle) / max(oracle, 1e-9)
 
 
-def cmd_judge(es):
+def oracle_got(e):
+    """{end: got} of the oracle's record of the stored layout (admitted.json, else
+    oracle-last.json), or None when there is none of this layout. -> (got, admitted)."""
+    adm = e.admitted or e.json("oracle-last.json")
+    if adm and adm.get("layout_sha256") != sha256(e.path("layout.fkp")):
+        adm = None                    # measured on another layout
+    if not adm:
+        return None, False
+    return {d["end"]: d["got"] for d in map(oracle_row, adm.get("rows", []))}, bool(e.admitted)
+
+
+def judge_summary(e, cat, g=None, rows=None):
+    """One entry's stored layout judged, as data: {entry, verdict, complete, outer (every
+    asks.json consumer end met), nets {net: [status, class, why, asked, got]} of the nets not
+    complete, findings (the ask table's), table_vs_asks_json [ends that differ, ends rated],
+    oracle {admitted, ends, gaps} (C5, the judge's consumer rows against the oracle's) or None,
+    rows [net, end, role, item, asked, got, met, why]}."""
+    if g is None:
+        g, rows = grade_stored(e, cat)
+    diffs = table_against_asks(e, cat, flat=g.flat)
+    rated = sum(1 for a in e.ends.values() if a.get("role") == "consumer")
+    got, admitted = oracle_got(e)
+    orc = None
+    if got is not None:
+        seen = gaps = 0
+        for end, role, _i, asked, j in rows:
+            gap = judge_gap(asked, j, got.get(end)) if role == "consumer" else None
+            if gap is not None:
+                seen += 1
+                gaps += gap > JUDGE_TOL
+        orc = {"admitted": admitted, "ends": seen, "gaps": gaps}
+    return {"entry": e.name, "verdict": g.verdict, "complete": g.complete,
+            "outer": all(met(a, j) is not False for _e, role, _i, a, j in rows
+                         if role == "consumer"),
+            "nets": {n: [s, c, w, a, x] for n, s, c, w, a, x in g.short_nets()},
+            "findings": sorted({c.code for c in g.table.checks}),
+            "table_vs_asks_json": [len(diffs), rated],
+            "oracle": orc,
+            "rows": [[r.net, g.names.get(r.end, r.end), r.role, r.item, r.asked, r.got, r.met,
+                      r.why] for r in g.judged.rows]}
+
+
+def cmd_judge(es, brief=False, as_json=False):
+    """Every stored layout through the one judge: the verdict, each net not complete with its
+    class and rows, asks.json's consumer ends as the judge carries them beside the oracle's
+    record of the layout (C5), and every end where the ask table and asks.json differ.
+    ``brief``: a line an entry. ``as_json``: ``judge_summary`` of each entry."""
     from fkcore.catalog import Catalog
     cat = Catalog.load()
-    n_ok = n_gap = 0
+    n_ok = n_outer = n_gap = 0
+    out = []
     for e in es:
         if not e.has("layout.fkp"):
             print(f"-- {e.name}: no layout.fkp")
             continue
         try:
-            rows = judge_stored(e, cat)
+            g, rows = grade_stored(e, cat)
+            o = judge_summary(e, cat, g, rows)
         except Exception as exc:             # noqa: BLE001
             print(f"-- {e.name}: {type(exc).__name__}: {exc}")
             continue
-        adm = e.admitted or e.json("oracle-last.json")
-        if adm and adm.get("layout_sha256") != sha256(e.path("layout.fkp")):
-            adm = None                    # measured on another layout
-        if not adm:
-            n_ok += print_rows(e, rows, label="judged")
+        out.append(o)
+        n_ok += o["complete"]
+        n_outer += o["outer"]
+        n_gap += (o["oracle"] or {}).get("gaps", 0)
+        if as_json:
             continue
-        got = {d["end"]: d["got"] for d in map(oracle_row, adm.get("rows", []))}
-        print(f"-- {e.name}: judge against the oracle (C5, {JUDGE_TOL:.0%}; "
-              f"{'admitted' if e.admitted else 'last measurement, not admitted'})")
-        for end, role, item, asked, j in rows:
-            if role != "consumer":
-                continue
-            o = got.get(end)
-            gap = judge_gap(asked, j, o)
-            flag = "" if gap is None else ("GAP" if gap > JUDGE_TOL else "ok")
-            n_gap += flag == "GAP"
-            print(f"  {end:<16} {role:<8} {_fmt(asked):>8} judge {_fmt(j):>8} "
-                  f"oracle {_fmt(o):>8}  {flag}")
-    print(f"{len(es)} entries; offline met {n_ok}; judge gaps over {JUDGE_TOL:.0%}: {n_gap}")
+        orc = o["oracle"]
+        if brief:
+            d, n = o["table_vs_asks_json"]
+            print(f"{e.name:<22} {o['verdict']}; outer consumers "
+                  f"{'met' if o['outer'] else 'short'}; table against asks.json: {d} of {n} "
+                  "consumers differ; "
+                  + ("no oracle record" if orc is None else
+                     f"oracle ({'admitted' if orc['admitted'] else 'not admitted'}): "
+                     f"{orc['gaps']} of {orc['ends']} ends over {JUDGE_TOL:.0%}")
+                  + (f"; {', '.join(o['findings'])}" if o["findings"] else ""))
+            continue
+        got, admitted = oracle_got(e)
+        print_graded(e, g, rows, oracle=got)
+        print(f"  outer consumers {'met' if o['outer'] else 'short'}; oracle: "
+              + ("no record of this layout" if got is None else
+                 f"{'admitted' if admitted else 'last measurement, not admitted'}, "
+                 f"{orc['gaps']} of {orc['ends']} ends over {JUDGE_TOL:.0%} (C5)"))
+        for end, role, item, want, have in table_against_asks(e, cat, flat=g.flat):
+            print(f"  ask table against asks.json: {role} {end} {item}: asks.json "
+                  f"{_fmt(want)}, table {_fmt(have)}")
+    if as_json:
+        print(json.dumps(out, indent=1, default=str))
+        return 0
+    print(f"{len(es)} entries; complete {n_ok}; outer consumers met {n_outer}; judge gaps over "
+          f"{JUDGE_TOL:.0%}: {n_gap}")
     return 0
 
 
@@ -1263,8 +1367,7 @@ def cmd_baseline(es, root, branch, out_md=None, jobs=1):
                 rows = r["rounds"]
                 passed = next((x["round"] for x in rows if x["met"]), None)
                 last = next((x for x in rows if x["met"]), rows[-1])
-                judged = _short_text(last["short"]) + (
-                    f"; failed {', '.join(last['failed'])}" if last["failed"] else "")
+                judged = _round_words(last)
                 secs = ", ".join(f"r{x['round']} " + ("=" + f"r{x['same_as']}" if x["same_as"]
                                                        else f"{x['secs']:.1f}") for x in rows)
                 lay = last["layout"] if not last["same_as"] else next(
@@ -1292,8 +1395,8 @@ def cmd_baseline(es, root, branch, out_md=None, jobs=1):
             "chains and mods are in the table now too. Earlier tables judged the route step alone.",
             "",
             "Every non-bay corpus entry routed by each toolkit in the rounds of "
-            "`corpus/ROUNDS.json` (SPEC C6: a design passes at the first round whose every "
-            "consumer end the offline judge meets at 99%). The offline column is the passing "
+            "`corpus/ROUNDS.json` (SPEC C6: a design passes at the first round whose build the "
+            "one judge calls complete, interior nets included). The offline column is the passing "
             "round, or the last round when none passes; the oracle column is that round's layout "
             "measured in the oracle (stated drivers metered, consumer sinks capped at their asks, "
             "warm settle; short under 95%, C2). Short ends as got/ask in items/s. Seconds per "
@@ -1344,7 +1447,9 @@ def table_against_asks(e, cat, flat=None):
 def check_entry(e, cat=None, flat=None, lay=None):
     """Problems with an entry's format: files present, every asks.json end in the design and the
     layout with the role the design gives it, every end with a rate (or ``null`` and ``intermittent``), every design end
-    in asks.json, the nets' totals the sum of their consumers' asks."""
+    in asks.json, each net's total P1's: the lesser of what its drivers supply and what its
+    consumers need (each side the sum of its ends' rates; a side with no rated end in asks.json
+    is not known and leaves the other)."""
     out = []
     for f in ("design.fk", "asks.json", "README.md"):
         if not e.has(f):
@@ -1367,10 +1472,15 @@ def check_entry(e, cat=None, flat=None, lay=None):
         cons = [a for a in ends.values() if a.get("net") == net and a.get("role") == "consumer"]
         if not cons and not any(a.get("net") == net for a in ends.values()):
             out.append(f"net {net}: no end in asks.json")
-        rated = [a["rate"] for a in cons if a.get("rate") is not None]
-        if n.get("total") is not None and rated and len(rated) == len(cons) \
-                and abs(sum(rated) - n["total"]) > 1e-3 * max(1.0, n["total"]):
-            out.append(f"net {net}: total {n['total']} but its consumers ask {sum(rated):.4f}")
+        put = [a["rate"] for a in ends.values() if a.get("net") == net
+               and a.get("role") == "driver" and a.get("rate") is not None]
+        take = [a["rate"] for a in cons if a.get("rate") is not None]
+        known = [sum(x) for x in (put, take) if x]
+        if n.get("total") is not None and known \
+                and abs(min(known) - n["total"]) > 1e-3 * max(1.0, n["total"]):
+            out.append(f"net {net}: total {n['total']} but P1 gives {min(known):.4f}, the lesser "
+                       f"of supply {sum(put) if put else '-'} and need "
+                       f"{sum(take) if take else '-'}")
     if cat is not None and flat is None and e.has("design.fk"):
         try:
             flat = elaborate(e, cat, layout=lay)
@@ -1418,6 +1528,7 @@ def main(argv=None):
     sub.add_parser("list")
     p = sub.add_parser("route")
     p.add_argument("name", nargs="?", default="all")
+    p.add_argument("--keep", default="", help="keep every round's layout and rounds.jsonl here")
     p.add_argument("--write", action="store_true", help="save the routed layout as layout.fkp")
     p.add_argument("--round", type=int, default=None, help="force one round of ROUNDS.json")
     p.add_argument("--all-rounds", action="store_true", help="run every round")
@@ -1426,6 +1537,8 @@ def main(argv=None):
                    "'{\"lanes\": \"auto\"}' (where route_layout takes ladders)")
     p = sub.add_parser("judge")
     p.add_argument("name", nargs="?", default="all")
+    p.add_argument("--brief", action="store_true", help="a line an entry")
+    p.add_argument("--json", action="store_true", help="judge_summary of each entry")
     p = sub.add_parser("admit")
     p.add_argument("name", nargs="?", default="all")
     p.add_argument("--ticks", type=int, default=None, help="default: by the smallest ask")
@@ -1458,9 +1571,9 @@ def main(argv=None):
         return cmd_list(es)
     if a.cmd == "route":
         return cmd_route(es, a.write, json.loads(a.ladder) if a.ladder else None, a.round,
-                         a.all_rounds, a.oracle, a.corpus)
+                         a.all_rounds, a.oracle, a.corpus, a.keep or None)
     if a.cmd == "judge":
-        return cmd_judge(es)
+        return cmd_judge(es, a.brief, a.json)
     if a.cmd == "admit":
         return cmd_admit(es, a.ticks, a.warm, a.jobs)
     return cmd_check(es)
