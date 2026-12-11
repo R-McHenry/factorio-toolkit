@@ -1018,7 +1018,7 @@ def foreign_ends(layout, cat, flat, ports=None, nets=None):
 
 def routed_rates(flat, layout, cat, model=None, *, hand=1, bulk_hand=1, **more):
     """``routed.solve``: the netlist on its layout through the flow solver. -> ``routed.Routed``;
-    its ``lay`` and ``lg`` are the router's, read by ``routed.report`` and ``fkcore.flowcut``."""
+    its ``lay`` and ``lg`` are the router's, read by ``routed.report``."""
     from . import routed
     ents = more.get("ents")
     if ents is not None:                 # entities laid over the layout's: any record's
@@ -1634,6 +1634,10 @@ def need_of(table):
 #: the classes of a shortfall (SPEC J3), and of a net the judge has nothing against
 JUDGE_CLASSES = ("design-bound", "limited-by-setting", "unresolved")
 
+#: the reason of a row with a figure that no lane node of the layout carries (SPEC J1, E1):
+#: graded as carrying nothing, so not met
+_NOT_ON_ROUTE = "the connection was not found on the route"
+
 
 @dataclass(frozen=True)
 class JudgeRow:
@@ -2002,8 +2006,10 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     its figure. Where the consumers' figures sum to the total (and the drivers' likewise) one
     run shows both. Where a side's figures sum to more (P1 has no split: two consumers may each
     be owed the whole supply), each end of that side is run alone against the whole other side.
-    An end is met at ``ASK_TOLERANCE`` of its figure. Fluid ends are not graded (the lane graph
-    has no pipes): ``got`` None.
+    An end is met at ``ASK_TOLERANCE`` of its figure. Fluid ends are graded by their pipes. A
+    row with a figure that the layout has no lane node for (a holder not in it, a port with no
+    belt at its edge, a machine ``connect.connect`` leaves out at place) carries nothing and is
+    not met: "the connection was not found on the route" (SPEC J1, E1).
 
     **Classes** (SPEC J3, J4) of a net that is short: ``design-bound`` only on a stated bound,
     which is here: a consumer asked more than the net's drivers supply by their own figures, or
@@ -2016,7 +2022,8 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     shortfall design-bound.
 
     Findings, one for each net not complete: ``not-routed``, ``leak``, ``design-bound``,
-    ``limited-by-setting``, ``unresolved``."""
+    ``limited-by-setting``, ``unresolved``; and ``left-out`` for each net with ends
+    ``connect.connect`` leaves out (a machine of a standing instance with no entity)."""
     hand, bulk = (force.hand, force.bulk_hand) if force is not None else (1, 1)
     failed = dict(failed or {})
     ports_at = expand.port_edges(flat, layout, cat) if flat.ports else None
@@ -2050,6 +2057,9 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     # PIPE_EXTENT moves nothing (N5: it needs a pump), one not joined carries nothing
     too_long = {n for _keys, (x0, y0, x1, y1), ns in connect.pipe_runs(rep.graph)
                 if max(x1 - x0 + 1, y1 - y0 + 1) > connect.PIPE_EXTENT for n in ns}
+    # the ends connect.connect leaves out: a machine of an instance that stands, with no
+    # entity of its own (left out at place)
+    left = {n: set(x.left_out) for n, x in rep.nets.items() if getattr(x, "left_out", None)}
     rows = []
     for r in table.rows:
         k = (r.net, r.end, r.role, r.item)
@@ -2062,7 +2072,12 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
             why = "a fluid: needs a pump" if r.net in too_long else "a fluid: by its pipes"
         elif k not in nodes:
             why = ("the layout has no belt at the port" if r.kind == "port"
+                   else "left out at place" if r.end in left.get(r.net, ())
                    else "the layout does not hold it")
+            if r.rate is not None:
+                # SPEC J1, E1: a figure owed at a connection the route does not reach is not
+                # met; it carries nothing
+                got, why = 0.0, f"{_NOT_ON_ROUTE}: {why}"
         elif r.rate is not None:
             got = alone.get(k, together.get(k))
         met = None
@@ -2075,7 +2090,8 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
                 # 4/s of need (5.0.26: of its own item; a two-item net's other item is not its)
                 bar = min(bar, need)
             met = got >= bar * tol - 1e-9
-            if not met and r.role == "driver" and k not in alone and r.net in turns:
+            if not met and r.role == "driver" and k not in alone and r.net in turns \
+                    and k in nodes:
                 met = None              # the consumers' side was run end by end, not this one
         rows.append(JudgeRow(r.net, r.end, r.role, r.item, r.rate, got, met,
                              why or ("alone" if k in alone else "")))
@@ -2141,6 +2157,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
                 what = (f"{worst.end} {'gets' if worst.role == 'consumer' else 'puts on'} "
                         f"{worst.got:.3g}/s of {worst.asked:.3g}/s {worst.item}"
                         + (" run alone" if worst.why == "alone" else "")
+                        + (f" ({worst.why})" if worst.why.startswith(_NOT_ON_ROUTE) else "")
                         + (f" ({len(short)} ends short)" if len(short) > 1 else "")
                         if worst else
                         f"its consumers carry {got:.3g}/s of {tot.total:.3g}/s together")
@@ -2151,6 +2168,13 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
         if status != "complete":
             code = {"not-routed": "not-routed", "leaking": "leak"}.get(status, cls)
             found.append(Check(code, f"net {name}", why, flat.nets[name].line))
+        if left.get(name):
+            gone = sorted(left[name])
+            found.append(Check("left-out", f"net {name}",
+                               f"{', '.join(gone)} {'is' if len(gone) == 1 else 'are'} left out "
+                               "at place: an end of the net with no entity in the layout, its "
+                               "instance standing; the route does not reach it",
+                               flat.nets[name].line))
     verdict = Verdict.of(nets.values())
     lines = [verdict.line]
     for name, n in nets.items():
@@ -2413,7 +2437,7 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
           net_settings=None, asks=None, only=None, kept_seeds=None, hands_allow=None):
     """One factory's nets routed: ``route.route_layout`` as it is, behind the step's name.
     -> ``route.Routed`` (``layout`` with the carriers added, ``routed``, ``failed`` {net: why},
-    ``kept``, ``patched``, ``again``, ``maxflow``, ``memo``, ``compiled``, ``passthrough``,
+    ``kept``, ``patched``, ``again``, ``memo``, ``compiled``, ``passthrough``,
     ``levels``, ``sizing``, ``lines``). Every keyword is ``route_layout``'s, with its meaning.
 
     **The router's door.** The router holds game centres; this call is where a build's layout
@@ -2427,7 +2451,7 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
       ``regions`` ([(mode, Frame, label, patterns)], each frame the cell side's;
       ``centres.regions_in``).
     - the same on both sides: ``blocked`` and ``standing`` (tiles), ``Routed.pressure`` (tiles in a unit's own frame), and everything that
-      holds no place (``routed``, ``failed``, ``kept``, ``patched``, ``again``, ``maxflow``,
+      holds no place (``routed``, ``failed``, ``kept``, ``patched``, ``again``,
       ``memo``, ``compiled``, ``passthrough``, ``levels``, ``sizing``, ``rides``, ``left``,
       ``lines``). ``lines`` is the router's own text.
     - the router's alone, in its form: the entries of ``store`` on disk (``compiled.Store``).

@@ -121,6 +121,44 @@ class OneJudge(_Case):
         self.assertTrue(all(r.met for r in put), put)
         self.assertEqual(j.nets["i"].status, "complete", j.nets["i"].why)
 
+    def test_the_route_step_carries_no_grade_of_its_own(self):
+        """SPEC J1: one judge. The router's result has no max-flow grade of its own, and no
+        router-side module calls flowcut's unit judge."""
+        import dataclasses
+        import inspect
+        from fkcore import centres, route
+        self.assertNotIn("maxflow", {f.name for f in dataclasses.fields(route.Routed)})
+        for name in centres.ROUTER_SIDE:
+            if name == "flowcut":
+                continue
+            mod = __import__(f"fkcore.{name}", fromlist=[name])
+            self.assertNotIn("judge_unit", inspect.getsource(mod), name)
+
+    def test_a_figure_with_no_connection_on_the_route_is_not_met(self):
+        """SPEC J1, E1: a row with a figure whose end the route does not reach (here a machine
+        left out at place: its instance stands, it has no entity) is graded as carrying
+        nothing, not met, and the net is short; the end connect.connect leaves out is a finding
+        of the judge."""
+        # one plate a second, two machines each owed it alone: complete with both standing
+        text = BASE % ("2", "1")
+        flat, lay, failed = self.laid(text)
+        table = steps.asks(flat, CAT)
+        whole = steps.judge(flat, lay, CAT, table, failed=failed)
+        self.assertEqual(whole.nets["fe"].status, "complete", whole.nets["fe"].why)
+        lay2 = lay.copy()
+        lay2.entities.pop("g/m1")
+        j = steps.judge(flat, lay2, CAT, table, failed=failed)
+        row = next(r for r in j.of("fe") if r.end == "g/m1")
+        self.assertEqual((row.got, row.met), (0.0, False))
+        self.assertTrue(row.why.startswith("the connection was not found on the route"), row.why)
+        self.assertIn("left out at place", row.why)
+        self.assertEqual(j.nets["fe"].status, "short")
+        self.assertIn("not found on the route", j.nets["fe"].why)
+        self.assertFalse(j.verdict.complete)
+        left = [c for c in j.checks if c.code == "left-out"]
+        self.assertEqual(sorted(c.where for c in left), ["net fe", "net gw"])
+        self.assertIn("g/m1", left[0].msg)
+
 
 class Classes(_Case):
     """SPEC J3: a shortfall is reported in one of three classes."""
