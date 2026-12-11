@@ -1940,7 +1940,6 @@ def s_route(ctx, args):
         lines += _chain_lines(flat, r)
         lines += _one_inserter(ctx, factory, flat, r.layout)
         checks += [Check("no-route", f"{factory} net {n}", why) for n, why in r.failed.items()]
-        checks += [Check("maxflow", f"{factory} net {n}", why) for n, why in r.maxflow.items()]
         checks += [Check("no-route", f"{factory} net {l.split(':')[0].split()[-1]}",
                          l.split(": ", 1)[1]) for l in r.lines if l.startswith("skipped")]
         checks += _invariant_checks(factory, fkp.invariants(r.layout, ctx.cat, nets=flat.nets))

@@ -227,7 +227,7 @@ trace, `lanes.foreign`) makes its net short, `unresolved`, naming where the item
 `route.route_layout` behind the step's name; every keyword is its own. One factory per call.
 
 - Out (`route.Routed`, internal but read widely): `layout`, `routed`, `failed` {net: why}, `kept`,
-  `patched`, `again`, `maxflow`, `memo`, `compiled`, `passthrough`, `pressure`, `levels`
+  `patched`, `again`, `memo`, `compiled`, `passthrough`, `pressure`, `levels`
   {unit: {nets, took}}, `sizing` {taps, need, hand}.
 - A net that cannot be routed is a row of `failed`, never an error (SPEC J2).
 - `Routed.sizing["need"]` is keyed (net, end, `in`|`out`) and sums an end's items.

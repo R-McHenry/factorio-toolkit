@@ -100,8 +100,9 @@ class RouteCtx:
     arms: object = None
     need: dict = field(default_factory=dict)
     hand_rate: float = 0.0
-    #: the design's own rate model (``rates.solve``): what the unit judge asks of every
-    #: machine (``flowcut.judge_unit``), and so a part of the compile key (``route._asks_part``)
+    #: the design's own rate model (``rates.solve``), then what the router asks of every
+    #: machine (the ask table as ``route._table_model`` shapes it), and so a part of the
+    #: compile key (``route._asks_part``)
     model: object = None
     #: {(net, machine): items/s} what a consumer end can take above the model's ask of it
     #: (``route._over_asks``): the lane search taps the ends that take least above it first

@@ -303,7 +303,6 @@ class Routed:
     passes: int = 1
     patched: dict = field(default_factory=dict)    # net -> what its patch laid and kept
     again: dict = field(default_factory=dict)      # net -> why its committed route was not kept
-    maxflow: dict = field(default_factory=dict)    # a widened net -> why its max-flow is short
     memo: dict = field(default_factory=dict)       # 3.0: net -> {key, why} of a net that failed
     #: 3.1, the compile store: sealed unit -> {module, key, nets (its own, in order), from
     #: ("routed", "twin <unit>", "store", or None: not keyed), stored (1 when this run wrote it),
@@ -1330,7 +1329,7 @@ def _sizing(flat, cat, *, ctx, asks=None):
 
 def _table_model(flat, cat, table, model):
     """The ask table (``steps.asks``' result) in the shape of a rate model, for the parts of
-    the router that read their asks off one (the unit judge ``flowcut.judge_unit``, the tap
+    the router that read their asks off one (the compile key ``_asks_part``, the tap
     order ``_over_asks``, the through belts ``_thru``): ``model`` (the design's own solve) with
 
     - each machine's utilisation the highest share of its need the table asks at one of its
@@ -4523,9 +4522,9 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
     scoped = ctx.key_part(u)
     if scoped:
         parts.append(("settings", scoped))
-    # review (store and keys): the unit judge reads the rate model's asks of the unit's
-    # machines (``flowcut.judge_unit``), which the parts above leave out where an end takes
-    # one hand: two units asked differently are laid differently
+    # review (store and keys): the asks of the unit's machines (``_asks_part``, the ask
+    # table as ``_table_model`` shapes it), which the parts above leave out where an end
+    # takes one hand: two units asked differently are laid differently
     asks = _asks_part(u, ctx=ctx, cat=cat)
     if asks:
         parts.append(("asks", asks))
@@ -4543,8 +4542,8 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
 
 def _asks_part(u, *, ctx, cat=None):
     """What the compile key says of the rate model's asks (``RouteCtx.model``) of unit ``u``:
-    the utilisation of each machine in it (what the unit judge asks of a machine is its
-    need or make at it, ``flowcut.design_asks``) and the share of each sink in it, to 3 places.
+    the utilisation of each machine in it (a machine is asked its need or make at it) and
+    the share of each sink in it, to 3 places.
     What the model sends through the unit's ports is left out: it is decided outside the unit,
     and twins fed unevenly by one outer net stay twins. () with no model."""
     model = ctx.model
@@ -5093,7 +5092,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # model's cache, keyed by the model, missed every time: six solves of the rate model a
     # build where two are its whole answer, 30 of z2_35's 34 s; review, empirical[5])
     ctx.model = ratesmod.solve(flat)
-    # SPEC A3: the one ask table. The sizing reads it, and so do the unit judge, the tap
+    # SPEC A3: the one ask table. The sizing reads it, and so do the compile key, the tap
     # order and the through belts, in the shape of a rate model (``_table_model``)
     from . import steps as stepsmod
     if asks is None:
@@ -6445,7 +6444,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     for key in sorted(rib_lines, key=fkpmod.natural_key):
         if all(n in added for n in ribs[key].nets):
             lines.append(rib_lines[key])
-    short = {}
     sealed_units = [u for u in units if u]
     if sealed_units:
         # 43-hull (H5): every sealed unit's achieved hull (its entities and carriers, the 1-tile
@@ -6512,7 +6510,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             lines.append(f"shared    {net}: {key} carries it too (one hand, "
                          f"{unitroute.route_net_of(key) or 'the layout'}'s)")
     return Routed(new, lines, sorted(set(added) | abut), failed, kept, passes, patched, again,
-                  short, known, cinfo, sorted(through), pressure, levels, rides=rides,
+                  known, cinfo, sorted(through), pressure, levels, rides=rides,
                   left=sorted(left, key=fkpmod.natural_key))
 
 
