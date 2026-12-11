@@ -33,7 +33,7 @@ sys.path.insert(0, HERE)
 
 import hourglass                                                 # noqa: E402
 
-from fkcore import oracle                                        # noqa: E402
+from fkcore import oracle, tolerances                            # noqa: E402
 from fkcore.catalog import Catalog                               # noqa: E402
 
 MODES = ("free", "meter", "all")
@@ -66,8 +66,8 @@ def line(case, router, mode, m, rows):
     cons = [r for r in rows if r.connected is not None and r.asked]
     got = sum(r.got for r in cons)
     ratios = [r.got / r.asked for r in cons]
-    within1 = sum(1 for x in ratios if x >= 0.99)
-    within5 = sum(1 for x in ratios if x >= 0.95)
+    within1 = sum(1 for x in ratios if x >= tolerances.ASK)              # A7
+    within5 = sum(1 for x in ratios if x >= 1 - tolerances.ORACLE)       # C2
     none = sum(1 for r in cons if not r.connected)
     return (f"{case:7} {router:8} {mode:5} demand {m['demand']:5.1f}  got {got:6.2f} "
             f"({100 * got / m['demand']:4.0f}%)  low {min(ratios):.2f} high {max(ratios):.2f}  "

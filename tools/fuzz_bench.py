@@ -37,6 +37,21 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SETS = ("f1", "f2", "f3", "f4")
+
+
+def _tolerances():
+    """This checkout's fkcore/tolerances.py, read as a file: ``run`` imports fkcore from the
+    ``--root`` it is given, which may be another checkout (as ``corpus._tolerances``)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "_fk_tolerances", os.path.join(ROOT, "fkcore", "tolerances.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+#: A7: an ask is met at this share of it
+ASK = _tolerances().ASK
 NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
@@ -210,7 +225,7 @@ def measures(rows):
             m["zeros"] += g <= 1e-9
         if r.get("rates") is not None:
             m["full"] += all(g >= a - 1e-9 for a, g in rates)
-            m["full 99%"] += all(g >= a * 0.99 for a, g in rates)
+            m["full 99%"] += all(g >= a * ASK for a, g in rates)
     m["delivered"] = m["got"] / m["asked"] if m["asked"] else 0.0
     return m
 

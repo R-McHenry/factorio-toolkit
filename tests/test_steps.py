@@ -668,6 +668,24 @@ class OneToleranceInOnePlace(unittest.TestCase):
         self.assertEqual((corpus.MET, corpus.ORACLE_TOL, corpus.JUDGE_TOL),
                          (tolerances.ASK, tolerances.ORACLE, tolerances.JUDGE))
 
+    def test_the_other_tools_hold_no_tolerance_of_their_own(self):
+        """SPEC A7 and C7: the tools that compare an ask or a measurement read the tolerances
+        from fkcore/tolerances.py; none writes 0.99, 0.95 or 0.05 itself (float-noise epsilons
+        such as 1e-9 are not tolerances). fuzz_bench, which runs other checkouts, reads the
+        file by path."""
+        import re
+        import sys
+        from fkcore import tolerances
+        tools = os.path.join(ROOT, "tools")
+        for name in ("corpus.py", "judge_corpus.py", "hourglass_oracle.py",
+                     "oracle_pool_bench.py", "fuzz_bench.py"):
+            with open(os.path.join(tools, name), encoding="utf-8") as fh:
+                code = "\n".join(ln.split("#", 1)[0] for ln in fh.read().splitlines())
+            self.assertEqual(re.findall(r"(?<![\w.])0\.(?:99|95|05)(?!\d)", code), [], name)
+        sys.path.insert(0, tools)
+        import fuzz_bench
+        self.assertEqual(fuzz_bench.ASK, tolerances.ASK)
+
 
 if __name__ == "__main__":
     unittest.main()
