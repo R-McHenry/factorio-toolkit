@@ -135,7 +135,7 @@
  "windows": 7,
  "settled": true,
  "start": 30600,
- "factorio": "2.1.26",
+ "factorio": "2.1.27",
  "research": "none",
  "metered_drivers": [
   "p0",
@@ -154,12 +154,12 @@
   "belt_stack": 1
  },
  "layout_sha256": "674a1e67b5076dd23749ab26d430995fccbc0e6bd860443b5252d28973370f1a",
- "asks_sha256": "2c3c411e43d20cee734fc5cb73b839656d41f225be6294c1571b61b24a2312f7",
- "date": "2026-12-08T00:49:28",
+ "asks_sha256": "b79a19a91411661fb55532ebc9e1dc0c23ba0bf5c66e12cfea58988f58816252",
+ "date": "2026-12-11T09:57:55",
  "toolkit": {
-  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5\\.claude\\worktrees\\corpus",
-  "sha": "4bfb508",
-  "version": "4.4.0",
-  "router": "5.0-integ"
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "bcf01e89",
+  "version": "5.2.1",
+  "router": "5.2.1"
  }
 }

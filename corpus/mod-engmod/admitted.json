@@ -689,12 +689,12 @@
   "belt_stack": 4
  },
  "layout_sha256": "98f304e01837a621f741cf246dfbf94b782bb6bb95f7a46b8df0a00701b72789",
- "asks_sha256": "b89eddfc3af4004bcdbd92b87a93be9f21c6714e14c439942e167c9e6e7a78dc",
- "date": "2026-12-08T08:40:53",
+ "asks_sha256": "de719fd7b67a4004d70db28dfb300f41d788735ecd0e4dd18e6ae6d1cf5f4e5f",
+ "date": "2026-12-11T09:58:11",
  "toolkit": {
-  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5\\.claude\\worktrees\\spec-steps",
-  "sha": "9ad7600",
-  "version": "4.4.0",
-  "router": "5.0-w16.25"
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "bcf01e89",
+  "version": "5.2.1",
+  "router": "5.2.1"
  }
 }

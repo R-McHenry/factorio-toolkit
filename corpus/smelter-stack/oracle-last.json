@@ -446,7 +446,7 @@
  "windows": 37,
  "settled": true,
  "start": 123000,
- "factorio": "2.1.26",
+ "factorio": "2.1.27",
  "research": "none",
  "metered_drivers": [
   "coal1",
@@ -456,5 +456,5 @@
  ],
  "passed": true,
  "layout_sha256": "a3a570bb74dd962e0b7ea5ba0386bdaa1e111dff5c9593da867fa3d8be512f24",
- "date": "2026-12-08T00:49:58"
+ "date": "2026-12-11T09:58:42"
 }

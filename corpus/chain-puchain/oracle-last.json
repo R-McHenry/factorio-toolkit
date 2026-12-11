@@ -4,7 +4,7 @@
    "connection": "puchain/acid_in",
    "item": "sulfuric-acid",
    "asked": null,
-   "got": 9.222222222222221,
+   "got": 9.194444444444445,
    "connected": null,
    "oracle_connection": "puchain/acid_in"
   },
@@ -436,7 +436,7 @@
    "connection": "puchain/cue/0/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 0.8390327380952397,
+   "got": 0.8556994047619065,
    "connected": true,
    "oracle_connection": "puchain/cue/0/f/m0"
   },
@@ -444,7 +444,7 @@
    "connection": "puchain/cue/0/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.9388888888888888,
+   "got": 0.9555555555555556,
    "connected": null,
    "oracle_connection": "puchain/cue/0/f/m0"
   },
@@ -452,7 +452,7 @@
    "connection": "puchain/cue/1/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.733659248511905,
+   "got": 1.744365949900794,
    "connected": true,
    "oracle_connection": "puchain/cue/1/f/m0"
   },
@@ -460,7 +460,7 @@
    "connection": "puchain/cue/1/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.9388888888888889,
+   "got": 1.95,
    "connected": null,
    "oracle_connection": "puchain/cue/1/f/m0"
   },
@@ -468,7 +468,7 @@
    "connection": "puchain/cue/2/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.7335102256944444,
+   "got": 1.7388439533730162,
    "connected": true,
    "oracle_connection": "puchain/cue/2/f/m0"
   },
@@ -476,7 +476,7 @@
    "connection": "puchain/cue/2/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.9388888888888889,
+   "got": 1.95,
    "connected": null,
    "oracle_connection": "puchain/cue/2/f/m0"
   },
@@ -484,7 +484,7 @@
    "connection": "puchain/cue/3/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.5944027157738108,
+   "got": 1.5724762425595236,
    "connected": true,
    "oracle_connection": "puchain/cue/3/f/m0"
   },
@@ -492,7 +492,7 @@
    "connection": "puchain/cue/3/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.788888888888889,
+   "got": 1.761111111111111,
    "connected": null,
    "oracle_connection": "puchain/cue/3/f/m0"
   },
@@ -500,7 +500,7 @@
    "connection": "puchain/fe_in",
    "item": "iron-ore",
    "asked": null,
-   "got": 32.02222222222222,
+   "got": 32.11666666666667,
    "connected": null,
    "oracle_connection": "puchain/fe_in"
   },
@@ -508,15 +508,15 @@
    "connection": "puchain/fea/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.044322916666666066,
-   "connected": true,
+   "got": 0.0,
+   "connected": false,
    "oracle_connection": "puchain/fea/0/f/m0"
   },
   {
    "connection": "puchain/fea/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.044444444444444446,
+   "got": 0.0,
    "connected": null,
    "oracle_connection": "puchain/fea/0/f/m0"
   },
@@ -524,7 +524,7 @@
    "connection": "puchain/fea/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.3221960577876979,
+   "got": 1.3387820988343246,
    "connected": true,
    "oracle_connection": "puchain/fea/1/f/m0"
   },
@@ -532,7 +532,7 @@
    "connection": "puchain/fea/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.4833333333333332,
+   "got": 1.4944444444444445,
    "connected": null,
    "oracle_connection": "puchain/fea/1/f/m0"
   },
@@ -716,15 +716,15 @@
    "connection": "puchain/feb/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 0.05555555555555539,
+   "connected": true,
    "oracle_connection": "puchain/feb/3/f/m0"
   },
   {
    "connection": "puchain/feb/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.06666666666666667,
    "connected": null,
    "oracle_connection": "puchain/feb/3/f/m0"
   },
@@ -732,7 +732,7 @@
    "connection": "puchain/feb/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.3613486755952404,
+   "got": 1.3556088795882923,
    "connected": true,
    "oracle_connection": "puchain/feb/4/f/m0"
   },
@@ -740,7 +740,7 @@
    "connection": "puchain/feb/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.5222222222222221,
+   "got": 1.5166666666666666,
    "connected": null,
    "oracle_connection": "puchain/feb/4/f/m0"
   },
@@ -876,7 +876,7 @@
    "connection": "puchain/g1/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.133333333333334,
+   "got": 1.287875555555556,
    "connected": true,
    "oracle_connection": "puchain/g1/0/c/m0"
   },
@@ -884,7 +884,7 @@
    "connection": "puchain/g1/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 2.8111111111111113,
+   "got": 3.1888888888888887,
    "connected": null,
    "oracle_connection": "puchain/g1/0/c/m0"
   },
@@ -892,7 +892,7 @@
    "connection": "puchain/g1/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.9500000000000001,
+   "got": 1.0000000000000007,
    "connected": true,
    "oracle_connection": "puchain/g1/0/g/m0"
   },
@@ -900,7 +900,7 @@
    "connection": "puchain/g1/0/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 2.85,
+   "got": 3.0000000000000018,
    "connected": true,
    "oracle_connection": "puchain/g1/0/g/m0"
   },
@@ -908,7 +908,7 @@
    "connection": "puchain/g1/0/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 1.1777777777777778,
+   "got": 1.2444444444444445,
    "connected": null,
    "oracle_connection": "puchain/g1/0/g/m0"
   },
@@ -916,7 +916,7 @@
    "connection": "puchain/g1/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 7.205095985663088,
+   "got": 7.110495627240147,
    "connected": true,
    "oracle_connection": "puchain/g1/1/c/m0"
   },
@@ -924,7 +924,7 @@
    "connection": "puchain/g1/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 17.866666666666667,
+   "got": 17.633333333333333,
    "connected": null,
    "oracle_connection": "puchain/g1/1/c/m0"
   },
@@ -932,7 +932,7 @@
    "connection": "puchain/g1/1/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 5.961251541218641,
+   "got": 5.905168673835128,
    "connected": true,
    "oracle_connection": "puchain/g1/1/g/m0"
   },
@@ -940,7 +940,7 @@
    "connection": "puchain/g1/1/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 17.88375462365592,
+   "got": 17.715506021505387,
    "connected": true,
    "oracle_connection": "puchain/g1/1/g/m0"
   },
@@ -948,7 +948,7 @@
    "connection": "puchain/g1/1/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 7.388888888888888,
+   "got": 7.322222222222223,
    "connected": null,
    "oracle_connection": "puchain/g1/1/g/m0"
   },
@@ -956,7 +956,7 @@
    "connection": "puchain/g1/2/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 7.006560931899647,
+   "got": 7.011041218637989,
    "connected": true,
    "oracle_connection": "puchain/g1/2/c/m0"
   },
@@ -964,7 +964,7 @@
    "connection": "puchain/g1/2/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 17.377777777777776,
+   "got": 17.38888888888889,
    "connected": null,
    "oracle_connection": "puchain/g1/2/c/m0"
   },
@@ -972,7 +972,7 @@
    "connection": "puchain/g1/2/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 5.789683297491038,
+   "got": 5.794553906810038,
    "connected": true,
    "oracle_connection": "puchain/g1/2/g/m0"
   },
@@ -980,7 +980,7 @@
    "connection": "puchain/g1/2/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 17.36904989247311,
+   "got": 17.383661720430116,
    "connected": true,
    "oracle_connection": "puchain/g1/2/g/m0"
   },
@@ -988,7 +988,7 @@
    "connection": "puchain/g1/2/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 7.177777777777778,
+   "got": 7.188888888888889,
    "connected": null,
    "oracle_connection": "puchain/g1/2/g/m0"
   },
@@ -996,7 +996,7 @@
    "connection": "puchain/g1/3/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 6.528401433691766,
+   "got": 6.532881720430123,
    "connected": true,
    "oracle_connection": "puchain/g1/3/c/m0"
   },
@@ -1004,7 +1004,7 @@
    "connection": "puchain/g1/3/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 16.188888888888886,
+   "got": 16.2,
    "connected": null,
    "oracle_connection": "puchain/g1/3/c/m0"
   },
@@ -1012,7 +1012,7 @@
    "connection": "puchain/g1/3/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 5.394654874551967,
+   "got": 5.399789569892472,
    "connected": true,
    "oracle_connection": "puchain/g1/3/g/m0"
   },
@@ -1020,7 +1020,7 @@
    "connection": "puchain/g1/3/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 16.183964623655896,
+   "got": 16.199368709677415,
    "connected": true,
    "oracle_connection": "puchain/g1/3/g/m0"
   },
@@ -1028,7 +1028,7 @@
    "connection": "puchain/g1/3/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 6.688888888888889,
+   "got": 6.6944444444444455,
    "connected": null,
    "oracle_connection": "puchain/g1/3/g/m0"
   },
@@ -1036,7 +1036,7 @@
    "connection": "puchain/g2/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 7.260857777777779,
+   "got": 7.25498265232975,
    "connected": true,
    "oracle_connection": "puchain/g2/0/c/m0"
   },
@@ -1044,7 +1044,7 @@
    "connection": "puchain/g2/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 18.01111111111111,
+   "got": 17.98888888888889,
    "connected": null,
    "oracle_connection": "puchain/g2/0/c/m0"
   },
@@ -1076,7 +1076,7 @@
    "connection": "puchain/g2/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 5.844960788530467,
+   "got": 5.70568910394265,
    "connected": true,
    "oracle_connection": "puchain/g2/1/c/m0"
   },
@@ -1084,7 +1084,7 @@
    "connection": "puchain/g2/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 14.5,
+   "got": 14.155555555555557,
    "connected": null,
    "oracle_connection": "puchain/g2/1/c/m0"
   },
@@ -1092,7 +1092,7 @@
    "connection": "puchain/g2/1/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 4.817461075268814,
+   "got": 4.712045949820789,
    "connected": true,
    "oracle_connection": "puchain/g2/1/g/m0"
   },
@@ -1100,7 +1100,7 @@
    "connection": "puchain/g2/1/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 14.452383225806443,
+   "got": 14.136137849462367,
    "connected": true,
    "oracle_connection": "puchain/g2/1/g/m0"
   },
@@ -1108,7 +1108,7 @@
    "connection": "puchain/g2/1/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 5.972222222222222,
+   "got": 5.844444444444444,
    "connected": null,
    "oracle_connection": "puchain/g2/1/g/m0"
   },
@@ -1116,7 +1116,7 @@
    "connection": "puchain/g2/2/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.9111111111111113,
+   "got": 1.0611111111111118,
    "connected": true,
    "oracle_connection": "puchain/g2/2/c/m0"
   },
@@ -1124,7 +1124,7 @@
    "connection": "puchain/g2/2/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 2.2666666666666666,
+   "got": 2.6333333333333333,
    "connected": null,
    "oracle_connection": "puchain/g2/2/c/m0"
   },
@@ -1132,7 +1132,7 @@
    "connection": "puchain/g2/2/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.7555555555555552,
+   "got": 0.8777777777777774,
    "connected": true,
    "oracle_connection": "puchain/g2/2/g/m0"
   },
@@ -1140,7 +1140,7 @@
    "connection": "puchain/g2/2/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 2.2666666666666657,
+   "got": 2.6333333333333324,
    "connected": true,
    "oracle_connection": "puchain/g2/2/g/m0"
   },
@@ -1148,7 +1148,7 @@
    "connection": "puchain/g2/2/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.938888888888889,
+   "got": 1.0833333333333333,
    "connected": null,
    "oracle_connection": "puchain/g2/2/g/m0"
   },
@@ -1156,7 +1156,7 @@
    "connection": "puchain/g2/3/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.07222222222222217,
+   "got": 0.05555555555555558,
    "connected": true,
    "oracle_connection": "puchain/g2/3/c/m0"
   },
@@ -1164,7 +1164,7 @@
    "connection": "puchain/g2/3/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.17777777777777778,
+   "got": 0.13333333333333333,
    "connected": null,
    "oracle_connection": "puchain/g2/3/c/m0"
   },
@@ -1172,7 +1172,7 @@
    "connection": "puchain/g2/3/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.06111111111111108,
+   "got": 0.044444444444444446,
    "connected": true,
    "oracle_connection": "puchain/g2/3/g/m0"
   },
@@ -1180,7 +1180,7 @@
    "connection": "puchain/g2/3/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.1833333333333332,
+   "got": 0.13333333333333333,
    "connected": true,
    "oracle_connection": "puchain/g2/3/g/m0"
   },
@@ -1188,7 +1188,7 @@
    "connection": "puchain/g2/3/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.07777777777777778,
+   "got": 0.05555555555555555,
    "connected": null,
    "oracle_connection": "puchain/g2/3/g/m0"
   },
@@ -1196,7 +1196,7 @@
    "connection": "puchain/g3/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 5.776825062724012,
+   "got": 5.837992831541219,
    "connected": true,
    "oracle_connection": "puchain/g3/0/c/m0"
   },
@@ -1204,7 +1204,7 @@
    "connection": "puchain/g3/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 14.333333333333334,
+   "got": 14.488888888888889,
    "connected": null,
    "oracle_connection": "puchain/g3/0/c/m0"
   },
@@ -1212,7 +1212,7 @@
    "connection": "puchain/g3/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 4.7566308243727615,
+   "got": 4.816774193548393,
    "connected": true,
    "oracle_connection": "puchain/g3/0/g/m0"
   },
@@ -1220,7 +1220,7 @@
    "connection": "puchain/g3/0/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 14.269892473118285,
+   "got": 14.45032258064518,
    "connected": true,
    "oracle_connection": "puchain/g3/0/g/m0"
   },
@@ -1228,7 +1228,7 @@
    "connection": "puchain/g3/0/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 5.8999999999999995,
+   "got": 5.972222222222221,
    "connected": null,
    "oracle_connection": "puchain/g3/0/g/m0"
   },
@@ -1236,7 +1236,7 @@
    "connection": "puchain/g3/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.2493457750896038,
+   "got": 1.1719548611111106,
    "connected": true,
    "oracle_connection": "puchain/g3/1/c/m0"
   },
@@ -1244,7 +1244,7 @@
    "connection": "puchain/g3/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.1,
+   "got": 2.9,
    "connected": null,
    "oracle_connection": "puchain/g3/1/c/m0"
   },
@@ -1252,7 +1252,7 @@
    "connection": "puchain/g3/1/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.0438592293906808,
+   "got": 0.9777777777777775,
    "connected": true,
    "oracle_connection": "puchain/g3/1/g/m0"
   },
@@ -1260,7 +1260,7 @@
    "connection": "puchain/g3/1/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.131577688172042,
+   "got": 2.9333333333333322,
    "connected": true,
    "oracle_connection": "puchain/g3/1/g/m0"
   },
@@ -1268,7 +1268,7 @@
    "connection": "puchain/g3/1/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 1.2944444444444445,
+   "got": 1.2166666666666666,
    "connected": null,
    "oracle_connection": "puchain/g3/1/g/m0"
   },
@@ -1276,7 +1276,7 @@
    "connection": "puchain/gas_in",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 54.111111111111114,
+   "got": 53.444444444444436,
    "connected": null,
    "oracle_connection": "puchain/gas_in"
   },
@@ -1284,7 +1284,7 @@
    "connection": "puchain/plas/m1/m0",
    "item": "coal",
    "asked": null,
-   "got": 1.862460745762711,
+   "got": 1.886191080979284,
    "connected": true,
    "oracle_connection": "puchain/plas/m1/m0"
   },
@@ -1292,7 +1292,7 @@
    "connection": "puchain/plas/m1/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 37.249214915254214,
+   "got": 37.723821619585685,
    "connected": true,
    "oracle_connection": "puchain/plas/m1/m0"
   },
@@ -1300,7 +1300,7 @@
    "connection": "puchain/plas/m1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 4.3999999999999995,
+   "got": 4.455555555555556,
    "connected": null,
    "oracle_connection": "puchain/plas/m1/m0"
   },
@@ -1308,7 +1308,7 @@
    "connection": "puchain/plas/m2/m0",
    "item": "coal",
    "asked": null,
-   "got": 1.0779571224105446,
+   "got": 1.0124293785310734,
    "connected": true,
    "oracle_connection": "puchain/plas/m2/m0"
   },
@@ -1316,7 +1316,7 @@
    "connection": "puchain/plas/m2/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 21.559142448210892,
+   "got": 20.248587570621467,
    "connected": true,
    "oracle_connection": "puchain/plas/m2/m0"
   },
@@ -1324,7 +1324,7 @@
    "connection": "puchain/plas/m2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 2.5444444444444447,
+   "got": 2.388888888888889,
    "connected": null,
    "oracle_connection": "puchain/plas/m2/m0"
   },
@@ -1428,7 +1428,7 @@
    "connection": "puchain/pu/3/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 5.780829301075271,
+   "got": 5.7808293010752765,
    "connected": true,
    "oracle_connection": "puchain/pu/3/u/m0"
   },
@@ -1436,7 +1436,7 @@
    "connection": "puchain/pu/3/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5780829301075271,
+   "got": 0.5780829301075276,
    "connected": true,
    "oracle_connection": "puchain/pu/3/u/m0"
   },
@@ -1444,7 +1444,7 @@
    "connection": "puchain/pu/3/u/m0",
    "item": "sulfuric-acid",
    "asked": null,
-   "got": 1.4452073252688178,
+   "got": 1.4452073252688191,
    "connected": true,
    "oracle_connection": "puchain/pu/3/u/m0"
   },
@@ -1460,7 +1460,7 @@
    "connection": "puchain/pu/4/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 5.870435035842299,
+   "got": 5.870435035842298,
    "connected": true,
    "oracle_connection": "puchain/pu/4/u/m0"
   },
@@ -1468,7 +1468,7 @@
    "connection": "puchain/pu/4/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.58704350358423,
+   "got": 0.5870435035842297,
    "connected": true,
    "oracle_connection": "puchain/pu/4/u/m0"
   },
@@ -1476,7 +1476,7 @@
    "connection": "puchain/pu/4/u/m0",
    "item": "sulfuric-acid",
    "asked": null,
-   "got": 1.4676087589605749,
+   "got": 1.4676087589605744,
    "connected": true,
    "oracle_connection": "puchain/pu/4/u/m0"
   },
@@ -1492,7 +1492,7 @@
    "connection": "puchain/pu/5/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 5.870435035842296,
+   "got": 5.780829301075272,
    "connected": true,
    "oracle_connection": "puchain/pu/5/u/m0"
   },
@@ -1500,7 +1500,7 @@
    "connection": "puchain/pu/5/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5870435035842295,
+   "got": 0.5780829301075272,
    "connected": true,
    "oracle_connection": "puchain/pu/5/u/m0"
   },
@@ -1508,7 +1508,7 @@
    "connection": "puchain/pu/5/u/m0",
    "item": "sulfuric-acid",
    "asked": null,
-   "got": 1.467608758960574,
+   "got": 1.445207325268818,
    "connected": true,
    "oracle_connection": "puchain/pu/5/u/m0"
   },
@@ -1516,7 +1516,7 @@
    "connection": "puchain/pu/5/u/m0",
    "item": "processing-unit",
    "asked": null,
-   "got": 0.3611111111111111,
+   "got": 0.35555555555555557,
    "connected": null,
    "oracle_connection": "puchain/pu/5/u/m0"
   },
@@ -1524,7 +1524,7 @@
    "connection": "puchain/pu/6/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 3.975518960573472,
+   "got": 4.192144660244923,
    "connected": true,
    "oracle_connection": "puchain/pu/6/u/m0"
   },
@@ -1532,7 +1532,7 @@
    "connection": "puchain/pu/6/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.3975518960573472,
+   "got": 0.41921446602449225,
    "connected": true,
    "oracle_connection": "puchain/pu/6/u/m0"
   },
@@ -1540,7 +1540,7 @@
    "connection": "puchain/pu/6/u/m0",
    "item": "sulfuric-acid",
    "asked": null,
-   "got": 0.993879740143368,
+   "got": 1.0480361650612307,
    "connected": true,
    "oracle_connection": "puchain/pu/6/u/m0"
   },
@@ -1548,7 +1548,7 @@
    "connection": "puchain/pu/6/u/m0",
    "item": "processing-unit",
    "asked": null,
-   "got": 0.25,
+   "got": 0.2611111111111111,
    "connected": null,
    "oracle_connection": "puchain/pu/6/u/m0"
   },
@@ -1556,7 +1556,7 @@
    "connection": "puchain/pu/7/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 1.560931899641577,
+   "got": 1.4277847371565116,
    "connected": true,
    "oracle_connection": "puchain/pu/7/u/m0"
   },
@@ -1564,7 +1564,7 @@
    "connection": "puchain/pu/7/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.1560931899641577,
+   "got": 0.14277847371565114,
    "connected": true,
    "oracle_connection": "puchain/pu/7/u/m0"
   },
@@ -1572,7 +1572,7 @@
    "connection": "puchain/pu/7/u/m0",
    "item": "sulfuric-acid",
    "asked": null,
-   "got": 0.39023297491039427,
+   "got": 0.3569461842891279,
    "connected": true,
    "oracle_connection": "puchain/pu/7/u/m0"
   },
@@ -1580,7 +1580,7 @@
    "connection": "puchain/pu/7/u/m0",
    "item": "processing-unit",
    "asked": null,
-   "got": 0.09444444444444444,
+   "got": 0.08888888888888889,
    "connected": null,
    "oracle_connection": "puchain/pu/7/u/m0"
   },
@@ -1588,7 +1588,7 @@
    "connection": "puchain/red2/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.2666666666666664,
+   "got": 1.299197916666665,
    "connected": true,
    "oracle_connection": "puchain/red2/0/c/m0"
   },
@@ -1596,7 +1596,7 @@
    "connection": "puchain/red2/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.1333333333333333,
+   "got": 3.2222222222222228,
    "connected": null,
    "oracle_connection": "puchain/red2/0/c/m0"
   },
@@ -1604,7 +1604,7 @@
    "connection": "puchain/red2/0/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8998951612903237,
+   "got": 0.8998951612903245,
    "connected": true,
    "oracle_connection": "puchain/red2/0/r1/m0"
   },
@@ -1612,7 +1612,7 @@
    "connection": "puchain/red2/0/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.7997903225806473,
+   "got": 1.799790322580649,
    "connected": true,
    "oracle_connection": "puchain/red2/0/r1/m0"
   },
@@ -1620,7 +1620,7 @@
    "connection": "puchain/red2/0/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8998951612903237,
+   "got": 0.8998951612903245,
    "connected": true,
    "oracle_connection": "puchain/red2/0/r1/m0"
   },
@@ -1668,7 +1668,7 @@
    "connection": "puchain/red2/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.3777833467741931,
+   "got": 1.3333333333333333,
    "connected": true,
    "oracle_connection": "puchain/red2/1/c/m0"
   },
@@ -1676,7 +1676,7 @@
    "connection": "puchain/red2/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.4111111111111114,
+   "got": 3.3000000000000003,
    "connected": null,
    "oracle_connection": "puchain/red2/1/c/m0"
   },
@@ -1684,7 +1684,7 @@
    "connection": "puchain/red2/1/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.7872329749103925,
+   "got": 0.7782724014336898,
    "connected": true,
    "oracle_connection": "puchain/red2/1/r1/m0"
   },
@@ -1692,7 +1692,7 @@
    "connection": "puchain/red2/1/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.574465949820785,
+   "got": 1.5565448028673796,
    "connected": true,
    "oracle_connection": "puchain/red2/1/r1/m0"
   },
@@ -1700,7 +1700,7 @@
    "connection": "puchain/red2/1/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.7872329749103925,
+   "got": 0.7782724014336898,
    "connected": true,
    "oracle_connection": "puchain/red2/1/r1/m0"
   },
@@ -1708,7 +1708,7 @@
    "connection": "puchain/red2/1/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.48888888888888893,
+   "got": 0.48333333333333334,
    "connected": null,
    "oracle_connection": "puchain/red2/1/r1/m0"
   },
@@ -1716,7 +1716,7 @@
    "connection": "puchain/red2/1/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8998951612903237,
+   "got": 0.8998951612903229,
    "connected": true,
    "oracle_connection": "puchain/red2/1/r2/m0"
   },
@@ -1724,7 +1724,7 @@
    "connection": "puchain/red2/1/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.7997903225806473,
+   "got": 1.7997903225806458,
    "connected": true,
    "oracle_connection": "puchain/red2/1/r2/m0"
   },
@@ -1732,7 +1732,7 @@
    "connection": "puchain/red2/1/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8998951612903237,
+   "got": 0.8998951612903229,
    "connected": true,
    "oracle_connection": "puchain/red2/1/r2/m0"
   },
@@ -1740,7 +1740,7 @@
    "connection": "puchain/red2/1/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5555555555555556,
+   "got": 0.5611111111111111,
    "connected": null,
    "oracle_connection": "puchain/red2/1/r2/m0"
   },
@@ -1748,7 +1748,7 @@
    "connection": "puchain/red/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.400000000000001,
+   "got": 1.332502894265234,
    "connected": true,
    "oracle_connection": "puchain/red/0/c/m0"
   },
@@ -1756,7 +1756,7 @@
    "connection": "puchain/red/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.477777777777778,
+   "got": 3.3000000000000003,
    "connected": null,
    "oracle_connection": "puchain/red/0/c/m0"
   },
@@ -1764,7 +1764,7 @@
    "connection": "puchain/red/0/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8997696281362026,
+   "got": 0.8998951612903242,
    "connected": true,
    "oracle_connection": "puchain/red/0/r1/m0"
   },
@@ -1772,7 +1772,7 @@
    "connection": "puchain/red/0/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.7995392562724053,
+   "got": 1.7997903225806484,
    "connected": true,
    "oracle_connection": "puchain/red/0/r1/m0"
   },
@@ -1780,7 +1780,7 @@
    "connection": "puchain/red/0/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8997696281362026,
+   "got": 0.8998951612903242,
    "connected": true,
    "oracle_connection": "puchain/red/0/r1/m0"
   },
@@ -1828,7 +1828,7 @@
    "connection": "puchain/red/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.333333333333335,
+   "got": 1.3333333333333321,
    "connected": true,
    "oracle_connection": "puchain/red/1/c/m0"
   },
@@ -1844,7 +1844,7 @@
    "connection": "puchain/red/1/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.7888060954301088,
+   "got": 0.7787471341099182,
    "connected": true,
    "oracle_connection": "puchain/red/1/r1/m0"
   },
@@ -1852,7 +1852,7 @@
    "connection": "puchain/red/1/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.5776121908602176,
+   "got": 1.5574942682198365,
    "connected": true,
    "oracle_connection": "puchain/red/1/r1/m0"
   },
@@ -1860,7 +1860,7 @@
    "connection": "puchain/red/1/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.7888060954301088,
+   "got": 0.7787471341099182,
    "connected": true,
    "oracle_connection": "puchain/red/1/r1/m0"
   },
@@ -1868,7 +1868,7 @@
    "connection": "puchain/red/1/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.48888888888888893,
+   "got": 0.48333333333333334,
    "connected": null,
    "oracle_connection": "puchain/red/1/r1/m0"
   },
@@ -1876,7 +1876,7 @@
    "connection": "puchain/red/1/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8996982803166086,
+   "got": 0.899829942502988,
    "connected": true,
    "oracle_connection": "puchain/red/1/r2/m0"
   },
@@ -1884,7 +1884,7 @@
    "connection": "puchain/red/1/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.7993965606332172,
+   "got": 1.799659885005976,
    "connected": true,
    "oracle_connection": "puchain/red/1/r2/m0"
   },
@@ -1892,7 +1892,7 @@
    "connection": "puchain/red/1/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8996982803166086,
+   "got": 0.899829942502988,
    "connected": true,
    "oracle_connection": "puchain/red/1/r2/m0"
   },
@@ -1900,7 +1900,7 @@
    "connection": "puchain/red/1/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5555555555555556,
+   "got": 0.5611111111111111,
    "connected": null,
    "oracle_connection": "puchain/red/1/r2/m0"
   },
@@ -1908,7 +1908,7 @@
    "connection": "puchain/red/2/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.2666666666666666,
+   "got": 0.20000000000000007,
    "connected": true,
    "oracle_connection": "puchain/red/2/c/m0"
   },
@@ -1916,7 +1916,7 @@
    "connection": "puchain/red/2/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.6555555555555556,
+   "got": 0.5,
    "connected": null,
    "oracle_connection": "puchain/red/2/c/m0"
   },
@@ -1924,7 +1924,7 @@
    "connection": "puchain/red/2/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.011111111111111042,
+   "got": 0.011111111111111125,
    "connected": true,
    "oracle_connection": "puchain/red/2/r1/m0"
   },
@@ -1932,7 +1932,7 @@
    "connection": "puchain/red/2/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.022222222222222084,
+   "got": 0.02222222222222225,
    "connected": true,
    "oracle_connection": "puchain/red/2/r1/m0"
   },
@@ -1940,7 +1940,7 @@
    "connection": "puchain/red/2/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.011111111111111042,
+   "got": 0.011111111111111125,
    "connected": true,
    "oracle_connection": "puchain/red/2/r1/m0"
   },
@@ -1956,7 +1956,7 @@
    "connection": "puchain/red/2/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.23333333333333364,
+   "got": 0.2118526000597375,
    "connected": true,
    "oracle_connection": "puchain/red/2/r2/m0"
   },
@@ -1964,7 +1964,7 @@
    "connection": "puchain/red/2/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.4666666666666673,
+   "got": 0.423705200119475,
    "connected": true,
    "oracle_connection": "puchain/red/2/r2/m0"
   },
@@ -1972,7 +1972,7 @@
    "connection": "puchain/red/2/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.23333333333333364,
+   "got": 0.2118526000597375,
    "connected": true,
    "oracle_connection": "puchain/red/2/r2/m0"
   },
@@ -1980,7 +1980,7 @@
    "connection": "puchain/red/2/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.14444444444444446,
+   "got": 0.13333333333333333,
    "connected": null,
    "oracle_connection": "puchain/red/2/r2/m0"
   },
@@ -2006,10 +2006,10 @@
  "windows": 8,
  "settled": true,
  "start": 18600,
- "factorio": "2.1.26",
+ "factorio": "2.1.27",
  "research": "all",
  "metered_drivers": [],
  "passed": true,
  "layout_sha256": "d4de3ee933d598fd47209f9ae886376b3fb2aba2d01a9b967bf324f6f54473f0",
- "date": "2026-12-08T00:38:10"
+ "date": "2026-12-11T09:57:03"
 }

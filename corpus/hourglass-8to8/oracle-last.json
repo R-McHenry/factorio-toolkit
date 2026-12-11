@@ -134,7 +134,7 @@
  "windows": 7,
  "settled": true,
  "start": 30600,
- "factorio": "2.1.26",
+ "factorio": "2.1.27",
  "research": "none",
  "metered_drivers": [
   "p0",
@@ -148,5 +148,5 @@
  ],
  "passed": true,
  "layout_sha256": "674a1e67b5076dd23749ab26d430995fccbc0e6bd860443b5252d28973370f1a",
- "date": "2026-12-08T00:49:28"
+ "date": "2026-12-11T09:57:55"
 }
