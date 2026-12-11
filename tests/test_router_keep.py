@@ -110,7 +110,7 @@ class MovedPortTest(_Game):
         self.build(moved)
         txt = self.route_txt()
         self.assertNotIn("kept      crude_d", txt)
-        self.assertIn("crude_d: routed again: its end ann/crude moved", txt)
+        self.assertIn("crude_d: routed again: its connection ann/crude moved", txt)
         self.assertNotEqual(self.carriers("crude_d"), before)
         self.assertNotIn("no-route", self.read("out/report_checks.txt"))
 
@@ -249,7 +249,7 @@ class KeepStandingTest(_Game):
         before = self.carriers("crude_d")
         self.build(moved)
         txt = self.route_txt()
-        self.assertIn("standing  crude_d: was its end ann/crude moved", txt)
+        self.assertIn("standing  crude_d: was its connection ann/crude moved", txt)
         self.assertIn("FAILED    crude_d: held (route --keep standing)", txt)
         self.assertNotIn("routed    crude_d", txt)
         self.assertEqual(self.carriers("crude_d"), before)
