@@ -111,7 +111,7 @@ class FlatNet:
     mode: str | None = None
     level: str = "belt"
     #: 5.0 (PLAN-ROUTER D3), `net NAME hold:` the net's route stands as its net file has it
-    #: (out\design), once it has one: laid as it is, judged, never searched (fkcore.flow)
+    #: (out\design), once it has one: laid as it is, judged, never searched (fkcore.routestep)
     hold: bool = False
     #: 5.0 (PLAN-ROUTER D4), `net NAME straight:` its route has no turn (route.STRAIGHT_NET)
     straight: bool = False
@@ -145,7 +145,7 @@ class Check:
 #: its frame, so its time grows with the count and the frame, never with the base. The megabelt's
 #: flower routed 67 to 118 nets at each of eight levels and took 35 minutes a build; the docs'
 #: widest clean level (belt-switch's SteelMod, 55 nets) routes in 2 s. The route step measures
-#: the seconds (fkcore.flow's `level` lines, route.LEVEL_SECONDS).
+#: the seconds (fkcore.routestep's `level` lines, route.LEVEL_SECONDS).
 LEVEL_NETS = 60
 
 

@@ -718,5 +718,13 @@ def seeds(game, net) -> list:
     """``fk seeds GAME NET``: the net's route as source, the ``seed`` line that stands its
     carriers in the ``.fk`` file (``route_source``), one for each factory that has the net.
     -> [(factory, [seed line])]; ``DesignError`` when no factory has a file for it."""
-    out, where = _where(game, net)
-    return [(f, route_source(read_all(out, f)[net])) for f in where]
+    out, every = _out(game)
+    got = []
+    for f in every:
+        recs = read_all(out, f)
+        # a net of a lane pair is filed under the pair's name, A|B
+        for name in sorted(n for n in recs if n == net or net in n.split("|")):
+            got.append((f, route_source(recs[name])))
+    if not got:
+        raise DesignError(f"no net file for {net} (fk status {game} lists them)")
+    return got

@@ -6,9 +6,7 @@
     python tools/steps_golden.py check --resume        # the builds save and take their steps
     python tools/steps_golden.py paths [CASE ...]      # the .fkb against the Python script
 
-The comparison ``fkcore/steps.py`` was built against (A1 of the SPEC work: the step wrappers of
-``fkcore.flow`` became printers of what the step functions return, and ``fk build`` had to write
-what it wrote before). For each case of ``tools/build_cases.py`` (every example, every bench
+What a build writes, held against a stored copy. For each case of ``tools/build_cases.py`` (every example, every bench
 job, ``games/nauvis``) and each of its three builds (``first``, ``second`` on the first's
 history, ``fresh``), ``snapshot`` records:
 

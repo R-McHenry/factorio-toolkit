@@ -213,6 +213,13 @@ def _known(flat, net):
     return net in flat.nets or net in (getattr(flat, "pairs", None) or {})
 
 
+def designer_keys(out, factory, lay):
+    """The layout keys of the designer's route pieces that stand in ``lay`` (SPEC S1,
+    ``design.owners``): what the judge takes as ``seeds``."""
+    return {k for rec in design.read_all(out, factory).values()
+            for k, o in design.owners(rec).items() if o == "designer"} & set(lay.entities)
+
+
 def route_name(flat, net):
     """The name the route step lays ``net`` under: a net of a lane pair is laid with the pair as
     one job (``pairs.merge``), its carriers keyed and filed under ``A|B``; any other net is its

@@ -18,7 +18,7 @@ After the last layout step (route, hands, tier, cover) it prints the exact lines
 bill new against the committed layout, the stock, what was routed beside the estimate, and the
 material of what this build adds and of the whole layout. 5.0.23: a stock read at tick 0 (the
 kit) is set against the whole layout too, and what a cover step laid past the stock
-(``over-stock``, ``flow._over_stock``) is said again as short. Everything here is a report line, never a
+(``over-stock``, ``script._over_stock``) is said again as short. Everything here is a report line, never a
 check: nothing stops a build. The lines also go to ``out/stock.txt``.
 """
 from __future__ import annotations

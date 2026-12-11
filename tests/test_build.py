@@ -115,16 +115,15 @@ class BuildTest(unittest.TestCase):
         # this surface has no power plant (games/nauvis has one), and main makes the transport
         # belts its routes are built from: BOOTSTRAP names them, one line per net they feed
         self.assertEqual([(s, c.code, c.where) for s, c in ctx.found if c.code not in ADVICE],
-                         # SPEC A5, P2: the hands step sizes to the ask table: each circuit
-                         # machine's own figure is 3.00/s of cable, more than its long-handed
-                         # inserter (the router's geometry, never renamed) carries at 1.20/s
-                         [("hands", "too-thin", "main net cable"),
+                         # the folder has no out/force.json, so the hands step says the
+                         # research is not known. SPEC A1, A5: each circuit machine's own
+                         # figure is 3.00/s of cable, more than its long-handed inserter
+                         # carries at 1.20/s; the judge at the build's end grades it
+                         [("hands", "research-unknown", "main"),
                           ("floorplan", "NO_POWER", "nauvis main"),
                           ("report_checks", "bootstrap", "net main/iron"),
-                          # main/circ's two hands are fast inserters at the table's figure, so
-                          # its route no longer needs the plain inserters main/ins makes from
-                          # this same net (2.0.15's bootstrap line for it is gone)
-                          ("report_checks", "bootstrap", "net main/gear")])
+                          ("report_checks", "bootstrap", "net main/gear"),
+                          ("judge", "unresolved", "main net cable")])
         lay = fkp.load(os.path.join(self.dir, "main.fkp"))
         flat = elaborate_file(os.path.join(self.dir, "main.fk"), CAT)
         self.assertEqual(fkp.invariants(lay, CAT, nets=flat.nets), [])
@@ -132,7 +131,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual({r.status for r in rep.nets.values()}, {"connected"})
         self.assertEqual((len(rep.nets), rep.leaks), (12, []))
         self.assertIn("power", lay.covers)
-        self.assertIn("185/185 electric entities covered; 1 wire component",
+        self.assertIn("189/189 electric entities covered; 1 wire component",
                       self.read("out/cover_power.txt"))
         for step in ("place", "route", "cover_power", "cover_robots", "floorplan"):
             self.assertTrue(os.path.exists(os.path.join(self.dir, "out", step, "main.fkp")), step)
@@ -147,7 +146,7 @@ class BuildTest(unittest.TestCase):
         self.assertIn("target automation-science-pack 10/min: met", rates_txt)
         self.assertIn("routed main (the lanes and inserters as laid)", rates_txt)
         self.assertIn("/min routed", rates_txt)
-        self.assertIn("inserter hands 1 (no game link", rates_txt)
+        self.assertIn("inserter hands 1 (no out/force.json", rates_txt)
 
     def test_a_second_build_pins_everything(self):
         self.build()

@@ -27,8 +27,8 @@ The rules every function here keeps:
   ``StepError`` only for a misuse of the call (an option it does not have, a pole kind that is
   no pole), and whatever a broken invariant inside the toolkit raises.
 - **The report is data too.** ``result.lines`` is the step's report as the build has always
-  written it to ``out/<step>.txt``; nothing reads it back. ``fkcore.flow``'s ``s_<step>``
-  wrappers are the printers: they gather a step's inputs from the build so far, call it, keep
+  written it to ``out/<step>.txt``; nothing reads it back. ``fkcore.script.Build``'s methods
+  are the printers: they gather a step's inputs from the build so far, call it, keep
   what it returned and write ``lines`` and ``checks``.
 
 The steps that need a game (``diff``, ``apply``) are not here (SPEC B2, B3).
@@ -74,7 +74,7 @@ STEPS = ("read_surface", "read_terrain", "elaborate", "size", "asks", "report_ra
 
 class StepError(ValueError):
     """A step was called wrongly: an option it does not have, a value out of range. Never a
-    finding about the design (those are ``result.checks``). ``fkcore.flow.FlowError`` is this
+    finding about the design (those are ``result.checks``). ``fkcore.fkb.FkbError`` is this
     class."""
 
 
@@ -170,9 +170,9 @@ class Force:
     stacks. They change the route and whether an ask can be met, so they are an input of the
     build, not a file a step reads. ``hands`` and ``tier`` take ``hand`` and ``bulk_hand`` and
     ``route`` takes ``hand_size`` (``sizes``): the caller gives each from one ``Force``.
-    ``fkcore.flow`` still finds the figures itself (``flow._hands``: the script's option, else a
-    live read over the game link, else ``out/force.json``, else 1), and nothing reads
-    ``belt_stack`` yet."""
+    A build with no ``Force`` given reads ``out/force.json``, else the hands are 1
+    (``script.Build.force_now``); a step's own option goes over it. Nothing reads
+    ``belt_stack``."""
     hand: int = 1
     bulk_hand: int = 1
     belt_stack: int = 1
@@ -346,7 +346,7 @@ def _model(models, factory, flat):
     return got if got is not None else rates.solve(flat)
 
 
-# -- helpers (moved from fkcore.flow as they were; their build context is now an argument) ------
+# -- helpers (their build context is an argument) ----------------------------------------------
 def _invariant_checks(where, problems, code="invariant"):
     """The problems of a layout's invariants (``fkp.invariants``) as findings. ``invariant``
     as a step finds them; ``malformed`` where the writer refuses the layout (SPEC I1, J6)."""
@@ -920,7 +920,7 @@ def check_tier(mode, allow):
 # The router and the judge code it calls (``centres.ROUTER_SIDE``) hold an entity by its game
 # centre and a box with its last column and row left out. A layout, an entity or a box that goes
 # to them or comes back crosses in the functions of this section, in ``route``, ``hands`` and
-# ``tier`` below, and nowhere else: a step, ``fkcore.flow``, a command or a tool calls these and
+# ``tier`` below, and nowhere else: a step, a build, a command or a tool calls these and
 # never hands a router-side function a layout of its own. What a result keeps in the router's
 # form is said at the function that returns it. A tile (a blocked tile, a port's edge tiles, a
 # job's ends, a pipe run's box) is the same pair of whole numbers on both sides and does not
@@ -2950,9 +2950,9 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
 
     - ``store`` (a ``compiled.Store``): sealed units are read from and written to its folder
       (``out/compiled``) during the call.
-    - ``on_net`` / ``on_reach``: the caller's callbacks, which ``fkcore.flow`` uses to write
-      each net's file under ``out/design`` the moment it lands and to read a hold the player
-      set while the build runs. The step itself writes nothing.
+    - ``on_net`` / ``on_reach``: the caller's callbacks, which the build's route step uses to
+      write each net's file under ``out/design`` the moment it lands. The step itself writes
+      nothing.
     - ``route.PROGRESS`` (the progress line's callable) and its clock are module state: two
       calls that interleave mix their progress lines, nothing else (the settings of a call are
       one ``RouteCtx`` since router 5.0, no module global is set).

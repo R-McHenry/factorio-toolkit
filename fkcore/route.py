@@ -318,7 +318,7 @@ class Routed:
     pressure: dict = field(default_factory=dict)
     #: PLAN-ORGANIC D5: what each level searched this build, unit path ('' the top level) ->
     #: {nets: [the nets laid this run at that level], took: seconds}; a unit laid from the store
-    #: or as a twin searched nothing and is not here. fkcore.flow's `level` lines read it
+    #: or as a twin searched nothing and is not here. fkcore.routestep's `level` lines read it
     levels: dict = field(default_factory=dict)
     #: 5.0: the inserter sizing this build routed with, {"need": ctx.need,
     #: "hand": ctx.hand_rate} (the build's ``RouteCtx`` is gone on return: read it here)
@@ -1108,7 +1108,7 @@ def _clean(v):
 #: finish, W16: the count per machine the old engines were handed (``_tap_counts``, capped at
 #: TAPS_MAX = 6) is gone with them
 #: 3.9.6: the force's hand sizes, (hand, bulk hand): 1 + its inserter capacity bonuses
-#: (``flow._hands``: the game link, or the last ``diff``'s out/force.json, else 1):
+#: (``script.Build.force_now``: the last ``diff``'s out/force.json, else 1):
 #: ``RouteCtx.hand_size``
 #: the rungs a link may be counted in: the family's, then the bulk inserter (only where it
 #: carries more than a fast one: a bulk hand above 1, which capacity research gives)

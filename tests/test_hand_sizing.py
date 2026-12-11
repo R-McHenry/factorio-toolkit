@@ -217,7 +217,8 @@ net fe: q -> c
         lay = ctx.layouts["t"]
         names = sorted(e.name for e in lay.entities.values()
                        if "inserter" in e.name and e.owner.startswith("~"))
-        thin = [c for _s, c in ctx.found if c.code == "too-thin"]
+        with open(os.path.join(d, "out", "hands.txt"), encoding="utf-8") as fh:
+            thin = [ln.split(":")[1].strip() for ln in fh if ln.startswith("  too thin: ")]
         return names, thin
 
     def test_research_means_fewer_hands_and_bulk_where_it_pays(self):
@@ -226,9 +227,9 @@ net fe: q -> c
         # at hand 1: 9/s asks four fast hands a side (2.5/s each). The provider gets its four,
         # one on every side (5.0 step 2.3: the hands are laid a leg at a time and the belt goes
         # round the chest; before, three). The requester stands a tile off the plot's edge and
-        # fits three, and what that leaves short is a too-thin check
+        # fits three, and what that leaves short is a too thin line of the report
         self.assertEqual(plain, ["fast-inserter"] * 7, plain)
-        self.assertEqual([c.where for c in thin1], ["t net fe"])
+        self.assertEqual(thin1, ["net fe"])
         # hand 3, bulk hand 4: into the provider one bulk hand (10/s); out of the requester two
         # (a bulk hand of 4 drops onto a belt at 6/s), each at its share, 4.5/s, a fast one
         self.assertEqual(researched, ["bulk-inserter", "fast-inserter", "fast-inserter"],

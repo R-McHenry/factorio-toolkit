@@ -327,7 +327,7 @@ class Graded:
 
 def round_caps(build):
     """The judge's ``capped`` words of a round (SPEC J3, J4): its ``hands`` and ``tier`` allow
-    lists where they leave a rung out, as ``fkcore.flow`` words them for the default build."""
+    lists where they leave a rung out, as the build's judge step words them for the default build."""
     words = []
     h = build.get("hands") or {}
     if h and h.get("mode") != "maximize" and h.get("allow"):

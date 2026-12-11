@@ -947,7 +947,8 @@ class Build:
                       for lim in [wordsmod.limits(sctx.settings_of(n))] if lim}
             j = self.judged[factory] = stepsmod.judge(
                 flat, lay, self.cat, table, force=stepsmod.Force(hand, bulk, note=note),
-                failed=failed, capped=capped, settings=limits)
+                failed=failed, capped=capped, settings=limits,
+                seeds=routestep.designer_keys(self.out, factory, lay))
             nets += j.nets.values()
             lines.append(f"{factory}: {j.lines[0]}")
             lines += j.lines[1:]
@@ -1496,7 +1497,7 @@ def _modules(b):
 
 
 def _models(b):
-    """factory -> its nominal rate model (``Ctx.model``: solved once per flat), solved as a
+    """factory -> its nominal rate model (solved once per flat), solved as a
     step asks for it."""
     return _Lazy(lambda factory: b.model(factory) if factory in b.flats else None)
 

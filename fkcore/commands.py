@@ -176,7 +176,7 @@ class Rated:
         return out
 
 
-def rates_of(path, *, module=None, share="demand", unbounded=(), chain=(), hand=None,
+def rates_of(path, *, module=None, share="appetite", unbounded=(), chain=(), hand=None,
              bulk_hand=None, cat=None) -> Rated:
     """``fk rates FILE``: the nominal rate model of the file's netlist, and the routed rates
     on ``FILE.fkp`` as the last build laid it out. ``share``, ``unbounded``: ``rates.solve``'s.

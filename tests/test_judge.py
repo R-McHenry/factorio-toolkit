@@ -389,7 +389,7 @@ class EveryBuildIsJudged(unittest.TestCase):
         self.assertLess(words.index("judge"), words.index("apply"))
         self.assertLess(src.index("b.asks("), src.index("b.route("))
         self.assertLess(src.index("b.tier("), src.index("b.judge("))
-        self.assertLess(src.index("b.judge("), src.index("b.apply("))
+        self.assertLess(src.index("b.judge("), src.index("b.write_layout("))
 
     def test_a_paper_build_of_an_example_ends_with_its_verdict(self):
         from tests.test_examples_docs import paper_build

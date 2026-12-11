@@ -48,6 +48,7 @@
   "floorplan": [
    "o"
   ],
+  "force_now": [],
   "hands": [
    "mode",
    "o"
@@ -58,6 +59,9 @@
   ],
   "judge": [
    "o"
+  ],
+  "model": [
+   "factory"
   ],
   "place": [
    "o"
@@ -135,6 +139,7 @@
    "net",
    "o"
   ],
+  "verdict_line": [],
   "write_layout": [
    "o"
   ]
@@ -146,9 +151,13 @@
   "PATCH_ATTR",
   "Patch",
   "Piece",
+  "SAVED",
+  "STOPPED",
+  "StopRequest",
   "Stopped",
   "Target",
   "calls",
+  "layout_source_changes",
   "read_force",
   "run",
   "run_fkb",

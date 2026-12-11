@@ -13,7 +13,7 @@ tile ghosts, and three things about that are not in a layout's entities:
   foundation joined to the hub's by no tile is never laid and its entity stays a ghost for good.
 
 :func:`foundation` works all of it out from the entities alone (no game), so the build's report
-says it (``flow.s_report_checks``) and the sim's paste lays the same tiles (:func:`lay`). Tiles
+says it (the build's ``report_checks`` step) and the sim's paste lays the same tiles (:func:`lay`). Tiles
 join by their sides, not their corners. Every position here is a cell; :func:`read` and
 :func:`lay` are where the game's positions come in and go out. Pure but for :func:`lay` and
 :func:`read`.

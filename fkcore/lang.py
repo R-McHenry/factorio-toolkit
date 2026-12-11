@@ -70,7 +70,7 @@ net's chain (``drivers -> bal -> consumers``).
 
 Pins (5.0, PLAN-ROUTER D3 and D4): ``hold`` on a net (``Net.hold``) says its route is pinned: once
 the net has a route in its net file (``out\\design\\<factory>\\nets``, where the carriers stay), every
-build lays that route as it is, judges it and searches nothing for it (``fkcore.flow``). The word
+build lays that route as it is, judges it and searches nothing for it (``fkcore.routestep``). The word
 travels with the design; the carriers stay in the one file. ``straight`` (``Net.straight``) says
 the net's belt has no turn: the search refuses turns for it, and the net fails where no straight
 route fits.
