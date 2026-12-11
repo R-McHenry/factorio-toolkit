@@ -1907,25 +1907,59 @@ def _table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
     return lg, dataclasses.replace(first, required=need, required_edge=edge)
 
 
+def _inst_of(flat, key):
+    """The instance path an entity key belongs to (a machine's ``inst``, else the longest
+    instance path the key starts with), or None (a route piece, a cover's pole)."""
+    m = flat.machines.get(key)
+    if m is not None and getattr(m, "inst", None) in flat.insts:
+        return m.inst
+    parts = key.split("/")
+    for n in range(len(parts), 0, -1):
+        p = "/".join(parts[:n])
+        if p in flat.insts:
+            return p
+    return None
+
+
+def _pinned(flat, key):
+    """Whether the player pinned the entity ``key`` stands by: it belongs to an instance that,
+    with every instance it sits in, has a written ``@(x, y)`` (``hints["at"]``, which only the
+    source gives; a ``@patch`` placement and a placement kept from an earlier layout are the
+    toolkit's)."""
+    path = _inst_of(flat, key)
+    if path is None:
+        return False
+    parts = path.split("/")
+    for n in range(1, len(parts) + 1):
+        inst = flat.insts.get("/".join(parts[:n]))
+        if inst is None:
+            continue
+        hints = inst.hints or {}
+        if hints.get("at") is None or hints.get("patch"):
+            return False
+    return True
+
+
 def _boxed_in(flat, layout, cat, name):
     """SPEC J3 (5.0.1, fuzz z3_43): why net ``name`` cannot be routed by the design's own
-    placement, or "". A hand works a holder from a tile beside it (or one further, a long
-    hand) and puts on or takes from the tile across: a pair of the net's ends is joined only by
-    a hand from one into the other, or by a belt both reach from a tile no placed entity holds
-    and that lies in the factory's frame (nothing is built left of or above its corner, 0,0;
-    room is assumed past its other edges, so the claim never rests on the router's margin).
-    A pair the net owes (each driver every consumer; an ``any`` net, each end some end of the
-    other side) with neither proves the net design-bound. Ends inside a sealed unit are not
-    looked at."""
+    placement -> (why, keys), or ("", ()). A hand works a holder from a tile beside it (or one
+    further, a long hand) and puts on or takes from the tile across: a pair of the net's ends is
+    joined only by a hand from one into the other, or by a belt both reach from a tile no placed
+    entity holds and that lies in the factory's frame (nothing is built left of or above its
+    corner, 0,0; room is assumed past its other edges, so the claim never rests on the router's
+    margin). A pair the net owes (each driver every consumer; an ``any`` net, each end some end
+    of the other side) with neither is boxed in. ``keys``: the ends shut in and the entities
+    that hold the tiles round them; the judge reads the net design-bound only when the player
+    pinned every one of them (``_pinned``). Ends inside a sealed unit are not looked at."""
     net = flat.nets.get(name)
     if net is None or getattr(net, "mode", None) == "balance":
-        return ""
+        return "", ()
     occ = {}
     for k, e in layout.entities.items():
         if not k.startswith("~"):
             for t in layout.cells(cat, e):
                 occ[t] = k
-    seen = {}
+    seen, closing = {}, {}
 
     def ways(k):
         # (a free tile a hand can put on or take from, {holders a hand reaches straight})
@@ -1935,19 +1969,23 @@ def _boxed_in(flat, layout, cat, name):
                 seen[k] = None
                 return None
             mine = set(layout.cells(cat, e))
-            free, direct = False, set()
+            free, direct, by = False, set(), set()
             for (x, y) in mine:
                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                     for r in (1, 2):
                         h = (x + dx * r, y + dy * r)
                         f = (h[0] + dx * r, h[1] + dy * r)
+                        if h in occ and h not in mine:
+                            by.add(occ[h])
                         if h in mine or h in occ or min(h) < 0 or f in mine or min(f) < 0:
                             continue
                         if f in occ:
                             direct.add(occ[f])
+                            by.add(occ[f])
                         else:
                             free = True
             seen[k] = (free, direct)
+            closing[k] = by
         return seen[k]
 
     drivers = list(dict.fromkeys(k for k, _i in net.drivers))
@@ -1965,19 +2003,153 @@ def _boxed_in(flat, layout, cat, name):
     else:
         pairs = [(d, c) for d in drivers for c in consumers if d != c and not joined(d, c)]
     if not pairs:
-        return ""
+        return "", ()
     shut = sorted({k for pr in pairs for k in pr if k is not None and not ways(k)[0]})
     if not shut:
-        return ""
+        return "", ()
     d, c = pairs[0]
     what = f"{d} to {c}" if c is not None else d
+    keys = tuple(sorted(set(shut).union(*(closing[k] for k in shut)), key=fkp.natural_key))
     return (f"boxed in by its placement: {', '.join(shut)} has no tile beside it from which a "
             f"hand reaches a belt (the placed machines and the frame's edge at 0,0 close it in), "
-            f"so nothing joins {what}")
+            f"so nothing joins {what}"), keys
+
+
+#: the longest straight hop a route piece makes over cells it does not stand on, in cells (an
+#: underground pair of any tier, a long hand): the seed proof lets every path take it
+_HOP = 12
+#: the most seed cells away from a connection the seed proof tries one by one
+_SEED_TRIES = 64
+
+
+def _seed_in_way(flat, layout, cat, name, pairs, seeds):
+    """SPEC J3: why net ``name`` is held apart by a seed in the way, or "". ``pairs``: the
+    driver-consumer pairs the route does not join; ``seeds``: the layout keys of the player's
+    route pieces.
+
+    The proof is strict. Walls are the cells of entities the player pinned (``_pinned``); every
+    other cell is free ground, the toolkit's own route pieces included, and the ground past the
+    layout's extent is open on every side. A route crosses free ground cell by cell or in one
+    straight hop of up to ``_HOP`` cells (an underground of any tier, a long hand). A hand works
+    an end from a free tile beside it (or one further) onto the free tile across. A pair is
+    held apart by a seed when it is joined over the free ground with every seed piece lifted,
+    and one seed cell, laid back alone, parts it: every path of the pair needs that cell (a cut
+    cell between the two, or the only cell at a connection). Seed pieces of the net itself are
+    its own route and part nothing. A pair a hand joins straight, or that the walls alone part,
+    or that only two seed cells together part, proves nothing."""
+    net = flat.nets.get(name)
+    if net is None or not seeds or not pairs:
+        return ""
+    if any(cat.is_fluid(i) for _k, i in list(net.drivers) + list(net.consumers) if i):
+        return ""
+    wall, seed_at = set(), {}
+    xs, ys = [], []
+    for k, e in layout.entities.items():
+        cs = list(layout.cells(cat, e))
+        for (x, y) in cs:
+            xs.append(x)
+            ys.append(y)
+        if k in seeds:
+            if name not in fkp.net_names(e.attrs.get("net") or ""):
+                for t in cs:
+                    seed_at[t] = k
+        elif not k.startswith("~") and _pinned(flat, k):
+            wall.update(cs)
+    if not seed_at or not xs:
+        return ""
+    x0, y0, x1, y1 = min(xs) - 1, min(ys) - 1, max(xs) + 1, max(ys) + 1
+    ring = [(x, y) for x in range(x0, x1 + 1) for y in (y0, y1)] + \
+        [(x, y) for y in range(y0 + 1, y1) for x in (x0, x1)]
+
+    def inside(t):
+        return x0 <= t[0] <= x1 and y0 <= t[1] <= y1
+
+    def access(k, blocked):
+        # (the free tiles a hand of end k puts on or takes from, the keys it reaches straight)
+        e = layout.entities.get(k)
+        if e is None or any(k.startswith(p + "/") for p in flat.sealed):
+            return None
+        mine = set(layout.cells(cat, e))
+        out, direct = set(), set()
+        for (x, y) in mine:
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                for r in (1, 2):
+                    h = (x + dx * r, y + dy * r)
+                    f = (h[0] + dx * r, h[1] + dy * r)
+                    if h in mine or f in mine or h in wall or h in blocked:
+                        continue
+                    if f in at_key:
+                        direct.add(at_key[f])
+                    if f not in wall and f not in blocked:
+                        out.add(f)
+        return out, direct
+
+    at_key = {}
+    for k, e in layout.entities.items():
+        if not k.startswith("~"):
+            for t in layout.cells(cat, e):
+                at_key[t] = k
+
+    def joined(a, b, blocked):
+        ga, gb = access(a, blocked), access(b, blocked)
+        if ga is None or gb is None:
+            return True
+        if b in ga[1] or a in gb[1]:
+            return True
+        goal = gb[0]
+        if not goal:
+            return False
+        todo = [t for t in ga[0]]
+        seen = set(todo)
+        opened = False
+        while todo:
+            t = todo.pop()
+            if t in goal:
+                return True
+            if not inside(t) or t[0] in (x0, x1) or t[1] in (y0, y1):
+                if not opened:
+                    opened = True
+                    for q in ring:
+                        if q not in seen and q not in blocked:
+                            seen.add(q)
+                            todo.append(q)
+                if not inside(t):
+                    continue
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                for r in range(1, _HOP + 1):
+                    q = (t[0] + dx * r, t[1] + dy * r)
+                    if not inside(q):
+                        break
+                    if q in seen or q in wall or q in blocked:
+                        continue
+                    seen.add(q)
+                    todo.append(q)
+        return False
+
+    lifted = frozenset()
+    every = frozenset(seed_at)
+    for d, c in pairs:
+        if d == c or not joined(d, c, lifted) or joined(d, c, every):
+            continue
+        near = set()
+        for k in (d, c):
+            e = layout.entities.get(k)
+            for (x, y) in (layout.cells(cat, e) if e is not None else ()):
+                near.update((x + dx * r, y + dy * r) for dx, dy in ((1, 0), (-1, 0), (0, 1),
+                                                                    (0, -1)) for r in (1, 2, 3, 4))
+        first = sorted(t for t in seed_at if t in near)
+        rest = sorted(t for t in seed_at if t not in near)
+        tries = first + (rest if len(rest) <= _SEED_TRIES else [])
+        for t in tries:
+            if not joined(d, c, frozenset([t])):
+                return (f"a seed in the way: {seed_at[t]} stands on {t[0]},{t[1]}, a cell every "
+                        f"path from {d} to {c} needs (with the seeds lifted the ground joins "
+                        f"them, and that piece alone parts them)")
+    return ""
 
 
 def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=None,
-          settings=None) -> Judged:
+          settings=None, seeds=None) -> Judged:
     """One factory's routes graded (SPEC part 6): the one judge.
 
     ``table``: the factory's ask table (``asks``). ``force``: the hands (``Force``; None: 1, 1).
@@ -1993,9 +2165,19 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     off or fixed, ``accepted: NAME`` for one set to accept: ``settingwords.limits``); read as
     ``capped`` is, for that net only (SPEC P2, J3: 12-08, nothing climbs, so a shortfall behind
     a setting is the setting's, never the design's).
+    ``seeds``: the layout keys of the player's route pieces that stand in ``layout`` (SPEC S1:
+    a net file's ``seed`` pieces, every piece of a ``held`` or ``manual`` file, a patched
+    piece; ``design.owners``); None or empty: no seed is looked at.
 
-    **Connected and leaking** are ``connect.connect``'s: every driver reaches every consumer as
-    the net's reach mode asks, and no item of one net reaches another's end.
+    **Connected** is ``connect.connect``'s: every driver reaches every consumer. **The reach
+    mode** (SPEC N3) is its findings over the lane graph (``unreached``, ``unbalanced``,
+    ``one-lane``, ``fkcore.balance``): a connected net one of them names is short, with a class
+    (``_mode_class``), and its reason says which mode failed.
+
+    **Leaking** (SPEC J1): an item of one net reaches another's end (``connect.connect``'s
+    leaks), or a lane at one of the net's ends carries an item the net does not carry, put
+    there by the lane trace (``lanes.foreign_ends``): the lane carries items the player did not
+    put together. A leaking net counts as leaking in the verdict line.
 
     **Asks** (SPEC A1, A4, A7, A8): a capacity test of each net by itself. The flow solver
     (``fkcore.throughput``) runs over the layout's lane graph with every driver offering its
@@ -2018,10 +2200,13 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     a port whose lanes carry less than its figure even at the top belt tier (one they would carry
     at a tier the ``tier --allow`` word of ``capped`` leaves out is limited by that setting,
     5.0.28), or a fluid net with a pipe segment
-    too long to move fluid without a pump ("needs a pump", SPEC N5). A seed in the way is not
-    looked for yet. Else ``limited-by-setting`` when ``capped`` names any, else
-    ``unresolved``. ``capped`` is read only after the stated bounds, so no setting makes a
-    shortfall design-bound.
+    too long to move fluid without a pump ("needs a pump", SPEC N5). A net that does not
+    connect is design-bound when the player's placement boxes an end of it in and the player
+    pinned every instance that does (``_boxed_in``, ``_pinned``; boxed in by what the toolkit
+    placed, it is unresolved), or when a seed is in the way (``_seed_in_way``: a seed piece on
+    a cell every path of a pair needs); else it is not routed. Else ``limited-by-setting`` when
+    ``capped`` names any, else ``unresolved``. ``capped`` is read only after the stated bounds,
+    so no setting makes a shortfall design-bound.
 
     Findings, one for each net not complete: ``not-routed``, ``leak``, ``design-bound``,
     ``limited-by-setting``, ``unresolved``; and ``left-out`` for each net with ends
@@ -2102,15 +2287,15 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     leaks = {}
     for lk in rep.leaks:
         leaks.setdefault(lk.net, []).append(lk.text)
-    # 5.0.1 (Rory 12-08: "put nets where they go"): each end graded on what the lane trace (the
-    # physics, never a net= label) puts on the lanes it uses: a lane holding an item its net does
-    # not carry is short for that net (a route the router did not lay: held, manual, seeded or
-    # patched; the router lays none). The one report of it: report_checks' LANE-MIX is gone
+    # SPEC J1: each end graded on what the lane trace (the physics, never a net= label) puts on
+    # the lanes it uses: a lane holding an item its net does not carry is a leak of that net (a
+    # route the router did not lay: held, manual, seeded or patched; the router lays none)
     mixed = {}
     for (n, end, role), (node, extra, _via) in sorted(lanesmod.foreign_ends(
             clay, cat, flat, ports_at, nets=list(table.nets)).items()):
-        mixed.setdefault(n, "a foreign item on its lane: "
+        mixed.setdefault(n, "a lane carries items the player did not put together: "
                          + lanesmod.foreign_text(n, end, role, node, extra))
+    modes = _mode_findings(flat, rep.checks, table.nets)
     # SPEC N5: a pipe segment past the game's 320-tile extent moves no fluid; the designer places
     # pumps, so the net is design-bound, "needs a pump"
     pump = {}
@@ -2129,12 +2314,24 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
         graded = sum(1 for r in table.of(name) if r.role == "consumer" and r.rate is not None)
         nr = rep.nets.get(name)
         status, cls, why = "complete", None, ""
-        boxed = _boxed_in(flat, layout, cat, name) \
-            if name in failed or nr is None or not nr.connected else ""
-        if boxed:
-            # SPEC J3: the design's placement proves it (5.0.1, fuzz z3_43)
+        parted = name in failed or nr is None or not nr.connected
+        boxed, boxers = _boxed_in(flat, layout, cat, name) if parted else ("", ())
+        wedged = _seed_in_way(flat, layout, cat, name, list(nr.unreached), set(seeds)) \
+            if parted and seeds and nr is not None and not (boxed and all(
+                _pinned(flat, k) for k in boxers)) else ""
+        if boxed and all(_pinned(flat, k) for k in boxers):
+            # SPEC J3: the placement the player pinned proves it (5.0.1, fuzz z3_43)
             status, cls, why = "short", "design-bound", boxed
-        elif name in failed or nr is None or not nr.connected:
+        elif wedged:
+            # SPEC J3: a seed piece on a cell every path of the net needs
+            status, cls, why = "short", "design-bound", wedged
+        elif boxed:
+            # SPEC J3: the toolkit placed some of what boxes it in, so no stated bound proves it
+            placed = [k for k in boxers if not _pinned(flat, k)]
+            status, cls, why = "short", "unresolved", (
+                f"{boxed}; not pinned by the player: {', '.join(placed[:4])}"
+                + (f" and {len(placed) - 4} more" if len(placed) > 4 else ""))
+        elif parted:
             status = "not-routed"
             why = failed.get(name) or ("no route" if nr is None or not nr.reached else
                                        f"{nr.reached} of {nr.pairs} driver-consumer pairs "
@@ -2142,7 +2339,8 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
         elif leaks.get(name):
             status, why = "leaking", leaks[name][0]
         elif name in mixed:
-            status, cls, why = "short", "unresolved", mixed[name]
+            # SPEC J1: a lane carrying items the player did not put together is a leak
+            status, why = "leaking", mixed[name]
         elif name in pump:
             status, cls, why = "short", "design-bound", pump[name]
         else:
@@ -2166,6 +2364,19 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
                 cls, why = _shortfall_class(tot, short, nodes, res, _caps_that_bind(
                     capped, name, clay, lg, runs, carried) + tuple(
                     (settings or {}).get(name, ())), what, lg, cat, capped)
+            if name in modes:
+                # SPEC J1, N3: the net's reach mode fails: short, with a class. With its asks
+                # short too, a stated bound stays design-bound, and a setting is the class only
+                # when it explains both
+                mcls, mwhy = _mode_class(flat, name, modes[name], capped,
+                                         (settings or {}).get(name, ()))
+                if cls is None:
+                    status, cls, why = "short", mcls, mwhy
+                elif cls == "design-bound":
+                    why = f"{why}; and {mwhy}"
+                else:
+                    cls = "unresolved" if "unresolved" in (cls, mcls) else cls
+                    why = f"{mwhy}; and {why}"
         nets[name] = JudgeNet(name, status, cls, why, tot.total, got)
         if status != "complete":
             code = {"not-routed": "not-routed", "leaking": "leak"}.get(status, cls)
@@ -2447,6 +2658,59 @@ def _tier_allowed(words):
         if w.startswith(pre):
             return w, [t for t in tiersmod.TIERS if t in w[len(pre):].split(",")] or ["yellow"]
     return None, list(tiersmod.TIERS)
+
+
+#: the codes of ``connect.connect``'s reach-mode findings (``balance.checks``)
+MODE_CODES = ("unreached", "unbalanced", "one-lane")
+#: capped words that cap hands or belt tiers: no reach mode turns on them
+_NOT_MODE_CAPS = ("route --hand", "hands --allow", "tier --allow", "far", "count",
+                  "accepted: far", "accepted: count")
+
+
+def _mode_findings(flat, found, nets):
+    """{net: [(code, msg)]}: the reach-mode findings among ``found`` (``connect.connect``'s
+    checks: ``unreached``, ``unbalanced``, ``one-lane``), each on the net it names, or on every
+    segment of the chain it names."""
+    out = {}
+    for c in found:
+        if c.code not in MODE_CODES or not c.where.startswith("net "):
+            continue
+        flow = c.where[len("net "):]
+        on = [flow] if flow in nets else [n for n in nets
+                                          if getattr(flat.nets.get(n), "chain", None) == flow]
+        for n in on:
+            out.setdefault(n, []).append((c.code, c.msg))
+    return out
+
+
+def _mode_class(flat, name, found, capped, settings):
+    """(class, why) of net ``name`` failing its reach mode (SPEC J1, J3, N3): ``found`` its
+    ``_mode_findings``. Limited by setting where the player capped the effort that would fix
+    it: a ``one-lane`` finding on a net of one lane (``width 1``, or one net of a lane pair
+    ``lanes A | B``), or a routing setting of the build or the net (``capped``, ``settings``;
+    the words that cap hands and belt tiers do not count); else unresolved. No reach mode is
+    design-bound: no stated bound proves one."""
+    net = flat.nets.get(name)
+    mode = getattr(net, "mode", None) or "reach"
+    level = getattr(net, "level", None) or "belt"
+    codes = list(dict.fromkeys(code for code, _m in found))
+    why = (f"its reach mode {mode} {level} fails ({', '.join(codes)}): {found[0][1]}"
+           + (f" ({len(found) - 1} more finding{'s' if len(found) > 2 else ''})"
+              if len(found) > 1 else ""))
+    words = []
+    if "one-lane" in codes:
+        pair = next((f"lanes {' | '.join(m)}" for m in
+                     (getattr(flat, "pairs", None) or {}).values() if name in m), None)
+        if pair:
+            words.append(pair)
+        elif getattr(net, "width", 1) == 1:
+            words.append("width 1")
+    words += [w for w in tuple(capped) + tuple(settings)
+              if not any(w == p or w.startswith(p + " ") for p in _NOT_MODE_CAPS)
+              and w not in words]
+    if words:
+        return "limited-by-setting", f"{why}; the settings cap it: {', '.join(words)}"
+    return "unresolved", why
 
 
 def _shortfall_class(tot, short, nodes, res, capped, what, lg=None, cat=None, allow=()):

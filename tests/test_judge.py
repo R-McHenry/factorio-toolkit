@@ -229,6 +229,94 @@ class Classes(_Case):
         self.assertEqual(j.verdict.not_routed, 2)
 
 
+class ReachModes(_Case):
+    """SPEC J1, J3, N3: a net that fails its reach mode is short, with a class: limited by
+    setting where the player capped the effort that would fix it, else unresolved. The judge's
+    row and the net's reason say which mode failed."""
+
+    MODE = ("src = Chest<requester, item=iron-plate, rate=9/s> @(0, 0)\n"
+            "g = AsmRow<n=2, recipe=iron-gear-wheel> @(8, 0)\n"
+            "out = Chest<provider, rate=2/s> @(18, 4)\n"
+            "net fe %s: src -> g\nnet gw: g -> out\n")
+
+    def test_a_mode_finding_grades_the_net_short(self):
+        _t, j = self.judged(self.MODE % "width 2 reach lane")
+        fe = j.nets["fe"]
+        self.assertEqual((fe.status, fe.cls), ("short", "unresolved"))
+        self.assertTrue(fe.why.startswith("its reach mode reach lane fails (one-lane): "), fe.why)
+        self.assertIn("  net fe: unresolved: its reach mode reach lane fails", "\n".join(j.lines))
+        self.assertEqual([c.code for c in j.checks if c.where == "net fe"], ["unresolved"])
+        self.assertEqual(j.nets["gw"].status, "complete")
+        self.assertEqual(j.verdict.unresolved, 1)
+
+    def test_balance_names_its_mode(self):
+        _t, j = self.judged(self.MODE % "width 2 balance lane")
+        self.assertEqual(j.nets["fe"].cls, "unresolved")
+        self.assertIn("balance lane fails (unbalanced, one-lane)", j.nets["fe"].why)
+
+    def test_limited_by_setting_where_the_player_capped_the_fix(self):
+        # one lane: reach lane asks both
+        _t, j = self.judged(self.MODE % "reach lane")
+        self.assertEqual(j.nets["fe"].cls, "limited-by-setting")
+        self.assertTrue(j.nets["fe"].why.endswith("the settings cap it: width 1"), j.nets["fe"].why)
+        # a routing setting of the net caps it; a hand cap does not
+        _t, j = self.judged(self.MODE % "width 2 reach lane", settings={"fe": ("ground off",)})
+        self.assertEqual(j.nets["fe"].cls, "limited-by-setting")
+        self.assertIn("the settings cap it: ground off", j.nets["fe"].why)
+        _t, j = self.judged(self.MODE % "width 2 reach lane", capped=("route --hand inserter",))
+        self.assertEqual(j.nets["fe"].cls, "unresolved")
+
+    def test_a_mode_is_never_design_bound(self):
+        """SPEC J3, J4: no stated bound proves a reach mode."""
+        for words in ("reach lane", "width 2 reach lane", "width 2 balance lane"):
+            _t, j = self.judged(self.MODE % words, capped=("x",))
+            self.assertNotEqual(j.nets["fe"].cls, "design-bound", words)
+
+
+class SeedInTheWay(_Case):
+    """SPEC J3: "a seed in the way" is design-bound, proved by a seed piece on a cell every path
+    of the net needs; when that cannot be shown the net is not proved design-bound."""
+
+    #: the requester is walled in two deep on its north, west and south by pinned chests; its
+    #: hands reach the ground only eastward, over 6,5 and 7,5
+    WALLED = ("src = Chest<requester, item=iron-plate, rate=1/s> @(5, 5)\n"
+              "dst = Chest<provider, rate=1/s> @(20, 5)\n"
+              + "".join(f"w{k} = Chest<provider> @({x}, {y})\n" for k, (x, y) in enumerate(
+                  ((3, 5), (4, 5), (5, 3), (5, 4), (5, 6), (5, 7))))
+              + "net fe: src -> dst\n")
+
+    def placed(self, seed_at):
+        mods, flat = self.read(self.WALLED)
+        lay = steps.place({"t": flat}, mods, CAT).layouts["t"].copy()
+        if seed_at is not None:
+            lay.put("~x/p0", "transport-belt", *seed_at, 4, {"net": "x"})
+        return flat, lay
+
+    def judge(self, seed_at, seeds=("~x/p0",)):
+        flat, lay = self.placed(seed_at)
+        table = steps.asks(flat, CAT)
+        return steps.judge(flat, lay, CAT, table, failed={"fe": "no way out"}, seeds=seeds)
+
+    def test_a_seed_on_the_only_cell_at_a_connection_is_design_bound(self):
+        j = self.judge((7, 5))
+        fe = j.nets["fe"]
+        self.assertEqual((fe.status, fe.cls), ("short", "design-bound"), fe.why)
+        self.assertTrue(fe.why.startswith("a seed in the way: ~x/p0 stands on 7,5, a cell every "
+                                          "path from src/c0 to dst/c0 needs"), fe.why)
+        self.assertEqual(j.verdict.design_bound, 1)
+
+    def test_without_a_proof_the_net_is_not_design_bound(self):
+        # a seed off the only way out, the seeds not given, a seed of the net itself
+        for at, seeds in (((12, 9), ("~x/p0",)), ((7, 5), None), ((7, 5), ())):
+            fe = self.judge(at, seeds).nets["fe"]
+            self.assertEqual((fe.status, fe.cls), ("not-routed", None), (at, seeds, fe.why))
+        flat, lay = self.placed(None)
+        lay.put("~fe/p0", "transport-belt", 7, 5, 4, {"net": "fe"})
+        j = steps.judge(flat, lay, CAT, steps.asks(flat, CAT), failed={"fe": "no way out"},
+                        seeds=("~fe/p0",))
+        self.assertNotEqual(j.nets["fe"].cls, "design-bound", j.nets["fe"].why)
+
+
 class VerdictLine(_Case):
     """SPEC J5: every build ends with one verdict line, complete or short with its counts."""
 
@@ -414,11 +502,10 @@ class PortLanes(unittest.TestCase):
 
 
 class MixedLanes(unittest.TestCase):
-    """SPEC J1, J3 (5.0.1, Rory 12-08: "put nets where they go"): a lane graded on what the
-    lane trace puts on it, never on the net= labels. The two paired cells of
-    test_paired_drivers as f5656f8 laid them (a held or hand-laid route that mixes the lanes:
-    the case report_checks' LANE-MIX used to warn of); that judge called both complete or
-    mostly complete. Each now reads short, naming the end and the foreign item."""
+    """SPEC J1, J5: a lane graded on what the lane trace puts on it, never on the net= labels.
+    The two paired cells of test_paired_drivers as f5656f8 laid them (a held or hand-laid route
+    that mixes the lanes). A lane carrying items the player did not put together is a leak: the
+    net reads leaking, naming the end and the foreign item, and the verdict line counts it."""
 
     def judged(self, name, src):
         from tests.test_paired_drivers import flat_of
@@ -431,14 +518,21 @@ class MixedLanes(unittest.TestCase):
         j = self.judged("both", BOTH_SIDES)
         self.assertFalse(j.verdict.complete)
         for net, other in (("th/0/g", "copper-cable"), ("th/0/c", "iron-gear-wheel")):
-            self.assertEqual(j.nets[net].status, "short")
+            self.assertEqual((j.nets[net].status, j.nets[net].cls), ("leaking", None))
             self.assertIn(f"carries {other}: not {net}'s", j.nets[net].why)
+            self.assertIn("a lane carries items the player did not put together", j.nets[net].why)
+        self.assertGreaterEqual(j.verdict.leaking, 2)
+        self.assertIn(f"; {j.verdict.leaking} leaking)", j.verdict.line)
+        self.assertEqual({c.code for c in j.checks if c.where in ("net th/0/g", "net th/0/c")},
+                         {"leak"})
 
     def test_makers_all_on_one_side(self):
         from tests.test_paired_drivers import ONE_SIDE
         j = self.judged("one", ONE_SIDE)
         self.assertFalse(j.verdict.complete)
-        self.assertEqual({n.status for n in j.nets.values()}, {"short"})
+        self.assertEqual({n: x.status for n, x in j.nets.items()},
+                         {"pk/0/red": "short", "pk/0/grn": "leaking", "rl": "leaking",
+                          "gl": "leaking"})
         # (pair-join: the cell's pk_in, the stack's chain end, brings nothing in, so the trace
         # no longer puts green packs on red's lane from it; the red packs the green makers' lane
         # carries are named at the green net's ends)

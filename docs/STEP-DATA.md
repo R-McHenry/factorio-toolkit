@@ -51,8 +51,12 @@ default one is `fkcore/default_build.py`). "A build as a script" below says what
   layout; `made`, `routed_made` {item: items/s}.
 - `force` (`steps.Force`) is needed once a layout is given: a `StepError` without it.
 - `again`: a second report of one build finds only what is new.
-- Findings: `rate-not-met`, `short-feed`, `feed-rides-on`, `target-not-met`, `too-thin` and the
-  routed model's own.
+- Findings: `rate-not-met`, `short-feed`, `feed-rides-on`, `target-not-met`, the sizing's belts.
+- The routed rates are a prediction of flow with no findings of their own (SPEC A1, A7):
+  `routed.report` returns `(lines, [])`, and its notes (`routed.notes`: `too-thin` per net and
+  connector kind that binds, `too-thin` per port asked more than its width, `WRONG-LANE`) are
+  lines of the report. `routed.Note` is `code`, `where`, `msg`; tools read them, no step grades or
+  stops on them.
 
 ### report_bom(layouts, flats, cat, *, composed, stock, stock_name) -> Bom
 
@@ -150,6 +154,12 @@ an instance's name where the instance owns one holder on that net in that role (
 - `idle`: nothing to be owed. `duty=0`; or no end across the net is owed a rate; or neither side
   of the net has a bound (found as `unrated-net`: a source with no rate into a chest with none).
 
+**An unrated port** (SPEC A8) has one derivation alone and in place: P1 over both its nets. Alone
+(its module the top level) the outer side has no bound, so its figure is what the module's own
+net needs of it (an `in` port) or supplies through it (an `out` port); in place the outer net's
+supply (or need) caps it too. Where the two differ, `unrated-port` (`port KEY`) advises writing
+`rate=` on the port.
+
 The other ends' figures are worked with an intermittent end not drawing. There is no mall rule
 (Rory 12-07): a mall's chest is a chest, and its links are owed no rate where the designer writes
 `intermittent` on them.
@@ -171,7 +181,7 @@ belt ends are dropped for now.
   `unrated-net` 109 times, mostly rows of labs or chests with no rate. No example writes the new
   words yet.
 
-### judge(flat, layout, cat, table, *, force=None, failed=None, capped=()) -> Judged
+### judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=None, settings=None, seeds=None) -> Judged
 
 One factory's routes graded against its ask table (SPEC part 6). As a script step, `judge`
 (`b.judge()`, options `--hand`, `--bulk-hand`, `--capped "A,B"`) grades every factory that has a
@@ -188,8 +198,21 @@ last line is the build's verdict. The template scripts do not call it yet. `repo
 
 How it grades:
 
-- Connected and leaking are `connect.connect`'s, as `report_checks` reads them. `failed` is the
-  route step's `{net: why}`; the script step reads it from the build's `no-route` findings.
+- Connected is `connect.connect`'s. `failed` is the route step's `{net: why}`; the script step
+  reads it from the build's `no-route` findings.
+- Leaking (J1): an item of one net reaches another's end (`connect.connect`'s leaks), or a lane at
+  one of the net's ends carries an item the net does not carry (the lane trace,
+  `lanes.foreign_ends`): a lane carrying items the player did not put together. Status `leaking`,
+  finding `leak`; the verdict line counts leaking nets.
+- The reach mode (N3): `connect.connect`'s mode findings (`unreached`, `unbalanced`, `one-lane`,
+  `fkcore.balance`) on a connected net (a chain's on its segments) make it `short`; `why` begins
+  `its reach mode MODE LEVEL fails (CODES)`. The class is `limited-by-setting` where the player
+  capped the effort that would fix it (`one-lane` on a net of one lane: `width 1` or a lane pair;
+  a routing setting of `capped` or `settings`, not one that caps hands or belt tiers), else
+  `unresolved`; never `design-bound`. With its asks short too, a design-bound ask stays
+  design-bound, and a setting is the class only where it explains both.
+- `seeds`: the layout keys of the player's route pieces standing in `layout` (S1: a net file's
+  `seed` pieces, every piece of a `held` or `manual` file, a patched piece; `design.owners`).
 - The asks are a capacity test of each net by itself (A1, A8). `throughput.solve` runs over the
   layout's lane graph with every driver offering its figure and every consumer taking up to its, and
   no machine in it: a machine's output is not scaled by what it is fed. A port is an end of the net
@@ -200,16 +223,20 @@ How it grades:
   run with every end on. A driver is not asked to show more than its net takes.
 - A7: `met` is `got >= ASK_TOLERANCE * asked`.
 - Classes (J3): `design-bound` only when a consumer is asked more than the net's drivers supply by
-  their own figures, or a port's lanes as laid carry less than its figure. `limited-by-setting`
-  when `capped` names any setting (the step puts `route --hand X` there when the script pins the
-  hand). Otherwise `unresolved`. `capped` is read after the stated bounds (J4).
+  their own figures, or a port's lanes carry less than its figure at the top tier, or a pipe
+  segment needs a pump; or, for a net that does not connect, when an end is boxed in by placement
+  the player pinned (every instance that boxes it in has a written `@(x, y)`; boxed in by what the
+  toolkit placed is `unresolved`), or a seed is in the way: a seed piece of another net on a cell
+  every path of a pair needs, over free ground where only pinned entities are walls and a route
+  may hop 12 cells straight (a cut cell, or the only cell at a connection; nothing short of that
+  proves it). `limited-by-setting` when `capped` names any setting (the step puts `route --hand X`
+  there when the script pins the hand). Otherwise `unresolved`. `capped` is read after the stated
+  bounds (J4).
 - Findings: `not-routed`, `leak`, `design-bound`, `limited-by-setting`, `unresolved`, one for each
   net that is not complete. None is in a template's `stop_on`.
 
-Not graded or not looked for: fluid ends (the lane graph has no pipes; `got` None); a seed in the
-way and a missing pump as stated bounds. A lane holding an item its net does not carry (the lane
-trace, `lanes.foreign`) makes its net short, `unresolved`, naming where the item gets on. An end's
-`own` above its `rate` is not a shortfall: the judge's last line counts such ends.
+Fluid ends are graded by their pipes. An end's `own` above its `rate` is not a shortfall: the
+judge's last line counts such ends.
 
 ### ends(flat, layout, cat) -> Ends
 
@@ -280,7 +307,8 @@ underground entrance, a hand that drops onto a carrier) is a row with `end` fals
 
 - `models`: {factory: rates model} or anything with `get` (the flow passes a lazy one).
 - Out: `layouts`; `changed` {factory: {entity key: (old prototype, new prototype)}}.
-- Findings: `hands`, `too-thin`, `CLOG`. **In the flow** the wrapper deletes the earlier build's
+- Findings: `hands`, `CLOG`. A hand short at the rung it ends on is a `too thin` line of the
+  report (a prediction, no finding: SPEC A1). **In the flow** the wrapper deletes the earlier build's
   `CLOG` checks before adding these (`_one_inserter`): a later step removing an earlier step's
   findings, which a list of findings as data should not need.
 - Raises `StepError` for a mode or `--allow` name that is none (`check_hands`).

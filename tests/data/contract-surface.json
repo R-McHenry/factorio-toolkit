@@ -524,7 +524,8 @@
    "failed",
    "capped",
    "only",
-   "settings"
+   "settings",
+   "seeds"
   ],
   "lane_graph": [
    "args",

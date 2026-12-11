@@ -50,6 +50,34 @@ class FuzzCaseTest(unittest.TestCase):
         self.assertEqual(got["classes"], {"design-bound": 2})
         self.assertIn("0 not routed, 2 design-bound", got["verdict"])
 
+    def test_boxed_in_by_what_the_toolkit_placed_is_unresolved(self):
+        """SPEC J3: boxed in by placement is design-bound only when the player pinned (a
+        written @(x, y)) every instance that boxes it in; one the toolkit placed leaves it
+        unresolved."""
+        import copy
+        import dataclasses
+        d = design("f3", "z3_43")
+        f = lang.parse(d["text"], d["name"] + ".fk")
+        flat = elaborate(f, dict(f.modules), CAT, d["name"])
+        lay, _n = expand.expand_factory(flat, CAT)
+        r = steps.route(flat, lay, CAT, bounds=tuple(d["bounds"]) if d.get("bounds") else None)
+        table = steps.asks(flat, CAT)
+        j = steps.judge(flat, r.layout, CAT, table, failed=r.failed)
+        bound = sorted(n for n, x in j.nets.items() if x.cls == "design-bound")
+        self.assertEqual(len(bound), 2)
+        for n in bound:
+            self.assertTrue(j.nets[n].why.startswith("boxed in by its placement"), j.nets[n].why)
+        # m6 as if the toolkit had placed it: the same layout, no written hint
+        loose = copy.deepcopy(flat)
+        m6 = loose.insts["m6"]
+        loose.insts["m6"] = dataclasses.replace(
+            m6, hints={k: v for k, v in m6.hints.items() if k != "at"})
+        j = steps.judge(loose, r.layout, CAT, table, failed=r.failed)
+        for n in bound:
+            self.assertEqual((j.nets[n].status, j.nets[n].cls), ("short", "unresolved"))
+            self.assertIn("not pinned by the player: m6", j.nets[n].why)
+        self.assertEqual(j.verdict.design_bound, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
