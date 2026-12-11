@@ -965,13 +965,6 @@ def cell_of_hint(flat, cat, path, hint):
     return _clean(x), _clean(y), rot
 
 
-def module_sizes(flat):
-    """{instance path: (w, h)}: every sealed module instance's declared frame, its columns and
-    rows."""
-    return {p: (int(i.size[0]), int(i.size[1])) for p, i in flat.insts.items()
-            if i.module is not None and i.size is not None}
-
-
 def literal_frame(inst):
     """A Literal's frame (x0, y0, x1, y1), its first and last cells in its file's coordinates."""
     _ents, (w, h), (fx, fy) = inst.literal[:3]

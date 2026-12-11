@@ -36,7 +36,7 @@ class PullTest(unittest.TestCase):
                 self.assertEqual(layout._place_native(spec), _place_py(spec))
 
     def test_pull_brings_a_lone_body_to_the_centre(self):
-        spec = Spec((0, 0, 20, 20), [], [SpecInst("a", [square(2, 2)[0]], (1, 1, 0), True)], [],
+        spec = Spec((0, 0, 19, 19), [], [SpecInst("a", [square(2, 2)[0]], (1, 1, 0), True)], [],
                     Params(sweeps=30, steps=(4, 2, 1), pull=500))
         res = _place_py(spec)
         self.assertEqual(res.at[0], (9, 9, 0))
@@ -46,7 +46,7 @@ class PullTest(unittest.TestCase):
     def test_gap_keeps_bodies_apart(self):
         a = SpecInst("a", [square(3, 3)[0]], (4, 8, 0), True)
         b = SpecInst("b", [square(3, 3)[0]], (12, 8, 0), True)
-        spec = Spec((0, 0, 20, 20), [], [a, b], [], Params(sweeps=30, steps=(2, 1), pull=500,
+        spec = Spec((0, 0, 19, 19), [], [a, b], [], Params(sweeps=30, steps=(2, 1), pull=500,
                                                            gap=1))
         res = _place_py(spec)
         no_overlap(self, spec, res)
@@ -67,21 +67,21 @@ class BodyTest(unittest.TestCase):
         insts = [SpecInst("col", one, (0, 0, 0), True), SpecInst("bcn", one, (2, 2, 0), True),
                  SpecInst("far", one, (6, 0, 0), True), SpecInst("port", [([], [[(9, 0)]])] * 4,
                                                                    (0, 0, 0), False)]
-        spec = Spec((0, 0, 10, 10), [], insts, [], Params())
+        spec = Spec((0, 0, 9, 9), [], insts, [], Params())
         self.assertEqual(compact.bodies_of(spec, skip={3}), [[0, 1], [2]])
 
 
 class PushTest(unittest.TestCase):
     def test_push_keeps_order_and_gap(self):
-        # three boxes in a row across y 0..3: the first past the low end pushes the second
-        boxes = [(0, 0, 4, 3), (5, 0, 9, 3), (20, 0, 24, 3)]
-        shift = compact._push_axis(boxes, 2, 30, 1, 0)
+        # three boxes in a row across rows 0 to 2: the first past the low end pushes the second
+        boxes = [(0, 0, 3, 2), (5, 0, 8, 2), (20, 0, 23, 2)]
+        shift = compact._push_axis(boxes, 2, 29, 1, 0)
         self.assertEqual(shift, [2, 2, 0])
-        self.assertIsNone(compact._push_axis(boxes, 2, 12, 1, 0))
+        self.assertIsNone(compact._push_axis(boxes, 2, 11, 1, 0))
 
     def test_push_leaves_what_it_does_not_meet(self):
-        boxes = [(0, 0, 4, 3), (1, 10, 5, 13)]
-        self.assertEqual(compact._push_axis(boxes, 3, 30, 1, 0), [3, 2])
+        boxes = [(0, 0, 3, 2), (1, 10, 4, 12)]
+        self.assertEqual(compact._push_axis(boxes, 3, 29, 1, 0), [3, 2])
 
 
 class SqueezeTest(unittest.TestCase):

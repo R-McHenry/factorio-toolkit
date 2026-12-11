@@ -33,7 +33,7 @@ def square(w, h, groups=1):
     for rot in range(4):
         ww, hh = (w, h) if rot % 2 == 0 else (h, w)
         tiles = [(x, y) for y in range(hh) for x in range(ww)]
-        shapes.append((tiles, [layout._ring(ww, hh) for _ in range(groups)]))
+        shapes.append((tiles, [layout._ring((0, 0, ww - 1, hh - 1)) for _ in range(groups)]))
     return shapes
 
 
@@ -60,7 +60,7 @@ def no_overlap(test, spec, res):
         if res.at[i] is None:
             continue
         for t in footprint(spec, res, i):
-            test.assertTrue(x0 <= t[0] < x1 and y0 <= t[1] < y1, f"{spec.insts[i].name} off the box")
+            test.assertTrue(x0 <= t[0] <= x1 and y0 <= t[1] <= y1, f"{spec.insts[i].name} off the box")
             test.assertNotIn(t, seen, f"{spec.insts[i].name} overlaps {seen.get(t)}")
             test.assertNotIn(t, set(spec.blocked))
             seen[t] = spec.insts[i].name
@@ -82,14 +82,14 @@ def random_spec(seed, n_inst=6, box=22, sweeps=6, pairs=False):
         stem = rnd.randint(1, 4) if pairs and n % 2 else 0
         nets.append(SpecNet(f"n{n}", rnd.randint(1, 2), [(a, 0, True), (b, 0, False)], stem))
     blocked = [(rnd.randint(0, box - 1), rnd.randint(0, box - 1)) for _ in range(rnd.randint(0, 6))]
-    return Spec((0, 0, box, box), blocked, insts, nets, Params(sweeps=sweeps))
+    return Spec((0, 0, box - 1, box - 1), blocked, insts, nets, Params(sweeps=sweeps))
 
 
 def priced_spec(seed):
     """A random spec (pairs too) with a seeded price field on random tiles (R2)."""
     spec = random_spec(seed, pairs=bool(seed % 2))
     rnd = random.Random(seed * 7 + 1)
-    box = spec.box[2]
+    box = spec.box[2] + 1
     spec.price = [((rnd.randint(-1, box), rnd.randint(-1, box)), rnd.randint(1, 8) * 500)
                   for _ in range(rnd.randint(1, 30))]
     return spec
@@ -97,7 +97,7 @@ def priced_spec(seed):
 
 class PlaceTest(unittest.TestCase):
     def test_two_machines_end_adjacent(self):
-        spec = Spec((0, 0, 20, 20), [],
+        spec = Spec((0, 0, 19, 19), [],
                     [SpecInst("a", square(3, 3), None, True), SpecInst("b", square(3, 3), None, True)],
                     [SpecNet("ab", 1, [(0, 0, True), (1, 0, False)])], Params(sweeps=10))
         res = _place_py(spec)
@@ -116,7 +116,7 @@ class PlaceTest(unittest.TestCase):
         for k in range(5):
             insts.append(SpecInst(f"c{k}", square(1, 1), (8 + 2 * k, 10, 0), True))
         nets = [SpecNet(f"n{k}", 1, [(0, 0, True), (k + 1, 0, False)]) for k in range(5)]
-        spec = Spec((0, 0, 24, 21), [], insts, nets, Params(sweeps=12))
+        spec = Spec((0, 0, 23, 20), [], insts, nets, Params(sweeps=12))
         start = _place_py(Spec(spec.box, [], insts, nets, Params(sweeps=0)))
         res = _place_py(spec)
         no_overlap(self, spec, res)
@@ -132,7 +132,7 @@ class PlaceTest(unittest.TestCase):
         port2 = SpecInst("m/out", [([], [[(15, 5)]])] * 4, (0, 0, 0), False)
         a = SpecInst("a", square(3, 3), None, True)
         b = SpecInst("b", square(3, 3), None, True)
-        spec = Spec((0, 0, 16, 12), [], [port, port2, a, b],
+        spec = Spec((0, 0, 15, 11), [], [port, port2, a, b],
                     [SpecNet("fe", 1, [(0, 0, True), (2, 0, False)]),
                      SpecNet("x", 1, [(2, 0, True), (3, 0, False)]),
                      SpecNet("out", 1, [(3, 0, True), (1, 0, False)])], Params(sweeps=8))
@@ -146,7 +146,7 @@ class PlaceTest(unittest.TestCase):
         self.assertEqual(res.unreached, [])
 
     def test_no_fit_is_none_not_an_error(self):
-        spec = Spec((0, 0, 4, 4), [], [SpecInst("big", square(6, 6), None, True)], [], Params(sweeps=2))
+        spec = Spec((0, 0, 3, 3), [], [SpecInst("big", square(6, 6), None, True)], [], Params(sweeps=2))
         res = _place_py(spec)
         self.assertEqual(res.at, [None])
 
@@ -170,7 +170,7 @@ class StemTest(unittest.TestCase):
         row = SpecInst("row", belt_end(3, 1), (5, 5, 0), True)          # belt end at (5, 6)
         src = SpecInst("src", [([], [[(1, 1)]])] * 4, (0, 0, 0), False)  # a port, far away
         nets = [SpecNet("a|b", 1, [(1, 0, True), (0, 0, False)], stem)]
-        return Spec((0, 0, 16, 16), list(blocked), [row, src] + list(extra), nets, Params(sweeps=2))
+        return Spec((0, 0, 15, 15), list(blocked), [row, src] + list(extra), nets, Params(sweeps=2))
 
     def usable(self, spec):
         st = layout._State(spec)
@@ -204,7 +204,7 @@ class StemTest(unittest.TestCase):
     def test_stem_runs_inside_the_box(self):
         row = SpecInst("row", belt_end(3, 1), (5, 13, 0), True)          # belt end at (5, 14)
         src = SpecInst("src", [([], [[(1, 1)]])] * 4, (0, 0, 0), False)
-        spec = Spec((0, 0, 16, 16), [], [row, src],
+        spec = Spec((0, 0, 15, 15), [], [row, src],
                     [SpecNet("a|b", 1, [(1, 0, True), (0, 0, False)], 3)], Params(sweeps=2))
         st = layout._State(spec)
         st.put(0, (5, 13, 0))
@@ -217,7 +217,7 @@ class StemTest(unittest.TestCase):
         row = SpecInst("row", belt_end(3, 1), None, True)
         port = SpecInst("p", [([], [[(6, 15)]])] * 4, (0, 0, 0), False)
         for stem in (0, 3):
-            spec = Spec((0, 0, 16, 16), [], [row, port],
+            spec = Spec((0, 0, 15, 15), [], [row, port],
                         [SpecNet("a|b", 1, [(1, 0, True), (0, 0, False)], stem)], Params(sweeps=6))
             res = _place_py(spec)
             no_overlap(self, spec, res)
@@ -271,7 +271,7 @@ class PriceTest(unittest.TestCase):
     def test_seed_is_read_and_paid(self):
         a = SpecInst("a", square(1, 1), (2, 8, 0), False)
         b = SpecInst("b", square(1, 1), (12, 8, 0), False)
-        spec = Spec((0, 0, 16, 16), [], [a, b], [SpecNet("ab", 1, [(0, 0, True), (1, 0, False)])],
+        spec = Spec((0, 0, 15, 15), [], [a, b], [SpecNet("ab", 1, [(0, 0, True), (1, 0, False)])],
                     Params(sweeps=1), [((7, 8), 3000), ((7, 8), 2000), ((99, 99), 5000)])
         st = layout._State(spec)
         st.put(0, (2, 8, 0))
@@ -297,7 +297,7 @@ class PriceTest(unittest.TestCase):
         def run(price):
             drv = SpecInst("d", belt_end(1, 1), (3, 9, 0), False)       # belt end at (3, 10)
             m = SpecInst("m", belt_end(1, 1), None, True)
-            spec = Spec((0, 0, 20, 17), [], [drv, m],
+            spec = Spec((0, 0, 19, 16), [], [drv, m],
                         [SpecNet("n", 1, [(0, 0, True), (1, 0, False)])], Params(sweeps=20), price)
             res = _place_py(spec)
             no_overlap(self, spec, res)

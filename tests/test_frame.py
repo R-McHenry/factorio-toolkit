@@ -320,7 +320,9 @@ module Box size 8x6 {
         frag, _b = expand.fragment_of(flat, "ell", CAT)
         shapes, _meta = layout._shapes(frag, expand.own_frame(flat.insts["ell"]))
         for rot in range(4):
-            self.assertEqual(set(shapes[rot][0]), Frame.from_polygon(L_VERTS).turn(rot).tiles(), rot)
+            # turned about its origin cell (layout.SpecInst: cells relative to the origin)
+            self.assertEqual(set(shapes[rot][0]), Frame.from_polygon(L_VERTS).turned(rot).tiles(),
+                             rot)
         boxed, _m = layout._shapes(frag)
         self.assertEqual(len(boxed[0][0]), 320)
 
@@ -328,7 +330,7 @@ module Box size 8x6 {
         text = ELL.replace("a = Assembler<recipe=iron-gear-wheel> @(5, 7)", "a = Assembler<recipe=iron-gear-wheel>")
         flat = flat_of(text)
         built = layout.build_spec(flat, CAT, module="Ell")
-        self.assertEqual(built.spec.box, (0, 0, 20, 16))
+        self.assertEqual(built.spec.box, (0, 0, 19, 15))
         self.assertEqual(set(built.spec.blocked), {(x, y) for x in range(10, 20) for y in range(8, 16)})
         self.assertIn("shape of Ell", built.box_from)
         ports = [si for si, p in zip(built.spec.insts, built.paths) if p is None]    # the fixed terminals

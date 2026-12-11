@@ -55,6 +55,7 @@ import hashlib
 import json
 import math                              # noqa: F401 - the route step's region may
 import os
+import re
 import shlex
 import time
 from dataclasses import dataclass, field
@@ -3497,7 +3498,16 @@ def _one(ctx, script, ln, upto, label, written, timings, began, notes=(), where=
                               f"{type(exc).__name__}: {exc}"], []
     else:
         pre = source_words(ctx) if ln.cmd == "route" else ([], [])
-        report, checks = STEPS[ln.cmd](ctx, ln.args)
+        try:
+            report, checks = STEPS[ln.cmd](ctx, ln.args)
+        except ValueError as exc:
+            # an out/frames.json or out/territories.json from before first and last cells
+            # (hull._read_form): a finding that stops the build, in the file's own words
+            old = _OLD_FORM.search(str(exc))
+            if old is None:
+                raise
+            report, checks = [f"stopped: {exc}"], [Check("malformed", f"out/{old.group(1)}",
+                                                          str(exc))]
         report, checks = report + pre[0], checks + pre[1]
     took = time.monotonic() - t0
     timings.write(f"{ln.cmd:<14} line {ln.n:>3}  {took:8.1f} s  (at {t0 - began:7.1f} s)\n")
@@ -3529,6 +3539,12 @@ def _one(ctx, script, ln, upto, label, written, timings, began, notes=(), where=
     if ctx.watch is not None:
         ctx.watch.after(ln, label, summary, took)
     return checks, stops
+
+
+#: the file a ValueError of ``hull._read_form`` names: an out/ file written before boxes and
+#: runs were first and last cells
+_OLD_FORM = re.compile(r"((?:frames|territories)\.json): its boxes and runs leave their last "
+                       r"column and row out")
 
 
 class StopRequest(BaseException):

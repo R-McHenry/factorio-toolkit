@@ -30,6 +30,16 @@ smaller move, then the lower rotation. Every quantity is an integer (milli-tiles
 kernel (``fkroute.place``, native/fkroute/src/place.rs) and :func:`_place_py` agree exactly;
 FK_NATIVE=0 forces Python, FK_NATIVE=check runs both and raises on a difference.
 
+**Cells.** The spec's box is its first and last cells (SPEC G3), and an instance's ``at`` is its
+placement as an ``fkp.Inst`` records one: ``(x, y, rot)``, the cell its own cell (0, 0) stands
+on and its quarter turns about that cell (G8, G9); its ``shapes`` are its cells relative to that
+origin, turned. The kernel (``fkroute.place``, and :func:`_place_py`'s loop, its reference)
+steps an instance by the first cell of its turned frame, so a turn keeps that cell where it is,
+and takes its box with the last column and row left out: :func:`kernel_spec` and
+:func:`_from_kernel` are the one crossing, at the call. An instance's hint, as the elaborator
+holds it, becomes its placement in :func:`hint_placement`, and a placement becomes the hint the
+source reads in :func:`spec_hint`.
+
 The command prints one source line per instance it placed, in the file's own syntax, and a
 routability report; ``--write`` puts the hints into the file. Nothing else in the build changes:
 ``place`` still reads the hints. Stdlib only; the kernel is a speed-up.
@@ -52,7 +62,7 @@ import time
 from dataclasses import dataclass, field
 
 from . import cells
-from .compose import turn_cell
+from .transform import Transform
 
 try:
     import fkroute as _native
@@ -74,14 +84,18 @@ _HINT = re.compile(r"\s*@\(\s*-?[\d.]+\s*,\s*-?[\d.]+\s*(?:,\s*rot\s+-?\d+\s*)?\
 # -- the spec --------------------------------------------------------------------------------------
 @dataclass
 class SpecInst:
-    """One instance: ``shapes[rot]`` = (footprint tiles, attach groups) relative to its origin for
-    each of the four rotations (a group is the tiles a belt end may use: one tile for a row's belt
-    end, the ring round a single machine where its inserter stands); ``at`` its (x, y, rot) or
-    None (unplaced: the kernel starts it); ``movable`` whether a sweep may move it."""
+    """One instance: ``shapes[rot]`` = (footprint cells, attach groups) relative to its origin
+    cell, the instance turned ``rot`` quarter turns about it, for each rotation it may take (a
+    group is the cells a belt end may use: one cell for a row's belt end, the ring round a single
+    machine where its inserter stands); ``at`` its placement (x, y, rot), the origin cell and the
+    turn, or None (unplaced: the kernel starts it); ``movable`` whether a sweep may move it;
+    ``frame`` its own frame (first and last cells, unturned), whose turned first cell the kernel
+    steps it by, or None: the kernel steps it by its origin."""
     name: str
     shapes: list
     at: tuple | None
     movable: bool
+    frame: tuple | None = None
 
 
 @dataclass
@@ -113,7 +127,8 @@ class Params:
 
 @dataclass
 class Spec:
-    box: tuple              # (x0, y0, x1, y1): the frame the instances stay inside
+    box: tuple              # (x0, y0, x1, y1): the frame the instances stay inside, its first
+                            # and last cells
     blocked: list           # tiles nothing may cover or cross
     insts: list             # [SpecInst]
     nets: list              # [SpecNet]
@@ -125,7 +140,7 @@ class Spec:
 
 @dataclass
 class Result:
-    at: list                # per instance: (x, y, rot), or None: it fits nowhere
+    at: list                # per instance: (x, y, rot), its placement, or None: it fits nowhere
     before: list            # per net: the relaxed cost in milli-tiles at the start (-1: unreached)
     after: list             # the same at the end, both unpriced
     hot: list               # [((x, y), belts)] tiles more than one belt crosses at the end
@@ -135,13 +150,14 @@ class Result:
 
 # -- the Python reference ------------------------------------------------------------------------
 class _State:
-    """The dense board: ``owner`` per tile (-1 free, -2 blocked, i an instance's footprint),
-    ``price`` (lambda, milli-tiles), the instances' positions."""
+    """The dense board of a kernel spec (:func:`kernel_spec`): ``owner`` per cell (-1 free, -2
+    blocked, i an instance's footprint), ``price`` (lambda, milli-tiles), the instances'
+    positions (each its turned frame's first cell and its turn)."""
 
     def __init__(self, spec):
         self.spec = spec
         x0, y0, x1, y1 = spec.box
-        self.x0, self.y0, self.w, self.h = x0, y0, max(0, x1 - x0), max(0, y1 - y0)
+        self.x0, self.y0, self.w, self.h = x0, y0, max(0, x1 - x0 + 1), max(0, y1 - y0 + 1)
         n = self.w * self.h
         self.owner = [-1] * n
         self.price = [0] * n
@@ -453,7 +469,12 @@ class _State:
 
 
 def _place_py(spec):
-    """The reference loop; :func:`place` runs it, or the kernel's port of it."""
+    """The reference loop over ``spec``; :func:`place` runs it, or the kernel's port of it."""
+    return _from_kernel(spec, _loop(kernel_spec(spec)))
+
+
+def _loop(spec):
+    """The reference loop over a kernel spec (:func:`kernel_spec`)."""
     st = _State(spec)
     p = spec.params
     for i, inst in enumerate(spec.insts):
@@ -557,6 +578,47 @@ def _place_py(spec):
 
 
 # -- the kernel ------------------------------------------------------------------------------------
+def _low(si, rot):
+    """Where the first cell of instance ``si``'s frame turned ``rot`` stands from its origin:
+    the step from its placement to the kernel's (0, 0 for an instance without a frame)."""
+    if si.frame is None:
+        return 0, 0
+    return Transform(0, 0, rot).box(si.frame)[:2]
+
+
+def kernel_spec(spec):
+    """``spec`` as the kernel takes it: each instance stepped by its turned frame's first cell
+    (its ``at`` and its shapes moved by ``_low``), no frame. The box stays its first and last
+    cells here; the native call leaves its last column and row out (``_flatten``)."""
+    insts = []
+    for si in spec.insts:
+        shapes = []
+        for rot, (tiles, groups) in enumerate(si.shapes):
+            lx, ly = _low(si, rot)
+            if lx or ly:
+                tiles = [(x - lx, y - ly) for x, y in tiles]
+                groups = [[(x - lx, y - ly) for x, y in g] for g in groups]
+            shapes.append((tiles, groups))
+        at = si.at
+        if at is not None:
+            lx, ly = _low(si, int(at[2]))
+            at = (int(at[0]) + lx, int(at[1]) + ly, int(at[2]))
+        insts.append(SpecInst(si.name, shapes, at, si.movable))
+    return Spec(spec.box, spec.blocked, insts, spec.nets, spec.params,
+                getattr(spec, "price", None) or [])
+
+
+def _from_kernel(spec, res):
+    """The kernel's result on ``kernel_spec(spec)`` with each instance's placement read back."""
+    at = []
+    for si, a in zip(spec.insts, res.at):
+        if a is not None:
+            lx, ly = _low(si, int(a[2]))
+            a = (int(a[0]) - lx, int(a[1]) - ly, int(a[2]))
+        at.append(a)
+    return Result(at, res.before, res.after, res.hot, res.sweeps, res.unreached)
+
+
 def native_on():
     """True when ``place`` runs in fkroute (a kernel with ``place``, and FK_NATIVE is not 0)."""
     return _native is not None and hasattr(_native, "place") \
@@ -570,7 +632,9 @@ def _flatten(spec):
     nets = [(n.name, int(n.weight), [(int(a), int(b), bool(c)) for a, b, c in n.terms])
             for n in spec.nets]
     p = spec.params
-    return (tuple(int(v) for v in spec.box), [tuple(t) for t in spec.blocked], insts, nets,
+    x0, y0, x1, y1 = (int(v) for v in spec.box)
+    # the native kernel's box leaves its last column and row out
+    return ((x0, y0, x1 + 1, y1 + 1), [tuple(t) for t in spec.blocked], insts, nets,
             (int(p.sweeps), int(p.alpha), int(p.decay), int(p.reach), [int(s) for s in p.steps]))
 
 
@@ -582,6 +646,11 @@ def _stems(spec):
 
 
 def _place_native(spec):
+    """``fkroute.place`` over ``spec``."""
+    return _from_kernel(spec, _native_k(kernel_spec(spec)))
+
+
+def _native_k(spec):
     args = _flatten(spec)
     kw = {}                      # the optional arguments only when they say something: the old
     stems = _stems(spec)         # kernel's shape still works without them
@@ -617,14 +686,15 @@ def place(spec) -> Result:
     """The Lagrangian loop over ``spec``: in fkroute when it can (``native_on``), else in Python.
     FK_NATIVE=check runs both and raises if they differ."""
     mode = os.environ.get("FK_NATIVE", "1")
-    if native_on() and _kernel_takes(spec):
-        got = _place_native(spec)
+    ks = kernel_spec(spec)
+    if native_on() and _kernel_takes(ks):
+        got = _native_k(ks)
         if mode == "check":
-            py = _place_py(spec)
+            py = _loop(ks)
             if got != py:
                 raise AssertionError(f"fkroute.place differs from _place_py:\n  {got}\n  {py}")
-        return got
-    return _place_py(spec)
+        return _from_kernel(spec, got)
+    return _from_kernel(spec, _loop(ks))
 
 
 def which():
@@ -633,36 +703,45 @@ def which():
 
 
 # -- the spec from a design ----------------------------------------------------------------------
-def _ring(w, h):
-    """The tiles two steps out from a w x h frame at (0, 0), where a belt stands behind the
-    inserter that feeds or empties the machine (the inserter's tile, one step in, must be free
-    too: ``_State.usable``). The relaxed route runs belt tile to belt tile over the same free
-    ground the router's hub needs."""
-    return [(x, -2) for x in range(w)] + [(x, h + 1) for x in range(w)] \
-        + [(-2, y) for y in range(h)] + [(w + 1, y) for y in range(h)]
+def _ring(box):
+    """The cells two steps out from the box ``box`` (first and last cells), where a belt stands
+    behind the inserter that feeds or empties the machine (the inserter's cell, one step in, must
+    be free too: ``_State.usable``). The relaxed route runs belt cell to belt cell over the same
+    free ground the router's hub needs."""
+    x0, y0, x1, y1 = box
+    return [(x, y0 - 2) for x in range(x0, x1 + 1)] + [(x, y1 + 2) for x in range(x0, x1 + 1)] \
+        + [(x0 - 2, y) for y in range(y0, y1 + 1)] + [(x1 + 2, y) for y in range(y0, y1 + 1)]
+
+
+def _box_cells(box):
+    """The cells of a box, row by row."""
+    x0, y0, x1, y1 = box
+    return [(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
 
 
 def _shapes(frag, frame=None):
-    """``shapes`` of a fragment: per rotation the turned frame's tiles and its attach groups, with
-    the (role name, attach index, side) of each group (the same for every rotation). 41-hull:
-    ``frame`` (a sealed instance's ``expand.own_frame``, a polygon) gives the footprint per
-    rotation as the frame turned; None, or a box, is the fragment's box as before."""
+    """``shapes`` of a fragment: per rotation its cells turned about its origin and its attach
+    groups, with the (role name, attach index, side) of each group (the same for every
+    rotation). 41-hull: ``frame`` (a sealed instance's ``expand.own_frame``, a polygon) gives the
+    footprint per rotation as the frame turned; None, or a box, is the fragment's box."""
     shapes, meta = [], []
+    own = (0, 0, frag.size[0] - 1, frag.size[1] - 1)
     for rot in range(4):
-        w, h = frag.size if rot % 2 == 0 else frag.size[::-1]
+        t = Transform(0, 0, rot)
+        box = t.box(own)
         if frame is not None and not frame.is_box:
-            tiles = sorted(frame.turn(rot), key=lambda t: (t[1], t[0]))
+            tiles = sorted(frame.turned(rot), key=lambda c: (c[1], c[0]))
         else:
-            tiles = [(x, y) for y in range(h) for x in range(w)]
+            tiles = _box_cells(box)
         groups, m = [], []
         for name in sorted(frag.roles):
             role = frag.roles[name]
             for ai, (ax, ay, ad) in enumerate(role.attach):
                 if ad is None:
-                    groups.append(_ring(w, h))
+                    groups.append(_ring(box))
                 else:
-                    x, y = turn_cell(ax, ay, rot, frag.size)
-                    k = _H[cells.turn_dir(ad, rot)]
+                    x, y = t.cell(ax, ay)
+                    k = _H[t.dir(ad)]
                     sign = 1 if role.side == "out" else -1
                     groups.append([(x + sign * _DX[k], y + sign * _DY[k])])
                 m.append((name, ai, role.side))
@@ -673,9 +752,10 @@ def _shapes(frag, frame=None):
 
 def _child_attaches(flat, path, cat, scope):
     """[(x, y, d, side, net)]: the directed attach points (cells) of module instance ``path``'s
-    placed descendants in its own unturned frame (a Stack's cells' belt ends, each at its hint
-    inside the stack), on the nets of ``scope`` only (a cell-to-cell net stays inside the body).
-    A turned module inside is left out (its frame turns with it; rare in a stack)."""
+    placed descendants in its own unturned cells (a Stack's cells' belt ends, each where its
+    hint places it inside the stack), on the nets of ``scope`` only (a cell-to-cell net stays
+    inside the body). A turned module inside is left out (its frame turns with it; rare in a
+    stack)."""
     from .expand import fragment_of
     from .fragments import FragmentError
     out = []
@@ -683,10 +763,10 @@ def _child_attaches(flat, path, cat, scope):
         hint = child.hints.get("at")
         if hint is None:
             continue
-        cx, cy, crot = int(hint[0]), int(hint[1]), int(hint[2]) % 4
         if child.module is not None and child.size is None:
-            if crot:
+            if int(hint[2]) % 4:
                 continue
+            cx, cy = int(hint[0]), int(hint[1])         # unturned: the hint is the origin
             out.extend((x + cx, y + cy, d, side, net)
                        for x, y, d, side, net in _child_attaches(flat, child.path, cat, scope))
             continue
@@ -694,6 +774,7 @@ def _child_attaches(flat, path, cat, scope):
             frag, binding = fragment_of(flat, child.path, cat)
         except FragmentError:
             continue
+        t = Transform(*hint_placement(hint, (0, 0, frag.size[0] - 1, frag.size[1] - 1)))
         for name in sorted(frag.roles):
             role = frag.roles[name]
             net = binding.get(name)
@@ -703,38 +784,37 @@ def _child_attaches(flat, path, cat, scope):
             for ax, ay, ad in role.attach:
                 if ad is None:
                     continue
-                x, y = turn_cell(ax, ay, crot, frag.size)
-                out.append((x + cx, y + cy, cells.turn_dir(ad, crot), role.side, net))
+                x, y = t.cell(ax, ay)
+                out.append((x, y, t.dir(ad), role.side, net))
     return out
 
 
 def _rigid_shapes(flat, path, cat, scope):
-    """``shapes`` and meta of a module instance without a declared size (a Stack): its frame as
-    one footprint, its children's belt ends as one-tile groups, from the frame's own top-left
-    (5.1: a Stack growing north or west reaches behind its origin; ``frame_offset`` is where
-    that top-left stands). None when its frame is unknown or empty."""
+    """``shapes``, meta and frame of a module instance without a declared size (a Stack): its
+    frame as one footprint, its children's belt ends as one-cell groups, turned about its origin
+    (5.1: a Stack growing north or west has a frame reaching behind its origin). None when its
+    frame is unknown or empty."""
     from .expand import _own_frame
     frame = _own_frame(flat, path, cat, {})
     if frame is None or frame[2] < frame[0] or frame[3] < frame[1]:
         return None, None
-    fx, fy = int(frame[0]), int(frame[1])
+    frame = tuple(int(v) for v in frame)
     size = cells.box_size(frame)
-    attaches = [(x - fx, y - fy, d, side, net)
-                for x, y, d, side, net in _child_attaches(flat, path, cat, scope)]
+    attaches = _child_attaches(flat, path, cat, scope)
     shapes, meta = [], []
     for rot in range(4):
-        w, h = size if rot % 2 == 0 else size[::-1]
-        tiles = [(x, y) for y in range(h) for x in range(w)]
+        t = Transform(0, 0, rot)
+        tiles = _box_cells(t.box(frame))
         groups, m = [], []
         for ax, ay, ad, side, net in attaches:
-            x, y = turn_cell(ax, ay, rot, size)
-            k = _H[cells.turn_dir(ad, rot)]
+            x, y = t.cell(ax, ay)
+            k = _H[t.dir(ad)]
             sign = 1 if side == "out" else -1
             groups.append([(x + sign * _DX[k], y + sign * _DY[k])])
             m.append((net, 0, side))
         shapes.append((tiles, groups))
         meta = m
-    return shapes, (meta, size)
+    return shapes, (meta, size, frame)
 
 
 def _weights(flat, cat):
@@ -752,30 +832,20 @@ def _weights(flat, cat):
 
 
 def _placed_map(flat, cat, path, frames):
-    """The affine map of module instance ``path``'s own (unturned) frame into the factory frame,
-    as the build places it (``expand._origin``: each module's turn about its frame, then its
-    hint, innermost first): -> ((ox, oy), (ex, ey), (fx, fy)) with a local tile (x, y) landing on
-    origin + x * e + y * f; None when the instance or a module round it has no ``@`` hint."""
-    from .expand import _module_frame, _turn_box
+    """Module instance ``path``'s own cells -> the factory's, as the build places it (each
+    module placed by its hint in its parent, innermost first: ``expand._origin``): a
+    ``Transform``, or None when the instance or a module round it has no ``@`` hint."""
+    from .expand import _module_frame
     parts = path.split("/")
+    t = None
     for i in range(len(parts), 0, -1):
-        if flat.insts["/".join(parts[:i])].hints.get("at") is None:
+        mod = "/".join(parts[:i])
+        hint = flat.insts[mod].hints.get("at")
+        if hint is None:
             return None
-
-    def land(tx, ty):
-        # the cell as a box of one cell
-        box = (tx, ty, tx, ty)
-        for i in range(len(parts), 0, -1):
-            mod = "/".join(parts[:i])
-            mx, my, mr = flat.insts[mod].hints["at"]
-            mr = int(mr) % 4
-            if mr:
-                box = _turn_box(box, mr, _module_frame(flat, mod, cat, frames))
-            box = (box[0] + mx, box[1] + my, box[2] + mx, box[3] + my)
-        return int(box[0]), int(box[1])
-
-    o, a, b = land(0, 0), land(1, 0), land(0, 1)
-    return o, (a[0] - o[0], a[1] - o[1]), (b[0] - o[0], b[1] - o[1])
+        up = Transform(*hint_placement(hint, _module_frame(flat, mod, cat, frames)))
+        t = up if t is None else t.then(up)
+    return t
 
 
 @dataclass
@@ -835,11 +905,9 @@ def instance_ground(flat, cat, module, terrain, place, name):
             unplaced.append(path)
             continue
         placed.append(path)
-        (ox, oy), (ex, ey), (fx, fy) = m
         for ly in range(h):
             for lx in range(w):
-                tile = (ox + lx * ex + ly * fx, oy + lx * ey + ly * fy)
-                wx, wy = terrainmod.from_frame(tile, place, fsize)
+                wx, wy = terrainmod.from_frame(m.cell(lx, ly), place, fsize)
                 if not cells.in_box(terrain.area, (wx, wy)):
                     unknown.add((lx, ly))
                     continue
@@ -894,10 +962,9 @@ def footprint_ground(path, flat, cat, module=None, plot=None, avoid="", within="
                 if m is None:
                     continue
                 n += 1
-                (ox, oy), (ex, ey), (fx, fy) = m
                 for ly in range(h):
                     for lx in range(w):
-                        wt = world((ox + lx * ex + ly * fx, oy + lx * ey + ly * fy))
+                        wt = world(m.cell(lx, ly))
                         if (wt in f) == (mode == "avoid"):
                             got.add((lx, ly))
             if not n:
@@ -932,7 +999,7 @@ class Built:
 
 
 def _over(shapes, at, tiles):
-    """How many of ``tiles`` the footprint of ``shapes`` at ``at`` (x, y, rot) covers."""
+    """How many of ``tiles`` the footprint of ``shapes`` placed at ``at`` (x, y, rot) covers."""
     if at is None or not tiles:
         return 0
     x, y, rot = at
@@ -944,6 +1011,7 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
     """The spec of ``flat``'s top-level instances (or of the first instance of module type
     ``module``, inside its declared frame, its ports as fixed terminals). ``plot`` (w, h) is the
     top level's box when given; else a square with room for three times the instances' area.
+    Each instance's ``at`` is its hint's placement (:func:`hint_placement`).
 
     65-cliff: ``ground`` (an :class:`InstanceGround`, module mode) is the world ground under the
     module's placed instances in its own frame: its tiles are blocked like the ground outside a
@@ -964,7 +1032,7 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
         if flat.insts[scope].size is None:
             raise ValueError(f"{module} declares no size: a module is laid out inside its frame")
         w, h = flat.insts[scope].size
-        box, box_from = (0, 0, int(w), int(h)), f"the frame of {module}"
+        box, box_from = (0, 0, int(w) - 1, int(h) - 1), f"the frame of {module}"
         own = own_frame(flat.insts[scope])
         if own is not None and not own.is_box:
             # 41-hull: inside a polygon frame, what the box holds outside the shape is the
@@ -994,14 +1062,14 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
                 notes.append(f"skip {path}: a Literal is laid where its file puts it")
                 continue
             size = tuple(inst.literal[1])
-            shapes = [([(x, y) for y in range(size[1] if r % 2 == 0 else size[0])
-                        for x in range(size[0] if r % 2 == 0 else size[1])], []) for r in range(4)]
-            at = tuple(int(v) for v in inst.hints["at"])
+            frame = (0, 0, int(size[0]) - 1, int(size[1]) - 1)
+            shapes = [(_box_cells(Transform(0, 0, r).box(frame)), []) for r in range(4)]
+            at = hint_placement(inst.hints["at"], frame)
             over = _over(shapes, at, on_ground)
             if over:
                 notes.append(f"on-ground {path}: a Literal stays where its file puts it, over "
                              f"{over} blocked tiles of the ground")
-            insts.append(SpecInst(path, shapes, at, False))
+            insts.append(SpecInst(path, shapes, at, False, frame))
             paths.append(path)
             continue
         if inst.module is not None and inst.size is None:
@@ -1011,7 +1079,7 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
             if shapes is None:
                 notes.append(f"skip {path}: a module without a size whose frame is not known")
                 continue
-            meta, size = got
+            meta, size, frame = got
             binding = {net: net for net, _g, _side in meta}
         else:
             try:
@@ -1023,11 +1091,9 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
             # tiles), not its box
             shapes, meta = _shapes(frag, own_frame(inst) if inst.module is not None else None)
             size = frag.size
+            frame = (0, 0, int(size[0]) - 1, int(size[1]) - 1)
         at = inst.hints.get("at")
-        at = None if at is None else tuple(int(v) for v in at)
-        if at is not None and inst.module is not None and inst.size is None:
-            fx, fy = frame_offset(flat, cat, path)       # the spec places by the frame's top-left
-            at = (at[0] + fx, at[1] + fy, at[2])
+        at = None if at is None else hint_placement(at, frame)
         movable = at is None or all_
         if not any(binding.get(role) for role, _ai, _side in meta) and at is not None:
             movable = False                      # nothing pulls it: it stays where it is
@@ -1035,14 +1101,15 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
         if over and movable:
             # 65-cliff: its hint stands on the ground under the instance (a cliff line the paper
             # layout never saw): it starts afresh, nearest its partners on free ground
-            notes.append(f"on-ground {path}: its {hint_text(at)} covers {over} blocked tiles of the "
-                         f"ground; placed afresh")
+            notes.append(f"on-ground {path}: its {hint_text(spec_hint(flat, cat, path, at))} "
+                         f"covers {over} blocked tiles of the ground; placed afresh")
             at = None
         elif over:
-            notes.append(f"on-ground {path}: its {hint_text(at)} covers {over} blocked tiles of the "
-                         f"ground; fixed by its hint (--all moves it)")
+            notes.append(f"on-ground {path}: its {hint_text(spec_hint(flat, cat, path, at))} "
+                         f"covers {over} blocked tiles of the ground; fixed by its hint (--all "
+                         "moves it)")
         idx = len(insts)
-        insts.append(SpecInst(path, shapes, at, movable))
+        insts.append(SpecInst(path, shapes, at, movable, frame))
         paths.append(path)
         area += size[0] * size[1]
         for g, (role, _ai, side) in enumerate(meta):
@@ -1082,16 +1149,16 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
                     terms.setdefault(name, []).append((idx, 0, False))
     if not module:
         if plot is not None:
-            box, box_from = (0, 0, int(plot[0]), int(plot[1])), "--plot"
+            box, box_from = (0, 0, int(plot[0]) - 1, int(plot[1]) - 1), "--plot"
         else:
-            x1 = y1 = 0
+            side = int(math.ceil(math.sqrt(3 * area))) + 2  # scan: a length
+            x1 = y1 = side - 1
             for si in insts:
                 if si.at is not None:
                     tiles = si.shapes[si.at[2]][0]
-                    x1 = max(x1, si.at[0] + max((t[0] for t in tiles), default=0) + 1)
-                    y1 = max(y1, si.at[1] + max((t[1] for t in tiles), default=0) + 1)
-            side = int(math.ceil(math.sqrt(3 * area))) + 2  # scan: a length
-            box, box_from = (0, 0, max(x1, side), max(y1, side)), "room for the instances"
+                    x1 = max(x1, si.at[0] + max((t[0] for t in tiles), default=0))
+                    y1 = max(y1, si.at[1] + max((t[1] for t in tiles), default=0))
+            box, box_from = (0, 0, x1, y1), "room for the instances"
     weights = _weights(flat, cat)
     pairs = set(lane_of.values())
     for pair in pairs:
@@ -1161,38 +1228,29 @@ def hint_line(line, at):
     return line[:i] + " " + text + line[j:]
 
 
-def frame_offset(flat, cat, path):
-    """(x0, y0): where a module instance without a declared size (a Stack) has its frame's
-    top-left in its own coordinates, (0, 0) for anything else (5.1). The layout's spec places
-    such an instance by that top-left, which is its corner hint plus this offset."""
-    from .expand import _own_frame
-    inst = flat.insts.get(path)
-    if inst is None or inst.module is None or inst.size is not None:
-        return 0, 0
-    frame = _own_frame(flat, path, cat, {})
-    return (0, 0) if frame is None else (int(frame[0]), int(frame[1]))
+def hint_placement(hint, frame):
+    """(x, y, rot): the placement, origin cell and turn, of an instance whose hint, as the
+    elaborator holds it, is ``hint`` and whose own frame is ``frame`` (first and last cells,
+    unturned). The elaborator holds a turned instance's ``@(x, y, rot r)`` as a corner hint
+    (``expand.origin_hints``): the first cell of its turned frame less the frame's own first
+    cell. This is where the layout tools turn that hint into a placement, the one way in
+    (``expand.origin_hint`` and ``expand.hint_transform``); an unturned hint is its origin."""
+    from . import expand
+    hint = (int(hint[0]), int(hint[1]), int(hint[2]) % 4 if len(hint) > 2 else 0)
+    if not hint[2]:
+        return hint
+    t = expand.hint_transform(expand.origin_hint(hint, frame))
+    return t.x, t.y, t.rot
 
 
 def spec_hint(flat, cat, path, at):
-    """The hint to write for instance ``path`` that the layout's spec put at ``at`` (its turned
-    frame's top-left, ``frame_offset`` included): ``written_hint`` of its corner."""
-    fx, fy = frame_offset(flat, cat, path)
-    return written_hint(flat, cat, path, (at[0] - fx, at[1] - fy, at[2]))
-
-
-def written_hint(flat, cat, path, corner):
-    """The hint to write for instance ``path`` standing at the kernel's ``corner`` (its turned
-    frame's top-left): the origin hint (3.0.1, ``expand.origin_hints`` reads a turned instance's
-    hint as its origin), the corner itself for an unturned one or a single machine."""
+    """The ``@(x, y[, rot r])`` to write for instance ``path`` that the layout placed at ``at``
+    (x, y, rot: its origin cell and turn): the hint as the elaborator holds it
+    (``expand.transform_hint``), as the designer writes it (``expand.designer_hint``: a box
+    module's shift), with a single machine's origin cell (``expand.cell_of_hint``)."""
     from . import expand
-    x, y, rot = corner
-    if int(rot) % 4 == 0:
-        return expand.cell_of_hint(flat, cat, path, expand.designer_hint(flat, path, (x, y, 0)))
-    frame = expand._own_frame(flat, path, cat, {})
-    if frame is None:
-        return corner
-    return expand.cell_of_hint(flat, cat, path, expand.designer_hint(
-        flat, path, expand.origin_hint((x, y, rot), frame)))
+    hint = expand.transform_hint(Transform(int(at[0]), int(at[1]), int(at[2])))
+    return expand.cell_of_hint(flat, cat, path, expand.designer_hint(flat, path, hint))
 
 
 def _module_file(path, module):
@@ -1364,15 +1422,15 @@ def layout_file(path, flat, cat, module=None, all_=False, write=False, sweeps=No
         new = hint_line(old, spec_hint(flat, cat, p, res.at[k]))
         placed.append((p, new.rstrip("\r\n").strip()))
         changes[line_no] = (old, new)
-    x0, y0, x1, y1 = spec.box
+    fw, fh = cells.box_size(spec.box)
     n_inst = len([p for p in built.paths if p is not None])
     out = [f"layout {flat.name}{' ' + module if module else ''}: {n_inst} instances, "
            f"{len(placed)} placed now, {kept} kept, {fixed} fixed; {len(spec.nets)} nets; "
-           f"frame {x1 - x0}x{y1 - y0} ({built.box_from})"]
+           f"frame {fw}x{fh} ({built.box_from})"]
     for _p, text in placed:
         out.append(f"  {text}")
     for p in nofit:
-        out.append(f"  no-fit {p}: fits nowhere in the {x1 - x0}x{y1 - y0} frame with what stands")
+        out.append(f"  no-fit {p}: fits nowhere in the {fw}x{fh} frame with what stands")
     for note in built.notes:
         out.append(f"  {note}")
     before = sum(c for c in res.before if c >= 0)

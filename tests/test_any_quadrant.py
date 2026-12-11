@@ -77,7 +77,8 @@ class WrittenHintTest(unittest.TestCase):
                 self.assertEqual(expand.designer_hint(flat, path, laid)[:2],
                                  tuple(inst.hints["written"][:2]), f"{path} rot {rot}")
             corner = flat.insts["m"].hints["at"]
-            self.assertEqual(layout.written_hint(flat, CAT, "m", corner), (20, 20, rot))
+            at = layout.hint_placement(corner, expand._own_frame(flat, "m", CAT, {}))
+            self.assertEqual(layout.spec_hint(flat, CAT, "m", at), (20, 20, rot))
 
 
 class FactoryExtentTest(unittest.TestCase):

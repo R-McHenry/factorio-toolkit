@@ -75,8 +75,9 @@ class CParams:
 
 @dataclass
 class Body:
-    """A rigid body: ``members`` its spec instance indexes, ``origin`` its footprint box's corner
-    when it was formed (the members' offsets are from there)."""
+    """A rigid body: ``members`` its spec instance indexes, ``origin`` the first cell of its
+    footprint's box when it was formed: the body's own cell (0, 0), which never turns (the
+    members' cells are relative to it)."""
     members: list
     origin: tuple
     tiles: list = field(default_factory=list)
@@ -86,7 +87,8 @@ class Body:
 class Compaction:
     """One module's compaction: the module's spec (``built``), its bodies, the spec over bodies
     (``spec``: bodies first, then the module's ports, fixed), each port's side, and the frame and
-    shift so far (``size``; ``shift`` (dx, dy) per body from where it stood when formed)."""
+    shift so far (``size``, the frame's columns and rows; ``shift`` (dx, dy) per body from where
+    it stood when formed). The spec's box is the frame's first and last cells."""
     module: str
     built: object
     bodies: list
@@ -179,7 +181,7 @@ def compaction(flat, cat, module, cp=None):
         if any(d for _i, _g, d in terms) and any(not d for _i, _g, d in terms):
             nets.append(layout.SpecNet(net.name, net.weight, terms, net.stem))
     cspec = Spec(spec.box, list(spec.blocked), insts, nets, Params())
-    size = (spec.box[2] - spec.box[0], spec.box[3] - spec.box[1])
+    size = cells.box_size(spec.box)
     return Compaction(module, built, bodies, cspec, ports, size, [(0, 0)] * len(bodies))
 
 
@@ -277,36 +279,37 @@ def _set_ports(c, tiles):
 
 
 def _boxes(spec, i, at):
-    """The footprint box (x0, y0, x1, y1) of body ``i`` at ``at``, x1 and y1 exclusive."""
+    """The footprint box of body ``i`` at ``at``: its first and last cells."""
     tiles = spec.insts[i].shapes[0][0]
     return (at[0] + min(t[0] for t in tiles), at[1] + min(t[1] for t in tiles),
-            at[0] + max(t[0] for t in tiles) + 1, at[1] + max(t[1] for t in tiles) + 1)
+            at[0] + max(t[0] for t in tiles), at[1] + max(t[1] for t in tiles))
 
 
 def _push_axis(boxes, lo, hi, gap, axis):
-    """1-D compaction along ``axis`` (0: x, 1: y) of the boxes into [lo, hi): a box past an end
-    is pushed in, and pushes the boxes it meets on the way (those it overlaps across the axis and
-    stood clear of along it), keeping ``gap`` between. -> the shift per box, or None when the
-    pushes from the two ends collide."""
+    """1-D compaction along ``axis`` (0: x, 1: y) of the boxes (first and last cells) into the
+    cells ``lo`` to ``hi``: a box past an end is pushed in, and pushes the boxes it meets on the
+    way (those within ``gap`` across the axis that stood clear of it along it), keeping ``gap``
+    free cells between. -> the shift per box, or None when the pushes from the two ends
+    collide."""
     n = len(boxes)
     a0, a1 = (0, 2) if axis == 0 else (1, 3)
     c0, c1 = (1, 3) if axis == 0 else (0, 2)
-    cross = [[j for j in range(n) if j != i and boxes[i][c0] < boxes[j][c1] + gap
-              and boxes[j][c0] < boxes[i][c1] + gap] for i in range(n)]
+    cross = [[j for j in range(n) if j != i and boxes[i][c0] <= boxes[j][c1] + gap
+              and boxes[j][c0] <= boxes[i][c1] + gap] for i in range(n)]
     pos = [b[a0] for b in boxes]
-    size = [b[a1] - b[a0] for b in boxes]
-    before = [[j for j in cross[i] if boxes[j][a1] + gap <= boxes[i][a0]] for i in range(n)]
-    after = [[j for j in cross[i] if boxes[i][a1] + gap <= boxes[j][a0]] for i in range(n)]
+    size = [b[a1] - b[a0] + 1 for b in boxes]          # cells along the axis
+    before = [[j for j in cross[i] if boxes[j][a1] + gap < boxes[i][a0]] for i in range(n)]
+    after = [[j for j in cross[i] if boxes[i][a1] + gap < boxes[j][a0]] for i in range(n)]
     for i in sorted(range(n), key=lambda k: pos[k]):
         need = max([lo] + [pos[j] + size[j] + gap for j in before[i]])
         if pos[i] < need:
             pos[i] = need
     for i in sorted(range(n), key=lambda k: -(pos[k] + size[k])):
-        cap = min([hi] + [pos[j] - gap for j in after[i]])
-        if pos[i] + size[i] > cap:
-            pos[i] = cap - size[i]
+        last = min([hi] + [pos[j] - gap - 1 for j in after[i]])
+        if pos[i] + size[i] - 1 > last:
+            pos[i] = last - size[i] + 1
     for i in range(n):
-        if pos[i] < lo or pos[i] + size[i] > hi:
+        if pos[i] < lo or pos[i] + size[i] - 1 > hi:
             return None
         if any(pos[j] + size[j] + gap > pos[i] for j in before[i]):
             return None
@@ -315,13 +318,13 @@ def _push_axis(boxes, lo, hi, gap, axis):
 
 def _push(spec, nb, here, ax, ay, fw, fh, m, gap):
     """The bodies at ``here`` moved by (-ax, -ay) into a fw x fh frame and pushed in along each
-    axis that shrank (``_push_axis``), ``m`` tiles off the edge. -> the new positions or None."""
+    axis that shrank (``_push_axis``), ``m`` cells off the edge. -> the new positions or None."""
     at = [(x - ax, y - ay, 0) for x, y, _r in here]
     for axis, (s, lim) in enumerate(((ax, fw), (ay, fh))):
         if not s:
             continue
         boxes = [_boxes(spec, i, at[i]) for i in range(nb)]
-        shift = _push_axis(boxes, m, lim - m, gap, axis)
+        shift = _push_axis(boxes, m, lim - m - 1, gap, axis)
         if shift is None:
             return None
         at = [(a[0] + shift[i], a[1], 0) if axis == 0 else (a[0], a[1] + shift[i], 0)
@@ -338,19 +341,20 @@ def _cut(spec, nb, here, ax, ay, fw, fh, m):
         nx, ny = x - ax, y - ay
         tiles, groups = spec.insts[i].shapes[0]
         pts = list(tiles) + [t for g in groups for t in g]
-        inside = all(m <= nx + dx < fw - m and m <= ny + dy < fh - m for dx, dy in pts)
+        inside = all(m <= nx + dx <= fw - m - 1 and m <= ny + dy <= fh - m - 1 for dx, dy in pts)
         at.append((nx, ny, 0) if inside else None)
     return at
 
 
 def _valid(spec, nb):
-    """Every body stands where the layout's rules let it (``layout._State.fits``: on free tiles
+    """Every body stands where the layout's rules let it (``layout._State.fits``: on free cells
     of the box, the gap kept, every belt end usable)."""
-    st = layout._State(spec)
-    for i, si in enumerate(spec.insts):
+    ks = layout.kernel_spec(spec)
+    st = layout._State(ks)
+    for i, si in enumerate(ks.insts):
         if si.at is not None:
             st.put(i, si.at)
-    return all(spec.insts[i].at is not None and st.fits(i, spec.insts[i].at) for i in range(nb))
+    return all(ks.insts[i].at is not None and st.fits(i, ks.insts[i].at) for i in range(nb))
 
 
 def squeeze(c, cp=None):
@@ -416,7 +420,7 @@ def squeeze(c, cp=None):
             ox, oy = c.bodies[i].origin
             c.shift[i] = (x - bx0 - ox, y - by0 - oy)
         _set_ports(c, _place_ports(c, {i: spec.insts[i].at for i in range(nb)}, nw, nh))
-        spec.box, spec.blocked = (0, 0, nw, nh), []
+        spec.box, spec.blocked = (0, 0, nw - 1, nh - 1), []
         w, h = nw, nh
         c.size = (w, h)
         good = _state(c)
@@ -438,7 +442,7 @@ def squeeze(c, cp=None):
             for i in range(nb):
                 spec.insts[i].at = at[i]
             _set_ports(c, _place_ports(c, {i: at[i] for i in range(nb)}, fw, fh))
-            spec.box = (0, 0, fw, fh)
+            spec.box = (0, 0, fw - 1, fh - 1)
             if cut or _valid(spec, nb):     # a cut is judged by the squeeze that places it
                 got = (fw, fh)
                 break
@@ -446,7 +450,7 @@ def squeeze(c, cp=None):
                 spec.insts[i].at = here[i]
             for (pi, _k, _s), sh in zip(c.ports, ports_here):
                 spec.insts[pi].shapes = sh
-            spec.box = (0, 0, w, h)
+            spec.box = (0, 0, w - 1, h - 1)
         if got is None:
             out.append("  no frame a twenty-fifth smaller holds the bodies pushed in: stop")
             break

@@ -128,7 +128,11 @@ def random_tspec(seed, n=4, box=48, sweeps=3):
         w, h = rnd.randint(3, 9), rnd.randint(3, 9)
         at = None
         if rnd.random() < 0.3:
-            at = (rnd.randint(0, box - max(w, h) - 1), rnd.randint(0, box - max(w, h) - 1), rnd.randint(0, 3))
+            # its turned frame's first cell, then the origin that puts it there
+            cx, cy = rnd.randint(0, box - max(w, h) - 1), rnd.randint(0, box - max(w, h) - 1)
+            rot = rnd.randint(0, 3)
+            lx, ly = territory._frame_low((w, h), rot)
+            at = (cx - lx, cy - ly, rot)
         ports = [(f"p{j}", rnd.choice("nesw"), rnd.choice([None, rnd.randint(0, min(w, h) - 1)]))
                  for j in range(rnd.randint(1, 3))]
         seeds.append(Seed(f"s{i}", (w, h), w * h * rnd.randint(1, 3), max(w, h), at,
@@ -147,7 +151,7 @@ def random_tspec(seed, n=4, box=48, sweeps=3):
     blocked = []
     for _ in range(rnd.randint(0, 3)):
         x, y = rnd.randint(0, box - 6), rnd.randint(0, box - 6)
-        blocked.append((x, y, x + rnd.randint(1, 6), y + rnd.randint(1, 6)))
+        blocked.append((x, y, x + rnd.randint(1, 6) - 1, y + rnd.randint(1, 6) - 1))
     if rnd.random() < 0.4:
         # T4: one seed pinned: its frame at a point, its cell a blob round it grown to its need
         i = rnd.randrange(n)
@@ -156,11 +160,12 @@ def random_tspec(seed, n=4, box=48, sweeps=3):
         ax, ay = rnd.randint(0, box - w), rnd.randint(0, box - h)
         blob = {(x, y) for x in range(max(0, ax - 2), min(box, ax + w + 2))
                 for y in range(max(0, ay - 2), min(box, ay + h + 2))}
-        runs = territory.runs_from_tiles(territory.grow_to_need(blob, sd.need, (0, 0, box, box)))
+        runs = territory.runs_from_tiles(territory.grow_to_need(blob, sd.need,
+                                                                (0, 0, box - 1, box - 1)))
         seeds[i] = Seed(sd.name, sd.size, sd.need, sd.min_width, (ax, ay, 0), False, sd.ports, runs,
                         "iron-ore#1")
     params = TParams(sweeps=sweeps, steps=(8, 4, 2, 1), cells=(4, 4, 2, 1), final_cell=rnd.choice([1, 2]))
-    return TSpec((0, 0, box, box), blocked, seeds, nets, edges, params)
+    return TSpec((0, 0, box - 1, box - 1), blocked, seeds, nets, edges, params)
 
 
 def spread_seeds(rnd, n, box, mind):
@@ -244,7 +249,8 @@ class VoronoiTest(unittest.TestCase):
             self.assertTrue(within(areas[i], needs[i]), (i, areas[i], needs[i]))
             self.assertGreater(areas[i], 400)
         grid = territory.Grid((0, 0, 80, 60), 1)
-        cells = [territory.runs_of(own, grid, i) for i in range(2)]
+        # runs_of is the kernel's form (its last column left out); touching reads last columns
+        cells = [[(y, a, b - 1) for y, a, b in territory.runs_of(own, grid, i)] for i in range(2)]
         self.assertEqual(territory.touching(cells), {(0, 1)})
         # the frames stay their owners' outright
         for i, (x0, y0, x1, y1) in enumerate(frames):
@@ -280,12 +286,12 @@ class VoronoiTest(unittest.TestCase):
     def test_runs_and_rects(self):
         tiles = {(x, y) for x in range(3, 7) for y in range(2, 5)} | {(10, 2), (11, 2), (10, 3)}
         runs = territory.runs_from_tiles(tiles)
-        self.assertEqual(runs[:2], [(2, 3, 7), (2, 10, 12)])
-        self.assertEqual(sum(b - a for _y, a, b in runs), len(tiles))
+        self.assertEqual(runs[:2], [(2, 3, 6), (2, 10, 11)])        # first and last columns
+        self.assertEqual(sum(b - a + 1 for _y, a, b in runs), len(tiles))
         rects = territory.rects_of_runs(runs)
-        self.assertIn((3, 2, 7, 5), rects)
-        self.assertEqual(sum((x1 - x0) * (y1 - y0) for x0, y0, x1, y1 in rects), len(tiles))
-        grown = territory.grow_to_need({(5, 5)}, 13, (0, 0, 20, 20), {(5, 4)})
+        self.assertIn((3, 2, 6, 4), rects)                            # first and last cells
+        self.assertEqual(sum((x1 - x0 + 1) * (y1 - y0 + 1) for x0, y0, x1, y1 in rects), len(tiles))
+        grown = territory.grow_to_need({(5, 5)}, 13, (0, 0, 19, 19), {(5, 4)})
         self.assertEqual(len(grown), 13)
         self.assertNotIn((5, 4), grown)
 
@@ -318,7 +324,7 @@ class PlaceSeedsTest(unittest.TestCase):
         seeds = [Seed("a", (6, 6), 6 * 6 * 2, 6, None, True, [("a/o", "s", 2)]),
                  Seed("b", (6, 6), 6 * 6 * 2, 6, None, True, [("b/i", "n", None)])]
         nets = [TNet("ab", 1, [(0, 0, True), (1, 0, False)])]
-        return TSpec((0, 0, 40, 40), [], seeds, nets, [],
+        return TSpec((0, 0, 39, 39), [], seeds, nets, [],
                      TParams(sweeps=sweeps, steps=(8, 4, 2, 1), cells=(4, 4, 2, 1)))
 
     def test_two_modules_share_a_boundary(self):
@@ -338,34 +344,34 @@ class PlaceSeedsTest(unittest.TestCase):
         seen = {}
         for i, runs in enumerate(res.cells):
             for y, x0, x1 in runs:
-                self.assertTrue(0 <= y < 40 and 0 <= x0 < x1 <= 40)
-                for x in range(x0, x1):
+                self.assertTrue(0 <= y <= 39 and 0 <= x0 <= x1 <= 39)
+                for x in range(x0, x1 + 1):
                     self.assertNotIn((x, y), seen)
                     seen[(x, y)] = i
-        # a seed's declared frame lies inside its cell
+        # a seed's declared frame, where its placement puts it, lies inside its cell
         for i in range(2):
-            x, y, rot = res.at[i]
-            for ty in range(y, y + 6):
-                for tx in range(x, x + 6):
+            fx0, fy0, fx1, fy1 = territory.frame_box(res.at[i], spec.seeds[i].size)
+            for ty in range(fy0, fy1 + 1):
+                for tx in range(fx0, fx1 + 1):
                     self.assertEqual(seen.get((tx, ty)), i, (i, tx, ty))
 
     def test_fixed_seed_keeps_its_place_and_frame(self):
         seeds = [Seed("k", (10, 10), 100, 10, (20, 20, 0), False, [("k/i", "w", 5)]),
                  Seed("m", (6, 6), 6 * 6 * 2, 6, None, True, [("m/o", "e", None)])]
-        spec = TSpec((0, 0, 48, 48), [(0, 0, 48, 4)], seeds, [TNet("mk", 2, [(1, 0, True), (0, 0, False)])],
+        spec = TSpec((0, 0, 47, 47), [(0, 0, 47, 3)], seeds, [TNet("mk", 2, [(1, 0, True), (0, 0, False)])],
                      [], TParams(sweeps=8, steps=(8, 4, 2, 1), cells=(4, 4, 2, 1)))
         res = _place_seeds_py(spec)
         self.assertEqual(res.at[0], (20, 20, 0))
         self.assertEqual(res.areas[0], 100)
-        self.assertEqual(sum(b - a for _y, a, b in res.cells[0]), 100)
-        self.assertTrue(all(20 <= y < 30 and a == 20 and b == 30 for y, a, b in res.cells[0]))
+        self.assertEqual(sum(b - a + 1 for _y, a, b in res.cells[0]), 100)
+        self.assertTrue(all(20 <= y <= 29 and a == 20 and b == 29 for y, a, b in res.cells[0]))
         self.assertEqual(res.unreached, [])
         # the fixed frame's west port is where the movable module's belt arrives: the tile
         # outside the frame
         self.assertEqual(res.ports[(0, 0)], (19, 25))
-        x, y, _rot = res.at[1]
-        self.assertLess(x + 6, 21, "the movable module ends up west of the fixed one")
-        self.assertGreaterEqual(y, 4, "off the blocked strip")
+        x0, y0, x1, _y1 = territory.frame_box(res.at[1], spec.seeds[1].size)
+        self.assertLess(x1 + 1, 21, "the movable module ends up west of the fixed one")
+        self.assertGreaterEqual(y0, 4, "off the blocked strip")
 
     def test_plateau_stops_no_later_than_the_cap(self):
         # 43-territory: with the plateau the loop stops at the finest step once the Lagrangian
@@ -389,11 +395,10 @@ class PlaceSeedsTest(unittest.TestCase):
             for i, sd in enumerate(spec.seeds):
                 if a.at[i] is None:
                     continue
-                x, y, rot = a.at[i]
-                w, h = sd.size if rot % 2 == 0 else sd.size[::-1]
-                self.assertTrue(0 <= x and 0 <= y and x + w <= 48 and y + h <= 48, (s, i, a.at[i]))
+                x0, y0, x1, y1 = territory.frame_box(a.at[i], sd.size)
+                self.assertTrue(0 <= x0 and 0 <= y0 and x1 <= 47 and y1 <= 47, (s, i, a.at[i]))
                 for r in spec.blocked:
-                    self.assertFalse(x < r[2] and r[0] < x + w and y < r[3] and r[1] < y + h, (s, i))
+                    self.assertFalse(x0 <= r[2] and r[0] <= x1 and y0 <= r[3] and r[1] <= y1, (s, i))
 
     @unittest.skipUnless(territory.native_on(), "no fkroute with place_seeds")
     def test_python_and_rust_agree(self):

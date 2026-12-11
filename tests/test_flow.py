@@ -710,6 +710,20 @@ class FlowTest(unittest.TestCase):
         self.assertEqual([c for _step, c in ctx.checks if c.code == "bootstrap"], [])
         self.assertGreaterEqual(len(self.bootstrap_undergrounds()), 2)   # the same design
 
+    def test_an_old_frames_file_is_a_finding_not_a_traceback(self):
+        # out/frames.json from before first and last cells: the build stops on a malformed line
+        # in hull's own words
+        folder = self.shop("module M size 6x6 {\n  c = Chest<provider> @(1, 1)\n}\n"
+                           "m = M @(10, 10)\n" + SHOP_FK)
+        os.makedirs(os.path.join(folder, "out"), exist_ok=True)
+        with open(os.path.join(folder, "out", "frames.json"), "w", encoding="utf-8") as fh:
+            fh.write('{"design": "shop.fk", "hulls": {}}')
+        code, ctx = self.shop_build(folder)
+        self.assertEqual(code, 1)
+        found = [c for _s, c in ctx.checks if c.code == "malformed"]
+        self.assertEqual([c.where for c in found], ["out/frames.json"])
+        self.assertIn("delete it and build again", found[0].msg)
+
     def test_a_malformed_script_is_refused(self):
         with open(self.script, "a", encoding="utf-8") as fh:
             fh.write("synth_design\n")
