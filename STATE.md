@@ -65,11 +65,11 @@
 
 ## The toolkit
 
-- **v5 main is 5.2.1** (tag `v5.2.1`, `d3bdb45`, 12-10): inserters are moves of the lane search,
-  on by default (kernel 0.5.14), on 5.2.0's integer cells. What each release changed is in
-  `docs\RELEASE-*.md`.
-- **Against the spec:** layouts and the entity record hold half-cell game centres (the spec:
-  cells only).
+- **The last release is 5.2.1** (tag `v5.2.1`, `d3bdb45`, 12-10): inserters are moves of the
+  lane search, on by default (kernel 0.5.14). What each release changed is in
+  `docs\RELEASE-*.md`. `main` is past the tag with the geometry change and has no version or
+  tag of its own: a run folder made from it reads no layout, own record, placements, terrain,
+  surface or frames file written by 5.2.1.
 - **Branches with work not on main:**
   - `claude/no-silent-defaults-2` (hands `--allow`, `route --ug any`, `fuel=` as the build's
     choice), written on 5.1.2, before cells;
