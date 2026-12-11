@@ -9,20 +9,28 @@
   direction in its layout's node (`fkp.Entity.piece`); `.fkp` text is `fkp 2` and `fkp 1` is
   refused, as are own, placements, terrain and net files in the old form. The router side
   holds game centres and open-sided boxes behind `fkcore\centres.py`; the cell side reaches it
-  through the door functions in `steps.py`. One commit (`74042e15`) holds the core; the area
-  conversions, tests and stored data are in the working tree.
-  - Tests: 12 of 290 modules fail, the same 12 as before the change (`test_build_speed_2126`,
-    `test_circuit_poles_order`, `test_compact`, `test_compiled`, `test_contract`,
-    `test_design`, `test_examples_docs`, `test_flow`, `test_fluid_route`, `test_route_orders`,
-    `test_steps_golden`, `test_width2`). The full suite has not run since the last fixes.
-  - Open-sided still, because the router reads them: `Frame.box`, `expand.frame_of`,
-    `placed_box`, `stack_geometry`. A cell-side reader takes `Frame.cell_box`. Three faults
-    came from readers that took `Frame.box` as closed. Step 5 closes them.
-  - `frames.json` and `territories.json` store a `"box"` open-sided that nothing reads.
+  through the door functions in `steps.py`. Commit `74042e15` holds the core, `d092eb2f` the sweep.
+  - Placement runs on `fkcore\transform.py`; `frames.py` is gone. An `inst` or `plot` line
+    names its origin cell (`origin x,y rot r`), a line placed `at` a corner is refused, and
+    `tools\fkp_origins.py` rewrote the 77 tracked `.fkp` files. `frames.json` and
+    `territories.json` carry `"form": 2` with closed boxes and runs, footprint files
+    `"fk_footprint": 2`; files without the mark are refused.
+  - Frame boxes are closed on the cell side (`Frame.box`, `expand.frame_of`, `placed_box`).
+    The router reads open-sided boxes and corner-placed instances through `centres.py`
+    (`frame_of`, `frame_shape_of`, `claim_shape_of`, `box_in`, `box_out`, `enter`).
+  - Tests: 11 of 289 modules fail, all failing before the change (`test_circuit_poles_order`,
+    `test_compact`, `test_compiled`, `test_contract`, `test_design`, `test_examples_docs`,
+    `test_flow`, `test_fluid_route`, `test_route_orders`, `test_steps_golden`, `test_width2`).
+  - Steps golden, before against after: 36,385 entity rows in 55 cases identical; the 3,183
+    `inst` and `plot` lines changed keyword, 90 of them (turned) their numbers.
+  - The stock estimate reads a turned module's ports through its placement now: the territory
+    example's estimate went from 23 to 22 belt tiles.
+  - Still on corners or half-open: the layout tools' `Spec.box` and `hints["at"]` (layout,
+    placer, compact, territory), the surface `place` line, and the router side.
   - Stored layouts hold instance signatures from before cells, except the ones a test
     compares; a build rewrites them (step 7).
-  - `tools\cell_scan.py` lists about 22 lines in `flow.py` and `steps.py`;
-    `tools\cells_converted.txt` names only `fkcore/fkp.py`.
+  - `tools\cell_scan.py` lists no line in `flow.py` or `steps.py` (22 marked `# scan:`);
+    `tools\cells_converted.txt` names 73 files. 34 other `fkcore` files have listed lines.
 - Notes on the run and play code (zone 3), its duplicates and what is removable:
   `C:\Users\Admin\zybo\factorio-design\assessment-20261210\RUN-PLAY-NOTES.md`.
 - **Step 2, the basis tightened (12-10).** `fkcore\transform.py` values are always in a node,
@@ -42,7 +50,6 @@
   - Ten more records carry entity centres: `sense.Verdict`, `paste.Move`, `own.Row`,
     `settings.Drift`, `cover._Node`, `robots._Port`, `connect.Node`, `platform.Row`,
     `power.Root`, and `fragments.FEnt`.
-  - `Inst` and `Plot` are placed by a corner, not an origin.
   - The router calls back into `connect`, `lanes`, `routed`, `expand`, `hull` and `arms` with
     centre entities, so one conversion layer at `steps.route` does not hold on its own.
     Fourteen other callers reach router functions past that door, nine of them tools.
@@ -53,7 +60,7 @@
   on by default (kernel 0.5.14), on 5.2.0's integer cells. What each release changed is in
   `docs\RELEASE-*.md`.
 - **Against the spec:** layouts and the entity record hold half-cell game centres (the spec:
-  cells only), and `transform.py` has no callers: placement runs on `frames.py`.
+  cells only).
 - **Branches with work not on main:**
   - `claude/no-silent-defaults-2` (hands `--allow`, `route --ug any`, `fuel=` as the build's
     choice), written on 5.1.2, before cells;
