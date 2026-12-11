@@ -149,8 +149,8 @@ def _pole_to_frame(cat, name, gx, gy, plot):
     a = point_to_frame(box[0], box[1], plot)
     b = point_to_frame(box[2], box[3], plot)
     x0, y0, _x1, _y1 = cells.box(*a, *b)
-    w, h = cat.size(name)
-    return x0 + w // 2, y0 + h // 2
+    nx, ny, _nx1, _ny1 = cells.north_box(cat.size(name))
+    return x0 - nx, y0 - ny
 
 
 def grid_roots(g, plot, size, cat, kinds):

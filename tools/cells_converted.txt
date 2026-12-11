@@ -7,12 +7,14 @@ fkcore/alerts.py
 fkcore/apply.py
 fkcore/avail.py
 fkcore/capture.py
+fkcore/catalog.py
 fkcore/codec.py
 fkcore/compact.py
 fkcore/compiled.py
 fkcore/compose.py
 fkcore/contract.py
 fkcore/cost.py
+fkcore/cover.py
 fkcore/default_build.py
 fkcore/design.py
 fkcore/domains.py
@@ -45,8 +47,11 @@ fkcore/paste.py
 fkcore/placements.py
 fkcore/placer.py
 fkcore/platform.py
+fkcore/power.py
 fkcore/probe.py
 fkcore/quality.py
+fkcore/railsignals.py
+fkcore/railtiles.py
 fkcore/rekey.py
 fkcore/replica.py
 fkcore/research_keep.py
@@ -58,6 +63,7 @@ fkcore/sense.py
 fkcore/settings.py
 fkcore/settingwords.py
 fkcore/snapshot.py
+fkcore/spots.py
 fkcore/stagecut.py
 fkcore/standin.py
 fkcore/steps.py
@@ -73,6 +79,3 @@ fkcore/togame.py
 fkcore/vision.py
 fkcore/wait.py
 fkcore/walk.py
-fkcore/catalog.py
-fkcore/railsignals.py
-fkcore/railtiles.py

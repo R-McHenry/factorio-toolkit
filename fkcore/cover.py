@@ -168,7 +168,7 @@ def _where(e, node):
     """(origin cell, direction) of an entity of ``node``, or (``node`` None) of a composed one
     (``compose.Placed``: its origin cell ``x``, ``y`` on the surface, its ``dir``)."""
     if node is None:
-        return (e.x, e.y), e.dir
+        return (e.x, e.y), e.dir    # scan: compose.Placed holds its origin cell and direction
     return e.xy(node), e.d(node)
 
 
@@ -254,7 +254,8 @@ def _groups(nodes):
     cell2 = 2 * (max([n.reach for n in nodes] + [1.0]) + _EPS)
     grid = {}
     for i, n in enumerate(nodes):
-        grid.setdefault((math.floor(n.x2 / cell2), math.floor(n.y2 / cell2)), []).append(i)
+        grid.setdefault((math.floor(n.x2 / cell2), math.floor(n.y2 / cell2)),  # scan: reach buckets
+                        []).append(i)
     for (cx, cy), here in grid.items():
         near = [j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((cx + dx, cy + dy), ())]
         for i in here:
@@ -404,11 +405,11 @@ def _search_links(ground, sources, targets, supply, reach):
         # on the same grid (``fx``, ``fy``: 0 or 1 half cell), so it is cached. ``ox``: twice
         # the first cell of a spot centred on the node
         ox, oy = node.x2 - ground.pw, node.y2 - ground.ph
-        bi, bj = ox // 2, oy // 2
+        bi, bj = ox // 2, oy // 2            # scan: doubled reach, the base spot's cell
         fx, fy = ox - 2 * bi, oy - 2 * bj
         offs = offsets.get((step, fx, fy))
         if offs is None:
-            d = int(math.ceil(step)) + 1
+            d = int(math.ceil(step)) + 1     # scan: a reach in whole cells
             lim2 = 4 * (step * step + _EPS)
             offs = [(di, dj) for dj in range(-d, d + 1) for di in range(-d, d + 1)
                     if (2 * di - fx) ** 2 + (2 * dj - fy) ** 2 <= lim2]
@@ -1026,7 +1027,7 @@ def _in_area(x2, y2, reach, away):
     if width is None:
         r = min(reach, lost.reach) + _EPS
         return (x2 - lost.x2) ** 2 + (y2 - lost.y2) ** 2 <= (2 * r) ** 2
-    h2 = 2 * (width / 2.0 + _EPS)
+    h2 = 2 * (width / 2.0 + _EPS)      # scan: half the area's width, doubled (a reach)
     return abs(x2 - lost.x2) <= h2 and abs(y2 - lost.y2) <= h2
 
 
@@ -1155,7 +1156,7 @@ def _robust_report(spec, net, nodes, pole, owner, added):
         else:
             apart = ", ".join(_at(nodes[i]) for i in sp.apart[:_SHOW]) + \
                 (f" ... {len(sp.apart) - _SHOW} more" if len(sp.apart) > _SHOW else "")
-            msg = (f"in the box of radius {_num(sp.r2 / 2)} round it, the poles at {apart} stand "
+            msg = (f"in the box of radius {_num(sp.r2 / 2)} round it, the poles at {apart} stand "  # scan: a radius
                    f"apart from the seed's network: a build growing out from it is dark there "
                    f"until poles further out are built")
             lines.append(f"{s}: {msg}")
@@ -1491,7 +1492,7 @@ def power_state(lay, cat, owner=None, roots=()):
         near = min(nodes, key=lambda n: (n.x2 - ex2) ** 2 + (n.y2 - ey2) ** 2, default=None)
         where = "the design has no pole" if near is None else (
             f"the nearest is {near.key} at {_at(near)}, "
-            f"{_num(round(math.hypot(near.x2 - ex2, near.y2 - ey2) / 2, 1))} tiles away")
+            f"{_num(round(math.hypot(near.x2 - ex2, near.y2 - ey2) / 2, 1))} tiles away")  # scan: a distance
         x, y = e.xy(node)
         dark.append((e, f"{e.name} at {x},{y} is in no pole's supply area ({where})"))
     return nodes, loads, dark, _groups(nodes)
@@ -1536,7 +1537,7 @@ def _why_not(ground, rect, s, pole, size, frame=None, sealed=False):
             return f"a free spot at {spot[0]},{spot[1]} powers it, but no {pole} was placed"
         count[why] = count.get(why, 0) + 1
         if why == "entity":
-            for t in ground.tiles(spot):
+            for t in ground.spot_cells(spot):
                 if t in ground.taken:
                     owner = ground.taken[t].rsplit("/", 1)[0]
                     if owner not in owners:

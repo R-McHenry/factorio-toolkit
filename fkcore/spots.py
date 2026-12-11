@@ -85,17 +85,24 @@ class Spots:
         self.deny = list(deny)
         self.supply = supply
 
-    def tiles(self, spot):
+    def box(self, spot):
+        """The box the footprint covers standing on ``spot``, its first and last cells."""
         i, j = spot
-        return [(i + dx, j + dy) for dy in range(self.ph) for dx in range(self.pw)]
+        return i, j, i + self.pw - 1, j + self.ph - 1
+
+    def spot_cells(self, spot):
+        """The footprint's cells standing on ``spot``, north to south, then west to east."""
+        return cells.box_cells(self.box(spot))
 
     def origin(self, spot):
         """The origin cell of the entity whose footprint starts at ``spot`` (SPEC G11)."""
-        return spot[0] + self.pw // 2, spot[1] + self.ph // 2
+        x0, y0, _x1, _y1 = cells.north_box((self.pw, self.ph))
+        return spot[0] - x0, spot[1] - y0
 
     def spot_of(self, cell):
         """The spot (first cell) of the entity whose origin is ``cell``: :meth:`origin` undone."""
-        return cell[0] - self.pw // 2, cell[1] - self.ph // 2
+        x0, y0, _x1, _y1 = cells.north_box((self.pw, self.ph))
+        return cell[0] + x0, cell[1] + y0
 
     def centre2(self, spot):
         """Twice the centre of the entity standing on ``spot`` (``cells.centre2``)."""
@@ -106,15 +113,15 @@ class Spots:
         pole."""
         if self.bounds is not None:
             b = self.bounds
-            if any(not cells.in_box(b, t) for t in self.tiles(spot)):
+            if any(not cells.in_box(b, t) for t in self.spot_cells(spot)):
                 return "frame"
-        for t in self.tiles(spot):
+        for t in self.spot_cells(spot):
             if t in self.taken:
                 return "entity"
-        for t in self.tiles(spot):
+        for t in self.spot_cells(spot):
             if t in self.keep_out:
                 return "keep_out"
-        for t in self.tiles(spot):
+        for t in self.spot_cells(spot):
             if t in self.placed:
                 return "pole"
         if self.deny:
@@ -145,17 +152,17 @@ class Spots:
         return True
 
     def place(self, spot):
-        self.placed.update(self.tiles(spot))
+        self.placed.update(self.spot_cells(spot))
 
     def lift(self, spot):
-        self.placed.difference_update(self.tiles(spot))
+        self.placed.difference_update(self.spot_cells(spot))
 
     def spots_reaching(self, box, s):
         """Every spot (free or not) from which a square of half-width ``s`` round the
         footprint's centre (a pole's supply area) overlaps ``box`` (first and last cells), north
         to south, then west to east."""
         x0, y0, x1, y1 = box
-        r = math.ceil(s)                         # the reach in whole cells, for the scan's edges
+        r = math.ceil(s)                         # scan: a reach in whole cells, the scan's edges
         out = []
         for j in range(y0 - r - self.ph, y1 + r + 2):
             for i in range(x0 - r - self.pw, x1 + r + 2):
