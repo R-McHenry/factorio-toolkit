@@ -57,18 +57,22 @@
     `test_compact`, `test_compiled`, `test_contract`, `test_design`, `test_examples_docs`,
     `test_fluid_route`, `test_route_orders`, `test_width2`). The golden is retaken; no layout
     differs. `spec_status`: 105 promises, 80 tested, 25 untested (G 20, D 2, R 1, T 1, N 1).
-  - Not done: the code's "end" renamed "connection"; `SPEC.md` wording for the decisions;
-    `read_design` picks the last route layout by file time; the compile store and
-    `out\avail.json` are read outside the route core; `agent\` and `kickoff\` still name
-    removed commands and options.
+  - The code's "end" (a connection) is `connection` in the script surface, check codes
+    (`unrated-connection`, `crowded-connections`) and corpus files
+    (`tools\corpus_connections.py` converts). The route step reads no file times; the compile
+    store and `out\avail.json` are its inputs (`routestep.read_inputs`).
+  - Not done: `SPEC.md` wording for the decisions. In `agent\fk.py`, `fk place` and
+    `fk report KIND` call the removed `fk step`, and a run's `fk apply` pastes with no diff
+    before it.
 - **Corpus (12-12).** Read on the full verdict, as a measure. Stored layouts: 27 of 32
   complete. Short: `bay-ldsbay` (one-lane plate nets ask 22.8/s of a 22.5/s lane),
   `bay-pubay`, `chain-puchain`, `mod-redmod` (the judge rates a long-handed inserter onto a
   belt at 2.88/s; the oracle measures 4.40 to 4.47/s; the factor is shared with the router),
   `mod-engmod` (1.80 of 1.82/s). `hourglass-32to16` and `hourglass-32to32` need 64/s and the
   router lays one trunk. `corpus\ROUNDS.json` has a round 5 (turbo). `mod-redmod`'s ask
-  changed, so its oracle record is stale. The rounds table in `corpus\BASELINE.md` predates
-  the two-lane judge fix.
+  changed, so its oracle record is stale. Routed fresh in rounds 1 to 5: 29 of 32 complete at some
+  round (`bay-purbay` and the two 64/s hourglasses are not); the table is in
+  `corpus\BASELINE.md`.
 - Notes on the run and play code (zone 3), its duplicates and what is removable:
   `C:\Users\Admin\zybo\factorio-design\assessment-20261210\RUN-PLAY-NOTES.md`.
 - **Step 2, the basis tightened (12-10).** `fkcore\transform.py` values are always in a node,

@@ -1,5 +1,50 @@
 # Router baseline (`tools/corpus.py baseline`)
 
+## 2026-12-12: the full verdict, a two-lane consumer judged across both lanes
+
+Main `bce4601c`. `python tools/corpus.py route all` (no oracle), rounds 1 to 5 of
+`corpus/ROUNDS.json`. 29 of 32 designs are complete at some round; the outer consumers are met
+at some round on 30. `-` is no round.
+
+| Entry | Complete at round | Outer consumers met at round | Route s, all rounds |
+|---|---|---|---|
+| balancer-4x4 | 1 | 1 | 0.1 |
+| balancer-4x4-rory | 1 | 1 | 0.0 |
+| bay-blubay | 3 | 1 | 103.8 |
+| bay-efbay | 3 | 1 | 33.9 |
+| bay-grnbay | 3 | 1 | 17.6 |
+| bay-ldsbay | 5 | 1 | 106.8 |
+| bay-pmbay | 2 | 1 | 37.4 |
+| bay-pubay | 3 | 1 | 80.3 |
+| bay-purbay | - | 1 | 35.2 |
+| bay-redbay | 3 | 1 | 12.0 |
+| bay-rfbay | 1 | 1 | 21.4 |
+| bay-yelbay | 1 | 1 | 2.9 |
+| chain-bluchain | 3 | 1 | 58.0 |
+| chain-grnchain | 3 | 1 | 9.8 |
+| chain-pmchain | 2 | 1 | 30.2 |
+| chain-puchain | 3 | 1 | 49.3 |
+| chain-purchain | 3 | 1 | 10.3 |
+| chain-redchain | 3 | 1 | 5.4 |
+| chain-rfchain | 1 | 1 | 16.3 |
+| chain-yelchain | 1 | 1 | 0.9 |
+| hourglass-16to16 | 3 | 3 | 0.9 |
+| hourglass-16to4 | 1 | 1 | 0.2 |
+| hourglass-24to24 | 5 | 5 | 4.5 |
+| hourglass-32to16 | - | - | 5.1 |
+| hourglass-32to32 | - | - | 4.5 |
+| hourglass-4to16 | 1 | 1 | 0.1 |
+| hourglass-8to8 | 1 | 1 | 0.1 |
+| hourglass-uneven | 1 | 1 | 0.1 |
+| hourglass-wall | 1 | 1 | 0.1 |
+| mod-engmod | 3 | 1 | 8.2 |
+| mod-redmod | 2 | 1 | 14.5 |
+| smelter-stack | 1 | 1 | 0.2 |
+
+Not complete at any round: `bay-purbay` (four furnace nets of its second copy are short at
+their drivers, 0.42 of 0.48/s and smaller; its stored layout judges complete),
+`hourglass-32to16` and `hourglass-32to32` (64/s asked of one trunk; 52/s carried).
+
 ## 2026-12-11: the full verdict
 
 Toolkit 5.2.1, router 5.2.1, main `14b1df1e`. `python tools/corpus.py route all` (no oracle):
