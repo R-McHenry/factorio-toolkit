@@ -91,7 +91,7 @@ class MixedPatchTest(unittest.TestCase):
         (check,) = checks
         self.assertEqual(check[:2], ("mixed-patch", "ore"))
         self.assertEqual(check[2],
-                         "4 of 8 drills' mining areas reach copper-ore (m4, m5, m6, m7) at 1,10 "
+                         "4 of 8 drills' mining areas reach copper-ore (m4, m5, m6, m7) origin 1,10 "
                          "rot 0, the spot where the fewest do; electric-mining-drill has no "
                          "resource filter slots in facts.json, so they are left out: 4 of 8 "
                          "drills placed")
@@ -132,7 +132,7 @@ class MixedPatchTest(unittest.TestCase):
         spot = placer.place_on_patch(make(8), CAT, IRON, frozenset(), set(), (0, 0, 60, 60), other)
         self.assertEqual([i for i, _r in spot.mixed], [4, 5, 6, 7])
         self.assertEqual({r for _i, r in spot.mixed}, {"copper-ore"})
-        self.assertGreaterEqual(spot.x, 13)
+        self.assertGreaterEqual(spot.box[0], 13)
         self.assertFalse(spot.clean)
         # without the other resource the same patch is clean wherever the row stands
         self.assertTrue(placer.place_on_patch(make(8), CAT, IRON, frozenset(), set(),
@@ -178,7 +178,7 @@ class CoverTest(unittest.TestCase):
                               {"iron-ore": IRON, "copper-ore": COPPER_WEST})
         k, spot = placer.cover(make, 1, 100, CAT, IRON, frozenset(), set(), box, other)
         self.assertEqual(k, 14)                                    # east of the streak, clean
-        self.assertTrue(spot.clean and spot.x >= 7, spot)
+        self.assertTrue(spot.clean and spot.box[0] >= 7, spot)
         other = placer.others("electric-mining-drill", "iron-ore",
                               {"iron-ore": IRON, "copper-ore": COPPER_SOUTH})
         k, spot = placer.cover(make, 1, 100, CAT, IRON, frozenset(), set(), box, other)
@@ -188,7 +188,7 @@ class CoverTest(unittest.TestCase):
         self.assertEqual(placer.cover(make, 3, 100, CAT, IRON, frozenset(), set(), box, other),
                          (0, None))                    # no clean spot for 3 or more drills
         k, spot = placer.cover(make, 1, 100, CAT, IRON, frozenset(), set(), box, other)
-        self.assertEqual((k, spot.size, spot.y), (2, (7, 3), 11))  # two, in the middle row
+        self.assertEqual((k, spot.size, spot.box[1]), (2, (7, 3), 11))  # two, in the middle row
         self.assertEqual(placer.cover(make, 30, 40, CAT, IRON, frozenset(), set(), box),
                          (0, None))                                # the low bound does not fit
 
@@ -294,7 +294,7 @@ class SizeFromPatchTest(unittest.TestCase):
         self.assertEqual(lines[0], "sized: ore n=20 (auto 4..30)")
         self.assertTrue(any("@patch(iron-ore): the iron-ore in the plot spans 30x7, long axis "
                             "E-W; 20 drills stand on it with their mining areas off other "
-                            "resources, the row E-W at 0,10 rot 0" in line for line in lines),
+                            "resources, the row E-W origin 0,10 rot 0" in line for line in lines),
                         lines)
         self.assertTrue(any("its patch: what the ore holds" in line for line in lines), lines)
         # the bounds still hold, and the streak keeps the drills off the copper
@@ -334,7 +334,7 @@ class SizeFromPatchTest(unittest.TestCase):
         self.assertIn("14 drills stand on it with their mining areas off other resources", sized)
         self.assertIn("on their ore by place (@patch): ore n=14 (what the patch holds)", sized)
         placed = self.read("place.txt")
-        self.assertIn("placed ore: @patch(iron-ore) at", placed)
+        self.assertIn("placed ore: @patch(iron-ore) origin", placed)
         self.assertIn("14/14 drills on iron-ore", placed)
         self.assertNotIn("mixed-patch", placed)
         lay = fkp.load(os.path.join(self.dir, "iron.fkp"))

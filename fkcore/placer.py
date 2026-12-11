@@ -1,7 +1,7 @@
 """fkcore.placer: the V1 placer's ``@patch`` hint (CORE-V1.md §9 Placer): a MinerRow on real ore.
 
 :func:`place_on_patch` picks a row's origin and rotation inside its factory's plot (the plot in
-the factory frame, ``FrameGround.box``) so that
+the factory frame, ``FrameGround.box``, its first and last cells) so that
 
 - **every drill stands on ore** of the row's resource: every tile under the drill's body holds it;
 - **no row entity is on blocked ground** (water, cliffs) or on a tile something placed already
@@ -13,12 +13,14 @@ the factory frame, ``FrameGround.box``) so that
   the other resource (``Spot.mixed`` names them), and the caller sets their resource filter or
   leaves them out (``expand._on_patch``);
 - among those spots, the drills' **mining areas** (their union: 5x5 per electric drill) hold the
-  most ore tiles, then the most ore, then the drill bodies the most ore; ties go north, then
-  west, then to the lower rotation. Every rotation is tried, so a row is laid along a patch's
-  long axis when that is where it fits.
+  most ore tiles, then the most ore, then the drill bodies the most ore; ties go to the row
+  whose box starts further north, then further west, then to the lower rotation. Every rotation
+  is tried, so a row is laid along a patch's long axis when that is where it fits.
 
-The candidates are the origins that put the first drill's first tile on ore, so the search is
-over the ore, not over the plot. Deterministic, pure, stdlib only. It never changes ``n``: when
+A spot is the row's placement as an ``fkp.Inst`` records one: its origin, the factory's cell the
+row's own cell (0, 0) stands on, and its turn about that cell (``Spot.transform``). The
+candidates are the origins that put the first drill's first cell on ore, so the search is over
+the ore, not over the plot. Deterministic, pure, stdlib only. It never changes ``n``: when
 no spot holds every drill, :func:`largest_fit` says how many drills of the same row would fit,
 and where, for the report. :func:`cover` (M2) is ``n=auto``'s count: the most drills of the row,
 within its bounds, with a clean spot on the patch.
@@ -39,7 +41,8 @@ from . import cells
 from . import facts as _facts
 from . import terrain as _terrain
 from .catalog import MINING_RADIUS
-from .compose import turn_cell, turn_piece
+from .compose import place_piece
+from .transform import Transform
 
 __all__ = ["Spot", "shape", "mining_area", "place_on_patch", "largest_fit", "cover", "others",
            "filter_slots", "OrePatch", "patches", "patch", "nearest_patch"]
@@ -51,6 +54,8 @@ _DY = (-1, 0, 1, 0)
 
 @dataclass
 class Spot:
+    """A row's place on the patch: ``(x, y)`` its origin, the factory's cell its own cell (0, 0)
+    stands on, and ``rot`` its quarter turns clockwise about that cell (SPEC G8, G9)."""
     x: int
     y: int
     rot: int
@@ -59,23 +64,31 @@ class Spot:
     under_amount: int
     reach: int               # ore tiles in the union of the drills' mining areas
     reach_amount: int
-    size: tuple              # the turned frame, (w, h)
+    size: tuple              # the turned frame, (w, h): its columns and rows in the factory
     mixed: tuple = ()        # (drill index, other resource) per drill whose mining area holds
                              # a tile of another resource (M1); () is a clean spot
+    box: tuple = ()          # the row's frame in the factory, its first and last cells
 
     @property
     def clean(self):
         return not self.mixed
 
+    def transform(self) -> Transform:
+        """The row's own cells -> the factory's: ``transform().cell(cx, cy)``."""
+        return Transform(self.x, self.y, self.rot)
+
 
 @dataclass
 class _Shape:
-    w: int
-    h: int
-    ents: frozenset          # every entity tile, relative to the origin
+    frame: tuple             # the turned frame, its first and last cells, relative to the origin
+    ents: frozenset          # every entity cell, relative to the origin
     bodies: list             # [frozenset] one per drill
     areas: list              # [frozenset] one per drill: its mining area
-    ends: frozenset          # the tiles the row's routes start or end on (outside its entities)
+    ends: frozenset          # the cells the row's routes start or end on (outside its entities)
+
+    @property
+    def size(self):
+        return cells.box_size(self.frame)
 
 
 @dataclass(frozen=True)
@@ -171,11 +184,13 @@ def mining_area(cat, name, cell, d=None):
 
 
 def shape(frag, cat, rot) -> _Shape:
-    """The fragment turned ``rot`` quarter turns (as ``expand`` turns it), relative to its origin."""
-    w, h = frag.size if rot % 2 == 0 else frag.size[::-1]
+    """The fragment turned ``rot`` quarter turns about its origin cell, which stays put (SPEC
+    G9): its cells relative to that origin."""
+    t = Transform(0, 0, rot)
+    frame = t.box((0, 0, frag.size[0] - 1, frag.size[1] - 1))
     ents, bodies, areas = set(), [], []
     for fe in frag.entities:
-        cell, d = turn_piece(cat, fe.name, fe.cell, fe.d, rot, frag.size)
+        cell, d = place_piece(cat, fe.name, fe.cell, fe.d, t)
         tiles = cat.cells(fe.name, cell, d)
         ents |= tiles
         if cat.kind(fe.name) == "mining-drill":
@@ -186,11 +201,11 @@ def shape(frag, cat, rot) -> _Shape:
         for ax, ay, ad in role.attach:
             if ad is None:
                 continue
-            tx, ty = turn_cell(ax, ay, rot, frag.size)
-            k = _H[cells.turn_dir(ad, rot)]
+            tx, ty = t.cell(ax, ay)
+            k = _H[t.dir(ad)]
             sign = 1 if role.side == "out" else -1
             ends.add((tx + sign * _DX[k], ty + sign * _DY[k]))
-    return _Shape(w, h, frozenset(ents), bodies, areas, frozenset(ends - ents))
+    return _Shape(frame, frozenset(ents), bodies, areas, frozenset(ends - ents))
 
 
 def others(drill, resource, ore):
@@ -248,16 +263,19 @@ def place_on_patch(frag, cat, ore, blocked, taken, box, other=None):
             spot = _judge(sh, ox, oy, rot, ore, blocked, taken, (bx0, by0, bx1, by1), other)
             if spot is None:
                 continue
-            key = (-len(spot.mixed), spot.reach, spot.reach_amount, spot.under_amount, -oy, -ox,
-                   -rot)
+            key = (-len(spot.mixed), spot.reach, spot.reach_amount, spot.under_amount,
+                   -spot.box[1], -spot.box[0], -rot)
             if best_key is None or key > best_key:
                 best, best_key = spot, key
     return best
 
 
 def _judge(sh, ox, oy, rot, ore, blocked, taken, box, other=None):
+    """The Spot of the row ``sh`` with its origin on (ox, oy), or None where it cannot stand."""
     bx0, by0, bx1, by1 = box
-    if not (bx0 <= ox and by0 <= oy and ox + sh.w - 1 <= bx1 and oy + sh.h - 1 <= by1):
+    fx0, fy0, fx1, fy1 = sh.frame
+    fx0, fy0, fx1, fy1 = ox + fx0, oy + fy0, ox + fx1, oy + fy1
+    if not (bx0 <= fx0 and by0 <= fy0 and fx1 <= bx1 and fy1 <= by1):
         return None
     under = amount = 0
     for body in sh.bodies:
@@ -275,8 +293,8 @@ def _judge(sh, ox, oy, rot, ore, blocked, taken, box, other=None):
         t = (ox + i, oy + j)
         if t in blocked or t in taken or not cells.in_box(box, t):
             return None
-    for j in range(oy, oy + sh.h):
-        for i in range(ox, ox + sh.w):
+    for j in range(fy0, fy1 + 1):
+        for i in range(fx0, fx1 + 1):
             if (i, j) in taken:
                 return None
     reach, mixed = set(), []
@@ -288,8 +306,8 @@ def _judge(sh, ox, oy, rot, ore, blocked, taken, box, other=None):
             if touched:
                 mixed.append((k, "+".join(touched)))
     held = [ore[t] for t in reach if t in ore]
-    return Spot(ox, oy, rot, len(sh.bodies), under, amount, len(held), sum(held), (sh.w, sh.h),
-                tuple(mixed))
+    return Spot(ox, oy, rot, len(sh.bodies), under, amount, len(held), sum(held), sh.size,
+                tuple(mixed), (fx0, fy0, fx1, fy1))
 
 
 def largest_fit(make, n, cat, ore, blocked, taken, box, other=None):

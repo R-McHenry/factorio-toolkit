@@ -58,7 +58,7 @@ class NauvisTerrainTest(unittest.TestCase):
         self.assertTrue(all(all(tile in ore for tile in e.tiles) for e in drills))
         self.assertIn("6/6 drills with ore under every tile, 54 ore tiles under them (289.3k)",
                       self.read("floorplan.txt"))
-        self.assertIn("placed ore: @patch(iron-ore) at 13,13 rot 0", self.read("place.txt"))
+        self.assertIn("placed ore: @patch(iron-ore) origin 13,13 rot 0", self.read("place.txt"))
 
     def test_nets_connect_and_each_factory_is_one_grid(self):
         for factory in ("iron", "gears"):

@@ -226,7 +226,7 @@ sized: ore n=14 (auto 4..30)
 
   row                  kind           n seed   bounds  serves
   ore                  MinerRow      14   14    4..30  its patch: what the ore holds (below)
-                       @patch(iron-ore): the iron-ore in the plot spans 30x7, long axis E-W; 14 drills stand on it with their mining areas off other resources, the row E-W at 7,10 rot 0, 161 ore tiles in reach (80.5k)
+                       @patch(iron-ore): the iron-ore in the plot spans 30x7, long axis E-W; 14 drills stand on it with their mining areas off other resources, the row E-W origin 7,10 rot 0, 161 ore tiles in reach (80.5k)
 
   on their ore by place (@patch): ore n=14 (what the patch holds); place says when that many drills don't fit
 ```
@@ -234,18 +234,18 @@ sized: ore n=14 (auto 4..30)
 `out\place.txt`:
 
 ```
-  placed ore: @patch(iron-ore) at 7,10 rot 0, the row runs E-W (the iron-ore in the plot spans 30x7, long axis E-W): 14/14 drills on iron-ore, 126 ore tiles under them (63.0k), 161 in their mining areas (80.5k)
+  placed ore: @patch(iron-ore) origin 7,10 rot 0, the row runs E-W (the iron-ore in the plot spans 30x7, long axis E-W): 14/14 drills on iron-ore, 126 ore tiles under them (63.0k), 161 in their mining areas (80.5k)
 ```
 
 `mixed-patch.fk` is the same row written `n=8`, on the strip with copper under its whole south
 edge. `out\place.txt` and the check line:
 
 ```
-  placed ore: @patch(iron-ore) at 1,10 rot 0, the row runs E-W (the iron-ore in the plot spans 30x7, long axis E-W): 8/8 drills on iron-ore, 72 ore tiles under them (36.0k), 98 in their mining areas (49.0k); 4 left out (mixed-patch)
+  placed ore: @patch(iron-ore) origin 1,10 rot 0, the row runs E-W (the iron-ore in the plot spans 30x7, long axis E-W): 8/8 drills on iron-ore, 72 ore tiles under them (36.0k), 98 in their mining areas (49.0k); 4 left out (mixed-patch)
 ```
 
 ```
-mixed-patch mixed-patch ore: 4 of 8 drills' mining areas reach copper-ore (m4, m5, m6, m7) at 1,10 rot 0, the spot where the fewest do; electric-mining-drill has no resource filter slots in facts.json, so they are left out: 4 of 8 drills placed
+mixed-patch mixed-patch ore: 4 of 8 drills' mining areas reach copper-ore (m4, m5, m6, m7) origin 1,10 rot 0, the spot where the fewest do; electric-mining-drill has no resource filter slots in facts.json, so they are left out: 4 of 8 drills placed
 ```
 
 **The idea.** A drill mines every resource under its 5x5 mining area, so a drill over iron and

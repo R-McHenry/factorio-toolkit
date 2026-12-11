@@ -62,7 +62,7 @@ class PlacerTest(unittest.TestCase):
         self.assertFalse(used & water)
         self.assertEqual(fkp.invariants(lay, CAT), [])
         (line,) = log
-        self.assertRegex(line, r"^ore: @patch\(iron-ore\) at \d+,\d+ rot \d, the row runs (E-W|N-S) "
+        self.assertRegex(line, r"^ore: @patch\(iron-ore\) origin \d+,\d+ rot \d, the row runs (E-W|N-S) "
                                r"\(the iron-ore in the plot spans 20x14, long axis E-W\): 4/4 "
                                r"drills on iron-ore, 36 ore tiles under them \(36\.0k\)")
 
@@ -110,7 +110,7 @@ class PlacerTest(unittest.TestCase):
         ore.update({(x, y): 100 for x in range(28, 40) for y in range(20, 33)})  # a wide field
         frag = fragment("MinerRow", {"n": 4, "resource": "iron-ore"}, [], [["iron-ore"]])
         spot = placer.place_on_patch(frag, CAT, ore, frozenset(), set(), (0, 0, 59, 59))
-        self.assertTrue(28 <= spot.x and 20 <= spot.y, spot)
+        self.assertTrue(28 <= spot.box[0] and 20 <= spot.box[1], spot)
         self.assertEqual((spot.drills, spot.under), (4, 36))
         self.assertGreater(spot.reach, 42)
 

@@ -1209,8 +1209,7 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
             log.append(line)
         if checks is not None and more.get("check"):
             checks.append(more["check"])
-        for e in _put(lay, path, flat.insts[path], frag, binding,
-                      corner_transform(at, frag.size), notes, cat,
+        for e in _put(lay, path, flat.insts[path], frag, binding, at, notes, cat,
                       skip=more.get("skip", ()), extra=more.get("attrs")):
             xmax, ymax = _grow(cat, lay, e, xmax, ymax)
     # 2.0.41 (PLAN-GLOBAL phase A): every port's tile, chosen facing its partner where neither a
@@ -1300,8 +1299,9 @@ def _row_maker(flat, inst, frag):
 
 
 def _on_patch(flat, lay, path, cat, ground):
-    """(at, report line, fragment, binding, more) for a ``@patch`` row; at is None when it can't
-    be placed, and the line says why (and how many drills would fit: n is never changed).
+    """(at, report line, fragment, binding, more) for a ``@patch`` row; at (a ``Transform``, the
+    row's placement: ``placer.Spot.transform``) is None when it can't be placed, and the line
+    says why (and how many drills would fit: n is never changed).
     ``more`` (PLAN-ORGANIC M1, a mixed patch with no clean spot): ``skip``, the drills left out
     (their mining area reaches another resource and the drill has no resource filter);
     ``attrs``, {local: {resource_filter}} for a drill that has one; ``check``, the
@@ -1336,10 +1336,10 @@ def _on_patch(flat, lay, path, cat, ground):
                                     taken, ground.box, other)
         line = (f"{path}: @patch({res}): no spot in {where} puts all {n} drills on {res} with "
                 f"no row entity on blocked or taken ground ({span}); "
-                + (f"n={k} would fit, at {alt.x},{alt.y} rot {alt.rot}; n stays {n}" if k
+                + (f"n={k} would fit, origin {alt.x},{alt.y} rot {alt.rot}; n stays {n}" if k
                    else "not even one drill fits"))
         return None, line, None, None, {}
-    line = (f"{path}: @patch({res}) at {spot.x},{spot.y} rot {spot.rot}, the row runs "
+    line = (f"{path}: @patch({res}) origin {spot.x},{spot.y} rot {spot.rot}, the row runs "
             f"{'E-W' if spot.rot % 2 == 0 else 'N-S'} ({span}): {spot.drills}/{n} drills on "
             f"{res}, {spot.under} ore tiles under them ({fmt_amount(spot.under_amount)}), "
             f"{spot.reach} in their mining areas ({fmt_amount(spot.reach_amount)})")
@@ -1350,7 +1350,7 @@ def _on_patch(flat, lay, path, cat, ground):
         hit = sorted({r for _i, r in spot.mixed})
         slots = placer.filter_slots(drill)
         head = (f"{len(touched)} of {n} drills' mining areas reach {', '.join(hit)} "
-                f"({', '.join(touched)}) at {spot.x},{spot.y} rot {spot.rot}, the spot where the "
+                f"({', '.join(touched)}) origin {spot.x},{spot.y} rot {spot.rot}, the spot where the "
                 "fewest do; ")
         if slots:
             more["attrs"] = {loc: {"resource_filter": res} for loc in touched}
@@ -1363,7 +1363,7 @@ def _on_patch(flat, lay, path, cat, ground):
                     f"out: {n - len(touched)} of {n} drills placed")
             line += f"; {len(touched)} left out (mixed-patch)"
         more["check"] = ("mixed-patch", path, head + tail)
-    return (spot.x, spot.y, spot.rot), line, frag, binding, more
+    return spot.transform(), line, frag, binding, more
 
 
 def patch_cover(flat, path, cat, ground, lo, hi):
@@ -1403,7 +1403,7 @@ def patch_cover(flat, path, cat, ground, lo, hi):
                          f"on {res} and no mining area on another resource ({span}); n sized by "
                          "rates")
     text = (f"@patch({res}): {span}; {k} drills stand on it with their mining areas off other "
-            f"resources, the row {'E-W' if spot.rot % 2 == 0 else 'N-S'} at {spot.x},{spot.y} "
+            f"resources, the row {'E-W' if spot.rot % 2 == 0 else 'N-S'} origin {spot.x},{spot.y} "
             f"rot {spot.rot}, {spot.reach} ore tiles in reach ({fmt_amount(spot.reach_amount)})")
     return k, spot, text
 

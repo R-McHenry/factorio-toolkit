@@ -103,14 +103,14 @@ class TerrainFlowTest(unittest.TestCase):
         self.assertTrue(any(a[1] == "in" and b[1] == "out" and a[0] < 60 and b[0] > 62
                             for a, b in zip(ugs, ugs[1:])), ugs)
         self.assertIn("1 wire component", self.read("cover_power.txt"))
-        self.assertIn("placed ore: @patch(iron-ore) at", self.read("place.txt"))
+        self.assertIn("placed ore: @patch(iron-ore) origin", self.read("place.txt"))
         self.assertIn("4/4 drills on iron-ore", self.read("place.txt"))
         floor = self.read("floorplan.txt")
         self.assertIn("terrain: 0 of", floor)
         self.assertIn("4/4 drills with ore under every tile, 36 ore tiles under them (36.0k)", floor)
         terr = self.read("read_terrain.txt")
         self.assertIn("blocked 646 tiles: water 540, cliffs 13 (106 tiles), other 0", terr)
-        self.assertIn("plot iron at 0,0 90x70: 540 water; 104 cliff; 0 other blocked tiles; "
+        self.assertIn("plot iron origin 0,0 rot 0 size 90x70: 540 water; 104 cliff; 0 other blocked tiles; "
                       "iron-ore #1", terr)
         self.assertIn("2 trees, 0 rocks", terr)
 
