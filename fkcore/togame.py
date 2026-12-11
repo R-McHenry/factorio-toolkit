@@ -347,7 +347,19 @@ def _words(**options):
     return out
 
 
-def run(what, layout, *, script=None, extra=None, frm=None, to=None, **how):
+def checked(layout, *, confirm=False, over_foreign=False, hold=False, yes=False, area=None,
+            plot=None, **how):
+    """``fk apply LAYOUT --diff-first``: the diff, the live stock and the paste of what is stale
+    (``DEFAULT_GAME``), on one read of the game. A hand edit the diff lists holds the paste
+    (``by-hand``) unless ``yes``. -> (exit code, Game). ``how``: ``lines``'s."""
+    both = _words(confirm=confirm, over_foreign=over_foreign, area=area, plot=plot)
+    extra = ["diff " + " ".join(both + (["--yes"] if yes else [])),
+             "apply " + " ".join(both + (["--hold"] if hold else []))]
+    todo = fkb.with_options(fkb.parse("\n".join(DEFAULT_GAME) + "\n", "apply"), extra)
+    return lines(layout, todo, stop_on=("by-hand",), **how)
+
+
+def run(what, layout, *, script=None, extra=None, frm=None, to=None, diff_first=False, **how):
     """The command ``fk diff`` (``what`` = "diff") or ``fk apply`` on ``LAYOUT``. With
     ``script`` (a ``.fkb``, by path or by name in the game folder) the script's own game lines
     run, with their options and its ``stop_on``: for ``diff`` its diff and live stock lines, for
@@ -356,8 +368,12 @@ def run(what, layout, *, script=None, extra=None, frm=None, to=None, **how):
     script's diff and apply lines. ``frm``, ``to``: only the game lines between those steps of
     the script. Without ``script``, ``how`` is ``diff``'s or ``apply``'s.
     -> (exit code, Game): the Game's ``found``, ``last_diff`` and ``last_plan`` are the
-    result; ``link_error`` says why no game was read."""
+    result; ``link_error`` says why no game was read. ``diff_first`` (apply, no ``script``):
+    ``checked``."""
     if script is None:
+        if what == "apply" and diff_first:
+            how.pop("stock", None)
+            return checked(layout, **how)
         if what == "diff":
             how.pop("hold", None)
         else:

@@ -62,9 +62,9 @@
     (`tools\corpus_connections.py` converts). The route step reads no file times; the compile
     store and `out\avail.json` are its inputs (`routestep.read_inputs`).
   - `SPEC.md` carries the decisions' wording: N3, J3, J5, J6, S5, B6, B18, C1, C4.
-  - Not done: in `agent\fk.py`, `fk place` and
-    `fk report KIND` call the removed `fk step`, and a run's `fk apply` pastes with no diff
-    before it.
+  - The run wrapper (`agent\fk.py`): `fk place` and `fk report KIND` are gone (`fk build`
+    resumes and writes every report). `fk apply` is the diff, the live stock, then the paste
+    of what is stale, held by a hand edit (`fkcore apply . --diff-first`, `togame.checked`).
 - **Corpus (12-12).** Read on the full verdict, as a measure. Stored layouts: 27 of 32
   complete. Short: `bay-ldsbay` (one-lane plate nets ask 22.8/s of a 22.5/s lane),
   `bay-pubay`, `chain-puchain`, `mod-redmod` (the judge rates a long-handed inserter onto a

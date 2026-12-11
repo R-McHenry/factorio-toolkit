@@ -2765,7 +2765,7 @@ def _to_game(a, cat):
         a.cmd, layout, script=a.script, extra=a.extra, frm=a.frm, to=a.to, cat=cat,
         confirm=a.confirm, over_foreign=a.over_foreign, area=a.area, plot=a.plot,
         yes=getattr(a, "yes", False), hold=getattr(a, "hold", False),
-        stock=getattr(a, "stock", False),
+        stock=getattr(a, "stock", False), diff_first=getattr(a, "diff_first", False),
         echo=lambda line: print(line, file=sys.stderr if line.startswith("error: ") else None))
     if game is not None and game.link_error and not a.script:
         return 2                               # nothing was read or written: no game
@@ -2954,8 +2954,11 @@ def main(argv=None):
     apl.add_argument("--confirm", action="store_true")
     apl.add_argument("--over-foreign", action="store_true")
     apl.add_argument("--hold", action="store_true")
-    apl.add_argument("--yes", action="store_true", help="--script: the OK to paste over the hand "
-                    "edits the diff lists")
+    apl.add_argument("--yes", action="store_true", help="--script, --diff-first: the OK to paste "
+                    "over the hand edits the diff lists")
+    apl.add_argument("--diff-first", action="store_true",
+                    help="the diff, the live stock, then the paste of what is stale; a hand "
+                         "edit the diff lists holds the paste (by-hand) unless --yes")
     tp = sub.add_parser("to-python", help="a .fkb build script written out as a Python "
                                            "build script (fkcore.script)")
     tp.add_argument("script", help="the .fkb")

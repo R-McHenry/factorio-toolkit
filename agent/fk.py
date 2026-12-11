@@ -18,8 +18,9 @@ toolkit (also pinned: files a running session uses never change under it). Each 
    game's new alerts and reminders.
 
 ``fk build`` is the build here (``fkcore build``): it writes the layout and pastes nothing.
-``fk apply`` pastes the written layout on the host (``fkcore apply .``, with ``--script`` the
-script's diff, live stock and apply lines in its order). ``fk build --stop`` asks the build to
+``fk apply`` pastes the written layout on the host: the diff, the live stock, then the paste of
+what is stale, held by a hand edit the diff lists (``fkcore apply . --diff-first``; with
+``--script`` the script's own diff, live stock and apply lines in its order). ``fk build --stop`` asks the build to
 stop. One build at a time in a run (a lead player's workers may build at once, and two builds
 would write over each other's design): a second ``fk build`` waits for the first. Stdlib only. ``FK_RUN`` names the run
 folder (default: the folder above this file's).
@@ -64,8 +65,6 @@ LOCAL = {"rates", "plan", "check", "explain", "unfold", "dnp", "render", "layout
 #: 3.0: the design database's net files (game/out/design), read and written here, during a
 #: build too
 DESIGN = {"status", "hold", "unhold", "unroute", "seed"}
-#: one build step alone (``fk place``, ``fk report KIND``): fkcore has no such command now
-STEP_CMDS = {"place", "report"}
 #: commands that need the game: they run on the host, with the link on
 HOST = {"chat", "say", "poll", "ack", "alerts", "stats", "chart", "stock", "capital",
         "read-terrain", "measure", "adopt", "sense", "research", "tech", "recipes", "lua", "fresh",
@@ -752,16 +751,6 @@ def main(argv):
         push(cfg)
         footer(cfg)
         return code
-    if cmd in STEP_CMDS:
-        # one step of the build script alone: fkcore has no such command (fk build runs the
-        # whole script, taking the unchanged steps from the saved ones)
-        step = {"report": "report_" + (rest[0] if rest else "checks")}.get(cmd, cmd)
-        args = rest[1:] if cmd == "report" else rest
-        with _build_lock():
-            code = local(cfg, ["step", _script(), step] + args)
-        push(cfg)
-        footer(cfg)
-        return code
     if cmd == "compile":
         # a sealed module's insides routed alone and stored (route --compile); the next build
         # lays them
@@ -827,12 +816,13 @@ def main(argv):
     if cmd == "apply":
         # the paste, on the host, of the layout the last build wrote: the script's game lines
         # (diff, live stock and apply, with its options and its stop_on) where it lists them,
-        # else the layout pasted as it is. It waits for a running build, so it never pastes a
+        # else the diff, the live stock and the paste of what is stale, held by a hand edit
+        # (--yes pastes over them). It waits for a running build, so it never pastes a
         # layout half written
         with _build_lock():
             push(cfg)
             script = _script()
-            how = ["--script", script] if _has_game_lines(script) else []
+            how = ["--script", script] if _has_game_lines(script) else ["--diff-first"]
             code = remote(cfg, ["apply", "."] + how + rest)
             pull(cfg)
         return code

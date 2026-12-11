@@ -232,6 +232,27 @@ class WrittenLayoutTest(unittest.TestCase):
                                     cat=CAT, link=r, echo=lambda s: None)
         self.assertEqual((code, len(rec.calls)), (0, 1))
 
+    def test_diff_first_holds_the_paste_on_a_hand_edit_and_pastes_what_is_stale(self):
+        rec, r = Recorder(), FakeGame()
+        a, b = empty_world()
+        said = []
+        with a, b, mock.patch.object(applymod, "apply", rec):
+            code, _ctx = togame.run("apply", self.root, diff_first=True, cat=CAT, link=r,
+                                    echo=said.append)
+        self.assertEqual(code, 0)
+        self.assertEqual([s.split()[1] for s in said if s.startswith("[game]")],
+                         ["diff", "report_bom", "apply"])
+        self.assertEqual(len(rec.calls), 1)
+        for yes, want in ((False, (1, 0)), (True, (0, 1))):
+            rec, said = Recorder(), []
+            a, b = empty_world()
+            with a, b, mock.patch.object(applymod, "apply", rec), \
+                    mock.patch.object(sense, "hand_edits",
+                                      lambda rep, held=(): ["Rory placed a pump"]):
+                code, _ctx = togame.run("apply", self.root, diff_first=True, yes=yes, cat=CAT,
+                                        link=r, echo=said.append)
+            self.assertEqual((code, len(rec.calls)), want)
+
     def test_fk_apply_with_the_script_pastes_what_the_build_wrote(self):
         root, fkb = game(self)
         rec, r = Recorder(), FakeGame()
@@ -395,7 +416,7 @@ class AgentTest(unittest.TestCase):
 
     def test_fk_apply_is_the_paste(self):
         """``fk apply`` pastes the layout the last build wrote: through the script's game lines
-        and stop_on where it lists them, else as it is."""
+        and stop_on where it lists them, else the diff first and what is stale."""
         fkb = os.path.join(self.root, "nauvis.build.fkb")
         with open(fkb, encoding="utf-8") as fh:
             text = fh.read()
@@ -410,8 +431,15 @@ class AgentTest(unittest.TestCase):
         with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
         self.assertEqual(self.apply(["--area", "0,0,9,9"]), 0)
-        self.assertEqual(self.calls, ["push", ("host", ["apply", ".", "--area", "0,0,9,9"]),
-                                      "pull"])
+        self.assertEqual(self.calls, ["push", ("host", ["apply", ".", "--diff-first", "--area",
+                                                         "0,0,9,9"]), "pull"])
+
+    def test_fk_place_and_fk_report_are_not_commands(self):
+        for cmd in (["place"], ["report", "checks"]):
+            with mock.patch.object(self.fk, "_config", lambda: {"host": "local"}), \
+                    contextlib.redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(self.fk.main(cmd), 2)
+            self.assertIn("unknown command", err.getvalue())
 
     def test_fk_route_and_compile_are_builds(self):
         """``fk route NET`` and ``fk compile MODULE`` are builds with the route step's words."""
