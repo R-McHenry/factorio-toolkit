@@ -666,10 +666,15 @@ _MODULE_INVENTORY = {"assembling-machine": 4, "furnace": 4, "mining-drill": 2, "
 def _module_fields(m, cat):
     """``modules=`` (``templates.with_modules``) as the paste's item requests: robots bring the
     modules and put them in the machine's slots (Codex's lab run, 2026-10-28)."""
-    mods = m.extra.get("modules")
+    return module_fields(m.prototype, m.extra.get("modules"), cat)
+
+
+def module_fields(prototype, mods, cat):
+    """The paste's item requests that put ``mods`` ([module, ...], slot by slot) into an entity
+    of ``prototype``; {} for none."""
     if not mods:
         return {}
-    inv = _MODULE_INVENTORY.get(cat.kind(m.prototype), 4)
+    inv = _MODULE_INVENTORY.get(cat.kind(prototype), 4)
     per = {}
     for slot, name in enumerate(mods):
         per.setdefault(name, []).append({"inventory": inv, "stack": slot, "count": 1})

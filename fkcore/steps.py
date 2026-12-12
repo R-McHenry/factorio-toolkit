@@ -63,7 +63,7 @@ __all__ = ["StepError", "Module", "modules_of", "Netlist", "Sized", "AskRow", "A
            "Checked", "Written", "elaborate",
            "size", "asks", "need_of", "judge", "Judged", "JudgeRow", "JudgeNet", "Verdict",
            "JUDGE_CLASSES", "place", "route", "route_unit", "route_net", "hands", "tier",
-           "cover_power", "cover_robots",
+           "cover_power", "cover_robots", "cover_beacons",
            "floorplan", "checks", "write_layout", "STEPS"]
 
 #: the steps of this module, in the order a default build runs them
@@ -3346,6 +3346,48 @@ def _gates(flat, lay, cat, keep_out):
         return None
     probe, _lines, _checks = circuits.lay(flat, lay, cat, keep_out=keep_out)
     return {k for k, e in probe.entities.items() if e.attrs.get("logistic")}
+
+
+def cover_beacons(layouts, flats, cat, *, beacon="beacon", blocked=None) -> Laid:
+    """Beacons for each factory by ``beacons.cover`` (SPEC part 16): every built machine whose
+    source asks for beacons (``beacons=N``, ``beacon=MODULE``: ``beacons.wants``, the counts the
+    rate model takes) is put in the effect area of that many. Laid again each build from the
+    layout alone (Q3): the cover's own ``beacons/beacon<k>`` are taken out first. The design's
+    placed beacons count. No connection rule (Q8). Run it after ``place`` and before ``route``:
+    beacons take cells the routes then go round.
+
+    ``beacon``: the prototype laid. ``blocked``: as for ``cover_power``.
+
+    Findings (Q10): ``beacons-short`` for a machine left short of its count."""
+    from . import beacons
+    if not cat.has_entity(beacon) or cat.kind(beacon) != "beacon":
+        raise StepError(f"cover beacons --beacon {beacon}: not a beacon")
+    blocked = {} if blocked is None else blocked
+    out, lines, checks = dict(layouts), [], []
+    for factory, lay in list(layouts.items()):
+        mine = [k for k, e in lay.entities.items()
+                if e.owner == "beacons" and re.fullmatch(r"beacon\d+", k[len("beacons/"):])]
+        lay = lay.with_([], without=mine)
+        flat = flats.get(factory)
+        want = {k: v for k, v in (beacons.wants(flat) if flat is not None else {}).items()
+                if k in lay.entities and not lay.entities[k].attrs.get("dnp")}
+        if not want:
+            if not any(e.owner == "beacons" for e in lay.entities.values()):
+                lay.covers.pop("beacons", None)
+            out[factory] = lay
+            continue
+        got = beacons.cover(lay, cat, wants=want, kinds=(beacon,),
+                            keep_out=blocked.get(factory, frozenset()))
+        new = lay.with_(got)
+        if not any(e.owner == "beacons" for e in new.entities.values()):
+            new.covers.pop("beacons", None)
+        out[factory] = new
+        n = got.counts
+        lines.append(f"{factory}: cover beacons: {len(got.new)} beacons laid; {n['served']}/"
+                     f"{n['machines']} machines reach their count")
+        checks += [Check("beacons-short", f"{factory} {key}", why) for key, why in got.missed]
+        checks += _invariant_checks(factory, fkp.invariants(new, cat))
+    return Laid(out, lines, checks)
 
 
 def cover_robots(layouts, flats, cat, *, mode=None, roboport="roboport", surface=None, infra=(),

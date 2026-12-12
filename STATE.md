@@ -6,10 +6,14 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.8.0** (tag `v5.8.0`, 12-12; `docs\RELEASE-5.8.0.md`): `cover power`
-  lays its poles from the layout alone (no pin, `--fresh` gone); a fix to 5.7.0's robots cover
-  record. Not yet built from SPEC part 16: a cover returned as its own layout for the script to
-  paste (Q1, Q2), `cover beacons`, and the cover checks on a layout as it stands (Q11).
+- **The last release is 5.9.0** (tag `v5.9.0`, 12-12; `docs\RELEASE-5.9.0.md`): `cover beacons`
+  lays beacons for the machines whose source says `beacons=N` (`fkcore\beacons.py`). The tag
+  also holds another session's unfinished `route.py` idle-port key, which 68e683c7 takes back
+  out of main. Not yet
+  built from SPEC part 16: a cover returned as its own layout for the script to paste (Q1, Q2),
+  and the cover checks on a layout as it stands (Q11).
+- **5.8.0** (tag `v5.8.0`, 12-12; `docs\RELEASE-5.8.0.md`): `cover power` lays its poles from
+  the layout alone (no pin, `--fresh` gone); a fix to 5.7.0's robots cover record.
 - **5.7.0** (tag `v5.7.0`, 12-12; `docs\RELEASE-5.7.0.md`): SPEC part 16 (covers) is new and
   its robot half is built: `cover robots logistic|build` (the mode is required), laid from the
   layout alone (no pin), joined into one logistic network (squares that touch),
