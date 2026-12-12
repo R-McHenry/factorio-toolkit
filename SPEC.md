@@ -39,6 +39,8 @@ and the corpus. It does not yet cover power, robots, circuits, templates, placem
 - **Layout**: the build's output, a `.fkp` file listing every entity.
 - **Judge**: the one piece of the toolkit that says what a route connects and carries.
 - **Oracle**: a private game the toolkit starts to test a layout and then destroys.
+- **Lua mode**: the oracle run on a design with no routes, its nets carried by a toolkit
+  script.
 - **Viewer**: a private game the toolkit starts to draw layouts. It shows no window and talks
   to no account or outside service.
 - **Corpus**: the set of designs the router must be able to route.
@@ -328,6 +330,14 @@ Rails are not covered.
   version give the same result.
 - **O5.** An oracle measurement has the same shape as the judge's table: asked against got,
   for each connection.
+- **O6.** In Lua mode the design's machines, chests, modules and beacons stand in the oracle
+  with no belt, pipe or inserter between them. A toolkit script moves each net's items from its
+  drivers to its consumers. Nothing limits a move except the room the consumer has. Supply and
+  sinks are set as in O2.
+- **O7.** A Lua-mode measurement is the design's own figure: what each consumer takes and
+  each recipe makes when every route carries all that is asked of it. It has O5's shape. It
+  says nothing about any route. A connection the script cannot move items for is listed in the
+  result.
 
 ## 11. Default policies
 
@@ -344,16 +354,21 @@ Rails are not covered.
 
 ## 12. The corpus
 
-- **C1.** The corpus is a measure of the router: how many of its designs route complete, as
-  the judge grades them, and at which round.
+- **C1.** The corpus is a measure of the router. It gives two results for each design: whether
+  it routes complete, as the judge grades it, and at which round; and, for each consumer, what
+  the routed layout carries in the oracle as a share of the design's own figure in Lua mode.
+  The share is the route's result with the design's capacity taken out.
 - **C2.** A design is admitted when its layout is built in the oracle's bare world, every
-  consumer measures its ask within the oracle tolerance, and every intermittent connection is
-  joined. An entry is the design and its layout. Reach modes, including balance, are checked by
-  the judge's connection test and are not measured in the oracle.
+  consumer measures within the oracle tolerance of the design's own figure in Lua mode, and
+  every intermittent connection is joined. An entry is the design and its layout. Reach
+  modes, including balance, are checked by the judge's connection test and are not measured
+  in the oracle.
 - **C3.** The supported game is Factorio 2.1. The corpus is measured again when that version
   changes.
 - **C4.** A corpus design, its asks or its rounds change only for a reason from the design,
-  written in the entry.
+  written in the entry. A design that does not make an ask in Lua mode is short by design: its
+  design or its ask is corrected, with that measurement as the reason, before any route is
+  graded against it.
 - **C5.** The judge is accurate when its figure is within the judge tolerance of the oracle's,
   above or below. A larger gap is a fault in the judge or the lane physics, not in the design.
 - **C6.** The corpus is routed in a few rounds of increasing effort. A design passes at the

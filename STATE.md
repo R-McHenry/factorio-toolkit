@@ -171,6 +171,11 @@
   - `test_build_speed_2126`: `_ladder`;
   - `test_circuit_poles_order` and `test_wire_ports` do not import;
   - `tools\router_test_times.json` lists the deleted `test_route_ground`.
+- **Lua mode in the spec (12-11).** SPEC O6, O7 and the term; C1 gives each consumer's
+  routed figure as a share of the design's Lua-mode figure; C2 admits against that figure; C4
+  corrects a design that does not make its ask there. Not in the code yet: `fkcore\oraclelua.py`
+  and `tools\corpus.py lua` are uncommitted work in this folder; `corpus.py admit` and
+  `route --oracle` still compare against the ask, and no corpus entry holds a Lua-mode figure.
 - **A lane pair built over its kept layout (12-11).** The lane search's stub (the empty belt
   behind a join that makes it a side-load) is keyed `~NET/z<k>`, so a growth keeps it. Keyed
   as a plain belt it was taken up on the second build as serving no end: `bay-yelbay` laid 28
