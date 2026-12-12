@@ -574,6 +574,27 @@ and opens no link. The hands come from the `Force` given, else `out/force.json` 
 - `fk alone`, `fk lab` and `fk stage` builds lend a link and paste as they build:
   `script.run_fkb(..., link=, game=True)` runs the game lines in place.
 
+## Pictures (SPEC section 14)
+
+`steps.picture(layout, path, cat=None, *, box=None, zoom=64, terrain=None, ground="landfill")
+-> Picture` draws a layout as the game draws it (`fkcore/picture.py`). `layout` is a
+`fkp.Layout`, a composed `compose.Surface`, or a path (a `.fkp` file, or a game folder whose
+written layout `togame.read` reads, with the terrain its build read).
+
+- `box`: the cells shown, first and last (default: the layout's cells grown by 2). `zoom`:
+  pixels a cell (default 64). Both whole numbers; a fraction is a `ValueError` (G23).
+- `terrain`: a `terrain.Terrain` or `read_terrain`'s `Ground`: water, other blocking tiles, ore
+  and cliffs inside the box are laid; the rest is open ground (`ground`, a tile name).
+- `Picture`: `path`, `size` (pixels), `box`, `zoom`, `pieces` (engine drawings joined, V6),
+  `entities`, `built`, `refused` ("name at x,y" the game would not build), `modules`,
+  `modules_missed`, `unavailable` (why nothing was drawn, V8), `seconds`; `ok`, `lines()`.
+- The viewer (`fkview/`) is started on the first call as `python -m fkview.server` and kept
+  running between pictures; it stops after `FK_VIEW_IDLE` seconds without one (600), on
+  `fk picture --stop` (`picture.stop()`), or when its code changes (the next call starts the new
+  code). Its folder is `out/viewer` (`FK_VIEW_PORT`, default 7731, picks another viewer and
+  folder); the game is `FK_LAPTOP_FACTORIO`, as for the oracle. `picture.viewer_state()` says
+  what it holds: `entities`, `tick`, `paused`.
+
 ## A build's own files (B6)
 
 `out/build.log` (a background build's lines), `out/build.progress` (a line a step and a net),
@@ -603,6 +624,7 @@ Each returns data and has `lines()` (or returns lines) for the command line to p
 | `fk explain` | `commands.explain` | text |
 | `fk contract` | `commands.contract` | `Contract` |
 | `fk render` | `commands.render` | text |
+| `fk picture` | `picture.picture` (`steps.picture`) | `Picture` |
 
 An argument that names nothing raises `design.DesignError` or `commands.CommandError`; the
 command line prints it and exits 2.

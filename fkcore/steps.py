@@ -3633,3 +3633,9 @@ def write_layout(layouts, modules, cat, *, root, surface=None, surface_layout=No
         write(surface_layout, os.path.join(root, f"{surface.name}.fkp"), surface.name, "surface",
               len(surface_layout.plots), "plots")
     return Written(files, lines, found)
+
+
+# SPEC V7: a build script may draw any layout it holds between steps (fkcore.picture)
+from .picture import Picture, picture  # noqa: E402
+
+__all__ += ["picture", "Picture"]
