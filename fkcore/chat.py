@@ -22,9 +22,8 @@ import os
 
 from . import link
 
-__all__ = ["lua_read", "read", "pending", "ack", "say", "CURSOR", "ACK"]
+__all__ = ["lua_read", "read", "pending", "ack", "say", "ACK"]
 
-CURSOR = os.path.join("out", "chat-cursor.json")   # 2.0.25: older runs' file, no longer read
 ACK = os.path.join("out", "chat-ack.json")
 HEAD = "UNANSWERED CHAT ({n}): answer with `fk say <reply>`, then dismiss with `fk ack`"
 

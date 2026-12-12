@@ -73,8 +73,8 @@ HOST = {"chat", "say", "poll", "ack", "alerts", "stats", "chart", "stock", "capi
 #: host commands whose first word may be the area, as for look: ``fk fresh X0,Y0,X1,Y1``
 AREA_FIRST = ("fresh", "measure", "decon", "robots")
 #: files only the host writes: pulled, never pushed
-HOST_MADE = ("out/.synced", "out/chat-cursor.json", "out/chat-ack.json", "out/alerts.json",
-             "out/inbox.txt", "out/capital", "out/stats", "out/stock.json")
+HOST_MADE = ("out/.synced", "out/chat-ack.json", "out/alerts.json", "out/inbox.txt",
+             "out/capital", "out/stats", "out/stock.json")
 #: the build steps that read or write the game
 LINK_STEPS = ("diff", "apply")
 
