@@ -1,0 +1,37 @@
+# lined-column.fk: the lined column (docs\BASE.md, section 4). A drill line drops ore straight onto the column's in-belt; a
+# stone-furnace column beside it takes ore and coal off the same belt (coal on the other lane, fed
+# at the head) and puts plates on its out-belt, which runs back to the head. No ore belt and no
+# splitter: each cell is two drills and three furnaces.
+#
+#   x: 0..2 drills (facing east) | 3 in-belt (south) | 4 hand | 5..6 furnace | 7 hand | 8 out-belt (north)
+#
+# The belt runs south, so a cell's lower drill reaches only the furnace beside and below its drop;
+# in the last cell nothing below takes the rest, and the ore net counts that drill at one furnace's
+# draw (`rate=0.3125/s`). Built on paper: 4 cells and 6 cells both read `verdict: complete`.
+
+module LinedCell<plate=iron-plate, ore=iron-ore, fuel=coal> size 9x6 {
+  port f_in   : in  $fuel | $ore @(3, 0, n)
+  port f_out  : out $fuel | $ore @(3, 5, s)
+  port pl_in  : in  $plate       @(8, 5, s)
+  port pl_out : out $plate       @(8, 0, n)
+  stack f_in -> f_out, pl_out -> pl_in
+  d1 = Literal<file="drill-east.json", resource=$ore> @(0, 0)
+  d2 = Literal<file="drill-east.json", resource=$ore> @(0, 3)
+  f1 = Furnace<recipe=$plate, fuel=$fuel> @(6, 1)
+  f2 = Furnace<recipe=$plate, fuel=$fuel> @(6, 3)
+  f3 = Furnace<recipe=$plate, fuel=$fuel> @(6, 5)
+  net o items $ore any: f_in, d1.d, d2.d rate=0.3125/s -> f1, f2, f3, f_out
+  net c items $fuel: f_in -> f1, f2, f3, f_out
+  lanes c | o
+  net p: pl_in, f1, f2, f3 -> pl_out
+}
+
+# A column sealed with its two head ports: coal in, plates out. The frame holds all `cells`;
+# `stand=` is how many stand, so growing it moves nothing outside the frame.
+module Column<plate=iron-plate, ore=iron-ore, cells=6, stand=6> size 9x40 {
+  port coal   : in  coal   @(3, 0, n)
+  port plates : out $plate @(8, 0, n)
+  s = Stack<cell=LinedCell, n=$cells, built=$stand, plate=$plate, ore=$ore> @(0, 4)
+  net c items coal: coal -> s.f_in
+  net p: s.pl_out -> plates
+}

@@ -1,0 +1,36 @@
+# boot-makers.fk: the opening's robot-fed makers beside the kit. Everything here runs on the kit's stock
+# and the robots, and retires once belt-fed makers run.
+
+# A maker: requester -> assembler -> provider. Its stock cap is on its own hand into the chest
+# (`logistic=ITEM<N`), so it never spends plates on stock nothing uses; the chest has no limit,
+# so what is left of one recipe never blocks the next. A settings-only paste changes the recipe,
+# the request and the cap where it stands.
+module BootMaker<recipe, ins, out, cap, rate=1/s> size 5x7 {
+  req = Chest<requester, item=$ins, rate=$rate, trash> @(2, 0)
+  a   = Assembler<recipe=$recipe>    @(2, 3)
+  box = Chest<provider>              @(2, 6)
+  net i: req -> a
+  net o: a -> box
+  set a.out -> box: logistic=$out<$cap
+}
+
+# The kit's ore smelted by robots: ore and coal from one requester onto one belt, three stone
+# furnaces along it, plates into a provider.
+module KitSmelter<plate=iron-plate, ore=iron-ore> size 18x8 {
+  req   = Chest<requester, item="$ore,coal", rate=1/s, request=15> @(0, 3)
+  f1    = Furnace<recipe=$plate, fuel=coal> @(6, 1)
+  f2    = Furnace<recipe=$plate, fuel=coal> @(9, 1)
+  f3    = Furnace<recipe=$plate, fuel=coal> @(12, 1)
+  box   = Chest<provider>              @(16, 4)
+  net f items $ore, coal split: req -> f1, f2, f3
+  net p: f1, f2, f3 -> box
+}
+
+# The first three labs, red packs from a requester.
+module BootLabs size 17x5 {
+  req = Chest<requester, item=automation-science-pack, rate=0.2/s> @(0, 1)
+  l1  = Lab @(3, 1)
+  l2  = Lab @(8, 1)
+  l3  = Lab @(13, 1)
+  net r: req -> l1, l2, l3
+}

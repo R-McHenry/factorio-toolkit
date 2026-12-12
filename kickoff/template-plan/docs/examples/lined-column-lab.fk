@@ -1,0 +1,13 @@
+# lined-column-lab.fk: one Column alone, 4 cells (8 drills, 12 furnaces), with its own coal and a
+# plate sink. On paper it builds to `verdict: complete` on ground with iron ore under the column. In
+# the planner, with lined-column.fk and drill-east.json beside it in game\:
+#   fk sim game lab lined-column-lab, an ore stand-in under it (fk sim game standin), a few minutes
+#   of fk sim run, then fk sim game lab lined-column-lab --measure 60.
+# Measured that way: 11 furnaces at 18.1 to 19.1 plates a minute, 206 a minute in all.
+import Column from "lined-column.fk"
+
+col  = Column<cells=4, stand=4> @(10, 10)
+coal = Chest<infinity, item=coal, rate=1/s> @(13, 4)
+sink = Chest<plain, chest=steel-chest>      @(18, 4)
+net cin items coal: coal -> col.coal
+net pout: col.plates -> sink

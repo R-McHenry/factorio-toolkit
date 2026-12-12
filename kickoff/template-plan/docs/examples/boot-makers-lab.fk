@@ -1,0 +1,11 @@
+# boot-makers-lab.fk: the opening's makers side by side, as stage 1 lays them (docs\BASE.md): three
+# BootMakers on their first recipes, the two kit smelters and the first three labs. It builds to
+# `verdict: complete` on paper.
+import BootMaker, KitSmelter, BootLabs from "boot-makers.fk"
+
+gears = BootMaker<recipe=iron-gear-wheel, ins=iron-plate, out=iron-gear-wheel, cap=40> @(0, 0)
+cable = BootMaker<recipe=copper-cable, ins=copper-plate, out=copper-cable, cap=80> @(6, 0)
+circ  = BootMaker<recipe=electronic-circuit, ins="iron-plate,copper-cable", out=electronic-circuit, cap=40> @(12, 0)
+fe    = KitSmelter @(0, 10)
+cu    = KitSmelter<plate=copper-plate, ore=copper-ore> @(0, 20)
+labs  = BootLabs @(0, 30)
