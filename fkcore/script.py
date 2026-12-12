@@ -1970,6 +1970,18 @@ def write_python(script, out=None, force=False):
 
 
 # -- fk build -----------------------------------------------------------------------------------
+def mark_stale(root, verdict):
+    """5.5.4: a build that stopped before its judge leaves the last build's ``out/judge.txt``,
+    whose last line is that build's verdict: a line after it says it is stale, so the file's
+    last line is this build's. -> what was marked, or ""."""
+    path = os.path.join(root, "out", "judge.txt")
+    if not os.path.exists(path):
+        return ""
+    with open(path, "a", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"{verdict}; the lines above are an earlier build's ({time.strftime('%H:%M')})\n")
+    return "out/judge.txt marked stale (its last line says so)"
+
+
 @dataclasses.dataclass
 class BuildRun:
     """What ``build`` returns. ``code``: 0 the build ran to its end, 1 a stop code's finding
@@ -2044,7 +2056,13 @@ def build(script, *, extra=(), reroute=None, fresh=False, resume=True, cat=None,
                                       watch=w, resume=resume, force=force)
             except (StepError, surfacemod.SurfaceError, OSError) as exc:
                 w.done(2, str(exc))
-                return BuildRun(2, None, str(exc))
+                # 5.5.4 (exp11): said on the build's own lines too, with its verdict, and an
+                # earlier build's judge.txt marked: a script reading the verdict used it
+                verdict = f"verdict: none (the build stopped: {exc})"
+                stale = mark_stale(root, verdict)
+                w.echo(f"error: {exc}")
+                w.echo(verdict + (f"; {stale}" if stale else ""))
+                return BuildRun(2, None, str(exc), verdict)
             w.done(code)
     except OSError as exc:
         return BuildRun(2, b, str(exc))

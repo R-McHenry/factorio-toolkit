@@ -6,7 +6,10 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.5.3** (tag `v5.5.3`, 12-12; `docs\RELEASE-5.5.3.md`): exp11's
+- **The last release is 5.5.4** (tag `v5.5.4`, 12-12; `docs\RELEASE-5.5.4.md`): a build a
+  step refuses ends with its error and a verdict line on stdout and marks an earlier
+  `out\judge.txt` stale; a picture after a killed one does not wait on its lock.
+- **5.5.3** (tag `v5.5.3`, 12-12; `docs\RELEASE-5.5.3.md`): exp11's
   friction 1 to 8: a play at speed 1 says so; a game command's log line is whole; `fk cut` writes
   a switch file in a .fkb run; a paste names the instances it ordered out; `cover robots` says
   when the committed roboports cost more than fresh ones; `fk inspect` hints at world-plot
