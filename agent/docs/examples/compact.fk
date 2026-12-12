@@ -4,11 +4,11 @@
 # Lagrangian, then makes the box round them (plus a margin) the new frame, the ports following
 # their partners along their sides, and repeats while the frame shrinks.
 # Run:  fk compact compact.fk Spread          fk compact compact.fk Spread --write
-# Expect: `compact Spread: 2 bodies from 3 instances, 3 ports, 3 nets; frame 40x30; ...`, one
-# `squeeze` line per round, the frame shrinking from 40x30.
+# Expect: `compact Spread: 2 bodies from 3 instances, 3 ports, 3 nets; frame (0,0) (39,29); ...`,
+# one `squeeze` line per round, the box shrinking round the bodies about the same origin.
 kind Beacon = Entity<name=beacon, modules=speed-module-2>
 
-module Spread size 40x30 {
+module Spread box (0,0) (39,29) {
   port i : in iron-plate @(5, 0, n)
   port gears : out iron-gear-wheel @(30, 29, s)
   port pipes : out pipe @(39, 25, e)

@@ -16,12 +16,13 @@ sys.path.insert(0, ROOT)
 from fkcore import fkp, stage  # noqa: E402
 from fkcore import script as scriptmod  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
+from tests import plot_box
 
 CAT = Catalog.load()
 TEMPLATE = os.path.join(ROOT, "kickoff", "template", "game")
 
 ROW = """import FurnaceCell from "cells.fk"
-module Gears size 12x8 {
+module Gears box (0,0) (11,7) {
   port fe : in iron-plate @(0, 2, w)
   g1 = Assembler<recipe=iron-gear-wheel> @(3, 2)
   box = Chest<provider, limit=10> @(8, 2)
@@ -44,7 +45,7 @@ def routed(src, plot, files=("cells.fk",)):
             shutil.copy(os.path.join(TEMPLATE, f), d)
         for name, text in (("t.fk", src),
                            ("nauvis.surface", f"surface nauvis\nterrain none\n"
-                                              f"place t = t origin 0,0 rot 0 size {plot}\n"),
+                                              f"place t = t origin 0,0 rot 0 box {plot_box(plot)}\n"),
                            ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                                 "read_surface nauvis\nread_terrain none\n"
                                                 "elaborate\nplace\n"
@@ -154,10 +155,10 @@ class TheExample(unittest.TestCase):
 
     EXTRA = """
 import FurnaceCell from "cells.fk"
-ore   = Chest<requester, item=iron-ore, rate=2/s>  @(1060, 1002)
-fur   = Stack<cell=FurnaceCell, n=3>               @(1063, 1000)
-gears = AsmRow<n=2, recipe=iron-gear-wheel>        @(1078, 1002)
-box   = Chest<provider, limit=4>                   @(1078, 1012)
+ore   = Chest<requester, item=iron-ore, rate=2/s>  @(60, 2)
+fur   = Stack<cell=FurnaceCell, n=3>               @(63, 0)
+gears = AsmRow<n=2, recipe=iron-gear-wheel>        @(78, 2)
+box   = Chest<provider, limit=4>                   @(78, 12)
 net o:    ore -> fur.ore_in
 net p:    fur.pl_out -> gears
 net gear: gears -> box

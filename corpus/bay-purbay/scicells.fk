@@ -5,7 +5,7 @@ import Asm3, Beacon from "pucells.fk"
 
 # red science: a gear assembler hands straight to the pack assemblers above and below it; iron |
 # copper up the west belt, a lane each, packs back down the east belt (~1.5/s a cell)
-module RedSciB size 10x11 {
+module RedSciB box (0,0) (9,10) {
   port in_in  : in  iron-plate | copper-plate @(3, 10, s)
   port in_out : out iron-plate | copper-plate @(3, 0, n)
   port r_in   : in  automation-science-pack @(9, 0, n)
@@ -26,7 +26,7 @@ module RedSciB size 10x11 {
 
 # One beaconed assembler, its inputs up the west belt (a lane each), its product back down the
 # outer east belt (the long hand), as ProdB but flowing south to the chain's heads.
-module Asm2B<recipe, a, b, out> size 11x4 {
+module Asm2B<recipe, a, b, out> box (0,0) (10,3) {
   port ab_in  : in  $a | $b @(3, 3, s)
   port ab_out : out $a | $b @(3, 0, n)
   port o_in   : in  $out @(10, 0, n)
@@ -41,7 +41,7 @@ module Asm2B<recipe, a, b, out> size 11x4 {
 }
 
 # the same with one input on both lanes of the west belt (gears)
-module Asm1B<recipe, a, out> size 11x4 {
+module Asm1B<recipe, a, out> box (0,0) (10,3) {
   port ab_in  : in  $a | $a @(3, 3, s)
   port ab_out : out $a | $a @(3, 0, n)
   port o_in   : in  $out @(10, 0, n)
@@ -54,7 +54,7 @@ module Asm1B<recipe, a, out> size 11x4 {
 }
 
 # three inputs (inserters): a | b up the west belt, c up the inner east belt (LdsB's hands)
-module Asm3B<recipe, a, b, c, out> size 11x4 {
+module Asm3B<recipe, a, b, c, out> box (0,0) (10,3) {
   port ab_in  : in  $a | $b @(3, 3, s)
   port ab_out : out $a | $b @(3, 0, n)
   port c_in   : in  $c | $c @(9, 3, s)
@@ -75,7 +75,7 @@ module Asm3B<recipe, a, b, c, out> size 11x4 {
 # output reaches over the c belt, a long hand at most; here the out belt is next to the machine
 # (a short hand, raised to bulk by `hands`) and c comes over it by a long hand (a rail takes half
 # a stick)
-module Asm3B2<recipe, a, b, c, out> size 11x4 {
+module Asm3B2<recipe, a, b, c, out> box (0,0) (10,3) {
   port ab_in  : in  $a | $b @(3, 3, s)
   port ab_out : out $a | $b @(3, 0, n)
   port o_in   : in  $out @(9, 0, n)
@@ -94,7 +94,7 @@ module Asm3B2<recipe, a, b, c, out> size 11x4 {
 
 # transport belts: a gear assembler hands straight to the belt assembler below it; iron up both
 # lanes of the west belt, belts back down the east one (GreenB's shape)
-module TbB size 10x7 {
+module TbB box (0,0) (9,6) {
   port in_in  : in  iron-plate | iron-plate @(3, 6, s)
   port in_out : out iron-plate | iron-plate @(3, 0, n)
   port t_in   : in  transport-belt @(9, 0, n)
@@ -111,7 +111,7 @@ module TbB size 10x7 {
 
 # one beaconed lab: red | green up the west belt, blue | purple up the inner east belt, yellow up
 # the outer east one (PUB's three hands). Stacked north, the labs share the three belts.
-module LabB size 11x4 {
+module LabB box (0,0) (10,3) {
   port rg_in  : in  automation-science-pack | logistic-science-pack  @(3, 3, s)
   port rg_out : out automation-science-pack | logistic-science-pack  @(3, 0, n)
   port bp_in  : in  chemical-science-pack | production-science-pack  @(9, 3, s)
@@ -132,7 +132,7 @@ module LabB size 11x4 {
 
 # inserters: a gear assembler hands straight to the inserter assembler below it; iron | green
 # circuits up the west belt, inserters back down the east one (TbB's shape)
-module InsB size 10x7 {
+module InsB box (0,0) (9,6) {
   port in_in  : in  iron-plate | electronic-circuit @(3, 6, s)
   port in_out : out iron-plate | electronic-circuit @(3, 0, n)
   port i_in   : in  inserter @(9, 0, n)

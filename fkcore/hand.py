@@ -651,15 +651,15 @@ def check(text, cat, label="hand", literal_path=None, world=None, at=None, void=
         res.notes.append(f"{label}: {name} at ({gx}, {gy}) doesn't fit its size; placed with "
                          f"its origin cell at ({x}, {y})")
     try:
-        ents, _size, (ox, oy) = literal.import_entities(label, "hand", cat, notes=res.notes,
-                                                        rows=(rows, list(b.wires)))
+        ents, _box = literal.import_entities(label, "hand", cat, notes=res.notes,
+                                             rows=(rows, list(b.wires)))
     except literal.LiteralError as exc:
         problems.append(f"the Literal does not read: {exc}")
         return res
     who = {}
-    # the file's frame: the Literal's entities, its frame's first cell set back on the file's
+    # the file's own cells: the Literal's entities stand where the file has them
     lay = fkpmod.Layout("factory", label)
-    ents = [lay.entity(e.key, e.name, e.xy(e.node)[0] + ox, e.xy(e.node)[1] + oy, e.d(e.node),
+    ents = [lay.entity(e.key, e.name, e.xy(e.node)[0], e.xy(e.node)[1], e.d(e.node),
                        e.attrs) for e in ents]
     for it, ent in zip(b.items, ents):
         who[ent.key] = it[0]

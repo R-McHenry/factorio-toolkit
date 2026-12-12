@@ -3,9 +3,11 @@
 ``expand_factory`` writes every placed instance's Fragment into one factory layout under the
 instance's keys (``red/m0``, ``red/f0``, ``red/in1b3``): from then on they are data, not code. A
 role is bound to the net its machines' endpoints sit on, which gives every carrier its ``net=``.
-Placement in V1 is manual: an instance's ``@(x, y, rot r)`` hint is the top-left of its turned
-frame, relative to its sub-module's own hint; a sub-module instance's ``rot`` turns its whole
-contents inside the module's frame, the way a plot turns a factory (``_origin``). A MinerRow with
+Placement in V1 is manual: an instance's ``@(x, y, rot r)`` hint puts its origin cell at (x, y)
+in its parent's cells and turns it r quarter turns clockwise about that cell (SPEC G8, G9); a
+sub-module instance's placement carries its whole contents with it, the way a plot carries a
+factory (``_origin``: the placements composed, innermost first). Every area is a box about its
+thing's origin (a fragment's ``box``, a module's declared ``box``). A MinerRow with
 ``@patch(resource)`` and no ``@(x, y)`` is placed on its ore by ``fkcore.placer`` (given the
 terrain in the factory frame, ``ground``), after every pinned instance, so it keeps clear of them.
 Unplaced instances are listed, never guessed; the routes between attach points are the router's
@@ -44,7 +46,7 @@ from . import fkp as fkpmod
 from . import quality as _quality
 from . import placer
 from .codec import config_text
-from .compose import frame_turn, place_piece, turn_cell
+from .compose import place_piece
 from .transform import Transform
 from .frame import Frame
 from . import hull as hullmod
@@ -78,15 +80,15 @@ def own_frame(obj):
     in the module's own coordinates. 43-hull: resolved **hull, then territory, then declaration**
     (``fkcore.hull``): the achieved hull in ``out/frames.json`` when the module's inside is as it
     was built, else the territory ``fk layout`` assigned the instance (``out/territories.json``),
-    else its ``shape`` polygon as a Frame or its ``size`` box; None when it declares neither. The
+    else its ``shape`` polygon as a Frame or its ``box``; None when it declares neither. The
     scope ``fk layout FILE MODULE`` lays out, and a port, read territory then declaration (a used
     port lies on the hull by construction). ``obj`` is an ``elaborate.Inst``, a ``PortInst`` or a
-    (w, h) pair; the overlay needs the Inst bound to its Flat (``hull.bind``, which every reader
-    that has the Flat does). The box is the fast path: every rectangle reads as before."""
+    box (x0, y0, x1, y1); the overlay needs the Inst bound to its Flat (``hull.bind``, which every
+    reader that has the Flat does). The box is the fast path: every rectangle reads as before."""
     if obj is None:
         return None
     if isinstance(obj, tuple):
-        return Frame.from_size(int(obj[0]), int(obj[1]))
+        return Frame.from_box(*obj)
     res = obj.__dict__.get("_hull") if hasattr(obj, "__dict__") else None
     if res is not None:
         f = res.frame_of(obj)
@@ -97,11 +99,11 @@ def own_frame(obj):
 
 def _declared_frame(obj):
     """The declared frame alone: the ``shape`` polygon as a Frame (rasterised once per polygon),
-    else the ``size`` box, else None."""
+    else the ``box``, else None."""
     if obj is None:
         return None
     if isinstance(obj, tuple):
-        return Frame.from_size(int(obj[0]), int(obj[1]))
+        return Frame.from_box(*obj)
     shape = getattr(obj, "shape", None)
     if shape:
         key = tuple((int(x), int(y)) for x, y in shape)
@@ -109,10 +111,10 @@ def _declared_frame(obj):
         if f is None:
             f = _POLYGONS[key] = Frame.from_polygon(key)
         return f
-    size = getattr(obj, "size", None)
-    if size is None:
+    box = getattr(obj, "box", None)
+    if box is None:
         return None
-    return Frame.from_size(int(size[0]), int(size[1]))
+    return Frame.from_box(*box)
 
 
 def _params(inst):
@@ -176,49 +178,57 @@ def _port_tile(port, frame, choice=None):
     2.0.41: the build chooses an unpinned port's tile facing its partner
     (``_choose_port_tiles``) and records it; this reads the record back.
 
-    41-hull (H3): ``frame`` is the module's Frame (``own_frame``; a (w, h) pair is its box).
-    On a box, ``@n12`` is tile 12 of the north edge as always; on a polygon it is the frame's
-    outermost tile in column 12 (``Frame.boundary``), and a column the frame does not reach
-    moves the port to the nearest boundary tile of that side (the elaborator's
-    ``port-off-frame`` line says so). The unpinned default is the boundary tile nearest the
-    middle of the side."""
+    41-hull (H3): ``frame`` is the module's Frame (``own_frame``; a tuple is its box). ``pos``
+    counts cells along the side from the area's first column or row. On a box, a pinned port is
+    that cell of its edge; on a polygon it is the frame's outermost tile in that column or row
+    (``Frame.boundary``), and a column the frame does not reach moves the port to the nearest
+    boundary tile of that side (the elaborator's ``port-off-frame`` line says so). The unpinned
+    default is the boundary tile nearest the middle of the side."""
     if choice is not None:
         return choice[0], choice[1], choice[2]
     if isinstance(frame, tuple):
-        frame = Frame.from_size(int(frame[0]), int(frame[1]))
+        frame = Frame.from_box(*frame)
     side = port.side
-    w, h = frame.box[2] + 1, frame.box[3] + 1        # its columns and rows from the origin
-    along = h if side in ("e", "w") else w
-    k = port.pos if port.pos is not None else along // 2  # scan: the middle cell, whole
-    if frame.is_box and frame.box[0] == 0 and frame.box[1] == 0:
-        if not 0 <= k < along:
+    if frame.box is None:
+        raise FragmentError(f"port {port.name}: the module's frame is empty")
+    x0, y0, x1, y1 = frame.box
+    lo, hi = (y0, y1) if side in ("e", "w") else (x0, x1)
+    # the column (n, s) or row (e, w) a pin names: counted from the declared area's first one,
+    # not the resolved frame's (a hull or a territory need not start where the declaration does)
+    decl = getattr(port, "box", None) or frame.box
+    dlo, dhi = (decl[1], decl[3]) if side in ("e", "w") else (decl[0], decl[2])
+    k = dlo + (port.pos if port.pos is not None else (dhi - dlo + 1) // 2)  # scan: the middle cell
+    if frame.is_box:
+        if not lo <= k <= hi:
             raise FragmentError(f"port {port.name}: {port.at()} is off the frame (its {side} "
-                                f"edge runs 0..{along - 1})")
-        return _edge_tile(side, k, w, h) + (_PORT_OUT[side],)
+                                f"edge runs {lo}..{hi})")
+        return _edge_tile(side, k, frame.box) + (_PORT_OUT[side],)
     tile = frame.boundary_near(side, k)
     if tile is None:
         raise FragmentError(f"port {port.name}: the module's frame is empty")
     return tile[0], tile[1], _PORT_OUT[side]
 
 
-def _edge_tile(side, k, w, h):
-    """The tile ``k`` along ``side`` of a ``w`` x ``h`` frame, in its own frame."""
+def _edge_tile(side, k, box):
+    """The tile of ``side`` of ``box`` (first and last cells) in column (n, s) or row (e, w)
+    ``k``, in its own cells."""
+    x0, y0, x1, y1 = box
     if side in ("e", "w"):
-        return (w - 1 if side == "e" else 0, k)
-    return (k, 0 if side == "n" else h - 1)
+        return (x1 if side == "e" else x0, k)
+    return (k, y0 if side == "n" else y1)
 
 
 def record_misfit(port, rec, frame=None):
     """Why a committed port record no longer fits its port's declaration, or None (2.0.42). A pin
     wins over a record, and a record must stand on the declared side's edge of the module's frame
     as it is now: a port moved to another side, or a frame that shrank under it, is chosen again.
-    41-hull: ``frame`` is the module's Frame (default: the port's own ``shape`` or ``size``); on a
+    41-hull: ``frame`` is the module's Frame (default: the port's own ``shape`` or ``box``); on a
     polygon the edge is the side's boundary (``Frame.boundary``)."""
     if frame is None:
         frame = own_frame(port)
-    if frame is None:
+    if frame is None or frame.box is None:
         return None
-    w, h = frame.box[2] + 1, frame.box[3] + 1        # its columns and rows from the origin
+    x0, y0, x1, y1 = frame.box
     if port.pos is not None:
         try:
             px, py, _out = _port_tile(port, frame)
@@ -227,15 +237,16 @@ def record_misfit(port, rec, frame=None):
         if (rec.x, rec.y) != (px, py):
             return f"the pin {port.at()} moves it to {px},{py}"
         return None
-    if frame.is_box and frame.box[0] == 0 and frame.box[1] == 0:
-        along = h if port.side in ("e", "w") else w
+    if frame.is_box:
+        lo, hi = (y0, y1) if port.side in ("e", "w") else (x0, x1)
         k = rec.y if port.side in ("e", "w") else rec.x
-        if not 0 <= k < along or (rec.x, rec.y) != _edge_tile(port.side, k, w, h):
-            return f"it is not on the {port.side} edge of the {w}x{h} frame: the port is chosen again"
+        if not lo <= k <= hi or (rec.x, rec.y) != _edge_tile(port.side, k, frame.box):
+            return (f"it is not on the {port.side} edge of the box ({x0},{y0}) ({x1},{y1}): the "
+                    "port is chosen again")
         return None
     if (int(rec.x), int(rec.y)) not in frame.boundary(port.side):
         return (f"it is not on the {port.side} boundary of the shape ({frame.area} tiles in "
-                f"{w}x{h}): the port is chosen again")
+                f"its box ({x0},{y0}) ({x1},{y1})): the port is chosen again")
     return None
 
 
@@ -328,7 +339,7 @@ def _side_tiles(port, frame, taken):
     41-hull: the side's boundary of the module's Frame (a box's edge, a polygon's outermost
     tiles per column or row)."""
     if isinstance(frame, tuple):
-        frame = Frame.from_size(int(frame[0]), int(frame[1]))
+        frame = Frame.from_box(*frame)
     return [t for t in frame.boundary(port.side) if t not in taken]
 
 
@@ -364,7 +375,7 @@ def _choose_port_tiles(flat, lay, cat=None):
         return
     for path in sorted(lay.insts, key=fkpmod.natural_key):
         inst = flat.insts.get(path)
-        if inst is None or inst.module is None or inst.size is None or path not in lay.insts:
+        if inst is None or inst.module is None or inst.box is None or path not in lay.insts:
             continue
         frame = own_frame(inst)
         at = lay.insts[path].transform()
@@ -413,7 +424,7 @@ def _port_records(flat, lay):
     recs = {}
     for path, rec in lay.insts.items():
         inst = flat.insts.get(path)
-        if inst is None or inst.module is None or inst.size is None:
+        if inst is None or inst.module is None or inst.box is None:
             continue
         frame = own_frame(inst)
         for key in ports_of(flat, path):
@@ -461,7 +472,7 @@ def _module_edges(flat, lay, path, cat, out):
     """``port_edges`` of the one placed module ``path``, added to ``out``: -> ``out``."""
     inst = flat.insts.get(path)
     if path in lay.insts and inst is not None and inst.module is not None \
-            and inst.size is not None:
+            and inst.box is not None:
         try:
             points = attach_points(flat, lay, path, cat)
         except FragmentError:
@@ -497,7 +508,6 @@ def _module_fragment(flat, path, cat):
     recorded tiles are in the module's own frame, so a parent move keeps them). 2.0.36-2.0.47 laid
     a carrier belt on the edge tile itself: a port took a tile of the module and one each side."""
     inst = flat.insts[path]
-    w, h = inst.size
     frame = own_frame(inst)
     ents, roles, binding, seen = [], {}, {}, {}
     for key in ports_of(flat, path):
@@ -512,7 +522,9 @@ def _module_fragment(flat, path, cat):
             # middle
             free = _side_tiles(port, frame, set(seen))
             if free:
-                mid = (w if port.side in ("n", "s") else h) // 2  # scan: the middle cell
+                bx0, by0, bx1, by1 = inst.box                    # the declared area's
+                mid = (bx0 + (bx1 - bx0 + 1) // 2 if port.side in ("n", "s")
+                       else by0 + (by1 - by0 + 1) // 2)              # scan: the middle cell
                 x, y = min(free, key=lambda t: (abs((t[0] if port.side in ("n", "s") else t[1])
                                                     - mid), t))
         if (x, y) in seen:
@@ -552,7 +564,7 @@ def _module_fragment(flat, path, cat):
             net = (nets or [None])[0]
             binding[role] = lane_of.get(net, net) if paired or side == "in" else net
     params = {k: v for k, v in inst.params.items() if k not in ("duty", "dnp")}
-    return _finish(Fragment(inst.kind, params, ents, roles, (w, h))), binding
+    return _finish(Fragment(inst.kind, params, ents, roles, tuple(inst.box))), binding
 
 
 def fragment_of(flat, path, cat):
@@ -619,23 +631,20 @@ def _port_carriers(flat, path, ents):
 
 
 def _row_belt_leaves(flat, path, frag):
-    """3.0 (drills in cells): True when a MinerRow's own out belt would run out of the frame its
-    module declares (``size WxH``): a drill in a cell, where the cell's through-belt is the
-    drills' belt. A row anywhere else keeps its belt."""
+    """3.0 (drills in cells): True when a MinerRow's own out belt would run out of the area its
+    module declares (``box``): a drill in a cell, where the cell's through-belt is the drills'
+    belt. A row anywhere else keeps its belt."""
     if "/" not in path:
         return False
     parent = flat.insts.get(path.rsplit("/", 1)[0])
     hint = flat.insts[path].hints.get("at")
-    if parent is None or parent.size is None or hint is None:
+    if parent is None or parent.box is None or hint is None:
         return False
-    w, h = parent.size
+    t = hint_transform(hint)
     for ax, ay, ad in frag.roles["out"].attach:
-        rot = int(hint[2]) % 4
-        x, y = turn_cell(ax, ay, rot, frag.size)
-        hd = cells.quarters(cells.turn_dir(ad, rot))
-        tx = x + hint[0] + (0, 1, 0, -1)[hd]
-        ty = y + hint[1] + (-1, 0, 1, 0)[hd]
-        if not (0 <= tx < w and 0 <= ty < h):
+        x, y = t.cell(ax, ay)
+        hd = cells.quarters(cells.turn_dir(ad, t.rot))
+        if not cells.in_box(parent.box, (x + (0, 1, 0, -1)[hd], y + (-1, 0, 1, 0)[hd])):
             return True
     return False
 
@@ -646,7 +655,7 @@ def _drills_only(frag):
     ents = [e for e in frag.entities if e.role != "out"]
     out = frag.roles["out"]
     roles = dict(frag.roles, out=Role("out", "out", out.items, out.machines, [(0, 0, None)]))
-    return _finish(Fragment(frag.kind, dict(frag.params), ents, roles, frag.size))
+    return _finish(Fragment(frag.kind, dict(frag.params), ents, roles, frag.box))
 
 
 #: the module inventory of each machine kind, as the paste's ``items`` names it (2.0)
@@ -749,9 +758,9 @@ def _single(flat, keys, cat, ins, outs):
     fields = _module_fields(m, cat)
     if fields:
         attrs["config"] = config_text(fields)
-    # facing north, its frame's first cell is its footprint's: the origin is that far in
-    nb = cells.north_box((w, h))
-    at = (-nb[0], -nb[1])
+    # the machine stands on the instance's origin cell, and its area is its footprint facing
+    # north about that cell (SPEC G11)
+    at = (0, 0)
     ents = [FEnt(local, m.prototype, at, _facing(m, cat), None, attrs)]
     roles = {}
     for i, (_net, items) in enumerate(ins):
@@ -759,7 +768,8 @@ def _single(flat, keys, cat, ins, outs):
     for i, (_net, items) in enumerate(outs):
         name = "out" if i == 0 else f"out{i + 1}"
         roles[name] = Role(name, "out", items, [local], [at + (None,)])
-    return _finish(Fragment(flat.insts[keys[0].rsplit("/", 1)[0]].kind, {}, ents, roles, (w, h)))
+    return _finish(Fragment(flat.insts[keys[0].rsplit("/", 1)[0]].kind, {}, ents, roles,
+                            tuple(cells.north_box((w, h)))))
 
 
 def _facing(m, cat):
@@ -865,110 +875,38 @@ def _num(v):
 
 
 def _cells(b):
-    """A frame's box (x0, y0, x1, y1, first and last cells) as its first cell and its columns
-    and rows. An unsized module with nothing placed in it has a frame of no cells, written with
-    its last cell one before its first: (0, 0, -1, -1)."""
+    """A box (x0, y0, x1, y1, first and last cells) as its first cell and its columns and rows.
+    An unsized module with nothing placed in it has a frame of no cells, written with its last
+    cell one before its first: (0, 0, -1, -1)."""
     return b[0], b[1], b[2] - b[0] + 1, b[3] - b[1] + 1
 
 
 def _turned(t, b):
     """The box ``b`` (first and last cells) where ``t`` (a ``Transform``) puts it. A box of no
     cells (``_cells``) keeps none and lands where its first cell would."""
-    x0, y0, w, h = _cells(b)
-    rot = t.rot
-    if rot == 0:
-        fx, fy = t.x + x0, t.y + y0
-    elif rot == 1:
-        fx, fy = t.x - (y0 + h - 1), t.y + x0
-    elif rot == 2:
-        fx, fy = t.x - (x0 + w - 1), t.y - (y0 + h - 1)
-    else:
-        fx, fy = t.x + y0, t.y - (x0 + w - 1)
-    if rot % 2:
-        w, h = h, w
-    return fx, fy, fx + w - 1, fy + h - 1
+    if b[2] < b[0] or b[3] < b[1]:
+        x, y = t.cell(b[0], b[1])
+        return x, y, x - 1, y - 1
+    return t.box(b)
 
 
 def hint_transform(hint) -> Transform:
-    """A hint (x, y, rot) as the elaborator holds one (``lang.cell_hint``: the grid corner a
-    turn is about) -> the ``Transform`` it stands for: the origin cell and the turn about it."""
-    from . import lang
-    x, y, rot = lang.hint_cell(hint[0], hint[1], int(hint[2] or 0) % 4 if len(hint) > 2 else 0)
-    return Transform(x, y, rot)
-
-
-def transform_hint(t):
-    """The inverse of ``hint_transform``: -> (x, y, rot) as the elaborator holds a hint."""
-    from . import lang
-    return lang.cell_hint(t.x, t.y, t.rot)
-
-
-def corner_hint(hint, frame):
-    """An origin hint (x, y, rot) of an instance whose own frame is ``frame`` (x0, y0, x1, y1,
-    first and last cells, unturned) -> the corner hint the layout tools place by: the first cell
-    of the frame where ``hint_transform(hint)`` puts it, less the frame's own (x0, y0), which
-    ``_turn_box`` adds back."""
-    rot = int(hint[2]) % 4
-    if not rot:
-        return hint
-    b = _turned(hint_transform(hint), frame)
-    return _clean(b[0] - frame[0]), _clean(b[1] - frame[1]), hint[2]
-
-
-def origin_hint(hint, frame):
-    """The inverse of ``corner_hint``: a corner hint -> the origin hint that places the same."""
-    x, y, rot = hint
-    rot = int(rot) % 4
-    if not rot:
-        return hint
-    b = _turned(hint_transform((0, 0, rot)), frame)
-    return _clean(x + frame[0] - b[0]), _clean(y + frame[1] - b[1]), hint[2]
-
-
-def corner_transform(at, size) -> Transform:
-    """The ``Transform`` of an instance the layout tools place by its corner: ``at`` (x, y,
-    rot), the first cell of its turned frame, and ``size`` (w, h), its own frame from (0, 0).
-    Its own cell (0, 0) lands on the transform's (x, y): what an ``fkp.Inst`` records."""
-    x, y, rot = at
-    rot = int(rot) % 4
-    lx, ly = _turned(Transform(0, 0, rot), (0, 0, int(size[0]) - 1, int(size[1]) - 1))[:2]
-    return Transform(x - lx, y - ly, rot)
-
-
-def designer_hint(flat, path, hint):
-    """An origin hint (x, y, rot) of instance ``path`` as the elaborator laid it -> as the
-    designer writes it (5.1, ``box``): a box module's inside stands shifted by its frame's corner
-    (``elaborate._shifted``), and its own origin by that corner turned (``_shift_hint``)."""
-    x, y, rot = hint
-    parent = path.rpartition("/")[0]
-    up = flat.insts.get(parent)
-    if up is not None and (up.hints or {}).get("box"):
-        x, y = x + up.hints["box"][0], y + up.hints["box"][1]
-    own = (flat.insts[path].hints or {}).get("box")
-    if own:
-        dx, dy = cells.turn(own[0], own[1], int(rot))
-        x, y = x - dx, y - dy
-    return _clean(x), _clean(y), rot
+    """A hint (x, y, rot) -> the ``Transform`` it stands for: the origin cell and the turn about
+    it (SPEC G8, G9). The elaborator holds every hint so."""
+    return Transform(_clean(hint[0]), _clean(hint[1]),
+                     int(hint[2] or 0) % 4 if len(hint) > 2 else 0)
 
 
 def cell_of_hint(flat, cat, path, hint):
-    """The ``@(x, y, rot r)`` to write for instance ``path`` whose origin hint, as the layout code
-    holds it, is ``hint``: its origin cell (``lang.cell_hint`` and ``elaborate._machine_hint``,
-    undone)."""
-    from . import lang
-    x, y, rot = lang.hint_cell(*hint)
-    inst = flat.insts.get(path)
-    if inst is not None and is_single(inst) and len(inst.machines) == 1:
-        nb = cells.north_box(cat.size(flat.machines[inst.machines[0]].prototype))
-        dx, dy = cells.turn(nb[0], nb[1], int(rot))
-        x, y = x - dx, y - dy
-    return _clean(x), _clean(y), rot
+    """The ``@(x, y, rot r)`` to write for instance ``path`` whose hint is ``hint``: the hint
+    itself, its numbers whole."""
+    return _clean(hint[0]), _clean(hint[1]), int(hint[2] or 0) % 4 if len(hint) > 2 else 0
 
 
 def literal_frame(inst):
-    """A Literal's frame (x0, y0, x1, y1), its first and last cells in its file's coordinates."""
-    _ents, (w, h), (fx, fy) = inst.literal[:3]
-    return fx, fy, fx + w - 1, fy + h - 1
+    """A Literal's area (x0, y0, x1, y1), its first and last cells in its file's cells, about the
+    file's cell (0, 0), its origin."""
+    return tuple(inst.literal[1])
 
 
 def is_single(inst):
@@ -976,147 +914,75 @@ def is_single(inst):
     return inst.module is None and inst.kind != "Literal" and _core(inst) in _SINGLE
 
 
-def origin_hints(flat, cat, final=True):
-    """Every turned instance's ``@(x, y, rot r)`` read as its origin,
-    turned into the corner hint the layout code places by, innermost first (an instance's frame
-    is its children's, placed). The hint as written stays in ``hints["origin"]``; an instance
-    that has one is done. A turned instance waits while a turned instance inside it waits.
-    ``final`` False (elaboration's early pass, before the nets are resolved): an instance whose
-    frame isn't known yet waits for the final pass. -> notes, one per turned instance the final
-    pass can't place by its origin (its hint is left as written)."""
-    notes = []
-    frames, waiting = {}, []
-    for path in sorted(flat.insts, key=lambda p: (-p.count("/"), p)):
-        inst = flat.insts[path]
-        hint = (inst.hints or {}).get("at")
-        if hint is None or "origin" in inst.hints:
-            continue
-        if inst.kind == "Literal" and inst.literal is not None:
-            # a Literal's origin is its file's (0, 0) (a box cut's too), not its top-left tile:
-            # a blueprint that grows west or north keeps every entity where it was
-            frame = literal_frame(inst)
-            x, y, rot = corner_hint(hint, frame)
-            inst.hints = dict(inst.hints, at=(_clean(x + frame[0]), _clean(y + frame[1]), rot),
-                              origin=hint)
-            continue
-        if not int(hint[2]) % 4:
-            continue
-        if any(w.startswith(path + "/") for w in waiting):
-            waiting.append(path)
-            if final:
-                notes.append(f"{path}: @({hint[0]}, {hint[1]}, rot {hint[2]}) is placed by its "
-                             "corner, not its origin: a turned piece inside it is")
-            continue
-        try:
-            frame = _own_frame(flat, path, cat, frames)
-        except Exception as exc:             # noqa: BLE001 - a frame the layout can't know yet
-            frame, why = None, str(exc)
-        else:
-            why = "its frame isn't known"
-        if frame is None:
-            waiting.append(path)
-            if final:
-                notes.append(f"{path}: @({hint[0]}, {hint[1]}, rot {hint[2]}) is placed by its "
-                             f"corner, not its origin: {why}")
-            continue
-        inst.hints = dict(inst.hints, at=corner_hint(hint, frame), origin=hint)
-    return notes
-
-
-def _origin(flat, path, cat=None, size=(0, 0), frames=None):
-    """Absolute (x, y, rot) of an instance, None when it has no ``@(x, y)`` hint. ``size`` is
-    its own frame (w, h), unturned.
-
-    A module instance ``@(x, y, rot r)`` turns its whole contents r quarter turns clockwise inside
-    its frame (``_module_frame``), the way a plot turns a factory: a child's turned frame lands
-    where turning the module's frame puts it, then moves by (x, y), and the child's rot adds the
-    module's. Under unturned modules only the hints add up, so ``size`` and ``cat`` (for the
-    module frames; ``frames`` caches them) matter only under a turned one."""
+def _origin(flat, path, cat=None, frames=None):
+    """The absolute placement of an instance (a ``Transform``: its origin cell in the factory's
+    cells and its turn), None when it has no ``@(x, y)`` hint. Each enclosing module's hint
+    places its inside: the instance's own placement, then its parent's, out to the top, each a
+    turn about that thing's origin cell and a move (SPEC G9, G10)."""
     hint = flat.insts[path].hints.get("at")
     if hint is None:
         return None
-    rot = int(hint[2]) % 4
-    w, h = size if rot % 2 == 0 else size[::-1]
-    box = (hint[0], hint[1], hint[0] + w - 1, hint[1] + h - 1)
+    t = hint_transform(hint)
     parts = path.split("/")
     for i in range(len(parts) - 1, 0, -1):            # the innermost module first
-        mod = "/".join(parts[:i])
-        mx, my, mr = flat.insts[mod].hints.get("at") or (0, 0, 0)
-        mr = int(mr) % 4
-        if mr:
-            box = _turn_box(box, mr, _module_frame(flat, mod, cat, frames))
-        box = (box[0] + mx, box[1] + my, box[2] + mx, box[3] + my)
-        rot += mr
-    return _clean(box[0]), _clean(box[1]), rot % 4
-
-
-def _turn_box(box, rot, frame):
-    """``box`` (x0, y0, x1, y1, first and last cells) inside ``frame`` (the same) turned ``rot``
-    quarter turns clockwise, the turned frame's first cell on the frame's own."""
-    about = hint_transform((0, 0, rot))
-    t = _turned(about, frame)
-    return _turned(Transform(about.x + frame[0] - t[0], about.y + frame[1] - t[1], rot), box)
+        up = flat.insts["/".join(parts[:i])].hints.get("at") or (0, 0, 0)
+        t = t.then(hint_transform(up))
+    return t
 
 
 def _module_frame(flat, path, cat, frames=None):
-    """(x0, y0, x1, y1), first and last cells: module instance ``path``'s frame in its own
-    coordinates, or the frame the module declares with ``size WxH`` (2.0.28: a port list needs a
-    frame before anything is placed). An undeclared one is the box of every placed child's
-    turned frame, stretched to reach the origin: its first cell no further than (0, 0), its last
-    no nearer than (-1, -1) (``_cells``: with nothing placed, a frame of no cells). A child with no ``@(x, y)``
-    hint (unplaced, or
-    ``@patch``: placed in the factory frame), a pinned Literal (its entities stay where the
-    .fkp has them) and one whose fragment fails (its note says why) are not in it."""
+    """(x0, y0, x1, y1), first and last cells: module instance ``path``'s area in its own cells,
+    the box the module declares (2.0.28: a port list needs one before anything is placed). An
+    undeclared one is the box of every placed child's placed area, stretched to reach the origin:
+    its first cell no further than (0, 0), its last no nearer than (-1, -1) (``_cells``: with
+    nothing placed, an area of no cells). A child with no ``@(x, y)`` hint (unplaced, or
+    ``@patch``: placed in the factory frame), a pinned Literal (its entities stay where the .fkp
+    has them) and one whose fragment fails (its note says why) are not in it."""
     if frames is not None and path in frames:
         return frames[path]
-    if flat.insts[path].size is not None:      # a module that declares its frame (2.0.28: ports)
-        w, h = flat.insts[path].size
+    if flat.insts[path].box is not None:      # a module that declares its area (2.0.28: ports)
+        box = tuple(int(v) for v in flat.insts[path].box)
         if frames is not None:
-            frames[path] = (0, 0, w - 1, h - 1)
-        return 0, 0, w - 1, h - 1
+            frames[path] = box
+        return box
     x0 = y0 = 0
     x1 = y1 = -1
     for child in flat.scopes[path].values():
         hint = child.hints.get("at")
         own = None if hint is None else _own_frame(flat, child.path, cat, frames)
-        if own is None:
+        if own is None or own[2] < own[0] or own[3] < own[1]:
             continue
-        w, h = _cells(own)[2:]
-        if int(hint[2]) % 2:
-            w, h = h, w
-        bx, by = hint[0] + own[0], hint[1] + own[1]
-        x0, y0, x1, y1 = min(x0, bx), min(y0, by), max(x1, bx + w - 1), max(y1, by + h - 1)
+        bx0, by0, bx1, by1 = hint_transform(hint).box(own)
+        x0, y0, x1, y1 = min(x0, bx0), min(y0, by0), max(x1, bx1), max(y1, by1)
     if frames is not None:
         frames[path] = (x0, y0, x1, y1)
     return x0, y0, x1, y1
 
 
 def _own_frame(flat, path, cat, frames):
-    """An instance's unturned frame (x0, y0, x1, y1), first and last cells in its own
-    coordinates, or None: the reference box the layout tools turn it in (a declared module's
-    ``(0, 0, W - 1, H - 1)``; the hull and the
-    territory live inside the same coordinates and turn about the same origin). 43-hull: binds
-    the Flat's frame overlay on the way, so ``own_frame(inst)`` resolves it afterwards."""
+    """An instance's area (x0, y0, x1, y1), first and last cells about its origin in its own
+    cells, unturned, or None: a declared module's box, an undeclared one's children's, a
+    Literal's box in its file, a fragment's box (the hull and the territory live in the same
+    cells and turn about the same origin). 43-hull: binds the Flat's frame overlay on the way,
+    so ``own_frame(inst)`` resolves it afterwards."""
     if flat.__dict__.get("_hull") is None:
         hullmod.bind(flat)
     inst = flat.insts[path]
     if inst.module is not None:
         return _module_frame(flat, path, cat, frames)
     if inst.kind == "Literal":
-        return None if inst.literal is None else \
-            (0, 0, inst.literal[1][0] - 1, inst.literal[1][1] - 1)
+        return None if inst.literal is None else literal_frame(inst)
     try:
         frag, _binding = fragment_of(flat, path, cat)
     except FragmentError:
         return None
-    return (0, 0, frag.size[0] - 1, frag.size[1] - 1)
+    return tuple(frag.box)
 
 
-def own_size(flat, path, cat):
-    """(w, h): the columns and rows of a placed instance's own frame from (0, 0), the box the
-    layout tools turn it in; None when it has none (``_own_frame``)."""
-    own = _own_frame(flat, path, cat, flat.__dict__.setdefault("_own_frames", {}))
-    return None if own is None else _cells(own)[2:]
+def own_box(flat, path, cat):
+    """(x0, y0, x1, y1): a placed instance's own area about its origin, the box the layout
+    tools turn it in; None when it has none (``_own_frame``)."""
+    return _own_frame(flat, path, cat, flat.__dict__.setdefault("_own_frames", {}))
 
 
 def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None):
@@ -1129,16 +995,14 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
     xmax = ymax = 0
     xmin = ymin = 0                             # 5.1: the extent reaches behind the origin too
     on_patch = []
-    frames = {}                                 # module path -> its frame, for turned modules
     for path, inst in flat.insts.items():
         if inst.module is not None:
             # 2.0.36: a sealed module's ports are carriers and attach points, so the router meets it
             # at its frame's tiles; its children are placed on their own below (frame_of knows the
             # module's frame either way).
-            if inst.size is None:
+            if inst.box is None:
                 continue
-            at = corner_transform(_origin(flat, path, cat, inst.size, frames) or (0, 0, 0),
-                                  inst.size)
+            at = _origin(flat, path, cat) or Transform(0, 0, 0)
             try:
                 frag, binding = _module_fragment(flat, path, cat)
             except FragmentError as exc:
@@ -1154,8 +1018,8 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
             continue
         if inst.kind == "Literal" and inst.literal is not None:
             # imported from a file: placed by its hint like any fragment, keys from the import
-            ents, size, _file_corner, sig = inst.literal
-            at = corner_transform(_origin(flat, path, cat, size, frames) or (0, 0, 0), size)
+            ents, _box, sig = inst.literal
+            at = _origin(flat, path, cat) or Transform(0, 0, 0)
             params = {k: _param_text(v) for k, v in inst.params.items()}
             lay.insts[path] = fkpmod.Inst(path, "Literal", params, at.x, at.y, at.rot, sig)
             carry = _port_carriers(flat, path, ents)
@@ -1190,7 +1054,7 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
         except FragmentError as exc:
             notes.append(str(exc) if str(exc).startswith(path) else f"{path}: {exc}")
             continue
-        at = corner_transform(_origin(flat, path, cat, frag.size, frames), frag.size)
+        at = _origin(flat, path, cat)
         for e in _put(lay, path, inst, frag, binding, at, notes, cat):
             xmax, ymax = _grow(cat, lay, e, xmax, ymax)
     for path in on_patch:
@@ -1212,8 +1076,8 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
     for e in lay.entities.values():
         for tx, ty in lay.cells(cat, e):
             xmin, ymin = min(xmin, tx), min(ymin, ty)
-    lay.size = (xmax, ymax)
-    lay.low = (int(xmin), int(ymin))           # 5.1 (ISOTROPY-AUDIT rule 1): the extent box
+    # the layout's frame: the box of everything laid and every frame, reaching the origin
+    lay.box = (int(xmin), int(ymin), int(xmax) - 1, int(ymax) - 1)
     return lay, notes
 
 
@@ -1441,14 +1305,13 @@ def planned_shape(flat, path, cat, frames=None):
     own = _own_frame(flat, path, cat, frames)
     if own is None:
         return None
-    size = _cells(own)[2:]
-    at = corner_transform(_origin(flat, path, cat, size, frames), size)
+    at = _origin(flat, path, cat, frames)
     if inst.module is not None:
         # 43-hull (H5): a module's frame as the parent sees it, hull then territory then the
         # declaration, where the instance's placement puts it (a hull or a territory may not
         # fill the declared box, or may exceed it)
         return _placed_frame(flat, inst, at)
-    return Frame.from_size(int(size[0]), int(size[1])).placed(at)
+    return Frame.from_box(*own).placed(at)
 
 
 def _placed_frame(flat, inst, at, hull=True):
@@ -1490,7 +1353,7 @@ def planned_frame(flat, path, cat, frames=None):
 
 def frame_shape_of(flat, lay, path, cat):
     """The Frame of a placed instance in the factory frame (41-hull, PLAN-ORGANIC H4): its own
-    frame (a sealed module's ``shape`` or ``size``, a row's fragment box, a Literal's box) where
+    frame (a sealed module's ``shape`` or ``box``, a row's fragment box, a Literal's box) where
     the layout's instance record puts it (``Inst.transform``). A box
     costs no tiles; every reader (the router's keep-out, ``crosses-frame`` and ``FRAME``, the
     overlap line, the placer's taken tiles, ``fk explain``) reads this."""
@@ -1502,8 +1365,11 @@ def frame_shape_of(flat, lay, path, cat):
     # claim's box
     shape = _placed_frame(flat, inst, rec.transform()) if inst.module is not None else None
     if shape is None:
-        frag, _binding = fragment_of(flat, path, cat)
-        shape = Frame.from_size(int(frag.size[0]), int(frag.size[1])).placed(rec.transform())
+        if inst.kind == "Literal" and inst.literal is not None:
+            own = literal_frame(inst)
+        else:
+            own = fragment_of(flat, path, cat)[0].box
+        shape = Frame.from_box(*own).placed(rec.transform())
     return shape
 
 
@@ -1638,8 +1504,8 @@ def stack_geometry(flat, lay, path, cat):
     ``head_box``, ``grow`` (turned), ``origin`` (the cell ``@(x, y, rot r)`` turns about) and
     ``turns`` [(rot, box, grow, head box)], the four ways ``rot`` would lay it about that origin.
     Every box is its first and last cells. The boxes come from the placed cells
-    (``placed_box``); the turns from the geometry the layout places by (``corner_hint``,
-    ``_turn_box``), so the placed rot's row is the placed box."""
+    (``placed_box``); the turns from the Stack's area turned about its origin, so the placed
+    rot's row is the placed box."""
     if path not in getattr(flat, "stacks", {}):
         return None
     cname, n, hname = flat.stacks[path]
@@ -1658,14 +1524,12 @@ def stack_geometry(flat, lay, path, cat):
     if box is None or hbox is None or rec is None or frame is None:
         return g
     rot = int(rec.rot) % 4                       # a cell's own hint never turns it: the Stack's rot
-    # the placed box's first cell less the frame's own is the corner hint (5.1: a Stack growing
-    # north or west has a frame reaching behind its origin)
-    at = hint_transform(origin_hint((box[0] - frame[0], box[1] - frame[1], rot), frame))
+    at = _origin(flat, path, cat, frames) or Transform(0, 0, 0)
     hat = flat.insts[first].hints.get("at") or (0, 0, 0)
     hown = _own_frame(flat, first, cat, frames)
     turns = []
     if hown is not None:
-        hb = (hat[0] + hown[0], hat[1] + hown[1], hat[0] + hown[2], hat[1] + hown[3])
+        hb = hint_transform(hat).box(hown)
         for r in range(4):
             t = Transform(at.x, at.y, r)
             turns.append((r, _turned(t, frame), _turned_side(grow0, r), _turned(t, hb)))
@@ -1780,13 +1644,13 @@ def explain(flat, lay, path, cat) -> str:
             where += " " + fkpmod.DIRS[d]
         lines.append(f"  {role.side:<4} {name:<4} net {net:<14} items {', '.join(role.items):<30} "
                      f"attach {where:<11} carriers {_span(carriers)}")
-    lines.append(f"  size      {frag.size[0]}x{frag.size[1]} (its own frame)")
+    lines.append(f"  box       {_box_text(frag.box)} ({_size_text(frag.box)}, about its own origin)")
     own = _declared_frame(inst) if inst.module is not None else None
     if own is not None and not own.is_box:
         # 41-hull (H4): a polygon frame printed as rows of `#` (the frame) and `.` (the parent's
         # ground inside the box), in the module's own frame; a box prints no rows
-        lines.append(f"  frame     {own.area} tiles of the {frag.size[0]}x{frag.size[1]} box "
-                     f"(shape, its own frame):")
+        lines.append(f"  frame     {own.area} tiles of the box {_box_text(frag.box)} "
+                     f"(shape, its own cells):")
         lines += ["            " + row for row in own.rows_text()]
     if own is not None:
         # 43-hull (H5): the territory the instance was assigned and the hull it achieved when it
@@ -1862,7 +1726,7 @@ def _explain_bus(flat, lay, path, frag, binding):
     belts = sum(1 for k in mine if lay.entities[k].name.endswith("transport-belt")
                 and k.rsplit("/", 1)[1].startswith("b"))
     splitters = sum(1 for k in mine if lay.entities[k].name.endswith("splitter"))
-    w, h = frag.size
+    _x0, _y0, w, h = _cells(frag.box)
     runs = ("east", "south", "west", "north")[_rot_of(flat, path)]
     out = [f"  bus       {item} on {h - 2} belts, {w} tiles, running {runs}: net {path} "
            f"(its own: {belts} belts, {splitters} splitters)"]
@@ -1883,8 +1747,8 @@ def _explain_bus(flat, lay, path, frag, binding):
         out.append(f"  {side:<4} {local:<5} {m.extra['at']:<4} net {binding[local]:<14} attach "
                    f"{where:<11} carriers {path}/{local}, staircase "
                    f"{_span(sorted(stair, key=fkpmod.natural_key))}")
-    out.append(f"  size      {w}x{h} (its own frame: the belts are its rows 1..{h - 2}, the ports "
-               "come in and go out at rows 0 and " + str(h - 1) + ")")
+    out.append(f"  box       {_box_text(frag.box)} (its own cells: the belts are its rows 1..{h - 2}, "
+               "the ports come in and go out at rows 0 and " + str(h - 1) + ")")
     return out
 
 

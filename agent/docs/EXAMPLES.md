@@ -210,8 +210,8 @@ net ore_: ore -> box
 
 ```
 terrain patch
-place ore-patch   = ore-patch   origin 0,0 rot 0 size 60x40
-place mixed-patch = mixed-patch origin 0,40 rot 0 size 60x40
+place ore-patch   = ore-patch   origin 0,0 rot 0 box 0,0 59,39
+place mixed-patch = mixed-patch origin 0,40 rot 0 box 0,0 59,39
 ```
 
 ```
@@ -430,7 +430,7 @@ the cell takes two ingredients on one belt, a lane each, which also answers `cou
 ```
 kind Plastics = Machine<entity=chemical-plant, recipe=plastic-bar>
 
-module PlasticCell<fuel=coal> size 12x5 {
+module PlasticCell<fuel=coal> box (0,0) (11,4) {
   port c_in    : in  $fuel         @(0, 4, s)
   port c_out   : out $fuel         @(0, 0, n)
   port gas_in  : in  petroleum-gas @(5, 4, s)
@@ -542,7 +542,7 @@ A plain electric furnace makes 37.5 plates/min. Summary: `beacon-cells: 39 nets:
 place the beacons (a row), `beacons=8` on the instance counts them anyway (LANGUAGE.md, "Instance
 parameters").
 
-**The achieved hull: shape.fk.** `docs\examples\shape.fk`, plot 36x30. Where `size WxH` stands a
+**The achieved hull: shape.fk.** `docs\examples\shape.fk`, plot 36x30. Where `box` stands a
 module may say `shape (x,y) (x,y) ...`: a closed polygon whose corners are cells about its
 origin. The file, without its step-2 lines:
 
@@ -564,7 +564,7 @@ The machines have no `@(x, y)`: `fk layout shape.fk Mod --write` places them ins
 (the box's two cut corners are blocked for it) and writes the hints into the module:
 
 ```
-layout shape Mod: 2 instances, 2 placed now, 0 kept, 0 fixed; 2 nets; frame 24x20 (the shape of Mod (408 tiles in its 24x20 box))
+layout shape Mod: 2 instances, 2 placed now, 0 kept, 0 fixed; 2 nets; frame 24x20 (the shape of Mod (408 tiles in its box (0,0) (23,19)))
   a = Assembler<recipe=iron-gear-wheel> @(3, 3)
   b = Assembler<recipe=iron-gear-wheel> @(6, 5)
   estimated belts 21 -> 18 over 2 nets; every net reaches its consumers; 1 hot tiles: 0,4 x2; 3 sweeps
@@ -613,7 +613,7 @@ it), 408 of them `#`, and under it the hull over the same box:
 Step 2: the parent uses what `m` left free. Add to the file
 
 ```
-module Side size 6x6 {
+module Side box (0,0) (5,5) {
   port i : in iron-gear-wheel @(2, 0, n)
   box = Chest<provider, limit=100> @(2, 2)
   net x: i -> box
@@ -752,7 +752,7 @@ gears = AsmRow<n=2, recipe=iron-gear-wheel> origin 6,2 rot 0 sig 9bdeea0726
   machines  gears/m0..m1  (2 x assembling-machine-1, recipe iron-gear-wheel)
   in   in1  net plates_in      items iron-plate                     attach 6.5,2.5 E   carriers gears/f0..f1, gears/in1b0..in1b5
   out  out  net gear           items iron-gear-wheel                attach 6.5,8.5 W   carriers gears/o0..o1, gears/outb0..outb5
-  size      6x7 (its own frame)
+  box      (0,0) (5,6) (its own frame)
 ```
 
 **What goes wrong here.** A parameter a module declares without a default and an instance leaves
@@ -977,12 +977,12 @@ wire from the parent to `fe_start.g1` is refused. The module declares a circuit 
 on its edge instead, and gates its machines on it; the parent wires to the port as to any end:
 
 ```
-module IronStart size 18x33 {
+module IronStart box (0,0) (17,32) {
   port gear_ctl : wire red @(7, 0, n)                     # a circuit point on the north edge, column 7
   g1 = Assembler<recipe=iron-gear-wheel> @(8, 19) when gear_ctl.iron-gear-wheel < 100
   ...
 }
-fe_start = IronStart @(1026, 1084)
+fe_start = IronStart @(26, 84)
 set bus_ge: read=hold-all                          # the bus belt's gears, read whole
 wire gear_ctl red: bus_ge -> fe_start.gear_ctl
 ```
@@ -990,7 +990,7 @@ wire gear_ctl red: bus_ge -> fe_start.gear_ctl
 The outer wire and the port's wire are one network (named by the outer one), laid between the
 real ends: the bus belt's reader and g1 directly when they are within a wire's reach, else through
 a medium pole on the port's tile (`wire gear_ctl: through port fe_start.gear_ctl on a
-medium-electric-pole at 1033.5,1093.5`) and the poles the area has. A port used inside that no
+medium-electric-pole at 33.5,93.5`) and the poles the area has. A port used inside that no
 wire outside reaches, or one wired outside that nothing inside uses, is a `no-wire` line on
 `port fe_start.gear_ctl`.
 
@@ -1019,7 +1019,7 @@ is unplaced: nothing lays it, and its nets stay unrouted. `fk layout` places the
 the instances moving under a potential that keeps the belts between them short and uncrowded:
 
 ```
-fk layout layout.fk --plot 34x44
+fk layout layout.fk --plot 0,0,33,43
 ```
 
 ```
@@ -1104,7 +1104,7 @@ belts): here the gear belt is one belt, in a base a furnace column's ore pulls t
 as hard as a circuit trickle.
 
 ```
-fk layout territory.fk --plot 40x40
+fk layout territory.fk --plot 0,0,39,39
 ```
 
 ```
@@ -1160,7 +1160,7 @@ layout world: 3 modules, 3 placed now, 0 kept, 0 fixed; 2 nets; plot 120x120 (--
 the design's word), and `out\territories.json` marks the cell `"pinned": "iron-ore#1"`. Without
 a terrain file the pin is a note (`no-terrain`) and the module is placed as a movable one.
 
-**compact.fk** is a sealed module laid out loose: a 40x30 frame round two assemblers and a
+**compact.fk** is a sealed module laid out loose: a box (0,0) (39,29) round two assemblers and a
 beacon. `fk compact` squeezes a sealed module round what it holds:
 
 ```
@@ -1168,19 +1168,25 @@ fk compact compact.fk Spread
 ```
 
 ```
-compact Spread: 2 bodies from 3 instances, 3 ports, 3 nets; frame 40x30; pull 200, gap 1, margin 2
-  squeeze 1: frame 40x30 -> 12x16 (84.0% less), estimated belts 97, 10 sweeps
-  squeeze 2: frame 12x16 -> 12x14 (12.5% less), estimated belts 20, 8 sweeps
-  squeeze 3: frame 12x14 -> 12x14 (0.0% less), estimated belts 16, 5 sweeps
-  squeeze 4: frame 12x14 -> 8x10 (52.4% less, forced), estimated belts 11, 8 sweeps
-  squeeze 5: frame 8x10 -> 8x10 (0.0% less), estimated belts 10, 4 sweeps
+compact Spread: 2 bodies from 3 instances, 3 ports, 3 nets; frame (0,0) (39,29); pull 200, gap 1, margin 2
+  squeeze 1: frame (0,0) (39,29) -> (13,6) (24,21) (84.0% less), estimated belts 97, 10 sweeps
+  squeeze 2: frame (13,6) (24,21) -> (13,6) (24,19) (12.5% less), estimated belts 25, 6 sweeps
+  squeeze 3: frame (13,6) (24,19) -> (13,6) (24,18) (7.2% less), estimated belts 19, 6 sweeps
+  squeeze 4: frame (13,6) (24,18) -> (13,6) (24,18) (0.0% less), estimated belts 17, 4 sweeps
+  squeeze 5: frame (13,6) (24,18) -> (15,8) (22,16) (53.9% less, forced), estimated belts 9, 4 sweeps
+  squeeze 6: frame (15,8) (22,16) -> (15,8) (22,16) (0.0% less), estimated belts 9, 4 sweeps
     no frame a twenty-fifth smaller holds the bodies pushed in: stop
 ```
 
-(each `squeeze` line ends with its seconds). With `--write` it prints `wrote 7 lines into
-compact.fk: size 8x10` and the file holds `module Spread size 8x10`, the ports at `@(4, 0, n)`,
-`@(6, 9, s)` and `@(7, 9, e)`, `g` at `@(2, 2)`, `b` at `@(5, 2)` and `h` at `@(3, 7)`. Built on a 60x60 plot the
-loose file gives `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 112 entities, 104 edges, 0 underground pairs` (93 belt pieces); the squeezed one `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 32 entities, 28 edges, 1 underground pairs` (18).
+(each `squeeze` line ends with its seconds). The module's origin never moves: the frame is a box
+about it that shrinks round the bodies where they stand. With `--write` it prints `wrote 7 lines
+into compact.fk: box (15,8) (22,16)` and the file holds `module Spread box (15,8) (22,16)`, its
+origin now well outside its area, the ports at `@(15, 8, n)`, `@(17, 16, s)` and `@(22, 16, e)`,
+`g` at `@(16, 11)`, `b` at `@(19, 11)` and `h` at `@(19, 15)`; `s = Spread @(0, 0)` still puts
+every machine where it stood. Built on a 60x60 plot the loose file gives `compact: 3 nets: 3
+connected, 0 open, 0 unrouted; 0 SPILL; 112 entities, 104 edges, 0 underground pairs` (93 belt
+pieces); the squeezed one `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 32
+entities, 28 edges, 0 underground pairs` (18).
 
 **The idea.** The layout Lagrangian above, with one more term: a **pull** on every body toward the
 frame's centre, its footprint times its distance (`--pull`, milli-tiles per tile per 100 tiles of
@@ -1190,14 +1196,14 @@ touches moves as one rigid **body**: the beacon stands against `g`, so the two m
 body never turns, and keeps `--gap` free tiles (default 1) from every other one, the channel a
 pole or a belt needs. After the sweeps, the box round the bodies (footprints and belt ends) grown
 by `--margin` (default 2) becomes the new frame, and each port slides along its own side to face
-its partner's belt end inside (`gears` from `@(30, 29, s)` to `@(6, 9, s)`). It squeezes again in the smaller
-frame; when a squeeze takes less than 1 % (a body held at the edge by its port's belt, squeeze 3)
+its partner's belt end inside (`gears` from `@(30, 29, s)` to `@(17, 16, s)`). It squeezes again in the smaller
+frame; when a squeeze takes less than 1 % (a body held at the edge by its port's belt, squeeze 4)
 the next one is **forced**: the frame loses a twenty-fifth of each side (two tiles at least) at
 each end, on both axes, else the height alone, else the width alone, and the bodies past the
 margin are pushed in, each pushing what it meets with the gap kept; when no push holds, the bodies
 the smaller frame no longer holds are placed again where they fit nearest their partners (here
-squeeze 4). The ports slide in with the edge. A squeeze where a body fits nowhere or a net cannot
-reach its consumers goes back to the frame before and stops; here the next frame, 4x6, would
+squeeze 5). The ports slide in with the edge. A squeeze where a body fits nowhere or a net cannot
+reach its consumers goes back to the frame before and stops; here the next frame, 4 by 5, would
 leave no room for the margin. Without a module it squeezes every sealed module of the top level that holds placed
 modules (a river's columns, the core's stacks; not a mine on ore or an oil field on its wells).
 `--world` then takes the squeezed modules' `@(x, y)` off the top level and lets the territory
@@ -1304,7 +1310,7 @@ domain's. `NO_POWER` (every chapter): the factory's poles reach no grid with gen
 > base. So a net that fails, a route step that runs for minutes, or a module that reroutes when you
 > changed something else is a design fault, not a router fault: the hierarchy is missing or wrong
 > where it happened. The fix is always the same and always the designer's: seal the sub-unit
-> (`module NAME size WxH { port ... }`), build it alone on the lab, then compose, so that a change
+> (`module NAME box (x0,y0) (x1,y1) { port ... }`), build it alone on the lab, then compose, so that a change
 > inside one module can never touch another. Each level routes a handful of nets: `fk check` says
 > `flat` for a level past 60, and the build's `level` lines give every level's nets, seconds and
 > frame (a minute at one level is too long). This chapter is that fix, shown once.
@@ -1324,7 +1330,7 @@ kind Beacon = Entity<name=beacon, modules=speed-module-2>
 Then four more sealed modules (`Plas2`, `RedB`, `PlasPair`, `RedPair`) and the chain itself:
 
 ```
-module RedMod size 74x56 {
+module RedMod box (0,0) (73,55) {
   port cu_in   : in  copper-ore | copper-ore @(3, 55, s)
   port fe_in   : in  iron-ore | iron-ore     @(13, 55, s)
   port gas_in  : in  petroleum-gas           @(29, 55, s)
@@ -1536,7 +1542,7 @@ world design (`game\nauvis.fk`) places them: every top-level sealed instance the
 `@(x, y)` its corner in map coordinates (its origin, which a turned instance turns about), `size
 WxH` its ground. A plot owns every tile inside it and plots never overlap. Your run starts with
 one plot, `world.fk`, 2000x2000, and this file is what goes inside it, or a plot of its own:
-`import BusBase from "busbase.fk"` and `base = BusBase @(70, -40) size 172x82` in `nauvis.fk`. The
+`import BusBase from "busbase.fk"` and `base = BusBase @(70, -40) box (0,0) (171,81)` in `nauvis.fk`. The
 route step took 1.4 s for the 38 nets (`out\timings.txt`). In the lab it stood whole, and by game
 minute 30 science ran at the model's rates.
 
@@ -1586,7 +1592,7 @@ alone plastic-cell on lab (free): slot X,Y (WxH tiles for 19x27), workspace lab\
   chain goes on the lab without its requesters: a file with the `RedMod` line alone.
 - The lab has no edge. Each factory gets a slot sized to it in 200-tile cells and keeps it while
   it fits; building it again empties the slot first. `--keep` lays over what stands and routes
-  only the stale nets; `--size 60x40` sets the plot when no world design places it.
+  only the stale nets; `--box (0,0) (59,39)` sets the plot when no world design places it.
 
 `fk lab NAME --measure 60` (or `fk measure X0,Y0,X1,Y1 --seconds 60` on any area) reads what the
 machines really make against the rate model. The shape:
@@ -1824,7 +1830,7 @@ stands as a file on the host first. `keep-out in module Cell: a footprint is in 
 a module is placed in many places, so its inside keeps to its `shape` instead. `FAILED cable:
 UNREACHED consumer0`: the footprint leaves the net no way round; its old route stands (`route
 --failed keep`) and the line names it until the footprint or the machines move. `--within at the
-top level needs the plot`: `fk layout` without the surface file's plot line takes `--plot WxH`.
+top level needs the plot`: `fk layout` without the surface file's plot line takes `--plot X0,Y0,X1,Y1`.
 
 ## 16. gleba-flux.fk and gleba-iron.fk: Gleba, sushi loops and spoilage
 
@@ -1836,7 +1842,7 @@ its nutrients burner and its built-in +50%.
 reads the whole loop on a wire of its own and acts on the count of one item:
 
 ```
-module GateR<item, items, amount=auto> size 9x3 {
+module GateR<item, items, amount=auto> box (0,0) (8,2) {
   ...
   wire lw red: s
   set s: read=hold-all
@@ -1844,7 +1850,7 @@ module GateR<item, items, amount=auto> size 9x3 {
   set src.out: filter=$item
   net sp items spoilage limited "...": sp_in -> sp_out
 }
-module BioLoop<recipe, items, out, amount> size 7x3 {
+module BioLoop<recipe, items, out, amount> box (0,0) (6,2) {
   ...
   a = Machine<entity=biochamber, recipe=$recipe> @(3, 1) when lw.$out < $amount
   net s items $items limited "...": s_in, a -> a, s_out

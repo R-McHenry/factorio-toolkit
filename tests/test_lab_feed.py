@@ -13,7 +13,7 @@ from fkcore import alone, standin
 from fkcore import script as scriptmod
 
 MODS = """
-module PairT size 8x6 {
+module PairT box (0,0) (7,5) {
   port pin  : in iron-plate | copper-cable @(0, 2, w)
   port cout : out electronic-circuit @(7, 2, e)
   a = Assembler<recipe=electronic-circuit> @(4, 2)
@@ -22,7 +22,7 @@ module PairT size 8x6 {
 }
 """
 FLUID = """
-module PlasT size 12x10 {
+module PlasT box (0,0) (11,9) {
   port gas_in : in petroleum-gas @(0, 4, w)
   port c_in   : in coal @(2, 0, n)
   port p_out  : out plastic-bar @(11, 4, e)

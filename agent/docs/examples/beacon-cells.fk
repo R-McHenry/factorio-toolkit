@@ -11,7 +11,7 @@ kind Beacon = Entity<name=beacon, modules=speed-module-2>
 
 # one furnace: ore north up the west belt (both lanes), plates back south on the east belt; the
 # beacon stands two tiles west of the furnace, so it reaches it and the next cell's furnace too
-module FurnB<plate, ore> size 10x3 {
+module FurnB<plate, ore> box (0,0) (9,2) {
   port ore_in  : in  $ore | $ore @(3, 2, s)
   port ore_out : out $ore | $ore @(3, 0, n)
   port pl_in   : in  $plate @(9, 0, n)
@@ -25,7 +25,7 @@ module FurnB<plate, ore> size 10x3 {
 
 # green circuits: a cable assembler hands straight to the circuit assembler below it; copper and
 # iron up the west belt, a lane each, circuits back down the east one
-module GreenB size 10x7 {
+module GreenB box (0,0) (9,6) {
   port in_in  : in  copper-plate | iron-plate @(3, 6, s)
   port in_out : out copper-plate | iron-plate @(3, 0, n)
   port g_in   : in  electronic-circuit @(9, 0, n)

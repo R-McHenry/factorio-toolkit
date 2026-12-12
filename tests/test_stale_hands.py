@@ -187,12 +187,12 @@ CAT = Catalog.load()
 
 def boot(recipe):
     """exp10's boot_a in small: a chest, its fast inserter and an assembler making ``recipe``."""
-    lay = fkp.loads("fkp 2 factory b\nsize 7x3\ne box/c0 wooden-chest 0,1\n"
+    lay = fkp.loads("fkp 2 factory b\nbox 0,0 6,2\ne box/c0 wooden-chest 0,1\n"
                     "e ~n/i0 fast-inserter 1,1 W net=n\n"
                     f"e m/m0 assembling-machine-1 3,1 recipe={recipe}\n"
                     "e ~o/o0 fast-inserter 5,1 W net=o\n"
                     "e box/c1 wooden-chest 6,1\n")
-    return compose.compose(fkp.loads("fkp 2 surface nauvis\nplot b origin 0,0 rot 0 size 7x3\n"),
+    return compose.compose(fkp.loads("fkp 2 surface nauvis\nplot b origin 0,0 rot 0 box 0,0 6,2\n"),
                            {"b": lay}, CAT)
 
 

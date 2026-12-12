@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 31x14
+box 0,0 30,13
 inst b Bal4 origin 0,0 rot 0 sig bdabcaa6ab
 inst b/bal Literal file='C:\Users\Admin\zybo\factorio-design\v5\.claude\worktrees\corpus\fkcore\data\balancers\b4.txt' origin 7,3 rot 0 sig 3639c8658b
 port b.i0 at 0,5 dir E lane LR items iron-plate|iron-plate

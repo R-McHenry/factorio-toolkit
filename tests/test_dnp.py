@@ -37,7 +37,7 @@ CAT = Catalog.load()
 CELLS = os.path.join(os.path.dirname(__file__), "..", "kickoff", "template", "game", "cells.fk")
 
 SRC = """import FurnaceCell from "cells.fk"
-module Gears size 12x8 {
+module Gears box (0,0) (11,7) {
   port fe : in iron-plate @(0, 2, w)
   g1 = Assembler<recipe=iron-gear-wheel> @(3, 2)
   box = Chest<provider, limit=10> @(8, 2)
@@ -60,7 +60,7 @@ class DnpBuildTest(unittest.TestCase):
         shutil.copy(CELLS, self.dir)
         self.write("t.fk", SRC)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
-                                     "place t = t origin 0,0 rot 0 size 60x60\n")
+                                     "place t = t origin 0,0 rot 0 box 0,0 59,59\n")
         self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                        "read_surface nauvis\nread_terrain none\nelaborate\n"
                                        "report_rates\nplace\nroute --only stale --ug yellow\n"
@@ -190,7 +190,7 @@ class DnpEditTest(unittest.TestCase):
 class DnpCoverTest(unittest.TestCase):
     def test_a_dnp_pole_powers_nothing(self):
         from fkcore.cover import cover_power
-        lay = fkp.Layout("factory", "t", size=(12, 8))
+        lay = fkp.Layout("factory", "t", box=(0, 0, 11, 7))
         lay.put("a/m0", "assembling-machine-1", 2, 2, 0)          # cells 1..3, 1..3
         lay.put("p/m0", "medium-electric-pole", 4, 2, 0)
         poles, _rep = cover_power(lay, CAT)
@@ -203,7 +203,7 @@ class DnpCoverTest(unittest.TestCase):
         # FRICTION 11-11 (the bootstrap stages): a 39-entity seed among 1590 DNP rows came with 94
         # poles. The cover still lays them all, ready; only the ones the built part needs are built
         from fkcore.cover import cover_power
-        lay = fkp.Layout("factory", "t", size=(60, 8))
+        lay = fkp.Layout("factory", "t", box=(0, 0, 59, 7))
         lay.put("src/p", "medium-electric-pole", 0, 0, 0)
         lay.put("a/m0", "assembling-machine-1", 12, 2, 0)         # cells 11..13, 1..3
         lay.put("b/m0", "assembling-machine-1", 40, 2, 0, {"dnp": 1})   # cells 39..41, 1..3

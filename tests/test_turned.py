@@ -22,6 +22,7 @@ from unittest import mock
 from fkcore import apply as applymod, compose, fkp, link, scene, sense
 from fkcore import own as ownmod
 from fkcore.catalog import Catalog
+from tests import plot_box
 
 
 def setUpModule():
@@ -61,8 +62,8 @@ LIVE_TURNED = {
 def composed(plot, module, at, size):
     with open(os.path.join(DATA, f"{module}.fkp"), encoding="utf-8") as fh:
         lay = fkp.loads(fh.read())
-    return compose.compose(fkp.loads(f"fkp 2 surface nauvis\nplot {plot} origin {at} rot 0 size "
-                                     f"{size} module={module}\n"), {plot: lay}, CAT)
+    return compose.compose(fkp.loads(f"fkp 2 surface nauvis\nplot {plot} origin {at} rot 0 box "
+                                     f"{plot_box(size)} module={module}\n"), {plot: lay}, CAT)
 
 
 def local(key):

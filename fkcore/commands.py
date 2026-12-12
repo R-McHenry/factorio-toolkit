@@ -290,7 +290,8 @@ def render(path, cat=None) -> str:
     """``fk render FILE.fkp``: the layout drawn as text, its whole plot."""
     cat = cat or Catalog.load()
     lay = fkp.load(path)
-    w, h = lay.size
-    surface = fkp.loads(f"fkp 2 surface view\nplot {lay.name} at 0,0 rot 0 size {w}x{h}\n")
+    x0, y0, x1, y1 = lay.box
+    surface = fkp.loads(f"fkp 2 surface view\nplot {lay.name} origin 0,0 rot 0 box {x0},{y0} "
+                        f"{x1},{y1}\n")
     return compose.render(compose.compose(surface, {lay.name: lay}, cat), cat,
-                          (0, 0, w - 1, h - 1))
+                          (x0, y0, x1, y1))

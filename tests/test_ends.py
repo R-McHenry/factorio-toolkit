@@ -170,7 +170,7 @@ class AsAStep(_Case):
                      "out = Chest<provider, rate=2/s> @(18, 4)\n"
                      "net fe: src -> g\nnet gw: g -> out\n")
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 30x20\n")
+            fh.write("surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box 0,0 29,19\n")
         fkb = os.path.join(d, "nauvis.build.fkb")
         with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
             fh.write("unread hand=fast-inserter pole=medium-electric-pole\n"

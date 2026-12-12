@@ -21,8 +21,8 @@ def setup():
     flat = elaborate(f, dict(f.modules), CAT, "gears")
     lay, _ = expand.expand_factory(flat, CAT)
     lay.name = "gears"
-    w, h = lay.size
-    surface = fkp.loads(f"fkp 2 surface nauvis\nplot gears origin 30,-20 rot 0 size {w}x{h}\n")
+    b = lay.box
+    surface = fkp.loads(f"fkp 2 surface nauvis\nplot gears origin 30,-20 rot 0 box {b[0]},{b[1]} {b[2]},{b[3]}\n")
     s = compose.compose(surface, {"gears": lay}, CAT)
     return s, {"gears": flat}, {"gears": rates.solve(flat)}
 

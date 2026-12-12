@@ -13,7 +13,7 @@ from fkcore import connect
 from tests.test_stacks import flat_of, routed, CAT
 
 PAIR = """
-module PairM<a, b> size 8x6 {
+module PairM<a, b> box (0,0) (7,5) {
   port a_in : in  $a @(1, 0, n)
   port b_in : in  $b @(5, 0, n)
   port p    : out $a | $b @(3, 5, s)
@@ -22,7 +22,7 @@ module PairM<a, b> size 8x6 {
   lanes x | y
 }
 # a tap's end: the pair runs straight past two chests to an end port (corecells.fk's TapArm)
-module Arm<a, b> size 7x7 {
+module Arm<a, b> box (0,0) (6,6) {
   port t     : in  $a | $b @(3, 0, n)
   port t_out : out $a | $b @(3, 6, s)
   ca = Chest<provider, limit=4> @(1, 3)

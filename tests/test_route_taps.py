@@ -19,7 +19,7 @@ from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
 
-CABLE = """module Cab size 20x14 {
+CABLE = """module Cab box (0,0) (19,13) {
   q  = Chest<requester, item=copper-plate, rate=2> @(1, 6)
   a1 = Assembler<recipe=copper-cable> @(8, 3)
   a2 = Assembler<recipe=copper-cable> @(8, 10)
@@ -68,7 +68,7 @@ class TapsTest(unittest.TestCase):
         os.makedirs(os.path.join(self.dir, "out"))
         for name, text in (("t.fk", CABLE),
                            ("nauvis.surface", "surface nauvis\nterrain none\n"
-                                              "place t = t origin 0,0 rot 0 size 30x30\n"),
+                                              "place t = t origin 0,0 rot 0 box 0,0 29,29\n"),
                            ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                                 "read_surface nauvis\nread_terrain none\n"
                                                 "elaborate\nplace\n"
@@ -148,7 +148,7 @@ class TapsTest(unittest.TestCase):
         self.assertEqual(self.route(fast=True)["h/k"], 1)
 
 
-PAIR = """module Pair size 16x10 {
+PAIR = """module Pair box (0,0) (15,9) {
   q  = Chest<requester, item=copper-plate, rate=2> @(1, 3)
   fe = Chest<requester, item=iron-plate, rate=2> @(14, 3)
   a  = Assembler<recipe=copper-cable> @(5, 3)

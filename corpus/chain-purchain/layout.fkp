@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 100x56
+box 0,0 99,55
 inst purchain PurChain origin 4,4 rot 0 sig e78e12b2d5
 inst purchain/fes/0 FurnB ore=iron-ore plate=iron-plate origin 68,36 rot 0 sig 857fb36f6b
 inst purchain/fes/0/b Beacon origin 68,36 rot 0 sig 0ba690cc2a

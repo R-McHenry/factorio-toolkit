@@ -18,7 +18,7 @@ surface  nauvis
 mode     play
 terrain  map
 catalog  base
-place iron = iron origin 0,0 rot 0 size 90x70
+place iron = iron origin 0,0 rot 0 box 0,0 89,69
 """
 SCRIPT = """\
 unread          hand=fast-inserter pole=medium-electric-pole
@@ -112,7 +112,7 @@ class TerrainFlowTest(unittest.TestCase):
         self.assertIn("4/4 drills with ore under every tile, 36 ore tiles under them (36.0k)", floor)
         terr = self.read("read_terrain.txt")
         self.assertIn("blocked 646 tiles: water 540, cliffs 13 (106 tiles), other 0", terr)
-        self.assertIn("plot iron origin 0,0 rot 0 size 90x70: 540 water; 104 cliff; 0 other blocked tiles; "
+        self.assertIn("plot iron origin 0,0 rot 0 box 0,0 89,69: 540 water; 104 cliff; 0 other blocked tiles; "
                       "iron-ore #1", terr)
         self.assertIn("2 trees, 0 rocks", terr)
 

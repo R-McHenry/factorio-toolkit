@@ -1,7 +1,7 @@
 # bay_grnbay.fk: written by lab-session/gridgen.py: grnbay to the slot contract
 import GrnChain from "grnchain.fk"
 
-module Bay_grnbay size 104x128 {
+module Bay_grnbay box (0,0) (103,127) {
   port s0n : in copper-ore @(0, 4, w) rate=5.2771/s
   port s0s : in copper-ore @(0, 68, w) rate=5.2771/s
   port s1n : in iron-ore @(0, 6, w) rate=25.5635/s

@@ -56,7 +56,8 @@ class BusBaseTest(unittest.TestCase):
         # Rory: spine factories perpendicular to the bus, not parallel: each is taller (north-
         # south) than it is wide along the bus
         for path in ("fe", "cu", "circ", "mall", "sci"):
-            w, h = self.flat.insts[path].size
+            x0, y0, x1, y1 = self.flat.insts[path].box
+            w, h = x1 - x0 + 1, y1 - y0 + 1
             self.assertGreater(h, w, path)
 
     def test_the_contract_reads_the_smelters_and_the_stack(self):
@@ -91,7 +92,7 @@ cubus = Bus<belts=1, item=copper-plate>(in1: c, t2: y) @(4, 30)
 class InLineTest(unittest.TestCase):
     def test_an_endpoint_in_line_with_the_bus_keeps_the_packed_place(self):
         text = """
-module Rib size 16x10 {
+module Rib box (0,0) (15,9) {
   port iron : in iron-plate @w
   g = AsmRow<n=1, recipe=iron-gear-wheel> @(2, 1)
   net fe: iron -> g

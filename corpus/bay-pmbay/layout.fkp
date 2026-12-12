@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 98x132
+box 0,0 97,131
 inst bay_pmbay Bay_pmbay origin 4,4 rot 0 sig 0d3c28f193
 inst bay_pmbay/c1 PMChain origin 8,7 rot 0 sig 12fdcb9733
 inst bay_pmbay/c1/cua/0 FurnB ore=copper-ore plate=copper-plate origin 8,38 rot 0 sig e7a2c153ff

@@ -9,7 +9,7 @@ import FurnB, Beacon1, Asm3P from "flowercells.fk"
 # Copper down the west belt (from the north springs; the leftover leaves south for the tap),
 # LDS out down the near east belt, steel | plastic up the far east belt (long hand).
 # Beacon x 0..2, copper x 3, hand x 4, assembler x 5..7, hand x 8, LDS x 9, steel|plastic x 10.
-module LdsB size 11x3 {
+module LdsB box (0,0) (10,2) {
   port cu_in  : in  copper-plate @(3, 0, n)
   port cu_out : out copper-plate @(3, 2, s)
   port l_in   : in  low-density-structure @(9, 0, n)
@@ -28,7 +28,7 @@ module LdsB size 11x3 {
 
 # SpringN: spring.fk's brick with 12 furnaces a column (24 furnaces, ~50 plates/s capacity; one
 # lane a column carries 22.5/s, so ~45/s leave). Used for the iron (43 ore/s in) and the steel.
-module SpringN<plate=iron-plate, ore=iron-ore> size 27x50 {
+module SpringN<plate=iron-plate, ore=iron-ore> box (0,0) (26,49) {
   port ore : in  $ore | $ore @(6, 49, s)
   port pa  : out $plate @(10, 49, s)
   port pb  : out $plate @(20, 49, s)

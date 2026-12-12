@@ -846,8 +846,9 @@ class Pass:
         self.flat, self.layout, self.cat, self.limit = flat, lay, cat, limit
         # PLAN-FOOTPRINT wave 2: route.region_of(net, ends), the tiles a footprint keeps a net off
         self.region_of = region_of if getattr(region_of, "on", False) else None
-        w0, h0 = lay.size or (0, 0)
-        self.box = box or (0, 0, w0, h0)
+        # the pipe world's box leaves its last column and row out (``_World.inside``)
+        b = lay.box or (0, 0, -1, -1)
+        self.box = box or (b[0], b[1], b[2] + 1, b[3] + 1)
         keep = set()
         for name, job in (jobs if jobs is not None else routemod.jobs(flat, lay, cat)).items():
             if not job.fluid:

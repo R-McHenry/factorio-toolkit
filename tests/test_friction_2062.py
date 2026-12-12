@@ -16,7 +16,7 @@ from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
 
-MALL = """module M size 30x14 {
+MALL = """module M box (0,0) (29,13) {
   port fe_in : in iron-plate @(0, 5, w)
   ga = Assembler<recipe=iron-gear-wheel> @(5, 2)
   gb = Assembler<recipe=iron-gear-wheel> @(11, 2)
@@ -29,7 +29,7 @@ m = M @(4, 0)
 net feed: src -> m.fe_in
 """
 
-OIL = """module Oil size 26x30 {
+OIL = """module Oil box (0,0) (25,29) {
   pj1  = Pumpjack                                   @(8, 26)
   pj3  = Pumpjack                                   @(18, 26)
   ref  = Refinery<recipe=basic-oil-processing>      @(12, 15)
@@ -51,7 +51,7 @@ class FrictionTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("t.fk", MALL)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
-                                     "place t = t origin 0,0 rot 0 size 50x50\n")
+                                     "place t = t origin 0,0 rot 0 box 0,0 49,49\n")
         self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                        "read_surface nauvis\nread_terrain none\nelaborate\n"
                                        "place\nroute --only stale --ug yellow\nfloorplan\n"
@@ -127,7 +127,7 @@ class FrictionTest(unittest.TestCase):
         ref = next(r for r in rows if r["name"] == "oil-refinery")
         self.assertEqual(ref["recipe"], "basic-oil-processing")
         capture.write(os.path.join(self.dir, "captured", "oil.json"), {"entities": rows})
-        self.write("t.fk", 'module Box size 40x40 {\n'
+        self.write("t.fk", 'module Box box (0,0) (39,39) {\n'
                            '  o = Literal<file="captured/oil.json"> @(3, 3)\n}\n'
                            "b = Box @(0, 0)\n")
         os.remove(os.path.join(self.dir, "t.fkp"))

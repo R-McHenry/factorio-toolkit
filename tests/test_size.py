@@ -17,6 +17,7 @@ from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 from fkcore.lang import FkSyntaxError
+from tests import plot_box
 
 CAT = Catalog.load()
 
@@ -98,7 +99,7 @@ class LanguageTest(unittest.TestCase):
         flat = elaborate(f, {}, CAT, "t")
         self.assertEqual((len(flat.insts["r"].machines), flat.insts["r"].params["n"],
                           flat.insts["r"].auto), (2, 2, (2, 9)))
-        lay = fkp.loads("fkp 2 factory t\nsize 30x9\ninst r AsmRow n=7 recipe=pipe origin 0,0 rot 0 "
+        lay = fkp.loads("fkp 2 factory t\nbox 0,0 29,8\ninst r AsmRow n=7 recipe=pipe origin 0,0 rot 0 "
                         "sig 0\n")
         self.assertEqual(len(elaborate(f, {}, CAT, "t", lay).insts["r"].machines), 7)
         self.assertEqual(len(elaborate(f, {}, CAT, "t", lay, {"r": 5}).insts["r"].machines), 5)
@@ -280,7 +281,7 @@ class LabsTest(unittest.TestCase):
 
 
 class FitTest(unittest.TestCase):
-    PLACES = {"t": type("P", (), {"w": 60, "h": 40, "rot": 0})()}
+    PLACES = {"t": type("P", (), {"area": (0, 0, 59, 39), "rot": 0})()}
 
     def test_a_grown_row_into_the_next_one_and_past_the_plot(self):
         # 6 plates/s: 19.2 furnaces -> 20, 40 tiles; 6.0 ore/s: 12 drills, 18 tiles
@@ -303,8 +304,12 @@ class FitTest(unittest.TestCase):
         wide = sized(text.replace("rate=6/s", "rate=10/s").replace("@(30, 12)", "@(4, 30)")
                      .replace("MinerRow<n=1, resource=coal>", "MinerRow<n=2, resource=coal>"))
         self.assertEqual(counts(wide), {"ore": 20, "smelt": 32})
-        self.assertIn("n=32 (auto) makes it 64x7 at @(0, 10): it runs past plot t (60x40 in the "
-                      "factory's frame), x to 63", [c.msg for c in size.fit(wide, self.PLACES, CAT)])
+        msgs = [c.msg for c in size.fit(wide, self.PLACES, CAT)]
+        self.assertIn("n=32 (auto) makes it 64x7 at @(0, 10): it runs past plot t (its area "
+                      "0,0..59,39 in the factory's cells), x to 63", msgs)
+        # the ore row turned about its origin reaches west of the plot's first column
+        self.assertIn("n=20 (auto) makes it 30x7 at @(18, 6, rot 2): it runs past plot t (its area "
+                      "0,0..59,39 in the factory's cells), x from -11", msgs)
 
     ELL = ("module Ell shape (0,0) (19,0) (19,7) (9,7) (9,15) (0,15) {\n"
            "  port fe_in : in iron-plate @w\n  port g_out : out iron-gear-wheel @(12, 0, n)\n"
@@ -351,7 +356,7 @@ class FlowTest(unittest.TestCase):
     def game(self, fk, surface_extra="", script=None, plot="96x64"):
         files = {"main.fk": fk,
                  "nauvis.surface": f"surface nauvis\nterrain none\n"
-                                   f"place main = main origin 0,0 rot 0 size {plot}\n{surface_extra}",
+                                   f"place main = main origin 0,0 rot 0 box {plot_box(plot)}\n{surface_extra}",
                  "nauvis.build.fkb": script or ("unread hand=fast-inserter pole=medium-electric-pole\n"
                                                 "read_surface nauvis\nread_terrain none\n"
                                                 "elaborate\nsize\nreport_rates\n"

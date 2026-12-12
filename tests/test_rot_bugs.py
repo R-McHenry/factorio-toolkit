@@ -10,7 +10,7 @@ small test each.
 """
 import unittest
 
-from fkcore import compose, expand, lang
+from fkcore import expand, lang
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -30,13 +30,12 @@ class UnturnTest(unittest.TestCase):
                     for y in range(h):
                         # the cell's middle in doubled integers (cells.centre2), where the
                         # placement puts the cell
-                        at = expand.corner_transform((7, -3, rot), (w, h))
+                        at = expand.hint_transform((7, -3, rot))
                         tx, ty = at.cell(x, y)
                         self.assertEqual(expand._own2(at, 2 * tx + 1, 2 * ty + 1),
                                          (2 * x + 1, 2 * y + 1),
                                          f"cell {x},{y} of {w}x{h} at rot {rot}")
-                        self.assertEqual(compose.unturn_cell(
-                            *compose.turn_cell(x, y, rot, (w, h)), rot, (w, h)), (x, y))
+                        self.assertEqual(at.inverse().cell(tx, ty), (x, y))
 
 
 class BeaconsTurnedTest(unittest.TestCase):

@@ -1,7 +1,7 @@
 """fkcore.compose: a surface's composed layout, its cell index and whose a cell is.
 
 The composed layout (CORE-V1.md §4.1) is every placed factory's .fkp turned into its plot plus the
-surface's own .fkp. It is computed, never stored. A plot ``origin X,Y rot R size WxH`` puts the
+surface's own .fkp. It is computed, never stored. A plot ``origin X,Y rot R box ...`` puts the
 factory's cell (0, 0) on the surface's cell (X, Y) and turns the factory R quarter turns
 clockwise about it (``Plot.transform``, SPEC G17). An entity goes with it
 (:func:`place_piece`): its footprint turns whole and its origin cell is the turned footprint's
@@ -19,7 +19,6 @@ plot, plus each factory's own) rather than raising: the caller decides; a writer
 """
 from __future__ import annotations
 
-import functools
 from dataclasses import dataclass, field
 
 from . import arms as armsmod
@@ -27,8 +26,7 @@ from . import cells
 from . import fkp as fkpmod
 from .transform import Transform
 
-__all__ = ["Placed", "Surface", "compose", "frame_turn", "turn_cell", "unturn_cell", "turn_box",
-           "turn_dir", "turn_piece", "place_piece", "plot_frame", "plot_transform", "render"]
+__all__ = ["Placed", "Surface", "compose", "turn_dir", "place_piece", "render"]
 
 
 @dataclass
@@ -96,38 +94,6 @@ class Surface:
         return out
 
 
-# -- a frame turned inside its own box (the layout tools' turn) ---------------------------------
-
-@functools.lru_cache(maxsize=4096)
-def frame_turn(rot, size) -> Transform:
-    """The transform that turns a frame of ``size`` (w, h), its first cell (0, 0), ``rot``
-    quarter turns clockwise and sets the turned frame's first cell back on (0, 0): how the
-    layout tools turn a piece they place by its corner."""
-    lx, ly = cells.turn_box((0, 0, int(size[0]) - 1, int(size[1]) - 1), rot)[:2]
-    return Transform(-lx, -ly, rot)
-
-
-def turn_cell(x, y, rot, size):
-    """A cell of a frame of ``size`` (w, h) turned ``rot`` quarter turns clockwise, the turned
-    frame's first cell set back on (0, 0) (:func:`frame_turn`)."""
-    if not rot % 4:
-        return x, y
-    return frame_turn(rot % 4, (size[0], size[1])).cell(x, y)
-
-
-def unturn_cell(x, y, rot, size):
-    """The inverse of :func:`turn_cell`: a cell of the turned frame -> the unturned frame's.
-    ``size`` is the **unturned** frame's (w, h)."""
-    if not rot % 4:
-        return x, y
-    return frame_turn(rot % 4, (size[0], size[1])).inverse().cell(x, y)
-
-
-def turn_box(b, rot, size):
-    """A box (first and last cells) of a frame of ``size`` turned with it (:func:`turn_cell`)."""
-    return frame_turn(rot % 4, (size[0], size[1])).box(b)
-
-
 def turn_dir(cat, name, d, rot):
     """An entity's direction once its frame turns ``rot``: ``d`` turned, and None for one with
     none whose footprint is square (a 1x2 with none takes the turned north, so it covers 2x1)."""
@@ -160,33 +126,6 @@ def place_piece(cat, name, cell, d, t):
     b = t.box(cat.box(name, cell, d))
     f = cells.footprint((0, 0), cat.size(name), nd)
     return (b[0] - f[0], b[1] - f[1]), nd
-
-
-def turn_piece(cat, name, cell, d, rot, size):
-    """:func:`place_piece` by the layout tools' turn of a frame of ``size`` (w, h)
-    (:func:`frame_turn`)."""
-    rot %= 4
-    if not rot:
-        return tuple(cell), d
-    return place_piece(cat, name, cell, d, frame_turn(rot, (size[0], size[1])))
-
-
-def plot_frame(p):
-    """(W, H): the factory frame a plot holds, in the factory's own cells: the plot's columns
-    and rows on the surface, swapped under a quarter turn. ``p`` is an ``fkp.Plot`` or a
-    ``surface.Place``."""
-    return (p.w, p.h) if p.rot % 2 == 0 else (p.h, p.w)
-
-
-def plot_transform(p, size=None) -> Transform:
-    """The factory's cells -> the surface's, for an ``fkp.Plot`` or a ``surface.Place``
-    (``p.transform()``). ``size``: a frame of another (W, H) than the plot's own, turned with
-    its first cell kept on the first cell of the plot's box."""
-    if size is None or (int(size[0]), int(size[1])) == plot_frame(p):
-        return p.transform()
-    x0, y0 = p.box()[:2]
-    t = frame_turn(p.rot % 4, (int(size[0]), int(size[1])))
-    return Transform(t.x + x0, t.y + y0, p.rot)
 
 
 def compose(surface: fkpmod.Layout, factories: dict, cat) -> Surface:
@@ -226,21 +165,17 @@ def compose(surface: fkpmod.Layout, factories: dict, cat) -> Surface:
         if fac is None:
             s.problems.append(f"plot {name}: no factory layout called {name}")
             continue
-        if fac.size is None:
-            s.problems.append(f"plot {name}: the factory layout has no size line")
+        if fac.box is None:
+            s.problems.append(f"plot {name}: the factory layout has no box line")
             continue
-        # the factory's frame is the plot's own (``plot_frame``), whatever the factory's size,
-        # so a factory that grows never moves on the map
-        fw, fh = plot_frame(p)
+        # the factory stands in the plot's area (a box in its own cells about its origin),
+        # whatever the factory's frame, so a factory that grows never moves on the map
         t = p.transform()
         x0, y0, x1, y1 = fkpmod.extent(fac)
-        if (x0, y0) != (0, 0) and (x0 < 0 or y0 < 0 or x1 >= fw or y1 >= fh):
+        a0, b0, a1, b1 = p.area
+        if x0 < a0 or y0 < b0 or x1 > a1 or y1 > b1:
             s.problems.append(f"plot {name}: the factory (its frame {x0},{y0}..{x1},{y1}) "
-                              f"does not fit the plot's {fw}x{fh}")
-        elif x1 >= fw or y1 >= fh:
-            tw, th = (x1 + 1, y1 + 1) if p.rot % 2 == 0 else (y1 + 1, x1 + 1)
-            s.problems.append(f"plot {name}: the factory ({tw}x{th} turned) does not fit "
-                              f"{p.w}x{p.h}")
+                              f"does not fit the plot's area {a0},{b0}..{a1},{b1}")
         s.problems.extend(f"{name}: {msg}" for msg in fkpmod.invariants(fac, cat))
         for key in sorted(fac.entities, key=fkpmod.natural_key):
             e = fac.entities[key]

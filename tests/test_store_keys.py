@@ -12,7 +12,7 @@ from fkcore.elaborate import elaborate
 CAT = Catalog.load()
 
 MALL = """
-module Mall size 16x10 {
+module Mall box (0,0) (15,9) {
   port fe_in : in iron-plate @(0, 2, w)
   pa = Assembler<recipe=iron-chest> @(7, 3)
   box = Chest<provider> @(12, 3)
@@ -26,7 +26,7 @@ GLASS_BODY = "".join(f"  p{i} = Chest<requester, item=iron-plate, rate=2/s> @(4,
                      for i in range(10)) \
     + "  net plates: " + ", ".join(f"p{i}" for i in range(10)) + " -> " \
     + ", ".join(f"c{i}" for i in range(10)) + "\n"
-GLASS = "module Glass size 30x28 {\n" + GLASS_BODY + "}\nm = Glass @(0, 0)\n"
+GLASS = "module Glass box (0,0) (29,27) {\n" + GLASS_BODY + "}\nm = Glass @(0, 0)\n"
 
 
 def _layout(src):

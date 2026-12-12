@@ -21,7 +21,7 @@
 # One electric furnace beside two belts: the ore runs up through every cell on the west belt, the
 # plates come back down the east one. No coal. One side, so the plates ride one lane: about 12 of
 # these fill it (7.5/s on yellow).
-module FurnaceCell<plate=iron-plate, ore=iron-ore> size 7x3 {
+module FurnaceCell<plate=iron-plate, ore=iron-ore> box (0,0) (6,2) {
   port ore_in  : in  $ore   @(0, 2, s)
   port ore_out : out $ore   @(0, 0, n)
   port pl_in   : in  $plate @(6, 0, n)
@@ -34,7 +34,7 @@ module FurnaceCell<plate=iron-plate, ore=iron-ore> size 7x3 {
 
 # Two electric furnaces facing each other across the plate belt, an ore belt outside each: the
 # plates ride both lanes, so 24 of these furnaces (12 cells) fill one yellow belt at 15/s.
-module FurnacePair<plate=iron-plate, ore=iron-ore> size 13x3 {
+module FurnacePair<plate=iron-plate, ore=iron-ore> box (0,0) (12,2) {
   port oa_in  : in  $ore   @(0, 2, s)
   port oa_out : out $ore   @(0, 0, n)
   port pl_in  : in  $plate @(6, 0, n)
@@ -52,7 +52,7 @@ module FurnacePair<plate=iron-plate, ore=iron-ore> size 13x3 {
 # One stone furnace: ore and fuel on the two lanes of one belt (ore left, fuel right), one inserter
 # takes both. The plates go back on the other belt. Feed it `net ore_ ... -> col.f_in` and
 # `net fuel ... -> col.f_in` with `lanes ore_ | fuel`.
-module StoneFurnaceCell<plate=iron-plate, ore=iron-ore, fuel=coal> size 6x2 {
+module StoneFurnaceCell<plate=iron-plate, ore=iron-ore, fuel=coal> box (0,0) (5,1) {
   port f_in   : in  $ore | $fuel @(0, 1, s)
   port f_out  : out $ore | $fuel @(0, 0, n)
   port pl_in  : in  $plate @(5, 0, n)
@@ -71,7 +71,7 @@ module StoneFurnaceCell<plate=iron-plate, ore=iron-ore, fuel=coal> size 6x2 {
 # col.pe_out -> ...`); several lines on one `lanes ore_ | fuel` pair make a bigger smelter, and
 # the router puts their plates on both lanes when they need it. It replaces the SmelterArray row:
 # on the lab, 12 cells made 450 plates/min to the stack's 445.
-module SmelterPair<plate=iron-plate, ore=iron-ore, fuel=coal> size 11x2 {
+module SmelterPair<plate=iron-plate, ore=iron-ore, fuel=coal> box (0,0) (10,1) {
   port pw_in  : in  $plate       @(0, 0, n)
   port pw_out : out $plate       @(0, 1, s)
   port f_in   : in  $ore | $fuel @(5, 1, s)
@@ -92,7 +92,7 @@ module SmelterPair<plate=iron-plate, ore=iron-ore, fuel=coal> size 11x2 {
 # the columns stand side by side and the ore runs along all their feet. Each column's plates leave
 # by its own port at the bottom, so `net each plates: cols[*].pl -> ...` makes a bus of plate
 # belts, one a column. Where the foot splits into a column the column gets half of what reaches it.
-module SmeltColumn<plate, ore> size 11x15 {
+module SmeltColumn<plate, ore> box (0,0) (10,14) {
   port ore_in  : in  $ore | $ore @(0, 12, w)
   port ore_out : out $ore | $ore @(10, 12, e)
   port pl      : out $plate      @(9, 14, s)
@@ -107,7 +107,7 @@ module SmeltColumn<plate, ore> size 11x15 {
 # One assembler, two ingredients on the two lanes of one belt (ins=A|B: A left, B right), its
 # product back down the other belt. AsmCell<recipe=transport-belt, ins=iron-plate|iron-gear-wheel,
 # out=transport-belt>.
-module AsmCell<recipe, ins, out> size 7x3 {
+module AsmCell<recipe, ins, out> box (0,0) (6,2) {
   port in_in   : in  $ins[0] | $ins[1] @(0, 2, s)
   port in_out  : out $ins[0] | $ins[1] @(0, 0, n)
   port out_in  : in  $out @(6, 0, n)
@@ -121,7 +121,7 @@ module AsmCell<recipe, ins, out> size 7x3 {
 }
 
 # One assembler, one ingredient up the west belt, its product back down the east one.
-module AsmCell1<recipe, ins, out> size 7x3 {
+module AsmCell1<recipe, ins, out> box (0,0) (6,2) {
   port in_in   : in  $ins @(0, 2, s)
   port in_out  : out $ins @(0, 0, n)
   port out_in  : in  $out @(6, 0, n)
@@ -142,7 +142,7 @@ kind GearCell = AsmCell1<recipe=iron-gear-wheel, ins=iron-plate, out=iron-gear-w
 # each outer belt, reached by a long-handed inserter over the circuits belt beside it, which takes
 # the circuits back down. Two cells are eight circuit assemblers: 480 circuits/min on the lab, to
 # the CircuitStack row's 450.
-module CircuitCell size 23x9 {
+module CircuitCell box (0,0) (22,8) {
   port wi_in  : in  iron-plate         @(0, 8, s)
   port wi_out : out iron-plate         @(0, 0, n)
   port wo_in  : in  electronic-circuit @(1, 0, n)
@@ -181,7 +181,7 @@ module CircuitCell size 23x9 {
 
 # One lab: two packs on the two lanes of one belt (packs=A|B: A left, B right), which runs on to
 # the next lab. Red and green unless you say.
-module LabCell<packs=automation-science-pack|logistic-science-pack> size 5x3 {
+module LabCell<packs=automation-science-pack|logistic-science-pack> box (0,0) (4,2) {
   port p_in  : in  $packs[0] | $packs[1] @(0, 2, s)
   port p_out : out $packs[0] | $packs[1] @(0, 0, n)
   stack p_in -> p_out
@@ -196,7 +196,7 @@ module LabCell<packs=automation-science-pack|logistic-science-pack> size 5x3 {
 # router can't split a belt of two paired lanes, so the header carries them apart). Stacked east,
 # the columns make a field and the packs run along all their headers: feed each pack from a chest
 # of its own (a two-item requester loads both belts with both packs).
-module LabColumn<packs=automation-science-pack|logistic-science-pack> size 9x24 {
+module LabColumn<packs=automation-science-pack|logistic-science-pack> box (0,0) (8,23) {
   port r_in  : in  $packs[0] @(0, 20, w)
   port r_out : out $packs[0] @(8, 20, e)
   port g_in  : in  $packs[1] @(0, 22, w)
@@ -212,7 +212,7 @@ module LabColumn<packs=automation-science-pack|logistic-science-pack> size 9x24 
 # One electric drill on its ore, which it drops onto the belt that runs through the cell (no
 # inserter). Stacked east, the cells share one ore belt, the ore on its north lane; feed nothing,
 # take the ore off the last cell (`net ore: line.ore_out -> smelt`). 3x4: one drill wide.
-module DrillCell<resource=iron-ore> size 3x4 {
+module DrillCell<resource=iron-ore> box (0,0) (2,3) {
   port ore_in  : in  $resource @(0, 3, w)
   port ore_out : out $resource @(2, 3, e)
   stack ore_in -> ore_out
@@ -222,7 +222,7 @@ module DrillCell<resource=iron-ore> size 3x4 {
 
 # Two drills facing each other across the ore belt: both lanes, 15 drills a side to a yellow belt
 # of iron ore. 3x7.
-module DrillPair<resource=iron-ore> size 3x7 {
+module DrillPair<resource=iron-ore> box (0,0) (2,6) {
   port ore_in  : in  $resource @(0, 3, w)
   port ore_out : out $resource @(2, 3, e)
   stack ore_in -> ore_out
@@ -233,7 +233,7 @@ module DrillPair<resource=iron-ore> size 3x7 {
 # A DrillCell built from a wrapped machine: drill.json is one drill facing north, named d, and the
 # belt the router lays through the cell passes its drop tile. The same way, wrap any machine you
 # captured (its inserters too) and build cells of it. 3x4.
-module WrappedDrillCell<resource=iron-ore> size 3x4 {
+module WrappedDrillCell<resource=iron-ore> box (0,0) (2,3) {
   port ore_in  : in  $resource @(0, 0, w)
   port ore_out : out $resource @(2, 0, e)
   stack ore_in -> ore_out
@@ -244,7 +244,7 @@ module WrappedDrillCell<resource=iron-ore> size 3x4 {
 # One electric drill on uranium, its sulfuric acid through the cell on a pipe (a fluid port pair)
 # and its ore out along the foot. Stacked east, the cells share one pipe and one ore belt; feed
 # the acid at the head (`net acid: pump -> cells.acid_in`). 7x7.
-module AcidDrillCell size 7x7 {
+module AcidDrillCell box (0,0) (6,6) {
   port acid_in  : in  sulfuric-acid @(0, 0, w)
   port acid_out : out sulfuric-acid @(6, 0, e)
   port ore_in   : in  uranium-ore   @(0, 6, w)
@@ -265,7 +265,7 @@ module AcidDrillCell size 7x7 {
 
 # A source: a requester chest of one item and an inserter that loads it onto the loop while the
 # belt (read whole, `hold-all`) holds less than `amount` of it. `items` is every item on the loop.
-module GateCell<item, items, amount=auto> size 3x3 {
+module GateCell<item, items, amount=auto> box (0,0) (2,2) {
   port s_in  : in  $items @(0, 2, s)
   port s_out : out $items @(0, 0, n)
   stack s_in -> s_out
@@ -279,7 +279,7 @@ module GateCell<item, items, amount=auto> size 3x3 {
 # loads the right lane (looking downstream). The belt runs up its east column: place it two tiles
 # left of the cells beside it. Give the bulk item a lane of its own: the first source along the
 # belt takes every gap it sees, so the sources after it on its lane starve.
-module GateCellR<item, items, amount=auto> size 3x3 {
+module GateCellR<item, items, amount=auto> box (0,0) (2,2) {
   port s_in  : in  $items @(2, 2, s)
   port s_out : out $items @(2, 0, n)
   stack s_in -> s_out
@@ -291,7 +291,7 @@ module GateCellR<item, items, amount=auto> size 3x3 {
 
 # A maker on the loop: one assembler takes what its recipe needs from the passing belt, and puts
 # its product into a provider chest for the robots.
-module MallCell<recipe, items> size 7x3 {
+module MallCell<recipe, items> box (0,0) (6,2) {
   port s_in  : in  $items @(0, 2, s)
   port s_out : out $items @(0, 0, n)
   stack s_in -> s_out
@@ -305,13 +305,13 @@ module MallCell<recipe, items> size 7x3 {
 # is a belt through, so the whole loop is belt and the gates read all of it. A ChestEndBuffer
 # takes the end into a steel chest and feeds the head from it: what the chest holds is out of
 # the gates' sight, so it suits a short loop whose end inserter keeps up.
-module BeltEndBuffer<items> buffer size 1x3 {
+module BeltEndBuffer<items> buffer box (0,0) (0,2) {
   port i : in  $items @(0, 2, s)
   port o : out $items @(0, 0, n)
   net t items $items limited "a belt through: the loop's gates hold it": i -> o
 }
 
-module ChestEndBuffer<items> buffer size 3x5 {
+module ChestEndBuffer<items> buffer box (0,0) (2,4) {
   port i : in  $items @(0, 4, s)
   port o : out $items @(2, 0, n)
   c = Buffer @(2, 3)

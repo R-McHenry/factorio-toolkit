@@ -60,8 +60,8 @@ SIZES = {"gears": "16x16", "smelting": "26x26", "shared-belt": "26x23", "smelter
          "mate": "40x40", "layout": "34x44", "territory": "40x40", "shape": "36x30"}
 LAID_OUT = {"layout": None, "territory": None, "shape": "Mod"}
 STEPS = {"shape": "# -- step 2"}
-TERRAIN = {"ore-patch": "origin 0,0 rot 0 size 60x40",
-           "mixed-patch": "origin 0,40 rot 0 size 60x40"}
+TERRAIN = {"ore-patch": "origin 0,0 rot 0 box 0,0 59,39",
+           "mixed-patch": "origin 0,40 rot 0 box 0,0 59,39"}
 #: the steps of a game's own script that are run (the ones after need a game)
 _GAME_STEPS_OFF = ("diff", "apply")
 
@@ -121,7 +121,7 @@ def prepare(case, folder):
         _write(os.path.join(folder, f"{name}.fk"), job.text.lstrip("\n"))
         _write(script, SCRIPT)
         _write(os.path.join(folder, "nauvis.surface"),
-               f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size 200x200\n")
+               f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 box 0,0 199,199\n")
         return script
     for f in os.listdir(EX):
         p = os.path.join(EX, f)
@@ -129,7 +129,8 @@ def prepare(case, folder):
             shutil.copytree(p, os.path.join(folder, f))
         else:
             shutil.copy(p, folder)
-    text, terrain, plot = SCRIPT, "none", f"origin 0,0 rot 0 size {SIZES.get(name, '200x200')}"
+    pw, ph = (int(v) for v in SIZES.get(name, "200x200").split("x"))
+    text, terrain, plot = SCRIPT, "none", f"origin 0,0 rot 0 box 0,0 {pw - 1},{ph - 1}"
     if name in TERRAIN:
         text, terrain, plot = _read(os.path.join(EX, "patch.build.fkb")), "patch", TERRAIN[name]
         text += "write_layout\n"
@@ -143,7 +144,7 @@ def prepare(case, folder):
         src = os.path.join(folder, name + ".fk")
         w, h = SIZES[name].split("x")
         layoutmod.layout_file(src, elaborate_file(src, cat), cat, module=LAID_OUT[name],
-                              write=True, plot=None if LAID_OUT[name] else (int(w), int(h)))
+                              write=True, plot=None if LAID_OUT[name] else (0, 0, int(w) - 1, int(h) - 1))
     if name in STEPS:
         src = os.path.join(folder, name + ".fk")
         whole = _read(src)

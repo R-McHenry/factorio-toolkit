@@ -249,10 +249,9 @@ class Sources:
         from . import terrain as terrainmod
         p = self.sf.places[factory]
         lay = self.layouts().get(factory)
-        size = terrainmod.frame_size(p)          # 5.1: the plot's own frame
         if p.rot % 4 == 0:
             return frame.moved(p.x, p.y)
-        return Frame.from_tiles(terrainmod.from_frame(t, p, size) for t in frame)
+        return Frame.from_tiles(terrainmod.from_frame(t, p) for t in frame)
 
 
 # -- atoms ----------------------------------------------------------------------------------------

@@ -13,7 +13,7 @@ CAT = Catalog.load()
 
 # TapArm's shape: one pair belt (na | nb) past two chests, each the consumer of one lane
 TAP = """
-module Tap size 20x14 {
+module Tap box (0,0) (19,13) {
   qa = Chest<requester, item=electronic-circuit, rate=1> @(1, 2)
   qb = Chest<requester, item=advanced-circuit, rate=1> @(1, 10)
   ca = Chest<provider, limit=4> @(15, 4)

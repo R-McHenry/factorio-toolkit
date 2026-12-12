@@ -18,20 +18,19 @@ from fkcore.elaborate import elaborate
 CAT = Catalog.load()
 
 
-class CornerHintTest(unittest.TestCase):
-    def test_corner_hint_places_as_the_origin_turns(self):
+class HintTest(unittest.TestCase):
+    def test_a_hint_is_the_placement_whatever_the_area(self):
+        # SPEC G8: past the parser a hint is the origin and the turn; an area anywhere about the
+        # origin is placed by the same transform, cell by cell
         for fx, fy, w, h, rot in itertools.product((-3, 0, 2), (-2, 0), (1, 2, 5), (1, 3), range(4)):
             frame = (fx, fy, fx + w - 1, fy + h - 1)          # first and last cells
-            hint = (7, -4, rot)
-            cx, cy, _r = expand.corner_hint(hint, frame)
-            self.assertEqual(expand.origin_hint((cx, cy, rot), frame), hint)
-            place = expand.hint_transform(hint)
-            if (fx, fy) == (0, 0):       # a frame from its own cell (0, 0), by its size
-                self.assertEqual(expand.corner_transform((cx, cy, rot), (w, h)), place)
+            place = expand.hint_transform((7, -4, rot))
+            self.assertEqual((place.x, place.y, place.rot), (7, -4, rot))
+            b = place.box(frame)
             for x, y in itertools.product(range(fx, fx + w), range(fy, fy + h)):
-                b = expand._turn_box((x, y, x, y), rot, frame)
-                self.assertEqual((b[0] + cx, b[1] + cy), place.cell(x, y),
-                                 f"cell {x},{y} of {frame} at rot {rot}")
+                cx, cy = place.cell(x, y)
+                self.assertTrue(b[0] <= cx <= b[2] and b[1] <= cy <= b[3],
+                                f"cell {x},{y} of {frame} at rot {rot}")
 
 
 class FlatFramesTest(unittest.TestCase):
@@ -49,7 +48,7 @@ c = C @(40, 30, rot R0)
             f = lang.parse(src, "<t>")
             flat = elaborate(f, dict(f.modules), CAT)
             here = flat.tree.find("c/b/a/m")
-            box = here.box(0, 0, 2, 2).in_(flat.tree).tuple(flat.tree)
+            box = here.box(-1, -1, 1, 1).in_(flat.tree).tuple(flat.tree)   # about its origin
             lay, _notes = expand.expand_factory(flat, CAT)
             e = lay.entities["c/b/a/m/m0"]
             # the cells the machine covers are its own 3x3 box, read in the factory's node

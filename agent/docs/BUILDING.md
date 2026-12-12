@@ -74,7 +74,7 @@ with the starter base still running beside it until the new one carries the load
 > base. So a net that fails, a route step that runs for minutes, or a module that reroutes when you
 > changed something else is a design fault, not a router fault: the hierarchy is missing or wrong
 > where it happened. The fix is always the same and always the designer's: seal the sub-unit
-> (`module NAME size WxH { port ... }`), build it alone on the lab, then compose, so that a change
+> (`module NAME box (x0,y0) (x1,y1) { port ... }`), build it alone on the lab, then compose, so that a change
 > inside one module can never touch another. Router options and effort levels do not fix a design.
 > Each level routes a handful of nets: `fk check` says `flat` for a level past 60, and the build's
 > `level` lines give every level's nets, seconds and frame (a minute at one level is too long).

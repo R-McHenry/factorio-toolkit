@@ -11,7 +11,7 @@ from fkcore import script as scriptmod
 from fkcore import pack as packmod
 from fkcore.catalog import Catalog
 
-LIQ = """module Liq size 30x12 {
+LIQ = """module Liq box (0,0) (29,11) {
   p  = OffshorePump @(0, 5, rot 3)
   l  = Machine<entity=angels-liquifier, recipe=angels-water-mineralized> @(22, 5, rot 1)
   net w: p -> l
@@ -30,7 +30,7 @@ class PipeTest(unittest.TestCase):
         os.environ["FK_PACK"] = "seablock"
         for name, text in (("t.fk", LIQ),
                            ("nauvis.surface", "surface nauvis\nterrain none\n"
-                                              "place t = t origin 0,0 rot 0 size 40x30\n")):
+                                              "place t = t origin 0,0 rot 0 box 0,0 39,29\n")):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
 

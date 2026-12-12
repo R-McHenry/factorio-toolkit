@@ -69,12 +69,13 @@ _DY = (-1, 0, 1, 0)
 # -- the spec --------------------------------------------------------------------------------------
 @dataclass
 class Seed:
-    """One module instance: ``size`` its declared (unturned) frame, its columns and rows from its
+    """One module instance: ``box`` its declared (unturned) area, first and last cells about its
     origin, the claim inside its cell; ``need`` in tiles; ``min_width`` its longest rigid body;
     ``at`` (x, y, rot) its placement, origin cell and turn, or None (unplaced); ``ports`` [(name,
-    side, pos or None)] in its own frame."""
+    side, pos or None)] in its own cells, ``pos`` counted along the side from the box's first
+    column or row."""
     name: str
-    size: tuple
+    box: tuple
     need: int
     min_width: int
     at: tuple | None
@@ -83,6 +84,22 @@ class Seed:
     #: T4, a pin on ore: the cell as row runs [(y, x0, x1)], first and last columns (the patch's
     #: tiles grown to the need), exactly the seed's territory; it does not move. ``patch`` names
     #: it (``iron-ore#2``).
+    pin: list | None = None
+    patch: str | None = None
+
+
+@dataclass
+class KSeed:
+    """A seed as the sweep (``fkroute.place_seeds`` and its Python mirror, ``_seeds_loop``) takes
+    it: ``size`` its area's columns and rows and ``at`` the first cell of its turned area, the
+    kernel's own form. ``_kernel_tspec`` and ``_from_kernel`` are the one crossing."""
+    name: str
+    size: tuple
+    need: int
+    min_width: int
+    at: tuple | None
+    movable: bool
+    ports: list = field(default_factory=list)
     pin: list | None = None
     patch: str | None = None
 
@@ -1282,44 +1299,44 @@ def place_seeds(spec) -> TResult:
 
 
 # -- the crossing ---------------------------------------------------------------------------------
-def _frame_low(size, rot):
-    """Where the first cell of a frame of ``size`` (w, h, from its origin) turned ``rot`` stands
-    from its origin: the step from a seed's placement to the kernel's."""
-    return Transform(0, 0, rot).box((0, 0, int(size[0]) - 1, int(size[1]) - 1))[:2]
+def _frame_low(box, rot):
+    """Where the first cell of an area ``box`` (about its origin) turned ``rot`` stands from the
+    origin: the step from a seed's placement to the kernel's."""
+    return Transform(0, 0, rot).box(tuple(int(v) for v in box))[:2]
 
 
-def frame_box(at, size):
-    """The box, first and last cells, a seed's frame of ``size`` covers placed at ``at`` (x, y,
-    rot: its origin cell and turn)."""
-    return Transform(int(at[0]), int(at[1]), int(at[2])).box(
-        (0, 0, int(size[0]) - 1, int(size[1]) - 1))
+def frame_box(at, box):
+    """The box, first and last cells, a seed's area ``box`` covers placed at ``at`` (x, y, rot:
+    its origin cell and turn)."""
+    return Transform(int(at[0]), int(at[1]), int(at[2])).box(tuple(int(v) for v in box))
 
 
 def _kernel_tspec(spec):
     """``spec`` as the kernel takes it: the box, the blocked rectangles and the pins' runs with
-    their last column and row left out, each seed at its turned frame's first cell."""
+    their last column and row left out, each seed as a ``KSeed`` (its area's columns and rows,
+    placed at its turned area's first cell)."""
     def open_box(b):
         return (int(b[0]), int(b[1]), int(b[2]) + 1, int(b[3]) + 1)
     seeds = []
     for sd in spec.seeds:
         at = sd.at
         if at is not None:
-            lx, ly = _frame_low(sd.size, int(at[2]))
-            at = (int(at[0]) + lx, int(at[1]) + ly, int(at[2]))
+            lx, ly = frame_box(at, sd.box)[:2]
+            at = (lx, ly, int(at[2]))
         pin = None if not sd.pin else [(y, a, b + 1) for y, a, b in sd.pin]
-        seeds.append(Seed(sd.name, sd.size, sd.need, sd.min_width, at, sd.movable, sd.ports,
-                          pin, sd.patch))
+        seeds.append(KSeed(sd.name, cellsmod.box_size(sd.box), sd.need, sd.min_width, at,
+                           sd.movable, sd.ports, pin, sd.patch))
     return TSpec(open_box(spec.box), [open_box(r) for r in spec.blocked], seeds, spec.nets,
                  spec.edges, spec.params, spec.ground)
 
 
 def _from_kernel(spec, res):
-    """The kernel's result on ``_kernel_tspec(spec)`` in cells: each seed's placement, its
-    territory's runs with their last columns."""
+    """The kernel's result on ``_kernel_tspec(spec)`` in cells: each seed's placement, origin
+    cell and turn, its territory's runs with their last columns."""
     at = []
     for sd, a in zip(spec.seeds, res.at):
         if a is not None:
-            lx, ly = _frame_low(sd.size, int(a[2]))
+            lx, ly = _frame_low(sd.box, int(a[2]))
             a = (int(a[0]) - lx, int(a[1]) - ly, int(a[2]))
         at.append(a)
     cells = [[(y, a, b - 1) for y, a, b in runs] for runs in res.cells]
@@ -1336,8 +1353,8 @@ def need_of(flat, cat, path):
     its need exactly (part H, wave 2: ``out/frames.json``); this reads the declaration."""
     from .expand import _own_frame
     inst = flat.insts[path]
-    if inst.size is not None:
-        w, h = int(inst.size[0]), int(inst.size[1])
+    if inst.box is not None:
+        w, h = cellsmod.box_size(inst.box)
         return w * h, min(w, h)
     area, longest = 0, 1
     for child in flat.scopes.get(path, {}).values():
@@ -1352,7 +1369,7 @@ def need_of(flat, cat, path):
 
 def world_scope(flat, module=None, all_=False):
     """The scope ``fk layout`` lays out ('' or the module's first instance) when it holds sealed
-    modules with a declared frame (``size`` or ``shape``) and no ``@(x, y)`` hint (a module pinned
+    modules with a declared area (``box`` or ``shape``) and no ``@(x, y)`` hint (a module pinned
     on ore with ``@patch``, T4, is such a module; with ``all_`` every framed module counts): the
     world placer's case. None otherwise: a Stack or a module whose frame is its children's (no
     declared frame) is a rigid body of the instance placer (``layout.build_spec``), never a
@@ -1398,7 +1415,7 @@ class Ground:
 
 def surface_terrain(path):
     """The plot and the terrain of the top-level design at ``path``: the surface file beside it
-    names the plot (``place <factory> = <module> origin x,y rot r size WxH``) and the terrain
+    names the plot (``place <factory> = <module> origin x,y rot r box x0,y0 x1,y1``) and the terrain
     (``terrain <name>``: ``<name>.terrain.json`` beside the design, the file ``read_terrain`` reads; nothing
     is read from the world). -> (place or None, terrain name or None, ``terrain.Terrain`` or None,
     notes): the notes say what is missing."""
@@ -1437,26 +1454,16 @@ def surface_ground(path, flat):
     place, name, t, notes = surface_terrain(path)
     if t is None:
         return Ground(place=place, terrain=name, notes=notes)
-    size = terrainmod.frame_size(place)
-    fg = terrainmod.frame_ground(t, place, size, margin=0)
+    fg = terrainmod.frame_ground(t, place, margin=0)
     hard = (frozenset() if terrainmod._pack.landfill() else t.water) | t.other | t.entities
-    cliffs = frozenset(terrainmod.to_frame(c, place, size) for c in t.cliff_tiles - hard
+    cliffs = frozenset(terrainmod.to_frame(c, place) for c in t.cliff_tiles - hard
                        if t.cliffs_block and cellsmod.in_box(place.box(), c))
     return Ground(fg.blocked, fg.ore, place, name, loaded=True, cliffs=cliffs)
 
 
-def corner_hint(at, size):
-    """(x, y, rot): the hint, as the elaborator holds it, of a seed of ``size`` placed at ``at``
-    (origin cell and turn): the first cell of its turned frame (``expand.corner_hint``; an
-    unturned one's is its origin). The inverse of ``layout.hint_placement`` for a frame from the
-    origin."""
-    x, y = frame_box(at, size)[:2]
-    return x, y, int(at[2]) % 4
-
-
-def _frame_over(at, size, tiles):
-    """How many of ``tiles`` the frame of ``size`` placed at ``at`` (x, y, rot) covers."""
-    box = frame_box(at, size)
+def _frame_over(at, own, tiles):
+    """How many of ``tiles`` the area ``own`` placed at ``at`` (x, y, rot) covers."""
+    box = frame_box(at, own)
     return sum(1 for t in tiles if cellsmod.in_box(box, t))
 
 
@@ -1587,19 +1594,19 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
         blocked.extend(rects_of_runs(runs_from_tiles(ground.ore_tiles)))
         notes.extend(ground.notes)
     if scope:
-        if flat.insts[scope].size is None:
-            raise ValueError(f"{flat.insts[scope].module} declares no size: a module is laid out inside its frame")
-        w, h = flat.insts[scope].size
-        box, box_from = (0, 0, int(w) - 1, int(h) - 1), f"the frame of {flat.insts[scope].module}"
+        if flat.insts[scope].box is None:
+            raise ValueError(f"{flat.insts[scope].module} declares no box: a module is laid out inside its area")
+        box = tuple(int(v) for v in flat.insts[scope].box)
+        box_from = f"the area of {flat.insts[scope].module}"
     elif plot is not None:
-        box, box_from = (0, 0, int(plot[0]) - 1, int(plot[1]) - 1), "--plot"
+        box, box_from = tuple(int(v) for v in plot), "--plot"
     else:
         box, box_from = None, "room for the modules"
     if ground is not None and ground.ore and box is None:
         raise ValueError("a design on ground needs its plot (the surface file's place line or --plot)")
     inner_hard = frozenset(inner.blocked) if scope and inner is not None else frozenset()
     if scope and inner is not None:
-        notes.append(inner.line(flat.insts[scope].module, cellsmod.box_size(box)))
+        notes.append(inner.line(flat.insts[scope].module, box))
         blocked.extend(rects_of_runs(runs_from_tiles(inner_hard)))
     if keep_out:
         # PLAN-FOOTPRINT wave 2: fk layout --avoid / --within, tiles of the frame laid out
@@ -1616,26 +1623,24 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
                 notes.append(f"skip {path}: the world placer places modules; an instance is laid "
                              "by fk layout on its module")
                 continue
-            # the box its turned frame covers from its hint, its first cell the hint
-            from .layout import hint_placement
-            size = cellsmod.box_size(frame)
-            blocked.append(frame_box(hint_placement(at, (0, 0, size[0] - 1, size[1] - 1)), size))
+            # the box its area covers placed by its hint
+            blocked.append(frame_box((at[0], at[1], int(at[2]) % 4), frame))
             continue
-        if inst.size is None:
+        if inst.box is None:
             frame = _own_frame(flat, path, cat, {})
             if frame is None or frame[2] < frame[0] or frame[3] < frame[1]:
-                notes.append(f"skip {path}: a module without a size whose frame is not known")
+                notes.append(f"skip {path}: a module without a box whose area is not known")
                 continue
-            size = tuple(int(v) for v in cellsmod.box_size(frame))
+            own = tuple(int(v) for v in frame)
         else:
-            size = (int(inst.size[0]), int(inst.size[1]))
+            own = tuple(int(v) for v in inst.box)
+        size = cellsmod.box_size(own)
         need, min_w = need_of(flat, cat, path)
         if at is not None:
-            from .layout import hint_placement
-            at = hint_placement(at, (0, 0, size[0] - 1, size[1] - 1))
+            at = (at[0], at[1], int(at[2]) % 4)
         if at is not None and inner_hard:
-            over = _frame_over(at, size, inner_hard)
-            fx, fy = frame_box(at, size)[:2]
+            over = _frame_over(at, own, inner_hard)
+            fx, fy = frame_box(at, own)[:2]
             if over and all_:
                 notes.append(f"on-ground {path}: its frame at {fx},{fy} covers {over} blocked "
                              "tiles of the ground; placed afresh")
@@ -1651,7 +1656,7 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
             port = flat.ports[key]
             index[key] = (len(seeds), len(ports))
             ports.append((key, port.side, None if port.pos is None else int(port.pos)))
-        seed = Seed(path, size, need, min_w, at, at is None or all_, ports)
+        seed = Seed(path, own, need, min_w, at, at is None or all_, ports)
         res = inst.hints.get("patch")
         if res is not None and (ground is None or not ground.ore):
             why = "none in the plot" if ground is not None and ground.loaded else "no terrain read"
@@ -1671,14 +1676,14 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
             else:
                 w, h = size
                 if at is None:
-                    # unturned, its origin is its first cell: the cell nearest the centroid less
-                    # half the frame, kept inside the box
+                    # unturned: its area's first cell nearest the centroid less half the area,
+                    # kept inside the box, and its origin that far from it
                     cx, cy = found.centroid
                     ax = min(max(box[0], int(round(cx - w / 2))), box[2] + 1 - w)  # scan: centroid
                     ay = min(max(box[1], int(round(cy - h / 2))), box[3] + 1 - h)  # scan: centroid
-                    at = (ax, ay, 0)
-                runs = pin_cell(found.tiles, frame_box(at, size), need, box, ground_blocked)
-                seed = Seed(path, size, need, min_w, at, False, ports, runs, found.name)
+                    at = (ax - own[0], ay - own[1], 0)
+                runs = pin_cell(found.tiles, frame_box(at, own), need, box, ground_blocked)
+                seed = Seed(path, own, need, min_w, at, False, ports, runs, found.name)
                 pinned_tiles |= {(x, y) for y, x0, x1 in runs for x in range(x0, x1 + 1)}
         seeds.append(seed)
         paths.append(path)
@@ -1717,8 +1722,8 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
     if box is None:
         area = sum(sd.need for sd in seeds)
         side = int(math.ceil(math.sqrt(2 * area))) + 2  # scan: a length
-        x1 = max([side - 1] + [frame_box(sd.at, sd.size)[2] for sd in seeds if sd.at is not None])
-        y1 = max([side - 1] + [frame_box(sd.at, sd.size)[3] for sd in seeds if sd.at is not None])
+        x1 = max([side - 1] + [frame_box(sd.at, sd.box)[2] for sd in seeds if sd.at is not None])
+        y1 = max([side - 1] + [frame_box(sd.at, sd.box)[3] for sd in seeds if sd.at is not None])
         box = (0, 0, x1, y1)
     spec = TSpec(box, blocked, seeds, nets, edges, params, ground)
     for net, w in zip(nets, net_weights(flat, cat, spec)):
@@ -1781,17 +1786,17 @@ def write_territories(path, built, res):
     """Each seed's cell as row runs, its position, need and area; the ports' tiles. The file
     holds first and last cells (SPEC G3): ``box`` the scope's, a run a row and its first and
     last columns; ``"form"`` says so (``hull.FORM``, which ``hull.read_territories`` asks for).
-    A cell's ``at`` is the hint the instance is placed by as the elaborator holds it: for a
-    turned instance, the first cell of its turned frame (:func:`corner_hint`), which
-    ``hull.Resolver.assigned`` compares with the instance's own."""
+    A cell's ``at`` is the placement the instance is given, its origin cell and turn, which
+    ``hull.Resolver.assigned`` compares with the instance's own hint; ``box`` its area about its
+    origin."""
     from .hull import FORM
     spec = built.spec
     data = {"design": os.path.basename(path), "form": FORM, "scope": built.scope,
             "box": list(spec.box), "cells": {}}
     for i, sd in enumerate(spec.seeds):
         data["cells"][built.paths[i]] = {
-            "at": None if res.at[i] is None else list(corner_hint(res.at[i], sd.size)),
-            "size": list(sd.size), "need": sd.need, "min_width": sd.min_width, "area": res.areas[i],
+            "at": None if res.at[i] is None else [int(v) for v in res.at[i]],
+            "box": list(sd.box), "need": sd.need, "min_width": sd.min_width, "area": res.areas[i],
             "runs": [list(r) for r in res.cells[i]],
             "ports": {sd.ports[pi][0]: list(res.ports[(i, pi)]) for pi in range(len(sd.ports))
                       if (i, pi) in res.ports}}
@@ -1816,7 +1821,7 @@ def frame_cliffs(spec, res):
     for i, sd in enumerate(spec.seeds):
         if res.at[i] is None:
             continue
-        box = frame_box(res.at[i], sd.size)
+        box = frame_box(res.at[i], sd.box)
         n = sum(1 for t in cliffs if cellsmod.in_box(box, t))
         if n:
             out[i] = n
@@ -1845,7 +1850,7 @@ def layout_world(path, flat, cat, scope, all_=False, write=False, sweeps=None, p
         if terr is not None:
             inner = instance_ground(flat, cat, flat.insts[scope].module, terr, on_plot, tname)
     if ground is not None and ground.place is not None and plot is None:
-        plot = (int(ground.place.w), int(ground.place.h))
+        plot = tuple(int(v) for v in ground.place.area)
     try:
         built = build_tspec(flat, cat, scope, all_, plot, params, ground, inner, keep_out)
     except ValueError as exc:

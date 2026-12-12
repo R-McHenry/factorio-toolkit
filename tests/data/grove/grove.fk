@@ -4,7 +4,7 @@
 # on its own belt (~22/s, one lane). Every port stands straight below the belt it feeds.
 import GreenB, Beacon1 from "flowercells.fk"
 
-module Grove size 46x40 {
+module Grove box (0,0) (45,39) {
   port cu0 : in  copper-plate @(5, 39, s)
   port fe0 : in  iron-plate @(7, 39, s)
   port g0  : out electronic-circuit @(11, 39, s)

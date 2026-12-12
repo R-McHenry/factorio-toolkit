@@ -24,7 +24,7 @@ MEDIUM = "medium-electric-pole"
 
 def two_machines():
     """Two assemblers and a plant pole to the east, in a 30x12 frame (origin cells)."""
-    lay = fkp.Layout("factory", "t", size=(30, 12))
+    lay = fkp.Layout("factory", "t", box=(0, 0, 29, 11))
     lay.put("m/a", "assembling-machine-1", 3, 3, 0)
     lay.put("m/b", "assembling-machine-1", 12, 3, 0)
     lay.put("plant/p0", MEDIUM, 25, 8)
@@ -65,14 +65,14 @@ class Poles(unittest.TestCase):
 
     def test_the_second_kind_only_where_the_first_has_no_spot(self):
         # a one-tile column beside the machine: no 2x2 substation fits, a small pole does
-        lay = fkp.Layout("factory", "n", size=(4, 3))
+        lay = fkp.Layout("factory", "n", box=(0, 0, 3, 2))
         lay.put("m/a", "assembling-machine-1", 1, 1, 0)
         got = power.poles(lay, CAT, kinds=("substation", "small-electric-pole"))
         self.assertEqual(got.unpowered, [])
         self.assertEqual(got.bill, {"small-electric-pole": 1})
 
     def test_a_boxed_in_machine_is_unpowered_with_a_reason(self):
-        lay = fkp.Layout("factory", "b", size=(3, 3))
+        lay = fkp.Layout("factory", "b", box=(0, 0, 2, 2))
         lay.put("m/a", "assembling-machine-1", 1, 1, 0)
         got = power.poles(lay, CAT)
         self.assertEqual(got.poles, [])
@@ -108,7 +108,7 @@ class Ports(unittest.TestCase):
         self.assertEqual(len(robots.reach(lay, CAT)), len(lay.entities))
 
     def test_a_chest_no_spot_reaches(self):
-        lay = fkp.Layout("factory", "c", size=(2, 2))
+        lay = fkp.Layout("factory", "c", box=(0, 0, 1, 1))
         lay.put("c/r", "requester-chest", 0, 0)
         got = robots.ports(lay, CAT, mode="logistic")
         self.assertEqual([k for k, _w in got.uncovered], ["c/r"])
@@ -129,9 +129,9 @@ class Stock(unittest.TestCase):
 
 
 GEARS = """
-inbox = Chest<requester, item=iron-plate, rate=1.25/s> @(1062, 1002)
-gears = AsmRow<n=2, recipe=iron-gear-wheel>           @(1066, 1002)
-box   = Chest<provider, limit=4>                      @(1062, 1012)
+inbox = Chest<requester, item=iron-plate, rate=1.25/s> @(62, 2)
+gears = AsmRow<n=2, recipe=iron-gear-wheel>           @(66, 2)
+box   = Chest<provider, limit=4>                      @(62, 12)
 
 net plates_in: inbox -> gears
 net gear:      gears -> box

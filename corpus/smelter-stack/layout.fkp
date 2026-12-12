@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 27x49
+box 0,0 26,48
 inst box1 Chest provider=true rate=2.5 origin 12,48 rot 0 sig c724e6c441
 inst box2 Chest provider=true rate=2.5 origin 14,48 rot 0 sig c724e6c441
 inst box3 Chest provider=true rate=2.5 origin 16,48 rot 0 sig c724e6c441

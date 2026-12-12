@@ -18,7 +18,7 @@ from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
 
-MODS = """module M size 30x14 {
+MODS = """module M box (0,0) (29,13) {
   port fe_in : in iron-plate @(0, 5, w)
   ga = Assembler<recipe=iron-gear-wheel> @(5, 2)
   box = Chest<provider, limit=4> @(20, 2)
@@ -95,7 +95,7 @@ class PresearchTest(unittest.TestCase):
         self.dir = tempfile.mkdtemp(prefix="fk54-")
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
-                                     "place t = t origin 0,0 rot 0 size 60x60\n")
+                                     "place t = t origin 0,0 rot 0 box 0,0 59,59\n")
         self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                        "read_surface nauvis\nread_terrain none\nelaborate\n"
                                        "place\nroute --only stale --ug yellow\nfloorplan\n"

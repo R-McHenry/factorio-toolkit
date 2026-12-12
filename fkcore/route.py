@@ -449,7 +449,7 @@ def jobs(flat, lay, cat, *, ctx=None) -> dict:
                 or getattr(flat.insts[path], "kind", None) == "Literal":
             continue                    # a Literal's ends are _literal_ends' (by either's kind)
         fi = flat.insts[path]
-        if getattr(fi, "module", None) is not None and fi.size is None:
+        if getattr(fi, "module", None) is not None and fi.box is None:
             continue                    # 5.0.24: an older layout's record of a module unsized now
         for role, side, net, (x, y, d) in attach_points(flat, lay, path, cat):
             if net is None or net in fluids:
@@ -4446,10 +4446,8 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
             inst = flat.insts.get(p)
             try:
                 if r.kind == "Literal" and inst is not None and inst.literal is not None:
-                    w, h = inst.literal[1]
-                    if r.rot % 2:
-                        w, h = h, w
-                    box = (int(r.x), int(r.y), int(r.x) + w, int(r.y) + h)
+                    b = r.transform().box(tuple(inst.literal[1]))
+                    box = (b[0], b[1], b[2] + 1, b[3] + 1)
                 else:
                     box = frame_of(flat, lay, p, cat)
                 fx0, fy0, _fx1, _fy1 = tf.rect(box)
@@ -5171,7 +5169,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             # search box) is what it claims, its territory or its declaration; the hull above
             # is what every other net keeps out of
             sealed[path] = (x0, y0, x1, y1, claim_shape_of(flat, lay, path, cat).tiles())
-    w, h = lay.size or (0, 0)
+    # the top level's frame-relative terms (``_UnitTurn``): its box's last cell plus one, from 0
+    w, h = (lay.box[2] + 1, lay.box[3] + 1) if lay.box else (0, 0)
     box = bounds or fkpmod.extent(lay, margin) or (0, 0, margin, margin)   # 5.1: any quadrant
     # the joint carriers a route may hand over into: a sealed module's port belts and a bus's load and
     # mouth stubs (2.0.36, PLAN-MODULES phase 3)
@@ -6414,12 +6413,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         for net in f_failed:
             if net in js:
                 known[net] = {"key": f_keys.get(net), "why": f_failed[net]}
-    xs = [t[0] + 1 for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
-    ys = [t[1] + 1 for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
-    new.size = (max(xs + [w]), max(ys + [h]))
-    lx = [t[0] for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
-    ly = [t[1] for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
-    new.low = (min(lx + [new.low[0], 0]), min(ly + [new.low[1], 0]))
+    xs = [t[0] for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
+    ys = [t[1] for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
+    b = new.box or (0, 0, -1, -1)
+    new.box = (min(xs + [b[0], 0]), min(ys + [b[1], 0]), max(xs + [w - 1]), max(ys + [h - 1]))
     lines = []
     for net in sorted(js, key=fkpmod.natural_key):
         job = js[net]

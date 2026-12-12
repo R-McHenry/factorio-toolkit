@@ -49,8 +49,8 @@ net plates: col.pl_out -> box             # the plates into a provider chest
 | `copper` | `copper load: sw.right -> labs`: a copper wire between domains or to a switch's side | 10 |
 | `behave` | `behave fuel_saver on fuel_ctl { ... }`: what a control loop is meant to do (Circuits, below) | 9 |
 | `import` | `import SmelterPair, AsmCell1 from "cells.fk"`: modules and kinds from another file, with the modules and kinds they are built of. `import Gears from "gears.fk"` in the world design makes a file with no module a plot | 7, 12 |
-| `module` | `module NAME<p, q=default> [buffer] [size WxH \| box (x0,y0) (x1,y1) \| shape (x,y) (x,y) ...] { ... }`: a reusable part written like a factory; its frame a box or a polygon (Modules, below) | 6 |
-| `box` | `module IronLine box (-16,-24) (11,11) { ... }`: the frame as a box of cells anywhere about the module's origin cell, its top-left and bottom-right cells (both in the box, so this one is 28 wide and 36 tall; `size WxH` is `box (0,0) (W-1,H-1)`), so a module whose turned parts lie behind its origin seals round them. Inside, hints are the module's own coordinates as anywhere; a pinned port names its cell there too (`@(-16, -24, n)` is the north side of the box's north-west corner cell) | 6 |
+| `module` | `module NAME<p, q=default> [buffer] [box (x0,y0) (x1,y1) \| shape (x,y) (x,y) ...] { ... }`: a reusable part written like a factory; its area a box or a polygon about its origin cell (Modules and Areas, below) | 6 |
+| `box` | `module IronLine box (-16,-24) (11,11) { ... }`: an area as its first and last cells about the thing's origin cell, which may stand anywhere inside or outside it (this one is 28 wide and 36 tall, the origin 16 cells in from its west side). On a module line, an instance line (a plot's area) or a file's top level. Inside, hints are the module's own cells as anywhere; a pinned port names its cell there too (`@(-16, -24, n)` is the north side of the box's north-west cell). the old `size` of W columns and H rows is gone: write `box (0,0) (W-1,H-1)` (Areas, below) | 6 |
 | `port` | `port NAME : in\|out\|inout ITEM [\| ITEM2] @side[L\|R]` or `@(x, y, side[L\|R])` inside a module (Modules, below); after the side, `rate=R` (what crosses it) or `intermittent` (joined, owed no rate), not both | 6 |
 | `stack` | `stack c_in -> c_out, p_out -> p_in` inside a cell: pairs each NEAR port with its FAR port (Stacks, below) | 6 |
 | `keep-out` | `keep-out "water^2 + box:400,-200,459,-181"` at the top of a factory's file: nothing the build lays stands on that footprint (map tiles). Not inside a module: a module's inside keeps to its `shape` | 15 |
@@ -75,7 +75,7 @@ the fix.
 | a machine | `guard` | its inserters take only its recipe's ingredients, from a red wire the machine drives; every inserter filters, plain ones too (`cannot-filter` only for a hand the catalog gives no filter slots) |
 | a machine | `fill=50` | = `set NAME.out -> CHEST: if=ITEM<50` and `set NAME.in: if=ITEM<50` on the chest's red wire: the machine stops at most one craft past N, no robots |
 | a row | `inserter=inserter`, `inserter=any` | plain hands, or the lowest hand the network can build, raised by the `hands` step where the flow needs it (the default; with no stock read, the build script's `unread hand=...` line, else the build stops and says so); `inserter=fast-inserter` means fast and nothing else. On a single machine, `inserter=` names the hand at each of its ends: the router's short hands there become that inserter and stay the design's; a long-handed one the route needs stays, with a `named-hand` line |
-| a sealed instance | `size WxH`, `gap N`, `retired`, `temporary until ...` | its frame (a plot's ground), tiles kept free round it, its lifecycle (chapter 12) |
+| a sealed instance | `box (x0,y0) (x1,y1)`, `gap N`, `retired`, `temporary until ...` | its area about its origin (a plot's ground), tiles kept free round it, its lifecycle (chapter 12) |
 | any kind | `cb.FIELD=`, `bp.FIELD=` | any setting of any building, as the game's blueprint names it (Circuits, below) |
 
 ## The library
@@ -190,7 +190,7 @@ takes it off).
 ## Modules
 
 ```
-module GearRib size 16x10 {
+module GearRib box (0,0) (15,9) {
   port iron : in iron-plate @w        # plates in at the west edge
   port gear : out iron-gear-wheel @e  # gears out at the east edge
   g = Assembler<recipe=iron-gear-wheel> @(5, 4)
@@ -201,23 +201,65 @@ module GearRib size 16x10 {
 
 | | |
 |---|---|
-| sealed | a module with `port` lines or a `size` is sealed: its nets are its own, and the only way in or out is a port; a crossing elsewhere is `crosses-frame`; a machine or belt past the frame is a `FRAME` line. Its inside routes once and is stored (chapter 11). A level (the top of a file, or one sealed module) that routes more than 60 nets is `flat`: seal a sub-unit |
+| sealed | a module with `port` lines or a declared area (`box`, `shape`) is sealed: its nets are its own, and the only way in or out is a port; a crossing elsewhere is `crosses-frame`; a machine or belt past the frame is a `FRAME` line. Its inside routes once and is stored (chapter 11). A level (the top of a file, or one sealed module) that routes more than 60 nets is `flat`: seal a sub-unit |
 | `port NAME : in\|out\|inout ITEM [\| ITEM2] @side[L\|R]` or `@(x, y, side[L\|R])` | a lane of one belt end on the frame's edge (it takes no tile): `item \| item2` the two lanes, the same item twice one item on both lanes; pinned, it is the edge of a cell: `@(5, 9, s)` is the south side of cell (5, 9), a cell of the module's own frame that lies on its south side (any other cell is a syntax error); with the side alone (`@s`) the build picks the cell facing what it connects to; the belt crosses from the tile outside to the tile inside. `inout` is a pass-through for a chain piece. A net names a port only in the module that declares it; from outside it is `inst.port` |
 | fluid port | `port gas_in : in petroleum-gas @(5, 9, s)`: one pipe across the edge, one fluid, `in` or `out`, no lanes (chapter 6) |
 | wire port | `port gear_ctl : wire red\|green @(7, 0, n)`: a circuit connection point on the frame's edge, placed and turned as an item port is. Inside, it is a wire named `gear_ctl`: `when gear_ctl.S < N` on a machine or a net, `wire gear_ctl red: a -> b` to join more ends to it. From the parent, `inst.gear_ctl` is an end of any wire of its colour, and the two wires are one network (Circuits, below; chapter 9) |
 | width | a port is as wide as the belt inside carries its item: both lanes there make it a both-lane port (15/s on yellow) |
-| parameters | `module FurnaceCell<plate, ore=iron-ore> size 7x3`: a parameter without a default is required. `$p` stands for its value wherever a word may stand (a port's item, a net's `items`, a parameter value, a signal, a `set` value, inside a quoted string: `if="green.$in < $lo"`), never for an instance, net or port name, a position or the size. Values are words, numbers or lists; `ins=a\|b` is a list, `$ins[0]` one item of it; there is no arithmetic (chapter 6, 7) |
+| parameters | `module FurnaceCell<plate, ore=iron-ore> box (0,0) (6,2)`: a parameter without a default is required. `$p` stands for its value wherever a word may stand (a port's item, a net's `items`, a parameter value, a signal, a `set` value, inside a quoted string: `if="green.$in < $lo"`), never for an instance, net or port name, a position or an area. Values are words, numbers or lists; `ins=a\|b` is a list, `$ins[0]` one item of it; there is no arithmetic (chapter 6, 7) |
 | `duty=`, `dnp` | every module takes them; any other parameter it doesn't declare is refused |
-| `buffer` | `module LoopEnd buffer size 1x3 { ... }`: its ports are a buffer's ends (Buffers, below) |
+| `buffer` | `module LoopEnd buffer box (0,0) (0,2) { ... }`: its ports are a buffer's ends (Buffers, below) |
 | overlap | two sealed frames may overlap: an `overlap` warning (declared frames that share tiles warn too, while the hulls don't meet), and the shared tiles are both modules' to route on; `place --overlap a+b` in the build script says a pair is meant (compaction): a line in place of the warning, and `overlap-clash` per tile both lay an entity on |
-| `shape` | `module Mod shape (0,0) (23,0) (23,11) (15,19) (8,19) (0,11) { ... }`: the frame as a closed polygon where `size WxH` stands, its corners cells about the module's origin cell (behind it too); a cell is in the frame when its centre is on or inside the polygon through the corner cells' centres, so every corner and every cell an edge passes through the middle of is in, and the rest of its box is the parent's ground. a pinned port names a cell on the shape's boundary: `@(12, 0, n)` is its outermost cell in column 12 on the north side, and a cell that is not that one is a syntax error; a self-crossing or flat polygon is `bad-shape` and the module is read as its box. `@(x, y, rot r)` turns the polygon about its origin as it turns a box (chapter 6) |
+| `shape` | `module Mod shape (0,0) (23,0) (23,11) (15,19) (8,19) (0,11) { ... }`: the area as a closed polygon where `box` stands, its corners cells about the module's origin cell, in any quadrant; a cell is in the frame when its centre is on or inside the polygon through the corner cells' centres, so every corner and every cell an edge passes through the middle of is in, and the rest of its box is the parent's ground. a pinned port names a cell on the shape's boundary: `@(12, 0, n)` is its outermost cell in column 12 on the north side, and a cell that is not that one is a syntax error; a self-crossing or flat polygon is `bad-shape` and the module is read as its box. `@(x, y, rot r)` turns the polygon about its origin as it turns a box (chapter 6) |
 | the frame read | a sealed module's frame is read in three steps, each refining the last: the **hull** it achieved when it was last built (`out\frames.json`, written by the build: its machines and belts, one tile around, clipped to the frame it was built in; dropped when the module's inside changes), else the **territory** `fk layout` assigned the instance (`out\territories.json`), else the declaration. The parent's layout and build read the hull, so what a module leaves free is its parent's ground; `fk layout FILE MODULE` lays the inside out in the declared or assigned frame; `fk explain FILE INST` prints frame, territory and hull as rows of `#` and `.` (chapter 6) |
-| `fk explain FILE INST` | an instance as its entities and nets, with its size; a module's internals are its own and a parent change never re-routes them |
+| `fk explain FILE INST` | an instance as its entities and nets, with its box; a module's internals are its own and a parent change never re-routes them |
+
+### Areas: a box about the origin
+
+Every area is a box (its first and last cells) or a shape about its thing's origin cell, and the
+origin may stand anywhere inside or outside it. `@(x, y, rot r)` puts that origin cell at (x, y)
+and turns the area about it; nothing is placed by a corner, and no area is written as a width and
+height. A box from the origin is the plain case:
+
+```
+module Cell box (0,0) (6,2) { ... }          # 7 x 3, its origin its north-west cell
+```
+
+A box round the origin keeps a machine's middle on it, so a turn spins the module in place:
+
+```
+module Hub box (-3,-3) (3,3) {                # 7 x 7, the origin its middle cell
+  port fe : in iron-plate @(-3, 0, w)         # the west side's middle cell
+  a = Assembler<recipe=iron-gear-wheel> @(0, 0)
+  net f: fe -> a
+}
+h = Hub @(20, 20, rot 1)                      # turns about cell (20, 20): the box stays put
+```
+
+A box wholly behind the origin, and a design that stands in negative cells:
+
+```
+module Tail box (-11,-9) (0,0) {              # the origin is the south-east cell
+  port fe_in : in  iron-plate      @(-8, -9, n)
+  port g_out : out iron-gear-wheel @(0, -7, e)
+  g = Assembler<recipe=iron-gear-wheel> @(-8, -6)
+  net fe: fe_in -> g
+  net gw: g -> g_out
+}
+t   = Tail @(-60, -40)                        # covers cells -71..-60, -49..-40
+src = Chest<requester, item=iron-plate, rate=1/s> @(-68, -55)
+net feed: src -> t.fe_in
+```
+
+A plot's area is a box in the factory's own cells about its origin too, so a factory can reach
+behind it: `place base = base origin 80,80 rot 0 box -40,-40 39,39`, or on the root design's line,
+`base = Base @(80, 80) box (-40,-40) (39,39)`. The old `size` line (W columns and H rows from the
+origin) is refused wherever it was written, with the line to write: `box (0,0) (W-1,H-1)`.
 
 ### Stacks: a line of cells
 
 ```
-module Cell size 9x3 {
+module Cell box (0,0) (8,2) {
   port f_in  : in  iron-plate      @(1, 2, s)       # the feed: in at the south edge,
   port f_out : out iron-plate      @(1, 0, n)       # on to the next cell at the north edge
   port g_in  : in  iron-gear-wheel @(7, 0, n)       # the product: from the cell beyond,
@@ -290,7 +332,7 @@ net feed: b -> smelt                # draining when smelt takes more than the dr
 
 A buffer is a role: one net fills it, another drains it. The rate model treats it as an unlimited
 supply to the nets it drives and an unlimited sink to the nets that feed it, and gives what it
-gains or loses a minute as a `BUFFER` line. `module NAME<p> buffer size WxH { ... }` makes a
+gains or loses a minute as a `BUFFER` line. `module NAME<p> buffer box (0,0) (2,4) { ... }` makes a
 module whose ports are a buffer's ends (its inside is yours; it needs ports). A buffer never gets
 `no-taker` or `no-rate`; a buffer whose nets are all `limited` gets no `SUSHI_LIMIT`; a sushi net
 with a buffer on it gets no `SUSHI_SINK`; `CLOG` stays. A buffer fed by an unbounded source fills

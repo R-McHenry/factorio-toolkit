@@ -56,9 +56,8 @@ unknown ground, never generated.
 
 **Frames.** A factory is laid out in its own frame and placed by its plot (``fkcore.compose``):
 :func:`to_frame` / :func:`from_frame` map tiles between the surface and a factory frame (the
-plot offset and rotation; the inverse of the plot's placement, ``compose.plot_transform``), and :func:`frame_ground` is the
-terrain as one plot sees it. A rotated plot's frame depends on the factory's size, so the caller
-passes the size of the moment. Pure, stdlib only, except :func:`read` (the game link).
+plot's origin and turn: the plot's own placement, ``Plot.transform``), and :func:`frame_ground` is
+the terrain as one plot sees it. Pure, stdlib only, except :func:`read` (the game link).
 """
 from __future__ import annotations
 
@@ -73,7 +72,7 @@ from . import pack as _pack
 
 __all__ = ["BLOCK", "REFERENCE", "Cliff", "Patch", "Terrain", "FrameGround", "lua_block", "read",
            "merge", "cliff_tiles", "patches", "from_dict", "load", "save", "to_frame",
-           "from_frame", "frame_size", "frame_blocked", "frame_ground", "summary",
+           "from_frame", "frame_blocked", "frame_ground", "summary",
            "fmt_amount", "NOT_OBSTACLES", "obstacles", "owned_tiles", "read_entities",
            "with_entities", "roboports", "grid"]
 
@@ -491,22 +490,21 @@ def fluid_joins(things, owned, cat, area=None):
             [list(p) for p in sorted(ptg, key=lambda p: (p[1], p[0], p[2]))])
 
 
-def frame_fluid(t, plot, size=None, margin=8):
+def frame_fluid(t, plot, margin=8):
     """The standing fluid entities' join tiles and pipe-to-ground ends (:func:`fluid_joins`, the
-    last ``read-terrain --entities``) in and ``margin`` around ``plot``, in the factory frame of
-    ``size``: (((tile, the standing tile it joins), ...), ((tile, direction), ...)); None when the file's entity read
-    recorded none (a read before 4.0.33, or no read)."""
+    last ``read-terrain --entities``) in and ``margin`` around ``plot``, in the factory's cells:
+    (((tile, the standing tile it joins), ...), ((tile, direction), ...)); None when the file's
+    entity read recorded none (a read before 4.0.33, or no read)."""
     er = t.entities_read if t is not None else None
     if not er or not isinstance(er.get("fluid"), list):
         return None
-    size = size or frame_size(plot)
     box = _grown(plot.box(), margin)
 
     def near(x, y):
         return cells.in_box(box, (x, y))
-    joins = tuple((to_frame((int(x), int(y)), plot, size), to_frame((int(fx), int(fy)), plot, size))
+    joins = tuple((to_frame((int(x), int(y)), plot), to_frame((int(fx), int(fy)), plot))
                   for x, y, fx, fy in er["fluid"] if near(x, y))
-    ends = tuple((to_frame((int(x), int(y)), plot, size), (int(d) - 4 * (plot.rot % 4)) % 16)
+    ends = tuple((to_frame((int(x), int(y)), plot), (int(d) - 4 * (plot.rot % 4)) % 16)
                  for x, y, d in er.get("ptg") or () if near(x, y))
     return joins, ends
 
@@ -687,23 +685,15 @@ def save(t, path):
 
 
 # -- frames ---------------------------------------------------------------------------------------
-def frame_size(plot):
-    """The plot's extent in its factory's frame (a quarter-turned plot swaps W and H)."""
-    return (plot.w, plot.h) if plot.rot % 2 == 0 else (plot.h, plot.w)
+def from_frame(tile, plot):
+    """A factory cell -> the surface cell it lands on: the plot's placement (``plot.transform``,
+    its origin and turn)."""
+    return plot.transform().cell(tile[0], tile[1])
 
 
-def from_frame(tile, plot, size):
-    """A factory-frame cell -> the surface cell it lands on (``compose.plot_transform``: the
-    plot's own placement, or for a frame of another ``size`` its turn with its first cell on
-    the plot's)."""
-    from .compose import plot_transform
-    return plot_transform(plot, size).cell(tile[0], tile[1])
-
-
-def to_frame(tile, plot, size):
-    """A surface cell -> the factory-frame cell on it (the inverse of :func:`from_frame`)."""
-    from .compose import plot_transform
-    return plot_transform(plot, size).inverse().cell(tile[0], tile[1])
+def to_frame(tile, plot):
+    """A surface cell -> the factory cell on it (the inverse of :func:`from_frame`)."""
+    return plot.transform().inverse().cell(tile[0], tile[1])
 
 
 @dataclass
@@ -711,7 +701,7 @@ class FrameGround:
     """A terrain as one plot sees it, in the factory frame."""
     blocked: frozenset                  # tiles no entity may use
     ore: dict                           # resource -> {tile: amount}
-    box: tuple                          # the plot in the frame: (0, 0, W - 1, H - 1)
+    box: tuple                          # the plot's area in the factory's cells
     patch: str | None = None            # the plot's patch (``iron-ore#2``): ore is that patch only
     water: int = 0                      # blocked tiles inside the plot, by kind (for reports)
     cliff: int = 0
@@ -723,24 +713,21 @@ def _grown(box, margin):
     return box[0] - margin, box[1] - margin, box[2] + margin, box[3] + margin
 
 
-def frame_blocked(t: Terrain, plot, size=None, margin=8) -> frozenset:
+def frame_blocked(t: Terrain, plot, margin=8) -> frozenset:
     """The terrain's blocked tiles inside ``plot`` plus ``margin`` tiles around it (where a
-    route may stray), in the factory frame of ``size`` (default: the plot's own extent)."""
-    size = size or frame_size(plot)
+    route may stray), in the factory's cells."""
     box = _grown(plot.box(), margin)
-    return frozenset(to_frame(b, plot, size) for b in t.blocked if cells.in_box(box, b))
+    return frozenset(to_frame(b, plot) for b in t.blocked if cells.in_box(box, b))
 
 
-def frame_ground(t: Terrain, plot, size=None, margin=8, patch=None) -> FrameGround:
-    """The terrain as ``plot`` sees it, in the factory frame of ``size`` (default: the plot's own
-    extent): blocked tiles (:func:`frame_blocked`) and the ore inside the plot. ``patch``
-    (``iron-ore#2``) keeps only that patch's ore of its resource."""
-    size = size or frame_size(plot)
-
+def frame_ground(t: Terrain, plot, margin=8, patch=None) -> FrameGround:
+    """The terrain as ``plot`` sees it, in the factory's cells: blocked tiles
+    (:func:`frame_blocked`) and the ore inside the plot. ``patch`` (``iron-ore#2``) keeps only
+    that patch's ore of its resource."""
     def inside(tile):
         return cells.in_box(plot.box(), tile)
 
-    blocked = frame_blocked(t, plot, size, margin)
+    blocked = frame_blocked(t, plot, margin)
     keep = None
     if patch and "#" in patch:
         res, n = patch.split("#", 1)
@@ -748,12 +735,11 @@ def frame_ground(t: Terrain, plot, size=None, margin=8, patch=None) -> FrameGrou
         keep = (res, found[0].tiles if found else frozenset())
     ore = {}
     for res, tiles in t.resources.items():
-        mine = {to_frame(k, plot, size): a for k, a in tiles.items() if inside(k)
+        mine = {to_frame(k, plot): a for k, a in tiles.items() if inside(k)
                 and (keep is None or keep[0] != res or k in keep[1])}
         if mine:
             ore[res] = mine
-    fw, fh = frame_size(plot)
-    return FrameGround(blocked, ore, (0, 0, fw - 1, fh - 1), patch,
+    return FrameGround(blocked, ore, tuple(plot.area), patch,
                        sum(1 for b in t.water if inside(b)),
                        sum(1 for b in t.cliff_tiles if inside(b)),
                        sum(1 for b in t.other if inside(b)),

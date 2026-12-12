@@ -1,5 +1,5 @@
 fkp 2 factory t
-size 36x18
+box 0,0 35,17
 inst lab1 Chest hold=true plain=true origin 1,8 rot 0 sig c583941b9f
 inst pk/0 Packs origin 6,6 rot 0 sig 195b8e77eb
 inst pk/0/g1 Chest infinity=true item=logistic-science-pack rate=0.5 origin 10,8 rot 0 sig ac4b6b0f98

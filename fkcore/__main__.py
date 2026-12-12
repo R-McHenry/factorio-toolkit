@@ -1187,7 +1187,8 @@ def _migrate_surface(a):
     print(f"migrate-surface {game}: wrote {rootname} "
           f"({len(sf.places)} plots: {', '.join(sorted(sf.places))})")
     for p in sf.places.values():
-        print(f"  {p.factory} = {p.module} @{p.x},{p.y} size {p.w}x{p.h}"
+        print(f"  {p.factory} = {p.module} @{p.x},{p.y} box {p.area[0]},{p.area[1]} "
+              f"{p.area[2]},{p.area[3]}"
               + (f" rot {p.rot}" if p.rot else "") + (f" gap {p.gap}" if p.gap else "")
               + (f" patch {p.patch}" if p.patch else "") + f" ({p.lifecycle})")
     print(f"  {os.path.basename(sf.path)}: `design {rootname}` added, "
@@ -1232,8 +1233,8 @@ def _migrate_mismatch(was, now):
             out.append(f"{name}: placed by a place line, not by the design")
         elif p is None:
             out.append(f"{name}: placed by the design, not by a place line")
-        elif (p.module, p.x, p.y, p.w, p.h, p.rot, p.gap, p.patch, p.lifecycle) != \
-                (q.module, q.x, q.y, q.w, q.h, q.rot, q.gap, q.patch, q.lifecycle):
+        elif (p.module, p.x, p.y, tuple(p.area), p.rot, p.gap, p.patch, p.lifecycle) != \
+                (q.module, q.x, q.y, tuple(q.area), q.rot, q.gap, q.patch, q.lifecycle):
             out.append(f"{name}: the design places it otherwise")
     return out
 
@@ -2877,8 +2878,9 @@ def main(argv=None):
     ly.add_argument("--all", action="store_true", help="move the placed instances too")
     ly.add_argument("--write", action="store_true", help="write the hints into the file")
     ly.add_argument("--sweeps", type=int, default=None, help="the cap on sweeps (default 150)")
-    ly.add_argument("--plot", default=None, metavar="WxH",
-                    help="the top level's frame (default: the surface file's plot, else room)")
+    ly.add_argument("--plot", default=None, metavar="X0,Y0,X1,Y1",
+                    help="the top level's frame, its first and last cells (default: the surface "
+                         "file's plot, else room)")
     ly.add_argument("--avoid", default="", metavar="FP",
                     help="no instance or frame may cover this footprint (a saved "
                          "name or an expression, fk fp)")

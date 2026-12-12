@@ -19,12 +19,12 @@ CELLS = os.path.join(ROOT, "kickoff", "template", "game", "cells.fk")
 
 BOXES = """
 import SmelterPair from "cells.fk"
-module OreBox size 3x3 {
+module OreBox box (0,0) (2,2) {
   port o_out : out iron-ore @(1, 2, s)
   c = Chest<requester, item=iron-ore, rate=2/s> @(1, 0)
   net o: c -> o_out
 }
-module CoalBox size 3x3 {
+module CoalBox box (0,0) (2,2) {
   port c_out : out coal @(1, 2, s)
   c = Chest<requester, item=coal, rate=0.5/s> @(1, 0)
   net k: c -> c_out
@@ -120,7 +120,7 @@ class PortPairTest(unittest.TestCase):
         path = os.path.join(self.dir, "far.fk")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("""
-module Cell size 7x3 {
+module Cell box (0,0) (6,2) {
   port rp_in  : in  iron-plate | iron-gear-wheel @(0, 2, s)
   port rp_out : out iron-plate | iron-gear-wheel @(0, 0, n)
   stack rp_in -> rp_out
@@ -165,7 +165,7 @@ net gears items iron-gear-wheel: line.rp_out -> box
         path = os.path.join(self.dir, "feed.fk")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("""
-module P size 5x4 {
+module P box (0,0) (4,3) {
   port rp_in  : in  advanced-circuit | processing-unit @(2, 3, s)
   port rp_out : out advanced-circuit | processing-unit @(2, 0, n)
   stack rp_in -> rp_out
@@ -173,7 +173,7 @@ module P size 5x4 {
   net p items processing-unit:  rp_in -> rp_out
   lanes r | p
 }
-module R size 4x3 {
+module R box (0,0) (3,2) {
   port r_out : out advanced-circuit @(1, 0, n)
   c = Chest<infinity, item=advanced-circuit, rate=2/s> @(1, 2)
   net r items advanced-circuit: c -> r_out
@@ -203,7 +203,7 @@ net out items advanced-circuit: pu.rp_out -> box
         path = os.path.join(self.dir, "off.fk")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("""
-module P size 5x4 {
+module P box (0,0) (4,3) {
   port rp_in  : in  advanced-circuit | processing-unit @(2, 3, s)
   port rp_out : out advanced-circuit | processing-unit @(2, 0, n)
   stack rp_in -> rp_out

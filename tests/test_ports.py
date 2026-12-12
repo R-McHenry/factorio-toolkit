@@ -26,7 +26,7 @@ DATA = os.path.join(os.path.dirname(__file__), "data")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 RIB = """
-module GearRib size 24x10 {
+module GearRib box (0,0) (23,9) {
   port iron : in  iron-plate @w
   port gear : out iron-gear-wheel @w
   gears = AsmRow<n=2, recipe=iron-gear-wheel> @(4, 2)
@@ -90,14 +90,14 @@ class BaselineTest(unittest.TestCase):
 class SyntaxTest(unittest.TestCase):
     def test_port_and_size(self):
         m = lang.parse(RIB, "t.fk").modules["GearRib"]
-        self.assertEqual(m.size, (24, 10))
+        self.assertEqual(m.box, (0, 0, 23, 9))
         self.assertEqual([(p.name, p.dir, p.items, p.right, p.side, p.pos, p.lane)
                           for p in m.ports],
                          [("iron", "in", ["iron-plate"], None, "w", None, None),
                           ("gear", "out", ["iron-gear-wheel"], None, "w", None, None)])
 
     def test_a_pair_is_the_two_lanes_of_one_tile(self):
-        m = lang.parse("module M size 8x6 {\n"
+        m = lang.parse("module M box (0,0) (7,5) {\n"
                        "  port feed : in iron-ore | coal @(5, 5, s)\n"
                        "  port out_ : out iron-plate, copper-plate @(0, 0, nL)\n"
                        "}", "t.fk").modules["M"]
@@ -118,7 +118,8 @@ class SyntaxTest(unittest.TestCase):
                           ("module M { port x : in iron-plate @q }", "side is n, e, s or w"),
                           ("module M { port x : in iron-plate w }", "expected '@'"),
                           ("module M { port x : in iron-ore | coal @(5, 0, sL) }", "a pair is both lanes"),
-                          ("module M size 24 { }", "size WxH")):
+                          ("module M size 24 { }", "size is gone"),
+                          ("module M size 24x10 { }", "write `box (0,0) (23,9)`")):
             with self.assertRaises(lang.FkSyntaxError) as cm:
                 lang.parse(text, "t.fk")
             self.assertIn(msg, str(cm.exception))
@@ -181,7 +182,7 @@ class SealedTest(unittest.TestCase):
     def test_a_star_with_no_port_that_fits(self):
         with self.assertRaises(ElabError) as cm:
             flat_of("""
-module OnlyIn size 8x6 {
+module OnlyIn box (0,0) (7,5) {
   port iron : in iron-plate @w
   g = AsmRow<n=1, recipe=pipe> @(1, 1)
   net a: iron -> g
@@ -215,7 +216,7 @@ net z: b.gear -> box
 
     def test_through_a_transparent_module(self):
         flat = flat_of("""
-module Rib size 10x6 {
+module Rib box (0,0) (9,5) {
   port in_ : in iron-plate @w
   port out_ : out iron-gear-wheel @e
   g = AsmRow<n=1, recipe=iron-gear-wheel> @(1, 1)
@@ -261,7 +262,7 @@ class LaneTest(unittest.TestCase):
     """A port is a lane (2.0.29): a pair is two lanes of one belt end, and a tile has two."""
 
     BURNER = """
-module Burner size 8x6 {
+module Burner box (0,0) (7,5) {
   port feed : in iron-ore | coal @s
   port out_ : out iron-plate @n
   row = SmelterRow<n=1, recipe=iron-plate, fuel=coal> @(1, 1)
@@ -304,7 +305,7 @@ net c: burn.out_ -> box
 
     def test_two_ports_on_one_tile_one_lane_each(self):
         flat = flat_of("""
-module M size 8x6 {
+module M box (0,0) (7,5) {
   port a : in iron-plate @(4, 5, sL)
   port b : in copper-plate @(4, 5, sR)
 }
@@ -314,7 +315,7 @@ m = M
 
     def test_two_ports_on_one_lane_collide(self):
         flat = flat_of("""
-module M size 8x6 {
+module M box (0,0) (7,5) {
   port a : in iron-plate @(4, 5, sL)
   port b : in copper-plate @(4, 5, sL)
 }
@@ -325,7 +326,7 @@ m = M
 
     def test_a_pair_takes_both_lanes_and_collides_with_neither_alone(self):
         flat = flat_of("""
-module M size 8x6 {
+module M box (0,0) (7,5) {
   port pair : in iron-plate | copper-plate @(4, 5, s)
 }
 m = M
@@ -350,7 +351,7 @@ m = M
     def test_the_same_item_on_both_lanes_is_belt_item(self):
         """V1's `Belt[iron-plate]`: one item, both lanes."""
         flat = flat_of("""
-module Both size 8x6 {
+module Both box (0,0) (7,5) {
   port both : in iron-plate | iron-plate @s
   port out_ : out iron-gear-wheel @n
   g = AsmRow<n=1, recipe=iron-gear-wheel> @(1, 1)
@@ -369,7 +370,7 @@ net y: both.out_ -> box
         self.assertEqual(codes(flat), [])
 
     BOTH2 = """
-module Both size 8x6 {
+module Both box (0,0) (7,5) {
   port both : in iron-plate | iron-plate @s
   port out_ : out iron-gear-wheel @n
   g = AsmRow<n=1, recipe=iron-gear-wheel> @(1, 1)
@@ -443,7 +444,7 @@ class PortCheckTest(unittest.TestCase):
 
     def test_an_item_nothing_outside_brings(self):
         checks = self.ports("""
-module Burner size 8x6 {
+module Burner box (0,0) (7,5) {
   port feed : in iron-ore | coal @s
   row = SmelterRow<n=1, recipe=iron-plate, fuel=coal> @(1, 1)
   net ore_: feed -> row
@@ -457,18 +458,18 @@ net feed: mine -> burn.feed
     def test_a_tile_off_the_frame(self):
         # the frame comes from the instance's line (a declared frame refuses the cell as syntax)
         text = RIB.replace("@w\n  port gear", "@(30, 0, n)\n  port gear") \
-                  .replace("module GearRib size 24x10 {", "module GearRib {") \
-            + FEED.replace("rib   = GearRib @(10, 10)", "rib   = GearRib @(10, 10) size 24x10")
+                  .replace("module GearRib box (0,0) (23,9) {", "module GearRib {") \
+            + FEED.replace("rib   = GearRib @(10, 10)", "rib   = GearRib @(10, 10) box (0,0) (23,9)")
         checks = self.ports(text)
         msgs = " ".join(c.msg for c in checks)
-        self.assertIn("@(30, 0, n) is off the module's frame", msgs)
-        self.assertIn("GearRib is 24x10, so its n edge runs 0..23", msgs)
+        self.assertIn("@(30, 0, n) is off the module's area", msgs)
+        self.assertIn("GearRib is box (0,0) (23,9), so its n edge runs 0..23", msgs)
 
 
 class FrameTest(unittest.TestCase):
     def test_a_declared_size_is_the_frame(self):
         flat = flat_of("""
-module Rib size 10x6 { g = AsmRow<n=1, recipe=pipe> @(1, 1) }
+module Rib box (0,0) (9,5) { g = AsmRow<n=1, recipe=pipe> @(1, 1) }
 r = Rib @(20, 20)
 """)
         self.assertEqual(expand._module_frame(flat, "r", CAT), (0, 0, 9, 5))
@@ -478,7 +479,7 @@ r = Rib @(20, 20)
 module Rib { c = Chest<provider> @(1, 1) }
 r = Rib @(20, 20)
 """)
-        self.assertEqual(flat.insts["r"].size, None)
+        self.assertEqual(flat.insts["r"].box, None)
         x0, y0, x1, y1 = expand._module_frame(flat, "r", CAT)
         self.assertEqual((x0, y0), (0, 0))
         self.assertEqual((x1, y1), (1, 1))             # its last cell: the chest's

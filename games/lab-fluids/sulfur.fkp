@@ -1,6 +1,6 @@
 fkp 2 factory sulfur
-size 15x11
-inst chem ChemPlant recipe=sulfur origin 8,8 rot 0 sig 4d7ba229c0
+box 0,0 14,10
+inst chem ChemPlant recipe=sulfur origin 9,9 rot 0 sig 4d7ba229c0
 inst gas InfinityPipe fluid=petroleum-gas rate=30 origin 2,4 rot 0 sig b48791aee5
 inst pump OffshorePump rate=1200 origin 14,0 rot 0 sig 99032679eb
 cover power power pole=medium-electric-pole

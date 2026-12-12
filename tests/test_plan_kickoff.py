@@ -48,7 +48,7 @@ class PlanKickoffTest(unittest.TestCase):
         with open(os.path.join(game, "nauvis.build.fkb"), "w", encoding="utf-8") as fh:
             fh.write(steps)
         with open(os.path.join(game, "nauvis.fk"), "w", encoding="utf-8") as fh:
-            fh.write(f'import Lab from "{lab}"\n\nlab = Lab @(0, 0) size 40x60\n')
+            fh.write(f'import Lab from "{lab}"\n\nlab = Lab @(0, 0) box (0,0) (39,59)\n')
         got = subprocess.run([sys.executable, "-m", "fkcore", "build", "nauvis.build.fkb"],
                              cwd=game, capture_output=True, text=True, timeout=600,
                              env=dict(os.environ, PYTHONPATH=ROOT))

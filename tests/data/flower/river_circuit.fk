@@ -5,7 +5,7 @@
 import RimStrip, GroveGroup, RedGroup, PUBank, ModBank from "circuitcells.fk"
 import Split from "routing.fk"
 
-module RiverCircuit size 200x260 {
+module RiverCircuit box (0,0) (199,259) {
   port cu_ore1 : in copper-ore | copper-ore @(6, 0, n)
   port fe_ore1 : in iron-ore | iron-ore @(26, 0, n)
   port cu_ore2 : in copper-ore | copper-ore @(54, 0, n)

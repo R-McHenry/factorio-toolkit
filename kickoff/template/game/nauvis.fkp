@@ -1,2 +1,2 @@
 fkp 2 surface nauvis
-plot world origin -1000,-1000 rot 0 size 2000x2000 module=world
+plot world origin 0,0 rot 0 box -1000,-1000 999,999 module=world

@@ -4,7 +4,7 @@
 import FurnB from "pucells.fk"
 import RedSciB from "scicells.fk"
 
-module RedChain size 54x44 {
+module RedChain box (0,0) (53,43) {
   port fe_in : in  iron-ore | iron-ore     @(3, 43, s) rate=9.678/s
   port cu_in : in  copper-ore | copper-ore @(23, 43, s) rate=6.0004/s
   port red   : out automation-science-pack @(52, 43, s) rate=8.3333/s

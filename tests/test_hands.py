@@ -25,7 +25,7 @@ surface  small
 mode     lab
 terrain  none
 catalog  base
-place gear = main origin 0,0 rot 0 size 40x30
+place gear = main origin 0,0 rot 0 box 0,0 39,29
 """
 SCRIPT = """\
 unread          hand=fast-inserter pole=medium-electric-pole

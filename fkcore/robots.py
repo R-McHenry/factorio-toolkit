@@ -51,7 +51,7 @@ from dataclasses import dataclass, field
 
 from . import cells
 from . import fkp
-from .compose import place_piece, plot_transform
+from .compose import place_piece
 from .spots import Placed, Spots as _Ground
 from .elaborate import Check
 from .fkp import natural_key
@@ -526,20 +526,20 @@ def served(places, infra, layouts, factory, cat):
             ports.append(_Port(e.key, e.name, x, y, None))
     for name, lay in sorted(layouts.items()):
         p = places.get(name)
-        if p is None or not lay.size:
+        if p is None or not lay.box:
             continue
         for e in lay.entities.values():
             if cat.has_entity(e.name) and cat.kind(e.name) == "roboport" \
                     and not e.attrs.get("dnp"):
                 (x, y), _d = place_piece(cat, e.name, lay.xy(e), lay.dir(e),
-                                         plot_transform(p))
+                                         p.transform())
                 ports.append(_Port(f"{name}/{e.key}", e.name, x, y, name))
     main = next((n for n in networks(ports, cat) if any(q.plot is None for q in n)), None)
     me, lay = places.get(factory), layouts.get(factory)
-    if main is None or me is None or lay is None or not lay.size:
+    if main is None or me is None or lay is None or not lay.box:
         return []
     x0, y0, x1, y1 = fkp.extent(lay)
-    back = plot_transform(me).inverse()
+    back = me.transform().inverse()
     out = []
     for q in main:
         if q.plot == factory:
@@ -751,7 +751,8 @@ def minimal(chests, cat, roboport="roboport"):
     y0 = min(c[3] for c in chests) - pad
     x1 = max(c[2] for c in chests) + pad + 1
     y1 = max(c[3] for c in chests) + pad + 1
-    text = f"fkp 2 factory chests\nsize {x1 - x0}x{y1 - y0}\ninst m Literal origin 0,0 rot 0 sig -\n"
+    text = (f"fkp 2 factory chests\nbox 0,0 {x1 - x0 - 1},{y1 - y0 - 1}\n"
+            "inst m Literal origin 0,0 rot 0 sig -\n")
     for k, (_key, name, x, y) in enumerate(chests):
         name = name if name in LOGISTIC_CHESTS else "passive-provider-chest"
         text += f"e m/c{k} {name} {x - x0},{y - y0}\n"

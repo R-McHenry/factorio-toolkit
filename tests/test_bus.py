@@ -65,7 +65,7 @@ class TemplateTest(unittest.TestCase):
         # his ghosts read from the lead world; the template's frame is his y 7..12
         frag = fragment("Bus", dict(RORY), [], [])
         ents = frag.entities
-        self.assertEqual(frag.size, (54, 6))
+        self.assertEqual(frag.box, (0, 0, 53, 5))
         rows, _wires = literal.read_entities(os.path.join(EXAMPLES, "bus4.json"))
         his = {(r[0], r[1], r[2]): r for r in rows}
         mine = {(e.name, e.cell[0], e.cell[1] + 7): e for e in ents}

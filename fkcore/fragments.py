@@ -1,8 +1,10 @@
 """fkcore.fragments: the geometry of a template instance, as a Fragment (CORE-V1.md §5).
 
-    Fragment = {kind, params, entities: [FEnt], roles: {name: Role}, size: (w, h), sig}
+    Fragment = {kind, params, entities: [FEnt], roles: {name: Role}, box: (x0, y0, x1, y1), sig}
 
-Every template is authored in a local frame: the row runs east, the top-left tile is (0, 0).
+Every template is authored in its own cells about its origin, cell (0, 0): the row runs east from
+it, and its ``box`` (its first and last cells, SPEC G3) starts there. A single machine's fragment
+(``fkcore.expand``) has the machine on its origin and its footprint about it.
 Each input or output belt is a **role**: the belt tiles and the inserters that work it. At
 expansion a role is bound to the one net its endpoints sit on, so every carrier gets ``net=``; the
 router later lays only the carriers between a role's attach point and the rest of its net.
@@ -76,7 +78,7 @@ class Fragment:
     params: dict
     entities: list
     roles: dict
-    size: tuple
+    box: tuple                           # its area: first and last cells about its origin (0, 0)
     sig: str = ""
 
 
@@ -85,9 +87,16 @@ def _belt(prefix, role, x0, y, n, d=E):
 
 
 def _finish(frag: Fragment) -> Fragment:
-    rows = sorted((e.local, e.name, e.cell[0], e.cell[1], e.d, e.role) for e in frag.entities)
-    roles = sorted((r.name, r.side, sorted(r.machines), r.attach) for r in frag.roles.values())
-    blob = json.dumps([frag.kind, rows, roles, list(frag.size)], separators=(",", ":"))
+    """The fragment with its signature: a digest of its kind, entities, roles and area, every cell
+    read from the area's first one and the area as its columns and rows, so the same content in
+    the same area signs the same wherever its origin stands (and as it did before no-size)."""
+    x0, y0, x1, y1 = (int(v) for v in frag.box)
+    rows = sorted((e.local, e.name, e.cell[0] - x0, e.cell[1] - y0, e.d, e.role)
+                  for e in frag.entities)
+    roles = sorted((r.name, r.side, sorted(r.machines),
+                    [(a[0] - x0, a[1] - y0) + tuple(a[2:]) for a in r.attach])
+                   for r in frag.roles.values())
+    blob = json.dumps([frag.kind, rows, roles, [x1 - x0 + 1, y1 - y0 + 1]], separators=(",", ":"))
     frag.sig = hashlib.sha1(blob.encode()).hexdigest()[:10]
     return frag
 
@@ -138,7 +147,7 @@ def asm_row(n, recipe, inputs, outputs, machine="assembling-machine-1", counter=
         roles["in3"] = Role("in3", "in", inputs[2], machines, [(0, in3_y, E)])
     out_at = (0, out_y, W) if counter else (3 * n - 1, out_y, E)
     roles["out"] = Role("out", "out", outputs[0] if outputs else [], machines, [out_at])
-    return ents, roles, (3 * n, (in3_y if three else out_y) + 1)
+    return ents, roles, (0, 0, 3 * n - 1, in3_y if three else out_y)
 
 
 #: furnaces 3x3 wide: a SmelterRow of them is laid as an AsmRow is, at pitch 3, ore in, plates out
@@ -174,7 +183,7 @@ def smelter_row(n, recipe, inputs, outputs, machine="stone-furnace", fuel=None):
     if two:
         roles["in2"] = Role("in2", "in", inputs[1], machines, [(0, in2_y, E)])
     roles["out"] = Role("out", "out", outputs[0] if outputs else [], machines, [(0, out_y, W)])
-    return ents, roles, (2 * n, out_y + 1)
+    return ents, roles, (0, 0, 2 * n - 1, out_y)
 
 
 def miner_row(n, resource, outputs, drill="electric-mining-drill"):
@@ -189,7 +198,7 @@ def miner_row(n, resource, outputs, drill="electric-mining-drill"):
     ents += _belt("outb", "out", 1, 3, belt_end)
     roles = {"out": Role("out", "out", outputs[0] if outputs else [resource], machines,
                          [(belt_end, 3, E)])}
-    return ents, roles, (3 * north, 7 if south else 4)
+    return ents, roles, (0, 0, 3 * north - 1, 6 if south else 3)
 
 
 def burner_miner_row(n, resource, inputs, outputs, drill="burner-mining-drill"):
@@ -211,7 +220,7 @@ def burner_miner_row(n, resource, inputs, outputs, drill="burner-mining-drill"):
     roles = {"in1": Role("in1", "in", inputs[0], machines, [(0, 0, E)]),
              "out": Role("out", "out", outputs[0] if outputs else [resource], machines,
                          [(0, 4, W)])}
-    return ents, roles, (2 * n, 5)
+    return ents, roles, (0, 0, 2 * n - 1, 4)
 
 
 def lab_row(n, inputs):
@@ -240,7 +249,7 @@ def lab_row(n, inputs):
         ents += [FEnt(f"g{k}", _INSERTER, (3 * k, 5 + d), S, "in2") for k in range(n)]
         roles["in2"] = Role("in2", "in", inputs[1], machines, [(0, 6 + d, E)])
         h = 7 + d
-    return ents, roles, (3 * n, h)
+    return ents, roles, (0, 0, 3 * n - 1, h - 1)
 
 
 # -- the smelter array (Rory's smelter stack, 2026-10-20: games/v2-bench) -------------------------
@@ -353,7 +362,7 @@ def smelter_array(n, recipe, inputs, outputs, machine="stone-furnace", fuel=None
     roles = {"in1": Role("in1", "in", inputs[0], machines, ore_at),
              "in2": Role("in2", "in", inputs[1], machines, [(11 * k, m_ + 1, W)]),
              "out": Role("out", "out", outputs[0] if outputs else [], machines, out_at)}
-    return ents, roles, (11 * k + 1, m_ + 6)
+    return ents, roles, (0, 0, 11 * k, m_ + 5)
 
 
 def circuit_stack(n, inputs, outputs, machine="assembling-machine-1"):
@@ -433,7 +442,7 @@ def circuit_stack(n, inputs, outputs, machine="assembling-machine-1"):
              "in2": Role("in2", "in", inputs[1], machines, [(13, m_ + 1, W)]),
              "out": Role("out", "out", outputs[0] if outputs else [], machines,
                          [(6, m_ + 5, S)])}
-    return ents, roles, (14, m_ + 6)
+    return ents, roles, (0, 0, 13, m_ + 5)
 
 
 # -- the bus (Rory's 4-belt bus, 2026-10-21: agent/docs/examples/bus4.json) ----------------------
@@ -592,7 +601,7 @@ def bus(belts, length, item, loads, taps, used=None, mouths=None, tapkinds=None)
             e.cell = (e.cell[0], e.cell[1] + shift)
         for role in roles.values():
             role.attach = [(ax, ay + shift, ad) for ax, ay, ad in role.attach]
-    return ents, roles, (length, b + 2 + extra)
+    return ents, roles, (0, 0, length - 1, b + 1 + extra)
 
 
 def _config_text(fields):
@@ -652,7 +661,7 @@ def fragment(kind, params, inputs, outputs) -> Fragment:
         fn = FRAGMENTS[kind]
     except KeyError:
         raise FragmentError(f"{kind} has no fragment geometry yet") from None
-    ents, roles, size = fn(params, [list(b) for b in inputs], [list(b) for b in outputs])
+    ents, roles, box = fn(params, [list(b) for b in inputs], [list(b) for b in outputs])
     # the common ``inserter=`` parameter (templates.COMMON_PARAMS): the row's inserters, in place
     # of the fast ones (1.1, from the 0534 player's own patch: the start has 48 plain inserters,
     # 20 fast ones and the fast recipe locked)
@@ -661,4 +670,4 @@ def fragment(kind, params, inputs, outputs) -> Fragment:
         for e in ents:
             if e.name == default:
                 e.name = str(params["inserter"])
-    return _finish(Fragment(kind, dict(params), ents, roles, size))
+    return _finish(Fragment(kind, dict(params), ents, roles, box))

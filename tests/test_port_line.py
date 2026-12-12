@@ -12,7 +12,7 @@ from fkcore.elaborate import elaborate
 CAT = Catalog.load()
 
 CELL = """
-module Cell size 12x6 {
+module Cell box (0,0) (11,5) {
   port f_in : in iron-plate | copper-plate @(0, POS, w)
   BLOCK
   g = Machine<entity=assembling-machine-2, recipe=iron-gear-wheel> @(9, 1)
@@ -31,7 +31,7 @@ net cu_: cu -> TOP.f_in
 """
 
 COL = """
-module Col size 16x6 {
+module Col box (0,0) (15,5) {
   port f_in : in iron-plate | copper-plate @(0, 1, w)
   k = Cell @(AT, 0)
   net fe items iron-plate: f_in -> k.f_in

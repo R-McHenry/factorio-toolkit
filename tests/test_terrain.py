@@ -69,9 +69,8 @@ class PatchTest(unittest.TestCase):
 class FrameTest(unittest.TestCase):
     def test_to_frame_is_the_inverse_of_compose(self):
         for rot in range(4):
-            plot = Place("f", "f", 100, 50, 8, 8, rot)
-            size = terrain.frame_size(plot)      # 5.1: the plot's own frame, whatever the factory's
-            fac = (5, 3)
+            plot = Place("f", "f", 100, 50, (0, 0, 7, 7), rot)
+            fac = (0, 0, 4, 2)                   # a factory's frame moves nothing on the map
             for tile in [(0, 0), (4, 2), (1, 2), (3, 0)]:
                 lay = fkp.Layout("factory", "f", fac)
                 lay.put("a/b", "wooden-chest", tile[0], tile[1])
@@ -80,13 +79,13 @@ class FrameTest(unittest.TestCase):
                 s = compose.compose(surf, {"f": lay}, CAT)
                 (placed,) = s.entities.values()
                 (where,) = placed.tiles
-                self.assertEqual(terrain.from_frame(tile, plot, size), where, (rot, tile))
-                self.assertEqual(terrain.to_frame(where, plot, size), tile, (rot, tile))
+                self.assertEqual(terrain.from_frame(tile, plot), where, (rot, tile))
+                self.assertEqual(terrain.to_frame(where, plot), tile, (rot, tile))
 
     def test_frame_ground_keeps_a_named_patch_only(self):
         t = terrain.Terrain("s", (0, 0, 39, 39), resources={"iron-ore": {
             (2, 2): 5, (3, 2): 5, (4, 2): 5, (20, 20): 9}}, water=frozenset({(1, 1), (39, 39)}))
-        plot = Place("f", "f", 0, 0, 30, 30)
+        plot = Place("f", "f", 0, 0, (0, 0, 29, 29))
         g = terrain.frame_ground(t, plot)
         self.assertEqual(set(g.ore["iron-ore"]), {(2, 2), (3, 2), (4, 2), (20, 20)})
         self.assertEqual(g.blocked, {(1, 1)})                  # 39,39 is beyond the margin
@@ -158,8 +157,8 @@ class EntitiesTest(unittest.TestCase):
 
     def owned(self):
         # the composed design's tiles (a 3x3 assembler at 11.5,11.5) and one own-record row
-        composed = compose.compose(fkp.loads("fkp 2 surface nauvis\nplot a origin 10,10 rot 0 size 3x3\n"),
-                                   {"a": fkp.loads("fkp 2 factory a\nsize 3x3\n"
+        composed = compose.compose(fkp.loads("fkp 2 surface nauvis\nplot a origin 10,10 rot 0 box 0,0 2,2\n"),
+                                   {"a": fkp.loads("fkp 2 factory a\nbox 0,0 2,2\n"
                                                    "inst m Literal origin 0,0 rot 0 sig -\n"
                                                    "e m/x assembling-machine-1 1,1\n")}, CAT)
         from fkcore import own
@@ -199,7 +198,7 @@ class EntitiesTest(unittest.TestCase):
         self.assertIsNone(t.to_dict()["entities"])
         self.assertNotIn("entities as obstacles", "\n".join(terrain.summary(t, "map")))
         # the frame sees them as blocked ground, counted apart
-        g = terrain.frame_ground(got, Place("a", "a", 0, 0, 8, 8, 0))
+        g = terrain.frame_ground(got, Place("a", "a", 0, 0, (0, 0, 7, 7), 0))
         self.assertIn((2, 2), g.blocked)
         self.assertEqual(g.entities, 2)
 

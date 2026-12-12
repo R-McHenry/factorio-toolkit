@@ -28,7 +28,7 @@ SMALL, MEDIUM, BIG = "small-electric-pole", "medium-electric-pole", "big-electri
 
 def _lay(size, *rows):
     """A factory layout from (key, name, x, y, d) rows: origin cells."""
-    lay = fkp.Layout("factory", "t", size=size)
+    lay = fkp.Layout("factory", "t", box=(0, 0, size[0] - 1, size[1] - 1))
     for key, name, x, y, d in rows:
         lay.put(key, name, x, y, d, {})
     return lay
@@ -83,27 +83,25 @@ class SurfaceLineTest(unittest.TestCase):
 
 class FrameTest(unittest.TestCase):
     def test_a_cell_lands_where_compose_turns_it_from(self):
-        from fkcore.compose import plot_frame, turn_cell
         for rot in range(4):
-            p = surface.Place("f", "f", 30, -20, 12, 9, rot)
+            p = surface.Place("f", "f", 30, -20, (0, 0, 11, 8), rot)
             for x, y in ((0, 0), (11, 3), (4, 6), (6, 2), (8, 0)):
-                # 5.1: a plot turns its factory about the plot's own frame
-                tx, ty = turn_cell(x, y, rot, plot_frame(p))
-                cx, cy = p.corner()
-                back = power.point_to_frame(tx + cx, ty + cy, p)
+                # a plot turns its factory about the plot's origin
+                tx, ty = p.transform().cell(x, y)
+                back = power.point_to_frame(tx, ty, p)
                 self.assertEqual(back, (x, y))
 
     def test_only_poles_in_reach_of_the_plot_are_roots(self):
-        p = surface.Place("f", "f", 100, 100, 20, 10)
+        p = surface.Place("f", "f", 100, 100, (0, 0, 19, 9))
         g = grid_read([[MEDIUM, 95.5, 104.5], [MEDIUM, 90.5, 104.5], [MEDIUM, 125.5, 109.5],
                        ["no-such-pole", 101.5, 101.5], [BIG, 100.0, 80.0]])
-        roots = power.grid_roots(g, p, (20, 10), CAT, (MEDIUM,))
+        roots = power.grid_roots(g, p, (0, 0, 19, 9), CAT, (MEDIUM,))
         # 4.5 tiles west of the plot, and 5.5 east of it: in a medium's 9; 9.5 west: out; a big
         # pole 20 north, beyond the medium's reach; a kind the catalog does not know: left out
         self.assertEqual([(r.key, r.cell) for r in roots],
                          [("grid#7/p0", (-5, 4)), ("grid#7/p2", (25, 9))])
         self.assertTrue(all(r.grid == 7 for r in roots))
-        self.assertEqual(len(power.grid_roots(g, p, (20, 10), CAT, (BIG,))), 3)   # reach 32
+        self.assertEqual(len(power.grid_roots(g, p, (0, 0, 19, 9), CAT, (BIG,))), 3)   # reach 32
 
 
 class GridRootsCoverTest(unittest.TestCase):

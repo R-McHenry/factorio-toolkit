@@ -13,7 +13,7 @@ from fkcore.elaborate import elaborate
 CAT = Catalog.load()
 
 RIB = """
-module GearRib size 16x10 {
+module GearRib box (0,0) (15,9) {
   port iron : in iron-plate @w
   port gear : out iron-gear-wheel @e
   g = AsmRow<n=1, recipe=iron-gear-wheel> @(2, 1)

@@ -12,7 +12,7 @@ making it earlier.
 
 The plan is `game\plan\plan.sim` with the designs it pastes. It plays from the save state
 `start` (`fk sim play plan/plan.sim --fresh`: a plan's path is read from `game\`, and the paths
-inside it from the plan's own folder, so `paste ../world.fkp @-1000,-1000 as world` pastes the
+inside it from the plan's own folder, so `paste ../world.fkp @0,0 as world` pastes the
 world design). The score is the game time its goal line reads in a fresh play of that file;
 nothing else counts.
 

@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from fkcore import default_build, script, steps  # noqa: E402
 from fkcore import fkb as fkbmod  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
+from tests import plot_box
 
 CAT = Catalog.load()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,7 +26,7 @@ def game(example="smelting", plot="26x26"):
         if f.endswith((".fk", ".json")):
             shutil.copy(os.path.join(EX, f), d)
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace {example} = {example} origin 0,0 rot 0 size {plot}\n")
+        fh.write(f"surface nauvis\nterrain none\nplace {example} = {example} origin 0,0 rot 0 box {plot_box(plot)}\n")
     return d
 
 

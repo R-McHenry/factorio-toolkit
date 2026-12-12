@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 184x132
+box 0,0 183,131
 inst bay_blubay Bay_blubay origin 4,4 rot 0 sig eba7a0c52a
 inst bay_blubay/c1 BluChain origin 8,4 rot 0 sig 8f8aa6d4c8
 inst bay_blubay/c1/b1/0 Asm3B a=engine-unit b=advanced-circuit c=sulfur out=chemical-science-pack recipe=chemical-science-pack origin 82,36 rot 0 sig 773b87df82

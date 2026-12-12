@@ -1,7 +1,7 @@
 # bay_yelbay.fk: written by lab-session/gridgen.py: yelbay to the slot contract
 import YelChain from "yelchain.fk"
 
-module Bay_yelbay size 34x128 {
+module Bay_yelbay box (0,0) (33,127) {
   port h_low_density_structure : in low-density-structure @(33, 84, e) rate=10.3863/s
   port h_processing_unit : in processing-unit @(33, 88, e) rate=6.9242/s
   port out_a : out utility-science-pack @(31, 127, s) rate=6.4395/s

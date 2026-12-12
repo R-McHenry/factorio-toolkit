@@ -9,7 +9,7 @@ from fkcore.elaborate import ElabError
 from tests.test_circuits import CAT, flat_of, laid, with_attr
 
 SRC = """
-module Gears size 10x6 {
+module Gears box (0,0) (9,5) {
   port ctl : wire red @{side}
   src  = Chest<requester, item=iron-plate, rate=1/s> @(1, 2)
   dst  = Assembler<recipe=iron-gear-wheel>           @(5, 2)

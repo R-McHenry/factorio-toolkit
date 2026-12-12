@@ -28,7 +28,7 @@ def pu_rate(flat, key):
 
 
 CELL = """
-module Cell size 10x3 {
+module Cell box (0,0) (9,2) {
   b = Beacon @(1, 1)
   u = Asm3<recipe=processing-unit> @(6, 1)
 }
@@ -44,7 +44,7 @@ class BeaconTest(unittest.TestCase):
 
     def test_three_beacons_give_the_measured_rate(self):
         flat = flat_of(CELL + """
-module Line size 10x9 {
+module Line box (0,0) (9,8) {
   c0 = Cell @(0, 0)
   c1 = Cell @(0, 3)
   c2 = Cell @(0, 6)
@@ -60,7 +60,7 @@ line = Line
 
     def test_a_beacon_out_of_reach_counts_nothing(self):
         flat = flat_of("""
-module Far size 20x3 {
+module Far box (0,0) (19,2) {
   b = Beacon @(1, 1)
   u = Asm3<recipe=processing-unit> @(7, 1)
 }
@@ -69,7 +69,7 @@ far = Far
         self.assertEqual(flat.beacons, {})
         self.assertAlmostEqual(pu_rate(flat, "far/u/m0"), 1.25 * 0.6 / 10 * 1.24, places=6)
         near = flat_of("""
-module Near size 20x3 {
+module Near box (0,0) (19,2) {
   b = Beacon @(1, 1)
   u = Asm3<recipe=processing-unit> @(6, 1)
 }
@@ -84,7 +84,7 @@ near = Near
 
     def test_beacons_in_another_unplaced_module_are_not_counted(self):
         flat = flat_of(CELL.replace("  b = Beacon @(1, 1)\n", "") + """
-module Bs size 3x3 {
+module Bs box (0,0) (2,2) {
   b = Beacon @(1, 1)
 }
 c = Cell

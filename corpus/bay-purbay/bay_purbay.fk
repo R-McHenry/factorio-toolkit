@@ -1,7 +1,7 @@
 # bay_purbay.fk: written by lab-session/gridgen.py: purbay to the slot contract
 import PurChain from "purchain.fk"
 
-module Bay_purbay size 106x128 {
+module Bay_purbay box (0,0) (105,127) {
   port s0n : in iron-ore @(0, 4, w) rate=31.2894/s
   port s0s : in iron-ore @(0, 68, w) rate=31.2894/s
   port s1n : in stone @(0, 6, w) rate=7.1996/s

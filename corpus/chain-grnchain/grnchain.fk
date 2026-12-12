@@ -6,7 +6,7 @@
 import FurnB, GreenB from "pucells.fk"
 import Asm2B, InsB, TbB from "scicells.fk"
 
-module GrnChain size 94x44 {
+module GrnChain box (0,0) (93,43) {
   port fe_in : in  iron-ore | iron-ore     @(3, 43, s) rate=25.5652/s
   port cu_in : in  copper-ore | copper-ore @(33, 43, s) rate=5.2774/s
   port grn   : out logistic-science-pack   @(92, 43, s) rate=7.513/s

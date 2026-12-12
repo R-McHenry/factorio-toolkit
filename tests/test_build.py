@@ -31,7 +31,7 @@ surface  mall
 mode     lab
 terrain  none
 catalog  base
-place gear = shop origin 0,0 rot 0 size 30x20
+place gear = shop origin 0,0 rot 0 box 0,0 29,19
 """
 #: the live run's script order: diff and report_bom before write_layout, robots before power, so
 #: a host `--from diff` (the reported failure) runs write_layout after the layout steps.
@@ -414,10 +414,10 @@ class BuildTest(unittest.TestCase):
         with open(os.path.join(game, "nauvis.surface"), encoding="utf-8") as fh:
             self.assertIn("design   nauvis.fk", fh.read())       # the plots are the world design
         with open(os.path.join(game, "world.fk"), "a", encoding="utf-8", newline="\n") as fh:
-            fh.write("\nore   = MinerRow<n=4, resource=iron-ore> @(1030, 1000)\n"
-                     "smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(1030, 1016)\n"
-                     "coal  = Chest<requester, item=coal, rate=1/s> @(1054, 1016)\n"
-                     "box   = Chest<provider, limit=4> @(1054, 1030)\n"
+            fh.write("\nore   = MinerRow<n=4, resource=iron-ore> @(30, 0)\n"
+                     "smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(30, 16)\n"
+                     "coal  = Chest<requester, item=coal, rate=1/s> @(54, 16)\n"
+                     "box   = Chest<provider, limit=4> @(54, 30)\n"
                      "net ore: ore -> smelt\nnet fuel: coal -> smelt\nnet plates: smelt -> box\n")
         # 3.0: the routed rates are in its `later:` section, after the paste (no game link here)
         code, ctx = scriptmod.run_fkb(os.path.join(game, "nauvis.build.fkb"), to="report_rates:2",
@@ -450,7 +450,7 @@ class BuildTest(unittest.TestCase):
                     "dst  = Chest<provider>                  @(20, 3)\n"
                     "net p: mine -> dst\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
-                              "place t = t origin 0,0 rot 0 size 30x12\n",
+                              "place t = t origin 0,0 rot 0 box 0,0 29,11\n",
             "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
                                 "read_surface nauvis\nread_terrain none\nelaborate\n"
                                 "place\nroute --only stale --ug yellow\nfloorplan\n"
@@ -539,7 +539,7 @@ class BuildTest(unittest.TestCase):
         files = {
             "shop.fk": shop + "net packs: X -> lab\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
-                              "place shop = shop origin 0,0 rot 0 size 20x8\n",
+                              "place shop = shop origin 0,0 rot 0 box 0,0 19,7\n",
             "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
                                 "read_surface nauvis\nread_terrain none\nelaborate\n"
                                 "place\nroute --only stale --ug yellow\nfloorplan\n"
@@ -595,7 +595,7 @@ class BuildTest(unittest.TestCase):
                     + extra
                     + "\nnet iron: fe -> ug, gear\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
-                              "place boot = t origin 0,0 rot 0 size 50x32\n",
+                              "place boot = t origin 0,0 rot 0 box 0,0 49,31\n",
             "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
                                 "read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
                                 "route --ug yellow\nreport_checks\nwrite_layout\n",
@@ -641,7 +641,7 @@ class BuildTest(unittest.TestCase):
     def test_an_old_frames_file_is_a_finding_not_a_traceback(self):
         # out/frames.json from before first and last cells: the build stops on a malformed line
         # in hull's own words
-        folder = self.shop("module M size 6x6 {\n  c = Chest<provider> @(1, 1)\n}\n"
+        folder = self.shop("module M box (0,0) (5,5) {\n  c = Chest<provider> @(1, 1)\n}\n"
                            "m = M @(10, 10)\n" + SHOP_FK)
         os.makedirs(os.path.join(folder, "out"), exist_ok=True)
         with open(os.path.join(folder, "out", "frames.json"), "w", encoding="utf-8") as fh:

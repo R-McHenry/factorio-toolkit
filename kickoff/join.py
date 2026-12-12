@@ -51,7 +51,7 @@ WORLD = """\
 # The start at spawn (the kit's chests, the roboport and its robots, the reactor) is everyone's:
 # it is in nobody's design, and its supplies are shared. Everything you add here is yours.
 #
-# Build each factory as a sealed module: `module NAME size WxH { ... }` with `port` lines on its
+# Build each factory as a sealed module: `module NAME box (x0,y0) (x1,y1) { ... }` with `port` lines on its
 # edges, built alone on your replica first (docs\\BUILDING.md, docs\\COMMONS.md).
 """
 
@@ -61,16 +61,16 @@ NAUVIS = """\
 # agents' and the shared start's: `fk commons claims` lists who has what.
 import World from "world.fk"
 
-world = World @({x}, {y}) size {w}x{h}{note}
+world = World @({x}, {y}) box (0,0) ({x1},{y1}){note}
 """
 
 
 def plot_line(area):
     """nauvis.fk for the plot ``area`` (x0, y0, x1, y1), or the unclaimed placeholder."""
     if area is None:
-        return NAUVIS.format(x=0, y=0, w=64, h=64, note="    # not claimed yet: fk commons claim")
+        return NAUVIS.format(x=0, y=0, x1=63, y1=63, note="    # not claimed yet: fk commons claim")
     x0, y0, x1, y1 = area
-    return NAUVIS.format(x=x0, y=y0, w=x1 - x0, h=y1 - y0, note="")
+    return NAUVIS.format(x=x0, y=y0, x1=x1 - x0 - 1, y1=y1 - y0 - 1, note="")
 
 
 def shape_game(game, area=None):

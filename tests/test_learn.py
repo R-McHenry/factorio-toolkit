@@ -26,7 +26,7 @@ FIXTURE = os.path.join(HERE, "data", "learned", "foundry.json")
 #: a foundry wrapped as a Literal (named f), in a cell: molten iron along the foot, gears back
 #: along the head; three stacked, fed from an infinity pipe
 LINE = """
-module FoundryCell size 5x8 {
+module FoundryCell box (0,0) (4,7) {
   port g_in   : in  iron-gear-wheel @(0, 0, w)
   port g_out  : out iron-gear-wheel @(4, 0, e)
   port mi_in  : in  molten-iron     @(0, 7, w)

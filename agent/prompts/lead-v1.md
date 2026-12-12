@@ -108,8 +108,8 @@ out. Growing the base is adding the next piece and repeating.
 - `docs\STRATEGY.md` is advice on playing well (the turning points, the pace, the mall,
   growing, power, rebuilds): reasons, not rules, so use what fits your map
 - `game\nauvis.fk` is the world design: one plot, the base (`world`, `game\world.fk`), 2000x2000
-  tiles from map -1000,-1000, so its edge never constrains a layout (a map tile x,y is the file's
-  x+1000, y+1000)
+  tiles from map -1000,-1000 to 999,999, so its edge never constrains a layout (its cells are the
+  map's: a tile x,y in the file is map tile x,y)
 - `game\nauvis.surface` holds what is true of the world itself: the ground and the alerts
 
 The reactor and its pole line (`game\plant.fk`) and the starter kit (`game\kit.fk`) are declared in

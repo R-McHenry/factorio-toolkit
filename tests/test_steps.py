@@ -15,6 +15,7 @@ from fkcore import fkp, steps
 from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore import surface as surfacemod
 from fkcore.catalog import Catalog
+from tests import plot_box
 
 CAT = Catalog.load()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,7 +45,7 @@ def game(example, plot):
         if f.endswith((".fk", ".json")):
             shutil.copy(os.path.join(EX, f), d)
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace {example} = {example} origin 0,0 rot 0 size {plot}\n")
+        fh.write(f"surface nauvis\nterrain none\nplace {example} = {example} origin 0,0 rot 0 box {plot_box(plot)}\n")
     with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(SCRIPT)
     return d
@@ -521,7 +522,7 @@ class RateOnAnyEnd(_Asks):
         self.assertEqual(t.nets["gw"].total, 0.5)
         self.assertEqual(t.connection("gw", "out", "consumer").rate, 0.5)       # the sole chest: supply
 
-    PORTS = ("module Cell size 12x6 {\n"
+    PORTS = ("module Cell box (0,0) (11,5) {\n"
              "  port i : in iron-plate @(0, 2, w)%s\n"
              "  port o : out iron-gear-wheel @(11, 2, e)%s\n"
              "  a = Assembler<recipe=iron-gear-wheel> @(5, 2)\n"
@@ -687,7 +688,7 @@ class UnratedPortAloneAndInPlace(_Asks):
     """SPEC A8: an unrated port's figure has one derivation, P1 over both its nets, for its
     module judged alone and in place; where the two figures differ, a finding advises rate=."""
 
-    RIB = ("module Rib size 16x10 {\n"
+    RIB = ("module Rib box (0,0) (15,9) {\n"
            "  port iron : in iron-plate @w\n"
            "  port gear : out iron-gear-wheel @e\n"
            "  g = AsmRow<n=1, recipe=iron-gear-wheel> @(2, 1)\n"

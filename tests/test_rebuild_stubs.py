@@ -14,7 +14,7 @@ surface  small
 mode     lab
 terrain  none
 catalog  base
-place bay = main origin 0,0 rot 0 size 240x240
+place bay = main origin 0,0 rot 0 box 0,0 239,239
 """
 SCRIPT = """\
 unread          hand=fast-inserter pole=medium-electric-pole

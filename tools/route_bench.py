@@ -134,7 +134,7 @@ net cu:    cu -> red
 net packs: red -> box
 """),
     Job("sealed_module", "a net in a sealed module with ports", 5, """
-module Gears size 12x8 {
+module Gears box (0,0) (11,7) {
   port fe_in : in iron-plate @(0, 2, w)
   port g_out : out iron-gear-wheel @(11, 5, e)
   ga = Assembler<recipe=iron-gear-wheel> @(5, 3)
@@ -198,7 +198,7 @@ net gear:  gear -> r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11
 net packs: r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11 -> box
 """),
     Job("furnace_column", "a stack of 14 furnace cells fed by drills", 5, """
-module FurnaceCell size 7x3 {
+module FurnaceCell box (0,0) (6,2) {
   port ore_in  : in  iron-ore   @(0, 2, s)
   port ore_out : out iron-ore   @(0, 0, n)
   port pl_in   : in  iron-plate @(6, 0, n)
@@ -299,7 +299,7 @@ net pipeo: pipe -> ptg, pipe_c
 net ptgo: ptg -> ptg_c
 """),
     Job("module_8ports", "a sealed module with eight ports", 3, """
-module Parts size 24x16 {
+module Parts box (0,0) (23,15) {
   port fe_a  : in iron-plate @(0, 2, w)
   port fe_b  : in iron-plate @(0, 8, w)
   port cu    : in copper-plate @(0, 13, w)

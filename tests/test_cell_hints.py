@@ -93,14 +93,14 @@ class Modules(unittest.TestCase):
 class Frames(unittest.TestCase):
     def test_a_box_is_a_closed_pair_of_cells(self):
         mod = lang.parse("module M box (-4,-3) (3,2) { }", "<t>").modules["M"]
-        self.assertEqual((mod.size, mod.shift), ((8, 6), (-4, -3)))
+        self.assertEqual(mod.box, (-4, -3, 3, 2))           # SPEC G3, G25: about its origin
         one = lang.parse("module M box (5,5) (5,5) { }", "<t>").modules["M"]
-        self.assertEqual(one.size, (1, 1))
+        self.assertEqual(one.box, (5, 5, 5, 5))             # the origin outside the area
 
     def test_a_shape_holds_its_vertex_cells_and_what_lies_between(self):
         from fkcore.frame import Frame
         f = Frame.from_polygon([(0, 0), (3, 0), (3, 3), (0, 3)])
-        self.assertEqual(f, Frame.from_size(4, 4))
+        self.assertEqual(f, Frame.from_box(0, 0, 3, 3))
         tri = Frame.from_polygon([(0, 0), (4, 0), (0, 4)])
         self.assertEqual(tri.rows_text(), ["#####", "####.", "###..", "##...", "#...."])
 
@@ -120,7 +120,7 @@ class Ports(unittest.TestCase):
                           ("@(9, 0, n)", "has no cell on its n side"),
                           ("@w2", "names its cell and the side")):
             with self.assertRaises(lang.FkSyntaxError) as cm:
-                lang.parse(f"module M size 4x4 {{\n  port a : in iron-plate {port}\n}}", "<t>")
+                lang.parse(f"module M box (0,0) (3,3) {{\n  port a : in iron-plate {port}\n}}", "<t>")
             self.assertIn(why, str(cm.exception), port)
 
 

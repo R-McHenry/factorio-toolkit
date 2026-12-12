@@ -71,7 +71,7 @@ class NoMakerBomTest(unittest.TestCase):
                     "gear = Assembler<recipe=iron-gear-wheel> @(13, 3)\n"
                     "dst = Chest<provider> @(24, 2)\n"
                     "net fe: src -> gear\nnet g: gear -> dst\n",
-            "nauvis.surface": "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 34x10\n",
+            "nauvis.surface": "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box 0,0 33,9\n",
             "stock.json": json.dumps({"transport-belt": 100, "fast-inserter": 1}),
             "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
                                 "read_surface nauvis\nread_terrain none\nelaborate\n"
@@ -108,7 +108,7 @@ class FreshBuildTest(unittest.TestCase):
             "t.fk": "mine = MinerRow<n=1, resource=iron-ore> @(0, 0)\n"
                     "dst  = Chest<provider>                  @(20, 3)\n"
                     "net p: mine -> dst\n",
-            "nauvis.surface": "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 30x12\n",
+            "nauvis.surface": "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box 0,0 29,11\n",
             "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
                                 "read_surface nauvis\nread_terrain none\nelaborate\n"
                                 "place\nroute --only stale --ug yellow\nfloorplan\n"

@@ -21,7 +21,7 @@ CAT = Catalog.load()
 # a cell would join the cell below along the edge, and the judge refuses them.)
 CELL = """
 kind Plastics = Machine<entity=chemical-plant, recipe=plastic-bar>
-module PlasticN size 10x3 {
+module PlasticN box (0,0) (9,2) {
   port gas_in  : in  petroleum-gas @(0, 0, n)
   port gas_out : out petroleum-gas @(0, 2, s)
   port p_in    : in  plastic-bar   @(5, 0, n)
@@ -50,7 +50,7 @@ net plastic: line.p_out -> box
 
 # a module of pipes alone: water in, through a boiler's water box, out the other side
 PIPES = """
-module WaterCell size 10x6 {
+module WaterCell box (0,0) (9,5) {
   port w_in  : in  water @(0, 2, w)
   port w_out : out water @(9, 2, e)
   b = Boiler<fuel=coal> @(4, 2)

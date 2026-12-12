@@ -19,7 +19,7 @@ CAT = Catalog.load()
 
 MINI = """\
 fkp 2 factory mini
-size 7x7
+box 0,0 6,6
 e gears/i0 fast-inserter 1,1 S net=iron
 e gears/m0 assembling-machine-1 1,3{recipe}
 e power/p0 small-electric-pole 3,1
@@ -35,7 +35,7 @@ def mini(recipe=True):
 
 def long_row(n):
     """``n`` belts in a row: wider than one engine drawing at zoom 64 when n > 124."""
-    return fkp.loads(f"fkp 2 factory row\nsize {n}x1\n" + "".join(
+    return fkp.loads(f"fkp 2 factory row\nbox 0,0 {n - 1},0\n" + "".join(
         f"e ~b/b{i} transport-belt {i},0 E net=b\n" for i in range(n)))
 
 

@@ -2,7 +2,7 @@
 # engine assembler and an advanced circuit assembler handing straight into a blue science one,
 # and one pinned pole between them on the sulfur|packs belt, which tunnels under it: the one pole
 # powers the inserters beside both blue science assemblers, where no other tile is free.
-module BlueCell6 size 18x6 {
+module BlueCell6 box (0,0) (17,5) {
   port a_in  : in  steel-plate | iron-gear-wheel @(0, 5, s)
   port a_out : out steel-plate | iron-gear-wheel @(0, 0, n)
   port b_in  : in  pipe @(1, 5, s)

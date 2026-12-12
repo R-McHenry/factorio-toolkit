@@ -8,7 +8,7 @@ kind Asm3N = Machine<entity=assembling-machine-3>
 
 # A copper furnace fed by a one-lane ore belt (the river's copper ore comes in on one lane).
 kind EFurnP2 = Machine<entity=electric-furnace, modules=productivity-module-2>
-module CuB size 10x3 {
+module CuB box (0,0) (9,2) {
   port ore_in  : in  copper-ore @(3, 2, s)
   port ore_out : out copper-ore @(3, 0, n)
   port pl_in   : in  copper-plate @(9, 0, n)
@@ -21,7 +21,7 @@ module CuB size 10x3 {
 }
 
 # Gears: iron plates up the west belt, gears back down the east one (one lane). ~8.7 gears/s.
-module GearB size 10x3 {
+module GearB box (0,0) (9,2) {
   port fe_in  : in  iron-plate @(3, 2, s)
   port fe_out : out iron-plate @(3, 0, n)
   port g_in   : in  iron-gear-wheel @(9, 0, n)
@@ -35,7 +35,7 @@ module GearB size 10x3 {
 
 # A science pack assembler: two ingredients on the two lanes of the west belt, the pack back down
 # the east belt. ~0.87 red packs/s, ~0.73 green packs/s a machine (prod2, 6 beacons).
-module SciB<recipe, a, b, pack> size 10x3 {
+module SciB<recipe, a, b, pack> box (0,0) (9,2) {
   port in_in  : in  $a | $b @(3, 2, s)
   port in_out : out $a | $b @(3, 0, n)
   port p_in   : in  $pack @(9, 0, n)
@@ -51,7 +51,7 @@ module SciB<recipe, a, b, pack> size 10x3 {
 
 # Transport belts: iron | gear on the west belt, belts back down the east one. The recipe takes
 # no productivity: a plain assembler 3 (~14 belts/s a machine).
-module BeltB size 10x3 {
+module BeltB box (0,0) (9,2) {
   port in_in  : in  iron-plate | iron-gear-wheel @(3, 2, s)
   port in_out : out iron-plate | iron-gear-wheel @(3, 0, n)
   port p_in   : in  transport-belt @(9, 0, n)
@@ -68,7 +68,7 @@ module BeltB size 10x3 {
 # Inserters (no productivity either): iron up the far belt, green circuit | gear up the near one
 # (a long hand over it, as RedB does), inserters back down the east belt. ~7 inserters/s.
 # Beacon x 0..2, iron belt x 3, circuit|gear belt x 4, assembler x 6..8, out belt x 10.
-module InsB size 11x3 {
+module InsB box (0,0) (10,2) {
   port fe_in  : in  iron-plate @(3, 2, s)
   port fe_out : out iron-plate @(3, 0, n)
   port cg_in  : in  electronic-circuit | iron-gear-wheel @(4, 2, s)

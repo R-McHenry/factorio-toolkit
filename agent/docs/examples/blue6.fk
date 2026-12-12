@@ -5,7 +5,7 @@
 # Run:  fk check blue6.fk    fk build
 # Expect: 26 check lines (`two-nets`, `SUSHI_SINK`, `CLOG`, `could-pair`: why new cells are written
 # as the library's are); `blue6: 33 nets: 33 connected, 0 open, 0 unrouted`; blue/1 laid as blue/0.
-module BlueCell6 size 18x6 {
+module BlueCell6 box (0,0) (17,5) {
   port a_in  : in  steel-plate | iron-gear-wheel @(0, 5, s)
   port a_out : out steel-plate | iron-gear-wheel @(0, 0, n)
   port b_in  : in  pipe @(1, 5, s)

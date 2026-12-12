@@ -89,7 +89,7 @@ class LabsFromAChestTest(unittest.TestCase):
             "@(5, 8)", "@(14, 21)")
         script = os.path.join(d, "nauvis.build.fkb")
         files = {"nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place t = t origin 0,0 rot 0 size 30x30\n",
+                                   "place t = t origin 0,0 rot 0 box 0,0 29,29\n",
                  "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
                                      "read_surface nauvis\nread_terrain none\nelaborate\n"
                                      "place\nroute --ug yellow\nfloorplan\nreport_checks\n"}

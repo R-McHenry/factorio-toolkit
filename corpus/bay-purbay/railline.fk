@@ -3,7 +3,7 @@
 import FurnB from "pucells.fk"
 import Asm3B2 from "scicells.fk"
 
-module RailLine size 32x40 {
+module RailLine box (0,0) (31,39) {
   port ore_in   : in  iron-ore | iron-ore @(3, 39, s)
   port stone_in : in  stone               @(22, 39, s)
   port stick_in : in  iron-stick          @(28, 39, s)

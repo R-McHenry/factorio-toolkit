@@ -1,5 +1,5 @@
 # blue.fk: blue science as a stack of 3-tall cells (2.0.48 test case)
-module BlueCell size 18x3 {
+module BlueCell box (0,0) (17,2) {
   port a_in  : in  steel-plate | iron-gear-wheel @(0, 2, s)
   port a_out : out steel-plate | iron-gear-wheel @(0, 0, n)
   port b_in  : in  pipe @(1, 2, s)

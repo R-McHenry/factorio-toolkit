@@ -5,7 +5,7 @@
 import FurnB from "pucells.fk"
 import Asm1B, Asm3B from "scicells.fk"
 
-module EngMod size 74x40 {
+module EngMod box (0,0) (73,39) {
   port fe_in : in  iron-ore | iron-ore @(57, 39, s)
   port eng_b : out engine-unit         @(10, 39, s)
   port eng_a : out engine-unit         @(21, 39, s)

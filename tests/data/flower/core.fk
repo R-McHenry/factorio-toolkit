@@ -12,7 +12,7 @@
 import LabCol5, YellowB, TapArm, MallArea from "corecells.fk"
 import Beacon1 from "flowercells.fk"
 
-module Core size 300x424 {
+module Core box (0,0) (299,423) {
   port pu     : in processing-unit @(100, 0, n)
   port c_tap1 : in electronic-circuit | advanced-circuit @(136, 0, n)
   port c_tap2 : in processing-unit | copper-plate @(150, 0, n)

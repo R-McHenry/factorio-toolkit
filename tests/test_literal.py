@@ -21,15 +21,14 @@ def decode(bp):
 
 class LiteralImportTest(unittest.TestCase):
     def test_the_kickoff_plant(self):
-        ents, size, corner = literal.import_entities(PLANT, "reactor", CAT, BOX)
+        ents, box = literal.import_entities(PLANT, "reactor", CAT, BOX)
         self.assertEqual(len(literal.read_entities(PLANT)[0]), 28)
         self.assertEqual(len(ents), 21)                  # the 7 chain poles are outside the box
-        self.assertEqual((size, corner), ((17, 16), (-34, -39)))
+        self.assertEqual(box, (-34, -39, -18, -24))      # SPEC G25: the area about the file's (0, 0)
         keys = {e.key: e for e in ents}
         r = keys["reactor/nuclear-reactor0"]
-        x, y = r.xy(r.node)
-        # its origin cell in the world: the 5x5 reactor stood at game position (-28.5, -30.5)
-        self.assertEqual((x + corner[0], y + corner[1]), (-29, -31))
+        # its origin cell in the file: the 5x5 reactor stood at game position (-28.5, -30.5)
+        self.assertEqual(r.xy(r.node), (-29, -31))
         nets = {}
         for e in ents:
             if e.net:
@@ -39,7 +38,7 @@ class LiteralImportTest(unittest.TestCase):
         self.assertEqual(sorted(nets), ["reactor/fluid0", "reactor/fluid1", "reactor/hand0",
                                         "reactor/hand1"])
         self.assertEqual(sorted(len(v) for k, v in nets.items() if "fluid" in k), [4, 5])
-        lay = fkp.Layout("factory", "plant", size)
+        lay = fkp.Layout("factory", "plant", box)
         lay.insts["reactor"] = fkp.Inst("reactor", "Literal", {}, 0, 0, 0, "x")
         for e in ents:
             lay.put(e.key, e.name, *e.xy(e.node), e.d(e.node), dict(e.attrs))
@@ -128,8 +127,8 @@ class LiteralImportTest(unittest.TestCase):
             path = os.path.join(d, "x.txt")
             with open(path, "w") as fh:
                 fh.write(codec.blueprint(rows))
-            ents, size, corner = literal.import_entities(path, "cell", CAT)
-        self.assertEqual((size, corner), ((3, 1), (10, 4)))
+            ents, box = literal.import_entities(path, "cell", CAT)
+        self.assertEqual(box, (10, 4, 12, 4))
         self.assertEqual([(e.key, e.net) for e in ents],
                          [("cell/transport-belt0", "cell/belt0"), ("cell/transport-belt1", "cell/belt0"),
                           ("cell/iron-chest0", None)])
@@ -152,12 +151,12 @@ class LiteralImportTest(unittest.TestCase):
             path = os.path.join(d, "demo.json")
             with open(path, "w") as fh:
                 json.dump({"bp": bp, "entities": listed}, fh)
-            belt, size, corner = literal.import_entities(path, "w", CAT, box="1398,-382,1401,-379")
-            asm, _s, corner2 = literal.import_entities(path, "e", CAT, box="1402,-382,1405,-379")
-        self.assertEqual(corner, (1398, -382))
-        # the belt at game (1400.5, -380.5) is cell (1400, -381): (2, 1) in the frame
+            belt, box = literal.import_entities(path, "w", CAT, box="1398,-382,1401,-379")
+            asm, _box = literal.import_entities(path, "e", CAT, box="1402,-382,1405,-379")
+        self.assertEqual(box, (1398, -382, 1401, -379))
+        # the belt at game (1400.5, -380.5) is cell (1400, -381) of the file, as it stood
         self.assertEqual([(e.name, *e.xy(e.node), e.d(e.node)) for e in belt],
-                         [("transport-belt", 2, 1, 4)])
+                         [("transport-belt", 1400, -381, 4)])
         self.assertEqual([(e.name, e.attrs.get("recipe")) for e in asm],
                          [("assembling-machine-2", "iron-gear-wheel")])
 
@@ -205,7 +204,7 @@ class LiteralImportTest(unittest.TestCase):
             path = os.path.join(d, "x.txt")
             with open(path, "w") as fh:
                 fh.write(bp)
-            ents, _size, _corner = literal.import_entities(path, "cell", CAT, "0,0,3,0")
+            ents, _box = literal.import_entities(path, "cell", CAT, "0,0,3,0")
         self.assertEqual([(e.key, e.attrs) for e in ents], [
             ("cell/inserter0", {"config": '{"control_behavior":{"circuit_enabled":true}}',
                                 "wire": "2,requester-chest0,2", "net": "cell/hand0"}),
@@ -238,7 +237,7 @@ class LiteralImportTest(unittest.TestCase):
                 json.dump([{"name": "train-stop", "x": 1, "y": 1},
                            {"name": "straight-rail", "x": 3, "y": 1},
                            {"name": "wooden-chest", "x": 5.5, "y": 0.5}], fh)
-            ents, size, _corner = literal.import_entities(path, "s", CAT)
+            ents, _box = literal.import_entities(path, "s", CAT)
         by = {e.name: e for e in ents}
         stop = by["train-stop"]
         self.assertEqual(stop.d(stop.node), 0)

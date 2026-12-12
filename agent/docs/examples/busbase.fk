@@ -6,7 +6,7 @@
 # 0 open, 0 unrouted; 0 SPILL; 1743 entities ...`, the route step about 1.4 s; the contract lines
 # `fe: out iron-plate 7.5/s via febus load n16 (got 4.3)` and the rest. In the lab it stood whole
 # and by game minute 30 science ran at the model's rates.
-module IronSmelt size 34x62 {
+module IronSmelt box (0,0) (33,61) {
   port plate : out iron-plate @(16, 61, s)
   ore   = MinerRow<n=16, resource=iron-ore> @(7, 2, rot 1)
   coal  = MinerRow<n=2, resource=coal>      @(31, 30, rot 1)
@@ -16,7 +16,7 @@ module IronSmelt size 34x62 {
   net out:  smelt -> plate
 }
 
-module CopperSmelt size 34x62 {
+module CopperSmelt box (0,0) (33,61) {
   port plate : out copper-plate @(16, 61, s)
   ore   = MinerRow<n=8, resource=copper-ore> @(7, 14, rot 1)
   coal  = MinerRow<n=2, resource=coal>       @(31, 30, rot 1)
@@ -29,7 +29,7 @@ module CopperSmelt size 34x62 {
 # a circuit stack: two columns of circuit assemblers on both sides of one output belt, each
 # handed cable by the two cable assemblers above and below it; iron and copper ride the two
 # lanes of its feed belts
-module Circuits size 18x32 {
+module Circuits box (0,0) (17,31) {
   port iron   : in  iron-plate         @(4, 31, s)
   port circ   : out electronic-circuit @(7, 31, s)
   port copper : in  copper-plate       @(15, 31, s)
@@ -39,7 +39,7 @@ module Circuits size 18x32 {
   net out: stack -> circ
 }
 
-module Mall size 20x44 {
+module Mall box (0,0) (19,43) {
   port iron : in iron-plate         @(6, 43, s)
   port circ : in electronic-circuit @(12, 43, s)
   gear  = Assembler<recipe=iron-gear-wheel>       @(9, 27)
@@ -63,7 +63,7 @@ module Mall size 20x44 {
   net po:   pipe -> pipe_c
 }
 
-module Science size 44x50 {
+module Science box (0,0) (43,49) {
   port iron   : in iron-plate         @(4, 49, s)
   port copper : in copper-plate       @(10, 49, s)
   port circ   : in electronic-circuit @(16, 49, s)

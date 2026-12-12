@@ -30,7 +30,7 @@ def standing_block(lay):
     """The standing refinery block (std.json, at 0,19 of the plot) as a snapshot's rows (the
     game's side: each at its game position, its box the edges of its cells), and the tiles the
     layout owns (the four one-pipe Literals stand on pipes of it). ``lay``: the router's."""
-    ents, _size, _origin = literal.import_entities(os.path.join(DATA, "oil7a", "std.json"),
+    ents, _box = literal.import_entities(os.path.join(DATA, "oil7a", "std.json"),
                                                    "std", CAT)
     rows = []
     for e in ents:
@@ -171,16 +171,16 @@ class TerrainReadTest(unittest.TestCase):
                       "\n".join(terrain.summary(both, "map")))
 
     def test_in_a_plot_s_frame(self):
-        plot = fkp.Plot("f", 4, 4, 0, 8, 8)
+        plot = fkp.Plot("f", 4, 4, 0, (0, 0, 7, 7))
         t = terrain.with_entities(terrain.Terrain("nauvis", (0, 0, 20, 20)), {(5, 5)},
                                   {"tick": 1, "area": [0, 0, 20, 20], "count": 1, "names": {},
                                    "fluid": [[6, 5, 5, 5]], "ptg": [[9, 5, 4]]})
-        self.assertEqual(terrain.frame_fluid(t, plot, (8, 8)),
+        self.assertEqual(terrain.frame_fluid(t, plot),
                          ((((2, 1), (1, 1)),), (((5, 1), 4),)))
         # a read from before 4.0.33 recorded none: the build has nothing to keep pipes off
         old = terrain.with_entities(terrain.Terrain("nauvis", (0, 0, 20, 20)), {(5, 5)},
                                     {"tick": 1, "area": [0, 0, 20, 20], "count": 1, "names": {}})
-        self.assertIsNone(terrain.frame_fluid(old, plot, (8, 8)))
+        self.assertIsNone(terrain.frame_fluid(old, plot))
         self.assertIn("standing pipes: not recorded", "\n".join(terrain.summary(old, "map")))
 
 

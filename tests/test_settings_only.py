@@ -255,7 +255,7 @@ class WordsTest(unittest.TestCase):
 
 class SettingsOfTest(unittest.TestCase):
     def test_the_makers_rows_and_their_wires(self):
-        lay = fkp.loads("fkp 2 factory f\nsize 9x9\n"
+        lay = fkp.loads("fkp 2 factory f\nbox 0,0 8,8\n"
                         "e boot2/m0 assembling-machine-1 2,2 recipe=logistic-science-pack\n"
                         "e boot2/i0 inserter 0,2 E\n"
                         "e boot3/m0 assembling-machine-1 6,2 recipe=iron-gear-wheel\n"

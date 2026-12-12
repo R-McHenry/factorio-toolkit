@@ -25,19 +25,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FLOWER = os.path.join(ROOT, "tests", "data", "flower")
 
 PAIR = """# pair.fk: two sealed modules with nothing placed; fk layout pair.fk Pair gives each a territory
-module Maker size 8x8 {
+module Maker box (0,0) (7,7) {
   port o : out iron-gear-wheel @(2, 7, s)
   fe   = Chest<requester, item=iron-plate, rate=2/s> @(1, 1)
   gear = Assembler<recipe=iron-gear-wheel> @(4, 2)
   net f: fe -> gear
   net g: gear -> o
 }
-module Taker size 8x8 {
+module Taker box (0,0) (7,7) {
   port i : in iron-gear-wheel @(4, 0, n)
   box = Chest<provider, limit=4> @(3, 3)
   net g: i -> box
 }
-module Pair size 40x40 {
+module Pair box (0,0) (39,39) {
   a = Maker
   b = Taker
   net g: a.o -> b.i
@@ -49,7 +49,7 @@ pair = Pair @(0, 0)
 # the other (weight: the supply), and a second net into a gear assembler (weight: its appetite,
 # the smaller side)
 WEIGHTS = """
-module Source size 12x12 {
+module Source box (0,0) (11,11) {
   port o  : out iron-plate @(2, 11, s)
   port o2 : out iron-plate @(8, 11, s)
   fe  = Chest<requester, item=iron-plate, rate=40/s> @(1, 1)
@@ -57,19 +57,19 @@ module Source size 12x12 {
   net g: fe -> o
   net h: fe2 -> o2
 }
-module Sink size 12x12 {
+module Sink box (0,0) (11,11) {
   port i : in iron-plate @(4, 0, n)
   box = Chest<provider, limit=4> @(3, 3)
   net g: i -> box
 }
-module Gear size 12x12 {
+module Gear box (0,0) (11,11) {
   port i : in iron-plate @(4, 0, n)
   a = Assembler<recipe=iron-gear-wheel> @(4, 4)
   box = Chest<provider, limit=4> @(8, 3)
   net g: i -> a
   net w: a -> box
 }
-module Three size 60x60 {
+module Three box (0,0) (59,59) {
   s = Source
   k = Sink
   g = Gear
@@ -83,12 +83,12 @@ three = Three @(0, 0)
 # world.fk on a synthetic terrain (T4, T5): two mines pinned on ore (the nearest iron patch, and
 # iron-ore#2 by name), a smelter free to move; water and ore are ground no other module takes
 PINS = """
-module Mine size 24x16 {
+module Mine box (0,0) (23,15) {
   port o : out iron-ore @(4, 15, s)
   d = Chest<requester, item=iron-ore, rate=30/s> @(1, 1)
   net g: d -> o
 }
-module Smelt size 20x20 {
+module Smelt box (0,0) (19,19) {
   port i  : in iron-ore @(4, 0, n)
   port i2 : in iron-ore @(14, 0, n)
   box  = Chest<provider, limit=4> @(3, 3)
@@ -126,16 +126,19 @@ def random_tspec(seed, n=4, box=48, sweeps=3):
     seeds, nets = [], []
     for i in range(n):
         w, h = rnd.randint(3, 9), rnd.randint(3, 9)
+        # its area about its origin: from the origin, or reaching behind it (SPEC G25)
+        ox, oy = rnd.choice([(0, 0), (-(w // 2), -(h // 2)), (-(w - 1), 1 - h)])
+        own = (ox, oy, ox + w - 1, oy + h - 1)
         at = None
         if rnd.random() < 0.3:
-            # its turned frame's first cell, then the origin that puts it there
+            # its turned area's first cell, then the origin that puts it there
             cx, cy = rnd.randint(0, box - max(w, h) - 1), rnd.randint(0, box - max(w, h) - 1)
             rot = rnd.randint(0, 3)
-            lx, ly = territory._frame_low((w, h), rot)
+            lx, ly = territory._frame_low(own, rot)
             at = (cx - lx, cy - ly, rot)
         ports = [(f"p{j}", rnd.choice("nesw"), rnd.choice([None, rnd.randint(0, min(w, h) - 1)]))
                  for j in range(rnd.randint(1, 3))]
-        seeds.append(Seed(f"s{i}", (w, h), w * h * rnd.randint(1, 3), max(w, h), at,
+        seeds.append(Seed(f"s{i}", own, w * h * rnd.randint(1, 3), max(w, h), at,
                           at is None or rnd.random() < 0.5, ports))
     edges = [(f"e{j}", rnd.choice("nesw"), rnd.choice([None, rnd.randint(0, box - 1)]))
              for j in range(rnd.randint(0, 2))]
@@ -156,13 +159,14 @@ def random_tspec(seed, n=4, box=48, sweeps=3):
         # T4: one seed pinned: its frame at a point, its cell a blob round it grown to its need
         i = rnd.randrange(n)
         sd = seeds[i]
-        w, h = sd.size
-        ax, ay = rnd.randint(0, box - w), rnd.randint(0, box - h)
-        blob = {(x, y) for x in range(max(0, ax - 2), min(box, ax + w + 2))
-                for y in range(max(0, ay - 2), min(box, ay + h + 2))}
+        w, h = sd.box[2] - sd.box[0] + 1, sd.box[3] - sd.box[1] + 1
+        fx, fy = rnd.randint(0, box - w), rnd.randint(0, box - h)      # its area's first cell
+        ax, ay = fx - sd.box[0], fy - sd.box[1]
+        blob = {(x, y) for x in range(max(0, fx - 2), min(box, fx + w + 2))
+                for y in range(max(0, fy - 2), min(box, fy + h + 2))}
         runs = territory.runs_from_tiles(territory.grow_to_need(blob, sd.need,
                                                                 (0, 0, box - 1, box - 1)))
-        seeds[i] = Seed(sd.name, sd.size, sd.need, sd.min_width, (ax, ay, 0), False, sd.ports, runs,
+        seeds[i] = Seed(sd.name, sd.box, sd.need, sd.min_width, (ax, ay, 0), False, sd.ports, runs,
                         "iron-ore#1")
     params = TParams(sweeps=sweeps, steps=(8, 4, 2, 1), cells=(4, 4, 2, 1), final_cell=rnd.choice([1, 2]))
     return TSpec((0, 0, box - 1, box - 1), blocked, seeds, nets, edges, params)
@@ -321,8 +325,8 @@ class VoronoiTest(unittest.TestCase):
 
 class PlaceSeedsTest(unittest.TestCase):
     def two(self, sweeps=12):
-        seeds = [Seed("a", (6, 6), 6 * 6 * 2, 6, None, True, [("a/o", "s", 2)]),
-                 Seed("b", (6, 6), 6 * 6 * 2, 6, None, True, [("b/i", "n", None)])]
+        seeds = [Seed("a", (0, 0, 5, 5), 6 * 6 * 2, 6, None, True, [("a/o", "s", 2)]),
+                 Seed("b", (0, 0, 5, 5), 6 * 6 * 2, 6, None, True, [("b/i", "n", None)])]
         nets = [TNet("ab", 1, [(0, 0, True), (1, 0, False)])]
         return TSpec((0, 0, 39, 39), [], seeds, nets, [],
                      TParams(sweeps=sweeps, steps=(8, 4, 2, 1), cells=(4, 4, 2, 1)))
@@ -350,14 +354,14 @@ class PlaceSeedsTest(unittest.TestCase):
                     seen[(x, y)] = i
         # a seed's declared frame, where its placement puts it, lies inside its cell
         for i in range(2):
-            fx0, fy0, fx1, fy1 = territory.frame_box(res.at[i], spec.seeds[i].size)
+            fx0, fy0, fx1, fy1 = territory.frame_box(res.at[i], spec.seeds[i].box)
             for ty in range(fy0, fy1 + 1):
                 for tx in range(fx0, fx1 + 1):
                     self.assertEqual(seen.get((tx, ty)), i, (i, tx, ty))
 
     def test_fixed_seed_keeps_its_place_and_frame(self):
-        seeds = [Seed("k", (10, 10), 100, 10, (20, 20, 0), False, [("k/i", "w", 5)]),
-                 Seed("m", (6, 6), 6 * 6 * 2, 6, None, True, [("m/o", "e", None)])]
+        seeds = [Seed("k", (0, 0, 9, 9), 100, 10, (20, 20, 0), False, [("k/i", "w", 5)]),
+                 Seed("m", (0, 0, 5, 5), 6 * 6 * 2, 6, None, True, [("m/o", "e", None)])]
         spec = TSpec((0, 0, 47, 47), [(0, 0, 47, 3)], seeds, [TNet("mk", 2, [(1, 0, True), (0, 0, False)])],
                      [], TParams(sweeps=8, steps=(8, 4, 2, 1), cells=(4, 4, 2, 1)))
         res = _place_seeds_py(spec)
@@ -369,7 +373,7 @@ class PlaceSeedsTest(unittest.TestCase):
         # the fixed frame's west port is where the movable module's belt arrives: the tile
         # outside the frame
         self.assertEqual(res.ports[(0, 0)], (19, 25))
-        x0, y0, x1, _y1 = territory.frame_box(res.at[1], spec.seeds[1].size)
+        x0, y0, x1, _y1 = territory.frame_box(res.at[1], spec.seeds[1].box)
         self.assertLess(x1 + 1, 21, "the movable module ends up west of the fixed one")
         self.assertGreaterEqual(y0, 4, "off the blocked strip")
 
@@ -395,7 +399,7 @@ class PlaceSeedsTest(unittest.TestCase):
             for i, sd in enumerate(spec.seeds):
                 if a.at[i] is None:
                     continue
-                x0, y0, x1, y1 = territory.frame_box(a.at[i], sd.size)
+                x0, y0, x1, y1 = territory.frame_box(a.at[i], sd.box)
                 self.assertTrue(0 <= x0 and 0 <= y0 and x1 <= 47 and y1 <= 47, (s, i, a.at[i]))
                 for r in spec.blocked:
                     self.assertFalse(x0 <= r[2] and r[0] <= x1 and y0 <= r[3] and r[1] <= y1, (s, i))
@@ -430,7 +434,7 @@ class CommandTest(unittest.TestCase):
         lines, code = layout.layout_file(path, flat, CAT, module="Pair", sweeps=6)
         self.assertEqual(code, 0)
         self.assertTrue(lines[0].startswith("layout pair Pair: 2 modules, 2 placed now, 0 kept, 0 fixed; 1 nets; "
-                                            "plot 40x40 (the frame of Pair); territories"), lines[0])
+                                            "plot 40x40 (the area of Pair); territories"), lines[0])
         self.assertTrue(any(l.strip().startswith("a = Maker @(") for l in lines), lines)
         self.assertTrue(any(l.strip().startswith("b = Taker @(") for l in lines), lines)
         # an 8x8 frame's ring comes whole (64 or 116 tiles, never 96): a cell is left over its
@@ -511,7 +515,7 @@ class PinsTest(unittest.TestCase):
         with open(self.path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(PINS)
         with open(os.path.join(self.d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("surface nauvis\nterrain t\nplace world = world origin 0,0 rot 0 size 120x120\n")
+            fh.write("surface nauvis\nterrain t\nplace world = world origin 0,0 rot 0 box 0,0 119,119\n")
         terrainmod.save(synthetic_terrain(), os.path.join(self.d, "t.terrain.json"))
 
     def test_pins_on_ore_and_the_ground(self):

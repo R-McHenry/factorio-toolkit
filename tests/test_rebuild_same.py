@@ -96,7 +96,7 @@ class FreshSeedTest(unittest.TestCase):
 
 
 PREV = """fkp 2 factory world
-size 40x40
+box 0,0 39,39
 cover power power pole=medium-electric-pole
 cover robots robots roboport=roboport
 e power/pole0 medium-electric-pole 3,3
@@ -112,7 +112,7 @@ e circuit-poles/port-fe_start-gear_ctl medium-electric-pole 30,30
 class ToolRowsTest(unittest.TestCase):
     def test_the_tools_poles_and_roboports_are_not_carried_over(self):
         prev = fkp.loads(PREV)
-        new = fkp.loads("fkp 2 factory world\nsize 40x40\n")
+        new = fkp.loads("fkp 2 factory world\nbox 0,0 39,39\n")
         self.assertEqual(steps._pinned_covers(new, prev, CAT), 1)
         self.assertEqual(sorted(new.entities), ["power/mine"])
         # 5.0.17: the circuits step's poles (a wire port's pole) are laid again each build too

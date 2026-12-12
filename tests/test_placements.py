@@ -185,7 +185,7 @@ class AloneRecordTest(unittest.TestCase):
         shutil.copy(example, os.path.join(game, "smelting.fk"))
         with open(os.path.join(game, "nauvis.surface"), "w", newline="\n") as fh:
             fh.write("surface  nauvis\nterrain  none\ncatalog  base\n\n"
-                     "place iron = smelting origin 10,90 rot 0 size 26x26\n")
+                     "place iron = smelting origin 10,90 rot 0 box 0,0 25,25\n")
         ws, plot = alone.prepare(game, "iron")
         sf = alone.surface_of(game, "iron")
         slot = alone.slots(game)["iron"]
@@ -407,8 +407,8 @@ class GameBase(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.game, True)
         self.write("nauvis.surface", "surface  nauvis\nterrain  none\ncatalog  base\n"
                    "watch plots: keep\nwatch sanctioned: mark 2h\n\n"
-                   "place mini = mini origin 10,0 rot 0 size 7x7\n")
-        self.write("nauvis.fkp", SURFACE.replace("size 7x7", "size 7x7 module=mini"))
+                   "place mini = mini origin 10,0 rot 0 box 0,0 6,6\n")
+        self.write("nauvis.fkp", SURFACE.replace("box 0,0 6,6", "box 0,0 6,6 module=mini"))
         self.write("mini.fkp", MINI)
         self.write("mini.fk", "gears = AsmRow<n=2, recipe=iron-gear-wheel> @(0, 2)\n")
         self.s = look.composed(self.game, CAT)[3]
@@ -548,7 +548,7 @@ class MateRoundTripTest(unittest.TestCase):
         self.game = tempfile.mkdtemp(prefix="fkmate-")
         self.addCleanup(shutil.rmtree, self.game, True)
         self.write("nauvis.surface", "surface  nauvis\nterrain  none\ncatalog  base\n\n"
-                   "place mate = mate origin 0,0 rot 0 size 40x40\n")
+                   "place mate = mate origin 0,0 rot 0 box 0,0 39,39\n")
         self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                        "read_surface    nauvis\nread_terrain    none\nelaborate\n"
                    "size\nplace\nroute           --only stale --ug yellow\n"

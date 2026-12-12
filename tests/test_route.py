@@ -403,13 +403,15 @@ class Spm10Test(unittest.TestCase):
             mine |= {flat.machines[k].inst for k, _i in n.drivers + n.consumers}
         for path, inst in flat.insts.items():
             inst.hints["at"] = (0, 0, 0)
-        sizes = {p: expand.fragment_of(flat, p, CAT)[0].size for p in sorted(mine)}
+        boxes = {p: expand.fragment_of(flat, p, CAT)[0].box for p in sorted(mine)}
+        sizes = {p: (b[2] - b[0] + 1, b[3] - b[1] + 1) for p, b in boxes.items()}
         x, y, row = 5, 5, 0
         for p in sorted(mine, key=lambda p: (sizes[p][0] <= 3, p)):    # rows first, then cells
             w, h = sizes[p]
             if x + w + 5 > 140:
                 x, y, row = 5, y + row + 5, 0
-            flat.insts[p].hints["at"] = (x, y, 0)
+            # its area's first cell on (x, y): the origin that far from it
+            flat.insts[p].hints["at"] = (x - boxes[p][0], y - boxes[p][1], 0)
             x, row = x + w + (5 if w > 3 else 3), max(row, h)
         for path, inst in flat.insts.items():
             if path not in mine and inst.module is None:

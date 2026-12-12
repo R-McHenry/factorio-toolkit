@@ -19,6 +19,7 @@ import unittest
 from fkcore import fkp
 from fkcore import fkb as fkbmod, script as scriptmod
 from fkcore.catalog import Catalog
+from tests import plot_box
 
 CAT = Catalog.load()
 
@@ -36,8 +37,8 @@ class _Game(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fkkeep-")
         self.addCleanup(shutil.rmtree, self.dir, True)
-        self.write("nauvis.surface", f"surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size "
-                                     f"{self.plot}\n")
+        self.write("nauvis.surface", f"surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box "
+                                     f"{plot_box(self.plot)}\n")
         self.script()
 
     def script(self, route_opts=None):
@@ -81,7 +82,7 @@ class _Game(unittest.TestCase):
 #: seedoil.fk's annex, cut down: its fluid comes in through a port on the west edge, from a pipe
 #: outside (crude_d: op2 -> ann.crude)
 ANNEX = """
-module Annex size 12x12 {{
+module Annex box (0,0) (11,11) {{
   port crude : in petroleum-gas @(0, {at}, w)
   pl  = ChemPlant<recipe=plastic-bar> @(6, 5){more}
   cq  = Chest<requester, item=coal, request=20> @(2, 1)
@@ -129,7 +130,7 @@ class MovedPortTest(_Game):
 
 #: the same with a belt: plates in through a port on the west edge
 GEARS = """
-module Gears size 12x10 {{
+module Gears box (0,0) (11,9) {{
   port fe : in iron-plate @(0, {at}, w)
   g   = Assembler<recipe=iron-gear-wheel> @(6, 4){more}
   out = Chest<storage> @(10, 1)
@@ -146,7 +147,7 @@ GMORE = "\n  box = Chest<storage> @(1, 2)"
 # -- R1: a rename keeps its routes; a same-port swap keeps its outside nets --------------------------
 #: two sealed gear modules fed from one belt, and their gears out to one chest
 TWO = """
-module Gears size 12x10 {
+module Gears box (0,0) (11,9) {
   port fe : in iron-plate @(0, 4, w)
   port g  : out iron-gear-wheel @(11, 4, e)
   m = Assembler<recipe=iron-gear-wheel> @(6, 4)
@@ -155,7 +156,7 @@ module Gears size 12x10 {
   net b: m -> g
   net c: m -> box
 }
-module Gears2 size 12x10 {
+module Gears2 box (0,0) (11,9) {
   port fe : in iron-plate @(0, 4, w)
   port g  : out iron-gear-wheel @(11, 4, e)
   m = Assembler<recipe=iron-gear-wheel> @(6, 4)
@@ -234,9 +235,9 @@ def nets_of(lay):
 
 # -- R4: route --keep standing ------------------------------------------------------------------------
 #: Gears with its ports on other tiles (a swap that moves them: not R1's same-port case)
-MOVED = TWO.replace("module Gears2 size 12x10 {\n  port fe : in iron-plate @(0, 4, w)\n"
+MOVED = TWO.replace("module Gears2 box (0,0) (11,9) {\n  port fe : in iron-plate @(0, 4, w)\n"
                     "  port g  : out iron-gear-wheel @(11, 4, e)",
-                    "module Gears2 size 12x10 {\n  port fe : in iron-plate @(0, 7, w)\n"
+                    "module Gears2 box (0,0) (11,9) {\n  port fe : in iron-plate @(0, 7, w)\n"
                     "  port g  : out iron-gear-wheel @(11, 7, e)")
 
 

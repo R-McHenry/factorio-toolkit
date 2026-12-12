@@ -4,7 +4,7 @@
 
 # One electric furnace beside two belts: the ore runs up through every cell on the west belt, the
 # plates come back down the east one.
-module FurnaceCell<plate, ore> size 7x3 {
+module FurnaceCell<plate, ore> box (0,0) (6,2) {
   port ore_in  : in  $ore   @(0, 2, s)
   port ore_out : out $ore   @(0, 0, n)
   port pl_in   : in  $plate @(6, 0, n)
@@ -16,7 +16,7 @@ module FurnaceCell<plate, ore> size 7x3 {
 }
 
 # Two ingredients on one belt, a lane each, and the product back on the other belt.
-module AsmCell<recipe, ins, out> size 7x3 {
+module AsmCell<recipe, ins, out> box (0,0) (6,2) {
   port i_in   : in  $ins[0] | $ins[1] @(0, 2, s)
   port i_out  : out $ins[0] | $ins[1] @(0, 0, n)
   port o_in   : in  $out @(6, 0, n)

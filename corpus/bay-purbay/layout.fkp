@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 110x132
+box 0,0 109,131
 inst bay_purbay Bay_purbay origin 4,4 rot 0 sig 51c82403a0
 inst bay_purbay/c1 PurChain origin 8,5 rot 0 sig f38b173d54
 inst bay_purbay/c1/fes/0 FurnB ore=iron-ore plate=iron-plate origin 72,37 rot 0 sig f238053eda

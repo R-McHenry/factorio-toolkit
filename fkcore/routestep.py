@@ -468,11 +468,11 @@ def ground_of(b, factory, flat, lay, footprints, lines):
     footprints in its frame. ``footprints``: the step's (``--avoid``, ``--within``) and the
     design's own, in surface tiles."""
     g = Ground(has_terrain=b.ground is not None)
-    g.blocked = frame_blocked(b, factory, lay.size)
+    g.blocked = frame_blocked(b, factory)
     g.lines = list(dict.fromkeys(getattr(b, "keep_out_lines", {}).get(factory, ())))
-    g.kept = source_keep_out(b, factory, lay.size)
-    g.terrain = terrain_blocked(b, factory, lay.size)
-    g.standing = frame_standing(b, factory, lay.size)
+    g.kept = source_keep_out(b, factory)
+    g.terrain = terrain_blocked(b, factory)
+    g.standing = frame_standing(b, factory)
     g.regions = _factory_regions(b.surface, factory, flat, footprints, g.region_lines)
     return g
 
@@ -975,7 +975,7 @@ def _resealed(flat, new, prev):
     for path, inst in flat.insts.items():
         if getattr(inst, "module", None) is None:
             continue
-        if path in prev.insts and inst.size is None:
+        if path in prev.insts and inst.box is None:
             out[path] = ("sealed", "unsized")
         elif path in new.insts and path not in prev.insts \
                 and any(q.startswith(path + "/") for q in prev.insts):
@@ -1367,34 +1367,34 @@ def _one_inserter(cat, factory, flat, lay):
             "only what the sink accepts: no CLOG" for n in sorted(clear)], where
 
 
-def frame_blocked(b, factory, size):
+def frame_blocked(b, factory):
     """The terrain's blocked tiles in ``factory``'s frame (empty on a paper surface), and
     the source's keep-outs there: the surface file's ``keep-out`` lines,
     its ``claim`` boxes, and the factory file's top-level ``keep-out "EXPR"`` lines. Every step
     that lays something reads this one set: route, cover power, cover robots, circuits."""
-    out = terrain_blocked(b, factory, size)
-    kept = source_keep_out(b, factory, size)
+    out = terrain_blocked(b, factory)
+    kept = source_keep_out(b, factory)
     return out | kept if kept else out
 
 
-def terrain_blocked(b, factory, size):
+def terrain_blocked(b, factory):
     """The terrain's blocked tiles alone in ``factory``'s frame (empty on a paper surface)."""
     if b.ground is None or b.surface is None or factory not in b.surface.places:
         return frozenset()
     p = b.surface.places[factory]
-    return terrainmod.frame_blocked(b.ground, p, terrainmod.frame_size(p))      # the plot's
+    return terrainmod.frame_blocked(b.ground, p)
 
 
-def frame_standing(b, factory, size):
+def frame_standing(b, factory):
     """The standing fluid carriers' join tiles and pipe-to-ground ends in ``factory``'s
     frame (``terrain.frame_fluid``; None on a paper surface or a terrain that recorded none)."""
     if b.ground is None or b.surface is None or factory not in b.surface.places:
         return None
     p = b.surface.places[factory]
-    return terrainmod.frame_fluid(b.ground, p, terrainmod.frame_size(p))
+    return terrainmod.frame_fluid(b.ground, p)
 
 
-def _to_factory(b, factory, size, tiles):
+def _to_factory(b, factory, tiles):
     """Surface tiles in ``factory``'s frame (its plot's ``to_frame``; a paper design with no plot
     reads them as its own)."""
     place = b.surface.places.get(factory) if b.surface is not None else None
@@ -1402,16 +1402,15 @@ def _to_factory(b, factory, size, tiles):
         return frozenset(tiles)
     if place.rot % 4 == 0:
         return frozenset((x - place.x, y - place.y) for x, y in tiles)
-    fs = terrainmod.frame_size(place)
-    return frozenset(terrainmod.to_frame(t, place, fs) for t in tiles)
+    return frozenset(terrainmod.to_frame(t, place) for t in tiles)
 
 
-def source_keep_out(b, factory, size):
+def source_keep_out(b, factory):
     """The keep-outs the source writes, in ``factory``'s frame, evaluated
     once a build (``b.keep_out_lines`` says what each was). A keep-out never reads ``live``
     (the build reads no world): save one with ``fk fp ... --save NAME`` and name it."""
     cache = b.__dict__.setdefault("_keep_out", {})
-    key = (factory, tuple(size) if size else None)
+    key = factory
     if key in cache:
         return cache[key]
     from . import footprint as fpmod
@@ -1431,12 +1430,12 @@ def source_keep_out(b, factory, size):
             f = fpmod.evaluate(expr, src)
         except fpmod.FootprintError as exc:
             raise StepError(f"{where}:{n}: keep-out {expr}: {exc}") from None
-        mine = _to_factory(b, factory, size, f)
+        mine = _to_factory(b, factory, f)
         lines.append(f"keep-out {expr} ({where}:{n}): {f.area} tiles, {len(mine)} in "
                      f"{factory}'s frame")
         got |= mine
     for c in claims:
-        mine = _to_factory(b, factory, size, cells.box_cells((c.x0, c.y0, c.x1, c.y1)))
+        mine = _to_factory(b, factory, cells.box_cells((c.x0, c.y0, c.x1, c.y1)))
         got |= mine
         lines.append(f"claim {c.name} ({c.x0},{c.y0} {c.x1},{c.y1}): kept clear"
                      + (f" ({c.reason})" if c.reason else ""))
@@ -1632,8 +1631,7 @@ def _factory_regions(surface, factory, flat, fps, lines):
         elif place.rot % 4 == 0:
             g = f.moved(-place.x, -place.y)
         else:
-            size = terrainmod.frame_size(place)
-            g = Frame.from_tiles(terrainmod.to_frame(t, place, size) for t in f)
+            g = Frame.from_tiles(terrainmod.to_frame(t, place) for t in f)
         if pats and not any(fnmatch.fnmatchcase(n, p) for n in flat.nets for p in pats):
             lines.append(f"{factory}: route --for {','.join(pats)} names no net here")
         out.append((mode, g, expr, pats))
@@ -1713,8 +1711,8 @@ def _route_compile(b, module, hand_word, costs=None, ladder=()):
         r = stepsmod.route(flat, lay, b.cat, hand=hand, pipe=_pipe(b.cat, "", []),
                                pinned_hand=not availmod.is_any(hand_word),
                                hand_size=b.force_now().sizes,
-                               blocked=frame_blocked(b, factory, lay.size),
-                               standing=frame_standing(b, factory, lay.size),
+                               blocked=frame_blocked(b, factory),
+                               standing=frame_standing(b, factory),
                                skip=[n for n in flat.nets if n not in inside], store=store,
                                costs=costs, net_settings=wordsmod.resolve(flat, ladder),
                                asks=b.tables.get(factory))
@@ -1781,7 +1779,7 @@ def _level_lines(factory, flat, lay, r, cat):
                 frame = "?"
             where = f"{u} ({name})"
         else:
-            w, h = lay.size or (0, 0)
+            w, h = cells.box_size(lay.box) if lay.box else (0, 0)
             name, frame, where = factory, f"{w}x{h}", "the top level"
         rows.append((float(lv["took"]), len(searched), bad, where, frame, u, name))
     # by what the level searched, then its name: the seconds differ run to run, and the report
@@ -1799,7 +1797,7 @@ def _level_lines(factory, flat, lay, r, cat):
                 "flat", f"{factory} {u or 'top level'}",
                 f"{name} routes {n} nets at one level in {took:.0f} s ({frame} frame; the limit is "
                 f"{LEVEL_NETS} nets or {route.LEVEL_SECONDS:.0f} s a level): seal a sub-unit "
-                "(`module NAME size WxH { port ... }`) so each level routes a handful, build it "
+                "(`module NAME box (x0,y0) (x1,y1) { port ... }`) so each level routes a handful, build it "
                 "alone, then compose (BUILDING.md \"Hierarchy\")"))
     if len(rows) > _LEVELS_SHOWN:
         rest = rows[_LEVELS_SHOWN:]
@@ -2042,7 +2040,7 @@ def _route_try(build, spec):
         build.layouts[factory] = now
         t0 = time.monotonic()
         got, how = stepsmod.try_route(build.flats[factory], now, build.cat, a, b,
-                                      blocked=frame_blocked(build, factory, now.size))
+                                      blocked=frame_blocked(build, factory))
         took = f"{time.monotonic() - t0:.1f} s"
         where = f"{a[0]},{a[1]} -> {b[0]},{b[1]}"
         if got is None:

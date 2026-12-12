@@ -10,7 +10,7 @@ kind Chem  = Machine<entity=chemical-plant, modules=productivity-module-2>
 kind Beacon = Entity<name=beacon, modules=speed-module-2>
 
 # one furnace: ore north up the west belt, plates back south on the east belt
-module FurnB<plate, ore> size 10x3 {
+module FurnB<plate, ore> box (0,0) (9,2) {
   port ore_in  : in  $ore | $ore @(3, 2, s)
   port ore_out : out $ore | $ore @(3, 0, n)
   port pl_in   : in  $plate @(9, 0, n)
@@ -24,7 +24,7 @@ module FurnB<plate, ore> size 10x3 {
 
 # green circuits: a cable assembler hands straight to the circuit assembler below it; copper and
 # iron up the west belt, a lane each, circuits back down the east one
-module GreenB size 10x7 {
+module GreenB box (0,0) (9,6) {
   port in_in  : in  copper-plate | iron-plate @(3, 6, s)
   port in_out : out copper-plate | iron-plate @(3, 0, n)
   port g_in   : in  electronic-circuit @(9, 0, n)
@@ -44,7 +44,7 @@ module GreenB size 10x7 {
 # processing units: acid up a pipe on the west, green circuits up the east belt, red circuits
 # up the outer belt's left lane and the units out on its right lane, at the line's far (north) end.
 # 4 tiles a machine: the inserter column east of it holds three hands, and the fourth tile a pole
-module PUB size 11x4 {
+module PUB box (0,0) (10,3) {
   port a_in   : in  sulfuric-acid @(3, 3, s)
   port a_out  : out sulfuric-acid @(3, 0, n)
   port g_in   : in  electronic-circuit | electronic-circuit @(9, 3, s)
@@ -63,7 +63,7 @@ module PUB size 11x4 {
 
 # low density structures (the LDS bay): copper on both lanes of the west belt, steel | plastic
 # up the inner east belt, the structures out north on the outer one (PUB's three hands)
-module LdsB size 11x4 {
+module LdsB box (0,0) (10,3) {
   port cu_in  : in  copper-plate | copper-plate @(3, 3, s)
   port cu_out : out copper-plate | copper-plate @(3, 0, n)
   port sp_in  : in  steel-plate | plastic-bar @(9, 3, s)
@@ -83,7 +83,7 @@ module LdsB size 11x4 {
 # plastic: two beaconed chem plants, all ports on the south edge. A lone unbeaconed chem plant
 # made 1.8/s; the six red assemblers of a chain eat ~6.5/s. Not a Stack: a stack's far end keeps
 # open ports, and a route laid past them spills into them
-module Plas2 size 11x8 {
+module Plas2 box (0,0) (10,7) {
   port gas_in : in  petroleum-gas @(3, 7, s)
   port c_in   : in  coal @(9, 7, s)
   port p_out  : out plastic-bar @(10, 7, s)
@@ -98,7 +98,7 @@ module Plas2 size 11x8 {
 
 # red circuits: two red assemblers either side of a cable assembler that hands to both;
 # green | plastic up the west belt, copper up the inner east belt, red back down the outer one
-module RedB size 11x11 {
+module RedB box (0,0) (10,10) {
   port gp_in  : in  electronic-circuit | plastic-bar @(3, 10, s)
   port gp_out : out electronic-circuit | plastic-bar @(3, 0, n)
   port cu_in  : in  copper-plate @(9, 10, s)
