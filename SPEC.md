@@ -5,7 +5,8 @@ source and the build script: an AI or a person. Each promise has an id and is wr
 can check it.
 
 It covers geometry, the layout, nets, asks, the judge, the build script, the oracle, pictures,
-the corpus and how a sim plan runs. It does not yet cover power, robots, circuits, templates, placement or terrain.
+the corpus, how a sim plan runs and covers (power poles, roboports, beacons). It does not yet
+cover circuits, templates, placement or terrain.
 
 - **D1.** This file is the only normative description of the toolkit's behaviour.
 - **D2.** Every promise has an id. A test that checks a promise names its id.
@@ -484,3 +485,58 @@ A plan is a file `fk sim play` plays on the planner, a private copy of the run's
 - **K9.** However a play ends, each statement never done gets a line: a condition's last look
   (the tests that held it, with what the game read), an `at` whose time did not come, or the
   line a statement that never started waits on.
+
+## 16. Covers
+
+A cover is the entities that serve others across an area rather than along a route: power
+poles, roboports and beacons.
+
+**The tools and the script**
+
+- **Q1.** There are three cover tools: `cover power` lays poles, `cover robots` roboports and
+  `cover beacons` beacons. Each is a step (B8): it takes a layout and the targets to serve, and
+  returns a layout holding only its own entities, with its findings. It changes neither the
+  layout it read nor a game.
+- **Q2.** A cover reaches a game only through the build script, which pastes it under a name
+  like any layout (W1). The cover is the player's: a line in their script whose result is a file
+  they can read, keep and edit. Running the tool again gives a new cover; pasting the kept file
+  keeps the old one. Which the script does is the player's choice, cover by cover.
+- **Q3.** A cover tool decides from its inputs alone (U2). It reads no committed layout, keeps
+  nothing from an earlier build and has no rule of its own for keeping an entity. An entity the
+  player wants to stay is one the player passes in as standing: it is worked around and counted
+  as serving, never moved or removed (S3).
+
+**What a cover serves**
+
+- **Q4.** An entity is in an area when one of its cells is. What each cover serves:
+  - **power**: every target that runs on electricity is in a pole's supply area.
+  - **robots, logistic**: every logistic chest and logistic gate among the targets is in a
+    roboport's logistic area.
+  - **robots, build**: every target is in a roboport's construction area.
+  - **beacons**: every target machine is in the effect area of as many beacons as the player
+    asks for it.
+- **Q5.** `cover robots` has the two modes `logistic` and `build`. The player names one; a call
+  with neither is an error that lists both.
+
+**Connection**
+
+- **Q6.** A power cover is one electric network. Two poles join when the straight-line
+  (Euclidean) distance between their positions is within the lesser of their wire reaches.
+  Every pole of the cover joins the others through poles of the cover, or through standing poles
+  the player passes in.
+- **Q7.** A robot cover is one logistic network. Two roboports join when their logistic areas,
+  which are squares, touch or overlap: the gap between them is zero along x and along y
+  (Chebyshev distance). Every roboport of the cover joins the others through roboports of the
+  cover, or through standing roboports the player passes in.
+- **Q8.** Beacons have no connection rule.
+- **Q9.** Supply, logistic, construction and effect areas and wire reaches come from the game's
+  data (F2) and are worked out from cell, size and direction when needed (G6).
+
+**Findings**
+
+- **Q10.** A cover tool reports, as data, what it could not do and repairs nothing (R2, J6): a
+  target it leaves unserved, an entity of the cover that serves no target, and a cover that is
+  not one network, listing its parts.
+- **Q11.** Each cover has a check that is a call (B10). It reads a layout as it stands, whatever
+  laid it, and reports the same findings. A kept cover that no longer serves its targets is
+  reported on every build that runs the check.
