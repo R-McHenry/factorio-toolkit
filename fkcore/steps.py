@@ -1878,8 +1878,8 @@ def _ask_run(lg, nodes, rows, lanes=None, joint=True):
     lanes together draw at most the figure (SPEC A4, C5: a two-lane port that drew its figure on
     each lane took twice its share of what passes, and the ports after it on the belt went
     short). The Result's ``delivered`` holds such a row at its sink. ``joint`` False: each
-    lane of such a row takes the whole figure, as the sizing of ``hands`` and ``tier`` reads
-    it (``_table_required``; a larger requirement, which their layouts are laid to)."""
+    lane of such a row takes the whole figure (``_port_lanes``' own solve, which reads where
+    the items cross)."""
     supply, demand, joints = {}, {}, {}
     for r in rows:
         k = (r.net, r.connection, r.role, r.item)
@@ -1977,7 +1977,7 @@ def _table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
     runs += [rows for rows, _tested in apart]
     first, need, edge = None, {}, {}
     for rows in runs or [[]]:
-        _got, res = _ask_run(lg, nodes, rows, lanes, joint=False)
+        _got, res = _ask_run(lg, nodes, rows, lanes, joint=True)
         first = first or res
         for into, src in ((need, res.required), (edge, res.required_edge or {})):
             for nid, items in src.items():

@@ -173,6 +173,10 @@
   - `tools\router_test_times.json` lists the deleted `test_route_ground`.
 - **A reported fault with no fix on main:** a lane pair that routes fresh fails when rebuilt
   over its kept layout (no repro is recorded).
+- **Sizing a two-lane consumer (12-11).** The hands and tier steps size to the figure taken
+  across both lanes, as the judge grades it (`steps._table_required`). Fresh corpus at round
+  3: the same verdicts, with fewer belts and hands raised (`bay-grnbay` 376 red belts for
+  402). No test of its own.
 - **The hands step and a net's hand setting (12-11).** `settings NET: inserter only` caps the
   rungs the hands step gives that net's hands, as it caps the router (`hands.assign`'s
   `net_allows`; the build passes the route step's settings).
