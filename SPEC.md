@@ -4,8 +4,8 @@ This file says what the toolkit is and what it promises a player. A player is wh
 source and the build script: an AI or a person. Each promise has an id and is written so a test
 can check it.
 
-It covers geometry, the layout, nets, asks, the judge, the build script, the oracle and the
-corpus. It does not yet cover power, robots, circuits, templates, placement or terrain.
+It covers geometry, the layout, nets, asks, the judge, the build script, the oracle, pictures
+and the corpus. It does not yet cover power, robots, circuits, templates, placement or terrain.
 
 - **D1.** This file is the only normative description of the toolkit's behaviour.
 - **D2.** Every promise has an id. A test that checks a promise names its id.
@@ -39,6 +39,8 @@ corpus. It does not yet cover power, robots, circuits, templates, placement or t
 - **Layout**: the build's output, a `.fkp` file listing every entity.
 - **Judge**: the one piece of the toolkit that says what a route connects and carries.
 - **Oracle**: a private game the toolkit starts to test a layout and then destroys.
+- **Viewer**: a private game the toolkit starts to draw layouts. It shows no window and talks
+  to no account or outside service.
 - **Corpus**: the set of designs the router must be able to route.
 - **Stage**: an organisational state the player decides on.
 
@@ -400,3 +402,27 @@ Rails are not covered.
 | pipes | no lanes |
 
 - **F2.** Rates of belts, inserters and pumps come from the game's data, not from this file.
+
+## 14. Pictures
+
+- **V1.** `fk picture LAYOUT` draws a layout as the game draws it and writes an image file. As
+  a call it returns the file's path, its size in pixels, the box of cells it shows and the zoom
+  it was drawn at.
+- **V2.** A picture is drawn in the viewer. The viewer holds only the layout being drawn; it
+  never reads or writes a real game (W1), and nothing in it is kept except the image.
+- **V3.** The picture shows every entity of the layout at its origin cell and direction, with
+  the attributes the game draws (recipe, filters, wires), on open ground. With a terrain file,
+  the ground is the terrain file's.
+- **V4.** No time passes for the layout: nothing is supplied, nothing moves, and no machine
+  works. A picture shows what was built, never how it runs.
+- **V5.** The player gives the box of cells to show (default: the layout's box plus a margin
+  of 2 cells) and the zoom, as pixels per cell (default 64, the sprites' own resolution).
+- **V6.** A picture larger than the game draws in one piece (16384 pixels a side) is drawn in
+  tiles and joined. The zoom is never lowered without the player asking.
+- **V7.** A build script may call `picture` between steps, on any layout it holds. The viewer
+  is not a real game, so B2 is unchanged.
+- **V8.** When the viewer cannot start (the game is not installed, no graphics device, the
+  calling library is missing), the call says so as data and draws nothing. It never raises
+  for that (B16).
+- **V9.** A picture is a report. No step takes one as input, so reuse (section 9) does not
+  cover pictures.

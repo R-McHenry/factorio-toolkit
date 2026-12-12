@@ -611,6 +611,37 @@ def _diff_cmd(a, cat):
     return _world(a, cat, "diff", body)
 
 
+def _picture_cmd(a, cat):
+    """``fk picture LAYOUT``: ``picture.picture`` (SPEC V1); ``--stop`` stops the viewer."""
+    from . import picture as picmod
+    if a.stop:
+        print("viewer stopped" if picmod.stop() else "no viewer running")
+        return 0
+    if not a.layout:
+        print("fk picture: give a layout (a .fkp file or a game folder)", file=sys.stderr)
+        return 2
+    lay = os.path.abspath(a.layout)
+    folder = lay if os.path.isdir(lay) else os.path.dirname(lay)
+    name = os.path.basename(lay) if os.path.isdir(lay) else os.path.splitext(os.path.basename(lay))[0]
+    out = a.out or os.path.join(folder, "out", f"picture-{name}.png")
+    terrain = None
+    if a.terrain:
+        from . import steps as stepsmod
+        got = stepsmod.read_terrain(folder, a.terrain, cat)
+        if got.terrain is None:
+            print(f"fk picture: {'; '.join(got.lines)}", file=sys.stderr)
+            return 2
+        terrain = got.terrain
+    try:
+        box = tuple(int(v) for v in a.box.split(",")) if a.box else None
+        pic = picmod.picture(lay, out, cat, box=box, zoom=a.zoom, terrain=terrain)
+    except ValueError as exc:
+        print(f"fk picture: {exc}", file=sys.stderr)
+        return 2
+    print("\n".join(pic.lines()))
+    return 0 if pic.ok else 1
+
+
 def _placements_cmd(a):
     """fk placements (3.1): the registry, every surface of the game."""
     from . import placements
@@ -2911,6 +2942,19 @@ def main(argv=None):
         p.add_argument("inst")
     rd = sub.add_parser("render")
     rd.add_argument("file")
+    pc = sub.add_parser("picture", description="a layout drawn as the game draws it, in the "
+                        "viewer: a private game that shows no window (SPEC section 14)")
+    pc.add_argument("layout", nargs="?", help="a .fkp file, or a game folder with a written "
+                    "layout")
+    pc.add_argument("-o", "--out", help="the image (.png or .jpg; default "
+                    "<folder>/out/picture-<name>.png)")
+    pc.add_argument("--box", metavar="X0,Y0,X1,Y1", help="the cells shown, first and last "
+                    "(default: the layout's cells and 2 round them)")
+    pc.add_argument("--zoom", type=int, default=64, help="pixels a cell (default 64, the "
+                    "sprites' own resolution)")
+    pc.add_argument("--terrain", metavar="NAME", help="lay <folder>/NAME.terrain.json (a game "
+                    "folder uses the terrain its build read)")
+    pc.add_argument("--stop", action="store_true", help="stop the running viewer")
     b = sub.add_parser("build")
     b.add_argument("script")
     for gone in ("--from", "--to"):
@@ -3524,6 +3568,8 @@ def main(argv=None):
         from . import commands
         print(commands.render(a.file, cat))
         return 0
+    if a.cmd == "picture":
+        return _picture_cmd(a, cat)
     if a.cmd == "build":
         return _build(a, cat)
     if a.cmd == "to-python":

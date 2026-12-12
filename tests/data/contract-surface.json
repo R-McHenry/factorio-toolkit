@@ -333,6 +333,21 @@
    "checks",
    "failed"
   ],
+  "Picture": [
+   "fields",
+   "path",
+   "size",
+   "box",
+   "zoom",
+   "pieces",
+   "entities",
+   "built",
+   "refused",
+   "modules",
+   "modules_missed",
+   "unavailable",
+   "seconds"
+  ],
   "Placement": [
    "fields",
    "layouts",
@@ -566,6 +581,16 @@
    "layout",
    "cat",
    "nets"
+  ],
+  "picture": [
+   "args",
+   "layout",
+   "path",
+   "cat",
+   "box",
+   "zoom",
+   "terrain",
+   "ground"
   ],
   "place": [
    "args",
