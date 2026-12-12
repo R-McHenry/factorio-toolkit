@@ -1,0 +1,66 @@
+{
+ "rows": [
+  {
+   "connection": "engmod/eng_b",
+   "item": "engine-unit",
+   "asked": 1.2596,
+   "got": 1.25
+  },
+  {
+   "connection": "engmod/eng_a",
+   "item": "engine-unit",
+   "asked": 1.21,
+   "got": 1.2055555555555555
+  }
+ ],
+ "made": {
+  "engine-unit": {
+   "machines": 9,
+   "ran": 9,
+   "products": {
+    "engine-unit": 2.4833333333333334
+   }
+  },
+  "iron-plate": {
+   "machines": 13,
+   "ran": 13,
+   "products": {
+    "iron-plate": 15.294444444444444
+   }
+  },
+  "iron-gear-wheel": {
+   "machines": 1,
+   "ran": 1,
+   "products": {
+    "iron-gear-wheel": 2.0
+   }
+  },
+  "pipe": {
+   "machines": 1,
+   "ran": 1,
+   "products": {
+    "pipe": 3.966666666666667
+   }
+  },
+  "steel-plate": {
+   "machines": 9,
+   "ran": 9,
+   "products": {
+    "steel-plate": 1.9944444444444445
+   }
+  }
+ },
+ "windows": 7,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "all",
+ "design_sha256": "dc672470969d35a54b1771186bbb1861339ab69714c697fe61c969b8b70368b8",
+ "date": "2026-12-12T00:31:07",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "56fa8d32",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

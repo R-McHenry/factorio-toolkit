@@ -74,6 +74,13 @@
  "research": "none",
  "metered_drivers": [],
  "passed": true,
+ "against": "lua",
+ "shares": {
+  "b/o0": 1.0,
+  "b/o1": 1.0,
+  "b/o2": 1.0,
+  "b/o3": 1.0
+ },
  "layout_sha256": "a6710cb6a5de9baedb0e30ccac1771c527ad244fae3dd07eb149cecbb723fbd6",
- "date": "2026-12-11T09:55:52"
+ "date": "2026-12-12T00:31:49"
 }

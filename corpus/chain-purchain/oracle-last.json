@@ -866,6 +866,10 @@
  "research": "all",
  "metered_drivers": [],
  "passed": true,
+ "against": "lua",
+ "shares": {
+  "purchain/pur": 0.9968847352024922
+ },
  "layout_sha256": "23769fb6cff1d82a478e5f21836ad5eeaec78b38c78952d49e2ba02114b0c02a",
- "date": "2026-12-11T09:57:07"
+ "date": "2026-12-12T00:35:01"
 }

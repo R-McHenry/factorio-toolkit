@@ -1,0 +1,32 @@
+{
+ "rows": [
+  {
+   "connection": "yelchain/yel",
+   "item": "utility-science-pack",
+   "asked": 6.439,
+   "got": 6.438888888888889
+  }
+ ],
+ "made": {
+  "utility-science-pack": {
+   "machines": 14,
+   "ran": 14,
+   "products": {
+    "utility-science-pack": 6.333333333333334
+   }
+  }
+ },
+ "windows": 7,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "all",
+ "design_sha256": "4cdc5f885b10f9538f54108845b06cdcceecc4b2bc51311dba32395d319d5468",
+ "date": "2026-12-12T00:29:09",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "56fa8d32",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

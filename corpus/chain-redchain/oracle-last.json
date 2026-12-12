@@ -674,6 +674,10 @@
  "research": "all",
  "metered_drivers": [],
  "passed": true,
+ "against": "lua",
+ "shares": {
+  "redchain/red": 1.0000040000160002
+ },
  "layout_sha256": "c6a086b3a9f095d56760a5789f4dbf5914d6720ff392817c1815e5c94efff90b",
- "date": "2026-12-11T09:57:05"
+ "date": "2026-12-12T00:35:09"
 }

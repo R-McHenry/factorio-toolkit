@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "connection": "redchain/red",
+   "item": "automation-science-pack",
+   "asked": 8.3333,
+   "got": 8.333333333333334
+  }
+ ],
+ "made": {
+  "copper-plate": {
+   "machines": 6,
+   "ran": 6,
+   "products": {
+    "copper-plate": 6.722222222222222
+   }
+  },
+  "iron-plate": {
+   "machines": 10,
+   "ran": 10,
+   "products": {
+    "iron-plate": 10.844444444444443
+   }
+  },
+  "iron-gear-wheel": {
+   "machines": 6,
+   "ran": 6,
+   "products": {
+    "iron-gear-wheel": 6.716666666666667
+   }
+  },
+  "automation-science-pack": {
+   "machines": 12,
+   "ran": 12,
+   "products": {
+    "automation-science-pack": 8.361111111111112
+   }
+  }
+ },
+ "windows": 7,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "all",
+ "design_sha256": "5c183b02d3ea6cd221c3303ca7f544f00d7d0b326e5c9381c9586dfcb1e806bd",
+ "date": "2026-12-12T00:28:38",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "56fa8d32",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

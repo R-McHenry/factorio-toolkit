@@ -1,0 +1,81 @@
+{
+ "rows": [
+  {
+   "connection": "grnchain/grn",
+   "item": "logistic-science-pack",
+   "asked": 7.513,
+   "got": 7.3500000000000005
+  }
+ ],
+ "made": {
+  "copper-plate": {
+   "machines": 5,
+   "ran": 5,
+   "products": {
+    "copper-plate": 5.777777777777778
+   }
+  },
+  "iron-plate": {
+   "machines": 18,
+   "ran": 18,
+   "products": {
+    "iron-plate": 27.988888888888887
+   }
+  },
+  "copper-cable": {
+   "machines": 2,
+   "ran": 2,
+   "products": {
+    "copper-cable": 14.333333333333332
+   }
+  },
+  "electronic-circuit": {
+   "machines": 2,
+   "ran": 2,
+   "products": {
+    "electronic-circuit": 5.916666666666666
+   }
+  },
+  "iron-gear-wheel": {
+   "machines": 3,
+   "ran": 3,
+   "products": {
+    "iron-gear-wheel": 8.872222222222224
+   }
+  },
+  "inserter": {
+   "machines": 2,
+   "ran": 2,
+   "products": {
+    "inserter": 5.916666666666667
+   }
+  },
+  "logistic-science-pack": {
+   "machines": 14,
+   "ran": 14,
+   "products": {
+    "logistic-science-pack": 7.338888888888889
+   }
+  },
+  "transport-belt": {
+   "machines": 1,
+   "ran": 1,
+   "products": {
+    "transport-belt": 5.9222222222222225
+   }
+  }
+ },
+ "windows": 7,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "all",
+ "design_sha256": "3b2a34cd622b04b9c08b26d977d10664d53c592f39114e569b25df96ede0f013",
+ "date": "2026-12-12T00:27:36",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "afa4f41c",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

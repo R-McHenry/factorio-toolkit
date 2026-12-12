@@ -188,6 +188,13 @@
   "p9"
  ],
  "capped_sinks": true,
+ "against": "lua",
+ "shares": {
+  "c0": 1.0,
+  "c1": 1.0,
+  "c2": 1.0,
+  "c3": 1.0
+ },
  "hands": {
   "hand": 1,
   "bulk_hand": 1,
@@ -195,10 +202,10 @@
  },
  "layout_sha256": "091ce4a00aaf9a805d6d6361d5532017b13bfa20c0616487154e8a0f8e63d1a3",
  "asks_sha256": "accb2ce474b6da0bd0ee8af84f7235b8df70fc8d744dadafc41d9863de86fbae",
- "date": "2026-12-11T09:57:19",
+ "date": "2026-12-12T00:35:56",
  "toolkit": {
   "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
-  "sha": "bcf01e89",
+  "sha": "56fa8d32",
   "version": "5.2.1",
   "router": "5.2.1"
  }

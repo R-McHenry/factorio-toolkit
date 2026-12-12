@@ -1930,6 +1930,10 @@
  "research": "all",
  "metered_drivers": [],
  "passed": true,
+ "against": "lua",
+ "shares": {
+  "bay_pmbay/out": 1.0016144443346182
+ },
  "layout_sha256": "ae63161dbe39822efa10340535bd1088250cf5de5a2025035a51e68e35453d90",
- "date": "2026-12-11T10:14:36"
+ "date": "2026-12-12T00:33:05"
 }

@@ -1,0 +1,102 @@
+{
+ "rows": [
+  {
+   "connection": "rfchain/frames",
+   "item": "flying-robot-frame",
+   "asked": 0.85,
+   "got": 0.85
+  }
+ ],
+ "made": {
+  "battery": {
+   "machines": 4,
+   "ran": 4,
+   "products": {
+    "battery": 1.3833333333333333
+   }
+  },
+  "copper-plate": {
+   "machines": 4,
+   "ran": 4,
+   "products": {
+    "copper-plate": 4.338888888888889
+   }
+  },
+  "electric-engine-unit": {
+   "machines": 3,
+   "ran": 3,
+   "products": {
+    "electric-engine-unit": 0.7055555555555555
+   }
+  },
+  "engine-unit": {
+   "machines": 2,
+   "ran": 2,
+   "products": {
+    "engine-unit": 0.5499999999999999
+   }
+  },
+  "iron-gear-wheel": {
+   "machines": 2,
+   "ran": 2,
+   "products": {
+    "iron-gear-wheel": 0.47777777777777775
+   }
+  },
+  "pipe": {
+   "machines": 2,
+   "ran": 2,
+   "products": {
+    "pipe": 0.8777777777777778
+   }
+  },
+  "iron-plate": {
+   "machines": 7,
+   "ran": 7,
+   "products": {
+    "iron-plate": 10.127777777777778
+   }
+  },
+  "flying-robot-frame": {
+   "machines": 6,
+   "ran": 6,
+   "products": {
+    "flying-robot-frame": 0.8555555555555555
+   }
+  },
+  "copper-cable": {
+   "machines": 2,
+   "ran": 2,
+   "products": {
+    "copper-cable": 7.799999999999999
+   }
+  },
+  "electronic-circuit": {
+   "machines": 2,
+   "ran": 2,
+   "products": {
+    "electronic-circuit": 3.227777777777778
+   }
+  },
+  "steel-plate": {
+   "machines": 5,
+   "ran": 5,
+   "products": {
+    "steel-plate": 1.1444444444444444
+   }
+  }
+ },
+ "windows": 8,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "all",
+ "design_sha256": "28fca68db5e10017b806782ac4e8c0a1dd82c5d339e7d981d7f4a99584d9c19f",
+ "date": "2026-12-12T00:28:55",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "56fa8d32",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "rows": [
+  {
+   "connection": "bay_pmbay/out",
+   "item": "productivity-module",
+   "asked": 1.51,
+   "got": 1.511111111111111
+  }
+ ],
+ "made": {
+  "copper-plate": {
+   "machines": 16,
+   "ran": 16,
+   "products": {
+    "copper-plate": 29.122222222222227
+   }
+  },
+  "iron-plate": {
+   "machines": 8,
+   "ran": 8,
+   "products": {
+    "iron-plate": 15.966666666666665
+   }
+  },
+  "copper-cable": {
+   "machines": 16,
+   "ran": 16,
+   "products": {
+    "copper-cable": 72.26666666666668
+   }
+  },
+  "electronic-circuit": {
+   "machines": 6,
+   "ran": 6,
+   "products": {
+    "electronic-circuit": 19.77777777777778
+   }
+  },
+  "plastic-bar": {
+   "machines": 8,
+   "ran": 8,
+   "products": {
+    "plastic-bar": 12.2
+   }
+  },
+  "productivity-module": {
+   "machines": 10,
+   "ran": 10,
+   "products": {
+    "productivity-module": 1.511111111111111
+   }
+  },
+  "advanced-circuit": {
+   "machines": 20,
+   "ran": 20,
+   "products": {
+    "advanced-circuit": 7.544444444444444
+   }
+  }
+ },
+ "windows": 7,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "all",
+ "design_sha256": "0bb23c8959a4b5f7ecba9f521e0a2e6ca7bb2405b3c2ab970e81af4904181aec",
+ "date": "2026-12-12T00:25:36",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "afa4f41c",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

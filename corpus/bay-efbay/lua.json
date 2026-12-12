@@ -1,0 +1,88 @@
+{
+ "rows": [
+  {
+   "connection": "bay_efbay/out",
+   "item": "electric-furnace",
+   "asked": 0.73,
+   "got": 0.7333333333333333
+  }
+ ],
+ "made": {
+  "stone-brick": {
+   "machines": 4,
+   "ran": 4,
+   "products": {
+    "stone-brick": 7.266666666666666
+   }
+  },
+  "copper-plate": {
+   "machines": 8,
+   "ran": 8,
+   "products": {
+    "copper-plate": 10.455555555555556
+   }
+  },
+  "electric-furnace": {
+   "machines": 2,
+   "ran": 2,
+   "products": {
+    "electric-furnace": 0.7333333333333333
+   }
+  },
+  "iron-plate": {
+   "machines": 22,
+   "ran": 22,
+   "products": {
+    "iron-plate": 34.5
+   }
+  },
+  "copper-cable": {
+   "machines": 8,
+   "ran": 8,
+   "products": {
+    "copper-cable": 26.011111111111106
+   }
+  },
+  "electronic-circuit": {
+   "machines": 2,
+   "ran": 2,
+   "products": {
+    "electronic-circuit": 5.894444444444445
+   }
+  },
+  "plastic-bar": {
+   "machines": 4,
+   "ran": 4,
+   "products": {
+    "plastic-bar": 5.9
+   }
+  },
+  "advanced-circuit": {
+   "machines": 12,
+   "ran": 12,
+   "products": {
+    "advanced-circuit": 3.655555555555556
+   }
+  },
+  "steel-plate": {
+   "machines": 24,
+   "ran": 24,
+   "products": {
+    "steel-plate": 7.294444444444443
+   }
+  }
+ },
+ "windows": 7,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "all",
+ "design_sha256": "cdf6bc8db8aecfdbd091e04b2a71e4491ad44ac391cea8dd17b26632966a400f",
+ "date": "2026-12-12T00:24:42",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "afa4f41c",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "rows": [
+  {
+   "connection": "bay_rfbay/out_a",
+   "item": "flying-robot-frame",
+   "asked": 0.87,
+   "got": 0.8666666666666667
+  },
+  {
+   "connection": "bay_rfbay/out_b",
+   "item": "flying-robot-frame",
+   "asked": 0.87,
+   "got": 0.8666666666666667
+  }
+ ],
+ "made": {
+  "battery": {
+   "machines": 8,
+   "ran": 8,
+   "products": {
+    "battery": 2.811111111111111
+   }
+  },
+  "copper-plate": {
+   "machines": 8,
+   "ran": 8,
+   "products": {
+    "copper-plate": 8.755555555555556
+   }
+  },
+  "electric-engine-unit": {
+   "machines": 6,
+   "ran": 6,
+   "products": {
+    "electric-engine-unit": 1.411111111111111
+   }
+  },
+  "engine-unit": {
+   "machines": 4,
+   "ran": 4,
+   "products": {
+    "engine-unit": 1.0999999999999999
+   }
+  },
+  "iron-gear-wheel": {
+   "machines": 4,
+   "ran": 4,
+   "products": {
+    "iron-gear-wheel": 0.9555555555555555
+   }
+  },
+  "pipe": {
+   "machines": 4,
+   "ran": 4,
+   "products": {
+    "pipe": 1.7555555555555555
+   }
+  },
+  "iron-plate": {
+   "machines": 14,
+   "ran": 14,
+   "products": {
+    "iron-plate": 20.433333333333334
+   }
+  },
+  "flying-robot-frame": {
+   "machines": 12,
+   "ran": 12,
+   "products": {
+    "flying-robot-frame": 1.7444444444444445
+   }
+  },
+  "copper-cable": {
+   "machines": 4,
+   "ran": 4,
+   "products": {
+    "copper-cable": 15.844444444444441
+   }
+  },
+  "electronic-circuit": {
+   "machines": 4,
+   "ran": 4,
+   "products": {
+    "electronic-circuit": 6.533333333333333
+   }
+  },
+  "steel-plate": {
+   "machines": 10,
+   "ran": 10,
+   "products": {
+    "steel-plate": 2.311111111111111
+   }
+  }
+ },
+ "windows": 8,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "all",
+ "design_sha256": "de25fbd35a5887366b54cb4f54e338bd01dd1e6b1d05664cc223f1f12c1fabd2",
+ "date": "2026-12-12T00:26:49",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "afa4f41c",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

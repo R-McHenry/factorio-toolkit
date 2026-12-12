@@ -1,0 +1,210 @@
+{
+ "rows": [
+  {
+   "connection": "c0",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c1",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c2",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c3",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c4",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c5",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c6",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c7",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c8",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c9",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c10",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c11",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c12",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c13",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c14",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c15",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c16",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c17",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c18",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c19",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c20",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c21",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c22",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c23",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c24",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c25",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c26",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c27",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c28",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c29",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c30",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  },
+  {
+   "connection": "c31",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0
+  }
+ ],
+ "made": {},
+ "windows": 6,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "none",
+ "design_sha256": "699c25d7b70f23bb166c59d5038e4958c2443bbb2c04e4525d4f09ed66c1ce3c",
+ "date": "2026-12-12T00:30:06",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "56fa8d32",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

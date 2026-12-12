@@ -954,6 +954,10 @@
  "research": "all",
  "metered_drivers": [],
  "passed": true,
+ "against": "lua",
+ "shares": {
+  "grnchain/grn": 1.002267573696145
+ },
  "layout_sha256": "0c8d2e81d32f3823de6af2c3c7af959df26ed4c6afa4a0280dbfa46b35ea3d29",
- "date": "2026-12-11T09:56:53"
+ "date": "2026-12-12T00:34:21"
 }

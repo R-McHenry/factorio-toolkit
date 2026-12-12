@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "connection": "bay_ldsbay/out",
+   "item": "low-density-structure",
+   "asked": 3.4,
+   "got": 3.4
+  }
+ ],
+ "made": {
+  "copper-plate": {
+   "machines": 54,
+   "ran": 54,
+   "products": {
+    "copper-plate": 50.694444444444436
+   }
+  },
+  "iron-plate": {
+   "machines": 26,
+   "ran": 26,
+   "products": {
+    "iron-plate": 20.9
+   }
+  },
+  "low-density-structure": {
+   "machines": 28,
+   "ran": 28,
+   "products": {
+    "low-density-structure": 3.4000000000000004
+   }
+  },
+  "plastic-bar": {
+   "machines": 16,
+   "ran": 16,
+   "products": {
+    "plastic-bar": 12.666666666666668
+   }
+  },
+  "steel-plate": {
+   "machines": 30,
+   "ran": 30,
+   "products": {
+    "steel-plate": 5.077777777777778
+   }
+  }
+ },
+ "windows": 7,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "all",
+ "design_sha256": "68a94f5a0feb0afb9118b705c25351fd84970759a79fc66d1e5fe9a4a9130439",
+ "date": "2026-12-12T00:25:20",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "afa4f41c",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

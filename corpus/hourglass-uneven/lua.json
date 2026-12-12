@@ -1,0 +1,66 @@
+{
+ "rows": [
+  {
+   "connection": "c0",
+   "item": "iron-plate",
+   "asked": 1.15,
+   "got": 1.15
+  },
+  {
+   "connection": "c1",
+   "item": "iron-plate",
+   "asked": 1.15,
+   "got": 1.15
+  },
+  {
+   "connection": "c2",
+   "item": "iron-plate",
+   "asked": 1.15,
+   "got": 1.15
+  },
+  {
+   "connection": "c3",
+   "item": "iron-plate",
+   "asked": 1.15,
+   "got": 1.15
+  },
+  {
+   "connection": "c4",
+   "item": "iron-plate",
+   "asked": 1.15,
+   "got": 1.15
+  },
+  {
+   "connection": "c5",
+   "item": "iron-plate",
+   "asked": 1.15,
+   "got": 1.15
+  },
+  {
+   "connection": "c6",
+   "item": "iron-plate",
+   "asked": 1.15,
+   "got": 1.15
+  },
+  {
+   "connection": "c7",
+   "item": "iron-plate",
+   "asked": 1.15,
+   "got": 1.15
+  }
+ ],
+ "made": {},
+ "windows": 6,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "none",
+ "design_sha256": "6714ce02f56a4734c580b56fa3b6dd90ddfb7c9c209d3161acfa5bee83baaed4",
+ "date": "2026-12-12T00:30:42",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "56fa8d32",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

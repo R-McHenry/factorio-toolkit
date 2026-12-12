@@ -1,0 +1,42 @@
+{
+ "rows": [
+  {
+   "connection": "c0",
+   "item": "iron-plate",
+   "asked": 2.2,
+   "got": 2.2
+  },
+  {
+   "connection": "c1",
+   "item": "iron-plate",
+   "asked": 2.2,
+   "got": 2.2
+  },
+  {
+   "connection": "c2",
+   "item": "iron-plate",
+   "asked": 2.2,
+   "got": 2.2
+  },
+  {
+   "connection": "c3",
+   "item": "iron-plate",
+   "asked": 2.2,
+   "got": 2.2
+  }
+ ],
+ "made": {},
+ "windows": 6,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "none",
+ "design_sha256": "cf7e320897e456c8a536a4896569f012f49779582449e6c5591c03aef2d4bd10",
+ "date": "2026-12-12T00:29:32",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "56fa8d32",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

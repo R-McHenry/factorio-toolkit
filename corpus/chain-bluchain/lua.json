@@ -1,0 +1,102 @@
+{
+ "rows": [
+  {
+   "connection": "bluchain/blu",
+   "item": "chemical-science-pack",
+   "asked": 2.99,
+   "got": 2.988888888888889
+  }
+ ],
+ "made": {
+  "chemical-science-pack": {
+   "machines": 12,
+   "ran": 12,
+   "products": {
+    "chemical-science-pack": 3.0555555555555554
+   }
+  },
+  "engine-unit": {
+   "machines": 9,
+   "ran": 9,
+   "products": {
+    "engine-unit": 2.5055555555555555
+   }
+  },
+  "iron-plate": {
+   "machines": 17,
+   "ran": 17,
+   "products": {
+    "iron-plate": 20.405555555555555
+   }
+  },
+  "iron-gear-wheel": {
+   "machines": 1,
+   "ran": 1,
+   "products": {
+    "iron-gear-wheel": 2.0277777777777777
+   }
+  },
+  "pipe": {
+   "machines": 1,
+   "ran": 1,
+   "products": {
+    "pipe": 4.038888888888889
+   }
+  },
+  "steel-plate": {
+   "machines": 9,
+   "ran": 9,
+   "products": {
+    "steel-plate": 2.038888888888889
+   }
+  },
+  "copper-plate": {
+   "machines": 11,
+   "ran": 11,
+   "products": {
+    "copper-plate": 10.622222222222224
+   }
+  },
+  "copper-cable": {
+   "machines": 7,
+   "ran": 7,
+   "products": {
+    "copper-cable": 26.200000000000003
+   }
+  },
+  "electronic-circuit": {
+   "machines": 2,
+   "ran": 2,
+   "products": {
+    "electronic-circuit": 5.933333333333334
+   }
+  },
+  "plastic-bar": {
+   "machines": 4,
+   "ran": 4,
+   "products": {
+    "plastic-bar": 5.944444444444445
+   }
+  },
+  "advanced-circuit": {
+   "machines": 10,
+   "ran": 10,
+   "products": {
+    "advanced-circuit": 3.6833333333333336
+   }
+  }
+ },
+ "windows": 7,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "all",
+ "design_sha256": "2a2a6acf2d62ff620adbc402df28b5f5732b93c64ad0af39f72e47c2d1ed8f07",
+ "date": "2026-12-12T00:27:21",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "afa4f41c",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

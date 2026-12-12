@@ -455,6 +455,12 @@
   "ore3"
  ],
  "passed": true,
+ "against": "lua",
+ "shares": {
+  "box1": 1.0,
+  "box2": 0.9822222222222223,
+  "box3": 1.0
+ },
  "layout_sha256": "a3a570bb74dd962e0b7ea5ba0386bdaa1e111dff5c9593da867fa3d8be512f24",
- "date": "2026-12-11T09:58:42"
+ "date": "2026-12-12T00:38:37"
 }

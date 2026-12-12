@@ -874,6 +874,11 @@
  "research": "all",
  "metered_drivers": [],
  "passed": true,
+ "against": "lua",
+ "shares": {
+  "redmod/r_a": 1.0022075055187638,
+  "redmod/r_b": 1.0001600256040966
+ },
  "layout_sha256": "719b3365152a91b77e3814ff34ac7b037d48cc16d943074c3e2d27fe98f9f13c",
- "date": "2026-12-11T10:16:00"
+ "date": "2026-12-12T00:38:03"
 }

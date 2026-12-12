@@ -490,6 +490,10 @@
  "research": "all",
  "metered_drivers": [],
  "passed": true,
+ "against": "lua",
+ "shares": {
+  "yelchain/yel": 1.0
+ },
  "layout_sha256": "1cdcc8f0772f12fb198375470a62c00da2eedc2810355dd61c9fb0e0a1d049a5",
- "date": "2026-12-11T09:57:15"
+ "date": "2026-12-12T00:35:33"
 }

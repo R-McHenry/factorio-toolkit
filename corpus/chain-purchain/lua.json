@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "connection": "purchain/pur",
+   "item": "production-science-pack",
+   "asked": 1.785,
+   "got": 1.7833333333333334
+  }
+ ],
+ "made": {
+  "iron-plate": {
+   "machines": 18,
+   "ran": 18,
+   "products": {
+    "iron-plate": 32.62777777777777
+   }
+  },
+  "production-science-pack": {
+   "machines": 4,
+   "ran": 4,
+   "products": {
+    "production-science-pack": 1.8
+   }
+  },
+  "rail": {
+   "machines": 2,
+   "ran": 2,
+   "products": {
+    "rail": 14.42222222222222
+   }
+  },
+  "steel-plate": {
+   "machines": 20,
+   "ran": 20,
+   "products": {
+    "steel-plate": 7.199999999999998
+   }
+  },
+  "iron-stick": {
+   "machines": 1,
+   "ran": 1,
+   "products": {
+    "iron-stick": 7.222222222222221
+   }
+  }
+ },
+ "windows": 8,
+ "settled": true,
+ "ticks": 10800,
+ "factorio": "2.1.27",
+ "research": "all",
+ "design_sha256": "36b3473955db7b30f20c2060a1f4516d6d5294672a6d684b87ca7199ebe364f2",
+ "date": "2026-12-12T00:28:23",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
+  "sha": "afa4f41c",
+  "version": "5.2.1",
+  "router": "5.2.1"
+ }
+}

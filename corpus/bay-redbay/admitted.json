@@ -1339,6 +1339,11 @@
  "research": "all",
  "metered_drivers": [],
  "capped_sinks": true,
+ "against": "lua",
+ "shares": {
+  "bay_redbay/out_a": 1.0000040000160002,
+  "bay_redbay/out_b": 1.0000040000160002
+ },
  "hands": {
   "hand": 4,
   "bulk_hand": 12,
@@ -1346,10 +1351,10 @@
  },
  "layout_sha256": "786594b7e4bc74291e559379d467509a97a41b68ceddc91a394576c650af76da",
  "asks_sha256": "ac78e78a9ab400b107514ce817fae28168aef6526e17b52aa57eb90b66d807d3",
- "date": "2026-12-11T09:56:39",
+ "date": "2026-12-12T00:33:36",
  "toolkit": {
   "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5",
-  "sha": "bcf01e89",
+  "sha": "56fa8d32",
   "version": "5.2.1",
   "router": "5.2.1"
  }
