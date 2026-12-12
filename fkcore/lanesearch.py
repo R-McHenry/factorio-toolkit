@@ -1886,6 +1886,10 @@ class LaneTree:
                 ents.append(_ent("underground-belt", x, y, d, net, "output"))
             else:
                 ents.append(_ent("transport-belt", x, y, self.out_heading(s), net))
+                if s in self.roots and self.roots[s][1][0] == "stub":
+                    # the empty belt behind a join: it carries nothing and makes the join a
+                    # side-load (``route._is_stub`` keeps it while the net has a route)
+                    ents[-1]["role"] = "stub"
         for q, name, direction, sink, arm in self.taps:
             ents.append(_tap_ent(name, q, direction, arm, f"{net}~{sink}"))
         for q, name, g, key, _tile in self.drops:

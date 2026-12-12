@@ -1075,12 +1075,14 @@ def _belt_tiles(cat, ents):
 # -- trees ----------------------------------------------------------------------------------------
 def _carriers(job, tree_ents, net):
     """The tree's plan entities as keyed .fkp entities, in the tree's own order."""
-    count = {"b": 0, "u": 0, "s": 0, "i": 0, "c": 0}
+    count = {"b": 0, "u": 0, "s": 0, "i": 0, "c": 0, "z": 0}
     out = []
     for p in tree_ents:
         letter = {"transport-belt": "b", "underground-belt": "u", "splitter": "s"}.get(p["name"], "i")
         if p["name"].endswith("chest"):          # 4.1: a hold tile laid as a chest
             letter = "c"
+        if p.get("role") == "stub":              # ``_is_stub``: kept by a growth, serving no end
+            letter = "z"
         key = f"~{net}/{letter}{count[letter]}"
         count[letter] += 1
         attrs = {"net": net}
