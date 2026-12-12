@@ -75,6 +75,52 @@ numbers. The numbers are what a change did in that base; they are not promises f
 - Two coal drills on fresh coal for a copper stack held copper at 392-413 a minute from 3:00 to 5:00,
   against 411 falling to 36 without fuel.
 
+## Ramping and capital
+
+From an earlier run on this start: a scripted base played to 4:56 with biters on, its capital read
+every 10 minutes (`fk capital`, `docs\FACTS.md` "The planner"), and first-hour plays of planned bases.
+
+- **The scripted base's iron:** 188 a minute at 0:30, 453 at 0:40, flat at about 450 to 1:20, about
+  1,000 at 1:30, then flat at 870 to 1,080 for nearly two hours (1:30 to 3:20), and 1,420 to 1,790 at
+  3:30 to 4:00 once steel ran at 160 to 240 a minute. Robotics at 2:02; its 50th robot from frames at
+  about 2:18. A later play of the same script fell to 720 at 3:40 instead: the two agree to 3:00.
+- **Where its growth went, 1:00 to 3:00:** what it owned went 54k -> 117k -> 209k raw units, about a
+  doubling an hour. Of the 155k added, research took 68k, idle stock 71k, production machines 7k
+  and robots 8k. Stock was 52 to 69% of all it owned to 3:00; 18 to 28% of its capital was working
+  to 2:10 and 29 to 37% after.
+- **Its machine value stopped growing at 2:50** (11k raw units to 3:40) while research went 68k ->
+  112k. Iron was flat over the same hours with 41 to 61% of the machine value working.
+- **Robots made, then idle:** 4 to 6 construction robots a minute from 2:06, on about 1,000 iron a
+  minute, took the fleet from 50 to 597 by 4:10. 99 of 109 to 277 of 287 were busy from 2:20 to
+  3:00; from 3:20, 1 to 38 of 377 to 597, some 15k raw units standing. The read's doubling time of
+  working capital ran 22 to 50 minutes while the new robots flew and 164 to 623 once they stood.
+- **Big steps:** build steps of 690 to 1,400 placements held 50 robots 15 to 25 minutes each, then
+  the robots stood until the next gate; about 900 ghosts waited 1:02 to 1:26 while about 60k raw
+  units of stock sat idle against 25k working.
+- **Every first-hour plateau was demand.** The best planned first hour reached 370 to 384 iron a
+  minute at 0:26; from 0:28 its drill makers had met their caps and construction robots read 0 of
+  50. An older plan ran iron about 150, red 18 and green 20 a minute from 1:00, construction robots
+  idle 0:52 to 1:55, capital 18% working at 1:50; another drill row lifted its iron to 150 to 224.
+- **Before the first electric drills the plates went to belts and gears, not drills:** iron sat at
+  the burners' 60 a minute from 0:12 to 0:39 with drill ghosts waiting, while two gear makers filled
+  a gear lane at 26.5 a minute against 4.4 used and an uncapped robot iron chest took about 50 of
+  the 60. Pasting the electric iron earlier queued its 178 belts and 17 hands ahead of its drills:
+  iron 322 against 285 at 0:35, research 5 minutes behind.
+- **Research against the build:** red paused through the drill phase made logistics (20 units)
+  take 21 minutes; burner growth on the boot makers put logistic science at 1:00 to 1:28 against
+  0:54; labs made early on a boot maker took it off red and came out worse. In the best first hour
+  red stopped at 0:09 and logistic science came at 0:38:40, against 0:28 in a base where red ran on.
+- **A paper model of reinvestment** (never played, optimistic in absolute terms): from 0:30, 14% of
+  plates into new factory gave 50 frames at 2:00; 23% (20 labs, 2 blue units) 1:24; 25 to 35% no
+  sooner. A second blue unit alone moved 50 frames 1:39 -> 1:26 at 16 labs.
+- **Blue on a planned base:** oil-gathering 1:38, refinery 1:42, plastic 2:26, advanced circuits
+  2:58, first chemical packs 3:36 at 2 to 4 a minute. The kit's pipes were gone by about 2:07 (an
+  engine takes 2) and held the refinery; the sulfur plant's water waited on pipe-to-ground.
+- Not measured there: a stage's payback on a real play, capital reads on the planned bases while
+  they ramped, belts and power as capital, build rate against robot count and distance, the doubling
+  time of a base whose consumers kept pace with its plates, and attrition or charging with hundreds
+  of robots.
+
 ## Robots
 
 - Build rate scales with robot count: 50 robots build 70 to 89 entities a minute; 314 to 415 robots

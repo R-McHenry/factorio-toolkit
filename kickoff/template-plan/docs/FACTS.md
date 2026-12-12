@@ -78,6 +78,16 @@ here runs 2.1.27. A fact about this map's ground is in `game\map.terrain.json`, 
   In all, a construction robot is 2 steel, 6 iron, 2 copper, 7 circuits, 40 acid and 15 lubricant;
   200 frames need 200 steel, 200 engines, 400 batteries, 600 circuits and about 3,000 lubricant.
 - Roboport: 45 steel, 45 gears, 45 advanced circuits.
+- Measured alone on the lab surface: frames 2.02 a minute on an assembler 2, engines and electric
+  engines 2.70, batteries about 14.7 per chemical plant, sulfur 39 and acid 328 a minute per
+  chemical plant, chemical packs 3.99 per assembler 2. Two frame, two electric-engine and two engine
+  makers with one battery, acid and sulfur plant make 50 frames in about 15 minutes.
+- What output costs to build, in plates (recipes summed): an ore cell of 8 drills and 10 furnaces
+  with its belts and hands about 385 iron and 75 copper for 240 plates a minute, about 2 minutes of
+  its own output; a red maker (assembler 1 and hands) 30 iron and 7.5 copper for 6 a minute, a green
+  maker the same for 5; a blue unit (3 blue and 3 engine assembler 2s, 3 advanced-circuit assembler
+  1s, steel, plastic) about 600 iron and 100 copper for 10 blue a minute; oil (pumpjacks, refinery,
+  pipes) about 500 iron and 80 copper once; the frame chain about 650 iron and 110 copper.
 
 ## Belts and inserters
 
@@ -179,5 +189,11 @@ here runs 2.1.27. A fact about this map's ground is in `game\map.terrain.json`, 
   minutes; a late-game sim runs about 400 ticks a second alone. Three sims side by side ran 135 ticks
   a second each against about 114 alone.
 - A paste's bill, stock and material lines are reports and stop nothing.
+- `fk capital` (and the `game capital:` line a play logs) prices everything the base owns in raw
+  units (an iron plate 1, an assembler 2 54). Working: machines by their share of the time running,
+  robots in the air, researched technologies whose unlocks are in use. Idle: every item anywhere,
+  machines that stood, robots in roboports. Belts, inserters, poles, pipes, chests, roboports and
+  power are left out of both, so its machine figure understates what a base built. At 0:10 the kit
+  read 38k raw units, 26k of them items in its chests and 3.7k its 100 robots.
 - Lua output through RCON is cut at about 200 characters; a read can write
   `sim\write\script-output\*.txt` instead.
