@@ -139,7 +139,7 @@ line says what this build took from earlier ones (routes as they stood, patches,
 store, failures not searched again), and `fk build --fresh` designs from a clean slate (no
 committed .fkp, last routes, failure memo or compiled modules read), the way to test a module
 before you trust it. `--with 'STEP OPTS'`
-adds options to a step for one build without editing the script (`--with 'cover power --fresh'`,
+adds options to a step for one build without editing the script (`--with 'cover power --robust 1'`,
 `--with 'route --effort high'`, repeatable).
 
 **A paste never quietly undoes what was changed in the game.** `fk diff` lists every hand edit
@@ -536,11 +536,16 @@ tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are thei
   pole are both 1x1, so one fits wherever the other does: the order matters between a 2x2 pole
   and a 1x1 one, from a small pole's reach to a medium's, or where a medium's wider supply would
   reach another power domain.
-- `cover robots` keeps nothing of an earlier build: it lays the roboports from this build's
-  layout alone, the same ones for the same layout. A roboport that should stay is one the design
-  places. The committed poles are still the grid for `cover power`: a build keeps each one where
-  it stands while its tiles are free, and adds a pole only for a machine no standing pole powers;
-  `--fresh` lays them all anew.
+- `cover beacons` lays beacons for every machine whose source asks for them (`beacons=8,
+  beacon=speed-module-3` on the machine or row, the counts the rate model already takes): each
+  such machine ends in the effect area of that many beacons, the design's placed beacons
+  counted. Put it after `place` and before `route`, since beacons take cells the routes go round.
+  A machine left short is a `beacons-short` line. `--beacon KIND`.
+- The covers keep nothing of an earlier build: `cover robots` and `cover power` lay their
+  roboports and poles from this build's layout alone, the same ones for the same layout. A pole
+  or roboport that should stay is one the design places (`Pole`, `Roboport`); it stands, serves
+  and joins. Two poles join when the straight-line distance between them is within the lesser
+  wire reach.
 - **Stages from one design.** Build the full design first and keep its `.fkp` as the last step
   file. For each earlier stage add a `dnp a, b, ...` line for the parts that come later, build
   again and keep that `.fkp` as the stage's step file. Every step file then has the same rows

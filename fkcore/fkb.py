@@ -39,13 +39,14 @@ FkbError = stepsmod.StepError
 #: every step a script line may name
 STEPS = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "asks",
          "report_rates", "place", "judge", "ends", "seed", "unroute", "hold", "route", "hands",
-         "tier", "cover_power", "cover_robots", "floorplan", "report_checks", "report_bom",
+         "tier", "cover_power", "cover_robots", "cover_beacons", "floorplan", "report_checks",
+         "report_bom",
          "write_layout", "diff", "apply", "stop_on", "unread")
 #: the steps that only read source
 SOURCE = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "stop_on",
           "unread")
 #: the steps that leave layouts
-LAYOUT = ("place", "route", "hands", "tier", "cover_power", "cover_robots")
+LAYOUT = ("place", "route", "hands", "tier", "cover_power", "cover_robots", "cover_beacons")
 #: the steps a ``later:`` section may not hold: they lay out, write or paste
 NOT_LATER = tuple(s for s in SOURCE if s != "stop_on") + LAYOUT + (
     "floorplan", "write_layout", "diff", "apply")
@@ -112,8 +113,8 @@ def parse(text, path="<fkb>") -> list:
         t = shlex.split(line)
         cmd, args = t[0], t[1:]
         if cmd == "cover":
-            if not args or args[0] not in ("power", "robots"):
-                raise FkbError(f"{path}:{n}: cover power|robots")
+            if not args or args[0] not in ("power", "robots", "beacons"):
+                raise FkbError(f"{path}:{n}: cover power|robots|beacons")
             cmd, args = f"cover_{args[0]}", args[1:]
         if cmd not in STEPS:
             raise FkbError(f"{path}:{n}: unknown step {t[0]!r} (steps: "

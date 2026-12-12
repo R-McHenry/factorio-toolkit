@@ -25,6 +25,9 @@
    "extra",
    "o"
   ],
+  "cover_beacons": [
+   "o"
+  ],
   "cover_power": [
    "o"
   ],
@@ -465,6 +468,14 @@
    "connections",
    "ports"
   ],
+  "cover_beacons": [
+   "args",
+   "layouts",
+   "flats",
+   "cat",
+   "beacon",
+   "blocked"
+  ],
   "cover_power": [
    "args",
    "layouts",
@@ -475,12 +486,10 @@
    "seed",
    "area",
    "trim",
-   "fresh",
    "flat",
    "check",
    "surface",
    "ground",
-   "previous",
    "blocked"
   ],
   "cover_robots": [

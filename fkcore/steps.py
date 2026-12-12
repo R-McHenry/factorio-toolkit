@@ -63,7 +63,7 @@ __all__ = ["StepError", "Module", "modules_of", "Netlist", "Sized", "AskRow", "A
            "Checked", "Written", "elaborate",
            "size", "asks", "need_of", "judge", "Judged", "JudgeRow", "JudgeNet", "Verdict",
            "JUDGE_CLASSES", "place", "route", "route_unit", "route_net", "hands", "tier",
-           "cover_power", "cover_robots",
+           "cover_power", "cover_robots", "cover_beacons",
            "floorplan", "checks", "write_layout", "STEPS"]
 
 #: the steps of this module, in the order a default build runs them
@@ -3217,29 +3217,29 @@ def tier(layouts, flats, cat, *, mode="minimize", allow=None, budgets=None, hand
 
 
 def cover_power(layouts, flats, cat, *, pole="medium-electric-pole", robust=None, seed=None,
-                area=None, trim=True, fresh=False, flat=False, check=False, surface=None,
-                ground=None, previous=None, blocked=None) -> Laid:
+                area=None, trim=True, flat=False, check=False, surface=None,
+                ground=None, blocked=None) -> Laid:
     """Poles for every electric entity (``fkcore.cover``, ``fkcore.domains``).
 
     ``pole``: a comma list of the pole kinds allowed, first preferred (``any``: the
     availability snapshot's pick). ``robust`` / ``seed`` / ``area``: ``robust.parse``'s words
     (``1``, ``2``, ``x%``; ``X,Y`` or True for the ``power grid`` pole). ``trim``: poles that
-    power nothing built are laid ``dnp=1`` (a bool, or the option's word). ``fresh``: no
-    committed pole is kept. ``flat``: one pass, not unit by unit. ``check``: lay nothing and
+    power nothing built are laid ``dnp=1`` (a bool, or the option's word). ``flat``: one pass, not unit by unit. ``check``: lay nothing and
     judge the design's own poles. ``surface``: the ``surface.SurfaceFile`` (plots, for the
     world grid's roots). ``ground``: the ``terrain.Terrain`` (its grid read) or None.
-    ``previous``: factory -> the committed layout, whose own poles stay where they fit.
     ``blocked``: factory -> tiles in its frame nothing may be laid on (terrain, keep-outs).
+
+    SPEC Q3 (5.8): the poles are laid from the layout alone; nothing of the committed layout is
+    read or kept. The design's own poles stand, power and join (Q6: two poles join when the
+    straight-line distance between them is within the lesser wire reach).
 
     Findings: ``NO_POWER``, ``power-split``, ``power-fragile``, the wire cap's, ``malformed``."""
     from . import cover, domains
     from . import power as powermod
     from . import robust as robustmod
-    previous = previous or {}
     blocked = {} if blocked is None else blocked
     try:
-        kinds = powermod.parse_kinds(pole, cat, need=_need(layouts, previous, cat,
-                                                           "electric-pole"))
+        kinds = powermod.parse_kinds(pole, cat, need=_need(layouts, {}, cat, "electric-pole"))
         spec = robustmod.parse(robust, seed, area)
     except ValueError as exc:
         raise StepError(str(exc)) from None
@@ -3279,10 +3279,9 @@ def cover_power(layouts, flats, cat, *, pole="medium-electric-pole", robust=None
         doms = domains.active(flats.get(factory))
         if doms is not None:
             # 2.1: two power lines or more are domains, each its own network (fkcore.domains)
-            prev = previous.get(factory)
             new, dlines, dchecks = domains.cover_domains(
                 flats[factory], lay, cat, doms, pole, keep_out=keep_out,
-                pinned_of=lambda owner: [] if fresh else _own(prev, owner, "p", lay),
+                pinned_of=lambda owner: [],
                 more=prob.more, roots=prob.roots)
             out[factory] = new
             lines += [f"{factory}: {ln}" for ln in dlines]
@@ -3300,7 +3299,7 @@ def cover_power(layouts, flats, cat, *, pole="medium-electric-pole", robust=None
             checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in cchecks]
             checks += _invariant_checks(factory, fkp.invariants(new, cat))
             continue
-        pinned = [] if fresh else _own(previous.get(factory), "power", "p", lay)
+        pinned = []
         units = [] if flat else _power_units(flats.get(factory), lay, cat)
         if units:
             # 2.1.35 (Rory 11-07): poles in the hierarchy, as the routes are: each sealed module
@@ -3348,6 +3347,48 @@ def _gates(flat, lay, cat, keep_out):
         return None
     probe, _lines, _checks = circuits.lay(flat, lay, cat, keep_out=keep_out)
     return {k for k, e in probe.entities.items() if e.attrs.get("logistic")}
+
+
+def cover_beacons(layouts, flats, cat, *, beacon="beacon", blocked=None) -> Laid:
+    """Beacons for each factory by ``beacons.cover`` (SPEC part 16): every built machine whose
+    source asks for beacons (``beacons=N``, ``beacon=MODULE``: ``beacons.wants``, the counts the
+    rate model takes) is put in the effect area of that many. Laid again each build from the
+    layout alone (Q3): the cover's own ``beacons/beacon<k>`` are taken out first. The design's
+    placed beacons count. No connection rule (Q8). Run it after ``place`` and before ``route``:
+    beacons take cells the routes then go round.
+
+    ``beacon``: the prototype laid. ``blocked``: as for ``cover_power``.
+
+    Findings (Q10): ``beacons-short`` for a machine left short of its count."""
+    from . import beacons
+    if not cat.has_entity(beacon) or cat.kind(beacon) != "beacon":
+        raise StepError(f"cover beacons --beacon {beacon}: not a beacon")
+    blocked = {} if blocked is None else blocked
+    out, lines, checks = dict(layouts), [], []
+    for factory, lay in list(layouts.items()):
+        mine = [k for k, e in lay.entities.items()
+                if e.owner == "beacons" and re.fullmatch(r"beacon\d+", k[len("beacons/"):])]
+        lay = lay.with_([], without=mine)
+        flat = flats.get(factory)
+        want = {k: v for k, v in (beacons.wants(flat) if flat is not None else {}).items()
+                if k in lay.entities and not lay.entities[k].attrs.get("dnp")}
+        if not want:
+            if not any(e.owner == "beacons" for e in lay.entities.values()):
+                lay.covers.pop("beacons", None)
+            out[factory] = lay
+            continue
+        got = beacons.cover(lay, cat, wants=want, kinds=(beacon,),
+                            keep_out=blocked.get(factory, frozenset()))
+        new = lay.with_(got)
+        if not any(e.owner == "beacons" for e in new.entities.values()):
+            new.covers.pop("beacons", None)
+        out[factory] = new
+        n = got.counts
+        lines.append(f"{factory}: cover beacons: {len(got.new)} beacons laid; {n['served']}/"
+                     f"{n['machines']} machines reach their count")
+        checks += [Check("beacons-short", f"{factory} {key}", why) for key, why in got.missed]
+        checks += _invariant_checks(factory, fkp.invariants(new, cat))
+    return Laid(out, lines, checks)
 
 
 def cover_robots(layouts, flats, cat, *, mode=None, roboport="roboport", surface=None, infra=(),
@@ -3405,8 +3446,8 @@ def cover_robots(layouts, flats, cat, *, mode=None, roboport="roboport", surface
         if got.new:
             new.covers["robots"] = fkp.Cover("robots", "robots", {"roboport": roboport,
                                                                   "mode": mode})
-        else:
-            new.covers.pop("robots", None)
+        elif not any(e.owner == "robots" for e in new.entities.values()):
+            new.covers.pop("robots", None)      # a merged factory's robots/... rows keep theirs
         out[factory] = new
         n = got.counts
         lines.append(f"{factory}: cover robots {mode}: {len(got.new)} roboports laid, "

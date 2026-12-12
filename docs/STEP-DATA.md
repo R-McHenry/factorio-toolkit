@@ -354,6 +354,12 @@ The build's route step is four calls, and the design files are an input read bes
 
 As `hands`, for belt tiers. Raises `StepError` for a mode or tier that is none (`check_tier`).
 
+### cover_beacons(layouts, flats, cat, *, beacon, blocked) -> Laid
+
+- The machines and counts are the source's `beacons=N` / `beacon=MODULE` (`beacons.wants`).
+- Laid from the layout alone (SPEC Q3); the cover's own `beacons/beacon<k>` are laid again.
+- Checks: `beacons-short` (Q10). Raises `StepError` for a `--beacon` that is no beacon.
+
 ### cover_robots(layouts, flats, cat, *, mode, roboport, surface, infra, blocked) -> Laid
 
 - `mode`: `logistic` or `build` (SPEC Q5); `StepError` for neither, naming both.
@@ -361,9 +367,9 @@ As `hands`, for belt tiers. Raises `StepError` for a mode or tier that is none (
   are taken out first and laid again; nothing of the committed layout is read.
 - Checks: `no-robots`, `logistic-out-of-range`, `robots-split`, `robots-idle` (Q10).
 
-### cover_power(layouts, flats, cat, *, pole, robust, seed, area, trim, fresh, flat, check, surface, ground, previous, blocked) -> Laid
+### cover_power(layouts, flats, cat, *, pole, robust, seed, area, trim, flat, check, surface, ground, blocked) -> Laid
 
-- `previous` pins the committed poles; `fresh` lays without them.
+- Laid from the layout alone (SPEC Q3); nothing of the committed layout is kept.
 - `blocked`: {factory: tiles} or anything with `get`.
 - The report has its summary line and its by-unit line twice, as the build has always written
   them; kept so the golden comparison is exact.

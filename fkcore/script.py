@@ -121,7 +121,8 @@ copyreg.pickle(transform.Piece, _piece_args)
 SAVED = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "asks", "judge",
          "ends",
          "report_rates",
-         "place", "route", "hands", "tier", "cover_power", "cover_robots", "floorplan",
+         "place", "route", "hands", "tier", "cover_power", "cover_robots", "cover_beacons",
+         "floorplan",
          "report_checks", "write_layout", "stop_on")
 #: the build's values a saved step holds: what the steps before left for the ones after
 _STATE = ("surface", "flats", "layouts", "previous", "surface_lay", "composed", "terrain",
@@ -135,8 +136,9 @@ DESIGNER = ("seed", "unroute", "hold")
 #: ``any`` takes with no stock read) sets the process's picks, which a saved step does not
 ALWAYS = DESIGNER + ("unread",)
 #: the steps that may re-set a row under its key: a designer's row (``patch=``) is put back
-GUARDED = ("hands", "tier", "cover_power", "cover_robots")
-_TEXT = {"cover_power": "cover power", "cover_robots": "cover robots"}
+GUARDED = ("hands", "tier", "cover_power", "cover_robots", "cover_beacons")
+_TEXT = {"cover_power": "cover power", "cover_robots": "cover robots",
+         "cover_beacons": "cover beacons"}
 
 #: the exit code of a build stopped on request (``StopRequest``): 0 ran, 1 a stop code's
 #: finding, 2 a malformed script or source
@@ -162,7 +164,8 @@ class StopRequest(BaseException):
 #: the ``.fkp`` row attribute of a piece a patch set: its value is the patch's name
 PATCH_ATTR = routestep.PATCH_ATTR
 #: the steps a patch may follow: the ones that leave layouts (a patch changes a layout's row)
-PATCH_AFTER = ("place", "route", "hands", "tier", "cover_power", "cover_robots")
+PATCH_AFTER = ("place", "route", "hands", "tier", "cover_power", "cover_robots",
+               "cover_beacons")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -1074,11 +1077,10 @@ class Build:
         return got.lines + [_research(self, o)[0]], got.checks
 
     def _do_cover_power(self, args):
-        """Poles for every electric entity (``fkcore.cover``): the committed poles stay where they
-        still fit and new ones go only where coverage is missing; ``--fresh`` lays every pole anew.
-        The world never feeds the step: what a diff found built does not reach here; a pinned pole
-        of another kind than ``--pole`` is laid again in the new kind, and what stands is the
-        diff's difference.
+        """Poles for every electric entity (``fkcore.cover``, SPEC part 16): laid from this build's
+        layout alone every build, the same poles for the same layout; nothing of the committed
+        layout is kept. The design's own poles stand, power and join. The world never feeds the
+        step: what a diff found built does not reach here.
 
         ``--pole`` is a comma list of the kinds allowed, first
         preferred (``any``: the avail pick, then the other buildable kinds), mixed where the first
@@ -1093,20 +1095,22 @@ class Build:
         are connected by distance (wire reach), never by the wires laid. What cannot be held is a
         ``power-fragile`` check (``stop_on power-fragile`` gates).
 
-        One grid for every stage: the grid is the committed design's, sealed modules' poles
-        included: a pole stays where it stands while it fits, a build with parts DNP lays the poles
-        of the build without them, and new poles go only where a machine has none. ``--trim on``
+        A build with parts DNP lays the poles for the whole layout. ``--trim on``
         (the default) marks the poles that power nothing built and join nothing built ``dnp=1``;
         ``--trim off`` builds every pole. Power domains are not trimmed apart from what their own
         cover does (``fkcore.domains``). ``--check`` (the design plans its own power): no pole is
         laid and the cover's own are taken out; the design's poles are judged, ``NO_POWER`` naming each built machine none
         powers and ``power-split`` each network apart (``cover.check_power``)."""
         o = fkb.opts(args, pole="medium-electric-pole")
+        if "fresh" in o:
+            raise StepError("cover power --fresh is gone (5.8, SPEC part 16): the poles are laid "
+                            "from this build's layout alone every build; a pole the design keeps "
+                            "is one it places")
         got = self.last = stepsmod.cover_power(
             self.layouts, self.flats, self.cat, pole=o["pole"], robust=o.get("robust"),
             seed=o.get("seed"), area=o.get("area"), trim=o.get("trim", True),
-            fresh=o.get("fresh") is True, flat=o.get("flat") is True, check=o.get("check") is True,
-            surface=self.surface, ground=self.ground, previous=self.previous, blocked=_Blocked(self))
+            flat=o.get("flat") is True, check=o.get("check") is True,
+            surface=self.surface, ground=self.ground, blocked=_Blocked(self))
         self.layouts.update(got.layouts)
         olines, ochecks = _over_stock(self, "cover power", "power", _why_poles)
         return got.lines + olines, got.checks + ochecks
@@ -1133,6 +1137,16 @@ class Build:
         self.layouts.update(got.layouts)
         olines, ochecks = _over_stock(self, "cover robots", "robots", _why_ports)
         return got.lines + olines, got.checks + ochecks
+
+    def _do_cover_beacons(self, args):
+        """Beacons for every machine whose source asks for them (``beacons=N``, ``beacon=MODULE``;
+        ``steps.cover_beacons``, SPEC part 16), laid from this build's layout alone. After
+        ``place`` and before ``route``. ``--beacon KIND``."""
+        o = fkb.opts(args, beacon="beacon")
+        got = self.last = stepsmod.cover_beacons(self.layouts, self.flats, self.cat,
+                                                 beacon=o["beacon"], blocked=_Blocked(self))
+        self.layouts.update(got.layouts)
+        return got.lines, got.checks
 
     def _do_floorplan(self, args):
         sf = self.surface
@@ -1329,6 +1343,10 @@ class Build:
     def cover_robots(self, *words, **o):
         """``steps.cover_robots``: ``b.cover_robots("logistic")`` or ``("build")``. -> Laid"""
         return self.step("cover_robots", *words, **o)
+
+    def cover_beacons(self, **o):
+        """``steps.cover_beacons``: beacons for the machines whose source asks for them. -> Laid"""
+        return self.step("cover_beacons", **o)
 
     def cover_power(self, **o):
         """``steps.cover_power``: poles over what needs power. -> Laid"""

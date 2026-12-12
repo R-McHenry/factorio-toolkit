@@ -105,12 +105,14 @@ class FluidUnitsTest(unittest.TestCase):
         # the cells keyed alike are laid once: the first of a key is routed, every other one
         # takes its routes, pipes included, moved up a cell each. (The cell the plastic
         # leaves by is keyed by what comes in on its through belt, 6/s to its own 2: the
-        # finish's target 2, ``lanejob.thru_of``; the three above it are one key.)
+        # finish's target 2, ``lanejob.thru_of``; 12-12: the cell at the head, whose c_out,
+        # gas_out and p_in the table owes nothing, keys apart too, ``route._asks_part``'s idle
+        # ports; the two between are one key.)
         first = {}
         for k in range(4):
             first.setdefault(r.compiled[f"line/{k}"]["key"], k)
         twins = [k for k in range(4) if first[r.compiled[f"line/{k}"]["key"]] != k]
-        self.assertGreaterEqual(len(twins), 2)
+        self.assertGreaterEqual(len(twins), 1)
         self.assertIn(f"{len(twins)} laid as a twin", line_of(r, "compile"))
         for k in range(4):
             k0 = first[r.compiled[f"line/{k}"]["key"]]

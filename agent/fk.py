@@ -641,7 +641,7 @@ def main(argv):
                   "game. Runs in the background (its lines in game\\out\\build.log, fk status "
                   "for progress) unless --wait; --stop asks the running build to stop (it does "
                   "before its next step, or its next net in the route step); --with adds "
-                  "options to a step for this build only (--with 'cover power --fresh'); "
+                  "options to a step for this build only (--with 'route --effort high'); "
                   "--reroute lays these nets (or every net inside an instance) again; "
                   "--fresh designs from a clean slate (no committed .fkp, last routes or "
                   "compiled modules read: a module's test); "

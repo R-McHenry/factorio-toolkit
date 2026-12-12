@@ -295,45 +295,6 @@ class KeepStandingTest(_Game):
 
 
 
-# -- R3: a new route never nudges a standing pole ----------------------------------------------------
-#: two sealed gear modules (so cover power lays its poles by unit, then joins them with a last
-#: pass over the top level), and a top-level feed for the second
-POLES = two("gm").replace("gm = Gears @(12, 0)", "gm = Gears @(12, 0)\nhm = Gears @(44, 0)") + """
-hsrc = Chest<requester, item=iron-plate, rate=1/s> @(34, 12)
-net hfe: hsrc -> hm.fe
-"""
-#: v2's coal2_: a new net laid across the top level, beside the standing poles
-COAL2 = POLES + """
-c1 = Chest<requester, item=copper-plate, rate=1/s> @(2, 14)
-c2 = Chest<storage> @(40, 16)
-net cu: c1 -> c2
-"""
-
-
-class StandingPolesTest(_Game):
-    plot = "70x30"
-    cover = "cover power\n"
-
-    def poles(self):
-        lay = self.layout()
-        return sorted((e.name, *lay.xy(e)) for e in lay.entities.values()
-                      if e.owner == "power")
-
-    def test_a_new_net_moves_no_standing_pole(self):
-        self.build(POLES)
-        before = self.poles()
-        self.build(COAL2)
-        after = self.poles()
-        self.assertEqual(sorted(set(before) - set(after)), [])     # main: 3 of 10 moved
-        self.assertGreater(len(after), len(before))                # the new chest is powered
-        txt = self.read("out/cover_power.txt")
-        # every one is kept as pinned: the top level's and, since 91-stage-cover, each unit's
-        # own (they were laid again on their spots, and not counted)
-        self.assertIn(f"{len(before)} kept where they stand", txt)
-        self.assertNotIn("NO_POWER", self.read("out/report_checks.txt"))
-
-
-
 # -- R5: a build on history names what it reused --------------------------------------------------
 class HistoryTest(_Game):
     def test_a_build_on_history_names_what_it_reused(self):
