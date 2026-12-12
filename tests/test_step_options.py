@@ -22,7 +22,10 @@ class StepOptionsTest(unittest.TestCase):
         fkb.check_opts("tier", ["minimize", "--allow", "yellow,red", "--red", "40"])
         fkb.check_opts("route", ["--only", "stale", "--retry-failed", "changed", "--try", "x"])
         fkb.check_opts("unread", ["--hand", "fast-inserter"])     # families: not checked
-        self.assertFalse(set(fkb.OPTIONS) - set(fkb.STEPS))
+        fkb.check_opts("cover_power", ["--pole", "any", "--area", "0,0,9,9"])
+        with self.assertRaises(StepError):
+            fkb.check_opts("cover_beacons", ["--pole", "x"])
+        self.assertEqual(set(fkb.OPTIONS), set(fkb.STEPS) - {"unread"})
 
 
 if __name__ == "__main__":

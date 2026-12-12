@@ -6,7 +6,16 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.9.1** (tag `v5.9.1`, 12-12; `docs\RELEASE-5.9.1.md`): the compile
+- **The last release is 5.9.2** (tag `v5.9.2`, 12-12; `docs\RELEASE-5.9.2.md`): what a build
+  reads, said. A step refuses an option it does not take (`fkb.OPTIONS`; `place --keep pinned`
+  and `run_models --stale` did nothing and are gone); `force.json`/`avail.json` keyed without
+  their tick, and a build line naming the inputs that changed (`out\steps\inputs.json`); the
+  learned overlay keyed where the catalog reads it; the compile store and the route failure memo
+  keyed by the toolkit's code (`compiled.router_key`); planned-run game commands go through `fk
+  sim game` and wait while a play runs. From the pass in
+  `assessment-20261212\HIDDEN-FRICTION.md` (outside v5), whose larger item stays open: the
+  committed layout as an input the script passes (place, route, hands, tier read it now).
+- **5.9.1** (tag `v5.9.1`, 12-12; `docs\RELEASE-5.9.1.md`): the compile
   key names a unit's idle ports (SPEC U1), so a unit whose port the ask table owes nothing is no
   twin of one whose port is owed (ribbon-bus's cols/3). Open from the same analysis (hand-over
   note `hierarchy-in-script.md` in the side-session notes): a chain of `route_unit` calls keys a
