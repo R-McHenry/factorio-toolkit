@@ -216,7 +216,9 @@ def make(run, prompt="core-v1", sha="HEAD", host="computah-ct",
         raise SystemExit(f"new_run: --workers {workers}: only claude workers are built (there is no DeepSeek worker)")
     if workers and player != "claude":
         raise SystemExit("new_run: workers are Claude Code subagents: they need --player claude")
-    sha = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", sha], stdout=subprocess.PIPE,
+    # 5.5.2: the commit a tag names, not the tag object's own id
+    sha = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", f"{sha}^{{commit}}"],
+                         stdout=subprocess.PIPE,
                          check=True, text=True).stdout.strip()
     kernel_path = kernel_for(sha, kernel)
     src = os.path.join(run, ".kit")

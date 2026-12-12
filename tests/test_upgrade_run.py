@@ -68,6 +68,27 @@ class PolesTest(unittest.TestCase):
         # so floorplan has no bridge to lay; `_pole` still upgrades a run that has one
         self.assertEqual(opts["floorplan"], [])
 
+    def test_a_tag_names_its_commit(self):
+        """5.5.2: ``--sha vX`` records the commit the tag names, not the tag object's id."""
+        import json
+        import subprocess
+        import tempfile
+        root = os.path.join(os.path.dirname(__file__), "..")
+        tag = subprocess.run(["git", "-C", root, "describe", "--tags", "--abbrev=0"],
+                             capture_output=True, text=True, check=True).stdout.strip()
+        commit = subprocess.run(["git", "-C", root, "rev-parse", "--short", f"{tag}^{{commit}}"],
+                                capture_output=True, text=True, check=True).stdout.strip()
+        with tempfile.TemporaryDirectory() as run:
+            with open(os.path.join(run, "run.json"), "w", encoding="utf-8") as fh:
+                json.dump({"toolkit_sha": "old"}, fh)
+            plan = upgrade_run.upgrade(run, tag, dry=True, kernel=False)
+        self.assertEqual(plan[0].rsplit(" ", 1)[1], commit)
+
+    def test_a_floorplan_with_no_bridge_keeps_none(self):
+        """5.5.2: the template's floorplan lays no bridge, and an upgrade adds none."""
+        with open(TEMPLATE, encoding="utf-8") as fh:
+            self.assertIsNone(upgrade_run._pole(fh.read()))
+
     def test_a_named_pole_becomes_any(self):
         old = ("route           --only stale --effort normal\n"
                "cover power     --pole medium-electric-pole\n"

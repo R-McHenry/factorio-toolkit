@@ -193,9 +193,9 @@ def _pole(text):
         if words[:2] == ["cover", "power"]:
             new = re.sub(r"--pole\s+\S+", "--pole any", body) if "--pole" in body \
                 else f"{body.rstrip()} --pole any"
-        elif words[:1] == ["floorplan"]:
-            new = re.sub(r"--bridge-power(\s+\S+)?", "--bridge-power any", body) \
-                if "--bridge-power" in body else f"{body.rstrip()} --bridge-power any"
+        elif words[:1] == ["floorplan"] and "--bridge-power" in body:
+            # 5.5.2: only a floorplan that lays a bridge; one with none keeps none
+            new = re.sub(r"--bridge-power(\s+\S+)?", "--bridge-power any", body)
         else:
             continue
         if new.rstrip() != body.rstrip():
@@ -208,7 +208,9 @@ def upgrade(run, sha, dry=False, kernel=True):
     cfg_path = os.path.join(run, "run.json")
     with open(cfg_path, encoding="utf-8") as fh:
         cfg = json.load(fh)
-    sha = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", sha], stdout=subprocess.PIPE,
+    # 5.5.2: the commit a tag names, not the tag object's own id
+    sha = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", f"{sha}^{{commit}}"],
+                         stdout=subprocess.PIPE,
                          check=True, text=True).stdout.strip()
     old = cfg.get("toolkit_sha", "unknown")
     plan = [f"run {run}: toolkit {old} -> {sha}"]
@@ -269,7 +271,8 @@ def upgrade(run, sha, dry=False, kernel=True):
     kernel_path = kernel_for(sha, kernel)   # before anything moves: a stale kernel stops here
     if kernel_path:
         plan.append(f"  .toolkit/{os.path.basename(kernel_path)}: the router kernel this toolkit names")
-    plan.append(f"  run.json: toolkit_sha {sha}, host_toolkit /home/computah/factorio/fk-v5-{sha}")
+    plan.append(f"  run.json: toolkit_sha {sha}" + (f", host_toolkit /home/computah/factorio/fk-v5-{sha}"
+                                                     if cfg.get("host_toolkit") else ""))
     if dry:
         return plan
     src = os.path.join(run, f".kit-{sha}")
