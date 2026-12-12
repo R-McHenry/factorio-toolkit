@@ -31,7 +31,7 @@ net feed: src -> m.fe_in
 """
 
 ROWS = """ore   = MinerRow<n=4, resource=iron-ore> @(2, 2)
-smelt = SmelterRow<n=4, recipe=iron-plate> @(2, 14)
+smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(2, 14)
 coal  = Chest<requester, item=coal, rate=1/s> @(26, 14)
 box   = Chest<provider, limit=4> @(30, 24)
 net ore: ore -> smelt
@@ -96,8 +96,9 @@ class PresearchTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
                                      "place t = t origin 0,0 rot 0 size 60x60\n")
-        self.write("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "place --keep pinned\nroute --only stale\nfloorplan\n"
+        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                       "place --keep pinned\nroute --only stale --ug yellow\nfloorplan\n"
                                        "report_checks\nwrite_layout\n")
 
     def write(self, name, text):

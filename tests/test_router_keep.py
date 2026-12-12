@@ -22,8 +22,9 @@ from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
 
-SCRIPT = ("read_surface nauvis\nread_terrain none\nelaborate\nplace --keep pinned\n"
-          "route --only stale{route}\nfloorplan\n{cover}report_checks\nwrite_layout\n")
+SCRIPT = ("unread hand=fast-inserter pole=medium-electric-pole\n"
+          "read_surface nauvis\nread_terrain none\nelaborate\nplace --keep pinned\n"
+          "route --only stale{route} --ug yellow\nfloorplan\n{cover}report_checks\nwrite_layout\n")
 
 
 class _Game(unittest.TestCase):

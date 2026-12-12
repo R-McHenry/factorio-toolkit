@@ -31,13 +31,14 @@ def game(example="smelting", plot="26x26"):
 
 def offline(b, hand="any", find=None, write=True):
     """The default build's offline steps."""
+    b.unread(hand="fast-inserter", pole="medium-electric-pole")
     b.read_surface("nauvis")
     b.read_terrain()
     b.elaborate()
     b.size()
     b.place(keep="pinned")
-    b.route(only="stale", hand=hand)
-    b.hands("minimize")
+    b.route(only="stale", hand=hand, ug="yellow")
+    b.hands("minimize", allow="inserter,fast-inserter,bulk-inserter")
     b.tier("minimize", allow="yellow")
     b.cover_robots()
     b.cover_power(pole="any")
@@ -120,6 +121,10 @@ class DefaultBuild(unittest.TestCase):
                 except fkbmod.FkbError:
                     continue                     # a script of an older toolkit's steps
                 for c, ln in zip(cs, lines):
+                    if ln.cmd == "unread":       # its FAMILY=KIND words are the call's keywords
+                        self.assertEqual(script._unread_picks(c.args()),
+                                         script._unread_picks(ln.args))
+                        continue
                     self.assertEqual(fkbmod.opts(c.args()), fkbmod.opts(ln.args), (path, ln.text))
                 seen += len(lines)
         self.assertGreater(seen, 100)

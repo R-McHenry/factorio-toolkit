@@ -173,8 +173,9 @@ class AsAStep(_Case):
             fh.write("surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 30x20\n")
         fkb = os.path.join(d, "nauvis.build.fkb")
         with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("read_surface nauvis\nread_terrain none\nelaborate\nsize\nplace\n"
-                     "route --store none\nends\n")
+            fh.write("unread hand=fast-inserter pole=medium-electric-pole\n"
+                     "read_surface nauvis\nread_terrain none\nelaborate\nsize\nplace\n"
+                     "route --store none --ug yellow\nends\n")
         code, ctx = scriptmod.run_fkb(fkb, CAT, echo=lambda _s: None, resume=False)
         self.assertEqual(code, 0)
         got = ctx.ends_found["t"]

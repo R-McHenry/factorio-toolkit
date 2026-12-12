@@ -7,7 +7,7 @@
 # connected, 0 open, 0 unrouted`. Grow it: longer, more loads and taps (load=s11|s40), a net each.
 ore   = Chest<requester, item=iron-ore, rate=3/s>   @(1, 18)
 coal  = Chest<requester, item=coal, rate=1/s>       @(1, 21)
-smelt = SmelterRow<n=8, recipe=iron-plate>          @(4, 18)
+smelt = SmelterRow<n=8, recipe=iron-plate, fuel=coal>          @(4, 18)
 bus   = Bus<belts=4, length=54, item=iron-plate, load=s11, tap=n26|s33> @(0, 10)
 gears = AsmRow<n=1, recipe=iron-gear-wheel>         @(30, 1)
 gbox  = Chest<provider, limit=4>                    @(26, 2)

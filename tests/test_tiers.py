@@ -238,7 +238,7 @@ class PinnedTest(unittest.TestCase):
 SMELTER = """
 ore   = MinerRow<n=18, resource=iron-ore> @(30, 6, rot 2)
 coal  = MinerRow<n=2, resource=coal>      @(36, 6, rot 2)
-smelt = SmelterRow<n=26, recipe=iron-plate> @(4, 11)
+smelt = SmelterRow<n=26, recipe=iron-plate, fuel=coal> @(4, 11)
 c1 = Chest<provider> @(1, 24)
 c2 = Chest<provider> @(1, 26)
 c3 = Chest<provider> @(1, 28)

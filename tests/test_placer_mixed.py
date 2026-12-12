@@ -255,6 +255,7 @@ catalog  base
 place iron = iron origin 0,0 rot 0 size 60x40
 """
 SCRIPT = """\
+unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    t
 read_terrain    map
 elaborate

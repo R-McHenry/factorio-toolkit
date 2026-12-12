@@ -31,9 +31,12 @@ import sys
 from fkcore import script, steps
 from fkcore.catalog import Catalog
 
-STEPS = [("read_surface", ("nauvis",), {}), ("read_terrain", (), {}), ("elaborate", (), {}),
+STEPS = [("unread", (), {"hand": "fast-inserter", "pole": "medium-electric-pole"}),
+         ("read_surface", ("nauvis",), {}), ("read_terrain", (), {}), ("elaborate", (), {}),
          ("size", (), {}), ("asks", (), {}), ("place", (), {"keep": "pinned"}),
-         ("route", (), {"hand": "any"}), ("hands", ("minimize",), {}), ("judge", (), {}),
+         ("route", (), {"hand": "any", "ug": "yellow"}),
+         ("hands", ("minimize",), {"allow": "inserter,fast-inserter,bulk-inserter"}),
+         ("judge", (), {}),
          ("cover_power", (), {"pole": "any"}), ("floorplan", (), {}), ("checks", (), {}),
          ("write_layout", (), {})]
 
@@ -153,6 +156,7 @@ class OnlyTheDataPassedIn(unittest.TestCase):
             self.addCleanup(shutil.rmtree, d, True)
             with script.Build(d, cat=CAT, echo=lambda _l: None, force=steps.Force(),
                               resume=True) as b:
+                b.unread(hand="fast-inserter", pole="medium-electric-pole")
                 b.read_surface("nauvis")
                 b.read_terrain()
                 b.elaborate()
@@ -236,6 +240,7 @@ class TheScriptsChanges(unittest.TestCase):
     def build(self, between=None, added=None, own=True, **kw):
         said = []
         with script.Build(self.d, cat=CAT, echo=said.append, force=steps.Force(), **kw) as b:
+            b.unread(hand="fast-inserter", pole="medium-electric-pole")
             b.read_surface("nauvis")
             b.read_terrain()
             b.elaborate()
@@ -243,12 +248,12 @@ class TheScriptsChanges(unittest.TestCase):
                 b.add("smelting", added, name="more plates")
             b.size()
             b.place(keep="pinned")
-            b.route(only="stale", hand="any")
+            b.route(only="stale", hand="any", ug="yellow")
             if between:
                 lay = b.layouts["smelting"]
                 self.given = between(b, lay)
                 b.take(layouts={"smelting": self.given}, name="my hand", own=own)
-            b.hands("minimize")
+            b.hands("minimize", allow="inserter,fast-inserter,bulk-inserter")
             b.tier("minimize", allow="yellow")
             b.cover_power(pole="any")
             b.floorplan()
@@ -322,6 +327,7 @@ class TheScriptsChanges(unittest.TestCase):
         with script.Build(self.d, cat=CAT, echo=lambda _l: None, force=steps.Force()) as b:
             with self.assertRaises(fkbmod.FkbError):
                 b.add("smelting", "x = Chest<provider> @(1, 1)\n")      # before read_surface
+            b.unread(hand="fast-inserter", pole="medium-electric-pole")
             b.read_surface("nauvis")
             with self.assertRaises(fkbmod.FkbError):
                 b.add("nowhere", "x = Chest<provider> @(1, 1)\n")

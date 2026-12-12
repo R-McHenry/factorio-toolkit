@@ -21,12 +21,13 @@ catalog  base
 place iron = iron origin 0,0 rot 0 size 90x70
 """
 SCRIPT = """\
+unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    t
 read_terrain    map
 elaborate
 report_rates
 place
-route
+route --ug yellow
 cover power     --pole medium-electric-pole
 floorplan
 report_checks
@@ -37,7 +38,7 @@ stop_on         invariant
 # the smelters and the chest the plates go to: the plate route and the pole chain must go round
 IRON = """\
 ore   = MinerRow<n=4, resource=iron-ore>       @patch(iron-ore)
-smelt = SmelterRow<n=2, recipe=iron-plate>     @(20, 40)
+smelt = SmelterRow<n=2, recipe=iron-plate, fuel=coal>     @(20, 40)
 coal  = Chest<requester, item=coal, rate=0.1/s> @(12, 40)
 out   = Chest<provider>                        @(72, 46)
 net ore_:   ore -> smelt
@@ -120,7 +121,7 @@ class TerrainFlowTest(unittest.TestCase):
         # was laid; the committed route stood on it, and the paste put an underground on it
         script = os.path.join(self.dir, "t.build.fkb")
         with open(script, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(SCRIPT.replace("route\n", "route --only stale\n"))
+            fh.write(SCRIPT.replace("route --ug yellow\n", "route --only stale --ug yellow\n"))
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
         belts = sorted((e for k, e in ctx.layouts["iron"].entities.items()

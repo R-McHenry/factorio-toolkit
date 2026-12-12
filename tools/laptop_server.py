@@ -486,7 +486,7 @@ def check_cells():
     from fkcore.elaborate import elaborate
     from fkcore.sim import Sim
     cat = Catalog.load()
-    kinds = {"f": ("Machine<machine=stone-furnace, recipe=iron-plate>", 2, 2),
+    kinds = {"f": ("Machine<machine=stone-furnace, recipe=iron-plate, fuel=coal>", 2, 2),
              "p": ("Pump<fluid=water>", 1, 2),
              "a": ("Machine<machine=assembling-machine-2, recipe=iron-gear-wheel>", 3, 3),
              "c": ("Chest<provider>", 1, 1)}

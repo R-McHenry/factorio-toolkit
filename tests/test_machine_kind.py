@@ -55,8 +55,8 @@ class MachineTest(unittest.TestCase):
         m = flat.machines["f/m0"]
         self.assertEqual(m.recipe, "copper-plate")
         self.assertIn("solid-fuel", m.needs)
-        flat = flat_of("f = Machine<entity=stone-furnace, recipe=iron-plate>")
-        self.assertIn("coal", flat.machines["f/m0"].needs)       # the default fuel
+        flat = flat_of("f = Machine<entity=stone-furnace, recipe=iron-plate, fuel=coal>")
+        self.assertIn("coal", flat.machines["f/m0"].needs)       # the fuel named
         flat = flat_of("f = Machine<entity=electric-furnace, recipe=iron-plate, fuel=coal>")
         self.assertNotIn("coal", flat.machines["f/m0"].needs)    # an electric one burns nothing
 
@@ -147,7 +147,7 @@ class KindTest(unittest.TestCase):
     def test_a_kind_of_a_core_kind_and_of_a_row(self):
         flat = flat_of("kind Box = Chest<storage>\nb = Box<item=iron-plate>")
         self.assertEqual(flat.machines["b/c0"].prototype, "storage-chest")
-        flat = flat_of("kind Iron = SmelterRow<ore=iron-ore>\nr = Iron<n=auto 2..4>")
+        flat = flat_of("kind Iron = SmelterRow<ore=iron-ore, fuel=coal>\nr = Iron<n=auto 2..4>")
         self.assertEqual(len(flat.insts["r"].machines), 2)
 
     def test_a_kind_of_a_module(self):
@@ -246,8 +246,9 @@ class TiersTest(unittest.TestCase):
                                    "assembling-machine-3"))
         ch, _ = self.choice("f = Furnace<ore=iron-ore, machine=auto>")
         self.assertEqual(ch.menu, ("stone-furnace", "steel-furnace"))
-        for row in ("AsmRow<n=1, recipe=pipe", "CircuitStack<n=1", "SmelterRow<n=1, ore=iron-ore",
-                    "SmelterArray<n=2, ore=iron-ore"):
+        for row in ("AsmRow<n=1, recipe=pipe", "CircuitStack<n=1",
+                    "SmelterRow<n=1, ore=iron-ore, fuel=coal",
+                    "SmelterArray<n=2, ore=iron-ore, fuel=coal"):
             ch, _ = self.choice(f"r = {row}, machine=auto>")
             self.assertEqual(len(ch.menu), 3 if "Smelter" not in row else 2, row)
 

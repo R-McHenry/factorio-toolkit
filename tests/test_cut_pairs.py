@@ -174,11 +174,12 @@ class RouteAgain(unittest.TestCase):
         self.addCleanup(__import__("shutil").rmtree, d, True)
 
         def build(b, again=None):
+            b.unread(hand="fast-inserter", pole="medium-electric-pole")
             b.read_surface("nauvis")
             b.read_terrain()
             b.elaborate()
             b.place(keep="pinned")
-            b.route(only="stale", again=again)
+            b.route(only="stale", again=again, ug="yellow")
             b.write_layout()
         code, ctx = script.run(build, d, cat=CAT, echo=lambda _l: None, force=steps.Force())
         self.assertEqual(code, 0)

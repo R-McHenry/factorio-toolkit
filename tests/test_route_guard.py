@@ -237,7 +237,7 @@ class FeedGuardTest(GuardCase):
         _f, r, rep = self.route("""
             m1    = MinerRow<n=1, resource=iron-ore>    @(0, 0)
             m2    = MinerRow<n=1, resource=iron-ore>    @(0, 8)
-            smelt = SmelterRow<n=1, recipe=iron-plate>  @(14, 6)
+            smelt = SmelterRow<n=1, recipe=iron-plate, fuel=coal>  @(14, 6)
             wall  = Literal @(0, 0)
             net ore: m1, m2 -> smelt
         """, wall(("iron-chest", 21, 13, "", ""), ("transport-belt", 5, 7, "S", "")),

@@ -21,13 +21,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EX = os.path.join(ROOT, "agent", "docs", "examples")
 
 #: the build the step functions are driven through below, as a script (what scriptmod.run_fkb runs)
-SCRIPT = """read_surface    nauvis
+SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
+read_surface    nauvis
 read_terrain    none
 elaborate
 size
 place           --keep pinned
 route           --hand inserter --store none
-hands           minimize --hand 1 --bulk-hand 1
+hands           minimize --allow inserter,fast-inserter,bulk-inserter --hand 1 --bulk-hand 1
 tier            minimize --allow yellow
 cover robots
 cover power     --pole medium-electric-pole
@@ -77,6 +78,7 @@ def by_steps(d, write=True):
         got["route"][factory] = r
         layouts[factory] = r.layout
     got["hands"] = laid = steps.hands(layouts, flats, CAT, hand=1, bulk_hand=1,
+                                      allow=["inserter", "fast-inserter", "bulk-inserter"],
                                       route_hand="inserter")
     got["tier"] = laid = steps.tier(laid.layouts, flats, CAT, allow=["yellow"])
     got["cover_robots"] = laid = steps.cover_robots(laid.layouts, flats, CAT, surface=sf)
@@ -146,7 +148,8 @@ class StepsAreFunctions(unittest.TestCase):
         flats = got["place"].flats
         text = {f: fkp.dumps(lay) for f, lay in routed.items()}
         held = dict(routed)
-        a = steps.hands(routed, flats, CAT, mode="maximize", route_hand="any")
+        a = steps.hands(routed, flats, CAT, mode="maximize", route_hand="any",
+                        allow=["inserter", "fast-inserter", "bulk-inserter"])
         b = steps.cover_power(routed, flats, CAT)
         self.assertEqual(routed, held)                        # the dict
         self.assertEqual({f: fkp.dumps(lay) for f, lay in routed.items()}, text)   # its layouts
@@ -440,6 +443,7 @@ class AskTable(_Asks):
             read.append(table)
             return real_report(r_, factory, table, cat)
         with script.Build(d, cat=CAT, echo=lambda _l: None, force=steps.Force()) as b:
+            b.unread(hand="fast-inserter", pole="medium-electric-pole")
             b.read_surface("nauvis")
             b.read_terrain()
             b.elaborate()
@@ -451,7 +455,7 @@ class AskTable(_Asks):
             t.rows[k] = dataclasses.replace(row, rate=round(row.rate * 3, 3), stated=True)
             b.place(keep="pinned")
             with mock.patch.object(steps, "route", side_effect=spy):
-                b.route(hand="inserter", store="none")
+                b.route(hand="inserter", store="none", ug="yellow")
             with mock.patch.object(routedmod, "report", side_effect=spy_report):
                 b.report_rates()
         self.assertTrue(seen)

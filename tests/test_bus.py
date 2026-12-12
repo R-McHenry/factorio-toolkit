@@ -28,7 +28,7 @@ PLATE = "iron-plate"
 LOADED = """
 ore   = Chest<requester, item=iron-ore, rate=2/s>   @(2, 30)
 coal  = Chest<requester, item=coal, rate=1/s>       @(2, 34)
-smelt = SmelterRow<n=4, recipe=iron-plate>          @(6, 28)
+smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal>          @(6, 28)
 bus   = Bus<belts=4, length=40, item=iron-plate, load=s4, tap=n20|s30> @(0, 14)
 gears = AsmRow<n=2, recipe=iron-gear-wheel>         @(14, 2)
 gbox  = Chest<provider, limit=4>                    @(26, 4)
@@ -515,7 +515,7 @@ class RoutedTest(unittest.TestCase):
     ONE_LANE = """
         ore   = MinerRow<n=18, resource=iron-ore>          @(34, 36, rot 2)
         coal  = Chest<requester, item=coal, rate=1/s>      @(1, 18)
-        smelt = SmelterRow<n=26, recipe=iron-plate>        @(4, 18)
+        smelt = SmelterRow<n=26, recipe=iron-plate, fuel=coal>        @(4, 18)
         bus   = Bus<belts=4, length=60, item=iron-plate, load=s2, tap=n28> @(0, 8)
         gears = AsmRow<n=5, recipe=iron-gear-wheel>        @(30, 0)
         gbox  = Chest<provider, limit=4>                   @(26, 1)

@@ -1,9 +1,9 @@
 # The red-green core of spm10's spine: spm10's machine counts and supply, no blue, no oil, no mall.
 # Hand calc (tests/test_rates.py): red and green both run at full speed, 30/min each.
 iron_mine    = MinerRow<n=10, resource=iron-ore>
-iron_smelt   = SmelterRow<n=16, recipe=iron-plate>
+iron_smelt   = SmelterRow<n=16, recipe=iron-plate, fuel=coal>
 copper_mine  = MinerRow<n=4, resource=copper-ore>
-copper_smelt = SmelterRow<n=6, recipe=copper-plate>
+copper_smelt = SmelterRow<n=6, recipe=copper-plate, fuel=coal>
 coal_iron    = MinerRow<n=2, resource=coal>
 coal_copper  = MinerRow<n=1, resource=coal>
 

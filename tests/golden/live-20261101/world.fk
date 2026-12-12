@@ -69,12 +69,12 @@ u0 = Literal<file="captured/u0.json"> @(1694, 1400)   # lab-built uranium trigge
 # burner fields (the kit's 10 burner drills). Fuel by ONE coal belt from the coal row, not a
 # requester per field (Rory: belts over requesters); cl_cl gives the coal row its first fuel.
 fe_dr  = MinerRow<n=4, resource=iron-ore, drill=burner-mining-drill, fuel=coal, inserter=inserter> @(1024, 1105)
-fe_sm  = SmelterRow<n=4, recipe=iron-plate, inserter=inserter>      @(1024, 1088)
+fe_sm  = SmelterRow<n=4, recipe=iron-plate, inserter=inserter, fuel=coal>      @(1024, 1088)
 net fe_ore:  fe_dr -> fe_sm
 net fe_pl:   fe_sm -> hub.fe2_in    # S2 (~1029k): st_sm -> fe_pl4 (steel 3.3/min made vs 9.9 used; 2 of 4 burner drills dry); H2b: fe_box -> the hub;  # J1: + the steel row; H0 (~225k): the mall moved to fe_pl4 (electric); burner iron to the network
 
 cu_dr  = MinerRow<n=3, resource=copper-ore, drill=burner-mining-drill, fuel=coal, inserter=inserter> @(1052, 1085)
-cu_sm  = SmelterRow<n=2, recipe=copper-plate, inserter=inserter>    @(1054, 1074)
+cu_sm  = SmelterRow<n=2, recipe=copper-plate, inserter=inserter, fuel=coal>    @(1054, 1074)
 net cu_ore:  cu_dr -> cu_sm
 net cu_pl:   cu_sm -> hub.cu2_in    # H2a: cu_box -> the hub;  # I: the makers moved to cu_pl4 (electric)
 
@@ -141,7 +141,7 @@ sci = Sci0 @(984, 1058)
 # E: electric iron on the field's south half (the old run's D5 spot), its own row into Sci0
 # (a new consumer gets its own row). Drills from the mall's am, furnaces from the kit/boot.
 fe_el  = MinerRow<n=12, resource=iron-ore>                          @(1024, 1117)   # ~4290k Rory: reposition the starter drills onto the ore left: the south band x24..42, y118..123 (was @1012,1114, all dry)
-fe_sm4 = SmelterRow<n=16, recipe=iron-plate, inserter=inserter, machine=steel-furnace> @(1012, 1124)   # I5 (~2112k): steel furnaces, the ore belt backed up. I2 (~885k): 12 -> 16 for fe_el2   # 1122: a drill had no pole spot
+fe_sm4 = SmelterRow<n=16, recipe=iron-plate, inserter=inserter, machine=steel-furnace, fuel=coal> @(1012, 1124)   # I5 (~2112k): steel furnaces, the ore belt backed up. I2 (~885k): 12 -> 16 for fe_el2   # 1122: a drill had no pole spot
 # I2 (~885k): a 2nd electric iron row on the field's rich east (x34..45, y99..105, ~75k): 4
 # drills (~120 ore/min) into fe_sm4, grown 12 -> 16 east along its coal belt (a new row's coal
 # couldn't branch, and x48..59 sat on the coal + copper-ore belts). Iron was 239 made / 227 used.
@@ -181,14 +181,14 @@ net grn_s: grn.gr_out -> labs.gr_in, lab3   # K: green to Lab2
 # mall's copper until cu_pl4 stands, and the splitters need the mall's circuits): electric copper (the burners give ~45/min to three makers): 8 drills on the patch's
 # west half, 12 furnaces south of it, its own belt north to the mall, Sci0 and Grn0.
 cu_el  = MinerRow<n=8, resource=copper-ore>                          @(1048, 1091)
-cu_sm4 = SmelterRow<n=10, recipe=copper-plate, inserter=inserter>    @(1048, 1108)
+cu_sm4 = SmelterRow<n=10, recipe=copper-plate, inserter=inserter, fuel=coal>    @(1048, 1108)
 net cu_ore4: cu_el -> cu_sm4
 net cu_pl4:  cu_sm4 -> mall.cu_in, sci.cu_in, grn.cu_in, hub.cu_in, int.cu_in, blue.cu_in, bat, cb4, cb5   # ~655k H2b: the rest to the hub
 # stone (nothing mines it; furnaces need it): two electric drills into a box, for a furnace maker
 st_el  = MinerRow<n=2, resource=stone>   @(1044, 1055)
 # BR1 (~2220k): nothing put bricks in the network (bk feeds MilH's walls only), so the mall
 # could not make steel furnaces. A brick row by the hub, out to a provider in the hub zone.
-br_sm  = SmelterRow<n=6, recipe=stone-brick, inserter=inserter>   @(1050, 1006)
+br_sm  = SmelterRow<n=6, recipe=stone-brick, inserter=inserter, fuel=coal>   @(1050, 1006)
 brx    = Chest<provider, limit=4>                                 @(1040, 1000)
 net brko: br_sm -> brx
 brq    = Chest<requester, item=coal, request=50>                  @(1040, 1003)   # hub zone; adding br_sm to the coal net re-laid it whole (176 belts, by the boilers): J1's lesson
@@ -202,7 +202,7 @@ net st_out: st_el, st_el2, st_el3 -> hub.st_in, mil.st_in, br_sm   # H2a: st_box
 
 # J1 (~293k): steel off the burner iron (fe_pl, ~60/min: 4 furnaces), north of fe_sm in free
 # ground (map 18..26, 77..80), into a box for the network (poles, Mil's piercing rounds later).
-st_sm  = SmelterRow<n=7, recipe=steel-plate, inserter=inserter>   @(1015, 1074)   # S3 (~1101k): 4 -> 7: blue's 2nd engine maker sat short of steel (blue 3.8/min, labs missing packs)
+st_sm  = SmelterRow<n=7, recipe=steel-plate, inserter=inserter, fuel=coal>   @(1015, 1074)   # S3 (~1101k): 4 -> 7: blue's 2nd engine maker sat short of steel (blue 3.8/min, labs missing packs)
 net stl_out: st_sm -> hub.sl_in, mil.sl_in, blue.sl_in, en3, frm   # H2a: st_bx -> the hub
 
 # K (~330k): military science by the hub's rule (requesters in one module, the rest by belt):

@@ -44,8 +44,9 @@ class RekindTest(unittest.TestCase):
         self.dir = tempfile.mkdtemp(prefix="fkrekind-")
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("nauvis.surface", "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 40x12\n")
-        self.write("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "place --keep pinned\nroute --only stale\nfloorplan\n"
+        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                       "place --keep pinned\nroute --only stale --ug yellow\nfloorplan\n"
                                        "report_checks\nwrite_layout\n")
         self.write("lit.json", json.dumps({"entities": GEAR, "ports": {
             "in": {"carrier": 0, "side": "w"}, "out": {"carrier": 4, "side": "e"}}}))

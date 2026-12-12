@@ -28,12 +28,13 @@ catalog  base
 place base = base origin 100,50 rot 0 size 48x26
 """
 SCRIPT = """\
+unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    t
 read_terrain    map
 elaborate
 report_rates
 place
-route
+route --ug yellow
 floorplan
 report_checks
 write_layout

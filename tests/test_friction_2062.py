@@ -52,8 +52,9 @@ class FrictionTest(unittest.TestCase):
         self.write("t.fk", MALL)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
                                      "place t = t origin 0,0 rot 0 size 50x50\n")
-        self.write("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "place --keep pinned\nroute --only stale\nfloorplan\n"
+        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                       "place --keep pinned\nroute --only stale --ug yellow\nfloorplan\n"
                                        "report_checks\nwrite_layout\n")
 
     def write(self, name, text):
@@ -86,13 +87,13 @@ class FrictionTest(unittest.TestCase):
         self.build()
         route_txt, _ = self.build()
         self.assertIn("kept      m/fe:", route_txt)
-        route_txt, _ = self.build(["route --again m/fe"])
+        route_txt, _ = self.build(["route --again m/fe --ug yellow"])
         self.assertIn("stale     m/fe: routed again: asked (--again / fk build --reroute)",
                       route_txt)
         self.assertIn("routed    m/fe:", route_txt)
         self.assertIn("kept      feed:", route_txt)
         # an instance's path: every net inside it; a name that matches nothing is said
-        route_txt, _ = self.build(["route --again m,nope"])
+        route_txt, _ = self.build(["route --again m,nope --ug yellow"])
         self.assertIn("routed    m/fe:", route_txt)
         self.assertIn("routed    m/g:", route_txt)
         self.assertIn("kept      feed:", route_txt)

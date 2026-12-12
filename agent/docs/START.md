@@ -117,19 +117,20 @@ step to `game\out\build.log`; it reads no game and pastes nothing (`fk apply` pa
 log, as the steps land (the right-hand part of each line is cut to the width here):
 
 ```
-[ 1/16] read_surface    nauvis                       surface nauvis: force player, terrain none, catalog base, notify nearb
-[ 3/16] elaborate                                    gears: 3 instances, 4 machines, 2 nets (0 sushi), 0 check lines
-[ 4/16] size                                         no n=auto rows: every count is as written
-[ 5/16] report_rates                                 rates gears (nominal: recipes and rate= only; belt and inserter limits are in the routed section)  (1 check lines)
-[ 6/16] asks                                         gears: 6 ends on 2 nets; 0 owed connection only
-[ 7/16] place           --keep pinned                gears: 3 instances placed by their hints, 20 entities, 12x13; 3 new
-[ 8/16] route           --only stale --retry-failed changed --failed keep --effort normal --hand any gears: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed,
-[ 9/16] hands           minimize                     gears: hand minimize (allowed: inserter, fast-inserter, bulk-inserter)
-[10/16] tier            minimize --allow yellow      gears: tier minimize (allowed: yellow): 20 belts, undergrounds and spl
-[11/16] judge                                        gears: verdict: complete (2 nets: every net connected, nothing leaking
-[12/16] cover robots                                 gears: cover robots robots: 1 roboports; 2/2 logistic chests inside a
-[13/16] cover power     --pole any                   gears: cover power power pole=medium-electric-pole: 3 poles (0 bridgin
-[15/16] report_checks                                gears: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 34 entities,
+[ 1/17] unread          hand=fast-inserter pole=medium-electric-pole unread hand=fast-inserter, pole=medium-electric-pole: not used (the
+[ 2/17] read_surface    nauvis                       surface nauvis: force player, terrain none, catalog base, notify nearb
+[ 4/17] elaborate                                    gears: 3 instances, 4 machines, 2 nets (0 sushi), 0 check lines
+[ 5/17] size                                         no n=auto rows: every count is as written
+[ 6/17] report_rates                                 rates gears (nominal: recipes and rate= only; belt and inserter limits are in the routed section)  (1 check lines)
+[ 7/17] asks                                         gears: 6 ends on 2 nets; 0 owed connection only
+[ 8/17] place           --keep pinned                gears: 3 instances placed by their hints, 20 entities, 12x13; 3 new
+[ 9/17] route           --only stale --retry-failed changed --failed keep --effort normal --hand any --ug yellow gears: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed,
+[10/17] hands           minimize --allow inserter,fast-inserter,bulk-inserter gears: hand minimize (allowed: inserter, fast-inserter, bulk-inserter)
+[11/17] tier            minimize --allow yellow      gears: tier minimize (allowed: yellow): 20 belts, undergrounds and spl
+[12/17] judge                                        gears: verdict: complete (2 nets: every net connected, nothing leaking
+[13/17] cover robots                                 gears: cover robots robots: 1 roboports; 2/2 logistic chests inside a
+[14/17] cover power     --pole any                   gears: cover power power pole=medium-electric-pole: 3 poles (0 bridgin
+[16/17] report_checks                                gears: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 34 entities,
 ```
 
 Each step writes `game\out\<step>.txt` with its whole report. The ones to read:
@@ -161,8 +162,13 @@ A short net gets a line with its reason, and the verdict counts it as `design-bo
 itself caps it: a supply too small for what is asked), `limited by setting` (a setting of the
 build script capped it) or `unresolved` (anything else: a hand, a belt or a route to raise).
 The belts are the build script's `tier` line: `tier minimize --allow yellow` in the template,
-`--allow yellow,red` once you make red belts. The list has no default; a `tier` line without it
-stops the build and names the tiers.
+`--allow yellow,red` once you make red belts. The hands are its `hands` line: `hands minimize
+--allow inserter,fast-inserter,bulk-inserter` in the template. Neither list has a default; a
+line without one stops the build and names the options. So does `route --ug any` with no `tier`
+line to follow (the template says `--ug yellow`), a burner with no `fuel=` where several fuels
+fit (`SmelterRow<n=8, recipe=iron-plate, fuel=coal>`), and `any` (a hand, a pole) with no stock
+read: the run reads it before its first build, and the template's first line, `unread
+hand=fast-inserter pole=medium-electric-pole`, says what `any` takes without one.
 
 `out\report_checks.txt`, the connections and the checks:
 

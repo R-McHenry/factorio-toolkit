@@ -21,7 +21,7 @@ CAT = Catalog.load()
 TWO_BELTS = """
 ore    = Chest<requester, item=iron-ore, rate=2.5/s>   @(2, 2)
 coal   = Chest<requester, item=coal, rate=1/s>         @(2, 10)
-smelt  = SmelterRow<n=8, recipe=iron-plate>            @(8, 2)
+smelt  = SmelterRow<n=8, recipe=iron-plate, fuel=coal>            @(8, 2)
 plates = Chest<provider, limit=4>                      @(8, 20)
 net ore_:   ore -> smelt
 net fuel:   coal -> smelt
@@ -34,7 +34,7 @@ ONE_BELT = TWO_BELTS + "lanes ore_ | fuel\n"
 TWO_ROWS = """
 ore   = MinerRow<n=2, resource=iron-ore> @(0, 2)
 coal  = MinerRow<n=2, resource=coal>     @(0, 12)
-smelt = SmelterRow<n=4, recipe=iron-plate> @(10, 2)
+smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(10, 2)
 net ore_: ore -> smelt
 net fuel: coal -> smelt
 """
@@ -52,7 +52,7 @@ net greenpacks: green -> labs
 SELF_PAIRED = """
 ore   = MinerRow<n=2, resource=iron-ore> @(0, 0)
 coal  = MinerRow<n=2, resource=coal>     @(0, 12)
-smelt = SmelterArray<n=4, recipe=iron-plate> @(8, 4)
+smelt = SmelterArray<n=4, recipe=iron-plate, fuel=coal> @(8, 4)
 net ore_: ore -> smelt
 net fuel: coal -> smelt
 """

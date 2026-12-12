@@ -45,9 +45,10 @@ def routed(src, plot, files=("cells.fk",)):
         for name, text in (("t.fk", src),
                            ("nauvis.surface", f"surface nauvis\nterrain none\n"
                                               f"place t = t origin 0,0 rot 0 size {plot}\n"),
-                           ("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\n"
+                           ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                                "read_surface nauvis\nread_terrain none\n"
                                                 "elaborate\nplace --keep pinned\n"
-                                                "route --only stale\n")):
+                                                "route --only stale --ug yellow\n")):
             with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
         code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)

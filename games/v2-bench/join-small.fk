@@ -5,7 +5,7 @@
 module IronWorks {
   ore   = MinerRow<n=3, resource=iron-ore>   @(9, 8, rot 2)
   coal  = MinerRow<n=1, resource=coal>       @(15, 5, rot 2)
-  smelt = SmelterRow<n=4, recipe=iron-plate> @(4, 12)
+  smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(4, 12)
   net ore_: ore -> smelt
   net fuel: coal -> smelt
 }

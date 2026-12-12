@@ -94,7 +94,7 @@ class JudgedPumpTest(unittest.TestCase):
     def judged(self, x):
         from fkcore import steps
         f = lang.parse("src = InfinityPipe<fluid=water, rate=10/s> @(0, 0)\n"
-                       f"boil = Boiler @({x}, 0)\nnet w: src -> boil\n", "t.fk")
+                       f"boil = Boiler<fuel=coal> @({x}, 0)\nnet w: src -> boil\n", "t.fk")
         flat = elaborate(f, dict(f.modules), CAT, "t")
         lay, _notes = expand.expand_factory(flat, CAT)
         r = steps.route(flat, lay, CAT, bounds=(-2, -6, x + 5, 5))

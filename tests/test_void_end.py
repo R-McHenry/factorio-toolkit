@@ -74,7 +74,8 @@ class VoidBuildTest(unittest.TestCase):
                                      {}), os.path.join(self.dir, "map.terrain.json"))
         files = {"t.surface": "surface  vulcanus\nmode     play\nterrain  map\ncatalog  base\n"
                               "place dump = dump origin 0,0 rot 0 size 40x30\n",
-                 "t.build.fkb": "read_surface t\nread_terrain map\nelaborate\nplace\nroute\n"
+                 "t.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                "read_surface t\nread_terrain map\nelaborate\nplace\nroute --ug yellow\n"
                                 "cover power --pole medium-electric-pole\nfloorplan\n"
                                 "report_checks\nwrite_layout\n"}
         for name, text in files.items():

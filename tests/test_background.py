@@ -113,7 +113,7 @@ class StopTest(unittest.TestCase):
         w = StopAt(root, step="place")
         code, ctx = build(fkb, w, fresh=True)
         self.assertEqual(code, scriptmod.STOPPED)
-        self.assertIn("stopped on request at line 10 (route): before route", w.said[-2])
+        self.assertIn("stopped on request at line 11 (route): before route", w.said[-2])
         self.assertTrue(w.said[-1].startswith("verdict: none (the build stopped at route"))
         self.assertIn("] place ", ctx.log[-1])                  # place ran, route did not
         self.assertIn("not run: the build stopped on request", read(root, "route.txt"))
@@ -127,7 +127,7 @@ class StopTest(unittest.TestCase):
         w = StopAt(root, net=11)            # boot's three nets say eight lines (two passes)
         code, ctx = build(fkb, w)
         self.assertEqual(code, scriptmod.STOPPED)
-        self.assertIn("stopped on request at line 10 (route): between nets (main: route:",
+        self.assertIn("stopped on request at line 11 (route): between nets (main: route:",
                       w.said[-2])
         self.assertEqual(background.state(root)["nets"], 11)
         # the nets routed before the stop keep their files; the layout was not written
@@ -211,7 +211,7 @@ class ProcessTest(unittest.TestCase):
         self.assertIn("fk build: done, exit 0", said)
         log = read(root, background.LOG)
         self.assertIn("== fk build nauvis.build.fkb --fresh", log)
-        self.assertIn("[17/17] stop_on", log)
+        self.assertIn("[18/18] stop_on", log)
         self.assertIn("main: route:", log)                      # the nets, in the log too
         st = background.state(root)
         self.assertNotEqual(st["pid"], os.getpid())

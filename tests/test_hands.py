@@ -28,12 +28,13 @@ catalog  base
 place gear = main origin 0,0 rot 0 size 40x30
 """
 SCRIPT = """\
+unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    small
 read_terrain    none
 elaborate
 place           --keep pinned
-route           --only stale --effort normal --hand any
-hands {mode}
+route           --only stale --effort normal --hand any --ug yellow
+hands           --allow inserter,fast-inserter,bulk-inserter {mode}
 report_checks
 write_layout
 """
@@ -49,7 +50,7 @@ net gear_:   gears -> box
 SMELT = """\
 iore   = Chest<requester, item=iron-ore, rate=0.6/s> @(0, 4)
 icoal  = Chest<requester, item=coal, rate=0.1/s>    @(0, 10)
-smelt  = SmelterRow<n=2, recipe=iron-plate{extra}>   @(4, 0)
+smelt  = SmelterRow<n=2, recipe=iron-plate{extra}, fuel=coal>   @(4, 0)
 ibox   = Chest<provider>                            @(0, 16)
 net iore_:   iore -> smelt
 net ifuel:   icoal -> smelt
@@ -386,7 +387,8 @@ class SingleMachineTest(unittest.TestCase):
         flat = elaborate(f, dict(f.modules), CAT, "t")
         lay, _notes = expand.expand_factory(flat, CAT)
         r = steps.route(flat, lay, CAT)
-        got = steps.hands({"t": r.layout}, {"t": flat}, CAT, mode="minimize")
+        got = steps.hands({"t": r.layout}, {"t": flat}, CAT, mode="minimize",
+                          allow=["inserter", "fast-inserter", "bulk-inserter"])
         lay = got.layouts["t"]
         g = steps.lane_graph(lay, CAT).graph
         own = {k for k, e in lay.entities.items() if e.owner == "gm"}

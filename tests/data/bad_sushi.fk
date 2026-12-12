@@ -3,8 +3,8 @@
 # output into one chest is quiet too.
 iron_mine = MinerRow<n=4, resource=iron-ore>
 coal      = MinerRow<n=1, resource=coal>
-smelt_a   = SmelterRow<n=2, recipe=iron-plate>
-smelt_b   = SmelterRow<n=2, recipe=iron-plate>
+smelt_a   = SmelterRow<n=2, recipe=iron-plate, fuel=coal>
+smelt_b   = SmelterRow<n=2, recipe=iron-plate, fuel=coal>
 gears     = AsmRow<n=1, recipe=iron-gear-wheel>
 belts     = AsmRow<n=1, recipe=transport-belt>
 pipes     = AsmRow<n=1, recipe=pipe>

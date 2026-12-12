@@ -38,7 +38,7 @@ net o: ore -> box
 """
 WITH_SMELTER = """
 ore = MinerRow<n={n}, resource=iron-ore> @patch(iron-ore)
-smelt = SmelterRow<n=2, recipe=iron-plate> @(30, 30)
+smelt = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(30, 30)
 box = Chest<provider> @(55, 55)
 net ore_: ore -> smelt
 net plates: smelt -> box

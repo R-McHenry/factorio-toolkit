@@ -284,7 +284,8 @@ class StageTest(unittest.TestCase):
         self.assertIn("Rory's fifth furnace", self.git("log", "-1", "--format=%B", "main"))
         text = self.plan.show(self.plan.stages()[0].commit, "iron.fk").decode()
         self.assertIn("<<<<<<< what is built\nsmelt = SmelterRow<n=5", text)
-        self.assertIn("SmelterRow<n=8, recipe=iron-plate> @(8, 11)\n>>>>>>> stage 1\n", text)
+        self.assertIn("SmelterRow<n=8, recipe=iron-plate, fuel=coal> @(8, 11)\n>>>>>>> stage 1\n",
+                      text)
         out = self.fk("list")
         self.assertIn("more smelting: CONFLICT in iron.fk; no rates", out)
         self.assertNotIn("unsaved edits", out)              # a stale folder has none of its own

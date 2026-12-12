@@ -18,7 +18,7 @@ def factory(n, drills=30, extra="", sinks=7):
     return f"""
 ore   = MinerRow<n={drills}, resource=iron-ore> @({2 + drills * 3 // 2}, 7, rot 2)
 coal  = MinerRow<n=4, resource=coal>          @(61, 6, rot 2)
-smelt = SmelterArray<n={n}, recipe=iron-plate{extra}> @(4, 14)
+smelt = SmelterArray<n={n}, recipe=iron-plate{extra}, fuel=coal> @(4, 14)
 {boxes}net ore_:   ore -> smelt
 net fuel:   coal -> smelt
 net plates: smelt -> {', '.join(f'box{i}' for i in range(sinks))}
@@ -80,7 +80,7 @@ class GeometryTest(unittest.TestCase):
     def test_steel_furnaces_take_12_a_column(self):
         f = lang.parse("o = MinerRow<n=1, resource=iron-ore> @(0, 0)\n"
                        "c = MinerRow<n=1, resource=coal> @(10, 0)\n"
-                       "s = SmelterArray<n=30, recipe=iron-plate, machine=steel-furnace> @(0, 10)\n"
+                       "s = SmelterArray<n=30, recipe=iron-plate, machine=steel-furnace, fuel=coal> @(0, 10)\n"
                        "net a: o -> s\nnet b: c -> s\n", "t.fk")
         flat = elaborate(f, {}, CAT, "t")
         frag, binding = expand.fragment_of(flat, "s", CAT)
@@ -92,7 +92,7 @@ class GeometryTest(unittest.TestCase):
         def elab(params, nets="net a: o -> s\nnet b: c -> s\n"):
             f = lang.parse("o = MinerRow<n=1, resource=iron-ore> @(0, 0)\n"
                            "c = MinerRow<n=1, resource=coal> @(10, 0)\n"
-                           f"s = SmelterArray<{params}> @(0, 10)\n" + nets, "t.fk")
+                           f"s = SmelterArray<{params}, fuel=coal> @(0, 10)\n" + nets, "t.fk")
             return elaborate(f, {}, CAT, "t")
         for params, msg in (("n=4, recipe=iron-plate, machine=electric-furnace", "2x2 burners"),
                             ("n=2, recipe=iron-plate, units=3", "more units than")):

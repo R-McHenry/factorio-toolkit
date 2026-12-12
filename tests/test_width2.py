@@ -106,8 +106,9 @@ class RebuildTest(unittest.TestCase):
                 fh.write("surface  lab\nmode     lab\nterrain  none\ncatalog  base\n"
                          "place line = line origin 780,452 rot 0 size 90x60\n")
             with open(os.path.join(d, "lab.build.fkb"), "w", encoding="utf-8") as fh:
-                fh.write("read_surface lab\nread_terrain none\nelaborate\nsize\n"
-                         "place --keep pinned\nroute --only stale --effort normal\n"
+                fh.write("unread hand=fast-inserter pole=medium-electric-pole\n"
+                         "read_surface lab\nread_terrain none\nelaborate\nsize\n"
+                         "place --keep pinned\nroute --only stale --effort normal --ug yellow\n"
                          "cover power --pole medium-electric-pole\nfloorplan\n"
                          "report_checks\nwrite_layout\n")
             script = os.path.join(d, "lab.build.fkb")
@@ -177,7 +178,7 @@ class SyntaxAndChecksTest(unittest.TestCase):
             flat_of("""
                 a = Chest<requester, item=iron-ore, rate=2/s> @(2, 2)
                 b = Chest<requester, item=coal, rate=2/s> @(2, 6)
-                s = SmelterRow<n=2, recipe=iron-plate> @(8, 2)
+                s = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(8, 2)
                 net o width 2: a -> s
                 net f: b -> s
                 lanes o | f

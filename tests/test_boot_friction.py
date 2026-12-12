@@ -73,8 +73,9 @@ class NoMakerBomTest(unittest.TestCase):
                     "net fe: src -> gear\nnet g: gear -> dst\n",
             "nauvis.surface": "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 34x10\n",
             "stock.json": json.dumps({"transport-belt": 100, "fast-inserter": 1}),
-            "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                "place --keep pinned\nroute --only stale\nfloorplan\n"
+            "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                "place --keep pinned\nroute --only stale --ug yellow\nfloorplan\n"
                                 "report_bom --stock stock.json\nwrite_layout\n"}
         for name, text in files.items():
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -108,8 +109,9 @@ class FreshBuildTest(unittest.TestCase):
                     "dst  = Chest<provider>                  @(20, 3)\n"
                     "net p: mine -> dst\n",
             "nauvis.surface": "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 30x12\n",
-            "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                "place --keep pinned\nroute --only stale\nfloorplan\n"
+            "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                "place --keep pinned\nroute --only stale --ug yellow\nfloorplan\n"
                                 "report_checks\nwrite_layout\n"}
         for name, text in files.items():
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:

@@ -3,7 +3,7 @@ size 103x131
 inst coal Chest item=coal rate=0.25 requester=true origin 70,56 rot 0 sig 61565a40ca
 inst ore MinerRow n=6 resource=iron-ore origin 13,13 rot 0 sig d2c25e19b7
 inst out Chest provider=true origin 102,130 rot 0 sig c724e6c441
-inst smelt SmelterRow n=10 recipe=iron-plate origin 75,60 rot 0 sig 255f66c36d
+inst smelt SmelterRow fuel=coal n=10 recipe=iron-plate origin 75,60 rot 0 sig 255f66c36d
 cover power power pole=medium-electric-pole
 e coal/c0 requester-chest 70,56 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"coal","quality":"normal"}],"index":1}]}}' item=coal rate=0.25 role=requester
 e ore/m0 electric-mining-drill 14,14 S resource=iron-ore

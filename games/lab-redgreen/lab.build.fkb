@@ -1,5 +1,6 @@
 # the default flow (CORE-V1.md §7); keep it or tweak it. One contained tool per line; each reads
 # what the steps before it left and writes out/<step>.txt, and a layout step out/<step>/*.fkp.
+unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    lab                       # surface file: factories, plots, claims, mode, policy
 read_terrain    none                      # the lab surface: no ore, water or cliffs
 run_models      --stale                   # model scripts: derive and pin parameters
@@ -7,7 +8,7 @@ elaborate                                 # templates -> logical netlist + its c
 size                                      # n=auto rows: the fewest machines for the targets, asserts and consumers (out/size.txt)
 report_rates                              # nominal rate model, asserts, surface targets
 place           --keep pinned             # fragments by their @(x, y) hints; Literals stay
-route           --only stale --effort normal --group-budget 10
+route           --only stale --effort normal --group-budget 10 --ug yellow
 # cover robots: not in lab mode
 cover power     --pole medium-electric-pole
 floorplan                                 # plots + shared infra, compose

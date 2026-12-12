@@ -1370,8 +1370,8 @@ class Build:
     def unread(self, *words, **picks):
         """``unread``: what ``any`` takes for a family while no stock was read, e.g.
         ``b.unread(hand="fast-inserter", pole="medium-electric-pole")`` (or the ``.fkb``'s
-        words, ``b.unread("hand=fast-inserter")``). Call it before ``elaborate``: a row's
-        ``inserter=any`` is chosen there."""
+        words, ``b.unread("hand=fast-inserter")``). Call it first: a row's ``inserter=any``
+        is chosen when the row is placed."""
         return self.step("unread", *words, **picks)
 
     def stop_on(self, *codes, **o):
@@ -1467,7 +1467,7 @@ def _unread_picks(args):
 
 def _pre_unread(lines):
     """Set a script's ``unread`` picks before its first step (a ``.fkb``'s lines), as its
-    ``stop_on`` codes are: a row's ``inserter=any`` is chosen in elaborate."""
+    ``stop_on`` codes are: a row's ``inserter=any`` is chosen when the row is placed."""
     for ln in lines or ():
         if ln.cmd == "unread":
             try:

@@ -24,7 +24,7 @@ CAT = Catalog.load()
 SMELT = """
 ore   = MinerRow<n=2, resource=iron-ore>   @(16, 6, rot 2)
 coal  = MinerRow<n=1, resource=coal>       @(26, 3, rot 2)
-smelt = SmelterRow<n=4, recipe=iron-plate> @(6, 12)
+smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(6, 12)
 pipes = AsmRow<n=1, recipe=pipe>           @(6, 24)
 box   = Chest<provider>                    @(2, 30)
 net ore_:   ore -> smelt
@@ -300,7 +300,7 @@ class ModuleTest(unittest.TestCase):
         self.assertEqual(e.owner[1:], next(iter(flat.pairs)))
 
 
-SMELT2 = "smelt2 = SmelterRow<n=2, recipe=iron-plate> @(22, 12)\npipes = AsmRow"
+SMELT2 = "smelt2 = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(22, 12)\npipes = AsmRow"
 
 
 def committed(r):

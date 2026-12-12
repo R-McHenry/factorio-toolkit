@@ -29,12 +29,13 @@ def fast_belt(piece):
 
 
 def steps(b, **route):
+    b.unread(hand="fast-inserter", pole="medium-electric-pole")
     b.read_surface("nauvis")
     b.read_terrain("none")
     b.elaborate()
     b.size()
     b.place(keep="pinned")
-    b.route(only="stale", effort="normal", **route)
+    b.route(only="stale", effort="normal", **route, ug="yellow")
     b.cover_power(pole="medium-electric-pole")
     b.floorplan()
     b.checks()

@@ -24,8 +24,8 @@ RED = """
 iron_ore   = MinerRow<n=auto, resource=iron-ore>            @(21, 8, rot 2)
 copper_ore = MinerRow<n=auto, resource=copper-ore>          @(48, 8, rot 2)
 coal       = MinerRow<n=auto, resource=coal>                @(66, 8, rot 2)
-iron       = SmelterRow<n=auto, recipe=iron-plate>          @(16, 14)
-copper     = SmelterRow<n=auto, recipe=copper-plate>        @(46, 14)
+iron       = SmelterRow<n=auto, recipe=iron-plate, fuel=coal>          @(16, 14)
+copper     = SmelterRow<n=auto, recipe=copper-plate, fuel=coal>        @(46, 14)
 gears      = AsmRow<n=auto, recipe=iron-gear-wheel>         @(16, 26)
 red        = AsmRow<n=auto, recipe=automation-science-pack> @(16, 38)
 labs       = LabRow<n=10>                                   @(16, 50)
@@ -194,7 +194,7 @@ class NetsTest(unittest.TestCase):
     def test_a_sink_with_a_rate_asks_its_rate(self):
         text = ("ore   = MinerRow<n=auto, resource=iron-ore>   @(15, 8, rot 2)\n"
                 "coal  = MinerRow<n=auto, resource=coal>       @(32, 8, rot 2)\n"
-                "smelt = SmelterRow<n=auto, recipe=iron-plate> @(10, 12)\n"
+                "smelt = SmelterRow<n=auto, recipe=iron-plate, fuel=coal> @(10, 12)\n"
                 "box   = Chest<provider, rate=2/s>             @(4, 22)\n"
                 "net ore_: ore -> smelt\nnet fuel: coal -> smelt\nnet plates: smelt -> box\n")
         self.assertEqual(counts(sized(text)), {"ore": 4, "coal": 1, "smelt": 7})
@@ -227,7 +227,7 @@ class NetsTest(unittest.TestCase):
 
     def test_an_unbounded_requester_leaves_the_row_at_its_low_bound(self):
         text = ("src  = Chest<requester, item=iron-plate>        @(2, 2)\n"
-                "more = SmelterRow<n=auto, recipe=iron-plate>    @(8, 2)\n"
+                "more = SmelterRow<n=auto, recipe=iron-plate, fuel=coal>    @(8, 2)\n"
                 "ore  = Chest<requester, item=iron-ore>          @(2, 12)\n"
                 "coal = Chest<requester, item=coal>              @(2, 16)\n"
                 "pipe = AsmRow<n=4, recipe=pipe>                 @(8, 12)\n"
@@ -286,7 +286,7 @@ class FitTest(unittest.TestCase):
         # 6 plates/s: 19.2 furnaces -> 20, 40 tiles; 6.0 ore/s: 12 drills, 18 tiles
         text = ("ore   = MinerRow<n=auto, resource=iron-ore>   @(18, 6, rot 2)\n"
                 "coal  = MinerRow<n=1, resource=coal>          @(2, 6, rot 2)\n"
-                "smelt = SmelterRow<n=auto, recipe=iron-plate> @(0, 10)\n"
+                "smelt = SmelterRow<n=auto, recipe=iron-plate, fuel=coal> @(0, 10)\n"
                 "box   = Chest<provider, rate=6/s>             @(30, 12)\n"
                 "net ore_: ore -> smelt\nnet fuel: coal -> smelt\nnet plates: smelt -> box\n")
         sz = sized(text)
@@ -315,7 +315,7 @@ class FitTest(unittest.TestCase):
            "gbox  = Chest<provider>                             @(58, 2)\n"
            "ore   = MinerRow<n=auto, resource=iron-ore>         @(12, 30)\n"
            "coal  = MinerRow<n=1, resource=coal>                @(45, 30)\n"
-           "smelt = SmelterRow<n=auto, recipe=iron-plate>       @(12, 9)\n"
+           "smelt = SmelterRow<n=auto, recipe=iron-plate, fuel=coal>       @(12, 9)\n"
            "box   = Chest<provider, rate=6/s>                   @(55, 20)\n"
            "net feed: src -> ell.fe_in\nnet gears: ell.g_out -> gbox\n"
            "net ore_: ore -> smelt\nnet fuel: coal -> smelt\nnet plates: smelt -> box\n")
@@ -352,9 +352,10 @@ class FlowTest(unittest.TestCase):
         files = {"main.fk": fk,
                  "nauvis.surface": f"surface nauvis\nterrain none\n"
                                    f"place main = main origin 0,0 rot 0 size {plot}\n{surface_extra}",
-                 "nauvis.build.fkb": script or ("read_surface nauvis\nread_terrain none\n"
+                 "nauvis.build.fkb": script or ("unread hand=fast-inserter pole=medium-electric-pole\n"
+                                                "read_surface nauvis\nread_terrain none\n"
                                                 "elaborate\nsize\nreport_rates\n"
-                                                "place --keep pinned\nroute --only stale\n"
+                                                "place --keep pinned\nroute --only stale --ug yellow\n"
                                                 "report_rates\nwrite_layout\n")}
         for name, text in files.items():
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -373,7 +374,7 @@ class FlowTest(unittest.TestCase):
     def test_size_then_place_then_a_rebuild_keeps_the_counts(self):
         script = self.game(RED, "target automation-science-pack 1/s\n")
         ctx = self.build(script, to="size")
-        self.assertIn("[ 4/9] size", ctx.log[-1])
+        self.assertIn("[ 5/10] size", ctx.log[-1])
         txt = self.read("out", "size.txt")
         self.assertIn("sized: iron_ore n=4 (auto), copper_ore n=2 (auto), coal n=1 (auto), "
                       "iron n=7 (auto), copper n=4 (auto), gears n=1 (auto), red n=10 (auto)", txt)
@@ -426,7 +427,7 @@ class FlowTest(unittest.TestCase):
     def test_a_sized_net_past_a_yellow_lane_says_so_after_route(self):
         fk = ("ore   = MinerRow<n=auto, resource=iron-ore>      @(45, 8, rot 2)\n"
               "coal  = MinerRow<n=auto, resource=coal>          @(62, 8, rot 2)\n"
-              "iron  = SmelterRow<n=auto, recipe=iron-plate>    @(16, 14)\n"
+              "iron  = SmelterRow<n=auto, recipe=iron-plate, fuel=coal>    @(16, 14)\n"
               "gears = AsmRow<n=5, recipe=iron-gear-wheel>      @(16, 26)\n"
               "box   = Chest<provider, limit=4>                 @(10, 38)\n"
               "net ore_: ore -> iron\nnet fuel: coal -> iron\nnet iron_p: iron -> gears\n"
@@ -443,7 +444,8 @@ class FlowTest(unittest.TestCase):
 
     def test_a_script_without_the_step_says_the_counts_stay(self):
         script = self.game(RED, "target automation-science-pack 1/s\n",
-                           script="read_surface nauvis\nread_terrain none\nelaborate\n")
+                           script="unread hand=fast-inserter pole=medium-electric-pole\n"
+                                  "read_surface nauvis\nread_terrain none\nelaborate\n")
         ctx = self.build(script)
         size_checks = [c for _s, c in ctx.found if c.code == "size"]
         self.assertEqual(len(size_checks), 1)

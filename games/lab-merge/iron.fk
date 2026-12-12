@@ -1,7 +1,7 @@
 # iron.fk: ore and coal into four furnaces; the plates into a provider chest (the robot link).
 ore   = MinerRow<n=2, resource=iron-ore>   @(10, 8, rot 2)
 coal  = MinerRow<n=1, resource=coal>       @(16, 5, rot 2)
-smelt = SmelterRow<n=4, recipe=iron-plate> @(8, 11)
+smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(8, 11)
 out   = Chest<provider>                    @(2, 20)
 
 net ore_:   ore -> smelt

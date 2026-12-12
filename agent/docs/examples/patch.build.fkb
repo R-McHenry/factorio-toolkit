@@ -2,6 +2,7 @@
 # terrain the surface names, then size and place. In a run the template's nauvis.build.fkb has
 # the same steps (`read_terrain map`: name the fixture game\map.terrain.json, or change the line)
 # and `fk build` runs them.
+unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    nauvis
 read_terrain    patch
 elaborate

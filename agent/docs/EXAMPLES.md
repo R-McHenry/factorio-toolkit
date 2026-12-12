@@ -139,7 +139,7 @@ inserter; `robot-feed: 1 nets: 1 connected, 0 open, 0 unrouted; 0 SPILL; 4 entit
 ```
 ore   = MinerRow<n=4, resource=iron-ore>   @(15, 8, rot 2)
 coal  = MinerRow<n=2, resource=coal>       @(20, 8, rot 2)
-smelt = SmelterRow<n=8, recipe=iron-plate> @(10, 12)
+smelt = SmelterRow<n=8, recipe=iron-plate, fuel=coal> @(10, 12)
 box   = Chest<provider, limit=4>           @(4, 22)
 
 net ore_:   ore -> smelt
@@ -267,7 +267,7 @@ unrouted` with `sinks 4 of 4 makers on a net reach a sink`. The row still makes 
 what the patch holds: `n=auto 4..30` on that strip gives `sized: ore n=4 (auto 4..30)`, the row
 turned N-S (`4/4 drills on iron-ore`), and nothing is left out.
 
-**Aside: smelter-array.fk.** `SmelterArray<n=24, recipe=iron-plate>` is a stack row,
+**Aside: smelter-array.fk.** `SmelterArray<n=24, recipe=iron-plate, fuel=coal>` is a stack row,
 furnaces on both sides of each plate belt; the library's `SmelterPair` replaces it. On paper
 (`fk rates smelter-array.fk`) 24 furnaces make `iron-plate 450.00` a minute at full speed into
 three chests, since one chest's inserter takes 2.5/s (`smelter-array: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 345 entities, 351 edges, 2 underground pairs`). At plot 33x50 the

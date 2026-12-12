@@ -53,13 +53,13 @@ PIPES = """
 module WaterCell size 10x6 {
   port w_in  : in  water @(0, 2, w)
   port w_out : out water @(9, 2, e)
-  b = Boiler @(4, 2)
+  b = Boiler<fuel=coal> @(4, 2)
   net w: w_in -> b, w_out
 }
 pump = OffshorePump<rate=1200/s> @(0, 12)
 wa = WaterCell @(4, 0)
 wb = WaterCell @(16, 0)
-sink = Boiler @(31, 2)
+sink = Boiler<fuel=coal> @(31, 2)
 net w0: pump -> wa.w_in
 net w1: wa.w_out -> wb.w_in
 net w2: wb.w_out -> sink

@@ -37,11 +37,12 @@ def write(d, src):
 
 def build(d, again=None):
     def fn(b):
+        b.unread(hand="fast-inserter", pole="medium-electric-pole")
         b.read_surface("nauvis")
         b.read_terrain()
         b.elaborate()
         b.place(keep="pinned")
-        b.route(only="stale", again=again)
+        b.route(only="stale", again=again, ug="yellow")
         b.checks()
         b.write_layout()
     code, _ctx = script.run(fn, d, cat=CAT, echo=lambda _l: None, force=steps.Force())
@@ -88,7 +89,7 @@ class Sealing(unittest.TestCase):
 
 PAIR = """ore   = MinerRow<n=4, resource=iron-ore>   @(15, 8, rot 2)
 coal  = MinerRow<n=2, resource=coal>       @(20, 8, rot 2)
-smelt = SmelterRow<n=8, recipe=iron-plate> @(10, 12)
+smelt = SmelterRow<n=8, recipe=iron-plate, fuel=coal> @(10, 12)
 box   = Chest<provider, limit=4>           @(4, 22)
 net ore_:   ore -> smelt
 net fuel:   coal -> smelt

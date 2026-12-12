@@ -20,7 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "agent", "docs")
 EX = os.path.join(DOCS, "examples")
 #: the template's steps up to report_checks (no run_models: it reads the game folder's models)
-SCRIPT = """read_surface    nauvis
+SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
+read_surface    nauvis
 read_terrain    none
 elaborate
 size
@@ -28,7 +29,7 @@ report_rates
 asks
 place           --keep pinned
 route           --only stale --retry-failed changed --failed keep --effort normal --hand any
-hands           minimize
+hands           minimize --allow inserter,fast-inserter,bulk-inserter
 tier            minimize --allow yellow
 judge
 cover robots
