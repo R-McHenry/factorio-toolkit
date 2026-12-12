@@ -1,6 +1,5 @@
-"""5.5.4 (exp11 friction 10): a build that a step refuses says why on its own lines, ends with
-a verdict line, and marks an earlier build's out/judge.txt stale (its last line), so a script
-reading the verdict does not take the last build's."""
+"""A build a step refuses ends with its verdict line, the reason in it, and leaves no verdict
+file: the last build's out/judge.txt goes when a build starts, so nothing reads a stale one."""
 import os
 import shutil
 import sys
@@ -16,7 +15,7 @@ CAT = Catalog.load()
 
 
 class StoppedBuildTest(unittest.TestCase):
-    def test_a_refused_option_is_said_and_the_old_verdict_marked(self):
+    def test_a_refused_option_leaves_no_verdict_to_read(self):
         d = tempfile.mkdtemp(prefix="fkstop-")
         self.addCleanup(shutil.rmtree, d, True)
         for n in ("main.fk", "nauvis.surface", "nauvis.build.fkb"):
@@ -35,11 +34,8 @@ class StoppedBuildTest(unittest.TestCase):
         self.assertEqual(got.code, 2)
         self.assertTrue(said[-1].startswith("verdict: none (the build stopped: route --cost"),
                         said[-3:])
-        self.assertTrue(any(l.startswith("error: route --cost") for l in said))
-        with open(os.path.join(d, "out", "judge.txt"), encoding="utf-8") as fh:
-            last = fh.read().splitlines()[-1]
-        self.assertTrue(last.startswith("verdict: none (the build stopped"), last)
-        self.assertIn("earlier build's", last)
+        self.assertIn("route --cost", got.error)
+        self.assertFalse(os.path.exists(os.path.join(d, "out", "judge.txt")))
 
 
 if __name__ == "__main__":

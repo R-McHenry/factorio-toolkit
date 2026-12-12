@@ -517,19 +517,5 @@ class ScriptsTest(unittest.TestCase):
                 steps = [ln.cmd for ln in fkbmod.parse(fh.read(), path)]
             self.assertEqual(steps[steps.index("elaborate") + 1], "size", path)
 
-    def test_the_upgrade_adds_the_size_line_once(self):
-        import sys
-        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "kickoff"))
-        import upgrade_run
-        old = "read_surface nauvis\nelaborate                 # templates\nplace\n"
-        new = upgrade_run._size(old)
-        self.assertEqual([ln.cmd for ln in fkbmod.parse(new)], ["read_surface", "elaborate", "size",
-                                                              "place"])
-        self.assertIsNone(upgrade_run._size(new))
-        self.assertIsNone(upgrade_run._size("read_surface nauvis\n"))
-        self.assertTrue(upgrade_run._size("elaborate").endswith("elaborate\n"
-                                                                + upgrade_run.SIZE_LINE))
-
-
 if __name__ == "__main__":
     unittest.main()

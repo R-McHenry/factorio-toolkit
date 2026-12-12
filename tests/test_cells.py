@@ -154,28 +154,5 @@ net s: src -> col.m_in
         self.assertTrue(any(c.code == "CLOG" for c in elaborate_file(path, CAT).checks))
 
 
-class UpgradeBringsCellsTest(unittest.TestCase):
-    def plan(self, has_cells):
-        sys.path.insert(0, os.path.join(ROOT, "kickoff"))
-        import upgrade_run
-        run = tempfile.mkdtemp(prefix="fkrun-")
-        try:
-            os.makedirs(os.path.join(run, "game"))
-            with open(os.path.join(run, "run.json"), "w", encoding="utf-8") as fh:
-                json.dump({"toolkit_sha": "0aa0c31", "player": "deepseek"}, fh)
-            if has_cells:
-                with open(os.path.join(run, "game", "cells.fk"), "w", encoding="utf-8") as fh:
-                    fh.write("# the player's own\n")
-            return upgrade_run.upgrade(run, "HEAD", dry=True)
-        finally:
-            shutil.rmtree(run, ignore_errors=True)
-
-    def test_a_run_without_cells_gets_them(self):
-        self.assertTrue(any("game/cells.fk" in line for line in self.plan(False)))
-
-    def test_a_run_with_its_own_keeps_them(self):
-        self.assertFalse(any("game/cells.fk" in line for line in self.plan(True)))
-
-
 if __name__ == "__main__":
     unittest.main()

@@ -352,6 +352,16 @@ def paste_head(surface, pid):
     return f"{surface}:{PASTE_OWNER}/{pid}/"
 
 
+def paste_key(key):
+    """``paste_head``'s inverse: (surface, placement id, the row's own key) of an own-record key
+    a paste wrote, or None for any other key."""
+    surface, sep, rest = str(key or "").partition(f":{PASTE_OWNER}/")
+    if not sep or "/" not in rest:
+        return None
+    pid, row = rest.split("/", 1)
+    return surface, pid, row
+
+
 def paste_surface(surface, pid, rows, cat, wires=()):
     """68-paste P3: the design an ``fk paste`` applies, a composed surface holding the pasted
     rows (:func:`paste_rows`) alone, keyed under :func:`paste_head`, so the paste runs on the
