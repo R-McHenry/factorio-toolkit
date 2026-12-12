@@ -28,3 +28,11 @@ built on 12-11.
 `corpus\bay-blubay` (4691 entities, 832 modules) at zoom 64, 11776x8576 px in 4 pieces, 14 s;
 at zoom 16, 1.3 s. `tests\test_picture.py`: 7 tests, one a promise (V7 inside V1's), 3.3 s with
 the viewer warm.
+
+**12-11, later: what the ground and the nets hold.** V3: a terrain's trees, rocks and nests are
+laid round the build (those where it builds are cleared); `read-terrain` records nests and worms
+at their positions (`enemies_at`), so terrain files read before this show none. V4: every net's
+belts are drawn full of its items, lane by lane as `net=A|B` says, and its pipes full of its
+fluid (`--items none` draws them empty); the items come from the netlist or the source beside
+the layout. Module requests go into their own slots (2.0's `insert_plan`). `bay-purbay`: 1862
+carriers drawn full, 372 modules.

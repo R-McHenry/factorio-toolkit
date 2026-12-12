@@ -245,11 +245,13 @@ class Viewer:
                         out="fkview/state.json")
 
     # ---- a picture -----------------------------------------------------------------
-    def picture(self, bp, anchor, extent, box, zoom, path, terrain=None, ground="landfill"):
+    def picture(self, bp, anchor, extent, box, zoom, path, terrain=None, ground="landfill",
+                paint=()):
         """Build blueprint ``bp`` at game position ``anchor`` (every entity on its own cell;
         ``extent`` the box of cells its entities cover),
-        lay ``terrain`` and ``ground`` round it, draw cells ``box`` at ``zoom`` pixels a cell
-        to ``path``, then clear the surface. Returns the build report and the pieces drawn."""
+        lay ``terrain`` and ``ground`` round it, fill the carriers in ``paint`` (``[x, y, name,
+        left items, right items]``), draw cells ``box`` at ``zoom`` pixels a cell to ``path``,
+        then clear the surface. Returns the build report, carriers painted and pieces drawn."""
         if any(c in bp for c in "\"\\\n'"):
             raise ViewerError("not a blueprint string")
         x0, y0, x1, y1 = box
@@ -266,10 +268,47 @@ class Viewer:
             rep = self.lua((LUA / "build.lua").read_text(encoding="utf-8").replace("__BP__", bp)
                            .replace("__AX__", repr(float(anchor[0])))
                            .replace("__AY__", repr(float(anchor[1]))), out="fkview/build.json")
+            nature = self._nature(terrain) if terrain else {"placed": 0, "skipped": 0}
+            painted = self._paint(paint)
             tiles = self._draw(path, box, zoom, rep["surface"] - 1)
         finally:
             self.lua((LUA / "clear.lua").read_text(encoding="utf-8").replace("__AREA__", area))
-        return {"built": rep, "tiles": tiles}
+        return {"built": rep, "tiles": tiles, "painted": painted, "nature": nature}
+
+    def _paint(self, rows, n=300):
+        tmpl = (LUA / "paint.lua").read_text(encoding="utf-8")
+        painted = 0
+        for i in range(0, len(rows), n):
+            part = ",".join("{%r,%r,%s,{%s},{%s}}" % (
+                float(x), float(y), json.dumps(name), ",".join(json.dumps(a) for a in left),
+                ",".join(json.dumps(b) for b in right)) for x, y, name, left, right in rows[i:i + n])
+            painted += self.lua(tmpl.replace("__ROWS__", "{" + part + "}"),
+                                out="fkview/paint.json")["painted"]
+        return painted
+
+    def _nature(self, t):
+        """Trees, rocks, nests and worms where nothing built stands (building there would
+        have cleared them)."""
+        got = {"placed": 0, "skipped": 0}
+
+        def place(names, force):
+            for name, at in names.items():
+                for i in range(0, len(at), 2000):
+                    pos = ",".join("{%r,%r}" % (float(x), float(y)) for x, y in at[i:i + 2000])
+                    n = json.dumps(name)
+                    r = self.lua(
+                        "local s = game.surfaces['fkview'] local placed, skipped = 0, 0 "
+                        f"for _, p in pairs({{{pos}}}) do "
+                        f"if prototypes.entity[{n}] and s.can_place_entity{{name = {n}, position = p, force = '{force}'}} "
+                        f"and s.create_entity{{name = {n}, position = p, force = '{force}'}} then placed = placed + 1 "
+                        "else skipped = skipped + 1 end end "
+                        "helpers.write_file('__OUT__', helpers.table_to_json({placed = placed, skipped = skipped}))",
+                        out="fkview/nature.json")
+                    got["placed"] += r["placed"]
+                    got["skipped"] += r["skipped"]
+        place(t.get("removable", {}), "neutral")
+        place(t.get("enemies", {}), "enemy")
+        return got
 
     def _terrain(self, t):
         """Water, other blocking tiles, ore and cliffs, a few thousand at a time."""

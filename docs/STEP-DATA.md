@@ -576,18 +576,27 @@ and opens no link. The hands come from the `Force` given, else `out/force.json` 
 
 ## Pictures (SPEC section 14)
 
-`steps.picture(layout, path, cat=None, *, box=None, zoom=64, terrain=None, ground="landfill")
--> Picture` draws a layout as the game draws it (`fkcore/picture.py`). `layout` is a
+`steps.picture(layout, path, cat=None, *, box=None, zoom=64, terrain=None, ground="landfill",
+items="full", nets=None) -> Picture` draws a layout as the game draws it (`fkcore/picture.py`). `layout` is a
 `fkp.Layout`, a composed `compose.Surface`, or a path (a `.fkp` file, or a game folder whose
 written layout `togame.read` reads, with the terrain its build read).
 
 - `box`: the cells shown, first and last (default: the layout's cells grown by 2). `zoom`:
   pixels a cell (default 64). Both whole numbers; a fraction is a `ValueError` (G23).
 - `terrain`: a `terrain.Terrain` or `read_terrain`'s `Ground`: water, other blocking tiles, ore
-  and cliffs inside the box are laid; the rest is open ground (`ground`, a tile name).
+  and cliffs inside the box are laid before the build; trees, rocks (`removable`) and nests and
+  worms (`enemies_at`, recorded by reads from 12-11) after it, where nothing built stands. The
+  rest is open ground (`ground`, a tile name).
+- `items`: `"full"` draws each carrier on a net full: `net=A|B` puts A's items on the left
+  lane and B's on the right, `net=A` or `A+B` the items on both, a pipe the first fluid.
+  `nets` is the netlist (or {net: [items]}); without it, the source beside a `.fkp`
+  (`<name>.fk`, else `design.fk`) or a game folder's modules (`look.net_items`, keyed
+  `<factory>/<net>`) give the items. `"none"`: empty nets.
 - `Picture`: `path`, `size` (pixels), `box`, `zoom`, `pieces` (engine drawings joined, V6),
-  `entities`, `built`, `refused` ("name at x,y" the game would not build), `modules`,
-  `modules_missed`, `unavailable` (why nothing was drawn, V8), `seconds`; `ok`, `lines()`.
+  `entities`, `built`, `refused` ("name at x,y" the game would not build, or "N name placed
+  nowhere"), `modules`, `modules_missed`, `painted`, `unpainted` (carriers on nets whose items
+  are not known), `items_note`, `nature`, `nature_cleared`, `unavailable` (why nothing was
+  drawn, V8), `seconds`; `ok`, `lines()`.
 - The viewer (`fkview/`) is started on the first call as `python -m fkview.server` and kept
   running between pictures; it stops after `FK_VIEW_IDLE` seconds without one (600), on
   `fk picture --stop` (`picture.stop()`), or when its code changes (the next call starts the new

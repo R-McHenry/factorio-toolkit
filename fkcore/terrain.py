@@ -13,6 +13,7 @@ codebase as ``<name>.terrain.json``, and loaded by the flow's ``read_terrain`` s
      "removable": {"trees": n, "rocks": n, "names": {name: n}},
      "removable_at": {name: [[x, y], ...]},
      "enemies":   {name: n},
+     "enemies_at": {name: [[x, y], ...]},             nests and worms at the game's positions
      "tiles":     {tile name: n},                       the blocking tiles, by name
      "ungenerated": [[cx, cy], ...],                    chunks of the area not generated
      "entities":  {"tick": n, "area": [...], "count": n, "names": {name: n},
@@ -144,6 +145,7 @@ class Terrain:
     ungenerated: list = field(default_factory=list)   # [(cx, cy)]
     entities: frozenset = frozenset()                 # 3.1: tiles of standing entities not owned
     entities_read: dict | None = None                 # {"tick", "area", "count", "names"}, or None
+    enemies_at: dict = field(default_factory=dict)    # nests and worms: name -> [(x, y)] as read
 
     @cached_property
     def cliff_tiles(self):
@@ -184,6 +186,7 @@ class Terrain:
             "removable_at": {n: {"type": r["type"], "at": [list(p) for p in sorted(r["at"])]}
                              for n, r in sorted(self.removable.items())},
             "enemies": dict(sorted(self.enemies.items())),
+            "enemies_at": {n: [list(p) for p in sorted(at)] for n, at in sorted(self.enemies_at.items())},
             "tiles": dict(sorted(self.tiles.items())),
             "ungenerated": [list(c) for c in sorted(self.ungenerated)],
             "entities": None if self.entities_read is None else dict(
@@ -224,7 +227,7 @@ for name, tp in pairs(prototypes.tile) do
   if layers.water_tile then water[name] = true end
 end
 local out = {{tick = game.tick, area = {{{ax0}, {ay0}, {ax1}, {ay1}}}, water = {{}}, other = {{}}, tiles = {{}},
-  resources = {{}}, removable = {{}}, cliffs = {{}}, enemies = {{}}, ungenerated = {{}}}}
+  resources = {{}}, removable = {{}}, cliffs = {{}}, enemies = {{}}, enemies_at = {{}}, ungenerated = {{}}}}
 for cx = math.floor(x0 / 32), math.floor((x1 - 1) / 32) do
   for cy = math.floor(y0 / 32), math.floor((y1 - 1) / 32) do
     if not s.is_chunk_generated({{cx, cy}}) then out.ungenerated[#out.ungenerated + 1] = {{cx, cy}} end
@@ -257,7 +260,13 @@ for _, e in pairs(s.find_entities_filtered{{area = A, type = {{'tree', 'simple-e
   end
 end
 for _, e in pairs(s.find_entities_filtered{{area = A, force = 'enemy', type = {{'unit-spawner', 'turret'}}}}) do
-  if inside(e.position) then out.enemies[e.name] = (out.enemies[e.name] or 0) + 1 end
+  local p = e.position
+  if inside(p) then
+    out.enemies[e.name] = (out.enemies[e.name] or 0) + 1
+    local r = out.enemies_at[e.name] or {{}}
+    out.enemies_at[e.name] = r
+    r[#r + 1] = {{p.x, p.y}}
+  end
 end
 for _, e in pairs(s.find_entities_filtered{{area = A, type = 'cliff'}}) do
   local bb = e.bounding_box
@@ -303,7 +312,7 @@ def _table(v):
 def merge(surface, area, parts) -> "Terrain":
     """The blocks of a read (each one block's dict) -> one Terrain. Cliffs seen by two blocks
     are kept once."""
-    resources, removable, enemies, tiles = {}, {}, {}, {}
+    resources, removable, enemies, tiles, enemies_at = {}, {}, {}, {}, {}
     water, other, cliffs, ungen, ticks = set(), set(), {}, set(), []
     for p in parts:
         ticks.append(p.get("tick"))
@@ -318,6 +327,8 @@ def merge(surface, area, parts) -> "Terrain":
             mine["at"] += [(float(x), float(y)) for x, y in r.get("at") or ()]
         for name, n in _table(p.get("enemies")).items():
             enemies[name] = enemies.get(name, 0) + int(n)
+        for name, at in _table(p.get("enemies_at")).items():
+            enemies_at.setdefault(name, []).extend((float(x), float(y)) for x, y in at)
         for name, n in _table(p.get("tiles")).items():
             tiles[name] = tiles.get(name, 0) + int(n)
         for c in p.get("cliffs") or ():
@@ -329,7 +340,7 @@ def merge(surface, area, parts) -> "Terrain":
     tick = max((t for t in ticks if t is not None), default=None)
     return Terrain(surface, tuple(int(v) for v in area), tick, resources, frozenset(water),
                    frozenset(other), [cliffs[k] for k in sorted(cliffs)], removable, enemies,
-                   tiles, sorted(ungen))
+                   tiles, sorted(ungen), enemies_at=enemies_at)
 
 
 def combine(old: "Terrain", new: "Terrain") -> "Terrain":
@@ -361,6 +372,12 @@ def combine(old: "Terrain", new: "Terrain") -> "Terrain":
             at = [p for p in r["at"] if not keep or outside(*cells.cell_of(p[0], p[1]))]
             if at:
                 removable.setdefault(name, {"type": r["type"], "at": []})["at"] += at
+    enemies_at = {}
+    for src, keep in ((old.enemies_at, True), (new.enemies_at, False)):
+        for name, ps in src.items():
+            at = [p for p in ps if not keep or outside(*cells.cell_of(p[0], p[1]))]
+            if at:
+                enemies_at.setdefault(name, []).extend(at)
     ox0, oy0, ox1, oy1 = old.area
     meet = ox0 <= nx1 and nx0 <= ox1 and oy0 <= ny1 and ny0 <= oy1
 
@@ -395,7 +412,7 @@ def combine(old: "Terrain", new: "Terrain") -> "Terrain":
     return Terrain(new.surface, area, new.tick if new.tick is not None else old.tick, resources,
                    water, other, [cliffs[k] for k in sorted(cliffs)], removable,
                    counts(old.enemies, new.enemies), counts(old.tiles, new.tiles),
-                   sorted(tuple(c) for c in ungen), ents, ents_read)
+                   sorted(tuple(c) for c in ungen), ents, ents_read, enemies_at=enemies_at)
 
 
 # -- entities as obstacles (3.1) ------------------------------------------------------------------
@@ -642,7 +659,9 @@ def from_dict(d) -> Terrain:
                    frozenset((int(x), int(y)) for x, y in d.get("water") or ()),
                    frozenset((int(x), int(y)) for x, y in d.get("other") or ()), cliffs,
                    removable, dict(_table(d.get("enemies"))), dict(_table(d.get("tiles"))),
-                   [tuple(c) for c in d.get("ungenerated") or ()], ents_tiles, ents_read)
+                   [tuple(c) for c in d.get("ungenerated") or ()], ents_tiles, ents_read,
+                   enemies_at={n: [(float(x), float(y)) for x, y in at]
+                               for n, at in _table(d.get("enemies_at")).items()})
 
 
 def load(path) -> Terrain:

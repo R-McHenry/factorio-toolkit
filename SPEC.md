@@ -411,10 +411,15 @@ Rails are not covered.
 - **V2.** A picture is drawn in the viewer. The viewer holds only the layout being drawn; it
   never reads or writes a real game (W1), and nothing in it is kept except the image.
 - **V3.** The picture shows every entity of the layout at its origin cell and direction, with
-  the attributes the game draws (recipe, filters, wires), on open ground. With a terrain file,
-  the ground is the terrain file's.
-- **V4.** No time passes for the layout: nothing is supplied, nothing moves, and no machine
-  works. A picture shows what was built, never how it runs.
+  the attributes the game draws (recipe, filters, wires, modules), on open ground. With a
+  terrain file, the ground is the terrain file's: its water and other blocking tiles, ore,
+  cliffs, trees, rocks and nests. A tree, rock or nest where the layout builds is left out,
+  as building there clears it.
+- **V4.** No time passes for the layout: nothing moves and no machine works. Every net's belts
+  are drawn full of the net's items, each lane with the items the design puts on it, and its
+  pipes full of its fluid, unless the player asks for empty nets. Nothing else holds items.
+  Where a net's items are not known, its carriers are drawn empty and the result says how
+  many. A picture shows what was built and what each net carries, never how it runs.
 - **V5.** The player gives the box of cells to show (default: the layout's box plus a margin
   of 2 cells) and the zoom, as pixels per cell (default 64, the sprites' own resolution).
 - **V6.** A picture larger than the game draws in one piece (16384 pixels a side) is drawn in

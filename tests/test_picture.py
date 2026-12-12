@@ -12,7 +12,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from fkcore import apply, codec, fkp, picture, steps  # noqa: E402
+from fkcore import apply, codec, fkp, picture, steps, terrain  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
@@ -81,6 +81,16 @@ class Viewer(unittest.TestCase):
         with open(a.path, "rb") as fa, open(b.path, "rb") as fb:
             self.assertNotEqual(fa.read(), fb.read())
 
+    def test_v3_trees_rocks_and_nests_round_what_is_built(self):
+        """V3: a terrain's trees, rocks and nests are laid, those where the layout builds left
+        out; the terrain file keeps where the nests stand."""
+        t = terrain.Terrain("t", (-2, -2, 14, 9), removable={
+            "tree-01": {"type": "tree", "at": [(6.5, 7.5), (1.5, 0.5)]}},   # the second on a belt
+            enemies_at={"biter-spawner": [(11.0, 3.0)]})
+        self.assertEqual(terrain.from_dict(t.to_dict()).enemies_at, t.enemies_at)
+        pic = picture.picture(mini(), self.path("v3t.png"), CAT, box=(-2, -2, 14, 9), terrain=t)
+        self.assertEqual((pic.nature, pic.nature_cleared), (2, 1))
+
     def test_v4_no_time_passes(self):
         """V4: the viewer's game is paused and a picture moves no tick."""
         before = picture.viewer_state()
@@ -88,6 +98,18 @@ class Viewer(unittest.TestCase):
         after = picture.viewer_state()
         self.assertTrue(after["paused"])
         self.assertEqual(before["tick"], after["tick"])
+
+    def test_v4_nets_are_drawn_full_of_their_items(self):
+        """V4: a net's belts are drawn full of its items unless empty nets are asked for; a net
+        whose items are not known is drawn empty and counted."""
+        full = picture.picture(mini(), self.path("v4f.png"), CAT, nets={"iron": ["iron-plate"]})
+        self.assertEqual((full.painted, full.unpainted), (3, 0))     # three belts; no hand
+        empty = picture.picture(mini(), self.path("v4e.png"), CAT, items="none")
+        self.assertEqual(empty.painted, 0)
+        with open(full.path, "rb") as fa, open(empty.path, "rb") as fb:
+            self.assertNotEqual(fa.read(), fb.read())
+        unknown = picture.picture(mini(), self.path("v4u.png"), CAT, nets={})
+        self.assertEqual((unknown.painted, unknown.unpainted), (0, 4))
 
     def test_v5_box_and_zoom(self):
         """V5: the default box is the layout's cells and 2 round them; a box and a zoom given

@@ -345,6 +345,11 @@
    "refused",
    "modules",
    "modules_missed",
+   "painted",
+   "unpainted",
+   "items_note",
+   "nature",
+   "nature_cleared",
    "unavailable",
    "seconds"
   ],
@@ -590,7 +595,9 @@
    "box",
    "zoom",
    "terrain",
-   "ground"
+   "ground",
+   "items",
+   "nets"
   ],
   "place": [
    "args",

@@ -49,7 +49,7 @@ def handle(req):
     if op == "picture":
         return V.picture(req["bp"], req["anchor"], req["extent"], req["box"], req["zoom"],
                          req["path"], terrain=req.get("terrain"),
-                         ground=req.get("ground", "landfill"))
+                         ground=req.get("ground", "landfill"), paint=req.get("paint") or ())
     if op == "stop":
         threading.Thread(target=SERVER.shutdown, daemon=True).start()
         return "stopping"

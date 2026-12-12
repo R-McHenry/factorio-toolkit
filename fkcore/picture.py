@@ -12,7 +12,13 @@ stops after ``FK_VIEW_IDLE`` seconds without one (default 600) or on :func:`stop
 - ``box``: the cells shown, first and last (default: the layout's cells grown by ``MARGIN``).
   ``zoom``: pixels a cell (default 64, the sprites' own resolution). Both are whole numbers.
 - ``terrain``: a ``terrain.Terrain`` or the ``read_terrain`` step's ``Ground``: its water,
-  other blocking tiles, ore and cliffs are laid; everything else is open ground (``ground``).
+  other blocking tiles, ore and cliffs are laid before the build, its trees, rocks and nests
+  after it where nothing built stands; everything else is open ground (``ground``).
+- ``items``: ``"full"`` (default) draws every net's belts full of the net's items, each lane
+  with what the design puts on it (``net=A|B``: A left, B right), and its pipes full of its
+  fluid; ``"none"`` draws them empty. The items come from ``nets`` (a netlist, or {net:
+  [items]}), else from the source beside a layout file (``<name>.fk``, else ``design.fk``), else
+  a game folder's modules (``look.net_items``).
 - A picture larger than the game draws at once is drawn in pieces and joined (V6).
 - When the viewer cannot start or draw, the result says why (``unavailable``) and no file is
   written (V8). A misuse (a fractional box, no entities) raises ``ValueError``.
@@ -32,6 +38,8 @@ from dataclasses import dataclass, field
 
 from . import apply as applymod
 from . import codec, compose, fkp as fkpmod
+
+ITEMS = ("full", "none")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZOOM = 64
@@ -68,6 +76,11 @@ class Picture:
     refused: list = field(default_factory=list)     # "name at x,y" the game would not build
     modules: int = 0                # module (and other item) requests put in their slots
     modules_missed: int = 0         # requests with no slot to go to
+    painted: int = 0                # carriers drawn full of their nets' items (V4)
+    unpainted: int = 0              # carriers on a net whose items are not known
+    items_note: str | None = None   # why nets were drawn empty, when they were
+    nature: int = 0                 # trees, rocks and nests laid from the terrain (V3)
+    nature_cleared: int = 0         # those left out where the layout builds
     unavailable: str | None = None
     seconds: float = 0.0
 
@@ -84,7 +97,14 @@ class Picture:
                f"{self.zoom}" + (f", drawn in {self.pieces} pieces" if self.pieces > 1 else "")
                + f", {self.seconds:.1f} s",
                f"  built {self.built} of {self.entities} entities, {self.modules} modules"
-               + (f" ({self.modules_missed} with no slot)" if self.modules_missed else "")]
+               + (f" ({self.modules_missed} with no slot)" if self.modules_missed else ""),
+               f"  nets: {self.painted} carriers drawn full"
+               + (f", {self.unpainted} empty (items not known)" if self.unpainted else "")
+               + (f" ({self.items_note})" if self.items_note else "")]
+        if self.nature or self.nature_cleared:
+            out.append(f"  terrain: {self.nature} trees, rocks and nests"
+                       + (f", {self.nature_cleared} cleared by the build"
+                          if self.nature_cleared else ""))
         out += [f"  refused: {r}" for r in self.refused[:20]]
         if len(self.refused) > 20:
             out.append(f"  refused: {len(self.refused) - 20} more")
@@ -94,14 +114,68 @@ class Picture:
 # ---- the layout as a blueprint ---------------------------------------------------------
 
 def _load(layout, cat):
-    """A path -> (Layout or composed Surface, ground or None)."""
+    """A path -> (Layout or composed Surface, ground or None, {net: items} or None, note)."""
     if not isinstance(layout, str):
-        return layout, None
+        return layout, None, None, None
     if os.path.isdir(layout):
         from . import togame
         g = togame.read(layout, cat, echo=lambda *a, **k: None)
-        return g.composed, getattr(g, "ground", None)
-    return fkpmod.load(layout), None
+        return g.composed, getattr(g, "ground", None), dict(g.net_items or {}), None
+    lay = fkpmod.load(layout)
+    items, note = _source_items(layout, lay, cat)
+    return lay, None, items, note
+
+
+def _source_items(path, lay, cat):
+    """({net: items}, None) from the source beside a layout file, or (None, why not)."""
+    from .elaborate import ElabError, elaborate_file
+    from .lang import FkSyntaxError
+    folder, stem = os.path.dirname(path), os.path.splitext(os.path.basename(path))[0]
+    for name in (stem, "design"):
+        src = os.path.join(folder, f"{name}.fk")
+        if os.path.exists(src):
+            try:
+                flat = elaborate_file(src, cat, name=name, layout=lay)
+            except (FkSyntaxError, ElabError, OSError, fkpmod.FkpError) as exc:
+                return None, f"{os.path.basename(src)} did not elaborate: {exc}"
+            return {n: list(net.items) for n, net in flat.nets.items()}, None
+    return None, f"no {stem}.fk or design.fk beside {os.path.basename(path)}"
+
+
+def _net_items(nets):
+    """A netlist (``.nets``), {net: Net} or {net: [items]} -> {net: [items]}."""
+    nets = getattr(nets, "nets", nets)
+    return {n: list(getattr(v, "items", v)) for n, v in nets.items()}
+
+
+def carriers(rows, items_of, plot_of=None):
+    """[(game x, game y, name, left items, right items)] of the rows on a net, and how many
+    are on nets whose items are not known. ``net=A|B``: A's items on the left lane, B's on the
+    right; ``net=A`` or ``A+B``: the items on both lanes. ``plot_of``: a composed surface's
+    {row key: factory}, whose nets are named ``<factory>/<net>`` in ``items_of``."""
+    out, unknown = [], 0
+    for r in rows:
+        net = (r.get("attrs") or {}).get("net")
+        if not net:
+            continue
+        plot = (plot_of or {}).get(r.get("src"))
+
+        def of(names):
+            got = []
+            for n in names:
+                got += items_of.get(f"{plot}/{n}", ()) if plot and f"{plot}/{n}" in items_of \
+                    else items_of.get(n, ())
+            return got
+        lanes = fkpmod.net_lanes(net)
+        if lanes:
+            left, right = of(lanes["L"]), of(lanes["R"])
+        else:
+            left = right = of(fkpmod.net_names(net))
+        if not left and not right:
+            unknown += 1
+            continue
+        out.append((r["x"], r["y"], r["name"], left, right))
+    return out, unknown
 
 
 def blueprint_of(layout, cat):
@@ -145,13 +219,18 @@ def _terrain_payload(terrain, area):
                       for name, tiles in getattr(t, "resources", {}).items()},
         "cliffs": [{"name": c.name, "x": c.x, "y": c.y, "orientation": c.orientation}
                    for c in getattr(t, "cliffs", ()) if inside(int(c.x // 1), int(c.y // 1))],
+        # trees and rocks, nests and worms: game positions as read
+        "removable": {name: [[x, y] for x, y in r["at"] if inside(int(x // 1), int(y // 1))]
+                      for name, r in getattr(t, "removable", {}).items()},
+        "enemies": {name: [[x, y] for x, y in at if inside(int(x // 1), int(y // 1))]
+                    for name, at in getattr(t, "enemies_at", {}).items()},
     }
 
 
 # ---- the call --------------------------------------------------------------------------
 
 def picture(layout, path, cat=None, *, box=None, zoom=ZOOM, terrain=None,
-            ground=GROUND) -> Picture:
+            ground=GROUND, items="full", nets=None) -> Picture:
     """Draw ``layout`` as the game draws it into ``path`` (``.png`` or ``.jpg``). SPEC V1."""
     t0 = time.time()
     if cat is None:
@@ -160,7 +239,9 @@ def picture(layout, path, cat=None, *, box=None, zoom=ZOOM, terrain=None,
     zoom = _whole(zoom, "zoom")
     if zoom < 1:
         raise ValueError(f"picture: zoom {zoom} is below 1 pixel a cell")
-    layout, found_ground = _load(layout, cat)
+    if items not in ITEMS:
+        raise ValueError(f"picture: items is one of {', '.join(ITEMS)}, not {items!r}")
+    layout, found_ground, found_items, items_note = _load(layout, cat)
     terrain = terrain if terrain is not None else found_ground
     bp, rows = blueprint_of(layout, cat)
     if not rows:
@@ -174,6 +255,15 @@ def picture(layout, path, cat=None, *, box=None, zoom=ZOOM, terrain=None,
     path = os.path.abspath(path)
     size = ((box[2] - box[0] + 1) * zoom, (box[3] - box[1] + 1) * zoom)
     pic = Picture(None, None, box, zoom, entities=len(rows))
+    paint = []
+    if items == "full":
+        items_of = _net_items(nets) if nets is not None else found_items
+        if items_of is None:
+            items_of = {}
+            pic.items_note = items_note or "no netlist given"
+        plot_of = ({k: e.plot for k, e in layout.entities.items()}
+                   if isinstance(layout, compose.Surface) else None)
+        paint, pic.unpainted = carriers(rows, items_of, plot_of)
     why = _viewer()
     if why:
         pic.unavailable, pic.seconds = why, time.time() - t0
@@ -185,7 +275,8 @@ def picture(layout, path, cat=None, *, box=None, zoom=ZOOM, terrain=None,
             max(box[2], extent[2]) + 8, max(box[3], extent[3]) + 8)
     r = _request({"op": "picture", "bp": bp, "anchor": list(applymod._anchor(rows, cat)),
                   "extent": list(extent), "box": list(box), "zoom": zoom, "path": path,
-                  "terrain": _terrain_payload(terrain, area), "ground": ground}, timeout=3600)
+                  "terrain": _terrain_payload(terrain, area), "ground": ground,
+                  "paint": paint}, timeout=3600)
     pic.seconds = time.time() - t0
     if not r["ok"]:
         if r.get("viewer"):
@@ -197,6 +288,9 @@ def picture(layout, path, cat=None, *, box=None, zoom=ZOOM, terrain=None,
     b = v["built"]
     pic.built, pic.refused = b["built"], list(b["refused"])
     pic.modules, pic.modules_missed = b.get("modules", 0), b.get("modules_missed", 0)
+    pic.painted = v.get("painted", 0)
+    pic.nature = v.get("nature", {}).get("placed", 0)
+    pic.nature_cleared = v.get("nature", {}).get("skipped", 0)
     return pic
 
 
@@ -291,6 +385,8 @@ def _viewer():
         while time.time() - t0 < 600:
             s = _state(folder)
             if s.get("state") == "serving":
+                if proc is not None:
+                    proc.returncode = 0     # the viewer outlives this call on purpose
                 return None
             if s.get("state") == "unavailable":
                 return s.get("reason", "the viewer could not start")
