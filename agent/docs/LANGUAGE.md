@@ -70,11 +70,11 @@ the fix.
 | any instance | `dnp` | laid out, not built |
 | a machine or row | `modules=speed-module`, `modules=productivity-module\|speed-module` | every slot, or slot by slot; the paste asks for them and `fk rates` counts their speed, productivity and quality (a quality module's products come out at several qualities, each its own item: see Quality below). Slots: assembling-machine-2 2, -3 4, electric-furnace 2, chemical-plant 3, oil-refinery 3, electric-mining-drill 3, pumpjack 2, lab 2, beacon 2 (chapter 6) |
 | a machine | `entity=assembling-machine-3@legendary`, `recipe=iron-gear-wheel@rare`, `modules=quality-module-3@epic` | an entity, recipe or module at a quality: see Quality below |
-| a machine or row | `beacons=8`, `beacon=speed-module-3` | the beacons that reach it when the layout can't say (a row, beacons placed in another module), and what `cover beacons` lays for it; a placed `Entity<name=beacon, modules=...>` within 3 tiles of a machine's box counts by itself (chapter 6) |
+| a machine or row | `beacons=8`, `beacon=speed-module-3` | the beacons that reach it when the layout can't say (a row, beacons placed in another module), and what `cover_beacons` lays for it; a placed `Entity<name=beacon, modules=...>` within 3 tiles of a machine's box counts by itself (chapter 6) |
 | a machine | `when COND` | the machine runs only while COND holds (chapter 9) |
 | a machine | `guard` | its inserters take only its recipe's ingredients, from a red wire the machine drives; every inserter filters, plain ones too (`cannot-filter` only for a hand the catalog gives no filter slots) |
 | a machine | `fill=50` | = `set NAME.out -> CHEST: if=ITEM<50` and `set NAME.in: if=ITEM<50` on the chest's red wire: the machine stops at most one craft past N, no robots |
-| a row | `inserter=inserter`, `inserter=any` | plain hands, or the lowest hand the network can build, raised by the `hands` step where the flow needs it (the default; with no stock read, the build script's `unread hand=...` line, else the build stops and says so); `inserter=fast-inserter` means fast and nothing else. On a single machine, `inserter=` names the hand at each of its ends: the router's short hands there become that inserter and stay the design's; a long-handed one the route needs stays, with a `named-hand` line |
+| a row | `inserter=inserter`, `inserter=any` | plain hands, or the lowest hand the network can build, raised by the `hands` step where the flow needs it (the default; with no stock read, the build script's `read_surface(..., unread={"hand": ...})`, else the build stops and says so); `inserter=fast-inserter` means fast and nothing else. On a single machine, `inserter=` names the hand at each of its ends: the router's short hands there become that inserter and stay the design's; a long-handed one the route needs stays, with a `named-hand` line |
 | a sealed instance | `size WxH`, `gap N`, `retired`, `temporary until ...` | its frame (a plot's ground), tiles kept free round it, its lifecycle (chapter 12) |
 | any kind | `cb.FIELD=`, `bp.FIELD=` | any setting of any building, as the game's blueprint names it (Circuits, below) |
 
@@ -95,7 +95,7 @@ that list equal to the file); **`game\routing.fk`** holds pieces for steering th
 | `Chest<provider, limit=4>`, `Chest<requester, item=iron-plate, rate=2/s, request=400, max=>`, `Chest<storage>`, `Chest<plain>` | a logistic chest, the robots' end of a net (`plain`: an iron chest off the network). `limit=` the slots it fills; `rate=` what the robots bring a second (the model's bound); `request=` how many it asks for; a requester takes several items (`item="iron-plate,copper-plate"`) and `trash` sends back what it no longer asks for. A requester can drive a net; a provider or storage chest is only a net's end. `chest=` picks the entity for any role: `Chest<provider, chest=active-provider-chest>` is an active provider (robots empty it into storage), `Chest<plain, chest=steel-chest>` a steel chest. `Chest<infinity, item=iron-ore, rate=45/s>` is a god-mode source where things are free (the lab, chapter 13): the stand-in for a mine or a feed that the design itself declares, so the paste lays it and the diff knows it; `rate=` bounds the model | an inserter (chapter 1, 2) |
 | `Lab`, `Lab<rate=2/min>` | one lab, its inserters laid like an Assembler's | inserters (chapter 2) |
 | `Pole`, `Pole<pole=small-electric-pole>` | one pole, pinned, for a cell packed so tight that its pole's tile is part of the design; the power step keeps it and adds the rest | none (chapter 11) |
-| `Roboport` | one roboport, 4x4; it takes robots from a net by an inserter (`net load: chest -> port`); `cover robots` counts it | an inserter (chapter 2) |
+| `Roboport` | one roboport, 4x4; it takes robots from a net by an inserter (`net load: chest -> port`); `cover_robots` counts it | an inserter (chapter 2) |
 | `MinerRow<n, resource>` | n electric drills facing a belt between them, 3 tiles a pair, 7 tall; `drill=burner-mining-drill, fuel=coal` burner drills with a fuel belt (a burner drill needs its `fuel=`). On uranium each drill takes acid: the library's `AcidDrillCell`. In a cell whose frame its belt would leave it lays no belt and drops onto the cell's through-belt | the ore leaves at the row's head (chapter 3) |
 | `OffshorePump<rate=1200/s>` | water from the lake; it stands on the shore, open to the water (`rot 3` faces west, water west of it) | pipes (chapter 10) |
 | `Boiler<fuel=coal>` | `fuel=` is required (any chemical fuel); 3x2, water in and out at its short ends, steam out of its north side (rot 0), coal by an inserter; 60 steam/s on 0.45 coal/s | pipes (chapter 10) |
@@ -172,7 +172,7 @@ port. Fluids have no quality.
 | `Stack<cell=FurnaceCell, n=auto>`, `MinerRow<n=auto>`, a row `n=auto` | the `size` step gives it the fewest cells or machines that meet the surface's `target` lines, the factory's `assert` lines and what its consumers take (a net it drives, a chest or labs with a `rate=`); `n=auto 4..30` bounds it; `out\size.txt` says what each count serves (chapter 5). A `MinerRow<n=auto> @patch(RES)` takes its count from the patch instead: the most drills, within the bounds, standing on the ore with their mining areas off every other resource, laid along the patch's long axis; `size.txt` says what the patch gave. Several rows for a wide patch are yours to write |
 | `built=8`, `built=auto` on a Stack | 12 cells laid out, 8 built (DNP, below), or as many as the targets take |
 | `machine=auto` | picks from the kind's `tiers` line; one choice for every copy of a cell |
-| `modules=auto` | no modules, speed or productivity where the recipe allows; the cheapest pick in raw resources that meets every target (`size --payback 2h` also counts what it draws over two hours) |
+| `modules=auto` | no modules, speed or productivity where the recipe allows; the cheapest pick in raw resources that meets every target (`size(d, payback="2h")` in the build script also counts what it draws over two hours) |
 | `size`, `does-not-fit` | a line that can't meet what is asked; a sized line past its plot or into another frame (the build stops at `place` when entities would overlap) |
 
 Lines grow from their head, so leave them room. Counts sized to a rate balance a net exactly, so
@@ -209,7 +209,7 @@ module GearRib size 16x10 {
 | parameters | `module FurnaceCell<plate, ore=iron-ore> size 7x3`: a parameter without a default is required. `$p` stands for its value wherever a word may stand (a port's item, a net's `items`, a parameter value, a signal, a `set` value, inside a quoted string: `if="green.$in < $lo"`), never for an instance, net or port name, a position or the size. Values are words, numbers or lists; `ins=a\|b` is a list, `$ins[0]` one item of it; there is no arithmetic (chapter 6, 7) |
 | `duty=`, `dnp` | every module takes them; any other parameter it doesn't declare is refused |
 | `buffer` | `module LoopEnd buffer size 1x3 { ... }`: its ports are a buffer's ends (Buffers, below) |
-| overlap | two sealed frames may overlap: an `overlap` warning (declared frames that share tiles warn too, while the hulls don't meet), and the shared tiles are both modules' to route on; `place --overlap a+b` in the build script says a pair is meant (compaction): a line in place of the warning, and `overlap-clash` per tile both lay an entity on |
+| overlap | two sealed frames may overlap: an `overlap` warning (declared frames that share tiles warn too, while the hulls don't meet), and the shared tiles are both modules' to route on; `place(d, overlap=[("a", "b")])` in the build script says a pair is meant (compaction): a line in place of the warning, and `overlap-clash` per tile both lay an entity on |
 | `shape` | `module Mod shape (0,0) (23,0) (23,11) (15,19) (8,19) (0,11) { ... }`: the frame as a closed polygon where `size WxH` stands, its corners cells about the module's origin cell (behind it too); a cell is in the frame when its centre is on or inside the polygon through the corner cells' centres, so every corner and every cell an edge passes through the middle of is in, and the rest of its box is the parent's ground. a pinned port names a cell on the shape's boundary: `@(12, 0, n)` is its outermost cell in column 12 on the north side, and a cell that is not that one is a syntax error; a self-crossing or flat polygon is `bad-shape` and the module is read as its box. `@(x, y, rot r)` turns the polygon about its origin as it turns a box (chapter 6) |
 | the frame read | a sealed module's frame is read in three steps, each refining the last: the **hull** it achieved when it was last built (`out\frames.json`, written by the build: its machines and belts, one tile around, clipped to the frame it was built in; dropped when the module's inside changes), else the **territory** `fk layout` assigned the instance (`out\territories.json`), else the declaration. The parent's layout and build read the hull, so what a module leaves free is its parent's ground; `fk layout FILE MODULE` lays the inside out in the declared or assigned frame; `fk explain FILE INST` prints frame, territory and hull as rows of `#` and `.` (chapter 6) |
 | `fk explain FILE INST` | an instance as its entities and nets, with its size; a module's internals are its own and a parent change never re-routes them |
@@ -269,7 +269,7 @@ On a short line the cells nearest the feed run full and the last ones get what i
   and want them apart.
 - A **ribbon** (`net each`, `bundle`, `width 8`) is laid as one: belts adjacent and in order, turns
   nested, each belt going under only what blocks its own line with a tunnel of its own (a tunnel
-  reaches as far as the fastest tier `route --ug` allows: yellow 5, red 7, blue 9, turbo 11; `--ug any` follows the build's `tier --allow` list), each
+  reaches as far as the fastest tier the route call's `ug=` allows: yellow 5, red 7, blue 9, turbo 11; `ug="any"` follows the `allow` list of a `tier` step before the route), each
   belt joining and leaving from the side. A ribbon that finds no path is reported unrouted, every
   net of it. Refused: nets running different ways, a net in two ribbons, a fluid net, a `lanes`
   pair, a bus, a bundle of one, an odd width (chapter 8).
@@ -409,10 +409,10 @@ the line to write).
 
 A `logistic=` condition reads the logistic network its building stands in: outside every
 roboport's logistic square (25 tiles each way from a roboport's centre) it reads none and the
-building stays off (`disabled_by_control_behavior`). `cover robots` covers such buildings like
+building stays off (`disabled_by_control_behavior`). `cover_robots` covers such buildings like
 logistic chests, and each one left outside is a `logistic-out-of-range` line, said loudly
 (`!! LOGISTIC OUT OF RANGE` in the build's step line, at the top of `report_checks`, and in `fk
-lab` / `fk alone`); on a free surface (the lab) `cover robots` places nothing, so the `Roboport`
+lab` / `fk alone`); on a free surface (the lab) `cover_robots` places nothing, so the `Roboport`
 goes in the design.
 
 ### Any setting of any building: `cb.` and `bp.`
@@ -510,11 +510,11 @@ condition reads `each`.
 
 ## Power
 
-The build's `cover power` step lays the poles every factory needs and `floorplan --bridge-power`
-joins factories to the plant's grid: put no poles in the source (`Pole` pins one where a cell
-needs it). `cover power --pole a,b` allows several kinds, mixed where the first has no spot, and
-the surface file's `power grid X,Y` names the world's grid, whose poles the cover wires to
-(TOOLKIT.md). A `.py` build can lay them with its own calls instead (`power.poles`,
+The build's `cover_power` step lays the poles every factory needs and `floorplan(d,
+bridge_power=True)` joins factories to the plant's grid: put no poles in the source (`Pole` pins
+one where a cell needs it). `cover_power(d, pole=["a", "b"])` allows several kinds, mixed where
+the first has no spot, and the surface file's `power grid X,Y` names the world's grid, whose
+poles the cover wires to (TOOLKIT.md). A build script can lay them with its own calls instead (`power.poles`,
 `robots.ports`: TOOLKIT.md, "Power and roboports as tools").
 
 ```

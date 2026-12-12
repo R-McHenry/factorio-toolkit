@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from fkcore import fluid_route
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore import pack as packmod
 from fkcore.catalog import Catalog
 
@@ -38,15 +38,20 @@ class PipeTest(unittest.TestCase):
     def cat():
         return Catalog.load(packmod.path("catalog.json"))      # the pack's, whatever was imported
 
-    def route(self, opt=""):
-        with open(os.path.join(self.dir, "nauvis.build.fkb"), "w", encoding="utf-8") as fh:
-            fh.write("unread hand=fast-inserter pole=medium-electric-pole\n"
-                     "read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
-                     f"route --only stale --ug yellow {opt}\nwrite_layout\n")
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=self.cat(),
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
-        return {e.name for e in ctx.layouts["t"].entities.values() if e.owner == "~h/w"}
+    def route(self, pipe=""):
+        cat = self.cat()
+
+        def steps_(game):
+            d = B.read_surface(game, "nauvis", cat=cat,
+                               unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+            d = B.read_terrain(d, "none")
+            d = B.elaborate(d, sized=False)
+            d = B.place(d)
+            d = B.route(d, only="stale", ug="yellow", pipe=pipe)
+            return B.write_layout(d)
+        got = buildrun.call(steps_, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0, got.lines())
+        return {e.name for e in got.value.layouts["t"].entities.values() if e.owner == "~h/w"}
 
     def test_sea_block_lays_copper(self):
         names = self.route()
@@ -54,12 +59,12 @@ class PipeTest(unittest.TestCase):
         self.assertLessEqual(names, {"bob-copper-pipe", "bob-copper-pipe-to-ground"})
 
     def test_a_material_by_name(self):
-        self.assertLessEqual(self.route("--pipe stone"), {"sb-stone-pipe",
+        self.assertLessEqual(self.route("stone"), {"sb-stone-pipe",
                                                           "sb-stone-pipe-to-ground"})
 
     def test_iron_by_name(self):
         # (a second build would keep the first one's pipes: a route that stands keeps them)
-        self.assertLessEqual(self.route("--pipe iron"), {"pipe", "pipe-to-ground"})
+        self.assertLessEqual(self.route("iron"), {"pipe", "pipe-to-ground"})
 
     def test_material_words(self):
         cat = self.cat()

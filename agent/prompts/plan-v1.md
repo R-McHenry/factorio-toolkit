@@ -27,7 +27,7 @@ nothing else counts.
 | `docs\examples\lined-column.fk`, `boot-makers.fk` | two designs from that base, each with a lab file that builds to a complete verdict |
 | `docs\TOOLKIT.md`, `LANGUAGE.md`, `BUILDING.md`, `EXAMPLES.md` | the toolkit: commands, the design language, how a base is built of modules, examples |
 | `docs\FAIR-PLAY.md` | what counts as playing the game |
-| `game\` | the world design: `nauvis.fk` (one plot), `world.fk` (the plant and the kit stand in it), `nauvis.build.fkb` (the build's steps), `map.terrain.json` (the ground at tick 0) |
+| `game\` | the world design: `nauvis.fk` (one plot), `world.fk` (the plant and the kit stand in it), `nauvis.build.py` (the build script: Python, one step call a line), `map.terrain.json` (the ground at tick 0) |
 | `game\plan\` | your plan and its notes |
 | `sim\` | the planner: `write\saves\start.zip` is the map with the kit set up, a few ticks in; `bare.zip` the map before it |
 | `RESULT.md` | yours to write: the best score so far, the tick, the commit and what the plan does |

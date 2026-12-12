@@ -6,13 +6,42 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import fkb as fkbmod
-from fkcore import design, fkp
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun, design, fkp
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
 GAME = os.path.join(os.path.dirname(__file__), "..", "games", "redgreen")
+#: the route step of the game's build (games/redgreen/nauvis.build.py)
+ROUTE = dict(only="stale", retry_failed="changed", failed="keep", effort="normal",
+             group_budget=10, hand="any", ug="yellow")
+
+
+def redgreen(game, route=None, ask=None):
+    """The game's build (games/redgreen/nauvis.build.py) as calls, its route step given
+    ``route``'s options beside its own; ``ask`` ((x, y), (x, y)): a route_try in place of the
+    route step and what follows it, the try's draft returned."""
+    d = fb.read_surface(game, "nauvis", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.stop_on(d, "invariant")
+    d = fb.read_terrain(d, "none")
+    d = fb.run_models(d)
+    d = fb.elaborate(d)
+    d = fb.size(d)
+    d = fb.report_rates(d)
+    d = fb.place(d)
+    if ask is not None:
+        return fb.route_try(d, *ask)
+    d = fb.route(d, **dict(ROUTE, **(route or {})))
+    d = fb.hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+    d = fb.tier(d, "minimize", allow=["yellow"])
+    d = fb.cover_power(d, pole="medium-electric-pole")
+    d = fb.cover_robots(d, "logistic")
+    d = fb.floorplan(d)
+    d = fb.checks(d)
+    d = fb.report_bom(d)
+    d = fb.write_layout(d)
+    fb.report_rates(d, later=True)
+    return d
 
 
 class DesignFilesTest(unittest.TestCase):
@@ -49,16 +78,18 @@ class DesignFilesTest(unittest.TestCase):
 class DesignFlowTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fkdesign-")
-        for name in ("main.fk", "nauvis.surface", "nauvis.build.fkb"):
+        for name in ("main.fk", "nauvis.surface"):
             shutil.copy(os.path.join(GAME, name), self.dir)
-        self.script = os.path.join(self.dir, "nauvis.build.fkb")
         self.out = os.path.join(self.dir, "out")
 
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
-    def build(self, **kw):
-        return scriptmod.run_fkb(self.script, cat=CAT, echo=lambda _line: None, resume=False, **kw)
+    def build(self, to=None, echo=lambda _line: None, **kw):
+        """The game's build, ended after the step ``to``; ``kw``: ``redgreen``'s.
+        -> buildrun.BuildRun"""
+        return buildrun.call(lambda game: redgreen(game, **kw), self.dir, echo=echo,
+                             resume=False, until=to)
 
     def read(self, name):
         with open(os.path.join(self.dir, name), encoding="utf-8") as fh:
@@ -92,8 +123,7 @@ class DesignFlowTest(unittest.TestCase):
     def test_the_route_step_alone_lays_the_nets_named(self):
         # route --again NET (fk build --reroute NET): the nets named are laid again
         self.build(to="route")
-        code, _b = self.build(to="route", extra=["route --again gear"])
-        self.assertEqual(code, 0)
+        self.assertEqual(self.build(to="route", route={"again": ["gear"]}).code, 0)
         route_txt = self.read("out/route.txt")
         self.assertIn("main: 1 routed, 11 kept", route_txt)
         self.assertIn("stale     gear: routed again: asked", route_txt)
@@ -174,7 +204,7 @@ class DesignFlowTest(unittest.TestCase):
                 shutil.copy(os.path.join(GAME, "main.fk"), self.dir)
                 self.pieces(swap)
                 said = []
-                code, _ctx = scriptmod.run_fkb(self.script, cat=CAT, echo=said.append, to="elaborate", resume=False)
+                code = self.build(to="elaborate", echo=said.append).code
                 self.assertNotEqual(code, 0)
                 self.assertIn(want, " ".join(said))
 
@@ -187,7 +217,7 @@ class DesignFlowTest(unittest.TestCase):
         self.assertEqual(main(["seed", self.dir, "gear", "splitter 8,30 S"]), 0)
         rec = design.read_all(self.out, "main")["gear"]
         self.assertEqual((rec["status"], rec["seed"]), ("seeded", ["~gear/p0"]))
-        self.assertEqual(self.build(to="route")[0], 0)
+        self.assertEqual(self.build(to="route").code, 0)
         route_txt = self.read("out/route.txt")
         self.assertIn("stale     gear: routed again: seeded by you (fk seed)", route_txt)
         # (5.0: the seed is the net's standing tree and the lane search grows the rest over it)
@@ -208,21 +238,22 @@ class DesignFlowTest(unittest.TestCase):
         self.build(to="route")
         before = {n: sorted(r["lay"].xy(e) for e in r["ents"])
                   for n, r in design.read_all(self.out, "main").items()}
-        self.assertEqual(self.build(to="route", extra=["route --area 14,20,27,33"])[0], 0)
+        self.assertEqual(self.build(to="route", route={"area": (14, 20, 27, 33)}).code, 0)
         text = self.read("out/route.txt")
-        m = re.search(r"route --area 14,20,27,33: (\d+) nets there routed again, (\d+) outside "
+        m = re.search(r"route\(area=\(14,20,27,33\)\): (\d+) nets there routed again, (\d+) outside "
                       r"stand as they are", text)
         self.assertIsNotNone(m, text)
         inside, outside = int(m.group(1)), int(m.group(2))
         self.assertEqual(inside + outside, 12)
-        self.assertIn("stale     gear: routed again: in the area (route --area)", text)
+        self.assertIn("stale     gear: routed again: in the area (route(area=...))", text)
         recs = design.read_all(self.out, "main")
         stood = [n for n, r in recs.items() if r["status"] == "kept"]
         self.assertEqual(len(stood), outside)
         for n in stood:                                  # exactly as they were
             self.assertEqual(sorted(recs[n]["lay"].xy(e) for e in recs[n]["ents"]), before[n])
-        with self.assertRaises(fkbmod.FkbError):
-            self.build(to="route", extra=["route --area 1,2,3"])
+        bad = self.build(to="route", route={"area": (1, 2, 3)})    # a StepError: code 2
+        self.assertEqual(bad.code, 2)
+        self.assertIn("route(area=...)", bad.error)
 
     def test_a_net_that_fails_keeps_the_route_that_stands(self):
         # route --failed keep (the default): paste and fix after, without losing a working belt
@@ -236,13 +267,13 @@ class DesignFlowTest(unittest.TestCase):
         def no_gear(cat, job, *a, **k):
             return (None, "no way (test)") if job.net == "gear" else real(cat, job, *a, **k)
         with mock.patch.object(route, "_route_in", no_gear):
-            self.assertEqual(self.build(to="route", extra=["route --again gear"])[0], 0)
+            self.assertEqual(self.build(to="route", route={"again": ["gear"]}).code, 0)
             self.assertIn(f"standing  gear: unrouted; its last route ({had} carriers) stands",
                           self.read("out/route.txt"))
             rec = design.read_all(self.out, "main")["gear"]
             self.assertEqual((rec["status"], len(rec["ents"])), ("unrouted", had))
-            self.assertEqual(self.build(to="route", extra=[
-                "route --again gear", "route --failed drop --retry-failed always"])[0], 0)
+            self.assertEqual(self.build(to="route", route={
+                "again": ["gear"], "failed": "drop", "retry_failed": "always"}).code, 0)
         self.assertNotIn("standing  gear", self.read("out/route.txt"))
         self.assertEqual(design.read_all(self.out, "main")["gear"]["ents"], [])
 
@@ -251,14 +282,16 @@ class DesignFlowTest(unittest.TestCase):
         from fkcore.__main__ import main
         self.build(to="route")
         before = {n: (r["status"], len(r["ents"])) for n, r in design.read_all(self.out, "main").items()}
-        self.assertEqual(self.build(extra=["route --try 0,52:20,52"])[0], 0)
-        text = self.read("out/route.txt")
+        got = self.build(ask=((0, 52), (20, 52)))
+        self.assertEqual(got.code, 0)
+        text = "\n".join(got.value.report)
         self.assertRegex(text, r"main: try 0,52 -> 20,52: \d+ carriers, .*nothing laid")
         self.assertIn("transport-belt 0,52", text)                  # its origin cell
         after = {n: (r["status"], len(r["ents"])) for n, r in design.read_all(self.out, "main").items()}
         self.assertEqual(after, before)
-        with self.assertRaises(fkbmod.FkbError):
-            self.build(extra=["route --try 0,52:x"])
+        bad = self.build(ask=((0, 52), "x"))                  # a StepError: code 2
+        self.assertEqual(bad.code, 2)
+        self.assertIn("route_try(d, (x, y), (x, y))", bad.error)
 
     def test_unroute_routes_a_net_again(self):
         self.build(to="route")

@@ -7,15 +7,21 @@ import unittest
 from unittest import mock
 
 from fkcore import connect, fkp, steps, terrain
-from fkcore import script as scriptmod
+from fkcore import buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate_file
 
 CAT = Catalog.load()
 GAME = os.path.join(os.path.dirname(__file__), "..", "games", "nauvis-terrain")
-SOURCES = ("nauvis.surface", "nauvis.build.fkb", "iron.fk", "gears.fk", "map.terrain.json")
+SOURCES = ("nauvis.surface", "nauvis.build.py", "iron.fk", "gears.fk", "map.terrain.json")
 LAB = os.path.join(os.path.dirname(__file__), "..", "games", "lab-terrain")
-LAB_SOURCES = ("lab.surface", "lab.build.fkb", "iron.fk", "gears.fk", "lab.terrain.json")
+LAB_SOURCES = ("lab.surface", "lab.build.py", "iron.fk", "gears.fk", "lab.terrain.json")
+
+
+def build(script):
+    """The game's build script run in its folder: (BuildRun, the last step's draft)."""
+    got = buildrun.run(script, echo=lambda _l: None, resume=False)
+    return got, got.load()
 
 
 class NauvisTerrainTest(unittest.TestCase):
@@ -24,8 +30,8 @@ class NauvisTerrainTest(unittest.TestCase):
         cls.dir = tempfile.mkdtemp(prefix="fknauvisterrain-")
         for name in SOURCES:
             shutil.copy(os.path.join(GAME, name), cls.dir)
-        cls.code, cls.ctx = scriptmod.run_fkb(os.path.join(cls.dir, "nauvis.build.fkb"), cat=CAT,
-                                     echo=lambda _l: None, resume=False)
+        cls.got, cls.ctx = build(os.path.join(cls.dir, "nauvis.build.py"))
+        cls.code = cls.got.code
         cls.t = terrain.load(os.path.join(cls.dir, "map.terrain.json"))
 
     @classmethod
@@ -44,8 +50,8 @@ class NauvisTerrainTest(unittest.TestCase):
                          [(1, 874, 450303), (2, 329, 876377)])
 
     def test_builds_with_only_the_no_power_lines(self):
-        self.assertEqual(self.code, 0, self.ctx.log)
-        self.assertEqual(sorted((s, c.code, c.where) for s, c in self.ctx.found
+        self.assertEqual(self.code, 0, self.got.lines())
+        self.assertEqual(sorted((s, c.code, c.where) for s, c in self.got.found
                                 if c.code not in ADVICE),
                          [("floorplan", "NO_POWER", "nauvis gears"),
                           ("floorplan", "NO_POWER", "nauvis iron")])
@@ -93,10 +99,9 @@ class BadPlacementTest(unittest.TestCase):
                 src = fh.read()
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(src.replace("@(75, 60)", "@(95, 100)"))     # into the pond's body
-            code, ctx = scriptmod.run_fkb(os.path.join(folder, "nauvis.build.fkb"), cat=CAT,
-                                 echo=lambda _l: None, resume=False)
-            self.assertEqual(code, 0, ctx.log)                     # a check, never a gate
-            on = [c for _s, c in ctx.found if c.code == "on-water-or-cliff"]
+            got, _ctx = build(os.path.join(folder, "nauvis.build.py"))
+            self.assertEqual(got.code, 0, got.lines())             # a check, never a gate
+            on = [c for _s, c in got.found if c.code == "on-water-or-cliff"]
             smelt = [c for c in on if c.where.startswith("nauvis:iron/smelt/")]
             # 77 of the row's 100 entities; the rest stand on the shore
             self.assertEqual(len(smelt), 77, [str(c) for c in on][:5])
@@ -123,10 +128,9 @@ class LabTerrainTest(unittest.TestCase):
             for name in LAB_SOURCES:
                 shutil.copy(os.path.join(LAB, name), folder)
             with mock.patch.dict(os.environ, {"FK_LINK": "off"}):
-                code, ctx = scriptmod.run_fkb(os.path.join(folder, "lab.build.fkb"), cat=CAT,
-                                     echo=lambda _l: None, resume=False)
-            self.assertEqual(code, 0, ctx.log)
-            self.assertEqual(sorted(c.code for _s, c in ctx.found if c.code not in ADVICE),
+                got, ctx = build(os.path.join(folder, "lab.build.py"))
+            self.assertEqual(got.code, 0, got.lines())
+            self.assertEqual(sorted(c.code for _s, c in got.found if c.code not in ADVICE),
                              ["NO_POWER", "NO_POWER"])
             for factory in ("iron", "gears"):
                 with open(os.path.join(folder, f"{factory}.fkp"), encoding="utf-8") as fh:

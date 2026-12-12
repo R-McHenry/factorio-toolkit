@@ -1934,7 +1934,7 @@ def _patched_settings(lay):
     """{key: {attr: value}} of the circuit settings on the rows a script's patch marked
     (``patch=``, ``script.PATCH_ATTR``): the designer's (SPEC S3), which the source's ``set``
     lines laid again here must not write over."""
-    from .script import PATCH_ATTR
+    from .routestep import PATCH_ATTR
     attrs = codec.CIRCUIT_ATTRS + codec.RAW_ATTRS
     return {k: {a: e.attrs[a] for a in attrs if a in e.attrs}
             for k, e in lay.entities.items() if e.attrs.get(PATCH_ATTR)}

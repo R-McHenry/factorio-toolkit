@@ -101,6 +101,21 @@ sys.path.insert(0, ROOT)
 
 from fkcore import link  # noqa: E402
 
+#: the game folder's own build script in the fk lab checks: what any takes with no stock read,
+#: and the surface (fk lab builds on the lab surface with a workspace script of its own)
+NAUVIS_BUILD = '''from fkcore.build import *  # noqa: F403 - the steps
+
+
+def build(game, fresh=False):
+    return read_surface(game, "nauvis", fresh=fresh,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+
+
+if __name__ == "__main__":
+    import sys
+    build(sys.argv[1], fresh="--fresh" in sys.argv[2:])
+'''
+
 EXE = os.environ.get("FK_LAPTOP_FACTORIO",
                      r"C:\Program Files (x86)\Steam\steamapps\common\Factorio\bin\x64\factorio.exe")
 BASE = os.path.join(ROOT, "out", "laptop-server")
@@ -1567,8 +1582,7 @@ def check_lab():
     shutil.copy(os.path.join(ROOT, "agent", "docs", "examples", "smelting.fk"), game)
     for name, text in (("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
                         "catalog  base\n\nplace iron = smelting origin 10,90 rot 0 size 26x26\n"),
-                       ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                            "read_surface nauvis\n")):
+                       ("nauvis.build.py", NAUVIS_BUILD)):
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
     for k in range(100):
@@ -2164,16 +2178,14 @@ def check_circuits():
     text; then the diff, before and after raw fields are changed by hand."""
     import json
     import tempfile
-    from fkcore import lab
-    from fkcore import script as scriptmod
+    from fkcore import buildrun, lab, togame
     run = tempfile.mkdtemp(prefix="fkcircuits-")
     game = os.path.join(run, "game")
     os.makedirs(game)
     for name, text in (("alert.fk", ALERT_FK),
                        ("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
                         "catalog  base\n\nplace alert = alert origin 10,10 rot 0 size 48x12\n"),
-                       ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                            "read_surface nauvis\n")):
+                       ("nauvis.build.py", NAUVIS_BUILD)):
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
     # AREA is the slot's box, filled in per call (the Lua has % signs of its own)
@@ -2230,15 +2242,15 @@ def check_circuits():
                 ok &= got["speaker"]["fulfilled"] is holds and got["panel"]["shows"] == shows
                 ok &= got["speaker"]["sees"] == n and got["panel"]["sees"] == n
             ws = lab.workspace(game, "alert")
-            with open(os.path.join(ws, "lab.build.fkb"), encoding="utf-8") as fh:
-                script = [ln for ln in fh.read().splitlines() if not ln.startswith("apply")]
-            with open(os.path.join(ws, "check.fkb"), "w", encoding="utf-8") as fh:
-                fh.write("\n".join(script) + "\n")
 
             def hand():
-                _code, ctx = scriptmod.run_fkb(os.path.join(ws, "check.fkb"),
-                                               echo=lambda _s: None, link=r, game=True, resume=False)
-                return [c.msg for _step, c in ctx.found if c.code == "by-hand"]
+                # the workspace's build again, then its diff (no apply): the hand edits found
+                buildrun.run(os.path.join(ws, "lab.build.py"), ws, echo=lambda _s: None,
+                             resume=False)
+                _code, g = togame.lines(ws, [togame.line("diff", scope="all")],
+                                        stop_on=("invariant",), echo=lambda _s: None, link=r,
+                                        label="lab.build.py")
+                return [c.msg for _step, c in (g.found if g else []) if c.code == "by-hand"]
             before = hand()
             print(f"hand edits after the build: {len(before)}")
             r.lua(edit.replace("AREA", box))
@@ -2291,8 +2303,7 @@ def check_fluidports(seconds=60):
     for name, text in (("acid.fk", FLUIDPORTS),
                        ("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
                         "catalog  base\n\nplace acid = acid origin 0,0 rot 0 size 34x10\n"),
-                       ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                            "read_surface nauvis\n")):
+                       ("nauvis.build.py", NAUVIS_BUILD)):
         with open(os.path.join(game, name), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
     out, ok = [], {}
@@ -2441,22 +2452,32 @@ for _, n in pairs({'medium-electric-pole', 'assembling-machine-1'}) do st.insert
 rcon.print('ok')"""
 
 
+def _flow_steps(game):
+    """The flow up to write_layout, on paper (no size step: elaborate reads no sizing)."""
+    from fkcore import build as B
+    d = B.read_surface(game, "nauvis",
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d, sized=False)
+    d = B.report_rates(d)
+    d = B.place(d)
+    d = B.route(d, only="stale", ug="yellow")
+    d = B.cover_power(d, pole="medium-electric-pole")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
+
 def _flow_build(files, name):
-    """Build a .fk on paper in a temp dir (the flow up to write_layout): -> its .fkp Layout."""
+    """Build a .fk on paper in a temp dir (the flow up to write_layout): -> (its .fkp Layout,
+    the build's last step data)."""
     import tempfile
-    from fkcore import fkp
-    from fkcore import script as scriptmod
+    from fkcore import buildrun, fkp
     d = tempfile.mkdtemp(prefix="fkpower-")
-    files = dict(files)
-    files.setdefault("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                         "read_surface nauvis\nread_terrain none\nelaborate\n"
-                     "report_rates\nplace\nroute --only stale --ug yellow\n"
-                     "cover power --pole medium-electric-pole\nfloorplan\nreport_checks\n"
-                     "write_layout\n")
-    for fn, text in files.items():
+    for fn, text in dict(files).items():
         with open(os.path.join(d, fn), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
-    code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), echo=lambda _l: None, resume=False)
+    ctx = buildrun.call(_flow_steps, d, echo=lambda _l: None, resume=False).value
     lay = fkp.load(os.path.join(d, f"{name}.fkp"))
     shutil.rmtree(d, True)
     return lay, ctx
@@ -2593,8 +2614,7 @@ def check_powershed():
     for name, text in (("shed.fk", SHED_FK),
                        ("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
                         "catalog  base\n\nplace shed = shed origin 10,10 rot 0 size 30x12\n"),
-                       ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                            "read_surface nauvis\n")):
+                       ("nauvis.build.py", NAUVIS_BUILD)):
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
     ok = {}
@@ -3009,8 +3029,7 @@ def check_machines(seconds=30):
              "nauvis.surface": "surface  nauvis\nmode     play\nterrain  none\ncatalog  base\n\n"
                                "place line = foundries origin 0,0 rot 0 size 24x12\n"
                                "place piped = piped origin 0,14 rot 0 size 28x12\n",
-             "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                 "read_surface nauvis\n"}
+             "nauvis.build.py": NAUVIS_BUILD}
     for name, text in files.items():
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)

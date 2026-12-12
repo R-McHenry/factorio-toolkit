@@ -9,6 +9,8 @@ fkcore/apply.py
 fkcore/avail.py
 fkcore/background.py
 fkcore/balance.py
+fkcore/build.py
+fkcore/buildrun.py
 fkcore/buildstock.py
 fkcore/capture.py
 fkcore/catalog.py
@@ -68,7 +70,6 @@ fkcore/robust.py
 fkcore/root.py
 fkcore/routesettings.py
 fkcore/scene.py
-fkcore/script.py
 fkcore/sense.py
 fkcore/settings.py
 fkcore/settingwords.py

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from fkcore import centres, connect, expand, fkp, lang, rates, route
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -87,19 +87,25 @@ class LabsFromAChestTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, d, True)
         far = LABS.replace("@(2, 5)", "@(2, 21)").replace("@(8, 5)", "@(8, 21)").replace(
             "@(5, 8)", "@(14, 21)")
-        script = os.path.join(d, "nauvis.build.fkb")
         files = {"nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place t = t origin 0,0 rot 0 size 30x30\n",
-                 "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                     "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                     "place\nroute --ug yellow\nfloorplan\nreport_checks\n"}
+                                   "place t = t origin 0,0 rot 0 size 30x30\n"}
+
+        def steps_(game):
+            b = B.read_surface(game, "nauvis", cat=CAT,
+                               unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+            b = B.read_terrain(b, "none")
+            b = B.elaborate(b)
+            b = B.place(b)
+            b = B.route(b, ug="yellow")
+            b = B.floorplan(b)
+            return B.checks(b)
         for src, hand in ((LABS, True), (far, False)):
             for name, text in dict(files, **{"t.fk": src}).items():
                 with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                     fh.write(text)
-            code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
-            self.assertEqual(code, 0, ctx.log)
-            clogs = [c.where for _s, c in ctx.found if c.code == "CLOG"]
+            ctx = buildrun.call(steps_, d, echo=lambda _l: None, resume=False)
+            self.assertEqual(ctx.code, 0, ctx.log)
+            clogs = [c.where for _s, c in ctx.value.found if c.code == "CLOG"]
             with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
                 route_txt = fh.read()
             if hand:

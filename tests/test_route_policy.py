@@ -119,7 +119,7 @@ class PolicyTest(unittest.TestCase):
         other = {"x": dict(r.memo["x"], key="other ground")}
         never, fake = self.run_fake(memo=other, retry="never")
         self.assertEqual(fake.calls, ["y"])                 # not searched though its ground moved
-        self.assertIn("--retry-failed never", never.failed["x"])
+        self.assertIn("retry_failed=\"never\"", never.failed["x"])
         self.assertEqual(never.failed["x"].count("not searched again"), 1)
         twice, _fake = self.run_fake(memo={"x": dict(r.memo["x"],
                                                                     why=never.failed["x"])},

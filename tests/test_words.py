@@ -1,5 +1,5 @@
 """The designer's words and who owns a route piece (SPEC part 7): ``seed`` and ``unroute`` in
-the ``.fk`` source and as script calls, ``hold``, ``route --skip``, and ``design.owners``.
+the ``.fk`` source and as script calls, ``hold``, ``route(skip=...)``, and ``design.owners``.
 
 Offline on ``games/redgreen`` built to its route step (about a second a build); sized at about
 fifteen seconds.
@@ -12,8 +12,9 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from fkcore import centres, design, fkp, script  # noqa: E402
-from fkcore import fkb as fkbmod, script as scriptmod  # noqa: E402
+from fkcore import buildrun, centres, design, fkp  # noqa: E402
+from fkcore.build import (elaborate, hold, place, read_surface, read_terrain,  # noqa: E402
+                          report_rates, route, run_models, seed, size, stop_on, unroute)
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
@@ -28,29 +29,45 @@ def places(rec, ents=None):
 
 
 class Case(unittest.TestCase):
+    def setUp(self):
+        self.scripts = {}
+
     def game(self):
         d = tempfile.mkdtemp(prefix="fkwords-")
         self.addCleanup(shutil.rmtree, d, True)
-        for n in ("main.fk", "nauvis.surface", "nauvis.build.fkb"):
+        for n in ("main.fk", "nauvis.surface"):
             shutil.copy(os.path.join(GAME, n), d)
         return d
 
-    def script(self, d, before_route=(), route=""):
-        """The game's script with lines before its route step and words on it."""
-        with open(os.path.join(GAME, "nauvis.build.fkb"), encoding="utf-8") as fh:
-            out = []
-            for ln in fh.read().split("\n"):
-                if ln.startswith("route "):
-                    out += list(before_route)
-                    ln = ln.split("#")[0].rstrip() + " " + route
-                out.append(ln)
-        with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("\n".join(out))
+    def script(self, d, before_route=(), route=None):
+        """The game's build with calls before its route step ([(word, net, *pieces)]: seed,
+        unroute, hold) and options on it."""
+        self.scripts[d] = (tuple(before_route), dict(route or {}))
 
-    def build(self, d, runner=scriptmod.run_fkb):
-        code, _ctx = runner(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
-                            echo=lambda _line: None, to="route", resume=False)
-        self.assertEqual(code, 0)
+    def run_build(self, d):
+        """The game's build (``games/redgreen``'s script) up to its route step. -> BuildRun"""
+        words, options = self.scripts.get(d, ((), {}))
+
+        def steps_(game):
+            b = read_surface(game, "nauvis", cat=CAT,
+                             unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+            b = stop_on(b, "invariant")
+            b = read_terrain(b, "none")
+            b = run_models(b)
+            b = elaborate(b)
+            b = size(b)
+            b = report_rates(b)
+            b = place(b)
+            for word, net, *pieces in words:
+                b = {"seed": seed, "unroute": unroute, "hold": hold}[word](b, net, *pieces)
+            return route(b, **dict(dict(only="stale", retry_failed="changed", failed="keep",
+                                        effort="normal", group_budget=10, hand="any",
+                                        ug="yellow"), **options))
+        return buildrun.call(steps_, d, echo=lambda _line: None, resume=False, until="route")
+
+    def build(self, d):
+        got = self.run_build(d)
+        self.assertEqual(got.code, 0, got.error)
         with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
             return fh.read()
 
@@ -79,7 +96,7 @@ class OwnersTest(Case):
 
     def test_each_piece_of_a_built_factory_has_one_owner(self):
         d = self.game()
-        self.script(d, [f"seed gear '{PIECE}'", "hold cable"])
+        self.script(d, [("seed", "gear", PIECE), ("hold", "cable")])
         self.build(d)                      # cable has no route yet: held from the next build
         self.build(d)
         recs = self.recs(d)
@@ -107,7 +124,7 @@ class SeedTest(Case):
 
     def test_the_source_word_and_the_script_call_lay_the_same_route(self):
         a, b = self.game(), self.game()
-        self.script(a, [f"seed gear '{PIECE}'"])
+        self.script(a, [("seed", "gear", PIECE)])
         self.source(b, f'seed gear "{PIECE}"')
         ta, tb = self.build(a), self.build(b)
         for txt in (ta, tb):
@@ -123,14 +140,14 @@ class SeedTest(Case):
         self.source(d, f'seed gear "{PIECE}"')
         self.build(d)
         first = places(self.recs(d)["gear"])
-        for runner in (scriptmod.run_fkb, script.run_fkb):
-            txt = self.build(d, runner)
+        for _build in range(2):
+            txt = self.build(d)
             self.assertIn("gear: its seed stands (1 pieces)", txt)
             self.assertNotIn("gear: routed again", txt)
             rec = self.recs(d)["gear"]
             self.assertEqual((places(rec), rec["seed"]), (first, ["~gear/p0"]))
         # and when the net is routed again, it is routed through the piece (S3)
-        self.script(d, route="--again gear")
+        self.script(d, route={"again": ["gear"]})
         self.build(d)
         rec = self.recs(d)["gear"]
         self.assertIn(("splitter", 8, 30, 8), places(rec))
@@ -140,17 +157,16 @@ class SeedTest(Case):
         d = self.game()
         self.source(d, 'seed nonet "splitter 8,30 S"\nseed gear "splitter nowhere"\n'
                        "unroute nonet")
-        code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _line: None, to="route", resume=False)
-        self.assertEqual(code, 0)
-        got = sorted((c.code, c.where) for step, c in ctx.found
+        ran = self.run_build(d)
+        self.assertEqual(ran.code, 0, ran.error)
+        got = sorted((c.code, c.where) for step, c in ran.found
                      if step == "route" and c.code in ("seed", "unroute"))
         self.assertEqual(got, [("seed", "main net gear"), ("seed", "main net nonet"),
                                ("unroute", "main net nonet")])
-        self.script(d, ["seed gear"])
-        with self.assertRaises(fkbmod.FkbError):
-            scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _line: None,
-                     to="route", resume=False)
+        self.script(d, [("seed", "gear")])                # a seed call that names no piece
+        ran = self.run_build(d)
+        self.assertEqual(ran.code, 2)
+        self.assertIn("seed(d, 'gear'): name its pieces", ran.error)
 
     def test_seed_is_a_word_only_at_the_files_top_level(self):
         from fkcore import lang
@@ -175,10 +191,10 @@ class UnrouteTest(Case):
                 self.build(d)
                 self.assertNotIn("gear: routed again", self.build(d))
                 if how == "script":
-                    self.script(d, ["unroute gear"])
+                    self.script(d, [("unroute", "gear")])
                 else:
                     self.source(d, "unroute gear")
-                txt = self.build(d, script.run_fkb if how == "script" else scriptmod.run_fkb)
+                txt = self.build(d)
                 self.assertIn("gear: routed again: unrouted by you", txt)
                 rec = self.recs(d)["gear"]
                 self.assertEqual((rec["status"], rec["seed"]), ("routed", []))
@@ -186,9 +202,9 @@ class UnrouteTest(Case):
 
     def test_unroute_drops_a_seed_too(self):
         d = self.game()
-        self.script(d, [f"seed gear '{PIECE}'"])
+        self.script(d, [("seed", "gear", PIECE)])
         self.build(d)
-        self.script(d, ["unroute gear"])
+        self.script(d, [("unroute", "gear")])
         self.build(d)
         self.assertEqual(self.recs(d)["gear"]["seed"], [])
 
@@ -200,7 +216,7 @@ class HoldAndSkipTest(Case):
         d = self.game()
         self.build(d)
         before = places(self.recs(d)["gear"])
-        self.script(d, ["hold gear"], route="--again gear")
+        self.script(d, [("hold", "gear")], route={"again": ["gear"]})
         txt = self.build(d)
         # the count is the router's own (main's 69, the router branch's 53)
         self.assertIn(f"main: held gear: {len(before)} carriers stand as you hold them", txt)
@@ -238,7 +254,7 @@ class HoldAndSkipTest(Case):
     def test_a_net_the_script_skips_is_left_entirely_alone(self):
         # SPEC S6: the designer skips it in the build script
         d = self.game()
-        self.script(d, route="--skip gear")
+        self.script(d, route={"skip": ["gear"]})
         txt = self.build(d)
         self.assertIn("manual    gear: the build script leaves it to you (route --skip)", txt)
         rec = self.recs(d).get("gear")

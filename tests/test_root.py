@@ -22,14 +22,14 @@ import tempfile
 import unittest
 
 from fkcore import __main__ as cli, compose, fkp, look, root, surface
-from fkcore import script as scriptmod
+from fkcore import buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, load
 
 CAT = Catalog.load()
 GAME = os.path.join(os.path.dirname(__file__), "..", "games", "nauvis")
 SOURCES = ("main.fk", "plant.fk", "boot.fk", "plant-w3.json", "nauvis.surface",
-           "nauvis.build.fkb")
+           "nauvis.build.py")
 LAYOUTS = ("main.fkp", "plant.fkp", "boot.fkp")
 CHAIN = """\
 fkp 2 surface nauvis
@@ -178,21 +178,22 @@ class FlowTest(World):
     """The migrated world builds the same layout: the flow, the .fkp files and the checks."""
 
     def build(self):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        return code, ctx
+        """-> (exit code, what the build's last step returned, its summary lines)."""
+        ran = buildrun.run(os.path.join(self.dir, "nauvis.build.py"), self.dir,
+                           echo=lambda _l: None, resume=False)
+        return ran.code, ran.load(), ran.log
 
     def test_the_world_builds_the_same_before_and_after_the_migration(self):
-        code, was = self.build()
-        self.assertEqual(code, 0, was.log)
+        code, was, log = self.build()
+        self.assertEqual(code, 0, log)
         rows = was.composed.rows()
         files = {}
         for n in ("main.fkp", "plant.fkp", "boot.fkp", "nauvis.fkp"):
             with open(os.path.join(self.dir, n), encoding="utf-8") as fh:
                 files[n] = fh.read()
         self.migrate()
-        code, now = self.build()
-        self.assertEqual(code, 0, now.log)
+        code, now, log = self.build()
+        self.assertEqual(code, 0, log)
         self.assertEqual(now.composed.rows(), rows)               # the same world, key for key
         self.assertEqual(now.composed.problems, [])
         for name, text in files.items():

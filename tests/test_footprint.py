@@ -382,11 +382,11 @@ class SourceRegionTest(unittest.TestCase):
         return d
 
     def _gear(self, d):
-        from fkcore import fkb as fkbmod, script as scriptmod
-        code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), to="route", cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0)
-        lay = ctx.layouts["main"]
+        from fkcore import buildrun
+        ran = buildrun.run(os.path.join(d, "nauvis.build.py"), d, until="route",
+                           echo=lambda _l: None, resume=False)
+        self.assertEqual(ran.code, 0, ran.error)
+        lay = ran.load("route").layouts["main"]
         tiles = {t for e in lay.entities.values() if e.owner == "~gear"
                  for t in lay.cells(CAT, e)}
         with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
@@ -433,11 +433,12 @@ class SourceRegionTest(unittest.TestCase):
     def test_keep_out_in_a_module_and_live_are_refused(self):
         with self.assertRaises(lang.FkSyntaxError):
             lang.parse('module M size 4x4 {\n  keep-out "water"\n}\n', "t.fk")
-        from fkcore import fkb as fkbmod, script as scriptmod
+        from fkcore import buildrun
         d = self._game("keep-out live")
-        with self.assertRaises(fkbmod.FkbError):
-            scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), to="route", cat=CAT,
-                     echo=lambda _l: None, link=False, resume=False)
+        ran = buildrun.run(os.path.join(d, "nauvis.build.py"), d, until="route",
+                           echo=lambda _l: None, resume=False)
+        self.assertEqual(ran.code, 2, ran.error)              # a StepError: refused
+        self.assertIn("live", ran.error)
 
 
 class LookFootprintTest(unittest.TestCase):

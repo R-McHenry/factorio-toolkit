@@ -2,15 +2,16 @@
 
     python tools/buildbench.py GAME_DIR [--from STEP] [--to STEP] [--cap S] [--no-stop]
                                [--keep] [--in-place] [--slow S] [--top N] [--tree PATH]
-                               [--script lab.build.fkb]
+                               [--script lab.build.py]
 
 Copies GAME_DIR (a run's ``game\\``, without ``out/fkp-history``) to a temporary folder and runs
-PATH's fkcore build there (default: this tree), offline, from STEP (default ``read_surface``; a
+PATH's fkcore build there (default: this tree), offline, by the folder's Python build script
+(``fkcore.buildrun.run``), from STEP (default ``read_surface``; a
 later step starts from the checkpoints the folder holds) to STEP (default ``report_checks``, the
 end of the design half). It prints each step's time, each route net of ``--slow`` seconds or more
 (default 2), and for each step of ``--slow`` or more the ``--top`` (default 6) fkcore frames its
 stack samples (every 0.1 s) were in most. At ``--cap`` seconds (default 30: a slow action's first 30 s say where its
-time goes) it stops with what it has. ``--no-stop`` drops the script's ``stop_on`` lines, to reach
+time goes) it stops with what it has. ``--no-stop`` drops the script's ``stop_on(...)`` calls, to reach
 the steps after a stop. ``--keep`` keeps the copy and prints where (its checkpoints let the next
 probe start later with ``--from``); ``--in-place`` runs in GAME_DIR itself (a kept copy). Exit 0
 when it reached STEP, 3 when the cap stopped it.
@@ -25,6 +26,7 @@ import collections
 import contextlib
 import io
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -32,6 +34,8 @@ import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+#: a line of a build script that adds stop codes (``d = stop_on(d, "invariant")``)
+_STOP_ON = re.compile(r"^\s*(?:\w+\s*=\s*)?stop_on\(.*\)\s*(?:#.*)?$")
 
 
 def main(argv=None):
@@ -46,11 +50,11 @@ def main(argv=None):
     ap.add_argument("--no-stop", action="store_true")
     ap.add_argument("--keep", action="store_true")
     ap.add_argument("--in-place", action="store_true")
-    # 2.1.32: a lab workspace (fk lab) builds by lab.build.fkb
-    ap.add_argument("--script", default="nauvis.build.fkb")
+    # 2.1.32: a lab workspace (fk lab) builds by lab.build.py
+    ap.add_argument("--script", default="nauvis.build.py")
     a = ap.parse_args(argv)
     sys.path.insert(0, os.path.abspath(a.tree))
-    from fkcore import fkb, route, script as scriptmod
+    from fkcore import buildrun, route
 
     if a.in_place:
         tmp, game = None, os.path.abspath(a.game)
@@ -61,7 +65,7 @@ def main(argv=None):
     if a.no_stop:
         script = os.path.join(game, a.script)
         with open(script, encoding="utf-8") as fh:
-            keep = [ln for ln in fh if not ln.lstrip().startswith("stop_on")]
+            keep = [ln for ln in fh if not _STOP_ON.match(ln)]
         with open(script, "w", encoding="utf-8") as fh:
             fh.writelines(keep)
     began = time.monotonic()
@@ -86,20 +90,22 @@ def main(argv=None):
         else:
             shutil.rmtree(tmp, ignore_errors=True)
 
-    for name in fkb.STEPS:
-        fn = getattr(scriptmod.Build, "_do_" + name)
+    class Timed:
+        """The run context's watch (``buildrun.Run``): told before and after every step."""
+        t = 0.0
 
-        def timed(b, args, name=name, fn=fn):
-            where["step"], t = name, time.monotonic()
-            try:
-                return fn(b, args)
-            finally:
-                net_done(time.monotonic())
-                took = time.monotonic() - t
-                say(f"step {name:<14} {took:8.1f} s")
-                if took >= a.slow:
-                    hot(name)
-        setattr(scriptmod.Build, "_do_" + name, timed)
+        def before(self, name, _label):
+            where["step"], self.t = name, time.monotonic()
+
+        def after(self, name, _label, _summary, _took):
+            net_done(time.monotonic())
+            took = time.monotonic() - self.t
+            say(f"step {name:<14} {took:8.1f} s")
+            if took >= a.slow:
+                hot(name)
+
+        def echo(self, _line):
+            pass
 
     def net_done(now):
         if where["net"] is not None and now - where["net_at"] >= a.slow:
@@ -128,7 +134,7 @@ def main(argv=None):
             seen = set()
             while f is not None:
                 c = f.f_code
-                if os.sep + "fkcore" + os.sep in c.co_filename and "script.py" not in c.co_filename:
+                if os.sep + "fkcore" + os.sep in c.co_filename and "buildrun.py" not in c.co_filename:
                     seen.add(f"{os.path.basename(c.co_filename)}:{c.co_name}:{f.f_lineno}")
                 f = f.f_back
             for x in seen:
@@ -143,7 +149,9 @@ def main(argv=None):
 
     os.chdir(game)
     with contextlib.redirect_stdout(io.StringIO()):
-        code, _b = scriptmod.run_fkb(a.script, echo=print, resume=False, to=a.to)
+        got = buildrun.run(os.path.abspath(a.script), echo=print, resume=False, watch=Timed(),
+                           until=a.to)
+        code = got.code
     say(f"done to {a.to}: exit {code}")
     os.chdir(HERE)
     finish()

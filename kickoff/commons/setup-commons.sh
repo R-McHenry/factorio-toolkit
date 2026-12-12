@@ -74,7 +74,7 @@ run mkdir -p $C/host-run
 run cp -r $TK/kickoff/template/game $G
 run chown -R computah:computah $C/host-run
 run "su computah -c 'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 60 python3 -m fkcore read-terrain . --surface nauvis --area=-192,-192,191,191 --name map'"
-run "su computah -c 'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 120 python3 -m fkcore build nauvis.build.fkb'"
+run "su computah -c 'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 120 python3 -m fkcore build nauvis.build.py'"
 # a build writes the layout and pastes nothing: apply is the diff, the live stock and the paste,
 # as `fk apply` runs it
 run "su computah -c 'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 60 python3 -m fkcore apply . --diff-first'"

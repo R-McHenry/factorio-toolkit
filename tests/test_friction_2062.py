@@ -2,8 +2,8 @@
 
 - A net driven by a port that gains a consumer was kept as laid ("kept mall1/fe: its carriers are
   already laid (pinned)"), the new machine never fed and the route said 0 failed.
-- A re-route took a hack (move one end a tile); now ``fk build --reroute NET`` and, for any step,
-  ``fk build --with 'STEP OPTS'`` for one build without editing the script."""
+- A re-route took a hack (move one end a tile); now a build script's ``route(d, again=['NET'])``
+  lays a net anew for one build."""
 import json
 import os
 import shutil
@@ -11,7 +11,7 @@ import tempfile
 import unittest
 
 from fkcore import capture, fkp, link
-from fkcore import fkb as fkbmod, script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -45,6 +45,18 @@ oil = Oil @(2, 2)
 """
 
 
+def _steps(game, again=()):
+    d = fb.read_surface(game, "nauvis", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "none")
+    d = fb.elaborate(d, sized=False)
+    d = fb.place(d)
+    d = fb.route(d, only="stale", ug="yellow", again=again)
+    d = fb.floorplan(d)
+    d = fb.checks(d)
+    return fb.write_layout(d)
+
+
 class FrictionTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fk2062-")
@@ -52,10 +64,6 @@ class FrictionTest(unittest.TestCase):
         self.write("t.fk", MALL)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
                                      "place t = t origin 0,0 rot 0 size 50x50\n")
-        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "place\nroute --only stale --ug yellow\nfloorplan\n"
-                                       "report_checks\nwrite_layout\n")
 
     def write(self, name, text):
         with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -65,10 +73,9 @@ class FrictionTest(unittest.TestCase):
         with open(os.path.join(self.dir, name), encoding="utf-8") as fh:
             return fh.read()
 
-    def build(self, extra=None):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, extra=extra, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+    def build(self, again=()):
+        got = buildrun.call(_steps, self.dir, again, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0, got.log)
         return self.read("out/route.txt"), self.read("out/report_checks.txt")
 
     def test_a_port_net_that_gains_a_consumer_is_routed_to_it(self):
@@ -87,17 +94,17 @@ class FrictionTest(unittest.TestCase):
         self.build()
         route_txt, _ = self.build()
         self.assertIn("kept      m/fe:", route_txt)
-        route_txt, _ = self.build(["route --again m/fe --ug yellow"])
-        self.assertIn("stale     m/fe: routed again: asked (--again / fk build --reroute)",
+        route_txt, _ = self.build(["m/fe"])
+        self.assertIn("stale     m/fe: routed again: asked (route(again=...))",
                       route_txt)
         self.assertIn("routed    m/fe:", route_txt)
         self.assertIn("kept      feed:", route_txt)
         # an instance's path: every net inside it; a name that matches nothing is said
-        route_txt, _ = self.build(["route --again m,nope --ug yellow"])
+        route_txt, _ = self.build(["m", "nope"])
         self.assertIn("routed    m/fe:", route_txt)
         self.assertIn("routed    m/g:", route_txt)
         self.assertIn("kept      feed:", route_txt)
-        self.assertIn("--again names no net here: nope", route_txt)
+        self.assertIn("route(again=...) names no net here: nope", route_txt)
         # the script itself is untouched: the next build keeps everything again
         route_txt, _ = self.build()
         self.assertIn("0 routed, 3 kept", route_txt)
@@ -164,19 +171,6 @@ class FrictionTest(unittest.TestCase):
                 rc = cli.main(["capture", tmp, "world", "0,0,4,4", "--to", "c.json"] + extra)
             self.assertIn(rc, (0, None))
             self.assertEqual(seen[-1][:2], want)
-
-    def test_with_adds_options_for_one_build(self):
-        lines = fkbmod.parse("route --only stale\ncover robots logistic\n")
-        got = fkbmod.with_options(lines, ["cover robots --roboport roboport",
-                                          "route --effort high"])
-        self.assertEqual(got[0].args, ["--only", "stale", "--effort", "high"])
-        self.assertEqual(got[1].cmd, "cover_robots")
-        self.assertEqual(got[1].args, ["logistic", "--roboport", "roboport"])
-        self.assertEqual(lines[1].args, ["logistic"])
-        with self.assertRaises(fkbmod.FkbError):
-            fkbmod.with_options(lines, ["nonsense --x"])
-        with self.assertRaises(fkbmod.FkbError):
-            fkbmod.with_options(lines, ["tier --allow red"])          # not in this script
 
 
 if __name__ == "__main__":

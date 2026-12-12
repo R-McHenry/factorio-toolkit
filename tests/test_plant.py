@@ -13,7 +13,7 @@ import unittest
 import zlib
 
 from fkcore import apply as applymod, codec, compose, fkp
-from fkcore import script as scriptmod
+from fkcore import buildrun
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -62,9 +62,9 @@ class PlantTest(unittest.TestCase):
         self.bare = "\n".join(bare)
 
     def build(self):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+        ctx = buildrun.run(os.path.join(self.dir, "nauvis.build.py"), echo=lambda _l: None,
+                           resume=False)
+        self.assertEqual(ctx.code, 0, ctx.lines())
         return ctx
 
     def test_the_committed_layout_carries_no_circuit_before_the_build(self):
@@ -74,7 +74,7 @@ class PlantTest(unittest.TestCase):
     def test_it_builds_plant_w3_entity_for_entity_and_wire_for_wire(self):
         ctx = self.build()
         self.assertEqual([(s, str(c)) for s, c in ctx.found if s != "judge"], [])
-        route_line, = [line for line in ctx.log if "] route " in line]
+        route_line, = [line for line in ctx.log if "] route(" in line]
         self.assertIn("4 kept (4 pinned from the committed .fkp)", route_line)
         lay = fkp.load(os.path.join(self.dir, "plant.fkp"))
         bp = decode(codec.fkp_to_blueprint(lay, CAT))

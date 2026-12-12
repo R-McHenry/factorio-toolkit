@@ -9,16 +9,26 @@ import tempfile
 import unittest
 
 from fkcore import circuits, codec, cover, domains, fkp, lang, runstats, settings
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
 CAT = Catalog.load()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPT = ("unread hand=fast-inserter pole=medium-electric-pole\n"
-          "read_surface nauvis\nread_terrain none\nelaborate\nreport_rates\nplace\n"
-          "route --only stale --ug yellow\ncover power --pole medium-electric-pole\nfloorplan\nreport_checks\n"
-          "write_layout\n")
+
+
+def SCRIPT(game):
+    d = B.read_surface(game, "nauvis", cat=CAT,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d, sized=False)
+    d = B.report_rates(d)
+    d = B.place(d)
+    d = B.route(d, only="stale", ug="yellow")
+    d = B.cover_power(d, pole="medium-electric-pole")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
 
 PAIR = """
 power a: cover all
@@ -57,13 +67,13 @@ class Build:
 
     def __init__(self, src, size="40x16", files=None):
         self.dir = tempfile.mkdtemp(prefix="fkdomains-")
-        for name, text in dict(files or {}, **{"t.fk": src, "nauvis.build.fkb": SCRIPT,
+        for name, text in dict(files or {}, **{"t.fk": src,
                                                "nauvis.surface": "surface nauvis\n"
                                                f"terrain none\nplace t = t origin 0,0 rot 0 size {size}\n"}).items():
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        self.code, self.ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                                       echo=lambda _l: None, resume=False)
+        self.ctx = buildrun.call(SCRIPT, self.dir, echo=lambda _l: None, resume=False)
+        self.code = self.ctx.code
         path = os.path.join(self.dir, "t.fkp")
         self.lay = fkp.load(path) if os.path.exists(path) else None
         self.checks = [(c.code, c.where, c.msg) for _step, c in self.ctx.found]
@@ -220,7 +230,7 @@ class DomainTest(unittest.TestCase):
     def test_one_power_line_is_as_before(self):
         b = build(self, "power grid: cover all\na1 = Assembler<recipe=iron-gear-wheel> @(1, 2)\n"
                         "b1 = Assembler<recipe=iron-gear-wheel> @(11, 2)\n")
-        self.assertIsNone(domains.active(b.ctx.flats["t"]))
+        self.assertIsNone(domains.active(b.ctx.load().flats["t"]))
         self.assertTrue(all(k.startswith("power/") and "domain" not in e.attrs
                             for k, e in b.poles().items()))
         self.assertNotIn("domain", b.cover)

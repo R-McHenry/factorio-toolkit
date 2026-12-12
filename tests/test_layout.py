@@ -14,7 +14,7 @@ import unittest
 from contextlib import redirect_stdout
 
 from fkcore import design, layout
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 from fkcore.layout import Params, Spec, SpecInst, SpecNet, _place_py, place
@@ -341,14 +341,34 @@ def stripped_mall(folder, name="layout"):
     return path
 
 
+def _paper_steps(game):
+    """The docs test's paper build: the template's steps up to report_checks (no run_models: it
+    reads the game folder's models)."""
+    d = fb.read_surface(game, "nauvis", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "none")
+    d = fb.elaborate(d)
+    d = fb.size(d)
+    d = fb.report_rates(d)
+    d = fb.asks(d)
+    d = fb.place(d)
+    d = fb.route(d, only="stale", retry_failed="changed", failed="keep", effort="normal",
+                 hand="any", ug="yellow")
+    d = fb.hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+    d = fb.tier(d, "minimize", allow=["yellow"])
+    d = fb.judge(d)
+    d = fb.cover_robots(d, "logistic")
+    d = fb.cover_power(d, pole="any")
+    d = fb.floorplan(d)
+    d = fb.checks(d)
+    return fb.write_layout(d)
+
+
 def paper_build(folder, name, plot="34x44"):
     """The docs test's paper build of ``folder/name.fk``: (code, summary line, carriers)."""
-    from tests.test_examples_docs import SCRIPT
-    with open(os.path.join(folder, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(SCRIPT)
     with open(os.path.join(folder, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size {plot}\n")
-    code, ctx = scriptmod.run_fkb(os.path.join(folder, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+    code = buildrun.call(_paper_steps, folder, echo=lambda _l: None, resume=False).code
     summary = ""
     path = os.path.join(folder, "out", "report_checks.txt")
     if os.path.exists(path):

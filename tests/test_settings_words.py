@@ -18,7 +18,8 @@ from unittest import mock
 
 from fkcore import routestep
 from fkcore import centres, design, expand, lang, route, routesettings, settingwords
-from fkcore import fkb as fkbmod, script as scriptmod
+from fkcore import buildrun
+from fkcore.steps import StepError
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -172,19 +173,20 @@ class RoutedTest(unittest.TestCase):
         d = tempfile.mkdtemp(prefix="fksettings-")
         self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         shutil.copy(os.path.join(GAME, "nauvis.surface"), d)
-        with open(os.path.join(GAME, "nauvis.build.fkb"), encoding="utf-8") as fh:
+        with open(os.path.join(GAME, "nauvis.build.py"), encoding="utf-8") as fh:
             script = fh.read()
-        self.assertIn("--hand any", script)
-        script = script.replace("--hand any", '--hand any --settings "far auto, ground weight 3"')
-        with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8") as fh:
+        self.assertIn("hand='any', ug='yellow')", script)
+        script = script.replace("hand='any', ug='yellow')",
+                                "hand='any', ug='yellow', settings='far auto, ground weight 3')")
+        with open(os.path.join(d, "nauvis.build.py"), "w", encoding="utf-8") as fh:
             fh.write(script)
         with open(os.path.join(d, "main.fk"), "w", encoding="utf-8") as fh:
             fh.write(SRC.format(module="settings: far off", words="accept share",
                                 body="settings top: ground weight 2"))
         with _Ctx() as c:
-            code, _ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
-                                  echo=lambda _line: None, to="route", resume=False)
-        self.assertEqual(code, 0)
+            got = buildrun.run(os.path.join(d, "nauvis.build.py"), echo=lambda _line: None,
+                               until="route", resume=False)
+        self.assertEqual(got.code, 0, got.lines())
         self.assertEqual(c.of("other"), "far auto, ground weight 3")                 # the build
         self.assertEqual(c.of("m/e"), "far off, ground weight 3")                    # its module
         self.assertEqual(c.of("top"), "far auto, ground weight 2, share accept")     # its line
@@ -199,10 +201,11 @@ class RoutedTest(unittest.TestCase):
                          {"other": c.of("other"), "m/e": c.of("m/e"), "top": c.of("top")})
 
     def test_a_build_script_setting_that_does_not_read_stops_the_build(self):
-        for opt in ("--settings", "--ladder"):
-            with self.assertRaises(fkbmod.FkbError) as e:
-                routestep.settings(types.SimpleNamespace(plan_steps=[], fresh=False, layouts={}, previous={}, cat=CAT), [opt, "far=maybe"])
-            self.assertIn("route --settings: far maybe: far takes", str(e.exception))
+        with self.assertRaises(StepError) as e:
+            routestep.settings(types.SimpleNamespace(plan_steps=[], fresh=False, layouts={},
+                                                     previous={}, cat=CAT),
+                               {"settings": "far=maybe"})
+        self.assertIn("route(settings=...): far maybe: far takes", str(e.exception))
 
 
 CELL = """

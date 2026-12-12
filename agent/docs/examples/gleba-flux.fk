@@ -6,8 +6,9 @@
 # Run:  fk check gleba-flux.fk    fk build
 # Expect: `gleba-flux: 43 nets: 43 connected, 0 open, 0 unrouted`; in floorplan.txt a hold-all
 # reader and a gated hand or machine for every cell (`gated net gy/s: 1 carrier if=yumako<80`).
-# On the lab it ran with express belts (`tier maximize --allow yellow,red,blue --all`) and bulk
-# hands (`hands maximize --allow inserter,fast-inserter,bulk-inserter`): a loop passes an item at
+# On the lab it ran with express belts (`tier(d, "maximize", allow=["yellow", "red", "blue"],
+# every=True)`) and bulk hands (`hands(d, "maximize", allow=["inserter", "fast-inserter",
+# "bulk-inserter"])`): a loop passes an item at
 # (its count / loop length) x belt speed, so a faster belt carries more for the same stock.
 #
 #

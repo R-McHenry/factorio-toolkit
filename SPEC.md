@@ -319,6 +319,26 @@ Rails are not covered.
   listed in `tests\data\contract-surface.json` and described in `docs\STEP-DATA.md`; changing
   one is a change to this spec.
 
+**The run context**
+
+- **B19.** A script holds the data. Each step takes the data the steps before it returned and
+  returns new data; it never changes what it was given. Options are values (names, lists,
+  numbers), never words to be parsed.
+- **B20.** `fk build` runs a script as Python would, with a run context around it. The
+  context is what keeps B6, B10, B14 and B15, B17 and J5 for a build:
+  - **saving:** it saves each step's result as the step returns, keyed by the content of the
+    step's inputs and options, and gives back a saved result in place of running a step whose
+    inputs are as they were;
+  - **progress and stop:** it says a line and writes a report for every step, and takes a stop
+    request before a step and between nets;
+  - **patches and findings:** it reports each patch that misses, by name, and every finding
+    of every step, the script's own among them;
+  - **the verdict:** it ends the build with the verdict line, and when the script did not call
+    the judge it judges the last step's result as saved.
+- **B21.** The run context holds no build data and changes nothing the script computes. A
+  script run without it gets the same results; nothing is then saved, reported or judged for
+  it.
+
 **The oracle**
 
 - **O1.** The oracle is a private game that the toolkit starts for a test and destroys when

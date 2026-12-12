@@ -12,7 +12,7 @@ import tempfile
 import unittest
 
 from fkcore import connect, expand, lang
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 from fkcore.templates import TemplateError, miner_row
@@ -88,22 +88,30 @@ def elab(text):
     return elaborate(f, dict(f.modules), CAT, "t")
 
 
+def _steps(game):
+    d = B.read_surface(game, "nauvis", cat=CAT,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d, sized=False)
+    d = B.place(d)
+    d = B.route(d, only="stale", ug="yellow")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
+
 def build(test, text, size="60x60"):
     """Elaborate, place and route ``text`` as one plot; -> (route.txt, report_checks.txt)."""
     d = tempfile.mkdtemp(prefix="fkfp-")
     test.addCleanup(shutil.rmtree, d, True)
     files = {"t.fk": text,
              "nauvis.surface": f"surface nauvis\nterrain none\n"
-                               f"place t = t origin 0,0 rot 0 size {size}\n",
-             "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                 "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                 "place\nroute --only stale --ug yellow\nfloorplan\n"
-                                 "report_checks\nwrite_layout\n"}
+                               f"place t = t origin 0,0 rot 0 size {size}\n"}
     for name, body in files.items():
         with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(body)
-    code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
-    test.assertEqual(code, 0, ctx.log)
+    ctx = buildrun.call(_steps, d, echo=lambda _l: None, resume=False)
+    test.assertEqual(ctx.code, 0, ctx.lines())
     out = []
     for name in ("route.txt", "report_checks.txt"):
         with open(os.path.join(d, "out", name), encoding="utf-8") as fh:

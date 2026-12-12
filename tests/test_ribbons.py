@@ -440,7 +440,8 @@ class TunnelTest(unittest.TestCase):
 
     def test_route_ug_option(self):
         from fkcore import avail
-        from fkcore import fkb as fkbmod, routestep
+        from fkcore import routestep
+        from fkcore.steps import StepError
         saved = avail.snapshot()
         avail.install(None)
         try:
@@ -448,9 +449,9 @@ class TunnelTest(unittest.TestCase):
             # any follows the tier list; nothing read: the slowest it allows
             self.assertEqual(routestep._ribbon_ug("any", ["yellow", "red"]), ("yellow", None))
             self.assertEqual(routestep._ribbon_ug("any", ["red", "blue"])[0], "red")
-            with self.assertRaises(fkbmod.FkbError):
+            with self.assertRaises(StepError):
                 routestep._ribbon_ug("any")                                    # no list known
-            with self.assertRaises(fkbmod.FkbError):
+            with self.assertRaises(StepError):
                 routestep._ribbon_ug("purple")
         finally:
             avail.install(saved.sup, saved.when, saved.tick)

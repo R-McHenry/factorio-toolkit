@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from fkcore import centres, connect, expand, fkp, lang, route, routed
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -105,18 +105,24 @@ class RebuildTest(unittest.TestCase):
             with open(os.path.join(d, "lab.surface"), "w", encoding="utf-8") as fh:
                 fh.write("surface  lab\nmode     lab\nterrain  none\ncatalog  base\n"
                          "place line = line origin 780,452 rot 0 size 90x60\n")
-            with open(os.path.join(d, "lab.build.fkb"), "w", encoding="utf-8") as fh:
-                fh.write("unread hand=fast-inserter pole=medium-electric-pole\n"
-                         "read_surface lab\nread_terrain none\nelaborate\nsize\n"
-                         "place\nroute --only stale --effort normal --ug yellow\n"
-                         "cover power --pole medium-electric-pole\nfloorplan\n"
-                         "report_checks\nwrite_layout\n")
-            script = os.path.join(d, "lab.build.fkb")
-            code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
-            self.assertEqual(code, 0, ctx.log)
+
+            def script(game):
+                b = fb.read_surface(game, "lab", cat=CAT, unread={
+                    "hand": "fast-inserter", "pole": "medium-electric-pole"})
+                b = fb.read_terrain(b, "none")
+                b = fb.elaborate(b)
+                b = fb.size(b)
+                b = fb.place(b)
+                b = fb.route(b, only="stale", effort="normal", ug="yellow")
+                b = fb.cover_power(b, pole="medium-electric-pole")
+                b = fb.floorplan(b)
+                b = fb.checks(b)
+                return fb.write_layout(b)
+            ctx = buildrun.call(script, d, echo=lambda _l: None, resume=False)
+            self.assertEqual(ctx.code, 0, ctx.log)
             first = open(os.path.join(d, "line.fkp"), encoding="utf-8").read()
-            code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
-            self.assertEqual(code, 0, ctx.log)
+            ctx = buildrun.call(script, d, echo=lambda _l: None, resume=False)
+            self.assertEqual(ctx.code, 0, ctx.log)
             self.assertEqual(open(os.path.join(d, "line.fkp"), encoding="utf-8").read(), first)
         finally:
             shutil.rmtree(d, ignore_errors=True)

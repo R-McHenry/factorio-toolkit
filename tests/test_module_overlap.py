@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from fkcore import centres, expand, fkp as fkpmod, lang, route
-from fkcore import fkb as fkbmod, script as scriptmod, steps as stepsmod
+from fkcore import build as buildmod, steps as stepsmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -55,7 +55,7 @@ class OverlapTest(unittest.TestCase):
         checks = stepsmod._overlap_checks("base", flat, lay, CAT)
         self.assertEqual([c.code for c in checks], ["overlap"])
         self.assertIn("pb's share 4x10 tiles at 26,10..29,19", checks[0].msg)
-        self.assertNotIn("overlap", scriptmod.Build(tempfile.gettempdir(), resume=False).stops)
+        self.assertNotIn("overlap", buildmod.Draft(tempfile.gettempdir()).stops)
         self.assertEqual(fkpmod.invariants(lay, CAT), [])
 
     def test_both_route_through_the_shared_tiles(self):
@@ -169,10 +169,12 @@ class OverlapLeaveTest(unittest.TestCase):
                                          "modules"])
 
     def test_the_option_wants_pairs(self):
-        self.assertEqual(scriptmod._overlap_pairs(fkbmod.opts(["--overlap", "a+b,c/d+e"])),
+        self.assertEqual(buildmod._pairs([("a", "b"), ("c/d", "e")]),
                          {frozenset(("a", "b")), frozenset(("c/d", "e"))})
-        with self.assertRaises(fkbmod.FkbError):
-            scriptmod._overlap_pairs(fkbmod.opts(["--overlap", "a"]))
+        with self.assertRaises(stepsmod.StepError):
+            buildmod._pairs(["a"])
+        with self.assertRaises(stepsmod.StepError):
+            buildmod._pairs([("a", "b", "c")])
 
 
 if __name__ == "__main__":

@@ -97,7 +97,7 @@ def sealed_build(name, text):
     import shutil
     import tempfile
     from fkcore import alone
-    from fkcore import script as scriptmod
+    from fkcore import buildrun
     run = tempfile.mkdtemp(prefix=f"fk-oracle-{name}-")
     try:
         game = os.path.join(run, "game")
@@ -105,14 +105,11 @@ def sealed_build(name, text):
         with open(os.path.join(game, f"{name}.fk"), "w", encoding="utf-8") as fh:
             fh.write(text)
         ws, _plot = alone.prepare(game, name)
-        script = os.path.join(ws, "lab.build.fkb")
-        with open(script, encoding="utf-8") as fh:
-            text = fh.read()
-        with open(script, "w", encoding="utf-8") as fh:
-            fh.write("\n".join(ln for ln in text.splitlines()
-                               if not ln.startswith(("apply", "diff"))) + "\n")
-        code, ctx = scriptmod.run_fkb(script, echo=lambda _l: None, resume=False)
-        assert code == 0
+        # offline: the build alone (fk alone pastes and diffs after it)
+        ran = buildrun.run(os.path.join(ws, "lab.build.py"), ws, echo=lambda _l: None,
+                           resume=False)
+        assert ran.code == 0, ran.error
+        ctx = ran.load()
         return ctx.flats[name], ctx.layouts[name]
     finally:
         shutil.rmtree(run, True)

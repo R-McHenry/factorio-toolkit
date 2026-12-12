@@ -9,12 +9,14 @@ never fired."""
 import os
 import shutil
 import tempfile
+import types
 import unittest
+from unittest import mock
 
-from fkcore import compose, robots, terrain
-from fkcore import script as scriptmod
+from fkcore import build as B
+from fkcore import buildrun, compose, robots, terrain
 from fkcore.catalog import Catalog
-from tests.test_terrain_flow import IRON, SCRIPT, SURFACE, fixture
+from tests.test_terrain_flow import IRON, SURFACE, fixture, steps_
 
 CAT = Catalog.load()
 
@@ -79,19 +81,23 @@ class ReachFlowTest(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
-    def build(self, ports, script=SCRIPT):
+    def build(self, ports, reach=False):
+        """test_terrain_flow's build (``reach``: its read_terrain with reach=True). -> its
+        findings (``found``) and the ground read_terrain read (``ground``)."""
         t = fixture()
         if ports is not None:
             t = terrain.with_entities(t, frozenset(), {"tick": 7, "area": list(t.area),
                                                        "count": 0, "names": {},
                                                        "roboports": ports})
         terrain.save(t, os.path.join(self.dir, "map.terrain.json"))
-        for name, text in (("t.surface", SURFACE), ("t.build.fkb", script), ("iron.fk", IRON)):
+        for name, text in (("t.surface", SURFACE), ("iron.fk", IRON)):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        _code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT,
-                              echo=lambda _l: None, resume=False)
-        return ctx
+        read = B.read_terrain
+        with mock.patch.object(B, "read_terrain",
+                               lambda d, name: read(d, name, reach=True) if reach else read(d, name)):
+            ran = buildrun.call(steps_, self.dir, echo=lambda _l: None, resume=False)
+        return types.SimpleNamespace(found=ran.found, ground=ran.load("read_terrain").ground)
 
     def read(self, name):
         with open(os.path.join(self.dir, "out", name), encoding="utf-8") as fh:
@@ -119,8 +125,7 @@ class ReachFlowTest(unittest.TestCase):
         self.assertIn("robots: no roboport outside the plots", self.read("floorplan.txt"))
 
     def test_read_terrain_reach_blocks_the_ground_past_every_roboport(self):
-        script = SCRIPT.replace("read_terrain    map", "read_terrain    map --reach")
-        ctx = self.build([["roboport", 40, 40, 25, 55, True]], script)
+        ctx = self.build([["roboport", 40, 40, 25, 55, True]], reach=True)
         # the area is x -10..110; the roboport builds x -15..95: x 95..109 is blocked, 15 x 100
         self.assertEqual({(x, y) for x in range(95, 110) for y in range(-10, 90)}
                          - set(ctx.ground.blocked), set())
@@ -129,8 +134,7 @@ class ReachFlowTest(unittest.TestCase):
                       "roboports", self.read("read_terrain.txt"))
 
     def test_reach_without_roboports_read_blocks_nothing_and_says_so(self):
-        script = SCRIPT.replace("read_terrain    map", "read_terrain    map --reach")
-        ctx = self.build(None, script)
+        ctx = self.build(None, reach=True)
         self.assertIn(("read_terrain", "no-terrain"), {(s, c.code) for s, c in ctx.found})
 
 

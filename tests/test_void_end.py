@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 from fkcore import hand, lang, rates, terrain
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -64,6 +64,19 @@ class VoidKindTest(unittest.TestCase):
         self.assertRegex(text, r"\n  a +stone +5\.000 +0\.000 +0\.000 +5\.000 +0\.000")
 
 
+def void_build(game):
+    d = B.read_surface(game, "t", cat=CAT,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.read_terrain(d, "map")
+    d = B.elaborate(d)
+    d = B.place(d)
+    d = B.route(d, ug="yellow")
+    d = B.cover_power(d, pole="medium-electric-pole")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
+
 class VoidBuildTest(unittest.TestCase):
     """A paper Vulcanus: a lava strip, a chest on ground and a Void on the lava."""
 
@@ -73,11 +86,7 @@ class VoidBuildTest(unittest.TestCase):
         terrain.save(terrain.Terrain("vulcanus", (-10, -10, 59, 59), 1, {}, frozenset(), lava, [],
                                      {}), os.path.join(self.dir, "map.terrain.json"))
         files = {"t.surface": "surface  vulcanus\nmode     play\nterrain  map\ncatalog  base\n"
-                              "place dump = dump origin 0,0 rot 0 size 40x30\n",
-                 "t.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                "read_surface t\nread_terrain map\nelaborate\nplace\nroute --ug yellow\n"
-                                "cover power --pole medium-electric-pole\nfloorplan\n"
-                                "report_checks\nwrite_layout\n"}
+                              "place dump = dump origin 0,0 rot 0 size 40x30\n"}
         for name, text in files.items():
             self.write(name, text)
 
@@ -90,13 +99,13 @@ class VoidBuildTest(unittest.TestCase):
 
     def build(self, src):
         self.write("dump.fk", src)
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
-        return ctx
+        got = buildrun.call(void_build, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0, got.log)
+        return got
 
     def test_routed_to_and_never_built(self):
         ctx = self.build(DUMP)
-        lay = ctx.layouts["dump"]
+        lay = ctx.value.layouts["dump"]
         v = lay.entities["v/c0"]
         self.assertEqual((v.name, v.attrs.get("dnp"), v.attrs.get("role")), ("wooden-chest", 1, "void"))
         hands = [e for e in lay.entities.values() if e.name.endswith("inserter")]

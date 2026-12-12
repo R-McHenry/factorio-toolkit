@@ -6,8 +6,9 @@ Every game call is one RCON command with the link's 5 s timeout; nothing registe
 Everything happens on the ``lab`` surface, inside the fluids worker's region (``REGION``); a
 step refuses any tile or entity outside it.
 
-The flow (``FK_LINK=on python3 -m fkcore build games/lab-fluids/lab.build.fkb``) builds the
-design. What bare ground and a free surface leave to a fixture (god mode, by name), and nothing else:
+The flow (``python3 -m fkcore build games/lab-fluids/lab.build.py``, then ``FK_LINK=on python3
+-m fkcore apply games/lab-fluids`` and ``fk diff games/lab-fluids``) builds the design and pastes
+it. What bare ground and a free surface leave to a fixture (god mode, by name), and nothing else:
 
   water    the surface file's ``lake-*`` claims become water tiles (lab ground has none, and an
            offshore pump is placed only on a shore): run before the build

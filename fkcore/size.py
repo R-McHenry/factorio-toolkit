@@ -1350,7 +1350,7 @@ def belts(sz, factory, r):
                          f"at the sized counts ({', '.join(f'{p} n={rows[p].n}' for p in sized)}) "
                          f"it asks {req:.2f}/s where its {routedmod.word(r.lg, nid)} carry "
                          f"{cap:.2f}/s (ratio {ratio:.2f}): a yellow lane carries 7.5/s, red 15, "
-                         "blue 22.5 (tier --allow), or two nets can share the rate"))
+                         "blue 22.5 (tier(allow=...)), or two nets can share the rate"))
     return out
 
 

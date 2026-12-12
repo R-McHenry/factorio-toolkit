@@ -196,26 +196,31 @@ net fe: q -> c
         import os
         import shutil
         import tempfile
-        from fkcore import script as scriptmod
+        from fkcore import build as fb, buildrun
         d = tempfile.mkdtemp(prefix="fkhands-")
         self.addCleanup(shutil.rmtree, d, True)
         os.makedirs(os.path.join(d, "out"))
         for name, text in (("t.fk", self.SRC),
                            ("nauvis.surface", "surface nauvis\nterrain none\n"
-                                              "place t = t origin 0,0 rot 0 size 30x12\n"),
-                           ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                                "read_surface nauvis\nread_terrain none\n"
-                                                "elaborate\nplace\n"
-                                                "route --only stale --hand any --ug yellow\nhands minimize --allow inserter,fast-inserter,bulk-inserter\n"
-                                                "write_layout\n")):
+                                              "place t = t origin 0,0 rot 0 size 30x12\n")):
             with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
         if force:
             with open(os.path.join(d, "out", "force.json"), "w", encoding="utf-8") as fh:
                 json.dump(dict(force, force="player", tick=216000, **{"from": "fk sim play"}), fh)
-        code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
-        lay = ctx.layouts["t"]
+
+        def script(game):
+            b = fb.read_surface(game, "nauvis", cat=CAT,
+                                unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+            b = fb.read_terrain(b, "none")
+            b = fb.elaborate(b, sized=False)
+            b = fb.place(b)
+            b = fb.route(b, only="stale", hand="any", ug="yellow")
+            b = fb.hands(b, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+            return fb.write_layout(b)
+        got = buildrun.call(script, d, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0, got.log)
+        lay = got.value.layouts["t"]
         names = sorted(e.name for e in lay.entities.values()
                        if "inserter" in e.name and e.owner.startswith("~"))
         with open(os.path.join(d, "out", "hands.txt"), encoding="utf-8") as fh:

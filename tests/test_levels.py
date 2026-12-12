@@ -18,7 +18,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 from fkcore import cover, lang, route
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import LEVEL_NETS, elaborate
 
@@ -108,6 +108,17 @@ net ga: a.g_out, b.g_out -> box
 """
 
 
+def _steps(game):
+    d = fb.read_surface(game, "nauvis", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "none")
+    d = fb.elaborate(d, sized=False)
+    d = fb.place(d)
+    d = fb.route(d, only="stale", ug="yellow")
+    d = fb.checks(d)
+    return fb.write_layout(d)
+
+
 class LevelLinesTest(unittest.TestCase):
     """The route step's `level` lines on a world of two sealed twins (test_compiled's world)."""
 
@@ -117,10 +128,6 @@ class LevelLinesTest(unittest.TestCase):
         self.write("t.fk", WORLD)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
                                      "place t = t origin 0,0 rot 0 size 60x50\n")
-        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "place\nroute --only stale --ug yellow\n"
-                                       "report_checks\nwrite_layout\n")
 
     def write(self, name, text):
         with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -131,9 +138,8 @@ class LevelLinesTest(unittest.TestCase):
             return fh.read()
 
     def build(self):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+        ctx = buildrun.call(_steps, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(ctx.code, 0, ctx.log)
         return self.read("out/route.txt"), self.read("out/report_checks.txt"), ctx
 
     def test_one_line_per_level_that_searched(self):

@@ -90,11 +90,6 @@ class StepTest(unittest.TestCase):
         laid = steps.cover_beacons({"g": lay}, {"g": flat}, CAT, blocked={"g": every})
         self.assertEqual([c.code for c in laid.checks], ["beacons-short", "beacons-short"])
 
-    def test_a_script_line_names_the_step(self):
-        from fkcore import fkb
-        line, = fkb.parse("cover beacons --beacon beacon\n")
-        self.assertEqual((line.cmd, line.args), ("cover_beacons", ["--beacon", "beacon"]))
-
     def test_nothing_asked_lays_nothing(self):
         flat, lay = design(0)
         laid = steps.cover_beacons({"g": lay}, {"g": flat}, CAT)

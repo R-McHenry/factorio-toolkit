@@ -29,7 +29,7 @@ use the game link, and only with FK_LINK=on)
                                           and the input that RATE of ITEM at --to or above takes
     layout FILE.fk [--render]             expand placed instances into FILE.fkp (the writer
                                           refuses a layout that breaks an invariant)
-    compact FILE.fk [MODULE ...] [--write] [--world] [--build FKB --loop N]
+    compact FILE.fk [MODULE ...] [--write] [--world] [--build SCRIPT --loop N]
                                           squeeze sealed modules round what they hold, re-place
                                           the world, build and keep the best routed round
     explain FILE.fk INST                  one instance as a template and as entities and nets
@@ -37,8 +37,9 @@ use the game link, and only with FK_LINK=on)
                                           limits it (limited "...")
     unfold FILE.fk INST                   INST becomes a Literal; .fk and .fkp rewritten, keys kept
     render FILE.fkp                       ASCII of a factory layout
-    build SCRIPT.fkb [--from STEP] [--to STEP]   (STEP:K for the K-th time a step runs)
-                                          run the flow; reports in out/, checkpoints out/<step>/
+    build SCRIPT.py [--fresh] [-- ARGS]   run the build script (Python, fkcore.build) as
+                                          `python SCRIPT GAME ARGS`; reports in out/,
+                                          checkpoints out/<step>/, saved steps out/steps/
     look GAME_DIR [--source design] [--area X0,Y0,X1,Y1]
                                           the composed surface of a game codebase, as designed
     look GAME_DIR --source world [--area X0,Y0,X1,Y1] [--notify nearby|all|off]
@@ -198,7 +199,7 @@ import sys
 import time
 
 from . import cells as cellsmod
-from . import compose, expand, fkb, fkp, plan, rates
+from . import compose, expand, fkp, plan, rates
 from . import size as sizemod
 from . import surface as surfacemod
 from .catalog import Catalog
@@ -1283,7 +1284,7 @@ def dnp_edit(text, names, off=False):
 
 
 def _cut(a, cat):
-    """fk cut LAYOUT KEY[,KEY] --to FILE (5.5.3, exp11): ``stage.settings_of`` for a .fkb run: the
+    """fk cut LAYOUT KEY[,KEY] --to FILE (5.5.3, exp11): ``stage.settings_of`` for a run: the
     rows under the keys (``bootB``, ``bootB.a``, ``bootB/a/m0``) and the wires between them, at
     their places and keys, written as FILE. A settings-only paste of that file switches those
     makers and no other."""
@@ -1958,6 +1959,11 @@ def _slots_line(held, surface):
 def _alone(a, cat):
     """fk alone (3.1): a module built alone on a slot of a surface (fkcore.alone)."""
     from . import alone
+    if a.extra:
+        print("error: alone: --with is not an option: the workspace's build script "
+              "(<surface>.build.py, or the source's own) is where a step's options go",
+              file=sys.stderr)
+        return 2
     surface = a.surface or alone.LAB
     if a.list or not a.name:
         print(_slots_line(alone.slots(a.game, surface), surface))
@@ -1973,8 +1979,8 @@ def _alone(a, cat):
             elif a.measure is not None:
                 lines = alone.measure_alone(r, a.game, a.name, a.measure, cat, surface)
             else:
-                lines = alone.build(r, a.game, a.name, a.src, size, cat, extra=a.extra,
-                                    keep=a.keep, surface=surface).lines
+                lines = alone.build(r, a.game, a.name, a.src, size, cat, keep=a.keep,
+                                    surface=surface).lines
     except (alone.AloneError, surfacemod.SurfaceError) as exc:
         print(f"error: alone: {exc}", file=sys.stderr)
         return 2
@@ -2046,6 +2052,10 @@ def _standin(a, cat):
 def _lab(a, cat):
     """fk lab: the lab alias (fkcore.lab): fk alone --surface lab, then the lab's stand-ins."""
     from . import lab
+    if a.extra:
+        print("lab: --with is not an option: the workspace's build script (lab.build.py, or the "
+              "source's own) is where a step's options go", file=sys.stderr)
+        return 2
     if a.list or not a.name:
         print(_slots_line(lab.slots(a.game), lab.SURFACE))
         return 0
@@ -2064,7 +2074,7 @@ def _lab(a, cat):
             elif a.measure is not None:
                 lines = lab.measure(r, a.game, a.name, a.measure, cat)
             else:
-                lines = lab.build(r, a.game, a.name, a.src, size, cat, extra=a.extra, keep=a.keep)
+                lines = lab.build(r, a.game, a.name, a.src, size, cat, keep=a.keep)
     except (lab.LabError, lab.standin.StandinError, surfacemod.SurfaceError) as exc:
         print(f"lab: {exc}", file=sys.stderr)
         return 2
@@ -2764,53 +2774,70 @@ def _glue(argv):
     return out
 
 
-#: what stands in place of the options and commands the saved steps replaced (SPEC B17)
+#: where the build script is the place to say it (SPEC part 10: a build is a Python script)
+_IN_SCRIPT = ("write it in the build script (a Python script: fkcore.build; the default one is "
+              "fkcore/default_build.py)")
+#: what stands in place of the options and commands that went (SPEC B17, part 10)
 _GONE = {
     "--from": "fk build runs from the first step whose inputs changed: every step before it "
               "is taken from the saved ones (out/steps). --from is not an option",
-    "--to": "fk build runs the whole script. A build that ends early is a script of its own: "
-            "fk to-python writes the .fkb as a .py to cut; --to is not an option",
+    "--to": "fk build runs the whole script; a build that ends early is a script that ends "
+            "early. --to is not an option",
     "--confirm": "fk build pastes nothing: fk apply LAYOUT --confirm",
     "--no-game": "fk build reads no game and pastes nothing: fk apply LAYOUT pastes what it "
                  "wrote; --no-game is not an option",
     "--over-foreign": "fk build pastes nothing: fk apply LAYOUT --over-foreign",
     "--hold": "fk build pastes nothing: fk apply LAYOUT --hold",
+    "--with": "a step's options are the script's: " + _IN_SCRIPT
+              + ", e.g. route(d, avoid='FP', for_nets=['NET']). --with is not an option",
+    "--reroute": "nets laid again are the script's: route(d, again=['NET']) in the build "
+                 "script, or unroute NET in the source (fk unroute GAME NET). --reroute is "
+                 "not an option",
+    "--script": "a build script holds no game step (SPEC B2): fk diff LAYOUT --stock is the "
+                "diff and the live stock, fk apply LAYOUT --diff-first the diff, the stock and "
+                "the paste. --script is not an option",
+    "to-python": "fk to-python is not a command: a .fkb is no build script any more; a build "
+                 "script is Python (fkcore.build), and fkcore/default_build.py is the one to "
+                 "copy",
+    "script": "fk script is not a command: a build script is Python (fkcore.build), and "
+              "fkcore/default_build.py is the one to copy",
     "step": "fk step is not a command: fk build SCRIPT runs the script, and takes every step "
-            "whose inputs are as they were from the saved ones. To lay nets again: fk build "
-            "SCRIPT --reroute NET[,NET]; a step's options for one build: fk build SCRIPT "
-            "--with 'route --avoid FP --for NET'; how a belt would go: fk build SCRIPT --with "
-            "'route --try X,Y:X,Y'",
-    "compile": "fk compile is not a command: fk build SCRIPT --with 'route --compile MODULE' "
+            "whose inputs are as they were from the saved ones. To lay nets again: "
+            "route(d, again=['NET']) in the script; how a belt would go: route_try(d, (x, y), "
+            "(x, y)) in the script",
+    "compile": "fk compile is not a command: route_compile(d, 'MODULE') in a build script "
                "routes and stores the module's insides",
 }
 
 
 def _build(a, cat):
-    """``fk build SCRIPT`` (SPEC B6, B17, B2): the script run as a build here
-    (``script.build``), or started on its own (``--background``), waited for (``--wait``) or
-    asked to stop (``--stop``)."""
-    from . import background, script as scriptmod
+    """``fk build SCRIPT [-- ARGS]`` (SPEC B6, B17, B2): the Python build script run as a build
+    here (``buildrun.build``), or started on its own (``--background``), waited for
+    (``--wait``) or asked to stop (``--stop``). ``--fresh`` is passed to the script."""
+    from . import background, buildrun
     root = os.path.dirname(os.path.abspath(a.script))
     for flag, on in (("--from", a.frm), ("--to", a.to), ("--confirm", a.confirm),
                      ("--over-foreign", a.over_foreign), ("--hold", a.hold),
-                     ("--no-game", a.no_game)):
+                     ("--no-game", a.no_game), ("--with", a.extra), ("--reroute", a.reroute)):
         if on:
             print(f"error: {_GONE[flag]}", file=sys.stderr)
             return 2
     if a.stop:
         return background.request_stop(root)
-    argv = ["--reroute", a.reroute] if a.reroute else []
-    for e in a.extra:
-        argv += ["--with", e]
-    argv += [f for f, on in (("--fresh", a.fresh), ("--no-resume", a.no_resume)) if on]
+    if a.wait and not a.background:
+        return background.wait(root, a.max)
+    why = buildrun._refuse(a.script)
+    if why:
+        print(f"error: {why}", file=sys.stderr)
+        return 2
+    args = (["--fresh"] if a.fresh else []) + list(a.args or [])
     if a.background:
+        argv = (["--fresh"] if a.fresh else []) + (["--no-resume"] if a.no_resume else []) \
+            + (["--"] + list(a.args) if a.args else [])
         code, _pid = background.start(a.script, argv)
         return background.wait(root, a.max) if a.wait and code == 0 else code
-    if a.wait:
-        return background.wait(root, a.max)
-    got = scriptmod.build(a.script, extra=a.extra, reroute=a.reroute or None, fresh=a.fresh,
-                          resume=not a.no_resume, cat=cat,
-                          label=" ".join([os.path.basename(a.script)] + argv))
+    got = buildrun.build(a.script, args, resume=not a.no_resume,
+                         label=" ".join([os.path.basename(a.script)] + args))
     if got.error:
         print(f"error: {got.error}", file=sys.stderr)
     return got.code
@@ -2821,14 +2848,19 @@ def _to_game(a, cat):
     against the game. 2 when there is no layout, or no game link (with ``--script`` a line
     with no link says it was skipped and the exit is 0)."""
     from . import togame
+    for flag, on in (("--script", a.script), ("--with", a.extra), ("--from", a.frm),
+                     ("--to", a.to)):
+        if on:
+            print(f"error: {_GONE[flag]}", file=sys.stderr)
+            return 2
     layout = a.layout if a.cmd == "apply" else a.game
     code, game = togame.run(
-        a.cmd, layout, script=a.script, extra=a.extra, frm=a.frm, to=a.to, cat=cat,
+        a.cmd, layout, cat=cat,
         confirm=a.confirm, over_foreign=a.over_foreign, area=a.area, plot=a.plot,
         yes=getattr(a, "yes", False), hold=getattr(a, "hold", False),
         stock=getattr(a, "stock", False), diff_first=getattr(a, "diff_first", False),
         echo=lambda line: print(line, file=sys.stderr if line.startswith("error: ") else None))
-    if game is not None and game.link_error and not a.script:
+    if game is not None and game.link_error:
         return 2                               # nothing was read or written: no game
     return code
 
@@ -2908,8 +2940,8 @@ def main(argv=None):
     cm.add_argument("--write", action="store_true", help="write sizes, ports and hints")
     cm.add_argument("--world", action="store_true", help="then re-place the top level "
                     "(fk layout FILE --all --write)")
-    cm.add_argument("--build", default=None, metavar="FKB", help="the loop: build FKB on paper "
-                    "(--to write_layout) after every round")
+    cm.add_argument("--build", default=None, metavar="SCRIPT", help="the loop: build SCRIPT "
+                    "(a build script, .py) on paper after every round")
     cm.add_argument("--loop", type=int, default=3, help="rounds of the loop (default 3)")
     ct = sub.add_parser("contract", description="every sealed module's contract: each port's "
                         "direction, item, rate at full speed, where it crosses and what it got "
@@ -2994,17 +3026,16 @@ def main(argv=None):
         b.add_argument(gone, dest={"--from": "frm"}.get(gone), help=argparse.SUPPRESS)
     for gone in ("--confirm", "--over-foreign", "--hold"):
         b.add_argument(gone, action="store_true", help=argparse.SUPPRESS)
-    b.add_argument("--with", dest="extra", action="append", default=[], metavar="'STEP OPTS'",
-                   help="options added to STEP for this build only (repeatable)")
-    b.add_argument("--reroute", default="", metavar="NET[,NET]",
-                   help="route these nets (or every net inside an instance) again: "
-                        "--with 'route --again NET'")
+    b.add_argument("args", nargs="*", metavar="ARGS",
+                   help="after --: the script's own arguments (sys.argv[2:])")
+    b.add_argument("--with", dest="extra", action="append", default=[], help=argparse.SUPPRESS)
+    b.add_argument("--reroute", default="", help=argparse.SUPPRESS)
     b.add_argument("--no-resume", action="store_true",
-                   help="run every step: take none from the saved ones (out/steps) and save "
-                        "none")
+                   help="run every step: take none from the saved ones (out/steps)")
     b.add_argument("--fresh", action="store_true",
-                   help="read nothing of the builds before (committed .fkp, last routes, failure "
-                        "memo, compiled store): a module's test from a clean slate")
+                   help="passed to the script (its sys.argv): the default build then reads "
+                        "nothing of the builds before (committed .fkp, last routes, compiled "
+                        "store)")
     b.add_argument("--background", action="store_true",
                    help="start the build as a process of its own and return (its lines in "
                         "out/build.log, a line a step and a net in out/build.progress)")
@@ -3020,28 +3051,21 @@ def main(argv=None):
                         "link, FK_LINK=on). LAYOUT is what a build wrote: the game folder or a "
                         "file in it")
     apl.add_argument("layout")
-    apl.add_argument("--script", metavar="NAME.build.fkb",
-                    help="run that script's game lines (diff, report_bom --stock live, apply) "
-                         "in its order, with its options and its stop_on")
-    apl.add_argument("--with", dest="extra", action="append", default=[], metavar="'STEP OPTS'")
-    apl.add_argument("--from", dest="frm", help="--script: only its game lines from this step")
-    apl.add_argument("--to", help="--script: only its game lines up to this step")
+    apl.add_argument("--script", help=argparse.SUPPRESS)
+    apl.add_argument("--with", dest="extra", action="append", default=[], help=argparse.SUPPRESS)
+    apl.add_argument("--from", dest="frm", help=argparse.SUPPRESS)
+    apl.add_argument("--to", help=argparse.SUPPRESS)
     apl.add_argument("--area", metavar="X0,Y0,X1,Y1")
     apl.add_argument("--plot", metavar="NAME[,NAME]")
     apl.add_argument("--confirm", action="store_true")
     apl.add_argument("--over-foreign", action="store_true")
     apl.add_argument("--hold", action="store_true")
-    apl.add_argument("--yes", action="store_true", help="--script, --diff-first: the OK to paste "
-                    "over the hand edits the diff lists")
+    apl.add_argument("--yes", action="store_true", help="--diff-first: the OK to paste over the "
+                    "hand edits the diff lists")
     apl.add_argument("--diff-first", action="store_true",
                     help="the diff, the live stock, then the paste of what is stale; a hand "
                          "edit the diff lists holds the paste (by-hand) unless --yes")
-    tp = sub.add_parser("to-python", help="a .fkb build script written out as a Python "
-                                           "build script (fkcore.script)")
-    tp.add_argument("script", help="the .fkb")
-    tp.add_argument("--out", help="where to write it (default: SCRIPT with .py for .fkb)")
-    tp.add_argument("--force", action="store_true", help="write over a .py that is there")
-    for gone in ("step", "compile"):
+    for gone in ("step", "compile", "to-python", "script"):
         sub.add_parser(gone, add_help=False).add_argument("rest", nargs=argparse.REMAINDER)
     st = sub.add_parser("status", help="the nets as the route step left them (out/design) "
                                         "and the compile store (out/compiled)")
@@ -3257,8 +3281,7 @@ def main(argv=None):
     al.add_argument("--from", dest="src")
     al.add_argument("--size")
     al.add_argument("--measure", type=float, help="what its machines make over SECONDS")
-    al.add_argument("--with", dest="extra", action="append", default=[], metavar="'STEP OPTS'",
-                    help="a step's options for this build only, as fk build --with")
+    al.add_argument("--with", dest="extra", action="append", default=[], help=argparse.SUPPRESS)
     al.add_argument("--clear", action="store_true")
     al.add_argument("--keep", action="store_true",
                     help="build over what stands (the slot not emptied)")
@@ -3290,8 +3313,7 @@ def main(argv=None):
     lb.add_argument("--from", dest="src")
     lb.add_argument("--size")
     lb.add_argument("--measure", type=float)
-    lb.add_argument("--with", dest="extra", action="append", default=[], metavar="'STEP OPTS'",
-                    help="a step's options for this build only, as fk build --with")
+    lb.add_argument("--with", dest="extra", action="append", default=[], help=argparse.SUPPRESS)
     lb.add_argument("--clear", action="store_true")
     lb.add_argument("--keep", action="store_true",
                     help="build over what stands (the slot not emptied, nothing stocked)")
@@ -3348,11 +3370,10 @@ def main(argv=None):
                     "GAME may be any file of the layout")
     df.add_argument("--stock", action="store_true", help="the layout's diff: also what is "
                     "still to build against the network's stock and research")
-    df.add_argument("--script", metavar="NAME.build.fkb", help="the layout's diff: that "
-                    "script's diff and live stock lines, with its options and its stop_on")
-    df.add_argument("--with", dest="extra", action="append", default=[], metavar="'STEP OPTS'")
-    df.add_argument("--from", dest="frm", help="--script: only its game lines from this step")
-    df.add_argument("--to", help="--script: only its game lines up to this step")
+    df.add_argument("--script", help=argparse.SUPPRESS)
+    df.add_argument("--with", dest="extra", action="append", default=[], help=argparse.SUPPRESS)
+    df.add_argument("--from", dest="frm", help=argparse.SUPPRESS)
+    df.add_argument("--to", help=argparse.SUPPRESS)
     df.add_argument("--area", metavar="X0,Y0,X1,Y1")
     df.add_argument("--plot", metavar="NAME[,NAME]")
     df.add_argument("--confirm", action="store_true")
@@ -3613,21 +3634,11 @@ def main(argv=None):
         return _picture_cmd(a, cat)
     if a.cmd == "build":
         return _build(a, cat)
-    if a.cmd == "to-python":
-        from . import script as scriptmod
-        try:
-            out = scriptmod.write_python(a.script, a.out, a.force)
-        except (OSError, fkb.FkbError) as exc:
-            print(f"error: {exc}", file=sys.stderr)
-            return 2
-        print(f"to-python: {out}, the same steps as {os.path.basename(a.script)} in build(b), "
-              f"its stop_on as STOP_ON")
-        return 0
     if a.cmd == "apply" or (a.cmd == "diff" and not a.what):
         return _to_game(a, cat)
     if a.cmd in ("status", "hold", "unhold", "unroute", "seed", "seeds"):
         return _design(a)
-    if a.cmd in ("step", "compile"):
+    if a.cmd in ("step", "compile", "to-python", "script"):
         print(f"error: {_GONE[a.cmd]}", file=sys.stderr)
         return 2
     if a.cmd == "look" and a.hand is not None:

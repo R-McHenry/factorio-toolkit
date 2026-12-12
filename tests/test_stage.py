@@ -16,7 +16,7 @@ import unittest
 from unittest import mock
 
 from fkcore import stage
-from fkcore import script as scriptmod
+from fkcore import buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
@@ -48,8 +48,8 @@ GEARS_PLACE = "place gears = gears origin 22,0 rot 0 size 16x16\n"
 
 
 def script_text():
-    with open(os.path.join(ROOT, "games", "lab-play", "lab.build.fkb"), encoding="utf-8") as fh:
-        return fh.read().replace("read_surface    lab ", "read_surface    nauvis")
+    with open(os.path.join(ROOT, "games", "lab-play", "lab.build.py"), encoding="utf-8") as fh:
+        return fh.read().replace("read_surface(game, 'lab',", "read_surface(game, 'nauvis',")
 
 
 class StageTest(unittest.TestCase):
@@ -62,7 +62,7 @@ class StageTest(unittest.TestCase):
         os.makedirs(self.game)
         shutil.copy(os.path.join(MERGE, "iron.fk"), self.game)
         self.write("game/nauvis.surface", SURFACE)
-        self.write("game/nauvis.build.fkb", script_text())
+        self.write("game/nauvis.build.py", script_text())
 
     @property
     def plan(self):
@@ -110,7 +110,7 @@ class StageTest(unittest.TestCase):
         self.assertFalse([f for f in os.listdir(self.game) if f.startswith(".")])  # no sync sees it
         main = self.plan.ref("main")
         self.assertEqual(self.plan.ref("plan"), main)
-        self.assertEqual(sorted(self.plan.ls(main)), ["iron.fk", "nauvis.build.fkb",
+        self.assertEqual(sorted(self.plan.ls(main)), ["iron.fk", "nauvis.build.py",
                                                       "nauvis.surface"])
 
     def test_main_holds_game_but_out(self):
@@ -125,14 +125,14 @@ class StageTest(unittest.TestCase):
         out = self.fk("insert", "more smelting", "--goal", "8 furnaces", "--rates",
                       "iron-plate 120/min", "--test", "120 plates/min in fk stats")
         self.assertIn("stage 1 inserted, first: more smelting", out)
-        self.assertTrue(os.path.exists(os.path.join(self.dir, "stages", "1", "nauvis.build.fkb")))
+        self.assertTrue(os.path.exists(os.path.join(self.dir, "stages", "1", "nauvis.build.py")))
         self.assertIn("no changes yet", self.fk("list"))
         self.more_smelting(1)
         self.write("stages/1/notes.json", "{}\n")                     # not source: stays out
         out = self.fk("edit", "1")
         self.assertIn("stage 1 now holds source iron.fk", out)
-        self.assertIn("not taken (the plan holds .fk, .surface and .fkb files and the files "
-                      "Literals read only): notes.json", out)
+        self.assertIn("not taken (the plan holds .fk, .surface and .build.py files and the "
+                      "files Literals read only): notes.json", out)
         st, = self.plan.stages()
         self.assertEqual((st.n, st.title), (1, "more smelting"))
         self.assertEqual(st.spec, {"goal": "8 furnaces", "rates": "iron-plate 120/min",
@@ -155,13 +155,13 @@ class StageTest(unittest.TestCase):
         self.add_gears(1)
         before = sorted(os.listdir(self.game))
         seen = []                                  # FK_LINK as each step of the build sees it
-        one = scriptmod.Build._one
+        one = buildrun._run_step
 
-        def step(b, ln, label, where=None):
+        def step(*args):
             seen.append(os.environ.get("FK_LINK"))
-            return one(b, ln, label, where)
+            return one(*args)
         with mock.patch.dict(os.environ, {"FK_LINK": "on"}), \
-                mock.patch.object(scriptmod.Build, "_one", step):
+                mock.patch.object(buildrun, "_run_step", step):
             out = self.fk("check", "1")
             self.assertEqual(os.environ["FK_LINK"], "on")
         self.assertEqual(set(seen), {None})
@@ -506,8 +506,9 @@ class StagedBuildTest(StageTest):
     """SPEC B4: a staged build is a script that produces an ordered series of stage layouts.
 
     The plan here: stage 1, more smelting (8 furnaces); stage 2, gears beside it. The golden
-    half: each stage's layout and reports are what the build with its game lines inline gave
-    (``scriptmod.run_fkb`` up to report_checks, silenced), on a copy of the same folder."""
+    half: each stage's layout and reports are what the build script gave run on its own
+    (``buildrun.run`` up to report_checks, silenced, nothing taken from saved steps), on a copy
+    of the same folder."""
 
     def plan_two(self):
         self.fk("insert", "more smelting")
@@ -523,10 +524,11 @@ class StagedBuildTest(StageTest):
         copy = os.path.join(self.dir, f"old-{n}")
         shutil.copytree(os.path.join(self.dir, "stages", str(n)), copy,
                         ignore=shutil.ignore_patterns("out"))
-        script = os.path.join(copy, "nauvis.build.fkb")
+        script = os.path.join(copy, "nauvis.build.py")
         with stage._no_link():
-            code, ctx = scriptmod.run_fkb(script, Catalog.load(), to="report_checks",
-                                          echo=lambda _line: None, resume=False)
+            ran = buildrun.run(script, copy, echo=lambda _line: None, resume=False,
+                               until="report_checks", before=("write_layout",))
+        code, ctx = ran.code, ran.load()
         return code, {f: fkp.dumps(lay) for f, lay in ctx.layouts.items()}, self.reports(copy)
 
     def reports(self, folder):

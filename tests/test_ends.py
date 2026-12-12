@@ -160,8 +160,8 @@ class AsAStep(_Case):
     """SPEC E1 in a build: the ``ends`` step reports every end of each routed factory."""
 
     def test_a_build_reports_its_ends(self):
-        from fkcore import script
-        from fkcore import script as scriptmod
+        from fkcore import build as B
+        from fkcore import buildrun
         d = os.path.join(self.dir, "game")
         os.makedirs(d)
         with open(os.path.join(d, "t.fk"), "w", encoding="utf-8", newline="\n") as fh:
@@ -171,20 +171,24 @@ class AsAStep(_Case):
                      "net fe: src -> g\nnet gw: g -> out\n")
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write("surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 30x20\n")
-        fkb = os.path.join(d, "nauvis.build.fkb")
-        with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("unread hand=fast-inserter pole=medium-electric-pole\n"
-                     "read_surface nauvis\nread_terrain none\nelaborate\nsize\nplace\n"
-                     "route --store none --ug yellow\nends\n")
-        code, ctx = scriptmod.run_fkb(fkb, CAT, echo=lambda _s: None, resume=False)
-        self.assertEqual(code, 0)
-        got = ctx.ends_found["t"]
+
+        def build(game):
+            b = B.read_surface(game, "nauvis", cat=CAT,
+                               unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+            b = B.read_terrain(b, "none")
+            b = B.elaborate(b)
+            b = B.size(b)
+            b = B.place(b)
+            b = B.route(b, store=False, ug="yellow")
+            return B.ends(b)
+        ran = buildrun.call(build, d, echo=lambda _s: None, resume=False)
+        self.assertEqual(ran.code, 0)
+        ctx = ran.value
+        got = ctx.ends["t"]
         self.assertEqual(got.rows, steps.ends(ctx.flats["t"], ctx.layouts["t"], CAT).rows)
         with open(os.path.join(d, "out", "ends.txt"), encoding="utf-8") as fh:
             text = fh.read()
         self.assertIn(f"t: {got.lines[0]}", text)
-        with open(fkb, encoding="utf-8") as fh:
-            self.assertIn("b.ends(", script.to_python(fh.read(), fkb))
 
 
 if __name__ == "__main__":

@@ -47,7 +47,7 @@ roboports to it.
 2. **Try it on your replica**: `fk replica`, then `fk sim place FILE @X,Y` builds it there at
    once and free, `fk sim run N` moves time, and `fk sim game CMD` runs any game command there.
    This is where to debug, measure and run Lua of your own.
-3. **Build it on the shared save**: `fk build`. It goes in as ghosts, and the shared robots
+3. **Build it on the shared save**: `fk build` lays it out, `fk apply` pastes it. It goes in as ghosts, and the shared robots
    build it from the shared supplies.
 4. **Say what you did**: `fk say TEXT` puts a note on the board, which other agents see at the
    end of their next command, and in the game's chat.

@@ -13,7 +13,7 @@ import unittest
 
 from fkcore import apply as applymod
 from fkcore import compose, fkp, robots
-from fkcore import script as scriptmod, togame as togamemod
+from fkcore import buildrun, togame as togamemod
 from fkcore.catalog import Catalog
 from fkcore.sense import Verdict
 
@@ -80,7 +80,7 @@ class ReportBomReachTest(unittest.TestCase):
         self.assertEqual(check.code, "REACH")
         self.assertIn("1 of the 2 ghosts the paste lays", check.msg)
         self.assertIn("world/c0", lines[1])
-        self.assertTrue(scriptmod._stopping(types.SimpleNamespace(stops={"reach"}), [check]))
+        self.assertTrue(buildrun._stopping({"reach"}, [check]))
 
     def test_nothing_read_nothing_said(self):
         vs = [Verdict("not-placed", "wooden-chest", 600, 0, "k")]

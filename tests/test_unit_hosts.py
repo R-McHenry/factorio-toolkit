@@ -457,22 +457,23 @@ class BuildTest(unittest.TestCase):
         game = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "games", "redgreen")
         self.dir = tempfile.mkdtemp(prefix="fkhosts-")
         self.addCleanup(shutil.rmtree, self.dir, True)
-        for name in ("nauvis.surface", "nauvis.build.fkb"):
+        for name in ("nauvis.surface", "nauvis.build.py"):
             shutil.copy(os.path.join(game, name), self.dir)
         with open(os.path.join(self.dir, "main.fk"), "w", encoding="utf-8") as fh:
             fh.write(RIDE.format(consumer=CABLE))
-        self.script = os.path.join(self.dir, "nauvis.build.fkb")
+        self.script = os.path.join(self.dir, "nauvis.build.py")
+        with open(self.script, encoding="utf-8") as fh:
+            self.text = fh.read()
         self.out = os.path.join(self.dir, "out")
 
     def build(self, again=None, to="route"):
-        from fkcore import script as scriptmod
-        with open(self.script, encoding="utf-8") as fh:
-            text = fh.read()
-        text = "\n".join(ln.split(" --again ")[0] + (f" --again {again}" if again else "")
-                         if ln.startswith("route ") else ln for ln in text.splitlines()) + "\n"
-        with open(self.script, "w", encoding="utf-8") as fh:
+        from fkcore import buildrun
+        lay = "hand='any', ug='yellow')"
+        self.assertIn(lay, self.text)
+        text = self.text.replace(lay, lay[:-1] + (f", again=[{again!r}])" if again else ")"))
+        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
-        scriptmod.run_fkb(self.script, cat=CAT, echo=lambda _line: None, to=to, resume=False)
+        buildrun.run(self.script, self.dir, echo=lambda _line: None, resume=False, until=to)
         with open(os.path.join(self.out, f"{to}.txt"), encoding="utf-8") as fh:
             return fh.read()
 

@@ -8,17 +8,17 @@ the declared or assigned frame, never the hull; a module placed by territory bui
 territory as its frame; shape.fk's two steps print what EXAMPLES.md quotes."""
 import json
 import os
-import re
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
-from fkcore import expand, fkp as fkpmod, hull, layout
-from fkcore import script as scriptmod
+from fkcore import build as B
+from fkcore import buildrun, expand, fkp as fkpmod, hull, layout
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 from fkcore.frame import Frame
-from tests.test_examples_docs import DOCS, EX, SCRIPT
+from tests.test_examples_docs import DOCS, EX, template_build
 
 CAT = Catalog.load()
 L_VERTS = [(0, 0), (19, 0), (19, 7), (9, 7), (9, 15), (0, 15)]
@@ -39,19 +39,22 @@ net gears: ell.g_out -> c
 
 
 def game(d, name, plot, text=None):
-    """A paper game folder: the docs template's script, a surface placing ``name`` on ``plot``."""
+    """A paper game folder: a surface placing ``name`` on ``plot`` (``build`` runs the docs
+    template's steps there)."""
     if text is not None:
         with open(os.path.join(d, name + ".fk"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
-    with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(SCRIPT)
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size {plot}\n")
 
 
-def build(d, name):
-    """-> (exit code, out/route.txt lines, the summary line, the check codes)."""
-    code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+def build(d, name, overlap=()):
+    """The docs template's steps in ``d`` (``overlap``: its place step's pairs).
+    -> (exit code, out/route.txt lines, the summary line, the check codes)."""
+    place = B.place
+    with mock.patch.object(B, "place", lambda dr: place(dr, overlap=overlap)):
+        ctx = buildrun.call(template_build, d, echo=lambda _l: None, resume=False)
+    code = ctx.code
     with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
         route = fh.read().splitlines()
     summary = ""
@@ -345,9 +348,7 @@ class ShapeExampleTest(unittest.TestCase):
         # pair, as the docs' step 2 does
         with open(src, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(whole)
-        with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(re.sub(r"(?m)^place\b.*$", "place --overlap m+s", SCRIPT, count=1))
-        code, route, summary, checks = build(d, "shape")
+        code, route, summary, checks = build(d, "shape", overlap=[("m", "s")])
         self.assertEqual(code, 0, summary)
         self.assertIn(" 0 unrouted", summary)
         self.assertIn(summary, docs)

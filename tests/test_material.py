@@ -11,7 +11,7 @@ import time
 import unittest
 
 from fkcore import apply as applymod, material
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -30,23 +30,28 @@ terrain  none
 catalog  base
 place gear = shop origin 0,0 rot 0 size 30x20
 """
-SHOP_SCRIPT = """\
-unread          hand=fast-inserter pole=medium-electric-pole
-read_surface    mall
-read_terrain    none
-elaborate
-size
-place
-route           --only stale --effort normal
-tier            minimize --allow yellow
-cover robots logistic
-cover power     --pole medium-electric-pole
-floorplan
-report_checks
-report_bom      --stock none
-write_layout
-stop_on         invariant
-"""
+
+
+def shop_build(game):
+    """The shop's build: its stock said before the route and after the last cover."""
+    d = B.read_surface(game, "mall", cat=CAT,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.stop_on(d, "invariant")
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d)
+    d = B.size(d)
+    d = B.place(d)
+    d = B.stock(d, "before_route")
+    d = B.route(d, only="stale", effort="normal", ug=["yellow"])
+    d = B.tier(d, "minimize", allow=["yellow"])
+    d = B.cover_robots(d, "logistic")
+    d = B.cover_power(d, pole="medium-electric-pole")
+    d = B.stock(d, "after_cover")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    d = B.report_bom(d)
+    return B.write_layout(d)
+
 
 
 class FakeRcon:
@@ -184,28 +189,26 @@ class BuildTest(unittest.TestCase):
 
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fkmatb-")
-        for name, text in (("shop.fk", SHOP_FK), ("mall.surface", SHOP_SURFACE),
-                           ("mall.build.fkb", SHOP_SCRIPT)):
+        for name, text in (("shop.fk", SHOP_FK), ("mall.surface", SHOP_SURFACE)):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8") as fh:
                 fh.write(text)
-        self.script = os.path.join(self.dir, "mall.build.fkb")
 
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def build(self):
         said = []
-        code, _ctx = scriptmod.run_fkb(self.script, CAT, echo=said.append, resume=False)
-        self.assertEqual(code, 0, said)
+        got = buildrun.call(shop_build, self.dir, echo=said.append, resume=False)
+        self.assertEqual(got.code, 0, said)
         return said
 
     def test_before_route_and_after_cover(self):
         said = self.build()
         at = {k: next(i for i, s in enumerate(said) if s.startswith(k) or k in s[:60])
-              for k in ("stock before routing (gear)", "] route ", "] cover power",
+              for k in ("stock before routing (gear)", "] route(", "] cover_power(",
                         "stock after routing and covering (gear)")}
-        self.assertLess(at["stock before routing (gear)"], at["] route "])
-        self.assertLess(at["] cover power"], at["stock after routing and covering (gear)"])
+        self.assertLess(at["stock before routing (gear)"], at["] route("])
+        self.assertLess(at["] cover_power("], at["stock after routing and covering (gear)"])
         text = "\n".join(said)
         self.assertIn("3 of them new against the committed layout", text)
         self.assertIn("stock unread", text)

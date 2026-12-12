@@ -14,7 +14,7 @@ from unittest import mock
 
 from fkcore import apply as applymod
 from fkcore import fkp, link, own, rates, sense, size
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate_file
 
@@ -61,10 +61,20 @@ class DnpBuildTest(unittest.TestCase):
         self.write("t.fk", SRC)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
                                      "place t = t origin 0,0 rot 0 size 60x60\n")
-        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "report_rates\nplace\nroute --only stale --ug yellow\n"
-                                       "floorplan\nreport_checks\nreport_bom\nwrite_layout\n")
+
+    @staticmethod
+    def steps_(game):
+        d = B.read_surface(game, "nauvis", cat=CAT,
+                           unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+        d = B.read_terrain(d, "none")
+        d = B.elaborate(d, sized=False)
+        d = B.report_rates(d)
+        d = B.place(d)
+        d = B.route(d, only="stale", ug="yellow")
+        d = B.floorplan(d)
+        d = B.checks(d)
+        d = B.report_bom(d)
+        return B.write_layout(d)
 
     def write(self, name, text):
         path = os.path.join(self.dir, name)
@@ -77,11 +87,10 @@ class DnpBuildTest(unittest.TestCase):
             return fh.read()
 
     def build(self):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+        got = buildrun.call(self.steps_, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0, got.lines())
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))
-        return ctx, lay
+        return got.value, lay
 
     def test_the_model_has_nothing_of_it(self):
         flat = elaborate_file(os.path.join(self.dir, "t.fk"), CAT)
