@@ -1,4 +1,4 @@
-# 5.3.0: pictures, a layout drawn by the game (2026-12-11)
+# Pictures: a layout drawn by the game (on main 12-11, not yet in a release)
 
 Branch `claude/pictures`. SPEC gains section 14 (V1 to V9) and the term **viewer**.
 
