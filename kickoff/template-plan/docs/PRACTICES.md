@@ -110,9 +110,18 @@ every 10 minutes (`fk capital`, `docs\FACTS.md` "The planner"), and first-hour p
   take 21 minutes; burner growth on the boot makers put logistic science at 1:00 to 1:28 against
   0:54; labs made early on a boot maker took it off red and came out worse. In the best first hour
   red stopped at 0:09 and logistic science came at 0:38:40, against 0:28 in a base where red ran on.
-- **A paper model of reinvestment** (never played, optimistic in absolute terms): from 0:30, 14% of
-  plates into new factory gave 50 frames at 2:00; 23% (20 labs, 2 blue units) 1:24; 25 to 35% no
-  sooner. A second blue unit alone moved 50 frames 1:39 -> 1:26 at 16 labs.
+- **Bases sized to research stayed small.** A minute-by-minute model of the run (`docs\BASE.md`
+  section 1, a comparison between sizes) gave 50 frames at 2:00 on 8 labs and one blue unit, 1:39
+  on 16 labs, 1:26 on 16 labs with a second blue unit and 1:24 on 20 labs and 2 blue units with
+  iron to 1,260 by 0:55: about 1 plate in 4 back into the factory from 0:30, against 1 in 7. More
+  than that bought no time.
+- **A planned base built to the narrow size:** 15 red and green labs, red and green at 30 a minute
+  from 0:48 to 1:30, one blue unit (10 a minute) into 5 labs that take blue, iron 300 a minute from 0:32 to
+  1:04 and 380 to 600 after: 19 technologies at 1:30, robotics several stages off. On 5 blue labs the
+  last four techs alone take about 25 minutes while the other 15 stand. Its belts came at 26 to 64 a
+  minute from robot-fed makers, and 77 to 477 ghosts, nearly all belts, waited with 3 to 10 of 50
+  construction robots busy at 0:50 to 1:02 and 1:21 to 1:29; its last 5 labs stood as ghosts on a
+  switched maker. Red ran at 6 a minute from 0:12 to 0:44 while the build took the plates.
 - **Blue on a planned base:** oil-gathering 1:38, refinery 1:42, plastic 2:26, advanced circuits
   2:58, first chemical packs 3:36 at 2 to 4 a minute. The kit's pipes were gone by about 2:07 (an
   engine takes 2) and held the refinery; the sulfur plant's water waited on pipe-to-ground.

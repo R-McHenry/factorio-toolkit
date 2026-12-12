@@ -13,7 +13,30 @@ of its modules are in `docs\examples\` as designs that build.
 - Per frame: 1 electric engine, 2 batteries, 3 circuits, 1 steel, 20 s; 2.25 a minute on an
   assembler 2. 50 frames from four frame makers is about 6 minutes once their inputs are stocked.
 - Research to chemical science (the path below) is about 1,125 red and 915 green packs, about 21,800
-  lab-seconds; spread over the half hour after green starts that is about 10 labs on average.
+  lab-seconds; the techs after it (battery, advanced oil, lubricant, electric engine, robotics) add
+  about 12,000, and the last four, about 7,500 lab-seconds, take blue on every lab that works on
+  them. All 33,800 lab-seconds take about 56 minutes on 10 labs, 35 on 16 and 28 on 20. The blue
+  tail takes about 6 minutes on 20 labs that take blue and 25 on 5, while labs without blue stand.
+- **How big the base has to be.** A minute-by-minute model of this run, from 0:30 (plates, makers,
+  labs, research and what goes back into the factory; optimistic in absolute terms, so read it as a
+  comparison between sizes), gave 50 frames at:
+
+  | from 0:30 | 50 frames | robotics | iron into new factory | share of plates |
+  |---|---|---|---|---|
+  | 8 labs, 1 blue unit, iron to 540 | 2:00 | 1:52 | 2,700 | 14% |
+  | 12 labs | 1:45 | 1:37 | 3,300 | 17% |
+  | 16 labs | 1:39 | 1:31 | 4,000 | 20% |
+  | 16 labs, 2 blue units | 1:26 | 1:18 | 4,600 | 21% |
+  | **20 labs, 2 blue units, iron to 1,260** | **1:24** | **1:16** | **5,250** | **23%** |
+  | 24 / 32 labs, 2 blue units | 1:22 | 1:14 | 5,900 / 7,200 | 25 / 29% |
+  | 48 labs, 3 blue units | 1:23 | 1:15 | 10,000 | 35% |
+
+  A base sized to keep up with research at 8 labs put about 1 plate in 7 back into the factory and
+  stayed the size it was at 0:30; about 1 in 4 brought the frames about 35 minutes sooner. With one
+  blue unit the blue techs waited on blue whatever the lab count. Past about 20 labs and 25% the
+  build-out delayed the research it was meant to speed. A blue unit here is 3 blue-pack and 3
+  engine assembler 2s, 3 advanced-circuit assembler 1s, a plastic and a sulfur plant and 3 steel
+  furnaces: about 10 blue packs a minute.
 
 ## 2. Yardsticks
 
@@ -29,6 +52,9 @@ What the plan aimed at, and what its best plays measured.
 | 0:40 | steel, automation-2, engine researched; 12 labs | red 30 and green 20 a minute, iron 361, 6 labs, 11 technologies, automation-2 researching |
 | 0:45 | oil-gathering researched; pumpjacks standing | not played |
 | 1:00 | plastics, advanced circuits, sulfur; chemical science researching; 16 labs | not played |
+
+The lab aims in this table (8, 12, 16) are the narrow sizing in section 1's model, the 1:39 row.
+The sizes in section 6 are the 1:24 row.
 
 An earlier base on this start, played to 6 hours with biters on, read iron 453 a minute at 1:00
 (red 22 and green 36 a minute, 11 technologies), 971 at 2:00 (29 technologies, robotics), 810 to
@@ -129,22 +155,41 @@ Each stage is a set of modules and the pieces that paste them, played to its end
 
 - **The belt mall:** belt-fed rows by family (belts and undergrounds, inserters, assemblers, small
   poles), capped at each maker to the next stage's bill; the boot retires and frees its requesters
-  and providers.
-- **More science and steel:** labs to 8 at 0:30, 12 at 0:40, 16 at 0:50; a steel line of 6 furnaces
-  off an iron column's plates.
+  and providers. What the base places past the kit, if it all goes down 0:15 to 0:45: about 1,800
+  belts (about 80 a minute, stock cap about 200), 280 inserters (30 a minute), 84 undergrounds, 73
+  assemblers, 68 poles, 52 furnaces, 34 drills and 26 labs, each on its own maker; circuits for
+  all of it and for green, about 90 to 120 a minute (two circuit cells of 2 circuit and 6 cable
+  makers, about 180 copper a minute), are the binding line. Plays of this base read robots idle
+  while ghosts waited on undergrounds, inserters and poles with circuits at 15 to 40 a minute: the
+  mall's rate set how fast the base grew.
+- **More science and steel:** labs 11 at 0:40, 19 at 0:50, 20 at 0:55, all on a belt that can carry
+  blue later; red to 10 and green to 12 assembler 1s (about 60 a minute each) with their gears,
+  inserters and belts; labs from a maker of their own, not a switched one; a steel line of 6
+  furnaces off an iron column's plates.
 - **Oil:** 3 pumpjacks, a refinery, plastic and sulfur, the one-offs on a switched maker; a second
   plant unit (an exchanger and 2 turbines) when the draw passes about 8 MW.
+- **Blue:** two blue units (section 1) from about 1:00, about 20 blue packs a minute; about 14
+  assembler 2s in all for blue, engines and electric engines, from an assembler-2 maker from about
+  0:50.
 - **Robots:** electric engines, batteries and frames for the target.
 
 ## 6. Sizes
 
-| at | iron cells | copper cells | iron a minute | copper a minute | labs |
+The rows to 0:30 are this plan's; from 0:40 they are section 1's 1:24 row (20 labs, 2 blue units).
+
+| at | iron a minute | copper a minute | labs | red / green a minute | blue a minute |
 |---|---|---|---|---|---|
-| 0:15 | 2 + burners | burners | about 170 | 45 | 2 |
-| 0:20 | 5 | 2 | about 330 | about 110 | 2 |
-| 0:30 | 10 | 4 | about 600 | about 220 | 8 |
-| 0:45 | 14 | 6 | about 800 | about 330 | 12 |
-| 1:00 | 18 | 8 | about 950 | about 400 | 16 |
+| 0:15 | about 170 | 45 | 2 | 6 | |
+| 0:20 | about 330 | about 110 | 2 | 6-12 | |
+| 0:30 | about 600 | about 220 | 6 to 8 | 24 / 10 | |
+| 0:40 | about 800 | about 250 | 11 | 36 / 35 | |
+| 0:50 | about 1,050 | about 400 | 19 | 60 / 55 | |
+| 0:55 to 1:00 | about 1,260 | about 400 | 20, all taking blue | 60 / 60 | two units being built |
+| 1:05 on | | | 20 | | 20 |
+
+- Each column cell makes about 56 plates a minute, so 1,260 iron is about 22 iron cells, 400
+  copper about 7 copper cells; the ramp's factory goes in at about 150 iron a minute from 0:30 to
+  1:00, about 1,500 entities, which keeps 50 construction robots building.
 
 - Coal: 1.35 a minute a furnace; 60 furnaces at 0:45 is about 80 coal a minute, 3 coal drills, one
   lane.
@@ -186,9 +231,11 @@ on logistic-science-pack researched:
               advanced-circuit, sulfur-processing, chemical-science-pack
 
 next, each a consumer on a bus tap, each gated on its own bill:
-    belt mall -> second science block -> steel line -> second iron column
-    -> oil (pumpjacks, refinery, plastic, sulfur) -> labs to 16
-    -> electric engines, batteries, frames
+    belt mall -> second science block -> steel line -> iron and copper columns, one
+    cell about every 5 minutes to about 1,260 iron and 400 copper by 0:55
+    -> labs to 20 (all taking blue), red 10, green 12 -> oil (pumpjacks, refinery,
+    plastic, sulfur) -> assembler-2 maker -> two blue units -> electric engines,
+    batteries, frames
 ```
 
 ## 8. What held it back
