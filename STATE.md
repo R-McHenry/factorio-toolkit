@@ -122,6 +122,14 @@
   `docs\RELEASE-*.md`. `main` is past the tag with the geometry change and has no version or
   tag of its own: a run folder made from it reads no layout, own record, placements, terrain,
   surface or frames file written by 5.2.1.
+- **Pictures (on main 12-11, `299a2ac0`, in no release yet).** SPEC section 14 (V1 to V9) and
+  the term viewer. `fk picture LAYOUT` (`steps.picture`) draws a `.fkp` or a game folder's
+  written layout as the game draws it, in the viewer (`fkview\`: a hidden private client driven
+  through `factorio.pdb` and Frida, no Steam, time paused); the viewer is started on the first
+  picture and stops after 600 s idle. `docs\PICTURES.md` is the note for the release that takes
+  it in. `tests\test_picture.py`: 7 tests, 50 s from a cold viewer, 3 s warm. Needs the `frida`
+  package in the Python that runs fk (installed on the laptop) and Pillow for pictures past
+  8192 px a side.
 - **Branches with work not on main:**
   - `claude/no-silent-defaults-2` (hands `--allow`, `route --ug any`, `fuel=` as the build's
     choice), written on 5.1.2, before cells;
