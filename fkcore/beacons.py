@@ -21,7 +21,7 @@ from . import fkp
 from .fkp import natural_key
 from .spots import Placed, Spots, overlap
 
-__all__ = ["Beacons", "cover", "wants", "reach"]
+__all__ = ["Beacons", "cover", "check", "wants", "reach"]
 
 
 @dataclass
@@ -70,13 +70,21 @@ def wants(flat):
     return out
 
 
-def cover(layout, cat, *, wants, kinds=("beacon",), owner="beacons", keep_out=()):
+def check(layout, cat, *, wants):
+    """SPEC Q11: the layout's beacons as they stand judged, nothing laid: a :class:`Beacons` with
+    no ``new``; ``missed``, each machine of ``wants`` short of its count; ``have``, the beacons
+    that reach each. Every beacon of the layout counts, whoever laid it."""
+    return cover(layout, cat, wants=wants, lay=False)
+
+
+def cover(layout, cat, *, wants, kinds=("beacon",), owner="beacons", keep_out=(), lay=True):
     """The beacons ``layout`` needs so every machine of ``wants`` ({entity key: (count,
     [modules])}) is in the effect area of at least its count of beacons, as a :class:`Beacons`
     result. ``kinds``: the beacon kinds allowed, first preferred. ``owner``: the new keys,
     ``<owner>/beacon<k>`` after the layout's own. ``keep_out``: cells no beacon may use. A new
     beacon holds the modules of the first machine short of beacons that it reaches (by key).
-    Raises ValueError on a kind that is not a beacon or a key that is not the layout's."""
+    ``lay`` False: lay nothing, only judge (:func:`check`). Raises ValueError on a kind that is
+    not a beacon or a key that is not the layout's."""
     from . import material
     kinds = tuple(dict.fromkeys((kinds,) if isinstance(kinds, str) else kinds))
     for k in kinds:
@@ -109,7 +117,7 @@ def cover(layout, cat, *, wants, kinds=("beacon",), owner="beacons", keep_out=()
                     have[k] += 1
     placed, tiles = [], set()
     keep_out = {(x, y) for x, y in keep_out}
-    for kind in kinds:
+    for kind in kinds if lay else ():
         w, h = cat.size(kind)
         ground = Spots(taken, keep_out, fkp.extent(layout), (w, h))
         ground.placed = tiles
@@ -148,8 +156,8 @@ def cover(layout, cat, *, wants, kinds=("beacon",), owner="beacons", keep_out=()
                          attrs={"config": config_text(module_fields(kind, mods, cat))}
                          if mods else {})
            for i, (cell, kind, mods) in enumerate(placed)]
-    missed = [(k, f"{have[k]} of {wants[k][0]} beacons: no free spot of "
-                  f"{', '.join(kinds)} reaches it")
+    missed = [(k, f"{have[k]} of {wants[k][0]} beacons" + (
+                  f": no free spot of {', '.join(kinds)} reaches it" if lay else " reach it"))
               for k in sorted(wants, key=natural_key) if have[k] < wants[k][0]]
     return Beacons(new=new, missed=missed, bill=material.bill_of(cat, new),
                    counts={"machines": len(wants), "served": len(wants) - len(missed)},

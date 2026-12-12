@@ -403,7 +403,11 @@ class Poles(Placed):
     electric entity no allowed kind can power; ``networks``, how many wire networks the new
     poles, the kept poles and the roots make; ``bill``, {pole item: count} of the new poles.
     ``set_aside``: the keys of the layout's poles outside ``keep``, laid without. ``cover``: the
-    ``cover <owner> power`` record. ``layout.with_(result)`` takes all of it in."""
+    ``cover <owner> power`` record. ``split``: [[pole keys]] each wire network's poles (new,
+    kept and roots) when they are more than one network, else [] (SPEC Q10).
+    ``layout.with_(result)`` takes all of it in."""
+    split: list = field(default_factory=list)
+
     @property
     def poles(self):
         return self.new
@@ -476,7 +480,7 @@ def _roots(lay, cat, roots):
 
 
 def poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, frame=None,
-          owner="power", keep_out=(), units=()):
+          owner="power", keep_out=(), units=(), targets=None):
     """The poles ``layout`` needs, as a :class:`Poles` result; ``layout`` is not changed.
 
     Every electric entity (and grid source: generator, solar panel, accumulator) gets a pole
@@ -496,7 +500,9 @@ def poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, 
     each build lays them again from its own layout, the same poles for the same layout; a pole
     the designer adds under another key is carried and kept. ``keep_out``:
     cells (x, y) no pole may use. ``units``: the sealed modules as :func:`units` gives them:
-    each powers its own frame first (``cover.cover_power_units``).
+    each powers its own frame first (``cover.cover_power_units``). ``targets``: the keys (or
+    entities) of the layout to power, None for every electric entity; every other entity still
+    takes its cells, and its poles are no wire nodes unless kept or roots (not with ``units``).
 
     Pure geometry: no game, stock, avail or settings file is read, nothing is written, nothing
     is marked DNP, and a DNP mark is not read (a kept pole powers what it reaches). The same
@@ -519,6 +525,13 @@ def poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, 
         raise ValueError(f"poles: owner {owner!r} is one word")
     if units and frame is not None:
         raise ValueError("poles: units power their own frames; give units or frame, not both")
+    if units and targets is not None:
+        raise ValueError("poles: units power their own frames; give units or targets, not both")
+    if targets is not None:
+        targets = {getattr(t, "key", t) for t in targets}
+        bad = sorted(targets - set(layout.entities), key=fkp.natural_key)
+        if bad:
+            raise ValueError(f"poles: targets names {', '.join(bad[:4])}, not in {layout.name}")
     have = {k for k, e in layout.entities.items() if _is_pole(cat, e.name)}
     if keep is None:
         kept = set(have)
@@ -552,8 +565,10 @@ def poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, 
                                             keep_out=keep_out, more=kinds[1:], roots=outer,
                                             trim=False)
     else:
+        only = None if targets is None else targets | kept
         laid, rep = cover.cover_power(sub, cat, pole=kinds[0], owner=tmp, keep_out=keep_out,
-                                      frame=frame, more=kinds[1:], roots=outer, trim=False)
+                                      frame=frame, more=kinds[1:], roots=outer, trim=False,
+                                      only=only)
     used = [int(m.group(1)) for k in layout.entities
             if (m := re.fullmatch(re.escape(owner) + r"/pole(\d+)", k))]
     first = max(used, default=-1) + 1
@@ -570,7 +585,9 @@ def poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, 
                          "powered": rep.covered, "bridges": rep.bridges},
                  set_aside=aside, cover=fkp.Cover(owner, "power", dict(
                      {"pole": kinds[0]}, **({"poles": ",".join(kinds)} if len(kinds) > 1
-                                           else {}))))
+                                           else {}))),
+                 split=[sorted(n["poles"], key=fkp.natural_key) for n in nets]
+                 if len(nets) > 1 else [])
 
 
 def check(layout, cat, roots=()):
