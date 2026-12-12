@@ -75,6 +75,16 @@ robots).
   goes into the world.
 - **Producers are lined columns** (`docs\examples\lined-column.fk`): ore is smelted where it is
   mined, with no ore belts and no splitters. A column grows one cell at a time.
+- **Iron is one utility, not a factory per need.** The columns stand side by side along one head
+  strip that holds the coal trunk and the column heads and nothing else; one coal net from the coal
+  drills runs past every head, and every column's plates join the one iron bus (copper the same).
+  More iron is another cell, or another column on the same strip, never a new column wired to one
+  new consumer with coal drills of its own. Each zone is drawn at its next doubling's size, so
+  growing it moves nothing next door. The bus is the spine from the first plate belts, not added
+  after the base: a new block costs its own machines and a short tap, and it draws on every column.
+  A science cell the bus runs through was 239 placements for 30 red and 30 green a minute, against
+  about 1,000 for a block of twice the rate on trunks of its own: about half the robot trips a
+  pack. One yellow bus belt (450 plates a minute) feeds two such cells.
 - **Only drills compound.** Every plate before about 0:25 goes first to what makes more plates:
   drills, circuits for drills, furnaces, coal. Belts and science come after, at their own caps.
 - **Belts between modules; chests only where a belt can't go.** The kit's 10 requesters are all there
