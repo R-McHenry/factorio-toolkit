@@ -6,7 +6,11 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.9.2** (tag `v5.9.2`, 12-12; `docs\RELEASE-5.9.2.md`): what a build
+- **The last release is 5.10.0** (tag `v5.10.0`, 12-12; `docs\RELEASE-5.10.0.md`): `robots.check` and
+  `beacons.check` (every cover has a check on a layout as it stands, SPEC Q11);
+  `power.poles(targets=)` and its `split`. The cover steps still merge their cover into the
+  factory layout; they go with the `.fkb` retirement.
+- **5.9.2** (tag `v5.9.2`, 12-12; `docs\RELEASE-5.9.2.md`): what a build
   reads, said. A step refuses an option it does not take (`fkb.OPTIONS`; `place --keep pinned`
   and `run_models --stale` did nothing and are gone); `force.json`/`avail.json` keyed without
   their tick, and a build line naming the inputs that changed (`out\steps\inputs.json`); the
