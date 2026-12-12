@@ -1351,8 +1351,8 @@ def make_hourglass(root=CORPUS, names=None):
                 "connections": connections}
         if lowered:
             asks["lowered"] = {"from": each, "round": low["round"], "toolkit": low["toolkit"],
-                               "why": "Rory 12-08: lower the asks to what the oracle measures"}
-            wall_txt += ("\n## Lowered asks (Rory 12-08)\n\nThe lab tests were too strict: "
+                               "why": "12-08: lower the asks to what the oracle measures"}
+            wall_txt += ("\n## Lowered asks (12-08)\n\nThe lab tests were too strict: "
                          f"{', '.join(f'{c} {r:g}/s' for c, r in lowered.items())} ask what the "
                          f"oracle measured on round {low['round']} (main `{low['toolkit']}`), "
                          f"not the bench's {each:g}/s; the other consumers keep it. The "

@@ -4,7 +4,7 @@ A megabase bay from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: electric-furnace, 0.73/s. **Lowered from the plan's 2.2/s (Rory 12-08).** The plan's figure: MEGABASE-PLAN.md section 1's table: EF 2.2/s a bay (to the hub). This design's 2 last machines make 0.95/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 1..1 (mean 1.00) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 2.48 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it. **Lowered again (Rory 12-08, the lab tests too strict) to what the oracle measured** on round 4 of `corpus/ROUNDS.json`: out 0.73/s of 0.95 on round 4; the ask is 0.73/s.
+Product: electric-furnace, 0.73/s. **Lowered from the plan's 2.2/s (12-08).** The plan's figure: MEGABASE-PLAN.md section 1's table: EF 2.2/s a bay (to the hub). This design's 2 last machines make 0.95/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 1..1 (mean 1.00) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 2.48 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it. **Lowered again (12-08, the lab tests too strict) to what the oracle measured** on round 4 of `corpus/ROUNDS.json`: out 0.73/s of 0.95 on round 4; the ask is 0.73/s.
 
 **Layout:** the toolkit's own build of round 4 (`corpus.py route --round N --write`, `layout.meta.json`), the round the oracle measured best; the lab's layout is no longer the entry's.
 
@@ -62,5 +62,4 @@ Design-bound (12-08): its 2 last machines making electric-furnace at full speed 
 unlimited inputs) make 0.95/s, against the 2.2/s the plan asks of it (43.2%).
 No routing meets the ask. The ask stays as the plan states it (C4); the figure this design could
 carry is 0.95/s over its consumer ends, split as the asks are split. Oracle so far:
-0.00. Whether to lower the ask, add machines or leave the entry out is
-Rory's call.
+0.00. The ways open: lower the ask, add machines, or leave the entry out.

@@ -1,6 +1,6 @@
 # smelter-stack
 
-Rory's smelter stack: his unit of stone furnaces in `games/v2-bench/smelter-stack-ghosts.json`
+The smelter stack: a hand-laid unit of stone furnaces in `games/v2-bench/smelter-stack-ghosts.json`
 (two units of 2 x 2 furnaces, 105 ghosts; `tools/measure_lanes.py` `t_stack` benchmarks it by
 stacking bands), as the toolkit lays it: the `SmelterArray` template (`fkcore/fragments.py`,
 `smelter_array`), which is that unit with columns as tall as asked. The design is
@@ -10,7 +10,7 @@ belt) with two changes:
 - the ore and coal miner rows are replaced by requester chests (the oracle is a bare world with
   no ore; SPEC O2: free supply at the design's inputs);
 - every chest has a rate (the example's provider chests had `limit=8` and none). Three
-  consumers share the plates net, so an unrated one would be a finding (Rory 12-07: every end has
+  consumers share the plates net, so an unrated one would be a finding (12-07: every end has
   a rate, written or derived, unless marked intermittent); none is intermittent here: the three
   boxes are the stack's only takers and are owed its whole output, an even third each.
 

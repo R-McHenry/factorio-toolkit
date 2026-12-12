@@ -1,8 +1,7 @@
 # The agent kit: what a V1 player run gets (draft, 2026-10-20)
 
-Rory's goal: the toolkit game-ready for an agent. This is the agent-facing side, drafted in v5.
-Putting it into `C:\fk-player` and the host's kickoff waits for Rory's go (through the supervising
-session).
+The goal: the toolkit game-ready for an agent. This is the agent-facing side, drafted in v5;
+putting it into `C:\fk-player` and the host's kickoff is a separate step.
 
 ## The run folder (`kickoff/new_run.py`)
 
@@ -31,7 +30,7 @@ it (CLAUDE.md). A run with `"host": "local"` plays a laptop test server (the reh
 | `fk look AREA [--design]` | host (design: laptop) | the area live against the design (fair play: only the area) |
 | `fk measure AREA`, `fk adopt X,Y --into F/NET` | host | live rates against the model; a hand fix into the source |
 | `fk alerts`, `fk stats`, `fk chart`, `fk read-terrain` | host | the alert panel; the free reads; the bare ground |
-| `fk chat`, `fk say TEXT` | host | Rory |
+| `fk chat`, `fk say TEXT` | host | the game chat |
 
 Every command ends with `fkcore poll`: chat lines since the last command, and the game's new
 alerts and reminders. Those are the only unasked channels in play (CORE-V1 decision 11).
@@ -48,7 +47,7 @@ rehearsal), except adopt from the CLI and the rewiring commands, which are teste
    kickoff's map-gen settings (`--start-server-load-scenario fk-play --map-gen-settings
    map-gen-w3.json`) instead of `--create`: the lab surface, `/lab` and the chat journal come with
    the map. Under the current lab drop-in (`factorio.service.d/lab.conf`), the kickoff would need
-   the drop-in changed too: Rory's call.
+   the drop-in changed too.
 2. `kickoff/setup_v1.py`: bootstrap, kit, starter rules. **No chat handler through RCON**: v4's
    `setup.py` still runs `fk/chat.py`'s `INSTALL_LUA`, a `script.on_event` over RCON, which is the
    pattern that made saves unjoinable on 2026-10-18. The scenario's `fk_chat.lua` replaces it.
@@ -59,7 +58,7 @@ rehearsal), except adopt from the CLI and the rewiring commands, which are teste
    `/home/computah/factorio/fk-v5-<sha>`; the first `fk build` pastes the plant and the pole
    chain, and the robots build them from the kit before the agent starts.
 
-## Open for Rory
+## Open
 
 - Wiring this into `C:\fk-player` (template, prompts) and the host's kickoff.
 - Where V1 runs happen: a fresh map per run (the kickoff), and what becomes of the test map.

@@ -1,6 +1,6 @@
 # balancer-4x4-rory
 
-Rory's own 4-to-4 balancer: the 52 ghosts in `games/v2-bench/balancer-4x4-ghosts.json` (42 belts,
+A hand-laid 4-to-4 balancer: the 52 ghosts in `games/v2-bench/balancer-4x4-ghosts.json` (42 belts,
 6 splitters, 4 underground ends; 4 tiles wide, 15 tall, flowing north), the one
 `tools/measure_lanes.py` `t_balancer` benchmarks in a game. Converted to the Literal file
 `rory-4x4.txt` (entity lines, positions moved so the top-left tile is 0,0; the south row's belts

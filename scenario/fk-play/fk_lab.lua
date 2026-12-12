@@ -1,4 +1,4 @@
--- fk_lab: the lab of the fk toolkit (CORE-V1.md 6.5, Rory's decision 12), an event_handler lib.
+-- fk_lab: the lab of the fk toolkit (CORE-V1.md 6.5, decision 12), an event_handler lib.
 --
 -- The lab is a separate SURFACE ("lab") in the same game, on its own FORCE ("lab"), so its
 -- research and production statistics never mix with the real game's: both are per force, and so

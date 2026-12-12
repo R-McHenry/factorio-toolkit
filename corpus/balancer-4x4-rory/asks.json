@@ -1,6 +1,6 @@
 {
  "design": "balancer-4x4-rory",
- "source": "games/v2-bench/balancer-4x4-ghosts.json (Rory); tools/measure_lanes.py t_balancer '4 in, 4 out'",
+ "source": "games/v2-bench/balancer-4x4-ghosts.json; tools/measure_lanes.py t_balancer '4 in, 4 out'",
  "nets": {
   "plates": {
    "item": "iron-plate",

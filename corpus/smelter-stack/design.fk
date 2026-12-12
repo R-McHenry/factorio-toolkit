@@ -1,4 +1,4 @@
-# Rory's smelter stack (games/v2-bench/smelter-stack-ghosts.json, template SmelterArray,
+# The smelter stack (games/v2-bench/smelter-stack-ghosts.json, template SmelterArray,
 # fkcore/fragments.py): 24 stone furnaces in one unit, two columns of 12 around a plate belt, ore
 # and coal side-loaded onto the two feed belts. agent/docs/examples/smelter-array.fk with its
 # miner rows replaced by requester chests (the oracle is a bare world: no ore) and a rate at every

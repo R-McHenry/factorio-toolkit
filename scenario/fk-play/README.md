@@ -3,7 +3,7 @@
 Factorio 2.0 freeplay (the same libraries in the same order as `data/base/script/freeplay/control.lua`)
 plus two libs of the fk toolkit:
 - `fk_lab.lua`: the `lab` surface on the `lab` force and the `/lab` command (CORE-V1.md §6.5,
-  Rory's decision 12).
+  decision 12).
 - `fk_chat.lua`: every console chat line kept in `storage.fk_chat` (the last 200), which
   `fkcore.chat` reads so a player's message reaches the agent's next command.
 - `fk_stats.lua` (2.1): the run's stats recorder. Every 5 game minutes an `on_nth_tick` handler

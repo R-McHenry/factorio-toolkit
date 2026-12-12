@@ -1,4 +1,4 @@
-# The 4-to-4 belt balancer (Rory's benchmark, tools/measure_lanes.py "4 in, 4 out"), as the
+# The 4-to-4 belt balancer (the benchmark in tools/measure_lanes.py "4 in, 4 out"), as the
 # toolkit's Balancer piece (fkcore/data/balancers/b4.txt: 3 splitter columns, balanced and
 # throughput-unlimited) in a sealed module whose eight ports are the design's ends.
 #

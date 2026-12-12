@@ -1,11 +1,11 @@
 # One entity line: built, captured, hand-placed and Literal (design note, 2026-11-25)
 
-Decided with Rory on 11-25 and built as 4.0.32 (`RELEASE-4.0.md`); "Decisions" below says what
-was decided and "Build order" what stands. The proposal text is kept as it was put to him.
+Settled on 11-25 and built as 4.0.32 (`RELEASE-4.0.md`); "Decisions" below says what
+was settled and "Build order" what stands. The proposal text is kept as it was written.
 
 ## The question
 
-Rory, 11-24: "is this 'hand' language related to what fk compiles into? perhaps we should rethink
+The question as asked, 11-24: "is this 'hand' language related to what fk compiles into? perhaps we should rethink
 literals and combine the concept of a literal with built fk and hand placement."
 
 Yes, it is related. The toolkit has four ways to write "this entity stands here", and three of
@@ -111,12 +111,11 @@ reading (captures, the golden tests and the reference blueprints use them), and 
 writes text when the selection has no circuit wires. LANGUAGE.md's Literal section shrinks to
 the line format plus "a blueprint string also reads".
 
-## Decisions for Rory
+## Decisions
 
 1. **Top-left tile and movement direction in the written line** (recommended), or the `.fkp`'s
    centre and facing everywhere so there is literally one line?
-   **Decided: the `.fkp`'s, stated in the file** (Rory: "consistent explicit origins makes the
-   most sense"). The recommendation rested on a wrong account of the two faults that started
+   **Decided: the `.fkp`'s, stated in the file**: consistent explicit origins. The recommendation rested on a wrong account of the two faults that started
    this. They were: a centrifuge that had no entry in bp.py's size table, so its centre came out
    a tile off and its ghost overlapped the input inserter; and an inserter with no pole in
    reach. The first is a fault of the top-left form itself (it needs a size table to find the
@@ -127,7 +126,7 @@ the line format plus "a blueprint string also reads".
    until wires are carried too?
 4. **Eject** (`fk hand dump --design INST`): build it now (recommended: it is what makes
    "built fk" and "hand placement" one thing), or wait for a player to ask?
-5. **`fk look`'s default.** Rory raised making the hand dump look's default mode. Recommended:
+5. **`fk look`'s default.** Making the hand dump look's default mode was raised. Recommended:
    keep the picture as the default and `--hand` for the lines, because the picture is what
    shows a design against the world; revisit if the swarm's hand players use `--hand` more than
    the picture.
@@ -135,7 +134,7 @@ the line format plus "a blueprint string also reads".
    and the command stay `fk hand`, or the command could move (`fk lines`). Recommended: keep
    `fk hand`; it is what the players already type.
 
-Decisions 2 to 6: Rory, 11-25, "you can build all the rest": 2 built as recommended; 3 built as
+Decisions 2 to 6, 11-25: 2 built as recommended; 3 built as
 `--into FILE.txt`, the default left JSON (the capture tests and `box=` cuts are written against
 it); 4 built; 5 and 6 as recommended (the picture stays `fk look`'s default, the command stays
 `fk hand`).

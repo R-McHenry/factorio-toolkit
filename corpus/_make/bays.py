@@ -586,7 +586,7 @@ def make(name, spec):
               f"oracle's own feed stands on free tiles.", "",
               "## Rates", "",
               f"Product: {spec['product']}, {spec['rate']:g}/s. " + (
-                  f"**Lowered from the plan's {plan_rate:g}/s (Rory 12-08).** The plan's figure: "
+                  f"**Lowered from the plan's {plan_rate:g}/s (12-08).** The plan's figure: "
                   f"{spec['why']}. This design's {low['final']} last machines make "
                   f"{low['rate']:g}/s at full speed: each holds every module the source writes "
                   f"(productivity module 2 in every slot that takes it) and has {low['beacons']} "
@@ -595,7 +595,7 @@ def make(name, spec):
                   f"{low['prod2b']} of these machines. The oracle shows every module and beacon "
                   f"in place. So the ask is what the design makes at full speed, and the inputs "
                   f"follow from it." + (
-                      f" **Lowered again (Rory 12-08, the lab tests too strict) to what the oracle "
+                      f" **Lowered again (12-08, the lab tests too strict) to what the oracle "
                       f"measured** on round {routed_round} of `corpus/ROUNDS.json`: "
                       f"{measured['note']}; the ask is {spec['rate']:g}/s." if measured else "")
                   if low else

@@ -4,7 +4,7 @@ A megabase bay from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: chemical-science-pack, 6.397/s. **Lowered from the plan's 8.3333/s (Rory 12-08).** The plan's figure: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 2 BLUE bay(s): 8.3333/s a bay, 4.1666/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 4.2 (4.1667 rounded). This design's 24 last machines make 6.397/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.67) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 20.51 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
+Product: chemical-science-pack, 6.397/s. **Lowered from the plan's 8.3333/s (12-08).** The plan's figure: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 2 BLUE bay(s): 8.3333/s a bay, 4.1666/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 4.2 (4.1667 rounded). This design's 24 last machines make 6.397/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.67) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 20.51 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
 
 **Layout:** the toolkit's own build of round 3 (`corpus.py route --round N --write`, `layout.meta.json`), the round the oracle measured best; the lab's layout is no longer the entry's.
 
@@ -62,5 +62,4 @@ Design-bound (12-08): its 24 last machines making chemical-science-pack at full 
 unlimited inputs) make 6.397/s, against the 8.3332/s the plan asks of it (76.8%).
 No routing meets the ask. The ask stays as the plan states it (C4); the figure this design could
 carry is 6.397/s over its consumer ends, split as the asks are split. Oracle so far:
-0.00. Whether to lower the ask, add machines or leave the entry out is
-Rory's call.
+0.00. The ways open: lower the ask, add machines, or leave the entry out.

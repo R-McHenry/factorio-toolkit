@@ -1,6 +1,6 @@
 # The voice of the checks: a survey
 
-Rory, 2026-10-27: "search through their toolkit for loud warnings like MISSING and try and come up
+The request, 2026-10-27: "search through their toolkit for loud warnings like MISSING and try and come up
 with more comfortable replacements that are neutral and descriptive and less loud and frantic.
 MISSING can probably become not-placed." And: "some warnings like CLOG should stay loud."
 

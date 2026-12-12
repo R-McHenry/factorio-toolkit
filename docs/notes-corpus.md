@@ -383,8 +383,8 @@ source writes them, unlimited inputs) against the ask:
 
 The plan's rates come from the 1000 SPM target; these chains were built smaller (the lab measured
 several of them short, MEGABASE-PLAN section 3). A design-bound entry fails C2 at any routing. The
-asks are left as the plan states them (C4); whether such an entry stays a candidate with more
-machines, or leaves the corpus, is the lead's and Rory's call. The same reading applies to their
+asks are left as the plan states them (C4); such an entry can stay a candidate with more
+machines, or leave the corpus. The same reading applies to their
 bays (two chains each).
 
 **Oracle findings for the oracle agent (not patched here):**
@@ -505,7 +505,7 @@ splits 5:4 by its stacks (`e1` 5 cells on `eng_a`, `e2` 4 on `eng_b`).
 in all**. The other ten lose more than 5% on the way and stay as router cases: pmchain/pmbay 26%,
 purchain/purbay 37% (the starving nets above), efbay 23%, engmod's `eng_a` 22%, rfchain/rfbay 10%,
 bluchain/blubay 6 to 7%. C4 says asks are never lowered to make a release pass; these were lowered
-by Rory's decision because the designs cannot make the plan's figure at full speed, which is a
+because the designs cannot make the plan's figure at full speed, which is a
 different reason, and the READMEs keep the plan's figure.
 
 ## The source carries every figure; the new judge against the oracle (12-08, main `9828793`)

@@ -5,7 +5,7 @@ written by `tools/make_balancers.py`: 3 splitter columns, 17x6 tiles), alone in 
 `Bal4` (31x14) whose eight both-lane ports are the design's ends. The router lays only the short
 straight belts from each port to the piece (8 nets of 9 belts on main, `971f768`).
 
-The companion entry `balancer-4x4-rory` is Rory's own balancer from his ghosts; this one is the
+The companion entry `balancer-4x4-rory` is a hand-laid balancer read from ghosts; this one is the
 toolkit's template, which `tests/test_balance.py` checks for balance and throughput.
 
 ## Ends and asks

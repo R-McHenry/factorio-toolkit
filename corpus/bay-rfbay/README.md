@@ -4,7 +4,7 @@ A megabase bay from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: flying-robot-frame, 1.74/s. **Lowered from the plan's 4.5/s (Rory 12-08).** The plan's figure: MEGABASE-PLAN.md section 1's table: RF 4.5/s a bay (to the hub); a belt bay since 11-07 (section 2): out_a and out_b, a chain each, 2.25/s. This design's 12 last machines make 1.919/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.67) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 18.46 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it. **Lowered again (Rory 12-08, the lab tests too strict) to what the oracle measured** on round 1 of `corpus/ROUNDS.json`: out_a and out_b 0.87/s each of 0.9595 on round 1 (every round the same); the ask is 1.74/s.
+Product: flying-robot-frame, 1.74/s. **Lowered from the plan's 4.5/s (12-08).** The plan's figure: MEGABASE-PLAN.md section 1's table: RF 4.5/s a bay (to the hub); a belt bay since 11-07 (section 2): out_a and out_b, a chain each, 2.25/s. This design's 12 last machines make 1.919/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.67) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 18.46 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it. **Lowered again (12-08, the lab tests too strict) to what the oracle measured** on round 1 of `corpus/ROUNDS.json`: out_a and out_b 0.87/s each of 0.9595 on round 1 (every round the same); the ask is 1.74/s.
 
 **Layout:** the toolkit's own build of round 1 (`corpus.py route --round N --write`, `layout.meta.json`), the round the oracle measured best; the lab's layout is no longer the entry's.
 
@@ -56,5 +56,4 @@ Design-bound (12-08): its 12 last machines making flying-robot-frame at full spe
 unlimited inputs) make 1.919/s, against the 4.5/s the plan asks of it (42.6%).
 No routing meets the ask. The ask stays as the plan states it (C4); the figure this design could
 carry is 1.919/s over its consumer ends, split as the asks are split. Oracle so far:
-not measured. Whether to lower the ask, add machines or leave the entry out is
-Rory's call.
+not measured. The ways open: lower the ask, add machines, or leave the entry out.

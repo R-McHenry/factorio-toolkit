@@ -71,7 +71,7 @@ module Asm3B<recipe, a, b, c, out> size 11x4 {
   net o: o_in, u -> o_out
 }
 
-# Asm3B for a fast product (11-08, Rory added a second hand to the rail assembler): in Asm3B the
+# Asm3B for a fast product (11-08, a second hand added to the rail assembler): in Asm3B the
 # output reaches over the c belt, a long hand at most; here the out belt is next to the machine
 # (a short hand, raised to bulk by `hands`) and c comes over it by a long hand (a rail takes half
 # a stick)

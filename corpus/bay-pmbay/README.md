@@ -4,7 +4,7 @@ A megabase bay from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: productivity-module, 1.51/s. **Lowered from the plan's 2.2/s (Rory 12-08).** The plan's figure: MEGABASE-PLAN.md section 1's table: PM 2.2/s a bay (to the hub). This design's 10 last machines make 2.037/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.60) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 7.45 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it. **Lowered again (Rory 12-08, the lab tests too strict) to what the oracle measured** on round 2 of `corpus/ROUNDS.json`: out 1.51/s of 2.037 on round 2; the ask is 1.51/s.
+Product: productivity-module, 1.51/s. **Lowered from the plan's 2.2/s (12-08).** The plan's figure: MEGABASE-PLAN.md section 1's table: PM 2.2/s a bay (to the hub). This design's 10 last machines make 2.037/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.60) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 7.45 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it. **Lowered again (12-08, the lab tests too strict) to what the oracle measured** on round 2 of `corpus/ROUNDS.json`: out 1.51/s of 2.037 on round 2; the ask is 1.51/s.
 
 **Layout:** the toolkit's own build of round 2 (`corpus.py route --round N --write`, `layout.meta.json`), the round the oracle measured best; the lab's layout is no longer the entry's.
 
@@ -57,8 +57,7 @@ Design-bound (12-08): its 10 last machines making productivity-module at full sp
 unlimited inputs) make 2.037/s, against the 2.2/s the plan asks of it (92.6%).
 No routing meets the ask. The ask stays as the plan states it (C4); the figure this design could
 carry is 2.037/s over its consumer ends, split as the asks are split. Oracle so far:
-not measured. Whether to lower the ask, add machines or leave the entry out is
-Rory's call.
+not measured. The ways open: lower the ask, add machines, or leave the entry out.
 
 ## The stored layout (2026-12-11)
 

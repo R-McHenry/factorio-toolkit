@@ -161,7 +161,7 @@ supply (or need) caps it too. Where the two differ, `unrated-port` (`port KEY`) 
 `rate=` on the port.
 
 The other connections' figures are worked with an intermittent connection not drawing. There is no mall rule
-(Rory 12-07): a mall's chest is a chest, and its links are owed no rate where the designer writes
+(12-07): a mall's chest is a chest, and its links are owed no rate where the designer writes
 `intermittent` on them.
 
 **Connection names** agree with `fkcore/oracle.py`'s "Connections, and their names" for holders

@@ -4,7 +4,7 @@ A megabase mod from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: engine-unit, 2.4696/s. **Lowered from the plan's 3.3602/s (Rory 12-08).** The plan's figure: one blue chain's engine-unit at its 4.1666 packs/s (chain-bluchain): fkcore.plan's row for engine-unit, 3.3602/s; bluchain.fk: 'Each module output feeds one stack', two identical pack stacks, so each output port half. This design's 9 last machines make 2.834/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.56) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 6.89 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it. **Lowered again (Rory 12-08, the lab tests too strict) to what the oracle measured** on round 2 of `corpus/ROUNDS.json`: eng_a 1.21/s of 1.5744 on round 2; eng_b met there and keeps 1.2596; the ask is 2.4696/s.
+Product: engine-unit, 2.4696/s. **Lowered from the plan's 3.3602/s (12-08).** The plan's figure: one blue chain's engine-unit at its 4.1666 packs/s (chain-bluchain): fkcore.plan's row for engine-unit, 3.3602/s; bluchain.fk: 'Each module output feeds one stack', two identical pack stacks, so each output port half. This design's 9 last machines make 2.834/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.56) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 6.89 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it. **Lowered again (12-08, the lab tests too strict) to what the oracle measured** on round 2 of `corpus/ROUNDS.json`: eng_a 1.21/s of 1.5744 on round 2; eng_b met there and keeps 1.2596; the ask is 2.4696/s.
 
 **Layout:** the toolkit's own build of round 2 (`corpus.py route --round N --write`, `layout.meta.json`), the round the oracle measured best; the lab's layout is no longer the entry's.
 
@@ -43,8 +43,7 @@ Design-bound (12-08): its 9 last machines making engine-unit at full speed (the 
 unlimited inputs) make 2.834/s, against the 3.3602/s the plan asks of it (84.3%).
 No routing meets the ask. The ask stays as the plan states it (C4); the figure this design could
 carry is 2.834/s over its consumer ends, split as the asks are split. Oracle so far:
-1.47 + 1.22. Whether to lower the ask, add machines or leave the entry out is
-Rory's call.
+1.47 + 1.22. The ways open: lower the ask, add machines, or leave the entry out.
 
 ## The stored layout (2026-12-11)
 
