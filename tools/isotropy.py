@@ -74,15 +74,16 @@ EX = os.path.join(ROOT, "agent", "docs", "examples")
 EXP10 = os.environ.get("FK_ISO_EXP10", r"C:\fk-exp\exp10\game")
 
 #: the template's steps through report_checks (tests/test_examples_docs.py's SCRIPT)
-SCRIPT = """read_surface    nauvis
+SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
+read_surface    nauvis
 read_terrain    none
 elaborate
 size
 report_rates
 asks
 place           --keep pinned
-route           --only stale --retry-failed changed --failed keep --effort normal --hand any
-hands           minimize
+route           --only stale --retry-failed changed --failed keep --effort normal --hand any --ug yellow
+hands           minimize --allow inserter,fast-inserter,bulk-inserter
 tier            minimize --allow yellow
 judge
 cover robots

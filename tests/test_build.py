@@ -275,6 +275,47 @@ class BuildTest(unittest.TestCase):
         self.assertIn("tier maximize: allow= is required: the belt tiers this build may use, "
                       "from yellow, red, blue, turbo", str(caught.exception))
 
+    def test_hands_without_allow_lists_the_kinds(self):
+        # the hand kinds are the build's choice; no allow list is an error, in either mode (no
+        # mode names a kind), not every kind
+        for mode in ("minimize", "maximize"):
+            with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write("unread hand=fast-inserter pole=medium-electric-pole\nread_surface "
+                         f"nauvis\nread_terrain none\nelaborate\nplace\nhands {mode}\n")
+            with self.assertRaises(fkbmod.FkbError) as caught:
+                self.build()
+            self.assertIn(f"hands {mode}: allow= is required: the inserter kinds this build may "
+                          "lay as short hands, from inserter, fast-inserter, bulk-inserter",
+                          str(caught.exception))
+
+    def test_any_with_no_read_and_no_unread_line_names_the_options(self):
+        # with nothing read (no out/avail.json in this folder), any is the script's unread
+        # line, never a fast inserter chosen for it
+        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
+                     "route --hand any --ug yellow\n")
+        with self.assertRaises(fkbmod.FkbError) as caught:
+            self.build()
+        self.assertIn("hand=any: no stock read (out/avail.json) to choose from: name the hand "
+                      "kind (inserter, fast-inserter, or another;", str(caught.exception))
+        self.assertIn("unread hand=fast-inserter", str(caught.exception))
+
+    def test_route_ug_any_follows_the_tier_line_or_lists_the_tiers(self):
+        # ribbon tunnels follow the tier --allow list; with none known, an error
+        head = ("unread hand=fast-inserter pole=medium-electric-pole\nread_surface nauvis\n"
+                "read_terrain none\nelaborate\nplace\nroute --only stale\n")
+        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(head)
+        with self.assertRaises(fkbmod.FkbError) as caught:
+            self.build()
+        self.assertIn("route --ug any: ribbon tunnels follow the build's tier --allow list, and "
+                      "none is known at route time", str(caught.exception))
+        self.assertIn("from yellow, red, blue, turbo", str(caught.exception))
+        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(head + "tier minimize --allow yellow,red\n")
+        code, _b = self.build()
+        self.assertEqual(code, 0)
+
     def test_a_build_again_takes_its_saved_steps_and_a_changed_source_lays_out_again(self):
         """SPEC B17, U3: a build run again takes every step whose inputs are as they were;
         after a source change the steps run again and every file is laid from the new

@@ -6,7 +6,7 @@ B16). ``docs/STEP-DATA.md`` writes every shape down, field by field.
     table     = steps.asks(flat, cat)                       # one factory's ask table
     placement = steps.place(sizing.flats, modules, cat, previous)
     routed    = steps.route(flat, layout, cat, hand="inserter")     # one factory
-    laid      = steps.hands(layouts, flats, cat) ; steps.tier(...)
+    laid      = steps.hands(layouts, flats, cat, allow=[...]) ; steps.tier(..., allow=[...])
     laid      = steps.cover_robots(...) ; steps.cover_power(...)
     plan      = steps.floorplan(surface, layouts, flats, cat)
     found     = steps.checks(layouts, flats, cat, composed=plan.composed)
@@ -889,6 +889,16 @@ def check_hands(cat, mode, allow):
     if mode not in ("minimize", "maximize") or not allow:
         raise StepError("hands minimize|maximize [--allow inserter,fast-inserter] [--downgrade] "
                         "[--hand N] [--bulk-hand N]")
+
+
+def hands_allow_missing(mode):
+    """The error for a ``hands`` step with no allow list (no default; no mode names a kind, so
+    every mode needs one: ``maximize`` takes the top of the list)."""
+    from . import hands as handsmod
+    return StepError(f"hands {mode}: allow= is required: the inserter kinds this build may lay as "
+                     f"short hands, from {', '.join(handsmod.HANDS)} (e.g. "
+                     f"allow=\"inserter,fast-inserter\" in a build script, --allow "
+                     f"inserter,fast-inserter in a .fkb or fk command)")
 
 
 def tier_allow_missing(mode):
@@ -3024,8 +3034,8 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
     """Every short hand by what its connector carries (``hands.assign``): the lowest rung of
     ``allow`` that passes the flow, raised only where the ask table's figures need it (SPEC A5).
 
-    ``mode``: ``minimize`` or ``maximize``. ``allow``: inserter prototypes, short hands only
-    (default ``hands.HANDS``). ``hand`` / ``bulk_hand``: the force's hand sizes. ``downgrade``:
+    ``mode``: ``minimize`` or ``maximize``. ``allow``: inserter prototypes, short hands only,
+    required (StepError without it; ``hands.HANDS`` lists the rungs). ``hand`` / ``bulk_hand``: the force's hand sizes. ``downgrade``:
     a hand may go below the one in ``previous`` (the committed layouts). ``models``: factory ->
     its ``rates.solve`` (solved here when not given). ``route_hand``: the hand the route step
     was given, as written; a concrete one pins every tap. ``buildable(name, n)``: whether the
@@ -3052,7 +3062,9 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
     from . import hands as handsmod
     from . import routesettings as rsmod
     from . import settingwords as wordsmod
-    allow = list(handsmod.HANDS if allow is None else allow)
+    if allow is None:
+        raise hands_allow_missing(mode)
+    allow = list(allow)
     check_hands(cat, mode, allow)
     previous = previous or {}
     fixed = _fixed_hands(flats, layouts, route_hand)

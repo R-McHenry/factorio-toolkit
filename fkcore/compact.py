@@ -752,7 +752,8 @@ def world(path, cat, modules=None, log=print):
 
 
 #: the build of one module alone on paper (``alone_build``): the flower's own steps, no terrain
-ALONE_SCRIPT = """read_surface    nauvis
+ALONE_SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
+read_surface    nauvis
 read_terrain    none
 elaborate
 size

@@ -13,7 +13,8 @@ A ``.fkb`` file is a build written one step a line, straight-line, no control fl
 
 ``parse`` reads the text into ``Line`` values; ``fkcore.script.calls`` turns those into the
 calls of a ``Build`` and ``fkcore.script.run_fkb`` runs them. ``stop_on <code ...>`` lines
-(anywhere in the script) name the finding codes that stop the build. The steps after a
+(anywhere in the script) name the finding codes that stop the build. An ``unread
+hand=KIND pole=KIND`` line (anywhere too) says what ``any`` takes while no stock was read. The steps after a
 ``later:`` line run once the rest has run; what they find is reported and never stops the
 build, and they only read the layout.
 
@@ -39,9 +40,10 @@ FkbError = stepsmod.StepError
 STEPS = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "asks",
          "report_rates", "place", "judge", "ends", "seed", "unroute", "hold", "route", "hands",
          "tier", "cover_power", "cover_robots", "floorplan", "report_checks", "report_bom",
-         "write_layout", "diff", "apply", "stop_on")
+         "write_layout", "diff", "apply", "stop_on", "unread")
 #: the steps that only read source
-SOURCE = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "stop_on")
+SOURCE = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "stop_on",
+          "unread")
 #: the steps that leave layouts
 LAYOUT = ("place", "route", "hands", "tier", "cover_power", "cover_robots")
 #: the steps a ``later:`` section may not hold: they lay out, write or paste

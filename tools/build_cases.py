@@ -34,7 +34,8 @@ GAMES = os.path.join(ROOT, "games")
 SCRIPT_NAME = "nauvis.build.fkb"
 
 #: the recipe of tests/test_examples_docs.paper_build (kept equal by tests/test_steps_golden)
-SCRIPT = """read_surface    nauvis
+SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
+read_surface    nauvis
 read_terrain    none
 elaborate
 size
@@ -42,7 +43,7 @@ report_rates
 asks
 place           --keep pinned
 route           --only stale --retry-failed changed --failed keep --effort normal --hand any
-hands           minimize
+hands           minimize --allow inserter,fast-inserter,bulk-inserter
 tier            minimize --allow yellow
 judge
 cover robots

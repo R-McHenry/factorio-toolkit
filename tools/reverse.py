@@ -54,11 +54,12 @@ RENAME = {"stack-inserter": "bulk-inserter", "filter-inserter": "fast-inserter",
           "logistic-chest-buffer": "buffer-chest"}
 MACHINES = walk.MACHINE_KINDS
 CARRIERS = fkp.CARRIER_TYPES
-SCRIPT = """read_surface    nauvis
+SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
+read_surface    nauvis
 read_terrain    none
 elaborate
 place           --keep pinned
-route           --only stale --retry-failed changed --failed keep --effort normal --group-budget 10 --hand any
+route           --only stale --retry-failed changed --failed keep --effort normal --group-budget 10 --hand any --ug yellow
 report_checks
 report_rates
 write_layout

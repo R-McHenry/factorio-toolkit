@@ -1564,7 +1564,8 @@ def check_lab():
     shutil.copy(os.path.join(ROOT, "agent", "docs", "examples", "smelting.fk"), game)
     for name, text in (("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
                         "catalog  base\n\nplace iron = smelting origin 10,90 rot 0 size 26x26\n"),
-                       ("nauvis.build.fkb", "read_surface nauvis\n")):
+                       ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                            "read_surface nauvis\n")):
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
     for k in range(100):
@@ -2168,7 +2169,8 @@ def check_circuits():
     for name, text in (("alert.fk", ALERT_FK),
                        ("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
                         "catalog  base\n\nplace alert = alert origin 10,10 rot 0 size 48x12\n"),
-                       ("nauvis.build.fkb", "read_surface nauvis\n")):
+                       ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                            "read_surface nauvis\n")):
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
     # AREA is the slot's box, filled in per call (the Lua has % signs of its own)
@@ -2286,7 +2288,8 @@ def check_fluidports(seconds=60):
     for name, text in (("acid.fk", FLUIDPORTS),
                        ("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
                         "catalog  base\n\nplace acid = acid origin 0,0 rot 0 size 34x10\n"),
-                       ("nauvis.build.fkb", "read_surface nauvis\n")):
+                       ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                            "read_surface nauvis\n")):
         with open(os.path.join(game, name), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
     out, ok = [], {}
@@ -2442,8 +2445,9 @@ def _flow_build(files, name):
     from fkcore import script as scriptmod
     d = tempfile.mkdtemp(prefix="fkpower-")
     files = dict(files)
-    files.setdefault("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\nelaborate\n"
-                     "report_rates\nplace --keep pinned\nroute --only stale\n"
+    files.setdefault("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                         "read_surface nauvis\nread_terrain none\nelaborate\n"
+                     "report_rates\nplace --keep pinned\nroute --only stale --ug yellow\n"
                      "cover power --pole medium-electric-pole\nfloorplan\nreport_checks\n"
                      "write_layout\n")
     for fn, text in files.items():
@@ -2586,7 +2590,8 @@ def check_powershed():
     for name, text in (("shed.fk", SHED_FK),
                        ("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
                         "catalog  base\n\nplace shed = shed origin 10,10 rot 0 size 30x12\n"),
-                       ("nauvis.build.fkb", "read_surface nauvis\n")):
+                       ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                            "read_surface nauvis\n")):
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
     ok = {}
@@ -3001,7 +3006,8 @@ def check_machines(seconds=30):
              "nauvis.surface": "surface  nauvis\nmode     play\nterrain  none\ncatalog  base\n\n"
                                "place line = foundries origin 0,0 rot 0 size 24x12\n"
                                "place piped = piped origin 0,14 rot 0 size 28x12\n",
-             "nauvis.build.fkb": "read_surface nauvis\n"}
+             "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                 "read_surface nauvis\n"}
     for name, text in files.items():
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)

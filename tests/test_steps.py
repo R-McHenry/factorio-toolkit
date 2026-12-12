@@ -283,6 +283,21 @@ class FindingsAreData(unittest.TestCase):
             steps.cover_robots(lays, net.flats, CAT, trim="sometimes")
         self.assertIs(fkbmod.FkbError, steps.StepError)
 
+    def test_a_burner_with_several_fuels_names_its_fuel(self):
+        # a stone furnace burns any chemical fuel, so fuel= is required and the finding lists
+        # them; a biochamber burns only nutrients, which is no choice
+        net = steps.elaborate(self.module("s = SmelterRow<n=2, recipe=iron-plate> @(0, 0)\n"), CAT)
+        said = [c.msg for c in net.checks if c.code == "malformed"]
+        self.assertTrue(any("fuel= is required: the fuel its stone-furnace burns, from " in m
+                            and ", coal, " in m and ", wood, " in m
+                            and "(e.g. SmelterRow<..., fuel=coal>)" in m for m in said), said)
+        net = steps.elaborate(self.module(
+            "s = SmelterRow<n=2, recipe=iron-plate, fuel=wood> @(0, 0)\n"
+            "b = Machine<entity=biochamber, recipe=nutrients-from-spoilage> @(0, 8)\n"), CAT)
+        self.assertFalse([c for c in net.checks if c.code == "malformed"])
+        self.assertIn("wood", net.flats["t"].machines["s/m0"].needs)
+        self.assertIn("nutrients", net.flats["t"].machines["b/m0"].needs)
+
 
 class _Asks(unittest.TestCase):
     def setUp(self):

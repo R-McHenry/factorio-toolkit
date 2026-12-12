@@ -172,9 +172,10 @@ def _hands_step(text):
         return None
     for i, head in enumerate(heads):
         if head == ["route"]:
-            lines.insert(i + 1, "hands           minimize                  # every short hand: the "
-                                "lowest rung the network can build, raised where the flow needs "
-                                "more (out/hands.txt)\n")
+            # the list is the step's own (no default): every kind
+            lines.insert(i + 1, "hands           minimize --allow inserter,fast-inserter,"
+                                "bulk-inserter   # every short hand: the lowest rung the network "
+                                "can build, raised where the flow needs more (out/hands.txt)\n")
             return "".join(lines)
     return None
 
@@ -239,7 +240,8 @@ def upgrade(run, sha, dry=False, kernel=True):
         step = _hands_step(new_script or text)
         if step:
             new_script = step
-            changes.append("hands minimize after route (raised only where the flow needs it)")
+            changes.append("hands minimize --allow inserter,fast-inserter,bulk-inserter after "
+                           "route (raised only where the flow needs it)")
         pole = _pole(new_script or text)
         if pole:
             new_script = pole

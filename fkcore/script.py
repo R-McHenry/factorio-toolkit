@@ -127,10 +127,13 @@ SAVED = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "ask
 _STATE = ("surface", "flats", "layouts", "previous", "surface_lay", "composed", "terrain",
           "ground", "log", "found", "last", "hand_requested", "allow_caps", "net_settings",
           "rates_runs", "tables", "judged", "verdict", "ends_found", "sized", "models",
-          "renames", "terrain_name")
+          "renames", "terrain_name", "tier_allow")
 #: the designer's words (SPEC S4, S5): they write net files, so they run on every build and a
 #: saved step never stands in for one; the route step's key reads the files they wrote
 DESIGNER = ("seed", "unroute", "hold")
+#: a setting of the build that runs on every build, like a designer's word: ``unread`` (what
+#: ``any`` takes with no stock read) sets the process's picks, which a saved step does not
+ALWAYS = DESIGNER + ("unread",)
 #: the steps that may re-set a row under its key: a designer's row (``patch=``) is put back
 GUARDED = ("hands", "tier", "cover_power", "cover_robots")
 _TEXT = {"cover_power": "cover power", "cover_robots": "cover robots"}
@@ -338,6 +341,7 @@ class Build:
         self.check_extra = ()        # a script's own findings for the next checks step
         self.hand_requested = None   # the route step's --hand, as written
         self.allow_caps = {}         # {"tier" | "hands": the --allow list that leaves a rung out}
+        self.tier_allow = None       # the belt tiers the last tier step allowed (route --ug any)
         self.net_settings = {}
         self.rates_runs = 0
         self.tables, self.judged, self.ends_found = {}, {}, {}
@@ -400,10 +404,11 @@ class Build:
 
     # -- open and close -----------------------------------------------------------------------
     def __enter__(self):
-        self._avail = availmod._snapshot
+        self._avail = availmod.state()
         self._held = snapshot.held()
         self._snap = self._held.__enter__()
         self.avail = availmod.use(self.root)
+        _pre_unread(self.plan)              # a .fkb's unread line holds from its first step
         os.makedirs(self.out, exist_ok=True)
         self.source = _source_files(self.root)
         self._timings = open(os.path.join(self.out, "timings.txt"), "w", encoding="utf-8",
@@ -430,7 +435,7 @@ class Build:
             self._timings.close()
         if self._game is not None:
             togame._close(self._game)
-        availmod._snapshot = self._avail
+        availmod.restore(self._avail)
         moved = snapshot.changed(self._snap)
         self._held.__exit__(kind, exc, tb)
         if moved:
@@ -474,12 +479,12 @@ class Build:
             label, where = f"{k:>2}/{max(k, len(self.plan))}", None
         else:
             label, where = f"{k:>2}", f"step {k} of {self.name}"
-        if self._key is not None and cmd not in SAVED and cmd not in DESIGNER:
+        if self._key is not None and cmd not in SAVED and cmd not in ALWAYS:
             self._key = None                    # a game step: nothing after it is saved
         rec = pre = None
         if self._key is not None:
             self._key = stepstore.step_key(self._key, cmd, args)
-            rec = self._store.get(cmd, self._key) if cmd not in DESIGNER else None
+            rec = self._store.get(cmd, self._key) if cmd not in ALWAYS else None
             if cmd == "route":
                 # the design files are the route step's input (SPEC U2): a saved result is
                 # taken when they are as the step read them, or as it left them
@@ -503,7 +508,7 @@ class Build:
         self.last = None
         mine = self._marked() if cmd in GUARDED else {}
         before = (stepstore.stat_tree(self.root)
-                  if self._key is not None and cmd not in DESIGNER else None)
+                  if self._key is not None and cmd not in ALWAYS else None)
         try:
             _checks, stops = self._one(ln, label, where)
         except StopRequest as exc:
@@ -547,6 +552,8 @@ class Build:
                 report, checks = do(ln.args)
             except StepError:
                 raise                         # a malformed line is still the script's error
+            except availmod.AvailError as exc:
+                raise StepError(f"{ln.cmd}: {exc}") from None
             except Exception as exc:      # noqa: BLE001 - off the critical path: it reports
                 report, checks = [f"failed (a later step; the build goes on): "
                                   f"{type(exc).__name__}: {exc}"], []
@@ -554,6 +561,9 @@ class Build:
             pre = routestep.source_words(self) if ln.cmd == "route" else ([], [])
             try:
                 report, checks = do(ln.args)
+            except availmod.AvailError as exc:
+                # any with nothing read and no unread pick is the script's error
+                raise StepError(f"{ln.cmd}: {exc}") from None
             except ValueError as exc:
                 # an out/frames.json or out/territories.json whose boxes leave their last
                 # column and row out (hull._read_form): a finding that stops the build, in
@@ -996,12 +1006,14 @@ class Build:
         """Every short hand by what its connector carries (``fkcore.hands``): the lowest rung the
         network can build, raised only where the routed model says the connector cannot pass the
         flow. ``--allow inserter,fast-inserter,bulk-inserter`` names the rungs (a
-        short hand: reach 1), ``maximize`` takes the top one everywhere, ``--downgrade`` may put a hand
+        short hand: reach 1; required, in every mode), ``maximize`` takes the top one everywhere, ``--downgrade`` may put a hand
         below the one that stands in the committed .fkp, ``--hand N`` / ``--bulk-hand N`` the force's
         hand sizes the rates are computed with."""
         from . import hands as handsmod
-        o = fkb.opts(args, allow=",".join(handsmod.HANDS), downgrade=False, hand="auto", bulk_hand="auto")
+        o = fkb.opts(args, allow=None, downgrade=False, hand="auto", bulk_hand="auto")
         mode = (o.get("_") or ["minimize"])[0]
+        if o["allow"] is None:
+            raise stepsmod.hands_allow_missing(mode)        # no default list
         allow = [t.strip() for t in str(o["allow"]).split(",") if t.strip()] \
             if o["allow"] is not True else []
         stepsmod.check_hands(self.cat, mode, allow)
@@ -1041,6 +1053,7 @@ class Build:
         allow = [t.strip() for t in str(o["allow"]).split(",") if t.strip()] \
             if o["allow"] is not True else []
         stepsmod.check_tier(mode, allow)
+        self.tier_allow = ["yellow"] if mode == "yellow" else list(allow)
         if mode == "yellow" or not set(tiers.TIERS) <= set(allow):
             self.allow_caps["tier"] = ("tier --allow yellow" if mode == "yellow"
                                       else f"tier --allow {','.join(allow)}")
@@ -1213,6 +1226,21 @@ class Build:
             fh.write("\n")
         return lines + got.lines, got.checks
 
+    def _do_unread(self, args):
+        """``unread hand=fast-inserter pole=medium-electric-pole``: what ``any`` takes for a
+        family (``inserter=any`` and a row without ``inserter=``, ``route --hand any``, ``cover
+        power --pole any``, ``floorplan --bridge-power any``) while no stock was read (no
+        out/avail.json). With a read, the read decides and this says so. A ``.fkb``'s line
+        holds from the first step, wherever it stands."""
+        try:
+            picks = availmod.set_unread(_unread_picks(args))
+        except availmod.AvailError as exc:
+            raise StepError(str(exc)) from None
+        said = ", ".join(f"{f}={n}" for f, n in sorted(picks.items()))
+        if availmod.snapshot().sup is not None:
+            return [f"unread {said}: not used (the stock was read: any chooses from it)"], []
+        return [f"unread {said}: what any takes, since no stock was read (out/avail.json)"], []
+
     def _do_stop_on(self, args):
         # the line says the codes stop the build and that none has so far, so it never reads as
         # the failure behind an exit code
@@ -1339,6 +1367,13 @@ class Build:
         """The paste (``togame.apply_step``; a build made with ``game=True``)."""
         return self.step("apply", **o)
 
+    def unread(self, *words, **picks):
+        """``unread``: what ``any`` takes for a family while no stock was read, e.g.
+        ``b.unread(hand="fast-inserter", pole="medium-electric-pole")`` (or the ``.fkb``'s
+        words, ``b.unread("hand=fast-inserter")``). Call it before ``elaborate``: a row's
+        ``inserter=any`` is chosen there."""
+        return self.step("unread", *words, **picks)
+
     def stop_on(self, *codes, **o):
         """Says which findings stop the build. The codes themselves are the Build's
         ``stop_on=``: they hold from the first step."""
@@ -1420,6 +1455,27 @@ class Build:
 
 
 # -- the helpers -----------------------------------------------------------------------------------
+def _unread_picks(args):
+    """``unread``'s arguments -> {family: prototype}: ``hand=fast-inserter`` words, or
+    ``--hand fast-inserter`` options (a build script's ``b.unread(hand=...)``). Raises
+    ``avail.AvailError``."""
+    o = fkb.opts(args)
+    words = list(o.pop("_", []))
+    words += [f"{k}={v}" for k, v in o.items()]
+    return availmod.parse_unread(words)
+
+
+def _pre_unread(lines):
+    """Set a script's ``unread`` picks before its first step (a ``.fkb``'s lines), as its
+    ``stop_on`` codes are: a row's ``inserter=any`` is chosen in elaborate."""
+    for ln in lines or ():
+        if ln.cmd == "unread":
+            try:
+                availmod.set_unread(_unread_picks(ln.args))
+            except availmod.AvailError as exc:
+                raise StepError(f"line {ln.n}: {exc}") from None
+
+
 def _source_files(root):
     """{file: sha1} of the game codebase's source files in ``root``."""
     out = {}
@@ -1813,6 +1869,10 @@ def calls(text, path="<fkb>", extra=None):
     for ln in lines:
         o = fkb.opts(ln.args)
         words = tuple(o.pop("_", ()))
+        if ln.cmd == "unread":
+            # its FAMILY=KIND words are a build script's keywords, b.unread(hand=...)
+            o.update(dict(w.split("=", 1) for w in words if "=" in w))
+            words = tuple(w for w in words if "=" not in w)
         if ln.cmd == "stop_on":
             stops += list(ln.args)
         out.append(Call(ln.cmd, words, tuple(o.items()), ln.later, ln.n, ln.text))
@@ -1874,7 +1934,14 @@ def to_python(text, path="<fkb>", name="build"):
             out.append(f'    b.stock("{before[i]}")')
         method = "checks" if c.step == "report_checks" else c.step
         parts = [repr(w) for w in c.words]
-        parts += [f"{k}={v!r}" for k, v in c.options]
+        options = list(c.options)
+        if c.step == "route" and availmod.is_any(str(dict(options).get("ug", "any"))):
+            # a build script's route cannot read the tier line after it, as a .fkb's does:
+            # --ug any is written as that line's list
+            got = routestep.tier_line_list(lines, c.line)
+            if got is not None:
+                options = [(k, v) for k, v in options if k != "ug"] + [("ug", ",".join(got))]
+        parts += [f"{k}={v!r}" for k, v in options]
         if c.later:
             parts.append("later=True")
         out.append(f"    b.{method}({', '.join(parts)})")
