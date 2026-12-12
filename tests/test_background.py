@@ -9,6 +9,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -215,6 +216,11 @@ class ProcessTest(unittest.TestCase):
         self.assertIn("main: route:", log)                      # the nets, in the log too
         st = background.state(root)
         self.assertNotEqual(st["pid"], os.getpid())
+        # the build writes its exit before its process is gone: on a loaded machine (the suite
+        # a process per module) that takes a moment
+        t0 = time.time()
+        while background.alive(st["pid"]) and time.time() - t0 < 10:
+            time.sleep(0.1)
         self.assertFalse(background.alive(st["pid"]))
         self.assertIsNone(background.running(root))
         # waiting again gives the same answer; a stop has nothing to stop

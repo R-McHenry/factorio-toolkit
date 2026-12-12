@@ -85,6 +85,20 @@ this file are in `git log -p STATE.md`.
 
 ## Tests
 
+- **The whole suite in about 4 minutes (12-12):** `python tools/router_tests.py --all --full`
+  runs every test module, a process per module (slow ones in chunks), 18 at once, slowest
+  first, from `tools\test_times.json` (`--all --time` writes it). 3645 tests in 243.5 s, where
+  `python -m unittest discover` takes about 24 minutes; 12 jobs took 286 s and 16 took 249 s.
+  Same failures as one process: the seven tests of the five modules below. The laptop's
+  i9-12900H runs a module about 2.2x slower beside 11 others, so the run is bound by total
+  work. `test_background`'s process check now gives the build's process 10 s to exit (it
+  failed under load).
+- **Where the suite's time goes:** most of it is real routing. `test_words` (13 tests, sized
+  at about a second a redgreen build) makes 23 builds of about 5 s each on a quiet laptop.
+  Redgreen's top level routed in about 2.0 s after the kernel fix (`3c37b2f`) and takes 4.4 s
+  now (12 nets, kernel legs). A profile puts the time in negotiation's Python
+  (`unitroute.negotiate` 138 of 188 s, `connect.graph` 48 s, `lanes.build` 35 s). Not traced
+  to a commit.
 - **Full run (12-12, `a0ec005c`):** 295 modules, 5 fail, each failing at `v5.2.1` too.
   - Router faults, from carry inserters being on by default:
     - `test_fluid_route`: the whole build is routed again with carry off when any net fails,

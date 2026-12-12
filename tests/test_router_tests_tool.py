@@ -120,5 +120,18 @@ class _Sub(_Mixin, unittest.TestCase):
     pass
 
 
+class AllTest(unittest.TestCase):
+    """``--all``: every test module, its own table; the router-only modes refuse it."""
+
+    def test_every_module_and_its_own_table(self):
+        mods = R.all_modules()
+        self.assertIn("test_router_tests_tool", mods)
+        self.assertIn("test_agent_kit", mods)                 # not a router module
+        self.assertLess(set(R.router_modules()), set(mods))
+        self.assertNotEqual(R.ALL_TABLE, R.TABLE)
+        for mode in ("--smoke", "--changed"):
+            self.assertEqual(R.main(["--all", mode]), 2, mode)
+
+
 if __name__ == "__main__":
     unittest.main()

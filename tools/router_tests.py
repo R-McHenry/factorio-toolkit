@@ -6,6 +6,18 @@
     python tools/router_tests.py --one-process           # every module in one process (state leaks)
     python tools/router_tests.py --time                  # re-time every test; rewrite the table
     python tools/router_tests.py --retime MODULE ...     # re-time these modules into the table
+    python tools/router_tests.py --all --full            # every test module: the whole suite,
+                                                         # about 4 minutes (one process: 24)
+    python tools/router_tests.py --all --time            # re-time every module (test_times.json)
+
+**The whole suite** (``--all``): every ``tests\\test_*.py`` module, not only the router's, with
+its own table (``tools/test_times.json``). ``--all --time`` times a process per module,
+``--jobs`` at once, so the seconds already hold what running beside the others costs; ``--all
+--full`` then runs it as ``--full`` does (slowest first, slow modules in chunks, a timeout per
+job). On the laptop's i9-12900H (6 performance and 8 efficiency cores, 20 threads), 12-12: the
+whole suite took 286 s with 12 jobs, 249 s with 16 and 244 s with 18 (the default); a module
+runs about 2.2x its one-process time beside 11 others, so past about 16 jobs the suite is
+bound by its total work, not by its order. Its slowest single test is about 85 s.
 
 Every mode takes ``--budget SECONDS``: a mode whose estimate (from the timing table) is over it
 is refused, with the modes that fit; a run that goes over is killed and what did not finish is
@@ -80,6 +92,8 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TABLE = os.path.join(HERE, "router_test_times.json")
+#: ``--all``: every test module's seconds, timed in parallel as ``--full`` runs them
+ALL_TABLE = os.path.join(HERE, "test_times.json")
 SMOKE_TARGET = 20.0          # seconds, quiet laptop, the whole smoke run
 WIN = sys.platform == "win32"
 NO_WINDOW = 0x08000000 if WIN else 0          # CREATE_NO_WINDOW
@@ -186,10 +200,13 @@ AREA_MODULES = {
 }
 
 
+def all_modules():
+    return sorted(f[:-3] for f in os.listdir(os.path.join(ROOT, "tests"))
+                  if f.startswith("test_") and f.endswith(".py"))
+
+
 def router_modules():
-    names = sorted(f[:-3] for f in os.listdir(os.path.join(ROOT, "tests"))
-                   if f.startswith("test_") and f.endswith(".py"))
-    return [n for n in names if any(fnmatch.fnmatch(n, g) for g in ROUTER_GLOBS)]
+    return [n for n in all_modules() if any(fnmatch.fnmatch(n, g) for g in ROUTER_GLOBS)]
 
 
 # -- the child: runs tests in this process, writes JSON ----------------------------------------
@@ -1112,6 +1129,53 @@ def do_time(a, mods, echo=print):
     return calibrate(a, mods, table, echo, missed)
 
 
+def do_time_all(a, mods, echo=print):
+    """``--all --time``: every test module timed as ``--full`` runs it, a process per module and
+    ``--jobs`` at once (the slowest first, by the last table where there is one), so a module's
+    seconds already hold what running beside the others costs (``parallel_slowdown`` 1). No
+    engine hooks and no smoke set: those are the router table's."""
+    if not wait_turn(a.if_busy, echo):
+        return 4
+    old = load_table() or {"modules": {}}
+    order = sorted(mods, key=lambda m: -old["modules"].get(m, {}).get("secs", 1e9))
+    with Registered("time"):
+        echo(f"timing {len(mods)} modules, a process each, {a.jobs} at once...")
+        t_py = time.perf_counter()
+        subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, '.');"
+                        " import fkcore.route, unittest"], cwd=ROOT, creationflags=NO_WINDOW)
+        startup = time.perf_counter() - t_py
+        jobs = [Job(m, ["--modules", m], timeout=1800, est=0) for m in order]
+        t0 = time.perf_counter()
+        jobs, _k = run_jobs(jobs, a.jobs, None, echo=lambda s: None)
+        wall = time.perf_counter() - t0
+    table = {"timed_at": time.strftime("%Y-%m-%d %H:%M"), "startup": round(startup, 2),
+             "parallel_slowdown": 1.0, "full_factor": 1.0, "jobs": a.jobs, "modules": {},
+             "classes": {}, "tests": {}, "smoke": [], "timed_parallel": True}
+    for j in jobs:
+        r = j.result or {}
+        if j.how != "done" or not r.get("modules"):
+            echo(f"  {j.name}: not timed ({j.how}); log {j.log}")
+            continue
+        tests, modules = table_rows(dict(r, paths=r.get("paths") or {}))
+        table["tests"].update(tests)
+        table["classes"].update(r["classes"])
+        table["modules"].update(modules)
+    table["count"] = len(table["tests"])
+    table["one_process_secs"] = round(sum(v["secs"] for v in table["modules"].values()), 1)
+    table["full_secs"], table["full_jobs"] = round(wall, 1), a.jobs
+    base = est_full(table, mods, a.jobs)
+    write_table(table)
+    bad = sorted(t for t, v in table["tests"].items() if v["status"] not in PASS)
+    echo(f"{table['count']} tests in {len(table['modules'])} modules, {wall:.1f}s with {a.jobs}"
+         f" jobs, a module each; --all --full packs them (chunks, slowest first) into an "
+         f"estimated {base:.0f}s")
+    for t in bad:
+        echo(f"  failed: {t}")
+    slowest(table, echo)
+    echo(f"wrote {TABLE}")
+    return 0
+
+
 def calibrate(a, mods, table=None, echo=print, missed=None):
     """Run --full once against the table: how much slower a module runs beside the others
     (``parallel_slowdown``, for timeouts) and what the run took against its packing
@@ -1174,6 +1238,9 @@ def main(argv=None):
                    help="re-run only --time's --full calibration against the table")
     g.add_argument("--slowest", action="store_true", help="print the table's slowest tests")
     g.add_argument("--child", action="store_true", help=argparse.SUPPRESS)
+    ap.add_argument("--all", action="store_true",
+                    help="every test module, not only the router's (its own table, "
+                         "tools/test_times.json): --full, --time, --retime, --plan, --slowest")
     ap.add_argument("--budget", type=float, default=None, help="seconds")
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 4) - 2))
     ap.add_argument("--base", default="main")
@@ -1190,6 +1257,16 @@ def main(argv=None):
         return child(a)
     sys.stdout.reconfigure(line_buffering=True)
     mods = router_modules()
+    if a.all:
+        if a.smoke or a.changed or a.calibrate:
+            print("--all runs with --full, --time, --retime, --one-process, --plan or --slowest;"
+                  " --smoke and --changed are the router modules' (no --all)")
+            return 2
+        global TABLE
+        TABLE = ALL_TABLE
+        mods = all_modules()
+        if a.time:
+            return do_time_all(a, mods)
     if a.time:
         return do_time(a, mods)
     table = load_table()
