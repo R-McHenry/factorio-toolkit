@@ -1,20 +1,20 @@
 {
- "bp": "0eNqdlttuozAQht/F16YCc8hBu2+xd1GFHDJpLIFNjd1tFfHuO4YATWWaem+SycT+5vcwM+ZKjrWFVgtpyP5KRKVkR/aHK+nEi+S180neANmTzgBvImP1UUggPSVCnuCd7JOeelZrdVSt0ubTQtY/UwLSCCNgjDH8+CilbY6gkUSn3ep87i5KQ9TapiWUtKrDXUq6AEiKWP6UU/KBVrp5ynun4AuLzaxWtPA9ovAj0gBE7kdkAYjMj8hnhNBKRtUFOuMBpWwGMT+oWECyA23Q58EkdxhKTkJDNa7IPNDNDG3gJGwTQY3LtaiiVtXeA2/nAKlf5zYgZyuIXQBiJVtJ/JCRPmQsBX3fPB5YHJb3ZKlvDa8WawL0T2ojGeC3LeVZ1Livc+u6MdrYl1NnUzKvuPPeIlvNpXvmZwt1VEFdY+xXy2sUiv9KpRvuXJVqWq65Uaib/B4c1k0bhilu+Ht5+5nH/bObEEbz7lJKZcrpZCeyN9qCN8VpYFUnX7PrMolDz2hVl0e48DfhdF5JJXRlhSlB8mM9SaCzG7ec5hhnoTGbyww0H61T9Ca0sUMKpioYVkR/3FB0g9bw4eB5/CVJv0jvPewyTqStauA60sArt+fbRouHM/sOidtPpYGmBQxtNUyn/OQKOpZX9TLBLsBNBO/VhcsX74Ni95IfNUER0KPJSo9uAhjxCmMbPAVnpntMXubu57rYbuUOjP9j/gywh6lnyxSYb3oPld2YRcDQwSngC8iCczw3PVt59iwNZSbFxExWXhpYFsycdSZrOvNQ5ixzTWURrHIWuUIMfROYqnflCmehPTXd6MP7IF4jf7GAXWEdNjSn2KH5Mz3gbZFQnKKJs9FFsaqc331RrIbBTp2djXbm7Hy0c2cXo104ezPajs8cH4MKHJyoeHmlpuQNa31QmRdsl+12+TYrNvjR9/8AmJewcA==",
+ "bp": "0eNqdlttu4yAQht+Fa7yK8SEH7b7F3lWVRZxJg2SDi6HbKvK772DHuKlws+xNMpnANz/jmcFXcmwsdFpIQw5XImole3J4upJevEjeOJ/kLZAD6Q3wNjFWH4UEMlAi5AneySEdaGC1VkfVKW0+LWTDMyUgjTACphjjj49K2vYIGkl03q3O5/6iNCSdbTtCSad63KWkC4CkhJU/Cko+0MrQGpyCLyzmWZ3o4HtEEUZkDxHFI0QegcjDiMIjhFYyqS/QmwAoYx7EwqByAcketEFfAJPeYSg5CQ31tCIPQLce2sJJ2DaBBpdrUSedaoIH3vkAWVjnLiJnK4h9BGIlW+nmISN7yFgK+r55ArBNXN7Tpb41vFqsCdD/UhvpCL9tqc6iwX29W9dP0aa+nDubEr/iznuLbDWX7pmfLTRJDU2DsV8tb1Ao/iuVbrlz1artuOZGoW7ya3RYN20Yprjl79XtZ7EZnt2EMJr3l0oqU80nO5GD0RaCKc4iqzr9ml2XSRx6RqumOsKFvwmn80pqoWsrTAWSH5tZAvVu3HLyMc5CYzaXGWg+OqfoTWhjxxTMVTCuSH67oegGreHjwYvNlyT9JEPwsMs4kbZugOtEA6/dnm8bbTOeOXRI3H6qDLQdYGirYT7lJ1fUsYKqlwl2AW4SeK8vXL4EHxS7l/yoCcqIHk1XenQbwdisMHbRU9Az3WMKMvf/rovtV+7AzX/MnxH2MPVsmQL+pg9Q2Y1ZRgwdnAKhgCw6x77p2cqzZ1ksM/UvDenae0cezfQ60zWdRSzTy1xTWUar9CJXiLFvAnP1rlzhLLan5ht963h4jfzBAnaF9bSlBcUOLZ7pE94WKcUpmjobXRSryvndF8VqGO3M2flk584uJrtwdjnZpbO3k+34zPExqMDBiYqXV2pK3rDWR5VFyfb5fl/s8nKLH8PwF5irsHA=",
  "entities": [
   {
    "name": "offshore-pump",
-   "bx": -25.5,
-   "by": -37.5,
-   "wx": -25.5,
-   "wy": -37.5,
+   "bx": -26.5,
+   "by": -36.5,
+   "wx": -26.5,
+   "wy": -36.5,
    "d": 0
   },
   {
    "name": "pipe",
-   "bx": -25.5,
-   "by": -36.5,
-   "wx": -25.5,
-   "wy": -36.5,
+   "bx": -26.5,
+   "by": -35.5,
+   "wx": -26.5,
+   "wy": -35.5,
    "d": 0
   },
   {
@@ -230,5 +230,5 @@
   -14,
   -15
  ],
- "note": "Rory's world-3 nuclear plant (captured 2026-10-18, two dead stub pipes left out) plus the plant roboport and the pole chain to the spawn grid. entities: world positions. bp: the blueprint. paste_at: where build_blueprint must be called so the entities land on their world positions (the game centres a pasted blueprint on its bounding box; measured: pasting at 0,0 put the reactor at -14.5,-15.5). Pole wires rewritten 2026-10-18 as the explicit chain pump-side pole -> (5.5,7.5)."
+ "note": "Rory's world-3 nuclear plant (captured 2026-10-18, two dead stub pipes left out) plus the plant roboport and the pole chain to the spawn grid. entities: world positions. bp: the blueprint. paste_at: where build_blueprint must be called so the entities land on their world positions (the game centres a pasted blueprint on its bounding box; measured: pasting at 0,0 put the reactor at -14.5,-15.5). Pole wires rewritten 2026-10-18 as the explicit chain pump-side pole -> (5.5,7.5). 12-12: the offshore pump stands at -26.5,-36.5 and its first pipe at -26.5,-35.5, where 2.1's shore takes a pump (2.0's shore had it at -25.5,-37.5)."
 }

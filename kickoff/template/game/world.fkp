@@ -1,8 +1,8 @@
 fkp 2 factory world
 size 1022x1021
-inst kit/kit Literal box=0,0,29,29 file=kit.json origin 1000,1000 rot 0 sig abd6ba6ce9
-inst plant/bridge Literal box=-22,-22,7,9 file=plant-w3.json origin 978,978 rot 0 sig 2ccc653e3f
-inst plant/reactor Literal box=-34,-39,-18,-24 file=plant-w3.json origin 966,961 rot 0 sig 4ee679e1e0
+inst kit/kit Literal box=0,0,29,29 file=kit.json origin 1000,1000 rot 0 sig ff3216f569
+inst plant/bridge Literal box=-22,-22,7,9 file=plant-w3.json origin 978,978 rot 0 sig e12cfb1406
+inst plant/reactor Literal box=-34,-39,-18,-24 file=plant-w3.json origin 966,961 rot 0 sig 9286880a00
 cover power power pole=medium-electric-pole
 e kit/kit/accumulator0 accumulator 1021,1015 N
 e kit/kit/accumulator1 accumulator 1021,1019 N
@@ -40,8 +40,8 @@ e plant/reactor/iron-chest0 iron-chest 967,967 N
 e plant/reactor/medium-electric-pole0 medium-electric-pole 971,966 N
 e plant/reactor/medium-electric-pole1 medium-electric-pole 976,971 N
 e plant/reactor/nuclear-reactor0 nuclear-reactor 971,969 N config='{"control_behavior":{"read_temperature":true,"temperature_signal":{"name":"signal-T","type":"virtual"}}}'
-e plant/reactor/offshore-pump0 offshore-pump 974,962 N
-e plant/reactor/pipe0 pipe 974,963 N net=plant/reactor/fluid0
+e plant/reactor/offshore-pump0 offshore-pump 973,963 N
+e plant/reactor/pipe0 pipe 973,964 N net=plant/reactor/fluid0
 e plant/reactor/pipe1 pipe 974,964 N net=plant/reactor/fluid0
 e plant/reactor/pipe2 pipe 974,965 N net=plant/reactor/fluid0
 e plant/reactor/pipe3 pipe 974,966 N net=plant/reactor/fluid0
