@@ -5,8 +5,8 @@ source and the build script: an AI or a person. Each promise has an id and is wr
 can check it.
 
 It covers geometry, the layout, nets, asks, the judge, the build script, the oracle, pictures,
-the corpus, how a sim plan runs, covers (power poles, roboports, beacons) and the language. It
-does not yet cover the rest of circuits, placement or terrain.
+the corpus, how a sim plan runs, covers (power poles, roboports, beacons), the language and working
+with a game. It does not yet cover the rest of circuits, placement or terrain.
 
 - **D1.** This file is the only normative description of the toolkit's behaviour.
 - **D2.** Every promise has an id. A test that checks a promise names its id.
@@ -668,3 +668,63 @@ one differs from an earlier part, the list at the end of this part names the pro
 - What is left of circuits beyond wire ports and `set`.
 - How the power cover serves a switch's two sides. It waits on a measurement in the game:
   whether poles pasted from a blueprint keep only the copper wires the blueprint lists.
+
+## 18. Working with a game
+
+Each promise in this part carries a mark, as in part 17. **(as built)** is the toolkit as it
+stands. **(changed)** and **(new)** are the game side as designed and are not in the toolkit
+yet.
+
+**Reading**
+
+- **X1.** (changed) There is one read of a game: an area in, a reading out. A reading lists
+  every entity in the area in the layout's own form (name, origin cell, direction, attributes,
+  wires), with its live state: what it holds, what it is doing, and whether it is a ghost or
+  ordered out.
+- **X2.** (changed) Every view is a function of a reading and, optionally, a layout: inspect,
+  walk, compare, census and stock. No view makes a game call of its own.
+- **X3.** (new) From a reading alone the toolkit works out the nets that stand: which entities
+  carry which items between which machines. A found net has the same form as a declared one,
+  with a generated name.
+- **X4.** (changed) Given a layout, each entity of the reading is matched to a layout entity by
+  cell and name (L2) and carries its key, its instance path and its net.
+- **X5.** (new) A view prints the same lines with and without a layout. With one, a line names
+  the path and the declared net. Without one, it names the cell and the found net.
+- **X6.** (changed) Entities the layout does not explain are in every view, under their found
+  nets. They are not a separate kind of thing.
+
+**Comparing**
+
+- **X7.** (as built) A comparison lists three things as data: what is in the game and not in
+  the layout, what is in the layout and not in the game, and what stands in both with other
+  settings or wires. A difference in the game and not in the layout says whether the record
+  (X17) has it.
+- **X8.** (new) Each difference can be resolved either way, and each way is a call: the game's
+  side written into source, or the layout's side written into the game.
+- **X9.** (changed) A reading converts to a Literal file and back without change (L4). With its
+  found nets it is a starting point for source: a module holding the Literal, with ports where
+  the found nets cross its edge.
+
+**Writing**
+
+- **X10.** (changed) A paste is the only write of a layout. It lays what the layout has and
+  removes only what stands on those cells.
+- **X11.** (changed) Removal is a call: by area, by a list of entities, by a comparison's
+  "not in the layout" list, or everything the record has that the layout dropped. A paste
+  removes nothing for being absent from the layout.
+- **X12.** (new) Direct placement is a call: an entity by name at a cell, for what a blueprint
+  does not lay.
+- **X13.** (changed) Each free action of the game is a named call: turning an entity, setting a
+  recipe or a request, adding or cutting a wire, ordering an upgrade, queueing research.
+- **X14.** (new) Generic Lua is a call, for actions no named call covers.
+- **X15.** (as built) No write registers a handler or a command. Every game call takes seconds
+  at most.
+- **X16.** (new) Every write returns what it changed, as data, and is logged with its call and
+  its tick.
+- **X17.** (changed) The toolkit keeps one record of what its writes laid in a game: each
+  entity's key, its net, and the paste or call that laid it. It is kept with the game folder
+  and is the only source for "this is the toolkit's". The record informs; it removes nothing.
+
+**What this part replaces**
+
+- W1: the writes of a game are the paste and the named calls of X11 to X14.
