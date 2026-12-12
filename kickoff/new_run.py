@@ -201,7 +201,15 @@ Git Bash.
 
 def make(run, prompt="core-v1", sha="HEAD", host="computah-ct",
          host_root="/home/computah/factorio/v1-runs", local=None, player="deepseek", notes=None,
-         workers=None, worker_model="inherit", effort="", pack=None, instance="live", kernel=True):
+         workers=None, worker_model="inherit", effort="", pack=None, instance="live", kernel=True,
+         overlay=None, loop=True):
+    """``overlay``: kickoff/template-NAME laid over the template as a pack's is (game/, docs/,
+    run/, DROP), for a kind of run that is not a mod pack (``plan``: kickoff/new_plan_run.py).
+    ``loop``: with ``player="claude"``, the goal loop's files and play.cmd."""
+    if pack and overlay:
+        raise SystemExit("new_run: a pack and an overlay are one template-NAME each: give one")
+    over_name = pack or overlay
+    loop = loop and player == "claude"
     if os.path.exists(run) and os.listdir(run):
         raise SystemExit(f"new_run: {run} exists and is not empty")
     if workers not in (None, "claude"):
@@ -213,8 +221,8 @@ def make(run, prompt="core-v1", sha="HEAD", host="computah-ct",
     kernel_path = kernel_for(sha, kernel)
     src = os.path.join(run, ".kit")
     _archive(sha, src, ("agent", "kickoff/template")
-             + ((f"kickoff/template-{pack}",) if pack else ())
-             + (tuple(f"kickoff/{name}" for name in LOOP) if player == "claude" else ()))
+             + ((f"kickoff/template-{over_name}",) if over_name else ())
+             + (tuple(f"kickoff/{name}" for name in LOOP) if loop else ()))
     agent = os.path.join(src, "agent")
     brief = os.path.join(agent, "prompts", f"{prompt}.md")
     if not os.path.exists(brief):
@@ -224,16 +232,16 @@ def make(run, prompt="core-v1", sha="HEAD", host="computah-ct",
     for name in ("GOAL.md", "FRICTION.md", "REMINDER.md"):
         if os.path.exists(os.path.join(agent, "run", name)):
             shutil.copy(os.path.join(agent, "run", name), os.path.join(run, name))
-    over_run = os.path.join(src, "kickoff", f"template-{pack}", "run") if pack else None
+    over_run = os.path.join(src, "kickoff", f"template-{over_name}", "run") if over_name else None
     if over_run and os.path.isdir(over_run):   # the pack's own GOAL/REMINDER over the toolkit's
         for name in os.listdir(over_run):
             shutil.copy(os.path.join(over_run, name), os.path.join(run, name))
     if notes:
         shutil.copy(notes, os.path.join(run, "NOTES.md"))
     shutil.copytree(os.path.join(agent, "docs"), os.path.join(run, "docs"))
-    if pack and os.path.isdir(os.path.join(src, "kickoff", f"template-{pack}", "docs")):
+    if over_name and os.path.isdir(os.path.join(src, "kickoff", f"template-{over_name}", "docs")):
         # the pack's own docs (template-PACK/docs: its guide), beside and over the toolkit's
-        shutil.copytree(os.path.join(src, "kickoff", f"template-{pack}", "docs"),
+        shutil.copytree(os.path.join(src, "kickoff", f"template-{over_name}", "docs"),
                         os.path.join(run, "docs"), dirs_exist_ok=True)
     os.makedirs(os.path.join(run, "bin"))
     shutil.copy(os.path.join(agent, "fk.py"), os.path.join(run, "bin", "fk.py"))
@@ -242,20 +250,20 @@ def make(run, prompt="core-v1", sha="HEAD", host="computah-ct",
     ship_kernel(kernel_path, os.path.join(run, ".toolkit"))
     shutil.copytree(os.path.join(src, "kickoff", "template", "game"), os.path.join(run, "game"),
                     ignore=shutil.ignore_patterns("out"))
-    if pack:   # the pack's overlay (kickoff/template-PACK): its game files over the template's
-        over = os.path.join(src, "kickoff", f"template-{pack}")
+    if over_name:   # the overlay (kickoff/template-NAME): its game files over the template's
+        over = os.path.join(src, "kickoff", f"template-{over_name}")
         shutil.copytree(os.path.join(over, "game"), os.path.join(run, "game"), dirs_exist_ok=True)
         with open(os.path.join(over, "DROP"), encoding="utf-8") as fh:
             for drop in fh.read().split():
                 os.remove(os.path.join(run, "game", drop))
     shutil.copytree(os.path.join(src, "kickoff", "template", "helpers"),
                     os.path.join(run, "helpers"), ignore=shutil.ignore_patterns("__pycache__"))
-    if player == "claude":
-        loop = os.path.join(run, ".toolkit", "claude_loop.py")
+    if loop:
+        loop_py = os.path.join(run, ".toolkit", "claude_loop.py")
         for name in LOOP:
             shutil.copy(os.path.join(src, "kickoff", name), os.path.join(run, ".toolkit", name))
         with open(os.path.join(run, "play.cmd"), "w", encoding="ascii", newline="\r\n") as fh:
-            fh.write(PLAY.format(name=os.path.basename(os.path.abspath(run)), loop=os.path.abspath(loop),
+            fh.write(PLAY.format(name=os.path.basename(os.path.abspath(run)), loop=os.path.abspath(loop_py),
                                  run=os.path.abspath(run),
                                  args=f" --effort {effort}" if effort else ""))
     worker_md5 = None
@@ -275,6 +283,8 @@ def make(run, prompt="core-v1", sha="HEAD", host="computah-ct",
            "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
     if pack:
         cfg["pack"] = pack
+    if overlay:
+        cfg["overlay"] = overlay
     if instance == "sb":   # the Sea Block test server: its saves (fk sim fetch), its own ports
         cfg.update(instance="sb", host_saves="/home/computah/sb/saves")
     if workers:
