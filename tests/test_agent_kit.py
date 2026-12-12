@@ -233,5 +233,48 @@ class SyncTest(unittest.TestCase):
         self.assertFalse([r for r in self.host if r.startswith("out/.synced")])
 
 
+class PlannedRunTest(unittest.TestCase):
+    """5.5.1: a planned run (``kind`` plan, its game the planner) has no live game: a game
+    command says so and names ``fk sim game``, no command ends with a footer's link error, and
+    ``fk sim game lua --file F`` reads a relative F from game\\ as the docs say."""
+
+    def setUp(self):
+        self.run_dir = tempfile.mkdtemp(prefix="fkplanrun-")
+        self.addCleanup(shutil.rmtree, self.run_dir, True)
+        self.game = os.path.join(self.run_dir, "game")
+        os.makedirs(os.path.join(self.game, "out"))
+        with open(os.path.join(self.run_dir, "run.json"), "w", encoding="utf-8") as fh:
+            json.dump({"host": "local", "env": {}, "kind": "plan"}, fh)
+        for name, value in (("RUN", self.run_dir), ("GAME", self.game),
+                            ("STAMP", os.path.join(self.game, "out", ".synced"))):
+            patcher = mock.patch.object(fk_agent, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.calls = []
+
+    def fake_run(self, argv, **_kw):
+        self.calls.append(argv)
+        return mock.Mock(returncode=0, stdout="{}", stderr="")
+
+    def test_a_game_command_names_the_planner_and_nothing_polls(self):
+        err = io.StringIO()
+        with mock.patch.object(fk_agent.subprocess, "run", self.fake_run), \
+                contextlib.redirect_stderr(err):
+            self.assertEqual(fk_agent.main(["stock"]), 2)
+            self.assertEqual(fk_agent.main(["lua", "rcon.print(1)"]), 2)
+            fk_agent.main(["rates", "x.fk"])
+        self.assertIn("fk sim game stock", err.getvalue())
+        self.assertFalse([a for a in self.calls if "poll" in a or "stock" in a or "lua" in a])
+
+    def test_sim_game_lua_file_reads_from_game(self):
+        with open(os.path.join(self.game, "q.lua"), "w", encoding="utf-8") as fh:
+            fh.write("rcon.print(1)")
+        with mock.patch.object(fk_agent.subprocess, "run", self.fake_run), \
+                mock.patch.object(fk_agent.os, "getcwd", return_value=self.run_dir):
+            self.assertEqual(fk_agent.main(["sim", "game", "lua", "--file", "q.lua"]), 0)
+        lua, = [a for a in self.calls if "lua" in a]
+        self.assertEqual(lua[lua.index("--file") + 1], os.path.join(self.game, "q.lua"))
+
+
 if __name__ == "__main__":
     unittest.main()

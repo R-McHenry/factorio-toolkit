@@ -273,8 +273,11 @@ def upgrade(run, sha, dry=False, kernel=True):
     if dry:
         return plan
     src = os.path.join(run, f".kit-{sha}")
-    claude = cfg.get("player") == "claude"
-    pack = cfg.get("pack")
+    planned = cfg.get("kind") == "plan"       # 5.5.1: a run made by new_plan_run.py
+    claude = cfg.get("player") == "claude" and not planned   # the goal loop's files
+    # a pack's or an overlay's docs (template-plan: BASE, FACTS, PRACTICES, examples) over the
+    # toolkit's, as new_run lays them
+    pack = cfg.get("pack") or cfg.get("overlay")
     _archive(sha, src, ("agent", "fkcore")
              + ((f"kickoff/template-{pack}/docs",) if pack else ())
              + (tuple(f"kickoff/{name}" for name in LOOP) if claude else ())
@@ -325,11 +328,28 @@ def upgrade(run, sha, dry=False, kernel=True):
                     os.path.join(run, "game", "routing.fk"))
     shutil.copy(os.path.join(agent, "prompts", f"{cfg.get('prompt', 'core-v1')}.md"),
                 os.path.join(run, "AGENTS.md"))
-    with open(os.path.join(run, "launch.json"), "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(dict(LAUNCH, first=LEAD_FIRST) if workers else LAUNCH, fh, indent=1)
-    if cfg.get("player") == "claude":
+    if planned:
+        # its own first message and CLAUDE.md (new_plan_run's), not a live run's; its saves and
+        # the old toolkit kept out of its git repository
+        import new_plan_run
+        with open(os.path.join(run, "launch.json"), "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({"first": new_plan_run.FIRST}, fh, indent=1)
         with open(os.path.join(run, "CLAUDE.md"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(CLAUDE)
+            fh.write(new_plan_run.CLAUDE)
+        ignore = os.path.join(run, ".gitignore")
+        have = ""
+        if os.path.exists(ignore):
+            with open(ignore, encoding="utf-8") as fh:
+                have = fh.read()
+        if ".upgrade-*/" not in have.split():
+            with open(ignore, "a", encoding="utf-8", newline="\n") as fh:
+                fh.write(("" if not have or have.endswith("\n") else "\n") + ".upgrade-*/\n")
+    else:
+        with open(os.path.join(run, "launch.json"), "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(dict(LAUNCH, first=LEAD_FIRST) if workers else LAUNCH, fh, indent=1)
+        if cfg.get("player") == "claude":
+            with open(os.path.join(run, "CLAUDE.md"), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(CLAUDE)
     shutil.rmtree(src)
     if new_script:
         shutil.copy(script, f"{script}.before-{sha}")
@@ -390,7 +410,9 @@ def main(argv=None):
                     help="upgrade without the built router kernel (the run's routes then need FK_NATIVE=0)")
     a = ap.parse_args(argv)
     print("\n".join(upgrade(a.run, a.sha, a.dry, kernel=not a.no_kernel)))
-    if not a.dry:
+    with open(os.path.join(a.run, "run.json"), encoding="utf-8") as fh:
+        planned = json.load(fh).get("kind") == "plan"
+    if not a.dry and not planned:      # 5.5.1: a planned run's news is its release note
         print(TELL)
     return 0
 

@@ -6,7 +6,12 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.5.0** (tag `v5.5.0`, 12-12; `docs\RELEASE-5.5.0.md`).
+- **The last release is 5.5.1** (tag `v5.5.1`, 12-12; `docs\RELEASE-5.5.1.md`): a planned
+  run's wrapper reads `fk sim game lua --file` from `game\`, prints no "no game link" line,
+  names `fk sim game` for a live-game command, and `kickoff\upgrade_run.py` keeps a planned
+  run's docs, `CLAUDE.md` and first message. `C:\fk-exp\exp11` (one Opus player, goal 50
+  flying robot frames) plays on it; its friction is in its `FRICTION.md`.
+- **5.5.0** (tag `v5.5.0`, 12-12; `docs\RELEASE-5.5.0.md`) is the release below.
 - **Not readable across 5.2.1:** a run folder on 5.5.0 reads no layout, own record,
   placements, terrain, surface or frames file written by 5.2.1 (`.fkp` text is `fkp 2`).
 - **In 5.5.0 since 5.2.1:**

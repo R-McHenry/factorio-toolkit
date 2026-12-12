@@ -372,7 +372,28 @@ def _sim_mods(cfg, saves):
     return out
 
 
+def no_game(cfg):
+    """5.5.1: a run with no live game (a planned run: ``kind`` plan, or a local run with no link
+    settings): its game is the planner, so there is no chat or alert to poll."""
+    return cfg.get("kind") == "plan" or (cfg["host"] == "local" and not cfg.get("env"))
+
+
+def needs_game(cmd, rest):
+    """Whether ``fk CMD REST`` reads or changes the live game."""
+    if cmd in HOST or cmd in ("lua", "lab", "alone", "apply", "wait"):
+        return not ("-h" in rest or "--help" in rest)
+    if cmd == "look":
+        return "--design" not in rest
+    if cmd == "material":
+        return "--live" in rest or "--made" in rest
+    if cmd == "capture":
+        return rest[:1] != ["design"]
+    return False
+
+
 def footer(cfg):
+    if no_game(cfg):
+        return 0
     return remote(cfg, ["poll", "."], footer=False)
 
 
@@ -444,9 +465,14 @@ def sim(cfg, rest):
                   file=sys.stderr)
             return 2
         given = list(args)
-        if "--file" in given[:-1]:                     # a file of the player's, wherever they are
+        if "--file" in given[:-1]:
+            # 5.5.1: a relative file is read from game\ (as a plan's `game lua --file` reads it),
+            # else from the folder the player stands in (docs\TOOLKIT.md says so)
             k = given.index("--file") + 1
-            given[k] = os.path.abspath(given[k])
+            if not os.path.isabs(given[k]):
+                in_game = os.path.join(GAME, given[k])
+                given[k] = os.path.abspath(in_game if os.path.exists(in_game)
+                                           or not os.path.exists(given[k]) else given[k])
         if args[0] not in ("say",):
             args = [args[0], "."] + (_area(given[1:]) if args[0] in AREA_FIRST else given[1:])
         code = subprocess.run([sys.executable, "-m", "fkcore"] + args, cwd=GAME,
@@ -611,6 +637,11 @@ def main(argv):
     cmd, rest = argv[0], argv[1:]
     if not os.path.exists(STAMP) and cfg["host"] != "local":
         pull(cfg)                          # first use: start from the host's copy
+    if no_game(cfg) and needs_game(cmd, rest):
+        # 5.5.1: said plainly, not as a link error naming another machine's rcon.pw
+        print(f"fk {cmd}: this run has no live game; its game is the planner: "
+              f"fk sim game {cmd} ... (docs\\TOOLKIT.md, \"The speedrun planner\")", file=sys.stderr)
+        return 2
     if cmd == "build":
         if "-h" in rest or "--help" in rest:
             # the help, not a build

@@ -75,6 +75,26 @@ class PlanKickoffTest(unittest.TestCase):
         self.assertTrue(os.path.isdir(os.path.join(run, "game", "plan")))
         self.assertTrue(os.path.isdir(os.path.join(run, ".git")))
 
+    def test_an_upgrade_keeps_a_plan_run_a_plan_run(self):
+        """5.5.1: upgrade_run on a planned run keeps the plan's docs, CLAUDE.md and first message,
+        brings no goal loop, and keeps its old toolkit out of the run's git."""
+        from kickoff import upgrade_run
+        run = os.path.join(self.dir, "run")
+        new_plan_run.make(run, start=False, report=lambda *_: None)
+        upgrade_run.upgrade(run, "HEAD")
+        for name in ("FACTS.md", "BASE.md", "PRACTICES.md", "TOOLKIT.md",
+                     os.path.join("examples", "lined-column.fk")):
+            self.assertTrue(os.path.exists(os.path.join(run, "docs", name)), name)
+        with open(os.path.join(run, "CLAUDE.md"), encoding="utf-8") as fh:
+            self.assertEqual(fh.read(), new_plan_run.CLAUDE)
+        with open(os.path.join(run, "launch.json"), encoding="utf-8") as fh:
+            self.assertEqual(json.load(fh), {"first": new_plan_run.FIRST})
+        self.assertFalse(os.path.exists(os.path.join(run, ".toolkit", "claude_loop.py")))
+        with open(os.path.join(run, ".gitignore"), encoding="utf-8") as fh:
+            self.assertIn(".upgrade-*/", fh.read().split())
+        with open(os.path.join(run, "run.json"), encoding="utf-8") as fh:
+            self.assertEqual(json.load(fh)["kind"], "plan")
+
 
 if __name__ == "__main__":
     unittest.main()
