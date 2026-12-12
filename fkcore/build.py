@@ -311,7 +311,7 @@ def _models(d):
 def _blocked(d):
     def make(factory):
         lay = d.layouts.get(factory)
-        return routestep.frame_blocked(d, factory, lay.size) if lay is not None else frozenset()
+        return routestep.frame_blocked(d, factory) if lay is not None else frozenset()
     return _Lazy(make)
 
 
@@ -1059,7 +1059,7 @@ def _map_at(d, factory, x, y):
     p = d.surface.places.get(factory) if d.surface is not None else None
     if p is None:
         return ""
-    mx, my = terrainmod.from_frame((x, y), p, terrainmod.frame_size(p))
+    mx, my = terrainmod.from_frame((x, y), p)
     return f" (map {mx},{my})"
 
 

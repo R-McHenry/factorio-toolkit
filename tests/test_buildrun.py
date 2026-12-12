@@ -19,6 +19,7 @@ promises of the steps as values.
 - B12, B13: a step's result is a value; a script holds candidates and passes on the one it
   chooses; the run context holds no build data.
 """
+from tests import plot_box
 import os
 import shutil
 import subprocess
@@ -46,7 +47,7 @@ def game(test, example="smelting", plot="26x26"):
             shutil.copy(os.path.join(EX, f), d)
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"surface nauvis\nterrain none\nplace {example} = {example} origin 0,0 rot 0 "
-                 f"size {plot}\n")
+                 f"box {plot_box(plot)}\n")
     return d
 
 

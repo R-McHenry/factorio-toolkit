@@ -10,6 +10,7 @@
 3. A build script lays one net anew: ``route(d, ..., again="NET")``.
 
 Offline: three small builds, a second or two each."""
+from tests import plot_box
 import os
 import sys
 import unittest
@@ -39,7 +40,7 @@ def game(example="smelting", plot="26x26"):
             shutil.copy(os.path.join(EX, f), d)
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"surface nauvis\nterrain none\nplace {example} = {example} origin 0,0 rot 0 "
-                 f"size {plot}\n")
+                 f"box {plot_box(plot)}\n")
     return d
 
 

@@ -7,7 +7,7 @@ from fkcore import beacons, fkp, power, robots
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
-HEAD = "fkp 2 factory t\nsize 200x12\ninst m Literal origin 0,0 rot 0 sig -\n"
+HEAD = "fkp 2 factory t\nbox 0,0 199,11\ninst m Literal origin 0,0 rot 0 sig -\n"
 CHESTS = HEAD + "e m/c0 passive-provider-chest 2,2\ne m/c1 passive-provider-chest 190,2\n"
 MAKERS = (HEAD + "e m/a assembling-machine-1 3,3 recipe=iron-gear-wheel\n"
           "e m/b assembling-machine-1 190,3 recipe=iron-gear-wheel\n")

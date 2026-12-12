@@ -4,6 +4,7 @@ no router: B1, B11, B18, U2, U6, P2, T2, D4, and the judge's half of B9.
 Offline; the builds are the smelting example's (about a second each); sized at about fifteen
 seconds. ``python tests/test_contract.py --write-surface`` writes the surface file of B18 again.
 """
+from tests import plot_box
 import contextlib
 import copy
 import dataclasses
@@ -40,7 +41,7 @@ def game(example="smelting", plot="26x26"):
             shutil.copy(os.path.join(EX, f), d)
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"surface nauvis\nterrain none\nplace {example} = {example} origin 0,0 rot 0 "
-                 f"size {plot}\n")
+                 f"box {plot_box(plot)}\n")
     return d
 
 
