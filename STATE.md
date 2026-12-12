@@ -41,11 +41,13 @@ this file are in `git log -p STATE.md`.
     - `test_width2`: a wide net whose carry hop leaves a lane unfilled falls back to one lane;
     - `test_route_orders`: early-mall's spread across net orders is 10.8% (bars 2% and 6%);
       the mechanism is not traced.
-  - Stored expectations behind the code, the builds still whole: `test_compact` (93 belts for
-    95), `test_examples_docs` (six examples' quoted counts), `test_compiled` (its expected
-    line; the store key names the long-handed inserter when it is buildable).
-  - `test_design`: routing library pieces (a lane mix); `test_circuit_poles_order` does not
-    import.
+  - `test_compact`, `test_examples_docs` and `test_compiled` pass since that run: their stored
+    figures and the examples' quoted lines were brought to main. `test_compiled` reads that
+    the moved inside is routed again; the store key changes with what the force can build, so
+    the `not researched here` line is not reached.
+  - `test_design`: routing library pieces (a lane mix), and a net through its seed (Open).
+    `test_circuit_poles_order`: the failed seed's `routed again` line lacks its tail.
+  - No full run since those changes.
   - `test_background` fails now and then when five modules run at once (a process not yet
     gone when it is checked); alone it passes.
 - **Promises:** `tools\spec_status.py` reads 124: 81 tested, 43 untested (G 20, V 9, L 4, D 2,
@@ -93,14 +95,29 @@ Factorio 2.1.27, in the oracle. The table is in `corpus\BASELINE.md`.
   needed of it, its duplicates and what is removable.
 - **Live pictures** are planned, not specced:
   `C:\Users\Admin\zybo\factorio-design\assessment-20261211\LIVE-PICTURES.md`.
-- **Docs outside `agent\docs`** were not searched for the defaults that are now the build's
-  choice. `agent\docs` still names `fk compile` in three places.
+- **Routing through a seed:** `fk seed NET 'splitter 8,30 S'` on the design test's `gear` net
+  ends `no way out of the seed at 9,31 to its consumers`; it failed the same way at `v5.2.1`.
+- **Docs:** `agent\docs`, `kickoff\` and `docs\AGENT-KIT.md` name no removed command and no
+  `hands` line without `--allow`. The notes and release notes under `docs\` are as written at
+  their time.
 
 ## Branches
 
+Not on main, each with work of its own (`python tools\branches.py` lists them):
+
 - `claude/iso-s5`: isotropy step 5 (cover and poles under a turn), written on 5.1.2, before
-  cells. Not on main.
-- `python tools\branches.py` lists every branch and worktree.
+  cells.
+- `claude/m2m-32to16` (11-25, on 4.0.34): m2m's hub lays one hand a machine.
+- `claude/router50-step2-balance` (12-06): drop-lane balancing for plain nets, not green.
+- `claude/cliff-route` (10-31): `cliffs block | ignore` in the surface file.
+- `backup/lane-physics-pre-301` (11-08) and `claude/lane-routing-03f94f` (10-25): the lane
+  physics table and the negotiated router's prototypes.
+- `claude/no-silent-defaults-2`: the first writing of what `claude/no-silent-defaults-3`
+  brought to main.
+- `claude/lab-megabase` is the checkout the megabase run's toolkit copy stands on
+  (`C:\Users\Admin\zybo\factorio-design\v5-lab`, 2.1.33, with uncommitted edits).
+- Two stashes: an `agent\docs\STRATEGY.md` edit, and lane search work from
+  `claude/router50-finish`.
 
 ## Figures worth keeping
 
