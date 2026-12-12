@@ -122,9 +122,9 @@ every 10 minutes (`fk capital`, `docs\FACTS.md` "The planner"), and first-hour p
   minute from robot-fed makers, and 77 to 477 ghosts, nearly all belts, waited with 3 to 10 of 50
   construction robots busy at 0:50 to 1:02 and 1:21 to 1:29; its last 5 labs stood as ghosts on a
   switched maker. Red ran at 6 a minute from 0:12 to 0:44 while the build took the plates.
-- **Iron factories one per need:** a planned base laid each of its 4 iron columns and 2 copper
-  columns with its own coal (7 coal drill rows of 1 or 2 drills, one copper column fed by robot),
-  and wired columns 1-2's plates to science and a depot and columns 3-4's only to the blue and frame
+- **Iron factories one per need:** a planned base gave each of its 4 iron columns a pair of coal
+  drills of its own, its 2 copper columns coal from one robot-fed requester, and plastic, steel and
+  the frame line a coal drill each (7 coal drill rows in all), and wired columns 1-2's plates to science and a depot and columns 3-4's only to the blue and frame
   makers. Iron read 595 a minute at 1:08, once columns 3-4 stood, and 380 from 1:20 to 1:30, while
   the blue and frame makers they were wired to were still ghosts (inferred: plates with nowhere to
   go; the log holds no plate stock).
