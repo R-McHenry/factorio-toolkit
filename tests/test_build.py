@@ -43,7 +43,7 @@ size
 place           --keep pinned
 route           --only stale --effort normal
 tier            minimize --allow yellow
-cover robots
+cover robots logistic
 cover power     --pole medium-electric-pole
 floorplan
 report_checks

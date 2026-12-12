@@ -508,7 +508,9 @@ poles, roboports and beacons.
 
 **What a cover serves**
 
-- **Q4.** An entity is in an area when one of its cells is. What each cover serves:
+- **Q4.** An entity is in a pole's supply area or a beacon's effect area when one of its cells
+  is, and in a roboport's logistic or construction area when its centre is (the game's tests).
+  What each cover serves:
   - **power**: every target that runs on electricity is in a pole's supply area.
   - **robots, logistic**: every logistic chest and logistic gate among the targets is in a
     roboport's logistic area.

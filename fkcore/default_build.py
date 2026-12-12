@@ -37,7 +37,7 @@ def build(b):
     b.hands("minimize", allow="inserter,fast-inserter,bulk-inserter")
     b.tier("minimize", allow="yellow")    # the belt tier of each lane
     b.judge()                             # the routes against the table; the verdict line
-    b.cover_robots()                      # roboports over the logistic chests (before power)
+    b.cover_robots("logistic")            # roboports over the logistic chests (before power)
     b.cover_power(pole="any")             # poles the network can build
     b.stock("after_cover")
     b.floorplan()                         # the plots composed: one owner of every tile

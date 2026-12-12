@@ -47,7 +47,7 @@ def lay_stages(b):
             b.say(f"{name}: fluid tree {key}: {why}")
         here = st.layout.with_(grid)             # an earlier stage's grid stands in this one
         here.covers.update(covers)
-        rp = robots.ports(here, b.cat)
+        rp = robots.ports(here, b.cat, mode="logistic")
         here = here.with_(rp)
         got = power.poles(here, b.cat, kinds=MEDIUM, roots=plant)
         if got.unpowered:

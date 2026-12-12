@@ -17,7 +17,7 @@ def lay_power(b):
     have = stock.read(b.root)
     done = {}
     for factory, lay in b.layouts.items():
-        rp = robots.ports(lay, b.cat)
+        rp = robots.ports(lay, b.cat, mode="logistic")
         for key, why in rp.uncovered:
             b.say(f"{factory}: no roboport reaches {key}: {why}")
         lay = lay.with_(rp)

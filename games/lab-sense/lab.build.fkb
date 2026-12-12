@@ -10,7 +10,7 @@ report_rates                              # nominal rate model, asserts, surface
 place           --keep pinned             # fragments by their @(x, y) hints; Literals stay
 route           --only stale --effort normal --ug yellow
 cover power     --pole medium-electric-pole
-cover robots
+cover robots logistic
 floorplan                                 # plots + shared infra, compose the surface
 report_checks                             # invariants + warnings, connectivity of every net
 report_bom      --stock none

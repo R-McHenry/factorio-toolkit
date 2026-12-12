@@ -46,7 +46,7 @@ route           --only stale --retry-failed changed --failed keep --effort norma
 hands           minimize --allow inserter,fast-inserter,bulk-inserter
 tier            minimize --allow yellow
 judge
-cover robots
+cover robots logistic
 cover power     --pole any
 floorplan
 report_checks

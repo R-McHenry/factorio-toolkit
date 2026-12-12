@@ -40,7 +40,7 @@ def offline(b, hand="any", find=None, write=True):
     b.route(only="stale", hand=hand, ug="yellow")
     b.hands("minimize", allow="inserter,fast-inserter,bulk-inserter")
     b.tier("minimize", allow="yellow")
-    b.cover_robots()
+    b.cover_robots("logistic")
     b.cover_power(pole="any")
     b.floorplan()
     if find:

@@ -16,7 +16,7 @@ own entities, and what a script says of ``robots.ports`` / ``power.poles``: the 
 laid that take the layout past the stock. exp10 (12-09): a chest outside every logistic area
 made the cover lay a sixth roboport on a kit of five, and the build said nothing::
 
-    got = robots.ports(lay, b.cat)
+    got = robots.ports(lay, b.cat, mode="logistic")
     lay = lay.with_(got)
     for o in stock.over(lay, b.cat, stock.read(b.root), laid=got.new):
         print(o.text("robots.ports"))
