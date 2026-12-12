@@ -37,7 +37,7 @@ from .handopts import Choice, Settings
 
 __all__ = ["Choice", "Settings", "NetSettings", "RouteCtx", "HANDS", "UG_TIERS", "NEGOTIATE"]
 
-#: direct insertion: fast inserters (Rory's rule) unless only a long-handed one can reach; the
+#: direct insertion: fast inserters (the rule) unless only a long-handed one can reach; the
 #: route step's ``--hand`` picks another short hand (1.1, from the 0534 player's own patch: plain
 #: inserters while fast ones were short and locked). The hand passes a link is laid with: the
 #: short hand, then the short-or-long pair
@@ -53,7 +53,7 @@ NEGOTIATE = "negotiate"
 
 def _hands_default():
     # 5.0 step 2.3: the far row's mode is "last": a leg is searched with the short hands first
-    # and takes a long one only where no short one routes (Rory's rule, "fast ones";
+    # and takes a long one only where no short one routes (the rule "fast ones";
     # ``LaneJob.far_last``). "auto" prices both in one search (``long_tap`` against ``tap``),
     # "off" lays no long hand. In "last" too, a machine one long hand serves (its flow at
     # most a long hand's rate, or no rate asked of it) has both priced in one search

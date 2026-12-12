@@ -770,8 +770,8 @@ write_layout
 
 
 def alone_build(path, module, dest, script=ALONE_SCRIPT):
-    """Build sealed module ``module`` alone on paper, the level below the world (Rory's rule: each
-    level clean alone before composing): a folder ``dest`` with the design's sources, a one-line
+    """Build sealed module ``module`` alone on paper, the level below the world (each level
+    clean alone before composing): a folder ``dest`` with the design's sources, a one-line
     design (``m = M @(1, 1)`` on a plot a tile bigger round it), its surface file and ``script``;
     the build runs there in a process of its own. -> {"unrouted", "open", "route_s", "build_s",
     "exit", "levels"} read from its ``out``."""

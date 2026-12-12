@@ -685,7 +685,7 @@ class LaneJob:
         #: the ends that do not stand in it are searched (a rebuild that grows the net)
         self.standing = dict(standing or {})
         #: 5.0 step 2.3: a leg is searched with the short hands first, and with the long ones
-        #: too only where no short one routes (Rory's rule: fast ones; a hand of the far row
+        #: too only where no short one routes (the rule: fast ones; a hand of the far row
         #: where the near row does not carry the flow or does not fit); False: every hand an
         #: option names in one search, each at its price. The finish, target 3: short first
         #: holds for the machine one long hand would leave short; a machine one long hand

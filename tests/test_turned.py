@@ -287,7 +287,7 @@ class TurnedTest(unittest.TestCase):
         self.assertEqual(applymod.turned_rows(rows, scene.from_capture(bare, CAT), CAT), [1])
 
     def test_a_belt_a_player_turned_is_a_hand_edit(self):
-        # Rory's rule (2.0): the source wins, so the build turns it back, and says so
+        # the rule (2.0): the source wins, so the build turns it back, and says so
         live = scene.from_capture(World(self.old, OLD_ITEMS).snapshot(None, "nauvis", AREA), CAT)
         belt = next(t for t in live["things"] if (t["x"], t["y"]) == (23, 104))
         belt["last_user"] = "Rory_618"

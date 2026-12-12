@@ -1146,7 +1146,7 @@ def _link_k(net, src=None, dst=None, need=None, *, ctx):
 #: (``handopts.Settings``: each inserter type, the far row, the count; a mode, a weight and
 #: ``accept`` each), set by the source's and the build script's settings words
 #: The far row's mode is "last": a leg is searched with the short hands first and takes a long
-#: one only where no short one routes (Rory's rule, "fast ones"; ``LaneJob.far_last``). "auto"
+#: one only where no short one routes (the rule "fast ones"; ``LaneJob.far_last``). "auto"
 #: prices both in one search (``long_tap`` against ``tap``), "off" lays no long hand.
 #: The finish, target 3: in "last" a machine one long hand serves has both priced in one
 #: search as well (``lanesearch.Tap.far_now``, ``Put.far_now``), and so has a driver machine a

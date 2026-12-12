@@ -219,7 +219,7 @@ class SeveralDriversTest(unittest.TestCase):
         self.assertTrue(line.startswith("routed    out: 3 -> 1,"), line)
         rep = connected(self, flat, r)
         self.assertEqual(rep.nets["out"].reached, 3)
-        # fast hands (Rory's rule), one a machine and one into the chest; the stick assembler
+        # fast hands (the rule), one a machine and one into the chest; the stick assembler
         # makes 4/s at full speed, more than one hand carries, and gets a long one beside it
         hands = sorted(e.name for e in carriers(r, "out") if CAT.kind(e.name) == "inserter")
         self.assertEqual(hands, ["fast-inserter"] * 4 + ["long-handed-inserter"])

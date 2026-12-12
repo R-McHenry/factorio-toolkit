@@ -25,7 +25,7 @@ becomes a line of states, S0 (what is built) -> S1 -> ... -> Sn (planned), and g
 - Rewriting the plan is fine, since nothing in it is built; each rewrite first tags the old plan
   ``plan/rev-N``. A replay onto a new main is a three-way merge per stage (``git merge-tree``):
   stages that still hold replay cleanly, and one whose files reality changed keeps conflict
-  markers for the lead to settle (``edit N``). A line of stages first (Rory's decision 1).
+  markers for the lead to settle (``edit N``). A line of stages first (decision 1).
 
 Where it lives (2026-10-22): a run's game\\ was no git repository; ``fk`` keeps it in step with the
 host's copy by content, file by file. The repository is <run>\\.stage, a bare one whose work tree
@@ -34,7 +34,7 @@ is game\\, so the sync never sees it and game\\ itself is as before. Each stage 
 scratch copy to design in and the one ``check N`` builds (the first lead run's design workers had
 to copy all of game\\ to try a change). ``edit N`` takes the folder's source into the plan.
 
-The horizon (Rory's decision 4): the plan reaches a base 1.5 to 2 times the built one. Base size is
+The horizon (decision 4): the plan reaches a base 1.5 to 2 times the built one. Base size is
 iron plus copper plates per minute on paper, the rate model's furnaces at their utilization.
 Plates rather than science per minute: plates grow from the first burner drill on, while science
 is 0 until the first lab line and a mall or oil stage adds none; and everything the base grows by
