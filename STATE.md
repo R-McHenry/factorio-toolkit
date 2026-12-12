@@ -9,7 +9,11 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.10.0** (tag `v5.10.0`, 12-12; `docs\RELEASE-5.10.0.md`): `robots.check` and
+- **The last release is 5.11.0** (tag `v5.11.0`, 12-12; `docs\RELEASE-5.11.0.md`): the prototype
+  as it stands. No `size` and no corners (`docs\RELEASE-no-size.md`), the build script Python
+  only (`docs\RELEASE-retire-fkb.md`), the spec in two files. No player docs, kickoff or run was
+  made for it. The suite: 3,671 tests, the 8 failures 5.10.0 has.
+- **5.10.0** (tag `v5.10.0`, 12-12; `docs\RELEASE-5.10.0.md`): `robots.check` and
   `beacons.check` (every cover has a check on a layout as it stands, SPEC Q11);
   `power.poles(targets=)` and its `split`. The cover steps still merge their cover into the
   factory layout; they go with the `.fkb` retirement.
@@ -203,8 +207,7 @@ Factorio 2.1.27, in the oracle. The table is in `corpus\BASELINE.md`.
 
 ## Open
 
-- **Geometry:** rails (piece origin, joints) are not covered. Since no-size (branch
-  `claude/no-size-no-corners-495e53`, `docs\RELEASE-no-size.md`) every hint is an origin past
+- **Geometry:** rails (piece origin, joints) are not covered. Since no-size (5.11.0, `docs\RELEASE-no-size.md`) every hint is an origin past
   the parser, every area a box about its origin, a Stack meets edge to edge from its origin, a
   root plot is its instance's box about its origin, and `territories.json` holds placements;
   the placer kernels keep a private first-cell form crossed in one place each.
