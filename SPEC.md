@@ -5,8 +5,8 @@ source and the build script: an AI or a person. Each promise has an id and is wr
 can check it.
 
 It covers geometry, the layout, nets, asks, the judge, the build script, the oracle, pictures,
-the corpus, how a sim plan runs, covers (power poles, roboports, beacons), the language, working with
-a game and circuits. It does not yet cover placement or terrain.
+the corpus, the planner and its plans, covers (power poles, roboports, beacons), the language,
+working with a game and circuits. It does not cover placement, terrain or shared saves.
 
 - **D1.** This file is the only normative description of the toolkit's behaviour.
 - **D2.** Every promise has an id. A test that checks a promise names its id.
@@ -17,18 +17,24 @@ a game and circuits. It does not yet cover placement or terrain.
 - **Source**: the `.fk` files, and any other file the player chooses to include, such as a
   terrain file.
 - **Build script**: a Python program that imports the toolkit and turns source into layouts.
-- **Step**: one stage of a build (elaborate, size, place, route, and so on). A step is a
+- **Step**: one part of a build (elaborate, size, place, route, and so on). A step is a
   function from data to data.
 - **Cell**: one tile of the grid, named by two whole numbers `(x, y)`.
 - **Origin**: the cell a thing is placed by.
 - **Edge**: a cell plus one of its sides (n, e, s or w).
-- **Module**: a named part of a design. A module may have a bounding box.
+- **Module**: a named part of a design, with parameters, ports and statements. A module may
+  state its area.
+- **Literal**: a blueprint or an entity list brought into a design whole.
+- **Port**: where a module meets what is outside it: an edge port, a cell port, a wire port or a
+  power port.
+- **Library**: the `.fk` source shipped with the toolkit. Every machine, row and cell is a
+  module in it.
 - **Net**: a named set of connections that items or fluid must travel between.
-- **Connection**: one place where a net meets a machine, a chest or a module port. A connection
-  is a **driver** (it puts items on the net) or a **consumer** (it takes them off).
+- **Connection**: one place where a net meets a port. A connection is a **driver** (it puts
+  items on the net) or a **consumer** (it takes them off).
 - **Ask**: how much a connection must be able to carry, in items per second.
-- **Intermittent**: a word the player writes on a connection that is joined but owed no rate,
-  such as a mall chest or an overflow chest.
+- **Intermittent**: a word the player writes on a connection whose rate is owed alone, apart
+  from the net's other connections, such as a mall chest or an overflow chest.
 - **Route**: the pieces laid to join a net's connections: belts, undergrounds, splitters,
   inserters, pipes.
 - **Lane**: one side of a belt, left or right looking along the flow.
@@ -36,7 +42,7 @@ a game and circuits. It does not yet cover placement or terrain.
   leaves except inserters dropping into a sink. What feeds the cell does not matter: a belt, an
   underground exit, or an inserter.
 - **Seed**: a route piece the player owns.
-- **Unit**: a sealed module, or the top level, routed and stored as one.
+- **Unit**: a module the build script routes and stores as one, or the top level.
 - **Layout**: the build's output, a `.fkp` file listing every entity.
 - **Judge**: the one piece of the toolkit that says what a route connects and carries.
 - **Oracle**: a private game the toolkit starts to test a layout and then destroys.
@@ -45,7 +51,10 @@ a game and circuits. It does not yet cover placement or terrain.
 - **Viewer**: a private game the toolkit starts to draw layouts. It shows no window and talks
   to no account or outside service.
 - **Corpus**: the set of designs the router must be able to route.
-- **Stage**: an organisational state the player decides on.
+- **Planner**: a private game on the player's machine, started from the run's own map, where
+  time moves only when told to.
+- **Reading**: what one read of an area of a game returns: every entity in the layout's own
+  form, with its live state.
 
 ## 2. Geometry
 
@@ -56,8 +65,8 @@ a game and circuits. It does not yet cover placement or terrain.
   fractional position.
 - **G2.** The axes are the game's: +x is east and +y is south.
 - **G3.** A box is a pair of cells, its first `(x0, y0)` and its last `(x1, y1)`, with x0 <= x1
-  and y0 <= y1. It holds columns x0 to x1 and rows y0 to y1, both included. `size WxH` is a
-  count: cells 0 to W-1 and 0 to H-1.
+  and y0 <= y1. It holds columns x0 to x1 and rows y0 to y1, both included, in the cells of the
+  thing it belongs to.
 - **G4.** A shape's vertices are cells. A cell is in the shape when its centre is on or inside
   the polygon through the vertex cells' centres.
 - **G5.** An area, wherever one is written or printed, is `X0,Y0,X1,Y1`: its first and last
@@ -79,27 +88,28 @@ a game and circuits. It does not yet cover placement or terrain.
 **Origins and rotation**
 
 - **G8.** Every thing is placed by its origin: `@(x, y, rot r)` puts its origin cell at `(x, y)`
-  in its parent. Nothing is placed by a corner.
+  in its parent. Nothing is placed by a corner. Nothing past the parser holds a corner, or a
+  width and height in place of a box.
 - **G9.** A rotation turns a thing about its origin cell, which stays put. A clockwise quarter
   turn maps a cell `(x, y)`, relative to the origin, to `(-y, x)`.
 - **G10.** In the parent's cells, a rotation leaves a thing's origin where it is, and a move
   shifts the origin by that move. In the thing's own cells, neither changes anything.
-- **G11.** A single machine's origin is fixed by convention, facing north, one axis at a time.
-  Along an axis where the machine's side is odd, the origin's coordinate is that of the middle
+- **G11.** A single entity's origin is fixed by convention, facing north, one axis at a time.
+  Along an axis where the entity's side is odd, the origin's coordinate is that of the middle
   cell. Along an axis where the side is even, there are two middle cells, and the origin's
   coordinate is the higher of the two. The x and y found this way together name the origin
   cell.
   - A 3x3 assembler's origin is its middle cell.
   - A 2x2 furnace's origin is the higher-x, higher-y cell of its four.
   - A 1x2 pump's x is its only column, and its y is the higher of its two rows.
-- **G12.** A machine turns like every other thing: its footprint is the north-facing footprint
+- **G12.** An entity turns like every other thing: its footprint is the north-facing footprint
   turned about the origin cell.
 
 **Edges and ports**
 
 - **G13.** An edge is named from the cell of the thing that owns it: a port from the module's
-  inside cell and the side facing out, a belt's end from the belt's own cell, a chest's edge
-  from the chest's cell. There is one name to write.
+  inside cell and the side facing out, a belt's end from the belt's own cell. There is one name
+  to write.
 - **G14.** A pinned port is written as its edge, `@(x, y, side)`. A lane, where one is named, is
   written on the side: `@(x, y, wL)`. An unpinned port names only its side: `@w`, `@wL`.
 - **G15.** Direction comes from the thing's own words, never from the edge's name: a port's `in`
@@ -136,21 +146,25 @@ a game and circuits. It does not yet cover placement or terrain.
 - **G24.** The thing a layout entry belongs to (a net, a cover, a module) is not its coordinate
   system. A layout's entities are in the layout's own system; a module's port is in the
   module's.
+- **G25.** A module's, a plot's and a Literal's area is a box or a shape about the thing's
+  origin cell. The origin may be anywhere inside or outside the area. No area is given as a
+  width and height.
+- **G26.** A design built at turns 0, 1, 2 and 3 gives four layouts that are exact rotations of
+  one another about its origin: entities, areas, ports, route cost, rates and checks.
 
 Rails are not covered.
 
 ## 3. Who decides what
 
-- **R1.** The player declares what is wanted: machines, nets, connections, rates, and any
-  seeds. The toolkit decides how: cells, route pieces, and the type and number of inserters at
-  a connection.
+- **R1.** The player declares what is wanted: modules, nets, connections, rates, and any seeds.
+  The toolkit decides how: cells, route pieces, and the type and number of inserters at a
+  connection.
 - **R2.** When the toolkit cannot deliver what was declared, it builds what fits and reports
   the gap. It does not refuse the build and it does not stay silent.
 - **R3.** `.fk` only declares things: instances, connections, rates, and settings on entities
   the player placed. Anything procedural, and anything aimed at a piece the toolkit laid, goes
   in the build script.
-- **R4.** A setting the player writes on their own entity in source is honoured, including the
-  inserter type for a single machine.
+- **R4.** A setting the player writes on their own entity in source is honoured.
 - **R5.** If a player could write a behaviour from the step data and the core's calls, it is a
   library script and not part of the core. A new feature is written as a script first.
 - **T1.** A core promise always holds, whatever the build script does.
@@ -159,8 +173,8 @@ Rails are not covered.
 
 ## 4. Nets
 
-- **N1.** A net is a named set of connections. Each connection states its role (driver or
-  consumer), what it attaches to, its items, its ask and its lane requirement.
+- **N1.** A net is a named set of connections. Each connection is a port (M23), and states its
+  role (driver or consumer), its items and its ask.
 - **N2.** A net is carried by route pieces: belts, undergrounds, splitters and inserters for
   items, pipes for fluid. An inserter is a route piece like a belt. A net whose flow is more
   than one lane carries takes as many lanes, and belts, as its flow needs.
@@ -189,19 +203,19 @@ Rails are not covered.
   figure, and all the net's connections together can carry the net's total at the same time,
   with no connection above its figure.
 - **A5.** A player may write `rate=` on any connection. On a consumer it is the connection's
-  figure. On a driver it is what the connection supplies. On a port it is what crosses the
-  boundary. Where a net crosses from one module to another, the port on each side has its own
-  figure. The player makes them match or leaves them different. The toolkit does not reconcile
-  them.
-- **A6.** Every connection has a figure, written or derived by policy, unless the player marks
-  it `intermittent`. An intermittent connection is owed joining only, and the other
-  connections' asks are owed with it not drawing.
+  figure. On a driver it is what the connection supplies. Where a net crosses from one module to
+  another, the port on each side has its own figure. The player makes them match or leaves them
+  different. The toolkit does not reconcile them.
+- **A6.** Every connection has a figure, written or derived by policy. A connection marked
+  `intermittent` states its rate. The route must carry that rate at the connection with the
+  net's other consumers not drawing, and the connection is left out of the net's total and of
+  the other connections' test. `rate=0` means only joining is owed.
 - **A7.** An ask is met when the carried rate is within the tolerance of it. There is one
   tolerance. Its value is configuration, held in one place, and it is used everywhere an ask is
   compared.
 - **A8.** The judge uses the same basis whether a unit is judged alone or in place.
 - **A9.** A consumer with no figure that shares its net with other consumers is reported, with
-  the advice to write `rate=` or `intermittent`, and is treated as intermittent.
+  the advice to write `rate=`, and is owed joining only.
 
 ## 6. Judging and the verdict
 
@@ -224,6 +238,9 @@ Rails are not covered.
   judged at the end.
 - **J6.** The toolkit never stops a build on a finding. Only source that cannot be read or a
   broken invariant stops a build. A build script may choose to stop on anything.
+- **J7.** The judge is handed the flat design: every entity and every route piece, with each
+  connection's port resolved to the cells or the edge it stands on. Module boundaries change
+  nothing it finds.
 
 ## 7. What stands
 
@@ -248,7 +265,7 @@ Rails are not covered.
   rider each still meet their own asks.
 - **H2.** A rider records its host. Any change to the host causes the rider to be judged
   again.
-- **H3.** The player can turn sharing off for a net, a module or a build.
+- **H3.** The player can turn sharing off for a net, a module or a build, in the build script.
 - **H4.** A seeded piece on a shared belt is fixed for both nets.
 
 ## 9. Reuse
@@ -276,8 +293,9 @@ Rails are not covered.
   no terrain file it designs for open ground.
 - **B3.** A build produces one or more layouts, its reports, and a verdict. Applying a layout
   to a real game is a separate command, outside the script.
-- **B4.** A script may produce an ordered series of layouts, one for each stage the player
-  decides on. The player applies each one.
+- **B4.** A script may write any number of layouts from one routed design, each holding the
+  instances the script names by path (M3). The player applies each one, by a command or in a
+  plan (K15).
 - **B5.** With no script, the toolkit runs its default build. That default is an ordinary
   shipped script, short enough to read and copy.
 - **B6.** `fk build` runs a script, reports progress from every step, and honours a stop
@@ -295,7 +313,7 @@ Rails are not covered.
   same routes, failures, unit keys and hulls.
 - **B10.** Each check is a call. The script chooses which checks run. A script's own findings
   appear in the same report and verdict as the toolkit's.
-- **B11.** Step data can be searched by net, role, kind and area.
+- **B11.** Step data can be searched by net, role, kind, area and instance path.
 
 **What it can do with the results**
 
@@ -315,9 +333,28 @@ Rails are not covered.
   invariant or a misuse of the call.
 - **B17.** A step's result is saved when the step returns. A script that stops or fails loses
   nothing, and running it again resumes from what was saved.
-- **B18.** The functions and data shapes a script uses are part of this spec. They are
-  listed in `tests\data\contract-surface.json` and described in `docs\STEP-DATA.md`; changing
-  one is a change to this spec.
+- **B18.** The functions and data shapes a script uses are part of this spec. They are listed in
+  one file and described in one document; changing one is a change to this spec.
+
+**The run context**
+
+- **B19.** A script holds the data. Each step takes the data the steps before it returned and
+  returns new data; it never changes what it was given. Options are values (names, lists,
+  numbers), never words to be parsed.
+- **B20.** `fk build` runs a script as Python would, with a run context around it. The
+  context is what keeps B6, B10, B14 and B15, B17 and J5 for a build:
+  - **saving:** it saves each step's result as the step returns, keyed by the content of the
+    step's inputs and options, and gives back a saved result in place of running a step whose
+    inputs are as they were;
+  - **progress and stop:** it says a line and writes a report for every step, and takes a stop
+    request before a step and between nets;
+  - **patches and findings:** it reports each patch that misses, by name, and every finding
+    of every step, the script's own among them;
+  - **the verdict:** it ends the build with the verdict line, and when the script did not call
+    the judge it judges the last step's result as saved.
+- **B21.** The run context holds no build data and changes nothing the script computes. A
+  script run without it gets the same results; nothing is then saved, reported or judged for
+  it.
 
 **The oracle**
 
@@ -325,7 +362,8 @@ Rails are not covered.
   the test ends. Nothing in it persists. It is not a place to work.
 - **O2.** The oracle starts as a bare world. The test, written in code, supplies each driver at
   its written rate, or freely where it has none. At a consumer the sink takes up to the
-  connection's ask. At an intermittent connection it takes only enough to show it is joined.
+  connection's ask. An intermittent connection is tested alone at its rate; with `rate=0` the
+  sink takes only enough to show it is joined.
 - **O3.** Inside the oracle a script may do four things: place layouts, set supply and sinks
   at declared connections, advance time, and measure through toolkit calls. It may not run its
   own Lua. A reading that is missing is added to the toolkit as a call.
@@ -333,10 +371,9 @@ Rails are not covered.
   version give the same result.
 - **O5.** An oracle measurement has the same shape as the judge's table: asked against got,
   for each connection.
-- **O6.** In Lua mode the design's machines, chests, modules and beacons stand in the oracle
-  with no belt, pipe or inserter between them. A toolkit script moves each net's items from its
-  drivers to its consumers. Nothing limits a move except the room the consumer has. Supply and
-  sinks are set as in O2.
+- **O6.** In Lua mode the design's entities stand in the oracle with no route between them. A
+  toolkit script moves each net's items from its drivers to its consumers. Nothing limits a move
+  except the room the consumer has. Supply and sinks are set as in O2.
 - **O7.** A Lua-mode measurement is the design's own figure: what each consumer takes and
   each recipe makes when every route carries all that is asked of it. It has O5's shape. It
   says nothing about any route. A connection the script cannot move items for is listed in the
@@ -352,8 +389,8 @@ Rails are not covered.
   - So a consumer with no need of its own that is alone on its net, such as an end-of-line
     chest, is owed the net's supply, and a source with no rate supplies the net's need.
 - **P2. Effort.** Unasked, the toolkit tries only the inserters at a connection. The other
-  kinds of effort (lanes, ground, width, belt tier) are tried only when the player asks, for a
-  build, a module or a net.
+  kinds of effort (lanes, ground, width, belt tier) are tried only when the player asks in the
+  build script, for a build, a module or a net.
 
 ## 12. The corpus
 
@@ -363,7 +400,7 @@ Rails are not covered.
   The share is the route's result with the design's capacity taken out.
 - **C2.** A design is admitted when its layout is built in the oracle's bare world, every
   consumer measures within the oracle tolerance of the design's own figure in Lua mode, and
-  every intermittent connection is joined. An entry is the design and its layout. Reach
+  every intermittent connection carries its rate. An entry is the design and its layout. Reach
   modes, including balance, are checked by the judge's connection test and are not measured
   in the oracle.
 - **C3.** The supported game is Factorio 2.1. The corpus is measured again when that version
@@ -385,8 +422,8 @@ Rails are not covered.
 
 - **L1.** A layout lists every entity, one to a line: its key, its name, its origin cell, its
   direction and its attributes (recipe, net, underground end and so on).
-- **L2.** A key is `<owner>/<local>`. The owner is an instance path, a net, or a coverage
-  object such as power. A layout matches a game by cell and name, never by the game's unit
+- **L2.** A key is `<owner>/<local>`. The owner is an instance path, a net, or a cover
+  such as power. A layout matches a game by cell and name, never by the game's unit
   numbers.
 - **L3.** The toolkit writes a layout in one canonical form. Loading and saving canonical text
   gives the same text.
@@ -396,12 +433,12 @@ Rails are not covered.
 
 - **I1.** The writer refuses a layout that breaks an invariant, and this is the only thing that
   stops a build by itself (J6). The invariants are: two entities on one cell, an entity outside
-  its module's box, a key whose owner does not resolve, a duplicate key, a carrier with no net
+  its module's area, a key whose owner does not resolve, a duplicate key, a carrier with no net
   or with two nets, and a line that does not parse.
 
 **Writing the game**
 
-- **W1.** Nothing writes a game except a named paste.
+- **W1.** A game is written only by the paste and the named calls of part 18 (X10 to X14).
 
 **Lane physics**
 
@@ -427,7 +464,7 @@ Rails are not covered.
   a call it returns the file's path, its size in pixels, the box of cells it shows and the zoom
   it was drawn at.
 - **V2.** A picture is drawn in the viewer. The viewer holds only the layout being drawn; it
-  never reads or writes a real game (W1), and nothing in it is kept except the image.
+  never reads or writes a real game, and nothing in it is kept except the image.
 - **V3.** The picture shows every entity of the layout at its origin cell and direction, with
   the attributes the game draws (recipe, filters, wires, modules), on open ground. With a
   terrain file, the ground is the terrain file's: its water and other blocking tiles, ore,
@@ -450,9 +487,10 @@ Rails are not covered.
 - **V9.** A picture is a report. No step takes one as input, so reuse (section 9) does not
   cover pictures.
 
-## 15. Sim plans
+## 15. The planner and its plans
 
-A plan is a file `fk sim play` plays on the planner, a private copy of the run's game.
+A plan is a file played on the planner, a private copy of the run's game. Its actions are also
+commands on the live game (K17).
 
 - **K1.** Every statement of a plan starts when the play does. No statement waits on the line
   above it; the only order is what blocks write (K2).
@@ -469,9 +507,8 @@ A plan is a file `fk sim play` plays on the planner, a private copy of the run's
 - **K4.** A trigger in a `[ ]` block acts once the item before it is done and its own condition
   holds.
 - **K5.** A wait (`when`, `at`) that nothing waits on, one not followed by an item in a `[ ]`
-  block directly or through the blocks between, is refused before anything runs. So are forms of
-  earlier plans (`run N`, `when ... by TIME`). Each refusal names the line and what to write
-  instead; a plan written the old way never runs differently in silence.
+  block directly or through the blocks between, is refused before anything runs. The refusal
+  names the line and what to write instead.
 - **K6.** The play ends at its `end` line's time (`end 8h`, `end +2h` from its start). With no
   end line it ends at the first look that finds every statement done. A `stop` action and `fk
   sim stop` end it at once.
@@ -488,55 +525,48 @@ A plan is a file `fk sim play` plays on the planner, a private copy of the run's
   (the tests that held it, with what the game read), an `at` whose time did not come, or the
   line a statement that never started waits on.
 
-The promises from K10 on carry a mark, as in part 17: **(as built)** is the toolkit as it
-stands; **(changed)** and **(new)** are as designed and are not in the toolkit yet.
-
 **The planner game**
 
-- **K10.** (as built) The planner is a private game on the player's machine, started from the
-  run's own map at its first tick. It never touches the live game.
-- **K11.** (as built) Time stands still in it except while a play moves it on. The same save
-  with the same actions gives the same game.
-- **K12.** (as built) A save state is named, and can be saved, loaded and listed.
-- **K13.** (changed) Every write and read of part 18 works on the planner by the same calls.
-  The planner adds only time control, save states and free placement.
+- **K10.** The planner is a private game on the player's machine, started from the run's own map
+  at its first tick. It never touches the live game.
+- **K11.** Time stands still in it except while a play moves it on. The same save with the same
+  actions gives the same game.
+- **K12.** A save state is named, and can be saved, loaded and listed.
+- **K13.** Every write and read of part 18 works on the planner by the same calls. The planner
+  adds only time control, save states and free placement.
 
 **The plan is a web of actions**
 
-- **K14.** (changed) A plan has no stages. It is actions and the conditions they wait on (K1,
-  K2). A sequence is a `[ ]` block, and it is one action among the others.
-- **K15.** (changed) A `paste` or `place` takes a layout a build wrote. Which instances a
-  layout holds is the build script's choice (M3), and a script may write any number of layouts
-  from one routed design.
-- **K16.** (changed) An action may be given a name. A condition may wait on a named action: on
-  its being done, or on what it pasted being built.
-- **K17.** (changed) Each action of a plan is also a command, written with the same words,
-  that acts on the live game or on the planner. The live game is driven by those commands.
+- **K14.** A plan has no stages. It is actions and the conditions they wait on (K1, K2). A
+  sequence is a `[ ]` block, and it is one action among the others.
+- **K15.** A `paste` or `place` takes a layout a build wrote. Which instances a layout holds is
+  the build script's choice (M3), and a script may write any number of layouts from one routed
+  design.
+- **K16.** An action may be given a name. A condition may wait on a named action: on its being
+  done, or on what it pasted being built.
+- **K17.** Each action of a plan is also a command, written with the same words, that acts on
+  the live game or on the planner. The live game is driven by those commands.
 
 **What a play records**
 
-- **K18.** (changed) A play records every action: when it started, when it was done and what it
-  changed (X16). For a paste it also records when the last of it was built.
-- **K19.** (as built) A play records the game at a fixed interval of game time: what the force
-  made and used of each item, what stands, ghosts by kind, robots busy and idle, and research.
-- **K20.** (changed) The record covers every item and entity the game has. No list of watched
-  names is built in.
-- **K21.** (new) A plan may ask for a view of part 18 at a time or on a condition: an area's
-  reading, a walk of a net, a comparison with a layout. Its result goes into the record.
-- **K22.** (as built) The record is data, one row for each interval and one for each action.
-  Every table and line a player reads is made from it afterwards.
-- **K23.** (new) Two plays' records can be compared: for each named action, when it was done
-  in each, and each item's totals at the same game times.
+- **K18.** A play records every action: when it started, when it was done and what it changed
+  (X16). For a paste it also records when the last of it was built.
+- **K19.** A play records the game at a fixed interval of game time: what the force made and
+  used of each item, what stands, ghosts by kind, robots busy and idle, and research.
+- **K20.** The record covers every item and entity the game has. No list of watched names is
+  built in.
+- **K21.** A plan may ask for a view of part 18 at a time or on a condition: an area's reading,
+  a walk of a net, a comparison with a layout. Its result goes into the record.
+- **K22.** The record is data, one row for each interval and one for each action. Every table
+  and line a player reads is made from it afterwards.
+- **K23.** Two plays' records can be compared: for each named action, when it was done in each,
+  and each item's totals at the same game times.
 
 **Sizing**
 
-- **K24.** (as built) The ratio calculator answers, for an item and a rate, the machines and
-  raw inputs it takes, with every machine at full speed (A2). A build script may call it to
-  fill a parameter (M11).
-
-**What this replaces**
-
-- B4's "staged build": a build script writes layouts, and a plan pastes them (K15).
+- **K24.** The ratio calculator answers, for an item and a rate, the machines and raw inputs it
+  takes, with every machine at full speed (A2). A build script may call it to fill a parameter
+  (M11).
 
 ## 16. Covers
 
@@ -551,8 +581,8 @@ poles, roboports and beacons.
   layout it read nor a game.
 - **Q2.** A cover is data, and what becomes of it is the player's choice. The build script may
   add it to a factory's layout, write it as a layout of its own, change it, keep an earlier one
-  in its place, or drop it. It reaches a game the way any layout does, by a named paste the
-  player runs (W1, B3).
+  in its place, or drop it. It reaches a game the way any layout does, by a paste the
+  player runs (X10, B3).
 - **Q3.** A cover tool decides from its inputs alone (U2). It reads no committed layout, keeps
   nothing from an earlier build and has no rule of its own for keeping an entity. An entity the
   player wants to stay is one the player passes in as standing: it is worked around and counted
@@ -574,10 +604,11 @@ poles, roboports and beacons.
 
 **Connection**
 
-- **Q6.** A power cover is one electric network. Two poles join when the straight-line
-  (Euclidean) distance between their positions is within the lesser of their wire reaches.
-  Every pole of the cover joins the others through poles of the cover, or through standing poles
-  the player passes in.
+- **Q6.** A power cover is one electric network for each power net id it is given (M26). Two
+  poles join when the straight-line (Euclidean) distance between their positions is within the
+  lesser of their wire reaches. Every pole of one id joins the others of that id through poles
+  of the cover, or through standing poles the player passes in. Poles of different ids are never
+  joined (Y13).
 - **Q7.** A robot cover is one logistic network. Two roboports join when their logistic areas,
   which are squares, touch or overlap: the gap between them is zero along x and along y
   (Chebyshev distance). Every roboport of the cover joins the others through roboports of the
@@ -585,6 +616,9 @@ poles, roboports and beacons.
 - **Q8.** Beacons have no connection rule.
 - **Q9.** Supply, logistic, construction and effect areas and wire reaches come from the game's
   data (F2) and are worked out from cell, size and direction when needed (G6).
+- **Q12.** A power port of a switch is served by a copper wire from a pole of that port's power
+  net to that side of the switch. The poles of a switch's two sides are not joined to each
+  other, and may stand within reach of each other (Y14).
 
 **Findings**
 
@@ -597,236 +631,194 @@ poles, roboports and beacons.
 
 ## 17. The language
 
-Each promise in this part carries a mark. **(as built)** is the toolkit as it stands.
-**(changed)** and **(new)** are the language as designed and are not in the toolkit yet; where
-one differs from an earlier part, the list at the end of this part names the promise it replaces.
-
 **Files and names**
 
-- **M1.** (as built) Source is `.fk` text. A file holds module definitions, kind definitions,
-  parameters, and the statements of its top level, which is itself a design.
-- **M2.** (as built) `import NAME from "FILE"` brings in a module or a kind of another file.
-- **M3.** (as built) Every instance, port and net has a path: its own name after the names of
-  the instances it stands inside. A path is stable across builds. A build script names things
-  by path.
-- **M4.** (as built) A line the parser refuses says the line to write instead.
+- **M1.** Source is `.fk` text. A file holds module definitions, kind definitions, parameters,
+  and the statements of its top level, which is itself a design.
+- **M2.** `import NAME from "FILE"` brings in a module or a kind of another file.
+- **M3.** Every instance, port and net has a path: its own name after the names of the instances
+  it stands inside. A path is stable across builds. A build script names things by path.
+- **M4.** A line the parser refuses says the line to write instead.
 
 **Instances and kinds**
 
-- **M5.** (as built) An instance is `name = Kind<params> @(x, y, rot r)`: a kind, its
-  parameters, its origin cell and its turn (G8).
-- **M6.** (changed) A kind is a module, a `Stack` or a `Literal`. The core has no machine
-  kinds, no row kinds and no bus kind.
-- **M7.** (as built) `kind Name = Kind<params>` names a kind with some parameters filled.
+- **M5.** An instance is `name = Kind<params> @(x, y, rot r)`: a kind, its parameters, its
+  origin cell and its turn (G8).
+- **M6.** A kind is a module, a `Stack` or a `Literal`. The core has no machine kinds, no row
+  kinds and no bus kind.
+- **M7.** `kind Name = Kind<params>` names a kind with some parameters filled.
 
 **Parameters and expressions**
 
-- **M8.** (changed) A module or a file may declare parameters, each with or without a default.
-  `$name` stands for the parameter's value.
-- **M9.** (new) A number may be written as an expression over parameters: `+ - * /`,
-  parentheses, `ceil`, `floor`, `min`, `max`. An expression has no conditions, no loops and
-  no calls into a game or a catalog.
-- **M10.** (new) Where a whole number is expected, an expression that gives a fraction is an
-  error that names `ceil` and `floor` (G23). A unit is written outside the expression:
-  `rate=($columns * 0.9)/s`.
-- **M11.** (changed) A parameter with no default and no value from the build script is reported
-  by name, as is every expression that depends on it. The toolkit never picks a value.
-- **M12.** (new) Every build reports each parameter and expression with the value it came to.
+- **M8.** A module or a file may declare parameters, each with or without a default. `$name`
+  stands for the parameter's value.
+- **M9.** A number may be written as an expression over parameters: `+ - * /`, parentheses,
+  `ceil`, `floor`, `min`, `max`. An expression has no conditions, no loops and no calls into a
+  game or a catalog.
+- **M10.** Where a whole number is expected, an expression that gives a fraction is an error
+  that names `ceil` and `floor` (G23). A unit is written outside the expression: `rate=($columns
+  * 0.9)/s`.
+- **M11.** A parameter with no default and no value from the build script is reported by name,
+  as is every expression that depends on it. The toolkit never picks a value.
+- **M12.** Every build reports each parameter and expression with the value it came to.
 
 **Modules**
 
-- **M13.** (changed) A module is a named design with parameters, ports and statements. It may
-  state its area as a `box` or a `shape` about its origin (G3). A box's cells may be
-  expressions.
-- **M14.** (changed) Nothing outside a module reaches inside it except through a port: no net,
-  no wire and no power net. This holds whether or not the module states an area.
-- **M15.** (changed) Which modules are routed and stored as one is the build script's choice.
+- **M13.** A module is a named design with parameters, ports and statements. It may state its
+  area as a `box` or a `shape` about its origin (G3). A box's cells may be expressions.
+- **M14.** Nothing outside a module reaches inside it except through a port: no net, no wire and
+  no power net. This holds whether or not the module states an area.
+- **M15.** Which modules are routed and stored as one is the build script's choice.
 
 **Ports**
 
-- **M16.** (as built) An edge port is the edge of one of the module's cells (G13, G14). A belt
-  or a pipe crosses it.
-- **M17.** (new) A cell port is a set of the module's cells. An inserter outside the module
-  takes from one of those cells or drops into one.
-- **M18.** (changed) A wire port names an entity of the module's Literal and one of that
-  entity's connectors. It makes connectivity only and states no signals.
-- **M19.** (changed) Every module has one power port, which need not be written. A switch
-  module has two written power ports, each a copper connector on a named entity.
-- **M20.** (as built) An edge port or a cell port states its direction and its items, and
-  carries its own ask (A5). Where the port stands on a machine, the ask comes from the
-  Literal's entity: its recipe, modules and beacons (A2).
+- **M16.** An edge port is the edge of one of the module's cells (G13, G14). A belt or a pipe
+  crosses it.
+- **M17.** A cell port is a set of the module's cells. An inserter outside the module takes from
+  one of those cells or drops into one. The router lays that inserter as it lays any route piece
+  (N2).
+- **M18.** A wire port names an entity of the module's Literal and one of that entity's
+  connectors. It makes connectivity only and states no signals.
+- **M19.** Every module has one power port, which need not be written. A switch module has two
+  written power ports, each a copper connector on a named entity.
+- **M20.** An edge port or a cell port states its direction and its items, and carries its own
+  ask (A5). Where the port stands on a machine, the ask comes from the Literal's entity: its
+  recipe, modules and beacons (A2).
 
 **Stacks**
 
-- **M21.** (changed) `Stack<cell=Module, n=COUNT>` is COUNT instances of one module in a line.
-  The module's mating ports come in pairs, and each pair meets when one cell stands after
-  another. The step from one cell to the next follows from the mating.
-- **M22.** (as built) A cell's other ports are named by index: `s[k].p`, `s[-1].p` for the
-  last cell, `s[*].p` for every cell. A port that neither mates nor is named by a net is
-  reported as a warning.
+- **M21.** `Stack<cell=Module, n=COUNT>` is COUNT instances of one module in a line. The
+  module's mating ports come in pairs, and each pair meets when one cell stands after another.
+  The step from one cell to the next follows from the mating.
+- **M22.** A cell's other ports are named by index: `s[k].p`, `s[-1].p` for the last cell,
+  `s[*].p` for every cell. A port that neither mates nor is named by a net is reported as a
+  warning.
 
 **Nets and power nets**
 
-- **M23.** (changed) A net is `net name [words]: drivers -> consumers`. Every connection is a
-  port, by path.
-- **M24.** (changed) The words a net may carry are its reach mode (N3), `hold` (S5) and
-  `limited`. A connection may carry `rate=` and `intermittent`.
-- **M25.** (changed) `intermittent` requires a rate. The route must carry that rate at the
-  connection, tested with the net's other consumers not drawing, and the connection is left out
-  of their test. `rate=0` means only joining is owed.
-- **M26.** (changed) A power net is written only to reach a switch's port:
-  `power labs: sw.right -> labfield.power`. Every other power port is in its parent's power
-  net. The build gives each power port a net id, and two things are electrically apart exactly
-  when their ids differ.
+- **M23.** A net is `net name [words]: drivers -> consumers`. Every connection is a port, by
+  path.
+- **M24.** The words a net may carry are its reach mode (N3), `hold` (S5) and `limited`. A
+  connection may carry `rate=` and `intermittent`.
+- **M25.** `intermittent` requires a rate. The route must carry that rate at the connection,
+  tested with the net's other consumers not drawing, and the connection is left out of their
+  test. `rate=0` means only joining is owed.
+- **M26.** A power net is written only to reach a switch's port: `power labs: sw.right ->
+  labfield.power`. Every other power port is in its parent's power net. The build gives each
+  power port a net id, and two things are electrically apart exactly when their ids differ.
 
 **Literals and settings**
 
-- **M27.** (changed) `Literal<file=...>` brings in a blueprint or an entity list whole, about
-  the Literal's origin (G19). Its entities are the player's (S3). A Literal has no ports and
-  is never a connection.
-- **M28.** (changed) `set ENTITY: field = value` sets a game field of a named entity of the
-  module's Literal. The value may be a parameter or an expression.
+- **M27.** `Literal<file=...>` brings in a blueprint or an entity list whole, about the
+  Literal's origin (G19). Its entities are the player's (S3). A Literal has no ports and is
+  never a connection.
+- **M28.** `set ENTITY: field = value` sets a game field of a named entity of the module's
+  Literal. The value may be a parameter or an expression.
 
 **The library and free data**
 
-- **M29.** (changed) The library is `.fk` source shipped with the toolkit. It holds every
-  machine, row, cell, switch and bus. A player reads it, copies it and changes it. Nothing in
-  it is known to the core by name.
-- **M30.** (new) An instance, a module, a net, a port or a file may carry
-  `data { key = value, ... }`. The toolkit gives it no meaning and hands it to the build script
-  with the thing's path. A change to `data` alone changes no step's result (U2).
-- **M31.** (changed) The language assumes poles, roboports and beacons are laid by the build's
-  cover tools (part 16). The power cover takes the power net ids as input, lays one network for
-  each id, and joins no poles of different ids.
-
-**What this part replaces**
-
-- N1's "what it attaches to" is a port only (M23); a machine or a chest is reached through a
-  port of the module that holds it.
-- G13's chest edge is a cell port of one cell (M17).
-- A6 and A9: an intermittent connection states a rate and is owed it alone (M25).
-- Part 1's "unit" is a module the build script routes and stores as one (M15).
-- H3's asking, and a net's width and lane, are router options in the build script; `lanes`,
-  `width`, `lane` and `split` are not words of the language (M24).
-- B11 gains searching by instance path (M3).
-- Not written in source: `size`, `n=auto`, `machine=auto`, `modules=auto`, `tiers`, `dnp`,
-  `retired`, `temporary`, `built=`, `assert`, `expect`, `settings` lines, `buffer`, `power` and
-  `robots` cover lines, `copper`, `cb.`, `bp.`, `when`, `behave`.
-
-**Not yet covered**
-
-- Circuits beyond wire ports and `set` are part 19.
-- How the power cover serves a switch's two sides. Poles pasted in one blueprint keep only
-  the copper wires it lists (part 19), so a switch's two poles may stand within reach.
+- **M29.** The library is `.fk` source shipped with the toolkit. It holds every machine, row,
+  cell, switch and bus. A player reads it, copies it and changes it. Nothing in it is known to
+  the core by name.
+- **M30.** An instance, a module, a net, a port or a file may carry `data { key = value, ... }`.
+  The toolkit gives it no meaning and hands it to the build script with the thing's path. A
+  change to `data` alone changes no step's result (U2).
+- **M31.** The language assumes poles, roboports and beacons are laid by the build's cover tools
+  (part 16). The power cover takes the power net ids as input, lays one network for each id, and
+  joins no poles of different ids.
 
 ## 18. Working with a game
 
-Each promise in this part carries a mark, as in part 17. **(as built)** is the toolkit as it
-stands. **(changed)** and **(new)** are the game side as designed and are not in the toolkit
-yet.
-
 **Reading**
 
-- **X1.** (changed) There is one read of a game: an area in, a reading out. A reading lists
-  every entity in the area in the layout's own form (name, origin cell, direction, attributes,
-  wires), with its live state: what it holds, what it is doing, and whether it is a ghost or
-  ordered out.
-- **X2.** (changed) Every view is a function of a reading and, optionally, a layout: inspect,
-  walk, compare, census and stock. No view makes a game call of its own.
-- **X3.** (new) From a reading alone the toolkit works out the nets that stand: which entities
-  carry which items between which machines. A found net has the same form as a declared one,
-  with a generated name.
-- **X4.** (changed) Given a layout, each entity of the reading is matched to a layout entity by
-  cell and name (L2) and carries its key, its instance path and its net.
-- **X5.** (new) A view prints the same lines with and without a layout. With one, a line names
-  the path and the declared net. Without one, it names the cell and the found net.
-- **X6.** (changed) Entities the layout does not explain are in every view, under their found
-  nets. They are not a separate kind of thing.
+- **X1.** There is one read of a game: an area in, a reading out. A reading lists every entity
+  in the area in the layout's own form (name, origin cell, direction, attributes, wires), with
+  its live state: what it holds, what it is doing, and whether it is a ghost or ordered out.
+- **X2.** Every view is a function of a reading and, optionally, a layout: inspect, walk,
+  compare, census and stock. No view makes a game call of its own.
+- **X3.** From a reading alone the toolkit works out the nets that stand: which entities carry
+  which items between which machines. A found net has the same form as a declared one, with a
+  generated name.
+- **X4.** Given a layout, each entity of the reading is matched to a layout entity by cell and
+  name (L2) and carries its key, its instance path and its net.
+- **X5.** A view prints the same lines with and without a layout. With one, a line names the
+  path and the declared net. Without one, it names the cell and the found net.
+- **X6.** Entities the layout does not explain are in every view, under their found nets. They
+  are not a separate kind of thing.
 
 **Comparing**
 
-- **X7.** (as built) A comparison lists three things as data: what is in the game and not in
-  the layout, what is in the layout and not in the game, and what stands in both with other
-  settings or wires. A difference in the game and not in the layout says whether the record
-  (X17) has it.
-- **X8.** (new) Each difference can be resolved either way, and each way is a call: the game's
-  side written into source, or the layout's side written into the game.
-- **X9.** (changed) A reading converts to a Literal file and back without change (L4). With its
-  found nets it is a starting point for source: a module holding the Literal, with ports where
-  the found nets cross its edge.
+- **X7.** A comparison lists three things as data: what is in the game and not in the layout,
+  what is in the layout and not in the game, and what stands in both with other settings or
+  wires. A difference in the game and not in the layout says whether the record (X17) has it.
+- **X8.** Each difference can be resolved either way, and each way is a call: the game's side
+  written into source, or the layout's side written into the game.
+- **X9.** A reading converts to a Literal file and back without change (L4). With its found nets
+  it is a starting point for source: a module holding the Literal, with ports where the found
+  nets cross its edge.
 
 **Writing**
 
-- **X10.** (changed) A paste is the only write of a layout. It lays what the layout has and
-  removes only what stands on those cells.
-- **X11.** (changed) Removal is a call: by area, by a list of entities, by a comparison's
-  "not in the layout" list, or everything the record has that the layout dropped. A paste
-  removes nothing for being absent from the layout.
-- **X12.** (new) Direct placement is a call: an entity by name at a cell, for what a blueprint
-  does not lay.
-- **X13.** (changed) Each free action of the game is a named call: turning an entity, setting a
-  recipe or a request, adding or cutting a wire, ordering an upgrade, queueing research.
-- **X14.** (new) Generic Lua is a call, for actions no named call covers.
-- **X15.** (as built) No write registers a handler or a command. Every game call takes seconds
-  at most.
-- **X16.** (new) Every write returns what it changed, as data, and is logged with its call and
-  its tick.
-- **X17.** (changed) The toolkit keeps one record of what its writes laid in a game: each
-  entity's key, its net, and the paste or call that laid it. It is kept with the game folder
-  and is the only source for "this is the toolkit's". The record informs; it removes nothing.
-
-**What this part replaces**
-
-- W1: the writes of a game are the paste and the named calls of X11 to X14.
+- **X10.** A paste is the only write of a layout. It lays what the layout has and removes only
+  what stands on those cells.
+- **X11.** Removal is a call: by area, by a list of entities, by a comparison's "not in the
+  layout" list, or everything the record has that the layout dropped. A paste removes nothing
+  for being absent from the layout.
+- **X12.** Direct placement is a call: an entity by name at a cell, for what a blueprint does
+  not lay.
+- **X13.** Each free action of the game is a named call: turning an entity, setting a recipe or
+  a request, adding or cutting a wire, ordering an upgrade, queueing research.
+- **X14.** Generic Lua is a call, for actions no named call covers.
+- **X15.** No write registers a handler or a command. Every game call takes seconds at most.
+- **X16.** Every write returns what it changed, as data, and is logged with its call and its
+  tick.
+- **X17.** The toolkit keeps one record of what its writes laid in a game: each entity's key,
+  its net, and the paste or call that laid it. It is kept with the game folder and is the only
+  source for "this is the toolkit's". The record informs; it removes nothing.
 
 ## 19. Circuits
 
-Each promise in this part carries a mark, as in part 17. **(as built)** is the toolkit as it
-stands. **(changed)** and **(new)** are as designed and are not in the toolkit yet.
-
 **Signals**
 
-- **Y1.** (as built) `signal x` declares a signal the build assigns. `signal x = signal-T`
-  pins it to a game signal.
-- **Y2.** (as built) One authority owns every signal of a design. It refuses a second claim on
-  the same game signal, and every build reports the map of names to game signals.
+- **Y1.** `signal x` declares a signal the build assigns. `signal x = signal-T` pins it to a
+  game signal.
+- **Y2.** One authority owns every signal of a design. It refuses a second claim on the same
+  game signal, and every build reports the map of names to game signals.
 
 **Wires**
 
-- **Y3.** (as built) `wire NAME red|green: drivers -> readers` is one wire network of one
-  colour.
-- **Y4.** (changed) Each end of a wire is a connector of a named entity of the module's
-  Literal, or a wire port (M18). A wire reaches into another module only through its wire port.
-- **Y5.** (changed) Every wire is written in source. The core adds no wire and puts no entity
-  on a wire the source did not put it on. A wire that a condition or a guard needs is written
-  in the library module that holds it.
-- **Y6.** (as built) Which signals share a wire is the player's choice. Signals on one wire
-  from several drivers add, and the build says which wires have more than one driver.
-- **Y7.** (as built) A wire with no driver, a wire with no reader, and two wires of one colour
-  on one connector are each reported.
+- **Y3.** `wire NAME red|green: drivers -> readers` is one wire network of one colour.
+- **Y4.** Each end of a wire is a connector of a named entity of the module's Literal, or a wire
+  port (M18). A wire reaches into another module only through its wire port.
+- **Y5.** Every wire is written in source. The core adds no wire and puts no entity on a wire
+  the source did not put it on. A wire that a condition or a guard needs is written in the
+  library module that holds it.
+- **Y6.** Which signals share a wire is the player's choice. Signals on one wire from several
+  drivers add, and the build says which wires have more than one driver.
+- **Y7.** A wire with no driver, a wire with no reader, and two wires of one colour on one
+  connector are each reported.
 
 **Settings**
 
-- **Y8.** (changed) Every circuit setting is a `set` on a named entity (M28), written as the
-  game's blueprint has the field. The toolkit puts in parameters and signal names and
-  interprets nothing else. Selector combinators, a recipe set by a signal and requests set by a
-  signal are fields like any other.
+- **Y8.** Every circuit setting is a `set` on a named entity (M28), written as the game's
+  blueprint has the field. The toolkit puts in parameters and signal names and interprets
+  nothing else. Selector combinators, a recipe set by a signal and requests set by a signal are
+  fields like any other.
 
 **Laying wires**
 
-- **Y9.** (as built) Laying a wire is a build step. It turns each written wire into wire
-  segments between its connectors, each within the reach the game's data gives (Q9), and
-  carries a wire that is too long along poles.
-- **Y10.** (as built) The step reports each wire it could not lay and lays nothing in its
-  place.
+- **Y9.** Laying a wire is a build step. It turns each written wire into wire segments between
+  its connectors, each within the reach the game's data gives (Q9), and carries a wire that is
+  too long along poles.
+- **Y10.** The step reports each wire it could not lay and lays nothing in its place.
 
 **What circuits are not part of**
 
-- **Y11.** (changed) Circuits are not part of the rate model, the judge or the oracle. A build
-  script may mark a machine or a net as not flowing for a judgement. What a circuit does over
-  time is tested by the player's own tests.
-- **Y12.** (changed) A condition on the logistic network needs no wire. The entity that carries
-  it is reported as needing logistic cover (part 16).
+- **Y11.** Circuits are not part of the rate model, the judge or the oracle. A build script may
+  mark a machine or a net as not flowing for a judgement. What a circuit does over time is
+  tested by the player's own tests.
+- **Y12.** A condition on the logistic network needs no wire. The entity that carries it is
+  reported as needing logistic cover (part 16).
 
 **Copper wires**
 
@@ -836,18 +828,18 @@ standing or ghost. A paste adds a listed wire between standing poles and removes
 that dies leaves a ghost that keeps its wires. A pole removed with no ghost left joins its
 former neighbours to each other.
 
-- **Y13.** (changed) For every pole the toolkit lays, the copper wires in the game are the
-  ones the layout has: poles of one power net id (M26) are joined, and poles of different ids
-  never are. The player does nothing for it and is told only when it fails.
-- **Y14.** (new) Every write that lays a pole lists each pole within reach of it, standing or
-  ghost, with the layout's wires. This holds for a paste of one pole and for direct placement
-  (X12), which joins nothing by itself.
-- **Y15.** (new) Nothing reacts in the game after a write to keep the wires right, so the same
-  save with the same actions gives the same wires (K11).
-- **Y16.** (new) A pole that dies and is rebuilt from its ghost keeps its wires with no write.
-  A pole lost with no ghost is laid again by the same paste, with its wires.
-- **Y17.** (changed) A pole placed by hand joins every pole in its reach. The comparison lists
-  the wires it made that the layout lacks (X7), and cutting them is a call (X13).
+- **Y13.** For every pole the toolkit lays, the copper wires in the game are the ones the layout
+  has: poles of one power net id (M26) are joined, and poles of different ids never are. The
+  player does nothing for it and is told only when it fails.
+- **Y14.** Every write that lays a pole lists each pole within reach of it, standing or ghost,
+  with the layout's wires. This holds for a paste of one pole and for direct placement (X12),
+  which joins nothing by itself.
+- **Y15.** Nothing reacts in the game after a write to keep the wires right, so the same save
+  with the same actions gives the same wires (K11).
+- **Y16.** A pole that dies and is rebuilt from its ghost keeps its wires with no write. A pole
+  lost with no ghost is laid again by the same paste, with its wires.
+- **Y17.** A pole placed by hand joins every pole in its reach. The comparison lists the wires
+  it made that the layout lacks (X7), and cutting them is a call (X13).
 
 **Not yet covered**
 
