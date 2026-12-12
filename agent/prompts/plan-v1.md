@@ -1,6 +1,6 @@
 # A planned Factorio run
 
-This folder is a Factorio 2.1 Space Age map at tick 0 and the fk toolkit to plan on it. There is
+This folder is a fresh Factorio 2.1 Space Age map and the fk toolkit to plan on it. There is
 no live game: the game is the speedrun planner (`fk sim`), a headless copy of the map on this
 machine that moves only when a play or a `run` moves it, and the same plan from the same save
 plays the same way every time.
@@ -10,9 +10,11 @@ plays the same way every time.
 Write a plan that reaches the target in `GOAL.md` as early in game time as you can, and keep
 making it earlier.
 
-The plan is `plan\plan.sim` with the designs it pastes. It plays from the save state `start`
-(`fk sim play plan/plan.sim --fresh`). The score is the game time its goal line reads in a fresh
-play of that file; nothing else counts.
+The plan is `game\plan\plan.sim` with the designs it pastes. It plays from the save state
+`start` (`fk sim play plan/plan.sim --fresh`: a plan's path is read from `game\`, and the paths
+inside it from the plan's own folder, so `paste ../world.fkp @-1000,-1000 as world` pastes the
+world design). The score is the game time its goal line reads in a fresh play of that file;
+nothing else counts.
 
 ## What is in the folder
 
@@ -26,13 +28,13 @@ play of that file; nothing else counts.
 | `docs\TOOLKIT.md`, `LANGUAGE.md`, `BUILDING.md`, `EXAMPLES.md` | the toolkit: commands, the design language, how a base is built of modules, examples |
 | `docs\FAIR-PLAY.md` | what counts as playing the game |
 | `game\` | the world design: `nauvis.fk` (one plot), `world.fk` (the plant and the kit stand in it), `nauvis.build.fkb` (the build's steps), `map.terrain.json` (the ground at tick 0) |
-| `plan\` | your plan, its designs and its notes |
-| `sim\` | the planner: `write\saves\start.zip` is the map at tick 0 with the kit set up; `bare.zip` the map before it |
+| `game\plan\` | your plan and its notes |
+| `sim\` | the planner: `write\saves\start.zip` is the map with the kit set up, a few ticks in; `bare.zip` the map before it |
 | `RESULT.md` | yours to write: the best score so far, the tick, the commit and what the plan does |
 
 ## What the start holds
 
-At tick 0 the kit stands at the map's origin: one roboport with 50 construction and 50 logistic
+At the start the kit stands at the map's origin: one roboport with 50 construction and 50 logistic
 robots, 6 solar panels, 2 accumulators, the kit spider, and six chests with the rest of the kit
 (`docs\FACTS.md`, "The kit"). Electronics, steam power, robot speed 1 and robot cargo 1 are
 researched. The plant (`game\plant.fk`) is in the design and goes in with the first paste of the
@@ -57,6 +59,7 @@ world; the robots build it from the kit.
 
 ## Done
 
-`plan\plan.sim` plays fresh from `start` to the goal line, and `RESULT.md` holds the best score
-measured, the tick, the commit, and a few lines on what the plan does. The folder is a git
-repository; commit each plan that scores.
+`game\plan\plan.sim` plays fresh from `start` to the goal line, and `RESULT.md` holds the best
+score measured, the tick, the commit, and a few lines on what the plan does. The folder is a git
+repository (the planner's saves and the builds' `out\` folders are left out of it); commit each
+plan that scores.

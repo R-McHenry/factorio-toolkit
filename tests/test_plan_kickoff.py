@@ -72,7 +72,8 @@ class PlanKickoffTest(unittest.TestCase):
                      os.path.join("examples", "lined-column.fk")):
             self.assertTrue(os.path.exists(os.path.join(run, "docs", name)), name)
         self.assertFalse(os.path.exists(os.path.join(run, "play.cmd")))
-        self.assertTrue(os.path.isdir(os.path.join(run, "plan")))
+        self.assertTrue(os.path.isdir(os.path.join(run, "game", "plan")))
+        self.assertTrue(os.path.isdir(os.path.join(run, ".git")))
 
 
 if __name__ == "__main__":

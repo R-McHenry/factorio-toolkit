@@ -14,9 +14,12 @@ numbers, the ported examples, GOAL.md), and then:
                          bootstrap roboport and its 100 robots, the kit chests, the spider, the
                          starter research)
   game/map.terrain.json  the start's ground, read from the planner
-  plan/                  where the plan and its designs go
+  game/plan/             where the plan goes (a plan's paths, and fk sim play's, are read from
+                         game\ and from the plan's own folder)
   CLAUDE.md              the session's pointer to AGENTS.md
   launch.json            the first message
+  .git, .gitignore       a repository for the plan, without the planner's saves and the builds'
+                         out\ folders
 
 Stdlib and the toolkit's own modules; the laptop's Factorio (FK_LAPTOP_FACTORIO).
 """
@@ -28,6 +31,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -74,14 +78,15 @@ def bare_map(dest, seed=None, report=print):
         with open(mapgen, "w", encoding="utf-8") as fh:
             json.dump(gen, fh)
     with LaptopServer("plan-kickoff", scenario="fk-play", map_gen=mapgen, boot_s=120) as srv:
+        # a server started from a scenario has no saves folder, and server_save needs one
+        os.makedirs(os.path.join(srv.write, "saves"), exist_ok=True)
+        src = os.path.join(srv.write, "saves", "bare.zip")
         with srv.rcon() as r:
             tick = r.lua("rcon.print(game.tick)").strip()
             r.lua("game.server_save('bare') rcon.print('ok')")
-        src = os.path.join(srv.write, "saves", "bare.zip")
-        for _ in range(30):
-            if os.path.exists(src) and os.path.getsize(src) > 0:
-                break
-            import time
+            t0 = time.time()
+            while not os.path.exists(src) and time.time() - t0 < 30:
+                time.sleep(0.5)
             time.sleep(1)
         shutil.copyfile(src, dest)
     report(f"bare map: saved at tick {tick}, {os.path.getsize(dest) // 1024} kB")
@@ -101,6 +106,13 @@ def start_save(run, seed=None, report=print):
                  ("sim", "stop"), ("sim", "start"),
                  ("sim", "game", "read-terrain", "--surface", "nauvis", f"--area={TERRAIN_AREA}"),
                  ("sim", "stop")):
+        if args == ("sim", "start"):
+            # the stock and what the network can build, read again from the start with its kit
+            # (the planner's first start read them off the bare map)
+            for name in ("avail.json", "stock.json"):
+                path = os.path.join(run, "game", "out", name)
+                if os.path.exists(path):
+                    os.remove(path)
         code, text = fk(run, *args)
         out.append((args, code, text))
         report(f"fk {' '.join(args)}: exit {code}\n  " + "\n  ".join(text.strip().splitlines()[-6:]))
@@ -113,9 +125,13 @@ def start_save(run, seed=None, report=print):
 def make(run, sha="HEAD", seed=None, start=True, report=print):
     cfg = new_run.make(run, prompt="plan-v1", sha=sha, local={}, player="claude", overlay="plan",
                        loop=False)
-    os.makedirs(os.path.join(run, "plan"), exist_ok=True)
+    os.makedirs(os.path.join(run, "game", "plan"), exist_ok=True)
     with open(os.path.join(run, "CLAUDE.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(CLAUDE)
+    with open(os.path.join(run, ".gitignore"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("sim/\nout/\n.toolkit/\n__pycache__/\n")
+    subprocess.run(["git", "init", "-q", run], check=True,
+                   creationflags=0x08000000 if os.name == "nt" else 0)
     with open(os.path.join(run, "launch.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"first": FIRST}, fh, indent=1)
     cfg.update(kind="plan", map_gen=os.path.basename(MAPGEN), seed=seed)

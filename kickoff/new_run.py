@@ -294,7 +294,7 @@ def make(run, prompt="core-v1", sha="HEAD", host="computah-ct",
                           "brief_md5": worker_md5}
     if notes:
         cfg["notes_from"] = os.path.abspath(notes)
-    if local:
+    if local is not None:      # {}: a game on this machine with no link of its own (a planned run)
         cfg.update(host="local", env=local)
     else:
         cfg.update(host=host, host_game=f"{host_root}/{name}/game",
