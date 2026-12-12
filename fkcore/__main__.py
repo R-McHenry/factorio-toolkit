@@ -634,7 +634,8 @@ def _picture_cmd(a, cat):
         terrain = got.terrain
     try:
         box = tuple(int(v) for v in a.box.split(",")) if a.box else None
-        pic = picmod.picture(lay, out, cat, box=box, zoom=a.zoom, terrain=terrain)
+        pic = picmod.picture(lay, out, cat, box=box, zoom=a.zoom, terrain=terrain,
+                             items=a.items)
     except ValueError as exc:
         print(f"fk picture: {exc}", file=sys.stderr)
         return 2
@@ -2954,6 +2955,9 @@ def main(argv=None):
                     "sprites' own resolution)")
     pc.add_argument("--terrain", metavar="NAME", help="lay <folder>/NAME.terrain.json (a game "
                     "folder uses the terrain its build read)")
+    pc.add_argument("--items", choices=("full", "none"), default="full", help="full: every "
+                    "net's belts full of its items and its pipes of its fluid (default); none: "
+                    "empty")
     pc.add_argument("--stop", action="store_true", help="stop the running viewer")
     b = sub.add_parser("build")
     b.add_argument("script")
