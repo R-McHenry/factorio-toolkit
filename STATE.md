@@ -131,7 +131,11 @@
   picture and stops after 600 s idle. `docs\PICTURES.md` is the note for the release that takes
   it in. `tests\test_picture.py`: 7 tests, 50 s from a cold viewer, 3 s warm. Needs the `frida`
   package in the Python that runs fk (installed on the laptop) and Pillow for pictures past
-  8192 px a side.
+  8192 px a side. Since `6ce9932c`: a terrain's trees, rocks and nests round the build
+  (`read-terrain` records `enemies_at`; older terrain files show no nests), and every net's belts
+  drawn full of its items lane by lane, pipes full of its fluid (`--items none`). Live games are
+  planned, not specced: `C:\Users\Admin\zybo\factorio-design\assessment-20261211\LIVE-PICTURES.md`
+  (an autosave copy drawn by the viewer works; a one-command sweep rebuilt in the viewer works).
 - **Branches with work not on main:**
   - `claude/no-silent-defaults-2` (hands `--allow`, `route --ug any`, `fuel=` as the build's
     choice), written on 5.1.2, before cells;
