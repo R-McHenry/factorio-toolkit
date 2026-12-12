@@ -5,7 +5,7 @@
 # Expect: the first five furnaces full (`iron-plate 36.45`), the sixth at a third, the last two
 # `iron-ore short on col/0/o`: 3 ore/s is ore for 5.3 furnaces, served in belt order; `no-limit
 # furnace-column box` (the provider has no limit=).
-module FurnaceCell size 7x3 {
+module FurnaceCell box (0,0) (6,2) {
   port ore_in  : in  iron-ore   @(0, 2, s)
   port ore_out : out iron-ore   @(0, 0, n)
   port pl_in   : in  iron-plate @(6, 0, n)

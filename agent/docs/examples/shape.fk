@@ -16,7 +16,7 @@ m   = Mod @(2, 2)
 src = Chest<requester, item=iron-plate, rate=4/s> @(0, 6)
 net feed: src -> m.fe_in
 # -- step 2: a second module's corner in the ground the first left free, and a net through it
-module Side size 6x6 {
+module Side box (0,0) (5,5) {
   port i : in iron-gear-wheel @(2, 0, n)
   box = Chest<provider, limit=100> @(2, 2)
   net x: i -> box

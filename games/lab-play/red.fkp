@@ -1,5 +1,5 @@
 fkp 2 factory red
-size 17x28
+box 0,0 16,27
 inst copper Chest item=copper-plate rate=1 requester=true origin 2,12 rot 0 sig 61565a40ca
 inst gears AsmRow n=1 recipe=iron-gear-wheel origin 8,2 rot 0 sig a0ada23e2d
 inst iron Chest item=iron-plate rate=1 requester=true origin 2,2 rot 0 sig 61565a40ca

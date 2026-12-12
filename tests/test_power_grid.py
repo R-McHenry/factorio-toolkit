@@ -16,11 +16,11 @@ import unittest
 from unittest import mock
 
 from fkcore import avail, fkp, power, supply, surface, terrain
-from fkcore import fkb as fkbmod, script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.cover import (_Node, _groups, _keeps_power, _overlap, apply_cover, bridge,
                           cover_power)
-from tests.test_terrain_flow import IRON, SCRIPT, SURFACE, fixture
+from tests.test_terrain_flow import IRON, SURFACE, fixture
 
 CAT = Catalog.load()
 SMALL, MEDIUM, BIG = "small-electric-pole", "medium-electric-pole", "big-electric-pole"
@@ -28,7 +28,7 @@ SMALL, MEDIUM, BIG = "small-electric-pole", "medium-electric-pole", "big-electri
 
 def _lay(size, *rows):
     """A factory layout from (key, name, x, y, d) rows: origin cells."""
-    lay = fkp.Layout("factory", "t", size=size)
+    lay = fkp.Layout("factory", "t", box=(0, 0, size[0] - 1, size[1] - 1))
     for key, name, x, y, d in rows:
         lay.put(key, name, x, y, d, {})
     return lay
@@ -83,27 +83,25 @@ class SurfaceLineTest(unittest.TestCase):
 
 class FrameTest(unittest.TestCase):
     def test_a_cell_lands_where_compose_turns_it_from(self):
-        from fkcore.compose import plot_frame, turn_cell
         for rot in range(4):
-            p = surface.Place("f", "f", 30, -20, 12, 9, rot)
+            p = surface.Place("f", "f", 30, -20, (0, 0, 11, 8), rot)
             for x, y in ((0, 0), (11, 3), (4, 6), (6, 2), (8, 0)):
-                # 5.1: a plot turns its factory about the plot's own frame
-                tx, ty = turn_cell(x, y, rot, plot_frame(p))
-                cx, cy = p.corner()
-                back = power.point_to_frame(tx + cx, ty + cy, p)
+                # a plot turns its factory about the plot's origin
+                tx, ty = p.transform().cell(x, y)
+                back = power.point_to_frame(tx, ty, p)
                 self.assertEqual(back, (x, y))
 
     def test_only_poles_in_reach_of_the_plot_are_roots(self):
-        p = surface.Place("f", "f", 100, 100, 20, 10)
+        p = surface.Place("f", "f", 100, 100, (0, 0, 19, 9))
         g = grid_read([[MEDIUM, 95.5, 104.5], [MEDIUM, 90.5, 104.5], [MEDIUM, 125.5, 109.5],
                        ["no-such-pole", 101.5, 101.5], [BIG, 100.0, 80.0]])
-        roots = power.grid_roots(g, p, (20, 10), CAT, (MEDIUM,))
+        roots = power.grid_roots(g, p, (0, 0, 19, 9), CAT, (MEDIUM,))
         # 4.5 tiles west of the plot, and 5.5 east of it: in a medium's 9; 9.5 west: out; a big
         # pole 20 north, beyond the medium's reach; a kind the catalog does not know: left out
         self.assertEqual([(r.key, r.cell) for r in roots],
                          [("grid#7/p0", (-5, 4)), ("grid#7/p2", (25, 9))])
         self.assertTrue(all(r.grid == 7 for r in roots))
-        self.assertEqual(len(power.grid_roots(g, p, (20, 10), CAT, (BIG,))), 3)   # reach 32
+        self.assertEqual(len(power.grid_roots(g, p, (0, 0, 19, 9), CAT, (BIG,))), 3)   # reach 32
 
 
 class GridRootsCoverTest(unittest.TestCase):
@@ -374,6 +372,22 @@ class GridReadTest(unittest.TestCase):
                       "\n".join(terrain.summary(back)))
 
 
+def grid_build(game, pole="medium-electric-pole"):
+    """test_terrain_flow's build, its cover_power's pole kinds given."""
+    d = B.read_surface(game, "t", cat=CAT,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.stop_on(d, "invariant")
+    d = B.read_terrain(d, "map")
+    d = B.elaborate(d)
+    d = B.report_rates(d)
+    d = B.place(d)
+    d = B.route(d, ug="yellow")
+    d = B.cover_power(d, pole=pole)
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
+
 class GridFlowTest(unittest.TestCase):
     """The flow on test_terrain_flow's fixture (plot iron at 0,0 90x70, no generator), with a
     world grid in the terrain's entity read."""
@@ -384,7 +398,7 @@ class GridFlowTest(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
-    def build(self, g, script=SCRIPT):
+    def build(self, g, pole="medium-electric-pole"):
         t = fixture()
         read = {"tick": 7, "area": list(t.area), "count": 0, "names": {}}
         if g is not None:
@@ -392,12 +406,10 @@ class GridFlowTest(unittest.TestCase):
         t = terrain.with_entities(t, frozenset(), read)
         terrain.save(t, os.path.join(self.dir, "map.terrain.json"))
         for name, text in (("t.surface", SURFACE + "power grid -3.5,10.5\n"),
-                           ("t.build.fkb", script), ("iron.fk", IRON)):
+                           ("iron.fk", IRON)):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        _code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT,
-                              echo=lambda _l: None, resume=False)
-        return ctx
+        return buildrun.call(grid_build, self.dir, pole, echo=lambda _l: None, resume=False)
 
     def read(self, name):
         with open(os.path.join(self.dir, "out", name), encoding="utf-8") as fh:
@@ -417,7 +429,7 @@ class GridFlowTest(unittest.TestCase):
         self.assertIn("read-terrain", self.read("read_terrain.txt") + "read-terrain")
         self.assertIn("power grid (the pole at -3.5,10.5, same read): the world grid #7",
                       self.read("read_terrain.txt"))
-        lay = ctx.layouts["iron"]
+        lay = ctx.value.layouts["iron"]
         self.assertFalse([k for k in lay.entities if k.startswith("grid#")])
         self.assertFalse([e for e in lay.entities.values() if lay.xy(e) == (-4, 10)])
         # power-short: 1.8 MW rated, nothing used: the iron row fits, said in one line
@@ -449,27 +461,24 @@ class GridFlowTest(unittest.TestCase):
         self.assertNotIn("power-short", {c.code for _s, c in ctx.found})
 
     def test_the_step_takes_a_list_and_reports_per_kind(self):
-        script = SCRIPT.replace("--pole medium-electric-pole",
-                                "--pole small-electric-pole,medium-electric-pole")
-        ctx = self.build(None, script)
+        ctx = self.build(None, ["small-electric-pole", "medium-electric-pole"])
         line = [ln for ln in self.read("cover_power.txt").splitlines()
                 if "cover power power pole=" in ln][0]
         self.assertIn("pole=small-electric-pole,medium-electric-pole: ", line)
         self.assertRegex(line, r"\(\d+ small-electric-pole[;,]")
-        names = {e.name for e in ctx.layouts["iron"].entities.values()
+        names = {e.name for e in ctx.value.layouts["iron"].entities.values()
                  if CAT.kind(e.name) == "electric-pole"}
         self.assertIn(SMALL, names)
         self.assertLessEqual(names, {SMALL, MEDIUM})
-        bad = SCRIPT.replace("--pole medium-electric-pole", "--pole medium-electric-pole,nope")
-        with self.assertRaises(fkbmod.FkbError) as got:
-            self.build(None, bad)
-        self.assertIn("--pole nope: not an electric pole", str(got.exception))
+        got = self.build(None, ["medium-electric-pole", "nope"])
+        self.assertEqual(got.code, 2, got.log)
+        self.assertIn("cover_power(pole=...) nope: not an electric pole", got.error)
 
     def test_without_a_grid_read_floorplan_is_as_before(self):
         ctx = self.build(None)
         bad = [c for s, c in ctx.found if s == "floorplan" and c.code == "NO_POWER"]
         self.assertEqual([c.msg for c in bad], ["its grid reaches no generator (bridge it: "
-                                                "floorplan --bridge-power)"])
+                                                "floorplan(d, bridge_power=True))"])
         self.assertNotIn("world grid", self.read("floorplan.txt"))
         self.assertNotIn("world grid", self.read("cover_power.txt"))
 

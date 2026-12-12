@@ -6,14 +6,14 @@ import tempfile
 import unittest
 
 from fkcore import centres, connect, merge
-from fkcore import script as scriptmod
+from fkcore import buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
 CAT = Catalog.load()
 HERE = os.path.dirname(__file__)
 GAME = os.path.join(HERE, "..", "games", "merge")
-SCRIPT = os.path.join(HERE, "..", "games", "redgreen", "nauvis.build.fkb")
+SCRIPT = os.path.join(HERE, "..", "games", "redgreen", "nauvis.build.py")
 
 
 def state(ctx):
@@ -26,16 +26,16 @@ class MergeTest(unittest.TestCase):
         self.dir = tempfile.mkdtemp(prefix="fkmerge-")
         for name in ("iron.fk", "gears.fk", "nauvis.surface"):
             shutil.copy(os.path.join(GAME, name), self.dir)
-        shutil.copy(SCRIPT, os.path.join(self.dir, "nauvis.build.fkb"))
+        shutil.copy(SCRIPT, os.path.join(self.dir, "nauvis.build.py"))
 
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def build(self):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
-        return ctx
+        got = buildrun.run(os.path.join(self.dir, "nauvis.build.py"), echo=lambda _l: None,
+                           resume=False)
+        self.assertEqual(got.code, 0, got.log)
+        return got.load("write_layout")
 
     def report(self, name):
         with open(os.path.join(self.dir, "out", name), encoding="utf-8") as fh:
@@ -168,7 +168,7 @@ class MergeTest(unittest.TestCase):
     def test_a_module_another_plot_places_stays(self):
         # the first lead run (2026-10-21): merging relay into south took relays.fk away from
         # relay2 and relay3, and the next build stopped with INVARIANT
-        self.add_place("place gears2 = gears origin 40,0 rot 0 size 16x16")
+        self.add_place("place gears2 = gears origin 40,0 rot 0 box 0,0 15,15")
         ch = merge.merge(self.dir, ["iron", "gears"], "works")
         self.assertTrue(os.path.exists(os.path.join(self.dir, "gears.fk")))
         self.assertFalse(os.path.exists(os.path.join(self.dir, "iron.fk")))
@@ -178,7 +178,7 @@ class MergeTest(unittest.TestCase):
     def test_merging_into_a_merged_factory_names_its_modules_apart(self):
         # the stone designer (2026-10-21): coal,relay3 into coal, then coal,stone into coal wrote
         # a second module CoalFactory around the first one
-        self.add_place("place gears2 = gears origin 40,0 rot 0 size 16x16")
+        self.add_place("place gears2 = gears origin 40,0 rot 0 box 0,0 15,15")
         merge.merge(self.dir, ["iron", "gears"], "iron")
         merge.merge(self.dir, ["iron", "gears2"], "iron")
         with open(os.path.join(self.dir, "iron.fk"), encoding="utf-8") as fh:

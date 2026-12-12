@@ -22,7 +22,7 @@ CAT = Catalog.load()
 
 # one chest of plates out to three gear assemblers apart, their gears back to one chest
 FAN = """
-module L size 34x24 {
+module L box (0,0) (33,23) {
   q  = Chest<requester, item=iron-plate, rate=3> @(1, 10)
   a  = Assembler<recipe=iron-gear-wheel> @(15, 3)
   b  = Assembler<recipe=iron-gear-wheel> @(27, 11)

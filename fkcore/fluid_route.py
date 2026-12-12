@@ -83,10 +83,10 @@ def material(word, cat):
             if cat.has_entity(g) and cat.kind(g) == "pipe-to-ground":
                 return n, g
             if asked:
-                raise ValueError(f"route --pipe {word}: {n} has no {g} in the catalog")
+                raise ValueError(f"route(pipe={word!r}): {n} has no {g} in the catalog")
     if not asked:
         return PIPE, PTG             # the pack's default, on a catalog without it: iron
-    raise ValueError(f"route --pipe {word}: no pipe of that name or material in the catalog "
+    raise ValueError(f"route(pipe={word!r}): no pipe of that name or material in the catalog "
                      "(iron, copper, stone, or an entity such as bob-copper-pipe)")
 _CARRIERS = ("pipe", "pipe-to-ground", "pump")
 #: SPEC U4: what one unit of ``route --group-budget`` buys a failed fluid net in net searches (the
@@ -846,8 +846,9 @@ class Pass:
         self.flat, self.layout, self.cat, self.limit = flat, lay, cat, limit
         # PLAN-FOOTPRINT wave 2: route.region_of(net, ends), the tiles a footprint keeps a net off
         self.region_of = region_of if getattr(region_of, "on", False) else None
-        w0, h0 = lay.size or (0, 0)
-        self.box = box or (0, 0, w0, h0)
+        # the pipe world's box leaves its last column and row out (``_World.inside``)
+        b = lay.box or (0, 0, -1, -1)
+        self.box = box or (b[0], b[1], b[2] + 1, b[3] + 1)
         keep = set()
         for name, job in (jobs if jobs is not None else routemod.jobs(flat, lay, cat)).items():
             if not job.fluid:

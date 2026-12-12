@@ -3,7 +3,7 @@
 `fkcore/steps.py` holds a build's steps as functions (SPEC B7, B8, B16). This page writes down each
 step's inputs and outputs field by field, says which are stable and which are internal, and lists
 the shapes that are awkward to hold as data. It describes the tree as it stands on
-`claude/spec-steps`; where the code falls short of SPEC.md the gap is named.
+`main`; where the code falls short of SPEC.md the gap is named.
 
 Every result has `lines` (the step's report, as `out/<step>.txt` has always had it; a printer's
 input, read back by nothing) and `checks` (the findings: `elaborate.Check(code, where, msg, line)`).
@@ -28,8 +28,9 @@ object is passed through as the toolkit made it and its fields are not promised.
 
 ## The steps
 
-A build is a Python script that calls these in order through a `Build` (`fkcore/script.py`; the
-default one is `fkcore/default_build.py`). "A build as a script" below says what the runner adds.
+These are the data-level steps. A build script calls the steps of `fkcore.build`, which take
+and return step data (a `Draft`) and call these; "A build as a script" below says what they and
+the run context add.
 
 ### read_surface(root, name, *, fresh=False) -> SurfaceRead
 
@@ -61,7 +62,7 @@ default one is `fkcore/default_build.py`). "A build as a script" below says what
 ### report_bom(layouts, flats, cat, *, composed, stock, stock_name) -> Bom
 
 - Out: `need` {prototype: count}, `unmade` [items nothing built in the design makes].
-- Findings: `short-stock`. The live bill (`report_bom --stock live`) reads a game: it is
+- Findings: `short-stock`. The live bill (`fk diff --stock`, `togame.bom_live`) reads a game: it is
   `togame.bom_live`, run by `fk diff` and `fk apply`.
 
 
@@ -83,8 +84,8 @@ default one is `fkcore/default_build.py`). "A build as a script" below says what
 
 ### asks(flat, cat) -> AskTable
 
-One factory's table (SPEC part 5), worked from the netlist alone. As a script step, `asks` (`b.asks()`)
-works it for every factory, keeps it as `ctx.asks` `{factory: AskTable}` and writes it as
+One factory's table (SPEC part 5), worked from the netlist alone. As a script step, `asks(d)`
+works it for every factory, keeps it as `d.tables` `{factory: AskTable}` and writes it as
 `out/asks.txt`. The template scripts do not call it yet, and the router and the judge do not read
 it yet: `route._tap_counts` and `routed.sizing_model` still work their own figures.
 
@@ -183,8 +184,8 @@ connection (a connection is where a net meets a machine, a chest or a module por
 ### judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=None, settings=None, seeds=None) -> Judged
 
 One factory's routes graded against its ask table (SPEC part 6). As a script step, `judge`
-(`b.judge()`, options `--hand`, `--bulk-hand`, `--capped "A,B"`) grades every factory that has a
-layout, keeps `ctx.judged` `{factory: Judged}` and `ctx.verdict`, and writes `out/judge.txt`, whose
+(`judge(d, hand=, bulk_hand=, capped=[...])`) grades every factory that has a
+layout, keeps `d.judged` `{factory: Judged}` and `d.verdict`, and writes `out/judge.txt`, whose
 last line is the build's verdict. The template scripts do not call it yet. `report_rates` and
 `report_checks` are unchanged and still report by their own figures.
 
@@ -232,8 +233,8 @@ How it grades:
   toolkit placed is `unresolved`), or a seed is in the way: a seed piece of another net on a cell
   every path of a pair needs, over free ground where only pinned entities are walls and a route
   may hop 12 cells straight (a cut cell, or the only cell at a connection; nothing short of that
-  proves it). `limited-by-setting` when `capped` names any setting (the step puts `route --hand X`
-  there when the script pins the hand). Otherwise `unresolved`. `capped` is read after the stated
+  proves it). `limited-by-setting` when `capped` names any setting (`build.judge` puts
+  `steps.Cap("route", (X,))` there when the script pins the hand). Otherwise `unresolved`. `capped` is read after the stated
   bounds (J4).
 - Findings: `not-routed`, `leak`, `design-bound`, `limited-by-setting`, `unresolved`, one for each
   net that is not complete. None is in a template's `stop_on`.
@@ -244,7 +245,7 @@ judge's last line counts such connections.
 ### ends(flat, layout, cat) -> Ends
 
 Every end of one laid-out factory (SPEC E1), read on its lane graph. As a script step, `ends`
-(`b.ends()`) reads every factory that has a layout, keeps `ctx.ends` `{factory: Ends}` and writes
+(`ends(d)`) reads every factory that has a layout, keeps `d.ends` `{factory: Ends}` and writes
 `out/ends.txt`. The default build does not call it.
 
 An end (SPEC part 1) is a cell that at least one inserter takes from into a machine and that
@@ -331,7 +332,7 @@ The build's route step is four calls, and the design files are an input read bes
 - `route_factory(flat, lay, records, settings, asks, force, *, cat, factory, previous=None,
   last=None, renames=None, ground=None, store=None, avail=None, on_net=None, on_reach=None,
   echo=None) -> Routed`: a function from data to data. `settings` is a `Settings` (the step's
-  words as read by `routestep.settings`), `asks` the factory's ask table, `force` a
+  options as `routestep.settings` takes them from `build.route`'s keywords), `asks` the factory's ask table, `force` a
   `steps.Force`, `ground` a `Ground` (blocked cells, footprints, terrain), `store` and `avail`
   `read_inputs`'s (the snapshot is the process's for the call and the one before after it).
   It reads no file and writes none. `Routed`: `layout`, `routed` (the `route.Routed`),
@@ -340,25 +341,26 @@ The build's route step is four calls, and the design files are an input read bes
   entries and `current` keys).
 - `write_design(out, factory, routed, store=None)` writes those (the store's into the folder
   `store`).
-- `route_step(build, args)` is the four in order for every laid-out factory, with the
-  footprints read. It passes `on_net` to save each net's file as it lands, so a build stopped
+- `route_step(d, options) -> StepResult` is the four in order for every laid-out factory of the
+  step data `d`, with the footprints read; it returns the layouts, the net settings, the report,
+  the findings and the CLOG findings answered, and changes nothing of `d`. It passes `on_net` to save each net's file as it lands, so a build stopped
   between nets keeps what it routed. A hold or a seed is read once, by `read_design`; one made
   while the route step runs is the next build's.
-- `route --compile MODULE` and `route --try X,Y:X,Y` answer and lay nothing: the build ends
-  with that step (the steps after it say they did not run). `route --compile` writes its store
-  entries as it lays them.
+- `route_compile(d, MODULE)` and `route_try(d, (x, y), (x, y))` (`routestep.route_compile`,
+  `routestep.route_try`) answer and lay nothing: the draft comes back as it was, with the answer
+  as its report. `route_compile` writes its store entries as it lays them.
 - A sealed module whose instance the netlist does not name is not read ahead: the store reads
   its entries when the router asks for them.
 
 ### hands(layouts, flats, cat, *, mode, allow, hand, bulk_hand, downgrade, previous, models, route_hand, buildable, note) -> Laid
 
-- `models`: {factory: rates model} or anything with `get` (the Build passes a lazy one).
+- `models`: {factory: rates model} or anything with `get` (`build.hands` passes a lazy one).
 - Out: `layouts`; `changed` {factory: {entity key: (old prototype, new prototype)}}.
 - Findings: `hands`, `CLOG`. A hand short at the rung it ends on is a `too thin` line of the
   report (a prediction, no finding: SPEC A1). **In a build** the step deletes the earlier build's
   `CLOG` checks before adding these (`_one_inserter`): a later step removing an earlier step's
   findings, which a list of findings as data should not need.
-- Raises `StepError` for a mode or `--allow` name that is none (`check_hands`).
+- Raises `StepError` for a mode or `allow` name that is none (`check_hands`).
 
 ### tier(layouts, flats, cat, *, mode, allow, budgets, hand, bulk_hand, downgrade, every, models, note) -> Laid
 
@@ -368,7 +370,7 @@ As `hands`, for belt tiers. Raises `StepError` for a mode or tier that is none (
 
 - The machines and counts are the source's `beacons=N` / `beacon=MODULE` (`beacons.wants`).
 - Laid from the layout alone (SPEC Q3); the cover's own `beacons/beacon<k>` are laid again.
-- Checks: `beacons-short` (Q10). Raises `StepError` for a `--beacon` that is no beacon.
+- Checks: `beacons-short` (Q10). Raises `StepError` for a `beacon` that is no beacon.
 
 ### cover_robots(layouts, flats, cat, *, mode, roboport, surface, infra, blocked) -> Laid
 
@@ -383,15 +385,15 @@ As `hands`, for belt tiers. Raises `StepError` for a mode or tier that is none (
 - `blocked`: {factory: tiles} or anything with `get`.
 - The report has its summary line and its by-unit line twice, as the build has always written
   them; kept so the golden comparison is exact.
-- Raises `StepError` for a pole kind that is no pole, a bad `--robust`/`--seed`/`--area`, `--seed`
-  without X,Y where the surface has no `power grid` pole, a `--trim` word that is none.
+- Raises `StepError` for a pole kind that is no pole, a bad `robust`/`seed`/`area`, `seed=True`
+  where the surface has no `power grid` pole.
 
 ### floorplan(surface, layouts, flats, cat, *, bridge_power, infra, ground, previous, blocked) -> Floorplan
 
 - Out: `layouts` with circuits laid; `surface_layout` (plots, claims, the pole bridge);
   `composed` (`compose.Surface`, internal); `domains` {power domain: [[x, y]]}.
-- The Build writes `domains` to `out/` (`_write_domains`); the step writes nothing.
-- Raises `StepError` for a `--bridge-power` kind that is no pole.
+- `build.floorplan` writes `domains` to `out/` (`_write_domains`); the step writes nothing.
+- Raises `StepError` for a `bridge_power` kind that is no pole.
 
 ### checks(layouts, flats, cat, *, composed, surface, prior, which, extra) -> Checked
 
@@ -407,193 +409,193 @@ As `hands`, for belt tiers. Raises `StepError` for a mode or tier that is none (
 The one step that writes: each factory's `.fkp` and the surface's into `root`.
 `files` [(path, `factory`|`surface`, count)].
 
-## A build as a script (`fkcore/script.py`)
+## A build as a script (`fkcore/build.py`, SPEC part 10)
 
-`Build` holds the build's named values and runs the steps: a method gathers a step's inputs
-from them, calls the step, keeps the result, writes `out/<step>.txt` and says the summary line.
-It returns the step's result.
+A build script is plain Python. It calls the steps of `fkcore.build` and holds what they
+return (`from fkcore.build import *`; the default is `fkcore/default_build.py`, the kickoff
+template's `nauvis.build.py` is a copy of it):
 
-- **The values**: `root`, `out`, `cat`, `surface`, `ground`, `terrain`, `flats`, `previous`
-  (the committed layouts), `layouts`, `composed`, `surface_layout`, `sized`, `models`,
-  `tables` (the ask tables), `judged`, `verdict`, `ends_found`, `net_settings`, `renames`,
-  `found` [(step, Check)] (`findings` is the Checks alone), `log` (the summary lines), `last`
-  (the last step's result), `taken` (the steps taken from the saved ones), `code`.
-  `force_now()` is the hands: the `Force` given, else `out/force.json`, else 1.
-- **Two ways in, one runner.** `script.run(build, root, ...)` runs a Python build script.
-  `script.run_fkb(path)` reads a `.fkb` (`fkcore/fkb.py`: `parse`, `opts`, `with_options`)
-  into the same calls (`script.calls`) and runs them; `script.to_python(text)` writes them
-  out as a script. Both return `(code, Build)`. A step's body is the method `Build._do_<step>`
-  over `fkcore.steps`.
-- **`script.build(script, *, extra=(), reroute=None, fresh=False, resume=True, cat=None,
-  echo=print, force=None, label=None) -> BuildRun`** is `fk build`: a `.fkb` or a `.py`, under
-  a `background.Watch`. `BuildRun`: `code`, `build`, `error`, `verdict`, `taken`, `findings`,
-  and `lines()`.
-- **Proved by** `python tools/steps_golden.py check` (every case's layouts and verdict against
-  `tests/golden/steps.json`), `check --resume` (the same from the step store) and `paths` (a
-  `.fkb` and its `to_python` script write the same).
-- **A script that wants candidates** calls `fkcore.steps` or `routestep.route_factory` itself
-  on `b.flats` and `b.layouts` and puts its choice back with `b.take(..., own=False)`.
-- **Options** are keywords and become the `.fkb` words (`retry_failed="changed"` is
-  `--retry-failed changed`).
-- **Stock lines** are calls (`b.stock("before_route")`, `b.stock("after_cover")`): a `.fkb` build
-  says them before the first route step and after the last layout step; the reader puts the
-  calls there.
-- **`stop_on`** is the Build's argument (the codes hold from the first step, as in a `.fkb`);
-  `b.stop_on(...)` only reports them. `malformed` is always among them, and the default build
-  names no other (SPEC J6).
-- **The verdict** (SPEC J5): a build whose script has no `judge` step is judged at its end,
-  and the verdict line is the last line a build says. A build that stops before a judge says
-  `verdict: none (the build stopped at STEP, before a judge)`.
-- **No `--from`, no `--to`.** A saved step is how a build resumes; `run_fkb(to=STEP)` ends a
-  build after a step for a test or a tool.
+```python
+d = read_surface(game, "nauvis", unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+d = read_terrain(d, "map")
+d = elaborate(d)
+d = place(d)
+d = route(d, only="stale", hand="any", ug="yellow")
+d = hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+d = judge(d)
+d = cover_power(d, pole="any")
+d = floorplan(d)
+write_layout(d)
+```
 
-### Patches (SPEC B14, B15), since 12-08
+### The step data: `build.Draft`
 
-`b.after(step, fn, target=None, *, module, at, kind, name)` registers a patch: `fn(piece)` runs
-after every run of `step` (one of `script.PATCH_AFTER`: place, route, hands, tier, cover_power,
-cover_robots), on every build, a saved step included.
+Every step of `fkcore.build` takes a `Draft` first (`read_surface` takes the game folder) and
+returns a new one; it never changes the one it was given (SPEC B19, B13). A `Draft` is a frozen
+value; its dict fields are read-only mappings (copy with `dict(...)`).
 
-- **Target** (`script.Target(module, at, kind)`): the module (`main`, `main/belts`), the piece's
+| field | what | stable |
+|---|---|---|
+| `root`, `cat` | the game folder, the catalog | yes |
+| `fresh`, `force`, `avail`, `unread` | read_surface's: nothing of the builds before read; the `Force` given (None: `force_now()` reads `out/force.json`, else hands of 1); what robots can build (`avail.Snapshot` of `out/avail.json`); {family: kind} `any` takes with nothing read | yes |
+| `stops` | the finding codes that stop the build: `malformed`, and what `stop_on` added | yes |
+| `surface`, `previous`, `ground`, `terrain`, `terrain_name` | the surface file, {factory: committed layout}, the terrain, its blocked tiles, its file's name | surface, ground internal |
+| `flats`, `sized` | {factory: netlist}, the size step's `Sizing` | internal objects, stable names |
+| `layouts`, `renames` | {factory: `fkp.Layout`}, {factory: {old path: new path}} | yes |
+| `tables`, `judged`, `verdict`, `ends` | {factory: `AskTable`}, {factory: `Judged`}, `steps.Verdict`, {factory: `Ends`} | yes |
+| `net_settings`, `hand_requested`, `allow_caps`, `tier_allow` | what the judge reads of the route, hands and tier steps (`allow_caps`: {step: `steps.Cap`}) | yes |
+| `surface_layout`, `composed` | the floorplan's | yes, internal |
+| `found` | ((step, Check), ...) of every step so far; `findings` the Checks alone | yes |
+| `own`, `added`, `created`, `source` | the script's findings for the next `checks`; what `add` added and named; {source file: sha1} as the build began | yes |
+| `step`, `got`, `report`, `checks` | the step that made it, its `fkcore.steps` result, its report lines, its findings | yes |
+| `key` | the content key the run context saved it under, or None | internal |
+
+### The steps and their options
+
+Options are Python values. Each step's docstring in `fkcore/build.py` is its reference.
+
+| step | options |
+|---|---|
+| `read_surface(root, name, *, fresh=False, force=None, unread=None, cat=None)` | the first step |
+| `read_terrain(d, name="none", *, reach=False)` | |
+| `run_models(d)`, `elaborate(d, *, sized=True)`, `size(d, *, payback=0.0)` | payback: seconds or `"30min"` |
+| `report_rates(d, *, hand=None, bulk_hand=None)`, `asks(d)`, `ends(d)` | |
+| `place(d, *, overlap=())` | overlap: [(a, b), ...] sealed instance pairs |
+| `route(d, *, only, effort, hand, module, again, ug, group_budget, first, skip, retry_failed, failed, area, store, reuse_lab, pipe, keep, avoid, within, for_nets, cost, settings, hands)` | lists for again, first, skip, for_nets, hands, ug; area (x0, y0, x1, y1); cost {key: price}; store a folder or False; settings the settings language (`"far off, ground weight 2"`) |
+| `route_try(d, a, b)`, `route_compile(d, module, *, hand, cost, settings)` | questions: nothing laid |
+| `hands(d, mode, *, allow, downgrade, hand, bulk_hand)`, `tier(d, mode, *, allow, red, blue, turbo, every, downgrade, hand, bulk_hand)` | allow a list (required but for `tier(d, "yellow")`) |
+| `judge(d, *, hand, bulk_hand, capped=())` | |
+| `cover_beacons(d, *, beacon)`, `cover_robots(d, mode, *, roboport)`, `cover_power(d, *, pole, robust, seed, area, trim, flat, check)` | pole a name, a list or `"any"`; seed (x, y) or True |
+| `floorplan(d, *, bridge_power=None)`, `checks(d, which=DEFAULT_CHECKS, extra=())`, `report_bom(d, *, stock=None)`, `write_layout(d)` | checks writes `out/report_checks.txt`; report_bom refuses `stock="live"` (B2) |
+| `stop_on(d, *codes)`, `seed(d, net, *pieces, factory="")`, `unroute(d, net, factory="")`, `hold(d, net, factory="")`, `stock(d, when)` | the designer's words write net files and run every build |
+| `patch(d, fn, *, after, module, at, kind, target=None, name=None)`, `take(d, *, layouts, flats, name, own)`, `find(d, code, where, msg)`, `add(d, factory, text, name=None)` | the script's own changes |
+| `search(d, factory, **by)`, `say(line)`, `stop(d, msg, code="script-stop")`, `read_force(root)`, `layout_source_changes(game)` | not steps |
+
+Every step also takes `later=True`: a report off the critical path, whose failure is a report
+line and whose findings never stop the build (`report_rates(d, later=True)`).
+
+A misspelt or retired option is the call's `TypeError` (B16); a value a step does not take is a
+`StepError` naming what it takes.
+
+### The run context (`fkcore/buildrun.py`, SPEC B20, B21)
+
+`fk build SCRIPT.py [--fresh] [-- ARGS]` runs the script as `python SCRIPT.py GAME [--fresh]
+ARGS` would (`buildrun.build`, under a `background.Watch`), with a `Run` around it that every
+step call reports to. `buildrun.run(path, root, argv)` does the same without the watch, and
+`buildrun.call(fn, root, *args)` runs a function (a test's steps, a tool's build) the same way.
+Each returns a `BuildRun`: `code` (0 ran, 1 a stop code's finding or `stop`, 2 a `StepError`
+in `error`, 3 a stop request), `verdict`, `log` (the summary lines), `found`, `taken`,
+`value` (what `call`'s function returned), `load(step=None)` (a step's result read back from
+the store), `lines()`.
+
+- **Saving** (B17, U3). Each step's result is pickled into `out/steps/<step>-<key>.rec` with
+  the files it wrote. Its key: the input draft's key (read_surface: the base key, below), the
+  step's name, and its other arguments by content (a layout by its `.fkp` text, a function by
+  its source, a `Draft` by its key). A draft the script made with `dataclasses.replace` has no
+  key, and the steps it feeds run every build; `take` is how a script's own layouts are keyed.
+  The route step's result is keyed by what it laid too (it reads its own net files, which are
+  not in its key), and a saved route is taken only when `out/design` is as it found or left
+  it. `--no-resume` takes nothing. Results with no key are kept too (`_unkeyed`, the last
+  few) for the closing judge and `load`.
+- **The base key** hashes every file under `fkcore/`; every `.fk`, `.surface`, `.json`,
+  `.model.py` under the game folder; every `.fkp` beside the source (not for a fresh build);
+  `out/avail.json`; the learned overlay; the `Force` given (or `out/force.json`); `FK_PACK`,
+  `FK_LEARNED`; fresh or not. A catalog passed in is keyed by the pack.
+- **Progress and stop** (B6). A summary line `[ k] route(only='stale', ...)  <report head>`
+  a step, its report in `out/<step>.txt` (`# route(...)   (step k of SCRIPT)`), a layout step's
+  checkpoint in `out/<step>/`, `out/timings.txt`. A stop request is a `buildrun.StopRequest`
+  taken before a step (`Watch.before`) or on a route progress line (`Watch.echo`). A build that
+  stops marks the reports an earlier build left for the steps it did not reach `not run`.
+- **Patches and findings** (B14, B15, B10): a patch's report is `out/patch.txt`; every step's
+  findings are the run's `found`.
+- **The verdict** (J5). The build's last line is the last judge's verdict line; with no judge
+  called, the last step's result is read back from the store and judged. A build that stops
+  before a judge says `verdict: none (the build stopped at STEP, before a judge)`.
+- **It holds no build data** (B21): names, keys, summary lines and findings. Without a run
+  (the script run with `python`) the steps return the same values and nothing is saved,
+  reported or said.
+- **`until`, `before`** (`run`, `call`): the build ends after that step returns, or before one
+  of those steps; a stage's check and a measure use them (`stage.build_folder`).
+
+### Patches (SPEC B14, B15)
+
+`d = patch(d, fn, after="route", module="main/belts", at=(0, 2), kind="inserter")`, placed in
+the script right after the step it follows.
+
+- **Target** (`build.Target(module, at, kind)`): the module (`main`, `main/belts`), the piece's
   position less the module's origin, and the catalog kind or entity name expected there. The
   target moves with its module.
-- **Piece**: `entity` (a copy of the row), `factory`, `layout`, `origin`, `step`, `result`,
-  `build`; `piece.set(**attrs)` re-sets the piece, `piece.replace(name=...)` puts another entity
-  on its tile; the function may return an `fkp.Entity` to stand there.
-- **A miss** (nothing at the target, another kind, no such module, a step that never ran) is a
-  `patch` finding by the patch's name on every build, in the step's report and the build's
-  findings; the function is not called. `stop_on=("patch",)` stops on it.
-- **The mark**: the row a patch set carries `patch=<name>` in the `.fkp` (`script.PATCH_ATTR`).
-  It is in the row because the committed layout travels and `out/` is scratch. The patch finds
-  its own piece again by the mark whatever kind it now is; another patch does not take it.
-- **Not built (S7):** the router does not read a marked row as a seed of its net. A net routed
-  again is laid anew and the patch sets its piece afterwards, or misses where the new route
-  goes another way. `tests.test_patches.DesignersPieceTest.
-  test_a_net_routed_again_goes_through_the_patched_piece` is the expected failure that says
-  what the route step must do.
-- Patches are a script's; a `.fkb` has no word for one.
+- **Piece**: `entity` (a copy of the row), `factory`, `layout`, `origin`, `draft`;
+  `piece.set(**attrs)`, `piece.replace(name=..., dir=...)`; the function may return an
+  `fkp.Entity` to stand there.
+- **A miss** (nothing at the target, another kind, no such module, or the patch placed after
+  another step than `after` names) is a `patch` finding by the patch's name, every build; the
+  function is not called. `stop_on(d, "patch")` stops on it.
+- **The mark**: the row a patch set carries `patch=<name>` in the `.fkp` (`build.PATCH_ATTR`);
+  the patch finds its piece again by it whatever kind it now is.
+- **Not built (S7):** the router does not read a marked row as a seed of its net
+  (`tests.test_patches.DesignersPieceTest.test_a_net_routed_again_goes_through_the_patched_piece`
+  is the expected failure).
 
-### The designer's words (SPEC S1, S3, S4, S6), since 12-08
+### The designer's words (SPEC S1, S3, S4, S6)
 
-- **`seed`**: these pieces stand and the route step completes the net around them. In the
-  source, at a file's top level: `seed gear "splitter 9,30.5 S", "transport-belt 9,29.5 S"`
-  (a piece as a net file writes its carriers; a net inside an instance by its full name in
-  quotes, `"mall/fe"`). In a script: `b.seed("gear", "splitter 9,30.5 S")`, or the `.fkb` line
-  `seed gear 'splitter 9,30.5 S'`, before `route`. Both write the net's file as `fk seed` does
-  (`design.seed`), unless it has exactly that seed already, so the word on every build routes
-  the net once and the piece stands after.
-- **`unroute`**: discard the route. Source `unroute gear`; script `b.unroute("gear")`; `.fkb`
-  `unroute gear`. The route step lays the net again, on each build the word is there.
-- **`hold`**: `b.hold("gear")` / `.fkb` `hold gear`: the whole current route stands
-  (`status: held`, as `fk hold`). S5 asks for this to be a seed of every piece; a net file
-  seeded with its whole route fails on main's router (`through your seed: no way out of the
-  seed`), so it is still its own status. `tests.test_words.HoldAndSkipTest.
-  test_a_net_seeded_with_its_whole_route_routes` is the expected failure.
-- **Skipping** (S6): `route --skip NET` leaves the net entirely alone.
-- **Source words are applied before each route step** (`routestep.source_words`); a word
-  naming no net, or a piece that does not read, is a `seed` / `unroute` finding of the route
-  step. The script steps are `routestep.designer_step` (`b.seed`, `b.unroute`, `b.hold`); they
-  run on every build (`script.DESIGNER`: never taken from the step store, and the saved chain
-  goes on past them; the route step's key reads the net files they wrote).
-- **Owners** (S1): `design.owners(rec)` -> {carrier key: `toolkit` | `designer`}: the
-  designer's are every carrier of a `held` or `manual` file, a file's `seed` carriers and a
-  piece marked `patch=`. `design.owner_state(rec)` reads a file's status (eight of them) as
-  (owner of the route, state): state is `routed`, `waiting`, `failed` or `skipped`. The net
-  files still write the eight statuses; nothing prints the pair yet.
+- **`seed`**: in the source, `seed gear "splitter 9,30.5 S"` at a file's top level; in a
+  script, `d = seed(d, "gear", "splitter 9,30.5 S")` before `route`. Both write the net's file
+  as `fk seed` does, unless it has that seed already.
+- **`unroute`**: source `unroute gear`; script `d = unroute(d, "gear")`.
+- **`hold`**: `d = hold(d, "gear")`: the whole current route stands (`status: held`). A net
+  file seeded with its whole route still fails on main's router
+  (`tests.test_words.HoldAndSkipTest.test_a_net_seeded_with_its_whole_route_routes`).
+- **Skipping** (S6): `route(d, skip=["NET"])`.
+- Source words are written before each route step (`routestep.source_words`). The script's
+  words run every build (never taken from the store); the route's take-check reads the net
+  files they wrote.
+- **Owners** (S1): `design.owners(rec)` -> {carrier key: `toolkit` | `designer`}.
 
-### Searching step data (SPEC B11), since 12-08
+### Searching step data (SPEC B11)
 
-`steps.search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=None)` -> a
-list in the data's order. `data` is a layout (its entities) or a table (`AskTable`, `Judged`, a
-list of rows). `role`: `driver` | `consumer` (a connection; of entities, with the factory's `flat`) |
-`carrier` (an entity laid for a net). `kind`: an entity's name or catalog kind; a row's `kind`.
-`area`: (x0, y0, x1, y1) on an entity's centre, edges included; rows have no place.
-`b.search(factory, **by)` is the same over the Build's layout. `steps.judge(..., only=)` gives
-the judgement of some nets or units (`unit/...` nets) of a whole layout.
+`steps.search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=None)`; on a
+draft, `build.search(d, factory, **by)`. `steps.judge(..., only=)` judges some nets or units.
 
-### What a script changes is the designer's (SPEC B12), since 12-08
+### What a script changes is the designer's (SPEC B12)
 
-- **The mark is a row field**, the one a patch writes: `patch=<name>` in the `.fkp` row. It is
-  in the row because the committed layout travels and `out/` is scratch, and because a script
-  changes machines, hands and poles too, which no net file holds. `design.owners` reads a marked
-  carrier as the designer's; nothing else carries ownership.
-- **`b.take(layouts=..., name=None, own=True)`** marks every row of a taken layout that is new
-  or differs from the row the steps left (`name` defaults to the script's name). The layouts
-  handed in are not changed. A removed row leaves no mark. `own=False` is for a toolkit step's
-  own result the script only chose between (a candidate of `steps.route`): nothing is marked.
-- **The steps after leave a marked row as it is** (S3): after `hands`, `tier`, `cover_power`
-  and `cover_robots` (`script.GUARDED`) a marked row the step re-set under its key is put back,
-  said in the step's report ("the designer's pieces:") and kept in `b.kept`. The route step is
-  not guarded: a net routed again is laid anew (S7, the router's).
-- **`b.add(factory, text, name=None)`** adds `.fk` lines (instances, nets, asserts, the
-  designer's words) to the end of the factory's source as this build reads it
-  (`snapshot.add`); the file on disk is not touched and the build does not report it as moved.
-  Every step from there on reads it as source. After `elaborate` the factory is elaborated
-  again in the call; the steps already run since are the script's to call again. The netlist
-  says what was added: `Flat.by_script` = `{"insts": {name: by}, "nets": {name: by}}`.
-- Altering an instance or a net that the source already has is still `b.take(flats=...)` on a
-  netlist the script changed (nothing after it is saved); `add` only adds.
+- **`take(d, layouts=..., name=None, own=True)`** marks every row of a taken layout that is new
+  or differs from the draft's `patch=<name>` (default: the script's name); the layouts handed
+  in are not changed. `own=False`: a toolkit step's candidate the script only chose between;
+  nothing is marked.
+- **`add(d, factory, text, name=None)`** adds `.fk` lines to the factory's source as this build
+  reads it (the draft's `added`, laid over the held source for every step after); the file on
+  disk is not touched. After `elaborate` the factory is elaborated again in the call. The
+  netlist says what was added: `Flat.by_script`.
 
-### Saved steps (SPEC B17, `fkcore/stepstore.py`)
+### The judge's caps
 
-A step's result is saved as the step returns, under `out/steps/`, and a later build takes it
-when the key is the same. `fk build` does this by default (`--no-resume` runs every step and
-saves none; `Build(resume=False)` in a script).
-
-- The key is a hash chain: a base key, then each step by name and arguments.
-- The base key hashes: every file under `fkcore/` (code and shipped data); every `.fk`,
-  `.surface`, `.json`, `.model.py` under the game folder; every `.fkp` beside the source (not
-  for a fresh build); `out/avail.json`; the learned overlay; the `Force` given (or
-  `out/force.json`); `FK_PACK`, `FK_LEARNED`, `FK_NEGOTIATE`, `FK_LANE_HUB`, `FK_LANE_LATER`;
-  fresh or not; the `stop_on` set; the compiled store named.
-- **A Flat is not hashed.** It has no canonical text (it holds sets and objects). It is a
-  function of the source files, the catalog and the step arguments, which are hashed.
-- **A Layout is its `.fkp` text**: the committed ones in the base key, and after the route step
-  the chain is keyed by the routed layouts' text.
-- The route step's stores are not in the key: `out/compiled`, and the nets' files under
-  `out/design`. A saved route is taken only when `out/design` is as the route step found it or
-  as it left it; a net file changed since (a hold, a seed, an edit) is a miss, and the route
-  step runs. `out/frames.json` is not watched.
-- A record holds the summary line, every file the step wrote (under `out/`, and `.fkp` files
-  beside the source) and the build's values as the step left them (`script._STATE`, pickled).
-  Taking a record puts the files back.
-- Never saved: `diff`, `apply`, a live `report_bom`, and every step after the first of them; a
-  step that stopped the build. The designer's steps (`seed`, `unroute`, `hold`) run on every
-  build and the chain goes on past them.
-- The steps' own findings (`b.find`) are keyed by their text; a function passed as `extra` has
-  no content to key by, and nothing after it is saved.
-- A build that completes writes its `.fkp` files, which are inputs: the next build's base key
-  differs, it runs in full and writes the same, and the one after that takes every step.
-
-## Steps of a `.fkb` script that are not in `fkcore.steps`
-
-`run_models` and `stop_on` do nothing to the design and are Build methods. `diff`, `apply` and
-the live `report_bom` need a game (B2, B3): they are `togame`'s.
+`steps.Cap(step, allow)`: a setting of the build's own steps that caps the toolkit's effort,
+as the judge's `capped` takes it (`Cap("route", ("inserter",))`, `Cap("hands", (...))`,
+`Cap("tier", ("yellow",))`); its text, in a net's `why`, is `route(hand='inserter')`,
+`hands(allow=['inserter'])`, `tier(allow=['yellow'])`. A `tier` cap counts only on a net one of
+whose lanes is full, a `hands` cap only where a hand is (`steps.ALLOW_CAPS`).
 
 ## The game side (B2, B3)
 
-`diff`, `apply` and `report_bom --stock live` are the game lines (`fkb.game_line`). A build
-reads no game and pastes nothing: it says of each that it is left to `fk diff` / `fk apply`,
-and opens no link. The hands come from the `Force` given, else `out/force.json` (the last
-`fk diff` wrote it), else 1.
+A build reads no game and pastes nothing. The game steps are commands on a written layout:
+`fk diff`, `fk apply`, `fk apply --diff-first` (the diff, the live stock, the paste of what is
+stale; a hand edit holds it unless `--yes`). The hands come from the `Force` given, else
+`out/force.json` (the last `fk diff` wrote it), else 1.
 
 - **A written layout** is the game folder after `write_layout` (each module's `.fkp`, the
   surface's `.fkp`, and `out/layout.json`: the script's name, the terrain file it read, the
-  files written), or a checkpoint folder `out/floorplan` (the same files as the floorplan step
-  left them, not committed).
-- `togame.read(LAYOUT)` makes the design from those files alone: `look.composed` for the surface
-  file and the composed surface, `look.net_items` for each net's items (the modules' source,
-  elaborated), the terrain named in `out/layout.json`. It returns a `togame.Game`: `surface`,
-  `surface_lay`, `composed`, `net_items`, `ground`, `stops`, `found`, `log`, `last_diff`,
-  `last_plan`.
+  files written), or a checkpoint folder `out/floorplan`.
+- `togame.read(LAYOUT)` makes the design from those files alone and returns a `togame.Game`:
+  `surface`, `surface_lay`, `composed`, `net_items`, `ground`, `stops`, `found`, `log`,
+  `last_diff`, `last_plan`.
 - `togame.diff(LAYOUT, stock=, confirm=, yes=, over_foreign=, area=, plot=)`,
-  `togame.apply(LAYOUT, confirm=, over_foreign=, hold=, area=, plot=)` -> (exit code, Game):
-  `last_diff` (the `sense` report), `last_plan` (`paste.Plan`), `found`. The steps are
-  `togame.diff_step`, `togame.bom_live`, `togame.apply_step`; reports go to `out/diff.txt`,
-  `out/report_bom.txt`, `out/apply.txt`.
-- `togame.run("apply", LAYOUT, script=NAME.build.fkb)` runs a script's game lines in its order
-  with its options and its `stop_on` codes.
-- `fk alone`, `fk lab` and `fk stage` builds lend a link and paste as they build:
-  `script.run_fkb(..., link=, game=True)` runs the game lines in place.
+  `togame.apply(LAYOUT, confirm=, over_foreign=, hold=, area=, plot=)`, `togame.checked(...)`
+  -> (exit code, Game). `togame.lines(LAYOUT, [togame.line("apply", scope="all"), ...],
+  stop_on=)` runs game steps in order on one read; the steps are `togame.diff_step(g, **o)`,
+  `togame.bom_live(g)`, `togame.apply_step(g, **o)`.
+- `fk alone`, `fk lab`: the workspace's `<surface>.build.py` is run, then `alone.GAME` (the
+  paste, then the diff) with `togame.lines` on the link they hold.
 
 ## Pictures (SPEC section 14)
 
@@ -631,9 +633,9 @@ written layout `togame.read` reads, with the terrain its build read).
 `out/build.json` (`state` starting, running or done; `pid`, `label`, `began`, `step`, `at`,
 `net`, `steps`, `nets`, `exit`, `ended`, `error`), `out/build.stop` (a stop request).
 `fkcore.background.Watch` writes them; a build is given one as `watch` and its `echo` as the
-build's echo. A stop is a `script.StopRequest` (a `BaseException`) raised from `Watch.before`
-(between steps) or from `Watch.echo` on a route progress line (between nets), and the build
-returns `script.STOPPED` (3). `fk build` runs in the foreground; `--background` starts it as
+build's echo. A stop is a `buildrun.StopRequest` (a `BaseException`) raised from
+`Watch.before` (between steps) or from `Watch.echo` on a route progress line (between nets),
+and the build returns `buildrun.STOPPED` (3). `fk build` runs in the foreground; `--background` starts it as
 its own process.
 
 ## Commands are functions (B7)
@@ -642,9 +644,8 @@ Each returns data and has `lines()` (or returns lines) for the command line to p
 
 | command | function | returns |
 |---|---|---|
-| `fk build` | `script.build` | `BuildRun` |
-| `fk to-python` | `script.write_python` | the path written |
-| `fk diff`, `fk apply` | `togame.diff`, `togame.apply`; with `--script`, `togame.run` | (code, `Game`) |
+| `fk build` | `buildrun.build` | `BuildRun` |
+| `fk diff`, `fk apply` | `togame.diff`, `togame.apply`, `togame.checked` (`togame.run`) | (code, `Game`) |
 | `fk status` | `design.status` | `Status` |
 | `fk hold`, `fk unhold`, `fk unroute` | `design.hold`, `design.unhold`, `design.unroute` | `Marked` |
 | `fk seed` | `design.seed_net` | `Marked` |
@@ -662,14 +663,14 @@ command line prints it and exits 2.
 ## Where a step still raises or exits on a design problem (against B16)
 
 - `routestep._source_keep_out`: a `keep-out` that reads a live atom, or whose expression
-  fails, raises `StepError`. So do `route --avoid/--within` and a net's own `avoid`/`within`
+  fails, raises `StepError`. So do `route(avoid=, within=)` and a net's own `avoid`/`within`
   footprint (`routestep._net_footprints`: a live atom, an expression error, an empty
   footprint). These are statements in the design's source, so they are design problems.
-- `cover power --seed` without X,Y on a surface with no `power grid` pole.
+- `cover_power(seed=True)` on a surface with no `power grid` pole.
 - `elaborate`: not raised, but the build stops on `malformed` and the result has only the one
   finding.
-- Everything else that raises `StepError` is a misuse of the call (an option that is none) or
-  script syntax (`fkb.FkbError` is `StepError`).
+- Everything else that raises `StepError` is a misuse of the call (a value an option does not
+  take); an option that is none is the call's `TypeError`.
 
 ## Awkward shapes
 
@@ -678,7 +679,7 @@ command line prints it and exits 2.
 - `Flat` has no equality and carries working state as private attributes hung on it: `_sizing` (the sizing
   model's cache), `_layout`, `_sizes`, `_kinds`, `_tiers`, `_lanes`, `_auto_n` and more (`elaborate.py:640`). Two elaborations of one source are compared by their fields, not `==`.
 - `Routed`, `connect.Report`, `compose.Surface`, `size.Sizing` are plain objects with no equality.
-- The Build hands `models` and `blocked` as lazy dict-likes; an empty one is falsy, so the steps
+- `fkcore.build` hands `models` and `blocked` as lazy dict-likes; an empty one is falsy, so the steps
   test `is None`.
 - `Laid.layouts` holds every factory's layout, changed or not; a caller cannot tell from the
   dict alone which ones the step touched (`changed` says so for hands and tier only).
@@ -714,10 +715,11 @@ The same arguments give another result under another environment (U2).
 An inserter's hand, a bulk inserter's hand and how high a belt stacks change the route and whether
 an ask can be met. As step data they are one value, `steps.Force`.
 
-- `Build(force=steps.Force(...))` is the input: the route, hands, tier, rates and judge steps
-  use it and no file is read (a test holds it with a contradicting `out/force.json` present).
-- With no force given (`fk build`, `script.run_fkb`) `Build.force_now()` reads
-  `out/force.json`, else the hands are 1. A step's `--hand`/`--bulk-hand` words go over it.
+- `read_surface(..., force=steps.Force(...))` is the input: the route, hands, tier, rates and
+  judge steps use it and no file is read (a test holds it with a contradicting `out/force.json`
+  present).
+- With no force given `Draft.force_now()` reads `out/force.json`, else the hands are 1. A
+  step's `hand=`/`bulk_hand=` go over it.
   No build reads a game for them.
 - Where it is not yet a `Force` all the way: `steps.hands` and `steps.tier` take `hand` and
   `bulk_hand` as two keywords and `steps.route` takes `hand_size=(hand, bulk)`.

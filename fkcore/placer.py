@@ -187,7 +187,7 @@ def shape(frag, cat, rot) -> _Shape:
     """The fragment turned ``rot`` quarter turns about its origin cell, which stays put (SPEC
     G9): its cells relative to that origin."""
     t = Transform(0, 0, rot)
-    frame = t.box((0, 0, frag.size[0] - 1, frag.size[1] - 1))
+    frame = t.box(tuple(frag.box))
     ents, bodies, areas = set(), [], []
     for fe in frag.entities:
         cell, d = place_piece(cat, fe.name, fe.cell, fe.d, t)
@@ -335,7 +335,7 @@ def cover(make, lo, hi, cat, ore, blocked, taken, box, other=None):
     xs, ys = [t[0] for t in ore], [t[1] for t in ore]
     long_, short = sorted((max(xs) - min(xs) + 1, max(ys) - min(ys) + 1), reverse=True)
     while hi >= lo:
-        w, h = make(hi).size
+        w, h = cells.box_size(make(hi).box)
         if max(w, h) <= long_ and min(w, h) <= short:
             break
         hi -= 1

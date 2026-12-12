@@ -13,12 +13,12 @@ import unittest
 
 from fkcore import apply as applymod
 from fkcore import compose, fkp, robots
-from fkcore import script as scriptmod, togame as togamemod
+from fkcore import buildrun, togame as togamemod
 from fkcore.catalog import Catalog
 from fkcore.sense import Verdict
 
 CAT = Catalog.load()
-WIDE = ("fkp 2 factory t\nsize 300x20\ninst m Literal origin 0,0 rot 0 sig -\n"
+WIDE = ("fkp 2 factory t\nbox 0,0 299,19\ninst m Literal origin 0,0 rot 0 sig -\n"
         "e m/c0 passive-provider-chest 250,10\n")
 
 
@@ -80,7 +80,7 @@ class ReportBomReachTest(unittest.TestCase):
         self.assertEqual(check.code, "REACH")
         self.assertIn("1 of the 2 ghosts the paste lays", check.msg)
         self.assertIn("world/c0", lines[1])
-        self.assertTrue(scriptmod._stopping(types.SimpleNamespace(stops={"reach"}), [check]))
+        self.assertTrue(buildrun._stopping({"reach"}, [check]))
 
     def test_nothing_read_nothing_said(self):
         vs = [Verdict("not-placed", "wooden-chest", 600, 0, "k")]
@@ -90,8 +90,8 @@ class ReportBomReachTest(unittest.TestCase):
 
 
 def _design(text):
-    return compose.compose(fkp.loads("fkp 2 surface lab\nplot sa origin 0,0 rot 0 size 40x20\n"),
-                           {"sa": fkp.loads("fkp 2 factory sa\nsize 40x20\n"
+    return compose.compose(fkp.loads("fkp 2 surface lab\nplot sa origin 0,0 rot 0 box 0,0 39,19\n"),
+                           {"sa": fkp.loads("fkp 2 factory sa\nbox 0,0 39,19\n"
                                             "cover robots robots roboport=roboport\n" + text)},
                            CAT)
 

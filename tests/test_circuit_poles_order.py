@@ -13,7 +13,7 @@ import os
 import unittest
 
 from fkcore import circuits, expand, fkp, hull, route, steps
-from fkcore import script as scriptmod
+from fkcore import buildrun
 from fkcore.frame import Frame
 
 from tests.test_circuits import CAT, flat_of
@@ -79,7 +79,7 @@ class PortPoleIsDeterministic(unittest.TestCase):
         flat, lay = routed(src(**LONG))
         res = hull.resolver(flat)
         got = []
-        for built in ({"g": Frame.from_size(10, 4)}, {"g": Frame.from_size(10, 6)}, {}, None):
+        for built in ({"g": Frame.from_box(0, 0, 9, 3)}, {"g": Frame.from_box(0, 0, 9, 5)}, {}, None):
             res.built = built
             out, _lines, cks = circuits.lay(flat, lay, CAT)
             self.assertEqual(cks, [])
@@ -132,14 +132,14 @@ class FailedSeedIsSaid(test_words.Case):
     keep), and every later build says the seed is not in it and tries it again; never "its seed
     stands" over the old route (exp10, fe_start/gears|fe_start/plates)."""
 
-    def build(self, d, runner=scriptmod.run_fkb):
-        """Built to its written layout: the committed .fkp holds what stood (the route step
-        pins it on the next build). Every build runs its steps again (``resume=False``): a
-        build that resumes repeats the last one's report and tries nothing again (SPEC B17)."""
-        code, _ctx = runner(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
-                            echo=lambda _line: None, to="write_layout", game=False,
-                            resume=False)
-        self.assertEqual(code, 0)
+    def build(self, d):
+        """Built to its written layout (the game's own script, ``games/redgreen``): the
+        committed .fkp holds what stood (the route step pins it on the next build). Every build
+        runs its steps again (``resume=False``): a build that resumes repeats the last one's
+        report and tries nothing again (SPEC B17)."""
+        got = buildrun.run(os.path.join(test_words.GAME, "nauvis.build.py"), d,
+                           echo=lambda _line: None, until="write_layout", resume=False)
+        self.assertEqual(got.code, 0, got.error)
         with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
             return fh.read()
 

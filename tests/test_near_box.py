@@ -42,7 +42,7 @@ class NearBoxTest(unittest.TestCase):
     def test_a_short_net_far_away_is_laid_near_its_ends(self):
         lay, r = routed(cell(0, 0, 0) + cell(1, 200, 160))
         self.assertEqual(r.failed, {})
-        self.assertGreater(lay.size[0], 200)
+        self.assertGreaterEqual(lay.box[2], 200)
         for k, e in r.layout.entities.items():
             if k.startswith(("~in1/", "~out1/")):
                 self.assertTrue(185 <= e.x < 235 and 145 <= e.y < 180, (k, e.x, e.y))

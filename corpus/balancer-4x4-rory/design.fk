@@ -4,7 +4,7 @@
 #
 # Asks (asks.json; a port takes no rate= in .fk today, SPEC A5): every input one full yellow
 # belt, 15/s; every output 15/s (a balanced 4-to-4 with all four inputs full puts 60/4 on each).
-module Rory4 size 4x17 {
+module Rory4 box (0,0) (3,16) {
   port i0 : in iron-plate | iron-plate @(0, 16, s) rate=15/s
   port i1 : in iron-plate | iron-plate @(1, 16, s) rate=15/s
   port i2 : in iron-plate | iron-plate @(2, 16, s) rate=15/s

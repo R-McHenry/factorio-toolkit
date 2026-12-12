@@ -18,14 +18,26 @@ import tempfile
 import unittest
 from collections import namedtuple
 
-from fkcore import fkp
-from fkcore import script as scriptmod
+from fkcore import buildrun, fkp
+from fkcore.build import (checks, elaborate, floorplan, place, read_surface, read_terrain, route,
+                          write_layout)
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
-SCRIPT = ("unread hand=fast-inserter pole=medium-electric-pole\n"
-          "read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
-          "route --only stale --ug yellow\nfloorplan\nreport_checks\nwrite_layout\n")
+
+
+def steps_(game):
+    d = read_surface(game, "nauvis", cat=CAT,
+                     unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = read_terrain(d, "none")
+    d = elaborate(d)
+    d = place(d)
+    d = route(d, only="stale", ug="yellow")
+    d = floorplan(d)
+    d = checks(d)
+    return write_layout(d)
+
+
 A = ("a = Chest<requester, item=iron-plate, rate=2/s> @(2, 10)\n"
      "b = Assembler<recipe=iron-gear-wheel> @(35, 11)\n")
 C = "c = Assembler<recipe=iron-gear-wheel> @(23, 3)\n"
@@ -41,8 +53,7 @@ class _Builds(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fklanegrow-")
         self.addCleanup(shutil.rmtree, self.dir, True)
-        self.write("nauvis.surface", "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 44x26\n")
-        self.write("nauvis.build.fkb", SCRIPT)
+        self.write("nauvis.surface", "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box 0,0 43,25\n")
 
     def write(self, name, text):
         with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -50,9 +61,8 @@ class _Builds(unittest.TestCase):
 
     def build(self, src):
         self.write("t.fk", src)
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log[-2:])
+        got = buildrun.call(steps_, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0, got.log[-2:])
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))
         live = [Row(*e.row(lay.node)) for e in lay.entities.values()
                 if (e.owner == "~fe" or e.owner.startswith("~fe/")) and not e.attrs.get("dnp")]

@@ -1,12 +1,12 @@
-# world.fk: your base, one plot: 2000x2000 tiles (nauvis.fk places it; 2000,2000 here is the map
-# corner at 999,999, so a map tile x,y is this file's x+1000, y+1000).
+# world.fk: your base, one plot: 2000x2000 tiles, map -1000,-1000 to 999,999 (nauvis.fk places it
+# at map 0,0, so a tile x,y here is the map's x,y).
 #
 # Sea Block: the world is sea. Water is ground that costs landfill: a build lays it under whatever
 # stands on water (the plan's SHORT counts it). The starter kit the kickoff puts down (kit.fk)
 # stands on its own landfill inside this plot, as the world's own furniture: the design declares
 # it, so it is yours to build around, extend or take up. Everything else you add here is your base.
 #
-# Build each factory as a sealed module: `module NAME size WxH { ... }` with `port` lines on its
+# Build each factory as a sealed module: `module NAME box (x0,y0) (x1,y1) { ... }` with `port` lines on its
 # edges. Its own belts stay inside its frame; the belts between factories are nets written here,
 # from one factory's port to the next one's. A change inside one factory never moves another.
 #   docs\LANGUAGE.md "Modules with ports"   the module, its ports, its contract
@@ -18,4 +18,4 @@
 #   import Smelting from "smelting.fk"
 import Kit from "kit.fk"
 
-kit   = Kit @(1000, 1000)      # the kit: chests, roboport, panels, accumulators, poles at map 0,0
+kit   = Kit @(0, 0)          # the kit: chests, roboport, panels, accumulators, poles

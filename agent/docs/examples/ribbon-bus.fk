@@ -16,7 +16,7 @@ net each plates: cols[*].pl -> box
 
 # Four provider chests in a row, each with its belt in at the top; the row under the chests is for
 # the poles of their inserters.
-module Boxes size 4x5 {
+module Boxes box (0,0) (3,4) {
   port i0 : in iron-plate @(0, 0, n)
   port i1 : in iron-plate @(1, 0, n)
   port i2 : in iron-plate @(2, 0, n)

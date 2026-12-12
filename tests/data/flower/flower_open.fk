@@ -10,7 +10,7 @@ import RiverMeadow from "river_meadow.fk"
 import RiverRidge from "river_ridge.fk"
 import Core from "core.fk"
 
-module FlowerOpen size 900x1024 {
+module FlowerOpen box (0,0) (899,1023) {
   port circuit_cu_ore1 : in copper-ore | copper-ore @n
   port circuit_fe_ore1 : in iron-ore | iron-ore @n
   port circuit_cu_ore2 : in copper-ore | copper-ore @n

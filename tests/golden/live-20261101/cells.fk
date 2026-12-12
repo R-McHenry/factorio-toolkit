@@ -14,7 +14,7 @@
 # One electric furnace beside two belts: the ore runs up through every cell on the west belt, the
 # plates come back down the east one. No coal. One side, so the plates ride one lane: about 12 of
 # these fill it (7.5/s on yellow).
-module FurnaceCell size 7x3 {
+module FurnaceCell box (0,0) (6,2) {
   port ore_in  : in  iron-ore   @(0, 2, s)
   port ore_out : out iron-ore   @(0, 0, n)
   port pl_in   : in  iron-plate @(6, 0, n)
@@ -27,7 +27,7 @@ module FurnaceCell size 7x3 {
 
 # Two electric furnaces facing each other across the plate belt, an ore belt outside each: the
 # plates ride both lanes, so 24 of these furnaces (12 cells) fill one yellow belt at 15/s.
-module FurnacePair size 13x3 {
+module FurnacePair box (0,0) (12,2) {
   port oa_in  : in  iron-ore   @(0, 2, s)
   port oa_out : out iron-ore   @(0, 0, n)
   port pl_in  : in  iron-plate @(6, 0, n)
@@ -45,7 +45,7 @@ module FurnacePair size 13x3 {
 # One stone furnace: ore and coal on the two lanes of one belt (ore left, coal right), one inserter
 # takes both. The plates go back on the other belt. Feed it `net ore_ ... -> col.f_in` and
 # `net fuel ... -> col.f_in` with `lanes ore_ | fuel`.
-module StoneFurnaceCell size 6x2 {
+module StoneFurnaceCell box (0,0) (5,1) {
   port f_in   : in  iron-ore | coal @(0, 1, s)
   port f_out  : out iron-ore | coal @(0, 0, n)
   port pl_in  : in  iron-plate @(5, 0, n)
@@ -64,7 +64,7 @@ module StoneFurnaceCell size 6x2 {
 # col.pe_out -> ...`); several lines on one `lanes ore_ | fuel` pair make a bigger smelter, and
 # the router puts their plates on both lanes when they need it. It replaces the SmelterArray row:
 # on the lab, 12 cells made 450 plates/min to the stack's 445.
-module SmelterPair size 11x2 {
+module SmelterPair box (0,0) (10,1) {
   port pw_in  : in  iron-plate      @(0, 0, n)
   port pw_out : out iron-plate      @(0, 1, s)
   port f_in   : in  iron-ore | coal @(5, 1, s)
@@ -88,7 +88,7 @@ module SmelterPair size 11x2 {
 # each outer belt, reached by a long-handed inserter over the circuits belt beside it, which takes
 # the circuits back down. Two cells are eight circuit assemblers: 480 circuits/min on the lab, to
 # the CircuitStack row's 450.
-module CircuitCell size 23x9 {
+module CircuitCell box (0,0) (22,8) {
   port wi_in  : in  iron-plate         @(0, 8, s)
   port wi_out : out iron-plate         @(0, 0, n)
   port wo_in  : in  electronic-circuit @(1, 0, n)
@@ -125,7 +125,7 @@ module CircuitCell size 23x9 {
 
 # One assembler: plates up the west belt, gears back down the east one. Change the recipe and the
 # items of its ports for anything with one ingredient.
-module GearCell size 7x3 {
+module GearCell box (0,0) (6,2) {
   port in_in   : in  iron-plate      @(0, 2, s)
   port in_out  : out iron-plate      @(0, 0, n)
   port out_in  : in  iron-gear-wheel @(6, 0, n)
@@ -137,7 +137,7 @@ module GearCell size 7x3 {
 }
 
 # One lab: red and green packs on the two lanes of one belt, which runs on to the next lab.
-module LabCell size 5x3 {
+module LabCell box (0,0) (4,2) {
   port p_in  : in  automation-science-pack | logistic-science-pack @(0, 2, s)
   port p_out : out automation-science-pack | logistic-science-pack @(0, 0, n)
   stack p_in -> p_out
@@ -152,7 +152,7 @@ module LabCell size 5x3 {
 # middle belt, and the packs go back down the east belt (a long-handed inserter over the sulfur
 # belt). 2 packs per 24 s (asm2 0.75: 3.75/min a cell); a cell eats 3.75 engines + 5.6 adv
 # circuits + 1.9 sulfur a minute, so a yellow lane of each feeds far more cells than we'll lay.
-module ChemCell size 8x3 {
+module ChemCell box (0,0) (7,2) {
   port ea_in  : in  engine-unit | advanced-circuit @(0, 2, s)
   port ea_out : out engine-unit | advanced-circuit @(0, 0, n)
   port su_in  : in  sulfur                         @(6, 2, s)
@@ -171,7 +171,7 @@ module ChemCell size 8x3 {
 # Engines (~2555k, feeds the BLUE LINE): one assembling-machine-2 on engine-unit (1 steel + 1 gear
 # + 2 pipe per 10 s, asm2: 4.5/min a cell). Steel and gears up the west belt on its two lanes,
 # pipes up the middle belt, engines back down the east belt. 7 cells feed 8 ChemCells.
-module EngineCell size 8x3 {
+module EngineCell box (0,0) (7,2) {
   port sg_in  : in  steel-plate | iron-gear-wheel @(0, 2, s)
   port sg_out : out steel-plate | iron-gear-wheel @(0, 0, n)
   port pi_in  : in  pipe                          @(6, 2, s)
@@ -191,7 +191,7 @@ module EngineCell size 8x3 {
 # (2 green + 2 plastic + 4 cable per 6 s, asm2: 7.5/min a cell). Green circuits and plastic up the
 # west belt on its two lanes, cable up the middle belt, advanced circuits back down the east belt.
 # 6 cells (45/min) feed 8 ChemCells; one asm2 on cable (180/min) feeds 6 cells.
-module AdvCircuitCell size 8x3 {
+module AdvCircuitCell box (0,0) (7,2) {
   port gp_in  : in  electronic-circuit | plastic-bar @(0, 2, s)
   port gp_out : out electronic-circuit | plastic-bar @(0, 0, n)
   port cb_in  : in  copper-cable                     @(6, 2, s)
@@ -211,7 +211,7 @@ module AdvCircuitCell size 8x3 {
 # line whose inputs come off other stacks' ports (a module port can't drive half of a `lanes`
 # pair: FRICTION ~2585k). West belts x0, x1 (a long-handed and a fast inserter at x2), the machine
 # at x3..5, the middle input at x7 and the product at x8 (fast and long-handed at x6).
-module ChemCell2 size 9x3 {
+module ChemCell2 box (0,0) (8,2) {
   port e_in   : in  engine-unit            @(0, 2, s)
   port e_out  : out engine-unit            @(0, 0, n)
   port a_in   : in  advanced-circuit       @(1, 2, s)
@@ -228,7 +228,7 @@ module ChemCell2 size 9x3 {
   net p: bp_in, b -> bp_out
 }
 
-module AdvCircuitCell2 size 9x3 {
+module AdvCircuitCell2 box (0,0) (8,2) {
   port g_in   : in  electronic-circuit     @(0, 2, s)
   port g_out  : out electronic-circuit     @(0, 0, n)
   port p_in   : in  plastic-bar            @(1, 2, s)
@@ -246,7 +246,7 @@ module AdvCircuitCell2 size 9x3 {
 }
 
 # CopperPair (~2860k, the real base's copper at map x522..556, y-164..-124): FurnacePair on copper.
-module CopperPair size 13x3 {
+module CopperPair box (0,0) (12,2) {
   port oa_in  : in  copper-ore   @(0, 2, s)
   port oa_out : out copper-ore   @(0, 0, n)
   port pl_in  : in  copper-plate @(6, 0, n)
@@ -265,7 +265,7 @@ module CopperPair size 13x3 {
 # One belt per input (a module port can't drive half of a lanes pair: FRICTION).
 # Red science: one asm2 (1 copper + 1 gear per 5 s; asm2 0.75: 9/min a cell). Gears up the west
 # belt, copper up the next, packs back down the east one.
-module RedCell2 size 9x3 {
+module RedCell2 box (0,0) (8,2) {
   port g_in  : in  iron-gear-wheel         @(0, 2, s)
   port g_out : out iron-gear-wheel         @(0, 0, n)
   port c_in  : in  copper-plate            @(1, 2, s)
@@ -281,7 +281,7 @@ module RedCell2 size 9x3 {
 
 # Green science: its own inserter and belt makers hand straight to the pack maker (1 inserter +
 # 1 belt per 6 s; asm2: 7.5/min a cell). Iron, gears and green circuits up three west belts.
-module GreenCell size 13x6 {
+module GreenCell box (0,0) (12,5) {
   port fe_in  : in  iron-plate            @(0, 5, s)
   port fe_out : out iron-plate            @(0, 0, n)
   port g_in   : in  iron-gear-wheel       @(1, 5, s)
@@ -303,7 +303,7 @@ module GreenCell size 13x6 {
 }
 
 # One lab on three pack belts (red, green, blue), each running on to the next lab.
-module LabCell3 size 7x3 {
+module LabCell3 box (0,0) (6,2) {
   port r_in  : in  automation-science-pack @(0, 2, s)
   port r_out : out automation-science-pack @(0, 0, n)
   port g_in  : in  logistic-science-pack   @(1, 2, s)

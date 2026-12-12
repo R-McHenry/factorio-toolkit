@@ -6,8 +6,8 @@
 
 SPEC B4: the plan is also a staged build. ``staged(plan)`` builds every planned stage in
 its folder, in order, and returns the ordered series of stage layouts (``StageLayout``); ``fk
-stage build`` says them. Each build is a script (``fkcore.script``, the stage's ``.fkb`` read
-into calls) that reads no game.
+stage build`` says them. Each build is the stage's build script (``<surface>.build.py``, run
+by ``fkcore.buildrun``), which reads no game.
 
 Rory (2026-10-21/22, assessment-20261021/PLAN-AHEAD.md): the lead player should not stay in the
 present the way workers do. Rather than wait for a worker or a process to finish, it designs and
@@ -20,7 +20,7 @@ becomes a line of states, S0 (what is built) -> S1 -> ... -> Sn (planned), and g
 - ``plan`` is the future: one commit per stage on top of main, its message the stage's spec (the
   goal, what it needs first, the rates it should reach, the test that says it's done) and a
   ``Stage: N`` trailer, so a stage keeps its number however the plan changes. A stage holds source
-  only (.fk, .surface, .fkb): its layout is computed when it is checked, and only a built stage's
+  only (.fk, .surface, .build.py): its layout is computed when it is checked, and only a built stage's
   layout lands in main.
 - Rewriting the plan is fine, since nothing in it is built; each rewrite first tags the old plan
   ``plan/rev-N``. A replay onto a new main is a three-way merge per stage (``git merge-tree``):
@@ -66,7 +66,7 @@ __all__ = ["Plan", "Stage", "StageError", "StageLayout", "main", "measure_flats"
            "build_folder", "staged", "cut", "Cut", "settings_of", "piece_nets"]
 
 #: what a stage holds: the plan is source only (PLAN-AHEAD.md)
-SOURCE = (".fk", ".surface", ".fkb")
+SOURCE = (".fk", ".surface", ".build.py")
 #: the base-size measure: plates per minute, iron plus copper
 PLATES = ("iron-plate", "copper-plate")
 #: the plan reaches a base this many times the built one (Rory, decision 4)
@@ -688,36 +688,43 @@ def measure_flats(flats):
 
 
 def _script(folder):
-    found = sorted(f for f in os.listdir(folder) if f.endswith(".build.fkb"))
+    found = sorted(f for f in os.listdir(folder) if f.endswith(".build.py"))
     if not found:
-        raise StageError(f"no <surface>.build.fkb in {folder}")
+        raise StageError(f"no <surface>.build.py in {folder}")
     return os.path.join(folder, found[0])
 
 
-def build_folder(folder, cat, to=None):
-    """One silent build of a game codebase in ``folder`` (a stage's folder), up to the step
-    ``to``: its ``.fkb`` read into calls and run as a script (``fkcore.script``), with no game
-    (the game lines say they are left out, and no link is opened). -> (exit code, the ``Build``)."""
-    from . import script as scriptmod
+class Built:
+    """What a stage's silent build left: the step data of the last step it ran (``flats``,
+    ``layouts``, ``surface``, ``surface_lay``, ``composed``, ``found``: none before a step
+    returned) and ``log``, every step's summary line."""
+
+    def __init__(self, ran):
+        d = ran.load()
+        self.log = list(ran.log)
+        self.flats = dict(d.flats) if d is not None else {}
+        self.layouts = dict(d.layouts) if d is not None else {}
+        self.surface = d.surface if d is not None else None
+        self.surface_lay = d.surface_layout if d is not None else None
+        self.composed = d.composed if d is not None else None
+        self.found = list(d.found) if d is not None else list(ran.found)
+
+
+#: where a stage's check ends: after the checks, or before a layout is written
+DESIGN_END = ("report_checks", ("write_layout",))
+
+
+def build_folder(folder, cat, until=DESIGN_END):
+    """One silent build of a game codebase in ``folder`` (a stage's folder): its build script
+    run (``buildrun.run``) with no game link, ending after the step ``until[0]`` or before any
+    of ``until[1]``. -> (exit code, ``Built``)."""
+    from . import buildrun
     with _no_link():
-        return scriptmod.run_fkb(_script(folder), cat, echo=lambda _line: None, game=False,
-                                 to=to)
-
-
-def _design_end(folder):
-    """The last step a stage's check runs, as ``--to`` names it: ``report_checks``, else the
-    step before the first that reads a game or writes the layout."""
-    from . import fkb
-    script = _script(folder)
-    with open(script, encoding="utf-8") as fh:
-        names = [ln.cmd for ln in fkb.parse(fh.read(), script)]
-    game_steps = [i for i, n in enumerate(names) if n in ("diff", "apply", "write_layout")]
-    last = names.index("report_checks") if "report_checks" in names else \
-        (game_steps[0] - 1 if game_steps else len(names) - 1)
-    if last < 0:
-        raise StageError(f"{os.path.basename(script)} has no design step before the game's")
-    return names[last] + (f":{names[:last + 1].count(names[last])}"
-                          if names.count(names[last]) > 1 else "")
+        ran = buildrun.run(_script(folder), folder, echo=lambda _line: None, until=until[0],
+                           before=until[1])
+    if ran.error:
+        raise StageError(ran.error)
+    return ran.code, Built(ran)
 
 
 @dataclass
@@ -747,7 +754,7 @@ def staged(p, only=None, out=None):
     plan's order. -> [StageLayout], the first stage first. ``only``: stage numbers, to build
     those alone (still in the plan's order). ``out``: a callable told each folder's notes.
 
-    Each stage is the build ``fk stage check N`` runs (``build_folder`` up to ``_design_end``):
+    Each stage is the build ``fk stage check N`` runs (``build_folder`` up to ``DESIGN_END``):
     the stage's source as the plan has it, with any unsaved edits in its folder, routed on what
     its folder holds. Nothing is pasted and no game is read; the player applies each stage in
     turn (``fk stage next --apply``, then ``fk build``)."""
@@ -763,7 +770,7 @@ def staged(p, only=None, out=None):
         path = p.folder(st.n)
         one = StageLayout(st.n, st.title, path)
         try:
-            one.code, ctx = build_folder(path, p.cat(), _design_end(path))
+            one.code, ctx = build_folder(path, p.cat())
         except Exception as exc:          # noqa: BLE001 - one stage's failure is that stage's
             one.code, one.error = 2, f"{type(exc).__name__}: {exc}"
             got.append(one)
@@ -799,16 +806,12 @@ def cmd_build(p, a, out):
 
 
 def measure_folder(folder, cat):
-    """measure_flats of a game codebase's source: its build script's source steps, up to size."""
-    from . import fkb
+    """measure_flats of a game codebase's source: its build script run up to its size step (or
+    up to place, when it sizes nothing)."""
     from . import surface as surfacemod
     try:
-        script = _script(folder)
-        with open(script, encoding="utf-8") as fh:
-            names = [ln.cmd for ln in fkb.parse(fh.read(), script)]
-        to = "size" if "size" in names else "elaborate"
-        _code, ctx = build_folder(folder, cat, to)
-    except (StageError, fkb.FkbError, surfacemod.SurfaceError, OSError, ValueError) as exc:
+        _code, ctx = build_folder(folder, cat, ("size", ("place",)))
+    except (StageError, surfacemod.SurfaceError, OSError, ValueError) as exc:
         return {"plates": 0.0, "spm": {}, "made": {}, "errors": [str(exc)]}
     except Exception as exc:              # noqa: BLE001 - a measure is a report, never a crash
         return {"plates": 0.0, "spm": {}, "made": {}, "errors": [f"{type(exc).__name__}: {exc}"]}
@@ -1034,7 +1037,7 @@ def cmd_edit(p, a, out):
     others = [f for f in p.changed(tree, p.tree_of(path), source=False)
               if not f.endswith(SOURCE) and not f.endswith(".fkp")] if os.path.isdir(path) else []
     if others:
-        out(f"  not taken (the plan holds .fk, .surface and .fkb files and the files Literals "
+        out(f"  not taken (the plan holds .fk, .surface and .build.py files and the files Literals "
             f"read only): {', '.join(others)}")
     marked = p.markers([Stage(st.n, new, tree, st.parent, title)]).get(st.n)
     if marked:
@@ -1295,10 +1298,10 @@ def cmd_check(p, a, out):
     if os.path.exists(force):
         os.makedirs(os.path.join(path, OUT), exist_ok=True)
         shutil.copy(force, os.path.join(path, OUT, "force.json"))
-    to = _design_end(path)
+    to = DESIGN_END[0]
     t0 = time.time()
     try:
-        code, ctx = build_folder(path, p.cat(), to)
+        code, ctx = build_folder(path, p.cat())
     except Exception as exc:          # noqa: BLE001 - a report, not a crash
         out(f"  the build stopped: {type(exc).__name__}: {exc}")
         return 1

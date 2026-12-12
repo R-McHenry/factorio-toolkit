@@ -2,9 +2,9 @@
 43-hull).
 
 A sealed module's frame has three sources, each refining the last (PLAN-ORGANIC "A frame has three
-sources"): the **declaration** on its module line (``size WxH`` or ``shape (x,y) ...``), the
+sources"): the **declaration** on its module line (``box (x0,y0) (x1,y1)`` or ``shape (x,y) ...``), the
 **territory** the world placer assigned its instance (``out/territories.json``, part T: one cell of
-row runs per instance, in the scope's frame, with the corner the instance was placed at), and the
+row runs per instance, in the scope's frame, with the placement the instance was given), and the
 **achieved hull**: what the module actually covers once it has been laid out and routed alone as a
 compile unit (its entities and carriers, closed under the 1-tile neighbourhood, grown by its
 ``gap``, clipped to the frame it was built in). The hull is recorded here, in ``out/frames.json``
@@ -14,7 +14,7 @@ beside the design, one entry per module instance path, in the module's own untur
         "inside": "<sha of the inside>",
         "origin": [x, y, rot], "box": [x0, y0, x1, y1], "area": 183, "runs": [[y, x0, x1], ...],
         "frame": {"source": "declared" | "territory" | "hull", "area": 240, "runs": [...]},
-        "declared": {"area": 240, "size": [W, H]},
+        "declared": {"area": 240, "box": [x0, y0, x1, y1]},
         "build": {"factory": "shape", "key": "<unit key>", "when": "2026-11-09T..."}}}}
 
 ``box`` is the hull's first and last cells and a run is a row and its first and last columns
@@ -42,8 +42,8 @@ design's ``Flat`` (``bind``: every module ``Inst`` and ``PortInst`` gets a ``_hu
   assigned or declared one too (a used port lies on the hull by construction: its carrier stands
   on the frame's edge tile).
 
-A territory is read only while the instance stands where the placer put it (its corner hint equals
-the cell's ``at``); a hand-moved instance is read as its declaration. Stdlib only.
+A territory is read only while the instance stands where the placer put it (its hint, origin and
+turn, equals the cell's ``at``); a hand-moved instance is read as its declaration. Stdlib only.
 """
 from __future__ import annotations
 
@@ -144,8 +144,8 @@ def inside_sha(flat, path):
             continue                    # the instance's own place is not its inside: a twin
         q = flat.insts[p]               # moved keeps its hull
         hints = q.hints or {}
-        at = hints.get("origin") or hints.get("at")
-        lit = q.literal[3] if getattr(q, "literal", None) else None
+        at = hints.get("at")
+        lit = q.literal[2] if getattr(q, "literal", None) else None
         insts.append((p[len(path):], q.kind, q.module, sorted((k, repr(v)) for k, v in
                                                                 (q.params or {}).items()),
                       None if at is None else tuple(at), repr(hints.get("patch")),
@@ -165,13 +165,13 @@ def inside_sha(flat, path):
         nets.append((name[len(path):], list(n.items), sorted(n.drivers), sorted(n.consumers),
                      n.width, n.lane, n.any, n.group, n.chain, repr(n.when)))
     own = sorted((k, repr(v)) for k, v in (inst.params or {}).items())
-    text = repr((inst.module, inst.kind, own, inst.size, inst.shape, insts, ports, nets))
+    text = repr((inst.module, inst.kind, own, inst.box, inst.shape, insts, ports, nets))
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
 
 
 def declared(inst):
     """The declared frame of a module instance or a port's module (``shape`` as a Frame, else the
-    ``size`` box), None when it declares neither: the last source."""
+    ``box``), None when it declares neither: the last source."""
     from .expand import _declared_frame
     return _declared_frame(inst)
 
@@ -217,11 +217,11 @@ class Resolver:
         return got
 
     def _ref(self, path):
-        """(W, H): the declared size of a module instance, or None."""
+        """(x0, y0, x1, y1): the declared box of a module instance, or None."""
         inst = self.flat.insts.get(path)
-        if inst is None or inst.module is None or inst.size is None:
+        if inst is None or inst.module is None or inst.box is None:
             return None
-        return (int(inst.size[0]), int(inst.size[1]))
+        return tuple(int(v) for v in inst.box)
 
     # -- the sources
     def achieved(self, path):
@@ -254,9 +254,10 @@ class Resolver:
             at = (inst.hints or {}).get("at")
             cx, cy, rot = (int(v) for v in cell["at"][:3])
             if at is not None and (int(at[0]), int(at[1]), int(at[2]) % 4) == (cx, cy, rot % 4):
-                # the cell's ``at`` is the corner hint the layout tool placed the instance by
-                got = Frame.from_runs(tuple(r) for r in cell["runs"]).moved(-cx, -cy) \
-                    .unturn(rot, ref)
+                # the cell's ``at`` is the placement the layout tool gave the instance
+                from .transform import Transform
+                got = Frame.from_runs(tuple(r) for r in cell["runs"]).unplaced(
+                    Transform(cx, cy, rot % 4))
                 if not got:
                     got = None
         self._cell[path] = got
@@ -373,7 +374,7 @@ def laid_hull(flat, lay, cat, u, ents, sealed):
     from .expand import claim_shape_of
     inst = flat.insts.get(u)
     rec = lay.insts.get(u)
-    if inst is None or rec is None or inst.module is None or inst.size is None:
+    if inst is None or rec is None or inst.module is None or inst.box is None:
         return None
     tiles = set()
     for e in ents:
@@ -455,14 +456,14 @@ def record(flat, lay, cat, layout, sealed, compiled, own_all, failed, store, cin
     for u in units:
         inst = flat.insts.get(u)
         rec = lay.insts.get(u)
-        if inst is None or rec is None or inst.module is None or inst.size is None:
+        if inst is None or rec is None or inst.module is None or inst.box is None:
             continue
         mine = list(own_all.get(u, ()))
         if any(n in failed for n in mine):
             continue
         if any(n not in mine for n in nets_laid.get(u, ())):
             continue                    # a net of its own the build did not lay: held, skipped
-        ref = (int(inst.size[0]), int(inst.size[1]))
+        ref = tuple(int(v) for v in inst.box)
         # the frame the unit's own nets were searched in: its claim (territory or declaration);
         # the hull is clipped to it and never holds a tile outside it
         routed_in = claim_shape_of(flat, lay, u, cat)
@@ -484,7 +485,7 @@ def record(flat, lay, cat, layout, sealed, compiled, own_all, failed, store, cin
                  "runs": [list(r) for r in own.runs()],
                  "frame": {"source": src, "area": routed_in.area,
                            "runs": [list(r) for r in frame_own.runs()]},
-                 "declared": {"area": decl.area if decl is not None else None, "size": list(ref)},
+                 "declared": {"area": decl.area if decl is not None else None, "box": list(ref)},
                  "build": {"factory": flat.name,
                            "key": compiled.get(u) or (cinfo.get(u) or {}).get("key"),
                            "when": when}}

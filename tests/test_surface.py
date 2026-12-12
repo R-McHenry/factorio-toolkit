@@ -9,10 +9,10 @@ surface nauvis
 terrain  map
 catalog  base
 
-place plant = reactor-w3   origin -10,-10 rot 0 size 20x20       # standalone: its own grid (a Literal)
-place boot  = boot         origin 30,10 rot 0 size 20x12  temporary until main.running
-place main  = main         origin 10,40 rot 0 size 120x80        # the monolith, ore to science
-place ammo  = iron-ammo    origin 140,20 rot 0 size 16x12 patch iron-ore#2   # standalone, in a hurry
+place plant = reactor-w3   origin -10,-10 rot 0 box 0,0 19,19       # standalone: its own grid (a Literal)
+place boot  = boot         origin 30,10 rot 0 box 0,0 19,11  temporary until main.running
+place main  = main         origin 10,40 rot 0 box 0,0 119,79        # the monolith, ore to science
+place ammo  = iron-ammo    origin 140,20 rot 0 box 0,0 15,11 patch iron-ore#2   # standalone, in a hurry
 
 robots main: cover main, boot
 claim boom-test box -20,40 -10,50 until 4500000 "explosives trial"
@@ -33,7 +33,7 @@ class SurfaceFileTest(unittest.TestCase):
         self.assertEqual(list(sf.places), ["plant", "boot", "main", "ammo"])
         self.assertEqual(sf.places["boot"].lifecycle, "temporary until main.running")
         self.assertEqual(sf.places["ammo"].patch, "iron-ore#2")
-        self.assertEqual((sf.places["main"].x, sf.places["main"].w), (10, 120))
+        self.assertEqual((sf.places["main"].x, sf.places["main"].area[2]), (10, 119))
         self.assertEqual(sf.robots, {"main": ["main", "boot"]})
         self.assertEqual(sf.claims["boom-test"].reason, "explosives trial")
         self.assertEqual(sf.watch, {"plots": "keep", "sanctioned": "mark 2h"})
@@ -65,7 +65,7 @@ class SurfaceFileTest(unittest.TestCase):
         self.assertEqual((sf.free, sf.force_name, len(sf.notes)), (False, "player", 1))
 
     def test_an_old_mode_line_migrates_to_the_properties(self):
-        text = "# the lab\nsurface  lab\nmode     lab\nterrain  none\n\nplace a = a origin 0,0 rot 0 size 4x4\n"
+        text = "# the lab\nsurface  lab\nmode     lab\nterrain  none\n\nplace a = a origin 0,0 rot 0 box 0,0 3,3\n"
         now, mode = surface.migrate_mode(text)
         self.assertEqual(mode, "lab")
         self.assertNotIn("mode     lab", now.replace("# (3.1) `mode lab`", ""))
@@ -99,7 +99,7 @@ class SurfaceFileTest(unittest.TestCase):
 
     def test_properties_are_what_a_module_alone_copies(self):
         sf = surface.loads("surface lab\nfree\nforce lab\nterrain none\ncatalog base\nnotify all\n"
-                           "watch sanctioned: mark 2h\nplace a = a origin 0,0 rot 0 size 4x4\nremind 20s\n")
+                           "watch sanctioned: mark 2h\nplace a = a origin 0,0 rot 0 box 0,0 3,3\nremind 20s\n")
         self.assertEqual(surface.properties(sf).splitlines(),
                          ["surface  lab", "free", "force    lab", "terrain  none", "catalog  base",
                           "notify   all", "remind   20s", "watch sanctioned: mark 2h"])
@@ -117,10 +117,12 @@ class SurfaceFileTest(unittest.TestCase):
         for text, msg in (("terrain map\n", "no surface line"),
                           ("surface s\nmode war\n", "mode is gone"),
                           ("surface s\nfree maybe\n", "free, or free yes|no"),
-                          ("surface s\nplace a = a origin 1,2 rot 0 size 3y4\n", "expected WxH"),
+                          ("surface s\nplace a = a origin 1,2 rot 0 size 3y4\n", "size 3y4 is gone"),
+                          ("surface s\nplace a = a origin 1,2 rot 1 size 3x4\n",
+                           "write `place a = a origin 1,2 rot 1 box 0,0 3,2`"),
                           ("surface s\nfly away\n", "unknown line"),
                           ("surface s\nremind soon\n", "malformed remind line"),
-                          ("surface s\nplace a = a origin 0,0 rot 0 size 2x2\nplace a = b origin 5,5 rot 0 size 2x2\n",
+                          ("surface s\nplace a = a origin 0,0 rot 0 box 0,0 1,1\nplace a = b origin 5,5 rot 0 box 0,0 1,1\n",
                            "placed twice")):
             with self.assertRaises(surface.SurfaceError) as cm:
                 surface.loads(text, "t.surface")

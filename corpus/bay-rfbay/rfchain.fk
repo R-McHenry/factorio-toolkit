@@ -8,7 +8,7 @@
 import FurnB, GreenB, Asm3, EFurn, Chem, Beacon from "pucells.fk"
 import EngB, EEB, BatB, FrB from "megacells.fk"
 
-module RFChain size 150x52 {
+module RFChain box (0,0) (149,51) {
   port cu_in   : in  copper-ore | copper-ore @(3, 51, s)
   port fe_in   : in  iron-ore | iron-ore     @(13, 51, s)
   port lube_in : in  lubricant               @(114, 51, s)

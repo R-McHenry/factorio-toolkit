@@ -1,5 +1,5 @@
 fkp 2 factory bay_grnbay
-size 108x132
+box 0,0 107,131
 inst bay_grnbay Bay_grnbay origin 4,4 rot 0 sig cc70cc5d52
 inst bay_grnbay/c1 GrnChain origin 8,5 rot 0 sig b31b83abe6
 inst bay_grnbay/c1/cu/0 FurnB ore=copper-ore plate=copper-plate origin 38,37 rot 0 sig b5b8bc0100

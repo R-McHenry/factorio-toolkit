@@ -27,8 +27,8 @@ item.
 The fk toolkit lets you build like an engineer rather than tile by tile. A factory is a short file,
 `game\NAME.fk`: rows of machines and the nets that say which machines feed which. Your base is the
 `world` plot, `game\world.fk`; a factory big enough to want its own ground can be a file of its own,
-placed beside it in `game\nauvis.fk`, the world design. `fk build` lays it out, routes the belts,
-adds the poles, pastes it in one go, and the robots build it from the network's stock. Then
+placed beside it in `game\nauvis.fk`, the world design. `fk build` lays it out, routes the belts
+and adds the poles, `fk apply` pastes it, and the robots build it from the network's stock. Then
 `fk look` shows you how it turned out. Growing the base is adding the next piece and
 repeating.
 
@@ -43,8 +43,8 @@ repeating.
 - `docs\STRATEGY.md` is advice on playing well (the turning points, the pace, the mall,
   growing, power, rebuilds): reasons, not rules, so use what fits your map
 - `game\nauvis.fk` is the world design: one plot, your base (`world`, `game\world.fk`), 2000x2000
-  tiles covering map -1000,-1000 to 999,999, so its edge will never be in your way. A map tile x,y
-  is the file's x+1000, y+1000
+  tiles covering map -1000,-1000 to 999,999, so its edge will never be in your way. Its cells are
+  the map's: a tile x,y in `game\world.fk` is map tile x,y
 - `game\nauvis.surface` holds what is true of the world itself: the ground and the alerts
 
 Your base already holds the reactor and its pole line (`game\plant.fk`) and the starter kit
@@ -89,8 +89,8 @@ out by hand:
   recipe switch jam it → `fk fresh X0,Y0,X1,Y1` takes those up, and the next `fk build` lays them
   fresh (a belt or pipe the build lays under another net is renewed by the build itself)
 - a factory makes less than its numbers on paper → after `fk build`, `out\report_rates.txt` has
-  the routed rates: a `too-thin` line names the belt lane or inserter that is too thin; `tier
-  minimize --allow yellow,red` in the build script lays red belts where yellow is too thin
+  the routed rates: a `too-thin` line names the belt lane or inserter that is too thin; `tier(d,
+  "minimize", allow=["yellow", "red"])` in the build script lays red belts where yellow is too thin
 - what is the factory really making → `fk stats`
 - **what do you have** → `fk stock`: every item the base holds, chests and roboports apart. A
   robot in a chest is an item and does nothing; a robot in a roboport flies. Look at it before you
@@ -102,7 +102,7 @@ out by hand:
 
 ## Keep the base tidy as you grow
 
-- Keep chests inside the robots' reach: `cover robots` gives a factory a roboport (and a storage
+- Keep chests inside the robots' reach: `cover_robots` gives a factory a roboport (and a storage
   chest beside it) only where the network doesn't reach its chests yet, so grow outward from spawn.
 - Make the next thing you need, not a pile of something. Enough beats too much, and a chest's
   `limit=` helps: a full chest stops what feeds it. (That is about piles in chests; the lines that

@@ -191,7 +191,7 @@ class SplitRequesterTest(unittest.TestCase):
 
     def test_the_ore_net_feeds_the_furnaces(self):
         m = model_of("""
-module KitSmelter size 18x8 {
+module KitSmelter box (0,0) (17,7) {
   req = Chest<requester, item="iron-ore,coal", rate=1/s, request=15> @(0, 3)
   f1  = Furnace<recipe=iron-plate> @(6, 1)
   f2  = Furnace<recipe=iron-plate> @(9, 1)

@@ -3,7 +3,7 @@
 
 # One electric furnace beside two belts: the ore runs up through every cell on the west belt, the
 # plates come back down the east one.
-module FurnaceCell<plate, ore> size 7x3 {
+module FurnaceCell<plate, ore> box (0,0) (6,2) {
   port ore_in  : in  $ore   @(0, 2, s)
   port ore_out : out $ore   @(0, 0, n)
   port pl_in   : in  $plate @(6, 0, n)
@@ -17,7 +17,7 @@ module FurnaceCell<plate, ore> size 7x3 {
 # A column of three FurnaceCells, the ore chained along its foot from west to east: stacked east,
 # the columns stand side by side and the ore runs along all their feet. Each column's plates leave
 # by its own port at the bottom.
-module SmeltColumn<plate, ore> size 11x15 {
+module SmeltColumn<plate, ore> box (0,0) (10,14) {
   port ore_in  : in  $ore | $ore @(0, 12, w)
   port ore_out : out $ore | $ore @(10, 12, e)
   port pl      : out $plate      @(9, 14, s)
@@ -28,7 +28,7 @@ module SmeltColumn<plate, ore> size 11x15 {
 }
 
 # One lab: red and green packs on the two lanes of one belt, which runs on to the next lab.
-module LabCell size 5x3 {
+module LabCell box (0,0) (4,2) {
   port p_in  : in  automation-science-pack | logistic-science-pack @(0, 2, s)
   port p_out : out automation-science-pack | logistic-science-pack @(0, 0, n)
   stack p_in -> p_out
@@ -41,7 +41,7 @@ module LabCell size 5x3 {
 # A column of six labs with a pack header across its bottom, chained east: a red belt and a green
 # belt, each splitting off into the column, where they meet on the column's belt a lane each.
 # Stacked east, the columns make a field and the packs run along all their headers.
-module LabColumn size 9x24 {
+module LabColumn box (0,0) (8,23) {
   port r_in  : in  automation-science-pack @(0, 20, w)
   port r_out : out automation-science-pack @(8, 20, e)
   port g_in  : in  logistic-science-pack   @(0, 22, w)

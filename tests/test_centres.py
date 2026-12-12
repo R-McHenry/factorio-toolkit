@@ -49,7 +49,7 @@ RAILS = [("straight-rail", (31, 1), N), ("straight-rail", (-21, -11), E),
 def layout(node=None):
     """A factory whose frame reaches behind the origin, holding every piece of PIECES and
     RAILS, with claims, instances, a port, a mark, a cover, a wire and a net line."""
-    lay = fkp.Layout("factory", "across", size=(50, 12), low=(-35, -13), node=node)
+    lay = fkp.Layout("factory", "across", box=(-35, -13, 49, 11), node=node)
     for i, (name, cell, d, _centre, _cells) in enumerate(PIECES):
         attrs = {"net": f"n{i}"} if CAT.kind(name) in fkp.CARRIER_TYPES else {}
         lay.put(f"m/e{i}", name, cell[0], cell[1], d, attrs)
@@ -97,7 +97,7 @@ class RoundTripTest(unittest.TestCase):
         back = centres.leave(centres.enter(lay, CAT), CAT)
         self.assertEqual(back.claims, lay.claims)
         self.assertEqual(back.extent(), lay.extent())
-        self.assertEqual((back.size, back.low), ((50, 12), (-35, -13)))
+        self.assertEqual(back.box, (-35, -13, 49, 11))
         self.assertEqual(back.insts, lay.insts)
         self.assertEqual(back.ports, lay.ports)
         self.assertEqual(back.covers, lay.covers)
@@ -136,7 +136,7 @@ class RoundTripTest(unittest.TestCase):
         self.assertEqual(lay, same)
 
     def test_a_surface_goes_across(self):
-        lay = fkp.loads("fkp 2 surface nauvis\nplot mini origin 16,0 rot 1 size 7x5\n"
+        lay = fkp.loads("fkp 2 surface nauvis\nplot mini origin 16,0 rot 1 box 0,0 4,6\n"
                         "claim c box -10,0 -6,4 until 5 \"why\"\ncover robots robots\n"
                         "e robots/r0 roboport 2,10\n")
         clay = centres.enter(lay, CAT)
@@ -202,11 +202,11 @@ class BoxTest(unittest.TestCase):
         clay = centres.enter(lay, CAT)
         self.assertEqual(lay.extent(), (-35, -13, 49, 11))
         self.assertEqual(clay.extent(), (-35, -13, 50, 12))
-        self.assertEqual((clay.size, clay.low), (lay.size, lay.low))
+        self.assertEqual(clay.box, lay.box)
         self.assertEqual(centres.extent(clay), (-35, -13, 50, 12))
         self.assertEqual(fkp.extent(lay, 2), (-37, -15, 51, 13))
         self.assertEqual(centres.extent(clay, 2), (-37, -15, 52, 14))
-        from_origin = fkp.Layout("factory", "o", size=(7, 5))
+        from_origin = fkp.Layout("factory", "o", box=(0, 0, 6, 4))
         self.assertEqual(centres.extent(centres.enter(from_origin, CAT), 3), (0, 0, 10, 8))
         self.assertEqual(fkp.extent(from_origin, 3), (0, 0, 9, 7))
         self.assertIsNone(centres.extent(centres.enter(fkp.Layout("surface", "s"), CAT)))
@@ -230,15 +230,18 @@ class BoxTest(unittest.TestCase):
 
     def test_an_instance_is_held_by_the_corner_of_its_turned_frame(self):
         # the cell side records the origin cell (SPEC G8); the router's compile keys are written
-        # by the first cell of the turned frame, which needs the frame's size
+        # by the first cell of the turned frame, which needs the frame's area
         rec = fkp.Inst("m", "Sealed", {}, 10, 3, 1, "-")           # a 6x5 module, turned once
-        got = centres.inst_in(rec, (6, 5))
+        got = centres.inst_in(rec, (0, 0, 5, 4))
         self.assertIs(type(got), centres.Inst)
         self.assertEqual((got.x, got.y, got.rot, got.origin), (6, 3, 1, (10, 3)))
         self.assertEqual(got.transform(), rec.transform())
         self.assertEqual(centres.inst_out(got), rec)
         flat = centres.inst_in(fkp.Inst("m", "Sealed", {}, 10, 3, 0, "-"))
         self.assertEqual((flat.x, flat.y), (10, 3))
+        # an area that does not start at the origin (a single machine's footprint about it)
+        mach = centres.inst_in(fkp.Inst("a", "Assembler", {}, 10, 3, 0, "-"), (-1, -1, 1, 1))
+        self.assertEqual((mach.x, mach.y, mach.origin), (9, 2, (10, 3)))
         with self.assertRaises(fkp.Mismatch):                      # turned, and no size to say
             centres.inst_in(rec).x
         clay = centres.enter(layout(), CAT)
@@ -314,7 +317,7 @@ class NoMixTest(unittest.TestCase):
             row.piece
 
     def test_a_cell_layout_refuses_a_centre_row(self):
-        lay = fkp.Layout("factory", "x", size=(9, 9))
+        lay = fkp.Layout("factory", "x", box=(0, 0, 8, 8))
         row = centres.Entity("a/s", "splitter", 5.5, 6, E, {"net": "n"})
         with self.assertRaises((Mismatch, AttributeError)):
             lay.add(row)

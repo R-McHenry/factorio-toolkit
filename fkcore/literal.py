@@ -342,9 +342,10 @@ def _kept(rows, box):
 
 
 def import_entities(path, inst, cat, box=None, notes=None, rows=None, dropped=None, node=None):
-    """-> (entities in the Literal's own frame, frame size, frame origin in file cells): each
-    entity at its origin cell less the frame's first cell, in ``node`` (default: a node of its
-    own, ``literal:<inst>``), the frame's (w, h) and its first cell in the file. ``rows``:
+    """-> (entities in the file's own cells, the Literal's box): each entity at its origin cell in
+    the file, in ``node`` (default: a node of its own, ``literal:<inst>``), and the box (x0, y0,
+    x1, y1, first and last cells) that is the Literal's area about the file's cell (0, 0), its
+    origin (SPEC G19). ``rows``:
     (rows, wires) already read at their origin cells (``fkcore.hand``'s check), ``path`` then
     only a label. ``dropped`` (exp10 finding 16): gets ``(entity key, text)`` for each key of a
     listed entity that the Literal can't carry (:func:`read_drops`).
@@ -379,7 +380,6 @@ def import_entities(path, inst, cat, box=None, notes=None, rows=None, dropped=No
         every = [c for r in rows for c in cat.cells(r[0], (r[1], r[2]), r[3])]
         frame = (min(c[0] for c in every), min(c[1] for c in every),
                  max(c[0] for c in every), max(c[1] for c in every))
-    x0, y0 = frame[0], frame[1]
     count, out = {}, []
     for n, (name, x, y, d, settings) in enumerate(rows):
         if dropped is not None:
@@ -388,12 +388,12 @@ def import_entities(path, inst, cat, box=None, notes=None, rows=None, dropped=No
         count[name] = k + 1
         if d is None and cat.kind(name) in FACING:
             d = 0            # 2.1.32: north, which a blueprint leaves out, so a turn turns it too
-        out.append(fkpmod.Entity(f"{inst}/{name}{k}", name, node.piece(x - x0, y - y0, d),
+        out.append(fkpmod.Entity(f"{inst}/{name}{k}", name, node.piece(x, y, d),
                                  dict(settings)))
     for n, text in codec.wire_attrs([e.key for e in out], wires).items():
         out[n].attrs["wire"] = text
     _name_nets(out, inst, cat)
-    return out, cells.box_size(frame), (x0, y0)
+    return out, tuple(int(v) for v in frame)
 
 
 def row_keys(path, inst, box=None):
@@ -703,13 +703,16 @@ def port_items(ents, key, cat):
     return gives, takes
 
 
-def signature(ents, size):
-    """Over keys, origin cells, directions, attrs (nets and game settings) and the frame: a file
-    edit that changes any of them makes the instance stale."""
+def signature(ents, box):
+    """Over keys, origin cells, directions, attrs (nets and game settings) and the area ``box``:
+    a file edit that changes any of them makes the instance stale. The digest reads every cell
+    from the box's first one and the box as its columns and rows, so the same content in the same
+    area hashes the same wherever the file's origin stands (and as it did before no-size)."""
     node = _nodes(ents)
+    x0, y0 = int(box[0]), int(box[1])
     rows = sorted([e.row(node) for e in ents], key=lambda r: r[0])
-    rows = [[k, n, x, y, d, sorted(a.items())] for k, n, x, y, d, a in rows]
-    blob = json.dumps([rows, list(size)], separators=(",", ":"))
+    rows = [[k, n, x - x0, y - y0, d, sorted(a.items())] for k, n, x, y, d, a in rows]
+    blob = json.dumps([rows, [int(box[2]) - x0 + 1, int(box[3]) - y0 + 1]], separators=(",", ":"))
     return hashlib.sha1(blob.encode()).hexdigest()[:10]
 
 

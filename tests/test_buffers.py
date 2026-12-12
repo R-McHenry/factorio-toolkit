@@ -41,24 +41,24 @@ class LanguageTest(unittest.TestCase):
         self.assertIn("say what limits the net", str(cm.exception))
 
     def test_a_module_marked_buffer(self):
-        f = lang.parse("module E buffer { }\nmodule F size 3x3 buffer { }\n"
-                       "module G buffer size 2x2 { }\nmodule H { }\n")
+        f = lang.parse("module E buffer { }\nmodule F box (0,0) (2,2) buffer { }\n"
+                       "module G buffer box (0,0) (1,1) { }\nmodule H { }\n")
         self.assertEqual({n: m.buffer for n, m in f.modules.items()},
                          {"E": True, "F": True, "G": True, "H": False})
-        self.assertEqual(f.modules["G"].size, (2, 2))
+        self.assertEqual(f.modules["G"].box, (0, 0, 1, 1))
 
     def test_a_module_with_parameters_marked_buffer(self):
         # 2.1.8: module parameters (2.1.7) come first, then buffer, before or after the size
-        f = lang.parse("module E<p> buffer size 3x3 { }\nmodule F<p, q=1> size 3x3 buffer { }\n"
+        f = lang.parse("module E<p> buffer box (0,0) (2,2) { }\nmodule F<p, q=1> box (0,0) (2,2) buffer { }\n"
                        "module G<p> { }\n")
-        self.assertEqual({n: (m.buffer, [x.name for x in m.params], m.size)
+        self.assertEqual({n: (m.buffer, [x.name for x in m.params], m.box)
                           for n, m in f.modules.items()},
-                         {"E": (True, ["p"], (3, 3)), "F": (True, ["p", "q"], (3, 3)),
+                         {"E": (True, ["p"], (0, 0, 2, 2)), "F": (True, ["p", "q"], (0, 0, 2, 2)),
                           "G": (False, ["p"], None)})
 
     def test_buffer_twice_is_refused(self):
         with self.assertRaises(lang.FkSyntaxError):
-            lang.parse("module E buffer size 3x3 buffer { }\n")
+            lang.parse("module E buffer box (0,0) (2,2) buffer { }\n")
 
 
 LINE = """
@@ -201,7 +201,7 @@ net g2: b1 -> b2
 
 
 MODULE = """
-module LoopEnd buffer size 3x3 {
+module LoopEnd buffer box (0,0) (2,2) {
   port i : in iron-plate, copper-cable @(0, 1, w)
   port o : out iron-plate, copper-cable @(2, 1, e)
   net t limited "a belt through": i -> o
@@ -231,8 +231,8 @@ class BufferModuleTest(unittest.TestCase):
             "BUFFER e: +0.0/min iron-plate (steady: in 60.0, out 60.0)"])
 
     def test_a_parameterised_buffer_module(self):
-        src = (MODULE.replace("module LoopEnd buffer size 3x3 {",
-                              "module LoopEnd<a, b> buffer size 3x3 {")
+        src = (MODULE.replace("module LoopEnd buffer box (0,0) (2,2) {",
+                              "module LoopEnd<a, b> buffer box (0,0) (2,2) {")
                .replace("port i : in iron-plate, copper-cable", "port i : in $a, $b")
                .replace("port o : out iron-plate, copper-cable", "port o : out $a, $b")
                .replace("e = LoopEnd\n", "e = LoopEnd<a=iron-plate, b=copper-cable>\n"))
@@ -487,7 +487,7 @@ net out: lit.asm2 -> gb
     def test_a_box_keeps_the_index_of_the_file(self):
         self.write({"entities": self.ENTS, "names": {"asm2": 2}})
         path = os.path.join(self.dir, "lit.json")
-        ents, _size, _corner = literal.import_entities(path, "lit", CAT, "1,0,8,4")
+        ents, _box = literal.import_entities(path, "lit", CAT, "1,0,8,4")
         self.assertEqual(literal.names_of(path, ents, "1,0,8,4"),
                          {"asm2": "lit/assembling-machine-11"})
         # 2.1.31: a name outside the box is left out, so one capture cuts into several Literals

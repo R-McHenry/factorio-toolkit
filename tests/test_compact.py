@@ -97,11 +97,15 @@ class SqueezeTest(unittest.TestCase):
         got = compact.compact_file(self.path, CAT, ["Spread"], compact.CParams(pull=400),
                                    True, log=lambda s: None)
         old, new = got["Spread"]
-        self.assertEqual(old, (40, 30))
-        self.assertLess(new[0] * new[1], old[0] * old[1] // 2)
+        self.assertEqual(old, (0, 0, 39, 29))
+
+        def area(b):
+            return (b[2] - b[0] + 1) * (b[3] - b[1] + 1)
+        self.assertLess(area(new), area(old) // 2)
         flat = elaborate_file(self.path, CAT)
         inst = flat.insts["s"]
-        self.assertEqual(tuple(inst.size), new)
+        # the module's origin stays: its box shrinks round the bodies where they stood
+        self.assertEqual(tuple(inst.box), new)
         g, b = flat.insts["s/g"].hints["at"], flat.insts["s/b"].hints["at"]
         self.assertEqual((b[0] - g[0], b[1] - g[1]), (3, 0), "the beacon moves with its machine")
         built = layout.build_spec(flat, CAT, "Spread", True)

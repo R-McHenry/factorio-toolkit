@@ -1,5 +1,5 @@
 fkp 2 factory bay_yelbay
-size 38x132
+box 0,0 37,131
 inst bay_yelbay Bay_yelbay origin 4,4 rot 0 sig d8c1a4049f
 inst bay_yelbay/c1 YelChain origin 8,5 rot 0 sig ecbfc73a60
 inst bay_yelbay/c1/y1/0 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 8,36 rot 0 sig 42d6c4033a

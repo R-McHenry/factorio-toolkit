@@ -9,7 +9,11 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.10.0** (tag `v5.10.0`, 12-12; `docs\RELEASE-5.10.0.md`): `robots.check` and
+- **The last release is 5.11.0** (tag `v5.11.0`, 12-12; `docs\RELEASE-5.11.0.md`): the prototype
+  as it stands. No `size` and no corners (`docs\RELEASE-no-size.md`), the build script Python
+  only (`docs\RELEASE-retire-fkb.md`), the spec in two files. No player docs, kickoff or run was
+  made for it. The suite: 3,671 tests, the 8 failures 5.10.0 has.
+- **5.10.0** (tag `v5.10.0`, 12-12; `docs\RELEASE-5.10.0.md`): `robots.check` and
   `beacons.check` (every cover has a check on a layout as it stands, SPEC Q11);
   `power.poles(targets=)` and its `split`. The cover steps still merge their cover into the
   factory layout; they go with the `.fkb` retirement.
@@ -50,8 +54,7 @@ this file are in `git log -p STATE.md`.
   never edits a run's own files; a stopped build leaves no verdict file; one `--file` rule;
   game command output keeps its lines.
 - **5.5.1 to 5.5.4** (12-12): exp11's friction, answered in its `FRICTION.md`. Several were
-  messages around causes; 5.6.1 replaced those. Still open from them: `fk inspect`'s `far_hint` hard-codes the template's +1000 world offset
-  (it goes when the world origin moves to map 0,0); `fk cut` serves the stages-of-one-design
+  messages around causes; 5.6.1 replaced those. Still open from them: `fk cut` serves the stages-of-one-design
   pattern the docs still teach. exp11 stays on 5.5.4 (`C:\fk-exp\exp11`).
 - **5.5.0** (tag `v5.5.0`, 12-12; `docs\RELEASE-5.5.0.md`) is the release below.
 - **Not readable across 5.2.1:** a run folder on 5.5.0 reads no layout, own record,
@@ -204,16 +207,24 @@ Factorio 2.1.27, in the oracle. The table is in `corpus\BASELINE.md`.
 
 ## Open
 
-- **Geometry, none decided:** whether a `.fk` placement hint names a corner or an origin
-  (`hints["at"]` is a corner inside the elaborator); what a stack turns about; rails (piece
-  origin, joints); a turned, non-square root plot's origin; the native placer kernels and
-  `territories.json` `"at"` hold corners and half-open boxes. The cover, one design's routes
-  and three designs' hulls differ under a turn.
+- **Geometry:** rails (piece origin, joints) are not covered. Since no-size (5.11.0, `docs\RELEASE-no-size.md`) every hint is an origin past
+  the parser, every area a box about its origin, a Stack meets edge to edge from its origin, a
+  root plot is its instance's box about its origin, and `territories.json` holds placements;
+  the placer kernels keep a private first-cell form crossed in one place each.
 - **The cover under a turn:** the pole and roboport placers break ties between equal spots
   north, then west, in the layout's coordinates, so a turned design gets a valid cover that
   is not the same cover turned. A design that stays put gets the same cover every build.
   `claude/iso-s5` (deleted 12-12, tip `e88134d2`, its own commit `17929d10`) broke the ties in
-  the unit's frame through a context variable, on `frames.py` before cells.
+  the unit's frame through a context variable, on `frames.py` before cells. On no-size's
+  isotropy spread (`python tools/isotropy.py --suite`, 31 designs at rot 1 to 3) it is the one
+  part that differs in most designs (sealed-4: 6 poles at rot 0, 7, 7 and 9 at rot 1 to 3; a
+  drill of a turned Stack unpowered at rot 0 only); `tests/test_isotropy.py` holds it as an
+  expected failure. SPEC G26 names entities, so it holds for the cover only once these ties are
+  broken in the design's frame.
+- **Routes under a turn:** two designs of the spread lay a route of other cost when turned:
+  `library-lines` at rot 3 (two nets take another hand and underground mix) and `red-chain` (its
+  `chain/cu` net is limited by setting at rot 2, and its hulls follow the routes). The rest lay
+  the same routes or routes of equal cost on other tiles.
 - **The judge:** a maker's own figure is its capacity, so a net whose maker cannot put its
   whole output on the belt reads short though every consumer is met.
 - **The oracle:** a routed run meters each stated supply at its ask (O2), which hides a lane

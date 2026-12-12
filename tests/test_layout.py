@@ -14,10 +14,11 @@ import unittest
 from contextlib import redirect_stdout
 
 from fkcore import design, layout
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 from fkcore.layout import Params, Spec, SpecInst, SpecNet, _place_py, place
+from tests import plot_box
 
 CAT = Catalog.load()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -319,7 +320,7 @@ class HintLineTest(unittest.TestCase):
                          "a = Chest<provider> @(2, 3, rot 1)\n")
         self.assertEqual(layout.hint_line("pipe  = AsmRow<n=2, recipe=pipe>     # two\n", (4, 11, 2)),
                          "pipe  = AsmRow<n=2, recipe=pipe> @(4, 11, rot 2) # two\n")
-        self.assertEqual(layout.hint_line("m = Mod size 7x3\n", (1, 1, 0)), "m = Mod @(1, 1) size 7x3\n")
+        self.assertEqual(layout.hint_line("m = Mod box (0,0) (6,2)\n", (1, 1, 0)), "m = Mod @(1, 1) box (0,0) (6,2)\n")
         self.assertEqual(layout.hint_line('g = Gate<items=a|b, if="x > 1">', (0, 0, 3)),
                          'g = Gate<items=a|b, if="x > 1"> @(0, 0, rot 3)')
 
@@ -341,14 +342,34 @@ def stripped_mall(folder, name="layout"):
     return path
 
 
+def _paper_steps(game):
+    """The docs test's paper build: the template's steps up to report_checks (no run_models: it
+    reads the game folder's models)."""
+    d = fb.read_surface(game, "nauvis", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "none")
+    d = fb.elaborate(d)
+    d = fb.size(d)
+    d = fb.report_rates(d)
+    d = fb.asks(d)
+    d = fb.place(d)
+    d = fb.route(d, only="stale", retry_failed="changed", failed="keep", effort="normal",
+                 hand="any", ug="yellow")
+    d = fb.hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+    d = fb.tier(d, "minimize", allow=["yellow"])
+    d = fb.judge(d)
+    d = fb.cover_robots(d, "logistic")
+    d = fb.cover_power(d, pole="any")
+    d = fb.floorplan(d)
+    d = fb.checks(d)
+    return fb.write_layout(d)
+
+
 def paper_build(folder, name, plot="34x44"):
     """The docs test's paper build of ``folder/name.fk``: (code, summary line, carriers)."""
-    from tests.test_examples_docs import SCRIPT
-    with open(os.path.join(folder, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(SCRIPT)
     with open(os.path.join(folder, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size {plot}\n")
-    code, ctx = scriptmod.run_fkb(os.path.join(folder, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 box {plot_box(plot)}\n")
+    code = buildrun.call(_paper_steps, folder, echo=lambda _l: None, resume=False).code
     summary = ""
     path = os.path.join(folder, "out", "report_checks.txt")
     if os.path.exists(path):
@@ -380,7 +401,7 @@ class CommandTest(unittest.TestCase):
         path = stripped_mall(d)
         flat = elaborate_file(path, CAT)
         self.assertTrue(all("at" not in i.hints for i in flat.insts.values()))
-        lines, code = layout.layout_file(path, flat, CAT, write=True, plot=(34, 44))
+        lines, code = layout.layout_file(path, flat, CAT, write=True, plot=(0, 0, 33, 43))
         self.assertEqual(code, 0)
         self.assertTrue(lines[0].startswith("layout layout: 11 instances, 11 placed now"), lines[0])
         self.assertTrue(any(l.startswith("  wrote 11 hints") for l in lines), lines)
@@ -392,7 +413,7 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(text.count("@("), 11)
         self.assertIn("# mall.fk:", text, "the header comment is kept")
         # a second run keeps every hint: nothing to place
-        lines2, _c = layout.layout_file(path, flat2, CAT, plot=(34, 44))
+        lines2, _c = layout.layout_file(path, flat2, CAT, plot=(0, 0, 33, 43))
         self.assertIn("0 placed now, 0 kept, 11 fixed", lines2[0])
         code, summary, carriers = paper_build(d, "layout")
         self.assertEqual(code, 0)
@@ -401,7 +422,7 @@ class CommandTest(unittest.TestCase):
         self.assertGreater(carriers, 0)
         # R2's reading side: --from reads the build's net files (the nets' carriers; the AsmRow's
         # own belt is no net's), the report starts from them, and the placed instances move
-        lines3, _c = layout.layout_file(path, flat2, CAT, plot=(34, 44),
+        lines3, _c = layout.layout_file(path, flat2, CAT, plot=(0, 0, 33, 43),
                                         from_out=os.path.join(d, "out"))
         text = "\n".join(lines3)
         self.assertIn("0 fixed", lines3[0], "--from moves the placed instances (as --all)")
@@ -416,7 +437,7 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(int(m.group(1)), real, "the nets' carriers of the build")
         self.assertRegex(text, r"per net, real -> estimated: belts \d+ -> \d+, cab 0 -> 0, circs "
                                r"\d+ -> \d+, cu 0 -> 0, fe \d+ -> \d+")
-        lines4, _c = layout.layout_file(path, flat2, CAT, plot=(34, 44),
+        lines4, _c = layout.layout_file(path, flat2, CAT, plot=(0, 0, 33, 43),
                                         from_out=os.path.join(d, "nowhere"))
         self.assertTrue(any(l.startswith("  estimated belts ") for l in lines4), lines4)
         self.assertTrue(any("no net of layout was built there" in l for l in lines4), lines4)
@@ -428,7 +449,7 @@ class CommandTest(unittest.TestCase):
         path = stripped_mall(d)
         out = io.StringIO()
         with redirect_stdout(out):
-            code = cli.main(["layout", path, "--plot", "34x44", "--sweeps", "1"])
+            code = cli.main(["layout", path, "--plot", "0,0,33,43", "--sweeps", "1"])
         self.assertEqual(code, 0)
         text = out.getvalue()
         self.assertRegex(text, r"\n  fein  = Chest<requester, item=iron-plate, rate=2/s> @\(\d+, \d+\)")
@@ -500,7 +521,7 @@ class LoopTest(unittest.TestCase):
         path = stripped_mall(d)
         out = os.path.join(d, "out")
         flat = elaborate_file(path, CAT)
-        lines1, code = layout.layout_file(path, flat, CAT, write=True, plot=(34, 44))
+        lines1, code = layout.layout_file(path, flat, CAT, write=True, plot=(0, 0, 33, 43))
         self.assertEqual(code, 0)
         code, summary1, _c = paper_build(d, "layout")
         self.assertEqual(code, 0)
@@ -518,7 +539,7 @@ class LoopTest(unittest.TestCase):
             self.assertGreater(h, 0)
         # round 2: from the build
         flat2 = elaborate_file(path, CAT)
-        lines2, code = layout.layout_file(path, flat2, CAT, write=True, plot=(34, 44),
+        lines2, code = layout.layout_file(path, flat2, CAT, write=True, plot=(0, 0, 33, 43),
                                           from_out=out)
         self.assertEqual(code, 0)
         text = "\n".join(lines2)
@@ -562,7 +583,7 @@ class ExampleTest(unittest.TestCase):
         path = os.path.join(EX, "layout.fk")
         self.assertTrue(os.path.exists(path))
         flat = elaborate_file(path, CAT)
-        lines, code = layout.layout_file(path, flat, CAT, plot=(34, 44))
+        lines, code = layout.layout_file(path, flat, CAT, plot=(0, 0, 33, 43))
         self.assertEqual(code, 0)
         with open(os.path.join(DOCS, "EXAMPLES.md"), encoding="utf-8") as fh:
             docs = fh.read()

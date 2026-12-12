@@ -6,7 +6,7 @@
 import FurnB, GreenB, RedB, Plas2, Asm3, EFurn, Chem, Beacon from "pucells.fk"
 import EFB from "megacells.fk"
 
-module EFChain size 102x52 {
+module EFChain box (0,0) (101,51) {
   port fe_in    : in  iron-ore | iron-ore     @(3, 51, s)
   port stone_in : in  stone | stone           @(33, 51, s)
   port cu_in    : in  copper-ore | copper-ore @(43, 51, s)

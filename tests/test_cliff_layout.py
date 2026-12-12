@@ -13,7 +13,7 @@ import tempfile
 import unittest
 
 from fkcore import layout, terrain, territory
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
@@ -25,22 +25,26 @@ surface  nauvis
 mode     play
 terrain  map
 catalog  base
-place base = base origin 100,50 rot 0 size 48x26
+place base = base origin 100,50 rot 0 box 0,0 47,25
 """
-SCRIPT = """\
-unread          hand=fast-inserter pole=medium-electric-pole
-read_surface    t
-read_terrain    map
-elaborate
-report_rates
-place
-route --ug yellow
-floorplan
-report_checks
-write_layout
-"""
+
+
+def steps_(game):
+    """The build: the module laid on the map's ground."""
+    d = B.read_surface(game, "t", cat=CAT,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.read_terrain(d, "map")
+    d = B.elaborate(d)
+    d = B.report_rates(d)
+    d = B.place(d)
+    d = B.route(d, ug="yellow")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
+
 GEARS = """\
-module Gears size 24x16 {
+module Gears box (0,0) (23,15) {
   port fe : in iron-plate @(0, 8, w)
   port g  : out iron-gear-wheel @(23, 8, e)
   a = AsmRow<n=1, recipe=iron-gear-wheel> @(9, 4)
@@ -69,7 +73,7 @@ def ground(cliffs, water=frozenset()):
 
 
 class Game:
-    """A game folder: the surface, the build script, base.fk and the terrain."""
+    """A game folder: the surface, base.fk and the terrain (the build is ``steps_``)."""
 
     def __init__(self, test, t, at="@(8, 2)", base=None, surface=SURFACE):
         self.dir = tempfile.mkdtemp(prefix="fkcliff-")
@@ -77,7 +81,7 @@ class Game:
         self.t = t
         terrain.save(t, os.path.join(self.dir, "map.terrain.json"))
         self.path = os.path.join(self.dir, "base.fk")
-        for name, text in (("t.surface", surface), ("t.build.fkb", SCRIPT),
+        for name, text in (("t.surface", surface),
                            ("base.fk", base if base is not None else BASE.replace("{at}", at))):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
@@ -89,7 +93,8 @@ class Game:
         return layout.layout_file(self.path, self.flat(), CAT, **kw)
 
     def build(self):
-        return scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+        got = buildrun.call(steps_, self.dir, echo=lambda _l: None, resume=False)
+        return got.code, got.value
 
     def read(self, name):
         with open(os.path.join(self.dir, "out", name), encoding="utf-8") as fh:
@@ -129,11 +134,12 @@ class InstanceGroundTest(unittest.TestCase):
         self.assertEqual(got.placed, ["m"])
 
     def test_turned(self):
-        # a turned hint is the origin (3.0.1): the 16x24 turned frame's corner lands at 12, 2
+        # a turned hint is the origin (3.0.1; held as written since no-size): the 16x24 turned frame's
+        # first cell lands at 12, 2
         g = Game(self, self.t, at="@(27, 2, rot 1)")
         place, name, t, _n = territory.surface_terrain(g.path)
         flat = g.flat()
-        self.assertEqual(tuple(int(v) for v in flat.insts["m"].hints["at"]), (12, 2, 1))
+        self.assertEqual(tuple(int(v) for v in flat.insts["m"].hints["at"]), (27, 2, 1))
         got = layout.instance_ground(flat, CAT, "Gears", t, place, name)
         want = self.local((12, 2), 1)
         self.assertTrue(want)
@@ -155,13 +161,14 @@ net gear: m.g -> box
         place, name, t, _n = territory.surface_terrain(g.path)
         flat = g.flat()
         cx, cy, rot = (int(v) for v in flat.insts["n"].hints["at"])
-        self.assertEqual((cx, cy, rot), (18, 10, 2))
+        self.assertEqual((cx, cy, rot), (41, 25, 2))          # the origin, as written
+        cx, cy = cx - 23, cy - 15                              # its turned frame's first cell
         got = layout.instance_ground(flat, CAT, "Gears", t, place, name)
         self.assertEqual(got.placed, ["m", "n"])
         m, n = self.local((8, 2), 0), self.local((18, 10), 2)
         self.assertTrue(n - m)
         self.assertEqual(set(got.blocked), m | n)
-        self.assertIn("the union of the instances' ground", got.line("Gears", (24, 16)))
+        self.assertIn("the union of the instances' ground", got.line("Gears", (0, 0, 23, 15)))
 
     def test_a_paper_module_file_reads_no_ground(self):
         d = tempfile.mkdtemp(prefix="fkcliff-")
@@ -250,7 +257,7 @@ class ModuleTerritoryTest(unittest.TestCase):
     frames, cliffs included (a Stack's cells are rigid)."""
 
     BASE = GEARS + """\
-module Outer size 60x30 {
+module Outer box (0,0) (59,29) {
   port fe : in iron-plate @(0, 15, w)
   port g  : out iron-gear-wheel @(59, 15, e)
   c = Gears @(12, 6)

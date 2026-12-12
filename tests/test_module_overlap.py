@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from fkcore import centres, expand, fkp as fkpmod, lang, route
-from fkcore import fkb as fkbmod, script as scriptmod, steps as stepsmod
+from fkcore import build as buildmod, steps as stepsmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -14,14 +14,14 @@ CAT = Catalog.load()
 # pa's frame runs x 10..29, pb's x 26..45: they share columns 26..29. pa's output chest stands at
 # x 28, so its route must use the shared tiles
 TWO = """
-module PA size 20x10 {
+module PA box (0,0) (19,9) {
   c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
   a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(18, 5)
   net fe: c -> a
   net g: a -> b
 }
-module PB size 20x10 {
+module PB box (0,0) (19,9) {
   c = Chest<requester, item=iron-plate, rate=1> @(6, 5)
   a = Assembler<recipe=iron-gear-wheel> @(11, 6)
   b = Chest<provider> @(16, 5)
@@ -55,7 +55,7 @@ class OverlapTest(unittest.TestCase):
         checks = stepsmod._overlap_checks("base", flat, lay, CAT)
         self.assertEqual([c.code for c in checks], ["overlap"])
         self.assertIn("pb's share 4x10 tiles at 26,10..29,19", checks[0].msg)
-        self.assertNotIn("overlap", scriptmod.Build(tempfile.gettempdir(), resume=False).stops)
+        self.assertNotIn("overlap", buildmod.Draft(tempfile.gettempdir()).stops)
         self.assertEqual(fkpmod.invariants(lay, CAT), [])
 
     def test_both_route_through_the_shared_tiles(self):
@@ -89,14 +89,14 @@ class OverlapTest(unittest.TestCase):
 
     def test_a_port_inside_the_other_frame_is_named(self):
         text = """
-module PA size 20x10 {
+module PA box (0,0) (19,9) {
   port gear : out iron-gear-wheel @(19, 5, e)
   c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
   a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   net fe: c -> a
   net g: a -> gear
 }
-module PB size 20x10 {
+module PB box (0,0) (19,9) {
   c = Chest<requester, item=iron-plate, rate=1> @(6, 5)
   a = Assembler<recipe=iron-gear-wheel> @(11, 6)
   b = Chest<provider> @(16, 5)
@@ -169,10 +169,12 @@ class OverlapLeaveTest(unittest.TestCase):
                                          "modules"])
 
     def test_the_option_wants_pairs(self):
-        self.assertEqual(scriptmod._overlap_pairs(fkbmod.opts(["--overlap", "a+b,c/d+e"])),
+        self.assertEqual(buildmod._pairs([("a", "b"), ("c/d", "e")]),
                          {frozenset(("a", "b")), frozenset(("c/d", "e"))})
-        with self.assertRaises(fkbmod.FkbError):
-            scriptmod._overlap_pairs(fkbmod.opts(["--overlap", "a"]))
+        with self.assertRaises(stepsmod.StepError):
+            buildmod._pairs(["a"])
+        with self.assertRaises(stepsmod.StepError):
+            buildmod._pairs([("a", "b", "c")])
 
 
 if __name__ == "__main__":

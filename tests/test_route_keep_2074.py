@@ -15,12 +15,13 @@ import tempfile
 import unittest
 
 from fkcore import fkp
-from fkcore import script as scriptmod
+from fkcore import buildrun
+from fkcore.build import *  # noqa: F403 - the steps
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
 
-MODS = """module M size 30x14 {
+MODS = """module M box (0,0) (29,13) {
   port fe_in : in iron-plate @(0, 5, w)
   ga = Assembler<recipe=iron-gear-wheel> @(5, 2)
   box = Chest<provider, limit=4> @(20, 2)
@@ -42,16 +43,24 @@ net plates: smelt -> box
 """
 
 
+def _steps(game):
+    d = read_surface(game, "nauvis", cat=CAT,
+                     unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = read_terrain(d, "none")
+    d = elaborate(d, sized=False)
+    d = place(d)
+    d = route(d, only="stale", ug="yellow")
+    d = floorplan(d)
+    d = checks(d)
+    return write_layout(d)
+
+
 class KeepTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fk2074-")
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
-                                     "place t = t origin 0,0 rot 0 size 60x60\n")
-        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "place\nroute --only stale --ug yellow\nfloorplan\n"
-                                       "report_checks\nwrite_layout\n")
+                                     "place t = t origin 0,0 rot 0 box 0,0 59,59\n")
 
     def write(self, name, text):
         with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -62,9 +71,8 @@ class KeepTest(unittest.TestCase):
             return fh.read()
 
     def build(self):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+        got = buildrun.call(_steps, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0, got.log)
         return self.read("out/route.txt"), self.read("out/report_checks.txt")
 
     def route_of(self, net):

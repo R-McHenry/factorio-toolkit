@@ -6,10 +6,11 @@ import tempfile
 import unittest
 
 from fkcore import compose, expand, fkp, lang, robots, steps
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore import surface as surfacemod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
+from fkcore.transform import Transform
 
 CAT = Catalog.load()
 GEARS = """
@@ -21,6 +22,22 @@ net gear:      gears -> box
 """
 
 
+def robots_build(game, write=False):
+    """The paper build these tests run: route, cover robots, floorplan, checks (and write)."""
+    d = fb.read_surface(game, "nauvis", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "none")
+    d = fb.elaborate(d, sized=False)
+    d = fb.place(d)
+    d = fb.stock(d, "before_route")
+    d = fb.route(d, ug="yellow")
+    d = fb.cover_robots(d, "logistic")
+    d = fb.stock(d, "after_cover")
+    d = fb.floorplan(d)
+    d = fb.checks(d)
+    return fb.write_layout(d) if write else d
+
+
 def gears_layout():
     f = lang.parse(GEARS, "gears.fk")
     lay, _ = expand.expand_factory(elaborate(f, dict(f.modules), CAT, "gears"), CAT)
@@ -29,8 +46,8 @@ def gears_layout():
 
 
 def surface(lay, at, kit=True):
-    w, h = lay.size
-    text = f"fkp 2 surface nauvis\nplot gears origin {at[0]},{at[1]} rot 0 size {w}x{h}\n"
+    b = lay.box
+    text = f"fkp 2 surface nauvis\nplot gears origin {at[0]},{at[1]} rot 0 box {b[0]},{b[1]} {b[2]},{b[3]}\n"
     if kit:
         text += "cover kit robots\ne kit/r0 roboport 8,8\n"
     return compose.compose(fkp.loads(text), {"gears": lay}, CAT)
@@ -70,7 +87,7 @@ class RobotsTest(unittest.TestCase):
         self.assertIn("nothing to judge against", lines[0])
 
 
-WIDE = ("fkp 2 factory t\nsize 200x12\ninst m Literal origin 0,0 rot 0 sig -\n"
+WIDE = ("fkp 2 factory t\nbox 0,0 199,11\ninst m Literal origin 0,0 rot 0 sig -\n"
         "e m/c0 passive-provider-chest 2,2\ne m/c1 passive-provider-chest 190,2\n")
 
 
@@ -124,7 +141,7 @@ class JoinTest(unittest.TestCase):
         self.assertIn("networks, not one", laid.lines[0])
 
 
-GATED = ("fkp 2 factory t\nsize 80x12\ninst m Literal origin 0,0 rot 0 sig -\n"
+GATED = ("fkp 2 factory t\nbox 0,0 79,11\ninst m Literal origin 0,0 rot 0 sig -\n"
          "e m/c0 passive-provider-chest 2,2\n"
          "e m/i0 long-handed-inserter 2,3 N logistic=pipe<100\n"
          "e m/i1 long-handed-inserter 70,3 N logistic=iron-chest<20\n")
@@ -132,8 +149,8 @@ GATED = ("fkp 2 factory t\nsize 80x12\ninst m Literal origin 0,0 rot 0 sig -\n"
 
 def lab_surface(lay):
     """``lay`` as the one plot of a surface with no roboport of its own (a lab slot)."""
-    w, h = lay.size
-    return compose.compose(fkp.loads(f"fkp 2 surface lab\nplot t origin 0,0 rot 0 size {w}x{h}\n"),
+    b = lay.box
+    return compose.compose(fkp.loads(f"fkp 2 surface lab\nplot t origin 0,0 rot 0 box {b[0]},{b[1]} {b[2]},{b[3]}\n"),
                            {"t": lay}, CAT)
 
 
@@ -211,16 +228,12 @@ class LogisticGateTest(unittest.TestCase):
                "set gears.out: logistic=iron-gear-wheel<50\n")
         files = {"gears.fk": src,
                  "nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place gears = gears origin 0,0 rot 0 size 80x16\n",
-                 "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                     "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                     "place\nroute --ug yellow\ncover robots logistic\nfloorplan\nreport_checks\n"}
+                                   "place gears = gears origin 0,0 rot 0 box 0,0 79,15\n"}
         for name, text in files.items():
             with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        script = os.path.join(d, "nauvis.build.fkb")
-        code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+        ctx = buildrun.call(robots_build, d, echo=lambda _l: None, resume=False)
+        self.assertEqual(ctx.code, 0, ctx.log)
         with open(os.path.join(d, "out", "cover_robots.txt"), encoding="utf-8") as fh:
             text = fh.read()
         self.assertIn("cover robots logistic: 2 roboports laid, 0 of the design's stand; 2/2 "
@@ -229,13 +242,13 @@ class LogisticGateTest(unittest.TestCase):
                           if c.code in ("no-robots", "logistic-out-of-range")], [])
         # the same design on a free surface: cover robots places nothing, the floorplan says so
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("surface nauvis\nfree\nterrain none\nplace gears = gears origin 0,0 rot 0 size 80x16\n")
+            fh.write("surface nauvis\nfree\nterrain none\nplace gears = gears origin 0,0 rot 0 box 0,0 79,15\n")
         shutil.rmtree(os.path.join(d, "out"), True)
         for name in os.listdir(d):
             if name.endswith(".fkp"):
                 os.remove(os.path.join(d, name))
-        code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+        ctx = buildrun.call(robots_build, d, echo=lambda _l: None, resume=False)
+        self.assertEqual(ctx.code, 0, ctx.log)
         dead = [c for _s, c in ctx.found if c.code == "logistic-out-of-range"]
         self.assertEqual(len(dead), 1, dead)
         self.assertTrue(any("!! LOGISTIC OUT OF RANGE: 1 never fire" in ln for ln in ctx.log),
@@ -250,7 +263,7 @@ class LogisticGateTest(unittest.TestCase):
         self.assertIn("put a `Roboport` in the design", dead[0].msg)
 
 
-FAR = ("fkp 2 factory t\nsize 80x12\ninst m Literal origin 0,0 rot 0 sig -\n"
+FAR = ("fkp 2 factory t\nbox 0,0 79,11\ninst m Literal origin 0,0 rot 0 sig -\n"
        "e m/c0 passive-provider-chest 2,2\n")
 
 
@@ -285,9 +298,11 @@ KIT = [fkp.Layout("surface", "nauvis").entity("kit/r0", "roboport", 8, 8)]
 
 
 def places(at, rot=0, size=(14, 14)):
-    """The gears plot whose box on the surface has ``at`` as its first cell."""
-    p = fkp.Plot.at_corner("gears", at[0], at[1], rot, size[0], size[1])
-    return {"gears": surfacemod.Place("gears", "gears", p.x, p.y, size[0], size[1], rot)}
+    """The gears plot whose box on the surface has ``at`` as its first cell: its area the
+    factory's ``size`` columns and rows from its origin, the origin that far from ``at``."""
+    area = (0, 0, size[0] - 1, size[1] - 1) if rot % 2 == 0 else (0, 0, size[1] - 1, size[0] - 1)
+    low = Transform(0, 0, rot).box(area)
+    return {"gears": surfacemod.Place("gears", "gears", at[0] - low[0], at[1] - low[1], area, rot)}
 
 
 class SurfaceNetworkTest(unittest.TestCase):
@@ -314,29 +329,25 @@ class SurfaceNetworkTest(unittest.TestCase):
         for rot in range(4):
             where = places((14, -14), rot)
             (fx, fy, _r, _cr), = robots.served(where, KIT, {"gears": lay}, "gears", CAT)
-            # 5.1: a plot turns its factory about the plot's own frame (compose.plot_frame)
-            (x, y), _d = compose.turn_piece(CAT, "roboport", (fx, fy), None, rot,
-                                            compose.plot_frame(where["gears"]))
-            self.assertEqual((x + 14, y - 14), (8, 8), rot)
+            # a plot turns its factory about the plot's origin
+            (x, y), _d = compose.place_piece(CAT, "roboport", (fx, fy), None,
+                                             where["gears"].transform())
+            self.assertEqual((x, y), (8, 8), rot)
 
     def test_the_flow_counts_the_kit_roboport_of_the_surface_fkp(self):
         d = tempfile.mkdtemp(prefix="fkrobots-")
         self.addCleanup(shutil.rmtree, d, True)
         files = {"gears.fk": GEARS,
                  "nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place gears = gears origin 14,-14 rot 0 size 20x16\n",
-                 "nauvis.fkp": "fkp 2 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
-                 "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                     "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                     "place\nroute --ug yellow\ncover robots logistic\nfloorplan\nreport_checks\n"}
+                                   "place gears = gears origin 14,-14 rot 0 box 0,0 19,15\n",
+                 "nauvis.fkp": "fkp 2 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n"}
         for name, text in files.items():
             with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        script = os.path.join(d, "nauvis.build.fkb")
 
         def cover_txt():
-            code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
-            self.assertEqual(code, 0, ctx.log)
+            ctx = buildrun.call(robots_build, d, echo=lambda _l: None, resume=False)
+            self.assertEqual(ctx.code, 0, ctx.log)
             with open(os.path.join(d, "out", "cover_robots.txt"), encoding="utf-8") as fh:
                 return fh.read(), ctx
 
@@ -366,25 +377,20 @@ class OverStockTest(unittest.TestCase):
         # out of the kit roboport's reach: the step lays one roboport of its own
         files = {"gears.fk": GEARS,
                  "nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place gears = gears origin 200,-14 rot 0 size 20x16\n",
+                                   "place gears = gears origin 200,-14 rot 0 box 0,0 19,15\n",
                  "nauvis.fkp": "fkp 2 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
-                 "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                     "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                     "place\nroute --ug yellow\ncover robots logistic\nfloorplan\nreport_checks\n"
-                                     "write_layout\n",
                  os.path.join("out", "stock.json"): (
                      '{"tick": %s, "networks": 1, "read_at": 0, "what": "test", "stock": %s}\n'
                      % ("null" if tick is None else tick, stock))}
         for name, text in files.items():
             self.write(d, name, text)
-        return os.path.join(d, "nauvis.build.fkb")
+        return d
 
-    def build(self, script):
+    def build(self, game):
         said = []
-        code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=said.append, resume=False)
-        self.assertEqual(code, 0, ctx.log)
-        with open(os.path.join(os.path.dirname(script), "out", "cover_robots.txt"),
-                  encoding="utf-8") as fh:
+        ctx = buildrun.call(robots_build, game, True, echo=said.append, resume=False)
+        self.assertEqual(ctx.code, 0, ctx.log)
+        with open(os.path.join(game, "out", "cover_robots.txt"), encoding="utf-8") as fh:
             return fh.read(), [c for _s, c in ctx.found if c.code == "over-stock"], said
 
     def test_a_roboport_past_the_kit_is_a_check_and_short_in_the_bill(self):
@@ -416,7 +422,7 @@ class OverStockTest(unittest.TestCase):
 
     def test_no_stock_read_counts_nothing(self):
         script = self.game('{}', 0)
-        os.remove(os.path.join(os.path.dirname(script), "out", "stock.json"))
+        os.remove(os.path.join(script, "out", "stock.json"))
         _text, over, _said = self.build(script)
         self.assertEqual(over, [])
 

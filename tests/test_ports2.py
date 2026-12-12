@@ -25,12 +25,12 @@ CAT = Catalog.load()
 #: own belt carries 15/s. Through an ``X | X`` out port and an ``X | X`` in port, the crossing net is
 #: laid on both lanes.
 PLOT = """
-module Plot size 50x10 {
+module Plot box (0,0) (49,9) {
   port ore : out iron-ore | iron-ore @e
   row = MinerRow<n=30, resource=iron-ore> @(1, 1)
   net dig: row -> ore
 }
-module Base size 16x10 {
+module Base box (0,0) (15,9) {
   port ore : in iron-ore | iron-ore @w
   box = Chest<provider, limit=8> @(12, 4)
   net into: ore -> box
@@ -46,7 +46,7 @@ ONE_LANE = PLOT.replace("out iron-ore | iron-ore @e", "out iron-ore @e") \
 #: A small rib: the west port's partner is the feed chest, which stands 4 rows below the module's
 #: middle (an unpinned port faced its partner before 2.0.41; the middle was h // 2).
 RIB = """
-module Rib size 16x10 {
+module Rib box (0,0) (15,9) {
   port iron : in iron-plate @w
   port gear : out iron-gear-wheel @e
   g = AsmRow<n=1, recipe=iron-gear-wheel> @(2, 1)

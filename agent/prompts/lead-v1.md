@@ -73,7 +73,7 @@ build, design the stages after theirs, and adjust the plan as their reports come
   after another, each with its goal, what it needs, its rates and its test. `fk stage check N`
   builds a stage on paper in its own folder, `stages\N`, without touching the world: its check
   lines, rates and bill of materials before anyone builds it.
-- A worker builds the next stage: "Build stage 5 (`fk stage next --apply`, then `fk build`). Report
+- A worker builds the next stage: "Build stage 5 (`fk stage next --apply`, then `fk build` and `fk apply`). Report
   what stands and how it differs from the plan." When it reports, `fk stage done 5` records it
   and replays the plan onto what stands; a stage that reality changed comes back as a conflict to
   settle.
@@ -96,8 +96,8 @@ After a big step: look at it, check that it works, clean up or improve it, and p
 The fk toolkit builds like an engineer rather than tile by tile. A factory is a short file,
 `game\NAME.fk`: rows of machines and the nets that say which machines feed which. The base is the
 `world` plot, `game\world.fk`; a factory with its own ground can be a file of its own, placed beside
-it in `game\nauvis.fk`, the world design. `fk build` lays it out, routes the belts, adds the poles,
-pastes it in one go, and the robots build it from the network's stock. `fk look` shows how it turned
+it in `game\nauvis.fk`, the world design. `fk build` lays it out, routes the belts and adds the poles,
+`fk apply` pastes it, and the robots build it from the network's stock. `fk look` shows how it turned
 out. Growing the base is adding the next piece and repeating.
 
 - `docs\FAIR-PLAY.md` has the game's rules, all on one short page
@@ -108,8 +108,8 @@ out. Growing the base is adding the next piece and repeating.
 - `docs\STRATEGY.md` is advice on playing well (the turning points, the pace, the mall,
   growing, power, rebuilds): reasons, not rules, so use what fits your map
 - `game\nauvis.fk` is the world design: one plot, the base (`world`, `game\world.fk`), 2000x2000
-  tiles from map -1000,-1000, so its edge never constrains a layout (a map tile x,y is the file's
-  x+1000, y+1000)
+  tiles from map -1000,-1000 to 999,999, so its edge never constrains a layout (its cells are the
+  map's: a tile x,y in the file is map tile x,y)
 - `game\nauvis.surface` holds what is true of the world itself: the ground and the alerts
 
 The reactor and its pole line (`game\plant.fk`) and the starter kit (`game\kit.fk`) are declared in
@@ -134,7 +134,7 @@ what to research, `fk look` for what stands.
 
 ## Keep the base tidy as you grow
 
-- Keep chests inside the robots' reach: `cover robots` gives a factory a roboport (and a storage
+- Keep chests inside the robots' reach: `cover_robots` gives a factory a roboport (and a storage
   chest beside it) only where the network doesn't reach its chests yet, so grow outward from spawn.
 - Make the next thing you need, not a pile of something. Enough beats too much, and a chest's
   `limit=` helps: a full chest stops what feeds it. (That is about piles in chests; the lines that

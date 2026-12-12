@@ -5,8 +5,8 @@ render FILE.fkp`` each elaborate a file and report on it. Here each is a functio
 its result as data, with ``lines()`` beside for the text the command prints; ``__main__``
 parses the arguments, calls the function and prints.
 
-The build's own commands are functions in the modules that own their work: ``script.build``
-and ``script.write_python`` (``fk build``, ``fk to-python``), ``togame.run`` (``fk diff``,
+The build's own commands are functions in the modules that own their work: ``buildrun.build``
+(``fk build``), ``togame.run`` (``fk diff``,
 ``fk apply``), ``design.status``, ``design.hold``, ``design.unhold``, ``design.unroute``,
 ``design.seed_net`` and ``design.seeds`` (``fk status``, ``hold``, ``unhold``, ``unroute``,
 ``seed``, ``seeds``).
@@ -290,7 +290,8 @@ def render(path, cat=None) -> str:
     """``fk render FILE.fkp``: the layout drawn as text, its whole plot."""
     cat = cat or Catalog.load()
     lay = fkp.load(path)
-    w, h = lay.size
-    surface = fkp.loads(f"fkp 2 surface view\nplot {lay.name} at 0,0 rot 0 size {w}x{h}\n")
+    x0, y0, x1, y1 = lay.box
+    surface = fkp.loads(f"fkp 2 surface view\nplot {lay.name} origin 0,0 rot 0 box {x0},{y0} "
+                        f"{x1},{y1}\n")
     return compose.render(compose.compose(surface, {lay.name: lay}, cat), cat,
-                          (0, 0, w - 1, h - 1))
+                          (x0, y0, x1, y1))

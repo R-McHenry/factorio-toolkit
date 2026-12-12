@@ -101,6 +101,21 @@ sys.path.insert(0, ROOT)
 
 from fkcore import link  # noqa: E402
 
+#: the game folder's own build script in the fk lab checks: what any takes with no stock read,
+#: and the surface (fk lab builds on the lab surface with a workspace script of its own)
+NAUVIS_BUILD = '''from fkcore.build import *  # noqa: F403 - the steps
+
+
+def build(game, fresh=False):
+    return read_surface(game, "nauvis", fresh=fresh,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+
+
+if __name__ == "__main__":
+    import sys
+    build(sys.argv[1], fresh="--fresh" in sys.argv[2:])
+'''
+
 EXE = os.environ.get("FK_LAPTOP_FACTORIO",
                      r"C:\Program Files (x86)\Steam\steamapps\common\Factorio\bin\x64\factorio.exe")
 BASE = os.path.join(ROOT, "out", "laptop-server")
@@ -268,7 +283,7 @@ def check_own():
     watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
 
     def composed(text):
-        return compose.compose(fkp.loads("fkp 2 surface lab\nplot mini origin 10,0 rot 0 size 7x7\n"),
+        return compose.compose(fkp.loads("fkp 2 surface lab\nplot mini origin 10,0 rot 0 box 0,0 6,6\n"),
                                {"mini": fkp.loads(text)}, cat)
 
     def at(r, name, cell):
@@ -390,7 +405,7 @@ def check_ghosts():
         {"index": 1, "filters": [{"index": 1, "name": "iron-plate", "quality": "normal",
                                   "comparator": "=", "count": 12, "max_count": 10}]}]}},
                      separators=(",", ":"))
-    text = ("fkp 2 factory gh\nsize 12x6\nwire w red\n"
+    text = ("fkp 2 factory gh\nbox 0,0 11,5\nwire w red\n"
             "w w red box/c0 ~n/i0\n"
             "e m/m0 assembling-machine-2 1,1 recipe=iron-gear-wheel\n"
             f"e box/c0 requester-chest 3,0 config='{req}'\n"
@@ -412,7 +427,7 @@ def check_ghosts():
             "~b/b0": {"read": True, "read_mode": 1},
             "~b/u0": {"ug": "input", "d": 4}, "~b/u1": {"ug": "output", "d": 4},
             "power/p0": {"wires": "5x1"}, "power/p1": {"wires": "5x1"}}
-    sur = compose.compose(fkp.loads("fkp 2 surface lab\nplot gh origin 320,320 rot 0 size 12x6\n"),
+    sur = compose.compose(fkp.loads("fkp 2 surface lab\nplot gh origin 320,320 rot 0 box 0,0 11,5\n"),
                           {"gh": fkp.loads(text)}, cat)
     rows = applymod.scope_rows(sur, cat=cat)
     pos = json.dumps([[r["name"], float(r["x"]), float(r["y"]), r["src"].split(":gh/")[-1]]
@@ -579,7 +594,7 @@ def check_turned():
     from fkcore import apply as applymod, compose, fkp
     from fkcore.catalog import Catalog
     cat, s, f = Catalog.load(), "lab", "lab"
-    text = ("fkp 2 factory tu\nsize 10x3\n"
+    text = ("fkp 2 factory tu\nbox 0,0 9,2\n"
             "e ~b/b0 transport-belt 0,0 E net=b\n"
             "e ~b/b1 transport-belt 1,0 E net=b\n"
             "e ~b/b2 transport-belt 2,0 E net=b\n"
@@ -588,7 +603,7 @@ def check_turned():
             "e ~b/b3 transport-belt 7,0 E net=b\n"
             "e ~b/s0 splitter 8,1 E net=b\n"
             "e ~b/i0 inserter 2,1 N net=b\n")
-    sur = compose.compose(fkp.loads("fkp 2 surface lab\nplot tu origin 320,320 rot 0 size 10x3\n"),
+    sur = compose.compose(fkp.loads("fkp 2 surface lab\nplot tu origin 320,320 rot 0 box 0,0 9,2\n"),
                           {"tu": fkp.loads(text)}, cat)
     # what stands first (name, origin cell, direction, underground end): b0 turned round, b1 a
     # quarter turn off, b2 as designed, the two underground ends swapped, b3 as designed, the
@@ -751,7 +766,7 @@ rcon.print(string.format('drop %.1f,%.1f pickup %.1f,%.1f', i.drop_position.x, i
 #: a storage chest's filter and a constant combinator
 SET = """\
 fkp 2 factory set
-size 12x6
+box 0,0 11,5
 wire w red
 e m/m0 assembling-machine-2 1,1 recipe=iron-gear-wheel read=contents
 e m/i0 inserter 4,0 E logistic=iron-plate<50
@@ -782,7 +797,7 @@ def check_settings():
         {"index": 1, "filters": [{"index": 1, "name": "iron-plate", "quality": "normal",
                                   "comparator": "=", "count": 100}]}]}})
     lay.entities["m/c1"].attrs["config"] = codec.config_text({"bar": 2})
-    composed = compose.compose(fkp.loads("fkp 2 surface lab\nplot set origin 10,0 rot 0 size 12x6\n"),
+    composed = compose.compose(fkp.loads("fkp 2 surface lab\nplot set origin 10,0 rot 0 box 0,0 11,5\n"),
                                {"set": lay}, cat)
     area = (8, -2, 23, 7)
     tweak = """
@@ -1000,7 +1015,7 @@ def _strip_reset(bp):
 #: a condition on i1; three poles stand in each other's reach (two wires in the design)
 ROBOTS_V1 = """\
 fkp 2 factory rb
-size 20x12
+box 0,0 19,11
 wire w red
 w w red box/c0 ~n/i0
 e power/p0 small-electric-pole 2,2
@@ -1071,9 +1086,9 @@ def check_robots():
     from fkcore.catalog import Catalog
     cat, s, f = Catalog.load(), "lab", "lab"
     watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
-    plots = ("fkp 2 surface lab\nplot rb origin 0,0 rot 0 size 20x12\n"
-             "plot pb origin 0,12 rot 0 size 20x4\n")
-    pb = ("fkp 2 factory pb\nsize 20x4\ne power/q0 small-electric-pole 4,0\n"
+    plots = ("fkp 2 surface lab\nplot rb origin 0,0 rot 0 box 0,0 19,11\n"
+             "plot pb origin 0,12 rot 0 box 0,0 19,3\n")
+    pb = ("fkp 2 factory pb\nbox 0,0 19,3\ne power/q0 small-electric-pole 4,0\n"
           "e power/q1 small-electric-pole 8,0\n")
 
     def composed(text):
@@ -1178,7 +1193,7 @@ rcon.print(helpers.table_to_json(o))"""
 #: file a sim play pastes; k1 is also built by test setup before the paste (an end that stands)
 GHOST_WIRES = """\
 fkp 2 factory gw
-size 10x3
+box 0,0 9,2
 e c/d0 decider-combinator 0,1
 e c/a0 arithmetic-combinator 2,1
 e k/k0 wooden-chest 4,0
@@ -1294,7 +1309,7 @@ def check_ghost_wires():
 #: 5.1 wire ports (exp10 finding 19): a sealed module whose chest-to-chest hand is gated by
 #: its wire port; the constant outside drives the port's wire from 12 tiles off
 WIRE_PORT = """
-module Gate size 8x5 {
+module Gate box (0,0) (7,4) {
   port ctl : wire red @(7, 2, e)
   src = Chest<requester, item=iron-plate, rate=1/s> @(1, 2)
   dst = Chest<plain> @(3, 2)
@@ -1407,7 +1422,7 @@ def rep_design(rows, records, cat):
 
 STALE_V1 = """\
 fkp 2 factory rb
-size 12x10
+box 0,0 11,9
 e power/p0 small-electric-pole 1,4
 e power/p1 small-electric-pole 7,4
 e box/c0 wooden-chest 2,2
@@ -1456,7 +1471,7 @@ def check_stale_hands():
     from fkcore.catalog import Catalog
     cat, f = Catalog.load(), "lab"
     watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
-    plots = "fkp 2 surface lab\nplot rb origin 0,0 rot 0 size 12x10\n"
+    plots = "fkp 2 surface lab\nplot rb origin 0,0 rot 0 box 0,0 11,9\n"
 
     def composed(text):
         return compose.compose(fkp.loads(plots), {"rb": fkp.loads(text)}, cat)
@@ -1566,9 +1581,8 @@ def check_lab():
     os.makedirs(game)
     shutil.copy(os.path.join(ROOT, "agent", "docs", "examples", "smelting.fk"), game)
     for name, text in (("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
-                        "catalog  base\n\nplace iron = smelting origin 10,90 rot 0 size 26x26\n"),
-                       ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                            "read_surface nauvis\n")):
+                        "catalog  base\n\nplace iron = smelting origin 10,90 rot 0 box 0,0 25,25\n"),
+                       ("nauvis.build.py", NAUVIS_BUILD)):
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
     for k in range(100):
@@ -1663,9 +1677,9 @@ def check_fixes():
                      "rcon.print(table.concat(o, ' '))").strip()
 
     def design(plot, x, y, w, h, text):
-        return compose.compose(fkp.loads(f"fkp 2 surface lab\nplot {plot} origin {x},{y} rot 0 size "
-                                         f"{w}x{h}\n"),
-                               {plot: fkp.loads(f"fkp 2 factory {plot}\nsize {w}x{h}\n"
+        return compose.compose(fkp.loads(f"fkp 2 surface lab\nplot {plot} origin {x},{y} rot 0 box "
+                                         f"0,0 {w - 1},{h - 1}\n"),
+                               {plot: fkp.loads(f"fkp 2 factory {plot}\nbox 0,0 {w - 1},{h - 1}\n"
                                                 "cover robots robots roboport=roboport\n" + text)},
                                cat)
 
@@ -2144,7 +2158,7 @@ def _check_stats_save(save):
 #: 2.1 open circuits: a building the toolkit never modelled, written with Entity kinds of the
 #: prelude and raw settings only; the panel's wire is 34 tiles long, so it hops along poles
 ALERT_FK = """# a programmable speaker and a display panel warn when the plate chest runs low
-size 48x12
+box (0,0) (47,11)
 
 box  = Chest<storage>   @(2, 4)
 spk  = Alarm<bp.alert_parameters={show_alert: true, show_on_map: true, icon_signal_id: iron-plate,
@@ -2164,16 +2178,14 @@ def check_circuits():
     text; then the diff, before and after raw fields are changed by hand."""
     import json
     import tempfile
-    from fkcore import lab
-    from fkcore import script as scriptmod
+    from fkcore import buildrun, lab, togame
     run = tempfile.mkdtemp(prefix="fkcircuits-")
     game = os.path.join(run, "game")
     os.makedirs(game)
     for name, text in (("alert.fk", ALERT_FK),
                        ("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
-                        "catalog  base\n\nplace alert = alert origin 10,10 rot 0 size 48x12\n"),
-                       ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                            "read_surface nauvis\n")):
+                        "catalog  base\n\nplace alert = alert origin 10,10 rot 0 box 0,0 47,11\n"),
+                       ("nauvis.build.py", NAUVIS_BUILD)):
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
     # AREA is the slot's box, filled in per call (the Lua has % signs of its own)
@@ -2230,15 +2242,15 @@ def check_circuits():
                 ok &= got["speaker"]["fulfilled"] is holds and got["panel"]["shows"] == shows
                 ok &= got["speaker"]["sees"] == n and got["panel"]["sees"] == n
             ws = lab.workspace(game, "alert")
-            with open(os.path.join(ws, "lab.build.fkb"), encoding="utf-8") as fh:
-                script = [ln for ln in fh.read().splitlines() if not ln.startswith("apply")]
-            with open(os.path.join(ws, "check.fkb"), "w", encoding="utf-8") as fh:
-                fh.write("\n".join(script) + "\n")
 
             def hand():
-                _code, ctx = scriptmod.run_fkb(os.path.join(ws, "check.fkb"),
-                                               echo=lambda _s: None, link=r, game=True, resume=False)
-                return [c.msg for _step, c in ctx.found if c.code == "by-hand"]
+                # the workspace's build again, then its diff (no apply): the hand edits found
+                buildrun.run(os.path.join(ws, "lab.build.py"), ws, echo=lambda _s: None,
+                             resume=False)
+                _code, g = togame.lines(ws, [togame.line("diff", scope="all")],
+                                        stop_on=("invariant",), echo=lambda _s: None, link=r,
+                                        label="lab.build.py")
+                return [c.msg for _step, c in (g.found if g else []) if c.code == "by-hand"]
             before = hand()
             print(f"hand edits after the build: {len(before)}")
             r.lua(edit.replace("AREA", box))
@@ -2257,7 +2269,7 @@ def check_circuits():
 #: east, one electric drill on uranium, its ore onto the cell's through belt; three cells, the acid
 #: from an infinity pipe outside the Stack, the ore into a chest.
 FLUIDPORTS = """
-module AcidDrill size 7x7 {
+module AcidDrill box (0,0) (6,6) {
   port acid_in  : in  sulfuric-acid @(0, 0, w)
   port acid_out : out sulfuric-acid @(6, 0, e)
   port ore_in   : in  uranium-ore   @(0, 6, w)
@@ -2290,9 +2302,8 @@ def check_fluidports(seconds=60):
     os.makedirs(game)
     for name, text in (("acid.fk", FLUIDPORTS),
                        ("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
-                        "catalog  base\n\nplace acid = acid origin 0,0 rot 0 size 34x10\n"),
-                       ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                            "read_surface nauvis\n")):
+                        "catalog  base\n\nplace acid = acid origin 0,0 rot 0 box 0,0 33,9\n"),
+                       ("nauvis.build.py", NAUVIS_BUILD)):
         with open(os.path.join(game, name), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
     out, ok = [], {}
@@ -2441,22 +2452,32 @@ for _, n in pairs({'medium-electric-pole', 'assembling-machine-1'}) do st.insert
 rcon.print('ok')"""
 
 
+def _flow_steps(game):
+    """The flow up to write_layout, on paper (no size step: elaborate reads no sizing)."""
+    from fkcore import build as B
+    d = B.read_surface(game, "nauvis",
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d, sized=False)
+    d = B.report_rates(d)
+    d = B.place(d)
+    d = B.route(d, only="stale", ug="yellow")
+    d = B.cover_power(d, pole="medium-electric-pole")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
+
 def _flow_build(files, name):
-    """Build a .fk on paper in a temp dir (the flow up to write_layout): -> its .fkp Layout."""
+    """Build a .fk on paper in a temp dir (the flow up to write_layout): -> (its .fkp Layout,
+    the build's last step data)."""
     import tempfile
-    from fkcore import fkp
-    from fkcore import script as scriptmod
+    from fkcore import buildrun, fkp
     d = tempfile.mkdtemp(prefix="fkpower-")
-    files = dict(files)
-    files.setdefault("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                         "read_surface nauvis\nread_terrain none\nelaborate\n"
-                     "report_rates\nplace\nroute --only stale --ug yellow\n"
-                     "cover power --pole medium-electric-pole\nfloorplan\nreport_checks\n"
-                     "write_layout\n")
-    for fn, text in files.items():
+    for fn, text in dict(files).items():
         with open(os.path.join(d, fn), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
-    code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), echo=lambda _l: None, resume=False)
+    ctx = buildrun.call(_flow_steps, d, echo=lambda _l: None, resume=False).value
     lay = fkp.load(os.path.join(d, f"{name}.fkp"))
     shutil.rmtree(d, True)
     return lay, ctx
@@ -2474,9 +2495,9 @@ def check_domains():
     cat, f = Catalog.load(), "lab"
     lay, _ctx = _flow_build({"pair.fk": PAIR_FK, "nauvis.surface":
                              "surface nauvis\nmode play\nterrain none\n"
-                             "place pair = pair origin 0,0 rot 0 size 16x10\n"}, "pair")
-    plots = fkp.loads("fkp 2 surface lab\nplot one origin 0,0 rot 0 size 16x10\n"
-                      "plot two origin 0,20 rot 0 size 16x10\n")
+                             "place pair = pair origin 0,0 rot 0 box 0,0 15,9\n"}, "pair")
+    plots = fkp.loads("fkp 2 surface lab\nplot one origin 0,0 rot 0 box 0,0 15,9\n"
+                      "plot two origin 0,20 rot 0 box 0,0 15,9\n")
     s = compose.compose(plots, {"one": lay, "two": lay}, cat)
     # each design pole's origin cell and domain
     poles = {k: ((e.x, e.y), e.attrs.get("domain") or "a")  # scan: compose.Placed holds its origin cell
@@ -2592,9 +2613,8 @@ def check_powershed():
     os.makedirs(game)
     for name, text in (("shed.fk", SHED_FK),
                        ("nauvis.surface", "surface  nauvis\nmode     play\nterrain  none\n"
-                        "catalog  base\n\nplace shed = shed origin 10,10 rot 0 size 30x12\n"),
-                       ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                            "read_surface nauvis\n")):
+                        "catalog  base\n\nplace shed = shed origin 10,10 rot 0 box 0,0 29,11\n"),
+                       ("nauvis.build.py", NAUVIS_BUILD)):
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
     ok = {}
@@ -2806,7 +2826,7 @@ def check_drops(seconds=20):
 #: check_machines' design: a learned foundry wrapped as a Literal, in a cell, three stacked in a
 #: sealed line whose open ports the lab feeds (molten iron in, gears out)
 _FOUNDRY_LINE = """
-module FoundryCell size 5x8 {
+module FoundryCell box (0,0) (4,7) {
   port g_in   : in  iron-gear-wheel @(0, 0, w)
   port g_out  : out iron-gear-wheel @(4, 0, e)
   port mi_in  : in  molten-iron     @(0, 7, w)
@@ -2816,7 +2836,7 @@ module FoundryCell size 5x8 {
   net mi: mi_in -> m.f, mi_out
   net g: g_in, m.f -> g_out
 }
-module FoundryLine size 17x8 {
+module FoundryLine box (0,0) (16,7) {
   port mi : in  molten-iron     @(0, 7, w)
   port g  : out iron-gear-wheel @(16, 0, e)
   s = Stack<cell=FoundryCell, n=3> @(1, 0)
@@ -3007,10 +3027,9 @@ def check_machines(seconds=30):
                                                          "recipe": "casting-iron-gear-wheel"}],
                                            "names": {"f": 0}}),
              "nauvis.surface": "surface  nauvis\nmode     play\nterrain  none\ncatalog  base\n\n"
-                               "place line = foundries origin 0,0 rot 0 size 24x12\n"
-                               "place piped = piped origin 0,14 rot 0 size 28x12\n",
-             "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                 "read_surface nauvis\n"}
+                               "place line = foundries origin 0,0 rot 0 box 0,0 23,11\n"
+                               "place piped = piped origin 0,14 rot 0 box 0,0 27,11\n",
+             "nauvis.build.py": NAUVIS_BUILD}
     for name, text in files.items():
         with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
             fh.write(text)
@@ -3071,7 +3090,7 @@ def check_machines(seconds=30):
 #: inserter reaching 1 west and 2 east (bob-long-inserters-1's range), and one with no vectors
 BOBINS = """\
 fkp 2 factory bi
-size 20x8
+box 0,0 19,7
 e box/a wooden-chest 2,2
 e ~n/i0 inserter 2,3 N net=n pick=0,-1 drop=1,0
 e box/b wooden-chest 3,3
@@ -3126,7 +3145,7 @@ def check_bobinserters():
         cat, s, f = Catalog.load(), "lab", "lab"
         watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
         lay = fkp.loads(BOBINS)
-        v1 = compose.compose(fkp.loads("fkp 2 surface lab\nplot bi origin 0,0 rot 0 size 20x8\n"),
+        v1 = compose.compose(fkp.loads("fkp 2 surface lab\nplot bi origin 0,0 rot 0 box 0,0 19,7\n"),
                              {"bi": lay}, cat)
         area = (-2, -2, 21, 11)
         ax, ay = cat.centre_of("inserter", (16, 3), 0)       # the single ghost at cell 16,3

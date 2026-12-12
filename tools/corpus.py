@@ -667,14 +667,14 @@ def grow_frame(lay, cat):
         for x, y in lay.cells(cat, e):
             xs.append(x)
             ys.append(y)
-    if not xs or lay.size is None:
+    if not xs or lay.box is None:
         return None
-    w, h = max(lay.size[0], max(xs) + 1), max(lay.size[1], max(ys) + 1)
-    if (w, h) == tuple(lay.size):
+    b = tuple(lay.box)
+    new = (min(b[0], min(xs)), min(b[1], min(ys)), max(b[2], max(xs)), max(b[3], max(ys)))
+    if new == b:
         return None
-    old = list(lay.size)
-    lay.size = (w, h)
-    return [old, [w, h]]
+    lay.box = new
+    return [list(b), list(new)]
 
 
 def run_rounds(e, cat, rounds, only=None, all_rounds=False, ladder=None, out_dir=None,

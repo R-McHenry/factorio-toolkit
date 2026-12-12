@@ -11,7 +11,7 @@ well and report back what you learned. Rory watches the world and enjoys seeing 
   Git Bash. It reaches the game for you, and every command takes `--help`.
 - `game\`: the factories (`NAME.fk`), the world design `nauvis.fk` (one plot: the base), the base's
   own file `world.fk` with the reactor (`plant.fk`) and the kit (`kit.fk`) in it, `nauvis.surface`
-  (the world's own facts: ground and alerts) and the build script `nauvis.build.fkb`. The `.fkp`
+  (the world's own facts: ground and alerts) and the build script `nauvis.build.py` (Python). The `.fkp`
   files beside them are layouts the toolkit writes: read them, never edit them.
 - `docs\FAIR-PLAY.md` has the game's rules. `docs\START.md` is the first hour (one example
   from copy to look), `docs\EXAMPLES.md` the chapters (one idea each, every one a file that

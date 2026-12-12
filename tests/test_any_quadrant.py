@@ -1,11 +1,11 @@
 """Frames in any quadrant (ISOTROPY-AUDIT migration step 3): one small test per promise.
 
 - A ``box (x0,y0) (x1,y1)`` module is sealed around its origin at every rot, its inside where
-  ``flat.tree`` puts it, and ``@w2`` counts from the box's own corner.
+  ``flat.tree`` puts it, and a pinned port names its own cell in the module's cells.
 - A ``shape`` with corners behind the origin is a frame, not a ``bad-shape``.
-- ``fk layout --write`` writes a box module's hints as the designer wrote them.
-- A factory reaches behind its origin: ``Layout.low``, the ``box`` line, no invariant broken.
-- A plot turns its factory about its origin cell, whatever the factory's size.
+- ``fk layout --write`` writes a box module's hints as the designer wrote them (SPEC G8).
+- A factory reaches behind its origin: its ``box`` line, no invariant broken.
+- A plot turns its factory about its origin cell, whatever the factory's frame.
 """
 import itertools
 import unittest
@@ -69,15 +69,13 @@ l = L @(30, 30)
 
 class WrittenHintTest(unittest.TestCase):
     def test_layout_writes_the_designers_hints(self):
+        # SPEC G8: past the parser a hint is the origin and turn as written, never a corner
         for rot in range(4):
             flat = flat_of(BOX.replace("ROT", str(rot)))
-            for path in ("m", "m/c", "m/d"):
-                inst = flat.insts[path]
-                laid = inst.hints.get("origin") or inst.hints["at"]
-                self.assertEqual(expand.designer_hint(flat, path, laid)[:2],
-                                 tuple(inst.hints["written"][:2]), f"{path} rot {rot}")
-            corner = flat.insts["m"].hints["at"]
-            at = layout.hint_placement(corner, expand._own_frame(flat, "m", CAT, {}))
+            written = {"m": (20, 20, rot), "m/c": (-3, -2, 0), "m/d": (2, 1, 0)}
+            for path, want in written.items():
+                self.assertEqual(tuple(flat.insts[path].hints["at"]), want, f"{path} rot {rot}")
+            at = flat.insts["m"].hints["at"]
             self.assertEqual(layout.spec_hint(flat, CAT, "m", at), (20, 20, rot))
 
 
@@ -97,17 +95,17 @@ d = Chest<provider> @(3, 2)
 
     def test_a_frame_from_the_origin_is_written_as_before(self):
         lay, _notes = expand.expand_factory(flat_of("d = Chest<provider> @(3, 2)"), CAT)
-        self.assertIn("\nsize 4x3\n", fkp.dumps(lay))
+        self.assertIn("\nbox 0,0 3,2\n", fkp.dumps(lay))
 
 
 class PlotFrameTest(unittest.TestCase):
     def test_a_plot_turns_its_factory_about_its_origin(self):
-        surface = fkp.loads("fkp 2 surface s\nplot f origin 119,50 rot 1 size 20x30\n")
-        for size in ("3x2", "9x5"):          # the factory's size moves nothing
-            fac = fkp.loads(f"fkp 2 factory f\nsize {size}\ne c/c0 wooden-chest 0,0\n")
+        surface = fkp.loads("fkp 2 surface s\nplot f origin 119,50 rot 1 box 0,0 29,19\n")
+        for box in ("0,0 2,1", "0,0 8,4"):   # the factory's frame moves nothing
+            fac = fkp.loads(f"fkp 2 factory f\nbox {box}\ne c/c0 wooden-chest 0,0\n")
             s = compose.compose(surface, {"f": fac}, CAT)
             e = s.entities["s:f/c/c0"]
-            self.assertEqual((e.x, e.y), (119, 50), size)     # (0, 0) stands on the origin
+            self.assertEqual((e.x, e.y), (119, 50), box)      # (0, 0) stands on the origin
         self.assertEqual(surface.plots["f"].box(), (100, 50, 119, 79))
 
 

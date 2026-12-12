@@ -44,23 +44,23 @@ class TestSharedGameFolder(unittest.TestCase):
         # build that found them there and not in the design ordered the shared start taken up
         self.assertFalse(left & {"plant.fk", "kit.fk", "kit.json", "plant-w3.json", "nauvis.fkp",
                                  "world.fkp"})
-        self.assertTrue({"cells.fk", "routing.fk", "prelude.fk", "nauvis.build.fkb",
+        self.assertTrue({"cells.fk", "routing.fk", "prelude.fk", "nauvis.build.py",
                          "nauvis.surface"} <= left)
         world = self.read("world.fk")
         self.assertNotIn("import", world)
-        self.assertIn("world = World @(0, 0) size 64x64    # not claimed yet", self.read("nauvis.fk"))
+        self.assertIn("world = World @(0, 0) box (0,0) (63,63)    # not claimed yet", self.read("nauvis.fk"))
         surface = self.read("nauvis.surface")
         self.assertIn("surface  nauvis", surface)
         self.assertIn("design   nauvis.fk", surface)
 
     def test_a_plot_given_at_once(self):
         join.shape_game(self.game, (36, -24, 68, 8))
-        self.assertIn("\nworld = World @(36, -24) size 32x32\n", self.read("nauvis.fk"))
+        self.assertIn("\nworld = World @(36, -24) box (0,0) (31,31)\n", self.read("nauvis.fk"))
 
     def test_a_claim_moves_the_plot_line(self):
         join.shape_game(self.game)
         line = commons.set_plot(self.game, [100, -50, 228, 78])
-        self.assertEqual(line, "world = World @(100, -50) size 128x128")
+        self.assertEqual(line, "world = World @(100, -50) box (0,0) (127,127)")
         text = self.read("nauvis.fk")
         self.assertIn(f"\n{line}\n", text)
         self.assertEqual(text.count("world = World"), 1)

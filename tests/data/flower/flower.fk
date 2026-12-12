@@ -11,7 +11,7 @@ import RiverRidge from "river_ridge.fk"
 import Core from "core.fk"
 
 # corridor N: pass-throughs only
-module CorrN size 342x18 {
+module CorrN box (0,0) (341,17) {
   port circuit_rp_ridge_i : inout advanced-circuit | productivity-module @(101, 0, n)
   port circuit_rp_ridge_o : inout advanced-circuit | productivity-module @(2, 17, s)
   port circuit_g_meadow_i : inout electronic-circuit @(81, 0, n)
@@ -51,7 +51,7 @@ module CorrN size 342x18 {
 }
 
 # corridor E: pass-throughs only
-module CorrE size 18x424 {
+module CorrE box (0,0) (17,423) {
   port circuit_rg_works_i : inout advanced-circuit | electronic-circuit @(1, 0, n)
   port circuit_rg_works_o : inout advanced-circuit | electronic-circuit @(17, 314, e)
   port fen_plastic_out1_i : inout plastic-bar | plastic-bar @(17, 24, e)
@@ -105,7 +105,7 @@ module CorrE size 18x424 {
 }
 
 # corridor S: pass-throughs only
-module CorrS size 342x18 {
+module CorrS box (0,0) (341,17) {
   port fen_plastic_mesa_i : inout plastic-bar | plastic-bar @(333, 0, n)
   port fen_plastic_mesa_o : inout plastic-bar | plastic-bar @(230, 17, s)
   port mesa_lds_i : inout low-density-structure @(170, 17, s)
@@ -121,7 +121,7 @@ module CorrS size 342x18 {
 }
 
 # corridor W: pass-throughs only
-module CorrW size 18x424 {
+module CorrW box (0,0) (17,423) {
   port circuit_rp_ridge_i : inout advanced-circuit | productivity-module @(2, 0, n)
   port circuit_rp_ridge_o : inout advanced-circuit | productivity-module @(0, 12, w)
   port circuit_g_meadow_i : inout electronic-circuit @(8, 0, n)
@@ -162,7 +162,7 @@ module CorrW size 18x424 {
   lanes p_ridge_tap3_a | p_ridge_tap3_b
 }
 
-module Flower size 900x1024 {
+module Flower box (0,0) (899,1023) {
   port circuit_cu_ore1 : in copper-ore | copper-ore @(356, 0, n)
   port circuit_fe_ore1 : in iron-ore | iron-ore @(376, 0, n)
   port circuit_cu_ore2 : in copper-ore | copper-ore @(404, 0, n)

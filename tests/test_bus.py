@@ -65,7 +65,7 @@ class TemplateTest(unittest.TestCase):
         # his ghosts read from the lead world; the template's frame is his y 7..12
         frag = fragment("Bus", dict(RORY), [], [])
         ents = frag.entities
-        self.assertEqual(frag.size, (54, 6))
+        self.assertEqual(frag.box, (0, 0, 53, 5))
         rows, _wires = literal.read_entities(os.path.join(EXAMPLES, "bus4.json"))
         his = {(r[0], r[1], r[2]): r for r in rows}
         mine = {(e.name, e.cell[0], e.cell[1] + 7): e for e in ents}
@@ -568,7 +568,8 @@ class JudgedBusTest(unittest.TestCase):
         with open(os.path.join(EXAMPLES, "bus4.fk"), encoding="utf-8") as fh:
             b = Build(fh.read(), size="200x200")
         self.addCleanup(b.close)
-        flat, lay = b.ctx.flats["t"], b.ctx.layouts["t"]
+        d = b.ctx.value or b.ctx.load()
+        flat, lay = d.flats["t"], d.layouts["t"]
         j = steps.judge(flat, lay, CAT, steps.asks(flat, CAT))
         self.assertTrue(j.verdict.complete, [n for n in j.nets.values() if n.status != "complete"])
         self.assertEqual(j.nets["fe"].got, 2.0)

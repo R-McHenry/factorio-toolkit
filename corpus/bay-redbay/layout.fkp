@@ -1,5 +1,5 @@
 fkp 2 factory bay_redbay
-size 68x132
+box 0,0 67,131
 inst bay_redbay Bay_redbay origin 4,4 rot 0 sig 5235340208
 inst bay_redbay/c1 RedChain origin 8,5 rot 0 sig 63afce735a
 inst bay_redbay/c1/cu/0 FurnB ore=copper-ore plate=copper-plate origin 28,37 rot 0 sig 7fcb2a25ed

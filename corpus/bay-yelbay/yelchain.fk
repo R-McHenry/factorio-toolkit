@@ -3,7 +3,7 @@
 # by belt from the RF bay beside it in the science band, under the outer lane (11-07).
 import Asm3B from "scicells.fk"
 
-module YelChain size 24x44 {
+module YelChain box (0,0) (23,43) {
   port low_density_structure_in : in low-density-structure @(3, 43, s)
   port processing_unit_in       : in processing-unit       @(5, 43, s)
   port rf_in : in  flying-robot-frame | flying-robot-frame @(9, 43, s)

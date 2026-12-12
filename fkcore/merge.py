@@ -136,8 +136,8 @@ def _rename(e, sub, lay, prefix, nets, dx, dy):
 def _fold(game, sources, into, plot, change, existing=None):
     """Write ``into``.fk/.fkp from ``sources`` [(name, fk text, fkp Layout or None, dx, dy)]."""
     imports, modules, insts, bodies = [], [], [], []
-    lay = existing or fkpmod.Layout("factory", into, (plot.w, plot.h))
-    lay.size = (plot.w, plot.h)
+    lay = existing or fkpmod.Layout("factory", into, tuple(plot.area))
+    lay.box = tuple(plot.area)
     for name, text, sub, dx, dy in sources:
         imp, mods, body = _split_fk(text)
         imports += [i for i in imp if i not in imports]
@@ -183,9 +183,9 @@ def merge(game, names, into) -> Change:
     for p in ps[1:]:
         box = cells.union(box, p.box())
     x0, y0, x1, y1 = box
-    # unturned plots: the merged plot's origin is its first cell, and each old plot's origin a
-    # step from it
-    plot = surfacemod.Place(into, into, x0, y0, x1 - x0 + 1, y1 - y0 + 1)
+    # unturned plots: the merged plot's origin is its box's first cell, and each old plot's
+    # origin a step from it
+    plot = surfacemod.Place(into, into, x0, y0, (0, 0, x1 - x0, y1 - y0))
     for other, p in sf.places.items():
         if other in names or p.lifecycle == "retired":
             continue
@@ -213,8 +213,8 @@ def merge(game, names, into) -> Change:
     if kept:
         change.add("kept " + ", ".join(f"{m}.fk" for m in kept) + ": other plots still place it")
     _rewrite_surface(sfile, names, plot)
-    change.add(f"surface: {', '.join(names)} -> {into} plot origin {plot.x},{plot.y} size "
-               f"{plot.w}x{plot.h}; "
+    change.add(f"surface: {', '.join(names)} -> {into} plot origin {plot.x},{plot.y} box "
+               f"{plot.area[0]},{plot.area[1]} {plot.area[2]},{plot.area[3]}; "
                f"robot covers renamed; the old .fk/.fkp files are folded into {into}")
     return change
 

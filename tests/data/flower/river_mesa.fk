@@ -7,7 +7,7 @@ import LdsB, SpringN from "mesacells.fk"
 import Beacon1 from "flowercells.fk"
 import Split from "routing.fk"
 
-module RiverMesa size 200x260 {
+module RiverMesa box (0,0) (199,259) {
   port cu_ore1 : in copper-ore | copper-ore @(34, 0, n)
   port cu_ore2 : in copper-ore | copper-ore @(74, 0, n)
   port cu_ore3 : in copper-ore | copper-ore @(114, 0, n)

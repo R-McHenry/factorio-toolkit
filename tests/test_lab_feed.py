@@ -10,10 +10,10 @@ import tempfile
 import unittest
 
 from fkcore import alone, standin
-from fkcore import script as scriptmod
+from fkcore import buildrun
 
 MODS = """
-module PairT size 8x6 {
+module PairT box (0,0) (7,5) {
   port pin  : in iron-plate | copper-cable @(0, 2, w)
   port cout : out electronic-circuit @(7, 2, e)
   a = Assembler<recipe=electronic-circuit> @(4, 2)
@@ -22,7 +22,7 @@ module PairT size 8x6 {
 }
 """
 FLUID = """
-module PlasT size 12x10 {
+module PlasT box (0,0) (11,9) {
   port gas_in : in petroleum-gas @(0, 4, w)
   port c_in   : in coal @(2, 0, n)
   port p_out  : out plastic-bar @(11, 4, e)
@@ -46,15 +46,11 @@ class LabFeedTest(unittest.TestCase):
 
     def built(self, name):
         ws, (x, y, w, h) = alone.prepare(self.game, name)
-        script = os.path.join(ws, "lab.build.fkb")
-        with open(script, encoding="utf-8") as fh:
-            text = fh.read()
-        with open(script, "w", encoding="utf-8") as fh:      # offline: no apply, no diff
-            fh.write("\n".join(ln for ln in text.splitlines()
-                               if not ln.startswith(("apply", "diff"))) + "\n")
-        code, ctx = scriptmod.run_fkb(script, echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0)
-        return ws, (x, y, w, h), ctx
+        # offline: the build alone (fk alone pastes and diffs after it)
+        ran = buildrun.run(os.path.join(ws, "lab.build.py"), ws, echo=lambda _l: None,
+                           resume=False)
+        self.assertEqual(ran.code, 0, ran.error)
+        return ws, (x, y, w, h), ran.load()
 
     def test_a_sealed_module_alone_is_wrapped_with_room_round_it(self):
         ws, (x, y, w, h), _ctx = self.built("pairt")

@@ -1,20 +1,20 @@
 """fkcore.lang: tokenizer and parser for V1 factory source (.fk). Grammar: CORE.md "`.fk`".
 
-    file    := (import | module | kind | 'size' WxH | stmt)*   # the top level is the factory body
+    file    := (import | module | kind | area | stmt)*   # the top level is the factory body
     import  := 'import' Name (',' Name)* 'from' STRING     # a module or a kind of that file
     kind    := 'kind' Name '=' Kind ('<' param (',' param)* '>')?   # a name with defaults (2.1)
     tiers   := 'tiers' Name ':' word (',' word)*        # what machine=auto may pick (2.1)
     module  := 'module' Name ('<' mparam (',' mparam)* '>')? 'buffer'? (frame)? 'buffer'?
                '{' stmt* '}'                            # buffer: before or after the frame, once
-    frame   := 'size' WxH | 'box' '(' num ',' num ')' '(' num ',' num ')'   # a closed pair of cells
-             | 'shape' ('(' num ',' num ')')+          # a closed polygon (41-hull; 5.1: any quadrant)
+    frame   := area | 'shape' ('(' num ',' num ')')+   # a closed polygon about the origin (41-hull)
+    area    := 'box' '(' num ',' num ')' '(' num ',' num ')'   # first and last cells about the origin
     mparam  := name ('=' value)?                          # no default: required (2.1)
     stmt    := inst | net | lanes | bundle | assert | cover | signal | wire | behave | expect | set
              | port | copper | settings
     port    := 'port' name ':' ('in' | 'out' | 'inout') items ('|' items)?
                '@' (side lane? | '(' num ',' num ',' side lane? ')')   # the edge of a cell
     inst    := name '=' Kind ('<' param (',' param)* '>')? hint* place ('when' cond)?
-    place   := 'size' WxH | 'gap' num | 'retired' | 'temporary' [until ...] | hint   # its own line
+    place   := area | 'gap' num | 'retired' | 'temporary' [until ...] | hint   # its own line
     hint    := '@' '(' num ',' num (',' 'rot' num)? ')' | '@' 'patch' '(' word | STRING ')'
     net     := 'net' 'each'? name ('items' item (',' item)*)? ('width' (num | 'auto' | 'off'))?
                ('lane' ('L' | 'R'))? (('reach' | 'balance') ('belt' | 'lane')?)? 'any'?
@@ -91,7 +91,7 @@ and c as one ribbon, belt k carrying the k-th; the nets of one ``net each`` are 
 
 Ports (2.0.28, lane-level in 2.0.29; PLAN-MODULES): a module body may declare
 ``port NAME : in|out|inout ITEM[, ITEM][ | ITEM[, ITEM]] @SIDE[POS][L|R]``, and the definition may
-give ``size WxH``. A port is **a lane**, not a belt: its identity is the belt end's tile, direction
+give its area, ``box (x0,y0) (x1,y1)``. A port is **a lane**, not a belt: its identity is the belt end's tile, direction
 and lane (L or R looking downstream, as ``fkcore.lanes`` names them), so one tile and direction can
 hold two ports, and ``A | B`` declares that pair (left = A, right = B, as ``lanes A | B``). A module
 with ports is **sealed**: the nets written in its body are local, its only endpoints for the rest of
@@ -114,20 +114,25 @@ wins over it.
 instance of kind NAME (or of a kind built on it): one footprint, one energy, one set of fluid boxes,
 which elaboration checks.
 
-Module parameters (2.1, PLAN-2.1 "D. Module parameters"): ``module NAME<p, q=default> size WxH``
+Module parameters (2.1, PLAN-2.1 "D. Module parameters"): ``module NAME<p, q=default> box ...``
 declares parameters, and ``$p`` in the body stands for p's value wherever a word may stand: an item
 in a port, net or ``items`` list, a parameter value, a signal, and inside a quoted string. ``$p[k]``
 picks item k of a list value (``a|b|c``); ``$p`` alone spreads a list where an item list goes. The
 parser keeps ``$p`` and ``$p[k]`` as the strings ``"$p"`` and ``"$p[k]"`` (no word holds a ``$``),
-and elaboration substitutes them per instance. A ``$`` where a name, a position or a size belongs
+and elaboration substitutes them per instance. A ``$`` where a name, a position or an area belongs
 is refused here, as is a ``$`` outside a module that declares it. A module may not declare a
 parameter a Stack takes itself (``RESERVED``).
 
+Areas (no-size, SPEC G3, G25): every area is a box or a shape about its thing's origin cell, which
+may stand anywhere inside or outside it; nothing is written as a width and height. ``size WxH``
+(the old form: cells 0 to W-1 and 0 to H-1) is refused wherever it stood, with the box to write:
+``box (0,0) (W-1,H-1)``.
+
 The world design (2.0.43, PLAN-GLOBAL phase B): **a file's body is a module**, so
 ``import Outpost from "outpost.fk"`` needs no wrapping when ``outpost.fk`` declares no ``Outpost``
-module; a top-level ``size WxH`` line is that body's frame. An instance line carries its placement
-after the hints, on the same source line: ``size WxH`` (the frame of a sealed instance: what a plot
-gets from its placement), ``gap N`` (tiles kept free around it for the root's routes), ``retired``
+module; a top-level ``box (x0,y0) (x1,y1)`` line is that body's area. An instance line carries its
+placement after the hints, on the same source line: ``box (x0,y0) (x1,y1)`` (the area of a sealed
+instance about its origin: what a plot gets from its placement), ``gap N`` (tiles kept free around it for the root's routes), ``retired``
 | ``temporary [until ...]`` (the lifecycles a surface ``place`` line has) and further ``@`` hints,
 in any order. ``fkcore.root`` reads them into a surface's plot list.
 
@@ -182,20 +187,6 @@ _TOKEN = re.compile(r"""
 _NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 _UNITS = {"s": 1.0, "min": 60.0, "h": 3600.0}
 
-def cell_hint(x, y, rot):
-    """``@(x, y, rot r)`` names the origin cell, and the turn is about that cell
-    (SPEC.md part 2). A placement about an origin cell -> the same placement as the layout code holds it, a turn
-    about a grid corner: the corner the cell's own top-left corner lands on. A quarter turn about
-    the middle of cell (x, y) is one about the corner (x + 1, y), and so on round."""
-    dx, dy = ((0, 0), (1, 0), (1, 1), (0, 1))[int(rot) % 4]
-    return x + dx, y + dy, rot
-
-
-def hint_cell(x, y, rot):
-    """The inverse of ``cell_hint``: the origin cell to write for a placement the layout code
-    holds."""
-    dx, dy = ((0, 0), (1, 0), (1, 1), (0, 1))[int(rot) % 4]
-    return x - dx, y - dy, rot
 _COVER_KINDS = ("power", "robots")
 _COLOURS = ("red", "green")
 #: a condition's comparators as written in the source (``==`` is ``=``)
@@ -206,8 +197,8 @@ AUTO_TOP = 100
 #: 2.1: the parameters a Stack takes itself (and every instance's duty and dnp), so no module may
 #: declare one: a Stack passes every other parameter on to its cells
 RESERVED = ("cell", "n", "head", "built", "duty", "dnp")
-_WHERE = ("a parameter stands for an item, a value or a signal, never a name, a position or a "
-          "size")
+_WHERE = ("a parameter stands for an item, a value or a signal, never a name, a position or an "
+          "area")
 
 
 @dataclass
@@ -328,7 +319,9 @@ class Inst:
     line: int
     when: Cond | None = None   # the machine's own enable condition
     conns: list | None = None  # [(name, Ref, kind)]: a Bus's connection list, in port order
-    size: tuple | None = None  # a module instance's frame from its own line (2.0.43): (W, H)
+    #: a module instance's area from its own line (2.0.43): its box (x0, y0, x1, y1), first and
+    #: last cells about the instance's origin cell, in the module's own cells
+    box: tuple | None = None
     gap: int = 0               # tiles kept free around it, for the root's routes (2.0.43)
     lifecycle: str | None = None   # "retired" | "temporary ..." on the instance line (2.0.43)
 
@@ -469,16 +462,12 @@ class Module:
     sets: list = field(default_factory=list)       # [Props]: properties on named objects (2.0.27)
     ports: list = field(default_factory=list)      # [Port]: the module's interface (2.0.28)
     wire_ports: list = field(default_factory=list)  # [WirePort]: circuit ports on its edge (5.1)
-    size: tuple | None = None                      # (W, H) of its frame as written, or None
-    #: 41-hull (PLAN-ORGANIC H2): `shape (x,y) (x,y) ...`, the frame as a closed polygon in tiles
-    #: about the module's origin; ``size`` is then its bounding box from the origin
+    #: its area (SPEC G3): ``box (x0,y0) (x1,y1)``, its first and last cells about the module's
+    #: origin cell, which may stand anywhere inside or outside it; None when it declares none
+    box: tuple | None = None
+    #: 41-hull (PLAN-ORGANIC H2): `shape (x,y) (x,y) ...`, the area as a closed polygon whose
+    #: vertices are cells about the module's origin; ``box`` is then its bounding box
     shape: list | None = None
-    #: 5.1 (ISOTROPY-AUDIT step 3): where the frame's top-left stands in the module's own
-    #: coordinates, (x0, y0): ``box (x0,y0) (x1,y1)``, or a shape with corners behind the origin.
-    #: ``size`` is then the box's (W, H) and ``shape`` is kept from the box's top-left; the
-    #: elaborator places the inside so (``_shifted``), and every reader past it sees a frame
-    #: from (0, 0) as before. (0, 0) for ``size WxH`` and a shape from the origin.
-    shift: tuple = (0, 0)
     stacks: list = field(default_factory=list)     # [(near, far, line)]: stack pairs (2.0.48)
     dnps: list = field(default_factory=list)       # [Ref]: `dnp A, B.c` (2.0.63), do not populate
     buffer: bool = False                           # 2.1: `module NAME buffer { ... }`
@@ -638,7 +627,7 @@ class _P:
         name = tok.text[1:]
         if self.mparams is None:
             self.err(f"{tok.text}: a parameter is written inside a module that declares it, like "
-                     f"module NAME<{name}> size WxH {{ ... }}", tok)
+                     f"module NAME<{name}> box (0,0) (23,9) {{ ... }}", tok)
         if name not in self.mparams:
             have = ", ".join(self.mparams) or "none"
             self.err(f"{tok.text}: module {self.modname} has no parameter {name} (its "
@@ -699,14 +688,14 @@ class _P:
                     self.err(f"tiers {t.name} written twice", tok)
                 f.tiers[t.name] = t
             elif tok.text == "size" and tok.kind == "word" and self.peek(1).kind == "dim":
-                # 2.0.43 (PLAN-GLOBAL phase B): a factory file's own frame, so a file body can be
+                self.size_gone(self.peek(1))
+            elif tok.text == "box" and tok.kind == "word" and self.peek(1).text == "(":
+                # 2.0.43 (PLAN-GLOBAL phase B): a factory file's own area, so a file body can be
                 # imported as a module as it is; the root's placement may give one instead
                 self.next()
-                dim = self.next()
-                w, h = (int(v) for v in dim.text.split("x"))
-                if body.size is not None:
-                    self.err("the file's size is written twice", dim)
-                body.size = (w, h)
+                if body.box is not None:
+                    self.err("the file's area is written twice", tok)
+                body.box = self.frame_box("(the file)")
             else:
                 self.stmt(body)
         if body.ports or body.wire_ports:
@@ -779,21 +768,12 @@ class _P:
             mod.params = self.module_params(mod.name)
         if self.accept("buffer"):
             mod.buffer = True
-        if self.accept("size"):
-            tok = self.peek()
-            if tok.kind == "param":
-                self.err(f"size {tok.text}: {_WHERE}; a module's frame is written `size WxH`", tok)
-            if tok.kind != "dim":
-                self.err("a module's frame is written `size WxH`, like size 24x10", tok)
-            self.next()
-            w, h = (int(v) for v in tok.text.split("x"))
-            if w < 1 or h < 1:
-                self.err(f"size {tok.text}: a frame is at least 1x1", tok)
-            mod.size = (w, h)
-        elif self.accept("box"):
-            mod.size, mod.shift = self.frame_box(mod.name)
+        if self.peek().text == "size" and self.peek().kind == "word":
+            self.size_gone(self.peek(1))
+        if self.accept("box"):
+            mod.box = self.frame_box(mod.name)
         elif self.accept("shape"):
-            mod.shape, mod.size, mod.shift = self.shape(mod.name)
+            mod.shape, mod.box = self.shape(mod.name)
         if self.accept("buffer"):
             if mod.buffer:
                 self.err(f"module {mod.name}: buffer is written twice")
@@ -809,7 +789,20 @@ class _P:
             self.mparams = self.modname = None
         return mod
 
-    def _corner(self, modname, what):
+    def size_gone(self, tok):
+        """``size WxH`` (before no-size) is refused with the line to write: an area is a box about
+        the thing's origin, its first and last cells (SPEC G3)."""
+        if tok.kind == "dim":
+            w, h = (int(v) for v in tok.text.split("x"))
+            fix = f"box (0,0) ({w - 1},{h - 1})" if w >= 1 and h >= 1 else "box (x0,y0) (x1,y1)"
+            self.err(f"size {tok.text} is gone: an area is a box, its first and last cells "
+                     f"about the origin; write `{fix}`", tok)
+        if tok.kind == "param":
+            self.err(f"size {tok.text}: {_WHERE}", tok)
+        self.err("size is gone: an area is a box, its first and last cells about the "
+                 "origin, like box (0,0) (23,9)", tok)
+
+    def _cell_pair(self, modname, what):
         """One ``(x, y)`` of whole tiles: -> (x, y, its closing token)."""
         self.expect("(")
         x = self.number()
@@ -822,27 +815,24 @@ class _P:
         return x, y, tok
 
     def frame_box(self, modname):
-        """``box (x0,y0) (x1,y1)`` where ``size WxH`` stands on a module line: the frame as a
-        closed pair of cells in any quadrant about the module's origin cell, its top-left cell
-        (x0, y0) and its bottom-right cell (x1, y1), both in the box. ``size WxH`` is
-        ``box (0,0) (W-1,H-1)``. -> ((W, H), (x0, y0))."""
-        x0, y0, _tok = self._corner(modname, "box cell")
-        x1, y1, tok = self._corner(modname, "box cell")
+        """``box (x0,y0) (x1,y1)``: an area as its first and last cells (SPEC G3), about the
+        thing's origin cell, which may stand anywhere inside or outside it. -> (x0, y0, x1, y1)."""
+        x0, y0, _tok = self._cell_pair(modname, "box cell")
+        x1, y1, tok = self._cell_pair(modname, "box cell")
         if x1 < x0 or y1 < y0:
             self.err(f"module {modname}: box ({x0},{y0}) ({x1},{y1}): the second cell is the "
-                     "bottom-right one, east and south of the first, like box (-10,-4) (5,7)", tok)
-        if self.peek().kind == "word" and self.peek().text in ("size", "shape", "box"):
-            self.err(f"module {modname}: a frame is a size, a box or a shape, not two")
-        return (x1 - x0 + 1, y1 - y0 + 1), (x0, y0)
+                     "last one, east and south of the first, like box (-10,-4) (5,7)", tok)
+        if self.peek().kind == "word" and self.peek().text in ("size", "shape", "box") \
+                and self.peek().line == tok.line:
+            self.err(f"module {modname}: an area is a box or a shape, not two")
+        return x0, y0, x1, y1
 
     def shape(self, modname):
-        """``shape (x,y) (x,y) (x,y) ...`` where ``size WxH`` stands on a module line (41-hull,
-        PLAN-ORGANIC H2): the frame as a closed polygon whose vertices are cells about the
-        module's origin cell, in any quadrant; a cell is in when its centre is on or inside it. -> (vertices from the shift, the bounding box (W, H) from
-        the shift, the shift): the shift is (0, 0) for a polygon from the origin, else its
-        bounding box's top-left (``Module.shift``). Three vertices at least and whole numbers are
-        the grammar; whether the polygon is simple is the elaborator's ``bad-shape`` check, not a
-        syntax error."""
+        """``shape (x,y) (x,y) (x,y) ...`` (41-hull, PLAN-ORGANIC H2): the area as a closed
+        polygon whose vertices are cells about the module's origin cell, in any quadrant; a cell
+        is in when its centre is on or inside it. -> (the vertices, their bounding box (x0, y0,
+        x1, y1)). Three vertices at least and whole numbers are the grammar; whether the polygon
+        is simple is the elaborator's ``bad-shape`` check, not a syntax error."""
         verts = []
         while self.peek().text == "(" and self.peek().kind == "op":
             self.next()
@@ -858,13 +848,9 @@ class _P:
             self.err(f"module {modname}: a shape is three or more corners, like "
                      "shape (0,0) (19,0) (19,9) (10,15) (0,9)")
         if self.peek().kind == "word" and self.peek().text in ("size", "box"):
-            self.err(f"module {modname}: a frame is a size, a box or a shape, not two")
-        sx = min(0, min(v[0] for v in verts))
-        sy = min(0, min(v[1] for v in verts))
-        verts = [(x - sx, y - sy) for x, y in verts]
-        w = max(v[0] for v in verts) + 1
-        h = max(v[1] for v in verts) + 1
-        return verts, (w, h), (sx, sy)
+            self.err(f"module {modname}: an area is a box or a shape, not two")
+        xs, ys = [v[0] for v in verts], [v[1] for v in verts]
+        return verts, (min(xs), min(ys), max(xs), max(ys))
 
     def module_params(self, modname):
         """``<p, q=default, ...>`` after a module's name (2.1): a parameter without a default is
@@ -973,23 +959,22 @@ class _P:
         """The place of ``cell`` along ``side`` of ``mod``'s frame, from its west or north end;
         a cell that is not on that side of a declared frame is a syntax error."""
         x, y = cell
-        sx, sy = mod.shift if mod is not None else (0, 0)
-        pos = (x - sx) if side in "ns" else (y - sy)
-        size = mod.size if mod is not None else None
-        if size is None:
-            return pos
-        w, h = size
+        box = mod.box if mod is not None else None
+        if box is None:
+            return x if side in "ns" else y
+        x0, y0, x1, y1 = box
+        pos = (x - x0) if side in "ns" else (y - y0)
         want = None
         if mod.shape:
             from .frame import Frame
             try:
-                at = Frame.from_polygon(mod.shape).boundary_at(side, pos)
+                at = Frame.from_polygon(mod.shape).boundary_at(side, x if side in "ns" else y)
             except ValueError:               # a bad shape is the elaborator's line
                 return pos
             if at is not None:
-                want = (at[0] + sx, at[1] + sy)
-        elif 0 <= pos < (w if side in "ns" else h):
-            want = {"n": (x, sy), "s": (x, sy + h - 1), "w": (sx, y), "e": (sx + w - 1, y)}[side]
+                want = (at[0], at[1])
+        elif (x0 <= x <= x1) if side in "ns" else (y0 <= y <= y1):
+            want = {"n": (x, y0), "s": (x, y1), "w": (x0, y), "e": (x1, y)}[side]
         if want is None:
             self.err(f"port {name} @({x}, {y}, {side}): module {mod.name}'s frame has no cell on "
                      f"its {side} side in that {'column' if side in 'ns' else 'row'}", tok)
@@ -1624,8 +1609,8 @@ class _P:
         while self.peek().text == "@":
             self.hint(hints)
         when = self.cond() if self.accept("when") else None
-        size, gap, lifecycle = self.placement(tok.line, hints)
-        return Inst(tok.text, kind, params, hints, tok.line, when, conns, size, gap, lifecycle)
+        box, gap, lifecycle = self.placement(tok.line, hints, tok.text)
+        return Inst(tok.text, kind, params, hints, tok.line, when, conns, box, gap, lifecycle)
 
     def hint(self, hints):
         """One ``@`` hint: ``@(x, y[, rot r])`` or ``@patch(resource)`` (a resource may be written
@@ -1650,30 +1635,27 @@ class _P:
         tok = self.expect(")")
         if not all(isinstance(v, int) for v in (x, y, rot)):
             self.err(f"@({x}, {y}, rot {rot}): a placement is a cell, whole numbers only", tok)
-        hints["cell"] = (x, y, rot)
-        hints["at"] = cell_hint(x, y, rot)
+        hints["at"] = (x, y, rot)          # the origin cell and the turn about it (SPEC G8, G9)
 
-    def placement(self, line, hints):
+    def placement(self, line, hints, name=""):
         """The placement extras on an instance's own source line (2.0.43, PLAN-GLOBAL phase B):
-        ``size WxH`` (the frame of a sealed instance: a plot's), ``gap N`` (tiles kept free around
-        it for the root's routes), ``retired`` | ``temporary [until ...]`` (the lifecycles a
-        surface ``place`` line has) and any ``@`` hint, in any order. They are that line's own
-        words, so a statement on the next line — even one starting with ``size`` — is still read
-        as a statement."""
-        size, gap, lifecycle = None, 0, None
+        ``box (x0,y0) (x1,y1)`` (the area of a sealed instance about its origin: a plot's),
+        ``gap N`` (tiles kept free around it for the root's routes), ``retired`` | ``temporary
+        [until ...]`` (the lifecycles a surface ``place`` line has) and any ``@`` hint, in any
+        order. They are that line's own words, so a statement on the next line — even one
+        starting with ``box`` — is still read as a statement."""
+        box, gap, lifecycle = None, 0, None
         while self.peek().line == line:
             word = self.peek().text
             if word == "@":
                 self.hint(hints)
-            elif word == "size" and self.peek(1).kind == "param":
-                self.err(f"size {self.peek(1).text}: {_WHERE}", self.peek(1))
-            elif word == "size" and self.peek(1).kind == "dim":
+            elif word == "size" and self.peek(1).kind in ("param", "dim"):
+                self.size_gone(self.peek(1))
+            elif word == "box" and self.peek(1).text == "(":
                 self.next()
-                dim = self.next()
-                w, h = (int(v) for v in dim.text.split("x"))
-                if w < 1 or h < 1:
-                    self.err(f"size {dim.text}: a frame is at least 1x1", dim)
-                size = (w, h)
+                if box is not None:
+                    self.err(f"{name}: its area is written twice")
+                box = self.frame_box(name)
             elif word == "gap" and self.peek(1).kind == "num":
                 self.next()
                 gap = self.number()
@@ -1688,7 +1670,7 @@ class _P:
                 lifecycle = ("temporary " + rest) if rest else "temporary"
             else:
                 break
-        return size, gap, lifecycle
+        return box, gap, lifecycle
 
     def param(self):
         key = self.name("parameter").text

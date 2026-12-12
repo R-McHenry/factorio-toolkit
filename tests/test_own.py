@@ -10,7 +10,7 @@ import unittest
 from unittest import mock
 
 from fkcore import apply as applymod, codec, compose, fkp, link, own, scene, sense
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore.catalog import Catalog
 from tests.test_sense import AREA, MINI, NETS, SURFACE, WATCH, find, live_as_designed, surface
 
@@ -60,7 +60,7 @@ class RecordTest(unittest.TestCase):
 
     def test_the_seed_is_the_last_written_fkp_files(self):
         with open(os.path.join(self.dir, "nauvis.fkp"), "w", newline="\n") as fh:
-            fh.write(SURFACE.replace("size 7x7", "size 7x7 module=mini"))
+            fh.write(SURFACE.replace("box 0,0 6,6", "box 0,0 6,6 module=mini"))
         with open(os.path.join(self.dir, "mini.fkp"), "w", newline="\n") as fh:
             fh.write(MINI)
         rec = own.seed(self.dir, "nauvis", CAT)
@@ -101,7 +101,7 @@ class RequesterSettingsTest(unittest.TestCase):
     """A3 (2.0.4): a requester's request is a setting of the standing chest: a changed one is laid
     fresh by the next apply (raising max= in the source left the game's request as it was)."""
 
-    SURF = "fkp 2 surface nauvis\nplot asks origin 0,0 rot 0 size 3x1\n"
+    SURF = "fkp 2 surface nauvis\nplot asks origin 0,0 rot 0 box 0,0 2,0\n"
     V = sense.Verdict("ok", "requester-chest", 0, 0, key="nauvis:asks/c/req0")
 
     def design(self, most=10, trash=False):
@@ -110,7 +110,7 @@ class RequesterSettingsTest(unittest.TestCase):
              "count": 10, "max_count": most}]}]}
         if trash:
             req["trash_not_requested"] = True
-        fac = fkp.Layout("factory", "asks", (3, 1))
+        fac = fkp.Layout("factory", "asks", (0, 0, 2, 0))
         fac.put("c/req0", "requester-chest", 0, 0,
                 attrs={"config": codec.config_text({"request_filters": req})})
         return compose.compose(fkp.loads(self.SURF), {"asks": fac}, CAT)
@@ -412,19 +412,24 @@ class FlowSeedTest(unittest.TestCase):
                          "dst  = Chest<provider>                  @(20, 3)\n"
                          "net p: mine -> dst\n",
                  "nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place t = t origin 0,0 rot 0 size 30x12\n",
-                 "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                     "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                     "place\nroute --only stale --ug yellow\nfloorplan\n"
-                                     "write_layout\n"}
+                                   "place t = t origin 0,0 rot 0 box 0,0 29,11\n"}
         for name, text in files.items():
             with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        script = os.path.join(d, "nauvis.build.fkb")
+
+        def script(game):
+            b = fb.read_surface(game, "nauvis", cat=CAT,
+                                unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+            b = fb.read_terrain(b, "none")
+            b = fb.elaborate(b, sized=False)
+            b = fb.place(b)
+            b = fb.route(b, only="stale", ug="yellow")
+            b = fb.floorplan(b)
+            return fb.write_layout(b)
 
         def build():
-            code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _l: None, resume=False)
-            self.assertEqual(code, 0, ctx.log)
+            ctx = buildrun.call(script, d, echo=lambda _l: None, resume=False)
+            self.assertEqual(ctx.code, 0, ctx.log)
             with open(os.path.join(d, "out", "write_layout.txt"), encoding="utf-8") as fh:
                 return fh.read()
 

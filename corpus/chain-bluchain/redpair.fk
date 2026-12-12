@@ -2,7 +2,7 @@
 # copper come in on the west edge, each stack's red circuits leave by its own port (south and east)
 import RedB from "pucells.fk"
 
-module RedPair size 23x39 {
+module RedPair box (0,0) (22,38) {
   port gp_in : in  electronic-circuit | plastic-bar @(0, 34, w)
   port cu_in : in  copper-plate                     @(0, 37, w)
   port r_a   : out advanced-circuit                 @(12, 38, s)

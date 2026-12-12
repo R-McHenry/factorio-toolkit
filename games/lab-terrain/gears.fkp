@@ -1,5 +1,5 @@
 fkp 2 factory gears
-size 41x28
+box 0,0 40,27
 inst box Chest provider=true origin 40,26 rot 0 sig c724e6c441
 inst gears AsmRow n=1 recipe=iron-gear-wheel origin 30,20 rot 0 sig a0ada23e2d
 inst inbox Chest item=iron-plate rate=0.5 requester=true origin 10,24 rot 0 sig 61565a40ca

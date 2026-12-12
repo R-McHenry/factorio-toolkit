@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 116x132
+box 0,0 115,131
 inst bay_efbay Bay_efbay origin 4,4 rot 0 sig 5b09a7e277
 inst bay_efbay/c1 EFChain origin 8,5 rot 0 sig 05689c98a5
 inst bay_efbay/c1/br/0 FurnB ore=stone plate=stone-brick origin 38,36 rot 0 sig 848ea72d9b

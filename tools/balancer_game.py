@@ -179,7 +179,7 @@ def _worst(name, n):
     from fkcore.catalog import Catalog
     cat = Catalog.load()
     path = os.path.join(DATA, name)
-    es, _size, _o = literal.import_entities(path, "b", cat, None, [])
+    es, _box = literal.import_entities(path, "b", cat, None, [])
     names = literal.names_of(path, es, None)
     ins = [names[f"i{k}"] for k in range(n)]
     outs = [names[f"o{k}"] for k in range(n)]

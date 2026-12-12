@@ -14,7 +14,7 @@ import isotropy  # noqa: E402
 SRC = """import X from "cells.fk"
 kind K = Machine<entity=chemical-plant, recipe=plastic-bar>
 copper = Chest<requester, item=copper-plate, rate=1/s> @(2, 12)
-module M size 4x4 {
+module M box (0,0) (3,3) {
   a = Assembler<recipe=iron-gear-wheel> @(0, 0, rot 1)
 }
 m = M @(3, -4, rot 1)
@@ -27,7 +27,7 @@ class IsotropyToolTest(unittest.TestCase):
     def test_wrap_keeps_the_top_level_statements_outside(self):
         text = isotropy.wrap_source(SRC, (100, 100), 3)
         head, wrapped = text.split("module IsoWrap {")
-        for line in ("import X", "kind K", "module M size 4x4", "power main"):
+        for line in ("import X", "kind K", "module M box (0,0) (3,3)", "power main"):
             self.assertIn(line, head)
         for line in ("copper = Chest", "m = M @(3, -4, rot 1)", "net n:"):
             self.assertIn(line, wrapped)

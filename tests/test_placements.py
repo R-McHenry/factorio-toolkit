@@ -13,7 +13,7 @@ from unittest import mock
 
 from fkcore import togame as togamemod
 from fkcore import __main__ as cli
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore import adopt, alone, apply as applymod, capture, codec, link, look, own, \
     placements, scene, sense, settings, wires
 from fkcore import surface as surfacemod
@@ -185,7 +185,7 @@ class AloneRecordTest(unittest.TestCase):
         shutil.copy(example, os.path.join(game, "smelting.fk"))
         with open(os.path.join(game, "nauvis.surface"), "w", newline="\n") as fh:
             fh.write("surface  nauvis\nterrain  none\ncatalog  base\n\n"
-                     "place iron = smelting origin 10,90 rot 0 size 26x26\n")
+                     "place iron = smelting origin 10,90 rot 0 box 0,0 25,25\n")
         ws, plot = alone.prepare(game, "iron")
         sf = alone.surface_of(game, "iron")
         slot = alone.slots(game)["iron"]
@@ -195,17 +195,18 @@ class AloneRecordTest(unittest.TestCase):
         self.assertEqual((got.module, got.source, got.origin, got.surface),
                          ("smelting", "alone", [plot[0], plot[1]], "lab"))
         self.assertEqual(tuple(got.area), alone.box(*slot))
-        # the build records it once its apply step ran (scriptmod.run_fkb echoed one), not before
-        steps = ["[ 1/3] read_surface lab", "[12/13] apply lab area 0,0,1,1: 3 entities"]
+        # the build records it once its apply step ran (togame.lines echoed one), not before
+        def fake_run(script, root=None, argv=(), echo=None, **_kw):
+            echo("[ 1] read_surface('lab')")
+            return buildrun.BuildRun(0)
 
-        def fake_run(script, cat=None, echo=None, link=None, extra=None, compiled=None,
-                     game=False):
-            for s in steps:
-                echo(s)
-            return 0, mock.Mock()
+        def fake_lines(layout, todo, echo=None, **_kw):
+            echo("[game] apply scope=all  lab area 0,0,1,1: 3 entities")
+            return 0, None
         r = mock.Mock()
         r.lua.return_value = "0"
-        with mock.patch.object(alone.script, "run_fkb", side_effect=fake_run):
+        with mock.patch.object(alone.buildrun, "run", side_effect=fake_run), \
+                mock.patch.object(alone.togame, "lines", side_effect=fake_lines):
             built = alone.build(r, game, "iron")
         self.assertTrue(any("placement iron: recorded" in ln for ln in built.lines))
 
@@ -407,8 +408,8 @@ class GameBase(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.game, True)
         self.write("nauvis.surface", "surface  nauvis\nterrain  none\ncatalog  base\n"
                    "watch plots: keep\nwatch sanctioned: mark 2h\n\n"
-                   "place mini = mini origin 10,0 rot 0 size 7x7\n")
-        self.write("nauvis.fkp", SURFACE.replace("size 7x7", "size 7x7 module=mini"))
+                   "place mini = mini origin 10,0 rot 0 box 0,0 6,6\n")
+        self.write("nauvis.fkp", SURFACE.replace("box 0,0 6,6", "box 0,0 6,6 module=mini"))
         self.write("mini.fkp", MINI)
         self.write("mini.fk", "gears = AsmRow<n=2, recipe=iron-gear-wheel> @(0, 2)\n")
         self.s = look.composed(self.game, CAT)[3]
@@ -539,6 +540,18 @@ class CaptureFromTest(GameBase):
         self.assertIn("into captured/std.json, anchored at 10,10 on nauvis", out)
 
 
+def build_mate(game):
+    d = fb.read_surface(game, "nauvis", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "none")
+    d = fb.elaborate(d)
+    d = fb.size(d)
+    d = fb.place(d)
+    d = fb.route(d, only="stale", ug="yellow")
+    d = fb.floorplan(d)
+    return fb.write_layout(d)
+
+
 class MateRoundTripTest(unittest.TestCase):
     """The mating workflow: capture a standing block, write a module with the Literal plus a new
     net ending on one of its machines, build; the standing entities are ok, the new carriers
@@ -548,11 +561,7 @@ class MateRoundTripTest(unittest.TestCase):
         self.game = tempfile.mkdtemp(prefix="fkmate-")
         self.addCleanup(shutil.rmtree, self.game, True)
         self.write("nauvis.surface", "surface  nauvis\nterrain  none\ncatalog  base\n\n"
-                   "place mate = mate origin 0,0 rot 0 size 40x40\n")
-        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                       "read_surface    nauvis\nread_terrain    none\nelaborate\n"
-                   "size\nplace\nroute           --only stale --ug yellow\n"
-                   "floorplan\nwrite_layout\napply           --scope all\ndiff --scope all\n")
+                   "place mate = mate origin 0,0 rot 0 box 0,0 39,39\n")
         # the standing block, built in the world (by hand, say), at its cells
         self.standing = []
         for r in BLOCK:
@@ -616,10 +625,14 @@ class MateRoundTripTest(unittest.TestCase):
                 mock.patch.object(togamemod, "_read_roboports", return_value=[]), \
                 mock.patch("fkcore.supply.read", return_value=None), \
                 mock.patch("fkcore.supply.mark_ghosts"):
-            code, ctx = scriptmod.run_fkb(os.path.join(self.game, "nauvis.build.fkb"), cat=CAT,
-                                 echo=said.append, link=lk, resume=False, game=True)
+            ran = buildrun.call(build_mate, self.game, echo=said.append, resume=False)
+            self.assertEqual(ran.code, 0, "\n".join(said))
+            # the game lines after the build: the paste, then the diff
+            code, g = togamemod.lines(self.game, [togamemod.line("apply", scope="all"),
+                                                  togamemod.line("diff", scope="all")],
+                                      cat=CAT, link=lk, echo=said.append)
         self.assertEqual(code, 0, "\n".join(said))
-        rep = ctx.last_diff
+        rep = g.last_diff
         by = {v.key: v for v in rep.verdicts}
         asm = by["nauvis:mate/std/assembling-machine-10"]
         chest = by["nauvis:mate/std/iron-chest0"]

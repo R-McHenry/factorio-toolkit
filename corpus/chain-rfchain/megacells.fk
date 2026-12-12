@@ -6,7 +6,7 @@ import Asm3, EFurn, Chem, Beacon from "pucells.fk"
 
 # engine units: a gear and a pipe assembler hand straight to the engine assembler between them;
 # iron | steel up the west belt, engines back down the outer east belt (~0.37/s a cell)
-module EngB size 11x11 {
+module EngB box (0,0) (10,10) {
   port in_in  : in  iron-plate | steel-plate @(3, 10, s)
   port in_out : out iron-plate | steel-plate @(3, 0, n)
   port e_in   : in  engine-unit @(10, 0, n)
@@ -28,7 +28,7 @@ module EngB size 11x11 {
 
 # electric engines: lubricant up a pipe on the west, engines | green circuits up the inner east
 # belt, the electric engines out north on the outer one (PUB's three hands; ~0.37/s a cell)
-module EEB size 11x4 {
+module EEB box (0,0) (10,3) {
   port a_in   : in  lubricant @(3, 3, s)
   port a_out  : out lubricant @(3, 0, n)
   port eg_in  : in  engine-unit | electronic-circuit @(9, 3, s)
@@ -47,7 +47,7 @@ module EEB size 11x4 {
 
 # batteries: acid up a pipe on the west, iron | copper up the inner east belt, the batteries out
 # north on the outer one (~0.5/s a chem plant)
-module BatB size 11x4 {
+module BatB box (0,0) (10,3) {
   port a_in   : in  sulfuric-acid @(3, 3, s)
   port a_out  : out sulfuric-acid @(3, 0, n)
   port fc_in  : in  iron-plate | copper-plate @(9, 3, s)
@@ -66,7 +66,7 @@ module BatB size 11x4 {
 
 # robot frames: electric engines | batteries up the west belt, steel | green up the inner east
 # belt, the frames out north on the outer one (~0.19/s a cell)
-module FrB size 11x4 {
+module FrB box (0,0) (10,3) {
   port eb_in  : in  electric-engine-unit | battery @(3, 3, s)
   port eb_out : out electric-engine-unit | battery @(3, 0, n)
   port sg_in  : in  steel-plate | electronic-circuit @(9, 3, s)
@@ -87,7 +87,7 @@ module FrB size 11x4 {
 
 # productivity modules: green | red up the west belt, the modules out north on the outer east
 # belt (~0.25/s a cell)
-module ProdB size 11x4 {
+module ProdB box (0,0) (10,3) {
   port gr_in  : in  electronic-circuit | advanced-circuit @(3, 3, s)
   port gr_out : out electronic-circuit | advanced-circuit @(3, 0, n)
   port m_in   : in  productivity-module @(10, 3, s)
@@ -103,7 +103,7 @@ module ProdB size 11x4 {
 
 # electric furnaces: steel | stone brick up the west belt, red circuits up the inner east belt,
 # the furnaces out north on the outer one (~0.74/s a cell)
-module EFB size 11x4 {
+module EFB box (0,0) (10,3) {
   port sb_in  : in  steel-plate | stone-brick @(3, 3, s)
   port sb_out : out steel-plate | stone-brick @(3, 0, n)
   port r_in   : in  advanced-circuit @(9, 3, s)

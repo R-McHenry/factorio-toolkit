@@ -18,11 +18,11 @@ import unittest
 from types import SimpleNamespace as P
 
 from fkcore import codec, fkp, power, robust
-from fkcore import fkb as fkbmod
+from fkcore import build as B, buildrun, terrain
 from fkcore.catalog import Catalog
 from fkcore.cover import cover_power, wire_cap
 from tests.test_power_grid import GridFlowTest, grid_read
-from tests.test_terrain_flow import SCRIPT
+from tests.test_terrain_flow import IRON, SURFACE, fixture
 
 CAT = Catalog.load()
 SMALL, MEDIUM = "small-electric-pole", "medium-electric-pole"
@@ -40,7 +40,7 @@ def load(x, y, w=AM):
 
 
 def _lay(size, *rows):
-    lay = fkp.Layout("factory", "t", size=size)
+    lay = fkp.Layout("factory", "t", box=(0, 0, size[0] - 1, size[1] - 1))
     for key, name, x, y in rows:
         lay.put(key, name, x, y, 0, {})
     return lay
@@ -347,8 +347,24 @@ class WireCapTest(unittest.TestCase):
         self.assertEqual(edges, sorted(want))
 
 
+def robust_build(game, **power_opts):
+    """test_power_grid's build, its cover_power given ``power_opts`` beside the medium pole."""
+    d = B.read_surface(game, "t", cat=CAT,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.stop_on(d, "invariant")
+    d = B.read_terrain(d, "map")
+    d = B.elaborate(d)
+    d = B.report_rates(d)
+    d = B.place(d)
+    d = B.route(d, ug="yellow")
+    d = B.cover_power(d, pole="medium-electric-pole", **power_opts)
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
+
 class RobustFlowTest(unittest.TestCase):
-    """``cover power --robust/--seed`` in a build script (test_power_grid's fixture)."""
+    """``cover_power(robust=, seed=)`` in a build script (test_power_grid's fixture)."""
 
     def setUp(self):
         self.g = GridFlowTest()
@@ -357,24 +373,32 @@ class RobustFlowTest(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.g.dir, ignore_errors=True)
 
-    def build(self, opts):
-        script = SCRIPT.replace("--pole medium-electric-pole", "--pole medium-electric-pole "
-                                + opts)
-        return self.g.build(grid_read([[MEDIUM, -3.5, 10.5], [MEDIUM, -3.5, 1.5]],
-                                      capacity=1.8e6), script)
+    def build(self, **opts):
+        """GridFlowTest.build's game (the grid read in the terrain), built with ``opts``."""
+        d = self.g.dir
+        t = fixture()
+        read = {"tick": 7, "area": list(t.area), "count": 0, "names": {},
+                "grid": grid_read([[MEDIUM, -3.5, 10.5], [MEDIUM, -3.5, 1.5]], capacity=1.8e6)}
+        t = terrain.with_entities(t, frozenset(), read)
+        terrain.save(t, os.path.join(d, "map.terrain.json"))
+        for name, text in (("t.surface", SURFACE + "power grid -3.5,10.5\n"),
+                           ("iron.fk", IRON)):
+            with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+        return buildrun.call(lambda game: robust_build(game, **opts), d,
+                             echo=lambda _l: None, resume=False)
 
     def test_robust_and_seed_from_the_grid(self):
-        ctx = self.build("--robust 1 --seed")
+        ctx = self.build(robust=1, seed=True)
+        self.assertEqual(ctx.code, 0, ctx.log)
         txt = self.g.read("cover_power.txt")
         self.assertRegex(txt, r"iron: robust tier 1: ")
         self.assertIn("iron: seed -4,10: ", txt)              # the grid pole's cell
 
     def test_a_bad_word_stops_the_script(self):
-        script = SCRIPT.replace("--pole medium-electric-pole",
-                                "--pole medium-electric-pole --robust 3")
-        with self.assertRaises(fkbmod.FkbError) as got:
-            self.g.build(None, script)
-        self.assertIn("tier 1 is offered", str(got.exception))
+        got = self.build(robust=3)
+        self.assertEqual(got.code, 2, got.log)
+        self.assertIn("tier 1 is offered", got.error)
 
 
 if __name__ == "__main__":

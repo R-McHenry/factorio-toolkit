@@ -8,17 +8,19 @@ the declared or assigned frame, never the hull; a module placed by territory bui
 territory as its frame; shape.fk's two steps print what EXAMPLES.md quotes."""
 import json
 import os
-import re
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
-from fkcore import expand, fkp as fkpmod, hull, layout
-from fkcore import script as scriptmod
+from fkcore import build as B
+from fkcore import buildrun, expand, fkp as fkpmod, hull, layout
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 from fkcore.frame import Frame
-from tests.test_examples_docs import DOCS, EX, SCRIPT
+from tests.test_examples_docs import DOCS, EX, template_build
+from tests import plot_box
+from fkcore.transform import Transform
 
 CAT = Catalog.load()
 L_VERTS = [(0, 0), (19, 0), (19, 7), (9, 7), (9, 15), (0, 15)]
@@ -39,19 +41,22 @@ net gears: ell.g_out -> c
 
 
 def game(d, name, plot, text=None):
-    """A paper game folder: the docs template's script, a surface placing ``name`` on ``plot``."""
+    """A paper game folder: a surface placing ``name`` on ``plot`` (``build`` runs the docs
+    template's steps there)."""
     if text is not None:
         with open(os.path.join(d, name + ".fk"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
-    with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(SCRIPT)
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size {plot}\n")
+        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 box {plot_box(plot)}\n")
 
 
-def build(d, name):
-    """-> (exit code, out/route.txt lines, the summary line, the check codes)."""
-    code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+def build(d, name, overlap=()):
+    """The docs template's steps in ``d`` (``overlap``: its place step's pairs).
+    -> (exit code, out/route.txt lines, the summary line, the check codes)."""
+    place = B.place
+    with mock.patch.object(B, "place", lambda dr: place(dr, overlap=overlap)):
+        ctx = buildrun.call(template_build, d, echo=lambda _l: None, resume=False)
+    code = ctx.code
     with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
         route = fh.read().splitlines()
     summary = ""
@@ -72,14 +77,15 @@ def hull_lines(route):
 
 
 class FrameInverseTest(unittest.TestCase):
-    def test_unturn_is_the_inverse_of_turn_beyond_the_box_too(self):
+    def test_unplaced_is_the_inverse_of_placed_beyond_the_box_too(self):
+        # a frame turns about its origin cell (SPEC G9): placed and unplaced undo each other
+        # for any set of cells, behind the origin too
         poly = Frame.from_polygon(L_VERTS)
         beyond = Frame.from_tiles(list(poly) + [(-3, 2), (-1, -2), (22, 5), (7, 18)])
-        for f in (poly, beyond, Frame.from_size(5, 3)):
+        for f in (poly, beyond, Frame.from_box(0, 0, 4, 2), Frame.from_box(-6, -4, -1, -1)):
             for rot in range(4):
-                self.assertEqual(f.turn(rot, (20, 16)).unturn(rot, (20, 16)), f, (f, rot))
-        # a box at the origin turns by the fast path and unturns the same
-        self.assertEqual(Frame.from_size(5, 3).turn(1).unturn(1, (5, 3)), Frame.from_size(5, 3))
+                t = Transform(13, -7, rot)
+                self.assertEqual(f.placed(t).unplaced(t), f, (f, rot))
 
     def test_a_file_from_before_first_and_last_cells_is_refused(self):
         # frames.json and territories.json say their form; one without it is an error that
@@ -100,7 +106,7 @@ class FrameInverseTest(unittest.TestCase):
             read(design)
 
     def test_minus(self):
-        a, b = Frame.from_size(6, 4), Frame.from_box(2, 1, 3, 2)
+        a, b = Frame.from_box(0, 0, 5, 3), Frame.from_box(2, 1, 3, 2)
         self.assertEqual(a.minus(b).area, 24 - 4)
         self.assertEqual(a.minus(b).overlap(b).area, 0)
         self.assertEqual(a.minus(a).area, 0)
@@ -161,7 +167,7 @@ class HullRecordTest(unittest.TestCase):
         self.assertIsNone(expand.planned_frame(flat, "ell", CAT))       # size.py reads boxes
         self.assertEqual(expand.own_frame(flat.insts["ell"]), own)
         text = expand.explain(flat, lay, "ell", CAT)
-        self.assertIn("frame     240 tiles of the 20x16 box", text)
+        self.assertIn("frame     240 tiles of the box 0,0..19,15", text)
         self.assertIn(f"hull      {own.area} tiles of the 240 (built alone, out/frames.json; "
                       f"{240 - own.area} left free):", text)
         rows = text[text.index("  hull "):].splitlines()[1:]
@@ -169,7 +175,7 @@ class HullRecordTest(unittest.TestCase):
         self.assertEqual(rows, own.rows_text((0, 0, 19, 15)))
         # the parent's layout places the module by its hull
         hull.laying_out(flat, None)
-        built = layout.build_spec(flat, CAT, plot=(30, 30))
+        built = layout.build_spec(flat, CAT, plot=(0, 0, 29, 29))
         i = built.paths.index("ell")
         self.assertEqual(set(built.spec.insts[i].shapes[0][0]), own.tiles())
 
@@ -265,7 +271,7 @@ class TerritoryFrameTest(unittest.TestCase):
         shutil.copy(os.path.join(EX, "territory.fk"), d)
         src = os.path.join(d, "territory.fk")
         flat = elaborate_file(src, CAT)
-        lines, code = layout.layout_file(src, flat, CAT, write=True, plot=(40, 40), sweeps=6)
+        lines, code = layout.layout_file(src, flat, CAT, write=True, plot=(0, 0, 39, 39), sweeps=6)
         self.assertEqual(code, 0, "\n".join(lines))
         flat = elaborate_file(src, CAT)
         for p in ("a", "b"):
@@ -275,7 +281,7 @@ class TerritoryFrameTest(unittest.TestCase):
             self.assertEqual(hull.source(flat, p), "declared", p)
             cell = hull.assigned(flat, p)
             self.assertIsNotNone(cell, p)
-            self.assertTrue(Frame.from_size(8, 8).tiles() <= cell.tiles(), p)
+            self.assertTrue(Frame.from_box(0, 0, 7, 7).tiles() <= cell.tiles(), p)
             self.assertGreaterEqual(cell.area, 64, p)
         game(d, "territory", "40x40")
         code, route, summary, _c = build(d, "territory")
@@ -288,13 +294,13 @@ class TerritoryFrameTest(unittest.TestCase):
             self.assertEqual(got[p]["frame"]["area"], 64)
             self.assertLessEqual(got[p]["area"], 64)
             self.assertTrue(Frame.from_runs(tuple(r) for r in got[p]["runs"]).tiles()
-                            <= Frame.from_size(8, 8).tiles())
+                            <= Frame.from_box(0, 0, 7, 7).tiles())
         self.assertEqual(hull_lines(route)[-1], "hull      2 sealed modules in out/frames.json: 2 new or changed")
         # the next layout reads the hulls: the modules' footprints are their hulls
         flat = elaborate_file(src, CAT)
         self.assertEqual([hull.source(flat, p) for p in ("a", "b")], ["hull", "hull"])
         hull.laying_out(flat, None)
-        built = layout.build_spec(flat, CAT, plot=(40, 40))
+        built = layout.build_spec(flat, CAT, plot=(0, 0, 39, 39))
         for p in ("a", "b"):
             i = built.paths.index(p)
             self.assertEqual(set(built.spec.insts[i].shapes[0][0]),
@@ -345,9 +351,7 @@ class ShapeExampleTest(unittest.TestCase):
         # pair, as the docs' step 2 does
         with open(src, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(whole)
-        with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(re.sub(r"(?m)^place\b.*$", "place --overlap m+s", SCRIPT, count=1))
-        code, route, summary, checks = build(d, "shape")
+        code, route, summary, checks = build(d, "shape", overlap=[("m", "s")])
         self.assertEqual(code, 0, summary)
         self.assertIn(" 0 unrouted", summary)
         self.assertIn(summary, docs)

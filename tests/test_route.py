@@ -5,7 +5,7 @@ import unittest
 from unittest import mock
 
 from fkcore import centres, connect, expand, fkp, lang, route, steps
-from fkcore import script as scriptmod
+from fkcore import buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, elaborate_file
 
@@ -403,13 +403,15 @@ class Spm10Test(unittest.TestCase):
             mine |= {flat.machines[k].inst for k, _i in n.drivers + n.consumers}
         for path, inst in flat.insts.items():
             inst.hints["at"] = (0, 0, 0)
-        sizes = {p: expand.fragment_of(flat, p, CAT)[0].size for p in sorted(mine)}
+        boxes = {p: expand.fragment_of(flat, p, CAT)[0].box for p in sorted(mine)}
+        sizes = {p: (b[2] - b[0] + 1, b[3] - b[1] + 1) for p, b in boxes.items()}
         x, y, row = 5, 5, 0
         for p in sorted(mine, key=lambda p: (sizes[p][0] <= 3, p)):    # rows first, then cells
             w, h = sizes[p]
             if x + w + 5 > 140:
                 x, y, row = 5, y + row + 5, 0
-            flat.insts[p].hints["at"] = (x, y, 0)
+            # its area's first cell on (x, y): the origin that far from it
+            flat.insts[p].hints["at"] = (x - boxes[p][0], y - boxes[p][1], 0)
             x, row = x + w + (5 if w > 3 else 3), max(row, h)
         for path, inst in flat.insts.items():
             if path not in mine and inst.module is None:
@@ -446,12 +448,13 @@ class LabKxmTest(unittest.TestCase):
 
     def test_the_flow_on_paper(self):
         with tempfile.TemporaryDirectory(prefix="fkkxm-") as d:
-            for name in ("kxm.fk", "lab.surface", "lab.build.fkb"):
+            for name in ("kxm.fk", "lab.surface", "lab.build.py"):
                 shutil.copy(os.path.join(LAB_KXM, name), d)
             with mock.patch.dict(os.environ, {"FK_LINK": "off"}):
-                code, ctx = scriptmod.run_fkb(os.path.join(d, "lab.build.fkb"), cat=CAT,
-                                     echo=lambda _l: None, resume=False)
-            self.assertEqual(code, 0, ctx.log)
+                got = buildrun.run(os.path.join(d, "lab.build.py"), echo=lambda _l: None,
+                                   resume=False)
+            self.assertEqual(got.code, 0, got.log)
+            ctx = got.load()
             for name in ("kxm.fkp", "lab.fkp"):
                 with open(os.path.join(d, name), encoding="utf-8") as a, \
                         open(os.path.join(LAB_KXM, name), encoding="utf-8") as b:
@@ -605,7 +608,7 @@ class PatchTest(unittest.TestCase):
     def test_a_patch_that_cannot_be_laid_routes_the_net_again(self):
         # 2.0.74 (the 10-30 run's MIL step: four mains re-laid, 549 belts short, the base
         # stopped): a BELT net whose new branch can't be laid is held, not laid again: its belts
-        # stand as they are, only the new end fails, and --reroute lays it again on purpose
+        # stand as they are, only the new end fails, and again= lays it again on purpose
         flat, lay = build(PLATES)
         old = committed(route.route_layout(flat, lay, CAT))
         flat, lay = build(PLATES.replace("a3 = Assembler", "a4 = Assembler<recipe=iron-gear-"
@@ -624,8 +627,9 @@ class PatchTest(unittest.TestCase):
                                              r"\1 carriers\), the new end is not joined: the "
                                              r"lane search does not join the new end to what "
                                              r"stands \(no way\); "
-                                             r"to lay the net again whole: fk build --reroute "
-                                             r"plates$")
+                                             r"to lay the net again whole: "
+                                             r"route\(d, again=\['plates'\]\), or fk unroute "
+                                             r"GAME plates$")
         now = {(e.name, e.x, e.y, e.dir) for e in r.layout.entities.values()
                if e.owner == "~plates"}
         self.assertEqual(now, {(e.name, e.x, e.y, e.dir) for e in old["plates"]})

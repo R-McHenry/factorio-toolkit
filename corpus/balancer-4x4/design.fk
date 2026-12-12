@@ -6,7 +6,7 @@
 #   i0..i3: drivers, one full yellow belt each, 15/s (both lanes)
 #   o0..o3: consumers, 15/s each: with all four inputs full, a balanced 4-to-4 puts a quarter of
 #           every input on every output, 4 x 15 / 4 = 15/s on each
-module Bal4 size 31x14 {
+module Bal4 box (0,0) (30,13) {
   port i0 : in iron-plate | iron-plate @(0, 5, w) rate=15/s
   port i1 : in iron-plate | iron-plate @(0, 6, w) rate=15/s
   port i2 : in iron-plate | iron-plate @(0, 9, w) rate=15/s

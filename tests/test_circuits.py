@@ -519,7 +519,7 @@ wire ctl red: k -> feed
         # a gated net with no hand or pump on its route gates its first belt past the joins
         src = """
 signal low = signal-L
-module Pass size 12x4 {
+module Pass box (0,0) (11,3) {
   port a : in iron-plate  @(0, 1, w)
   port b : in iron-plate  @(0, 2, w)
   port o : out iron-plate @(11, 1, e)
@@ -552,7 +552,7 @@ p = Pass @(0, 0)
 class CodecTest(unittest.TestCase):
     def test_the_settings_and_wires_go_into_the_blueprint_and_come_back(self):
         text = """fkp 2 factory plant
-size 16x16
+box 0,0 15,15
 wire fuel_ctl red
 w fuel_ctl red ~fuel/i0 reactor/m0
 e reactor/m0 nuclear-reactor 4,7 read=temperature signal=signal-T
@@ -594,7 +594,7 @@ e ~o/i0 fast-inserter 1,9 E net=o filter=circuit logistic=iron-gear-wheel>=100
     def game_export(self, attrs, change=None):
         """A one-entity blueprint as the game exports it: its tags kept, an item signal's type
         dropped (the game's default); ``change`` edits its control_behavior first."""
-        lay = fkp.loads("fkp 2 factory f\nsize 4x4\n")
+        lay = fkp.loads("fkp 2 factory f\nbox 0,0 3,3\n")
         lay.put("~n/i0", "fast-inserter", 1, 1, 4, dict({"net": "n"}, **attrs))
         bp = json.loads(zlib.decompress(base64.b64decode(codec.fkp_to_blueprint(lay)[1:])))
         cb = bp["blueprint"]["entities"][0]["control_behavior"]
@@ -703,13 +703,13 @@ class ComposeTest(unittest.TestCase):
     def test_wires_reach_the_surface_and_the_paste(self):
         from fkcore import compose
         fac = fkp.loads("""fkp 2 factory mall
-size 6x2
+box 0,0 5,1
 wire w red
 w w red a/c0 ~n/i0
 e a/c0 iron-chest 0,0
 e ~n/i0 inserter 1,0 E net=n if=iron-plate<5
 """)
-        surf = fkp.loads("fkp 2 surface nauvis\nplot mall origin 10,10 rot 0 size 6x2\n")
+        surf = fkp.loads("fkp 2 surface nauvis\nplot mall origin 10,10 rot 0 box 0,0 5,1\n")
         s = compose.compose(surf, {"mall": fac}, CAT)
         self.assertEqual(s.wires, [fkp.Wire("mall/w", "red", "nauvis:mall/a/c0",
                                             "nauvis:mall/~n/i0")])

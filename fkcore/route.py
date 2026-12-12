@@ -449,7 +449,7 @@ def jobs(flat, lay, cat, *, ctx=None) -> dict:
                 or getattr(flat.insts[path], "kind", None) == "Literal":
             continue                    # a Literal's ends are _literal_ends' (by either's kind)
         fi = flat.insts[path]
-        if getattr(fi, "module", None) is not None and fi.size is None:
+        if getattr(fi, "module", None) is not None and fi.box is None:
             continue                    # 5.0.24: an older layout's record of a module unsized now
         for role, side, net, (x, y, d) in attach_points(flat, lay, path, cat):
             if net is None or net in fluids:
@@ -1111,7 +1111,7 @@ def _clean(v):
 #: finish, W16: the count per machine the old engines were handed (``_tap_counts``, capped at
 #: TAPS_MAX = 6) is gone with them
 #: 3.9.6: the force's hand sizes, (hand, bulk hand): 1 + its inserter capacity bonuses
-#: (``script.Build.force_now``: the last ``diff``'s out/force.json, else 1):
+#: (``build.Draft.force_now``: the last ``diff``'s out/force.json, else 1):
 #: ``RouteCtx.hand_size``
 #: the rungs a link may be counted in: the family's, then the bulk inserter (only where it
 #: carries more than a fast one: a bulk hand above 1, which capacity research gives)
@@ -3960,8 +3960,8 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
 
     ``keep_all`` (67-router-keep R4, ``route --keep standing``): the nets whose committed route is
     never laid again whole. A fluid route that no longer serves, and a belt route the patch can't mend, stand as
-    they are (what is left of them on free ground) and their nets fail, held; ``--again`` (``fk
-    build --reroute``) is the way to lay one anew.
+    they are (what is left of them on free ground) and their nets fail, held; ``again`` (the
+    route step's ``again=[NET]``, or ``fk unroute``) is the way to lay one anew.
 
     ``planted`` (5.0 step 6): the nets whose carriers were on ``new`` before this (a held or
     manual net file's). A leak between one of them and a committed route is the planted one's
@@ -4101,9 +4101,9 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
             new.add(e)
         idx.add(mine)
         index(mine)
-        held[net] = (f"held (route --keep standing): its standing route stays as it is "
-                     f"({len(mine)} of {len(patch[net])} carriers): {why}; to lay it again: fk "
-                     f"build --reroute {net}")
+        held[net] = (f"held (route(keep=\"standing\")): its standing route stays as it is "
+                     f"({len(mine)} of {len(patch[net])} carriers): {why}; to lay it again: "
+                     f"route(d, again=[{net!r}]), or fk unroute GAME {net}")
     for net in sorted(faulty):
         old = pending.pop(net)
         waiting -= {id(e) for e in old}
@@ -4144,7 +4144,7 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
             index(hold)
             held[net] = (f"its standing route is kept as it is ({len(hold)} of {len(old)} "
                          f"carriers), the new end is not joined: {how}; to lay the net again "
-                         f"whole: fk build --reroute {net}")
+                         f"whole: route(d, again=[{net!r}]), or fk unroute GAME {net}")
             continue
         if got is None and net in keep_all:
             keep_standing(net, hold if hold is not None else old,
@@ -4446,10 +4446,8 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
             inst = flat.insts.get(p)
             try:
                 if r.kind == "Literal" and inst is not None and inst.literal is not None:
-                    w, h = inst.literal[1]
-                    if r.rot % 2:
-                        w, h = h, w
-                    box = (int(r.x), int(r.y), int(r.x) + w, int(r.y) + h)
+                    b = r.transform().box(tuple(inst.literal[1]))
+                    box = (b[0], b[1], b[2] + 1, b[3] + 1)
                 else:
                     box = frame_of(flat, lay, p, cat)
                 fx0, fy0, _fx1, _fy1 = tf.rect(box)
@@ -5019,14 +5017,14 @@ def parse_costs(spec):
             out[k] = None                # 5.2.1: the hand as a carrier off (as before 5.2.1)
             continue
         if k not in PRICE_KEYS and k not in PRICE_ITEMS and k != "belts":
-            raise ValueError(f"route --cost KEY=PRICE,... with KEY one of {', '.join(PRICE_KEYS)}, "
+            raise ValueError(f"route(cost={{KEY: PRICE, ...}}) with KEY one of {', '.join(PRICE_KEYS)}, "
                              f"belts, or an item ({', '.join(PRICE_ITEMS)}), got {k!r}")
         try:
             price = float(v)
         except (TypeError, ValueError):
-            raise ValueError(f"route --cost {k}=PRICE needs a number, got {v!r}") from None
+            raise ValueError(f"route(cost=...) {k}: a price needs a number, got {v!r}") from None
         if not (price > 0 and math.isfinite(price)):
-            raise ValueError(f"route --cost {k}={v}: a price above 0")
+            raise ValueError(f"route(cost=...) {k}={v}: a price above 0")
         if k == "belts":                 # every belt item, at N times its default price
             for b in ("belt", "ug", "split"):
                 out[b] = _DEFAULT_COSTS[b] * price
@@ -5061,7 +5059,7 @@ def price_lines(over):
         return []
     k = dict(_DEFAULT_COSTS, **over)
     reach = int(k["max_ug"])
-    out = ["route --cost: belt %g a tile, turn %g, underground pair %g, splitter %g (defaults %g, "
+    out = ["route(cost=...): belt %g a tile, turn %g, underground pair %g, splitter %g (defaults %g, "
            "%g, %g, %g); a pair costs %g belt tiles, %s"
            % (k["belt"], k["turn"], k["ug"], k["split"], _DEFAULT_COSTS["belt"],
               _DEFAULT_COSTS["turn"], _DEFAULT_COSTS["ug"], _DEFAULT_COSTS["split"],
@@ -5070,7 +5068,7 @@ def price_lines(over):
               else f"so tunnels go only under what stands (over open ground a pair pays when it "
                    f"costs under {reach} belt tiles)")]
     if k["belt"] < 1 or k["ug"] < reach:
-        out.append("COST_BELOW_GUESS route --cost: a belt below 1 a tile, or an underground pair "
+        out.append("COST_BELOW_GUESS route(cost=...): a belt below 1 a tile, or an underground pair "
                    f"below {reach} (1 a tile over its longest jump), is cheaper than the search's "
                    "distance guess: a route it finds may cost more than the cheapest")
     return out
@@ -5198,7 +5196,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             # search box) is what it claims, its territory or its declaration; the hull above
             # is what every other net keeps out of
             sealed[path] = (x0, y0, x1, y1, claim_shape_of(flat, lay, path, cat).tiles())
-    w, h = lay.size or (0, 0)
+    # the top level's frame-relative terms (``_UnitTurn``): its box's last cell plus one, from 0
+    w, h = (lay.box[2] + 1, lay.box[3] + 1) if lay.box else (0, 0)
     box = bounds or fkpmod.extent(lay, margin) or (0, 0, margin, margin)   # 5.1: any quadrant
     # the joint carriers a route may hand over into: a sealed module's port belts and a bus's load and
     # mouth stubs (2.0.36, PLAN-MODULES phase 3)
@@ -5427,9 +5426,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # -- 3.0: each net once, in order, keeping what it lays -----------------------------------------
     def unsearched(net, why):
         why = why.split("; not searched again:")[0]          # the net file's why has it already
-        when = ("the route step's --retry-failed never" if retry == "never"
+        when = ("the route step's retry_failed=\"never\"" if retry == "never"
                 else "it failed on this same ground last build")
-        return f"{why}; not searched again: {when} (route --again {net} tries it)"
+        return f"{why}; not searched again: {when} (route(again=[{net!r}]) tries it)"
     fresh = tuple(fresh) + tuple(seeds)     # a seeded net is searched, whatever it did last
     remembered, last_key, known = {}, {}, {}
 
@@ -6405,7 +6404,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             planted[net] = why
             if net not in manual:
                 failed[net] = (f"{why}; its {count.get(net, 0)} carriers were laid before this "
-                               "route step (a held net, or one outside route --area) and "
+                               "route step (a held net, or one outside route(area=...)) and "
                                "stand as they are: nothing of it was searched")
             else:
                 failed[net] = (f"{why}; its {count.get(net, 0)} carriers are yours (a manual "
@@ -6446,12 +6445,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         for net in f_failed:
             if net in js:
                 known[net] = {"key": f_keys.get(net), "why": f_failed[net]}
-    xs = [t[0] + 1 for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
-    ys = [t[1] + 1 for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
-    new.size = (max(xs + [w]), max(ys + [h]))
-    lx = [t[0] for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
-    ly = [t[1] for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
-    new.low = (min(lx + [new.low[0], 0]), min(ly + [new.low[1], 0]))
+    xs = [t[0] for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
+    ys = [t[1] for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)]
+    b = new.box or (0, 0, -1, -1)
+    new.box = (min(xs + [b[0], 0]), min(ys + [b[1], 0]), max(xs + [w - 1]), max(ys + [h - 1]))
     lines = []
     for net in sorted(js, key=fkpmod.natural_key):
         job = js[net]
@@ -6476,7 +6473,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         elif net in left:
             lines.append(f"left      {net}: not asked of this call (route_unit, route_net)")
         elif net in manual:
-            who = ("the build script leaves it to you (route --skip)" if _named(net, skip)
+            who = ("the build script leaves it to you (route(skip=...))" if _named(net, skip)
                    else "its net file leaves it to you (status: manual)")
             if net in planted:
                 who += f"; FAILED: {failed[net]}"

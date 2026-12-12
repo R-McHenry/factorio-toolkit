@@ -2,7 +2,7 @@
 # three labs; the east one takes red, green and blue off three straight belts (x7 by a long-handed
 # inserter, x14 fast, x15 long-handed), and passes them west: over the x7 belt by a long-handed
 # inserter, then by a fast one. Stack<cell=LabRowB, n=K> stacks rows edge to edge (3 tall each).
-module LabRowB size 16x3 {
+module LabRowB box (0,0) (15,2) {
   port r_in  : in  automation-science-pack @(7, 2, s)
   port r_out : out automation-science-pack @(7, 0, n)
   port g_in  : in  logistic-science-pack   @(14, 2, s)

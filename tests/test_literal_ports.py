@@ -123,7 +123,7 @@ net gas items petroleum-gas: ref.gas -> c3
     def test_a_wrapper_module_routes_like_any_module(self):
         self.write({"entities": REFINERY, "ports": REFINERY_PORTS})
         flat, _lay, r, rep = self.build("""
-module Refinery size 9x9 {
+module Refinery box (0,0) (8,8) {
   port heavy_out : out heavy-oil @(0, 0, n)
   port gas_out   : out petroleum-gas @(8, 0, n)
   ref = Literal<file="lit.json"> @(2, 3)
@@ -193,7 +193,7 @@ net gas: plant.gas_out -> c3
             ports = capture.ports([(e["name"], e["x"], e["y"], e.get("direction")) for e in ents],
                                   cat)
             self.write({"entities": ents, "ports": ports})
-            got, _s, _o = literal.import_entities(os.path.join(self.dir, "lit.json"), "x", cat)
+            got, _box = literal.import_entities(os.path.join(self.dir, "lit.json"), "x", cat)
             return {n: sorted(literal.port_items(got, got[p["carrier"]].key, cat)[0])
                     for n, p in ports.items()}
 
@@ -237,7 +237,7 @@ net gas: plant.gas_out -> c3
     def test_ports_of_reads_the_file(self):
         self.write({"entities": PIPES, "ports": {"gas": {"carrier": 2, "side": "E"}}})
         path = os.path.join(self.dir, "lit.json")
-        ents, _size, _corner = literal.import_entities(path, "lit", CAT)
+        ents, _box = literal.import_entities(path, "lit", CAT)
         self.assertEqual(literal.ports_of(path, ents, CAT), {"gas": ("lit/pipe2", "e")})
 
 

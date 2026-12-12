@@ -12,16 +12,17 @@ import tempfile
 import unittest
 
 from fkcore import connect, expand, lang
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 from fkcore.templates import TemplateError, miner_row
+from tests import plot_box
 
 CAT = Catalog.load()
 
 #: A chemical cell: its petroleum gas comes in through a fluid port from a pipe outside.
 CHEM = """
-module PlasCell size 12x10 {
+module PlasCell box (0,0) (11,9) {
   port gas_in : in petroleum-gas @(0, 4, w)
   plas = ChemPlant<recipe=plastic-bar> @(6, 4)
   cq   = Chest<requester, item=coal, request=20> @(2, 1)
@@ -38,7 +39,7 @@ net gas: gas -> cell.gas_in
 #: Sulfuric acid from water and sulfur: the water and the sulfur come from outside, and the acid
 #: leaves through an out port for a battery plant outside.
 ACID = """
-module AcidCell size 12x10 {
+module AcidCell box (0,0) (11,9) {
   port water_in : in water @(0, 2, w)
   port acid_out : out sulfuric-acid @(11, 6, e)
   port sulfur_in : in sulfur @(0, 7, w)
@@ -65,7 +66,7 @@ net cu: cq -> bat
 #: The lab's acid drill cell (2.1): acid in on the west pipe row, through to the east; one
 #: electric drill on uranium, its ore onto the cell's through belt.
 DRILLS = """
-module AcidDrill size 7x7 {
+module AcidDrill box (0,0) (6,6) {
   port acid_in  : in  sulfuric-acid @(0, 0, w)
   port acid_out : out sulfuric-acid @(6, 0, e)
   port ore_in   : in  uranium-ore   @(0, 6, w)
@@ -88,22 +89,30 @@ def elab(text):
     return elaborate(f, dict(f.modules), CAT, "t")
 
 
+def _steps(game):
+    d = B.read_surface(game, "nauvis", cat=CAT,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d, sized=False)
+    d = B.place(d)
+    d = B.route(d, only="stale", ug="yellow")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
+
 def build(test, text, size="60x60"):
     """Elaborate, place and route ``text`` as one plot; -> (route.txt, report_checks.txt)."""
     d = tempfile.mkdtemp(prefix="fkfp-")
     test.addCleanup(shutil.rmtree, d, True)
     files = {"t.fk": text,
              "nauvis.surface": f"surface nauvis\nterrain none\n"
-                               f"place t = t origin 0,0 rot 0 size {size}\n",
-             "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                 "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                 "place\nroute --only stale --ug yellow\nfloorplan\n"
-                                 "report_checks\nwrite_layout\n"}
+                               f"place t = t origin 0,0 rot 0 box {plot_box(size)}\n"}
     for name, body in files.items():
         with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(body)
-    code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
-    test.assertEqual(code, 0, ctx.log)
+    ctx = buildrun.call(_steps, d, echo=lambda _l: None, resume=False)
+    test.assertEqual(ctx.code, 0, ctx.lines())
     out = []
     for name in ("route.txt", "report_checks.txt"):
         with open(os.path.join(d, "out", name), encoding="utf-8") as fh:
@@ -112,7 +121,7 @@ def build(test, text, size="60x60"):
 
 
 PORT = """
-module C size 12x10 {
+module C box (0,0) (11,9) {
   port g : PORT
   plas = ChemPlant<recipe=plastic-bar> @(6, 4)
   net g: g -> plas

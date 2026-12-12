@@ -1,10 +1,11 @@
 """fkcore.stepstore: a build's step results, saved as each step returns and found again by the
-content of the step's inputs (SPEC B17). ``fkcore.script`` is its one user.
+content of the step's inputs (SPEC B17). ``fkcore.buildrun`` is its one user.
 
-A step's **key** is a hash chain: the build's base key (``base_key``: everything the build reads
-that is not a step's result) hashed with each step run so far, by name and arguments. Two builds
-that read the same inputs and ran the same steps with the same arguments reach the same key, and
-the second takes the first's saved result instead of running the step.
+A step's **key** is a hash of the key of the step data it was given (the first step's: the build's
+base key, ``base_key``: everything the build reads that is not a step's result), its name and its
+other arguments (``buildrun.canon``). Two builds that read the same inputs and called the same
+steps with the same arguments reach the same key, and the second takes the first's saved result
+instead of running the step.
 
 What is hashed, value by value:
 
@@ -22,7 +23,8 @@ What is hashed, value by value:
 - the environment switches that change a result (``FK_PACK``, ``FK_LEARNED``; the router's
   own three went with router 5.0); ``FK_NATIVE`` is not one: the kernel and the Python search
   give the same result by contract;
-- whether the build is fresh, its ``stop_on`` set and the compiled store it names.
+- whether the build is fresh (the stop codes and the compile store a route names are a step's
+  arguments, keyed with it).
 
 The route step's own stores are not in the key (SPEC U1: a warm store and an empty one give the
 same result): ``out/compiled``, and the nets' files under ``out/design``. The net files are also
@@ -32,8 +34,8 @@ a miss.
 
 A record holds the step's summary line, every file the step wrote under ``out/`` (its report,
 its checkpoint, the route step's net files) and beside the source (``write_layout``'s ``.fkp``),
-and the build's state as the step left it. Taking a record puts the files back and the state in
-place. Records live in ``out/steps/``; the newest ``KEEP`` of each step are kept. ``inputs.json`` there
+and the step data it returned (``build.Draft``, pickled). Taking a record puts the files back and
+gives that step data. Records live in ``out/steps/``; the newest ``KEEP`` of each step are kept. ``inputs.json`` there
 holds the last build's inputs, so a build says which changed (``said_inputs``).
 """
 from __future__ import annotations

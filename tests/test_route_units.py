@@ -17,7 +17,7 @@ CAT = Catalog.load()
 
 # a thin sealed module whose belt runs down its east edge, and a world net beside it
 BESIDE = """
-module Edge size 1x10 {
+module Edge box (0,0) (0,9) {
   c = Chest<requester, item=iron-plate, rate=1> @(0, 0)
   b = Chest<provider> @(0, 9)
   net e: c -> b

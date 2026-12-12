@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 from fkcore import fkp, lanes, steps
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -22,9 +22,17 @@ col = Stack<cell=LabColumn, n=2> @(4, 0)
 net r: red -> col.r_in
 net g: green -> col.g_in
 """
-SCRIPT = ("unread hand=fast-inserter pole=medium-electric-pole\n"
-          "read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
-          "route --only stale --ug yellow\nreport_checks\nwrite_layout\n")
+
+
+def SCRIPT(root):
+    d = fb.read_surface(root, "nauvis", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "none")
+    d = fb.elaborate(d, sized=False)
+    d = fb.place(d)
+    d = fb.route(d, only="stale", ug="yellow")
+    d = fb.checks(d)
+    return fb.write_layout(d)
 
 
 class LabFieldTest(unittest.TestCase):
@@ -35,14 +43,14 @@ class LabFieldTest(unittest.TestCase):
         self.dir = tempfile.mkdtemp(prefix="fkpairleak-")
         self.addCleanup(shutil.rmtree, self.dir, True)
         shutil.copy(os.path.join(ROOT, "kickoff", "template", "game", "cells.fk"), self.dir)
-        for name, text in (("t.fk", SRC), ("nauvis.build.fkb", SCRIPT),
+        for name, text in (("t.fk", SRC),
                            ("nauvis.surface", "surface nauvis\nterrain none\n"
-                                              "place t = t origin 0,0 rot 0 size 40x30\n")):
+                                              "place t = t origin 0,0 rot 0 box 0,0 39,29\n")):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        code, self.ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                                  echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0)
+        got = buildrun.call(SCRIPT, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0)
+        self.ctx = got
 
     def test_no_pack_reaches_the_other_packs_pass_through(self):
         codes = sorted({c.code for _s, c in self.ctx.found})
@@ -50,7 +58,7 @@ class LabFieldTest(unittest.TestCase):
         # the trace over the laid field: each one-item pass-through carries its own pack only
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))
         ents = list(lay.entities.values())
-        flat = self.ctx.flats["t"]
+        flat = self.ctx.value.flats["t"]
         makes = {k: set(m.makes) for k, m in flat.machines.items() if k.startswith(("red", "green"))}
         got = lanes.contents(steps.lane_graph(lay, CAT), CAT, makes=makes)
         seen = {"r": set(), "g": set()}

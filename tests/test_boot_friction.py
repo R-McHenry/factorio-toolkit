@@ -11,7 +11,7 @@ import tempfile
 import unittest
 
 from fkcore import lang
-from fkcore import fkb as fkbmod, script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -71,20 +71,25 @@ class NoMakerBomTest(unittest.TestCase):
                     "gear = Assembler<recipe=iron-gear-wheel> @(13, 3)\n"
                     "dst = Chest<provider> @(24, 2)\n"
                     "net fe: src -> gear\nnet g: gear -> dst\n",
-            "nauvis.surface": "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 34x10\n",
-            "stock.json": json.dumps({"transport-belt": 100, "fast-inserter": 1}),
-            "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                "place\nroute --only stale --ug yellow\nfloorplan\n"
-                                "report_bom --stock stock.json\nwrite_layout\n"}
+            "nauvis.surface": "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box 0,0 33,9\n",
+            "stock.json": json.dumps({"transport-belt": 100, "fast-inserter": 1})}
         for name, text in files.items():
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
 
     def test_the_bill_says_what_nothing_makes(self):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+        def script(game):
+            b = fb.read_surface(game, "nauvis", cat=CAT,
+                                unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+            b = fb.read_terrain(b, "none")
+            b = fb.elaborate(b, sized=False)
+            b = fb.place(b)
+            b = fb.route(b, only="stale", ug="yellow")
+            b = fb.floorplan(b)
+            b = fb.report_bom(b, stock="stock.json")
+            return fb.write_layout(b)
+        ctx = buildrun.call(script, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(ctx.code, 0, ctx.log)
         with open(os.path.join(self.dir, "out", "report_bom.txt"), encoding="utf-8") as fh:
             bom = fh.read()
         self.assertRegex(bom, r"(fast|long-handed)-inserter +\d+  have \d  no maker")
@@ -94,6 +99,28 @@ class NoMakerBomTest(unittest.TestCase):
         short = [str(c) for _s, c in ctx.found if c.code == "short-stock" and "inserter" in c.where]
         self.assertTrue(short and all("nothing built in the design makes it" in s for s in short),
                         short)
+
+
+FRESH_SCRIPT = """import sys
+
+from fkcore.build import *  # noqa: F403 - the steps
+
+
+def build(game, fresh=False):
+    d = read_surface(game, "nauvis", fresh=fresh,
+                     unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = read_terrain(d, "none")
+    d = elaborate(d, sized=False)
+    d = place(d)
+    d = route(d, only="stale", ug="yellow")
+    d = floorplan(d)
+    d = checks(d)
+    return write_layout(d)
+
+
+if __name__ == "__main__":
+    build(sys.argv[1], fresh="--fresh" in sys.argv[2:])
+"""
 
 
 class FreshBuildTest(unittest.TestCase):
@@ -108,19 +135,16 @@ class FreshBuildTest(unittest.TestCase):
             "t.fk": "mine = MinerRow<n=1, resource=iron-ore> @(0, 0)\n"
                     "dst  = Chest<provider>                  @(20, 3)\n"
                     "net p: mine -> dst\n",
-            "nauvis.surface": "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 30x12\n",
-            "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                "place\nroute --only stale --ug yellow\nfloorplan\n"
-                                "report_checks\nwrite_layout\n"}
+            "nauvis.surface": "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box 0,0 29,11\n",
+            "nauvis.build.py": FRESH_SCRIPT}
         for name, text in files.items():
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
 
-    def build(self, **kw):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False, **kw)
-        self.assertEqual(code, 0, ctx.log)
+    def build(self, fresh=False):
+        ctx = buildrun.run(os.path.join(self.dir, "nauvis.build.py"), self.dir,
+                           ["--fresh"] if fresh else [], echo=lambda _l: None, resume=False)
+        self.assertEqual(ctx.code, 0, ctx.log)
         with open(os.path.join(self.dir, "out", "route.txt"), encoding="utf-8") as fh:
             return fh.read()
 
@@ -136,7 +160,7 @@ class FreshBuildTest(unittest.TestCase):
         import io
         from contextlib import redirect_stdout
         with redirect_stdout(io.StringIO()):
-            self.assertEqual(main(["build", os.path.join(self.dir, "nauvis.build.fkb"),
+            self.assertEqual(main(["build", os.path.join(self.dir, "nauvis.build.py"),
                                    "--fresh"]), 0)
 
 

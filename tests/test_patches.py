@@ -1,5 +1,5 @@
-"""Patches: script code after a named step, on one piece named by where it stands in its module
-and the kind expected there (fkcore.script, ``Build.after``).
+"""Patches: a call placed right after the step it follows, on one piece named by where it stands
+in its module and the kind expected there (``fkcore.build.patch``).
 
 SPEC B14, B15, and the mark that promise S7 needs. Offline, ``games/nauvis`` (about a second a build); sized at about fifteen
 seconds. The pieces: ``main/belts``' inserter ``belts/f0`` (a fast-inserter at origin cell 0,2 of
@@ -10,8 +10,11 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import fkp, script, togame
-from fkcore import fkb as fkbmod
+from fkcore import buildrun, fkp, togame
+from fkcore import build as buildmod
+from fkcore.build import (Draft, StepError, Target, checks, cover_power, elaborate, floorplan,
+                          patch, place, read_surface, read_terrain, size, stop_on,
+                          write_layout)
 from fkcore.catalog import Catalog
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,20 +31,6 @@ def fast_belt(piece):
     piece.replace(name="fast-transport-belt")
 
 
-def steps(b, **route):
-    b.unread(hand="fast-inserter", pole="medium-electric-pole")
-    b.read_surface("nauvis")
-    b.read_terrain("none")
-    b.elaborate()
-    b.size()
-    b.place()
-    b.route(only="stale", effort="normal", **route, ug="yellow")
-    b.cover_power(pole="medium-electric-pole")
-    b.floorplan()
-    b.checks()
-    b.write_layout()
-
-
 class Case(unittest.TestCase):
     def setUp(self):
         d = tempfile.mkdtemp(prefix="fk-patch-")
@@ -50,14 +39,38 @@ class Case(unittest.TestCase):
         shutil.copytree(os.path.join(ROOT, "games", "nauvis"), self.root)
         self.said = []
 
-    def build(self, patches, route=None, **options):
-        """One build with ``patches`` ([(fn, target keywords, name)]). -> (code, Build)."""
+    def build(self, patches, route=None, after="route", fresh=False, resume=False, stops=()):
+        """One build with ``patches`` ([(fn, target keywords, name)]), each called right after
+        the route step (``after``: the step each names). -> BuildRun, with ``routed`` (the route
+        step's draft) and ``patched`` (each patch call's draft) on it."""
         del self.said[:]
-        with script.Build(self.root, cat=CAT, echo=self.said.append, **options) as b:
+        drafts = {"patched": []}
+
+        def steps_(game):
+            d = read_surface(game, "nauvis", cat=CAT, fresh=fresh,
+                             unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+            if stops:
+                d = stop_on(d, *stops)
+            d = read_terrain(d, "none")
+            d = elaborate(d)
+            d = size(d)
+            d = place(d)
+            d = drafts["routed"] = buildmod.route(d, only="stale", effort="normal",
+                                              **(route or {}), ug="yellow")
             for fn, target, name in patches:
-                b.after("route", fn, name=name, **target)
-            steps(b, **(route or {}))
-        return b.code, b
+                d = patch(d, fn, after=after, name=name, **target)
+                drafts["patched"].append(d)
+            d = cover_power(d, pole="medium-electric-pole")
+            d = floorplan(d)
+            d = checks(d)
+            return write_layout(d)
+        got = buildrun.call(steps_, self.root, echo=self.said.append, resume=resume)
+        got.routed, got.patched = drafts.get("routed"), drafts["patched"]
+        return got
+
+    def misses(self, got):
+        """The ``patch`` findings of the build."""
+        return [c for c in got.findings if c.code == "patch"]
 
     def row(self, key, name="main.fkp"):
         return fkp.load(os.path.join(self.root, name)).entities[key]
@@ -73,34 +86,38 @@ class Case(unittest.TestCase):
 
 
 class PatchTest(Case):
-    """SPEC B14: a patch is script code placed after a named step, applied again on every
-    build, its target named by position in the enclosing module and the kind expected there."""
+    """SPEC B14: a patch is a call placed right after the step it follows, applied on every
+    build the script calls it, its target named by position in the enclosing module and the
+    kind expected there."""
 
     def test_a_patch_changes_the_piece_at_its_target(self):
         """SPEC R3: what is aimed at a piece the toolkit laid is written in the build script."""
         seen = []
 
         def fn(piece):
-            seen.append((piece.step, piece.factory, piece.entity.key, piece.entity.name,
-                         piece.origin, sorted(piece.result), piece.entity.attrs.get("net")))
+            seen.append((piece.draft.step, piece.factory, piece.entity.key, piece.entity.name,
+                         piece.origin, sorted(piece.draft.layouts),
+                         piece.entity.attrs.get("net")))
             piece.replace(name="inserter")
-        code, b = self.build([(fn, HAND, "slow hand")])
-        self.assertEqual(code, 0)
+        got = self.build([(fn, HAND, "slow hand")])
+        self.assertEqual(got.code, 0, got.error)
         self.assertEqual(seen, [("route", "main", "belts/f0", "fast-inserter", (52, 22),
                                  ["boot", "main", "plant"], "iron")])
-        got = self.row("belts/f0")
-        self.assertEqual((got.name, self.cell("belts/f0"), got.attrs["net"]),
+        row = self.row("belts/f0")
+        self.assertEqual((row.name, self.cell("belts/f0"), row.attrs["net"]),
                          ("inserter", (52, 24), "iron"))
-        p, = b.patches
-        self.assertEqual((p.name, p.found, p.key, p.finding), ("slow hand", True, "belts/f0", None))
+        p, = got.patched
+        self.assertEqual((p.checks, self.misses(got)), ((), []))
+        self.assertEqual(p.layouts["main"].entities["belts/f0"].attrs["patch"], "slow hand")
         self.assertIn("patch slow hand: main belts/f0 (fast-inserter -> inserter) at 0,2 of "
-                      "main/belts", self.report("route.txt"))
+                      "main/belts", self.report("patch.txt"))
         self.assertTrue(any("patch slow hand: main belts/f0" in s for s in self.said))
-        # the step's checkpoint is the layout as patched
-        self.assertEqual(self.row("belts/f0", os.path.join("out", "route", "main.fkp")).name,
+        # the patch's checkpoint is the layout as patched
+        self.assertEqual(self.row("belts/f0", os.path.join("out", "patch", "main.fkp")).name,
                          "inserter")
         # the step's own value is not changed under the script: a layout is a value
-        self.assertEqual(b.layouts["main"].entities["belts/f0"].name, "inserter")
+        self.assertEqual(got.routed.layouts["main"].entities["belts/f0"].name, "fast-inserter")
+        self.assertEqual(p.layouts["main"].entities["belts/f0"].name, "inserter")
 
     def test_it_is_applied_again_on_every_build(self):
         calls = []
@@ -110,8 +127,8 @@ class PatchTest(Case):
             piece.replace(name="inserter")
         target = dict(HAND, kind="fast-inserter")            # the kind as an entity's name
         for _build in range(3):
-            code, b = self.build([(fn, target, "slow hand")])
-            self.assertEqual((code, b.patches[0].found), (0, True))
+            got = self.build([(fn, target, "slow hand")])
+            self.assertEqual((got.code, self.misses(got)), (0, []))
             self.assertEqual(self.row("belts/f0").name, "inserter")
         # an instance's own piece is laid anew by every build's place step, so each build finds
         # the kind it expects and sets it again
@@ -125,38 +142,43 @@ class PatchTest(Case):
             self.skipTest("games/nauvis no longer places belts by a hint at 52,22")
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text.replace("@(52, 22)", "@(52, 23)").replace("@(52,22)", "@(52,23)"))
-        code, b = self.build([(slow, HAND, "slow hand")], fresh=True)
-        self.assertEqual((code, b.patches[0].found), (0, True))
-        got = self.row("belts/f0")
-        self.assertEqual((got.name, self.cell("belts/f0")), ("inserter", (52, 25)))
+        got = self.build([(slow, HAND, "slow hand")], fresh=True)
+        self.assertEqual((got.code, self.misses(got)), (0, []))
+        row = self.row("belts/f0")
+        self.assertEqual((row.name, self.cell("belts/f0")), ("inserter", (52, 25)))
 
     def test_a_function_may_return_the_entity_to_stand_there(self):
         def fn(piece):
             lay = piece.layout
             return lay.entity("whatever", "long-handed-inserter", *lay.xy(piece.entity),
                               lay.dir(piece.entity), {"net": "iron"})
-        code, _b = self.build([(fn, HAND, "long hand")])
-        got = self.row("belts/f0")                           # its key stays the piece's
-        self.assertEqual((code, got.name, got.attrs["patch"]), (0, "long-handed-inserter",
-                                                                "long hand"))
+        got = self.build([(fn, HAND, "long hand")])
+        row = self.row("belts/f0")                           # its key stays the piece's
+        self.assertEqual((got.code, row.name, row.attrs["patch"]), (0, "long-handed-inserter",
+                                                                    "long hand"))
 
     def test_a_saved_step_is_patched_too(self):
         for k in range(3):
-            code, b = self.build([(slow, HAND, "slow hand")], resume=True)
-            self.assertEqual((code, b.patches[0].found), (0, True))
+            got = self.build([(slow, HAND, "slow hand")], resume=True)
+            self.assertEqual((got.code, self.misses(got)), (0, []), got.error)
             self.assertEqual(self.row("belts/f0").name, "inserter")
-        self.assertIn("route", b.taken)                      # the third build took the step
+            self.assertEqual(got.patched[0].layouts["main"].entities["belts/f0"].name,
+                             "inserter")
+            if k == 2:
+                # the third build took the step (the first writes the own record, an input)
+                self.assertIn("route", got.taken)
+                line, = [s for s in got.log if "route(" in s]
+                self.assertIn("(saved: its inputs are as they were)", line)
 
     def test_what_a_patch_may_follow_and_must_name(self):
-        with script.Build(self.root, cat=CAT, echo=lambda s: None) as b:
-            with self.assertRaises(fkbmod.FkbError):
-                b.after("floorplan", slow, **HAND)
-            with self.assertRaises(fkbmod.FkbError):
-                b.after("route", slow, module="main/belts")
-            b.after("route", slow, script.Target("main/belts", (0, 2), "inserter"))
-            with self.assertRaises(fkbmod.FkbError):          # the default name, twice
-                b.after("route", slow, **HAND)
-        self.assertEqual(b.patches[0].name, "slow@main/belts:0,2")
+        d = Draft(self.root, cat=CAT, step="route")
+        with self.assertRaises(StepError):
+            patch(d, slow, after="floorplan", **HAND)
+        with self.assertRaises(StepError):
+            patch(d, slow, after="route", module="main/belts")
+        got = patch(d, slow, after="route", target=Target("main/belts", (0, 2), "inserter"))
+        c, = got.checks                                       # no layout here: a miss
+        self.assertEqual((c.code, c.where), ("patch", "slow@main/belts:0,2"))
 
 
 class MissedPatchTest(Case):
@@ -166,51 +188,50 @@ class MissedPatchTest(Case):
     def test_nothing_at_the_target(self):
         calls = []
         for _build in range(2):                              # on every build
-            code, b = self.build([(calls.append, dict(HAND, at=(0, 40)), "slow hand")])
-            self.assertEqual(code, 0)
-            p, = b.patches
-            self.assertEqual((p.found, p.finding.code, p.finding.where), (False, "patch",
-                                                                         "slow hand"))
-            self.assertIn("nothing stands at 0,40 of main/belts (52,62 in main)",
-                          p.finding.msg)
-            self.assertIn(p.finding, b.findings)
+            got = self.build([(calls.append, dict(HAND, at=(0, 40)), "slow hand")])
+            self.assertEqual(got.code, 0, got.error)
+            p, = got.patched
+            c, = p.checks
+            self.assertEqual((c.code, c.where), ("patch", "slow hand"))
+            self.assertIn("nothing stands at 0,40 of main/belts (52,62 in main)", c.msg)
+            self.assertIn(c, got.findings)
             self.assertTrue(any("patch slow hand: NOT APPLIED" in s for s in self.said))
-            self.assertIn("patch slow hand: NOT APPLIED", self.report("route.txt"))
+            self.assertIn("patch slow hand: NOT APPLIED", self.report("patch.txt"))
             self.assertIn("slow hand", self.report("report_checks.txt"))
         self.assertEqual(calls, [])
 
     def test_another_kind_at_the_target(self):
         calls = []
-        code, b = self.build([(calls.append, dict(HAND, kind="splitter"), "split here")])
-        p, = b.patches
-        self.assertEqual((code, calls, p.found), (0, [], False))
+        got = self.build([(calls.append, dict(HAND, kind="splitter"), "split here")])
+        c, = got.patched[0].checks
+        self.assertEqual((got.code, calls, c.code), (0, [], "patch"))
         self.assertIn("fast-inserter (inserter) stands at 0,2 of main/belts (belts/f0), not "
-                      "a splitter", p.finding.msg)
+                      "a splitter", c.msg)
         self.assertEqual(self.row("belts/f0").name, "fast-inserter")
 
     def test_no_such_module(self):
-        code, b = self.build([(slow, dict(HAND, module="main/nowhere"), "a"),
-                              (slow, dict(HAND, module="mars"), "b")])
-        self.assertEqual(code, 0)
-        self.assertEqual([p.finding.msg.split(": ", 1)[1] for p in b.patches],
+        got = self.build([(slow, dict(HAND, module="main/nowhere"), "a"),
+                          (slow, dict(HAND, module="mars"), "b")])
+        self.assertEqual(got.code, 0, got.error)
+        self.assertEqual([p.checks[0].msg.split(": ", 1)[1] for p in got.patched],
                          ["main has no instance 'nowhere'", "no factory 'mars' is laid out"])
 
     def test_a_script_may_stop_on_it(self):
-        code, b = self.build([(slow, dict(HAND, at=(0, 40)), "slow hand")],
-                             stop_on=("patch",))
-        self.assertEqual(code, 1)
+        got = self.build([(slow, dict(HAND, at=(0, 40)), "slow hand")], stops=("patch",))
+        self.assertEqual(got.code, 1)
         self.assertTrue(any("stopped at" in s and "patch" in s for s in self.said))
         self.assertEqual(self.row("belts/f0").name, "fast-inserter")     # nothing was written
 
-    def test_a_patch_whose_step_never_ran(self):
-        said = []
-        with script.Build(self.root, cat=CAT, echo=said.append) as b:
-            b.after("tier", slow, name="slow hand", **HAND)
-            steps(b)
-        p, = b.patches
-        self.assertEqual((p.found, p.finding.code), (None, "patch"))
-        self.assertIn("patch slow hand: NOT APPLIED: the build ran no tier step", said)
-        self.assertIn(p.finding, b.findings)
+    def test_a_patch_placed_after_the_wrong_step(self):
+        calls = []
+        got = self.build([(calls.append, HAND, "slow hand")], after="tier")
+        self.assertEqual((got.code, calls), (0, []))
+        c, = got.patched[0].checks
+        self.assertEqual((c.code, c.where), ("patch", "slow hand"))
+        self.assertIn("placed after route, not after tier", c.msg)
+        self.assertIn("patch slow hand: NOT APPLIED: placed after route, not after tier",
+                      self.report("patch.txt"))
+        self.assertIn(c, got.findings)
 
 
 class DesignersPieceTest(Case):
@@ -218,9 +239,9 @@ class DesignersPieceTest(Case):
     the route step reading a marked row as a seed of its net."""
 
     def test_the_patched_row_is_marked_in_the_layout(self):
-        code, _b = self.build([(slow, HAND, "slow hand"), (fast_belt, BELT, "fast start")])
-        self.assertEqual(code, 0)
-        self.assertEqual(self.row("belts/f0").attrs[script.PATCH_ATTR], "slow hand")
+        got = self.build([(slow, HAND, "slow hand"), (fast_belt, BELT, "fast start")])
+        self.assertEqual(got.code, 0, got.error)
+        self.assertEqual(self.row("belts/f0").attrs[buildmod.PATCH_ATTR], "slow hand")
         belt = self.row("~belt/b0")
         self.assertEqual((belt.name, belt.attrs["net"], belt.attrs["patch"]),
                          ("fast-transport-belt", "belt", "fast start"))
@@ -240,16 +261,16 @@ class DesignersPieceTest(Case):
         def fn(piece):
             seen.append((piece.entity.name, piece.entity.attrs.get("patch")))
             piece.replace(name="fast-transport-belt")
-        code, _b = self.build([(fn, BELT, "fast start")])
-        self.assertEqual((code, seen), (0, [("fast-transport-belt", "fast start")]))
+        got = self.build([(fn, BELT, "fast start")])
+        self.assertEqual((got.code, seen), (0, [("fast-transport-belt", "fast start")]))
         # the patch knows its own piece by the mark, whatever kind it expects of a fresh one
         del seen[:]
-        code, b = self.build([(fn, dict(BELT, kind="splitter"), "fast start")])
-        self.assertEqual((code, seen, b.patches[0].found),
-                         (0, [("fast-transport-belt", "fast start")], True))
+        got = self.build([(fn, dict(BELT, kind="splitter"), "fast start")])
+        self.assertEqual((got.code, seen, self.misses(got)),
+                         (0, [("fast-transport-belt", "fast start")], []))
         # and another patch does not take it for its own
-        code, b = self.build([(fn, dict(BELT, kind="splitter"), "other")])
-        self.assertEqual((code, b.patches[0].found), (0, False))
+        got = self.build([(fn, dict(BELT, kind="splitter"), "other")])
+        self.assertEqual((got.code, [c.where for c in self.misses(got)]), (0, ["other"]))
 
     def test_a_net_routed_again_goes_through_the_patched_piece(self):
         """SPEC S7: a row of the committed layout marked patch= is a seed of its net (the route
@@ -261,7 +282,7 @@ class DesignersPieceTest(Case):
         def fn(piece):
             seen.append((piece.entity.name, piece.entity.attrs.get("patch")))
             piece.replace(name="fast-transport-belt")
-        self.build([(fn, BELT, "fast start")], route={"again": "belt"})
+        self.build([(fn, BELT, "fast start")], route={"again": ["belt"]})
         self.assertEqual(seen, [("fast-transport-belt", "fast start")])
 
 

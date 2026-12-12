@@ -11,7 +11,7 @@ stands and a ``lanes`` line). Crude feeds are ``Well`` stands (a pumpjack, pinne
 Then, in a game folder with the flower files and the lab's terrain read east of x 2100
 (``fk read-terrain map --area 2100,-600,3099,599``), a surface file
 ``surface lab`` / ``free`` / ``force lab`` / ``terrain map`` /
-``place flower_ground = flower_ground origin 2100,-512 rot 0 size 900x1024``, and
+``place flower_ground = flower_ground origin 2100,-512 rot 0 box 0,0 899,1023``, and
 ``fk layout flower_ground.fk --write``: the pinned stands on their patches, the rivers and the
 core tessellated round them, the water as obstacles.
 """
@@ -27,19 +27,19 @@ FLUIDS = {"water", "crude-oil", "sulfuric-acid", "lubricant", "petroleum-gas", "
 STANDS = """\
 # a stand-in mine: what a MinerRow on the patch will be, as a sealed module the territory
 # placer pins on the ore (its seed the patch's centroid, its cell the patch grown to its need)
-module Stand<res> size 40x40 {
+module Stand<res> box (0,0) (39,39) {
   port o : out $res | $res @(20, 39, s)
   src = Chest<infinity, item=$res, rate=45/s> @(1, 1)     # a god-mode source: the lab has no network to feed a requester
   net g: src -> o
 }
 # a stand-in well: a pumpjack on a crude patch
-module Well size 20x20 {
+module Well box (0,0) (19,19) {
   port o : out crude-oil @(10, 19, s)
   pj = Pumpjack<n=1, rate=30/s> @(9, 9)      # the frame is centred on the patch: the jack on its middle site
   net c: pj -> o
 }
 # a stand-in shore: an offshore pump; water is no patch, so it is placed like a module
-module Shore size 12x12 {
+module Shore box (0,0) (11,11) {
   port o : out water @(6, 11, s)
   p = OffshorePump<rate=1200/s> @(5, 0)      # at the frame's north edge: the water is the two rows north of it
   net w: p -> o

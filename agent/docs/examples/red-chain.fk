@@ -1,7 +1,7 @@
 # red-chain.fk: red circuits from ore, one sealed module (the lab's redmod.fk, 11-07).
 # Shows: a sealed module with ports on its edges (ore and coal in on the south edge, petroleum
 # gas on a fluid port, two product belts out on the east edge), built of smaller sealed modules
-# and Stacks of beaconed cells. Its inside routes once and is stored (fk status; route --compile RedMod).
+# and Stacks of beaconed cells. Its inside routes once and is stored (fk status; route_compile(d, "RedMod") in the build script).
 # Run:  fk check red-chain.fk    fk rates red-chain.fk    fk build    fk status
 # Expect: 0 check lines; 8 nets outside the module, the module's own laid inside its 74x56 frame
 # and stored in out\compiled\RedMod\. Measured in the lab (11-07): about 6.9 red circuits/s from
@@ -14,7 +14,7 @@ kind Beacon = Entity<name=beacon, modules=speed-module-2>
 
 # plastic: two beaconed chem plants, all ports on the south edge. In the lab a lone unbeaconed
 # plant made 1.8/s; the six red assemblers of a chain eat about 6.5/s
-module Plas2 size 11x8 {
+module Plas2 box (0,0) (10,7) {
   port gas_in : in  petroleum-gas @(3, 7, s)
   port c_in   : in  coal @(9, 7, s)
   port p_out  : out plastic-bar @(10, 7, s)
@@ -29,7 +29,7 @@ module Plas2 size 11x8 {
 
 # red circuits: two red assemblers either side of a cable assembler that hands to both;
 # green | plastic up the west belt, copper up the inner east belt, red back down the outer one
-module RedB size 11x11 {
+module RedB box (0,0) (10,10) {
   port gp_in  : in  electronic-circuit | plastic-bar @(3, 10, s)
   port gp_out : out electronic-circuit | plastic-bar @(3, 0, n)
   port cu_in  : in  copper-plate @(9, 10, s)
@@ -52,7 +52,7 @@ module RedB size 11x11 {
 }
 
 # two Plas2 with their gas and coal feeds, a plastic belt out of each
-module PlasPair size 24x13 {
+module PlasPair box (0,0) (23,12) {
   port gas_in    : in  petroleum-gas @(3, 12, s)
   port coal_in   : in  coal          @(9, 12, s)
   port plastic_a : out plastic-bar   @(11, 0, n)
@@ -67,7 +67,7 @@ module PlasPair size 24x13 {
 
 # two red-circuit stacks with their feeds: green and plastic and copper come in on the west edge,
 # each stack's red circuits leave by its own port (south and east)
-module RedPair size 23x39 {
+module RedPair box (0,0) (22,38) {
   port gp_in : in  electronic-circuit | plastic-bar @(0, 34, w)
   port cu_in : in  copper-plate                     @(0, 37, w)
   port r_a   : out advanced-circuit                 @(12, 38, s)
@@ -82,7 +82,7 @@ module RedPair size 23x39 {
 
 # the chain: copper and iron smelted, green circuits, plastic, red circuits. Six copper furnaces
 # for the cable in two stacks (one stack of six crowded RedPair's west ports in the lab)
-module RedMod size 74x56 {
+module RedMod box (0,0) (73,55) {
   port cu_in   : in  copper-ore | copper-ore @(3, 55, s)
   port fe_in   : in  iron-ore | iron-ore     @(13, 55, s)
   port gas_in  : in  petroleum-gas           @(29, 55, s)

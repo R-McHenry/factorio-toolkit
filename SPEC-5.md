@@ -60,8 +60,8 @@ cover circuits, templates, placement or terrain.
   fractional position.
 - **G2.** The axes are the game's: +x is east and +y is south.
 - **G3.** A box is a pair of cells, its first `(x0, y0)` and its last `(x1, y1)`, with x0 <= x1
-  and y0 <= y1. It holds columns x0 to x1 and rows y0 to y1, both included. `size WxH` is a
-  count: cells 0 to W-1 and 0 to H-1.
+  and y0 <= y1. It holds columns x0 to x1 and rows y0 to y1, both included, in the cells of the
+  thing it belongs to.
 - **G4.** A shape's vertices are cells. A cell is in the shape when its centre is on or inside
   the polygon through the vertex cells' centres.
 - **G5.** An area, wherever one is written or printed, is `X0,Y0,X1,Y1`: its first and last
@@ -83,7 +83,8 @@ cover circuits, templates, placement or terrain.
 **Origins and rotation**
 
 - **G8.** Every thing is placed by its origin: `@(x, y, rot r)` puts its origin cell at `(x, y)`
-  in its parent. Nothing is placed by a corner.
+  in its parent. Nothing is placed by a corner. Nothing past the parser holds a corner, or a
+  width and height in place of a box.
 - **G9.** A rotation turns a thing about its origin cell, which stays put. A clockwise quarter
   turn maps a cell `(x, y)`, relative to the origin, to `(-y, x)`.
 - **G10.** In the parent's cells, a rotation leaves a thing's origin where it is, and a move
@@ -140,6 +141,11 @@ cover circuits, templates, placement or terrain.
 - **G24.** The thing a layout entry belongs to (a net, a cover, a module) is not its coordinate
   system. A layout's entities are in the layout's own system; a module's port is in the
   module's.
+- **G25.** A module's, a plot's and a Literal's area is a box or a shape about the thing's
+  origin cell. The origin may be anywhere inside or outside the area. No area is given as a
+  width and height.
+- **G26.** A design built at turns 0, 1, 2 and 3 gives four layouts that are exact rotations of
+  one another about its origin: entities, areas, ports, route cost, rates and checks.
 
 Rails are not covered.
 

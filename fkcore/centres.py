@@ -70,6 +70,7 @@ class Inst:
     sig: str
     origin: tuple
     corner: tuple | None = None
+    framed: bool = False          # the corner was worked out from the instance's area
 
     def _corner(self):
         if self.corner is None:
@@ -90,16 +91,16 @@ class Inst:
         return _Transform(self.origin[0], self.origin[1], self.rot)
 
 
-def inst_in(rec, size=None) -> Inst:
-    """A cell-side instance record -> the router's. ``size``: (w, h), its own frame from (0, 0),
-    which a turned one's corner is worked out from."""
+def inst_in(rec, own=None) -> Inst:
+    """A cell-side instance record -> the router's. ``own``: its area, a box about its origin
+    in its own cells, which its corner (the first cell of the placed area) is worked out from;
+    without it an unturned instance's corner is taken to be its origin (an area from its origin)
+    until :func:`frame_of` and its kin read the ``Flat``."""
     rot = int(rec.rot) % 4
-    if not rot:
-        corner = (rec.x, rec.y)
-    elif size is None:
-        corner = None
-    else:
-        corner = rec.transform().box((0, 0, int(size[0]) - 1, int(size[1]) - 1))[:2]
+    if own is not None:
+        return Inst(rec.path, rec.kind, rec.params, rec.rot, rec.sig, (rec.x, rec.y),
+                    rec.transform().box(tuple(own))[:2], True)
+    corner = (rec.x, rec.y) if not rot else None
     return Inst(rec.path, rec.kind, rec.params, rec.rot, rec.sig, (rec.x, rec.y), corner)
 
 
@@ -113,13 +114,13 @@ def _insts_in(lay, cat, flat):
     from . import expand
     out = {}
     for path, rec in lay.insts.items():
-        size = None
-        if flat is not None and int(rec.rot) % 4 and path in flat.insts:
+        own = None
+        if flat is not None and path in flat.insts:
             try:
-                size = expand.own_size(flat, path, cat)
+                own = expand.own_box(flat, path, cat)
             except Exception:                 # noqa: BLE001 - a frame the layout can't know
-                size = None
-        out[path] = inst_in(rec, size)
+                own = None
+        out[path] = inst_in(rec, own)
     return out
 
 
@@ -140,10 +141,12 @@ class Layout(_fkp.Layout):
     """A layout whose entities are centre :class:`Entity` rows."""
 
     def extent(self):
-        """(x0, y0, x1, y1): tiles x0..x1-1 and y0..y1-1; None without a size."""
-        if self.size is None:
+        """(x0, y0, x1, y1): tiles x0..x1-1 and y0..y1-1, the frame's box with its last column
+        and row left out (the router's form); None without one."""
+        if self.box is None:
             return None
-        return (self.low[0], self.low[1], self.size[0], self.size[1])
+        b = self.box
+        return (b[0], b[1], b[2] + 1, b[3] + 1)
 
     def _own(self, e):
         if not isinstance(e, Entity):
@@ -154,10 +157,11 @@ class Layout(_fkp.Layout):
     def __eq__(self, other):
         if not isinstance(other, Layout):
             return NotImplemented
-        names = ("level", "name", "size", "insts", "covers", "plots", "claims", "marks",
+        names = ("level", "name", "insts", "covers", "plots", "claims", "marks",
                  "wirenets", "wires", "ports", "nets", "entities")
         return (all(getattr(self, n) == getattr(other, n) for n in names)
-                and tuple(self.low) == tuple(other.low))
+                and (None if self.box is None else tuple(self.box))
+                == (None if other.box is None else tuple(other.box)))
 
     __hash__ = None
 
@@ -174,12 +178,12 @@ def tiles_of(cat, e: Entity):
 def extent(lay, margin=0):
     """A layout's frame, its last column and row left out, grown by ``margin`` on the sides the
     frame reaches behind the origin and on the east and south."""
-    size = getattr(lay, "size", None)
-    if not size:
+    box = getattr(lay, "box", None)
+    if not box:
         return None
-    x0, y0 = getattr(lay, "low", (0, 0)) or (0, 0)
+    x0, y0, x1, y1 = box
     return (x0 - (margin if x0 < 0 else 0), y0 - (margin if y0 < 0 else 0),
-            size[0] + margin, size[1] + margin)
+            x1 + 1 + margin, y1 + 1 + margin)
 
 
 # -- the way across --------------------------------------------------------------------------------
@@ -233,7 +237,7 @@ def leave(lay: Layout, cat, node=None):
 
 
 def _carry(src, dst):
-    dst.size, dst.low = src.size, tuple(src.low)
+    dst.box = None if src.box is None else tuple(src.box)
     dst.insts, dst.covers, dst.plots = dict(src.insts), dict(src.covers), dict(src.plots)
     dst.marks, dst.wirenets = dict(src.marks), dict(src.wirenets)
     dst.wires, dst.ports, dst.nets = list(src.wires), dict(src.ports), list(src.nets)
@@ -271,10 +275,8 @@ class Frame:
 
     # construction, in the router's numbers
     @classmethod
-    def from_box(cls, x0, y0, x1=None, y1=None):
-        """``from_box(w, h)`` (from the origin) or ``from_box(x0, y0, x1, y1)``."""
-        if x1 is None:
-            return cls(_frame.Frame.from_size(x0, y0))
+    def from_box(cls, x0, y0, x1, y1):
+        """``from_box(x0, y0, x1, y1)``, its last column and row left out (the router's form)."""
         return cls(_frame.Frame.from_box(x0, y0, x1 - 1, y1 - 1))
 
     @classmethod
@@ -388,12 +390,6 @@ class Frame:
     def shrink(self, n):
         return Frame(self._f.shrink(n))
 
-    def turn(self, rot, size=None):
-        return Frame(self._f.turn(rot, size))
-
-    def unturn(self, rot, size):
-        return Frame(self._f.unturn(rot, size))
-
 
 def frame_in(f):
     """A cell-side frame -> the router's view of it; None stays None."""
@@ -415,19 +411,19 @@ def regions_in(regions):
 
 
 def _corners(flat, lay, cat):
-    """The corner of every turned instance of the router's ``lay`` that has none yet (a layout
-    entered without its ``Flat``), from its frame in ``flat``. Once per layout."""
+    """The corner of every instance of the router's ``lay`` not yet worked out from its area (a
+    layout entered without its ``Flat``), from its area in ``flat``. Once per layout."""
     if lay.__dict__.get("_cornered") is flat:
         return
     from . import expand
     for path, rec in lay.insts.items():
-        if isinstance(rec, Inst) and rec.corner is None and path in flat.insts:
+        if isinstance(rec, Inst) and not rec.framed and path in flat.insts:
             try:
-                size = expand.own_size(flat, path, cat)
+                own = expand.own_box(flat, path, cat)
             except Exception:                 # noqa: BLE001 - a frame the layout can't know
-                size = None
-            if size is not None:
-                rec.corner = rec.transform().box((0, 0, int(size[0]) - 1, int(size[1]) - 1))[:2]
+                own = None
+            if own is not None:
+                rec.corner, rec.framed = rec.transform().box(tuple(own))[:2], True
     lay.__dict__["_cornered"] = flat
 
 

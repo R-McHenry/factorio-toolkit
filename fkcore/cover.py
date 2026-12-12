@@ -789,7 +789,7 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
             # a sealed unit's pass (cover_power_units) has no layout size, only its frame: the
             # 3.1.3 crash on plasticcol's edge beacon (fk-run2 FRICTION.md, PLAN-ORGANIC D3)
             reason = _why_not(ground, rect, s, pole, fkp.extent(lay), frame,
-                              sealed=lay.size is None and frame is not None)
+                              sealed=getattr(lay, "box", None) is None and frame is not None)
             if more:
                 reason += f"; no free spot of {', '.join(more)} powers it either"
             uncovered.append((key, reason))
@@ -1419,7 +1419,7 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
         for p in got:
             tiles_of[p.key] = fkp.cells_of(cat, p, node)
     # the last pass: the whole layout, the units' poles standing as wire nodes
-    whole = SimpleNamespace(name=lay.name, size=lay.size, insts=lay.insts, covers=lay.covers,
+    whole = SimpleNamespace(name=lay.name, box=lay.box, insts=lay.insts, covers=lay.covers,
                             node=node,
                             entities={**{e.key: e for e in own}, **{p.key: p for p in placed}})
     top = pool

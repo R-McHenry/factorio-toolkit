@@ -3,7 +3,7 @@
 `bin\` is on your PATH: `fk` is the one command, and it reaches the game for you. Your world is
 `game\`: the factories (`.fk`, your base's plot `world.fk` among them), the world design
 `nauvis.fk` that places the plots, the surface file `nauvis.surface`, the build script
-`nauvis.build.fkb`. Edit those with normal file tools. The `.fkp` files beside them are the layouts
+`nauvis.build.py` (Python). Edit those with normal file tools. The `.fkp` files beside them are the layouts
 the toolkit writes: read them, never edit them. Every command takes `--help`. `START.md` walks the
 first hour; each command below names the chapter of `EXAMPLES.md` that shows it.
 
@@ -18,14 +18,14 @@ Design, on paper (no game):
 | command | example | chapter |
 |---|---|---|
 | `fk check FILE.fk [--module NAME]` | `fk check gears.fk`: the netlist checks (`no-feed`, `no-taker`, `cannot-carry`, ...) and the advice lines (`row-cell`, `gate-auto`, `limited-why`); a file that only defines a sealed module is checked as that module alone | 1 |
-| `fk rates FILE.fk [--hand N] [--module NAME]` | `fk rates gears.fk`: every machine's utilization, every net's supply and demand, `BUFFER` lines; after a build the routed rates as laid. A file that places nothing and defines a sealed module (`mall.fk`: `module Mall1 size 46x30 { port fe : in iron-plate ... }`) is modelled as that module alone, the one `fk alone` builds from it: each open in-port an unlimited supply, each open out-port a sink, and the first line says so and names the ports. Of several sealed modules it takes the one named like the file, else `--module NAME` says which. `fk lab NAME --measure S` shows the same model beside the measured numbers | 1, 4 |
+| `fk rates FILE.fk [--hand N] [--module NAME]` | `fk rates gears.fk`: every machine's utilization, every net's supply and demand, `BUFFER` lines; after a build the routed rates as laid. A file that places nothing and defines a sealed module (`mall.fk`: `module Mall1 box (0,0) (45,29) { port fe : in iron-plate ... }`) is modelled as that module alone, the one `fk alone` builds from it: each open in-port an unlimited supply, each open out-port a sink, and the first line says so and names the ports. Of several sealed modules it takes the one named like the file, else `--module NAME` says which. `fk lab NAME --measure S` shows the same model beside the measured numbers | 1, 4 |
 | `fk plan ITEM RATE \| --machines N` | `fk plan automation-science-pack 1/s`: the machines, furnaces and drills a rate takes, down to the ore; `--asm`, `--furnace`, `--mining-productivity N`, `--recipe ITEM=RECIPE`, `--raw ITEM,...`, `--modules productivity-module-3` (every crafter with slots, as the game takes them: no productivity on a recipe that refuses it), `--beacons 8 --beacon speed-module-3` | 5 |
 | `fk quality ITEM RATE` | `fk quality electronic-circuit 1/min --to legendary`: crafters with quality modules, recyclers on what comes out below `--to`, per quality, and the normal input the rate takes. `--machine electromagnetic-plant@rare`, `--modules quality-module-3@legendary`, `--final-modules` (at the target: productivity by default), `--recycler-modules`, `--from rare`, `--top epic` (the highest quality researched), `--once` (one pass, no recycling) | 5 |
 | `fk explain FILE.fk INST \| NET` | `fk explain gears.fk gears`: one instance as its entities and where its belts attach; one net: its items, its ends, its buffers and the `limited "..."` reason its line gives (it does not grade the route: `out\judge.txt` does) | 7 |
 | `fk contract FILE.fk` | `fk contract busbase.fk`: every sealed module's ports with the rates they need and get | 8, 12 |
 | `fk unfold FILE.fk INST` | `fk unfold mall.fk pipe`: an instance as a Literal, its entities pinned as they are | 13 |
-| `fk layout FILE.fk [MODULE] [--all] [--write] [--sweeps N] [--plot WxH] [--avoid FP] [--within FP]` | `fk layout layout.fk --plot 34x44`: the instances without an `@(x, y)` placed by routability (short, uncrowded belts), printed as source lines with the estimated belts before and after and the hot tiles; `--write` puts the hints into the file; `MODULE` lays out a sealed module inside its frame, its ports fixed; in a design on a surface with a terrain it keeps off the ground under the module's placed instances (cliffs, water: the union over every instance), a child whose hint stands on it is placed afresh with `--all`, and a port or a fixed child on it is a line (`port-on-ground`, `on-ground`); a module whose children are sealed modules is tessellated, and those children's frames keep off that ground, cliffs included (a Stack's cells can't go round a cliff). A scope whose sealed modules have no `@` is tessellated instead: each module gets a territory (its cell in a weighted Voronoi diagram, sized to its need: its declared frame with 50 % room round it, so neighbouring cells meet and the ports between two modules stand on a shared boundary), the nets weigh what the modules declare behind their ports (a furnace column's ore appetite pulls harder than a circuit trickle), the sweep refines its step when the estimate stops falling, and `out/territories.json` holds the cells. On the top level of a surface's design (`fk layout nauvis.fk`) the surface file's plot is the box and its terrain the ground: water is an obstacle, a cliff is not (a frame may stand over a cliff line, and the module's line says how many cliff tiles its frame took), ore is ground no module takes but one pinned on it (`mine = Mine @patch(iron-ore)`, or `@patch("iron-ore#2")`: its seed the patch's centroid, its cell the patch grown to its need), and `--write` puts `@(x, y)` beside the `@patch` | 9 |
-| `fk compact FILE.fk [MODULE ...] [--pull N] [--gap G] [--margin M] [--write] [--world] [--build FKB --loop N]` | `fk compact compact.fk Spread`: a sealed module squeezed round what it holds: what touches is one rigid body (a column with its beacons), the layout Lagrangian runs with a pull toward the frame's centre and a gap between bodies, the box round the bodies plus the margin becomes the frame, the ports slide along their sides to their partners, again while the frame shrinks; `--write` writes the size, the ports and the hints; `--world` re-places the squeezed modules round what is pinned (the territory placer); `--build FKB --loop N` builds on paper after every round, loose to tight, and keeps the best round that routes every net in `compact\best` | 9 |
+| `fk layout FILE.fk [MODULE] [--all] [--write] [--sweeps N] [--plot X0,Y0,X1,Y1] [--avoid FP] [--within FP]` | `fk layout layout.fk --plot 0,0,33,43`: the instances without an `@(x, y)` placed by routability (short, uncrowded belts), printed as source lines with the estimated belts before and after and the hot tiles; `--write` puts the hints into the file; `MODULE` lays out a sealed module inside its frame, its ports fixed; in a design on a surface with a terrain it keeps off the ground under the module's placed instances (cliffs, water: the union over every instance), a child whose hint stands on it is placed afresh with `--all`, and a port or a fixed child on it is a line (`port-on-ground`, `on-ground`); a module whose children are sealed modules is tessellated, and those children's frames keep off that ground, cliffs included (a Stack's cells can't go round a cliff). A scope whose sealed modules have no `@` is tessellated instead: each module gets a territory (its cell in a weighted Voronoi diagram, sized to its need: its declared frame with 50 % room round it, so neighbouring cells meet and the ports between two modules stand on a shared boundary), the nets weigh what the modules declare behind their ports (a furnace column's ore appetite pulls harder than a circuit trickle), the sweep refines its step when the estimate stops falling, and `out/territories.json` holds the cells. On the top level of a surface's design (`fk layout nauvis.fk`) the surface file's plot is the box and its terrain the ground: water is an obstacle, a cliff is not (a frame may stand over a cliff line, and the module's line says how many cliff tiles its frame took), ore is ground no module takes but one pinned on it (`mine = Mine @patch(iron-ore)`, or `@patch("iron-ore#2")`: its seed the patch's centroid, its cell the patch grown to its need), and `--write` puts `@(x, y)` beside the `@patch` | 9 |
+| `fk compact FILE.fk [MODULE ...] [--pull N] [--gap G] [--margin M] [--write] [--world] [--build SCRIPT.py --loop N]` | `fk compact compact.fk Spread`: a sealed module squeezed round what it holds: what touches is one rigid body (a column with its beacons), the layout Lagrangian runs with a pull toward the frame's centre and a gap between bodies, the box round the bodies plus the margin becomes the frame, the ports slide along their sides to their partners, again while the frame shrinks; `--write` writes the size, the ports and the hints; `--world` re-places the squeezed modules round what is pinned (the territory placer); `--build SCRIPT.py --loop N` builds on paper after every round, loose to tight, and keeps the best round that routes every net in `compact\best` | 9 |
 | `fk dnp FILE.fk NAME[,NAME] [--off]` | `fk dnp world.fk sci3`: do not populate, laid out and routed, not built | 12 |
 | `fk cut LAYOUT KEY[,KEY] --to FILE` | `fk cut world.fkp bootB --to plan/st/lab.fkp`: the rows under those instances (and the wires between them) at their places and keys, as a settings-only paste's switch file | |
 | `fk migrate-surface [--mode-only]` | a surface file written before 3.1 as properties | |
@@ -34,14 +34,13 @@ The build and its steps:
 
 | command | example | chapter |
 |---|---|---|
-| `fk build [--with 'STEP OPTS'] [--reroute NET] [--fresh] [--wait] [--stop]` | `fk build`: the build script in the background (`game\out\build.log`); it writes the layout and pastes nothing; `fk build --stop` asks the running build to stop | 1 |
-| `fk apply [--from STEP] [--to STEP] [--area X0,Y0,X1,Y1] [--plot NAME] [--yes]` | `fk build`, look at the layout, then `fk apply`: the paste of the layout the last build wrote: the diff, the live stock, then the paste of what is stale. A hand edit the diff lists holds the paste (`by-hand`, each one in `out\diff.txt`); `--yes` pastes over them. A build script that lists its own game lines (diff, live stock, apply, its `stop_on`) has those run instead; `--from`/`--to` pick among them; it waits for a running build | 1 |
-| `fk script [--force]` | writes `game\<surface>.build.py`, the run's `.fkb` as a Python build script (`fkcore.script`): the same steps in `build(b)`, the game lines as `GAME`, the `stop_on` codes as `STOP_ON`. From then on `fk build` runs the `.py`'s `build(b)` here, and `fk apply` its `GAME` lines in the game. It runs whole (no `--with`). Delete the `.py` to go back to the `.fkb` | |
+| `fk build [--fresh] [--wait] [--stop]` | `fk build`: the build script `game\nauvis.build.py` in the background (`game\out\build.log`); it writes the layout and pastes nothing; `fk build --stop` asks the running build to stop | 1 |
+| `fk apply [--area X0,Y0,X1,Y1] [--plot NAME] [--yes] [--hold] [--over-foreign]` | `fk build`, look at the layout, then `fk apply`: the paste of the layout the last build wrote: the diff, the live stock, then the paste of what is stale. A hand edit the diff lists holds the paste (`by-hand`, each one in `out\diff.txt`); `--yes` pastes over them. It waits for a running build | 1 |
 | `fk status [NET]` | `fk status`: the nets as the router left them, the unrouted with reasons, the compiled store, the log's last lines | 11 |
-| `fk route NET[,NET] [--try X,Y X,Y] [--avoid FP] [--within FP]` | `fk route coal`: a build with those nets laid again (`fk build --reroute coal`), every other route kept. `fk route --try X,Y X,Y`: how a belt would go from tile A to B (`fk build --with 'route --try X,Y:X,Y'`) | 11 |
+| `fk route NET[,NET]` | `fk route coal`: each net's route dropped (`fk unroute`), then a build: those nets laid again, every other route kept. How a belt would go from tile A to B is a call in the build script, `route_try(d, (x, y), (x, y))` | 11 |
 | `fk hold NET`, `fk unhold NET`, `fk unroute NET` | `fk hold fe3p`: keep a net's route as it stands in every build; let it go; drop it | 11 |
 | `fk seed NET ['splitter X,Y S' ...]` | `fk seed iron1 'splitter 8,30 S'`: pin a piece of a net; the router lays the rest through it | 11 |
-| `fk build --with 'route --compile MODULE'` | `fk build --with 'route --compile RedMod'`: route a sealed module's inside once and store it | 11 |
+| `route_compile(d, "MODULE")` (a call in the build script) | `d = route_compile(d, "RedMod")` after `place`: route a sealed module's inside once and store it | 11 |
 | `fk wait 90s \| built AREA \| build \| 2m -- CMD` | `fk wait build`: the one way to wait, from a fixed budget (below) | 1 |
 
 Looking at the world:
@@ -49,7 +48,7 @@ Looking at the world:
 | command | example | chapter |
 |---|---|---|
 | `fk look X0,Y0,X1,Y1 [--design] [--zoom N] [--layers all] [--fp FP] [--image]`, `fk look ID` | `fk look 6,6,21,21`: that area against the design, one verdict per designed entity; `--design` the design alone, no game; `--fp FP` a footprint over it (Footprints) | 1, 8 |
-| `fk fp EXPR [--and EXPR] [--area A] [--zoom N] [--image] [--save NAME]` | `fk fp "net:coal + entity:beacon" --image`: a footprint (the tiles something stands on, or may stand on) drawn, and saved for `route --avoid` / `--within` ("Footprints", below) | |
+| `fk fp EXPR [--and EXPR] [--area A] [--zoom N] [--image] [--save NAME]` | `fk fp "net:coal + entity:beacon" --image`: a footprint (the tiles something stands on, or may stand on) drawn, and saved for the route call's `avoid=` / `within=` ("Footprints", below) | |
 | `fk inspect [AREA \| X,Y] [--name A,B] [--type T] [--count] [--ghosts]` | `fk inspect 120,145,139,159`: every entity there with its recipe, state, contents, fuel, lanes, hands, requests; a ghost with what it asks for ("Reading the base") | |
 | `fk walk X,Y [--up 3] [--down 2]`, `fk walk X,Y --frame AREA` | `fk walk 112,40`: what the machine there waits on, up and down its belts; `--frame` a module frame drawn on the base, ready `port` lines | |
 | `fk measure X0,Y0,X1,Y1 [--seconds 30]` | what the machines there really make, against the model | 13 |
@@ -111,14 +110,14 @@ first: run it again, or add `--sure`. The run has 30 minutes of waiting in all
 
 ## The build
 
-`fk build` runs the steps of `game\nauvis.build.fkb` in order, in the background: it returns at
+`fk build` runs the build script, `game\nauvis.build.py`, in the background: it returns at
 once and writes one line per step to `game\out\build.log` (its last line `fk build: done, exit
 N`), and one line per step and per net the router reaches to `game\out\build.progress`. `fk
 status` says where the build is, and `fk build --stop` asks it to stop: it does before its next
 step, or its next net in the route step (exit 3), and the nets routed until then are kept for the
 next build. The build reads no game and pastes nothing: it writes the layout, and `fk apply`
-pastes it (`fk diff` compares it with what stands first). A build runs from the first step whose
-inputs changed: every step before it is taken from the saved ones (`game\out\steps`). One build
+pastes it (`fk diff` compares it with what stands first). A step whose inputs are as they were
+is taken from the saved ones (`game\out\steps`) instead of run. One build
 at a time in a run: a second waits for the first. Each step writes `game\out\<step>.txt`; the
 ones to read are `report_checks.txt`, `route.txt`, `size.txt` and `cover_power.txt`, and after
 `fk apply` `diff.txt`, `report_bom.txt` and `apply.txt`. START.md walks a build.
@@ -128,8 +127,9 @@ ones to read are `report_checks.txt`, `route.txt`, `size.txt` and `cover_power.t
 patched when a machine or port is added to it, taken off it or moved (`out\route.txt` says
 `patched` with how many carriers it kept), and the poles and roboports a build laid stay wherever
 the new design leaves their spot free. When no branch fits, a net with belts is never laid anew by
-itself: its belts stand, the new end alone fails (`no-route`), and `fk build --reroute NET` lays
-the net anew when you want that (`--reroute mall1`: every net inside mall1). A renamed instance is
+itself: its belts stand, the new end alone fails (`no-route`), and `fk route NET` lays
+the net anew when you want that (`route(d, ..., again=["mall1"])` in the script: every net
+inside mall1). A renamed instance is
 the same instance (same spot, kind and insides: `place.txt` says `renamed  a -> b`), and keeps its
 routes and port tiles. A sealed module swapped for one whose ports stand on the same tiles keeps
 the nets outside it; only its insides are laid again. A port that moved is a moved end: its
@@ -138,13 +138,13 @@ so a module that routes over its own last routes can fail built anew: the route 
 line says what this build took from earlier ones (routes as they stood, patches, the compiled
 store, failures not searched again), and `fk build --fresh` designs from a clean slate (no
 committed .fkp, last routes, failure memo or compiled modules read), the way to test a module
-before you trust it. `--with 'STEP OPTS'`
-adds options to a step for one build without editing the script (`--with 'cover power --robust 1'`,
-`--with 'route --effort high'`, repeatable).
+before you trust it. A step's options are the keywords of its call in the script: change the
+call (`cover_power(d, pole="any", robust=1)`, `route(d, ..., effort="high")`) and build again;
+the steps before it are taken from the saved ones.
 
 **A paste never quietly undoes what was changed in the game.** `fk diff` lists every hand edit
-the paste would replace, remove or set back, and a build script's `stop_on by-hand` holds `fk
-apply`'s paste there: put the ones to keep into the design (`fk adopt`, a Literal, a `set` line)
+the paste would replace, remove or set back, and `fk apply` holds its paste on them
+(`by-hand`): put the ones to keep into the design (`fk adopt`, a Literal, a `set` line)
 and build again, or `fk apply --yes` pastes over them once. A world entity on a design tile that the toolkit
 did not paste is `foreign`: it holds its tiles, and one line names the two ways out, `fk adopt
 AREA` and `fk own AREA` (chapter 14).
@@ -158,14 +158,14 @@ assembling-machine-1 under a -2, a belt tier) is an upgrade order robots carry o
 settings kept; on the lab it is swapped at once, contents kept. `replace` (the same group, another
 size: a splitter over belts) and `clear` (another group in the way) order what stands out under
 the new ghost. Nothing the toolkit owns is laid again for a change it can make where it stands.
-`fk build --hold` keeps the old carriers no new row needs up until the new rows stand, so a
+`fk apply --hold` keeps the old carriers no new row needs up until the new rows stand, so a
 rerouted line never drops to 0/s while robots work; `fk wait built` takes them up.
 
 **Room for routes.** A belt fed into a machine by an inserter takes 2 tiles beside it; two machines
 sharing a belt between them need 3 tiles apart; a 1-tile gap holds a direct inserter only. Keep a
 module's ports and new machines off the path of a main belt that stands. A patch that won't fit
-fails alone and leaves the rest standing: move the new machine a few tiles, or `--reroute` the
-net it joins. A net that finds no way through another's belts may cross by promotion (a straight
+fails alone and leaves the rest standing: move the new machine a few tiles, or lay the net it
+joins again (`fk route NET`). A net that finds no way through another's belts may cross by promotion (a straight
 run of the other route becomes an underground pair; `promoted` in `out\route.txt`).
 
 ### How route works, and what you set
@@ -175,7 +175,7 @@ run of the other route becomes an underground pair; `promoted` in `out\route.txt
 > base. So a net that fails, a route step that runs for minutes, or a module that reroutes when you
 > changed something else is a design fault, not a router fault: the hierarchy is missing or wrong
 > where it happened. The fix is always the same and always the designer's: seal the sub-unit
-> (`module NAME size WxH { port ... }`), build it alone on the lab, then compose, so that a change
+> (`module NAME box (x0,y0) (x1,y1) { port ... }`), build it alone on the lab, then compose, so that a change
 > inside one module can never touch another. Each level routes a handful of nets: `fk check` says
 > `flat` for a level past 60, and the `level` lines below give every level's nets, seconds and
 > frame (a minute at one level is too long). The options below tune a search inside one module;
@@ -183,30 +183,30 @@ run of the other route becomes an underground pair; `promoted` in `out\route.txt
 
 The nets of a module negotiate for the ground (hands and splitter halves too: two nets on one
 machine settle by price), then each is laid **once** and keeps what it laid. A net that fails gets
-one last search of its own; no net laid before it is moved. On the `route` line
-of the build script, or in `--with 'route ...'`:
+one last search of its own; no net laid before it is moved. These are keywords of the build
+script's `route(d, ...)` call:
 
-- `--first coal,fe3p,mall/*`: those nets first, in that order.
-- `--skip st3o,oil/*`: left to you (`manual` in route.txt): a Literal, `fk adopt`. Carriers you write
+- `first=["coal", "fe3p", "mall/*"]`: those nets first, in that order.
+- `skip=["st3o", "oil/*"]`: left to you (`manual` in route.txt): a Literal, `fk adopt`. Carriers you write
   into its net file (`status: manual`) are laid as they are and judged like any route.
-- `--retry-failed changed` (the template's): a failed net is not searched again while its ends
-  and the ground around it stand as they did (`always`, `never`; `--again NET` or `fk route NET`).
-- `--failed keep` (the template's): a net that fails keeps the route that stood where its tiles
-  are still free, so the paste goes on (`drop` loses it).
-- `--area X0,Y0,X1,Y1`: only nets with a belt or an end in that rectangle are routed again.
-- `--avoid FP`, `--within FP`, `--for NET,...`: the nets laid keep off a footprint, or stand
-  only on it ("Footprints", below); `--for` names which nets (patterns too), else every net laid.
-  `fk route coal --within corridor` does the same for one route.
-- `--keep standing`: no net with a standing route is laid anew, base-wide, as `fk hold` holds
+- `retry_failed="changed"` (the template's): a failed net is not searched again while its ends
+  and the ground around it stand as they did (`"always"`, `"never"`; `again=["NET"]` or `fk
+  route NET`).
+- `failed="keep"` (the template's): a net that fails keeps the route that stood where its tiles
+  are still free, so the paste goes on (`"drop"` loses it).
+- `area=(x0, y0, x1, y1)`: only nets with a belt or an end in that rectangle are routed again.
+- `avoid="FP"`, `within="FP"`, `for_nets=["NET", ...]`: the nets laid keep off a footprint, or
+  stand only on it ("Footprints", below); `for_nets` names which nets (patterns too), else every
+  net laid: `within="corridor", for_nets=["coal"]` for one route.
+- `keep="standing"`: no net with a standing route is laid anew, base-wide, as `fk hold` holds
   one net: a moved or new end is patched in, and when the patch can't, the route stands as it is
-  and the net fails (`held (route --keep standing)` in route.txt). `--again NET` (`fk build
-  --reroute NET`) lays that one anew; nets inside a module that changed are laid with it.
-  In a Python build script it is the route call's `again=`: `b.route(only="stale", ...,
-  again="cu_burn/2/c")` (`NET,NET`, an instance for every net inside it, or `all`; a lane
-  pair is laid as one, so `fe_c2|fe_o2` or either half names the pair). Every
-  build lays it anew while the argument stands, so take it out once the net is laid
-  (`out\route.txt`: `routed again: asked`).
-- `--cost belt=2,ug=8,split=5` (keys `belt`, `turn`, `ug`, `split`): the prices the router weighs
+  and the net fails (`held (route(keep="standing"))` in route.txt). `again=["NET"]` (or `fk route
+  NET`) lays that one anew; nets inside a module that changed are laid with it:
+  `route(d, only="stale", ..., again=["cu_burn/2/c"])` (net names, an instance for every net
+  inside it, or `"all"`; a lane pair is laid as one, so `"fe_c2|fe_o2"` or either half names
+  the pair). Every build lays it anew while the keyword stands, so take it out once the net is
+  laid (`out\route.txt`: `routed again: asked`).
+- `cost={"belt": 2, "ug": 8, "split": 5}` (keys `belt`, `turn`, `ug`, `split`): the prices the router weighs
   a route by. The defaults are belt 1 a tile, turn 0.6, underground pair 6 and splitter 3. A
   dearer belt makes tunnels pay. Once a pair costs less than five belt tiles (`belt` above
   1.2 at `ug=6`), the router also tunnels over open ground: a yellow pair is two placements
@@ -215,32 +215,31 @@ of the build script, or in `--with 'route ...'`:
   line says so. On games\redgreen (12 nets): defaults 410 belts, 28 undergrounds, 7 splitters
   (445 placements); `belt=1.5` 156/82/7 (245); `belt=2,ug=8` 161/80/7 (248), every net
   connected. Other prices change the order nets claim ground: at `split=6` one of the 12
-  (`ins_`) is walled off. Only the nets a build lays anew get the prices; `fk build --reroute
-  all` lays them all.
+  (`ins_`) is walled off. Only the nets a build lays anew get the prices; `again=["all"]` lays
+  them all.
   Inserters are priced too: `tap` an inserter between a belt and a machine (2),
   `long_tap` a long-handed one (2.5), and `carry` an inserter that carries the net on from one
   tile to the next: a branch off a belt in a splitter's place, or a hop from belt to belt.
-  `carry` has no default price: the router lays none until `--cost` names one (`carry=2`).
+  `carry` has no default price: the router lays none until `cost=` names one (`"carry": 2`).
   A carry is laid as wide as its flow: a branch that takes 4/s leaves by two fast inserters
   side by side (2.5/s each at hand size 1), six at most, and nothing more hangs off a branch
   whose inserters are full. `chest` (3) is a tile between two carry inserters laid as a wooden
-  chest where that is cheaper than a belt. An item's name works as a key (`splitter=40`,
-  `transport-belt=9`, `inserter=3`, `wooden-chest=1`), and `belts=N` prices every belt item at
-  N times its default. So `--cost splitter=40,carry=2` branches by inserters, and `--cost
-  belts=30,carry=2,chest=1` routes a net of one inserter's flow as a bucket brigade of chests
+  chest where that is cheaper than a belt. An item's name works as a key (`"splitter": 40`,
+  `"transport-belt": 9`, `"inserter": 3`, `"wooden-chest": 1`), and `"belts": N` prices every
+  belt item at N times its default. So `cost={"splitter": 40, "carry": 2}` branches by
+  inserters, and `cost={"belts": 30, "carry": 2, "chest": 1}` routes a net of one inserter's flow as a bucket brigade of chests
   and inserters (a larger flow keeps its belts). An inserter branch takes its fill before the
   belt runs on, where a splitter halves; `fk rates` shows both as laid. Nets searched with a
   `carry` price run in Python, not the kernel: slower on a large level.
-- `--ug yellow|red|blue|turbo`, the fastest tier a ribbon's tunnels may take. `--ug any` (the
-  default) takes the fastest tier of the build's `tier --allow` list that the network can build,
-  else the slowest the list allows; with no list known at route time (a `.fkb` with no `tier`
-  line after the route, or a build script, whose `tier` comes later) it stops with `route --ug
-  any: ribbon tunnels follow the build's tier --allow list, and none is known at route time`,
-  listing the tiers: name one (`ug="yellow"`, `--ug yellow`), or a list (`--ug yellow,red`),
-  chosen as `any` chooses from the tier list. `--pipe copper`; `--hand any`
-  (the lowest hand the network can build; `hands minimize` raises only the connectors whose flow
-  needs more).
-- `--compiled no`, `--store DIR`, `--reuse-lab`: the compile store (chapter 11).
+- `ug="yellow"` (`"red"`, `"blue"`, `"turbo"`): the fastest tier a ribbon's tunnels may take.
+  `ug="any"` (the default) takes the fastest tier of the `allow` list of the last `tier` step
+  before the route that the network can build, else the slowest the list allows; with no tier
+  step before the route (the template's `tier` comes after it) it stops with `route(ug='any'):
+  ribbon tunnels follow the build's tier allow list, and none is known at route time`, listing
+  the tiers: name one (`ug="yellow"`), or a list (`ug=["yellow", "red"]`), chosen as `any`
+  chooses from the tier list. `pipe="copper"`; `hand="any"` (the lowest hand the network can
+  build; `hands(d, "minimize", ...)` raises only the connectors whose flow needs more).
+- `store=False` (no store), `store="DIR"`, `reuse_lab=True`: the compile store (chapter 11).
 
 The route step writes one file per net, `out\design\<factory>\nets\<net>.net` (its status, seed and
 carriers), and the next build starts from these, even when the last one stopped mid-route. `fk
@@ -251,7 +250,7 @@ route and a route the build kept is the held or manual one's fault). A held or m
 never deleted by a build, and its status, carriers, seed and pin stay exactly as they are; each
 route step writes the file again with them (its `# sum:` and `# why:` lines are the build's, and
 a comment line of your own is not kept). A file that says `status: manual` leaves its net to
-you with no `--skip`, whether it has carriers yet or not. A file whose carriers you edit by hand is read on the next build (each file records a hash
+you with no `skip=`, whether it has carriers yet or not. A file whose carriers you edit by hand is read on the next build (each file records a hash
 of its carriers, `# sum:`), and `hold` on a net's line in the source pins it from there
 (LANGUAGE.md). A net the router can't
 find a way for can be sent through a piece from `game\routing.fk` (LANGUAGE.md). `out\route.txt`
@@ -296,8 +295,8 @@ the route step and `fk status` say so once. Chapter 11 shows the lines.
 
 ### After the route: circuits, the paste, robots
 
-Steps after a `later:` line in the build script run once the rest is done, the paste included:
-reports only. Circuits come from the source and are laid just before the floorplan
+A step called with `later=True` (the template's last call, `report_rates(d, later=True)`) is a
+report only: its failure is a line and its findings stop nothing. Circuits come from the source and are laid just before the floorplan
 (`out\floorplan.txt`, the `circuits` lines, chapter 9); a changed limit is written onto the
 inserters that stand. A build changes what stands in one of three ways, and `out\apply.txt` names
 each: **written in place** (settings), **upgraded** (another entity of the same fast-replace group
@@ -423,47 +422,92 @@ plates the bill takes, not of the base.
 
 ## The build script
 
-`game\nauvis.build.fkb` is the list of steps `fk build` runs, one per line, each reading what the
-steps before it made; the template is in your game folder with a comment per line. Keep it or
-tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are their own commands.
+`game\nauvis.build.py` is the build `fk build` runs: a Python script that calls the steps of
+`fkcore.build` in order. Each step takes the step data the one before returned and returns new
+step data (`d = place(d)`); it never changes what it was given, so the script may look at a
+result (`d.verdict`, `d.layouts`, `d.report`), hold two and pass on the one it chooses. The
+template is in your game folder (a copy of `.toolkit\fkcore\default_build.py`) with a comment
+per call. Keep it or change it. Options are Python values, as keywords of the call:
+`hands(d, "minimize", allow=["inserter", "fast-inserter"])`, `route(d, again=["coal"],
+avoid="FP", for_nets=["coal"])`, `cover_power(d, pole="any", robust=1)`; a misspelt keyword is
+the call's `TypeError`. Each step's docstring in `.toolkit\fkcore\build.py` is its reference. It
+reads no game and pastes nothing: `fk diff` and `fk apply` are their own commands. The template:
 
-- `unread hand=fast-inserter pole=medium-electric-pole` says what `any` takes where no stock
-  was read (no `out\avail.json`): a row's `inserter=any` (or no `inserter=`), `route --hand
-  any`, `cover power --pole any`, `floorplan --bridge-power any`. With a read it says nothing,
-  and `any` chooses from the read. A `.fkb`'s line holds from its first step wherever it
-  stands; a build script calls `b.unread(...)` first, before `place`. Without it, `any` with no read
-  stops the build: `hand=any: no stock read (out/avail.json) to choose from: name the hand kind
-  (inserter, fast-inserter, or another; ...), read the stock (fk avail --save on the game host,
-  or a build's report_bom --stock live), or say what any takes with no read (unread
-  hand=fast-inserter in a .fkb, ...)`. A run reads its stock before its first build; the
-  template's line holds in a lab or a copy of a game folder without `out\`. (`fk check` and `fk
+```python
+from fkcore.build import *
+
+def build(game, fresh=False):
+    d = read_surface(game, "nauvis", fresh=fresh,
+                     unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = read_terrain(d, "map")
+    d = run_models(d)
+    d = elaborate(d)
+    d = size(d)
+    d = report_rates(d)
+    d = asks(d)
+    d = place(d)
+    d = stock(d, "before_route")
+    d = route(d, only="stale", retry_failed="changed", failed="keep", effort="normal",
+              hand="any", ug="yellow")
+    d = hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+    d = tier(d, "minimize", allow=["yellow"])
+    d = judge(d)
+    d = cover_robots(d, "logistic")
+    d = cover_power(d, pole="any")
+    d = stock(d, "after_cover")
+    d = floorplan(d)
+    d = checks(d)
+    d = write_layout(d)
+    report_rates(d, later=True)
+    return d
+```
+
+`fk build` runs it with a run context around it: each step's result is saved (`out\steps`) and
+taken again while its inputs are as they were, each step says its line (the call and the head of
+its report: `[10] route(only='stale', ...)  gears: 2 routed, ...`) and writes `out\<step>.txt`,
+a stop request is taken between steps, a patch that misses is said by name, and the last line is
+the verdict (a script that never calls `judge` has its last result judged). The run holds no
+build data: run with plain Python, the same calls return the same values, with nothing saved
+or said. `fk build --fresh` passes `fresh=True` to `build`.
+
+- `read_surface(game, "nauvis", unread={"hand": "fast-inserter", "pole":
+  "medium-electric-pole"})` says what `any` takes where no stock was read (no
+  `out\avail.json`): a row's `inserter=any` (or no `inserter=`), `route(d, hand="any")`,
+  `cover_power(d, pole="any")`, `floorplan(d, bridge_power="any")`. With a read it says nothing,
+  and `any` chooses from the read. Without it, `any` with no read stops the build: `hand=any: no
+  stock read (out/avail.json) to choose from: name the hand kind (inserter, fast-inserter, or
+  another; ...), read the stock (fk avail --save on the game host, or fk diff --stock), or say
+  what any takes with no read (read_surface(..., unread={"hand": "fast-inserter"}) in a build
+  script)`. A run reads its stock before its first build; the template's `unread` holds in a
+  lab or a copy of a game folder without `out\`. (`fk check` and `fk
   rates` on one file lay nothing for the game and take a fast inserter and a medium pole, and
   say so.)
-- `stop_on malformed` is the one stop the template names: source that does not read stops the
-  build, and every other finding is reported and the build goes on. A `stop_on CODE` line stops
-  it on that code's finding too (`stop_on no-route`, `stop_on no-power`); in a script with game
-  lines, `fk apply` stops on them as well (`stop_on by-hand` holds the paste on a hand edit,
-  `stop_on reach` on ghosts no robot reaches, `stop_on short-stock`).
-- `size` counts the `n=auto` lines (`fk build`; `size --payback 2h` also counts what
-  the design draws over two hours).
-- `asks` writes the ask table, `out\asks.txt`: a figure for each connection of each net, items a
+- `malformed` is the one stop every build has: source that does not read stops the build, and
+  every other finding is reported and the build goes on. `d = stop_on(d, "no-route",
+  "no-power")` right after `read_surface` stops it on those codes' findings too, from that call
+  on (a stopped build writes no layout). `fk apply` holds its paste on a hand edit the diff
+  lists (`by-hand`) until `--yes`.
+- `size(d)` counts the `n=auto` lines; `size(d, payback="2h")` also counts what the design draws
+  over two hours.
+- `asks(d)` writes the ask table, `out\asks.txt`: a figure for each connection of each net, items a
   second, and each net's total, with where each figure comes from (`recipe`: the machine at
   full speed; `stated`: your `rate=`; `net`: what the rest of the net makes or needs;
   `intermittent`: owed connection only). It is worked once, before the route, and the route,
   `hands`, `tier` and `judge` all size to it: a hand or a lane is raised until it carries the
   figure of the end it serves, and no further.
-- `route --only stale --retry-failed changed --failed keep --effort normal --hand any --ug
-  yellow` is the template's line (above): `--ug yellow` because its `tier` line allows yellow.
-- `hands minimize --allow inserter,fast-inserter,bulk-inserter` raises only the hands whose
-  flow needs more (`out\hands.txt`), to the kinds `--allow` names; `hands maximize` takes the
-  fastest allowed hand everywhere; `--downgrade` may take a standing fast hand back. `--allow`
-  (`allow=` in a build script) has no default, in either mode: `hands minimize` without it stops
-  with `hands minimize: allow= is required: the inserter kinds this build may lay as short
-  hands, from inserter, fast-inserter, bulk-inserter`.
+- `route(d, only="stale", retry_failed="changed", failed="keep", effort="normal",
+  hand="any", ug="yellow")` is the template's call (above): `ug="yellow"` because its `tier`
+  step, after the route, allows yellow.
+- `hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])` raises only the
+  hands whose flow needs more (`out\hands.txt`), to the kinds `allow` names; `hands(d,
+  "maximize", allow=[...])` takes the fastest allowed hand everywhere; `downgrade=True` may take
+  a standing fast hand back. `allow` has no default, in either mode: `hands(d, "minimize")`
+  without it stops with `hands minimize: allow= is required: the inserter kinds this build may
+  lay as short hands, from inserter, fast-inserter, bulk-inserter`.
   Where even the best hand is too slow the router lays up to 6 inserters between a machine and its
   belt (or the next machine), as many as fit, counted in the best hand the network can build at
   the force's hand sizes (with no stock read, the fast inserter; the bulk inserter where its bulk
-  hand makes it faster; with `route --hand inserter`, the plain one). A mall (chests of things
+  hand makes it faster; with `route(d, hand="inserter")`, the plain one). A mall (chests of things
   you build with, or of several products, and the machines that only feed them) keeps one
   inserter a link. `hands` takes the bulk inserter only where it carries more than a fast one. A hand that still carries less
   than its link needs is a `too thin` line of this step's report, long-handed ones too, each hand
@@ -471,29 +515,31 @@ tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are thei
   and its tick, or hands of 1 assumed) and what robots can build (`out\avail.json` and its tick).
   Without `out\avail.json` (a copied folder: git keeps no `out\`) a hand the committed layout has
   keeps its kind, and new ones take the kind their flow needs with a `research-unknown` check; a hand the
-  read lowers (`--downgrade`) is counted.
-- `tier minimize --allow yellow,red` lays red belts where a yellow lane is too thin (`--red N`
-  caps how many; `tier maximize` the fastest allowed everywhere; never down a tier without
-  `--downgrade`). `--allow` (`allow=` in a build script) has no default: `tier minimize` or
-  `tier maximize` without it stops with `tier minimize: allow= is required: the belt tiers this
-  build may use, from yellow, red, blue, turbo`. `tier yellow` names its tier and needs none.
+  read lowers (`downgrade=True`) is counted.
+- `tier(d, "minimize", allow=["yellow", "red"])` lays red belts where a yellow lane is too thin
+  (`red=N` caps how many; `"maximize"` the fastest allowed everywhere; never down a tier without
+  `downgrade=True`). `allow` has no default: `tier(d, "minimize")` or `"maximize"` without it
+  stops with `tier minimize: allow= is required: the belt tiers this build may use, from yellow,
+  red, blue, turbo`. `tier(d, "yellow")` names its tier and needs none.
 - **Belts and inserters are settings you choose for each build.** The router lays every net
   under exactly what is set; nothing upgrades on its own. Say what this build may use, from what
   you have researched and in stock:
-  - `route --hand fast-inserter` (or `any`) sets the hand the router lays;
-  - `hands minimize --allow inserter,fast-inserter` sets the types the hands step may raise to;
-  - `tier minimize --allow yellow,red` sets the belts, and `route --ug` the ribbon tunnels.
+  - `route(d, hand="fast-inserter")` (or `"any"`) sets the hand the router lays;
+  - `hands(d, "minimize", allow=["inserter", "fast-inserter"])` sets the types the hands step
+    may raise to;
+  - `tier(d, "minimize", allow=["yellow", "red"])` sets the belts, and `route(d, ug=...)` the
+    ribbon tunnels.
 
   `minimize` still takes the cheapest of what you allow that carries each figure. The template
   allows every hand kind and yellow belts only: allow more belts when the verdict says `short`
-  and you have them. The `hands` and `tier` lines must say their lists; there is no default. A
+  and you have them. The `hands` and `tier` calls must say their lists; there is no default. A
   net's
   width is its own line's `width N`. For one net or module, a `settings` line in its source sets
   the router's hand choices: `settings fe: far off` (no long-handed inserters), `count 2` (that
   many hands at an end), `fast-inserter only`, `ground off` (laid once, without negotiating
   ground with the unit's other nets), `share off` (never rides another net's belt). `accept
   NAME` says a shortfall there is your choice: the judge reads it as `limited by setting`, not
-  as the router's. `route --settings "..."` sets the same for the whole build.
+  as the router's. `route(d, settings="...")` sets the same for the whole build.
 - `judge` grades every route against the ask table and gives the build one verdict line, in
   `out\judge.txt` after a line for each factory, before the checks it raised:
   `verdict: complete (15 nets: every net connected, nothing leaking, every ask met)`, or
@@ -501,10 +547,11 @@ tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are thei
   Each net that is short has a line saying why, in one of three classes. `design-bound` is said
   only when a stated bound proves it: the net's drivers supply less than a consumer asks, a
   port is narrower than its figure even at the top belt tier, or a pipe run needs a pump.
-  `limited by setting` is said when the build capped the toolkit's effort (`route --hand
-  inserter` names one hand; the `tier --allow` list when one of the net's lanes is full or a
-  port's lanes would carry its figure at a tier the list leaves out, the `hands --allow` list
-  when one of its hands is), or a net's own settings turned something off or accepted it (`far off`,
+  `limited by setting` is said when the build capped the toolkit's effort (`route(d,
+  hand="inserter")` names one hand; the `tier` step's `allow` list when one of the net's lanes
+  is full or a port's lanes would carry its figure at a tier the list leaves out, the `hands`
+  step's `allow` list when one of its hands is; the judge writes them `route(hand='inserter')`,
+  `tier(allow=['yellow'])`, `hands(allow=['inserter'])`), or a net's own settings turned something off or accepted it (`far off`,
   `accepted: count`). `unresolved` is every other shortfall, and blames neither side: `net
   cable: unresolved: circ/m0 gets 1.2/s of 3/s copper-cable` is a hand or lane you can raise,
   a route you can lay again, or a design to change. A net of two items grades each end against
@@ -515,33 +562,34 @@ tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are thei
   are the route's. Each lane is graded on what really rides it: a lane holding an item its net does not
   carry reads `unresolved`, naming where the item gets on (a held or hand-laid route; the router
   never lays one). The router fails a net it can only lay that way, with the reason
-  (`the lanes can't be kept: ...`, `its route would put items on another net's lane: ...`). The judge stops nothing: `stop_on design-bound`, `stop_on unresolved` and the rest
-  hold the paste on that class if you want them to.
-- `cover robots logistic` lays roboports so every logistic chest and `logistic=` hand is in a
-  logistic area; `cover robots build` so every entity is in a construction area. The mode is
-  required. The roboports are joined into one logistic network: two join when their logistic
+  (`the lanes can't be kept: ...`, `its route would put items on another net's lane: ...`). The judge stops nothing: `stop_on(d, "design-bound")`, `"unresolved"` and the rest
+  stop the build (and so the layout it would write) on that class if you want them to.
+- `cover_robots(d, "logistic")` lays roboports so every logistic chest and `logistic=` hand is
+  in a logistic area; `cover_robots(d, "build")` so every entity is in a construction area. The
+  mode is required. The roboports are joined into one logistic network: two join when their logistic
   areas (squares) touch or overlap, and the step lays roboports between the parts where free
   spots allow (`robots-split` names what stays apart). The design's own `Roboport`s and the
   surface's network stand, serve and join; one that serves nothing is `robots-idle`. None on a
   free surface, where a `Roboport` goes in the design; no storage chest, so put one in your hub.
-  `cover power --pole any` the
-  poles, medium where the network can build them, else small (`floorplan --bridge-power any` the
-  same for the bridge to the plant's grid). The choice comes from `out\avail.json`, written by
-  `report_bom --stock live`; with none, from the script's `unread` line, else the build stops
-  (`pole=any: no stock read ...`). `--pole` also takes a list in order of preference, `--pole
-  small-electric-pole,medium-electric-pole`, and `any` in a list is the pick above, then every
+  `cover_power(d, pole="any")` the
+  poles, medium where the network can build them, else small (`floorplan(d,
+  bridge_power="any")` the same for the bridge to the plant's grid). The choice comes from
+  `out\avail.json`, written by `fk diff --stock` and `fk apply`; with none, from read_surface's
+  `unread`, else the build stops (`pole=any: no stock read ...`). `pole=` also takes a list in
+  order of preference, `pole=["small-electric-pole", "medium-electric-pole"]`, and `"any"` in a
+  list is the pick above, then every
   other kind the network can build. The cover lays the first kind; a machine no free spot of it
   can power ("all 25 spots ... are taken") gets the next kind, that machine alone, and so does a
   gap the first kind's wire cannot cross. The report gives the poles per kind. A small and a medium
   pole are both 1x1, so one fits wherever the other does: the order matters between a 2x2 pole
   and a 1x1 one, from a small pole's reach to a medium's, or where a medium's wider supply would
   reach another power domain.
-- `cover beacons` lays beacons for every machine whose source asks for them (`beacons=8,
+- `cover_beacons(d)` lays beacons for every machine whose source asks for them (`beacons=8,
   beacon=speed-module-3` on the machine or row, the counts the rate model already takes): each
   such machine ends in the effect area of that many beacons, the design's placed beacons
   counted. Put it after `place` and before `route`, since beacons take cells the routes go round.
-  A machine left short is a `beacons-short` line. `--beacon KIND`.
-- The covers keep nothing of an earlier build: `cover robots` and `cover power` lay their
+  A machine left short is a `beacons-short` line. `beacon="KIND"`.
+- The covers keep nothing of an earlier build: `cover_robots` and `cover_power` lay their
   roboports and poles from this build's layout alone, the same ones for the same layout. A pole
   or roboport that should stay is one the design places (`Pole`, `Roboport`); it stands, serves
   and joins. Two poles join when the straight-line distance between them is within the lesser
@@ -551,51 +599,52 @@ tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are thei
   again and keep that `.fkp` as the stage's step file. Every step file then has the same rows
   at the same places under the same keys: the stage's poles and roboports are the full
   design's, and no pole is laid for the stage alone, so a later step's paste under the same
-  name orders nothing of an earlier one out. What differs is `dnp=1`. With `--trim on` (the
+  name orders nothing of an earlier one out. What differs is `dnp=1`. With `trim=True` (the
   default) a pole that powers nothing built and joins nothing built is `dnp=1`; a DNP pole the
-  built part needs for power or to stay one network is built. `cover power --trim off` builds
-  every pole in every stage. Roboports are not staged this way: `cover robots` covers what is
-  built, so each stage gets the roboports its own built part needs. `hands minimize` is not part of
+  built part needs for power or to stay one network is built. `cover_power(d, ..., trim=False)`
+  builds every pole in every stage. Roboports are not staged this way: `cover_robots` covers what
+  is built, so each stage gets the roboports its own built part needs. `hands(d, "minimize",
+  ...)` is not part of
   this: built stage-first it can pick a slower inserter for a stage's smaller flow, which the
   next step's paste then replaces.
 - A design can plan its own power: `Pole` instances in the `.fk` (in a module or at the top
-  level) are the design's and no step moves them. `cover power` counts them and adds a pole
+  level) are the design's and no step moves them. `cover_power` counts them and adds a pole
   only where they leave a machine unpowered or two networks apart, without saying which
-  machine it was for. `cover power --check` lays no pole and takes the cover's own out: it
+  machine it was for. `cover_power(d, check=True)` lays no pole and takes the cover's own out: it
   judges the design's poles, with a `NO_POWER` line for each built machine in no supply area
   (the nearest pole and its distance) and a `power-split` line for each network out of wire
-  reach of the first (`game\out\cover_power.txt`; `stop_on no-power` holds the build).
-- With the world's grid read (the surface's `power grid X,Y`, below), `cover power` takes that
+  reach of the first (`game\out\cover_power.txt`; `stop_on(d, "no-power")` holds the build).
+- With the world's grid read (the surface's `power grid X,Y`, below), `cover_power` takes that
   grid's poles near each plot as fixed roots and wires the plot's poles to them (the grid's poles
   are never laid or moved: they stand in the world). `floorplan` says which plots are on the
   world grid, with its id and stats, and `NO_POWER` names it for a plot that reaches neither it nor
   a generator; one `power-short` line per plot weighs its full-load draw against the grid's spare
-  capacity. `stop_on no-power` is how a build script makes `NO_POWER` hold the build.
-- `cover power --robust 1` lays extra poles so the power stands a loss: any one pole goes
+  capacity. `stop_on(d, "no-power")` is how a build script makes `NO_POWER` hold the build.
+- `cover_power(d, pole="any", robust=1)` lays extra poles so the power stands a loss: any one pole goes
   (destroyed, mined, its tile taken by a re-route) together with every pole in its wire reach,
-  and only what those poles alone cover goes dark. `--area N` makes a loss blank every pole in
+  and only what those poles alone cover goes dark. `area=N` makes a loss blank every pole in
   the box N tiles wide round the lost one (30 to 50 tiles for a second route that keeps well
-  apart from the first; `--area` alone means tier 1). `--robust 5%` lets no loss darken more than
-  5% of the draw. The extra poles stand outside the lost area, so they make a second route, not
-  a second pole beside the first. `--seed X,Y` (in the factory's frame; `--seed` alone: the
-  `power grid` pole) makes every box round that point one network, so a build that grows outward
+  apart from the first; `area=` without `robust` means tier 1). `robust="5%"` lets no loss
+  darken more than 5% of the draw. The extra poles stand outside the lost area, so they make a
+  second route, not a second pole beside the first. `seed=(x, y)` (in the factory's frame;
+  `seed=True`: the `power grid` pole) makes every box round that point one network, so a build that grows outward
   from it is powered at every step. Poles count as connected when they are within wire reach of
   each other. Each option adds a line to the report (the worst loss and what it strands); what
-  no free spot can fix is a `power-fragile` check (`stop_on power-fragile`), such as a corridor
+  no free spot can fix is a `power-fragile` check (`stop_on(d, "power-fragile")`), such as a corridor
   too narrow for a second route. A pole holds as many copper wires as reach it (measured on
   2.1.24: 40 on one pole; the 5 a hand-placed pole joins by itself is not a cap), so every pole
   in reach of another is wired into its network.
-- `diff --scope stale` and `apply --scope stale` paste only what changed; `apply --area A` for
-  one region. `write_layout` writes the `.fkp` files the next build keeps to (the one before is
+- `fk apply` pastes only what is stale; `fk apply --area A` one region. `write_layout(d)` writes
+  the `.fkp` files the next build keeps to (the one before is
   kept in `out\fkp-history\`, the last 8 of each).
 
 ### Power and roboports as tools
 
-In a `.py` build the poles and roboports can be calls of your own instead of the `cover robots`
-and `cover power` steps. A tool returns what it would add and changes nothing: you see the
-bill, decide, and put the layout back yourself. It reads no game, stock or `avail.json`, keeps
-every standing pole and roboport where it is and in its kind, and marks nothing `dnp`. The `.fkb`
-template runs the two steps; the tools are the way for a `.py` build.
+In the build script the poles and roboports can be calls of your own instead of the
+`cover_robots` and `cover_power` steps. A tool returns what it would add and changes nothing:
+you see the bill, decide, and hand the layouts on yourself (`take`). It reads no game, stock or
+`avail.json`, keeps every standing pole and roboport where it is and in its kind, and marks
+nothing `dnp`. The template runs the two steps; the tools are for a script of your own.
 
 ```
 from fkcore import power, robots, stock
@@ -620,7 +669,7 @@ stock.read(game_folder)                # the last saved stock (out\stock.json), 
 stock.short(bill, stock)               # {item: missing}; {} when it fits
 stock.over(layout, cat, stock, laid=result.new)   # [Over] items the result takes past the stock
 layout.with_(result)                   # a new layout with the result in
-b.layouts  b.take(layouts=...)  b.say(text)  b.stop(reason)
+d.layouts  d = take(d, layouts=...)  say(text)  stop(d, reason)   # fkcore.build
 ```
 
 `kinds` lists the kinds allowed, first preferred: a later one goes only where the first has no
@@ -631,27 +680,32 @@ outside it is laid without. The poles and roboports the tools lay (`power/pole<k
 layout, so the same design gives the same grid under the same keys, whatever the build before
 wrote. A pole you place yourself under another key is carried and kept.
 
-`docs\examples\build-power.py` is the default build with the two steps replaced:
+`docs\examples\build-power.py` is the default build with the two steps replaced by a function
+of its own, `d = lay_power(d)` after `judge`:
 
-```
-        rp = robots.ports(lay, b.cat)                    # roboports for the chests
+```python
+def lay_power(d):
+    have = stockmod.read(d.root)
+    done = {}
+    for factory, lay in d.layouts.items():
+        rp = robots.ports(lay, d.cat, mode="logistic")   # roboports for the chests
         lay = lay.with_(rp)
-        got = power.poles(lay, b.cat, kinds=MEDIUM, roots=plant)
+        got = power.poles(lay, d.cat, kinds=MEDIUM, roots=plant)
         if got.unpowered:
-            b.stop(...)                                 # nothing half-powered is written
-        short = stock.short(got.bill, have)              # have = stock.read(b.root)
+            stop(d, ...)                                 # nothing half-powered is written
+        short = stockmod.short(got.bill, have)
         if short:                                        # the script's own policy
-            small = power.poles(lay, b.cat, kinds=SMALL, roots=plant)
+            small = power.poles(lay, d.cat, kinds=SMALL, roots=plant)
             ...
         done[factory] = lay.with_(got)
-    b.take(layouts=done)
+    return take(d, layouts=done)
 ```
 
-Copy it into `game\` and run `fk build build-power.py`.
+Copy it into `game\` as `nauvis.build.py` (the template's place) and `fk build`.
 
 ### Stages as a cut
 
-In a `.py` build a stage can be a call instead of a `dnp` line and a build of its own: route the
+In the build script a stage can be a call instead of a `dnp` line and a build of its own: route the
 whole design once, then cut each stage from the routed layout. A cut takes a few milliseconds
 (13 stages of a 1,000-row base in a third of a second), where laying each stage out again took
 seconds to minutes.
@@ -667,7 +721,7 @@ stage.cut(layout, flat, cat, *, without=(), only=(), cells={})
   .bill      {item: n} of the built rows        .counts  rows cut, rows built
 ```
 
-`layout` and `flat` are a factory's (`b.layouts["world"]`, `b.flats["world"]`). `only` names the
+`layout` and `flat` are a factory's (`d.layouts["world"]`, `d.flats["world"]`). `only` names the
 instances the stage holds, `without` the ones it leaves out (inside `only` too: `only=("boot2",),
 without=("boot2.kc",)`), and `cells={"fur": 2}` keeps a Stack's first two cells, as
 `Stack<built=2>` does. A belt, pipe or inserter of a net stays when it carries from a kept driver
@@ -681,7 +735,7 @@ Poles and roboports are not cut: lay them per stage with `robots.ports` and `pow
 `.layout`, an earlier stage's kept, so the grid only grows. `docs\examples\build-stages.py` routes
 the default build once, cuts three stages, lays their roboports and poles, and writes each
 stage as `out\stages\<name>.fkp` with `fkp.save` (a plain write; `write_layout` writes only the
-committed design, the last stage). Copy it into `game\` and run `fk build build-stages.py`.
+committed design, the last stage). Copy it into `game\` as `nauvis.build.py` and `fk build`.
 
 **Pieces.** A file of some rows of the layout, without the rest (a piece pasted on
 its own, a settings-only file), is cut with `stage.settings_of(layout, keys)`, where `keys` names
@@ -703,46 +757,48 @@ setting that raises each and the line that says it binds:
 
 | option | rungs | raised by | the line that says it binds |
 |---|---|---|---|
-| hand kind | inserter, fast-inserter, bulk-inserter | `hands minimize --allow inserter,fast-inserter` (the build); `settings NET: fast-inserter only` (one net, in its source) | judge.txt `net N: limited-by-setting: ... the settings cap it: hands --allow inserter`; hands.txt `too thin: net N: ... a faster rung (hands --allow ...)`; route.txt `short: M gets 0.86/s of 1.47/s by 1 inserter; 1 fast-inserter would meet it` |
+| hand kind | inserter, fast-inserter, bulk-inserter | `hands(d, "minimize", allow=["inserter", "fast-inserter"])` (the build); `settings NET: fast-inserter only` (one net, in its source) | judge.txt `net N: limited-by-setting: ... the settings cap it: hands(allow=['inserter'])`; hands.txt `too thin: net N: ... a faster rung`; route.txt `short: M gets 0.86/s of 1.47/s by 1 inserter; 1 fast-inserter would meet it` |
 | long hands | off, last (only where no short hand routes), auto | `settings NET: far auto` | judge.txt `... the settings cap it: far off` |
 | hands per end | 1 up to 6, as many as fit | the router lays the count the flow needs; `settings NET: count N` fixes it | route.txt `short: ... by 4 fast-inserter; no set of the force's hands meets it on the machine's perimeter`; judge.txt `count 2` or `accepted: count` |
-| belt tier | yellow, red, blue, turbo | `tier minimize --allow yellow,red` | judge.txt `... the settings cap it: tier --allow yellow`, or `port P carries 15/s as laid (2 lanes) and is asked 18.8/s, which its lanes carry at red; the settings cap it: tier --allow yellow`; tier.txt `158 entities need more than yellow carries (up to 21.07/s a lane)`; report_rates `~N/b2.L (yellow lanes): 11.985/s required of 7.500/s, ratio 1.60` |
+| belt tier | yellow, red, blue, turbo | `tier(d, "minimize", allow=["yellow", "red"])` | judge.txt `... the settings cap it: tier(allow=['yellow'])`, or `port P carries 15/s as laid (2 lanes) and is asked 18.8/s, which its lanes carry at red; the settings cap it: tier(allow=['yellow'])`; tier.txt `158 entities need more than yellow carries (up to 21.07/s a lane)`; report_rates `~N/b2.L (yellow lanes): 11.985/s required of 7.500/s, ratio 1.60` |
 | lanes and width | one lane, two lanes, `width N` belts | the net's own line: `width N`, `lane L`, a pair `lanes A \| B` | judge.txt `design-bound: ... port P carries 15/s as laid (2 lanes, 60/s at turbo) and is asked 70/s` |
 | splitters and undergrounds | laid by the router where the route needs them | no setting; they take the tier of the belt they stand in | route.txt `routed N: ... 20 belts, 2 underground ends, 1 splitters`; tier.txt counts them with the belts |
 
-- **The judge names the binding option.** A net is `limited-by-setting` when an `--allow` list
-  or a net's settings stop it: `tier --allow` where one of its lanes is full, `hands --allow`
-  where one of its hands is. The words after `the settings cap it:` are the list to lengthen.
+- **The judge names the binding option.** A net is `limited-by-setting` when an `allow` list
+  or a net's settings stop it: `tier(allow=[...])` where one of its lanes is full,
+  `hands(allow=[...])` where one of its hands is. The words after `the settings cap it:` are the
+  list to lengthen.
   `design-bound` is a stated bound: a consumer asks more than the drivers supply, or a port's
   lanes carry less than its figure even at the top tier. A port that a faster tier would carry
-  is the `tier --allow` list's: `which its lanes carry at red; the settings cap it: tier
-  --allow yellow`. `unresolved` blames neither side.
+  is the `tier` step's `allow` list's: `which its lanes carry at red; the settings cap it:
+  tier(allow=['yellow'])`. `unresolved` blames neither side.
 - **report_rates says what the build carries.** After the route, its `routed` table gives each
   net's `asked/s` and `got/s` and the connector that holds it (`critical connector`, with its
   tier and ratio).
-- **The scope of each option.** The `--allow` lists are the whole build's. `minimize` gives the
+- **The scope of each option.** The `allow` lists are the whole build's. `minimize` gives the
   higher rung only to the connectors whose figure the lower ones miss, so a net that isn't short
   keeps its yellow belts and plain hands. For one net, the hand kind, the count and long hands
   go in a `settings` line of its source, and `width` and `lane` on its own line. All of these
   route the net again.
 - **Without `out\avail.json`** a hand the committed layout has keeps its kind, whatever
-  `--allow` says. In a copied folder the climb then starts from the hands the last build laid.
+  `allow` says. In a copied folder the climb then starts from the hands the last build laid.
 
 `docs\examples\build-ladder.py` climbs in code. It routes once, then runs rounds of `hands`,
-`tier` and `judge`. It starts from the rungs it chooses (`hands --allow inserter`, `tier
---allow yellow`). After each round it reads `JudgeNet.cls` and `.why` for every net. Each
-`--allow` list that a `limited-by-setting` net names goes one rung up, and the loop stops when
-no net is limited by setting or each list that binds is at its top:
+`tier` and `judge` on the routed draft. It starts from the rungs it chooses (`hands(d,
+allow=["inserter"])`, `tier(d, allow=["yellow"])`). After each round it reads `JudgeNet.cls`
+and `.why` for every net (`d.judged`). Each `allow` list that a `limited-by-setting` net names
+goes one rung up, and the loop stops when no net is limited by setting or each list that binds
+is at its top:
 
 ```
-round 1: hands --allow inserter; tier --allow yellow; 55 limited by setting
-round 2: hands --allow inserter,fast-inserter; tier --allow yellow,red; 55 -> 11 limited by setting
-round 3: hands --allow inserter,fast-inserter,bulk-inserter; tier --allow yellow,red,blue; 11 -> 0 limited by setting
+round 1: hands(allow=['inserter']); tier(allow=['yellow']); 55 limited by setting
+round 2: hands(allow=['inserter', 'fast-inserter']); tier(allow=['yellow', 'red']); 55 -> 11 limited by setting
+round 3: hands(allow=['inserter', 'fast-inserter', 'bulk-inserter']); tier(allow=['yellow', 'red', 'blue']); 11 -> 0 limited by setting
 ladder: stopped, nothing limited by setting
 ```
 
-That is belt-switch.fk built fresh. Copy the script into `game\` and run `fk build
-build-ladder.py`.
+That is belt-switch.fk built fresh. Copy the script into `game\` as `nauvis.build.py` and `fk
+build`.
 
 ## Surfaces
 
@@ -765,19 +821,19 @@ keep-out water^2 + north-road                 # a footprint no factory lays anyt
 
 Properties: `free` (things are free there: a paste's ghosts are revived at once, nothing is built
 by robots, a slot is emptied by a direct destroy, a look may take the whole design, `notify`
-defaults to `all`, `cover robots` places nothing; a file without `free` is a base), `force NAME`
+defaults to `all`, `cover_robots` places nothing; a file without `free` is a base), `force NAME`
 (whose the paste is, default `player`; the lab's is `force lab`), `terrain NAME|none`, `catalog`,
 `design`, `notify`, `remind`, `watch`, `target`, `power grid X,Y` (one standing pole, in map
 coordinates, whose electric network is the world's grid), `robots`, `claim` (a box every factory's
 build keeps clear), `keep-out FP` (a footprint, Footprints below), and the older `place`
-lines (`place iron = iron origin 40,-20 rot 0 size 30x30`; `fk migrate-surface` writes a world design from
-them). A
+lines (`place iron = iron origin 40,-20 rot 0 box 0,0 29,29`: the plot's origin, its turn and its
+area in the factory's own cells; `fk migrate-surface` writes a world design from them). A
 file written before 3.1 had `mode play|lab`: still read with a note, `fk migrate-surface
 --mode-only` rewrites it. The lab's file is `surface lab`, `free`, `force lab`; it needs none.
 
 Every top-level sealed instance of the world design is a **plot**: its name the factory's, the
-file it is imported from the plot's `.fk`, `@(x, y)` its corner in map coordinates, `size WxH` its
-ground; `gap N`, `retired`, `temporary until ...` and `@patch(resource)` go on the instance line.
+file it is imported from the plot's `.fk`, `@(x, y)` its origin in map coordinates, `box (x0,y0)
+(x1,y1)` its ground about that origin (or the file's own top-level `box` line); `gap N`, `retired`, `temporary until ...` and `@patch(resource)` go on the instance line.
 A plot owns every tile inside it, plots never overlap, and a plot may not hold the surface's own
 buildings, which is why a template gives a new run one plot with the kit and the plant declared
 inside it. Move a plot by changing its `@(x, y)`: the build takes up what stood on the old ground.
@@ -817,16 +873,16 @@ logistic chests and changes nothing (chapter 14).
 
 `--entities` also records every roboport on the surface, so robot reach needs no game after it.
 `floorplan` judges each plot against them, the design's own roboports joining where they reach:
-`out-of-reach` names the rows no construction area covers (`stop_on out-of-reach` holds the
-build), and `no-robots` a logistic chest and `logistic-out-of-range` a `logistic=` gate outside every
-logistic area (such a gate never fires). `read_terrain map --reach` in the build script blocks the ground no powered
+`out-of-reach` names the rows no construction area covers (`stop_on(d, "out-of-reach")` holds
+the build), and `no-robots` a logistic chest and `logistic-out-of-range` a `logistic=` gate outside every
+logistic area (such a gate never fires). `read_terrain(d, "map", reach=True)` in the build script blocks the ground no powered
 roboport builds, and the tiles under trees and rocks that reach out of it, so route, poles and
 placements stay where robots work. Lay a new roboport first and read again to widen it.
 
 When the surface file names `power grid X,Y`, `--entities` also records that grid: the pole
 nearest X,Y (within 1.5 tiles), its electric network id, every pole on that network and the
 network's stats over the last minute (power made and used per entity, and the rated capacity of
-its generators, solar at noon). `read_terrain` prints it, `cover power` wires to it and
+its generators, solar at noon). `read_terrain` prints it, `cover_power` wires to it and
 `floorplan` judges `NO_POWER` and `power-short` against it. A read that finds no pole there says
 so. Read again after the grid has grown: the stats are the read's, not live.
 
@@ -854,8 +910,7 @@ gives the area and the two ways out:
   decides it as it does its own: an identical row mates, the same group is upgraded, another size
   is replaced, and what the design doesn't have is taken up.
 
-`fk apply --over-foreign` (and `fk paste --over-foreign`) does the `fk own` for one paste.
-`stop_on foreign` in the build script holds the whole paste instead of just those tiles. Mating
+`fk apply --over-foreign` (and `fk paste --over-foreign`) does the `fk own` for one paste. Mating
 is not foreign (same name, position and direction: `ok`); inside another placement's area what
 the design does not match is `placed`.
 
@@ -1199,10 +1254,10 @@ shows its shape, and `made`, the expression (`fk fp --remake NAME` evaluates it 
 design moved). A file you write by hand can instead hold `boxes` (`[[x0, y0, x1, y1], ...]`, each its first and last cells),
 `tiles`, `shape` (a polygon, as a module's) or `art` with `at: [x, y]`.
 
-**Routing with one.** On the build script's `route` line, or `fk route NET --avoid FP`:
-`--avoid FP` keeps the nets laid off its tiles; `--within FP` lets them stand only on its tiles
-and within 2 tiles of their own ends (room for a hand and the belt beside it). A tunnel may still
-pass under tiles outside it, as it passes under anything. `--for NET,...` says which nets. A
+**Routing with one.** In the build script's route call: `avoid="FP"` keeps the nets laid off
+its tiles; `within="FP"` lets them stand only on its tiles and within 2 tiles of their own ends
+(room for a hand and the belt beside it). A tunnel may still pass under tiles outside it, as it
+passes under anything. `for_nets=["NET", ...]` says which nets. A
 net's own ends are never kept off. Belts, pipes and the nets inside a sealed module all take it;
 a sealed module's stored route is keyed on the footprint too, so it is laid again under a new one
 and never taken from the store under the wrong one. The route line says how many tiles each
@@ -1237,14 +1292,15 @@ something stands on it, with a count of cells for each.
 
 ```
 fk fp "box:400,-200,459,-181 - water" --save north-lane --image
-fk route coal,iron --within north-lane
+#   game\nauvis.build.py: d = route(d, ..., within="north-lane", for_nets=["coal", "iron"])
+fk route coal,iron                                   # the two laid again, inside the lane
 fk fp "net:coal + net:iron" --and north-lane         # check: 1 and 2 meet as *, nothing else
 ```
 
 ## The checks
 
-Checks are report lines, never errors: the build goes on and tells you, and `stop_on` in the build
-script names the ones that hold the paste. The capitals are the point: a loud one means something
+Checks are report lines, never errors: the build goes on and tells you, and `stop_on(d, ...)` in
+the build script names the ones that stop it (and so hold the layout it would write). The capitals are the point: a loud one means something
 will stop working. The chapters quote each where it first appears; this is the list.
 
 **Loud:** `CLOG` (a mixed belt or chest an item can fill and stop; `limited "why"` or `split`,
@@ -1254,10 +1310,10 @@ chapter 9), `SHARED_SINK` (a chest on a net with machines: whoever stands first 
 net's items reach another net's end, or a lane carries items the player did not put together,
 chapter 4), `NO_POWER` (chapter 1), `no-source` / `power-short` / `switch-never` / `domain-overlap`
 / `copper` (chapter 10), `TILE_SHARED` (two pieces of one net on one tile), `UNREACHED` (diff:
-ghosts no powered roboport's construction area reaches), `REACH` (report_bom: the same per item;
-`stop_on reach`), `out-of-reach` (floorplan: the same offline, from the roboports
-`read-terrain --entities` recorded), `power-fragile` (`cover power --robust`/`--seed` could not
-be held), `wire-cap` (a pole past a copper wire cap; only in a pack whose game has one).
+ghosts no powered roboport's construction area reaches), `REACH` (`fk diff --stock`: the same
+per item), `out-of-reach` (floorplan: the same offline, from the roboports
+`read-terrain --entities` recorded), `power-fragile` (`cover_power(d, robust=...)` or `seed=`
+could not be held), `wire-cap` (a pole past a copper wire cap; only in a pack whose game has one).
 
 **What is where:** `no-feed` / `no-taker` (an input with no net; an output going nowhere),
 `short-feed` (chapter 1), `cannot-carry` (a net names a machine with no endpoint for its items), `feed-rides-on` (chapter 9), `no-limit` (chapter 6), `no-rate` (chapter
@@ -1281,8 +1337,8 @@ consumer, shares that differ, a consumer's belt that gets a driver's items on on
 LANGUAGE.md, `net ... reach / balance:`), `balancer-spare` (a `Balancer` output with no consumer:
 its belt fills and stops), and no `too-thin` (the routed rates are a prediction:
 report_rates.txt's notes, and the `hands` report's `too thin` lines, say where a lane or inserter
-runs full: `tier minimize --allow yellow,red`, a second belt; `hands --allow
-inserter,fast-inserter,bulk-inserter`, room for a second hand, or hand-size research), `no-route` / `partly-connected`
+runs full: `tier(d, "minimize", allow=["yellow", "red"])`, a second belt; `hands(d,
+"minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])`, room for a second hand, or hand-size research), `no-route` / `partly-connected`
 / `unused`, `no-destination` (a maker whose product reaches none of its sinks), `bootstrap` (chapter 9), `no-robots` (a logistic chest outside every logistic area, chapter 2),
 `logistic-out-of-range` (a building with a `logistic=` condition outside every logistic area: it
 never fires; `!! LOGISTIC OUT OF RANGE` in the step line, at the top of `report_checks`, and in
@@ -1294,7 +1350,7 @@ row's resource when the drill has a filter, left out when it has none; no drill 
 one, measured on 2.1.24, so they are left out: chapter 3), `by-hand` (diff: who changed what, where, and what
 the paste does; `out\hand.txt` keeps every one), `foreign` (chapter 14; `mismatch` is the
 same word), `stuck` (the lab: a mark nothing carries out), `re-laid`,
-`short-stock` / `needs-research`, `over-stock` (`cover robots` or `cover power` laid more of an
+`short-stock` / `needs-research`, `over-stock` (`cover_robots` or `cover_power` laid more of an
 item than the stock holds: against a stock read at tick 0, the kit, every built row of the layout
 counts; against a later one, what is new against the committed layout; the build's stock lines say
 it again as `short[...]`), `research-unknown` (no `out\avail.json`: hands laid at the kind their flow

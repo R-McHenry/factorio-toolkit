@@ -1,6 +1,7 @@
 """kxm_live: the live check of games/lab-kxm (a k -> m sushi net) on the lab surface (3.1: was lab_kxm).
 
-After ``fk build games/lab-kxm/lab.build.fkb`` has applied the plot (the diff says OK n/n), this
+After ``fk build games/lab-kxm/lab.build.py`` and ``fk apply games/lab-kxm`` have pasted the plot
+(``fk diff games/lab-kxm`` says OK n/n), this
 gives the plot what bare ground lacks (stand-ins, god mode) and watches the net work:
 
 - power: an electric energy interface beside one of the design's poles (the lab surface has no

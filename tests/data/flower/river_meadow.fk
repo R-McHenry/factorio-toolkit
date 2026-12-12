@@ -9,7 +9,7 @@ import Spring from "spring.fk"
 import Beacon1, Asm3P from "flowercells.fk"
 import CuB, GearB, SciB, BeltB, InsB from "meadowcells.fk"
 
-module RiverMeadow size 200x200 {
+module RiverMeadow box (0,0) (199,199) {
   port fe_ore1 : in  iron-ore | iron-ore @(38, 0, n)
   port cu_ore1 : in  copper-ore @(6, 0, n)
   port red     : out automation-science-pack @(19, 199, s)

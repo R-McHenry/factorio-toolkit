@@ -13,7 +13,7 @@ import tempfile
 import unittest
 
 from fkcore import fkp, platform, sim
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.platform import Row
 from tests.test_sim import FakeSim
@@ -131,6 +131,19 @@ net pl items iron-plate: furn -> hub
 """
 
 
+def platform_build(game):
+    d = B.read_surface(game, "nauvis", cat=CAT,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d)
+    d = B.place(d)
+    d = B.route(d, only="stale", ug="yellow")
+    d = B.cover_power(d, pole="medium-electric-pole")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
+
 class ReportTest(unittest.TestCase):
     """The checks are the design's: they fire in the build's report, with no game."""
 
@@ -139,17 +152,11 @@ class ReportTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir, True)
         for name, text in (
                 ("t.fk", SRC),
-                ("nauvis.surface", "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 40x40\n"),
-                ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                     "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                     "place\nroute --only stale --ug yellow\n"
-                                     "cover power --pole medium-electric-pole\nfloorplan\n"
-                                     "report_checks\nwrite_layout\n")):
+                ("nauvis.surface", "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box 0,0 39,39\n")):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        code, self.ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                                  echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, self.ctx.log)
+        self.ctx = buildrun.call(platform_build, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(self.ctx.code, 0, self.ctx.log)
         with open(os.path.join(self.dir, "out", "report_checks.txt"), encoding="utf-8") as fh:
             self.report = fh.read()
 

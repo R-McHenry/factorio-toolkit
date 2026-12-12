@@ -43,13 +43,15 @@ class PlanKickoffTest(unittest.TestCase):
             surface = fh.read().replace("terrain  map", "terrain  lab")
         with open(os.path.join(game, "nauvis.surface"), "w", encoding="utf-8") as fh:
             fh.write(surface)
-        with open(os.path.join(TEMPLATE, "nauvis.build.fkb"), encoding="utf-8") as fh:
-            steps = fh.read().replace("read_terrain    map", "read_terrain    lab")
-        with open(os.path.join(game, "nauvis.build.fkb"), "w", encoding="utf-8") as fh:
+        with open(os.path.join(TEMPLATE, "nauvis.build.py"), encoding="utf-8") as fh:
+            steps = fh.read()
+        self.assertIn('read_terrain(d, "map")', steps)
+        steps = steps.replace('read_terrain(d, "map")', 'read_terrain(d, "lab")')
+        with open(os.path.join(game, "nauvis.build.py"), "w", encoding="utf-8") as fh:
             fh.write(steps)
         with open(os.path.join(game, "nauvis.fk"), "w", encoding="utf-8") as fh:
-            fh.write(f'import Lab from "{lab}"\n\nlab = Lab @(0, 0) size 40x60\n')
-        got = subprocess.run([sys.executable, "-m", "fkcore", "build", "nauvis.build.fkb"],
+            fh.write(f'import Lab from "{lab}"\n\nlab = Lab @(0, 0) box (0,0) (39,59)\n')
+        got = subprocess.run([sys.executable, "-m", "fkcore", "build", "nauvis.build.py"],
                              cwd=game, capture_output=True, text=True, timeout=600,
                              env=dict(os.environ, PYTHONPATH=ROOT))
         return got.stdout.strip().splitlines()[-1] if got.stdout.strip() else got.stderr

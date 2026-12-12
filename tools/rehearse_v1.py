@@ -133,11 +133,12 @@ def main(argv):
             # inside the kit roboport's logistic square (8,8 +- 25: x and y from -17 to 33); at
             # 30,-20 (rehearsal 2) the requester stood outside every logistic network
             # as START.md says (3.1: a surface's place lines are not read while a design is
-            # present): imported into the world plot, which starts at map -1000,-1000
+            # present): imported into the world plot, whose cells are the map's
             (mx, my), size = (int(v) for v in GEARS_AT.split()[0].split(",")), GEARS_AT.split()[1]
             with open(os.path.join(RUN, "game", "world.fk"), "a", encoding="utf-8") as fh:
                 fh.write(f'\nimport Gears from "gears.fk"\n'
-                         f"gears = Gears @({mx + 1000}, {my + 1000}) size {size}\n")
+                         f"gears = Gears @({mx}, {my}) box (0,0) "
+                         f"({int(size.split('x')[0]) - 1},{int(size.split('x')[1]) - 1})\n")
             code, text, s = fk("build", "--wait")
             REPORT["build2_text"] = text
             note("build gears", exit=code, seconds=round(s, 1), last=text.strip().splitlines()[-1:])

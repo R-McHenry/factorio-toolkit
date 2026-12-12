@@ -14,7 +14,7 @@ old area), never piled up. ``origin`` is a cell and ``area`` a box, its first an
 
     {"id": "iron", "surface": "nauvis", "module": "smelting", "instance": "iron",
      "artifact": "store:3f2a...", "origin": [40, -20], "rot": 0, "area": [40, -20, 69, 9],
-     "tick": 123456, "label": "fk build nauvis.build.fkb", "source": "build",
+     "tick": 123456, "label": "fk build nauvis.build.py", "source": "build",
      "file": null, "count": 212}
 
 - ``fk build``'s apply writes one per factory (plot) in the paste, id = the factory's name on the
@@ -217,7 +217,7 @@ def from_apply(s, rows, cat, modules=None, out=None, tick=None, label=""):
         module = (modules or {}).get(factory) or p.params.get("module") or factory
         area = list(cells.union(p.box(), box))
         recs.append(Record(factory, s.name, module, factory,
-                           artifact_of(out, module, mine, p.corner(), cat), list(p.corner()),
+                           artifact_of(out, module, mine, (p.x, p.y), cat), [p.x, p.y],
                            int(p.rot), area, tick, label, "build", None, len(mine)))
     return recs
 
@@ -327,11 +327,11 @@ def paste_rows(file, inst, cat, at, rot=0):
     Keyed ``<inst>/<name><k>`` as a Literal's entities are, with their settings and circuit
     wires; each row at its game position (``cat.centre_of``), the blueprint's side."""
     from . import literal
-    ents, _size, (x0, y0) = literal.import_entities(file, inst, cat)
+    ents, _box = literal.import_entities(file, inst, cat)
     rows = []
     for e in ents:
-        ex, ey = e.xy(e.node)                   # the Literal's own frame, its first cell (0, 0)
-        (tx, ty), d = turned(cat, e.name, (ex + x0, ey + y0), e.d(e.node), rot)
+        ex, ey = e.xy(e.node)                   # the file's own cells, about its cell (0, 0)
+        (tx, ty), d = turned(cat, e.name, (ex, ey), e.d(e.node), rot)
         gx, gy = cat.centre_of(e.name, (at[0] + tx, at[1] + ty), d)
         rows.append({"src": e.key, "name": e.name, "x": _num(gx), "y": _num(gy),
                      "direction": d, "attrs": dict(e.attrs)})

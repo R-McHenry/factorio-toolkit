@@ -4,7 +4,7 @@
 import Spring24, Spring28, PurpCol, EFCol, RailF, StickU from "ridgecells.fk"
 import Split from "routing.fk"
 
-module RiverRidge size 200x200 {
+module RiverRidge box (0,0) (199,199) {
   port fe_ore1 : in iron-ore | iron-ore @(2, 0, n)
   port fe_ore2 : in iron-ore | iron-ore @(34, 0, n)
   port fe_ore3 : in iron-ore | iron-ore @(66, 0, n)

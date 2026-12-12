@@ -1,6 +1,6 @@
 """fkcore.lab: `fk lab`, the lab alias (3.1; the lab's own machinery since 2.0.3 is gone).
 
-    python -m fkcore lab GAME_DIR NAME [--from DIR] [--size WxH] [--keep] [--with 'STEP OPTS']
+    python -m fkcore lab GAME_DIR NAME [--from DIR] [--size WxH] [--keep]
     python -m fkcore lab GAME_DIR NAME --measure SECONDS
     python -m fkcore lab GAME_DIR NAME --clear
     python -m fkcore lab GAME_DIR --list
@@ -41,10 +41,10 @@ def clear(r, game, name):
     return alone.clear(r, game, name, SURFACE)
 
 
-def build(r, game, name, src=None, size=None, cat=None, extra=None, keep=False):
+def build(r, game, name, src=None, size=None, cat=None, keep=False):
     """NAME alone on its lab slot, then the lab's stand-ins (unless ``keep``). -> report lines."""
     edge = r.lua(standin.lua_unbounded(SURFACE)).strip()
-    got = alone.build(r, game, name, src, size, cat, extra=extra, keep=keep, surface=SURFACE)
+    got = alone.build(r, game, name, src, size, cat, keep=keep, surface=SURFACE)
     lines = got.lines
     if edge.startswith("was"):
         lines.insert(1, f"  the lab has no edge now (it {edge})")

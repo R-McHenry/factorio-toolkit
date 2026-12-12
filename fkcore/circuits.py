@@ -1532,7 +1532,7 @@ class _Layer:
         p = self.flat.wire_ports[key]
         inst = self.flat.insts.get(p.scope)
         rec = getattr(self.lay, "insts", {}).get(p.scope)
-        if inst is None or rec is None or inst.size is None:
+        if inst is None or rec is None or inst.box is None:
             return None
         res = hull.resolver(self.flat)
         frame = (res.frame_for(p.scope, hull=False) if res is not None else None) \
@@ -1934,7 +1934,7 @@ def _patched_settings(lay):
     """{key: {attr: value}} of the circuit settings on the rows a script's patch marked
     (``patch=``, ``script.PATCH_ATTR``): the designer's (SPEC S3), which the source's ``set``
     lines laid again here must not write over."""
-    from .script import PATCH_ATTR
+    from .routestep import PATCH_ATTR
     attrs = codec.CIRCUIT_ATTRS + codec.RAW_ATTRS
     return {k: {a: e.attrs[a] for a in attrs if a in e.attrs}
             for k, e in lay.entities.items() if e.attrs.get(PATCH_ATTR)}

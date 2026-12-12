@@ -1,5 +1,5 @@
 fkp 2 factory main
-size 63x50
+box 0,0 62,49
 inst belts AsmRow n=1 recipe=transport-belt origin 52,22 rot 0 sig 5406f6ab83
 inst cable AsmRow n=4 recipe=copper-cable origin 28,22 rot 0 sig b12eecb02b
 inst circ AsmRow n=2 recipe=electronic-circuit origin 43,22 rot 0 sig cf7aabd7a6

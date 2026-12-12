@@ -4,7 +4,7 @@
 # Run:  fk contract bus4ribs.fk    fk build
 # Expect: `rib0: out iron-gear-wheel 1.0/s via box0/c0 (got 1.0) | in iron-plate 2.0/s via bus tap
 # n7 (got 2.0)` and the same for rib1..3; `bus4ribs: 18 nets: 18 connected, 0 open, 0 unrouted`.
-module GearRib size 16x10 {
+module GearRib box (0,0) (15,9) {
   port iron : in iron-plate @w
   port gear : out iron-gear-wheel @e
   g = AsmRow<n=1, recipe=iron-gear-wheel> @(2, 1)

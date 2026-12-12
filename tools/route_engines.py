@@ -488,9 +488,10 @@ def run_module(rec, mod):
 
 def run_fk(rec, path, plot="200x200"):
     sys.path.insert(0, ROOT)
-    from fkcore import script as scriptmod
-    from fkcore.catalog import Catalog
-    from tests import test_examples_docs as ted
+    from fkcore import buildrun
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import build_cases                    # the examples' recipe as a build script
     path = os.path.abspath(path)
     name = os.path.splitext(os.path.basename(path))[0]
     d = tempfile.mkdtemp(prefix="fkengines-")
@@ -499,14 +500,16 @@ def run_fk(rec, path, plot="200x200"):
             p = os.path.join(os.path.dirname(path), f)
             if os.path.isfile(p) and (f.endswith(".fk") or f.endswith(".json")):
                 shutil.copy(p, d)
-        with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(ted.SCRIPT)
+        with open(os.path.join(d, "nauvis.build.py"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(build_cases.SCRIPT)
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size {plot}\n")
+            pw, ph = (int(v) for v in plot.split("x"))
+            fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 box 0,0 "
+                     f"{pw - 1},{ph - 1}\n")
         rec.source = f"fk:{os.path.relpath(path, ROOT) if path.startswith(ROOT) else path}"
         said = []
-        code, _ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=Catalog.load(),
-                              echo=said.append, resume=False)
+        code = buildrun.run(os.path.join(d, "nauvis.build.py"), echo=said.append,
+                            resume=False).code
         last = next((str(s).strip() for s in reversed(said) if str(s).strip()), "")
         return f"exit {code}" + (f": {last[:120]}" if code else "")
     finally:

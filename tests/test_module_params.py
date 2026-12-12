@@ -34,7 +34,7 @@ class ParseTest(unittest.TestCase):
         f = lang.parse(CELLS, "cells.fk")
         fc = f.modules["FurnaceCell"]
         self.assertEqual([(p.name, p.default) for p in fc.params], [("plate", None), ("ore", None)])
-        self.assertEqual(fc.size, (7, 3))
+        self.assertEqual(fc.box, (0, 0, 6, 2))
         self.assertEqual(fc.ports[0].items, ["$ore"])
         asm = f.modules["AsmCell"]
         self.assertEqual((asm.ports[0].items, asm.ports[0].right), (["$ins[0]"], ["$ins[1]"]))
@@ -42,7 +42,7 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(asm.insts[0].params, {"recipe": "$recipe"})
 
     def test_defaults(self):
-        f = lang.parse('module M<a, b=iron-plate, c=2, d=x|y, e="s t"> size 1x1 { }')
+        f = lang.parse('module M<a, b=iron-plate, c=2, d=x|y, e="s t"> box (0,0) (0,0) { }')
         self.assertEqual([(p.name, p.default) for p in f.modules["M"].params],
                          [("a", None), ("b", "iron-plate"), ("c", 2), ("d", ["x", "y"]),
                           ("e", "s t")])
@@ -51,11 +51,11 @@ class ParseTest(unittest.TestCase):
     def test_a_reserved_name_is_refused(self):
         for name in lang.RESERVED:
             with self.subTest(name=name), self.assertRaises(FkSyntaxError) as cm:
-                lang.parse(f"module M<{name}> size 1x1 {{ }}")
+                lang.parse(f"module M<{name}> box (0,0) (0,0) {{ }}")
             self.assertIn(f"{name} is a parameter every Stack", str(cm.exception))
 
     def test_a_dollar_where_a_name_belongs_is_refused(self):
-        head = "module M<p> size 7x3 {\n"
+        head = "module M<p> box (0,0) (6,2) {\n"
         for body, word in (("$p = Assembler<recipe=pipe>", "the parameter $p"),
                            ("a = $p", "the parameter $p"),
                            ("net $p: a -> b", "the parameter $p"),
@@ -81,7 +81,7 @@ class ParseTest(unittest.TestCase):
 
     def test_an_unknown_parameter_in_the_body(self):
         with self.assertRaises(FkSyntaxError) as cm:
-            lang.parse("module M<plate> size 7x3 {\n  port x : in $ore @(0, 2, s)\n}")
+            lang.parse("module M<plate> box (0,0) (6,2) {\n  port x : in $ore @(0, 2, s)\n}")
         self.assertIn("$ore: module M has no parameter ore (its parameters: plate)",
                       str(cm.exception))
 
@@ -94,7 +94,7 @@ class ParseTest(unittest.TestCase):
 
     def test_an_index_is_a_whole_number(self):
         with self.assertRaises(FkSyntaxError):
-            lang.parse("module M<p> size 1x1 {\n  port x : in $p[a] @(0, 0, s)\n}")
+            lang.parse("module M<p> box (0,0) (0,0) {\n  port x : in $p[a] @(0, 0, s)\n}")
 
 
 class InstanceTest(unittest.TestCase):
@@ -113,7 +113,7 @@ class InstanceTest(unittest.TestCase):
         self.assertEqual(flat.machines["b/f/m0"].recipe, "iron-plate")
 
     def test_defaults_and_their_override(self):
-        src = ("module M<recipe=iron-gear-wheel> size 5x5 {\n"
+        src = ("module M<recipe=iron-gear-wheel> box (0,0) (4,4) {\n"
                "  a = Assembler<recipe=$recipe> @(2, 2)\n}\n")
         self.assertEqual(flat_of(src + "x = M").machines["x/a/m0"].recipe, "iron-gear-wheel")
         self.assertEqual(flat_of(src + "x = M<recipe=pipe>").machines["x/a/m0"].recipe, "pipe")
@@ -130,14 +130,14 @@ class InstanceTest(unittest.TestCase):
         self.assertEqual(flat.machines["c/a/m0"].recipe, "electronic-circuit")
 
     def test_a_list_spreads_into_one_lane(self):
-        flat = flat_of("module M<ins> size 3x3 {\n  port m : in $ins @(0, 2, s)\n  c = Chest<provider>"
+        flat = flat_of("module M<ins> box (0,0) (2,2) {\n  port m : in $ins @(0, 2, s)\n  c = Chest<provider>"
                        " @(1, 1)\n  net n items $ins: m -> c\n}\nx = M<ins=iron-ore|coal>")
         self.assertEqual(flat.ports["x/m"].items, ["iron-ore", "coal"])
         self.assertEqual(flat.nets["x/n"].items, ["iron-ore", "coal"])
 
     def test_a_value_a_signal_a_set_and_a_string(self):
         flat = flat_of("""
-module M<item, sig, k=2> size 9x9 {
+module M<item, sig, k=2> box (0,0) (8,8) {
   box = Chest<requester, item=$item, rate=$k> @(1, 1)
   signal s = $sig
   set box: filter=$item
@@ -151,13 +151,13 @@ x = M<item=iron-plate, sig=signal-A, k=3>""")
         self.assertEqual(sigs[0].game, "signal-A")
         sets = [s for s, _scope in flat.circuit_src["sets"]]
         self.assertEqual(sets[0].attrs, {"filter": "iron-plate"})
-        f = lang.parse('module M<f> size 9x9 {\n  l = Literal<file="$f.json", box="a$f[0]b">\n}')
+        f = lang.parse('module M<f> box (0,0) (8,8) {\n  l = Literal<file="$f.json", box="a$f[0]b">\n}')
         from fkcore.elaborate import _Subst
         sub = _Subst(f.modules["M"], {"f": "mine"}, "t.fk").module()
         self.assertEqual(sub.insts[0].params, {"file": "mine.json", "box": "amineb"})
 
     def test_a_parameter_passed_on_to_an_inner_module(self):
-        flat = flat_of(CELLS + "module Two<plate, ore> size 7x6 {\n"
+        flat = flat_of(CELLS + "module Two<plate, ore> box (0,0) (6,5) {\n"
                                "  a = FurnaceCell<plate=$plate, ore=$ore> @(0, 0)\n"
                                "  s = Stack<cell=FurnaceCell, n=1, plate=$plate, ore=$ore> @(0, 3)\n"
                                "}\nt = Two<plate=copper-plate, ore=copper-ore>")
@@ -171,7 +171,7 @@ x = M<item=iron-plate, sig=signal-A, k=3>""")
         self.assertEqual(flat.machines["d/f/m0"].recipe, "iron-plate")
 
     def test_a_module_without_parameters_is_unchanged(self):
-        src = "module M size 5x5 {\n  a = Assembler<recipe=pipe> @(2, 2)\n}\nx = M<duty=0.5>"
+        src = "module M box (0,0) (4,4) {\n  a = Assembler<recipe=pipe> @(2, 2)\n}\nx = M<duty=0.5>"
         flat = flat_of(src)
         self.assertEqual(flat.insts["x"].params, {"duty": 0.5})
         self.assertEqual(flat.machines["x/a/m0"].duty, 0.5)
@@ -188,7 +188,7 @@ class RefusalTest(unittest.TestCase):
     def test_an_unknown_parameter(self):
         refused(self, CELLS + "c = FurnaceCell<plate=iron-plate, ore=iron-ore, fuel=coal>",
                 "module FurnaceCell has no parameter fuel (its parameters: plate, ore;")
-        refused(self, "module M size 1x1 { }\nkind N = M<recipe=pipe>\nx = N",
+        refused(self, "module M box (0,0) (0,0) { }\nkind N = M<recipe=pipe>\nx = N",
                 "module M has no parameter recipe (it takes none;")
         refused(self, CELLS + "c = Stack<cell=FurnaceCell, n=2, plate=iron-plate, ore=iron-ore, "
                               "fuel=coal>", "Stack: takes cell=", "(FurnaceCell: plate, ore), "
@@ -207,11 +207,11 @@ class RefusalTest(unittest.TestCase):
 
     def test_stack_still_checks_the_ports_after_substitution(self):
         # a cell whose two ends carry different items once substituted
-        refused(self, "module M<a, b> size 3x3 {\n  port i : in $a @(1, 2, s)\n  port o : out $b @(1, 0, n)\n"
+        refused(self, "module M<a, b> box (0,0) (2,2) {\n  port i : in $a @(1, 2, s)\n  port o : out $b @(1, 0, n)\n"
                       "  stack i -> o\n  c = Chest<provider> @(1, 1)\n  net n: i -> c\n}\n"
                       "s = Stack<cell=M, n=2, a=iron-ore, b=copper-ore>",
                 "one port in and one out, carrying the same items")
-        flat_of("module M<a, b> size 3x3 {\n  port i : in $a @(1, 2, s)\n  port o : out $b @(1, 0, n)\n"
+        flat_of("module M<a, b> box (0,0) (2,2) {\n  port i : in $a @(1, 2, s)\n  port o : out $b @(1, 0, n)\n"
                 "  stack i -> o\n  c = Chest<provider> @(1, 1)\n  net n: i -> c, o\n}\n"
                 "s = Stack<cell=M, n=2, a=iron-ore, b=iron-ore>")
 
@@ -238,7 +238,7 @@ class StackTest(unittest.TestCase):
 
     def test_the_head_takes_what_it_declares(self):
         src = CELLS + """
-module Head<plate, extra=1> size 7x3 {
+module Head<plate, extra=1> box (0,0) (6,2) {
   port ore_out : out iron-ore @(0, 0, n)
   port pl_in   : in  $plate @(6, 0, n)
   feed = Chest<requester, item=iron-ore, rate=$extra> @(0, 1)
@@ -256,7 +256,7 @@ s = Stack<cell=FurnaceCell, head=Head, n=2, plate=iron-plate, ore=iron-ore>"""
         self.assertNotIn("extra", flat.insts["s/0"].params)
 
     def test_one_choice_per_set_of_values(self):
-        src = ("module M<recipe> size 5x5 {\n  a = Assembler<recipe=$recipe, machine=auto>"
+        src = ("module M<recipe> box (0,0) (4,4) {\n  a = Assembler<recipe=$recipe, machine=auto>"
                " @(1, 1)\n}\nx = M<recipe=pipe>\ny = M<recipe=lubricant>\nz = M<recipe=pipe>")
         flat = flat_of(src)
         self.assertEqual(sorted(flat.choices), ["M<recipe=lubricant>.a.machine",

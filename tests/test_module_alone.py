@@ -18,7 +18,7 @@ from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
 
-GEARS = """module Gears size 20x12 {
+GEARS = """module Gears box (0,0) (19,11) {
   port fe : in iron-plate @(0, 5, w)
   port out : out iron-gear-wheel @(19, 5, e)
   gear = Assembler<recipe=iron-gear-wheel> @(9, 5)
@@ -26,7 +26,7 @@ GEARS = """module Gears size 20x12 {
   net g: gear -> out
 }
 """
-PIPES = """module Pipes size 20x12 {
+PIPES = """module Pipes box (0,0) (19,11) {
   port fe : in iron-plate @(0, 5, w)
   pipe = Assembler<recipe=pipe> @(9, 5)
   box = Chest<provider> @(14, 4)
@@ -63,7 +63,7 @@ class ModuleAloneTest(unittest.TestCase):
 
     def test_the_one_sealed_module_is_taken(self):
         path = self.write("gears.fk", GEARS)
-        self.assertEqual(alone.module_alone(path), ("Gears", (20, 12)))
+        self.assertEqual(alone.module_alone(path), ("Gears", (0, 0, 19, 11)))
         flat, mod = alone.flat_alone(path, CAT)
         self.assertEqual(mod, "Gears")
         self.assertIn("gears/gear/m0", flat.machines)

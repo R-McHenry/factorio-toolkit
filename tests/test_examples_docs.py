@@ -11,33 +11,44 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import lang
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun, lang
 from fkcore.catalog import Catalog
+from tests import plot_box
 
 CAT = Catalog.load()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "agent", "docs")
 EX = os.path.join(DOCS, "examples")
 #: the template's steps up to report_checks (no run_models: it reads the game folder's models)
-SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
-read_surface    nauvis
-read_terrain    none
-elaborate
-size
-report_rates
-asks
-place
-route           --only stale --retry-failed changed --failed keep --effort normal --hand any
-hands           minimize --allow inserter,fast-inserter,bulk-inserter
-tier            minimize --allow yellow
-judge
-cover robots logistic
-cover power     --pole any
-floorplan
-report_checks
-write_layout
-"""
+
+
+def template_build(game):
+    """The template's steps (nauvis.build.py) up to write_layout, terrain none."""
+    d = B.read_surface(game, "nauvis",
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"}, cat=CAT)
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d)
+    d = B.size(d)
+    d = B.report_rates(d)
+    d = B.asks(d)
+    d = B.place(d)
+    d = B.route(d, only="stale", retry_failed="changed", failed="keep", effort="normal",
+                hand="any", ug=["yellow"])
+    d = B.hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+    d = B.tier(d, "minimize", allow=["yellow"])
+    d = B.judge(d)
+    d = B.cover_robots(d, "logistic")
+    d = B.cover_power(d, pole="any")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
+
+def run_template(d):
+    """``template_build`` in the game folder ``d``. -> BuildRun"""
+    return buildrun.call(template_build, d, echo=lambda _l: None, resume=False)
+
+
 #: the plot each chapter names (200x200 where it says "any")
 SIZES = {"gears": "16x16", "smelting": "26x26", "shared-belt": "26x23", "smelter-array": "33x50",
          "beltless": "13x7", "red": "30x30", "sized": "42x32", "mall": "34x44",
@@ -54,10 +65,10 @@ LAID_OUT = {"layout": None, "territory": None, "shape": "Mod"}
 #: is the second build's
 STEPS = {"shape": "# -- step 2"}
 #: 43-mines (chapter 3): the examples that build on the terrain fixture `patch.terrain.json` with
-#: its own script `patch.build.fkb` (the template's steps through `place`): their plot on it. They
+#: its own script `patch.build.py` (the template's steps through `place`): their plot on it. They
 #: are judged by the size, place and check lines the chapter quotes, not by a summary line
-TERRAIN = {"ore-patch": "origin 0,0 rot 0 size 60x40",
-           "mixed-patch": "origin 0,40 rot 0 size 60x40"}
+TERRAIN = {"ore-patch": "origin 0,0 rot 0 box 0,0 59,39",
+           "mixed-patch": "origin 0,40 rot 0 box 0,0 59,39"}
 #: the fk wrapper's own commands (agent/fk.py) besides fkcore's subcommands
 WRAPPER = {"build", "look", "wait", "stage", "lab", "alone", "sim", "map", "capture", "catalog",
            "route", "place", "report", "compile", "lua", "stats", "script"}
@@ -93,11 +104,15 @@ def paper_build(name):
             shutil.copytree(p, os.path.join(d, f))
         else:
             shutil.copy(p, d)
-    script, terrain, plot = SCRIPT, "none", f"origin 0,0 rot 0 size {SIZES.get(name, '200x200')}"
+    terrain, plot = "none", f"origin 0,0 rot 0 box {plot_box(SIZES.get(name, '200x200'))}"
     if name in TERRAIN:
-        script, terrain, plot = read(EX, "patch.build.fkb"), "patch", TERRAIN[name]
-    with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(script)
+        terrain, plot = "patch", TERRAIN[name]
+
+    def build():
+        if name in TERRAIN:
+            return buildrun.run(os.path.join(d, "patch.build.py"), echo=lambda _l: None,
+                                resume=False)
+        return run_template(d)
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"surface nauvis\nterrain {terrain}\nplace {name} = {name} {plot}\n")
     if name in LAID_OUT:
@@ -106,24 +121,24 @@ def paper_build(name):
         src = os.path.join(d, name + ".fk")
         w, h = SIZES[name].split("x")
         layoutmod.layout_file(src, elaborate_file(src, CAT), CAT, module=LAID_OUT[name], write=True,
-                              plot=None if LAID_OUT[name] else (int(w), int(h)))
+                              plot=None if LAID_OUT[name] else (0, 0, int(w) - 1, int(h) - 1))
     if name in STEPS:
         src = os.path.join(d, name + ".fk")
         with open(src, encoding="utf-8") as fh:
             whole = fh.read()
         with open(src, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(whole[:whole.index(STEPS[name])])
-        scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+        build()
         with open(src, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(whole)
-    code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+    got = build()
     summary = ""
     path = os.path.join(d, "out", "report_checks.txt")
     if os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
             lines = fh.read().splitlines()
         summary = next((l for l in lines if l.startswith(f"{name}: ")), "")
-    return code, summary, [(c.code, c.where, c.msg) for _s, c in ctx.found], d
+    return got.code, summary, [(c.code, c.where, c.msg) for _s, c in got.found], d
 
 
 def squash(text):
@@ -156,7 +171,7 @@ class ExamplesBuildTest(unittest.TestCase):
 
     def test_the_patch_examples_build_on_their_terrain(self):
         """43-mines (chapter 3): ore-patch.fk and mixed-patch.fk build to `place` on
-        patch.terrain.json with patch.build.fkb, and the size, place and check lines the chapter
+        patch.terrain.json with patch.build.py, and the size, place and check lines the chapter
         quotes are the build's."""
         docs = squash(read(DOCS, "EXAMPLES.md"))
         for name in TERRAIN:
@@ -251,7 +266,7 @@ class TwoRoundsTest(unittest.TestCase):
         self.assertIn("  p1 = Plas2 @(0, 0)\n", text)
         with open(src, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text.replace("  p1 = Plas2 @(0, 0)\n", "  p1 = Plas2 @(0, 1)\n"))
-        code, _ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+        code = run_template(d).code
         self.assertEqual(code, 0)
         second = " ".join(self.quoted(read(d, "out", "route.txt"),
                                       ("red-chain: ",), docs, "round 2",
@@ -273,24 +288,22 @@ class TwoRoundsTest(unittest.TestCase):
         d = tempfile.mkdtemp(prefix="fkdocs-loop-")
         self.addCleanup(shutil.rmtree, d, True)
         path = stripped_mall(d)
-        with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(SCRIPT)
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("surface nauvis\nterrain none\nplace layout = layout origin 0,0 rot 0 size 34x44\n")
+            fh.write("surface nauvis\nterrain none\nplace layout = layout origin 0,0 rot 0 box 0,0 33,43\n")
         lines1, code = layoutmod.layout_file(path, elaborate_file(path, CAT), CAT, write=True,
-                                             plot=(34, 44))
+                                             plot=(0, 0, 33, 43))
         self.assertEqual(code, 0)
         self.assertIn("estimated belts", "\n".join(lines1))
-        code, _ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+        code = run_template(d).code
         self.assertEqual(code, 0)
         lines2, code = layoutmod.layout_file(path, elaborate_file(path, CAT), CAT, write=True,
-                                             plot=(34, 44), from_out=os.path.join(d, "out"))
+                                             plot=(0, 0, 33, 43), from_out=os.path.join(d, "out"))
         self.assertEqual(code, 0)
         got = " ".join(self.quoted("\n".join(lines2), ("layout layout:", "per net, real",
                                                        "real belts"), docs, "round 2"))
         self.assertIn("0 placed now", got)                  # round 2 moves nothing
         self.assertIn("every net reaches its consumers", got)
-        code, _ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+        code = run_template(d).code
         self.assertEqual(code, 0)
         route2 = self.quoted(read(d, "out", "route.txt"), ("layout: ",), docs, "build 2",
                              has=(" routed, ",))

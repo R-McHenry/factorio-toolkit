@@ -139,7 +139,7 @@ class HeatingTowerTest(unittest.TestCase):
 
 class BeltReaderTest(unittest.TestCase):
     def test_a_both_lanes_net_is_read(self):
-        lay = fkp.Layout("factory", "t", size=(4, 4))
+        lay = fkp.Layout("factory", "t", box=(0, 0, 3, 3))
         for i in range(3):
             lay.put(f"~g/s/b{i}", "transport-belt", 0, i, 0, {"net": "g/s|g/s"})
         cat = Catalog.load()

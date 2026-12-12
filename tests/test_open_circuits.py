@@ -367,7 +367,7 @@ class DriftTest(unittest.TestCase):
                          {"control_behavior": {"read_items_mode": 0, "read_robot_stats": True}})
 
 
-WARN = """module Warn<lo, label, icon=iron-plate> size 6x2 {
+WARN = """module Warn<lo, label, icon=iron-plate> box (0,0) (5,1) {
   spk  = Alarm                                                   @(0, 0)
   note = Display<bp.text=$label,
                  cb.parameters=[{condition: "$icon<$lo", icon: $icon, text: "$label"}]> @(3, 0)
@@ -408,7 +408,7 @@ class ModuleParamsTest(unittest.TestCase):
         with self.assertRaises(lang.FkSyntaxError):
             lang.parse("a = Alarm<bp.text=$label> @(0, 0)\n", "t.fk")
         with self.assertRaises(lang.FkSyntaxError):
-            lang.parse("module M<x> size 2x2 {\n  a = Alarm<bp.text=$y> @(0, 0)\n}\n", "t.fk")
+            lang.parse("module M<x> box (0,0) (1,1) {\n  a = Alarm<bp.text=$y> @(0, 0)\n}\n", "t.fk")
 
 
 if __name__ == "__main__":

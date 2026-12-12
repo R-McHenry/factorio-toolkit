@@ -10,7 +10,7 @@ from fkcore.elaborate import elaborate
 CAT = Catalog.load()
 
 RIB = """
-module GearRib size 12x8 {
+module GearRib box (0,0) (11,7) {
   port iron : in iron-plate @w
   port gear : out iron-gear-wheel @e
   g = AsmRow<n=1, recipe=iron-gear-wheel> @(1, 1)
@@ -25,7 +25,7 @@ net out: rib.gear -> box
 """
 
 DESIGN = """
-module GearRib size 16x10 {
+module GearRib box (0,0) (15,9) {
   port iron : in iron-plate @w
   port gear : out iron-gear-wheel @e
   g = AsmRow<n=1, recipe=iron-gear-wheel> @(2, 1)
@@ -183,7 +183,7 @@ class SealTest(unittest.TestCase):
     def test_a_port_whose_inside_tile_is_taken_is_a_port_line(self):
         # the port pinned where the row's assembler stands against the west edge: 2.0.48's port
         # is an edge, so the tile its route needs is the one just inside it
-        tight = DESIGN.replace("size 16x10", "size 12x8").replace("@(2, 1)", "@(0, 1)") \
+        tight = DESIGN.replace("box (0,0) (15,9)", "box (0,0) (11,7)").replace("@(2, 1)", "@(0, 1)") \
                        .replace("iron-plate @w", "iron-plate @(0, 4, w)")
         _flat, r = routed(tight)
         lines = " ".join(ln for ln in r.lines if ln.startswith("port"))
@@ -194,14 +194,14 @@ class SealTest(unittest.TestCase):
 # 2.0.40: a sealed Outer holds a sealed rib; Outer's own net `through` runs from its west port to a
 # chest east of the rib, so the short way is straight across the rib's frame.
 NESTED = """
-module GearRib size 16x10 {
+module GearRib box (0,0) (15,9) {
   port iron : in iron-plate @w
   port gear : out iron-gear-wheel @e
   g = AsmRow<n=1, recipe=iron-gear-wheel> @(2, 1)
   net fe: iron -> g
   net g: g -> gear
 }
-module Outer size 60x30 {
+module Outer box (0,0) (59,29) {
   port iron : in iron-plate @w
   port gear : out iron-gear-wheel @e
   rib = GearRib @(20, 10)
@@ -235,7 +235,7 @@ class FixesTest(unittest.TestCase):
 
     def test_size_alone_seals_a_module(self):
         text = """
-module Plot size 20x10 {
+module Plot box (0,0) (19,9) {
   c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
   a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(16, 1)
@@ -257,7 +257,7 @@ p = Plot @(10, 10)
         self.assertEqual(flat_of(PLAIN).sealed, set())
 
     def test_contents_past_the_declared_size_is_a_frame_line(self):
-        short = DESIGN.replace("size 16x10", "size 16x6")
+        short = DESIGN.replace("box (0,0) (15,9)", "box (0,0) (15,5)")
         _flat, r = routed(short)
         lines = [ln for ln in r.lines if ln.startswith("FRAME")]
         self.assertTrue(lines)

@@ -33,18 +33,18 @@ RUN = os.path.join(ROOT, "out", "rehearsal-plan-run")
 REPORT = {}
 
 #: the boot makers beside the kit, inside its roboport's logistic area and clear of the plant's
-#: pole line (world tiles: map + 1000)
+#: pole line (world.fk's cells are the map's)
 BOOT = """
 import BootMaker, BootLabs from "boot-makers.fk"
-gears = BootMaker<recipe=iron-gear-wheel, ins=iron-plate, out=iron-gear-wheel, cap=40> @(983, 1012)
-cable = BootMaker<recipe=copper-cable, ins=copper-plate, out=copper-cable, cap=80> @(989, 1012)
-circ  = BootMaker<recipe=electronic-circuit, ins="iron-plate,copper-cable", out=electronic-circuit, cap=40> @(995, 1012)
-labs  = BootLabs @(983, 1021)
+gears = BootMaker<recipe=iron-gear-wheel, ins=iron-plate, out=iron-gear-wheel, cap=40> @(-17, 12)
+cable = BootMaker<recipe=copper-cable, ins=copper-plate, out=copper-cable, cap=80> @(-11, 12)
+circ  = BootMaker<recipe=electronic-circuit, ins="iron-plate,copper-cable", out=electronic-circuit, cap=40> @(-5, 12)
+labs  = BootLabs @(-17, 21)
 """
 
 PLAN = """from start
 speed 1000
-paste ../world.fkp @-1000,-1000 as world
+paste ../world.fkp @0,0 as world
 [ when made:iron-gear-wheel>=10, save gears10 ]
 end +8m
 """

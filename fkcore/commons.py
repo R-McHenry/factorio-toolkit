@@ -122,7 +122,7 @@ def set_plot(game, area):
     if not PLOT_LINE.search(text):
         return None
     x0, y0, x1, y1 = area
-    line = f"world = World @({x0}, {y0}) size {x1 - x0}x{y1 - y0}"
+    line = f"world = World @({x0}, {y0}) box (0,0) ({x1 - x0 - 1},{y1 - y0 - 1})"
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(PLOT_LINE.sub(line, text, count=1))
     return line

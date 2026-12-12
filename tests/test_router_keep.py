@@ -17,33 +17,47 @@ import tempfile
 import unittest
 
 from fkcore import fkp
-from fkcore import fkb as fkbmod, script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
+from tests import plot_box
 
 CAT = Catalog.load()
 
-SCRIPT = ("unread hand=fast-inserter pole=medium-electric-pole\n"
-          "read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
-          "route --only stale{route} --ug yellow\nfloorplan\n{cover}report_checks\nwrite_layout\n")
+
+def script(route=None, cover=None):
+    """The build: ``route``, the route step's options beside ``only="stale"``; ``cover``, a
+    function of the draft run after the floorplan."""
+    def steps_(game, fresh=False):
+        d = B.read_surface(game, "nauvis", cat=CAT, fresh=fresh,
+                           unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+        d = B.read_terrain(d, "none")
+        d = B.elaborate(d, sized=False)
+        d = B.place(d)
+        d = B.route(d, only="stale", ug="yellow", **(route or {}))
+        d = B.floorplan(d)
+        if cover is not None:
+            d = cover(d)
+        d = B.checks(d)
+        return B.write_layout(d)
+    return steps_
 
 
 class _Game(unittest.TestCase):
     """A game folder in a temp dir: one plot, a build script, one source file ``t.fk``."""
     plot = "60x24"
-    route_opts = ""
-    cover = ""
+    route_opts = {}
+    cover = None
 
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fkkeep-")
         self.addCleanup(shutil.rmtree, self.dir, True)
-        self.write("nauvis.surface", f"surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size "
-                                     f"{self.plot}\n")
+        self.write("nauvis.surface", f"surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box "
+                                     f"{plot_box(self.plot)}\n")
         self.script()
 
     def script(self, route_opts=None):
         opts = self.route_opts if route_opts is None else route_opts
-        self.write("nauvis.build.fkb", SCRIPT.format(route=f" {opts}" if opts else "",
-                                                     cover=self.cover))
+        self.steps = script(opts, self.cover)
 
     def write(self, name, text):
         with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -53,15 +67,14 @@ class _Game(unittest.TestCase):
         with open(os.path.join(self.dir, name), encoding="utf-8") as fh:
             return fh.read()
 
-    def build(self, src=None, fresh=False, extra=None):
+    def build(self, src=None, fresh=False):
         if src is not None:
             self.write("t.fk", src)
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, fresh=fresh, extra=extra, resume=False)
-        if code != 0:
-            last = ctx.log[-1].split()[1] if ctx.log else ""
+        ctx = buildrun.call(self.steps, self.dir, fresh, echo=lambda _l: None, resume=False)
+        if ctx.code != 0:
+            last = ctx.log[-1].split()[1].split("(")[0] if ctx.log else ""
             path = os.path.join(self.dir, "out", f"{last}.txt")
-            self.fail(f"build exit {code}: {ctx.log[-1:]}\n"
+            self.fail(f"build exit {ctx.code}: {ctx.log[-1:]} {ctx.error or ''}\n"
                       + (self.read(path) if os.path.exists(path) else ""))
         return ctx
 
@@ -81,7 +94,7 @@ class _Game(unittest.TestCase):
 #: seedoil.fk's annex, cut down: its fluid comes in through a port on the west edge, from a pipe
 #: outside (crude_d: op2 -> ann.crude)
 ANNEX = """
-module Annex size 12x12 {{
+module Annex box (0,0) (11,11) {{
   port crude : in petroleum-gas @(0, {at}, w)
   pl  = ChemPlant<recipe=plastic-bar> @(6, 5){more}
   cq  = Chest<requester, item=coal, request=20> @(2, 1)
@@ -129,7 +142,7 @@ class MovedPortTest(_Game):
 
 #: the same with a belt: plates in through a port on the west edge
 GEARS = """
-module Gears size 12x10 {{
+module Gears box (0,0) (11,9) {{
   port fe : in iron-plate @(0, {at}, w)
   g   = Assembler<recipe=iron-gear-wheel> @(6, 4){more}
   out = Chest<storage> @(10, 1)
@@ -146,7 +159,7 @@ GMORE = "\n  box = Chest<storage> @(1, 2)"
 # -- R1: a rename keeps its routes; a same-port swap keeps its outside nets --------------------------
 #: two sealed gear modules fed from one belt, and their gears out to one chest
 TWO = """
-module Gears size 12x10 {
+module Gears box (0,0) (11,9) {
   port fe : in iron-plate @(0, 4, w)
   port g  : out iron-gear-wheel @(11, 4, e)
   m = Assembler<recipe=iron-gear-wheel> @(6, 4)
@@ -155,7 +168,7 @@ module Gears size 12x10 {
   net b: m -> g
   net c: m -> box
 }
-module Gears2 size 12x10 {
+module Gears2 box (0,0) (11,9) {
   port fe : in iron-plate @(0, 4, w)
   port g  : out iron-gear-wheel @(11, 4, e)
   m = Assembler<recipe=iron-gear-wheel> @(6, 4)
@@ -234,14 +247,14 @@ def nets_of(lay):
 
 # -- R4: route --keep standing ------------------------------------------------------------------------
 #: Gears with its ports on other tiles (a swap that moves them: not R1's same-port case)
-MOVED = TWO.replace("module Gears2 size 12x10 {\n  port fe : in iron-plate @(0, 4, w)\n"
+MOVED = TWO.replace("module Gears2 box (0,0) (11,9) {\n  port fe : in iron-plate @(0, 4, w)\n"
                     "  port g  : out iron-gear-wheel @(11, 4, e)",
-                    "module Gears2 size 12x10 {\n  port fe : in iron-plate @(0, 7, w)\n"
+                    "module Gears2 box (0,0) (11,9) {\n  port fe : in iron-plate @(0, 7, w)\n"
                     "  port g  : out iron-gear-wheel @(11, 7, e)")
 
 
 class KeepStandingTest(_Game):
-    route_opts = "--keep standing"
+    route_opts = {"keep": "standing"}
 
     def test_a_stale_fluid_net_is_held_and_fails(self):
         moved = ANNEX.format(at=9, more=MORE)
@@ -251,12 +264,12 @@ class KeepStandingTest(_Game):
         self.build(moved)
         txt = self.route_txt()
         self.assertIn("standing  crude_d: was its connection ann/crude moved", txt)
-        self.assertIn("FAILED    crude_d: held (route --keep standing)", txt)
+        self.assertIn("FAILED    crude_d: held (route(keep=\"standing\"))", txt)
         self.assertNotIn("routed    crude_d", txt)
         self.assertEqual(self.carriers("crude_d"), before)
         self.assertIn("no-route t net crude_d", self.read("out/report_checks.txt"))
         # --again (fk build --reroute) lays it anew
-        self.script("--keep standing --again crude_d")
+        self.script({"keep": "standing", "again": ["crude_d"]})
         self.build()
         self.assertIn("routed    crude_d", self.route_txt())
         self.assertNotIn("no-route", self.read("out/report_checks.txt"))
@@ -275,23 +288,24 @@ class KeepStandingTest(_Game):
         after = nets_of(self.layout())
         self.assertTrue(set(after["fe"]) & set(before["fe"]))
         # g's only driver moved: nothing of its route joins a driver now, so it stands and fails
-        self.assertIn("FAILED    g: held (route --keep standing)", txt)
+        self.assertIn("FAILED    g: held (route(keep=\"standing\"))", txt)
         self.assertEqual(after["g"], before["g"])
         checks = self.read("out/report_checks.txt")
         self.assertNotIn("no-route t net fe", checks)
         self.assertIn("no-route t net g", checks)
 
     def test_without_it_the_same_build_lays_them_again(self):
-        self.script("")
+        self.script({})
         self.build(MOVED.replace("NAME", "mo").replace("KIND", "Gears"))
         self.build(MOVED.replace("NAME", "mo").replace("KIND", "Gears2"))
         self.assertIn("stale     fe: routed again: mo changed kind", self.route_txt())
 
     def test_a_bad_word_is_refused(self):
-        self.script("--keep everything")
+        self.script({"keep": "everything"})
         self.write("t.fk", two())
-        with self.assertRaises(fkbmod.FkbError):
-            scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+        got = buildrun.call(self.steps, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 2, got.lines())
+        self.assertIn("route(keep=...)", got.error)
 
 
 

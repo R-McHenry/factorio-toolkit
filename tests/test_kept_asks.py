@@ -7,7 +7,7 @@ import unittest
 from types import SimpleNamespace
 
 from fkcore import design, fkp
-from fkcore import routestep, script as scriptmod
+from fkcore import buildrun, routestep
 from tests.test_unit_hosts import CABLE, CAT, RIDE
 
 # the host fe_ (iron into a gear maker) carries cu_ (copper into a cable maker) on its free
@@ -50,7 +50,7 @@ class KeptAskTest(unittest.TestCase):
         r, rose = self.kept(2.5, 5.0)
         self.assertEqual(rose, {"a": (2.5, 5.0)})
         self.assertEqual(r.lines[1], "kept      a: kept as laid; its ask rose from 2.50 to "
-                         "5.00/s (fk build --reroute a lays it again)")
+                         "5.00/s (route(d, again=['a']) lays it again)")
         self.assertEqual(r.lines[0], "routed    b: 1 -> 1, 3 belts")
         for was, now in ((5.0, 5.0), (5.0, 2.5), (None, 5.0)):  # same, lower, never recorded
             r, rose = self.kept(was, now)
@@ -58,7 +58,7 @@ class KeptAskTest(unittest.TestCase):
             self.assertEqual(r.lines[1], "kept      a: its carriers are already laid (pinned)")
 
     def test_a_kept_file_keeps_the_ask_it_was_laid_for(self):
-        lay = fkp.Layout("factory", "f", size=(4, 4))
+        lay = fkp.Layout("factory", "f", box=(0, 0, 3, 3))
         belt = lay.put("~a/b0", "transport-belt", 0, 0, 0)
         design.write_net(self.out, "f", "a", "routed", [belt], stamp=True, asked=2.5)
 
@@ -89,16 +89,16 @@ class AskRoseBuildTest(unittest.TestCase):
                             "redgreen")
         self.dir = tempfile.mkdtemp(prefix="fks2-")
         self.addCleanup(shutil.rmtree, self.dir, True)
-        for name in ("nauvis.surface", "nauvis.build.fkb"):
+        for name in ("nauvis.surface", "nauvis.build.py"):
             shutil.copy(os.path.join(game, name), self.dir)
-        self.script = os.path.join(self.dir, "nauvis.build.fkb")
+        self.script = os.path.join(self.dir, "nauvis.build.py")
 
     def build(self, rate):
         with open(os.path.join(self.dir, "main.fk"), "w", encoding="utf-8") as fh:
             fh.write("q = Chest<requester, item=iron-plate, rate=20/s> @(0, 5)\n"
                      f"b = Chest<provider, rate={rate}/s> @(20, 5)\n"
                      "net fe: q -> b\n")
-        scriptmod.run_fkb(self.script, cat=CAT, echo=lambda _line: None, to="route", resume=False)
+        buildrun.run(self.script, echo=lambda _line: None, until="route", resume=False)
         with open(os.path.join(self.dir, "out", "route.txt"), encoding="utf-8") as fh:
             return fh.read()
 

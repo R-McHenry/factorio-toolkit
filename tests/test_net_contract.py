@@ -24,11 +24,43 @@ import unittest
 from unittest import mock
 
 from fkcore import centres, design, fkp, route
-from fkcore import routestep, script as scriptmod
+from fkcore import build as fb, buildrun, routestep
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
 GAME = os.path.join(os.path.dirname(__file__), "..", "games", "redgreen")
+
+
+def redgreen_build(game, fresh=False, skip=()):
+    """games/redgreen's build (its nauvis.build.py); ``skip``: the route step's nets left to the
+    player."""
+    d = fb.read_surface(game, "nauvis", fresh=fresh, cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.stop_on(d, "invariant")
+    d = fb.read_terrain(d, "none")
+    d = fb.run_models(d)
+    d = fb.elaborate(d)
+    d = fb.size(d)
+    d = fb.report_rates(d)
+    d = fb.place(d)
+    d = fb.route(d, only="stale", retry_failed="changed", failed="keep", effort="normal",
+                 group_budget=10, hand="any", ug="yellow", skip=skip)
+    d = fb.hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+    d = fb.tier(d, "minimize", allow=["yellow"])
+    d = fb.cover_power(d, pole="medium-electric-pole")
+    d = fb.cover_robots(d, "logistic")
+    d = fb.floorplan(d)
+    d = fb.checks(d)
+    d = fb.report_bom(d)
+    d = fb.write_layout(d)
+    fb.report_rates(d, later=True)
+    return d
+
+
+def run_build(root, to=None, fresh=False, skip=()):
+    """``redgreen_build`` on ``root`` under a run, ending once the step ``to`` returned."""
+    return buildrun.call(redgreen_build, root, fresh, skip, echo=lambda _line: None,
+                         resume=False, until=to)
 
 
 class _Game(unittest.TestCase):
@@ -36,16 +68,15 @@ class _Game(unittest.TestCase):
 
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fkcontract-")
-        for name in ("main.fk", "nauvis.surface", "nauvis.build.fkb"):
+        for name in ("main.fk", "nauvis.surface"):
             shutil.copy(os.path.join(GAME, name), self.dir)
-        self.script = os.path.join(self.dir, "nauvis.build.fkb")
         self.out = os.path.join(self.dir, "out")
 
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def build(self, **kw):
-        return scriptmod.run_fkb(self.script, cat=CAT, echo=lambda _line: None, resume=False, **kw)
+        return run_build(self.dir, **kw)
 
     def read(self, name):
         with open(os.path.join(self.dir, name), encoding="utf-8") as fh:
@@ -139,15 +170,16 @@ class _Planted(unittest.TestCase):
     ends) under the status the class names, and one build to ``report_checks``. Built once per
     class: the tests read what that build said."""
     status = None
+    #: the nets the build's route step leaves to the player (``route(skip=...)``)
+    skip = ()
 
     @classmethod
     def setUpClass(cls):
         cls.dir = tempfile.mkdtemp(prefix="fkcontract-")
-        for name in ("main.fk", "nauvis.surface", "nauvis.build.fkb"):
+        for name in ("main.fk", "nauvis.surface"):
             shutil.copy(os.path.join(GAME, name), cls.dir)
-        cls.script = os.path.join(cls.dir, "nauvis.build.fkb")
         cls.out = os.path.join(cls.dir, "out")
-        scriptmod.run_fkb(cls.script, cat=CAT, echo=lambda _l: None, to="route", resume=False)
+        run_build(cls.dir, to="route")
         gear = design.read_all(cls.out, "main")["gear"]
         belts = [e for e in gear["ents"] if e.name == "transport-belt"]
         gone = belts[len(belts) // 2].key
@@ -173,7 +205,7 @@ class _Planted(unittest.TestCase):
 
     @classmethod
     def rebuild(cls):
-        scriptmod.run_fkb(cls.script, cat=CAT, echo=lambda _l: None, to="report_checks", resume=False)
+        run_build(cls.dir, to="report_checks", skip=cls.skip)
 
     def assert_route_step_reports(self):
         """The route step counts gear as failed: its route.txt line and its net file say so."""
@@ -293,10 +325,7 @@ class PlantedManualTest(_Planted):
     @classmethod
     def plant(cls):
         super().plant()
-        with open(cls.script, encoding="utf-8") as fh:
-            s = fh.read()
-        with open(cls.script, "w", encoding="utf-8") as fh:
-            fh.write(s.replace("--hand any", "--hand any --skip gear"))
+        cls.skip = ("gear",)
 
     def test_the_route_step_leaves_a_manual_net_to_you(self):
         self.assertIn("manual    gear: the build script leaves it to you", self.route_txt)
@@ -332,13 +361,10 @@ class PlantedManualWholeTest(_Planted):
         gear = design.read_all(cls.out, "main")["gear"]
         cls.planted = list(gear["ents"])
         design.write_net(cls.out, "main", "gear", "manual", cls.planted)
-        with open(cls.script, encoding="utf-8") as fh:
-            s = fh.read()
-        with open(cls.script, "w", encoding="utf-8") as fh:
-            fh.write(s.replace("--hand any", "--hand any --skip gear"))
+        cls.skip = ("gear",)
 
     def test_a_whole_manual_route_stands_and_counts(self):
-        self.assertIn("manual    gear: the build script leaves it to you (route --skip); your "
+        self.assertIn("manual    gear: the build script leaves it to you (route(skip=...)); your "
                       "carriers stand and join its connections", self.route_txt)
         self.assertRegex(self.route_txt, r"main: \d+ routed, \d+ kept .*, 0 failed")
         self.assertIn("main: 12 nets: 12 connected", self.checks_txt)
@@ -750,7 +776,7 @@ net top {words}: s -> t
 
 # tests/test_route_units.py's thin sealed module: its belt down its own 1x10 frame, a world net beside
 EDGE = """
-module Edge size 1x10 {
+module Edge box (0,0) (0,9) {
   c = Chest<requester, item=iron-plate, rate=1> @(0, 0)
   b = Chest<provider> @(0, 9)
   net e: c -> b

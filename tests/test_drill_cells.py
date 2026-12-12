@@ -13,7 +13,7 @@ from fkcore.elaborate import elaborate_file
 CAT = Catalog.load()
 
 CELL = """
-module DrillCell<resource=iron-ore> size 3x4 {
+module DrillCell<resource=iron-ore> box (0,0) (2,3) {
   port ore_in  : in  $resource @(0, 3, w)
   port ore_out : out $resource @(2, 3, e)
   stack ore_in -> ore_out
@@ -22,7 +22,7 @@ module DrillCell<resource=iron-ore> size 3x4 {
 }
 """
 TWO_ROWS = """
-module DrillTwo<resource=iron-ore> size 3x7 {
+module DrillTwo<resource=iron-ore> box (0,0) (2,6) {
   port ore_in  : in  $resource @(0, 3, w)
   port ore_out : out $resource @(2, 3, e)
   stack ore_in -> ore_out
@@ -110,7 +110,7 @@ class DropsTest(unittest.TestCase):
                      '"recipe": "iron-gear-wheel"}, {"name": "inserter", "x": 4.5, "y": 1.5, '
                      '"direction": 12}], "names": {"a": 1}}')
         flat, _lay, r = self.build("""
-module GearCellW size 7x3 {
+module GearCellW box (0,0) (6,2) {
   port in_in   : in  iron-plate @(0, 2, s)
   port in_out  : out iron-plate @(0, 0, n)
   port out_in  : in  iron-gear-wheel @(6, 0, n)

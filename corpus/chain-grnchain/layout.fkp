@@ -1,5 +1,5 @@
 fkp 2 factory grnchain
-size 98x48
+box 0,0 97,47
 inst grnchain GrnChain origin 4,4 rot 0 sig fc5ab3c36f
 inst grnchain/cu/0 FurnB ore=copper-ore plate=copper-plate origin 34,36 rot 0 sig 1e38fef269
 inst grnchain/cu/0/b Beacon origin 34,36 rot 0 sig 0ba690cc2a

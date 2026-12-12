@@ -5,7 +5,8 @@ every ``.fkp`` byte for byte and the verdict line are the ones in ``tests/golden
 The whole set is ``python tools/steps_golden.py check``; here a sample chosen to fit ~10 s: the
 smallest example, sealed modules with a compile store, a bus, a fluid design, a terrain build,
 two bench jobs, and ``games/nauvis`` (three plots, committed layouts, a pole bridge).
-``FK_GOLDEN=all`` runs every case.
+``FK_GOLDEN=all`` runs every case. Each build is the case's Python build script
+(``fkcore.buildrun.run``).
 
 The golden file holds this tree's routes: a change that moves a belt on purpose takes it again
 (``python tools/steps_golden.py snapshot tests/golden/steps.json``)."""
@@ -46,23 +47,40 @@ class StepsGoldenTest(unittest.TestCase):
         got = golden.snapshot(names, jobs=4, quiet=True)
         self.assertEqual(golden.differences({c: want[c] for c in names}, got), [])
 
-    def test_the_script_paths_write_what_fk_build_writes(self):
-        """SPEC B5: the ``.fkb`` read into calls on a Build (``fkcore.script.run_fkb``) and
-        the Python script written from it (``script.to_python``) write the same layouts, and
-        the same reports but for what names a step's place in its script."""
-        names = ["example:gears", "example:compact", "example:ore-patch", "bench:sealed_module",
-                 "game:nauvis"]
-        self.assertEqual(golden.paths(names, jobs=4), [])
-
     def test_the_golden_file_has_every_case(self):
         want = golden._load(golden.GOLDEN)
         self.assertEqual(sorted(want), sorted(build_cases.cases()))
         self.assertFalse([c for c, r in want.items() if "error" in r])
 
     def test_the_examples_recipe_is_the_docs_test_s(self):
+        """The cases' build script calls the steps tests/test_examples_docs.template_build calls,
+        with the same options (the game folder, ``cat`` and ``fresh`` aside)."""
+        import inspect
         from tests import test_examples_docs as docs
-        for name in ("SCRIPT", "SIZES", "LAID_OUT", "STEPS", "TERRAIN"):
+        self.assertEqual(_recipe(build_cases.SCRIPT, "build"),
+                         _recipe(inspect.getsource(docs.template_build), "template_build"))
+        for name in ("SIZES", "LAID_OUT", "STEPS", "TERRAIN"):
             self.assertEqual(getattr(build_cases, name), getattr(docs, name), name)
+
+
+def _recipe(source, fname):
+    """[(step, positional options, keyword options)] of the step calls in function ``fname``
+    of ``source``, in order: the first positional (the game folder or the draft), ``cat`` and
+    ``fresh`` left out."""
+    import ast
+    import textwrap
+    tree = ast.parse(textwrap.dedent(source))
+    fn = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == fname)
+    out = []
+    for stmt in fn.body:
+        for node in ast.walk(stmt):
+            if isinstance(node, ast.Call):
+                f = node.func
+                name = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", None)
+                out.append((name, [ast.literal_eval(a) for a in node.args[1:]],
+                            {k.arg: ast.literal_eval(k.value) for k in node.keywords
+                             if k.arg not in ("cat", "fresh")}))
+    return out
 
 
 if __name__ == "__main__":

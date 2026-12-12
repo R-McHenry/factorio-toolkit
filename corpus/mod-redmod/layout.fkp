@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 78x60
+box 0,0 77,59
 inst redmod RedMod origin 4,4 rot 0 sig f494de2862
 inst redmod/cu2/0 FurnB ore=copper-ore plate=copper-plate origin 34,35 rot 0 sig 6f3c73b127
 inst redmod/cu2/0/b Beacon origin 34,35 rot 0 sig 04425194f5

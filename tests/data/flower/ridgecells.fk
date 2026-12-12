@@ -6,7 +6,7 @@ kind AsmP = Machine<entity=assembling-machine-3>
 
 # Purple science: electric furnace | productivity module on the far belt, rails | rails on the near
 # belt, packs back down the east belt. 0.62 packs/s a machine (prod2, 6 beacons): 5 rails/s.
-module PurpB size 11x3 {
+module PurpB box (0,0) (10,2) {
   port f_in  : in  electric-furnace | productivity-module @(3, 2, s)
   port f_out : out electric-furnace | productivity-module @(3, 0, n)
   port r_in  : in  rail | rail @(4, 2, s)
@@ -26,7 +26,7 @@ module PurpB size 11x3 {
 # Electric furnaces: steel | bricks on the near belt, red circuits | modules on the far belt (the
 # modules pass on). A plain assembler 3 (the recipe refuses productivity): 0.70 furnaces/s with
 # 6 beacons.
-module EFB size 11x3 {
+module EFB box (0,0) (10,2) {
   port r_in  : in  advanced-circuit | productivity-module @(3, 2, s)
   port r_out : out advanced-circuit | productivity-module @(3, 0, n)
   port sb_in : in  steel-plate | stone-brick @(4, 2, s)
@@ -46,7 +46,7 @@ module EFB size 11x3 {
 }
 
 # Iron sticks: iron plates up the west belt, sticks back down the east one.
-module StickB size 10x3 {
+module StickB box (0,0) (9,2) {
   port i_in  : in  iron-plate @(3, 2, s)
   port i_out : out iron-plate @(3, 0, n)
   port s_in  : in  iron-stick @(9, 0, n)
@@ -60,7 +60,7 @@ module StickB size 10x3 {
 
 # Columns: a stack with its end beacons and east caps. Cells grow north from the south edge.
 # Purple column: 9 cells.
-module PurpCol size 16x33 {
+module PurpCol box (0,0) (15,32) {
   port f_in : in  electric-furnace | productivity-module @(3, 32, s)
   port r_in : in  rail | rail @(4, 32, s)
   port p_out: out production-science-pack @(10, 32, s)
@@ -86,7 +86,7 @@ module PurpCol size 16x33 {
 }
 
 # Electric furnace column: 5 cells; the modules come out at the far end.
-module EFCol size 16x21 {
+module EFCol box (0,0) (15,20) {
   port r_in  : in  advanced-circuit | productivity-module @(3, 20, s)
   port sb_in : in  steel-plate | stone-brick @(4, 20, s)
   port e_out : out electric-furnace @(10, 20, s)
@@ -114,7 +114,7 @@ module EFCol size 16x21 {
 # One rail machine laid by hand: six beacons round it, none nearer than the two tiles a belt and
 # its hand need, so the machine sees all six (a stack cell with two belts on one side sees three).
 # Stone | steel up the west side, sticks up the east side, rails out at the south. ~17 rails/s.
-module RailF size 17x17 {
+module RailF box (0,0) (16,16) {
   port ss_in : in  stone | steel-plate @(5, 16, s)
   port ss_out: out stone | steel-plate @(5, 0, n)
   port r_out : out rail @(8, 16, s)
@@ -134,7 +134,7 @@ module RailF size 17x17 {
 }
 
 # One stick machine with its six beacons.
-module StickU size 15x9 {
+module StickU box (0,0) (14,8) {
   port i_in  : in  iron-plate @(3, 8, s)
   port s_out : out iron-stick @(9, 8, s)
   c = Stack<cell=StickB, n=1> @(0, 3)
@@ -148,7 +148,7 @@ module StickU size 15x9 {
 }
 
 # spring.fk's brick with 2 more cells a column: 24 furnaces, ~45 plates/s on two lanes of ~22.5, the most a lane carries; 45 ore/s in, one express belt.
-module Spring24<plate=iron-plate, ore=iron-ore> size 27x50 {
+module Spring24<plate=iron-plate, ore=iron-ore> box (0,0) (26,49) {
   port ore : in  $ore | $ore @(6, 49, s)
   port pa  : out $plate @(10, 49, s)
   port pb  : out $plate @(20, 49, s)
@@ -178,7 +178,7 @@ module Spring24<plate=iron-plate, ore=iron-ore> size 27x50 {
 }
 
 # spring.fk's brick with 4 more cells a column: 28 furnaces, for a steel spring that takes a full belt of iron plates (45/s) and makes ~10 steel/s on two lanes.
-module Spring28<plate=iron-plate, ore=iron-ore> size 27x56 {
+module Spring28<plate=iron-plate, ore=iron-ore> box (0,0) (26,55) {
   port ore : in  $ore | $ore @(6, 55, s)
   port pa  : out $plate @(10, 55, s)
   port pb  : out $plate @(20, 55, s)

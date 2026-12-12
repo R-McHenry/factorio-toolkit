@@ -99,7 +99,8 @@ def parse_kinds(word, cat, need=1, flag="--pole"):
     (no ``out/avail.json``) no other kind is buildable, so ``any`` is one kind, as before 3.5.
     Raises ValueError on a name that is not an electric pole."""
     from . import avail
-    words = [w.strip() for w in str(word).split(",") if w.strip()]
+    words = ([w.strip() for w in str(word).split(",") if w.strip()] if isinstance(word, str)
+             else [str(w).strip() for w in word if str(w).strip()])
     if not words:
         raise ValueError(f"{flag}: name a pole kind ({POLE_WORDS}), or any")
     out = []
@@ -129,16 +130,15 @@ def kinds_text(names, order=()):
 
 
 # -- the world's grid (P1) ------------------------------------------------------------------------
-def point_to_frame(x, y, plot, size=None):
-    """A surface cell -> the factory frame's cell under it (the inverse of the plot's
-    placement, ``compose.plot_transform``); ``size`` is ignored, kept for old callers. A
-    fraction is an error (a game position comes in by ``cells.cell_of`` first)."""
-    from .compose import plot_transform
+def point_to_frame(x, y, plot):
+    """A surface cell -> the factory's cell under it (the inverse of the plot's placement,
+    ``plot.transform``). A fraction is an error (a game position comes in by ``cells.cell_of``
+    first)."""
     if x != int(x) or y != int(y):
         raise ValueError(f"point_to_frame: {x},{y} is not a cell (cells.cell_of takes a game "
                          "position to the cell under it)")
     x, y = int(x), int(y)
-    return tuple(plot_transform(plot).inverse().cell(x, y))
+    return tuple(plot.transform().inverse().cell(x, y))
 
 
 def _pole_to_frame(cat, name, gx, gy, plot):
@@ -153,20 +153,20 @@ def _pole_to_frame(cat, name, gx, gy, plot):
     return x0 - nx, y0 - ny
 
 
-def grid_roots(g, plot, size, cat, kinds):
+def grid_roots(g, plot, box, cat, kinds):
     """The grid's poles that matter to one plot, as :class:`Root` in its factory frame: the ones
-    within wire reach (of the longest allowed kind) or supply of the frame (``size``: (W, H)
-    cells from the origin, or the frame's box, its first and last cells).
+    within wire reach (of the longest allowed kind) or supply of the frame (``box``: its first
+    and last cells).
     Rory 11-11: the grid is the world's power, so the cover bridges to it rather than laying a
     grid of its own; ``trimpoles.py`` found that wire path by hand (FRICTION 11-11). A pole of a
     kind the catalog does not know is left out (its reach is unknown)."""
     if not g or not isinstance(g.get("poles"), list):
         return ()
     reach = max(cat.pole_reach(k) for k in kinds)
-    # 5.1: ``size`` is the frame poles are in reach of, (W, H) from the origin or an extent box;
-    # a surface cell comes into the factory frame by the plot's own (``point_to_frame``). The
-    # distance from the pole's centre to the frame's edge is doubled (SPEC G6)
-    x0, y0, x1, y1 = tuple(size) if len(size) == 4 else (0, 0, size[0] - 1, size[1] - 1)
+    # ``box`` is the frame poles are in reach of; a surface cell comes into the factory frame
+    # by the plot's own placement (``point_to_frame``). The distance from the pole's centre to
+    # the frame's edge is doubled (SPEC G6)
+    x0, y0, x1, y1 = tuple(box)
     out = []
     for i, row in enumerate(g["poles"]):
         if len(row) < 3:
@@ -557,7 +557,7 @@ def poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, 
     tmp = "fk-poles"
     while tmp in owners or tmp in layout.insts:
         tmp += "x"
-    sub = SimpleNamespace(name=layout.name, size=layout.size, insts={}, covers={}, entities=rows,
+    sub = SimpleNamespace(name=layout.name, box=layout.box, insts={}, covers={}, entities=rows,
                           node=layout.node)
     if units:
         laid, rep = cover.cover_power_units(sub, cat, list(units), pole=kinds[0], owner=tmp,

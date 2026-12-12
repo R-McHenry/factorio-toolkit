@@ -13,12 +13,12 @@ import unittest
 from unittest import mock
 
 from fkcore import centres, fkp, route
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
 
-MODS = """module M size 30x14 {
+MODS = """module M box (0,0) (29,13) {
   port fe_in : in iron-plate @(0, 5, w)
   ga = Assembler<recipe=iron-gear-wheel> @(5, 2)
   box = Chest<provider, limit=4> @(20, 2)
@@ -90,16 +90,24 @@ def _seal_checks_whole(flat, lay, cat):
     return out
 
 
+def steps_(game):
+    d = B.read_surface(game, "nauvis", cat=CAT,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d)
+    d = B.place(d)
+    d = B.route(d, only="stale", ug="yellow")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
+
 class PresearchTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fk54-")
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
-                                     "place t = t origin 0,0 rot 0 size 60x60\n")
-        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "place\nroute --only stale --ug yellow\nfloorplan\n"
-                                       "report_checks\nwrite_layout\n")
+                                     "place t = t origin 0,0 rot 0 box 0,0 59,59\n")
 
     def write(self, name, text):
         with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -110,10 +118,9 @@ class PresearchTest(unittest.TestCase):
             return fh.read()
 
     def build(self):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
-        return ctx
+        got = buildrun.call(steps_, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0, got.log)
+        return got.value
 
     def twice(self, first, second):
         """The rebuild after ``first`` with ``second``, on windowed graphs and on whole ones:

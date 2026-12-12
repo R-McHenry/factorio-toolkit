@@ -14,7 +14,7 @@ The step has three parts, and only the first and the last touch files:
 - ``write_design`` writes what the core returned: each net's record, the records to remove,
   the pressure record, the units record and the compile store's new entries.
 
-``route_step`` is the caller a ``Build`` runs: it parses the step's options (``Settings``),
+``route_step`` is the caller ``build.route`` runs: it takes the step's options (``Settings``),
 works each factory's ground (``Ground``: blocked tiles, keep-outs, footprints), reads the
 design, calls the core and writes. While the core runs it tells the caller each net as it
 lands (``on_net``), and the caller writes that net's record at once, so a build that stops
@@ -54,7 +54,7 @@ from dataclasses import dataclass, field
 from . import avail as availmod
 from . import cells
 from . import compiled as compiledmod
-from . import connect, design, expand, fkb, fkp, rekey, route
+from . import connect, design, expand, fkp, rekey, route
 from . import settingwords as wordsmod
 from . import steps as stepsmod
 from . import terrain as terrainmod
@@ -62,11 +62,12 @@ from .elaborate import LEVEL_NETS, Check
 from .steps import StepError, _classify, _invariant_checks
 
 __all__ = ["Settings", "Ground", "Design", "Inputs", "Routed", "read_design", "read_inputs",
-           "route_factory", "write_design", "route_step", "designer_step", "source_words", "route_name",
+           "route_factory", "write_design", "route_step", "route_try", "route_compile", "StepResult",
+           "designer_step", "source_words", "route_name",
            "net_ask", "ask_rose", "frame_blocked", "terrain_blocked", "frame_standing",
            "source_keep_out", "PATCH_ATTR"]
 
-#: the ``.fkp`` row attribute of a piece a script's patch set (``fkcore.script``): a row of
+#: the ``.fkp`` row attribute of a piece a script's patch set (``build.patch``): a row of
 #: the committed layout that carries it is a seed of its net (SPEC S7)
 PATCH_ATTR = "patch"
 
@@ -330,25 +331,27 @@ def _hold(out, factory, net):
     return f"{factory} net {net}: held: its {len(rec['ents'])} pieces stand as they are", None
 
 
-def designer_step(b, args, word):
-    o = fkb.opts(args, factory="")
-    words = o.get("_", [])
-    if not words:
+def designer_step(b, word, net, pieces=(), factory=""):
+    """The designer's ``seed``, ``unroute`` or ``hold`` (SPEC S4, S5) on ``net``, written to its
+    net file now (``build.seed`` and the rest). ``pieces``: a seed's carriers, as a net file
+    writes them (``"splitter 11,30 S"``). ``factory``: the one factory (default: every factory
+    whose netlist has the net). -> (report lines, findings)."""
+    if not net:
         raise StepError(f"{word}: name the net" + (" and its pieces" if word == "seed" else ""))
-    net, rest = words[0], words[1:]
-    if word == "seed" and not rest:
-        raise StepError(f"seed {net}: name its pieces, like seed {net} 'splitter 11,30 S' "
-                        "(hold seeds the whole route)")
-    if word != "seed" and rest:
-        raise StepError(f"{word} {net}: takes one net")
-    where = _net_factories(b.flats, net, o["factory"])
+    pieces = [str(p) for p in pieces]
+    if word == "seed" and not pieces:
+        raise StepError(f"seed(d, {net!r}): name its pieces, like seed(d, {net!r}, "
+                        "'splitter 11,30 S') (hold seeds the whole route)")
+    if word != "seed" and pieces:
+        raise StepError(f"{word}(d, {net!r}): takes one net")
+    where = _net_factories(b.flats, net, factory)
     if not where:
         return [], [Check(word, f"net {net}", f"{word}: no factory's netlist has a net {net}")]
     lines, checks = [], []
     for f in where:
         flat = b.flats[f]
         if word == "seed":
-            lines.append(_seed(b.out, f, net, rest, "seed, the build script", flat=flat,
+            lines.append(_seed(b.out, f, net, pieces, "seed, the build script", flat=flat,
                                fresh=b.fresh))
         elif word == "unroute":
             lines.append(_unroute(b.out, f, route_name(flat, net), "unroute, the build script"))
@@ -385,115 +388,134 @@ def source_words(b):
     return lines, checks
 
 
-# -- the step, as a Build runs it ------------------------------------------------------------------
-def settings(b, args):
-    """The route step's words as ``Settings``. -> (Settings, the options as read, report
-    lines). ``b``: the build (its layouts and committed layouts say how many inserters the
-    hand choice must cover)."""
-    # the routing policy is the build script's: --group-budget S (what a failed fluid net's
-    # other orders get), --first NET,... (patterns too: mall/*), --skip NET,... (left to the
-    # player, reported manual); --retry-failed changed|always|never (a net that failed last
-    # build), --failed keep|drop (a net that fails now keeps the route that stands, or loses
-    # it), --area X0,Y0,X1,Y1 (only the nets there are routed; the rest stand)
-    o = fkb.opts(args, only="all", effort="normal", hand="any", module="", again="", ug="any",
-                 group_budget=route.FLUID_BUDGET, group_max=8, first="",
-                 skip="", retry_failed="changed", failed="keep", area="", compiled="yes",
-                 reuse_lab=False, compile="", pipe="", store="", keep="", avoid="", within="",
-                 cost="", ladder="", settings="", hands="", **{"try": "", "for": ""})
-    # --hands inserter,fast-inserter: the kinds a carry hand may be
-    hands_allow = _route_hands(b.plan_steps, o)
-    # --cost belt=2,ug=8,split=5 (route.PRICE_KEYS): the prices the search weighs by
-    if o["cost"] is True:
-        raise StepError("route --cost KEY=PRICE,... (belt, turn, ug, split, tap, long_tap, carry, "
-                        "chest, belts, or an item's name)")
+# -- the step, as a build script calls it (``build.route``) ---------------------------------------
+def _names(v, what):
+    """A list option (names or patterns) as a tuple; one name alone is a list of one."""
+    if not v:
+        return ()
+    if isinstance(v, str):
+        return (v,)
     try:
-        costs = route.parse_costs(str(o["cost"] or ""))
-    except ValueError as e:
-        raise StepError(str(e)) from None
-    # --settings "far off, ground weight 2, share off" (fkcore.settingwords; without spaces
-    # far=off,ground=*2,share=off): the build's settings, under the source's. --ladder is
-    # another name of the same option
-    words = o["settings"] or o["ladder"]
-    if words is True:
-        raise StepError("route --settings SETTING,... (fkcore.settingwords: far off, count 2, "
-                        "ground weight 2, share off, accept far)")
+        return tuple(str(x) for x in v)
+    except TypeError:
+        raise StepError(f"route({what}=...): a list of names, got {v!r}") from None
+
+
+def _box(v):
+    """``route(area=(x0, y0, x1, y1))``: its first and last cells. -> (box, its text)."""
     try:
-        rungs = wordsmod.parse(str(words or ""))
+        x0, y0, x1, y1 = (int(c) for c in v)
+    except (TypeError, ValueError):
+        raise StepError(f"route(area=...): (x0, y0, x1, y1), the first and last cells of a "
+                        f"box, got {v!r}") from None
+    text = f"{x0},{y0},{x1},{y1}"
+    return _area(text), text
+
+
+def settings(b, o):
+    """The route step's options (``build.route``'s keywords, Python values) as ``Settings``.
+    -> (Settings, report lines). ``b``: the step data (its layouts and committed layouts say
+    how many inserters the hand choice must cover)."""
+    try:
+        costs = route.parse_costs(dict(o.get("cost") or {}))
+    except (ValueError, TypeError, AttributeError) as e:
+        raise StepError(f"route(cost=...): {e}") from None
+    try:
+        rungs = wordsmod.parse(str(o.get("settings") or ""))
     except ValueError as e:
-        raise StepError(f"route --settings: {e}") from None
+        raise StepError(f"route(settings=...): {e}") from None
+    hands_allow = list(_names(o.get("hands"), "hands")) or None
     s = Settings(costs=costs, rungs=rungs, hands_allow=hands_allow, fresh=bool(b.fresh),
-                 hand_word=str(o["hand"]))
-    if o["try"] or o["compile"]:
-        return s, o, []
-    if o["retry_failed"] not in ("changed", "always", "never"):
-        raise StepError(f"route --retry-failed changed|always|never, got {o['retry_failed']!r}")
-    if o["failed"] not in ("keep", "drop"):
-        raise StepError(f"route --failed keep|drop, got {o['failed']!r}")
-    # --keep standing: every net with carriers standing is held, unless --again names it
-    keep = str(o["keep"] or "")
+                 hand_word=str(o.get("hand", "any")))
+    retry, failed = o.get("retry_failed", "changed"), o.get("failed", "keep")
+    if retry not in ("changed", "always", "never"):
+        raise StepError(f"route(retry_failed=...): changed, always or never, got {retry!r}")
+    if failed not in ("keep", "drop"):
+        raise StepError(f"route(failed=...): keep or drop, got {failed!r}")
+    keep = str(o.get("keep") or "")
     if keep not in ("", "standing"):
-        raise StepError(f"route --keep standing, got {keep!r}")
-    s.only, s.module, s.again, s.keep = str(o["only"]), str(o["module"] or ""), \
-        str(o["again"] or ""), keep
-    s.area, s.area_text = (_area(o["area"]) if o["area"] else None), str(o["area"] or "")
-    s.first = tuple(p for p in str(o["first"]).split(",") if p)
-    s.skip = tuple(p for p in str(o["skip"]).split(",") if p)
-    s.retry_failed, s.failed = str(o["retry_failed"]), str(o["failed"])
-    s.group_budget = float(o["group_budget"])
-    s.limit, s.retries = (400000, None) if o["effort"] == "high" else (60000, None)
-    s.hand, _note = availmod.choose("hand", o["hand"], need=stepsmod._need(
+        raise StepError(f"route(keep=...): 'standing' or '', got {keep!r}")
+    only = str(o.get("only", "all"))
+    if only not in ("all", "stale"):
+        raise StepError(f"route(only=...): all or stale, got {only!r}")
+    effort = str(o.get("effort", "normal"))
+    if effort not in ("normal", "high"):
+        raise StepError(f"route(effort=...): normal or high, got {effort!r}")
+    s.only, s.module, s.keep = only, str(o.get("module") or ""), keep
+    s.again = ",".join(_names(o.get("again"), "again"))
+    if o.get("area") is not None:
+        s.area, s.area_text = _box(o["area"])
+    s.first, s.skip = _names(o.get("first"), "first"), _names(o.get("skip"), "skip")
+    s.retry_failed, s.failed = str(retry), str(failed)
+    gb = o.get("group_budget")
+    s.group_budget = route.FLUID_BUDGET if gb is None else float(gb)
+    s.limit, s.retries = (400000, None) if effort == "high" else (60000, None)
+    s.hand, _note = availmod.choose("hand", s.hand_word, need=stepsmod._need(
         b.layouts, b.previous, b.cat, "inserter"))
     lines = route.price_lines(costs)
-    s.ug, s.ug_note = _ribbon_ug(str(o["ug"]), _tier_list(b) if availmod.is_any(str(o["ug"]))
-                                 else None)
-    s.pipe = _pipe(b.cat, o["pipe"], lines)
-    return s, o, lines
+    ug = o.get("ug", "any")
+    ug = [str(t) for t in ug] if not isinstance(ug, str) else str(ug)
+    s.ug, s.ug_note = _ribbon_ug(ug, _tier_list(b) if ug == "any" or (
+        isinstance(ug, str) and availmod.is_any(ug)) else None)
+    s.pipe = _pipe(b.cat, o.get("pipe") or "", lines)
+    return s, lines
 
 
 def _store(b, o):
     """The compile store folder the route step uses (``fkcore.compiled``): the game folder's
-    ``out/compiled``; ``--store DIR`` elsewhere, ``--store none`` (or ``--compiled no``, or a
-    fresh build) to lay every module afresh; ``--reuse-lab`` reads the lab builds' own stores
-    too. -> (folder or None, [folders read only])."""
-    store = str(o["store"]) or b.compiled or os.path.join(b.out, "compiled")
-    if store.lower() in ("none", "no", "off") or str(o["compiled"]) == "no" or b.fresh:
+    ``out/compiled``; ``store=DIR`` elsewhere, ``store=False`` (or a fresh build) to lay every
+    module afresh; ``reuse_lab=True`` reads the lab builds' own stores too.
+    -> (folder or None, [folders read only])."""
+    store = o.get("store")
+    if store is False or b.fresh:
         return None, []
+    store = str(store) if store else os.path.join(b.out, "compiled")
     if not os.path.isabs(store):
         store = os.path.join(b.root, store)
-    return store, _compiled_dirs(b.root, o["reuse_lab"])
+    return store, _compiled_dirs(b.root, bool(o.get("reuse_lab")))
 
 
 def ground_of(b, factory, flat, lay, footprints, lines):
     """``factory``'s ``Ground`` for the route step: the blocked tiles, the keep-outs and the
-    footprints in its frame. ``footprints``: the step's (``--avoid``, ``--within``) and the
+    footprints in its frame. ``footprints``: the step's (``avoid``, ``within``) and the
     design's own, in surface tiles."""
     g = Ground(has_terrain=b.ground is not None)
-    g.blocked = frame_blocked(b, factory, lay.size)
-    g.lines = list(dict.fromkeys(getattr(b, "keep_out_lines", {}).get(factory, ())))
-    g.kept = source_keep_out(b, factory, lay.size)
-    g.terrain = terrain_blocked(b, factory, lay.size)
-    g.standing = frame_standing(b, factory, lay.size)
+    g.blocked = frame_blocked(b, factory)
+    g.lines = list(dict.fromkeys(_keep_out_lines(b).get(factory, ())))
+    g.kept = source_keep_out(b, factory)
+    g.terrain = terrain_blocked(b, factory)
+    g.standing = frame_standing(b, factory)
     g.regions = _factory_regions(b.surface, factory, flat, footprints, g.region_lines)
     return g
 
 
-def route_step(b, args):
-    """The route step of the build ``b`` (``Build.route``): every laid-out factory's nets
-    routed. Reads each factory's design files (``read_design``), calls the core
-    (``route_factory``) and writes what it returns (``write_design``); the layouts, the
-    settings the nets were routed under and the hand asked for are put on the build.
-    -> (report lines, findings)."""
-    s, o, lines = settings(b, args)
-    if o["try"]:
-        return _route_try(b, str(o["try"]))
-    if o["compile"]:
-        return _route_compile(b, str(o["compile"]), str(o["hand"]), s.costs, s.rungs)
+@dataclass
+class StepResult:
+    """What ``route_step`` returns: every laid-out factory's ``layouts`` as routed, the
+    ``net_settings`` each was routed under, the report ``lines`` and the findings ``checks``,
+    ``clear_clog`` (the CLOG findings a one-hand route answers) and ``hand_word`` (the hand as
+    the script gave it)."""
+    layouts: dict
+    net_settings: dict
+    lines: list
+    checks: list
+    clear_clog: set
+    hand_word: str
+
+
+def route_step(b, o):
+    """The route step on the step data ``b`` (``build.route``): every laid-out factory's nets
+    routed. The designer's words in the source are written to the net files first
+    (``source_words``); then each factory's design files are read (``read_design``), the core
+    called (``route_factory``) and what it returns written (``write_design``). ``o``: the
+    step's options. -> ``StepResult``; ``b`` is not changed."""
+    s, lines = settings(b, o)
     folder, more = _store(b, o)
+    pre_lines, pre_checks = source_words(b)
     inputs = read_inputs(b.out, {f: b.flats[f] for f in b.layouts}, store=folder, more=more,
                          avail=availmod.snapshot())
-    b.hand_requested = s.hand_word
     force = b.force_now()
-    checks = []
+    checks, layouts, nsets, clear = [], {}, {}, set()
     fps = _route_footprints(b.root, b.cat, o, lines)
     for factory, lay in list(b.layouts.items()):
         flat = b.flats[factory]
@@ -517,16 +539,14 @@ def route_step(b, args):
         finally:
             design.clear_now(b.out, factory)
         write_design(b.out, factory, got, store=folder)
-        b.net_settings[factory] = got.net_settings
-        b.layouts[factory] = got.layout
-        if got.clear_clog:
-            b.found = [(st, c) for st, c in b.found
-                       if not (c.code == "CLOG" and c.where in got.clear_clog)]
+        nsets[factory] = got.net_settings
+        layouts[factory] = got.layout
+        clear |= set(got.clear_clog or ())
         lines += got.lines
         checks += got.checks
     if s.ug_note and any(ln.lstrip().startswith("ribbon ") for ln in lines):
         lines.append(f"  {s.ug_note}")
-    return lines, checks
+    return StepResult(layouts, nsets, lines + pre_lines, checks + pre_checks, clear, s.hand_word)
 
 
 # -- the core --------------------------------------------------------------------------------------
@@ -636,8 +656,8 @@ def _route_factory(flat, lay, records, settings, asks, force, *, cat, factory, p
         for net in sorted(inside):
             if net in flat.nets and net not in held:
                 pinned.pop(net, None)
-                again[net] = "in the area (route --area)"
-        lines.append(f"{factory}: route --area {s.area_text}: {len(inside)} nets there routed "
+                again[net] = "in the area (route(area=...))"
+        lines.append(f"{factory}: route(area=({s.area_text})): {len(inside)} nets there routed "
                      f"again, {len(stood)} outside stand as they are")
     # fk seed: carriers the player pinned; the router lays the rest of the net through them
     seeds = {n: design.seed_of(r) for n, r in recs.items()
@@ -666,9 +686,9 @@ def _route_factory(flat, lay, records, settings, asks, force, *, cat, factory, p
         asked_again, unknown = _asked(flat, s.again)
         for net in sorted(asked_again):
             if pinned.pop(net, None) is not None:
-                again[net] = "asked (--again / fk build --reroute)"
+                again[net] = "asked (route(again=...))"
         if unknown:
-            lines.append(f"{factory}: --again names no net here: {', '.join(unknown)}")
+            lines.append(f"{factory}: route(again=...) names no net here: {', '.join(unknown)}")
     blocked = ground.blocked
     lines += [f"{factory}: {ln}" for ln in ground.lines]
     if ground.kept:
@@ -806,8 +826,8 @@ def _route_factory(flat, lay, records, settings, asks, force, *, cat, factory, p
         r.layout, standing = _keep_failed(cat, r, old)
         lines += [f"  standing  {n}: unrouted"
                   + (" through your seed" if seeds.get(n) else "")
-                  + f"; its last route ({k} carriers) stands until it routes (route --failed "
-                  "keep)" + ("; your seed's pieces are not in it" if seeds.get(n) else "")
+                  + f"; its last route ({k} carriers) stands until it routes (route(failed="
+                  "\"keep\"))" + ("; your seed's pieces are not in it" if seeds.get(n) else "")
                   for n, k in sorted(standing.items())]
     rose = ask_rose(r, recs)
     # a toolkit route kept from an earlier build whose connections' lanes carry an item not of their
@@ -975,7 +995,7 @@ def _resealed(flat, new, prev):
     for path, inst in flat.insts.items():
         if getattr(inst, "module", None) is None:
             continue
-        if path in prev.insts and inst.size is None:
+        if path in prev.insts and inst.box is None:
             out[path] = ("sealed", "unsized")
         elif path in new.insts and path not in prev.insts \
                 and any(q.startswith(path + "/") for q in prev.insts):
@@ -1227,7 +1247,7 @@ def ask_rose(r, recs):
         if n is not None:
             was, now = out[n]
             r.lines[k] = (f"kept      {n}: kept as laid; its ask rose from {was:.2f} to "
-                          f"{now:.2f}/s (fk build --reroute {n} lays it again)")
+                          f"{now:.2f}/s (route(d, again=[{n!r}]) lays it again)")
     return out
 
 
@@ -1367,34 +1387,39 @@ def _one_inserter(cat, factory, flat, lay):
             "only what the sink accepts: no CLOG" for n in sorted(clear)], where
 
 
-def frame_blocked(b, factory, size):
+def _keep_out_lines(b):
+    """{factory: what each of the source's keep-outs was} (``source_keep_out``)."""
+    return b.__dict__.get("_keep_out_lines", {})
+
+
+def frame_blocked(b, factory):
     """The terrain's blocked tiles in ``factory``'s frame (empty on a paper surface), and
     the source's keep-outs there: the surface file's ``keep-out`` lines,
     its ``claim`` boxes, and the factory file's top-level ``keep-out "EXPR"`` lines. Every step
     that lays something reads this one set: route, cover power, cover robots, circuits."""
-    out = terrain_blocked(b, factory, size)
-    kept = source_keep_out(b, factory, size)
+    out = terrain_blocked(b, factory)
+    kept = source_keep_out(b, factory)
     return out | kept if kept else out
 
 
-def terrain_blocked(b, factory, size):
+def terrain_blocked(b, factory):
     """The terrain's blocked tiles alone in ``factory``'s frame (empty on a paper surface)."""
     if b.ground is None or b.surface is None or factory not in b.surface.places:
         return frozenset()
     p = b.surface.places[factory]
-    return terrainmod.frame_blocked(b.ground, p, terrainmod.frame_size(p))      # the plot's
+    return terrainmod.frame_blocked(b.ground, p)
 
 
-def frame_standing(b, factory, size):
+def frame_standing(b, factory):
     """The standing fluid carriers' join tiles and pipe-to-ground ends in ``factory``'s
     frame (``terrain.frame_fluid``; None on a paper surface or a terrain that recorded none)."""
     if b.ground is None or b.surface is None or factory not in b.surface.places:
         return None
     p = b.surface.places[factory]
-    return terrainmod.frame_fluid(b.ground, p, terrainmod.frame_size(p))
+    return terrainmod.frame_fluid(b.ground, p)
 
 
-def _to_factory(b, factory, size, tiles):
+def _to_factory(b, factory, tiles):
     """Surface tiles in ``factory``'s frame (its plot's ``to_frame``; a paper design with no plot
     reads them as its own)."""
     place = b.surface.places.get(factory) if b.surface is not None else None
@@ -1402,16 +1427,15 @@ def _to_factory(b, factory, size, tiles):
         return frozenset(tiles)
     if place.rot % 4 == 0:
         return frozenset((x - place.x, y - place.y) for x, y in tiles)
-    fs = terrainmod.frame_size(place)
-    return frozenset(terrainmod.to_frame(t, place, fs) for t in tiles)
+    return frozenset(terrainmod.to_frame(t, place) for t in tiles)
 
 
-def source_keep_out(b, factory, size):
+def source_keep_out(b, factory):
     """The keep-outs the source writes, in ``factory``'s frame, evaluated
-    once a build (``b.keep_out_lines`` says what each was). A keep-out never reads ``live``
+    once a build (``_keep_out_lines`` says what each was). A keep-out never reads ``live``
     (the build reads no world): save one with ``fk fp ... --save NAME`` and name it."""
-    cache = b.__dict__.setdefault("_keep_out", {})
-    key = (factory, tuple(size) if size else None)
+    cache = b.__dict__.setdefault("_keep_out", {})       # a cache of the step data's own
+    key = factory
     if key in cache:
         return cache[key]
     from . import footprint as fpmod
@@ -1419,7 +1443,7 @@ def source_keep_out(b, factory, size):
     wants = [("surface file", e, n) for e, n in (getattr(sf, "keep_outs", ()) or ())]
     wants += [(f"{factory}.fk", e, n) for e, n in (getattr(flat, "keep_outs", ()) or ())]
     claims = list((getattr(sf, "claims", {}) or {}).values())
-    lines = b.__dict__.setdefault("keep_out_lines", {}).setdefault(factory, [])
+    lines = b.__dict__.setdefault("_keep_out_lines", {}).setdefault(factory, [])
     got = set()
     src = None
     for where, expr, n in wants:
@@ -1431,12 +1455,12 @@ def source_keep_out(b, factory, size):
             f = fpmod.evaluate(expr, src)
         except fpmod.FootprintError as exc:
             raise StepError(f"{where}:{n}: keep-out {expr}: {exc}") from None
-        mine = _to_factory(b, factory, size, f)
+        mine = _to_factory(b, factory, f)
         lines.append(f"keep-out {expr} ({where}:{n}): {f.area} tiles, {len(mine)} in "
                      f"{factory}'s frame")
         got |= mine
     for c in claims:
-        mine = _to_factory(b, factory, size, cells.box_cells((c.x0, c.y0, c.x1, c.y1)))
+        mine = _to_factory(b, factory, cells.box_cells((c.x0, c.y0, c.x1, c.y1)))
         got |= mine
         lines.append(f"claim {c.name} ({c.x0},{c.y0} {c.x1},{c.y1}): kept clear"
                      + (f" ({c.reason})" if c.reason else ""))
@@ -1448,55 +1472,36 @@ _RIBBON_UG_NEED = 16      # a ribbon of eight belts under one crossing: sixteen 
 
 
 def ug_unknown():
-    """The error for ``route --ug any`` with no belt tier list known at route time."""
+    """The error for ``route(ug="any")`` with no belt tier list known at route time."""
     from . import tiers as tiersmod
-    return StepError(f"route --ug any: ribbon tunnels follow the build's tier --allow list, and "
-                     f"none is known at route time (a .fkb's tier line after the route, or a "
-                     f"tier step run before it): name the fastest tier they may take, from "
-                     f"{', '.join(tiersmod.TIERS)} (e.g. ug=\"yellow\" in a build script, --ug "
-                     f"yellow in a .fkb or fk command)")
-
-
-def tier_line_list(lines, here=0):
-    """The belt tiers the first ``tier`` line of ``lines`` after line number ``here`` allows
-    (``yellow`` for ``tier yellow``), or None when there is none. A tier line with no list is the
-    tier step's own error, said here."""
-    after = [ln for ln in lines if ln.cmd == "tier" and ln.n > here and not ln.later]
-    if not after:
-        return None
-    o = fkb.opts(after[0].args, allow=None)
-    mode = (o.get("_") or ["minimize"])[0]
-    if o["allow"] is None or o["allow"] is True:
-        stepsmod.check_tier(mode, None)     # an error unless mode yellow
-        return ["yellow"]
-    return [t.strip() for t in str(o["allow"]).split(",") if t.strip()]
+    return StepError(f"route(ug='any'): ribbon tunnels follow the build's tier allow list, and "
+                     f"none is known at route time (no tier step ran before the route): name "
+                     f"the fastest tier they may take, from {', '.join(tiersmod.TIERS)}, or a "
+                     f"list of them (route(d, ug='yellow'), route(d, ug=['yellow', 'red']))")
 
 
 def _tier_list(b):
-    """The belt tiers this build allows, as route sees them: the next ``tier`` line of the
-    script after the running one when the script is known ahead (a .fkb), else the last tier
-    step run; None when neither says."""
-    if b.plan is not None:
-        got = tier_line_list(b.plan, b.lines[-1].n if b.lines else 0)
-        if got is not None:
-            return got
+    """The belt tiers the last tier step allowed (``Draft.tier_allow``), or None."""
     return list(b.tier_allow) if b.tier_allow is not None else None
 
 
 def _ribbon_ug(word, allowed=None):
-    """``route --ug``: the fastest tier a ribbon's tunnels may have. A tier (yellow, red, blue,
-    turbo) as given; a list of them (``yellow,red``), or ``any``: the build's ``tier --allow``
-    list (``allowed``; never a tier the list leaves out, and an error when no list is known),
-    the fastest of it whose underground robots can build now, sixteen of them
-    (out/avail.json), else the slowest it allows. -> (tier, a report line or None)."""
+    """``route(ug=...)``: the fastest tier a ribbon's tunnels may have. A tier (yellow, red,
+    blue, turbo) as given; a list of them, or ``"any"``: the build's tier allow list
+    (``allowed``; never a tier the list leaves out, and an error when no list is known), the
+    fastest of it whose underground robots can build now, sixteen of them (out/avail.json),
+    else the slowest it allows. -> (tier, a report line or None)."""
     from . import tiers as tiersmod
-    word = word.strip().lower()
-    words = [w.strip() for w in word.split(",") if w.strip()]
-    if not availmod.is_any(word):
+    if isinstance(word, str):
+        words = [word.strip().lower()]
+    else:
+        words = [str(w).strip().lower() for w in word]
+    word = ",".join(words)
+    if not (len(words) == 1 and availmod.is_any(words[0])):
         bad = [w for w in words if w not in tiersmod.TIERS]
         if bad or not words:
-            raise StepError(f"route --ug is yellow, red, blue, turbo, a list of them or any, "
-                            f"got {word!r}")
+            raise StepError(f"route(ug=...) is yellow, red, blue, turbo, a list of them or "
+                            f"any, got {word!r}")
         if len(words) == 1:
             return words[0], None
         allowed = words
@@ -1508,12 +1513,12 @@ def _ribbon_ug(word, allowed=None):
     for tier in reversed(allowed[1:]):
         if availmod.buildable(tiersmod.FAMILY["underground-belt"][tiersmod.TIERS.index(tier)],
                               _RIBBON_UG_NEED):
-            return tier, (f"ribbon tunnels: up to {tier} (--ug {word}: the tier list allows it "
+            return tier, (f"ribbon tunnels: up to {tier} (ug {word}: the tier list allows it "
                           f"and the network can build {_RIBBON_UG_NEED} of its undergrounds); a "
                           "tunnel gets the slowest tier that reaches it")
     if allowed[0] == "yellow":
         return "yellow", None
-    return allowed[0], (f"ribbon tunnels: up to {allowed[0]} (--ug {word}: the slowest the tier "
+    return allowed[0], (f"ribbon tunnels: up to {allowed[0]} (ug {word}: the slowest the tier "
                         f"list allows)")
 
 
@@ -1534,33 +1539,31 @@ def _pipe(cat, word, lines):
 
 
 def _route_footprints(root, cat, o, lines):
-    """``route --avoid EXPR``, ``--within EXPR`` and ``--for NET,...`` ->
-    [(mode, Frame in surface tiles, expression, patterns)] (``fkcore.footprint``), with a line
-    each."""
+    """``route(avoid=EXPR, within=EXPR, for_nets=[NET, ...])`` -> [(mode, Frame in surface
+    tiles, expression, patterns)] (``fkcore.footprint``), with a line each."""
     from . import footprint as fpmod
     out = []
-    pats = tuple(p for p in str(o.get("for") or "").split(",") if p)
-    if pats and not (o["avoid"] or o["within"]):
-        raise StepError("route --for names the nets an --avoid or --within footprint is for")
+    pats = _names(o.get("for_nets"), "for_nets")
+    if pats and not (o.get("avoid") or o.get("within")):
+        raise StepError("route(for_nets=...) names the nets an avoid or within footprint is for")
     for mode in ("avoid", "within"):
-        expr = o[mode]
+        expr = o.get(mode)
         if not expr:
             continue
-        if expr is True:
-            raise StepError(f"route --{mode} needs a footprint: a saved name or an expression "
-                            "(fk fp)")
+        if not isinstance(expr, str):
+            raise StepError(f"route({mode}=...) is a footprint: a saved name or an expression "
+                            f"(fk fp), got {expr!r}")
         src = fpmod.Sources(root, cat)
         try:
-            f = fpmod.evaluate(str(expr), src)
+            f = fpmod.evaluate(expr, src)
         except fpmod.FootprintError as exc:
-            raise StepError(f"route --{mode} {expr}: {exc}") from None
+            raise StepError(f"route({mode}={expr!r}): {exc}") from None
         if not f and mode == "within":
-            raise StepError(f"route --within {expr}: the footprint is empty")
-        out.append((mode, f, str(expr), pats))
-        lines += [f"route --{mode}: note: {n}" for n in dict.fromkeys(src.notes)]
-        lines.append(f"route --{mode} {expr}: {f.area} tiles"
-                     + (f" for {', '.join(pats)}" if pats else " for every net laid")
-                     + "")
+            raise StepError(f"route(within={expr!r}): the footprint is empty")
+        out.append((mode, f, expr, pats))
+        lines += [f"route {mode}: note: {n}" for n in dict.fromkeys(src.notes)]
+        lines.append(f"route {mode} {expr}: {f.area} tiles"
+                     + (f" for {', '.join(pats)}" if pats else " for every net laid"))
     return out
 
 
@@ -1632,8 +1635,7 @@ def _factory_regions(surface, factory, flat, fps, lines):
         elif place.rot % 4 == 0:
             g = f.moved(-place.x, -place.y)
         else:
-            size = terrainmod.frame_size(place)
-            g = Frame.from_tiles(terrainmod.to_frame(t, place, size) for t in f)
+            g = Frame.from_tiles(terrainmod.to_frame(t, place) for t in f)
         if pats and not any(fnmatch.fnmatchcase(n, p) for n in flat.nets for p in pats):
             lines.append(f"{factory}: route --for {','.join(pats)} names no net here")
         out.append((mode, g, expr, pats))
@@ -1660,7 +1662,7 @@ def _net_settings(flat, recs, build, factory, lines):
     lads = wordsmod.resolve(flat, build, files)
     modules, nets = wordsmod.of_flat(flat)
     if build:
-        lines.append(f"{factory}: settings: {wordsmod.text(build)} (route --settings)")
+        lines.append(f"{factory}: settings: {wordsmod.text(build)} (route(settings=...))")
     for scope in sorted(modules):
         lines.append(f"{factory}: settings{' ' + scope if scope else ''}: "
                      f"{wordsmod.text(modules[scope])} (the source"
@@ -1673,30 +1675,16 @@ def _net_settings(flat, recs, build, factory, lines):
     return lads
 
 
-def _route_hands(steps, o):
-    """The kinds a carry hand may be: ``route --hands A,B``, else the ``--allow`` (or
-    ``allow=``) of the build's ``hands`` line, else None (the route's own rungs). A build
-    script's ``hands`` call comes after its route: it passes ``hands=`` to ``b.route``."""
-    given = o.get("hands")
-    if given and given is not True:
-        return [t.strip() for t in str(given).split(",") if t.strip()]
-    for cmd in steps or ():
-        words = str(cmd).split()
-        if not words or words[0] != "hands":
-            continue
-        for k, w in enumerate(words):
-            if w == "--allow" and k + 1 < len(words):
-                return [t.strip() for t in words[k + 1].split(",") if t.strip()]
-            if w.startswith("allow="):
-                return [t.strip() for t in w[6:].strip("\"'").split(",") if t.strip()]
-    return None
-
-
-def _route_compile(b, module, hand_word, costs=None, ladder=()):
-    """``route --compile MODULE``: every placed sealed instance of MODULE
-    routed alone (its own nets and its children's, the router's compile units) and stored in
-    the one compile store (fkcore.compiled); a twin routes once. Nothing else is laid, written
-    or pasted."""
+def route_compile(b, module, hand_word="any", cost=None, settings=""):
+    """``build.route_compile``: every placed sealed instance of MODULE routed alone (its own
+    nets and its children's, the router's compile units) and stored in the one compile store
+    (fkcore.compiled); a twin routes once. Nothing else is laid, written or pasted.
+    -> (report lines, findings)."""
+    try:
+        costs = route.parse_costs(dict(cost or {}))
+        ladder = wordsmod.parse(str(settings or ""))
+    except (ValueError, TypeError) as e:
+        raise StepError(f"route_compile: {e}") from None
     hand, _note = availmod.choose("hand", hand_word, need=stepsmod._need(b.layouts, b.previous, b.cat, "inserter"))
     store = compiledmod.Store(b.compiled or os.path.join(b.out, "compiled"),
                               locked=availmod.locked)
@@ -1713,8 +1701,8 @@ def _route_compile(b, module, hand_word, costs=None, ladder=()):
         r = stepsmod.route(flat, lay, b.cat, hand=hand, pipe=_pipe(b.cat, "", []),
                                pinned_hand=not availmod.is_any(hand_word),
                                hand_size=b.force_now().sizes,
-                               blocked=frame_blocked(b, factory, lay.size),
-                               standing=frame_standing(b, factory, lay.size),
+                               blocked=frame_blocked(b, factory),
+                               standing=frame_standing(b, factory),
                                skip=[n for n in flat.nets if n not in inside], store=store,
                                costs=costs, net_settings=wordsmod.resolve(flat, ladder),
                                asks=b.tables.get(factory))
@@ -1781,7 +1769,7 @@ def _level_lines(factory, flat, lay, r, cat):
                 frame = "?"
             where = f"{u} ({name})"
         else:
-            w, h = lay.size or (0, 0)
+            w, h = cells.box_size(lay.box) if lay.box else (0, 0)
             name, frame, where = factory, f"{w}x{h}", "the top level"
         rows.append((float(lv["took"]), len(searched), bad, where, frame, u, name))
     # by what the level searched, then its name: the seconds differ run to run, and the report
@@ -1799,7 +1787,7 @@ def _level_lines(factory, flat, lay, r, cat):
                 "flat", f"{factory} {u or 'top level'}",
                 f"{name} routes {n} nets at one level in {took:.0f} s ({frame} frame; the limit is "
                 f"{LEVEL_NETS} nets or {route.LEVEL_SECONDS:.0f} s a level): seal a sub-unit "
-                "(`module NAME size WxH { port ... }`) so each level routes a handful, build it "
+                "(`module NAME box (x0,y0) (x1,y1) { port ... }`) so each level routes a handful, build it "
                 "alone, then compose (BUILDING.md \"Hierarchy\")"))
     if len(rows) > _LEVELS_SHOWN:
         rest = rows[_LEVELS_SHOWN:]
@@ -1853,7 +1841,7 @@ def _area(spec):
     try:
         return cells.area(spec)
     except ValueError as exc:
-        raise StepError(f"route --area: {exc}") from None
+        raise StepError(f"route(area=...): {exc}") from None
 
 
 def _inside(net, paths):
@@ -1887,7 +1875,7 @@ def _reused_line(fresh, factory, r, through, comp, from_last, held, stood, seede
     if held:
         parts.append(f"{len(held)} held by you")
     if stood:
-        parts.append(f"{len(stood)} outside route --area")
+        parts.append(f"{len(stood)} outside route(area=...)")
     # a seed the route could not lay is no route through it: it is counted as not laid
     laid = {n for n in seeded if n not in r.failed}
     if laid:
@@ -1938,11 +1926,11 @@ def _keep_standing(cat, factory, lay, old, pinned, again, held, changed=(), stal
     if stale is not None:
         stale.update(kept)
     if not kept:
-        return [f"{factory}: route --keep standing: every standing route goes to the router as "
+        return [f"{factory}: route(keep=\"standing\"): every standing route goes to the router as "
                 "it stands (kept, patched, or held with its net failing)"]
-    return [f"{factory}: route --keep standing: {len(kept)} standing "
+    return [f"{factory}: route(keep=\"standing\"): {len(kept)} standing "
             f"net{'s' if len(kept) != 1 else ''} the build would lay again stand instead "
-            "(kept, patched, or held with the net failing; fk build --reroute NET lays one anew)"
+            "(kept, patched, or held with the net failing; route(d, again=[NET]) lays one anew)"
             ] + [f"  standing  {n}: was {w}" for n, w in sorted(kept.items())]
 
 
@@ -2026,23 +2014,24 @@ def _keep_failed(cat, r, old):
     return lay, back
 
 
-def _route_try(build, spec):
-    """``route --try X,Y:X,Y`` (a question): how a belt would go from A to B on the
-    design as it stands (the net files on its base); nothing is laid or written."""
+def route_try(build, a, b):
+    """``build.route_try`` (a question): how a belt would go from tile ``a`` to tile ``b`` on
+    the design as it stands (the net files on its base); nothing is laid or written.
+    -> report lines."""
     try:
-        a, b = (tuple(int(v) for v in end.split(",")) for end in spec.split(":"))
+        a, b = (tuple(int(v) for v in end) for end in (a, b))
         if len(a) != 2 or len(b) != 2:
             raise ValueError
-    except ValueError:
-        raise StepError(f"route --try X,Y:X,Y (a belt from tile A to tile B), got {spec!r}")
+    except (ValueError, TypeError):
+        raise StepError(f"route_try(d, (x, y), (x, y)): a belt from tile A to tile B, got "
+                        f"{a!r}, {b!r}") from None
     import time
     lines = []
     for factory, lay in list(build.layouts.items()):
         now = design.layout(build.out, factory) or lay
-        build.layouts[factory] = now
         t0 = time.monotonic()
         got, how = stepsmod.try_route(build.flats[factory], now, build.cat, a, b,
-                                      blocked=frame_blocked(build, factory, now.size))
+                                      blocked=frame_blocked(build, factory))
         took = f"{time.monotonic() - t0:.1f} s"
         where = f"{a[0]},{a[1]} -> {b[0]},{b[1]}"
         if got is None:
@@ -2050,7 +2039,7 @@ def _route_try(build, spec):
             continue
         lines.append(f"{factory}: try {where}: {len(got)} carriers, {how} ({took}); nothing laid")
         lines += ["  {} {},{} {}".format(e.name, *now.xy(e), fkp.DIRS[now.dir(e)]) for e in got]
-    return lines, []
+    return lines
 
 
 def _asked(flat, spec):

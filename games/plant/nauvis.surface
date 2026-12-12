@@ -6,4 +6,4 @@ surface  nauvis
 terrain  none                                   # a paper surface: no ore, water or cliffs yet
 catalog  base
 
-place plant = plant origin -33,-38 rot 0 size 39x46          # the reactor plant, with its pole chain
+place plant = plant origin -33,-38 rot 0 box 0,0 38,45          # the reactor plant, with its pole chain

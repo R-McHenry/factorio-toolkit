@@ -14,7 +14,7 @@ from fkcore.elaborate import ElabError, elaborate
 CAT = Catalog.load()
 
 RIB = """
-module GearRib size 12x8 {
+module GearRib box (0,0) (11,7) {
   port iron : in iron-plate @w
   port gear : out iron-gear-wheel @e
   g = AsmRow<n=1, recipe=iron-gear-wheel> @(1, 1)
@@ -119,7 +119,7 @@ class MapTest(unittest.TestCase):
 
     def test_an_inout_port_is_ambiguous(self):
         text = """
-module M size 8x6 {
+module M box (0,0) (7,5) {
   port both : inout iron-plate @w
   n = AsmRow<n=1, recipe=pipe> @(1, 1)
   net a: both -> n
@@ -179,7 +179,7 @@ m = M @(40, 0)
         self.assertEqual(ex[0].attrs, {"ug": "out"})
         self.assertEqual(ex[0].cell[1], 0)           # the exit, one row out
         self.assertEqual(frag.roles["tap1"].attach, [(9, 0, 0)])   # the route meets the exit
-        self.assertEqual(frag.size[1], 5)            # belts=2: the frame grew a row
+        self.assertEqual(frag.box[3], 4)             # belts=2: the frame grew a row
         self.assertEqual(binding["tap1"], "fg")
 
     def test_a_kind_is_only_for_a_tap(self):

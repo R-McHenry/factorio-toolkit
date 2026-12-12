@@ -14,7 +14,7 @@ from unittest import mock
 
 from fkcore import apply as applymod
 from fkcore import fkp, link, own, rates, sense, size
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate_file
 
@@ -37,7 +37,7 @@ CAT = Catalog.load()
 CELLS = os.path.join(os.path.dirname(__file__), "..", "kickoff", "template", "game", "cells.fk")
 
 SRC = """import FurnaceCell from "cells.fk"
-module Gears size 12x8 {
+module Gears box (0,0) (11,7) {
   port fe : in iron-plate @(0, 2, w)
   g1 = Assembler<recipe=iron-gear-wheel> @(3, 2)
   box = Chest<provider, limit=10> @(8, 2)
@@ -60,11 +60,21 @@ class DnpBuildTest(unittest.TestCase):
         shutil.copy(CELLS, self.dir)
         self.write("t.fk", SRC)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
-                                     "place t = t origin 0,0 rot 0 size 60x60\n")
-        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "report_rates\nplace\nroute --only stale --ug yellow\n"
-                                       "floorplan\nreport_checks\nreport_bom\nwrite_layout\n")
+                                     "place t = t origin 0,0 rot 0 box 0,0 59,59\n")
+
+    @staticmethod
+    def steps_(game):
+        d = B.read_surface(game, "nauvis", cat=CAT,
+                           unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+        d = B.read_terrain(d, "none")
+        d = B.elaborate(d, sized=False)
+        d = B.report_rates(d)
+        d = B.place(d)
+        d = B.route(d, only="stale", ug="yellow")
+        d = B.floorplan(d)
+        d = B.checks(d)
+        d = B.report_bom(d)
+        return B.write_layout(d)
 
     def write(self, name, text):
         path = os.path.join(self.dir, name)
@@ -77,11 +87,10 @@ class DnpBuildTest(unittest.TestCase):
             return fh.read()
 
     def build(self):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+        got = buildrun.call(self.steps_, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0, got.lines())
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))
-        return ctx, lay
+        return got.value, lay
 
     def test_the_model_has_nothing_of_it(self):
         flat = elaborate_file(os.path.join(self.dir, "t.fk"), CAT)
@@ -190,7 +199,7 @@ class DnpEditTest(unittest.TestCase):
 class DnpCoverTest(unittest.TestCase):
     def test_a_dnp_pole_powers_nothing(self):
         from fkcore.cover import cover_power
-        lay = fkp.Layout("factory", "t", size=(12, 8))
+        lay = fkp.Layout("factory", "t", box=(0, 0, 11, 7))
         lay.put("a/m0", "assembling-machine-1", 2, 2, 0)          # cells 1..3, 1..3
         lay.put("p/m0", "medium-electric-pole", 4, 2, 0)
         poles, _rep = cover_power(lay, CAT)
@@ -203,7 +212,7 @@ class DnpCoverTest(unittest.TestCase):
         # FRICTION 11-11 (the bootstrap stages): a 39-entity seed among 1590 DNP rows came with 94
         # poles. The cover still lays them all, ready; only the ones the built part needs are built
         from fkcore.cover import cover_power
-        lay = fkp.Layout("factory", "t", size=(60, 8))
+        lay = fkp.Layout("factory", "t", box=(0, 0, 59, 7))
         lay.put("src/p", "medium-electric-pole", 0, 0, 0)
         lay.put("a/m0", "assembling-machine-1", 12, 2, 0)         # cells 11..13, 1..3
         lay.put("b/m0", "assembling-machine-1", 40, 2, 0, {"dnp": 1})   # cells 39..41, 1..3

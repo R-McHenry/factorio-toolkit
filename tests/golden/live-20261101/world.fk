@@ -5,7 +5,7 @@
 # inside this plot from the start, as the world's own furniture: the design declares them, so they
 # are yours to build around, extend or take up. Everything else you add here is your base.
 #
-# Build each factory as a sealed module: `module NAME size WxH { ... }` with `port` lines on its
+# Build each factory as a sealed module: `module NAME box (x0,y0) (x1,y1) { ... }` with `port` lines on its
 # edges. Its own belts stay inside its frame; the belts between factories are nets written here,
 # from one factory's port to the next one's. A change inside one factory never moves another.
 #   docs\LANGUAGE.md "Modules with ports"   the module, its ports, its contract
@@ -94,7 +94,7 @@ net st_coal: st_cl -> st_sm
 # The boot's asm1 maker built its 6 machines. Outputs into storage chests with limits.
 # S1 (~701k, Rory): outputs into passive providers (they only give to the network; a storage
 # chest, even filtered, takes robots' drop-offs, so the auto mall's belts would fly out here).
-module Mall size 20x14 {
+module Mall box (0,0) (19,13) {
   port fe_in : in iron-plate   @(0, 6, w)
   port cu_in : in copper-plate @(19, 3, e)
   bx1 = Chest<provider>                         @(6, 0)
@@ -124,7 +124,7 @@ mall = Mall @(1013, 1058)
 
 # E1 (~142k): science, belt-fed beside the mall (map -16..10, 58..72): a gear maker between two
 # red makers, red into the 3 spare labs. Room on the east half for green (inserter + belt) later.
-module Sci0 size 26x14 {
+module Sci0 box (0,0) (25,13) {
   port fe_in : in iron-plate   @(25, 2, e)
   port cu_in : in copper-plate @(25, 8, e)
   port rd_out : out automation-science-pack @(3, 0, n)   # K: red to Lab2 (the labs moved there; at w5 it opened onto fe_pl4)
@@ -153,7 +153,7 @@ net fe_pl4:   fe_sm4 -> sci.fe_in, grn.fe_in, mall.fe_in, hub.fe_in, int.fe_in, 
 
 # G (~184k): green science, its own makers (cable -> circuits -> inserters; gears -> belts), two
 # green makers, packs south to Sci0's labs. Map -6..24, 40..54 (north of Sci0 and the mall).
-module Grn0 size 30x14 {
+module Grn0 box (0,0) (29,13) {
   port fe_in  : in iron-plate   @(3, 13, s)
   port cu_in  : in copper-plate @(9, 13, s)
   port gr_out : out logistic-science-pack @(26, 13, s)
@@ -209,7 +209,7 @@ net stl_out: st_sm -> hub.sl_in, mil.sl_in, blue.sl_in, en3, frm   # H2a: st_bx 
 # 3 requesters feed firearm mags + grenades (iron, coal), piercing rounds (copper, steel) and the
 # brick furnace (stone, coal: a furnace on its own requester, or it smelts the iron); packs go by
 # belt east into Sci0's labs (their 3rd input). Map -42..-19, 58..68.
-module MilH size 22x10 {
+module MilH box (0,0) (21,9) {
   port mi_out : out military-science-pack @(3, 9, s)   # straight down into labs.mi_in (at e5 it sat on fe_pl4)
   # H3a (~796k): steel + stone by belt from their furnaces/drills; iron, coal, copper stay requested
   # (the iron/copper/coal mains won't branch here: the next step moves MilH by the hub)
@@ -243,7 +243,7 @@ mil = MilH @(961, 1058)   # map -39..-18: rq1 inside r3's logistic square, clear
 
 # K: Lab2, every lab in one roomy module of its own on the free west ground (map -42..-20,
 # 71..87): red from Sci0, green from Grn0, military from MilH, each on its own belt.
-module Lab2 size 22x16 {
+module Lab2 box (0,0) (21,15) {
   port rd_in : in automation-science-pack @(21, 3, e)
   port gr_in : in logistic-science-pack   @(21, 8, e)
   port bl_in : in chemical-science-pack   @(6, 0, n)    # B1 (~940k): blue in military's place (a LabRow takes 3 belts); military waits for a 2nd row
@@ -268,7 +268,7 @@ automall = Literal<file="mall-v0.json"> @(1006, 997)   # H1 (~585k, Rory: all th
 # mall (kit roboport) and the kit's storage chests, off the ore (map 15..28, -3..2). Each line
 # belts in to a box of its own; the old boxes are taken up and their plates hauled here.
 # H2a: burner copper, stone, steel. H2b: the iron mains (fe_pl4, burner fe_pl) and cu_pl4.
-module Hub size 14x6 {
+module Hub box (0,0) (13,5) {
   port fe_in  : in iron-plate   @(1, 5, s)
   port fe2_in : in iron-plate   @(3, 5, s)
   port cu_in  : in copper-plate @(5, 5, s)
@@ -294,7 +294,7 @@ hub = Hub @(1015, 997)
 # I1 (~713k, Rory: supply gears and green circuits to the network so the mall's one assembler
 # makes buildings): belt-fed gear + circuit makers N of the hub (map 18..32, -14..-5, inside the kit roboport), their
 # products into filtered storage boxes (passive providers wait on construction-robotics).
-module Int size 15x10 {
+module Int box (0,0) (14,9) {
   port fe_in : in iron-plate   @(3, 9, s)
   port cu_in : in copper-plate @(10, 9, s)
   gw  = Assembler<recipe=iron-gear-wheel>    @(1, 2)
@@ -326,7 +326,7 @@ pj3  = Pumpjack<n=1>                            @(1016, 990)
 # 6.5/11.5/16.5,-9.5; water's east shore at x -12 (y -53..-48). Inside the plant roboport's
 # logistic square (map -47..3, -51..-1). O1 (~780k): coal and steel by belt from HubO, two hub
 # requesters N of the mall (Rory: the hub rule), one belt per machine (no shared belt: MilH's lesson).
-module HubO size 8x4 {
+module HubO box (0,0) (7,3) {
   port c_out : out coal        @(2, 0, n)
   port s_out : out steel-plate @(6, 0, n)
   hc = Chest<requester, item=coal, request=50>        @(2, 2)
@@ -356,7 +356,7 @@ set lm.out -> mbx: logistic=land-mine<600   # ~3560k: was 200, which capped the 
 # 12..37, -40..-27). Petroleum piped from the refinery, sulfur belted from O1's plant, gears and
 # circuits belted from Int; coal, steel, iron, copper off their main lines where they end at the
 # hub (requester chests are locked until construction-robotics); the packs on one belt to Lab2.
-module Blue size 32x16 {
+module Blue box (0,0) (31,15) {
   port pb_in : in plastic-bar        @(0, 3, w)
   port cu_in : in copper-plate       @(0, 11, w)
   port ci_in : in electronic-circuit @(7, 15, s)

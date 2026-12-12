@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 174x64
+box 0,0 173,63
 inst bluchain BluChain origin 4,4 rot 0 sig faab098697
 inst bluchain/b1/0 Asm3B a=engine-unit b=advanced-circuit c=sulfur out=chemical-science-pack recipe=chemical-science-pack origin 78,36 rot 0 sig 8d37bc53c1
 inst bluchain/b1/0/b Beacon origin 78,36 rot 0 sig 0ba690cc2a

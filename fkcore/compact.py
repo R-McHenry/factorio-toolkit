@@ -22,8 +22,9 @@ footprints and belt ends) grown by ``margin`` tiles, and make it the new frame: 
 its place relative to the others, and each of the module's ports moves along its own side to face
 the belt end of its partner inside, so the frame's edge follows what it holds. It repeats while
 the frame shrinks by at least one per cent, every body fits and every net reaches its consumers,
-up to ``rounds`` times. The result writes back (``write``): the module's ``size WxH``, each
-port's ``@(x, y, side)``, each member's ``@(x, y)`` hint, nothing else.
+up to ``rounds`` times. The module's origin never moves: the frame is a box about it that shrinks
+round the bodies. The result writes back (``write``): the module's ``box (x0,y0) (x1,y1)``, each
+port's ``@(x, y, side)``, each moved member's ``@(x, y)`` hint, nothing else.
 
 **The world** above (``fk compact FILE --world``) is the territory placer's (``fkcore.territory``,
 ``fk layout FILE --all --write``): it re-tessellates the smaller frames round what is pinned.
@@ -87,14 +88,14 @@ class Body:
 class Compaction:
     """One module's compaction: the module's spec (``built``), its bodies, the spec over bodies
     (``spec``: bodies first, then the module's ports, fixed), each port's side, and the frame and
-    shift so far (``size``, the frame's columns and rows; ``shift`` (dx, dy) per body from where
-    it stood when formed). The spec's box is the frame's first and last cells."""
+    shift so far (``box``, the frame's first and last cells about the module's origin; ``shift``
+    (dx, dy) per body from where it stood when formed). The spec's box is the frame."""
     module: str
     built: object
     bodies: list
     spec: Spec
     ports: list                 # [(spec index in ``spec``, port key, side)]
-    size: tuple
+    box: tuple
     shift: list
     log: list = field(default_factory=list)
 
@@ -181,25 +182,27 @@ def compaction(flat, cat, module, cp=None):
         if any(d for _i, _g, d in terms) and any(not d for _i, _g, d in terms):
             nets.append(layout.SpecNet(net.name, net.weight, terms, net.stem))
     cspec = Spec(spec.box, list(spec.blocked), insts, nets, Params())
-    size = cells.box_size(spec.box)
-    return Compaction(module, built, bodies, cspec, ports, size, [(0, 0)] * len(bodies))
+    return Compaction(module, built, bodies, cspec, ports, tuple(spec.box),
+                      [(0, 0)] * len(bodies))
 
 
 # -- the squeeze ----------------------------------------------------------------------------------
-def _port_tile(side, k, w, h):
+def _port_tile(side, k, box):
+    """The tile of ``side`` of ``box`` in column (n, s) or row (e, w) ``k``."""
+    x0, y0, x1, y1 = box
     if side == "n":
-        return (k, 0)
+        return (k, y0)
     if side == "s":
-        return (k, h - 1)
+        return (k, y1)
     if side == "w":
-        return (0, k)
-    return (w - 1, k)
+        return (x0, k)
+    return (x1, k)
 
 
-def _place_ports(c, at, w, h):
-    """{spec index: tile}: each port on its side of a w x h frame, facing the nearest belt end of
-    its partners inside (bodies at ``at``), two tiles at least from the next port on its side, in
-    the order the ports stood."""
+def _place_ports(c, at, box):
+    """{spec index: tile}: each port on its side of the frame ``box``, facing the nearest belt end
+    of its partners inside (bodies at ``at``), two tiles at least from the next port on its side,
+    in the order the ports stood."""
     spec = c.spec
     occupied = set()
     for i, a in at.items():
@@ -220,39 +223,39 @@ def _place_ports(c, at, w, h):
                     d = abs(t[0] - cur[0]) + abs(t[1] - cur[1])
                     if best is None or (d, t) < best:
                         best = (d, t)
-        along = w if side in "ns" else h
+        lo, hi = (box[0], box[2]) if side in "ns" else (box[1], box[3])
         if best is None:
             k = cur[0] if side in "ns" else cur[1]
         else:
             k = best[1][0] if side in "ns" else best[1][1]
-        want[pi] = (side, max(0, min(along - 1, k)), cur[0] if side in "ns" else cur[1])
+        want[pi] = (side, max(lo, min(hi, k)), cur[0] if side in "ns" else cur[1])
     out = {}
     for side in "nesw":
-        along = w if side in "ns" else h
+        lo, hi = (box[0], box[2]) if side in "ns" else (box[1], box[3])
         on = sorted((v[2], pi, v[1]) for pi, v in want.items() if v[0] == side)
-        ks, last = [], -2
+        ks, last = [], lo - 2
         for _old, pi, k in on:
             k = max(k, last + 2)
             ks.append([pi, k])
             last = k
-        over = (ks[-1][1] - (along - 1)) if ks else 0
-        if over > 0:                     # pushed past the far corner: slide them back
-            nxt = along + 1
+        over = (ks[-1][1] - hi) if ks else 0
+        if over > 0:                     # pushed past the far end: slide them back
+            nxt = hi + 2
             for e in reversed(ks):
                 e[1] = min(e[1], nxt - 2)
                 nxt = e[1]
         taken = set()
         for pi, k in ks:
-            k = max(0, k)
-            for d in range(along):               # off a body's tile, nearest first
-                hit = [kk for kk in (k + d, k - d) if 0 <= kk < along
-                       and _port_tile(side, kk, w, h) not in occupied
-                       and _port_tile(side, kk, w, h) not in taken]
+            k = max(lo, k)
+            for d in range(hi - lo + 1):         # off a body's tile, nearest first
+                hit = [kk for kk in (k + d, k - d) if lo <= kk <= hi
+                       and _port_tile(side, kk, box) not in occupied
+                       and _port_tile(side, kk, box) not in taken]
                 if hit:
                     k = hit[0]
                     break
-            taken.add(_port_tile(side, k, w, h))
-            out[pi] = _port_tile(side, k, w, h)
+            taken.add(_port_tile(side, k, box))
+            out[pi] = _port_tile(side, k, box)
     return out
 
 
@@ -263,14 +266,14 @@ def _reach_all(res, c):
 def _state(c):
     """A copy of what a squeeze changes: the bodies' and ports' spec instances, the box, the
     frame and the shifts."""
-    return ([(si.at, si.shapes) for si in c.spec.insts], c.spec.box, c.size, list(c.shift))
+    return ([(si.at, si.shapes) for si in c.spec.insts], c.spec.box, c.box, list(c.shift))
 
 
 def _restore_state(c, st):
-    insts, box, size, shift = st
+    insts, sbox, box, shift = st
     for si, (at, shapes) in zip(c.spec.insts, insts):
         si.at, si.shapes = at, shapes
-    c.spec.box, c.size, c.shift = box, size, list(shift)
+    c.spec.box, c.box, c.shift = sbox, box, list(shift)
 
 
 def _set_ports(c, tiles):
@@ -316,15 +319,17 @@ def _push_axis(boxes, lo, hi, gap, axis):
     return [pos[i] - boxes[i][a0] for i in range(n)]
 
 
-def _push(spec, nb, here, ax, ay, fw, fh, m, gap):
-    """The bodies at ``here`` moved by (-ax, -ay) into a fw x fh frame and pushed in along each
-    axis that shrank (``_push_axis``), ``m`` cells off the edge. -> the new positions or None."""
-    at = [(x - ax, y - ay, 0) for x, y, _r in here]
-    for axis, (s, lim) in enumerate(((ax, fw), (ay, fh))):
+def _push(spec, nb, here, ax, ay, box, m, gap):
+    """The bodies at ``here`` pushed into the frame ``box`` along each axis that shrank (by
+    ``ax`` or ``ay`` at each end; ``_push_axis``), ``m`` cells off the edge. -> the new positions
+    or None."""
+    at = [(x, y, 0) for x, y, _r in here]
+    for axis, s in enumerate((ax, ay)):
         if not s:
             continue
         boxes = [_boxes(spec, i, at[i]) for i in range(nb)]
-        shift = _push_axis(boxes, m, lim - m - 1, gap, axis)
+        lo, hi = (box[0], box[2]) if axis == 0 else (box[1], box[3])
+        shift = _push_axis(boxes, lo + m, hi - m, gap, axis)
         if shift is None:
             return None
         at = [(a[0] + shift[i], a[1], 0) if axis == 0 else (a[0], a[1] + shift[i], 0)
@@ -332,17 +337,17 @@ def _push(spec, nb, here, ax, ay, fw, fh, m, gap):
     return at
 
 
-def _cut(spec, nb, here, ax, ay, fw, fh, m):
-    """The bodies at ``here`` moved by (-ax, -ay) into a fw x fh frame; one no longer inside the
-    margin is taken off (None): the next squeeze places it again where it fits nearest its
-    partners (the layout's start)."""
+def _cut(spec, nb, here, box, m):
+    """The bodies at ``here`` in the frame ``box``; one no longer inside the margin is taken off
+    (None): the next squeeze places it again where it fits nearest its partners (the layout's
+    start)."""
     at = []
     for i, (x, y, _r) in enumerate(here):
-        nx, ny = x - ax, y - ay
         tiles, groups = spec.insts[i].shapes[0]
         pts = list(tiles) + [t for g in groups for t in g]
-        inside = all(m <= nx + dx <= fw - m - 1 and m <= ny + dy <= fh - m - 1 for dx, dy in pts)
-        at.append((nx, ny, 0) if inside else None)
+        inside = all(box[0] + m <= x + dx <= box[2] - m and box[1] + m <= y + dy <= box[3] - m
+                     for dx, dy in pts)
+        at.append((x, y, 0) if inside else None)
     return at
 
 
@@ -376,7 +381,7 @@ def squeeze(c, cp=None):
     spec = c.spec
     nb = len(c.bodies)
     out = []
-    w, h = c.size
+    box = tuple(c.box)
     good = _state(c)
     forced = None                 # (the frame before it) while a forced squeeze is pending
     for r in range(cp.rounds):
@@ -389,7 +394,7 @@ def squeeze(c, cp=None):
             unreached = len({n for n, _t in res.unreached})
             _restore_state(c, good)
             out.append(f"squeeze {r + 1}: {nofit} bodies fit nowhere, {unreached} nets unreached "
-                       f"in {w}x{h}: back to {c.size[0]}x{c.size[1]}, stop")
+                       f"in {_bt(box)}: back to {_bt(c.box)}, stop")
             forced = None
             break
         xs, ys = [], []
@@ -404,71 +409,79 @@ def squeeze(c, cp=None):
                     xs.append(x + dx)
                     ys.append(y + dy)
         m = cp.margin
-        bx0, by0 = max(0, min(xs) - m), max(0, min(ys) - m)
-        bx1, by1 = min(w, max(xs) + 1 + m), min(h, max(ys) + 1 + m)
-        nw, nh = bx1 - bx0, by1 - by0
+        nbox = (max(box[0], min(xs) - m), max(box[1], min(ys) - m),
+                min(box[2], max(xs) + m), min(box[3], max(ys) + m))
+        nw, nh = cells.box_size(nbox)
         belts = sum(max(0, v) for v in res.after) // layout.MILLI
-        ref = forced or (w, h)
-        gain = 1000 - (nw * nh * 1000) // max(1, ref[0] * ref[1])
-        out.append(f"squeeze {r + 1}: frame {ref[0]}x{ref[1]} -> {nw}x{nh} ({gain / 10:.1f}% less"
+        ref = forced or box
+        rw, rh = cells.box_size(ref)
+        gain = 1000 - (nw * nh * 1000) // max(1, rw * rh)
+        out.append(f"squeeze {r + 1}: frame {_bt(ref)} -> {_bt(nbox)} ({gain / 10:.1f}% less"
                    f"{', forced' if forced else ''}), estimated belts {belts}, {res.sweeps} sweeps, "
                    f"{took:.1f} s")
         forced = None
         for i in range(nb):
             x, y, _rot = res.at[i]
-            spec.insts[i].at = (x - bx0, y - by0, 0)
+            spec.insts[i].at = (x, y, 0)
             ox, oy = c.bodies[i].origin
-            c.shift[i] = (x - bx0 - ox, y - by0 - oy)
-        _set_ports(c, _place_ports(c, {i: spec.insts[i].at for i in range(nb)}, nw, nh))
-        spec.box, spec.blocked = (0, 0, nw - 1, nh - 1), []
-        w, h = nw, nh
-        c.size = (w, h)
+            c.shift[i] = (x - ox, y - oy)
+        _set_ports(c, _place_ports(c, {i: spec.insts[i].at for i in range(nb)}, nbox))
+        spec.box, spec.blocked = nbox, []
+        box = nbox
+        c.box = box
         good = _state(c)
         if gain >= cp.min_gain or r + 1 >= cp.rounds:
             continue
         # forced: a twenty-fifth of a side off each end, the bodies pushed in along that axis
+        w, h = cells.box_size(box)
         sx, sy = max(2, w // 25), max(2, h // 25)
         here = [spec.insts[i].at for i in range(nb)]
         ports_here = [spec.insts[pi].shapes for pi, _k, _s in c.ports]
         got = None
         for ax, ay, cut in ((sx, sy, False), (0, sy, False), (sx, 0, False), (sx, sy, True)):
-            fw, fh = w - 2 * ax, h - 2 * ay
+            fbox = (box[0] + ax, box[1] + ay, box[2] - ax, box[3] - ay)
+            fw, fh = cells.box_size(fbox)
             if fw <= 2 * m or fh <= 2 * m:
                 continue
-            at = _cut(spec, nb, here, ax, ay, fw, fh, m) if cut else \
-                _push(spec, nb, here, ax, ay, fw, fh, m, cp.gap)
+            at = _cut(spec, nb, here, fbox, m) if cut else \
+                _push(spec, nb, here, ax, ay, fbox, m, cp.gap)
             if at is None:
                 continue
             for i in range(nb):
                 spec.insts[i].at = at[i]
-            _set_ports(c, _place_ports(c, {i: at[i] for i in range(nb)}, fw, fh))
-            spec.box = (0, 0, fw - 1, fh - 1)
+            _set_ports(c, _place_ports(c, {i: at[i] for i in range(nb)}, fbox))
+            spec.box = fbox
             if cut or _valid(spec, nb):     # a cut is judged by the squeeze that places it
-                got = (fw, fh)
+                got = fbox
                 break
             for i in range(nb):
                 spec.insts[i].at = here[i]
             for (pi, _k, _s), sh in zip(c.ports, ports_here):
                 spec.insts[pi].shapes = sh
-            spec.box = (0, 0, w - 1, h - 1)
+            spec.box = box
         if got is None:
             out.append("  no frame a twenty-fifth smaller holds the bodies pushed in: stop")
             break
-        forced = (w, h)
-        w, h = got
+        forced = box
+        box = got
     if forced:                    # the rounds ran out on a forced frame no squeeze placed
         _restore_state(c, good)
     c.log.extend(out)
     return out
 
 
+def _bt(b):
+    """A box as the source writes it: ``(x0,y0) (x1,y1)``."""
+    return f"({b[0]},{b[1]}) ({b[2]},{b[3]})"
+
+
 # -- writing it back ------------------------------------------------------------------------------
-_SIZE = re.compile(r"\bsize\s+\d+\s*x\s*\d+")
+_BOX = re.compile(r"\bbox\s*\(\s*-?\d+\s*,\s*-?\d+\s*\)\s*\(\s*-?\d+\s*,\s*-?\d+\s*\)")
 _PORTPOS = re.compile(r"@\(\s*-?\d+\s*,\s*-?\d+\s*,\s*([nesw][LR]?)\s*\)")
 
 
 def write(c, flat, cat, path):
-    """Write ``c`` into the source: the module line's ``size``, each port's position, each moved
+    """Write ``c`` into the source: the module line's ``box``, each port's position, each moved
     member's hint. -> (the file written, lines changed)."""
     src = layout._module_file(path, c.module) or os.path.abspath(path)
     with open(src, encoding="utf-8") as fh:
@@ -478,8 +491,8 @@ def write(c, flat, cat, path):
                   if re.match(rf"\s*module\s+{re.escape(c.module)}\b", ln)), None)
     if mline is None:
         raise ValueError(f"no module {c.module} in {src}")
-    w, h = c.size
-    new = _SIZE.sub(f"size {w}x{h}", lines[mline], count=1)
+    x0, y0, x1, y1 = c.box
+    new = _BOX.sub(f"box {_bt(c.box)}", lines[mline], count=1)
     if new != lines[mline]:
         lines[mline] = new
         changed += 1
@@ -492,7 +505,7 @@ def write(c, flat, cat, path):
         for j in range(mline + 1, end):
             if re.match(rf"\s*port\s+{re.escape(name)}\s*:", lines[j]):
                 code, hash_, comment = lines[j].partition("#")
-                cx, cy = {"n": (k, 0), "s": (k, h - 1), "w": (0, k), "e": (w - 1, k)}[side]
+                cx, cy = {"n": (k, y0), "s": (k, y1), "w": (x0, k), "e": (x1, k)}[side]
                 code2 = _PORTPOS.sub(lambda mm: f"@({cx}, {cy}, {mm.group(1)})", code, count=1)
                 if code2 != code:
                     lines[j] = code2 + hash_ + comment
@@ -524,7 +537,7 @@ def sealed_modules(flat):
     own (what a squeeze can move), in source order, each once."""
     seen = []
     for inst in flat.scopes.get("", {}).values():
-        if inst.module is None or inst.size is None or inst.module in seen:
+        if inst.module is None or inst.box is None or inst.module in seen:
             continue
         if "patch" in inst.hints:
             continue
@@ -540,7 +553,7 @@ def sealed_modules(flat):
 def _head(c, cp):
     return (f"compact {c.module}: {len(c.bodies)} bodies from "
             f"{sum(len(b.members) for b in c.bodies)} instances, {len(c.ports)} ports, "
-            f"{len(c.spec.nets)} nets; frame {c.size[0]}x{c.size[1]}; pull {cp.pull}, "
+            f"{len(c.spec.nets)} nets; frame {_bt(c.box)}; pull {cp.pull}, "
             f"gap {cp.gap}, margin {cp.margin}")
 
 
@@ -564,21 +577,21 @@ def module_flat(path, module, cat):
 
 def _squeeze_one(path, module, cpd):
     """A worker's squeeze of one module, elaborated alone (``module_flat``): -> (the squeeze
-    lines, size, shifts, {port spec index: tile})."""
+    lines, box, shifts, {port spec index: tile})."""
     from .catalog import Catalog
     cp = CParams(**cpd)
     cat = Catalog.load()
     c = compaction(module_flat(path, module, cat), cat, module, cp)
     lines = squeeze(c, cp)
     tiles = {pi: c.spec.insts[pi].shapes[0][1][0][0] for pi, _k, _s in c.ports}
-    return lines, c.size, list(c.shift), tiles
+    return lines, c.box, list(c.shift), tiles
 
 
 def compact_file(path, cat, modules=None, cp=None, write_=False, log=print, jobs=1):
     """Squeeze each module of ``modules`` (default ``sealed_modules`` of the design at ``path``),
     each elaborated alone (``module_flat``); with ``write_`` the results go into the source;
     ``jobs`` > 1 squeezes that many modules at once, each in a process of its own (the squeeze
-    is the same). -> {module: (old size, new size)}."""
+    is the same). -> {module: (old box, new box)}."""
     from .elaborate import elaborate_file
     cp = cp or CParams()
     mods = list(modules or sealed_modules(elaborate_file(path, cat)))
@@ -601,14 +614,14 @@ def compact_file(path, cat, modules=None, cp=None, write_=False, log=print, jobs
         except ValueError as exc:
             log(f"compact {mod}: {exc}")
             continue
-        old = c.size
+        old = c.box
         log(_head(c, cp))
         if isinstance(done.get(mod), Exception):
             log(f"  failed: {type(done[mod]).__name__}: {done[mod]}")
             continue
         if mod in done:
-            lines, size, shift, tiles = done[mod]
-            c.size, c.shift = tuple(size), [tuple(s) for s in shift]
+            lines, box, shift, tiles = done[mod]
+            c.box, c.shift = tuple(box), [tuple(s) for s in shift]
             for pi, t in tiles.items():
                 c.spec.insts[pi] = SpecInst(c.spec.insts[pi].name, [([], [[tuple(t)]])] * 4,
                                             (0, 0, 0), False)
@@ -616,10 +629,10 @@ def compact_file(path, cat, modules=None, cp=None, write_=False, log=print, jobs
             lines = squeeze(c, cp)
         for line in lines:
             log(f"  {line}")
-        got[mod] = (old, c.size)
-        if write_ and c.size != old:
+        got[mod] = (old, c.box)
+        if write_ and c.box != old:
             src, n = write(c, flat, cat, path)
-            log(f"  wrote {n} lines into {os.path.basename(src)}: size {c.size[0]}x{c.size[1]}")
+            log(f"  wrote {n} lines into {os.path.basename(src)}: box {_bt(c.box)}")
     return got
 
 
@@ -752,27 +765,39 @@ def world(path, cat, modules=None, log=print):
 
 
 #: the build of one module alone on paper (``alone_build``): the flower's own steps, no terrain
-ALONE_SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
-read_surface    nauvis
-read_terrain    none
-elaborate
-size
-report_rates
-place
-route           --only stale --effort high --hand any
-hands           maximize --allow inserter,fast-inserter,bulk-inserter
-tier            maximize --all --allow yellow,red,blue
-cover power     --pole any
-floorplan
-report_checks
-write_layout
-"""
+ALONE_SCRIPT = '''"""nauvis.build.py (fkcore.compact): one module alone on paper."""
+import sys
+
+from fkcore.build import *  # noqa: F403 - the steps
+
+
+def build(game):
+    d = read_surface(game, "nauvis",
+                     unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = read_terrain(d, "none")
+    d = elaborate(d)
+    d = size(d)
+    d = report_rates(d)
+    d = place(d)
+    d = route(d, only="stale", effort="high", hand="any", ug=["yellow", "red", "blue"])
+    d = hands(d, "maximize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+    d = tier(d, "maximize", every=True, allow=["yellow", "red", "blue"])
+    d = cover_power(d, pole="any")
+    d = floorplan(d)
+    d = checks(d)
+    return write_layout(d)
+
+
+if __name__ == "__main__":
+    build(sys.argv[1])
+'''
 
 
 def alone_build(path, module, dest, script=ALONE_SCRIPT):
     """Build sealed module ``module`` alone on paper, the level below the world (each level
     clean alone before composing): a folder ``dest`` with the design's sources, a one-line
-    design (``m = M @(1, 1)`` on a plot a tile bigger round it), its surface file and ``script``;
+    design (``m = M`` placed so its box starts at (1, 1), on a plot a tile bigger round it), its
+    surface file and ``script``;
     the build runs there in a process of its own. -> {"unrouted", "open", "route_s", "build_s",
     "exit", "levels"} read from its ``out``."""
     from .elaborate import elaborate_file
@@ -789,18 +814,22 @@ def alone_build(path, module, dest, script=ALONE_SCRIPT):
         if f.endswith(".json") and not f.endswith(".terrain.json"):
             shutil.copy2(os.path.join(folder, f), os.path.join(dest, f))
     name = "alone"
-    with open(os.path.join(dest, name + ".fk"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f'import {module} from "{os.path.basename(src)}"\nm = {module} @(1, 1)\n')
-    flat = elaborate_file(os.path.join(dest, name + ".fk"), Catalog.load())
-    w, h = flat.insts["m"].size
+    design = os.path.join(dest, name + ".fk")
+    with open(design, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f'import {module} from "{os.path.basename(src)}"\nm = {module} @(0, 0)\n')
+    x0, y0, x1, y1 = elaborate_file(design, Catalog.load()).insts["m"].box
+    w, h = x1 - x0 + 1, y1 - y0 + 1
+    with open(design, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f'import {module} from "{os.path.basename(src)}"\n'
+                 f'm = {module} @({1 - x0}, {1 - y0})\n')
     with open(os.path.join(dest, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size "
-                 f"{int(w) + 2}x{int(h) + 2}\n")
-    with open(os.path.join(dest, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 box 0,0 "
+                 f"{int(w) + 1},{int(h) + 1}\n")
+    with open(os.path.join(dest, "nauvis.build.py"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(script)
     outd = os.path.join(dest, "out")
     for _ in range(2):     # once more on an error before the report (a file lock on Windows)
-        code, secs = build(dest, "nauvis.build.fkb", os.path.join(dest, "build.log"))
+        code, secs = build(dest, "nauvis.build.py", os.path.join(dest, "build.log"))
         if code == 0 or os.path.exists(os.path.join(outd, "report_checks.txt")):
             break
         shutil.rmtree(outd, ignore_errors=True)
@@ -835,11 +864,11 @@ def alone_gate(path, modules, root, log=print):
     return out
 
 
-def build(folder, fkb, log_path=None, env=None):
-    """``fk build FKB`` in ``folder`` (a subprocess, this Python and PYTHONPATH). ->
+def build(folder, script, log_path=None, env=None):
+    """``fk build SCRIPT`` in ``folder`` (a subprocess, this Python and PYTHONPATH). ->
     (exit code, seconds)."""
     t0 = time.time()
-    cmd = [sys.executable, "-u", "-m", "fkcore", "build", fkb]   # -u: the log as it goes
+    cmd = [sys.executable, "-u", "-m", "fkcore", "build", script]   # -u: the log as it goes
     env = dict(env or os.environ)
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # this fkcore, any cwd
     env["PYTHONPATH"] = os.pathsep.join([here] + [p for p in [env.get("PYTHONPATH")] if p])
@@ -886,7 +915,7 @@ def _save(state_path, state):
         json.dump(state, fh, indent=1)
 
 
-def loop(path, cat, fkb, rounds=3, modules=None, cp=None, log=print):
+def loop(path, cat, script, rounds=3, modules=None, cp=None, log=print):
     """The compaction loop with the build (the module docstring). A round squeezes every module
     not frozen and builds each alone: one that leaves a net unrouted alone goes back to the best
     round's file and is squeezed again with gap and margin a tile looser (its slack), frozen
@@ -967,7 +996,7 @@ def loop(path, cat, fkb, rounds=3, modules=None, cp=None, log=print):
         if code:
             log(f"  the world placer failed ({code}): stop")
             break
-        bcode, secs = build(folder, fkb, os.path.join(root, f"build-r{k}.log"))
+        bcode, secs = build(folder, script, os.path.join(root, f"build-r{k}.log"))
         nums = numbers()
         nums["build_s"] = round(secs)  # scan: seconds
         levels = route_levels(os.path.join(outd, "route.txt"))

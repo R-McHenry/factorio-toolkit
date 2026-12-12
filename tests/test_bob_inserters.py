@@ -13,7 +13,7 @@ import unittest
 from unittest import mock
 
 from fkcore import arms, centres, codec, connect, lanes, route, settings, supply
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore import fkp as fkpmod
 from fkcore import lanesearch
 from fkcore.catalog import Catalog
@@ -21,7 +21,7 @@ from fkcore.catalog import Catalog
 CAT = Catalog.load()
 
 #: a requester chest diagonal to a provider: no straight inserter links them
-DIAG = """module Diag size 8x8 {
+DIAG = """module Diag box (0,0) (7,7) {
   q  = Chest<requester, item=iron-plate, rate=0.5> @(2, 2)
   b  = Chest<provider> @(3, 3)
   net x: q -> b
@@ -29,7 +29,7 @@ DIAG = """module Diag size 8x8 {
 h = Diag @(2, 2)
 """
 #: two chests three tiles apart: one inserter between them reaches 1 and 2 (0.5/s: one hand carries it)
-FAR = """module Far size 10x6 {
+FAR = """module Far box (0,0) (9,5) {
   q  = Chest<requester, item=iron-plate, rate=0.5> @(1, 2)
   b  = Chest<provider> @(4, 2)
   net x: q -> b
@@ -53,9 +53,20 @@ def _put_ins(lay, key, x, y, d, **attrs):
 
 
 
-def _run_keeping_sizing(path, sizing, **kw):
-    """scriptmod.run_fkb(path) with ``sizing`` (a dict) given the last route's ``Routed.sizing``: the
-    build's own sizing (its ``RouteCtx``'s need and hand rate), gone on return (5.0)."""
+def _steps(game):
+    d = fb.read_surface(game, "nauvis", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "none")
+    d = fb.elaborate(d, sized=False)
+    d = fb.place(d)
+    d = fb.route(d, only="stale", hand="any", ug="yellow")
+    return fb.write_layout(d)
+
+
+def _run_keeping_sizing(root, sizing, **kw):
+    """The build (``_steps``) run on ``root`` with ``sizing`` (a dict) given the last route's
+    ``Routed.sizing``: the build's own sizing (its ``RouteCtx``'s need and hand rate), gone on
+    return (5.0)."""
     real = route.route_layout
 
     def spy(*a, **k):
@@ -64,7 +75,7 @@ def _run_keeping_sizing(path, sizing, **kw):
         sizing.update(r.sizing)
         return r
     with mock.patch.object(route, "route_layout", spy):
-        return scriptmod.run_fkb(path, resume=False, **kw)
+        return buildrun.call(_steps, root, resume=False, **kw)
 
 class Paper(unittest.TestCase):
     """A paper Sea Block game (FK_PACK=seablock) with an ``out/avail.json``."""
@@ -81,11 +92,7 @@ class Paper(unittest.TestCase):
         os.environ["FK_PACK"] = pack
         for name, body in (("t.fk", text),
                            ("nauvis.surface", "surface nauvis\nterrain none\n"
-                                              "place t = t origin 0,0 rot 0 size 30x30\n"),
-                           ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                                "read_surface nauvis\nread_terrain none\n"
-                                                "elaborate\nplace\n"
-                                                "route --only stale --hand any --ug yellow\nwrite_layout\n")):
+                                              "place t = t origin 0,0 rot 0 box 0,0 29,29\n")):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(body)
         if techs is not None:
@@ -95,10 +102,9 @@ class Paper(unittest.TestCase):
                                         _row("fast-inserter", 0, False)],
                            "recipes": [], "research": {"techs": techs}}, fh)
         self.sizing = {}
-        code, ctx = _run_keeping_sizing(os.path.join(self.dir, "nauvis.build.fkb"), self.sizing,
-                                        cat=CAT, echo=lambda _l: None)
-        self.assertEqual(code, 0, ctx.log)
-        return centres.enter(ctx.layouts["t"], CAT)
+        got = _run_keeping_sizing(self.dir, self.sizing, echo=lambda _l: None)
+        self.assertEqual(got.code, 0, got.log)
+        return centres.enter(got.value.layouts["t"], CAT)
 
     def laid(self, lay):
         return [e for e in lay.entities.values() if e.owner.startswith("~")]
@@ -228,7 +234,7 @@ class RouterTest(Paper):
 
     def test_k_taps_still_lay(self):
         # 3.0's k-inserter work keeps working with the extra spots (test_route_taps' cable)
-        cable = """module Cab size 20x14 {
+        cable = """module Cab box (0,0) (19,13) {
   q  = Chest<requester, item=copper-plate, rate=2> @(1, 6)
   a1 = Assembler<recipe=copper-cable> @(8, 3)
   a2 = Assembler<recipe=copper-cable> @(8, 10)

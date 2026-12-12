@@ -18,7 +18,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 from fkcore import cover, lang, route
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import LEVEL_NETS, elaborate
 
@@ -53,7 +53,7 @@ class FlatOnPaperTest(unittest.TestCase):
         self.assertEqual(checks(nets(LEVEL_NETS), "flat"), [])
 
     def test_a_module_instanced_twice_is_named_once(self):
-        src = (f"module Many size {2 * (LEVEL_NETS + 1)}x6 {{\n" + nets(LEVEL_NETS + 1) + "}\n"
+        src = (f"module Many box (0,0) ({2 * (LEVEL_NETS + 1) - 1},5) {{\n" + nets(LEVEL_NETS + 1) + "}\n"
                "a = Many @(0, 0)\nb = Many @(0, 10)\n")
         got = checks(src, "flat")
         self.assertEqual([c.where for c in got], ["module Many"])
@@ -62,12 +62,12 @@ class FlatOnPaperTest(unittest.TestCase):
     def test_sealed_sub_units_split_the_count(self):
         # the same nets, three to a sealed cell: no level routes more than three
         cells = "".join(f"u{k} = Cell @(0, {8 * k})\n" for k in range((LEVEL_NETS + 1) // 3 + 1))
-        src = "module Cell size 6x6 {\n" + nets(3) + "}\n" + cells
+        src = "module Cell box (0,0) (5,5) {\n" + nets(3) + "}\n" + cells
         self.assertEqual(checks(src, "flat"), [])
 
 
 class PortsTouchTest(unittest.TestCase):
-    MOD = """module Chem size 12x8 {{
+    MOD = """module Chem box (0,0) (11,7) {{
   port w_in : in water @({a}, 7, s)
   port g_in : in {g} @({b}, 7, s)
   m = Machine<entity=chemical-plant, recipe=sulfuric-acid> @(4, 2)
@@ -91,7 +91,7 @@ c = Chem @(0, 0)
         self.assertEqual(checks(self.MOD.format(a=3, b=4, g="water"), "ports-touch"), [])
 
 
-WORLD = """module Gears size 16x8 {
+WORLD = """module Gears box (0,0) (15,7) {
   port fe_in : in iron-plate @(0, 1, w)
   port g_out : out iron-gear-wheel @(15, 6, e)
   ga = Assembler<recipe=iron-gear-wheel> @(4, 4)
@@ -108,6 +108,17 @@ net ga: a.g_out, b.g_out -> box
 """
 
 
+def _steps(game):
+    d = fb.read_surface(game, "nauvis", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "none")
+    d = fb.elaborate(d, sized=False)
+    d = fb.place(d)
+    d = fb.route(d, only="stale", ug="yellow")
+    d = fb.checks(d)
+    return fb.write_layout(d)
+
+
 class LevelLinesTest(unittest.TestCase):
     """The route step's `level` lines on a world of two sealed twins (test_compiled's world)."""
 
@@ -116,11 +127,7 @@ class LevelLinesTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("t.fk", WORLD)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
-                                     "place t = t origin 0,0 rot 0 size 60x50\n")
-        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "place\nroute --only stale --ug yellow\n"
-                                       "report_checks\nwrite_layout\n")
+                                     "place t = t origin 0,0 rot 0 box 0,0 59,49\n")
 
     def write(self, name, text):
         with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -131,9 +138,8 @@ class LevelLinesTest(unittest.TestCase):
             return fh.read()
 
     def build(self):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+        ctx = buildrun.call(_steps, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(ctx.code, 0, ctx.log)
         return self.read("out/route.txt"), self.read("out/report_checks.txt"), ctx
 
     def test_one_line_per_level_that_searched(self):

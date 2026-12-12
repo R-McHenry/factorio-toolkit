@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from fkcore import centres, codec, connect, expand, fkp, lang, route
-from fkcore import script as scriptmod
+from fkcore import buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, elaborate_file
 
@@ -153,10 +153,11 @@ class LabFluidsFlowTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.dir = tempfile.mkdtemp(prefix="fkfluids-")
-        for name in ("steam.fk", "sulfur.fk", "lab.surface", "lab.build.fkb"):
+        for name in ("steam.fk", "sulfur.fk", "lab.surface", "lab.build.py"):
             shutil.copy(os.path.join(GAME, name), cls.dir)
-        cls.code, cls.ctx = scriptmod.run_fkb(os.path.join(cls.dir, "lab.build.fkb"), cat=CAT,
-                                     echo=lambda _l: None, resume=False)
+        cls.ctx = buildrun.run(os.path.join(cls.dir, "lab.build.py"), cls.dir,
+                               echo=lambda _l: None, resume=False)
+        cls.code = cls.ctx.code
 
     @classmethod
     def tearDownClass(cls):

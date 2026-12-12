@@ -23,7 +23,7 @@ CAT = Catalog.load()
 
 MALL = """\
 fkp 2 factory mall
-size 8x4
+box 0,0 7,3
 e am_n/m0 decider-combinator 0,1
 e am_p/m0 arithmetic-combinator 2,1
 e am_t/m0 wooden-chest 4,0

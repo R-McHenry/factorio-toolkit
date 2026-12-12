@@ -6,14 +6,15 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import compose, connect, fkp, look, scene, steps
-from fkcore import fkb as fkbmod, script as scriptmod, togame as togamemod
+from fkcore import buildrun, compose, connect, fkp, look, scene, steps
+from fkcore import build as B, togame as togamemod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate_file
 
 CAT = Catalog.load()
 GAME = os.path.join(os.path.dirname(__file__), "..", "games", "redgreen")
-SOURCES = ("main.fk", "nauvis.surface", "nauvis.build.fkb")
+SOURCES = ("main.fk", "nauvis.surface", "nauvis.build.py")
+UNREAD = {"hand": "fast-inserter", "pole": "medium-electric-pole"}
 
 #: 2.0.4 A2: a game codebase the size of the live run's shop: one crafter into a provider chest,
 #: the shape of the shop.fkp whose old recipe the stale checkpoints kept. The surface is mall and
@@ -31,46 +32,88 @@ surface  mall
 mode     lab
 terrain  none
 catalog  base
-place gear = shop origin 0,0 rot 0 size 30x20
+place gear = shop origin 0,0 rot 0 box 0,0 29,19
 """
-#: the live run's script order: diff and report_bom before write_layout, robots before power, so
-#: a host `--from diff` (the reported failure) runs write_layout after the layout steps.
-SHOP_SCRIPT = """\
-read_surface    mall
-read_terrain    none
-elaborate
-size
-place
-route           --only stale --effort normal
-tier            minimize --allow yellow
-cover robots logistic
-cover power     --pole medium-electric-pole
-floorplan
-report_checks
-diff --scope stale
-report_bom      --stock none
-write_layout
-apply           --scope stale
-stop_on         invariant
-unread          hand=fast-inserter pole=medium-electric-pole   # holds from the first step
-"""
+
+
+def shop_steps(game):
+    """The live run's script order: robots before power, report_bom before write_layout (its
+    game lines, diff and apply, are no build's now)."""
+    d = B.read_surface(game, "mall", cat=CAT, unread=UNREAD)
+    d = B.stop_on(d, "invariant")
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d)
+    d = B.size(d)
+    d = B.place(d)
+    d = B.route(d, only="stale", effort="normal", ug=["yellow"])   # the tier step's allow list
+    d = B.tier(d, "minimize", allow=["yellow"])
+    d = B.cover_robots(d, "logistic")
+    d = B.cover_power(d, pole="medium-electric-pole")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    d = B.report_bom(d)
+    return B.write_layout(d)
+
+
+def redgreen_steps(game, stops=("invariant",), checks_later=False):
+    """games/redgreen's build script as it ships, with ``stops`` its stop codes;
+    ``checks_later``: report_checks after the routed rates, as a later step."""
+    d = B.read_surface(game, "nauvis", cat=CAT, unread=UNREAD)
+    d = B.stop_on(d, *stops)
+    d = B.read_terrain(d, "none")
+    d = B.run_models(d)
+    d = B.elaborate(d)
+    d = B.size(d)
+    d = B.report_rates(d)
+    d = B.place(d)
+    d = B.route(d, only="stale", retry_failed="changed", failed="keep", effort="normal",
+                group_budget=10, hand="any", ug="yellow")
+    d = B.hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+    d = B.tier(d, "minimize", allow=["yellow"])
+    d = B.cover_power(d, pole="medium-electric-pole")
+    d = B.cover_robots(d, "logistic")
+    d = B.floorplan(d)
+    if not checks_later:
+        d = B.checks(d)
+    d = B.report_bom(d)
+    d = B.write_layout(d)
+    B.report_rates(d, later=True)
+    if checks_later:
+        B.checks(d, later=True)
+    return d
+
+
+def small_steps(game, only="stale", plan=True):
+    """A small game's build: read, place, route (ribbon tunnels yellow), floorplan, write."""
+    d = B.read_surface(game, "nauvis", cat=CAT, unread=UNREAD)
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d)
+    d = B.place(d)
+    d = B.route(d, only=only, ug="yellow")
+    if plan:
+        d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
 
 
 class BuildTest(unittest.TestCase):
-    """The red-green part of main, built by its script (``script.run_fkb``)."""
+    """The red-green part of main, built by its script (``games/redgreen/nauvis.build.py``)."""
 
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fkbuild-")
         for name in SOURCES:
             shutil.copy(os.path.join(GAME, name), self.dir)
-        self.script = os.path.join(self.dir, "nauvis.build.fkb")
+        self.script = os.path.join(self.dir, "nauvis.build.py")
 
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
-    def build(self, to=None):
-        return scriptmod.run_fkb(self.script, CAT, echo=lambda _line: None, to=to,
-                                 resume=False)
+    def build(self, fn=None, **kw):
+        """The game's script (or ``fn`` with ``kw``) built in self.dir. -> BuildRun"""
+        if fn is None:
+            return buildrun.run(self.script, self.dir, echo=lambda _line: None, resume=False)
+        return buildrun.call(lambda g: fn(g, **kw), self.dir, echo=lambda _line: None,
+                             resume=False)
 
     def read(self, name):
         with open(os.path.join(self.dir, name), encoding="utf-8") as fh:
@@ -80,16 +123,15 @@ class BuildTest(unittest.TestCase):
         """The A2 game codebase under self.dir/shop, written from scratch."""
         folder = os.path.join(self.dir, "shop")
         os.makedirs(folder, exist_ok=True)
-        for name, text in (("shop.fk", fk or SHOP_FK), ("mall.surface", SHOP_SURFACE),
-                           ("mall.build.fkb", SHOP_SCRIPT)):
+        for name, text in (("shop.fk", fk or SHOP_FK), ("mall.surface", SHOP_SURFACE)):
             with open(os.path.join(folder, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
         return folder
 
-    def shop_build(self, folder, to=None, said=None, resume=False):
-        return scriptmod.run_fkb(os.path.join(folder, "mall.build.fkb"), CAT, to=to,
-                                 echo=said.append if said is not None else (lambda _line: None),
-                                 resume=resume)
+    def shop_build(self, folder, said=None, resume=False):
+        return buildrun.call(shop_steps, folder, name="mall.build.py",
+                             echo=said.append if said is not None else (lambda _line: None),
+                             resume=resume)
 
     def shop_change(self, folder, old, new):
         path = os.path.join(folder, "shop.fk")
@@ -110,9 +152,9 @@ class BuildTest(unittest.TestCase):
             return fh.read()
 
     def test_the_default_script_builds_redgreen(self):
-        code, ctx = self.build()
-        self.assertEqual(code, 0, ctx.log)
-        self.assertEqual(len(ctx.log), 22)                     # its 21 lines and the judge
+        ctx = self.build()
+        self.assertEqual(ctx.code, 0, ctx.lines())
+        self.assertEqual(len(ctx.log), 19)                     # its 18 steps and the judge
         # this surface has no power plant (games/nauvis has one), and main makes the transport
         # belts its routes are built from: BOOTSTRAP names them, one line per net they feed
         self.assertEqual([(s, c.code, c.where) for s, c in ctx.found if c.code not in ADVICE],
@@ -152,8 +194,8 @@ class BuildTest(unittest.TestCase):
     def test_a_second_build_pins_everything(self):
         self.build()
         first = self.read("main.fkp")
-        code, ctx = self.build()
-        self.assertEqual(code, 0)
+        ctx = self.build()
+        self.assertEqual(ctx.code, 0, ctx.lines())
         self.assertEqual(self.read("main.fkp"), first)
         self.assertIn("14 unchanged", self.read("out/place.txt"))
         self.assertIn("0 routed, 12 kept (12 pinned from the committed .fkp)",
@@ -165,8 +207,8 @@ class BuildTest(unittest.TestCase):
         src = self.read("main.fk").replace("@(16, 45)", "@(16, 47)")       # labs, 2 tiles down
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(src)
-        code, ctx = self.build()
-        self.assertEqual(code, 0, ctx.log)
+        ctx = self.build()
+        self.assertEqual(ctx.code, 0, ctx.lines())
         self.assertIn("labs: stale", self.read("out/place.txt"))
         route_txt = self.read("out/route.txt")
         self.assertIn("patched   packs:", route_txt)              # 2.0.74: was routed again
@@ -176,12 +218,9 @@ class BuildTest(unittest.TestCase):
                       self.read("out/report_checks.txt"))
 
     def test_cover_power_fresh_is_gone(self):
-        script = self.read("nauvis.build.fkb").replace("cover power", "cover power --fresh")
-        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(script)
-        with self.assertRaises(steps.StepError) as e:
-            self.build()
-        self.assertIn("cover power --fresh is gone", str(e.exception))
+        with self.assertRaises(TypeError) as e:
+            B.cover_power(B.Draft(self.dir, cat=CAT), fresh=True)
+        self.assertIn("fresh", str(e.exception))
 
     def test_a_step_run_twice_reports_its_checks_once(self):
         # 1.4.1 (lead review): the second report_rates repeated the ASSERT and TARGET lines
@@ -190,163 +229,147 @@ class BuildTest(unittest.TestCase):
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text.replace("automation-science-pack 10/min",
                                   "automation-science-pack 1000/min"))
-        code, ctx = self.build(to="report_rates:2")
-        self.assertEqual(code, 0, ctx.log)
+        ctx = self.build()                                    # through the second report_rates
+        self.assertEqual(ctx.code, 0, ctx.lines())
         self.assertEqual([s for s, c in ctx.found if c.code == "target-not-met"], ["report_rates"])
         self.assertEqual(self.read("out/report_rates.txt").count("NOT met"), 2)
         self.assertEqual(self.read("out/report_rates.txt").count("# report_rates"), 2)
 
     def test_later_steps_never_stop_the_build(self):
         # 3.0 (Rory, 2026-11-01): the routed rate report is off the critical path, after the paste
-        lines = fkbmod.parse(self.read("nauvis.build.fkb"))
-        self.assertEqual([(ln.cmd, ln.later) for ln in lines[-2:]],
-                         [("stop_on", False), ("report_rates", True)])
-        with self.assertRaises(fkbmod.FkbError) as caught:
-            fkbmod.parse("elaborate\nlater:\nroute\n")
-        self.assertIn("goes before `later:`", str(caught.exception))
+        self.assertIn("report_rates(d, later=True)", self.read("nauvis.build.py"))
         # what a later step finds that stop_on names is reported, and the build goes on; a later
         # step that breaks says so in its report
-        text = re.sub(r"(?m)^report_checks .*\n", "", self.read("nauvis.build.fkb"))
-        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text.replace("stop_on         invariant", "stop_on         invariant bootstrap")
-                     + "report_checks\n")
-        original = scriptmod.Build._do_report_rates
+        original = steps.report_rates
 
-        def broken(b, args):
-            if b.rates_runs:
+        def broken(*args, again=False, **kw):
+            if again:
                 raise RuntimeError("boom")
-            return original(b, args)
-        with mock.patch.object(scriptmod.Build, "_do_report_rates", broken):
-            code, ctx = self.build()
-        self.assertEqual(code, 0, ctx.log)
+            return original(*args, again=again, **kw)
+        with mock.patch.object(steps, "report_rates", broken):
+            ctx = self.build(redgreen_steps, stops=("invariant", "bootstrap"), checks_later=True)
+        self.assertEqual(ctx.code, 0, ctx.lines())
         self.assertIn("failed (a later step; the build goes on): RuntimeError: boom",
                       self.read("out/report_rates.txt"))
         self.assertIn("bootstrap", self.read("out/report_checks.txt"))
         self.assertTrue(os.path.exists(os.path.join(self.dir, "main.fkp")))
 
     def test_a_bad_number_is_a_script_error(self):
-        for line, why in (("tier minimize --allow yellow --red x", "--red needs a whole number"),
-                          ("tier minimize --allow yellow --red", "--red needs a number"),
-                          ("tier minimize --allow pink", "unknown tier pink"),
-                          ("report_rates --hand two", "--hand needs a whole number"),
-                          ("report_rates --hand 0", "--hand is at least 1")):
-            with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write("unread hand=fast-inserter pole=medium-electric-pole\n"
-                         "read_surface nauvis\nread_terrain none\nelaborate\nplace\n" + line + "\n")
-            with self.assertRaises(fkbmod.FkbError, msg=line) as caught:
-                self.build()
+        d = self.placed()
+        for call, why in ((lambda: B.tier(d, "minimize", allow=["yellow"], red="x"),
+                           "tier(red=): a whole number"),
+                          (lambda: B.tier(d, "minimize", allow=["pink"]), "unknown tier pink"),
+                          (lambda: B.report_rates(d, hand="two"), "hand: a whole number"),
+                          (lambda: B.report_rates(d, hand=0), "hand: at least 1")):
+            with self.assertRaises(steps.StepError, msg=why) as caught:
+                call()
             self.assertIn(why, str(caught.exception))
-        with self.assertRaises(fkbmod.FkbError):
-            self.build(to="report_rates:2")
+
+    def placed(self, unread=UNREAD):
+        """The game read, elaborated and placed (no run)."""
+        d = B.read_surface(self.dir, "nauvis", cat=CAT, unread=unread)
+        d = B.read_terrain(d, "none")
+        d = B.elaborate(d)
+        return B.place(d)
 
     def test_tier_without_allow_lists_the_tiers(self):
         # 5.0.29: the belt tiers are the build's choice; no allow list is an error, not yellow
-        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("unread hand=fast-inserter pole=medium-electric-pole\n"
-                     "read_surface nauvis\nread_terrain none\nelaborate\nplace\ntier maximize\n")
-        with self.assertRaises(fkbmod.FkbError) as caught:
-            self.build()
+        with self.assertRaises(steps.StepError) as caught:
+            B.tier(self.placed(), "maximize")
         self.assertIn("tier maximize: allow= is required: the belt tiers this build may use, "
                       "from yellow, red, blue, turbo", str(caught.exception))
 
     def test_hands_without_allow_lists_the_kinds(self):
         # the hand kinds are the build's choice; no allow list is an error, in either mode (no
         # mode names a kind), not every kind
+        d = self.placed()
         for mode in ("minimize", "maximize"):
-            with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write("unread hand=fast-inserter pole=medium-electric-pole\nread_surface "
-                         f"nauvis\nread_terrain none\nelaborate\nplace\nhands {mode}\n")
-            with self.assertRaises(fkbmod.FkbError) as caught:
-                self.build()
+            with self.assertRaises(steps.StepError) as caught:
+                B.hands(d, mode)
             self.assertIn(f"hands {mode}: allow= is required: the inserter kinds this build may "
                           "lay as short hands, from inserter, fast-inserter, bulk-inserter",
                           str(caught.exception))
 
     def test_any_with_no_read_and_no_unread_line_names_the_options(self):
         # with nothing read (no out/avail.json in this folder), any is the script's unread
-        # line, never a fast inserter chosen for it
-        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
-                     "route --hand any --ug yellow\n")
-        with self.assertRaises(fkbmod.FkbError) as caught:
-            self.build()
+        # picks, never a fast inserter chosen for it
+        with self.assertRaises(Exception) as caught:
+            B.route(self.placed(unread=None), hand="any", ug="yellow")
         self.assertIn("hand=any: no stock read (out/avail.json) to choose from: name the hand "
                       "kind (inserter, fast-inserter, or another;", str(caught.exception))
-        self.assertIn("unread hand=fast-inserter", str(caught.exception))
+        self.assertIn('unread={"hand": "fast-inserter"}', str(caught.exception))
 
     def test_route_ug_any_follows_the_tier_line_or_lists_the_tiers(self):
-        # ribbon tunnels follow the tier --allow list; with none known, an error
-        head = ("unread hand=fast-inserter pole=medium-electric-pole\nread_surface nauvis\n"
-                "read_terrain none\nelaborate\nplace\nroute --only stale\n")
-        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(head)
-        with self.assertRaises(fkbmod.FkbError) as caught:
-            self.build()
-        self.assertIn("route --ug any: ribbon tunnels follow the build's tier --allow list, and "
+        # ribbon tunnels follow the tier allow list of a tier step before the route; with none
+        # known, an error (no tier line after the route is read ahead in a Python script)
+        d = self.placed()
+        with self.assertRaises(steps.StepError) as caught:
+            B.route(d, only="stale")
+        self.assertIn("route(ug='any'): ribbon tunnels follow the build's tier allow list, and "
                       "none is known at route time", str(caught.exception))
         self.assertIn("from yellow, red, blue, turbo", str(caught.exception))
-        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(head + "tier minimize --allow yellow,red\n")
-        code, _b = self.build()
-        self.assertEqual(code, 0)
+        # a tier step before it: its allow list; or the list named on the route
+        d2 = B.route(B.tier(d, "minimize", allow=["yellow", "red"]), only="stale")
+        self.assertEqual(d2.step, "route")
+        d3 = B.tier(B.route(d, only="stale", ug=["yellow", "red"]), "minimize",
+                    allow=["yellow", "red"])
+        self.assertEqual(d3.step, "tier")
 
     def test_a_build_again_takes_its_saved_steps_and_a_changed_source_lays_out_again(self):
         """SPEC B17, U3: a build run again takes every step whose inputs are as they were;
         after a source change the steps run again and every file is laid from the new
         source."""
         folder = self.shop()
-        code, b = self.shop_build(folder, resume=True)
-        self.assertEqual((code, b.taken), (0, []), b.log)
+        b = self.shop_build(folder, resume=True)
+        self.assertEqual((b.code, b.taken), (0, ()), b.lines())
         self.assertEqual(self.shop_recipe(folder, "shop.fkp"), ["iron-gear-wheel"])
         first = self.shop_read(folder, "shop.fkp")
         # the layout the build wrote is an input of the next one (U2): that build runs on it
         # and writes the same, and the one after takes every step
-        code, b = self.shop_build(folder, resume=True)
-        self.assertEqual(code, 0, b.log)
+        b = self.shop_build(folder, resume=True)
+        self.assertEqual(b.code, 0, b.lines())
         said = []
-        code, b = self.shop_build(folder, said=said, resume=True)
-        self.assertEqual(code, 0, b.log)
-        self.assertEqual(b.taken, [ln.cmd for ln in b.lines[:b.taken and len(b.taken)]], said)
-        self.assertIn("floorplan", b.taken)                # every step up to the game lines
+        b = self.shop_build(folder, said=said, resume=True)
+        self.assertEqual(b.code, 0, b.lines())
+        ran = [re.match(r"\[\s*\d+\] (\w+)\(", ln).group(1) for ln in b.log]
+        self.assertEqual(list(b.taken), ran[:len(b.taken)], said)
+        self.assertIn("floorplan", b.taken)                # every step
         self.assertIn("(saved: its inputs are as they were)", said[0])
         self.assertEqual(self.shop_read(folder, "shop.fkp"), first)
         self.shop_change(folder, "recipe=iron-gear-wheel>", "recipe=iron-stick>")
-        code, b = self.shop_build(folder, resume=True)
-        self.assertEqual((code, b.taken), (0, []), b.log)
+        b = self.shop_build(folder, resume=True)
+        self.assertEqual((b.code, b.taken), (0, ()), b.lines())
         for step in ("place", "route", "tier", "cover_power", "cover_robots", "floorplan"):
             self.assertEqual(self.shop_recipe(folder, "out", step, "gear.fkp"),
                              ["iron-stick"], step)
         self.assertEqual(self.shop_recipe(folder, "shop.fkp"), ["iron-stick"])
-        self.assertEqual(scriptmod.layout_source_changes(folder), [])
+        self.assertEqual(B.layout_source_changes(folder), [])
 
     def test_a_source_changed_since_the_layout_is_said(self):
         folder = self.shop()
-        code, ctx = self.shop_build(folder)
-        self.assertEqual(code, 0, ctx.log)
-        self.assertEqual(scriptmod.layout_source_changes(folder), [])
+        ctx = self.shop_build(folder)
+        self.assertEqual(ctx.code, 0, ctx.lines())
+        self.assertEqual(B.layout_source_changes(folder), [])
         self.shop_change(folder, "recipe=iron-gear-wheel>", "recipe=iron-stick>")
         self.assertIn("shop.fk changed since shop.fkp was written",
-                      scriptmod.layout_source_changes(folder)[0])
+                      B.layout_source_changes(folder)[0])
 
     def test_stop_on_stops_on_a_check(self):
         src = self.read("main.fk").replace("net cable:  cable -> circ\n", "")
         with open(os.path.join(self.dir, "main.fk"), "w", encoding="utf-8") as fh:
             fh.write(src)
-        code, ctx = self.build()                              # UNFED is a warning by default
-        self.assertEqual(code, 0)
+        ctx = self.build()                                    # UNFED is a warning by default
+        self.assertEqual(ctx.code, 0, ctx.lines())
         self.assertTrue(any(c.code == "no-feed" for _s, c in ctx.found))
-        with open(self.script, "a", encoding="utf-8") as fh:
-            fh.write("stop_on no-feed\n")
         self.assertIn("routed    belt", self.read("out/route.txt"))
-        self.assertIn("stop_on invariant, malformed: a check of these stops the run; none has "
-                      "stopped it so far", self.read("out/stop_on.txt"))
-        code, ctx = self.build()
-        self.assertEqual(code, 1)
-        self.assertTrue(ctx.log[-1].startswith("[ 5/22] elaborate"), ctx.log[-1])
+        self.assertTrue(any("stop_on invariant, malformed: a check of these stops the build" in ln
+                            for ln in ctx.log), ctx.log)
+        ctx = self.build(redgreen_steps, stops=("invariant", "no-feed"))
+        self.assertEqual(ctx.code, 1)
+        self.assertTrue(ctx.log[-1].startswith("[ 5] elaborate"), ctx.log[-1])
         # the steps it didn't reach say so, not the last run's lines (2026-10-21)
         route = self.read("out/route.txt")
-        self.assertIn("not run: the build stopped at line", route)
-        self.assertIn("(elaborate): ", route)
+        self.assertIn("not run: the build stopped at elaborate", route)
         self.assertNotIn("routed    belt", route)
 
     def test_the_machines_a_paste_takes_up(self):
@@ -405,7 +428,8 @@ class BuildTest(unittest.TestCase):
         game = os.path.join(self.dir, "kick")
         shutil.copytree(kick, game)
         for name, old, new in (("nauvis.surface", "terrain  map", "terrain  none"),
-                               ("nauvis.build.fkb", "read_terrain    map", "read_terrain    none")):
+                               ("nauvis.build.py", 'read_terrain(d, "map")',
+                                'read_terrain(d, "none")')):
             with open(os.path.join(game, name), encoding="utf-8") as fh:
                 text = fh.read()
             self.assertIn(old, text)
@@ -414,15 +438,15 @@ class BuildTest(unittest.TestCase):
         with open(os.path.join(game, "nauvis.surface"), encoding="utf-8") as fh:
             self.assertIn("design   nauvis.fk", fh.read())       # the plots are the world design
         with open(os.path.join(game, "world.fk"), "a", encoding="utf-8", newline="\n") as fh:
-            fh.write("\nore   = MinerRow<n=4, resource=iron-ore> @(1030, 1000)\n"
-                     "smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(1030, 1016)\n"
-                     "coal  = Chest<requester, item=coal, rate=1/s> @(1054, 1016)\n"
-                     "box   = Chest<provider, limit=4> @(1054, 1030)\n"
+            fh.write("\nore   = MinerRow<n=4, resource=iron-ore> @(30, 0)\n"
+                     "smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(30, 16)\n"
+                     "coal  = Chest<requester, item=coal, rate=1/s> @(54, 16)\n"
+                     "box   = Chest<provider, limit=4> @(54, 30)\n"
                      "net ore: ore -> smelt\nnet fuel: coal -> smelt\nnet plates: smelt -> box\n")
-        # 3.0: the routed rates are in its `later:` section, after the paste (no game link here)
-        code, ctx = scriptmod.run_fkb(os.path.join(game, "nauvis.build.fkb"), to="report_rates:2",
-                             cat=CAT, echo=lambda _line: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+        # 3.0: the routed rates are a later step at the build's end (no game link here)
+        ctx = buildrun.run(os.path.join(game, "nauvis.build.py"), game,
+                           echo=lambda _line: None, resume=False)
+        self.assertEqual(ctx.code, 0, ctx.lines())
         with open(os.path.join(game, "out", "report_rates.txt"), encoding="utf-8") as fh:
             rates_txt = fh.read()
         self.assertEqual(rates_txt.count("# report_rates"), 2)
@@ -450,19 +474,15 @@ class BuildTest(unittest.TestCase):
                     "dst  = Chest<provider>                  @(20, 3)\n"
                     "net p: mine -> dst\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
-                              "place t = t origin 0,0 rot 0 size 30x12\n",
-            "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                "place\nroute --only stale --ug yellow\nfloorplan\n"
-                                "report_checks\nwrite_layout\n"}
+                              "place t = t origin 0,0 rot 0 box 0,0 29,11\n",
+        }
         for name, text in files.items():
             with open(os.path.join(small, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        script = os.path.join(small, "nauvis.build.fkb")
 
         def build():
-            code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _line: None, resume=False)
-            self.assertEqual(code, 0, ctx.log)
+            ctx = buildrun.call(small_steps, small, echo=lambda _line: None, resume=False)
+            self.assertEqual(ctx.code, 0, ctx.lines())
             with open(os.path.join(small, "out", "route.txt"), encoding="utf-8") as fh:
                 route_txt = fh.read()
             with open(os.path.join(small, "out", "report_checks.txt"), encoding="utf-8") as fh:
@@ -504,8 +524,8 @@ class BuildTest(unittest.TestCase):
                .replace("net gear:   gears -> red", "net gear:   gears, gears2 -> red"))
         with open(os.path.join(self.dir, "main.fk"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(src)
-        code, ctx = self.build()
-        self.assertEqual(code, 0, ctx.log)
+        ctx = self.build()
+        self.assertEqual(ctx.code, 0, ctx.lines())
         route_txt = self.read("out/route.txt")
         self.assertIn("main: 0 routed, 10 kept, 2 patched (12 pinned from the committed .fkp)",
                       route_txt)
@@ -539,19 +559,15 @@ class BuildTest(unittest.TestCase):
         files = {
             "shop.fk": shop + "net packs: X -> lab\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
-                              "place shop = shop origin 0,0 rot 0 size 20x8\n",
-            "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                "place\nroute --only stale --ug yellow\nfloorplan\n"
-                                "report_checks\nwrite_layout\n"}
+                              "place shop = shop origin 0,0 rot 0 box 0,0 19,7\n",
+        }
         for name, text in files.items():
             with open(os.path.join(small, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
 
         def build():
-            code, ctx = scriptmod.run_fkb(os.path.join(small, "nauvis.build.fkb"), cat=CAT,
-                                 echo=lambda _line: None, resume=False)
-            self.assertEqual(code, 0, ctx.log)
+            ctx = buildrun.call(small_steps, small, echo=lambda _line: None, resume=False)
+            self.assertEqual(ctx.code, 0, ctx.lines())
             with open(os.path.join(small, "out", "route.txt"), encoding="utf-8") as fh:
                 route_txt = fh.read()
             with open(os.path.join(small, "out", "report_checks.txt"), encoding="utf-8") as fh:
@@ -595,17 +611,14 @@ class BuildTest(unittest.TestCase):
                     + extra
                     + "\nnet iron: fe -> ug, gear\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
-                              "place boot = t origin 0,0 rot 0 size 50x32\n",
-            "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                "read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
-                                "route --ug yellow\nreport_checks\nwrite_layout\n",
+                              "place boot = t origin 0,0 rot 0 box 0,0 49,31\n",
         }
         for name, text in files.items():
             with open(os.path.join(boot, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        code, ctx = scriptmod.run_fkb(os.path.join(boot, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _line: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+        ctx = buildrun.call(lambda g: small_steps(g, only="all", plan=False), boot,
+                            echo=lambda _line: None, resume=False)
+        self.assertEqual(ctx.code, 0, ctx.lines())
         return ctx
 
     def bootstrap_undergrounds(self):
@@ -627,8 +640,8 @@ class BuildTest(unittest.TestCase):
         self.assertIn("stock the underground-belt first", boot[0].msg)
         self.assertIn("bootstrap", self.read(os.path.join("boot", "out", "report_checks.txt")))
         # one line per net per run: report_checks again adds no matching line
-        _lines, again = ctx._do_report_checks([])
-        self.assertFalse([c for c in again if c.code == "bootstrap"])
+        again = B.checks(ctx.value)
+        self.assertFalse([c for c in again.checks if c.code == "bootstrap"])
 
     def test_a_building_item_from_outside_is_no_bootstrap(self):
         # the same design, with a requester chest of underground belts: a maker independent of
@@ -641,23 +654,16 @@ class BuildTest(unittest.TestCase):
     def test_an_old_frames_file_is_a_finding_not_a_traceback(self):
         # out/frames.json from before first and last cells: the build stops on a malformed line
         # in hull's own words
-        folder = self.shop("module M size 6x6 {\n  c = Chest<provider> @(1, 1)\n}\n"
+        folder = self.shop("module M box (0,0) (5,5) {\n  c = Chest<provider> @(1, 1)\n}\n"
                            "m = M @(10, 10)\n" + SHOP_FK)
         os.makedirs(os.path.join(folder, "out"), exist_ok=True)
         with open(os.path.join(folder, "out", "frames.json"), "w", encoding="utf-8") as fh:
             fh.write('{"design": "shop.fk", "hulls": {}}')
-        code, ctx = self.shop_build(folder)
-        self.assertEqual(code, 1)
+        ctx = self.shop_build(folder)
+        self.assertEqual(ctx.code, 1, ctx.lines())
         found = [c for _s, c in ctx.found if c.code == "malformed"]
         self.assertEqual([c.where for c in found], ["out/frames.json"])
         self.assertIn("delete it and build again", found[0].msg)
-
-    def test_a_malformed_script_is_refused(self):
-        with open(self.script, "a", encoding="utf-8") as fh:
-            fh.write("synth_design\n")
-        with self.assertRaises(fkbmod.FkbError) as cm:
-            self.build()
-        self.assertIn("unknown step 'synth_design'", str(cm.exception))
 
 
 if __name__ == "__main__":

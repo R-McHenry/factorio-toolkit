@@ -1,18 +1,19 @@
 """fkcore.root: the world design (the root .fk) and the plots it places (PLAN-GLOBAL phase B).
 
 The root file is a factory file like any other (``fkcore.lang``): it imports each plot's file as
-a module and places it at **map coordinates**, with the plot's rectangle as the instance's frame:
+a module and places it at **map coordinates**, with the plot's area as the instance's box (about
+the instance's origin, in the plot's own cells):
 
     import Plant from "plant.fk"
     import Base from "base.fk"
 
-    plant = Plant @(-34, -39) size 17x16
-    base  = Base  @(8, 12)    size 70x56 gap 6
-    boot  = Boot  @(-40, -10) size 20x26 temporary until main.running
+    plant = Plant @(-34, -39) box (0,0) (16,15)
+    base  = Base  @(8, 12)    box (0,0) (69,55) gap 6
+    boot  = Boot  @(-30, -10) box (-10,0) (9,25) temporary until main.running
 
 Every **top-level sealed instance** is a plot. Its name is the plot's factory name (what a
 surface ``place`` line used to name), the file it is imported from is the plot's ``.fk`` (whose
-stem names both the ``.fk`` and the ``.fkp``), and ``@(x, y, rot)``, ``size``, ``gap``,
+stem names both the ``.fk`` and the ``.fkp``), and ``@(x, y, rot)``, ``box``, ``gap``,
 ``@patch``, ``retired`` and ``temporary`` carry what the place line carried. So a surface's
 ``design nauvis.fk`` derives the plot list (``fkcore.surface``: ``design`` wins over ``place``
 lines), and every per-factory step of the flow (``place``, ``route``, cover, apply) runs on it
@@ -37,7 +38,6 @@ import re
 
 from . import elaborate as elab
 from . import lang
-from . import expand
 from . import surface as surfacemod
 
 __all__ = ["places", "migrate", "module_name"]
@@ -46,8 +46,9 @@ __all__ = ["places", "migrate", "module_name"]
 def places(path):
     """(the plot list {factory: Place}, notes) of the root design ``path``.
 
-    A plot is a top-level instance of an imported file whose frame is known: the instance line's
-    ``size WxH`` or the file's own ``size`` line (``size`` seals a module, 2.0.40). Its lifecycle,
+    A plot is a top-level instance of an imported file whose area is known: the instance line's
+    ``box`` or the file's own ``box`` line (a declared area seals a module, 2.0.40). Its origin is
+    the instance's ``@(x, y, rot r)`` and its area that box about it. Its lifecycle,
     gap and patch ride on the line as ``retired``, ``temporary until ...``, ``gap N`` and
     ``@patch(resource)``. Notes say what could not be a plot (a module declared in the root
     itself, a second plot of one file, an instance with no ``@(x, y)`` or no frame): the plot list
@@ -66,47 +67,33 @@ def places(path):
     out, notes = {}, []
     for inst in f.body.insts:
         if inst.kind in f.modules:
-            if inst.size or f.modules[inst.kind].size:
+            if inst.box or f.modules[inst.kind].box:
                 notes.append(f"{inst.name}: module {inst.kind} is declared in the root file, not "
                              "imported from a .fk: a plot needs its own file")
             continue
         if inst.kind not in modules:
             continue                       # a template: the root's own level, not a plot
-        size = inst.size or modules[inst.kind].size
+        box = inst.box or modules[inst.kind].box
         stem = files.get(inst.kind)
         if stem is None:
             notes.append(f"{inst.name}: module {inst.kind} is declared in the root file, not "
                          "imported from a .fk: a plot needs its own file")
             continue
-        if size is None:
-            notes.append(f"{inst.name}: no frame: give its line `size WxH`, or `{stem}.fk` a size "
-                         "line (a plot's rectangle is its module's size)")
+        if box is None:
+            notes.append(f"{inst.name}: no area: give its line `box (x0,y0) (x1,y1)`, or "
+                         f"`{stem}.fk` a box line (a plot's area is its module's)")
             continue
         at = inst.hints.get("at")
         if at is None:
             notes.append(f"{inst.name}: no @(x, y) hint: a plot is placed at map coordinates")
             continue
-        x, y, rot = plot_origin(at, size)
+        x, y, rot = int(at[0]), int(at[1]), int(at[2] or 0) % 4 if len(at) > 2 else 0
         out[inst.name] = surfacemod.Place(factory=inst.name, module=stem, x=x, y=y,
-                                          w=int(size[0]), h=int(size[1]), rot=rot,
+                                          area=tuple(int(v) for v in box), rot=rot,
                                           patch=inst.hints.get("patch"),
                                           lifecycle=inst.lifecycle or "placed",
                                           line=inst.line, gap=int(inst.gap or 0))
     return out, notes
-
-
-def plot_origin(hint, size):
-    """(x, y, rot): the plot origin of a root instance whose hint, as the elaborator holds it, is
-    ``hint`` and whose ``size`` is (W, H). The instance's box is the box of ``size`` turned about
-    the hint's origin cell (``expand.corner_hint``); the plot covers that box as W columns and H
-    rows on the surface (``Place.w``, ``Place.h``), and its origin is the one that puts a frame
-    of those columns and rows, turned, on that box (``fkp.Plot.at_corner``). The two agree when
-    the plot is unturned or square."""
-    from . import fkp
-    w, h = int(size[0]), int(size[1])
-    x, y, rot = expand.corner_hint(hint, (0, 0, w - 1, h - 1))
-    p = fkp.Plot.at_corner("", int(x), int(y), int(rot) % 4, w, h)
-    return p.x, p.y, p.rot
 
 
 def module_name(factory, stem, used):
@@ -134,10 +121,9 @@ def migrate(places, surface="nauvis"):
             names[p.module] = module_name(p.factory, p.module, used)
             imports.append(f'import {names[p.module]} from "{p.module}.fk"')
         modname = names[p.module]
-        cx, cy = p.corner()
-        o = expand.corner_transform((cx, cy, p.rot), (p.w, p.h))     # plot_origin, undone
-        at = f"@({o.x}, {o.y}" + (f", rot {p.rot}" if p.rot else "") + ")"
-        line = f"{p.factory} = {modname} {at} size {p.w}x{p.h}"
+        a = p.area
+        at = f"@({p.x}, {p.y}" + (f", rot {p.rot}" if p.rot else "") + ")"
+        line = f"{p.factory} = {modname} {at} box ({a[0]},{a[1]}) ({a[2]},{a[3]})"
         if p.gap:
             line += f" gap {p.gap}"
         if p.patch:
@@ -149,7 +135,7 @@ def migrate(places, surface="nauvis"):
         body.append(line)
     head = [f"# {surface}.fk: the world design (fk migrate-surface, 2.0.43). One sealed instance",
             "# per plot, at map coordinates: the file a plot is imported from is its .fk, its",
-            "# size is the instance's frame, and gap/retired/temporary ride on its line."]
+            "# box is the plot's area about its origin, and gap/retired/temporary ride on its line."]
     return "\n".join(head + [""] + imports + [""] + body) + "\n"
 
 
