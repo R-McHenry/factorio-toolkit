@@ -1018,7 +1018,8 @@ class Build:
                              bulk_hand=bulk, downgrade=o.get("downgrade") is True,
                              previous=self.previous, models=_models(self),
                              route_hand=self.hand_requested, buildable=gate, note=note,
-                             tables=self.tables, research=lacks)
+                             tables=self.tables, research=lacks,
+                             net_settings=self.net_settings)
         self.layouts.update(got.layouts)
         if lacks:
             said += "; a hand the committed layout has keeps its rung (a read would judge it)"

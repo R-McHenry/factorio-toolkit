@@ -171,8 +171,11 @@
   - `test_build_speed_2126`: `_ladder`;
   - `test_circuit_poles_order` and `test_wire_ports` do not import;
   - `tools\router_test_times.json` lists the deleted `test_route_ground`.
-- **Two reported faults with no fix on main:** the hands step raises a hand past its net's
-  `inserter only`; a lane pair that routes fresh fails when rebuilt over its kept layout.
+- **A reported fault with no fix on main:** a lane pair that routes fresh fails when rebuilt
+  over its kept layout (no repro is recorded).
+- **The hands step and a net's hand setting (12-11).** `settings NET: inserter only` caps the
+  rungs the hands step gives that net's hands, as it caps the router (`hands.assign`'s
+  `net_allows`; the build passes the route step's settings).
 - **Open questions for Rory:**
   - the lane-search rule `_ahead`, which bends a trunk round an unbounded provider chest;
   - the prose questions in the 12-09 audit (the "router issue is a hierarchy issue" box, the

@@ -3020,7 +3020,7 @@ def route_net(flat, layout, cat, net, **settings):
 
 def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand=1,
           downgrade=False, previous=None, models=None, route_hand=None, buildable=None,
-          note=None, tables=None, research=None) -> Laid:
+          note=None, tables=None, research=None, net_settings=None) -> Laid:
     """Every short hand by what its connector carries (``hands.assign``): the lowest rung of
     ``allow`` that passes the flow, raised only where the ask table's figures need it (SPEC A5).
 
@@ -3041,10 +3041,17 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
     hands take the flow's rung unjudged gets a ``research-unknown`` finding (exp10 12-09: a copy
     of a game folder without ``out/avail.json`` built 5 fast hands its original built plain).
 
+    ``net_settings``: factory -> {scope: ``routesettings.NetSettings``}, the settings the route
+    step laid each net under (``settingwords.resolve`` of the flat when not given). A net's own
+    hand setting (``settings NET: inserter only``) caps the rungs of ``allow`` its hands take,
+    as it caps the router.
+
     The report lines name each net whose inserters top out below their link's need (``too
     thin``): a prediction, no finding (SPEC A1). Findings: ``research-unknown``;
     ``malformed``."""
     from . import hands as handsmod
+    from . import routesettings as rsmod
+    from . import settingwords as wordsmod
     allow = list(handsmod.HANDS if allow is None else allow)
     check_hands(cat, mode, allow)
     previous = previous or {}
@@ -3060,13 +3067,18 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
         # the router's door: ``hands.assign`` takes the layout and the committed one as the
         # router holds them, and its layout comes back in this one's node
         clay = _in(lay, cat)
+        sctx = rsmod.RouteCtx(net_settings=dict(
+            (net_settings or {}).get(factory) or wordsmod.resolve(flat)))
+        net_allows = (lambda net, name, s=sctx: s.settings_of(net).hands.allowed(name)) \
+            if len(sctx.net_settings) > 1 or sctx.net_settings.get("") != rsmod.NetSettings() \
+            else None
         cnew, hlines, ch = handsmod.assign(clay, flat, cat, _in(prev, cat), mode,
                                            allow, hand, bulk_hand, downgrade, fixed, buildable,
                                            model=_model(models, factory, flat),
                                            required=_table_required(flat, clay, cat, table,
                                                                     hand=hand,
                                                                     bulk_hand=bulk_hand),
-                                           hold=research is not None)
+                                           hold=research is not None, net_allows=net_allows)
         new = centres.leave(cnew, cat, lay.node)
         out[factory] = new
         changed[factory] = {**named, **ch}

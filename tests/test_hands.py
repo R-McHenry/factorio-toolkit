@@ -167,6 +167,20 @@ class GearsTest(unittest.TestCase):
         _code, ctx = self.code.run(mode="maximize")
         self.assertEqual(hands_in(ctx.layouts["gear"]), {"fast-inserter"})
 
+    def test_a_net_setting_caps_the_rungs(self):
+        """5.1.3 (exp10 12-10): ``settings NET: inserter only`` caps the hands step as it caps
+        the router: the plate hands stay plain though the flow asks for fast ones
+        (``test_a_gear_row_is_raised_to_fast_hands`` raises them without the setting)."""
+        code = Codebase(self, GEARS.format(extra="") + "settings plates_: inserter only\n", KIT)
+        _c, ctx = code.run(mode="minimize --allow inserter,fast-inserter")
+        lay = ctx.layouts["gear"]
+        by_net = {}
+        for e in lay.entities.values():
+            if e.name in ("inserter", "fast-inserter"):
+                by_net.setdefault(e.attrs.get("net"), set()).add(e.name)
+        self.assertEqual(by_net.get("plates_"), {"inserter"})
+        self.assertIn("capped by their net's own settings", code.text("hands"))
+
 
 class StarvedTest(unittest.TestCase):
     # 3.0 (the live run, ~7820k): B5's cable hand was left plain because the model saw no plastic

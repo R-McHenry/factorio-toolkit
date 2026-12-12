@@ -75,7 +75,8 @@ def choose(need, onto, hands=HANDS, hand=1, bulk_hand=1, cat=None, turn=0.5):
 
 
 def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk_hand=1,
-           downgrade=False, fixed=(), buildable=None, model=None, required=None, hold=False):
+           downgrade=False, fixed=(), buildable=None, model=None, required=None, hold=False,
+           net_allows=None):
     """Every short hand of ``lay`` by what its connector carries: -> (new layout, report lines,
     {key: (old name, new name)}).
 
@@ -96,6 +97,13 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
     without it raised 5 plain hands the original's read had kept plain). The lines say how many
     were held and how many the flow would have changed; a hand ``prev`` lacks takes the flow's
     rung as before.
+
+    ``net_allows(net, name)`` (5.1.3, exp10 12-10): whether the net's own settings let its hands
+    be ``name`` (``handopts.Settings.allowed``: ``settings kc: inserter only``), or None: every
+    rung of ``allow``. A hand takes only the rungs of ``allow`` its net allows, on every path
+    (the flow's rung, maximize, the committed hand kept or held, a filter's slots), as the router
+    lays it. A net that allows none of ``allow`` keeps the hand the router laid under its
+    setting (counted in the lines).
     """
     if mode not in ("minimize", "maximize"):
         raise ValueError(f"hands mode is minimize or maximize, got {mode!r}")
@@ -125,6 +133,8 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
                 held[key] = rate
     need = _shared(g, lay, need, held)
     mine, pinned, thin, longs = {}, 0, [], []
+    # the rungs each hand's net lets it take (every rung of ``allow`` without a net setting)
+    own, by_net = {}, 0
     for key, e in lay.entities.items():
         if key in need and key in fixed and e.name in short and cat.has_entity(e.name):
             # FRICTION 11-11: `route --hand inserter` fixes every tap, and this step then said "0
@@ -145,19 +155,27 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
             if rate is not None and rate < need[key] - _EPS:
                 longs.append((key, need[key], rate, e.name))
             continue
+        net = e.attrs.get("net")
+        if net_allows is not None and net:
+            rungs = [n for n in hands if net_allows(net, n)]
+            if not rungs:
+                by_net += 1             # the net's setting names a hand ``allow`` leaves out
+                continue
+            own[key] = rungs
         mine[key] = e
     want, over, rates = {}, [], {}
     for key, e in mine.items():
         turn = lanesmod._turn_of(g.nodes[key])
+        rungs = own.get(key, hands)
         rates[key] = {n: _rate(n, hand, bulk_hand, onto[key], cat, turn)
-                      for n in set(hands) | {e.name}}
+                      for n in set(rungs) | {e.name}}
         if mode == "maximize":
             # the fastest rung at the force's hand sizes, the lower on a tie (3.9.6: the bulk
             # inserter is last, and at a bulk hand of 1 it is no faster than the fast one)
-            want[key] = max(hands, key=lambda n: (rates[key].get(n) or 0.0, -hands.index(n)))
+            want[key] = max(rungs, key=lambda n: (rates[key].get(n) or 0.0, -rungs.index(n)))
             rate = rates[key].get(want[key])
         else:
-            got, rate = choose(need[key], onto[key], hands, hand, bulk_hand, cat, turn)
+            got, rate = choose(need[key], onto[key], rungs, hand, bulk_hand, cat, turn)
             want[key] = got
         if rate is None or rate < need[key] - _EPS:
             over.append((key, need[key], rate))
@@ -173,6 +191,14 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
                 continue
             lower = [h for h in hands[:hands.index(name)]
                      if buildable(h, len(keys))] or [hands[0]]
+            if any(lower[-1] not in own.get(k, hands) for k in keys):
+                # a net that caps its hands: the highest buildable rung below that it allows
+                for k in keys:
+                    ok = [h for h in lower if h in own.get(k, hands)] \
+                        or [own.get(k, hands)[0]]
+                    want[k] = ok[-1]
+                    skipped.setdefault((name, ok[-1]), set()).add(k)
+                continue
             for k in keys:
                 want[k] = lower[-1]
             skipped.setdefault((name, lower[-1]), set()).update(keys)
@@ -191,7 +217,7 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
     if hold and prev is not None:
         for key in list(want):
             old = prev.entities.get(key)
-            if old is None or old.name not in rates[key]:
+            if old is None or old.name not in rates[key] or old.name not in own.get(key, hands):
                 continue
             held += 1
             if want[key] != old.name:
@@ -204,7 +230,9 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
             was = lay.entities[key].name
             old = prev.entities.get(key)
             old = old.name if old is not None else None
-            cur = old if old in rates[key] else (was if was in rates[key] else None)
+            rungs = own.get(key, hands)
+            cur = old if old in rates[key] and old in rungs \
+                else (was if was in rates[key] and was in rungs else None)
             if cur is not None and rates[key][cur] is not None and rates[key][want[key]] is not None \
                     and rates[key][cur] > rates[key][want[key]] + _EPS:
                 want[key] = cur
@@ -221,7 +249,8 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
         need_slots = 1 if flt == "circuit" else len([i for i in str(flt).split("|") if i])
         if _slots(cat, want[key]) >= need_slots:
             continue
-        up = [h for h in hands if _slots(cat, h) >= need_slots and rates[key].get(h) is not None]
+        up = [h for h in own.get(key, hands)
+              if _slots(cat, h) >= need_slots and rates[key].get(h) is not None]
         if up:
             want[key] = up[0]
             filtered += 1
@@ -241,6 +270,14 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
             + (f", {kept} kept from the committed .fkp" if kept else "")
             + (f", {filtered} raised for their filter's slots" if filtered else ""))
     lines = [head]
+    capped = sorted(k for k in own if len(own[k]) < len(hands))
+    if capped:
+        lines.append(f"  {_many(len(capped), 'hand')} capped by their net's own settings "
+                     f"(`settings NET: ...`): " + ", ".join(capped[:_SHOW])
+                     + (f" and {len(capped) - _SHOW} more" if len(capped) > _SHOW else ""))
+    if by_net:
+        lines.append(f"  {_many(by_net, 'hand')} left as laid: their net's settings allow none "
+                     f"of {', '.join(hands)}")
     if pinned:
         lines.append(f"  {_many(pinned, 'hand')} left as the design or `route --hand` named them"
                      + (f"; {len(thin)} carry less than their connector needs: "

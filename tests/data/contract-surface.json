@@ -541,7 +541,8 @@
    "buildable",
    "note",
    "tables",
-   "research"
+   "research",
+   "net_settings"
   ],
   "judge": [
    "args",

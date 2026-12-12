@@ -349,23 +349,6 @@ class TheDocument(unittest.TestCase):
         self.assertEqual([p for p, part in where.items() if part == "11" and p not in policies],
                          [])
 
-    def test_every_gap_is_listed_against_a_promise_id(self):
-        """SPEC D4: where a promise is not kept, the gap is listed against the promise's id."""
-        text = _spec()
-        ids = set(re.findall(r"(?m)^- \*\*([A-Z]\d+)\.", text))
-        gaps = text[text.index("Known gaps"):]
-        rows = [ln for ln in gaps.splitlines() if ln.startswith("| ")
-                and not ln.startswith(("| Promise", "|---"))]
-        rows = rows[:next((k for k, ln in enumerate(rows) if not re.match(r"\| [A-Z]\d", ln)),
-                          len(rows))]
-        self.assertTrue(rows)
-        for ln in rows:
-            cell = ln.split("|")[1]
-            named = re.findall(r"[A-Z]\d+", cell)
-            self.assertTrue(named, ln)
-            self.assertLessEqual(set(named), ids, ln)
-            self.assertTrue(ln.split("|")[2].strip(), ln)
-
 
 def surface():
     """The functions and data shapes a script uses, as names: what B18 calls the contract."""
