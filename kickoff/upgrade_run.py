@@ -204,7 +204,28 @@ def _pole(text):
     return "".join(lines) if changed else None
 
 
-def upgrade(run, sha, dry=False, kernel=True):
+def busy(run):
+    """5.5.3: the processes running this run's own ``bin\\fk.py`` (a build, a play's driver, a
+    sim game command), as (pid, command line). Their toolkit is ``.toolkit``, which an upgrade
+    moves away: a build that loads a module after the move gets the new toolkit's. Windows
+    only (the runs live on the laptop); elsewhere nothing is found."""
+    if os.name != "nt":
+        return []
+    me = os.path.normcase(os.path.join(os.path.abspath(run), "bin", "fk.py"))
+    ps = ("Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | "
+          "ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }")
+    out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True,
+                         text=True, creationflags=0x08000000).stdout
+    got = []
+    for line in out.splitlines():
+        pid, _tab, cmd = line.partition("\t")
+        if me in os.path.normcase(cmd).replace("/", "\\") and pid.strip().isdigit() \
+                and int(pid) != os.getpid():
+            got.append((int(pid), cmd.strip()))
+    return got
+
+
+def upgrade(run, sha, dry=False, kernel=True, force=False):
     cfg_path = os.path.join(run, "run.json")
     with open(cfg_path, encoding="utf-8") as fh:
         cfg = json.load(fh)
@@ -275,6 +296,11 @@ def upgrade(run, sha, dry=False, kernel=True):
                                                      if cfg.get("host_toolkit") else ""))
     if dry:
         return plan
+    running = [] if force else busy(run)
+    if running:
+        raise SystemExit("upgrade_run: the run's fk is busy, so its toolkit stays as it is (run it "
+                         "again when they end, or --force):\n" + "\n".join(
+                             f"  pid {pid}: {cmd[:160]}" for pid, cmd in running))
     src = os.path.join(run, f".kit-{sha}")
     planned = cfg.get("kind") == "plan"       # 5.5.1: a run made by new_plan_run.py
     claude = cfg.get("player") == "claude" and not planned   # the goal loop's files
@@ -409,10 +435,12 @@ def main(argv=None):
     ap.add_argument("run")
     ap.add_argument("--sha", required=True)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--force", action="store_true",
+                    help="upgrade while the run's fk is busy (a build, a play)")
     ap.add_argument("--no-kernel", action="store_true",
                     help="upgrade without the built router kernel (the run's routes then need FK_NATIVE=0)")
     a = ap.parse_args(argv)
-    print("\n".join(upgrade(a.run, a.sha, a.dry, kernel=not a.no_kernel)))
+    print("\n".join(upgrade(a.run, a.sha, a.dry, kernel=not a.no_kernel, force=a.force)))
     with open(os.path.join(a.run, "run.json"), encoding="utf-8") as fh:
         planned = json.load(fh).get("kind") == "plan"
     if not a.dry and not planned:      # 5.5.1: a planned run's news is its release note

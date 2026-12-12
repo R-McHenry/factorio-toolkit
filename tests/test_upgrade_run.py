@@ -84,6 +84,30 @@ class PolesTest(unittest.TestCase):
             plan = upgrade_run.upgrade(run, tag, dry=True, kernel=False)
         self.assertEqual(plan[0].rsplit(" ", 1)[1], commit)
 
+    @unittest.skipUnless(os.name == "nt", "the runs live on the laptop")
+    def test_a_busy_run_is_not_upgraded(self):
+        """5.5.3: an upgrade refuses while the run's own bin\\fk.py runs (a build), naming it."""
+        import json
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as run:
+            os.makedirs(os.path.join(run, "bin"))
+            with open(os.path.join(run, "bin", "fk.py"), "w", encoding="utf-8") as fh:
+                fh.write("import time\ntime.sleep(30)\n")
+            with open(os.path.join(run, "run.json"), "w", encoding="utf-8") as fh:
+                json.dump({"toolkit_sha": "old"}, fh)
+            p = subprocess.Popen([sys.executable, os.path.join(run, "bin", "fk.py"), "build"],
+                                 creationflags=0x08000000)
+            try:
+                self.assertEqual([pid for pid, _c in upgrade_run.busy(run)], [p.pid])
+                with self.assertRaises(SystemExit) as cm:
+                    upgrade_run.upgrade(run, "HEAD", kernel=False)
+                self.assertIn(f"pid {p.pid}", str(cm.exception))
+            finally:
+                p.kill()
+                p.wait()
+            self.assertEqual(upgrade_run.busy(run), [])
+
     def test_a_floorplan_with_no_bridge_keeps_none(self):
         """5.5.2: the template's floorplan lays no bridge, and an upgrade adds none."""
         with open(TEMPLATE, encoding="utf-8") as fh:
