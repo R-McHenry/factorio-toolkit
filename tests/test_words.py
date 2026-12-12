@@ -256,7 +256,7 @@ class HoldAndSkipTest(Case):
         d = self.game()
         self.script(d, route={"skip": ["gear"]})
         txt = self.build(d)
-        self.assertIn("manual    gear: the build script leaves it to you (route --skip)", txt)
+        self.assertIn("manual    gear: the build script leaves it to you (route(skip=...))", txt)
         rec = self.recs(d).get("gear")
         self.assertTrue(rec is None or not rec["ents"])
         lay = fkp.load(os.path.join(d, "out", "route", "main.fkp"))

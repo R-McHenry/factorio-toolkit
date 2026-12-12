@@ -480,7 +480,7 @@ class GridFlowTest(unittest.TestCase):
         ctx = self.build(None)
         bad = [c for s, c in ctx.found if s == "floorplan" and c.code == "NO_POWER"]
         self.assertEqual([c.msg for c in bad], ["its grid reaches no generator (bridge it: "
-                                                "floorplan --bridge-power)"])
+                                                "floorplan(d, bridge_power=True))"])
         self.assertNotIn("world grid", self.read("floorplan.txt"))
         self.assertNotIn("world grid", self.read("cover_power.txt"))
 

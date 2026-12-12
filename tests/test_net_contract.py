@@ -364,7 +364,7 @@ class PlantedManualWholeTest(_Planted):
         cls.skip = ("gear",)
 
     def test_a_whole_manual_route_stands_and_counts(self):
-        self.assertIn("manual    gear: the build script leaves it to you (route --skip); your "
+        self.assertIn("manual    gear: the build script leaves it to you (route(skip=...)); your "
                       "carriers stand and join its connections", self.route_txt)
         self.assertRegex(self.route_txt, r"main: \d+ routed, \d+ kept .*, 0 failed")
         self.assertIn("main: 12 nets: 12 connected", self.checks_txt)

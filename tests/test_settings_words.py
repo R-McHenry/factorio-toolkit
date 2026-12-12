@@ -192,7 +192,7 @@ class RoutedTest(unittest.TestCase):
         self.assertEqual(c.of("top"), "far auto, ground weight 2, share accept")     # its line
         with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
             route_txt = fh.read()
-        self.assertIn("main: settings: far auto, ground weight 3 (route --settings)", route_txt)
+        self.assertIn("main: settings: far auto, ground weight 3 (route(settings=...))", route_txt)
         self.assertIn("main: settings m: far off (the source)", route_txt)
         for word in ("climb", "rung", "ladder"):
             self.assertNotIn(word, route_txt.lower())

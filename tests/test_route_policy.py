@@ -100,7 +100,7 @@ class PolicyTest(unittest.TestCase):
         again, fake = self.run_fake(first=["y"], memo=r.memo)
         self.assertEqual(fake.calls, ["y"])                 # x: its last reason stands
         self.assertIn("not searched again", again.failed["x"])
-        self.assertIn("route --again x", again.failed["x"])
+        self.assertIn("route(again=['x'])", again.failed["x"])
         self.assertEqual(again.memo, r.memo)                # still remembered
         _r, fake = self.run_fake(first=["y"], memo=r.memo, again=["x"])
         self.assertEqual(fake.calls, ["y", "x"])
