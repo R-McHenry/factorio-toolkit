@@ -36,10 +36,9 @@ factorio.computah.duckdns.org {
 }
 ```
 
-On 2.1 the template's plant needs one fix, which the setup makes (`pump-21.lua`): world-3's shore
-lies one tile off where 2.0 put it, so the plant's offshore pump can't stand where it was
-captured. Its ghost moves to -26.5,-36.5 with one pipe to the plant's pipe line. The host run's
-design still has the old spot, so don't build from `host-run/game` again.
+The template's plant has its offshore pump at -26.5,-36.5, where 2.1's shore takes one. A host
+run made before 12-12 has the pump's old spot in its design (its ghost was moved in the game by
+hand), so a build from that `host-run/game` puts the old spot back.
 
 To join the game yourself, the zybo host has to pass the game's UDP port from the LAN: add 34201
 to `lan_udp` in `/etc/computah/published.nft` and reload it.
