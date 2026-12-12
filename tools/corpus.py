@@ -118,6 +118,16 @@ class Entry:
     def consumers(self):
         return {k: v for k, v in self.connections.items() if v.get("role") == "consumer"}
 
+    def lua_figures(self):
+        """{connection: items/s} the design's own figure at each consumer (SPEC O7), from the
+        entry's lua.json, or None when the entry has none or it was measured for another
+        design or other asks."""
+        rec = self.json("lua.json")
+        if not rec or rec.get("design_sha256") != design_sha(self):
+            return None
+        return {r["connection"]: r["got"] for r in rec.get("rows", ())
+                if r.get("asked") is not None}
+
     def drivers(self):
         return {k: v for k, v in self.connections.items() if v.get("role") == "driver"}
 
@@ -191,6 +201,17 @@ def sha256(path):
 
 
 # -- elaboration ----------------------------------------------------------------------------------
+def design_sha(entry):
+    """One hash over the entry's source files and asks.json: what a Lua-mode figure is of."""
+    h = hashlib.sha256()
+    for f in sorted(os.listdir(entry.folder)):
+        if f.endswith(".fk") or f in ("asks.json", "build.json"):
+            h.update(f.encode())
+            with open(entry.path(f), "rb") as fh:
+                h.update(fh.read().replace(b"\r\n", b"\n"))
+    return h.hexdigest()
+
+
 def elaborate(entry, cat, layout=None):
     """The design's Flat (sized where it has ``n=auto``)."""
     from fkcore import elaborate as el
@@ -718,9 +739,13 @@ def oracle_verdict(e, layout_path, oracle=None):
         te = Entry(te_dir)
         admit_one(te, oracle, record=False, quiet=True)
         tr = te.json("oracle-try.json")
-        table, _ok = compare(tr["rows"], te.connections)
+        table, _ok = compare(tr["rows"], te.connections, lua=te.lua_figures())
         text = ", ".join(f"{connection} {got:.2f}/{ask:g}" for connection, _it, ask, got, _r, v in table
-                         if v != "pass") or "met"
+                         if v != "pass" and not v.startswith("intermittent, connected")) or "met"
+        shares = [r for _c, _it, _a, _g, r, _v in table if r is not None]
+        if shares:
+            text += (f"; least share {min(shares):.3f} of the "
+                     + ("design's figure" if te.lua_figures() is not None else "ask"))
         if tr.get("settled") is False:
             text = "did not settle; " + text
         return text, f"{tr.get('windows')} w, {'settled' if tr.get('settled') else 'NOT settled'}"
@@ -954,9 +979,13 @@ def oracle_row(r):
     return d
 
 
-def compare(rows, connections, tol=ORACLE_TOL):
+def compare(rows, connections, tol=ORACLE_TOL, lua=None):
     """C2 on the oracle's rows against asks.json's connections. -> (table, passed): table rows (connection, item,
-    asked, got, ratio, verdict). A consumer with an ask passes at got >= (1 - tol) x ask (the
+    asked, got, ratio, verdict). ``lua``: ``Entry.lua_figures()``, the design's own figure at
+    each consumer. A consumer with an ask passes at got >= (1 - tol) x its Lua figure, and
+    the ratio is its share of that figure (SPEC C1, C2); a design whose Lua figure is itself
+    more than tol under the ask is DESIGN SHORT and not admitted (C4). With no Lua figure the
+    ask stands in for it (the
     oracle's sink there is capped at the ask); an intermittent consumer (rate null; Rory 12-07: an
     exemption and a connectivity check) passes when the oracle says it is connected; a consumer
     the oracle did not measure fails. Drivers are free supply and are not judged."""
@@ -984,19 +1013,30 @@ def compare(rows, connections, tol=ORACLE_TOL):
             table.append((connection, item, ask, None, None, "NOT MEASURED"))
             passed = False
             continue
-        ok = got >= ask * (1 - tol) - 1e-9
+        ref = (lua or {}).get(connection)
+        if ref is not None and ref < ask * (1 - tol) - 1e-9:
+            passed = False
+            table.append((connection, item, ask, got, got / ref if ref else None,
+                          f"DESIGN SHORT (makes {ref:.4g} of {ask:g} with no routes)"))
+            continue
+        ref = ask if ref is None else min(ref, ask)
+        ok = got >= ref * (1 - tol) - 1e-9
         passed &= ok
-        table.append((connection, item, ask, got, got / ask if ask else None, "pass" if ok else "SHORT"))
+        table.append((connection, item, ask, got, got / ref if ref else None, "pass" if ok else "SHORT"))
     if not table:
         passed = False                     # nothing to admit on
     return table, passed
 
 
-def print_compare(name, table, passed):
-    print(f"-- {name}: {'ADMITTED' if passed else 'not admitted'}")
+def print_compare(name, table, passed, lua=None):
+    print(f"-- {name}: {'ADMITTED' if passed else 'not admitted'}"
+          + ("" if lua is not None else "  (no Lua-mode figure: corpus.py lua NAME --write; "
+             "measured against the asks)"))
     for connection, item, ask, got, ratio, v in table:
-        print(f"  {connection:<16} {str(item):<18} ask {_fmt(ask):>7} got {_fmt(got):>7} "
-              f"{'' if ratio is None else f'{ratio:.3f}':>6}  {v}")
+        own = (lua or {}).get(connection)
+        print(f"  {connection:<16} {str(item):<18} ask {_fmt(ask):>7} "
+              + (f"design {_fmt(own):>7} " if own is not None else "")
+              + f"got {_fmt(got):>7} {'' if ratio is None else f'{ratio:.3f}':>6}  {v}")
 
 
 def load_oracle():
@@ -1095,14 +1135,15 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks
         version = getattr(m, "version", None) or getattr(o, "version", "")
         hands = getattr(m, "hands", None) or getattr(o, "hands", None)
     rows = _named(list(m), m)
-    table, passed = compare(rows, e.connections)
+    lua = e.lua_figures()
+    table, passed = compare(rows, e.connections, lua=lua)
     settled = getattr(m, "settled", None)
     windows = getattr(m, "windows", 1)
     if warm == "settle" and settled is False:
         passed = False
         print(f"-- {e.name}: did not settle in {SETTLE_MAX // 60} s ({windows} windows)")
     if not quiet:
-        print_compare(e.name, table, passed)
+        print_compare(e.name, table, passed, lua)
     for d in rows:
         a = e.connections.get(d["connection"], {})
         if a.get("role") == "driver":
@@ -1114,6 +1155,8 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks
     last = {"rows": rows, "ticks": ticks, "warm": warm, "windows": windows, "settled": settled,
             "start": getattr(m, "start", None), "factorio": version,
             "research": research, "metered_drivers": metered, "passed": passed,
+            "against": "lua" if lua is not None else "asks",
+            "shares": {c: r for c, _i, _a, _g, r, _v in table if r is not None},
             "layout_sha256": sha256(lay_path),
             "date": now or datetime.datetime.now().isoformat(timespec="seconds")}
     with open(e.path("oracle-last.json" if record else "oracle-try.json"), "w",
@@ -1123,7 +1166,8 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks
         rec = {"rows": rows, "ticks": ticks, "warm": warm, "window_s": ticks / 60,
                "windows": windows, "settled": settled, "start": getattr(m, "start", None),
                "factorio": version, "research": research, "metered_drivers": metered,
-               "capped_sinks": True,
+               "capped_sinks": True, "against": "lua" if lua is not None else "asks",
+               "shares": {c: r for c, _i, _a, _g, r, _v in table if r is not None},
                "hands": list(hands) if isinstance(hands, (list, tuple)) else hands,
                "layout_sha256": sha256(lay_path), "asks_sha256": sha256(e.path("asks.json")),
                "date": now or datetime.datetime.now().isoformat(timespec="seconds"),
@@ -1522,7 +1566,21 @@ def check_entry(e, cat=None, flat=None, lay=None):
     return out
 
 
-def cmd_lua(es, cap=True):
+def lua_rows(e, r):
+    """A Lua-mode Result's sink rows under the names asks.json uses (a chest connection the
+    mode names by its entity is its instance): [{connection, item, asked, got}]."""
+    out = []
+    for row in r.rows:
+        if row.connected is None:
+            continue
+        name = row.connection
+        if name not in e.connections and name.rsplit("/", 1)[0] in e.connections:
+            name = name.rsplit("/", 1)[0]
+        out.append({"connection": name, "item": row.item, "asked": row.asked, "got": row.got})
+    return out
+
+
+def cmd_lua(es, cap=True, write=False):
     """Each entry's design in the oracle's Lua mode (fkcore.oraclelua): its machines with every
     net carried by script. Prints each sink's figure beside its ask, and each recipe's."""
     from fkcore import oracle, oraclelua
@@ -1550,6 +1608,20 @@ def cmd_lua(es, cap=True):
             print(f"  {rec}: {d['ran']} of {d['machines']} machines ran, {made}")
         for name, why in r.left_out:
             print(f"  left out: {name}: {why}")
+        if write:
+            if not cap or not r.settled or r.left_out:
+                print("  not written: " + ("--nocap" if not cap else "it did not settle"
+                                           if not r.settled else "connections were left out"))
+                continue
+            rec = {"rows": lua_rows(e, r), "made": r.made, "windows": r.windows,
+                   "settled": r.settled, "ticks": r.ticks, "factorio": r.version,
+                   "research": force.get("research", "none"), "design_sha256": design_sha(e),
+                   "date": datetime.datetime.now().isoformat(timespec="seconds"),
+                   "toolkit": toolkit_id()}
+            with open(e.path("lua.json"), "w", encoding="utf-8", newline="\n") as fh:
+                json.dump(rec, fh, indent=1, default=str)
+                fh.write("\n")
+            print("  written: lua.json")
     return 0
 
 
@@ -1592,6 +1664,8 @@ def main(argv=None):
     p = sub.add_parser("lua", help="the design with its nets carried by script (no routes)")
     p.add_argument("name", nargs="?", default="all")
     p.add_argument("--nocap", action="store_true", help="sinks take everything, not their ask")
+    p.add_argument("--write", action="store_true",
+                   help="store the figures as the entry's lua.json (SPEC C1, C2)")
     p = sub.add_parser("check")
     p.add_argument("name", nargs="?", default="all")
     p = sub.add_parser("route-json", help="route one entry round by round, print JSON")
@@ -1625,7 +1699,7 @@ def main(argv=None):
     if a.cmd == "admit":
         return cmd_admit(es, a.ticks, a.warm, a.jobs)
     if a.cmd == "lua":
-        return cmd_lua(es, not a.nocap)
+        return cmd_lua(es, not a.nocap, a.write)
     return cmd_check(es)
 
 

@@ -212,6 +212,19 @@ class AdmitTest(unittest.TestCase):
                                   "connected": False}, ("c1", "iron-plate", 2.0, 2.0)], ends)
         self.assertFalse(ok)
 
+    def test_a_consumer_is_measured_against_the_designs_own_figure(self):
+        """SPEC C1, C2, C4: with a Lua-mode figure a consumer passes on its share of that
+        figure; a design that makes less than its ask with no routes is not admitted."""
+        ends = {"c0": {"role": "consumer", "item": "x", "rate": 2.0}}
+        table, ok = corpus.compare([("c0", "x", 2.0, 1.88)], ends)
+        self.assertFalse(ok)                                   # 6% under the ask
+        table, ok = corpus.compare([("c0", "x", 2.0, 1.88)], ends, lua={"c0": 1.95})
+        self.assertTrue(ok)                                    # 3.6% under what the design makes
+        self.assertAlmostEqual(table[0][4], 1.88 / 1.95)
+        table, ok = corpus.compare([("c0", "x", 2.0, 1.5)], ends, lua={"c0": 1.5})
+        self.assertFalse(ok)
+        self.assertTrue(table[0][-1].startswith("DESIGN SHORT"))
+
     def test_drivers_are_not_judged(self):
         ends = {"c0": {"role": "consumer", "item": "x", "rate": 1.0},
                 "p0": {"role": "driver", "item": "x", "rate": 5.0}}
