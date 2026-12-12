@@ -4,7 +4,8 @@ For sessions that work on the toolkit.
 
 ## What is where
 
-- **The spec:** SPEC.md, the one spec.
+- **The spec:** SPEC.md, the one spec: the design. SPEC-5.md is the 5.x prototype's spec, which
+  the tests name; PROTOTYPE.md lists what the prototype does not meet.
 - **Where it stands:** STATE.md.
 - **`fkcore/`:** the core. `tests/` and `tools/` beside it.
 

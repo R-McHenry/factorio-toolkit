@@ -2938,7 +2938,8 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
           first=(), skip=(), memo=None, again=(), on_net=None, on_reach=None, seeds=None,
           retry="changed", pipe=None, store=None, keep=(), stale=None, regions=(),
           pinned_hand=None, hand_size=None, costs=None, standing=None, manual=(),
-          net_settings=None, asks=None, only=None, kept_seeds=None, hands_allow=None):
+          net_settings=None, asks=None, only=None, kept_seeds=None, hands_allow=None,
+          units=None):
     """One factory's nets routed: ``route.route_layout`` as it is, behind the step's name.
     -> ``route.Routed`` (``layout`` with the carriers added, ``routed``, ``failed`` {net: why},
     ``kept``, ``patched``, ``again``, ``memo``, ``compiled``, ``passthrough``,
@@ -3010,7 +3011,7 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
         hand_size=hand_size, costs=costs,
         standing=standing, manual=manual, net_settings=net_settings, asks=asks, only=only,
         kept_seeds=None if kept_seeds is None else _nets_in(cat, kept_seeds),
-        hands_allow=hands_allow)
+        hands_allow=hands_allow, units=units)
     res.layout = centres.leave(res.layout, cat, node)
     return res
 
@@ -3021,7 +3022,8 @@ def route_unit(flat, layout, cat, unit, **settings):
     build routes them; every route that stands in ``layout`` is ground; every other net with
     nothing laid is left (``Routed.left``). ``settings``: ``route``'s keywords. A whole
     build's routes are this call for each unit of ``route.unit_order(flat, layout)`` in turn,
-    each on the layout the one before returned. -> ``route.Routed``."""
+    each on the layout the one before returned, with ``units`` the ``Routed.compiled`` rows of
+    the calls before (the children's keys and hulls; ``route.route_layout``). -> ``route.Routed``."""
     return route(flat, layout, cat, only=("unit", unit), **settings)
 
 

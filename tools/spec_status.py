@@ -70,11 +70,11 @@ def main_checkout():
 
 
 def default_spec():
-    here = os.path.join(ROOT, "SPEC.md")
+    here = os.path.join(ROOT, "SPEC-5.md")
     if os.path.exists(here):
         return here
     main = main_checkout()
-    return os.path.join(main, "SPEC.md") if main else here
+    return os.path.join(main, "SPEC-5.md") if main else here
 
 
 def promises(text):

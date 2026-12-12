@@ -56,7 +56,7 @@ from .spots import Placed, Spots as _Ground
 from .elaborate import Check
 from .fkp import natural_key
 
-__all__ = ["ports", "reach", "Ports", "MODES", "check_mode", "LOGISTIC_CHESTS", "networks", "served", "check_surface", "check_gates", "is_gate",
+__all__ = ["ports", "check", "reach", "Ports", "MODES", "check_mode", "LOGISTIC_CHESTS", "networks", "served", "check_surface", "check_gates", "is_gate",
            "OUT_OF_RANGE", "LOUD", "paste_reach",
            "lua_roboports",
            "lua_standing", "Standing", "StandingReport", "report", "minimal"]
@@ -196,7 +196,7 @@ def check_mode(mode, who="ports"):
 
 
 def ports(layout, cat, *, mode, kinds=("roboport",), targets=None, keep=None, network=None,
-          owner="robots", keep_out=(), connect=True):
+          owner="robots", keep_out=(), connect=True, lay=True):
     """The roboports ``layout`` needs so every target is inside some roboport's area, joined
     into one logistic network, as a :class:`Ports` result; ``layout`` is not changed (SPEC
     Q1-Q10).
@@ -213,7 +213,7 @@ def ports(layout, cat, *, mode, kinds=("roboport",), targets=None, keep=None, ne
     kind only for the targets no free spot of the first reaches. ``owner``: the new keys,
     ``<owner>/port<k>`` after the layout's own. ``keep_out``: cells no roboport may use.
     ``connect``: lay roboports between the parts until the network is one (Q7), where free spots
-    allow; what stays apart is ``split``.
+    allow; what stays apart is ``split``. ``lay`` False: lay nothing, only judge (:func:`check`).
 
     An entity is in an area when its centre is (the game's test for both areas). Two roboports
     join when their logistic areas, squares, touch or overlap (Chebyshev distance between centres
@@ -297,7 +297,7 @@ def ports(layout, cat, *, mode, kinds=("roboport",), targets=None, keep=None, ne
         ground = _Ground(taken, keep_out, fkp.extent(layout), (w, h))
         ground.placed = tiles                    # one set of cells the roboports stand on
         grounds[kind] = ground
-        if not left:
+        if not left or not lay:
             continue
         got = []
         left = _lay(ground, left, _radius(cat, kind, field_), w, h, got, at)
@@ -305,7 +305,7 @@ def ports(layout, cat, *, mode, kinds=("roboport",), targets=None, keep=None, ne
     # SPEC Q7: one network; what joins the parts, from the first kind's free spots
     nodes = [(k, p2, lr) for k, p2, lr, _r in standing] + \
             [(None, p2, _radius(cat, kind, "logistic_radius")) for _c, p2, kind in placed]
-    if connect and len(nodes) > 1:
+    if connect and lay and len(nodes) > 1:
         kind = kinds[0]
         for cell, p2 in _join(grounds[kind], nodes, _radius(cat, kind, "logistic_radius")):
             placed.append((cell, p2, kind))
@@ -329,13 +329,22 @@ def ports(layout, cat, *, mode, kinds=("roboport",), targets=None, keep=None, ne
                    and not _bridges(k, keyed, serves)), key=natural_key)
     what = "logistic" if mode == "logistic" else "construction"
     why = (f"no free spot of {', '.join(kinds)} inside the frame reaches it with its {what} "
-           "area")
+           "area") if lay else f"no roboport's {what} area reaches it"
     return Ports(new=new, missed=[(c.key, why) for c in left], bill=material.bill_of(cat, new),
                  counts={"targets": len(todo), "covered": len(todo) - len(left),
                          "networks": len(parts)},
                  set_aside=aside, cover=fkp.Cover(owner, "robots", {"roboport": kinds[0]}),
                  split=[sorted(p, key=natural_key) for p in parts] if len(parts) > 1 else [],
                  idle=idle)
+
+
+def check(layout, cat, *, mode, targets=None, network=None):
+    """SPEC Q11: the layout's roboports as they stand judged, nothing laid: a :class:`Ports`
+    with no ``new``; ``uncovered``, the targets no roboport's area reaches (``mode`` and
+    ``targets`` as for :func:`ports`); ``split``, the parts when the roboports (and ``network``)
+    are not one logistic network; ``idle``, roboports that reach no target and join none that
+    does. Every roboport of the layout counts, whoever laid it."""
+    return ports(layout, cat, mode=mode, targets=targets, network=network, lay=False)
 
 
 def _touch(a2, ar, b2, br):

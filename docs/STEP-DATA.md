@@ -292,6 +292,16 @@ underground entrance, a hand that drops onto a carrier) is a row with `end` fals
 - Out (`route.Routed`, internal but read widely): `layout`, `routed`, `failed` {net: why}, `kept`,
   `patched`, `again`, `memo`, `compiled`, `passthrough`, `pressure`, `levels`
   {unit: {nets, took}}, `sizing` {taps, need, hand}.
+- `compiled` {sealed unit path: row}: each unit this call keyed. A row's `key` is its compile
+  key, `from` what it was laid from (`routed`, `store`, `twin PATH`, `standing`), `hull` (since
+  unit-chain) the hull it settled, row runs `[y, x0, x1]` in its own unturned frame, absent when it
+  kept its claim (a failed net, no declared frame).
+- `units` (SPEC B9, since unit-chain): {sealed unit path: a `compiled` row} of the units whose routes
+  an earlier call laid. A script that routes unit by unit (`route_unit` for each unit of
+  `route.unit_order`) passes the rows the calls before returned: a unit routed in the call keys
+  over its children's keys and keeps out of their hulls, as a whole build does. The router
+  cannot tell such routes from a held route by the layout, so the caller says; without them a
+  parent keys apart from a whole build and keeps out of its children's claims.
 - A net that cannot be routed is a row of `failed`, never an error (SPEC J2).
 - `Routed.sizing["need"]` is keyed (net, connection, `in`|`out`) and sums a connection's items.
 - Known side effects (against U2, B17):

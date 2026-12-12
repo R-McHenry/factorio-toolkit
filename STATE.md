@@ -1,12 +1,38 @@
 # State
 
-`SPEC.md` is the one spec. The plan that carried the toolkit onto it is finished and stands in
+`SPEC.md` is the design, in one voice: 229 promises, with the language (part 17), working with a
+game (18), circuits (19) and the planner (15) written on 12-12. The code here is the 5.x prototype,
+built to `SPEC-5.md`, which its tests name; `PROTOTYPE.md` lists the promises of `SPEC.md` it does
+not meet. The plan that carried the toolkit onto `SPEC-5.md` is finished and stands in
 `shelf\WORK-PLAN.md`. What each release changed is in `docs\RELEASE-*.md`; earlier states of
 this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.9.0** (tag `v5.9.0`, 12-12; `docs\RELEASE-5.9.0.md`): `cover beacons`
+- **The last release is 5.10.0** (tag `v5.10.0`, 12-12; `docs\RELEASE-5.10.0.md`): `robots.check` and
+  `beacons.check` (every cover has a check on a layout as it stands, SPEC Q11);
+  `power.poles(targets=)` and its `split`. The cover steps still merge their cover into the
+  factory layout; they go with the `.fkb` retirement.
+- **5.9.2** (tag `v5.9.2`, 12-12; `docs\RELEASE-5.9.2.md`): what a build
+  reads, said. A step refuses an option it does not take (`fkb.OPTIONS`; `place --keep pinned`
+  and `run_models --stale` did nothing and are gone); `force.json`/`avail.json` keyed without
+  their tick, and a build line naming the inputs that changed (`out\steps\inputs.json`); the
+  learned overlay keyed where the catalog reads it; the compile store and the route failure memo
+  keyed by the toolkit's code (`compiled.router_key`); planned-run game commands go through `fk
+  sim game` and wait while a play runs. From the pass in
+  `assessment-20261212\HIDDEN-FRICTION.md` (outside v5), whose larger item stays open: the
+  committed layout as an input the script passes (place, route, hands, tier read it now).
+  Also in 5.9.2, unit-chain (`docs\RELEASE-unit-chain.md`): a chain of `route_unit` calls
+  handed the earlier calls' `Routed.compiled` rows (`units=`) keys every unit and settles every
+  hull as one whole route does (SPEC B9). Still open from that analysis (hand-over note
+  `hierarchy-in-script.md` in the side-session notes): the chain runs slower than one whole
+  route (red-chain 10.7 s to 6.0 s, belt-switch 5.1 s to 0.9 s: rates, jobs and ribbons made
+  again per call, no twin across calls), and the script has no data call for the units
+  themselves (frames, ports, children, keys).
+- **5.9.1** (tag `v5.9.1`, 12-12; `docs\RELEASE-5.9.1.md`): the compile key names a unit's
+  idle ports (SPEC U1), so a unit whose port the ask table owes nothing is no twin of one whose
+  port is owed (ribbon-bus's cols/3).
+- **5.9.0** (tag `v5.9.0`, 12-12; `docs\RELEASE-5.9.0.md`): `cover beacons`
   lays beacons for the machines whose source says `beacons=N` (`fkcore\beacons.py`). The tag
   also holds another session's unfinished `route.py` idle-port key, which 68e683c7 takes back
   out of main. Not yet

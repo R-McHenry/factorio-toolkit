@@ -600,13 +600,20 @@ template runs the two steps; the tools are the way for a `.py` build.
 ```
 from fkcore import power, robots, stock
 
-power.poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, frame=None)
+power.poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, frame=None,
+            targets=None)                # targets: power only these keys
   .poles        new poles, keys power/pole<k>      .unpowered  [(key, reason)]
   .networks     wire networks, roots included      .bill       {pole item: count}
+  .split        [[pole keys]] each network when they are not one
 power.check(layout, cat, roots=())     # .unpowered, .networks, .splits; lays nothing
 robots.ports(layout, cat, *, mode, kinds=("roboport",), targets=None, keep=None, network=None)
   # mode "logistic" or "build"; joined into one network (connect=False: not)
   .ports  .uncovered  .bill  .split [[keys]] parts apart  .idle  kept ones serving nothing
+robots.check(layout, cat, *, mode, targets=None, network=None)   # the same findings; lays nothing
+beacons.wants(flat)                    # {machine key: (count, [modules])} the source's beacons=N
+beacons.cover(layout, cat, *, wants, kinds=("beacon",), keep_out=())
+  .new  .missed [(key, reason)]  .have {machine key: beacons reaching it}  .bill
+beacons.check(layout, cat, *, wants)   # .missed, .have; lays nothing
 robots.reach(layout, cat, roboports)   # the entities no construction area reaches
 stock.bill(layout, cat)                # {item: n} of the built rows
 stock.read(game_folder)                # the last saved stock (out\stock.json), or None

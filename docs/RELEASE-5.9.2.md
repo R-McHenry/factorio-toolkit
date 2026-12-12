@@ -1,4 +1,4 @@
-# VERSION: what a build reads, said (2026-12-12)
+# 5.9.2: what a build reads, said (2026-12-12)
 
 Five places where a build depended on something the player neither wrote nor saw, from the
 pass in `assessment-20261212\HIDDEN-FRICTION.md` (outside v5).
@@ -9,8 +9,8 @@ pass in `assessment-20261212\HIDDEN-FRICTION.md` (outside v5).
   unread: `place --keep pinned` and `run_models --stale` did nothing, and a misspelt `--alow` ran
   as if absent. Now the build stops on the line, naming the options the step takes
   (`fkb.OPTIONS`, `fkb.check_opts`). Write `place` and `run_models` bare; every shipped script,
-  example and template is. `cover power` / `cover robots` are not checked yet (their options are
-  being rewritten with SPEC part 16).
+  example and template is. The covers' retired options still reach the step, whose error says
+  what replaced them.
 - **Saved steps survive reading the same game again.** `out\force.json` and `out\avail.json`
   carry the tick they were read at, so every `fk diff` or `fk apply` made every saved step miss and
   the next build ran whole. They are now keyed by what they read, without the tick.
@@ -29,6 +29,14 @@ pass in `assessment-20261212\HIDDEN-FRICTION.md` (outside v5).
   play's game unseen (5.6.1 sent them straight to the planner). `fk lua` goes through with the
   line saying the play's checkpoints do not know what it changes. A chunk passed on stdin reaches
   the planner as a file.
+
+**Also in this release: unit-chain** (`docs\RELEASE-unit-chain.md`): `route_layout`,
+`steps.route` and `steps.route_unit` take `units=`, the earlier calls' `Routed.compiled` rows,
+so a build routed unit by unit keys every unit and settles every hull as one whole route does
+(SPEC B9); compiled rows carry the unit's `hull`.
+
+**Known on 5.9.1 already**: `test_examples_docs` ExamplesBuildTest fails on ribbon-bus's summary
+line.
 
 **Tests**
 

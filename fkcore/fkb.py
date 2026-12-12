@@ -55,7 +55,7 @@ GAME_STEPS = ("diff", "apply")
 
 _HANDS = ("hand", "bulk_hand")
 #: the options each step takes (SPEC B16: any other is a misuse of the call, never ignored).
-#: A step not named here (``unread``: its options are families) is not checked
+#: ``unread`` is not checked: its options are families
 OPTIONS = {
     "read_surface": (), "read_terrain": ("reach",), "run_models": (), "elaborate": (),
     "size": ("payback",), "asks": (), "report_rates": _HANDS, "place": ("overlap",),
@@ -67,6 +67,11 @@ OPTIONS = {
               "ladder", "settings", "hands", "try", "for"),
     "hands": _HANDS + ("allow", "downgrade"),
     "tier": _HANDS + ("allow", "all", "downgrade", "yellow", "red", "blue", "turbo"),
+    # the covers: a retired option (cover robots --fresh/--storage/--trim, cover power --fresh)
+    # is let through to the step, whose error says what replaced it
+    "cover_power": ("pole", "robust", "seed", "area", "trim", "flat", "check", "fresh"),
+    "cover_robots": ("mode", "roboport", "fresh", "storage", "trim"),
+    "cover_beacons": ("beacon",),
     "floorplan": ("bridge_power",), "report_checks": ("checks",), "report_bom": ("stock",),
     "write_layout": (), "stop_on": (),
     "diff": ("scope", "confirm", "yes", "over_foreign"),
