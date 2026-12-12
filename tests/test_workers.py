@@ -427,7 +427,7 @@ class StreamTest(unittest.TestCase):
         self.assertEqual(len(written), 2)                  # one note: the second wait was short
         note = written[1]
         self.assertTrue(note.startswith("[From the loop] You have waited 5 minutes while your "
-                                        "workers run, Rory's longest wait."), note)
+                                        "workers run."), note)
         self.assertIn("- build the labs: 5 min, 1 tool calls, last: $ fk build", note)
         self.assertTrue(note.endswith("The plan: 2 stages ahead; horizon 1.20x"), note)
         self.assertEqual(self.workers_txt.splitlines()[1:], ["no worker runs"])

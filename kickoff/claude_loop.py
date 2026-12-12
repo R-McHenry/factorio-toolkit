@@ -99,7 +99,7 @@ FRESH_AT = 200000             # tokens of context: then a hand-over round and a 
 FRESH_MIN = 3                 # rounds a conversation runs at least before it is handed over
 QUIET = 15                    # seconds the player is idle, nothing of its running: the round ends
 GRACE = 60                    # minutes a round past --turn-cap runs on while its workers finish
-WAIT = 300                    # seconds a lead waits on its workers before the loop says so (Rory)
+WAIT = 300                    # seconds a lead waits on its workers before the loop says so
 
 #: to a lead whose round passed the cap while something of its still runs (2.0)
 CAPPED = ("[From the loop] This round has run {cap:g} minutes, the loop's cap on a round. It ends "
@@ -108,8 +108,8 @@ CAPPED = ("[From the loop] This round has run {cap:g} minutes, the loop's cap on
 
 #: to a lead that has waited WAIT seconds while its workers run (2.0, Rory 2026-10-22: the first
 #: lead run's lead waited about 35 minutes on each of two builders, doing nothing else)
-WAITED = ("[From the loop] You have waited {mins:g} minutes while your workers run, Rory's longest "
-          "wait. {workers}Meanwhile you can design or check the next stage, adjust the plan to "
+WAITED = ("[From the loop] You have waited {mins:g} minutes while your workers run. "
+          "{workers}Meanwhile you can design or check the next stage, adjust the plan to "
           "what the workers found, or measure something. {plan}")
 
 #: the round that hands one conversation over to the next (2.0)
@@ -1156,7 +1156,7 @@ def main():
         if sid and not goal:
             # an empty GOAL.md pauses the loop, it no longer ends it (2026-10-21: a player that
             # believed it was stuck emptied it at 01:41 and the night's run stopped): whoever
-            # looks in (the lead, Rory) writes a goal again and play resumes on its own
+            # looks in writes a goal again and play resumes on its own
             if not paused:
                 log("paused: GOAL.md is empty; play resumes when it has text again (STOP ends it)")
                 paused = True

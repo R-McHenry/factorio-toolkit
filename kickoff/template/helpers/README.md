@@ -15,7 +15,7 @@ helpers` lists) and takes plain arguments. Game reads go through `game.lua(...)`
 chunk with your `fk lua`. The chunks live in `lua/`, one file per read, so you can also run them
 alone (`fk lua --file helpers/lua/grids.lua`). Stdlib only.
 
-Fair play, in Rory's words: a process over time that can be automated in the game belongs in the
+Fair play: a process over time that can be automated in the game belongs in the
 game (circuits, a mall), not in a helper. A helper may read anything, compute anything, and do one
 specific multi-stage build action (through `fk build`, ghosts and robots). It must not manage the
 base or keep everything stocked through one-off crafters.

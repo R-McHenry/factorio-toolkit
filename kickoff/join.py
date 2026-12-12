@@ -41,7 +41,7 @@ import new_run  # noqa: E402
 #: layouts go with it: they hold the kit and the plant as the run's own entities, and a build
 #: whose design no longer has them would order the shared start taken up (the first rehearsal's
 #: first build ordered 14 of its entities out)
-NOT_YOURS = ("plant.fk", "kit.fk", "kit.json", "plant-w3.json", "nauvis.fkp", "world.fkp")
+SHARED_START = ("plant.fk", "kit.fk", "kit.json", "plant-w3.json", "nauvis.fkp", "world.fkp")
 KEY_FILE = ".gateway-key"
 
 WORLD = """\
@@ -75,7 +75,7 @@ def plot_line(area):
 
 def shape_game(game, area=None):
     """The template's game folder as one agent's part of a shared world."""
-    for name in NOT_YOURS:
+    for name in SHARED_START:
         path = os.path.join(game, name)
         if os.path.exists(path):
             os.remove(path)

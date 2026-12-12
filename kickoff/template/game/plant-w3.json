@@ -230,5 +230,5 @@
   -14,
   -15
  ],
- "note": "Rory's world-3 nuclear plant (captured 2026-10-18, two dead stub pipes left out) plus the plant roboport and the pole chain to the spawn grid. entities: world positions. bp: the blueprint. paste_at: where build_blueprint must be called so the entities land on their world positions (the game centres a pasted blueprint on its bounding box; measured: pasting at 0,0 put the reactor at -14.5,-15.5). Pole wires rewritten 2026-10-18 as the explicit chain pump-side pole -> (5.5,7.5). 12-12: the offshore pump stands at -26.5,-36.5 and its first pipe at -26.5,-35.5, where 2.1's shore takes a pump (2.0's shore had it at -25.5,-37.5)."
+ "note": "The world-3 nuclear plant (captured 2026-10-18, two dead stub pipes left out) plus the plant roboport and the pole chain to the spawn grid. entities: world positions. bp: the blueprint. paste_at: where build_blueprint must be called so the entities land on their world positions (the game centres a pasted blueprint on its bounding box; measured: pasting at 0,0 put the reactor at -14.5,-15.5). Pole wires rewritten 2026-10-18 as the explicit chain pump-side pole -> (5.5,7.5). 12-12: the offshore pump stands at -26.5,-36.5 and its first pipe at -26.5,-35.5, where 2.1's shore takes a pump (2.0's shore had it at -25.5,-37.5)."
 }

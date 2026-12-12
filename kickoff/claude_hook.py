@@ -8,7 +8,7 @@ what the network lacks). After the player's next shell command this hook hands t
 additional context, whatever that command's output kept (a `| head` or `| grep` cuts fk's own
 footer, not this): each note once (then kept in notes-sent.txt), the world line when it is new.
 
-2.0 (a lead player and its workers): the notes are the lead's. A tool call inside a worker (the
+2.0 (a lead player and its workers): the notes go to the lead. A tool call inside a worker (the
 hook's input names an ``agent_id``) takes nothing, so they wait for the lead's own next shell
 command, or for the Agent tool's return: the loop runs this hook after both.
 """
