@@ -6,11 +6,10 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.2.1** (tag `v5.2.1`, `d3bdb45`). `main` is past it and has no
-  version or tag of its own. Nothing is pushed.
-- **Not readable across the tag:** a run folder made from `main` reads no layout, own record,
+- **The last release is 5.5.0** (tag `v5.5.0`, 12-12; `docs\RELEASE-5.5.0.md`).
+- **Not readable across 5.2.1:** a run folder on 5.5.0 reads no layout, own record,
   placements, terrain, surface or frames file written by 5.2.1 (`.fkp` text is `fkp 2`).
-- **On main since the tag:**
+- **In 5.5.0 since 5.2.1:**
   - geometry on cells: an entity is an origin cell and a direction in its layout's node;
     placement on `fkcore\transform.py`; closed boxes on the cell side; the router side holds
     game centres behind `fkcore\centres.py`;
@@ -179,12 +178,9 @@ Factorio 2.1.27, in the oracle. The table is in `corpus\BASELINE.md`.
 
 ## Branches
 
-Not on main, each with work of its own (`python tools\branches.py` lists them):
+Not on main (`python tools\branches.py` lists them). `claude/m2m-32to16` (tip `4251b246`) and
+`claude/lane-routing-03f94f` (tip `3720ebeb`) were deleted on 12-12.
 
-- `claude/m2m-32to16` (11-25, on 4.0.34): m2m's hub searched with `route._TAPS` masked; main
-  has no `_TAPS`.
-- `claude/lane-routing-03f94f` (10-25): the negotiated router's prototypes, from before the
-  lane search.
 - `claude/lab-megabase` is the checkout the megabase run's toolkit copy stands on
   (`C:\Users\Admin\zybo\factorio-design\v5-lab`, 2.1.33). Its uncommitted edits (poles by
   unit, rail signal blocks, `FK_RCON_TIMEOUT`) are on main.
