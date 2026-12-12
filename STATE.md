@@ -176,11 +176,22 @@
   options. `docs\RELEASE-NOTE-no-silent-defaults.md` says what to write and which callers
   changed. The golden is retaken: over 55 cases no exit code, entity count or verdict moved,
   and the `.fkp` differences are `fuel=coal` on `inst` lines.
-- **Lua mode in the spec (12-11).** SPEC O6, O7 and the term; C1 gives each consumer's
-  routed figure as a share of the design's Lua-mode figure; C2 admits against that figure; C4
-  corrects a design that does not make its ask there. Not in the code yet: `fkcore\oraclelua.py`
-  and `tools\corpus.py lua` are uncommitted work in this folder; `corpus.py admit` and
-  `route --oracle` still compare against the ask, and no corpus entry holds a Lua-mode figure.
+- **Lua mode (12-12).** SPEC O6, O7 and the term; C1 gives each consumer's routed figure as a
+  share of the design's Lua-mode figure; C2 admits against that figure; C4 corrects a design
+  that does not make its ask there. `fkcore\oraclelua.py` and `tools\corpus.py lua` run it.
+  Over the corpus (`C:\Users\Admin\zybo\factorio-design\assessment-20261212\corpus-lua-all.txt`):
+  all 32 designs run and settle.
+  - 28 designs make every ask within 1%. `bay-blubay`, `bay-grnbay` and `chain-grnchain` make
+    97.8% of their asks with every machine running: the shortfall is the design's or the
+    ask's, and their stored routes carry 99.8 to 100.9% of what the design makes.
+  - Stored routed layouts against the Lua figure, the 19 bay, chain and mod designs: 98.0 to
+    100.9%; the lowest is `bay-rfbay` at 98.0%.
+  - `balancer-4x4` reads 0/s at its four outputs: the script carries nothing through the
+    Balancer piece. `balancer-4x4-rory` reads 15/s at each.
+  - A Lua-mode row names a chest sink by its entity (`c0/c0`, `box1/c0`) where the routed
+    oracle's row names the connection (`c0`, `box1`).
+  - Not in the code yet: `corpus.py admit` and `route --oracle` compare against the ask, and
+    no corpus entry holds a Lua-mode figure.
 - **A lane pair built over its kept layout (12-11).** The lane search's stub (the empty belt
   behind a join that makes it a side-load) is keyed `~NET/z<k>`, so a growth keeps it. Keyed
   as a plain belt it was taken up on the second build as serving no end: `bay-yelbay` laid 28
