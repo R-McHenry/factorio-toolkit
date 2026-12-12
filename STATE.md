@@ -57,10 +57,11 @@ this file are in `git log -p STATE.md`.
   `computah-ct:/home/computah/fk-rehearse`, routes in Python (no kernel there). Kit 16 of 16,
   terrain read, `fk build` then `fk apply` for the plant and the gears plot, reactor at
   1000 degrees, gears 35 of 35 built and first gears after 65 s, the chat line seen. The plant
-  stands 34 of 35: its offshore pump at -26,-38 stays a ghost. That cell is water on the map
-  2.1.27 makes from world 3's seed, and a pump's own cell has to be land (the only place
-  near it the game takes is -27,-37); the 12-08 rehearsal on the laptop had the same ghost.
-  The plant therefore has no water on a new 2.1 map.
+  stood 34 of 35 in that run: its offshore pump at -26,-38 stayed a ghost, since that cell
+  is water on the map 2.1.27 makes from world 3's seed and a pump's own cell has to be
+  land. The capture now has the pump at -27,-37 and its first pipe at -27,-36 (`29e76c6d`);
+  rerun, the plant stands 35 of 35 after 15 s, the exchanger works from 500 degrees and
+  both turbines run. On a 2.0 map the old cell was the one that worked.
 - **Shared-save rehearsal (12-12):** `tools/rehearse_commons.py`, same place. Two agents
   join through the gateway; a claim, an overlapping claim refused, terrain, build, apply,
   35 of 35 built in 20 s with the shared start untouched; the board, the refused pause, the
