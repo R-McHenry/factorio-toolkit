@@ -85,14 +85,16 @@ class TwinsAreTheirOwnSearch(unittest.TestCase):
     # rate, and the search of cols/3 alone lays its net ``o`` differently (a belt and a hand
     # where the twin has a splitter's branch). The key leaves the figures at a unit's ports
     # out on purpose (``route._asks_part``: twins fed unevenly stay twins); whether a port is
-    # owed a rate at all is an input of the search it does not cover
-    @unittest.expectedFailure
+    # owed a rate at all is an input of the search, and the key names a unit's idle ports
     def test_a_unit_laid_as_a_twin_is_laid_as_its_own_search_lays_it(self):
         """SPEC U1, B9: ribbon-bus routed whole, and unit by unit (each unit searched on its
-        own), gives the same entities."""
+        own), gives the same entities. cols/1 and cols/2, fed less than cols/0 but owed a rate
+        at every port, are still its twins; cols/3 is not."""
         flat, lay = placed("ribbon-bus")
         whole = steps.route(flat, lay, CAT)
-        self.assertEqual(whole.compiled["cols/3"]["from"], "twin cols/0")
+        self.assertEqual(whole.compiled["cols/1"]["from"], "twin cols/0")
+        self.assertEqual(whole.compiled["cols/2"]["from"], "twin cols/0")
+        self.assertNotEqual(whole.compiled["cols/3"]["key"], whole.compiled["cols/0"]["key"])
         flat, lay = placed("ribbon-bus")
         table = steps.asks(flat, CAT)
         cur = lay

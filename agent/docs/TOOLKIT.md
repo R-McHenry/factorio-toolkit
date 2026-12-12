@@ -536,6 +536,11 @@ tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are thei
   pole are both 1x1, so one fits wherever the other does: the order matters between a 2x2 pole
   and a 1x1 one, from a small pole's reach to a medium's, or where a medium's wider supply would
   reach another power domain.
+- `cover beacons` lays beacons for every machine whose source asks for them (`beacons=8,
+  beacon=speed-module-3` on the machine or row, the counts the rate model already takes): each
+  such machine ends in the effect area of that many beacons, the design's placed beacons
+  counted. Put it after `place` and before `route`, since beacons take cells the routes go round.
+  A machine left short is a `beacons-short` line. `--beacon KIND`.
 - The covers keep nothing of an earlier build: `cover robots` and `cover power` lay their
   roboports and poles from this build's layout alone, the same ones for the same layout. A pole
   or roboport that should stay is one the design places (`Pole`, `Roboport`); it stands, serves

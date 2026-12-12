@@ -121,7 +121,8 @@ copyreg.pickle(transform.Piece, _piece_args)
 SAVED = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "asks", "judge",
          "ends",
          "report_rates",
-         "place", "route", "hands", "tier", "cover_power", "cover_robots", "floorplan",
+         "place", "route", "hands", "tier", "cover_power", "cover_robots", "cover_beacons",
+         "floorplan",
          "report_checks", "write_layout", "stop_on")
 #: the build's values a saved step holds: what the steps before left for the ones after
 _STATE = ("surface", "flats", "layouts", "previous", "surface_lay", "composed", "terrain",
@@ -135,8 +136,9 @@ DESIGNER = ("seed", "unroute", "hold")
 #: ``any`` takes with no stock read) sets the process's picks, which a saved step does not
 ALWAYS = DESIGNER + ("unread",)
 #: the steps that may re-set a row under its key: a designer's row (``patch=``) is put back
-GUARDED = ("hands", "tier", "cover_power", "cover_robots")
-_TEXT = {"cover_power": "cover power", "cover_robots": "cover robots"}
+GUARDED = ("hands", "tier", "cover_power", "cover_robots", "cover_beacons")
+_TEXT = {"cover_power": "cover power", "cover_robots": "cover robots",
+         "cover_beacons": "cover beacons"}
 
 #: the exit code of a build stopped on request (``StopRequest``): 0 ran, 1 a stop code's
 #: finding, 2 a malformed script or source
@@ -162,7 +164,8 @@ class StopRequest(BaseException):
 #: the ``.fkp`` row attribute of a piece a patch set: its value is the patch's name
 PATCH_ATTR = routestep.PATCH_ATTR
 #: the steps a patch may follow: the ones that leave layouts (a patch changes a layout's row)
-PATCH_AFTER = ("place", "route", "hands", "tier", "cover_power", "cover_robots")
+PATCH_AFTER = ("place", "route", "hands", "tier", "cover_power", "cover_robots",
+               "cover_beacons")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -1130,6 +1133,16 @@ class Build:
         olines, ochecks = _over_stock(self, "cover robots", "robots", _why_ports)
         return got.lines + olines, got.checks + ochecks
 
+    def _do_cover_beacons(self, args):
+        """Beacons for every machine whose source asks for them (``beacons=N``, ``beacon=MODULE``;
+        ``steps.cover_beacons``, SPEC part 16), laid from this build's layout alone. After
+        ``place`` and before ``route``. ``--beacon KIND``."""
+        o = fkb.opts(args, beacon="beacon")
+        got = self.last = stepsmod.cover_beacons(self.layouts, self.flats, self.cat,
+                                                 beacon=o["beacon"], blocked=_Blocked(self))
+        self.layouts.update(got.layouts)
+        return got.lines, got.checks
+
     def _do_floorplan(self, args):
         sf = self.surface
         o = fkb.opts(args)
@@ -1325,6 +1338,10 @@ class Build:
     def cover_robots(self, *words, **o):
         """``steps.cover_robots``: ``b.cover_robots("logistic")`` or ``("build")``. -> Laid"""
         return self.step("cover_robots", *words, **o)
+
+    def cover_beacons(self, **o):
+        """``steps.cover_beacons``: beacons for the machines whose source asks for them. -> Laid"""
+        return self.step("cover_beacons", **o)
 
     def cover_power(self, **o):
         """``steps.cover_power``: poles over what needs power. -> Laid"""

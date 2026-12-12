@@ -25,6 +25,9 @@
    "extra",
    "o"
   ],
+  "cover_beacons": [
+   "o"
+  ],
   "cover_power": [
    "o"
   ],
@@ -464,6 +467,14 @@
    "cat",
    "connections",
    "ports"
+  ],
+  "cover_beacons": [
+   "args",
+   "layouts",
+   "flats",
+   "cat",
+   "beacon",
+   "blocked"
   ],
   "cover_power": [
    "args",

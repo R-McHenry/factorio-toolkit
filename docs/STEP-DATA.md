@@ -354,6 +354,12 @@ The build's route step is four calls, and the design files are an input read bes
 
 As `hands`, for belt tiers. Raises `StepError` for a mode or tier that is none (`check_tier`).
 
+### cover_beacons(layouts, flats, cat, *, beacon, blocked) -> Laid
+
+- The machines and counts are the source's `beacons=N` / `beacon=MODULE` (`beacons.wants`).
+- Laid from the layout alone (SPEC Q3); the cover's own `beacons/beacon<k>` are laid again.
+- Checks: `beacons-short` (Q10). Raises `StepError` for a `--beacon` that is no beacon.
+
 ### cover_robots(layouts, flats, cat, *, mode, roboport, surface, infra, blocked) -> Laid
 
 - `mode`: `logistic` or `build` (SPEC Q5); `StepError` for neither, naming both.

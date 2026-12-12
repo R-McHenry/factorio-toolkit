@@ -4570,7 +4570,7 @@ def _asks_part(u, *, ctx, cat=None):
     # asked more than it carries is laid differently from its twin at the head). Counted in
     # lanes, so twins fed unevenly by one outer net stay twins while one lane carries each
     flows = getattr(model, "_port_flows", None)
-    through = ()
+    through = idle = ()
     if flows is not None and getattr(model, "_rows", None) is not None:
         cap = getattr(ctx, "lane_cap", None) or 7.5
         through = tuple(sorted(
@@ -4578,6 +4578,17 @@ def _asks_part(u, *, ctx, cat=None):
             for (k, i), v in flows[1].items()
             if k.startswith(pre) and "/" not in k[len(pre):] and v and v < INF_RATE
             and v > cap * (1 + 1e-9) and not (cat is not None and cat.is_fluid(i))))
+        # 12-12 (SPEC U1): a port the table owes nothing (idle: nothing outside takes from it
+        # or feeds it) is laid differently from one owed a rate, however small: ribbon-bus's
+        # last SmeltColumn, its ore_out idle, laid its ore net with a belt and a hand where
+        # its twins branch a splitter to the port, and took their routes as a twin. Named
+        # only where a unit has one, so every other unit keys as before
+        idle = tuple(sorted(
+            (k[len(pre):], i) for (k, i), v in flows[1].items()
+            if k.startswith(pre) and "/" not in k[len(pre):] and not v
+            and not (cat is not None and cat.is_fluid(i))))
+    if idle:
+        return (util, sinks, through, idle)
     if through:
         return (util, sinks, through)
     return (util, sinks) if util or sinks else ()
