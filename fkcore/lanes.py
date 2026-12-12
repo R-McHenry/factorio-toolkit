@@ -421,7 +421,8 @@ def contents(lg, cat, makes=None, seeds=(), filters=None):
 
 def traced(lay, cat, flat, ports=None, lg=None):
     """(lane graph, {node: items}): the whole layout's lane trace from where items are made (the
-    netlist's ``makes``) and from the ``in`` ports nothing laid feeds, at their declared lanes.
+    netlist's ``makes``) and from the ``in`` ports nothing laid feeds, at their declared lanes:
+    a port a net ends at outside, and a port of the design with a stated rate.
     Physics only: no ``net=`` label enters."""
     lg = lg or build(list(lay.entities.values()), cat)
     g = lg.graph
@@ -430,13 +431,15 @@ def traced(lay, cat, flat, ports=None, lg=None):
     seeds = []
     # an in-port that no net ends at outside (a stack's last cell's chain end, nothing laid
     # against it) brings nothing in (exp10: phase 2's furnace column, whose bottom cell's plate
-    # port was taken as plates on both lanes of the column's belt)
+    # port was taken as plates on both lanes of the column's belt); one with a stated rate is a
+    # supply of the design (SPEC A5): its items come in there
     fed = {e for n in flat.nets.values() for e, _i in n.consumers}
     for key, pe in (ports or {}).items():
         port = flat.ports.get(key)
         if port is None or port.dir != "in" or pe.fluid or g.at.get(tuple(pe.outside)):
             continue
-        if key not in fed and any(key in (e for e, _i in n.drivers) for n in flat.nets.values()):
+        if key not in fed and not getattr(port, "rate", None) \
+                and any(key in (e for e, _i in n.drivers) for n in flat.nets.values()):
             continue
         inside = g.at.get(tuple(pe.inside))
         if inside is None:

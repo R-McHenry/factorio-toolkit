@@ -162,5 +162,34 @@ class PairJudge(unittest.TestCase):
         self.assertEqual(order, ["fe_in|cu_in", "coal_in|cu_out"])
 
 
+#: Two open in-ports of the design: one with a stated rate, one without.
+OPEN = """
+module M size 8x6 {
+  port a : in iron-plate @(0, 1, w) rate=1/s
+  port b : in copper-plate @(0, 4, w)
+  fe = Chest<provider> @(6, 1)
+  cu = Chest<provider> @(6, 4)
+  net fe_ items iron-plate: a -> fe
+  net cu_ items copper-plate: b -> cu
+}
+m = M @(2, 2)
+"""
+
+
+class OpenPorts(unittest.TestCase):
+    def test_a_port_with_a_stated_rate_brings_its_items_in(self):
+        """SPEC A5, J1: an in-port of the design with a stated rate is a supply: the trace starts
+        its items there, so a lane downstream that mixes them with another net's reads as a
+        leak. An open in-port with no rate brings nothing (a stack's chain end)."""
+        flat = elaborate(*_parsed(OPEN), CAT, "t")
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
+        r = route.route_layout(flat, lay, CAT)
+        self.assertEqual(r.failed, {})
+        ports = expand.port_edges(flat, centres.leave(r.layout, CAT), CAT)
+        _lg, have = lanes.traced(r.layout, CAT, flat, ports)
+        on = {i for items in have.values() for i in items}
+        self.assertEqual(on, {"iron-plate"})
+
+
 if __name__ == "__main__":
     unittest.main()

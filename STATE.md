@@ -72,6 +72,13 @@
   rounds 1 to 5: 29 of 32 complete at some round. `bay-purbay` and the two 64/s hourglasses
   (`hourglass-32to16`, `hourglass-32to32`) are not, though their stored layouts are admitted;
   the router lays one trunk where 64/s needs two. The table is in `corpus\BASELINE.md`.
+- **The lane trace at the design's inputs (12-11).** `lanes.traced` starts items at an in-port
+  with a stated rate, so the judge's leak check and the router's lane check see what the
+  design's own supplies put on each lane. Fresh routes: `bay-purbay` complete at round 3 and
+  met in the oracle at rounds 4 and 5 (its south half measured 0/s before); `bay-yelbay` no
+  longer routes `h_processing_unit_` (the route laid before mixed two items on a lane of the
+  `lds | pu` belt). `corpus\BASELINE.md` has the figures. Open: a route that brings a
+  two-lane supply onto one lane of a pair where there is no room for a stub beside the port.
 - **An inserter onto a belt (12-11).** `lanes.inserter_rate(onto_belt=BELT)`: a hand of n
   takes (n - 2) item spacings of the belt longer a swing. Measured in the oracle for five
   inserters, hands 1 to 16 and four belt tiers (`tools\measure_onto_belt.py`,
