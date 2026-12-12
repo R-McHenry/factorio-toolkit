@@ -860,7 +860,7 @@ Your designs in `game\` stay as they are.
 ## The speedrun planner: `fk sim`
 
 A second game of your own map on this machine: same seed, same first tick, yours to try a plan in,
-about 20 times real time, never the live game. `fk sim fetch [--live now]` (your map as it stood
+as fast as the machine allows, never the live game. `fk sim fetch [--live now]` (your map as it stood
 after the kickoff, or now), `start [NAME] | stop | status`, `kickoff`, `speed 100`, `run 3600 |
 run 90s | until 1h5m`, `save NAME | load NAME | saves`, `place FILE @X,Y` (built at once and free; a `.fkp`, a
 blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME] [on SURFACE] [over] [settings-only | keep-settings]` (ghosts for the robots; `over` also pastes over what another placement has on the tiles, where a row is held without it; `settings-only` writes only settings on what stands, and `keep-settings` writes none on NAME's rows that stand, see "Settings-only pastes" below; `on SURFACE` pastes on another surface than nauvis, `place` too, see "A space platform" below), `remove
@@ -874,7 +874,9 @@ from the folder you stand in. While a play runs, the commands that only read go 
 --measure S`, ...) and so does `lua`, with a line saying that the play's checkpoints do not know
 what a chunk changes; a command that changes the game (`research NAME`, `lab NAME`, `standin`,
 `request`, ...) waits, as `paste` does. Without the `fk` wrapper it is `python -m fkcore sim game
-game CMD ARGS...`: the first `game` is the game folder). A `.fkp` is in its design's own tiles, so `world.fkp` goes in at the world
+game CMD ARGS...`: the first `game` is the game folder). In a planned run, whose game is the
+planner, every `fk` game command (`fk stock`, `fk lua`, `fk look`, `fk research`, ...) runs on
+the planner the same way. A `.fkp` is in its design's own tiles, so `world.fkp` goes in at the world
 plot's corner. A planner `place` or `paste` runs on the paste engine, as `fk paste` does: what
 stands is kept, another tier upgraded, settings written in place, and a file pasted again under
 the same name (`as NAME`, else the file's name) orders out what it no longer has, so a plan can
@@ -893,7 +895,8 @@ theirs), so `[ at +3m, paste s2.fkp @0,0 as base ]` is one line. The statements:
   ticks, `3m20s`, `1h5m`, `90s`); with no end line the play ends once every statement is done;
 - an action: `paste`, `place`, `remove`, `decon`, `game research ...`, `save NAME`, `speed 100`,
   `stop "REASON"`, `warn "TEXT"`. It acts as soon as it starts, and is then done. A planner
-  started fresh runs at speed 1, about real time, until a `speed` line sets another;
+  starts at speed 1000, as fast as the machine allows, until a `speed` line sets another
+  (`speed 1` is real time);
 - a trigger, `on NAME [repeat TIME] when COND do ACTION [; ACTION]` (below): it acts the first
   time its condition holds once it has started, and is then done (with `repeat` it goes on);
 - a wait: `when COND` is done once the condition holds; `at 46m` once the game is at that time

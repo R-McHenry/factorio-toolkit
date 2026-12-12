@@ -6,21 +6,17 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.5.4** (tag `v5.5.4`, 12-12; `docs\RELEASE-5.5.4.md`): a build a
-  step refuses ends with its error and a verdict line on stdout and marks an earlier
-  `out\judge.txt` stale; a picture after a killed one does not wait on its lock.
-- **5.5.3** (tag `v5.5.3`, 12-12; `docs\RELEASE-5.5.3.md`): exp11's
-  friction 1 to 8: a play at speed 1 says so; a game command's log line is whole; `fk cut` writes
-  a switch file in a .fkb run; a paste names the instances it ordered out; `cover robots` says
-  when the committed roboports cost more than fresh ones; `fk inspect` hints at world-plot
-  cells; `fk layout --all` moves a child off a port's tile.
-- **5.5.2** (tag `v5.5.2`, 12-12; `docs\RELEASE-5.5.2.md`): an upgrade records the commit a tag
-  names and adds no bridge to a floorplan that has none.
-- **5.5.1** (tag `v5.5.1`, 12-12; `docs\RELEASE-5.5.1.md`): a planned
-  run's wrapper reads `fk sim game lua --file` from `game\`, prints no "no game link" line,
-  names `fk sim game` for a live-game command, and `kickoff\upgrade_run.py` keeps a planned
-  run's docs, `CLAUDE.md` and first message. `C:\fk-exp\exp11` (one Opus player, goal 50
-  flying robot frames) plays on the latest release; its friction is in its `FRICTION.md`.
+- **The last release is 5.6.1** (tag `v5.6.1`, 12-12; `docs\RELEASE-5.6.1.md`; `v5.6.0` holds
+  only a test file's removal): the planner
+  starts at full speed; in a planned run every `fk` game command runs on the planner; an upgrade
+  never edits a run's own files; a stopped build leaves no verdict file; one `--file` rule;
+  game command output keeps its lines.
+- **5.5.1 to 5.5.4** (12-12): exp11's friction, answered in its `FRICTION.md`. Several were
+  messages around causes; 5.6.1 replaced those. Still open from them: `cover robots` lays the
+  cover twice to warn when the committed roboports cost more than fresh ones (the pin rule is
+  Rory's to change); `fk inspect`'s `far_hint` hard-codes the template's +1000 world offset
+  (it goes when the world origin moves to map 0,0); `fk cut` serves the stages-of-one-design
+  pattern the docs still teach. exp11 stays on 5.5.4 (`C:\fk-exp\exp11`).
 - **5.5.0** (tag `v5.5.0`, 12-12; `docs\RELEASE-5.5.0.md`) is the release below.
 - **Not readable across 5.2.1:** a run folder on 5.5.0 reads no layout, own record,
   placements, terrain, surface or frames file written by 5.2.1 (`.fkp` text is `fkp 2`).

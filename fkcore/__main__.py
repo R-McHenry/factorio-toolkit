@@ -1850,7 +1850,8 @@ def _lua(a):
     if a.file == "-":
         code = sys.stdin.buffer.read().decode("utf-8")
     elif a.file:
-        with open(a.file, encoding="utf-8") as fh:
+        from .sim import player_file
+        with open(player_file(a.file, a.game), encoding="utf-8") as fh:
             code = fh.read()
     if not code or not code.strip():
         print("error: lua needs CODE or --file F", file=sys.stderr)

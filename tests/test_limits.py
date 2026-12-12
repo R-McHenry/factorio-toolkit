@@ -10,7 +10,6 @@ features now.
 import base64
 import json
 import os
-import sys
 import unittest
 import zlib
 
@@ -18,9 +17,6 @@ from fkcore import apply, centres, codec, expand, fresh, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate
 from fkcore.sense import Verdict
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "kickoff"))
-import upgrade_run  # noqa: E402
 
 CAT = Catalog.load()
 
@@ -175,16 +171,6 @@ class PlayerPatchesTest(unittest.TestCase):
         self.assertEqual(route.route_ctx(CAT).hands[0], ("fast-inserter",))   # that build's own
         with self.assertRaises(ValueError):
             route.route_layout(flat, lay, CAT, hand="long-handed-inserter")
-
-    def test_the_upgrade_takes_the_hand_the_network_can_build(self):
-        # 2.0.14: `--hand any` rather than a hard-coded plain hand, and a run's own patch replaced
-        script = "place           --keep pinned\nroute           --only stale --effort normal\n"
-        self.assertIn("route           --only stale --effort normal --hand any\n",
-                      upgrade_run._hand(script))
-        patched = script.replace("normal", "normal --hand inserter")
-        self.assertIn("normal --hand any", upgrade_run._hand(patched))
-        self.assertIsNone(upgrade_run._hand(patched.replace("--hand inserter", "--hand any")))
-
 
 def v(verdict, name, x=0, y=0, wrong=()):
     """A diff's verdict on cell (x, y)."""

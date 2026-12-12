@@ -433,9 +433,11 @@ class Sim:
                 raise SimError(f"the server exited ({proc.returncode}): "
                                f"{os.path.join(self.root, 'server.log')}")
             try:
-                # a save keeps its speed; one being watched starts at real time
+                # 5.6: a planner runs as fast as the machine allows (a server save keeps no
+                # speed, and the game's own default, real time, cost a player a 5-minute play);
+                # one being watched starts at real time
                 got = self.lua("local was = game.tick_paused game.tick_paused = true "
-                               + ("game.speed = 1 " if spectate else "")
+                               + ("game.speed = 1 " if spectate else f"game.speed = {MAX_SPEED} ")
                                + "rcon.print(game.tick .. ' ' .. tostring(was))").strip().split()
                 if got and got[0].isdigit():
                     tick = got[0]
@@ -682,7 +684,7 @@ class Sim:
 
     def speed(self, x):
         x = float(x)
-        if not 0.01 <= x <= 1000:
+        if not 0.01 <= x <= MAX_SPEED:
             raise SimError(f"speed {x}: from 0.01 to 1000 (1 is real time)")
         return self.lua(f"game.speed = {x} rcon.print('sim: speed ' .. game.speed)").strip()
 
@@ -947,7 +949,7 @@ class Sim:
         if rep.decon:
             # 5.5.3 (exp11): which instances, so a stage pasted after a later one says whose
             # rows it takes up
-            names = gone_instances(pid, getattr(rep, "gone_keys", ()))
+            names = gone_instances(getattr(rep, "gone_keys", ()))
             bits.append(f"{rep.decon} ordered out"
                         + (f" ({', '.join(names)})" if names else ""))
         if rep.refused:
@@ -1579,6 +1581,8 @@ def _first_undone(node, done):
     return None
 
 
+#: 5.6: the planner's speed when it starts (``game.speed``'s top): as fast as the machine allows
+MAX_SPEED = 1000
 #: 4.0.19: how often a play looks at the game while a statement waits on a condition (ticks)
 WHEN_STEP = 600
 _WHEN_TEST = re.compile(r"([a-z0-9][a-z0-9-]*)(<=|>=)(\d+)")
@@ -2046,6 +2050,18 @@ def game_reads(args):
     return False
 
 
+def player_file(path, game, caller=None):
+    """The one rule for a player's relative ``--file`` (a play's ``game lua --file``, ``fk sim game
+    lua --file``): read from the game folder, else from the folder the player stands in
+    (``caller``, else ``FK_CALLER_DIR``, else here). -> an absolute path."""
+    if os.path.isabs(path):
+        return path
+    caller = caller or os.environ.get("FK_CALLER_DIR") or os.getcwd()
+    here = os.path.join(game or os.getcwd(), path)
+    there = os.path.join(caller, path)
+    return os.path.abspath(here if os.path.exists(here) or not os.path.exists(there) else there)
+
+
 def game_argv(sim, args, cwd=None):
     """(argv after ``python -m fkcore``, the folder it runs in) of game command ``args`` on the
     planner: the game folder put in after the command's name, and a relative ``--file`` read as a
@@ -2059,11 +2075,7 @@ def game_argv(sim, args, cwd=None):
     game = _game_dir(sim)
     if "--file" in args[:-1]:
         k = args.index("--file") + 1
-        if not os.path.isabs(args[k]):
-            here = os.path.join(game or os.getcwd(), args[k])
-            there = os.path.join(cwd or os.getcwd(), args[k])
-            args[k] = os.path.abspath(here if os.path.exists(here) or not os.path.exists(there)
-                                      else there)
+        args[k] = player_file(args[k], game, cwd)
     if args[0] == "hand":
         # fk hand GAME check FILE: the file as the caller names it, from where the caller stands
         for k in range(1, len(args)):
@@ -2083,15 +2095,15 @@ def _game_env(sim):
 
 def game_command(sim, args):
     """An fkcore game command (``research NAME``, ``lua --file F``) run on the planner, as
-    ``fk sim game`` runs it. -> what it printed, on one line."""
+    ``fk sim game`` runs it. -> what it printed, its lines as it wrote them (research's one line a
+    tech it refused), the first after ``game CMD:`` and the rest indented under it."""
     import sys
     argv, game = game_argv(sim, args, cwd=_game_dir(sim))
     r = subprocess.run([sys.executable, "-m", "fkcore"] + argv,
                        cwd=game, env=_game_env(sim), capture_output=True, creationflags=_NO_WINDOW,
                        text=True, encoding="utf-8", errors="replace")
-    out = " ".join((r.stdout + r.stderr).split())
-    # 5.5.3 (exp11): whole, not cut at 200 characters (which techs research refused was lost)
-    return f"game {args[0]}: {out[:4000]}"
+    lines = [ln.strip() for ln in (r.stdout + r.stderr).splitlines() if ln.strip()] or [""]
+    return f"game {args[0]}: {lines[0]}" + "".join(f"\n  {ln}" for ln in lines[1:])
 
 
 def stock_for_design(sim):
@@ -2533,19 +2545,17 @@ def _read_json(path):
     return None
 
 
-def gone_instances(pid, keys, most=8):
-    """The instances the keys of rows a paste ordered out belong to, with counts, most first:
-    ``coal1 40, fe1 36``. A key is ``[SURFACE:paste/]PID/INSTANCE/...`` (a net's own carrier
-    ``PID/~NET/...``)."""
+def gone_instances(keys, most=8):
+    """The instances the own-record keys of rows a paste ordered out belong to, with counts, most
+    first: ``coal1 40, fe1 36`` (a net's own carriers under the net's name). A key no paste wrote
+    counts under itself."""
     import collections
-    head = f"{pid}/"
+    from . import placements as placemod
     got = collections.Counter()
     for k in keys:
-        if k.startswith(head):
-            k = k[len(head):]
-        elif f"/{head}" in k:
-            k = k.split(f"/{head}", 1)[1]
-        got[k.split("/")[0].lstrip("~") or k] += 1
+        split = placemod.paste_key(k)
+        row = split[2] if split else str(k)
+        got[row.split("/")[0].lstrip("~") or row] += 1
     out = [f"{n} {c}" for n, c in got.most_common(most)]
     if len(got) > most:
         out.append(f"+{len(got) - most} more")
@@ -2571,10 +2581,6 @@ def end_line(sim, now, end, speed):
             f"({hm(end - now)} of game time) from tick {now}")
     if end <= now:
         return head + "; no time to run"
-    if speed is None or float(speed) <= 1:
-        # 5.5.3 (exp11): the game runs at about real time until a plan sets a speed
-        head += ("; speed 1: the game runs at about real time (a 10-minute play takes 10 minutes);"
-                 " a `speed 100` line in the plan runs it as fast as the machine allows")
     r = rates(sim).get(_speed_key(speed)) if speed is not None else None
     if not r or not r.get("tps"):
         return head + (f"; no wall-time estimate: no ticks per second measured yet at speed "
