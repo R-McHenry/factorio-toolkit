@@ -48,6 +48,35 @@ this file are in `git log -p STATE.md`.
     `independent_probability` times its share of `shared_probability`. The Sea Block server
     on `computah-ct:/home/computah/sb` still holds the 2.0 mods.
 
+## The next play's kickoff
+
+- **A planned run, exp10's shape:** one player plans in the speedrun planner (`fk sim`) from a
+  kit start, with no live game; the target is 50 flying robot frames as early in game time as
+  it can (`kickoff\template-plan\run\GOAL.md`).
+- **Launch:** `python kickoff\new_plan_run.py C:\fk-exp\NAME` makes the folder (the toolkit
+  pinned at HEAD, the brief `agent\prompts\plan-v1.md` as `AGENTS.md`, the overlay
+  `kickoff\template-plan`, `sim\portal-mods.txt` with `robot_attrition 0.7.0`, a git
+  repository), makes the bare map on a hidden laptop server from world 3's map-gen settings
+  (`--seed` another), sets the kit up in the planner (`fk sim kickoff`, saved as `start`) and
+  reads the terrain (-384..383). Then a Claude Code session in that folder with
+  `launch.json`'s first message.
+- **What the player is given from exp10:** facts and descriptions, no exp10 file as it was.
+  `docs\FACTS.md` (game facts, no map positions), `docs\PRACTICES.md` (measured practices),
+  `docs\BASE.md` (exp10's base and plan in numbers and pseudo-code, no positions or layout),
+  and two designs ported to cells: `docs\examples\lined-column.fk` and `boot-makers.fk`, each
+  with a lab file that builds to `verdict: complete` (`tests\test_plan_kickoff.py`).
+- **Rehearsal (12-12, `1ece94f9`):** `tools\rehearse_plan.py` on the laptop's 2.1.27. Kickoff
+  26.8 s: bare map saved at tick 15, bootstrap 16 of 16, 6 chests, none short, the spider with
+  10 construction robots (40 left in the roboport, 50 logistic), `start` at tick 31, mods base,
+  elevated-rails, quality, recycler, space-age, robot_attrition. `fk build` with the boot makers
+  in the world: 3.8 s, `verdict: complete (7 nets)`, 3 labs short (made in the game, not in the
+  kit). The first plan (world pasted, 8 game minutes at speed 1000) played in 16.6 s: 69 ghosts,
+  66 built, gears from 0:03, cable 120 a minute at 0:04 once the reactor is hot; at 0:08 the
+  reactor at 1000 degrees, 2 of 2 turbines working, 46 gears, 290 cable, 43 circuits made.
+- **This map is not exp10's ground.** World 3's seed on 2.1.27 puts the home iron (679 tiles),
+  copper and stone elsewhere than exp10's map files say; the wells stand where the bootstrap
+  puts them. exp10's positions and layouts are left out for that reason too.
+
 ## Tests
 
 - **Full run (12-12, `a0ec005c`):** 295 modules, 5 fail, each failing at `v5.2.1` too.
@@ -58,7 +87,9 @@ this file are in `git log -p STATE.md`.
     - `test_route_orders`: early-mall's spread across net orders is 10.8% (bars 2% and 6%);
       the mechanism is not traced.
   - `test_design`: routing library pieces (a lane mix), and a net through its seed (Open).
-    `test_circuit_poles_order`: the failed seed's `routed again` line lacks its tail.
+    `test_circuit_poles_order`: its third build, the same route through the seed. Its second
+    build had resumed from the step store since `ebc3ed25` and tried nothing again, so the
+    retry tail was missing; the test now runs every build's steps again.
   - `test_background` fails now and then when five modules run at once (a process not yet
     gone when it is checked); alone it passes.
 - **Live rehearsal (12-12, `a0ec005c`):** `tools/rehearse_v1.py` on a headless 2.1.27 in
@@ -135,7 +166,13 @@ Factorio 2.1.27, in the oracle. The table is in `corpus\BASELINE.md`.
 - **Live pictures** are planned, not specced:
   `C:\Users\Admin\zybo\factorio-design\assessment-20261211\LIVE-PICTURES.md`.
 - **Routing through a seed:** `fk seed NET 'splitter 8,30 S'` on the design test's `gear` net
-  ends `no way out of the seed at 9,31 to its consumers`; it failed the same way at `v5.2.1`.
+  ends `no way out of the seed at 9,31 to its consumers`. Since `727dc1c1` (carry hands on by
+  default, 5.2.1) the other nets' layout walls gear's end at belts.in2. The plain search still
+  reaches it (side-loading belts' own belt at 53,22). A lane search grown over a seed finds no
+  leg to it in either goal order, wherever the splitter is seeded. With the first build's
+  carry hands off it routes. The legs a standing tree may start from (`lanesearch._route_net`
+  with `seeded`) are where the fix lies, and every grown net takes that path. Notes:
+  `C:\Users\Admin\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_072544f7-a35a-4e3a-8b8f-de4016be236e\seed-routing-fault.md`.
 - **Docs:** `agent\docs`, `kickoff\` and `docs\AGENT-KIT.md` name no removed command and no
   `hands` line without `--allow`. The notes and release notes under `docs\` are as written at
   their time.
