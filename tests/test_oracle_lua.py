@@ -28,11 +28,29 @@ class SmelterStack(unittest.TestCase):
             r = oraclelua.run(o, flat, asks=asks)
         self.assertTrue(r.settled)
         self.assertEqual(r.left_out, [])
-        self.assertAlmostEqual(r.made["iron-plate"]["products"]["iron-plate"], 7.5, delta=0.08)
+        # the furnaces' own figure counts whole crafts in the windows: within 2%
+        self.assertAlmostEqual(r.made["iron-plate"]["products"]["iron-plate"], 7.5, delta=0.15)
         sinks = [row for row in r.rows if row.connected is not None]
         self.assertEqual(len(sinks), 3)
         for row in sinks:
             self.assertAlmostEqual(row.got, 2.5, delta=0.03, msg=row)
+
+
+@unittest.skipUnless(HAVE_GAME, "no Factorio binary")
+class Balancer(unittest.TestCase):
+    def test_a_balancer_is_passed_over(self):
+        """A design of four in-ports, a balancer and four out-ports: nothing stands, and each
+        out-port takes its 15/s straight from the in-ports."""
+        e = corpus.entries(which="balancer-4x4")[0]
+        flat = corpus.elaborate(e, Catalog.load())
+        asks = {k: v for k, v in corpus.oracle_asks(e).items() if v is not None}
+        with oracle.Oracle(name="t-lua-balancer") as o:
+            r = oraclelua.run(o, flat, asks=asks)
+        self.assertEqual(r.groups, 1)
+        sinks = [row for row in r.rows if row.connected is not None]
+        self.assertEqual(sorted(row.connection for row in sinks), ["b/o0", "b/o1", "b/o2", "b/o3"])
+        for row in sinks:
+            self.assertAlmostEqual(row.got, 15.0, delta=0.05, msg=row)
 
 
 if __name__ == "__main__":

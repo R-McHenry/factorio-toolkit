@@ -24,6 +24,8 @@ layout is measured against.
 machine has free power whether or not the design has a pole.
 
 **Ends.** Nets joined by a port are one group for each item (a port passes on what reaches it).
+So are the nets that end on one piece made only of belts (a balancer): it does not stand, and
+what goes into it is moved straight to what its outputs feed.
 A group's sources are the machines and chests that drive its nets, its destinations the ones
 that consume. A source of the design (a chest or machine the netlist marks ``source``, an
 in-port with a stated rate, a chest no net fills) supplies freely; a sink of the design (marked
@@ -100,6 +102,11 @@ def groups(flat, cat, entities):
             x = parent[x]
         return x
 
+    def belt(key):
+        """An end on a belt of a piece that is only belts (a balancer): items pass over it."""
+        m = flat.machines.get(key)
+        return m is not None and key not in flat.ports and cat.kind(m.prototype) in oracle.BELT_TYPES
+
     drives, driven = set(), set()
     for name, net in flat.nets.items():
         for key, item in net.drivers:
@@ -113,6 +120,8 @@ def groups(flat, cat, entities):
             find((name, item))
             if key in flat.ports:
                 parent[find((name, item))] = find(("port", key, item))
+            elif belt(key):
+                parent[find((name, item))] = find(("belts", flat.machines[key].inst, item))
 
     def entity(key):
         if key in entities:
@@ -124,7 +133,7 @@ def groups(flat, cat, entities):
     for name, net in flat.nets.items():
         for role, ends in (("driver", net.drivers), ("consumer", net.consumers)):
             for key, item in ends:
-                if not item:
+                if not item or belt(key):
                     continue
                 root = find((name, item))
                 g = out.get(root)
@@ -177,14 +186,19 @@ def run(o, flat, asks=None, ticks=3600, cap=True, settle_tol=0.01, settle_n=3, s
     lay = layout if layout is not None else expand.expand_factory(flat, cat)[0]
     for k in [k for k in lay.entities if k.startswith("~")]:
         del lay.entities[k]
+    for r in list(lay.rows()):                    # a piece of belts (a balancer) does not stand
+        if cat.kind(r[1]) in oracle.BELT_TYPES and r[0] in lay.entities:
+            del lay.entities[r[0]]
     got = o._lua(_LUA_POWER.replace("__SURFACE__", oracle.SURFACE).replace("__FORCE__", oracle.FORCE)
                  .replace("__POWER__", str(oracle.POWER)))
     if got != "ok":
         raise oracle.OracleError(f"the Lua mode's power: {got}")
-    p = o.place(lay, at=at, flat=flat)
-    if p.dark:
-        raise oracle.OracleError(f"{p.name}: {p.dark} powered entities have no power")
-    things = {t.key: t for t in p.things}
+    things = {}
+    if lay.entities:                              # a design of ports and belts alone has none
+        p = o.place(lay, at=at, flat=flat)
+        if p.dark:
+            raise oracle.OracleError(f"{p.name}: {p.dark} powered entities have no power")
+        things = {t.key: t for t in p.things}
     grps, left = groups(flat, cat, things)
     asks = asks or {}
 
@@ -214,13 +228,13 @@ def run(o, flat, asks=None, ticks=3600, cap=True, settle_tol=0.01, settle_n=3, s
                      .replace("__FIRST__", "1" if i == 0 else "0")
                      .replace("__SURFACE__", oracle.SURFACE))
         if got != "ok":
-            raise oracle.OracleError(f"{p.name}: the Lua mode's groups: {got}")
+            raise oracle.OracleError(f"{flat.name}: the Lua mode's groups: {got}")
     for i in range(0, len(machines), 200):
         got = o._lua(_LUA_MACHINES.replace("__ROWS__", ",".join(ref(k) for k in machines[i:i + 200]))
                      .replace("__FIRST__", "1" if i == 0 else "0")
                      .replace("__SURFACE__", oracle.SURFACE))
         if got != "ok":
-            raise oracle.OracleError(f"{p.name}: the Lua mode's machines: {got}")
+            raise oracle.OracleError(f"{flat.name}: the Lua mode's machines: {got}")
     def ask(name):
         return asks.get(name, asks.get(name.rsplit("/", 1)[0]))
     # a sink with no ask is an intermittent connection: owed no rate, it takes nothing
