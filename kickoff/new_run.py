@@ -252,7 +252,9 @@ def make(run, prompt="core-v1", sha="HEAD", host="computah-ct",
                     ignore=shutil.ignore_patterns("out"))
     if over_name:   # the overlay (kickoff/template-NAME): its game files over the template's
         over = os.path.join(src, "kickoff", f"template-{over_name}")
-        shutil.copytree(os.path.join(over, "game"), os.path.join(run, "game"), dirs_exist_ok=True)
+        if os.path.isdir(os.path.join(over, "game")):
+            shutil.copytree(os.path.join(over, "game"), os.path.join(run, "game"),
+                            dirs_exist_ok=True)
         with open(os.path.join(over, "DROP"), encoding="utf-8") as fh:
             for drop in fh.read().split():
                 os.remove(os.path.join(run, "game", drop))
