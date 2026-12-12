@@ -6,7 +6,14 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.9.0** (tag `v5.9.0`, 12-12; `docs\RELEASE-5.9.0.md`): `cover beacons`
+- **The last release is 5.9.1** (tag `v5.9.1`, 12-12; `docs\RELEASE-5.9.1.md`): the compile
+  key names a unit's idle ports (SPEC U1), so a unit whose port the ask table owes nothing is no
+  twin of one whose port is owed (ribbon-bus's cols/3). Open from the same analysis (hand-over
+  note `hierarchy-in-script.md` in the side-session notes): a chain of `route_unit` calls keys a
+  sealed unit with sealed children apart from a whole build (`child_keys` are local to a call),
+  drops the children's hulls (`hres.built = {}` each call), and runs 1.1x to 5x slower than one
+  whole route (red-chain 11.6 s to 3.5 s).
+- **5.9.0** (tag `v5.9.0`, 12-12; `docs\RELEASE-5.9.0.md`): `cover beacons`
   lays beacons for the machines whose source says `beacons=N` (`fkcore\beacons.py`). The tag
   also holds another session's unfinished `route.py` idle-port key, which 68e683c7 takes back
   out of main. Not yet
