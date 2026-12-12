@@ -95,6 +95,7 @@ def _words(allow, up=None):
 
 
 def build(b):
+    b.unread(hand="fast-inserter", pole="medium-electric-pole")
     b.read_surface("nauvis")
     b.read_terrain("none")
     b.run_models(stale=True)
@@ -103,7 +104,8 @@ def build(b):
     b.report_rates()
     b.asks()
     b.place(keep="pinned")
-    b.route(only="stale", retry_failed="changed", failed="keep", effort="normal", hand="any")
+    b.route(only="stale", retry_failed="changed", failed="keep", effort="normal", hand="any",
+            ug="yellow")
     climb(b)
     b.report_rates()
     b.cover_robots()

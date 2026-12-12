@@ -62,6 +62,10 @@ with the starter base still running beside it until the new one carries the load
 - **Pair two inputs on one belt** (`lanes A | B`), and fill both lanes of an output belt.
 - **Belt tiers are yours to name.** The build script's `tier` line lists the tiers it may lay
   (`tier minimize --allow yellow,red`), from what you make and have in stock; it has no default.
+  Ribbon tunnels follow it (`route --ug any`), or `--ug` names their top tier.
+- **So are hand kinds and fuels.** The `hands` line lists the inserter kinds it may lay
+  (`hands minimize --allow inserter,fast-inserter`), and a burner row names its fuel
+  (`SmelterRow<n=8, recipe=iron-plate, fuel=coal>`); neither has a default.
 
 ## Hierarchy
 
@@ -159,8 +163,9 @@ something of (a foundry's fluid boxes), takes three steps:
    mi_out`, and stack the cell like any other. On the lab, three stacked foundry cells routed and
    connected 12 of 12 nets and cast gears from molten iron.
 
-A burner takes its own kind of fuel: a biochamber burns nutrients by default (`fuel=` picks
-another of its category). A recipe with fewer fluids than the machine has boxes on a side gives
+A burner takes its own kind of fuel. Where only one fuel fits it needs no `fuel=` (a biochamber
+burns nutrients); where several do (a stone furnace, a boiler, a heating tower: coal, wood, solid
+fuel, spoilage, ...) `fuel=` is required, and the build stops naming the fuels that fit. A recipe with fewer fluids than the machine has boxes on a side gives
 the extra boxes to its first fluid (a cryogenic plant's three inputs with two fluids: boxes 1-2 and
 3). `InfinityPipe<fluid=...>` pastes with its fluid set, so a test design can feed itself.
 

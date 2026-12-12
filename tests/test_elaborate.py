@@ -22,7 +22,7 @@ def codes(flat):
 class EndpointTest(unittest.TestCase):
     def test_a_ref_adds_only_the_nets_items(self):
         flat = flat_of("""
-            smelt = SmelterRow<n=2, recipe=iron-plate>
+            smelt = SmelterRow<n=2, recipe=iron-plate, fuel=coal>
             gears = AsmRow<n=1, recipe=iron-gear-wheel>
             belts = AsmRow<n=1, recipe=transport-belt>
             net iron: smelt -> gears, belts
@@ -38,7 +38,7 @@ class EndpointTest(unittest.TestCase):
 
     def test_type(self):
         flat = flat_of("""
-            smelt = SmelterRow<n=1, recipe=iron-plate>
+            smelt = SmelterRow<n=1, recipe=iron-plate, fuel=coal>
             red = AsmRow<n=1, recipe=automation-science-pack>
             net iron: smelt -> red
             net x items copper-plate: smelt -> red
@@ -61,7 +61,7 @@ class EndpointTest(unittest.TestCase):
 
     def test_double(self):
         flat = flat_of("""
-            smelt = SmelterRow<n=1, recipe=iron-plate>
+            smelt = SmelterRow<n=1, recipe=iron-plate, fuel=coal>
             pipes = AsmRow<n=1, recipe=pipe>
             net a: smelt -> pipes
             net b: smelt -> pipes

@@ -18,7 +18,7 @@ CAT = Catalog.load()
 SRC = """
 ore   = Chest<requester, item=iron-ore> @(0, 2)
 coal  = Chest<requester, item=coal>     @(0, 10)
-smelt = SmelterRow<n=10, recipe=iron-plate> @(8, 2)
+smelt = SmelterRow<n=10, recipe=iron-plate, fuel=coal> @(8, 2)
 box   = Chest<provider, limit=8>        @(8, 20)
 net ore_:   ore -> smelt
 net fuel:   coal -> smelt

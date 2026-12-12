@@ -74,6 +74,7 @@ WRAP = "alone_wrap"
 DEFAULTS = {LAB: "surface  lab\nfree\nforce    lab\nterrain  none\ncatalog  base\n"}
 
 SCRIPT = """# {surface}.build.fkb (fkcore.alone): the default flow for a module built alone on {surface}
+unread          hand=fast-inserter pole=medium-electric-pole   # no stock read on the lab
 read_surface    {surface}
 read_terrain    none
 run_models      --stale
@@ -81,7 +82,7 @@ elaborate
 size
 report_rates
 place           --keep pinned
-route           --only stale --effort normal
+route           --only stale --effort normal --ug yellow   # no tier line: ribbon tunnels yellow
 cover power     --pole medium-electric-pole
 floorplan
 report_checks

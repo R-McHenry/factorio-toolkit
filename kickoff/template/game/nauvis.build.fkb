@@ -1,5 +1,6 @@
 # the default flow (CORE-V1.md §7); keep it or tweak it. One contained tool per line; each reads
 # what the steps before it left and writes out/<step>.txt, and a layout step out/<step>/*.fkp.
+unread          hand=fast-inserter pole=medium-electric-pole   # what any takes where no stock was read (out/avail.json): a run reads it before its first build, so this holds only in a lab or a copy of a game folder without out/
 read_surface    nauvis                    # surface file: factories, plots, claims, mode, policy
 read_terrain    map                       # the bare world: ore, water, cliffs (map.terrain.json)
 run_models      --stale                   # model scripts: derive and pin parameters
@@ -14,8 +15,8 @@ place           --keep pinned             # fragments by their @(x, y) hints; Li
 #                            (always: every build; never: only when --again NET or fk build --reroute NET asks)
 #   --failed keep            a net that fails keeps the route that stood (drop: lose it)
 #   --area X0,Y0,X1,Y1       (add it to rework one area) only the nets there are routed; every other route stands
-route           --only stale --retry-failed changed --failed keep --effort normal --hand any   # direct insertion: the lowest hand the network can build (out/avail.json, which falls back to the lowest it can make)
-hands           minimize                  # every short hand: that lowest rung, raised only where the routed flow needs more (out/hands.txt; "hands maximize" takes the top rung everywhere)
+route           --only stale --retry-failed changed --failed keep --effort normal --hand any --ug yellow   # direct insertion: the lowest hand the network can build (out/avail.json, which falls back to the lowest it can make); --ug: the fastest tier a ribbon's tunnels take, the tier line's top tier
+hands           minimize --allow inserter,fast-inserter,bulk-inserter   # every short hand: that lowest rung, raised only where the routed flow needs more, to the kinds --allow names (out/hands.txt; "hands maximize" takes the top one everywhere)
 tier            minimize --allow yellow   # belt tier per lane: --allow yellow,red for red where yellow is too thin; --red N caps it
 judge                                     # the routes against the ask table; the last line of out/judge.txt is the verdict
 cover robots                              # roboports over the logistic chests (before power)

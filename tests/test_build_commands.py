@@ -21,12 +21,13 @@ EX = os.path.join(ROOT, "agent", "docs", "examples")
 
 #: a build script with no judge step
 SCRIPT = """\
+unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    nauvis
 read_terrain    none
 elaborate
 size
 place           --keep pinned
-route           --only stale
+route           --only stale --ug yellow
 write_layout
 """
 
@@ -99,13 +100,14 @@ class TheDesignIsAnInput(unittest.TestCase):
         d, _fkb = game(self)
         with script.Build(d, cat=CAT, echo=lambda _l: None, force=steps.Force(),
                           resume=False) as b:
+            b.unread(hand="fast-inserter", pole="medium-electric-pole")
             b.read_surface("nauvis")
             b.read_terrain()
             b.elaborate()
             b.size()
             b.place(keep="pinned")
             flat, lay = b.flats["smelting"], b.layouts["smelting"]
-            s, _o, _lines = routestep.settings(b, "--only stale")
+            s, _o, _lines = routestep.settings(b, ["--ug", "yellow"])
             got = routestep.read_design(b.out, d, "smelting")
             self.assertEqual((got.records, got.last), ({}, None))
             before = files_under(d)

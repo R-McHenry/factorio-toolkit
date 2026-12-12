@@ -3,7 +3,7 @@ size 17x21
 inst coal MinerRow n=1 resource=coal origin 16,5 rot 2 sig 32f400ec73
 inst ore MinerRow n=2 resource=iron-ore origin 10,8 rot 2 sig 72ccac2429
 inst out Chest provider=true origin 2,20 rot 0 sig c724e6c441
-inst smelt SmelterRow n=4 recipe=iron-plate origin 8,11 rot 0 sig 2a929f74dc
+inst smelt SmelterRow fuel=coal n=4 recipe=iron-plate origin 8,11 rot 0 sig 2a929f74dc
 cover power power pole=medium-electric-pole
 e coal/m0 electric-mining-drill 15,4 N resource=coal
 e coal/outb0 transport-belt 15,2 W net=fuel

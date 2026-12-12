@@ -347,8 +347,9 @@ class VerdictLine(_Case):
         code, ctx = scriptmod.run_fkb(fkb, CAT, echo=said.append, resume=False)
         return d, fkb, code, ctx, said
 
-    SCRIPT = ("read_surface nauvis\nread_terrain none\nelaborate\nsize\nasks\nplace\n"
-              "route --store none\njudge --hand 1 --bulk-hand 1\n")
+    SCRIPT = ("unread hand=fast-inserter pole=medium-electric-pole\n"
+              "read_surface nauvis\nread_terrain none\nelaborate\nsize\nasks\nplace\n"
+              "route --store none --ug yellow\njudge --hand 1 --bulk-hand 1\n")
 
     def test_a_build_ends_with_it(self):
         d, fkb, code, ctx, said = self.build("2", self.SCRIPT)

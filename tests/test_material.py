@@ -31,6 +31,7 @@ catalog  base
 place gear = shop origin 0,0 rot 0 size 30x20
 """
 SHOP_SCRIPT = """\
+unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    mall
 read_terrain    none
 elaborate

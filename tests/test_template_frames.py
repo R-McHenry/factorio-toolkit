@@ -15,7 +15,7 @@ CAT = Catalog.load()
 
 ROW = """
 ore = Chest<requester, item=iron-ore, rate=5/s> @(0, 0)
-row = SmelterRow<n=6, recipe=iron-plate> @(2, 0)
+row = SmelterRow<n=6, recipe=iron-plate, fuel=coal> @(2, 0)
 a = Chest<requester, item=copper-plate, rate=2/s> @(0, 4)
 b = Chest<provider> @(21, 4)
 net feed: ore -> row
@@ -38,7 +38,7 @@ net p items copper-plate: a -> b
 INSIDE = """
 module Works size 22x6 {
   ore = Chest<requester, item=iron-ore, rate=5/s> @(0, 0)
-  row = SmelterRow<n=6, recipe=iron-plate> @(2, 0)
+  row = SmelterRow<n=6, recipe=iron-plate, fuel=coal> @(2, 0)
   a = Chest<requester, item=copper-plate, rate=2/s> @(0, 4)
   b = Chest<provider> @(21, 4)
   net feed: ore -> row

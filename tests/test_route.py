@@ -17,7 +17,7 @@ LAB_KXM = os.path.join(os.path.dirname(__file__), "..", "games", "lab-kxm")
 BASE = """
 ore   = MinerRow<n=2, resource=iron-ore>  @(16, 6, rot 2)
 coal  = MinerRow<n=1, resource=coal>      @(26, 3, rot 2)
-smelt = SmelterRow<n=2, recipe=iron-plate> @(6, 12)
+smelt = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(6, 12)
 pipes = AsmRow<n=1, recipe=pipe>           @(6, 24)
 net ore_: ore -> smelt
 net fuel: coal -> smelt
@@ -27,8 +27,8 @@ net fuel: coal -> smelt
 TWO_SMELTERS = """
 ore    = MinerRow<n=2, resource=iron-ore>   @(16, 6, rot 2)
 coal   = MinerRow<n=1, resource=coal>       @(26, 3, rot 2)
-smelt  = SmelterRow<n=2, recipe=iron-plate> @(6, 12)
-smelt2 = SmelterRow<n=2, recipe=iron-plate> @(16, 12)
+smelt  = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(6, 12)
+smelt2 = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(16, 12)
 pipes  = AsmRow<n=1, recipe=pipe>           @(6, 24)
 net ore_: ore -> smelt, smelt2
 net fuel: coal -> smelt, smelt2
@@ -186,9 +186,9 @@ class SeveralDriversTest(unittest.TestCase):
         flat, lay = build("""
             ore    = MinerRow<n=2, resource=iron-ore>   @(16, 6, rot 2)
             coal   = MinerRow<n=1, resource=coal>       @(26, 3, rot 2)
-            smelt  = SmelterRow<n=2, recipe=iron-plate> @(6, 12)
-            smelt2 = SmelterRow<n=2, recipe=iron-plate> @(16, 12)
-            smelt3 = SmelterRow<n=2, recipe=iron-plate> @(26, 12)
+            smelt  = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(6, 12)
+            smelt2 = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(16, 12)
+            smelt3 = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(26, 12)
             pipes  = AsmRow<n=1, recipe=pipe>           @(6, 24)
             sticks = AsmRow<n=1, recipe=iron-stick>     @(16, 24)
             net ore_:  ore -> smelt, smelt2, smelt3
@@ -467,7 +467,7 @@ class LabKxmTest(unittest.TestCase):
 PLATES = """
 ore   = MinerRow<n=2, resource=iron-ore>   @(16, 6, rot 2)
 coal  = MinerRow<n=1, resource=coal>       @(26, 3, rot 2)
-smelt = SmelterRow<n=2, recipe=iron-plate> @(6, 12)
+smelt = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(6, 12)
 a1 = Assembler<recipe=iron-gear-wheel>     @(5, 25)
 a2 = Assembler<recipe=iron-gear-wheel>     @(11, 25)
 a3 = Assembler<recipe=iron-gear-wheel>     @(17, 25)

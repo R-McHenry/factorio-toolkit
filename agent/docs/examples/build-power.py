@@ -43,6 +43,7 @@ def lay_power(b):
 
 
 def build(b):
+    b.unread(hand="fast-inserter", pole="medium-electric-pole")
     b.read_surface("nauvis")
     b.read_terrain("map")
     b.run_models(stale=True)
@@ -51,8 +52,9 @@ def build(b):
     b.report_rates()
     b.asks()
     b.place(keep="pinned")
-    b.route(only="stale", retry_failed="changed", failed="keep", effort="normal", hand="any")
-    b.hands("minimize")
+    b.route(only="stale", retry_failed="changed", failed="keep", effort="normal", hand="any",
+            ug="yellow")
+    b.hands("minimize", allow="inserter,fast-inserter,bulk-inserter")
     b.tier("minimize", allow="yellow")
     b.judge()
     lay_power(b)

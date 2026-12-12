@@ -123,7 +123,7 @@ class MixTest(unittest.TestCase):
 BURNERS = """
 ore   = MinerRow<n=4, resource=iron-ore, drill=burner-mining-drill, fuel=coal> @(4, 2)
 coal  = Chest<requester, item=coal, rate=0.5/s> @(0, 2)
-smelt = SmelterRow<n=2, recipe=iron-plate> @(4, 12)
+smelt = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(4, 12)
 box   = Chest<provider, limit=4> @(14, 18)
 net ore_: ore -> smelt
 net fuel: coal -> ore, smelt

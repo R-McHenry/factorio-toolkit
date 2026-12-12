@@ -14,6 +14,7 @@ game link.
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -57,11 +58,12 @@ catalog  base
 place gear = shop origin 0,0 rot 0 size 30x20
 """
 SHOP_SCRIPT = """\
+unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    mall
 read_terrain    none
 elaborate
 place           --keep pinned
-route           --only stale --effort normal --hand any
+route           --only stale --effort normal --hand any --ug yellow
 cover power     --pole any
 report_checks
 write_layout
@@ -155,13 +157,23 @@ class ChooseTest(unittest.TestCase):
         self.assertFalse(avail.is_any("inserter"))
         self.assertFalse(avail.is_any(None))
 
-    def test_no_read_at_all_says_so_and_keeps_the_designs_norm(self):
-        # blind, a build is what it always was (fast inserter, medium pole) rather than the slow
-        # tier: a rate report or a lab has no snapshot and must not be quietly downgraded
+    def test_no_read_at_all_is_the_builds_unread_line_or_an_error(self):
+        # in a build, any with nothing read is what its unread line says, else an error naming
+        # the options; a library call outside any build keeps the library's pick, and says so
+        saved = avail.state()
+        self.addCleanup(avail.restore, saved)
         got, note = avail.choose("hand", "any")
         self.assertEqual(got, "fast-inserter")
-        self.assertIn("no stock read yet", note)
-        self.assertEqual(avail.choose("pole", "any")[0], "medium-electric-pole")
+        self.assertIn("outside a build", note)
+        d = tempfile.mkdtemp(prefix="fkavail-")
+        self.addCleanup(shutil.rmtree, d, True)
+        avail.use(d)                                            # a build: strict, nothing read
+        with self.assertRaises(avail.AvailError) as caught:
+            avail.choose("pole", "any")
+        self.assertIn("pole=any: no stock read (out/avail.json) to choose from: name the pole "
+                      "kind (medium-electric-pole, small-electric-pole", str(caught.exception))
+        avail.set_unread(avail.parse_unread(["pole=small-electric-pole"]))
+        self.assertEqual(avail.choose("pole", "any")[0], "small-electric-pole")
 
     def test_an_unknown_family_is_a_bug_not_a_choice(self):
         with self.assertRaises(ValueError):

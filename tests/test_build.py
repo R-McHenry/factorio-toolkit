@@ -52,6 +52,7 @@ report_bom      --stock none
 write_layout
 apply           --scope stale
 stop_on         invariant
+unread          hand=fast-inserter pole=medium-electric-pole   # holds from the first step
 """
 
 
@@ -111,7 +112,7 @@ class BuildTest(unittest.TestCase):
     def test_the_default_script_builds_redgreen(self):
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
-        self.assertEqual(len(ctx.log), 21)                     # its 20 lines and the judge
+        self.assertEqual(len(ctx.log), 22)                     # its 21 lines and the judge
         # this surface has no power plant (games/nauvis has one), and main makes the transport
         # belts its routes are built from: BOOTSTRAP names them, one line per net they feed
         self.assertEqual([(s, c.code, c.where) for s, c in ctx.found if c.code not in ADVICE],
@@ -259,7 +260,8 @@ class BuildTest(unittest.TestCase):
                           ("report_rates --hand two", "--hand needs a whole number"),
                           ("report_rates --hand 0", "--hand is at least 1")):
             with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write("read_surface nauvis\nread_terrain none\nelaborate\nplace\n" + line + "\n")
+                fh.write("unread hand=fast-inserter pole=medium-electric-pole\n"
+                         "read_surface nauvis\nread_terrain none\nelaborate\nplace\n" + line + "\n")
             with self.assertRaises(fkbmod.FkbError, msg=line) as caught:
                 self.build()
             self.assertIn(why, str(caught.exception))
@@ -269,11 +271,53 @@ class BuildTest(unittest.TestCase):
     def test_tier_without_allow_lists_the_tiers(self):
         # 5.0.29: the belt tiers are the build's choice; no allow list is an error, not yellow
         with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("read_surface nauvis\nread_terrain none\nelaborate\nplace\ntier maximize\n")
+            fh.write("unread hand=fast-inserter pole=medium-electric-pole\n"
+                     "read_surface nauvis\nread_terrain none\nelaborate\nplace\ntier maximize\n")
         with self.assertRaises(fkbmod.FkbError) as caught:
             self.build()
         self.assertIn("tier maximize: allow= is required: the belt tiers this build may use, "
                       "from yellow, red, blue, turbo", str(caught.exception))
+
+    def test_hands_without_allow_lists_the_kinds(self):
+        # the hand kinds are the build's choice; no allow list is an error, in either mode (no
+        # mode names a kind), not every kind
+        for mode in ("minimize", "maximize"):
+            with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write("unread hand=fast-inserter pole=medium-electric-pole\nread_surface "
+                         f"nauvis\nread_terrain none\nelaborate\nplace\nhands {mode}\n")
+            with self.assertRaises(fkbmod.FkbError) as caught:
+                self.build()
+            self.assertIn(f"hands {mode}: allow= is required: the inserter kinds this build may "
+                          "lay as short hands, from inserter, fast-inserter, bulk-inserter",
+                          str(caught.exception))
+
+    def test_any_with_no_read_and_no_unread_line_names_the_options(self):
+        # with nothing read (no out/avail.json in this folder), any is the script's unread
+        # line, never a fast inserter chosen for it
+        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
+                     "route --hand any --ug yellow\n")
+        with self.assertRaises(fkbmod.FkbError) as caught:
+            self.build()
+        self.assertIn("hand=any: no stock read (out/avail.json) to choose from: name the hand "
+                      "kind (inserter, fast-inserter, or another;", str(caught.exception))
+        self.assertIn("unread hand=fast-inserter", str(caught.exception))
+
+    def test_route_ug_any_follows_the_tier_line_or_lists_the_tiers(self):
+        # ribbon tunnels follow the tier --allow list; with none known, an error
+        head = ("unread hand=fast-inserter pole=medium-electric-pole\nread_surface nauvis\n"
+                "read_terrain none\nelaborate\nplace\nroute --only stale\n")
+        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(head)
+        with self.assertRaises(fkbmod.FkbError) as caught:
+            self.build()
+        self.assertIn("route --ug any: ribbon tunnels follow the build's tier --allow list, and "
+                      "none is known at route time", str(caught.exception))
+        self.assertIn("from yellow, red, blue, turbo", str(caught.exception))
+        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(head + "tier minimize --allow yellow,red\n")
+        code, _b = self.build()
+        self.assertEqual(code, 0)
 
     def test_a_build_again_takes_its_saved_steps_and_a_changed_source_lays_out_again(self):
         """SPEC B17, U3: a build run again takes every step whose inputs are as they were;
@@ -327,7 +371,7 @@ class BuildTest(unittest.TestCase):
                       "stopped it so far", self.read("out/stop_on.txt"))
         code, ctx = self.build()
         self.assertEqual(code, 1)
-        self.assertTrue(ctx.log[-1].startswith("[ 4/21] elaborate"), ctx.log[-1])
+        self.assertTrue(ctx.log[-1].startswith("[ 5/22] elaborate"), ctx.log[-1])
         # the steps it didn't reach say so, not the last run's lines (2026-10-21)
         route = self.read("out/route.txt")
         self.assertIn("not run: the build stopped at line", route)
@@ -400,7 +444,7 @@ class BuildTest(unittest.TestCase):
             self.assertIn("design   nauvis.fk", fh.read())       # the plots are the world design
         with open(os.path.join(game, "world.fk"), "a", encoding="utf-8", newline="\n") as fh:
             fh.write("\nore   = MinerRow<n=4, resource=iron-ore> @(1030, 1000)\n"
-                     "smelt = SmelterRow<n=4, recipe=iron-plate> @(1030, 1016)\n"
+                     "smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(1030, 1016)\n"
                      "coal  = Chest<requester, item=coal, rate=1/s> @(1054, 1016)\n"
                      "box   = Chest<provider, limit=4> @(1054, 1030)\n"
                      "net ore: ore -> smelt\nnet fuel: coal -> smelt\nnet plates: smelt -> box\n")
@@ -436,8 +480,9 @@ class BuildTest(unittest.TestCase):
                     "net p: mine -> dst\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
                               "place t = t origin 0,0 rot 0 size 30x12\n",
-            "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                "place --keep pinned\nroute --only stale\nfloorplan\n"
+            "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                "place --keep pinned\nroute --only stale --ug yellow\nfloorplan\n"
                                 "report_checks\nwrite_layout\n"}
         for name, text in files.items():
             with open(os.path.join(small, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -524,8 +569,9 @@ class BuildTest(unittest.TestCase):
             "shop.fk": shop + "net packs: X -> lab\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
                               "place shop = shop origin 0,0 rot 0 size 20x8\n",
-            "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                "place --keep pinned\nroute --only stale\nfloorplan\n"
+            "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                "place --keep pinned\nroute --only stale --ug yellow\nfloorplan\n"
                                 "report_checks\nwrite_layout\n"}
         for name, text in files.items():
             with open(os.path.join(small, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -579,8 +625,9 @@ class BuildTest(unittest.TestCase):
                     + "\nnet iron: fe -> ug, gear\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
                               "place boot = t origin 0,0 rot 0 size 50x32\n",
-            "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
-                                "route\nreport_checks\nwrite_layout\n",
+            "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                "read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
+                                "route --ug yellow\nreport_checks\nwrite_layout\n",
         }
         for name, text in files.items():
             with open(os.path.join(boot, name), "w", encoding="utf-8", newline="\n") as fh:

@@ -527,7 +527,9 @@ def after_route(e, flat, lay, cat, build):
     lines = []
     h = build.get("hands") or {}
     if h is not False:
-        kw = {k: v for k, v in h.items() if k in ("mode", "allow")}
+        # no round: default_build.py's own hands step, which names its allow list
+        kw = {"allow": ["inserter", "fast-inserter", "bulk-inserter"]}
+        kw.update({k: v for k, v in h.items() if k in ("mode", "allow")})
         got = steps.hands({"t": lay}, {"t": flat}, cat, hand=hand, bulk_hand=bulk, **kw)
         lay = got.layouts["t"]
         lines += got.lines[:1]

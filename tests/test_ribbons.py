@@ -445,7 +445,11 @@ class TunnelTest(unittest.TestCase):
         avail.install(None)
         try:
             self.assertEqual(routestep._ribbon_ug("red"), ("red", None))
-            self.assertEqual(routestep._ribbon_ug("any"), ("yellow", None))    # nothing read: yellow
+            # any follows the tier list; nothing read: the slowest it allows
+            self.assertEqual(routestep._ribbon_ug("any", ["yellow", "red"]), ("yellow", None))
+            self.assertEqual(routestep._ribbon_ug("any", ["red", "blue"])[0], "red")
+            with self.assertRaises(fkbmod.FkbError):
+                routestep._ribbon_ug("any")                                    # no list known
             with self.assertRaises(fkbmod.FkbError):
                 routestep._ribbon_ug("purple")
         finally:

@@ -3,7 +3,7 @@
 # It is placed "temporary until main.running" in nauvis.surface.
 iron  = MinerRow<n=2, resource=iron-ore>   @(10, 8, rot 2)
 coal  = MinerRow<n=1, resource=coal>       @(16, 5, rot 2)
-smelt = SmelterRow<n=4, recipe=iron-plate> @(8, 11)
+smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(8, 11)
 box   = Chest<provider>                    @(2, 20)
 
 net ore:    iron -> smelt

@@ -23,8 +23,9 @@ from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
-SCRIPT = ("read_surface nauvis\nread_terrain none\nelaborate\nplace --keep pinned\n"
-          "route --only stale\nfloorplan\nreport_checks\nwrite_layout\n")
+SCRIPT = ("unread hand=fast-inserter pole=medium-electric-pole\n"
+          "read_surface nauvis\nread_terrain none\nelaborate\nplace --keep pinned\n"
+          "route --only stale --ug yellow\nfloorplan\nreport_checks\nwrite_layout\n")
 A = ("a = Chest<requester, item=iron-plate, rate=2/s> @(2, 10)\n"
      "b = Assembler<recipe=iron-gear-wheel> @(35, 11)\n")
 C = "c = Assembler<recipe=iron-gear-wheel> @(23, 3)\n"

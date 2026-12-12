@@ -264,7 +264,7 @@ class LaneTest(unittest.TestCase):
 module Burner size 8x6 {
   port feed : in iron-ore | coal @s
   port out_ : out iron-plate @n
-  row = SmelterRow<n=1, recipe=iron-plate> @(1, 1)
+  row = SmelterRow<n=1, recipe=iron-plate, fuel=coal> @(1, 1)
   net ore_ items iron-ore: feed -> row
   net coal_ items coal:    feed -> row
   net out_:  row -> out_
@@ -445,7 +445,7 @@ class PortCheckTest(unittest.TestCase):
         checks = self.ports("""
 module Burner size 8x6 {
   port feed : in iron-ore | coal @s
-  row = SmelterRow<n=1, recipe=iron-plate> @(1, 1)
+  row = SmelterRow<n=1, recipe=iron-plate, fuel=coal> @(1, 1)
   net ore_: feed -> row
 }
 mine = MinerRow<n=1, resource=iron-ore> @(0, 0)

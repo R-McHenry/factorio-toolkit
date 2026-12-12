@@ -22,7 +22,7 @@ CAT = Catalog.load()
 
 MIXED = """
 feed  = Chest<requester, item="iron-ore,coal", rate=3/s> @(10, 0)
-smelt = SmelterRow<n=8, recipe=iron-plate>               @(10, 2)
+smelt = SmelterRow<n=8, recipe=iron-plate, fuel=coal>               @(10, 2)
 p1    = Chest<provider, limit=8>                         @(2, 22)
 net feed:   feed -> smelt
 net plates: smelt -> p1
@@ -31,7 +31,7 @@ net plates: smelt -> p1
 SPLIT = """
 ore   = Chest<requester, item=iron-ore, rate=3/s> @(2, 0)
 coal  = Chest<requester, item=coal, rate=1/s>     @(2, 8)
-smelt = SmelterRow<n=8, recipe=iron-plate>        @(10, 2)
+smelt = SmelterRow<n=8, recipe=iron-plate, fuel=coal>        @(10, 2)
 p1    = Chest<provider, limit=8>                  @(2, 22)
 net ore_:   ore -> smelt
 net fuel:   coal -> smelt

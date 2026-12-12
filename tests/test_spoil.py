@@ -118,7 +118,8 @@ net eng items engine-unit: bq -> bsc
 
 class HeatingTowerTest(unittest.TestCase):
     def test_a_heating_tower_burns_spoilage(self):
-        spec, = templates.reactor({"machine": "heating-tower"}, Catalog.load())
+        spec, = templates.reactor({"machine": "heating-tower", "fuel": "spoilage"},
+                                  Catalog.load())
         self.assertEqual(spec.prototype, "heating-tower")
         self.assertAlmostEqual(spec.needs["spoilage"], 160.0)   # 40 MW / 250 kJ
         self.assertAlmostEqual(spec.makes["heat"], 100.0)        # 40 MW at 250%

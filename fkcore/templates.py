@@ -179,19 +179,36 @@ def _burner(machine):
     return tuple(f.get("fuel_categories") or ()) if f.get("burner") else ()
 
 
-def _fuel(params, machine):
-    """``fuel=`` of a burner machine, None for any other. The default is coal for a chemical
-    burner, else the first fuel of its category by name (nutrients for a biochamber)."""
+def fuels_for(machine):
+    """The fuels ``machine``'s burner takes, by name (every fuel of its categories), or () for a
+    machine with no burner."""
+    return tuple(sorted(n for c in _burner(machine) for n in _facts.fuels(c)))
+
+
+def fuel_missing(kind, machine, fits):
+    """The error for a burner with no ``fuel=`` where more than one fuel fits."""
+    first = "coal" if "coal" in fits else fits[0]
+    return TemplateError(f"fuel= is required: the fuel its {machine} burns, from "
+                         f"{', '.join(fits)} (e.g. {kind}<..., fuel={first}>)")
+
+
+def _fuel(params, machine, kind="Machine"):
+    """``fuel=`` of a burner machine, None for any other. There is no default where more than one
+    fuel fits (a chemical burner takes coal, wood, solid fuel, ...): ``fuel=`` is required, and
+    its error lists the fuels. Where exactly one fits (nutrients for a biochamber, a uranium cell
+    for a reactor) it is not a choice, and that one is taken."""
     cats = _burner(machine)
     if not cats:
         return None
-    if "chemical" in cats:
-        return _word(params, "fuel", "coal")
-    known = sorted(n for c in cats for n in _facts.fuels(c))
-    if "fuel" not in params and not known:
+    if "fuel" in params:
+        return _word(params, "fuel")
+    fits = fuels_for(machine)
+    if not fits:
         raise TemplateError(f"{machine} burns {'/'.join(cats)} fuel, and the catalog knows none "
                             "(fk catalog learn reads it from the game): give fuel=")
-    return _word(params, "fuel", known[0] if known else None)
+    if len(fits) > 1:
+        raise fuel_missing(kind, machine, fits)
+    return fits[0]
 
 
 def _fuel_rate(machine, fuel):
@@ -225,13 +242,14 @@ CRAFTERS = ("assembling-machine", "furnace")
 
 
 def machine(params, cat):
-    """``Machine<entity, recipe, ore=, fuel=coal>`` (2.1, PLAN-2.1 "A. Machine"): one machine of any
+    """``Machine<entity, recipe, ore=, fuel=>`` (2.1, PLAN-2.1 "A. Machine"): one machine of any
     crafting entity in the catalog (assemblers, furnaces, the chemical plant, the refinery, the
     centrifuge). ``machine=`` is ``entity=`` by another name. ``recipe`` is required, except that a
-    furnace may take ``ore=`` (the recipe that smelts it). A burner takes ``fuel=`` (default
-    coal); an electric machine ignores it. A recipe with a fluid the entity has no fluid box for
-    is refused (``no-fluidbox``): the machine would never run. ``Assembler``, ``Furnace``,
-    ``ChemPlant`` and ``Refinery`` are kinds of it, in the prelude."""
+    furnace may take ``ore=`` (the recipe that smelts it). A burner takes ``fuel=`` (required
+    where more than one fuel fits); an electric machine ignores it. A recipe with a
+    fluid the entity has no fluid box for is refused (``no-fluidbox``): the machine would never
+    run. ``Assembler``, ``Furnace``, ``ChemPlant`` and ``Refinery`` are kinds of it, in the
+    prelude."""
     _only(params, ("entity", "machine", "recipe", "ore", "fuel"))
     if "entity" in params and "machine" in params:
         raise TemplateError("entity= and machine= are one parameter: give one")
@@ -255,7 +273,7 @@ def machine(params, cat):
     else:
         raise TemplateError("needs recipe=" + (" (or ore=)" if cat.kind(entity) == "furnace"
                                                else ""))
-    fuel = _fuel(params, entity)
+    fuel = _fuel(params, entity, "Machine")
     spec = _crafter(cat, "m0", entity, recipe, fuel)
     no_fluidbox(cat, entity, recipe)
     return [spec]
@@ -358,17 +376,18 @@ def _smelt_recipe(params, cat):
 
 
 def smelter_row(params, cat):
-    """``SmelterRow<n, recipe | ore, fuel=coal, machine=stone-furnace>``: n furnaces, ore + fuel in."""
+    """``SmelterRow<n, recipe | ore, fuel=, machine=stone-furnace>``: n furnaces, ore + fuel in
+    (``fuel=`` required for a burner furnace)."""
     _only(params, ("n", "recipe", "ore", "fuel", "machine"))
     n = _int(params, "n")
     recipe = _smelt_recipe(params, cat)
     machine = _word(params, "machine", "stone-furnace")
-    fuel = _fuel(params, machine)
+    fuel = _fuel(params, machine, "SmelterRow")
     return [_crafter(cat, f"m{k}", machine, recipe, fuel) for k in range(n)]
 
 
 def smelter_array(params, cat):
-    """``SmelterArray<n, recipe | ore, fuel=coal, machine=stone-furnace, units=>`` (2.0): Rory's
+    """``SmelterArray<n, recipe | ore, fuel=, machine=stone-furnace, units=>`` (2.0): Rory's
     smelter stack, n burner furnaces fed by side-loading, ore and fuel on the two lanes of each
     column's belt (``fkcore.fragments.smelter_array``). ``units``: the 11-wide units it tiles
     to; by default the fewest that keep each column within one yellow lane of ore."""
@@ -381,7 +400,7 @@ def smelter_array(params, cat):
     if machine not in FUEL_USE_W or not cat.has_entity(machine) or cat.size(machine) != (2, 2):
         raise TemplateError(f"machine={machine}: a SmelterArray's furnaces are 2x2 burners "
                             "(stone-furnace, steel-furnace), fed ore and fuel from one belt")
-    fuel = _word(params, "fuel", "coal")
+    fuel = _fuel(params, machine, "SmelterArray")
     return [_crafter(cat, f"m{k}", machine, recipe, fuel) for k in range(n)]
 
 
@@ -408,7 +427,8 @@ def circuit_stack(params, cat):
 
 
 def miner_row(params, cat):
-    """``MinerRow<n, resource, drill=electric-mining-drill, fuel=coal>``: n drills on a patch."""
+    """``MinerRow<n, resource, drill=electric-mining-drill, fuel=>``: n drills on a patch
+    (``fuel=`` required for a burner drill)."""
     _only(params, ("n", "resource", "drill", "fuel"))
     n = _int(params, "n")
     resource = _word(params, "resource")
@@ -429,7 +449,7 @@ def miner_row(params, cat):
     out = []
     for k in range(n):
         needs = {}
-        fuel = _fuel(params, drill)
+        fuel = _fuel(params, drill, "MinerRow")
         if fuel is not None:
             needs[fuel] = _fuel_rate(drill, fuel)
         if wet is not None:
@@ -456,12 +476,13 @@ def offshore_pump(params, cat):
 
 
 def boiler(params, cat):
-    """``Boiler<fuel=coal, machine=boiler>``: water and fuel in, steam out (60/s each)."""
+    """``Boiler<fuel=, machine=boiler>``: water and fuel in, steam out (60/s each). ``fuel=`` is
+    required (a boiler burns any chemical fuel)."""
     _only(params, ("fuel", "machine"))
     machine = _word(params, "machine", "boiler")
     if cat.has_entity(machine) and cat.kind(machine) != "boiler":
         raise TemplateError(f"{machine} is not a boiler")
-    fuel = _word(params, "fuel", "coal")
+    fuel = _fuel(params, "boiler", "Boiler")
     rate = STEAM_PER_S["boiler"]
     needs = {"water": rate, fuel: _fuel_rate("boiler", fuel)}
     return [MSpec("m0", machine, None, needs, {"steam": rate}, frozenset(needs),
@@ -487,7 +508,7 @@ def steam_turbine(params, cat):
 
 
 def reactor(params, cat):
-    """``Reactor<fuel=uranium-fuel-cell, read=temperature, signal=>`` (2.0, the starter reactor,
+    """``Reactor<fuel=, read=temperature, signal=>`` (2.0, the starter reactor,
     drafts\\reactor-1.1): one nuclear reactor. A loaded cell burns 200 s at the full 40 MW whatever
     is drawn, so it needs a cell per 200 s while it burns and makes as many used cells, and heat
     (MW) for the exchangers it touches. ``read=temperature`` puts its temperature on a wire as
@@ -505,13 +526,14 @@ def reactor(params, cat):
         cats = _burner(machine)
         if _facts.entity(machine).get("type") != "reactor" or not cats:
             raise TemplateError(f"{machine} is no burner reactor")
-        fuel = _word(params, "fuel", "spoilage")
+        fuel = _fuel(params, machine, "Reactor")     # no default: fuel= names it
         rate = _fuel_rate(machine, fuel)
         heat = float(_facts.energy_w(machine)) * float(
             _facts.entity(machine).get("effectivity") or 1.0) / 1e6
         return [MSpec("m0", machine, None, {fuel: rate}, {"heat": heat}, frozenset({fuel}),
                       extra={"fuel": fuel})]
-    fuel = _word(params, "fuel", "uranium-fuel-cell")
+    # the one nuclear fuel is not a choice (a uranium fuel cell); were there more, fuel= would be
+    fuel = _fuel(params, "nuclear-reactor", "Reactor")
     if fuel not in REACTOR_FUEL_S:
         raise TemplateError(f"{fuel} is no reactor fuel")
     if params.get("read") not in (None, "temperature"):

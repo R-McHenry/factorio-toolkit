@@ -52,6 +52,7 @@ class FragmentTest(unittest.TestCase):
             p = {k: v for k, v in params.items() if not k.startswith("_")}
             if kind == "SmelterRow":
                 p["recipe"] = params["_recipe"]
+                p["fuel"] = params["_fuel"]
             logical = [(m.local, m.prototype) for m in template_machines(kind, p, CAT)]
             geometric = [(e.local, e.name) for e in frag.entities if e.role is None]
             self.assertEqual(sorted(logical), sorted(geometric), (kind, params))

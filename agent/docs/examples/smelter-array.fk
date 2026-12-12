@@ -7,7 +7,7 @@
 # from are taken ...`): a wider plot, or fewer drills.
 ore   = MinerRow<n=16, resource=iron-ore>     @(25, 6, rot 2)
 coal  = MinerRow<n=2, resource=coal>          @(32, 6, rot 2)
-smelt = SmelterArray<n=24, recipe=iron-plate> @(6, 12)
+smelt = SmelterArray<n=24, recipe=iron-plate, fuel=coal> @(6, 12)
 box1  = Chest<provider, limit=8>              @(4, 48)
 box2  = Chest<provider, limit=8>              @(8, 48)
 box3  = Chest<provider, limit=8>              @(12, 48)

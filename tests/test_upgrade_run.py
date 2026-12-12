@@ -99,7 +99,7 @@ class HandsStepTest(unittest.TestCase):
             "place           --keep pinned\nroute           --only stale --effort normal --hand any\n"
             "tier            minimize\n")
         self.assertIn("route           --only stale --effort normal --hand any\nhands           "
-                      "minimize", new)
+                      "minimize --allow inserter,fast-inserter,bulk-inserter", new)
         self.assertIsNone(upgrade_run._hands_step(new))
         self.assertIsNone(upgrade_run._hands_step("place\nelaborate\n"))
 

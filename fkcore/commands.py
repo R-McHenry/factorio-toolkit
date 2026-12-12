@@ -44,7 +44,9 @@ def fkp_path(path):
 def flat_of(path, cat=None, layout=None):
     """The file's netlist; its ``n=auto`` rows sized as the build's size step sizes them (with
     the surface file beside it, when that places it), the Sizing on ``flat._sizing``."""
-    availmod.use(os.path.dirname(os.path.abspath(path)))     # inserter=any chooses from out/
+    # inserter=any chooses from out/; one design read, nothing laid for the game, so not a
+    # build's strict any
+    availmod.use(os.path.dirname(os.path.abspath(path)), strict=False)
     if layout is None and os.path.exists(fkp_path(path)):
         layout = fkp.load(fkp_path(path))
     cat = cat or Catalog.load()

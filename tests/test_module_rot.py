@@ -14,7 +14,7 @@ BLOCK = """
 module Block {
     ore   = MinerRow<n=2, resource=iron-ore>    @(16, 6, rot 2)
     coal  = MinerRow<n=1, resource=coal>        @(26, 3, rot 2)
-    smelt = SmelterRow<n=2, recipe=iron-plate>  @(6, 12)
+    smelt = SmelterRow<n=2, recipe=iron-plate, fuel=coal>  @(6, 12)
     gears = AsmRow<n=1, recipe=iron-gear-wheel> @(6, 24)
     net ore_: ore -> smelt
     net fuel: coal -> smelt

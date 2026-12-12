@@ -107,7 +107,7 @@ inst bm/gb2 Assembler machine=assembling-machine-2 recipe=iron-gear-wheel origin
 inst bm/yb Assembler machine=assembling-machine-2 recipe=transport-belt origin 1074,1002 rot 0 sig 85c8c59483
 inst bm/ys Assembler machine=assembling-machine-2 recipe=splitter origin 1086,1002 rot 0 sig 1a068340b5
 inst bm/yu Assembler machine=assembling-machine-2 recipe=underground-belt origin 1080,1002 rot 0 sig 85c8c59483
-inst br_sm SmelterRow inserter=inserter n=6 recipe=stone-brick origin 1050,1006 rot 0 sig e5fcd3605f
+inst br_sm SmelterRow fuel=coal inserter=inserter n=6 recipe=stone-brick origin 1050,1006 rot 0 sig e5fcd3605f
 inst brq Chest item=coal request=50 requester=true origin 1040,1003 rot 0 sig 61565a40ca
 inst brx Chest limit=4 provider=true origin 1040,1000 rot 0 sig c724e6c441
 inst c4_cm MinerRow n=4 resource=coal origin 1386,848 rot 0 sig d961447d53
@@ -179,8 +179,8 @@ inst cu2_col/11/e Furnace machine=electric-furnace recipe=copper-plate origin 15
 inst cu2_col/11/w Furnace machine=electric-furnace recipe=copper-plate origin 1507,830 rot 0 sig a73ef405b4
 inst cu_dr MinerRow drill=burner-mining-drill fuel=coal inserter=inserter n=3 resource=copper-ore origin 1052,1085 rot 0 sig f9412529a2
 inst cu_el MinerRow n=8 resource=copper-ore origin 1048,1091 rot 0 sig 5dde644776
-inst cu_sm SmelterRow inserter=inserter n=2 recipe=copper-plate origin 1054,1074 rot 0 sig ca1edfc017
-inst cu_sm4 SmelterRow inserter=inserter n=10 recipe=copper-plate origin 1048,1108 rot 0 sig 41687dde5e
+inst cu_sm SmelterRow fuel=coal inserter=inserter n=2 recipe=copper-plate origin 1054,1074 rot 0 sig ca1edfc017
+inst cu_sm4 SmelterRow fuel=coal inserter=inserter n=10 recipe=copper-plate origin 1048,1108 rot 0 sig 41687dde5e
 inst e1 Roboport origin 1098,962 rot 0 sig 8ee035292d
 inst e2 Roboport origin 1148,962 rot 0 sig 8ee035292d
 inst e3 Roboport origin 1198,962 rot 0 sig 8ee035292d
@@ -283,8 +283,8 @@ inst fe_el MinerRow n=8 resource=iron-ore origin 1012,1114 rot 0 sig 5dde644776
 inst fe_el2 MinerRow n=4 resource=iron-ore origin 1034,1099 rot 0 sig d961447d53
 inst fe_el3 MinerRow n=6 resource=iron-ore origin 1024,1097 rot 0 sig d2c25e19b7
 inst fe_el4 MinerRow n=10 resource=iron-ore origin 1025,1110 rot 0 sig 58f3826f75
-inst fe_sm SmelterRow inserter=inserter n=4 recipe=iron-plate origin 1024,1088 rot 0 sig c6910098ab
-inst fe_sm4 SmelterRow inserter=inserter machine=steel-furnace n=16 recipe=iron-plate origin 1012,1124 rot 0 sig 41a2a9b399
+inst fe_sm SmelterRow fuel=coal inserter=inserter n=4 recipe=iron-plate origin 1024,1088 rot 0 sig c6910098ab
+inst fe_sm4 SmelterRow fuel=coal inserter=inserter machine=steel-furnace n=16 recipe=iron-plate origin 1012,1124 rot 0 sig 41a2a9b399
 inst frm Assembler machine=assembling-machine-2 recipe=flying-robot-frame origin 1040,946 rot 0 sig b930a18f71
 inst grn Grn0 origin 994,1040 rot 0 sig a11c3dbb71
 inst grn/bm Assembler recipe=transport-belt origin 1011,1041 rot 0 sig 3089bb2673
@@ -426,7 +426,7 @@ inst st_cl Chest item=coal request=20 requester=true origin 1013,1075 rot 0 sig 
 inst st_el MinerRow n=2 resource=stone origin 1044,1055 rot 0 sig 72ccac2429
 inst st_el2 MinerRow n=2 resource=stone origin 1049,1053 rot 0 sig 72ccac2429
 inst st_el3 MinerRow n=2 resource=stone origin 1049,1061 rot 0 sig 72ccac2429
-inst st_sm SmelterRow inserter=inserter n=7 recipe=steel-plate origin 1015,1074 rot 0 sig 9ce6d33b70
+inst st_sm SmelterRow fuel=coal inserter=inserter n=7 recipe=steel-plate origin 1015,1074 rot 0 sig 9ce6d33b70
 inst sul ChemPlant recipe=sulfur origin 995,965 rot 0 sig 6c4c31d8b3
 inst u0 Literal file=captured/u0.json origin 1424,1100 rot 0 sig 7939d7cd30
 cover power power pole=medium-electric-pole

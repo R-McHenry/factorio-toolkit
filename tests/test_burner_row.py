@@ -16,7 +16,7 @@ CAT = Catalog.load()
 SRC = """
 ore   = MinerRow<n=4, resource=iron-ore, drill=burner-mining-drill, fuel=coal> @(4, 2)
 coal  = Chest<requester, item=coal, rate=0.5/s> @(0, 2)
-smelt = SmelterRow<n=2, recipe=iron-plate> @(4, 12)
+smelt = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(4, 12)
 box   = Chest<provider, limit=4> @(14, 18)
 net ore_: ore -> smelt
 net fuel: coal -> ore, smelt
@@ -90,8 +90,9 @@ class LabsFromAChestTest(unittest.TestCase):
         script = os.path.join(d, "nauvis.build.fkb")
         files = {"nauvis.surface": "surface nauvis\nterrain none\n"
                                    "place t = t origin 0,0 rot 0 size 30x30\n",
-                 "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                     "place\nroute\nfloorplan\nreport_checks\n"}
+                 "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                     "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                     "place\nroute --ug yellow\nfloorplan\nreport_checks\n"}
         for src, hand in ((LABS, True), (far, False)):
             for name, text in dict(files, **{"t.fk": src}).items():
                 with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:

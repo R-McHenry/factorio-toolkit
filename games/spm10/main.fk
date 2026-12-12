@@ -8,13 +8,13 @@ import Mall from "mall.fk"
 
 module IronDistrict {
     mine  = MinerRow<n=10, resource=iron-ore>
-    smelt = SmelterRow<n=16, recipe=iron-plate>
+    smelt = SmelterRow<n=16, recipe=iron-plate, fuel=coal>
     net ore: mine -> smelt
 }
 
 module CopperDistrict {
     mine  = MinerRow<n=4, resource=copper-ore>
-    smelt = SmelterRow<n=6, recipe=copper-plate>
+    smelt = SmelterRow<n=6, recipe=copper-plate, fuel=coal>
     net ore: mine -> smelt
 }
 
@@ -65,7 +65,7 @@ green = AsmRow<n=6, recipe=logistic-science-pack>
 labs  = LabRow<n=10>
 
 # blue (10 blue/min = 5 crafts/min: 10 engines, 15 adv circuits, 5 sulfur)
-steel   = SmelterRow<n=8, recipe=steel-plate>
+steel   = SmelterRow<n=8, recipe=steel-plate, fuel=coal>
 pipes   = AsmRow<n=1, recipe=pipe>
 engines = AsmRow<n=4, recipe=engine-unit>
 adv     = AsmRow<n=3, recipe=advanced-circuit>

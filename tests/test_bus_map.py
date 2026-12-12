@@ -204,7 +204,7 @@ m = M @(40, 0)
 BUS4_HEAD = """
 ore   = Chest<requester, item=iron-ore, rate=3/s>   @(1, 18)
 coal  = Chest<requester, item=coal, rate=1/s>       @(1, 21)
-smelt = SmelterRow<n=8, recipe=iron-plate>          @(4, 18)
+smelt = SmelterRow<n=8, recipe=iron-plate, fuel=coal>          @(4, 18)
 gears = AsmRow<n=1, recipe=iron-gear-wheel>         @(30, 1)
 gbox  = Chest<provider, limit=4>                    @(26, 2)
 box   = Chest<provider, limit=8>                    @(36, 19)

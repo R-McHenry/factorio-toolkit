@@ -45,8 +45,9 @@ class CompiledTest(unittest.TestCase):
         self.write("t.fk", WORLD)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
                                      "place t = t origin 0,0 rot 0 size 60x50\n")
-        self.write("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "place --keep pinned\nroute --only stale\n"
+        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                       "place --keep pinned\nroute --only stale --ug yellow\n"
                                        "report_checks\nwrite_layout\n")
         self.out = os.path.join(self.dir, "out")
         self.store = os.path.join(self.out, "compiled", "Gears")
@@ -121,7 +122,7 @@ class CompiledTest(unittest.TestCase):
         # line names the parts that changed, not the ones that did not
         self.write("t.fk", WORLD.replace("gb = Assembler<recipe=iron-gear-wheel> @(10, 4)",
                                          "gb = Assembler<recipe=iron-gear-wheel> @(11, 4)"))
-        second, _ = self.build(["route --only stale --again a/fe,a/g"])
+        second, _ = self.build(["route --only stale --again a/fe,a/g --ug yellow"])
         line = next(ln for ln in second.splitlines() if "differs in" in ln)
         self.assertIn(f"compiled  a: not in the store; Gears's last entry ({key[:8]}) differs in",
                       line)
@@ -181,7 +182,7 @@ class CompiledTest(unittest.TestCase):
         design.write_net(self.out, "t", "a/g", "held", kept)
         # the module's other net is laid again (fk route a/fe): its unit keys with the file's
         # carriers standing, a new key, and the file's route stands as edited
-        text, _checks = self.build(["route --only stale --again a/fe"])
+        text, _checks = self.build(["route --only stale --again a/fe --ug yellow"])
         self.assertIn("held a/g: ", text)
         self.assertNotIn("laid from the store", text)
         self.assertIn("compiled  stored a (out/compiled)", text)
@@ -201,12 +202,12 @@ class CompiledTest(unittest.TestCase):
         self.assertIn("held      a/g: its route does not connect: the router completed it", text)
         self.assertEqual(design.read_net(net_file)["status"], "held")
         # the same edit again: the entry is found and laid, nothing stored
-        again, _checks = self.build(["route --only stale --again a/fe"])
+        again, _checks = self.build(["route --only stale --again a/fe --ug yellow"])
         self.assertIn(f"compiled  a: 1 nets laid from the store (Gears {key2})", again)
         self.assertEqual(len(self.entries()), 2)
         # the hold lifted: a/fe keys as the first build did, and the first entry is laid
         design.set_status(self.out, "t", "a/g", "routed", "")
-        back, _checks = self.build(["route --only stale --again a/fe,a/g"])
+        back, _checks = self.build(["route --only stale --again a/fe,a/g --ug yellow"])
         self.assertIn(f"compiled  a: 2 nets laid from the store (Gears {key1})", back)
 
     def test_fk_compile_then_the_first_world_build_routes_no_inside(self):
@@ -253,7 +254,7 @@ class CompiledTest(unittest.TestCase):
         self.assertTrue(os.path.isdir(os.path.join(ws, "out", "compiled", "Gears")))
         shutil.copy(os.path.join(self.dir, "t.fk"), game)
         code, _ctx = scriptmod.run_fkb(os.path.join(game, "nauvis.build.fkb"), cat=CAT,
-                              echo=lambda _l: None, extra=["route --only stale --reuse-lab"], resume=False)
+                              echo=lambda _l: None, extra=["route --only stale --reuse-lab --ug yellow"], resume=False)
         self.assertEqual(code, 0)
         with open(os.path.join(game, "out", "route.txt"), encoding="utf-8") as fh:
             text = fh.read()
@@ -267,7 +268,7 @@ class CompiledTest(unittest.TestCase):
         # inserters the run's force had not researched, and robots waited on 5 ghosts. 3.9.5: the
         # hand is pinned, so the links are counted in fast hands both times and the key holds
         # (with `--hand any` the count follows what the stock can build, and the key moves)
-        pinned = ["route --only stale --hand fast-inserter"]
+        pinned = ["route --only stale --hand fast-inserter --ug yellow"]
         self.build(pinned)
         with open(os.path.join(self.dir, "out", "avail.json"), "w", encoding="utf-8") as fh:
             json.dump({"tick": 1, "force": "player", "surface": "nauvis", "networks": 1,
@@ -282,9 +283,9 @@ class CompiledTest(unittest.TestCase):
         self.assertNotIn("laid from the store", route_txt)
 
     def test_compiled_no_turns_it_off(self):
-        self.build(["route --only stale --compiled no"])
+        self.build(["route --only stale --compiled no --ug yellow"])
         self.assertFalse(os.path.isdir(os.path.join(self.dir, "out", "compiled")))
-        self.build(["route --only stale --store none"])
+        self.build(["route --only stale --store none --ug yellow"])
         self.assertFalse(os.path.isdir(os.path.join(self.dir, "out", "compiled")))
 
     def test_an_old_store_is_said_once_and_not_read(self):

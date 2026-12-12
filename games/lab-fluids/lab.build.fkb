@@ -2,6 +2,7 @@
 # after the apply (games/lab-merge's flow; the floorplan bridges the sulfur plant's grid to the
 # steam engines). One contained tool per line; each writes out/<step>.txt (the second diff
 # overwrites the first).
+unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    lab                       # surface file: factories, plots, claims, mode, policy
 read_terrain    none                      # bare world: ore, water, cliffs (none on paper)
 run_models      --stale                   # model scripts: derive and pin parameters
@@ -9,7 +10,7 @@ elaborate                                 # templates -> logical netlist + its c
 size                                      # n=auto rows: the fewest machines for the targets, asserts and consumers (out/size.txt)
 report_rates                              # nominal rate model, asserts, surface targets
 place           --keep pinned             # fragments by their @(x, y) hints; Literals stay
-route           --only stale --effort normal
+route           --only stale --effort normal --ug yellow
 cover power     --pole medium-electric-pole
 cover robots
 floorplan       --bridge-power            # plots + shared infra, compose the surface

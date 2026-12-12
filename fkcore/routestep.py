@@ -444,7 +444,8 @@ def settings(b, args):
     s.hand, _note = availmod.choose("hand", o["hand"], need=stepsmod._need(
         b.layouts, b.previous, b.cat, "inserter"))
     lines = route.price_lines(costs)
-    s.ug, s.ug_note = _ribbon_ug(str(o["ug"]))
+    s.ug, s.ug_note = _ribbon_ug(str(o["ug"]), _tier_list(b) if availmod.is_any(str(o["ug"]))
+                                 else None)
     s.pipe = _pipe(b.cat, o["pipe"], lines)
     return s, o, lines
 
@@ -1446,23 +1447,74 @@ def source_keep_out(b, factory, size):
 _RIBBON_UG_NEED = 16      # a ribbon of eight belts under one crossing: sixteen underground ends
 
 
-def _ribbon_ug(word):
-    """``route --ug``: the fastest tier a ribbon's tunnels may have. A tier
-    (yellow, red, blue, turbo) as given; ``any``: the fastest whose underground robots can build
-    now, sixteen of them (out/avail.json), else yellow. -> (tier, a report line or None)."""
+def ug_unknown():
+    """The error for ``route --ug any`` with no belt tier list known at route time."""
+    from . import tiers as tiersmod
+    return StepError(f"route --ug any: ribbon tunnels follow the build's tier --allow list, and "
+                     f"none is known at route time (a .fkb's tier line after the route, or a "
+                     f"tier step run before it): name the fastest tier they may take, from "
+                     f"{', '.join(tiersmod.TIERS)} (e.g. ug=\"yellow\" in a build script, --ug "
+                     f"yellow in a .fkb or fk command)")
+
+
+def tier_line_list(lines, here=0):
+    """The belt tiers the first ``tier`` line of ``lines`` after line number ``here`` allows
+    (``yellow`` for ``tier yellow``), or None when there is none. A tier line with no list is the
+    tier step's own error, said here."""
+    after = [ln for ln in lines if ln.cmd == "tier" and ln.n > here and not ln.later]
+    if not after:
+        return None
+    o = fkb.opts(after[0].args, allow=None)
+    mode = (o.get("_") or ["minimize"])[0]
+    if o["allow"] is None or o["allow"] is True:
+        stepsmod.check_tier(mode, None)     # an error unless mode yellow
+        return ["yellow"]
+    return [t.strip() for t in str(o["allow"]).split(",") if t.strip()]
+
+
+def _tier_list(b):
+    """The belt tiers this build allows, as route sees them: the next ``tier`` line of the
+    script after the running one when the script is known ahead (a .fkb), else the last tier
+    step run; None when neither says."""
+    if b.plan is not None:
+        got = tier_line_list(b.plan, b.lines[-1].n if b.lines else 0)
+        if got is not None:
+            return got
+    return list(b.tier_allow) if b.tier_allow is not None else None
+
+
+def _ribbon_ug(word, allowed=None):
+    """``route --ug``: the fastest tier a ribbon's tunnels may have. A tier (yellow, red, blue,
+    turbo) as given; a list of them (``yellow,red``), or ``any``: the build's ``tier --allow``
+    list (``allowed``; never a tier the list leaves out, and an error when no list is known),
+    the fastest of it whose underground robots can build now, sixteen of them
+    (out/avail.json), else the slowest it allows. -> (tier, a report line or None)."""
     from . import tiers as tiersmod
     word = word.strip().lower()
+    words = [w.strip() for w in word.split(",") if w.strip()]
     if not availmod.is_any(word):
-        if word not in tiersmod.TIERS:
-            raise StepError(f"route --ug is yellow, red, blue, turbo or any, got {word!r}")
-        return word, None
-    for tier in reversed(tiersmod.TIERS[1:]):
+        bad = [w for w in words if w not in tiersmod.TIERS]
+        if bad or not words:
+            raise StepError(f"route --ug is yellow, red, blue, turbo, a list of them or any, "
+                            f"got {word!r}")
+        if len(words) == 1:
+            return words[0], None
+        allowed = words
+    if allowed is None:
+        raise ug_unknown()
+    allowed = [t for t in tiersmod.TIERS if t in allowed]
+    if not allowed:
+        raise ug_unknown()
+    for tier in reversed(allowed[1:]):
         if availmod.buildable(tiersmod.FAMILY["underground-belt"][tiersmod.TIERS.index(tier)],
                               _RIBBON_UG_NEED):
-            return tier, (f"ribbon tunnels: up to {tier} (--ug any: the network can build "
-                          f"{_RIBBON_UG_NEED} of its undergrounds); a tunnel gets the slowest tier "
-                          "that reaches it")
-    return "yellow", None
+            return tier, (f"ribbon tunnels: up to {tier} (--ug {word}: the tier list allows it "
+                          f"and the network can build {_RIBBON_UG_NEED} of its undergrounds); a "
+                          "tunnel gets the slowest tier that reaches it")
+    if allowed[0] == "yellow":
+        return "yellow", None
+    return allowed[0], (f"ribbon tunnels: up to {allowed[0]} (--ug {word}: the slowest the tier "
+                        f"list allows)")
 
 
 def _pipe(cat, word, lines):

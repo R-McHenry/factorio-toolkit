@@ -1,5 +1,6 @@
 # the default flow (CORE-V1.md §7); keep it or tweak it. One contained tool per line; each reads
 # what the steps before it left and writes out/<step>.txt, and a layout step out/<step>/*.fkp.
+unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    nauvis                    # surface file: factories, plots, claims, mode, policy
 read_terrain    none                      # bare world: ore, water, cliffs (none on paper)
 run_models      --stale                   # model scripts: derive and pin parameters
@@ -8,7 +9,7 @@ size                                      # n=auto rows: the fewest machines for
 report_rates                              # nominal rate model, asserts, surface targets
 place           --keep pinned             # fragments by their @(x, y) hints; Literals stay
 route           --only stale --retry-failed changed --failed keep --effort normal --group-budget 10 --hand any
-hands           minimize                  # every short hand: the lowest rung, raised where the flow needs more
+hands           minimize --allow inserter,fast-inserter,bulk-inserter                  # every short hand: the lowest rung, raised where the flow needs more
 tier            minimize --allow yellow   # belt tier per lane: the slowest allowed that carries what the design asks
 cover power     --pole medium-electric-pole
 cover robots

@@ -9,9 +9,11 @@ instance, ``route --hand any``, ``cover power --pole any``, ``floorplan --bridge
    first, since ``fkcore.hands`` raises the connectors that need a faster one; a pole's best first,
    since no flow model sees a pole;
 2. else the first one that is not needs-research (it can be made; SHORT says how far off it is);
-3. else the family's default, with the reason (the design's norm, as before: a fast inserter; a
-   blind pick, and the note says so). ``best`` walks the family the other way, for a hand: a fast
-   inserter where the network can build one.
+3. else, when nothing was read, the build's own ``unread`` pick (``unread hand=fast-inserter
+   pole=medium-electric-pole``), and with none an error that names the options: a build has no
+   silent default. A library call outside any build, or ``fk check`` on one file, takes
+   ``LIBRARY`` and its note says so. ``best`` walks the family the other way, for a hand: a
+   fast inserter where the network can build one.
 
 The tier is the *cheapest that works*, not the best there is: a plain inserter costs a third of a
 fast one and carries 0.86/s, and `fkcore.hands` raises only the connectors whose flow needs more.
@@ -35,9 +37,10 @@ from dataclasses import dataclass
 
 from . import supply
 
-__all__ = ["hands", "POLES", "FAMILIES", "DEFAULT", "ANY", "BEST", "CANDIDATES", "Snapshot",
-           "is_any", "is_best", "buildable", "choose", "drain", "install", "load", "save",
-           "snapshot", "use", "using"]
+__all__ = ["hands", "POLES", "FAMILIES", "LIBRARY", "ANY", "BEST", "CANDIDATES", "Snapshot",
+           "AvailError", "is_any", "is_best", "buildable", "choose", "drain", "install", "load",
+           "save", "snapshot", "use", "using", "set_unread", "unread", "parse_unread", "missing",
+           "state", "restore"]
 
 #: short hands, LOWEST first (2.0.15, Rory 2026-10-25: "the default should probably be lowest"):
 #: ``any`` is the cheapest the network can build, and ``fkcore.hands`` raises a connector that the
@@ -48,17 +51,40 @@ HANDS = ("inserter", "fast-inserter")
 #: sees a pole (its cost is the wire and the coverage), so ``any`` takes the better one.
 POLES = ("medium-electric-pole", "small-electric-pole")
 FAMILIES = {"hand": HANDS, "pole": POLES}
-#: what ``any`` is when nothing was read at all: the design's own norm, exactly what the toolkit
-#: laid before it could tell (a fast inserter, a medium pole), and the note says it is blind. A run
-#: always has a read (``report_bom --stock live``, and the wrapper's ``fk avail --save`` before the
-#: first build); a lab or a rate report has none, and must not silently get another tier either.
-DEFAULT = {"hand": "fast-inserter", "pole": "medium-electric-pole"}
+#: In a build (:func:`use`), ``any`` with nothing read has no default. A run always has a read
+#: (``report_bom --stock live``, and the wrapper's ``fk avail --save`` before the first build); a
+#: lab or a paper game has none, and its build script says what ``any`` takes there with an
+#: ``unread`` line (:func:`set_unread`), or names the kind.
+#: ``LIBRARY`` is only for what lays nothing for the game: a library call outside any build (a
+#: unit test, a tool) and a command that only reads one design (``fk check``, ``fk rates``); its
+#: note says no build chose it.
+LIBRARY = {"hand": "fast-inserter", "pole": "medium-electric-pole"}
+#: the option words of each family, as an error names them
+_WORDS = {"hand": ("inserter=KIND on a row", "route --hand KIND"),
+          "pole": ("cover power --pole KIND", "floorplan --bridge-power KIND")}
 #: the words that ask for a family, and the one that takes the family's other end
 ANY = frozenset({"any", "auto", "whatever", "best"})
 BEST = frozenset({"best"})
 #: what one snapshot reads: every prototype a family may choose
 CANDIDATES = tuple(dict.fromkeys(HANDS + POLES))
 _FILE = "avail.json"
+
+
+class AvailError(ValueError):
+    """``any`` with nothing to choose by: no stock read and no ``unread`` pick. A build step
+    says it as a script error (``steps.StepError``)."""
+
+
+def missing(family, want="any"):
+    """The error for ``any`` of ``family`` with no stock read and no ``unread`` pick."""
+    kinds = ", ".join(FAMILIES[family])
+    first = FAMILIES[family][-1 if family == "hand" else 0]
+    return AvailError(
+        f"{family}={want}: no stock read (out/{_FILE}) to choose from: name the {family} kind "
+        f"({kinds}, or another; e.g. {_WORDS[family][0].replace('KIND', first)} or "
+        f"{_WORDS[family][1].replace('KIND', first)}), read the stock (fk avail --save on the "
+        f"game host, or a build's report_bom --stock live), or say what any takes with no read "
+        f"(unread {family}={first} in a .fkb, b.unread({family}=\"{first}\") in a build script)")
 
 
 def is_any(word):
@@ -97,6 +123,11 @@ class Snapshot:
 
 _snapshot = Snapshot()
 _notes = []
+#: the build's ``unread`` picks: {family: prototype} that ``any`` takes when nothing was read
+_unread = {}
+#: True once a build has read its game folder (:func:`use`): ``any`` with nothing read and no
+#: ``unread`` pick is then an error, never ``LIBRARY``
+_strict = False
 
 
 def snapshot():
@@ -121,11 +152,65 @@ def load(root):
         return Snapshot()
 
 
-def use(root):
-    """Read ``<root>/out/avail.json`` into this process's snapshot; -> the snapshot."""
-    global _snapshot
+def use(root, strict=True):
+    """Read ``<root>/out/avail.json`` into this process's snapshot; -> the snapshot. A build
+    begins here, so the last build's ``unread`` picks go, and (``strict``) ``any`` with nothing
+    read is an error from now on, never ``LIBRARY``. ``strict=False``: a command that only
+    reads a design (``fk check``, ``fk rates``) and lays nothing for the game."""
+    global _snapshot, _unread, _strict
     _snapshot = load(root)
+    _unread = {}
+    _strict = bool(strict)
     return _snapshot
+
+
+def state():
+    """What a build changes in this process (the snapshot, the unread picks, strictness), for
+    :func:`restore` when it ends."""
+    return _snapshot, dict(_unread), _strict
+
+
+def restore(saved):
+    """Put back what :func:`state` returned."""
+    global _snapshot, _unread, _strict
+    _snapshot, _unread, _strict = saved[0], dict(saved[1]), saved[2]
+
+
+def parse_unread(words):
+    """``unread``'s words (``hand=fast-inserter``, ``pole=medium-electric-pole``; a comma list
+    too) -> {family: prototype}. Raises AvailError on a family or a word it does not know."""
+    out = {}
+    for word in words:
+        for part in str(word).split(","):
+            part = part.strip()
+            if not part:
+                continue
+            fam, eq, name = part.partition("=")
+            fam, name = fam.strip(), name.strip()
+            if not eq or fam not in FAMILIES or not name or is_any(name):
+                raise AvailError(f"unread {part}: FAMILY=KIND, the kind any takes when no stock "
+                                 f"was read, for the families {', '.join(sorted(FAMILIES))} "
+                                 "(e.g. unread hand=fast-inserter pole=medium-electric-pole)")
+            out[fam] = name
+    if not out:
+        raise AvailError("unread FAMILY=KIND ...: e.g. unread hand=fast-inserter "
+                         "pole=medium-electric-pole (what any takes when no stock was read)")
+    return out
+
+
+def set_unread(picks):
+    """The build's ``unread`` line: {family: prototype} that ``any`` takes while no stock was
+    read. Added to the picks set before; -> all of them."""
+    for fam in picks:
+        if fam not in FAMILIES:
+            raise AvailError(f"unread: no family {fam!r} ({', '.join(sorted(FAMILIES))})")
+    _unread.update(picks)
+    return dict(_unread)
+
+
+def unread():
+    """The build's ``unread`` picks so far: {family: prototype}."""
+    return dict(_unread)
 
 
 def save(root, sup, when=""):
@@ -165,9 +250,16 @@ def choose(family, name=None, need=1):
     need = max(int(need or 1), 1)
     snap = _snapshot
     if snap.sup is None:
-        got = DEFAULT[family]
-        return got, _say(f"{family}={want}: {got} (no stock read yet: out/{_FILE} comes from the "
-                         f"game host, by report_bom --stock live or fk avail --save)")
+        if family in _unread:
+            got = _unread[family]
+            return got, _say(f"{family}={want}: {got} (no stock read: the build's unread line "
+                             f"names it; out/{_FILE} comes from the game host, by report_bom "
+                             f"--stock live or fk avail --save)")
+        if _strict:
+            raise missing(family, want)
+        got = LIBRARY[family]
+        return got, _say(f"{family}={want}: {got} (outside a build, which reads no stock: "
+                         f"no build chose it)")
     unread, short, locked = [], [], []
     for got in names:
         if not snap.known(got):
@@ -183,9 +275,14 @@ def choose(family, name=None, need=1):
     if locked:
         got, why = locked[0]
         return got, _say(f"{family}={want}: {got} (needs-research: {why})")
-    got = DEFAULT[family]
-    return got, _say(f"{family}={want}: {got} (not read: {', '.join(unread)}; report_bom --stock "
-                     f"live writes out/{_FILE})")
+    if family in _unread:
+        got = _unread[family]
+        return got, _say(f"{family}={want}: {got} (the build's unread line; not read: "
+                         f"{', '.join(unread)}; report_bom --stock live writes out/{_FILE})")
+    if _strict:
+        raise missing(family, want)
+    got = LIBRARY[family]
+    return got, _say(f"{family}={want}: {got} (outside a build; not read: {', '.join(unread)})")
 
 
 def buildable(name, need=1):

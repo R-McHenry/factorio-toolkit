@@ -92,7 +92,7 @@ net a: s1, s2, s3 -> dst
     Job("pair_lanes", "pair (two nets, one belt)", 3, """
 ore   = Chest<requester, item=iron-ore, rate=2/s> @(18, 0)
 coal  = Chest<requester, item=coal, rate=0.5/s> @(18, 2)
-smelt = SmelterRow<n=2, recipe=iron-plate> @(2, 4)
+smelt = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(2, 4)
 box   = Chest<provider> @(0, 12)
 net ore_: ore -> smelt
 net fuel: coal -> smelt
@@ -116,7 +116,7 @@ net g:  gear -> box
     Job("drills", "drills onto a belt into furnaces", 3, """
 ore   = MinerRow<n=2, resource=iron-ore>   @(16, 6, rot 2)
 coal  = Chest<requester, item=coal, rate=0.5/s> @(27, 4)
-smelt = SmelterRow<n=2, recipe=iron-plate> @(6, 12)
+smelt = SmelterRow<n=2, recipe=iron-plate, fuel=coal> @(6, 12)
 box   = Chest<provider> @(4, 20)
 net ore_: ore -> smelt
 net fuel: coal -> smelt
@@ -158,7 +158,7 @@ net cu: a2 -> b2
     Job("smelter_cell", "a cell: drills, a lane pair, 8 furnaces, plates out", 5, """
 ore   = MinerRow<n=4, resource=iron-ore>   @(15, 8, rot 2)
 coal  = MinerRow<n=2, resource=coal>       @(20, 8, rot 2)
-smelt = SmelterRow<n=8, recipe=iron-plate> @(10, 12)
+smelt = SmelterRow<n=8, recipe=iron-plate, fuel=coal> @(10, 12)
 box   = Chest<provider, limit=4>           @(4, 22)
 net ore_:   ore -> smelt
 net fuel:   coal -> smelt

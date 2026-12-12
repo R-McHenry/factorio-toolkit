@@ -169,8 +169,9 @@ class LogisticGateTest(unittest.TestCase):
         files = {"gears.fk": src,
                  "nauvis.surface": "surface nauvis\nterrain none\n"
                                    "place gears = gears origin 0,0 rot 0 size 80x16\n",
-                 "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                     "place\nroute\ncover robots\nfloorplan\nreport_checks\n"}
+                 "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                     "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                     "place\nroute --ug yellow\ncover robots\nfloorplan\nreport_checks\n"}
         for name, text in files.items():
             with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
@@ -315,8 +316,9 @@ class SurfaceNetworkTest(unittest.TestCase):
                  "nauvis.surface": "surface nauvis\nterrain none\n"
                                    "place gears = gears origin 14,-14 rot 0 size 20x16\n",
                  "nauvis.fkp": "fkp 2 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
-                 "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                     "place\nroute\ncover robots\nfloorplan\nreport_checks\n"}
+                 "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                     "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                     "place\nroute --ug yellow\ncover robots\nfloorplan\nreport_checks\n"}
         for name, text in files.items():
             with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
@@ -357,8 +359,9 @@ class OverStockTest(unittest.TestCase):
                  "nauvis.surface": "surface nauvis\nterrain none\n"
                                    "place gears = gears origin 200,-14 rot 0 size 20x16\n",
                  "nauvis.fkp": "fkp 2 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
-                 "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                     "place\nroute\ncover robots\nfloorplan\nreport_checks\n"
+                 "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                     "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                     "place\nroute --ug yellow\ncover robots\nfloorplan\nreport_checks\n"
                                      "write_layout\n",
                  os.path.join("out", "stock.json"): (
                      '{"tick": %s, "networks": 1, "read_at": 0, "what": "test", "stock": %s}\n'

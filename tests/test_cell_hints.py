@@ -14,7 +14,7 @@ from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
 CAT = Catalog.load()
-FURNACE = "Machine<machine=stone-furnace, recipe=iron-plate>"
+FURNACE = "Machine<machine=stone-furnace, recipe=iron-plate, fuel=coal>"
 ASM = "Machine<machine=assembling-machine-2, recipe=iron-gear-wheel>"
 
 

@@ -230,9 +230,15 @@ of the build script, or in `--with 'route ...'`:
   and inserters (a larger flow keeps its belts). An inserter branch takes its fill before the
   belt runs on, where a splitter halves; `fk rates` shows both as laid. Nets searched with a
   `carry` price run in Python, not the kernel: slower on a large level.
-- `--ug red|blue|turbo` (default `any`, the fastest tier the network can build) for tunnels;
-  `--pipe copper`; `--hand any` (the lowest
-  hand the network can build; `hands minimize` raises only the connectors whose flow needs more).
+- `--ug yellow|red|blue|turbo`, the fastest tier a ribbon's tunnels may take. `--ug any` (the
+  default) takes the fastest tier of the build's `tier --allow` list that the network can build,
+  else the slowest the list allows; with no list known at route time (a `.fkb` with no `tier`
+  line after the route, or a build script, whose `tier` comes later) it stops with `route --ug
+  any: ribbon tunnels follow the build's tier --allow list, and none is known at route time`,
+  listing the tiers: name one (`ug="yellow"`, `--ug yellow`), or a list (`--ug yellow,red`),
+  chosen as `any` chooses from the tier list. `--pipe copper`; `--hand any`
+  (the lowest hand the network can build; `hands minimize` raises only the connectors whose flow
+  needs more).
 - `--compiled no`, `--store DIR`, `--reuse-lab`: the compile store (chapter 11).
 
 The route step writes one file per net, `out\design\<factory>\nets\<net>.net` (its status, seed and
@@ -420,6 +426,18 @@ plates the bill takes, not of the base.
 steps before it made; the template is in your game folder with a comment per line. Keep it or
 tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are their own commands.
 
+- `unread hand=fast-inserter pole=medium-electric-pole` says what `any` takes where no stock
+  was read (no `out\avail.json`): a row's `inserter=any` (or no `inserter=`), `route --hand
+  any`, `cover power --pole any`, `floorplan --bridge-power any`. With a read it says nothing,
+  and `any` chooses from the read. A `.fkb`'s line holds from its first step wherever it
+  stands; a build script calls `b.unread(...)` first, before `place`. Without it, `any` with no read
+  stops the build: `hand=any: no stock read (out/avail.json) to choose from: name the hand kind
+  (inserter, fast-inserter, or another; ...), read the stock (fk avail --save on the game host,
+  or a build's report_bom --stock live), or say what any takes with no read (unread
+  hand=fast-inserter in a .fkb, ...)`. A run reads its stock before its first build; the
+  template's line holds in a lab or a copy of a game folder without `out\`. (`fk check` and `fk
+  rates` on one file lay nothing for the game and take a fast inserter and a medium pole, and
+  say so.)
 - `stop_on malformed` is the one stop the template names: source that does not read stops the
   build, and every other finding is reported and the build goes on. A `stop_on CODE` line stops
   it on that code's finding too (`stop_on no-route`, `stop_on no-power`); in a script with game
@@ -433,10 +451,14 @@ tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are thei
   `intermittent`: owed connection only). It is worked once, before the route, and the route,
   `hands`, `tier` and `judge` all size to it: a hand or a lane is raised until it carries the
   figure of the end it serves, and no further.
-- `route --only stale --retry-failed changed --failed keep --effort normal --hand any` is the
-  template's line (above).
-- `hands minimize` raises only the hands whose flow needs more (`out\hands.txt`); `hands
-  maximize` takes the fastest allowed hand everywhere; `--downgrade` may take a standing fast hand back.
+- `route --only stale --retry-failed changed --failed keep --effort normal --hand any --ug
+  yellow` is the template's line (above): `--ug yellow` because its `tier` line allows yellow.
+- `hands minimize --allow inserter,fast-inserter,bulk-inserter` raises only the hands whose
+  flow needs more (`out\hands.txt`), to the kinds `--allow` names; `hands maximize` takes the
+  fastest allowed hand everywhere; `--downgrade` may take a standing fast hand back. `--allow`
+  (`allow=` in a build script) has no default, in either mode: `hands minimize` without it stops
+  with `hands minimize: allow= is required: the inserter kinds this build may lay as short
+  hands, from inserter, fast-inserter, bulk-inserter`.
   Where even the best hand is too slow the router lays up to 6 inserters between a machine and its
   belt (or the next machine), as many as fit, counted in the best hand the network can build at
   the force's hand sizes (with no stock read, the fast inserter; the bulk inserter where its bulk
@@ -459,11 +481,12 @@ tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are thei
   you have researched and in stock:
   - `route --hand fast-inserter` (or `any`) sets the hand the router lays;
   - `hands minimize --allow inserter,fast-inserter` sets the types the hands step may raise to;
-  - `tier minimize --allow yellow,red` sets the belts.
+  - `tier minimize --allow yellow,red` sets the belts, and `route --ug` the ribbon tunnels.
 
   `minimize` still takes the cheapest of what you allow that carries each figure. The template
-  allows yellow belts only: allow more when the verdict says `short` and you have them. The
-  `tier` line must say its list; there is no default. A net's
+  allows every hand kind and yellow belts only: allow more belts when the verdict says `short`
+  and you have them. The `hands` and `tier` lines must say their lists; there is no default. A
+  net's
   width is its own line's `width N`. For one net or module, a `settings` line in its source sets
   the router's hand choices: `settings fe: far off` (no long-handed inserters), `count 2` (that
   many hands at an end), `fast-inserter only`, `ground off` (laid once, without negotiating
@@ -497,7 +520,8 @@ tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are thei
   need them (none on a free surface, where a `Roboport` goes in the design; it places no storage chest, so put one in your hub); `cover power --pole any` the
   poles, medium where the network can build them, else small (`floorplan --bridge-power any` the
   same for the bridge to the plant's grid). The choice comes from `out\avail.json`, written by
-  `report_bom --stock live`. `--pole` also takes a list in order of preference, `--pole
+  `report_bom --stock live`; with none, from the script's `unread` line, else the build stops
+  (`pole=any: no stock read ...`). `--pole` also takes a list in order of preference, `--pole
   small-electric-pole,medium-electric-pole`, and `any` in a list is the pick above, then every
   other kind the network can build. The cover lays the first kind; a machine no free spot of it
   can power ("all 25 spots ... are taken") gets the next kind, that machine alone, and so does a

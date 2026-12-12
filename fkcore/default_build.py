@@ -16,6 +16,9 @@ STOP_ON = ("malformed",)
 
 
 def build(b):
+    # what any takes where no stock was read (out/avail.json): a run reads it before its first
+    # build, so this holds only in a lab or a copy of a game folder without out/
+    b.unread(hand="fast-inserter", pole="medium-electric-pole")
     b.read_surface("nauvis")              # the surface file: factories, plots, claims, policy
     b.read_terrain("map")                 # the bare world: ore, water, cliffs
     b.run_models(stale=True)
@@ -26,9 +29,12 @@ def build(b):
     b.place(keep="pinned")                # every instance by its @(x, y) hint
     b.stock("before_route")
     # keep every route that still fits and route the rest; a net that fails keeps the route
-    # that stood; hands of the lowest kind the network can build
-    b.route(only="stale", retry_failed="changed", failed="keep", effort="normal", hand="any")
-    b.hands("minimize")                   # each short hand raised only where the flow needs it
+    # that stood; hands of the lowest kind the network can build; ribbon tunnels of the belt
+    # tiers the tier step allows (yellow)
+    b.route(only="stale", retry_failed="changed", failed="keep", effort="normal", hand="any",
+            ug="yellow")
+    # each short hand raised only where the flow needs it, to the kinds allowed
+    b.hands("minimize", allow="inserter,fast-inserter,bulk-inserter")
     b.tier("minimize", allow="yellow")    # the belt tier of each lane
     b.judge()                             # the routes against the table; the verdict line
     b.cover_robots()                      # roboports over the logistic chests (before power)

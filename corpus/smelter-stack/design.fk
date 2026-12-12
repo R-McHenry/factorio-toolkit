@@ -4,7 +4,7 @@
 # miner rows replaced by requester chests (the oracle is a bare world: no ore) and a rate at every
 # end. Rates (README): 24 stone furnaces at full speed make 7.5 iron plates/s from 7.5 ore/s and
 # burn 0.54 coal/s.
-smelt = SmelterArray<n=24, recipe=iron-plate> @(6, 12)
+smelt = SmelterArray<n=24, recipe=iron-plate, fuel=coal> @(6, 12)
 ore1  = Chest<requester, item=iron-ore, rate=2.5/s> @(4, 48)
 ore2  = Chest<requester, item=iron-ore, rate=2.5/s> @(6, 48)
 ore3  = Chest<requester, item=iron-ore, rate=2.5/s> @(8, 48)

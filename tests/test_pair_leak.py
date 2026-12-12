@@ -22,8 +22,9 @@ col = Stack<cell=LabColumn, n=2> @(4, 0)
 net r: red -> col.r_in
 net g: green -> col.g_in
 """
-SCRIPT = ("read_surface nauvis\nread_terrain none\nelaborate\nplace --keep pinned\n"
-          "route --only stale\nreport_checks\nwrite_layout\n")
+SCRIPT = ("unread hand=fast-inserter pole=medium-electric-pole\n"
+          "read_surface nauvis\nread_terrain none\nelaborate\nplace --keep pinned\n"
+          "route --only stale --ug yellow\nreport_checks\nwrite_layout\n")
 
 
 class LabFieldTest(unittest.TestCase):

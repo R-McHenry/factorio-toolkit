@@ -61,8 +61,9 @@ class DnpBuildTest(unittest.TestCase):
         self.write("t.fk", SRC)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
                                      "place t = t origin 0,0 rot 0 size 60x60\n")
-        self.write("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "report_rates\nplace --keep pinned\nroute --only stale\n"
+        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
+                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                       "report_rates\nplace --keep pinned\nroute --only stale --ug yellow\n"
                                        "floorplan\nreport_checks\nreport_bom\nwrite_layout\n")
 
     def write(self, name, text):
