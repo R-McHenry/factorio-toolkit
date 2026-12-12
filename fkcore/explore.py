@@ -80,10 +80,6 @@ def key(levels):
     return ",".join(f"{i}={levels[i]}" for i in sorted(levels))
 
 
-def levels_of(k):
-    return {p.split("=")[0]: int(p.split("=")[1]) for p in k.split(",") if p}
-
-
 def distance(a, b):
     """Manhattan distance between two cells (an item missing from one is level -1 there)."""
     return sum(abs(a.get(i, -1) - b.get(i, -1)) for i in set(a) | set(b))

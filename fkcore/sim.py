@@ -1269,19 +1269,6 @@ def _line_words(words, i):
         raise SimError(f"line {i}: {exc}") from None
 
 
-def _lua_clear_marked(area):
-    """Remove at once what a paste ordered out of its way (a free build has no robots)."""
-    x0, y0, x1, y1 = area
-    return f"""
-local s = game.get_surface('{SURFACE}')
-local n = 0
-for _, e in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, to_be_deconstructed = true}}) do
-  if e.valid and e.type ~= 'character' then e.destroy() n = n + 1 end
-end
-rcon.print(n)
-"""
-
-
 def _lua_tiles(area, surface=SURFACE):
     """Lay the tile ghosts a paste left (the landfill the game puts under a blueprint on water;
     4.0.26: a platform's foundation on a free build)."""
@@ -1295,32 +1282,6 @@ for _, g in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1
 end
 if #tiles > 0 then s.set_tiles(tiles) end
 rcon.print(#tiles)
-"""
-
-
-def _lua_fill(area):
-    """Put into their slots the items the pasted machines ask for (their modules): a free build."""
-    x0, y0, x1, y1 = area
-    return f"""
-local s = game.get_surface('{SURFACE}')
-local n = 0
-for _, p in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, name = 'item-request-proxy'}}) do
-  local t = p.proxy_target
-  if t and t.valid then
-    for _, plan in pairs(p.insert_plan or {{}}) do
-      for _, at in pairs((plan.items and plan.items.in_inventory) or {{}}) do
-        local inv = t.get_inventory(at.inventory)
-        local slot = inv and inv[at.stack + 1]
-        if slot and slot.set_stack{{name = plan.id.name, count = at.count or 1,
-                                   quality = plan.id.quality or 'normal'}} then
-          n = n + (at.count or 1)
-        end
-      end
-    end
-    p.destroy()
-  end
-end
-rcon.print(n)
 """
 
 

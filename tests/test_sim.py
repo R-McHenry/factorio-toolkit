@@ -723,8 +723,7 @@ class SimFilesTest(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(src, "SeaBlock_0.7.0", "info.json")))
 
     def test_the_lua_is_safe(self):
-        for text in (sim._lua_fill((0, 0, 10, 10)), sim._lua_clear_marked((0, 0, 10, 10)),
-                     sim._lua_tiles((0, 0, 10, 10))):
+        for text in (sim._lua_tiles((0, 0, 10, 10)),):
             link.assert_safe("/sc " + text)
             self.assertNotIn("script.on_", text)            # nothing registered, ever
 

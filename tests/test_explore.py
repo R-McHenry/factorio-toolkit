@@ -22,7 +22,6 @@ class CellTest(unittest.TestCase):
     def test_key_distance_and_reached(self):
         a, b = {"iron": 3, "gear": 1}, {"iron": 5, "circuit": 0}
         self.assertEqual(explore.key(a), "gear=1,iron=3")
-        self.assertEqual(explore.levels_of(explore.key(a)), a)
         self.assertEqual(explore.distance(a, b), 2 + 2 + 1)      # an item never made is -1
         self.assertTrue(explore.reached({"iron": 5, "gear": 2}, {"iron": 5}))
         self.assertFalse(explore.reached({"iron": 4}, {"iron": 5, "gear": 0}))
