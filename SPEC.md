@@ -5,8 +5,8 @@ source and the build script: an AI or a person. Each promise has an id and is wr
 can check it.
 
 It covers geometry, the layout, nets, asks, the judge, the build script, the oracle, pictures,
-the corpus, how a sim plan runs, covers (power poles, roboports, beacons), the language and working
-with a game. It does not yet cover the rest of circuits, placement or terrain.
+the corpus, how a sim plan runs, covers (power poles, roboports, beacons), the language, working with
+a game and circuits. It does not yet cover placement or terrain.
 
 - **D1.** This file is the only normative description of the toolkit's behaviour.
 - **D2.** Every promise has an id. A test that checks a promise names its id.
@@ -711,11 +711,11 @@ one differs from an earlier part, the list at the end of this part names the pro
 - B11 gains searching by instance path (M3).
 - Not written in source: `size`, `n=auto`, `machine=auto`, `modules=auto`, `tiers`, `dnp`,
   `retired`, `temporary`, `built=`, `assert`, `expect`, `settings` lines, `buffer`, `power` and
-  `robots` cover lines, `copper`, `cb.`, `bp.`, `when`, `signal`, `behave`.
+  `robots` cover lines, `copper`, `cb.`, `bp.`, `when`, `behave`.
 
 **Not yet covered**
 
-- What is left of circuits beyond wire ports and `set`.
+- Circuits beyond wire ports and `set` are part 19.
 - How the power cover serves a switch's two sides. It waits on a measurement in the game:
   whether poles pasted from a blueprint keep only the copper wires the blueprint lists.
 
@@ -778,3 +778,60 @@ yet.
 **What this part replaces**
 
 - W1: the writes of a game are the paste and the named calls of X11 to X14.
+
+## 19. Circuits
+
+Each promise in this part carries a mark, as in part 17. **(as built)** is the toolkit as it
+stands. **(changed)** and **(new)** are as designed and are not in the toolkit yet.
+
+**Signals**
+
+- **Y1.** (as built) `signal x` declares a signal the build assigns. `signal x = signal-T`
+  pins it to a game signal.
+- **Y2.** (as built) One authority owns every signal of a design. It refuses a second claim on
+  the same game signal, and every build reports the map of names to game signals.
+
+**Wires**
+
+- **Y3.** (as built) `wire NAME red|green: drivers -> readers` is one wire network of one
+  colour.
+- **Y4.** (changed) Each end of a wire is a connector of a named entity of the module's
+  Literal, or a wire port (M18). A wire reaches into another module only through its wire port.
+- **Y5.** (changed) Every wire is written in source. The core adds no wire and puts no entity
+  on a wire the source did not put it on. A wire that a condition or a guard needs is written
+  in the library module that holds it.
+- **Y6.** (as built) Which signals share a wire is the player's choice. Signals on one wire
+  from several drivers add, and the build says which wires have more than one driver.
+- **Y7.** (as built) A wire with no driver, a wire with no reader, and two wires of one colour
+  on one connector are each reported.
+
+**Settings**
+
+- **Y8.** (changed) Every circuit setting is a `set` on a named entity (M28), written as the
+  game's blueprint has the field. The toolkit puts in parameters and signal names and
+  interprets nothing else. Selector combinators, a recipe set by a signal and requests set by a
+  signal are fields like any other.
+
+**Laying wires**
+
+- **Y9.** (as built) Laying a wire is a build step. It turns each written wire into wire
+  segments between its connectors, each within the reach the game's data gives (Q9), and
+  carries a wire that is too long along poles.
+- **Y10.** (as built) The step reports each wire it could not lay and lays nothing in its
+  place.
+
+**What circuits are not part of**
+
+- **Y11.** (changed) Circuits are not part of the rate model, the judge or the oracle. A build
+  script may mark a machine or a net as not flowing for a judgement. What a circuit does over
+  time is tested by the player's own tests.
+- **Y12.** (changed) A condition on the logistic network needs no wire. The entity that carries
+  it is reported as needing logistic cover (part 16).
+
+**Not yet covered**
+
+- Copper wires in a game. For every pole the toolkit lays, the copper wires are to match the
+  power nets (M26) without the player's attention and without breaking K11. How is open until
+  it is measured in the game: what a paste, a ghost pole, a standing pole and a pole built or
+  destroyed each do to the wires.
+- A test in the game that drives a signal and reads one.
