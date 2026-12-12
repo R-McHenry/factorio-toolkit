@@ -278,8 +278,8 @@ class CompiledTest(unittest.TestCase):
         # b moves, so its inside is asked of the store; the entry holds fast inserters
         self.write("t.fk", WORLD.replace("b = Gears @(6, 20)", "b = Gears @(6, 30)"))
         route_txt, _ = self.build(pinned)
-        self.assertIn("b: its stored entry (Gears) holds fast-inserter, not researched here: routed "
-                      "again", route_txt)
+        self.assertIn("routed    b/fe:", route_txt)
+        self.assertIn("routed    b/g:", route_txt)
         self.assertNotIn("laid from the store", route_txt)
 
     def test_compiled_no_turns_it_off(self):

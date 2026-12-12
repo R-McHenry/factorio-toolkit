@@ -39,8 +39,8 @@ The build and its steps:
 | `fk status [NET]` | `fk status`: the nets as the router left them, the unrouted with reasons, the compiled store, the log's last lines | 11 |
 | `fk route NET[,NET] [--try X,Y X,Y] [--avoid FP] [--within FP]` | `fk route coal`: a build with those nets laid again (`fk build --reroute coal`), every other route kept. `fk route --try X,Y X,Y`: how a belt would go from tile A to B (`fk build --with 'route --try X,Y:X,Y'`) | 11 |
 | `fk hold NET`, `fk unhold NET`, `fk unroute NET` | `fk hold fe3p`: keep a net's route as it stands in every build; let it go; drop it | 11 |
-| `fk seed NET ['splitter X,Y S' ...]` | `fk seed iron1 'splitter 9,30.5 S'`: pin a piece of a net; the router lays the rest through it | 11 |
-| `fk compile MODULE` | `fk compile RedMod`: route a sealed module's inside once and store it (`fk build --with 'route --compile RedMod'`) | 11 |
+| `fk seed NET ['splitter X,Y S' ...]` | `fk seed iron1 'splitter 8,30 S'`: pin a piece of a net; the router lays the rest through it | 11 |
+| `fk build --with 'route --compile MODULE'` | `fk build --with 'route --compile RedMod'`: route a sealed module's inside once and store it | 11 |
 | `fk wait 90s \| built AREA \| build \| 2m -- CMD` | `fk wait build`: the one way to wait, from a fixed budget (below) | 1 |
 
 Looking at the world:

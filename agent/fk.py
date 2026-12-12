@@ -752,17 +752,8 @@ def main(argv):
         footer(cfg)
         return code
     if cmd == "compile":
-        # a sealed module's insides routed alone and stored (route --compile); the next build
-        # lays them
-        if not rest or rest[0].startswith("-"):
-            sys.exit("fk compile MODULE: the module whose placed sealed instances are routed and "
-                     "stored")
-        with _build_lock():
-            code = local(cfg, ["build", _script(), "--with",
-                               " ".join(["route", "--compile", rest[0]] + rest[1:])])
-        push(cfg)
-        footer(cfg)
-        return code
+        sys.exit("fk compile is not a command: fk build --with 'route --compile MODULE' routes "
+                 "and stores the module's insides")
     if cmd in DESIGN:
         code = local(cfg, [cmd, "."] + rest)
         log = os.path.join(GAME, "out", "build.log")

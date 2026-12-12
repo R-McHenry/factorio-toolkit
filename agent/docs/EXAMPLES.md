@@ -832,7 +832,7 @@ splitters, two taps pull out by staircases of their own. `fk rates bus4.fk` trea
 ```
 
 ```
-bus4: 7 nets: 7 connected, 0 open, 0 unrouted; 0 SPILL; 366 entities, 375 edges, 3 underground pairs
+bus4: 7 nets: 7 connected, 0 open, 0 unrouted; 0 SPILL; 368 entities, 377 edges, 2 underground pairs
 ```
 
 In the game the first tap along the bus takes its fill first. `bus4.json` beside it is Rory's
@@ -921,7 +921,7 @@ says your design limits what goes on it, and quiets `CLOG` for that net. In the 
 
 **mall.fk** (plot 34x44) is a mall of single assemblers with no loop: `Assembler<recipe>` stands
 anywhere, rows and single machines mix, and the router lays the belts between them. `fk check
-mall.fk`: `check mall: 12 machines, 8 nets, 0 check lines`; `mall: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 138 entities, 128 edges, 4 underground pairs`. A chest one tile from its
+mall.fk`: `check mall: 12 machines, 8 nets, 0 check lines`; `mall: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 140 entities, 131 edges, 3 underground pairs`. A chest one tile from its
 machine (`bbox`, `ibox`) gets a single inserter and no belt. The limit on a maker is a `set` line
 on the hand that has the job (`set ins.out -> ibox: logistic=inserter<50`: wait while the network
 holds 50), LANGUAGE.md "Properties on objects".
@@ -1008,10 +1008,10 @@ mall's own route needs items only the mall makes; stock them first, or build tho
 
 **Aside: early-mall.fk and compact-mall.fk.** Two malls laid for few belts. `early-mall.fk`
 (plot 49x24): every machine within 3 tiles of what it feeds, so 24 of its 30 nets are inserters
-only (`early-mall: 30 nets: 30 connected, 0 open, 0 unrouted; 0 SPILL; 218 entities, 219 edges, 5 underground pairs`). `compact-mall.fk` (plot 50x16): Rory's layout, rows with no gap between
+only (`early-mall: 30 nets: 30 connected, 0 open, 0 unrouted; 0 SPILL; 217 entities, 217 edges, 5 underground pairs`). `compact-mall.fk` (plot 50x16): Rory's layout, rows with no gap between
 chains and a 1-tile gap inside a chain, two rows facing one corridor, one products net into one
 unlimited chest with the limit at each maker (`set yu.out: logistic=underground-belt<50`);
-`compact-mall: 20 nets: 20 connected, 0 open, 0 unrouted; 0 SPILL; 290 entities, 299 edges, 9 underground pairs`. Its `fk check` asks `advice limited-why net products: limited says something
+`compact-mall: 20 nets: 20 connected, 0 open, 0 unrouted; 0 SPILL; 299 entities, 305 edges, 6 underground pairs`. Its `fk check` asks `advice limited-why net products: limited says something
 limits what goes on it: say what, so a reader sees it where CLOG would be`.
 
 **layout.fk** (plot 34x44) is mall.fk with every `@(x, y)` taken off. An instance without a hint
@@ -1180,7 +1180,7 @@ compact Spread: 2 bodies from 3 instances, 3 ports, 3 nets; frame 40x30; pull 20
 (each `squeeze` line ends with its seconds). With `--write` it prints `wrote 7 lines into
 compact.fk: size 8x10` and the file holds `module Spread size 8x10`, the ports at `@(4, 0, n)`,
 `@(6, 9, s)` and `@(7, 9, e)`, `g` at `@(2, 2)`, `b` at `@(5, 2)` and `h` at `@(3, 7)`. Built on a 60x60 plot the
-loose file gives `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 113 entities, 105 edges, 0 underground pairs` (97 belt pieces); the squeezed one `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 113 entities, 105 edges, 0 underground pairs` (12).
+loose file gives `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 112 entities, 104 edges, 0 underground pairs` (93 belt pieces); the squeezed one `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 32 entities, 28 edges, 1 underground pairs` (18).
 
 **The idea.** The layout Lagrangian above, with one more term: a **pull** on every body toward the
 frame's centre, its footprint times its distance (`--pull`, milli-tiles per tile per 100 tiles of
@@ -1415,16 +1415,16 @@ compiled: 5 modules, 5 entries (router 5.0.2) in .\out\compiled
 routed`). The route step writes one file per net, `out\design\<factory>\nets\<net>.net`, and the
 next build starts from them. `fk route NET` lays one net again now and keeps every other route;
 `fk hold NET` keeps a route as it stands in every build (`fk unhold` lets it go); `fk seed NET
-'splitter 9,30.5 S'` pins a piece of a net for the router to lay the rest through; `fk compile
-MODULE` routes a module's inside now and stores it, which a build does anyway for every sealed
+'splitter 8,30 S'` pins a piece of a net for the router to lay the rest through; `fk build --with 'route --compile
+MODULE'` routes a module's inside now and stores it, which a build does anyway for every sealed
 inside that routed whole.
 
 **Two rounds: a change inside reroutes only itself.** Move the plastic pair's left cell down a
 tile, `p1 = Plas2 @(0, 1)` in `PlasPair`, and build again:
 
 ```
-red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (3bc9ce13) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
-red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 3b3d4f58bdc70ab60457)
+red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (15930757) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
+red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 0ea4f7612fee821f8f78)
 red-chain: compiled  stored chain, chain/pl (out/compiled): laid from there wherever each stands next
 red-chain: 6 routed, 79 kept, 33 pass-through (83 pinned from the committed .fkp, 3 laid from the compiled store), 0 failed, 1 pass
 ```
@@ -1519,7 +1519,7 @@ busbase: 34 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 pass
 ```
 
 ```
-busbase: 38 nets: 38 connected, 0 open, 0 unrouted; 0 SPILL; 1674 entities, 1683 edges, 18 underground pairs
+busbase: 38 nets: 38 connected, 0 open, 0 unrouted; 0 SPILL; 1676 entities, 1677 edges, 15 underground pairs
 ```
 
 ```
