@@ -100,8 +100,11 @@ def main(argv):
 
             code, text, s = fk("build", "--wait")
             REPORT["build1_text"] = text
-            apply_txt = open(os.path.join(RUN, "game", "out", "apply.txt"), encoding="utf-8").read()
-            note("build plant", exit=code, seconds=round(s, 1), apply=apply_txt.splitlines()[1:3])
+            note("build plant", exit=code, seconds=round(s, 1), last=text.strip().splitlines()[-1:])
+            # fk build writes the layout and pastes nothing: fk apply is the diff, then the paste
+            code, apply_txt, s = fk("apply")
+            REPORT["apply1_text"] = apply_txt
+            note("apply plant", exit=code, seconds=round(s, 1), apply=apply_txt.splitlines()[-4:])
             plant = (-36, -41, 8, 10)
             left, waited = wait_built(r, plant)
             note("robots plant", ghosts_left=left, waited_s=waited)
@@ -137,8 +140,10 @@ def main(argv):
                          f"gears = Gears @({mx + 1000}, {my + 1000}) size {size}\n")
             code, text, s = fk("build", "--wait")
             REPORT["build2_text"] = text
-            apply_txt = open(os.path.join(RUN, "game", "out", "apply.txt"), encoding="utf-8").read()
-            note("build gears", exit=code, seconds=round(s, 1), apply=apply_txt.splitlines()[1:3])
+            note("build gears", exit=code, seconds=round(s, 1), last=text.strip().splitlines()[-1:])
+            code, apply_txt, s = fk("apply")
+            REPORT["apply2_text"] = apply_txt
+            note("apply gears", exit=code, seconds=round(s, 1), apply=apply_txt.splitlines()[-4:])
             gx, gy = (int(v) for v in GEARS_AT.split()[0].split(","))
             gears_area = (gx - 2, gy - 2, gx + 18, gy + 18)
             left, waited = wait_built(r, gears_area)

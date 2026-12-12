@@ -42,23 +42,22 @@ this file are in `git log -p STATE.md`.
 
 ## Tests
 
-- **Full run (12-12):** 295 modules, 8 fail. None came with the work since the tag's own
-  list.
+- **Full run (12-12, `a0ec005c`):** 295 modules, 5 fail, each failing at `v5.2.1` too.
   - Router faults, from carry inserters being on by default:
     - `test_fluid_route`: the whole build is routed again with carry off when any net fails,
       fluid nets included;
     - `test_width2`: a wide net whose carry hop leaves a lane unfilled falls back to one lane;
     - `test_route_orders`: early-mall's spread across net orders is 10.8% (bars 2% and 6%);
       the mechanism is not traced.
-  - `test_compact`, `test_examples_docs` and `test_compiled` pass since that run: their stored
-    figures and the examples' quoted lines were brought to main. `test_compiled` reads that
-    the moved inside is routed again; the store key changes with what the force can build, so
-    the `not researched here` line is not reached.
   - `test_design`: routing library pieces (a lane mix), and a net through its seed (Open).
     `test_circuit_poles_order`: the failed seed's `routed again` line lacks its tail.
-  - No full run since those changes.
   - `test_background` fails now and then when five modules run at once (a process not yet
     gone when it is checked); alone it passes.
+- **Live rehearsal (12-12, `a0ec005c`):** `tools/rehearse_v1.py` on a headless 2.1.27 in
+  `computah-ct:/home/computah/fk-rehearse`, routes in Python (no kernel there). Kit 16 of 16,
+  terrain read, `fk build` then `fk apply` for the plant and the gears plot, reactor at
+  1000 degrees, gears 35 of 35 built and first gears after 65 s, the chat line seen. The plant
+  stands 34 of 35: its offshore pump at -26,-38 stays a ghost for the 5 minutes, not traced.
 - **Promises:** `tools\spec_status.py` reads 124: 81 tested, 43 untested (G 20, V 9, L 4, D 2,
   F 2, O 2, R 1, T 1, N 1, W 1).
 - `tests\golden\steps.json` is taken from `main` as it stands.

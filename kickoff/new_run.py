@@ -68,7 +68,10 @@ def _archive(sha, dest, paths=("fkcore",)):
     tar = subprocess.run(["git", "-C", ROOT, "archive", "--format=tar", sha] + list(paths),
                          stdout=subprocess.PIPE, check=True).stdout
     with tarfile.open(fileobj=io.BytesIO(tar)) as t:
-        t.extractall(dest, filter="data")
+        try:
+            t.extractall(dest, filter="data")
+        except TypeError:      # a Python before 3.11.4 has no filter
+            t.extractall(dest)
 
 
 #: this platform's build of the Rust router kernel, at this tree's root (tools/native_build.py)
