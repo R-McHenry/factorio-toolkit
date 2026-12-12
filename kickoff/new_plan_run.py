@@ -1,4 +1,4 @@
-"""new_plan_run: a planned run's folder. The player plans in the speedrun planner (``fk sim``) on its
+r"""new_plan_run: a planned run's folder. The player plans in the speedrun planner (``fk sim``) on its
 own copy of the map, from a start save made here; there is no live game.
 
     python kickoff/new_plan_run.py RUN_DIR [--sha HEAD] [--seed N] [--no-start]
