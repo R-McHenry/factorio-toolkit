@@ -60,7 +60,7 @@ How workers run here:
 - Rory's chat messages and INBOX.md come to you as they arrive, even while you wait on workers;
   the workers don't see them. Pass one on to the worker it concerns (SendMessage, with the id the
   Agent tool gave it) and carry on; `fk chat` shows the chat again.
-- When a build replaces or removes something someone placed by hand (Rory's tweaks among them),
+- When a build replaces or removes something someone placed by hand,
   you hear it the same way: who placed what and where, and what the build did to it. Adopt it
   into the design, leave it out, or come back to it later: the choice is yours.
 
@@ -81,9 +81,8 @@ build, design the stages after theirs, and adjust the plan as their reports come
   About 1.5 to 2 times reaches far enough; below that, planning is your next job.
 - The lab tries a stage for real before it goes into the base (`docs\TOOLKIT.md`, "The lab"):
   `fk lab NAME --from stages\N` builds it on its own lab slot, powered and stocked, and
-  `fk lab NAME --measure 60` says what its machines really make. Rory: "the lead should be
-  using the lab and planning rather than waiting if there is seemingly nothing to do", and
-  "the lead can send workers to do most of the lab work too".
+  `fk lab NAME --measure 60` says what its machines really make. When there is seemingly nothing to do, the lab and
+  the plan are better uses of the time than waiting, and workers can do most of the lab work.
 - `.loop\workers.txt` has each worker's progress any time.
 
 ## Waiting
@@ -106,7 +105,7 @@ out. Growing the base is adding the next piece and repeating.
   chapter; `docs\TOOLKIT.md` has the commands, each with the chapter that shows it
 - `docs\EXAMPLES.md` has small factories that build cleanly, a steam power plant among them
 - `docs\LANGUAGE.md` describes the factory language
-- `docs\STRATEGY.md` is Rory's advice on playing well (the turning points, the pace, the mall,
+- `docs\STRATEGY.md` is advice on playing well (the turning points, the pace, the mall,
   growing, power, rebuilds): reasons, not rules, so use what fits your map
 - `game\nauvis.fk` is the world design: one plot, the base (`world`, `game\world.fk`), 2000x2000
   tiles from map -1000,-1000, so its edge never constrains a layout (a map tile x,y is the file's
@@ -146,7 +145,7 @@ what to research, `fk look` for what stands.
 
 ## Grow big
 
-Rory's advice: a base that stays small takes dozens of hours per batch of research, so grow
+A base that stays small takes dozens of hours per batch of research, so grow
 exponentially. Before blue science players usually run ten or so red and ten or so green science
 assemblers; with blue, 8 to 15 each of blue science, advanced circuit and engine assemblers, with the
 smelting under them (one pack a second of each colour eats about 1200 iron and 600 copper plates a

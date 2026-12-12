@@ -95,7 +95,7 @@ producers, the bus, consumers), modules all the way down, Stacks of cells, and t
 - **The mall is the wheels the rest of the game runs on.** It makes everything you need to keep
   expanding: belts, undergrounds, splitters, inserters, poles, assemblers, furnaces, drills, and
   later robots and roboports.
-- **A well-laid mall needs a few hundred belts at most.** Rory's best layout:
+- **A well-laid mall needs a few hundred belts at most.** The best layout so far:
   - machines in rows, with no gap between neighbouring chains and a 1-tile gap only where one
     machine feeds the next;
   - rows facing a shared corridor.

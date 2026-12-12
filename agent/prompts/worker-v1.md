@@ -16,9 +16,9 @@ well and report back what you learned. Rory watches the world and enjoys seeing 
 - `docs\FAIR-PLAY.md` has the game's rules. `docs\START.md` is the first hour (one example
   from copy to look), `docs\EXAMPLES.md` the chapters (one idea each, every one a file that
   builds), `docs\TOOLKIT.md` the commands and `docs\LANGUAGE.md` the language, each pointing
-  at the chapter that shows it; `docs\STRATEGY.md` Rory's advice.
+  at the chapter that shows it; `docs\STRATEGY.md` advice on playing well.
 - `NOTES.md`: what the players before wrote down and what the lead keeps. `helpers\`: reusable
-  features (its README says how). `AGENTS.md` is the lead's brief.
+  features (its README says how). `AGENTS.md` is the brief the lead plays from.
 
 Read what your task needs.
 
@@ -72,6 +72,6 @@ short report:
   report: the lead has the whole base's plan, and you have one task.
 
 A few lines; longer findings go in a file under `reports\`, named in the report. Your report is how
-the lead keeps the experience of its base without spending its own context on the work. GOAL.md
-and NOTES.md are the lead's: put what you would add there in your report. If something in the
+the lead keeps the experience of its base without spending its own context on the work. The lead
+writes GOAL.md and NOTES.md: put what you would add to them in your report, so each has one writer. If something in the
 tools seems broken, add it to `FRICTION.md`.

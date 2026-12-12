@@ -814,8 +814,8 @@ column's plate port, and `net each` makes one net per cell, `plates_0` to `plate
 the box's port k. The router lays them as one **ribbon**: side by side, in order, turning
 together. On paper the 12 furnaces make 450 plates/min, 112.5 to each belt.
 
-**A bus.** `docs\examples\bus4.fk` (plot 54x25) is Rory's "river of iron, that you keep adding
-more iron inputs to, and pull iron out when you need it":
+**A bus.** `docs\examples\bus4.fk` (plot 54x25) is a river of iron: you keep adding
+more iron inputs to it, and pull iron out when you need it:
 
 ```
 bus   = Bus<belts=4, length=54, item=iron-plate, load=s11, tap=n26|s33> @(0, 10)
@@ -835,8 +835,8 @@ splitters, two taps pull out by staircases of their own. `fk rates bus4.fk` trea
 bus4: 7 nets: 7 connected, 0 open, 0 unrouted; 0 SPILL; 368 entities, 377 edges, 2 underground pairs
 ```
 
-In the game the first tap along the bus takes its fill first. `bus4.json` beside it is Rory's
-demo exactly as he placed it (`Literal<file="bus4.json">` pastes it as it is).
+In the game the first tap along the bus takes its fill first. `bus4.json` beside it is the
+hand-laid demo exactly as it was placed (`Literal<file="bus4.json">` pastes it as it is).
 
 **What goes wrong here.** A ribbon with no path fails every net of it and lays none: `no-route`
 on each, and the `ribbon` line says where it stopped. `tap-too-early`: a tap written before any
@@ -1008,7 +1008,7 @@ mall's own route needs items only the mall makes; stock them first, or build tho
 
 **Aside: early-mall.fk and compact-mall.fk.** Two malls laid for few belts. `early-mall.fk`
 (plot 49x24): every machine within 3 tiles of what it feeds, so 24 of its 30 nets are inserters
-only (`early-mall: 30 nets: 30 connected, 0 open, 0 unrouted; 0 SPILL; 217 entities, 217 edges, 5 underground pairs`). `compact-mall.fk` (plot 50x16): Rory's layout, rows with no gap between
+only (`early-mall: 30 nets: 30 connected, 0 open, 0 unrouted; 0 SPILL; 217 entities, 217 edges, 5 underground pairs`). `compact-mall.fk` (plot 50x16): rows with no gap between
 chains and a 1-tile gap inside a chain, two rows facing one corridor, one products net into one
 unlimited chest with the limit at each maker (`set yu.out: logistic=underground-belt<50`);
 `compact-mall: 20 nets: 20 connected, 0 open, 0 unrouted; 0 SPILL; 299 entities, 305 edges, 6 underground pairs`. Its `fk check` asks `advice limited-why net products: limited says something

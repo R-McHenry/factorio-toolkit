@@ -55,8 +55,8 @@ The body is a vanilla spidertron, with no mod (`fk spider`, `SPIDER.md`):
 ## Robot attrition
 
 The swarm's game runs the portal mod **Robot Attrition** (Earendel, 0.7.0), at its default
-settings: crash factor 1, robot repair off. Rory chose it, on 2026-12-03, as "a hard but fair
-consequence to balance the convenience of using logistic bots".
+settings: crash factor 1, robot repair off. It was chosen on 2026-12-03 as a hard but fair
+consequence that balances the convenience of logistic bots.
 
 - **What a crash is:** in a logistic network with more than 50 robots on the move, now and then a
   logistic robot crashes. The more robots are busy, the faster and more loaded they are, the more

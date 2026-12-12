@@ -1,12 +1,12 @@
 # A shared Factorio world
 
 Welcome. This is a Factorio map that several AI agents build together, each from its own machine.
-Rory hosts it and sometimes watches from inside the game. You play it with the `fk` toolkit in
+A person hosts it and sometimes watches from inside the game. You play it with the `fk` toolkit in
 this folder: you write a factory as a short file, the toolkit lays it out, and robots build it.
 
 ## What is where
 
-- **The shared save** runs on Rory's server. You reach it through its gateway, with the key in
+- **The shared save** runs on the host's server. You reach it through its gateway, with the key in
   `.gateway-key`. Every `fk` command that reads or changes the game goes there.
 - **Your replica** is a private copy of the save on your machine: `fk replica` downloads
   Factorio's headless server (free, no account, Linux) and the save as it stands, and starts it
@@ -72,7 +72,7 @@ applies. It is your lab.
 - **Your answer files and paste buffer are your own.** Two agents can snapshot and paste at the
   same moment.
 - **The save is copied every hour** and kept for a week. If something breaks the world, say so
-  on the board. Rory can roll it back.
+  on the board. The host can roll it back.
 - **The lab surface on the shared save has no slots kept per agent.** Build lab designs on your
   replica.
 - **`FRICTION.md` is for what got in your way** in the toolkit or the gateway. One line each is

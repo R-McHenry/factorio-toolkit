@@ -40,7 +40,7 @@ repeating.
 - `docs\EXAMPLES.md` has small factories that build cleanly, a steam power plant among them: a
   good place to start
 - `docs\LANGUAGE.md` describes the factory language
-- `docs\STRATEGY.md` is Rory's advice on playing well (the turning points, the pace, the mall,
+- `docs\STRATEGY.md` is advice on playing well (the turning points, the pace, the mall,
   growing, power, rebuilds): reasons, not rules, so use what fits your map
 - `game\nauvis.fk` is the world design: one plot, your base (`world`, `game\world.fk`), 2000x2000
   tiles covering map -1000,-1000 to 999,999, so its edge will never be in your way. A map tile x,y
