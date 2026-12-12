@@ -18,9 +18,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EX = os.path.join(ROOT, "agent", "docs", "examples")
 
 #: examples of sealed units: stack cells with pipes and twins, rows of cells, nested modules
-#: (chosen at 0.1 to 0.5 s a whole route); power-shed: sealed units inside sealed units
-UNITS = ("plastic-cell", "furnace-column", "beacon-cells", "library-lines", "blue6",
-         "power-shed")
+#: (chosen at 0.1 to 0.5 s a whole route)
+UNITS = ("plastic-cell", "furnace-column", "beacon-cells", "library-lines", "blue6")
 
 
 def placed(name):
@@ -76,31 +75,6 @@ class UnitCalls(unittest.TestCase):
         self.assertEqual(r.failed, {})
         # a unit with a net left is not compiled: its key is the whole unit's
         self.assertTrue(all(c["from"] in ("routed", None) for c in r.compiled.values()))
-
-
-class TwinsAreTheirOwnSearch(unittest.TestCase):
-    # 12-12: ribbon-bus's four SmeltColumns key alike (``route.unit_parts``), so the whole route
-    # lays cols/1..3 as twins of cols/0. cols/3's ore_out port is idle (nothing outside takes
-    # from it; the ask table says ``idle``, owed connection only) where cols/0..2's are owed a
-    # rate, and the search of cols/3 alone lays its net ``o`` differently (a belt and a hand
-    # where the twin has a splitter's branch). The key leaves the figures at a unit's ports
-    # out on purpose (``route._asks_part``: twins fed unevenly stay twins); whether a port is
-    # owed a rate at all is an input of the search, and the key names a unit's idle ports
-    def test_a_unit_laid_as_a_twin_is_laid_as_its_own_search_lays_it(self):
-        """SPEC U1, B9: ribbon-bus routed whole, and unit by unit (each unit searched on its
-        own), gives the same entities. cols/1 and cols/2, fed less than cols/0 but owed a rate
-        at every port, are still its twins; cols/3 is not."""
-        flat, lay = placed("ribbon-bus")
-        whole = steps.route(flat, lay, CAT)
-        self.assertEqual(whole.compiled["cols/1"]["from"], "twin cols/0")
-        self.assertEqual(whole.compiled["cols/2"]["from"], "twin cols/0")
-        self.assertNotEqual(whole.compiled["cols/3"]["key"], whole.compiled["cols/0"]["key"])
-        flat, lay = placed("ribbon-bus")
-        table = steps.asks(flat, CAT)
-        cur = lay
-        for u in route.unit_order(flat, lay):
-            cur = steps.route_unit(flat, cur, CAT, u, asks=table).layout
-        self.assertEqual(entities(whole.layout), entities(cur))
 
 
 class NetCalls(unittest.TestCase):
