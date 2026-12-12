@@ -17,7 +17,7 @@
 #   watchdog asks for a restart by writing gateway/data/restart/commons; it has no sudo)
 # Steps: 1. the folders and files; 2. a new map from the fk-play scenario with the kickoff's
 # world-3 map-gen, started by hand; 3. setup_v1.py (bootstrap, kit, rules); 4. the host run's
-# first build (the plant), robots build it; 5. saved as commons.zip, the hand-started server
+# first build and paste (the plant), robots build it; 5. saved as commons.zip, the hand-started server
 # stopped; 6. the units enabled and started.
 set -euo pipefail
 SHA=${1:?toolkit sha}
@@ -75,6 +75,9 @@ run cp -r $TK/kickoff/template/game $G
 run chown -R computah:computah $C/host-run
 run "su computah -c 'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 60 python3 -m fkcore read-terrain . --surface nauvis --area=-192,-192,191,191 --name map'"
 run "su computah -c 'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 120 python3 -m fkcore build nauvis.build.fkb'"
+# a build writes the layout and pastes nothing: apply is the diff, the live stock and the paste,
+# as `fk apply` runs it
+run "su computah -c 'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 60 python3 -m fkcore apply . --diff-first'"
 run "su computah -c 'cd $G && PYTHONPATH=$TK $AS timeout 320 python3 $TK/kickoff/wait_built.py nauvis -36,-41,24,24 300'" \
   || say "   the plant is not finished yet: the robots keep building it"
 
