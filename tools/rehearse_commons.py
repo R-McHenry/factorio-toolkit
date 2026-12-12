@@ -40,7 +40,7 @@ import join  # noqa: E402
 MAPGEN = os.path.join(ROOT, "kickoff", "commons", "map-gen-w3.json")
 BASE = os.path.join(ROOT, "out", "rehearsal-commons")
 #: inside the kit roboport's construction reach (8,8 +- 55), beside its logistic square
-ANN, BOB = (36, -24, 68, 8), (68, -24, 100, 8)
+ANN, BOB = (36, -24, 68, 8), (69, -24, 101, 8)
 REPORT = {}
 
 
@@ -84,6 +84,9 @@ def main(argv):
                                                                            "script-output")})
             fk(host_run, "read-terrain", "--surface", "nauvis", "--area=-128,-128,127,127")
             code, text, s = fk(host_run, "build", "--wait")
+            # fk build writes the layout and pastes nothing: fk apply is the diff, then the paste
+            acode, atext, s = fk(host_run, "apply")
+            note("the host's paste", exit=acode, last=atext.strip().splitlines()[-1:])
             plant = (-36, -41, 8, 10)
             t0, left = time.time(), ghosts(r, plant)
             while left and time.time() - t0 < 300:
@@ -144,11 +147,10 @@ def rehearse(r, gw, url, ann, bob, replica):
         fh.write('import Gears from "gears.fk"\n\ngears = Gears @(4, 4)\n')
     code, text, s = fk(ann, "build", "--wait")
     REPORT["build_text"] = text
-    try:
-        apply_txt = open(os.path.join(ann, "game", "out", "apply.txt"), encoding="utf-8").read()
-    except OSError:
-        apply_txt = "(no apply.txt)"
-    note("ann builds", exit=code, seconds=s, apply=apply_txt.splitlines()[1:3])
+    note("ann builds", exit=code, seconds=s, last=text.strip().splitlines()[-1:])
+    code, apply_txt, s = fk(ann, "apply")
+    REPORT["apply_text"] = apply_txt
+    note("ann pastes", exit=code, seconds=s, apply=apply_txt.splitlines()[-4:])
     t0, left = time.time(), ghosts(r, ANN)
     while left and time.time() - t0 < 240:
         time.sleep(5)

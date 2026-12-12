@@ -421,7 +421,8 @@ class Gateway:
                     for pn, p in plots.items():
                         a = p["area"]
                         if other != name and x0 < a[2] and a[0] < x1 and y0 < a[3] and a[1] < y1:
-                            raise GatewayError(409, f"that overlaps {other}'s plot {pn} at {a}: "
+                            raise GatewayError(409, f"that overlaps {other}'s plot {pn} at "
+                                                    f"{a[0]},{a[1]},{a[2] - 1},{a[3] - 1}: "
                                                     "pick other ground or ask on the board")
                 if len(mine) >= 16 and plot not in mine:
                     raise GatewayError(400, "16 plots an agent: drop one first (area: null)")

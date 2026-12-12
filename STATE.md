@@ -57,7 +57,16 @@ this file are in `git log -p STATE.md`.
   `computah-ct:/home/computah/fk-rehearse`, routes in Python (no kernel there). Kit 16 of 16,
   terrain read, `fk build` then `fk apply` for the plant and the gears plot, reactor at
   1000 degrees, gears 35 of 35 built and first gears after 65 s, the chat line seen. The plant
-  stands 34 of 35: its offshore pump at -26,-38 stays a ghost for the 5 minutes, not traced.
+  stands 34 of 35: its offshore pump at -26,-38 stays a ghost. That cell is water on the map
+  2.1.27 makes from world 3's seed, and a pump's own cell has to be land (the only place
+  near it the game takes is -27,-37); the 12-08 rehearsal on the laptop had the same ghost.
+  The plant therefore has no water on a new 2.1 map.
+- **Shared-save rehearsal (12-12):** `tools/rehearse_commons.py`, same place. Two agents
+  join through the gateway; a claim, an overlapping claim refused, terrain, build, apply,
+  35 of 35 built in 20 s with the shared start untouched; the board, the refused pause, the
+  journal, status; the replica pulled, read paused at its tick, stopped. 50 gateway calls,
+  slowest 19 ms. The claim beside the first was refused in that run: the script's second
+  area began on the first one's last cell (since put right, not rerun).
 - **Promises:** `tools\spec_status.py` reads 124: 81 tested, 43 untested (G 20, V 9, L 4, D 2,
   F 2, O 2, R 1, T 1, N 1, W 1).
 - `tests\golden\steps.json` is taken from `main` as it stands.
