@@ -97,7 +97,10 @@ this file are in `git log -p STATE.md`.
   Same failures as one process: the seven tests of the five modules below. The laptop's
   i9-12900H runs a module about 2.2x slower beside 11 others, so the run is bound by total
   work. `test_background`'s process check now gives the build's process 10 s to exit (it
-  failed under load).
+  failed under load). A job's timeout is at least 120 s: `test_picture` was timed while its
+  viewer was skipped (5.7 s) and killed at 27 s when the viewer started; the kill left
+  `out\viewer\start.lock` and a `starting` state, and the next picture waited 600 s. On main
+  since 5.5.3: `picture` takes over a lock whose starting viewer process is gone.
 - **Where the suite's time goes:** most of it is real routing. `test_words` (13 tests, sized
   at about a second a redgreen build) makes 23 builds of about 5 s each on a quiet laptop.
   Redgreen's top level routed in about 2.0 s after the kernel fix (`3c37b2f`) and takes 4.4 s

@@ -171,6 +171,7 @@
   "tests.test_cover.ExistingPolesTest": 0.0,
   "tests.test_cover.RedgreenTest": 0.139,
   "tests.test_cover.UnitsTest": 0.0,
+  "tests.test_cover_stale.StaleRoboportTest": 0.0,
   "tests.test_cut_pairs.OpenOutPort": 0.0,
   "tests.test_cut_pairs.PieceOfAPair": 0.478,
   "tests.test_cut_pairs.RouteAgain": 0.0,
@@ -202,6 +203,11 @@
   "tests.test_examples_docs.HeadersTest": 0.002,
   "tests.test_examples_docs.LibraryTableTest": 0.0,
   "tests.test_examples_docs.TwoRoundsTest": 0.0,
+  "tests.test_exp11_friction.CutTest": 0.0,
+  "tests.test_exp11_friction.FarAreaTest": 0.0,
+  "tests.test_exp11_friction.GameLineTest": 0.0,
+  "tests.test_exp11_friction.OrderedOutTest": 0.0,
+  "tests.test_exp11_friction.SpeedLineTest": 0.0,
   "tests.test_explore.ArchiveTest": 0.0,
   "tests.test_explore.CellTest": 0.0,
   "tests.test_explore.FairTest": 0.0,
@@ -432,6 +438,7 @@
   "tests.test_layout.PlaceTest": 0.003,
   "tests.test_layout.PriceTest": 0.0,
   "tests.test_layout.StemTest": 0.0,
+  "tests.test_layout_ports.PortTileTest": 0.0,
   "tests.test_learn.MachineTest": 0.0,
   "tests.test_learn.OverlayTest": 0.0,
   "tests.test_learn.RowsTest": 0.0,
@@ -563,7 +570,8 @@
   "tests.test_patches.MissedPatchTest": 0.001,
   "tests.test_patches.PatchTest": 0.001,
   "tests.test_picture.Unavailable": 0.0,
-  "tests.test_picture.Viewer": 0.131,
+  "tests.test_picture.Viewer": 0.102,
+  "tests.test_picture_lock.DeadStartTest": 0.0,
   "tests.test_pipe_material.PipeTest": 0.0,
   "tests.test_placement.CornerHintTest": 0.0,
   "tests.test_placement.FlatFramesTest": 0.0,
@@ -976,7 +984,8 @@
   "tests.test_workers.StreamTest": 0.0,
   "tests.test_workers.WatchTest": 0.0
  },
- "count": 3645,
+ "count": 3654,
+ "full_differs": [],
  "full_factor": 1.0,
  "full_jobs": 18,
  "full_secs": 253.0,
@@ -1270,6 +1279,12 @@
    "secs": 1.573,
    "tests": 25
   },
+  "test_cover_stale": {
+   "load": 0.177,
+   "routes": false,
+   "secs": 0.243,
+   "tests": 2
+  },
   "test_cut_pairs": {
    "load": 1.47,
    "routes": false,
@@ -1335,6 +1350,12 @@
    "routes": false,
    "secs": 159.486,
    "tests": 8
+  },
+  "test_exp11_friction": {
+   "load": 0.412,
+   "routes": false,
+   "secs": 0.587,
+   "tests": 5
   },
   "test_explore": {
    "load": 0.405,
@@ -1726,6 +1747,12 @@
    "secs": 125.908,
    "tests": 23
   },
+  "test_layout_ports": {
+   "load": 0.022,
+   "routes": false,
+   "secs": 0.148,
+   "tests": 1
+  },
   "test_learn": {
    "load": 0.884,
    "routes": false,
@@ -1991,10 +2018,16 @@
    "tests": 14
   },
   "test_picture": {
-   "load": 1.07,
+   "load": 0.181,
    "routes": false,
-   "secs": 5.226,
+   "secs": 4.081,
    "tests": 9
+  },
+  "test_picture_lock": {
+   "load": 0.061,
+   "routes": false,
+   "secs": 0.119,
+   "tests": 1
   },
   "test_pipe_material": {
    "load": 1.402,
@@ -2761,6 +2794,13 @@
  },
  "one_process_secs": 3462.1,
  "parallel_slowdown": 1.0,
+ "retimed": {
+  "test_cover_stale": "2026-12-12 07:04",
+  "test_exp11_friction": "2026-12-12 07:04",
+  "test_layout_ports": "2026-12-12 07:04",
+  "test_picture": "2026-12-12 07:04",
+  "test_picture_lock": "2026-12-12 07:04"
+ },
  "smoke": [],
  "startup": 0.47,
  "tests": {
@@ -7587,6 +7627,20 @@
    "secs": 0.004,
    "status": "ok"
   },
+  "tests.test_cover_stale.StaleRoboportTest.test_a_committed_roboport_that_costs_one_more_is_said": {
+   "cls": "tests.test_cover_stale.StaleRoboportTest",
+   "module": "test_cover_stale",
+   "paths": [],
+   "secs": 0.062,
+   "status": "ok"
+  },
+  "tests.test_cover_stale.StaleRoboportTest.test_no_line_when_the_committed_cover_is_as_small": {
+   "cls": "tests.test_cover_stale.StaleRoboportTest",
+   "module": "test_cover_stale",
+   "paths": [],
+   "secs": 0.004,
+   "status": "ok"
+  },
   "tests.test_cut_pairs.OpenOutPort.test_a_belt_facing_past_the_edge_does_not": {
    "cls": "tests.test_cut_pairs.OpenOutPort",
    "module": "test_cut_pairs",
@@ -8369,6 +8423,41 @@
    "module": "test_examples_docs",
    "paths": [],
    "secs": 1.782,
+   "status": "ok"
+  },
+  "tests.test_exp11_friction.CutTest.test_cut_one_instance": {
+   "cls": "tests.test_exp11_friction.CutTest",
+   "module": "test_exp11_friction",
+   "paths": [],
+   "secs": 0.174,
+   "status": "ok"
+  },
+  "tests.test_exp11_friction.FarAreaTest.test_world_cells_get_a_hint": {
+   "cls": "tests.test_exp11_friction.FarAreaTest",
+   "module": "test_exp11_friction",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_exp11_friction.GameLineTest.test_not_cut_at_200": {
+   "cls": "tests.test_exp11_friction.GameLineTest",
+   "module": "test_exp11_friction",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_exp11_friction.OrderedOutTest.test_instances_most_first": {
+   "cls": "tests.test_exp11_friction.OrderedOutTest",
+   "module": "test_exp11_friction",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_exp11_friction.SpeedLineTest.test_speed_1_is_said": {
+   "cls": "tests.test_exp11_friction.SpeedLineTest",
+   "module": "test_exp11_friction",
+   "paths": [],
+   "secs": 0.0,
    "status": "ok"
   },
   "tests.test_explore.ArchiveTest.test_go_is_impartial_and_the_prior_follows_the_best": {
@@ -14020,6 +14109,13 @@
    "secs": 0.0,
    "status": "ok"
   },
+  "tests.test_layout_ports.PortTileTest.test_a_child_on_a_port_tile_is_said_and_moved_with_all": {
+   "cls": "tests.test_layout_ports.PortTileTest",
+   "module": "test_layout_ports",
+   "paths": [],
+   "secs": 0.127,
+   "status": "ok"
+  },
   "tests.test_learn.MachineTest.test_a_biochamber_burns_nutrients": {
    "cls": "tests.test_learn.MachineTest",
    "module": "test_learn",
@@ -17538,63 +17634,70 @@
    "cls": "tests.test_picture.Unavailable",
    "module": "test_picture",
    "paths": [],
-   "secs": 2.061,
+   "secs": 2.054,
    "status": "ok"
   },
   "tests.test_picture.Viewer.test_v1_a_picture_is_a_file_and_says_what_it_shows": {
    "cls": "tests.test_picture.Viewer",
    "module": "test_picture",
    "paths": [],
-   "secs": 0.099,
+   "secs": 0.118,
    "status": "ok"
   },
   "tests.test_picture.Viewer.test_v2_nothing_stays_in_the_viewer": {
    "cls": "tests.test_picture.Viewer",
    "module": "test_picture",
    "paths": [],
-   "secs": 0.13,
+   "secs": 0.135,
    "status": "ok"
   },
   "tests.test_picture.Viewer.test_v3_the_game_draws_the_attributes": {
    "cls": "tests.test_picture.Viewer",
    "module": "test_picture",
    "paths": [],
-   "secs": 0.194,
+   "secs": 0.215,
    "status": "ok"
   },
   "tests.test_picture.Viewer.test_v3_trees_rocks_and_nests_round_what_is_built": {
    "cls": "tests.test_picture.Viewer",
    "module": "test_picture",
    "paths": [],
-   "secs": 0.209,
+   "secs": 0.183,
    "status": "ok"
   },
   "tests.test_picture.Viewer.test_v4_nets_are_drawn_full_of_their_items": {
    "cls": "tests.test_picture.Viewer",
    "module": "test_picture",
    "paths": [],
-   "secs": 0.366,
+   "secs": 0.349,
    "status": "ok"
   },
   "tests.test_picture.Viewer.test_v4_no_time_passes": {
    "cls": "tests.test_picture.Viewer",
    "module": "test_picture",
    "paths": [],
-   "secs": 0.157,
+   "secs": 0.169,
    "status": "ok"
   },
   "tests.test_picture.Viewer.test_v5_box_and_zoom": {
    "cls": "tests.test_picture.Viewer",
    "module": "test_picture",
    "paths": [],
-   "secs": 0.197,
+   "secs": 0.198,
    "status": "ok"
   },
   "tests.test_picture.Viewer.test_v6_too_large_is_drawn_in_pieces_and_joined": {
    "cls": "tests.test_picture.Viewer",
    "module": "test_picture",
    "paths": [],
-   "secs": 0.611,
+   "secs": 0.376,
+   "status": "ok"
+  },
+  "tests.test_picture_lock.DeadStartTest.test_a_start_whose_process_is_gone_is_stale": {
+   "cls": "tests.test_picture_lock.DeadStartTest",
+   "module": "test_picture_lock",
+   "paths": [],
+   "secs": 0.058,
    "status": "ok"
   },
   "tests.test_pipe_material.PipeTest.test_a_material_by_name": {

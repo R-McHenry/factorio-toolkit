@@ -347,6 +347,35 @@ def _state(folder):
         return {}
 
 
+def _alive(pid):
+    """Whether process ``pid`` still runs."""
+    if not pid:
+        return False
+    if os.name == "nt":
+        import ctypes
+        k = ctypes.windll.kernel32
+        h = k.OpenProcess(0x1000, False, int(pid))        # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return False
+        code = ctypes.c_ulong()
+        ok = k.GetExitCodeProcess(h, ctypes.byref(code))
+        k.CloseHandle(h)
+        return bool(ok) and code.value == 259             # STILL_ACTIVE
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except OSError:
+        return False
+
+
+def _dead_start(folder):
+    """12-12: a start whose viewer process is gone (its starter was killed mid-start: a test job
+    at its timeout) left ``state.json`` at ``starting``; its lock is stale at once, not after 600
+    s, and nobody waits for it."""
+    s = _state(folder)
+    return s.get("state") == "starting" and not _alive(s.get("pid"))
+
+
 def _viewer():
     """None when a viewer running this code answers (started if need be), else why not."""
     st = _try({"op": "status"}, timeout=5)
@@ -365,7 +394,8 @@ def _viewer():
         os.close(fd)
         mine = True
     except FileExistsError:
-        mine = time.time() - os.path.getmtime(lock) > 600     # a stale lock is taken over
+        # a stale lock is taken over: an old one, or one whose start's viewer is gone
+        mine = time.time() - os.path.getmtime(lock) > 600 or _dead_start(folder)
         if mine:
             os.utime(lock)
     try:
@@ -390,6 +420,8 @@ def _viewer():
                 return None
             if s.get("state") == "unavailable":
                 return s.get("reason", "the viewer could not start")
+            if proc is None and _dead_start(folder):
+                return "the viewer another process was starting is gone (try again)"
             if proc is not None and proc.poll() is not None:
                 tail = open(os.path.join(folder, "server.log"), encoding="utf-8",
                             errors="replace").read()[-800:]

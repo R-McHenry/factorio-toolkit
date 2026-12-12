@@ -129,6 +129,10 @@ FLAKY = {"tests.test_route_cost.RouteLayout.test_redgreen_dear_belts":
 # class, or a class's tests, each chunk paying its classes' set-up).
 SPLIT = 20.0
 CHUNK = 15.0
+# a job's timeout is never under this (seconds): a table timed while a test was skipped (the
+# picture viewer unavailable, 12-12: 5.7 s timed, about 60 s when it starts) cannot say what the
+# test costs when it runs, and a job killed mid-start leaves its viewer's lock behind
+MIN_TIMEOUT = 120.0
 # the child writes what it has so far at most this often (seconds), and after every module
 FLUSH_EVERY = 2.0
 # smoke: the cheapest test of a module joins only if it costs at most this (set-up included)
@@ -888,7 +892,8 @@ def module_jobs(table, mods, slack=3.0):
         parts = chunks(table, m)
         if not parts:
             e = module_secs(table, m)
-            jobs.append(Job(m, ["--modules", m], timeout=slack * e + 10, est=e))
+            jobs.append(Job(m, ["--modules", m], timeout=max(slack * e + 10, MIN_TIMEOUT),
+                            est=e))
             continue
         costs = chunk_costs(table, m, parts)
         for i, ids in enumerate(parts, 1):
@@ -898,7 +903,8 @@ def module_jobs(table, mods, slack=3.0):
             else:                     # the last chunk: the module less the other chunks' tests,
                 other = [t for p in parts[:-1] for t in p]       # so a new test still runs
                 args = ["--modules", m, "--skip", *other]
-            jobs.append(Job(f"{m}[{i}/{len(parts)}]", args, timeout=slack * e + 10, est=e))
+            jobs.append(Job(f"{m}[{i}/{len(parts)}]", args,
+                            timeout=max(slack * e + 10, MIN_TIMEOUT), est=e))
             jobs[-1].quiet = m in QUIET
     jobs.sort(key=lambda j: -j.est)
     quiet = [j for j in jobs if j.quiet]
