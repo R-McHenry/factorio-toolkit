@@ -134,9 +134,11 @@ class FailedSeedIsSaid(test_words.Case):
 
     def build(self, d, runner=scriptmod.run_fkb):
         """Built to its written layout: the committed .fkp holds what stood (the route step
-        pins it on the next build)."""
+        pins it on the next build). Every build runs its steps again (``resume=False``): a
+        build that resumes repeats the last one's report and tries nothing again (SPEC B17)."""
         code, _ctx = runner(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
-                            echo=lambda _line: None, to="write_layout", game=False)
+                            echo=lambda _line: None, to="write_layout", game=False,
+                            resume=False)
         self.assertEqual(code, 0)
         with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
             return fh.read()

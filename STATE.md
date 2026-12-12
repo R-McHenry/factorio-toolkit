@@ -172,7 +172,7 @@ Factorio 2.1.27, in the oracle. The table is in `corpus\BASELINE.md`.
   leg to it in either goal order, wherever the splitter is seeded. With the first build's
   carry hands off it routes. The legs a standing tree may start from (`lanesearch._route_net`
   with `seeded`) are where the fix lies, and every grown net takes that path. Notes:
-  `C:\Users\Admin\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_072544f7-a35a-4e3a-8b8f-de4016be236e\seed-routing-fault.md`.
+  `C:\Users\Admin\zybo\factorio-design\assessment-20261212\SEED-ROUTING-FAULT.md`.
 - **Docs:** `agent\docs`, `kickoff\` and `docs\AGENT-KIT.md` name no removed command and no
   `hands` line without `--allow`. The notes and release notes under `docs\` are as written at
   their time.
