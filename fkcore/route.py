@@ -2758,8 +2758,8 @@ def _judge(flat, lay, cat, mine, js):
         if "inserter" in e.name and e.owner.startswith("~"):
             seen.entities[k] = dataclasses.replace(e, attrs=dict(e.attrs))   # the copy's own
     _filter_loads(flat, seen, cat)
-    for (n, end, role), (node, extra, via) in sorted(lanesmod.foreign_connections(
-            seen, cat, flat, _ports(flat)).items()):
+    foreign = sorted(lanesmod.foreign_connections(seen, cat, flat, _ports(flat)).items())
+    for (n, end, role), (node, extra, via) in foreign:
         # where the item crosses onto a lane it is foreign on: upstream (nearest first) past the
         # carriers it is foreign on too, to the first whose own net carries it. The latest of
         # the routes at that crossing (that one, the ones it is foreign on, the end's net) is at
@@ -2786,7 +2786,14 @@ def _judge(flat, lay, cat, mine, js):
     # pair-join: a lane pair whose route took a one-item in-port's item on the pair's lane
     # alone (``NetJob.port_lanes``: its other net shares the belt from the port on) holds only
     # where the item comes in on that lane; the trace of the layout says whether it does. The
-    # net that feeds the port is at fault where it does not (laid again, asked that lane)
+    # net that feeds the port is at fault where it does not (laid again, asked that lane), and
+    # only where the item goes on from that lane to a connection it is foreign at: a pair that
+    # side-loads the port's belt onto its own lane takes the item from both lanes of it
+
+    def harms(k, lane, items):
+        own = (k.rsplit("/", 1)[0] + "/", lane)
+        return any(extra & items and (node == (k, lane) or own in via)
+                   for _key, (node, extra, via) in foreign)
     pl = [n for n in mine if getattr(js[n], "port_lanes", False)] + \
         [n for n in js if getattr(js[n], "port_lanes", False) and n not in mine]
     if pl:
@@ -2801,7 +2808,7 @@ def _judge(flat, lay, cat, mine, js):
                     back = (int(t[0]) - _DX[h], int(t[1]) - _DY[h])
                     k = lg.graph.at.get(back) or lg.graph.at.get((int(t[0]), int(t[1])))
                     wrong = set(have.get((k, other), ())) & set(part.items) if k else set()
-                    if not wrong:
+                    if not wrong or not harms(k, other, wrong):
                         continue
                     blame = feeders.get(id(j), name if name in mine else None)
                     if blame is None or blame in out:

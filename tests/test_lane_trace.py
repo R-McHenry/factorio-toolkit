@@ -191,5 +191,62 @@ class OpenPorts(unittest.TestCase):
         self.assertEqual(on, {"iron-plate"})
 
 
+#: bay-yelbay's shape, small: two one-item ports of a column feed a lane pair, each from a
+#: rated port of the design, so each feed arrives on both lanes of its belt.
+TWO_FEEDS = """
+module Cell size 3x3 {
+  port i : in iron-plate | copper-plate @(0, 2, s)
+  port o : out iron-plate | copper-plate @(0, 0, n)
+  stack i -> o
+  box = Chest<provider> @(2, 1)
+  net a items iron-plate: i -> box, o
+  net c items copper-plate: i -> box, o
+  lanes a | c
+}
+module Col size 8x10 {
+  port a_in : in iron-plate @(1, 9, s)
+  port c_in : in copper-plate @(3, 9, s)
+  cells = Stack<cell=Cell, n=2> @(1, 3)
+  net a items iron-plate:   a_in -> cells.i
+  net c items copper-plate: c_in -> cells.i
+  lanes a | c
+}
+module Bay size 24x20 {
+  port fe : in iron-plate @(23, 13, e) rate=2/s
+  port cu : in copper-plate @(23, 12, e) rate=2/s
+  col = Col @(2, 1)
+  net fe_ items iron-plate: fe -> col.a_in
+  net cu_ items copper-plate: cu -> col.c_in
+}
+bay = Bay @(2, 2)
+"""
+
+
+class TwoFeeds(unittest.TestCase):
+    def test_two_lane_feeds_into_a_pair_route_with_each_item_on_its_lane(self):
+        """SPEC J1: each feed comes off a rated port on both lanes; the pair's belt ends with
+        iron on one lane and copper on the other, and a feed the pair side-loads onto its own
+        lane may arrive on both lanes of its port's belt."""
+        flat = elaborate(*_parsed(TWO_FEEDS), CAT, "t")
+        lay = centres.enter(expand.expand_factory(flat, CAT)[0], CAT)
+        r = route.route_layout(flat, lay, CAT)
+        self.assertEqual(r.failed, {})
+        self.assertEqual(_mix(flat, r.layout), {})
+
+    def test_bay_yelbay_routes_complete_at_round_1(self):
+        """The corpus entry with no room for a stub beside its processing-unit ports: the feed
+        arrives on both lanes of the port's belt, which the chain's pair side-loads onto its
+        own lane, so nothing is refused and nothing leaks."""
+        import os
+        import sys
+        import tempfile
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), "tools"))
+        import corpus
+        e = next(iter(corpus.entries(which="bay-yelbay")))
+        with tempfile.TemporaryDirectory() as tmp:
+            rows = corpus.run_rounds(e, CAT, corpus.load_rounds(), 1, False, None, tmp)
+        self.assertTrue(rows[0]["met"], rows[0]["verdict"])
+
+
 if __name__ == "__main__":
     unittest.main()

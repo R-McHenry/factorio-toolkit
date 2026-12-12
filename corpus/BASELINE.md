@@ -5,7 +5,7 @@
 `lanes.traced` seeds an in-port that has a stated rate (`rate=` on the port line) with its
 items; before, nothing downstream of the design's own inputs carried items in the trace, so
 neither the judge's leak check (J1) nor the router's own lane check saw a mix there. `judge
-all`: the 32 stored layouts are still complete. `route all`, rounds 1 to 5: 29 of 32 complete
+all`: the 32 stored layouts are still complete. `route all`, rounds 1 to 5: 30 of 32 complete
 at some round.
 
 - `bay-purbay`: complete at round 3 (was no round). Before, its south chain's furnace feed
@@ -13,13 +13,15 @@ at some round.
   oracle while the judge read the outer consumers as met. Fresh layouts in the oracle now:
   round 3 `out_a` and `out_b` 1.66 of 1.7855/s (the judge reads complete: a gap of 7%),
   rounds 4 and 5 met.
-- `bay-yelbay`: no round (was round 1). `bay_yelbay/h_processing_unit_` is not routed: the
-  chains' `lds | pu` pair asks each feed on one lane, and the router finds no route that
-  squeezes the two-lane supply onto it beside the port. The round-1 layout laid before the
-  change carried low density structures on both lanes of that belt and processing units
-  side-loaded onto one of them (55 connections with a foreign item under the new trace); the
-  oracle admits it because the rated supplies are metered at their asks, so the mixed lane
-  never fills.
+- `bay-yelbay`: complete at round 1 and met in the oracle, with low density structures on the
+  left lane and processing units on the right of the chains' `lds | pu` belt. The round-1
+  layout laid before the trace change carried low density structures on both lanes of that
+  belt and processing units side-loaded onto one of them (55 connections with a foreign item
+  under the new trace); the oracle admitted it because the rated supplies are metered at
+  their asks, so the mixed lane never fills. The processing-unit feed arrives on both lanes
+  of its port's belt, with no room for a stub beside the port; the pair side-loads that belt
+  onto its own lane, and the router's port-lane check blames a feed only where its item goes
+  on to a connection it is foreign at.
 - `hourglass-32to16`, `hourglass-32to32`: no round, as before (64/s asked of one trunk; a
   turbo belt carries 60/s).
 
