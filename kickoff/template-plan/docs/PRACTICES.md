@@ -122,6 +122,26 @@ every 10 minutes (`fk capital`, `docs\FACTS.md` "The planner"), and first-hour p
   minute from robot-fed makers, and 77 to 477 ghosts, nearly all belts, waited with 3 to 10 of 50
   construction robots busy at 0:50 to 1:02 and 1:21 to 1:29; its last 5 labs stood as ghosts on a
   switched maker. Red ran at 6 a minute from 0:12 to 0:44 while the build took the plates.
+- **Small poles from trees:** 118 trees cleared at 0:15 by construction robots that stood idle gave
+  608 wood by 0:20; the scaled pieces were laid with small poles (80), the grid kept 78 medium, and
+  `electric-energy-distribution-1` left the queue: automation-2 at 0:33 instead of 0:52, engine at
+  0:41 instead of 0:54. Cable was then the limit on poles (66 made by 0:30).
+- **Coal by robot to a growing column:** the iron's coal requester asked 2 coal a second over about
+  90 tiles; all 50 logistic robots were busy from 0:33 to 0:41, the requester held 0 at 0:36, and by
+  0:44 19 furnaces had no fuel while 14 drills waited: iron 317 to 177 a minute. A coal belt laid
+  then, while iron was 60 a minute, routed 257 belts for 135 tiles around what stood and cost more
+  than it brought; a head laid out for robot coal left no way in for a belt. With a coal line of 4
+  electric drills laid with the columns, iron held 370 to 384 and coal 165.
+- **The gear trap:** two gear makers stood ahead of the belt maker on the first plate belt, and
+  either could eat all 60 plates a minute. Opening a gear chest for the robots while belts were still
+  owed stopped belt making for 20 minutes; opening it only once no belts were owed gave iron 285 at
+  0:35 and copper 128 to 150 after.
+- **Copper behind iron:** copper cells gated behind the iron's second phase left copper at 0 from
+  0:36 to 0:43, and the labs, the red pair and the green pair never came; burner copper at 45 a
+  minute held circuits to 0 to 2 a minute from 0:10 to 0:19.
+- **Research behind build gates:** with green gated behind the iron's phase, logistic science was
+  done at about 0:28 and research stood idle at 0:30 until green came at 0:43. Later plans ran the
+  research queue as a trigger of its own (repeating), not behind stage gates.
 - **Blue on a planned base:** oil-gathering 1:38, refinery 1:42, plastic 2:26, advanced circuits
   2:58, first chemical packs 3:36 at 2 to 4 a minute. The kit's pipes were gone by about 2:07 (an
   engine takes 2) and held the refinery; the sulfur plant's water waited on pipe-to-ground.

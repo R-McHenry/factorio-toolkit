@@ -37,6 +37,13 @@ of its modules are in `docs\examples\` as designs that build.
   build-out delayed the research it was meant to speed. A blue unit here is 3 blue-pack and 3
   engine assembler 2s, 3 advanced-circuit assembler 1s, a plastic and a sulfur plant and 3 steel
   furnaces: about 10 blue packs a minute.
+- Off the path, by cost: research-speed 1 and 2 are 300 red and 300 green packs (about 2,300 iron)
+  and 9,000 lab-seconds, and save about as much lab time as they cost; the circuit network fed an
+  automatic mall that did not earn its place before robotics; `electric-energy-distribution-1` is
+  120 red and green and 3,600 lab-seconds for medium poles, where small poles from trees cost none
+  (section 6, Poles).
+- An earlier estimate on a base at 15 to 20 packs a minute put 50 frames at about 3:15 to 3:25, and
+  at about 2:30 to 2:40 at 30 a minute: science throughput is the long pole.
 
 ## 2. Yardsticks
 
@@ -74,7 +81,10 @@ robots).
   will be until space science, so everything that grows is belt-fed. The robot-fed opening makers
   retire once belt-fed makers run.
 - **One maker per steady product.** A maker that switches recipes is for one-offs (pumpjacks,
-  refinery, chemical plants), and its schedule is a debt to pay down.
+  refinery, chemical plants), and its schedule is a debt to pay down: a product wanted steadily
+  holds it, and everything queued behind waits. A product of one ingredient off a lane already
+  there (pipes or gears from iron plates, furnaces from stone) is the cheapest maker of all: an
+  assembler, one hand off the lane, one hand into a capped provider.
 - **Plate consumers stand between the ore patches,** inside the roboport areas that cover the mines,
   fed by belt from the column heads. A base whose makers stood by the kit, with robots carrying the
   plates from the mines, was held by those robots.
@@ -94,6 +104,9 @@ robots).
   Its ore lane carries 6 of 7.5 a second; its plates ride one lane at 5.3 of 7.5.
 - Single-sided columns cap at about 300 plates a minute each; drills on both sides of one in-belt is
   the next size up.
+- The home iron patch, read drill by drill under three single-sided columns, has about 10 to 11
+  drills on full ore a column: about 900 plates a minute for the three. The ramp's 1,260 by 0:55
+  (section 6) is past that: mirrored columns, or a second patch, are in the ramp from the start.
 
 ## 5. The stages
 
@@ -140,6 +153,12 @@ Each stage is a set of modules and the pieces that paste them, played to its end
   copper 233 to 238 from 0:27, coal 165.
 - From 0:28 nothing used the plates (the drill makers' caps met, robots idle) while red ran at 6 a
   minute on one boot maker, so research trailed.
+- A paper model of this stage, every electric drill laid the minute it is made (a few drill-into-
+  furnace cells, then columns, with stone, coal and copper drills as each runs short), gave iron 135,
+  318, 698 and 998 a minute at 0:15, 0:20, 0:25 and 0:30, against 60, 60, 72 and 216 read in the
+  base it modelled (the model read a little under that base). Without the coal line it stopped at
+  405 and 453; red at its full 24 a minute ahead of the drills cost nothing (622 and 998); copper at
+  20% of iron gave more iron but starved science later, and 35% held.
 
 ### Stage 3: the plate buses and science (0:22 to 0:40)
 
@@ -159,7 +178,9 @@ Each stage is a set of modules and the pieces that paste them, played to its end
   belts (about 80 a minute, stock cap about 200), 280 inserters (30 a minute), 84 undergrounds, 73
   assemblers, 68 poles, 52 furnaces, 34 drills and 26 labs, each on its own maker; circuits for
   all of it and for green, about 90 to 120 a minute (two circuit cells of 2 circuit and 6 cable
-  makers, about 180 copper a minute), are the binding line. Plays of this base read robots idle
+  makers, about 180 copper a minute), are the binding line. Sized by family, the belt-fed mall is
+  about 8 makers at 0:15, 16 at 0:30 and 22 at 0:45, about 811 iron to build, and it was bound by
+  iron and copper, never by makers. Plays of this base read robots idle
   while ghosts waited on undergrounds, inserters and poles with circuits at 15 to 40 a minute: the
   mall's rate set how fast the base grew.
 - **More science and steel:** labs 11 at 0:40, 19 at 0:50, 20 at 0:55, all on a belt that can carry
@@ -193,7 +214,15 @@ The rows to 0:30 are this plan's; from 0:40 they are section 1's 1:24 row (20 la
 
 - Coal: 1.35 a minute a furnace; 60 furnaces at 0:45 is about 80 coal a minute, 3 coal drills, one
   lane.
-- Power: about 40 drills at 0:45 draw 3.6 MW of the plant's 10; the second exchanger by about 0:50.
+- Power: about 40 drills at 0:45 draw 3.6 MW of the plant's 10. At the ramp's size the base draws
+  about 16 MW (24 assembler 1s, 14 drills, 8 labs and 180 hands drew about 8.5 MW): a second
+  exchanger and 2 turbines by about 0:45 and a third by about 1:05, kit items placed. The reactor's
+  100 cells last about 5.5 hours at that draw.
+- Poles: the tick-0 grid takes about 78 to 88 of the kit's 93 medium poles, and the ramp's cells and
+  science need about 40 more. Medium poles need `electric-energy-distribution-1` and steel; small
+  poles need wood, and trees are the only wood.
+- Stone: the kit's 200 stone is 40 furnaces; the ramp's columns, steel and refinery bricks need about
+  60 and more, so a stone drill stands before the kit's stone is gone.
 - Robots: 50 construction robots for about 1,500 entities by 1:00. Idle robots with ghosts standing
   mean a short item.
 
