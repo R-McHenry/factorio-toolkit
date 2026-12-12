@@ -51,8 +51,8 @@ Five things to know when reading it:
 - The spec does not cover placement, so the prototype's placers (`fkcore\layout.py`,
   `fkcore\territory.py`, `fkcore\placer.py`, and `place.rs` and `territory.rs` in the kernel)
   have no place in this project.
-- The prototype's steps read terrain on their own (`fkcore\terrain.py` is imported by sixteen
-  modules). In the design the toolkit hands the ground over as data and the build script decides
+- The prototype's steps read terrain on their own (`fkcore\terrain.py` is imported by the
+  router, the covers and the build steps). In the design the toolkit hands the ground over as data and the build script decides
   what it means (part 20).
 
 ## Reading old code through Sonnet
