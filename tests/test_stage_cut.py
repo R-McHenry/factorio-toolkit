@@ -14,7 +14,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from fkcore import fkp, stage  # noqa: E402
-from fkcore import script as scriptmod  # noqa: E402
+from fkcore import build as fb, buildrun  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from tests import plot_box
 
@@ -45,15 +45,20 @@ def routed(src, plot, files=("cells.fk",)):
             shutil.copy(os.path.join(TEMPLATE, f), d)
         for name, text in (("t.fk", src),
                            ("nauvis.surface", f"surface nauvis\nterrain none\n"
-                                              f"place t = t origin 0,0 rot 0 box {plot_box(plot)}\n"),
-                           ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                                "read_surface nauvis\nread_terrain none\n"
-                                                "elaborate\nplace\n"
-                                                "route --only stale --ug yellow\n")):
+                                              f"place t = t origin 0,0 rot 0 box {plot_box(plot)}\n")):
             with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
-        assert code == 0, ctx.log
+
+        def script(game):
+            b = fb.read_surface(game, "nauvis", cat=CAT,
+                                unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+            b = fb.read_terrain(b, "none")
+            b = fb.elaborate(b, sized=False)
+            b = fb.place(b)
+            return fb.route(b, only="stale", ug="yellow")
+        got = buildrun.call(script, d, echo=lambda _l: None, resume=False)
+        assert got.code == 0, got.log
+        ctx = got.value
         return ctx.layouts["t"], ctx.flats["t"]
     finally:
         shutil.rmtree(d, True)

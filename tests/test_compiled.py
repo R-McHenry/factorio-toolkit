@@ -15,11 +15,35 @@ import tempfile
 import unittest
 
 from fkcore import compiled, design, expand, fkp, steps
-from fkcore import script as scriptmod
+from fkcore import build as B
+from fkcore import buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
 CAT = Catalog.load()
+#: the build's route step: every net that still fits kept, the rest routed
+STALE = dict(only="stale", ug="yellow")
+
+
+def steps_(route=None, compile=None):
+    """The build: read, place, route (``route``: its options) or compile ``compile`` (the build
+    ends with the compile: nothing laid), the checks, the layout written."""
+    def build(game):
+        d = B.read_surface(game, "nauvis", cat=CAT,
+                           unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+        d = B.read_terrain(d, "none")
+        d = B.elaborate(d, sized=False)
+        d = B.place(d)
+        if compile:
+            return B.route_compile(d, compile)
+        d = B.route(d, **(route or STALE))
+        d = B.checks(d)
+        return B.write_layout(d)
+    return build
+
+
+def run_build(game, route=None, compile=None):
+    return buildrun.call(steps_(route, compile), game, echo=lambda _l: None, resume=False)
 
 WORLD = """module Gears box (0,0) (15,7) {
   port fe_in : in iron-plate @(0, 1, w)
@@ -45,10 +69,6 @@ class CompiledTest(unittest.TestCase):
         self.write("t.fk", WORLD)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
                                      "place t = t origin 0,0 rot 0 box 0,0 59,49\n")
-        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "place\nroute --only stale --ug yellow\n"
-                                       "report_checks\nwrite_layout\n")
         self.out = os.path.join(self.dir, "out")
         self.store = os.path.join(self.out, "compiled", "Gears")
 
@@ -60,10 +80,9 @@ class CompiledTest(unittest.TestCase):
         with open(os.path.join(self.dir, name), encoding="utf-8") as fh:
             return fh.read()
 
-    def build(self, extra=None):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, extra=extra, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+    def build(self, route=None):
+        got = run_build(self.dir, route)
+        self.assertEqual(got.code, 0, got.log)
         return self.read("out/route.txt"), self.read("out/report_checks.txt")
 
     def entries(self):
@@ -122,7 +141,7 @@ class CompiledTest(unittest.TestCase):
         # line names the parts that changed, not the ones that did not
         self.write("t.fk", WORLD.replace("gb = Assembler<recipe=iron-gear-wheel> @(10, 4)",
                                          "gb = Assembler<recipe=iron-gear-wheel> @(11, 4)"))
-        second, _ = self.build(["route --only stale --again a/fe,a/g --ug yellow"])
+        second, _ = self.build(dict(STALE, again=["a/fe", "a/g"]))
         line = next(ln for ln in second.splitlines() if "differs in" in ln)
         self.assertIn(f"compiled  a: not in the store; Gears's last entry ({key[:8]}) differs in",
                       line)
@@ -182,7 +201,7 @@ class CompiledTest(unittest.TestCase):
         design.write_net(self.out, "t", "a/g", "held", kept)
         # the module's other net is laid again (fk route a/fe): its unit keys with the file's
         # carriers standing, a new key, and the file's route stands as edited
-        text, _checks = self.build(["route --only stale --again a/fe --ug yellow"])
+        text, _checks = self.build(dict(STALE, again=["a/fe"]))
         self.assertIn("held a/g: ", text)
         self.assertNotIn("laid from the store", text)
         self.assertIn("compiled  stored a (out/compiled)", text)
@@ -202,23 +221,20 @@ class CompiledTest(unittest.TestCase):
         self.assertIn("held      a/g: its route does not connect: the router completed it", text)
         self.assertEqual(design.read_net(net_file)["status"], "held")
         # the same edit again: the entry is found and laid, nothing stored
-        again, _checks = self.build(["route --only stale --again a/fe --ug yellow"])
+        again, _checks = self.build(dict(STALE, again=["a/fe"]))
         self.assertIn(f"compiled  a: 1 nets laid from the store (Gears {key2})", again)
         self.assertEqual(len(self.entries()), 2)
         # the hold lifted: a/fe keys as the first build did, and the first entry is laid
         design.set_status(self.out, "t", "a/g", "routed", "")
-        back, _checks = self.build(["route --only stale --again a/fe,a/g --ug yellow"])
+        back, _checks = self.build(dict(STALE, again=["a/fe", "a/g"]))
         self.assertIn(f"compiled  a: 2 nets laid from the store (Gears {key1})", back)
 
     def test_fk_compile_then_the_first_world_build_routes_no_inside(self):
         from fkcore.__main__ import main
-        code, _b = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                                     echo=lambda _l: None, extra=["route --compile Gears"],
-                                     resume=False)
-        self.assertEqual(code, 0)
+        self.assertEqual(run_build(self.dir, compile="Gears").code, 0)
         # the build ends with the step that compiles: nothing is laid, no layout written
-        self.assertIn("not run: the build ended at line", self.read("out/write_layout.txt"))
-        text = self.read("out/route.txt")
+        self.assertFalse(os.path.exists(os.path.join(self.out, "write_layout.txt")))
+        text = self.read("out/route_compile.txt")
         self.assertIn("t: compile a: 2 nets routed and stored (Gears ", text)
         self.assertIn("t: compile b: the same inside as a", text)
         self.assertFalse(os.path.exists(os.path.join(self.dir, "t.fkp")))   # nothing written
@@ -229,9 +245,8 @@ class CompiledTest(unittest.TestCase):
         self.assertIn("6 nets: 6 connected", checks)
         self.assertEqual(len(self.entries()), 1)
         _again, _ = self.build()
-        scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                          echo=lambda _l: None, extra=["route --compile Gears"], resume=False)
-        self.assertIn("t: compile a: already compiled (Gears ", self.read("out/route.txt"))
+        run_build(self.dir, compile="Gears")
+        self.assertIn("t: compile a: already compiled (Gears ", self.read("out/route_compile.txt"))
         # fk status: the store beside the nets
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -245,17 +260,13 @@ class CompiledTest(unittest.TestCase):
         game, ws = os.path.join(self.dir, "game"), os.path.join(self.dir, "lab", "gears")
         for d in (game, ws):
             os.makedirs(d)
-            for f in ("nauvis.surface", "nauvis.build.fkb"):
-                shutil.copy(os.path.join(self.dir, f), d)
+            shutil.copy(os.path.join(self.dir, "nauvis.surface"), d)
         with open(os.path.join(ws, "t.fk"), "w", encoding="utf-8") as fh:
             fh.write(WORLD.replace("b = Gears @(6, 20)", "b = Gears @(30, 30)"))
-        code, _ctx = scriptmod.run_fkb(os.path.join(ws, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0)
+        self.assertEqual(run_build(ws).code, 0)
         self.assertTrue(os.path.isdir(os.path.join(ws, "out", "compiled", "Gears")))
         shutil.copy(os.path.join(self.dir, "t.fk"), game)
-        code, _ctx = scriptmod.run_fkb(os.path.join(game, "nauvis.build.fkb"), cat=CAT,
-                              echo=lambda _l: None, extra=["route --only stale --reuse-lab --ug yellow"], resume=False)
-        self.assertEqual(code, 0)
+        self.assertEqual(run_build(game, dict(STALE, reuse_lab=True)).code, 0)
         with open(os.path.join(game, "out", "route.txt"), encoding="utf-8") as fh:
             text = fh.read()
         self.assertIn("t: 6 routed, 0 kept (0 pinned from the committed .fkp, 4 laid from the "
@@ -267,8 +278,8 @@ class CompiledTest(unittest.TestCase):
         # 2026-11-01, Sea Block: a module compiled on the lab (every research) kept long-handed
         # inserters the run's force had not researched, and robots waited on 5 ghosts. 3.9.5: the
         # hand is pinned, so the links are counted in fast hands both times and the key holds
-        # (with `--hand any` the count follows what the stock can build, and the key moves)
-        pinned = ["route --only stale --hand fast-inserter --ug yellow"]
+        # (with `hand="any"` the count follows what the stock can build, and the key moves)
+        pinned = dict(STALE, hand="fast-inserter")
         self.build(pinned)
         with open(os.path.join(self.dir, "out", "avail.json"), "w", encoding="utf-8") as fh:
             json.dump({"tick": 1, "force": "player", "surface": "nauvis", "networks": 1,
@@ -283,9 +294,8 @@ class CompiledTest(unittest.TestCase):
         self.assertNotIn("laid from the store", route_txt)
 
     def test_compiled_no_turns_it_off(self):
-        self.build(["route --only stale --compiled no --ug yellow"])
-        self.assertFalse(os.path.isdir(os.path.join(self.dir, "out", "compiled")))
-        self.build(["route --only stale --store none --ug yellow"])
+        # (--compiled no and --store none were both store=False)
+        self.build(dict(STALE, store=False))
         self.assertFalse(os.path.isdir(os.path.join(self.dir, "out", "compiled")))
 
     def test_an_old_store_is_said_once_and_not_read(self):

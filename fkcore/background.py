@@ -32,7 +32,7 @@ import subprocess
 import sys
 import time
 
-from . import route, script
+from . import buildrun, route
 
 __all__ = ["Watch", "start", "wait", "request_stop", "state", "status_lines", "running", "alive",
            "stopped_fresh",
@@ -174,23 +174,24 @@ class Watch:
     def stop_asked(self):
         return os.path.exists(_path(self.root, STOP))
 
-    def before(self, ln, label):
-        """A step is about to run (``Build.step``). Raises ``script.StopRequest`` when a stop was
+    def before(self, name, label):
+        """The step ``name`` is about to run. Raises ``buildrun.StopRequest`` when a stop was
         asked for."""
+        name = getattr(name, "cmd", name)
         if self.stop_asked():
-            raise script.StopRequest(f"before {ln.cmd}, step {label.strip()}")
-        self.st.update(step=ln.cmd, at=label.strip(), net=None, step_began=self._clock())
+            raise buildrun.StopRequest(f"before {name}, step {label.strip()}")
+        self.st.update(step=name, at=label.strip(), net=None, step_began=self._clock())
         _write_state(self.root, self.st)
 
-    def after(self, ln, label, summary, took):
+    def after(self, name, label, summary, took):
         """A step ended; ``summary`` is its line."""
         self.st["steps"] += 1
-        self._say(f"step {summary.strip()}" + (f"  [{took:.1f} s]" if took < script.SLOW_STEP
+        self._say(f"step {summary.strip()}" + (f"  [{took:.1f} s]" if took < buildrun.SLOW_STEP
                                                 and took >= 0.05 else ""))
 
     def echo(self, line):
         """The build's echo: the line goes on; a line of the router reaching a net is a progress
-        line too, and a stop asked for is taken there (``script.StopRequest``)."""
+        line too, and a stop asked for is taken there (``buildrun.StopRequest``)."""
         self._echo(line)
         m = _NET.match(line)
         if m is None:
@@ -200,7 +201,7 @@ class Watch:
         self._say(f"net  {self.st['net']}")
         _write_state(self.root, self.st)
         if self.stop_asked():
-            raise script.StopRequest(f"between nets ({m.group(1)}: {m.group(2)})")
+            raise buildrun.StopRequest(f"between nets ({m.group(1)}: {m.group(2)})")
 
 
 # -- the commands ---------------------------------------------------------------------------------
@@ -214,7 +215,7 @@ def stopped_fresh(root):
     if not st or "--fresh" not in str(st.get("label", "")).split():
         return False
     if st.get("state") == "done":
-        return st.get("exit") == 3                       # script.STOPPED
+        return st.get("exit") == 3                       # buildrun.STOPPED
     return not (st.get("pid") and alive(st["pid"]))
 
 

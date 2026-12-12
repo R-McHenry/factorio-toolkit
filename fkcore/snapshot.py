@@ -12,7 +12,7 @@ Outside a build (``fk layout``, the tests), :func:`read` reads the disk each tim
 import contextlib
 import os
 
-__all__ = ["held", "read", "read_bytes", "changed", "add"]
+__all__ = ["held", "read", "read_bytes", "changed", "add", "added"]
 
 _HELD = None                    # {absolute path: bytes} while a build runs
 _DISK = {}                      # {absolute path: the bytes read from disk} of a file added to
@@ -61,6 +61,30 @@ def add(path, text) -> None:
     data = read_bytes(full)
     _DISK.setdefault(full, data)
     _HELD[full] = data + text.encode("utf-8")
+
+
+@contextlib.contextmanager
+def added(texts):
+    """Source a build script wrote (SPEC B12, ``build.add``): inside the ``with``, each
+    {path: text} is read with ``text`` at its end; after it, as it was. Needs a held source
+    (``held``)."""
+    if not texts:
+        yield
+        return
+    if _HELD is None:
+        raise RuntimeError("snapshot.added: no build holds the source")
+    was = {}
+    for path, text in texts.items():
+        full = os.path.abspath(path)
+        data = read_bytes(full)
+        was[full] = data
+        _DISK.setdefault(full, data)
+        _HELD[full] = data + text.encode("utf-8")
+    try:
+        yield
+    finally:
+        if _HELD is not None:
+            _HELD.update(was)
 
 
 def changed(snap) -> list:

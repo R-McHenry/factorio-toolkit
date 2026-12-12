@@ -568,7 +568,8 @@ class JudgedBusTest(unittest.TestCase):
         with open(os.path.join(EXAMPLES, "bus4.fk"), encoding="utf-8") as fh:
             b = Build(fh.read(), size="200x200")
         self.addCleanup(b.close)
-        flat, lay = b.ctx.flats["t"], b.ctx.layouts["t"]
+        d = b.ctx.value or b.ctx.load()
+        flat, lay = d.flats["t"], d.layouts["t"]
         j = steps.judge(flat, lay, CAT, steps.asks(flat, CAT))
         self.assertTrue(j.verdict.complete, [n for n in j.nets.values() if n.status != "complete"])
         self.assertEqual(j.nets["fe"].got, 2.0)

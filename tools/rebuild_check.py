@@ -11,7 +11,7 @@ on what the one before wrote, and compares the md5 of every file it watches afte
 
 ``ROOT`` is copied into a scratch folder first (the original is never built in or changed;
 ``--skip`` names folders or files the copy leaves out, ``sim`` for a big one), and ``SCRIPT``,
-a path inside it (``game/build.py``, ``game/nauvis.build.fkb``), is
+a path inside it (``game/build.py``, ``game/nauvis.build.py``), is
 built there with ``python -m fkcore build SCRIPT --no-resume`` from ROOT, the toolkit on
 ``PYTHONPATH`` (``--toolkit``, default this checkout). ``--watch``: the files compared, globs
 under ROOT (default every ``*.fkp`` the build writes for use: the committed ones beside the
@@ -23,7 +23,7 @@ is a report, not the verdict). ``--keep``: build in DIR and leave it.
 
 ``--template EXAMPLE``: the kickoff template game with a small smelting factory east of the kit
 (``tests/test_stage_cut``'s), built with ``agent/docs/examples/EXAMPLE`` (``build-power.py``,
-``build-stages.py``) or the template's own script (``nauvis.build.fkb``).
+``build-stages.py``) or the template's own script (``nauvis.build.py``).
 
 Exit status 0 when every build wrote the same files, 1 when any differ, 2 when a build fails.
 """
@@ -59,7 +59,7 @@ def template(folder, example, toolkit=TOOLKIT):
     """The template game with the small factory in ``folder``/game -> (root, script)."""
     game = os.path.join(folder, "game")
     shutil.copytree(os.path.join(toolkit, "kickoff", "template", "game"), game)
-    if example != "nauvis.build.fkb":
+    if example != "nauvis.build.py":
         shutil.copy(os.path.join(toolkit, "agent", "docs", "examples", example), game)
     with open(os.path.join(game, "world.fk"), "a", encoding="utf-8", newline="\n") as fh:
         fh.write(SMALL)

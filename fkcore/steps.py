@@ -27,9 +27,9 @@ The rules every function here keeps:
   ``StepError`` only for a misuse of the call (an option it does not have, a pole kind that is
   no pole), and whatever a broken invariant inside the toolkit raises.
 - **The report is data too.** ``result.lines`` is the step's report as the build has always
-  written it to ``out/<step>.txt``; nothing reads it back. ``fkcore.script.Build``'s methods
-  are the printers: they gather a step's inputs from the build so far, call it, keep
-  what it returned and write ``lines`` and ``checks``.
+  written it to ``out/<step>.txt``; nothing reads it back. The steps a build script calls
+  (``fkcore.build``) take the step data, call these, and return new step data with ``lines``
+  and ``checks``; the run context (``fkcore.buildrun``) writes them.
 
 The steps that need a game (``diff``, ``apply``) are not here (SPEC B2, B3).
 """
@@ -74,8 +74,7 @@ STEPS = ("read_surface", "read_terrain", "elaborate", "size", "asks", "report_ra
 
 class StepError(ValueError):
     """A step was called wrongly: an option it does not have, a value out of range. Never a
-    finding about the design (those are ``result.checks``). ``fkcore.fkb.FkbError`` is this
-    class."""
+    finding about the design (those are ``result.checks``)."""
 
 
 # -- the data ----------------------------------------------------------------------------------
@@ -171,7 +170,7 @@ class Force:
     build, not a file a step reads. ``hands`` and ``tier`` take ``hand`` and ``bulk_hand`` and
     ``route`` takes ``hand_size`` (``sizes``): the caller gives each from one ``Force``.
     A build with no ``Force`` given reads ``out/force.json``, else the hands are 1
-    (``script.Build.force_now``); a step's own option goes over it. Nothing reads
+    (``build.Draft.force_now``); a step's own option goes over it. Nothing reads
     ``belt_stack``."""
     hand: int = 1
     bulk_hand: int = 1
@@ -883,12 +882,12 @@ def check_hands(cat, mode, allow):
     minimize or maximize."""
     for name in allow:
         if not cat.has_entity(name) or cat.kind(name) != "inserter":
-            raise StepError(f"hands --allow {name}: not an inserter prototype")
+            raise StepError(f"hands(allow=[..., {name!r}]): not an inserter prototype")
         if connect.REACH.get(name, 1) != 1:
-            raise StepError(f"hands --allow {name}: not a short hand (a long-handed inserter "
+            raise StepError(f"hands(allow=[..., {name!r}]): not a short hand (a long-handed inserter "
                             "reaches 2 tiles, which is the router's geometry, not a hand's speed)")
     if mode not in ("minimize", "maximize") or not allow:
-        raise StepError("hands minimize|maximize [--allow inserter,fast-inserter] [--downgrade] "
+        raise StepError("hands(d, \"minimize\"|\"maximize\", allow=[\"inserter\", ...], downgrade=False) "
                         "[--hand N] [--bulk-hand N]")
 
 
@@ -898,8 +897,7 @@ def hands_allow_missing(mode):
     from . import hands as handsmod
     return StepError(f"hands {mode}: allow= is required: the inserter kinds this build may lay as "
                      f"short hands, from {', '.join(handsmod.HANDS)} (e.g. "
-                     f"allow=\"inserter,fast-inserter\" in a build script, --allow "
-                     f"inserter,fast-inserter in a .fkb or fk command)")
+                     f"hands(d, allow=[\"inserter\", \"fast-inserter\"]) in a build script)")
 
 
 def tier_allow_missing(mode):
@@ -907,9 +905,8 @@ def tier_allow_missing(mode):
     says its tier outright and needs none)."""
     from . import tiers
     return StepError(f"tier {mode}: allow= is required: the belt tiers this build may use, "
-                     f"from {', '.join(tiers.TIERS)} (e.g. allow=\"yellow,red\" in a build "
-                     f"script, --allow yellow,red in a .fkb or fk command; or tier yellow, "
-                     f"which needs none)")
+                     f"from {', '.join(tiers.TIERS)} (e.g. tier(d, allow=[\"yellow\", \"red\"]) "
+                     f"in a build script; or mode yellow, which needs none)")
 
 
 def check_tier(mode, allow):
@@ -922,8 +919,8 @@ def check_tier(mode, allow):
         allow = ["yellow"]
     unknown = sorted(set(allow) - set(tiers.TIERS))
     if unknown or not allow or mode not in ("minimize", "maximize", "yellow"):
-        raise StepError("tier minimize|maximize|yellow [--allow yellow,red,blue,turbo] "
-                        "[--red N] [--blue N] [--turbo N] [--downgrade]"
+        raise StepError("tier(d, \"minimize\"|\"maximize\"|\"yellow\", allow=[\"yellow\", \"red\", "
+                        "\"blue\", \"turbo\"], red=N, blue=N, turbo=N, downgrade=False)"
                         + (f": unknown tier {', '.join(unknown)}" if unknown else ""))
 
 
@@ -2255,10 +2252,10 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     are the nets inside it, ``unit/...``), judged as they stand in the whole layout (SPEC B9,
     the judge's half).
     ``failed``: {net: why} the route step could not route (``Routed.failed``). ``capped``: the
-    settings that cap the toolkit's effort in this build, as words for the report (``"route
-    --hand inserter"``); with any, a shortfall no stated bound proves is ``limited-by-setting``. A ``tier
-    --allow ...`` word counts only on a net one of whose lanes is full, a ``hands --allow ...``
-    one only where one of its hands is (``ALLOW_CAPS``).
+    settings that cap the toolkit's effort in this build: the build's own steps' as ``Cap``
+    values (``Cap("route", ("inserter",))``), and words for the report; with any, a shortfall
+    no stated bound proves is ``limited-by-setting``. A ``tier`` cap counts only on a net one
+    of whose lanes is full, a ``hands`` cap only where one of its hands is (``ALLOW_CAPS``).
     ``settings``: {net: words} what the designer's settings cap for that net (a setting turned
     off or fixed, ``accepted: NAME`` for one set to accept: ``settingwords.limits``); read as
     ``capped`` is, for that net only (SPEC P2, J3: 12-08, nothing climbs, so a shortfall behind
@@ -2296,7 +2293,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     **Classes** (SPEC J3, J4) of a net that is short: ``design-bound`` only on a stated bound,
     which is here: a consumer asked more than the net's drivers supply by their own figures, or
     a port whose lanes carry less than its figure even at the top belt tier (one they would carry
-    at a tier the ``tier --allow`` word of ``capped`` leaves out is limited by that setting,
+    at a tier the ``tier`` cap of ``capped`` leaves out is limited by that setting,
     5.0.28), or a fluid net with a pipe segment
     too long to move fluid without a pump ("needs a pump", SPEC N5). A net that does not
     connect is design-bound when the player's placement boxes a connection of it in and the player
@@ -2707,16 +2704,33 @@ def search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=No
 
 #: the words of a step's --allow list in ``judge``'s ``capped`` (5.0.26): each counts only on a
 #: net where a connector of its kind is full (``_caps_that_bind``)
-ALLOW_CAPS = {"tier --allow": "lane", "hands --allow": "hand"}
+ALLOW_CAPS = {"tier": "lane", "hands": "hand"}
+__all__ += ["Cap", "ALLOW_CAPS"]
+
+
+@dataclasses.dataclass(frozen=True)
+class Cap:
+    """A setting of the build's own steps that caps the toolkit's effort, as the judge's
+    ``capped`` takes it: ``step`` (``route``: the one hand it was given; ``hands``, ``tier``:
+    the kinds or tiers their ``allow`` list leaves in) and ``allow``. ``str``: how the verdict
+    names it (``tier(allow=['yellow'])``)."""
+    step: str
+    allow: tuple = ()
+
+    def __str__(self):
+        if self.step == "route":
+            return f"route(hand={self.allow[0]!r})"
+        return f"{self.step}(allow={list(self.allow)!r})"
 
 
 def _caps_that_bind(capped, net, lay, lg, runs, carried):
-    """The words of ``capped`` that cap ``net``: every word, but a ``tier --allow`` one only
-    where one of the net's lanes is full in a run of the judge (a faster belt was the setting's
-    to give), a ``hands --allow`` one only where one of its hands is (5.0.26: a cap the
-    designer chose that binds is limited by setting, not unresolved). ``carried``: {} the
-    first time, filled here with ``routed.lane_nets``. ``lay``: the router's layout."""
-    kinds = {w: k for w in capped for pre, k in ALLOW_CAPS.items() if w.startswith(pre)}
+    """The words of ``capped`` that cap ``net``: every word, but a ``tier`` cap only where one
+    of the net's lanes is full in a run of the judge (a faster belt was the setting's to give),
+    a ``hands`` cap only where one of its hands is (5.0.26: a cap the designer chose that binds
+    is limited by setting, not unresolved). ``carried``: {} the first time, filled here with
+    ``routed.lane_nets``. ``lay``: the router's layout."""
+    kinds = {w: ALLOW_CAPS[w.step] for w in capped
+             if isinstance(w, Cap) and w.step in ALLOW_CAPS}
     if not kinds:
         return tuple(capped)
     if not carried:
@@ -2749,20 +2763,19 @@ def _port_cap_at(res, lg, cat, at, tier):
 
 
 def _tier_allowed(words):
-    """(the ``tier --allow`` word of ``words``, the tiers it allows) or (None, every tier)."""
+    """(the ``tier`` cap of ``words``, the tiers it allows) or (None, every tier)."""
     from . import tiers as tiersmod
-    pre = "tier --allow "
     for w in words:
-        if w.startswith(pre):
-            return w, [t for t in tiersmod.TIERS if t in w[len(pre):].split(",")] or ["yellow"]
+        if isinstance(w, Cap) and w.step == "tier":
+            return w, [t for t in tiersmod.TIERS if t in w.allow] or ["yellow"]
     return None, list(tiersmod.TIERS)
 
 
 #: the codes of ``connect.connect``'s reach-mode findings (``balance.checks``)
 MODE_CODES = ("unreached", "unbalanced", "one-lane")
-#: capped words that cap hands or belt tiers: no reach mode turns on them
-_NOT_MODE_CAPS = ("route --hand", "hands --allow", "tier --allow", "far", "count",
-                  "accepted: far", "accepted: count")
+#: capped setting words no reach mode turns on (a ``Cap``, which caps hands or belt tiers,
+#: neither)
+_NOT_MODE_CAPS = ("far", "count", "accepted: far", "accepted: count")
 
 
 def _mode_findings(flat, found, nets):
@@ -2804,7 +2817,8 @@ def _mode_class(flat, name, found, capped, settings):
         elif getattr(net, "width", 1) == 1:
             words.append("width 1")
     words += [w for w in tuple(capped) + tuple(settings)
-              if not any(w == p or w.startswith(p + " ") for p in _NOT_MODE_CAPS)
+              if not isinstance(w, Cap)
+              and not any(w == p or w.startswith(p + " ") for p in _NOT_MODE_CAPS)
               and w not in words]
     if words:
         return "limited-by-setting", f"{why}; the settings cap it: {', '.join(words)}"
@@ -2815,7 +2829,7 @@ def _shortfall_class(tot, short, nodes, res, capped, what, lg=None, cat=None, al
     """(class, why) of a short net (SPEC J3): the stated bounds first, the settings after.
 
     A port is a stated bound by its lanes (their count, the port's pinned lane or pair) at the
-    top belt tier: one whose lanes would carry its figure at a tier the ``tier --allow`` word of
+    top belt tier: one whose lanes would carry its figure at a tier the ``tier`` cap of
     ``allow`` (the judge's settings, every word) leaves out is limited by that setting (5.0.28:
     it read design-bound at the tier its belt was laid with). ``lg``, ``cat``: the lane graph and
     catalog the tiers are read with; without them the port is read as laid."""
@@ -2853,11 +2867,12 @@ def _shortfall_class(tot, short, nodes, res, capped, what, lg=None, cat=None, al
     if by_tier:
         words = [word] + [c for c in capped if c != word]
         return "limited-by-setting", (f"{what}: {by_tier[0]}; the settings cap it: "
-                                      f"{', '.join(words)}")
+                                      f"{', '.join(map(str, words))}")
     if capped:
-        if all(c.startswith("accepted: ") for c in capped):
+        if all(isinstance(c, str) and c.startswith("accepted: ") for c in capped):
             return "limited-by-setting", f"{what}; {', '.join(capped)}"
-        return "limited-by-setting", f"{what}; the settings cap it: {', '.join(capped)}"
+        return "limited-by-setting", (f"{what}; the settings cap it: "
+                                      f"{', '.join(map(str, capped))}")
     return "unresolved", what
 
 
@@ -3240,7 +3255,8 @@ def cover_power(layouts, flats, cat, *, pole="medium-electric-pole", robust=None
     from . import robust as robustmod
     blocked = {} if blocked is None else blocked
     try:
-        kinds = powermod.parse_kinds(pole, cat, need=_need(layouts, {}, cat, "electric-pole"))
+        kinds = powermod.parse_kinds(pole, cat, need=_need(layouts, {}, cat, "electric-pole"),
+                                     flag="cover_power(pole=...)")
         spec = robustmod.parse(robust, seed, area)
     except ValueError as exc:
         raise StepError(str(exc)) from None
@@ -3268,8 +3284,8 @@ def cover_power(layouts, flats, cat, *, pole="medium-electric-pole", robust=None
             # the ``power grid X,Y`` pole, in this factory's frame
             at = (grid or {}).get("at")
             if not at or surface is None or factory not in surface.places:
-                raise StepError("cover power --seed without X,Y takes the `power grid X,Y` pole "
-                                "of a grid read (read-terrain --entities); give --seed X,Y")
+                raise StepError("cover_power(seed=True) takes the `power grid X,Y` pole of a "
+                                "grid read (read-terrain --entities); give seed=(x, y)")
             p = surface.places[factory]
             # the grid read gives the pole's game position: the cell under it (the game boundary)
             fspec = robustmod.Spec(spec.tier, spec.budget, powermod.point_to_frame(
@@ -3531,7 +3547,7 @@ def floorplan(surface, layouts, flats, cat, *, bridge_power=None, infra=None, gr
         try:
             kinds = powermod.parse_kinds(pole, cat, need=_need(out, previous or {}, cat,
                                                                "electric-pole"),
-                                         flag="--bridge-power")
+                                         flag="floorplan(bridge_power=...)")
         except ValueError as exc:
             raise StepError(str(exc)) from None
         pole = kinds[0]
@@ -3580,8 +3596,8 @@ def floorplan(surface, layouts, flats, cat, *, bridge_power=None, infra=None, gr
                                                                          "generation"))
             if mine and not powered:
                 checks.append(Check("NO_POWER", f"{sf.name} {name}",
-                                    "its grid reaches no generator (bridge it: floorplan "
-                                    "--bridge-power)"))
+                                    "its grid reaches no generator (bridge it: "
+                                    "floorplan(d, bridge_power=True))"))
     else:
         # 3.5 (P1, Rory 11-11: "look at that grid as the global power stat"): a plot whose poles
         # wire to a pole of the world grid is on it, whatever generator the design holds
@@ -3603,7 +3619,7 @@ def floorplan(surface, layouts, flats, cat, *, bridge_power=None, infra=None, gr
                 checks.append(Check("NO_POWER", f"{sf.name} {name}",
                                     f"its poles reach neither a generator nor {named} (cover "
                                     "power bridges to the grid's poles in reach of the plot; "
-                                    "else bridge it: floorplan --bridge-power)"))
+                                    "else bridge it: floorplan(d, bridge_power=True))"))
         if (grid.get("stats") or {}):
             slines, schecks = powermod.short(
                 {n: out[n] for n in sorted(s.plots) if n in out}, cat, grid, sf.name)

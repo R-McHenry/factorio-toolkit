@@ -14,7 +14,7 @@ import unittest
 from unittest import mock
 
 from fkcore import avail, lanes, route
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -36,9 +36,20 @@ def _row(name, stock, enabled):
 
 
 
-def _run_keeping_sizing(path, sizing, **kw):
-    """scriptmod.run_fkb(path) with ``sizing`` (a dict) given the last route's ``Routed.sizing``: the
-    build's own sizing (its ``RouteCtx``'s need and hand rate), gone on return (5.0)."""
+def _steps(game, hand="any"):
+    d = fb.read_surface(game, "nauvis", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "none")
+    d = fb.elaborate(d, sized=False)
+    d = fb.place(d)
+    d = fb.route(d, only="stale", hand=hand, ug="yellow")
+    return fb.write_layout(d)
+
+
+def _run_keeping_sizing(root, sizing, hand="any", **kw):
+    """The build (``_steps``) run on ``root`` with ``sizing`` (a dict) given the last route's
+    ``Routed.sizing``: the build's own sizing (its ``RouteCtx``'s need and hand rate), gone on
+    return (5.0)."""
     real = route.route_layout
 
     def spy(*a, **k):
@@ -47,7 +58,7 @@ def _run_keeping_sizing(path, sizing, **kw):
         sizing.update(r.sizing)
         return r
     with mock.patch.object(route, "route_layout", spy):
-        return scriptmod.run_fkb(path, resume=False, **kw)
+        return buildrun.call(_steps, root, hand, resume=False, **kw)
 
 
 def hands_asked(sizing, net, key, side, hand):
@@ -68,13 +79,10 @@ class TapsTest(unittest.TestCase):
         os.makedirs(os.path.join(self.dir, "out"))
         for name, text in (("t.fk", CABLE),
                            ("nauvis.surface", "surface nauvis\nterrain none\n"
-                                              "place t = t origin 0,0 rot 0 box 0,0 29,29\n"),
-                           ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                                "read_surface nauvis\nread_terrain none\n"
-                                                "elaborate\nplace\n"
-                                                "route --only stale --hand any --ug yellow\nwrite_layout\n")):
+                                              "place t = t origin 0,0 rot 0 box 0,0 29,29\n")):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
+        self.hand = "any"
 
     def route(self, fast):
         if fast is not None:
@@ -84,10 +92,9 @@ class TapsTest(unittest.TestCase):
                                         _row("fast-inserter", 50 if fast else 0, fast)],
                            "recipes": [], "research": {}}, fh)
         self.sizing = {}
-        code, ctx = _run_keeping_sizing(os.path.join(self.dir, "nauvis.build.fkb"), self.sizing,
-                                        cat=CAT, echo=lambda _l: None)
-        self.assertEqual(code, 0, ctx.log)
-        lay = ctx.layouts["t"]
+        got = _run_keeping_sizing(self.dir, self.sizing, self.hand, echo=lambda _l: None)
+        self.assertEqual(got.code, 0, got.log)
+        lay = got.value.layouts["t"]
         out = {}
         for e in lay.entities.values():
             if "inserter" in e.name and e.owner.startswith("~"):
@@ -123,12 +130,8 @@ class TapsTest(unittest.TestCase):
         self.assertGreaterEqual(n["h/k"], 4)
 
     def test_a_pinned_hand_is_sized_in_itself(self):
-        # `route --hand inserter`: nothing raises those later, so the count is in plain hands
-        path = os.path.join(self.dir, "nauvis.build.fkb")
-        with open(path, encoding="utf-8") as fh:
-            text = fh.read()
-        with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text.replace("--hand any", "--hand inserter"))
+        # `route(hand='inserter')`: nothing raises those later, so the count is in plain hands
+        self.hand = "inserter"
         self.route(fast=None)
         self.assertEqual(hands_asked(self.sizing, "h/k", "h/a1/m0", "out", "inserter"), 3)     # 2/s over 0.86/s
 

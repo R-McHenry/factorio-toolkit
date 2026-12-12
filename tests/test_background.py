@@ -13,8 +13,7 @@ import time
 import unittest
 from unittest import mock
 
-from fkcore import background, route, script
-from fkcore import script as scriptmod
+from fkcore import background, buildrun, route
 from fkcore.__main__ import main
 from fkcore.catalog import Catalog
 
@@ -33,7 +32,7 @@ def game(case, first=False):
     for name in os.listdir(root) if first else ():
         if name.endswith(".fkp"):
             os.remove(os.path.join(root, name))
-    return root, os.path.join(root, "nauvis.build.fkb")
+    return root, os.path.join(root, "nauvis.build.py")
 
 
 def read(root, name):
@@ -41,11 +40,13 @@ def read(root, name):
         return fh.read()
 
 
-def build(fkb, watch, **how):
+def build(path, watch, fresh=False):
+    """The game's script run under ``watch``. -> (exit code, the ``BuildRun``)."""
     with watch:
-        code, ctx = script.run_fkb(fkb, CAT, echo=watch.echo, watch=watch, game=False, **how)
-        watch.done(code)
-    return code, ctx
+        got = buildrun.run(path, argv=["--fresh"] if fresh else [], echo=watch.echo,
+                           watch=watch)
+        watch.done(got.code)
+    return got.code, got
 
 
 class StopAt(background.Watch):
@@ -60,9 +61,9 @@ class StopAt(background.Watch):
         with open(os.path.join(self.root, "out", background.STOP), "w") as fh:
             fh.write("now\n")
 
-    def after(self, ln, label, summary, took):
-        super().after(ln, label, summary, took)
-        if ln.cmd == self.step:
+    def after(self, name, label, summary, took):
+        super().after(name, label, summary, took)
+        if name == self.step:
             self.ask()
 
     def echo(self, line):
@@ -84,25 +85,25 @@ class ProgressTest(unittest.TestCase):
         lines = read(root, background.PROGRESS).splitlines()
         steps = [ln for ln in lines if " step [" in ln]
         nets = [ln for ln in lines if " net  " in ln]
-        self.assertEqual(len(steps), len(ctx.lines))        # the script's lines and the judge
+        self.assertEqual(len(steps), len(ctx.log))          # the script's steps and the judge
         named = {ln.rsplit("(", 1)[-1].rstrip(")") for ln in nets}
-        want = {n for flat in ctx.flats.values() for n in flat.nets}
+        want = {n for flat in ctx.load().flats.values() for n in flat.nets}
         self.assertEqual(want - named, set())                   # every net was said as reached
         self.assertTrue(lines[-1].endswith("done, exit 0"))
         st = background.state(root)
-        self.assertEqual((st["state"], st["exit"], st["steps"]), ("done", 0, len(ctx.lines)))
+        self.assertEqual((st["state"], st["exit"], st["steps"]), ("done", 0, len(ctx.log)))
         self.assertEqual(st["nets"], len(nets))
         # the same lines went to the build's echo (a background build's log)
         self.assertEqual(len([s for s in said if background._NET.match(s)]), len(nets))
 
     def test_status_says_the_build(self):
         root, fkb = game(self)
-        build(fkb, background.Watch(root, echo=lambda s: None, label="nauvis.build.fkb"))
-        self.assertIn("build nauvis.build.fkb: done, exit 0", background.status_lines(root)[0])
+        build(fkb, background.Watch(root, echo=lambda s: None, label="nauvis.build.py"))
+        self.assertIn("build nauvis.build.py: done, exit 0", background.status_lines(root)[0])
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(main(["status", root]), 0)
-        self.assertIn("build nauvis.build.fkb: done, exit 0", out.getvalue().splitlines()[0])
+        self.assertIn("build nauvis.build.py: done, exit 0", out.getvalue().splitlines()[0])
         self.assertIn("main: 12 nets", out.getvalue())           # and the nets, as before
 
 
@@ -111,29 +112,31 @@ class StopTest(unittest.TestCase):
 
     def test_a_stop_is_taken_before_the_next_step(self):
         root, fkb = game(self)
+        self.assertEqual(build(fkb, background.Watch(root, echo=lambda s: None))[0], 0)
         w = StopAt(root, step="place")
         code, ctx = build(fkb, w, fresh=True)
-        self.assertEqual(code, scriptmod.STOPPED)
-        self.assertIn("stopped on request at line 11 (route): before route", w.said[-2])
+        self.assertEqual(code, buildrun.STOPPED)
+        self.assertIn("stopped on request: before route", w.said[-2])
         self.assertTrue(w.said[-1].startswith("verdict: none (the build stopped at route"))
-        self.assertIn("] place ", ctx.log[-1])                  # place ran, route did not
-        self.assertIn("not run: the build stopped on request", read(root, "route.txt"))
+        self.assertIn("] place(", ctx.log[-1])                  # place ran, route did not
+        # the reports the build before left for the steps this one did not reach say so
+        self.assertIn("not run: the build stopped on request at route", read(root, "route.txt"))
         self.assertIn("not run: the build stopped on request", read(root, "write_layout.txt"))
         st = background.state(root)
-        self.assertEqual((st["state"], st["exit"]), ("done", scriptmod.STOPPED))
+        self.assertEqual((st["state"], st["exit"]), ("done", buildrun.STOPPED))
         self.assertFalse(os.path.exists(os.path.join(root, "out", background.STOP)))
 
     def test_a_stop_is_taken_between_two_nets(self):
         root, fkb = game(self, first=True)
         w = StopAt(root, net=11)            # boot's three nets say eight lines (two passes)
         code, ctx = build(fkb, w)
-        self.assertEqual(code, scriptmod.STOPPED)
-        self.assertIn("stopped on request at line 11 (route): between nets (main: route:",
-                      w.said[-2])
+        self.assertEqual(code, buildrun.STOPPED)
+        self.assertIn("stopped on request: between nets (main: route:", w.said[-2])
         self.assertEqual(background.state(root)["nets"], 11)
         # the nets routed before the stop keep their files; the layout was not written
         self.assertEqual(len(os.listdir(os.path.join(root, "out", "design", "boot", "nets"))), 3)
-        self.assertIn("not run: the build stopped on request", read(root, "write_layout.txt"))
+        # nothing of an earlier build's reports stands as this one's (none was run here)
+        self.assertFalse(os.path.exists(os.path.join(root, "out", "write_layout.txt")))
         self.assertFalse(os.path.exists(os.path.join(root, "main.fkp")))
         # the build after it keeps those nets and routes the rest, and lays what an unbroken
         # build lays (SPEC B17, B9: since the 5.0 router; at 4.3 main's layout differed)
@@ -154,9 +157,9 @@ class StopTest(unittest.TestCase):
         side by side; the next build reads neither."""
         root, fkb = game(self)
         w = StopAt(root, net=6)
-        w.label = w.st["label"] = "nauvis.build.fkb --fresh"
+        w.label = w.st["label"] = "nauvis.build.py --fresh"
         code, _ctx = build(fkb, w, fresh=True)
-        self.assertEqual(code, scriptmod.STOPPED)
+        self.assertEqual(code, buildrun.STOPPED)
         self.assertTrue(background.stopped_fresh(root))
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -165,15 +168,6 @@ class StopTest(unittest.TestCase):
         self.assertIn("this one is --fresh too", out.getvalue())
         self.assertIn("fresh (fk build --fresh)", read(root, "route.txt"))
         self.assertFalse(background.stopped_fresh(root))          # that build reached its end
-
-    def test_the_old_reader_stops_too(self):
-        root, fkb = game(self)
-        w = StopAt(root, step="elaborate")
-        with w:
-            code, _ctx = scriptmod.run_fkb(fkb, CAT, echo=w.echo, watch=w, game=False, resume=False)
-            w.done(code)
-        self.assertEqual(code, scriptmod.STOPPED)
-        self.assertIn("before size", w.said[-2])
 
     def test_a_request_left_over_is_not_the_next_builds(self):
         root, fkb = game(self)
@@ -211,8 +205,8 @@ class ProcessTest(unittest.TestCase):
         self.assertIn("started in the background (pid ", said)
         self.assertIn("fk build: done, exit 0", said)
         log = read(root, background.LOG)
-        self.assertIn("== fk build nauvis.build.fkb --fresh", log)
-        self.assertIn("[18/18] stop_on", log)
+        self.assertIn("== fk build nauvis.build.py --fresh", log)
+        self.assertIn("] write_layout()", log)
         self.assertIn("main: route:", log)                      # the nets, in the log too
         st = background.state(root)
         self.assertNotEqual(st["pid"], os.getpid())
@@ -228,16 +222,21 @@ class ProcessTest(unittest.TestCase):
         code, said = self.quiet(["build", fkb, "--stop"])
         self.assertEqual((code, said.strip()), (1, "fk build --stop: no build runs here"))
 
-    def test_a_python_script_in_the_background(self):
-        root, fkb = game(self)
-        with open(fkb, encoding="utf-8") as fh:
-            text = script.to_python(fh.read(), fkb)
-        py = os.path.join(root, "build.py")
+    def test_a_script_of_its_own_with_its_own_arguments_in_the_background(self):
+        """B1: how a script is structured is the player's; ``fk build SCRIPT -- ARGS`` gives
+        it its own arguments, in the background too."""
+        root, _fkb = game(self)
+        py = os.path.join(root, "mine.py")
         with open(py, "w", encoding="utf-8") as fh:
-            fh.write(text)
-        code, said = self.quiet(["build", py, "--background", "--wait", "--max", "900"])
+            fh.write("import sys\nfrom fkcore.build import *\n\n"
+                     "d = read_surface(sys.argv[1], 'nauvis', unread={'hand': 'inserter', 'pole': 'small-electric-pole'})\n"
+                     "say('my arguments: ' + ' '.join(sys.argv[2:]))\n"
+                     "d = place(size(elaborate(d)))\n")
+        code, said = self.quiet(["build", py, "--background", "--wait", "--max", "900", "--",
+                                 "--fast", "x"])
         self.assertEqual(code, 0, said)
-        self.assertIn("write_layout", read(root, background.PROGRESS))
+        self.assertIn("my arguments: --fast x", read(root, background.LOG))
+        self.assertIn("place()", read(root, background.PROGRESS))
         self.assertEqual(background.state(root)["exit"], 0)
 
     def test_no_window_and_one_build_at_a_time(self):
@@ -286,10 +285,10 @@ class AgentTest(unittest.TestCase):
         calls = []
         with mock.patch.object(fk, "_config", lambda: {"host": "local"}), \
                 mock.patch.object(fk, "STAMP", __file__), \
-                mock.patch.object(fk, "_script", lambda: "nauvis.build.fkb"), \
+                mock.patch.object(fk, "_script", lambda: "nauvis.build.py"), \
                 mock.patch.object(fk, "local", lambda cfg, args, link=False: calls.append(args) or 1):
             self.assertEqual(fk.main(["build", "--stop"]), 1)
-        self.assertEqual(calls, [["build", "nauvis.build.fkb", "--stop"]])
+        self.assertEqual(calls, [["build", "nauvis.build.py", "--stop"]])
 
 
 if __name__ == "__main__":

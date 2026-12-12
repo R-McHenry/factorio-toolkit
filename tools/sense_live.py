@@ -1,8 +1,8 @@
 """sense_live: the in-game checks of the live look, notify and the alert push, on the lab surface
 (3.1: was lab_sense).
 
-Run on the game host from a deployed v5 dir, after ``fk build games/lab-sense/lab.build.fkb`` has
-applied the game there:  ``python3 tools/sense_live.py [--steps look,alerts,reads] [--force F]``.
+Run on the game host from a deployed v5 dir, after ``fk build games/lab-sense/lab.build.py`` and
+``fk apply games/lab-sense`` have pasted the game there:  ``python3 tools/sense_live.py [--steps look,alerts,reads] [--force F]``.
 Everything stands in the sensing worker's region of the lab surface (x 300..420, y 400..560);
 each build is announced in game chat; every game call is one short RCON command (the link
 refuses Lua that registers anything); everything placed is removed again.

@@ -12,7 +12,7 @@ import tempfile
 import unittest
 
 from fkcore import fkp, steps
-from fkcore import fkb as fkbmod, script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore import surface as surfacemod
 from fkcore.catalog import Catalog
 from tests import plot_box
@@ -21,22 +21,31 @@ CAT = Catalog.load()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EX = os.path.join(ROOT, "agent", "docs", "examples")
 
-#: the build the step functions are driven through below, as a script (what scriptmod.run_fkb runs)
-SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
-read_surface    nauvis
-read_terrain    none
-elaborate
-size
-place
-route           --hand inserter --store none
-hands           minimize --allow inserter,fast-inserter,bulk-inserter --hand 1 --bulk-hand 1
-tier            minimize --allow yellow
-cover robots logistic
-cover power     --pole medium-electric-pole
-floorplan
-report_checks
-write_layout
-"""
+#: the build the step functions are driven through below, as a build function (what
+#: buildrun.call runs)
+def SCRIPT(root, asks=False):
+    d = fb.read_surface(root, "nauvis", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "none")
+    d = fb.elaborate(d)
+    d = fb.size(d)
+    if asks:
+        d = fb.asks(d)
+    d = fb.place(d)
+    d = fb.route(d, hand="inserter", store=False, ug="yellow")
+    d = fb.hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"], hand=1,
+                 bulk_hand=1)
+    d = fb.tier(d, "minimize", allow=["yellow"])
+    d = fb.cover_robots(d, "logistic")
+    d = fb.cover_power(d, pole="medium-electric-pole")
+    d = fb.floorplan(d)
+    d = fb.checks(d)
+    return fb.write_layout(d)
+
+
+def run_build(d, fn=SCRIPT, *args):
+    """``fn`` run as a build on the game folder ``d``. -> buildrun.BuildRun"""
+    return buildrun.call(fn, d, *args, echo=lambda _l: None, resume=False)
 
 
 def game(example, plot):
@@ -46,8 +55,6 @@ def game(example, plot):
             shutil.copy(os.path.join(EX, f), d)
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"surface nauvis\nterrain none\nplace {example} = {example} origin 0,0 rot 0 box {plot_box(plot)}\n")
-    with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(SCRIPT)
     return d
 
 
@@ -103,9 +110,7 @@ class StepsAreFunctions(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.b, True)
 
     def test_the_step_functions_lay_what_the_build_lays(self):
-        code, _ctx = scriptmod.run_fkb(os.path.join(self.a, "nauvis.build.fkb"), cat=CAT,
-                              echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0)
+        self.assertEqual(run_build(self.a).code, 0)
         by_steps(self.b)
         for name in ("smelting.fkp", "nauvis.fkp"):
             with open(os.path.join(self.a, name), encoding="utf-8") as fh:
@@ -114,7 +119,7 @@ class StepsAreFunctions(unittest.TestCase):
                 self.assertEqual(fh.read(), want, name)
 
     def test_the_build_prints_what_the_functions_return(self):
-        scriptmod.run_fkb(os.path.join(self.a, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+        run_build(self.a)
         got = by_steps(self.b, write=False)
         for step in ("elaborate", "size", "place", "tier", "cover_robots", "cover_power",
                      "floorplan"):
@@ -285,7 +290,6 @@ class FindingsAreData(unittest.TestCase):
             steps.cover_power(lays, net.flats, CAT, pole="iron-chest")
         with self.assertRaises(steps.StepError):
             steps.cover_robots(lays, net.flats, CAT, mode="sometimes")
-        self.assertIs(fkbmod.FkbError, steps.StepError)
 
     def test_a_burner_with_several_fuels_names_its_fuel(self):
         # a stone furnace burns any chemical fuel, so fuel= is required and the finding lists
@@ -404,11 +408,9 @@ class AskTable(_Asks):
         """SPEC A3: computed once, before routing, and stored."""
         d = game("smelting", "26x26")
         self.addCleanup(shutil.rmtree, d, True)
-        fkb = os.path.join(d, "nauvis.build.fkb")
-        with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(SCRIPT.replace("size\n", "size\nasks\n"))
-        code, ctx = scriptmod.run_fkb(fkb, CAT, echo=lambda s: None, resume=False)
-        self.assertEqual(code, 0)
+        got = run_build(d, SCRIPT, True)
+        self.assertEqual(got.code, 0)
+        ctx = got.value
         t = ctx.tables["smelting"]
         flat = ctx.flats["smelting"]
         self.shape(flat, t)
@@ -418,10 +420,6 @@ class AskTable(_Asks):
             text = fh.read()
         self.assertIn("smelting: ", text)
         self.assertIn(t.lines[1], text)
-        # the same script as calls: b.asks() between size and place
-        from fkcore import script
-        with open(fkb, encoding="utf-8") as fh:
-            self.assertIn("b.asks()", script.to_python(fh.read(), fkb))
 
     def test_the_router_builds_to_the_stored_table_and_a_scripts_edit_reaches_it(self):
         """SPEC A3: one ask table. The route step passes the build's stored table to the
@@ -429,7 +427,7 @@ class AskTable(_Asks):
         are read against the same table."""
         import dataclasses
         from unittest import mock
-        from fkcore import routed as routedmod, script
+        from fkcore import routed as routedmod
         d = game("smelting", "26x26")
         self.addCleanup(shutil.rmtree, d, True)
         seen, read = [], []
@@ -443,22 +441,24 @@ class AskTable(_Asks):
         def spy_report(r_, factory, table, cat):
             read.append(table)
             return real_report(r_, factory, table, cat)
-        with script.Build(d, cat=CAT, echo=lambda _l: None, force=steps.Force()) as b:
-            b.unread(hand="fast-inserter", pole="medium-electric-pole")
-            b.read_surface("nauvis")
-            b.read_terrain()
-            b.elaborate()
-            b.size()
-            tables = b.asks()
-            t = tables["smelting"]
-            k, row = next((k, r) for k, r in enumerate(t.rows)
-                          if r.role == "consumer" and r.rate is not None and r.kind == "holder")
-            t.rows[k] = dataclasses.replace(row, rate=round(row.rate * 3, 3), stated=True)
-            b.place()
-            with mock.patch.object(steps, "route", side_effect=spy):
-                b.route(hand="inserter", store="none", ug="yellow")
-            with mock.patch.object(routedmod, "report", side_effect=spy_report):
-                b.report_rates()
+        d0 = fb.read_surface(d, "nauvis", cat=CAT, force=steps.Force(),
+                             unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+        b = fb.read_terrain(d0)
+        b = fb.elaborate(b)
+        b = fb.size(b)
+        b = fb.asks(b)
+        t = b.tables["smelting"]
+        k, row = next((k, r) for k, r in enumerate(t.rows)
+                      if r.role == "consumer" and r.rate is not None and r.kind == "holder")
+        rows = list(t.rows)
+        rows[k] = dataclasses.replace(row, rate=round(row.rate * 3, 3), stated=True)
+        t = dataclasses.replace(t, rows=rows)
+        b = dataclasses.replace(b, tables=dict(b.tables, smelting=t))
+        b = fb.place(b)
+        with mock.patch.object(steps, "route", side_effect=spy):
+            b = fb.route(b, hand="inserter", store=False, ug="yellow")
+        with mock.patch.object(routedmod, "report", side_effect=spy_report):
+            fb.report_rates(b)
         self.assertTrue(seen)
         for given, need in seen:
             self.assertIs(given, t)

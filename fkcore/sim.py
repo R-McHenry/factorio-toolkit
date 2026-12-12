@@ -2417,7 +2417,7 @@ def _hands_to(sim, path, tick):
     """4.0.8 (Rory 11-14: "lets get hand size into this inserter thruput review"): a paste or a
     place of a build's layout (``<game>\\NAME.fkp`` with the build's ``out\\`` beside it) writes the
     force's hand sizes as the plan stands at that tick into ``<game>\\out\\force.json``, the file a
-    build reads them from when it has no game link (``script.Build.force_now``). So the stage's next
+    build reads them from when it has no game link (``build.Draft.force_now``). So the stage's next
     build counts its inserters at the stage's research, not at 1. -> a note for the play line
     ("" when the file is no build's layout, the read fails, or the sizes are as written)."""
     if not path.lower().endswith(".fkp"):

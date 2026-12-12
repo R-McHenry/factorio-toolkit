@@ -16,7 +16,9 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from fkcore import script, steps  # noqa: E402
+from fkcore import buildrun, steps  # noqa: E402
+from fkcore.build import (checks, elaborate, place, read_surface, read_terrain,  # noqa: E402
+                          route, write_layout)
 from fkcore.catalog import Catalog  # noqa: E402
 from tests import plot_box
 
@@ -37,16 +39,16 @@ def write(d, src):
 
 
 def build(d, again=None):
-    def fn(b):
-        b.unread(hand="fast-inserter", pole="medium-electric-pole")
-        b.read_surface("nauvis")
-        b.read_terrain()
-        b.elaborate()
-        b.place()
-        b.route(only="stale", again=again, ug="yellow")
-        b.checks()
-        b.write_layout()
-    code, _ctx = script.run(fn, d, cat=CAT, echo=lambda _l: None, force=steps.Force())
+    def fn(game):
+        b = read_surface(game, "nauvis", cat=CAT, force=steps.Force(),
+                         unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+        b = read_terrain(b)
+        b = elaborate(b)
+        b = place(b)
+        b = route(b, only="stale", again=again or (), ug="yellow")
+        b = checks(b)
+        return write_layout(b)
+    code = buildrun.call(fn, d, echo=lambda _l: None).code
     with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
         return code, fh.read()
 

@@ -10,11 +10,15 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from fkcore import fkp, script, steps  # noqa: E402
-from fkcore import script as scriptmod  # noqa: E402
+from fkcore import buildrun, fkp, steps  # noqa: E402
+from fkcore import build as B  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
+#: the caps of the build's own steps, as the judge names them
+ROUTE_INSERTER = steps.Cap("route", ("inserter",))
+HANDS_INSERTER = steps.Cap("hands", ("inserter",))
+TIER_YELLOW = steps.Cap("tier", ("yellow",))
 
 #: a chest of plates into two gear machines, their gears into a chest that asks OUT of them
 BASE = ("src = Chest<requester, item=iron-plate, rate=%s/s> @(0, 0)\n"
@@ -178,17 +182,17 @@ class Classes(_Case):
         self.assertEqual(j.nets["gw"].status, "complete")
 
     def test_limited_by_setting_when_the_build_caps_effort(self):
-        _t, j = self.judged(self.THIN, self.SLOW, capped=["route --hand inserter"])
+        _t, j = self.judged(self.THIN, self.SLOW, capped=[ROUTE_INSERTER])
         self.assertEqual(j.nets["fe"].cls, "limited-by-setting")
-        self.assertIn("route --hand inserter", j.nets["fe"].why)
+        self.assertIn("route(hand='inserter')", j.nets["fe"].why)
 
     def test_an_allow_list_counts_where_its_kind_binds(self):
-        """5.0.26: the tier and hands steps' --allow lists are settings the designer chose; a
+        """5.0.26: the tier and hands steps' allow lists are settings the designer chose; a
         hand list caps a net whose hands are full, a tier list only one whose lanes are."""
-        _t, j = self.judged(self.THIN, self.SLOW, capped=["hands --allow inserter"])
+        _t, j = self.judged(self.THIN, self.SLOW, capped=[HANDS_INSERTER])
         self.assertEqual(j.nets["fe"].cls, "limited-by-setting")
-        self.assertIn("hands --allow inserter", j.nets["fe"].why)
-        _t, j = self.judged(self.THIN, self.SLOW, capped=["tier --allow yellow"])
+        self.assertIn("hands(allow=['inserter'])", j.nets["fe"].why)
+        _t, j = self.judged(self.THIN, self.SLOW, capped=[TIER_YELLOW])
         self.assertEqual(j.nets["fe"].cls, "unresolved")         # no lane of it is full
 
     def test_a_nets_own_setting_off_or_accepted_is_limited_by_setting_not_design(self):
@@ -205,7 +209,7 @@ class Classes(_Case):
     def test_design_bound_on_a_stated_bound_whatever_the_settings(self):
         """SPEC J4: a setting never turns a shortfall into design-bound, nor out of it."""
         # the chest asks 5 gears/s of two machines that make 2 between them
-        for capped in ((), ("route --hand inserter",)):
+        for capped in ((), (ROUTE_INSERTER,)):
             t, j = self.judged(FULL, BASE % ("9", "5"), capped=capped)
             self.assertGreater(t.connection("gw", "out", "consumer").rate, t.nets["gw"].supply)
             self.assertEqual(j.nets["gw"].cls, "design-bound", capped)
@@ -264,7 +268,7 @@ class ReachModes(_Case):
         _t, j = self.judged(self.MODE % "width 2 reach lane", settings={"fe": ("ground off",)})
         self.assertEqual(j.nets["fe"].cls, "limited-by-setting")
         self.assertIn("the settings cap it: ground off", j.nets["fe"].why)
-        _t, j = self.judged(self.MODE % "width 2 reach lane", capped=("route --hand inserter",))
+        _t, j = self.judged(self.MODE % "width 2 reach lane", capped=(ROUTE_INSERTER,))
         self.assertEqual(j.nets["fe"].cls, "unresolved")
 
     def test_a_mode_is_never_design_bound(self):
@@ -340,37 +344,44 @@ class VerdictLine(_Case):
             fh.write(BASE % ("9", out_rate))
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write("surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box 0,0 29,19\n")
-        fkb = os.path.join(d, "nauvis.build.fkb")
-        with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(script_text)
         said = []
-        code, ctx = scriptmod.run_fkb(fkb, CAT, echo=said.append, resume=False)
-        return d, fkb, code, ctx, said
+        got = buildrun.call(script_text, d, echo=said.append, resume=False)
+        return d, got.code, got.value, said
 
-    SCRIPT = ("unread hand=fast-inserter pole=medium-electric-pole\n"
-              "read_surface nauvis\nread_terrain none\nelaborate\nsize\nasks\nplace\n"
-              "route --store none --ug yellow\njudge --hand 1 --bulk-hand 1\n")
+    @staticmethod
+    def SCRIPT(game, stops=()):
+        d = B.read_surface(game, "nauvis", cat=CAT,
+                           unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+        if stops:
+            d = B.stop_on(d, *stops)
+        d = B.read_terrain(d, "none")
+        d = B.elaborate(d)
+        d = B.size(d)
+        d = B.asks(d)
+        d = B.place(d)
+        d = B.route(d, store=False, ug="yellow")
+        return B.judge(d, hand=1, bulk_hand=1)
 
     def test_a_build_ends_with_it(self):
-        d, fkb, code, ctx, said = self.build("2", self.SCRIPT)
+        d, code, ctx, said = self.build("2", self.SCRIPT)
         self.assertEqual(code, 0)
         self.assertTrue(ctx.verdict.complete)
         with open(os.path.join(d, "out", "judge.txt"), encoding="utf-8") as fh:
             lines = fh.read().splitlines()
         self.assertEqual(lines[-1], ctx.verdict.line)
         self.assertEqual(set(ctx.judged), {"t"})
-        with open(fkb, encoding="utf-8") as fh:
-            self.assertIn("b.judge(", script.to_python(fh.read(), fkb))
+        self.assertEqual(said[-1], ctx.verdict.line)         # the build's last line
 
     def test_a_finding_of_the_judge_stops_no_build(self):
         """SPEC J6, R2 (for the judge's own findings): a short verdict is exit 0 unless the
         script's stop_on names a class."""
-        d, _fkb, code, ctx, _said = self.build("5", self.SCRIPT)
+        d, code, ctx, _said = self.build("5", self.SCRIPT)
         self.assertEqual(code, 0)
         self.assertFalse(ctx.verdict.complete)
         self.assertEqual(ctx.verdict.design_bound, 1)
         shutil.rmtree(d)
-        _d, _fkb, code, ctx, _said = self.build("5", "stop_on design-bound\n" + self.SCRIPT)
+        _d, code, ctx, _said = self.build(
+            "5", lambda game: self.SCRIPT(game, stops=("design-bound",)))
         self.assertEqual(code, 1)
 
 
@@ -380,17 +391,13 @@ class EveryBuildIsJudged(unittest.TestCase):
 
     def test_the_default_build_and_the_template_call_both(self):
         from fkcore import default_build
-        path = os.path.join(ROOT, "kickoff", "template", "game", "nauvis.build.fkb")
-        with open(path, encoding="utf-8") as fh:
-            words = [(ln.split("#", 1)[0].split() or [""])[0] for ln in fh]
-        with open(default_build.__file__, encoding="utf-8") as fh:
-            src = fh.read()
-        self.assertLess(words.index("asks"), words.index("route"))
-        self.assertLess(words.index("tier"), words.index("judge"))
-        self.assertLess(words.index("judge"), words.index("write_layout"))
-        self.assertLess(src.index("b.asks("), src.index("b.route("))
-        self.assertLess(src.index("b.tier("), src.index("b.judge("))
-        self.assertLess(src.index("b.judge("), src.index("b.write_layout("))
+        path = os.path.join(ROOT, "kickoff", "template", "game", "nauvis.build.py")
+        for script in (path, default_build.__file__):
+            with open(script, encoding="utf-8") as fh:
+                src = fh.read()
+            self.assertLess(src.index("asks(d)"), src.index("route(d"), script)
+            self.assertLess(src.index("tier(d"), src.index("judge(d"), script)
+            self.assertLess(src.index("judge(d"), src.index("write_layout(d"), script)
 
     def test_a_paper_build_of_an_example_ends_with_its_verdict(self):
         from tests.test_examples_docs import paper_build
@@ -486,12 +493,12 @@ class PortLanes(unittest.TestCase):
 
     def test_a_port_short_only_by_its_tier_is_the_tier_lists(self):
         """5.0.28: a port lane that carries its figure at red but was laid yellow is limited by
-        the ``tier --allow`` list, never design-bound (the ladder climbs on it)."""
+        the ``tier(allow=)`` list, never design-bound (the ladder climbs on it)."""
         j = steps.judge(self.flat, self.yellow(), CAT, self.table, force=self.force,
-                        capped=("tier --allow yellow",))
+                        capped=(TIER_YELLOW,))
         n = j.nets["pmchain/cu1"]
         self.assertEqual(n.cls, "limited-by-setting", n.why)
-        self.assertIn("which its lanes carry at red; the settings cap it: tier --allow yellow",
+        self.assertIn("which its lanes carry at red; the settings cap it: tier(allow=['yellow'])",
                       n.why)
         self.assertEqual(j.verdict.design_bound, 0)
 

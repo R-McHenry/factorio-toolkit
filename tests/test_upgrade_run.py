@@ -36,14 +36,16 @@ class UpgradeTest(unittest.TestCase):
             run_folder(d)
             game = os.path.join(d, "game")
             os.makedirs(game)
-            old = "read_surface nauvis\nelaborate\nroute --only stale\nfloorplan\n"
-            with open(os.path.join(game, "nauvis.build.fkb"), "w", encoding="utf-8") as fh:
+            old = ("from fkcore.build import *\n\n\ndef build(game):\n"
+                   "    d = read_surface(game, 'nauvis')\n    d = elaborate(d)\n"
+                   "    d = route(d, only='stale')\n    return floorplan(d)\n")
+            with open(os.path.join(game, "nauvis.build.py"), "w", encoding="utf-8") as fh:
                 fh.write(old)
             with open(os.path.join(d, "run.json"), "w", encoding="utf-8") as fh:
                 json.dump({"toolkit_sha": "old", "prompt": "core-v1"}, fh)
             upgrade_run.upgrade(d, "HEAD", kernel=False, force=True)
-            self.assertEqual(sorted(os.listdir(game)), ["nauvis.build.fkb"])
-            with open(os.path.join(game, "nauvis.build.fkb"), encoding="utf-8") as fh:
+            self.assertEqual(sorted(os.listdir(game)), ["nauvis.build.py"])
+            with open(os.path.join(game, "nauvis.build.py"), encoding="utf-8") as fh:
                 self.assertEqual(fh.read(), old)
 
     def test_a_running_play_blocks_it(self):

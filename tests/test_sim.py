@@ -5,7 +5,7 @@ import os
 import tempfile
 import unittest
 
-from fkcore import script as scriptmod
+from fkcore import build as buildmod
 from fkcore import link, sim
 
 
@@ -519,7 +519,7 @@ class HandsTest(unittest.TestCase):
     def test_the_build_reads_them(self):
         sim.play(self.sim(), "from tl-x\npaste s3/game/base.fkp @0,0\n", None,
                  os.path.join(self.run, "plan"))
-        force = scriptmod.read_force(self.game)
+        force = buildmod.read_force(self.game)
         self.assertEqual((force.hand, force.bulk_hand), (3, 4))
         self.assertIn("in the plan's sim at tick 1879200", force.note)
 

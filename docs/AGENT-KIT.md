@@ -12,7 +12,7 @@ putting it into `C:\fk-player` and the host's kickoff is a separate step.
                          EXAMPLES.md + examples\ (three factories that build clean on paper)
 <run>\bin\fk.cmd, fk.py  the agent's one command
 <run>\.toolkit\fkcore\   the toolkit, pinned at a sha (git archive): the design steps run here
-<run>\game\              the game codebase: nauvis.surface, nauvis.build.fkb, plant.fk + plant-w3.json,
+<run>\game\              the game codebase: nauvis.surface, nauvis.build.py, plant.fk + plant-w3.json,
                          nauvis.fkp (the plant's pole chain), map.terrain.json (written at kickoff)
 <run>\run.json           where the game is: host, host_game, host_toolkit (fk-v5-<sha>), the brief's md5
 ```
@@ -24,7 +24,8 @@ it (CLAUDE.md). A run with `"host": "local"` plays a laptop test server (the reh
 
 | command | runs | what |
 |---|---|---|
-| `fk build` | design on the laptop, diff + apply on the host | the flow (`nauvis.build.fkb`); split at the first game step, the floorplan replayed on the host |
+| `fk build` | laptop | the build script (`nauvis.build.py`, Python: `fkcore.build` step calls); writes the layout, pastes nothing |
+| `fk apply` | host | the layout the last build wrote: the diff, the live stock, the paste of what is stale |
 | `fk rates/check/explain/unfold FILE.fk ...` | laptop | the model on paper |
 | `fk split-to-chest`, `chests-to-net`, `net-to-chests`, `merge`, `insert` | laptop | rewiring, source and layout only |
 | `fk look AREA [--design]` | host (design: laptop) | the area live against the design (fair play: only the area) |
@@ -55,8 +56,8 @@ rehearsal), except adopt from the CLI and the rewiring commands, which are teste
    pastes it.
 3. `read-terrain` of the starting area into `game\map.terrain.json` (worker terrain).
 4. `new_run.py` makes the run folder; the toolkit at the run's sha is deployed to
-   `/home/computah/factorio/fk-v5-<sha>`; the first `fk build` pastes the plant and the pole
-   chain, and the robots build them from the kit before the agent starts.
+   `/home/computah/factorio/fk-v5-<sha>`; the first `fk build` and `fk apply` paste the plant and
+   the pole chain, and the robots build them from the kit before the agent starts.
 
 ## Open
 

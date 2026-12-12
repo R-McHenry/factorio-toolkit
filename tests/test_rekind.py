@@ -10,7 +10,8 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import routestep, script as scriptmod
+from fkcore import routestep, buildrun
+from fkcore.build import *  # noqa: F403 - the steps
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -39,15 +40,23 @@ net g items iron-gear-wheel: gear.out -> dst
 """
 
 
+def _steps(game):
+    d = read_surface(game, "nauvis", cat=CAT,
+                     unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = read_terrain(d, "none")
+    d = elaborate(d, sized=False)
+    d = place(d)
+    d = route(d, only="stale", ug="yellow")
+    d = floorplan(d)
+    d = checks(d)
+    return write_layout(d)
+
+
 class RekindTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fkrekind-")
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("nauvis.surface", "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box 0,0 39,11\n")
-        self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
-                                       "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "place\nroute --only stale --ug yellow\nfloorplan\n"
-                                       "report_checks\nwrite_layout\n")
         self.write("lit.json", json.dumps({"entities": GEAR, "ports": {
             "in": {"carrier": 0, "side": "w"}, "out": {"carrier": 4, "side": "e"}}}))
 
@@ -60,10 +69,9 @@ class RekindTest(unittest.TestCase):
             return fh.read()
 
     def build(self):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
-        return ctx
+        got = buildrun.call(_steps, self.dir, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0, got.log)
+        return got
 
     def test_a_rekinded_instance_routes_its_nets_again(self):
         self.write("t.fk", BEFORE)

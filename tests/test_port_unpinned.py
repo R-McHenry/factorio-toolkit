@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from fkcore import alone
-from fkcore import script as scriptmod
+from fkcore import buildrun
 
 GAME = {
     "two.fk": """
@@ -47,17 +47,12 @@ class UnpinnedPortsTest(unittest.TestCase):
             with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
                 fh.write(text)
         ws, _plot = alone.prepare(game, "twolab")
-        script = os.path.join(ws, "lab.build.fkb")
-        with open(script, encoding="utf-8") as fh:
-            text = fh.read()
-        with open(script, "w", encoding="utf-8") as fh:      # offline: no apply, no diff
-            fh.write("\n".join(ln for ln in text.splitlines()
-                               if not ln.startswith(("apply", "diff"))) + "\n")
-        code, ctx = scriptmod.run_fkb(script, echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
-        bad = [str(c) for _s, c in ctx.found if c.code in ("no-route", "no-position")]
+        got = buildrun.run(os.path.join(ws, "lab.build.py"), echo=lambda _l: None,
+                           resume=False)
+        self.assertEqual(got.code, 0, got.log)
+        bad = [str(c) for _s, c in got.found if c.code in ("no-route", "no-position")]
         self.assertEqual(bad, [])
-        ports = ctx.layouts["twolab"].ports
+        ports = got.load().layouts["twolab"].ports
         ys = {k: p.y for k, p in ports.items() if k.startswith("t.")}
         self.assertEqual(len(set(ys.values())), 3, ys)        # three tiles, not one
         self.assertLess(ys["t.a_in"], ys["t.b_in"])            # each facing its chest

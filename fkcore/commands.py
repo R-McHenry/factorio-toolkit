@@ -5,8 +5,8 @@ render FILE.fkp`` each elaborate a file and report on it. Here each is a functio
 its result as data, with ``lines()`` beside for the text the command prints; ``__main__``
 parses the arguments, calls the function and prints.
 
-The build's own commands are functions in the modules that own their work: ``script.build``
-and ``script.write_python`` (``fk build``, ``fk to-python``), ``togame.run`` (``fk diff``,
+The build's own commands are functions in the modules that own their work: ``buildrun.build``
+(``fk build``), ``togame.run`` (``fk diff``,
 ``fk apply``), ``design.status``, ``design.hold``, ``design.unhold``, ``design.unroute``,
 ``design.seed_net`` and ``design.seeds`` (``fk status``, ``hold``, ``unhold``, ``unroute``,
 ``seed``, ``seeds``).

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 from fkcore import centres, connect, cover, fkp, route, terrain
-from fkcore import script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate_file
 from tests.test_nauvis import CHAIN, GAME as NAUVIS, SOURCES as NAUVIS_SOURCES
@@ -20,20 +20,24 @@ terrain  map
 catalog  base
 place iron = iron origin 0,0 rot 0 box 0,0 89,69
 """
-SCRIPT = """\
-unread          hand=fast-inserter pole=medium-electric-pole
-read_surface    t
-read_terrain    map
-elaborate
-report_rates
-place
-route --ug yellow
-cover power     --pole medium-electric-pole
-floorplan
-report_checks
-write_layout
-stop_on         invariant
-"""
+
+
+def steps_(game, only="all"):
+    """The build on the map's ground."""
+    d = B.read_surface(game, "t", cat=CAT,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.stop_on(d, "invariant")
+    d = B.read_terrain(d, "map")
+    d = B.elaborate(d)
+    d = B.report_rates(d)
+    d = B.place(d)
+    d = B.route(d, only=only, ug="yellow")
+    d = B.cover_power(d, pole="medium-electric-pole")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
+
 # the ore north-west, a lake (x 30..44, y 25..60) and a cliff wall (x 60..61, y 0..51) between
 # the smelters and the chest the plates go to: the plate route and the pole chain must go round
 IRON = """\
@@ -62,8 +66,9 @@ class TerrainFlowTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fkterrainflow-")
         self.t = fixture()
+        self.only = "all"
         terrain.save(self.t, os.path.join(self.dir, "map.terrain.json"))
-        for name, text in (("t.surface", SURFACE), ("t.build.fkb", SCRIPT), ("iron.fk", IRON)):
+        for name, text in (("t.surface", SURFACE), ("iron.fk", IRON)):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
 
@@ -71,7 +76,8 @@ class TerrainFlowTest(unittest.TestCase):
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def build(self):
-        return scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+        got = buildrun.call(steps_, self.dir, self.only, echo=lambda _l: None, resume=False)
+        return got.code, got
 
     def read(self, name):
         with open(os.path.join(self.dir, "out", name), encoding="utf-8") as fh:
@@ -87,7 +93,7 @@ class TerrainFlowTest(unittest.TestCase):
         # the one check line: a paper factory has no generator (as in the redgreen flow test)
         self.assertEqual([(s, c.code) for s, c in ctx.found if c.code not in ADVICE],
                          [("floorplan", "NO_POWER")], [str(c) for _s, c in ctx.found])
-        lay = ctx.layouts["iron"]
+        lay = ctx.value.layouts["iron"]
         blocked = self.t.blocked
         on = {k for k, e in lay.entities.items() if lay.cells(CAT, e) & blocked}
         self.assertEqual(on, set())
@@ -119,23 +125,21 @@ class TerrainFlowTest(unittest.TestCase):
     def test_a_kept_route_on_newly_blocked_ground_is_taken_up(self):
         # FRICTION 11-11 (the bootstrap stages): a roboport entered in the terrain after the route
         # was laid; the committed route stood on it, and the paste put an underground on it
-        script = os.path.join(self.dir, "t.build.fkb")
-        with open(script, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(SCRIPT.replace("route --ug yellow\n", "route --only stale --ug yellow\n"))
+        self.only = "stale"
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
-        belts = sorted((e for k, e in ctx.layouts["iron"].entities.items()
+        belts = sorted((e for k, e in ctx.value.layouts["iron"].entities.items()
                         if k.startswith("~plates/") and e.name == "transport-belt"),
                        key=lambda e: fkp.natural_key(e.key))
         mid = belts[len(belts) // 2]
-        rock = frozenset(ctx.layouts["iron"].cells(CAT, mid))
+        rock = frozenset(ctx.value.layouts["iron"].cells(CAT, mid))
         import dataclasses
         terrain.save(dataclasses.replace(self.t, entities=self.t.entities | rock, entities_read={
             "tick": 1, "area": [-10, -10, 109, 89], "count": 1, "names": {"roboport": 1}}),
                      os.path.join(self.dir, "map.terrain.json"))
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
-        lay = ctx.layouts["iron"]
+        lay = ctx.value.layouts["iron"]
         self.assertFalse({k for k, e in lay.entities.items()
                           if k.startswith("~") and lay.cells(CAT, e) & rock})
         self.assertIn("patched   plates:", self.read("route.txt"))   # main kept b42 on it
@@ -161,7 +165,7 @@ class TerrainFlowTest(unittest.TestCase):
         self.ignore_cliffs()
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
-        lay = ctx.layouts["iron"]
+        lay = ctx.value.layouts["iron"]
         used = set()
         for e in lay.entities.values():
             used |= lay.cells(CAT, e)
@@ -248,7 +252,7 @@ class BridgeTest(unittest.TestCase):
     def run_nauvis(self, water=None):
         folder = tempfile.mkdtemp(prefix="fkbridge-")
         self.addCleanup(shutil.rmtree, folder, True)
-        for name in NAUVIS_SOURCES:
+        for name in [n for n in NAUVIS_SOURCES if not n.endswith(".fkb")] + ["nauvis.build.py"]:
             shutil.copy(os.path.join(NAUVIS, name), folder)
         with open(os.path.join(folder, "nauvis.fkp"), "w", newline="\n") as fh:
             fh.write(CHAIN)
@@ -256,18 +260,18 @@ class BridgeTest(unittest.TestCase):
             terrain.save(terrain.Terrain("nauvis", (-60, -60, 99, 99), 1, water=frozenset(water)),
                          os.path.join(folder, "map.terrain.json"))
             for name, old, new in (("nauvis.surface", "terrain  none", "terrain  map"),
-                                   ("nauvis.build.fkb", "read_terrain    none",
-                                    "read_terrain    map ")):
+                                   ("nauvis.build.py", "read_terrain(d, 'none')",
+                                    "read_terrain(d, 'map')")):
                 path = os.path.join(folder, name)
                 with open(path, encoding="utf-8") as fh:
                     text = fh.read()
                 self.assertIn(old, text)
                 with open(path, "w", encoding="utf-8", newline="\n") as fh:
                     fh.write(text.replace(old, new))
-        code, ctx = scriptmod.run_fkb(os.path.join(folder, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
-        s = ctx.composed
+        got = buildrun.run(os.path.join(folder, "nauvis.build.py"), echo=lambda _l: None,
+                           resume=False)
+        self.assertEqual(got.code, 0, got.log)
+        s = got.load("write_layout").composed
         return s, {k: set(s.entities[k].tiles) for k in s.entities
                    if k.startswith("nauvis:bridge/p") and int(k[15:]) >= 7}
 

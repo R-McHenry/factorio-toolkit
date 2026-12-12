@@ -12,12 +12,10 @@ Copy it into the game folder and run `fk build build-stages.py`. STAGES is this 
 written for a small smelting factory east of the kit (the names are world.fk's instances): edit
 it for your own design."""
 import os
+import sys
 
-from fkcore import fkp, power, robots, script, stage
-
-STOP_ON = ("malformed", "no-destination", "cannot-carry", "by-hand")
-SIZED = True
-GAME = ("diff --scope stale", "report_bom --stock live", "apply --scope stale")
+from fkcore import fkp, power, robots, stage
+from fkcore.build import *  # noqa: F403 - the steps
 
 MEDIUM = ("medium-electric-pole",)
 FACTORY = "world"
@@ -29,65 +27,65 @@ STAGES = [
 ]
 
 
-def lay_stages(b):
-    lay, flat = b.layouts[FACTORY], b.flats[FACTORY]
+def lay_stages(d):
+    """Each stage cut from the routed layout, its grid laid, written. -> the draft with the last
+    stage (the whole design) taken."""
+    lay, flat = d.layouts[FACTORY], d.flats[FACTORY]
     lay = lay.with_([], without=[k for k in lay.entities if k.startswith(("power/", "robots/"))])
     plant = [k for k, e in lay.entities.items()
              if k.startswith("plant/") and e.name.endswith("electric-pole")]
-    out = os.path.join(b.root, "out", "stages")
+    out = os.path.join(d.root, "out", "stages")
     os.makedirs(out, exist_ok=True)
     grid = []                                    # the poles and roboports laid so far
     covers = {}
     last, before = lay, {}
     for name, how in STAGES:
-        st = stage.cut(lay, flat, b.cat, **how)
+        st = stage.cut(lay, flat, d.cat, **how)
         for key, why in st.starved:
-            b.say(f"{name}: starved {key}: {why}")
+            say(f"{name}: starved {key}: {why}")
         for key, why in st.trees:
-            b.say(f"{name}: fluid tree {key}: {why}")
+            say(f"{name}: fluid tree {key}: {why}")
         here = st.layout.with_(grid)             # an earlier stage's grid stands in this one
         here.covers.update(covers)
-        rp = robots.ports(here, b.cat, mode="logistic")
+        rp = robots.ports(here, d.cat, mode="logistic")
         here = here.with_(rp)
-        got = power.poles(here, b.cat, kinds=MEDIUM, roots=plant)
+        got = power.poles(here, d.cat, kinds=MEDIUM, roots=plant)
         if got.unpowered:
             key, why = got.unpowered[0]
-            b.stop(f"{name}: {len(got.unpowered)} unpowered, first {key}: {why}")
+            stop(d, f"{name}: {len(got.unpowered)} unpowered, first {key}: {why}")
         here = here.with_(got)
         grid += list(rp.new) + list(got.new)
         covers.update({k: c for k, c in here.covers.items() if k in ("power", "robots")})
-        fkp.save(here, os.path.join(out, f"{name}.fkp"), b.cat)
+        fkp.save(here, os.path.join(out, f"{name}.fkp"), d.cat)
         more = {k: n - before.get(k, 0) for k, n in st.bill.items() if n > before.get(k, 0)}
-        b.say(f"{name}: {st.counts['built']} rows built, {st.counts['rows']} cut (dnp), "
-              f"{len(st.left_out)} left out; builds {more or 'nothing'} more than the stage "
-              f"before, and roboports {rp.bill or 'none'}, poles {got.bill or 'none'} more")
+        say(f"{name}: {st.counts['built']} rows built, {st.counts['rows']} cut (dnp), "
+            f"{len(st.left_out)} left out; builds {more or 'nothing'} more than the stage "
+            f"before, and roboports {rp.bill or 'none'}, poles {got.bill or 'none'} more")
         last, before = here, st.bill
-    b.take(layouts={FACTORY: last})
+    return take(d, layouts={FACTORY: last})
 
 
-def build(b):
-    b.unread(hand="fast-inserter", pole="medium-electric-pole")
-    b.read_surface("nauvis")
-    b.read_terrain("map")
-    b.run_models()
-    b.elaborate()
-    b.size()
-    b.report_rates()
-    b.asks()
-    b.place()
-    b.route(only="stale", retry_failed="changed", failed="keep", effort="normal", hand="any",
-            ug="yellow")
-    b.hands("minimize", allow="inserter,fast-inserter,bulk-inserter")
-    b.tier("minimize", allow="yellow")
-    b.judge()
-    lay_stages(b)
-    b.floorplan()
-    b.checks()
-    b.write_layout()
+def build(game):
+    d = read_surface(game, "nauvis",
+                     unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = stop_on(d, "no-destination", "cannot-carry")
+    d = read_terrain(d, "map")
+    d = run_models(d)
+    d = elaborate(d)
+    d = size(d)
+    d = report_rates(d)
+    d = asks(d)
+    d = place(d)
+    d = route(d, only="stale", retry_failed="changed", failed="keep", effort="normal",
+              hand="any", ug="yellow")
+    d = hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+    d = tier(d, "minimize", allow=["yellow"])
+    d = judge(d)
+    d = lay_stages(d)
+    d = floorplan(d)
+    d = checks(d)
+    return write_layout(d)
 
 
 if __name__ == "__main__":
-    import sys
-    code, _ctx = script.run(build, sys.argv[1], stop_on=STOP_ON, sized=SIZED,
-                            name=__file__)
-    sys.exit(code)
+    build(sys.argv[1])

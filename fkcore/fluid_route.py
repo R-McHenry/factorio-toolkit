@@ -83,10 +83,10 @@ def material(word, cat):
             if cat.has_entity(g) and cat.kind(g) == "pipe-to-ground":
                 return n, g
             if asked:
-                raise ValueError(f"route --pipe {word}: {n} has no {g} in the catalog")
+                raise ValueError(f"route(pipe={word!r}): {n} has no {g} in the catalog")
     if not asked:
         return PIPE, PTG             # the pack's default, on a catalog without it: iron
-    raise ValueError(f"route --pipe {word}: no pipe of that name or material in the catalog "
+    raise ValueError(f"route(pipe={word!r}): no pipe of that name or material in the catalog "
                      "(iron, copper, stone, or an entity such as bob-copper-pipe)")
 _CARRIERS = ("pipe", "pipe-to-ground", "pump")
 #: SPEC U4: what one unit of ``route --group-budget`` buys a failed fluid net in net searches (the

@@ -7,7 +7,7 @@ chapters: read it when a chapter points at it, not before.
 
 Your folder: `bin\` is on your PATH, so `fk` is the one command. `game\` holds your factories
 (`.fk`), your base's plot (`world.fk`), the world design (`nauvis.fk`), the surface file and the
-build script. `docs\examples\` holds the files this guide quotes.
+build script (`nauvis.build.py`, Python). `docs\examples\` holds the files this guide quotes.
 
 > **WARNING: every router issue is a hierarchy issue, and the hierarchy is yours.** The router is
 > handed one sealed module at a time, and then the trunks between modules. It is never handed a
@@ -112,26 +112,33 @@ gears = Gears @(6, 6) box (0,0) (15,15)
 fk build
 ```
 
-The build runs the steps of `game\nauvis.build.fkb` in the background and writes one line per
-step to `game\out\build.log`; it reads no game and pastes nothing (`fk apply` pastes). The
-log, as the steps land (the right-hand part of each line is cut to the width here):
+The build runs the build script, `game\nauvis.build.py`, in the background and writes one line
+per step to `game\out\build.log`; it reads no game and pastes nothing (`fk apply` pastes). The
+script is plain Python: each line calls a step on what the step before returned (`d =
+place(d)`), with its options as keywords (`hands(d, "minimize", allow=["inserter", ...])`).
+The log, as the steps land (each line is the call, then the head of its report, cut to the
+width here):
 
 ```
-[ 1/17] unread          hand=fast-inserter pole=medium-electric-pole unread hand=fast-inserter, pole=medium-electric-pole: not used (the
-[ 2/17] read_surface    nauvis                       surface nauvis: force player, terrain none, catalog base, notify nearb
-[ 4/17] elaborate                                    gears: 3 instances, 4 machines, 2 nets (0 sushi), 0 check lines
-[ 5/17] size                                         no n=auto rows: every count is as written
-[ 6/17] report_rates                                 rates gears (nominal: recipes and rate= only; belt and inserter limits are in the routed section)  (1 check lines)
-[ 7/17] asks                                         gears: 6 ends on 2 nets; 0 owed connection only
-[ 8/17] place                                        gears: 3 instances placed by their hints, 20 entities, 12x13; 3 new
-[ 9/17] route           --only stale --retry-failed changed --failed keep --effort normal --hand any --ug yellow gears: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed,
-[10/17] hands           minimize --allow inserter,fast-inserter,bulk-inserter gears: hand minimize (allowed: inserter, fast-inserter, bulk-inserter)
-[11/17] tier            minimize --allow yellow      gears: tier minimize (allowed: yellow): 20 belts, undergrounds and spl
-[12/17] judge                                        gears: verdict: complete (2 nets: every net connected, nothing leaking
-[13/17] cover robots    logistic                     gears: cover robots logistic: 1 roboports laid, 0 of the design's st
-[14/17] cover power     --pole any                   gears: cover power power pole=medium-electric-pole: 3 poles (0 bridgin
-[16/17] report_checks                                gears: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 34 entities,
+[ 1] read_surface('nauvis', fresh=False, unread={'hand': 'fast-inserter', 'pole': 'medium-electric-pol... surface nauvis: force player, terrain none, catalog base, notify nearb
+[ 4] elaborate()                                  gears: 3 instances, 4 machines, 2 nets (0 sushi), 0 check lines
+[ 5] size()                                       no n=auto rows: every count is as written
+[ 6] report_rates()                               rates gears (nominal: recipes and rate= only; belt and inserter limits  (1 check lines)
+[ 7] asks()                                       gears: 6 connections on 2 nets; 0 owed connection only
+[ 8] place()                                      gears: 3 instances placed by their hints, 20 entities, 12x13; 3 new
+[10] route(only='stale', retry_failed='changed', failed='keep', effort='normal', hand='any', ug='yellow') gears: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed,
+[11] hands('minimize', allow=['inserter', 'fast-inserter', 'bulk-inserter']) gears: hand minimize (allowed: inserter, fast-inserter, bulk-inserter)
+[12] tier('minimize', allow=['yellow'])           gears: tier minimize (allowed: yellow): 20 belts, undergrounds and spl
+[13] judge()                                      gears: verdict: complete (2 nets: every net connected, nothing leaking
+[14] cover_robots('logistic')                     gears: cover robots logistic: 1 roboports laid, 0 of the design's stan
+[15] cover_power(pole='any')                      gears: cover power power pole=medium-electric-pole: 3 poles (0 bridgin
+[17] floorplan()                                  surface nauvis: 1 plots, 0 claims, 0 marks, 34 entities composed, 65 t  (1 check lines)
+[18] report_checks()                              gears: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 34 entities,
+[19] write_layout()                               own: 0 entities of the last written .fkp files are the toolkit's own (
+verdict: complete (2 nets: every net connected, nothing leaking, every ask met)
 ```
+
+The last line is the build's verdict (the judge's, below).
 
 Each step writes `game\out\<step>.txt` with its whole report. The ones to read:
 
@@ -161,14 +168,16 @@ verdict: complete (2 nets: every net connected, nothing leaking, every ask met)
 A short net gets a line with its reason, and the verdict counts it as `design-bound` (the design
 itself caps it: a supply too small for what is asked), `limited by setting` (a setting of the
 build script capped it) or `unresolved` (anything else: a hand, a belt or a route to raise).
-The belts are the build script's `tier` line: `tier minimize --allow yellow` in the template,
-`--allow yellow,red` once you make red belts. The hands are its `hands` line: `hands minimize
---allow inserter,fast-inserter,bulk-inserter` in the template. Neither list has a default; a
-line without one stops the build and names the options. So does `route --ug any` with no `tier`
-line to follow (the template says `--ug yellow`), a burner with no `fuel=` where several fuels
-fit (`SmelterRow<n=8, recipe=iron-plate, fuel=coal>`), and `any` (a hand, a pole) with no stock
-read: the run reads it before its first build, and the template's first line, `unread
-hand=fast-inserter pole=medium-electric-pole`, says what `any` takes without one.
+The belts are the build script's `tier` call: `tier(d, "minimize", allow=["yellow"])` in the
+template, `allow=["yellow", "red"]` once you make red belts. The hands are its `hands` call:
+`hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])` in the template.
+Neither list has a default; a call without one stops the build and names the options. So does
+`route(d, ug="any")` with no `tier` step before it to follow (the template says
+`ug="yellow"`), a burner with no `fuel=` where several fuels fit (`SmelterRow<n=8,
+recipe=iron-plate, fuel=coal>`), and `any` (a hand, a pole) with no stock read: the run reads it
+before its first build, and the template's first call, `read_surface(game, "nauvis", ...,
+unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})`, says what `any` takes
+without one.
 
 `out\report_checks.txt`, the connections and the checks:
 
@@ -177,7 +186,7 @@ gears: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 34 entities, 30 edges, 
   sinks     2 of 2 makers on a net reach a sink with what they make
 check lines this run: NO_POWER 1, short-feed 1
   report_rates  short-feed gears net plates_in: iron-plate: its drivers make 75.0/min at most, its consumers would take 240.0/min, so they run at about 31% for it; `fk plan iron-plate 240/min` sizes the drivers
-  floorplan     NO_POWER nauvis gears: its grid reaches no generator (bridge it: floorplan --bridge-power)
+  floorplan     NO_POWER nauvis gears: its grid reaches no generator (bridge it: floorplan(d, bridge_power=True))
 ```
 
 - `2 connected, 0 open, 0 unrouted`: every net reaches every machine it names. `0 SPILL`: no
@@ -186,20 +195,21 @@ check lines this run: NO_POWER 1, short-feed 1
 - `short-feed` is the rates table again as a check: the row is plate-short, and the line names
   the `fk plan` call that sizes a supply for it.
 - `NO_POWER` is loud because nothing in the factory runs without it. On paper the file has no
-  generator; in your base the `floorplan --bridge-power` step of the build script joins the
+  generator; in your base the build script's `floorplan(d, bridge_power=True)` joins the
   factory's poles to the plant's grid, and the line goes away. A check line never stops the build
-  unless the build script's `stop_on` names it.
+  unless the build script names its code in a `stop_on(d, ...)` call.
 
 ## 6. Build it in the game
 
 ```
-fk build
+fk apply
 ```
 
-The same steps, and then the game ones: `diff` (what stands against the design), `report_bom`
-(what the network has in stock for it) and `apply` (the paste). It runs in the background;
-`fk status` shows the nets as the router left them and the log's last lines, and `fk wait build`
-waits for the end. In the game the apply line has this shape:
+The paste of the layout the last build wrote, in three parts on one read of the game: the diff
+(what stands against the design), the live stock (what the network has in stock for it) and the
+paste of what is stale. A hand edit the diff lists holds the paste (`by-hand`); `fk apply --yes`
+pastes over it. It waits for a running build, so it never pastes a layout half written (`fk
+wait build` waits for the build alone). In the game the apply line has this shape:
 
 ```
 apply nauvis area X0,Y0,X1,Y1 (robots, force player): 34 entities designed, N ghosts placed, K where designed
@@ -274,7 +284,7 @@ the lines it prints, and the check lines you meet at that stage:
 7. `library-lines.fk`: the library's cells, every one with its ports.
 8. `ribbon-bus.fk`, `bus4.fk`: belts side by side, a bus, taps.
 9. `mall-loop.fk`, `mall.fk`, `belt-switch.fk`: malls; circuits; a switch on a belt.
-10. `power-shed.fk`, `steam.fk`: power, a switch, `cover power`.
+10. `power-shed.fk`, `steam.fk`: power, a switch, `cover_power`.
 11. `red-chain.fk`: a sealed module with ports; compiled once; `fk status`, `fk route NET`.
 12. `busbase.fk`: a world design of plots.
 13. The lab surface: `fk lab`, `fk standin`, `fk measure`, `fk capture slot`.

@@ -21,7 +21,7 @@ import tempfile
 import unittest
 
 from fkcore import avail, expand, supply
-from fkcore import fkb as fkbmod, script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.fragments import FragmentError
@@ -57,17 +57,22 @@ terrain  none
 catalog  base
 place gear = shop origin 0,0 rot 0 box 0,0 29,19
 """
-SHOP_SCRIPT = """\
-unread          hand=fast-inserter pole=medium-electric-pole
-read_surface    mall
-read_terrain    none
-elaborate
-place
-route           --only stale --effort normal --hand any --ug yellow
-cover power     --pole any
-report_checks
-write_layout
-"""
+def shop_script(hand="any", pole="any"):
+    """The mall's build: the route and the poles take ``hand`` and ``pole``."""
+    def steps_(game):
+        d = B.read_surface(game, "mall", cat=CAT,
+                           unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+        d = B.read_terrain(d, "none")
+        d = B.elaborate(d, sized=False)
+        d = B.place(d)
+        d = B.route(d, only="stale", effort="normal", hand=hand, ug="yellow")
+        d = B.cover_power(d, pole=pole)
+        d = B.checks(d)
+        return B.write_layout(d)
+    return steps_
+
+
+SHOP_SCRIPT = shop_script()
 
 
 def row(name, stock=0, enabled=True, known=True):
@@ -300,20 +305,23 @@ class ScriptTest(unittest.TestCase):
     def setUp(self):
         self.dir = tmp()
         self.addCleanup(gone, self.dir)
-        for name, text in (("shop.fk", SHOP_FK), ("mall.surface", SHOP_SURFACE),
-                           ("mall.build.fkb", SHOP_SCRIPT)):
+        for name, text in (("shop.fk", SHOP_FK), ("mall.surface", SHOP_SURFACE)):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
         avail._snapshot, avail._notes = avail.Snapshot(), []
-        self.script = os.path.join(self.dir, "mall.build.fkb")
+        self.script = SHOP_SCRIPT
+
+    def call(self, script):
+        return buildrun.call(script, self.dir, echo=lambda _l: None, resume=False)
 
     def tearDown(self):
         avail._snapshot, avail._notes = avail.Snapshot(), []
 
     def run_build(self, rows):
         avail.save(self.dir, sup(*rows), "test")
-        code, ctx = scriptmod.run_fkb(self.script, CAT, echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0)
+        got = self.call(self.script)
+        self.assertEqual(got.code, 0, got.lines())
+        ctx = got.value
         with open(os.path.join(self.dir, "out", "route.txt"), encoding="utf-8") as fh:
             route_txt = fh.read()
         with open(os.path.join(self.dir, "out", "cover_power.txt"), encoding="utf-8") as fh:
@@ -347,16 +355,12 @@ class ScriptTest(unittest.TestCase):
         # they could be built keeps exactly those. Its own script (--hand fast-inserter) lays them
         # first; the next build takes the lowest rung and gives up the hand robots cannot build,
         # in place and without re-routing the net.
-        fast_script = SHOP_SCRIPT.replace("--hand any", "--hand fast-inserter")
-        path = os.path.join(self.dir, "fast.build.fkb")
-        with open(self.script, encoding="utf-8") as fh:
-            default = fh.read()
-        with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(fast_script)
+        fast_script = shop_script(hand="fast-inserter")
         avail.save(self.dir, sup(row("inserter", 50), row("fast-inserter", 40),
                                  row("medium-electric-pole", 93, enabled=False)), "test")
-        code, ctx = scriptmod.run_fkb(path, CAT, echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0)
+        got = self.call(fast_script)
+        self.assertEqual(got.code, 0, got.lines())
+        ctx = got.value
         built = {e.name for e in ctx.layouts["gear"].entities.values()
                  if e.owner.startswith("~") and CAT.kind(e.name) == "inserter"}
         self.assertEqual(built - {"long-handed-inserter"}, {"fast-inserter"})   # long: 2 tiles
@@ -364,8 +368,6 @@ class ScriptTest(unittest.TestCase):
         # short one, f652a77; every short one is rehanded)
         fast = sum(1 for e in ctx.layouts["gear"].entities.values()
                    if e.owner.startswith("~") and e.name == "fast-inserter")
-        with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(default)
         ctx, route_txt, _cover = self.run_build(list(KIT.values()))
         hands = {e.name for e in ctx.layouts["gear"].entities.values()
                  if e.owner.startswith("~") and CAT.kind(e.name) == "inserter"}
@@ -375,15 +377,10 @@ class ScriptTest(unittest.TestCase):
                       "cannot build, to inserter", route_txt)
 
     def test_a_pole_typo_is_an_error_line_not_a_traceback(self):
-        path = os.path.join(self.dir, "mall.build.fkb")
-        with open(self.script, encoding="utf-8") as fh:
-            text = fh.read().replace("--pole any", "--pole mediun-electric-pole")
-        with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
         avail.save(self.dir, sup(*KIT.values()), "test")
-        with self.assertRaises(fkbmod.FkbError) as got:
-            scriptmod.run_fkb(self.script, CAT, echo=lambda _l: None, resume=False)
-        self.assertIn("not an electric pole", str(got.exception))
+        got = self.call(shop_script(pole="mediun-electric-pole"))
+        self.assertEqual(got.code, 2, got.lines())
+        self.assertIn("not an electric pole", got.error)
 
 
 class AgentWrapperTest(unittest.TestCase):

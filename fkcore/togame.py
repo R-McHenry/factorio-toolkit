@@ -5,7 +5,7 @@ and pasting it there, are commands of their own, outside the build:
 
 - ``fk diff LAYOUT`` (``diff``): what stands against the layout, what a paste would do, the
   hand edits it would replace; with ``--stock`` also what is still to build against the
-  network's stock and the force's research (a ``.fkb`` line ``report_bom --stock live``). It
+  network's stock and the force's research (``bom_live``). It
   saves what the next build reads of the game: the force's hands (``out/force.json``) and,
   with ``--stock``, what robots can build (``out/avail.json``);
 - ``fk apply LAYOUT`` (``apply``): the paste.
@@ -20,15 +20,15 @@ record of what the toolkit pasted is game\\'s, and a stage is pasted by taking i
 first. Nothing of a build's memory is needed: the commands run on another machine than the
 build did, on a copy of the folder.
 
-**A script's game lines.** ``fk apply LAYOUT --script NAME.build.fkb`` runs the game lines a
-script lists (``diff``, ``report_bom --stock live``, ``apply``) in the script's order, with
-its options for each and its ``stop_on`` codes (a hand edit the diff finds holds the paste
-when the script names ``by-hand``). A ``.py`` build script names them as ``GAME``.
+**No game in a build script** (SPEC B2, B3). A build script reads source and writes layouts;
+these commands are where a game is read and written, on what it wrote. ``fk apply LAYOUT
+--diff-first`` is the diff, the live stock and the paste of what is stale, in that order, on
+one read of the game (``checked``).
 
 **The game steps.** ``diff_step``, ``bom_live`` and ``apply_step`` run on a ``Game``: the
 written design and the link (``fkcore.link``). Each returns (report lines, findings), and
-``lines`` runs them in order, writes each one's report (``out/<step>.txt``) and says its
-summary line.
+``lines`` runs them in order (``GameLine``s, ``line``), writes each one's report
+(``out/<step>.txt``) and says its summary line.
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ from dataclasses import dataclass, field
 
 from . import arms as armsmod
 from . import avail as availmod
-from . import cells, fkb, fkp, look
+from . import cells, fkp, look
 from . import own as ownmod
 from . import pack as packmod
 from . import placements as placementsmod
@@ -49,13 +49,13 @@ from .catalog import Catalog
 from .elaborate import Check
 from .steps import StepError, _invariant_checks, landfill_tiles
 
-__all__ = ["GameError", "Game", "read", "where", "folder", "run", "lines", "script_lines",
-           "diff", "apply", "diff_step", "apply_step", "bom_live", "save_hands", "FORCE_FILE",
-           "LAYOUT_FILE", "DEFAULT_GAME"]
+__all__ = ["GameError", "Game", "GameLine", "line", "read", "where", "folder", "run", "lines",
+           "diff", "apply", "checked", "diff_step", "apply_step", "bom_live", "save_hands",
+           "FORCE_FILE", "LAYOUT_FILE"]
 
 #: in out/: the force's hands, saved by the diff for the next build
 FORCE_FILE = "force.json"
-#: in out/: the build that wrote the layout (``Build.write_layout``)
+#: in out/: the build that wrote the layout (``build.write_layout``)
 LAYOUT_FILE = "layout.json"
 
 
@@ -182,71 +182,37 @@ def read(layout, cat=None, echo=print, link=None, label=None) -> Game:
     return g
 
 
-#: the game lines a ``.py`` build script may name as its own (``GAME = togame.DEFAULT_GAME``);
-#: a script without ``GAME`` has none
-DEFAULT_GAME = ("diff --scope stale", "report_bom --stock live", "apply --scope stale")
+@dataclass(frozen=True)
+class GameLine:
+    """One game step to run on a written layout: ``cmd`` (``diff``, ``apply``, ``report_bom``,
+    the live stock) and its ``options`` ({name: value}: ``scope``, ``area``, ``plot``,
+    ``confirm``, ``yes``, ``over_foreign``, ``hold``, ``relay_hands``)."""
+    cmd: str
+    options: tuple = ()
+
+    @property
+    def text(self):
+        o = dict(self.options)
+        return " ".join([self.cmd] + [f"{k}={v}" if v is not True else k
+                                      for k, v in o.items() if v not in (None, False)])
 
 
-def load_py(path):
-    """A ``.py`` build script's module (its top level run, not its ``build``)."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location(
-        "fk_game_" + os.path.splitext(os.path.basename(path))[0].replace(".", "_"), path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def script_text(script):
-    """A build script's lines as ``.fkb`` text: a ``.fkb`` as it is; a ``.py`` as its game lines
-    (``GAME``, each a ``.fkb`` line such as ``"apply --scope stale"``) and its ``STOP_ON`` as
-    ``stop_on`` lines."""
-    if script.endswith(".py"):
-        mod = load_py(script)
-        game = getattr(mod, "GAME", ())
-        if isinstance(game, str):
-            game = (game,)
-        return "\n".join(list(game) + [f"stop_on {c}" for c in getattr(mod, "STOP_ON", ())]) + "\n"
-    with open(script, encoding="utf-8") as fh:
-        return fh.read()
-
-
-def script_lines(script, extra=None, only=None, frm=None, to=None):
-    """The game lines of a build script (``.fkb``, or a ``.py``'s ``GAME``), in its order, and
-    its ``stop_on`` codes. ``only``: the steps wanted (``("diff", "report_bom")`` for ``fk
-    diff``). ``frm``, ``to``: steps of the script (NAME, or NAME:K for its K-th time); only
-    the game lines between them. -> ([fkb.Line], {codes}, whether a write_layout line stands
-    in that range; a ``.py`` writes its layout in ``build``, so True)"""
-    every = fkb.with_options(fkb.parse(script_text(script), script), extra)
-    for ln in every:
-        if script.endswith(".py") and ln.cmd != "stop_on" and not fkb.game_line(ln):
-            raise StepError(f"{script}: GAME names game lines only (diff, report_bom, "
-                            f"apply), not {ln.cmd!r}: the design steps go in build(b)")
-    names = [ln.cmd for ln in every]
-    first = fkb.at(names, frm) if frm else 0
-    last = fkb.at(names, to) if to else len(every) - 1
-    stops = {"malformed"} | {fkb.stop_code(a) for ln in every if ln.cmd == "stop_on"
-                             for a in ln.args}
-    todo = [ln for ln in every[first:last + 1]
-            if fkb.game_line(ln) and (only is None or ln.cmd in only)]
-    wrote = script.endswith(".py") or any(ln.cmd == "write_layout" for ln in every[first:last + 1])
-    return todo, stops, wrote
-
-
-def line(cmd, *args):
-    """A game line made here: ``line("diff", "--yes")``."""
-    return fkb.Line(0, cmd, list(args), " ".join([cmd] + list(args)), False)
+def line(cmd, **options):
+    """A game line: ``line("diff", yes=True)``, ``line("apply", scope="stale", area=(...))``."""
+    if cmd not in ("diff", "apply", "report_bom"):
+        raise StepError(f"{cmd} is no game step (diff, report_bom, apply)")
+    return GameLine(cmd, tuple(options.items()))
 
 
 def game_step(g, ln):
     """One game line run on ``g``. -> (report lines, findings)."""
     if ln.cmd == "diff":
-        return diff_step(g, ln.args)
+        return diff_step(g, **dict(ln.options))
     if ln.cmd == "apply":
-        return apply_step(g, ln.args)
+        return apply_step(g, **dict(ln.options))
     if ln.cmd == "report_bom":
         return bom_live(g)
-    raise StepError(f"{ln.cmd} is no game line (diff, report_bom --stock live, apply)")
+    raise StepError(f"{ln.cmd} is no game step (diff, report_bom, apply)")
 
 
 def _stopping(stops, checks):
@@ -256,7 +222,7 @@ def _stopping(stops, checks):
 
 
 def lines(layout, todo, *, stop_on=(), cat=None, echo=print, link=None, label=None, game=None):
-    """Run the game lines ``todo`` ([fkb.Line]) on the written layout, in order, on one
+    """Run the game lines ``todo`` ([GameLine]) on the written layout, in order, on one
     ``Game`` (the live stock reads the diff before it). Each writes ``out/<step>.txt`` and
     says its summary line; a finding of a ``stop_on`` code ends them there.
     -> (exit code: 0 all ran, 1 stopped by a finding, 2 no layout; the Game or None)."""
@@ -265,7 +231,7 @@ def lines(layout, todo, *, stop_on=(), cat=None, echo=print, link=None, label=No
     except (GameError, OSError, surfacemod.SurfaceError, fkp.FkpError) as exc:
         echo(f"error: {exc}")
         return 2, None
-    g.stops |= {fkb.stop_code(c) for c in stop_on}
+    g.stops |= {str(c).lower() for c in stop_on}
     os.makedirs(g.out, exist_ok=True)
     written, code = set(), 0
     began = time.monotonic()
@@ -276,7 +242,7 @@ def lines(layout, todo, *, stop_on=(), cat=None, echo=print, link=None, label=No
             t0 = time.monotonic()
             report, checks = game_step(g, ln)
             took = time.monotonic() - t0
-            timings.write(f"{ln.cmd:<14} line {ln.n:>3}  {took:8.1f} s  (at {t0 - began:7.1f} s)\n")
+            timings.write(f"{ln.cmd:<14} {k + 1:>3}  {took:8.1f} s  (at {t0 - began:7.1f} s)\n")
             report = report + availmod.drain()
             g.found += [(ln.cmd, c) for c in checks]
             text = [f"# {ln.text}   (fk {ln.cmd} {name})"] + report
@@ -302,7 +268,7 @@ def lines(layout, todo, *, stop_on=(), cat=None, echo=print, link=None, label=No
 def said_stop(g, ln, stops, rest, written):
     """The run stops at ``ln``: said, with every hand edit a held paste names; the lines of
     ``rest`` say they did not run."""
-    why = (f"stopped at line {ln.n} ({ln.cmd}): {len(stops)} {stops[0].code} "
+    why = (f"stopped at {ln.cmd}: {len(stops)} {stops[0].code} "
            f"line(s), first: {stops[0]}")
     g.echo(why)
     hand = [c for c in stops if c.code == "by-hand"]
@@ -316,7 +282,7 @@ def said_stop(g, ln, stops, rest, written):
             continue
         with open(os.path.join(g.out, f"{later.cmd}.txt"), "w", encoding="utf-8",
                   newline="\n") as fh:
-            fh.write(f"# {later.text}   (line {later.n} of {os.path.basename(g.script)})\n"
+            fh.write(f"# {later.text}   ({os.path.basename(g.script)})\n"
                      f"not run: {why}\n")
         written.add(later.cmd)
 
@@ -326,86 +292,41 @@ def diff(layout, *, stock=False, confirm=False, yes=False, over_foreign=False, a
     """``fk diff LAYOUT``. -> (exit code, Game): ``game.last_diff`` is the report,
     ``game.last_plan`` what a paste would do, ``game.found`` the findings. ``how``:
     ``lines``'s."""
-    args = _words(confirm=confirm, yes=yes, over_foreign=over_foreign, area=area, plot=plot)
-    todo = [line("diff", *args)] + ([line("report_bom", "--stock", "live")] if stock else [])
+    todo = [line("diff", confirm=confirm, yes=yes, over_foreign=over_foreign, area=area,
+                 plot=plot)] + ([line("report_bom")] if stock else [])
     return lines(layout, todo, **how)
 
 
 def apply(layout, *, confirm=False, over_foreign=False, hold=False, area=None, plot=None, **how):
     """``fk apply LAYOUT``: the paste. -> (exit code, Game). ``how``: ``lines``'s."""
-    args = _words(confirm=confirm, over_foreign=over_foreign, hold=hold, area=area, plot=plot)
-    return lines(layout, [line("apply", *args)], **how)
-
-
-def _words(**options):
-    out = []
-    for k, v in options.items():
-        if v is True:
-            out.append(f"--{k.replace('_', '-')}")
-        elif v not in (None, False):
-            out += [f"--{k.replace('_', '-')}", str(v)]
-    return out
+    return lines(layout, [line("apply", confirm=confirm, over_foreign=over_foreign, hold=hold,
+                               area=area, plot=plot)], **how)
 
 
 def checked(layout, *, confirm=False, over_foreign=False, hold=False, yes=False, area=None,
             plot=None, **how):
-    """``fk apply LAYOUT --diff-first``: the diff, the live stock and the paste of what is stale
-    (``DEFAULT_GAME``), on one read of the game. A hand edit the diff lists holds the paste
-    (``by-hand``) unless ``yes``. -> (exit code, Game). ``how``: ``lines``'s."""
-    both = _words(confirm=confirm, over_foreign=over_foreign, area=area, plot=plot)
-    extra = ["diff " + " ".join(both + (["--yes"] if yes else [])),
-             "apply " + " ".join(both + (["--hold"] if hold else []))]
-    todo = fkb.with_options(fkb.parse("\n".join(DEFAULT_GAME) + "\n", "apply"), extra)
+    """``fk apply LAYOUT --diff-first``: the diff, the live stock and the paste of what is stale,
+    on one read of the game. A hand edit the diff lists holds the paste (``by-hand``) unless
+    ``yes``. -> (exit code, Game). ``how``: ``lines``'s."""
+    both = dict(confirm=confirm, over_foreign=over_foreign, area=area, plot=plot)
+    todo = [line("diff", scope="stale", yes=yes, **both), line("report_bom"),
+            line("apply", scope="stale", hold=hold, **both)]
     return lines(layout, todo, stop_on=("by-hand",), **how)
 
 
-def run(what, layout, *, script=None, extra=None, frm=None, to=None, diff_first=False, **how):
-    """The command ``fk diff`` (``what`` = "diff") or ``fk apply`` on ``LAYOUT``. With
-    ``script`` (a ``.fkb``, by path or by name in the game folder) the script's own game lines
-    run, with their options and its ``stop_on``: for ``diff`` its diff and live stock lines, for
-    ``apply`` all of them, the diff first when the script has it there. ``extra``: ``--with``
-    specs for this run; ``confirm``, ``over_foreign``, ``yes`` and ``hold`` are added to the
-    script's diff and apply lines. ``frm``, ``to``: only the game lines between those steps of
-    the script. Without ``script``, ``how`` is ``diff``'s or ``apply``'s.
+def run(what, layout, *, diff_first=False, **how):
+    """The command ``fk diff`` (``what`` = "diff") or ``fk apply`` on ``LAYOUT``.
     -> (exit code, Game): the Game's ``found``, ``last_diff`` and ``last_plan`` are the
-    result; ``link_error`` says why no game was read. ``diff_first`` (apply, no ``script``):
-    ``checked``."""
-    if script is None:
-        if what == "apply" and diff_first:
-            how.pop("stock", None)
-            return checked(layout, **how)
-        if what == "diff":
-            how.pop("hold", None)
-        else:
-            how.pop("stock", None)
-            how.pop("yes", None)
-        return (diff if what == "diff" else apply)(layout, **how)
-    echo = how.get("echo", print)
-    try:
-        root = folder(layout)
-        path = script if os.path.isabs(script) else os.path.join(root, script)
-        have = {ln.cmd for ln in fkb.parse(script_text(path), script)}
-        extra = list(extra or ())
-        for s in ("diff", "apply"):
-            if s in have:
-                extra += [f"{s} --confirm"] if how.get("confirm") else []
-                extra += [f"{s} --over-foreign"] if how.get("over_foreign") else []
-        if how.get("yes") and "diff" in have:
-            extra.append("diff --yes")
-        if what == "apply" and how.get("hold") and "apply" in have:
-            extra.append("apply --hold")
-        todo, stops, _wrote = script_lines(
-            path, extra, ("diff", "report_bom") if what == "diff" else None, frm, to)
-    except (GameError, OSError, StepError) as exc:
-        echo(f"error: {exc}")
-        return 2, None
-    if not todo and path.endswith(".py"):
-        echo(f"error: {os.path.basename(path)} names no game lines: give it GAME (GAME = "
-             f"togame.DEFAULT_GAME is a diff, the live stock and the paste), or run "
-             f"fk {what} without --script")
-        return 2, None
-    how = {k: v for k, v in how.items() if k in ("cat", "echo", "link", "game")}
-    return lines(layout, todo, stop_on=stops, label=os.path.basename(path), **how)
+    result; ``link_error`` says why no game was read. ``diff_first`` (apply): ``checked``."""
+    if what == "apply" and diff_first:
+        how.pop("stock", None)
+        return checked(layout, **how)
+    if what == "diff":
+        how.pop("hold", None)
+    else:
+        how.pop("stock", None)
+        how.pop("yes", None)
+    return (diff if what == "diff" else apply)(layout, **how)
 
 
 def _area(spec):
@@ -572,7 +493,7 @@ def _reach(g):
     if ports:
         msg += (f"; {len(ports)} of them are roboports, which bring no robots where none reach "
                 "them: lay one inside a standing network's area first")
-    msg += "; `stop_on reach` holds such a paste"
+    msg += "; lay a roboport in reach first, or let the robots of a standing network come"
     lines = [f"  REACH: {len(far)} ghosts out of every construction area:"]
     lines += [f"    {name(row)}" for row in far[:_REACH_SHOWN]]
     if len(far) > _REACH_SHOWN:
@@ -638,13 +559,18 @@ def _link(g):
 
 
 def _scope(g, o):
-    """(area, key prefixes) from --area X0,Y0,X1,Y1 and --plot NAME[,NAME]; None, None = all."""
-    area = _area(o["area"]) if isinstance(o.get("area"), str) else None
+    """(area, key prefixes) from ``area`` ((x0, y0, x1, y1), or the command's X0,Y0,X1,Y1) and
+    ``plot`` (names, or the command's NAME[,NAME]); None, None = all."""
+    a = o.get("area")
+    area = _area(a) if isinstance(a, str) else (tuple(int(v) for v in a) if a else None)
     keys = None
-    if isinstance(o.get("plot"), str):
-        keys = [f"{g.surface.name}:{p}/" for p in o["plot"].split(",")]
+    plots = o.get("plot")
+    if isinstance(plots, str):
+        plots = [p for p in plots.split(",") if p]
+    if plots:
+        keys = [f"{g.surface.name}:{p}/" for p in plots]
         if area is None:
-            boxes = [g.composed.plots[p].box() for p in o["plot"].split(",")
+            boxes = [g.composed.plots[p].box() for p in plots
                      if p in g.composed.plots]
             if boxes:
                 area = (min(b[0] for b in boxes) - 2, min(b[1] for b in boxes) - 2,
@@ -659,8 +585,12 @@ def _net_items(g):
             for n, net in flat.nets.items()}
 
 
-def diff_step(g, args):
-    o = fkb.opts(args, scope="all", confirm=False, yes=False, over_foreign=False)
+def diff_step(g, *, scope="all", confirm=False, yes=False, over_foreign=False, area=None,
+              plot=None):
+    """What stands in the game against the design, and what a paste would do. -> (report
+    lines, findings)."""
+    o = dict(scope=scope, confirm=confirm, yes=yes, over_foreign=over_foreign, area=area,
+             plot=plot)
     if g.composed is None:
         return ["diff: no composed surface yet (floorplan first)"], []
     r = _link(g)
@@ -832,9 +762,11 @@ def _placements(g):
     return placementsmod.explaining(placementsmod.load(g.root, g.surface.name), g.composed)
 
 
-def apply_step(g, args):
-    o = fkb.opts(args, scope="all", confirm=False, over_foreign=False, hold=False,
-              relay_hands=False)
+def apply_step(g, *, scope="all", confirm=False, over_foreign=False, hold=False,
+               relay_hands=False, area=None, plot=None):
+    """The paste. -> (report lines, findings)."""
+    o = dict(scope=scope, confirm=confirm, over_foreign=over_foreign, hold=hold,
+             relay_hands=relay_hands, area=area, plot=plot)
     if g.composed is None:
         return ["apply: no composed surface yet (floorplan first)"], []
     if g.composed.problems:

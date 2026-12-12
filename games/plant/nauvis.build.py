@@ -1,0 +1,27 @@
+"""The build of games/plant (written from its .fkb when the .fkb format went).
+
+It reads source and writes layouts; fk diff and fk apply hold what it wrote against a
+game."""
+import sys
+
+from fkcore.build import *  # noqa: F403 - the steps
+
+
+def build(game, fresh=False):
+    d = read_surface(game, 'nauvis', fresh=fresh, unread={'hand': 'fast-inserter',
+                     'pole': 'medium-electric-pole'})
+    d = stop_on(d, 'invariant')
+    d = elaborate(d)
+    d = size(d)
+    d = place(d)
+    d = route(d, only='stale', hand='inserter', ug='yellow')
+    d = cover_robots(d, 'logistic')
+    d = cover_power(d, pole='medium-electric-pole')
+    d = floorplan(d)
+    d = checks(d)
+    d = write_layout(d)
+    return d
+
+
+if __name__ == "__main__":
+    build(sys.argv[1], fresh="--fresh" in sys.argv[2:])

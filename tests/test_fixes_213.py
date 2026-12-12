@@ -1,7 +1,6 @@
 """2.1.3, the small fixes from the runs (review of 2026-10-31): read-terrain merges an area into
 the file, and a stop_on word matches a check whether it is written with dashes or
 underscores."""
-import types
 import contextlib
 import io
 import json
@@ -13,11 +12,12 @@ from unittest import mock
 
 from fkcore import __main__ as cli
 from fkcore import terrain
-from fkcore import fkb as fkbmod, script as scriptmod
+from fkcore import build as B
+from fkcore import buildrun
 from fkcore.elaborate import Check
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-TEMPLATE = os.path.join(ROOT, "kickoff", "template", "game", "nauvis.build.fkb")
+TEMPLATE = os.path.join(ROOT, "kickoff", "template", "game", "nauvis.build.py")
 
 
 def block(area, water=(), resources=None, tick=7):
@@ -92,21 +92,22 @@ class TerrainMergeTest(unittest.TestCase):
 
 class StopOnTest(unittest.TestCase):
     def ctx(self, *words):
-        return types.SimpleNamespace(stops={"malformed"} | {fkbmod.stop_code(w)
-                                                           for w in words})
+        """The stop codes of a build whose script says ``stop_on(d, *words)``."""
+        d = B.stop_on(B.Draft(ROOT), *words)
+        return d.stops
 
     def test_no_power_holds_the_paste_either_way_it_is_written(self):
         # 10-30 run: a steel row stood unpowered, and the paste went in anyway
         checks = [Check("NO_POWER", "main st_sm/f1", "all 25 spots are taken")]
         for word in ("NO_POWER", "no_power", "no-power"):
             with self.subTest(word=word):
-                self.assertEqual(scriptmod._stopping(self.ctx(word), checks), checks)
-        self.assertEqual(scriptmod._stopping(self.ctx("no-route"), checks), [])
+                self.assertEqual(buildrun._stopping(self.ctx(word), checks), checks)
+        self.assertEqual(buildrun._stopping(self.ctx("no-route"), checks), [])
 
     def test_a_dash_word_still_matches_a_dash_check(self):
         checks = [Check("cannot-carry", "net cu", "consumer mp takes no copper-plate")]
-        self.assertEqual(scriptmod._stopping(self.ctx("cannot_carry"), checks), checks)
-        self.assertEqual(scriptmod._stopping(self.ctx("cannot-carry"), checks), checks)
+        self.assertEqual(buildrun._stopping(self.ctx("cannot_carry"), checks), checks)
+        self.assertEqual(buildrun._stopping(self.ctx("cannot-carry"), checks), checks)
 
 
 class CaptureTest(unittest.TestCase):
@@ -155,27 +156,19 @@ class RequestTest(unittest.TestCase):
 
 
 class DryRunTest(unittest.TestCase):
-    """10-31 run: "a dry run (`--to report_bom`) saves its routes to world.fkp". The template runs
-    write_layout after report_bom; a build that stops at report_bom must leave every .fkp as it
-    was, in the flow and through the player's fk (design here, game steps on the host)."""
+    """10-31 run: "a dry run (`--to report_bom`) saves its routes to world.fkp". The build runs
+    write_layout after report_bom; a build that ends at report_bom must leave every .fkp as it
+    was."""
 
     @classmethod
     def setUpClass(cls):
         cls.run_dir = tempfile.mkdtemp(prefix="fkdry-")
         game = os.path.join(cls.run_dir, "game")
         shutil.copytree(os.path.join(ROOT, "games", "nauvis"), game)
-        with open(os.path.join(game, "nauvis.build.fkb"), encoding="utf-8") as fh:
-            lines = fh.read().splitlines()
-        out = []
-        for line in lines:                 # the template's order: diff, report_bom, write_layout
-            if line.startswith(("report_bom", "write_layout")):
-                continue
-            out.append(line)
-            if line.startswith("diff"):
-                out += ["report_bom      --stock live", "write_layout"]
-        with open(os.path.join(game, "nauvis.build.fkb"), "w", encoding="utf-8",
-                  newline="\n") as fh:
-            fh.write("\n".join(out) + "\n")
+        with open(os.path.join(game, "nauvis.build.py"), encoding="utf-8") as fh:
+            text = fh.read()
+        # the build's order: report_bom, then write_layout
+        assert text.index("report_bom(d") < text.index("write_layout(d"), text
         with open(os.path.join(game, "main.fk"), encoding="utf-8") as fh:
             src = fh.read()
         moved = src.replace("recipe=inserter>                 @(58, 22)",
@@ -200,10 +193,10 @@ class DryRunTest(unittest.TestCase):
     def test_the_flow_writes_no_fkp(self):
         before = self.fkps()
         with mock.patch.dict(os.environ, {"FK_LINK": "off"}):
-            code, ctx = scriptmod.run_fkb(os.path.join(self.game, "nauvis.build.fkb"), to="report_bom",
-                                 echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
-        self.assertIn("route", ctx.plan_steps)
+            ran = buildrun.run(os.path.join(self.game, "nauvis.build.py"), self.game,
+                               until="report_bom", echo=lambda _l: None, resume=False)
+        self.assertEqual(ran.code, 0, ran.log)
+        self.assertTrue(any(" route(" in ln for ln in ran.log), ran.log)
         self.assertEqual(self.fkps(), before)
 
 

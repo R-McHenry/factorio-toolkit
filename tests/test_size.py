@@ -13,7 +13,7 @@ import tempfile
 import unittest
 
 from fkcore import __main__ as cli, fkp, lang, rates, size
-from fkcore import fkb as fkbmod, script as scriptmod
+from fkcore import build as B, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 from fkcore.lang import FkSyntaxError
@@ -353,33 +353,53 @@ class FlowTest(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
+    @staticmethod
+    def full(game):
+        d = B.read_surface(game, "nauvis", cat=CAT,
+                           unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+        d = B.read_terrain(d, "none")
+        d = B.elaborate(d)
+        d = B.size(d)
+        d = B.report_rates(d)
+        d = B.place(d)
+        d = B.route(d, only="stale", ug="yellow")
+        d = B.report_rates(d)
+        return B.write_layout(d)
+
+    @staticmethod
+    def unsized(game):
+        d = B.read_surface(game, "nauvis", cat=CAT,
+                           unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+        d = B.read_terrain(d, "none")
+        return B.elaborate(d, sized=False)
+
     def game(self, fk, surface_extra="", script=None, plot="96x64"):
         files = {"main.fk": fk,
                  "nauvis.surface": f"surface nauvis\nterrain none\n"
-                                   f"place main = main origin 0,0 rot 0 box {plot_box(plot)}\n{surface_extra}",
-                 "nauvis.build.fkb": script or ("unread hand=fast-inserter pole=medium-electric-pole\n"
-                                                "read_surface nauvis\nread_terrain none\n"
-                                                "elaborate\nsize\nreport_rates\n"
-                                                "place\nroute --only stale --ug yellow\n"
-                                                "report_rates\nwrite_layout\n")}
+                                   f"place main = main origin 0,0 rot 0 box {plot_box(plot)}\n{surface_extra}"}
         for name, text in files.items():
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-        return os.path.join(self.dir, "nauvis.build.fkb")
+        return script or self.full
+
+    def go(self, script, to=None):
+        """The build ``script`` (a function of the game folder) under a run, ended once the step
+        ``to`` returns. -> BuildRun; ``load()`` is the last step's draft."""
+        return buildrun.call(script, self.dir, echo=lambda _line: None, resume=False, until=to)
 
     def read(self, *parts):
         with open(os.path.join(self.dir, *parts), encoding="utf-8") as fh:
             return fh.read()
 
-    def build(self, script, **kw):
-        code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _line: None, resume=False, **kw)
-        self.assertEqual(code, 0, ctx.log)
-        return ctx
+    def build(self, script, to=None):
+        got = self.go(script, to)
+        self.assertEqual(got.code, 0, got.log)
+        return got
 
     def test_size_then_place_then_a_rebuild_keeps_the_counts(self):
         script = self.game(RED, "target automation-science-pack 1/s\n")
         ctx = self.build(script, to="size")
-        self.assertIn("[ 5/10] size", ctx.log[-1])
+        self.assertIn("[ 4] size", ctx.log[-1])
         txt = self.read("out", "size.txt")
         self.assertIn("sized: iron_ore n=4 (auto), copper_ore n=2 (auto), coal n=1 (auto), "
                       "iron n=7 (auto), copper n=4 (auto), gears n=1 (auto), red n=10 (auto)", txt)
@@ -409,7 +429,7 @@ class FlowTest(unittest.TestCase):
         self.assertIn("red n=12 (auto)", txt)
         self.assertIn("the committed layout has n=10: the row grows by 2", txt)
         self.assertIn("red: stale", self.read("out", "place.txt"))
-        self.assertEqual(len(ctx.flats["main"].insts["red"].machines), 12)
+        self.assertEqual(len(ctx.load().flats["main"].insts["red"].machines), 12)
 
     def test_a_row_grown_into_the_next_says_fit_and_the_writer_refuses_it(self):
         """SPEC J6, I1: two entities on a cell are a finding where a step finds them; the
@@ -417,9 +437,9 @@ class FlowTest(unittest.TestCase):
         # 2 packs/s: 4 iron/s for the gears, 12.8 furnaces -> 13, x 16 to 42, into copper at 40
         script = self.game(RED.replace("@(46, 14)", "@(40, 14)"),
                            "target automation-science-pack 2/s\n")
-        code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _line: None, resume=False)
-        self.assertEqual(code, 1)                               # write_layout: two on a cell
-        self.assertEqual(ctx.sized.counts("main"), dict(iron_ore=8, copper_ore=4, coal=1, iron=13,
+        ctx = self.go(script)
+        self.assertEqual(ctx.code, 1)                           # write_layout: two on a cell
+        self.assertEqual(ctx.load().sized.counts("main"), dict(iron_ore=8, copper_ore=4, coal=1, iron=13,
                                                         copper=7, gears=2, red=20))
         fit = [c for s, c in ctx.found if c.code == "does-not-fit"]
         self.assertEqual([(c.where, c.msg) for c in fit], [
@@ -438,7 +458,7 @@ class FlowTest(unittest.TestCase):
               "net ore_: ore -> iron\nnet fuel: coal -> iron\nnet iron_p: iron -> gears\n"
               "net gear: gears -> box\n")
         ctx = self.build(self.game(fk, plot="96x44"))
-        self.assertEqual(ctx.sized.counts("main"), {"ore": 20, "coal": 2, "iron": 32})
+        self.assertEqual(ctx.load().sized.counts("main"), {"ore": 20, "coal": 2, "iron": 32})
         self.assertIn("net iron_p: 10.000/s at these counts (sized: iron), more than a yellow lane "
                       "carries (7.5/s)", self.read("out", "size.txt"))
         size_lines = [c for s, c in ctx.found if c.code == "size"]
@@ -449,19 +469,18 @@ class FlowTest(unittest.TestCase):
 
     def test_a_script_without_the_step_says_the_counts_stay(self):
         script = self.game(RED, "target automation-science-pack 1/s\n",
-                           script="unread hand=fast-inserter pole=medium-electric-pole\n"
-                                  "read_surface nauvis\nread_terrain none\nelaborate\n")
+                           script=self.unsized)
         ctx = self.build(script)
         size_checks = [c for _s, c in ctx.found if c.code == "size"]
         self.assertEqual(len(size_checks), 1)
         self.assertIn("no size step in the build script: each keeps the count its .fkp laid out "
                       "last, else its low bound", size_checks[0].msg)
-        self.assertEqual(len(ctx.flats["main"].insts["red"].machines), 1)
+        self.assertEqual(len(ctx.load().flats["main"].insts["red"].machines), 1)
 
     def test_a_design_without_auto_rows_is_as_written(self):
         script = self.game(RED.replace("n=auto", "n=3"))
         ctx = self.build(script, to="size")
-        self.assertIsNone(ctx.sized)
+        self.assertIsNone(ctx.load().sized)
         self.assertIn("no n=auto rows: every count is as written", self.read("out", "size.txt"))
 
     def test_the_example_builds_and_says_what_stops_it(self):
@@ -472,7 +491,7 @@ class FlowTest(unittest.TestCase):
             fk = fh.read()
         script = self.game(fk, plot="42x32")
         ctx = self.build(script)
-        self.assertEqual(ctx.sized.counts("main"), {"gears": 1, "red": 10, "labs": 10})
+        self.assertEqual(ctx.load().sized.counts("main"), {"gears": 1, "red": 10, "labs": 10})
         self.assertIn("main: 4 routed, 0 kept (0 pinned from the committed .fkp), 0 failed",
                       self.read("out", "route.txt"))
         self.assertEqual([c.code for _s, c in ctx.found if c.code in ("size", "does-not-fit", "no-route",
@@ -480,12 +499,12 @@ class FlowTest(unittest.TestCase):
         # 1.5 packs/s: the requesters give what 1/s takes (2 iron, 1 copper a second)
         with open(os.path.join(self.dir, "nauvis.surface"), "a", encoding="utf-8") as fh:
             fh.write("target automation-science-pack 1.5/s\n")
-        code, ctx = scriptmod.run_fkb(script, cat=CAT, echo=lambda _line: None, to="size", resume=False)
-        self.assertEqual(code, 0)
+        ctx = self.go(script, to="size")
+        self.assertEqual(ctx.code, 0)
         checks = [(c.code, c.where, c.msg) for _s, c in ctx.found if c.code in ("size", "does-not-fit")]
         self.assertEqual([c[:2] for c in checks], [("size", "target automation-science-pack 90/min")])
         self.assertIn("copper is a requester chest at 1.000/s (its rate=)", checks[0][2])
-        self.assertEqual(ctx.sized.counts("main"), {"gears": 1, "red": 10, "labs": 10})
+        self.assertEqual(ctx.load().sized.counts("main"), {"gears": 1, "red": 10, "labs": 10})
 
     def test_fk_rates_sizes_with_the_surface_beside_it(self):
         self.game(RED, "target automation-science-pack 1/s\n")
@@ -506,16 +525,28 @@ class ScriptsTest(unittest.TestCase):
 
     def test_every_build_script_sizes_after_elaborate(self):
         root = os.path.join(os.path.dirname(__file__), "..")
-        scripts = [os.path.join(root, "kickoff", "template", "game", "nauvis.build.fkb")]
+        scripts = [os.path.join(root, "kickoff", "template", "game", "nauvis.build.py")]
         games = os.path.join(root, "games")
         for name in sorted(os.listdir(games)):
             scripts += [os.path.join(games, name, f) for f in os.listdir(os.path.join(games, name))
-                        if f.endswith(".build.fkb")]
+                        if f.endswith(".build.py")]
         self.assertGreater(len(scripts), 5)
         for path in scripts:
-            with open(path, encoding="utf-8") as fh:
-                steps = [ln.cmd for ln in fkbmod.parse(fh.read(), path)]
-            self.assertEqual(steps[steps.index("elaborate") + 1], "size", path)
+            self.assertEqual(self.steps_after(path, "elaborate"), "size", path)
+
+    @staticmethod
+    def steps_after(path, name):
+        """The step a build script's ``build`` calls next after the step ``name``."""
+        import ast
+        from fkcore import build as buildmod
+        with open(path, encoding="utf-8") as fh:
+            tree = ast.parse(fh.read(), path)
+        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "build")
+        calls = sorted((n for n in ast.walk(fn) if isinstance(n, ast.Call)
+                        and isinstance(n.func, ast.Name) and n.func.id in buildmod.__all__),
+                       key=lambda n: (n.lineno, n.col_offset))
+        steps = [n.func.id for n in calls]
+        return steps[steps.index(name) + 1]
 
 if __name__ == "__main__":
     unittest.main()

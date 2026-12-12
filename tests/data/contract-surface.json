@@ -1,177 +1,418 @@
 {
- "Build": {
+ "build": {
+  "Check": [
+   "fields",
+   "code",
+   "where",
+   "msg",
+   "line"
+  ],
+  "DEFAULT_CHECKS": [
+   "value",
+   [
+    "connect",
+    "long-pipes",
+    "sinks",
+    "invariants",
+    "bootstrap",
+    "platform"
+   ]
+  ],
+  "Draft": [
+   "fields",
+   "root",
+   "cat",
+   "fresh",
+   "force",
+   "avail",
+   "unread",
+   "stops",
+   "surface",
+   "previous",
+   "ground",
+   "terrain",
+   "terrain_name",
+   "flats",
+   "sized",
+   "layouts",
+   "renames",
+   "tables",
+   "judged",
+   "verdict",
+   "ends",
+   "net_settings",
+   "hand_requested",
+   "allow_caps",
+   "tier_allow",
+   "surface_layout",
+   "composed",
+   "rates_runs",
+   "found",
+   "own",
+   "added",
+   "created",
+   "source",
+   "stock_read",
+   "stock_estimate",
+   "stock_over",
+   "step",
+   "got",
+   "report",
+   "checks",
+   "key"
+  ],
+  "PATCH_ATTR": [
+   "value",
+   "patch"
+  ],
+  "Piece": [
+   "class"
+  ],
+  "StepError": [
+   "class"
+  ],
+  "StopRequest": [
+   "class"
+  ],
+  "Stopped": [
+   "class"
+  ],
+  "Target": [
+   "fields",
+   "module",
+   "at",
+   "kind"
+  ],
   "add": [
+   "args",
+   "d",
    "factory",
    "text",
    "name"
   ],
-  "after": [
-   "step",
-   "fn",
-   "target",
-   "module",
-   "at",
-   "kind",
-   "name"
-  ],
-  "apply": [
-   "o"
-  ],
   "asks": [
-   "o"
+   "args",
+   "d"
   ],
   "checks": [
+   "args",
+   "d",
    "which",
-   "extra",
-   "o"
+   "extra"
   ],
   "cover_beacons": [
-   "o"
+   "args",
+   "d",
+   "beacon"
   ],
   "cover_power": [
-   "o"
+   "args",
+   "d",
+   "pole",
+   "robust",
+   "seed",
+   "area",
+   "trim",
+   "flat",
+   "check"
   ],
   "cover_robots": [
-   "words",
-   "o"
-  ],
-  "diff": [
-   "o"
+   "args",
+   "d",
+   "mode",
+   "roboport"
   ],
   "elaborate": [
-   "o"
+   "args",
+   "d",
+   "sized"
   ],
   "ends": [
-   "o"
+   "args",
+   "d"
   ],
   "find": [
+   "args",
+   "d",
    "code",
    "where",
    "msg"
   ],
   "floorplan": [
-   "o"
+   "args",
+   "d",
+   "bridge_power"
   ],
-  "force_now": [],
   "hands": [
+   "args",
+   "d",
    "mode",
-   "o"
+   "allow",
+   "downgrade",
+   "hand",
+   "bulk_hand"
   ],
   "hold": [
+   "args",
+   "d",
    "net",
-   "o"
-  ],
-  "judge": [
-   "o"
-  ],
-  "model": [
    "factory"
   ],
+  "judge": [
+   "args",
+   "d",
+   "hand",
+   "bulk_hand",
+   "capped"
+  ],
+  "layout_source_changes": [
+   "args",
+   "game"
+  ],
+  "patch": [
+   "args",
+   "d",
+   "fn",
+   "after",
+   "module",
+   "at",
+   "kind",
+   "target",
+   "name"
+  ],
   "place": [
-   "o"
+   "args",
+   "d",
+   "overlap"
+  ],
+  "read_force": [
+   "args",
+   "root"
   ],
   "read_surface": [
+   "args",
+   "root",
    "name",
-   "o"
+   "fresh",
+   "force",
+   "unread",
+   "cat"
   ],
   "read_terrain": [
+   "args",
+   "d",
    "name",
-   "o"
+   "reach"
   ],
   "report_bom": [
-   "o"
-  ],
-  "report_checks": [
-   "which",
-   "extra",
-   "o"
+   "args",
+   "d",
+   "stock"
   ],
   "report_rates": [
-   "o"
+   "args",
+   "d",
+   "hand",
+   "bulk_hand"
   ],
   "route": [
-   "o"
+   "args",
+   "d",
+   "only",
+   "effort",
+   "hand",
+   "module",
+   "again",
+   "ug",
+   "group_budget",
+   "first",
+   "skip",
+   "retry_failed",
+   "failed",
+   "area",
+   "store",
+   "reuse_lab",
+   "pipe",
+   "keep",
+   "avoid",
+   "within",
+   "for_nets",
+   "cost",
+   "settings",
+   "hands"
+  ],
+  "route_compile": [
+   "args",
+   "d",
+   "module",
+   "hand",
+   "cost",
+   "settings"
+  ],
+  "route_try": [
+   "args",
+   "d",
+   "a",
+   "b"
   ],
   "run_models": [
-   "o"
+   "args",
+   "d"
   ],
   "say": [
+   "args",
    "line"
   ],
   "search": [
+   "args",
+   "d",
    "factory",
    "by"
   ],
   "seed": [
+   "args",
+   "d",
    "net",
    "pieces",
-   "o"
+   "factory"
   ],
   "size": [
-   "o"
-  ],
-  "step": [
-   "cmd",
-   "words",
-   "later",
-   "line",
-   "text",
-   "options"
+   "args",
+   "d",
+   "payback"
   ],
   "stock": [
+   "args",
+   "d",
    "when"
   ],
   "stop": [
+   "args",
+   "d",
    "msg",
    "code"
   ],
   "stop_on": [
-   "codes",
-   "o"
+   "args",
+   "d",
+   "codes"
   ],
   "take": [
+   "args",
+   "d",
    "layouts",
    "flats",
    "name",
    "own"
   ],
   "tier": [
+   "args",
+   "d",
    "mode",
-   "o"
-  ],
-  "unread": [
-   "words",
-   "picks"
+   "allow",
+   "red",
+   "blue",
+   "turbo",
+   "every",
+   "downgrade",
+   "hand",
+   "bulk_hand"
   ],
   "unroute": [
+   "args",
+   "d",
    "net",
-   "o"
+   "factory"
   ],
-  "verdict_line": [],
   "write_layout": [
-   "o"
+   "args",
+   "d"
   ]
  },
- "script": [
-  "Build",
-  "Call",
-  "PATCH_AFTER",
-  "PATCH_ATTR",
-  "Patch",
-  "Piece",
-  "SAVED",
-  "STOPPED",
-  "StopRequest",
-  "Stopped",
-  "Target",
-  "calls",
-  "layout_source_changes",
-  "read_force",
-  "run",
-  "run_fkb",
-  "to_python"
- ],
+ "buildrun": {
+  "BuildRun": [
+   "fields",
+   "code",
+   "error",
+   "verdict",
+   "log",
+   "found",
+   "taken",
+   "run",
+   "value"
+  ],
+  "Run": [
+   "class"
+  ],
+  "SLOW_STEP": [
+   "value",
+   10.0
+  ],
+  "STOPPED": [
+   "value",
+   3
+  ],
+  "StopRequest": [
+   "class"
+  ],
+  "Stopped": [
+   "class"
+  ],
+  "build": [
+   "args",
+   "script",
+   "argv",
+   "resume",
+   "echo",
+   "label",
+   "root"
+  ],
+  "call": [
+   "args",
+   "fn",
+   "root",
+   "args",
+   "name",
+   "echo",
+   "resume",
+   "watch",
+   "until",
+   "before",
+   "judge_at_end"
+  ],
+  "current": [
+   "args"
+  ],
+  "echo": [
+   "args",
+   "line"
+  ],
+  "run": [
+   "args",
+   "script",
+   "root",
+   "argv",
+   "echo",
+   "resume",
+   "watch",
+   "until",
+   "before"
+  ],
+  "step": [
+   "args",
+   "name",
+   "save",
+   "report"
+  ]
+ },
  "steps": {
+  "ALLOW_CAPS": [
+   "value",
+   {
+    "hands": "hand",
+    "tier": "lane"
+   }
+  ],
   "ASK_BASES": [
    "value",
    [
@@ -224,6 +465,11 @@
    "unmade",
    "lines",
    "checks"
+  ],
+  "Cap": [
+   "fields",
+   "step",
+   "allow"
   ],
   "Checked": [
    "fields",

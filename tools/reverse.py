@@ -38,7 +38,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
 from fkcore import cells, design, fkp, lanes, link, walk  # noqa: E402
-from fkcore import script as scriptmod  # noqa: E402
+from fkcore import buildrun  # noqa: E402
+from fkcore import build as B  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
@@ -54,17 +55,21 @@ RENAME = {"stack-inserter": "bulk-inserter", "filter-inserter": "fast-inserter",
           "logistic-chest-buffer": "buffer-chest"}
 MACHINES = walk.MACHINE_KINDS
 CARRIERS = fkp.CARRIER_TYPES
-SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
-read_surface    nauvis
-read_terrain    none
-elaborate
-place
-route           --only stale --retry-failed changed --failed keep --effort normal --group-budget 10 --hand any --ug yellow
-report_checks
-report_rates
-write_layout
-stop_on         invariant
-"""
+
+
+def build_steps(game):
+    """The build each rung gets (offline: no size step, so elaborate reads no sizing)."""
+    d = B.read_surface(game, "nauvis", cat=CAT,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.stop_on(d, "invariant")
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d, sized=False)
+    d = B.place(d)
+    d = B.route(d, only="stale", retry_failed="changed", failed="keep", effort="normal",
+                group_budget=10, hand="any", ug="yellow")
+    d = B.checks(d)
+    d = B.report_rates(d)
+    return B.write_layout(d)
 
 
 def blueprints(post):
@@ -591,9 +596,6 @@ def build(gdir, fk_text, held, seeds, size):
     with open(os.path.join(gdir, "nauvis.surface"), "w", encoding="utf-8") as fh:
         fh.write("surface nauvis\nmode play\nterrain none\ncatalog base\n"
                  f"place main = main origin 0,0 rot 0 box 0,0 {size[0] - 1},{size[1] - 1}\n")
-    script = os.path.join(gdir, "nauvis.build.fkb")
-    with open(script, "w", encoding="utf-8") as fh:
-        fh.write(SCRIPT)
     out = os.path.join(gdir, "out")
     for net, ents in held.items():
         design.write_net(out, "main", net, "held", ents)
@@ -602,7 +604,7 @@ def build(gdir, fk_text, held, seeds, size):
         design.seed(out, "main", net, ents)
     log = []
     t = time.time()
-    code, _ctx = scriptmod.run_fkb(script, cat=CAT, echo=log.append, to="write_layout", resume=False)
+    code = buildrun.call(build_steps, gdir, echo=log.append, resume=False).code
     took = time.time() - t
     lay = None
     path = os.path.join(gdir, "main.fkp")

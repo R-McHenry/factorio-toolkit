@@ -1,7 +1,7 @@
 """fkcore.alone: a module built alone on a slot of a surface (3.1, PLAN-3.1 31-surface).
 
     python -m fkcore alone GAME_DIR NAME [--surface S] [--from DIR] [--size WxH] [--keep]
-                                         [--with 'STEP OPTS']            NAME built alone on a slot of S
+                                                                         NAME built alone on a slot of S
     python -m fkcore alone GAME_DIR NAME [--surface S] --measure SECONDS  what it really makes there
     python -m fkcore alone GAME_DIR NAME [--surface S] --clear            its slot freed (emptied, if S is free)
     python -m fkcore alone GAME_DIR [--surface S] --list                  the slots in use on S
@@ -18,7 +18,7 @@ a slots file belongs to a surface, not to "the lab". So:
 - **The workspace.** ``NAME`` is a factory of the game codebase, or of ``--from DIR`` (a stage
   folder, a scratch copy; relative to the run folder). Its source goes into ``<run>/S/NAME``
   (never ``game/``, whose build script and surface stay the run's), with a surface file placing
-  it on its own slot and a build script (``SCRIPT``, or the source's own ``S.build.fkb``). A file
+  it on its own slot and a build script (``SCRIPT``, or the source's own ``S.build.py``). A file
   that only defines a sealed module is wrapped (``alone_wrap.fk``): the module alone with ``PAD``
   tiles round it, so a stand-in can feed its ports (``fkcore.standin``).
 - **The slot.** Sized to the factory in whole cells of ``SLOT`` tiles with ``SPARE`` to spare; a
@@ -31,8 +31,12 @@ a slots file belongs to a surface, not to "the lab". So:
   is the diff's business, as for any build.
 - **``--keep``** (3.0.2-lab, Rory 11-08: a base in the lab is changed a region at a time): the
   slot is not emptied, so what stands (trains, a hub's stock, the things placed by hand) stays
-  and the paste lays the design over it (``--with "apply --area A"`` for one region); only the
-  stale nets route again (``route --only stale`` in the script).
+  and the paste lays the design over it; only the stale nets route again (``route(d,
+  only="stale")`` in the script).
+- **The build and the paste.** The workspace's build script is run (``buildrun.run``: it reads
+  source and writes layouts, SPEC B2); then, as the commands ``fk apply`` and ``fk diff`` would,
+  the written layout is pasted (``scope all``: a free surface revives at once) and diffed
+  (``togame.lines``, on the same link).
 - **``--measure SECONDS``** reads what its machines make over that time against the rate model
   (``fkcore.measure``, on any surface): let it run a minute or two first, or a backlog that
   piled up while it started reads as speed.
@@ -51,7 +55,7 @@ import shutil
 from dataclasses import dataclass, field
 
 from . import cells as cellsmod
-from . import link, measure, rates, script
+from . import buildrun, link, measure, rates, togame
 from . import surface as surfacemod
 
 __all__ = ["AloneError", "Built", "DEFAULTS", "SCRIPT", "SLOT", "PAD", "workspace", "slots",
@@ -74,25 +78,40 @@ WRAP = "alone_wrap"
 #: the surfaces every game has, and their properties, when the game codebase has no file for them
 DEFAULTS = {LAB: "surface  lab\nfree\nforce    lab\nterrain  none\ncatalog  base\n"}
 
-SCRIPT = """# {surface}.build.fkb (fkcore.alone): the default flow for a module built alone on {surface}
-unread          hand=fast-inserter pole=medium-electric-pole   # no stock read on the lab
-read_surface    {surface}
-read_terrain    none
-run_models
-elaborate
-size
-report_rates
-place
-route           --only stale --effort normal --ug yellow   # no tier line: ribbon tunnels yellow
-cover power     --pole medium-electric-pole
-floorplan
-report_checks
-report_bom      --stock none
-write_layout
-apply           --scope all               # a free surface: chunks generated, ore seeded, revived at once
-diff --scope all               # all ok is 1:1
-stop_on         invariant
-"""
+SCRIPT = '''"""{surface}.build.py (fkcore.alone): the default flow for a module built alone on
+{surface}. fk alone runs it, then pastes what it wrote (scope all) and diffs it."""
+import sys
+
+from fkcore.build import *  # noqa: F403 - the steps
+
+#: the game folder's compile store, which its alone builds share (fk alone passes it)
+STORE = sys.argv[sys.argv.index("--store") + 1] if "--store" in sys.argv else None
+
+
+def build(game):
+    # no stock read on the lab: what any takes
+    d = read_surface(game, "{surface}",
+                     unread={{"hand": "fast-inserter", "pole": "medium-electric-pole"}})
+    d = stop_on(d, "invariant")
+    d = read_terrain(d, "none")
+    d = run_models(d)
+    d = elaborate(d)
+    d = size(d)
+    d = report_rates(d)
+    d = place(d)
+    d = route(d, only="stale", effort="normal", ug="yellow", store=STORE)
+    d = cover_power(d, pole="medium-electric-pole")
+    d = floorplan(d)
+    d = checks(d)
+    d = report_bom(d)
+    return write_layout(d)
+
+
+if __name__ == "__main__":
+    build(sys.argv[1])
+'''
+#: what fk alone runs on the layout the build wrote: the paste, then the diff (all ok is 1:1)
+GAME = (togame.line("apply", scope="all"), togame.line("diff", scope="all"))
 
 
 class AloneError(ValueError):
@@ -274,7 +293,7 @@ def prepare(game, name, src=None, size=None, surface=LAB):
     for f in sorted(os.listdir(source)):
         full = os.path.join(source, f)
         if os.path.isfile(full) and f.endswith(_COPY) and f not in skip \
-                and not f.endswith((".surface", ".build.fkb")):
+                and not f.endswith((".surface", ".build.py")):
             shutil.copy2(full, os.path.join(ws, f))
     if alone is not None:
         mod, box = alone
@@ -287,12 +306,12 @@ def prepare(game, name, src=None, size=None, surface=LAB):
                  f"{props}\nplace {name} = {module} origin {x},{y} rot 0 box 0,0 {w - 1},{h - 1}\n")
     # 2.1.31: a build script of the source's own (game\\ or --from) replaces the default flow,
     # so a design can be built with its tier and hands steps (express belts, bulk inserters)
-    own = os.path.join(source, f"{surface}.build.fkb")
+    own = os.path.join(source, f"{surface}.build.py")
     script = SCRIPT.format(surface=surface)
     if os.path.isfile(own):
         with open(own, encoding="utf-8") as fh:
             script = fh.read()
-    with open(os.path.join(ws, f"{surface}.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
+    with open(os.path.join(ws, f"{surface}.build.py"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(script)
     return ws, (x, y, w, h)
 
@@ -408,8 +427,7 @@ def clear(r, game, name, surface=LAB):
     return [f"alone {name} on {surface}: slot {x},{y} emptied ({got} entities) and freed"]
 
 
-def build(r, game, name, src=None, size=None, cat=None, extra=None, keep=False,
-          surface=LAB) -> Built:
+def build(r, game, name, src=None, size=None, cat=None, keep=False, surface=LAB) -> Built:
     """NAME alone on its slot of ``surface``: workspace, the slot emptied where things are free
     (unless ``keep``), the chunks under it generated (free), the flow. -> :class:`Built`."""
     before = slots(game, surface).get(name)
@@ -445,9 +463,12 @@ def build(r, game, name, src=None, size=None, cat=None, extra=None, keep=False,
     steps = []
     # PLAN-3.0 §4: a sealed module routed here is compiled into the game folder's store, so the
     # world build (and the next build alone) lays it from there
-    code, ctx = script.run_fkb(os.path.join(ws, f"{surface}.build.fkb"), cat=cat,
-                               echo=steps.append, link=r, extra=extra,
-                               compiled=compiled_store(game), game=True)
+    ran = buildrun.run(os.path.join(ws, f"{surface}.build.py"), ws,
+                       ["--store", compiled_store(game)], echo=steps.append)
+    code, ctx = ran.code, ran.load()
+    if code == 0:
+        code, _g = togame.lines(ws, list(GAME), stop_on=("invariant",), cat=cat,
+                                echo=steps.append, link=r, label=f"{surface}.build.py")
     got.code, got.ctx = code, ctx
     if any(re.search(r"\]\s+apply\b", s) for s in steps):
         # 3.1: the slot is a placement of the game's (fkcore.placements): fk look NAME, fk diff
@@ -461,9 +482,7 @@ def build(r, game, name, src=None, size=None, cat=None, extra=None, keep=False,
     # and nothing else here says so (the lab's first Mall1 had no roboport: every capped maker
     # stopped after 3 crafts)
     from . import robots
-    said = getattr(ctx, "found", None)
-    dead = [c for _step, c in (said if isinstance(said, list) else [])
-            if c.code == robots.OUT_OF_RANGE]
+    dead = [c for _step, c in ran.found if c.code == robots.OUT_OF_RANGE]
     if dead:
         lines.append(f"  !! {robots.LOUD}: {len(dead)} logistic condition"
                      f"{'s' if len(dead) != 1 else ''} outside every logistic area never fire")
@@ -498,12 +517,14 @@ def layout(game, name, surface=LAB, cat=None):
     """NAME's workspace design laid out again, to ``report_checks`` (no game): the flow's context,
     for a measure or a stand-in that needs the design's ports and machines."""
     ws = workspace(game, name, surface)
-    if name not in slots(game, surface) or not os.path.exists(os.path.join(ws, f"{surface}.build.fkb")):
+    if name not in slots(game, surface) or not os.path.exists(os.path.join(ws, f"{surface}.build.py")):
         raise AloneError(f"{name}: not built alone on {surface} yet (fk alone {name} --surface "
                          f"{surface})")
-    code, ctx = script.run_fkb(os.path.join(ws, f"{surface}.build.fkb"), to="report_checks",
-                               cat=cat, echo=lambda _l: None, compiled=compiled_store(game))
-    if code != 0 or ctx.composed is None:
+    ran = buildrun.run(os.path.join(ws, f"{surface}.build.py"), ws,
+                       ["--store", compiled_store(game)], echo=lambda _l: None,
+                       until="report_checks")
+    ctx = ran.load("report_checks")
+    if ran.code != 0 or ctx is None or ctx.composed is None:
         raise AloneError(f"{name}: its design didn't lay out again (out\\*.txt in {ws})")
     return ctx
 

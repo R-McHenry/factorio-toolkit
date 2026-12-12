@@ -14,7 +14,7 @@ import tempfile
 import unittest
 
 from fkcore import avail, hands, supply
-from fkcore import fkb as fkbmod, script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore.catalog import Catalog
 from fkcore.connect import REACH
 
@@ -27,17 +27,21 @@ terrain  none
 catalog  base
 place gear = main origin 0,0 rot 0 box 0,0 39,29
 """
-SCRIPT = """\
-unread          hand=fast-inserter pole=medium-electric-pole
-read_surface    small
-read_terrain    none
-elaborate
-place
-route           --only stale --effort normal --hand any --ug yellow
-hands           --allow inserter,fast-inserter,bulk-inserter {mode}
-report_checks
-write_layout
-"""
+ALLOW = ["inserter", "fast-inserter", "bulk-inserter"]
+
+
+def SCRIPT(game, mode="minimize", allow=ALLOW, downgrade=False, hand="any"):
+    """The build: ``mode``, ``allow`` and ``downgrade`` are the hands step's, ``hand`` the
+    route step's."""
+    d = fb.read_surface(game, "small", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "none")
+    d = fb.elaborate(d, sized=False)
+    d = fb.place(d)
+    d = fb.route(d, only="stale", effort="normal", hand=hand, ug="yellow")
+    d = fb.hands(d, mode, allow=allow, downgrade=downgrade)
+    d = fb.checks(d)
+    return fb.write_layout(d)
 #: each gear assembler: 2 plates in, 1 gear out a second. No plain hand carries 2/s.
 GEARS = """\
 plates = Chest<requester, item=iron-plate, rate=4/s> @(0, 4)
@@ -109,7 +113,7 @@ class RungTest(unittest.TestCase):
 class Codebase:
     """One game codebase in a scratch dir, built through the real script."""
 
-    def __init__(self, test, fk, rows=(), mode="minimize"):
+    def __init__(self, test, fk, rows=(), **how):
         self.dir = tmp()
         test.addCleanup(gone, self.dir)
         # 5.0: ``snapshot`` installs its rows as the process's availability (avail.save); the
@@ -118,7 +122,8 @@ class Codebase:
                         setattr(avail, "_snapshot", saved[0]) or setattr(avail, "_notes", saved[1]))
         self.write("main.fk", fk)
         self.write("small.surface", SURFACE)
-        self.write("small.build.fkb", SCRIPT.format(mode=mode))
+        self.how = how                  # SCRIPT's options
+        self.last = None                # the last run's buildrun.BuildRun
         self.snapshot(*rows)
 
     def write(self, name, text):
@@ -128,11 +133,14 @@ class Codebase:
     def snapshot(self, *rows):
         avail.save(self.dir, supply_of(*rows), "test")
 
-    def run(self, mode=None, to=None):
-        if mode is not None:
-            self.write("small.build.fkb", SCRIPT.format(mode=mode))
-        return scriptmod.run_fkb(os.path.join(self.dir, "small.build.fkb"), CAT, to=to,
-                                 echo=lambda _l: None, resume=False)
+    def run(self, to=None, **how):
+        """The build (``how``: SCRIPT's options from here on), ended after the step ``to``.
+        -> (exit code, the last step's draft)"""
+        if how:
+            self.how = how
+        got = self.last = buildrun.call(lambda game: SCRIPT(game, **self.how), self.dir,
+                                        echo=lambda _l: None, resume=False, until=to)
+        return got.code, (got.value if got.value is not None else got.load())
 
     def text(self, step):
         with open(os.path.join(self.dir, "out", f"{step}.txt"), encoding="utf-8") as fh:
@@ -173,7 +181,7 @@ class GearsTest(unittest.TestCase):
         the router: the plate hands stay plain though the flow asks for fast ones
         (``test_a_gear_row_is_raised_to_fast_hands`` raises them without the setting)."""
         code = Codebase(self, GEARS.format(extra="") + "settings plates_: inserter only\n", KIT)
-        _c, ctx = code.run(mode="minimize --allow inserter,fast-inserter")
+        _c, ctx = code.run(mode="minimize", allow=["inserter", "fast-inserter"])
         lay = ctx.layouts["gear"]
         by_net = {}
         for e in lay.entities.values():
@@ -234,14 +242,12 @@ class RouteHandTest(unittest.TestCase):
 
     def test_a_hand_route_named_is_left_and_said_too_thin(self):
         code = Codebase(self, GEARS.format(extra=""), KIT)
-        code.write("small.build.fkb", SCRIPT.format(mode="minimize")
-                   .replace("--hand any", "--hand inserter"))
-        rc, ctx = code.run()
+        rc, ctx = code.run(mode="minimize", hand="inserter")
         self.assertEqual(rc, 0)
         txt = code.text("hands")
-        self.assertIn("left as the design or `route --hand` named them", txt)
+        self.assertIn("left as the design or `route(hand=...)` named them", txt)
         self.assertIn("carry less than their connector needs", txt)
-        self.assertIn("`route --hand any` lets this step raise them", txt)
+        self.assertIn("`route(hand=\"any\")` lets this step raise them", txt)
         taps = {e.name for e in ctx.layouts["gear"].entities.values()
                 if e.owner.startswith("~") and CAT.kind(e.name) == "inserter"}
         self.assertEqual(taps - {"inserter", "long-handed-inserter"}, set())   # not raised
@@ -269,8 +275,7 @@ class DowngradeTest(unittest.TestCase):
         _c, ctx = code.run(mode="minimize")             # the flow does not need them
         self.assertIn("fast-inserter", hands_in(ctx.layouts["gear"]))
         self.assertIn("kept from the committed .fkp", code.text("hands"))
-        code.write("small.build.fkb", SCRIPT.format(mode="minimize --downgrade"))
-        _c, ctx = code.run()
+        _c, ctx = code.run(mode="minimize", downgrade=True)
         self.assertEqual(hands_in(ctx.layouts["gear"]), {"inserter"})
 
 
@@ -330,8 +335,7 @@ class ResearchReadTest(unittest.TestCase):
         _c, ctx = code.run()
         self.assertIn("fast-inserter", hands_in(ctx.layouts["gear"]))
         code.snapshot(*self.LOCKED)
-        code.write("small.build.fkb", SCRIPT.format(mode="minimize --downgrade"))
-        _c, ctx = code.run()
+        _c, ctx = code.run(mode="minimize", downgrade=True)
         self.assertEqual(hands_in(ctx.layouts["gear"]), {"inserter"})
         self.assertRegex(code.text("hands"), r"\d+ hands? lowered from the committed fast-inserter "
                                              r"to inserter: the research read says")
@@ -343,17 +347,14 @@ class ArgsTest(unittest.TestCase):
 
     def test_a_long_hand_is_not_a_rung(self):
         code = Codebase(self, SMELT.format(extra=""), KIT)
-        code.write("small.build.fkb",
-                   SCRIPT.format(mode="minimize --allow inserter,long-handed-inserter"))
-        with self.assertRaises(fkbmod.FkbError) as got:
-            code.run()
-        self.assertIn("not a short hand", str(got.exception))
+        rc, _ctx = code.run(mode="minimize", allow=["inserter", "long-handed-inserter"])
+        self.assertEqual(rc, 2)                               # a StepError
+        self.assertIn("not a short hand", code.last.error)
 
     def test_a_bad_mode_is_a_script_error(self):
         code = Codebase(self, SMELT.format(extra=""), KIT)
-        code.write("small.build.fkb", SCRIPT.format(mode="faster"))
-        with self.assertRaises(fkbmod.FkbError):
-            code.run()
+        rc, _ctx = code.run(mode="faster")
+        self.assertEqual(rc, 2, code.last.error)              # a StepError
 
 
 class LiteralTest(unittest.TestCase):

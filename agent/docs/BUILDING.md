@@ -60,11 +60,12 @@ with the starter base still running beside it until the new one carries the load
   roboports at 0.4/min): build the makers of roboports, poles and robots next to their inputs, and
   keep every robot trip short.
 - **Pair two inputs on one belt** (`lanes A | B`), and fill both lanes of an output belt.
-- **Belt tiers are yours to name.** The build script's `tier` line lists the tiers it may lay
-  (`tier minimize --allow yellow,red`), from what you make and have in stock; it has no default.
-  Ribbon tunnels follow it (`route --ug any`), or `--ug` names their top tier.
-- **So are hand kinds and fuels.** The `hands` line lists the inserter kinds it may lay
-  (`hands minimize --allow inserter,fast-inserter`), and a burner row names its fuel
+- **Belt tiers are yours to name.** The build script's `tier` call lists the tiers it may lay
+  (`tier(d, "minimize", allow=["yellow", "red"])`), from what you make and have in stock; it has
+  no default. Ribbon tunnels follow it (`route(d, ug="any")`, with a `tier` step before the
+  route), or `ug="yellow"` names their top tier.
+- **So are hand kinds and fuels.** The `hands` call lists the inserter kinds it may lay
+  (`hands(d, "minimize", allow=["inserter", "fast-inserter"])`), and a burner row names its fuel
   (`SmelterRow<n=8, recipe=iron-plate, fuel=coal>`); neither has a default.
 
 ## Hierarchy
@@ -86,7 +87,7 @@ with the starter base still running beside it until the new one carries the load
   file, or one sealed module) in its frame, and its time grows with the nets and the frame
   together, never with the base. `fk check` says `flat` for a level past 60 nets; the build's
   `level` lines in `out\route.txt` give every level that searched, its nets, seconds and frame,
-  the one with the most nets first, and one past 60 s is `flat` in the report (`stop_on flat` stops the build on it).
+  the one with the most nets first, and one past 60 s is `flat` in the report (`stop_on(d, "flat")` stops the build on it).
   The megabelt's flower had ten levels of 62 to 118 nets and took 35 minutes a build while every
   report read "all connected"; a module whose own level routes that many is not yet a module of
   modules. Read the `level` lines before you look at anything else in a slow build.
@@ -123,11 +124,10 @@ with the starter base still running beside it until the new one carries the load
   so a stacked fluid cell runs its pipe straight through, past the plant.
 - **A column of fluid cells is a sealed unit like any other:** each refinery, cracking or
   lubricant column routes once, and every twin takes the first one's pipes.
-- A sealed module's inside routes once: the build (or a build with `route
-  --compile MODULE`) stores it in the one
-  compile store, and every later build, copy or move lays the stored inside, a lab build's
+- A sealed module's inside routes once: the build (or `route_compile(d, "MODULE")` in the
+  build script) stores it in the one compile store, and every later build, copy or move lays the stored inside, a lab build's
   included (TOOLKIT.md, "Sealed modules compile once").
-  `--with "route --area ..."` reworks one region and leaves the rest standing.
+  `route(d, ..., area=(x0, y0, x1, y1))` reworks one region and leaves the rest standing.
 
 ## Lines are Stacks of cells
 

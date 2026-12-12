@@ -8,14 +8,16 @@ what ``tests/test_togame.py`` can only hold with fakes:
 
 1. a build with ``n=auto`` rows (examples/sized.fk) gives ``togame.read`` the net items the
    build held;
-2. ``fk apply LAYOUT --script`` pastes the written layout: a ghost for every design row, and
-   once they are built (revived: test setup) ``fk diff LAYOUT`` finds every one ``ok``;
-3. the own-record and the placements it writes are the ones a build with the paste inside it
-   wrote (``script.run_fkb`` with the link and ``game=True``, on a second server and a second
-   copy of the folder);
+2. the game lines games/lab-play ran after its build (``togame.lines``: ``diff`` and ``apply``,
+   scope stale, stopping on ``invariant`` and ``by-hand``) paste the written layout: a ghost
+   for every design row, and once they are built (revived: test setup) ``fk diff LAYOUT``
+   finds every one ``ok``;
+3. the own-record and the placements they write are the same on a second server and a second
+   copy of the folder, built and pasted the same way (until 12-12 that copy pasted inside its
+   build, which a build no longer does);
 4. a recipe set by hand is a ``by-hand`` finding that holds the paste (the hand's recipe
-   stands), and the same command with ``diff --yes`` pastes (the design's recipe is back; the
-   exit is still 1, since the apply reports what it replaced under the same code);
+   stands), and the same lines with ``diff yes`` paste (the design's recipe is back; the exit
+   is still 1, since the apply reports what it replaced under the same code);
 5. a dry run: the source changed and built up to report_checks, ``fk diff out/floorplan``
    names what is not placed; no ``.fkp`` and nothing in the game changes.
 
@@ -23,6 +25,7 @@ Prints a line a check and exits 0 when all hold."""
 from __future__ import annotations
 
 import os
+import runpy
 import shutil
 import sys
 import tempfile
@@ -30,7 +33,7 @@ import tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 
-from fkcore import link, own as ownmod, placements, script, togame  # noqa: E402
+from fkcore import buildrun, link, own as ownmod, placements, togame  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from tools.laptop_server import LaptopServer  # noqa: E402
 
@@ -47,6 +50,9 @@ notify            off
 """
 AREA = (190, 590, 251, 641)              # its first and last cells
 RESULTS = []
+#: games/lab-play's own game lines (a build has none since 12-12): what stands against the
+#: design, then the paste; a hand edit (by-hand) holds the paste
+STOPS = ("invariant", "by-hand")
 
 
 def say(ok, what, detail=""):
@@ -58,13 +64,27 @@ def game(d, name):
     root = os.path.join(d, name)
     os.makedirs(root)
     shutil.copy(os.path.join(ROOT, "agent", "docs", "examples", "sized.fk"), root)
-    with open(os.path.join(ROOT, "games", "lab-play", "lab.build.fkb"), encoding="utf-8") as fh:
-        text = fh.read().replace("stop_on         invariant", "stop_on         invariant by-hand")
-    assert "by-hand" in text
-    for fn, body in (("lab.surface", SURFACE), ("lab.build.fkb", text)):
-        with open(os.path.join(root, fn), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(body)
-    return root, os.path.join(root, "lab.build.fkb")
+    shutil.copy(os.path.join(ROOT, "games", "lab-play", "lab.build.py"), root)
+    with open(os.path.join(root, "lab.surface"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(SURFACE)
+    return root, os.path.join(root, "lab.build.py")
+
+
+def built(script, **how):
+    """The game folder's build script run (``buildrun.call`` on its ``build``). -> (exit code,
+    the last step's data)."""
+    got = buildrun.call(runpy.run_path(script)["build"], os.path.dirname(script),
+                        name=os.path.basename(script), resume=False, **how)
+    return got.code, got.value
+
+
+def game_lines(root, r, echo, yes=False):
+    """games/lab-play's game lines on the written layout: diff (``yes``: paste over the hand
+    edits it lists) and apply, scope stale. -> (exit code, Game)."""
+    diff = togame.line("diff", scope="stale", yes=True) if yes else togame.line("diff",
+                                                                               scope="stale")
+    return togame.lines(root, [diff, togame.line("apply", scope="stale")], stop_on=STOPS,
+                        link=r, echo=echo)
 
 
 def count(r, what):
@@ -108,15 +128,16 @@ def main():
     d = tempfile.mkdtemp(prefix="fk-togame-live-")
     quiet = lambda _line: None       # noqa: E731
     try:
-        root, fkb = game(d, "new")
-        code, built = script.run_fkb(fkb, cat, echo=quiet, game=False)
-        design = [e for e in built.composed.entities.values() if not e.attrs.get("dnp")]
+        root, script = game(d, "new")
+        code, made = built(script, echo=quiet)
+        design = [e for e in made.composed.entities.values() if not e.attrs.get("dnp")]
         say(code == 0 and len(design) > 50, "the build, no game", f"{len(design)} rows to lay")
         # 1. n=auto
         got = togame.read(root, cat)
         sized = lines_of(root, "size.txt")
-        say(got.net_items == togame._net_items(togame.Game(root, fkb, cat, built.out,
-                                                           flats=built.flats)) and "(auto)" in sized,
+        say(got.net_items == togame._net_items(togame.Game(root, script, cat, made.out,
+                                                           flats=dict(made.flats)))
+            and "(auto)" in sized,
             "net items of a sized (n=auto) build, from the written layout",
             f"{len(got.net_items)} nets; " + next((ln.strip() for ln in sized.splitlines()
                                                     if "(auto)" in ln), "no auto line"))
@@ -124,10 +145,9 @@ def main():
             with srv.rcon() as r:
                 r.lua(link.lua_generate_area("lab", "lab", AREA))
                 # 2. the paste
-                code, ctx = togame.run("apply", root, script="lab.build.fkb", cat=cat, link=r,
-                                       echo=quiet)
+                code, ctx = game_lines(root, r, quiet)
                 ghosts = count(r, "ghost")
-                say(code == 0 and ghosts == len(design), "fk apply LAYOUT --script pastes it",
+                say(code == 0 and ghosts == len(design), "the game lines (diff, apply) paste it",
                     f"exit {code}, {ghosts} ghosts for {len(design)} rows; "
                     + lines_of(root, "apply.txt").splitlines()[1].strip()[:110])
                 after_paste = records(root)
@@ -144,8 +164,7 @@ def main():
                 had = recipe(r, cat, m)
                 recipe(r, cat, m, to="copper-cable")
                 said = []
-                code, ctx = togame.run("apply", root, script="lab.build.fkb", cat=cat, link=r,
-                                       echo=said.append)
+                code, ctx = game_lines(root, r, said.append)
                 held = recipe(r, cat, m)
                 ran = [s.split()[1] for s in said if s.startswith("[game]")]
                 say(had == "iron-gear-wheel" and code == 1 and ran == ["diff"]
@@ -154,16 +173,15 @@ def main():
                     f"exit {code}, ran {ran}, the recipe stands as {held}; "
                     + next((s.strip() for s in said if "by-hand:" in s), "")[:120])
                 said = []
-                code, ctx = togame.run("apply", root, script="lab.build.fkb", cat=cat, link=r,
-                                       extra=["diff --yes"], echo=said.append)
+                code, ctx = game_lines(root, r, said.append, yes=True)
                 back = recipe(r, cat, m)
                 ran = [s.split()[1] for s in said if s.startswith("[game]")]
                 code2, ctx = togame.diff(root, cat=cat, link=r, echo=quiet)
                 # (the exit is 1: the apply names what it replaced as by-hand too, and the
-                # script stops on that code after the paste, as a build's apply step did)
+                # lines stop on that code after the paste, as a build's apply step did)
                 say(code == 1 and ran == ["diff", "apply"] and back == "iron-gear-wheel"
                     and set(ctx.last_diff.counts()) == {"ok"},
-                    "the same with diff --yes pastes over it",
+                    "the same with diff yes pastes over it",
                     f"exit {code}, ran {ran}, the recipe is {back}; diff after: "
                     f"{ctx.last_diff.counts()}")
                 # 5. a dry run
@@ -173,7 +191,7 @@ def main():
                 before = {n: open(os.path.join(root, n), "rb").read()
                           for n in os.listdir(root) if n.endswith(".fkp")}
                 stood = (count(r, "built"), count(r, "ghost"))
-                code, _ctx = script.run_fkb(fkb, cat, echo=quiet, game=False, to="report_checks")
+                code, _made = built(script, echo=quiet, until="report_checks")
                 code2, ctx = togame.diff(os.path.join(root, "out", "floorplan"), cat=cat, link=r,
                                          echo=quiet)
                 same = before == {n: open(os.path.join(root, n), "rb").read()
@@ -184,16 +202,18 @@ def main():
                     "a dry run: fk diff out/floorplan",
                     f"{counts}; no .fkp changed: {same}; the game as it stood: "
                     f"{stood == (count(r, 'built'), count(r, 'ghost'))}")
-        # 3. against the build with the paste inside it
-        old, old_fkb = game(d, "old")
+        # 3. a second copy, built and pasted the same way on a second server
+        old, old_script = game(d, "old")
+        code, _made = built(old_script, echo=quiet)
         with LaptopServer("togame-old", scenario="fk-play") as srv:
             with srv.rcon() as r:
                 r.lua(link.lua_generate_area("lab", "lab", AREA))
-                code, _ctx = script.run_fkb(old_fkb, cat, echo=quiet, link=r, game=True)
+                if code == 0:
+                    code, _ctx = game_lines(old, r, quiet)
                 ghosts_old = count(r, "ghost")
         was = records(old)
         say(code == 0 and ghosts_old == len(design) and was == after_paste,
-            "the same ghosts, own-record and placements as a build with the paste inside it",
+            "the same ghosts, own-record and placements from a second copy and server",
             f"{ghosts_old} ghosts; own rows {len(was[0])} against {len(after_paste[0])}; "
             f"placements {was[1]}")
     finally:

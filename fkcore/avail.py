@@ -1,7 +1,8 @@
 """fkcore.avail: what the factory can build now, for a tier a design leaves to the toolkit.
 
 A design or a build script may name a *family* instead of one prototype: ``inserter=any`` on an
-instance, ``route --hand any``, ``cover power --pole any``, ``floorplan --bridge-power any``
+instance, ``route(d, hand="any")``, ``cover_power(d, pole="any")``, ``floorplan(d,
+bridge_power="any")``
 (``auto`` and ``whatever`` say the same). :func:`choose` answers with one prototype of that family:
 
 1. the first one in the family's own order that **robots can build now** (``supply.ghost_state``:
@@ -9,8 +10,8 @@ instance, ``route --hand any``, ``cover power --pole any``, ``floorplan --bridge
    first, since ``fkcore.hands`` raises the connectors that need a faster one; a pole's best first,
    since no flow model sees a pole;
 2. else the first one that is not needs-research (it can be made; SHORT says how far off it is);
-3. else, when nothing was read, the build's own ``unread`` pick (``unread hand=fast-inserter
-   pole=medium-electric-pole``), and with none an error that names the options: a build has no
+3. else, when nothing was read, the build's own ``unread`` pick (``read_surface(...,
+   unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})``), and with none an error that names the options: a build has no
    silent default. A library call outside any build, or ``fk check`` on one file, takes
    ``LIBRARY`` and its note says so. ``best`` walks the family the other way, for a hand: a
    fast inserter where the network can build one.
@@ -22,8 +23,8 @@ while 50 plain inserters sat in the kit, and the burner row they fueled stood de
 script had to say `--hand inserter` by hand to get plain ones everywhere.
 
 The read is the snapshot ``out/avail.json``. A play build designs on the laptop, where there is no
-game link (``agent/fk.py`` splits the script at ``diff``), so a host step writes it: ``report_bom
---stock live`` every build, and ``fk avail --save`` before the first one. Like ``out/force.json``
+game link, so a host command writes it: ``fk diff --stock`` (``fk apply --diff-first``) every
+build, and ``fk avail --save`` before the first one. Like ``out/force.json``
 it is the last read, and every choice's note says what it saw.
 
 Pure apart from one snapshot per process (:func:`use`), as ``route``'s ``--hand`` is.
@@ -60,8 +61,8 @@ FAMILIES = {"hand": HANDS, "pole": POLES}
 #: note says no build chose it.
 LIBRARY = {"hand": "fast-inserter", "pole": "medium-electric-pole"}
 #: the option words of each family, as an error names them
-_WORDS = {"hand": ("inserter=KIND on a row", "route --hand KIND"),
-          "pole": ("cover power --pole KIND", "floorplan --bridge-power KIND")}
+_WORDS = {"hand": ("inserter=KIND on a row", "route(d, hand=\"KIND\")"),
+          "pole": ("cover_power(d, pole=\"KIND\")", "floorplan(d, bridge_power=\"KIND\")")}
 #: the words that ask for a family, and the one that takes the family's other end
 ANY = frozenset({"any", "auto", "whatever", "best"})
 BEST = frozenset({"best"})
@@ -83,8 +84,8 @@ def missing(family, want="any"):
         f"{family}={want}: no stock read (out/{_FILE}) to choose from: name the {family} kind "
         f"({kinds}, or another; e.g. {_WORDS[family][0].replace('KIND', first)} or "
         f"{_WORDS[family][1].replace('KIND', first)}), read the stock (fk avail --save on the "
-        f"game host, or a build's report_bom --stock live), or say what any takes with no read "
-        f"(unread {family}={first} in a .fkb, b.unread({family}=\"{first}\") in a build script)")
+        f"game host, or fk diff --stock), or say what any takes with no read "
+        f"(read_surface(..., unread={{\"{family}\": \"{first}\"}}) in a build script)")
 
 
 def is_any(word):
@@ -253,8 +254,8 @@ def choose(family, name=None, need=1):
         if family in _unread:
             got = _unread[family]
             return got, _say(f"{family}={want}: {got} (no stock read: the build's unread line "
-                             f"names it; out/{_FILE} comes from the game host, by report_bom "
-                             f"--stock live or fk avail --save)")
+                             f"names it; out/{_FILE} comes from the game host, by fk diff "
+                             f"--stock or fk avail --save)")
         if _strict:
             raise missing(family, want)
         got = LIBRARY[family]
@@ -278,7 +279,7 @@ def choose(family, name=None, need=1):
     if family in _unread:
         got = _unread[family]
         return got, _say(f"{family}={want}: {got} (the build's unread line; not read: "
-                         f"{', '.join(unread)}; report_bom --stock live writes out/{_FILE})")
+                         f"{', '.join(unread)}; fk diff --stock writes out/{_FILE})")
     if _strict:
         raise missing(family, want)
     got = LIBRARY[family]

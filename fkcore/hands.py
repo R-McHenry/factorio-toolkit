@@ -279,12 +279,12 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
         lines.append(f"  {_many(by_net, 'hand')} left as laid: their net's settings allow none "
                      f"of {', '.join(hands)}")
     if pinned:
-        lines.append(f"  {_many(pinned, 'hand')} left as the design or `route --hand` named them"
+        lines.append(f"  {_many(pinned, 'hand')} left as the design or `route(hand=...)` named them"
                      + (f"; {len(thin)} carry less than their connector needs: "
                         + ", ".join(f"{k} ({name} {r:.2f}/s, needs {n:.2f}/s)" for k, n, r, name
                                     in sorted(thin, key=lambda o: o[2] - o[1])[:_SHOW])
                         + (f" and {len(thin) - _SHOW} more" if len(thin) > _SHOW else "")
-                        + " (`route --hand any` lets this step raise them)" if thin else ""))
+                        + " (`route(hand=\"any\")` lets this step raise them)" if thin else ""))
     if held:
         lines.append(f"  research not known: {_many(held, 'hand')} of the committed .fkp keep "
                      f"the rung they have there ({would} the flow would have changed)"
@@ -379,6 +379,6 @@ def _thin_lines(lay, short_at):
         out.append(f"  too thin: net {net}: {n:.2f}/s required where its {name} carries "
                    f"{r:.2f}/s (ratio {n / r:.2f}): {key}"
                    + (f" and {_many(len(hs) - 1, 'more hand')}" if len(hs) > 1 else "")
-                   + "; a second inserter on the link, a faster rung (`hands --allow "
-                   "inserter,fast-inserter,bulk-inserter`), or hand-size research")
+                   + "; a second inserter on the link, a faster rung (`hands(allow=[\"inserter\", "
+                   "\"fast-inserter\", \"bulk-inserter\"])`), or hand-size research")
     return out

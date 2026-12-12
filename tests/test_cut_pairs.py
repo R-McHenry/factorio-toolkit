@@ -7,7 +7,7 @@
 2. An out port no carrier takes from (a stack's last cell's chain end with a drill outside): the
    module's belt pointing across the edge ends its net there, as at an empty outside tile
    (``cu_burn/2/c``: "the growth leaves c_in -> c_out apart", even rerouted whole).
-3. A build script lays one net anew: ``b.route(..., again="NET")`` (``fk build --reroute NET``).
+3. A build script lays one net anew: ``route(d, ..., again="NET")``.
 
 Offline: three small builds, a second or two each."""
 import os
@@ -18,14 +18,34 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tests"))
 import dataclasses  # noqa: E402
+import shutil  # noqa: E402
+import tempfile  # noqa: E402
 
-from fkcore import centres, connect, expand, fkp, script, stage, steps  # noqa: E402
+from fkcore import build as fb, buildrun  # noqa: E402
+from fkcore import centres, connect, expand, fkp, stage, steps  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
-from test_script import game, read  # noqa: E402
 from test_stage_cut import routed  # noqa: E402
 
 CAT = Catalog.load()
 PAIR = "~ore_|fuel"
+EX = os.path.join(ROOT, "agent", "docs", "examples")
+
+
+def game(example="smelting", plot="26x26"):
+    """A game folder with the example files and a paper surface placing ``example``."""
+    d = tempfile.mkdtemp(prefix="fkcutpairs-")
+    for f in os.listdir(EX):
+        if f.endswith((".fk", ".json")):
+            shutil.copy(os.path.join(EX, f), d)
+    with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"surface nauvis\nterrain none\nplace {example} = {example} origin 0,0 rot 0 "
+                 f"size {plot}\n")
+    return d
+
+
+def read(d, *path):
+    with open(os.path.join(d, *path), encoding="utf-8") as fh:
+        return fh.read()
 
 
 def shared_belt():
@@ -173,25 +193,24 @@ class RouteAgain(unittest.TestCase):
         d = game()
         self.addCleanup(__import__("shutil").rmtree, d, True)
 
-        def build(b, again=None):
-            b.unread(hand="fast-inserter", pole="medium-electric-pole")
-            b.read_surface("nauvis")
-            b.read_terrain()
-            b.elaborate()
-            b.place()
-            b.route(only="stale", again=again, ug="yellow")
-            b.write_layout()
-        code, ctx = script.run(build, d, cat=CAT, echo=lambda _l: None, force=steps.Force())
-        self.assertEqual(code, 0)
-        net = sorted(ctx.flats["smelting"].nets)[0]
-        code, _ctx = script.run(build, d, cat=CAT, echo=lambda _l: None, force=steps.Force())
+        def build(game, again=()):
+            b = fb.read_surface(game, "nauvis", cat=CAT, force=steps.Force(),
+                                unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+            b = fb.read_terrain(b)
+            b = fb.elaborate(b, sized=False)
+            b = fb.place(b)
+            b = fb.route(b, only="stale", again=again, ug="yellow")
+            return fb.write_layout(b)
+        got = buildrun.call(build, d, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0, got.log)
+        net = sorted(got.value.flats["smelting"].nets)[0]
+        got = buildrun.call(build, d, echo=lambda _l: None, resume=False)
         self.assertNotIn(f"{net}: routed again", read(d, "out", "route.txt"))
-        code, _ctx = script.run(lambda b: build(b, again=net), d, cat=CAT,
-                                echo=lambda _l: None, force=steps.Force())
-        self.assertEqual(code, 0)
+        got = buildrun.call(build, d, net, echo=lambda _l: None, resume=False)
+        self.assertEqual(got.code, 0, got.log)
         txt = read(d, "out", "route.txt")
-        self.assertIn(f"--again {net}", txt)
-        self.assertIn(f"{net}: routed again: asked (--again / fk build --reroute)", txt)
+        self.assertIn(f"again={net!r}", txt)
+        self.assertIn(f"{net}: routed again: asked (route(again=...))", txt)
 
 
 if __name__ == "__main__":

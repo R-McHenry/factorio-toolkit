@@ -15,7 +15,7 @@ import time
 import unittest
 
 from fkcore import centres, fkp, lanes, link
-from fkcore import script as scriptmod, togame as togamemod
+from fkcore import steps as stepsmod, togame as togamemod
 from fkcore import throughput as tp
 from fkcore.catalog import Catalog
 from fkcore.sense import Verdict
@@ -107,7 +107,7 @@ class RingTest(unittest.TestCase):
 class LayoutHistoryTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
-        self.ctx = types.SimpleNamespace(out=os.path.join(self.dir, "out"))
+        self.history_dir = os.path.join(self.dir, "out", "fkp-history")
         self.path = os.path.join(self.dir, "world.fkp")
 
     def tearDown(self):
@@ -118,13 +118,13 @@ class LayoutHistoryTest(unittest.TestCase):
         return sorted(os.listdir(folder)) if os.path.isdir(folder) else []
 
     def test_the_layout_before_is_kept(self):
-        scriptmod._keep_prior(self.ctx, self.path, "new")         # nothing there yet
+        stepsmod.keep_prior(self.path, "new", self.history_dir)         # nothing there yet
         self.assertEqual(self.history(), [])
         with open(self.path, "w") as fh:
             fh.write("old")
-        scriptmod._keep_prior(self.ctx, self.path, "old")         # unchanged: no copy
+        stepsmod.keep_prior(self.path, "old", self.history_dir)         # unchanged: no copy
         self.assertEqual(self.history(), [])
-        scriptmod._keep_prior(self.ctx, self.path, "new")
+        stepsmod.keep_prior(self.path, "new", self.history_dir)
         [name] = self.history()
         self.assertTrue(name.startswith("world.") and name.endswith(".fkp"))
         with open(os.path.join(self.dir, "out", "fkp-history", name)) as fh:
@@ -140,9 +140,9 @@ class LayoutHistoryTest(unittest.TestCase):
             fh.write("another file's")
         with open(self.path, "w") as fh:
             fh.write("old")
-        scriptmod._keep_prior(self.ctx, self.path, "new")
+        stepsmod.keep_prior(self.path, "new", self.history_dir)
         mine = [f for f in self.history() if f.startswith("world.")]
-        self.assertEqual(len(mine), scriptmod.KEEP_PRIOR)
+        self.assertEqual(len(mine), stepsmod.KEEP_PRIOR)
         self.assertIn("world-b.20261030-000000.fkp", self.history())
 
 
@@ -156,7 +156,7 @@ class CarriersTakenUpTest(unittest.TestCase):
                                 under=[("underground-belt", 9, 9, None, False, True),
                                        ("pipe", 10, 9, None, True, True)]),
                         Verdict("ok", "transport-belt", 20.5, 20.5)]
-        ctx = togamemod.Game(tempfile.gettempdir(), "x.fkb", CAT, tempfile.gettempdir())
+        ctx = togamemod.Game(tempfile.gettempdir(), "x.fkp", CAT, tempfile.gettempdir())
         self.assertEqual(togamemod._carriers_taken_up(ctx), 0)
         ctx.last_diff = Rep
         self.assertEqual(togamemod._carriers_taken_up(ctx), 2)

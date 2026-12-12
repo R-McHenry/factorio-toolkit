@@ -15,8 +15,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import apply as applymod, link, script, sense, togame
-from fkcore import fkb as fkbmod, script as scriptmod, togame as togamemod
+from fkcore import apply as applymod, buildrun, link, sense, togame
+from fkcore import togame as togamemod
 from fkcore.__main__ import main
 from fkcore.catalog import Catalog
 
@@ -70,21 +70,30 @@ def empty_world():
 
 
 def game(case, lines=None):
+    """games/nauvis copied, its build script ``nauvis.build.py`` with ``lines`` ({old: new})
+    changed. -> (the game folder, the script)."""
     d = tempfile.mkdtemp(prefix="fk-game-")
     case.addCleanup(shutil.rmtree, d, True)
     root = os.path.join(d, "nauvis")
     shutil.copytree(os.path.join(ROOT, "games", "nauvis"), root,
                     ignore=shutil.ignore_patterns("out"))
-    fkb = os.path.join(root, "nauvis.build.fkb")
+    py = os.path.join(root, "nauvis.build.py")
     if lines:
-        with open(fkb, encoding="utf-8") as fh:
+        with open(py, encoding="utf-8") as fh:
             text = fh.read()
         for old, new in lines.items():
             assert old in text, old
             text = text.replace(old, new)
-        with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
+        with open(py, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
-    return root, fkb
+    return root, py
+
+
+def build(py, *argv, **kw):
+    """The build script ``py`` run as ``fk build`` runs it (``buildrun.run``). -> BuildRun"""
+    kw.setdefault("echo", lambda s: None)
+    kw.setdefault("resume", False)
+    return buildrun.run(py, argv=argv, **kw)
 
 
 def rows(composed):
@@ -110,44 +119,40 @@ class Recorder:
 class BuildReadsNoGameTest(unittest.TestCase):
     """SPEC B2: a build script reads source files only; it never reads or writes a real game."""
 
-    def test_a_build_with_game_lines_asks_nothing_of_the_game(self):
-        root, fkb = game(self, {"report_bom      --stock none": "report_bom      --stock live"})
-        said = []
-        code, ctx = script.run_fkb(fkb, CAT, echo=said.append, link=NoGame(), game=False,
-                                   force=None)
-        self.assertEqual(code, 0)
-        left = [s for s in said if "not part of the build" in s]
-        self.assertEqual([s.split()[1] for s in left], ["report_bom", "diff", "apply"])
+    def test_a_build_asks_nothing_of_the_game(self):
+        root, py = game(self)
+        with mock.patch.object(link, "enabled", lambda: True), \
+                mock.patch.object(link, "open_from_env",
+                                  side_effect=AssertionError("a build opens no link")):
+            got = build(py)
+        self.assertEqual(got.code, 0, got.lines())
         self.assertTrue(os.path.exists(os.path.join(root, "out", togamemod.LAYOUT_FILE)))
-        with open(os.path.join(root, "out", "diff.txt"), encoding="utf-8") as fh:
-            self.assertIn("fk diff runs it on the written layout", fh.read())
-
-    def test_the_old_reader_too(self):
-        _root, fkb = game(self)
-        code, _ctx = scriptmod.run_fkb(fkb, CAT, echo=lambda s: None, link=NoGame(),
-                              game=False, resume=False)
-        self.assertEqual(code, 0)
+        # the live stock is fk diff --stock's: a build that asks for it is refused, saying so
+        root, py = game(self, {"report_bom(d)": "report_bom(d, stock='live')"})
+        got = build(py)
+        self.assertEqual(got.code, 2)
+        self.assertIn("fk diff --stock", got.error)
 
     def test_fk_build_opens_no_game_link_and_pastes_nothing(self):
         """SPEC B2, B3: ``fk build`` reads source files and writes layouts; with a game link
         on it opens none, and its script's game lines say they are left to ``fk diff`` and
         ``fk apply``."""
-        root, fkb = game(self)
+        root, py = game(self)
         out = io.StringIO()
         with mock.patch.object(link, "enabled", lambda: True), \
                 mock.patch.object(link, "open_from_env",
                                   side_effect=AssertionError("a build opens no link")), \
                 contextlib.redirect_stdout(out):
-            self.assertEqual(main(["build", fkb]), 0)
+            self.assertEqual(main(["build", py]), 0)
         self.assertNotIn("[game]", out.getvalue())
-        with open(os.path.join(root, "out", "apply.txt"), encoding="utf-8") as fh:
-            self.assertIn("fk apply runs it on the written layout", fh.read())
+        self.assertFalse(os.path.exists(os.path.join(root, "out", "apply.txt")))
 
     def test_no_terrain_file_is_open_ground(self):
         # B2: with no terrain file the build designs for open ground
-        root, fkb = game(self)
-        code, ctx = script.run_fkb(fkb, CAT, echo=lambda s: None, game=False)
-        self.assertEqual((code, ctx.ground, ctx.terrain), (0, None, set()))
+        root, py = game(self)
+        got = build(py, resume=True)
+        d = got.load()
+        self.assertEqual((got.code, d.ground, set(d.terrain)), (0, None, set()))
 
 
 class WrittenLayoutTest(unittest.TestCase):
@@ -156,9 +161,9 @@ class WrittenLayoutTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.root, cls.fkb = game(cls)
-        cls.code, cls.built = script.run_fkb(cls.fkb, CAT, echo=lambda s: None, game=False,
-                                             fresh=True)
+        cls.root, cls.py = game(cls)
+        got = build(cls.py, "--fresh")
+        cls.code, cls.built = got.code, got.load("write_layout")
 
     @classmethod
     def addCleanup(cls, fn, *args):                       # game() on the class
@@ -168,7 +173,7 @@ class WrittenLayoutTest(unittest.TestCase):
         got = togame.read(self.root, CAT)
         self.assertEqual(rows(got.composed), rows(self.built.composed))
         self.assertEqual(got.net_items, togamemod._net_items(togame.Game(
-            self.root, self.fkb, CAT, self.built.out, flats=self.built.flats)))
+            self.root, self.py, CAT, self.built.out, flats=self.built.flats)))
         self.assertEqual((got.surface.name, got.surface.force_name),
                          (self.built.surface.name, self.built.surface.force_name))
         # any file of the layout names it, and so does the floorplan step's checkpoint
@@ -202,18 +207,18 @@ class WrittenLayoutTest(unittest.TestCase):
         self.assertIs(got_r, r)
         self.assertEqual(rows(s), rows(self.built.composed))
         self.assertEqual(kw["net_items"], togamemod._net_items(togame.Game(
-            self.root, self.fkb, CAT, self.built.out, flats=self.built.flats)))
+            self.root, self.py, CAT, self.built.out, flats=self.built.flats)))
         self.assertEqual((kw["hold"], kw["confirm"], kw["seed"]), (True, False, True))
 
-    def test_a_script_s_game_lines_run_in_its_order_and_its_stop_on_holds_the_paste(self):
-        root, fkb = game(self, {"stop_on         invariant": "stop_on         invariant by-hand"})
-        self.assertEqual(script.run_fkb(fkb, CAT, echo=lambda s: None, game=False)[0], 0)
+    def test_game_lines_run_in_their_order_and_a_stop_on_holds_the_paste(self):
+        # what a script's game lines were: diff then apply, stopped by a by-hand finding
+        todo = [togame.line("diff", scope="stale"), togame.line("apply", scope="stale")]
         rec, r = Recorder(), FakeGame()
         a, b = empty_world()
         said = []
         with a, b, mock.patch.object(applymod, "apply", rec):
-            code, _ctx = togame.run("apply", root, script="nauvis.build.fkb", cat=CAT, link=r,
-                                    echo=said.append)
+            code, _ctx = togame.lines(self.root, todo, stop_on=("by-hand",), cat=CAT, link=r,
+                                      echo=said.append)
         self.assertEqual(code, 0)
         self.assertEqual([s.split()[1] for s in said if s.startswith("[game]")], ["diff", "apply"])
         self.assertEqual(len(rec.calls), 1)
@@ -222,14 +227,13 @@ class WrittenLayoutTest(unittest.TestCase):
         a, b = empty_world()
         with a, b, mock.patch.object(applymod, "apply", rec), \
                 mock.patch.object(sense, "hand_edits", lambda rep, held=(): ["Rory placed a pump"]):
-            code, _ctx = togame.run("apply", root, script="nauvis.build.fkb", cat=CAT, link=r,
-                                    echo=said.append)
+            code, _ctx = togame.lines(self.root, todo, stop_on=("by-hand",), cat=CAT, link=r,
+                                      echo=said.append)
         self.assertEqual((code, rec.calls), (1, []))
         self.assertTrue(any("by-hand: Rory placed a pump" in s for s in said))
-        # and --from apply is the paste alone
+        # and the apply line alone is the paste alone
         with mock.patch.object(applymod, "apply", rec):
-            code, _ctx = togame.run("apply", root, script="nauvis.build.fkb", frm="apply",
-                                    cat=CAT, link=r, echo=lambda s: None)
+            code, _ctx = togame.lines(self.root, todo[1:], cat=CAT, link=r, echo=lambda s: None)
         self.assertEqual((code, len(rec.calls)), (0, 1))
 
     def test_diff_first_holds_the_paste_on_a_hand_edit_and_pastes_what_is_stale(self):
@@ -253,8 +257,8 @@ class WrittenLayoutTest(unittest.TestCase):
                                         link=r, echo=said.append)
             self.assertEqual((code, len(rec.calls)), want)
 
-    def test_fk_apply_with_the_script_pastes_what_the_build_wrote(self):
-        root, fkb = game(self)
+    def test_fk_apply_pastes_what_the_build_wrote(self):
+        root, py = game(self)
         rec, r = Recorder(), FakeGame()
         r.close = lambda: None
         a, b = empty_world()
@@ -263,18 +267,18 @@ class WrittenLayoutTest(unittest.TestCase):
                 mock.patch.object(link, "enabled", lambda: True), \
                 mock.patch.object(link, "open_from_env", lambda: (r, None)), \
                 contextlib.redirect_stdout(out):
-            self.assertEqual(main(["build", fkb, "--fresh"]), 0)
+            self.assertEqual(main(["build", py, "--fresh"]), 0)
             self.assertEqual(rec.calls, [])                       # the build pastes nothing
-            self.assertEqual(main(["apply", root, "--script", os.path.basename(fkb)]), 0)
+            self.assertEqual(main(["apply", root, "--diff-first"]), 0)
         said = out.getvalue().splitlines()
         order = [s.split()[1] for s in said if s.startswith("[game]")]
-        self.assertEqual(order[-2:], ["diff", "apply"])
+        self.assertEqual(order[-3:], ["diff", "report_bom", "apply"])
         (_r, s, _area, _kw), = rec.calls
         written = togame.read(root, CAT)
         self.assertEqual(rows(s), rows(written.composed))
 
     def test_a_dry_run_compares_the_layout_it_did_not_write(self):
-        root, fkb = game(self)
+        root, py = game(self)
         with open(os.path.join(root, "main.fkp"), encoding="utf-8") as fh:
             before = fh.read()
         r = FakeGame()
@@ -284,9 +288,8 @@ class WrittenLayoutTest(unittest.TestCase):
         with a, b, mock.patch.object(link, "enabled", lambda: True), \
                 mock.patch.object(link, "open_from_env", lambda: (r, None)), \
                 contextlib.redirect_stdout(out):
-            code, _b = script.run_fkb(fkb, CAT, echo=lambda s: None, fresh=True,
-                                      to="report_checks", resume=False)
-            self.assertEqual(code, 0)
+            got = build(py, "--fresh", until="report_checks")
+            self.assertEqual(got.code, 0, got.lines())
             code = main(["diff", os.path.join(root, "out", "floorplan")])
         self.assertEqual(code, 0, out.getvalue())
         with open(os.path.join(root, "main.fkp"), encoding="utf-8") as fh:
@@ -304,44 +307,6 @@ class WrittenLayoutTest(unittest.TestCase):
         self.assertIn("no layout", err.getvalue())
 
 
-class PythonBuildGameTest(unittest.TestCase):
-    """SPEC B1, B3 (5.0.1): a Python build script pastes as a .fkb does: its GAME lines, with its
-    STOP_ON, run after build(b) on the layout it wrote; without GAME it has none, as before."""
-
-    def setUp(self):
-        self.root, self.fkb = game(self)
-
-    def write(self, name, text):
-        path = os.path.join(self.root, name)
-        with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
-        return path
-
-    def test_to_python_carries_the_game_lines_and_stops(self):
-        with open(self.fkb, encoding="utf-8") as fh:
-            text = script.to_python(fh.read(), self.fkb)
-        py = self.write("nauvis.build.py", text)
-        want, wstops, _ = togame.script_lines(self.fkb)
-        got, stops, wrote = togame.script_lines(py)
-        self.assertEqual([(ln.cmd, ln.args) for ln in got], [(ln.cmd, ln.args) for ln in want])
-        self.assertEqual(stops, wstops)
-        self.assertTrue(wrote)
-
-    def test_a_script_without_game_pastes_nothing_and_says_so_when_asked(self):
-        py = self.write("b.py", "STOP_ON = ('by-hand',)\n\ndef build(b):\n    pass\n")
-        todo, stops, _ = togame.script_lines(py)
-        self.assertEqual((todo, stops), ([], {"malformed", "by-hand"}))
-        said = []
-        code, _ctx = togame.run("apply", self.root, script="b.py", echo=said.append)
-        self.assertEqual(code, 2)
-        self.assertIn("names no game lines", said[0])
-
-    def test_game_names_game_lines_only(self):
-        py = self.write("c.py", "GAME = ('route --only all',)\n\ndef build(b):\n    pass\n")
-        with self.assertRaises(fkbmod.FkbError):
-            togame.script_lines(py)
-
-
 class AgentTest(unittest.TestCase):
     """SPEC B3: a run's ``fk build`` is the build here and pastes nothing; ``fk apply`` is the
     paste where the game is."""
@@ -351,14 +316,14 @@ class AgentTest(unittest.TestCase):
                                                       os.path.join(ROOT, "agent", "fk.py"))
         self.fk = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.fk)
-        self.root, _fkb = game(self)
+        self.root, _py = game(self)
         self.calls = []
 
     def build(self, args, local_code=0):
         fk = self.fk
         log = self.calls
         with mock.patch.object(fk, "GAME", self.root), \
-                mock.patch.object(fk, "_script", lambda: "nauvis.build.fkb"), \
+                mock.patch.object(fk, "_script", lambda: "nauvis.build.py"), \
                 mock.patch.object(fk, "_avail_first", lambda cfg: None), \
                 mock.patch.object(fk, "push", lambda cfg: log.append("push")), \
                 mock.patch.object(fk, "pull", lambda cfg, stats=False: log.append("pull")), \
@@ -371,21 +336,16 @@ class AgentTest(unittest.TestCase):
 
     def test_the_build_is_here_and_pastes_nothing(self):
         self.assertEqual(self.build([]), 0)
-        self.assertEqual(self.calls, [("here", ["build", "nauvis.build.fkb"]), "push"])
-        del self.calls[:]
-        self.assertEqual(self.build(["--with", "route --effort high", "--reroute", "gear"]), 0)
-        self.assertEqual(self.calls, [("here", ["build", "nauvis.build.fkb", "--with",
-                                                "route --effort high", "--reroute", "gear"]),
-                                      "push"])
-        for gone in ("--from", "--to", "--no-game", "--yes", "--confirm"):
+        self.assertEqual(self.calls, [("here", ["build", "nauvis.build.py"]), "push"])
+        for gone in ("--from", "--to", "--no-game", "--yes", "--confirm", "--with", "--reroute"):
             with self.assertRaises(SystemExit):
-                self.build([gone, "route"] if gone in ("--from", "--to") else [gone])
+                self.build([gone, "route"] if gone in ("--from", "--to", "--with", "--reroute")
+                           else [gone])
 
     def test_a_python_build_runs_here(self):
-        """game\\<surface>.build.py is the run's script when it is there (fk script writes it):
-        fk build runs its build(b) here."""
+        """game\\<surface>.build.py is the run's script: fk build runs it here."""
         with open(os.path.join(self.root, "nauvis.build.py"), "w", encoding="utf-8") as fh:
-            fh.write("GAME = ('apply --scope stale',)\n\ndef build(b):\n    pass\n")
+            fh.write("def build(game):\n    pass\n")
         fk = self.fk
         log = self.calls
         with mock.patch.object(fk, "GAME", self.root), \
@@ -395,7 +355,6 @@ class AgentTest(unittest.TestCase):
                                   log.append(("here", a)) or 0), \
                 contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(fk._script(), "nauvis.build.py")
-            self.assertTrue(fk._has_game_lines("nauvis.build.py"))
             self.assertEqual(fk.build({"host": "x"}, []), 0)
             self.assertEqual(self.calls, [("here", ["build", "nauvis.build.py"]), "push"])
             with self.assertRaises(SystemExit):              # it runs whole: no --with
@@ -407,7 +366,7 @@ class AgentTest(unittest.TestCase):
         with mock.patch.object(fk, "RUN", self.root), mock.patch.object(fk, "STAMP", self.root), \
                 mock.patch.object(fk, "GAME", self.root), \
                 mock.patch.object(fk, "_config", lambda: {"host": "x"}), \
-                mock.patch.object(fk, "_script", lambda: "nauvis.build.fkb"), \
+                mock.patch.object(fk, "_script", lambda: "nauvis.build.py"), \
                 mock.patch.object(fk, "push", lambda cfg: log.append("push")), \
                 mock.patch.object(fk, "pull", lambda cfg, stats=False: log.append("pull")), \
                 mock.patch.object(fk, "remote", lambda cfg, a, footer=True, data=None:
@@ -415,21 +374,12 @@ class AgentTest(unittest.TestCase):
             return fk.main(["apply"] + args)
 
     def test_fk_apply_is_the_paste(self):
-        """``fk apply`` pastes the layout the last build wrote: through the script's game lines
-        and stop_on where it lists them, else the diff first and what is stale."""
-        fkb = os.path.join(self.root, "nauvis.build.fkb")
-        with open(fkb, encoding="utf-8") as fh:
-            text = fh.read()
-        text = "".join(ln for ln in text.splitlines(True)
-                       if not ln.startswith(("diff", "apply")))
-        with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text + "diff --scope stale\napply --scope stale\n")
+        """``fk apply`` pastes the layout the last build wrote: the diff first, the live stock,
+        and what is stale (``fk apply . --diff-first`` on the host)."""
         self.assertEqual(self.apply(["--yes"]), 0)
-        self.assertEqual(self.calls, ["push", ("host", [
-            "apply", ".", "--script", "nauvis.build.fkb", "--yes"]), "pull"])
+        self.assertEqual(self.calls, ["push", ("host", ["apply", ".", "--diff-first", "--yes"]),
+                                      "pull"])
         del self.calls[:]
-        with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
         self.assertEqual(self.apply(["--area", "0,0,9,9"]), 0)
         self.assertEqual(self.calls, ["push", ("host", ["apply", ".", "--diff-first", "--area",
                                                          "0,0,9,9"]), "pull"])
@@ -441,14 +391,28 @@ class AgentTest(unittest.TestCase):
                 self.assertEqual(self.fk.main(cmd), 2)
             self.assertIn("unknown command", err.getvalue())
 
-    def test_fk_route_and_compile_are_builds(self):
-        """``fk route NET`` and ``fk compile MODULE`` are builds with the route step's words."""
-        args = self.fk._route_args(["coal,iron", "--within", "north-lane"])
-        self.assertEqual(args, ["--reroute", "coal,iron", "--with",
-                                "route --within north-lane --for coal,iron"])
-        self.assertEqual(self.fk._route_args(["--try", "1,2", "9,2"]),
-                         ["--with", "route --try 1,2:9,2"])
-
+    def test_fk_route_is_a_build(self):
+        """``fk route NET`` drops the nets' routes (``unroute``) and builds; the route step's
+        other words, and ``fk compile``, are the build script's."""
+        fk = self.fk
+        log = self.calls
+        with mock.patch.object(fk, "RUN", self.root), mock.patch.object(fk, "GAME", self.root), \
+                mock.patch.object(fk, "_config", lambda: {"host": "x"}), \
+                mock.patch.object(fk, "_script", lambda: "nauvis.build.py"), \
+                mock.patch.object(fk, "push", lambda cfg: log.append("push")), \
+                mock.patch.object(fk, "pull", lambda cfg, stats=False: None), \
+                mock.patch.object(fk, "footer", lambda cfg: None), \
+                mock.patch.object(fk, "local", lambda cfg, a, link=False:
+                                  log.append(("here", a)) or 0), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(fk.main(["route", "coal,iron"]), 0)
+            self.assertEqual(self.calls, [("here", ["unroute", ".", "coal"]),
+                                          ("here", ["unroute", ".", "iron"]),
+                                          ("here", ["build", "nauvis.build.py"]), "push"])
+            for words in (["route", "coal,iron", "--within", "north-lane"],
+                          ["route", "--try", "1,2", "9,2"], ["compile", "Gears"]):
+                with self.assertRaises(SystemExit, msg=words):
+                    fk.main(words)
 
 if __name__ == "__main__":
     unittest.main()

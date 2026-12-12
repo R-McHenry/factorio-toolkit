@@ -10,11 +10,12 @@ comparison of the build's steps). A case is one of:
   ``fk layout --write`` pass and the two-step build some chapters use);
 - ``bench:<job>``: a job of ``tools/route_bench.JOBS`` as a one-file game on a 200x200 plot (its
   router box, ``Job.bounds``, is not applied: the build script has no word for it);
-- ``game:<name>``: ``games/<name>`` copied whole, built with its own script up to ``write_layout``
-  (no ``diff`` or ``apply``: nothing here talks to a game).
+- ``game:<name>``: ``games/<name>`` copied whole, built with its own script
+  (``<surface>.build.py``: it ends at ``write_layout``; a paste is no build step, and nothing here
+  talks to a game).
 
-``prepare(case, folder)`` writes the folder; ``build(folder, fresh)`` runs the script on it
-(``fkcore.script.run_fkb``);
+``prepare(case, folder)`` writes the folder; ``build(script, fresh)`` runs its Python build
+script (``fkcore.buildrun.run``, as ``fk build`` runs it, with ``--fresh`` for a fresh build);
 ``entities(folder)`` reads every ``.fkp`` the build wrote as rows, one per entity; ``reports``
 reads the step reports with the run-to-run parts (seconds, the folder's path, the order of the
 route report's ``level`` lines) masked.
@@ -31,27 +32,41 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 EX = os.path.join(ROOT, "agent", "docs", "examples")
 GAMES = os.path.join(ROOT, "games")
-SCRIPT_NAME = "nauvis.build.fkb"
+SCRIPT_NAME = "nauvis.build.py"
 
-#: the recipe of tests/test_examples_docs.paper_build (kept equal by tests/test_steps_golden)
-SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
-read_surface    nauvis
-read_terrain    none
-elaborate
-size
-report_rates
-asks
-place
-route           --only stale --retry-failed changed --failed keep --effort normal --hand any
-hands           minimize --allow inserter,fast-inserter,bulk-inserter
-tier            minimize --allow yellow
-judge
-cover robots logistic
-cover power     --pole any
-floorplan
-report_checks
-write_layout
-"""
+#: the recipe of tests/test_examples_docs.paper_build (kept equal by tests/test_steps_golden): the
+#: template's steps up to write_layout, as a build script (``python nauvis.build.py GAME
+#: [--fresh]``)
+SCRIPT = '''"""The examples' build (tools/build_cases.py): the template's steps on paper."""
+import sys
+
+from fkcore.build import *  # noqa: F403 - the steps
+
+
+def build(game, fresh=False):
+    d = read_surface(game, "nauvis", fresh=fresh,
+                     unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = read_terrain(d, "none")
+    d = elaborate(d)
+    d = size(d)
+    d = report_rates(d)
+    d = asks(d)
+    d = place(d)
+    d = route(d, only="stale", retry_failed="changed", failed="keep", effort="normal",
+              hand="any", ug=["yellow"])
+    d = hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+    d = tier(d, "minimize", allow=["yellow"])
+    d = judge(d)
+    d = cover_robots(d, "logistic")
+    d = cover_power(d, pole="any")
+    d = floorplan(d)
+    d = checks(d)
+    return write_layout(d)
+
+
+if __name__ == "__main__":
+    build(sys.argv[1], fresh="--fresh" in sys.argv[2:])
+'''
 SIZES = {"gears": "16x16", "smelting": "26x26", "shared-belt": "26x23", "smelter-array": "33x50",
          "beltless": "13x7", "red": "30x30", "sized": "42x32", "mall": "34x44",
          "early-mall": "49x24", "compact-mall": "50x16", "bus4": "54x25", "busbase": "172x82",
@@ -62,8 +77,12 @@ LAID_OUT = {"layout": None, "territory": None, "shape": "Mod"}
 STEPS = {"shape": "# -- step 2"}
 TERRAIN = {"ore-patch": "origin 0,0 rot 0 box 0,0 59,39",
            "mixed-patch": "origin 0,40 rot 0 box 0,0 59,39"}
-#: the steps of a game's own script that are run (the ones after need a game)
-_GAME_STEPS_OFF = ("diff", "apply")
+#: what patch.build.py's text becomes here: a fresh build reads nothing of the ones before, and
+#: the build writes its layouts (the example's script ends at ``place``)
+_PATCH_EDITS = (('def build(game):', 'def build(game, fresh=False):'),
+                ('read_surface(game, "nauvis",', 'read_surface(game, "nauvis", fresh=fresh,'),
+                ('return place(d)', 'return write_layout(place(d))'),
+                ('build(sys.argv[1])', 'build(sys.argv[1], fresh="--fresh" in sys.argv[2:])'))
 
 
 def _bench_jobs():
@@ -98,10 +117,20 @@ def _read(path):
         return fh.read()
 
 
+def _patch_script():
+    """``patch.build.py`` (the terrain examples' script) with ``_PATCH_EDITS``."""
+    text = _read(os.path.join(EX, "patch.build.py"))
+    for a, b in _PATCH_EDITS:
+        if text.count(a) != 1:
+            raise SystemExit(f"patch.build.py: no single {a!r} to make {b!r} (tools/build_cases.py)")
+        text = text.replace(a, b)
+    return text
+
+
 def prepare(case, folder):
     """Write ``case``'s game folder into ``folder`` (which exists and is empty). -> the build
     script's path. An example its chapter builds in two steps has had its first step built."""
-    from fkcore import script as scriptmod
+    from fkcore import buildrun
     from fkcore.catalog import Catalog
     kind, name = case.split(":", 1)
     script = os.path.join(folder, SCRIPT_NAME)
@@ -111,11 +140,10 @@ def prepare(case, folder):
             p = os.path.join(src, f)
             if os.path.isfile(p):
                 shutil.copy(p, folder)
-        script = os.path.join(folder, f"{name}.build.fkb")
-        lines = [ln for ln in _read(script).splitlines()
-                 if (ln.split("#", 1)[0].split() or [""])[0] not in _GAME_STEPS_OFF]
-        _write(script, "\n".join(lines) + "\n")
-        return script
+        mine = sorted(f for f in os.listdir(folder) if f.endswith(".build.py"))
+        if len(mine) != 1:
+            raise SystemExit(f"games/{name}: {len(mine)} build scripts (<surface>.build.py)")
+        return os.path.join(folder, mine[0])
     if kind == "bench":
         job = _bench_jobs()[name]
         _write(os.path.join(folder, f"{name}.fk"), job.text.lstrip("\n"))
@@ -132,8 +160,7 @@ def prepare(case, folder):
     pw, ph = (int(v) for v in SIZES.get(name, "200x200").split("x"))
     text, terrain, plot = SCRIPT, "none", f"origin 0,0 rot 0 box 0,0 {pw - 1},{ph - 1}"
     if name in TERRAIN:
-        text, terrain, plot = _read(os.path.join(EX, "patch.build.fkb")), "patch", TERRAIN[name]
-        text += "write_layout\n"
+        text, terrain, plot = _patch_script(), "patch", TERRAIN[name]
     _write(script, text)
     _write(os.path.join(folder, "nauvis.surface"),
            f"surface nauvis\nterrain {terrain}\nplace {name} = {name} {plot}\n")
@@ -149,35 +176,24 @@ def prepare(case, folder):
         src = os.path.join(folder, name + ".fk")
         whole = _read(src)
         _write(src, whole[:whole.index(STEPS[name])])
-        scriptmod.run_fkb(script, cat=cat, echo=lambda _l: None, resume=False)
+        buildrun.run(script, echo=lambda _l: None, resume=False)
         _write(src, whole)
     return script
 
 
-def build(script, fresh=False, cat=None, path=None, resume=False):
-    """One build of a prepared folder's script. -> (exit code or the exception's text, the
-    lines the build echoed). ``path`` (default: the environment's ``FK_BUILD_PATH``, else
-    ``script``): ``script`` is ``fkcore.script.run_fkb`` (the ``.fkb`` read into calls on a
-    ``Build``); ``python`` is the script ``fkcore.script.to_python`` writes from it, run.
+def build(script, fresh=False, cat=None, resume=False):
+    """One build of a prepared folder's script (``fkcore.buildrun.run``, ``--fresh`` for a
+    fresh build). -> (exit code or the exception's text, the lines the build echoed).
+    ``cat``: not used (a build script loads its own catalog; kept for the callers).
     ``resume`` (or the environment's ``FK_BUILD_RESUME=1``): the build saves its steps and
     takes the saved ones (SPEC U1: the second build is then the first's saved steps)."""
-    from fkcore import script as scriptmod
-    from fkcore.catalog import Catalog
-    path = path or os.environ.get("FK_BUILD_PATH") or "script"
+    from fkcore import buildrun
     resume = resume or os.environ.get("FK_BUILD_RESUME") == "1"
     said = []
     try:
-        if path == "script":
-            code, _b = scriptmod.run_fkb(script, cat=cat or Catalog.load(), echo=said.append,
-                                         fresh=fresh, resume=resume)
-        else:
-            space = {}
-            exec(compile(scriptmod.to_python(_read(script), script), script + ".py", "exec"),
-                 space)
-            code, _b = scriptmod.run(space["build"], os.path.dirname(script),
-                                     cat=cat or Catalog.load(), echo=said.append, fresh=fresh,
-                                     stop_on=space["STOP_ON"], sized=space["SIZED"],
-                                     resume=resume, name=os.path.basename(script) + ".py")
+        got = buildrun.run(script, argv=["--fresh"] if fresh else [], echo=said.append,
+                           resume=resume)
+        code = got.code
     except Exception as exc:                # noqa: BLE001 - the case's result
         code = f"{type(exc).__name__}: {exc}"
     return code, said

@@ -44,7 +44,7 @@ class TestSharedGameFolder(unittest.TestCase):
         # build that found them there and not in the design ordered the shared start taken up
         self.assertFalse(left & {"plant.fk", "kit.fk", "kit.json", "plant-w3.json", "nauvis.fkp",
                                  "world.fkp"})
-        self.assertTrue({"cells.fk", "routing.fk", "prelude.fk", "nauvis.build.fkb",
+        self.assertTrue({"cells.fk", "routing.fk", "prelude.fk", "nauvis.build.py",
                          "nauvis.surface"} <= left)
         world = self.read("world.fk")
         self.assertNotIn("import", world)

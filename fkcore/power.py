@@ -99,7 +99,8 @@ def parse_kinds(word, cat, need=1, flag="--pole"):
     (no ``out/avail.json``) no other kind is buildable, so ``any`` is one kind, as before 3.5.
     Raises ValueError on a name that is not an electric pole."""
     from . import avail
-    words = [w.strip() for w in str(word).split(",") if w.strip()]
+    words = ([w.strip() for w in str(word).split(",") if w.strip()] if isinstance(word, str)
+             else [str(w).strip() for w in word if str(w).strip()])
     if not words:
         raise ValueError(f"{flag}: name a pole kind ({POLE_WORDS}), or any")
     out = []

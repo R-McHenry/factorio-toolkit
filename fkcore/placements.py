@@ -14,7 +14,7 @@ old area), never piled up. ``origin`` is a cell and ``area`` a box, its first an
 
     {"id": "iron", "surface": "nauvis", "module": "smelting", "instance": "iron",
      "artifact": "store:3f2a...", "origin": [40, -20], "rot": 0, "area": [40, -20, 69, 9],
-     "tick": 123456, "label": "fk build nauvis.build.fkb", "source": "build",
+     "tick": 123456, "label": "fk build nauvis.build.py", "source": "build",
      "file": null, "count": 212}
 
 - ``fk build``'s apply writes one per factory (plot) in the paste, id = the factory's name on the

@@ -170,8 +170,8 @@ producers, the bus, consumers), modules all the way down, Stacks of cells, and t
   pump. Put up a big steam plant well before the nuclear plant's fuel runs low. The nuclear plant's
   fuel saver keeps the reactor hot with an empty fuel slot, which is normal.
 - **Wood poles are cheap and easy to make.** The kit's medium poles go quickly, and wood poles give
-  you as much early power distribution as you need. You need not decide this yourself: `cover
-  power --pole any` in the build script takes medium poles while the network can build them and
+  you as much early power distribution as you need. You need not decide this yourself:
+  `cover_power(d, pole="any")` in the build script takes medium poles while the network can build them and
   wood poles after. Inserters work the same way: they come in plain (cheap, 0.86/s) and the `hands`
   step raises only the ones a recipe's flow cannot get through, so a stone furnace keeps plain hands
   and a gear assembler gets fast ones. Spend the attention on the design, not on which tier the

@@ -8,7 +8,7 @@ import unittest
 from unittest import mock
 
 from fkcore import codec, expand, fkp, lang, placer, size, terrain
-from fkcore import script as scriptmod
+from fkcore import build as fb, buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.fragments import fragment
@@ -254,16 +254,19 @@ terrain  map
 catalog  base
 place iron = iron origin 0,0 rot 0 box 0,0 59,39
 """
-SCRIPT = """\
-unread          hand=fast-inserter pole=medium-electric-pole
-read_surface    t
-read_terrain    map
-elaborate
-size
-place
-report_checks
-write_layout
-"""
+
+
+def build_steps(game):
+    d = fb.read_surface(game, "t", cat=CAT,
+                        unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = fb.read_terrain(d, "map")
+    d = fb.elaborate(d)
+    d = fb.size(d)
+    d = fb.place(d)
+    d = fb.checks(d)
+    return fb.write_layout(d)
+
+
 AUTO = """\
 ore = MinerRow<n=auto 4..30, resource=iron-ore> @patch(iron-ore)
 box = Chest<provider>                            @(50, 30)
@@ -328,9 +331,8 @@ class SizeFromPatchTest(unittest.TestCase):
                             frozenset(), [], {})
         terrain.save(t, os.path.join(self.dir, "map.terrain.json"))
         self.write("t.surface", SURFACE)
-        self.write("t.build.fkb", SCRIPT)
         self.write("iron.fk", AUTO)
-        scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+        buildrun.call(build_steps, self.dir, echo=lambda _l: None, resume=False)
         sized = self.read("size.txt")
         self.assertIn("sized: ore n=14 (auto 4..30)", sized)
         self.assertIn("14 drills stand on it with their mining areas off other resources", sized)
@@ -349,9 +351,8 @@ class SizeFromPatchTest(unittest.TestCase):
                             frozenset(), [], {})
         terrain.save(t, os.path.join(self.dir, "map.terrain.json"))
         self.write("t.surface", SURFACE)
-        self.write("t.build.fkb", SCRIPT)
         self.write("iron.fk", AUTO.replace("n=auto 4..30", "n=8"))
-        scriptmod.run_fkb(os.path.join(self.dir, "t.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
+        buildrun.call(build_steps, self.dir, echo=lambda _l: None, resume=False)
         checks = self.read("checks.txt") if os.path.exists(
             os.path.join(self.dir, "out", "checks.txt")) else self.read("report_checks.txt")
         self.assertIn("mixed-patch", checks)

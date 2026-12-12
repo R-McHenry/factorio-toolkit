@@ -4,7 +4,6 @@
     python tools/steps_golden.py compare A.json B.json [--dump-a DIR --dump-b DIR]
     python tools/steps_golden.py check [CASE ...] [--golden tests/golden/steps.json]
     python tools/steps_golden.py check --resume        # the builds save and take their steps
-    python tools/steps_golden.py paths [CASE ...]      # the .fkb against the Python script
 
 What a build writes, held against a stored copy. For each case of ``tools/build_cases.py`` (every example, every bench
 job, ``games/nauvis``) and each of its three builds (``first``, ``second`` on the first's
@@ -25,13 +24,16 @@ exits 1 on any. ``check`` snapshots now and compares with the committed golden f
 (``tests/golden/steps.json``, taken on main 971f768 before the change; taken again 12-08 when the cases' script gained the
 ``asks`` and ``judge`` steps: reports and echo moved, no ``.fkp`` did).
 
+Every build is the Python build script (``tools/build_cases.py``: ``fkcore.buildrun.run``).
+The ``paths`` mode (the ``.fkb`` against the Python script written from it) went with the
+``.fkb`` format (12-12): there is one way a build runs now.
+
 The golden file is this tree's routes as its router lays them: a router change that moves a
 belt changes it, and it is taken again then (``snapshot tests/golden/steps.json``). Stdlib only.
 """
 from __future__ import annotations
 
 import argparse
-import re
 import hashlib
 import json
 import os
@@ -51,34 +53,10 @@ def _sha(text):
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
 
 
-_PLACE = re.compile(r"   \((?:line|step) \d+ of [^)]*\)$")
-_COUNT = re.compile(r"^\[\s*\d+(?:/\d+)?\] ")
-#: the router's progress lines come by the clock (one every 30 s of routing), so a build on a
-#: loaded machine says more of them: no part of what the build said
-_PROGRESS = re.compile(r"^\s*route: \d+s in, ")
-
-
-def loose(text):
-    """A report or the build's echo without what names a step's place in its script: the
-    ``(line N of F)`` of a report's first line, the ``[ k/n]`` of a summary line, and the
-    spacing of the step's own text. What is left is the same for a ``.fkb`` and for the Python
-    script written from it."""
-    out = []
-    for ln in text.split("\n"):
-        if ln.startswith("# ") and _PLACE.search(ln):
-            ln = " ".join(_PLACE.sub("", ln).split())
-        elif _COUNT.match(ln):
-            ln = " ".join(_COUNT.sub("", ln).split())
-        out.append(ln)
-    return "\n".join(out)
-
-
-def record(got, mask=None):
-    """One case's ``build_cases.run_case`` result -> its record (see the module's text).
-    ``mask``: a function each report and the echo go through first (``loose``)."""
+def record(got):
+    """One case's ``build_cases.run_case`` result -> its record (see the module's text)."""
     if "error" in got:
         return {"error": got["error"].strip().splitlines()[-1][:300]}
-    mask = mask or (lambda t: t)
     out = {}
     for b in BUILDS:
         g = got[b]
@@ -110,13 +88,12 @@ def _dump(folder, case, got):
                 fh.write(t)
 
 
-def snapshot(names, jobs=4, dump=None, quiet=False, path=None, mask=None):
-    """{case: record} of ``names``. ``path``: which way the builds are run
-    (``build_cases.build``: ``script``, ``python``)."""
+def snapshot(names, jobs=4, dump=None, quiet=False):
+    """{case: record} of ``names``."""
     out = {}
 
     def said(case, got):
-        out[case] = record(got, mask)
+        out[case] = record(got)
         if dump:
             _dump(dump, case, got)
         if not quiet:
@@ -124,28 +101,8 @@ def snapshot(names, jobs=4, dump=None, quiet=False, path=None, mask=None):
             print(f"  {case}: " + (r["error"] if "error" in r else " ".join(
                 f"{b} {r[b]['code']}" for b in BUILDS)), flush=True)
 
-    was = os.environ.get("FK_BUILD_PATH")
-    if path:
-        os.environ["FK_BUILD_PATH"] = path
-    try:
-        build_cases.run_cases(names, jobs, echo=said)
-    finally:
-        if path:
-            if was is None:
-                os.environ.pop("FK_BUILD_PATH", None)
-            else:
-                os.environ["FK_BUILD_PATH"] = was
+    build_cases.run_cases(names, jobs, echo=said)
     return {c: out[c] for c in names}
-
-
-def paths(names, jobs=4):
-    """The two ways a build is run, compared on ``names``: ``fkcore.script.run_fkb`` on the
-    ``.fkb`` against the Python script ``fkcore.script.to_python`` writes from it (the layouts
-    equal, the reports and the echo equal but for what names a step's place: ``loose``).
-    -> the differences."""
-    scr = snapshot(names, jobs, quiet=True, path="script", mask=loose)
-    py = snapshot(names, jobs, quiet=True, path="python", mask=loose)
-    return differences(scr, py)
 
 
 def differences(a, b):
@@ -208,20 +165,8 @@ def main(argv=None):
     k.add_argument("--dump")
     k.add_argument("--resume", action="store_true",
                    help="the builds save their steps and take the saved ones (SPEC U1)")
-    w = sub.add_parser("paths")
-    w.add_argument("cases", nargs="*")
-    w.add_argument("--jobs", type=int, default=4)
     a = ap.parse_args(argv)
     t0 = time.time()
-    if a.cmd == "paths":
-        names = build_cases.pick(a.cases)
-        one = paths(names, a.jobs)
-        print(f"{len(names)} cases, three builds each, two runs in {time.time() - t0:.0f} s")
-        print(".fkb against python (layouts; reports but for the step's place): "
-              + ("identical" if not one else ""))
-        for line in one:
-            print(line)
-        return 1 if one else 0
     if a.cmd == "snapshot":
         _save(a.out, snapshot(build_cases.pick(a.cases), a.jobs, a.dump), time.time() - t0)
         return 0

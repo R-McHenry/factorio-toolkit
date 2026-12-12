@@ -78,17 +78,13 @@ gears = Gears @(4, 4)
 
 ```
 fk build --wait
+fk apply
 ```
 
-```
-[15/23] diff            --scope stale                sense area 37,-23,53,-6 tick 19252: not-placed 35  (1 check lines)
-[16/23] report_bom      --stock live                 stock: the network holds enough for all 8 kinds still to build
-[18/23] apply           --scope stale                apply nauvis area 37,-23,53,-6 (robots, force player): 35 entities des
-...
-fk build: done, exit 0
-```
-
-`game\out\apply.txt` has the paste's own lines:
+`fk build` lays it out and writes the layout (its last line `fk build: done, exit 0`); it pastes
+nothing. `fk apply` pastes it, on one read of the game: the diff (`sense area 37,-23,53,-6 tick
+19252: not-placed 35`), the live stock (`stock: the network holds enough for all 8 kinds still
+to build`) and the paste of what is stale. `game\out\apply.txt` has the paste's own lines:
 
 ```
 apply nauvis area 37,-23,53,-6 (robots, force player): 35 entities designed, 35 ghosts placed, 35 where designed

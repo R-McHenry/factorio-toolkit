@@ -68,32 +68,35 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from fkcore import cells, expand  # noqa: E402
-from fkcore import script as scriptmod  # noqa: E402
+from fkcore import buildrun  # noqa: E402
+from fkcore import build as B  # noqa: E402
 from fkcore.transform import Transform  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 EX = os.path.join(ROOT, "agent", "docs", "examples")
 EXP10 = os.environ.get("FK_ISO_EXP10", r"C:\fk-exp\exp10\game")
 
-#: the template's steps through report_checks (tests/test_examples_docs.py's SCRIPT)
-SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
-read_surface    nauvis
-read_terrain    none
-elaborate
-size
-report_rates
-asks
-place
-route           --only stale --retry-failed changed --failed keep --effort normal --hand any --ug yellow
-hands           minimize --allow inserter,fast-inserter,bulk-inserter
-tier            minimize --allow yellow
-judge
-cover robots logistic
-cover power     --pole any
-floorplan
-report_checks
-write_layout
-"""
+#: the template's steps through report_checks (tests/test_examples_docs.py's script), fresh
+def build_steps(game, cat=None):
+    d = B.read_surface(game, "nauvis", fresh=True, cat=cat,
+                       unread={"hand": "fast-inserter", "pole": "medium-electric-pole"})
+    d = B.read_terrain(d, "none")
+    d = B.elaborate(d)
+    d = B.size(d)
+    d = B.report_rates(d)
+    d = B.asks(d)
+    d = B.place(d)
+    d = B.route(d, only="stale", retry_failed="changed", failed="keep", effort="normal",
+                hand="any", ug="yellow")
+    d = B.hands(d, "minimize", allow=["inserter", "fast-inserter", "bulk-inserter"])
+    d = B.tier(d, "minimize", allow=["yellow"])
+    d = B.judge(d)
+    d = B.cover_robots(d, "logistic")
+    d = B.cover_power(d, pole="any")
+    d = B.floorplan(d)
+    d = B.checks(d)
+    return B.write_layout(d)
+
 
 #: top-level statements that stay outside the wrapper (they may only stand at a file's top)
 TOP_WORDS = ("import", "kind", "tiers", "keep-out", "power", "copper")
@@ -260,28 +263,31 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
     text = wrap_source(text, at, rot) if mode == "wrap" else turn_source(text, at, rot)
     with open(os.path.join(d, name + ".fk"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
-    with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(SCRIPT)
     x0, y0, x1, y1 = plot
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 "
                  f"box {x0},{y0} {x1},{y1}\n")
     b.folder = d
     try:
-        code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=cat,
-                             echo=lambda _l: None, fresh=True, resume=False)
+        got = buildrun.call(build_steps, d, cat, echo=lambda _l: None, resume=False)
     except Exception as exc:                 # noqa: BLE001 - reported as the build's result
         where = [f"{os.path.basename(f.filename)}:{f.lineno} {f.name}"
                  for f in traceback.extract_tb(exc.__traceback__)
                  if os.sep + "fkcore" + os.sep in f.filename][-6:]
         b.error = f"{type(exc).__name__}: {exc} (at {' <- '.join(reversed(where))})"
         return b
+    code = got.code
     b.code = code
     u = Undo(at, rot, base)
-    flat, lay = ctx.flats.get(name), ctx.layouts.get(name)
+    # the last step's data: what the build returned, or (a build a stop code ended) the last
+    # step's result as saved
+    ctx = got.value if got.value is not None else got.load()
+    flat = ctx.flats.get(name) if ctx is not None else None
+    lay = ctx.layouts.get(name) if ctx is not None else None
     if lay is None or flat is None:
-        b.error = f"no layout (exit {code}); " + "; ".join(ctx.log[-3:])
-        b.raw_checks = [(s, c.code, c.where, c.msg) for s, c in ctx.found]
+        b.error = f"no layout (exit {code}); " + "; ".join(
+            got.log[-3:] + ([f"error: {got.error}"] if got.error else []))
+        b.raw_checks = [(s, c.code, c.where, c.msg) for s, c in got.found]
         return b
     for key, e in lay.entities.items():
         facing = lay.dir(e)
@@ -335,7 +341,7 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
             b.rates[k] = (round(v, 6), model.binding.get(k))
     except Exception as exc:                 # noqa: BLE001
         b.rates["!error"] = str(exc)
-    for s, c in ctx.found:
+    for s, c in got.found:
         b.raw_checks.append((s, c.code, c.where, c.msg))
         b.checks[(s, c.code, str(c.where), _NUM.sub("#", c.msg))] += 1
     if not keep:

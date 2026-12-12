@@ -7,7 +7,7 @@ from unittest import mock
 
 from fkcore import routestep
 from fkcore import centres, connect, expand, fkp, lang, lanesearch, route, steiner
-from fkcore import fkb as fkbmod
+from fkcore.steps import StepError
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.steiner import Grid
@@ -186,10 +186,11 @@ class RouteLayout(unittest.TestCase):
         self.assertNotEqual(a, b)
 
     def test_step_option(self):
-        with self.assertRaises(fkbmod.FkbError):
-            routestep.settings(types.SimpleNamespace(plan_steps=[], fresh=False, layouts={}, previous={}, cat=CAT), ["--cost", "tile=2"])
-        with self.assertRaises(fkbmod.FkbError):
-            routestep.settings(types.SimpleNamespace(plan_steps=[], fresh=False, layouts={}, previous={}, cat=CAT), ["--cost"])
+        b = types.SimpleNamespace(fresh=False, layouts={}, previous={}, cat=CAT)
+        with self.assertRaises(StepError):
+            routestep.settings(b, {"cost": {"tile": 2}})          # no such price
+        with self.assertRaises(StepError):
+            routestep.settings(b, {"cost": {"belt": None}})       # a price with no figure
 
 
 if __name__ == "__main__":

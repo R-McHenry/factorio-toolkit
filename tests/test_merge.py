@@ -6,14 +6,14 @@ import tempfile
 import unittest
 
 from fkcore import centres, connect, merge
-from fkcore import script as scriptmod
+from fkcore import buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
 CAT = Catalog.load()
 HERE = os.path.dirname(__file__)
 GAME = os.path.join(HERE, "..", "games", "merge")
-SCRIPT = os.path.join(HERE, "..", "games", "redgreen", "nauvis.build.fkb")
+SCRIPT = os.path.join(HERE, "..", "games", "redgreen", "nauvis.build.py")
 
 
 def state(ctx):
@@ -26,16 +26,16 @@ class MergeTest(unittest.TestCase):
         self.dir = tempfile.mkdtemp(prefix="fkmerge-")
         for name in ("iron.fk", "gears.fk", "nauvis.surface"):
             shutil.copy(os.path.join(GAME, name), self.dir)
-        shutil.copy(SCRIPT, os.path.join(self.dir, "nauvis.build.fkb"))
+        shutil.copy(SCRIPT, os.path.join(self.dir, "nauvis.build.py"))
 
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def build(self):
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
-        return ctx
+        got = buildrun.run(os.path.join(self.dir, "nauvis.build.py"), echo=lambda _l: None,
+                           resume=False)
+        self.assertEqual(got.code, 0, got.log)
+        return got.load("write_layout")
 
     def report(self, name):
         with open(os.path.join(self.dir, "out", name), encoding="utf-8") as fh:

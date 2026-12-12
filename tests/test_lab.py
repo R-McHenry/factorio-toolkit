@@ -2,6 +2,7 @@
 slot of a surface (fkcore.alone), the stand-ins the agent asks for by name (fkcore.standin), and
 `fk lab`, the alias of both on the lab surface (fkcore.lab). Offline: the workspace, the slots,
 the Lua; the game side is checked on a laptop test server (tools/laptop_server.py)."""
+import contextlib
 import json
 import os
 import shutil
@@ -10,11 +11,25 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import alone, lab, link, standin
+from fkcore import alone, buildrun, lab, link, standin, togame
 from fkcore import surface as surfacemod
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 EXAMPLE = os.path.join(ROOT, "agent", "docs", "examples", "smelting.fk")
+
+
+@contextlib.contextmanager
+def flow(code, ctx=None, found=()):
+    """The workspace's build script run as if it ended with ``code``, left ``ctx`` and found
+    ``found`` ([(step, Check)]) (what ``buildrun.run`` returns), and the paste and diff after
+    it as if they ran clean."""
+    found = list(found)
+    run = mock.Mock()
+    run.load.return_value = ctx
+    ran = buildrun.BuildRun(code, found=found, run=run)
+    with mock.patch.object(alone.buildrun, "run", return_value=ran), \
+            mock.patch.object(alone.togame, "lines", return_value=(0, None)):
+        yield
 
 
 class AloneBase(unittest.TestCase):
@@ -26,7 +41,7 @@ class AloneBase(unittest.TestCase):
         shutil.copy(EXAMPLE, os.path.join(self.game, "smelting.fk"))
         self.write("game/nauvis.surface", "surface  nauvis\nterrain  none\ncatalog  base\n\n"
                    "place iron = smelting origin 10,90 rot 0 box 0,0 25,25\n")
-        self.write("game/nauvis.build.fkb", "read_surface nauvis\n")
+        self.write("game/nauvis.build.py", "from fkcore.build import *\n")
         self.write("game/map.terrain.json", "{}")
         self.write("game/nauvis.fkp", "fkp 2 surface nauvis\n")
 
@@ -63,15 +78,16 @@ class AloneTest(AloneBase):
         ws, (x, y, w, h) = alone.prepare(self.game, "iron")
         self.assertEqual(ws, os.path.join(self.run, "lab", "iron"))          # the lab: <run>/lab/NAME
         self.assertEqual((w, h), (26, 26))                                    # the plot nauvis gives it
-        self.assertEqual(sorted(os.listdir(ws)), ["lab.build.fkb", "lab.surface", "smelting.fk"])
+        self.assertEqual(sorted(os.listdir(ws)), ["lab.build.py", "lab.surface", "smelting.fk"])
         surf = surfacemod.load(os.path.join(ws, "lab.surface"))
         # the lab is a surface file like any other: free, force lab, no mode line
         self.assertEqual((surf.name, surf.free, surf.force_name, surf.notes), ("lab", True, "lab", []))
         self.assertNotIn("mode", self.read(ws, "lab.surface"))
         p = surf.places["iron"]
         self.assertEqual((p.module, p.x, p.y, p.area), ("smelting", x, y, (0, 0, 25, 25)))
-        self.assertIn("apply           --scope all", self.read(ws, "lab.build.fkb"))
-        self.assertIn("read_surface    lab", self.read(ws, "lab.build.fkb"))
+        # the build reads the lab surface; what it wrote is pasted whole, then diffed
+        self.assertIn('read_surface(game, "lab"', self.read(ws, "lab.build.py"))
+        self.assertIn(togame.line("apply", scope="all"), alone.GAME)
         # the first slot is the middle cell, as 2.0.3's grid had it
         self.assertEqual((x, y), (-100, -100))
         # the same slot each time; another factory, another slot
@@ -80,7 +96,7 @@ class AloneTest(AloneBase):
         self.assertEqual(set(alone.slots(self.game)), {"iron", "smelting"})
         self.assertTrue(os.path.exists(os.path.join(self.run, "lab", "slots.json")))
         # game\ is untouched
-        self.assertEqual(sorted(os.listdir(self.game)), ["map.terrain.json", "nauvis.build.fkb",
+        self.assertEqual(sorted(os.listdir(self.game)), ["map.terrain.json", "nauvis.build.py",
                                                          "nauvis.fkp", "nauvis.surface",
                                                          "smelting.fk"])
 
@@ -97,19 +113,20 @@ class AloneTest(AloneBase):
         self.assertEqual(list(surf.places), ["iron"])
         self.assertEqual(set(alone.slots(self.game, "vulcanus")), {"iron"})
         self.assertEqual(alone.slots(self.game, "lab"), {})
-        self.assertIn("read_surface    vulcanus", self.read(ws, "vulcanus.build.fkb"))
+        self.assertIn('read_surface(game, "vulcanus"', self.read(ws, "vulcanus.build.py"))
         with self.assertRaises(alone.AloneError):
             alone.prepare(self.game, "iron", surface="gleba")            # no file, no default
 
     def test_a_build_script_of_the_sources_own(self):
-        # 2.1.31: the default flow has no tier or hands step; a <surface>.build.fkb beside the
+        # 2.1.31: the default flow has no tier or hands step; a <surface>.build.py beside the
         # source replaces it, so a design can have express belts and bulk inserters
         ws, _ = alone.prepare(self.game, "iron")
-        self.assertEqual(self.read(ws, "lab.build.fkb"), alone.SCRIPT.format(surface="lab"))
-        self.write("game/lab.build.fkb", "read_surface lab\ntier maximize --allow blue\n")
+        self.assertEqual(self.read(ws, "lab.build.py"), alone.SCRIPT.format(surface="lab"))
+        own = ('from fkcore.build import *\n\nd = read_surface(game, "lab")\n'
+               'd = tier(d, "maximize", allow=["blue"])\n')
+        self.write("game/lab.build.py", own)
         ws, _ = alone.prepare(self.game, "iron")
-        self.assertEqual(self.read(ws, "lab.build.fkb"),
-                         "read_surface lab\ntier maximize --allow blue\n")
+        self.assertEqual(self.read(ws, "lab.build.py"), own)
 
     def test_a_rebuild_keeps_the_last_layout_to_pin(self):
         # 2.1.31: emptying the workspace lost write_layout's MODULE.fkp, so `route --only stale`
@@ -178,7 +195,7 @@ class AloneTest(AloneBase):
 
     def test_a_free_build_empties_the_slot_and_generates_its_chunks(self):
         r, said = self.fake()
-        with mock.patch.object(alone.script, "run_fkb", return_value=(1, None)):
+        with flow(1):
             got = alone.build(r, self.game, "iron")
         self.assertEqual((got.free, got.force, got.surface, got.code), (True, "lab", "lab", 1))
         box = alone.box(*alone.slots(self.game)["iron"])
@@ -193,11 +210,10 @@ class AloneTest(AloneBase):
         alone names the first four and counts the rest."""
         from fkcore.elaborate import Check
         r, _said = self.fake()
-        ctx = mock.Mock()
-        ctx.found = [("floorplan", Check("logistic-out-of-range", f"lab lab:iron/~o/i{k}", "is outside every "
-                                          "logistic area")) for k in range(6)] + \
-                     [("elaborate", Check("port", "iron", "not wired yet"))]
-        with mock.patch.object(alone.script, "run_fkb", return_value=(0, ctx)):
+        found = [("floorplan", Check("logistic-out-of-range", f"lab lab:iron/~o/i{k}", "is outside every "
+                                      "logistic area")) for k in range(6)] + \
+                [("elaborate", Check("port", "iron", "not wired yet"))]
+        with flow(0, mock.Mock(), found):
             got = alone.build(r, self.game, "iron")
         shown = [ln for ln in got.lines if ln.startswith("  !! ")]
         self.assertEqual(len(shown), 6, got.lines)
@@ -208,7 +224,7 @@ class AloneTest(AloneBase):
 
     def test_a_build_on_a_surface_that_is_not_free_destroys_nothing(self):
         r, said = self.fake()
-        with mock.patch.object(alone.script, "run_fkb", return_value=(0, mock.Mock())):
+        with flow(0, mock.Mock()):
             got = alone.build(r, self.game, "smelting", surface="nauvis", size=(20, 20))
         self.assertEqual((got.free, got.force), (False, "player"))
         self.assertEqual(said, [])
@@ -218,11 +234,11 @@ class AloneTest(AloneBase):
         # 3.0.2-lab (Rory 11-08): a base in the lab changes a region at a time, its trains, stock
         # and hand-placed things standing
         r, said = self.fake()
-        with mock.patch.object(alone.script, "run_fkb", return_value=(1, None)):
+        with flow(1):
             alone.build(r, self.game, "iron")
         box = alone.box(*alone.slots(self.game)["iron"])
         said.clear()
-        with mock.patch.object(alone.script, "run_fkb", return_value=(0, mock.Mock())):
+        with flow(0, mock.Mock()):
             got = alone.build(r, self.game, "iron", keep=True)
         self.assertNotIn(alone.lua_clear("lab", box), said)
         self.assertTrue(any("kept: the slot stands" in ln for ln in got.lines))
@@ -288,7 +304,7 @@ class LabAliasTest(AloneBase):
         r, said = self.fake()
         ctx = mock.Mock()
         ctx.flats, ctx.layouts = {}, {}
-        with mock.patch.object(alone.script, "run_fkb", return_value=(0, ctx)):
+        with flow(0, ctx):
             lines = lab.build(r, self.game, "iron")
         self.assertIn("m.width, m.height = 0, 0", said[0])
         self.assertIn("  the lab has no edge now (it was 2048x2048)", lines)
@@ -300,11 +316,11 @@ class LabAliasTest(AloneBase):
     def test_a_kept_lab_build_stocks_nothing(self):
         # stock put in by the build would be a dump (Rory: no test dumps)
         r, said = self.fake()
-        with mock.patch.object(alone.script, "run_fkb", return_value=(1, None)):
+        with flow(1):
             lab.build(r, self.game, "iron")
         box = alone.box(*lab.slots(self.game)["iron"])
         said.clear()
-        with mock.patch.object(alone.script, "run_fkb", return_value=(0, mock.Mock())), \
+        with flow(0, mock.Mock()), \
                 mock.patch.object(standin, "feed") as feed:
             lines = lab.build(r, self.game, "iron", keep=True)
         self.assertNotIn(alone.lua_clear("lab", box), said)
@@ -314,7 +330,7 @@ class LabAliasTest(AloneBase):
 
     def test_measure_tops_the_requesters_up_first(self):
         r, said = self.fake()
-        with mock.patch.object(alone.script, "run_fkb", return_value=(1, None)):
+        with flow(1):
             lab.build(r, self.game, "iron")
         said.clear()
         with mock.patch.object(alone, "measure_alone", return_value=["alone iron on lab (slot 0,0):",
@@ -327,15 +343,15 @@ class LabAliasTest(AloneBase):
             lab.measure(r, self.game, "nope", 1)
 
     def test_a_lab_surface_in_game_takes_nothing_over(self):
-        # 2.0.3: the first .surface / .build.fkb alphabetically was the codebase's; 3.1: the lab
+        # 2.0.3: the first .surface / .build.* alphabetically was the codebase's; 3.1: the lab
         # surface file is the natural thing to have in game\, and load_game skips a free surface
         self.write("game/lab.surface", "surface  lab\nfree\nforce    lab\nterrain  none\n")
-        self.write("game/lab.build.fkb", "read_surface lab\n")
+        self.write("game/lab.build.py", "from fkcore.build import *\n")
         self.assertEqual(surfacemod.load_game(self.game).name, "nauvis")
         sys.path.insert(0, os.path.join(ROOT, "agent"))
         import fk
         with mock.patch.object(fk, "GAME", self.game):
-            self.assertEqual(fk._script(), "nauvis.build.fkb")
+            self.assertEqual(fk._script(), "nauvis.build.py")
         # and a workspace prepared then copies that file's properties
         ws, _plot = alone.prepare(self.game, "iron")
         self.assertEqual(surfacemod.load(os.path.join(ws, "lab.surface")).force_name, "lab")

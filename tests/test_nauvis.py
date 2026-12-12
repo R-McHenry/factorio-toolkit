@@ -8,14 +8,14 @@ import unittest
 import zlib
 
 from fkcore import codec, compose, connect, cover, fkp, steps
-from fkcore import script as scriptmod
+from fkcore import buildrun
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ADVICE, elaborate_file
 
 CAT = Catalog.load()
 GAME = os.path.join(os.path.dirname(__file__), "..", "games", "nauvis")
 SOURCES = ("main.fk", "plant.fk", "boot.fk", "plant-w3.json", "nauvis.surface",
-           "nauvis.build.fkb")
+           "nauvis.build.py")
 CHAIN = """\
 fkp 2 surface nauvis
 cover bridge power
@@ -29,6 +29,13 @@ e bridge/p6 medium-electric-pole 5,7
 """
 
 
+def build(folder):
+    """The game's build script run in ``folder``: (BuildRun, the last step's draft)."""
+    got = buildrun.run(os.path.join(folder, "nauvis.build.py"), echo=lambda _l: None,
+                       resume=False)
+    return got, got.load()
+
+
 class NauvisTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -37,18 +44,18 @@ class NauvisTest(unittest.TestCase):
             shutil.copy(os.path.join(GAME, name), cls.dir)
         with open(os.path.join(cls.dir, "nauvis.fkp"), "w", newline="\n") as fh:
             fh.write(CHAIN)                       # the kickoff's pole chain, before any build
-        cls.code, cls.ctx = scriptmod.run_fkb(os.path.join(cls.dir, "nauvis.build.fkb"), cat=CAT,
-                                     echo=lambda _l: None, resume=False)
+        cls.got, cls.ctx = build(cls.dir)
+        cls.code = cls.got.code
 
     @classmethod
     def tearDownClass(cls):
         shutil.rmtree(cls.dir, ignore_errors=True)
 
     def test_the_surface_composes_with_no_check_line(self):
-        self.assertEqual(self.code, 0, self.ctx.log)
+        self.assertEqual(self.code, 0, self.got.lines())
         # BOOTSTRAP (2.0.4) is about main's own belt maker feeding the routes it is built from,
         # one line per net, not about the composed surface
-        self.assertEqual([(s, c) for s, c in self.ctx.found
+        self.assertEqual([(s, c) for s, c in self.got.found
                           if c.code not in ADVICE and c.code != "bootstrap" and s != "judge"],
                          [])
         s = self.ctx.composed
@@ -98,9 +105,8 @@ class NauvisTest(unittest.TestCase):
     def test_written_files_and_a_second_build(self):
         files = {n: open(os.path.join(self.dir, n), encoding="utf-8").read()
                  for n in ("main.fkp", "plant.fkp", "boot.fkp", "nauvis.fkp")}
-        code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0)
+        got, _ctx = build(self.dir)
+        self.assertEqual(got.code, 0)
         for name, text in files.items():
             with open(os.path.join(self.dir, name), encoding="utf-8") as fh:
                 self.assertEqual(fh.read(), text, name)
@@ -120,19 +126,18 @@ class BridgeUnderAPlotTest(unittest.TestCase):
             shutil.copy(os.path.join(GAME, name), self.dir)
         with open(os.path.join(self.dir, "nauvis.fkp"), "w", newline="\n") as fh:
             fh.write(CHAIN)
-        self.script = os.path.join(self.dir, "nauvis.build.fkb")
 
     def test_a_plot_over_the_bridge_reroutes_it(self):
-        code, ctx = scriptmod.run_fkb(self.script, cat=CAT, echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
+        got, ctx = build(self.dir)
+        self.assertEqual(got.code, 0, got.lines())
         # an empty plot over bridge/p2 (-11.5,-11.5), the chain from the plant to the rest
         with open(os.path.join(self.dir, "pad.fk"), "w", newline="\n") as fh:
             fh.write("# an empty plot\n")
         with open(os.path.join(self.dir, "nauvis.surface"), "a", newline="\n") as fh:
             fh.write("place pad = pad origin -14,-14 rot 0 box 0,0 5,5\n")
-        code, ctx = scriptmod.run_fkb(self.script, cat=CAT, echo=lambda _l: None, resume=False)
-        self.assertEqual(code, 0, ctx.log)
-        self.assertEqual([c for _s, c in ctx.found if c.code == "malformed"], [])
+        got, ctx = build(self.dir)
+        self.assertEqual(got.code, 0, got.lines())
+        self.assertEqual([c for _s, c in got.found if c.code == "malformed"], [])
         s = ctx.composed
         self.assertEqual(s.problems, [])
         self.assertNotIn("nauvis:bridge/p2", s.entities)

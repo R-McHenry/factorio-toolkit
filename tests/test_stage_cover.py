@@ -10,7 +10,7 @@ its poles (a unit's poles were laid fresh each build)."""
 import unittest
 
 from fkcore import fkp, robots
-from fkcore import fkb as fkbmod, steps as stepsmod
+from fkcore import steps as stepsmod
 from fkcore.catalog import Catalog
 from fkcore.cover import cover_power, cover_power_units
 
@@ -158,7 +158,7 @@ class TrimOptionTest(unittest.TestCase):
         self.assertTrue(stepsmod._trim({"trim": True}, "cover power"))
         self.assertTrue(stepsmod._trim({"trim": "on"}, "cover power"))
         self.assertFalse(stepsmod._trim({"trim": "off"}, "cover robots"))
-        with self.assertRaises(fkbmod.FkbError) as cm:
+        with self.assertRaises(stepsmod.StepError) as cm:
             stepsmod._trim({"trim": "some"}, "cover power")
         self.assertIn("cover power --trim some: on (the default", str(cm.exception))
 
