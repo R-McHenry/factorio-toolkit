@@ -12,7 +12,7 @@ from fkcore import script as scriptmod
 
 GAME = {
     "two.fk": """
-module Two size 12x12 {
+module Two box (0,0) (11,11) {
   port a_in : in iron-plate @w
   port b_in : in copper-plate @w
   port c_in : in iron-plate @w

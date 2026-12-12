@@ -58,7 +58,7 @@ class KeptAskTest(unittest.TestCase):
             self.assertEqual(r.lines[1], "kept      a: its carriers are already laid (pinned)")
 
     def test_a_kept_file_keeps_the_ask_it_was_laid_for(self):
-        lay = fkp.Layout("factory", "f", size=(4, 4))
+        lay = fkp.Layout("factory", "f", box=(0, 0, 3, 3))
         belt = lay.put("~a/b0", "transport-belt", 0, 0, 0)
         design.write_net(self.out, "f", "a", "routed", [belt], stamp=True, asked=2.5)
 

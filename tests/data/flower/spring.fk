@@ -4,7 +4,7 @@
 # same brick on iron plates (~8.4 steel/s).
 import FurnB, Beacon1 from "flowercells.fk"
 
-module Spring<plate=iron-plate, ore=iron-ore> size 27x44 {
+module Spring<plate=iron-plate, ore=iron-ore> box (0,0) (26,43) {
   port ore : in  $ore | $ore @(6, 43, s)
   port pa  : out $plate @(10, 43, s)
   port pb  : out $plate @(20, 43, s)

@@ -19,7 +19,7 @@ with open(os.path.join(NEST, "cells.fk"), encoding="utf-8") as _fh:
 #: a column of three furnaces with the ore along its foot, and a row of four chests to take what
 #: four columns make, a port each
 HEAD = CELLS + """
-module Boxes size 36x4 {
+module Boxes box (0,0) (35,3) {
   port i0 : in iron-plate @(7, 0, n)
   port i1 : in iron-plate @(16, 0, n)
   port i2 : in iron-plate @(25, 0, n)
@@ -137,7 +137,7 @@ class EachTest(unittest.TestCase):
 
     def test_cell_k_with_cell_k(self):
         text = HEAD + """
-        module Sink size 9x3 {
+        module Sink box (0,0) (8,2) {
           port i : in iron-plate @(7, 0, n)
           port w : in iron-plate @(0, 1, w)
           port e : out iron-plate @(8, 1, e)
@@ -211,7 +211,7 @@ class NestTest(unittest.TestCase):
 
     def test_an_inner_n_auto_is_refused(self):
         text = CELLS + """
-        module Col<plate, ore> size 9x14 {
+        module Col<plate, ore> box (0,0) (8,13) {
           port ore_in  : in  $ore | $ore @(0, 11, w)
           port ore_out : out $ore | $ore @(8, 11, e)
           port pl      : out $plate      @(7, 13, s)

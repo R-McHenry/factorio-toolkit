@@ -1,9 +1,9 @@
 """41-hull (PLAN-ORGANIC part H, wave 1: H1 to H4). A frame is a tile set wherever the toolkit reads
 one: ``Frame`` (a box, a polygon, a run list, a tile set; a box is its first and last cells) turns
-cell by cell as ``compose.turn_cell`` turns one; ``shape (x,y) ...`` on the module line parses, a self-crossing one is a ``bad-shape``
+cell by cell about its origin as ``Transform`` turns one; ``shape (x,y) ...`` on the module line parses, a self-crossing one is a ``bad-shape``
 line and the module is its box; ports land on the shape's boundary (``@n12`` the outermost tile of
 column 12, a column the shape does not reach ``port-off-frame`` and moved); a rectangle written as
-a shape builds exactly as its ``size``; an L-shaped module builds alone with its machines inside the
+a shape builds exactly as its ``box``; an L-shaped module builds alone with its machines inside the
 polygon, and a parent's net routes through its notch with no ``crosses-frame``; the readers
 (``frame_shape_of``, ``frame_overlaps``, ``seal_checks``, ``explain``, ``layout._shapes``,
 ``build_spec``) see the polygon."""
@@ -12,7 +12,6 @@ import unittest
 from fkcore import centres, expand, fkp as fkpmod, lang, layout, route
 from fkcore import steps as stepsmod
 from fkcore.catalog import Catalog
-from fkcore.compose import turn_cell
 from fkcore.transform import Transform
 from fkcore.elaborate import elaborate
 from fkcore.frame import Frame, ShapeError, shape_problem
@@ -38,7 +37,7 @@ net gears: ell.g_out -> c
 """
 
 BOX_MOD = """
-module M size 20x10 {
+module M box (0,0) (19,9) {
   port fe_in : in iron-plate @w
   port g_out : out iron-gear-wheel @(12, 0, n)
   a = Assembler<recipe=iron-gear-wheel> @(9, 4)
@@ -65,26 +64,26 @@ def placed(text):
 
 
 def turned_tiles(frame, rot):
-    """The frame's tiles turned by ``compose.turn_cell``, cell by cell."""
-    w, h = frame.box[2] + 1, frame.box[3] + 1
-    return {turn_cell(x, y, rot, (w, h)) for x, y in frame}
+    """The frame's tiles turned about cell (0, 0) by ``Transform``, cell by cell."""
+    t = Transform(0, 0, rot)
+    return {t.cell(x, y) for x, y in frame}
 
 
 class FrameTest(unittest.TestCase):
     def test_box_is_the_fast_path(self):
-        b = Frame.from_size(4, 3)
+        b = Frame.from_box(0, 0, 3, 2)
         self.assertTrue(b.is_box)
         self.assertEqual((b.box, b.area, b.size), ((0, 0, 3, 2), 12, (4, 3)))
         self.assertEqual(b.runs(), [(0, 0, 3), (1, 0, 3), (2, 0, 3)])
-        self.assertEqual(b.turn(1), Frame.from_size(3, 4))
-        self.assertEqual(b.turn(2), b)
+        self.assertEqual(b.turned(1), Frame.from_box(-2, 0, 0, 3))
+        self.assertEqual(b.turned(2), Frame.from_box(-3, -2, 0, 0))
         self.assertEqual(Frame.from_box(2, 1, 6, 4).box, (2, 1, 6, 4))
         self.assertEqual(Frame.from_box(2, 1, 6, 4).size, (5, 4))
         self.assertFalse(Frame.from_box(0, 0, -1, -1))             # last before first: no cells
 
     def test_placed_turns_about_the_origin_cell(self):
         # SPEC G9: (x, y) -> (-y, x) about the instance's cell (0, 0), then the move
-        b = Frame.from_size(4, 3)
+        b = Frame.from_box(0, 0, 3, 2)
         self.assertEqual(b.turned(1).box, (-2, 0, 0, 3))
         at = Transform(10, 5, 1)
         self.assertEqual(b.placed(at).box, (8, 5, 10, 8))
@@ -109,14 +108,14 @@ class FrameTest(unittest.TestCase):
         self.assertEqual(hexish.rows_text()[18], "." + "#" * 18 + ".")
         self.assertEqual(hexish.rows_text()[25], "." * 8 + "####" + "." * 8)
 
-    def test_turn_is_compose_turn(self):
+    def test_turned_is_the_transform_turn(self):
         for verts in (L_VERTS, HEX_VERTS):
             f = Frame.from_polygon(verts)
             for rot in range(4):
-                t = f.turn(rot)
+                t = f.turned(rot)
                 self.assertEqual(t.tiles(), turned_tiles(f, rot), f"rot {rot}")
-                self.assertEqual(t.box[:2], (0, 0))               # the turned frame's corner at the origin
-        self.assertEqual(Frame.from_polygon(L_VERTS).turn(1).turn(3), Frame.from_polygon(L_VERTS))
+                self.assertIn((0, 0), t)                           # about its origin cell
+        self.assertEqual(Frame.from_polygon(L_VERTS).turned(1).turned(3), Frame.from_polygon(L_VERTS))
 
     def test_grow_contains_boundary_and_nearest(self):
         f = Frame.from_polygon(L_VERTS)
@@ -150,7 +149,7 @@ class FrameTest(unittest.TestCase):
     def test_shape_problems(self):
         self.assertIn("crosses", shape_problem([(0, 0), (4, 4), (4, 0), (0, 4)]))
         self.assertIn("three or more", shape_problem([(0, 0), (4, 0)]))
-        self.assertIn("behind the origin", shape_problem([(-1, 0), (4, 0), (4, 4), (-1, 4)]))
+        self.assertIsNone(shape_problem([(-1, 0), (4, 0), (4, 4), (-1, 4)]))   # any quadrant (G25)
         self.assertIn("written twice", shape_problem([(0, 0), (4, 0), (4, 4), (4, 0), (0, 4)]))
         self.assertIn("no area", shape_problem([(0, 0), (4, 0), (8, 0)]))
         self.assertIn("fold back", shape_problem([(0, 0), (4, 0), (2, 0), (2, 4)]))
@@ -164,7 +163,7 @@ class ShapeLineTest(unittest.TestCase):
     def test_shape_parses_with_its_box_as_size(self):
         f = lang.parse(ELL, "t.fk")
         self.assertEqual(f.modules["Ell"].shape, L_VERTS)
-        self.assertEqual(f.modules["Ell"].size, (20, 16))
+        self.assertEqual(f.modules["Ell"].box, (0, 0, 19, 15))
         flat = flat_of(ELL)
         self.assertEqual(flat.insts["ell"].shape, L_VERTS)
         self.assertIn("ell", flat.sealed)
@@ -173,7 +172,7 @@ class ShapeLineTest(unittest.TestCase):
 
     def test_size_and_shape_together_and_too_few_corners_are_syntax(self):
         with self.assertRaises(lang.FkSyntaxError):
-            lang.parse("module M shape (0,0) (4,0) (4,4) size 4x4 { }", "t.fk")
+            lang.parse("module M shape (0,0) (4,0) (4,4) box (0,0) (3,3) { }", "t.fk")
         with self.assertRaises(lang.FkSyntaxError):
             lang.parse("module M shape (0,0) (4,0) { }", "t.fk")
         with self.assertRaises(lang.FkSyntaxError):
@@ -186,13 +185,13 @@ class ShapeLineTest(unittest.TestCase):
         bad = [c for c in flat.checks if c.code == "bad-shape"]
         self.assertEqual(len(bad), 1, [str(c) for c in flat.checks])
         self.assertIn("crosses", bad[0].msg)
-        self.assertIn("20x16 box", bad[0].msg)
+        self.assertIn("built as its box (0,0) (19,15)", bad[0].msg)
         self.assertIsNone(flat.insts["ell"].shape)
         self.assertEqual(expand.frame_shape_of(flat, lay, "ell", CAT), Frame.from_box(2, 2, 21, 17))
         self.assertEqual(notes, [])
 
     def test_a_rectangle_shape_builds_as_its_size(self):
-        as_shape = BOX_MOD.replace("size 20x10", "shape (0,0) (19,0) (19,9) (0,9)")
+        as_shape = BOX_MOD.replace("box (0,0) (19,9)", "shape (0,0) (19,0) (19,9) (0,9)")
         fa, la, _ = placed(BOX_MOD)
         fb, lb, _ = placed(as_shape)
         self.assertTrue(expand.own_frame(fb.insts["m"]).is_box)
@@ -289,7 +288,7 @@ class ReadersTest(unittest.TestCase):
 
     def test_overlap_counts_shared_tiles_not_boxes(self):
         text = ELL + """
-module Box size 8x6 {
+module Box box (0,0) (7,5) {
   b = Chest<provider, limit=100> @(3, 2)
   port b_in : in iron-plate @w
   net x: b_in -> b
@@ -311,8 +310,8 @@ module Box size 8x6 {
     def test_explain_prints_the_frame_as_rows(self):
         flat, lay, _ = placed(ELL)
         text = expand.explain(flat, lay, "ell", CAT)
-        self.assertIn("size      20x16 (its own frame)", text)
-        self.assertIn("frame     240 tiles of the 20x16 box", text)
+        self.assertIn("box       0,0..19,15 (20x16, about its own origin)", text)
+        self.assertIn("frame     240 tiles of the box 0,0..19,15", text)
         rows = [ln.strip() for ln in text.splitlines() if ln.strip().startswith(("#", "."))]
         self.assertEqual(rows, Frame.from_polygon(L_VERTS).rows_text())
 
@@ -345,9 +344,9 @@ module Box size 8x6 {
         self.assertTrue(foot <= Frame.from_polygon(L_VERTS).tiles(), foot)
 
     def test_hints_turn_about_the_origin_on_the_boxes_frame(self):
+        # SPEC G8, G9: the hint is the origin; the area turns about it
         frame = (0, 0, 19, 15)
-        self.assertEqual(expand.corner_hint((2, 2, 1), frame), (2 - 16, 2, 1))
-        self.assertEqual(expand.origin_hint(expand.corner_hint((2, 2, 1), frame), frame), (2, 2, 1))
+        self.assertEqual(expand.hint_transform((2, 2, 1)).box(frame), (2 - 15, 2, 2, 21))
         flat, lay, _ = placed(ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(19, 2, rot 1)"))
         self.assertEqual(expand.frame_of(flat, lay, "ell", CAT), (4, 2, 19, 21))
 

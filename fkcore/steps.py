@@ -1071,7 +1071,7 @@ def read_surface(root, name, *, fresh=False) -> SurfaceRead:
                                      "while a design is present)" if sf.lines_places else ""))
     for p in sf.places.values():
         lines.append(f"  place {p.factory} = {p.module} origin {p.x},{p.y} rot {p.rot} "
-                     f"size {p.w}x{p.h}"
+                     f"box {p.area[0]},{p.area[1]} {p.area[2]},{p.area[3]}"
                      + (f" gap {p.gap}" if p.gap else "")
                      + (f" patch {p.patch}" if p.patch else "")
                      + f" ({p.lifecycle})")
@@ -1164,12 +1164,13 @@ def read_terrain(root, name="none", cat=None, *, reach=False, surface=None) -> G
         if p.lifecycle == "retired":
             continue
         px0, py0, px1, py1 = p.box()
-        outside = p.w * p.h - (max(0, min(x1, px1) - max(x0, px0) + 1)
-                               * max(0, min(y1, py1) - max(y0, py0) + 1))
+        tiles = (px1 - px0 + 1) * (py1 - py0 + 1)
+        outside = tiles - (max(0, min(x1, px1) - max(x0, px0) + 1)
+                           * max(0, min(y1, py1) - max(y0, py0) + 1))
         lines.append("  " + _plot_ground(t, p))
         if outside:
             found.append(Check("no-terrain", f"{name} plot {p.factory}",
-                               f"{outside} of its {p.w * p.h} tiles are outside the terrain's "
+                               f"{outside} of its {tiles} tiles are outside the terrain's "
                                "area: unknown ground"))
     return Ground(t, set(t.blocked), lines, found)
 
@@ -1192,7 +1193,8 @@ def _plot_ground(t, p):
         held = [(n, k) for n, k in held if k]
         if held:
             parts.append(f"{res} " + ", ".join(f"#{n} {k} tiles" for n, k in held))
-    return (f"plot {p.factory} origin {p.x},{p.y} rot {p.rot} size {p.w}x{p.h}: "
+    return (f"plot {p.factory} origin {p.x},{p.y} rot {p.rot} box {p.area[0]},{p.area[1]} "
+            f"{p.area[2]},{p.area[3]}: "
             + "; ".join(parts))
 
 
@@ -1406,7 +1408,6 @@ def size(flats, modules, cat, previous=None, surface=None, ground=None, payback=
         for m in modules:
             if m.factory in makers:
                 grounds[m.factory] = terrainmod.frame_ground(ground, m.place,
-                                                             terrainmod.frame_size(m.place),
                                                              patch=m.place.patch)
     sz = sizemod.size(makers, surface.targets if surface is not None else None, prev,
                       cat=cat, payback=payback, grounds=grounds or None)
@@ -2882,10 +2883,8 @@ def place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placem
         flat = flats[m.factory]
         fground, placed, mixed = None, [], []
         if ground is not None:
-            # a quarter-turned plot's frame depends on the factory's size, not known before it
-            # is laid out: the placer takes the frame to be the plot's own extent
-            fground = terrainmod.frame_ground(ground, m.place, terrainmod.frame_size(m.place),
-                                              patch=m.place.patch)
+            # the plot's area, in the factory's own cells, is the frame the placer takes
+            fground = terrainmod.frame_ground(ground, m.place, patch=m.place.patch)
         # the netlist's port tables are written as it is laid out (a renamed instance below, a
         # port's tile the first time it is asked for: expand.port_tile): this placement's own
         flat = flats_out[m.factory] = copy.copy(flat)
@@ -2921,7 +2920,7 @@ def place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placem
         for c in cls.values():
             count[c] = count.get(c, 0) + 1
         lines.append(f"{m.factory}: {len(lay.insts)} instances placed by their hints, "
-                     f"{len(lay.entities)} entities, {lay.size[0]}x{lay.size[1]}; "
+                     f"{len(lay.entities)} entities, box {fkp._frame_text(lay)}; "
                      + ", ".join(f"{n} {c}" for c, n in sorted(count.items())))
         lines += [f"  {path}: {c}" for path, c in sorted(cls.items()) if c != "unchanged"]
         lines += [f"  placed {line}" for line in placed]
@@ -3252,7 +3251,7 @@ def cover_power(layouts, flats, cat, *, pole="medium-electric-pole", robust=None
         roots = ()
         if grid is not None and surface is not None and factory in surface.places:
             p = surface.places[factory]
-            roots = powermod.grid_roots(grid, p, fkp.extent(lay) or terrainmod.frame_size(p), cat,
+            roots = powermod.grid_roots(grid, p, fkp.extent(lay) or tuple(p.area), cat,
                                         kinds)
         prob = powermod.PowerProblem(kinds, roots, frozenset(keep_out), grid)
         if platmod.is_platform(lay.entities.values()):
@@ -3493,9 +3492,10 @@ def floorplan(surface, layouts, flats, cat, *, bridge_power=None, infra=None, gr
         checks += tchecks
     for name, p in sorted(s.plots.items()):
         lay = out.get(name)
-        size_ = f"{lay.size[0]}x{lay.size[1]}" if lay is not None and lay.size else "?"
-        lines.append(f"  plot {name} origin {p.x},{p.y} rot {p.rot} size {p.w}x{p.h} "
-                     f"(factory {size_})")
+        fr = fkp.extent(lay) if lay is not None else None
+        size_ = f"{fr[0]},{fr[1]}..{fr[2]},{fr[3]}" if fr else "?"
+        lines.append(f"  plot {name} origin {p.x},{p.y} rot {p.rot} box {p.area[0]},{p.area[1]} "
+                     f"{p.area[2]},{p.area[3]} (factory {size_})")
     if grid is None:
         nets = cover.networks(list(s.entities.values()), cat)
         lines.append(f"power: {len(nets)} wire network{'s' if len(nets) != 1 else ''}, "

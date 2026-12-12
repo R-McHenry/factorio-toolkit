@@ -1,5 +1,5 @@
 fkp 2 factory redgreen
-size 46x43
+box 0,0 45,42
 inst belts AsmRow n=1 recipe=transport-belt origin 33,18 rot 0 sig e6f60ed720
 inst cable AsmRow n=4 recipe=copper-cable origin 11,18 rot 0 sig 163e6b8f8e
 inst circ AsmRow n=2 recipe=electronic-circuit origin 25,18 rot 0 sig 21eeca3274

@@ -90,7 +90,7 @@ def _mix(flat, lay):
 #: The T6 Ridge shape, small: a column's cells pass iron | copper up a paired belt; the column
 #: hands it out of a one-item port as copper; the copper belt's end carries the iron too.
 LEAK = """
-module Cell size 3x3 {
+module Cell box (0,0) (2,2) {
   port i : in iron-plate | copper-plate @(0, 2, s)
   port o : out iron-plate | copper-plate @(0, 0, n)
   stack i -> o
@@ -99,7 +99,7 @@ module Cell size 3x3 {
   net c items copper-plate: i -> o
   lanes a | c
 }
-module Col size 5x10 {
+module Col box (0,0) (4,9) {
   port ac_in : in  iron-plate | copper-plate @(1, 9, s)
   port c_out : out copper-plate @(1, 0, n)
   cells = Stack<cell=Cell, n=2> @(1, 5)
@@ -164,7 +164,7 @@ class PairJudge(unittest.TestCase):
 
 #: Two open in-ports of the design: one with a stated rate, one without.
 OPEN = """
-module M size 8x6 {
+module M box (0,0) (7,5) {
   port a : in iron-plate @(0, 1, w) rate=1/s
   port b : in copper-plate @(0, 4, w)
   fe = Chest<provider> @(6, 1)
@@ -194,7 +194,7 @@ class OpenPorts(unittest.TestCase):
 #: bay-yelbay's shape, small: two one-item ports of a column feed a lane pair, each from a
 #: rated port of the design, so each feed arrives on both lanes of its belt.
 TWO_FEEDS = """
-module Cell size 3x3 {
+module Cell box (0,0) (2,2) {
   port i : in iron-plate | copper-plate @(0, 2, s)
   port o : out iron-plate | copper-plate @(0, 0, n)
   stack i -> o
@@ -203,7 +203,7 @@ module Cell size 3x3 {
   net c items copper-plate: i -> box, o
   lanes a | c
 }
-module Col size 8x10 {
+module Col box (0,0) (7,9) {
   port a_in : in iron-plate @(1, 9, s)
   port c_in : in copper-plate @(3, 9, s)
   cells = Stack<cell=Cell, n=2> @(1, 3)
@@ -211,7 +211,7 @@ module Col size 8x10 {
   net c items copper-plate: c_in -> cells.i
   lanes a | c
 }
-module Bay size 24x20 {
+module Bay box (0,0) (23,19) {
   port fe : in iron-plate @(23, 13, e) rate=2/s
   port cu : in copper-plate @(23, 12, e) rate=2/s
   col = Col @(2, 1)

@@ -536,7 +536,7 @@ def module_rung(rows, w, furnace_recipe, gdir, size):
                                                           sorted(kinds.items())))
     for pn in pinfo:
         outer += dnp_ends(pn)
-    text = (f"module Piece size {W}x{H} {{\n" + "\n".join(ports + body + nets) + "\n}\n\n"
+    text = (f"module Piece box (0,0) ({W - 1},{H - 1}) {{\n" + "\n".join(ports + body + nets) + "\n}\n\n"
             f"blk = Piece @({MARGIN}, {MARGIN})\n" + "\n".join(outer) + "\n")
     return text, held, notes, frame
 
@@ -590,7 +590,7 @@ def build(gdir, fk_text, held, seeds, size):
         fh.write(fk_text)
     with open(os.path.join(gdir, "nauvis.surface"), "w", encoding="utf-8") as fh:
         fh.write("surface nauvis\nmode play\nterrain none\ncatalog base\n"
-                 f"place main = main origin 0,0 rot 0 size {size[0]}x{size[1]}\n")
+                 f"place main = main origin 0,0 rot 0 box 0,0 {size[0] - 1},{size[1] - 1}\n")
     script = os.path.join(gdir, "nauvis.build.fkb")
     with open(script, "w", encoding="utf-8") as fh:
         fh.write(SCRIPT)

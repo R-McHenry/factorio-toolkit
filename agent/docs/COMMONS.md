@@ -22,7 +22,7 @@ fk commons claim main 36,-24,67,7 gears
 
 ```
 claim: main 36,-24,67,7
-nauvis.fk: world = World @(36, -24) size 32x32  (your design's x,y start at that corner; next: fk read-terrain --surface nauvis --area=36,-24,67,7 --name map --replace --entities)
+nauvis.fk: world = World @(36, -24) box (0,0) (31,31)  (your design's x,y start at that corner; next: fk read-terrain --surface nauvis --area=36,-24,67,7 --name map --replace --entities)
 ```
 
 - An area is `X0,Y0,X1,Y1` in map tiles, its first and last cells (both in it), and the words after it are a note others see.

@@ -86,7 +86,7 @@ class FuelYard(unittest.TestCase):
             path = os.path.join(d, "x.json")
             with open(path, "w", encoding="utf-8") as fh:
                 json.dump(res.literal, fh)
-            ents, _size, _origin = literal.import_entities(path, "y", CAT)
+            ents, _box = literal.import_entities(path, "y", CAT)
             self.assertEqual(len(ents), 13)
             self.assertEqual(ents[1].attrs.get("recipe"), "uranium-processing")
 
@@ -376,7 +376,7 @@ w red arm box
             path = os.path.join(d, "x.txt")
             with open(path, "w") as fh:
                 fh.write(self.TEXT)
-            ents, _size, _origin = literal.import_entities(path, "lit", CAT)
+            ents, _box = literal.import_entities(path, "lit", CAT)
             self.assertEqual(literal.names_of(path, ents)["gears"], "lit/assembling-machine-20")
             self.assertEqual(literal.ports_of(path, ents, CAT),
                              {"in": ("lit/transport-belt0", "w")})
@@ -445,7 +445,7 @@ class Eject(unittest.TestCase):
             path = os.path.join(d, "smelt.txt")
             with open(path, "w") as fh:
                 fh.write(text)
-            ents, _size, o = literal.import_entities(path, "smelt", CAT)
+            ents, _box = literal.import_entities(path, "smelt", CAT)
             names = literal.names_of(path, ents)
 
         def key(e, node, dx=0, dy=0):
@@ -454,7 +454,7 @@ class Eject(unittest.TestCase):
                     (e.attrs.get("net") or "").split("/")[-1])
         # the Literal at @(4, 4) lays every entity where the instance's stood: a paste finds
         # them all standing as written (each at its origin cell)
-        self.assertEqual(sorted(key(e, e.node, o[0] + origin[0], o[1] + origin[1]) for e in ents),
+        self.assertEqual(sorted(key(e, e.node, origin[0], origin[1]) for e in ents),
                          sorted(key(e, lay.node) for e in mine))
         self.assertEqual(names["m0"], "smelt/stone-furnace0")
         self.assertIn("net=plates", text)
@@ -488,8 +488,8 @@ class AsALiteral(unittest.TestCase):
     def test_the_literal_reader_takes_the_text(self):
         from fkcore import literal
         path = os.path.join(DATA, "oil2-workshop.txt")
-        ents, size, origin = literal.import_entities(path, "shop", CAT)
-        self.assertEqual((len(ents), size, origin), (9, (13, 4), (8, 9)))
+        ents, box = literal.import_entities(path, "shop", CAT)
+        self.assertEqual((len(ents), box), (9, (8, 9, 20, 12)))
         self.assertEqual(ents[0].attrs.get("recipe"), "advanced-circuit")
         self.assertEqual(literal.names_of(path, ents),
                          {"asm1": "shop/assembling-machine-20", "asm2": "shop/assembling-machine-10",

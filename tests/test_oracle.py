@@ -24,7 +24,7 @@ CAT = Catalog.load()
 
 def belt_line(n=10, name="transport-belt"):
     """``n`` belts heading east on row 0, net iron: tail ``~iron/b0.in``, head ``~iron/b<n-1>.out``."""
-    lay = fkp.Layout(level="factory", name=f"line-{name}", size=(n, 1))
+    lay = fkp.Layout(level="factory", name=f"line-{name}", box=(0, 0, n - 1, 0))
     for i in range(n):
         lay.put(f"~iron/b{i}", name, i, 0, 4, {"net": "iron"})
     return lay
@@ -34,7 +34,7 @@ def gear_cell(recipe="iron-gear-wheel", machine="assembling-machine-2", item="ir
               out_rate="4"):
     """A chest of plates -> two fast inserters -> an assembler -> two fast inserters -> a chest.
     The inserters face their pickup side (W: pick from the west, drop to the east)."""
-    lay = fkp.Layout(level="factory", name=f"cell-{recipe}", size=(8, 3))
+    lay = fkp.Layout(level="factory", name=f"cell-{recipe}", box=(0, 0, 7, 2))
     lay.put("src/c0", "steel-chest", 0, 0, None, {"item": item})
     lay.put("src/c1", "steel-chest", 0, 1, None, {"item": item})
     lay.put("~in/i0", "fast-inserter", 1, 0, 12, {"net": "in"})
@@ -48,7 +48,7 @@ def gear_cell(recipe="iron-gear-wheel", machine="assembling-machine-2", item="ir
 
 
 GEART = """
-module GearT size 8x6 {
+module GearT box (0,0) (7,5) {
   port pin  : in iron-plate @(0, 2, w)
   port gout : out iron-gear-wheel @(7, 2, e)
   a = Assembler<recipe=iron-gear-wheel> @(4, 2)
@@ -59,7 +59,7 @@ module GearT size 8x6 {
 
 
 LUBET = """
-module LubeT size 10x8 {
+module LubeT box (0,0) (9,7) {
   port hin  : in heavy-oil @(0, 2, w)
   port lout : out lubricant @(9, 2, e)
   c = ChemPlant<recipe=lubricant> @(4, 3)
@@ -69,7 +69,7 @@ module LubeT size 10x8 {
 """
 
 PAIRT = """
-module PairT size 8x6 {
+module PairT box (0,0) (7,5) {
   port pin  : in iron-plate | copper-cable @(0, 2, w)
   port cout : out electronic-circuit @(7, 2, e)
   a = Assembler<recipe=electronic-circuit> @(4, 2)
@@ -78,7 +78,7 @@ module PairT size 8x6 {
 }
 """
 MULTIT = """
-module MultiT size 8x6 {
+module MultiT box (0,0) (7,5) {
   port pin  : in iron-plate, copper-cable @(0, 2, w)
   port cout : out electronic-circuit @(7, 2, e)
   a = Assembler<recipe=electronic-circuit> @(4, 2)
@@ -121,7 +121,7 @@ def sealed_build(name, text):
 def two_arms(ins="fast-inserter", rate="4"):
     """One chest between two belt lines heading east (net a, tails open), an inserter from each
     line into it; the chest's rate is ``rate``."""
-    lay = fkp.Layout(level="factory", name="twoarms", size=(6, 5))
+    lay = fkp.Layout(level="factory", name="twoarms", box=(0, 0, 5, 4))
     for y in (0, 4):
         for i in range(6):
             lay.put(f"~a/b{y}_{i}", "transport-belt", i, y, 4, {"net": "a"})
@@ -151,7 +151,7 @@ class O1StartStop(unittest.TestCase):
         with self.assertRaises(oracle.OracleError):
             with oracle.Oracle(name="o1err") as o:
                 box["dir"], box["proc"] = o.dir, o.proc
-                o.place(fkp.Layout(level="factory", name="empty", size=(1, 1)))
+                o.place(fkp.Layout(level="factory", name="empty", box=(0, 0, 0, 0)))
         self.assertIsNotNone(box["proc"].poll())
         self.assertFalse(os.path.exists(box["dir"]))
 
@@ -303,7 +303,7 @@ class Layouts(unittest.TestCase):
 
 
 PRODT = """
-module ProdT size 10x8 {
+module ProdT box (0,0) (9,7) {
   port pin  : in iron-plate @(0, 2, w)
   port gout : out iron-gear-wheel @(9, 2, e)
   a = Assembler<recipe=iron-gear-wheel, entity=assembling-machine-3, modules=productivity-module-3> @(4, 2)
@@ -316,7 +316,7 @@ module ProdT size 10x8 {
 
 def inserter_line(ins):
     """A chest of plates, one ``ins`` dropping onto a belt line heading east: head ``~iron/b9.out``."""
-    lay = fkp.Layout(level="factory", name=f"onto-{ins}", size=(10, 1))
+    lay = fkp.Layout(level="factory", name=f"onto-{ins}", box=(0, 0, 9, 0))
     lay.put("src/c0", "steel-chest", 0, 0, None, {"item": "iron-plate"})
     lay.put("~iron/i0", ins, 1, 0, 12, {"net": "iron"})
     for i in range(2, 10):

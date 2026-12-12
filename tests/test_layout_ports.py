@@ -14,7 +14,7 @@ from fkcore.elaborate import elaborate_file  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
-SRC = """module Parts size 20x10 {
+SRC = """module Parts box (0,0) (19,9) {
   port fe : in iron-plate @(0, 4, w)
   g = Assembler<recipe=iron-gear-wheel> @(1, 4)
   b = Assembler<recipe=transport-belt>  @(15, 3)

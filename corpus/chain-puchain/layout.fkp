@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 144x56
+box 0,0 143,55
 inst puchain PUChain origin 4,4 rot 0 sig 0bbc5ae9f7
 inst puchain/cua/0 FurnB ore=copper-ore plate=copper-plate origin 4,34 rot 0 sig dd29e40ada
 inst puchain/cua/0/b Beacon origin 4,34 rot 0 sig 04425194f5

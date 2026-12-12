@@ -8,7 +8,7 @@ import FurnB, GreenB from "pucells.fk"
 import PlasPair from "plaspair.fk"
 import RedPair from "redpair.fk"
 
-module RedMod size 74x56 {
+module RedMod box (0,0) (73,55) {
   port cu_in   : in  copper-ore | copper-ore @(3, 55, s) rate=11.8889/s
   port fe_in   : in  iron-ore | iron-ore     @(13, 55, s) rate=5.3804/s
   port gas_in  : in  petroleum-gas           @(29, 55, s) rate=63.3242/s

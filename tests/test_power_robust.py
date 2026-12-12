@@ -40,7 +40,7 @@ def load(x, y, w=AM):
 
 
 def _lay(size, *rows):
-    lay = fkp.Layout("factory", "t", size=size)
+    lay = fkp.Layout("factory", "t", box=(0, 0, size[0] - 1, size[1] - 1))
     for key, name, x, y in rows:
         lay.put(key, name, x, y, 0, {})
     return lay

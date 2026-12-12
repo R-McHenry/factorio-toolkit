@@ -213,7 +213,7 @@ class RouteTest(unittest.TestCase):
 
     def test_swapped_lanes_draw_lane(self):
         lay = self.r.layout
-        swapped = centres.Layout(lay.level, lay.name, lay.size, dict(lay.insts), dict(lay.covers),
+        swapped = centres.Layout(lay.level, lay.name, lay.box, dict(lay.insts), dict(lay.covers),
                              dict(lay.plots), dict(lay.claims), dict(lay.marks),
                              dict(lay.entities))
         for k, e in lay.entities.items():

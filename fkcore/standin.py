@@ -174,10 +174,9 @@ def _frames(flat, lay):
     out = []
     for path, rec in lay.insts.items():
         inst = flat.insts.get(path)
-        if "/" in path or inst is None or inst.module is None or inst.size is None:
+        if "/" in path or inst is None or inst.module is None or inst.box is None:
             continue
-        w, h = inst.size
-        out.append((path, *rec.transform().box((0, 0, w - 1, h - 1))))
+        out.append((path, *rec.transform().box(tuple(inst.box))))
     return out
 
 

@@ -9,7 +9,7 @@
 # in the last cell nothing below takes the rest, and the ore net counts that drill at one furnace's
 # draw (`rate=0.3125/s`). Built on paper: 4 cells and 6 cells both read `verdict: complete`.
 
-module LinedCell<plate=iron-plate, ore=iron-ore, fuel=coal> size 9x6 {
+module LinedCell<plate=iron-plate, ore=iron-ore, fuel=coal> box (0,0) (8,5) {
   port f_in   : in  $fuel | $ore @(3, 0, n)
   port f_out  : out $fuel | $ore @(3, 5, s)
   port pl_in  : in  $plate       @(8, 5, s)
@@ -28,7 +28,7 @@ module LinedCell<plate=iron-plate, ore=iron-ore, fuel=coal> size 9x6 {
 
 # A column sealed with its two head ports: coal in, plates out. The frame holds all `cells`;
 # `stand=` is how many stand, so growing it moves nothing outside the frame.
-module Column<plate=iron-plate, ore=iron-ore, cells=6, stand=6> size 9x40 {
+module Column<plate=iron-plate, ore=iron-ore, cells=6, stand=6> box (0,0) (8,39) {
   port coal   : in  coal   @(3, 0, n)
   port plates : out $plate @(8, 0, n)
   s = Stack<cell=LinedCell, n=$cells, built=$stand, plate=$plate, ore=$ore> @(0, 4)

@@ -1,5 +1,5 @@
 fkp 2 factory kxm
-size 25x19
+box 0,0 24,18
 inst cu MinerRow n=1 resource=copper-ore origin 2,10 rot 0 sig 0a83a4ac77
 inst fe MinerRow n=1 resource=iron-ore origin 2,2 rot 0 sig 0a83a4ac77
 inst gear Chest item=iron-gear-wheel requester=true origin 3,18 rot 0 sig c44a1f713c

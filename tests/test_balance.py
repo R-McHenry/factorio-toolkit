@@ -121,7 +121,7 @@ class JudgeTest(unittest.TestCase):
 class TemplateTest(unittest.TestCase):
     def check(self, n, mix=False, small=False, tu=True):
         path = balance.template_path(n, mix, small)
-        cells, _size, _o = literal.import_entities(path, "b", CAT, None, [])
+        cells, _box = literal.import_entities(path, "b", CAT, None, [])
         names = literal.names_of(path, cells, None)
         es = [centres.entity_in(CAT, e, e.node) for e in cells]
         lg = lanes.build(es, CAT)

@@ -12,7 +12,7 @@
 import Spring from "spring.fk"
 import PlainCol, SteelSpring, PairM, PairU, EngCol, BlueCol, FrCol, EeCol from "workscells.fk"
 
-module RiverWorks size 200x200 {
+module RiverWorks box (0,0) (199,199) {
   port fe_ore1 : in  iron-ore | iron-ore @(33, 0, n)
   port fe_ore2 : in  iron-ore | iron-ore @(63, 0, n)
   port lube_in : in  lubricant @(18, 199, s)

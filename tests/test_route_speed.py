@@ -76,7 +76,7 @@ class SameSearchOnce(unittest.TestCase):
         flat = elaborate(f, dict(f.modules), cat, "g")
         lay0 = centres.enter(expand.expand_factory(flat, cat)[0], cat)
         lay1 = centres.enter(expand.expand_factory(flat, cat)[0], cat)
-        w, h = lay1.size
+        w, h = lay1.box[2] + 1, lay1.box[3] + 1
         for i in range(300):
             lay1.add(centres.Entity(f"far/c{i}", "wooden-chest", w + 100 + (i % 30) + 0.5,
                                 h + 100 + i // 30 + 0.5, None, {}))

@@ -1,7 +1,7 @@
 # bay_rfbay.fk: written by lab-session/gridgen.py: rfbay to the slot contract
 import RFChain from "rfchain.fk"
 
-module Bay_rfbay size 160x128 {
+module Bay_rfbay box (0,0) (159,127) {
   port s0n : in copper-ore @(0, 4, w) rate=3.8808/s
   port s0s : in copper-ore @(0, 68, w) rate=3.8808/s
   port s1n : in iron-ore @(0, 6, w) rate=9.4795/s

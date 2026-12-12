@@ -52,7 +52,7 @@ class GeometryTest(unittest.TestCase):
         self.assertEqual(ghost - mine, {("underground-belt", 87, 113, 12, "in"),
                                         ("underground-belt", 88, 113, 12, "out"),
                                         ("underground-belt", 91, 113, 12, "in")})
-        self.assertEqual(size_, (23, 10))
+        self.assertEqual(size_, (0, 0, 22, 9))
         self.assertEqual(roles["in1"].attach, [(3, 9, 0), (14, 9, 0)])
         self.assertEqual(roles["in2"].attach, [(22, 5, 12)])
         self.assertEqual(roles["out"].attach, [(5, 9, 8), (16, 9, 8)])
@@ -70,12 +70,12 @@ class GeometryTest(unittest.TestCase):
         self.assertEqual(fragments.array_shape(49, 24), (2, [25, 24]))
         self.assertEqual(fragments.array_shape(7, 24, units=3), (3, [3, 2, 2]))
         for n in (1, 2, 3, 13, 49, 100):
-            ents, _roles, (w, h) = fragments.smelter_array(
+            ents, _roles, (_x0, _y0, x1, y1) = fragments.smelter_array(
                 n, "iron-plate", [["iron-ore"], ["coal"]], [["iron-plate"]], fuel="coal")
             self.assertEqual(sum(1 for e in ents if e.name == "stone-furnace"), n)
             tiles = [t for e in ents for t in CAT.cells(e.name, e.cell, e.d or 0)]
             self.assertEqual(len(tiles), len(set(tiles)), n)
-            self.assertTrue(all(0 <= x < w and 0 <= y < h for x, y in tiles), n)
+            self.assertTrue(all(0 <= x <= x1 and 0 <= y <= y1 for x, y in tiles), n)
 
     def test_steel_furnaces_take_12_a_column(self):
         f = lang.parse("o = MinerRow<n=1, resource=iron-ore> @(0, 0)\n"

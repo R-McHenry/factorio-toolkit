@@ -1,7 +1,7 @@
 # bay_efbay.fk: written by lab-session/gridgen.py: efbay to the slot contract
 import EFChain from "efchain.fk"
 
-module Bay_efbay size 112x128 {
+module Bay_efbay box (0,0) (111,127) {
   port s0n : in coal @(0, 4, w) rate=1.2473/s
   port s0s : in coal @(0, 68, w) rate=1.2473/s
   port s1n : in copper-ore @(0, 6, w) rate=4.6834/s

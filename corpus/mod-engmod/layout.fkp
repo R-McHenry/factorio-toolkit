@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 78x44
+box 0,0 77,43
 inst engmod EngMod origin 4,4 rot 0 sig ea953850a2
 inst engmod/e1/0 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit origin 15,35 rot 0 sig ddc6b7de5a
 inst engmod/e1/0/b Beacon origin 15,35 rot 0 sig 04425194f5

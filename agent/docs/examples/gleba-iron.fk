@@ -9,7 +9,7 @@
 # Expect: `gleba-iron: 39 nets: 39 connected, 0 open, 0 unrouted`; in floorplan.txt the
 # cultivators on `if=iron-bacteria<150` and the starter on `if=iron-bacteria<5`.
 #
-module IronGateR<item, items, amount> size 3x3 {
+module IronGateR<item, items, amount> box (0,0) (2,2) {
   port s_in  : in  $items @(2, 2, s)
   port s_out : out $items @(2, 0, n)
   stack s_in -> s_out
@@ -20,7 +20,7 @@ module IronGateR<item, items, amount> size 3x3 {
   set src.out: filter=$item
 }
 
-module IronGateL<item, items, amount> size 3x3 {
+module IronGateL<item, items, amount> box (0,0) (2,2) {
   port s_in  : in  $items @(0, 2, s)
   port s_out : out $items @(0, 0, n)
   stack s_in -> s_out
@@ -33,7 +33,7 @@ module IronGateL<item, items, amount> size 3x3 {
 
 # A biochamber on the loop, while the loop holds less than `amount` of `out`; what spoils in it
 # goes into a chest of its own.
-module IronBio<recipe, items, out, amount> size 7x3 {
+module IronBio<recipe, items, out, amount> box (0,0) (6,2) {
   port s_in  : in  $items @(0, 2, s)
   port s_out : out $items @(0, 0, n)
   stack s_in -> s_out
@@ -47,7 +47,7 @@ module IronBio<recipe, items, out, amount> size 7x3 {
 
 # Bacteria from jelly (a chest beside it) while the loop holds fewer than `amount` bacteria; its
 # spoilage (four a craft) into a chest.
-module IronStarter<items, amount> size 7x5 {
+module IronStarter<items, amount> box (0,0) (6,4) {
   port s_in  : in  $items @(0, 4, s)
   port s_out : out $items @(0, 0, n)
   stack s_in -> s_out
@@ -63,7 +63,7 @@ module IronStarter<items, amount> size 7x5 {
 }
 
 # An electric furnace on the loop: it takes the ore as it passes; plates into a chest.
-module IronFurnace<items> size 7x3 {
+module IronFurnace<items> box (0,0) (6,2) {
   port s_in  : in  $items @(0, 2, s)
   port s_out : out $items @(0, 0, n)
   stack s_in -> s_out
@@ -73,7 +73,7 @@ module IronFurnace<items> size 7x3 {
   net p: f -> box
 }
 
-module IronSink<items> size 3x3 {
+module IronSink<items> box (0,0) (2,2) {
   port s_in  : in  $items @(0, 2, s)
   port s_out : out $items @(0, 0, n)
   stack s_in -> s_out
@@ -82,7 +82,7 @@ module IronSink<items> size 3x3 {
   set bin.in: filter=spoilage
 }
 
-module IronEnd<items> buffer size 1x3 {
+module IronEnd<items> buffer box (0,0) (0,2) {
   port i : in  $items @(0, 2, s)
   port o : out $items @(0, 0, n)
   net t items $items limited "a belt through: the loop's cells hold it": i -> o

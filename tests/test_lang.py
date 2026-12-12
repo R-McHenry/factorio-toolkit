@@ -21,7 +21,7 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(list(f.modules), ["Row"])
         insts = {i.name: i for i in f.body.insts}
         self.assertEqual(insts["gears"].params, {"n": 3, "recipe": "iron-gear-wheel"})
-        self.assertEqual(insts["gears"].hints, {"cell": (9, -4, 1), "at": (10, -4, 1)})
+        self.assertEqual(insts["gears"].hints, {"at": (9, -4, 1)})     # the origin, as written
         self.assertEqual(insts["chest"].params, {"provider": True, "rate": 0.2})
         self.assertEqual(insts["wells"].hints, {"patch": "crude-oil"})
         gear, mall_in = f.body.nets

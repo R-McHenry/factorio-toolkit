@@ -9,6 +9,7 @@ from fkcore import script as scriptmod
 from fkcore import surface as surfacemod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
+from fkcore.transform import Transform
 
 CAT = Catalog.load()
 GEARS = """
@@ -28,8 +29,8 @@ def gears_layout():
 
 
 def surface(lay, at, kit=True):
-    w, h = lay.size
-    text = f"fkp 2 surface nauvis\nplot gears origin {at[0]},{at[1]} rot 0 size {w}x{h}\n"
+    b = lay.box
+    text = f"fkp 2 surface nauvis\nplot gears origin {at[0]},{at[1]} rot 0 box {b[0]},{b[1]} {b[2]},{b[3]}\n"
     if kit:
         text += "cover kit robots\ne kit/r0 roboport 8,8\n"
     return compose.compose(fkp.loads(text), {"gears": lay}, CAT)
@@ -66,7 +67,7 @@ class RobotsTest(unittest.TestCase):
         self.assertIn("nothing to judge against", lines[0])
 
 
-GATED = ("fkp 2 factory t\nsize 80x12\ninst m Literal origin 0,0 rot 0 sig -\n"
+GATED = ("fkp 2 factory t\nbox 0,0 79,11\ninst m Literal origin 0,0 rot 0 sig -\n"
          "e m/c0 passive-provider-chest 2,2\n"
          "e m/i0 long-handed-inserter 2,3 N logistic=pipe<100\n"
          "e m/i1 long-handed-inserter 70,3 N logistic=iron-chest<20\n")
@@ -74,8 +75,8 @@ GATED = ("fkp 2 factory t\nsize 80x12\ninst m Literal origin 0,0 rot 0 sig -\n"
 
 def lab_surface(lay):
     """``lay`` as the one plot of a surface with no roboport of its own (a lab slot)."""
-    w, h = lay.size
-    return compose.compose(fkp.loads(f"fkp 2 surface lab\nplot t origin 0,0 rot 0 size {w}x{h}\n"),
+    b = lay.box
+    return compose.compose(fkp.loads(f"fkp 2 surface lab\nplot t origin 0,0 rot 0 box {b[0]},{b[1]} {b[2]},{b[3]}\n"),
                            {"t": lay}, CAT)
 
 
@@ -168,7 +169,7 @@ class LogisticGateTest(unittest.TestCase):
                "set gears.out: logistic=iron-gear-wheel<50\n")
         files = {"gears.fk": src,
                  "nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place gears = gears origin 0,0 rot 0 size 80x16\n",
+                                   "place gears = gears origin 0,0 rot 0 box 0,0 79,15\n",
                  "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
                                      "read_surface nauvis\nread_terrain none\nelaborate\n"
                                      "place\nroute --ug yellow\ncover robots\nfloorplan\nreport_checks\n"}
@@ -186,7 +187,7 @@ class LogisticGateTest(unittest.TestCase):
                           if c.code in ("no-robots", "logistic-out-of-range")], [])
         # the same design on a free surface: cover robots places nothing, the floorplan says so
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("surface nauvis\nfree\nterrain none\nplace gears = gears origin 0,0 rot 0 size 80x16\n")
+            fh.write("surface nauvis\nfree\nterrain none\nplace gears = gears origin 0,0 rot 0 box 0,0 79,15\n")
         shutil.rmtree(os.path.join(d, "out"), True)
         for name in os.listdir(d):
             if name.endswith(".fkp"):
@@ -207,7 +208,7 @@ class LogisticGateTest(unittest.TestCase):
         self.assertIn("put a `Roboport` in the design", dead[0].msg)
 
 
-FAR = ("fkp 2 factory t\nsize 80x12\ninst m Literal origin 0,0 rot 0 sig -\n"
+FAR = ("fkp 2 factory t\nbox 0,0 79,11\ninst m Literal origin 0,0 rot 0 sig -\n"
        "e m/c0 passive-provider-chest 2,2\n")
 
 
@@ -261,9 +262,11 @@ KIT = [fkp.Layout("surface", "nauvis").entity("kit/r0", "roboport", 8, 8)]
 
 
 def places(at, rot=0, size=(14, 14)):
-    """The gears plot whose box on the surface has ``at`` as its first cell."""
-    p = fkp.Plot.at_corner("gears", at[0], at[1], rot, size[0], size[1])
-    return {"gears": surfacemod.Place("gears", "gears", p.x, p.y, size[0], size[1], rot)}
+    """The gears plot whose box on the surface has ``at`` as its first cell: its area the
+    factory's ``size`` columns and rows from its origin, the origin that far from ``at``."""
+    area = (0, 0, size[0] - 1, size[1] - 1) if rot % 2 == 0 else (0, 0, size[1] - 1, size[0] - 1)
+    low = Transform(0, 0, rot).box(area)
+    return {"gears": surfacemod.Place("gears", "gears", at[0] - low[0], at[1] - low[1], area, rot)}
 
 
 class SurfaceNetworkTest(unittest.TestCase):
@@ -304,17 +307,17 @@ class SurfaceNetworkTest(unittest.TestCase):
         for rot in range(4):
             where = places((14, -14), rot)
             (fx, fy, _r), = robots.served(where, KIT, {"gears": lay}, "gears", CAT)
-            # 5.1: a plot turns its factory about the plot's own frame (compose.plot_frame)
-            (x, y), _d = compose.turn_piece(CAT, "roboport", (fx, fy), None, rot,
-                                            compose.plot_frame(where["gears"]))
-            self.assertEqual((x + 14, y - 14), (8, 8), rot)
+            # a plot turns its factory about the plot's origin
+            (x, y), _d = compose.place_piece(CAT, "roboport", (fx, fy), None,
+                                             where["gears"].transform())
+            self.assertEqual((x, y), (8, 8), rot)
 
     def test_the_flow_counts_the_kit_roboport_of_the_surface_fkp(self):
         d = tempfile.mkdtemp(prefix="fkrobots-")
         self.addCleanup(shutil.rmtree, d, True)
         files = {"gears.fk": GEARS,
                  "nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place gears = gears origin 14,-14 rot 0 size 20x16\n",
+                                   "place gears = gears origin 14,-14 rot 0 box 0,0 19,15\n",
                  "nauvis.fkp": "fkp 2 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
                  "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
                                      "read_surface nauvis\nread_terrain none\nelaborate\n"
@@ -357,7 +360,7 @@ class OverStockTest(unittest.TestCase):
         # out of the kit roboport's reach: the step lays one roboport of its own
         files = {"gears.fk": GEARS,
                  "nauvis.surface": "surface nauvis\nterrain none\n"
-                                   "place gears = gears origin 200,-14 rot 0 size 20x16\n",
+                                   "place gears = gears origin 200,-14 rot 0 box 0,0 19,15\n",
                  "nauvis.fkp": "fkp 2 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
                  "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
                                      "read_surface nauvis\nread_terrain none\nelaborate\n"

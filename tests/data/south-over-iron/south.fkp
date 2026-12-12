@@ -1,5 +1,5 @@
 fkp 2 factory south
-size 79x44
+box 0,0 78,43
 inst box Chest provider=true origin 50,16 rot 0 sig c724e6c441
 inst cb Assembler duty=0.2 inserter=inserter recipe=electronic-circuit origin 53,19 rot 0 sig 3089bb2673
 inst coal Chest item=coal rate=0.9 requester=true origin 40,31 rot 0 sig 61565a40ca

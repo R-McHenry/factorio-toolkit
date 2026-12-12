@@ -15,7 +15,7 @@ CAT = Catalog.load()
 
 # two cable assemblers (2/s each) into one provider chest that asks for 4/s (rate=): two fast hands
 CAB = """
-module Cab size 20x14 {
+module Cab box (0,0) (19,13) {
   q  = Chest<requester, item=copper-plate, rate=2> @(1, 6)
   a1 = Assembler<recipe=copper-cable> @(8, 3)
   a2 = Assembler<recipe=copper-cable> @(8, 10)
@@ -202,7 +202,7 @@ net fe: q -> c
         os.makedirs(os.path.join(d, "out"))
         for name, text in (("t.fk", self.SRC),
                            ("nauvis.surface", "surface nauvis\nterrain none\n"
-                                              "place t = t origin 0,0 rot 0 size 30x12\n"),
+                                              "place t = t origin 0,0 rot 0 box 0,0 29,11\n"),
                            ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                                 "read_surface nauvis\nread_terrain none\n"
                                                 "elaborate\nplace --keep pinned\n"

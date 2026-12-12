@@ -9,12 +9,12 @@
                                               # (cliff explosives); the default is block
     catalog  <name>
     design   <file>                           # the root .fk: every plot is a sealed instance there
-    place <factory> = <module> origin <x>,<y> rot <r> size <W>x<H> [patch <resource>[#<n>]]
-          [gap <tiles>] [temporary until <condition or tick>] [retired]
+    place <factory> = <module> origin <x>,<y> rot <r> box <x0>,<y0> <x1>,<y1>
+          [patch <resource>[#<n>]] [gap <tiles>] [temporary until <condition or tick>] [retired]
                                               # the plot as the .fkp plot line holds it: the
                                               # surface cell the factory's cell (0, 0) stands
-                                              # on, its turn about that cell, and the columns
-                                              # and rows it covers on the surface
+                                              # on, its turn about that cell, and its area: a
+                                              # box in the factory's own cells about it
     robots <name>: cover <factory>, ...
     claim <name> box <x0>,<y0> <x1>,<y1> [until <tick>] ["reason"]   # its first and last cells
     watch plots|sanctioned: keep | revert | strict | mark [<duration>]
@@ -25,8 +25,8 @@
 
 A ``#`` starts a comment at the start of a line or after a space. ``<module>`` is a factory file of the game codebase (``<module>.fk`` beside the surface file); its
 layout record is ``<module>.fkp``. An old ``place ... plot <x>,<y> <W>x<H>`` line, which named the
-plot's first cell, is refused with the line to write (``tools/surface_origins.py`` rewrites a
-stored file). :func:`floorplan` turns the place and claim lines into the
+plot's first cell, is refused with the line to write, as is a ``place ... size <W>x<H>`` line
+(before no-size: the plot's columns and rows on the surface). :func:`floorplan` turns the place and claim lines into the
 surface's own .fkp (plots and claims); composing it with the factories' layouts is
 ``fkcore.compose``. The defaults follow CORE-V1.md §6.4/6.5: watch ``plots: keep`` and
 ``sanctioned: mark``, notify ``nearby``, or ``all`` on a free surface.
@@ -43,7 +43,7 @@ nothing; ``fk migrate-surface`` rewrites either as the properties (:func:`migrat
 
 **``design`` (2.0.43, PLAN-GLOBAL phase B).** With a ``design`` line the plot list no longer comes
 from the ``place`` lines: it is derived from the root ``.fk``'s top-level sealed instances (name,
-file, x, y, rot, w, h, ``@patch``), by ``fkcore.root``. ``design`` wins when both are present, and
+file, origin, rot, box, ``@patch``), by ``fkcore.root``. ``design`` wins when both are present, and
 ``place`` lines stay readable, so an old game codebase builds exactly as before. ``fk
 migrate-surface`` writes the root design from the place lines and comments them out.
 
@@ -94,26 +94,22 @@ class SurfaceError(ValueError):
 class Place:
     """A placed factory, as ``fkp.Plot`` holds one: ``(x, y)`` is its origin, the surface's cell
     the factory's cell (0, 0) stands on; ``rot`` its quarter turns clockwise about that cell
-    (SPEC G8, G17); ``w`` and ``h`` the columns and rows the plot covers on the surface."""
+    (SPEC G8, G17); ``area`` the factory frame it holds, a box (x0, y0, x1, y1) in the factory's
+    own cells about that origin."""
     factory: str
     module: str
     x: int
     y: int
-    w: int
-    h: int
+    area: tuple
     rot: int = 0
     patch: str | None = None
     lifecycle: str = "placed"          # placed | temporary until ... | retired
     line: int = 0
     gap: int = 0                       # tiles kept free around the plot for the root's routes
 
-    def frame(self):
-        """(W, H): the factory frame the plot holds, in the factory's own cells."""
-        return (self.w, self.h) if self.rot % 2 == 0 else (self.h, self.w)
-
     def plot(self, params=None):
         """The ``fkp.Plot`` of this place."""
-        return fkpmod.Plot(self.factory, self.x, self.y, self.rot % 4, self.w, self.h,
+        return fkpmod.Plot(self.factory, self.x, self.y, self.rot % 4, tuple(self.area),
                            dict(params or {}))
 
     def transform(self):
@@ -124,14 +120,11 @@ class Place:
         """The plot's first and last cells on the surface."""
         return self.plot().box()
 
-    def corner(self):
-        """The first cell of the plot's box on the surface."""
-        return self.box()[:2]
-
     def text(self):
         """The ``place`` line that reads back as this place."""
+        a = self.area
         out = (f"place {self.factory} = {self.module} origin {self.x},{self.y} rot {self.rot % 4} "
-               f"size {self.w}x{self.h}")
+               f"box {a[0]},{a[1]} {a[2]},{a[3]}")
         if self.patch:
             out += f" patch {self.patch}"
         if self.gap:
@@ -189,16 +182,17 @@ def _pair(s, where):
         raise SurfaceError(f"{where}: expected x,y, got {s!r}") from None
 
 
-def _size(s, where):
-    m = re.fullmatch(r"(\d+)x(\d+)", s)
-    if not m:
-        raise SurfaceError(f"{where}: expected WxH, got {s!r}")
-    return int(m.group(1)), int(m.group(2))
+def _area_of(w, h, rot):
+    """The area to write for a plot ``w`` x ``h`` on the surface, turned ``rot``: its box in the
+    factory's own cells from the origin (a quarter turn swaps the columns and rows)."""
+    fw, fh = (w, h) if rot % 2 == 0 else (h, w)
+    return 0, 0, fw - 1, fh - 1
 
 
 def _old_place(t):
     """What to say of an old ``place F = M plot X,Y WxH [rot R] ...`` line (tokens ``t``): it
-    named the plot's first cell; the line to write names its origin."""
+    named the plot's first cell; the line to write names its origin and its area."""
+    from .transform import Transform
     try:
         x, y = (int(v) for v in t[5].split(","))
         w, h = (int(v) for v in t[6].split("x"))
@@ -208,13 +202,14 @@ def _old_place(t):
             i = rest.index("rot")
             rot = int(rest[i + 1]) % 4
             del rest[i:i + 2]
-        p = fkpmod.Plot.at_corner(t[1], x, y, rot, w, h)
-        new = " ".join([f"place {t[1]} = {t[3]} origin {p.x},{p.y} rot {rot} size {w}x{h}"]
-                       + rest)
+        a = _area_of(w, h, rot)
+        low = Transform(0, 0, rot).box(a)
+        new = " ".join([f"place {t[1]} = {t[3]} origin {x - low[0]},{y - low[1]} rot {rot} "
+                        f"box {a[0]},{a[1]} {a[2]},{a[3]}"] + rest)
     except (IndexError, ValueError):
-        new = "place <factory> = <module> origin x,y rot r size WxH ..."
+        new = "place <factory> = <module> origin x,y rot r box x0,y0 x1,y1 ..."
     return ("a place line names the plot's origin, the surface cell the factory's cell (0, 0) "
-            f"stands on: write `{new}` (tools/surface_origins.py rewrites a stored file)")
+            f"stands on, and its area: write `{new}`")
 
 
 def _point(s, where):
@@ -277,14 +272,27 @@ def loads(text, path="<surface>") -> SurfaceFile:
             elif head == "place":
                 if len(t) > 4 and t[2] == "=" and t[4] == "plot":
                     raise SurfaceError(f"{where}: {_old_place(t)}")
-                if len(t) < 10 or t[2] != "=" or t[4] != "origin" or t[6] != "rot" \
-                        or t[8] != "size":
+                if len(t) >= 10 and t[2] == "=" and t[4] == "origin" and t[6] == "rot" \
+                        and t[8] == "size":
+                    m = re.fullmatch(r"(\d+)x(\d+)", t[9])
+                    if m:
+                        a = _area_of(int(m.group(1)), int(m.group(2)), int(t[7]))
+                        fix = " ".join(t[:8] + ["box", f"{a[0]},{a[1]}", f"{a[2]},{a[3]}"] + t[10:])
+                    else:
+                        fix = " ".join(t[:8]) + " box x0,y0 x1,y1"
+                    raise SurfaceError(f"{where}: size {t[9]} is gone: a plot's area is a box "
+                                       f"in the factory's own cells about its origin: write `{fix}`")
+                if len(t) < 11 or t[2] != "=" or t[4] != "origin" or t[6] != "rot" \
+                        or t[8] != "box":
                     raise SurfaceError(f"{where}: place <factory> = <module> origin x,y rot r "
-                                       "size WxH ...")
+                                       "box x0,y0 x1,y1 ...")
                 x, y = _pair(t[5], where)
-                w, h = _size(t[9], where)
-                p = Place(t[1], t[3], x, y, w, h, int(t[7]) % 4, line=n)
-                rest = t[10:]
+                x0, y0 = _pair(t[9], where)
+                x1, y1 = _pair(t[10], where)
+                if x1 < x0 or y1 < y0:
+                    raise SurfaceError(f"{where}: a box is its first and last cells")
+                p = Place(t[1], t[3], x, y, (x0, y0, x1, y1), int(t[7]) % 4, line=n)
+                rest = t[11:]
                 while rest:
                     if rest[0] == "patch":
                         p.patch, rest = rest[1], rest[2:]

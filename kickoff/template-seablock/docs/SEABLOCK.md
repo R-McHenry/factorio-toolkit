@@ -158,7 +158,7 @@ A huge chest is a `Buffer` with another chest. It has 16 (silo) or 24 (warehouse
 inserters, so many machines can take from it directly, each taking only what its recipe uses:
 
 ```
-module Hub size 24x24 {
+module Hub box (0,0) (23,23) {
   qf  = Chest<requester, item=iron-plate, request=50>   @(1, 1)
   qc  = Chest<requester, item=copper-plate, request=50> @(22, 1)
   hub = Buffer<chest=angels-silo, bar=60>               @(10, 10)

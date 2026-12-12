@@ -196,9 +196,9 @@ class ClassifyTest(unittest.TestCase):
 
 
 def drill_design(attrs=""):
-    lay = fkp.loads("fkp 2 factory d\nsize 3x3\n"
+    lay = fkp.loads("fkp 2 factory d\nbox 0,0 2,2\n"
                     f"e m/m0 electric-mining-drill 1,1 S resource=iron-ore {attrs}\n")
-    return compose.compose(fkp.loads("fkp 2 surface nauvis\nplot d origin 0,0 rot 0 size 3x3\n"),
+    return compose.compose(fkp.loads("fkp 2 surface nauvis\nplot d origin 0,0 rot 0 box 0,0 2,2\n"),
                            {"d": lay}, CAT)
 
 
@@ -489,11 +489,11 @@ class PasteCommandTest(unittest.TestCase):
 
 def gear_design(machine="assembling-machine-2"):
     """One gear assembler instance (``gears = Assembler<...>``) on a 5x5 factory."""
-    lay = fkp.loads("fkp 2 factory g\nsize 5x5\n"
+    lay = fkp.loads("fkp 2 factory g\nbox 0,0 4,4\n"
                     f"inst gears Assembler machine={machine} recipe=iron-gear-wheel origin 1,1 rot 0 "
                     "sig 0123456789\n"
                     f"e gears/m0 {machine} 2,2 recipe=iron-gear-wheel\n")
-    return compose.compose(fkp.loads("fkp 2 surface nauvis\nplot g origin 0,0 rot 0 size 5x5\n"),
+    return compose.compose(fkp.loads("fkp 2 surface nauvis\nplot g origin 0,0 rot 0 box 0,0 4,4\n"),
                            {"g": lay}, CAT)
 
 

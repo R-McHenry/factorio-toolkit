@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 164x132
+box 0,0 163,131
 inst bay_rfbay Bay_rfbay origin 4,4 rot 0 sig adbddf7732
 inst bay_rfbay/c1 RFChain origin 8,5 rot 0 sig 1ded77d421
 inst bay_rfbay/c1/bat/0 BatB origin 130,35 rot 0 sig 3a4b6707e9

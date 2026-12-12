@@ -1,5 +1,5 @@
 fkp 2 factory plant
-size 39x46
+box 0,0 38,45
 inst cells Chest item=uranium-fuel-cell max=50 rate=0.005 request=20 requester=true trash=true origin 0,6 rot 0 sig 61565a40ca
 inst hx HeatExchanger origin 8,6 rot 1 sig 322e62a668
 inst link Literal box=-22,-22,6,8 file=plant-w3.json origin 11,16 rot 0 sig 72f83111cb

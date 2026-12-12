@@ -502,7 +502,9 @@ def run_fk(rec, path, plot="200x200"):
         with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(ted.SCRIPT)
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 size {plot}\n")
+            pw, ph = (int(v) for v in plot.split("x"))
+            fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 box 0,0 "
+                     f"{pw - 1},{ph - 1}\n")
         rec.source = f"fk:{os.path.relpath(path, ROOT) if path.startswith(ROOT) else path}"
         said = []
         code, _ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=Catalog.load(),

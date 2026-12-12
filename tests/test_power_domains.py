@@ -12,6 +12,7 @@ from fkcore import circuits, codec, cover, domains, fkp, lang, runstats, setting
 from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
+from tests import plot_box
 
 CAT = Catalog.load()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -59,7 +60,7 @@ class Build:
         self.dir = tempfile.mkdtemp(prefix="fkdomains-")
         for name, text in dict(files or {}, **{"t.fk": src, "nauvis.build.fkb": SCRIPT,
                                                "nauvis.surface": "surface nauvis\n"
-                                               f"terrain none\nplace t = t origin 0,0 rot 0 size {size}\n"}).items():
+                                               f"terrain none\nplace t = t origin 0,0 rot 0 box {plot_box(size)}\n"}).items():
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
         self.code, self.ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,

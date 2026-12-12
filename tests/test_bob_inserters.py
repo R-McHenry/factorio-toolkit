@@ -21,7 +21,7 @@ from fkcore.catalog import Catalog
 CAT = Catalog.load()
 
 #: a requester chest diagonal to a provider: no straight inserter links them
-DIAG = """module Diag size 8x8 {
+DIAG = """module Diag box (0,0) (7,7) {
   q  = Chest<requester, item=iron-plate, rate=0.5> @(2, 2)
   b  = Chest<provider> @(3, 3)
   net x: q -> b
@@ -29,7 +29,7 @@ DIAG = """module Diag size 8x8 {
 h = Diag @(2, 2)
 """
 #: two chests three tiles apart: one inserter between them reaches 1 and 2 (0.5/s: one hand carries it)
-FAR = """module Far size 10x6 {
+FAR = """module Far box (0,0) (9,5) {
   q  = Chest<requester, item=iron-plate, rate=0.5> @(1, 2)
   b  = Chest<provider> @(4, 2)
   net x: q -> b
@@ -81,7 +81,7 @@ class Paper(unittest.TestCase):
         os.environ["FK_PACK"] = pack
         for name, body in (("t.fk", text),
                            ("nauvis.surface", "surface nauvis\nterrain none\n"
-                                              "place t = t origin 0,0 rot 0 size 30x30\n"),
+                                              "place t = t origin 0,0 rot 0 box 0,0 29,29\n"),
                            ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                                 "read_surface nauvis\nread_terrain none\n"
                                                 "elaborate\nplace --keep pinned\n"
@@ -228,7 +228,7 @@ class RouterTest(Paper):
 
     def test_k_taps_still_lay(self):
         # 3.0's k-inserter work keeps working with the extra spots (test_route_taps' cable)
-        cable = """module Cab size 20x14 {
+        cable = """module Cab box (0,0) (19,13) {
   q  = Chest<requester, item=copper-plate, rate=2> @(1, 6)
   a1 = Assembler<recipe=copper-cable> @(8, 3)
   a2 = Assembler<recipe=copper-cable> @(8, 10)

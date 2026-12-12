@@ -143,7 +143,7 @@ class OpenOutPort(unittest.TestCase):
         self.assertTrue(reaches_port(port_graph("S")))
 
 
-STACK = """module Cell size 4x3 {
+STACK = """module Cell box (0,0) (3,2) {
   port c_in  : in  coal @(0, 0, n)
   port c_out : out coal @(0, 2, s)
   stack c_in -> c_out

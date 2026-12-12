@@ -43,7 +43,7 @@ class RekindTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fkrekind-")
         self.addCleanup(shutil.rmtree, self.dir, True)
-        self.write("nauvis.surface", "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 40x12\n")
+        self.write("nauvis.surface", "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box 0,0 39,11\n")
         self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                        "read_surface nauvis\nread_terrain none\nelaborate\n"
                                        "place --keep pinned\nroute --only stale --ug yellow\nfloorplan\n"

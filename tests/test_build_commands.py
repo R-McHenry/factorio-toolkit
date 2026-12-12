@@ -39,7 +39,7 @@ def game(test, script_text=SCRIPT):
         if f.endswith((".fk", ".json")):
             shutil.copy(os.path.join(EX, f), d)
     for name, text in (("nauvis.surface", "surface nauvis\nterrain none\n"
-                                          "place smelting = smelting origin 0,0 rot 0 size 26x26\n"),
+                                          "place smelting = smelting origin 0,0 rot 0 box 0,0 25,25\n"),
                        ("nauvis.build.fkb", script_text)):
         with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)

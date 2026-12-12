@@ -1,5 +1,5 @@
 fkp 2 factory design
-size 136x132
+box 0,0 135,131
 inst bay_ldsbay Bay_ldsbay origin 4,4 rot 0 sig 541494df6c
 inst bay_ldsbay/c1 LDSChain origin 8,8 rot 0 sig 5516dab601
 inst bay_ldsbay/c1/cua/0 FurnB ore=copper-ore plate=copper-plate origin 8,51 rot 0 sig d1619ede9a

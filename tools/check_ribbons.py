@@ -52,7 +52,7 @@ WARM, MEASURE = 240, 120          # game seconds
 ROCK = "--rock" in sys.argv[1:]
 ROCK_SRC = """
 rock = Rock @(102, 30)
-module Rock size 2x2 {
+module Rock box (0,0) (1,1) {
   c = Chest<provider> @(0, 0)
 }
 """

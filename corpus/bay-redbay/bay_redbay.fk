@@ -1,7 +1,7 @@
 # bay_redbay.fk: written by lab-session/gridgen.py: redbay to the slot contract
 import RedChain from "redchain.fk"
 
-module Bay_redbay size 64x128 {
+module Bay_redbay box (0,0) (63,127) {
   port s0n : in copper-ore @(0, 4, w) rate=6.0004/s
   port s0s : in copper-ore @(0, 68, w) rate=6.0004/s
   port s1n : in iron-ore @(0, 6, w) rate=9.6781/s

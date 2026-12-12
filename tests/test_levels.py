@@ -53,7 +53,7 @@ class FlatOnPaperTest(unittest.TestCase):
         self.assertEqual(checks(nets(LEVEL_NETS), "flat"), [])
 
     def test_a_module_instanced_twice_is_named_once(self):
-        src = (f"module Many size {2 * (LEVEL_NETS + 1)}x6 {{\n" + nets(LEVEL_NETS + 1) + "}\n"
+        src = (f"module Many box (0,0) ({2 * (LEVEL_NETS + 1) - 1},5) {{\n" + nets(LEVEL_NETS + 1) + "}\n"
                "a = Many @(0, 0)\nb = Many @(0, 10)\n")
         got = checks(src, "flat")
         self.assertEqual([c.where for c in got], ["module Many"])
@@ -62,12 +62,12 @@ class FlatOnPaperTest(unittest.TestCase):
     def test_sealed_sub_units_split_the_count(self):
         # the same nets, three to a sealed cell: no level routes more than three
         cells = "".join(f"u{k} = Cell @(0, {8 * k})\n" for k in range((LEVEL_NETS + 1) // 3 + 1))
-        src = "module Cell size 6x6 {\n" + nets(3) + "}\n" + cells
+        src = "module Cell box (0,0) (5,5) {\n" + nets(3) + "}\n" + cells
         self.assertEqual(checks(src, "flat"), [])
 
 
 class PortsTouchTest(unittest.TestCase):
-    MOD = """module Chem size 12x8 {{
+    MOD = """module Chem box (0,0) (11,7) {{
   port w_in : in water @({a}, 7, s)
   port g_in : in {g} @({b}, 7, s)
   m = Machine<entity=chemical-plant, recipe=sulfuric-acid> @(4, 2)
@@ -91,7 +91,7 @@ c = Chem @(0, 0)
         self.assertEqual(checks(self.MOD.format(a=3, b=4, g="water"), "ports-touch"), [])
 
 
-WORLD = """module Gears size 16x8 {
+WORLD = """module Gears box (0,0) (15,7) {
   port fe_in : in iron-plate @(0, 1, w)
   port g_out : out iron-gear-wheel @(15, 6, e)
   ga = Assembler<recipe=iron-gear-wheel> @(4, 4)
@@ -116,7 +116,7 @@ class LevelLinesTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("t.fk", WORLD)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
-                                     "place t = t origin 0,0 rot 0 size 60x50\n")
+                                     "place t = t origin 0,0 rot 0 box 0,0 59,49\n")
         self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                        "read_surface nauvis\nread_terrain none\nelaborate\n"
                                        "place --keep pinned\nroute --only stale --ug yellow\n"

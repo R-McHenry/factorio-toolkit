@@ -1,5 +1,5 @@
 fkp 2 factory world
-size 1556x1131
+box 0,0 1555,1130
 inst ab Assembler machine=assembling-machine-2 recipe=sulfuric-acid-barrel origin 1032,934 rot 0 sig d9737e88ff
 inst abp Chest limit=1 provider=true origin 1036,935 rot 0 sig c724e6c441
 inst abx Chest limit=6 provider=true origin 1038,983 rot 0 sig c724e6c441

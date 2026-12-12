@@ -8,7 +8,7 @@ import Asm3B from "scicells.fk"
 import RedMod from "redmod.fk"
 import EngMod from "engmod.fk"
 
-module BluChain size 170x60 {
+module BluChain box (0,0) (169,59) {
   port cu_in     : in  copper-ore | copper-ore @(3, 59, s)
   port fe_in     : in  iron-ore | iron-ore     @(13, 59, s)
   port gas_in    : in  petroleum-gas           @(29, 59, s)

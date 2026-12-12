@@ -5,7 +5,7 @@ import Asm3, Beacon from "pucells.fk"
 
 # red science: a gear assembler hands straight to the pack assemblers above and below it; iron |
 # copper up the west belt, a lane each, packs back down the east belt (~1.5/s a cell)
-module RedSciB size 10x11 {
+module RedSciB box (0,0) (9,10) {
   port in_in  : in  iron-plate | copper-plate @(3, 10, s)
   port in_out : out iron-plate | copper-plate @(3, 0, n)
   port r_in   : in  automation-science-pack @(9, 0, n)

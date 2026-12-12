@@ -161,12 +161,12 @@ def text_of(rows, n, cols, gap, mix, cat, pitch=3):
 
 
 def verify(path, n, mix, small, cat):
-    """(balanced, lane-balanced, unlimited, short, size) of a written template, read back as a
+    """(balanced, lane-balanced, unlimited, short, box) of a written template, read back as a
     Literal's entities."""
     from fkcore import fkp, literal
     # the Literal's entities stand in a layout of their own, which goes through the router's door
     lay = fkp.Layout("factory", "b")
-    ents, size, _origin = literal.import_entities(path, "b", cat, None, [], node=lay.node)
+    ents, box = literal.import_entities(path, "b", cat, None, [], node=lay.node)
     for e in ents:
         lay.add(e)
     lg = steps.lane_graph(lay, cat)
@@ -179,7 +179,7 @@ def verify(path, n, mix, small, cat):
     even = all(abs(v - 1 / n) < 1e-9 for r in belt for v in r)
     lane_even = all(abs(v - 1 / (2 * n)) < 1e-9 for v in lane)
     tu, short = balance.unlimited(lg, ins, outs)
-    return even, lane_even, tu, len(short), size
+    return even, lane_even, tu, len(short), box
 
 
 def _size(rows, cat):
@@ -213,9 +213,9 @@ def make(n, mix, small, cat, gaps=range(2, 13), pitches=(3, 4)):
         os.makedirs(OUT, exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text_of(rows, n, cols, gap, mix, cat, pitch))
-        even, lane_even, tu, short, size = verify(path, n, mix, small, cat)
+        even, lane_even, tu, short, box = verify(path, n, mix, small, cat)
         ok = even and (lane_even or not mix) and (tu or small)
-        print(f"{os.path.basename(path)}: {cols} cols, pitch {pitch}, gap {gap}, size {size}, "
+        print(f"{os.path.basename(path)}: {cols} cols, pitch {pitch}, gap {gap}, box {box}, "
               f"{sum(1 for r in rows if r[0].endswith('splitter'))} splitters, "
               f"{sum(1 for r in rows if r[4])} ug ends; balanced {even}, lane-balanced "
               f"{lane_even}, throughput-unlimited {tu} ({short} subset pairs short)"

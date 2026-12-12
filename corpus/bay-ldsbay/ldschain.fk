@@ -7,7 +7,7 @@
 # 72-118. Heads on y 46; the band under them carries steel and plastic west to the LDS lines.
 import FurnB, LdsB, Plas2, Asm3, EFurn, Chem, Beacon from "pucells.fk"
 
-module LDSChain size 122x54 {
+module LDSChain box (0,0) (121,53) {
   port cu_in   : in  copper-ore | copper-ore @(3, 53, s)
   port fe_in   : in  iron-ore | iron-ore     @(55, 53, s)
   port cu_in2  : in  copper-ore | copper-ore @(34, 53, s)

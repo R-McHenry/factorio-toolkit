@@ -1245,16 +1245,16 @@ def _lanes(sz, cat, name):
 
 
 def _module_shape(inst):
-    """A sealed module instance's declared frame (its ``shape`` polygon or ``size`` box,
-    ``expand.own_frame``) turned about its origin and moved to its ``@(x, y, rot)`` hint, before
-    anything is placed; None without a hint or a declared frame. 43-mines (PLAN-ORGANIC H4's
-    leftover in this file): ``fit`` judges a polygon by its tiles, not its box."""
+    """A sealed module instance's declared area (its ``shape`` polygon or its ``box``,
+    ``expand.own_frame``) where its ``@(x, y, rot)`` hint places it (turned about its origin,
+    then moved), before anything is placed; None without a hint or a declared area. 43-mines
+    (PLAN-ORGANIC H4's leftover in this file): ``fit`` judges a polygon by its tiles, not its
+    box."""
     hint = (inst.hints or {}).get("at")
     own = expand.own_frame(inst)
     if hint is None or own is None:
         return None
-    rot = int(hint[2]) if len(hint) > 2 else 0
-    return own.turn(rot).moved(int(hint[0]), int(hint[1]))
+    return own.placed(expand.hint_transform(hint))
 
 
 def _frame_text(fr):
@@ -1281,14 +1281,13 @@ def fit(sz, places, cat):
             if fr is not None and fr.box is not None:
                 frames[path] = fr
         p = places.get(f) if places else None
-        room = terrainmod.frame_size(p) if p is not None else None
+        room = tuple(p.area) if p is not None else None
         order = {r.path: i for i, r in enumerate(mine)}      # a pair once, under the first row
 
         def at(path, box):
-            """3.0.1: the instance's ``@(x, y)`` as written (its origin), else its frame's corner."""
+            """3.0.1: the instance's ``@(x, y)`` as written (its origin), else its box's first cell."""
             inst = flat.insts.get(path)
-            h = (inst.hints or {}) if inst is not None else {}
-            h = h.get("cell") or h.get("origin") or h.get("at")
+            h = ((inst.hints or {}) if inst is not None else {}).get("at")
             if h is None:
                 return f"@({_n(box[0])}, {_n(box[1])})"
             return f"@({_n(h[0])}, {_n(h[1])}" + (f", rot {int(h[2])}" if int(h[2]) % 4 else "") + ")"
@@ -1300,14 +1299,16 @@ def fit(sz, places, cat):
             x0, y0, x1, y1 = box
             what = (f"n={r.n} ({_auto(r)}) makes it {_n(x1 - x0 + 1)}x{_n(y1 - y0 + 1)} at "
                     f"{at(r.path, box)}")
-            # the box is the frame's first and last cells; the plot's are 0 .. room - 1
-            if room is not None and (x0 < 0 or y0 < 0 or x1 >= room[0] or y1 >= room[1]):
-                past = [f"x to {_n(x1)}" if x1 >= room[0] else "",
-                        f"y to {_n(y1)}" if y1 >= room[1] else "",
-                        "a negative corner" if x0 < 0 or y0 < 0 else ""]
+            # the box is the frame's first and last cells, and so is the plot's area
+            if room is not None and (x0 < room[0] or y0 < room[1] or x1 > room[2] or y1 > room[3]):
+                past = [f"x from {_n(x0)}" if x0 < room[0] else "",
+                        f"x to {_n(x1)}" if x1 > room[2] else "",
+                        f"y from {_n(y0)}" if y0 < room[1] else "",
+                        f"y to {_n(y1)}" if y1 > room[3] else ""]
                 checks.append(Check("does-not-fit", f"{f} {r.path}",
-                                    f"{what}: it runs past plot {f} ({room[0]}x{room[1]} in the "
-                                    f"factory's frame), {', '.join(t for t in past if t)}"))
+                                    f"{what}: it runs past plot {f} (its area "
+                                    f"{room[0]},{room[1]}..{room[2]},{room[3]} in the factory's "
+                                    f"cells), {', '.join(t for t in past if t)}"))
             for other, of in frames.items():
                 if other == r.path or order.get(other, len(order)) < order[r.path]:
                     continue

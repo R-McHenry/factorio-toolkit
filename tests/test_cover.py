@@ -15,6 +15,7 @@ import unittest
 from fkcore import fkp
 from fkcore.catalog import Catalog
 from fkcore.cover import apply_cover, cover_power
+from tests import plot_box
 
 CAT = Catalog.load()
 GAME = os.path.join(os.path.dirname(__file__), "..", "games", "spm10")
@@ -26,7 +27,7 @@ def L(text, size=None, name="t"):
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     owners = sorted({l.split()[1].rsplit("/", 1)[0] for l in lines if l.startswith("e ")}
                     - {"power"})
-    head = [f"fkp 2 factory {name}"] + ([f"size {size}"] if size else [])
+    head = [f"fkp 2 factory {name}"] + ([f"box {plot_box(size)}"] if size else [])
     head += [f"inst {o} Literal origin 0,0 rot 0 sig -" for o in owners if not o.startswith("~")]
     return fkp.loads("\n".join(head + lines) + "\n")
 
@@ -42,8 +43,9 @@ def audit(lay, poles, keep_out=(), wires=True):
         tiles = lay.cells(CAT, p)
         assert not tiles & taken, f"{p.key} stands on an entity"
         assert not tiles & keep_out, f"{p.key} stands on keep-out"
-        if lay.size:
-            assert all(0 <= x < lay.size[0] and 0 <= y < lay.size[1] for x, y in tiles), p.key
+        if lay.box:
+            b = lay.box
+            assert all(b[0] <= x <= b[2] and b[1] <= y <= b[3] for x, y in tiles), p.key
         assert p.net is None and p.attrs == {} and lay.dir(p) is None, p.key
         taken |= tiles
     every = [e for e in lay.entities.values() if CAT.kind(e.name) == "electric-pole"] + list(poles)
@@ -164,7 +166,7 @@ class CoverTest(unittest.TestCase):
         lay = L("e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel", "6x6")
         out = apply_cover(lay, CAT)
         self.assertEqual(fkp.dumps(out, CAT), (
-            "fkp 2 factory t\nsize 6x6\ninst m Literal origin 0,0 rot 0 sig -\n"
+            "fkp 2 factory t\nbox 0,0 5,5\ninst m Literal origin 0,0 rot 0 sig -\n"
             "cover power power pole=medium-electric-pole\n"
             "e m/a assembling-machine-1 1,1 recipe=iron-gear-wheel\n"
             "e power/p0 medium-electric-pole 3,0\n"))
@@ -388,7 +390,7 @@ class DeterminismTest(unittest.TestCase):
         self.assertEqual(first, again)
         keys = list(lay.entities)
         random.Random(7).shuffle(keys)
-        shuffled = fkp.Layout(lay.level, lay.name, lay.size, dict(lay.insts), dict(lay.covers),
+        shuffled = fkp.Layout(lay.level, lay.name, lay.box, dict(lay.insts), dict(lay.covers),
                               entities={k: lay.entities[k] for k in keys}, node=lay.node)
         self.assertEqual(cover_power(shuffled, CAT)[0], first)    # whatever the entity order
         self.assertEqual(fkp.dumps(apply_cover(shuffled, CAT)), fkp.dumps(apply_cover(lay, CAT)))

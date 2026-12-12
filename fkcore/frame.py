@@ -1,10 +1,10 @@
 """fkcore.frame: a module's frame as a set of cells (PLAN-ORGANIC part H, H1).
 
 A ``Frame`` is the set of cells a module claims, stored run-length by row with its bounding box.
-It comes from a size (``size WxH``: the fast path, every reader keeps its rectangle arithmetic),
-a box, a polygon (``shape (x,y) (x,y) ...`` on the module line: its vertices are cells of the
-module's own frame, and a cell is in when its centre is on or inside the polygon through their
-centres), a run list (a territory, part T's output, ``[(y, x0, x1)]``) or a plain set of cells (an
+It comes from a box (``box (x0,y0) (x1,y1)``: the fast path, every reader keeps its rectangle
+arithmetic), a polygon (``shape (x,y) (x,y) ...`` on the module line: its vertices are cells
+about the module's origin, and a cell is in when its centre is on or inside the polygon through
+their centres), a run list (a territory, part T's output, ``[(y, x0, x1)]``) or a plain set of cells (an
 achieved hull).
 
 Every box and run here is closed (SPEC G3): a box is its first and last cells ``(x0, y0, x1,
@@ -12,8 +12,7 @@ y1)``, a run is its row and its first and last columns ``(y, x0, x1)``. The rout
 with the last column and row left out; ``centres.frame_in`` is its view of one.
 
 ``placed(t)`` puts a frame of an instance's own cells where a ``transform.Transform`` puts the
-instance: turned about its origin cell, then moved (SPEC G8, G9). ``turn(rot, size)`` is the
-layout tools' form, a turn inside a box of ``size`` whose first cell stays on (0, 0).
+instance: turned about its origin cell, then moved (SPEC G8, G9).
 Pure, stdlib only; a Frame is immutable.
 """
 from __future__ import annotations
@@ -72,7 +71,7 @@ def _segments_touch(a, b, c, d):
 def shape_problem(verts):
     """Why ``verts`` is no frame polygon, or None. The polygon is closed (a last vertex equal to
     the first is allowed and dropped), simple (no two edges meet except adjacent ones at their
-    shared vertex), of some area, with integer vertices in the quadrant from the origin."""
+    shared vertex), of some area, with integer vertices, in any quadrant about the origin."""
     pts = [(v[0], v[1]) for v in verts]
     if len(pts) > 1 and pts[0] == pts[-1]:
         pts = pts[:-1]
@@ -81,8 +80,6 @@ def shape_problem(verts):
     for x, y in pts:
         if int(x) != x or int(y) != y:
             return f"vertex ({x}, {y}) is not a cell: whole numbers only"
-        if x < 0 or y < 0:
-            return f"vertex ({x}, {y}) lies behind the origin: a frame starts at its module's (0, 0)"
     if len(set(pts)) != len(pts):
         dup = next(p for p in pts if pts.count(p) > 1)
         return f"vertex ({dup[0]}, {dup[1]}) is written twice"
@@ -139,11 +136,6 @@ class Frame:
         self._claim = None
 
     # -- construction -----------------------------------------------------------------------
-    @classmethod
-    def from_size(cls, w, h):
-        """The frame of ``size WxH``: cells 0 to w - 1 and 0 to h - 1; empty when either is 0."""
-        return cls.from_box(0, 0, int(w) - 1, int(h) - 1)
-
     @classmethod
     def from_box(cls, x0, y0, x1, y1):
         """The frame of the box whose first cell is (x0, y0) and last cell (x1, y1); empty when
@@ -414,41 +406,6 @@ class Frame:
     def unplaced(self, t):
         """The inverse of ``placed``: a frame of the parent's cells in the instance's own."""
         return self.moved(-t.x, -t.y).turned(-t.rot)
-
-    def turn(self, rot, size=None):
-        """The frame turned ``rot`` quarter turns clockwise inside a box of ``size`` = (w, h)
-        whose first cell is (0, 0), the turned box's first cell back on (0, 0) (the layout
-        tools' turn, ``compose.turn_cell``); ``size`` defaults to the frame's own box from the
-        origin. A box stays a box; a polygon lands where turning its bounding box puts it."""
-        rot = int(rot) % 4
-        if not rot or self.box is None:
-            return self
-        w, h = size if size is not None else (self.box[2] + 1, self.box[3] + 1)
-        if self.is_box and self.box[0] == 0 and self.box[1] == 0 and size is None:
-            return Frame.from_size(h, w) if rot % 2 else self
-        rows = {}
-        for y, runs in self.rows.items():
-            for a, b in runs:
-                if rot == 2:
-                    rows.setdefault(h - 1 - y, []).append((w - 1 - b, w - 1 - a))
-                elif rot == 1:          # (x, y) -> (h - 1 - y, x): a run becomes a column
-                    nx = h - 1 - y
-                    for x in range(a, b + 1):
-                        rows.setdefault(x, []).append((nx, nx))
-                else:                   # rot 3: (x, y) -> (y, w - 1 - x)
-                    for x in range(a, b + 1):
-                        rows.setdefault(w - 1 - x, []).append((y, y))
-        return Frame(rows)
-
-    def unturn(self, rot, size):
-        """The inverse of ``turn(rot, size)``: ``f.turn(r, s).unturn(r, s) == f`` for any set of
-        cells, cells outside the box included. ``size`` is the unturned frame's (w, h), as
-        ``turn`` took it."""
-        rot = int(rot) % 4
-        if not rot or self.box is None:
-            return self
-        w, h = size
-        return self.turn((4 - rot) % 4, (h, w) if rot % 2 else (w, h))
 
     def minus(self, other):
         """The cells of this frame that ``other`` does not hold (what a module left free)."""

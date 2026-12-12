@@ -6,6 +6,7 @@ from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, elaborate_file
 from fkcore.fragments import FragmentError, fragment
 from fkcore.templates import machines as template_machines
+from fkcore.transform import Transform
 
 CAT = Catalog.load()
 GAME = os.path.join(os.path.dirname(__file__), "..", "games", "spm10")
@@ -90,10 +91,11 @@ class FragmentTest(unittest.TestCase):
         for kind, params, ins, outs in cases():
             frag = fragment(kind, params, ins, outs)
             for rot in range(4):
-                lay = fkp.Layout("factory", "t", frag.size if rot % 2 == 0 else frag.size[::-1])
+                t = Transform(0, 0, rot)                 # turned about its origin
+                lay = fkp.Layout("factory", "t", t.box(frag.box))
                 lay.insts["x"] = fkp.Inst("x", kind, {}, 0, 0, rot, frag.sig)
                 for e in frag.entities:
-                    (x, y), d = compose.turn_piece(CAT, e.name, e.cell, e.d, rot, frag.size)
+                    (x, y), d = compose.place_piece(CAT, e.name, e.cell, e.d, t)
                     lay.put(f"x/{e.local}", e.name, x, y, d, {"net": e.role} if e.role else {})
                 self.assertEqual(fkp.invariants(lay, CAT), [], (kind, params, rot))
 
@@ -102,7 +104,7 @@ class FragmentTest(unittest.TestCase):
                         [["iron-plate"], ["iron-gear-wheel"], ["electronic-circuit"]],
                         [["inserter"]])
         at = index(frag)
-        self.assertEqual(frag.size, (6, 9))
+        self.assertEqual(frag.box, (0, 0, 5, 8))
         self.assertEqual(frag.roles["in3"].attach, [(0, 8, 4)])
         self.assertEqual(frag.roles["in3"].items, ["electronic-circuit"])
         for k in range(2):
@@ -138,7 +140,7 @@ class ExpandTest(unittest.TestCase):
     def test_redgreen_expands_cleanly(self):
         self.assertEqual(fkp.invariants(self.lay, CAT), [])
         self.assertEqual(len(self.lay.entities), ENTITIES)
-        self.assertEqual(self.lay.size, (46, 43))
+        self.assertEqual(self.lay.box, (0, 0, 45, 42))
         self.assertEqual(self.notes, [])                    # every instance is placed
 
     def test_every_carrier_names_a_net_of_the_factory(self):

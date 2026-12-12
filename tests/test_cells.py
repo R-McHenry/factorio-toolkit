@@ -140,7 +140,7 @@ class StarterCellsTest(unittest.TestCase):
         path = os.path.join(self.dir, "mixed.fk")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("""
-module Mix size 7x3 {
+module Mix box (0,0) (6,2) {
   port m_in  : in  iron-ore, coal @(0, 2, s)
   port m_out : out iron-ore, coal @(0, 0, n)
   stack m_in -> m_out

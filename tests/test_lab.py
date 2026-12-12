@@ -25,7 +25,7 @@ class AloneBase(unittest.TestCase):
         os.makedirs(self.game)
         shutil.copy(EXAMPLE, os.path.join(self.game, "smelting.fk"))
         self.write("game/nauvis.surface", "surface  nauvis\nterrain  none\ncatalog  base\n\n"
-                   "place iron = smelting origin 10,90 rot 0 size 26x26\n")
+                   "place iron = smelting origin 10,90 rot 0 box 0,0 25,25\n")
         self.write("game/nauvis.build.fkb", "read_surface nauvis\n")
         self.write("game/map.terrain.json", "{}")
         self.write("game/nauvis.fkp", "fkp 2 surface nauvis\n")
@@ -69,7 +69,7 @@ class AloneTest(AloneBase):
         self.assertEqual((surf.name, surf.free, surf.force_name, surf.notes), ("lab", True, "lab", []))
         self.assertNotIn("mode", self.read(ws, "lab.surface"))
         p = surf.places["iron"]
-        self.assertEqual((p.module, p.x, p.y, p.w, p.h), ("smelting", x, y, 26, 26))
+        self.assertEqual((p.module, p.x, p.y, p.area), ("smelting", x, y, (0, 0, 25, 25)))
         self.assertIn("apply           --scope all", self.read(ws, "lab.build.fkb"))
         self.assertIn("read_surface    lab", self.read(ws, "lab.build.fkb"))
         # the first slot is the middle cell, as 2.0.3's grid had it
@@ -88,7 +88,7 @@ class AloneTest(AloneBase):
         # a surface file in game\ for another surface: its properties go into the workspace's,
         # its plots do not; the slots and the workspace are that surface's
         self.write("game/vulcanus.surface", "surface  vulcanus\nforce    player\nterrain  map\n"
-                   "catalog  base\nnotify   off\n\nplace x = smelting origin 0,0 rot 0 size 30x30\n")
+                   "catalog  base\nnotify   off\n\nplace x = smelting origin 0,0 rot 0 box 0,0 29,29\n")
         ws, _plot = alone.prepare(self.game, "iron", surface="vulcanus")
         self.assertEqual(ws, os.path.join(self.run, "vulcanus", "iron"))
         surf = surfacemod.load(os.path.join(ws, "vulcanus.surface"))

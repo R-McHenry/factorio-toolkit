@@ -9,14 +9,14 @@ import unittest
 
 from fkcore import elaborate
 
-CELLS = """module Cell size 3x3 {
+CELLS = """module Cell box (0,0) (2,2) {
   port o : out iron-plate @(1, 2, s)
   f = Assembler<recipe=iron-gear-wheel> @(1, 1)
 }
 """
 
 A = """import Cell from "cells.fk"
-module A size 10x10 {
+module A box (0,0) (9,9) {
   port o : out iron-plate @(0, 9, s)
   c = Cell @(2, 2)
 }

@@ -39,7 +39,7 @@ force    lab
 terrain  none
 catalog  base
 
-place sized = sized origin 200,600 rot 0 size 42x32
+place sized = sized origin 200,600 rot 0 box 0,0 41,31
 
 watch plots:      keep
 watch sanctioned: mark 2h

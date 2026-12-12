@@ -1,5 +1,5 @@
 fkp 2 factory iron
-size 23x23
+box 0,0 22,22
 inst box Chest limit=8 provider=true origin 6,15 rot 0 sig c724e6c441
 inst coal Chest item=coal,wood rate=0.5 requester=true origin 22,2 rot 0 sig 61565a40ca
 inst ore MinerRow drill=burner-mining-drill fuel=coal inserter=inserter n=7 resource=iron-ore origin 2,17 rot 0 sig 60c186f67b

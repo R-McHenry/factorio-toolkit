@@ -1578,7 +1578,7 @@ def _Blocked(b):
     layout's size), read as a step asks for it."""
     def make(factory):
         lay = b.layouts.get(factory)
-        return routestep.frame_blocked(b, factory, lay.size) if lay is not None else frozenset()
+        return routestep.frame_blocked(b, factory) if lay is not None else frozenset()
     return _Lazy(make)
 
 
@@ -1675,7 +1675,7 @@ def _map_at(b, factory, lay, x, y):
     p = b.surface.places.get(factory) if b.surface is not None else None
     if p is None:
         return ""
-    mx, my = terrainmod.from_frame((x, y), p, terrainmod.frame_size(p))
+    mx, my = terrainmod.from_frame((x, y), p)
     return f" (map {mx},{my})"
 
 

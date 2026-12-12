@@ -172,11 +172,11 @@ Factorio 2.1.27, in the oracle. The table is in `corpus\BASELINE.md`.
 
 ## Open
 
-- **Geometry, none decided:** whether a `.fk` placement hint names a corner or an origin
-  (`hints["at"]` is a corner inside the elaborator); what a stack turns about; rails (piece
-  origin, joints); a turned, non-square root plot's origin; the native placer kernels and
-  `territories.json` `"at"` hold corners and half-open boxes. The cover, one design's routes
-  and three designs' hulls differ under a turn.
+- **Geometry:** rails (piece origin, joints) are not covered. Since no-size (branch
+  `claude/no-size-no-corners-495e53`, `docs\RELEASE-no-size.md`) every hint is an origin past
+  the parser, every area a box about its origin, a Stack meets edge to edge from its origin, a
+  root plot is its instance's box about its origin, and `territories.json` holds placements;
+  the placer kernels keep a private first-cell form crossed in one place each.
 - **The cover under a turn:** the pole and roboport placers break ties between equal spots
   north, then west, in the layout's coordinates, so a turned design gets a valid cover that
   is not the same cover turned. A design that stays put gets the same cover every build.

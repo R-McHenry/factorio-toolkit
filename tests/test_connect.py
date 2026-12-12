@@ -469,10 +469,10 @@ class LeakTest(unittest.TestCase):
     def test_nets_are_per_factory_on_a_surface(self):
         line = "inst x Literal origin 0,0 rot 0 sig -\n" + "\n".join(
             f"e x/b{j} transport-belt {j},0 E net=a" for j in range(3))
-        main = fkp.loads("fkp 2 factory main\nsize 3x1\n" + line)
-        boot = fkp.loads("fkp 2 factory boot\nsize 3x1\n" + line)
-        surface = fkp.loads("fkp 2 surface s\nplot main origin 0,0 rot 0 size 3x1\n"
-                            "plot boot origin 3,0 rot 0 size 3x1\n")
+        main = fkp.loads("fkp 2 factory main\nbox 0,0 2,0\n" + line)
+        boot = fkp.loads("fkp 2 factory boot\nbox 0,0 2,0\n" + line)
+        surface = fkp.loads("fkp 2 surface s\nplot main origin 0,0 rot 0 box 0,0 2,0\n"
+                            "plot boot origin 3,0 rot 0 box 0,0 2,0\n")
         s = compose.compose(surface, {"main": main, "boot": boot}, CAT)
         rep = connect(surface_rows(s), CAT)
         self.assertEqual(sorted(rep.nets), ["boot/a", "main/a"])
@@ -524,7 +524,7 @@ class RedgreenTest(unittest.TestCase):
                          "566 entities, 617 edges, 0 underground pairs")
 
     def test_the_same_on_a_surface(self):
-        surface = fkp.loads("fkp 2 surface nauvis\nplot redgreen origin 142,50 rot 1 size 43x46\n")
+        surface = fkp.loads("fkp 2 surface nauvis\nplot redgreen origin 142,50 rot 1 box 0,0 45,42\n")
         s = compose.compose(surface, {"redgreen": self.cells}, CAT)
         rep = connect(surface_rows(s), CAT, endpoints(self.flat, surface="nauvis", factory="redgreen"))
         self.assertEqual({n: r.status for n, r in rep.nets.items()},

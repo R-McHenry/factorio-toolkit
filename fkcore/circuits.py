@@ -1532,7 +1532,7 @@ class _Layer:
         p = self.flat.wire_ports[key]
         inst = self.flat.insts.get(p.scope)
         rec = getattr(self.lay, "insts", {}).get(p.scope)
-        if inst is None or rec is None or inst.size is None:
+        if inst is None or rec is None or inst.box is None:
             return None
         res = hull.resolver(self.flat)
         frame = (res.frame_for(p.scope, hull=False) if res is not None else None) \

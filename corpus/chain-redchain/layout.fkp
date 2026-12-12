@@ -1,5 +1,5 @@
 fkp 2 factory redchain
-size 58x48
+box 0,0 57,47
 inst redchain RedChain origin 4,4 rot 0 sig 8a0686796b
 inst redchain/cu/0 FurnB ore=copper-ore plate=copper-plate origin 24,36 rot 0 sig c83c34f6f1
 inst redchain/cu/0/b Beacon origin 24,36 rot 0 sig 0ba690cc2a

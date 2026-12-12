@@ -1,5 +1,5 @@
 fkp 2 factory iron
-size 17x21
+box 0,0 16,20
 inst coal MinerRow n=1 resource=coal origin 16,5 rot 2 sig 32f400ec73
 inst ore MinerRow n=2 resource=iron-ore origin 10,8 rot 2 sig 72ccac2429
 inst out Chest provider=true origin 2,20 rot 0 sig c724e6c441

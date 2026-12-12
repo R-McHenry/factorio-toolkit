@@ -252,7 +252,7 @@ surface  nauvis
 mode     play
 terrain  map
 catalog  base
-place iron = iron origin 0,0 rot 0 size 60x40
+place iron = iron origin 0,0 rot 0 box 0,0 59,39
 """
 SCRIPT = """\
 unread          hand=fast-inserter pole=medium-electric-pole

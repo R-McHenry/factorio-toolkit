@@ -28,7 +28,7 @@ surface  mall
 mode     lab
 terrain  none
 catalog  base
-place gear = shop origin 0,0 rot 0 size 30x20
+place gear = shop origin 0,0 rot 0 box 0,0 29,19
 """
 SHOP_SCRIPT = """\
 unread          hand=fast-inserter pole=medium-electric-pole

@@ -27,7 +27,7 @@ GAME = os.path.join(os.path.dirname(__file__), "..", "games", "redgreen")
 
 # a sealed module with a settings line of its own, a net with words on its line, a plain net
 SRC = """
-module Edge size 1x10 {{
+module Edge box (0,0) (0,9) {{
   c = Chest<requester, item=iron-plate, rate=1> @(0, 0)
   b = Chest<provider> @(0, 9)
   net e: c -> b
@@ -206,7 +206,7 @@ class RoutedTest(unittest.TestCase):
 
 
 CELL = """
-module Gears size 20x10 {{
+module Gears box (0,0) (19,9) {{
   c = Chest<requester, item=iron-plate, rate=1> @(1, 2)
   a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(18, 5)

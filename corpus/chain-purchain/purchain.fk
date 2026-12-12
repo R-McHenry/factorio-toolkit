@@ -6,7 +6,7 @@ import FurnB from "pucells.fk"
 import Asm1B, Asm3B from "scicells.fk"
 import RailLine from "railline.fk"
 
-module PurChain size 96x52 {
+module PurChain box (0,0) (95,51) {
   port fe_in    : in  iron-ore | iron-ore     @(3, 51, s) rate=31.2806/s
   port stone_in : in  stone | stone           @(40, 51, s) rate=7.1976/s
   port electric_furnace_in    : in electric-furnace    @(88, 51, s) rate=0.4798/s

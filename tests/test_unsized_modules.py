@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from fkcore import script, steps  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
+from tests import plot_box
 
 CAT = Catalog.load()
 
@@ -25,7 +26,7 @@ CAT = Catalog.load()
 def game(src, plot):
     d = tempfile.mkdtemp(prefix="fkunsized-")
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size {plot}\n")
+        fh.write(f"surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 box {plot_box(plot)}\n")
     write(d, src)
     return d
 
@@ -68,7 +69,7 @@ class Sealing(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.d, True)
 
     def test_unsealed_again_lays_its_nets_again(self):
-        write(self.d, (FIELD % " size 6x8").replace("{\n", "{\n  port c_out : out coal @(2, 7, s)\n", 1))
+        write(self.d, (FIELD % " box (0,0) (5,7)").replace("{\n", "{\n  port c_out : out coal @(2, 7, s)\n", 1))
         self.assertEqual(build(self.d)[0], 0)
         write(self.d, FIELD % "")
         code, txt = build(self.d)
@@ -79,7 +80,7 @@ class Sealing(unittest.TestCase):
         code, txt = build(self.d)
         self.assertEqual(code, 0)
         self.assertIn("routed    w:", txt)
-        write(self.d, FIELD % " size 6x8")
+        write(self.d, FIELD % " box (0,0) (5,7)")
         code, txt = build(self.d)
         self.assertEqual(code, 0)
         self.assertIn("f/c: routed again: f is sealed now, unsized in the committed .fkp", txt)

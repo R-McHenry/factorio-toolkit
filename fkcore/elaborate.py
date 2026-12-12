@@ -159,12 +159,14 @@ class Inst:
     module: str | None         # module name when this is a sub-module instance
     scope: dict | None         # name -> Inst for a sub-module instance
     line: int
-    literal: tuple | None = None   # Literal<file>: (entities, frame size, file origin, sig)
+    literal: tuple | None = None   # Literal<file>: (entities in file cells, its box, sig)
     auto: tuple | None = None      # n=auto: (lo, hi), the bounds of the count in params["n"]
     when: tuple | None = None      # its machines' own enable condition (2.0): (lang.Cond, scope)
-    size: tuple | None = None      # a module's declared frame (2.0.28): (W, H)
-    #: 41-hull: the frame as a polygon (`shape`), vertices in the module's own frame; None for a
-    #: box. ``size`` is then its bounding box from the origin (``expand.own_frame`` reads both)
+    #: a module's declared area (2.0.28): its box (x0, y0, x1, y1), first and last cells about
+    #: its origin cell, in its own cells (SPEC G3)
+    box: tuple | None = None
+    #: 41-hull: the area as a polygon (`shape`), vertices about the module's origin; None for a
+    #: box. ``box`` is then its bounding box (``expand.own_frame`` reads both)
     shape: list | None = None
     conns: list | None = None      # a Bus's connection list (2.0.32): [(name, lang.Ref)]
     #: 2.1, a kind's instance (``a = Assembler<...>``): the core kind it resolves to (``Machine``)
@@ -210,7 +212,7 @@ class PortInst:
     pos: int | None      # the pinned cell's place along the side, or None: chosen at layout
     scope: str           # the sealed instance's path
     module: str          # the module type's name
-    size: tuple | None   # the module's declared frame, or None (computed at layout)
+    box: tuple | None    # the module's declared area about its origin, or None (computed at layout)
     line: int
     src: str
     lane: str | None = None    # "L" | "R" of a one-lane port as pinned, or None: chosen at layout
@@ -398,12 +400,12 @@ def _imports(f, folder, modules, seen, kinds=None, tiers=None, parsed=None):
                                     f"{', '.join(sorted(g.modules))}) and no body of its own")
                 # 2.0.43 (PLAN-GLOBAL phase B): the file defines no module NAME, so its body
                 # **is** the module: `import Outpost from "outpost.fk"` needs no wrapping, and a
-                # `size WxH` at the top of the file is its frame (an empty body is an empty plot)
+                # `box (x0,y0) (x1,y1)` at the top of the file is its area (an empty body is an empty plot)
                 mod = lang.Module(name, body.line, insts=body.insts, nets=body.nets,
                                   asserts=body.asserts, covers=body.covers, signals=body.signals,
                                   wires=body.wires, behaves=body.behaves, expects=body.expects,
                                   lanes=body.lanes, sets=body.sets, ports=body.ports,
-                                  size=body.size, stacks=body.stacks,
+                                  box=body.box, stacks=body.stacks,
                                   bundles=getattr(body, "bundles", []),
                                   ladders=getattr(body, "ladders", []))
                 # 2.1: the body uses its own file's modules, so they come with it (a world.fk
@@ -459,9 +461,10 @@ def _module_shape(flat, mod, src):
         why = shape_problem(verts)
         seen[mod.name] = why is None
         if why is not None:
-            w, h = mod.size or (0, 0)
+            b = mod.box or (0, 0, -1, -1)
             flat.checks.append(Check("bad-shape", f"module {mod.name}",
-                                     f"its shape is no frame: {why}; it is built as its {w}x{h} box",
+                                     f"its shape is no frame: {why}; it is built as its box "
+                                     f"({b[0]},{b[1]}) ({b[2]},{b[3]})",
                                      mod.line))
     return verts if seen[mod.name] else None
 
@@ -476,54 +479,6 @@ def _placement_hints(inst):
     if getattr(inst, "lifecycle", None):
         hints["lifecycle"] = inst.lifecycle
     return hints
-
-
-def _machine_hint(hints, size):
-    """A single machine's hints, its origin cell by the convention: facing north, one of width w
-    covers columns ``-(w // 2) .. (w - 1) // 2`` from its origin, and its rows the same way
-    (``cells.north_box``). The layout code holds the top-left corner of that footprint, turned
-    with the machine about its origin cell."""
-    at = hints.get("at")
-    if at is None or "cell" not in hints or hints.get("machine"):
-        return hints
-    rot = int(at[2] or 0) if len(at) > 2 else 0
-    nb = cells.north_box(size)
-    dx, dy = cells.turn(nb[0], nb[1], rot)
-    out = dict(hints, at=(at[0] + dx, at[1] + dy, rot), machine=True)
-    if "written" in hints:
-        w = hints["written"]
-        out["written"] = (w[0] + dx, w[1] + dy) + tuple(w[2:])
-    return out
-
-
-def _shifted(body, shift):
-    """A copy of module ``body`` whose instances stand ``shift`` (x0, y0) back: the inside of a
-    frame whose top-left is (x0, y0) in the module's own coordinates (5.1, ``box``), laid in the
-    frame from (0, 0) that every reader past the elaborator knows. Each moved hint keeps the
-    designer's in ``hints["written"]`` (``_instance_tree``)."""
-    x0, y0 = shift
-    insts = []
-    for i in body.insts:
-        at = (i.hints or {}).get("at")
-        if at is not None:
-            hints = dict(i.hints, at=(at[0] - x0, at[1] - y0) + tuple(at[2:]))
-            hints.setdefault("written", at)
-            i = dataclasses.replace(i, hints=hints)
-        insts.append(i)
-    return dataclasses.replace(body, insts=insts)
-
-
-def _shift_hint(hints, shift):
-    """A box module instance's hints: ``@(x, y, rot r)`` puts the module's own origin at (x, y),
-    so the frame's top-left (x0, y0), the origin of the shifted inside, stands at (x, y) plus
-    (x0, y0) turned r (5.1). The hint as written stays in ``hints["written"]``."""
-    at = hints.get("at")
-    if at is None:
-        return dict(hints, box=tuple(shift))
-    rot = at[2] if len(at) > 2 and at[2] is not None else 0
-    dx, dy = cells.turn(shift[0], shift[1], rot)
-    return dict(hints, at=(at[0] + dx, at[1] + dy, rot), written=hints.get("written", at),
-                box=tuple(shift))
 
 
 def _body_written(body):
@@ -761,8 +716,6 @@ def elaborate(f, modules, cat, name="main", layout=None, sizes=None) -> Flat:
     for path, (line, src) in sorted(flat._dnp_named.items()):
         if path not in flat.insts:
             raise ElabError(src, line, f"dnp {path.replace('/', '.')}: no such instance")
-    from . import expand as _expandmod
-    _expandmod.origin_hints(flat, cat, final=False)    # 3.0.1: turned about the origin
     flat.tree = _instance_tree(flat)
     _beacons(flat, cat)
     _bus_conns(flat, cat)
@@ -784,13 +737,6 @@ def elaborate(f, modules, cat, name="main", layout=None, sizes=None) -> Flat:
     _fluid_port_checks(flat, cat)
     _endpoint_checks(flat, cat)
     _auto_gates(flat, cat)
-    # 3.0.1: the turned pieces whose frames needed the nets
-    flat._origin_notes = _expandmod.origin_hints(flat, cat)
-    flat.tree = _instance_tree(flat)
-    for note in flat._origin_notes:
-        where, _, msg = note.partition(": ")
-        line = flat.insts[where].line if where in flat.insts else 0
-        flat.checks.append(Check("by-corner", where.replace("/", "."), msg, line))
     from . import circuits
     flat.circuit = circuits.resolve(flat, cat)
     if flat.dnp:
@@ -929,7 +875,7 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
         items = p.all_items
         flat.ports[key] = PortInst(key=key, name=p.name, dir=p.dir, items=list(p.items),
                                    side=p.side, pos=p.pos, scope=prefix, module=mod.name,
-                                   size=mod.size, line=p.line, src=src, lane=p.lane,
+                                   box=mod.box, line=p.line, src=src, lane=p.lane,
                                    right=None if p.right is None else list(p.right),
                                    shape=_module_shape(flat, mod, src),
                                    rate=getattr(p, "rate", None), cell=getattr(p, "cell", None),
@@ -953,9 +899,9 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
         ports[p.name] = key
         flat.wire_ports[key] = WirePortInst(key, p.name, p.colour, p.side, p.pos, prefix,
                                             mod.name, p.line, src)
-    # 2.0.40 (Rory, 2026-10-26): ``size`` seals a module, ports or none, so a block (a plot) that
-    # connects to nothing keeps its frame; with no ports only robots reach it
-    if prefix and (ports or getattr(mod, "size", None) is not None):
+    # 2.0.40 (Rory, 2026-10-26): a declared area seals a module, ports or none, so a block (a
+    # plot) that connects to nothing keeps its frame; with no ports only robots reach it
+    if prefix and (ports or getattr(mod, "box", None) is not None):
         flat.sealed.add(prefix)
     for inst in mod.insts:
         path = _join(prefix, inst.name)
@@ -1015,12 +961,6 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
             # 2.1 (PLAN-2.1 "D. Module parameters"): the instance's parameters, the defaults
             # under them, substituted into a copy of the module's body
             body, values = _with_args(modules[inst.kind], inst.params, path, src, inst.line)
-            # 5.1 (ISOTROPY-AUDIT step 3): a frame in any quadrant (``box``, a shape behind the
-            # origin) is placed as a frame from (0, 0) whose inside stands shifted by its corner
-            shift = (0, 0) if getattr(inst, "size", None) else \
-                tuple(getattr(modules[inst.kind], "shift", (0, 0)) or (0, 0))
-            if shift != (0, 0):
-                body = _shifted(body, shift)
             if stacked is None and values:
                 inst = dataclasses.replace(inst, params=dict(
                     {k: v for k, v in values.items() if k not in inst.params}, **inst.params))
@@ -1029,22 +969,20 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
             keys = [k for k in flat.machines if k not in before and k not in flat.ports]
             if getattr(modules[inst.kind], "buffer", False):
                 _buffer_module(flat, modules[inst.kind], path, inst, src)
-            # 2.0.43 (PLAN-GLOBAL phase B): an instance line's own `size WxH` is the frame a plot
-            # gets from its placement, and it seals the instance as the module's own `size` does
-            size = getattr(inst, "size", None) or modules[inst.kind].size
-            # 41-hull: the module's `shape` is the instance's frame unless its own line gives a
-            # `size` (a box of its own, as a plot's placement does)
-            shape = None if getattr(inst, "size", None) else _module_shape(flat, modules[inst.kind], src)
-            if size is not None:
+            # 2.0.43 (PLAN-GLOBAL phase B): an instance line's own `box` is the area a plot gets
+            # from its placement, and it seals the instance as the module's own area does
+            box = getattr(inst, "box", None) or modules[inst.kind].box
+            # 41-hull: the module's `shape` is the instance's area unless its own line gives a
+            # `box` (one of its own, as a plot's placement does)
+            shape = None if getattr(inst, "box", None) else _module_shape(flat, modules[inst.kind], src)
+            if box is not None:
                 flat.sealed.add(path)
                 for key, port in flat.ports.items():
                     if port.scope == path:
-                        port.size, port.shape = size, shape
+                        port.box, port.shape = box, shape
             hints = _placement_hints(inst)
-            if shift != (0, 0):
-                hints = _shift_hint(hints, shift)
             node = Inst(path, inst.kind, inst.params, hints, keys, inst.kind,
-                        flat.scopes[path], inst.line, size=size, conns=inst.conns, shape=shape)
+                        flat.scopes[path], inst.line, box=box, conns=inst.conns, shape=shape)
             if stacked is not None:
                 node.kind, node.params = "Stack", dict(stacked.params)
                 if stack_auto is not None:
@@ -1088,8 +1026,6 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
                 _literal_names(flat, path, imported, keys, inst, src, d, cat)
             node = Inst(path, inst.kind, inst.params, _placement_hints(inst), keys, None, None,
                         inst.line, imported, conns=inst.conns)
-            if core in SINGLE and len(keys) == 1:
-                node.hints = _machine_hint(node.hints, cat.size(flat.machines[keys[0]].prototype))
             if auto is not None:
                 node.params = dict(inst.params, n=auto[2])
                 node.auto = auto[:2]
@@ -1453,7 +1389,7 @@ def _literal_entities(flat, path, params, cat, src):
     if "file" in params:
         notes, dropped = [], []
         try:
-            ents, size, origin = literal.import_entities(literal.resolve(src, params["file"]),
+            ents, box = literal.import_entities(literal.resolve(src, params["file"]),
                                                          path, cat, params.get("box"), notes,
                                                          dropped=dropped)
             flat.checks.extend(Check("literal-snap", path, n) for n in notes)
@@ -1490,7 +1426,7 @@ def _literal_entities(flat, path, params, cat, src):
         if ports:
             flat._lit_ports = getattr(flat, "_lit_ports", {})
             flat._lit_ports[path] = ports
-        return ents, size, origin, literal.signature(ents, size)
+        return ents, box, literal.signature(ents, box)
     if flat._layout is None:
         raise TemplateError("a Literal without file= needs the factory's .fkp")
     ents = [e for e in flat._layout.entities.values() if e.owner == path]
@@ -1991,23 +1927,26 @@ def _fluid_port(p, cat, src):
     return fluids[0]
 
 
-#: A Stack grows along a vector, the normal of its cells' FAR edge, from its origin: cell k stands
-#: k steps along it (the head, when there is one, at the origin and the cells past it), whichever
-#: way that is, so raising n never moves cell 0 or the head.
+#: A Stack grows along a vector, the normal of its cells' FAR edge, from its origin: cell 0 (or the
+#: head, when there is one) stands on the Stack's origin, and each next cell's area meets the one
+#: before it edge to edge along that vector, whichever way that is, so raising n never moves cell 0
+#: or the head. Across the vector every origin stays on the Stack's.
 
 
 def stack_places(grow, n, cell, head=None):
-    """(k -> the origin of cell k, the head's origin or None) of a Stack of ``n`` cells of
-    ``cell`` (w, h) growing toward edge ``grow`` (n, e, s, w) of its own frame, with a head of
-    ``head`` (w, h) or None."""
-    w, h = cell
-    hw, hh = head if head is not None else (0, 0)
-    # each frame's origin is its own top-left: a cell past the head going north or west starts a
-    # whole cell (and the head) back
-    lead = 1 if head is not None else 0
-    at = {"n": lambda k: (0, -(k + lead) * h), "s": lambda k: (0, hh + k * h),
-          "e": lambda k: (hw + k * w, 0), "w": lambda k: (-(k + lead) * w, 0)}[grow]
-    return at, ((0, 0) if head is not None else None)
+    """(k -> the origin of cell k, the head's origin or None) of a Stack of ``n`` cells whose area
+    is the box ``cell`` (x0, y0, x1, y1 about the cell's origin) growing toward edge ``grow`` (n,
+    e, s, w) of its own area, with a head whose area is the box ``head``, or None."""
+    cx0, cy0, cx1, cy1 = cell
+    w, h = cx1 - cx0 + 1, cy1 - cy0 + 1
+    if head is None:
+        at = {"n": lambda k: (0, -k * h), "s": lambda k: (0, k * h),
+              "e": lambda k: (k * w, 0), "w": lambda k: (-k * w, 0)}[grow]
+        return at, None
+    hx0, hy0, hx1, hy1 = head
+    at = {"n": lambda k: (0, hy0 - 1 - cy1 - k * h), "s": lambda k: (0, hy1 + 1 - cy0 + k * h),
+          "e": lambda k: (hx1 + 1 - cx0 + k * w, 0), "w": lambda k: (hx0 - 1 - cx1 - k * w, 0)}[grow]
+    return at, (0, 0)
 
 
 def _stack_module(flat, inst, path, modules, src, cat=None):
@@ -2058,8 +1997,8 @@ def _stack_module(flat, inst, path, modules, src, cat=None):
                                         f"to n={n}, got {built!r}")
     # substituted before the ports are checked, so both ends of a pair carry the same items
     cell, _values = _with_args(modules[cname], cfwd, f"{path}/0", src, inst.line)
-    if cell.size is None or not cell.stacks:
-        raise ElabError(src, inst.line, f"{path} = Stack: cell {cname} needs a size and its "
+    if cell.box is None or not cell.stacks:
+        raise ElabError(src, inst.line, f"{path} = Stack: cell {cname} needs a box and its "
                                         "`stack NEAR -> FAR` pairs")
     ports = {q.name: q for q in cell.ports}
     opposite = {"n": "s", "s": "n", "e": "w", "w": "e"}
@@ -2095,11 +2034,9 @@ def _stack_module(flat, inst, path, modules, src, cat=None):
                 raise ElabError(src, line, f"{path}: head {hname} needs port {far} like {cname}'s "
                                            f"({ports[far].dir} {edge_text(grow, ports[far].pos, ports[far].cell)}): the head "
                                            "meets the first cell as a cell before it would")
-        if head.size is None:
-            raise ElabError(src, inst.line, f"{path}: head {hname} needs a size")
-    w, h = cell.size
-    hw, hh = head.size if head is not None else (0, 0)
-    at, hat = stack_places(grow, n, (w, h), (hw, hh) if head is not None else None)
+        if head.box is None:
+            raise ElabError(src, inst.line, f"{path}: head {hname} needs a box")
+    at, hat = stack_places(grow, n, cell.box, head.box if head is not None else None)
     insts = [lang.Inst(str(k), cname, dict(cfwd, dnp=True) if k >= built else dict(cfwd),
                        {"at": (*at(k), 0)}, inst.line) for k in range(n)]
     if head is not None:
@@ -2330,18 +2267,18 @@ def _conn_want(flat, bus, keys):
             fr = world.find(inst.path)
         except KeyError:
             continue
-        sx, sy = inst.hints.get("box") or (0, 0)      # a box module's frame corner (5.1)
-        w, h = inst.size if inst.size is not None else (1, 1)
-        b = fr.box(sx, sy, sx + w - 1, sy + h - 1).in_(me).tuple(me)
+        own = inst.box if inst.box is not None else (0, 0, 0, 0)
+        b = fr.box(*own).in_(me).tuple(me)
         if b[3] >= 0:
             continue                            # not beside the bus on its staircases' side
         lo = b[0]
-        if inst.size is not None and port is not None:
+        if inst.box is not None and port is not None:
+            x0, y0, x1, y1 = own
             k = port.pos
-            mx = w // 2 if k is None else k            # scan: the middle cell of a side
-            my = h // 2 if k is None else k            # scan: the middle cell of a side
-            tx, ty = {"n": (mx, 0), "s": (mx, h - 1), "w": (0, my), "e": (w - 1, my)}[port.side]
-            lo = fr.cell(sx + tx, sy + ty).in_(me).xy(me)[0]
+            mx = x0 + ((x1 - x0 + 1) // 2 if k is None else k)   # scan: the middle cell of a side
+            my = y0 + ((y1 - y0 + 1) // 2 if k is None else k)   # scan: the middle cell of a side
+            tx, ty = {"n": (mx, y0), "s": (mx, y1), "w": (x0, my), "e": (x1, my)}[port.side]
+            lo = fr.cell(tx, ty).in_(me).xy(me)[0]
         got.append(int(lo))
     return min(got) if got else None
 
@@ -2400,28 +2337,24 @@ def _beacon_override(text):
 
 def _instance_tree(flat):
     """The instance tree as ``transform.Node``s, each instance placed in its parent's node by
-    its hint as written (``hints["origin"]`` where ``expand.origin_hints`` turned it into a
-    corner hint, else ``hints["at"]``), read as the origin cell and the turn about it
-    (``expand.hint_transform``). An instance with no hint (unplaced, ``@patch``) stands at its
-    parent's origin, as ``expand._origin`` reads it. Needs no fragment and no net, so it can be
-    read before the nets resolve. -> the root (``world``)."""
-    from . import expand, transform
+    its hint (``hints["at"]``): its origin cell and the turn about it. An instance with no hint
+    (unplaced, ``@patch``) stands at its parent's origin, as ``expand._origin`` reads it. Needs no
+    fragment and no net, so it can be read before the nets resolve. -> the root (``world``)."""
+    from . import transform
     hints = {}
     for path, inst in flat.insts.items():
-        h = inst.hints or {}
-        t = expand.hint_transform(h.get("written") or h.get("origin") or h.get("at")
-                                  or (0, 0, 0))
-        hints[path] = (t.x, t.y, t.rot)
+        at = (inst.hints or {}).get("at") or (0, 0, 0)
+        hints[path] = (int(at[0]), int(at[1]), int(at[2] or 0) % 4 if len(at) > 2 else 0)
     return transform.tree(hints)
 
 
 def _machine_box(flat, world, path, size):
     """(x0, y0, x1, y1), first and last cells: the world box of the one machine of instance
-    ``path`` (``size`` its w x h facing north, from its node's cell (0, 0)), through the nodes of
-    ``_instance_tree``. It turns about its origin, and every turned ancestor turns it about its
-    own."""
+    ``path`` (``size`` its w x h facing north, about its origin cell: ``cells.north_box``),
+    through the nodes of ``_instance_tree``. It turns about its origin, and every turned ancestor
+    turns it about its own."""
     me = world.find(path)
-    return me.box(0, 0, size[0] - 1, size[1] - 1).in_(world).tuple(world)
+    return me.box(*cells.north_box(size)).in_(world).tuple(world)
 
 
 def _beacons(flat, cat):
@@ -3528,7 +3461,7 @@ def _level_checks(flat):
             "flat", f"module {name}" if unit else f"the top level of {flat.name}",
             f"{n} nets route at one level (the limit is {LEVEL_NETS}): the router is handed all of "
             "them together in this frame, and its time grows with both. Seal a sub-unit (`module NAME "
-            "size WxH { port ... }`) so each level routes a handful, build it alone, then compose "
+            "box (x0,y0) (x1,y1) { port ... }`) so each level routes a handful, build it alone, then compose "
             "(BUILDING.md \"Hierarchy\")", inst.line if inst is not None else 0))
 
 
@@ -3643,27 +3576,29 @@ def _port_checks(flat, cat=None):
                     flat.checks.append(Check("port", f"port {key}",
                                              f"nothing inside {port.module} takes {item} from it",
                                              port.line))
-        if port.pos is not None and port.size is not None and getattr(port, "shape", None):
+        if port.pos is not None and port.box is not None and getattr(port, "shape", None):
             # 41-hull (H3): on a polygon frame a pin names a column (n/s) or row (e/w) of the
             # side's boundary; one the frame does not reach moves to the nearest boundary tile
             from .frame import Frame
             frame = Frame.from_polygon(port.shape)
-            if frame.boundary_at(port.side, port.pos) is None:
-                near = frame.boundary_near(port.side, port.pos)
+            k = port.pos + (port.box[0] if port.side in "ns" else port.box[1])
+            if frame.boundary_at(port.side, k) is None:
+                near = frame.boundary_near(port.side, k)
                 what = "column" if port.side in "ns" else "row"
                 flat.checks.append(Check(
                     "port-off-frame", f"port {key}",
                     f"{port.at()}: the shape of {port.module} does not reach {what} "
-                    f"{port.pos} on its {port.side} side; the port stands at its nearest boundary "
+                    f"{k} on its {port.side} side; the port stands at its nearest boundary "
                     f"tile, {near[0]},{near[1]}", port.line))
-        elif port.pos is not None and port.size is not None:
-            w, h = port.size
-            along = w if port.side in "ns" else h
-            if not 0 <= port.pos < along:
+        elif port.pos is not None and port.box is not None:
+            x0, y0, x1, y1 = port.box
+            lo, hi = (x0, x1) if port.side in "ns" else (y0, y1)
+            if not 0 <= port.pos <= hi - lo:
                 flat.checks.append(Check(
                     "port", f"port {key}",
-                    f"{port.at()} is off the module's frame: {port.module} is "
-                    f"{w}x{h}, so its {port.side} edge runs 0..{along - 1}", port.line))
+                    f"{port.at()} is off the module's area: {port.module} is box "
+                    f"({x0},{y0}) ({x1},{y1}), so its {port.side} edge runs {lo}..{hi}",
+                    port.line))
     # 2.0.41 (PLAN-GLOBAL phase A): a committed port tile whose port is gone
     for key in sorted(getattr(flat, "port_records", ())):
         if key not in flat.ports:
@@ -3718,9 +3653,9 @@ def _stem_blockers(flat, cat, port, cache):
 
 def _child_tiles(flat, cat, path, cache):
     """({tile: child name}, {tile: port key}) of module instance ``path``'s placed children in
-    its own frame: each child's own frame turned by its hint's rot and moved to its hint
-    (``expand._module_frame``'s arithmetic), and every pinned port tile of the children and
-    their children (a Stack's cells) the same way. ``cache``: per path, across ports."""
+    its own cells: each child's own area where its hint places it (turned about its origin,
+    then moved), and every pinned port tile of the children and their children (a Stack's
+    cells) the same way. ``cache``: per path, across ports."""
     from . import expand
     if path in cache:
         return cache[path]
@@ -3733,12 +3668,10 @@ def _child_tiles(flat, cat, path, cache):
         own = expand._own_frame(flat, child.path, cat, frames)
         if own is None:
             continue
-        hx, hy = int(hint[0]), int(hint[1])
-        rot = int(hint[2]) % 4 if len(hint) > 2 else 0
+        t = expand.hint_transform(hint)
         name = child.path.rsplit("/", 1)[-1]
-        box = expand._turn_box(own, rot, own)
-        for x, y in cells.box_cells(box):
-            tiles[(x + hx, y + hy)] = name
+        for x, y in cells.box_cells(t.box(own)):
+            tiles[(x, y)] = name
         sub = {}
         for key, p in flat.ports.items():
             if p.scope == child.path and p.pos is not None:
@@ -3753,8 +3686,7 @@ def _child_tiles(flat, cat, path, cache):
         if child.module is not None:
             sub.update(_child_tiles(flat, cat, child.path, cache)[1])
         for (qx, qy), key in sub.items():
-            tb = expand._turn_box((qx, qy, qx, qy), rot, own)
-            ports[(tb[0] + hx, tb[1] + hy)] = key
+            ports[t.cell(qx, qy)] = key
     cache[path] = (tiles, ports)
     return cache[path]
 

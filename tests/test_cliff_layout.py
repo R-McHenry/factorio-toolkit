@@ -25,7 +25,7 @@ surface  nauvis
 mode     play
 terrain  map
 catalog  base
-place base = base origin 100,50 rot 0 size 48x26
+place base = base origin 100,50 rot 0 box 0,0 47,25
 """
 SCRIPT = """\
 unread          hand=fast-inserter pole=medium-electric-pole
@@ -40,7 +40,7 @@ report_checks
 write_layout
 """
 GEARS = """\
-module Gears size 24x16 {
+module Gears box (0,0) (23,15) {
   port fe : in iron-plate @(0, 8, w)
   port g  : out iron-gear-wheel @(23, 8, e)
   a = AsmRow<n=1, recipe=iron-gear-wheel> @(9, 4)
@@ -129,11 +129,12 @@ class InstanceGroundTest(unittest.TestCase):
         self.assertEqual(got.placed, ["m"])
 
     def test_turned(self):
-        # a turned hint is the origin (3.0.1): the 16x24 turned frame's corner lands at 12, 2
+        # a turned hint is the origin (3.0.1; held as written since no-size): the 16x24 turned frame's
+        # first cell lands at 12, 2
         g = Game(self, self.t, at="@(27, 2, rot 1)")
         place, name, t, _n = territory.surface_terrain(g.path)
         flat = g.flat()
-        self.assertEqual(tuple(int(v) for v in flat.insts["m"].hints["at"]), (12, 2, 1))
+        self.assertEqual(tuple(int(v) for v in flat.insts["m"].hints["at"]), (27, 2, 1))
         got = layout.instance_ground(flat, CAT, "Gears", t, place, name)
         want = self.local((12, 2), 1)
         self.assertTrue(want)
@@ -155,13 +156,14 @@ net gear: m.g -> box
         place, name, t, _n = territory.surface_terrain(g.path)
         flat = g.flat()
         cx, cy, rot = (int(v) for v in flat.insts["n"].hints["at"])
-        self.assertEqual((cx, cy, rot), (18, 10, 2))
+        self.assertEqual((cx, cy, rot), (41, 25, 2))          # the origin, as written
+        cx, cy = cx - 23, cy - 15                              # its turned frame's first cell
         got = layout.instance_ground(flat, CAT, "Gears", t, place, name)
         self.assertEqual(got.placed, ["m", "n"])
         m, n = self.local((8, 2), 0), self.local((18, 10), 2)
         self.assertTrue(n - m)
         self.assertEqual(set(got.blocked), m | n)
-        self.assertIn("the union of the instances' ground", got.line("Gears", (24, 16)))
+        self.assertIn("the union of the instances' ground", got.line("Gears", (0, 0, 23, 15)))
 
     def test_a_paper_module_file_reads_no_ground(self):
         d = tempfile.mkdtemp(prefix="fkcliff-")
@@ -250,7 +252,7 @@ class ModuleTerritoryTest(unittest.TestCase):
     frames, cliffs included (a Stack's cells are rigid)."""
 
     BASE = GEARS + """\
-module Outer size 60x30 {
+module Outer box (0,0) (59,29) {
   port fe : in iron-plate @(0, 15, w)
   port g  : out iron-gear-wheel @(59, 15, e)
   c = Gears @(12, 6)

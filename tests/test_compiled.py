@@ -21,7 +21,7 @@ from fkcore.elaborate import elaborate_file
 
 CAT = Catalog.load()
 
-WORLD = """module Gears size 16x8 {
+WORLD = """module Gears box (0,0) (15,7) {
   port fe_in : in iron-plate @(0, 1, w)
   port g_out : out iron-gear-wheel @(15, 6, e)
   ga = Assembler<recipe=iron-gear-wheel> @(4, 4)
@@ -44,7 +44,7 @@ class CompiledTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.write("t.fk", WORLD)
         self.write("nauvis.surface", "surface nauvis\nterrain none\n"
-                                     "place t = t origin 0,0 rot 0 size 60x50\n")
+                                     "place t = t origin 0,0 rot 0 box 0,0 59,49\n")
         self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                        "read_surface nauvis\nread_terrain none\nelaborate\n"
                                        "place --keep pinned\nroute --only stale --ug yellow\n"

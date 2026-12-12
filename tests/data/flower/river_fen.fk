@@ -7,7 +7,7 @@
 import RefCol5, HeavyCol6, LightCol10, LubeCol2, SulfurCol2 from "fencells.fk"
 import PlasticCol3, PlasticCol2, PlasticCol1, BatCol6, AcidBlock1, FurnColX3, MixLane from "fencells.fk"
 
-module RiverFen size 200x200 {
+module RiverFen box (0,0) (199,199) {
   port crude1 : in crude-oil @(5, 0, n)
   port crude2 : in crude-oil @(8, 0, n)
   port water  : in water @(2, 0, n)

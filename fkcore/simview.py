@@ -248,8 +248,9 @@ def graph(sim, live=True):
 
 
 # -- the build ----------------------------------------------------------------------------------------
-_MODULE = re.compile(r"^\s*module\s+(\w+)(<[^>]*>)?\s*((?!size\b)(?!shape\b)\w+\s+)?"
-                     r"(?:size\s+(\d+)x(\d+)|shape\s+((?:\(\s*-?\d+\s*,\s*-?\d+\s*\)\s*)+))?")
+_MODULE = re.compile(r"^\s*module\s+(\w+)(<[^>]*>)?\s*((?!box\b)(?!shape\b)\w+\s+)?"
+                     r"(?:box\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)"
+                     r"|shape\s+((?:\(\s*-?\d+\s*,\s*-?\d+\s*\)\s*)+))?")
 
 
 def _catalog(game):
@@ -286,12 +287,14 @@ def module_defs(game):
                 if seen and depth <= 0:
                     break
                 j += 1
-            d = {"file": f, "line": i + 1, "w": int(m.group(4) or 0),
-                 "h": int(m.group(5) or 0), "text": "\n".join(lines[i:j + 1]), "shape": None}
-            if m.group(6):
+            box = tuple(int(m.group(k)) for k in range(4, 8)) if m.group(4) is not None else None
+            d = {"file": f, "line": i + 1, "box": box, "text": "\n".join(lines[i:j + 1]),
+                 "shape": None}
+            if m.group(8):
                 # 41-hull: a `shape` module's box is its polygon's, and its frame is drawn as rows
-                verts = [(int(a), int(b)) for a, b in re.findall(r"\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)", m.group(6))]
-                d["w"], d["h"] = max(v[0] for v in verts), max(v[1] for v in verts)
+                verts = [(int(a), int(b)) for a, b in re.findall(r"\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)", m.group(8))]
+                d["box"] = (min(v[0] for v in verts), min(v[1] for v in verts),
+                            max(v[0] for v in verts), max(v[1] for v in verts))
                 d["shape"] = verts
             out[m.group(1)] = d
     return out
@@ -308,8 +311,9 @@ def build_view(game, surface="nauvis", cat=None):
     defs = module_defs(game)
     es, plots, frames, at = [], [], [], os.path.getmtime(sp)
     for p in fkp.load(sp).plots.values():
-        px, py = p.corner()          # the page takes unturned plots: the corner is the origin
-        plots.append({"name": p.factory, "box": [px, py, px + p.w, py + p.h],
+        bx0, by0, bx1, by1 = p.box()     # the page's box leaves its last column and row out
+        px, py = p.x, p.y                # the page takes unturned plots: entities move by the origin
+        plots.append({"name": p.factory, "box": [bx0, by0, bx1 + 1, by1 + 1],
                       "module": p.params.get("module", p.factory)})
         path = os.path.join(game, f"{p.factory}.fkp")
         if not os.path.exists(path):
@@ -341,11 +345,11 @@ def build_view(game, surface="nauvis", cat=None):
             d = defs.get(i.kind)
             x0, y0 = i.x + px, i.y + py
             rows = None
-            if d and d["w"]:
+            if d and d["box"]:
                 # 41-hull: the declared frame (a box, or the shape's tiles) turned about the
                 # instance's origin as the build turns it; a polygon's rows are drawn filled
                 from .frame import Frame
-                own = Frame.from_size(d["w"], d["h"])
+                own = Frame.from_box(*d["box"])
                 if d.get("shape"):
                     try:
                         own = Frame.from_polygon(d["shape"])

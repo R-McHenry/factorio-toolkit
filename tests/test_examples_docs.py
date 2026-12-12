@@ -14,6 +14,7 @@ import unittest
 from fkcore import lang
 from fkcore import script as scriptmod
 from fkcore.catalog import Catalog
+from tests import plot_box
 
 CAT = Catalog.load()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -56,8 +57,8 @@ STEPS = {"shape": "# -- step 2"}
 #: 43-mines (chapter 3): the examples that build on the terrain fixture `patch.terrain.json` with
 #: its own script `patch.build.fkb` (the template's steps through `place`): their plot on it. They
 #: are judged by the size, place and check lines the chapter quotes, not by a summary line
-TERRAIN = {"ore-patch": "origin 0,0 rot 0 size 60x40",
-           "mixed-patch": "origin 0,40 rot 0 size 60x40"}
+TERRAIN = {"ore-patch": "origin 0,0 rot 0 box 0,0 59,39",
+           "mixed-patch": "origin 0,40 rot 0 box 0,0 59,39"}
 #: the fk wrapper's own commands (agent/fk.py) besides fkcore's subcommands
 WRAPPER = {"build", "look", "wait", "stage", "lab", "alone", "sim", "map", "capture", "catalog",
            "route", "place", "report", "compile", "lua", "stats", "script"}
@@ -93,7 +94,7 @@ def paper_build(name):
             shutil.copytree(p, os.path.join(d, f))
         else:
             shutil.copy(p, d)
-    script, terrain, plot = SCRIPT, "none", f"origin 0,0 rot 0 size {SIZES.get(name, '200x200')}"
+    script, terrain, plot = SCRIPT, "none", f"origin 0,0 rot 0 box {plot_box(SIZES.get(name, '200x200'))}"
     if name in TERRAIN:
         script, terrain, plot = read(EX, "patch.build.fkb"), "patch", TERRAIN[name]
     with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
@@ -106,7 +107,7 @@ def paper_build(name):
         src = os.path.join(d, name + ".fk")
         w, h = SIZES[name].split("x")
         layoutmod.layout_file(src, elaborate_file(src, CAT), CAT, module=LAID_OUT[name], write=True,
-                              plot=None if LAID_OUT[name] else (int(w), int(h)))
+                              plot=None if LAID_OUT[name] else (0, 0, int(w) - 1, int(h) - 1))
     if name in STEPS:
         src = os.path.join(d, name + ".fk")
         with open(src, encoding="utf-8") as fh:
@@ -273,15 +274,15 @@ class TwoRoundsTest(unittest.TestCase):
         with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(SCRIPT)
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("surface nauvis\nterrain none\nplace layout = layout origin 0,0 rot 0 size 34x44\n")
+            fh.write("surface nauvis\nterrain none\nplace layout = layout origin 0,0 rot 0 box 0,0 33,43\n")
         lines1, code = layoutmod.layout_file(path, elaborate_file(path, CAT), CAT, write=True,
-                                             plot=(34, 44))
+                                             plot=(0, 0, 33, 43))
         self.assertEqual(code, 0)
         self.assertIn("estimated belts", "\n".join(lines1))
         code, _ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None, resume=False)
         self.assertEqual(code, 0)
         lines2, code = layoutmod.layout_file(path, elaborate_file(path, CAT), CAT, write=True,
-                                             plot=(34, 44), from_out=os.path.join(d, "out"))
+                                             plot=(0, 0, 33, 43), from_out=os.path.join(d, "out"))
         self.assertEqual(code, 0)
         got = " ".join(self.quoted("\n".join(lines2), ("layout layout:", "per net, real",
                                                        "real belts"), docs, "round 2"))

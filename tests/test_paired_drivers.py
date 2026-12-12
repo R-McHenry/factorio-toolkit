@@ -18,7 +18,7 @@ from tests.test_stacks import flat_of, routed, CAT
 
 # makers of each item on each side, two rows of room each side: half of them on the wrong side
 BOTH_SIDES = """
-module Through size 24x13 {
+module Through box (0,0) (23,12) {
   port p_in  : in  iron-gear-wheel | copper-cable @(0, 6, w)
   port p_out : out iron-gear-wheel | copper-cable @(23, 6, e)
   stack p_in -> p_out
@@ -42,7 +42,7 @@ lanes bg | bc
 
 # the exp10 cell's shape: every maker of both packs in one row on one side of the pack belt
 ONE_SIDE = """
-module Packs size 30x12 {
+module Packs box (0,0) (29,11) {
   port pk_in  : in  automation-science-pack | logistic-science-pack @(29, 0, e)
   port pk_out : out automation-science-pack | logistic-science-pack @(0, 0, w)
   stack pk_out -> pk_in
@@ -103,7 +103,7 @@ class StandInTest(unittest.TestCase):
     def test_a_pass_through_the_cell_drives_gets_no_source(self):
         from fkcore import expand, standin
         flat = flat_of("""
-module PCell size 12x8 {
+module PCell box (0,0) (11,7) {
   port b_in  : in  iron-plate @(0, 6, w)
   port b_out : out iron-plate @(11, 6, e)
   port pk_in : in  automation-science-pack @(11, 1, e)

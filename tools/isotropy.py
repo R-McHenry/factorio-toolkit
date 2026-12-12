@@ -262,7 +262,8 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
         fh.write(SCRIPT)
     px, py, pw, ph = plot
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin {px},{py} rot 0 size {pw}x{ph}\n")
+        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin {px},{py} rot 0 "
+                 f"box 0,0 {pw - 1},{ph - 1}\n")
     b.folder = d
     try:
         code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=cat,
@@ -304,7 +305,7 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
         base_rot[path] = rel
         b.boxes[path] = (u.box(box) if isinstance(box, tuple) else box, rel)
         inst = flat.insts[path]
-        if inst.module is not None and rec is not None and (inst.size is not None
+        if inst.module is not None and rec is not None and (inst.box is not None
                                                              or getattr(inst, "shape", None)):
             for where, read in ((b.frames, expand.claim_shape_of), (b.hulls, expand.frame_shape_of)):
                 try:
@@ -483,7 +484,7 @@ def run_design(src_path, mode="wrap", at=(100, 100), plot=None, rots=(0, 1, 2, 3
 CASES = {
     # a sealed module with a port on every side, fed and drained from outside
     "sealed-4": """
-module Four size 12x10 {
+module Four box (0,0) (11,9) {
   port n_in  : in  iron-plate      @(3, 0, n)
   port w_in  : in  copper-plate    @(0, 5, w)
   port e_out : out iron-gear-wheel @(11, 2, e)
@@ -566,7 +567,7 @@ module IronLine<mines=5, smelts=8> {
 fe_line = IronLine @(60, 60)
 """
 IRON_SEALED = IRON_UNSEALED.replace("module IronLine<mines=5, smelts=8> {",
-                                    "module IronLine<mines=5, smelts=8> size 40x40 {")
+                                    "module IronLine<mines=5, smelts=8> box (0,0) (39,39) {")
 #: 5.1 (ISOTROPY-AUDIT step 3): the same sealed by a box around its turned Stacks, behind the origin
 IRON_BOX = IRON_UNSEALED.replace("module IronLine<mines=5, smelts=8> {",
                                  "module IronLine<mines=5, smelts=8> box (-16,-24) (11,11) {")

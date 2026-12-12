@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NEST = os.path.join(HERE, "nest")
 
 SRC = """
-module Src size 4x4 {
+module Src box (0,0) (3,3) {
   port o0 : out iron-plate @(0, 3, s)
   port o1 : out iron-plate @(1, 3, s)
   port o2 : out iron-plate @(2, 3, s)
@@ -32,7 +32,7 @@ module Src size 4x4 {
 }
 """
 DST = """
-module Dst size 4x4 {
+module Dst box (0,0) (3,3) {
   port i0 : in iron-plate @(0, 0, n)
   port i1 : in iron-plate @(1, 0, n)
   port i2 : in iron-plate @(2, 0, n)
@@ -243,7 +243,7 @@ bundle plates: p0, p1, p2, p3
         # two thick walls leave a gap of three tiles: one belt gets through, four side by side
         # don't, and a ribbon is never split into loose belts
         text = SRC + DST + """
-module Wall size 8x30 {
+module Wall box (0,0) (7,29) {
   c = Chest<provider> @(0, 0)
 }
 src = Src @(2, 2)
@@ -323,10 +323,10 @@ if __name__ == "__main__":
 
 def ends8(n=8):
     """Src8 (n requesters, ports south) and Dst8 (n providers, ports north), n belts apart."""
-    src = [f"module Src8 size {n}x4 {{"] + [f"  port o{k} : out iron-plate @({k}, 3, s)" for k in range(n)] \
+    src = [f"module Src8 box (0,0) ({n - 1},3) {{"] + [f"  port o{k} : out iron-plate @({k}, 3, s)" for k in range(n)] \
         + [f"  c{k} = Chest<requester, item=iron-plate, rate=1/s> @({k}, 0)" for k in range(n)] \
         + [f"  net a{k}: c{k} -> o{k}" for k in range(n)] + ["}"]
-    dst = [f"module Dst8 size {n}x4 {{"] + [f"  port i{k} : in iron-plate @({k}, 0, n)" for k in range(n)] \
+    dst = [f"module Dst8 box (0,0) ({n - 1},3) {{"] + [f"  port i{k} : in iron-plate @({k}, 0, n)" for k in range(n)] \
         + [f"  c{k} = Chest<provider> @({k}, 3)" for k in range(n)] \
         + [f"  net b{k}: i{k} -> c{k}" for k in range(n)] + ["}"]
     nets = [f"net q{k}: src.o{k} -> dst.i{k}" for k in range(n)] \
@@ -339,7 +339,7 @@ Q = tuple(f"q{k}" for k in range(8))
 
 def wall_across(rows, y=12):
     """A module as wide as the box, ``rows`` tall at ``y``: no way round it, only under."""
-    return (f"module Wall size 30x{rows} {{\n  c = Chest<provider> @(0, 0)\n}}\n"
+    return (f"module Wall box (0,0) (29,{rows - 1}) {{\n  c = Chest<provider> @(0, 0)\n}}\n"
             f"wall = Wall @(-6, {y})\n")
 
 

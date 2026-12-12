@@ -10,7 +10,7 @@ import FurnB from "beacon-cells.fk"
 
 # steel plate from iron ore, sealed: 13 iron furnaces feed 15 steel furnaces. One ore belt in on
 # the south edge, steel out on the east edge, and iron plates tapped off the plate belt beside it
-module SteelMod size 30x58 {
+module SteelMod box (0,0) (29,57) {
   port fe_in  : in  iron-ore | iron-ore @(3, 57, s)
   port st_out : out steel-plate         @(29, 10, e)
   port fe_tap : out iron-plate          @(29, 30, e)
@@ -24,7 +24,7 @@ module SteelMod size 30x58 {
 # the bay: one SteelMod, and the switch. The radar is on a universe channel (signal-1): the hub's
 # radar on the same channel sends what the hub holds (green) and what it wants (red). Each
 # decider says "want" while held < wanted; the two output nets run only while their item is wanted
-module SteelBay size 40x66 {
+module SteelBay box (0,0) (39,65) {
   port ore : in  iron-ore | iron-ore       @(0, 4, w)
   port out : out steel-plate | iron-plate  @(39, 40, e)
   c1 = SteelMod @(4, 2)

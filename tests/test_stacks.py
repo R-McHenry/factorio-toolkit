@@ -26,7 +26,7 @@ CAT = Catalog.load()
 DATA = os.path.join(os.path.dirname(__file__), "data", "stacks")
 
 CELL = """
-module Cell size 9x3 {
+module Cell box (0,0) (8,2) {
   port f_in  : in  iron-plate @(1, 2, s)
   port f_out : out iron-plate @(1, 0, n)
   port g_in  : in  iron-gear-wheel @(7, 0, n)
@@ -167,7 +167,7 @@ class MosaicTest(unittest.TestCase):
         f, m = load(os.path.join(DATA, "blue2cell.fk"))
         flat = elaborate(f, m, CAT, "u")
         lay, _ = expand.expand_factory(flat, CAT)
-        self.assertEqual(lay.size, (18, 6))
+        self.assertEqual(lay.box, (0, 0, 17, 5))
         self.assertEqual(len([k for k in flat.machines]), 6)
 
 

@@ -8,7 +8,7 @@ import ProdB from "megacells.fk"
 import PlasPair from "plaspair.fk"
 import RedPair from "redpair.fk"
 
-module PMChain size 84x56 {
+module PMChain box (0,0) (83,55) {
   port cu_in   : in  copper-ore | copper-ore @(3, 55, s) rate=12.8897/s
   port fe_in   : in  iron-ore | iron-ore     @(13, 55, s) rate=7.0553/s
   port gas_in  : in  petroleum-gas           @(53, 55, s) rate=51.2575/s

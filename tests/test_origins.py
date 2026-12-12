@@ -13,7 +13,7 @@ from fkcore.elaborate import elaborate, elaborate_file
 CAT = Catalog.load()
 
 GEARS = """
-module Gears size %dx10 {
+module Gears box (0,0) (%d,9) {
   c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
   a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(18, 5)
@@ -54,7 +54,7 @@ class OriginsTest(unittest.TestCase):
         local = {"ga/c/c0": footprint(1, 1, 1, 1), "ga/a/m0": footprint(9, 2, 3, 3),
                  "ga/b/c0": footprint(18, 5, 1, 1), "ga/acc/m0": footprint(4, 6, 2, 2)}
         for rot in range(4):
-            got = laid(GEARS % 20 + f"ga = Gears @(40, 40, rot {rot})\n")
+            got = laid(GEARS % 19 + f"ga = Gears @(40, 40, rot {rot})\n")
             for key, cells in local.items():
                 # every cell turned about the module's origin cell
                 want = origin([(40 + tx, 40 + ty) for tx, ty in
@@ -65,13 +65,13 @@ class OriginsTest(unittest.TestCase):
 
     def test_a_turned_module_that_grows_keeps_its_pieces(self):
         for rot in range(4):
-            small = laid(GEARS % 20 + f"ga = Gears @(40, 40, rot {rot})\n")
-            big = laid(GEARS % 30 + f"ga = Gears @(40, 40, rot {rot})\n")
+            small = laid(GEARS % 19 + f"ga = Gears @(40, 40, rot {rot})\n")
+            big = laid(GEARS % 29 + f"ga = Gears @(40, 40, rot {rot})\n")
             self.assertEqual(small, big, rot)
 
     def test_nested_turns_compose_about_each_origin(self):
-        text = GEARS % 20 + """
-module Pair size 40x30 {
+        text = GEARS % 19 + """
+module Pair box (0,0) (39,29) {
   g = Gears @(4, 0, rot 1)
 }
 p = Pair @(99, 99, rot 2)

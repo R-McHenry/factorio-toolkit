@@ -13,7 +13,7 @@ from fkcore.elaborate import elaborate
 CAT = Catalog.load()
 
 CELL = """
-module Gears size 20x10 {
+module Gears box (0,0) (19,9) {
   c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
   a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(18, 5)
@@ -30,7 +30,7 @@ gc = Gears @(24, 0)
 
 # gc's chest stands elsewhere: its ground is not the others', so it is laid on its own
 ODD = CELL + """
-module Gears2 size 20x10 {
+module Gears2 box (0,0) (19,9) {
   c = Chest<requester, item=iron-plate, rate=1> @(1, 6)
   a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(18, 5)
@@ -43,7 +43,7 @@ gb = Gears2 @(0, 12)
 
 # a parent sealed module holding two twin cells and a net of its own between them
 NESTED = CELL + """
-module Pair size 50x12 {
+module Pair box (0,0) (49,11) {
   x = Gears @(0, 0)
   y = Gears @(26, 0)
   s = Chest<requester, item=iron-plate, rate=1> @(22, 10)

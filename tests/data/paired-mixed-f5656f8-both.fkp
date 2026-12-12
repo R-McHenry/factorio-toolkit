@@ -1,5 +1,5 @@
 fkp 2 factory t
-size 34x17
+box 0,0 33,16
 inst fc Chest infinity=true item=copper-cable rate=2 origin 2,14 rot 0 sig ac4b6b0f98
 inst fg Chest infinity=true item=iron-gear-wheel rate=2 origin 2,10 rot 0 sig ac4b6b0f98
 inst th/0 Through origin 10,4 rot 0 sig f3ab828db8

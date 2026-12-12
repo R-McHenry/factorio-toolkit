@@ -212,7 +212,7 @@ class RideTest(Judged):
             r = route.route_layout(flat, lay, CAT, skip=[rider])
             js = route.jobs(flat, r.layout, CAT)
             world = unitroute.World(CAT, flat, js, lambda n: 1.0)
-            w, h = r.layout.size
+            w, h = r.layout.box[2] + 1, r.layout.box[3] + 1
             view = unitroute.HostView(world, list(r.layout.entities.values()),
                                       (0, 0, w + 2, h + 2), set(flat.nets))
             hosts = view(rider)

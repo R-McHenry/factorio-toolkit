@@ -25,7 +25,7 @@ net p items copper-plate: a -> b
 #: the same ground, the row's frame now a sealed module's (12x6, a chest inside, nothing free of
 #: it but its frame): the net may not cross
 SEALED = """
-module Wall size 12x6 {
+module Wall box (0,0) (11,5) {
   c = Chest<provider> @(1, 1)
 }
 w = Wall @(2, 0)
@@ -36,7 +36,7 @@ net p items copper-plate: a -> b
 
 #: the row inside a sealed module: the module's own net crosses its template's free tiles too
 INSIDE = """
-module Works size 22x6 {
+module Works box (0,0) (21,5) {
   ore = Chest<requester, item=iron-ore, rate=5/s> @(0, 0)
   row = SmelterRow<n=6, recipe=iron-plate, fuel=coal> @(2, 0)
   a = Chest<requester, item=copper-plate, rate=2/s> @(0, 4)

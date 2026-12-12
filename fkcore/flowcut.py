@@ -96,11 +96,15 @@ class _Ctx:
         self.fast = lanes.inserter_rate(BEST_HAND, cat=cat) or 2.5
         self.long = lanes.inserter_rate(LONG_HAND, cat=cat) or 1.2
         g = self.g
-        size = getattr(lay, "size", None)
+        frame = getattr(lay, "box", None)
         if bounds:                               # the router's box: route._route_layout's
             self.box = tuple(int(v) for v in bounds)
-        elif size:
-            self.box = (0, 0, int(size[0]) + margin, int(size[1]) + margin)
+        elif frame:
+            # the layout's frame, its last column and row left out, grown by the margin east and
+            # south and on the sides it reaches behind the origin (``centres.extent``)
+            x0, y0, x1, y1 = (int(v) for v in frame)
+            self.box = (x0 - (margin if x0 < 0 else 0), y0 - (margin if y0 < 0 else 0),
+                        x1 + 1 + margin, y1 + 1 + margin)
         else:
             ts = [t for k, n in g.nodes.items() if not k.startswith("~") for t in n.tiles]
             if not ts:

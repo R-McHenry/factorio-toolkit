@@ -5,7 +5,7 @@
 # inside this plot from the start, as the world's own furniture: the design declares them, so they
 # are yours to build around, extend or take up. Everything else you add here is your base.
 #
-# Build each factory as a sealed module: `module NAME size WxH { ... }` with `port` lines on its
+# Build each factory as a sealed module: `module NAME box (x0,y0) (x1,y1) { ... }` with `port` lines on its
 # edges. Its own belts stay inside its frame; the belts between factories are nets written here,
 # from one factory's port to the next one's. A change inside one factory never moves another.
 #   docs\LANGUAGE.md "Modules with ports"   the module, its ports, its contract

@@ -1,5 +1,6 @@
 # plant.fk: the kickoff's world-3 nuclear plant (Rory's, captured 2026-10-18) as a Literal of the
 # kickoff's own file, copied into this game codebase (v4-hand/kickoff/plant-w3.json). The box keeps
 # the plant block; the pole chain to the spawn grid in the same file is shared infrastructure,
-# nauvis.fkp's bridge. A standalone factory: its own generation and its own grid.
-reactor = Literal<file="plant-w3.json", box="-34,-39,-18,-24">
+# nauvis.fkp's bridge. A standalone factory: its own generation and its own grid. The file's own
+# origin is far west and north of the plant: @(34, 39) puts the box's first cell on the plot's.
+reactor = Literal<file="plant-w3.json", box="-34,-39,-18,-24"> @(34, 39)

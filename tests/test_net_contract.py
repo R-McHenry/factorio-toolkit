@@ -750,7 +750,7 @@ net top {words}: s -> t
 
 # tests/test_route_units.py's thin sealed module: its belt down its own 1x10 frame, a world net beside
 EDGE = """
-module Edge size 1x10 {
+module Edge box (0,0) (0,9) {
   c = Chest<requester, item=iron-plate, rate=1> @(0, 0)
   b = Chest<provider> @(0, 9)
   net e: c -> b

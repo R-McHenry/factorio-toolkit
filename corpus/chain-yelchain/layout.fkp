@@ -1,5 +1,5 @@
 fkp 2 factory yelchain
-size 28x48
+box 0,0 27,47
 inst yelchain YelChain origin 4,4 rot 0 sig 6f6c78f35f
 inst yelchain/y1/0 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack origin 4,35 rot 0 sig 6f93122b19
 inst yelchain/y1/0/b Beacon origin 4,35 rot 0 sig 0ba690cc2a
