@@ -290,7 +290,9 @@ Rails are not covered.
 - **B8.** Each step is a function. It takes documented data and returns documented data: the
   netlist, the ask table, the placement, the routes, the layout rows.
 - **B9.** The router and the judge can be called for a whole build, for one unit, and for one
-  net.
+  net. A whole build's routes are the calls for each unit in turn, innermost first, each on the
+  layout the call before returned and given the unit records the calls before returned: the
+  same routes, failures, unit keys and hulls.
 - **B10.** Each check is a call. The script chooses which checks run. A script's own findings
   appear in the same report and verdict as the toolkit's.
 - **B11.** Step data can be searched by net, role, kind and area.

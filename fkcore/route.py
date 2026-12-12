@@ -4788,7 +4788,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
                  keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None,
                  costs=None, standing=None, manual=(), net_settings=None, asks=None,
-                 only=None, kept_seeds=None, hands_allow=None) -> Routed:
+                 only=None, kept_seeds=None, hands_allow=None, units=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
     design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
@@ -4846,6 +4846,14 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     other net with no carriers is left as it is (``Routed.left``, a ``left`` line, no
     failure). ``route_unit`` and ``route_net`` are this call with ``only`` set.
 
+    ``units`` (SPEC B9, U2): {sealed unit path: its row of ``Routed.compiled``} for the units
+    whose routes stand in ``lay`` because an earlier call laid them (a script that routes unit
+    by unit hands each call the ``compiled`` of the calls before). A unit routed in this call
+    keys over its children's ``key``, and its nets keep out of each child's ``hull`` (runs in
+    the child's own frame) in place of its claim, as a whole build does once the child has
+    landed. The router cannot tell these routes from a held route by the layout alone, so the
+    caller says; None: every unit not routed here is read as its claim and keyed by nothing.
+
     The settings of the call are one ``routesettings.RouteCtx`` (``route_ctx``), made here and handed
     down to every search; no module global is set, so nothing is put back on return."""
     over = parse_costs(costs)
@@ -4860,7 +4868,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
                   keep=frozenset(keep or ()), stale=dict(stale or {}),
                   regions=tuple(regions or ()), manual=tuple(manual or ()), asks=asks,
-                  only=only, kept_seeds=dict(kept_seeds or {}))
+                  only=only, kept_seeds=dict(kept_seeds or {}), units=dict(units or {}))
     ctx = route_ctx(cat, hand=hand, pinned_hand=pinned_hand, hand_size=hand_size, ug=ug,
                     costs=over, net_settings=net_settings, pipe=pipe, standing=standing,
                     hands_allow=hands_allow)
@@ -5078,6 +5086,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                   skip=(), memo=None, fresh=(), on_net=None, on_reach=None,
                   seeds=None, retry="changed", store=None, keep=frozenset(),
                   stale=None, regions=(), manual=(), asks=None, only=None, kept_seeds=None,
+                  units=None,
                   *, ctx) -> Routed:
     """Route every net of ``flat`` that has no carriers in ``lay`` yet; -> Routed.
 
@@ -5146,6 +5155,13 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # claim. out/frames.json is written afterwards as a record and not read
     hres = hullmod.bind(flat)
     hres.built = {}
+    # SPEC B9: the hulls of the units an earlier call laid (``units``), as this call would have
+    # settled them had it laid them
+    from .frame import Frame as _CellFrame
+    laid_units = dict(units or {})       # (``units`` is the walk's list from here on)
+    for path, row in laid_units.items():
+        if row and row.get("hull") and path in flat.insts:
+            hres.built[path] = _CellFrame.from_runs(tuple(r) for r in row["hull"])
     frames = set()
     owned = {}                                   # instance path -> its frame's tiles
     owned_rect = {}                              # instance path -> its frame (x0, y0, x1, y1)
@@ -5983,6 +5999,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # (review, store and keys: the force's hand sizes and the pinned hand are what a hand is
     # counted at; the defaults are not named)
     twins, compiled, reused, keys_of, cinfo = {}, {}, {}, {}, {}
+    # SPEC B9: the keys of the units an earlier call laid; a unit keyed in this call overwrites
+    keys_of.update({p: row["key"] for p, row in laid_units.items()
+                    if row and row.get("key") and p in sealed})
     pressure = {}                # R2: unit -> the negotiation's history (the units that negotiated)
     fpass = None                 # 3.1.4: the fluid world, built at the first unit with pipes
     fluid_done = []              # the fluid nets laid with their units (not in the pass after)
@@ -6122,6 +6141,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         if own is None or not own:
             return
         hres.built[u] = own
+        if u in cinfo:
+            cinfo[u]["hull"] = [list(r) for r in own.runs()]   # its own frame (``units``)
         shape = frame_shape_of(flat, lay, u, cat)
         old, mine = owned[u], shape.tiles()
         owned[u] = mine
