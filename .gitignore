@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.writer-bak-*
+
+# the earlier implementation, kept beside the project as read-only material
+prototype/
