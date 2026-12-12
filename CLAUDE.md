@@ -2,11 +2,12 @@
 
 fk is a toolkit for designing Factorio factories and building them in a live game. A player, an
 AI or a person, writes source and a build script; the toolkit turns them into layouts, judges
-them, and puts them in the game. `SPEC.md` says what it promises: 229 promises, each with an id.
+them, and puts them in the game. `SPEC.md` says what it promises: 234 promises, each with an id.
 
 This is a new project, and it is yours. Its architecture, its module boundaries, its names and
 its internal forms are your decisions. `SPEC.md` is the design the project answers to. Everything
-else in this folder is material to draw on.
+else in this folder is material to draw on, and the folder stands alone: nothing outside it is
+needed.
 
 ## What is in this folder
 
@@ -39,7 +40,7 @@ Pull from it selectively: a piece that fits the design comes across as it is or 
 reshaped; a piece that carries an older form is written fresh against the spec, or left behind.
 `DIFFERS.md` says which areas carry older forms.
 
-Three things to know when reading it:
+Five things to know when reading it:
 
 - Its docstrings and comments cite documents that are not here (`CORE-V1.md`, `PLAN-*`, release
   numbers, dates). The citations can be ignored; the spec is the only statement of intent.
@@ -50,6 +51,9 @@ Three things to know when reading it:
 - The spec does not cover placement, so the prototype's placers (`fkcore\layout.py`,
   `fkcore\territory.py`, `fkcore\placer.py`, and `place.rs` and `territory.rs` in the kernel)
   have no place in this project.
+- The prototype's steps read terrain on their own (`fkcore\terrain.py` is imported by sixteen
+  modules). In the design the toolkit hands the ground over as data and the build script decides
+  what it means (part 20).
 
 ## Reading old code through Sonnet
 
@@ -78,3 +82,17 @@ The first pass is fast and runs on intuition.
 
 The work continues past the skeleton into the interior without a pause between them. Commits go
 to `main` as the work moves.
+
+## Working here
+
+Keep the work rolling, and report afterwards.
+
+There is no time budget. Time spent building the thing well is never counted; what costs is time
+spent idle, or spent building on a plan with a known gap in it. A part of the design that is not
+built yet is something to build.
+
+When the spec is silent about something the project needs, the call is yours. A line in
+`NOTES.md` saying what was decided, and for which promise, keeps it findable.
+
+Notes for later (a state file, release notes, memory) work best as facts: what happened, what it
+cost, what tends to work.

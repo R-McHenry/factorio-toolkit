@@ -6,7 +6,7 @@ can check it.
 
 It covers geometry, the layout, nets, asks, the judge, the build script, the oracle, pictures,
 the corpus, the planner and its plans, covers (power poles, roboports, beacons), the language,
-working with a game and circuits. It does not cover placement, terrain or shared saves.
+working with a game, circuits and terrain. It does not cover placement or shared saves.
 
 - **D1.** This file is the only normative description of the toolkit's behaviour.
 - **D2.** Every promise has an id. A test that checks a promise names its id.
@@ -290,7 +290,7 @@ Rails are not covered.
 - **B1.** A build script is Python that imports the toolkit. How it is structured and run is
   the player's business.
 - **B2.** A build script reads source files only. It never reads or writes a real game. With
-  no terrain file it designs for open ground.
+  no cells to stay off (Z5) it designs for open ground.
 - **B3.** A build produces one or more layouts, its reports, and a verdict. Applying a layout
   to a real game is a separate command, outside the script.
 - **B4.** A script may write any number of layouts from one routed design, each holding the
@@ -846,3 +846,23 @@ former neighbours to each other.
 - Copper wires of big poles and substations, of another force's poles, and of a pole replaced
   by an upgrade: not measured.
 - A test in the game that drives a signal and reads one.
+
+## 20. Terrain
+
+The toolkit hands the player the ground as data and stops there. What the ground means for a
+factory (where to build, which cells a route must go round, which ore a drill stands on) is
+worked out by the player: in the build script, as ordinary Python over the terrain data, or by
+reading the file directly. This is meant: such decisions are programming a player does well, and
+the toolkit does not hold them.
+
+- **Z1.** A terrain file is data about the ground of a game over a box of cells: the cells
+  that block building (water and other tiles), the resource cells with their amounts, cliffs,
+  trees and rocks, nests, and the cells not yet generated. Every position in it is a cell.
+- **Z2.** A terrain file is generated from a game's map by a call: an area in, a terrain file
+  out. The call changes nothing in the game and generates no chunk.
+- **Z3.** A build script may read a terrain file: one call gives its contents as documented
+  data (B18). The file is plain text a player may also read directly.
+- **Z4.** No step reads a terrain file on its own, and the toolkit draws no conclusion from
+  one. Turning terrain into cells to stay off is the script's own code.
+- **Z5.** The router and the covers take a set of cells to stay off, as an option (B19). They
+  lay nothing on those cells.
