@@ -12,7 +12,7 @@ route           --only stale --retry-failed changed --failed keep --effort norma
 hands           minimize --allow inserter,fast-inserter,bulk-inserter                  # every short hand: the lowest rung, raised where the flow needs more
 tier            minimize --allow yellow   # belt tier per lane: the slowest allowed that carries what the design asks
 cover power     --pole medium-electric-pole
-cover robots
+cover robots logistic
 floorplan                                 # plots + shared infra, compose the surface
 report_checks                             # invariants + warnings, connectivity of every net
 report_bom      --stock none

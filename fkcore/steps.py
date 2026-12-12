@@ -3350,21 +3350,30 @@ def _gates(flat, lay, cat, keep_out):
     return {k for k, e in probe.entities.items() if e.attrs.get("logistic")}
 
 
-def cover_robots(layouts, flats, cat, *, roboport="roboport", storage=None, trim=True,
-                 fresh=False, surface=None, infra=(), previous=None, blocked=None) -> Laid:
-    """Roboports so every logistic chest of a factory is in a logistic area
-    (``robots.apply_robots``).
+def cover_robots(layouts, flats, cat, *, mode=None, roboport="roboport", surface=None, infra=(),
+                 blocked=None) -> Laid:
+    """Roboports for each factory by ``robots.ports`` (SPEC part 16): ``mode`` ``logistic``
+    (every built logistic chest and ``logistic=`` gate in a logistic area) or ``build`` (every
+    built entity in a construction area); no mode is an error naming both (Q5). Laid again
+    each build from the layout alone (Q3): the cover's own roboports (``robots/port<k>``, and
+    the ``r<k>``/``s<k>`` of builds before 5.7) are taken out first, and nothing of the committed
+    layout is read. The player's roboports stand, serve and join; so does the surface's network
+    reaching the factory (``robots.served``). The roboports are joined into one logistic network
+    where free spots allow (Q7).
 
-    ``roboport``: the prototype laid. ``storage``: gone in 3.0; a value is one report line.
-    ``trim``: a roboport only DNP chests need is laid ``dnp=1``. ``fresh``: no committed
-    roboport is kept. ``surface``: the ``surface.SurfaceFile`` (a free surface gets none; its
-    plots say which factories a roboport elsewhere already serves). ``infra``: the entities of
-    the surface's own layout as last written (the kit's roboport). ``previous``, ``blocked``:
-    as for ``cover_power``.
+    ``roboport``: the prototype laid. ``surface``: the ``surface.SurfaceFile`` (a free surface
+    gets none). ``infra``: the entities of the surface's own layout as last written (the kit's
+    roboport). ``blocked``: as for ``cover_power``.
 
-    Findings: the cover's own (``no-robots`` and the like), ``malformed``."""
+    Findings (Q10): ``no-robots`` (a target no roboport reaches; ``logistic-out-of-range`` for a
+    gate), ``robots-split`` (the roboports are more than one network), ``robots-idle`` (a
+    player's roboport that serves no target and joins none that does)."""
     from . import robots
-    previous = previous or {}
+    try:
+        robots.check_mode(mode, "cover robots")
+    except ValueError as exc:
+        raise StepError(str(exc)) from None
+    area = "logistic" if mode == "logistic" else "construction"
     blocked = {} if blocked is None else blocked
     if surface is not None and surface.free:
         return Laid(dict(layouts), [
@@ -3373,37 +3382,56 @@ def cover_robots(layouts, flats, cat, *, roboport="roboport", storage=None, trim
             "floorplan's logistic-out-of-range lines name the gates outside every one)"], [])
     places = surface.places if surface is not None else {}
     out, lines, checks = dict(layouts), [], []
-    if storage not in (None, "none", "off"):
-        lines.append("cover robots: --storage is no option (no chest goes beside a roboport); ignored")
     for factory, lay in list(layouts.items()):
+        mine = [k for k, e in lay.entities.items()
+                if e.owner == "robots" and _OWN_POLE.fullmatch(k[len("robots") + 1:])]
+        lay = lay.with_([], without=mine)
         near = robots.served(places, infra, out, factory, cat)
-        keep_out = blocked.get(factory, frozenset())        # no roboport or chest on water
-        pinned = [] if fresh else _own(previous.get(factory), "robots", "r", lay)
-        new, rep = robots.apply_robots(lay, cat, keep_out=keep_out, roboport=roboport,
-                                       served=near, storage=None, pinned=pinned,
-                                       trim=_trim(trim, "cover robots"),
-                                       gates=_gates(flats.get(factory), lay, cat, keep_out))
+        keep_out = blocked.get(factory, frozenset())        # no roboport on water
+        ents = lay.entities
+        live = [e for e in ents.values() if not e.attrs.get("dnp")]
+        if mode == "logistic":
+            gates = _gates(flats.get(factory), lay, cat, keep_out)
+            targets = [e.key for e in live if not robots._is_port(cat, e.name) and (
+                e.name in robots.LOGISTIC_CHESTS
+                or (bool(e.attrs.get("logistic")) if gates is None else e.key in gates))]
+        else:
+            gates = set()
+            targets = [e.key for e in live]
+        keep = [e.key for e in live if robots._is_port(cat, e.name)]
+        got = robots.ports(lay, cat, mode=mode, kinds=(roboport,), targets=targets, keep=keep,
+                           network=near, keep_out=keep_out)
+        new = lay.with_(got.new)
+        if got.new:
+            new.covers["robots"] = fkp.Cover("robots", "robots", {"roboport": roboport,
+                                                                  "mode": mode})
+        else:
+            new.covers.pop("robots", None)
         out[factory] = new
-        lines.append(f"{factory}: {rep.summary()}")
-        if pinned:
-            # 5.5.3 (exp11): a committed roboport stays while it reaches any chest, so one left
-            # from a module since taken out can make the cover need more roboports than laying
-            # them fresh does (6 against the kit's 5, a chest group left dark). Said, not changed
-            def built(l):
-                return sum(1 for e in l.entities.values() if robots._is_own(e, "robots")
-                           and cat.kind(e.name) == "roboport" and not e.attrs.get("dnp"))
-            alt, _r = robots.apply_robots(lay, cat, keep_out=keep_out, roboport=roboport,
-                                          served=near, storage=None, pinned=[],
-                                          trim=_trim(trim, "cover robots"),
-                                          gates=_gates(flats.get(factory), lay, cat, keep_out))
-            have, fresh_n = built(new), built(alt)
-            if fresh_n < have:
-                msg = (f"{have} roboports with the committed ones kept where they stand, {fresh_n} "
-                       "laid fresh: fk build --with 'cover robots --fresh' lays them anew (a "
-                       "committed one stays while it reaches any chest)")
-                lines.append(f"{factory}: cover robots: {msg}")
-                checks.append(Check("more-roboports", factory, msg))
-        checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in rep.checks]
+        n = got.counts
+        lines.append(f"{factory}: cover robots {mode}: {len(got.new)} roboports laid, "
+                     f"{len(keep)} of the design's stand; {n['covered']}/{n['targets']} targets "
+                     f"in a {area} area" + (f" ({len(near)} of the surface network's roboports "
+                                           "reach the frame)" if near else "")
+                     + (f"; {n['networks']} networks, not one" if got.split else ""))
+        gate_keys = set(gates or ())
+        for key, why in got.uncovered:
+            if key in gate_keys or (gates is None and ents[key].attrs.get("logistic")):
+                checks.append(Check(robots.OUT_OF_RANGE, f"{factory} {key}",
+                                    f"{robots.LOUD}: its logistic condition reads no network, so "
+                                    f"it never fires; {why}"))
+            else:
+                checks.append(Check("no-robots", f"{factory} {key}", why))
+        if got.split:
+            parts = "; ".join(", ".join(p[:4]) + (" ..." if len(p) > 4 else "")
+                              for p in got.split)
+            checks.append(Check("robots-split", factory,
+                                f"the roboports are {len(got.split)} logistic networks (no free "
+                                f"spot joins them): {parts}"))
+        for key in got.idle:
+            checks.append(Check("robots-idle", f"{factory} {key}",
+                                f"reaches no target with its {area} area and joins none that "
+                                "does"))
         checks += _invariant_checks(factory, fkp.invariants(new, cat))
     return Laid(out, lines, checks)
 

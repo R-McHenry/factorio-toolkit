@@ -128,7 +128,7 @@ log, as the steps land (the right-hand part of each line is cut to the width her
 [10/17] hands           minimize --allow inserter,fast-inserter,bulk-inserter gears: hand minimize (allowed: inserter, fast-inserter, bulk-inserter)
 [11/17] tier            minimize --allow yellow      gears: tier minimize (allowed: yellow): 20 belts, undergrounds and spl
 [12/17] judge                                        gears: verdict: complete (2 nets: every net connected, nothing leaking
-[13/17] cover robots                                 gears: cover robots robots: 1 roboports; 2/2 logistic chests inside a
+[13/17] cover robots    logistic                     gears: cover robots logistic: 1 roboports laid, 0 of the design's st
 [14/17] cover power     --pole any                   gears: cover power power pole=medium-electric-pole: 3 poles (0 bridgin
 [16/17] report_checks                                gears: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 34 entities,
 ```

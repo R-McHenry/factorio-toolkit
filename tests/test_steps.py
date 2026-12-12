@@ -30,7 +30,7 @@ place
 route           --hand inserter --store none
 hands           minimize --allow inserter,fast-inserter,bulk-inserter --hand 1 --bulk-hand 1
 tier            minimize --allow yellow
-cover robots
+cover robots logistic
 cover power     --pole medium-electric-pole
 floorplan
 report_checks
@@ -81,7 +81,7 @@ def by_steps(d, write=True):
                                       allow=["inserter", "fast-inserter", "bulk-inserter"],
                                       route_hand="inserter")
     got["tier"] = laid = steps.tier(laid.layouts, flats, CAT, allow=["yellow"])
-    got["cover_robots"] = laid = steps.cover_robots(laid.layouts, flats, CAT, surface=sf)
+    got["cover_robots"] = laid = steps.cover_robots(laid.layouts, flats, CAT, mode="logistic", surface=sf)
     got["cover_power"] = laid = steps.cover_power(laid.layouts, flats, CAT, surface=sf)
     got["floorplan"] = plan = steps.floorplan(sf, laid.layouts, flats, CAT)
     got["checks"] = steps.checks(plan.layouts, flats, CAT, composed=plan.composed, surface=sf)
@@ -283,7 +283,7 @@ class FindingsAreData(unittest.TestCase):
         with self.assertRaises(steps.StepError):
             steps.cover_power(lays, net.flats, CAT, pole="iron-chest")
         with self.assertRaises(steps.StepError):
-            steps.cover_robots(lays, net.flats, CAT, trim="sometimes")
+            steps.cover_robots(lays, net.flats, CAT, mode="sometimes")
         self.assertIs(fkbmod.FkbError, steps.StepError)
 
     def test_a_burner_with_several_fuels_names_its_fuel(self):

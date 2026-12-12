@@ -108,7 +108,7 @@ def build(b):
             ug="yellow")
     climb(b)
     b.report_rates()
-    b.cover_robots()
+    b.cover_robots("logistic")
     b.cover_power(pole="any")
     b.floorplan()
     b.checks()

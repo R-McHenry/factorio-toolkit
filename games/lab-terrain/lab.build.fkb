@@ -10,7 +10,7 @@ report_rates                              # nominal rate model, asserts, surface
 place                                     # @(x, y) hints; @patch rows onto their ore
 route           --only stale --effort normal --ug yellow   # round water and cliffs (blocked tiles)
 cover power     --pole medium-electric-pole    # no pole on water or a cliff
-cover robots
+cover robots logistic
 floorplan                                 # compose; ON_TERRAIN, OFF_ORE, drills on ore
 report_checks                             # invariants + warnings, connectivity of every net
 report_bom      --stock none

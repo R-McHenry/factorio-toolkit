@@ -6,15 +6,19 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.6.1** (tag `v5.6.1`, 12-12; `docs\RELEASE-5.6.1.md`; `v5.6.0` holds
+- **The last release is 5.7.0** (tag `v5.7.0`, 12-12; `docs\RELEASE-5.7.0.md`): SPEC part 16
+  (covers) is new and its robot half is built: `cover robots logistic|build` (the mode is
+  required), laid from the layout alone (no pin), joined into one logistic network (squares
+  that touch), `robots-split` and `robots-idle`. Not yet built from part 16: a cover returned
+  as its own layout for the script to paste (Q1, Q2), the poles (`cover power` still pins the
+  committed poles), `cover beacons`, and the cover checks on a layout as it stands (Q11).
+- **5.6.1** (tag `v5.6.1`, 12-12; `docs\RELEASE-5.6.1.md`; `v5.6.0` holds
   only a test file's removal): the planner
   starts at full speed; in a planned run every `fk` game command runs on the planner; an upgrade
   never edits a run's own files; a stopped build leaves no verdict file; one `--file` rule;
   game command output keeps its lines.
 - **5.5.1 to 5.5.4** (12-12): exp11's friction, answered in its `FRICTION.md`. Several were
-  messages around causes; 5.6.1 replaced those. Still open from them: `cover robots` lays the
-  cover twice to warn when the committed roboports cost more than fresh ones (the pin rule is
-  Rory's to change); `fk inspect`'s `far_hint` hard-codes the template's +1000 world offset
+  messages around causes; 5.6.1 replaced those. Still open from them: `fk inspect`'s `far_hint` hard-codes the template's +1000 world offset
   (it goes when the world origin moves to map 0,0); `fk cut` serves the stages-of-one-design
   pattern the docs still teach. exp11 stays on 5.5.4 (`C:\fk-exp\exp11`).
 - **5.5.0** (tag `v5.5.0`, 12-12; `docs\RELEASE-5.5.0.md`) is the release below.

@@ -517,8 +517,14 @@ tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are thei
   never lays one). The router fails a net it can only lay that way, with the reason
   (`the lanes can't be kept: ...`, `its route would put items on another net's lane: ...`). The judge stops nothing: `stop_on design-bound`, `stop_on unresolved` and the rest
   hold the paste on that class if you want them to.
-- `cover robots` lays roboports where the design's logistic chests and its `logistic=` hands
-  need them (none on a free surface, where a `Roboport` goes in the design; it places no storage chest, so put one in your hub); `cover power --pole any` the
+- `cover robots logistic` lays roboports so every logistic chest and `logistic=` hand is in a
+  logistic area; `cover robots build` so every entity is in a construction area. The mode is
+  required. The roboports are joined into one logistic network: two join when their logistic
+  areas (squares) touch or overlap, and the step lays roboports between the parts where free
+  spots allow (`robots-split` names what stays apart). The design's own `Roboport`s and the
+  surface's network stand, serve and join; one that serves nothing is `robots-idle`. None on a
+  free surface, where a `Roboport` goes in the design; no storage chest, so put one in your hub.
+  `cover power --pole any` the
   poles, medium where the network can build them, else small (`floorplan --bridge-power any` the
   same for the bridge to the plant's grid). The choice comes from `out\avail.json`, written by
   `report_bom --stock live`; with none, from the script's `unread` line, else the build stops
@@ -530,24 +536,21 @@ tweak it. It reads no game and pastes nothing: `fk diff` and `fk apply` are thei
   pole are both 1x1, so one fits wherever the other does: the order matters between a 2x2 pole
   and a 1x1 one, from a small pole's reach to a medium's, or where a medium's wider supply would
   reach another power domain.
-- The committed poles and roboports are the grid: a build keeps each one where it stands while
-  its tiles are free, inside sealed modules too, and under its key. `cover power` adds a pole
-  only for a machine no standing pole powers (one maker more in a committed mall: one pole
-  more, none moved) and `cover robots` a roboport only for a chest none reaches. `--fresh` lays
-  them all anew.
+- `cover robots` keeps nothing of an earlier build: it lays the roboports from this build's
+  layout alone, the same ones for the same layout. A roboport that should stay is one the design
+  places. The committed poles are still the grid for `cover power`: a build keeps each one where
+  it stands while its tiles are free, and adds a pole only for a machine no standing pole powers;
+  `--fresh` lays them all anew.
 - **Stages from one design.** Build the full design first and keep its `.fkp` as the last step
   file. For each earlier stage add a `dnp a, b, ...` line for the parts that come later, build
   again and keep that `.fkp` as the stage's step file. Every step file then has the same rows
   at the same places under the same keys: the stage's poles and roboports are the full
   design's, and no pole is laid for the stage alone, so a later step's paste under the same
   name orders nothing of an earlier one out. What differs is `dnp=1`. With `--trim on` (the
-  default) a pole that powers nothing built and joins nothing built is `dnp=1`, and so is a
-  roboport that only DNP chests need (`cover robots`: `1 only for DNP chests, laid out, not
-  built`), with the poles only it needs; a DNP pole the built part needs for power or to stay
-  one network is built. `cover power --trim off` and `cover robots --trim off` build every
-  pole and roboport in every stage: the whole grid from the first paste, at the cost of its
-  poles then. The same holds built the other way round (a stage first, then fewer `dnp`
-  lines): poles and roboports stay and only lose `dnp=1`. `hands minimize` is not part of
+  default) a pole that powers nothing built and joins nothing built is `dnp=1`; a DNP pole the
+  built part needs for power or to stay one network is built. `cover power --trim off` builds
+  every pole in every stage. Roboports are not staged this way: `cover robots` covers what is
+  built, so each stage gets the roboports its own built part needs. `hands minimize` is not part of
   this: built stage-first it can pick a slower inserter for a stage's smaller flow, which the
   next step's paste then replaces.
 - A design can plan its own power: `Pole` instances in the `.fk` (in a module or at the top
@@ -587,7 +590,7 @@ In a `.py` build the poles and roboports can be calls of your own instead of the
 and `cover power` steps. A tool returns what it would add and changes nothing: you see the
 bill, decide, and put the layout back yourself. It reads no game, stock or `avail.json`, keeps
 every standing pole and roboport where it is and in its kind, and marks nothing `dnp`. The `.fkb`
-template still runs the two steps; the tools are the way for a `.py` build.
+template runs the two steps; the tools are the way for a `.py` build.
 
 ```
 from fkcore import power, robots, stock
@@ -596,8 +599,9 @@ power.poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None
   .poles        new poles, keys power/pole<k>      .unpowered  [(key, reason)]
   .networks     wire networks, roots included      .bill       {pole item: count}
 power.check(layout, cat, roots=())     # .unpowered, .networks, .splits; lays nothing
-robots.ports(layout, cat, *, kinds=("roboport",), chests=None, keep=None, network=None)
-  .ports  .uncovered  .bill
+robots.ports(layout, cat, *, mode, kinds=("roboport",), targets=None, keep=None, network=None)
+  # mode "logistic" or "build"; joined into one network (connect=False: not)
+  .ports  .uncovered  .bill  .split [[keys]] parts apart  .idle  kept ones serving nothing
 robots.reach(layout, cat, roboports)   # the entities no construction area reaches
 stock.bill(layout, cat)                # {item: n} of the built rows
 stock.read(game_folder)                # the last saved stock (out\stock.json), or None

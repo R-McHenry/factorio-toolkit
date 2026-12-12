@@ -29,6 +29,7 @@
    "o"
   ],
   "cover_robots": [
+   "words",
    "o"
   ],
   "diff": [
@@ -487,13 +488,10 @@
    "layouts",
    "flats",
    "cat",
+   "mode",
    "roboport",
-   "storage",
-   "trim",
-   "fresh",
    "surface",
    "infra",
-   "previous",
    "blocked"
   ],
   "elaborate": [

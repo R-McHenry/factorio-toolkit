@@ -19,7 +19,7 @@ route           --only stale --retry-failed changed --failed keep --effort norma
 hands           minimize --allow inserter,fast-inserter,bulk-inserter   # every short hand: that lowest rung, raised only where the routed flow needs more, to the kinds --allow names (out/hands.txt; "hands maximize" takes the top one everywhere)
 tier            minimize --allow yellow   # belt tier per lane: --allow yellow,red for red where yellow is too thin; --red N caps it
 judge                                     # the routes against the ask table; the last line of out/judge.txt is the verdict
-cover robots                              # roboports over the logistic chests (before power)
+cover robots logistic                     # roboports over the logistic chests (before power)
 cover power     --pole any                # medium poles where the network can build them, else small: the coverage step picks (no ghost the network cannot build)
 floorplan                                 # the plot composed: one surface, one owner of every tile
 report_checks                             # invariants + warnings, connectivity of every net

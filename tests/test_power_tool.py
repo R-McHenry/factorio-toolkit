@@ -98,11 +98,11 @@ class Ports(unittest.TestCase):
         lay = two_machines()
         lay = lay.with_([lay.entity("c/r", "requester-chest", 5, 9)])
         lay.covers["c"] = fkp.Cover("c", "robots", {})
-        got = robots.ports(lay, CAT)
+        got = robots.ports(lay, CAT, mode="logistic")
         self.assertEqual(got.uncovered, [])
         self.assertEqual(got.bill, {"roboport": 1})
         self.assertEqual([p.key for p in got.ports], ["robots/port0"])
-        self.assertEqual(robots.ports(lay.with_(got), CAT).ports, [])   # it reaches the chest
+        self.assertEqual(robots.ports(lay.with_(got), CAT, mode="logistic").ports, [])   # it reaches the chest
         # nothing out of its construction area in a 30x12 frame; without it, everything is
         self.assertEqual(robots.reach(lay.with_(got), CAT), [])
         self.assertEqual(len(robots.reach(lay, CAT)), len(lay.entities))
@@ -110,7 +110,7 @@ class Ports(unittest.TestCase):
     def test_a_chest_no_spot_reaches(self):
         lay = fkp.Layout("factory", "c", size=(2, 2))
         lay.put("c/r", "requester-chest", 0, 0)
-        got = robots.ports(lay, CAT)
+        got = robots.ports(lay, CAT, mode="logistic")
         self.assertEqual([k for k, _w in got.uncovered], ["c/r"])
 
 

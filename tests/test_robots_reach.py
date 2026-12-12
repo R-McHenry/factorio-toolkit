@@ -29,14 +29,16 @@ def ports(lay):
 class CoverIsPureTest(unittest.TestCase):
     def test_the_roboport_goes_by_the_chest_whatever_stands(self):
         # 3.1: nothing of the world comes in; the design says, and a rerun says the same
-        out, rep = robots.apply_robots(fkp.loads(WIDE), CAT)
+        lay = fkp.loads(WIDE)
+        got = robots.ports(lay, CAT, mode="logistic")
+        out = lay.with_(got)
         self.assertEqual(len(ports(out)), 1)
         self.assertGreater(ports(out)[0][0], 200)             # by the chest, wherever it is
-        self.assertEqual((rep.covered, rep.checks), (1, []))
-        again, _ = robots.apply_robots(fkp.loads(WIDE), CAT)
-        self.assertEqual(fkp.dumps(again), fkp.dumps(out))
-        for fn in (robots.cover_robots, robots.apply_robots):
-            self.assertNotIn("reach", inspect.signature(fn).parameters)
+        self.assertEqual((got.counts["covered"], got.missed), (1, []))
+        again = fkp.loads(WIDE)
+        self.assertEqual(fkp.dumps(again.with_(robots.ports(again, CAT, mode="logistic"))),
+                         fkp.dumps(out))
+        self.assertNotIn("reach", inspect.signature(robots.ports).parameters)
         self.assertFalse(hasattr(robots, "in_frame"))
 
 

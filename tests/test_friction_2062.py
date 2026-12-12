@@ -166,12 +166,13 @@ class FrictionTest(unittest.TestCase):
             self.assertEqual(seen[-1][:2], want)
 
     def test_with_adds_options_for_one_build(self):
-        lines = fkbmod.parse("route --only stale\ncover robots\n")
-        got = fkbmod.with_options(lines, ["cover robots --fresh", "route --effort high"])
+        lines = fkbmod.parse("route --only stale\ncover robots logistic\n")
+        got = fkbmod.with_options(lines, ["cover robots --roboport roboport",
+                                          "route --effort high"])
         self.assertEqual(got[0].args, ["--only", "stale", "--effort", "high"])
         self.assertEqual(got[1].cmd, "cover_robots")
-        self.assertEqual(got[1].args, ["--fresh"])
-        self.assertEqual(lines[1].args, [])
+        self.assertEqual(got[1].args, ["logistic", "--roboport", "roboport"])
+        self.assertEqual(lines[1].args, ["logistic"])
         with self.assertRaises(fkbmod.FkbError):
             fkbmod.with_options(lines, ["nonsense --x"])
         with self.assertRaises(fkbmod.FkbError):

@@ -354,7 +354,12 @@ The build's route step is four calls, and the design files are an input read bes
 
 As `hands`, for belt tiers. Raises `StepError` for a mode or tier that is none (`check_tier`).
 
-### cover_robots(layouts, flats, cat, *, roboport, storage, trim, fresh, surface, infra, previous, blocked) -> Laid
+### cover_robots(layouts, flats, cat, *, mode, roboport, surface, infra, blocked) -> Laid
+
+- `mode`: `logistic` or `build` (SPEC Q5); `StepError` for neither, naming both.
+- Laid from the layout alone (Q3): the cover's own `robots/port<k>` (and older `r<k>`/`s<k>`)
+  are taken out first and laid again; nothing of the committed layout is read.
+- Checks: `no-robots`, `logistic-out-of-range`, `robots-split`, `robots-idle` (Q10).
 
 ### cover_power(layouts, flats, cat, *, pole, robust, seed, area, trim, fresh, flat, check, surface, ground, previous, blocked) -> Laid
 

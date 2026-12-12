@@ -1112,21 +1112,24 @@ class Build:
         return got.lines + olines, got.checks + ochecks
 
     def _do_cover_robots(self, args):
-        """Roboports so every logistic chest of a factory is in a logistic area (``fkcore.robots``);
-        before ``cover power`` in the script, so the poles power them. A chest the surface's network
-        already reaches (the kit's roboport and every roboport joined to it) needs none. The
-        committed roboports stay where they still fit and reach a chest; ``--fresh`` places them
-        all anew. No storage chest is laid beside a roboport: ``--storage`` is ignored with one
-        line. The roboports that stand in the world never decide where new ones go; the design
-        says, and ``fk robots`` reports what stands against it. Roboports are laid for DNP chests
-        too, where the full design has them; ``--trim on`` (the default)
-        leaves one that only DNP chests need ``dnp=1``, ``--trim off`` builds them all."""
-        o = fkb.opts(args, roboport="roboport", storage=None)
+        """Roboports for each factory (``steps.cover_robots``, SPEC part 16): ``cover robots
+        logistic`` (every logistic chest and logistic= gate in a logistic area) or ``cover robots
+        build`` (every entity in a construction area); the mode is required. ``--roboport KIND``.
+        The roboports are laid again from this build's layout, joined into one network; the
+        design's own roboports and the surface's network serve and join. Before ``cover power``
+        in the script, so the poles power them."""
+        o = fkb.opts(args, roboport="roboport", mode=None)
+        for gone in ("fresh", "storage", "trim"):
+            if gone in o:
+                raise StepError(f"cover robots --{gone} is gone (5.7, SPEC part 16): the cover "
+                                "is laid from this build's layout alone, with no storage chests "
+                                "and nothing marked dnp; a roboport the design keeps is one it "
+                                "places")
+        mode = (o.get("_") or [o.get("mode")])[0]
         free = self.surface is not None and self.surface.free
         got = self.last = stepsmod.cover_robots(
-            self.layouts, self.flats, self.cat, roboport=o["roboport"], storage=o["storage"],
-            trim=o.get("trim", True), fresh=o.get("fresh") is True, surface=self.surface,
-            infra=() if free else _infra(self), previous=self.previous, blocked=_Blocked(self))
+            self.layouts, self.flats, self.cat, mode=mode, roboport=o["roboport"],
+            surface=self.surface, infra=() if free else _infra(self), blocked=_Blocked(self))
         self.layouts.update(got.layouts)
         olines, ochecks = _over_stock(self, "cover robots", "robots", _why_ports)
         return got.lines + olines, got.checks + ochecks
@@ -1323,9 +1326,9 @@ class Build:
         """``steps.tier``: the belt tiers chosen. -> Laid"""
         return self.step("tier", mode, **o)
 
-    def cover_robots(self, **o):
-        """``steps.cover_robots``: roboports over the logistic chests. -> Laid"""
-        return self.step("cover_robots", **o)
+    def cover_robots(self, *words, **o):
+        """``steps.cover_robots``: ``b.cover_robots("logistic")`` or ``("build")``. -> Laid"""
+        return self.step("cover_robots", *words, **o)
 
     def cover_power(self, **o):
         """``steps.cover_power``: poles over what needs power. -> Laid"""
@@ -1708,9 +1711,9 @@ def _why_ports(b, factory, lay, o):
     near = robots.served(b.surface.places if b.surface is not None else {},
                          _infra(b) if b.surface is not None and not b.surface.free else (),
                          b.layouts, factory, cat)
-    # ``robots.served``: (x, y, radius), a roboport's middle in the factory's frame (a
+    # ``robots.served``: (x, y, radius, construction radius), a roboport's middle in the factory's frame (a
     # roboport's sides are even, so its middle is a corner of cells: whole numbers)
-    sq += [(None, 2 * x, 2 * y, 2 * rr) for x, y, rr in near]
+    sq += [(None, 2 * x, 2 * y, 2 * rr) for x, y, rr, _cr in near]
     # the gates the step covered: the circuits are laid after it, so the source says (as there)
     gates = stepsmod._gates(b.flats.get(factory), lay, cat,
                             _Blocked(b).get(factory, frozenset()))

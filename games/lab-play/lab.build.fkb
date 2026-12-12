@@ -9,7 +9,7 @@ size                                      # n=auto rows: the fewest machines for
 report_rates                              # nominal rate model, asserts, surface targets
 place                                     # fragments by their @(x, y) hints; Literals stay
 route           --only stale --effort normal --ug yellow
-cover robots                              # roboports over the logistic chests (before power)
+cover robots logistic                     # roboports over the logistic chests (before power)
 cover power     --pole medium-electric-pole
 floorplan       --bridge-power            # plots + shared infra (a pole bridge), compose
 report_checks                             # invariants + warnings, connectivity of every net
