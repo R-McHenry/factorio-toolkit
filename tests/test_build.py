@@ -175,42 +175,13 @@ class BuildTest(unittest.TestCase):
         self.assertIn("12 nets: 12 connected, 0 open, 0 unrouted; 0 SPILL",
                       self.read("out/report_checks.txt"))
 
-    def test_a_moved_row_keeps_the_poles_that_stand(self):
-        # 1.7 (Rory, 2026-10-21: pin and patch): a rebuild keeps the committed poles where they
-        # still fit, so the grid that stands is not re-laid; cover power --fresh lays it anew
-        def poles():
-            lay = fkp.load(os.path.join(self.dir, "main.fkp"))
-            return {(e.key, *lay.xy(e)) for e in lay.entities.values() if e.owner == "power"}
-
-        self.build()
-        first = poles()
-        src = self.read("main.fk").replace("@(16, 45)", "@(16, 47)")       # labs, 2 down
-        with open(os.path.join(self.dir, "main.fk"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(src)
-        code, ctx = self.build()
-        self.assertEqual(code, 0, ctx.log)
-        # the counts are the layout's, which moves with the router (40 poles and 36 kept under
-        # 3.0's routes, 41 and 38 under 5.0's), so what is held is the property: the report's
-        # counts are the grid's, at least nine in ten of the first build's poles stand where
-        # they stood, and every electric entity is covered
-        kept = poles()
-        said = re.search(r"(\d+) poles \((\d+) kept where they stand, 0 bridging, 0 existing\); "
-                         r"(\d+)/(\d+) electric", self.read("out/cover_power.txt"))
-        self.assertIsNotNone(said, self.read("out/cover_power.txt"))
-        n, stand, covered, electric = map(int, said.groups())
-        self.assertEqual((n, stand), (len(kept), len(first & kept)))
-        self.assertEqual(covered, electric)
-        self.assertGreaterEqual(stand * 10, len(first) * 9)
-        self.assertLess(stand, len(first))                    # the labs' poles moved with them
+    def test_cover_power_fresh_is_gone(self):
         script = self.read("nauvis.build.fkb").replace("cover power", "cover power --fresh")
         with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(script)
-        code, ctx = self.build()
-        self.assertEqual(code, 0, ctx.log)
-        self.assertNotIn("kept where they stand", self.read("out/cover_power.txt"))
-        # 3.0: the fresh grid shares 36 poles with the first build's (also laid fresh), so
-        # compare it with the kept grid instead
-        self.assertNotEqual(poles(), kept)
+        with self.assertRaises(steps.StepError) as e:
+            self.build()
+        self.assertIn("cover power --fresh is gone", str(e.exception))
 
     def test_a_step_run_twice_reports_its_checks_once(self):
         # 1.4.1 (lead review): the second report_rates repeated the ASSERT and TARGET lines

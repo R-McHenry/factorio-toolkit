@@ -475,12 +475,10 @@
    "seed",
    "area",
    "trim",
-   "fresh",
    "flat",
    "check",
    "surface",
    "ground",
-   "previous",
    "blocked"
   ],
   "cover_robots": [

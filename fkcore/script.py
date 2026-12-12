@@ -1069,11 +1069,10 @@ class Build:
         return got.lines + [_research(self, o)[0]], got.checks
 
     def _do_cover_power(self, args):
-        """Poles for every electric entity (``fkcore.cover``): the committed poles stay where they
-        still fit and new ones go only where coverage is missing; ``--fresh`` lays every pole anew.
-        The world never feeds the step: what a diff found built does not reach here; a pinned pole
-        of another kind than ``--pole`` is laid again in the new kind, and what stands is the
-        diff's difference.
+        """Poles for every electric entity (``fkcore.cover``, SPEC part 16): laid from this build's
+        layout alone every build, the same poles for the same layout; nothing of the committed
+        layout is kept. The design's own poles stand, power and join. The world never feeds the
+        step: what a diff found built does not reach here.
 
         ``--pole`` is a comma list of the kinds allowed, first
         preferred (``any``: the avail pick, then the other buildable kinds), mixed where the first
@@ -1088,20 +1087,22 @@ class Build:
         are connected by distance (wire reach), never by the wires laid. What cannot be held is a
         ``power-fragile`` check (``stop_on power-fragile`` gates).
 
-        One grid for every stage: the grid is the committed design's, sealed modules' poles
-        included: a pole stays where it stands while it fits, a build with parts DNP lays the poles
-        of the build without them, and new poles go only where a machine has none. ``--trim on``
+        A build with parts DNP lays the poles for the whole layout. ``--trim on``
         (the default) marks the poles that power nothing built and join nothing built ``dnp=1``;
         ``--trim off`` builds every pole. Power domains are not trimmed apart from what their own
         cover does (``fkcore.domains``). ``--check`` (the design plans its own power): no pole is
         laid and the cover's own are taken out; the design's poles are judged, ``NO_POWER`` naming each built machine none
         powers and ``power-split`` each network apart (``cover.check_power``)."""
         o = fkb.opts(args, pole="medium-electric-pole")
+        if "fresh" in o:
+            raise StepError("cover power --fresh is gone (5.8, SPEC part 16): the poles are laid "
+                            "from this build's layout alone every build; a pole the design keeps "
+                            "is one it places")
         got = self.last = stepsmod.cover_power(
             self.layouts, self.flats, self.cat, pole=o["pole"], robust=o.get("robust"),
             seed=o.get("seed"), area=o.get("area"), trim=o.get("trim", True),
-            fresh=o.get("fresh") is True, flat=o.get("flat") is True, check=o.get("check") is True,
-            surface=self.surface, ground=self.ground, previous=self.previous, blocked=_Blocked(self))
+            flat=o.get("flat") is True, check=o.get("check") is True,
+            surface=self.surface, ground=self.ground, blocked=_Blocked(self))
         self.layouts.update(got.layouts)
         olines, ochecks = _over_stock(self, "cover power", "power", _why_poles)
         return got.lines + olines, got.checks + ochecks

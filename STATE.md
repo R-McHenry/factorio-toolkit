@@ -6,12 +6,14 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.7.0** (tag `v5.7.0`, 12-12; `docs\RELEASE-5.7.0.md`): SPEC part 16
-  (covers) is new and its robot half is built: `cover robots logistic|build` (the mode is
-  required), laid from the layout alone (no pin), joined into one logistic network (squares
-  that touch), `robots-split` and `robots-idle`. Not yet built from part 16: a cover returned
-  as its own layout for the script to paste (Q1, Q2), the poles (`cover power` still pins the
-  committed poles), `cover beacons`, and the cover checks on a layout as it stands (Q11).
+- **The last release is 5.8.0** (tag `v5.8.0`, 12-12; `docs\RELEASE-5.8.0.md`): `cover power`
+  lays its poles from the layout alone (no pin, `--fresh` gone); a fix to 5.7.0's robots cover
+  record. Not yet built from SPEC part 16: a cover returned as its own layout for the script to
+  paste (Q1, Q2), `cover beacons`, and the cover checks on a layout as it stands (Q11).
+- **5.7.0** (tag `v5.7.0`, 12-12; `docs\RELEASE-5.7.0.md`): SPEC part 16 (covers) is new and
+  its robot half is built: `cover robots logistic|build` (the mode is required), laid from the
+  layout alone (no pin), joined into one logistic network (squares that touch),
+  `robots-split` and `robots-idle`.
 - **5.6.1** (tag `v5.6.1`, 12-12; `docs\RELEASE-5.6.1.md`; `v5.6.0` holds
   only a test file's removal): the planner
   starts at full speed; in a planned run every `fk` game command runs on the planner; an upgrade

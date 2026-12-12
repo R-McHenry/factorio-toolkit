@@ -194,9 +194,9 @@
   },
   "games/plant/plant.fk": {
    "checks": 0,
-   "machines": 7,
+   "machines": 10,
    "nets": 5,
-   "sha256": "19fdb7ad7417e7c58c0f52a7e4443bca00b79c6ef16be2022ce3efb5e1f59d5b"
+   "sha256": "0cd79581ad6a3cb060630a77fb99013be6cb4e04b3f0e92139a83f0e2b0a3987"
   },
   "games/redgreen/main.fk": {
    "checks": 4,
