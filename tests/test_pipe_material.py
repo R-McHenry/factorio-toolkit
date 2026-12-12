@@ -41,7 +41,7 @@ class PipeTest(unittest.TestCase):
     def route(self, opt=""):
         with open(os.path.join(self.dir, "nauvis.build.fkb"), "w", encoding="utf-8") as fh:
             fh.write("unread hand=fast-inserter pole=medium-electric-pole\n"
-                     "read_surface nauvis\nread_terrain none\nelaborate\nplace --keep pinned\n"
+                     "read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
                      f"route --only stale --ug yellow {opt}\nwrite_layout\n")
         code, ctx = scriptmod.run_fkb(os.path.join(self.dir, "nauvis.build.fkb"), cat=self.cat(),
                              echo=lambda _l: None, resume=False)

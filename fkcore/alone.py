@@ -77,11 +77,11 @@ SCRIPT = """# {surface}.build.fkb (fkcore.alone): the default flow for a module 
 unread          hand=fast-inserter pole=medium-electric-pole   # no stock read on the lab
 read_surface    {surface}
 read_terrain    none
-run_models      --stale
+run_models
 elaborate
 size
 report_rates
-place           --keep pinned
+place
 route           --only stale --effort normal --ug yellow   # no tier line: ribbon tunnels yellow
 cover power     --pole medium-electric-pole
 floorplan

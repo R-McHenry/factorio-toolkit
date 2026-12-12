@@ -40,7 +40,7 @@ read_surface    mall
 read_terrain    none
 elaborate
 size
-place           --keep pinned
+place
 route           --only stale --effort normal
 tier            minimize --allow yellow
 cover robots logistic
@@ -453,7 +453,7 @@ class BuildTest(unittest.TestCase):
                               "place t = t origin 0,0 rot 0 size 30x12\n",
             "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
                                 "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                "place --keep pinned\nroute --only stale --ug yellow\nfloorplan\n"
+                                "place\nroute --only stale --ug yellow\nfloorplan\n"
                                 "report_checks\nwrite_layout\n"}
         for name, text in files.items():
             with open(os.path.join(small, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -542,7 +542,7 @@ class BuildTest(unittest.TestCase):
                               "place shop = shop origin 0,0 rot 0 size 20x8\n",
             "nauvis.build.fkb": "unread hand=fast-inserter pole=medium-electric-pole\n"
                                 "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                "place --keep pinned\nroute --only stale --ug yellow\nfloorplan\n"
+                                "place\nroute --only stale --ug yellow\nfloorplan\n"
                                 "report_checks\nwrite_layout\n"}
         for name, text in files.items():
             with open(os.path.join(small, name), "w", encoding="utf-8", newline="\n") as fh:

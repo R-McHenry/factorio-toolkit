@@ -235,9 +235,10 @@ class SyncTest(unittest.TestCase):
 
 class PlannedRunTest(unittest.TestCase):
     """A planned run (``kind`` plan) has its planner for its game: every game command runs on
-    the planner's link, no command ends with a footer's poll, and a relative ``--file`` reaches
-    fkcore as written, with the folder the player stands in (``sim.player_file`` reads it from
-    game\\ first)."""
+    the planner through ``fkcore sim . game`` (which waits one that changes the game while a
+    play runs), no command ends with a footer's poll, and a relative ``--file`` reaches fkcore
+    as written, with the folder the player stands in (``sim.player_file`` reads it from game\\
+    first)."""
 
     def setUp(self):
         self.run_dir = tempfile.mkdtemp(prefix="fkplanrun-")
@@ -261,8 +262,8 @@ class PlannedRunTest(unittest.TestCase):
         with mock.patch.object(fk_agent.subprocess, "run", self.fake_run):
             self.assertEqual(fk_agent.main(["stock"]), 0)
             fk_agent.main(["rates", "x.fk"])
-        stock, = [(a, e) for a, e in self.calls if "stock" in a]
-        self.assertEqual(stock[1].get("FK_RCON_PORT"), "4242")      # the planner's link
+        stock, = [a for a, _e in self.calls if "stock" in a]
+        self.assertEqual(stock[-5:], ["fkcore", "sim", ".", "game", "stock"])
         self.assertFalse([a for a, _e in self.calls if "poll" in a])
 
     def test_sim_game_lua_file_goes_to_fkcore_as_written(self):

@@ -8,6 +8,7 @@ the declared or assigned frame, never the hull; a module placed by territory bui
 territory as its frame; shape.fk's two steps print what EXAMPLES.md quotes."""
 import json
 import os
+import re
 import shutil
 import tempfile
 import unittest
@@ -345,8 +346,7 @@ class ShapeExampleTest(unittest.TestCase):
         with open(src, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(whole)
         with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(SCRIPT.replace("place           --keep pinned",
-                                    "place           --keep pinned --overlap m+s"))
+            fh.write(re.sub(r"(?m)^place\b.*$", "place --overlap m+s", SCRIPT, count=1))
         code, route, summary, checks = build(d, "shape")
         self.assertEqual(code, 0, summary)
         self.assertIn(" 0 unrouted", summary)

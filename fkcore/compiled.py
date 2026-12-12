@@ -20,8 +20,8 @@ unturned, ``route._UnitTurn``), a lane pair's inserter with its ``a+b`` own net.
 
 The key (one rule, ``route.unit_key``) covers everything the unit's nets are laid to:
 
-- ``ROUTER``, the one router version: a change to what the router lays raises it, and every
-  stored unit is laid again once;
+- ``router_key()``: ``ROUTER``, the router version a person raises, and the toolkit's code, so
+  any change to the code lays every stored unit again once;
 - the module's source and parameters, through what they elaborate to: the frame's size, the
   instances placed in it (kind, parameters, place, turn), every entity standing in the frame
   (machines, Literals, the children's routes, a route the player holds), and each net's ends,
@@ -49,7 +49,7 @@ import json
 import os
 import re
 
-__all__ = ["ROUTER", "Store", "write", "store_dir", "entry_path", "module_name", "old_material",
+__all__ = ["ROUTER", "router_key", "Store", "write", "store_dir", "entry_path", "module_name", "old_material",
            "old_lines", "status_lines"]
 
 #: the router generation a stored unit was laid by: a change to what the router lays for the
@@ -173,6 +173,14 @@ __all__ = ["ROUTER", "Store", "write", "store_dir", "entry_path", "module_name",
 #: hand's branch and hop over what lies between (``long_carry``) are moves by default, so every
 #: stored unit is laid again once
 ROUTER = "5.2.1"
+
+
+def router_key():
+    """What a stored unit is laid by: ``ROUTER`` and the toolkit's code (``stepstore.code_key``),
+    so a change to the router lays every stored unit again once whether or not ROUTER was
+    raised: a warm build lays what a cold one does (SPEC U1)."""
+    from . import stepstore
+    return f"{ROUTER}+{stepstore.code_key()[:12]}"
 
 
 def store_dir(out):
@@ -301,7 +309,7 @@ class Store:
         if path is None:
             return None
         data = self._read(path)
-        if not isinstance(data, dict) or data.get("router") != ROUTER:
+        if not isinstance(data, dict) or data.get("router") != router_key():
             return None
         nets = data.get("nets") or {}
         if self.locked is not None:
@@ -318,7 +326,7 @@ class Store:
         if self.dir is None or self.find(module, key) is not None:
             return 0
         path = entry_path(self.dir, module, key)
-        data = {"router": ROUTER, "module": module, "key": key, "unit": unit,
+        data = {"router": router_key(), "module": module, "key": key, "unit": unit,
                 "inputs": inputs or {}, "nets": nets}
         if self.held:
             self._writes[path] = data

@@ -62,7 +62,7 @@ unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    mall
 read_terrain    none
 elaborate
-place           --keep pinned
+place
 route           --only stale --effort normal --hand any --ug yellow
 cover power     --pole any
 report_checks

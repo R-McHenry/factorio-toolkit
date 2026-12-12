@@ -34,7 +34,7 @@ def steps(b, **route):
     b.read_terrain("none")
     b.elaborate()
     b.size()
-    b.place(keep="pinned")
+    b.place()
     b.route(only="stale", effort="normal", **route, ug="yellow")
     b.cover_power(pole="medium-electric-pole")
     b.floorplan()

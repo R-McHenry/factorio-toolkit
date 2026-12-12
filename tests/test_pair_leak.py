@@ -23,7 +23,7 @@ net r: red -> col.r_in
 net g: green -> col.g_in
 """
 SCRIPT = ("unread hand=fast-inserter pole=medium-electric-pole\n"
-          "read_surface nauvis\nread_terrain none\nelaborate\nplace --keep pinned\n"
+          "read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
           "route --only stale --ug yellow\nreport_checks\nwrite_layout\n")
 
 

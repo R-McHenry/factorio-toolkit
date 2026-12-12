@@ -355,7 +355,7 @@ class FlowTest(unittest.TestCase):
                  "nauvis.build.fkb": script or ("unread hand=fast-inserter pole=medium-electric-pole\n"
                                                 "read_surface nauvis\nread_terrain none\n"
                                                 "elaborate\nsize\nreport_rates\n"
-                                                "place --keep pinned\nroute --only stale --ug yellow\n"
+                                                "place\nroute --only stale --ug yellow\n"
                                                 "report_rates\nwrite_layout\n")}
         for name, text in files.items():
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:

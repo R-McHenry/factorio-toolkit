@@ -26,7 +26,7 @@ read_surface    nauvis
 read_terrain    none
 elaborate
 size
-place           --keep pinned
+place
 route           --only stale --ug yellow
 write_layout
 """
@@ -105,7 +105,7 @@ class TheDesignIsAnInput(unittest.TestCase):
             b.read_terrain()
             b.elaborate()
             b.size()
-            b.place(keep="pinned")
+            b.place()
             flat, lay = b.flats["smelting"], b.layouts["smelting"]
             s, _o, _lines = routestep.settings(b, ["--ug", "yellow"])
             got = routestep.read_design(b.out, d, "smelting")

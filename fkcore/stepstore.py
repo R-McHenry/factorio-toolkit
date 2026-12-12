@@ -15,9 +15,10 @@ What is hashed, value by value:
   it is a function of these files, the catalog and the step's arguments, and is keyed by them;
 - the committed layouts: every ``.fkp`` beside the source, by its text (a layout's canonical
   form is its ``.fkp`` text); not read by a fresh build, and not hashed for one;
-- what the game can build (``out/avail.json``) and the learned-machines overlay, by their bytes;
+- what the game can build (``out/avail.json``), by what it read (the tick it was read at
+  apart), and the learned-machines overlay the catalog reads (``learned.path``), by its bytes;
 - the force's hands (the ``Force`` the script gave, or ``out/force.json`` when the reader is
-  left to find them);
+  left to find them, its tick apart);
 - the environment switches that change a result (``FK_PACK``, ``FK_LEARNED``; the router's
   own three went with router 5.0); ``FK_NATIVE`` is not one: the kernel and the Python search
   give the same result by contract;
@@ -32,7 +33,8 @@ a miss.
 A record holds the step's summary line, every file the step wrote under ``out/`` (its report,
 its checkpoint, the route step's net files) and beside the source (``write_layout``'s ``.fkp``),
 and the build's state as the step left it. Taking a record puts the files back and the state in
-place. Records live in ``out/steps/``; the newest ``KEEP`` of each step are kept.
+place. Records live in ``out/steps/``; the newest ``KEEP`` of each step are kept. ``inputs.json`` there
+holds the last build's inputs, so a build says which changed (``said_inputs``).
 """
 from __future__ import annotations
 
@@ -86,9 +88,9 @@ def code_key():
     return _code
 
 
-def tree_key(root, ext, skip=("out",)):
-    """Every file under ``root`` whose name ends in ``ext``, by path and bytes."""
-    rows = []
+def tree_rows(root, ext, skip=("out",)):
+    """Every file under ``root`` whose name ends in ``ext``: {path: hash of its bytes}."""
+    rows = {}
     for base, dirs, files in os.walk(root):
         if base == root:
             dirs[:] = [d for d in dirs if d not in skip]
@@ -96,21 +98,98 @@ def tree_key(root, ext, skip=("out",)):
         for f in sorted(files):
             if f.endswith(ext):
                 p = os.path.join(base, f)
-                rows.append(os.path.relpath(p, root).replace(os.sep, "/") + " " + _file(p))
-    return _sha(*rows)
+                rows[os.path.relpath(p, root).replace(os.sep, "/")] = _file(p)
+    return rows
 
 
-def base_key(root, *, fresh, force, stop_on=(), compiled=None):
-    """The build's inputs that are not a step's result (the module's docstring lists them)."""
+def tree_key(root, ext, skip=("out",)):
+    """Every file under ``root`` whose name ends in ``ext``, by path and bytes."""
+    return _sha(*[f"{p} {h}" for p, h in tree_rows(root, ext, skip).items()])
+
+
+#: a game read's clock: when it was read, not what it read
+_CLOCK = ("tick", "when", "from")
+
+
+def _read_key(path):
+    """A game read (``out/avail.json``, ``out/force.json``) by what it read: its JSON without
+    the tick it was read at, so reading the same game again is not an input that changed."""
+    import json
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except OSError:
+        return "-"
+    except ValueError:
+        return _file(path)
+    if isinstance(data, dict):
+        data = {k: v for k, v in data.items() if k not in _CLOCK}
+    return _sha(json.dumps(data, sort_keys=True))
+
+
+def base_parts(root, *, fresh, force, stop_on=(), compiled=None):
+    """The build's inputs that are not a step's result (the module's docstring lists them):
+    {what: its hash, or for the two file trees {path: hash}}."""
     out = os.path.join(root, "out")
-    learned = os.environ.get("FK_LEARNED") or os.path.join(out, "learned.json")
-    return _sha(
-        code_key(), tree_key(root, SOURCE_EXT),
-        "fresh" if fresh else tree_key(root, (".fkp",)),
-        _file(os.path.join(out, "avail.json")), _file(learned),
-        repr(force) if force is not None else "file " + _file(os.path.join(out, "force.json")),
-        *[f"{k}={os.environ.get(k, '')}" for k in ENV],
-        ",".join(sorted(stop_on)), compiled or "")
+    # the overlay the catalog reads (learned.path: FK_LEARNED, else learned.json where fkcore
+    # runs), so an edit to the file the build used is an input that changed
+    from . import learned as learnedmod
+    learned = learnedmod.path() or ""
+    return {
+        "the toolkit's code": code_key(),
+        "source": tree_rows(root, SOURCE_EXT),
+        "committed layouts": "fresh" if fresh else tree_rows(root, (".fkp",)),
+        "out/avail.json": _read_key(os.path.join(out, "avail.json")),
+        "learned.json": _file(learned),
+        "hands": repr(force) if force is not None
+        else "file " + _read_key(os.path.join(out, "force.json")),
+        **{k: os.environ.get(k, "") for k in ENV},
+        "stop_on": ",".join(sorted(stop_on)), "compiled store": compiled or ""}
+
+
+def parts_key(parts):
+    return _sha(*[_sha(*[f"{p} {h}" for p, h in v.items()]) if isinstance(v, dict) else v
+                  for v in parts.values()])
+
+
+def base_key(root, **o):
+    return parts_key(base_parts(root, **o))
+
+
+def changed(was, now, most=4):
+    """What differs between two ``base_parts``: ["source (a.fk, b.json)", ...]."""
+    out = []
+    for what, v in now.items():
+        w = was.get(what)
+        if w == v:
+            continue
+        if isinstance(v, dict) and isinstance(w, dict):
+            files = sorted(p for p in set(v) | set(w) if v.get(p) != w.get(p))
+            more = f", {len(files) - most} more" if len(files) > most else ""
+            out.append(f"{what} ({', '.join(files[:most])}{more})")
+        else:
+            out.append(what)
+    return out
+
+
+def said_inputs(root, parts):
+    """Save this build's ``base_parts`` beside the records and say what changed since the
+    last build's. -> a line, or "" (the first build, or nothing changed)."""
+    import json
+    path = os.path.join(root, "out", FOLDER, "inputs.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            was = json.load(fh)
+    except (OSError, ValueError):
+        was = None
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(parts, fh, sort_keys=True)
+    if not isinstance(was, dict):
+        return ""
+    diff = changed(was, parts)
+    return ("saved steps: inputs changed since the last build: " + "; ".join(diff)) if diff \
+        else ""
 
 
 def step_key(prev, cmd, args):

@@ -33,7 +33,7 @@ from fkcore.catalog import Catalog
 
 STEPS = [("unread", (), {"hand": "fast-inserter", "pole": "medium-electric-pole"}),
          ("read_surface", ("nauvis",), {}), ("read_terrain", (), {}), ("elaborate", (), {}),
-         ("size", (), {}), ("asks", (), {}), ("place", (), {"keep": "pinned"}),
+         ("size", (), {}), ("asks", (), {}), ("place", (), {}),
          ("route", (), {"hand": "any", "ug": "yellow"}),
          ("hands", ("minimize",), {"allow": "inserter,fast-inserter,bulk-inserter"}),
          ("judge", (), {}),
@@ -162,7 +162,7 @@ class OnlyTheDataPassedIn(unittest.TestCase):
                 b.elaborate()
                 b.size()
                 tables = b.asks()
-                b.place(keep="pinned")
+                b.place()
                 got.append((b._key, {f: t.lines for f, t in tables.items()},
                             {f: fkp.dumps(lay) for f, lay in b.layouts.items()}))
         self.assertIsNotNone(got[0][0])
@@ -247,7 +247,7 @@ class TheScriptsChanges(unittest.TestCase):
             if added:
                 b.add("smelting", added, name="more plates")
             b.size()
-            b.place(keep="pinned")
+            b.place()
             b.route(only="stale", hand="any", ug="yellow")
             if between:
                 lay = b.layouts["smelting"]

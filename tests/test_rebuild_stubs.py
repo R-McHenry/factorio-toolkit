@@ -21,7 +21,7 @@ unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    small
 read_terrain    none
 elaborate
-place           --keep pinned
+place
 route           --only stale --effort normal --hand any --ug yellow
 report_checks
 write_layout

@@ -81,7 +81,7 @@ elaborate
 size
 report_rates
 asks
-place           --keep pinned
+place
 route           --only stale --retry-failed changed --failed keep --effort normal --hand any --ug yellow
 hands           minimize --allow inserter,fast-inserter,bulk-inserter
 tier            minimize --allow yellow

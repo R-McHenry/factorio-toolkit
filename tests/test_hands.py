@@ -32,7 +32,7 @@ unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    small
 read_terrain    none
 elaborate
-place           --keep pinned
+place
 route           --only stale --effort normal --hand any --ug yellow
 hands           --allow inserter,fast-inserter,bulk-inserter {mode}
 report_checks

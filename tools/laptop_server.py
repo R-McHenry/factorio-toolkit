@@ -2450,7 +2450,7 @@ def _flow_build(files, name):
     files = dict(files)
     files.setdefault("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                          "read_surface nauvis\nread_terrain none\nelaborate\n"
-                     "report_rates\nplace --keep pinned\nroute --only stale --ug yellow\n"
+                     "report_rates\nplace\nroute --only stale --ug yellow\n"
                      "cover power --pole medium-electric-pole\nfloorplan\nreport_checks\n"
                      "write_layout\n")
     for fn, text in files.items():

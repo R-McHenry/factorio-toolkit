@@ -98,7 +98,7 @@ class PresearchTest(unittest.TestCase):
                                      "place t = t origin 0,0 rot 0 size 60x60\n")
         self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                        "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                       "place --keep pinned\nroute --only stale --ug yellow\nfloorplan\n"
+                                       "place\nroute --only stale --ug yellow\nfloorplan\n"
                                        "report_checks\nwrite_layout\n")
 
     def write(self, name, text):

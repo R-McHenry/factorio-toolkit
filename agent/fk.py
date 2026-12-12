@@ -312,13 +312,10 @@ def remote(cfg, args, footer=True, data=None):
     """``fkcore ARGS`` on the host (``data``: bytes for its stdin). In a run whose game is its
     planner (5.6), on the planner: every game command reads and changes the planner's game."""
     if no_game(cfg):
-        env = planner_env()
-        if env is None:
-            return 2
-        env = dict(os.environ, PYTHONPATH=os.path.join(RUN, ".toolkit"), FK_LINK="on",
-                   PYTHONDONTWRITEBYTECODE="1", **env)
-        return subprocess.run([sys.executable, "-m", "fkcore"] + args, cwd=GAME, env=env,
-                              input=data).returncode
+        given = list(args)
+        if len(given) > 1 and given[1] == ".":
+            given = given[:1] + given[2:]
+        return planner_game(given, data=data)
     if cfg["host"] == "local":
         env = dict(os.environ, PYTHONPATH=os.path.join(RUN, ".toolkit"),
                    PYTHONDONTWRITEBYTECODE="1", **_link_env(cfg))
@@ -387,17 +384,30 @@ def no_game(cfg):
     return cfg.get("kind") == "plan" or (cfg["host"] == "local" and not cfg.get("env"))
 
 
-def planner_env():
-    """The game link settings of the run's planner (``fkcore sim . env``), or None after saying
-    why (it is not running)."""
-    got = subprocess.run([sys.executable, "-m", "fkcore", "sim", ".", "env"], cwd=GAME,
-                         capture_output=True, text=True,
-                         env=dict(os.environ, PYTHONPATH=os.path.join(RUN, ".toolkit")))
-    if got.returncode != 0:
-        print(got.stderr.strip() or "fk: the planner is not running (fk sim start)",
-              file=sys.stderr)
-        return None
-    return json.loads(got.stdout)
+def planner_game(args, data=None):
+    """Game command ``args`` (``stock``, ``lua --file F``, ``paste ...``) on the run's planner,
+    the one way there: ``fkcore sim . game``, which waits a command that changes the game while
+    a play runs, reads a relative ``--file`` from game\\ then from where the player stands, and
+    in explore mode puts what changed the game into the episode. ``data``: a chunk for
+    ``--file -``, handed over as a file. -> its exit code."""
+    env = dict(os.environ, PYTHONPATH=os.path.join(RUN, ".toolkit"),
+               PYTHONDONTWRITEBYTECODE="1", FK_CALLER_DIR=os.getcwd())
+    args, chunk = list(args), None
+    if data is not None and "-" in args:
+        os.makedirs(os.path.join(GAME, "out"), exist_ok=True)
+        chunk = os.path.join(GAME, "out", f"chunk-{os.getpid()}.lua")
+        with open(chunk, "wb") as fh:
+            fh.write(data)
+        args[args.index("-")] = chunk
+    try:
+        return subprocess.run([sys.executable, "-m", "fkcore", "sim", ".", "game"] + args,
+                              cwd=GAME, env=env).returncode
+    finally:
+        if chunk is not None:
+            try:
+                os.remove(chunk)
+            except OSError:
+                pass
 
 
 def footer(cfg):
@@ -459,28 +469,14 @@ def sim(cfg, rest):
                   "~100, no robots): fk sim start, then fk sim kickoff")
         return 0
     if rest[0] == "game":
-        planner = planner_env()
-        if planner is None:
-            return 2
-        # a relative --file is fkcore's to find (game\ first, then where the player stands)
-        env = dict(os.environ, PYTHONPATH=os.path.join(RUN, ".toolkit"), FK_LINK="on",
-                   PYTHONDONTWRITEBYTECODE="1", FK_CALLER_DIR=os.getcwd(), **planner)
         args = rest[1:]
         if not args:
             print("fk sim game CMD ...: stats, look, lua, research, ... on the planner",
                   file=sys.stderr)
             return 2
-        given = list(args)
-        if args[0] not in ("say",):
-            args = [args[0], "."] + (_area(given[1:]) if args[0] in AREA_FIRST else given[1:])
-        code = subprocess.run([sys.executable, "-m", "fkcore"] + args, cwd=GAME,
-                              env=env).returncode
-        if code == 0 and given[0] in ("research", "lua", "decon"):
-            # 2.0.64: in explore mode, what changes the game goes into the episode's trajectory
-            subprocess.run([sys.executable, "-m", "fkcore", "sim", ".", "explore-game",
-                            json.dumps(args[:1] + args[2:])], cwd=GAME,
-                           env=dict(os.environ, PYTHONPATH=os.path.join(RUN, ".toolkit")))
-        return code
+        if args[0] in AREA_FIRST:
+            args = args[:1] + _area(args[1:])
+        return planner_game(args)
     return local(cfg, ["sim", "."] + rest)
 
 

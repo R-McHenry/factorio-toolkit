@@ -880,7 +880,8 @@ what a chunk changes; a command that changes the game (`research NAME`, `lab NAM
 `request`, ...) waits, as `paste` does. Without the `fk` wrapper it is `python -m fkcore sim game
 game CMD ARGS...`: the first `game` is the game folder). In a planned run, whose game is the
 planner, every `fk` game command (`fk stock`, `fk lua`, `fk look`, `fk research`, ...) runs on
-the planner the same way. A `.fkp` is in its design's own tiles, so `world.fkp` goes in at the world
+the planner as `fk sim game` runs it, so one that changes the game (`fk paste`, `fk research
+NAME`, `fk apply`) waits while a play runs. A `.fkp` is in its design's own tiles, so `world.fkp` goes in at the world
 plot's corner. A planner `place` or `paste` runs on the paste engine, as `fk paste` does: what
 stands is kept, another tier upgraded, settings written in place, and a file pasted again under
 the same name (`as NAME`, else the file's name) orders out what it no longer has, so a plan can

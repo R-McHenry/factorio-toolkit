@@ -123,7 +123,7 @@ log, as the steps land (the right-hand part of each line is cut to the width her
 [ 5/17] size                                         no n=auto rows: every count is as written
 [ 6/17] report_rates                                 rates gears (nominal: recipes and rate= only; belt and inserter limits are in the routed section)  (1 check lines)
 [ 7/17] asks                                         gears: 6 ends on 2 nets; 0 owed connection only
-[ 8/17] place           --keep pinned                gears: 3 instances placed by their hints, 20 entities, 12x13; 3 new
+[ 8/17] place                                        gears: 3 instances placed by their hints, 20 entities, 12x13; 3 new
 [ 9/17] route           --only stale --retry-failed changed --failed keep --effort normal --hand any --ug yellow gears: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed,
 [10/17] hands           minimize --allow inserter,fast-inserter,bulk-inserter gears: hand minimize (allowed: inserter, fast-inserter, bulk-inserter)
 [11/17] tier            minimize --allow yellow      gears: tier minimize (allowed: yellow): 20 belts, undergrounds and spl
