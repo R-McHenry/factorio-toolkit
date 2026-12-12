@@ -174,7 +174,7 @@ class CompileOnceTest(unittest.TestCase):
             with open(os.path.join(store, "Gears", f"{key}.json"), encoding="utf-8") as fh:
                 entry = json.load(fh)
             self.assertEqual((entry["router"], entry["module"], entry["key"], entry["unit"]),
-                             (compiled.ROUTER, "Gears", key, "ga"))
+                             (compiled.router_key(), "Gears", key, "ga"))
             self.assertEqual(sorted(entry["nets"]), ["fe", "g"])
             self.assertEqual(entry["inputs"]["frame"], [20, 10])
             second = route.route_layout(flat, lay, CAT, store=store)

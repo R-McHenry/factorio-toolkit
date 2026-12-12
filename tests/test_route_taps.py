@@ -71,7 +71,7 @@ class TapsTest(unittest.TestCase):
                                               "place t = t origin 0,0 rot 0 size 30x30\n"),
                            ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                                 "read_surface nauvis\nread_terrain none\n"
-                                                "elaborate\nplace --keep pinned\n"
+                                                "elaborate\nplace\n"
                                                 "route --only stale --hand any --ug yellow\nwrite_layout\n")):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)

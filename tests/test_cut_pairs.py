@@ -178,7 +178,7 @@ class RouteAgain(unittest.TestCase):
             b.read_surface("nauvis")
             b.read_terrain()
             b.elaborate()
-            b.place(keep="pinned")
+            b.place()
             b.route(only="stale", again=again, ug="yellow")
             b.write_layout()
         code, ctx = script.run(build, d, cat=CAT, echo=lambda _l: None, force=steps.Force())

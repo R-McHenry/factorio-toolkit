@@ -27,7 +27,7 @@ elaborate
 size
 report_rates
 asks
-place           --keep pinned
+place
 route           --only stale --retry-failed changed --failed keep --effort normal --hand any
 hands           minimize --allow inserter,fast-inserter,bulk-inserter
 tier            minimize --allow yellow
@@ -231,8 +231,11 @@ class TwoRoundsTest(unittest.TestCase):
         got = [ln.strip() for ln in text.splitlines() if ln.strip().startswith(starts)
                and any(h in ln for h in has)]
         self.assertTrue(got, f"{why}: no line starting {starts}")
+        # a store key holds the toolkit's code (compiled.router_key): any hash stands for any
+        hashes = lambda t: re.sub(r"\b[0-9a-f]{8,20}\b", "#", t)    # noqa: E731
         for ln in got:
-            self.assertIn(squash(ln), docs, f"{why}: EXAMPLES.md does not quote: {ln}")
+            self.assertIn(hashes(squash(ln)), hashes(docs),
+                          f"{why}: EXAMPLES.md does not quote: {ln}")
         return got
 
     def test_a_change_inside_a_module_reroutes_only_itself(self):

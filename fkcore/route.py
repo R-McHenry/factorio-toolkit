@@ -137,7 +137,8 @@ _REPAIRS = 2       # judge-and-reroute rounds before a leaking net is refused
 FLUID_BUDGET = 3.0
 #: 3.0: a net that failed is not searched again while its ends and the ground it was searched on
 #: stand as they did (``route --again NET`` tries it); the 20261030-2352 world's six nets that
-#: never route cost 5-10 s each in every build. Bump it when the router can find more.
+#: never route cost 5-10 s each in every build. The key holds the toolkit's code
+#: (``stepstore.code_key``), so a net that failed is searched again after any change to the router.
 #: 2 (review, store and keys): the key holds what the net is searched under (``_search_part``)
 MEMO_VERSION = 2
 #: 4.0.17 ``route --cost belt=2,ug=8,split=5``: the prices the search weighs a route by, laid over
@@ -2058,6 +2059,11 @@ def _search_box(job, box):
     return tuple(last)
 
 
+def _code_key():
+    from . import stepstore
+    return stepstore.code_key()
+
+
 def _ground_key(cat, job, ents, box, terrain, avoid, extra, whole=False, *, ctx):
     """What a search of ``job`` in ``box`` sees, as one hash: its ends, and every entity, terrain
     tile and claimed tile in the widest box it searches (``_search_box``; ``whole``: all of
@@ -2073,7 +2079,8 @@ def _ground_key(cat, job, ents, box, terrain, avoid, extra, whole=False, *, ctx)
                 and any(inside(t) for t in fkpmod.tiles_of(cat, e)):
             items.append((e.name, e.x, e.y, e.dir, str(e.attrs.get("net", "")), e.owner))
     prices = price_part(ctx=ctx)                # route --cost: () at the default prices
-    text = repr((MEMO_VERSION, (x0, y0, x1, y1), job.signature(), sorted(job.ends()),
+    text = repr((MEMO_VERSION, _code_key(), (x0, y0, x1, y1), job.signature(),
+                 sorted(job.ends()),
                  sorted(map(repr, job.taps)), sorted(map(repr, job.sources)), extra,
                  sorted(t for t in terrain if inside(t)), sorted(t for t in avoid if inside(t)),
                  sorted(items)) + ((prices,) if prices else ()))
@@ -4424,7 +4431,7 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
 
     # 2.1.32: a unit turned 180 degrees is keyed in its unturned frame (a `>` bay's chains are
     # its unturned twin's, turned): its routes are stored unturned (``_store_save``)
-    parts = [("router", compiledmod.ROUTER), ("width", x1 - x0), ("height", y1 - y0),
+    parts = [("router", compiledmod.router_key()), ("width", x1 - x0), ("height", y1 - y0),
              ("kind", rec.kind), ("rot", 0 if tf.half else rec.rot),
              ("children", sorted(child_keys, key=repr)), ("settings", repr(settings))]
     if len(_tiles) != (x1 - x0) * (y1 - y0):

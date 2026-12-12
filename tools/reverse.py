@@ -58,7 +58,7 @@ SCRIPT = """unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    nauvis
 read_terrain    none
 elaborate
-place           --keep pinned
+place
 route           --only stale --retry-failed changed --failed keep --effort normal --group-budget 10 --hand any --ug yellow
 report_checks
 report_rates

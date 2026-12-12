@@ -21,12 +21,12 @@ def build(b):
     b.unread(hand="fast-inserter", pole="medium-electric-pole")
     b.read_surface("nauvis")              # the surface file: factories, plots, claims, policy
     b.read_terrain("map")                 # the bare world: ore, water, cliffs
-    b.run_models(stale=True)
+    b.run_models()
     b.elaborate()                         # the source -> netlists and their checks
     b.size()                              # n=auto rows: the fewest machines for the targets
     b.report_rates()                      # the nominal rate model, asserts, targets
     b.asks()                              # the ask table: a figure for each connection of each net
-    b.place(keep="pinned")                # every instance by its @(x, y) hint
+    b.place()                # every instance by its @(x, y) hint
     b.stock("before_route")
     # keep every route that still fits and route the rest; a net that fails keeps the route
     # that stood; hands of the lowest kind the network can build; ribbon tunnels of the belt

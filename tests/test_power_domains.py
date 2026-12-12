@@ -16,7 +16,7 @@ from fkcore.elaborate import ElabError, elaborate
 CAT = Catalog.load()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = ("unread hand=fast-inserter pole=medium-electric-pole\n"
-          "read_surface nauvis\nread_terrain none\nelaborate\nreport_rates\nplace --keep pinned\n"
+          "read_surface nauvis\nread_terrain none\nelaborate\nreport_rates\nplace\n"
           "route --only stale --ug yellow\ncover power --pole medium-electric-pole\nfloorplan\nreport_checks\n"
           "write_layout\n")
 

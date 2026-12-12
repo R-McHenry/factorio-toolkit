@@ -2265,7 +2265,7 @@ def _sim(a, cat):
                           "checkpoints do not know", file=sys.stderr)
                 else:
                     pb.refuse_if_running(f"fk sim game {' '.join(rest[:1])}")
-            return simmod.game_run(s, rest, cwd=os.getcwd())
+            return simmod.game_run(s, rest, cwd=os.environ.get("FK_CALLER_DIR") or os.getcwd())
         elif v == "env":
             print(json.dumps(s.env()))
         elif v == "add-save":

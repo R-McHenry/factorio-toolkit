@@ -142,7 +142,7 @@ class ReportTest(unittest.TestCase):
                 ("nauvis.surface", "surface nauvis\nterrain none\nplace t = t origin 0,0 rot 0 size 40x40\n"),
                 ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                      "read_surface nauvis\nread_terrain none\nelaborate\n"
-                                     "place --keep pinned\nroute --only stale --ug yellow\n"
+                                     "place\nroute --only stale --ug yellow\n"
                                      "cover power --pole medium-electric-pole\nfloorplan\n"
                                      "report_checks\nwrite_layout\n")):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:

@@ -551,7 +551,7 @@ class MateRoundTripTest(unittest.TestCase):
                    "place mate = mate origin 0,0 rot 0 size 40x40\n")
         self.write("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                        "read_surface    nauvis\nread_terrain    none\nelaborate\n"
-                   "size\nplace           --keep pinned\nroute           --only stale --ug yellow\n"
+                   "size\nplace\nroute           --only stale --ug yellow\n"
                    "floorplan\nwrite_layout\napply           --scope all\ndiff --scope all\n")
         # the standing block, built in the world (by hand, say), at its cells
         self.standing = []

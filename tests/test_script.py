@@ -36,7 +36,7 @@ def offline(b, hand="any", find=None, write=True):
     b.read_terrain()
     b.elaborate()
     b.size()
-    b.place(keep="pinned")
+    b.place()
     b.route(only="stale", hand=hand, ug="yellow")
     b.hands("minimize", allow="inserter,fast-inserter,bulk-inserter")
     b.tier("minimize", allow="yellow")

@@ -47,7 +47,7 @@ def routed(src, plot, files=("cells.fk",)):
                                               f"place t = t origin 0,0 rot 0 size {plot}\n"),
                            ("nauvis.build.fkb", "unread hand=fast-inserter pole=medium-electric-pole\n"
                                                 "read_surface nauvis\nread_terrain none\n"
-                                                "elaborate\nplace --keep pinned\n"
+                                                "elaborate\nplace\n"
                                                 "route --only stale --ug yellow\n")):
             with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)

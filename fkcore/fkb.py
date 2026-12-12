@@ -4,7 +4,7 @@ A ``.fkb`` file is a build written one step a line, straight-line, no control fl
 
     read_surface    nauvis
     elaborate
-    place           --keep pinned
+    place
     route           --only stale --hand any
     cover power     --pole any
     floorplan
@@ -51,6 +51,41 @@ NOT_LATER = tuple(s for s in SOURCE if s != "stop_on") + LAYOUT + (
     "floorplan", "write_layout", "diff", "apply")
 #: SPEC B2, B3: the steps that read or write a game. ``fk diff`` and ``fk apply`` run them
 GAME_STEPS = ("diff", "apply")
+
+_HANDS = ("hand", "bulk_hand")
+#: the options each step takes (SPEC B16: any other is a misuse of the call, never ignored).
+#: A step not named here (``unread``: its options are families) is not checked
+OPTIONS = {
+    "read_surface": (), "read_terrain": ("reach",), "run_models": (), "elaborate": (),
+    "size": ("payback",), "asks": (), "report_rates": _HANDS, "place": ("overlap",),
+    "judge": _HANDS + ("capped",), "ends": (), "seed": ("factory",),
+    "unroute": ("factory",), "hold": ("factory",),
+    "route": ("only", "effort", "hand", "module", "again", "ug", "group_budget",
+              "group_max", "first", "skip", "retry_failed", "failed", "area", "compiled",
+              "reuse_lab", "compile", "pipe", "store", "keep", "avoid", "within", "cost",
+              "ladder", "settings", "hands", "try", "for"),
+    "hands": _HANDS + ("allow", "downgrade"),
+    "tier": _HANDS + ("allow", "all", "downgrade", "yellow", "red", "blue", "turbo"),
+    "floorplan": ("bridge_power",), "report_checks": ("checks",), "report_bom": ("stock",),
+    "write_layout": (), "stop_on": (),
+    "diff": ("scope", "confirm", "yes", "over_foreign"),
+    "apply": ("scope", "confirm", "yes", "over_foreign", "hold", "relay_hands"),
+}
+
+
+def check_opts(cmd, args):
+    """Raise ``FkbError`` for an option ``cmd`` does not take (a misspelt or retired one
+    would otherwise be read by nothing and the step run as if it were not there)."""
+    known = OPTIONS.get(cmd)
+    if known is None:
+        return
+    bad = [str(a)[2:] for a in args
+           if str(a).startswith("--") and str(a)[2:].replace("-", "_") not in known]
+    if not bad:
+        return
+    takes = ("takes " + ", ".join("--" + k.replace("_", "-") for k in known)) if known \
+        else "takes no options"
+    raise FkbError(f"{cmd}: no option {', '.join('--' + b for b in bad)} ({cmd} {takes})")
 
 
 @dataclass

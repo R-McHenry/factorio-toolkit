@@ -8,7 +8,7 @@ A build script is a function that takes a ``Build`` and calls its steps in order
         b.read_surface("nauvis")
         b.read_terrain("map")
         b.elaborate()
-        b.place(keep="pinned")
+        b.place()
         b.route(only="stale", hand="any")
         b.cover_power(pole="any")
         b.floorplan()
@@ -414,8 +414,12 @@ class Build:
         self._timings = open(os.path.join(self.out, "timings.txt"), "w", encoding="utf-8",
                              newline="\n")
         if self._store is not None:
-            self._key = stepstore.base_key(self.root, fresh=self.fresh, force=self.force,
-                                           stop_on=self.stops, compiled=self.compiled)
+            parts = stepstore.base_parts(self.root, fresh=self.fresh, force=self.force,
+                                         stop_on=self.stops, compiled=self.compiled)
+            self._key = stepstore.parts_key(parts)
+            said = stepstore.said_inputs(self.root, parts)
+            if said:
+                self.echo(said)
         return self
 
     def __exit__(self, kind, exc, tb):
@@ -545,6 +549,7 @@ class Build:
             self.watch.before(ln, label)            # a stop asked for is taken here
         t0 = time.monotonic()
         do = getattr(self, "_do_" + ln.cmd)
+        fkb.check_opts(ln.cmd, ln.args)
         if not self.game and fkb.game_line(ln):
             report, checks = [_left_to_game(ln)], []
         elif ln.later:
@@ -1302,7 +1307,7 @@ class Build:
         return self.step("report_rates", **o)
 
     def place(self, **o):
-        """``steps.place``: every instance placed. ``keep=``, ``overlap=``. -> Placement"""
+        """``steps.place``: every instance placed. ``overlap=``. -> Placement"""
         return self.step("place", **o)
 
     def route(self, **o):

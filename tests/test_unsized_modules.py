@@ -41,7 +41,7 @@ def build(d, again=None):
         b.read_surface("nauvis")
         b.read_terrain()
         b.elaborate()
-        b.place(keep="pinned")
+        b.place()
         b.route(only="stale", again=again, ug="yellow")
         b.checks()
         b.write_layout()

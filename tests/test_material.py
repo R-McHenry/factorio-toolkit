@@ -36,7 +36,7 @@ read_surface    mall
 read_terrain    none
 elaborate
 size
-place           --keep pinned
+place
 route           --only stale --effort normal
 tier            minimize --allow yellow
 cover robots

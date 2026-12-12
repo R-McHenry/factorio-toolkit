@@ -26,7 +26,7 @@ read_surface    nauvis
 read_terrain    none
 elaborate
 size
-place           --keep pinned
+place
 route           --hand inserter --store none
 hands           minimize --allow inserter,fast-inserter,bulk-inserter --hand 1 --bulk-hand 1
 tier            minimize --allow yellow
@@ -453,7 +453,7 @@ class AskTable(_Asks):
             k, row = next((k, r) for k, r in enumerate(t.rows)
                           if r.role == "consumer" and r.rate is not None and r.kind == "holder")
             t.rows[k] = dataclasses.replace(row, rate=round(row.rate * 3, 3), stated=True)
-            b.place(keep="pinned")
+            b.place()
             with mock.patch.object(steps, "route", side_effect=spy):
                 b.route(hand="inserter", store="none", ug="yellow")
             with mock.patch.object(routedmod, "report", side_effect=spy_report):

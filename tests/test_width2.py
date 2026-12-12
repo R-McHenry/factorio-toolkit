@@ -108,7 +108,7 @@ class RebuildTest(unittest.TestCase):
             with open(os.path.join(d, "lab.build.fkb"), "w", encoding="utf-8") as fh:
                 fh.write("unread hand=fast-inserter pole=medium-electric-pole\n"
                          "read_surface lab\nread_terrain none\nelaborate\nsize\n"
-                         "place --keep pinned\nroute --only stale --effort normal --ug yellow\n"
+                         "place\nroute --only stale --effort normal --ug yellow\n"
                          "cover power --pole medium-electric-pole\nfloorplan\n"
                          "report_checks\nwrite_layout\n")
             script = os.path.join(d, "lab.build.fkb")

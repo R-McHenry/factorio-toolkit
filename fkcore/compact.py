@@ -758,7 +758,7 @@ read_terrain    none
 elaborate
 size
 report_rates
-place           --keep pinned
+place
 route           --only stale --effort high --hand any
 hands           maximize --allow inserter,fast-inserter,bulk-inserter
 tier            maximize --all --allow yellow,red,blue
