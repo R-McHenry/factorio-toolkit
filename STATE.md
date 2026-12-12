@@ -7,7 +7,9 @@ this file are in `git log -p STATE.md`.
 ## Where main stands
 
 - **The last release is 5.9.0** (tag `v5.9.0`, 12-12; `docs\RELEASE-5.9.0.md`): `cover beacons`
-  lays beacons for the machines whose source says `beacons=N` (`fkcore\beacons.py`). Not yet
+  lays beacons for the machines whose source says `beacons=N` (`fkcore\beacons.py`). The tag
+  also holds another session's unfinished `route.py` idle-port key, which 68e683c7 takes back
+  out of main. Not yet
   built from SPEC part 16: a cover returned as its own layout for the script to paste (Q1, Q2),
   and the cover checks on a layout as it stands (Q11).
 - **5.8.0** (tag `v5.8.0`, 12-12; `docs\RELEASE-5.8.0.md`): `cover power` lays its poles from

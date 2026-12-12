@@ -2,6 +2,11 @@
 
 SPEC part 16 for beacons (Q1, Q4, Q8, Q10).
 
+(The tag `v5.9.0`, commit 685357e4, also holds another session's unfinished change to
+`fkcore\route.py`'s route key, idle ports, and its test in `tests\test_route_calls.py`, taken in
+by mistake; 68e683c7 puts both files back as 5.8.0 had them, and that session lands its change
+itself.)
+
 **New**
 
 - **`cover beacons`** lays beacons for every built machine whose source asks for them:
