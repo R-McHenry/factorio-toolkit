@@ -30,6 +30,14 @@ pass in `assessment-20261212\HIDDEN-FRICTION.md` (outside v5).
   line saying the play's checkpoints do not know what it changes. A chunk passed on stdin reaches
   the planner as a file.
 
+**Also in this release: unit-chain** (`docs\RELEASE-unit-chain.md`): `route_layout`,
+`steps.route` and `steps.route_unit` take `units=`, the earlier calls' `Routed.compiled` rows,
+so a build routed unit by unit keys every unit and settles every hull as one whole route does
+(SPEC B9); compiled rows carry the unit's `hull`.
+
+**Known on 5.9.1 already**: `test_examples_docs` ExamplesBuildTest fails on ribbon-bus's summary
+line.
+
 **Tests**
 
 `test_step_options`, `test_step_inputs`, `test_code_keyed_stores`; `test_agent_kit`

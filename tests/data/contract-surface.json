@@ -697,7 +697,8 @@
    "asks",
    "only",
    "kept_seeds",
-   "hands_allow"
+   "hands_allow",
+   "units"
   ],
   "route_jobs": [
    "args",

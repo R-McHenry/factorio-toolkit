@@ -290,7 +290,9 @@ Rails are not covered.
 - **B8.** Each step is a function. It takes documented data and returns documented data: the
   netlist, the ask table, the placement, the routes, the layout rows.
 - **B9.** The router and the judge can be called for a whole build, for one unit, and for one
-  net.
+  net. A whole build's routes are the calls for each unit in turn, innermost first, each on the
+  layout the call before returned and given the unit records the calls before returned: the
+  same routes, failures, unit keys and hulls.
 - **B10.** Each check is a call. The script chooses which checks run. A script's own findings
   appear in the same report and verdict as the toolkit's.
 - **B11.** Step data can be searched by net, role, kind and area.
@@ -497,10 +499,10 @@ poles, roboports and beacons.
   `cover beacons` beacons. Each is a step (B8): it takes a layout and the targets to serve, and
   returns a layout holding only its own entities, with its findings. It changes neither the
   layout it read nor a game.
-- **Q2.** A cover reaches a game only through the build script, which pastes it under a name
-  like any layout (W1). The cover is the player's: a line in their script whose result is a file
-  they can read, keep and edit. Running the tool again gives a new cover; pasting the kept file
-  keeps the old one. Which the script does is the player's choice, cover by cover.
+- **Q2.** A cover is data, and what becomes of it is the player's choice. The build script may
+  add it to a factory's layout, write it as a layout of its own, change it, keep an earlier one
+  in its place, or drop it. It reaches a game the way any layout does, by a named paste the
+  player runs (W1, B3).
 - **Q3.** A cover tool decides from its inputs alone (U2). It reads no committed layout, keeps
   nothing from an earlier build and has no rule of its own for keeping an entity. An entity the
   player wants to stay is one the player passes in as standing: it is worked around and counted

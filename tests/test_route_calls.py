@@ -52,12 +52,21 @@ class UnitCalls(unittest.TestCase):
                 table = steps.asks(flat, CAT)
                 cur, failed, order = lay, {}, route.unit_order(flat, lay)
                 self.assertGreater(len(order), 1)
+                done = {}
                 for u in order:
-                    r = steps.route_unit(flat, cur, CAT, u, asks=table)
+                    r = steps.route_unit(flat, cur, CAT, u, asks=table, units=done)
                     cur = r.layout
                     failed.update(r.failed)
+                    done.update(r.compiled)
                 self.assertEqual(entities(whole.layout), entities(cur))
                 self.assertEqual(whole.failed, failed)
+                # SPEC B9, U2: each unit keys and settles its hull as the whole route did it,
+                # its children's keys and hulls handed in (``units``), sealed units inside
+                # sealed units (power-shed) included
+                self.assertEqual({u: c["key"] for u, c in whole.compiled.items()},
+                                 {u: done[u]["key"] for u in whole.compiled})
+                self.assertEqual({u: c.get("hull") for u, c in whole.compiled.items()},
+                                 {u: done[u].get("hull") for u in whole.compiled})
 
     def test_a_unit_call_leaves_the_other_units_nets(self):
         """SPEC B9: a call for one unit lays that unit's nets only; the others are in ``left``
