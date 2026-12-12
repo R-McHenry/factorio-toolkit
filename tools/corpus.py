@@ -1522,6 +1522,37 @@ def check_entry(e, cat=None, flat=None, lay=None):
     return out
 
 
+def cmd_lua(es, cap=True):
+    """Each entry's design in the oracle's Lua mode (fkcore.oraclelua): its machines with every
+    net carried by script. Prints each sink's figure beside its ask, and each recipe's."""
+    from fkcore import oracle, oraclelua
+    from fkcore.catalog import Catalog
+    cat = Catalog.load()
+    for e in es:
+        try:
+            flat = elaborate(e, cat)
+            asks = {k: v for k, v in oracle_asks(e).items() if v is not None}
+            force = e.build.get("force") or {}
+            with oracle.Oracle(name="lua-" + e.name, research=force.get("research", "none")) as o:
+                r = oraclelua.run(o, flat, asks=asks, cap=cap)
+        except Exception as exc:                      # an entry the mode cannot stand is a line
+            print(f"{e.name}: {type(exc).__name__}: {str(exc)[:300]}")
+            continue
+        print(f"{e.name}: {r.groups} groups, {r.windows} windows, "
+              f"{'settled' if r.settled else 'not settled'}")
+        for row in r.rows:
+            if row.connected is None:
+                continue
+            ask = "" if row.asked is None else f" of {row.asked:g}"
+            print(f"  {row.connection} {row.item}: {row.got:.4g}/s{ask}")
+        for rec, d in sorted(r.made.items()):
+            made = ", ".join(f"{it} {v:.4g}/s" for it, v in d["products"].items())
+            print(f"  {rec}: {d['ran']} of {d['machines']} machines ran, {made}")
+        for name, why in r.left_out:
+            print(f"  left out: {name}: {why}")
+    return 0
+
+
 def cmd_check(es):
     from fkcore.catalog import Catalog
     cat = Catalog.load()
@@ -1558,6 +1589,9 @@ def main(argv=None):
     p.add_argument("--ticks", type=int, default=None, help="default: by the smallest ask")
     p.add_argument("--warm", type=int, default=None)
     p.add_argument("--jobs", type=int, default=1, help="oracles at once (oracle.pool)")
+    p = sub.add_parser("lua", help="the design with its nets carried by script (no routes)")
+    p.add_argument("name", nargs="?", default="all")
+    p.add_argument("--nocap", action="store_true", help="sinks take everything, not their ask")
     p = sub.add_parser("check")
     p.add_argument("name", nargs="?", default="all")
     p = sub.add_parser("route-json", help="route one entry round by round, print JSON")
@@ -1590,6 +1624,8 @@ def main(argv=None):
         return cmd_judge(es, a.brief, a.json)
     if a.cmd == "admit":
         return cmd_admit(es, a.ticks, a.warm, a.jobs)
+    if a.cmd == "lua":
+        return cmd_lua(es, not a.nocap)
     return cmd_check(es)
 
 
