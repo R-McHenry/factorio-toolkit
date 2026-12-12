@@ -117,7 +117,7 @@ class LaptopServer:
         # 3.0 (walker): the built-in mods to enable besides base ("space-age", "quality",
         # "elevated-rails"); None leaves the game's default, () turns them all off
         self.mods = mods
-        # 3.0 (machines): a folder of unpacked mods (C:\fk-mods\sb-mods for Sea Block), all
+        # 3.0 (machines): a folder of unpacked mods (C:\fk-mods\sb-mods-21 for Sea Block), all
         # enabled; each is linked (a junction) into the server's own mods folder, not copied
         self.mod_dir = mod_dir
         self.dir = os.path.join(BASE, name)
@@ -2906,7 +2906,7 @@ def check_recipe_boxes(which=None):
     a scratch surface of this test server; the fluid boxes the game makes live (fluid and
     prototype boxes of each) against ``Catalog.fluid_boxes``' recipe rule. ``which``:
     "space-age" (base + the overlay ``fk catalog learn --mod space-age`` makes) or "seablock"
-    (FK_PACK=seablock, its mods from C:\\fk-mods\\sb-mods); argv[2], both by default. Writes the
+    (FK_PACK=seablock, its mods from C:\\fk-mods\\sb-mods-21); argv[2], both by default. Writes the
     disagreements to out/laptop-server/recipeboxes-<which>.json."""
     import json as jsonmod
     import tempfile
@@ -2927,7 +2927,7 @@ def check_recipe_boxes(which=None):
             if game == "seablock":
                 os.environ["FK_PACK"], os.environ["FK_LEARNED"] = "seablock", ""
                 srv = LaptopServer("recipeboxes-sb", scenario="fk-play", mods=(),
-                                   mod_dir=os.environ.get("FK_SB_MODS", r"C:\fk-mods\sb-mods"),
+                                   mod_dir=os.environ.get("FK_SB_MODS", r"C:\fk-mods\sb-mods-21"),
                                    boot_s=120)
             else:
                 os.environ["FK_PACK"] = ""
@@ -3109,7 +3109,7 @@ rcon.print(helpers.table_to_json(o))"""
 
 def check_bobinserters():
     """3.0 (Bob's adjustable inserters, PLAN-BOB-INSERTERS): on a Sea Block server (its mods from
-    C:\\fk-mods\\sb-mods), robots build a pasted corner inserter, a range-2 plain inserter and a
+    C:\\fk-mods\\sb-mods-21), robots build a pasted corner inserter, a range-2 plain inserter and a
     plain one, and one single ghost (the refused-paste path) with vectors; each stands with the
     design's vectors, a diff finds all ok and no setting changed, and the area's blueprint reads
     back as the design's ``pick``/``drop``. Then a hand edit of the plain one's drop: the diff
@@ -3130,7 +3130,7 @@ def check_bobinserters():
         alone = codec.entity_json({"src": "lab:alone/i3", "name": "inserter", "x": ax, "y": ay,
                                    "direction": 0, "attrs": {"pick": "0,-1", "drop": "1,0"}}, 1)
         with LaptopServer("bobins", scenario="fk-play", mods=(),
-                          mod_dir=os.environ.get("FK_SB_MODS", r"C:\fk-mods\sb-mods"),
+                          mod_dir=os.environ.get("FK_SB_MODS", r"C:\fk-mods\sb-mods-21"),
                           boot_s=150) as srv:
             with srv.rcon() as r:
                 r.lua(link.lua_generate_area(s, f, (-64, -64, 63, 63)))

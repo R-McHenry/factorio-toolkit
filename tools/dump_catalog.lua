@@ -178,7 +178,15 @@ local function stack(list)
   for _, r in pairs(list or {}) do
     local row = { name = r.name, type = r.type, amount = r.amount }
     if r.amount_min then row.amount_min = r.amount_min; row.amount_max = r.amount_max end
-    if r.probability and r.probability ~= 1 then row.probability = r.probability end
+    -- 2.1 gives a product's chance as independent_probability and a shared roll's share of it,
+    -- shared_probability {min, max} (2.0: probability): the chance is their product
+    local pr = r.probability
+    if pr == nil and (r.independent_probability or r.shared_probability) then
+      local sh = r.shared_probability
+      pr = (r.independent_probability or 1) * (sh and (sh.max - sh.min) or 1)
+      pr = math.floor(pr * 1e9 + 0.5) / 1e9
+    end
+    if pr and pr ~= 1 then row.probability = pr end
     if r.fluidbox_index and r.fluidbox_index ~= 0 then row.fluidbox_index = r.fluidbox_index end
     if r.temperature then row.temperature = r.temperature end
     out[#out + 1] = row
@@ -205,7 +213,16 @@ local items = {}
 for name, it in pairs(prototypes.item) do
   if not it.parameter then
     local row = { name = name, stack_size = it.stack_size }
-    if it.fuel_value and it.fuel_value > 0 then row.fuel_value = it.fuel_value; row.fuel_category = it.fuel_category end
+    if it.fuel_value and it.fuel_value > 0 then row.fuel_value = it.fuel_value
+      -- 2.1 replaced fuel_category with fuel_categories (a set): the first by name, as before
+      row.fuel_category = try(function() return it.fuel_category end)
+      if not row.fuel_category then
+        local fl = {}
+        for k, v in pairs(try(function() return it.fuel_categories end) or {}) do fl[#fl + 1] = type(k) == "string" and k or v end
+        table.sort(fl)
+        row.fuel_category = fl[1]
+      end
+    end
     if it.place_result then row.place_result = it.place_result.name end
     items[#items + 1] = row
   end

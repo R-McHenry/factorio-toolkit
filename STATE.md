@@ -31,7 +31,14 @@ this file are in `git log -p STATE.md`.
     across both lanes; a net's own hand setting caps the hands step; a lane search stub is
     keyed `~NET/z<k>` and a rebuild keeps it;
   - `cliffs block | ignore` in the surface file: with `ignore`, cliff tiles are open to
-    routes, rows and poles, and `on-water-or-cliff` lists each cliff a design crosses.
+    routes, rows and poles, and `on-water-or-cliff` lists each cliff a design crosses;
+  - the Sea Block pack read from Factorio 2.1.27: Sea Block 0.7.0, Bob's 3.0.x and Angel's
+    2.1.x, built from the sources' `dev2.1` branches into `C:\fk-mods\sb-mods-21`
+    (LandfillPainting 2.0.0 and `fk-early-bots` 0.5.0 with their version line set to 2.1). On
+    a laptop server the kit setup lays its landfill and builds 16 of 16, and the adjustable
+    inserter check passes. In 2.1 a void recipe has no product, and a product's chance is
+    `independent_probability` times its share of `shared_probability`. The Sea Block server
+    on `computah-ct:/home/computah/sb` still holds the 2.0 mods.
 
 ## Tests
 

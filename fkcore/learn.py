@@ -185,6 +185,9 @@ local function stack(list)
     if x.amount_min then row.amount_min = x.amount_min row.amount_max = x.amount_max end
     -- 4.0.28: 2.1 names a product's chance independent_probability (2.0: probability)
     local pr = g(x, 'probability') or g(x, 'independent_probability')
+    -- a shared roll's share of the chance (2.1: shared_probability {min, max})
+    local sh = g(x, 'shared_probability')
+    if sh and g(x, 'probability') == nil then pr = (pr or 1) * (sh.max - sh.min) end
     if pr and pr ~= 1 then row.probability = pr end
     if x.extra_count_fraction and x.extra_count_fraction ~= 0 then row.extra_count_fraction = x.extra_count_fraction end
     if x.fluidbox_index and x.fluidbox_index ~= 0 then row.fluidbox_index = x.fluidbox_index end

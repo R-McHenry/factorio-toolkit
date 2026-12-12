@@ -18618,15 +18618,15 @@
         ],
         [
          1,
+         1
+        ],
+        [
+         -1,
+         1
+        ],
+        [
+         -1,
          -1
-        ],
-        [
-         -1,
-         1
-        ],
-        [
-         -1,
-         1
         ]
        ],
        "dir": 0,
@@ -19107,33 +19107,33 @@
   }
  },
  "mods": [
-  "CircuitProcessing 2.0.0",
+  "CircuitProcessing 2.1.0",
   "LandfillPainting 2.0.0",
-  "SeaBlock 0.6.0",
-  "angelsaddons-storage 2.0.1",
-  "angelsbioprocessing 2.0.3",
-  "angelsbioprocessinggraphics 2.0.0",
-  "angelspetrochem 2.0.3",
-  "angelspetrochemgraphics 2.0.1",
-  "angelsrefining 2.0.4",
-  "angelsrefininggraphics 2.0.0",
-  "angelssmelting 2.0.5",
-  "angelssmeltinggraphics 2.0.0",
-  "base 2.0.77",
-  "bobassembly 2.1.0",
-  "bobelectronics 2.1.1",
-  "bobequipment 2.1.0",
-  "bobinserters 2.0.4",
-  "boblibrary 2.1.0",
-  "boblogistics 2.1.1",
-  "bobmining 2.1.0",
-  "bobmodules 2.1.0",
-  "bobores 2.1.2",
-  "bobplates 2.1.1",
-  "bobpower 2.1.0",
-  "bobrevamp 2.1.1",
-  "bobtech 2.1.0",
-  "fk-early-bots 0.2.0"
+  "SeaBlock 0.7.0",
+  "angelsaddons-storage 2.1.2",
+  "angelsbioprocessing 2.1.3",
+  "angelsbioprocessinggraphics 2.1.0",
+  "angelspetrochem 2.1.4",
+  "angelspetrochemgraphics 2.1.0",
+  "angelsrefining 2.1.4",
+  "angelsrefininggraphics 2.1.0",
+  "angelssmelting 2.1.2",
+  "angelssmeltinggraphics 2.1.1",
+  "base 2.1.27",
+  "bobassembly 3.0.3",
+  "bobelectronics 3.0.1",
+  "bobequipment 3.0.0",
+  "bobinserters 3.0.0",
+  "boblibrary 3.0.2",
+  "boblogistics 3.0.3",
+  "bobmining 3.0.2",
+  "bobmodules 3.0.1",
+  "bobores 3.0.1",
+  "bobplates 3.0.3",
+  "bobpower 3.0.2",
+  "bobrevamp 3.0.1",
+  "bobtech 3.0.1",
+  "fk-early-bots 0.5.0"
  ],
  "notes": [
   "at: the connection's point inside the entity (relative to its centre) for the entity facing N, E, S, W; dir: the side it faces for an entity facing north",
@@ -19142,5 +19142,5 @@
  ],
  "recipes": {},
  "source": "tools/dump_catalog.lua: prototypes.entity[name].fluidbox_prototypes, static boxes only; recipes' live boxes come from catalog.py's recipe rule",
- "version": "2.0.77"
+ "version": "2.1.27"
 }

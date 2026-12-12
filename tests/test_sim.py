@@ -685,7 +685,7 @@ class SimFilesTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {"FK_PACK": "seablock", "FK_SIM_MODS": src}):
             with self.assertRaises(sim.SimError) as cm:
                 sim.Sim(run)._mods()
-            self.assertIn("no CircuitProcessing 2.0.0", str(cm.exception))
+            self.assertIn("no CircuitProcessing 2.1.0", str(cm.exception))
             with open(os.path.join(os.path.dirname(sim.__file__), "data", "packs", "seablock",
                                    "catalog.json"), encoding="utf-8") as fh:
                 want = [m.rsplit(" ", 1) for m in json.load(fh)["mods"]]
@@ -701,7 +701,7 @@ class SimFilesTest(unittest.TestCase):
             on = {m["name"]: m["enabled"] for m in json.load(fh)["mods"]}
         self.assertTrue(on["base"] and on["SeaBlock"] and on["angelsrefining"])
         self.assertFalse(on["space-age"] or on["quality"] or on["elevated-rails"])
-        self.assertTrue(os.path.exists(os.path.join(mods, "SeaBlock_0.6.0", "info.json")))
+        self.assertTrue(os.path.exists(os.path.join(mods, "SeaBlock_0.7.0", "info.json")))
         # 11-02: the live game's versions (fk sim fetch's live-mods.json) and its mod settings win
         # over the catalog's (a 0.2.1 sim against a 0.4.0 game ran its robots flat)
         for v in ("0.2.1", "0.4.0"):
@@ -720,7 +720,7 @@ class SimFilesTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {"FK_PACK": ""}):
             self.assertEqual(sim.Sim(run)._mods(), [])          # the base game: Factorio's own
         self.assertFalse(os.path.exists(mods))
-        self.assertTrue(os.path.exists(os.path.join(src, "SeaBlock_0.6.0", "info.json")))
+        self.assertTrue(os.path.exists(os.path.join(src, "SeaBlock_0.7.0", "info.json")))
 
     def test_the_lua_is_safe(self):
         for text in (sim._lua_fill((0, 0, 10, 10)), sim._lua_clear_marked((0, 0, 10, 10)),

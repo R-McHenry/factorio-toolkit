@@ -230,7 +230,7 @@ for name, p in pairs(prototypes.recipe) do
   local rows = {}
   for _, pr in pairs(p.products or {}) do
     rows[#rows + 1] = {name = pr.name, type = pr.type, amount = pr.amount, amount_min = pr.amount_min,
-      amount_max = pr.amount_max, probability = pr.probability,
+      amount_max = pr.amount_max, probability = pr.probability or ((pr.independent_probability or pr.shared_probability) and (pr.independent_probability or 1) * (pr.shared_probability and (pr.shared_probability.max - pr.shared_probability.min) or 1)) or nil,
       extra_count_fraction = pr.extra_count_fraction}
   end
   out[name] = rows

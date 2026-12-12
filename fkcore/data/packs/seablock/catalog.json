@@ -2814,10 +2814,10 @@
     "wire_reach": 9
    },
    "collision_box": [
-    -2.3984375,
-    -2.3984375,
-    2.3984375,
-    2.3984375
+    -2.19921875,
+    -2.19921875,
+    2.19921875,
+    2.19921875
    ],
    "crafting_categories": [
     "oil-processing",
@@ -2830,7 +2830,7 @@
     "source": "electric",
     "usage_w": 500000.00000000006
    },
-   "module_slots": 2,
+   "module_slots": 3,
    "name": "angels-oil-refinery-2",
    "placed_by": [
     "angels-oil-refinery-2"
@@ -2848,10 +2848,10 @@
     "wire_reach": 9
    },
    "collision_box": [
-    -2.3984375,
-    -2.3984375,
-    2.3984375,
-    2.3984375
+    -2.19921875,
+    -2.19921875,
+    2.19921875,
+    2.19921875
    ],
    "crafting_categories": [
     "oil-processing",
@@ -2864,7 +2864,7 @@
     "source": "electric",
     "usage_w": 600000
    },
-   "module_slots": 2,
+   "module_slots": 3,
    "name": "angels-oil-refinery-3",
    "placed_by": [
     "angels-oil-refinery-3"
@@ -2882,10 +2882,10 @@
     "wire_reach": 9
    },
    "collision_box": [
-    -2.3984375,
-    -2.3984375,
-    2.3984375,
-    2.3984375
+    -2.19921875,
+    -2.19921875,
+    2.19921875,
+    2.19921875
    ],
    "crafting_categories": [
     "oil-processing",
@@ -5700,7 +5700,6 @@
    ],
    "crafting_categories": [
     "advanced-crafting",
-    "basic-crafting",
     "crafting",
     "electronics",
     "parameters"
@@ -5737,7 +5736,6 @@
    ],
    "crafting_categories": [
     "advanced-crafting",
-    "basic-crafting",
     "crafting",
     "crafting-with-fluid",
     "electronics",
@@ -5776,7 +5774,6 @@
    ],
    "crafting_categories": [
     "advanced-crafting",
-    "basic-crafting",
     "crafting",
     "crafting-with-fluid",
     "electronics",
@@ -6037,7 +6034,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -6057,7 +6058,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -6212,7 +6217,6 @@
    ],
    "crafting_categories": [
     "advanced-crafting",
-    "basic-crafting",
     "crafting",
     "crafting-with-fluid",
     "electronics",
@@ -6251,7 +6255,6 @@
    ],
    "crafting_categories": [
     "advanced-crafting",
-    "basic-crafting",
     "crafting",
     "crafting-with-fluid",
     "electronics",
@@ -6290,7 +6293,6 @@
    ],
    "crafting_categories": [
     "advanced-crafting",
-    "basic-crafting",
     "crafting",
     "crafting-with-fluid",
     "electronics",
@@ -6518,7 +6520,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -6544,7 +6550,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -6570,7 +6580,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -6596,7 +6610,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -6646,7 +6664,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -6666,7 +6688,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -6687,7 +6713,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -6707,7 +6737,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -6943,7 +6977,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -6963,7 +7001,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -7064,7 +7106,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -7084,7 +7130,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -7105,7 +7155,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -7125,7 +7179,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -7683,7 +7741,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -7706,7 +7768,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -7729,7 +7795,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -7752,7 +7822,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.296875,
@@ -7772,7 +7846,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.296875,
@@ -7792,7 +7870,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.296875,
@@ -7812,7 +7894,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.19921875,
@@ -8257,7 +8343,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -8280,7 +8370,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -8303,7 +8397,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -8326,7 +8424,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -8417,7 +8519,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -8437,7 +8543,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -9165,10 +9275,10 @@
     "connectors": []
    },
    "collision_box": [
-    -1.3984375,
-    -1.3984375,
-    1.3984375,
-    1.3984375
+    -1.34765625,
+    -1.34765625,
+    1.34765625,
+    1.34765625
    ],
    "energy": {
     "drain_w": 0,
@@ -9191,10 +9301,10 @@
     "connectors": []
    },
    "collision_box": [
-    -1.3984375,
-    -1.3984375,
-    1.3984375,
-    1.3984375
+    -1.34765625,
+    -1.34765625,
+    1.34765625,
+    1.34765625
    ],
    "energy": {
     "drain_w": 0,
@@ -9217,10 +9327,10 @@
     "connectors": []
    },
    "collision_box": [
-    -1.8984375,
-    -1.8984375,
-    1.8984375,
-    1.8984375
+    -1.84765625,
+    -1.84765625,
+    1.84765625,
+    1.84765625
    ],
    "energy": {
     "drain_w": 0,
@@ -9243,10 +9353,10 @@
     "connectors": []
    },
    "collision_box": [
-    -1.8984375,
-    -1.8984375,
-    1.8984375,
-    1.8984375
+    -1.84765625,
+    -1.84765625,
+    1.84765625,
+    1.84765625
    ],
    "energy": {
     "drain_w": 0,
@@ -9269,10 +9379,10 @@
     "connectors": []
    },
    "collision_box": [
-    -1.8984375,
-    -1.8984375,
-    1.8984375,
-    1.8984375
+    -1.84765625,
+    -1.84765625,
+    1.84765625,
+    1.84765625
    ],
    "energy": {
     "drain_w": 0,
@@ -9295,10 +9405,10 @@
     "connectors": []
    },
    "collision_box": [
-    -0.8984375,
-    -0.8984375,
-    0.8984375,
-    0.8984375
+    -0.84765625,
+    -0.84765625,
+    0.84765625,
+    0.84765625
    ],
    "energy": {
     "drain_w": 0,
@@ -9321,10 +9431,10 @@
     "connectors": []
    },
    "collision_box": [
-    -0.8984375,
-    -0.8984375,
-    0.8984375,
-    0.8984375
+    -0.84765625,
+    -0.84765625,
+    0.84765625,
+    0.84765625
    ],
    "energy": {
     "drain_w": 0,
@@ -9347,10 +9457,10 @@
     "connectors": []
    },
    "collision_box": [
-    -0.8984375,
-    -0.8984375,
-    0.8984375,
-    0.8984375
+    -0.84765625,
+    -0.84765625,
+    0.84765625,
+    0.84765625
    ],
    "energy": {
     "drain_w": 0,
@@ -9629,7 +9739,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -9649,7 +9763,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -10062,7 +10180,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -10082,7 +10204,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -10123,7 +10249,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -10143,7 +10273,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -10497,7 +10631,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -10989,7 +11127,7 @@
    "energy": {
     "drain_w": 0,
     "output_w": 500000000000,
-    "priority": "tertiary",
+    "priority": "dynamic",
     "source": "electric"
    },
    "module_slots": 0,
@@ -11354,14 +11492,14 @@
     1.69921875,
     1.69921875
    ],
-   "construction_radius": 32,
+   "construction_radius": 44,
    "energy": {
-    "drain_w": 20000,
+    "drain_w": 5000,
     "priority": "secondary-input",
     "source": "electric",
-    "usage_w": 520000.00000000006
+    "usage_w": 405000
    },
-   "logistic_radius": 15,
+   "logistic_radius": 20,
    "module_slots": 0,
    "name": "fk-early-roboport",
    "placed_by": [
@@ -11380,9 +11518,9 @@
     "wire_reach": 9
    },
    "collision_box": [
-    -0.69921875,
+    -0.71875,
     -1.19921875,
-    0.69921875,
+    0.71875,
     1.19921875
    ],
    "energy": {},
@@ -11479,7 +11617,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.2890625,
@@ -11522,7 +11664,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.296875,
@@ -11584,7 +11730,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -11662,7 +11812,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -1.19921875,
@@ -11687,7 +11841,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.3984375,
@@ -12037,10 +12195,10 @@
     "wire_reach": 9
    },
    "collision_box": [
-    -2.3984375,
-    -2.3984375,
-    2.3984375,
-    2.3984375
+    -2.19921875,
+    -2.19921875,
+    2.19921875,
+    2.19921875
    ],
    "crafting_categories": [
     "oil-processing",
@@ -12128,7 +12286,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -12148,7 +12310,11 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -0.2890625,
@@ -12447,7 +12613,8 @@
     "connectors": [
      1,
      2
-    ]
+    ],
+    "wire_reach": 9
    },
    "collision_box": [
     -4.19921875,
@@ -12477,7 +12644,10 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ]
    },
    "collision_box": [
     -0.2890625,
@@ -12497,7 +12667,10 @@
   },
   {
    "circuit": {
-    "connectors": []
+    "connectors": [
+     1,
+     2
+    ]
    },
    "collision_box": [
     -0.2890625,
@@ -12648,10 +12821,10 @@
     "connectors": []
    },
    "collision_box": [
-    -1.3984375,
-    -1.3984375,
-    1.3984375,
-    1.3984375
+    -1.34765625,
+    -1.34765625,
+    1.34765625,
+    1.34765625
    ],
    "energy": {
     "drain_w": 0,
@@ -13676,10 +13849,6 @@
    "name": "angels-chemical-plant-4",
    "place_result": "angels-chemical-plant-4",
    "stack_size": 10
-  },
-  {
-   "name": "angels-chemical-void",
-   "stack_size": 200
   },
   {
    "name": "angels-chrome-ore",
@@ -16335,10 +16504,6 @@
    "stack_size": 10
   },
   {
-   "name": "angels-water-void",
-   "stack_size": 200
-  },
-  {
    "name": "angels-water-yellow-waste-barrel",
    "stack_size": 10
   },
@@ -16795,12 +16960,12 @@
   {
    "name": "bob-centrifuge-2",
    "place_result": "bob-centrifuge-2",
-   "stack_size": 50
+   "stack_size": 10
   },
   {
    "name": "bob-centrifuge-3",
    "place_result": "bob-centrifuge-3",
-   "stack_size": 50
+   "stack_size": 10
   },
   {
    "name": "bob-ceramic-pipe",
@@ -18491,7 +18656,7 @@
   {
    "name": "centrifuge",
    "place_result": "centrifuge",
-   "stack_size": 50
+   "stack_size": 10
   },
   {
    "name": "chemical-plant",
@@ -18646,6 +18811,10 @@
    "name": "electric-energy-interface",
    "place_result": "electric-energy-interface",
    "stack_size": 50
+  },
+  {
+   "name": "electric-energy-interface-equipment",
+   "stack_size": 1
   },
   {
    "name": "electric-engine-unit",
@@ -19520,33 +19689,33 @@
   }
  ],
  "mods": [
-  "CircuitProcessing 2.0.0",
+  "CircuitProcessing 2.1.0",
   "LandfillPainting 2.0.0",
-  "SeaBlock 0.6.0",
-  "angelsaddons-storage 2.0.1",
-  "angelsbioprocessing 2.0.3",
-  "angelsbioprocessinggraphics 2.0.0",
-  "angelspetrochem 2.0.3",
-  "angelspetrochemgraphics 2.0.1",
-  "angelsrefining 2.0.4",
-  "angelsrefininggraphics 2.0.0",
-  "angelssmelting 2.0.5",
-  "angelssmeltinggraphics 2.0.0",
-  "base 2.0.77",
-  "bobassembly 2.1.0",
-  "bobelectronics 2.1.1",
-  "bobequipment 2.1.0",
-  "bobinserters 2.0.4",
-  "boblibrary 2.1.0",
-  "boblogistics 2.1.1",
-  "bobmining 2.1.0",
-  "bobmodules 2.1.0",
-  "bobores 2.1.2",
-  "bobplates 2.1.1",
-  "bobpower 2.1.0",
-  "bobrevamp 2.1.1",
-  "bobtech 2.1.0",
-  "fk-early-bots 0.2.0"
+  "SeaBlock 0.7.0",
+  "angelsaddons-storage 2.1.2",
+  "angelsbioprocessing 2.1.3",
+  "angelsbioprocessinggraphics 2.1.0",
+  "angelspetrochem 2.1.4",
+  "angelspetrochemgraphics 2.1.0",
+  "angelsrefining 2.1.4",
+  "angelsrefininggraphics 2.1.0",
+  "angelssmelting 2.1.2",
+  "angelssmeltinggraphics 2.1.1",
+  "base 2.1.27",
+  "bobassembly 3.0.3",
+  "bobelectronics 3.0.1",
+  "bobequipment 3.0.0",
+  "bobinserters 3.0.0",
+  "boblibrary 3.0.2",
+  "boblogistics 3.0.3",
+  "bobmining 3.0.2",
+  "bobmodules 3.0.1",
+  "bobores 3.0.1",
+  "bobplates 3.0.3",
+  "bobpower 3.0.2",
+  "bobrevamp 3.0.1",
+  "bobtech 3.0.1",
+  "fk-early-bots 0.5.0"
  ],
  "recipes": [
   {
@@ -19987,7 +20156,7 @@
     {
      "amount": 1,
      "name": "angels-muon-fusion-catalyst",
-     "probability": 0.13333333333333333,
+     "probability": 0.133333333,
      "type": "item"
     },
     {
@@ -23573,6 +23742,11 @@
      "type": "item"
     },
     {
+     "amount": 5,
+     "name": "bob-topaz-5",
+     "type": "item"
+    },
+    {
      "amount": 1,
      "name": "bob-module-case",
      "type": "item"
@@ -24189,9 +24363,10 @@
      "type": "item"
     },
     {
-     "amount": 1,
+     "amount_max": 2,
+     "amount_min": 1,
      "name": "angels-crystal-full-raw",
-     "probability": 0.25,
+     "probability": 0.5,
      "type": "item"
     }
    ]
@@ -24216,9 +24391,10 @@
      "type": "item"
     },
     {
-     "amount": 1,
+     "amount_max": 2,
+     "amount_min": 1,
      "name": "angels-crystal-shard-raw",
-     "probability": 0.35,
+     "probability": 0.7,
      "type": "item"
     }
    ]
@@ -24243,9 +24419,10 @@
      "type": "item"
     },
     {
-     "amount": 1,
+     "amount_max": 2,
+     "amount_min": 1,
      "name": "angels-crystal-splinter-raw",
-     "probability": 0.45,
+     "probability": 0.9,
      "type": "item"
     }
    ]
@@ -25135,7 +25312,7 @@
      "type": "item"
     },
     {
-     "amount": 10,
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
      "type": "item"
     }
@@ -25143,7 +25320,7 @@
    "name": "angels-catalyst-metal-red",
    "products": [
     {
-     "amount": 10,
+     "amount": 1,
      "name": "angels-catalyst-metal-red",
      "type": "item"
     }
@@ -25165,7 +25342,7 @@
      "type": "item"
     },
     {
-     "amount": 10,
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
      "type": "item"
     }
@@ -25173,7 +25350,7 @@
    "name": "angels-catalyst-metal-yellow",
    "products": [
     {
-     "amount": 10,
+     "amount": 1,
      "name": "angels-catalyst-metal-yellow",
      "type": "item"
     }
@@ -25204,7 +25381,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-green",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -25716,14 +25900,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-alien-spores",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25737,14 +25914,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-acetone",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25758,14 +25928,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-acid",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25779,14 +25942,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-allylchlorid",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25800,14 +25956,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-ammonia",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25821,14 +25970,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-ammonium-chloride",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25842,14 +25984,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-benzene",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25863,14 +25998,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-butadiene",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25884,14 +26012,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-butane",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25905,14 +26026,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-carbon-dioxide",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25926,14 +26040,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-carbon-monoxide",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25948,14 +26055,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-chlor-methane",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25969,14 +26069,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-chlorine",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -25990,14 +26083,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-compressed-air",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26011,14 +26097,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-dimethylamine",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26032,14 +26111,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-dimethylhydrazine",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26053,14 +26125,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-dinitrogen-tetroxide",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26074,14 +26139,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-epichlorohydrin",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26095,14 +26153,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-ethane",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26116,14 +26167,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-ethanol",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26137,14 +26181,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-ethylene",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26158,14 +26195,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-formaldehyde",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26179,14 +26209,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-hydrazine",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26200,14 +26223,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-hydrogen",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26221,14 +26237,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-hydrogen-chloride",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26242,14 +26251,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-hydrogen-fluoride",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26263,14 +26265,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-hydrogen-sulfide",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26284,14 +26279,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-melamine",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26305,14 +26293,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-methane",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26326,14 +26307,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-methanol",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26347,14 +26321,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-methylamine",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26368,14 +26335,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-monochloramine",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26390,14 +26350,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-natural-1",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26411,14 +26364,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-nitrogen",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26432,14 +26378,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-nitrogen-dioxide",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26453,14 +26392,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-nitrogen-monoxide",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26474,14 +26406,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-oxygen",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26495,14 +26420,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-propene",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26516,14 +26434,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-raw-1",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26537,14 +26448,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-residual",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26558,14 +26462,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-silane",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26579,14 +26476,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-sulfur-dioxide",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26600,14 +26490,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-synthesis",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26621,14 +26504,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-tungsten-hexafluoride",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26642,14 +26518,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-gas-urea",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26663,14 +26532,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-bisphenol-a",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26684,14 +26546,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-chlorauric-acid",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26706,14 +26561,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-condensates",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26727,14 +26575,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-cupric-chloride-solution",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26748,14 +26589,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-ethylbenzene",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26769,14 +26603,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-ferric-chloride-solution",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26790,14 +26617,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-fuel-oil",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26812,14 +26632,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-glycerol",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26833,14 +26646,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-hexachloroplatinic-acid",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26854,14 +26660,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-hexafluorosilicic-acid",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26875,14 +26674,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-hydrochloric-acid",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26896,14 +26688,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-hydrofluoric-acid",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26917,14 +26702,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-mineral-oil",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26939,14 +26717,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-multi-phase-oil",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26960,14 +26731,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-naphtha",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -26981,14 +26745,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-ngl",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -27002,14 +26759,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-nitric-acid",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -27023,14 +26773,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-perchloric-acid",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -27044,14 +26787,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-phenol",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -27065,14 +26801,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-polyethylene",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -27086,14 +26815,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-styrene",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -27107,14 +26829,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-titanium-tetrachloride",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -27129,14 +26844,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-toluene",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -27150,14 +26858,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-trichlorosilane",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -27171,14 +26872,7 @@
     }
    ],
    "name": "angels-chemical-void-angels-liquid-tungstic-acid",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -27192,14 +26886,7 @@
     }
    ],
    "name": "angels-chemical-void-crude-oil",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -27213,14 +26900,7 @@
     }
    ],
    "name": "angels-chemical-void-lubricant",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-chemical-void",
@@ -27234,14 +26914,7 @@
     }
    ],
    "name": "angels-chemical-void-sulfuric-acid",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-chemical-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "crafting",
@@ -27395,7 +27068,14 @@
     },
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-red",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -28121,7 +27801,7 @@
     {
      "amount": 1,
      "name": "angels-crystal-grindstone",
-     "probability": 0.6666666666666666,
+     "probability": 0.666666667,
      "type": "item"
     }
    ]
@@ -28192,7 +27872,7 @@
     {
      "amount": 1,
      "name": "angels-crystal-grindstone",
-     "probability": 0.6666666666666666,
+     "probability": 0.666666667,
      "type": "item"
     }
    ]
@@ -28258,7 +27938,7 @@
     {
      "amount": 1,
      "name": "angels-crystal-grindstone",
-     "probability": 0.6666666666666666,
+     "probability": 0.666666667,
      "type": "item"
     }
    ]
@@ -28694,7 +28374,7 @@
     {
      "amount": 1,
      "name": "angels-crystal-grindstone",
-     "probability": 0.6666666666666666,
+     "probability": 0.666666667,
      "type": "item"
     }
    ]
@@ -28821,7 +28501,7 @@
     {
      "amount": 1,
      "name": "angels-crystal-grindstone",
-     "probability": 0.6666666666666666,
+     "probability": 0.666666667,
      "type": "item"
     }
    ]
@@ -28887,7 +28567,7 @@
     {
      "amount": 1,
      "name": "angels-crystal-grindstone",
-     "probability": 0.6666666666666666,
+     "probability": 0.666666667,
      "type": "item"
     }
    ]
@@ -29108,7 +28788,7 @@
     {
      "amount": 1,
      "name": "angels-crystal-grindstone",
-     "probability": 0.6666666666666666,
+     "probability": 0.666666667,
      "type": "item"
     }
    ]
@@ -29225,7 +28905,7 @@
     {
      "amount": 1,
      "name": "angels-crystal-grindstone",
-     "probability": 0.6666666666666666,
+     "probability": 0.666666667,
      "type": "item"
     }
    ]
@@ -29291,7 +28971,7 @@
     {
      "amount": 1,
      "name": "angels-crystal-grindstone",
-     "probability": 0.6666666666666666,
+     "probability": 0.666666667,
      "type": "item"
     }
    ]
@@ -29441,7 +29121,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-yellow",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -29857,31 +29544,19 @@
     {
      "amount": 5,
      "name": "angels-desert-1-seed",
-     "probability": 0.4,
+     "probability": 0.45,
      "type": "item"
     },
     {
      "amount": 5,
      "name": "angels-desert-2-seed",
-     "probability": 0.3,
+     "probability": 0.35,
      "type": "item"
     },
     {
      "amount": 5,
      "name": "angels-desert-3-seed",
      "probability": 0.2,
-     "type": "item"
-    },
-    {
-     "amount": 5,
-     "name": "angels-desert-4-seed",
-     "probability": 0.1,
-     "type": "item"
-    },
-    {
-     "amount": 5,
-     "name": "angels-desert-5-seed",
-     "probability": 0.05,
      "type": "item"
     }
    ]
@@ -29902,31 +29577,31 @@
     {
      "amount": 5,
      "name": "angels-desert-1-seed",
-     "probability": 0.8,
+     "probability": 0.1,
      "type": "item"
     },
     {
      "amount": 5,
      "name": "angels-desert-2-seed",
-     "probability": 0.6,
+     "probability": 0.15,
      "type": "item"
     },
     {
      "amount": 5,
      "name": "angels-desert-3-seed",
-     "probability": 0.4,
-     "type": "item"
-    },
-    {
-     "amount": 5,
-     "name": "angels-desert-4-seed",
      "probability": 0.2,
      "type": "item"
     },
     {
      "amount": 5,
+     "name": "angels-desert-4-seed",
+     "probability": 0.35,
+     "type": "item"
+    },
+    {
+     "amount": 5,
      "name": "angels-desert-5-seed",
-     "probability": 0.1,
+     "probability": 0.2,
      "type": "item"
     }
    ]
@@ -31031,14 +30706,14 @@
    "name": "angels-fish-keeping-0",
    "products": [
     {
-     "amount": 2,
+     "amount": 3,
      "name": "raw-fish",
      "type": "item"
     },
     {
      "amount": 1,
      "name": "raw-fish",
-     "probability": 0.5,
+     "probability": 0.25,
      "type": "item"
     },
     {
@@ -31433,7 +31108,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-blue",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -31533,7 +31215,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-green",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -31658,7 +31347,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-blue",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -31718,7 +31414,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-blue",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -32170,7 +31873,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-yellow",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -32448,7 +32158,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-green",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -32504,7 +32221,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-green",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -32721,7 +32445,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "sb-catalyst-metal-purple",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -32956,7 +32687,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-blue",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -33041,7 +32779,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-green",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -33327,7 +33072,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-green",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -34107,7 +33859,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "sb-catalyst-metal-purple",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -34152,7 +33911,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "sb-catalyst-metal-purple",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -36310,7 +36076,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-green",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -38789,7 +38562,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "sb-catalyst-metal-purple",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -38974,7 +38754,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-yellow",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -39254,7 +39041,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-blue",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -39319,7 +39113,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-blue",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -39899,7 +39700,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-blue",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -40070,7 +39878,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-green",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -40132,7 +39947,14 @@
    "products": [
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-green",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -40914,12 +40736,6 @@
     {
      "amount": 1,
      "name": "angels-americium-241",
-     "type": "item"
-    },
-    {
-     "amount": 1,
-     "name": "angels-americium-241",
-     "probability": 0.95,
      "type": "item"
     },
     {
@@ -42962,7 +42778,7 @@
    ]
   },
   {
-   "category": "angels-manual-crafting",
+   "category": "hand-crafting",
    "enabled": false,
    "energy": 4,
    "hidden": true,
@@ -43521,7 +43337,7 @@
    ]
   },
   {
-   "category": "angels-manual-crafting",
+   "category": "hand-crafting",
    "enabled": false,
    "energy": 4,
    "hidden": true,
@@ -53912,7 +53728,14 @@
     },
     {
      "amount": 1,
+     "name": "sb-catalyst-metal-purple",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     },
     {
@@ -54097,7 +53920,14 @@
     },
     {
      "amount": 1,
+     "name": "angels-catalyst-metal-blue",
+     "probability": 0.9,
+     "type": "item"
+    },
+    {
+     "amount": 1,
      "name": "angels-catalyst-metal-carrier",
+     "probability": 0.1,
      "type": "item"
     }
    ]
@@ -56159,31 +55989,19 @@
     {
      "amount": 5,
      "name": "angels-swamp-1-seed",
-     "probability": 0.4,
+     "probability": 0.45,
      "type": "item"
     },
     {
      "amount": 5,
      "name": "angels-swamp-2-seed",
-     "probability": 0.3,
+     "probability": 0.35,
      "type": "item"
     },
     {
      "amount": 5,
      "name": "angels-swamp-3-seed",
      "probability": 0.2,
-     "type": "item"
-    },
-    {
-     "amount": 5,
-     "name": "angels-swamp-4-seed",
-     "probability": 0.1,
-     "type": "item"
-    },
-    {
-     "amount": 5,
-     "name": "angels-swamp-5-seed",
-     "probability": 0.05,
      "type": "item"
     }
    ]
@@ -56204,31 +56022,31 @@
     {
      "amount": 5,
      "name": "angels-swamp-1-seed",
-     "probability": 0.8,
+     "probability": 0.1,
      "type": "item"
     },
     {
      "amount": 5,
      "name": "angels-swamp-2-seed",
-     "probability": 0.6,
+     "probability": 0.15,
      "type": "item"
     },
     {
      "amount": 5,
      "name": "angels-swamp-3-seed",
-     "probability": 0.4,
-     "type": "item"
-    },
-    {
-     "amount": 5,
-     "name": "angels-swamp-4-seed",
      "probability": 0.2,
      "type": "item"
     },
     {
      "amount": 5,
+     "name": "angels-swamp-4-seed",
+     "probability": 0.35,
+     "type": "item"
+    },
+    {
+     "amount": 5,
      "name": "angels-swamp-5-seed",
-     "probability": 0.1,
+     "probability": 0.2,
      "type": "item"
     }
    ]
@@ -56721,31 +56539,19 @@
     {
      "amount": 5,
      "name": "angels-temperate-1-seed",
-     "probability": 0.4,
+     "probability": 0.45,
      "type": "item"
     },
     {
      "amount": 5,
      "name": "angels-temperate-2-seed",
-     "probability": 0.3,
+     "probability": 0.35,
      "type": "item"
     },
     {
      "amount": 5,
      "name": "angels-temperate-3-seed",
      "probability": 0.2,
-     "type": "item"
-    },
-    {
-     "amount": 5,
-     "name": "angels-temperate-4-seed",
-     "probability": 0.1,
-     "type": "item"
-    },
-    {
-     "amount": 5,
-     "name": "angels-temperate-5-seed",
-     "probability": 0.05,
      "type": "item"
     }
    ]
@@ -56766,31 +56572,31 @@
     {
      "amount": 5,
      "name": "angels-temperate-1-seed",
-     "probability": 0.8,
+     "probability": 0.1,
      "type": "item"
     },
     {
      "amount": 5,
      "name": "angels-temperate-2-seed",
-     "probability": 0.6,
+     "probability": 0.15,
      "type": "item"
     },
     {
      "amount": 5,
      "name": "angels-temperate-3-seed",
-     "probability": 0.4,
-     "type": "item"
-    },
-    {
-     "amount": 5,
-     "name": "angels-temperate-4-seed",
      "probability": 0.2,
      "type": "item"
     },
     {
      "amount": 5,
+     "name": "angels-temperate-4-seed",
+     "probability": 0.35,
+     "type": "item"
+    },
+    {
+     "amount": 5,
      "name": "angels-temperate-5-seed",
-     "probability": 0.1,
+     "probability": 0.2,
      "type": "item"
     }
    ]
@@ -58799,14 +58605,7 @@
     }
    ],
    "name": "angels-water-void-angels-crystal-seedling",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -58820,14 +58619,7 @@
     }
    ],
    "name": "angels-water-void-angels-crystal-slurry",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -58841,14 +58633,7 @@
     }
    ],
    "name": "angels-water-void-angels-liquid-aqueous-sodium-hydroxide",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -58862,14 +58647,7 @@
     }
    ],
    "name": "angels-water-void-angels-liquid-coolant",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -58883,14 +58661,7 @@
     }
    ],
    "name": "angels-water-void-angels-mineral-sludge",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -58904,14 +58675,7 @@
     }
    ],
    "name": "angels-water-void-angels-slag-slurry",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -58925,14 +58689,7 @@
     }
    ],
    "name": "angels-water-void-angels-thermal-water",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -58946,14 +58703,7 @@
     }
    ],
    "name": "angels-water-void-angels-water-concentrated-mud",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -58967,14 +58717,7 @@
     }
    ],
    "name": "angels-water-void-angels-water-green-waste",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -58988,14 +58731,7 @@
     }
    ],
    "name": "angels-water-void-angels-water-greenyellow-waste",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -59009,14 +58745,7 @@
     }
    ],
    "name": "angels-water-void-angels-water-heavy-mud",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -59030,14 +58759,7 @@
     }
    ],
    "name": "angels-water-void-angels-water-light-mud",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -59051,14 +58773,7 @@
     }
    ],
    "name": "angels-water-void-angels-water-mineralized",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -59072,14 +58787,7 @@
     }
    ],
    "name": "angels-water-void-angels-water-purified",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -59093,14 +58801,7 @@
     }
    ],
    "name": "angels-water-void-angels-water-red-waste",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -59114,14 +58815,7 @@
     }
    ],
    "name": "angels-water-void-angels-water-saline",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -59135,14 +58829,7 @@
     }
    ],
    "name": "angels-water-void-angels-water-thin-mud",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -59156,14 +58843,7 @@
     }
    ],
    "name": "angels-water-void-angels-water-viscous-mud",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -59177,14 +58857,7 @@
     }
    ],
    "name": "angels-water-void-angels-water-yellow-waste",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-water-void",
@@ -59198,14 +58871,7 @@
     }
    ],
    "name": "angels-water-void-water",
-   "products": [
-    {
-     "amount": 1,
-     "name": "angels-water-void",
-     "probability": 0,
-     "type": "item"
-    }
-   ]
+   "products": []
   },
   {
    "category": "angels-barreling-pump",
@@ -59874,6 +59540,12 @@
      "name": "angels-solid-crystal-tipped-saw",
      "probability": 0.95,
      "type": "item"
+    },
+    {
+     "amount": 1,
+     "name": "angels-solid-saw",
+     "probability": 0.05,
+     "type": "item"
     }
    ]
   },
@@ -59905,6 +59577,12 @@
      "amount": 1,
      "name": "angels-solid-crystal-full-saw",
      "probability": 0.99,
+     "type": "item"
+    },
+    {
+     "amount": 1,
+     "name": "angels-solid-crystal-tipped-saw",
+     "probability": 0.01,
      "type": "item"
     }
    ]
@@ -81021,17 +80699,17 @@
    "energy": 2,
    "ingredients": [
     {
-     "amount": 2,
+     "amount": 4,
      "name": "iron-gear-wheel",
      "type": "item"
     },
     {
-     "amount": 3,
+     "amount": 6,
      "name": "bob-basic-circuit-board",
      "type": "item"
     },
     {
-     "amount": 4,
+     "amount": 8,
      "name": "iron-plate",
      "type": "item"
     }
@@ -81051,17 +80729,17 @@
    "energy": 2,
    "ingredients": [
     {
-     "amount": 2,
+     "amount": 4,
      "name": "iron-gear-wheel",
      "type": "item"
     },
     {
-     "amount": 3,
+     "amount": 6,
      "name": "bob-basic-circuit-board",
      "type": "item"
     },
     {
-     "amount": 4,
+     "amount": 8,
      "name": "iron-plate",
      "type": "item"
     }
@@ -82644,12 +82322,12 @@
      "type": "item"
     },
     {
-     "amount": 5,
+     "amount": 2,
      "name": "copper-plate",
      "type": "item"
     },
     {
-     "amount": 2,
+     "amount": 1,
      "name": "steel-plate",
      "type": "item"
     }
@@ -82657,7 +82335,7 @@
    "name": "piercing-shotgun-shell",
    "products": [
     {
-     "amount": 1,
+     "amount": 2,
      "name": "piercing-shotgun-shell",
      "type": "item"
     }
@@ -85578,5 +85256,5 @@
    ]
   }
  ],
- "version": "2.0.77"
+ "version": "2.1.27"
 }
