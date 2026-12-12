@@ -76,7 +76,15 @@ this file are in `git log -p STATE.md`.
   journal, status; the replica pulled, read paused at its tick, stopped. 50 gateway calls,
   slowest 19 ms. The claim beside the first was refused in that run: the script's second
   area began on the first one's last cell (since put right, not rerun).
-- **Promises:** `tools\spec_status.py` reads 124: 81 tested, 43 untested (G 20, V 9, L 4, D 2,
+- **Full run (12-12, `12dce18f`, sim plans):** 3643 tests in 24 min; the five modules above
+  fail as before, none in the sim. `test_unit_hosts` failed once in that run (`gear: cannot
+  reach` in `test_mall_shared_routes_nine_of_nine_on_shared_belts`) and passes alone.
+- **Sim plans live (12-12, `12dce18f`):** `tools\laptop_server.py sim-plan` on the laptop's
+  2.1.27, a fresh map: the save and the repeating trigger act at the first look and every 20 s,
+  the `[ at +30s, paste ]` block pastes 1800 ticks in, and `[ when ghosts>=2, save ]` holds
+  in that same look; the play runs on to its end line. The plan sets no speed, so its game
+  minute took 66 s of wall time at speed 1.
+- **Promises:** `tools\spec_status.py` reads 133: 90 tested, 43 untested (G 20, V 9, L 4, D 2,
   F 2, O 2, R 1, T 1, N 1, W 1).
 - `tests\golden\steps.json` is taken from `main` as it stands.
 
