@@ -5,8 +5,8 @@ source and the build script: an AI or a person. Each promise has an id and is wr
 can check it.
 
 It covers geometry, the layout, nets, asks, the judge, the build script, the oracle, pictures,
-the corpus, how a sim plan runs and covers (power poles, roboports, beacons). It does not yet
-cover circuits, templates, placement or terrain.
+the corpus, how a sim plan runs, covers (power poles, roboports, beacons) and the language. It
+does not yet cover the rest of circuits, placement or terrain.
 
 - **D1.** This file is the only normative description of the toolkit's behaviour.
 - **D2.** Every promise has an id. A test that checks a promise names its id.
@@ -544,3 +544,127 @@ poles, roboports and beacons.
 - **Q11.** Each cover has a check that is a call (B10). It reads a layout as it stands, whatever
   laid it, and reports the same findings. A kept cover that no longer serves its targets is
   reported on every build that runs the check.
+
+## 17. The language
+
+Each promise in this part carries a mark. **(as built)** is the toolkit as it stands.
+**(changed)** and **(new)** are the language as designed and are not in the toolkit yet; where
+one differs from an earlier part, the list at the end of this part names the promise it replaces.
+
+**Files and names**
+
+- **M1.** (as built) Source is `.fk` text. A file holds module definitions, kind definitions,
+  parameters, and the statements of its top level, which is itself a design.
+- **M2.** (as built) `import NAME from "FILE"` brings in a module or a kind of another file.
+- **M3.** (as built) Every instance, port and net has a path: its own name after the names of
+  the instances it stands inside. A path is stable across builds. A build script names things
+  by path.
+- **M4.** (as built) A line the parser refuses says the line to write instead.
+
+**Instances and kinds**
+
+- **M5.** (as built) An instance is `name = Kind<params> @(x, y, rot r)`: a kind, its
+  parameters, its origin cell and its turn (G8).
+- **M6.** (changed) A kind is a module, a `Stack` or a `Literal`. The core has no machine
+  kinds, no row kinds and no bus kind.
+- **M7.** (as built) `kind Name = Kind<params>` names a kind with some parameters filled.
+
+**Parameters and expressions**
+
+- **M8.** (changed) A module or a file may declare parameters, each with or without a default.
+  `$name` stands for the parameter's value.
+- **M9.** (new) A number may be written as an expression over parameters: `+ - * /`,
+  parentheses, `ceil`, `floor`, `min`, `max`. An expression has no conditions, no loops and
+  no calls into a game or a catalog.
+- **M10.** (new) Where a whole number is expected, an expression that gives a fraction is an
+  error that names `ceil` and `floor` (G23). A unit is written outside the expression:
+  `rate=($columns * 0.9)/s`.
+- **M11.** (changed) A parameter with no default and no value from the build script is reported
+  by name, as is every expression that depends on it. The toolkit never picks a value.
+- **M12.** (new) Every build reports each parameter and expression with the value it came to.
+
+**Modules**
+
+- **M13.** (changed) A module is a named design with parameters, ports and statements. It may
+  state its area as a `box` or a `shape` about its origin (G3). A box's cells may be
+  expressions.
+- **M14.** (changed) Nothing outside a module reaches inside it except through a port: no net,
+  no wire and no power net. This holds whether or not the module states an area.
+- **M15.** (changed) Which modules are routed and stored as one is the build script's choice.
+
+**Ports**
+
+- **M16.** (as built) An edge port is the edge of one of the module's cells (G13, G14). A belt
+  or a pipe crosses it.
+- **M17.** (new) A cell port is a set of the module's cells. An inserter outside the module
+  takes from one of those cells or drops into one.
+- **M18.** (changed) A wire port names an entity of the module's Literal and one of that
+  entity's connectors. It makes connectivity only and states no signals.
+- **M19.** (changed) Every module has one power port, which need not be written. A switch
+  module has two written power ports, each a copper connector on a named entity.
+- **M20.** (as built) An edge port or a cell port states its direction and its items, and
+  carries its own ask (A5). Where the port stands on a machine, the ask comes from the
+  Literal's entity: its recipe, modules and beacons (A2).
+
+**Stacks**
+
+- **M21.** (changed) `Stack<cell=Module, n=COUNT>` is COUNT instances of one module in a line.
+  The module's mating ports come in pairs, and each pair meets when one cell stands after
+  another. The step from one cell to the next follows from the mating.
+- **M22.** (as built) A cell's other ports are named by index: `s[k].p`, `s[-1].p` for the
+  last cell, `s[*].p` for every cell. A port that neither mates nor is named by a net is
+  reported as a warning.
+
+**Nets and power nets**
+
+- **M23.** (changed) A net is `net name [words]: drivers -> consumers`. Every connection is a
+  port, by path.
+- **M24.** (changed) The words a net may carry are its reach mode (N3), `hold` (S5) and
+  `limited`. A connection may carry `rate=` and `intermittent`.
+- **M25.** (changed) `intermittent` requires a rate. The route must carry that rate at the
+  connection, tested with the net's other consumers not drawing, and the connection is left out
+  of their test. `rate=0` means only joining is owed.
+- **M26.** (changed) A power net is written only to reach a switch's port:
+  `power labs: sw.right -> labfield.power`. Every other power port is in its parent's power
+  net. The build gives each power port a net id, and two things are electrically apart exactly
+  when their ids differ.
+
+**Literals and settings**
+
+- **M27.** (changed) `Literal<file=...>` brings in a blueprint or an entity list whole, about
+  the Literal's origin (G19). Its entities are the player's (S3). A Literal has no ports and
+  is never a connection.
+- **M28.** (changed) `set ENTITY: field = value` sets a game field of a named entity of the
+  module's Literal. The value may be a parameter or an expression.
+
+**The library and free data**
+
+- **M29.** (changed) The library is `.fk` source shipped with the toolkit. It holds every
+  machine, row, cell, switch and bus. A player reads it, copies it and changes it. Nothing in
+  it is known to the core by name.
+- **M30.** (new) An instance, a module, a net, a port or a file may carry
+  `data { key = value, ... }`. The toolkit gives it no meaning and hands it to the build script
+  with the thing's path. A change to `data` alone changes no step's result (U2).
+- **M31.** (changed) The language assumes poles, roboports and beacons are laid by the build's
+  cover tools (part 16). The power cover takes the power net ids as input, lays one network for
+  each id, and joins no poles of different ids.
+
+**What this part replaces**
+
+- N1's "what it attaches to" is a port only (M23); a machine or a chest is reached through a
+  port of the module that holds it.
+- G13's chest edge is a cell port of one cell (M17).
+- A6 and A9: an intermittent connection states a rate and is owed it alone (M25).
+- Part 1's "unit" is a module the build script routes and stores as one (M15).
+- H3's asking, and a net's width and lane, are router options in the build script; `lanes`,
+  `width`, `lane` and `split` are not words of the language (M24).
+- B11 gains searching by instance path (M3).
+- Not written in source: `size`, `n=auto`, `machine=auto`, `modules=auto`, `tiers`, `dnp`,
+  `retired`, `temporary`, `built=`, `assert`, `expect`, `settings` lines, `buffer`, `power` and
+  `robots` cover lines, `copper`, `cb.`, `bp.`, `when`, `signal`, `behave`.
+
+**Not yet covered**
+
+- What is left of circuits beyond wire ports and `set`.
+- How the power cover serves a switch's two sides. It waits on a measurement in the game:
+  whether poles pasted from a blueprint keep only the copper wires the blueprint lists.
