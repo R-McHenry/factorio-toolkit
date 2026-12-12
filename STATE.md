@@ -32,6 +32,14 @@ this file are in `git log -p STATE.md`.
     keyed `~NET/z<k>` and a rebuild keeps it;
   - `cliffs block | ignore` in the surface file: with `ignore`, cliff tiles are open to
     routes, rows and poles, and `on-water-or-cliff` lists each cliff a design crosses;
+  - sim plans (SPEC section 15): every statement of a plan starts when the play does, as a
+    trigger; `[ ]` blocks run their items one after another, `( )` blocks together; `end TIME`
+    is optional (with none the play ends once every statement is done); one time driver looks
+    every 10 game seconds while something waits on a condition and at each `at` time;
+    checkpoints keyed on what had started (`sim.plan_key`). The play spine is gone: `run N`, a
+    top-level `at` or `when`, and `when ... by` are refused with the line to write;
+    `fk sim run` and `until` play `end +N` and `end T`; `explore best --to` writes one `[ ]`
+    chain. `tools\laptop_server.py sim-plan` checks it on a 2.1.27 planner;
   - the Sea Block pack read from Factorio 2.1.27: Sea Block 0.7.0, Bob's 3.0.x and Angel's
     2.1.x, built from the sources' `dev2.1` branches into `C:\fk-mods\sb-mods-21`
     (LandfillPainting 2.0.0 and `fk-early-bots` 0.5.0 with their version line set to 2.1). On
@@ -113,7 +121,7 @@ Factorio 2.1.27, in the oracle. The table is in `corpus\BASELINE.md`.
   chest the model is 4% under for a long-handed inserter.
 - **The lane search:** the rule `_ahead`, which bends a trunk round an unbounded provider
   chest.
-- **The run and play code** (outside the spec; not kept working):
+- **The run and play code** (outside the spec but for sim plans, section 15; not kept working):
   `C:\Users\Admin\zybo\factorio-design\assessment-20261210\RUN-PLAY-NOTES.md` lists what is
   needed of it, its duplicates and what is removable.
 - **Live pictures** are planned, not specced:

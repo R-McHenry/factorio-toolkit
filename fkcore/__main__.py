@@ -2182,7 +2182,7 @@ def _sim(a, cat):
             kind, n = simmod.ticks_of(word)
             if s.state() is None:
                 raise simmod.SimError("the planner is not running (fk sim start)")
-            line = f"run {n}" if v == "run" else (f"at +{n}" if kind == "+" else f"at {n}")
+            line = f"end +{n}" if v == "run" or kind == "+" else f"end {n}"
             script = os.path.join(s.root, "run.sim")
             with open(script, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(f"# fk sim {v} {word}\n{line}\n")
@@ -2207,8 +2207,9 @@ def _sim(a, cat):
             area = simmod._area(one("X0,Y0,X1,Y1"))
             print(s.remove(area) if v == "remove" else s.decon(area))
         elif v == "play":
-            # 3.8: checkpoints at every at/run line (--fresh: from the top all the same), and a
-            # line a game minute, into SCRIPT's .log and its probes into SCRIPT's .jsonl
+            # 12-12: every statement starts at once; checkpoints keyed on what had started
+            # (--fresh: from the top all the same), and a line a game minute, into SCRIPT's .log
+            # and its probes into SCRIPT's .jsonl
             # 4.0.13: the runner plays it (Playback); this command holds --wait S at most
             # (default 30) or to its end with --to-end, then says where the play stands
             fresh = "--fresh" in rest
@@ -2216,8 +2217,8 @@ def _sim(a, cat):
             wait, to_end = bound()
             path = os.path.abspath(one("SCRIPT [--fresh] [--wait S | --to-end]"))
             with open(path, encoding="utf-8") as fh:
-                steps = simmod.play_lines(fh.read())    # a refused line stops it here
-            if not (steps and steps[0][1] == "from") and s.state() is None:
+                plan = simmod.plan_parse(fh.read())     # a refused line stops it here
+            if not plan["from"] and s.state() is None:
                 raise simmod.SimError("the planner is not running (fk sim start), and the script "
                                       "has no from line")
             proc = pb.start(path, a.game, fresh=fresh)

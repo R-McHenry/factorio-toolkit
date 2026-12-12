@@ -174,11 +174,11 @@ class ReportTest(unittest.TestCase):
 
 class PasteWordsTest(unittest.TestCase):
     def test_on_names_the_surface(self):
-        steps = sim.play_lines("paste a.fkp @1,2 as plat on platform-1\n"
+        steps = sim.plan_parse("paste a.fkp @1,2 as plat on platform-1\n"
                                "paste a.fkp @1,2 on platform-1 over\n"
                                "place a.fkp @1,2 on platform-1\n"
                                "paste a.fkp @1,2 as plat over\npaste a.fkp @1,2 as plat\n")
-        self.assertEqual([a for _i, _v, a in steps],
+        self.assertEqual([s["acts"][0][1] for s in steps["stmts"]],
                          [["a.fkp", (1.0, 2.0), "plat", False, "platform-1"],
                           ["a.fkp", (1.0, 2.0), None, True, "platform-1"],
                           ["a.fkp", (1.0, 2.0), None, False, "platform-1"],
@@ -189,7 +189,7 @@ class PasteWordsTest(unittest.TestCase):
         for line in ("paste a.fkp @1,2 on platform-1 as plat", "paste a.fkp @1,2 on",
                      "paste a.fkp @1,2 over on platform-1"):
             with self.assertRaises(sim.SimError, msg=line):
-                sim.play_lines(line)
+                sim.plan_parse(line)
 
     def test_a_play_hands_the_surface_to_the_paste(self):
         d = tempfile.mkdtemp(prefix="fkplat-")

@@ -863,11 +863,11 @@ about 20 times real time, never the live game. `fk sim fetch [--live now]` (your
 after the kickoff, or now), `start [NAME] | stop | status`, `kickoff`, `speed 100`, `run 3600 |
 run 90s | until 1h5m`, `save NAME | load NAME | saves`, `place FILE @X,Y` (built at once and free; a `.fkp`, a
 blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME] [on SURFACE] [over] [settings-only | keep-settings]` (ghosts for the robots; `over` also pastes over what another placement has on the tiles, where a row is held without it; `settings-only` writes only settings on what stands, and `keep-settings` writes none on NAME's rows that stand, see "Settings-only pastes" below; `on SURFACE` pastes on another surface than nauvis, `place` too, see "A space platform" below), `remove
-AREA | decon AREA`, `play plan.sim` (a file of actions), `game CMD ARGS...` (any game command on the planner: `fk sim
+AREA | decon AREA`, `play plan.sim` (a plan, below), `game CMD ARGS...` (any game command on the planner: `fk sim
 game tech oil-processing`, `fk sim game lab mall`, `fk sim game lab mall --measure 60`, `fk sim
 game lua --file q.lua`, and `alone`, `standin`, `measure`, `research`, `recipes`, `stock`, `look`,
 `request`, `robots`, `stats` the same way; it prints what the command prints and ends with its exit
-code. A relative `--file` is read from `game\`, as a play script's `game lua --file` reads it, else
+code. A relative `--file` is read from `game\`, as a plan's `game lua --file` reads it, else
 from the folder you stand in. While a play runs, the commands that only read go through (`tech`,
 `recipes`, `stock`, `stats`, `look`, `robots`, `measure`, `research` with no name, `lab NAME
 --measure S`, ...) and so does `lua`, with a line saying that the play's checkpoints do not know
@@ -878,23 +878,63 @@ plot's corner. A planner `place` or `paste` runs on the paste engine, as `fk pas
 stands is kept, another tier upgraded, settings written in place, and a file pasted again under
 the same name (`as NAME`, else the file's name) orders out what it no longer has, so a plan can
 paste each stage of one design as `paste base-s4.fkp @0,0 as base`. The planner adds nothing to a
-file (poles, fixes) and checks nothing: what it reports is what the game did. **A plan is a play
-script** (`fk sim play plan.sim [--fresh]`): `from SAVE`, then `at 12000` (a tick), `at 3m20s`
-(game time with its units, the same tick), `at +3m` (3 game minutes on), `run 600` or `run 90s`,
-`paste`, `decon`, `game research ...`, `save NAME`. **A step can wait on the game instead of a
-minute:** `when ghosts<=30 by 46m` moves the game on until every test on the line holds or its `by`
-time comes (`+10m` on when none is given), looking every 10 game seconds. The tests are
-`ghosts<=N` (your ghosts on the surface), `ITEM>=N` or `ITEM<=N` (the item in the logistic
-networks' stock), `made:ITEM>=N` (made in the last game minute: `made:iron-plate>=750` is "the
-new iron row is on") and `researched:TECH`; its line says which way it ended and what the game read
-(`when ghosts<=30: holds at tick 158400 (0h44m), 0h03m on; ghosts 28`, or `not by 0h46m, going on`). On a server started `--spectate`, a `--fresh` play runs through for the person watching: the game is not stopped at the minutes or at a `when` line's looks, and no checkpoints are saved.
-After a `when` line an `at TIME` that the game is already past runs nothing: it means "not before".
-**Triggers:** `on NAME [repeat TIME] when COND do ACTION [; ACTION]` arms a trigger: from
-its line on, while time runs, its condition is read every 10 game seconds and the first time it
-holds its actions run (`place`, `paste`, `remove`, `decon`, `game`, `save`, `speed`, and `stop` and `warn`, below); `repeat 5m`
+file (poles, fixes) and checks nothing: what it reports is what the game did.
+
+**A plan** (`fk sim play plan.sim [--fresh]`) is a file of statements, and **every statement
+starts when the play does**: nothing waits on the line above it. The only order is what the plan
+writes, with two kinds of block. In `[ a b c ]` each item starts once the item before it is done;
+in `( a b c )` the items start together, and the block is done once all of them are. Blocks nest,
+and the file itself is one `( )`. A comma that ends a word is a newline (`@0,0` and areas keep
+theirs), so `[ at +3m, paste s2.fkp @0,0 as base ]` is one line. The statements:
+
+- `from SAVE`, first: the save state it plays from (else the game as it stands);
+- `end 8h` or `end +2h`: where the play ends, a game time or that long after it starts (`12000`
+  ticks, `3m20s`, `1h5m`, `90s`); with no end line the play ends once every statement is done;
+- an action: `paste`, `place`, `remove`, `decon`, `game research ...`, `save NAME`, `speed 100`,
+  `stop "REASON"`, `warn "TEXT"`. It acts as soon as it starts, and is then done;
+- a trigger, `on NAME [repeat TIME] when COND do ACTION [; ACTION]` (below): it acts the first
+  time its condition holds once it has started, and is then done (with `repeat` it goes on);
+- a wait: `when COND` is done once the condition holds; `at 46m` once the game is at that time
+  (at once if the game is already past it), `at +3m` 3 game minutes after it starts. A wait does
+  nothing else, so a wait that nothing waits on (one that is not followed by something in a `[ ]`
+  block) is refused, with the line to write instead.
+
+```
+from start
+end 2h
+speed 100
+paste boot.fkp @0,0 as boot
+on research when time>=0s do game research automation
+[ when built:boot>=100%
+  ( paste smelt.fkp @40,0 as smelt
+    paste mall.fkp @0,40 as mall )
+  when ghosts<=0
+  paste s2.fkp @0,0 as boot ]
+```
+
+The boot, the speed and the research go at the first look; smelt and mall wait for the boot to be
+built and go together; `s2` waits for both to be built. "Done" is "has acted": a paste is done
+when it is pasted, so a stage that should wait for robots says so (`when built:NAME>=100%`, `when
+ghosts<=0`). A trigger inside a `[ ]` block starts with the item before it done and then still
+waits on its own condition. The game is looked at every 10 game seconds while a started statement
+waits on a condition, and at each `at` time; when nothing waits, time runs straight on. At a look
+the statements that have started are read in the file's order until none more is done, so what
+one look does (a paste, a fired trigger, a block's item done) starts what waits on it in the same
+look, and the game is read again after an action. The line of a wait that is done says when:
+`sim: when ghosts<=0: holds, 0h03m10s after it started; ghosts 0`. The forms of an earlier plan
+are refused with the line to write: `run 600` (`at +600` in a `[ ]` block), `when ... by 46m` (the
+deadline goes in the condition: `when ghosts<=30 or time>=46m`), and an `at` or `when` that holds
+nothing. A condition's tests: `ghosts<=N` (your ghosts on the surface), `ITEM>=N` or `ITEM<=N`
+(the item in the logistic networks' stock), `made:ITEM>=N` (made in the last game minute:
+`made:iron-plate>=750` is "the new iron row is on") and `researched:TECH`, and those below. On a
+server started `--spectate`, a `--fresh` play runs through for the person watching: the game is
+not stopped at the minutes or at the looks, and no checkpoints are saved.
+**Triggers:** `on NAME [repeat TIME] when COND do ACTION [; ACTION]` is a trigger: once
+it has started (at the play's start, or in a `[ ]` block once the item before it is done), its
+condition is read at every look and the first time it holds its actions run (`place`, `paste`, `remove`, `decon`, `game`, `save`, `speed`, and `stop` and `warn`, below); `repeat 5m`
 arms it again 5 game minutes after each firing. Triggers never wait on each other or on the
-script's lines; a script of triggers ends on a line that moves time, such as `when fired:launch
-by 6h`. Conditions (in `on` and `when` lines) join tests with `and`, `or`, `not` and parentheses.
+plan's other lines but where a `[ ]` block puts them after something, or a condition reads
+`fired:NAME`. Conditions (in `on` and `when` lines) join tests with `and`, `or`, `not` and parentheses.
 Besides the tests above: `total:ITEM>=N` (made in all), `cbots_active<=N` (and `cbots_idle`,
 `cbots`, `lbots_active`, `lbots_idle`, `lbots`: robots in the logistic networks, out or docked),
 `finished@X,Y>=N` (the crafting machine there: its products finished), `time>=2h`,
@@ -903,11 +943,10 @@ what its unbuilt rows need that the network holds) and `fired:NAME` (`fired:NAME
 `>=`. `free:ITEM>=N` is the stock `ITEM>=N` reads less what is still owed out of it: one placing
 item for each of your ghosts on the surface, and the modules and other items your ghosts and
 item-request proxies ask for, from any placement (`ITEM>=N` counts stock those ghosts are about to
-take). Triggers that hold at the same look fire in script order, and a later one's `free:` test
+take). Triggers that hold at the same look fire in the file's order, and a later one's `free:` test
 reads the ghosts the earlier one just pasted as owed, so two pieces gated on `free:` never claim
 the same stock; the line says it: `free:assembling-machine-1 1 (stock 3, owed 2)`.
-The same look holds for `fired:NAME`: a trigger later in the script than NAME reads NAME as fired
-in the look NAME fired in, so both act at the same tick (`on sw_req when ...` then `on sw when
+The same look holds for `fired:NAME`: a trigger reads NAME as fired in the look NAME fired in, so both act at the same tick (`on sw_req when ...` then `on sw when
 fired:sw_req` switch together, with no game time between them). For a gap, `fired:NAME+TIME`
 holds once at least TIME of game time has passed since NAME first fired (`fired:sw_req+10s`,
 `fired:boot+1m`; times as `at` takes them). Looks are 10 game seconds apart, so `+10s` acts at the
@@ -916,7 +955,7 @@ next look and `+15s` at the look after; its line reads `sw_req fired 10s ago`.
 the trigger fires in: `on assert_boot when time>=10m and not fired:boot_built do stop "boot not
 built by 0:10"` prints `sim: stopped by assert_boot: boot not built by 0:10 (at 0h10m)`, and the
 game is left as `fk sim stop` leaves it (paused at that tick, the planner up); the actions after
-it and the triggers after it in the script don't run in that look. The never-fired lines still
+it and the statements after it in the file don't run in that look. The never-fired lines still
 follow, `sim\play.json` keeps `"stop": {"by": "trigger", "trigger", "line", "reason", "tick"}`
 (`{"by": "fk sim stop"}` for yours), and `fk sim read` ends with `play: stopped p.sim at tick
 36000 (0h10m) by trigger assert_boot (line 4): boot not built by 0:10`. `warn "TEXT"` prints
@@ -924,11 +963,13 @@ follow, `sim\play.json` keeps `"stop": {"by": "trigger", "trigger", "line", "rea
 The text runs to the next `;`; its quotes are optional.
 A trigger's line says what the game read: `sim: on b fires: cbots_idle>=1 and
 total:iron-plate>=1; cbots_idle 50, iron-plate 57947 made in all`, and the play ends with which
-triggers never fired. However the play ends (its last line, `fk sim stop`, an error), each trigger
-that never fired gets a line with its last look, the tests that held it first, each with what the
+statements were never done. However the play ends (its end, `fk sim stop`, an error), each
+statement never done gets a line: a trigger or a wait with its last look, the tests that held it first, each with what the
 game read: `sim: on head never fired; at 1h00m it waited on: assembling-machine-1>=3 (2),
 free:fast-inserter>=4 (1: stock 5, owed 4); held: fired:burners (true)` (an `or` names each of
-its parts, `not X` names X as it read); `fk sim read` prints these lines again after the play has
+its parts, `not X` names X as it read; a wait reads `sim: line 7 never done: when ghosts<=0; at
+1h00m it waited on: ghosts<=0 (4)`, and what never started names what it waited for: `sim: line
+8 never done: paste s2.fkp @0,0 as boot; it never started: it waits on line 7`); `fk sim read` prints these lines again after the play has
 ended, from `unfired` in `sim\play.json`.
 **Settings-only pastes: switches as triggers.** A cumulative stage paste can't fire out of
 order: an earlier stage's file pasted after a later one orders the later rows out. A switch that
@@ -958,17 +999,17 @@ file has them (the same entity on the same position, facing the same way, built 
 the settings that stand, whatever the file says: so a stage file pasted before the research
 doesn't switch a maker early, and one pasted after the trigger doesn't switch it back. One line
 names the rows where the file differs: `keep-settings: 1 standing row's settings left as they
-stand (boot2/m0 recipe logistic-science-pack, file has automation-science-pack)`. It goes in a play
-line, a trigger and `fk sim paste`; with `over` too, where what another placement had is taken
+stand (boot2/m0 recipe logistic-science-pack, file has automation-science-pack)`. It goes in a plan's
+paste, a trigger and `fk sim paste`; with `over` too, where what another placement had is taken
 and gets the file's settings; never with settings-only.
 A step pasted on the unfinished step before it competes with it for the same robots and stock, and
-robots do not build the oldest ghosts first; a `when` on the ghost count pastes it when the last
-one is down, whatever minute that turns out to be. Game time is ticks (60 a second) or carries
+robots do not build the oldest ghosts first; `[ when ghosts<=0, paste ... ]` pastes it when the
+last one is down, whatever minute that turns out to be. Game time is ticks (60 a second) or carries
 its units: `h`, `m`, `s`, as in `1h5m`, `3m20s`, `90s`, `1.5m`. A colon time such as `at 3:20`
 reads two ways (3 h 20 min, or 3 min 20 s), so the play refuses it before it runs anything and
-names both ticks. Before its first action a play says where the script ends: the last tick, that
+names both ticks. Before its first look a play says where the plan ends: the end line's tick, that
 time, and the wall time its ticks take at the ticks per second measured at its speed before (or
-that none is measured yet). While time runs it prints one line a game minute, `8h37m tick
+that none is measured yet), or that it ends once every statement is done. While time runs it prints one line a game minute, `8h37m tick
 1864800 made[fe=452 cu=138 ...] ghosts=1(passive-provider-chest=1) cbots=0/50 lbots=0/50
 research=low-density-structure 51% techs=51` (made that minute, ghosts by kind, robots busy/all,
 research), and one line an action, `[  5]  0h01m30s tick     5400  sim: paste ...` (a paste's
@@ -987,11 +1028,14 @@ minute made of an item by its short name, `--every 5m` a row every 5 game minute
 `fk sim stop` stops the planner). A runner that is gone, or a game whose tick has not moved for
 a minute, is said on the next read or status. While a play runs, the commands that change or move
 the game (`play`, `run`, `paste`, `save`, `load`, ...) wait: they say so and do nothing. `run` and
-`until` are one-line plays too (`sim\run.log`), with the same 30 s bound. Every `at`, `run` and
-`when` line leaves a checkpoint (save state `play-` and 12 hex of the script up to that line and
-the files its pastes read), so a rerun loads the newest one that still matches, prints the lines
-it printed before, and plays only what changed: edit a stage file and it replays from that
-file's paste on. `--fresh` plays from the top. A save keeps the paste records beside it, so a paste
+`until` are plans of one end line (`end +N`, `end T`; `sim\run.log`), with the same 30 s bound.
+A play from a `from` line saves a checkpoint after a look in which a statement was done (at most
+one a game minute, and one at its end): save state `play-` and 12 hex of the plan as far as it
+had started (each started statement's place and words, and the files of those that had acted).
+A rerun loads the newest checkpoint that still matches, prints the lines it printed before, and
+plays on from there: edit a stage file, or a block that had not started, and it replays from the
+last checkpoint before that paste or that block; the end line is not in the key, so a later end
+plays on from the old end. `--fresh` plays from the top. A save keeps the paste records beside it, so a paste
 after a load diffs against that game. A `paste` or `place` of a build's layout (a `.fkp` with
 that build's `out\` beside it) writes the force's hand sizes at that tick into the build's
 `out\force.json`, so the stage's next build counts its inserters at the research it is pasted
@@ -1011,7 +1055,7 @@ plat.fkp @X,Y as plat on platform-1` pastes it on the platform's surface: the la
 on the platform's own (a wrong `@X,Y` is refused with the right one), the foundation goes down
 first as tile ghosts, the same check lines are printed before the paste's line, and the platform
 builds tiles and entities from its hub. A piece with no hub pasted `on` a platform's surface gets
-its foundation the same way, judged against what stands there. In a play script the line is the
+its foundation the same way, judged against what stands there. In a plan the line is the
 same: `paste plat.fkp @-24,-24 as plat on platform-1`. A play's `when` tests and minute lines
 still read nauvis.
 **Explore mode** (`fk sim
@@ -1025,9 +1069,9 @@ with a manifest of items to make; `status`, `next`, `off`, `archive`, `best --to
 `/home/computah/factorio/2.1.27`), so a second play can run there beside the laptop's. A play needs
 no routing (the Windows-only `fkroute` is not loaded), only a copy of the run folder's parts:
 
-- `game\` and `data\`, the play scripts and the stage files they paste (`plan\`, `plan\st`), and
+- `game\` and `data\`, the plans and the stage files they paste (`plan\`, `plan\st`), and
   `sim\portal-mods.txt`;
-- `sim\write\saves\start.zip` (and any save state a script starts `from`), not the rest of
+- `sim\write\saves\start.zip` (and any save state a plan starts `from`), not the rest of
   `sim\write\saves`, which is history;
 - the portal mods `portal-mods.txt` names (`robot_attrition_0.7.0.zip`): put them in a folder on
   the same filesystem as the copy (a portal mod is hard-linked, never copied) and name it with

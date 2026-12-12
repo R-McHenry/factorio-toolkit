@@ -4,8 +4,8 @@ This file says what the toolkit is and what it promises a player. A player is wh
 source and the build script: an AI or a person. Each promise has an id and is written so a test
 can check it.
 
-It covers geometry, the layout, nets, asks, the judge, the build script, the oracle, pictures
-and the corpus. It does not yet cover power, robots, circuits, templates, placement or terrain.
+It covers geometry, the layout, nets, asks, the judge, the build script, the oracle, pictures,
+the corpus and how a sim plan runs. It does not yet cover power, robots, circuits, templates, placement or terrain.
 
 - **D1.** This file is the only normative description of the toolkit's behaviour.
 - **D2.** Every promise has an id. A test that checks a promise names its id.
@@ -446,3 +446,41 @@ Rails are not covered.
   for that (B16).
 - **V9.** A picture is a report. No step takes one as input, so reuse (section 9) does not
   cover pictures.
+
+## 15. Sim plans
+
+A plan is a file `fk sim play` plays on the planner, a private copy of the run's game.
+
+- **K1.** Every statement of a plan starts when the play does. No statement waits on the line
+  above it; the only order is what blocks write (K2).
+- **K2.** In a `[ ... ]` block each item starts once the item before it is done. In a `( ... )`
+  block the items start together, and the block is done once all of them are. An empty block
+  is done at once. Blocks nest, and the file is one `( )` block. A comma that ends a word
+  separates statements as a newline does; a `(` inside a condition belongs to the condition.
+- **K3.** An action (`paste`, `place`, `remove`, `decon`, `game`, `save`, `speed`, `stop`,
+  `warn`) acts as soon as it starts and is then done. A trigger (`on NAME [repeat TIME] when COND
+  do ...`) is done the first time it acts; with `repeat` it goes on acting. `when COND` is done
+  once its condition holds; `at TIME` once the game is at that time, at once if it is past it;
+  `at +TIME` that long after it starts. Done means has acted: a paste is done when it is pasted,
+  not when it is built.
+- **K4.** A trigger in a `[ ]` block acts once the item before it is done and its own condition
+  holds.
+- **K5.** A wait (`when`, `at`) that nothing waits on, one not followed by an item in a `[ ]`
+  block directly or through the blocks between, is refused before anything runs. So are forms of
+  earlier plans (`run N`, `when ... by TIME`). Each refusal names the line and what to write
+  instead; a plan written the old way never runs differently in silence.
+- **K6.** The play ends at its `end` line's time (`end 8h`, `end +2h` from its start). With no
+  end line it ends at the first look that finds every statement done. A `stop` action and `fk
+  sim stop` end it at once.
+- **K7.** The game is looked at every 10 game seconds while a started statement waits on a
+  condition, and at each `at` time; when nothing waits, time runs on without a look. At a look,
+  the started statements are read in the file's order until none more is done, so what a look
+  does starts what waits on it in the same look; after an action the game is read again for the
+  statements read after it.
+- **K8.** A play from a `from` line saves checkpoints. A checkpoint's key is the `from` line and
+  every statement started by then: its place in the blocks, its words, and the content of the
+  files it read if it had acted. A rerun resumes from the newest checkpoint whose key the plan
+  still gives, at a tick not past its end; an edit to what had not started keeps it.
+- **K9.** However a play ends, each statement never done gets a line: a condition's last look
+  (the tests that held it, with what the game read), an `at` whose time did not come, or the
+  line a statement that never started waits on.

@@ -145,12 +145,13 @@ class KeepSettingsTest(unittest.TestCase):
 
 class WordsTest(unittest.TestCase):
     def test_the_play_line_the_trigger_and_fk_sim_paste(self):
-        (_i, verb, args), = simmod.play_lines("paste st/s3.fkp @0,0 as base keep-settings")
+        (verb, args), = simmod.plan_parse("paste st/s3.fkp @0,0 as base keep-settings")["stmts"][0]["acts"]
         self.assertEqual((verb, args[2], args[3], args[5], args[6]),
                          ("paste", "base", False, False, True))
-        (_i, _v, args), = simmod.play_lines(
-            "on s3 when researched:automation do paste st/s3.fkp @0,0 as base keep-settings")
-        self.assertEqual(args[3], [("paste", ["st/s3.fkp", (0.0, 0.0), "base", False, None,
+        acts = simmod.plan_parse(
+            "on s3 when researched:automation do paste st/s3.fkp @0,0 as base keep-settings"
+        )["stmts"][0]["acts"]
+        self.assertEqual(acts, [("paste", ["st/s3.fkp", (0.0, 0.0), "base", False, None,
                                               False, True])])
         self.assertEqual(simmod._paste_words(["as", "base", "keep-settings"], keep=True),
                          ("base", False, None, False, True))
@@ -161,10 +162,10 @@ class WordsTest(unittest.TestCase):
         with self.assertRaises(simmod.SimError):
             simmod._paste_words(["as", "base", "settings-only", "keep-settings"], keep=True)
         with self.assertRaises(simmod.SimError) as got:
-            simmod.play_lines("paste st/s3.fkp @0,0 as base keep-settings settings-only")
+            simmod.plan_parse("paste st/s3.fkp @0,0 as base keep-settings settings-only")
         self.assertIn("line 1: keep-settings and settings-only contradict", str(got.exception))
         with self.assertRaises(simmod.SimError):
-            simmod.play_lines("place st/s3.fkp @0,0 as base keep-settings")
+            simmod.plan_parse("place st/s3.fkp @0,0 as base keep-settings")
 
 
 if __name__ == "__main__":

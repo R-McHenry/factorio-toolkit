@@ -14,6 +14,9 @@ script-output for snapshots.
 
 Checks it can run on its own (each starts a server, checks, stops it):
     python tools/laptop_server.py chat      the scenario loads, and a chat line reaches storage.fk_chat
+    python tools/laptop_server.py sim-plan  12-12: a sim plan's statements all start at once; a [ ]
+                                            block's item waits for the one before it (a time, a
+                                            ghost count) while the others go on
     python tools/laptop_server.py own       1.2 through fkcore.apply in play mode: the toolkit's own
                                             dropped rows go (a built assembler, an unbuilt ghost), and a
                                             belt laid under another net with the old net's plates is
@@ -3188,6 +3191,71 @@ def check_bobinserters():
     return 0 if all(got.values()) else 1
 
 
+SIM_PLAN = """from start
+end +1m
+save free0
+on indep repeat 20s when time>=0s do warn "independent"
+[ at +30s
+  paste chests.txt @4,4 as g ]
+[ when ghosts>=2
+  save after-ghosts ]
+"""
+
+
+def check_sim_plan():
+    """12-12: a plan's statements all start at once, and the only sequencing is what it writes.
+    A fresh map (``factorio --create``, no window) is the planner's start; the plan above plays
+    on it (``fkcore.sim.play``, its own hidden server): ``save free0`` and the repeating trigger
+    act at the first look; the first ``[ ]`` block pastes two chest ghosts 30 game seconds in;
+    the second block's save waits on the game (two ghosts), so it acts in the paste's own look.
+    The plan has an end line, so it runs on to one game minute."""
+    import re
+    import tempfile
+    from fkcore import sim as simmod
+    from fkcore.catalog import Catalog
+    work = os.path.join(BASE, "simplan")
+    shutil.rmtree(work, ignore_errors=True)
+    os.makedirs(os.path.join(work, "write"))
+    cfg = os.path.join(work, "config.ini")
+    with open(cfg, "w", encoding="utf-8") as fh:
+        fh.write("[path]\nread-data=__PATH__executable__/../../data\n"
+                 f"write-data={os.path.join(work, 'write').replace(os.sep, '/')}\n")
+    save = os.path.join(work, "fresh.zip")
+    flags = {"creationflags": 0x08000000} if os.name == "nt" else {}
+    subprocess.run([EXE, "--config", cfg, "--create", save], stdout=subprocess.DEVNULL,
+                   stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, timeout=120, **flags)
+    run = tempfile.mkdtemp(prefix="run-", dir=work)
+    plan = os.path.join(run, "plan")
+    os.makedirs(plan)
+    with open(os.path.join(plan, "chests.txt"), "w", encoding="utf-8") as fh:
+        fh.write("wooden-chest 0 0\nwooden-chest 2 0\n")
+    s = simmod.Sim(run)
+    print(s.add_save(save, "start"))
+    try:
+        lines = simmod.play(s, SIM_PLAN, Catalog.load(), plan, fresh=True, say=print)
+    finally:
+        print(s.stop())
+    acted = {}
+    for ln in lines:
+        m = re.match(r"^\[\s*(\d+)\]\s+\S+ tick\s+(\d+)  (.*)$", ln, re.S)
+        if m:
+            acted.setdefault(int(m.group(1)), []).append((int(m.group(2)), m.group(3)))
+    t0 = acted[3][0][0]
+    warns = [t - t0 for t, x in acted.get(4, []) if "WARNING" in x]
+    got = {"independent statements at the first look": acted[3][0][1].startswith("sim: saved")
+           and warns[:1] == [0],
+           "the trigger repeats on its own": warns == [0, 1200, 2400, 3600],
+           "the first block waits for its at": [t - t0 for t, _x in acted.get(5, [])] == [1800]
+           and [t - t0 for t, x in acted.get(6, []) if "paste" in x] == [1800],
+           "the second block waits on the game": [t - t0 for t, _x in acted.get(7, [])] == [1800]
+           and [t - t0 for t, x in acted.get(8, []) if "saved" in x] == [1800],
+           "it runs on to its end": any(ln.startswith(f"play: at the end, tick {t0 + 3600} ")
+                                        for ln in lines)}
+    for k, v in got.items():
+        print(f"{k}: {'OK' if v else 'NOT as designed'}")
+    return 0 if all(got.values()) else 1
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "chat"
     raise SystemExit({"chat": check_chat, "own": check_own, "ghosts": check_ghosts,
@@ -3204,4 +3272,5 @@ if __name__ == "__main__":
                       "powershed": check_powershed, "drops": check_drops,
                       "machines": check_machines,
                       "recipeboxes": check_recipe_boxes,
-                      "bobinserters": check_bobinserters}[what]())
+                      "bobinserters": check_bobinserters,
+                      "sim-plan": check_sim_plan}[what]())

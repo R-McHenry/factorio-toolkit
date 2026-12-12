@@ -240,17 +240,17 @@ class SettingsOnlyTest(unittest.TestCase):
 
 class WordsTest(unittest.TestCase):
     def test_the_play_line_and_its_trigger(self):
-        (_i, verb, args), = simmod.play_lines("paste st/g1.fkp @0,0 as base settings-only")
+        (verb, args), = simmod.plan_parse("paste st/g1.fkp @0,0 as base settings-only")["stmts"][0]["acts"]
         self.assertEqual((verb, args[2], args[5]), ("paste", "base", True))
-        (_i, _v, args), = simmod.play_lines(
+        acts = simmod.plan_parse(
             "on g1 when researched:logistic-science-pack do paste st/g1.fkp @0,0 as base "
-            "settings-only")
-        self.assertEqual(args[3], [("paste", ["st/g1.fkp", (0.0, 0.0), "base", False, None,
+            "settings-only")["stmts"][0]["acts"]
+        self.assertEqual(acts, [("paste", ["st/g1.fkp", (0.0, 0.0), "base", False, None,
                                               True])])
         self.assertEqual(simmod._paste_words(["as", "base"]), ("base", False, None, False))
         self.assertIsNone(simmod._paste_words(["as", "base", "over", "settings-only"]))
         with self.assertRaises(simmod.SimError):
-            simmod.play_lines("place st/g1.fkp @0,0 as base settings-only")
+            simmod.plan_parse("place st/g1.fkp @0,0 as base settings-only")
 
 
 class SettingsOfTest(unittest.TestCase):

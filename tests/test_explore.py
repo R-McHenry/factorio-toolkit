@@ -114,14 +114,17 @@ class ArchiveTest(unittest.TestCase):
         self.a.record(170, "game", ["research", "automation"])
         self.a.offer(lv, 400, self.a.episode["traj"], lambda _n: None)
         text = self.a.plan(explore.key(lv))
-        steps = sim.play_lines(text)
-        self.assertEqual([s[1] for s in steps],
-                         ["from", "speed", "at", "paste", "at", "game", "at", "game", "at"])
-        self.assertEqual(steps[0][2], ["x0"])
-        self.assertEqual(steps[5][2][:2], ["lua", "--file"])
-        with open(steps[5][2][2], encoding="utf-8") as fh:
+        plan = sim.plan_parse(text)
+        self.assertEqual((plan["from"], plan["end"]), ("x0", ("=", 400)))
+        chain, = [b for b in plan["root"]["items"] if b["type"] == "block"]
+        self.assertEqual(chain["kind"], "[")
+        self.assertEqual([s["text"].split()[0] for s in chain["items"]],
+                         ["at", "paste", "at", "game", "at", "game"])
+        self.assertEqual(chain["items"][0]["at"], ("=", 150))
+        lua = chain["items"][3]["acts"][0][1]
+        self.assertEqual(lua[:2], ["lua", "--file"])
+        with open(lua[2], encoding="utf-8") as fh:
             self.assertEqual(fh.read(), "game.print('a b')")
-        self.assertEqual(steps[-1][2], [("=", 400)])
 
 
 class FairTest(unittest.TestCase):

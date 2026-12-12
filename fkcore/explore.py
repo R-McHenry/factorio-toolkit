@@ -537,25 +537,31 @@ class Archive:
 
     # -- reports ------------------------------------------------------------------------------------
     def plan(self, k, end_tick=None):
-        """The trajectory of cell ``k`` as a playback script (``fkcore.sim.play_lines``)."""
+        """The trajectory of cell ``k`` as a plan (``fkcore.sim.plan_parse``): one ``[ ]`` block,
+        each action after an ``at`` its tick, and the end line at the cell's tick."""
         row = self.cells[k]
         lines = [f"# fk sim explore: the way to cell {row['save']} (tick {row['tick']}, "
                  f"{sum(row['levels'].values())} levels)",
-                 f"from {self.data.get('root', 'x0')}", "speed 100"]
+                 f"from {self.data.get('root', 'x0')}",
+                 f"end {end_tick if end_tick is not None else row['tick']}", "speed 100"]
+        acts = []
         for a in row["traj"]:
-            lines.append(f"at {a['tick']}")
             if a["verb"] == "paste":
-                lines.append(f"paste {a['args'][0]} @{a['args'][1]},{a['args'][2]}")
+                act = f"paste {a['args'][0]} @{a['args'][1]},{a['args'][2]}"
             elif a["verb"] == "decon":
-                lines.append("decon " + ",".join(str(v) for v in a["args"]))
+                act = "decon " + ",".join(str(v) for v in a["args"])
             elif a["verb"] == "game":
                 args = [str(v) for v in a["args"]]
                 if args[:1] == ["lua"] and len(args) == 2:
-                    # a chunk of Lua is a file of its own: a playback line is one line of words
+                    # a chunk of Lua is a file of its own: a plan line is one line of words
                     path = self._lua_file(args[1])
                     args = ["lua", "--file", path]
-                lines.append("game " + " ".join(args))
-        lines.append(f"at {end_tick if end_tick is not None else row['tick']}")
+                act = "game " + " ".join(args)
+            else:
+                continue
+            acts += [f"  at {a['tick']}", f"  {act}"]
+        if acts:
+            lines += ["["] + acts + ["]"]
         return "\n".join(lines) + "\n"
 
     def _lua_file(self, text):
