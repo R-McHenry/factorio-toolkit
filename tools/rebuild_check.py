@@ -45,10 +45,10 @@ TOOLKIT = os.path.dirname(HERE)
 #: the small factory of tests/test_stage_cut (east of the kit, one roboport and a pole line)
 SMALL = """
 import FurnaceCell from "cells.fk"
-ore   = Chest<requester, item=iron-ore, rate=2/s>  @(1060, 1002)
-fur   = Stack<cell=FurnaceCell, n=3>               @(1063, 1006)
-gears = AsmRow<n=2, recipe=iron-gear-wheel>        @(1078, 1002)
-box   = Chest<provider, limit=4>                   @(1078, 1012)
+ore   = Chest<requester, item=iron-ore, rate=2/s>  @(60, 2)
+fur   = Stack<cell=FurnaceCell, n=3>               @(63, 6)
+gears = AsmRow<n=2, recipe=iron-gear-wheel>        @(78, 2)
+box   = Chest<provider, limit=4>                   @(78, 12)
 net o:    ore -> fur.ore_in
 net p:    fur.pl_out -> gears
 net gear: gears -> box

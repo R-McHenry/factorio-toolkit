@@ -1,5 +1,5 @@
-# world.fk: your base, one plot: 2000x2000 tiles (nauvis.fk places it; 2000,2000 here is the map
-# corner at 999,999, so a map tile x,y is this file's x+1000, y+1000).
+# world.fk: your base, one plot: 2000x2000 tiles, map -1000,-1000 to 999,999 (nauvis.fk places it
+# at map 0,0, so a tile x,y here is the map's x,y).
 #
 # Sea Block: the world is sea. Water is ground that costs landfill: a build lays it under whatever
 # stands on water (the plan's SHORT counts it). The starter kit the kickoff puts down (kit.fk)
@@ -18,4 +18,4 @@
 #   import Smelting from "smelting.fk"
 import Kit from "kit.fk"
 
-kit   = Kit @(1000, 1000)      # the kit: chests, roboport, panels, accumulators, poles at map 0,0
+kit   = Kit @(0, 0)          # the kit: chests, roboport, panels, accumulators, poles

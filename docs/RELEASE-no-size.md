@@ -102,3 +102,19 @@ changed. The committed layouts of `games\lab-fluids` and `games\nauvis\plant.fkp
 again by their flows with the same differences. The corpus's 32 admitted layouts changed in their
 frame line only; their admissions were re-stamped with the new file hash (the entities the oracle
 passed are the same).
+
+## The world's cells are the map's
+
+The template's world was a 2000x2000 file counted from its corner and placed at map -1000,-1000,
+the only way `size` could centre it, so a map tile x,y was `world.fk`'s x+1000, y+1000. With a box
+it stands on map 0,0: `world = World @(0, 0) box (-1000,-1000) (999,999)` (`kickoff\template\game\nauvis.fk`),
+and `world.fk` writes map cells (`plant @(-34, -39)`, `kit @(0, 0)`; the Sea Block template's
+too). `world.fkp` built again: the same 50 entities, each 1000 less in x and y; its plant
+Literals' `inst` origins, stale since they gained `@(34, 39)`, now read 0,0. A plan pastes the
+world `@0,0` (`plan-v1.md`, `tools\rehearse_plan.py`); `core-v1.md` and `lead-v1.md` say the
+file's cells are the map's. `fk inspect`'s far-area hint (5.5.3, there only for the offset) is
+gone with its test. The tests, tools and the EXAMPLES chapter that put factories beside the kit
+at 10xx moved by the same 1000. Runs started before keep their own world files: a run's world.fk
+counted from its corner builds as it did once its nauvis.fk line reads
+`World @(-1000, -1000) box (0,0) (1999,1999)` (the `size` rewrite above). The two
+frozen live captures (`tests\golden\live-*`) and the history notes keep their numbers.

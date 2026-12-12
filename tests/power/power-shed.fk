@@ -14,14 +14,14 @@ import Plant from "plant.fk"
 import Kit from "kit.fk"
 import LabColumn from "cells.fk"
 
-plant = Plant @(966, 961)
-kit   = Kit @(1000, 1000)                 # solar panels and accumulators, in main
+plant = Plant @(-34, -39)
+kit   = Kit @(0, 0)                 # solar panels and accumulators, in main
 
 # -- two domains ----------------------------------------------------------------------------------
 power main: cover all                     # everything the labs domain doesn't name
 power labs: cover field                   # the lab field alone, its own network
 
-field = Stack<cell=LabColumn, n=6> @(1040, 1000)
+field = Stack<cell=LabColumn, n=6> @(40, 0)
 
 # -- the latch ------------------------------------------------------------------------------------
 # The charge is signal A (0-100) and the shed flag is signal S.
@@ -30,19 +30,19 @@ signal S = signal-S
 
 # One accumulator of main's bank reads the charge. The game charges a network's accumulators
 # together, so one reads them all.
-acc   = Accumulator<read=A>                                         @(1030, 1004)
+acc   = Accumulator<read=A>                                         @(30, 4)
 
 # shed = 1 from the moment the charge falls below 20 until it climbs back to 80: below 20 it turns
 # on, and while it is on (red.S > 0, its own output fed back) it stays on until the charge reaches
 # 80. 2.0's decider takes `or` between groups of `and`.
-latch = Decider<if="green.A < 20 or (red.S > 0 and green.A < 80)", out="S=1"> @(1032, 1004)
+latch = Decider<if="green.A < 20 or (red.S > 0 and green.A < 80)", out="S=1"> @(32, 4)
 
 wire level green: acc -> latch.in          # the charge, on green
 wire hold  red:   latch.out -> latch.in    # the latch's own output back to its input: its memory
 
 # -- the switch -----------------------------------------------------------------------------------
 # Closed while nothing is shed. Its condition reads the latch's output on the same red wire.
-sw = PowerSwitch @(1036, 1004) when hold.S = 0
+sw = PowerSwitch @(36, 4) when hold.S = 0
 
 copper feed: main -> sw.left               # main's nearest pole to the switch's left side
 copper load: sw.right -> labs              # the switch's right side to the labs' nearest pole

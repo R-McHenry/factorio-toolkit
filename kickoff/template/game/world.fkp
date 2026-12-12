@@ -1,56 +1,56 @@
 fkp 2 factory world
-box 0,0 1021,1020
-inst kit/kit Literal box=0,0,29,29 file=kit.json origin 1000,1000 rot 0 sig ff3216f569
-inst plant/bridge Literal box=-22,-22,7,9 file=plant-w3.json origin 978,978 rot 0 sig e12cfb1406
-inst plant/reactor Literal box=-34,-39,-18,-24 file=plant-w3.json origin 966,961 rot 0 sig 9286880a00
+box -33,-37 21,20
+inst kit/kit Literal box=0,0,29,29 file=kit.json origin 0,0 rot 0 sig ff3216f569
+inst plant/bridge Literal box=-22,-22,7,9 file=plant-w3.json origin 0,0 rot 0 sig e12cfb1406
+inst plant/reactor Literal box=-34,-39,-18,-24 file=plant-w3.json origin 0,0 rot 0 sig 9286880a00
 cover power power pole=medium-electric-pole
-e kit/kit/accumulator0 accumulator 1021,1015 N
-e kit/kit/accumulator1 accumulator 1021,1019 N
-e kit/kit/medium-electric-pole0 medium-electric-pole 1008,1011 N
-e kit/kit/medium-electric-pole1 medium-electric-pole 1010,1014 N
-e kit/kit/medium-electric-pole2 medium-electric-pole 1014,1014 N
-e kit/kit/medium-electric-pole3 medium-electric-pole 1010,1018 N
-e kit/kit/medium-electric-pole4 medium-electric-pole 1014,1018 N
-e kit/kit/medium-electric-pole5 medium-electric-pole 1021,1013 N
-e kit/kit/medium-electric-pole6 medium-electric-pole 1021,1017 N
-e kit/kit/roboport0 roboport 1008,1008 N
-e kit/kit/solar-panel0 solar-panel 1008,1015 N
-e kit/kit/solar-panel1 solar-panel 1012,1015 N
-e kit/kit/solar-panel2 solar-panel 1016,1015 N
-e kit/kit/solar-panel3 solar-panel 1008,1019 N
-e kit/kit/solar-panel4 solar-panel 1012,1019 N
-e kit/kit/solar-panel5 solar-panel 1016,1019 N
-e kit/kit/storage-chest0 storage-chest 1002,1008 N
-e kit/kit/storage-chest1 storage-chest 1003,1008 N
-e kit/kit/storage-chest2 storage-chest 1004,1008 N
-e kit/kit/storage-chest3 storage-chest 1002,1009 N
-e kit/kit/storage-chest4 storage-chest 1003,1009 N
-e kit/kit/storage-chest5 storage-chest 1004,1009 N
-e plant/bridge/medium-electric-pole0 medium-electric-pole 978,978 N
-e plant/bridge/medium-electric-pole1 medium-electric-pole 983,983 N
-e plant/bridge/medium-electric-pole2 medium-electric-pole 988,988 N
-e plant/bridge/medium-electric-pole3 medium-electric-pole 993,993 N
-e plant/bridge/medium-electric-pole4 medium-electric-pole 998,998 N
-e plant/bridge/medium-electric-pole5 medium-electric-pole 1003,1003 N
-e plant/bridge/medium-electric-pole6 medium-electric-pole 1005,1007 N
-e plant/reactor/heat-exchanger0 heat-exchanger 974,969 E
-e plant/reactor/inserter0 inserter 968,967 E net=plant/reactor/hand0
-e plant/reactor/inserter1 inserter 968,968 W net=plant/reactor/hand1 config='{"control_behavior":{"circuit_condition":{"comparator":"<","constant":550,"first_signal":{"name":"signal-T","type":"virtual"}},"circuit_enabled":true}}' wire=1,nuclear-reactor0,1
-e plant/reactor/iron-chest0 iron-chest 967,967 N
-e plant/reactor/medium-electric-pole0 medium-electric-pole 971,966 N
-e plant/reactor/medium-electric-pole1 medium-electric-pole 976,971 N
-e plant/reactor/nuclear-reactor0 nuclear-reactor 971,969 N config='{"control_behavior":{"read_temperature":true,"temperature_signal":{"name":"signal-T","type":"virtual"}}}'
-e plant/reactor/offshore-pump0 offshore-pump 973,963 N
-e plant/reactor/pipe0 pipe 973,964 N net=plant/reactor/fluid0
-e plant/reactor/pipe1 pipe 974,964 N net=plant/reactor/fluid0
-e plant/reactor/pipe2 pipe 974,965 N net=plant/reactor/fluid0
-e plant/reactor/pipe3 pipe 974,966 N net=plant/reactor/fluid0
-e plant/reactor/pipe4 pipe 974,967 N net=plant/reactor/fluid0
-e plant/reactor/pipe5 pipe 976,967 N net=plant/reactor/fluid1
-e plant/reactor/pipe6 pipe 976,968 N net=plant/reactor/fluid1
-e plant/reactor/pipe7 pipe 976,969 N net=plant/reactor/fluid1
-e plant/reactor/pipe8 pipe 976,970 N net=plant/reactor/fluid1
-e plant/reactor/requester-chest0 requester-chest 967,968 N config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"max_count":50,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}],"trash_not_requested":true}}'
-e plant/reactor/roboport0 roboport 978,974 N config='{"request_filters":{"sections":[{"index":1}]}}'
-e plant/reactor/steam-turbine0 steam-turbine 979,967 E
-e plant/reactor/steam-turbine1 steam-turbine 979,970 E
+e kit/kit/accumulator0 accumulator 21,15 N
+e kit/kit/accumulator1 accumulator 21,19 N
+e kit/kit/medium-electric-pole0 medium-electric-pole 8,11 N
+e kit/kit/medium-electric-pole1 medium-electric-pole 10,14 N
+e kit/kit/medium-electric-pole2 medium-electric-pole 14,14 N
+e kit/kit/medium-electric-pole3 medium-electric-pole 10,18 N
+e kit/kit/medium-electric-pole4 medium-electric-pole 14,18 N
+e kit/kit/medium-electric-pole5 medium-electric-pole 21,13 N
+e kit/kit/medium-electric-pole6 medium-electric-pole 21,17 N
+e kit/kit/roboport0 roboport 8,8 N
+e kit/kit/solar-panel0 solar-panel 8,15 N
+e kit/kit/solar-panel1 solar-panel 12,15 N
+e kit/kit/solar-panel2 solar-panel 16,15 N
+e kit/kit/solar-panel3 solar-panel 8,19 N
+e kit/kit/solar-panel4 solar-panel 12,19 N
+e kit/kit/solar-panel5 solar-panel 16,19 N
+e kit/kit/storage-chest0 storage-chest 2,8 N
+e kit/kit/storage-chest1 storage-chest 3,8 N
+e kit/kit/storage-chest2 storage-chest 4,8 N
+e kit/kit/storage-chest3 storage-chest 2,9 N
+e kit/kit/storage-chest4 storage-chest 3,9 N
+e kit/kit/storage-chest5 storage-chest 4,9 N
+e plant/bridge/medium-electric-pole0 medium-electric-pole -22,-22 N
+e plant/bridge/medium-electric-pole1 medium-electric-pole -17,-17 N
+e plant/bridge/medium-electric-pole2 medium-electric-pole -12,-12 N
+e plant/bridge/medium-electric-pole3 medium-electric-pole -7,-7 N
+e plant/bridge/medium-electric-pole4 medium-electric-pole -2,-2 N
+e plant/bridge/medium-electric-pole5 medium-electric-pole 3,3 N
+e plant/bridge/medium-electric-pole6 medium-electric-pole 5,7 N
+e plant/reactor/heat-exchanger0 heat-exchanger -26,-31 E
+e plant/reactor/inserter0 inserter -32,-33 E net=plant/reactor/hand0
+e plant/reactor/inserter1 inserter -32,-32 W net=plant/reactor/hand1 config='{"control_behavior":{"circuit_condition":{"comparator":"<","constant":550,"first_signal":{"name":"signal-T","type":"virtual"}},"circuit_enabled":true}}' wire=1,nuclear-reactor0,1
+e plant/reactor/iron-chest0 iron-chest -33,-33 N
+e plant/reactor/medium-electric-pole0 medium-electric-pole -29,-34 N
+e plant/reactor/medium-electric-pole1 medium-electric-pole -24,-29 N
+e plant/reactor/nuclear-reactor0 nuclear-reactor -29,-31 N config='{"control_behavior":{"read_temperature":true,"temperature_signal":{"name":"signal-T","type":"virtual"}}}'
+e plant/reactor/offshore-pump0 offshore-pump -27,-37 N
+e plant/reactor/pipe0 pipe -27,-36 N net=plant/reactor/fluid0
+e plant/reactor/pipe1 pipe -26,-36 N net=plant/reactor/fluid0
+e plant/reactor/pipe2 pipe -26,-35 N net=plant/reactor/fluid0
+e plant/reactor/pipe3 pipe -26,-34 N net=plant/reactor/fluid0
+e plant/reactor/pipe4 pipe -26,-33 N net=plant/reactor/fluid0
+e plant/reactor/pipe5 pipe -24,-33 N net=plant/reactor/fluid1
+e plant/reactor/pipe6 pipe -24,-32 N net=plant/reactor/fluid1
+e plant/reactor/pipe7 pipe -24,-31 N net=plant/reactor/fluid1
+e plant/reactor/pipe8 pipe -24,-30 N net=plant/reactor/fluid1
+e plant/reactor/requester-chest0 requester-chest -33,-32 N config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"max_count":50,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}],"trash_not_requested":true}}'
+e plant/reactor/roboport0 roboport -22,-26 N config='{"request_filters":{"sections":[{"index":1}]}}'
+e plant/reactor/steam-turbine0 steam-turbine -21,-33 E
+e plant/reactor/steam-turbine1 steam-turbine -21,-30 E

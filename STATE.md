@@ -14,8 +14,7 @@ this file are in `git log -p STATE.md`.
 - **5.5.1 to 5.5.4** (12-12): exp11's friction, answered in its `FRICTION.md`. Several were
   messages around causes; 5.6.1 replaced those. Still open from them: `cover robots` lays the
   cover twice to warn when the committed roboports cost more than fresh ones (the pin rule is
-  Rory's to change); `fk inspect`'s `far_hint` hard-codes the template's +1000 world offset
-  (it goes when the world origin moves to map 0,0); `fk cut` serves the stages-of-one-design
+  Rory's to change); `fk cut` serves the stages-of-one-design
   pattern the docs still teach. exp11 stays on 5.5.4 (`C:\fk-exp\exp11`).
 - **5.5.0** (tag `v5.5.0`, 12-12; `docs\RELEASE-5.5.0.md`) is the release below.
 - **Not readable across 5.2.1:** a run folder on 5.5.0 reads no layout, own record,

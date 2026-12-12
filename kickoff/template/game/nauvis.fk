@@ -3,4 +3,4 @@
 # so nothing else owns a tile: build anywhere, and grow the base out from the kit.
 import World from "world.fk"
 
-world = World @(-1000, -1000) box (0,0) (1999,1999)
+world = World @(0, 0) box (-1000,-1000) (999,999)

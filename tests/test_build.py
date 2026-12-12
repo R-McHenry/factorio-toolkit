@@ -443,10 +443,10 @@ class BuildTest(unittest.TestCase):
         with open(os.path.join(game, "nauvis.surface"), encoding="utf-8") as fh:
             self.assertIn("design   nauvis.fk", fh.read())       # the plots are the world design
         with open(os.path.join(game, "world.fk"), "a", encoding="utf-8", newline="\n") as fh:
-            fh.write("\nore   = MinerRow<n=4, resource=iron-ore> @(1030, 1000)\n"
-                     "smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(1030, 1016)\n"
-                     "coal  = Chest<requester, item=coal, rate=1/s> @(1054, 1016)\n"
-                     "box   = Chest<provider, limit=4> @(1054, 1030)\n"
+            fh.write("\nore   = MinerRow<n=4, resource=iron-ore> @(30, 0)\n"
+                     "smelt = SmelterRow<n=4, recipe=iron-plate, fuel=coal> @(30, 16)\n"
+                     "coal  = Chest<requester, item=coal, rate=1/s> @(54, 16)\n"
+                     "box   = Chest<provider, limit=4> @(54, 30)\n"
                      "net ore: ore -> smelt\nnet fuel: coal -> smelt\nnet plates: smelt -> box\n")
         # 3.0: the routed rates are in its `later:` section, after the paste (no game link here)
         code, ctx = scriptmod.run_fkb(os.path.join(game, "nauvis.build.fkb"), to="report_rates:2",

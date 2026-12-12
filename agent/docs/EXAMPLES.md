@@ -982,7 +982,7 @@ module IronStart box (0,0) (17,32) {
   g1 = Assembler<recipe=iron-gear-wheel> @(8, 19) when gear_ctl.iron-gear-wheel < 100
   ...
 }
-fe_start = IronStart @(1026, 1084)
+fe_start = IronStart @(26, 84)
 set bus_ge: read=hold-all                          # the bus belt's gears, read whole
 wire gear_ctl red: bus_ge -> fe_start.gear_ctl
 ```
@@ -990,7 +990,7 @@ wire gear_ctl red: bus_ge -> fe_start.gear_ctl
 The outer wire and the port's wire are one network (named by the outer one), laid between the
 real ends: the bus belt's reader and g1 directly when they are within a wire's reach, else through
 a medium pole on the port's tile (`wire gear_ctl: through port fe_start.gear_ctl on a
-medium-electric-pole at 1033.5,1093.5`) and the poles the area has. A port used inside that no
+medium-electric-pole at 33.5,93.5`) and the poles the area has. A port used inside that no
 wire outside reaches, or one wired outside that nothing inside uses, is a `no-wire` line on
 `port fe_start.gear_ctl`.
 

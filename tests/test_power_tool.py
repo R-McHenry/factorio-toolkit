@@ -129,9 +129,9 @@ class Stock(unittest.TestCase):
 
 
 GEARS = """
-inbox = Chest<requester, item=iron-plate, rate=1.25/s> @(1062, 1002)
-gears = AsmRow<n=2, recipe=iron-gear-wheel>           @(1066, 1002)
-box   = Chest<provider, limit=4>                      @(1062, 1012)
+inbox = Chest<requester, item=iron-plate, rate=1.25/s> @(62, 2)
+gears = AsmRow<n=2, recipe=iron-gear-wheel>           @(66, 2)
+box   = Chest<provider, limit=4>                      @(62, 12)
 
 net plates_in: inbox -> gears
 net gear:      gears -> box
