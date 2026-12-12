@@ -17,11 +17,12 @@ catalog  base
 place bay = main origin 0,0 rot 0 size 240x240
 """
 SCRIPT = """\
+unread          hand=fast-inserter pole=medium-electric-pole
 read_surface    small
 read_terrain    none
 elaborate
 place           --keep pinned
-route           --only stale --effort normal --hand any
+route           --only stale --effort normal --hand any --ug yellow
 report_checks
 write_layout
 """

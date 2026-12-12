@@ -136,10 +136,8 @@
   drawn full of its items lane by lane, pipes full of its fluid (`--items none`). Live games are
   planned, not specced: `C:\Users\Admin\zybo\factorio-design\assessment-20261211\LIVE-PICTURES.md`
   (an autosave copy drawn by the viewer works; a one-command sweep rebuilt in the viewer works).
-- **Branches with work not on main:**
-  - `claude/no-silent-defaults-2` (hands `--allow`, `route --ug any`, `fuel=` as the build's
-    choice), written on 5.1.2, before cells;
-  - `claude/iso-s5` (isotropy step 5), written on 5.1.2, before cells.
+- **A branch with work not on main:** `claude/iso-s5` (isotropy step 5: cover and poles under
+  a turn), written on 5.1.2, before cells.
 - **Red on 5.2.1** (one full run, 12-10: 274 of 288 test modules pass). Nine modules fail that
   5.2.0's release note did not list: `test_compact`, `test_compiled`, `test_contract` (the route
   step gained `hands_allow`), `test_examples_docs` (six examples' quoted lines), `test_fluid_route`,
@@ -171,6 +169,13 @@
   - `test_build_speed_2126`: `_ladder`;
   - `test_circuit_poles_order` and `test_wire_ports` do not import;
   - `tools\router_test_times.json` lists the deleted `test_route_ground`.
+- **No silent defaults (12-11, `2e6eaf83`).** Four choices are the build's: `hands` needs
+  `--allow`; `any` with no stock read needs an `unread` line (`unread hand=fast-inserter
+  pole=medium-electric-pole`) or a named kind; `route --ug any` follows the build's `tier
+  --allow` list or stops; a burner with more than one fuel needs `fuel=`. Each error lists the
+  options. `docs\RELEASE-NOTE-no-silent-defaults.md` says what to write and which callers
+  changed. The golden is retaken: over 55 cases no exit code, entity count or verdict moved,
+  and the `.fkp` differences are `fuel=coal` on `inst` lines.
 - **Lua mode in the spec (12-11).** SPEC O6, O7 and the term; C1 gives each consumer's
   routed figure as a share of the design's Lua-mode figure; C2 admits against that figure; C4
   corrects a design that does not make its ask there. Not in the code yet: `fkcore\oraclelua.py`
