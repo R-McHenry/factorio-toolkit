@@ -146,6 +146,9 @@ class Terrain:
     entities: frozenset = frozenset()                 # 3.1: tiles of standing entities not owned
     entities_read: dict | None = None                 # {"tick", "area", "count", "names"}, or None
     enemies_at: dict = field(default_factory=dict)    # nests and worms: name -> [(x, y)] as read
+    #: False (the surface file's ``cliffs ignore``): cliff tiles are not in ``blocked``, so
+    #: routes, rows and poles go over them; ``cliff_tiles`` still says where they are
+    cliffs_block: bool = True
 
     @cached_property
     def cliff_tiles(self):
@@ -158,7 +161,8 @@ class Terrain:
     def blocked(self):
         # a pack with landfill (Sea Block): water is ground that costs landfill (fkcore.pack)
         water = frozenset() if _pack.landfill() else self.water
-        return frozenset(water | self.other | self.cliff_tiles | self.entities)
+        cliffs = self.cliff_tiles if self.cliffs_block else frozenset()
+        return frozenset(water | self.other | cliffs | self.entities)
 
     @cached_property
     def patches(self):
@@ -782,7 +786,8 @@ def summary(t: Terrain, name="map", show=3) -> list:
              f"{t.tick}; {len(t.ungenerated)} chunk{'s' if len(t.ungenerated) != 1 else ''} not "
              "generated (unknown ground)",
              f"  blocked {len(t.blocked)} tiles: water {len(t.water)}, cliffs {len(t.cliffs)} "
-             f"({len(t.cliff_tiles)} tiles), other {len(t.other)}"
+             f"({len(t.cliff_tiles)} tiles{'' if t.cliffs_block else ', ignored'}), "
+             f"other {len(t.other)}"
              + (" (" + ", ".join(f"{k} {v}" for k, v in sorted(t.tiles.items())) + ")"
                 if t.tiles else "")]
     for res, ps in sorted(t.patches.items()):

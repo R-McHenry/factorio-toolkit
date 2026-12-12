@@ -660,12 +660,13 @@ def _on_terrain(t, s, cat):
         if not any(n for n, _k in parts):
             continue
         hits += 1
-        first = min(tiles & t.blocked, key=lambda q: (q[1], q[0]))
+        first = min(tiles & (wet | t.cliff_tiles | t.other), key=lambda q: (q[1], q[0]))
         what = ", ".join(f"{n} {k}" for n, k in parts if n)
+        blast = "" if t.cliffs_block or not parts[1][0] else "; cliffs ignore: blast it first"
         checks.append(Check("on-water-or-cliff", key,
                             f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)} stands on {what} "  # scan: a composed entity's origin cell
                             f"tile{'s' if sum(n for n, _k in parts) != 1 else ''} (first "
-                            f"{first[0]},{first[1]})"))
+                            f"{first[0]},{first[1]}){blast}"))
     if packmod.landfill():
         n = len(landfill_tiles(s.entities.values(), t, cat))
         if n:
@@ -1145,7 +1146,12 @@ def read_terrain(root, name="none", cat=None, *, reach=False, surface=None) -> G
                       [Check("no-terrain", name, "no terrain file; the layout is not checked "
                                                  "against the ground")])
     t = terrainmod.load(path)
+    if surface is not None and surface.cliffs == "ignore":
+        t = dataclasses.replace(t, cliffs_block=False)
     lines, found = terrainmod.summary(t, name), []
+    if not t.cliffs_block:
+        lines.append(f"  cliffs ignore: {len(t.cliff_tiles)} cliff tiles are open to routes and "
+                     "rows; the floorplan lists the cliffs a design crosses, to blast")
     if reach:
         t, _more = _reach_mask(t, cat, lines, found)
     if surface is None:

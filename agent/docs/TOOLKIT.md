@@ -735,6 +735,7 @@ surface itself. The world design (`design nauvis.fk`) says where the plots go (c
 ```
 surface  nauvis
 terrain  map                                  # map.terrain.json: the bare ground, read at kickoff
+cliffs   block                                # ignore, once you have cliff explosives: routes, rows and poles cross cliffs, and `on-water-or-cliff` lists each cliff to blast
 catalog  base
 design   nauvis.fk                            # the plots, from the world design
 watch plots:      keep                        # something placed by hand in a plot: kept, listed

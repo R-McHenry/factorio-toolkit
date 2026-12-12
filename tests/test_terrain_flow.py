@@ -153,6 +153,41 @@ class TerrainFlowTest(unittest.TestCase):
                 used |= blind.cells(CAT, e)
         self.assertTrue(used & self.t.blocked)
 
+    def ignore_cliffs(self):
+        with open(os.path.join(self.dir, "t.surface"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(SURFACE.replace("terrain  map\n", "terrain  map\ncliffs   ignore\n"))
+
+    def test_cliffs_ignore_opens_the_cliff_wall_and_not_the_lake(self):
+        self.ignore_cliffs()
+        code, ctx = self.build()
+        self.assertEqual(code, 0, ctx.log)
+        lay = ctx.layouts["iron"]
+        used = set()
+        for e in lay.entities.values():
+            used |= lay.cells(CAT, e)
+        self.assertFalse(used & self.t.water)
+        terr = self.read("read_terrain.txt")
+        self.assertIn("blocked 540 tiles: water 540, cliffs 13 (106 tiles, ignored), other 0", terr)
+        self.assertIn("cliffs ignore: 106 cliff tiles are open to routes and rows", terr)
+
+    def test_cliffs_ignore_lists_a_row_on_a_cliff_to_blast(self):
+        self.ignore_cliffs()
+        src = IRON.replace("@(20, 40)", "@(59, 20)")           # the smelters on the cliff wall
+        with open(os.path.join(self.dir, "iron.fk"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(src)
+        code, ctx = self.build()
+        on = [c.msg for _s, c in ctx.found if c.code == "on-water-or-cliff"]
+        self.assertTrue(on)
+        self.assertTrue(all("cliff" in m and m.endswith("cliffs ignore: blast it first")
+                            for m in on), on)
+
+    def test_cliffs_is_block_or_ignore(self):
+        from fkcore import surface
+        self.assertEqual(surface.loads(SURFACE).cliffs, "block")
+        self.assertEqual(surface.loads(SURFACE + "cliffs ignore\n").cliffs, "ignore")
+        with self.assertRaises(surface.SurfaceError):
+            surface.loads(SURFACE + "cliffs blast\n")
+
     def test_on_terrain_fires_on_a_bad_placement_and_never_stops_the_flow(self):
         src = IRON.replace("@(20, 40)", "@(32, 30)")           # the smelters in the lake
         with open(os.path.join(self.dir, "iron.fk"), "w", encoding="utf-8", newline="\n") as fh:

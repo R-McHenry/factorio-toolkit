@@ -5,6 +5,8 @@
                                               # Lua, nothing is built by robots (3.1; the lab)
     force    <name>                           # whose the paste is (default player)
     terrain  <name> | none                    # the bare world the layout is made against
+    cliffs   block | ignore                   # ignore: routes, rows and poles may cross cliffs
+                                              # (cliff explosives); the default is block
     catalog  <name>
     design   <file>                           # the root .fk: every plot is a sealed instance there
     place <factory> = <module> origin <x>,<y> rot <r> size <W>x<H> [patch <resource>[#<n>]]
@@ -78,8 +80,8 @@ DEFAULT_REMIND = "10min"
 DEFAULT_FORCE = "player"
 #: the lines that say what is true of the surface itself (what a module built alone on it
 #: copies into its own surface file, ``fkcore.alone``); the rest place things on it
-PROPERTY_LINES = ("surface", "free", "force", "terrain", "catalog", "notify", "remind", "watch",
-                  "power")
+PROPERTY_LINES = ("surface", "free", "force", "terrain", "cliffs", "catalog", "notify", "remind",
+                  "watch", "power")
 _FLAGS = {"": True, "yes": True, "on": True, "true": True, "no": False, "off": False,
           "false": False}
 
@@ -145,6 +147,7 @@ class SurfaceFile:
     name: str = ""
     free: bool = False                                # ghosts revived by Lua, nothing by robots
     terrain: str = "none"
+    cliffs: str = "block"                             # ignore: cliffs are no obstacle
     catalog: str = "base"
     places: dict = field(default_factory=dict)        # factory -> Place
     robots: dict = field(default_factory=dict)        # name -> [factory]
@@ -264,8 +267,10 @@ def loads(text, path="<surface>") -> SurfaceFile:
                 sf.notes.append(f"{where}: `mode {t[1]}` is an old line; `fk migrate-surface` "
                                 "writes it as the properties"
                                 + (" `free` and `force lab`" if t[1] == "lab" else " (none)"))
-            elif head in ("surface", "terrain", "catalog", "notify", "force", "design") \
-                    and len(t) == 2:
+            elif head in ("surface", "terrain", "cliffs", "catalog", "notify", "force",
+                          "design") and len(t) == 2:
+                if head == "cliffs" and t[1] not in ("block", "ignore"):
+                    raise SurfaceError(f"{where}: cliffs is block or ignore")
                 if head == "notify" and t[1] not in ("nearby", "all", "off"):
                     raise SurfaceError(f"{where}: notify is nearby, all or off")
                 setattr(sf, "name" if head == "surface" else head, t[1])
@@ -377,7 +382,10 @@ def properties(sf: SurfaceFile) -> str:
         out.append("free")
     if sf.force:
         out.append(f"force    {sf.force}")
-    out += [f"terrain  {sf.terrain}", f"catalog  {sf.catalog}"]
+    out += [f"terrain  {sf.terrain}"]
+    if sf.cliffs != "block":
+        out.append(f"cliffs   {sf.cliffs}")
+    out.append(f"catalog  {sf.catalog}")
     if sf.notify:
         out.append(f"notify   {sf.notify}")
     if sf.remind != DEFAULT_REMIND:
@@ -476,7 +484,8 @@ def migrate_text(text, design):
     for raw in text.splitlines():
         head = raw.split("#", 1)[0].strip()
         word = head.split(" ", 1)[0] if head else ""
-        if not done and word not in ("", "surface", "free", "force", "terrain", "catalog"):
+        if not done and word not in ("", "surface", "free", "force", "terrain", "cliffs",
+                                     "catalog"):
             out.append(f"design   {design}")
             out.append(DESIGN_NOTE.format(design=design))
             done = True

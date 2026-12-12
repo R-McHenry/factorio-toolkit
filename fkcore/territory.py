@@ -1421,7 +1421,11 @@ def surface_terrain(path):
         return place, sf.terrain, None, [
             f"no-terrain: no {sf.terrain}.terrain.json beside the design; the layout is not "
             "checked against the ground"]
-    return place, sf.terrain, terrainmod.load(tpath), []
+    t = terrainmod.load(tpath)
+    if sf.cliffs == "ignore":
+        import dataclasses
+        t = dataclasses.replace(t, cliffs_block=False)
+    return place, sf.terrain, t, []
 
 
 def surface_ground(path, flat):
@@ -1437,7 +1441,7 @@ def surface_ground(path, flat):
     fg = terrainmod.frame_ground(t, place, size, margin=0)
     hard = (frozenset() if terrainmod._pack.landfill() else t.water) | t.other | t.entities
     cliffs = frozenset(terrainmod.to_frame(c, place, size) for c in t.cliff_tiles - hard
-                       if cellsmod.in_box(place.box(), c))
+                       if t.cliffs_block and cellsmod.in_box(place.box(), c))
     return Ground(fg.blocked, fg.ore, place, name, loaded=True, cliffs=cliffs)
 
 

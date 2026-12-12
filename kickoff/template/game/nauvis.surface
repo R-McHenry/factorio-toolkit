@@ -5,6 +5,7 @@
 surface  nauvis
 # (3.1) `mode play` was here: a surface has properties now, and this one implied none
 terrain  map                                    # map.terrain.json: the bare ground, read at kickoff
+cliffs   block                                  # ignore, once you have cliff explosives: routes, rows and poles cross cliffs
 catalog  base
 design   nauvis.fk                              # the plot: your world
 

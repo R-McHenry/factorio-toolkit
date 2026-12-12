@@ -895,7 +895,8 @@ def instance_ground(flat, cat, module, terrain, place, name):
     w, h = (int(v) for v in flat.insts[paths[0]].size)
     fsize = terrainmod.frame_size(place)
     landfill = terrainmod._pack.landfill()
-    kinds_of = (("cliff", terrain.cliff_tiles), ("water", frozenset() if landfill else terrain.water),
+    kinds_of = (("cliff", terrain.cliff_tiles if terrain.cliffs_block else frozenset()),
+                ("water", frozenset() if landfill else terrain.water),
                 ("other", terrain.other), ("entities", terrain.entities))
     blocked, kinds, placed, unplaced, unknown = set(), {}, [], [], set()
     frames = {}

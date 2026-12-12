@@ -29,7 +29,9 @@ this file are in `git log -p STATE.md`.
   - the lane trace starts items at the design's rated in-ports; an inserter's rate onto a belt
     follows the belt's speed, measured; hands and tier size a two-lane consumer by its figure
     across both lanes; a net's own hand setting caps the hands step; a lane search stub is
-    keyed `~NET/z<k>` and a rebuild keeps it.
+    keyed `~NET/z<k>` and a rebuild keeps it;
+  - `cliffs block | ignore` in the surface file: with `ignore`, cliff tiles are open to
+    routes, rows and poles, and `on-water-or-cliff` lists each cliff a design crosses.
 
 ## Tests
 
@@ -81,6 +83,11 @@ Factorio 2.1.27, in the oracle. The table is in `corpus\BASELINE.md`.
   origin, joints); a turned, non-square root plot's origin; the native placer kernels and
   `territories.json` `"at"` hold corners and half-open boxes. The cover, one design's routes
   and three designs' hulls differ under a turn.
+- **The cover under a turn:** the pole and roboport placers break ties between equal spots
+  north, then west, in the layout's coordinates, so a turned design gets a valid cover that
+  is not the same cover turned. A design that stays put gets the same cover every build.
+  `claude/iso-s5` (deleted 12-12, tip `e88134d2`, its own commit `17929d10`) broke the ties in
+  the unit's frame through a context variable, on `frames.py` before cells.
 - **The judge:** a maker's own figure is its capacity, so a net whose maker cannot put its
   whole output on the belt reads short though every consumer is met.
 - **The oracle:** a routed run meters each stated supply at its ask (O2), which hides a lane
@@ -105,11 +112,6 @@ Factorio 2.1.27, in the oracle. The table is in `corpus\BASELINE.md`.
 
 Not on main, each with work of its own (`python tools\branches.py` lists them):
 
-- `claude/iso-s5`: isotropy step 5 (cover and poles under a turn), written on 5.1.2, before
-  cells.
-- `claude/cliff-route` (10-31): `cliffs block | ignore` in the surface file, and a finding
-  for entities laid past the terrain read's edge. Neither is on main; its flow half was
-  written in `flow.py`.
 - `claude/m2m-32to16` (11-25, on 4.0.34): m2m's hub searched with `route._TAPS` masked; main
   has no `_TAPS`.
 - `claude/lane-routing-03f94f` (10-25): the negotiated router's prototypes, from before the
