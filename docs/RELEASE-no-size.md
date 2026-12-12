@@ -77,6 +77,22 @@ corner: `place base = base origin 80,80 rot 0 box -40,-40 39,39`.
 - The router's centre form (`fkcore\centres.py`) is unchanged in shape; its corner of an instance
   is now worked out from the instance's area for every turn.
 
+## Turned designs (SPEC G26)
+
+`tools/isotropy.py` builds a design at rot 0 to 3, turns each build back and compares it part by
+part. Its `iron-box` case (exp10's iron line sealed by `box (-16,-24) (11,11)`) builds again: it
+imported exp10's `cells.fk`, which that game folder no longer holds, and now builds beside the
+library's (the same cells). `tests/test_isotropy.py` runs four cases in the suite (sealed-4, a
+Stack, a design in negative cells, iron-box): entities, boxes, frames, ports, judge, rates and
+every check line but the cover's are the same at every turn, routes the same or of equal cost.
+
+Not the same yet:
+
+- **The cover:** poles and roboports break ties north, then west, in the layout's coordinates,
+  so a turned design gets a valid cover that is not the same cover turned (sealed-4: 6 poles at
+  rot 0, 7, 7 and 9 at rot 1 to 3). An expected failure in `tests/test_isotropy.py`.
+- **Two designs' routes** of the 31 in `--suite`: `library-lines` at rot 3 and `red-chain`.
+
 ## Stored layouts
 
 On the 55 golden cases (165 builds, 330 `.fkp` files, `tests\golden\steps.json` taken again):

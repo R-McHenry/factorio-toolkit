@@ -177,7 +177,16 @@ Factorio 2.1.27, in the oracle. The table is in `corpus\BASELINE.md`.
   north, then west, in the layout's coordinates, so a turned design gets a valid cover that
   is not the same cover turned. A design that stays put gets the same cover every build.
   `claude/iso-s5` (deleted 12-12, tip `e88134d2`, its own commit `17929d10`) broke the ties in
-  the unit's frame through a context variable, on `frames.py` before cells.
+  the unit's frame through a context variable, on `frames.py` before cells. On no-size's
+  isotropy spread (`python tools/isotropy.py --suite`, 31 designs at rot 1 to 3) it is the one
+  part that differs in most designs (sealed-4: 6 poles at rot 0, 7, 7 and 9 at rot 1 to 3; a
+  drill of a turned Stack unpowered at rot 0 only); `tests/test_isotropy.py` holds it as an
+  expected failure. SPEC G26 names entities, so it holds for the cover only once these ties are
+  broken in the design's frame.
+- **Routes under a turn:** two designs of the spread lay a route of other cost when turned:
+  `library-lines` at rot 3 (two nets take another hand and underground mix) and `red-chain` (its
+  `chain/cu` net is limited by setting at rot 2, and its hulls follow the routes). The rest lay
+  the same routes or routes of equal cost on other tiles.
 - **The judge:** a maker's own figure is its capacity, so a net whose maker cannot put its
   whole output on the belt reads short though every consumer is met.
 - **The oracle:** a routed run meters each stated supply at its ask (O2), which hides a lane

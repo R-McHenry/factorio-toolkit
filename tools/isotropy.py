@@ -19,13 +19,15 @@ Two ways to turn a design:
 
 Usage:
 
-    python tools/isotropy.py FILE.fk [--mode wrap|source] [--at X,Y] [--plot W,H]
+    python tools/isotropy.py FILE.fk [--mode wrap|source] [--at X,Y] [--plot X0,Y0,X1,Y1]
                              [--rots 0,1,2,3] [--also-at X,Y ...] [--limit N] [--keep]
     python tools/isotropy.py --suite [NAME ...]      # the audit's spread of designs
     python tools/isotropy.py --list                  # the suite's names
 
 FILE's folder is copied to a scratch folder for each build (so imports resolve, and nothing of the
-source folder is written); its ``out\\`` is left behind. Each build is ``fresh`` (reads no store,
+source folder is written); its ``out\\`` is left behind. The plot is an area in the factory's own
+cells (``--plot X0,Y0,X1,Y1``; default 0,0 to twice ``--at``, or round the origin when ``--at``
+is behind it), its origin on the surface's (0, 0). Each build is ``fresh`` (reads no store,
 no committed .fkp). The baseline is rot 0 at the first ``--at``; every other build is compared
 with it after its own transform is undone. ``--also-at`` adds rot-0 builds at other positions (a
 translation test: ``--also-at -5,-5``).
@@ -260,10 +262,10 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
         fh.write(text)
     with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(SCRIPT)
-    px, py, pw, ph = plot
+    x0, y0, x1, y1 = plot
     with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin {px},{py} rot 0 "
-                 f"box 0,0 {pw - 1},{ph - 1}\n")
+        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} origin 0,0 rot 0 "
+                 f"box {x0},{y0} {x1},{y1}\n")
     b.folder = d
     try:
         code, ctx = scriptmod.run_fkb(os.path.join(d, "nauvis.build.fkb"), cat=cat,
@@ -438,14 +440,21 @@ def run_design(src_path, mode="wrap", at=(100, 100), plot=None, rots=(0, 1, 2, 3
                cat=None, limit=12, keep=False, echo=print, title=None):
     """Build and compare one design. -> (ok, {label: {part: (verdict, lines)}}, [Build])."""
     cat = cat or Catalog.load()
-    plot = plot or (0, 0, 2 * at[0], 2 * at[1])
+    if plot is None:
+        # the plot's area in the factory's cells: from the origin to twice the baseline's cell,
+        # or round the origin when the design stands behind it (every turn lands in the area)
+        r = 2 * max(abs(at[0]), abs(at[1]))
+        plot = (0, 0, 2 * at[0] - 1, 2 * at[1] - 1) if min(at) > 0 else (-r, -r, r, r)
     base = paper_build(src_path, mode, at, 0, at, plot, cat, keep)
     builds = [base]
     runs = [(at, r) for r in rots if r % 4] + [(a, 0) for a in also_at]
     results = {}
     for a, r in runs:
-        # the plot is the same map ground for every build: (x, y) are factory coordinates
-        b = paper_build(src_path, mode, a, r, at, plot, cat, keep)
+        # a turn keeps the plot (its area holds every turn about the baseline's cell); a move
+        # carries it along, so the moved design stands on the same ground
+        dx, dy = a[0] - at[0], a[1] - at[1]
+        moved = (plot[0] + dx, plot[1] + dy, plot[2] + dx, plot[3] + dy)
+        b = paper_build(src_path, mode, a, r, at, moved, cat, keep)
         builds.append(b)
         results[b.label] = compare(base, b, limit)
     title = title or os.path.basename(src_path)
@@ -519,6 +528,37 @@ g = Stack<cell=LabCell, n=2> @(24, 30)
 h = Stack<cell=DrillCell, n=3, resource=iron-ore> @(36, 30)
 i = Stack<cell=DrillPair, n=2, resource=iron-ore> @(46, 30)
 """,
+    # a sealed module whose box lies wholly behind its origin, placed in negative cells (SPEC G25):
+    # sealed-4 with its inside moved by (-11, -9) and the whole design by (-100, -100)
+    "negative": """
+module Four box (-11,-9) (0,0) {
+  port n_in  : in  iron-plate      @(-8, -9, n)
+  port w_in  : in  copper-plate    @(-11, -4, w)
+  port e_out : out iron-gear-wheel @(0, -7, e)
+  port s_out : out copper-cable    @(-3, 0, s)
+  g = Assembler<recipe=iron-gear-wheel> @(-8, -6)
+  c = Assembler<recipe=copper-cable>    @(-4, -3)
+  net fe: n_in -> g
+  net cu: w_in -> c
+  net gw: g -> e_out
+  net cc: c -> s_out
+}
+m    = Four @(-79, -81)
+fe   = Chest<requester, item=iron-plate, rate=1/s>   @(-87, -98)
+cu   = Chest<requester, item=copper-plate, rate=1/s> @(-98, -85)
+gbox = Chest<provider, limit=4>                      @(-72, -88)
+cbox = Chest<provider, limit=4>                      @(-82, -72)
+net feed_fe: fe -> m.n_in
+net feed_cu: cu -> m.w_in
+net out_g:   m.e_out -> gbox
+net out_c:   m.s_out -> cbox
+""",
+    # two Stacks of library cells, one growing east, one turned to grow north
+    "stack": """
+import FurnaceCell, DrillPair from "cells.fk"
+a = Stack<cell=FurnaceCell, n=3, plate=iron-plate, ore=iron-ore> @(0, 0)
+d = Stack<cell=DrillPair, n=2, resource=iron-ore>               @(14, 12, rot 3)
+""",
     "single-chest": """
 c = Chest<provider, limit=4> @(3, 2)
 """,
@@ -551,7 +591,8 @@ net ore width 4 balance: src0, src1 -> bal -> d0, d1, d2, d3
 }
 
 #: exp10's iron line as it stood when it surfaced the flaw (exp10 991666d, game/lines.fk), its
-#: Stacks turned about the module's origin, unsealed and sealed. Needs exp10's cells.fk
+#: Stacks turned about the module's origin, unsealed and sealed. Its cells (DrillPair,
+#: SmelterPair) are the library's, as exp10 copied them: it builds beside the examples' cells.fk
 IRON_UNSEALED = """
 import DrillPair, SmelterPair from "cells.fk"
 module IronLine<mines=5, smelts=8> {
@@ -568,7 +609,7 @@ fe_line = IronLine @(60, 60)
 """
 IRON_SEALED = IRON_UNSEALED.replace("module IronLine<mines=5, smelts=8> {",
                                     "module IronLine<mines=5, smelts=8> box (0,0) (39,39) {")
-#: 5.1 (ISOTROPY-AUDIT step 3): the same sealed by a box around its turned Stacks, behind the origin
+#: the same sealed by a box round its turned Stacks, behind the origin (SPEC G25)
 IRON_BOX = IRON_UNSEALED.replace("module IronLine<mines=5, smelts=8> {",
                                  "module IronLine<mines=5, smelts=8> box (-16,-24) (11,11) {")
 #: exp10's iron line as it stands now (a Stack at a negative position, no turn)
@@ -583,12 +624,12 @@ EXAMPLES = ("gears", "beltless", "smelting", "red", "library-lines", "mall-loop"
 
 def suite():
     """[(name, source path, options)] of the audit's spread. Case files are written to a scratch
-    folder beside a copy of the examples (or of exp10's game folder)."""
+    folder beside a copy of the examples (exp10's live iron line beside its game folder)."""
     out = []
     for n in EXAMPLES:
-        size = 400 if n in ("red-chain", "library-lines", "mall-loop", "plastic-cell",
+        side = 400 if n in ("red-chain", "library-lines", "mall-loop", "plastic-cell",
                             "power-shed") else 240
-        out.append((n, os.path.join(EX, n + ".fk"), dict(at=(size // 2, size // 2))))
+        out.append((n, os.path.join(EX, n + ".fk"), dict(at=(side // 2, side // 2))))
     tmp = tempfile.mkdtemp(prefix="iso-cases-")
     shutil.copytree(EX, tmp, dirs_exist_ok=True, ignore=shutil.ignore_patterns("out"))
     for n, text in CASES.items():
@@ -597,21 +638,28 @@ def suite():
         out.append((n, os.path.join(tmp, n + ".fk"), dict(at=(100, 100))))
     for n in ("single-chest", "single-pump", "single-pump-alone", "single-offshore", "sealed-4"):
         out.append((n + "/source", os.path.join(tmp, n + ".fk"), dict(at=(100, 100), mode="source")))
+    # the negative case turns about the factory's origin, its design in negative cells
+    out[[o[0] for o in out].index("negative")] = ("negative", os.path.join(tmp, "negative.fk"),
+                                                  dict(at=(0, 0), plot=(-150, -150, 150, 150)))
+    for n, text in (("iron-unsealed", IRON_UNSEALED), ("iron-sealed", IRON_SEALED),
+                    ("iron-box", IRON_BOX)):
+        with open(os.path.join(tmp, n + ".fk"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        out.append((n, os.path.join(tmp, n + ".fk"), dict(at=(150, 150), mode="source")))
     out.append(("gears/at-5", os.path.join(EX, "gears.fk"),
                 dict(at=(100, 100), rots=(0,), also_at=((-5, -5), (0, 0), (37, 11)))))
     out.append(("sealed-4/at-5", os.path.join(tmp, "sealed-4.fk"),
                 dict(at=(100, 100), rots=(0,), also_at=((-5, -5),), mode="source")))
-    if os.path.isdir(EXP10):
+    out.append(("iron-unsealed/wrap", os.path.join(tmp, "iron-unsealed.fk"), dict(at=(150, 150))))
+    if os.path.isdir(EXP10) and os.path.exists(os.path.join(EXP10, "lines.fk")):
+        # exp10's live iron line, when its game folder still holds lines.fk
         etmp = tempfile.mkdtemp(prefix="iso-exp10-")
         shutil.copytree(EXP10, etmp, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("out", "*.fkp", "*.terrain.json"))
-        for n, text in (("iron-unsealed", IRON_UNSEALED), ("iron-sealed", IRON_SEALED),
-                        ("iron-box", IRON_BOX), ("iron-live", IRON_LIVE)):
-            with open(os.path.join(etmp, n + ".fk"), "w", encoding="utf-8", newline="\n") as fh:
-                fh.write(text)
-            out.append((n, os.path.join(etmp, n + ".fk"), dict(at=(150, 150), mode="source")))
-        out.append(("iron-unsealed/wrap", os.path.join(etmp, "iron-unsealed.fk"),
-                    dict(at=(150, 150))))
+        with open(os.path.join(etmp, "iron-live.fk"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(IRON_LIVE)
+        out.append(("iron-live", os.path.join(etmp, "iron-live.fk"), dict(at=(150, 150),
+                                                                         mode="source")))
     return out
 
 
@@ -620,7 +668,7 @@ def main(argv=None):
     ap.add_argument("file", nargs="*")
     ap.add_argument("--mode", choices=("wrap", "source"), default="wrap")
     ap.add_argument("--at", default="100,100")
-    ap.add_argument("--plot", default=None, help="X,Y,W,H of the factory's plot")
+    ap.add_argument("--plot", default=None, help="X0,Y0,X1,Y1: the plot's area in the factory's cells")
     ap.add_argument("--rots", default="0,1,2,3")
     ap.add_argument("--also-at", action="append", default=[])
     ap.add_argument("--limit", type=int, default=12)
