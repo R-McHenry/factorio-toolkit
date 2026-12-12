@@ -716,8 +716,8 @@ one differs from an earlier part, the list at the end of this part names the pro
 **Not yet covered**
 
 - Circuits beyond wire ports and `set` are part 19.
-- How the power cover serves a switch's two sides. It waits on a measurement in the game:
-  whether poles pasted from a blueprint keep only the copper wires the blueprint lists.
+- How the power cover serves a switch's two sides. Poles pasted in one blueprint keep only
+  the copper wires it lists (part 19), so a switch's two poles may stand within reach.
 
 ## 18. Working with a game
 
@@ -828,10 +828,29 @@ stands. **(changed)** and **(new)** are as designed and are not in the toolkit y
 - **Y12.** (changed) A condition on the logistic network needs no wire. The entity that carries
   it is reported as needing logistic cover (part 16).
 
+**Copper wires**
+
+Measured in the game (2.1.27): poles pasted in one blueprint get exactly the copper wires the
+blueprint lists. A pasted pole joins a pole in its reach that the blueprint does not list,
+standing or ghost. A paste adds a listed wire between standing poles and removes none. A pole
+that dies leaves a ghost that keeps its wires. A pole removed with no ghost left joins its
+former neighbours to each other.
+
+- **Y13.** (changed) For every pole the toolkit lays, the copper wires in the game are the
+  ones the layout has: poles of one power net id (M26) are joined, and poles of different ids
+  never are. The player does nothing for it and is told only when it fails.
+- **Y14.** (new) Every write that lays a pole lists each pole within reach of it, standing or
+  ghost, with the layout's wires. This holds for a paste of one pole and for direct placement
+  (X12), which joins nothing by itself.
+- **Y15.** (new) Nothing reacts in the game after a write to keep the wires right, so the same
+  save with the same actions gives the same wires (K11).
+- **Y16.** (new) A pole that dies and is rebuilt from its ghost keeps its wires with no write.
+  A pole lost with no ghost is laid again by the same paste, with its wires.
+- **Y17.** (changed) A pole placed by hand joins every pole in its reach. The comparison lists
+  the wires it made that the layout lacks (X7), and cutting them is a call (X13).
+
 **Not yet covered**
 
-- Copper wires in a game. For every pole the toolkit lays, the copper wires are to match the
-  power nets (M26) without the player's attention and without breaking K11. How is open until
-  it is measured in the game: what a paste, a ghost pole, a standing pole and a pole built or
-  destroyed each do to the wires.
+- Copper wires of big poles and substations, of another force's poles, and of a pole replaced
+  by an upgrade: not measured.
 - A test in the game that drives a signal and reads one.
