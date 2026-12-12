@@ -27,6 +27,7 @@ Design, on paper (no game):
 | `fk layout FILE.fk [MODULE] [--all] [--write] [--sweeps N] [--plot WxH] [--avoid FP] [--within FP]` | `fk layout layout.fk --plot 34x44`: the instances without an `@(x, y)` placed by routability (short, uncrowded belts), printed as source lines with the estimated belts before and after and the hot tiles; `--write` puts the hints into the file; `MODULE` lays out a sealed module inside its frame, its ports fixed; in a design on a surface with a terrain it keeps off the ground under the module's placed instances (cliffs, water: the union over every instance), a child whose hint stands on it is placed afresh with `--all`, and a port or a fixed child on it is a line (`port-on-ground`, `on-ground`); a module whose children are sealed modules is tessellated, and those children's frames keep off that ground, cliffs included (a Stack's cells can't go round a cliff). A scope whose sealed modules have no `@` is tessellated instead: each module gets a territory (its cell in a weighted Voronoi diagram, sized to its need: its declared frame with 50 % room round it, so neighbouring cells meet and the ports between two modules stand on a shared boundary), the nets weigh what the modules declare behind their ports (a furnace column's ore appetite pulls harder than a circuit trickle), the sweep refines its step when the estimate stops falling, and `out/territories.json` holds the cells. On the top level of a surface's design (`fk layout nauvis.fk`) the surface file's plot is the box and its terrain the ground: water is an obstacle, a cliff is not (a frame may stand over a cliff line, and the module's line says how many cliff tiles its frame took), ore is ground no module takes but one pinned on it (`mine = Mine @patch(iron-ore)`, or `@patch("iron-ore#2")`: its seed the patch's centroid, its cell the patch grown to its need), and `--write` puts `@(x, y)` beside the `@patch` | 9 |
 | `fk compact FILE.fk [MODULE ...] [--pull N] [--gap G] [--margin M] [--write] [--world] [--build FKB --loop N]` | `fk compact compact.fk Spread`: a sealed module squeezed round what it holds: what touches is one rigid body (a column with its beacons), the layout Lagrangian runs with a pull toward the frame's centre and a gap between bodies, the box round the bodies plus the margin becomes the frame, the ports slide along their sides to their partners, again while the frame shrinks; `--write` writes the size, the ports and the hints; `--world` re-places the squeezed modules round what is pinned (the territory placer); `--build FKB --loop N` builds on paper after every round, loose to tight, and keeps the best round that routes every net in `compact\best` | 9 |
 | `fk dnp FILE.fk NAME[,NAME] [--off]` | `fk dnp world.fk sci3`: do not populate, laid out and routed, not built | 12 |
+| `fk cut LAYOUT KEY[,KEY] --to FILE` | `fk cut world.fkp bootB --to plan/st/lab.fkp`: the rows under those instances (and the wires between them) at their places and keys, as a settings-only paste's switch file | |
 | `fk migrate-surface [--mode-only]` | a surface file written before 3.1 as properties | |
 
 The build and its steps:
@@ -891,7 +892,8 @@ theirs), so `[ at +3m, paste s2.fkp @0,0 as base ]` is one line. The statements:
 - `end 8h` or `end +2h`: where the play ends, a game time or that long after it starts (`12000`
   ticks, `3m20s`, `1h5m`, `90s`); with no end line the play ends once every statement is done;
 - an action: `paste`, `place`, `remove`, `decon`, `game research ...`, `save NAME`, `speed 100`,
-  `stop "REASON"`, `warn "TEXT"`. It acts as soon as it starts, and is then done;
+  `stop "REASON"`, `warn "TEXT"`. It acts as soon as it starts, and is then done. A planner
+  started fresh runs at speed 1, about real time, until a `speed` line sets another;
 - a trigger, `on NAME [repeat TIME] when COND do ACTION [; ACTION]` (below): it acts the first
   time its condition holds once it has started, and is then done (with `repeat` it goes on);
 - a wait: `when COND` is done once the condition holds; `at 46m` once the game is at that time
@@ -988,9 +990,11 @@ standing (skipped: boot3/m0)`; a row that does not stand is named, never placed.
 keep every row (the written ones with their new settings), so the next cumulative paste of `base`
 diffs against what stands; a plain paste of a stage file without the switch writes the old
 settings back. The file is any `.fkp` holding just those rows at their places in the base's own
-keys, the full rows as the stage file has them; in a build script `stage.settings_of(layout,
+keys, the full rows as the stage file has them: `fk cut world.fkp boot2.m0,boot2.rq --to
+plan/st/g1.fkp` writes one (paths from `game\`), and in a build script `stage.settings_of(layout,
 ["boot2.m0", "boot2.rq"])` cuts them (and the wires between them) out of a layout, for
-`fkp.save(got, path, b.cat)`. As with any recipe swap in place, the makers' input hands are left
+`fkp.save(got, path, b.cat)`. A switch file that is the whole design with one maker changed
+writes every maker in it back to the file's settings, undoing the switches before it. As with any recipe swap in place, the makers' input hands are left
 as they stand. **keep-settings:** the base chain pastes its stages `paste st/s3.fkp @0,0
 as base keep-settings`, and switches happen only by settings-only triggers. A keep-settings paste
 is a paste as any other (new rows placed with their file's settings, what the file lacks ordered

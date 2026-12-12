@@ -1007,6 +1007,12 @@ def _over(shapes, at, tiles):
     return sum(1 for dx, dy in shapes[int(rot) % 4][0] if (x + dx, y + dy) in tiles)
 
 
+def _covered(shapes, at):
+    """The tiles the footprint of ``shapes`` placed at ``at`` (x, y, rot) covers."""
+    x, y, rot = at
+    return [(x + dx, y + dy) for dx, dy in shapes[int(rot) % 4][0]]
+
+
 def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, ground=None,
                keep_out=frozenset()) -> Built:
     """The spec of ``flat``'s top-level instances (or of the first instance of module type
@@ -1049,6 +1055,18 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
     if keep_out:
         on_ground |= frozenset(keep_out)
     port_tiles = set()
+    # 5.5.3 (exp11): the module's port tiles before its children, so a child hinted over one is
+    # said (and placed afresh with --all): a row on an in-port's tile left the net nowhere to
+    # start from at the next build
+    port_first = {}
+    if module:
+        for key in ports_of(flat, scope):
+            try:
+                x, y, _out = _port_tile(flat.ports[key], own_frame(flat.insts[scope]),
+                                        _port_choice(flat, key))
+            except FragmentError:
+                continue
+            port_first[(x, y)] = key
     children = flat.scopes.get(scope, {})
     terms = {}                                   # net -> [(inst index, group, driver)]
     lane_of = getattr(flat, "lane_of", {}) or {}
@@ -1109,6 +1127,14 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
             notes.append(f"on-ground {path}: its {hint_text(spec_hint(flat, cat, path, at))} "
                          f"covers {over} blocked tiles of the ground; fixed by its hint (--all "
                          "moves it)")
+        on_port = sorted({port_first[t] for t in _covered(shapes, at) if t in port_first}) \
+            if at is not None and port_first else []
+        if on_port:
+            how = "placed afresh" if movable else "fixed by its hint (--all moves it)"
+            notes.append(f"on-port {path}: its {hint_text(spec_hint(flat, cat, path, at))} "
+                         f"covers the tile of port {', '.join(on_port)}; {how}")
+            if movable:
+                at = None
         idx = len(insts)
         insts.append(SpecInst(path, shapes, at, movable, frame))
         paths.append(path)

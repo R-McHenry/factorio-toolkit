@@ -152,6 +152,8 @@ use the game link, and only with FK_LINK=on)
                                           (new, reminders, cleared; grouped), new chat lines and
                                           the research state (loud when nothing researches)
     dnp FILE.fk NAME[,NAME] [--off]       do not populate: laid out and routed, not built
+    cut LAYOUT KEY[,KEY] --to FILE        the rows under those instances as a file of their own
+                                          (a settings-only paste's switch file)
     decon GAME_DIR --area X0,Y0,X1,Y1 [--name ENTITY[,...]] [--cancel]
                                           the deconstruction planner: robots take it up
     request GAME_DIR X,Y|KEY ITEM N [--name ENTITY] [--inventory NAME]
@@ -1278,6 +1280,28 @@ def dnp_edit(text, names, off=False):
             lines.pop()
         lines += ["dnp " + ", ".join(new) + "   # do not populate: laid out, not built", ""]
     return "\n".join(lines), new
+
+
+def _cut(a, cat):
+    """fk cut LAYOUT KEY[,KEY] --to FILE (5.5.3, exp11): ``stage.settings_of`` for a .fkb run: the
+    rows under the keys (``bootB``, ``bootB.a``, ``bootB/a/m0``) and the wires between them, at
+    their places and keys, written as FILE. A settings-only paste of that file switches those
+    makers and no other."""
+    from . import fkp, stagecut
+    keys = [k.strip() for k in a.keys.split(",") if k.strip()]
+    whole = fkp.load(a.layout)
+    got = stagecut.settings_of(whole, keys)
+    if not got.entities:
+        tops = sorted({k.split("/")[0] for k in whole.entities if not k.startswith("~")})
+        print(f"error: cut: no rows of {os.path.basename(a.layout)} under {', '.join(keys)} "
+              f"(its instances: {', '.join(tops[:30])})", file=sys.stderr)
+        return 2
+    os.makedirs(os.path.dirname(os.path.abspath(a.to)), exist_ok=True)
+    fkp.save(got, a.to, cat)
+    tops = sorted({k.split("/")[0] for k in got.entities})
+    print(f"cut: {len(got.entities)} rows and {len(got.wires)} wires of "
+          f"{os.path.basename(a.layout)} ({', '.join(tops)}) -> {a.to}")
+    return 0
 
 
 def _dnp(a, cat):
@@ -3346,6 +3370,12 @@ def main(argv=None):
     ak.add_argument("game")
     po = sub.add_parser("poll")
     po.add_argument("game")
+    cu = sub.add_parser("cut", description="the rows of a layout under some instances (and the "
+                        "wires between them) as a file of their own: a settings-only paste's "
+                        "switch file, or a piece")
+    cu.add_argument("layout")
+    cu.add_argument("keys", metavar="KEY[,KEY]")
+    cu.add_argument("--to", required=True)
     dn = sub.add_parser("dnp", description="do not populate: a piece of the design laid out and "
                         "routed but not built (or --off: built again)")
     dn.add_argument("file")
@@ -3555,6 +3585,8 @@ def main(argv=None):
         return _inspect(a, cat)
     if a.cmd == "dnp":
         return _dnp(a, cat)
+    if a.cmd == "cut":
+        return _cut(a, cat)
     if a.cmd == "adopt":
         return _adopt(a, cat)
     if a.cmd == "paste":

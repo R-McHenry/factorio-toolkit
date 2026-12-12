@@ -6,8 +6,13 @@ this file are in `git log -p STATE.md`.
 
 ## Where main stands
 
-- **The last release is 5.5.2** (tag `v5.5.2`, 12-12; `docs\RELEASE-5.5.2.md`): an upgrade
-  records the commit a tag names and adds no bridge to a floorplan that has none.
+- **The last release is 5.5.3** (tag `v5.5.3`, 12-12; `docs\RELEASE-5.5.3.md`): exp11's
+  friction 1 to 8: a play at speed 1 says so; a game command's log line is whole; `fk cut` writes
+  a switch file in a .fkb run; a paste names the instances it ordered out; `cover robots` says
+  when the committed roboports cost more than fresh ones; `fk inspect` hints at world-plot
+  cells; `fk layout --all` moves a child off a port's tile.
+- **5.5.2** (tag `v5.5.2`, 12-12; `docs\RELEASE-5.5.2.md`): an upgrade records the commit a tag
+  names and adds no bridge to a floorplan that has none.
 - **5.5.1** (tag `v5.5.1`, 12-12; `docs\RELEASE-5.5.1.md`): a planned
   run's wrapper reads `fk sim game lua --file` from `game\`, prints no "no game link" line,
   names `fk sim game` for a live-game command, and `kickoff\upgrade_run.py` keeps a planned

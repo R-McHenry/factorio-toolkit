@@ -3385,6 +3385,24 @@ def cover_robots(layouts, flats, cat, *, roboport="roboport", storage=None, trim
                                        gates=_gates(flats.get(factory), lay, cat, keep_out))
         out[factory] = new
         lines.append(f"{factory}: {rep.summary()}")
+        if pinned:
+            # 5.5.3 (exp11): a committed roboport stays while it reaches any chest, so one left
+            # from a module since taken out can make the cover need more roboports than laying
+            # them fresh does (6 against the kit's 5, a chest group left dark). Said, not changed
+            def built(l):
+                return sum(1 for e in l.entities.values() if robots._is_own(e, "robots")
+                           and cat.kind(e.name) == "roboport" and not e.attrs.get("dnp"))
+            alt, _r = robots.apply_robots(lay, cat, keep_out=keep_out, roboport=roboport,
+                                          served=near, storage=None, pinned=[],
+                                          trim=_trim(trim, "cover robots"),
+                                          gates=_gates(flats.get(factory), lay, cat, keep_out))
+            have, fresh_n = built(new), built(alt)
+            if fresh_n < have:
+                msg = (f"{have} roboports with the committed ones kept where they stand, {fresh_n} "
+                       "laid fresh: fk build --with 'cover robots --fresh' lays them anew (a "
+                       "committed one stays while it reaches any chest)")
+                lines.append(f"{factory}: cover robots: {msg}")
+                checks.append(Check("more-roboports", factory, msg))
         checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in rep.checks]
         checks += _invariant_checks(factory, fkp.invariants(new, cat))
     return Laid(out, lines, checks)

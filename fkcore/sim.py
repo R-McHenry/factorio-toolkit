@@ -945,7 +945,11 @@ class Sim:
             if got:
                 bits.append(f"{len(got)} {label}")
         if rep.decon:
-            bits.append(f"{rep.decon} ordered out")
+            # 5.5.3 (exp11): which instances, so a stage pasted after a later one says whose
+            # rows it takes up
+            names = gone_instances(pid, getattr(rep, "gone_keys", ()))
+            bits.append(f"{rep.decon} ordered out"
+                        + (f" ({', '.join(names)})" if names else ""))
         if rep.refused:
             bits.append(f"{len(rep.refused)} held by what stands there")
         if getattr(rep, "taken", None):
@@ -2086,7 +2090,8 @@ def game_command(sim, args):
                        cwd=game, env=_game_env(sim), capture_output=True, creationflags=_NO_WINDOW,
                        text=True, encoding="utf-8", errors="replace")
     out = " ".join((r.stdout + r.stderr).split())
-    return f"game {args[0]}: {out[:200]}"
+    # 5.5.3 (exp11): whole, not cut at 200 characters (which techs research refused was lost)
+    return f"game {args[0]}: {out[:4000]}"
 
 
 def stock_for_design(sim):
@@ -2528,6 +2533,25 @@ def _read_json(path):
     return None
 
 
+def gone_instances(pid, keys, most=8):
+    """The instances the keys of rows a paste ordered out belong to, with counts, most first:
+    ``coal1 40, fe1 36``. A key is ``[SURFACE:paste/]PID/INSTANCE/...`` (a net's own carrier
+    ``PID/~NET/...``)."""
+    import collections
+    head = f"{pid}/"
+    got = collections.Counter()
+    for k in keys:
+        if k.startswith(head):
+            k = k[len(head):]
+        elif f"/{head}" in k:
+            k = k.split(f"/{head}", 1)[1]
+        got[k.split("/")[0].lstrip("~") or k] += 1
+    out = [f"{n} {c}" for n, c in got.most_common(most)]
+    if len(got) > most:
+        out.append(f"+{len(got) - most} more")
+    return out
+
+
 def plan_end_tick(plan, start):
     """The tick a plan's end line names, for a play that starts at ``start``; None with none."""
     if plan["end"] is None:
@@ -2547,6 +2571,10 @@ def end_line(sim, now, end, speed):
             f"({hm(end - now)} of game time) from tick {now}")
     if end <= now:
         return head + "; no time to run"
+    if speed is None or float(speed) <= 1:
+        # 5.5.3 (exp11): the game runs at about real time until a plan sets a speed
+        head += ("; speed 1: the game runs at about real time (a 10-minute play takes 10 minutes);"
+                 " a `speed 100` line in the plan runs it as fast as the machine allows")
     r = rates(sim).get(_speed_key(speed)) if speed is not None else None
     if not r or not r.get("tps"):
         return head + (f"; no wall-time estimate: no ticks per second measured yet at speed "

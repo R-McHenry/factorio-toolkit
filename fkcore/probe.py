@@ -472,6 +472,20 @@ def carrying(rows, items):
     return [r for r in rows if "ln" in r and any(want & set(c or {}) for c in _list(r["ln"]))]
 
 
+def far_hint(area, offset=1000, far=500):
+    """5.5.3 (exp11): an empty area far out may be a design's cells, not the map's: a planned
+    run's world is pasted @-1000,-1000, so world.fk's 1002,1033 is the map's 2,33. -> a line, or
+    None when the area is not far out."""
+    if max(abs(v) for v in area) < far:
+        return None
+    moved = [v - offset if v >= far else v + offset if v <= -far else v for v in area]
+    if max(abs(v) for v in moved) >= far:
+        return None
+    return (f"  nothing there: these are the map's cells. A design's own are offset by where it "
+            f"was pasted (a planned run's world @-1000,-1000: its 1002,1033 is the map's 2,33); "
+            f"did you mean {','.join(str(int(v)) for v in moved)}?")
+
+
 def lines(dump, area, count=False, only_ghosts=False, limit=150, carry=(), *, cat):
     """``fk inspect``'s lines of a read of ``area`` (a box of cells, or None)."""
     rows = _list(dump.get("rows"))
@@ -481,6 +495,10 @@ def lines(dump, area, count=False, only_ghosts=False, limit=150, carry=(), *, ca
     nghost = sum(1 for r in rows if r.get("g"))
     head = f"inspect: {len(rows)} entities in {where} at tick {dump.get('tick')}" + (
         f" ({nghost} ghosts)" if nghost else "")
+    if not rows and area is not None:
+        hint = far_hint(area)
+        if hint:
+            head += "\n" + hint
     if only_ghosts:
         return [head] + ghosts(rows, dump.get("stock"))
     if count:

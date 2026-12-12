@@ -60,7 +60,7 @@ GAME = os.path.join(RUN, "game")
 STAMP = os.path.join(GAME, "out", ".synced")
 
 #: commands that are pure: they run here, on the run's own toolkit
-LOCAL = {"rates", "plan", "check", "explain", "unfold", "dnp", "render", "layout", "split-to-chest",
+LOCAL = {"rates", "plan", "check", "explain", "unfold", "dnp", "cut", "render", "layout", "split-to-chest",
          "merge", "insert", "chests-to-net", "net-to-chests"}
 #: 3.0: the design database's net files (game/out/design), read and written here, during a
 #: build too

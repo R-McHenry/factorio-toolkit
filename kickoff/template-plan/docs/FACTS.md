@@ -185,8 +185,9 @@ here runs 2.1.27. A fact about this map's ground is in `game\map.terrain.json`, 
 - A play's waits look every 10 game seconds and at each `at` time.
 - `fk sim play` returns within 30 s and the play goes on in a process of its own; one play runs in a
   sim folder at a time; a play goes on after its shell stops, and `fk sim stop` ends it.
-- Speed: a 10-minute play takes about 35 s of wall time on the laptop, a 1-hour play about 10
-  minutes; a late-game sim runs about 400 ticks a second alone. Three sims side by side ran 135 ticks
+- Speed: with `speed 100` in the plan, a 10-minute play takes about 35 s of wall time on the
+  laptop, a 1-hour play about 10 minutes. Without a speed line the game runs at speed 1, about
+  real time; a late-game sim runs about 400 ticks a second alone. Three sims side by side ran 135 ticks
   a second each against about 114 alone.
 - A paste's bill, stock and material lines are reports and stop nothing.
 - `fk capital` (and the `game capital:` line a play logs) prices everything the base owns in raw

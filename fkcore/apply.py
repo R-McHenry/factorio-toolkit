@@ -144,6 +144,7 @@ class ApplyReport:
     unmarked: int = 0                  # free (47-cleanpaste): deconstruction marks cancelled after the revive
     filled: int = 0                    # free (47-cleanpaste): item-request proxies filled in place (modules)
     decon: int = 0                     # NOBODY entities ordered for deconstruction (play)
+    gone_keys: list = field(default_factory=list)  # 5.5.3: the layout keys of those ordered out
     dropped: int = 0                   # of them, the toolkit's own that the design dropped
     held: int = 0                      # NOBODY poles and roboports left up as scaffolding (1.7)
     released: dict = field(default_factory=dict)  # roboports not held, and why (2.1.3)
@@ -737,6 +738,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         rep.dropped = sum(1 for v in gone if v.action == "own")
         rep.held = len(held)
         rep.decon = _decon(r, s.name, force, [_verdict_thing(v) for v in gone], cat)
+        rep.gone_keys = [v.key for v in gone if v.key]
         # ordered out before the paste, so the paste lays a fresh one on each (a paste over the
         # same entity not ordered out places nothing, and the old items stay)
         rep.relaid = [v for v in before.verdicts if v.renet and v.wrong_items
