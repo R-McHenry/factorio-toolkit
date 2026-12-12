@@ -488,6 +488,56 @@ A plan is a file `fk sim play` plays on the planner, a private copy of the run's
   (the tests that held it, with what the game read), an `at` whose time did not come, or the
   line a statement that never started waits on.
 
+The promises from K10 on carry a mark, as in part 17: **(as built)** is the toolkit as it
+stands; **(changed)** and **(new)** are as designed and are not in the toolkit yet.
+
+**The planner game**
+
+- **K10.** (as built) The planner is a private game on the player's machine, started from the
+  run's own map at its first tick. It never touches the live game.
+- **K11.** (as built) Time stands still in it except while a play moves it on. The same save
+  with the same actions gives the same game.
+- **K12.** (as built) A save state is named, and can be saved, loaded and listed.
+- **K13.** (changed) Every write and read of part 18 works on the planner by the same calls.
+  The planner adds only time control, save states and free placement.
+
+**The plan is a web of actions**
+
+- **K14.** (changed) A plan has no stages. It is actions and the conditions they wait on (K1,
+  K2). A sequence is a `[ ]` block, and it is one action among the others.
+- **K15.** (changed) A `paste` or `place` takes a layout a build wrote. Which instances a
+  layout holds is the build script's choice (M3), and a script may write any number of layouts
+  from one routed design.
+- **K16.** (changed) An action may be given a name. A condition may wait on a named action: on
+  its being done, or on what it pasted being built.
+- **K17.** (changed) Each action of a plan is also a command, written with the same words,
+  that acts on the live game or on the planner. The live game is driven by those commands.
+
+**What a play records**
+
+- **K18.** (changed) A play records every action: when it started, when it was done and what it
+  changed (X16). For a paste it also records when the last of it was built.
+- **K19.** (as built) A play records the game at a fixed interval of game time: what the force
+  made and used of each item, what stands, ghosts by kind, robots busy and idle, and research.
+- **K20.** (changed) The record covers every item and entity the game has. No list of watched
+  names is built in.
+- **K21.** (new) A plan may ask for a view of part 18 at a time or on a condition: an area's
+  reading, a walk of a net, a comparison with a layout. Its result goes into the record.
+- **K22.** (as built) The record is data, one row for each interval and one for each action.
+  Every table and line a player reads is made from it afterwards.
+- **K23.** (new) Two plays' records can be compared: for each named action, when it was done
+  in each, and each item's totals at the same game times.
+
+**Sizing**
+
+- **K24.** (as built) The ratio calculator answers, for an item and a rate, the machines and
+  raw inputs it takes, with every machine at full speed (A2). A build script may call it to
+  fill a parameter (M11).
+
+**What this replaces**
+
+- B4's "staged build": a build script writes layouts, and a plan pastes them (K15).
+
 ## 16. Covers
 
 A cover is the entities that serve others across an area rather than along a route: power
