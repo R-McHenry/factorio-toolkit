@@ -173,6 +173,10 @@
   - `tools\router_test_times.json` lists the deleted `test_route_ground`.
 - **A reported fault with no fix on main:** a lane pair that routes fresh fails when rebuilt
   over its kept layout (no repro is recorded).
+- **Tests (12-11, full run on `261eeec3`).** 293 modules, 9 fail, the same nine as before:
+  `test_circuit_poles_order`, `test_compact`, `test_compiled`, `test_contract`, `test_design`,
+  `test_examples_docs`, `test_fluid_route`, `test_route_orders`, `test_width2`.
+  `test_contract` passes since (its test of the spec's removed gap table is gone).
 - **Sizing a two-lane consumer (12-11).** The hands and tier steps size to the figure taken
   across both lanes, as the judge grades it (`steps._table_required`). Fresh corpus at round
   3: the same verdicts, with fewer belts and hands raised (`bay-grnbay` 376 red belts for
