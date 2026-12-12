@@ -1,4 +1,4 @@
-"""The source scan sees each thing it is for (WORK-PLAN step 6): a planted line of every kind
+"""The source scan sees each thing it is for (the geometry change): a planted line of every kind
 is listed, clean cell code is not, and a marked line is counted, not listed."""
 import os
 import sys

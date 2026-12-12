@@ -1,4 +1,4 @@
-"""The source scan for files that are on cells (WORK-PLAN step 6): each line of a converted
+"""The source scan for files that are on cells (the geometry change): each line of a converted
 file that still looks like half-cell arithmetic or the old record is listed.
 
     python tools/cell_scan.py                 # every file in tools/cells_converted.txt

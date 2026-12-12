@@ -25,7 +25,7 @@ it (CLAUDE.md). A run with `"host": "local"` plays a laptop test server (the reh
 
 | command | runs | what |
 |---|---|---|
-| `fk build [--from S --to S]` | design on the laptop, diff + apply on the host | the flow (`nauvis.build.fkb`); split at the first game step, the floorplan replayed on the host |
+| `fk build` | design on the laptop, diff + apply on the host | the flow (`nauvis.build.fkb`); split at the first game step, the floorplan replayed on the host |
 | `fk rates/check/explain/unfold FILE.fk ...` | laptop | the model on paper |
 | `fk split-to-chest`, `chests-to-net`, `net-to-chests`, `merge`, `insert` | laptop | rewiring, source and layout only |
 | `fk look AREA [--design]` | host (design: laptop) | the area live against the design (fair play: only the area) |

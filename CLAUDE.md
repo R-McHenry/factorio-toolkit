@@ -5,7 +5,6 @@ For sessions that work on the toolkit.
 ## What is where
 
 - **The spec:** SPEC.md, the one spec.
-- **The plan:** WORK-PLAN.md.
 - **Where it stands:** STATE.md.
 - **`fkcore/`:** the core. `tests/` and `tools/` beside it.
 
