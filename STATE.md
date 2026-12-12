@@ -107,17 +107,18 @@ Not on main, each with work of its own (`python tools\branches.py` lists them):
 
 - `claude/iso-s5`: isotropy step 5 (cover and poles under a turn), written on 5.1.2, before
   cells.
-- `claude/m2m-32to16` (11-25, on 4.0.34): m2m's hub lays one hand a machine.
-- `claude/router50-step2-balance` (12-06): drop-lane balancing for plain nets, not green.
-- `claude/cliff-route` (10-31): `cliffs block | ignore` in the surface file.
-- `backup/lane-physics-pre-301` (11-08) and `claude/lane-routing-03f94f` (10-25): the lane
-  physics table and the negotiated router's prototypes.
-- `claude/no-silent-defaults-2`: the first writing of what `claude/no-silent-defaults-3`
-  brought to main.
+- `claude/cliff-route` (10-31): `cliffs block | ignore` in the surface file, and a finding
+  for entities laid past the terrain read's edge. Neither is on main; its flow half was
+  written in `flow.py`.
+- `claude/m2m-32to16` (11-25, on 4.0.34): m2m's hub searched with `route._TAPS` masked; main
+  has no `_TAPS`.
+- `claude/lane-routing-03f94f` (10-25): the negotiated router's prototypes, from before the
+  lane search.
 - `claude/lab-megabase` is the checkout the megabase run's toolkit copy stands on
-  (`C:\Users\Admin\zybo\factorio-design\v5-lab`, 2.1.33, with uncommitted edits).
-- Two stashes: an `agent\docs\STRATEGY.md` edit, and lane search work from
-  `claude/router50-finish`.
+  (`C:\Users\Admin\zybo\factorio-design\v5-lab`, 2.1.33). Its uncommitted edits (poles by
+  unit, rail signal blocks, `FK_RCON_TIMEOUT`) are on main.
+- Two stashes: build-cost figures for `agent\docs\STRATEGY.md` (it applies to main as it
+  stands), and lane search work of 12-07 from `claude/router50-finish`, untested.
 
 ## Figures worth keeping
 
