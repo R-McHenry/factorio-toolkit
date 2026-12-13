@@ -67,6 +67,7 @@ from .ends import (_BELT, _BELT_KINDS, _EDGE_CARRIERS, _FEED, _PIPE, _PIPES, _Ca
                    _end, _flat, _hand_missing, _line_end, _machine_end, _need_inst,
                    _own_seed, _owner_rot, _pipe_continue, _pipe_end, _port_cells, _reach,
                    _reduce, _split, cellsets_of)
+from .ends import pose as _pose_ends
 from .lanes import (_belt_end_loads, _driver_lanes, _lane_apart, _lane_group, _lane_names,
                     _lane_targets, _lines_lane_need, _live_lanes, _pair_entity, _pair_names,
                     _patched, _whole_belt_share)
@@ -212,27 +213,9 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
     for base, g0, g in work:
         if base != g0.name:
             out.parts[base] = g0.name
-        problems, chosen = [], []
-        reduced, is_joined = _reduce(g, base_graph, layout, cat, cellsets,
-                                     _port_cells(design, gs, layout.node))
-        ends = []                   # (conn, machine key, items)
-        belt_ends = set()           # ends that are a belt passing the items on (not a machine)
-        carrier_ends = set()        # ... of those, the player's belts an end was moved onto
-        for c in reduced:
-            if isinstance(c, _Carrier):
-                key, items = _carrier_end(flat, lay, layout, c), c.items
-                c = c.conn
-                belt_ends.add(id(c))
-                carrier_ends.add(id(c))
-            else:
-                if c.edge is not None and not (c.fluid or g.fluid):
-                    belt_ends.add(id(c))
-                got = _end(design, layout, cat, flat, lay, c, g, anchors, cellsets,
-                           taken_by_edges, stand, options, problems, chosen)
-                if got is None:
-                    continue
-                key, items = got
-            ends.append((c, key, items))
+        problems, chosen, is_joined, ends, belt_ends, carrier_ends = _pose_ends(
+            design, layout, cat, flat, lay, gs, g, base_graph, cellsets, anchors, taken_by_edges,
+            stand, options)
         # the lanes the ports of the net state (F1, M20): `in a | b` puts a on the left lane and
         # b on the right all the way, so the net is laid as a lane pair (the carried `A|B`)
         lanes, clash = _lane_group(design, g)

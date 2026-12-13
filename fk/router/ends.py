@@ -735,3 +735,33 @@ def _ask_table(flat, rows, groups):
                                   dem if g.need is not None or dem else None,
                                   g.total, items)
     return steps.AskTable(out, nets, "fk.asks table")
+
+
+def pose(design, layout, cat, flat, lay, gs, g, base_graph, cellsets, anchors, taken_by_edges,
+         stand, options):
+    """The ends of group ``g`` (a part of a cut group, ``_split``) as machines of ``flat``:
+    (problems, chosen edges, joined by the player's pieces?, ends [(conn, machine key, items)],
+    ids of the ends that are a belt passing the items on, ids of those that are the player's
+    belts an end was moved onto). (``crossing.to_carried``'s ends loop, as it was.)"""
+    problems, chosen = [], []
+    reduced, is_joined = _reduce(g, base_graph, layout, cat, cellsets,
+                                 _port_cells(design, gs, layout.node))
+    ends = []                   # (conn, machine key, items)
+    belt_ends = set()           # ends that are a belt passing the items on (not a machine)
+    carrier_ends = set()        # ... of those, the player's belts an end was moved onto
+    for c in reduced:
+        if isinstance(c, _Carrier):
+            key, items = _carrier_end(flat, lay, layout, c), c.items
+            c = c.conn
+            belt_ends.add(id(c))
+            carrier_ends.add(id(c))
+        else:
+            if c.edge is not None and not (c.fluid or g.fluid):
+                belt_ends.add(id(c))
+            got = _end(design, layout, cat, flat, lay, c, g, anchors, cellsets,
+                       taken_by_edges, stand, options, problems, chosen)
+            if got is None:
+                continue
+            key, items = got
+        ends.append((c, key, items))
+    return problems, chosen, is_joined, ends, belt_ends, carrier_ends
