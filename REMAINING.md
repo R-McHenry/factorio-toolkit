@@ -120,8 +120,8 @@ down, and built to expand and upgrade in place.
 
 ## 6. Order of work
 
-1. **Finish the router rework** (in progress): the moves out of the crossing, then the old
-   forms and the crossing deleted, then the search package renamed.
+1. **The router rework**: done (`e27ff3b`). `crossing.py` is gone, the search is `fk\router\search\`
+   in whole cells, byte-identical throughout.
 2. **Pair ports and joining lane by lane,** with the spec wording: language and design, then
    the judge (per-item machinery goes, leaks by net), then the
    router's groups on the new form. The corpus, library and story sources are rewritten to it.
