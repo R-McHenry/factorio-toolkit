@@ -404,6 +404,31 @@ rcon.print('no spot joins the pipe alone')
 """
 
 
+def lua_global_power(box):
+    """The surface's global electric network with one energy interface far off, so every
+    powered entity no pole reaches has power. -> JSON {dark, darks} still dark in ``box``."""
+    return f"""
+local s, f = game.get_surface('{SURFACE}'), '{FORCE}'
+if not s.has_global_electric_network then s.create_global_electric_network() end
+if #s.find_entities_filtered{{name = 'electric-energy-interface', position = {{-200.5, -200.5}}}} == 0 then
+  s.request_to_generate_chunks({{-200, -200}}, 1)
+  s.force_generate_chunk_requests()
+  local e = s.create_entity{{name = 'electric-energy-interface', position = {{-200.5, -200.5}}, force = f}}
+  e.power_production = {POWER} * 100
+  e.electric_buffer_size = {POWER} * 100
+end
+local out = {{dark = 0, darks = {{}}}}
+for _, e in pairs(s.find_entities_filtered{{area = {lua_area(box)}, force = f}}) do
+  if e.prototype.electric_energy_source_prototype and e.type ~= 'electric-energy-interface'
+      and not e.is_connected_to_electric_network() then
+    out.dark = out.dark + 1
+    if #out.darks < 5 then out.darks[#out.darks + 1] = e.name .. '@' .. math.floor(e.position.x) .. ',' .. math.floor(e.position.y) end
+  end
+end
+rcon.print(helpers.table_to_json(out))
+"""
+
+
 def lua_recipe(name):
     return f"""
 local r = prototypes.recipe[{lua_q(name)}]
@@ -465,6 +490,22 @@ for _, r in ipairs({{{flat}}}) do
   end
 end
 rcon.print(n .. ' ' .. bad)
+"""
+
+
+def lua_research_named(names) -> str:
+    """Research each named technology with its prerequisites; ``fk_unknown`` lists names the
+    game has no technology of (a local the setup's reply reads)."""
+    return f"""
+fk_unknown = {{}}
+local function done(t)
+  for _, p in pairs(t.prerequisites) do if not p.researched then done(p) end end
+  t.researched = true
+end
+for _, n in pairs({lua_items(names)}) do
+  local t = f.technologies[n]
+  if t then done(t) else fk_unknown[#fk_unknown + 1] = n end
+end
 """
 
 

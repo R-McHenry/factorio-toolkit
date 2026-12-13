@@ -562,17 +562,21 @@ def cmd_oracle(args) -> int:
     p.add_argument("--factorio", help="the game's executable (default: env FK_FACTORIO)")
     p.add_argument("--terrain", help="a terrain file: the ground the layout stands on (Z3); "
                    "without one each drill stands on the resource it names")
+    p.add_argument("--research", default="none", help="the force's research: none (default: "
+                   "inserter hand 1, belt stack 1), all, or technologies NAME,NAME,...")
     o = p.parse_args(args)
     design = api.elaborate(o.source)
     table = api.asks(design)
     terrain = api.read_terrain(o.terrain) if o.terrain else None
     if o.word == "lua":
         return _oracle_lines(api.lua_mode(design, table, ticks=o.ticks, warmup=o.warmup,
-                                          factorio=o.factorio, terrain=terrain), "lua mode")
+                                          factorio=o.factorio, terrain=terrain,
+                                          research=o.research), "lua mode")
     if not o.layout:
         raise _misuse("fk oracle measure SOURCE LAYOUT: name the layout")
     return _oracle_lines(api.measure(design, api.read_layout(o.layout), table, ticks=o.ticks,
-                                     warmup=o.warmup, factorio=o.factorio, terrain=terrain),
+                                     warmup=o.warmup, factorio=o.factorio, terrain=terrain,
+                                     research=o.research),
                          "oracle")
 
 

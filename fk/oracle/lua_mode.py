@@ -131,6 +131,10 @@ def _end_of(design, layout, cat, node, port):
     if ent is None:
         if port not in top_ports(design):
             return "internal", None, "no net of the design's top level names it"
+        if pd.instance and _nets_at(design, port) > 1:
+            # a module's port that a net inside it and a net outside it both name: the place
+            # two nets meet, not an end of the design; the nets are one group
+            return "join", None, "where two nets meet"
         return "end", None, ""
     typ = cat.kind(ent.name)
     if typ in MACHINE_TYPES or typ == DRILL:
@@ -140,6 +144,11 @@ def _end_of(design, layout, cat, node, port):
     if typ in BELT_TYPES:
         return ("pass" if pd.instance else "end"), ent.key, ""
     return "left", ent.key, f"the script moves no items for a {ent.name} ({typ})"
+
+
+def _nets_at(design, port) -> int:
+    """How many of the design's nets name ``port``."""
+    return sum(1 for n in design.nets.values() if any(c.port == port for c in n.connections))
 
 
 def _joined(design, net) -> str:
@@ -189,13 +198,15 @@ def groups(design, table, *, layout=None, catalog=None) -> tuple:
             find(node_)
             if kind == "pass":
                 union(node_, ("belts", pd.instance, item))
+            elif kind == "join":
+                union(node_, ("port", r.port, item))
             rows.append((r, kind, key, item))
         if kind == "left" and r.port not in seen_left:
             seen_left.add(r.port)
             left.append((r.port, why))
     out = {}
     for r, kind, key, item in rows:
-        if kind in ("pass", "left", "internal"):
+        if kind in ("pass", "left", "internal", "join"):
             continue
         root = find((_joined(design, r.net), item))
         g = out.get(root)
@@ -228,7 +239,7 @@ def groups(design, table, *, layout=None, catalog=None) -> tuple:
 
 def lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None,
              settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = EVERY,
-             layout=None, terrain=None) -> Measurement:
+             layout=None, terrain=None, research="none", hands=False) -> Measurement:
     """Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script.
     Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n``
     windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines'
@@ -236,18 +247,23 @@ def lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=N
     hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row
     of the ask table the script could move items for, from the mean of the last ``settle_n``
     windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran
-    it and what they made. ``terrain`` is the ground (``Oracle.place``)."""
+    it and what they made. ``terrain`` is the ground (``Oracle.place``), ``research`` the
+    force's (``Oracle``); the first line names the force. ``hands`` (a trial, off by default:
+    O6 says the script moves into the consumer itself): a machine the player's own inserters
+    feed or empty is fed onto what they pick from and emptied from where they drop, so only
+    routes are replaced; which belt of a machine's several gets which item is not known, so an
+    item may land on the wrong one."""
     # TEST: O6 no route piece stands; a move is limited only by the consumer's room
     # TEST: O7 a drill on its ore is a source: its row is what it dropped
     # TEST: O7 the result has O5's shape and lists the connections it could not move
     layout = layout if layout is not None else design.layout
-    with Oracle(factorio=factorio) as o:
+    with Oracle(factorio=factorio, research=research) as o:
         return _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_max,
-                    every, terrain)
+                    every, terrain, hands)
 
 
 def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_max, every,
-         terrain=None):
+         terrain=None, hands=False):
     cat = o.catalog
     got = o._send(_LUA_POWER.replace("__SURFACE__", S.SURFACE).replace("__FORCE__", S.FORCE)
                   .replace("__POWER__", str(S.POWER)))
@@ -290,6 +306,7 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
     for i in range(0, max(len(rows_lua), 1), 60):
         got = o._send(_LUA_SETUP.replace("__ROWS__", ",".join(rows_lua[i:i + 60]))
                       .replace("__FIRST__", "1" if i == 0 else "0")
+                      .replace("__HANDS__", "true" if hands else "false")
                       .replace("__SURFACE__", S.SURFACE))
         if got != "ok":
             raise OracleError(f"{design.name}: the Lua mode's groups: {got}")
@@ -313,8 +330,7 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
     labs = {k: routed[k] for k in sorted(routed)
             if k in things and cat.kind(things[k].name) == "lab"}
     packs = sorted({i for v in labs.values() for i in v})
-    if labs:
-        o.research_for(packs)
+    idle = labs and not o.research_for(packs)
     got = o._send(_LUA_FREE.replace("__ROWS__", ",".join(
         "{" + f"{ref(k)},{S.lua_items(sorted(routed[k]))},{S.lua_items(sorted(taken.get(k, ())))}"
         + "}" for k in free)).replace("__SURFACE__", S.SURFACE))
@@ -482,7 +498,7 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
             got_ = sum(n * amount / secs for it, amount in recipes[rec][side]
                        if want is None or it in want)
         if got_ is None:
-            if kind != "internal" and not any(u[0] == r.port for u in unmoved):
+            if kind not in ("internal", "join") and not any(u[0] == r.port for u in unmoved):
                 unmoved.append((r.port, why or "no figure: nothing the script moves ends here"))
             jrows.append(JudgeRow(r.net, r.port, r.role, r.figure, None, None, False, False,
                                   False))
@@ -490,7 +506,7 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
         met = (got_ > 0) if not r.figure else config.met(r.figure, got_)
         jrows.append(JudgeRow(r.net, r.port, r.role, r.figure, None, got_, bool(met), got_ > 0,
                               False))
-    lines = [f"lua mode: {len(grps)} groups, {len(wins)} windows of {ticks} ticks, "
+    lines = [o.force_line(), f"lua mode: {len(grps)} groups, {len(wins)} windows of {ticks} ticks, "
              + ("settled" if settled else "not settled")]
     for rec in sorted(made):
         d = made[rec]
@@ -503,6 +519,9 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
         lines.append(f"  not moved: {port}: {why}")
     findings = tuple(Finding("unmoved", port, f"{port}: the script cannot move items for it: {why}")
                      for port, why in unmoved)
+    if idle:
+        findings += (Finding("lab-idle", ",".join(packs), "no technology left to research takes "
+                             f"{', '.join(packs)}: the labs stand still", warning=True),)
     return Measurement(findings=findings, lines=tuple(lines), rows=tuple(jrows),
                        ticks=ticks * min(k, len(wins)), game_version=o.version,
                        unmoved=tuple(unmoved))
@@ -538,7 +557,9 @@ def _mean(ws):
     made = {}
     for w in ws:
         for rec, d in w[2].items():
-            m = made.setdefault(rec, {"machines": d["machines"], "ran": 0, "products": {}})
+            m = made.setdefault(rec, {"machines": 0, "ran": 0, "products": {}})
+            # a furnace's recipe is unread while it idles: the most machines any window read
+            m["machines"] = max(m["machines"], d["machines"])
             m["ran"] = max(m["ran"], d["ran"])
             for it, v in d["products"].items():
                 m["products"][it] = m["products"].get(it, 0.0) + v / n
@@ -591,13 +612,40 @@ local function find(r)
   if not e then error('no ' .. r[1] .. ' at ' .. r[2] .. ',' .. r[3]) end
   return e
 end
+-- the player's own hands at a machine: inserters of the design that drop into it (feed) or pick
+-- from it (take), with a chest or a belt at their other end. Lua mode replaces only routes:
+-- such a machine is fed onto what its hands pick from, and emptied from where they drop
+local HOLD = {container = true, ['logistic-container'] = true, ['infinity-container'] = true,
+              ['transport-belt'] = true, ['underground-belt'] = true, splitter = true}
+local function hands(m, side)
+  local out, seen = {}, {}
+  if not __HANDS__ or m.type == 'mining-drill' then return out end
+  local b = m.bounding_box
+  for _, i in pairs(s.find_entities_filtered{type = 'inserter', area = {{b.left_top.x - 3, b.left_top.y - 3},
+                                                                      {b.right_bottom.x + 3, b.right_bottom.y + 3}}}) do
+    -- by the hand's positions: its targets are not known until it has moved
+    local function at(pos)
+      for _, x in pairs(s.find_entities_filtered{position = pos}) do
+        if x ~= i and (x == m or HOLD[x.type]) then return x end
+      end
+    end
+    local t, o
+    if side == 'feed' then t, o = at(i.drop_position), at(i.pickup_position)
+    else t, o = at(i.pickup_position), at(i.drop_position) end
+    if t == m and o and o.valid and o ~= m and HOLD[o.type] and not seen[o.unit_number] then
+      seen[o.unit_number] = true
+      out[#out + 1] = o
+    end
+  end
+  return out
+end
 local ok, err = pcall(function()
   for _, g in pairs({__ROWS__}) do
-    local src, dst = {}, {}
-    for i, r in pairs(g[3]) do src[i] = find(r) end
-    for i, r in pairs(g[4]) do dst[i] = find(r) end
+    local src, dst, feed, take = {}, {}, {}, {}
+    for i, r in pairs(g[3]) do src[i] = find(r) take[i] = hands(src[i], 'take') end
+    for i, r in pairs(g[4]) do dst[i] = find(r) feed[i] = hands(dst[i], 'feed') end
     table.insert(storage.fkm.groups, {item = g[1], fluid = g[2] == 1, src = src, dst = dst,
-                                      supply = g[5], sink = g[6], turn = 0})
+                                      supply = g[5], sink = g[6], turn = 0, feed = feed, take = take})
   end
 end)
 rcon.print(ok and 'ok' or tostring(err))
@@ -775,22 +823,70 @@ local function dropped(e, item)
     end
   end
 end
+-- what a holder (a chest or a belt piece a player's hand reaches) has of an item; put up to n
+-- of it there (a belt: onto either lane while there is room); take n of it
+local function lines(h)
+  local out = {}
+  for i = 1, h.get_max_transport_line_index() do out[#out + 1] = h.get_transport_line(i) end
+  return out
+end
+local function held(h, item)
+  if not h.valid then return 0 end
+  if h.type == 'container' or h.type == 'logistic-container' or h.type == 'infinity-container' then
+    return h.get_inventory(defines.inventory.chest).get_item_count(item)
+  end
+  local n = 0
+  for _, l in pairs(lines(h)) do n = n + l.get_item_count(item) end
+  return n
+end
+local function put_on(h, item, n)
+  if n <= 0 or not h.valid then return 0 end
+  if h.type == 'container' or h.type == 'logistic-container' or h.type == 'infinity-container' then
+    return h.get_inventory(defines.inventory.chest).insert{name = item, count = n}
+  end
+  local done = 0
+  for _, l in pairs(lines(h)) do
+    for _, at in pairs({0.2, 0.45, 0.7}) do
+      if done < n then
+        local ok, can = pcall(function() return l.can_insert_at(at) end)
+        if ok and can and l.insert_at(at, {name = item, count = 1}) then done = done + 1 end
+      end
+    end
+  end
+  return done
+end
+local function takeout(h, item, n)
+  if n <= 0 or not h.valid then return 0 end
+  if h.type == 'container' or h.type == 'logistic-container' or h.type == 'infinity-container' then
+    return h.get_inventory(defines.inventory.chest).remove{name = item, count = n}
+  end
+  local done = 0
+  for _, l in pairs(lines(h)) do
+    if done < n then done = done + l.remove_item{name = item, count = n - done} end
+  end
+  return done
+end
 local seen, over = {}, {}
 for _, g in pairs(storage.fkm.groups) do
   local nd = #g.dst
   g.cap = g.cap or {}
   g.turn = g.turn + 1
+  local ix_of = {}
+  for k = 1, nd do if g.dst[k].valid then ix_of[g.dst[k].unit_number] = k end end
   local function stock(d)
     -- what the destination holds of the item now: the emptiest is served first, so a thin
     -- supply (one that is metered) goes where it is needed and not where the turn falls
     if g.fluid then return d.get_fluid_count(g.item) end
+    local fh = g.feed and g.feed[ix_of[d.unit_number] or 0]
+    local extra = 0
+    if fh then for _, h in pairs(fh) do extra = extra + held(h, g.item) end end
     local di = into(d)
     local n = di and di.get_item_count(g.item) or 0
     if n == 0 and d.burner then
       local fi = d.get_fuel_inventory()
       if fi then n = fi.get_item_count(g.item) end
     end
-    return n
+    return n + extra
   end
   local function give(have)
     local left = have
@@ -806,7 +902,15 @@ for _, g in pairs(storage.fkm.groups) do
       local c = g.cap[ix]
       if not c then c = cap(d, g.item) g.cap[ix] = c end
       if c == nil then c = __FEW__ end
-      if g.fluid then
+      local fh = (not g.fluid) and g.feed and g.feed[ix]
+      if fh and #fh > 0 then
+        -- the player's own hands feed it: onto what they pick from, a craft's worth or so
+        local lim = math.max(c or __FEW__, 2)
+        for _, h in pairs(fh) do
+          if left - put <= 0 then break end
+          put = put + put_on(h, g.item, math.min(left - put, lim - held(h, g.item)))
+        end
+      elseif g.fluid then
         if c then room = math.min(left, c - d.get_fluid_count(g.item)) end
         if room > 0 then put = d.insert_fluid({name = g.item, amount = room}) end
       else
@@ -833,7 +937,14 @@ for _, g in pairs(storage.fkm.groups) do
     local have
     local si, take = nil, nil
     local dix = storage.fkm.drills and storage.fkm.drills[e.unit_number]
+    local th = (not g.fluid) and g.take and g.take[(k + g.turn - 2) % ns + 1]
+    if th and #th == 0 then th = nil end
     if dix then have, take = dropped(e, g.item)
+    elseif th then
+      -- the player's own hands empty it: take from where they drop
+      have = 0
+      for _, h in pairs(th) do have = have + held(h, g.item) end
+      take = function(n) for _, h in pairs(th) do if n <= 0 then break end n = n - takeout(h, g.item, n) end end
     elseif g.fluid then have = e.get_fluid_count(g.item)
     else si = outof(e) have = si and si.get_item_count(g.item) or 0 end
     if have > 0 then
@@ -853,6 +964,7 @@ for _, g in pairs(storage.fkm.groups) do
       end
       if moved > 0 then
         if dix then take(moved) mined[dix] = (mined[dix] or 0) + moved
+        elseif th then take(moved)
         elseif g.fluid then e.remove_fluid({name = g.item, amount = moved})
         else si.remove({name = g.item, count = moved}) end
       end

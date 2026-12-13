@@ -586,3 +586,33 @@ Spec proposals (game pass 4):
 14. **O2, the oracle's stand-in ground and free ingredients**: a drill stands on the resource it
     names; a routed machine's other ingredients come free; labs research. Any design with
     drills, robot-fed makers or labs needs them to be measured at all.
+
+## Oracle, corpus findings (game pass 4, second part)
+
+- O6: a module's port that a net inside and a net outside both name, with nothing built at its
+  edge, is where two nets meet, not an end: Lua mode joins the nets there (`join`). Repro
+  scicell_wrapped: the end 0.95 -> 1.161 (the machines' 1.161), `w.red` no longer credited;
+  boundary_sink: 5 of 5 at the end.
+- O6 the player's own inserters: SPEC O6 has the script move each net's items to its consumers,
+  and a consumer is the machine's port, so Lua mode moves into the machine past the player's own
+  hands, as it did. `lua_mode(hands=True)` is a trial of the other reading: a machine the
+  player's hands feed or empty is fed onto what they pick from and emptied from where they
+  drop. mod-engmod: engines 2.46/s -> 0.91/s with it (ends 0.29 + 0.62); not the default, since
+  which of a machine's belts should get which item is not known (gears may land on the pipe
+  belt). Proposal 15 below.
+- O2/O3 the force: `measure(research=)`, `lua_mode(research=)`, `--research all|none|NAME,...`
+  (named technologies with their prerequisites). The first line of both says the force:
+  default `research none; inserter hand 1, bulk hand 1, belt stack 1`; `all` gives hand 4,
+  bulk hand 12, belt stack 4. With `all` a lab fed only red packs has nothing left to research:
+  warning `lab-idle`.
+- O2 power: where no substation fits near an unpowered entity, the surface's global electric
+  network powers it (one energy interface far off); measure's third line says how much of each
+  the oracle added. Checked on an assembler boxed in by chests: 1 entity on the surface network.
+- O7 Lua mode's recipe lines take the most machines any window read (a furnace's recipe is
+  unread while it idles): no more "11 of 10".
+
+15. **O6, Lua mode keeps the player's own hands** (code trial only, `hands=True`): "the factory
+    with no routes" read as replacing only routes, so a design whose cells' own inserters limit
+    it reads that limit in Lua mode. Any design with player-written inserters wants it; it
+    needs a way to know which of the player's belts carries which item (the cell's nets from
+    its edge ports to the belt the hand reaches) before it can be the default.

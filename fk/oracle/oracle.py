@@ -302,15 +302,20 @@ class Oracle:
     on exit (O1).
 
     ``factorio``: the game's executable (default: env ``FK_FACTORIO``). ``port``: the RCON port
-    (default: a free one). ``research``: ``none`` (every recipe enabled, hands 1) or ``all``;
+    (default: a free one). ``research``: ``none`` (every recipe enabled, hands 1), ``all``, or
+    technology names (a list or ``a,b``), each researched with its prerequisites;
     ``hands=(hand, bulk_hand)`` and ``belt_stack=N`` set the force's inserter hand, bulk hand and
     belt stack directly, after any research. ``mods``: the built-in mods on besides base (None:
     every one the install has). ``chunk``: ticks between the oracle's services."""
 
     def __init__(self, *, factorio=None, port=None, name="oracle", research="none", mods=None,
                  chunk=CHUNK, boot_s=90, hands=None, belt_stack=None, catalog=None):
-        if research not in ("none", "all"):
-            raise Misuse(f"research={research!r}: 'none' or 'all'")
+        if isinstance(research, str) and research not in ("none", "all"):
+            research = tuple(t for t in research.split(",") if t)
+        if not isinstance(research, str):
+            research = tuple(research)
+            if not research:
+                research = "none"
         if hands is not None and (len(hands) != 2 or min(int(h) for h in hands) < 1):
             raise Misuse(f"hands={hands!r}: (hand, bulk hand), each at least 1")
         if belt_stack is not None and int(belt_stack) < 1:
@@ -388,13 +393,14 @@ class Oracle:
         got = json.loads(self._send(f"""
 game.tick_paused = true
 local f = game.forces['{FORCE}']
-if '{self.research}' == 'all' then f.research_all_technologies() end
+{"f.research_all_technologies()" if self.research == "all" else ""}
+{S.lua_research_named(self.research) if not isinstance(self.research, str) else ""}
 {f"f.inserter_stack_size_bonus = {self.set_hands[0] - 1} f.bulk_inserter_capacity_bonus = {self.set_hands[1] - 1}" if self.set_hands else ""}
 {f"f.belt_stack_size_bonus = {self.set_belt_stack - 1}" if self.set_belt_stack else ""}
 local s = game.get_surface('{SURFACE}')
 rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_stack_size_bonus,
   bulk = f.bulk_inserter_capacity_bonus, belt = f.belt_stack_size_bonus, surface = s ~= nil,
-  lab = s and s.generate_with_lab_tiles}}))
+  lab = s and s.generate_with_lab_tiles, unknown = fk_unknown}}))
 """))
         if not got.get("surface"):
             raise OracleError("the scenario made no 'oracle' surface")
@@ -403,6 +409,8 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         self.versions = " ".join(f"{m}={v}" for m, v in sorted(mods.items()))
         self.hands = {"hand": 1 + int(got["hand"]), "bulk_hand": 1 + int(got["bulk"]),
                       "belt_stack": 1 + int(got["belt"])}
+        if got.get("unknown"):
+            raise OracleError(f"research: no technology {', '.join(got['unknown'])}")
         # the game ran a few ticks before the first call paused it, as many as the boot took:
         # every oracle starts its work at the same tick, so absolute ticks match between runs
         now = self.tick()
@@ -506,6 +514,13 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         self._power(p)
         self._dirty = True
         return p
+
+    def force_line(self) -> str:
+        """Which force a measurement ran with: its research and what that gives the hands."""
+        r = self.research if isinstance(self.research, str) else ",".join(self.research)
+        h = self.hands or {}
+        return (f"force: research {r}; inserter hand {h.get('hand')}, bulk hand "
+                f"{h.get('bulk_hand')}, belt stack {h.get('belt_stack')}")
 
     def research_for(self, packs) -> str:
         """Start a research that takes exactly ``packs`` (or the fewest more), so labs fed them
@@ -750,10 +765,24 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         reserved = sorted({t for c in p.connections.values() for t in c.tiles})
         x0, y0, x1, y1 = p.box
         got = json.loads(self._send(S.lua_power((x0 - 4, y0 - 4, x1 + 4, y1 + 4), reserved)))
+        if int(got.get("dark", 0)):
+            # no room for a substation near them: the surface's own network powers what no
+            # pole reaches (O2: the oracle's power is free)
+            more = json.loads(self._send(S.lua_global_power((x0 - 4, y0 - 4, x1 + 4, y1 + 4))))
+            got["global"] = int(got.get("dark", 0)) - int(more.get("dark", 0))
+            got["dark"], got["darks"] = more.get("dark", 0), more.get("darks", [])
         p.power = got
         p.dark = int(got.get("dark", 0))
         p.repower = False
         return got
+
+    @staticmethod
+    def power_line(p) -> str:
+        """What the oracle added to power a placement (O2: free power)."""
+        g = p.power or {}
+        return (f"power: {g.get('eei', 0)} energy interfaces on the layout's own pole networks, "
+                f"{g.get('subs', 0)} substations with one each, {g.get('global', 0)} entities on "
+                f"the surface's own network" + (f"; {p.dark} still dark" if p.dark else ""))
 
     # -- O3: supply and sink ----------------------------------------------------------------------
     def _lookup(self, p, port, role):
@@ -1224,23 +1253,28 @@ def _windows(o, design, table, ticks, settle, max_windows):
 
 def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
             factorio=None, settle: float | None = 0.02, max_windows: int = 20,
-            terrain=None) -> Measurement:
+            terrain=None, research="none") -> Measurement:
     """The standard test of a routed layout (O2): place it, supply every driver, sink every
     consumer, run, measure; then each intermittent connection alone, at its rate, the net's other
     consumers not drawing. ``warmup`` ticks run first; counting starts only once windows agree
-    (``_windows``), so the warmup need not be set by hand. ``terrain`` is the ground (``place``).
-    """
+    (``_windows``), so the warmup need not be set by hand. ``terrain`` is the ground (``place``);
+    ``research`` the force's (``Oracle``). The first line names the force."""
     # TEST: O1 nothing of the oracle exists after the call
     # TEST: O2 drivers at their written rates or free; sinks capped at the ask; intermittent alone
     # TEST: O3 Oracle has no call that takes Lua text
     # TEST: O4 two runs of the same layout, test and ticks give equal measurements
     # TEST: O5 the rows are JudgeRows: asked against got for each connection
-    with Oracle(factorio=factorio) as o:
+    with Oracle(factorio=factorio, research=research) as o:
         p = o.place(layout, design=design, table=table, terrain=terrain)
+        force = o.force_line()
+        power = o.power_line(p)
         packs = sorted({i for c in p.connections.values() if c.kind == "machine"
                         and o.catalog.kind(c.stand or c.entity) == "lab" for i in c.items})
-        if packs:
-            o.research_for(packs)               # a lab consumes only while research runs
+        idle = []
+        if packs and not o.research_for(packs):  # a lab consumes only while research runs
+            idle.append(Finding("lab-idle", ",".join(packs), "no technology left to research "
+                                f"takes {', '.join(packs)}: the labs stand still (research "
+                                "fewer technologies)", warning=True))
         seen = set()
         for r in table.rows:
             if (r.port, r.role) in seen:
@@ -1275,7 +1309,8 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
             x = dataclasses.replace(x, alone=a.alone, met=config.met(r.figure, a.alone),
                                     joined=a.joined)
         rows.append(x)
-    head = (f"oracle: {warmup} ticks of warmup, then {n_windows} windows of {ticks} ticks"
+    head = (force, f"oracle: {warmup} ticks of warmup, then {n_windows} windows of {ticks} ticks"
             + ("" if any(f.code == "not-steady" for f in m.findings) else
-               ", the last three agreeing"),)
-    return dataclasses.replace(m, rows=tuple(rows), lines=head + tuple(m.lines))
+               ", the last three agreeing"), power)
+    return dataclasses.replace(m, rows=tuple(rows), lines=head + tuple(m.lines),
+                               findings=tuple(m.findings) + tuple(idle))
