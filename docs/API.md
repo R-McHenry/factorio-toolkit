@@ -330,6 +330,14 @@ power_ids(design, layout) -> dict
 
 {entity key: power net id} for every entity of a layout that belongs to an instance: what the power cover takes as input (M31).
 
+### `power_switches`
+
+```python
+power_switches(design) -> tuple
+```
+
+((switch entity key, connector, power net id), ...) for every written power port: what the power cover serves with a copper wire to that side of the switch (Q12).
+
 ## Data shapes
 
 ### `Stopped`
@@ -1058,18 +1066,18 @@ One call gives a terrain file's contents as documented data (Z3).
 ### `measure`
 
 ```python
-measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle: float | None = 0.02, max_windows: int = 10) -> Measurement
+measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle: float | None = 0.02, max_windows: int = 20, terrain=None) -> Measurement
 ```
 
-The standard test of a routed layout (O2): place it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing.
+The standard test of a routed layout (O2): place it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing. ``warmup`` ticks run first; counting starts only once windows agree (``_windows``), so the warmup need not be set by hand. ``terrain`` is the ground (``place``).
 
 ### `lua_mode`
 
 ```python
-lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = 10, layout=None) -> Measurement
+lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = 10, layout=None, terrain=None) -> Measurement
 ```
 
-Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script. Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n`` windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines' inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row of the ask table the script could move items for, from the mean of the last ``settle_n`` windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran it and what they made.
+Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script. Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n`` windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines' inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row of the ask table the script could move items for, from the mean of the last ``settle_n`` windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran it and what they made. ``terrain`` is the ground (``Oracle.place``).
 
 ## Constants
 
@@ -1101,4 +1109,4 @@ elaborate(source, params=None, **kw)
 
 ## Everything, in one list
 
-`AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `InstRec`, `Instance`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `paste_into`, `patch`, `picture`, `power_ids`, `ratio`, `read_layout`, `read_terrain`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `stop_on`, `turned`, `unhold`, `unroute`, `write_layout`
+`AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `InstRec`, `Instance`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `paste_into`, `patch`, `picture`, `power_ids`, `power_switches`, `ratio`, `read_layout`, `read_terrain`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `stop_on`, `turned`, `unhold`, `unroute`, `write_layout`

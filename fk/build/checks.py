@@ -25,7 +25,9 @@ def _invariants(design, layout, catalog, **_):
 
 def _power(design, layout, catalog, **_):
     from ..covers.power import check_power
-    return check_power(layout, catalog=catalog)
+    from ..design.power import ids_of_layout, switches_of
+    return check_power(layout, ids=ids_of_layout(design, layout), switches=switches_of(design),
+                       catalog=catalog)
 
 
 def _wires(design, layout, catalog, **_):

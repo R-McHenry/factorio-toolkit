@@ -14,7 +14,7 @@ run bare, the same call returns the same value (B21).
 """
 from __future__ import annotations
 
-from .build.context import step as _step, say, finding, Stopped
+from .build.context import step as _step, say, finding, Stopped, out_dir
 from .build.checks import checks as _checks, stop_on, CHECKS, Checked
 from .build.patch import patch as _patch, Patched
 from .build.write import write_layout as _write_layout, Written
@@ -126,6 +126,7 @@ paste_into = _ops.paste
 turned = _ops.turned
 read_layout = _text.load
 power_ids = _power.ids_of_layout                            # M26, M31
+power_switches = _power.switches_of                         # Q12: the switch sides a cover wires
 
 # -- the oracle (O1-O7) ----------------------------------------------------------------------
 

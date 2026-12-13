@@ -26,7 +26,8 @@ def build(source, out=None):
     lay = w.layout
     robots = cover_robots(lay, "logistic")        # roboports over the logistic chests
     lay = merge(lay, robots.layout)
-    power = cover_power(lay, ids=power_ids(d, lay))   # one network for each power net id
+    power = cover_power(lay, ids=power_ids(d, lay),   # one network for each power net id,
+                        switches=power_switches(d))  # wired to its side of each switch (Q12)
     lay = merge(lay, power.layout)
     checks(d, lay)                                # every shipped check
     write_layout(lay, committed)
