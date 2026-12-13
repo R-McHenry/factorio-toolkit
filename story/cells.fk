@@ -73,14 +73,6 @@ module Maker<entity = assembling-machine-1, recipe, boost, keep = 2, limit = 20>
   set take: logistic_condition = {first_signal: {type: item, name: $recipe}, constant: $limit, comparator: "<"}
 }
 
-# A maker before its chest is laid: it stops once its output is full, and takes no more iron.
-# The mall track lays the chest (Maker in its place) when the sink opens.
-module IdleMaker<entity = assembling-machine-1, recipe, boost> box (-1, -3) (1, 1) {
-  c = Literal<file="ents/idle_maker.ent", entity=$entity, recipe=$recipe> @(0, 0)
-  port iron: in @cells box (-1, -1) (1, 1)
-  set m: items = $boost
-}
-
 # A maker that also takes what robots bring: a requester chest and its inserter beside the
 # provider chest. `want1` and `want2` are what the chest asks for, `count` of each.
 module RobotMaker<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, keep = 4, count = 10, limit = 100> box (-1, -3) (1, 1) {

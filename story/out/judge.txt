@@ -1,3 +1,3 @@
-net iron: complete, can carry 60/s, 45/s asked
+net iron: complete, can carry 45/s, 45/s asked
 net ore: complete, can carry 45/s, 45/s asked
 verdict: complete

@@ -390,11 +390,11 @@ iron                     consumer chip.iron                           4.500/s po
 iron                     consumer drill.iron                          6.250/s port
 iron                     consumer gear1.iron                          9.000/s port
 iron                     consumer gear2.iron                         12.000/s port
-iron                     consumer gear3/0.iron                       12.000/s port
-iron                     consumer gear4/0.iron                        9.000/s port
-iron                     consumer gear5/0.iron                        9.000/s port
-iron                     consumer gear6/0.iron                        9.000/s port
-iron                     consumer gear7/0.iron                        9.000/s port
+iron                     consumer gear3.iron                         12.000/s port
+iron                     consumer gear4.iron                          9.000/s port
+iron                     consumer gear5.iron                          9.000/s port
+iron                     consumer gear6.iron                          9.000/s port
+iron                     consumer gear7.iron                          9.000/s port
 iron                     consumer hand.iron                           4.500/s port
 iron                     consumer long.iron                           4.500/s port
 iron                     driver   smelter/0.a_out                    22.500/s policy

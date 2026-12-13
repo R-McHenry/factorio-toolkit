@@ -1,2 +1,2 @@
-route iron: kept (the standing route still satisfies the net (S2))
-route ore: kept (the standing route still satisfies the net (S2))
+route iron: grown
+route ore: grown

@@ -17,19 +17,19 @@ end 8h
   ( i0: paste out/i0.fkp @0,0
     m0: paste out/m0.fkp @0,0 )
   ( [
-      when built:i0 and have electric-mining-drill >= 4 and have inserter >= 6 and have long-handed-inserter >= 2 and have transport-belt >= 30
+      when built:i0 and have electric-mining-drill >= 2 and have inserter >= 3 and have long-handed-inserter >= 1 and have transport-belt >= 30
       i1: paste out/i1.fkp @0,0 ghosts
-      when built:i1 and have electric-mining-drill >= 8 and have inserter >= 12 and have long-handed-inserter >= 4 and have transport-belt >= 62
+      when built:i1 and have electric-mining-drill >= 6 and have inserter >= 9 and have long-handed-inserter >= 3 and have transport-belt >= 62
       i2: paste out/i2.fkp @0,0 ghosts
-      when built:i2 and have electric-mining-drill >= 12 and have inserter >= 18 and have long-handed-inserter >= 6 and have transport-belt >= 94
+      when built:i2 and have electric-mining-drill >= 10 and have inserter >= 15 and have long-handed-inserter >= 5 and have transport-belt >= 94
       i3: paste out/i3.fkp @0,0 ghosts
-      when built:i3 and have electric-mining-drill >= 20 and have inserter >= 24 and have long-handed-inserter >= 8 and have transport-belt >= 134
+      when built:i3 and have electric-mining-drill >= 18 and have inserter >= 21 and have long-handed-inserter >= 7 and have transport-belt >= 134
       i4: paste out/i4.fkp @0,0 ghosts
-      when built:i4 and have electric-mining-drill >= 32 and have inserter >= 42 and have long-handed-inserter >= 14 and have transport-belt >= 230
+      when built:i4 and have electric-mining-drill >= 30 and have inserter >= 39 and have long-handed-inserter >= 13 and have transport-belt >= 230
       i5: paste out/i5.fkp @0,0 ghosts
-      when built:i5 and have inserter >= 60 and have long-handed-inserter >= 20
+      when built:i5 and have inserter >= 57 and have long-handed-inserter >= 19 and have transport-belt >= 360
       i6: paste out/i6.fkp @0,0 ghosts
-      when built:i6 and have electric-mining-drill >= 64 and have inserter >= 78 and have long-handed-inserter >= 26 and have transport-belt >= 126
+      when built:i6 and have electric-mining-drill >= 62 and have inserter >= 75 and have long-handed-inserter >= 25 and have transport-belt >= 390
       i7: paste out/i7.fkp @0,0 ghosts
     ]
     [

@@ -165,30 +165,20 @@ inst gear1 module origin -20,-3 rot 0 box -1,-3,1,1
 inst gear1/c literal origin -20,-3 rot 0
 inst gear2 module origin -24,-3 rot 0 box -1,-3,1,1
 inst gear2/c literal origin -24,-3 rot 0
-inst gear3 stack origin -32,-3 rot 0
-inst gear3/0 module origin -32,-3 rot 0 box -1,-3,1,1
-inst gear3/0/c literal origin -32,-3 rot 0
-inst gear4 stack origin -20,6 rot 2
-inst gear4/0 module origin -20,6 rot 2 box -1,-3,1,1
-inst gear4/0/c literal origin -20,6 rot 2
-inst gear5 stack origin -36,-3 rot 0
-inst gear5/0 module origin -36,-3 rot 0 box -1,-3,1,1
-inst gear5/0/c literal origin -36,-3 rot 0
-inst gear6 stack origin -24,6 rot 2
-inst gear6/0 module origin -24,6 rot 2 box -1,-3,1,1
-inst gear6/0/c literal origin -24,6 rot 2
-inst gear7 stack origin -32,6 rot 2
-inst gear7/0 module origin -32,6 rot 2 box -1,-3,1,1
-inst gear7/0/c literal origin -32,6 rot 2
+inst gear3 module origin -32,-3 rot 0 box -1,-3,1,1
+inst gear3/c literal origin -32,-3 rot 0
+inst gear4 module origin -20,6 rot 2 box -1,-3,1,1
+inst gear4/c literal origin -20,6 rot 2
+inst gear5 module origin -36,-3 rot 0 box -1,-3,1,1
+inst gear5/c literal origin -36,-3 rot 0
+inst gear6 module origin -28,6 rot 2 box -1,-3,1,1
+inst gear6/c literal origin -28,6 rot 2
+inst gear7 module origin -32,6 rot 2 box -1,-3,1,1
+inst gear7/c literal origin -32,6 rot 2
 inst hand module origin -12,6 rot 2 box -1,-3,1,1
 inst hand/c literal origin -12,6 rot 2
-inst idle3 stack origin -32,-3 rot 0
-inst idle4 stack origin -20,6 rot 2
-inst idle5 stack origin -36,-3 rot 0
-inst idle6 stack origin -24,6 rot 2
-inst idle7 stack origin -32,6 rot 2
-inst long module origin -28,6 rot 2 box -1,-3,1,1
-inst long/c literal origin -28,6 rot 2
+inst long module origin -24,6 rot 2 box -1,-3,1,1
+inst long/c literal origin -24,6 rot 2
 inst sink1 stack origin -42,-3 rot 0
 inst sink1/0 module origin -42,-3 rot 0 box -3,-3,3,1
 inst sink1/0/c literal origin -42,-3 rot 0
@@ -639,62 +629,65 @@ cover robots-i6m2-build
 cover robots-i6m2-logistic
 cover robots-i7m3-build
 cover robots-i7m3-logistic
-w 0 copper +power-i0m0/p0 +power-i0m0/p11
-w 0 copper +power-i0m0/p0 +power-i0m0/p12
-w 0 copper +power-i0m0/p0 +power-i0m0/p13
-w 0 copper +power-i0m0/p1 +power-i0m0/p14
-w 0 copper +power-i0m0/p1 +power-i0m0/p25
-w 0 copper +power-i0m0/p1 +power-i0m0/p32
-w 0 copper +power-i0m0/p3 +power-i0m0/p27
-w 0 copper +power-i0m0/p4 +power-i0m0/p16
-w 0 copper +power-i0m0/p5 +power-i0m0/p20
+w 0 copper +power-i0m0/p0 +power-i0m0/p16
+w 0 copper +power-i0m0/p1 +power-i0m0/p17
+w 0 copper +power-i0m0/p2 +power-i0m0/p21
+w 0 copper +power-i0m0/p2 +power-i0m0/p27
+w 0 copper +power-i0m0/p3 +power-i0m0/p28
+w 0 copper +power-i0m0/p3 +power-i0m0/p30
+w 0 copper +power-i0m0/p4 +power-i0m0/p31
+w 0 copper +power-i0m0/p5 +power-i0m0/p13
+w 0 copper +power-i0m0/p5 +power-i0m0/p16
 w 0 copper +power-i0m0/p5 +power-i0m0/p26
-w 0 copper +power-i0m0/p6 +power-i0m0/p28
-w 0 copper +power-i0m0/p6 +power-i0m0/p29
-w 0 copper +power-i0m0/p7 +power-i0m0/p30
-w 0 copper +power-i0m0/p8 +power-i0m0/p12
-w 0 copper +power-i0m0/p8 +power-i0m0/p18
-w 0 copper +power-i0m0/p8 +power-i0m0/p28
-w 0 copper +power-i0m0/p11 +power-i0m0/p17
-w 0 copper +power-i0m0/p12 +power-i0m0/p25
-w 0 copper +power-i0m0/p13 +power-i0m0/p16
+w 0 copper +power-i0m0/p6 +power-i0m0/p10
+w 0 copper +power-i0m0/p6 +power-i0m0/p26
+w 0 copper +power-i0m0/p6 +power-i7m3/p29
+w 0 copper +power-i0m0/p7 +power-i0m0/p9
+w 0 copper +power-i0m0/p7 +power-i0m0/p18
+w 0 copper +power-i0m0/p7 +power-i0m0/p28
+w 0 copper +power-i0m0/p8 +power-i0m0/p13
+w 0 copper +power-i0m0/p8 +power-i0m0/p20
+w 0 copper +power-i0m0/p9 +power-i0m0/p16
+w 0 copper +power-i0m0/p9 +power-i0m0/p17
+w 0 copper +power-i0m0/p10 +power-i0m0/p14
 w 0 copper +power-i0m0/p14 +power-i0m0/p19
-w 0 copper +power-i0m0/p15 +power-i0m0/p31
-w 0 copper +power-i0m0/p16 +power-i0m0/p26
+w 0 copper +power-i0m0/p14 +power-i0m0/p29
+w 0 copper +power-i0m0/p15 +power-i0m0/p32
 w 0 copper +power-i0m0/p17 +power-i0m0/p27
-w 0 copper +power-i0m0/p17 free/c/feed
-w 0 copper +power-i0m0/p19 +power-i0m0/p33
-w 0 copper +power-i0m0/p20 +power-i0m0/p30
-w 0 copper +power-i0m0/p29 +power-i0m0/p31
-w 0 copper +power-i7m3/p0 free/c/feed
-e +power-i0m0/p0 small-electric-pole -26,6 power=0
-e +power-i0m0/p1 small-electric-pole -18,-3 power=0
-e +power-i0m0/p3 small-electric-pole -14,6 power=0
-e +power-i0m0/p4 small-electric-pole -33,14 power=0
-e +power-i0m0/p5 small-electric-pole -42,6 power=0
-e +power-i0m0/p6 small-electric-pole -42,-3 power=0
-e +power-i0m0/p7 small-electric-pole -41,14 power=0
-e +power-i0m0/p8 small-electric-pole -33,-1 power=0
-e +power-i0m0/p11 small-electric-pole -22,6 power=0
-e +power-i0m0/p12 small-electric-pole -26,-1 power=0
-e +power-i0m0/p13 small-electric-pole -30,6 power=0
+w 0 copper +power-i0m0/p20 +power-i0m0/p34
+w 0 copper +power-i0m0/p21 +power-i0m0/p31
+w 0 copper +power-i0m0/p29 +power-i0m0/p33
+w 0 copper +power-i0m0/p30 +power-i0m0/p32
+e +power-i0m0/p0 small-electric-pole -25,14 power=0
+e +power-i0m0/p1 small-electric-pole -33,14 power=0
+e +power-i0m0/p2 small-electric-pole -42,6 power=0
+e +power-i0m0/p3 small-electric-pole -42,-3 power=0
+e +power-i0m0/p4 small-electric-pole -41,14 power=0
+e +power-i0m0/p5 small-electric-pole -22,6 power=0
+e +power-i0m0/p6 small-electric-pole -22,-3 power=0
+e +power-i0m0/p7 small-electric-pole -33,-1 power=0
+e +power-i0m0/p8 small-electric-pole -14,6 power=0
+e +power-i0m0/p9 small-electric-pole -29,4 power=0
+e +power-i0m0/p10 small-electric-pole -18,-3 power=0
+e +power-i0m0/p13 small-electric-pole -17,10 power=0
 e +power-i0m0/p14 small-electric-pole -14,-3 power=0
 e +power-i0m0/p15 small-electric-pole -52,-5 power=0
-e +power-i0m0/p16 small-electric-pole -32,8 power=0
-e +power-i0m0/p17 small-electric-pole -17,10 power=0
+e +power-i0m0/p16 small-electric-pole -27,8 power=0
+e +power-i0m0/p17 small-electric-pole -32,8 power=0
 e +power-i0m0/p18 small-electric-pole -33,-5 power=0
-e +power-i0m0/p19 small-electric-pole -10,-3 power=0
-e +power-i0m0/p20 small-electric-pole -45,10 power=0
-e +power-i0m0/p25 small-electric-pole -22,-3 power=0
-e +power-i0m0/p26 small-electric-pole -38,6 power=0
-e +power-i0m0/p27 small-electric-pole -13,10 power=0
+e +power-i0m0/p19 small-electric-pole -13,-1 power=0
+e +power-i0m0/p20 small-electric-pole -10,6 power=0
+e +power-i0m0/p21 small-electric-pole -45,10 power=0
+e +power-i0m0/p26 small-electric-pole -21,4 power=0
+e +power-i0m0/p27 small-electric-pole -37,9 power=0
 e +power-i0m0/p28 small-electric-pole -38,-3 power=0
-e +power-i0m0/p29 small-electric-pole -43,-7 power=0
-e +power-i0m0/p30 small-electric-pole -45,12 power=0
-e +power-i0m0/p31 small-electric-pole -49,-11 power=0
-e +power-i0m0/p32 small-electric-pole -16,-10 power=0
-e +power-i0m0/p33 small-electric-pole -3,-3 power=0
-e +power-i7m3/p0 small-electric-pole -25,14 power=0
+e +power-i0m0/p29 small-electric-pole -12,-5 power=0
+e +power-i0m0/p30 small-electric-pole -43,-7 power=0
+e +power-i0m0/p31 small-electric-pole -45,12 power=0
+e +power-i0m0/p32 small-electric-pole -49,-11 power=0
+e +power-i0m0/p33 small-electric-pole -14,-12 power=0
+e +power-i0m0/p34 small-electric-pole -5,4 power=0
+e +power-i7m3/p29 small-electric-pole -25,-5 power=0
 e +robots-i0m0-logistic/r0 roboport -35,7
 e beacon/0/c/b beacon -28,-3 items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
 e belt/c/feed fast-inserter -15,8 S
@@ -776,8 +769,7 @@ e drill/c/feed fast-inserter -13,-5
 e drill/c/m assembling-machine-3 -12,-3 recipe=electric-mining-drill items=[]
 e drill/c/req requester-chest -13,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":10,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":2}]}'
 e drill/c/store passive-provider-chest -11,-6 bar=1
-e drill/c/take fast-inserter -11,-5 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
-e free/c/feed small-electric-pole -18,14
+e drill/c/take fast-inserter -11,-5 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
 e free/c/port roboport -13,14 items='[{"id":{"name":"logistic-robot"},"items":{"in_inventory":[{"count":50,"inventory":1,"stack":0},{"count":50,"inventory":1,"stack":1},{"count":50,"inventory":1,"stack":2}]}},{"id":{"name":"construction-robot"},"items":{"in_inventory":[{"count":50,"inventory":1,"stack":3},{"count":50,"inventory":1,"stack":4}]}}]'
 e free/c/power electric-energy-interface -17,13
 e free/c/store storage-chest -11,12
@@ -787,31 +779,31 @@ e gear1/c/take fast-inserter -19,-5 S connect_to_logistic_network=true logistic_
 e gear2/c/m assembling-machine-3 -24,-3 recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e gear2/c/store passive-provider-chest -23,-6 bar=1
 e gear2/c/take fast-inserter -23,-5 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
-e gear3/0/c/m assembling-machine-3 -32,-3 recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e gear3/0/c/store passive-provider-chest -31,-6 bar=1
-e gear3/0/c/take fast-inserter -31,-5 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
-e gear4/0/c/m assembling-machine-3 -20,6 S recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e gear4/0/c/store passive-provider-chest -21,9 S bar=1
-e gear4/0/c/take fast-inserter -21,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
-e gear5/0/c/m assembling-machine-3 -36,-3 recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e gear5/0/c/store passive-provider-chest -35,-6 bar=1
-e gear5/0/c/take fast-inserter -35,-5 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
-e gear6/0/c/m assembling-machine-3 -24,6 S recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e gear6/0/c/store passive-provider-chest -25,9 S bar=1
-e gear6/0/c/take fast-inserter -25,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
-e gear7/0/c/m assembling-machine-3 -32,6 S recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e gear7/0/c/store passive-provider-chest -33,9 S bar=1
-e gear7/0/c/take fast-inserter -33,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e gear3/c/m assembling-machine-3 -32,-3 recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e gear3/c/store passive-provider-chest -31,-6 bar=1
+e gear3/c/take fast-inserter -31,-5 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e gear4/c/m assembling-machine-3 -20,6 S recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e gear4/c/store passive-provider-chest -21,9 S bar=1
+e gear4/c/take fast-inserter -21,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e gear5/c/m assembling-machine-3 -36,-3 recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e gear5/c/store passive-provider-chest -35,-6 bar=1
+e gear5/c/take fast-inserter -35,-5 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e gear6/c/m assembling-machine-3 -28,6 S recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e gear6/c/store passive-provider-chest -29,9 S bar=1
+e gear6/c/take fast-inserter -29,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e gear7/c/m assembling-machine-3 -32,6 S recipe=iron-gear-wheel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e gear7/c/store passive-provider-chest -33,9 S bar=1
+e gear7/c/take fast-inserter -33,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
 e hand/c/feed fast-inserter -11,8 S
 e hand/c/m assembling-machine-3 -12,6 S recipe=inserter items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e hand/c/req requester-chest -11,9 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":10,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":2}]}'
 e hand/c/store passive-provider-chest -13,9 S bar=1
-e hand/c/take fast-inserter -13,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"inserter","type":"item"}}'
-e long/c/feed fast-inserter -27,8 S
-e long/c/m assembling-machine-3 -28,6 S recipe=long-handed-inserter items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
-e long/c/req requester-chest -27,9 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"inserter","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":5,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":2}]}'
-e long/c/store passive-provider-chest -29,9 S bar=1
-e long/c/take fast-inserter -29,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e hand/c/take fast-inserter -13,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"inserter","type":"item"}}'
+e long/c/feed fast-inserter -23,8 S
+e long/c/m assembling-machine-3 -24,6 S recipe=long-handed-inserter items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e long/c/req requester-chest -23,9 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"inserter","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":5,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":2}]}'
+e long/c/store passive-provider-chest -25,9 S bar=1
+e long/c/take fast-inserter -25,8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
 e sink1/0/c/r1 assembling-machine-3 -44,-3 recipe=fast-transport-belt items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e sink1/0/c/r1_feed fast-inserter -45,-5 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":10,"first_signal":{"name":"electronic-circuit","type":"item"}}'
 e sink1/0/c/r1_keep fast-inserter -44,-5 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
@@ -840,105 +832,77 @@ e sink2/0/c/r2_out infinity-chest -45,9 S infinity_settings='{"filters":[],"remo
 e sink2/0/c/r2_req requester-chest -43,9 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":4,"index":1,"name":"transport-belt","quality":"normal"}],"index":2}]}'
 e sink2/0/c/r2_store passive-provider-chest -44,9 S
 e sink2/0/c/r2_take fast-inserter -45,8 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":40,"first_signal":{"name":"transport-belt","type":"item"}}'
-e ~iron/m3.b0 fast-transport-belt -1,1 W net=iron
-e ~iron/m3.b1 fast-transport-belt -2,1 W net=iron
-e ~iron/m3.b2 fast-transport-belt -3,1 W net=iron
-e ~iron/m3.b3 fast-transport-belt -4,1 W net=iron
-e ~iron/m3.b4 fast-transport-belt -5,1 W net=iron
-e ~iron/m3.b5 fast-transport-belt -6,1 W net=iron
-e ~iron/m3.b6 fast-transport-belt -7,1 W net=iron
-e ~iron/m3.b7 fast-transport-belt -8,1 W net=iron
-e ~iron/m3.b8 fast-transport-belt -9,1 W net=iron
-e ~iron/m3.b9 fast-transport-belt -10,1 W net=iron
-e ~iron/m3.b10 fast-transport-belt -11,1 W net=iron
-e ~iron/m3.b11 fast-transport-belt -12,1 W net=iron
-e ~iron/m3.b12 fast-transport-belt -13,1 W net=iron
-e ~iron/m3.b13 fast-transport-belt -14,1 W net=iron
-e ~iron/m3.b14 fast-transport-belt -15,1 W net=iron
-e ~iron/m3.b15 fast-transport-belt -16,1 W net=iron
-e ~iron/m3.b16 fast-transport-belt -17,1 W net=iron
-e ~iron/m3.b17 fast-transport-belt -18,1 W net=iron
-e ~iron/m3.b18 fast-transport-belt -19,1 W net=iron
-e ~iron/m3.b19 fast-transport-belt -20,1 W net=iron
-e ~iron/m3.b20 fast-transport-belt -21,1 W net=iron
-e ~iron/m3.b21 fast-transport-belt -22,1 W net=iron
-e ~iron/m3.b22 fast-transport-belt -23,1 S net=iron
-e ~iron/m3.b23 fast-transport-belt -23,2 S net=iron
-e ~iron/m3.b24 fast-transport-belt -23,3 S net=iron
-e ~iron/m3.b25 fast-transport-belt -23,4 W net=iron
-e ~iron/m3.b26 fast-transport-belt -24,4 net=iron
-e ~iron/m3.b27 fast-transport-belt -24,3 W net=iron
-e ~iron/m3.b28 fast-transport-belt -25,3 W net=iron
-e ~iron/m3.b29 fast-transport-belt -26,3 W net=iron
-e ~iron/m3.b30 fast-transport-belt -27,3 W net=iron
-e ~iron/m3.b31 fast-transport-belt -28,3 W net=iron
-e ~iron/m3.b32 fast-transport-belt -29,3 W net=iron
-e ~iron/m3.b33 fast-transport-belt -30,3 W net=iron
-e ~iron/m3.b34 fast-transport-belt -31,3 net=iron
-e ~iron/m3.b35 fast-transport-belt -31,2 net=iron
-e ~iron/m3.b36 fast-transport-belt -31,0 W net=iron
-e ~iron/m3.b37 fast-transport-belt -32,0 W net=iron
-e ~iron/m3.b38 fast-transport-belt -33,0 W net=iron
-e ~iron/m3.b39 fast-transport-belt -34,0 W net=iron
-e ~iron/m3.b40 fast-transport-belt -35,0 W net=iron
-e ~iron/m3.b41 fast-transport-belt -30,0 E net=iron
-e ~iron/m3.b42 fast-transport-belt -29,0 E net=iron
-e ~iron/m3.b43 fast-transport-belt -28,0 E net=iron
-e ~iron/m3.b44 fast-transport-belt -27,0 E net=iron
-e ~iron/m3.b45 fast-transport-belt -26,0 E net=iron
-e ~iron/m3.b46 fast-transport-belt -25,0 E net=iron
-e ~iron/m3.b47 fast-transport-belt -24,0 E net=iron
-e ~iron/m3.b48 fast-transport-belt -1,0 W net=iron
-e ~iron/m3.b49 fast-transport-belt -2,0 W net=iron
-e ~iron/m3.b50 fast-transport-belt -3,0 W net=iron
-e ~iron/m3.b51 fast-transport-belt -4,0 W net=iron
-e ~iron/m3.b52 fast-transport-belt -5,0 W net=iron
-e ~iron/m3.b53 fast-transport-belt -6,0 W net=iron
-e ~iron/m3.b54 fast-transport-belt -7,0 W net=iron
-e ~iron/m3.b55 fast-transport-belt -8,0 W net=iron
-e ~iron/m3.b56 fast-transport-belt -9,0 W net=iron
-e ~iron/m3.b57 fast-transport-belt -10,0 W net=iron
-e ~iron/m3.b58 fast-transport-belt -11,0 W net=iron
-e ~iron/m3.b59 fast-transport-belt -13,0 W net=iron
-e ~iron/m3.b60 fast-transport-belt -14,0 net=iron
-e ~iron/m3.b61 fast-transport-belt -14,-1 W net=iron
-e ~iron/m3.b62 fast-transport-belt -15,-1 S net=iron
-e ~iron/m3.b63 fast-transport-belt -19,-1 S net=iron
-e ~iron/m3.b64 fast-transport-belt -19,0 W net=iron
-e ~iron/m3.b65 fast-transport-belt -20,0 W net=iron
-e ~iron/m3.b66 fast-transport-belt -21,0 net=iron
-e ~iron/m3.b67 fast-transport-belt -21,-1 W net=iron
-e ~iron/m3.b68 fast-transport-belt -22,-1 S net=iron
-e ~iron/m3.b69 fast-transport-belt -22,3 E net=iron
-e ~iron/m3.b70 fast-transport-belt -21,3 E net=iron
-e ~iron/m3.b71 fast-transport-belt -13,3 E net=iron
-e ~iron/m3.b72 fast-transport-belt -19,4 E net=iron
-e ~iron/m3.b73 fast-transport-belt -18,4 E net=iron
-e ~iron/m3.b74 fast-transport-belt -17,4 net=iron
-e ~iron/m3.i0 fast-inserter -25,4 net=iron
-e ~iron/m3.i1 fast-inserter -27,4 net=iron
-e ~iron/m3.i2 fast-inserter -31,4 net=iron
-e ~iron/m3.i3 fast-inserter -31,-1 S net=iron
-e ~iron/m3.i4 fast-inserter -32,-1 S net=iron
-e ~iron/m3.i5 fast-inserter -35,-1 S net=iron
-e ~iron/m3.i6 fast-inserter -25,-1 S net=iron
+e ~iron/m3.b0 fast-transport-belt -5,1 W net=iron
+e ~iron/m3.b1 fast-transport-belt -5,0 W net=iron
+e ~iron/m3.b2 fast-transport-belt -7,1 W net=iron
+e ~iron/m3.b3 fast-transport-belt -7,0 W net=iron
+e ~iron/m3.b4 fast-transport-belt -1,1 W net=iron
+e ~iron/m3.b5 fast-transport-belt -2,1 W net=iron
+e ~iron/m3.b6 fast-transport-belt -3,1 W net=iron
+e ~iron/m3.b7 fast-transport-belt -4,1 W net=iron
+e ~iron/m3.b8 fast-transport-belt -1,0 W net=iron
+e ~iron/m3.b9 fast-transport-belt -2,0 W net=iron
+e ~iron/m3.b10 fast-transport-belt -3,0 W net=iron
+e ~iron/m3.b11 fast-transport-belt -4,0 W net=iron
+e ~iron/m3.b12 fast-transport-belt -8,0 W net=iron
+e ~iron/m3.b13 fast-transport-belt -9,0 W net=iron
+e ~iron/m3.b14 fast-transport-belt -10,0 W net=iron
+e ~iron/m3.b15 fast-transport-belt -11,0 S net=iron
+e ~iron/m3.b16 fast-transport-belt -11,1 S net=iron
+e ~iron/m3.b17 fast-transport-belt -11,2 W net=iron
+e ~iron/m3.b18 fast-transport-belt -12,2 W net=iron
+e ~iron/m3.b19 fast-transport-belt -13,2 W net=iron
+e ~iron/m3.b20 fast-transport-belt -14,2 W net=iron
+e ~iron/m3.b21 fast-transport-belt -15,2 W net=iron
+e ~iron/m3.b22 fast-transport-belt -16,2 W net=iron
+e ~iron/m3.b23 fast-transport-belt -17,2 W net=iron
+e ~iron/m3.b24 fast-transport-belt -19,2 S net=iron
+e ~iron/m3.b25 fast-transport-belt -19,3 S net=iron
+e ~iron/m3.b26 fast-transport-belt -19,1 net=iron
+e ~iron/m3.b27 fast-transport-belt -19,0 W net=iron
+e ~iron/m3.b28 fast-transport-belt -20,0 W net=iron
+e ~iron/m3.b29 fast-transport-belt -21,0 W net=iron
+e ~iron/m3.b30 fast-transport-belt -22,0 W net=iron
+e ~iron/m3.b31 fast-transport-belt -23,0 W net=iron
+e ~iron/m3.b32 fast-transport-belt -24,0 W net=iron
+e ~iron/m3.b33 fast-transport-belt -8,1 W net=iron
+e ~iron/m3.b34 fast-transport-belt -9,1 W net=iron
+e ~iron/m3.b35 fast-transport-belt -16,1 W net=iron
+e ~iron/m3.b36 fast-transport-belt -23,1 S net=iron
+e ~iron/m3.b37 fast-transport-belt -23,2 S net=iron
+e ~iron/m3.b38 fast-transport-belt -23,3 W net=iron
+e ~iron/m3.b39 fast-transport-belt -24,3 W net=iron
+e ~iron/m3.b40 fast-transport-belt -25,3 W net=iron
+e ~iron/m3.b41 fast-transport-belt -26,3 W net=iron
+e ~iron/m3.b42 fast-transport-belt -27,3 W net=iron
+e ~iron/m3.b43 fast-transport-belt -28,3 W net=iron
+e ~iron/m3.b44 fast-transport-belt -29,3 W net=iron
+e ~iron/m3.b45 fast-transport-belt -30,3 W net=iron
+e ~iron/m3.b46 fast-transport-belt -31,3 net=iron
+e ~iron/m3.b47 fast-transport-belt -31,2 net=iron
+e ~iron/m3.b48 fast-transport-belt -31,1 net=iron
+e ~iron/m3.b49 fast-transport-belt -31,0 W net=iron
+e ~iron/m3.b50 fast-transport-belt -32,0 W net=iron
+e ~iron/m3.b51 fast-transport-belt -33,0 W net=iron
+e ~iron/m3.b52 fast-transport-belt -34,0 W net=iron
+e ~iron/m3.b53 fast-transport-belt -35,0 W net=iron
+e ~iron/m3.i0 fast-inserter -11,-1 S net=iron
+e ~iron/m3.i1 long-handed-inserter -11,4 net=iron
+e ~iron/m3.i2 long-handed-inserter -15,4 net=iron
+e ~iron/m3.i3 long-handed-inserter -15,0 S net=iron
+e ~iron/m3.i4 fast-inserter -19,4 net=iron
+e ~iron/m3.i5 fast-inserter -19,-1 S net=iron
+e ~iron/m3.i6 fast-inserter -23,-1 S net=iron
 e ~iron/m3.i7 fast-inserter -24,-1 S net=iron
-e ~iron/m3.i8 fast-inserter -15,4 net=iron
-e ~iron/m3.i9 fast-inserter -11,-1 S net=iron
-e ~iron/m3.i10 fast-inserter -20,-1 S net=iron
-e ~iron/m3.i11 fast-inserter -21,4 net=iron
-e ~iron/m3.i12 fast-inserter -13,4 net=iron
-e ~iron/m3.i13 fast-inserter -17,-1 S net=iron
-e ~iron/m3.s0 fast-splitter -30,1 net=iron
-e ~iron/m3.s1 fast-splitter -12,-1 W net=iron
-e ~iron/m3.s2 fast-splitter -20,4 E net=iron
-e ~iron/m3.u0 fast-underground-belt -15,0 S net=iron ug=in
-e ~iron/m3.u1 fast-underground-belt -15,3 S net=iron ug=out
-e ~iron/m3.u2 fast-underground-belt -13,-1 W net=iron ug=in
-e ~iron/m3.u3 fast-underground-belt -18,-1 W net=iron ug=out
-e ~iron/m3.u4 fast-underground-belt -22,0 S net=iron ug=in
-e ~iron/m3.u5 fast-underground-belt -22,2 S net=iron ug=out
-e ~iron/m3.u6 fast-underground-belt -19,3 E net=iron ug=in
-e ~iron/m3.u7 fast-underground-belt -14,3 E net=iron ug=out
-e ~iron/m3.u8 fast-underground-belt -17,3 net=iron ug=in
-e ~iron/m3.u9 fast-underground-belt -17,0 net=iron ug=out
+e ~iron/m3.i8 long-handed-inserter -23,4 net=iron
+e ~iron/m3.i9 fast-inserter -27,4 net=iron
+e ~iron/m3.i10 fast-inserter -31,4 net=iron
+e ~iron/m3.i11 fast-inserter -31,-1 S net=iron
+e ~iron/m3.i12 fast-inserter -32,-1 S net=iron
+e ~iron/m3.i13 fast-inserter -35,-1 S net=iron
+e ~iron/m3.s0 fast-splitter -6,0 W net=iron
+e ~iron/m3.s1 fast-splitter -18,1 W net=iron
+e ~iron/m3.u0 fast-underground-belt -10,1 W net=iron ug=in
+e ~iron/m3.u1 fast-underground-belt -15,1 W net=iron ug=out
+e ~iron/m3.u2 fast-underground-belt -17,1 W net=iron ug=in
+e ~iron/m3.u3 fast-underground-belt -22,1 W net=iron ug=out

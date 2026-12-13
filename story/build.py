@@ -35,9 +35,14 @@ IRON_TRACK = (
     dict(cols=1, drills=5, quads=4),        # 10/s
     dict(cols=1, drills=8, quads=7),        # 16/s
     dict(cols=2, drills=8, quads=10),       # 32/s of ore, 25/s of plates
-    dict(cols=2, drills=8, quads=13, sbelt=R),      # 32/s: the smelter's belts red
-    dict(cols=3, drills=8, quads=18, sbelt=R),      # 48/s, 45/s of plates
+    dict(cols=2, drills=8, quads=13),       # 32/s
+    dict(cols=3, drills=8, quads=18),       # 48/s, 45/s of plates
 )
+#: The smelter's belts are yellow, but where more than a yellow belt's worth passes: a quad's
+#: belts carry what the quads east of it make or melt, 1.25/s a belt a quad, so from 12 quads on
+#: the west end's belts turn red (``red_head``), a few quads a stage, never the whole smelter.
+YELLOW = 15.0
+PER_QUAD = 1.25
 #: The field's collector and the ore route are of the depot's express belts from the start
 #: (iron.fk: cbelt; express_ore below), so they never change tier as the field grows.
 
@@ -76,7 +81,7 @@ IRON = 45.0
 #: how many of each thing the factory is built of the mall keeps in stock (iron.fk: its makers
 #: stop there). A stage is pasted once its things are made or the stock is full: robots build
 #: the rest as it comes, and the stock stays small, so the first iron goes where it is needed.
-STOCK = dict(stock_drill=8, stock_hand=12, stock_long=4, stock_belt=60)
+STOCK = dict(stock_drill=4, stock_hand=6, stock_long=2, stock_belt=60)
 CAP = {"electric-mining-drill": STOCK["stock_drill"], "inserter": STOCK["stock_hand"],
        "long-handed-inserter": STOCK["stock_long"], "transport-belt": STOCK["stock_belt"]}
 
@@ -125,8 +130,10 @@ def depot_check(design, layout):
 
 
 def carried(lay, before):
-    """The poles and roboports of the stage before stay where they stand (Q3): the layout with
-    them added where their cells are still free, and their keys (poles, roboports)."""
+    """The poles and roboports the covers laid for the stage before stay where they stand (Q3):
+    the layout with them added, each where its cells are still free, and their keys (poles,
+    roboports). They go into this stage's covers as standing buildings, like any other; the
+    covers add what more is needed."""
     if before is None:
         return lay, (), ()
     import dataclasses
@@ -134,30 +141,9 @@ def carried(lay, before):
     taken = {c for e in lay.entities.values() for c in lay.cells(cat, e)}
     keep = {k: e for k, e in prev.entities.items()
             if k.startswith("+") and not (set(prev.cells(cat, e)) & taken)}
-    # the wires between them, and from them to the player's own poles that still stand
+    # with their wires: between them, and to the poles of this layout that stand where they did
     held = set(keep) | {k for k, e in lay.entities.items() if "pole" in e.name}
     wires = tuple(w for w in prev.wires if w.a.split(".")[0] in held and w.b.split(".")[0] in held)
-    # a pole whose wired neighbours gave way to this stage stands cut off: only the poles still
-    # wired to the largest group stay, and the power cover joins the rest anew
-    poles = {k for k, e in keep.items() if "pole" in e.name}
-    group = {k: k for k in poles}
-
-    def root(k):
-        while group[k] != k:
-            k = group[k]
-        return k
-    for w in wires:
-        a, b = w.a.split(".")[0], w.b.split(".")[0]
-        if w.colour == "copper" and a in poles and b in poles:
-            group[root(a)] = root(b)
-    sizes = {}
-    for k in poles:
-        sizes[root(k)] = sizes.get(root(k), 0) + 1
-    if sizes:
-        main = max(sizes, key=sizes.get)
-        keep = {k: e for k, e in keep.items() if k not in poles or root(k) == main}
-        held = set(keep) | {k for k, e in lay.entities.items() if "pole" in e.name}
-        wires = tuple(w for w in wires if w.a.split(".")[0] in held and w.b.split(".")[0] in held)
     lay = merge(lay, dataclasses.replace(prev, entities=keep, insts={}, nets=(), wires=wires))
     return (lay, tuple(k for k, e in keep.items() if "pole" in e.name),
             tuple(k for k, e in keep.items() if e.name == "roboport"))
@@ -208,25 +194,9 @@ def part(lay, iron, name=""):
     return dataclasses.replace(lay, entities=ents, wires=wires)
 
 
-def idle_dropped(lay, poles):
-    """The layout less the carried poles that serve nothing now (their machines moved)."""
-    import dataclasses
-    idle = {f.where for f in check_power(lay) if f.code == "serves-nothing"} & set(poles)
-    if not idle:
-        return lay
-    return dataclasses.replace(
-        lay, entities={k: e for k, e in lay.entities.items() if k not in idle},
-        wires=tuple(w for w in lay.wires
-                    if w.a.split(".")[0] not in idle and w.b.split(".")[0] not in idle))
-
-
 def power_check(d, lay):
-    """The power check (Q11), less its word on the depot's own pole: that pole serves the energy
-    interface, which gives power rather than draws it, so the check counts it as serving
-    nothing."""
+    """The power check (Q11)."""
     for f in check_power(lay, ids=power_ids(d, lay), switches=power_switches(d)):
-        if f.code == "serves-nothing" and f.where == "free/c/feed":
-            continue
         finding(f.code, f.where, f.msg)
 
 
@@ -269,6 +239,21 @@ EXPRESS = {"transport-belt": B, "fast-transport-belt": B,
            "splitter": "express-splitter", "fast-splitter": "express-splitter"}
 
 
+def red_head(lay, quads):
+    """The layout with the belts of the smelter's west quads red, those whose belts carry a
+    yellow belt's worth or more (``PER_QUAD`` a quad east of them, themselves counted): the
+    rest stay yellow, so a stage turns only a few quads red, not the whole smelter."""
+    import dataclasses
+    red = {k for k in range(quads) if PER_QUAD * (quads - k) >= YELLOW - 1e-9}
+
+    def quad(key):
+        parts = key.split("/")
+        return int(parts[1]) if len(parts) > 2 and parts[0] == "smelter" else None
+    ents = {k: dataclasses.replace(e, name=R) if e.name == Y and quad(k) in red else e
+            for k, e in lay.entities.items()}
+    return dataclasses.replace(lay, entities=ents)
+
+
 def express_ore(lay):
     """The layout with the ore route laid of express belts (the router lays the slowest tier
     that carries the ore of the stage): the route then never changes tier as the field grows."""
@@ -301,7 +286,7 @@ def build(name, params, tiers, before, parts):
     t = asks(d)
     standing = standing_layout(d, seeded(before, tiers))
     r = route(d, standing, t, options=opts)
-    lay = express_ore(r.layout)
+    lay = red_head(express_ore(r.layout), int(params.get("quads", 1)))
     j = judge(d, lay, t, routed=r, options=opts)
     lay, poles, ports = carried(lay, before)
     for mode in ("logistic", "build"):          # chests the robots serve; ghosts they build
@@ -309,12 +294,9 @@ def build(name, params, tiers, before, parts):
                               name=f"robots-{name}-{mode}")
         lay = merge(lay, robots.layout)
         ports += tuple(robots.layout.entities)
-    # the depot's own pole (by the energy interface) stands too, so the cover wires the grid to it
-    own = tuple(k for k, e in lay.entities.items() if not k.startswith("+") and "pole" in e.name)
-    power = cover_power(lay, ids=power_ids(d, lay), standing=poles + own, keep_off=CORRIDOR | BEACON | route_cells(),
-                        name=f"power-{name}")
+    power = cover_power(lay, ids=power_ids(d, lay), standing=poles,
+                        keep_off=CORRIDOR | BEACON | route_cells(), name=f"power-{name}")
     lay = merge(lay, power.layout)
-    lay = idle_dropped(lay, poles)
     checks(d, lay, run=("invariants", "wires"))
     power_check(d, lay)
     robots_check(lay)

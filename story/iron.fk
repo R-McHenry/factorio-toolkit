@@ -11,7 +11,7 @@
 # (build.py) gives the parameters for each stage of the growth; the plan (plan.txt) pastes the
 # stages in a game. The story ends with 45/s of iron, 1.5 red belts, leaving the smelter on its
 # two red belts.
-import DrillColumn, SmeltQuad, Maker, IdleMaker, RobotMaker, RoboCraft, RedPair, RedStock, Supply, Booster, Free from "cells.fk"
+import DrillColumn, SmeltQuad, Maker, RobotMaker, RoboCraft, RedPair, RedStock, Supply, Booster, Free from "cells.fk"
 
 param cols = 1
 param drills = 1
@@ -20,15 +20,15 @@ param maker = assembling-machine-1
 param beacons = 0
 param boost = []
 param none = []
-param stock_drill = 8               # how many of each thing the factory is built of the mall
-param stock_hand = 12               # keeps in stock (build.py sets them)
-param stock_long = 4
+param stock_drill = 4               # how many of each thing the factory is built of the mall
+param stock_hand = 6                # keeps in stock (build.py sets them)
+param stock_long = 2
 param stock_belt = 60
-param open = 0                      # the sink and five gear makers stand ready (1), or idle
-                                    # without their chests (0)
+param open = 0                      # the sink stands ready (1), or idle without its chests (0)
 param shut = 1                      # 1 - open
 param cbelt = express-transport-belt    # the field's collector belts (the depot's)
-param sbelt = transport-belt            # the smelter's belts
+param sbelt = transport-belt            # the smelter's belts (build.py turns the west quads red
+                                        # where more than a yellow belt passes)
 
 # The ore field: the collector runs south to the smelter; columns are added to the north.
 field = Stack<cell=DrillColumn, n=$cols, drills=$drills, belt=$cbelt, along=c_in> @(-5, -14, rot 1)
@@ -39,9 +39,12 @@ smelter = Stack<cell=SmeltQuad, n=$quads, belt=$sbelt, along=n_out> @(0, 0)
 # The mall: two rows of makers facing a corridor (y = 0 to 3) the iron comes down from the
 # east: first the makers of what the factory is built of (drills, chips, inserters, belts), then
 # the gear makers. A maker's hand stops once the network holds `limit` of what it makes (a few,
-# so the first iron goes where it is needed), and the iron it does not take passes on. Five gear
-# makers stand idle (no chest) until the sink opens; then the sink pairs at the west end turn
-# gears and yellow belts into red belts, so the chests never fill and the iron is all taken.
+# so the first iron goes where it is needed), and the iron it does not take passes on. All seven
+# gear makers work from the seed: the iron route reaches every one of them on the smelter's two
+# belts, and gears are what the seed is short of (a drill is five), so a gear maker standing idle
+# would leave half the seed's iron filling a belt to nothing. Once the sink opens, the sink pairs
+# at the west end turn gears and yellow belts into red belts, so the chests never fill and the
+# iron is all taken.
 # The mall stands whole from the start, so the iron route through it stays where it is; the
 # mall track upgrades its machines.
 drill = RobotMaker<entity=$maker, recipe=electric-mining-drill, want1=iron-gear-wheel, want2=electronic-circuit, boost=$none, keep=1, limit=$stock_drill> @(-12, -3)
@@ -49,22 +52,19 @@ chip = RobotMaker<entity=$maker, recipe=electronic-circuit, want1=copper-cable, 
 gear1 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1, limit=10> @(-20, -3)
 gear2 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1, limit=10> @(-24, -3)
 beacon = Stack<cell=Booster, n=$beacons> @(-28, -3)
-gear3 = Stack<cell=Maker, n=$open, entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-32, -3)
-idle3 = Stack<cell=IdleMaker, n=$shut, entity=$maker, recipe=iron-gear-wheel, boost=$boost> @(-32, -3)
-gear5 = Stack<cell=Maker, n=$open, entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-36, -3)
-idle5 = Stack<cell=IdleMaker, n=$shut, entity=$maker, recipe=iron-gear-wheel, boost=$boost> @(-36, -3)
+gear3 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-32, -3)
+gear5 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-36, -3)
 sink1 = Stack<cell=RedPair, n=$open, entity=$maker, boost=$boost> @(-42, -3)
 stock1 = Stack<cell=RedStock, n=$shut, entity=$maker, boost=$boost> @(-42, -3)
 
 hand = RobotMaker<entity=$maker, recipe=inserter, want1=iron-gear-wheel, want2=electronic-circuit, boost=$boost, keep=1, limit=$stock_hand> @(-12, 6, rot 2)
 belt = RobotMaker<entity=$maker, recipe=transport-belt, want1=iron-gear-wheel, boost=$boost, keep=2, limit=$stock_belt> @(-16, 6, rot 2)
-gear4 = Stack<cell=Maker, n=$open, entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-20, 6, rot 2)
-idle4 = Stack<cell=IdleMaker, n=$shut, entity=$maker, recipe=iron-gear-wheel, boost=$boost> @(-20, 6, rot 2)
-gear6 = Stack<cell=Maker, n=$open, entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-24, 6, rot 2)
-idle6 = Stack<cell=IdleMaker, n=$shut, entity=$maker, recipe=iron-gear-wheel, boost=$boost> @(-24, 6, rot 2)
-long = RobotMaker<entity=$maker, recipe=long-handed-inserter, want1=inserter, want2=iron-gear-wheel, boost=$boost, keep=1, count=5, limit=$stock_long> @(-28, 6, rot 2)
-gear7 = Stack<cell=Maker, n=$open, entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-32, 6, rot 2)
-idle7 = Stack<cell=IdleMaker, n=$shut, entity=$maker, recipe=iron-gear-wheel, boost=$boost> @(-32, 6, rot 2)
+gear4 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-20, 6, rot 2)
+# the long-handed inserter maker stands first on its belt: the gear makers after it take all the
+# iron a belt brings them, so a maker of something the next stage needs goes before them
+long = RobotMaker<entity=$maker, recipe=long-handed-inserter, want1=inserter, want2=iron-gear-wheel, boost=$boost, keep=1, count=5, limit=$stock_long> @(-24, 6, rot 2)
+gear6 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-28, 6, rot 2)
+gear7 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-32, 6, rot 2)
 sink2 = Stack<cell=RedPair, n=$open, entity=$maker, boost=$boost> @(-42, 6, rot 2)
 stock2 = Stack<cell=RedStock, n=$shut, entity=$maker, boost=$boost> @(-42, 6, rot 2)
 
@@ -98,7 +98,6 @@ d19 = Supply<item=infinity-chest> @(-48, 14)
 net ore any: field[0].c_out -> smelter[0].n_in, smelter[0].s_in
 
 # Iron: the one iron net. The smelter's two plate belts drive every machine of the mall.
-net iron any: smelter[0].a_out, smelter[0].b_out -> drill.iron, chip.iron, hand.iron, belt.iron, long.iron,
+net iron: smelter[0].a_out, smelter[0].b_out -> drill.iron, chip.iron, hand.iron, belt.iron, long.iron,
   gear1.iron, gear2.iron,
-  gear3[*].iron, gear4[*].iron, gear5[*].iron, gear6[*].iron, gear7[*].iron,
-  idle3[*].iron, idle4[*].iron, idle5[*].iron, idle6[*].iron, idle7[*].iron
+  gear3.iron, gear4.iron, gear5.iron, gear6.iron, gear7.iron

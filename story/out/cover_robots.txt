@@ -1,1 +1,1 @@
-robots (build): 0 roboports laid for 1321 targets, 1321 served
+robots (build): 0 roboports laid for 1294 targets, 1294 served
