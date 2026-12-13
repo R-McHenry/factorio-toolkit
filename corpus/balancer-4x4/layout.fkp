@@ -1,0 +1,160 @@
+fkp 3 design
+inst bal module origin 7,3 rot 0 box 0,0,16,5
+inst bal/c literal origin 7,3 rot 0
+net a0
+net a1
+net a2
+net a3
+net bal/bal
+net z0
+net z1
+net z2
+net z3
+e bal/c/1 transport-belt 7,3 E
+e bal/c/2 transport-belt 7,4 E
+e bal/c/3 transport-belt 7,7 E
+e bal/c/4 transport-belt 7,8 E
+e bal/c/5 splitter 8,4 E
+e bal/c/6 splitter 8,8 E
+e bal/c/7 transport-belt 9,3 E
+e bal/c/8 transport-belt 9,4 E
+e bal/c/9 transport-belt 9,7 E
+e bal/c/10 transport-belt 9,8 E
+e bal/c/11 transport-belt 10,3 E
+e bal/c/12 transport-belt 10,4 E
+e bal/c/13 transport-belt 10,6 E
+e bal/c/14 transport-belt 10,7
+e bal/c/15 transport-belt 10,8 E
+e bal/c/16 transport-belt 11,3 E
+e bal/c/17 transport-belt 11,4 E
+e bal/c/18 underground-belt 11,6 E ug=in
+e bal/c/19 transport-belt 11,8 E
+e bal/c/20 transport-belt 12,3 E
+e bal/c/21 transport-belt 12,4 S
+e bal/c/22 transport-belt 12,5 S
+e bal/c/23 transport-belt 12,6 S
+e bal/c/24 transport-belt 12,7 E
+e bal/c/25 transport-belt 12,8 E
+e bal/c/26 transport-belt 13,3 E
+e bal/c/27 transport-belt 13,4 E
+e bal/c/28 transport-belt 13,5
+e bal/c/29 underground-belt 13,6 E ug=out
+e bal/c/30 transport-belt 13,7 E
+e bal/c/31 transport-belt 13,8 E
+e bal/c/32 transport-belt 14,3 E
+e bal/c/33 transport-belt 14,4 E
+e bal/c/34 transport-belt 14,5 W
+e bal/c/35 transport-belt 14,6
+e bal/c/36 transport-belt 14,7 E
+e bal/c/37 transport-belt 14,8 E
+e bal/c/38 splitter 15,4 E
+e bal/c/39 splitter 15,8 E
+e bal/c/40 transport-belt 16,3 E
+e bal/c/41 transport-belt 16,4 E
+e bal/c/42 transport-belt 16,7 E
+e bal/c/43 transport-belt 16,8 E
+e bal/c/44 transport-belt 17,3 E
+e bal/c/45 transport-belt 17,4 E
+e bal/c/46 transport-belt 17,6 E
+e bal/c/47 transport-belt 17,7
+e bal/c/48 transport-belt 17,8 E
+e bal/c/49 transport-belt 18,3 E
+e bal/c/50 transport-belt 18,4 E
+e bal/c/51 underground-belt 18,6 E ug=in
+e bal/c/52 transport-belt 18,8 E
+e bal/c/53 transport-belt 19,3 E
+e bal/c/54 transport-belt 19,4 S
+e bal/c/55 transport-belt 19,5 S
+e bal/c/56 transport-belt 19,6 S
+e bal/c/57 transport-belt 19,7 E
+e bal/c/58 transport-belt 19,8 E
+e bal/c/59 transport-belt 20,3 E
+e bal/c/60 transport-belt 20,4 E
+e bal/c/61 transport-belt 20,5
+e bal/c/62 underground-belt 20,6 E ug=out
+e bal/c/63 transport-belt 20,7 E
+e bal/c/64 transport-belt 20,8 E
+e bal/c/65 transport-belt 21,3 E
+e bal/c/66 transport-belt 21,4 E
+e bal/c/67 transport-belt 21,5 W
+e bal/c/68 transport-belt 21,6
+e bal/c/69 transport-belt 21,7 E
+e bal/c/70 transport-belt 21,8 E
+e bal/c/71 splitter 22,4 E
+e bal/c/72 splitter 22,8 E
+e bal/c/73 transport-belt 23,3 E
+e bal/c/74 transport-belt 23,4 E
+e bal/c/75 transport-belt 23,7 E
+e bal/c/76 transport-belt 23,8 E
+e ~a0/b0 transport-belt 0,5 E net=a0
+e ~a0/b1 transport-belt 1,5 E net=a0
+e ~a0/b2 transport-belt 2,5 E net=a0
+e ~a0/b3 transport-belt 3,5 E net=a0
+e ~a0/b4 transport-belt 4,5 E net=a0
+e ~a0/b5 transport-belt 5,5 net=a0
+e ~a0/b6 transport-belt 5,4 net=a0
+e ~a0/b7 transport-belt 5,3 E net=a0
+e ~a0/b8 transport-belt 6,3 E net=a0
+e ~a0/p1.b0 transport-belt 0,6 E net=a0
+e ~a0/p1.b1 transport-belt 1,6 E net=a0
+e ~a0/p1.b2 transport-belt 2,6 E net=a0
+e ~a0/p1.b3 transport-belt 3,6 E net=a0
+e ~a0/p1.b4 transport-belt 4,6 E net=a0
+e ~a0/p1.b5 transport-belt 5,6 E net=a0
+e ~a0/p1.b6 transport-belt 6,6 net=a0
+e ~a0/p1.b7 transport-belt 6,5 net=a0
+e ~a0/p1.b8 transport-belt 6,4 E net=a0
+e ~a0/p2.b0 transport-belt 0,9 E net=a0
+e ~a0/p2.b1 transport-belt 1,9 E net=a0
+e ~a0/p2.b2 transport-belt 2,9 E net=a0
+e ~a0/p2.b3 transport-belt 3,9 E net=a0
+e ~a0/p2.b4 transport-belt 4,9 E net=a0
+e ~a0/p2.b5 transport-belt 5,9 net=a0
+e ~a0/p2.b6 transport-belt 5,8 net=a0
+e ~a0/p2.b7 transport-belt 5,7 E net=a0
+e ~a0/p2.b8 transport-belt 6,7 E net=a0
+e ~a0/p3.b0 transport-belt 0,10 E net=a0
+e ~a0/p3.b1 transport-belt 1,10 E net=a0
+e ~a0/p3.b2 transport-belt 2,10 E net=a0
+e ~a0/p3.b3 transport-belt 3,10 E net=a0
+e ~a0/p3.b4 transport-belt 4,10 E net=a0
+e ~a0/p3.b5 transport-belt 5,10 E net=a0
+e ~a0/p3.b6 transport-belt 6,10 net=a0
+e ~a0/p3.b7 transport-belt 6,9 net=a0
+e ~a0/p3.b8 transport-belt 6,8 E net=a0
+e ~a0/p4.b0 transport-belt 24,3 E net=a0
+e ~a0/p4.b1 transport-belt 25,3 E net=a0
+e ~a0/p4.b2 transport-belt 26,3 E net=a0
+e ~a0/p4.b3 transport-belt 27,3 E net=a0
+e ~a0/p4.b4 transport-belt 28,3 E net=a0
+e ~a0/p4.b5 transport-belt 29,3 E net=a0
+e ~a0/p4.b6 transport-belt 30,3 S net=a0
+e ~a0/p4.b7 transport-belt 30,4 S net=a0
+e ~a0/p4.b8 transport-belt 30,5 E net=a0
+e ~a0/p5.b0 transport-belt 24,4 E net=a0
+e ~a0/p5.b1 transport-belt 25,4 E net=a0
+e ~a0/p5.b2 transport-belt 26,4 E net=a0
+e ~a0/p5.b3 transport-belt 27,4 E net=a0
+e ~a0/p5.b4 transport-belt 28,4 E net=a0
+e ~a0/p5.b5 transport-belt 29,4 S net=a0
+e ~a0/p5.b6 transport-belt 29,5 S net=a0
+e ~a0/p5.b7 transport-belt 29,6 E net=a0
+e ~a0/p5.b8 transport-belt 30,6 E net=a0
+e ~a0/p6.b0 transport-belt 24,7 E net=a0
+e ~a0/p6.b1 transport-belt 25,7 E net=a0
+e ~a0/p6.b2 transport-belt 26,7 E net=a0
+e ~a0/p6.b3 transport-belt 27,7 E net=a0
+e ~a0/p6.b4 transport-belt 28,7 E net=a0
+e ~a0/p6.b5 transport-belt 29,7 E net=a0
+e ~a0/p6.b6 transport-belt 30,7 S net=a0
+e ~a0/p6.b7 transport-belt 30,8 S net=a0
+e ~a0/p6.b8 transport-belt 30,9 E net=a0
+e ~a0/p7.b0 transport-belt 24,8 E net=a0
+e ~a0/p7.b1 transport-belt 25,8 E net=a0
+e ~a0/p7.b2 transport-belt 26,8 E net=a0
+e ~a0/p7.b3 transport-belt 27,8 E net=a0
+e ~a0/p7.b4 transport-belt 28,8 E net=a0
+e ~a0/p7.b5 transport-belt 29,8 S net=a0
+e ~a0/p7.b6 transport-belt 29,9 S net=a0
+e ~a0/p7.b7 transport-belt 29,10 E net=a0
+e ~a0/p7.b8 transport-belt 30,10 E net=a0
