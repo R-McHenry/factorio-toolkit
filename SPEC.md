@@ -906,7 +906,8 @@ poles, roboports and beacons.
 - **Y4.** Each end of a wire is a connector of a named entity of the module's Literal, or a wire
   port (M18). A wire reaches into another module only through its wire port.
 - **Y5.** Every wire is written in source. The core adds no wire and puts no entity on a wire
-  the source did not put it on. A wire that a condition or a guard needs is written in the
+  the source did not put it on, except the poles that carry it: its own (Y9) and, where the
+  script asks, the power poles (Y18). A wire that a condition or a guard needs is written in the
   library module that holds it.
 - **Y6.** Which signals share a wire is the player's choice. Signals on one wire from several
   drivers add, and the build says which wires have more than one driver.
@@ -955,6 +956,17 @@ former neighbours to each other.
   lost with no ghost is laid again by the same paste, with its wires.
 - **Y17.** A pole placed by hand joins every pole in its reach. The comparison lists the wires
   it made that the layout lacks (X7), and cutting them is a call (X13).
+- **Y18.** A build script may have the step carry a wire on the power poles that stand in the
+  layout (the covers' and its own): pole to pole within circuit reach, entering and leaving at
+  the poles nearest its ends, with poles of the wire's own only where they leave a gap, as few
+  as can join it. A script may also have a wire laid to every pole of a set it names (every
+  power pole, those of one power net or network, those that serve one instance), so one signal
+  reaches them all. A power pole that carries a circuit wire stays the power cover's: its
+  copper wires and the power check are unchanged (Q11, Y13).
+- **Y19.** A pole carries at most one wire of each colour: two wires of one colour on one pole
+  are one network in the game. A riding wire keeps off a pole another wire of its colour is
+  on. A wire that must reach such a pole is reported and not laid (Y10), and two wires of one
+  colour joined in a layout are reported.
 
 **Not yet covered**
 

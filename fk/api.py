@@ -40,6 +40,7 @@ from .covers import Cover
 from .covers import power as _cpower, robots as _crobots, beacons as _cbeacons
 from .circuits import lay as _lay
 from .circuits.lay import Wired
+from .circuits import ride as _ride
 from .picture.picture import picture as _picture
 from .picture.picture import Picture
 from .facts.catalog import Catalog                         # the game's data: Catalog.load() (B18)
@@ -115,7 +116,7 @@ ends = _step("ends")(_judge.ends)                           # E1
 cover_power = _step("cover_power")(_cpower.cover_power)     # Q1
 cover_robots = _step("cover_robots")(_crobots.cover_robots)
 cover_beacons = _step("cover_beacons")(_cbeacons.cover_beacons)
-lay_wires = _step("lay_wires")(_lay.lay_wires)              # Y9
+lay_wires = _step("lay_wires")(_lay.lay_wires)              # Y9, Y18 (ride=, span=)
 checks = _step("checks")(_checks)                           # B10
 patch = _step("patch")(_patch)                              # B14
 write_layout = _step("write_layout", save=False)(_write_layout)   # B3, B4, I1
@@ -156,6 +157,7 @@ turned = _ops.turned
 read_layout = _text.load
 power_ids = _power.ids_of_layout                            # M26, M31
 power_switches = _power.switches_of                         # Q12: the switch sides a cover wires
+power_poles = _ride.power_poles                             # Y18: the poles a wire spans
 
 # -- the planner and its plans (K1-K24) -----------------------------------------------------
 

@@ -4,6 +4,7 @@
 - ``wires``    wire networks as written, resolved to connectors, and their checks (Y3-Y7)
 - ``settings`` ``set`` values with parameters and signal names put in, nothing interpreted (Y8)
 - ``lay``      the wire step: written wires -> wire segments within reach (Y9, Y10)
+- ``ride``     a wire carried on the power poles that stand, on the script's word (Y18)
 - ``copper``   the copper wires of the poles the toolkit lays (Y13-Y17)
 
 Every wire is written in source; the core adds no wire and puts no entity on a wire the source

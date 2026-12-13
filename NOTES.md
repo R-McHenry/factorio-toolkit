@@ -69,6 +69,7 @@ Decisions:
 - (Rory, side chat, 12-13, on the pair-port form) "Lane order is fine. We can allow it as a pair port syntax too where the port is two in one with a .l and .r I think. But I think just about all the machines today should have named ports." and "the machine port is cells type which cant have a lane split. Also it should be a filled rectangle, not a ring". So: (1) `port ore, fuel: in a | b` names lanes in written order; (2) the single-name form stays as a two-in-one pair port, its lanes named `ab_in.l` / `ab_in.r`; (3) a machine's port is a cells port, has no lanes: two one-lane nets each end at `u.feed` as a consumer and do not fuse there; (4) a cells port is the FILLED rectangle of the machine's cells, not a ring - spec wording, code and pictures to be checked for "ring"/outline. Assumed, to show him: a net naming a single-name pair port with no lane is an error.
 - (Rory, side chat, 12-13) same-item pair ports: "yea it sounds like this is \"a | a\" so it is one net. Just replacing with \"a\" your second makes sense for sure". So the 175 same-item pair port lines are rewritten as plain `in x` (their 213 net lines stand); a net naming a pair port with no lane is an error with no exemption; "`a | b` is always two nets" has no exception. While rewriting: any same-item pair port that means something by the split (lanes fed or taken apart - the balancers) takes the two-name form and is listed for him. The audit with drafted spec wording (G14, M16, M17, M21, N7-N9, J7, F1, H2) and the 54 items is in the shared notes folder, `SHARED-BELT-AUDIT.md`; cells ports are filled rectangles everywhere in the code already, M17 needs the sentence and a check. Build order: spec, language/design, judge, router (after the rework), corpus re-measure.
 - (Rory, side chat, 12-13; CORRECTS the line above) "if they are two seperate nets they should not become the same net just because they carry the same item". What decides is the nets, never the item. (1) a pair port `a | a` that ONE net is written over (no lane named, nothing treats its lanes apart) is one net on a whole belt: rewrite as `in a`. (2) a pair port `a | a` whose lanes belong to two separate nets stays two nets (two names, or `.l`/`.r`). Two nets never become one because they carry the same item - in the join rule, the asks, the judge and the router's groups too. Before rewriting, the 175 same-item port lines are sorted into (1) and (2) by how their nets are written and used; the (2) cases and doubtful ones are listed for him.
+- `HEAD-W33` s, Rory's feature "circuit wires to ride power grid poles": Y18, Y19 added, Y5 amended. `lay_wires(..., ride=, span=)` and `power_poles(layout, power=|network=|serving=)`. A riding wire keeps off a pole another wire of its colour is on (two of one colour on a pole are one network in the game); a span that needs such a pole is a finding and the wire is not laid; red and green share poles. On a copy of the story: 18 wire-only poles become 0, all 9 builds complete (the story's edit is queued with its next pass). Calls: the names `ride`, `span`, `power_poles`; riding may use poles of any power domain; a per-module wire may pass through another module's poles to join its own. [Wires on power poles, pass 33]
 
 ## Shape
 
@@ -2624,3 +2625,58 @@ tables: `tools\measurements\lanes\turn\` (README).
   own lane, the head of the lane: the busiest driver first along it, or a second hand), and the
   judge could report a drop behind traffic as bounded rather than met. In hourglass-uneven p0
   (2.4, the busiest) is the last of four hands on its lane.
+
+## Wires on power poles, pass 33 (2026-12-13)
+
+Rory's feature (answers 12-13, item 7): circuit wires ride the power poles. Code: `fk\circuits\ride.py`
+(new), `fk\circuits\lay.py` (`lay_wires(..., ride=False, span=None)`), `fk.api.power_poles`.
+Tests: tests\test_circuits_p33_ride.py (14), tests\test_game_live_p33.py (live, FK_FACTORIO +
+FK_LIVE=1, about 30 s: pasted, the lamp's red network reads the combinator's 42 iron plates; the
+poles standing are exactly the cover's 4). Scratch:
+`C:\Users\Admin\AppData\Local\Temp\claude\s\304656805346\scratchpad\wires33\` (`t1.py`, `base\`,
+`ride\`, logs).
+
+- **The option** (decided here, Y9/Y18 proposed): `ride=True` (every wire) or the wire paths
+  that ride; `span={wire path: pole keys}` lays a wire to every pole named as well as to its ends
+  (a spanned wire rides). Default `ride=False`: today's layout byte for byte (story trial below).
+  The graph is the wire's ends and every pole a wire does not own (covers' and the player's,
+  `owner_kind != "wire"`), joined within the lesser `circuit_reach` (catalog rows, read from the
+  game already: small 7.5, medium 9, big 32, substation 18; no facts change). Terminals joined by
+  Mehlhorn's Steiner tree, cost = wire length, ties by segment count, so an end enters at its
+  nearest pole and two ends in reach of each other are joined directly. A spanned wire first
+  tries its span's poles only, the others only if they leave it apart. Parts the graph leaves
+  apart are joined nearest first by the chain with the fewest new `=<wire>/pN` poles (power poles
+  free steps on it; same placement rules as before). Test case: two power nets 46 cells apart,
+  7 wire-only poles riding vs 10 on the wire's own chain.
+- **The call** `power_poles(layout, *, power=None, network=None, serving=None, catalog=None)`:
+  every power pole, or those of power net id `power` (attribute, else "0"), of the electric
+  network the pole `network` is on (copper rows; reach and id when the layout has none, as
+  `check_power` reads), or whose supply area holds a cell of an entity of instance `serving`.
+  Why a call: the three uses need "every pole of X" and the spec has no name for a set of poles;
+  selection kept apart from laying so `span` is plain keys a script may filter or build.
+- **The three uses** (script lines in the tests' docstrings): (a) global:
+  `span={"g": power_poles(lay)}`; (b) one domain: `span={"da": power_poles(lay, power="a")}`
+  (or `network=<a pole>`); (c) one module: `span={"m1/bus": power_poles(lay, serving="m1")}`.
+  Laying wires after the power cover is the script's order (the story lays them before today).
+- **One colour, one network** (decided here): two wires of one colour on one pole are one
+  network in the game. A riding wire keeps off any pole another wire of its colour rides or ends
+  on (lays round it, or its own poles); a span naming such a pole is `wire-pole-taken`, the wire
+  not laid (Y10). Spanned wires are laid first, then the rest in path order. Not "the second takes
+  the other colour": Y3 makes the colour the source's, a network is one colour end to end, and
+  the readers' connectors would read a different network (and may already carry a wire of the
+  other colour, Y7). `ride.merges(layout)` reports `wire-merged` for two wire nets of one colour
+  joined by rows (any layout; run inside `lay_wires` when anything rides; ends the source itself
+  puts two wires on are Y7's and left out). Not in `CHECKS` (fk\build was not mine to edit).
+- **Power check** unchanged: it reads copper rows only; a pole carrying a circuit wire keeps its
+  `+cover` key and copper. Tested: findings equal with and without the riding wire.
+- **Paste**: no change in fk\game: a red row between two poles is blueprint wire `[i,1,j,1]`;
+  `_with_pole_set` sends every row of the layout.
+- **Story trial** (scratch copies, empty store, the laptop loaded): `base\` (unchanged) 9 builds
+  complete in 9m45s, all 21 `.fkp` byte-identical to story\out. `ride\` (lay_wires moved after
+  `merge(lay, power.layout)`, `ride=True`): 9 builds complete in 7m51s, findings identical (223
+  lines), power poles 727 in both, wire-only poles 18 -> 0 (the stock wire's 2 per build), the
+  stock wire still 25 segments; the iron parts byte-identical, each mall part differs only by the
+  stock wire's 3 rows and its 2 poles. The edit for story\build.py: delete
+  `lay = lay_wires(d, lay, keep_off=off).layout` (line 415) and after
+  `lay = merge(lay, power.layout)` add `lay = lay_wires(d, lay, keep_off=off, ride=True).layout`;
+  `power_check`'s `=` filter then has nothing to filter. Plan and play not re-run.
