@@ -139,3 +139,8 @@ down, and built to expand and upgrade in place.
 9. **A stopping commit is named** for the overseer's independent read of the whole state.
 
 Out of this session's hands: the review docket, which the overseer runs.
+
+## 7. Next direction
+
+After the items above: bringing fk to a releasable point, by adding hierarchical routing and
+other features of the prototype that Rory will list. Not started; his list is to come.
