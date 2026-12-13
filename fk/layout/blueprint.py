@@ -469,7 +469,8 @@ def from_blueprint(bp, catalog, node=None, owner: str = ""):
             wires.append(row)
     if base is not None:
         return Layout(name=name, node=node, entities=ents, insts=dict(base.insts),
-                      nets=base.nets, covers=base.covers, wires=_text.sort_wires(wires))
+                      nets=base.nets, covers=base.covers, wires=_text.sort_wires(wires),
+                      area=base.area)
     return Layout(name=name, node=node, entities=ents, wires=_text.sort_wires(wires))
 
 
