@@ -1290,3 +1290,77 @@ Language proposals, written up and NOT built (each: the entries that want it):
 - SPEC text added with fix pass story8 (session's call, NOT seen by Rory): Q4 (power sources
   are cover targets), X11 (an in-place upgrade is not dropped), K16 (a paste that marks upgrades
   is built when they are done), K19 (the record interval is a parameter of the play).
+
+## Oracle fluid floor, steadiness by stock, a lane pair's item at its lane (oracle pass 15, 2026-12-13)
+
+- O2 (defect, fixed): a metered fluid driver whose consumers take all of it kept a float residue
+  in its allowance (`min(allow - put, 1.0)`, 4.86e-08 seen) and the service added it at the
+  warm-up reset; the game refuses ("Fluid amount has to be positive"). Both sides now: the oracle
+  carries an allowance through `oracle.carry` (a residue under 1e-6 is 0) and tells the game
+  `oracle.fluid_amount` (0 below `standin.FLUID_FLOOR`, 1e-3 units; the residue stays in the
+  allowance); `LUA_SERVICE` adds fluid only at or above the floor (meter, top, cap's reset), never
+  on `> 0`. tests\test_oracle_fluid_amount.py. repro_fluid_amount measures (lube 1.75 of 1.7/s).
+- O4 (defect, fixed; decided here): the standard measure gave up after 20 windows and reported
+  the not-steady mean of a factory still filling. Measured on this laptop: the oracle runs
+  chain-rfchain (the deepest chain, ~4000 items held) at 2300-4000 ticks/s, a small design at
+  ~5000; servicing every chunk is ~15% of the time, the game's own simulation the rest. So the
+  bound is `oracle.MAX_WINDOWS` = 120 windows of 3600 ticks (two hours of game time, at most ~3
+  minutes of wall time). A window count is steady when (a) the design's ENDS (top ports: what C2
+  and C5 read) agree over three windows, as before, but no longer every interior consumer (a
+  machine taking fluid by the batch never settles: it held chain-rfchain at its bound), and (b)
+  the items the layout itself holds (`Oracle.stock`: belts, hands, machines; stand-ins, chests
+  and the machines the oracle tops up left out) have stopped moving: the mean of the last 3
+  windows within `STOCK_SETTLE` 4% of the items that flowed in over them (or `STOCK_FLOOR` 30
+  items) of the 3 before. Why (b): chain-rfchain sits at 0.6 of 0.85 frames/s for 16 windows
+  whose figures agree (the last battery maker starving while upstream buffers fill) and its
+  stock grows 13-15% of the inflow a window; once full it moves at most 2.3%. Measured: steady
+  after 27 windows, frames 0.856. `Measurement.steady` (True / False / None untested); a bound
+  reached gives finding `not-steady` as an error (was a warning) and the second head line says
+  "NOT STEADY". tests\test_oracle_steady.py; tests\test_oracle_report.py's two assertions on the
+  old warning updated.
+- Fill not sped (tried, measured): supplying the metered drivers freely during the fill and
+  metering after gave a different, worse state (frames 0.85 while free, 0.52 once metered,
+  stock overshooting to 4900, not back at 0.85 in 34 windows), so it is not honest and was
+  dropped. The fill is the game's simulation; nothing else costs.
+- C2 (decided here): `corpus.admit.unsteady` refuses admission on a measurement that is not
+  steady (finding `not-steady`); `corpus.run` adds it, leaves judge-fault comparisons out on
+  such a measurement, `DesignResult.steady`, and the corpus line says "NOT STEADY". Before, admit
+  read the figures whatever the measurement said.
+- J1/F1/C5 (defect, fixed): a joined net of several items (a lane pair `in a | b` joined with
+  the nets feeding each lane and the cell's inner net) was one max-flow, so one item's lane room
+  carried another item's ask: bay-redbay at round 2 "net c1/cup: complete, can carry 15/s" with
+  iron side-loaded onto the pair's one iron lane (7.5/s). Now `judge.flow.by_item` splits such a
+  net (every connection names its items, two or more items, some connection of one item) into one
+  commodity per item over the nodes the physics lets that item reach (`leaks.trace_items`, cached
+  on the lane graph): its own lane of a pair, one lane after a side-load. A connection of one item
+  keeps its figure; one of several gets the item's share in proportion to the other role's
+  single-item asks. Each item's total is the lesser of its drivers' figures and its consumers'
+  asks (as the net's, A4). Every alone/together figure and the net's total is the lesser of the
+  joint solve and the item's. bay-redbay round 2 now short (iron makers 7.5/s of 13.8 together;
+  FeA's furnaces "can carry 0", as the game's full_output furnaces); chain-rfchain is unchanged
+  (complete at round 2). tests\test_judge_pair_capacity.py (a small design: two iron side-loads
+  from the north, two copper from the south, four gear makers and two cable makers behind a pair
+  port; short on basic belts, complete on fast; one max-flow alone would call it complete).
+- P2/F1 router (decided here): `router.crossing._lane_need` (retier, only where the effort names
+  tiers) asks a pair's fuller lane for its load plus its largest driver share once more when more
+  than one driver loads it: by the busy-lane rule a hand dropping onto a loaded lane drops 0.84 of
+  its rate with room equal to it and 0.985 with twice it. smelter-stack (three ore hands of 2.5/s
+  on the ore lane of a basic belt, exactly full) no longer passes at round 2 now that the judge
+  stops lending the coal lane's room to the ore (ore3.take 2.11, the game 2.16): round 4 lays a
+  fast belt.
+- Found, not fixed (oracle, C5): a metered fluid driver end reads above its meter over the three
+  windows counted (chain-rfchain acid_in 25.44 of 23.24/s, bay-rfbay f_acid_in 52.2 of 47.6): the
+  stand-in's storage tank buffers and its drawdown in the counted span is read as flow; listed as
+  judge faults at a driver, admission (consumers) unaffected.
+- Corpus after this pass (game 2.1.27; `fk corpus NAME` and the scratch driver orc15\drive.py):
+  chain-rfchain admitted at round 2 (frames 0.856 of 0.85, 101%, steady at 27 windows); bay-rfbay
+  admitted at round 2 (out_a/out_b 0.872/0.867, 100%, 27 windows); bay-redbay admitted at round 4
+  (short at 2 and 3 on the iron lane; express trunks at 4; out_a/out_b 7.994/7.989 of 8.322, 96%);
+  smelter-stack withdrawn (round 4 complete, box1.fill 6.839 of 7.272, 94%; why its fast trunk gives
+  less than the round-2 basic one did, 7.083, was not studied); mod-redmod and chain-pmchain not
+  complete as before, measured by `fk corpus` (least share 99%, steady). Offline (--no-oracle, a
+  copy): every other entry routes complete at its recorded round; 19 of 22 complete.
+- SPEC text added with oracle pass 15 (session's call, NOT seen by Rory): O4 (when a
+  measurement counts; not settling is said), C2 (no admission on an unsettled measurement).
+  The lane-pair sentence for F1/J1 is left as a proposal: one item's lane never carries another
+  item's ask, and the judge's capacity for an item on a pair is its own lane's.

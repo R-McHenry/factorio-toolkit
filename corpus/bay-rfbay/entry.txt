@@ -1,19 +1,17 @@
-# Status 2026-12-13 (corpus pass 14), force research all (the old corpus's force): not admitted,
-# held on two oracle faults. A default build now (the build script with the bay's box as a ring of
-# keep-off cells is gone: the router stays inside the stated box, I1). Routes complete offline at
-# round 2 (the acid and lubricant nets are laid now). `fk corpus` cannot measure it: the oracle fails
-# at its warm-up ("Fluid amount has to be positive", repro corpus14 scratch repro_fluid_amount).
-# Measured with a scratch workaround that clears that residue (no toolkit edit): out_a / out_b
-# judge 0.87/s each (the asks), Lua mode 0.872 / 0.867/s (8 of 8 battery makers, 2.828/s), routed
-# oracle 0.618 / 0.620/s (71%) under the standard measure (not steady: still filling), 0.870 /
-# 0.870/s (100%) after a 72000-tick warm-up. Judge faults at the ends under the standard measure
-# (C5): out_a, out_b 0.87 against 0.62/s, f_acid_in 47.567 against 33.933/s; the ore ends and
-# f_lube_in agree. It would meet part 12 on the long warm-up; admission waits until the toolkit
-# measures it as it stands. The prototype: complete at round 1, oracle 0.849/s at each end.
+# Status 2026-12-13 (oracle pass 15), force research all (the old corpus's force): ADMITTED at round 2.
+# `fk corpus bay-rfbay` measures it as the toolkit stands (the fluid residue fault and the
+# not-steady fault of corpus pass 14 are fixed in fk/oracle). out_a / out_b: judge 0.87/s each (the
+# asks), Lua mode 0.872 / 0.867/s (8 of 8 battery makers, 2.828/s), routed oracle 0.872 / 0.867/s
+# (shares 100%, 100%), steady after 27 windows of 3600 ticks (the ends agreeing and the items the
+# layout holds no longer growing). Ends judge/oracle: s0n, s0s 3.881/3.878, s1n, s1s 9.480/9.483,
+# f_lube_in 16.975/17.667, f_acid_in 47.567/52.222 (a C5 gap at a fluid driver: the three-window
+# mean of what left the stand-in's tank, which buffers; not a route fault).
 source design.fk
+layout layout.fkp
 research all
 round 2
 game 2.1.27
 digest 5982708b47508806
 own .out_a 0.8722
 own .out_b 0.8667
+reason 2026-12-13 | admitted at round 2 | measured by fk corpus as it stands once the oracle's fluid residue and not-steady faults were fixed (oracle pass 15): out_a/out_b 0.872/0.867 of their own 0.872/0.867/s

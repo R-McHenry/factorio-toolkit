@@ -73,7 +73,7 @@ from . import standin as S
 
 __all__ = ["adopt", "OracleError", "Measurement", "Connection", "Placement", "Oracle", "measure", "pool",
            "SURFACE", "FORCE", "CHUNK", "SUSHI_TRICKLE", "JAM_SHARE", "sushi_nets", "sushi_line",
-           "jam_of"]
+           "jam_of", "carry", "fluid_amount", "MAX_WINDOWS"]
 
 SURFACE, FORCE = S.SURFACE, S.FORCE
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -153,6 +153,9 @@ class Measurement(Result):
     #: ((net, port, role, item, arrived), ...); a driver's ``arrived`` says the belt took it
     arrived: tuple = ()
     jams: tuple = ()                # the sushi nets that jammed in the last window
+    #: ``measure``: True once the factory settled (O4); False when it never did within its
+    #: bound, so its figures are no steady state (finding ``not-steady``); None: not tested
+    steady: bool | None = None
 
 
 class Thing(NamedTuple):
@@ -236,6 +239,21 @@ class Placement:
 
 
 # -- helpers ---------------------------------------------------------------------------------------
+
+def carry(allow: float, used: float) -> float:
+    """A meter's or cap's allowance after a service that used ``used`` of ``allow``: at most one
+    unit carried to the next, and a float residue (a fluid's 1e-8 units) is nothing."""
+    # TEST: O2 carry(1.7, 1.7 - 4.86e-08) is 0, not a residue
+    x = min(allow - used, 1.0)
+    return 0.0 if abs(x) < 1e-6 else x
+
+
+def fluid_amount(allow: float) -> float:
+    """What a fluid meter or cap is told it may move at a service: its allowance, or 0 below
+    ``standin.FLUID_FLOOR`` (the game refuses an amount that is not positive; the residue stays
+    in the allowance and is moved once it grows)."""
+    return float(allow) if allow >= S.FLUID_FLOOR else 0.0
+
 
 def pool(fn, items, n=4):
     """Run ``fn(item)`` for every item, ``n`` at a time, each in its own thread; -> the results
@@ -1111,7 +1129,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                 if e.mode in ("meter", "cap"):
                     e.allow += e.figure * secs
                 ops.append(f"{{'f', {S.ref(cat, e.unit)}, {S.lua_q(e.item)}, {S.lua_q(e.mode)}, "
-                           f"{e.allow!r}, {e.pad!r}, {1 if reset else 0}}}")
+                           f"{fluid_amount(e.allow)!r}, {e.pad!r}, {1 if reset else 0}}}")
             elif e.mode == "top":
                 ops.append(f"{{'t', {S.ref(cat, e.unit)}, {S.lua_items(e.supply_items)}, -1}}")
             elif e.mode == "meter":
@@ -1182,7 +1200,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                     raise OracleError(f"{e.name}: its supply ran dry within a chunk "
                                       f"({self.chunk} ticks): shorten the chunk")
                 if e.mode == "meter":
-                    e.allow = min(e.allow - put, 1.0)
+                    e.allow = carry(e.allow, put)
                 post = dict(have)
                 for it, k in puts.items():
                     post[it] = post.get(it, 0) + k
@@ -1198,7 +1216,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                         e.acc[it] = e.acc.get(it, 0) + inn
                         e.seen.add(it)
                 if e.mode == "cap":
-                    e.allow = min(e.allow - sum(removed.values()), 1.0)
+                    e.allow = carry(e.allow, sum(removed.values()))
                 if e.kind == "fluid" and e.mode == "intermittent":
                     e.post = {e.item: float(g["room"])} if g.get("reset") else dict(have)
                 elif e.mode == "intermittent":
@@ -1364,40 +1382,102 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                 joined = joined or e.acc.get(it, 0) > 0
         return total, joined
 
+    def stock(self, placement=None) -> int:
+        """The items the placed layout holds on its belts, in its inserters' hands and in its
+        machines (``standin.LUA_STOCK``): a factory whose stock still grows is still filling, one
+        whose stock falls is draining (O4, ``measure``). The stand-ins are left out."""
+        # TEST: O4 the stock leaves out the stand-ins' chests, loaders and lane-feed belts
+        p = placement or (self.placements[-1] if self.placements else None)
+        if p is None:
+            raise Misuse("stock: nothing is placed")
+        skip = {boundary.tile_of(t) for c in p.connections.values() for t in c.tiles}
+        for c in p.connections.values():          # a machine the oracle tops up or empties
+            if c.kind == "machine" and c.mode in ("machine-in", "machine-out") and c.unit:
+                x, y = S.game_pos(self.catalog, c.unit.name, c.unit.cell, c.unit.d)
+                skip.add((math.floor(x), math.floor(y)))
+        skip = sorted(skip)
+        lua = (S.LUA_STOCK.replace("__AREA__", S.lua_area(p.box))
+               .replace("__SKIP__", "{" + ", ".join(f"{{{x}, {y}}}" for x, y in skip) + "}"))
+        return int(float(self._send(lua)))
+
     def reading(self, area):
         """The one read of a game (X1), on the oracle."""
         from ..game.read import read
         return read(self.game, area, catalog=self.catalog)
 
 
-def _agree(a, b, settle, ticks) -> bool:
-    """Every consumer's figure (the design's ends: what a measurement is for, C2) of
-    measurement ``a`` within ``settle`` of ``b``'s, or within two items a window (a count is
-    whole at each end of a window); every figure where there is no consumer."""
-    pairs = [(x, y) for x, y in zip(a.rows, b.rows) if x.role == CONSUMER] \
-        or list(zip(a.rows, b.rows))
+#: the most windows ``measure`` runs before it gives up and says "not steady" (O4): 120 windows
+#: of 3600 ticks are two hours of game time. Measured (2.1.27, this laptop, oracle pass 15): the
+#: oracle runs chain-rfchain, the corpus's deepest chain (about 300 entities and 4000 items held),
+#: at 2300 to 4000 ticks a second, so the bound costs at most about three minutes; the
+#: chunk-by-chunk servicing is about 15% of that, the game's own simulation the rest. chain-rfchain
+#: fills in about 90000 ticks (25 windows).
+MAX_WINDOWS = 120
+#: a factory's stock (``Oracle.stock``) is steady when the mean of its last STOCK_SPAN windows
+#: differs from the mean of the STOCK_SPAN before by no more than STOCK_SETTLE of the items that
+#: flowed in over a span, or STOCK_FLOOR items (a small factory steps by whole hands and stacks).
+#: Measured on chain-rfchain at research all: while it fills (its last battery maker still
+#: starving, the frames at 0.6 of 0.85/s for 16 windows whose figures agree) the stock grows by
+#: 13 to 15% of the inflow; once full it moves by at most 2.3%.
+STOCK_SPAN = 3
+STOCK_SETTLE = 0.04
+STOCK_FLOOR = 30
+
+
+def _agree(a, b, settle, ticks, ends=None) -> bool:
+    """Every consumer's figure of measurement ``a`` within ``settle`` of ``b``'s, or within two
+    items a window (a count is whole at each end of a window); every figure where there is no
+    consumer. ``ends``: the ports read, the design's ends (what a measurement is for, C2, C5);
+    a connection inside the design (a machine taking fluid by the batch) need never settle."""
+    pairs = [(x, y) for x, y in zip(a.rows, b.rows) if x.role == CONSUMER
+             and (ends is None or x.port in ends)] or list(zip(a.rows, b.rows))
     return all(abs((x.got or 0.0) - (y.got or 0.0))
                <= max(settle * max(x.got or 0.0, y.got or 0.0), 2 * 60.0 / ticks)
                for x, y in pairs)
 
 
-def _windows(o, design, table, ticks, settle, max_windows):
+def _stock_steady(stocks, inflow, ticks) -> bool:
+    """Whether the factory has stopped filling (or draining): ``stocks`` the items it held at
+    the end of each window, ``inflow`` the items a second that flowed in (or out) at its ends in
+    each. The mean of the last STOCK_SPAN against the mean of the STOCK_SPAN before."""
+    # TEST: O4 a stock growing by 15% of the inflow is not steady; one moving 2% is
+    n = STOCK_SPAN
+    if len(stocks) < 2 * n:
+        return False
+    last, before = stocks[-n:], stocks[-2 * n:-n]
+    moved = abs(sum(last) / n - sum(before) / n)
+    flowed = sum(inflow[-n:]) * ticks / 60.0
+    return moved <= max(STOCK_SETTLE * flowed, STOCK_FLOOR)
+
+
+def _windows(o, design, table, ticks, settle, max_windows, *, ends=None, stock=None,
+             flows=None):
     """Run windows of ``ticks`` and measure each until the factory is steady: the last window
-    agrees with the one before it and with the one two before (every figure within ``settle``,
-    or one item a window), so a slow ramp (buffers still filling down a belt) is not taken for
-    a steady state; or ``max_windows`` have run, which is reported as the finding
-    ``not-steady``. -> (the mean of the three that agree, or of the later half of the windows
-    when none did, or the one window when ``settle`` is None; how many ran)."""
+    agrees with the one before it and with the one two before (every end's figure within
+    ``settle``, or two items a window, ``_agree``), so a slow ramp (buffers still filling down a
+    belt) is not taken for a steady state; and, where ``stock`` reads the items the layout holds
+    (``Oracle.stock``), that stock has stopped growing or falling (``_stock_steady``, the items
+    flowing through the ports ``flows`` its scale), so a plateau while a far branch still fills
+    is not taken for one either. Or ``max_windows`` have run, which is reported as the finding
+    ``not-steady``, an error the corpus does not admit on. -> (the mean of the three that agree,
+    or of the later half of the windows when none did, or the one window when ``settle`` is
+    None; how many ran)."""
     # TEST: O4 a design whose buffers fill slowly is measured only once three windows agree
-    got = []
+    got, stocks, inflow = [], [], []
     steady = settle is None
     while True:
         o.advance(ticks)
-        got.append(o.measured(design, table))
+        m = o.measured(design, table)
+        got.append(m)
         if settle is None:
             break
-        if len(got) >= 3 and _agree(got[-1], got[-2], settle, ticks) \
-                and _agree(got[-1], got[-3], settle, ticks):
+        if stock is not None:
+            stocks.append(stock())
+            inflow.append(sum(abs(r.got or 0.0) for r in m.rows
+                              if flows is None or r.port in flows))
+        if len(got) >= 3 and _agree(got[-1], got[-2], settle, ticks, ends) \
+                and _agree(got[-1], got[-3], settle, ticks, ends) \
+                and (stock is None or _stock_steady(stocks, inflow, ticks)):
             steady = True
             break
         if len(got) >= max_windows:
@@ -1406,39 +1486,48 @@ def _windows(o, design, table, ticks, settle, max_windows):
     # oscillation is averaged over many of its swings rather than caught at one
     last = got[-3:] if steady else got[-max(3, len(got) // 2):]
     if len(last) == 1:
-        return last[0], len(got)
+        return dataclasses.replace(last[0], steady=None if settle is None else steady), len(got)
 
     def mean(vals):
         return None if any(v is None for v in vals) else sum(vals) / len(vals)
     rows = tuple(dataclasses.replace(rs[-1], alone=mean([r.alone for r in rs]),
                                      together=mean([r.together for r in rs]))
                  for rs in zip(*(m.rows for m in last)))
-    m = dataclasses.replace(last[-1], rows=rows, ticks=last[-1].ticks * len(last))
+    m = dataclasses.replace(last[-1], rows=rows, ticks=last[-1].ticks * len(last), steady=steady)
     if not steady:
+        grew = ""
+        if stocks and len(stocks) >= 2 * STOCK_SPAN:
+            d = sum(stocks[-STOCK_SPAN:]) / STOCK_SPAN - sum(stocks[-2 * STOCK_SPAN:
+                                                                   -STOCK_SPAN]) / STOCK_SPAN
+            grew = (f"; the items it holds {'grew' if d > 0 else 'fell'} by {abs(d):.0f} over "
+                    f"its last {STOCK_SPAN} windows")
         m = dataclasses.replace(m, findings=tuple(m.findings) + (Finding(
             "not-steady", design.name or "oracle",
             f"the measurement did not settle in {len(got)} windows of {ticks} ticks: the last "
-            f"three disagree by more than {settle:.0%}; the figures are the mean of the last "
-            f"{len(last)}",
-            warning=True),))
+            f"three disagree by more than {settle:.0%} or the factory was still filling{grew}; "
+            f"the figures are the mean of the last {len(last)} and are not a steady state "
+            "(no admission is made on them, C2)"),))
     return m, len(got)
 
 
 def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
-            factorio=None, settle: float | None = 0.02, max_windows: int = 20,
+            factorio=None, settle: float | None = 0.02, max_windows: int = MAX_WINDOWS,
             terrain=None, research=None) -> Measurement:
     """The standard test of a routed layout (O2): place it, supply every driver, sink every
     consumer, run, measure; then each intermittent connection alone, at its rate, the net's other
-    consumers not drawing. ``warmup`` ticks run first; counting starts only once windows agree
-    (``_windows``), so the warmup need not be set by hand. ``terrain`` is the ground (``place``);
-    ``research`` the force's (``Oracle``; None: the force the build stated, F2). The first line
-    names the force."""
+    consumers not drawing. ``warmup`` ticks run first; counting starts only once the design's
+    ends agree over three windows and the items the layout holds have stopped growing
+    (``_windows``), so the warmup need not be set by hand; a measurement that is still not
+    steady after ``max_windows`` says so (``Measurement.steady`` False, finding ``not-steady``).
+    ``terrain`` is the ground (``place``); ``research`` the force's (``Oracle``; None: the force
+    the build stated, F2). The first line names the force."""
     # TEST: O1 nothing of the oracle exists after the call
     # TEST: O2 drivers at their written rates or free; sinks capped at the ask; intermittent alone
     # TEST: O3 Oracle has no call that takes Lua text
     # TEST: O4 two runs of the same layout, test and ticks give equal measurements
     # TEST: O5 the rows are JudgeRows: asked against got for each connection
     research = stated_research(research)                # F2: the build's force
+    top = top_ports(design)
     with Oracle(factorio=factorio, research=research) as o:
         p = o.place(layout, design=design, table=table, terrain=terrain)
         force = o.force_line()
@@ -1458,8 +1547,16 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
             if o._lookup(p, r.port, r.role)[0].kind == "none":
                 continue
             (o.supply if r.role == DRIVER else o.sink)(design, table, r.port)
+        # the design's ends whose figures are counted items (not fluid): the scale of the stock
+        ends = {r.port for r in table.rows if r.role == CONSUMER and r.port in top} or None
+        flows = {r.port for r in table.rows if r.port in top and not r.intermittent
+                 and all(c.kind in ("chest", "end") for c in (p.by_port.get((r.port, r.role))
+                                                               or ()))}
+        reads = getattr(o, "stock", None)
         o.advance(warmup, warmup=True)
-        m, n_windows = _windows(o, design, table, ticks, settle, max_windows)
+        m, n_windows = _windows(o, design, table, ticks, settle, max_windows, ends=ends,
+                                stock=(lambda: reads(p)) if reads and p.by_port else None,
+                                flows=flows)
         alone = {}
         for r in table.rows:
             if not (r.intermittent and r.role == CONSUMER and r.figure):
@@ -1485,8 +1582,9 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
                                     joined=a.joined)
         rows.append(x)
     head = (force, f"oracle: {warmup} ticks of warmup, then {n_windows} windows of {ticks} ticks"
-            + ("" if any(f.code == "not-steady" for f in m.findings) else
-               ", the last three agreeing"), power)
+            + (", the last three agreeing" if m.steady else
+               ", NOT STEADY: the figures are no steady state" if m.steady is False else ""),
+            power)
     sushi = sushi_nets(design, table)
     if sushi:
         head += (sushi_line(sushi),)

@@ -609,14 +609,21 @@ def _top_rate(cat, eff):
 
 
 def _lane_need(design, g):
-    """What the fuller lane of a lane pair carries (F1), or None for a group that is no pair:
-    each driver's figure shared among its items, summed per lane of ``flat.lane_plan``."""
+    """What the fuller lane of a lane pair must be able to carry (F1), or None for a group that
+    is no pair: each driver's figure shared among its items, summed per lane of
+    ``flat.lane_plan``, and the largest of those shares once more. Each item keeps its lane, so
+    the item's lane, not the belt, is its room; and a hand dropping onto a lane others already
+    load needs room for twice its rate to drop it all (F1, the busy-lane rule
+    ``rates.onto_busy_lane``: with room equal to its rate it drops 0.84 of it, with twice its
+    rate 0.985), so the last drop's rate is room the lane must have spare."""
+    # TEST: F1 P2 three hands of 2.5/s onto one lane of a pair ask a lane of 10/s (fast belt)
     if design is None:
         return None
     lanes = _lane_group(design, g)[0]
     if lanes is None:
         return None
     load = {"L": 0.0, "R": 0.0}
+    top = {"L": 0.0, "R": 0.0}
     for c in g.conns:
         its = _flat(c.items)
         if c.role != DRIVER or not its or not c.figure or math.isnan(c.figure):
@@ -625,7 +632,8 @@ def _lane_need(design, g):
             for ln in ("L", "R"):
                 if i in lanes[ln]:
                     load[ln] += c.figure / len(its)
-    return max(load.values())
+                    top[ln] = max(top[ln], c.figure / len(its))
+    return max(load[ln] + (top[ln] if load[ln] > top[ln] else 0.0) for ln in ("L", "R"))
 
 
 def retier(layout, groups, options, cat, nets, design=None):

@@ -1,0 +1,1428 @@
+fkp 3 design
+area box 0,0,149,52
+inst c module origin 0,0 rot 0 box 0,0,149,51
+inst c/bat stack origin 122,30 rot 0
+inst c/bat/0 module origin 122,30 rot 0 box 0,0,10,3
+inst c/bat/0/bc module origin 123,31 rot 0 box -1,-1,1,1
+inst c/bat/0/bc/c literal origin 123,31 rot 0
+inst c/bat/0/c literal origin 122,30 rot 0
+inst c/bat/0/u module origin 128,31 rot 3 box -1,-1,1,1
+inst c/bat/0/u/m literal origin 128,31 rot 3
+inst c/bat/1 module origin 122,26 rot 0 box 0,0,10,3
+inst c/bat/1/bc module origin 123,27 rot 0 box -1,-1,1,1
+inst c/bat/1/bc/c literal origin 123,27 rot 0
+inst c/bat/1/c literal origin 122,26 rot 0
+inst c/bat/1/u module origin 128,27 rot 3 box -1,-1,1,1
+inst c/bat/1/u/m literal origin 128,27 rot 3
+inst c/bat/2 module origin 122,22 rot 0 box 0,0,10,3
+inst c/bat/2/bc module origin 123,23 rot 0 box -1,-1,1,1
+inst c/bat/2/bc/c literal origin 123,23 rot 0
+inst c/bat/2/c literal origin 122,22 rot 0
+inst c/bat/2/u module origin 128,23 rot 3 box -1,-1,1,1
+inst c/bat/2/u/m literal origin 128,23 rot 3
+inst c/bat/3 module origin 122,18 rot 0 box 0,0,10,3
+inst c/bat/3/bc module origin 123,19 rot 0 box -1,-1,1,1
+inst c/bat/3/bc/c literal origin 123,19 rot 0
+inst c/bat/3/c literal origin 122,18 rot 0
+inst c/bat/3/u module origin 128,19 rot 3 box -1,-1,1,1
+inst c/bat/3/u/m literal origin 128,19 rot 3
+inst c/cua stack origin 0,31 rot 0
+inst c/cua/0 module origin 0,31 rot 0 box 0,0,9,2
+inst c/cua/0/b module origin 1,32 rot 0 box -1,-1,1,1
+inst c/cua/0/b/c literal origin 1,32 rot 0
+inst c/cua/0/c literal origin 0,31 rot 0
+inst c/cua/0/f module origin 6,32 rot 0 box -1,-1,1,1
+inst c/cua/0/f/m literal origin 6,32 rot 0
+inst c/cua/1 module origin 0,28 rot 0 box 0,0,9,2
+inst c/cua/1/b module origin 1,29 rot 0 box -1,-1,1,1
+inst c/cua/1/b/c literal origin 1,29 rot 0
+inst c/cua/1/c literal origin 0,28 rot 0
+inst c/cua/1/f module origin 6,29 rot 0 box -1,-1,1,1
+inst c/cua/1/f/m literal origin 6,29 rot 0
+inst c/cua/2 module origin 0,25 rot 0 box 0,0,9,2
+inst c/cua/2/b module origin 1,26 rot 0 box -1,-1,1,1
+inst c/cua/2/b/c literal origin 1,26 rot 0
+inst c/cua/2/c literal origin 0,25 rot 0
+inst c/cua/2/f module origin 6,26 rot 0 box -1,-1,1,1
+inst c/cua/2/f/m literal origin 6,26 rot 0
+inst c/cub stack origin 40,31 rot 0
+inst c/cub/0 module origin 40,31 rot 0 box 0,0,9,2
+inst c/cub/0/b module origin 41,32 rot 0 box -1,-1,1,1
+inst c/cub/0/b/c literal origin 41,32 rot 0
+inst c/cub/0/c literal origin 40,31 rot 0
+inst c/cub/0/f module origin 46,32 rot 0 box -1,-1,1,1
+inst c/cub/0/f/m literal origin 46,32 rot 0
+inst c/ee stack origin 111,30 rot 0
+inst c/ee/0 module origin 111,30 rot 0 box 0,0,10,3
+inst c/ee/0/bc module origin 112,31 rot 0 box -1,-1,1,1
+inst c/ee/0/bc/c literal origin 112,31 rot 0
+inst c/ee/0/c literal origin 111,30 rot 0
+inst c/ee/0/u module origin 117,31 rot 3 box -1,-1,1,1
+inst c/ee/0/u/m literal origin 117,31 rot 3
+inst c/ee/1 module origin 111,26 rot 0 box 0,0,10,3
+inst c/ee/1/bc module origin 112,27 rot 0 box -1,-1,1,1
+inst c/ee/1/bc/c literal origin 112,27 rot 0
+inst c/ee/1/c literal origin 111,26 rot 0
+inst c/ee/1/u module origin 117,27 rot 3 box -1,-1,1,1
+inst c/ee/1/u/m literal origin 117,27 rot 3
+inst c/ee/2 module origin 111,22 rot 0 box 0,0,10,3
+inst c/ee/2/bc module origin 112,23 rot 0 box -1,-1,1,1
+inst c/ee/2/bc/c literal origin 112,23 rot 0
+inst c/ee/2/c literal origin 111,22 rot 0
+inst c/ee/2/u module origin 117,23 rot 3 box -1,-1,1,1
+inst c/ee/2/u/m literal origin 117,23 rot 3
+inst c/eng stack origin 100,23 rot 0
+inst c/eng/0 module origin 100,23 rot 0 box 0,0,10,10
+inst c/eng/0/b1 module origin 101,24 rot 0 box -1,-1,1,1
+inst c/eng/0/b1/c literal origin 101,24 rot 0
+inst c/eng/0/b2 module origin 101,27 rot 0 box -1,-1,1,1
+inst c/eng/0/b2/c literal origin 101,27 rot 0
+inst c/eng/0/b3 module origin 101,30 rot 0 box -1,-1,1,1
+inst c/eng/0/b3/c literal origin 101,30 rot 0
+inst c/eng/0/c literal origin 100,23 rot 0
+inst c/eng/0/eng module origin 106,28 rot 0 box -1,-1,1,1
+inst c/eng/0/eng/m literal origin 106,28 rot 0
+inst c/eng/0/gear module origin 106,24 rot 0 box -1,-1,1,1
+inst c/eng/0/gear/m literal origin 106,24 rot 0
+inst c/eng/0/pipe module origin 106,32 rot 0 box -1,-1,1,1
+inst c/eng/0/pipe/m literal origin 106,32 rot 0
+inst c/eng/1 module origin 100,12 rot 0 box 0,0,10,10
+inst c/eng/1/b1 module origin 101,13 rot 0 box -1,-1,1,1
+inst c/eng/1/b1/c literal origin 101,13 rot 0
+inst c/eng/1/b2 module origin 101,16 rot 0 box -1,-1,1,1
+inst c/eng/1/b2/c literal origin 101,16 rot 0
+inst c/eng/1/b3 module origin 101,19 rot 0 box -1,-1,1,1
+inst c/eng/1/b3/c literal origin 101,19 rot 0
+inst c/eng/1/c literal origin 100,12 rot 0
+inst c/eng/1/eng module origin 106,17 rot 0 box -1,-1,1,1
+inst c/eng/1/eng/m literal origin 106,17 rot 0
+inst c/eng/1/gear module origin 106,13 rot 0 box -1,-1,1,1
+inst c/eng/1/gear/m literal origin 106,13 rot 0
+inst c/eng/1/pipe module origin 106,21 rot 0 box -1,-1,1,1
+inst c/eng/1/pipe/m literal origin 106,21 rot 0
+inst c/fea stack origin 10,31 rot 0
+inst c/fea/0 module origin 10,31 rot 0 box 0,0,9,2
+inst c/fea/0/b module origin 11,32 rot 0 box -1,-1,1,1
+inst c/fea/0/b/c literal origin 11,32 rot 0
+inst c/fea/0/c literal origin 10,31 rot 0
+inst c/fea/0/f module origin 16,32 rot 0 box -1,-1,1,1
+inst c/fea/0/f/m literal origin 16,32 rot 0
+inst c/fea/1 module origin 10,28 rot 0 box 0,0,9,2
+inst c/fea/1/b module origin 11,29 rot 0 box -1,-1,1,1
+inst c/fea/1/b/c literal origin 11,29 rot 0
+inst c/fea/1/c literal origin 10,28 rot 0
+inst c/fea/1/f module origin 16,29 rot 0 box -1,-1,1,1
+inst c/fea/1/f/m literal origin 16,29 rot 0
+inst c/feb stack origin 50,31 rot 0
+inst c/feb/0 module origin 50,31 rot 0 box 0,0,9,2
+inst c/feb/0/b module origin 51,32 rot 0 box -1,-1,1,1
+inst c/feb/0/b/c literal origin 51,32 rot 0
+inst c/feb/0/c literal origin 50,31 rot 0
+inst c/feb/0/f module origin 56,32 rot 0 box -1,-1,1,1
+inst c/feb/0/f/m literal origin 56,32 rot 0
+inst c/fec stack origin 60,31 rot 0
+inst c/fec/0 module origin 60,31 rot 0 box 0,0,9,2
+inst c/fec/0/b module origin 61,32 rot 0 box -1,-1,1,1
+inst c/fec/0/b/c literal origin 61,32 rot 0
+inst c/fec/0/c literal origin 60,31 rot 0
+inst c/fec/0/f module origin 66,32 rot 0 box -1,-1,1,1
+inst c/fec/0/f/m literal origin 66,32 rot 0
+inst c/fed stack origin 70,31 rot 0
+inst c/fed/0 module origin 70,31 rot 0 box 0,0,9,2
+inst c/fed/0/b module origin 71,32 rot 0 box -1,-1,1,1
+inst c/fed/0/b/c literal origin 71,32 rot 0
+inst c/fed/0/c literal origin 70,31 rot 0
+inst c/fed/0/f module origin 76,32 rot 0 box -1,-1,1,1
+inst c/fed/0/f/m literal origin 76,32 rot 0
+inst c/fed/1 module origin 70,28 rot 0 box 0,0,9,2
+inst c/fed/1/b module origin 71,29 rot 0 box -1,-1,1,1
+inst c/fed/1/b/c literal origin 71,29 rot 0
+inst c/fed/1/c literal origin 70,28 rot 0
+inst c/fed/1/f module origin 76,29 rot 0 box -1,-1,1,1
+inst c/fed/1/f/m literal origin 76,29 rot 0
+inst c/fed/2 module origin 70,25 rot 0 box 0,0,9,2
+inst c/fed/2/b module origin 71,26 rot 0 box -1,-1,1,1
+inst c/fed/2/b/c literal origin 71,26 rot 0
+inst c/fed/2/c literal origin 70,25 rot 0
+inst c/fed/2/f module origin 76,26 rot 0 box -1,-1,1,1
+inst c/fed/2/f/m literal origin 76,26 rot 0
+inst c/fr stack origin 137,30 rot 0
+inst c/fr/0 module origin 137,30 rot 0 box 0,0,10,3
+inst c/fr/0/bc module origin 138,31 rot 0 box -1,-1,1,1
+inst c/fr/0/bc/c literal origin 138,31 rot 0
+inst c/fr/0/k literal origin 137,30 rot 0
+inst c/fr/0/u module origin 143,31 rot 3 box -1,-1,1,1
+inst c/fr/0/u/m literal origin 143,31 rot 3
+inst c/fr/1 module origin 137,26 rot 0 box 0,0,10,3
+inst c/fr/1/bc module origin 138,27 rot 0 box -1,-1,1,1
+inst c/fr/1/bc/c literal origin 138,27 rot 0
+inst c/fr/1/k literal origin 137,26 rot 0
+inst c/fr/1/u module origin 143,27 rot 3 box -1,-1,1,1
+inst c/fr/1/u/m literal origin 143,27 rot 3
+inst c/fr/2 module origin 137,22 rot 0 box 0,0,10,3
+inst c/fr/2/bc module origin 138,23 rot 0 box -1,-1,1,1
+inst c/fr/2/bc/c literal origin 138,23 rot 0
+inst c/fr/2/k literal origin 137,22 rot 0
+inst c/fr/2/u module origin 143,23 rot 3 box -1,-1,1,1
+inst c/fr/2/u/m literal origin 143,23 rot 3
+inst c/fr/3 module origin 137,18 rot 0 box 0,0,10,3
+inst c/fr/3/bc module origin 138,19 rot 0 box -1,-1,1,1
+inst c/fr/3/bc/c literal origin 138,19 rot 0
+inst c/fr/3/k literal origin 137,18 rot 0
+inst c/fr/3/u module origin 143,19 rot 3 box -1,-1,1,1
+inst c/fr/3/u/m literal origin 143,19 rot 3
+inst c/fr/4 module origin 137,14 rot 0 box 0,0,10,3
+inst c/fr/4/bc module origin 138,15 rot 0 box -1,-1,1,1
+inst c/fr/4/bc/c literal origin 138,15 rot 0
+inst c/fr/4/k literal origin 137,14 rot 0
+inst c/fr/4/u module origin 143,15 rot 3 box -1,-1,1,1
+inst c/fr/4/u/m literal origin 143,15 rot 3
+inst c/fr/5 module origin 137,10 rot 0 box 0,0,10,3
+inst c/fr/5/bc module origin 138,11 rot 0 box -1,-1,1,1
+inst c/fr/5/bc/c literal origin 138,11 rot 0
+inst c/fr/5/k literal origin 137,10 rot 0
+inst c/fr/5/u module origin 143,11 rot 3 box -1,-1,1,1
+inst c/fr/5/u/m literal origin 143,11 rot 3
+inst c/g1 stack origin 20,27 rot 0
+inst c/g1/0 module origin 20,27 rot 0 box 0,0,9,6
+inst c/g1/0/b1 module origin 21,28 rot 0 box -1,-1,1,1
+inst c/g1/0/b1/c literal origin 21,28 rot 0
+inst c/g1/0/b2 module origin 21,31 rot 0 box -1,-1,1,1
+inst c/g1/0/b2/c literal origin 21,31 rot 0
+inst c/g1/0/c literal origin 20,27 rot 0
+inst c/g1/0/n module origin 26,28 rot 0 box -1,-1,1,1
+inst c/g1/0/n/m literal origin 26,28 rot 0
+inst c/g1/0/s module origin 26,32 rot 0 box -1,-1,1,1
+inst c/g1/0/s/m literal origin 26,32 rot 0
+inst c/g2 stack origin 30,27 rot 0
+inst c/g2/0 module origin 30,27 rot 0 box 0,0,9,6
+inst c/g2/0/b1 module origin 31,28 rot 0 box -1,-1,1,1
+inst c/g2/0/b1/c literal origin 31,28 rot 0
+inst c/g2/0/b2 module origin 31,31 rot 0 box -1,-1,1,1
+inst c/g2/0/b2/c literal origin 31,31 rot 0
+inst c/g2/0/c literal origin 30,27 rot 0
+inst c/g2/0/n module origin 36,28 rot 0 box -1,-1,1,1
+inst c/g2/0/n/m literal origin 36,28 rot 0
+inst c/g2/0/s module origin 36,32 rot 0 box -1,-1,1,1
+inst c/g2/0/s/m literal origin 36,32 rot 0
+inst c/sa stack origin 80,31 rot 0
+inst c/sa/0 module origin 80,31 rot 0 box 0,0,9,2
+inst c/sa/0/b module origin 81,32 rot 0 box -1,-1,1,1
+inst c/sa/0/b/c literal origin 81,32 rot 0
+inst c/sa/0/c literal origin 80,31 rot 0
+inst c/sa/0/f module origin 86,32 rot 0 box -1,-1,1,1
+inst c/sa/0/f/m literal origin 86,32 rot 0
+inst c/sa/1 module origin 80,28 rot 0 box 0,0,9,2
+inst c/sa/1/b module origin 81,29 rot 0 box -1,-1,1,1
+inst c/sa/1/b/c literal origin 81,29 rot 0
+inst c/sa/1/c literal origin 80,28 rot 0
+inst c/sa/1/f module origin 86,29 rot 0 box -1,-1,1,1
+inst c/sa/1/f/m literal origin 86,29 rot 0
+inst c/sb stack origin 90,31 rot 0
+inst c/sb/0 module origin 90,31 rot 0 box 0,0,9,2
+inst c/sb/0/b module origin 91,32 rot 0 box -1,-1,1,1
+inst c/sb/0/b/c literal origin 91,32 rot 0
+inst c/sb/0/c literal origin 90,31 rot 0
+inst c/sb/0/f module origin 96,32 rot 0 box -1,-1,1,1
+inst c/sb/0/f/m literal origin 96,32 rot 0
+inst c/sb/1 module origin 90,28 rot 0 box 0,0,9,2
+inst c/sb/1/b module origin 91,29 rot 0 box -1,-1,1,1
+inst c/sb/1/b/c literal origin 91,29 rot 0
+inst c/sb/1/c literal origin 90,28 rot 0
+inst c/sb/1/f module origin 96,29 rot 0 box -1,-1,1,1
+inst c/sb/1/f/m literal origin 96,29 rot 0
+inst c/sb/2 module origin 90,25 rot 0 box 0,0,9,2
+inst c/sb/2/b module origin 91,26 rot 0 box -1,-1,1,1
+inst c/sb/2/b/c literal origin 91,26 rot 0
+inst c/sb/2/c literal origin 90,25 rot 0
+inst c/sb/2/f module origin 96,26 rot 0 box -1,-1,1,1
+inst c/sb/2/f/m literal origin 96,26 rot 0
+net acid_
+net c/acid
+net c/bat/0/f
+net c/bat/0/o
+net c/bat/0/x
+net c/bat/1/f
+net c/bat/1/o
+net c/bat/1/x
+net c/bat/2/f
+net c/bat/2/o
+net c/bat/2/x
+net c/bat/3/f
+net c/bat/3/o
+net c/bat/3/x
+net c/bat/mate0.0
+net c/bat/mate0.1
+net c/bat/mate0.2
+net c/bat/mate1.0
+net c/bat/mate1.1
+net c/bat/mate1.2
+net c/bat/mate2.0
+net c/bat/mate2.1
+net c/bat/mate2.2
+net c/bats
+net c/cu
+net c/cu1
+net c/cu2
+net c/cua/0/o
+net c/cua/0/p
+net c/cua/1/o
+net c/cua/1/p
+net c/cua/2/o
+net c/cua/2/p
+net c/cua/mate0.0
+net c/cua/mate0.1
+net c/cua/mate1.0
+net c/cua/mate1.1
+net c/cub/0/o
+net c/cub/0/p
+net c/ee/0/f
+net c/ee/0/o
+net c/ee/0/x
+net c/ee/1/f
+net c/ee/1/o
+net c/ee/1/x
+net c/ee/2/f
+net c/ee/2/o
+net c/ee/2/x
+net c/ee/mate0.0
+net c/ee/mate0.1
+net c/ee/mate1.0
+net c/ee/mate1.1
+net c/ee/mate2.0
+net c/ee/mate2.1
+net c/ees
+net c/eng/0/a
+net c/eng/0/k1
+net c/eng/0/k2
+net c/eng/0/o
+net c/eng/1/a
+net c/eng/1/k1
+net c/eng/1/k2
+net c/eng/1/o
+net c/eng/mate0.0
+net c/eng/mate1.0
+net c/engs
+net c/fe
+net c/fe1
+net c/fe2
+net c/fe3
+net c/fea/0/o
+net c/fea/0/p
+net c/fea/1/o
+net c/fea/1/p
+net c/fea/mate0.0
+net c/fea/mate1.0
+net c/feb/0/o
+net c/feb/0/p
+net c/fec/0/o
+net c/fec/0/p
+net c/fed/0/o
+net c/fed/0/p
+net c/fed/1/o
+net c/fed/1/p
+net c/fed/2/o
+net c/fed/2/p
+net c/fed/mate0.0
+net c/fed/mate0.1
+net c/fed/mate1.0
+net c/fed/mate1.1
+net c/fr/0/o
+net c/fr/0/x
+net c/fr/0/z
+net c/fr/1/o
+net c/fr/1/x
+net c/fr/1/z
+net c/fr/2/o
+net c/fr/2/x
+net c/fr/2/z
+net c/fr/3/o
+net c/fr/3/x
+net c/fr/3/z
+net c/fr/4/o
+net c/fr/4/x
+net c/fr/4/z
+net c/fr/5/o
+net c/fr/5/x
+net c/fr/5/z
+net c/fr/mate0.0
+net c/fr/mate0.1
+net c/fr/mate0.2
+net c/fr/mate0.3
+net c/fr/mate0.4
+net c/fr/mate1.0
+net c/fr/mate1.1
+net c/fr/mate1.2
+net c/fr/mate1.3
+net c/fr/mate1.4
+net c/fr/mate2.0
+net c/fr/mate2.1
+net c/fr/mate2.2
+net c/fr/mate2.3
+net c/fr/mate2.4
+net c/fs
+net c/g1/0/a
+net c/g1/0/k
+net c/g1/0/o
+net c/g2/0/a
+net c/g2/0/k
+net c/g2/0/o
+net c/gr1
+net c/gr2
+net c/lube
+net c/out
+net c/sa/0/o
+net c/sa/0/p
+net c/sa/1/o
+net c/sa/1/p
+net c/sa/mate0.0
+net c/sa/mate1.0
+net c/sb/0/o
+net c/sb/0/p
+net c/sb/1/o
+net c/sb/1/p
+net c/sb/2/o
+net c/sb/2/p
+net c/sb/mate0.0
+net c/sb/mate0.1
+net c/sb/mate1.0
+net c/sb/mate1.1
+net c/st1
+net c/st2
+net cu_
+net fe_
+net lube_
+net out_
+e c/bat/0/bc/c/b beacon 123,31 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/bat/0/c/1 pipe 125,33
+e c/bat/0/c/2 pipe 125,32
+e c/bat/0/c/3 pipe 125,31
+e c/bat/0/c/4 pipe 125,30
+e c/bat/0/c/5 pipe 126,30
+e c/bat/0/c/6 express-transport-belt 131,33
+e c/bat/0/c/7 express-transport-belt 131,32
+e c/bat/0/c/8 express-transport-belt 131,31
+e c/bat/0/c/9 express-transport-belt 131,30
+e c/bat/0/c/10 express-transport-belt 132,30 S
+e c/bat/0/c/11 express-transport-belt 132,31 S
+e c/bat/0/c/12 express-transport-belt 132,32 S
+e c/bat/0/c/13 express-transport-belt 132,33 S
+e c/bat/0/c/feed inserter 130,32 E
+e c/bat/0/c/out long-handed-inserter 130,30 W
+e c/bat/0/u/m/m chemical-plant 128,31 W recipe=battery items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e c/bat/1/bc/c/b beacon 123,27 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/bat/1/c/1 pipe 125,29
+e c/bat/1/c/2 pipe 125,28
+e c/bat/1/c/3 pipe 125,27
+e c/bat/1/c/4 pipe 125,26
+e c/bat/1/c/5 pipe 126,26
+e c/bat/1/c/6 express-transport-belt 131,29
+e c/bat/1/c/7 express-transport-belt 131,28
+e c/bat/1/c/8 express-transport-belt 131,27
+e c/bat/1/c/9 express-transport-belt 131,26
+e c/bat/1/c/10 express-transport-belt 132,26 S
+e c/bat/1/c/11 express-transport-belt 132,27 S
+e c/bat/1/c/12 express-transport-belt 132,28 S
+e c/bat/1/c/13 express-transport-belt 132,29 S
+e c/bat/1/c/feed inserter 130,28 E
+e c/bat/1/c/out long-handed-inserter 130,26 W
+e c/bat/1/u/m/m chemical-plant 128,27 W recipe=battery items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e c/bat/2/bc/c/b beacon 123,23 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/bat/2/c/1 pipe 125,25
+e c/bat/2/c/2 pipe 125,24
+e c/bat/2/c/3 pipe 125,23
+e c/bat/2/c/4 pipe 125,22
+e c/bat/2/c/5 pipe 126,22
+e c/bat/2/c/6 express-transport-belt 131,25
+e c/bat/2/c/7 express-transport-belt 131,24
+e c/bat/2/c/8 express-transport-belt 131,23
+e c/bat/2/c/9 express-transport-belt 131,22
+e c/bat/2/c/10 express-transport-belt 132,22 S
+e c/bat/2/c/11 express-transport-belt 132,23 S
+e c/bat/2/c/12 express-transport-belt 132,24 S
+e c/bat/2/c/13 express-transport-belt 132,25 S
+e c/bat/2/c/feed inserter 130,24 E
+e c/bat/2/c/out long-handed-inserter 130,22 W
+e c/bat/2/u/m/m chemical-plant 128,23 W recipe=battery items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e c/bat/3/bc/c/b beacon 123,19 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/bat/3/c/1 pipe 125,21
+e c/bat/3/c/2 pipe 125,20
+e c/bat/3/c/3 pipe 125,19
+e c/bat/3/c/4 pipe 125,18
+e c/bat/3/c/5 pipe 126,18
+e c/bat/3/c/6 express-transport-belt 131,21
+e c/bat/3/c/7 express-transport-belt 131,20
+e c/bat/3/c/8 express-transport-belt 131,19
+e c/bat/3/c/9 express-transport-belt 131,18
+e c/bat/3/c/10 express-transport-belt 132,18 S
+e c/bat/3/c/11 express-transport-belt 132,19 S
+e c/bat/3/c/12 express-transport-belt 132,20 S
+e c/bat/3/c/13 express-transport-belt 132,21 S
+e c/bat/3/c/feed inserter 130,20 E
+e c/bat/3/c/out long-handed-inserter 130,18 W
+e c/bat/3/u/m/m chemical-plant 128,19 W recipe=battery items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e c/cua/0/b/c/b beacon 1,32 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/cua/0/c/1 express-transport-belt 3,33
+e c/cua/0/c/2 express-transport-belt 3,32
+e c/cua/0/c/3 express-transport-belt 3,31
+e c/cua/0/c/4 express-transport-belt 9,31 S
+e c/cua/0/c/5 express-transport-belt 9,32 S
+e c/cua/0/c/6 express-transport-belt 9,33 S
+e c/cua/0/c/feed inserter 4,33 W
+e c/cua/0/c/take inserter 8,31 W
+e c/cua/0/f/m/m electric-furnace 6,32 recipe=copper-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/cua/1/b/c/b beacon 1,29 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/cua/1/c/1 express-transport-belt 3,30
+e c/cua/1/c/2 express-transport-belt 3,29
+e c/cua/1/c/3 express-transport-belt 3,28
+e c/cua/1/c/4 express-transport-belt 9,28 S
+e c/cua/1/c/5 express-transport-belt 9,29 S
+e c/cua/1/c/6 express-transport-belt 9,30 S
+e c/cua/1/c/feed inserter 4,30 W
+e c/cua/1/c/take inserter 8,28 W
+e c/cua/1/f/m/m electric-furnace 6,29 recipe=copper-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/cua/2/b/c/b beacon 1,26 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/cua/2/c/1 express-transport-belt 3,27
+e c/cua/2/c/2 express-transport-belt 3,26
+e c/cua/2/c/3 express-transport-belt 3,25
+e c/cua/2/c/4 express-transport-belt 9,25 S
+e c/cua/2/c/5 express-transport-belt 9,26 S
+e c/cua/2/c/6 express-transport-belt 9,27 S
+e c/cua/2/c/feed inserter 4,27 W
+e c/cua/2/c/take inserter 8,25 W
+e c/cua/2/f/m/m electric-furnace 6,26 recipe=copper-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/cub/0/b/c/b beacon 41,32 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/cub/0/c/1 express-transport-belt 43,33
+e c/cub/0/c/2 express-transport-belt 43,32
+e c/cub/0/c/3 express-transport-belt 43,31
+e c/cub/0/c/4 express-transport-belt 49,31 S
+e c/cub/0/c/5 express-transport-belt 49,32 S
+e c/cub/0/c/6 express-transport-belt 49,33 S
+e c/cub/0/c/feed inserter 44,33 W
+e c/cub/0/c/take inserter 48,31 W
+e c/cub/0/f/m/m electric-furnace 46,32 recipe=copper-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/ee/0/bc/c/b beacon 112,31 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/ee/0/c/1 pipe 114,33
+e c/ee/0/c/2 pipe 114,32
+e c/ee/0/c/3 pipe 114,31
+e c/ee/0/c/4 pipe 114,30
+e c/ee/0/c/5 pipe 115,31
+e c/ee/0/c/6 express-transport-belt 120,33
+e c/ee/0/c/7 express-transport-belt 120,32
+e c/ee/0/c/8 express-transport-belt 120,31
+e c/ee/0/c/9 express-transport-belt 120,30
+e c/ee/0/c/10 express-transport-belt 121,30 S
+e c/ee/0/c/11 express-transport-belt 121,31 S
+e c/ee/0/c/12 express-transport-belt 121,32 S
+e c/ee/0/c/13 express-transport-belt 121,33 S
+e c/ee/0/c/feed inserter 119,32 E
+e c/ee/0/c/out long-handed-inserter 119,30 W
+e c/ee/0/u/m/m assembling-machine-3 117,31 W recipe=electric-engine-unit items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/ee/1/bc/c/b beacon 112,27 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/ee/1/c/1 pipe 114,29
+e c/ee/1/c/2 pipe 114,28
+e c/ee/1/c/3 pipe 114,27
+e c/ee/1/c/4 pipe 114,26
+e c/ee/1/c/5 pipe 115,27
+e c/ee/1/c/6 express-transport-belt 120,29
+e c/ee/1/c/7 express-transport-belt 120,28
+e c/ee/1/c/8 express-transport-belt 120,27
+e c/ee/1/c/9 express-transport-belt 120,26
+e c/ee/1/c/10 express-transport-belt 121,26 S
+e c/ee/1/c/11 express-transport-belt 121,27 S
+e c/ee/1/c/12 express-transport-belt 121,28 S
+e c/ee/1/c/13 express-transport-belt 121,29 S
+e c/ee/1/c/feed inserter 119,28 E
+e c/ee/1/c/out long-handed-inserter 119,26 W
+e c/ee/1/u/m/m assembling-machine-3 117,27 W recipe=electric-engine-unit items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/ee/2/bc/c/b beacon 112,23 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/ee/2/c/1 pipe 114,25
+e c/ee/2/c/2 pipe 114,24
+e c/ee/2/c/3 pipe 114,23
+e c/ee/2/c/4 pipe 114,22
+e c/ee/2/c/5 pipe 115,23
+e c/ee/2/c/6 express-transport-belt 120,25
+e c/ee/2/c/7 express-transport-belt 120,24
+e c/ee/2/c/8 express-transport-belt 120,23
+e c/ee/2/c/9 express-transport-belt 120,22
+e c/ee/2/c/10 express-transport-belt 121,22 S
+e c/ee/2/c/11 express-transport-belt 121,23 S
+e c/ee/2/c/12 express-transport-belt 121,24 S
+e c/ee/2/c/13 express-transport-belt 121,25 S
+e c/ee/2/c/feed inserter 119,24 E
+e c/ee/2/c/out long-handed-inserter 119,22 W
+e c/ee/2/u/m/m assembling-machine-3 117,23 W recipe=electric-engine-unit items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/eng/0/b1/c/b beacon 101,24 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/eng/0/b2/c/b beacon 101,27 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/eng/0/b3/c/b beacon 101,30 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/eng/0/c/1 express-transport-belt 103,33
+e c/eng/0/c/2 express-transport-belt 103,32
+e c/eng/0/c/3 express-transport-belt 103,31
+e c/eng/0/c/4 express-transport-belt 103,30
+e c/eng/0/c/5 express-transport-belt 103,29
+e c/eng/0/c/6 express-transport-belt 103,28
+e c/eng/0/c/7 express-transport-belt 103,27
+e c/eng/0/c/8 express-transport-belt 103,26
+e c/eng/0/c/9 express-transport-belt 103,25
+e c/eng/0/c/10 express-transport-belt 103,24
+e c/eng/0/c/11 express-transport-belt 103,23
+e c/eng/0/c/12 express-transport-belt 110,23 S
+e c/eng/0/c/13 express-transport-belt 110,24 S
+e c/eng/0/c/14 express-transport-belt 110,25 S
+e c/eng/0/c/15 express-transport-belt 110,26 S
+e c/eng/0/c/16 express-transport-belt 110,27 S
+e c/eng/0/c/17 express-transport-belt 110,28 S
+e c/eng/0/c/18 express-transport-belt 110,29 S
+e c/eng/0/c/19 express-transport-belt 110,30 S
+e c/eng/0/c/20 express-transport-belt 110,31 S
+e c/eng/0/c/21 express-transport-belt 110,32 S
+e c/eng/0/c/22 express-transport-belt 110,33 S
+e c/eng/0/c/feed_e inserter 104,29 W
+e c/eng/0/c/feed_g inserter 104,25 W
+e c/eng/0/c/feed_p inserter 104,33 W
+e c/eng/0/c/hand_g inserter 105,26
+e c/eng/0/c/hand_p inserter 105,30 S
+e c/eng/0/c/out long-handed-inserter 108,27 W
+e c/eng/0/eng/m/m assembling-machine-3 106,28 recipe=engine-unit items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/eng/0/gear/m/m assembling-machine-3 106,24 recipe=iron-gear-wheel items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/eng/0/pipe/m/m assembling-machine-3 106,32 recipe=pipe items=[]
+e c/eng/1/b1/c/b beacon 101,13 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/eng/1/b2/c/b beacon 101,16 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/eng/1/b3/c/b beacon 101,19 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/eng/1/c/1 express-transport-belt 103,22
+e c/eng/1/c/2 express-transport-belt 103,21
+e c/eng/1/c/3 express-transport-belt 103,20
+e c/eng/1/c/4 express-transport-belt 103,19
+e c/eng/1/c/5 express-transport-belt 103,18
+e c/eng/1/c/6 express-transport-belt 103,17
+e c/eng/1/c/7 express-transport-belt 103,16
+e c/eng/1/c/8 express-transport-belt 103,15
+e c/eng/1/c/9 express-transport-belt 103,14
+e c/eng/1/c/10 express-transport-belt 103,13
+e c/eng/1/c/11 express-transport-belt 103,12
+e c/eng/1/c/12 express-transport-belt 110,12 S
+e c/eng/1/c/13 express-transport-belt 110,13 S
+e c/eng/1/c/14 express-transport-belt 110,14 S
+e c/eng/1/c/15 express-transport-belt 110,15 S
+e c/eng/1/c/16 express-transport-belt 110,16 S
+e c/eng/1/c/17 express-transport-belt 110,17 S
+e c/eng/1/c/18 express-transport-belt 110,18 S
+e c/eng/1/c/19 express-transport-belt 110,19 S
+e c/eng/1/c/20 express-transport-belt 110,20 S
+e c/eng/1/c/21 express-transport-belt 110,21 S
+e c/eng/1/c/22 express-transport-belt 110,22 S
+e c/eng/1/c/feed_e inserter 104,18 W
+e c/eng/1/c/feed_g inserter 104,14 W
+e c/eng/1/c/feed_p inserter 104,22 W
+e c/eng/1/c/hand_g inserter 105,15
+e c/eng/1/c/hand_p inserter 105,19 S
+e c/eng/1/c/out long-handed-inserter 108,16 W
+e c/eng/1/eng/m/m assembling-machine-3 106,17 recipe=engine-unit items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/eng/1/gear/m/m assembling-machine-3 106,13 recipe=iron-gear-wheel items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/eng/1/pipe/m/m assembling-machine-3 106,21 recipe=pipe items=[]
+e c/fea/0/b/c/b beacon 11,32 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/fea/0/c/1 express-transport-belt 13,33
+e c/fea/0/c/2 express-transport-belt 13,32
+e c/fea/0/c/3 express-transport-belt 13,31
+e c/fea/0/c/4 express-transport-belt 19,31 S
+e c/fea/0/c/5 express-transport-belt 19,32 S
+e c/fea/0/c/6 express-transport-belt 19,33 S
+e c/fea/0/c/feed inserter 14,33 W
+e c/fea/0/c/take inserter 18,31 W
+e c/fea/0/f/m/m electric-furnace 16,32 recipe=iron-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/fea/1/b/c/b beacon 11,29 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/fea/1/c/1 express-transport-belt 13,30
+e c/fea/1/c/2 express-transport-belt 13,29
+e c/fea/1/c/3 express-transport-belt 13,28
+e c/fea/1/c/4 express-transport-belt 19,28 S
+e c/fea/1/c/5 express-transport-belt 19,29 S
+e c/fea/1/c/6 express-transport-belt 19,30 S
+e c/fea/1/c/feed inserter 14,30 W
+e c/fea/1/c/take inserter 18,28 W
+e c/fea/1/f/m/m electric-furnace 16,29 recipe=iron-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/feb/0/b/c/b beacon 51,32 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/feb/0/c/1 express-transport-belt 53,33
+e c/feb/0/c/2 express-transport-belt 53,32
+e c/feb/0/c/3 express-transport-belt 53,31
+e c/feb/0/c/4 express-transport-belt 59,31 S
+e c/feb/0/c/5 express-transport-belt 59,32 S
+e c/feb/0/c/6 express-transport-belt 59,33 S
+e c/feb/0/c/feed inserter 54,33 W
+e c/feb/0/c/take inserter 58,31 W
+e c/feb/0/f/m/m electric-furnace 56,32 recipe=iron-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/fec/0/b/c/b beacon 61,32 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/fec/0/c/1 express-transport-belt 63,33
+e c/fec/0/c/2 express-transport-belt 63,32
+e c/fec/0/c/3 express-transport-belt 63,31
+e c/fec/0/c/4 express-transport-belt 69,31 S
+e c/fec/0/c/5 express-transport-belt 69,32 S
+e c/fec/0/c/6 express-transport-belt 69,33 S
+e c/fec/0/c/feed inserter 64,33 W
+e c/fec/0/c/take inserter 68,31 W
+e c/fec/0/f/m/m electric-furnace 66,32 recipe=iron-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/fed/0/b/c/b beacon 71,32 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/fed/0/c/1 express-transport-belt 73,33
+e c/fed/0/c/2 express-transport-belt 73,32
+e c/fed/0/c/3 express-transport-belt 73,31
+e c/fed/0/c/4 express-transport-belt 79,31 S
+e c/fed/0/c/5 express-transport-belt 79,32 S
+e c/fed/0/c/6 express-transport-belt 79,33 S
+e c/fed/0/c/feed inserter 74,33 W
+e c/fed/0/c/take inserter 78,31 W
+e c/fed/0/f/m/m electric-furnace 76,32 recipe=iron-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/fed/1/b/c/b beacon 71,29 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/fed/1/c/1 express-transport-belt 73,30
+e c/fed/1/c/2 express-transport-belt 73,29
+e c/fed/1/c/3 express-transport-belt 73,28
+e c/fed/1/c/4 express-transport-belt 79,28 S
+e c/fed/1/c/5 express-transport-belt 79,29 S
+e c/fed/1/c/6 express-transport-belt 79,30 S
+e c/fed/1/c/feed inserter 74,30 W
+e c/fed/1/c/take inserter 78,28 W
+e c/fed/1/f/m/m electric-furnace 76,29 recipe=iron-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/fed/2/b/c/b beacon 71,26 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/fed/2/c/1 express-transport-belt 73,27
+e c/fed/2/c/2 express-transport-belt 73,26
+e c/fed/2/c/3 express-transport-belt 73,25
+e c/fed/2/c/4 express-transport-belt 79,25 S
+e c/fed/2/c/5 express-transport-belt 79,26 S
+e c/fed/2/c/6 express-transport-belt 79,27 S
+e c/fed/2/c/feed inserter 74,27 W
+e c/fed/2/c/take inserter 78,25 W
+e c/fed/2/f/m/m electric-furnace 76,26 recipe=iron-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/fr/0/bc/c/b beacon 138,31 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/fr/0/k/1 express-transport-belt 140,33
+e c/fr/0/k/2 express-transport-belt 140,32
+e c/fr/0/k/3 express-transport-belt 140,31
+e c/fr/0/k/4 express-transport-belt 140,30
+e c/fr/0/k/5 express-transport-belt 146,33
+e c/fr/0/k/6 express-transport-belt 146,32
+e c/fr/0/k/7 express-transport-belt 146,31
+e c/fr/0/k/8 express-transport-belt 146,30
+e c/fr/0/k/9 express-transport-belt 147,30 S
+e c/fr/0/k/10 express-transport-belt 147,31 S
+e c/fr/0/k/11 express-transport-belt 147,32 S
+e c/fr/0/k/12 express-transport-belt 147,33 S
+e c/fr/0/k/feed inserter 141,32 W
+e c/fr/0/k/feed2 inserter 145,32 E
+e c/fr/0/k/out long-handed-inserter 145,30 W
+e c/fr/0/u/m/m assembling-machine-3 143,31 W recipe=flying-robot-frame items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/fr/1/bc/c/b beacon 138,27 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/fr/1/k/1 express-transport-belt 140,29
+e c/fr/1/k/2 express-transport-belt 140,28
+e c/fr/1/k/3 express-transport-belt 140,27
+e c/fr/1/k/4 express-transport-belt 140,26
+e c/fr/1/k/5 express-transport-belt 146,29
+e c/fr/1/k/6 express-transport-belt 146,28
+e c/fr/1/k/7 express-transport-belt 146,27
+e c/fr/1/k/8 express-transport-belt 146,26
+e c/fr/1/k/9 express-transport-belt 147,26 S
+e c/fr/1/k/10 express-transport-belt 147,27 S
+e c/fr/1/k/11 express-transport-belt 147,28 S
+e c/fr/1/k/12 express-transport-belt 147,29 S
+e c/fr/1/k/feed inserter 141,28 W
+e c/fr/1/k/feed2 inserter 145,28 E
+e c/fr/1/k/out long-handed-inserter 145,26 W
+e c/fr/1/u/m/m assembling-machine-3 143,27 W recipe=flying-robot-frame items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/fr/2/bc/c/b beacon 138,23 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/fr/2/k/1 express-transport-belt 140,25
+e c/fr/2/k/2 express-transport-belt 140,24
+e c/fr/2/k/3 express-transport-belt 140,23
+e c/fr/2/k/4 express-transport-belt 140,22
+e c/fr/2/k/5 express-transport-belt 146,25
+e c/fr/2/k/6 express-transport-belt 146,24
+e c/fr/2/k/7 express-transport-belt 146,23
+e c/fr/2/k/8 express-transport-belt 146,22
+e c/fr/2/k/9 express-transport-belt 147,22 S
+e c/fr/2/k/10 express-transport-belt 147,23 S
+e c/fr/2/k/11 express-transport-belt 147,24 S
+e c/fr/2/k/12 express-transport-belt 147,25 S
+e c/fr/2/k/feed inserter 141,24 W
+e c/fr/2/k/feed2 inserter 145,24 E
+e c/fr/2/k/out long-handed-inserter 145,22 W
+e c/fr/2/u/m/m assembling-machine-3 143,23 W recipe=flying-robot-frame items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/fr/3/bc/c/b beacon 138,19 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/fr/3/k/1 express-transport-belt 140,21
+e c/fr/3/k/2 express-transport-belt 140,20
+e c/fr/3/k/3 express-transport-belt 140,19
+e c/fr/3/k/4 express-transport-belt 140,18
+e c/fr/3/k/5 express-transport-belt 146,21
+e c/fr/3/k/6 express-transport-belt 146,20
+e c/fr/3/k/7 express-transport-belt 146,19
+e c/fr/3/k/8 express-transport-belt 146,18
+e c/fr/3/k/9 express-transport-belt 147,18 S
+e c/fr/3/k/10 express-transport-belt 147,19 S
+e c/fr/3/k/11 express-transport-belt 147,20 S
+e c/fr/3/k/12 express-transport-belt 147,21 S
+e c/fr/3/k/feed inserter 141,20 W
+e c/fr/3/k/feed2 inserter 145,20 E
+e c/fr/3/k/out long-handed-inserter 145,18 W
+e c/fr/3/u/m/m assembling-machine-3 143,19 W recipe=flying-robot-frame items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/fr/4/bc/c/b beacon 138,15 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/fr/4/k/1 express-transport-belt 140,17
+e c/fr/4/k/2 express-transport-belt 140,16
+e c/fr/4/k/3 express-transport-belt 140,15
+e c/fr/4/k/4 express-transport-belt 140,14
+e c/fr/4/k/5 express-transport-belt 146,17
+e c/fr/4/k/6 express-transport-belt 146,16
+e c/fr/4/k/7 express-transport-belt 146,15
+e c/fr/4/k/8 express-transport-belt 146,14
+e c/fr/4/k/9 express-transport-belt 147,14 S
+e c/fr/4/k/10 express-transport-belt 147,15 S
+e c/fr/4/k/11 express-transport-belt 147,16 S
+e c/fr/4/k/12 express-transport-belt 147,17 S
+e c/fr/4/k/feed inserter 141,16 W
+e c/fr/4/k/feed2 inserter 145,16 E
+e c/fr/4/k/out long-handed-inserter 145,14 W
+e c/fr/4/u/m/m assembling-machine-3 143,15 W recipe=flying-robot-frame items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/fr/5/bc/c/b beacon 138,11 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/fr/5/k/1 express-transport-belt 140,13
+e c/fr/5/k/2 express-transport-belt 140,12
+e c/fr/5/k/3 express-transport-belt 140,11
+e c/fr/5/k/4 express-transport-belt 140,10
+e c/fr/5/k/5 express-transport-belt 146,13
+e c/fr/5/k/6 express-transport-belt 146,12
+e c/fr/5/k/7 express-transport-belt 146,11
+e c/fr/5/k/8 express-transport-belt 146,10
+e c/fr/5/k/9 express-transport-belt 147,10 S
+e c/fr/5/k/10 express-transport-belt 147,11 S
+e c/fr/5/k/11 express-transport-belt 147,12 S
+e c/fr/5/k/12 express-transport-belt 147,13 S
+e c/fr/5/k/feed inserter 141,12 W
+e c/fr/5/k/feed2 inserter 145,12 E
+e c/fr/5/k/out long-handed-inserter 145,10 W
+e c/fr/5/u/m/m assembling-machine-3 143,11 W recipe=flying-robot-frame items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/g1/0/b1/c/b beacon 21,28 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/g1/0/b2/c/b beacon 21,31 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/g1/0/c/1 express-transport-belt 23,33
+e c/g1/0/c/2 express-transport-belt 23,32
+e c/g1/0/c/3 express-transport-belt 23,31
+e c/g1/0/c/4 express-transport-belt 23,30
+e c/g1/0/c/5 express-transport-belt 23,29
+e c/g1/0/c/6 express-transport-belt 23,28
+e c/g1/0/c/7 express-transport-belt 23,27
+e c/g1/0/c/8 express-transport-belt 29,27 S
+e c/g1/0/c/9 express-transport-belt 29,28 S
+e c/g1/0/c/10 express-transport-belt 29,29 S
+e c/g1/0/c/11 express-transport-belt 29,30 S
+e c/g1/0/c/12 express-transport-belt 29,31 S
+e c/g1/0/c/13 express-transport-belt 29,32 S
+e c/g1/0/c/14 express-transport-belt 29,33 S
+e c/g1/0/c/feed_n bulk-inserter 24,29 W
+e c/g1/0/c/feed_s bulk-inserter 24,33 W
+e c/g1/0/c/hand bulk-inserter 25,30
+e c/g1/0/c/out bulk-inserter 28,31 W
+e c/g1/0/n/m/m assembling-machine-3 26,28 recipe=copper-cable items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/g1/0/s/m/m assembling-machine-3 26,32 recipe=electronic-circuit items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/g2/0/b1/c/b beacon 31,28 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/g2/0/b2/c/b beacon 31,31 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/g2/0/c/1 express-transport-belt 33,33
+e c/g2/0/c/2 express-transport-belt 33,32
+e c/g2/0/c/3 express-transport-belt 33,31
+e c/g2/0/c/4 express-transport-belt 33,30
+e c/g2/0/c/5 express-transport-belt 33,29
+e c/g2/0/c/6 express-transport-belt 33,28
+e c/g2/0/c/7 express-transport-belt 33,27
+e c/g2/0/c/8 express-transport-belt 39,27 S
+e c/g2/0/c/9 express-transport-belt 39,28 S
+e c/g2/0/c/10 express-transport-belt 39,29 S
+e c/g2/0/c/11 express-transport-belt 39,30 S
+e c/g2/0/c/12 express-transport-belt 39,31 S
+e c/g2/0/c/13 express-transport-belt 39,32 S
+e c/g2/0/c/14 express-transport-belt 39,33 S
+e c/g2/0/c/feed_n bulk-inserter 34,29 W
+e c/g2/0/c/feed_s bulk-inserter 34,33 W
+e c/g2/0/c/hand bulk-inserter 35,30
+e c/g2/0/c/out bulk-inserter 38,31 W
+e c/g2/0/n/m/m assembling-machine-3 36,28 recipe=copper-cable items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/g2/0/s/m/m assembling-machine-3 36,32 recipe=electronic-circuit items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e c/sa/0/b/c/b beacon 81,32 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/sa/0/c/1 express-transport-belt 83,33
+e c/sa/0/c/2 express-transport-belt 83,32
+e c/sa/0/c/3 express-transport-belt 83,31
+e c/sa/0/c/4 express-transport-belt 89,31 S
+e c/sa/0/c/5 express-transport-belt 89,32 S
+e c/sa/0/c/6 express-transport-belt 89,33 S
+e c/sa/0/c/feed inserter 84,33 W
+e c/sa/0/c/take inserter 88,31 W
+e c/sa/0/f/m/m electric-furnace 86,32 recipe=steel-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/sa/1/b/c/b beacon 81,29 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/sa/1/c/1 express-transport-belt 83,30
+e c/sa/1/c/2 express-transport-belt 83,29
+e c/sa/1/c/3 express-transport-belt 83,28
+e c/sa/1/c/4 express-transport-belt 89,28 S
+e c/sa/1/c/5 express-transport-belt 89,29 S
+e c/sa/1/c/6 express-transport-belt 89,30 S
+e c/sa/1/c/feed inserter 84,30 W
+e c/sa/1/c/take inserter 88,28 W
+e c/sa/1/f/m/m electric-furnace 86,29 recipe=steel-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/sb/0/b/c/b beacon 91,32 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/sb/0/c/1 express-transport-belt 93,33
+e c/sb/0/c/2 express-transport-belt 93,32
+e c/sb/0/c/3 express-transport-belt 93,31
+e c/sb/0/c/4 express-transport-belt 99,31 S
+e c/sb/0/c/5 express-transport-belt 99,32 S
+e c/sb/0/c/6 express-transport-belt 99,33 S
+e c/sb/0/c/feed inserter 94,33 W
+e c/sb/0/c/take inserter 98,31 W
+e c/sb/0/f/m/m electric-furnace 96,32 recipe=steel-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/sb/1/b/c/b beacon 91,29 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/sb/1/c/1 express-transport-belt 93,30
+e c/sb/1/c/2 express-transport-belt 93,29
+e c/sb/1/c/3 express-transport-belt 93,28
+e c/sb/1/c/4 express-transport-belt 99,28 S
+e c/sb/1/c/5 express-transport-belt 99,29 S
+e c/sb/1/c/6 express-transport-belt 99,30 S
+e c/sb/1/c/feed inserter 94,30 W
+e c/sb/1/c/take inserter 98,28 W
+e c/sb/1/f/m/m electric-furnace 96,29 recipe=steel-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e c/sb/2/b/c/b beacon 91,26 items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":1,"stack":0},{"inventory":1,"stack":1}]}}]'
+e c/sb/2/c/1 express-transport-belt 93,27
+e c/sb/2/c/2 express-transport-belt 93,26
+e c/sb/2/c/3 express-transport-belt 93,25
+e c/sb/2/c/4 express-transport-belt 99,25 S
+e c/sb/2/c/5 express-transport-belt 99,26 S
+e c/sb/2/c/6 express-transport-belt 99,27 S
+e c/sb/2/c/feed inserter 94,27 W
+e c/sb/2/c/take inserter 98,25 W
+e c/sb/2/f/m/m electric-furnace 96,26 recipe=steel-plate items='[{"id":{"name":"productivity-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e ~acid_/g0 pipe-to-ground 125,35 net=acid_
+e ~acid_/g1 pipe-to-ground 125,45 S net=acid_
+e ~acid_/g2 pipe-to-ground 125,46 net=acid_
+e ~acid_/g3 pipe-to-ground 125,51 S net=acid_
+e ~acid_/p0 pipe 125,34 S net=acid_
+e ~acid_/p1 pipe 125,52 S net=acid_
+e ~c/cu1|c/fe1/b0 transport-belt 20,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b1 transport-belt 21,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b2 transport-belt 23,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b3 transport-belt 24,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b4 transport-belt 25,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b5 transport-belt 26,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b6 transport-belt 27,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b7 transport-belt 28,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b8 transport-belt 29,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b9 transport-belt 30,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b10 transport-belt 31,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b11 transport-belt 32,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b12 transport-belt 33,35 net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b13 transport-belt 33,34 net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/b14 transport-belt 23,34 net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/lb0 transport-belt 9,34 S net=c/cu1
+e ~c/cu1|c/fe1/lb1 transport-belt 9,35 E net=c/cu1
+e ~c/cu1|c/fe1/lb2 transport-belt 10,35 E net=c/cu1
+e ~c/cu1|c/fe1/lb3 transport-belt 11,35 E net=c/cu1
+e ~c/cu1|c/fe1/lb4 transport-belt 12,35 E net=c/cu1
+e ~c/cu1|c/fe1/lb5 transport-belt 13,35 E net=c/cu1
+e ~c/cu1|c/fe1/lb6 transport-belt 14,35 E net=c/cu1
+e ~c/cu1|c/fe1/lb7 transport-belt 15,35 E net=c/cu1
+e ~c/cu1|c/fe1/lb8 transport-belt 16,35 E net=c/cu1
+e ~c/cu1|c/fe1/lb9 transport-belt 17,35 E net=c/cu1
+e ~c/cu1|c/fe1/lb10 transport-belt 18,35 E net=c/cu1
+e ~c/cu1|c/fe1/lb11 transport-belt 19,35 E net=c/cu1
+e ~c/cu1|c/fe1/rb0 transport-belt 20,37 net=c/fe1
+e ~c/cu1|c/fe1/rb1 transport-belt 20,36 net=c/fe1
+e ~c/cu1|c/fe1/rb2 transport-belt 19,37 E net=c/fe1
+e ~c/cu1|c/fe1/ru0 underground-belt 19,34 S net=c/fe1 ug=in
+e ~c/cu1|c/fe1/ru1 underground-belt 19,36 S net=c/fe1 ug=out
+e ~c/cu1|c/fe1/s0 splitter 22,35 E net=c/cu1|c/fe1
+e ~c/cu1|c/fe1/z0 transport-belt 8,35 E net=c/cu1
+e ~c/cu1|c/fe1/z1 transport-belt 20,38 net=c/fe1
+e ~c/ee/0/o|c/bats/b0 transport-belt 135,35 E net=c/ee/0/o|c/bats
+e ~c/ee/0/o|c/bats/b1 transport-belt 136,35 E net=c/ee/0/o|c/bats
+e ~c/ee/0/o|c/bats/b2 transport-belt 137,35 E net=c/ee/0/o|c/bats
+e ~c/ee/0/o|c/bats/b3 transport-belt 138,35 E net=c/ee/0/o|c/bats
+e ~c/ee/0/o|c/bats/b4 transport-belt 139,35 E net=c/ee/0/o|c/bats
+e ~c/ee/0/o|c/bats/b5 transport-belt 140,35 net=c/ee/0/o|c/bats
+e ~c/ee/0/o|c/bats/b6 transport-belt 140,34 net=c/ee/0/o|c/bats
+e ~c/ee/0/o|c/bats/lb0 transport-belt 121,34 E net=c/ee/0/o
+e ~c/ee/0/o|c/bats/lb1 transport-belt 122,34 E net=c/ee/0/o
+e ~c/ee/0/o|c/bats/lb2 transport-belt 135,34 S net=c/ee/0/o
+e ~c/ee/0/o|c/bats/lu0 underground-belt 123,34 E net=c/ee/0/o ug=in
+e ~c/ee/0/o|c/bats/lu1 underground-belt 128,34 E net=c/ee/0/o ug=out
+e ~c/ee/0/o|c/bats/lu2 underground-belt 129,34 E net=c/ee/0/o ug=in
+e ~c/ee/0/o|c/bats/lu3 underground-belt 134,34 E net=c/ee/0/o ug=out
+e ~c/ee/0/o|c/bats/rb0 transport-belt 133,34 S net=c/bats
+e ~c/ee/0/o|c/bats/rb1 transport-belt 133,35 E net=c/bats
+e ~c/ee/0/o|c/bats/rb2 transport-belt 134,35 E net=c/bats
+e ~c/ee/0/o|c/bats/rb3 transport-belt 132,34 E net=c/bats
+e ~c/ee/0/o|c/bats/z0 transport-belt 133,33 S net=c/bats
+e ~c/engs|c/g1/0/o/b0 transport-belt 110,39 E net=c/engs|c/g1/0/o
+e ~c/engs|c/g1/0/o/b1 transport-belt 111,39 E net=c/engs|c/g1/0/o
+e ~c/engs|c/g1/0/o/b2 transport-belt 112,39 E net=c/engs|c/g1/0/o
+e ~c/engs|c/g1/0/o/b3 transport-belt 113,39 E net=c/engs|c/g1/0/o
+e ~c/engs|c/g1/0/o/b4 transport-belt 114,39 E net=c/engs|c/g1/0/o
+e ~c/engs|c/g1/0/o/b5 transport-belt 115,39 E net=c/engs|c/g1/0/o
+e ~c/engs|c/g1/0/o/b6 transport-belt 116,39 E net=c/engs|c/g1/0/o
+e ~c/engs|c/g1/0/o/b7 transport-belt 117,39 E net=c/engs|c/g1/0/o
+e ~c/engs|c/g1/0/o/b8 transport-belt 118,39 E net=c/engs|c/g1/0/o
+e ~c/engs|c/g1/0/o/b9 transport-belt 119,39 E net=c/engs|c/g1/0/o
+e ~c/engs|c/g1/0/o/b10 transport-belt 120,39 net=c/engs|c/g1/0/o
+e ~c/engs|c/g1/0/o/lu0 underground-belt 110,34 S net=c/engs ug=in
+e ~c/engs|c/g1/0/o/lu1 underground-belt 110,38 S net=c/engs ug=out
+e ~c/engs|c/g1/0/o/rb0 transport-belt 48,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb1 transport-belt 49,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb2 transport-belt 50,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb3 transport-belt 51,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb4 transport-belt 52,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb5 transport-belt 53,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb6 transport-belt 54,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb7 transport-belt 55,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb8 transport-belt 56,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb9 transport-belt 57,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb10 transport-belt 64,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb11 transport-belt 65,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb12 transport-belt 66,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb13 transport-belt 67,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb14 transport-belt 68,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb15 transport-belt 69,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb16 transport-belt 70,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb17 transport-belt 71,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb18 transport-belt 72,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb19 transport-belt 73,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb20 transport-belt 74,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb21 transport-belt 75,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb22 transport-belt 76,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb23 transport-belt 77,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb24 transport-belt 78,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb25 transport-belt 79,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb26 transport-belt 80,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb27 transport-belt 81,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb28 transport-belt 82,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb29 transport-belt 83,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb30 transport-belt 84,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb31 transport-belt 85,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb32 transport-belt 86,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb33 transport-belt 87,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb34 transport-belt 88,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb35 transport-belt 89,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb36 transport-belt 90,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb37 transport-belt 91,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb38 transport-belt 92,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb39 transport-belt 93,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb40 transport-belt 94,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb41 transport-belt 95,36 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb42 transport-belt 96,36 S net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb43 transport-belt 96,37 S net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb44 transport-belt 96,38 S net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb45 transport-belt 96,39 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb46 transport-belt 97,39 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb47 transport-belt 98,39 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb48 transport-belt 99,39 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb49 transport-belt 100,39 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb50 transport-belt 101,39 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb51 transport-belt 108,39 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb52 transport-belt 109,39 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb53 transport-belt 29,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb54 transport-belt 30,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb55 transport-belt 31,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb56 transport-belt 32,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb57 transport-belt 33,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb58 transport-belt 34,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb59 transport-belt 35,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb60 transport-belt 36,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb61 transport-belt 37,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb62 transport-belt 38,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb63 transport-belt 39,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb64 transport-belt 40,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb65 transport-belt 41,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb66 transport-belt 42,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb67 transport-belt 43,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb68 transport-belt 44,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb69 transport-belt 45,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb70 transport-belt 46,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb71 transport-belt 47,37 E net=c/g1/0/o
+e ~c/engs|c/g1/0/o/rb72 transport-belt 48,37 net=c/g1/0/o
+e ~c/engs|c/g1/0/o/ru0 underground-belt 58,36 E net=c/g1/0/o ug=in
+e ~c/engs|c/g1/0/o/ru1 underground-belt 63,36 E net=c/g1/0/o ug=out
+e ~c/engs|c/g1/0/o/ru2 underground-belt 102,39 E net=c/g1/0/o ug=in
+e ~c/engs|c/g1/0/o/ru3 underground-belt 107,39 E net=c/g1/0/o ug=out
+e ~c/engs|c/g1/0/o/ru4 underground-belt 29,34 S net=c/g1/0/o ug=in
+e ~c/engs|c/g1/0/o/ru5 underground-belt 29,36 S net=c/g1/0/o ug=out
+e ~c/engs|c/g1/0/o/u0 underground-belt 120,38 net=c/engs|c/g1/0/o ug=in
+e ~c/engs|c/g1/0/o/u1 underground-belt 120,34 net=c/engs|c/g1/0/o ug=out
+e ~c/engs|c/g1/0/o/z0 transport-belt 47,36 E net=c/g1/0/o
+e ~c/fe2|c/cu2/b0 transport-belt 59,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b1 transport-belt 60,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b2 transport-belt 61,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b3 transport-belt 62,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b4 transport-belt 63,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b5 transport-belt 64,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b6 transport-belt 65,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b7 transport-belt 66,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b8 transport-belt 67,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b9 transport-belt 68,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b10 transport-belt 69,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b11 transport-belt 70,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b12 transport-belt 71,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b13 transport-belt 72,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b14 transport-belt 73,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b15 transport-belt 74,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b16 transport-belt 75,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b17 transport-belt 76,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b18 transport-belt 77,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b19 transport-belt 84,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b20 transport-belt 85,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b21 transport-belt 86,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b22 transport-belt 87,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b23 transport-belt 88,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b24 transport-belt 89,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b25 transport-belt 90,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b26 transport-belt 91,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b27 transport-belt 98,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b28 transport-belt 99,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b29 transport-belt 100,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b30 transport-belt 101,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b31 transport-belt 102,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b32 transport-belt 103,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b33 transport-belt 104,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b34 transport-belt 105,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b35 transport-belt 106,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b36 transport-belt 107,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b37 transport-belt 108,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b38 transport-belt 109,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b39 transport-belt 110,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b40 transport-belt 111,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b41 transport-belt 112,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b42 transport-belt 113,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b43 transport-belt 114,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b44 transport-belt 115,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b45 transport-belt 116,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b46 transport-belt 117,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b47 transport-belt 118,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b48 transport-belt 119,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b49 transport-belt 120,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b50 transport-belt 121,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b51 transport-belt 122,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b52 transport-belt 123,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b53 transport-belt 124,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b54 transport-belt 125,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b55 transport-belt 126,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b56 transport-belt 127,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b57 transport-belt 128,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b58 transport-belt 129,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b59 transport-belt 130,37 E net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b60 transport-belt 131,37 net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b61 transport-belt 131,36 net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b62 transport-belt 131,35 net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/b63 transport-belt 131,34 net=c/fe2|c/cu2
+e ~c/fe2|c/cu2/lu0 underground-belt 59,34 S net=c/fe2 ug=in
+e ~c/fe2|c/cu2/lu1 underground-belt 59,36 S net=c/fe2 ug=out
+e ~c/fe2|c/cu2/rb0 transport-belt 52,37 E net=c/cu2
+e ~c/fe2|c/cu2/rb1 transport-belt 53,37 E net=c/cu2
+e ~c/fe2|c/cu2/rb2 transport-belt 54,37 E net=c/cu2
+e ~c/fe2|c/cu2/rb3 transport-belt 55,37 E net=c/cu2
+e ~c/fe2|c/cu2/rb4 transport-belt 56,37 E net=c/cu2
+e ~c/fe2|c/cu2/rb5 transport-belt 57,37 E net=c/cu2
+e ~c/fe2|c/cu2/rb6 transport-belt 58,37 E net=c/cu2
+e ~c/fe2|c/cu2/rb7 transport-belt 49,38 E net=c/cu2
+e ~c/fe2|c/cu2/rb8 transport-belt 50,38 E net=c/cu2
+e ~c/fe2|c/cu2/rb9 transport-belt 51,38 E net=c/cu2
+e ~c/fe2|c/cu2/rb10 transport-belt 52,38 net=c/cu2
+e ~c/fe2|c/cu2/ru0 underground-belt 49,34 S net=c/cu2 ug=in
+e ~c/fe2|c/cu2/ru1 underground-belt 49,37 S net=c/cu2 ug=out
+e ~c/fe2|c/cu2/u0 underground-belt 78,37 E net=c/fe2|c/cu2 ug=in
+e ~c/fe2|c/cu2/u1 underground-belt 83,37 E net=c/fe2|c/cu2 ug=out
+e ~c/fe2|c/cu2/u2 underground-belt 92,37 E net=c/fe2|c/cu2 ug=in
+e ~c/fe2|c/cu2/u3 underground-belt 97,37 E net=c/fe2|c/cu2 ug=out
+e ~c/fe2|c/cu2/z0 transport-belt 51,37 E net=c/cu2
+e ~c/fe3|c/sa/0/p/b0 transport-belt 92,40 E net=c/fe3|c/sa/0/p
+e ~c/fe3|c/sa/0/p/b1 transport-belt 93,40 E net=c/fe3|c/sa/0/p
+e ~c/fe3|c/sa/0/p/b2 transport-belt 94,40 E net=c/fe3|c/sa/0/p
+e ~c/fe3|c/sa/0/p/b3 transport-belt 95,40 E net=c/fe3|c/sa/0/p
+e ~c/fe3|c/sa/0/p/b4 transport-belt 96,40 E net=c/fe3|c/sa/0/p
+e ~c/fe3|c/sa/0/p/b5 transport-belt 97,40 E net=c/fe3|c/sa/0/p
+e ~c/fe3|c/sa/0/p/b6 transport-belt 98,40 E net=c/fe3|c/sa/0/p
+e ~c/fe3|c/sa/0/p/b7 transport-belt 99,40 E net=c/fe3|c/sa/0/p
+e ~c/fe3|c/sa/0/p/b8 transport-belt 100,40 E net=c/fe3|c/sa/0/p
+e ~c/fe3|c/sa/0/p/b9 transport-belt 101,40 E net=c/fe3|c/sa/0/p
+e ~c/fe3|c/sa/0/p/b10 transport-belt 102,40 E net=c/fe3|c/sa/0/p
+e ~c/fe3|c/sa/0/p/b11 transport-belt 103,40 net=c/fe3|c/sa/0/p
+e ~c/fe3|c/sa/0/p/lb0 transport-belt 69,39 E net=c/fe3
+e ~c/fe3|c/sa/0/p/lb1 transport-belt 70,39 E net=c/fe3
+e ~c/fe3|c/sa/0/p/lb2 transport-belt 71,39 E net=c/fe3
+e ~c/fe3|c/sa/0/p/lb3 transport-belt 78,39 E net=c/fe3
+e ~c/fe3|c/sa/0/p/lb4 transport-belt 79,39 E net=c/fe3
+e ~c/fe3|c/sa/0/p/lb5 transport-belt 92,39 S net=c/fe3
+e ~c/fe3|c/sa/0/p/lu0 underground-belt 69,34 S net=c/fe3 ug=in
+e ~c/fe3|c/sa/0/p/lu1 underground-belt 69,38 S net=c/fe3 ug=out
+e ~c/fe3|c/sa/0/p/lu2 underground-belt 72,39 E net=c/fe3 ug=in
+e ~c/fe3|c/sa/0/p/lu3 underground-belt 77,39 E net=c/fe3 ug=out
+e ~c/fe3|c/sa/0/p/lu4 underground-belt 80,39 E net=c/fe3 ug=in
+e ~c/fe3|c/sa/0/p/lu5 underground-belt 85,39 E net=c/fe3 ug=out
+e ~c/fe3|c/sa/0/p/lu6 underground-belt 86,39 E net=c/fe3 ug=in
+e ~c/fe3|c/sa/0/p/lu7 underground-belt 91,39 E net=c/fe3 ug=out
+e ~c/fe3|c/sa/0/p/rb0 transport-belt 90,40 S net=c/sa/0/p
+e ~c/fe3|c/sa/0/p/rb1 transport-belt 90,41 E net=c/sa/0/p
+e ~c/fe3|c/sa/0/p/rb2 transport-belt 91,41 net=c/sa/0/p
+e ~c/fe3|c/sa/0/p/rb3 transport-belt 91,40 E net=c/sa/0/p
+e ~c/fe3|c/sa/0/p/rb4 transport-belt 89,40 E net=c/sa/0/p
+e ~c/fe3|c/sa/0/p/ru0 underground-belt 89,34 S net=c/sa/0/p ug=in
+e ~c/fe3|c/sa/0/p/ru1 underground-belt 89,39 S net=c/sa/0/p ug=out
+e ~c/fe3|c/sa/0/p/u0 underground-belt 103,39 net=c/fe3|c/sa/0/p ug=in
+e ~c/fe3|c/sa/0/p/u1 underground-belt 103,34 net=c/fe3|c/sa/0/p ug=out
+e ~c/fe3|c/sa/0/p/z0 transport-belt 90,39 S net=c/sa/0/p
+e ~c/fs/b0 transport-belt 79,34 E net=c/fs
+e ~c/fs/b1 transport-belt 80,34 E net=c/fs
+e ~c/fs/b2 transport-belt 81,34 E net=c/fs
+e ~c/fs/b3 transport-belt 83,34 net=c/fs
+e ~c/fs/b4 transport-belt 83,35 E net=c/fs
+e ~c/fs/b5 transport-belt 84,35 net=c/fs
+e ~c/fs/b6 transport-belt 84,34 E net=c/fs
+e ~c/fs/b7 transport-belt 85,34 E net=c/fs
+e ~c/fs/b8 transport-belt 86,34 E net=c/fs
+e ~c/fs/b9 transport-belt 93,34 net=c/fs
+e ~c/fs/s0 splitter 82,35 E net=c/fs
+e ~c/fs/u0 underground-belt 87,34 E net=c/fs ug=in
+e ~c/fs/u1 underground-belt 92,34 E net=c/fs ug=out
+e ~c/sb/0/p|c/gr2/b0 transport-belt 98,35 S net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b1 transport-belt 98,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b2 transport-belt 99,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b3 transport-belt 100,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b4 transport-belt 101,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b5 transport-belt 102,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b6 transport-belt 103,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b7 transport-belt 104,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b8 transport-belt 105,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b9 transport-belt 106,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b10 transport-belt 107,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b11 transport-belt 108,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b12 transport-belt 109,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b13 transport-belt 110,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b14 transport-belt 111,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b15 transport-belt 112,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b16 transport-belt 113,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b17 transport-belt 114,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b18 transport-belt 115,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b19 transport-belt 116,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b20 transport-belt 117,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b21 transport-belt 118,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b22 transport-belt 119,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b23 transport-belt 120,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b24 transport-belt 121,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b25 transport-belt 122,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b26 transport-belt 123,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b27 transport-belt 124,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b28 transport-belt 125,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b29 transport-belt 126,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b30 transport-belt 127,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b31 transport-belt 128,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b32 transport-belt 129,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b33 transport-belt 136,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b34 transport-belt 137,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b35 transport-belt 138,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b36 transport-belt 139,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b37 transport-belt 140,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b38 transport-belt 141,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b39 transport-belt 142,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b40 transport-belt 143,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b41 transport-belt 144,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b42 transport-belt 145,36 E net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b43 transport-belt 146,36 net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b44 transport-belt 146,35 net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/b45 transport-belt 146,34 net=c/sb/0/p|c/gr2
+e ~c/sb/0/p|c/gr2/lb0 transport-belt 99,34 S net=c/sb/0/p
+e ~c/sb/0/p|c/gr2/lb1 transport-belt 99,35 W net=c/sb/0/p
+e ~c/sb/0/p|c/gr2/rb0 transport-belt 39,34 S net=c/gr2
+e ~c/sb/0/p|c/gr2/rb1 transport-belt 39,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb2 transport-belt 40,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb3 transport-belt 41,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb4 transport-belt 42,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb5 transport-belt 43,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb6 transport-belt 44,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb7 transport-belt 45,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb8 transport-belt 46,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb9 transport-belt 47,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb10 transport-belt 48,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb11 transport-belt 49,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb12 transport-belt 50,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb13 transport-belt 51,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb14 transport-belt 52,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb15 transport-belt 53,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb16 transport-belt 54,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb17 transport-belt 55,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb18 transport-belt 56,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb19 transport-belt 57,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb20 transport-belt 58,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb21 transport-belt 59,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb22 transport-belt 60,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb23 transport-belt 61,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb24 transport-belt 62,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb25 transport-belt 63,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb26 transport-belt 64,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb27 transport-belt 65,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb28 transport-belt 66,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb29 transport-belt 67,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb30 transport-belt 68,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb31 transport-belt 69,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb32 transport-belt 70,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb33 transport-belt 71,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb34 transport-belt 72,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb35 transport-belt 73,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb36 transport-belt 74,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb37 transport-belt 75,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb38 transport-belt 76,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb39 transport-belt 77,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb40 transport-belt 78,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb41 transport-belt 79,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb42 transport-belt 80,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb43 transport-belt 87,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb44 transport-belt 88,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb45 transport-belt 89,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb46 transport-belt 90,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb47 transport-belt 91,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb48 transport-belt 92,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb49 transport-belt 93,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb50 transport-belt 94,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb51 transport-belt 95,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb52 transport-belt 96,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/rb53 transport-belt 97,35 E net=c/gr2
+e ~c/sb/0/p|c/gr2/ru0 underground-belt 81,35 E net=c/gr2 ug=in
+e ~c/sb/0/p|c/gr2/ru1 underground-belt 86,35 E net=c/gr2 ug=out
+e ~c/sb/0/p|c/gr2/u0 underground-belt 130,36 E net=c/sb/0/p|c/gr2 ug=in
+e ~c/sb/0/p|c/gr2/u1 underground-belt 135,36 E net=c/sb/0/p|c/gr2 ug=out
+e ~cu_/b0 transport-belt 3,52 net=cu_
+e ~cu_/b1 transport-belt 3,51 net=cu_
+e ~cu_/b2 transport-belt 3,50 net=cu_
+e ~cu_/b3 transport-belt 3,49 net=cu_
+e ~cu_/b4 transport-belt 3,48 net=cu_
+e ~cu_/b5 transport-belt 3,47 net=cu_
+e ~cu_/b6 transport-belt 3,46 net=cu_
+e ~cu_/b7 transport-belt 3,45 net=cu_
+e ~cu_/b8 transport-belt 3,44 net=cu_
+e ~cu_/b9 transport-belt 3,43 net=cu_
+e ~cu_/b10 transport-belt 3,42 net=cu_
+e ~cu_/b11 transport-belt 3,41 net=cu_
+e ~cu_/b12 transport-belt 3,40 net=cu_
+e ~cu_/b13 transport-belt 3,39 net=cu_
+e ~cu_/b14 transport-belt 3,38 net=cu_
+e ~cu_/b15 transport-belt 3,37 net=cu_
+e ~cu_/b16 transport-belt 3,36 net=cu_
+e ~cu_/b17 transport-belt 3,34 net=cu_
+e ~cu_/b18 transport-belt 4,34 E net=cu_
+e ~cu_/b19 transport-belt 43,34 net=cu_
+e ~cu_/s0 splitter 4,35 net=cu_
+e ~cu_/u0 underground-belt 5,34 E net=cu_ ug=in
+e ~cu_/u1 underground-belt 10,34 E net=cu_ ug=out
+e ~cu_/u2 underground-belt 11,34 E net=cu_ ug=in
+e ~cu_/u3 underground-belt 16,34 E net=cu_ ug=out
+e ~cu_/u4 underground-belt 17,34 E net=cu_ ug=in
+e ~cu_/u5 underground-belt 20,34 E net=cu_ ug=out
+e ~cu_/u6 underground-belt 21,34 E net=cu_ ug=in
+e ~cu_/u7 underground-belt 26,34 E net=cu_ ug=out
+e ~cu_/u8 underground-belt 27,34 E net=cu_ ug=in
+e ~cu_/u9 underground-belt 31,34 E net=cu_ ug=out
+e ~cu_/u10 underground-belt 32,34 E net=cu_ ug=in
+e ~cu_/u11 underground-belt 37,34 E net=cu_ ug=out
+e ~cu_/u12 underground-belt 38,34 E net=cu_ ug=in
+e ~cu_/u13 underground-belt 42,34 E net=cu_ ug=out
+e ~fe_/b0 transport-belt 13,52 net=fe_
+e ~fe_/b1 transport-belt 13,51 net=fe_
+e ~fe_/b2 transport-belt 13,50 net=fe_
+e ~fe_/b3 transport-belt 13,49 net=fe_
+e ~fe_/b4 transport-belt 13,48 net=fe_
+e ~fe_/b5 transport-belt 13,47 net=fe_
+e ~fe_/b6 transport-belt 13,46 net=fe_
+e ~fe_/b7 transport-belt 13,45 net=fe_
+e ~fe_/b8 transport-belt 13,44 net=fe_
+e ~fe_/b9 transport-belt 13,43 net=fe_
+e ~fe_/b10 transport-belt 13,42 net=fe_
+e ~fe_/b11 transport-belt 13,41 net=fe_
+e ~fe_/b12 transport-belt 14,39 E net=fe_
+e ~fe_/b13 transport-belt 15,39 E net=fe_
+e ~fe_/b14 transport-belt 16,39 E net=fe_
+e ~fe_/b15 transport-belt 17,39 E net=fe_
+e ~fe_/b16 transport-belt 18,39 E net=fe_
+e ~fe_/b17 transport-belt 19,39 E net=fe_
+e ~fe_/b18 transport-belt 20,39 E net=fe_
+e ~fe_/b19 transport-belt 21,39 E net=fe_
+e ~fe_/b20 transport-belt 22,39 E net=fe_
+e ~fe_/b21 transport-belt 23,39 E net=fe_
+e ~fe_/b22 transport-belt 24,39 E net=fe_
+e ~fe_/b23 transport-belt 25,39 E net=fe_
+e ~fe_/b24 transport-belt 26,39 E net=fe_
+e ~fe_/b25 transport-belt 27,39 E net=fe_
+e ~fe_/b26 transport-belt 28,39 E net=fe_
+e ~fe_/b27 transport-belt 29,39 E net=fe_
+e ~fe_/b28 transport-belt 30,39 E net=fe_
+e ~fe_/b29 transport-belt 31,39 E net=fe_
+e ~fe_/b30 transport-belt 32,39 E net=fe_
+e ~fe_/b31 transport-belt 33,39 E net=fe_
+e ~fe_/b32 transport-belt 34,39 E net=fe_
+e ~fe_/b33 transport-belt 35,39 E net=fe_
+e ~fe_/b34 transport-belt 36,39 E net=fe_
+e ~fe_/b35 transport-belt 37,39 E net=fe_
+e ~fe_/b36 transport-belt 38,39 E net=fe_
+e ~fe_/b37 transport-belt 39,39 E net=fe_
+e ~fe_/b38 transport-belt 40,39 E net=fe_
+e ~fe_/b39 transport-belt 41,39 E net=fe_
+e ~fe_/b40 transport-belt 42,39 E net=fe_
+e ~fe_/b41 transport-belt 43,39 E net=fe_
+e ~fe_/b42 transport-belt 44,39 E net=fe_
+e ~fe_/b43 transport-belt 45,39 E net=fe_
+e ~fe_/b44 transport-belt 46,39 E net=fe_
+e ~fe_/b45 transport-belt 47,39 E net=fe_
+e ~fe_/b46 transport-belt 48,39 E net=fe_
+e ~fe_/b47 transport-belt 49,39 E net=fe_
+e ~fe_/b48 transport-belt 50,39 E net=fe_
+e ~fe_/b49 transport-belt 51,39 E net=fe_
+e ~fe_/b50 transport-belt 53,39 net=fe_
+e ~fe_/b51 transport-belt 53,40 E net=fe_
+e ~fe_/b52 transport-belt 54,40 E net=fe_
+e ~fe_/b53 transport-belt 55,40 E net=fe_
+e ~fe_/b54 transport-belt 56,40 E net=fe_
+e ~fe_/b55 transport-belt 57,40 E net=fe_
+e ~fe_/b56 transport-belt 58,40 E net=fe_
+e ~fe_/b57 transport-belt 59,40 E net=fe_
+e ~fe_/b58 transport-belt 60,40 E net=fe_
+e ~fe_/b59 transport-belt 61,40 E net=fe_
+e ~fe_/b60 transport-belt 63,40 net=fe_
+e ~fe_/b61 transport-belt 63,41 E net=fe_
+e ~fe_/b62 transport-belt 64,41 E net=fe_
+e ~fe_/b63 transport-belt 65,41 E net=fe_
+e ~fe_/b64 transport-belt 66,41 E net=fe_
+e ~fe_/b65 transport-belt 67,41 E net=fe_
+e ~fe_/b66 transport-belt 68,41 E net=fe_
+e ~fe_/b67 transport-belt 69,41 E net=fe_
+e ~fe_/b68 transport-belt 70,41 E net=fe_
+e ~fe_/b69 transport-belt 71,41 E net=fe_
+e ~fe_/b70 transport-belt 72,41 E net=fe_
+e ~fe_/b71 transport-belt 73,41 net=fe_
+e ~fe_/b72 transport-belt 73,40 net=fe_
+e ~fe_/s0 splitter 14,40 net=fe_
+e ~fe_/s1 splitter 52,40 E net=fe_
+e ~fe_/s2 splitter 62,41 E net=fe_
+e ~fe_/u0 underground-belt 13,39 net=fe_ ug=in
+e ~fe_/u1 underground-belt 13,34 net=fe_ ug=out
+e ~fe_/u2 underground-belt 53,38 net=fe_ ug=in
+e ~fe_/u3 underground-belt 53,34 net=fe_ ug=out
+e ~fe_/u4 underground-belt 63,39 net=fe_ ug=in
+e ~fe_/u5 underground-belt 63,34 net=fe_ ug=out
+e ~fe_/u6 underground-belt 73,39 net=fe_ ug=in
+e ~fe_/u7 underground-belt 73,34 net=fe_ ug=out
+e ~lube_/g0 pipe-to-ground 114,35 net=lube_
+e ~lube_/g1 pipe-to-ground 114,45 S net=lube_
+e ~lube_/g2 pipe-to-ground 114,46 net=lube_
+e ~lube_/g3 pipe-to-ground 114,51 S net=lube_
+e ~lube_/p0 pipe 114,34 S net=lube_
+e ~lube_/p1 pipe 114,52 S net=lube_
+e ~out_/b0 transport-belt 147,34 S net=out_
+e ~out_/b1 transport-belt 147,35 S net=out_
+e ~out_/b2 transport-belt 147,36 S net=out_
+e ~out_/b3 transport-belt 147,37 S net=out_
+e ~out_/b4 transport-belt 147,38 S net=out_
+e ~out_/b5 transport-belt 147,39 S net=out_
+e ~out_/b6 transport-belt 147,40 S net=out_
+e ~out_/b7 transport-belt 147,41 S net=out_
+e ~out_/b8 transport-belt 147,42 S net=out_
+e ~out_/b9 transport-belt 147,43 S net=out_
+e ~out_/b10 transport-belt 147,44 S net=out_
+e ~out_/b11 transport-belt 147,45 S net=out_
+e ~out_/b12 transport-belt 147,46 S net=out_
+e ~out_/b13 transport-belt 147,47 S net=out_
+e ~out_/b14 transport-belt 147,48 S net=out_
+e ~out_/b15 transport-belt 147,49 S net=out_
+e ~out_/b16 transport-belt 147,50 S net=out_
+e ~out_/b17 transport-belt 147,51 S net=out_
+e ~out_/b18 transport-belt 147,52 E net=out_
+e ~out_/b19 transport-belt 148,52 E net=out_
+e ~out_/b20 transport-belt 149,52 S net=out_

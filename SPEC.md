@@ -394,7 +394,9 @@ Rails are not covered.
   at declared connections, advance time, and measure through toolkit calls. It may not run its
   own Lua. A reading that is missing is added to the toolkit as a call.
 - **O4.** Oracle time is counted in game ticks. The same layout, test, tick count and game
-  version give the same result.
+  version give the same result. A measurement counts once the design's ends agree over three
+  windows and the items the layout holds have stopped growing or falling. One that does not
+  settle within a stated bound of game time says so in its result.
 - **O5.** An oracle measurement has the same shape as the judge's table: asked against got,
   for each connection.
 - **O6.** In Lua mode the design's entities stand in the oracle with no route between them. A
@@ -430,7 +432,7 @@ Rails are not covered.
   consumer measures within the oracle tolerance of the design's own figure in Lua mode, and
   every intermittent connection carries its rate. An entry is the design and its layout. Reach
   modes, including balance, are checked by the judge's connection test and are not measured
-  in the oracle.
+  in the oracle. No admission is made on a measurement that did not settle.
 - **C3.** The supported game is Factorio 2.1. The corpus is measured again when that version
   changes. An entry states the force it is built and measured for (F2); an entry without one
   is an error.

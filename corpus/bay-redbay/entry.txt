@@ -1,21 +1,20 @@
-# Status 2026-12-13 (corpus pass 14), force research none: NOT ADMITTED (admitted before at round 4;
-# no longer meets part 12). Routes complete at round 2 now (basic belts), where it used to pass at
-# round 4. out_a / out_b: judge 8.333/s each, Lua mode 8.322/s each (24 of 24 pack makers,
-# 16.644/s), routed oracle 5.772 / 5.767/s (least share 69%; the same after a 72000-tick warm-up).
-# Judge faults at every end (C5): out_a, out_b 8.333 against 5.77/s; s0n, s0s 6.0 against 4.205/s;
-# s1n, s1s 9.678 against 6.697/s. Cause, a judge fault at a lane pair: "net c1/cup: complete, can
-# carry 15/s, 13.8/s asked" grades the iron of the plates pair (fep and cup joined at the science
-# cells' `in iron-plate | copper-plate`) at the belt's 15/s, where iron has one lane (7.5/s on a
-# basic belt). In the game the two-lane iron is side-loaded onto the pair's iron lane, which runs
-# full at 7.5/s; FeA's furnaces stand full_output. Repro: corpus14 scratch repro_redbay
-# (C:\Users\Admin\AppData\Local\Temp\claude\s\304656805346\scratchpad\corpus14\repro_redbay).
+# Status 2026-12-13 (oracle pass 15), force research none: ADMITTED at round 4. The judge no longer
+# grades a lane pair's item at the whole belt (fk/judge/flow.by_item): at round 2 (basic belts) the
+# iron of the plates pair, side-loaded onto the pair's one iron lane, is short ("net c1/cup: short",
+# the iron makers 7.5 of 13.8/s together, FeA's furnaces able to carry 0, as the game's full_output
+# furnaces); rounds 2 and 3 short, round 4 complete (express belts on the plate trunks, the router's
+# lane-pair tier). out_a / out_b: judge 8.333/s each, Lua mode 8.322/s each (24 of 24 pack makers),
+# routed oracle 7.994 / 7.989/s (shares 96.1%, 96.0%; steady after 6 windows). Ends judge/oracle:
+# s0n, s0s 6.000/6.000, s1n, s1s 9.678/9.678; no judge fault at the ends. Repro of the old fault:
+# corpus14 scratch repro_redbay.
 # RATES WRITTEN FROM MEASUREMENT (the 2026-12-13 C4 reason below; kept until Rory answers, no new
 # ones are added to any entry): g.feed rate=2.3/s on net `a` in every SciCell, so the twelve gear
 # makers c1|c2 / s1|s2 / 0..2 / g.feed ask 2.3/s each (their nominal ask was 14.02/s; Lua mode
 # measured 1.2 to 2.28/s).
 source design.fk
+layout layout.fkp
 research none
-round 2
+round 4
 game 2.1.27
 digest 78b0bb351e894875
 own .out_a 8.3222
@@ -24,3 +23,4 @@ reason 2026-12-12 | the products leave by each Stack's cell 0 ([0].pl_out, [0].r
 reason 2026-12-12 | one inner net `a` carries the science cell's belt to its three makers; the gear hand-off net `k` ends at the pack makers' same `feed` | two inner nets on one port joined everything into one net
 reason 2026-12-13 | the gear makers' feed states rate=2.3/s on net `a` (g.feed) | it asked the maker's nominal 14.02/s of iron, which no inserter at hand 1 carries (2.712/s); Lua mode measures 1.2 to 2.28/s across the twelve gear makers (research none), so 2.3/s is the most any of them takes
 reason 2026-12-13 | round 4 to 2, layout withdrawn: not admitted | the router of 2026-12-13 passes it at round 2 on basic belts, where the judge grades a lane pair's iron at the belt's 15/s; the routed oracle gives 69% (repro_redbay); recorded as not admitted (C2)
+reason 2026-12-13 | round 2 to 4, admitted | the judge grades each item of a lane pair at its own lane (oracle pass 15): round 2 is short on the iron lane, round 4 routes complete and the oracle gives out_a/out_b 7.994/7.989 of their own 8.322/s

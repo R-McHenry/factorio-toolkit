@@ -1,14 +1,16 @@
-# Status 2026-12-13 (corpus pass 14), force research none: admitted. Routes complete at round 2. The
-# one consumer box1.fill: judge 7.2/s (the ask), Lua mode 7.272/s (24 of 24 furnaces, 7.283/s; now
-# the own figure, before the ask 7.2/s), routed oracle 7.083/s (97.4%). The drivers: ore1, ore2,
-# ore3, coal1 judge 2.5, 2.5, 2.5, 0.54/s; oracle 2.5, 2.5, 2.163, 0.54/s. One judge fault at the
-# ends (C5): ore3.take judge 2.5/s against the oracle's 2.163/s (the third chest supplies what the
-# first two leave: the furnaces eat 7.28/s in all; the ask-at-full-speed class, A2, NOTES "judge
-# pass 11"; with C5 now read at the ends it counts here).
+# Status 2026-12-13 (oracle pass 15), force research none: NOT ADMITTED (admitted before at round 2;
+# layout withdrawn). The judge no longer lends the coal lane's room to the ore (fk/judge/flow.by_item):
+# at round 2 (basic belts) the three ore hands of 2.5/s fill the ore lane of the pair exactly and
+# the last one drops 2.11/s by the busy-lane rule (the game gave 2.163 there), so rounds 2 and 3 are
+# short. The router now asks a pair's fuller lane for one more hand's room (router/crossing
+# _lane_need), so round 4 lays a fast trunk and routes complete. In the game that round-4 layout
+# gives box1.fill 6.839/s against Lua mode's 7.272/s (share 94.0%, outside 5%; steady after 11
+# windows); ore1, ore2, ore3, coal1 oracle 2.5, 2.5, 1.917, 0.539/s. Judge faults at the ends (C5):
+# box1.fill 7.2 against 6.839/s, ore3.take 2.5 against 1.917/s. Not studied further: why the fast
+# trunk into the stack's own basic belts gives less than the round-2 basic trunk did (7.083/s).
 source design.fk
-layout layout.fkp
 research none
-round 2
+round 4
 game 2.1.27
 digest 7d5b343d587eda41
 own box1.fill 7.2722
@@ -16,3 +18,4 @@ reason 2026-12-12 | plates ask 7.5/s to 7.2/s at box1 | Lua mode makes 7.28/s of
 reason 2026-12-12 | own figures listed for the consumer ends only | C2 counts the consumers; the drivers' figures were listed by mistake
 reason 2026-12-13 | digest renewed: design.fk was edited after the stored digest (3e65...) was written, with no entry of the edit | its asks are as before (box1.fill 7.2/s, own figure 7.2/s, ore 3 x 2.5/s, coal 0.54/s); this refresh admits a fresh route of the text as it stands
 reason 2026-12-13 | own figures re-measured in Lua mode (corpus pass 14) | the own figure is the design's in Lua mode (C2); today's measurement under the entry's force replaces the earlier one
+reason 2026-12-13 | round 2 to 4, layout withdrawn: not admitted | the judge no longer lends the coal lane's room to the ore (oracle pass 15): rounds 2 and 3 short, round 4 complete but the oracle gives box1.fill 6.839 of its own 7.272/s (94%)

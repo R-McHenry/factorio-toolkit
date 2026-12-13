@@ -30,13 +30,16 @@ __all__ = ["SURFACE", "FORCE", "POWER", "TOP_STACKS", "DEFINES", "DIR_NAMED", "S
            "Unit", "assert_safe", "game_pos", "lua_q", "lua_area", "lua_items", "ref",
            "lua_units", "lua_modules", "lua_power", "lua_recipe", "lua_generate", "lua_paste",
            "lua_revive", "lua_stand_chest_loader", "lua_stand_lane", "LUA_SERVICE", "pos", "origin_on",
-           "LUA_FLUID_STAND", "anchor", "end_plan"]
+           "LUA_FLUID_STAND", "anchor", "end_plan", "FLUID_FLOOR", "LUA_STOCK"]
 
 SURFACE = FORCE = "oracle"
 #: J a tick from each energy interface (6 GW)
 POWER = 100_000_000
 #: what a topped-up chest is filled back to, in stacks of its item
 TOP_STACKS = 20
+#: the least amount of fluid the oracle adds to a segment: the game refuses an amount that is not
+#: positive, and a meter's float residue (1e-8 units) is no fluid (O2)
+FLUID_FLOOR = 1e-3
 #: the game's direction names by this project's direction numbers
 DEFINES = {N: "north", E: "east", S: "south", W: "west"}
 DIR_NAMED = {v: k for k, v in DEFINES.items()}
@@ -297,12 +300,14 @@ for i, op in ipairs({__OPS__}) do
     local cap = e.get_fluid_segment_capacity(1)
     local mode = op[4]
     local put, took, room = 0, 0, nil
+    -- the game refuses an amount that is not positive, and a float residue is no fluid:
+    -- nothing under __FLOOR__ units is added (O2)
     local function set(x) e.clear_fluid_segment_fluid(1)
-      if x > 0 then e.add_fluid_segment_fluid(1, {name = op[3], amount = x}) end end
+      if x >= __FLOOR__ then e.add_fluid_segment_fluid(1, {name = op[3], amount = x}) end end
     if mode == 'top' then
-      if cap - a > 0 then put = e.add_fluid_segment_fluid(1, {name = op[3], amount = cap - a}) end
+      if cap - a >= __FLOOR__ then put = e.add_fluid_segment_fluid(1, {name = op[3], amount = cap - a}) end
     elseif mode == 'meter' then
-      if op[5] > 0 then put = e.add_fluid_segment_fluid(1, {name = op[3], amount = op[5]}) end
+      if op[5] >= __FLOOR__ then put = e.add_fluid_segment_fluid(1, {name = op[3], amount = op[5]}) end
     elseif mode == 'drain' then
       took = a
       if a > 0 then e.clear_fluid_segment_fluid(1) end
@@ -375,6 +380,34 @@ for i, op in ipairs({__OPS__}) do
   end
 end
 rcon.print(helpers.table_to_json(out))
+""".replace("__FLOOR__", repr(FLUID_FLOOR))
+
+
+#: the items the layout itself holds in the area __AREA__ (O4: a factory still filling or
+#: draining is not steady): on its belts' lanes, in its inserters' hands, in its machines and labs;
+#: the entities whose position falls in a tile of __SKIP__ ({x, y} tile corners: the stand-ins'
+#: tiles, the machines the oracle tops up or empties itself) and every chest, loader and tank (the
+#: oracle's own counted stores) are left out -> a count
+LUA_STOCK = """
+local s = game.get_surface('oracle')
+local skip = {}
+for _, t in ipairs(__SKIP__) do skip[t[1] .. ',' .. t[2]] = true end
+local n = 0
+for _, e in pairs(s.find_entities_filtered{area = __AREA__, type = {'transport-belt',
+    'underground-belt', 'splitter', 'inserter', 'assembling-machine', 'furnace', 'lab'}}) do
+  local t = e.type
+  if skip[math.floor(e.position.x) .. ',' .. math.floor(e.position.y)] then
+  elseif t == 'transport-belt' or t == 'underground-belt' or t == 'splitter' then
+    for i = 1, e.get_max_transport_line_index() do
+      n = n + e.get_transport_line(i).get_item_count()
+    end
+  elseif t == 'inserter' then
+    if e.held_stack and e.held_stack.valid_for_read then n = n + e.held_stack.count end
+  else
+    n = n + e.get_item_count()
+  end
+end
+rcon.print(n)
 """
 
 

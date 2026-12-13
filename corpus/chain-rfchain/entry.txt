@@ -1,18 +1,17 @@
-# Status 2026-12-13 (corpus pass 14), force research all (the old corpus's force): not admitted,
-# held on two oracle faults. Routes complete offline at round 2 now (the lubricant and acid nets
-# past the player's pipes and inserters). `fk corpus` cannot measure it: the oracle fails at its
-# warm-up ("Fluid amount has to be positive": a fluid meter's float residue, repro corpus14 scratch
-# repro_fluid_amount). Measured with a scratch workaround that clears that residue (no toolkit
-# edit): frames judge 0.85/s (the ask), Lua mode 0.85/s (4 of 4 battery makers, 1.383/s), routed
-# oracle 0.602/s (71%) under the standard measure (1800-tick warm-up, 20 windows, not steady: the
-# chain is still filling), 0.850/s (100%) after a 72000-tick warm-up. Judge faults at the ends under
-# the standard measure (C5): frames 0.85 against 0.602/s, acid_in 23.237 against 16.667/s; the other
-# ends cu_in 3.792/3.793, fe_in 9.262/9.26, lube_in 8.292/8.15 (judge/oracle). It would meet part 12
-# on the long warm-up; admission waits until the toolkit measures it as it stands. The prototype:
-# complete at round 1, oracle 0.85/s.
+# Status 2026-12-13 (oracle pass 15), force research all (the old corpus's force): ADMITTED at round 2.
+# `fk corpus chain-rfchain` measures it as the toolkit stands (the fluid residue fault and the
+# not-steady fault of corpus pass 14 are fixed in fk/oracle). frames: judge 0.85/s (the ask), Lua
+# mode 0.85/s (4 of 4 battery makers, 1.383/s), routed oracle 0.856/s (share 101%), steady after 27
+# windows of 3600 ticks (the ends agreeing and the items the layout holds no longer growing; the
+# chain fills in about 90000 ticks). Ends judge/oracle: cu_in 3.792/3.789, fe_in 9.262/9.256,
+# lube_in 8.292/8.583, acid_in 23.237/25.444 (a C5 gap at a fluid driver: the three-window mean of
+# what left the stand-in's tank, which buffers; not a route fault). The prototype: complete at
+# round 1, oracle 0.85/s.
 source design.fk
+layout layout.fkp
 research all
 round 2
 game 2.1.27
 digest ad3ae060604c85ec
 own .frames 0.85
+reason 2026-12-13 | admitted at round 2 | measured by fk corpus as it stands once the oracle's fluid residue and not-steady faults were fixed (oracle pass 15): frames 0.856 of its own 0.85/s

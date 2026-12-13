@@ -22,7 +22,8 @@ from dataclasses import dataclass
 from .. import config
 from ..report import Finding, Result
 
-__all__ = ["Admission", "admit", "short_by_design", "figures", "sushi_of", "sushi_joined"]
+__all__ = ["Admission", "admit", "short_by_design", "figures", "sushi_of", "sushi_joined",
+           "unsteady"]
 
 
 @dataclass(frozen=True)
@@ -99,6 +100,19 @@ def sushi_joined(design, table, measurement) -> tuple:
     return tuple(rows), tuple(findings)
 
 
+def unsteady(measurement) -> tuple:
+    """A measurement that never settled (O4: ``Measurement.steady`` False, or its finding
+    ``not-steady``) is no steady state: its figures are a factory still filling, and no admission
+    is made on them (C2). -> findings."""
+    # TEST: C2 O4 a not-steady measurement refuses admission though every figure is within
+    if getattr(measurement, "steady", None) is False or any(
+            f.code == "not-steady" for f in getattr(measurement, "findings", ()) or ()):
+        return (Finding("not-steady", "oracle", "the oracle's measurement did not settle within "
+                        "its bound: its figures are no steady state and are not admitted on "
+                        "(C2, O4)", step="corpus"),)
+    return ()
+
+
 def short_by_design(design, table, own) -> tuple:
     """The asks the design does not make in Lua mode (C4): findings, each with the measurement."""
     fig = figures(own)
@@ -144,6 +158,7 @@ def admit(entry, design, layout, table, *, own=None, measurement=None, judged=No
     if judged is None:
         judged = api.judge(design, layout, table)
     rows, findings = [], list(short_by_design(design, table, fig))
+    findings.extend(unsteady(measurement))
     top = ends(design)
     sushi = sushi_of(design, table)
     for r in measurement.rows:

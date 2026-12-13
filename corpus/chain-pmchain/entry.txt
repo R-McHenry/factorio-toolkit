@@ -1,15 +1,14 @@
-# Status 2026-12-13 (corpus pass 14), force research all (the old corpus's force): not admitted.
+# Status 2026-12-13 (oracle pass 15), force research all (the old corpus's force): not admitted.
 # Routes complete at none of the four rounds: the design's own plastic output inserters fall short,
 # "short pl/p1/m1.take (and m2, and p2's): net green1 asked 4.656/s, the route can carry 4.337/s
 # there" (the four plastic makers' takes asked at full speed). Uncorrected by decision (no rate
 # taken from a measurement is written onto a port; asks stay at full speed). Every other net routes,
-# the gas net included. Lua mode: pm 0.75/s (the ask; red circuits 3.722/s). Routed oracle (with a
-# scratch workaround for the oracle's fluid residue fault, repro corpus14 scratch
-# repro_fluid_amount; `fk corpus` itself fails at the warm-up): pm 0.748/s (99.8%), coal_in, cu_in,
-# fe_in as asked; gas_in judge 51.258 against 47.2/s (a judge fault at that end, C5). So the last
-# round's layout meets the oracle figures, but the judge does not grade it complete (C1, C6). The
-# module makers hold no productivity modules (the recipe takes none). The prototype: complete at
-# round 2, oracle 0.749/s.
+# the gas net included. Lua mode: pm 0.75/s (the ask; red circuits 3.722/s). `fk corpus
+# chain-pmchain` now measures the last round's layout as the toolkit stands (oracle pass 15: the
+# fluid residue and not-steady faults fixed): least share 99%, steady; one judge fault at the ends
+# (C5): gas_in 51.258 against 47.595/s. So the last round's layout meets the oracle figures, but the
+# judge does not grade it complete (C1, C6). The module makers hold no productivity modules (the
+# recipe takes none). The prototype: complete at round 2, oracle 0.749/s.
 source design.fk
 research all
 game 2.1.27

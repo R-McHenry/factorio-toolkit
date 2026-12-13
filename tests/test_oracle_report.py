@@ -87,14 +87,15 @@ class WindowsTest(unittest.TestCase):
         self.assertEqual(n, 11)
         self.assertAlmostEqual(m.rows[0].got, 12.0)
 
-    def test_O4_never_steady_after_twenty_windows_warns_and_takes_the_later_half(self):
+    def test_O4_never_steady_after_twenty_windows_says_so_and_takes_the_later_half(self):
         seq = [win(10.0 if k % 2 else 12.0) for k in range(25)]
         m, n, o = windows(seq)
         self.assertEqual(n, 20)
         self.assertEqual(len(o.advanced), 20)
         nots = [f for f in m.findings if f.code == "not-steady"]
         self.assertEqual(len(nots), 1)
-        self.assertTrue(nots[0].warning)
+        self.assertFalse(nots[0].warning)          # an error: no admission on it (C2)
+        self.assertIs(m.steady, False)
         self.assertIn("20 windows", nots[0].msg)
         self.assertAlmostEqual(m.rows[0].got, 11.0)        # the mean of the last 10
         self.assertEqual(m.ticks, 10 * TICKS)
@@ -172,7 +173,8 @@ class MeasureReportTest(unittest.TestCase):
 
     def test_O4_a_measurement_that_never_settles_says_so(self):
         m = self.measure([win(10.0 if k % 2 else 12.0) for k in range(20)], max_windows=6)
-        self.assertEqual(m.lines[1], "oracle: 1800 ticks of warmup, then 6 windows of 3600 ticks")
+        self.assertEqual(m.lines[1], "oracle: 1800 ticks of warmup, then 6 windows of 3600 ticks, "
+                                     "NOT STEADY: the figures are no steady state")
         self.assertIn("not-steady", [f.code for f in m.findings])
 
     def test_O2_the_third_line_says_what_power_the_oracle_added(self):

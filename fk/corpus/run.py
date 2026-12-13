@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from .. import config
 from ..report import Finding, Misuse, Result
 from . import entry as _entry
-from .admit import ends, figures, short_by_design, sushi_joined, sushi_of
+from .admit import ends, figures, short_by_design, sushi_joined, sushi_of, unsteady
 from .rounds import ROUNDS
 
 __all__ = ["DesignResult", "CorpusResult", "run", "route_rounds", "judge_accuracy"]
@@ -39,6 +39,7 @@ class DesignResult:
     #: a sushi net's consumers on joining (provisional, N10):
     #: ((net, port, ((item, arrived), ...), joined), ...)
     sushi: tuple = ()
+    steady: bool | None = None      # the oracle's measurement settled (O4); None: not measured
 
 
 @dataclass(frozen=True)
@@ -138,7 +139,7 @@ def _one(e, oracle, factorio, research=None):
         findings.append(Finding("not-complete", e.name, "the design does not route complete in "
                                 f"any of the {len(ROUNDS)} rounds" if not e.script else
                                 "the build does not end complete", step="corpus"))
-    shares, gaps, version, sushi = (), (), "", ()
+    shares, gaps, version, sushi, steady = (), (), "", (), None
     if oracle and layout is not None:
         own = e.own or api.lua_mode(design, table, factorio=factorio)
         fig = figures(own)
@@ -148,7 +149,10 @@ def _one(e, oracle, factorio, research=None):
         shares = _shares(design, table, m, fig)
         sushi, sfind = sushi_joined(design, table, m)      # provisional (C1/C2/N10)
         findings.extend(sfind)
-        if judged is not None:
+        still = unsteady(m)                                 # O4: no steady state to read
+        findings.extend(still)
+        steady = not still
+        if judged is not None and not still:
             gaps = judge_accuracy(judged, m, design, table)
             for port, jf, of, ok in gaps:
                 if not ok:
@@ -156,7 +160,7 @@ def _one(e, oracle, factorio, research=None):
                         "judge-fault", port, f"the judge says {jf:g}/s, the oracle {of:g}/s "
                         f"(tolerance {config.JUDGE:.0%}): a fault in the judge or the lane "
                         "physics, not in the design", step="corpus"))   # C5
-    return DesignResult(e.name, complete, rnd, shares, gaps, sushi), findings, version
+    return DesignResult(e.name, complete, rnd, shares, gaps, sushi, steady), findings, version
 
 
 def run(names=None, *, oracle: bool = True, root=None, factorio=None,
@@ -181,6 +185,8 @@ def run(names=None, *, oracle: bool = True, root=None, factorio=None,
         findings.extend(fs)
         version = version or v
         share = (f", least share {min(s for _p, s in d.shares):.0%}" if d.shares else "")
+        if d.steady is False:
+            share += ", NOT STEADY (no admission on it)"
         if d.sushi:
             share += (", sushi joined" if all(j for *_x, j in d.sushi) else ", sushi not joined")
         lines.append(f"{e.name}: " + (f"complete at round {d.round}" if d.complete
