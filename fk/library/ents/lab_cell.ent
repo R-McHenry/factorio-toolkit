@@ -1,5 +1,4 @@
-# one lab cell, 3 wide: a science belt (y=-3) east, a feeder inserter, the lab
-m: $entity 0,0
+# the cell carriers only (belts and inserters); the machine is an instance in rows.fk
 feed: inserter 0,-2 N
 transport-belt -1,-3 E
 transport-belt 0,-3 E

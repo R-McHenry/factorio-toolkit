@@ -1,5 +1,4 @@
 # AsmCell with a second input belt (y=-4) that a long-handed inserter reaches over the first
-m: $entity 0,0 recipe=$recipe
 feed: inserter -1,-2 N
 feed2: long-handed-inserter 1,-2 N
 take: inserter 0,2 N

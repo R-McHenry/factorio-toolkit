@@ -20,4 +20,8 @@ module BusCell<a, b, c, d> box (0, 0) (0, 3) {
   port c_out: out $c @(0, 2, e)
   port d_in: in $d @(0, 3, w)
   port d_out: out $d @(0, 3, e)
+  net a: a_in -> a_out
+  net b: b_in -> b_out
+  net c: c_in -> c_out
+  net d: d_in -> d_out
 }
