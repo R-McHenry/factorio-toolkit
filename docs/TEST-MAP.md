@@ -8,13 +8,13 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 114 |
-| Tests | 1682 |
+| Test files | 116 |
+| Tests | 1697 |
 | Of them xfail | 0 |
 | Tests naming no id | 5 |
-| Promises in SPEC.md | 253 |
-| Promises a test names | 249 |
-| Promises no test names | 4 |
+| Promises in SPEC.md | 255 |
+| Promises a test names | 250 |
+| Promises no test names | 5 |
 
 ## By part
 
@@ -29,16 +29,16 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 7. What stands | 7 | 7 | 0 | 44 |
 | 8. Sharing a belt | 4 | 4 | 0 | 42 |
 | 9. Reuse | 6 | 6 | 0 | 41 |
-| 10. The build script | 28 | 27 | 1 | 192 |
+| 10. The build script | 28 | 27 | 1 | 193 |
 | 11. Default policies | 2 | 2 | 0 | 37 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
-| 13. The layout and the game | 8 | 8 | 0 | 166 |
+| 13. The layout and the game | 8 | 8 | 0 | 167 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
 | 15. The planner and its plans | 24 | 24 | 0 | 219 |
-| 16. Covers | 12 | 12 | 0 | 95 |
-| 17. The language | 39 | 39 | 0 | 255 |
+| 16. Covers | 12 | 12 | 0 | 99 |
+| 17. The language | 39 | 39 | 0 | 256 |
 | 18. Working with a game | 18 | 18 | 0 | 173 |
-| 19. Circuits | 17 | 17 | 0 | 67 |
+| 19. Circuits | 19 | 18 | 1 | 82 |
 | 20. Terrain | 5 | 5 | 0 | 47 |
 
 ## By promise
@@ -195,7 +195,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | B15 | 5 | test_build_context.py (2), test_build_p26_promises.py (1), test_build_p29_patch_targets.py (2) |
 | B16 | 11 | test_build_p29_patch_targets.py (1), test_design_elaborate.py (1), test_design_power_search_edit.py (8), test_picture_p26.py (1) |
 | B17 | 10 | test_build_p29_patch_targets.py (1), test_build_store.py (9) |
-| B18 | 14 | test_build_api.py (10), test_facts_p30_cliffs_pumps.py (1), test_planner_upgrade.py (1), test_terrain_p29_cliffs.py (2) |
+| B18 | 15 | test_build_api.py (10), test_circuits_p33_ride.py (1), test_facts_p30_cliffs_pumps.py (1), test_planner_upgrade.py (1), test_terrain_p29_cliffs.py (2) |
 | B19 | 5 | test_build_store.py (2), test_design_power_search_edit.py (2), test_router_calls.py (1) |
 | B20 | 9 | test_build_api.py (2), test_build_context.py (4), test_build_p29_patch_targets.py (1), test_build_store.py (1), test_design_p29_seeds_add_net.py (1) |
 | B21 | 7 | test_build_api.py (1), test_build_context.py (6) |
@@ -233,7 +233,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | L1 | 3 | test_layout.py (3) |
 | L2 | 4 | test_covers_power.py (1), test_game_record.py (1), test_game_views.py (1), test_layout.py (1) |
 | L3 | 11 | test_inst_shape.py (2), test_layout.py (7), test_layout_box.py (2) |
-| L4 | 7 | test_covers_beacon_modules.py (1), test_game_compare.py (1), test_layout.py (5) |
+| L4 | 8 | test_circuits_p33_ride.py (1), test_covers_beacon_modules.py (1), test_game_compare.py (1), test_layout.py (5) |
 | I1 | 24 | test_build_p26_promises.py (1), test_inst_shape.py (2), test_layout.py (12), test_layout_box.py (8), test_router_box.py (1) |
 | W1 | 5 | test_w1.py (5) |
 | F1 | 85 | test_filtered_pick.py (1), test_judge_busy_lane.py (8), test_judge_lanes.py (4), test_judge_moving_lane.py (1), test_judge_pair_capacity.py (7), test_judge_pair_seed.py (2), test_judge_pass18_lane_merge.py (1), test_judge_pass18_pair_feed_take.py (1), test_judge_pass24_driver_waits.py (2), test_judge_pass24_split_share.py (1), test_lanes_graph.py (18), test_lanes_physics.py (27), test_router_busy_lane.py (1), test_router_calls.py (1), test_router_pass18_lane_merge.py (3), test_router_pass18_pair_feed_take.py (2), test_router_pass18_stone_reason.py (1), test_router_pass25_pair_two_feeds.py (3), test_router_pass25_uneven.py (1) |
@@ -289,15 +289,15 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Q1 | 14 | test_covers_beacon_modules.py (3), test_covers_power.py (5), test_covers_robots_beacons.py (4), test_game_live.py (2) |
 | Q2 | 2 | test_covers_power.py (2) |
 | Q3 | 9 | test_covers_power.py (4), test_covers_robots_beacons.py (5) |
-| Q4 | 20 | test_asks.py (1), test_catalog_types.py (2), test_covers_power.py (4), test_covers_robots_beacons.py (7), test_power_sources.py (6) |
+| Q4 | 21 | test_asks.py (1), test_catalog_types.py (2), test_circuits_p33_ride.py (1), test_covers_power.py (4), test_covers_robots_beacons.py (7), test_power_sources.py (6) |
 | Q5 | 1 | test_covers_robots_beacons.py (1) |
-| Q6 | 10 | test_circuits.py (1), test_covers_power.py (8), test_power_sources.py (1) |
+| Q6 | 11 | test_circuits.py (1), test_circuits_p33_ride.py (1), test_covers_power.py (8), test_power_sources.py (1) |
 | Q7 | 5 | test_covers_robots_beacons.py (5) |
 | Q8 | 1 | test_covers_robots_beacons.py (1) |
-| Q9 | 11 | test_catalog_types.py (2), test_circuits.py (1), test_covers_power.py (3), test_covers_robots_beacons.py (2), test_facts.py (2), test_judge_lanes.py (1) |
+| Q9 | 12 | test_catalog_types.py (2), test_circuits.py (1), test_circuits_p33_ride.py (1), test_covers_power.py (3), test_covers_robots_beacons.py (2), test_facts.py (2), test_judge_lanes.py (1) |
 | Q12 | 5 | test_covers_power.py (4), test_design_power_search_edit.py (1) |
 | Q10 | 12 | test_covers_p29_wire_poles.py (1), test_covers_power.py (5), test_covers_robots_beacons.py (5), test_power_sources.py (1) |
-| Q11 | 14 | test_covers_p29_wire_poles.py (2), test_covers_power.py (7), test_covers_robots_beacons.py (2), test_power_sources.py (3) |
+| Q11 | 15 | test_circuits_p33_ride.py (1), test_covers_p29_wire_poles.py (2), test_covers_power.py (7), test_covers_robots_beacons.py (2), test_power_sources.py (3) |
 
 ### 17. The language
 
@@ -328,7 +328,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | M23 | 7 | test_design_elaborate.py (2), test_design_power_search_edit.py (1), test_lang_parser.py (4) |
 | M24 | 6 | test_lang_parser.py (6) |
 | M25 | 3 | test_asks.py (1), test_lang_parser.py (2) |
-| M26 | 8 | test_circuits.py (1), test_covers_power.py (2), test_design_power_search_edit.py (4), test_lang_parser.py (1) |
+| M26 | 9 | test_circuits.py (1), test_circuits_p33_ride.py (1), test_covers_power.py (2), test_design_power_search_edit.py (4), test_lang_parser.py (1) |
 | M27 | 6 | test_design_elaborate.py (3), test_design_power_search_edit.py (2), test_lang_tier_mate.py (1) |
 | M28 | 6 | test_circuits.py (1), test_design_elaborate.py (2), test_lang_parser.py (3) |
 | M36 | 11 | test_game_live_p26.py (2), test_lang_tier_mate.py (9) |
@@ -372,21 +372,23 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 |---|---|---|
 | Y1 | 5 | test_circuits.py (2), test_design_power_search_edit.py (1), test_geom.py (1), test_lang_parser.py (1) |
 | Y2 | 4 | test_circuits.py (4) |
-| Y3 | 3 | test_circuits.py (1), test_lang_parser.py (2) |
+| Y3 | 7 | test_circuits.py (1), test_circuits_p33_ride.py (4), test_lang_parser.py (2) |
 | Y4 | 8 | test_circuits.py (2), test_circuits_p29_connectors.py (5), test_lang_parser.py (1) |
 | Y5 | 3 | test_circuits.py (2), test_lang_parser.py (1) |
-| Y6 | 4 | test_circuits.py (2), test_circuits_p29_connectors.py (2) |
-| Y7 | 4 | test_circuits.py (3), test_circuits_p29_connectors.py (1) |
+| Y6 | 5 | test_circuits.py (2), test_circuits_p29_connectors.py (2), test_circuits_p33_ride.py (1) |
+| Y7 | 5 | test_circuits.py (3), test_circuits_p29_connectors.py (1), test_circuits_p33_ride.py (1) |
 | Y8 | 6 | test_circuits.py (4), test_lang_parser.py (2) |
-| Y9 | 10 | test_circuits.py (8), test_circuits_p29_connectors.py (1), test_covers_p29_wire_poles.py (1) |
-| Y10 | 2 | test_circuits.py (2) |
+| Y9 | 13 | test_circuits.py (8), test_circuits_p29_connectors.py (1), test_circuits_p33_ride.py (2), test_covers_p29_wire_poles.py (1), test_game_live_p33.py (1) |
+| Y10 | 3 | test_circuits.py (2), test_circuits_p33_ride.py (1) |
 | Y11 | 4 | test_circuits.py (1), test_design_power_search_edit.py (3) |
 | Y12 | 3 | test_circuits.py (1), test_covers_robots_beacons.py (2) |
-| Y13 | 9 | test_circuits.py (5), test_covers_p29_wire_poles.py (1), test_covers_power.py (2), test_game_live_p26.py (1) |
+| Y13 | 12 | test_circuits.py (5), test_circuits_p33_ride.py (2), test_covers_p29_wire_poles.py (1), test_covers_power.py (2), test_game_live_p26.py (1), test_game_live_p33.py (1) |
 | Y14 | 1 | test_game_write.py (1) |
 | Y15 | 4 | test_circuits_p26.py (3), test_game_live_p26.py (1) |
 | Y16 | 3 | test_game_live_p26.py (3) |
 | Y17 | 1 | test_game_compare.py (1) |
+| Y18 | 8 | test_circuits_p33_ride.py (7), test_game_live_p33.py (1) |
+| Y19 | - | - |
 
 ### 20. Terrain
 
@@ -403,6 +405,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 - Preamble: D1 D3
 - 3. Who decides what: R5
 - 10. The build script: B1
+- 19. Circuits: Y19
 
 ## By file
 
@@ -419,6 +422,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_circuits.py | 33 | 0 | M18 M26 M28 Q6 Q9 U4 Y1 Y2 Y3 Y4 Y5 Y6 Y7 Y8 Y9 Y10 Y11 Y12 Y13 | Y1 Y2 Y3 Y4 Y5 Y6 Y7 Y8 Y9 Y10 Y11 Y12 Y13 |
 | test_circuits_p26.py | 3 | 0 | X15 Y15 | Y15 Y16 |
 | test_circuits_p29_connectors.py | 8 | 0 | M18 Y4 Y6 Y7 Y9 | M18 Y4 Y6 Y7 Y9 |
+| test_circuits_p33_ride.py | 14 | 0 | B18 L4 M26 Q4 Q6 Q9 Q11 Y3 Y6 Y7 Y9 Y10 Y13 Y18 | Q11 Y3 Y6 Y9 Y13 Y18 |
 | test_cli_compare.py | 1 | 0 | K21 X7 | K21 X7 |
 | test_corpus_admit.py | 38 | 0 | C1 C2 C3 C4 C5 C6 C7 O7 | C1 C2 C4 C5 C6 C7 |
 | test_corpus_entry.py | 19 | 0 | C2 C3 C4 C6 F2 | C2 C3 C4 C6 O7 |
@@ -442,6 +446,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_game_live_p26.py | 11 | 0 | G1 G9 K11 M36 M38 M39 R2 X10 Y13 Y15 Y16 Z1 Z2 | M36 M38 M39 Y15 Y16 |
 | test_game_live_p29.py | 2 | 0 | G1 Z1 Z2 | G1 Z1 Z2 |
 | test_game_live_p30.py | 7 | 0 | R2 X10 X12 X13 Z1 | R2 X10 X12 X13 Z1 |
+| test_game_live_p33.py | 1 | 0 | Y9 Y13 Y18 | Y9 Y13 Y18 |
 | test_game_read.py | 14 | 0 | G7 X1 X2 X3 X15 | G7 X1 X2 |
 | test_game_read_ghost.py | 9 | 0 | X1 X15 | X1 X2 X4 |
 | test_game_record.py | 10 | 0 | G17 L2 X11 X17 | X11 X17 |

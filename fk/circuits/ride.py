@@ -120,7 +120,7 @@ def _node(text, colour):
 
 def merges(layout, *, written=()) -> tuple:
     """Findings ``wire-merged``: two wire nets of one colour whose rows meet on one connector
-    of the layout, so the game makes them one network (Y3). ``written``: {(entity, connector
+    of the layout, so the game makes them one network (Y3, Y19). ``written``: {(entity, connector
     word, colour)} ends the source itself puts two wires on (Y7 reports those at elaboration),
     left out here."""
     parent = {}
