@@ -4624,13 +4624,10 @@ def _module_of(flat, lay, u):
     return compiledmod.module_name(lay.insts[u].kind)
 
 
-def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=60000,
-                 blocked=(), hand=None, patch=None, ug=None, group_budget=None,
-                 first=(), skip=(), memo=None, again=(), on_net=None,
-                 on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
-                 keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None,
-                 costs=None, standing=None, manual=(), net_settings=None, asks=None,
-                 only=None, kept_seeds=None, hands_allow=None, units=None) -> Routed:
+def route_layout(flat, lay, cat, bounds=None, limit=60000, blocked=(), patch=None, ug=None,
+                 on_net=None, on_reach=None, seeds=None, keep=(), stale=None, hand_size=None,
+                 costs=None, net_settings=None, asks=None, kept_seeds=None,
+                 hands_allow=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
     design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
@@ -4698,6 +4695,11 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
 
     The settings of the call are one ``routesettings.RouteCtx`` (``route_ctx``), made here and handed
     down to every search; no module global is set, so nothing is put back on return."""
+    # the keywords of the prototype's call that the router is never given, at their defaults
+    margin, retries, hand, group_budget, first, skip, memo, again = 4, None, None, None, (), (), \
+        None, ()
+    retry, pipe, store, regions, pinned_hand, standing, manual, only, units = "changed", None, \
+        None, [], None, None, (), None, None
     over = parse_costs(costs)
     if net_settings is None:
         # W15: the settings the source writes (a net's accept words, the `settings` lines); a

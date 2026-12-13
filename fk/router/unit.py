@@ -14,6 +14,7 @@ from dataclasses import dataclass
 
 from ..geom import Transform
 from ..layout.record import Entity, InstRec, owner_kind
+from .. import force as _force
 from .result import FAILED, GROWN, KEPT
 from . import standing as st
 from . import timing
@@ -22,7 +23,6 @@ from . import answer
 from .answer import _owner_nets
 from .lanes import _patched
 from .again import _busy_again, _laid_again, _met, _riders_kept
-from .crossing import _call
 from .problem import pose
 
 
@@ -206,6 +206,62 @@ def _finding_unframed(f, t):
             if w != v:
                 out = dataclasses.replace(out, **{name: w})
     return out
+
+
+class _Stopped(Exception):
+    """The stop request answered true between nets (B6). Raised from the search's own per-net
+    hook, so what the nets laid before it were told to ``on_net`` stands; the search's answer of
+    the stopped call is not returned."""
+
+
+def _call(car: Call, options, stop, progress):
+    """Run the search on call ``car`` (``route.route_layout``). Returns (the search's Routed or
+    None, {net: carriers landed}, stopped?). ``stop`` (B6) is polled before each net is searched
+    and each time one lands; ``progress`` is told a line of text, in place of
+    ``route.PROGRESS``, for the length of the call."""
+    from .carried import avail as availmod, rows as rowsmod, route as routemod
+    cat, node = car.cat, car.node
+    landed = {}
+
+    def on_net(net, status, carriers, why, took):
+        if stop is not None and stop():
+            raise _Stopped(f"stopped after {net}")
+        carriers = [rowsmod.entity_out(cat, e, node) for e in carriers]
+        if status == "routed":
+            landed[net] = list(carriers)
+        if progress is not None:
+            progress(f"{net}: {status}" + (f" ({why})" if why and status != "routed" else ""))
+
+    def asked(net, which, k, n):
+        if stop():
+            raise _Stopped(f"stopped before {net}")
+        return None
+
+    if not car.flat.nets:
+        return None, landed, False
+
+    def rows(table):
+        """{net: rows} -> {net: copies of them}, None for none (the search's own to change)."""
+        return {n: [rowsmod.row_copy(e) for e in v] for n, v in table.items()} if table else None
+    was = (routemod.PROGRESS, routemod.PROGRESS_EVERY)
+    if progress is not None:
+        routemod.PROGRESS = progress
+    try:
+        with availmod.using(None):
+            res = routemod.route_layout(
+                car.flat, rowsmod.copied(car.layout), cat, bounds=rowsmod.box_in(car.bounds),
+                limit=car.limit, blocked=car.blocked, patch=rows(car.patch), ug=car.ug,
+                on_net=on_net, on_reach=asked if stop is not None else None,
+                seeds=rows(car.seeds), keep=car.keep, stale=car.stale or None,
+                hand_size=tuple(_force.hands()),        # F2: the stated force
+                costs=car.costs or None, net_settings=car.net_settings, asks=car.asks,
+                kept_seeds=rows(car.kept_seeds), hands_allow=car.hands_allow)
+    except _Stopped:
+        return None, landed, True
+    finally:
+        routemod.PROGRESS, routemod.PROGRESS_EVERY = was
+    res.layout = rowsmod.leave(res.layout, cat, node)
+    return res, landed, False
 
 
 def _search(design, layout, table, unit, nets, options, stop, progress, catalog, plan, units,

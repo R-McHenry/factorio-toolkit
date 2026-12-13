@@ -18,7 +18,6 @@ from . import timing
 from .readings import judge_net, net_met
 from .tiers import retier
 from . import answer
-from .crossing import _call
 from .problem import pose
 
 
@@ -126,6 +125,7 @@ def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, 
     keeps the second laying only when the net is met, or short by less: where the lane's room
     is the limit it changes nothing and is dropped."""
     # TEST: F1 P2 a driver short on a busy lane gets more hands when the effort allows them
+    from .unit import _call
     out_new, out_recs, out_found, stopped = new, recs, found, False
     for r in recs:
         if r.state == FAILED:

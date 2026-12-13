@@ -77,34 +77,3 @@ from .lanes import pose as _pose_lanes
 from .tiers import _TIER_PREFIX, _lane_cap_of, _lane_need, _tiers, _top_rate, retier
 
 __all__ = ["settings_of", "Call"]
-
-
-# -- the calls ------------------------------------------------------------------------------------
-
-def _call(car: Call, options, stop, progress):
-    """Run the carried router. Returns (carried Routed or None, {net: carriers landed},
-    stopped?)."""
-    from .carried import calls
-    landed = {}
-
-    def on_net(net, status, carriers, why, took):
-        if status == "routed":
-            landed[net] = list(carriers)
-        if progress is not None:
-            progress(f"{net}: {status}" + (f" ({why})" if why and status != "routed" else ""))
-
-    if not car.flat.nets:
-        return None, landed, False
-    try:
-        res = calls.route(
-            car.flat, car.layout, car.cat, bounds=car.bounds, limit=car.limit,
-            blocked=car.blocked, patch=car.patch or None, seeds=car.seeds or None,
-            stale=car.stale or None, kept_seeds=car.kept_seeds or None,
-            keep=car.keep, ug=car.ug, costs=car.costs or None, net_settings=car.net_settings,
-            asks=car.asks, hands_allow=car.hands_allow, on_net=on_net, stop=stop,
-            progress=progress, hand_size=tuple(_force.hands()))       # F2: the stated force
-    except calls.Stopped:
-        return None, landed, True
-    return res, landed, False
-
-
