@@ -1,0 +1,98 @@
+# The green science chain (brought from the prototype's chain-grnchain): half of a green science
+# bay, 7.513 logistic packs/s from iron and copper ore, a chain of machines feeding each other.
+# Lines run north from their heads on row 34, side by side west to east: iron for circuits (Fe1,
+# x 0), for inserters (Fe2, x 10) and for belts (Fe3, x 20), copper (x 30), green circuits (x 40),
+# inserters (x 50, gears handed in), belts (x 60, its own iron from Fe3), and two lines of pack
+# makers (x 70 and 81). Every machine carries productivity modules (none where the recipe takes
+# none) and a beacon of speed modules stands beside it. A line is a Stack growing north from its
+# head (cell 0): its inputs go up its west belt, its product comes back down the east belt and
+# leaves by cell 0. The design's ends are its three edge ports on the south edge, at the rates the
+# old design gave them: the iron and copper ore in, the packs out.
+
+# A beacon of two speed modules.
+module Beacon<speed = [{id: {name: "speed-module-2"}, items: {in_inventory: [{inventory: 1, stack: 0}, {inventory: 1, stack: 1}]}}]> box (-1, -1) (1, 1) {
+  c = Literal<file="ents/beacon.ent"> @(0, 0)
+  set b: items = $speed
+}
+
+# One crafter (3x3) with its modules: the recipe sets what it takes and makes. Every net that
+# feeds it ends at `feed`, each with its own inserter.
+module Crafter<entity = assembling-machine-3, recipe, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}]> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  set m: items = $mods
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+}
+
+# One electric furnace of a line, 10 wide and 3 tall: ore on both lanes up the west belt, plates
+# down the east one.
+module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
+  c = Literal<file="ents/furn_cell.ent", belt=$belt> @(0, 0)
+  b = Beacon @(1, 1)
+  f = Crafter<entity=electric-furnace, recipe=$plate, mods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}]}}]> @(6, 1)
+  port ore_in: in $ore | $ore @(3, 2, s)
+  port ore_out: out $ore | $ore @(3, 0, n)
+  port pl_in: in $plate @(9, 0, n)
+  port pl_out: out $plate @(9, 2, s)
+  net o: ore_in -> ore_out, f.feed
+  net p: pl_in, f.take -> pl_out
+}
+
+# A pair cell, 10 wide and 7 tall: two plates up the west belt (lanes l | r), the north machine
+# (recipe `first`) hands its product to the south one (recipe `second`), whose product comes down
+# the east belt. Green circuits: cable then circuits; inserters: gears then inserters; belts:
+# gears then belts. `fmods` are the north machine's modules, `smods` the south one's (a recipe
+# that takes no productivity gets none).
+module PairCell<first, second, l, r, out, fmods, smods, belt = express-transport-belt> box (0, 0) (9, 6) {
+  c = Literal<file="ents/pair_cell.ent", belt=$belt> @(0, 0)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 4)
+  n = Crafter<recipe=$first, mods=$fmods> @(6, 1)
+  s = Crafter<recipe=$second, mods=$smods> @(6, 5)
+  port in_in: in $l | $r @(3, 6, s)
+  port in_out: out $l | $r @(3, 0, n)
+  port g_in: in $out @(9, 0, n)
+  port g_out: out $out @(9, 6, s)
+  net a: in_in -> in_out, n.feed, s.feed
+  net k: n.take -> s.feed
+  net o: g_in, s.take -> g_out
+}
+
+# One pack assembler, 11 wide and 4 tall, turned (its west side faces south): two items up the
+# west belt (lanes a | b), the packs down the belt at x=10.
+module Asm2Cell<recipe, a, b, out, belt = express-transport-belt> box (0, 0) (10, 3) {
+  c = Literal<file="ents/asm2_cell.ent", belt=$belt> @(0, 0)
+  bc = Beacon @(1, 1)
+  u = Crafter<recipe=$recipe> @(6, 1, rot 3)
+  port ab_in: in $a | $b @(3, 3, s)
+  port ab_out: out $a | $b @(3, 0, n)
+  port o_in: in $out @(10, 0, n)
+  port o_out: out $out @(10, 3, s)
+  net x: ab_in -> ab_out, u.feed
+  net o: o_in, u.take -> o_out
+}
+
+port fe_in: in iron-ore | iron-ore @(3, 43, s) rate=25.5652/s
+port cu_in: in copper-ore | copper-ore @(33, 43, s) rate=5.2774/s
+port grn: out logistic-science-pack @(92, 43, s) rate=7.32/s
+
+fe1 = Stack<cell=FurnCell, n=4, plate=iron-plate, ore=iron-ore, along=ore_out> @(0, 32)
+fe2 = Stack<cell=FurnCell, n=8, plate=iron-plate, ore=iron-ore, along=ore_out> @(10, 32)
+fe3 = Stack<cell=FurnCell, n=6, plate=iron-plate, ore=iron-ore, along=ore_out> @(20, 32)
+cu = Stack<cell=FurnCell, n=5, plate=copper-plate, ore=copper-ore, along=ore_out> @(30, 32)
+gr = Stack<cell=PairCell, n=2, first=copper-cable, second=electronic-circuit, l=copper-plate, r=iron-plate, out=electronic-circuit, fmods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}], smods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}], along=in_out> @(40, 28)
+ins = Stack<cell=PairCell, n=2, first=iron-gear-wheel, second=inserter, l=iron-plate, r=electronic-circuit, out=inserter, fmods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}], smods=[], along=in_out> @(50, 28)
+tb = Stack<cell=PairCell, n=1, first=iron-gear-wheel, second=transport-belt, l=iron-plate, r=iron-plate, out=transport-belt, fmods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}], smods=[], along=in_out> @(60, 28)
+s1 = Stack<cell=Asm2Cell, n=7, recipe=logistic-science-pack, a=inserter, b=transport-belt, out=logistic-science-pack, along=ab_out> @(70, 31)
+s2 = Stack<cell=Asm2Cell, n=7, recipe=logistic-science-pack, a=inserter, b=transport-belt, out=logistic-science-pack, along=ab_out> @(81, 31)
+
+net fe: fe_in -> fe1[0].ore_in, fe2[0].ore_in, fe3[0].ore_in
+net cu_: cu_in -> cu[0].ore_in
+net fep: fe1[0].pl_out -> gr[0].in_in
+net fei: fe2[0].pl_out -> ins[0].in_in
+net fet: fe3[0].pl_out -> tb[0].in_in
+net cup: cu[0].pl_out -> gr[0].in_in
+net circ: gr[0].g_out -> ins[0].in_in
+net insr: ins[0].g_out -> s1[0].ab_in, s2[0].ab_in
+net belts: tb[0].g_out -> s1[0].ab_in, s2[0].ab_in
+net out: s1[0].o_out, s2[0].o_out -> grn

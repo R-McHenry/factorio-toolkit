@@ -1,0 +1,17 @@
+source design.fk
+script build.py
+layout layout.fkp
+round 1
+game 2.1.27
+own c0.fill 1
+own c1.fill 1
+own c2.fill 1
+own c3.fill 1
+own c4.fill 1
+own c5.fill 1
+own c6.fill 1
+own c7.fill 1
+own c8.fill 1
+own c9.fill 1
+own c10.fill 1
+own c11.fill 1

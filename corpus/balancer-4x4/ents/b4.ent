@@ -1,0 +1,80 @@
+# The toolkit's 4-belt balancer (fk/facts/data/balancers/b4.txt, written by the prototype's
+# tools/make_balancers.py): 4 belts in on the west edge (i0 north), 4 out on the east edge,
+# 3 splitter columns. Cells about the Literal's origin, the template's (0, 0); a splitter
+# facing east stands on its south cell (G11).
+transport-belt 0,0 E
+transport-belt 0,1 E
+transport-belt 0,4 E
+transport-belt 0,5 E
+splitter 1,1 E
+splitter 1,5 E
+transport-belt 2,0 E
+transport-belt 2,1 E
+transport-belt 2,4 E
+transport-belt 2,5 E
+transport-belt 3,0 E
+transport-belt 3,1 E
+transport-belt 3,3 E
+transport-belt 3,4 N
+transport-belt 3,5 E
+transport-belt 4,0 E
+transport-belt 4,1 E
+underground-belt 4,3 E ug=in
+transport-belt 4,5 E
+transport-belt 5,0 E
+transport-belt 5,1 S
+transport-belt 5,2 S
+transport-belt 5,3 S
+transport-belt 5,4 E
+transport-belt 5,5 E
+transport-belt 6,0 E
+transport-belt 6,1 E
+transport-belt 6,2 N
+underground-belt 6,3 E ug=out
+transport-belt 6,4 E
+transport-belt 6,5 E
+transport-belt 7,0 E
+transport-belt 7,1 E
+transport-belt 7,2 W
+transport-belt 7,3 N
+transport-belt 7,4 E
+transport-belt 7,5 E
+splitter 8,1 E
+splitter 8,5 E
+transport-belt 9,0 E
+transport-belt 9,1 E
+transport-belt 9,4 E
+transport-belt 9,5 E
+transport-belt 10,0 E
+transport-belt 10,1 E
+transport-belt 10,3 E
+transport-belt 10,4 N
+transport-belt 10,5 E
+transport-belt 11,0 E
+transport-belt 11,1 E
+underground-belt 11,3 E ug=in
+transport-belt 11,5 E
+transport-belt 12,0 E
+transport-belt 12,1 S
+transport-belt 12,2 S
+transport-belt 12,3 S
+transport-belt 12,4 E
+transport-belt 12,5 E
+transport-belt 13,0 E
+transport-belt 13,1 E
+transport-belt 13,2 N
+underground-belt 13,3 E ug=out
+transport-belt 13,4 E
+transport-belt 13,5 E
+transport-belt 14,0 E
+transport-belt 14,1 E
+transport-belt 14,2 W
+transport-belt 14,3 N
+transport-belt 14,4 E
+transport-belt 14,5 E
+splitter 15,1 E
+splitter 15,5 E
+transport-belt 16,0 E
+transport-belt 16,1 E
+transport-belt 16,4 E
+transport-belt 16,5 E

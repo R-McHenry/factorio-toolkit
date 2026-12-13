@@ -1,0 +1,91 @@
+# The engine module (brought from the prototype's mod-engmod): engine units from iron ore,
+# sealed: iron, steel, gears, pipes, engines. Lines run north from their heads on row 34, side by
+# side west to east: engines (x 0, 4 machines, and x 11, 5 machines; their products leave on the
+# south edge's west end), pipes (x 22), gears (x 33), steel (x 44, nine furnaces), iron for steel
+# (x 54) and iron (x 64). Every machine carries productivity modules (none where the recipe takes
+# none) and a beacon of speed modules stands beside it. A line is a Stack growing north from its
+# head (cell 0): inputs go up its west belts, the product comes back down the east belt and
+# leaves by cell 0. The ends are the three edge ports on the south edge at the old design's rates:
+# the iron ore in, the engines out on two belts.
+
+# A beacon of two speed modules.
+module Beacon<speed = [{id: {name: "speed-module-2"}, items: {in_inventory: [{inventory: 1, stack: 0}, {inventory: 1, stack: 1}]}}]> box (-1, -1) (1, 1) {
+  c = Literal<file="ents/beacon.ent"> @(0, 0)
+  set b: items = $speed
+}
+
+# One crafter (3x3) with its modules: the recipe sets what it takes and makes. Every net that
+# feeds it ends at `feed`, each with its own inserter.
+module Crafter<entity = assembling-machine-3, recipe, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}]> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  set m: items = $mods
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+}
+
+# One electric furnace of a line, 10 wide and 3 tall: ore (or iron for steel) on both lanes up the
+# west belt, plates down the east one.
+module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
+  c = Literal<file="ents/furn_cell.ent", belt=$belt> @(0, 0)
+  b = Beacon @(1, 1)
+  f = Crafter<entity=electric-furnace, recipe=$plate, mods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}]}}]> @(6, 1)
+  port ore_in: in $ore | $ore @(3, 2, s)
+  port ore_out: out $ore | $ore @(3, 0, n)
+  port pl_in: in $plate @(9, 0, n)
+  port pl_out: out $plate @(9, 2, s)
+  net o: ore_in -> ore_out, f.feed
+  net p: pl_in, f.take -> pl_out
+}
+
+# One assembler with one input belt, 11 wide and 4 tall, turned: the input (both lanes) up the
+# west belt, the product down the belt at x=10. `ents` is its carriers' file (the pipe maker has
+# two output inserters), `feeder` its input inserter.
+module Asm1Cell<recipe, a, out, mods, feeder, ents = "ents/asm1_cell.ent", belt = express-transport-belt> box (0, 0) (10, 3) {
+  c = Literal<file=$ents, belt=$belt, feeder=$feeder> @(0, 0)
+  bc = Beacon @(1, 1)
+  u = Crafter<recipe=$recipe, mods=$mods> @(6, 1, rot 3)
+  port ab_in: in $a | $a @(3, 3, s)
+  port ab_out: out $a | $a @(3, 0, n)
+  port o_in: in $out @(10, 0, n)
+  port o_out: out $out @(10, 3, s)
+  net x: ab_in -> ab_out, u.feed
+  net o: o_in, u.take -> o_out
+}
+
+# One engine assembler, 11 wide and 4 tall, turned: two items up the west belt (lanes a | b), the
+# third (both lanes) up the belt at x=9, the product down the belt at x=10.
+module Asm3Cell<recipe, a, b, c, out, belt = express-transport-belt> box (0, 0) (10, 3) {
+  k = Literal<file="ents/asm3_cell.ent", belt=$belt> @(0, 0)
+  bc = Beacon @(1, 1)
+  u = Crafter<recipe=$recipe> @(6, 1, rot 3)
+  port ab_in: in $a | $b @(3, 3, s)
+  port ab_out: out $a | $b @(3, 0, n)
+  port c_in: in $c | $c @(9, 3, s)
+  port c_out: out $c | $c @(9, 0, n)
+  port o_in: in $out @(10, 0, n)
+  port o_out: out $out @(10, 3, s)
+  net x: ab_in -> ab_out, u.feed
+  net z: c_in -> c_out, u.feed
+  net o: o_in, u.take -> o_out
+}
+
+port fe_in: in iron-ore | iron-ore @(57, 39, s) rate=14.3631/s
+port eng_b: out engine-unit @(10, 39, s) rate=1.2596/s
+port eng_a: out engine-unit @(21, 39, s) rate=1.21/s
+
+e2 = Stack<cell=Asm3Cell, n=4, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, c=pipe, out=engine-unit, along=ab_out> @(0, 31)
+e1 = Stack<cell=Asm3Cell, n=5, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, c=pipe, out=engine-unit, along=ab_out> @(11, 31)
+pipe = Stack<cell=Asm1Cell, n=1, recipe=pipe, a=iron-plate, out=pipe, mods=[], feeder=fast-inserter, ents="ents/asm1_cell2.ent", along=ab_out> @(22, 31)
+gear = Stack<cell=Asm1Cell, n=1, recipe=iron-gear-wheel, a=iron-plate, out=iron-gear-wheel, mods=[{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}], feeder=fast-inserter, along=ab_out> @(33, 31)
+st = Stack<cell=FurnCell, n=9, plate=steel-plate, ore=iron-plate, along=ore_out> @(44, 32)
+fes = Stack<cell=FurnCell, n=8, plate=iron-plate, ore=iron-ore, along=ore_out> @(54, 32)
+fe = Stack<cell=FurnCell, n=5, plate=iron-plate, ore=iron-ore, along=ore_out> @(64, 32)
+
+net fe_: fe_in -> fes[0].ore_in, fe[0].ore_in
+net fs: fes[0].pl_out -> st[0].ore_in
+net fep: fe[0].pl_out -> gear[0].ab_in, pipe[0].ab_in
+net steel: st[0].pl_out -> e1[0].ab_in, e2[0].ab_in
+net gears: gear[0].o_out -> e1[0].ab_in, e2[0].ab_in
+net pipes: pipe[0].o_out -> e1[0].c_in, e2[0].c_in
+net ea: e1[0].o_out -> eng_a
+net eb: e2[0].o_out -> eng_b

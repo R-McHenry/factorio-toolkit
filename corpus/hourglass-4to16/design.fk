@@ -1,0 +1,37 @@
+# hourglass 4to16 (brought from the prototype's hourglass-4to16): the many-to-many router's bench,
+# case `4to16`. 4 producers down x=8, 16 consumers down x=28, two tiles apart, one net `plates`
+# from every producer to every consumer. Each producer is a requester chest (the oracle's bare
+# world has no iron) at the bench's rate; each consumer a provider chest owed 8.8 / 16 = 0.55/s.
+import Chest from "machines.fk"
+
+module Source<item> box (0, 0) (0, 0) {
+  c = Chest<entity=requester-chest> @(0, 0)
+  port take: out $item @cells (0, 0)
+}
+module Box<item> box (0, 0) (0, 0) {
+  c = Chest<entity=passive-provider-chest> @(0, 0)
+  port fill: in $item @cells (0, 0)
+}
+
+p0 = Source<item=iron-plate> @(8, 8)
+p1 = Source<item=iron-plate> @(8, 10)
+p2 = Source<item=iron-plate> @(8, 12)
+p3 = Source<item=iron-plate> @(8, 14)
+c0 = Box<item=iron-plate> @(28, 8)
+c1 = Box<item=iron-plate> @(28, 10)
+c2 = Box<item=iron-plate> @(28, 12)
+c3 = Box<item=iron-plate> @(28, 14)
+c4 = Box<item=iron-plate> @(28, 16)
+c5 = Box<item=iron-plate> @(28, 18)
+c6 = Box<item=iron-plate> @(28, 20)
+c7 = Box<item=iron-plate> @(28, 22)
+c8 = Box<item=iron-plate> @(28, 24)
+c9 = Box<item=iron-plate> @(28, 26)
+c10 = Box<item=iron-plate> @(28, 28)
+c11 = Box<item=iron-plate> @(28, 30)
+c12 = Box<item=iron-plate> @(28, 32)
+c13 = Box<item=iron-plate> @(28, 34)
+c14 = Box<item=iron-plate> @(28, 36)
+c15 = Box<item=iron-plate> @(28, 38)
+
+net plates: p0.take rate=2.2/s, p1.take rate=2.2/s, p2.take rate=2.2/s, p3.take rate=2.2/s -> c0.fill rate=0.55/s, c1.fill rate=0.55/s, c2.fill rate=0.55/s, c3.fill rate=0.55/s, c4.fill rate=0.55/s, c5.fill rate=0.55/s, c6.fill rate=0.55/s, c7.fill rate=0.55/s, c8.fill rate=0.55/s, c9.fill rate=0.55/s, c10.fill rate=0.55/s, c11.fill rate=0.55/s, c12.fill rate=0.55/s, c13.fill rate=0.55/s, c14.fill rate=0.55/s, c15.fill rate=0.55/s

@@ -1,0 +1,20 @@
+# Status 2026-12-12 (rebuilt after router commit 0514e1b, same figures): written, not admitted. Rounds 1-4 lay the same one-lane layout; oracle 7.5/s
+# in all (c0..c12 0.55, c13 0.2, c14 0.05, c15 0). Judge: every consumer 0.
+source design.fk
+game 2.1.27
+own c0.fill 0.55
+own c1.fill 0.55
+own c2.fill 0.55
+own c3.fill 0.55
+own c4.fill 0.55
+own c5.fill 0.55
+own c6.fill 0.55
+own c7.fill 0.55
+own c8.fill 0.55
+own c9.fill 0.55
+own c10.fill 0.55
+own c11.fill 0.55
+own c12.fill 0.55
+own c13.fill 0.55
+own c14.fill 0.55
+own c15.fill 0.55

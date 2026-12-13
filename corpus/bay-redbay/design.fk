@@ -12,7 +12,8 @@ module Beacon<speed = [{id: {name: "speed-module-2"}, items: {in_inventory: [{in
   set b: items = $speed
 }
 
-# One crafter (3x3) with its modules: the recipe sets what it takes and makes.
+# One crafter (3x3) with its modules: the recipe sets what it takes and makes. Every net that
+# feeds it ends at `feed`, each with its own inserter.
 module Crafter<entity, recipe, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}]}}]> box (-1, -1) (1, 1) {
   m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
   set m: items = $mods
@@ -35,7 +36,8 @@ module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
 }
 
 # One red science cell, 10 wide and 11 tall: a gear maker between two pack makers. Iron plates
-# on the west belt's left lane, copper on its right; packs down the east belt.
+# on the west belt's left lane, copper on its right; packs down the east belt. One net carries
+# the belt to all three makers: each machine's `feed` takes only its own recipe's items from it.
 module SciCell<belt = express-transport-belt, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}]> box (0, 0) (9, 10) {
   c = Literal<file="ents/sci_cell.ent", belt=$belt> @(0, 0)
   b1 = Beacon @(1, 1)
@@ -48,14 +50,15 @@ module SciCell<belt = express-transport-belt, mods = [{id: {name: "productivity-
   port in_out: out iron-plate | copper-plate @(3, 0, n)
   port r_in: in automation-science-pack @(9, 0, n)
   port r_out: out automation-science-pack @(9, 10, s)
-  net fe: in_in -> in_out, g.feed
-  net cu: in_in -> in_out, p1.feed, p2.feed
+  net a: in_in -> in_out, g.feed, p1.feed, p2.feed
   net k: g.take -> p1.feed, p2.feed
   net r: r_in, p1.take, p2.take -> r_out
 }
 
 # One chain: half the bay. Iron lines FeA and FeB (5 furnaces each) and copper (6), two science
-# lines of 3 cells; the plates meet on the heads' row.
+# lines of 3 cells; the plates meet on the heads' row. Every Stack grows north from its head (cell
+# 0, the south end): ore and the plate inputs go north, plates and packs come back south and
+# leave by cell 0 (`[0].pl_out`, `[0].r_out`).
 module RedChain box (0, 0) (53, 43) {
   fea = Stack<cell=FurnCell, n=5, plate=iron-plate, ore=iron-ore, along=ore_out> @(0, 32)
   feb = Stack<cell=FurnCell, n=5, plate=iron-plate, ore=iron-ore, along=ore_out> @(10, 32)
@@ -67,9 +70,9 @@ module RedChain box (0, 0) (53, 43) {
   port red: out automation-science-pack @(52, 43, s)
   net fe: fe_in -> fea[0].ore_in, feb[0].ore_in
   net cu_: cu_in -> cu[0].ore_in
-  net fep: fea[-1].pl_out, feb[-1].pl_out -> s1[0].in_in, s2[0].in_in
-  net cup: cu[-1].pl_out -> s1[0].in_in, s2[0].in_in
-  net out: s1[-1].r_out, s2[-1].r_out -> red
+  net fep: fea[0].pl_out, feb[0].pl_out -> s1[0].in_in, s2[0].in_in
+  net cup: cu[0].pl_out -> s1[0].in_in, s2[0].in_in
+  net out: s1[0].r_out, s2[0].r_out -> red
 }
 
 port s0n: in copper-ore @(0, 4, w) rate=6.0004/s

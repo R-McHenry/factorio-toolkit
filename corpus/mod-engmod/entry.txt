@@ -1,0 +1,11 @@
+# Status 2026-12-12 (rebuilt after router commit 0514e1b, same figures): written, routes every net from round 2 with nothing leaking, not complete at
+# any round and not admitted. Round 4's judge: 5 nets unresolved, the cells' own inserters short
+# under the default force (hands 1): yellow furnace feeds 0.857/s of 1.3-1.9, the gear and pipe
+# feeds 2.5/s of 7.5 and 4.75. Routed oracle (default force): eng_a 0.706 of 1.21, eng_b 0.700 of
+# 1.25; with research all (the old corpus's force, hands 4/12) the same layout gives eng_a 1.211,
+# eng_b 1.250. Lua mode gives 1.211 and 1.244: it moves items past the cells' inserters, so it
+# does not see them.
+source design.fk
+game 2.1.27
+own .eng_a 1.211
+own .eng_b 1.244

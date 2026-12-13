@@ -1,0 +1,12 @@
+# Status 2026-12-12 (rebuilt after router commit 0514e1b, same figures): written, not admitted; the toolkit stops it. The balancer's inner net and
+# the eight outer nets meet at the balancer's ports and are joined into one net (a0); the router
+# routes that net from the design's inputs to its outputs directly and never joins the balancer's
+# own (Literal) belts: rounds 1, 2 and 4 fail "nowhere to start from", round 3 lays a belt from i0
+# round the balancer to o0, and the judge reports .i0 -> .o1..o3 not connected.
+# Lua mode: each output 15/s.
+source design.fk
+game 2.1.27
+own .o0 15
+own .o1 15
+own .o2 15
+own .o3 15

@@ -1,0 +1,44 @@
+# hourglass wall (brought from the prototype's hourglass-wall): the many-to-many router's bench,
+# case `wall`. 12 producers down x=8, 12 consumers down x=28, two tiles apart, one net `plates`
+# from every producer to every consumer. Each producer is a requester chest (the oracle's bare
+# world has no iron) at the bench's rate; each consumer a provider chest owed 12 / 12 = 1/s.
+# A wall three cells thick (x 17..19) crosses the whole routing box with one free cell at
+# y=19: it is ground the router may not use, written in build.py as cells to keep off (Z4, Z5);
+# nothing stands there, so the oracle measures the layout without it.
+import Chest from "machines.fk"
+
+module Source<item> box (0, 0) (0, 0) {
+  c = Chest<entity=requester-chest> @(0, 0)
+  port take: out $item @cells (0, 0)
+}
+module Box<item> box (0, 0) (0, 0) {
+  c = Chest<entity=passive-provider-chest> @(0, 0)
+  port fill: in $item @cells (0, 0)
+}
+
+p0 = Source<item=iron-plate> @(8, 8)
+p1 = Source<item=iron-plate> @(8, 10)
+p2 = Source<item=iron-plate> @(8, 12)
+p3 = Source<item=iron-plate> @(8, 14)
+p4 = Source<item=iron-plate> @(8, 16)
+p5 = Source<item=iron-plate> @(8, 18)
+p6 = Source<item=iron-plate> @(8, 20)
+p7 = Source<item=iron-plate> @(8, 22)
+p8 = Source<item=iron-plate> @(8, 24)
+p9 = Source<item=iron-plate> @(8, 26)
+p10 = Source<item=iron-plate> @(8, 28)
+p11 = Source<item=iron-plate> @(8, 30)
+c0 = Box<item=iron-plate> @(28, 8)
+c1 = Box<item=iron-plate> @(28, 10)
+c2 = Box<item=iron-plate> @(28, 12)
+c3 = Box<item=iron-plate> @(28, 14)
+c4 = Box<item=iron-plate> @(28, 16)
+c5 = Box<item=iron-plate> @(28, 18)
+c6 = Box<item=iron-plate> @(28, 20)
+c7 = Box<item=iron-plate> @(28, 22)
+c8 = Box<item=iron-plate> @(28, 24)
+c9 = Box<item=iron-plate> @(28, 26)
+c10 = Box<item=iron-plate> @(28, 28)
+c11 = Box<item=iron-plate> @(28, 30)
+
+net plates: p0.take rate=1/s, p1.take rate=1/s, p2.take rate=1/s, p3.take rate=1/s, p4.take rate=1/s, p5.take rate=1/s, p6.take rate=1/s, p7.take rate=1/s, p8.take rate=1/s, p9.take rate=1/s, p10.take rate=1/s, p11.take rate=1/s -> c0.fill rate=1/s, c1.fill rate=1/s, c2.fill rate=1/s, c3.fill rate=1/s, c4.fill rate=1/s, c5.fill rate=1/s, c6.fill rate=1/s, c7.fill rate=1/s, c8.fill rate=1/s, c9.fill rate=1/s, c10.fill rate=1/s, c11.fill rate=1/s

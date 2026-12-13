@@ -1,1 +1,14 @@
+# Status 2026-12-12 (rebuilt after router commit 0514e1b, same figures): written, not admitted; the toolkit stops it (each cause has a repro in the
+# corpus4 scratch folder of the run that wrote this):
+# - the router lays route pieces for a net the cell's own (Literal) inserters already carry: the
+#   gear nets `k` get belts laid onto the science belt (gears leak onto it), or fail "nowhere to
+#   start from" where the gear maker is boxed in; and the plate nets `fep`/`cup` then find "no
+#   consumer end of the net could be placed" at the science line's head;
+# - Lua mode credits the design's ends out_a/out_b with 0.47/s while the chains make 8.8/s and
+#   the boundary ports c1.red/c2.red take 8.33/s: the figure at the ends is not the design's;
+# Judge on round 4: out_a/out_b 8.333 met, cup unrouted; routed oracle out_a/out_b 0/s (no copper).
+# Lua mode (machines): 24 pack makers make 17.6/s, c1.red and c2.red 8.328/s each.
 source design.fk
+game 2.1.27
+reason 2026-12-12 | the products leave by each Stack's cell 0 ([0].pl_out, [0].r_out), not [-1] | every Stack grows north from its head, so [-1].pl_out was a mated port and the head's open end was named by no net
+reason 2026-12-12 | one inner net `a` carries the science cell's belt to its three makers; the gear hand-off net `k` ends at the pack makers' same `feed` | two inner nets on one port joined everything into one net

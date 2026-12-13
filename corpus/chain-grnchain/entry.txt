@@ -1,0 +1,10 @@
+# Status 2026-12-12 (rebuilt after router commit 0514e1b, same figures): written, not admitted; the toolkit stops it. As in bay-redbay: the router
+# lays route pieces for the hand-off nets `k` the cells' own (Literal) inserters already carry
+# (gr/0/k, ins/0/k "nowhere to start from", gr/1/k, ins/1/k laid and leaking, tb/0/k on another
+# net's tile), and `cup`, `circ` find "no consumer end of the net could be placed" at the heads.
+# Round 4: 5 nets not routed, 4 leaking. Judge .grn 7.32 met; routed oracle .grn 0/s.
+# Lua mode: 14 pack makers make 7.322/s (old oracle, routed, research all: 7.367 of 7.513).
+source design.fk
+game 2.1.27
+own .grn 7.322
+reason 2026-12-12 | grn ask 7.513/s to 7.32/s | Lua mode makes 7.322/s of the 7.513/s the 14 pack makers nominally make (short by design, C4); the old oracle measured 7.367/s on its routed layout
