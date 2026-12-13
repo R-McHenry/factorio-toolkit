@@ -19,7 +19,7 @@ import struct
 import time
 
 __all__ = ["LinkError", "Rcon", "connect", "lua_one_line", "assert_safe", "lua_text", "q",
-           "read_answer", "read_output", "chunks", "CHUNK"]
+           "read_answer", "read_file", "read_output", "chunks", "CHUNK"]
 
 #: the longest piece of data one command carries (a blueprint string goes in pieces of this)
 CHUNK = 3000
@@ -174,10 +174,10 @@ def connect(host: str = "127.0.0.1", port: int = 27015, password: str = "",
     return Rcon(host, port, password, script_output=script_output)
 
 
-def read_answer(rcon, rel: str, *, keep: bool = True, wait: float | None = None):
-    """The answer file ``rel`` (e.g. ``fk/read-1.json``) of script-output as JSON. The game
-    writes it on its own thread after the reply, so wait for it, and for its JSON to be whole."""
-    base = getattr(rcon, "script_output", None)
+def read_file(base: str | None, rel: str, *, keep: bool = True, wait: float | None = None):
+    """The answer file ``rel`` (e.g. ``fk/read-1.json``) of the script-output folder ``base`` as
+    JSON. The game writes it on its own thread after the reply, so wait for it, and for its JSON
+    to be whole."""
     if not base:
         raise LinkError("a long answer lands in the game's script-output folder: give "
                         "script_output in game.json (or FK_SCRIPT_OUTPUT)")
@@ -200,10 +200,19 @@ def read_answer(rcon, rel: str, *, keep: bool = True, wait: float | None = None)
     return data
 
 
-def read_output(rcon, code: str, tag: str, what: str, keep: bool = False):
+def read_answer(rcon, rel: str, *, keep: bool = True, wait: float | None = None):
+    """The answer file ``rel`` of the script-output folder of ``rcon``'s game, as JSON."""
+    return read_file(getattr(rcon, "script_output", None), rel, keep=keep, wait=wait)
+
+
+def read_output(rcon, code: str, tag: str, what: str, keep: bool = False, base: str | None = None):
     """Run Lua that writes ``fk/<tag>.json`` into script-output and replies with a count;
-    return the file's JSON."""
+    return the file's JSON. ``base`` is the script-output folder where the link does not know
+    it."""
     n = rcon.lua(code)
     if not n.strip().isdigit():
         raise LinkError(f"{what} failed: {n.strip()[:300]}")
-    return read_answer(rcon, f"fk/{tag}.json", keep=keep)
+    rel = f"fk/{tag}.json"
+    if base:
+        return read_file(base, rel, keep=keep)
+    return read_answer(rcon, rel, keep=keep)

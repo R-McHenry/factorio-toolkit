@@ -15,6 +15,7 @@ position of the game is made only by ``fk.geom.boundary``.
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 import math
 from dataclasses import dataclass
@@ -158,25 +159,41 @@ def _anchor(layout, catalog):
     return box, boundary.to_game((box[0] - low[0], box[1] - low[1]), size)
 
 
-def _with_pole_set(game, want, catalog):
+def _with_pole_set(game, layout, at, want, catalog):
     """The layout to send: with every pole in reach of the poles it lays, standing or ghost, and
-    the layout's wires among them all (Y14, ``fk.circuits.copper.paste_set``). The layout itself
-    where the copper module is not there yet."""
+    the layout's wires among them all (Y14, ``fk.circuits.copper.paste_set``, which wants the
+    reading matched to the layout). The layout as it is where the copper module is not there."""
     poles = [k for k, e in want.entities.items() if catalog.kind(e.name) == "electric-pole"]
     if not poles:
         return want
     try:
         from ..circuits import copper
         from ..facts import rates
-        from . import read as _read
+        from ..geom import Mismatch
+        from . import read as _read, match as _match
         reach = max(math.ceil(float(rates.wire_reach(want.entities[k].name, catalog) or 0))
                     for k in poles)
         b = want.box(catalog)
         around = (b[0] - reach, b[1] - reach, b[2] + reach, b[3] + reach)
-        got = copper.paste_set(want, poles, _read.read(game, around, catalog=catalog), catalog)
+        rd = _match.match(_read.read(game, around, catalog=catalog), layout, at=at,
+                          catalog=catalog)
+        ps = copper.paste_set(layout, poles, rd, catalog, at=at)
     except NotImplementedError:
         return want
-    return got if isinstance(got, Layout) else want
+    extra = {}
+    for k, e in ps.entities.items():
+        if k in want.entities:
+            continue
+        try:
+            x, y = want.xy(e)
+            d = want.dir(e)
+        except Mismatch:
+            x, y = rd.layout.xy(e)
+            d = rd.layout.dir(e)
+        extra[k] = want.entity(k, e.name, x, y, d, e.attrs)
+    wires = {(w.colour, w.a, w.b): w for w in tuple(want.wires) + tuple(ps.wires)}
+    return dataclasses.replace(want, entities={**want.entities, **extra},
+                               wires=tuple(wires[k] for k in sorted(wires)))
 
 
 def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = None,
@@ -201,7 +218,7 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     by = name or layout.name or "paste"
     if not want.entities:
         return _finish(game, "paste", {"name": by, "at": list(at)}, by=by)
-    sending = _with_pole_set(game, want, catalog)
+    sending = _with_pole_set(game, layout, at, want, catalog)
     bp = blueprint.encode(blueprint.to_blueprint(sending, catalog))
     box, (ax, ay) = _anchor(sending, catalog)
     x0, y0, x1, y1 = game_area(box)

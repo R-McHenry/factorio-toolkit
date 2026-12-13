@@ -3,7 +3,7 @@
 Every command is a function that returns data; this module parses the words, calls the one
 function, and prints what it returned. Nothing is computed here.
 
-    fk build [SCRIPT | SOURCE.fk] [--fresh] [--background] | fk build status|stop     B5, B6
+    fk build [SCRIPT | SOURCE.fk] [--fresh] [--background] | fk build status|stop|wait     B5, B6
     fk seeds LAYOUT NET                                                               S5
     fk picture LAYOUT [--box X0,Y0,X1,Y1] [--zoom N] [--terrain FILE] [--empty]       V1
     fk ratio ITEM RATE                                                                K24
@@ -17,85 +17,555 @@ function, and prints what it returned. Nothing is computed here.
     fk corpus [NAME ...]                                                              C1
     fk check power|robots|beacons LAYOUT                                              Q11
 
-The write commands act on the live game, or on the planner with ``--sim`` (K17).
+The write commands act on the live game, or on the planner with ``--sim`` (K17). A command that
+reads or writes a game takes ``--folder DIR`` (the game folder, default the current one).
+``fk CMD --help`` says each command's words. The exit code is 0 when the command found nothing
+wrong, 1 when it returned findings (a build: the verdict is short), 2 when it was used wrongly
+or the source did not read, 3 for a build that was stopped.
 """
 from __future__ import annotations
 
+import argparse
+import os
+import sys
+
 __all__ = ["main", "COMMANDS"]
 
+OK, FOUND, MISUSE, STOPPED = 0, 1, 2, 3
 
-def _print(result) -> int:
-    """Print what a function returned (B7): its report lines, then its findings."""
-    for line in getattr(result, "lines", ()) or ():
+
+# -- shared helpers --------------------------------------------------------------------------
+
+def _parser(name: str, desc: str) -> argparse.ArgumentParser:
+    return argparse.ArgumentParser(prog=f"fk {name}", description=desc, allow_abbrev=False)
+
+
+def _findings(result):
+    return tuple(getattr(result, "findings", ()) or ())
+
+
+def _code(result) -> int:
+    """The exit code a result earns: 1 when it holds a finding that is not a warning."""
+    return FOUND if any(not getattr(f, "warning", False) for f in _findings(result)) else OK
+
+
+def _print(result, summary: str = "") -> int:
+    """Print what a function returned (B7): its report lines, else its findings, else a
+    ``summary``. Returns the exit code the findings earn."""
+    lines = tuple(getattr(result, "lines", ()) or ())
+    if not lines:
+        lines = tuple(f.text() for f in _findings(result))
+    for line in lines:
         print(line)
-    if not getattr(result, "lines", None) and result is not None:
+    if not lines and summary:
+        print(summary)
+    elif not lines and result is not None and not hasattr(result, "findings"):
         print(result)
-    return 0
+    return _code(result)
+
+
+def _area(word: str) -> tuple:
+    try:
+        p = tuple(int(v) for v in word.split(","))
+    except ValueError:
+        p = ()
+    if len(p) != 4:
+        raise _misuse(f"an area is X0,Y0,X1,Y1 (first and last cell), got {word!r}")
+    return p
+
+
+def _at(word: str | None) -> tuple:
+    """``@X,Y[,R]`` -> (x, y, r)."""
+    if not word:
+        return (0, 0, 0)
+    try:
+        p = [int(v) for v in word.lstrip("@").split(",")]
+    except ValueError:
+        p = []
+    if len(p) not in (2, 3):
+        raise _misuse(f"a place is @X,Y or @X,Y,R, got {word!r}")
+    return (p[0], p[1], p[2] if len(p) == 3 else 0)
+
+
+def _misuse(msg: str):
+    from .report import Misuse
+    return Misuse(msg)
+
+
+def _pairs(items, what: str) -> dict:
+    out = {}
+    for it in items or ():
+        k, eq, v = it.partition("=")
+        if not eq:
+            raise _misuse(f"{what} is written KEY=VALUE, got {it!r}")
+        out[k] = v
+    return out
+
+
+def _game(opts):
+    """The game a command talks to: the live game of the folder, or the planner (K17)."""
+    folder = os.path.abspath(opts.folder)
+    if getattr(opts, "sim", False):
+        from .planner.game import attach
+        return attach(folder)
+    from .game.game import open_game
+    return open_game(folder)
+
+
+def _game_args(p, sim: bool = True):
+    p.add_argument("--folder", default=".", help="the game folder (default: here)")
+    if sim:
+        p.add_argument("--sim", action="store_true", help="act on the planner, not the live game")
+
+
+# -- build -----------------------------------------------------------------------------------
+
+def _out_of(script, out) -> str:
+    """Where a build keeps its files (the same rule as ``run_script``: ``out`` beside the
+    script or source, or here)."""
+    if out:
+        return os.path.abspath(out)
+    base = os.path.dirname(os.path.abspath(script)) if script else os.getcwd()
+    return os.path.join(base, "out")
 
 
 def cmd_build(args) -> int:
-    # STUB: fk.build.context.run_script / fk.build.background; a .fk argument or no script runs
-    # fk/build/default_build.py (B5)
-    raise NotImplementedError
+    """fk build (B5, B6): run a script under the run context, in the foreground or the
+    background; ``status``, ``stop`` and ``wait`` speak to a background build."""
+    from .build import background
+    p = _parser("build", "Run a build script (B6), or the default build when there is none "
+                "(B5). A .fk argument is the source the default build reads. "
+                "`fk build status|stop|wait` speak to a background build of the same --out.")
+    p.add_argument("words", nargs="*", help="[status|stop|wait] [SCRIPT | SOURCE.fk]")
+    p.add_argument("--fresh", action="store_true", help="forget what the last build saved")
+    p.add_argument("--background", action="store_true", help="run it in a process of its own")
+    p.add_argument("--out", help="the build's folder (default: out beside the script)")
+    p.add_argument("--seconds", type=float, default=600.0, help="wait: at most this long")
+    p.add_argument("--child", action="store_true", help=argparse.SUPPRESS)
+    p.add_argument("--argv", nargs=argparse.REMAINDER, default=[],
+                   help="the words the script's own sys.argv gets (last)")
+    o = p.parse_args(args)
+    words = list(o.words)
+    sub = None
+    if words and words[0] in ("status", "stop", "wait") and not os.path.exists(words[0]):
+        sub = words.pop(0)
+    script = words[0] if words else None
+    if len(words) > 1:
+        raise _misuse("fk build takes one script or source; give the script its own words "
+                      "after --argv")
+    out = _out_of(script, o.out)
+    if sub == "status":
+        s = background.status(out)
+        for line in s["lines"]:
+            print(line)
+        return int(s["exit"] or 0) if s["state"] == "done" else OK
+    if sub == "stop":
+        if background.request_stop(out):
+            print(f"fk build stop: asked; the build stops before its next step or net ({out})")
+            return OK
+        print(f"fk build stop: no build runs with out {out}")
+        return FOUND
+    if sub == "wait":
+        s = background.wait(out, o.seconds)
+        for line in s["lines"]:
+            print(line)
+        return int(s["exit"] or 0) if s["state"] == "done" else (FOUND if s["running"] else OK)
+    if o.background:
+        r = background.start(script or "", out, fresh=o.fresh, argv=tuple(o.argv))
+        print(f"fk build: started in the background (pid {r['pid']}); its lines go to "
+              f"{os.path.join(out, background.LOG)}, its steps to "
+              f"{os.path.join(out, background.PROGRESS)}; `fk build status|stop|wait` "
+              f"(with the same --out {out})")
+        return OK
+    return _build_here(script, out, o)
 
+
+def _build_here(script, out, o) -> int:
+    """The build itself, in this process; ``--child`` keeps the background state (B6)."""
+    from .build import background
+    from .build.context import run_script
+    child = o.child
+    if child:
+        background.mark(out, state="running", pid=os.getpid())
+    code = MISUSE
+    try:
+        built = run_script(script or "", out, fresh=o.fresh, argv=tuple(o.argv))
+        for path in built.written:
+            print(f"wrote {path}")
+        shown = [f for f in built.findings if not getattr(f, "warning", False)]
+        if shown:
+            print(f"{len(shown)} findings:")
+            for f in shown:
+                print("  " + f.text())
+        if built.stopped:
+            code = STOPPED
+        else:
+            code = OK if built.verdict is not None and built.verdict.complete else FOUND
+        return code
+    except Exception as exc:                    # noqa: BLE001 - the state must say how it ended
+        if child:
+            background.mark(out, state="done", exit=MISUSE, ended=_now(), error=repr(exc))
+            child = False
+        raise
+    finally:
+        if child:
+            background.mark(out, state="done", exit=code, ended=_now())
+
+
+def _now() -> float:
+    import time
+    return time.time()
+
+
+# -- the layout commands ---------------------------------------------------------------------
 
 def cmd_seeds(args) -> int:
-    from .layout.text import load
-    from .router.seeds import seed_lines
-    for line in seed_lines(load(args[0]), args[1]):
+    from . import api
+    p = _parser("seeds", "The entity lines of a net's route as it stands: what to write after "
+                "`seed NET:` to hold it (S5).")
+    p.add_argument("layout")
+    p.add_argument("net")
+    o = p.parse_args(args)
+    for line in api.seed_lines(api.read_layout(o.layout), o.net):
         print(line)
-    return 0
+    return OK
 
 
 def cmd_picture(args) -> int:
-    # STUB: parse --box --zoom --terrain --empty; fk.picture.picture
-    raise NotImplementedError
+    from . import api
+    p = _parser("picture", "Draw a layout to an image file (V1).")
+    p.add_argument("layout")
+    p.add_argument("-o", "--output", help="the image (default: the layout's name, .png)")
+    p.add_argument("--box", help="X0,Y0,X1,Y1: the cells to show (default: the layout's box "
+                   "plus 2, V5)")
+    p.add_argument("--zoom", type=int, default=64, help="pixels a cell (V5)")
+    p.add_argument("--terrain", help="a terrain file, for the ground (V3)")
+    p.add_argument("--empty", action="store_true", help="draw the nets empty (V4)")
+    p.add_argument("--design", help="the source the layout was built from, for what each lane "
+                   "holds (V4)")
+    p.add_argument("--factorio", help="the game's executable (default: env FK_FACTORIO)")
+    o = p.parse_args(args)
+    layout = api.read_layout(o.layout)
+    design = api.elaborate(o.design) if o.design else None
+    terrain = api.read_terrain(o.terrain) if o.terrain else None
+    path = o.output or os.path.splitext(o.layout)[0] + ".png"
+    r = api.picture(layout, path, design=design, box=_area(o.box) if o.box else None,
+                    zoom=o.zoom, terrain=terrain, empty=o.empty, factorio=o.factorio)
+    if r.drawn:
+        _print(r, f"picture: {r.path}, {r.size[0]}x{r.size[1]} pixels, cells {r.box}, "
+                  f"zoom {r.zoom}")
+        return OK
+    _print(r, f"picture: not drawn: {r.why}")
+    return FOUND
 
 
 def cmd_ratio(args) -> int:
-    # STUB
-    raise NotImplementedError
+    from . import api
+    p = _parser("ratio", "The machines and raw inputs a rate of an item takes (K24).")
+    p.add_argument("item")
+    p.add_argument("rate", type=float, help="items per second")
+    p.add_argument("--machine", action="append", default=[], metavar="KEY=MACHINE",
+                   help="the machine for a recipe category or recipe")
+    p.add_argument("--modules", action="append", default=[], metavar="KEY=MOD[,MOD]",
+                   help="modules in a machine or recipe's machines")
+    p.add_argument("--recipe", action="append", default=[], metavar="ITEM=RECIPE",
+                   help="the recipe to make an item by, where it has several")
+    p.add_argument("--raw", action="append", default=[], metavar="ITEM",
+                   help="an item to treat as a raw input")
+    p.add_argument("--mining-productivity", type=int, default=0, help="the research level")
+    o = p.parse_args(args)
+    mods = {k: tuple(v.split(",")) for k, v in _pairs(o.modules, "--modules").items()}
+    r = api.ratio(o.item, o.rate, machines=_pairs(o.machine, "--machine") or None,
+                  modules=mods or None, recipes=_pairs(o.recipe, "--recipe") or None,
+                  raw=tuple(o.raw), mining_productivity=o.mining_productivity)
+    return _print(r)
 
 
 def cmd_terrain(args) -> int:
-    # STUB
-    raise NotImplementedError
+    from . import api
+    from .terrain import file as tfile
+    p = _parser("terrain", "Read the ground of an area of a game into a terrain file (Z2): "
+                "`fk terrain read AREA -o FILE`; `fk terrain info FILE` says what a file holds.")
+    p.add_argument("word", choices=("read", "info"))
+    p.add_argument("target", help="read: X0,Y0,X1,Y1; info: the file")
+    p.add_argument("-o", "--output", help="read: the terrain file to write")
+    _game_args(p)
+    o = p.parse_args(args)
+    if o.word == "info":
+        t = api.read_terrain(o.target)
+    else:
+        if not o.output:
+            raise _misuse("fk terrain read AREA -o FILE: name the file to write")
+        from .terrain.read import read_terrain
+        t = read_terrain(_game(o), _area(o.target))
+        tfile.save(t, o.output)
+        print(f"wrote {o.output}")
+    n = lambda g: sum(len(v) for v in g.values())          # noqa: E731
+    print(f"terrain {t.surface} {t.box}: {n(t.blocked)} blocked cells, {n(t.resources)} resource "
+          f"cells, {len(t.cliffs)} cliffs, {len(t.trees)} trees, {n(t.rocks or {})} rocks, "
+          f"{n(t.nests or {})} nests, {len(t.ungenerated)} ungenerated cells")
+    return OK
 
+
+# -- the game: reading ------------------------------------------------------------------------
 
 def cmd_view(word, args) -> int:
-    # STUB: fk.game.read.read then the view of fk.game.views named by word
-    raise NotImplementedError
+    """read | inspect | walk | census | stock (X1, X2): read an area of a game, then show it."""
+    from .game import read as gread, views
+    from .layout import text as ltext
+    p = _parser(word, {
+        "read": "Read an area of a game; -o FILE keeps the reading (X1).",
+        "inspect": "What stands in an area, a line for each entity (X2).",
+        "walk": "One net walked from its drivers to its consumers (X2).",
+        "census": "The entities of an area counted (X2).",
+        "stock": "The items of an area counted (X2)."}[word])
+    p.add_argument("area", help="X0,Y0,X1,Y1")
+    if word == "walk":
+        p.add_argument("net", help="a declared net's path or a found net's name")
+    p.add_argument("--layout", help="a layout the area is meant to hold: names and nets come "
+                   "from it")
+    p.add_argument("--at", default="@0,0", help="where the layout stands, @X,Y[,R]")
+    if word == "read":
+        p.add_argument("-o", "--output", help="write the reading to this file")
+    if word == "inspect":
+        p.add_argument("--limit", type=int, default=150)
+        p.add_argument("--names", nargs="*", default=[], help="only these entities")
+        p.add_argument("--ghosts", action="store_true", help="only ghosts")
+        p.add_argument("--carry", nargs="*", default=[], help="only carriers holding these items")
+    _game_args(p, sim=True)
+    o = p.parse_args(args)
+    reading = gread.read(_game(o), _area(o.area))
+    layout = ltext.load(o.layout) if o.layout else None
+    at = _at(o.at)
+    if word == "read":
+        n = len(reading.layout.entities)
+        if o.output:
+            from .game.reading import dump
+            dump(reading, o.output)
+            print(f"wrote {o.output}")
+        print(f"read: {n} entities in {','.join(str(v) for v in reading.area)} at tick "
+              f"{reading.tick}")
+        return OK
+    if word == "inspect":
+        v = views.inspect(reading, layout, limit=o.limit, names=tuple(o.names), ghosts=o.ghosts,
+                          carry=tuple(o.carry), at=at)
+    elif word == "walk":
+        v = views.walk(reading, o.net, layout, at=at)
+    else:
+        v = (views.census if word == "census" else views.stock)(reading, layout, at=at)
+    return _print(v)
 
 
 def cmd_compare(args) -> int:
-    # STUB
-    raise NotImplementedError
+    """fk compare LAYOUT [@X,Y[,R]]: what the game holds against a layout (X7)."""
+    from .game import compare as gcompare, read as gread
+    from .facts.catalog import Catalog
+    from .layout import ops, text as ltext
+    p = _parser("compare", "Compare a layout, placed at @X,Y[,R], with the game: what only the "
+                "game has, what only the layout has, and what differs (X7).")
+    p.add_argument("layout")
+    p.add_argument("at", nargs="?", default="@0,0")
+    p.add_argument("--area", help="X0,Y0,X1,Y1: the cells to read (default: the layout's box)")
+    _game_args(p)
+    o = p.parse_args(args)
+    layout = ltext.load(o.layout)
+    at = _at(o.at)
+    if o.area:
+        area = _area(o.area)
+    else:
+        placed = ops.turned(layout, at[2]) if at[2] else layout
+        box = placed.box(Catalog.load())
+        if box is None:
+            raise _misuse(f"{o.layout} has no entities to compare")
+        area = (box[0] + at[0], box[1] + at[1], box[2] + at[0], box[3] + at[1])
+    c = gcompare.compare(gread.read(_game(o), area), layout, at=at)
+    got = (len(c.game_only), len(c.layout_only), len(c.differs))
+    code = _print(c, f"compare: {got[0]} only in the game, {got[1]} only in the layout, "
+                     f"{got[2]} differ")
+    return FOUND if any(got) else code
 
+
+# -- the game: writing ------------------------------------------------------------------------
 
 def cmd_write(word, args) -> int:
     """A write command: the same words as the plan action (K17)."""
-    # STUB: fk.game.write.ACTIONS[word] on the live game, or the planner with --sim
-    raise NotImplementedError
+    from .game import write as gwrite
+    from .planner.plan import Action
+    from .planner.play import perform
+    p = _parser(word, f"The plan action `{word}` (K17), done at once on the live game, or on "
+                "the planner with --sim. The words after the command are the action's own "
+                "(`fk help` and SPEC part 18 list them).")
+    _game_args(p)
+    o, rest = p.parse_known_args(args)
+    if word not in gwrite.ACTIONS:
+        raise _misuse(f"{word}: not a write action")
+    if word in ("place", "paste") and len(rest) > 1 and "," in rest[1] \
+            and not rest[1].startswith("@"):
+        rest[1] = "@" + rest[1]                  # `fk place NAME X,Y` as the usage line has it
+    game = _game(o)
+    try:
+        r = perform(game, Action(word, tuple(rest), text=" ".join([word, *rest])),
+                    base_dir=os.getcwd(), echo=print)
+    except (IndexError, ValueError) as exc:
+        raise _misuse(f"fk {word}: the words after it do not fit: {exc}") from None
+    if r is None or isinstance(r, str):
+        if r:
+            print(r)
+        return OK
+    n = (len(getattr(r, "laid", ())), len(getattr(r, "removed", ())),
+         len(getattr(r, "changed", ())), len(getattr(r, "wires", ())))
+    return _print(r, f"{word}: {n[0]} laid, {n[1]} removed, {n[2]} changed, {n[3]} wires "
+                     f"(tick {getattr(r, 'tick', 0)})")
 
+
+# -- the planner -------------------------------------------------------------------------------
 
 def cmd_sim(args) -> int:
-    # STUB: fk.planner
-    raise NotImplementedError
+    """fk sim: the planner and its plans (K6, K10-K12, K23)."""
+    from .planner import game as pgame, plan as pplan, play as pplay, record as prec
+    p = _parser("sim", "The planner: a private copy of the run's game (K10). "
+                "start | stop | play PLAN | save NAME | load NAME | saves | compare A B")
+    p.add_argument("word", choices=("start", "stop", "play", "save", "load", "saves", "compare"))
+    p.add_argument("names", nargs="*", help="PLAN, NAME, or the two records to compare")
+    p.add_argument("--map", help="start: the run's map (default: map.zip in the folder)")
+    p.add_argument("--factorio", help="start: the game's executable (default: env FK_FACTORIO)")
+    p.add_argument("--record", help="play: where to save the play's record (K18)")
+    p.add_argument("--fresh", action="store_true", help="play: do not resume from a checkpoint")
+    p.add_argument("--check", action="store_true", help="play: only parse and check the plan")
+    p.add_argument("--folder", default=".", help="the game folder (default: here)")
+    o = p.parse_args(args)
+    folder = os.path.abspath(o.folder)
+
+    def need(n):
+        if len(o.names) != n:
+            raise _misuse(f"fk sim {o.word} takes {n} name(s), got {len(o.names)}")
+
+    if o.word == "start":
+        g = pgame.start(folder, map_file=o.map, factorio=o.factorio)
+        print(f"planner started in {g.root} at tick {g.tick()}")
+        return OK
+    if o.word == "compare":
+        need(2)
+        recs = []
+        for name in o.names:
+            path = name if os.path.exists(name) else os.path.join(
+                folder, "planner", "write", "saves", f"{name}.record.jsonl")
+            recs.append(prec.load(path))
+        return _print(prec.compare(*recs))
+    if o.word == "play":
+        need(1)
+        with open(o.names[0], encoding="utf-8") as f:
+            text = f.read()
+        try:
+            plan = pplan.parse(text)
+            pplan.check(plan)
+        except pplan.PlanError as e:
+            print(f"{o.names[0]}:{e.line}: {e}")
+            return MISUSE
+        if o.check:
+            print(f"{o.names[0]}: the plan reads")
+            return OK
+        game = pgame.attach(folder)
+        rec = pplay.play(plan, game, record=o.record, resume=not o.fresh, echo=print,
+                         base_dir=os.path.dirname(os.path.abspath(o.names[0])), folder=folder)
+        for line in getattr(rec, "undone", ()) or ():
+            print(f"never done: {line}")                                    # K9
+        return FOUND if getattr(rec, "undone", ()) else OK
+    game = pgame.attach(folder)
+    if o.word == "stop":
+        game.stop()
+        print("planner stopped")
+    elif o.word == "save":
+        need(1)
+        game.save(o.names[0])
+        print(f"saved {o.names[0]}")
+    elif o.word == "load":
+        need(1)
+        game.load(o.names[0])
+        print(f"loaded {o.names[0]} (tick {game.tick()})")
+    else:
+        for name in game.saves():
+            print(name)
+    return OK
+
+
+# -- the oracle and the corpus ----------------------------------------------------------------
+
+def _oracle_lines(m, what: str) -> int:
+    lines = tuple(m.lines)
+    if not lines:
+        lines = (f"{what}: {len(m.rows)} connections, {m.ticks} ticks, game {m.game_version}",
+                 *(f"  {r.net} {r.port}: asked {r.asked:g}, got "
+                   f"{'-' if r.got is None else format(r.got, 'g')}" for r in m.rows),
+                 *(f"  not moved: {u}" for u in m.unmoved))
+    for line in lines:
+        print(line)
+    return _code(m)
 
 
 def cmd_oracle(args) -> int:
-    # STUB
-    raise NotImplementedError
+    """fk oracle measure SOURCE LAYOUT | fk oracle lua SOURCE (O2, O6)."""
+    from . import api
+    p = _parser("oracle", "measure SOURCE LAYOUT: build a layout in the oracle's bare world and "
+                "measure asked against got (O2, O5). lua SOURCE: the design's own figure with "
+                "no route (O6, O7).")
+    p.add_argument("word", choices=("measure", "lua"))
+    p.add_argument("source")
+    p.add_argument("layout", nargs="?")
+    p.add_argument("--ticks", type=int, default=3600)
+    p.add_argument("--warmup", type=int, default=1800)
+    p.add_argument("--factorio", help="the game's executable (default: env FK_FACTORIO)")
+    o = p.parse_args(args)
+    design = api.elaborate(o.source)
+    table = api.asks(design)
+    if o.word == "lua":
+        return _oracle_lines(api.lua_mode(design, table, ticks=o.ticks, warmup=o.warmup,
+                                          factorio=o.factorio), "lua mode")
+    if not o.layout:
+        raise _misuse("fk oracle measure SOURCE LAYOUT: name the layout")
+    return _oracle_lines(api.measure(design, api.read_layout(o.layout), table, ticks=o.ticks,
+                                     warmup=o.warmup, factorio=o.factorio), "oracle")
 
 
 def cmd_corpus(args) -> int:
-    # STUB
-    raise NotImplementedError
+    """fk corpus [NAME ...] (C1): the corpus's two results for each design."""
+    from .corpus.run import run
+    p = _parser("corpus", "Run the corpus, or the named entries: whether each design routes "
+                "complete and at which round, and what its consumers carry in the oracle "
+                "against their own figures (C1).")
+    p.add_argument("names", nargs="*")
+    p.add_argument("--no-oracle", action="store_true", help="the first result only")
+    p.add_argument("--root", help="the folder of entries (default: the shipped corpus)")
+    p.add_argument("--factorio", help="the game's executable (default: env FK_FACTORIO)")
+    o = p.parse_args(args)
+    r = run(tuple(o.names) or None, oracle=not o.no_oracle, root=o.root, factorio=o.factorio)
+    return _print(r)
 
+
+# -- checks --------------------------------------------------------------------------------------
 
 def cmd_check(args) -> int:
-    # STUB
-    raise NotImplementedError
+    """fk check power|robots|beacons LAYOUT (Q11)."""
+    from . import api
+    p = _parser("check", "A cover's check on a layout as it stands (Q11): findings, whatever "
+                "laid it. beacons takes KEY=COUNT words (the beacons each entity wants); "
+                "robots takes logistic or construction (default logistic).")
+    p.add_argument("word", choices=("power", "robots", "beacons"))
+    p.add_argument("layout")
+    p.add_argument("rest", nargs="*")
+    o = p.parse_args(args)
+    layout = api.read_layout(o.layout)
+    if o.word == "power":
+        found = api.check_power(layout)
+    elif o.word == "robots":
+        found = api.check_robots(layout, o.rest[0] if o.rest else "logistic")
+    else:
+        found = api.check_beacons(layout, {k: int(v) for k, v in _pairs(o.rest, "beacons").items()})
+    for f in found:
+        print(f.text())
+    if not found:
+        print(f"check {o.word}: nothing found")
+    return FOUND if any(not getattr(f, "warning", False) for f in found) else OK
 
 
 _VIEWS = ("read", "inspect", "walk", "census", "stock")
@@ -112,9 +582,26 @@ COMMANDS.update({w: (lambda a, w=w: cmd_write(w, a)) for w in _WRITES})
 def main(argv) -> int:
     if not argv or argv[0] in ("-h", "--help", "help"):
         print(__doc__)
-        return 0
+        return OK
     cmd = COMMANDS.get(argv[0])
     if cmd is None:
         print(f"fk: no command {argv[0]!r}; `fk help` lists them")
-        return 2
-    return cmd(argv[1:])
+        return MISUSE
+    from .report import Broken, Misuse
+    from .lang.tokens import FkSyntaxError
+    from .game.link import LinkError
+    try:
+        return cmd(argv[1:])
+    except SystemExit as e:                      # argparse: --help, or a word it did not read
+        return e.code if isinstance(e.code, int) else MISUSE
+    except Misuse as e:
+        print(f"fk {argv[0]}: {e}")
+    except Broken as e:
+        print(f"fk {argv[0]}: broken: {e}")
+    except FkSyntaxError as e:
+        print(e)
+    except LinkError as e:
+        print(f"fk {argv[0]}: the game: {e}")
+    except FileNotFoundError as e:
+        print(f"fk {argv[0]}: no such file: {e.filename}")
+    return MISUSE

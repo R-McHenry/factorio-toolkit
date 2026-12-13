@@ -10,18 +10,88 @@ connections, advance time, and measure through toolkit calls. It may not run its
 reading that is missing is added to the toolkit as a call (O3). Time is counted in game ticks:
 the same layout, test, tick count and game version give the same result (O4). A measurement has
 the judge table's shape: asked against got, for each connection (O5).
+
+**Connections** (O2, O5). A connection of the test is a *port of the design*: each row of the ask
+table (``fk.asks.table.AskTable``) names one. ``design.resolved(port)`` gives the port's cells or
+edge in the design's system; the oracle finds what stands there in the placed layout:
+
+- a **cell port**, or an edge port whose outside cell is built on: the chest or crafting machine
+  of the layout on those cells (or the entity the port names as ``machine``). A chest is
+  supplied or sunk by topping it up or draining it; a machine is measured by its finished
+  recipes, and its ingredients are topped up when no net feeds it, its output emptied when no net
+  takes it.
+- an **edge port** with nothing built on the cell just outside it (a loose end of the world): a
+  stand-in on that cell: a steel chest and a loader on it (one lane: a belt and a loader
+  side-loading it; a pipe port: a pipe and a storage tank). The chest is the counted store.
+- any other port cannot be supplied or sunk: its row comes back unmeasured, with a finding.
+
+**Supply** of a driver is topped up freely, or metered at the rate written for the connection.
+**Sink** of a consumer takes at most the connection's figure: at every chunk boundary the chest is
+drained of up to its allowance (the figure times the chunk's seconds, plus at most one item
+carried) and has room for only a few chunks' worth, so once that waits the route backs up past it
+to the connections behind. An intermittent connection, or one whose figure is 0, has room for one
+item of its connection's item, made again at the start of each window: it takes at most one item a
+window, and shows only that it is joined.
+
+**Got** is counted exactly, at every boundary, and never read from production statistics: the
+figure of a chest connection is what arrived in (or left) the chest over the window; of a machine,
+``products_finished`` read at the window's two ends (the cycles that took ingredients, for its
+consumer role).
+
+**Power.** Every placement gets free power: an electric energy interface beside one pole of each
+of the layout's own pole networks, then a substation with an energy interface beside it near any
+powered entity still unconnected (as few as it takes, on tiles no stand-in needs). ``advance``
+refuses to run a placement with a dark powered entity.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+import dataclasses
+import json
+import math
+import os
+import re
+import secrets
+import shutil
+import socket
+import subprocess
+import tempfile
+import threading
+import time
+from dataclasses import dataclass, field
+from typing import NamedTuple
 
-from ..report import Result
+from .. import config
+from ..asks.table import PORT, WRITTEN
+from ..design.model import CELL, CONSUMER, DRIVER, EDGE
+from ..geom import Transform, boundary
+from ..geom.cells import side_step
+from ..judge.table import JudgeRow
+from ..report import Broken, Finding, Misuse, Result
+from . import standin as S
 
-__all__ = ["OracleError", "Measurement", "Oracle", "measure"]
+__all__ = ["OracleError", "Measurement", "Connection", "Placement", "Oracle", "measure", "pool",
+           "SURFACE", "FORCE", "CHUNK"]
+
+SURFACE, FORCE = S.SURFACE, S.FORCE
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCENARIO = "fk-oracle"
+#: ticks a chunk: the oracle stands still and services its connections every CHUNK ticks
+CHUNK = 120
+#: game.speed while ticks run (the game runs as fast as the CPU allows up to this)
+SPEED = 1000
+#: the tick every oracle stands at when it is ready (the boot runs a few ticks first)
+START_TICK = 600
+#: built-in mods besides base
+BUILTIN = ("elevated-rails", "quality", "space-age")
+
+LOGISTIC_CHESTS = frozenset({"requester-chest", "passive-provider-chest", "active-provider-chest",
+                             "storage-chest", "buffer-chest"})
+CHEST_TYPES = frozenset({"container", "logistic-container", "infinity-container"})
+MACHINE_TYPES = frozenset({"assembling-machine", "furnace", "lab", "rocket-silo"})
 
 
-class OracleError(RuntimeError):
-    """The oracle could not start or lost its game."""
+class OracleError(Broken):
+    """The oracle could not start or lost its game, or a placement could not be built (B16)."""
 
 
 @dataclass(frozen=True)
@@ -34,59 +104,1039 @@ class Measurement(Result):
     unmoved: tuple = ()             # Lua mode: connections the script cannot move items for (O7)
 
 
-class Oracle:
-    """A private game for one test. A context manager: the game is destroyed on exit (O1)."""
+class Thing(NamedTuple):
+    """An entity of a placement as it stands in the world: its layout key, the prototype pasted
+    (the stand-in's, for a logistic chest), its origin cell on world cells, its direction and its
+    attributes."""
+    key: str
+    name: str
+    cell: tuple
+    d: int | None
+    attrs: dict
 
-    def __init__(self, *, factorio=None, port=None):
-        # STUB: the prototype's oracle.Oracle: a headless server from the fk-oracle scenario in a
-        # temporary folder, RCON through fk.game.link
-        raise NotImplementedError
+
+@dataclass
+class Connection:
+    """One connection of a placement: a port of the design in one role, resolved to what stands
+    for it in the game (the module docstring). A pair port with an item on each lane is two
+    connections (``<port>.L`` and ``<port>.R``), ``parent`` naming the port."""
+    name: str
+    port: str
+    role: str
+    kind: str                         # "chest" | "machine" | "end" | "fluid" | "none"
+    items: tuple = ()
+    nets: tuple = ()
+    key: str = ""                     # the layout entity (a holder), or the port's
+    entity: str = ""                  # its prototype
+    stand: str = ""                   # what stands in the game for it
+    why: str = ""                     # why it is not supplied or sunk (kind "none")
+    parent: str = ""
+    lane: str | None = None           # "L" | "R": the one lane a stand-in feeds
+    plan: dict | None = None          # the stand-in's cells and Units (an end)
+    tiles: tuple = ()                 # cells a stand-in needs
+    tile: tuple = (0, 0)              # a fluid end: its outside cell
+    out: tuple = (0, 0)               # a fluid end: the step outward
+    # set by supply / sink
+    mode: str | None = None           # top|meter|drain|cap|intermittent|machine-in|machine-out
+    figure: float | None = None       # the meter rate or the cap
+    unit: S.Unit | None = None        # the counted container or machine
+    item: str | None = None
+    supply_items: list = field(default_factory=list)
+    intermittent: bool = False
+    ask: float | None = None
+    pad: float = 0
+    # bookkeeping between boundaries
+    allow: float = 0.0
+    post: dict = field(default_factory=dict)
+    acc: dict = field(default_factory=dict)
+    seen: set = field(default_factory=set)
+    pf: int | None = None
+    cyc: float = 0.0
+
+
+@dataclass
+class Placement:
+    """A layout placed in the oracle: its entities on world cells, the box it covers (grown by
+    2), the paste's counts and its connections."""
+    id: int
+    name: str
+    at: tuple                         # (x, y, rot)
+    box: tuple
+    layout: object                    # the layout on world cells
+    things: dict                      # key -> Thing
+    tile: dict                        # world cell -> Thing
+    built: int
+    revived: int
+    dark: int = 0
+    power: dict = field(default_factory=dict)
+    original: dict = field(default_factory=dict)      # key -> (name, attrs) of a swapped chest
+    transform: Transform = Transform()
+    connections: dict = field(default_factory=dict)   # name -> Connection
+    by_port: dict = field(default_factory=dict)       # (port, role) -> [Connection]
+    roles: dict = field(default_factory=dict)         # holder key -> {role}
+    findings: tuple = ()
+    resolved: object = None           # (design, table) the connections were found for
+    repower: bool = False
+
+
+# -- helpers ---------------------------------------------------------------------------------------
+_PORTS_LOCK = threading.Lock()
+_PORTS_GIVEN = set()            # ports handed to oracles of this process (never twice)
+
+
+def _free_port(kind=socket.SOCK_STREAM):
+    """A port the OS has free now and no other oracle of this process was given. (Another
+    process can still take it before the game binds it: the boot then fails and is retried.)"""
+    with _PORTS_LOCK:
+        for _ in range(50):
+            with socket.socket(socket.AF_INET, kind) as s:
+                s.bind(("127.0.0.1", 0))
+                port = s.getsockname()[1]
+            if port not in _PORTS_GIVEN:
+                _PORTS_GIVEN.add(port)
+                return port
+    raise OracleError("no free port")
+
+
+def pool(fn, items, n=4):
+    """Run ``fn(item)`` for every item, ``n`` at a time, each in its own thread; -> the results
+    in ``items``' order, an item whose call raised giving the exception instead (one failure
+    never stops the rest). ``fn`` opens its own ``Oracle`` (its own temp folder, ports, game
+    process, RCON connection): oracles share nothing but the read-only catalog, and each kills
+    only its own game."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def safe(item):
+        try:
+            return fn(item)
+        except BaseException as exc:            # noqa: BLE001 - returned, not lost
+            return exc
+    with ThreadPoolExecutor(max_workers=max(1, int(n)), thread_name_prefix="oracle") as ex:
+        return list(ex.map(safe, items))
+
+
+def _install_dir(exe):
+    return os.path.dirname(os.path.dirname(os.path.dirname(exe)))
+
+
+def _counts(v):
+    """get_contents() as {item: count}: 2.x gives [{name, count, quality}]. A fluid's amount
+    (a float) stays a float."""
+    out = {}
+    if isinstance(v, dict):
+        for k, n in v.items():
+            out[k] = out.get(k, 0) + (n if isinstance(n, float) and n != int(n) else int(n))
+    elif isinstance(v, list):
+        for x in v:
+            out[x["name"]] = out.get(x["name"], 0) + int(x["count"])
+    return out
+
+
+def _add(c, s, k=1):
+    return (c[0] + s[0] * k, c[1] + s[1] * k)
+
+
+# -- the oracle ------------------------------------------------------------------------------------
+class Oracle:
+    """A private game for one test. A context manager: the game is started on entry and destroyed
+    on exit (O1).
+
+    ``factorio``: the game's executable (default: env ``FK_FACTORIO``). ``port``: the RCON port
+    (default: a free one). ``research``: ``none`` (every recipe enabled, hands 1) or ``all``;
+    ``hands=(hand, bulk_hand)`` and ``belt_stack=N`` set the force's inserter hand, bulk hand and
+    belt stack directly, after any research. ``mods``: the built-in mods on besides base (None:
+    every one the install has). ``chunk``: ticks between the oracle's services."""
+
+    def __init__(self, *, factorio=None, port=None, name="oracle", research="none", mods=None,
+                 chunk=CHUNK, boot_s=90, hands=None, belt_stack=None, catalog=None):
+        if research not in ("none", "all"):
+            raise Misuse(f"research={research!r}: 'none' or 'all'")
+        if hands is not None and (len(hands) != 2 or min(int(h) for h in hands) < 1):
+            raise Misuse(f"hands={hands!r}: (hand, bulk hand), each at least 1")
+        if belt_stack is not None and int(belt_stack) < 1:
+            raise Misuse(f"belt_stack={belt_stack!r}: at least 1")
+        self.exe = factorio or os.environ.get("FK_FACTORIO") or ""
+        self.port = port
+        self.name, self.research, self.chunk, self.boot_s = name, research, int(chunk), boot_s
+        self.set_hands = tuple(int(h) for h in hands) if hands is not None else None
+        self.set_belt_stack = int(belt_stack) if belt_stack is not None else None
+        self._mods = mods
+        self.mods = ()
+        self.dir = None
+        self.proc = None
+        self.log = None
+        self.rcon = None
+        self.game = None                  # the fk.game.Game on this oracle (reading)
+        self.version = ""
+        self.versions = ""
+        self.hands = None
+        self.placements = []
+        self._cat = catalog
+        self._dirty = False
+        self._window = 0                  # ticks advanced since the window opened
+        self.boot_seconds = None
+
+    # -- O1: start and destroy --------------------------------------------------------------------
+    def _files(self):
+        self.dir = tempfile.mkdtemp(prefix=f"fk-oracle-{re.sub(r'[^A-Za-z0-9_-]', '_', self.name)}-")
+        write = os.path.join(self.dir, "write")
+        os.makedirs(os.path.join(write, "scenarios"))
+        os.makedirs(os.path.join(write, "mods"))
+        shutil.copytree(os.path.join(HERE, "scenario", SCENARIO),
+                        os.path.join(write, "scenarios", SCENARIO))
+        with open(os.path.join(write, "mods", "mod-list.json"), "w", encoding="utf-8") as fh:
+            json.dump({"mods": [{"name": "base", "enabled": True}]
+                       + [{"name": m, "enabled": m in self.mods} for m in BUILTIN]}, fh)
+        with open(os.path.join(self.dir, "config.ini"), "w", encoding="utf-8") as fh:
+            fh.write("[path]\nread-data=__PATH__executable__/../../data\n"
+                     f"write-data={write.replace(os.sep, '/')}\n")
+        with open(os.path.join(self.dir, "server-settings.json"), "w", encoding="utf-8") as fh:
+            json.dump({"name": "fk oracle", "description": "private test game",
+                       "visibility": {"public": False, "lan": False},
+                       "require_user_verification": False, "max_players": 0,
+                       "auto_pause": False, "autosave_interval": 0, "autosave_slots": 0}, fh)
+        with open(os.path.join(self.dir, "map-gen-settings.json"), "w", encoding="utf-8") as fh:
+            json.dump({"seed": 1, "width": 64, "height": 64, "peaceful_mode": True,
+                       "no_enemies_mode": True, "starting_area": 1,
+                       "autoplace_controls": {"enemy-base": {"frequency": 0, "size": 0}}}, fh)
 
     def __enter__(self):
+        if not self.exe or not os.path.exists(self.exe):
+            raise OracleError("no game to start: pass factorio= or set FK_FACTORIO to the game's "
+                              f"executable (got {self.exe!r})")
+        data = os.path.join(_install_dir(self.exe), "data")
+        self.mods = tuple(sorted(m for m in (BUILTIN if self._mods is None else self._mods)
+                                 if os.path.isdir(os.path.join(data, m))))
+        for attempt in range(3):
+            try:
+                return self._enter()
+            except OracleError as exc:
+                # another process may have bound a port between our pick and the game's
+                if attempt == 2 or "exited" not in str(exc):
+                    raise
+        raise OracleError("unreachable")
+
+    def _enter(self):
+        from ..game.game import Game
+        from ..game.link import LinkError, Rcon
+        t0 = time.time()
+        pw = secrets.token_hex(12)
+        self._files()
+        rcon_port = self.port or _free_port()
+        args = [self.exe, "--config", os.path.join(self.dir, "config.ini"),
+                "--port", str(_free_port(socket.SOCK_DGRAM)),
+                "--rcon-bind", f"127.0.0.1:{rcon_port}", "--rcon-password", pw,
+                "--server-settings", os.path.join(self.dir, "server-settings.json"),
+                "--map-gen-settings", os.path.join(self.dir, "map-gen-settings.json"),
+                "--start-server-load-scenario", SCENARIO]
+        self.log = open(os.path.join(self.dir, "server.log"), "w", encoding="utf-8")
+        try:
+            self.proc = subprocess.Popen(args, stdout=self.log, stderr=subprocess.STDOUT,
+                                         stdin=subprocess.DEVNULL,
+                                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            while True:
+                if self.proc.poll() is not None:
+                    raise OracleError(f"the game exited ({self.proc.returncode}): "
+                                      + self._log_tail())
+                try:
+                    self.rcon = Rcon("127.0.0.1", rcon_port, pw, timeout=5.0)
+                    if self.rcon.lua("rcon.print(game.tick)").strip().isdigit():
+                        break
+                except (OSError, LinkError):
+                    if self.rcon is not None:
+                        self.rcon.close()
+                    self.rcon = None
+                if time.time() - t0 > self.boot_s:
+                    raise OracleError(f"no RCON answer within {self.boot_s} s: " + self._log_tail())
+                time.sleep(0.25)
+            self.game = Game(self.rcon, self.dir, surface=SURFACE, force=FORCE)
+            self.game.kind = "oracle"
+            self._setup()
+        except BaseException:
+            self.destroy()
+            raise
+        self.boot_seconds = time.time() - t0
         return self
 
-    def __exit__(self, *exc):
-        self.destroy()
+    def _log_tail(self):
+        try:
+            self.log.flush()
+            with open(self.log.name, encoding="utf-8", errors="replace") as fh:
+                return "".join(fh.readlines()[-8:])
+        except (OSError, AttributeError):
+            return "(no log)"
+
+    def _setup(self):
+        got = json.loads(self._send(f"""
+game.tick_paused = true
+local f = game.forces['{FORCE}']
+if '{self.research}' == 'all' then f.research_all_technologies() end
+{f"f.inserter_stack_size_bonus = {self.set_hands[0] - 1} f.bulk_inserter_capacity_bonus = {self.set_hands[1] - 1}" if self.set_hands else ""}
+{f"f.belt_stack_size_bonus = {self.set_belt_stack - 1}" if self.set_belt_stack else ""}
+local s = game.get_surface('{SURFACE}')
+rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_stack_size_bonus,
+  bulk = f.bulk_inserter_capacity_bonus, belt = f.belt_stack_size_bonus, surface = s ~= nil,
+  lab = s and s.generate_with_lab_tiles}}))
+"""))
+        if not got.get("surface"):
+            raise OracleError("the scenario made no 'oracle' surface")
+        mods = got["mods"]
+        self.version = mods.get("base", "")
+        self.versions = " ".join(f"{m}={v}" for m, v in sorted(mods.items()))
+        self.hands = {"hand": 1 + int(got["hand"]), "bulk_hand": 1 + int(got["bulk"]),
+                      "belt_stack": 1 + int(got["belt"])}
+        # the game ran a few ticks before the first call paused it, as many as the boot took:
+        # every oracle starts its work at the same tick, so absolute ticks match between runs
+        now = self.tick()
+        if now > START_TICK:
+            raise OracleError(f"the game was at tick {now} before it was paused (> {START_TICK})")
+        self._run(START_TICK - now, now)
 
     def destroy(self):
         """Stop the game and delete everything it wrote (O1)."""
-        raise NotImplementedError
+        if self.rcon is not None:
+            try:
+                self.rcon.close()
+            except OSError:
+                pass
+            self.rcon = None
+        if self.proc is not None and self.proc.poll() is None:
+            self.proc.kill()
+        if self.proc is not None:
+            try:
+                self.proc.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                pass
+            self.proc = None
+        if self.log is not None:
+            self.log.close()
+            self.log = None
+        if self.dir:
+            for _ in range(40):                   # Windows keeps the files a moment after exit
+                shutil.rmtree(self.dir, ignore_errors=True)
+                if not os.path.exists(self.dir):
+                    break
+                time.sleep(0.25)
+            self.dir = None
 
-    # -- the four things a script may do (O3) ---------------------------------------------------
+    def __exit__(self, *exc):
+        self.destroy()
+        return False
 
-    def place(self, layout, x: int = 0, y: int = 0, rot: int = 0):
-        """Place a layout, built and powered."""
-        raise NotImplementedError
+    # -- the game link (private: a script never sends Lua, O3) ------------------------------------
+    def _send(self, body: str) -> str:
+        if self.rcon is None:
+            raise OracleError("the oracle is not running (use it in a with block)")
+        reply = self.rcon.lua(S.assert_safe(body))
+        if "Cannot execute command" in reply or reply.startswith("Error"):
+            raise OracleError("the game refused a call: " + reply.strip()[:500])
+        return reply.strip()
 
-    def supply(self, design, table, port: str, rate: float | None = None):
-        """Supply a driver at its written rate, or freely where it has none (O2)."""
-        raise NotImplementedError
+    @property
+    def catalog(self):
+        if self._cat is None:
+            from ..facts import catalog as _catalog
+            self._cat = _catalog.Catalog.load()
+        return self._cat
 
-    def sink(self, design, table, port: str, rate: float | None = None):
-        """A sink at a consumer that takes up to the connection's ask (O2)."""
-        raise NotImplementedError
+    def tick(self) -> int:
+        return int(self._send("rcon.print(game.tick)"))
 
-    def advance(self, ticks: int):
-        """Advance time by game ticks (O4)."""
-        raise NotImplementedError
+    # -- O3: place --------------------------------------------------------------------------------
+    def place(self, layout, x: int = 0, y: int = 0, rot: int = 0, *, design=None, table=None):
+        """Place a layout, built and powered: its origin on cell ``(x, y)``, turned ``rot``
+        quarter turns. Logistic chests stand as steel chests (a bare world has no robots).
+        ``design`` and ``table`` (an ``AskTable``), when given, name the connections the power
+        keeps clear of. -> a ``Placement``. Raises ``OracleError`` when an entity could not be
+        built."""
+        from ..layout import blueprint
+        cat = self.catalog
+        t = Transform(x, y, rot)
+        things, ents, original = {}, [], {}
+        for key, e in sorted(layout.entities.items()):
+            cx, cy = layout.xy(e)
+            d = layout.dir(e)
+            wx, wy = t.cell(cx, cy)
+            wd = None if d is None else t.dir(d)
+            name, attrs = e.name, dict(e.attrs)
+            if name in LOGISTIC_CHESTS:
+                original[key] = (name, dict(attrs))
+                name, attrs = "steel-chest", {}
+            things[key] = Thing(key, name, (wx, wy), wd, attrs)
+            ents.append(layout.entity(key, name, wx, wy, wd, attrs))
+        if not things:
+            raise OracleError(f"{layout.name}: the layout has no entity")
+        world = layout.with_entities(add=ents)
+        extent = world.box(cat)
+        area = (extent[0] - 2, extent[1] - 2, extent[2] + 2, extent[3] + 2)
+        self._send(S.lua_generate((area[0] - 64, area[1] - 64, area[2] + 64, area[3] + 64)))
+        bp = blueprint.to_blueprint(world, cat)
+        built = self._send(S.lua_paste(blueprint.encode(bp), S.anchor(extent)))
+        if not built.isdigit():
+            raise OracleError(f"{layout.name}: the paste failed: {built}")
+        rev = self._send(S.lua_revive(area)).split()
+        revived, failed = int(rev[0]), int(rev[1])
+        if failed or int(built) != len(things) or revived != len(things):
+            raise OracleError(f"{layout.name}: {len(things)} entities, the paste made {built} "
+                              f"ghosts, {revived} revived, {failed} could not be built")
+        self._send(S.lua_modules(area))
+        tile = {}
+        for th in things.values():
+            for c in cat.cells(th.name, th.cell, th.d):
+                tile[c] = th
+        p = Placement(id=len(self.placements),
+                      name=layout.name or f"placement{len(self.placements)}",
+                      at=(x, y, rot), box=area, layout=world, things=things, tile=tile,
+                      built=int(built), revived=revived, original=original, transform=t)
+        self.placements.append(p)
+        if design is not None and table is not None:
+            self._connections(p, design, table)
+        self._power(p)
+        self._dirty = True
+        return p
 
-    def measured(self, design, table) -> Measurement:
-        """What each connection took or gave since the last reset, as rates (O5)."""
-        raise NotImplementedError
+    # -- the connections of a placement -----------------------------------------------------------
+    def _placement(self, placement, design, table) -> Placement:
+        if placement is None:
+            if not self.placements:
+                raise Misuse("nothing is placed: place a layout first")
+            placement = self.placements[-1]
+        if (placement.resolved is None or placement.resolved[0] is not design
+                or placement.resolved[1] is not table):
+            self._connections(placement, design, table)
+        return placement
+
+    def _connections(self, p, design, table):
+        """Resolve every row of ``table`` against what stands in ``p`` (the module docstring)."""
+        cat = self.catalog
+        node = p.layout.node or design.root
+        by_port = {}
+        for r in table.rows:
+            by_port.setdefault((r.port, r.role), []).append(r)
+        p.connections, p.by_port, p.roles = {}, {}, {}
+        found = []
+        resolved = {}
+        for (port, role), rows in sorted(by_port.items()):
+            nets = tuple(dict.fromkeys(r.net for r in rows))
+            conns = self._resolve_port(p, design, node, port, role, rows, nets)
+            resolved[(port, role)] = conns
+            for c in conns:
+                if c.kind in ("chest", "machine"):
+                    p.roles.setdefault(c.key, set()).add(role)
+        for (port, role), conns in resolved.items():
+            p.by_port[(port, role)] = conns
+            for c in conns:
+                p.connections[c.name if c.name not in p.connections else f"{c.name}:{role}"] = c
+        # holders must stand in the game
+        need = [c for c in p.connections.values() if c.kind in ("chest", "machine")]
+        if need:
+            units = json.loads(self._send(S.lua_units(cat, [c.unit for c in need])) or "[]")
+            for c, u in zip(need, units):
+                if not u:
+                    c.kind, c.why = "none", f"no {c.stand} stands at {c.unit.cell}"
+        for c in p.connections.values():
+            if c.kind == "none":
+                found.append(Finding("unmeasured", c.port, f"{c.port} ({c.role}) is not supplied "
+                                     f"or sunk in the oracle: {c.why}"))
+        p.findings = tuple(found)
+        p.resolved = (design, table)
+        p.repower = True
+
+    def _resolve_port(self, p, design, node, port, role, rows, nets):
+        """The connection or connections of one port in one role."""
+        cat = self.catalog
+        pd = design.ports.get(port)
+        items = tuple(dict.fromkeys(it for r in rows for it in r.items))
+        if not items and pd is not None:
+            items = tuple(dict.fromkeys(
+                it for lane in pd.items
+                for it in (lane if isinstance(lane, (tuple, list)) else (lane,))))
+
+        def none(why):
+            return [Connection(port, port, role, "none", items=items, nets=nets, why=why)]
+        if pd is None:
+            return none("the design has no such port")
+        if pd.kind not in (EDGE, CELL):
+            return none(f"a {pd.kind} port is not a connection of items")
+        v = design.resolved(port)
+        if v is None:
+            return none("an unpinned edge port has no edge yet")
+        v = v.in_(node)
+        t = p.transform
+        if pd.kind == CELL:
+            cells = {t.cell(x, y) for x, y in v.cells(node)}
+            th = self._holder(p, pd, cells)
+            if th is None:
+                return none("no chest or crafting machine stands on its cells")
+            return [self._holder_connection(p, th, port, role, items, nets)]
+        (ex, ey), side = v.at(node)
+        cell, side = t.edge(((ex, ey), side))
+        out = side_step(side)
+        a = _add(cell, out)
+        if a in p.tile:
+            th = self._holder(p, pd, {cell})
+            if th is None:
+                return none("a route is built on its outside cell and no chest or machine "
+                            "stands at it")
+            return [self._holder_connection(p, th, port, role, items, nets)]
+        if cell not in p.tile:
+            return none("nothing stands at the port's edge cell")
+        if not items:
+            return none("no item is known for it")
+        if pd.fluid:
+            return [self._fluid_end(p, port, role, items, nets, cell, out)]
+        lanes = [(None, items)]
+        if role == DRIVER:
+            groups = [tuple(g) for g in pd.items if isinstance(g, (tuple, list))]
+            if len(groups) == 2 and groups[0] and groups[1]:
+                lanes = [("L", groups[0]), ("R", groups[1])]
+            elif pd.lane in ("L", "R"):
+                lanes = [(pd.lane, items)]
+        conns = []
+        for lane, litems in lanes:
+            try:
+                plan = S.end_plan(cat, cell, side, role, lane)
+            except ValueError as exc:
+                return none(str(exc))
+            if any(c in p.tile for c in plan["tiles"]):
+                return none("the cells its stand-in needs are taken")
+            pair = len(lanes) > 1
+            conns.append(Connection(f"{port}.{lane}" if pair else port, port, role, "end",
+                                    items=tuple(litems), nets=nets, key=port, plan=plan,
+                                    tiles=tuple(plan["tiles"]), parent=port if pair else "",
+                                    lane=lane))
+        return conns
+
+    def _holder(self, p, pd, cells):
+        """The chest or crafting machine a port is: the entity it names as ``machine``, else the
+        first entity on its cells."""
+        cat = self.catalog
+        th = p.things.get(pd.machine) if getattr(pd, "machine", None) else None
+        if th is None:
+            for c in sorted(cells):
+                cand = p.tile.get(c)
+                if cand is not None:
+                    th = cand
+                    break
+        if th is not None and cat.kind(th.name) in CHEST_TYPES | MACHINE_TYPES:
+            return th
+        return None
+
+    def _holder_connection(self, p, th, port, role, items, nets):
+        kind = "chest" if self.catalog.kind(th.name) in CHEST_TYPES else "machine"
+        name, attrs = p.original.get(th.key, (th.name, th.attrs))
+        if not items:
+            listed = [i for i in str(attrs.get("item") or "").split(",") if i]
+            req = self._requested(attrs)
+            items = tuple(listed or ([req] if req else []))
+        return Connection(port, port, role, kind, items=tuple(items), nets=nets, key=th.key,
+                          entity=name, stand=th.name, unit=S.Unit(th.name, tuple(th.cell), th.d))
+
+    def _fluid_end(self, p, port, role, items, nets, cell, out):
+        a = _add(cell, out)
+        room = [_add(a, (dx, dy)) for dx in range(-3, 4) for dy in range(-3, 4)
+                if dx * out[0] + dy * out[1] >= 0]
+        tiles = [a] + [c for c in room if c != a and c not in p.tile]
+        return Connection(port, port, role, "fluid", items=tuple(items), nets=nets, key=port,
+                          entity="pipe", tile=a, out=out, tiles=tuple(tiles))
+
+    @staticmethod
+    def _requested(attrs):
+        """The first item a (swapped) requester chest's request filters name."""
+        try:
+            cfg = json.loads(attrs.get("request_filters") or "{}")
+        except (ValueError, TypeError):
+            return None
+        for sec in (cfg or {}).get("sections") or []:
+            for fl in sec.get("filters") or []:
+                if fl.get("name"):
+                    return fl["name"]
+        return None
+
+    # -- stand-ins --------------------------------------------------------------------------------
+    def _stand_end(self, p, c):
+        """The steel chest and loader (or the lane's belt, chest and loader) of an end. -> the
+        chest's Unit."""
+        cat = self.catalog
+        plan = c.plan
+        if plan["belt"] is None:
+            got = self._send(S.lua_stand_chest_loader(cat, plan["chest"], plan["loader"],
+                                                      plan["ltype"]))
+            parts = got.split()
+            if len(parts) != 3 or not parts[0].isdigit():
+                raise OracleError(f"{c.name}: could not stand its feed: {got}")
+            if parts[2] != parts[0]:
+                raise OracleError(f"{c.name}: the loader ({parts[1]}) is not on its chest "
+                                  f"(container {parts[2]}, chest {parts[0]})")
+            c.stand = f"{parts[1]} + steel-chest"
+        else:
+            got = self._send(S.lua_stand_lane(cat, plan["belt"], plan["chest"], plan["loader"],
+                                              plan["ltype"]))
+            if got != "ok":
+                raise OracleError(f"{c.name}: could not stand its lane feed: {got}")
+            c.stand = "loader + steel-chest, side-loading the port's belt"
+        p.repower = True
+        return plan["chest"]
+
+    def _stand_fluid(self, p, c):
+        """A pipe on the port's outside cell and a storage tank joined to it (the first spot near
+        it, outward, where the tank joins the pipe's fluid segment and merges no other): the
+        segment is the connection's counted store. -> the pipe's Unit."""
+        cat = self.catalog
+        ox, oy = c.tile
+        pipe = S.Unit("pipe", (ox, oy))
+        out = c.out
+        cands = sorted({(ox + dx, oy + dy) for dx in range(-3, 4) for dy in range(-3, 4)
+                        if (dx * out[0] + dy * out[1]) >= 2},
+                       key=lambda q: (abs(q[0] - ox) + abs(q[1] - oy), q))
+        spots = ", ".join(S.pos(cat, S.Unit("storage-tank", q)) for q in cands)
+        px, py = S.game_pos(cat, pipe.name, pipe.cell)
+        got = self._send(S.LUA_FLUID_STAND.replace("__X__", str(px))
+                         .replace("__Y__", str(py)).replace("__SPOTS__", spots))
+        if not got.startswith("ok"):
+            raise OracleError(f"{c.name}: could not stand its fluid store: {got}")
+        tx, ty = (float(v) for v in got.split()[1].split(","))
+        tcell = boundary.from_game(tx, ty, cat.size("storage-tank"))
+        c.stand = f"pipe + storage-tank {tcell[0]},{tcell[1]}"
+        p.repower = True
+        return pipe
+
+    def _power(self, p):
+        reserved = sorted({t for c in p.connections.values() for t in c.tiles})
+        x0, y0, x1, y1 = p.box
+        got = json.loads(self._send(S.lua_power((x0 - 4, y0 - 4, x1 + 4, y1 + 4), reserved)))
+        p.power = got
+        p.dark = int(got.get("dark", 0))
+        p.repower = False
+        return got
+
+    # -- O3: supply and sink ----------------------------------------------------------------------
+    def _lookup(self, p, port, role):
+        conns = p.by_port.get((port, role))
+        if not conns:
+            roles = sorted(r for (q, r) in p.by_port if q == port)
+            if roles:
+                raise Misuse(f"{port} is a {'/'.join(roles)} connection, not a {role}")
+            raise Misuse(f"{p.name}: no connection {port!r}; connections: "
+                         f"{', '.join(sorted({q for q, _r in p.by_port}))}")
+        return conns
+
+    @staticmethod
+    def _row(table, port, role):
+        return next((r for r in table.rows if r.port == port and r.role == role), None)
+
+    def supply(self, design, table, port: str, rate: float | None = None, *, placement=None,
+               item: str | None = None):
+        """Supply a driver at its written rate, or freely where it has none (O2). ``rate``
+        overrides the written one; ``item`` names what to supply where the design does not.
+        A metered supply of several items shares its rate between them."""
+        p = self._placement(placement, design, table)
+        conns = self._lookup(p, port, DRIVER)
+        row = self._row(table, port, DRIVER)
+        if rate is None and row is not None:
+            pd = design.ports.get(port)
+            if row.source == WRITTEN or (row.source == PORT and pd is not None
+                                         and pd.rate_written):
+                rate = row.figure
+        for c in conns:
+            self._supply(p, c, None if rate is None else rate / len(conns), item)
+
+    def _supply(self, p, c, rate, item):
+        if c.kind == "none":
+            raise OracleError(f"{c.port}: not supplied: {c.why}")
+        if c.kind == "machine":
+            if CONSUMER in p.roles.get(c.key, ()):
+                return                      # fed by its own route: nothing to supply
+            c.mode = "machine-in"
+            self._dirty = True
+            return
+        c.supply_items = [item] if item else list(c.items)
+        if not c.supply_items:
+            raise OracleError(f"{c.port}: no item to supply; pass item=")
+        c.item = c.supply_items[0]
+        if c.unit is None:
+            c.unit = self._stand_fluid(p, c) if c.kind == "fluid" else self._stand_end(p, c)
+        # a supply starts empty: a metered one must not hand out old stock
+        self._send(f"local e = game.get_surface('{SURFACE}').find_entity({S.lua_q(c.unit.name)}, "
+                   f"{S.pos(self.catalog, c.unit)}) "
+                   + ("e.clear_fluid_segment_fluid(1) " if c.kind == "fluid" else
+                      "e.get_inventory(defines.inventory.chest).clear() ") + "rcon.print(1)")
+        c.mode = "top" if rate is None else "meter"
+        c.figure = None if rate is None else float(rate)
+        c.allow, c.post = 0.0, {}
+        self._dirty = True
+
+    def sink(self, design, table, port: str, rate: float | None = None, *, intermittent=None,
+             placement=None, item: str | None = None):
+        """A sink at a consumer that takes up to the connection's ask (O2): ``rate``, else the
+        table's figure. An intermittent connection, or a figure of 0, takes only enough to show it
+        is joined (``intermittent`` says so, or denies it)."""
+        p = self._placement(placement, design, table)
+        conns = self._lookup(p, port, CONSUMER)
+        row = self._row(table, port, CONSUMER)
+        cap = rate if rate is not None else (row.figure if row is not None else None)
+        if intermittent is None:
+            intermittent = (rate is None and row is not None
+                            and (row.intermittent or not row.figure))
+        for c in conns:
+            self._sink(p, c, cap, bool(intermittent), item)
+
+    def _sink(self, p, c, cap, intermittent, item):
+        if c.kind == "none":
+            raise OracleError(f"{c.port}: not sunk: {c.why}")
+        if c.kind == "machine":
+            if DRIVER in p.roles.get(c.key, ()):
+                return                      # its output is its own route's
+            c.mode = "machine-out"
+            self._dirty = True
+            return
+        if cap is None and not intermittent:
+            raise Misuse(f"{c.port}: give its rate or intermittent=True")
+        cap_f = None if cap is None else float(cap)
+        if intermittent:
+            c.item = item or (list(c.items) or self._expected(p, c) or [None])[0]
+            if c.item is None:
+                raise OracleError(f"{c.port}: intermittent, and no known item to prove its "
+                                  "connection with; pass item=")
+        if c.unit is None:
+            c.unit = self._stand_fluid(p, c) if c.kind == "fluid" else self._stand_end(p, c)
+        if c.kind == "fluid":
+            return self._sink_fluid(p, c, cap_f, intermittent, item)
+        find = (f"local e = game.get_surface('{SURFACE}').find_entity({S.lua_q(c.unit.name)}, "
+                f"{S.pos(self.catalog, c.unit)}) "
+                "local inv = e.get_inventory(defines.inventory.chest) ")
+        c.allow, c.post = 0.0, {}
+        c.ask = None if cap_f is None or math.isinf(cap_f) else cap_f
+        c.intermittent = intermittent
+        if intermittent:
+            c.mode, c.figure = "intermittent", None
+            n = int(self._send(find + "inv.clear() inv.set_bar(2) local n = prototypes.item["
+                               f"{S.lua_q(c.item)}].stack_size - 1 if n > 0 then "
+                               f"inv.insert{{name = {S.lua_q(c.item)}, count = n}} end rcon.print(n)"))
+            c.post = {c.item: n} if n else {}
+        elif math.isinf(cap_f):
+            c.mode, c.figure = "drain", None
+            self._send(find + "inv.clear() inv.set_bar() rcon.print(1)")
+        else:
+            c.mode, c.figure = "cap", cap_f
+            c.item = item or (list(c.items) or self._expected(p, c) or [None])[0]
+            if c.item is None:
+                raise OracleError(f"{c.port}: a capped sink pads its chest with its item, and "
+                                  "none is known: supply its drivers first, or pass item=")
+            # room for a few chunks' worth above a pad of the item, so a consumer the route
+            # over-serves fills its buffer within the warm-up, not within the window
+            room = math.ceil(cap_f * self.chunk / 60.0) + 2          # a count of items
+            c.pad = int(self._send(find + "inv.clear() inv.set_bar(2) local n = 0 "
+                                   f"n = math.max(0, prototypes.item[{S.lua_q(c.item)}].stack_size"
+                                   f" - {room}) if n > 0 then inv.insert{{name = "
+                                   f"{S.lua_q(c.item)}, count = n}} end rcon.print(n)"))
+            c.post = {c.item: c.pad} if c.pad else {}
+        self._dirty = True
+
+    def _sink_fluid(self, p, c, cap, intermittent, item):
+        """sink() at a fluid connection: the segment of its pipe and tank is the counted store; a
+        cap keeps it full but for a few chunks' worth, intermittent but for one unit, take-all
+        empties it at every boundary."""
+        c.item = item or c.item or (c.items[0] if c.items else None)
+        c.allow, c.post = 0.0, {}
+        c.ask = None if cap is None or math.isinf(cap) else float(cap)
+        c.intermittent = intermittent
+        if intermittent:
+            c.mode, c.figure, room = "intermittent", None, 1.0
+        elif math.isinf(cap):
+            c.mode, c.figure, room = "drain", None, None
+        else:
+            c.mode, c.figure = "cap", float(cap)
+            # two chunks' allowance and two batches: a machine pushes fluid in batches
+            room = c.figure * self.chunk / 60.0 * 2 + 20
+        find = (f"local e = game.get_surface('{SURFACE}').find_entity('pipe', "
+                f"{S.pos(self.catalog, c.unit)}) ")
+        pad = float(self._send(
+            find + "e.clear_fluid_segment_fluid(1) local n = 0 "
+            + (f"n = math.max(0, e.get_fluid_segment_capacity(1) - {room}) if n > 0 then "
+               f"n = e.add_fluid_segment_fluid(1, {{name = {S.lua_q(c.item)}, amount = n}}) end "
+               if room is not None else "") + "rcon.print(n)"))
+        c.pad = pad
+        c.post = {c.item: pad} if pad else {}
+        self._dirty = True
+
+    def _expected(self, p, c):
+        """The items a consumer should get: what the drivers on its nets carry."""
+        got = set()
+        for d in p.connections.values():
+            if d.role == DRIVER and set(d.nets) & set(c.nets):
+                got |= set(d.items) | ({d.item} if d.item else set())
+        return sorted(got)
+
+    # -- O4: time ---------------------------------------------------------------------------------
+    def advance(self, ticks: int, *, warmup: bool = False):
+        """Advance time by game ticks, exactly, servicing every supplied and sunk connection at
+        each chunk boundary (O4). The ticks count in the window ``measured`` reports, unless
+        ``warmup``: they are run and then forgotten. -> the tick the game stands at."""
+        ticks = int(ticks)
+        if ticks < 0:
+            raise Misuse("ticks must be >= 0")
+        for p in self.placements:
+            if p.repower:
+                self._power(p)
+            if p.dark:
+                raise OracleError(f"{p.name}: {p.dark} powered entities have no power "
+                                  f"({p.power.get('darks')})")
+        now = self.tick()
+        if self._dirty:
+            self._service(0, now)
+            self._dirty = False
+        left = ticks
+        while left > 0:
+            n = min(self.chunk, left)
+            self._run(n, now)
+            now += n
+            left -= n
+            self._service(n, now)
+        if warmup:
+            self._open_window(now)
+        else:
+            self._window += ticks
+        return now
+
+    def _run(self, n, now):
+        self._send(f"game.speed = {SPEED} game.ticks_to_run = {n} rcon.print(1)")
+        want = now + n
+        t0 = time.time()
+        while True:
+            t = int(self._send("rcon.print(game.tick)"))
+            if t >= want:
+                break
+            if time.time() - t0 > 120:
+                raise OracleError(f"the game did not reach tick {want} in 120 s (at {t})")
+            time.sleep(0.002)
+        if t != want:
+            raise OracleError(f"the game ran past tick {want} to {t}")
+
+    def _open_window(self, now=None):
+        """Start counting: forget what was counted, and give each intermittent sink its room
+        back."""
+        now = self.tick() if now is None else now
+        self._service(0, now, reset=True)
+        self._dirty = False
+        for p in self.placements:
+            for c in p.connections.values():
+                c.acc, c.seen = {}, set()
+        self._window = 0
+
+    def _service(self, dt, now, reset=False):
+        """Top up, meter, drain and read every served connection at tick ``now``, ``dt`` ticks
+        after the last service."""
+        conns = [c for p in self.placements for c in p.connections.values()
+                 if c.unit is not None and (c.mode or c.kind == "machine")]
+        if not conns:
+            return
+        ops = []
+        secs = dt / 60.0
+        cat = self.catalog
+        for e in conns:
+            if e.kind == "machine":
+                ops.append(f"{{'k', {S.ref(cat, e.unit)}, {S.lua_q(e.mode or '')}}}")
+            elif e.kind == "fluid":
+                if e.mode in ("meter", "cap"):
+                    e.allow += e.figure * secs
+                ops.append(f"{{'f', {S.ref(cat, e.unit)}, {S.lua_q(e.item)}, {S.lua_q(e.mode)}, "
+                           f"{e.allow!r}, {e.pad!r}, {1 if reset else 0}}}")
+            elif e.mode == "top":
+                ops.append(f"{{'t', {S.ref(cat, e.unit)}, {S.lua_items(e.supply_items)}, -1}}")
+            elif e.mode == "meter":
+                e.allow += e.figure * secs
+                ops.append(f"{{'t', {S.ref(cat, e.unit)}, {S.lua_items(e.supply_items)}, "
+                           f"{int(e.allow)}}}")
+            elif e.mode == "drain":
+                ops.append(f"{{'d', {S.ref(cat, e.unit)}, -1, '', 0}}")
+            elif e.mode == "cap":
+                e.allow += e.figure * secs
+                ops.append(f"{{'d', {S.ref(cat, e.unit)}, {int(e.allow)}, {S.lua_q(e.item or '')}, "
+                           f"{e.pad}}}")
+            elif e.mode == "intermittent":
+                ops.append(f"{{'p', {S.ref(cat, e.unit)}, {S.lua_q(e.item)}, {1 if reset else 0}}}")
+        got = json.loads(self._send(S.LUA_SERVICE.replace("__OPS__", ", ".join(ops))
+                                    .replace("__TOP__", str(S.TOP_STACKS))))
+        for e, g in zip(conns, got):
+            if not isinstance(g, dict):
+                raise OracleError(f"{e.name}: its entity is gone")
+            have = _counts(g.get("have"))
+            if e.kind == "machine":
+                # products_finished counts every finished set of products, the productivity
+                # bonus's extra sets too; the cycles that took ingredients are (products_finished
+                # + bonus_progress) / (1 + productivity): the bonus fills by the productivity at
+                # each cycle
+                pf = int(g["pf"])
+                prod = float(g.get("prod") or 0.0)
+                cyc = (pf + float(g.get("bp") or 0.0)) / (1.0 + prod)
+                if e.pf is not None:
+                    e.acc["sets"] = e.acc.get("sets", 0) + pf - e.pf
+                    e.acc["cycles"] = e.acc.get("cycles", 0.0) + cyc - e.cyc
+                e.pf, e.cyc = pf, cyc
+                if g.get("recipe"):
+                    e.acc["recipe"] = g["recipe"]
+                continue
+            if e.role == DRIVER:
+                if e.kind == "fluid":
+                    puts = {e.item: g.get("put", 0)}
+                else:
+                    puts = _counts(g.get("put")) if isinstance(g.get("put"), (dict, list)) else {}
+                put = sum(puts.values())
+                # what left between the last service and this one
+                if e.post:
+                    for it in set(e.post) | set(have):
+                        out = e.post.get(it, 0) - have.get(it, 0)
+                        if out:
+                            e.acc[it] = e.acc.get(it, 0) + out
+                            e.seen.add(it)
+                if e.mode == "top" and e.post and any(have.get(it, 0) == 0
+                                                      for it in (e.supply_items or [e.item])):
+                    raise OracleError(f"{e.name}: its supply ran dry within a chunk "
+                                      f"({self.chunk} ticks): shorten the chunk")
+                if e.mode == "meter":
+                    e.allow = min(e.allow - put, 1.0)
+                post = dict(have)
+                for it, k in puts.items():
+                    post[it] = post.get(it, 0) + k
+                e.post = post
+            else:
+                removed = _counts(g.get("took"))
+                if e.mode == "drain" and g.get("half"):
+                    raise OracleError(f"{e.name}: its sink was more than half full at tick {now}: "
+                                      f"the chunk ({self.chunk} ticks) is too long for its flow")
+                for it in set(e.post) | set(have):
+                    inn = have.get(it, 0) - e.post.get(it, 0)
+                    if inn:
+                        e.acc[it] = e.acc.get(it, 0) + inn
+                        e.seen.add(it)
+                if e.mode == "cap":
+                    e.allow = min(e.allow - sum(removed.values()), 1.0)
+                if e.kind == "fluid" and e.mode == "intermittent":
+                    e.post = {e.item: float(g["room"])} if g.get("reset") else dict(have)
+                elif e.mode == "intermittent":
+                    e.post = {e.item: int(g["room"])} if g.get("reset") else dict(have)
+                else:
+                    e.post = {it: have.get(it, 0) - removed.get(it, 0) for it in have}
+
+    # -- O5: measure ------------------------------------------------------------------------------
+    def measured(self, design, table, *, placement=None) -> Measurement:
+        """What each connection took or gave over the ticks advanced since the last reset (the
+        last ``measured``, or the last ``advance(..., warmup=True)``), as rates in items a second
+        (O5): one ``JudgeRow`` for each row of the table. A consumer's ``joined`` says an item
+        arrived. An intermittent connection's figure is in ``alone``, any other's in
+        ``together``. Starts a new window."""
+        p = self._placement(placement, design, table)
+        if self._window <= 0:
+            raise Misuse("no ticks have been advanced since the window opened: advance first")
+        secs = self._window / 60.0
+        recipes = {}
+        rows = []
+        findings = list(p.findings)
+        for r in table.rows:
+            conns = p.by_port.get((r.port, r.role)) or []
+            if not conns or conns[0].kind == "none" or not any(
+                    c.mode or c.kind == "machine" for c in conns):
+                if conns and conns[0].kind != "none":
+                    findings.append(Finding("unmeasured", r.port,
+                                            f"{r.port} was neither supplied nor sunk"))
+                rows.append(JudgeRow(r.net, r.port, r.role, r.figure, None, None, False, False,
+                                     r.intermittent))
+                continue
+            got, joined = self._got(conns, r, secs, recipes)
+            met = joined if not r.figure else config.met(r.figure, got)
+            if not r.figure and r.role == DRIVER:
+                met = True
+            if r.intermittent:
+                rows.append(JudgeRow(r.net, r.port, r.role, r.figure, got, None, bool(met),
+                                     bool(joined), True))
+            else:
+                rows.append(JudgeRow(r.net, r.port, r.role, r.figure, None, got, bool(met),
+                                     bool(joined), False))
+        m = Measurement(findings=tuple(findings), rows=tuple(rows), ticks=self._window,
+                        game_version=self.version,
+                        lines=tuple(f"{x.port} ({x.role}): asked {x.asked:.3f}, got "
+                                    + ("-" if x.got is None else f"{x.got:.3f}") for x in rows))
+        self._open_window()
+        return m
+
+    def _got(self, conns, row, secs, recipes):
+        """(items a second, whether an item arrived) of a row over the window."""
+        want = set(row.items) or None
+        total, joined = 0.0, False
+        for e in conns:
+            if e.kind == "machine":
+                recipe = e.acc.get("recipe")
+                if not recipe:
+                    continue
+                if recipe not in recipes:
+                    recipes[recipe] = json.loads(self._send(S.lua_recipe(recipe)))
+                rec = recipes[recipe]
+                side, n = (("ingredients", e.acc.get("cycles", 0.0)) if e.role == CONSUMER
+                           else ("products", e.acc.get("sets", 0)))
+                for it, amount in rec[side]:
+                    if want is None or it in want:
+                        total += n * amount / secs
+                        joined = joined or n > 0
+                continue
+            for it in set(e.acc) | set(e.seen):
+                if it in ("sets", "cycles", "recipe") or (want is not None and it not in want):
+                    continue
+                total += e.acc.get(it, 0) / secs
+                joined = joined or e.acc.get(it, 0) > 0
+        return total, joined
 
     def reading(self, area):
         """The one read of a game (X1), on the oracle."""
-        raise NotImplementedError
+        from ..game.read import read
+        return read(self.game, area, catalog=self.catalog)
 
 
 def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
             factorio=None) -> Measurement:
     """The standard test of a routed layout (O2): place it, supply every driver, sink every
-    consumer, run, measure; then each intermittent connection alone."""
-    # STUB: with Oracle() as o: place, supply/sink each row of the table, advance, measured;
-    # then one more run for each intermittent connection with the other sinks closed
+    consumer, run, measure; then each intermittent connection alone, at its rate, the net's other
+    consumers not drawing."""
     # TEST: O1 nothing of the oracle exists after the call
     # TEST: O2 drivers at their written rates or free; sinks capped at the ask; intermittent alone
     # TEST: O3 Oracle has no call that takes Lua text
     # TEST: O4 two runs of the same layout, test and ticks give equal measurements
-    raise NotImplementedError
+    # TEST: O5 the rows are JudgeRows: asked against got for each connection
+    with Oracle(factorio=factorio) as o:
+        p = o.place(layout, design=design, table=table)
+        seen = set()
+        for r in table.rows:
+            if (r.port, r.role) in seen:
+                continue
+            seen.add((r.port, r.role))
+            if o._lookup(p, r.port, r.role)[0].kind == "none":
+                continue
+            (o.supply if r.role == DRIVER else o.sink)(design, table, r.port)
+        o.advance(warmup, warmup=True)
+        o.advance(ticks)
+        m = o.measured(design, table)
+        alone = {}
+        for r in table.rows:
+            if not (r.intermittent and r.role == CONSUMER and r.figure):
+                continue
+            if o._lookup(p, r.port, r.role)[0].kind == "none":
+                continue
+            for q in table.rows:
+                if q.net == r.net and q.role == CONSUMER and q.port != r.port:
+                    qc = p.by_port.get((q.port, q.role))
+                    if qc and qc[0].kind != "none":
+                        o.sink(design, table, q.port, intermittent=True)
+            o.sink(design, table, r.port, rate=r.figure, intermittent=False)
+            o.advance(warmup, warmup=True)
+            o.advance(ticks)
+            one = o.measured(design, table)
+            alone[(r.net, r.port)] = next(x for x in one.rows
+                                          if x.net == r.net and x.port == r.port)
+    rows = []
+    for x, r in zip(m.rows, table.rows):
+        a = alone.get((x.net, x.port))
+        if a is not None:
+            x = dataclasses.replace(x, alone=a.alone, met=config.met(r.figure, a.alone),
+                                    joined=a.joined)
+        rows.append(x)
+    return dataclasses.replace(m, rows=tuple(rows))

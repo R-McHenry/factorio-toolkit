@@ -1,0 +1,1091 @@
+# The API of a build script
+
+Generated from `fk/api.py` by `tools/api_doc.py` (B18): do not edit by hand.
+
+```python
+from fk.api import *
+```
+
+Each step is a function from documented data to documented data (B8); a step never changes what it was given (B19). A design problem comes back as a `Finding` in the result, never as an exception (B16); only `Misuse` and `Broken` raise. Under `fk build` every step is wrapped by the run context (B20); run bare, the same call returns the same value (B21).
+
+## The steps (B8)
+
+### `elaborate`
+
+```python
+elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design
+```
+
+Source -> ``Design``.
+
+### `asks`
+
+```python
+asks(design, *, policy=automatic, catalog=None, not_flowing=()) -> AskTable
+```
+
+The ask table of a design.
+
+### `route`
+
+```python
+route(design, layout, table, *, units=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), store=None, stop=None, progress=None) -> Routed
+```
+
+Route a whole design.
+
+### `route_unit`
+
+```python
+route_unit(design, layout, table, unit: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), store=None, stop=None, progress=None, _before=None) -> Routed
+```
+
+Route the nets of one unit ("" is the top level) on ``layout``.
+
+### `route_net`
+
+```python
+route_net(design, layout, table, net: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), stop=None) -> Routed
+```
+
+Route one net on ``layout``, leaving every other route as it stands.
+
+### `judge`
+
+```python
+judge(design, layout, table, *, routed=None, options=None, catalog=None, unit: str | None = None, only: str | None = None) -> Judged
+```
+
+Judge every net of a design on a layout against the ask table.
+
+### `judge_unit`
+
+```python
+judge_unit(design, layout, table, unit: str, **kw) -> Judged
+```
+
+Judge one unit alone, on the same basis as in place (A8, B9).
+
+### `judge_net`
+
+```python
+judge_net(design, layout, table, net: str, **kw) -> Judged
+```
+
+Judge one net (B9). The router's own test of a standing route (S2).
+
+### `ends`
+
+```python
+ends(design, layout, table=None, *, catalog=None) -> Ends
+```
+
+Find every end and report it (E1).
+
+### `cover_power`
+
+```python
+cover_power(layout, targets=None, *, ids=None, pole='small-electric-pole', standing=(), switches=(), keep_off=frozenset(), name='power', catalog=None) -> Cover
+```
+
+Lay poles so every target that runs on electricity is in a pole's supply area (Q4).
+
+### `cover_robots`
+
+```python
+cover_robots(layout, mode=None, targets=None, *, roboport='roboport', standing=(), keep_off=frozenset(), name='robots', catalog=None) -> Cover
+```
+
+Lay roboports for ``mode``. ``standing`` roboports are worked around and counted (Q3).
+
+### `cover_beacons`
+
+```python
+cover_beacons(layout, wants, *, beacon='beacon', modules=(), standing=(), keep_off=frozenset(), name='beacons', catalog=None) -> Cover
+```
+
+Lay beacons. ``wants`` is {machine key: number of beacons asked for it}. ``standing`` beacons are worked around and counted (Q3).
+
+### `lay_wires`
+
+```python
+lay_wires(design, layout, *, pole='small-electric-pole', keep_off=frozenset(), catalog=None) -> Wired
+```
+
+Lay every wire of the design onto a layout.
+
+### `checks`
+
+```python
+checks(design, layout, *, run=None, catalog=None) -> Checked
+```
+
+Run the named checks (default: every one of ``CHECKS``) and gather their findings.
+
+### `patch`
+
+```python
+patch(layout, design, name: str, *, module: str, cell, expect: str, set=None, replace=None, remove: bool = False, catalog=None) -> Patched
+```
+
+Apply one patch to a layout.
+
+### `write_layout`
+
+```python
+write_layout(layout, path: str, *, catalog=None) -> Written
+```
+
+Write a layout's canonical text to ``path``. Raises ``InvariantError`` for a layout that breaks an invariant: the only thing that stops a build by itself (I1, J6).
+
+### `picture`
+
+```python
+picture(layout, path: str, *, design=None, box=None, zoom: int = 64, margin: int = 2, terrain=None, empty: bool = False, catalog=None, factorio: str | None = None) -> Picture
+```
+
+Draw a layout and write an image file (``.png`` or ``.jpg``).
+
+### `ratio`
+
+```python
+ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, raw=(), mining_productivity: int = 0, catalog=None) -> Ratio
+```
+
+The machines and raw inputs ``rate`` items per second of ``item`` takes.
+
+## Checks as calls (B10, Q11)
+
+### `check_power`
+
+```python
+check_power(layout, targets=None, *, ids=None, switches=(), catalog=None) -> tuple
+```
+
+The same findings from a layout as it stands, whatever laid it (Q11, B10).
+
+### `check_robots`
+
+```python
+check_robots(layout, mode=None, targets=None, *, catalog=None) -> tuple
+```
+
+The same findings from a layout as it stands (Q11). An entity with a condition on the logistic network is a target of the logistic mode (Y12).
+
+### `check_beacons`
+
+```python
+check_beacons(layout, wants, *, catalog=None) -> tuple
+```
+
+The same findings from a layout as it stands (Q11). Every beacon of the layout counts.
+
+## Searching and changing step data (B11, B12, B13)
+
+### `search`
+
+```python
+search(data, *, net=None, role=None, kind=None, area=None, path=None, name=None, catalog=None) -> tuple
+```
+
+The rows of ``data`` that match every filter given.
+
+### `add_instance`
+
+```python
+add_instance(design, name, kind, params=None, *, at, parent='', catalog=None)
+```
+
+A new instance in a design (B12).
+
+### `add_net`
+
+```python
+add_net(design, name, drivers, consumers, *, reach=None, scope='')
+```
+
+A new net (B12). ``drivers`` and ``consumers`` are port paths.
+
+### `add_connection`
+
+```python
+add_connection(design, net, port, role, *, rate=None, intermittent=False)
+```
+
+A driver or a consumer added to a net that already stands (N6). A bus is a net built this way: inputs and outputs added to a net that has them.
+
+### `alter`
+
+```python
+alter(design, path, **fields)
+```
+
+An instance, a port or a net with some fields replaced (B12).
+
+### `not_flowing`
+
+```python
+not_flowing(design, *, machines=(), nets=())
+```
+
+Mark machines or nets as not flowing for a judgement (Y11): what a circuit switches off. Returns the set to hand to ``asks(design, not_flowing=...)``: net paths, and the paths of the ports that stand on the machines (entity keys, or instance paths for every machine inside). The ask table leaves them out.
+
+### `automatic_ask`
+
+```python
+automatic_ask(net, own: dict) -> dict
+```
+
+One net's figures.
+
+## What stands (S4, S5, S6)
+
+### `seed`
+
+```python
+seed(design, net, entities)
+```
+
+These pieces stand, and the toolkit completes the route around them (S4): the script call with the meaning of the ``seed`` line. ``entities`` are ``Entity`` values in the design's node, or entity lines.
+
+### `unroute`
+
+```python
+unroute(design, net)
+```
+
+Discard the route (S4).
+
+### `hold`
+
+```python
+hold(design, net)
+```
+
+The net's whole current route becomes the player's (S5).
+
+### `unhold`
+
+```python
+unhold(design, net)
+```
+
+Give a held route back to the toolkit (S5).
+
+### `seed_lines`
+
+```python
+seed_lines(layout, net: str) -> tuple
+```
+
+A net's route in ``layout`` as ``seed NET: <entity line>`` lines, in key order.
+
+### `standing_layout`
+
+```python
+standing_layout(design, committed=None)
+```
+
+The layout a route step starts from (S2, U1): the design's own entities as they are now, with the routes that stand in the committed layout (a ``Layout``, a ``.fkp`` path, or None for nothing standing). A route piece of a net the design no longer has is left out; a player's entity is taken from the design, never from the committed file (S3).
+
+## Layouts (B4, G17, Q2)
+
+### `select`
+
+```python
+select(layout, design, paths, *, covers=(), nets=None)
+```
+
+The layout holding only the instances a script names by path (B4, M3, K15): the entities of those instances and of the instances below them, the routes of the nets whose every connection is inside them (or exactly the nets ``nets`` names), the covers named, the wires both of whose ends are kept, and the ``inst`` rows of the instances kept. A path that names no instance, a net the design and the layout lack, or a cover the layout lacks is ``Misuse``.
+
+### `merge`
+
+```python
+merge(base, other)
+```
+
+``other``'s rows added to ``base`` (Q2: a cover added to a factory's layout). ``other``'s entities are read in ``base``'s system (a layout of another system must be pasted instead). A key or an instance both have is ``Misuse``.
+
+### `paste_into`
+
+```python
+paste_into(into, layout, x: int, y: int, rot: int = 0, prefix: str = '')
+```
+
+``layout`` pasted into ``into`` at ``@(x, y, rot r)`` (G17): the layout's cell (0, 0) on cell (x, y), the layout turned about it. Each entity record's cell turns and moves and its direction adds (G18); an instance's origin moves the same way and its turn adds. With a ``prefix`` (the pasted layout's own instance path in ``into``) every path of it is put under the prefix: instances, nets, keys, wire nets and the nets an entity names; covers keep their names and join. A key or an instance both layouts have is ``Misuse``.
+
+### `turned`
+
+```python
+turned(layout, rot: int)
+```
+
+A layout turned ``rot`` quarter turns clockwise about its origin (G26), in a node of its own. Entities' cells turn and their directions add; an instance's origin turns and its turn adds (its area stays in its own cells); nets, covers and wires are as they were.
+
+### `read_layout`
+
+```python
+read_layout(path: str) -> Layout
+```
+
+### `power_ids`
+
+```python
+power_ids(design, layout) -> dict
+```
+
+{entity key: power net id} for every entity of a layout that belongs to an instance: what the power cover takes as input (M31).
+
+## Data shapes
+
+### `Stopped`
+
+The build was stopped: by a stop request (B6) or by the script's own choice (J6).
+
+### `Checked`
+
+Checked(ran: 'tuple' = (), *, findings: 'tuple' = (), lines: 'tuple' = ())
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `ran` | `tuple` | `()` |
+
+### `Patched`
+
+Patched(layout: 'object' = None, hit: 'bool' = False, name: 'str' = '', *, findings: 'tuple' = (), lines: 'tuple' = ())
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `layout` | `object` | `None` |
+| `hit` | `bool` | `False` |
+| `name` | `str` | `''` |
+
+### `Written`
+
+Written(path: 'str' = '', entities: 'int' = 0, sha: 'str' = '', *, findings: 'tuple' = (), lines: 'tuple' = ())
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `path` | `str` | `''` |
+| `entities` | `int` | `0` |
+| `sha` | `str` | `''` |
+
+### `Finding`
+
+One thing a step found, as data.
+
+| field | type | default |
+|---|---|---|
+| `code` | `str` |  |
+| `where` | `str` |  |
+| `msg` | `str` |  |
+| `line` | `int | None` | `None` |
+| `file` | `str` | `''` |
+| `step` | `str` | `''` |
+| `cls` | `str` | `''` |
+| `advice` | `str` | `''` |
+| `warning` | `bool` | `False` |
+
+### `Misuse`
+
+A call used wrongly: an option it does not have, a path that names nothing (B16).
+
+### `Broken`
+
+An invariant of the toolkit broke (B16, J6, I1). The only thing beside unreadable source that stops a build by itself.
+
+### `Cell`
+
+A position.
+
+```python
+Cell(x, y, node)
+```
+
+### `Step`
+
+A move between cells or an outward normal: turned, never moved.
+
+```python
+Step(x, y, node)
+```
+
+### `Dir`
+
+The game's 16-way direction.
+
+```python
+Dir(d, node)
+```
+
+### `Edge`
+
+A cell and a side of it. ``other()`` is the same edge by its other name; ``same`` says whether two names name one edge.
+
+```python
+Edge(x, y, side, node)
+```
+
+### `Box`
+
+A closed pair of cells: columns x0..x1 and rows y0..y1, both ends included.
+
+```python
+Box(x0, y0, x1, y1, node)
+```
+
+### `Cells`
+
+A set of cells: a shape, a footprint that is not a box.
+
+```python
+Cells(cells, node)
+```
+
+### `Piece`
+
+An entity record: its origin cell and its direction (None for one that has none; it reads as north and a turn gives it one).
+
+```python
+Piece(x, y, d, node)
+```
+
+### `Transform`
+
+``@(x, y, rot r)``: c -> turn(c, rot) + (x, y).
+
+| field | type | default |
+|---|---|---|
+| `x` | `int` | `0` |
+| `y` | `int` | `0` |
+| `rot` | `int` | `0` |
+
+### `Node`
+
+A named coordinate system: a parent and a local ``Transform`` in it. The root has none.
+
+```python
+Node(name: str, parent: 'Node | None' = None, local: Transform | None = None)
+```
+
+### `Design`
+
+The elaborated design: the netlist of B8.
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `name` | `str` | `''` |
+| `root` | `Node | None` | `None` |
+| `instances` | `object` | `mappingproxy({})` |
+| `ports` | `object` | `mappingproxy({})` |
+| `nets` | `object` | `mappingproxy({})` |
+| `power_nets` | `tuple` | `()` |
+| `power` | `object` | `mappingproxy({})` |
+| `signals` | `object` | `mappingproxy({})` |
+| `wires` | `object` | `mappingproxy({})` |
+| `settings` | `tuple` | `()` |
+| `seeds` | `tuple` | `()` |
+| `unroute` | `tuple` | `()` |
+| `layout` | `object` | `None` |
+| `values` | `tuple` | `()` |
+| `files` | `tuple` | `()` |
+| `area` | `object` | `None` |
+| `data` | `object` | `mappingproxy({})` |
+
+### `Instance`
+
+One instance (M5): a kind, its parameters, its origin cell and its turn.
+
+| field | type | default |
+|---|---|---|
+| `path` | `str` |  |
+| `kind` | `str` |  |
+| `of` | `str` |  |
+| `params` | `tuple` | `()` |
+| `parent` | `str | None` | `None` |
+| `at` | `Transform` | `Transform(x=0, y=0, rot=0)` |
+| `area` | `object` | `None` |
+| `line` | `int` | `0` |
+| `file` | `str` | `''` |
+| `data` | `object` | `mappingproxy({})` |
+
+### `Port`
+
+Where a module meets what is outside it (M14, M16-M20).
+
+| field | type | default |
+|---|---|---|
+| `path` | `str` |  |
+| `kind` | `str` |  |
+| `instance` | `str` | `''` |
+| `name` | `str` | `''` |
+| `way` | `str | None` | `None` |
+| `items` | `tuple` | `()` |
+| `edge` | `Edge | None` | `None` |
+| `side` | `str | None` | `None` |
+| `lane` | `str | None` | `None` |
+| `cells` | `Cells | None` | `None` |
+| `entity` | `str | None` | `None` |
+| `connector` | `str | None` | `None` |
+| `rate` | `float | None` | `None` |
+| `rate_written` | `bool` | `False` |
+| `machine` | `str | None` | `None` |
+| `fluid` | `bool` | `False` |
+| `line` | `int` | `0` |
+| `data` | `object` | `mappingproxy({})` |
+
+### `Net`
+
+A named set of connections that items or fluid must travel between (N1, M23).
+
+| field | type | default |
+|---|---|---|
+| `path` | `str` |  |
+| `scope` | `str` | `''` |
+| `connections` | `tuple` | `()` |
+| `reach` | `str | None` | `None` |
+| `hold` | `bool` | `False` |
+| `limited` | `bool` | `False` |
+| `fluid` | `bool` | `False` |
+| `joined` | `str` | `''` |
+| `owner` | `str` | `'source'` |
+| `line` | `int` | `0` |
+| `data` | `object` | `mappingproxy({})` |
+
+### `Connection`
+
+One place where a net meets a port (N1): a driver or a consumer, its items and what was written about its ask (A5, A6). The figure itself is the ask table's (A3), not this.
+
+| field | type | default |
+|---|---|---|
+| `port` | `str` |  |
+| `role` | `str` |  |
+| `items` | `tuple` | `()` |
+| `rate` | `float | None` | `None` |
+| `intermittent` | `bool` | `False` |
+| `duty` | `float | None` | `None` |
+| `line` | `int` | `0` |
+
+### `PowerNet`
+
+A power net id and the power ports in it (M26). Two things are electrically apart exactly when their ids differ. ``switch`` is the switch port the net was written to reach, if any.
+
+| field | type | default |
+|---|---|---|
+| `id` | `int` |  |
+| `name` | `str` |  |
+| `ports` | `tuple` | `()` |
+| `switch` | `str | None` | `None` |
+
+### `Signal`
+
+A signal of the design and the game signal it came to (Y1, Y2).
+
+| field | type | default |
+|---|---|---|
+| `name` | `str` |  |
+| `game` | `str | None` | `None` |
+| `pinned` | `bool` | `False` |
+| `scope` | `str` | `''` |
+| `line` | `int` | `0` |
+
+### `WireNet`
+
+One wire network of one colour (Y3), after wires that meet at wire ports are joined.
+
+| field | type | default |
+|---|---|---|
+| `path` | `str` |  |
+| `colour` | `str` |  |
+| `drivers` | `tuple` | `()` |
+| `readers` | `tuple` | `()` |
+| `line` | `int` | `0` |
+
+### `WireEnd`
+
+One end of a wire, resolved (Y4): an entity key of ``Design.layout`` and its connector.
+
+| field | type | default |
+|---|---|---|
+| `entity` | `str` |  |
+| `connector` | `str` | `''` |
+| `via` | `str | None` | `None` |
+
+### `Setting`
+
+``set ENTITY: field = value`` after parameters and signal names are put in (M28, Y8, R4). It is already on the entity in ``Design.layout``; this is the record of where it came from.
+
+| field | type | default |
+|---|---|---|
+| `entity` | `str` |  |
+| `field` | `str` |  |
+| `value` | `object` |  |
+| `line` | `int` | `0` |
+
+### `Seed`
+
+A route piece the player owns, from a ``seed`` line or a script call (S4).
+
+| field | type | default |
+|---|---|---|
+| `net` | `str` |  |
+| `name` | `str` |  |
+| `piece` | `object` |  |
+| `attrs` | `tuple` | `()` |
+| `line` | `int` | `0` |
+
+### `Layout`
+
+A layout: every entity, with what its keys resolve against.
+
+| field | type | default |
+|---|---|---|
+| `name` | `str` | `''` |
+| `node` | `Node | None` | `None` |
+| `entities` | `object` | `dict()` |
+| `insts` | `object` | `dict()` |
+| `nets` | `tuple` | `()` |
+| `covers` | `tuple` | `()` |
+| `wires` | `tuple` | `()` |
+
+### `Entity`
+
+One entity (L1): its key, its name, its origin cell and direction, its attributes.
+
+| field | type | default |
+|---|---|---|
+| `key` | `str` |  |
+| `name` | `str` |  |
+| `piece` | `Piece` |  |
+| `attrs` | `tuple` | `()` |
+
+### `InstRec`
+
+An instance in a layout: its path, where its origin stands in the layout, and its area in its own cells (I1: an entity outside its module's area).
+
+| field | type | default |
+|---|---|---|
+| `path` | `str` |  |
+| `kind` | `str` |  |
+| `x` | `int` |  |
+| `y` | `int` |  |
+| `rot` | `int` | `0` |
+| `area` | `object` | `None` |
+
+### `WireRec`
+
+One wire segment between two entities of the layout (Y9, Y13): a circuit wire of a wire net, or a copper wire. ``a`` and ``b`` are entity keys, maybe with a connector (``key.in``); the two ends are in natural key order.
+
+| field | type | default |
+|---|---|---|
+| `net` | `str` |  |
+| `colour` | `str` |  |
+| `a` | `str` |  |
+| `b` | `str` |  |
+
+### `AskRow`
+
+One connection's figure (A1): the route must be able to carry this much here, in items per second. ``figure`` 0 means only joining is owed (A6, A9). An intermittent connection is owed its rate alone and is left out of the net's total (A6).
+
+| field | type | default |
+|---|---|---|
+| `net` | `str` |  |
+| `port` | `str` |  |
+| `role` | `str` |  |
+| `items` | `tuple` |  |
+| `figure` | `float` |  |
+| `source` | `str` |  |
+| `intermittent` | `bool` | `False` |
+| `own` | `float | None` | `None` |
+
+### `AskNet`
+
+One net's total (A4): what all its connections together must carry at the same time, with no connection above its figure.
+
+| field | type | default |
+|---|---|---|
+| `net` | `str` |  |
+| `total` | `float` |  |
+| `supply` | `float | None` |  |
+| `need` | `float | None` |  |
+
+### `AskTable`
+
+AskTable(rows: 'tuple' = (), nets: 'tuple' = (), *, findings: 'tuple' = (), lines: 'tuple' = ())
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `rows` | `tuple` | `()` |
+| `nets` | `tuple` | `()` |
+
+### `Options`
+
+The router's options.
+
+| field | type | default |
+|---|---|---|
+| `effort` | `Scoped` | `Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=())` |
+| `share` | `Scoped` | `Scoped(default=True, modules=(), nets=())` |
+| `keep_off` | `frozenset` | `frozenset()` |
+| `work` | `int | None` | `None` |
+| `only` | `tuple | None` | `None` |
+| `skip` | `tuple` | `()` |
+
+### `Effort`
+
+The kinds of effort the router may spend at a connection or along a net (P2).
+
+| field | type | default |
+|---|---|---|
+| `inserters` | `tuple` | `()` |
+| `lanes` | `bool` | `False` |
+| `ground` | `bool` | `False` |
+| `width` | `bool` | `False` |
+| `tier` | `tuple` | `()` |
+
+### `Routed`
+
+The layout with its routes, and what was done for each net and unit.
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `layout` | `object` | `None` |
+| `routes` | `tuple` | `()` |
+| `units` | `tuple` | `()` |
+| `finished` | `bool` | `True` |
+
+### `RouteRec`
+
+One net's route in a routed layout.
+
+| field | type | default |
+|---|---|---|
+| `net` | `str` |  |
+| `state` | `str` |  |
+| `unit` | `str` | `''` |
+| `keys` | `tuple` | `()` |
+| `host` | `str | None` | `None` |
+| `riders` | `tuple` | `()` |
+| `cost` | `float | None` | `None` |
+| `work` | `int` | `0` |
+| `reason` | `str` | `''` |
+
+### `UnitRec`
+
+One unit as routed and stored (M15, B9, U2): its content key and its hull, the cells its entities and routes cover, in the unit's own system.
+
+| field | type | default |
+|---|---|---|
+| `path` | `str` |  |
+| `key` | `str` |  |
+| `hull` | `tuple` | `()` |
+| `nets` | `tuple` | `()` |
+| `reused` | `bool` | `False` |
+
+### `Scoped`
+
+A value for a build, with overrides for modules (by instance path) and nets (by path).
+
+| field | type | default |
+|---|---|---|
+| `default` | `object` |  |
+| `modules` | `tuple` | `()` |
+| `nets` | `tuple` | `()` |
+
+### `Judged`
+
+Judged(rows: 'tuple' = (), nets: 'tuple' = (), verdict: 'Verdict' = Verdict(complete=True, unrouted=0, leaking=0, design_bound=0, limited=0, unresolved=0), *, findings: 'tuple' = (), lines: 'tuple' = ())
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `rows` | `tuple` | `()` |
+| `nets` | `tuple` | `()` |
+| `verdict` | `Verdict` | `Verdict(complete=True, unrouted=0, leaking=0, design_bound=0, limited=0, unresolved=0)` |
+
+### `JudgeRow`
+
+One connection: what was asked and what the route can carry there (A4, A6).
+
+| field | type | default |
+|---|---|---|
+| `net` | `str` |  |
+| `port` | `str` |  |
+| `role` | `str` |  |
+| `asked` | `float` |  |
+| `alone` | `float | None` |  |
+| `together` | `float | None` |  |
+| `met` | `bool` |  |
+| `joined` | `bool` | `True` |
+| `intermittent` | `bool` | `False` |
+
+### `JudgeNet`
+
+One net's grade on the three things (J1).
+
+| field | type | default |
+|---|---|---|
+| `net` | `str` |  |
+| `routed` | `bool` |  |
+| `connected` | `bool` |  |
+| `leaks` | `tuple` | `()` |
+| `asked` | `float` | `0.0` |
+| `got` | `float` | `0.0` |
+| `met` | `bool` | `True` |
+| `cls` | `str` | `''` |
+| `bound` | `str` | `''` |
+| `reason` | `str` | `''` |
+| `where` | `str` | `''` |
+
+### `Verdict`
+
+The build's one verdict (J5).
+
+| field | type | default |
+|---|---|---|
+| `complete` | `bool` |  |
+| `unrouted` | `int` | `0` |
+| `leaking` | `int` | `0` |
+| `design_bound` | `int` | `0` |
+| `limited` | `int` | `0` |
+| `unresolved` | `int` | `0` |
+
+### `Ends`
+
+Ends(rows: 'tuple' = (), *, findings: 'tuple' = (), lines: 'tuple' = ())
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `rows` | `tuple` | `()` |
+
+### `EndRow`
+
+EndRow(cell: 'tuple', net: 'str', carrier: 'str', takers: 'tuple', machines: 'tuple', name: 'str' = '', lanes: 'tuple' = (), nets: 'tuple' = (), fed: 'tuple' = (), end: 'bool' = True, leaves: 'tuple' = ())
+
+| field | type | default |
+|---|---|---|
+| `cell` | `tuple` |  |
+| `net` | `str` |  |
+| `carrier` | `str` |  |
+| `takers` | `tuple` |  |
+| `machines` | `tuple` |  |
+| `name` | `str` | `''` |
+| `lanes` | `tuple` | `()` |
+| `nets` | `tuple` | `()` |
+| `fed` | `tuple` | `()` |
+| `end` | `bool` | `True` |
+| `leaves` | `tuple` | `()` |
+
+### `Cover`
+
+A cover: a layout holding only the cover's own entities (keys ``+<name>/...``), and for a power cover its copper wires (``Layout.wires``, Y13).
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `name` | `str` | `''` |
+| `layout` | `object` | `None` |
+| `served` | `tuple` | `()` |
+| `networks` | `tuple` | `()` |
+
+### `Wired`
+
+Wired(layout: 'object' = None, laid: 'tuple' = (), failed: 'tuple' = (), *, findings: 'tuple' = (), lines: 'tuple' = ())
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `layout` | `object` | `None` |
+| `laid` | `tuple` | `()` |
+| `failed` | `tuple` | `()` |
+
+### `Picture`
+
+What the call returns (V1). ``drawn`` is False when the viewer could not start or draw, with the reason in ``why`` (V8).
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `drawn` | `bool` | `False` |
+| `path` | `str` | `''` |
+| `size` | `tuple` | `(0, 0)` |
+| `box` | `tuple` | `(0, 0, 0, 0)` |
+| `zoom` | `int` | `64` |
+| `empty_carriers` | `int` | `0` |
+| `why` | `str` | `''` |
+| `pieces` | `int` | `0` |
+| `entities` | `int` | `0` |
+| `built` | `int` | `0` |
+| `refused` | `tuple` | `()` |
+| `painted` | `int` | `0` |
+| `nature` | `int` | `0` |
+| `nature_cleared` | `int` | `0` |
+
+### `Terrain`
+
+The contents of a terrain file, as documented data (Z3, B18). Cells are ``(x, y)`` tuples in the game's cells (G7: cell (x, y) is tile (x, y)).
+
+| field | type | default |
+|---|---|---|
+| `surface` | `str` |  |
+| `box` | `tuple` |  |
+| `blocked` | `object` |  |
+| `resources` | `object` |  |
+| `cliffs` | `frozenset` | `frozenset()` |
+| `trees` | `frozenset` | `frozenset()` |
+| `rocks` | `object` | `None` |
+| `nests` | `object` | `None` |
+| `ungenerated` | `frozenset` | `frozenset()` |
+
+### `Ratio`
+
+Ratio(item: 'str' = '', rate: 'float' = 0.0, rows: 'tuple' = (), raw: 'tuple' = (), *, findings: 'tuple' = (), lines: 'tuple' = ())
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `item` | `str` | `''` |
+| `rate` | `float` | `0.0` |
+| `rows` | `tuple` | `()` |
+| `raw` | `tuple` | `()` |
+
+### `RatioRow`
+
+RatioRow(item: 'str', recipe: 'str', machine: 'str', count: 'float', rate: 'float', also: 'tuple' = ())
+
+| field | type | default |
+|---|---|---|
+| `item` | `str` |  |
+| `recipe` | `str` |  |
+| `machine` | `str` |  |
+| `count` | `float` |  |
+| `rate` | `float` |  |
+| `also` | `tuple` | `()` |
+
+### `Oracle`
+
+A private game for one test. A context manager: the game is started on entry and destroyed on exit (O1).
+
+```python
+Oracle(*, factorio=None, port=None, name='oracle', research='none', mods=None, chunk=120, boot_s=90, hands=None, belt_stack=None, catalog=None)
+```
+
+### `Measurement`
+
+Asked against got for each connection (O5): ``rows`` are ``fk.judge.table.JudgeRow`` values whose ``together`` (or ``alone``, for an intermittent connection) is measured.
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `rows` | `tuple` | `()` |
+| `ticks` | `int` | `0` |
+| `game_version` | `str` | `''` |
+| `unmoved` | `tuple` | `()` |
+
+## Functions imported as they are
+
+### `say`
+
+```python
+say(line: str)
+```
+
+A progress line from a step or a script.
+
+### `finding`
+
+```python
+finding(code: str, where: str, msg: str, **kw) -> Finding
+```
+
+A script's own finding (B10): it appears in the same report and verdict as the toolkit's.
+
+### `stop_on`
+
+```python
+stop_on(result, *codes)
+```
+
+A script's own choice to stop on findings (J6): raises ``Stopped`` when ``result`` has a finding with one of ``codes``.
+
+### `layout_loads`
+
+```python
+layout_loads(text: str, name: str = '', path: str = '<fkp>') -> Layout
+```
+
+``.fkp`` text -> a ``Layout`` in a fresh node. The header's name wins; ``name`` is the name of a text whose header has none.
+
+### `layout_dumps`
+
+```python
+layout_dumps(layout: Layout, catalog=None) -> str
+```
+
+A ``Layout`` -> its canonical text. With a catalog it is the writer: it refuses a layout that breaks an invariant (I1) by raising ``InvariantError``.
+
+### `read_terrain`
+
+```python
+read_terrain(path: str) -> Terrain
+```
+
+One call gives a terrain file's contents as documented data (Z3).
+
+### `measure`
+
+```python
+measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None) -> Measurement
+```
+
+The standard test of a routed layout (O2): place it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing.
+
+### `lua_mode`
+
+```python
+lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None) -> Measurement
+```
+
+Run a design in Lua mode.
+
+## Constants
+
+### `CHECKS`
+
+A value of type `dict`: `{'invariants': <function _invariants>, 'power': <function _power>, 'logistic': <function _logistic>, 'wires': <functi...`.
+
+### `DESIGN_BOUND`
+
+A value of type `str`: `'design-bound'`.
+
+### `LIMITED`
+
+A value of type `str`: `'limited-by-setting'`.
+
+### `UNRESOLVED`
+
+A value of type `str`: `'unresolved'`.
+
+## Everything, in one list
+
+`AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `InstRec`, `Instance`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `paste_into`, `patch`, `picture`, `power_ids`, `ratio`, `read_layout`, `read_terrain`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `stop_on`, `turned`, `unhold`, `unroute`, `write_layout`

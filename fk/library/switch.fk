@@ -1,0 +1,17 @@
+# switch.fk: a power switch with its two power ports (M19, M26) and a wire port (M18).
+#
+# `left` and `right` are the switch's two copper connectors, each a written power port: the
+# switch joins two power networks while it is on. A power net is written to reach one of them:
+#
+#   sw = PowerSwitch @(10, 0)
+#   power labs: sw.right -> labfield.power
+#
+# `left` stays in the parent's power net unless a `power` line names it too. `ctl` is the wire
+# port of the switch's circuit connector: a wire from a condition reaches the switch through
+# it (Y4). The switch is 2x2 and its origin the higher-x, higher-y cell (G11).
+module PowerSwitch box (-1, -1) (0, 0) {
+  sw = Literal<file="ents/switch.ent"> @(0, 0)
+  port left: power sw.left
+  port right: power sw.right
+  port ctl: wire sw.circuit
+}

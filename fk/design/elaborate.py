@@ -217,7 +217,8 @@ class _Elab:
         if base is None:
             self.find("no-kind", cpath, f"{st.kind} is not a module, a kind, a Stack or a Literal "
                       "in this file", st.line, file,
-                      advice=f'import {st.kind} from "<file>.fk"')            # M6
+                      advice=f'import {st.kind} from "<file>.fk"; the library has machines.fk, '
+                      "rows.fk, bus.fk and switch.fk; the core has Stack and Literal only")   # M6
             return
         if st.data is not None:
             self.data[cpath] = self.value(st.data, env)

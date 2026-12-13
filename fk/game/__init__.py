@@ -19,9 +19,9 @@
 A game is written only by the paste and the named calls of ``write`` (W1). No write registers a
 handler or a command, and every game call takes seconds at most (X15).
 """
-from .game import Game
+from .game import Game, open_game
 from .reading import Reading, Seen
 
-__all__ = ["Game", "Reading", "Seen"]
+__all__ = ["Game", "open_game", "Reading", "Seen"]
 
 # TEST: W1 the only functions that send a write to a game are those of fk.game.write

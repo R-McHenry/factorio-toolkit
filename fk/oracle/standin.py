@@ -25,7 +25,7 @@ from ..geom.cells import N, E, S, W, side_step
 __all__ = ["SURFACE", "FORCE", "POWER", "TOP_STACKS", "DEFINES", "DIR_NAMED", "STEP", "LEFT",
            "Unit", "assert_safe", "game_pos", "lua_q", "lua_area", "lua_items", "ref",
            "lua_units", "lua_modules", "lua_power", "lua_recipe", "lua_generate", "lua_paste",
-           "lua_revive", "lua_stand_chest_loader", "lua_stand_lane", "LUA_SERVICE",
+           "lua_revive", "lua_stand_chest_loader", "lua_stand_lane", "LUA_SERVICE", "pos", "origin_on",
            "LUA_FLUID_STAND", "anchor", "end_plan"]
 
 SURFACE = FORCE = "oracle"
@@ -454,9 +454,9 @@ def lua_stand_chest_loader(catalog, chest: Unit, loader: Unit, ltype: str) -> st
     return f"""
 local s, f = game.get_surface({lua_q(SURFACE)}), {lua_q(FORCE)}
 {_TOP}
-local c = s.create_entity{{name = 'steel-chest', position = {_pos(catalog, chest)}, force = f}}
+local c = s.create_entity{{name = 'steel-chest', position = {pos(catalog, chest)}, force = f}}
 if not c then rcon.print('no chest') return end
-local l = s.create_entity{{name = ln, position = {_pos(catalog, loader)}, force = f,
+local l = s.create_entity{{name = ln, position = {pos(catalog, loader)}, force = f,
                           direction = defines.direction.{DEFINES[loader.d]}, type = '{ltype}'}}
 if not l then c.destroy() rcon.print('no loader') return end
 l.update_connections()
@@ -470,13 +470,13 @@ def lua_stand_lane(catalog, belt: Unit, chest: Unit, loader: Unit, ltype: str) -
     return f"""
 local s, f = game.get_surface({lua_q(SURFACE)}), {lua_q(FORCE)}
 {_TOP}
-local b = s.find_entities_filtered{{position = {_pos(catalog, belt)}, type = 'transport-belt'}}[1]
+local b = s.find_entities_filtered{{position = {pos(catalog, belt)}, type = 'transport-belt'}}[1]
 if not b then
-  b = s.create_entity{{name = bn, position = {_pos(catalog, belt)}, force = f,
+  b = s.create_entity{{name = bn, position = {pos(catalog, belt)}, force = f,
                       direction = defines.direction.{DEFINES[belt.d]}}}
 end
-local c = s.create_entity{{name = 'steel-chest', position = {_pos(catalog, chest)}, force = f}}
-local l = c and s.create_entity{{name = ln, position = {_pos(catalog, loader)}, force = f,
+local c = s.create_entity{{name = 'steel-chest', position = {pos(catalog, chest)}, force = f}}
+local l = c and s.create_entity{{name = ln, position = {pos(catalog, loader)}, force = f,
                                 direction = defines.direction.{DEFINES[loader.d]}, type = '{ltype}'}}
 if not (b and c and l) then rcon.print('blocked') return end
 l.update_connections()
@@ -484,7 +484,8 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
 """
 
 
-def _pos(catalog, u: Unit) -> str:
+def pos(catalog, u: Unit) -> str:
+    """A Unit -> its game position as a Lua table ``{x, y}``."""
     x, y = game_pos(catalog, u.name, u.cell, u.d)
     return f"{{{x}, {y}}}"
 

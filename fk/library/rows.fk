@@ -1,0 +1,68 @@
+# rows.fk: cells for a `Stack` (M21, M22). A cell holds one machine with its inserters and the
+# belts that run through it, west to east. Its mating ports come in pairs: each belt's `*_out`
+# on the east edge meets the next cell's `*_in` on the west edge, with the same items, so
+# `Stack<cell=AsmCell, n=6, ...>` lines the cells up three cells apart without a step written.
+#
+#   row = Stack<cell=AsmCell, recipe=iron-gear-wheel, l1=iron-plate, r1=iron-plate,
+#               out=iron-gear-wheel, n=6> @(0, 0)
+#   net plates: furnaces.out -> row[0].a_in
+#   net gears:  row[-1].p_out -> chest.fill
+#
+# What stays open on the ends of a Stack is a warning until a net names it (M22): the first
+# cell's `*_in` and the last cell's `*_out`. A belt that should end at the last cell is a net
+# from that port to a sink, or a Chest.
+#
+# Ports of the cells below: `a_in`/`a_out` the input belt, `b_in`/`b_out` the second input belt
+# (AsmCell2), `p_in`/`p_out` the product belt, `s_in`/`s_out` the ore belt of SmeltCell. Items of
+# a belt are written with its lanes: `l1 | r1` is the left lane then the right; the same
+# item on both is a plain belt of it. The belts' ports carry no rate of their own: a cell's
+# rate is its machine's, on the ports of machines.fk (M20).
+
+# An assembler row cell, 3 wide: one input belt (lanes l1 | r1) feeds the machine by an
+# inserter; the product is put on the product belt `out`. Box rows -3..3.
+module AsmCell<entity = assembling-machine-2, recipe, l1, r1, out> box (-1, -3) (1, 3) {
+  c = Literal<file="ents/asm_cell.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port a_in: in $l1 | $r1 @(-1, -3, w)
+  port a_out: out $l1 | $r1 @(1, -3, e)
+  port p_in: in $out @(-1, 3, w)
+  port p_out: out $out @(1, 3, e)
+}
+
+# The same with a second input belt (in2, one item on both lanes) north of the first: a
+# long-handed inserter reaches over the first belt for it. Box rows -4..3.
+module AsmCell2<entity = assembling-machine-2, recipe, l1, r1, in2, out> box (-1, -4) (1, 3) {
+  c = Literal<file="ents/asm_cell2.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port a_in: in $l1 | $r1 @(-1, -3, w)
+  port a_out: out $l1 | $r1 @(1, -3, e)
+  port b_in: in $in2 @(-1, -4, w)
+  port b_out: out $in2 @(1, -4, e)
+  port p_in: in $out @(-1, 3, w)
+  port p_out: out $out @(1, 3, e)
+}
+
+# A furnace row cell, 2 wide: the ore belt carries ore on one lane and fuel on the other
+# (`ore | fuel`; for an electric furnace use AsmCell). Box rows -3..2, columns -1..0.
+module SmeltCell<entity = stone-furnace, recipe, ore, fuel, out> box (-1, -3) (0, 2) {
+  c = Literal<file="ents/smelt_cell.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port s_in: in $ore | $fuel @(-1, -3, w)
+  port s_out: out $ore | $fuel @(0, -3, e)
+  port p_in: in $out @(-1, 2, w)
+  port p_out: out $out @(0, 2, e)
+}
+
+# A lab row cell, 3 wide: a science belt (packs on its two lanes) and a feeder inserter.
+# A lab takes whatever pack reaches it, so p1 | p2 only says what the belt carries; a belt of
+# more packs is a copy of this module with its ports' items written out.
+module LabCell<entity = lab, p1, p2 = $p1> box (-1, -3) (1, 1) {
+  c = Literal<file="ents/lab_cell.ent", entity=$entity> @(0, 0)
+  port a_in: in $p1 | $p2 @(-1, -3, w)
+  port a_out: out $p1 | $p2 @(1, -3, e)
+}
+
+# A mining row cell, 3 wide: a drill facing south onto a belt running east that all the
+# cells share. `item` is what the drill mines. Box rows -1..2.
+module DrillCell<entity = electric-mining-drill, item> box (-1, -1) (1, 2) {
+  c = Literal<file="ents/drill_cell.ent", entity=$entity> @(0, 0)
+  port p_in: in $item @(-1, 2, w)
+  port p_out: out $item @(1, 2, e)
+}

@@ -181,3 +181,35 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
   ids is dropped. Switch-connector copper rows are made by the power cover, never here (Q12).
 - `copper.paste_set(at=)` takes where the layout is pasted, so reach is taken in the game's
   frame (Y14, G17).
+
+### Library (M29)
+- `fk/library`: `machines.fk` (Assembler, Furnace, ChemPlant, Refinery, Lab, Drill, BurnerDrill,
+  Pumpjack, Chest), `rows.fk` (AsmCell, AsmCell2, SmeltCell, LabCell, DrillCell), `bus.fk`
+  (BusCell), `switch.fk` (PowerSwitch), and `ents/` with the entity lists their Literals read.
+- A machine module stands its machine at the origin; ports are `feed` (in) and `take` (out),
+  `fill`/`take` on a chest, `<x>_in`/`<x>_out` on a belt through a cell (M16, M17).
+- A name that is no module, kind, Stack or Literal in scope is refused by elaboration, not by
+  the parser, since only elaboration knows what a file imports (M6).
+- Not expressible yet, found writing the library: a port for a machine's solid items only (a
+  blank port on a chemical plant takes its fluids too); a belt port that takes a rate from the
+  machine it serves; a width that repeats (a bus of n belts is a copy per n); a tap in the
+  middle of a Stack of bus cells.
+
+### Game (part 18)
+- Every write addresses entities by origin tile; game positions are made only in
+  `fk/geom/boundary.py` (X1, G7). A reading needs the game's script-output folder
+  (`game.json` `script_output`, or `FK_SCRIPT_OUTPUT`). Only wires with both ends in the read
+  area are kept. A read entity's key is `?/<x>,<y>,<name>`.
+- A found net is named `found-<item>-<x>,<y>` (X3); a net the layout declares on a carrier is
+  never overwritten by a found one (X4).
+- Compare: ghosts count as present; toolkit-only attributes (`net own host power patch seed`)
+  are never a difference (X7). `to_source` edits entity-list Literal files only (X8).
+- On a live game `remove` is an order for deconstruction; a paste never removes for absence
+  (X10, X11). `paste(ghosts=None)`: ghosts unless the game is free.
+- A blueprint string over about 3000 characters travels in pieces through `storage.fk_bp`,
+  cleared in the command that reads it: the one use of storage, against X15's letter.
+- X12 beside Y17: the toolkit's own `place` of a pole makes only the layout's wires.
+- The record is `<folder>/record.jsonl`, rows keyed by cell and name (X17).
+- None of the Lua has run: no game and no Lua interpreter in this pass. Least certain: the
+  logistic-section calls, `get_wire_connectors`, and whether ghosts appear in the blueprint
+  `read.lua` makes of the area.

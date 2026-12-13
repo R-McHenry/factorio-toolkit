@@ -5,24 +5,659 @@ each net's items from its drivers to its consumers; nothing limits a move except
 consumer has. Supply and sinks are set as in O2. The measurement is what each consumer takes
 and each recipe makes when every route carries all that is asked of it. It has O5's shape and
 says nothing about any route. A connection the script cannot move items for is listed (O7).
+
+Every ``EVERY`` ticks the script moves each group's items from its sources to its destinations:
+whatever a source holds goes into the destinations, in turn, until they take no more; what does not
+fit stays at the source. Nothing else limits a move: no rate, no share. A destination's buffer is
+the backpressure (a machine whose output fills stops, one whose input is full takes nothing), and
+it is small: a machine is filled to one craft of the ingredient and what it crafts until the next
+move, at its speed in the game; a chest that items pass through holds ``CHEST``. A machine's
+output is as small: one that holds more than two crafts of a product and what it makes until the
+next move stands still (``disabled_by_script``) until a move has taken it down. A deep buffer
+reaches the same state far later. So the factory settles at what its machines make with every
+route carrying all that is asked of it: the figure a routed layout is measured against.
+
+**Groups.** The connections of the ask table are grouped by joined net and item (``Net.joined``
+names the nets that meet at a port). A connection is an end of a group where it is:
+
+- a chest or crafting machine of the design's layout on the port's cells, or the entity the port
+  names as ``machine``: a machine is a source (a driver) or a destination (a consumer); a chest no
+  net empties is a free supply, a chest no net fills a sink; a chest both fill and empty is a
+  place items pass through;
+- an edge port of the top level, or one with nothing built at its edge cell: an end of the world:
+  a free supply (a driver) or a sink that takes up to the connection's figure (a consumer); an
+  intermittent connection takes nothing;
+- an edge port of an instance whose edge cell holds a belt (a piece made only of belts, a
+  balancer): it does not stand as an end, and the groups it joins are one;
+- anything else (a drill, a pump, an unpinned port): the script cannot move items for it, and the
+  result lists it (O7).
+
+**Power.** The surface gets its global electric network and one energy interface, so every machine
+has free power whether or not the design has a pole.
+
+**Got.** A sink's row is what the script put into it over the counted ticks; a supply's what it
+gave; a machine's row what it took (the cycles that took ingredients) or made
+(``products_finished``) of the row's items.
 """
 from __future__ import annotations
 
-from .oracle import Measurement
+import dataclasses
+import json
+from dataclasses import dataclass, field
 
-__all__ = ["lua_mode", "groups"]
+from .. import config
+from ..design.model import CELL, CONSUMER, DRIVER, EDGE
+from ..judge.table import JudgeRow
+from ..report import Finding
+from . import standin as S
+from .oracle import CHEST_TYPES, MACHINE_TYPES, Measurement, Oracle, OracleError
+
+__all__ = ["lua_mode", "groups", "Group", "EVERY", "PLENTY", "FEW", "CHEST"]
+
+#: what a free supply offers a destination in one move (a buffer takes what fits)
+PLENTY = 1_000_000
+#: ticks between moves: a long gap lets a fast machine wait on its next move (a pack maker read
+#: 3.500/s at 120 ticks, 3.533 at 30, 3.567 at 10, against 3.571 at full speed)
+EVERY = 10
+#: what a lab holds of a pack, a burner of a fuel, and a machine whose recipe is not yet known of
+#: an item
+FEW = 5
+#: what a chest items pass through holds (a net fills it, another empties it)
+CHEST = 50
+BELT_TYPES = frozenset({"transport-belt", "underground-belt", "splitter"})
 
 
-def groups(design, table) -> tuple:
-    """For each net: the inventories or belt cells its drivers give from and its consumers take
-    into, resolved from the ports (cells, edges and the machines they stand on)."""
-    # STUB: the prototype's oraclelua.groups, from Design ports instead of machine kinds
-    raise NotImplementedError
+@dataclass
+class Group:
+    """One item over the nets a port joins."""
+    item: str
+    fluid: bool
+    nets: list
+    src: list = field(default_factory=list)        # entity keys that give
+    dst: list = field(default_factory=list)        # entity keys that take
+    supply: list = field(default_factory=list)     # port paths that supply freely
+    sink: list = field(default_factory=list)       # port paths that take what is left
 
 
-def lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None) -> Measurement:
-    """Run a design in Lua mode."""
-    # STUB: the prototype's oraclelua.run
+def _items(row, pd) -> tuple:
+    if row.items:
+        return tuple(row.items)
+    if pd is None:
+        return ()
+    return tuple(dict.fromkeys(it for lane in pd.items
+                               for it in (lane if isinstance(lane, (tuple, list)) else (lane,))))
+
+
+def _end_of(design, layout, cat, node, port):
+    """What a port is in Lua mode: (kind, entity key, why). ``kind``: ``machine``, ``chest``,
+    ``pass`` (a belt piece's port), ``end`` (an end of the world) or ``left`` (cannot be moved)."""
+    pd = design.ports.get(port)
+    if pd is None:
+        return "left", None, "the design has no such port"
+    if pd.kind not in (EDGE, CELL):
+        return "left", None, f"a {pd.kind} port carries no items"
+    v = design.resolved(port)
+    if v is None:
+        return "left", None, "an unpinned edge port has no edge yet"
+    v = v.in_(node)
+    cells = sorted(v.cells(node)) if pd.kind == CELL else [v.at(node)[0]]
+    ent = layout.entities.get(pd.machine) if getattr(pd, "machine", None) else None
+    if ent is None:
+        for c in cells:
+            ent = layout.at(cat, c)
+            if ent is not None:
+                break
+    if ent is None:
+        return "end", None, ""
+    typ = cat.kind(ent.name)
+    if typ in MACHINE_TYPES:
+        return "machine", ent.key, ""
+    if typ in CHEST_TYPES:
+        return "chest", ent.key, ""
+    if typ in BELT_TYPES:
+        return ("pass" if pd.instance else "end"), ent.key, ""
+    return "left", ent.key, f"the script moves no items for a {ent.name} ({typ})"
+
+
+def _joined(design, net) -> str:
+    n = design.nets.get(net)
+    return n.joined if n is not None and n.joined else net
+
+
+def groups(design, table, *, layout=None, catalog=None) -> tuple:
+    """For each net and item: the entities its drivers give from and its consumers take into, and
+    the ports that end in the world, resolved from the ports (cells, edges and what stands on
+    them). -> ``(groups, left_out)``, ``left_out`` being ``(port, why)`` pairs (O7)."""
+    # TEST: O6 a group's ends are the machines, chests and ports of the ask table's rows
+    if catalog is None:
+        from ..facts import catalog as _catalog
+        catalog = _catalog.Catalog.load()
+    layout = layout if layout is not None else design.layout
+    node = layout.node or design.root
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a, b):
+        parent[find(a)] = find(b)
+
+    info = {}
+    for r in table.rows:
+        if r.port not in info:
+            info[r.port] = _end_of(design, layout, catalog, node, r.port)
+    # who drives and who is driven, by entity
+    drives = {k for r in table.rows if r.role == DRIVER
+              for kind, k, _w in [info[r.port]] if k and kind in ("machine", "chest")}
+    driven = {k for r in table.rows if r.role == CONSUMER
+              for kind, k, _w in [info[r.port]] if k and kind in ("machine", "chest")}
+    left, seen_left = [], set()
+    rows = []
+    for r in table.rows:
+        kind, key, why = info[r.port]
+        pd = design.ports.get(r.port)
+        joined = _joined(design, r.net)
+        for item in _items(r, pd):
+            node_ = (joined, item)
+            find(node_)
+            if kind == "pass":
+                union(node_, ("belts", pd.instance, item))
+            rows.append((r, kind, key, item))
+        if kind == "left" and r.port not in seen_left:
+            seen_left.add(r.port)
+            left.append((r.port, why))
+    out = {}
+    for r, kind, key, item in rows:
+        if kind in ("pass", "left"):
+            continue
+        root = find((_joined(design, r.net), item))
+        g = out.get(root)
+        if g is None:
+            g = out[root] = Group(item, bool(catalog.is_fluid(item)), [])
+        if r.net not in g.nets:
+            g.nets.append(r.net)
+        if kind == "end":
+            if r.role == DRIVER:
+                if r.port not in g.supply:
+                    g.supply.append(r.port)
+            elif r.port not in g.sink:
+                g.sink.append(r.port)
+            continue
+        if kind == "chest":
+            # a chest a net fills and another empties is a place items pass through
+            if r.role == DRIVER and key not in driven:
+                if r.port not in g.supply:
+                    g.supply.append(r.port)
+                continue
+            if r.role == CONSUMER and key not in drives:
+                if r.port not in g.sink:
+                    g.sink.append(r.port)
+                continue
+        side = g.src if r.role == DRIVER else g.dst
+        if key not in side:
+            side.append(key)
+    return tuple(g for g in out.values() if g.src or g.dst or g.supply or g.sink), tuple(left)
+
+
+def lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None,
+             settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = EVERY,
+             layout=None) -> Measurement:
+    """Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script.
+    Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n``
+    windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines'
+    inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an
+    hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row
+    of the ask table the script could move items for, from the mean of the last ``settle_n``
+    windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran
+    it and what they made."""
     # TEST: O6 no route piece stands; a move is limited only by the consumer's room
     # TEST: O7 the result has O5's shape and lists the connections it could not move
-    raise NotImplementedError
+    layout = layout if layout is not None else design.layout
+    with Oracle(factorio=factorio) as o:
+        return _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_max,
+                    every)
+
+
+def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_max, every):
+    cat = o.catalog
+    got = o._send(_LUA_POWER.replace("__SURFACE__", S.SURFACE).replace("__FORCE__", S.FORCE)
+                  .replace("__POWER__", str(S.POWER)))
+    if got != "ok":
+        raise OracleError(f"the Lua mode's power: {got}")
+    things = {}
+    if layout.entities:
+        p = o.place(layout)
+        if p.dark:
+            raise OracleError(f"{p.name}: {p.dark} powered entities have no power")
+        things = p.things
+    grps, left = groups(design, table, layout=layout, catalog=cat)
+    by_row = {}                                 # (port, role) -> row, for the figures
+    for r in table.rows:
+        by_row.setdefault((r.port, r.role), r)
+
+    def ref(key):
+        t = things[key]
+        return S.ref(cat, S.Unit(t.name, t.cell, t.d))
+
+    sinks, supplies, rows_lua = [], [], []
+    for g in grps:
+        si = []
+        for port in g.sink:
+            sinks.append((port, g.item))
+            si.append(len(sinks))
+        su = 0
+        if g.supply:
+            supplies.append((g.supply[0], g.item))
+            su = len(supplies)
+        src = [k for k in g.src if k in things]
+        dst = [k for k in g.dst if k in things]
+        rows_lua.append("{" + f"{S.lua_q(g.item)},{1 if g.fluid else 0},"
+                        f"{{{','.join(ref(k) for k in src)}}},"
+                        f"{{{','.join(ref(k) for k in dst)}}},{su},"
+                        f"{{{','.join(map(str, si))}}}" + "}")
+    machines = [k for k, t in things.items() if cat.kind(t.name) in MACHINE_TYPES]
+    for i in range(0, max(len(rows_lua), 1), 60):
+        got = o._send(_LUA_SETUP.replace("__ROWS__", ",".join(rows_lua[i:i + 60]))
+                      .replace("__FIRST__", "1" if i == 0 else "0")
+                      .replace("__SURFACE__", S.SURFACE))
+        if got != "ok":
+            raise OracleError(f"{design.name}: the Lua mode's groups: {got}")
+    for i in range(0, len(machines), 200):
+        got = o._send(_LUA_MACHINES.replace("__ROWS__", ",".join(ref(k) for k in machines[i:i + 200]))
+                      .replace("__FIRST__", "1" if i == 0 else "0")
+                      .replace("__SURFACE__", S.SURFACE))
+        if got != "ok":
+            raise OracleError(f"{design.name}: the Lua mode's machines: {got}")
+
+    def ask(port):
+        r = by_row.get((port, CONSUMER))
+        return 0.0 if r is None or r.intermittent or not r.figure else float(r.figure)
+
+    # a sink with no figure, or an intermittent one, takes nothing
+    caps = [ask(port) for port, _item in sinks]
+    allow = [0.0] * len(sinks)
+    recipes = {}
+
+    def move(dt):
+        for i, c in enumerate(caps):
+            allow[i] = min(allow[i], 1.0) + c * dt / 60.0
+        al = ",".join(repr(a) for a in allow)
+        got = json.loads(o._send(_LUA_MOVE.replace("__ALLOW__", al)
+                                 .replace("__PLENTY__", str(PLENTY))
+                                 .replace("__EVERY__", str(int(every)))
+                                 .replace("__FEW__", str(FEW)).replace("__CHEST__", str(CHEST))))
+        took = _list(got.get("sink"), len(sinks))
+        for i, n in enumerate(took):
+            allow[i] -= n
+        return took, _list(got.get("supply"), len(supplies))
+
+    def read():
+        got = json.loads(o._send(_LUA_READ))
+        m = got.get("m")
+        return (m if isinstance(m, list) else []), float(got.get("held") or 0)
+
+    fill = []                 # per window: what the machines' buffers gained, what was supplied
+
+    def window():
+        took = [0.0] * len(sinks)
+        gave = [0.0] * len(supplies)
+        before, held0 = read()
+        now = o.tick()
+        left_ticks = ticks
+        while left_ticks > 0:
+            n = min(every, left_ticks)
+            o._run(n, now)
+            now += n
+            left_ticks -= n
+            t, s = move(n)
+            took = [a + b for a, b in zip(took, t)]
+            gave = [a + b for a, b in zip(gave, s)]
+        after, held1 = read()
+        fill.append((held1 - held0, sum(gave)))
+        made = {}
+        per = []                                  # each machine's (cycles, sets, recipe)
+        for b, a in zip(before, after):
+            rec = a[1] or b[1]
+            if not rec:
+                per.append(None)
+                continue
+            if rec not in recipes:
+                recipes[rec] = json.loads(o._send(S.lua_recipe(rec)))
+            sets = a[0] - b[0]
+            cyc = _cycles(a) - _cycles(b)
+            per.append((cyc, sets, rec))
+            secs = ticks / 60.0
+            d = made.setdefault(rec, {"machines": 0, "ran": 0, "products": {}})
+            d["machines"] += 1
+            d["ran"] += 1 if sets > 0 else 0
+            for it, amount in recipes[rec]["products"]:
+                d["products"][it] = d["products"].get(it, 0.0) + sets * amount / secs
+        secs = ticks / 60.0
+        return [x / secs for x in took], [x / secs for x in gave], made, per
+
+    move(0)
+    if warmup:
+        now = o.tick()
+        left_ticks = int(warmup)
+        while left_ticks > 0:
+            n = min(every, left_ticks)
+            o._run(n, now)
+            now += n
+            left_ticks -= n
+            move(n)
+    limit = int(settle_max) if settle_max else max(10 * ticks, 216000)
+    k = max(1, int(settle_n))
+    floor = 60.0 / (k * ticks)
+    wins, t0 = [], o.tick()
+    settled = False
+    while True:
+        wins.append(window())
+        if len(wins) >= 2 * k:
+            a, b = _mean(wins[-2 * k:-k]), _mean(wins[-k:])
+            if all(abs(x - y) <= max(settle_tol * max(abs(x), abs(y)), floor)
+                   for x, y in zip(_steady(a), _steady(b))) \
+                    and abs(sum(f[0] for f in fill[-k:])) <= max(
+                        settle_tol * sum(f[1] for f in fill[-k:]), k):
+                settled = True
+                break
+        if o.tick() - t0 + ticks > limit:
+            break
+    took, gave, made, per = _mean(wins[-k:])
+    secs = ticks / 60.0
+    machine_at = {key: i for i, key in enumerate(machines)}
+    jrows, unmoved = [], list(left)
+    sink_at = {port: i for i, (port, _item) in enumerate(sinks)}
+    supply_at = {port: i for i, (port, _item) in enumerate(supplies)}
+    for r in table.rows:
+        kind, key, why = _kind(design, layout, cat, r.port)
+        if r.intermittent:
+            jrows.append(JudgeRow(r.net, r.port, r.role, r.figure, None, None, True, True, True))
+            continue
+        got_ = None
+        if r.role == CONSUMER and r.port in sink_at:
+            got_ = sum(took[i] for i, (port, _it) in enumerate(sinks) if port == r.port)
+        elif r.role == DRIVER and r.port in supply_at:
+            got_ = sum(gave[i] for i, (port, _it) in enumerate(supplies) if port == r.port)
+        elif kind == "machine" and key in machine_at and per[machine_at[key]] is not None:
+            cyc, sets, rec = per[machine_at[key]]
+            want = set(r.items) or None
+            side = "ingredients" if r.role == CONSUMER else "products"
+            n = cyc if r.role == CONSUMER else sets
+            got_ = sum(n * amount / secs for it, amount in recipes[rec][side]
+                       if want is None or it in want)
+        if got_ is None:
+            if not any(u[0] == r.port for u in unmoved):
+                unmoved.append((r.port, why or "no figure: nothing the script moves ends here"))
+            jrows.append(JudgeRow(r.net, r.port, r.role, r.figure, None, None, False, False,
+                                  False))
+            continue
+        met = (got_ > 0) if not r.figure else config.met(r.figure, got_)
+        jrows.append(JudgeRow(r.net, r.port, r.role, r.figure, None, got_, bool(met), got_ > 0,
+                              False))
+    lines = [f"lua mode: {len(grps)} groups, {len(wins)} windows of {ticks} ticks, "
+             + ("settled" if settled else "not settled")]
+    for rec in sorted(made):
+        d = made[rec]
+        lines.append(f"  {rec}: {d['ran']} of {d['machines']} machines made "
+                     + ", ".join(f"{it} {v:.3f}/s" for it, v in sorted(d["products"].items())))
+    findings = tuple(Finding("unmoved", port, f"{port}: the script cannot move items for it: {why}")
+                     for port, why in unmoved)
+    return Measurement(findings=findings, lines=tuple(lines), rows=tuple(jrows),
+                       ticks=ticks * min(k, len(wins)), game_version=o.version,
+                       unmoved=tuple(unmoved))
+
+
+def _kind(design, layout, cat, port):
+    node = layout.node or design.root
+    return _end_of(design, layout, cat, node, port)
+
+
+def _cycles(m) -> float:
+    """A machine's crafting cycles so far, from its read (products_finished, recipe, bonus
+    progress, productivity): the cycles that took ingredients are (products_finished +
+    bonus_progress) / (1 + productivity)."""
+    return (m[0] + (m[2] if len(m) > 2 else 0.0)) / (1.0 + (m[3] if len(m) > 3 else 0.0))
+
+
+def _list(v, n):
+    """A Lua array that came back as a list, or as {} when it was empty."""
+    return [float(x) for x in v] if isinstance(v, list) else [0.0] * n
+
+
+def _mean(ws):
+    n = len(ws)
+    took = [sum(w[0][i] for w in ws) / n for i in range(len(ws[0][0]))]
+    gave = [sum(w[1][i] for w in ws) / n for i in range(len(ws[0][1]))]
+    made = {}
+    for w in ws:
+        for rec, d in w[2].items():
+            m = made.setdefault(rec, {"machines": d["machines"], "ran": 0, "products": {}})
+            m["ran"] = max(m["ran"], d["ran"])
+            for it, v in d["products"].items():
+                m["products"][it] = m["products"].get(it, 0.0) + v / n
+    # each machine's cycles and sets, summed over the windows: rates come from the totals
+    per = []
+    for i in range(len(ws[0][3])):
+        parts = [w[3][i] for w in ws if w[3][i] is not None]
+        per.append(None if not parts else (sum(x[0] for x in parts) / n,
+                                           sum(x[1] for x in parts) / n, parts[-1][2]))
+    return took, gave, made, per
+
+
+def _steady(w):
+    """The figures the settle test reads: the sinks', else (a design with none) the recipes'. A
+    recipe's figure steps by whole crafts, so it never holds a design with sinks back."""
+    return list(w[0]) or _flat(w)
+
+
+def _flat(w):
+    took, _gave, made = w[0], w[1], w[2]
+    return list(took) + [v for rec in sorted(made) for _it, v in sorted(made[rec]["products"].items())]
+
+
+# -- the Lua ---------------------------------------------------------------------------------------
+#: free power everywhere: the surface's global electric network and one energy interface on it,
+#: so a design with no pole of its own runs
+_LUA_POWER = """
+local s = game.get_surface('__SURFACE__')
+local ok, err = pcall(function()
+  if not s.has_global_electric_network then s.create_global_electric_network() end
+  if #s.find_entities_filtered{name = 'electric-energy-interface', position = {-200.5, -200.5}} == 0 then
+    s.request_to_generate_chunks({-200, -200}, 1)
+    s.force_generate_chunk_requests()
+    local e = s.create_entity{name = 'electric-energy-interface', position = {-200.5, -200.5},
+                              force = '__FORCE__'}
+    e.power_production = __POWER__ * 100
+    e.electric_buffer_size = __POWER__ * 100
+  end
+end)
+rcon.print(ok and 'ok' or tostring(err))
+"""
+
+#: the groups, kept in the scenario's storage: {item, fluid, {src}, {dst}, supply index, {sink
+#: indexes}, turn}
+_LUA_SETUP = """
+local s = game.get_surface('__SURFACE__')
+if __FIRST__ == 1 then storage.fkm = {groups = {}, machines = {}} end
+local function find(r)
+  local e = s.find_entity(r[1], {r[2], r[3]})
+  if not e then error('no ' .. r[1] .. ' at ' .. r[2] .. ',' .. r[3]) end
+  return e
+end
+local ok, err = pcall(function()
+  for _, g in pairs({__ROWS__}) do
+    local src, dst = {}, {}
+    for i, r in pairs(g[3]) do src[i] = find(r) end
+    for i, r in pairs(g[4]) do dst[i] = find(r) end
+    table.insert(storage.fkm.groups, {item = g[1], fluid = g[2] == 1, src = src, dst = dst,
+                                      supply = g[5], sink = g[6], turn = 0})
+  end
+end)
+rcon.print(ok and 'ok' or tostring(err))
+"""
+
+_LUA_MACHINES = """
+local s = game.get_surface('__SURFACE__')
+if __FIRST__ == 1 then storage.fkm.machines = {} end
+local ok, err = pcall(function()
+  for _, r in pairs({__ROWS__}) do
+    local e = s.find_entity(r[1], {r[2], r[3]})
+    if not e then error('no ' .. r[1] .. ' at ' .. r[2] .. ',' .. r[3]) end
+    table.insert(storage.fkm.machines, e)
+  end
+end)
+rcon.print(ok and 'ok' or tostring(err))
+"""
+
+#: one move of every group. A destination takes into the inventory its kind is fed through; a
+#: source gives from the one its kind is emptied from. -> {sink = {n}, supply = {n}}
+_LUA_MOVE = """
+local allow = {__ALLOW__}
+local sunk, gave = {}, {}
+for i = 1, #allow do sunk[i] = 0 end
+local inv = defines.inventory
+local function into(e)
+  local t = e.type
+  if t == 'lab' then return e.get_inventory(inv.lab_input) end
+  if t == 'container' or t == 'logistic-container' or t == 'infinity-container' then
+    return e.get_inventory(inv.chest)
+  end
+  return e.get_inventory(inv.crafter_input)
+end
+local function outof(e)
+  local t = e.type
+  if t == 'container' or t == 'logistic-container' or t == 'infinity-container' then
+    return e.get_inventory(inv.chest)
+  end
+  return e.get_output_inventory()
+end
+local function cap(d, item)
+  local t = d.type
+  if t == 'container' or t == 'logistic-container' or t == 'infinity-container' then return __CHEST__ end
+  if t == 'lab' then return __FEW__ end
+  if t ~= 'assembling-machine' and t ~= 'furnace' and t ~= 'rocket-silo' then return false end
+  local r = d.get_recipe()
+  if not r then return nil end
+  for _, x in pairs(r.ingredients) do
+    if x.name == item then
+      local crafts = __EVERY__ * d.crafting_speed / (r.energy * 60)
+      return x.amount * (1 + math.ceil(crafts))
+    end
+  end
+  return nil
+end
+local function full(e, item)
+  local t = e.type
+  if t ~= 'assembling-machine' and t ~= 'furnace' and t ~= 'rocket-silo' then return nil end
+  local r = e.get_recipe()
+  if not r then return nil end
+  for _, x in pairs(r.products) do
+    if x.name == item then
+      local crafts = __EVERY__ * e.crafting_speed / (r.energy * 60)
+      return (x.amount or x.amount_max) * (2 + math.ceil(crafts))
+    end
+  end
+  return nil
+end
+local seen, over = {}, {}
+for _, g in pairs(storage.fkm.groups) do
+  local nd = #g.dst
+  g.cap = g.cap or {}
+  g.turn = g.turn + 1
+  local function give(have)
+    local left = have
+    for k = 1, nd do
+      if left <= 0 then break end
+      local ix = (k + g.turn - 2) % nd + 1
+      local d = g.dst[ix]
+      local put = 0
+      local room = left
+      local c = g.cap[ix]
+      if not c then c = cap(d, g.item) g.cap[ix] = c end
+      if c == nil then c = __FEW__ end
+      if g.fluid then
+        if c then room = math.min(left, c - d.get_fluid_count(g.item)) end
+        if room > 0 then put = d.insert_fluid({name = g.item, amount = room}) end
+      else
+        local di = into(d)
+        if di then
+          if c then room = math.min(left, c - di.get_item_count(g.item)) end
+          if room > 0 then put = di.insert({name = g.item, count = room}) end
+        end
+        if put == 0 and d.burner then
+          local fi = d.get_fuel_inventory()
+          if fi and fi.get_item_count(g.item) < __FEW__ then
+            put = fi.insert({name = g.item, count = math.min(left, __FEW__)})
+          end
+        end
+      end
+      left = left - put
+    end
+    return have - left
+  end
+  -- the machines' and chests' own items first; a free supply then fills what room is left
+  local ns = #g.src
+  for k = 1, ns do
+    local e = g.src[(k + g.turn - 2) % ns + 1]
+    local have
+    local si = nil
+    if g.fluid then have = e.get_fluid_count(g.item)
+    else si = outof(e) have = si and si.get_item_count(g.item) or 0 end
+    if have > 0 then
+      local moved = 0
+      if nd > 0 then moved = give(have) end
+      local left = have - moved
+      for _, ix in pairs(g.sink) do
+        if left <= 0 then break end
+        local n = left
+        if allow[ix] >= 0 then
+          n = math.min(n, g.fluid and allow[ix] or math.floor(allow[ix]))
+          allow[ix] = allow[ix] - n
+        end
+        sunk[ix] = sunk[ix] + n
+        moved = moved + n
+        left = left - n
+      end
+      if moved > 0 then
+        if g.fluid then e.remove_fluid({name = g.item, amount = moved})
+        else si.remove({name = g.item, count = moved}) end
+      end
+      local u = e.unit_number
+      seen[u] = e
+      if left > (full(e, g.item) or left) then over[u] = true end
+    end
+  end
+  if g.supply > 0 then
+    local n = 0
+    if nd > 0 then n = give(__PLENTY__) end
+    gave[g.supply] = (gave[g.supply] or 0) + n
+    if #g.src == 0 then
+      for _, si in pairs(g.sink) do
+        if allow[si] >= 0 then
+          local n2 = math.floor(allow[si]) sunk[si] = sunk[si] + n2 allow[si] = allow[si] - n2
+        end
+      end
+    end
+  end
+end
+for u, e in pairs(seen) do e.disabled_by_script = over[u] or false end
+rcon.print(helpers.table_to_json({sink = sunk, supply = gave}))
+"""
+
+#: every crafting machine's {products_finished, recipe}
+_LUA_READ = """
+local out = {}
+local held = 0
+for i, e in pairs(storage.fkm.machines) do
+  local r = e.get_recipe()
+  out[i] = {e.products_finished, r and r.name or false, e.bonus_progress or 0,
+            e.productivity_bonus or 0}
+  local v = e.get_inventory(defines.inventory.crafter_input)
+  if v then held = held + v.get_item_count() end
+end
+rcon.print(helpers.table_to_json({m = out, held = held}))
+"""

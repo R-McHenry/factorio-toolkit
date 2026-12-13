@@ -21,16 +21,22 @@ __all__ = ["Game", "open_game"]
 class Game:
     """One game the toolkit can read and write."""
 
+    kind = "live"
+    free = False
+    #: the game's script-output folder, where a long answer lands as a file; a subclass may make
+    #: it a property (the planner's)
+    script_output = None
+
     def __init__(self, rcon, folder: str, surface: str = "nauvis", force: str = "player", *,
-                 kind: str = "live", free: bool = False):
+                 kind: str | None = None, free: bool | None = None):
         self.rcon = rcon
         self.folder = folder            # the game folder: the record and the write log live here
         self.surface = surface
         self.force = force
-        #: "live", "planner" or "oracle"
-        self.kind = kind
-        #: true where entities are built at once instead of as ghosts: the planner (K13)
-        self.free = bool(free)
+        # "live", "planner" or "oracle"; ``free`` is true where entities are built at once instead
+        # of as ghosts: the planner (K13). A subclass may set either as a class attribute.
+        self.kind = kind if kind is not None else getattr(type(self), "kind", "live")
+        self.free = bool(free) if free is not None else bool(getattr(type(self), "free", False))
 
     def lua(self, code: str) -> str:
         """Send Lua to the game. Used by ``fk.game.read``, ``fk.game.write`` and
@@ -40,7 +46,7 @@ class Game:
     def read_output(self, code: str, tag: str, what: str = "read"):
         """Run Lua that writes ``fk/<tag>.json`` into script-output and replies with a count;
         the file's JSON."""
-        return link.read_output(self.rcon, code, tag, what)
+        return link.read_output(self.rcon, code, tag, what, base=self.script_output)
 
     def tick(self) -> int:
         """The game's tick now."""
@@ -75,6 +81,8 @@ def open_game(folder: str, *, host=None, port=None, password=None, surface=None,
     port = int(port or cfg.get("port") or 27015)
     password = cfg.get("password", "") if password is None else password
     rcon = link.connect(host, port, password, script_output or cfg.get("script_output"))
-    return Game(rcon, folder, surface or cfg.get("surface") or "nauvis",
+    game = Game(rcon, folder, surface or cfg.get("surface") or "nauvis",
                 cfg.get("force") or "player", kind=cfg.get("kind", "live"),
                 free=bool(cfg.get("free", False)))
+    game.script_output = rcon.script_output
+    return game

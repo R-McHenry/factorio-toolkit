@@ -374,9 +374,8 @@ class _Parser:
 
     def kind_name(self) -> Tok:
         tok = self.word("a kind (Stack, Literal, a module or a kind)")
-        if tok.text in OLD_KINDS:
-            self.err(tok, f"{tok.text} is not a core kind: the core has no machine, row or bus kind "
-                     "(M6)", _KIND_ADVICE.format(k=tok.text))
+        # a name that is no module, kind, Stack or Literal in scope is refused by elaboration
+        # (M6), which knows what the file imports; the old core's names are library modules now
         return tok
 
     def inst(self) -> syntax.Inst:

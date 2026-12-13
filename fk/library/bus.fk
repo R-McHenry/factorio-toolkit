@@ -1,0 +1,23 @@
+# bus.fk: a bus is a Stack of BusCell: four belts running east, one column per cell, so
+# `Stack<cell=BusCell, a=iron-plate, b=copper-plate, c=iron-plate, d=copper-plate, n=40>` is a
+# bus 40 long (N6: a bus is a net with inputs and outputs; here its belts are the cells'
+# belts and its inputs and outputs are the ends and the nets written to them).
+#
+# Belt a is the northernmost row (y=0), belt d the southernmost (y=3). Each belt carries the
+# item written for it, one item on both lanes. The ports are the belts' ends: `a_in` on the
+# first cell's west edge, `a_out` on the last cell's east edge, and the same for b, c, d; the
+# ports between cells mate. A bus of another width or with two items on a belt is a copy of
+# this module with its belts' lines changed. Taps and loads are the ends of a Stack, or a bus
+# cut in two Stacks with a module between them: nothing is laid into the middle of a Stack,
+# which has no free edge there.
+module BusCell<a, b, c, d> box (0, 0) (0, 3) {
+  w = Literal<file="ents/bus_cell.ent"> @(0, 0)
+  port a_in: in $a @(0, 0, w)
+  port a_out: out $a @(0, 0, e)
+  port b_in: in $b @(0, 1, w)
+  port b_out: out $b @(0, 1, e)
+  port c_in: in $c @(0, 2, w)
+  port c_out: out $c @(0, 2, e)
+  port d_in: in $d @(0, 3, w)
+  port d_out: out $d @(0, 3, e)
+}

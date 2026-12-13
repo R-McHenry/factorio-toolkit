@@ -151,7 +151,8 @@ def compare(reading, layout, *, at=(0, 0, 0), record=None, catalog=None) -> Comp
     try:
         from ..circuits import copper
         # Y17: the copper wires of the reading the layout lacks, as the copper module names them
-        gw.update(_wire_set(rl, copper.extra_wires(layout, reading, catalog)))
+        matched = _match.match(reading, layout, at=at, record=record, catalog=catalog)
+        gw.update(_wire_set(rl, copper.extra_wires(layout, matched, catalog)))
     except (NotImplementedError, ImportError, AttributeError):
         pass                            # the reading's own copper rows above say the same
     standing = set(stands)
@@ -164,11 +165,12 @@ def compare(reading, layout, *, at=(0, 0, 0), record=None, catalog=None) -> Comp
                 (f"wire:{colour}", (b[0], b[1], b[2]), None))
     for key, _w in sorted(gw.items(), key=lambda kv: str(kv[0])):
         colour, a, b = key
-        if (a[0], a[1]) not in wanted or (b[0], b[1]) not in wanted:
-            continue                    # an end the layout does not have: a game-only entity
-        if key not in ww:
-            fields.setdefault((a[0], a[1]), (wanted.get((a[0], a[1])), []))[1].append(
-                (f"wire:{colour}", None, (b[0], b[1], b[2])))
+        ina, inb = (a[0], a[1]) in wanted, (b[0], b[1]) in wanted
+        if not (ina or inb) or key in ww:
+            continue                    # a wire between two things the layout does not hold
+        here, other = (a, b) if ina else (b, a)
+        fields.setdefault((here[0], here[1]), (wanted.get((here[0], here[1])), []))[1].append(
+            (f"wire:{colour}", None, (other[0], other[1], other[2])))
     for (cell, name), (k, f) in sorted(fields.items(), key=lambda kv: (kv[0][0][1], kv[0][0][0],
                                                                        kv[0][1])):
         differs.append(Diff("differs", cell, name, k, None, tuple(f)))
