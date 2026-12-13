@@ -71,13 +71,13 @@ module Maker<entity = assembling-machine-1, recipe, boost, keep = 2> box (-1, -3
 }
 
 # A maker that also takes what robots bring: a requester chest and its inserter beside the
-# provider chest. `want1` and `want2` are what the chest asks for.
-module RobotMaker<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, keep = 4> box (-1, -3) (1, 1) {
+# provider chest. `want1` and `want2` are what the chest asks for, `count` of each.
+module RobotMaker<entity = assembling-machine-1, recipe, want1, want2 = $want1, boost, keep = 4, count = 100> box (-1, -3) (1, 1) {
   c = Literal<file="ents/robot_maker.ent", entity=$entity, recipe=$recipe> @(0, 0)
   port iron: in @cells box (-1, -1) (1, 1)
   set m: items = $boost
   set store: bar = $keep
-  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: 100}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: 100}]}]}
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $want1, quality: normal, comparator: "=", count: $count}]}, {index: 2, filters: [{index: 1, name: $want2, quality: normal, comparator: "=", count: $count}]}]}
 }
 
 # A maker fed by robots alone: no iron comes to it by belt (copper cable; red belts, made of

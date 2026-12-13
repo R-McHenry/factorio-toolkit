@@ -35,9 +35,9 @@ smelter = Stack<cell=SmeltQuad, n=$quads, belt=$sbelt, along=n_out> @(0, 0)
 gear1 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$none, keep=$keep> @(-12, -3)
 gear2 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$none, keep=$keep> @(-16, -3)
 gear3 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$none, keep=$keep> @(-20, -3)
-drill = RobotMaker<entity=$maker, recipe=electric-mining-drill, want1=iron-gear-wheel, want2=electronic-circuit, boost=$none, keep=$hold> @(-24, -3)
+drill = RobotMaker<entity=$maker, recipe=electric-mining-drill, want1=iron-gear-wheel, want2=electronic-circuit, boost=$none, keep=2> @(-24, -3)
 beacon = Stack<cell=Booster, n=$beacons> @(-28, -3)
-fast = RobotMaker<entity=$maker, recipe=fast-inserter, want1=electronic-circuit, want2=inserter, boost=$none, keep=$hold> @(-32, -3)
+fast = RobotMaker<entity=$maker, recipe=fast-inserter, want1=electronic-circuit, want2=inserter, boost=$none, keep=1, count=10> @(-32, -3)
 cable = RoboCraft<entity=$maker, recipe=copper-cable, want1=copper-plate> @(-36, -3)
 
 gear4 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$none, keep=$keep> @(-12, 4, rot 2)
@@ -45,9 +45,9 @@ gear5 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$none, keep=$keep> @(
 gear6 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$none, keep=$keep> @(-20, 4, rot 2)
 belt = RobotMaker<entity=$maker, recipe=transport-belt, want1=iron-gear-wheel, boost=$boost, keep=$hold> @(-24, 4, rot 2)
 hand = RobotMaker<entity=$maker, recipe=inserter, want1=iron-gear-wheel, want2=electronic-circuit, boost=$boost, keep=$hold> @(-28, 4, rot 2)
-long = RobotMaker<entity=$maker, recipe=long-handed-inserter, want1=inserter, want2=iron-gear-wheel, boost=$none, keep=$hold> @(-32, 4, rot 2)
+long = RobotMaker<entity=$maker, recipe=long-handed-inserter, want1=inserter, want2=iron-gear-wheel, boost=$none, keep=1, count=10> @(-32, 4, rot 2)
 chip = RobotMaker<entity=$maker, recipe=electronic-circuit, want1=copper-cable, boost=$none, keep=$hold> @(-36, 4, rot 2)
-redbelt = Stack<cell=RoboCraft, n=$red, entity=$maker, recipe=fast-transport-belt, want1=transport-belt, want2=iron-gear-wheel> @(-40, 4, rot 2)
+redbelt = Stack<cell=RoboCraft, n=$red, entity=$maker, recipe=fast-transport-belt, want1=transport-belt, want2=iron-gear-wheel, keep=8> @(-40, 4, rot 2)
 
 # What is free: copper, power, the robots, and what the mall does not make.
 free = Free @(-18, 12)

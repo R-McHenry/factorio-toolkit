@@ -196,6 +196,7 @@ w 0 copper +power-i1m0/p1 +power-i1m0/p5
 w 0 copper +power-i1m0/p2 +power-i2m0/p10
 w 0 copper +power-i1m0/p3 +power-i2m0/p11
 w 0 copper +power-i2m0/p0 +power-i2m0/p10
+w 0 copper +power-i2m0/p0 +power-i2m0/p12
 w 0 copper +power-i2m0/p1 +power-i2m0/p11
 w 0 copper +power-i2m0/p2 +power-i2m0/p3
 w 0 copper +power-i2m0/p2 +power-i2m0/p4
@@ -228,6 +229,7 @@ e +power-i2m0/p8 small-electric-pole 20,6 power=0
 e +power-i2m0/p9 small-electric-pole 20,-5 power=0
 e +power-i2m0/p10 small-electric-pole -14,-19 power=0
 e +power-i2m0/p11 small-electric-pole 4,-19 power=0
+e +power-i2m0/p12 small-electric-pole -22,-7 power=0
 e field/0/c/1 transport-belt -5,-17 S
 e field/0/c/2 transport-belt -5,-16 S
 e field/0/c/3 transport-belt -5,-15 S

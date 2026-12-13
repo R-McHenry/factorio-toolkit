@@ -127,6 +127,15 @@ def part(lay, iron):
     """The layout's entities of one track, with the wires between them."""
     import dataclasses
     ents = {k: e for k, e in lay.entities.items() if is_iron(lay, k, e) == iron}
+    # the game makes no copper wire of its own (Y14): a pole of the other track that one of
+    # these is wired to comes along, so the two tracks' grids join whichever is laid first
+    for w in lay.wires:
+        if w.colour == "copper":
+            ka, kb = w.a.split(".")[0], w.b.split(".")[0]
+            for own, other in ((ka, kb), (kb, ka)):
+                if own in ents and is_iron(lay, own, lay.entities[own]) == iron \
+                        and other not in ents:
+                    ents[other] = lay.entities[other]
     wires = tuple(w for w in lay.wires if w.a.split(".")[0] in ents and w.b.split(".")[0] in ents)
     return dataclasses.replace(lay, entities=ents, wires=wires)
 
@@ -218,7 +227,7 @@ def clash_check(parts):
              for n, lay in parts.items()}
     for a in sorted(n for n in parts if n.startswith("i")):
         for b in sorted(n for n in parts if n.startswith("m")):
-            both = set(cells[a]) & set(cells[b])
+            both = {c for c in set(cells[a]) & set(cells[b]) if cells[a][c] != cells[b][c]}
             if both:
                 finding("clash", f"{a}+{b}", f"{len(both)} cells are wanted by both parts, "
                         f"such as {sorted(both)[:4]}")

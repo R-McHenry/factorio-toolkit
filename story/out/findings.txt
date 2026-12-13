@@ -53,3 +53,15 @@ unserved ~iron/i19: not in the supply area of a pole
 not-one-network power 0: 3 parts: {+power-i0m0/p2, +power-i0m0/p3, +power-i0m0/p4, +power-i0m0/p7, +power-i0m0/p14, +power-i0m0/p25, ... (10)}; {+power-i0m0/p6, +power-i0m0/p9, +power-i0m0/p10, +power-i0m0/p11, +power-i0m0/p16, +power-i0m0/p17, ... (126)}; {+power-i0m0/p23}
 serves-nothing +robots-i3m1-build/r1: serves no target
 serves-nothing +robots-i6m2-build/r1: serves no target
+clash i0+m3: 1 cells are wanted by both parts, such as [(-13, -5)]
+clash i1+m3: 1 cells are wanted by both parts, such as [(-13, -5)]
+clash i2+m2: 1 cells are wanted by both parts, such as [(-22, -7)]
+clash i2+m3: 1 cells are wanted by both parts, such as [(-22, -7)]
+clash i3+m2: 1 cells are wanted by both parts, such as [(-22, -7)]
+clash i3+m3: 1 cells are wanted by both parts, such as [(-22, -7)]
+clash i4+m2: 1 cells are wanted by both parts, such as [(-22, -7)]
+clash i4+m3: 1 cells are wanted by both parts, such as [(-22, -7)]
+clash i5+m2: 1 cells are wanted by both parts, such as [(-22, -7)]
+clash i5+m3: 1 cells are wanted by both parts, such as [(-22, -7)]
+clash i6+m3: 1 cells are wanted by both parts, such as [(-21, -7)]
+clash i7+m3: 1 cells are wanted by both parts, such as [(-21, -7)]

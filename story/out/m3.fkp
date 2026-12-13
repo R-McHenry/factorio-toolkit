@@ -635,6 +635,7 @@ w 0 copper +power-i0m0/p11 +power-i6m2/p15
 w 0 copper +power-i0m0/p11 +power-i6m2/p17
 w 0 copper +power-i0m0/p14 +power-i0m0/p25
 w 0 copper +power-i0m0/p14 +power-i3m1/p12
+w 0 copper +power-i3m1/p1 +power-i7m3/p5
 w 0 copper +power-i6m2/p15 +power-i7m3/p7
 w 0 copper +power-i6m2/p16 +power-i6m2/p17
 w 0 copper +power-i6m2/p16 +power-i7m3/p6
@@ -658,6 +659,7 @@ e +power-i0m0/p14 small-electric-pole -35,8 power=0
 e +power-i0m0/p20 small-electric-pole -17,10 power=0
 e +power-i0m0/p23 small-electric-pole -36,-5 power=0
 e +power-i0m0/p25 small-electric-pole -42,7 power=0
+e +power-i3m1/p1 small-electric-pole -26,-13 power=0
 e +power-i3m1/p12 small-electric-pole -37,8 power=0
 e +power-i6m2/p15 small-electric-pole -17,2 power=0
 e +power-i6m2/p16 small-electric-pole -8,-4 power=0
@@ -750,12 +752,12 @@ e d17/c/src infinity-chest -24,16 infinity_settings='{"filters":[{"count":200,"i
 e drill/c/feed inserter -25,-5
 e drill/c/m assembling-machine-3 -24,-3 recipe=electric-mining-drill items=[]
 e drill/c/req requester-chest -25,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":2}]}'
-e drill/c/store passive-provider-chest -23,-6 bar=48
+e drill/c/store passive-provider-chest -23,-6 bar=2
 e drill/c/take inserter -23,-5 S
 e fast/c/feed inserter -33,-5
 e fast/c/m assembling-machine-3 -32,-3 recipe=fast-inserter items=[]
-e fast/c/req requester-chest -33,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"inserter","quality":"normal"}],"index":2}]}'
-e fast/c/store passive-provider-chest -31,-6 bar=48
+e fast/c/req requester-chest -33,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":10,"index":1,"name":"inserter","quality":"normal"}],"index":2}]}'
+e fast/c/store passive-provider-chest -31,-6 bar=1
 e fast/c/take inserter -31,-5 S
 e free/c/port roboport -13,14 items='[{"id":{"name":"logistic-robot"},"items":{"in_inventory":[{"count":50,"inventory":1,"stack":0}]}},{"id":{"name":"construction-robot"},"items":{"in_inventory":[{"count":50,"inventory":1,"stack":1}]}}]'
 e free/c/power electric-energy-interface -17,13
@@ -785,13 +787,13 @@ e hand/c/store passive-provider-chest -29,7 S bar=48
 e hand/c/take inserter -29,6
 e long/c/feed inserter -31,6 S
 e long/c/m assembling-machine-3 -32,4 S recipe=long-handed-inserter items=[]
-e long/c/req requester-chest -31,7 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"inserter","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":2}]}'
-e long/c/store passive-provider-chest -33,7 S bar=48
+e long/c/req requester-chest -31,7 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"inserter","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":2}]}'
+e long/c/store passive-provider-chest -33,7 S bar=1
 e long/c/take inserter -33,6
 e redbelt/0/c/feed inserter -39,6 S
 e redbelt/0/c/m assembling-machine-3 -40,4 S recipe=fast-transport-belt
 e redbelt/0/c/req requester-chest -39,7 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"transport-belt","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":2}]}'
-e redbelt/0/c/store passive-provider-chest -41,7 S bar=4
+e redbelt/0/c/store passive-provider-chest -41,7 S bar=8
 e redbelt/0/c/take inserter -41,6
 e ~iron/b0 fast-transport-belt -1,0 W net=iron
 e ~iron/b1 fast-transport-belt -2,0 W net=iron

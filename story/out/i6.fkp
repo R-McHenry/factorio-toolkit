@@ -576,6 +576,7 @@ w 0 copper +power-i1m0/p1 +power-i1m0/p5
 w 0 copper +power-i1m0/p2 +power-i2m0/p10
 w 0 copper +power-i1m0/p3 +power-i2m0/p11
 w 0 copper +power-i2m0/p0 +power-i2m0/p10
+w 0 copper +power-i2m0/p0 +power-i6m2/p18
 w 0 copper +power-i2m0/p0 +power-i6m2/p27
 w 0 copper +power-i2m0/p1 +power-i2m0/p11
 w 0 copper +power-i2m0/p1 +power-i3m1/p14
@@ -743,6 +744,7 @@ e +power-i6m2/p11 small-electric-pole 80,-5 power=0
 e +power-i6m2/p12 small-electric-pole 80,2 power=0
 e +power-i6m2/p13 small-electric-pole 86,-5 power=0
 e +power-i6m2/p14 small-electric-pole 86,2 power=0
+e +power-i6m2/p18 small-electric-pole -21,-7 power=0
 e +power-i6m2/p19 small-electric-pole 74,-1 power=0
 e +power-i6m2/p20 small-electric-pole 74,6 power=0
 e +power-i6m2/p21 small-electric-pole 80,-1 power=0

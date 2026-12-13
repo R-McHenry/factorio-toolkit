@@ -100,12 +100,14 @@ cover robots-i0m0-logistic
 w 0 copper +power-i0m0/p9 +power-i0m0/p10
 w 0 copper +power-i0m0/p9 +power-i0m0/p16
 w 0 copper +power-i0m0/p10 +power-i0m0/p18
+w 0 copper +power-i0m0/p13 +power-i0m0/p26
 w 0 copper +power-i0m0/p15 +power-i0m0/p17
 w 0 copper +power-i0m0/p15 +power-i0m0/p26
 w 0 copper +power-i0m0/p17 +power-i0m0/p27
 w 0 copper +power-i0m0/p18 +power-i0m0/p27
 e +power-i0m0/p9 small-electric-pole 2,2 power=0
 e +power-i0m0/p10 small-electric-pole 2,-1 power=0
+e +power-i0m0/p13 small-electric-pole -13,-5 power=0
 e +power-i0m0/p15 small-electric-pole -11,-13 power=0
 e +power-i0m0/p16 small-electric-pole 2,6 power=0
 e +power-i0m0/p17 small-electric-pole -4,-13 power=0

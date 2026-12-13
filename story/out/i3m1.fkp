@@ -452,12 +452,12 @@ e d17/c/src infinity-chest -24,16 infinity_settings='{"filters":[{"count":200,"i
 e drill/c/feed inserter -25,-5
 e drill/c/m assembling-machine-1 -24,-3 recipe=electric-mining-drill items=[]
 e drill/c/req requester-chest -25,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":2}]}'
-e drill/c/store passive-provider-chest -23,-6 bar=8
+e drill/c/store passive-provider-chest -23,-6 bar=2
 e drill/c/take inserter -23,-5 S
 e fast/c/feed inserter -33,-5
 e fast/c/m assembling-machine-1 -32,-3 recipe=fast-inserter items=[]
-e fast/c/req requester-chest -33,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"inserter","quality":"normal"}],"index":2}]}'
-e fast/c/store passive-provider-chest -31,-6 bar=8
+e fast/c/req requester-chest -33,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":10,"index":1,"name":"inserter","quality":"normal"}],"index":2}]}'
+e fast/c/store passive-provider-chest -31,-6 bar=1
 e fast/c/take inserter -31,-5 S
 e field/0/c/1 fast-transport-belt -5,-17 S
 e field/0/c/2 fast-transport-belt -5,-16 S
@@ -590,13 +590,13 @@ e hand/c/store passive-provider-chest -29,7 S bar=8
 e hand/c/take inserter -29,6
 e long/c/feed inserter -31,6 S
 e long/c/m assembling-machine-1 -32,4 S recipe=long-handed-inserter items=[]
-e long/c/req requester-chest -31,7 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"inserter","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":2}]}'
-e long/c/store passive-provider-chest -33,7 S bar=8
+e long/c/req requester-chest -31,7 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"inserter","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":2}]}'
+e long/c/store passive-provider-chest -33,7 S bar=1
 e long/c/take inserter -33,6
 e redbelt/0/c/feed inserter -39,6 S
 e redbelt/0/c/m assembling-machine-1 -40,4 S recipe=fast-transport-belt
 e redbelt/0/c/req requester-chest -39,7 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"transport-belt","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":2}]}'
-e redbelt/0/c/store passive-provider-chest -41,7 S bar=4
+e redbelt/0/c/store passive-provider-chest -41,7 S bar=8
 e redbelt/0/c/take inserter -41,6
 e smelter/0/c/1 transport-belt 0,-6 E
 e smelter/0/c/2 transport-belt 1,-6 E

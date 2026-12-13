@@ -201,6 +201,7 @@ w 0 copper +power-i0m0/p12 +power-i0m0/p21
 w 0 copper +power-i0m0/p12 +power-i2m0/p12
 w 0 copper +power-i0m0/p14 +power-i0m0/p25
 w 0 copper +power-i0m0/p21 +power-i0m0/p22
+w 0 copper +power-i2m0/p0 +power-i2m0/p12
 e +power-i0m0/p0 small-electric-pole -21,0 power=0
 e +power-i0m0/p1 small-electric-pole -13,0 power=0
 e +power-i0m0/p2 small-electric-pole -25,14 power=0
@@ -221,6 +222,7 @@ e +power-i0m0/p22 small-electric-pole -29,-3 power=0
 e +power-i0m0/p23 small-electric-pole -36,-5 power=0
 e +power-i0m0/p24 small-electric-pole -26,7 power=0
 e +power-i0m0/p25 small-electric-pole -42,7 power=0
+e +power-i2m0/p0 small-electric-pole -18,-13 power=0
 e +power-i2m0/p12 small-electric-pole -22,-7 power=0
 e +robots-i0m0-logistic/r0 roboport -28,10
 e belt/c/feed inserter -23,6 S
@@ -295,12 +297,12 @@ e d17/c/src infinity-chest -24,16 infinity_settings='{"filters":[{"count":200,"i
 e drill/c/feed inserter -25,-5
 e drill/c/m assembling-machine-1 -24,-3 recipe=electric-mining-drill items=[]
 e drill/c/req requester-chest -25,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":2}]}'
-e drill/c/store passive-provider-chest -23,-6 bar=8
+e drill/c/store passive-provider-chest -23,-6 bar=2
 e drill/c/take inserter -23,-5 S
 e fast/c/feed inserter -33,-5
 e fast/c/m assembling-machine-1 -32,-3 recipe=fast-inserter items=[]
-e fast/c/req requester-chest -33,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"inserter","quality":"normal"}],"index":2}]}'
-e fast/c/store passive-provider-chest -31,-6 bar=8
+e fast/c/req requester-chest -33,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":10,"index":1,"name":"inserter","quality":"normal"}],"index":2}]}'
+e fast/c/store passive-provider-chest -31,-6 bar=1
 e fast/c/take inserter -31,-5 S
 e free/c/port roboport -13,14 items='[{"id":{"name":"logistic-robot"},"items":{"in_inventory":[{"count":50,"inventory":1,"stack":0}]}},{"id":{"name":"construction-robot"},"items":{"in_inventory":[{"count":50,"inventory":1,"stack":1}]}}]'
 e free/c/power electric-energy-interface -17,13
@@ -330,8 +332,8 @@ e hand/c/store passive-provider-chest -29,7 S bar=8
 e hand/c/take inserter -29,6
 e long/c/feed inserter -31,6 S
 e long/c/m assembling-machine-1 -32,4 S recipe=long-handed-inserter items=[]
-e long/c/req requester-chest -31,7 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"inserter","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":2}]}'
-e long/c/store passive-provider-chest -33,7 S bar=8
+e long/c/req requester-chest -31,7 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"inserter","quality":"normal"}],"index":1},{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":2}]}'
+e long/c/store passive-provider-chest -33,7 S bar=1
 e long/c/take inserter -33,6
 e ~iron/b0 transport-belt -1,0 W net=iron
 e ~iron/b1 transport-belt -2,0 W net=iron
