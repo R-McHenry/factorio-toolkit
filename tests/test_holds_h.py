@@ -203,8 +203,8 @@ class Off(unittest.TestCase):
     """H3: the script turns sharing off for a net, a module or a build (``Options.share``)."""
 
     def mode(self, options, net, scope=""):
-        from fk.router import crossing
-        return crossing.settings_of(options, net, scope).share.mode
+        from fk.router import settings as router_settings
+        return router_settings.settings_of(options, net, scope).share.mode
 
     def test_H3_sharing_is_on_unless_the_script_says_otherwise(self):
         self.assertEqual(self.mode(Options(), "a_fe"), "auto")

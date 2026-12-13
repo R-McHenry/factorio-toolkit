@@ -58,6 +58,7 @@ from ..judge import flat as flatmod
 from .problem import Carried, Stopped, _FNet, _Flat, _Inst, _Machine
 from .ground import (_MARGIN, _area_cells, _choose_edge, _leaf_area_cells, _scope_cells,
                      _unit_cells)
+from .settings import _hands_allow, settings_of
 
 __all__ = ["route_unit", "route_net", "to_carried", "from_carried", "settings_of", "Carried",
            "Stopped"]
@@ -75,42 +76,6 @@ _PRICE = {"transport-belt": 1.0, "underground-belt": 6.0, "splitter": 3.0, "pipe
 _HAND = 2.0
 #: the name of the temporary node a unit is searched in (G26)
 _VIEW = "~view"
-
-
-# -- settings -------------------------------------------------------------------------------------
-
-def settings_of(options, net: str, scope: str):
-    """An ``Options`` value as the carried router's settings for one net (P2, H3): the choices
-    of ``routesettings.NetSettings``. Inserter kinds the effort does not name are off; sharing
-    follows ``Options.share``."""
-    from .carried import handopts, routesettings
-    eff = options.effort.of(net, scope)
-    far = handopts.Choice("last")
-    types = {}
-    allowed = tuple(eff.inserters)
-    if allowed:
-        for name in handopts.RUNGS + ("long-handed-inserter",):
-            if name not in allowed:
-                types[name] = handopts.Choice("off")
-        if "long-handed-inserter" not in allowed:
-            far = handopts.Choice("off")
-    share = handopts.Choice("auto" if options.share.of(net, scope) else "off")
-    return routesettings.NetSettings(hands=handopts.Settings(types=types, far=far),
-                                     ground=handopts.Choice("negotiate"), share=share)
-
-
-def _hands_allow(options, scope_nets):
-    """The short hand kinds the effort allows, or None for every kind (P2)."""
-    from .carried import handopts
-    out = None
-    for net, scope in scope_nets:
-        eff = options.effort.of(net, scope)
-        if eff.inserters:
-            kinds = {n for n in eff.inserters if "long" not in n}
-            out = kinds if out is None else out | kinds
-        else:
-            return None
-    return None if out is None else [n for n in handopts.RUNGS if n in out]
 
 
 # -- the way in -----------------------------------------------------------------------------------
