@@ -1,0 +1,972 @@
+steel-chest 9,6
+inserter 9,5 N
+transport-belt 0,4 E
+transport-belt 1,4 E
+transport-belt 2,4 E
+transport-belt 3,4 E
+transport-belt 4,4 E
+transport-belt 5,4 E
+transport-belt 6,4 E
+transport-belt 7,4 E
+transport-belt 8,4 E
+transport-belt 9,4 E
+transport-belt 10,4 E
+transport-belt 11,4 E
+transport-belt 12,4 E
+transport-belt 13,4 E
+steel-chest 1,2
+inserter 1,3 N
+steel-chest 9,15
+inserter 9,14 N
+transport-belt 0,13 E
+transport-belt 1,13 E
+transport-belt 2,13 E
+transport-belt 3,13 E
+transport-belt 4,13 E
+transport-belt 5,13 E
+transport-belt 6,13 E
+transport-belt 7,13 E
+transport-belt 8,13 E
+transport-belt 9,13 E
+transport-belt 10,13 E
+transport-belt 11,13 E
+transport-belt 12,13 E
+transport-belt 13,13 E
+steel-chest 1,11
+inserter 1,12 N
+steel-chest 2,11
+inserter 2,12 N
+steel-chest 9,24
+inserter 9,23 N
+transport-belt 0,22 E
+transport-belt 1,22 E
+transport-belt 2,22 E
+transport-belt 3,22 E
+transport-belt 4,22 E
+transport-belt 5,22 E
+transport-belt 6,22 E
+transport-belt 7,22 E
+transport-belt 8,22 E
+transport-belt 9,22 E
+transport-belt 10,22 E
+transport-belt 11,22 E
+transport-belt 12,22 E
+transport-belt 13,22 E
+steel-chest 1,20
+inserter 1,21 N
+steel-chest 2,20
+inserter 2,21 N
+steel-chest 3,20
+inserter 3,21 N
+steel-chest 9,33
+inserter 9,32 N
+transport-belt 0,31 E
+transport-belt 1,31 E
+transport-belt 2,31 E
+transport-belt 3,31 E
+transport-belt 4,31 E
+transport-belt 5,31 E
+transport-belt 6,31 E
+transport-belt 7,31 E
+transport-belt 8,31 E
+transport-belt 9,31 E
+transport-belt 10,31 E
+transport-belt 11,31 E
+transport-belt 12,31 E
+transport-belt 13,31 E
+steel-chest 1,29
+inserter 1,30 N
+steel-chest 2,29
+inserter 2,30 N
+steel-chest 3,29
+inserter 3,30 N
+steel-chest 4,29
+inserter 4,30 N
+steel-chest 9,42
+inserter 9,41 N
+transport-belt 0,40 E
+transport-belt 1,40 E
+transport-belt 2,40 E
+transport-belt 3,40 E
+transport-belt 4,40 E
+transport-belt 5,40 E
+transport-belt 6,40 E
+transport-belt 7,40 E
+transport-belt 8,40 E
+transport-belt 9,40 E
+transport-belt 10,40 E
+transport-belt 11,40 E
+transport-belt 12,40 E
+transport-belt 13,40 E
+steel-chest 1,38
+inserter 1,39 N
+steel-chest 2,38
+inserter 2,39 N
+steel-chest 3,38
+inserter 3,39 N
+steel-chest 4,38
+inserter 4,39 N
+steel-chest 5,38
+inserter 5,39 N
+steel-chest 9,51
+inserter 9,50 N
+transport-belt 0,49 E
+transport-belt 1,49 E
+transport-belt 2,49 E
+transport-belt 3,49 E
+transport-belt 4,49 E
+transport-belt 5,49 E
+transport-belt 6,49 E
+transport-belt 7,49 E
+transport-belt 8,49 E
+transport-belt 9,49 E
+transport-belt 10,49 E
+transport-belt 11,49 E
+transport-belt 12,49 E
+transport-belt 13,49 E
+steel-chest 1,47
+inserter 1,48 N
+steel-chest 2,47
+inserter 2,48 N
+steel-chest 3,47
+inserter 3,48 N
+steel-chest 4,47
+inserter 4,48 N
+steel-chest 5,47
+inserter 5,48 N
+steel-chest 6,47
+inserter 6,48 N
+steel-chest 9,60
+inserter 9,59 N
+transport-belt 0,58 E
+transport-belt 1,58 E
+transport-belt 2,58 E
+transport-belt 3,58 E
+transport-belt 4,58 E
+transport-belt 5,58 E
+transport-belt 6,58 E
+transport-belt 7,58 E
+transport-belt 8,58 E
+transport-belt 9,58 E
+transport-belt 10,58 E
+transport-belt 11,58 E
+transport-belt 12,58 E
+transport-belt 13,58 E
+steel-chest 1,56
+inserter 1,57 N
+steel-chest 2,56
+inserter 2,57 N
+steel-chest 3,56
+inserter 3,57 N
+steel-chest 4,56
+inserter 4,57 N
+steel-chest 5,56
+inserter 5,57 N
+steel-chest 6,56
+inserter 6,57 N
+steel-chest 7,56
+inserter 7,57 N
+steel-chest 9,69
+inserter 9,68 N
+transport-belt 0,67 E
+transport-belt 1,67 E
+transport-belt 2,67 E
+transport-belt 3,67 E
+transport-belt 4,67 E
+transport-belt 5,67 E
+transport-belt 6,67 E
+transport-belt 7,67 E
+transport-belt 8,67 E
+transport-belt 9,67 E
+transport-belt 10,67 E
+transport-belt 11,67 E
+transport-belt 12,67 E
+transport-belt 13,67 E
+steel-chest 1,65
+fast-inserter 1,66 N
+steel-chest 9,78
+inserter 9,77 N
+transport-belt 0,76 E
+transport-belt 1,76 E
+transport-belt 2,76 E
+transport-belt 3,76 E
+transport-belt 4,76 E
+transport-belt 5,76 E
+transport-belt 6,76 E
+transport-belt 7,76 E
+transport-belt 8,76 E
+transport-belt 9,76 E
+transport-belt 10,76 E
+transport-belt 11,76 E
+transport-belt 12,76 E
+transport-belt 13,76 E
+steel-chest 1,74
+fast-inserter 1,75 N
+steel-chest 2,74
+fast-inserter 2,75 N
+steel-chest 9,87
+inserter 9,86 N
+transport-belt 0,85 E
+transport-belt 1,85 E
+transport-belt 2,85 E
+transport-belt 3,85 E
+transport-belt 4,85 E
+transport-belt 5,85 E
+transport-belt 6,85 E
+transport-belt 7,85 E
+transport-belt 8,85 E
+transport-belt 9,85 E
+transport-belt 10,85 E
+transport-belt 11,85 E
+transport-belt 12,85 E
+transport-belt 13,85 E
+steel-chest 1,83
+fast-inserter 1,84 N
+steel-chest 2,83
+inserter 2,84 N
+steel-chest 3,83
+inserter 3,84 N
+steel-chest 9,96
+inserter 9,95 N
+transport-belt 0,94 E
+transport-belt 1,94 E
+transport-belt 2,94 E
+transport-belt 3,94 E
+transport-belt 4,94 E
+transport-belt 5,94 E
+transport-belt 6,94 E
+transport-belt 7,94 E
+transport-belt 8,94 E
+transport-belt 9,94 E
+transport-belt 10,94 E
+transport-belt 11,94 E
+transport-belt 12,94 E
+transport-belt 13,94 E
+steel-chest 1,92
+fast-inserter 1,93 N
+steel-chest 2,92
+inserter 2,93 N
+steel-chest 3,92
+inserter 3,93 N
+steel-chest 4,92
+inserter 4,93 N
+steel-chest 9,105
+inserter 9,104 N
+transport-belt 0,103 E
+transport-belt 1,103 E
+transport-belt 2,103 E
+transport-belt 3,103 E
+transport-belt 4,103 E
+transport-belt 5,103 E
+transport-belt 6,103 E
+transport-belt 7,103 E
+transport-belt 8,103 E
+transport-belt 9,103 E
+transport-belt 10,103 E
+transport-belt 11,103 E
+transport-belt 12,103 E
+transport-belt 13,103 E
+steel-chest 1,101
+fast-inserter 1,102 N
+steel-chest 2,101
+inserter 2,102 N
+steel-chest 3,101
+inserter 3,102 N
+steel-chest 4,101
+inserter 4,102 N
+steel-chest 5,101
+inserter 5,102 N
+steel-chest 9,114
+inserter 9,113 N
+transport-belt 0,112 E
+transport-belt 1,112 E
+transport-belt 2,112 E
+transport-belt 3,112 E
+transport-belt 4,112 E
+transport-belt 5,112 E
+transport-belt 6,112 E
+transport-belt 7,112 E
+transport-belt 8,112 E
+transport-belt 9,112 E
+transport-belt 10,112 E
+transport-belt 11,112 E
+transport-belt 12,112 E
+transport-belt 13,112 E
+steel-chest 1,110
+fast-inserter 1,111 N
+steel-chest 2,110
+fast-inserter 2,111 N
+steel-chest 3,110
+inserter 3,111 N
+steel-chest 9,123
+inserter 9,122 N
+transport-belt 0,121 E
+transport-belt 1,121 E
+transport-belt 2,121 E
+transport-belt 3,121 E
+transport-belt 4,121 E
+transport-belt 5,121 E
+transport-belt 6,121 E
+transport-belt 7,121 E
+transport-belt 8,121 E
+transport-belt 9,121 E
+transport-belt 10,121 E
+transport-belt 11,121 E
+transport-belt 12,121 E
+transport-belt 13,121 E
+steel-chest 1,119
+fast-inserter 1,120 N
+steel-chest 2,119
+fast-inserter 2,120 N
+steel-chest 3,119
+inserter 3,120 N
+steel-chest 4,119
+inserter 4,120 N
+steel-chest 9,134
+long-handed-inserter 9,132 N
+transport-belt 0,130 E
+transport-belt 1,130 E
+transport-belt 2,130 E
+transport-belt 3,130 E
+transport-belt 4,130 E
+transport-belt 5,130 E
+transport-belt 6,130 E
+transport-belt 7,130 E
+transport-belt 8,130 E
+transport-belt 9,130 E
+transport-belt 10,130 E
+transport-belt 11,130 E
+transport-belt 12,130 E
+transport-belt 13,130 E
+steel-chest 1,128
+inserter 1,129 N
+steel-chest 9,143
+long-handed-inserter 9,141 N
+transport-belt 0,139 E
+transport-belt 1,139 E
+transport-belt 2,139 E
+transport-belt 3,139 E
+transport-belt 4,139 E
+transport-belt 5,139 E
+transport-belt 6,139 E
+transport-belt 7,139 E
+transport-belt 8,139 E
+transport-belt 9,139 E
+transport-belt 10,139 E
+transport-belt 11,139 E
+transport-belt 12,139 E
+transport-belt 13,139 E
+steel-chest 1,137
+inserter 1,138 N
+steel-chest 2,137
+inserter 2,138 N
+steel-chest 9,152
+long-handed-inserter 9,150 N
+transport-belt 0,148 E
+transport-belt 1,148 E
+transport-belt 2,148 E
+transport-belt 3,148 E
+transport-belt 4,148 E
+transport-belt 5,148 E
+transport-belt 6,148 E
+transport-belt 7,148 E
+transport-belt 8,148 E
+transport-belt 9,148 E
+transport-belt 10,148 E
+transport-belt 11,148 E
+transport-belt 12,148 E
+transport-belt 13,148 E
+steel-chest 1,146
+inserter 1,147 N
+steel-chest 2,146
+inserter 2,147 N
+steel-chest 3,146
+inserter 3,147 N
+steel-chest 9,161
+long-handed-inserter 9,159 N
+transport-belt 0,157 E
+transport-belt 1,157 E
+transport-belt 2,157 E
+transport-belt 3,157 E
+transport-belt 4,157 E
+transport-belt 5,157 E
+transport-belt 6,157 E
+transport-belt 7,157 E
+transport-belt 8,157 E
+transport-belt 9,157 E
+transport-belt 10,157 E
+transport-belt 11,157 E
+transport-belt 12,157 E
+transport-belt 13,157 E
+steel-chest 1,155
+inserter 1,156 N
+steel-chest 2,155
+inserter 2,156 N
+steel-chest 3,155
+inserter 3,156 N
+steel-chest 4,155
+inserter 4,156 N
+steel-chest 9,170
+long-handed-inserter 9,168 N
+transport-belt 0,166 E
+transport-belt 1,166 E
+transport-belt 2,166 E
+transport-belt 3,166 E
+transport-belt 4,166 E
+transport-belt 5,166 E
+transport-belt 6,166 E
+transport-belt 7,166 E
+transport-belt 8,166 E
+transport-belt 9,166 E
+transport-belt 10,166 E
+transport-belt 11,166 E
+transport-belt 12,166 E
+transport-belt 13,166 E
+steel-chest 1,164
+inserter 1,165 N
+steel-chest 2,164
+inserter 2,165 N
+steel-chest 3,164
+inserter 3,165 N
+steel-chest 4,164
+inserter 4,165 N
+steel-chest 5,164
+inserter 5,165 N
+steel-chest 9,179
+long-handed-inserter 9,177 N
+transport-belt 0,175 E
+transport-belt 1,175 E
+transport-belt 2,175 E
+transport-belt 3,175 E
+transport-belt 4,175 E
+transport-belt 5,175 E
+transport-belt 6,175 E
+transport-belt 7,175 E
+transport-belt 8,175 E
+transport-belt 9,175 E
+transport-belt 10,175 E
+transport-belt 11,175 E
+transport-belt 12,175 E
+transport-belt 13,175 E
+steel-chest 1,173
+inserter 1,174 N
+steel-chest 2,173
+inserter 2,174 N
+steel-chest 3,173
+inserter 3,174 N
+steel-chest 4,173
+inserter 4,174 N
+steel-chest 5,173
+inserter 5,174 N
+steel-chest 6,173
+inserter 6,174 N
+steel-chest 9,188
+long-handed-inserter 9,186 N
+transport-belt 0,184 E
+transport-belt 1,184 E
+transport-belt 2,184 E
+transport-belt 3,184 E
+transport-belt 4,184 E
+transport-belt 5,184 E
+transport-belt 6,184 E
+transport-belt 7,184 E
+transport-belt 8,184 E
+transport-belt 9,184 E
+transport-belt 10,184 E
+transport-belt 11,184 E
+transport-belt 12,184 E
+transport-belt 13,184 E
+steel-chest 1,182
+inserter 1,183 N
+steel-chest 2,182
+inserter 2,183 N
+steel-chest 3,182
+inserter 3,183 N
+steel-chest 4,182
+inserter 4,183 N
+steel-chest 5,182
+inserter 5,183 N
+steel-chest 6,182
+inserter 6,183 N
+steel-chest 7,182
+inserter 7,183 N
+steel-chest 9,197
+long-handed-inserter 9,195 N
+transport-belt 0,193 E
+transport-belt 1,193 E
+transport-belt 2,193 E
+transport-belt 3,193 E
+transport-belt 4,193 E
+transport-belt 5,193 E
+transport-belt 6,193 E
+transport-belt 7,193 E
+transport-belt 8,193 E
+transport-belt 9,193 E
+transport-belt 10,193 E
+transport-belt 11,193 E
+transport-belt 12,193 E
+transport-belt 13,193 E
+steel-chest 1,191
+fast-inserter 1,192 N
+steel-chest 9,206
+long-handed-inserter 9,204 N
+transport-belt 0,202 E
+transport-belt 1,202 E
+transport-belt 2,202 E
+transport-belt 3,202 E
+transport-belt 4,202 E
+transport-belt 5,202 E
+transport-belt 6,202 E
+transport-belt 7,202 E
+transport-belt 8,202 E
+transport-belt 9,202 E
+transport-belt 10,202 E
+transport-belt 11,202 E
+transport-belt 12,202 E
+transport-belt 13,202 E
+steel-chest 1,200
+fast-inserter 1,201 N
+steel-chest 2,200
+fast-inserter 2,201 N
+steel-chest 9,215
+long-handed-inserter 9,213 N
+transport-belt 0,211 E
+transport-belt 1,211 E
+transport-belt 2,211 E
+transport-belt 3,211 E
+transport-belt 4,211 E
+transport-belt 5,211 E
+transport-belt 6,211 E
+transport-belt 7,211 E
+transport-belt 8,211 E
+transport-belt 9,211 E
+transport-belt 10,211 E
+transport-belt 11,211 E
+transport-belt 12,211 E
+transport-belt 13,211 E
+steel-chest 1,209
+fast-inserter 1,210 N
+steel-chest 2,209
+inserter 2,210 N
+steel-chest 3,209
+inserter 3,210 N
+steel-chest 9,224
+long-handed-inserter 9,222 N
+transport-belt 0,220 E
+transport-belt 1,220 E
+transport-belt 2,220 E
+transport-belt 3,220 E
+transport-belt 4,220 E
+transport-belt 5,220 E
+transport-belt 6,220 E
+transport-belt 7,220 E
+transport-belt 8,220 E
+transport-belt 9,220 E
+transport-belt 10,220 E
+transport-belt 11,220 E
+transport-belt 12,220 E
+transport-belt 13,220 E
+steel-chest 1,218
+fast-inserter 1,219 N
+steel-chest 2,218
+inserter 2,219 N
+steel-chest 3,218
+inserter 3,219 N
+steel-chest 4,218
+inserter 4,219 N
+steel-chest 9,233
+long-handed-inserter 9,231 N
+transport-belt 0,229 E
+transport-belt 1,229 E
+transport-belt 2,229 E
+transport-belt 3,229 E
+transport-belt 4,229 E
+transport-belt 5,229 E
+transport-belt 6,229 E
+transport-belt 7,229 E
+transport-belt 8,229 E
+transport-belt 9,229 E
+transport-belt 10,229 E
+transport-belt 11,229 E
+transport-belt 12,229 E
+transport-belt 13,229 E
+steel-chest 1,227
+fast-inserter 1,228 N
+steel-chest 2,227
+inserter 2,228 N
+steel-chest 3,227
+inserter 3,228 N
+steel-chest 4,227
+inserter 4,228 N
+steel-chest 5,227
+inserter 5,228 N
+steel-chest 9,242
+long-handed-inserter 9,240 N
+transport-belt 0,238 E
+transport-belt 1,238 E
+transport-belt 2,238 E
+transport-belt 3,238 E
+transport-belt 4,238 E
+transport-belt 5,238 E
+transport-belt 6,238 E
+transport-belt 7,238 E
+transport-belt 8,238 E
+transport-belt 9,238 E
+transport-belt 10,238 E
+transport-belt 11,238 E
+transport-belt 12,238 E
+transport-belt 13,238 E
+steel-chest 1,236
+fast-inserter 1,237 N
+steel-chest 2,236
+fast-inserter 2,237 N
+steel-chest 3,236
+inserter 3,237 N
+steel-chest 9,251
+long-handed-inserter 9,249 N
+transport-belt 0,247 E
+transport-belt 1,247 E
+transport-belt 2,247 E
+transport-belt 3,247 E
+transport-belt 4,247 E
+transport-belt 5,247 E
+transport-belt 6,247 E
+transport-belt 7,247 E
+transport-belt 8,247 E
+transport-belt 9,247 E
+transport-belt 10,247 E
+transport-belt 11,247 E
+transport-belt 12,247 E
+transport-belt 13,247 E
+steel-chest 1,245
+fast-inserter 1,246 N
+steel-chest 2,245
+fast-inserter 2,246 N
+steel-chest 3,245
+inserter 3,246 N
+steel-chest 4,245
+inserter 4,246 N
+steel-chest 9,258
+fast-inserter 9,257 N
+transport-belt 0,256 E
+transport-belt 1,256 E
+transport-belt 2,256 E
+transport-belt 3,256 E
+transport-belt 4,256 E
+transport-belt 5,256 E
+transport-belt 6,256 E
+transport-belt 7,256 E
+transport-belt 8,256 E
+transport-belt 9,256 E
+transport-belt 10,256 E
+transport-belt 11,256 E
+transport-belt 12,256 E
+transport-belt 13,256 E
+steel-chest 1,254
+inserter 1,255 N
+steel-chest 9,267
+fast-inserter 9,266 N
+transport-belt 0,265 E
+transport-belt 1,265 E
+transport-belt 2,265 E
+transport-belt 3,265 E
+transport-belt 4,265 E
+transport-belt 5,265 E
+transport-belt 6,265 E
+transport-belt 7,265 E
+transport-belt 8,265 E
+transport-belt 9,265 E
+transport-belt 10,265 E
+transport-belt 11,265 E
+transport-belt 12,265 E
+transport-belt 13,265 E
+steel-chest 1,263
+inserter 1,264 N
+steel-chest 2,263
+inserter 2,264 N
+steel-chest 9,276
+fast-inserter 9,275 N
+transport-belt 0,274 E
+transport-belt 1,274 E
+transport-belt 2,274 E
+transport-belt 3,274 E
+transport-belt 4,274 E
+transport-belt 5,274 E
+transport-belt 6,274 E
+transport-belt 7,274 E
+transport-belt 8,274 E
+transport-belt 9,274 E
+transport-belt 10,274 E
+transport-belt 11,274 E
+transport-belt 12,274 E
+transport-belt 13,274 E
+steel-chest 1,272
+inserter 1,273 N
+steel-chest 2,272
+inserter 2,273 N
+steel-chest 3,272
+inserter 3,273 N
+steel-chest 9,285
+fast-inserter 9,284 N
+transport-belt 0,283 E
+transport-belt 1,283 E
+transport-belt 2,283 E
+transport-belt 3,283 E
+transport-belt 4,283 E
+transport-belt 5,283 E
+transport-belt 6,283 E
+transport-belt 7,283 E
+transport-belt 8,283 E
+transport-belt 9,283 E
+transport-belt 10,283 E
+transport-belt 11,283 E
+transport-belt 12,283 E
+transport-belt 13,283 E
+steel-chest 1,281
+inserter 1,282 N
+steel-chest 2,281
+inserter 2,282 N
+steel-chest 3,281
+inserter 3,282 N
+steel-chest 4,281
+inserter 4,282 N
+steel-chest 9,294
+fast-inserter 9,293 N
+transport-belt 0,292 E
+transport-belt 1,292 E
+transport-belt 2,292 E
+transport-belt 3,292 E
+transport-belt 4,292 E
+transport-belt 5,292 E
+transport-belt 6,292 E
+transport-belt 7,292 E
+transport-belt 8,292 E
+transport-belt 9,292 E
+transport-belt 10,292 E
+transport-belt 11,292 E
+transport-belt 12,292 E
+transport-belt 13,292 E
+steel-chest 1,290
+inserter 1,291 N
+steel-chest 2,290
+inserter 2,291 N
+steel-chest 3,290
+inserter 3,291 N
+steel-chest 4,290
+inserter 4,291 N
+steel-chest 5,290
+inserter 5,291 N
+steel-chest 9,303
+fast-inserter 9,302 N
+transport-belt 0,301 E
+transport-belt 1,301 E
+transport-belt 2,301 E
+transport-belt 3,301 E
+transport-belt 4,301 E
+transport-belt 5,301 E
+transport-belt 6,301 E
+transport-belt 7,301 E
+transport-belt 8,301 E
+transport-belt 9,301 E
+transport-belt 10,301 E
+transport-belt 11,301 E
+transport-belt 12,301 E
+transport-belt 13,301 E
+steel-chest 1,299
+inserter 1,300 N
+steel-chest 2,299
+inserter 2,300 N
+steel-chest 3,299
+inserter 3,300 N
+steel-chest 4,299
+inserter 4,300 N
+steel-chest 5,299
+inserter 5,300 N
+steel-chest 6,299
+inserter 6,300 N
+steel-chest 9,312
+fast-inserter 9,311 N
+transport-belt 0,310 E
+transport-belt 1,310 E
+transport-belt 2,310 E
+transport-belt 3,310 E
+transport-belt 4,310 E
+transport-belt 5,310 E
+transport-belt 6,310 E
+transport-belt 7,310 E
+transport-belt 8,310 E
+transport-belt 9,310 E
+transport-belt 10,310 E
+transport-belt 11,310 E
+transport-belt 12,310 E
+transport-belt 13,310 E
+steel-chest 1,308
+inserter 1,309 N
+steel-chest 2,308
+inserter 2,309 N
+steel-chest 3,308
+inserter 3,309 N
+steel-chest 4,308
+inserter 4,309 N
+steel-chest 5,308
+inserter 5,309 N
+steel-chest 6,308
+inserter 6,309 N
+steel-chest 7,308
+inserter 7,309 N
+steel-chest 9,321
+fast-inserter 9,320 N
+transport-belt 0,319 E
+transport-belt 1,319 E
+transport-belt 2,319 E
+transport-belt 3,319 E
+transport-belt 4,319 E
+transport-belt 5,319 E
+transport-belt 6,319 E
+transport-belt 7,319 E
+transport-belt 8,319 E
+transport-belt 9,319 E
+transport-belt 10,319 E
+transport-belt 11,319 E
+transport-belt 12,319 E
+transport-belt 13,319 E
+steel-chest 1,317
+fast-inserter 1,318 N
+steel-chest 9,330
+fast-inserter 9,329 N
+transport-belt 0,328 E
+transport-belt 1,328 E
+transport-belt 2,328 E
+transport-belt 3,328 E
+transport-belt 4,328 E
+transport-belt 5,328 E
+transport-belt 6,328 E
+transport-belt 7,328 E
+transport-belt 8,328 E
+transport-belt 9,328 E
+transport-belt 10,328 E
+transport-belt 11,328 E
+transport-belt 12,328 E
+transport-belt 13,328 E
+steel-chest 1,326
+fast-inserter 1,327 N
+steel-chest 2,326
+fast-inserter 2,327 N
+steel-chest 9,339
+fast-inserter 9,338 N
+transport-belt 0,337 E
+transport-belt 1,337 E
+transport-belt 2,337 E
+transport-belt 3,337 E
+transport-belt 4,337 E
+transport-belt 5,337 E
+transport-belt 6,337 E
+transport-belt 7,337 E
+transport-belt 8,337 E
+transport-belt 9,337 E
+transport-belt 10,337 E
+transport-belt 11,337 E
+transport-belt 12,337 E
+transport-belt 13,337 E
+steel-chest 1,335
+fast-inserter 1,336 N
+steel-chest 2,335
+inserter 2,336 N
+steel-chest 3,335
+inserter 3,336 N
+steel-chest 9,348
+fast-inserter 9,347 N
+transport-belt 0,346 E
+transport-belt 1,346 E
+transport-belt 2,346 E
+transport-belt 3,346 E
+transport-belt 4,346 E
+transport-belt 5,346 E
+transport-belt 6,346 E
+transport-belt 7,346 E
+transport-belt 8,346 E
+transport-belt 9,346 E
+transport-belt 10,346 E
+transport-belt 11,346 E
+transport-belt 12,346 E
+transport-belt 13,346 E
+steel-chest 1,344
+fast-inserter 1,345 N
+steel-chest 2,344
+inserter 2,345 N
+steel-chest 3,344
+inserter 3,345 N
+steel-chest 4,344
+inserter 4,345 N
+steel-chest 9,357
+fast-inserter 9,356 N
+transport-belt 0,355 E
+transport-belt 1,355 E
+transport-belt 2,355 E
+transport-belt 3,355 E
+transport-belt 4,355 E
+transport-belt 5,355 E
+transport-belt 6,355 E
+transport-belt 7,355 E
+transport-belt 8,355 E
+transport-belt 9,355 E
+transport-belt 10,355 E
+transport-belt 11,355 E
+transport-belt 12,355 E
+transport-belt 13,355 E
+steel-chest 1,353
+fast-inserter 1,354 N
+steel-chest 2,353
+inserter 2,354 N
+steel-chest 3,353
+inserter 3,354 N
+steel-chest 4,353
+inserter 4,354 N
+steel-chest 5,353
+inserter 5,354 N
+steel-chest 9,366
+fast-inserter 9,365 N
+transport-belt 0,364 E
+transport-belt 1,364 E
+transport-belt 2,364 E
+transport-belt 3,364 E
+transport-belt 4,364 E
+transport-belt 5,364 E
+transport-belt 6,364 E
+transport-belt 7,364 E
+transport-belt 8,364 E
+transport-belt 9,364 E
+transport-belt 10,364 E
+transport-belt 11,364 E
+transport-belt 12,364 E
+transport-belt 13,364 E
+steel-chest 1,362
+fast-inserter 1,363 N
+steel-chest 2,362
+fast-inserter 2,363 N
+steel-chest 3,362
+inserter 3,363 N
+steel-chest 9,375
+fast-inserter 9,374 N
+transport-belt 0,373 E
+transport-belt 1,373 E
+transport-belt 2,373 E
+transport-belt 3,373 E
+transport-belt 4,373 E
+transport-belt 5,373 E
+transport-belt 6,373 E
+transport-belt 7,373 E
+transport-belt 8,373 E
+transport-belt 9,373 E
+transport-belt 10,373 E
+transport-belt 11,373 E
+transport-belt 12,373 E
+transport-belt 13,373 E
+steel-chest 1,371
+fast-inserter 1,372 N
+steel-chest 2,371
+fast-inserter 2,372 N
+steel-chest 3,371
+inserter 3,372 N
+steel-chest 4,371
+inserter 4,372 N

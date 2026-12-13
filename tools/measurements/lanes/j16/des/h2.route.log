@@ -1,0 +1,18 @@
+complete False
+ L: net plates: short: p0.take asked 2.4 can carry 2.29, c6.fill asked 1.15 can carry 0.789, c7.fill asked 1.15 can carry 0; unresolved [c7.fill: limited by the hands that fit (1 fast-inserter, able to carry 0/s of 1.15/s asked; at 9,8)]
+ L: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+ J: short p0.take: net plates asked 2.4/s, the route can carry 2.289/s there
+ J: short c6.fill: net plates asked 1.15/s, the route can carry 0.789/s there
+ J: short c7.fill: net plates asked 1.15/s, the route can carry 0/s there
+ R: p0.take driver 2.4 2.2889736810773513
+ R: p1.take driver 2.4 2.4
+ R: p2.take driver 2.0 2.0
+ R: p3.take driver 1.0 1.0
+ R: c0.fill consumer 1.15 1.15
+ R: c1.fill consumer 1.15 1.15
+ R: c2.fill consumer 1.15 1.15
+ R: c3.fill consumer 1.15 1.15
+ R: c4.fill consumer 1.15 1.15
+ R: c5.fill consumer 1.15 1.15
+ R: c6.fill consumer 1.15 0.7889736810773513
+ R: c7.fill consumer 1.15 0.0

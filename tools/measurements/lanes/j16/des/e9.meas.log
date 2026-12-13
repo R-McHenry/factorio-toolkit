@@ -1,0 +1,8 @@
+force: research none; inserter hand 1, bulk hand 1, belt stack 1
+oracle: 1800 ticks of warmup, then 6 windows of 3600 ticks, the last three agreeing
+power: 0 energy interfaces on the layout's own pole networks, 2 substations with one each, 0 entities on the surface's own network
+c0.fill consumer 0.6 0.6
+c1.fill consumer 0.6 0.6
+c2.fill consumer 0.6 0.3
+p0.take driver 1.5 1.5
+steady True wall 9

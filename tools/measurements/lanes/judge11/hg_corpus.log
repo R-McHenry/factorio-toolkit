@@ -1,0 +1,7 @@
+hourglass-uneven: not complete, least share 87%
+  short p0.take: net plates asked 2.4/s, the route carries 2.178/s
+  short c7.fill: net plates asked 1.15/s, the route carries 0.9283/s
+  not-complete hourglass-uneven: the design does not route complete in any of the 4 rounds
+  judge-fault c6.fill: the judge says 1.15/s, the oracle 1/s (tolerance 5%): a fault in the judge or the lane physics, not in the design
+  judge-fault c7.fill: the judge says 0.928278/s, the oracle 1.1/s (tolerance 5%): a fault in the judge or the lane physics, not in the design
+1 designs, 0 complete (game 2.1.27)

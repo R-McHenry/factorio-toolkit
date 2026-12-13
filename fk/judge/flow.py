@@ -64,6 +64,13 @@ class NetFlow:
     together: dict                  # {port: items/s or None}
     total: float                    # what all the connections together can carry
     cuts: dict = field(default_factory=dict)       # {port: (CutEl, ...)} for the short ones
+    #: what the net asks of all its connections together where that is not the net's own total:
+    #: a net of several items split item by item (``by_item``) asks each item the lesser of what
+    #: its drivers supply and its consumers need, and no more than their sum (A4, P1); None: the
+    #: net's total
+    asked: float | None = None
+    #: ((item, asked, carried, (port, ...)), ...): each item's own together test (``by_item``)
+    items: tuple = ()
 
     def __iter__(self):
         return iter((self.alone, self.together, self.total))
@@ -112,10 +119,11 @@ def solve(lg, ok, sources, sinks, reserved=None) -> Flow:
     ``(nodes, rate)``; a connection's nodes (its belt end's lanes or its machine) taken as
     one end of that rate.
 
-    An inserter dropping onto a lane that already carries items waits for gaps (F1, measured,
-    ``rates.onto_busy_lane``): its capacity is set from what reaches its drop on that lane from
-    elsewhere (and what other nets are asked to carry there, H1), and the flow solved again,
-    until the capacities settle."""
+    An inserter dropping onto a lane that already carries items waits for gaps: the items coming
+    along the lane go first, so it delivers at most the room left past its drop (F1, the bound
+    ``rates.onto_busy_lane``, the lesser of its rate and that room). Its capacity is set from what
+    reaches its drop on that lane from elsewhere (and what other nets are asked to carry there,
+    H1), and the flow solved again, until the capacities settle."""
     # TEST: F1 C5 an inserter onto a lane loaded upstream carries less than onto an empty lane
     reserved = reserved or {}
     caps = {}
@@ -132,8 +140,7 @@ def solve(lg, ok, sources, sinks, reserved=None) -> Flow:
             for d in lanes_to:
                 load = reserved.get(d, 0.0) + sum(
                     v for (u, w), v in edge_flow.get(d, {}).items() if u != i)
-                locked = not reserved.get(d) and _locked(lg, i, d, edge_flow, fl.through)
-                got = min(got, rates.onto_busy_lane(base, lg.nodes[d].cap, load, locked))
+                got = min(got, rates.onto_busy_lane(base, lg.nodes[d].cap, load))
             if got < base - _EPS:
                 new[i] = got
         # settled: no capacity moved by more than a hundredth of an item a second
@@ -147,36 +154,6 @@ def solve(lg, ok, sources, sinks, reserved=None) -> Flow:
                    for i in set(caps) | set(new)}
         caps = new
     return fl
-
-
-def _locked(lg, i, d, edge_flow, through) -> bool:
-    """Is the traffic that reaches lane node ``d`` (inserter ``i`` drops there) locked (F1,
-    ``rates.onto_busy_lane``): every hand whose items reach ``d`` along the lanes upstream of
-    it is of ``i``'s kind and moves at least ``rates.LOCK_SHARE`` of its own rate, and nothing
-    else (a belt end, a drill, another kind of hand) puts items there."""
-    # TEST: F1 C5 a fast hand behind two fast ones at full pace takes the room; behind ones
-    #       metered at 2.0, 1.6 and 1.2/s the smooth minimum
-    name = lg.nodes[i].name
-    seen, todo, hands = {d}, [d], 0
-    while todo:
-        v = todo.pop()
-        inflow = [(u, f) for (u, _w), f in edge_flow.get(v, {}).items()
-                  if not (v == d and u == i) and f > _EPS]
-        if not inflow and v != d:
-            return False                    # items that start here: a belt end, a source
-        for u, _f in inflow:
-            n = lg.nodes[u]
-            if n.kind == "inserter":
-                if n.name != name or through.get(u, 0.0) < rates.LOCK_SHARE * n.cap - _EPS:
-                    return False
-                hands += 1
-            elif n.kind in ("lane", "splitter"):
-                if u not in seen:
-                    seen.add(u)
-                    todo.append(u)
-            else:
-                return False                # a drill or a machine putting items on the belt
-    return hands > 0
 
 
 def _solve(lg, ok, sources, sinks, reserved, caps):
@@ -281,13 +258,72 @@ def _solve(lg, ok, sources, sinks, reserved, caps):
 
 
 def _ends(lg, flat_net):
-    """[(conn, nodes)] of the net's solid connections."""
+    """[(conn, nodes)] of the net's solid connections; an open head (``open_head``) stands only on
+    the lanes of its belt the net's own hands fill downstream of it (``_head_lanes``)."""
     out = []
+    drivers = [c for c in flat_net.connections if c.role == DRIVER and not c.fluid]
+    heads = [c for c in drivers if open_head(c)]
     for c in flat_net.connections:
         if c.fluid:
             continue
-        out.append((c, lanesmod.nodes_of(lg, c)))
+        nodes = lanesmod.nodes_of(lg, c)
+        if c in heads and len(heads) < len(drivers):
+            nodes = _head_lanes(lg, nodes, [d for d in drivers if d not in heads])
+            if not nodes:
+                continue
+        out.append((c, nodes))
     return out
+
+
+_KEEP = ("straight", "turn", "tunnel")
+
+
+def _head_lanes(lg, nodes, drivers):
+    """The lanes among ``nodes`` (an open head's belt end) that the net's ``drivers`` fill: a lane
+    from which, along the belt (each item keeping its lane), a lane is reached that a driver's
+    hand drops onto, or a drill mines onto. () when none is."""
+    starts = set()
+    for d in drivers:
+        for m in lanesmod.nodes_of(lg, d):
+            if lg.nodes[m].kind in ("lane", "splitter"):
+                starts.add(m)
+                continue
+            for e in lg.out.get(m, ()):
+                if e.via == "mine":
+                    starts.add(e.dst)
+                elif e.via == "pickup":
+                    starts.update(x.dst for x in lg.out.get(e.dst, ()) if x.via == "drop")
+    out = []
+    for n in nodes:
+        if lg.nodes.get(n) is None or lg.nodes[n].kind not in ("lane", "splitter"):
+            continue
+        seen, todo = {n}, [n]
+        while todo:
+            v = todo.pop()
+            if v in starts:
+                out.append(n)
+                break
+            for e in lg.out.get(v, ()):
+                if e.via in _KEEP and e.dst not in seen:
+                    seen.add(e.dst)
+                    todo.append(e.dst)
+    return tuple(out)
+
+
+def open_head(c) -> bool:
+    """Is driver ``c`` the open head of a module's belt: an edge port of a module (not the
+    design's own boundary) on the module's own net, owed nothing (A5, A6, P1), that no net outside
+    the module joins? (The first cell of a Stack of furnace cells whose plate belt starts at its
+    north edge.) Owed nothing, it is an unlimited driver (A5), as the ask table reads it, but
+    only on the lanes the net's own hands fill along that belt (``_head_lanes``): before, it
+    stood on both lanes, and a route that side-loads two one-lane lines onto one lane was graded
+    at the whole belt (bay-ldsbay cu12: 27.8/s, the game 15.0). A driver of the design's own
+    boundary is left as it is."""
+    # TEST: F1 A4 tests/test_judge_pass18_lane_merge.py
+    return (c.role == DRIVER and getattr(c, "inner", False)
+            and getattr(c, "edge", None) is not None and not getattr(c, "fluid", False)
+            and c.figure <= 0 and not getattr(c, "intermittent", False)
+            and not str(c.port).startswith("."))
 
 
 def _supply(ends, skip=None, only=None):
@@ -366,21 +402,12 @@ def _first_come(lg, ok, ends, reserved) -> dict:
     took = []
     for k in range(len(order)):
         c, n = order[k]
-        hand, picks = _moving_hand(lg, ok2, n, [m for j, (_c, m) in enumerate(order) if j != k])
-        # what still reaches it (the lanes its hands pick from, else its own nodes) once the
-        # ones before it have what they took
+        # what the route still carries to it once the ones before it have what they took
+        # (first come first served along the belt: what follows from the belt alone, no estimate
+        # of how much a hand misses of a moving lane)
         v = solve(lg, ok, src_all, [(m, g) for (_c, m), g in zip(order, took) if g > 0]
-                  + [(tuple(picks) or n, _BIG)], reserved).value
-        passing = max(0.0, v - sum(took))
-        got = min(c.figure, passing)
-        if hand is not None:
-            # it picks from a lane whose items pass on to another consumer (F1, C5, measured):
-            # it takes what comes by while its hand is ready, the rest goes on
-            got = min(got, rates.from_moving_lane(hand, passing))
-        else:
-            got = min(got, solve(lg, ok, src_all, [(m, g) for (_c, m), g in zip(order, took)
-                                                     if g > 0] + [(n, _BIG)],
-                                 reserved).value - sum(took))
+                  + [(n, _BIG)], reserved).value
+        got = min(c.figure, max(0.0, v - sum(took)))
         took.append(max(0.0, got))
         out[c.port] = took[-1]
     order = sorted(drv, key=lambda cn: (-pos(up, cn[1]), cn[0].port))
@@ -392,47 +419,6 @@ def _first_come(lg, ok, ends, reserved) -> dict:
         out[c.port] = max(0.0, min(c.figure, v - before))
         before = max(before, v)
     return out
-
-
-def _moving_hand(lg, ok, nodes, others):
-    """The rate from a belt of the hands that pick for a consumer standing on ``nodes``, where
-    the lanes they pick from carry items on to another consumer (any of ``others``' nodes, or
-    a lane one of their hands picks from); None where its hands pick from no lane, or from the
-    lanes' last stop (the items left stop there and wait for it)."""
-    # TEST: C5 F1 of two consumers on one belt the nearer takes what comes by, the last the rest
-    hands, picks = 0.0, set()
-    for m in nodes:
-        for e in lg.inn.get(m, ()):
-            h = e.src
-            if e.via != "drop" or lg.nodes[h].kind != "inserter":
-                continue
-            lanes = [x.src for x in lg.inn.get(h, ()) if x.via == "pickup"
-                     and lg.nodes[x.src].kind in ("lane", "splitter")]
-            if lanes:
-                hands += lg.nodes[h].cap
-                picks.update(lanes)
-    if not picks:
-        return None, ()
-    theirs = set()
-    for ns in others:
-        for m in ns:
-            if lg.nodes.get(m) is not None and lg.nodes[m].kind in ("lane", "splitter"):
-                theirs.add(m)
-            for e in lg.inn.get(m, ()):
-                if e.via == "drop" and lg.nodes[e.src].kind == "inserter":
-                    theirs.update(x.src for x in lg.inn.get(e.src, ()) if x.via == "pickup")
-    seen, todo = set(picks), list(picks)
-    while todo:
-        v = todo.pop()
-        for e in lg.out.get(v, ()):
-            w = e.dst
-            if w in seen or lg.nodes[w].kind not in ("lane", "splitter") or w not in ok:
-                continue
-            if w in theirs:
-                return hands, tuple(sorted(picks))
-            seen.add(w)
-            todo.append(w)
-    return (hands if picks & theirs else None), tuple(sorted(picks))
 
 
 def together(lg, flat_net, shared=()) -> dict:
@@ -553,15 +539,19 @@ def net_flow(lg, flat_net, shared=()) -> NetFlow:
     if not split:
         return nf
     alone_, together_, cuts = dict(nf.alone), dict(nf.together), dict(nf.cuts)
-    sums_a, sums_t, total = {}, {}, 0.0
+    sums_a, sums_t, total, asked, rows = {}, {}, 0.0, 0.0, []
     multi = {c.port for c, _n in ends if len(c.items) > 1}
-    for _item, sub, ok_i in split:
+    for item, sub, ok_i in split:
         # the item's own total, as the net's (A4): the lesser of what its drivers supply and
         # what its consumers ask
         supply = sum(c.figure for c, _n in sub if c.role == DRIVER and not c.intermittent)
         need = sum(c.figure for c, _n in sub if c.role == CONSUMER and not c.intermittent)
-        f = _core(lg, ok_i, sub, reserved, min(supply, need) if supply > 0 else need)
+        want = min(supply, need) if supply > 0 else need
+        f = _core(lg, ok_i, sub, reserved, want)
         total += f.total
+        asked += want
+        rows.append((item, want, f.total, tuple(c.port for c, _n in sub
+                                                if c.figure > 0 and not c.intermittent)))
         for c, _n in sub:
             a, t = f.alone.get(c.port), f.together.get(c.port)
             if c.port in multi:
@@ -584,7 +574,7 @@ def net_flow(lg, flat_net, shared=()) -> NetFlow:
     for port, t in sums_t.items():
         if together_.get(port) is not None:
             together_[port] = min(together_[port], t)
-    return NetFlow(alone_, together_, min(nf.total, total), cuts)
+    return NetFlow(alone_, together_, min(nf.total, total), cuts, asked=asked, items=tuple(rows))
 
 
 def cut(lg, flat_net, conn):

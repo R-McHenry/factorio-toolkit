@@ -205,7 +205,12 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
                              together=t, met=met, joined=len(fn.parts) > 1,
                              intermittent=c.intermittent))
     got = flows.total
-    net_met = all(r.met for r in rows) and (fn.total <= 0 or fn.sushi or config.met(fn.total, got))
+    # A4, P1: a net of several items asks all its connections together no more than each item's
+    # own total (the lesser of what its drivers supply and its consumers need), summed
+    asked = fn.total
+    if getattr(flows, "asked", None) is not None and fn.total > 0:
+        asked = min(fn.total, flows.asked)
+    net_met = all(r.met for r in rows) and (asked <= 0 or fn.sushi or config.met(asked, got))
     if not pairs and not rows:
         net_met = True
     # the class
@@ -248,12 +253,49 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
                     "no-rate", c.port, f"consumer of net {fn.net} has no figure and shares the "
                     "net with other consumers: it is owed joining only", step="judge",
                     advice="write rate=", warning=True))
+    together_short = ()
+    if ok and is_routed and not net_met and not short_rows:
+        together_short = _together_short(fn, flows, asked, got, lg)
     jn = JudgeNet(net=fn.net, routed=is_routed, connected=ok, leaks=tuple(leaks),
-                  asked=fn.total, got=got, met=net_met, cls=cls, bound=bound,
+                  asked=asked, got=got, met=net_met, cls=cls, bound=bound,
                   reason=reason or ("; ".join(f"{d}->{c}: {w}" for d, c, w in missing[:2])),
                   where=where, sushi=fn.sushi, limit=fn.limit)
+    if together_short:
+        jn = dataclasses.replace(jn, shared=together_short)
+        findings.append(Finding(
+            "short", fn.net, f"net {fn.net} asked {asked:.4g}/s of all its connections together, "
+            f"the route can carry {got:.4g}/s: " + "; ".join(together_short), step="judge",
+            cls=cls))
     _ = DESIGN_BOUND
     return rows, jn, findings
+
+
+def _together_short(fn, flows, asked, got, lg) -> tuple:
+    """(text, ...): the connections that share a short of a net's together test when no
+    connection is short alone or together by its own figure (A4, J2): for a net of several items
+    each item that falls short, its lane where its ports state one, and its connections; else the
+    carriers on the together test's cut and the connections that draw."""
+    # TEST: A4 J2 tests/test_judge_pass18_together_names.py
+    out = []
+    side = {"L": "left", "R": "right"}
+    plan = {i: ln for ln in ("L", "R") for i in (fn.lanes or {}).get(ln, ())}
+    for item, want, carried, ports in getattr(flows, "items", ()) or ():
+        if config.met(want, carried):
+            continue
+        lane = f" on the {side[plan[item]]} lane" if item in plan else ""
+        out.append(f"{item}{lane} asked {want:.4g} can carry {carried:.4g}, shared by "
+                   + ", ".join(ports[:8]) + (f" ... {len(ports) - 8} more"
+                                             if len(ports) > 8 else ""))
+    if out:
+        return tuple(out)
+    ports = [c.port for c in fn.connections if c.figure > 0 and not c.intermittent]
+    cut = sorted({f"{x.key}" + (f" {side.get(x.lane, x.lane)} lane" if x.lane else "")
+                  for p in ports for x in flows.cuts.get(p, ())})
+    text = "shared by " + ", ".join(ports[:8]) + (f" ... {len(ports) - 8} more"
+                                                   if len(ports) > 8 else "")
+    if cut:
+        text += "; at capacity: " + ", ".join(cut[:6]) + (" ..." if len(cut) > 6 else "")
+    return (text,)
 
 
 def _long_run(lg, fn, long_runs):
@@ -278,16 +320,21 @@ def _line(jn, rows) -> str:
         # a row is the route's capacity at the connection (A1), not what flows there
         bits.append("short: " + ", ".join(
             f"{r.port} asked {r.asked:.3g} can carry {(r.got or 0.0):.3g}" for r in short[:3])
-            + (f", asked {jn.asked:.3g} can carry {jn.got:.3g} together"
-               if not short else ""))
+            if short else
+            f"short together: asked {jn.asked:.3g} can carry {jn.got:.3g}"
+            + (f" ({'; '.join(jn.shared)})" if jn.shared else ""))
     if jn.cls:
         bits.append(f"{jn.cls}" + (f" ({jn.bound})" if jn.bound else "")
                     + (f" [{jn.where}]" if jn.where else ""))
     said = f' (limited "{jn.limit}")' if jn.limit is not None else ""
     if jn.sushi:                            # N10: joining only, and the verdict says so
+        # N8, J8: the toolkit's hands off the sushi belt are unfiltered; filtering them is the
+        # player's, by circuit (the owner, 2026-12-13), said once beside the `limited` text
+        tail = ("sushi: joining only, its rates are not judged; its hands are unfiltered "
+                "(filtering them is the player's, by circuit)")
         if not bits:
-            return head + "complete, sushi: joining only, its rates are not judged" + said
-        return head + "; ".join(bits) + "; sushi: joining only, its rates are not judged" + said
+            return head + "complete, " + tail + said
+        return head + "; ".join(bits) + "; " + tail + said
     if not bits:
         return head + f"complete, can carry {jn.got:.3g}/s, {jn.asked:.3g}/s asked" + said
     return head + "; ".join(bits) + said

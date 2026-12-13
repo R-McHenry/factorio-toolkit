@@ -28,6 +28,8 @@ its first net. The route's owner is ``~<group name>``.
 """
 from __future__ import annotations
 
+import dataclasses
+
 import fnmatch
 from dataclasses import dataclass
 
@@ -151,16 +153,23 @@ def groups(design, layout, table, units=()) -> tuple:
     for root in sorted(members, key=lambda r: names[r]):
         ms = members[root]
         name = names[root]
-        uses: dict = {}
+        meets = fl.meeting_ports(design, ms)
+        conns, shared = [], {}
         for m in ms:
             for c in m.connections:
-                uses[c.port] = uses.get(c.port, 0) + 1
-        conns = []
-        for m in ms:
-            for c in m.connections:
-                if uses[c.port] > 1:
+                if c.port in meets:
                     continue                         # a place on a belt, not an end
-                conns.append(_conn(design, table, node, name, m, c, fl))
+                fc = _conn(design, table, node, name, m, c, fl)
+                k = shared.get(c.port)
+                if k is not None:
+                    # one end of two nets of the group (a port driving both): one connection
+                    was = conns[k]
+                    conns[k] = dataclasses.replace(
+                        was, items=tuple(dict.fromkeys(tuple(was.items) + tuple(fc.items))),
+                        figure=was.figure + fc.figure)
+                    continue
+                shared[c.port] = len(conns)
+                conns.append(fc)
         asks = [table.net(m.path) for m in ms] if table is not None else []
         asks = [a for a in asks if a is not None]
         total = max((float(a.total) for a in asks), default=sum(

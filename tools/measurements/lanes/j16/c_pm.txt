@@ -1,0 +1,14 @@
+Status 2026-12-13 (judge pass 16), force research all (the old corpus's force): NOT ADMITTED, short by
+design in Lua mode.
+Corrected (a rewrite fixed, not a bend; no ask changed, no rate from a measurement): the plastic
+and green circuit cells now carry what the prototype's own routed layout had (the cells of
+chain-bluchain): ents/plas_cell.ent (north plant's plastic by a fast inserter onto x=9, the south
+plant's by two long-handed inserters onto x=10, coal under the plastic belt by an underground;
+PlasCell takes `ug`), ents/green_cell.ent (was pair_cell.ent; fast feed inserters, not bulk); and
+ents/asm2_cell.ent's module belt at x=10 runs north, as the ProdCell's ports (o_in south, o_out
+north) and the old layout carry the modules (it ran south).
+Now: judge complete at round 4. Oracle pm 0.75/s (the ask), steady after 9 windows; no C5 gap at
+the ends. Lua mode, twice: pm 0.7389/s (10 of 10 red circuit makers, 3.772/s), 98.5% of the 0.75/s
+ask, so admit refuses it as short by design (C4); its own figure would be 0.7389 and the share
+101.5%. Not corrected: no ask is changed from a measurement (C4 corrections stop). The prototype:
+complete at round 2, oracle 0.749/s.

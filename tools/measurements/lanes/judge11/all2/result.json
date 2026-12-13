@@ -1,0 +1,226 @@
+{
+ "research": "all",
+ "belt": "transport-belt",
+ "cases": [
+  {
+   "k": 0,
+   "arm": "inserter",
+   "nf": 0,
+   "nb": 0,
+   "ups": 0,
+   "load": 0,
+   "ins_got": 2.7999999999999994,
+   "judge_ins": 2.7906976744186047,
+   "out_got": 2.7999999999999994
+  },
+  {
+   "k": 1,
+   "arm": "inserter",
+   "nf": 0,
+   "nb": 1,
+   "ups": 1,
+   "load": 2.7999999999999994,
+   "ins_got": 2.7999999999999994,
+   "judge_ins": 2.7906976744186047,
+   "out_got": 5.577777777777778
+  },
+  {
+   "k": 2,
+   "arm": "inserter",
+   "nf": 0,
+   "nb": 2,
+   "ups": 2,
+   "load": 5.599999999999999,
+   "ins_got": 1.3999999999999997,
+   "judge_ins": 1.9186046511627906,
+   "out_got": 6.983333333333333
+  },
+  {
+   "k": 3,
+   "arm": "inserter",
+   "nf": 1,
+   "nb": 0,
+   "ups": 1,
+   "load": 6.0,
+   "ins_got": 1.2,
+   "judge_ins": 1.5,
+   "out_got": 7.2
+  },
+  {
+   "k": 4,
+   "arm": "inserter",
+   "nf": 0,
+   "nb": 3,
+   "ups": 3,
+   "load": 6.999999999999998,
+   "ins_got": 0.4666666666666666,
+   "judge_ins": 0.0,
+   "out_got": 7.4444444444444455
+  },
+  {
+   "k": 5,
+   "arm": "long-handed-inserter",
+   "nf": 0,
+   "nb": 0,
+   "ups": 0,
+   "load": 0,
+   "ins_got": 3.733333333333333,
+   "judge_ins": 3.6363636363636362,
+   "out_got": 3.744444444444445
+  },
+  {
+   "k": 6,
+   "arm": "long-handed-inserter",
+   "nf": 0,
+   "nb": 1,
+   "ups": 1,
+   "load": 2.7999999999999994,
+   "ins_got": 2.7999999999999994,
+   "judge_ins": 3.6363636363636362,
+   "out_got": 5.577777777777778
+  },
+  {
+   "k": 7,
+   "arm": "long-handed-inserter",
+   "nf": 0,
+   "nb": 2,
+   "ups": 2,
+   "load": 5.599999999999999,
+   "ins_got": 1.3999999999999997,
+   "judge_ins": 1.9186046511627906,
+   "out_got": 6.983333333333333
+  },
+  {
+   "k": 8,
+   "arm": "long-handed-inserter",
+   "nf": 1,
+   "nb": 0,
+   "ups": 1,
+   "load": 6.0,
+   "ins_got": 1.511111111111111,
+   "judge_ins": 1.5,
+   "out_got": 7.5
+  },
+  {
+   "k": 9,
+   "arm": "long-handed-inserter",
+   "nf": 0,
+   "nb": 3,
+   "ups": 3,
+   "load": 6.999999999999998,
+   "ins_got": 0.4666666666666666,
+   "judge_ins": 0.0,
+   "out_got": 7.4444444444444455
+  },
+  {
+   "k": 10,
+   "arm": "fast-inserter",
+   "nf": 0,
+   "nb": 0,
+   "ups": 0,
+   "load": 0,
+   "ins_got": 6.0,
+   "judge_ins": 6.0,
+   "out_got": 6.0
+  },
+  {
+   "k": 11,
+   "arm": "fast-inserter",
+   "nf": 0,
+   "nb": 1,
+   "ups": 1,
+   "load": 2.7999999999999994,
+   "ins_got": 3.911111111111111,
+   "judge_ins": 4.709302325581396,
+   "out_got": 6.7
+  },
+  {
+   "k": 12,
+   "arm": "fast-inserter",
+   "nf": 0,
+   "nb": 2,
+   "ups": 2,
+   "load": 5.599999999999999,
+   "ins_got": 1.6666666666666667,
+   "judge_ins": 1.9186046511627906,
+   "out_got": 7.2555555555555555
+  },
+  {
+   "k": 13,
+   "arm": "fast-inserter",
+   "nf": 1,
+   "nb": 0,
+   "ups": 1,
+   "load": 6.0,
+   "ins_got": 1.488888888888889,
+   "judge_ins": 1.5,
+   "out_got": 7.5
+  },
+  {
+   "k": 14,
+   "arm": "fast-inserter",
+   "nf": 0,
+   "nb": 3,
+   "ups": 3,
+   "load": 6.999999999999998,
+   "ins_got": 0.4666666666666666,
+   "judge_ins": 0.0,
+   "out_got": 7.4444444444444455
+  },
+  {
+   "k": 15,
+   "arm": "bulk-inserter",
+   "nf": 0,
+   "nb": 0,
+   "ups": 0,
+   "load": 0,
+   "ins_got": 6.933333333333334,
+   "judge_ins": 6.9230769230769225,
+   "out_got": 6.922222222222222
+  },
+  {
+   "k": 16,
+   "arm": "bulk-inserter",
+   "nf": 0,
+   "nb": 1,
+   "ups": 1,
+   "load": 2.7999999999999994,
+   "ins_got": 4.4,
+   "judge_ins": 4.709302325581396,
+   "out_got": 7.177777777777778
+  },
+  {
+   "k": 17,
+   "arm": "bulk-inserter",
+   "nf": 0,
+   "nb": 2,
+   "ups": 2,
+   "load": 5.599999999999999,
+   "ins_got": 1.8,
+   "judge_ins": 1.9186046511627906,
+   "out_got": 7.411111111111111
+  },
+  {
+   "k": 18,
+   "arm": "bulk-inserter",
+   "nf": 1,
+   "nb": 0,
+   "ups": 1,
+   "load": 6.0,
+   "ins_got": 1.5333333333333332,
+   "judge_ins": 1.5,
+   "out_got": 7.5
+  },
+  {
+   "k": 19,
+   "arm": "bulk-inserter",
+   "nf": 0,
+   "nb": 3,
+   "ups": 3,
+   "load": 6.999999999999998,
+   "ins_got": 0.5333333333333333,
+   "judge_ins": 0.0,
+   "out_got": 7.5
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+balancer-4x4: complete at round 1
+bay-redbay: complete at round 4
+  no-rate c1/s1/2.in_out: consumer of net c1/cup has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate c1/s2/2.in_out: consumer of net c1/cup has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate c2/s1/2.in_out: consumer of net c2/cup has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate c2/s2/2.in_out: consumer of net c2/cup has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate c1/cu/5.ore_out: consumer of net s0n_ has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate c2/cu/5.ore_out: consumer of net s0s_ has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate c1/fea/4.ore_out: consumer of net s1n_ has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate c1/feb/4.ore_out: consumer of net s1n_ has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate c2/fea/4.ore_out: consumer of net s1s_ has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate c2/feb/4.ore_out: consumer of net s1s_ has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+chain-grnchain: complete at round 4
+  no-rate s1/6.ab_out: consumer of net belts has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate s2/6.ab_out: consumer of net belts has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate ins/1.in_out: consumer of net circ has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate cu/4.ore_out: consumer of net cu_ has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate gr/1.in_out: consumer of net cup has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate fe1/3.ore_out: consumer of net fe has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate fe2/7.ore_out: consumer of net fe has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate fe3/5.ore_out: consumer of net fe has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate tb/0.in_out: consumer of net fet has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+hourglass-16to4: complete at round 1
+hourglass-4to16: complete at round 1
+hourglass-8to8: complete at round 1
+hourglass-uneven: not complete
+  short p0.take: net plates asked 2.4/s, the route can carry 2.178/s there
+  short c7.fill: net plates asked 1.15/s, the route can carry 0.9283/s there
+  not-complete hourglass-uneven: the design does not route complete in any of the 4 rounds
+hourglass-wall: complete at round 1
+mod-engmod: complete at round 4
+  no-rate fe/4.ore_out: consumer of net fe_ has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate fes/7.ore_out: consumer of net fe_ has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate gear/0.ab_out: consumer of net fep has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate pipe/0.ab_out: consumer of net fep has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate st/8.ore_out: consumer of net fs has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate e1/4.ab_out: consumer of net gears has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate e2/3.ab_out: consumer of net gears has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate e1/4.c_out: consumer of net pipes has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate e2/3.c_out: consumer of net pipes has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+smelter-stack: complete at round 2
+  no-rate smelt/11.n_out: consumer of net fuel has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+  no-rate smelt/11.s_out: consumer of net fuel has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+10 designs, 9 complete (game 2.1)

@@ -1,0 +1,17 @@
+Status 2026-12-13 (judge pass 16), force research none: ADMITTED at round 2 (basic belts).
+The withdrawal of oracle pass 15 was two faults, neither the round-4 layout's: (1) the judge
+called round 2 short (ore3.take 2.11/s by the busy-lane rule) where the game gives the third ore
+hand its 2.5/s: three fast hands at full pace lock into the lane's gaps (fk/facts/rates
+onto_busy_lane `locked`, fk/judge/flow `_locked`); (2) the 6% at round 4 was the oracle stopping
+while the stack still fills with coal (the coal chest is metered at exactly the 24 furnaces'
+need, so the dead-end feed lanes fill only from the surplus, and far furnaces sit without fuel
+for about 20 windows): round 2 and round 4 (same belts, basic or fast) read the same window by
+window in the game, 6.6-7.1/s in windows 9-14, 7.2/s (box1's cap) from window 21 on, ore3 2.5/s
+while the stack fills. Measured now: box1.fill 7.189 of its own 7.272/s (share 98.9%), steady
+after 18 windows; ore1, ore2, ore3, coal1 oracle 2.5, 2.5, 2.144, 0.539/s.
+C5 at ore3.take (judge 2.5, oracle 2.144): the full-speed-ask case, not a judge fault. The ore net
+asks 7.5/s because its 24 furnaces are asked at nominal full speed (A2, P1: a driver's figure is
+the lesser of its output and the net's need), while box1 asks 7.2/s and caps them there; the
+third chest supplies what is left (Lua mode 2.30/s). The route can carry 2.5/s there: the game
+moved 2.5/s through it in windows 21-30, while the stack drew extra to fill. The judge grades a
+capacity (A1), and this topology does not let the oracle measure that quantity.

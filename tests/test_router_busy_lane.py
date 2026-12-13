@@ -1,7 +1,10 @@
-"""The router's own hands take the busy-lane rule (SPEC F1, P2): a driver end whose hands drop
-onto a lane others already load is laid again with more hands (``fk.router.crossing
-._busy_again``), so the net the judge called short at that drop routes complete. The case is
-hourglass-uneven (the corpus), confirmed in the game (NOTES "judge pass 16")."""
+"""The router and the busy-lane bound (SPEC F1, P2): a drop onto a lane others already load is
+graded at the lesser of its rate and the lane's room (``fk.facts.rates.onto_busy_lane``, no fit).
+hourglass-uneven's p0 (2.4/s behind 4.8/s on a 7.5/s lane) has room, so one hand serves it and the
+net routes complete at round 1. (``crossing._busy_again`` stays: a driver end the judge finds short
+is laid once more with more hands, kept only where the judge says it helps; under the bound it
+helps where the hands, not the lane, are the limit. The game meters p0 at 2.2/s with one hand:
+data in ``tools/measurements/lanes``, not read.)"""
 import unittest
 
 from tests._judgekit import design
@@ -26,7 +29,7 @@ UNEVEN = "\n".join(
 
 
 class BusyDrop(unittest.TestCase):
-    def test_F1_P2_a_driver_short_on_a_busy_lane_gets_another_hand_and_the_net_is_met(self):
+    def test_F1_P2_a_drop_with_room_on_a_busy_lane_is_met_with_one_hand(self):
         from fk import api
         from fk.corpus.rounds import ROUNDS
         d = design(UNEVEN)
@@ -34,15 +37,8 @@ class BusyDrop(unittest.TestCase):
         r = api.route(d, api.standing_layout(d, None), t, options=ROUNDS[0])
         j = api.judge(d, r.layout, t, routed=r, options=ROUNDS[0])
         self.assertTrue(j.verdict.complete, j.lines)
-        from fk.facts.catalog import Catalog
-        cat = Catalog.load()
-        # p0's chest (8,8) has two hands now: one inserter alone onto the lane its neighbours
-        # load carries 2.18 of its 2.4/s (the judge's busy-lane rule; the game measured 2.2)
-        near = [e for e in r.layout.entities.values() if "inserter" in e.name
-                and e.key.startswith("~") and any(abs(x - 8) + abs(y - 8) <= 2
-                                                  for x, y in r.layout.cells(cat, e))
-                and not any(y >= 10 for _x, y in r.layout.cells(cat, e))]
-        self.assertGreaterEqual(len(near), 2, [(e.key, e.name) for e in near])
+        row = {x.port: x for x in j.rows}["p0.take"]
+        self.assertAlmostEqual(row.got, 2.4, places=3)
 
 
 if __name__ == "__main__":

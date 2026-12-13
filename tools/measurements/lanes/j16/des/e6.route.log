@@ -1,0 +1,9 @@
+complete True
+ L: net plates: complete, can carry 4/s, 4/s asked
+ L: verdict: complete
+ R: p0.take driver 2.0 2.0
+ R: p1.take driver 2.0 2.0
+ R: c0.fill consumer 1.15 1.15
+ R: c1.fill consumer 1.15 1.15
+ R: c2.fill consumer 1.15 1.15
+ R: c3.fill consumer 1.15 1.15

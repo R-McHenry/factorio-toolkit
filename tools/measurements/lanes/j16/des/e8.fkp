@@ -1,0 +1,39 @@
+fkp 3 design
+inst c0 module origin 28,8 rot 0 box 0,0,0,0
+inst c0/c module origin 28,8 rot 0 box 0,0,0,0
+inst c0/c/m literal origin 28,8 rot 0
+inst c1 module origin 28,10 rot 0 box 0,0,0,0
+inst c1/c module origin 28,10 rot 0 box 0,0,0,0
+inst c1/c/m literal origin 28,10 rot 0
+inst c2 module origin 28,12 rot 0 box 0,0,0,0
+inst c2/c module origin 28,12 rot 0 box 0,0,0,0
+inst c2/c/m literal origin 28,12 rot 0
+inst p0 module origin 8,8 rot 0 box 0,0,0,0
+inst p0/c module origin 8,8 rot 0 box 0,0,0,0
+inst p0/c/m literal origin 8,8 rot 0
+net plates
+e c0/c/m/m passive-provider-chest 28,8
+e c1/c/m/m passive-provider-chest 28,10
+e c2/c/m/m passive-provider-chest 28,12
+e p0/c/m/m requester-chest 8,8
+e ~plates/b0 transport-belt 12,8 E net=plates
+e ~plates/b1 transport-belt 13,8 E net=plates
+e ~plates/b2 transport-belt 14,8 E net=plates
+e ~plates/b3 transport-belt 15,8 E net=plates
+e ~plates/b4 transport-belt 16,8 E net=plates
+e ~plates/b5 transport-belt 17,8 E net=plates
+e ~plates/b6 transport-belt 18,8 E net=plates
+e ~plates/b7 transport-belt 19,8 E net=plates
+e ~plates/b8 transport-belt 20,8 E net=plates
+e ~plates/b9 transport-belt 21,8 E net=plates
+e ~plates/b10 transport-belt 22,8 E net=plates
+e ~plates/b11 transport-belt 23,8 E net=plates
+e ~plates/b12 transport-belt 24,8 S net=plates
+e ~plates/b13 transport-belt 24,9 S net=plates
+e ~plates/b14 transport-belt 24,10 S net=plates
+e ~plates/b15 transport-belt 24,11 S net=plates
+e ~plates/b16 transport-belt 24,12 S net=plates
+e ~plates/i0 long-handed-inserter 26,8 W net=plates
+e ~plates/i1 long-handed-inserter 26,10 W net=plates
+e ~plates/i2 long-handed-inserter 26,12 W net=plates
+e ~plates/i3 long-handed-inserter 10,8 W net=plates

@@ -1,0 +1,279 @@
+l = Literal<file="fix.ent"> @(0, 0)
+
+port u0_0: in iron-plate @cells (1, 2)
+port t0: out iron-plate @cells (9, 6) rate=0.8/s
+port o0: out iron-plate @(13, 4, e) rate=30/s
+port u1_0: in iron-plate @cells (1, 11)
+port u1_1: in iron-plate @cells (2, 11)
+port t1: out iron-plate @cells (9, 15) rate=0.8/s
+port o1: out iron-plate @(13, 13, e) rate=30/s
+port u2_0: in iron-plate @cells (1, 20)
+port u2_1: in iron-plate @cells (2, 20)
+port u2_2: in iron-plate @cells (3, 20)
+port t2: out iron-plate @cells (9, 24) rate=0.8/s
+port o2: out iron-plate @(13, 22, e) rate=30/s
+port u3_0: in iron-plate @cells (1, 29)
+port u3_1: in iron-plate @cells (2, 29)
+port u3_2: in iron-plate @cells (3, 29)
+port u3_3: in iron-plate @cells (4, 29)
+port t3: out iron-plate @cells (9, 33) rate=0.8/s
+port o3: out iron-plate @(13, 31, e) rate=30/s
+port u4_0: in iron-plate @cells (1, 38)
+port u4_1: in iron-plate @cells (2, 38)
+port u4_2: in iron-plate @cells (3, 38)
+port u4_3: in iron-plate @cells (4, 38)
+port u4_4: in iron-plate @cells (5, 38)
+port t4: out iron-plate @cells (9, 42) rate=0.8/s
+port o4: out iron-plate @(13, 40, e) rate=30/s
+port u5_0: in iron-plate @cells (1, 47)
+port u5_1: in iron-plate @cells (2, 47)
+port u5_2: in iron-plate @cells (3, 47)
+port u5_3: in iron-plate @cells (4, 47)
+port u5_4: in iron-plate @cells (5, 47)
+port u5_5: in iron-plate @cells (6, 47)
+port t5: out iron-plate @cells (9, 51) rate=0.8/s
+port o5: out iron-plate @(13, 49, e) rate=30/s
+port u6_0: in iron-plate @cells (1, 56)
+port u6_1: in iron-plate @cells (2, 56)
+port u6_2: in iron-plate @cells (3, 56)
+port u6_3: in iron-plate @cells (4, 56)
+port u6_4: in iron-plate @cells (5, 56)
+port u6_5: in iron-plate @cells (6, 56)
+port u6_6: in iron-plate @cells (7, 56)
+port t6: out iron-plate @cells (9, 60) rate=0.8/s
+port o6: out iron-plate @(13, 58, e) rate=30/s
+port u7_0: in iron-plate @cells (1, 65)
+port t7: out iron-plate @cells (9, 69) rate=0.8/s
+port o7: out iron-plate @(13, 67, e) rate=30/s
+port u8_0: in iron-plate @cells (1, 74)
+port u8_1: in iron-plate @cells (2, 74)
+port t8: out iron-plate @cells (9, 78) rate=0.8/s
+port o8: out iron-plate @(13, 76, e) rate=30/s
+port u9_0: in iron-plate @cells (1, 83)
+port u9_1: in iron-plate @cells (2, 83)
+port u9_2: in iron-plate @cells (3, 83)
+port t9: out iron-plate @cells (9, 87) rate=0.8/s
+port o9: out iron-plate @(13, 85, e) rate=30/s
+port u10_0: in iron-plate @cells (1, 92)
+port u10_1: in iron-plate @cells (2, 92)
+port u10_2: in iron-plate @cells (3, 92)
+port u10_3: in iron-plate @cells (4, 92)
+port t10: out iron-plate @cells (9, 96) rate=0.8/s
+port o10: out iron-plate @(13, 94, e) rate=30/s
+port u11_0: in iron-plate @cells (1, 101)
+port u11_1: in iron-plate @cells (2, 101)
+port u11_2: in iron-plate @cells (3, 101)
+port u11_3: in iron-plate @cells (4, 101)
+port u11_4: in iron-plate @cells (5, 101)
+port t11: out iron-plate @cells (9, 105) rate=0.8/s
+port o11: out iron-plate @(13, 103, e) rate=30/s
+port u12_0: in iron-plate @cells (1, 110)
+port u12_1: in iron-plate @cells (2, 110)
+port u12_2: in iron-plate @cells (3, 110)
+port t12: out iron-plate @cells (9, 114) rate=0.8/s
+port o12: out iron-plate @(13, 112, e) rate=30/s
+port u13_0: in iron-plate @cells (1, 119)
+port u13_1: in iron-plate @cells (2, 119)
+port u13_2: in iron-plate @cells (3, 119)
+port u13_3: in iron-plate @cells (4, 119)
+port t13: out iron-plate @cells (9, 123) rate=0.8/s
+port o13: out iron-plate @(13, 121, e) rate=30/s
+port u14_0: in iron-plate @cells (1, 128)
+port t14: out iron-plate @cells (9, 134) rate=1.15/s
+port o14: out iron-plate @(13, 130, e) rate=30/s
+port u15_0: in iron-plate @cells (1, 137)
+port u15_1: in iron-plate @cells (2, 137)
+port t15: out iron-plate @cells (9, 143) rate=1.15/s
+port o15: out iron-plate @(13, 139, e) rate=30/s
+port u16_0: in iron-plate @cells (1, 146)
+port u16_1: in iron-plate @cells (2, 146)
+port u16_2: in iron-plate @cells (3, 146)
+port t16: out iron-plate @cells (9, 152) rate=1.15/s
+port o16: out iron-plate @(13, 148, e) rate=30/s
+port u17_0: in iron-plate @cells (1, 155)
+port u17_1: in iron-plate @cells (2, 155)
+port u17_2: in iron-plate @cells (3, 155)
+port u17_3: in iron-plate @cells (4, 155)
+port t17: out iron-plate @cells (9, 161) rate=1.15/s
+port o17: out iron-plate @(13, 157, e) rate=30/s
+port u18_0: in iron-plate @cells (1, 164)
+port u18_1: in iron-plate @cells (2, 164)
+port u18_2: in iron-plate @cells (3, 164)
+port u18_3: in iron-plate @cells (4, 164)
+port u18_4: in iron-plate @cells (5, 164)
+port t18: out iron-plate @cells (9, 170) rate=1.15/s
+port o18: out iron-plate @(13, 166, e) rate=30/s
+port u19_0: in iron-plate @cells (1, 173)
+port u19_1: in iron-plate @cells (2, 173)
+port u19_2: in iron-plate @cells (3, 173)
+port u19_3: in iron-plate @cells (4, 173)
+port u19_4: in iron-plate @cells (5, 173)
+port u19_5: in iron-plate @cells (6, 173)
+port t19: out iron-plate @cells (9, 179) rate=1.15/s
+port o19: out iron-plate @(13, 175, e) rate=30/s
+port u20_0: in iron-plate @cells (1, 182)
+port u20_1: in iron-plate @cells (2, 182)
+port u20_2: in iron-plate @cells (3, 182)
+port u20_3: in iron-plate @cells (4, 182)
+port u20_4: in iron-plate @cells (5, 182)
+port u20_5: in iron-plate @cells (6, 182)
+port u20_6: in iron-plate @cells (7, 182)
+port t20: out iron-plate @cells (9, 188) rate=1.15/s
+port o20: out iron-plate @(13, 184, e) rate=30/s
+port u21_0: in iron-plate @cells (1, 191)
+port t21: out iron-plate @cells (9, 197) rate=1.15/s
+port o21: out iron-plate @(13, 193, e) rate=30/s
+port u22_0: in iron-plate @cells (1, 200)
+port u22_1: in iron-plate @cells (2, 200)
+port t22: out iron-plate @cells (9, 206) rate=1.15/s
+port o22: out iron-plate @(13, 202, e) rate=30/s
+port u23_0: in iron-plate @cells (1, 209)
+port u23_1: in iron-plate @cells (2, 209)
+port u23_2: in iron-plate @cells (3, 209)
+port t23: out iron-plate @cells (9, 215) rate=1.15/s
+port o23: out iron-plate @(13, 211, e) rate=30/s
+port u24_0: in iron-plate @cells (1, 218)
+port u24_1: in iron-plate @cells (2, 218)
+port u24_2: in iron-plate @cells (3, 218)
+port u24_3: in iron-plate @cells (4, 218)
+port t24: out iron-plate @cells (9, 224) rate=1.15/s
+port o24: out iron-plate @(13, 220, e) rate=30/s
+port u25_0: in iron-plate @cells (1, 227)
+port u25_1: in iron-plate @cells (2, 227)
+port u25_2: in iron-plate @cells (3, 227)
+port u25_3: in iron-plate @cells (4, 227)
+port u25_4: in iron-plate @cells (5, 227)
+port t25: out iron-plate @cells (9, 233) rate=1.15/s
+port o25: out iron-plate @(13, 229, e) rate=30/s
+port u26_0: in iron-plate @cells (1, 236)
+port u26_1: in iron-plate @cells (2, 236)
+port u26_2: in iron-plate @cells (3, 236)
+port t26: out iron-plate @cells (9, 242) rate=1.15/s
+port o26: out iron-plate @(13, 238, e) rate=30/s
+port u27_0: in iron-plate @cells (1, 245)
+port u27_1: in iron-plate @cells (2, 245)
+port u27_2: in iron-plate @cells (3, 245)
+port u27_3: in iron-plate @cells (4, 245)
+port t27: out iron-plate @cells (9, 251) rate=1.15/s
+port o27: out iron-plate @(13, 247, e) rate=30/s
+port u28_0: in iron-plate @cells (1, 254)
+port t28: out iron-plate @cells (9, 258) rate=2.3/s
+port o28: out iron-plate @(13, 256, e) rate=30/s
+port u29_0: in iron-plate @cells (1, 263)
+port u29_1: in iron-plate @cells (2, 263)
+port t29: out iron-plate @cells (9, 267) rate=2.3/s
+port o29: out iron-plate @(13, 265, e) rate=30/s
+port u30_0: in iron-plate @cells (1, 272)
+port u30_1: in iron-plate @cells (2, 272)
+port u30_2: in iron-plate @cells (3, 272)
+port t30: out iron-plate @cells (9, 276) rate=2.3/s
+port o30: out iron-plate @(13, 274, e) rate=30/s
+port u31_0: in iron-plate @cells (1, 281)
+port u31_1: in iron-plate @cells (2, 281)
+port u31_2: in iron-plate @cells (3, 281)
+port u31_3: in iron-plate @cells (4, 281)
+port t31: out iron-plate @cells (9, 285) rate=2.3/s
+port o31: out iron-plate @(13, 283, e) rate=30/s
+port u32_0: in iron-plate @cells (1, 290)
+port u32_1: in iron-plate @cells (2, 290)
+port u32_2: in iron-plate @cells (3, 290)
+port u32_3: in iron-plate @cells (4, 290)
+port u32_4: in iron-plate @cells (5, 290)
+port t32: out iron-plate @cells (9, 294) rate=2.3/s
+port o32: out iron-plate @(13, 292, e) rate=30/s
+port u33_0: in iron-plate @cells (1, 299)
+port u33_1: in iron-plate @cells (2, 299)
+port u33_2: in iron-plate @cells (3, 299)
+port u33_3: in iron-plate @cells (4, 299)
+port u33_4: in iron-plate @cells (5, 299)
+port u33_5: in iron-plate @cells (6, 299)
+port t33: out iron-plate @cells (9, 303) rate=2.3/s
+port o33: out iron-plate @(13, 301, e) rate=30/s
+port u34_0: in iron-plate @cells (1, 308)
+port u34_1: in iron-plate @cells (2, 308)
+port u34_2: in iron-plate @cells (3, 308)
+port u34_3: in iron-plate @cells (4, 308)
+port u34_4: in iron-plate @cells (5, 308)
+port u34_5: in iron-plate @cells (6, 308)
+port u34_6: in iron-plate @cells (7, 308)
+port t34: out iron-plate @cells (9, 312) rate=2.3/s
+port o34: out iron-plate @(13, 310, e) rate=30/s
+port u35_0: in iron-plate @cells (1, 317)
+port t35: out iron-plate @cells (9, 321) rate=2.3/s
+port o35: out iron-plate @(13, 319, e) rate=30/s
+port u36_0: in iron-plate @cells (1, 326)
+port u36_1: in iron-plate @cells (2, 326)
+port t36: out iron-plate @cells (9, 330) rate=2.3/s
+port o36: out iron-plate @(13, 328, e) rate=30/s
+port u37_0: in iron-plate @cells (1, 335)
+port u37_1: in iron-plate @cells (2, 335)
+port u37_2: in iron-plate @cells (3, 335)
+port t37: out iron-plate @cells (9, 339) rate=2.3/s
+port o37: out iron-plate @(13, 337, e) rate=30/s
+port u38_0: in iron-plate @cells (1, 344)
+port u38_1: in iron-plate @cells (2, 344)
+port u38_2: in iron-plate @cells (3, 344)
+port u38_3: in iron-plate @cells (4, 344)
+port t38: out iron-plate @cells (9, 348) rate=2.3/s
+port o38: out iron-plate @(13, 346, e) rate=30/s
+port u39_0: in iron-plate @cells (1, 353)
+port u39_1: in iron-plate @cells (2, 353)
+port u39_2: in iron-plate @cells (3, 353)
+port u39_3: in iron-plate @cells (4, 353)
+port u39_4: in iron-plate @cells (5, 353)
+port t39: out iron-plate @cells (9, 357) rate=2.3/s
+port o39: out iron-plate @(13, 355, e) rate=30/s
+port u40_0: in iron-plate @cells (1, 362)
+port u40_1: in iron-plate @cells (2, 362)
+port u40_2: in iron-plate @cells (3, 362)
+port t40: out iron-plate @cells (9, 366) rate=2.3/s
+port o40: out iron-plate @(13, 364, e) rate=30/s
+port u41_0: in iron-plate @cells (1, 371)
+port u41_1: in iron-plate @cells (2, 371)
+port u41_2: in iron-plate @cells (3, 371)
+port u41_3: in iron-plate @cells (4, 371)
+port t41: out iron-plate @cells (9, 375) rate=2.3/s
+port o41: out iron-plate @(13, 373, e) rate=30/s
+
+net n0: u0_0 -> t0, o0
+net n1: u1_0, u1_1 -> t1, o1
+net n2: u2_0, u2_1, u2_2 -> t2, o2
+net n3: u3_0, u3_1, u3_2, u3_3 -> t3, o3
+net n4: u4_0, u4_1, u4_2, u4_3, u4_4 -> t4, o4
+net n5: u5_0, u5_1, u5_2, u5_3, u5_4, u5_5 -> t5, o5
+net n6: u6_0, u6_1, u6_2, u6_3, u6_4, u6_5, u6_6 -> t6, o6
+net n7: u7_0 -> t7, o7
+net n8: u8_0, u8_1 -> t8, o8
+net n9: u9_0, u9_1, u9_2 -> t9, o9
+net n10: u10_0, u10_1, u10_2, u10_3 -> t10, o10
+net n11: u11_0, u11_1, u11_2, u11_3, u11_4 -> t11, o11
+net n12: u12_0, u12_1, u12_2 -> t12, o12
+net n13: u13_0, u13_1, u13_2, u13_3 -> t13, o13
+net n14: u14_0 -> t14, o14
+net n15: u15_0, u15_1 -> t15, o15
+net n16: u16_0, u16_1, u16_2 -> t16, o16
+net n17: u17_0, u17_1, u17_2, u17_3 -> t17, o17
+net n18: u18_0, u18_1, u18_2, u18_3, u18_4 -> t18, o18
+net n19: u19_0, u19_1, u19_2, u19_3, u19_4, u19_5 -> t19, o19
+net n20: u20_0, u20_1, u20_2, u20_3, u20_4, u20_5, u20_6 -> t20, o20
+net n21: u21_0 -> t21, o21
+net n22: u22_0, u22_1 -> t22, o22
+net n23: u23_0, u23_1, u23_2 -> t23, o23
+net n24: u24_0, u24_1, u24_2, u24_3 -> t24, o24
+net n25: u25_0, u25_1, u25_2, u25_3, u25_4 -> t25, o25
+net n26: u26_0, u26_1, u26_2 -> t26, o26
+net n27: u27_0, u27_1, u27_2, u27_3 -> t27, o27
+net n28: u28_0 -> t28, o28
+net n29: u29_0, u29_1 -> t29, o29
+net n30: u30_0, u30_1, u30_2 -> t30, o30
+net n31: u31_0, u31_1, u31_2, u31_3 -> t31, o31
+net n32: u32_0, u32_1, u32_2, u32_3, u32_4 -> t32, o32
+net n33: u33_0, u33_1, u33_2, u33_3, u33_4, u33_5 -> t33, o33
+net n34: u34_0, u34_1, u34_2, u34_3, u34_4, u34_5, u34_6 -> t34, o34
+net n35: u35_0 -> t35, o35
+net n36: u36_0, u36_1 -> t36, o36
+net n37: u37_0, u37_1, u37_2 -> t37, o37
+net n38: u38_0, u38_1, u38_2, u38_3 -> t38, o38
+net n39: u39_0, u39_1, u39_2, u39_3, u39_4 -> t39, o39
+net n40: u40_0, u40_1, u40_2 -> t40, o40
+net n41: u41_0, u41_1, u41_2, u41_3 -> t41, o41

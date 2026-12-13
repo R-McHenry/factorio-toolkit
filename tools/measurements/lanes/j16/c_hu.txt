@@ -1,0 +1,12 @@
+Status 2026-12-13 (judge pass 16), force research none: ADMITTED at round 1.
+The router's own hands now take the busy-lane rule (fk/router/crossing `_busy_again`): p0's one
+fast hand onto the lane p1-p3 load (4.8/s) carries 2.18 of its 2.4/s, so the net is laid again
+with p0's end sized for 2.4/2.18 of its figure, and p0 gets a second hand (a fast inserter north
+of its chest onto a belt of its own, and a long hand onto the trunk). Judge complete; oracle every
+consumer 1.15/s against Lua mode's 1.15/s (shares 100%), every driver at its rate (p0 2.4/s),
+steady after 6 windows; no C5 gap at the ends.
+The old round-1 layout (one hand at p0), measured for the judge's shortfall rule: c5 1.15, c6 1.0,
+c7 1.1/s. A consumer whose lane carries items on to another takes what comes by while its hand
+is ready (fk/facts/rates from_moving_lane; judge now c5 1.117, c6 1.041, c7 1.070/s, all within
+5%); first come first served said 1.15, 1.15, 0.93. Not the full-speed-ask case: a judge fault,
+fixed.

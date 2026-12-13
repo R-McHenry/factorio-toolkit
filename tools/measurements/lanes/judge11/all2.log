@@ -1,0 +1,24 @@
+force: research all; inserter hand 4, bulk hand 12, belt stack 4
+oracle: 1800 ticks of warmup, then 3 windows of 3600 ticks, the last three agreeing
+power: 0 energy interfaces on the layout's own pole networks, 18 substations with one each, 0 entities on the surface's own network
+arm                     F.B    load  ins got   judge     out
+inserter               0.0    0.000    2.800   2.791   2.800
+inserter               0.1    2.800    2.800   2.791   5.578
+inserter               0.2    5.600    1.400   1.919   6.983
+inserter               1.0    6.000    1.200   1.500   7.200
+inserter               0.3    7.000    0.467   0.000   7.444
+long-handed-inserter   0.0    0.000    3.733   3.636   3.744
+long-handed-inserter   0.1    2.800    2.800   3.636   5.578
+long-handed-inserter   0.2    5.600    1.400   1.919   6.983
+long-handed-inserter   1.0    6.000    1.511   1.500   7.500
+long-handed-inserter   0.3    7.000    0.467   0.000   7.444
+fast-inserter          0.0    0.000    6.000   6.000   6.000
+fast-inserter          0.1    2.800    3.911   4.709   6.700
+fast-inserter          0.2    5.600    1.667   1.919   7.256
+fast-inserter          1.0    6.000    1.489   1.500   7.500
+fast-inserter          0.3    7.000    0.467   0.000   7.444
+bulk-inserter          0.0    0.000    6.933   6.923   6.922
+bulk-inserter          0.1    2.800    4.400   4.709   7.178
+bulk-inserter          0.2    5.600    1.800   1.919   7.411
+bulk-inserter          1.0    6.000    1.533   1.500   7.500
+bulk-inserter          0.3    7.000    0.533   0.000   7.500

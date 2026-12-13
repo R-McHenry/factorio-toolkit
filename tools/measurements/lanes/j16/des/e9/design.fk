@@ -1,0 +1,15 @@
+import Chest from "machines.fk"
+module Source<item> box (0, 0) (0, 0) {
+  c = Chest<entity=requester-chest> @(0, 0)
+  port take: out $item @cells (0, 0)
+}
+module Box<item> box (0, 0) (0, 0) {
+  c = Chest<entity=passive-provider-chest> @(0, 0)
+  port fill: in $item @cells (0, 0)
+}
+
+p0 = Source<item=iron-plate> @(8, 8)
+c0 = Box<item=iron-plate> @(28, 8)
+c1 = Box<item=iron-plate> @(28, 10)
+c2 = Box<item=iron-plate> @(28, 12)
+net plates: p0.take rate=1.5/s -> c0.fill rate=0.6/s, c1.fill rate=0.6/s, c2.fill rate=0.6/s

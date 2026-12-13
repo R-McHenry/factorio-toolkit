@@ -43,6 +43,8 @@ Decisions:
 - `7e78b25` s, from Rory's answers 2, 3, 7, 9: C1, C2, C4, C7 rewritten (admission is routed against Lua mode on a settled measurement; complete rounds and the design's own ask are reported, not conditions; an end where Lua mode makes nothing admits nothing; a report-only 90% mark); O4 (a slow fill of an item a machine waits for holds the measurement); O2 (a metered supply's figure is what the meter put in). Interior measured rates taken out of bay-redbay and mod-engmod. The reach-mode connection test is kept as a condition. An entry admitted with no complete round records no round. Thresholds: 6 samples a window, 4% / 4 items. [oracle pass 19]
 - `dbdbed7` s: module inventories read from the game (none was wrong); cover beacons carry modules as item requests.
 - `7f9ccb8` s: the story: which smelter belts turn red is decided in build.py; smaller stocks; the iron net is no longer `any`; earlier poles go into the covers as plain input with their wires.
+- `HEAD-R18` s, from Rory's answers 4 and 8: F1's three fitted rows replaced by the plain bound (a drop onto a busy lane delivers at most the lesser of its rate and the lane's room; pick-ups are first come first served); the fitted formulas are out of the judge and router, their game measurements kept in `tools\measurements\lanes\`. N8: the router lays unfiltered hands from a sushi net, filtering is the player's by circuit; no router filtering built.
+- `HEAD-R18` s, PROPOSALS, code runs ahead, not in SPEC (router pass 18): (a) N3: in a net of several items every driver reaches every consumer of an item it gives; (b) A4/P1: a net of several items asks of its connections together no more than the sum over its items of the lesser of supply and need; (c) A5: a module's own edge port owed nothing, joined by no outer net, supplies only on the lanes its net's hands fill (better: nothing, needs fk\asks); (d) J7: a port named by several nets is where they meet only where it drives one and consumes another, otherwise it is one end of them all; (e) language, not built: join nets at a pair port lane by lane (would route chain-purchain's stone apart from its steel). Router calls: two one-lane same-item lines over a lane's capacity are laid as a pair; tier sized on the fullest lane; H4 host grows from its seeds (the rider then gets its own belt). [Router and judge against the corpus pass 17 faults]
 
 ## Shape
 
@@ -1961,3 +1963,18 @@ M39 (not in SPEC.md yet); the code and tests name those ids.
   design whose pipes still fill can count as steady (bay-ldsbay f_gas_in reads its 116.18/s meter
   while Lua mode's plastic plants draw 100.1/s). The consumer ends, which admission reads, are
   not affected; the driver figure is what the meter gave.
+- **F1/H1, a lane pair whose lanes meet at no end** (decided here): where no end of a pair group
+  holds items of both lanes (chain-puchain's whole PU line, which `_split` does not cut: red
+  circuits from two red lines into the head, units from the tail to the out port), the group is
+  laid as two one-lane nets (`<g>:L`, `<g>:R`, both named `g`, no carried pair job), each held to
+  its lane where it ends on a belt (`crossing.to_carried`, `apart`). Not enough yet for the full
+  line: the carried router does not keep the red circuits' net on the left lane at the head
+  (two drivers; it lays no side-load), so the right lane at `pu/0.rp_in` holds red circuits and
+  the units' part is refused at the tail ("would put items on another net's lane"). chain-puchain
+  and bay-pubay stay not complete; the two-cell repro is complete at round 1.
+- **Route changes on admitted entries (re-measure)**: routed at their recorded rounds with the
+  code before and after this pass (scratch r18\dump), these lay something else: bay-redbay,
+  chain-bluchain, chain-grnchain and mod-engmod (belts a tier up where one line's lane needs it,
+  `_lines_lane_need`, and lanes chosen otherwise), mod-redmod, hourglass-uneven (p0's second hand
+  gone with the fitted busy-lane rule). Every admitted entry still routes complete at its
+  recorded round on its admitted source; the other 16 lay the same pieces.

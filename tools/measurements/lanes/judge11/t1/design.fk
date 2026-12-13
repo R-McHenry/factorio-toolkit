@@ -1,0 +1,10 @@
+l = Literal<file="fix.ent"> @(0, 0)
+
+port t0: in iron-plate @cells (6, 2)
+port o0: out iron-plate @(11, 4, e) rate=30/s
+port f1: in iron-plate @(0, 10, wR) rate=3.75/s
+port t1: in iron-plate @cells (6, 8)
+port o1: out iron-plate @(11, 10, e) rate=30/s
+
+net n0: t0 -> o0
+net n1: f1, t1 -> o1

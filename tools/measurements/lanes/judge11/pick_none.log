@@ -1,0 +1,46 @@
+force: research none; inserter hand 1, bulk hand 1, belt stack 1
+oracle: 1800 ticks of warmup, then 5 windows of 3600 ticks, the last three agreeing
+power: 0 energy interfaces on the layout's own pole networks, 69 substations with one each, 0 entities on the surface's own network
+arm                     F.B    load  ins got   judge     out
+inserter               0.1    0.856    0.800   0.800   0.056
+inserter               0.2    1.711    0.794   0.800   0.917
+inserter               0.3    2.567    0.800   0.800   1.767
+inserter               0.4    3.422    0.800   0.800   2.628
+inserter               0.5    4.278    0.800   0.800   3.483
+inserter               0.6    5.133    0.800   0.800   4.333
+inserter               0.7    5.989    0.800   0.800   5.200
+inserter               1.0    2.500    0.800   0.800   1.700
+inserter               2.0    5.000    0.800   0.800   4.200
+inserter               1.2    4.211    0.800   0.800   3.411
+inserter               1.3    5.067    0.794   0.800   4.267
+inserter               1.4    5.922    0.800   0.800   5.128
+inserter               2.1    5.833    0.800   0.800   5.033
+inserter               2.2    6.667    0.800   0.800   5.867
+long-handed-inserter   0.1    0.856    0.856   0.857   0.000
+long-handed-inserter   0.2    1.711    1.139   1.150   0.567
+long-handed-inserter   0.3    2.567    1.150   1.150   1.417
+long-handed-inserter   0.4    3.422    1.150   1.150   2.272
+long-handed-inserter   0.5    4.278    1.150   1.150   3.133
+long-handed-inserter   0.6    5.133    1.150   1.150   3.989
+long-handed-inserter   0.7    5.989    1.150   1.150   4.850
+long-handed-inserter   1.0    2.500    1.150   1.150   1.350
+long-handed-inserter   2.0    5.000    1.150   1.150   3.850
+long-handed-inserter   1.2    4.211    1.150   1.150   3.061
+long-handed-inserter   1.3    5.067    1.150   1.150   3.917
+long-handed-inserter   1.4    5.922    1.150   1.150   4.778
+long-handed-inserter   2.1    5.833    1.150   1.150   4.683
+long-handed-inserter   2.2    6.667    1.150   1.150   5.517
+fast-inserter          0.1    0.856    0.856   0.857   0.000
+fast-inserter          0.2    1.711    1.717   1.714   0.000
+fast-inserter          0.3    2.567    2.300   2.300   0.267
+fast-inserter          0.4    3.422    2.300   2.300   1.128
+fast-inserter          0.5    4.278    2.300   2.300   1.983
+fast-inserter          0.6    5.133    2.300   2.300   2.839
+fast-inserter          0.7    5.989    2.300   2.300   3.700
+fast-inserter          1.0    2.500    2.300   2.300   0.200
+fast-inserter          2.0    5.000    2.300   2.300   2.700
+fast-inserter          1.2    4.211    2.300   2.300   1.917
+fast-inserter          1.3    5.067    2.300   2.300   2.772
+fast-inserter          1.4    5.922    2.300   2.300   3.628
+fast-inserter          2.1    5.833    2.300   2.300   3.533
+fast-inserter          2.2    6.667    2.300   2.300   4.367

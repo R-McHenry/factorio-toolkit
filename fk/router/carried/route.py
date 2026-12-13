@@ -2858,6 +2858,11 @@ def _judge(flat, lay, cat, mine, js):
         if not apart and not alone:
             continue
         reason = f"its route does not connect {len(apart)} driver->consumer pairs"
+        if apart:
+            # J2: name them (fk router pass 18): which end is cut off from which
+            shown = sorted({(d, c) for d, c in apart})
+            reason += " (" + ", ".join(f"{d} -> {c}" for d, c in shown[:4]) + (
+                f" ... {len(shown) - 4} more" if len(shown) > 4 else "") + ")"
         if alone:
             reason += f"; the game pairs no exit with {', '.join(alone[:4])}"
         tiles = set()

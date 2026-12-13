@@ -1,0 +1,326 @@
+{
+ "research": "none",
+ "belt": "transport-belt",
+ "cases": [
+  {
+   "k": 0,
+   "arm": "inserter",
+   "feed": 0.0,
+   "frac": 0,
+   "feed_got": null,
+   "ins_got": 0.8555555555555555,
+   "judge_ins": 0.8571428571428571,
+   "out_got": 0.8555555555555555
+  },
+  {
+   "k": 1,
+   "arm": "inserter",
+   "feed": 1.5,
+   "frac": 0.2,
+   "feed_got": 1.5,
+   "ins_got": 0.8333333333333334,
+   "judge_ins": 0.8571428571428572,
+   "out_got": 2.3333333333333335
+  },
+  {
+   "k": 2,
+   "arm": "inserter",
+   "feed": 3.0,
+   "frac": 0.4,
+   "feed_got": 3.0,
+   "ins_got": 0.75,
+   "judge_ins": 0.8571428571428572,
+   "out_got": 3.75
+  },
+  {
+   "k": 3,
+   "arm": "inserter",
+   "feed": 3.75,
+   "frac": 0.5,
+   "feed_got": 3.75,
+   "ins_got": 0.75,
+   "judge_ins": 0.8571428571428568,
+   "out_got": 4.5
+  },
+  {
+   "k": 4,
+   "arm": "inserter",
+   "feed": 4.5,
+   "frac": 0.6,
+   "feed_got": 4.5,
+   "ins_got": 0.5,
+   "judge_ins": 0.8571428571428568,
+   "out_got": 5.0
+  },
+  {
+   "k": 5,
+   "arm": "inserter",
+   "feed": 5.25,
+   "frac": 0.7,
+   "feed_got": 5.25,
+   "ins_got": 0.5,
+   "judge_ins": 0.8571428571428568,
+   "out_got": 5.75
+  },
+  {
+   "k": 6,
+   "arm": "inserter",
+   "feed": 6.0,
+   "frac": 0.8,
+   "feed_got": 6.0,
+   "ins_got": 0.5,
+   "judge_ins": 0.8571428571428568,
+   "out_got": 6.5
+  },
+  {
+   "k": 7,
+   "arm": "inserter",
+   "feed": 6.75,
+   "frac": 0.9,
+   "feed_got": 6.75,
+   "ins_got": 0.5,
+   "judge_ins": 0.75,
+   "out_got": 7.25
+  },
+  {
+   "k": 8,
+   "arm": "long-handed-inserter",
+   "feed": 0.0,
+   "frac": 0,
+   "feed_got": null,
+   "ins_got": 1.25,
+   "judge_ins": 1.2,
+   "out_got": 1.25
+  },
+  {
+   "k": 9,
+   "arm": "long-handed-inserter",
+   "feed": 1.5,
+   "frac": 0.2,
+   "feed_got": 1.5,
+   "ins_got": 1.25,
+   "judge_ins": 1.2000000000000002,
+   "out_got": 2.75
+  },
+  {
+   "k": 10,
+   "arm": "long-handed-inserter",
+   "feed": 3.0,
+   "frac": 0.4,
+   "feed_got": 3.0,
+   "ins_got": 1.0,
+   "judge_ins": 1.2000000000000002,
+   "out_got": 4.0
+  },
+  {
+   "k": 11,
+   "arm": "long-handed-inserter",
+   "feed": 3.75,
+   "frac": 0.5,
+   "feed_got": 3.75,
+   "ins_got": 1.0,
+   "judge_ins": 1.2000000000000002,
+   "out_got": 4.75
+  },
+  {
+   "k": 12,
+   "arm": "long-handed-inserter",
+   "feed": 4.5,
+   "frac": 0.6,
+   "feed_got": 4.5,
+   "ins_got": 1.0,
+   "judge_ins": 1.2000000000000002,
+   "out_got": 5.5
+  },
+  {
+   "k": 13,
+   "arm": "long-handed-inserter",
+   "feed": 5.25,
+   "frac": 0.7,
+   "feed_got": 5.25,
+   "ins_got": 0.5,
+   "judge_ins": 1.2000000000000002,
+   "out_got": 5.75
+  },
+  {
+   "k": 14,
+   "arm": "long-handed-inserter",
+   "feed": 6.0,
+   "frac": 0.8,
+   "feed_got": 6.0,
+   "ins_got": 0.5,
+   "judge_ins": 1.2000000000000002,
+   "out_got": 6.5
+  },
+  {
+   "k": 15,
+   "arm": "long-handed-inserter",
+   "feed": 6.75,
+   "frac": 0.9,
+   "feed_got": 6.75,
+   "ins_got": 0.5,
+   "judge_ins": 0.75,
+   "out_got": 7.25
+  },
+  {
+   "k": 16,
+   "arm": "fast-inserter",
+   "feed": 0.0,
+   "frac": 0,
+   "feed_got": null,
+   "ins_got": 2.5,
+   "judge_ins": 2.5,
+   "out_got": 2.5
+  },
+  {
+   "k": 17,
+   "arm": "fast-inserter",
+   "feed": 1.5,
+   "frac": 0.2,
+   "feed_got": 1.5,
+   "ins_got": 2.5,
+   "judge_ins": 2.5,
+   "out_got": 4.0
+  },
+  {
+   "k": 18,
+   "arm": "fast-inserter",
+   "feed": 3.0,
+   "frac": 0.4,
+   "feed_got": 3.0,
+   "ins_got": 2.0,
+   "judge_ins": 2.5,
+   "out_got": 5.0
+  },
+  {
+   "k": 19,
+   "arm": "fast-inserter",
+   "feed": 3.75,
+   "frac": 0.5,
+   "feed_got": 3.75,
+   "ins_got": 1.5,
+   "judge_ins": 2.5,
+   "out_got": 5.25
+  },
+  {
+   "k": 20,
+   "arm": "fast-inserter",
+   "feed": 4.5,
+   "frac": 0.6,
+   "feed_got": 4.5,
+   "ins_got": 1.5,
+   "judge_ins": 2.5,
+   "out_got": 6.0
+  },
+  {
+   "k": 21,
+   "arm": "fast-inserter",
+   "feed": 5.25,
+   "frac": 0.7,
+   "feed_got": 5.25,
+   "ins_got": 1.0,
+   "judge_ins": 2.25,
+   "out_got": 6.25
+  },
+  {
+   "k": 22,
+   "arm": "fast-inserter",
+   "feed": 6.0,
+   "frac": 0.8,
+   "feed_got": 6.0,
+   "ins_got": 1.0,
+   "judge_ins": 1.5,
+   "out_got": 7.0
+  },
+  {
+   "k": 23,
+   "arm": "fast-inserter",
+   "feed": 6.75,
+   "frac": 0.9,
+   "feed_got": 6.75,
+   "ins_got": 0.5,
+   "judge_ins": 0.75,
+   "out_got": 7.25
+  },
+  {
+   "k": 24,
+   "arm": "bulk-inserter",
+   "feed": 0.0,
+   "frac": 0,
+   "feed_got": null,
+   "ins_got": 2.5,
+   "judge_ins": 2.5,
+   "out_got": 2.5
+  },
+  {
+   "k": 25,
+   "arm": "bulk-inserter",
+   "feed": 1.5,
+   "frac": 0.2,
+   "feed_got": 1.5,
+   "ins_got": 2.5,
+   "judge_ins": 2.5,
+   "out_got": 4.0
+  },
+  {
+   "k": 26,
+   "arm": "bulk-inserter",
+   "feed": 3.0,
+   "frac": 0.4,
+   "feed_got": 3.0,
+   "ins_got": 2.0,
+   "judge_ins": 2.5,
+   "out_got": 5.0
+  },
+  {
+   "k": 27,
+   "arm": "bulk-inserter",
+   "feed": 3.75,
+   "frac": 0.5,
+   "feed_got": 3.75,
+   "ins_got": 1.5,
+   "judge_ins": 2.5,
+   "out_got": 5.25
+  },
+  {
+   "k": 28,
+   "arm": "bulk-inserter",
+   "feed": 4.5,
+   "frac": 0.6,
+   "feed_got": 4.5,
+   "ins_got": 1.5,
+   "judge_ins": 2.5,
+   "out_got": 6.0
+  },
+  {
+   "k": 29,
+   "arm": "bulk-inserter",
+   "feed": 5.25,
+   "frac": 0.7,
+   "feed_got": 5.25,
+   "ins_got": 1.0,
+   "judge_ins": 2.25,
+   "out_got": 6.25
+  },
+  {
+   "k": 30,
+   "arm": "bulk-inserter",
+   "feed": 6.0,
+   "frac": 0.8,
+   "feed_got": 6.0,
+   "ins_got": 1.0,
+   "judge_ins": 1.5,
+   "out_got": 7.0
+  },
+  {
+   "k": 31,
+   "arm": "bulk-inserter",
+   "feed": 6.75,
+   "frac": 0.9,
+   "feed_got": 6.75,
+   "ins_got": 0.5,
+   "judge_ins": 0.75,
+   "out_got": 7.25
+  }
+ ]
+}

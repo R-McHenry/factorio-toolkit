@@ -2,11 +2,11 @@
 design (not built)"; N9, N10, N13, M34, F1, J1).
 
 A stone furnace smelting iron takes, by hand, from a sushi belt of iron ore, copper ore and
-coal: its connection takes iron ore and coal. The language and the asks already hold it (no
-buffer, its row owed joining only, the plates it makes asked at its nominal rate). The router
-and the judge do not yet: the hand is laid unfiltered, so the game's hand would put copper ore
-into the furnace (``Catalog.hand_takes``), and the judge calls that complete. Those two are
-marked.
+coal: its connection takes iron ore and coal. The language and the asks hold it (no buffer, its
+row owed joining only, the plates it makes asked at its nominal rate). The router lays the hand
+unfiltered: filtering a hand off a mixed belt is the player's, by circuit (the owner, 2026-12-13;
+as N8 lays no limit), and an unfiltered hand on a sushi net is no fault (J8, N10). A filter the
+player sets is honoured by the judge's trace.
 """
 import os
 import tempfile
@@ -16,7 +16,6 @@ from fk.asks import step as asks_step
 from fk.design import elaborate
 from fk.facts import arms
 from fk.facts.catalog import Catalog
-from tests._marks import xfail
 
 _CAT = []
 
@@ -117,22 +116,6 @@ class Language(unittest.TestCase):
         self.assertAlmostEqual(t.net("pl").total, 0.3125, places=3)
 
 
-class Router(unittest.TestCase):
-    @xfail("N14 the router lays the pick of a connection that takes some of the belt's items "
-           "unfiltered: a stone furnace's hand also takes copper ore (route._filter_chest_taps "
-           "filters only into a chest)")
-    def test_N14_the_hand_is_filtered_to_its_connections_items(self):
-        """N14: each of the furnace's hands off the mixed belt is filtered to items of its connection (iron ore, coal)."""
-        _t, r = routed()
-        hands = furnace_hands(r.layout)
-        mix = [k for k in hands if r.layout.entities[k].attr("net") == "mix"]
-        self.assertTrue(mix)
-        for k in mix:
-            flt = str(r.layout.entities[k].attr("filter") or "")
-            got = set(flt.split("|")) - {""}
-            self.assertTrue(got and got <= {"iron-ore", "coal"}, (k, flt))
-
-
 class Judge(unittest.TestCase):
     def layout_with(self, flt):
         _t, r = routed()
@@ -146,13 +129,6 @@ class Judge(unittest.TestCase):
         j = judged(self.layout_with("iron-ore|coal"))
         self.assertTrue(j.of("mix").connected, j.lines)
         self.assertTrue(j.verdict.complete, j.lines)
-
-    @xfail("J1 an item of a sushi net reaching a connection of the same net that does not take "
-           "it (copper ore into an iron furnace by an unfiltered hand) is not called a leak")
-    def test_J1_an_unfiltered_pick_that_takes_an_item_its_connection_does_not_is_a_leak(self):
-        """J1, N13, F1: copper ore into the iron furnace by an unfiltered hand is a leak."""
-        j = judged(self.layout_with(None))
-        self.assertFalse(j.verdict.complete, j.lines)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,26 @@
+{
+ "research": "none",
+ "belt": "transport-belt",
+ "cases": [
+  {
+   "k": 0,
+   "arm": "inserter",
+   "feed": 0.0,
+   "frac": 0.0,
+   "feed_got": null,
+   "ins_got": null,
+   "judge_ins": null,
+   "out_got": null
+  },
+  {
+   "k": 1,
+   "arm": "inserter",
+   "feed": 3.75,
+   "frac": 0.5,
+   "feed_got": null,
+   "ins_got": null,
+   "judge_ins": null,
+   "out_got": null
+  }
+ ]
+}

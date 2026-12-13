@@ -1,0 +1,13 @@
+Status 2026-12-13 (judge pass 16), force research all (the old corpus's force): ADMITTED at round 4.
+Corrected (a rewrite fixed, not a bend; no ask changed, no rate from a measurement): the plastic
+and green circuit cells now carry what the prototype's own routed layout had (the cells of
+chain-bluchain): ents/plas_cell.ent, the north plant's plastic out by a fast inserter onto x=9
+and the south plant's by two long-handed inserters onto x=10, the coal belt passing under the
+plastic belt by an underground (PlasCell takes `ug`); ents/green_cell.ent (was pair_cell.ent),
+fast feed inserters, not bulk. The old "short pl/p1/m1.take ... can carry 4.337/s" was these
+cells' fault, not the judge's and not the full-speed-ask case.
+Now: judge complete at round 4. Lua mode r_a 2.522, r_b 2.089/s (10 of 10 red circuit makers,
+4.606/s). Oracle r_a 2.522, r_b 2.083/s (shares 100%, 99.7%), steady after 20 windows. Judge faults
+at the ends (C5): gas_in 63.324 against 59.005/s, coal_in 3.166 against 2.967/s: drivers the design
+draws less of than asked, the full-speed-ask case (the plastic makers are asked at full speed and
+run part time). The prototype: complete at round 2, oracle r_a 2.522, r_b 2.083/s.

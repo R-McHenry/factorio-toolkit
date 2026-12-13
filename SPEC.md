@@ -195,7 +195,8 @@ Rails are not covered.
   items with commas on its connections (`in gear, plate`). Items split by `|` are one lane each
   and are not sushi.
 - **N8.** A sushi net carries `limited "TEXT"`. The text says what limits what goes onto the
-  net; it is shown wherever the net is reported. The toolkit lays no limit and checks none. A
+  net; it is shown wherever the net is reported. The toolkit lays no limit and checks none. The
+  router lays unfiltered hands from a sushi net; filtering them is the player's, by circuit. A
   sushi net without the word is a finding that names the net and says its belt will fill.
 - **N9.** Every end of a sushi net's belt is a port of a buffer (M32) that takes every item of
   the net. An end that is not is a finding naming the items with nowhere to go.
@@ -496,9 +497,8 @@ Rails are not covered.
 | inserter drop onto a belt along its line | the right lane, whichever way the inserter faces |
 | inserter drop onto a turn, a splitter half or an underground end | as onto a belt. An underground exit takes drops from every side |
 | inserter pick-up | both lanes. An inserter taking from a belt with two nets merges them, unless it is filtered or its target takes only one net's items |
-| inserter drop onto a lane that already carries items | the inserter waits for a gap: it delivers (r^-4 + f^-4)^(-1/4), r its rate onto an empty lane and f the lane's room left past its drop. Measured with inserter-made traffic; a lane filled in packed runs leaves less |
-| inserter drop behind hands of its own kind working near their full rate | it takes the lane's room left, without the wait |
-| inserter pick-up from a lane that carries items on to another consumer, in a net its route cannot carry whole | it takes only what passes while its hand is ready; the belt's last consumer takes what reaches it |
+| inserter drop onto a lane that already carries items | the items coming along the lane go first: it delivers at most the lesser of its rate and the lane's room left past its drop |
+| inserter pick-up from a belt its route cannot fill | first come first served along the belt: each consumer, in the order items reach it, gets what still reaches it after those before it |
 | drill drop | the near lane |
 | pipes | no lanes |
 

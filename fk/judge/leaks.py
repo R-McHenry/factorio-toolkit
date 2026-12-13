@@ -150,11 +150,21 @@ def lane_faults(lg, flat) -> dict:
     side = {"L": "left", "R": "right"}
     for fn in nets:
         brings = {i for c in fn.connections if c.role == DRIVER for i in c.items}
+        # F1, H1: an item is owed at a port's lane only where a driver of it stands upstream of
+        # the port: a pair port's two lanes may be two nets flowing the same way, one lane taken
+        # in by a machine and the other filled by it (red circuits in, units out), and at the
+        # head of the cells the second lane holds nothing yet
+        upstream = {}
+        for i in brings:
+            start = [nid for c in fn.connections if c.role == DRIVER and i in c.items
+                     for nid in lanesmod.nodes_of(lg, c)]
+            upstream[i] = lanesmod.reach(lg, start)
         for port, _way, inner, outer in fn.lane_ports:
             for cell in (outer, inner):
                 e = layout.at(cat, cell)
                 if e is None or (e.key, "L") not in lg.nodes:
                     continue
+                here = {(e.key, "L"), (e.key, "R")}
                 for ln in ("L", "R"):
                     got = have.get((e.key, ln), frozenset())
                     want = fn.lanes[ln]
@@ -163,7 +173,8 @@ def lane_faults(lg, flat) -> dict:
                         out.setdefault(fn.net, []).append(
                             f"{item} reaches the {side[ln]} lane of {e.key} at {port}, which says "
                             f"the {side[ln]} lane holds {', '.join(sorted(mine))}")
-                    for item in sorted((mine & brings) - got):
+                    for item in sorted(i for i in (mine & brings) - got
+                                       if upstream[i] & here):
                         out.setdefault(fn.net, []).append(
                             f"{item} never reaches the {side[ln]} lane of {e.key} at {port}, "
                             f"which says the {side[ln]} lane holds it")

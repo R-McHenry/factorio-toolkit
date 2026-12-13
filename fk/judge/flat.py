@@ -17,12 +17,14 @@ A connection stands on:
 """
 from __future__ import annotations
 
+import dataclasses
 from dataclasses import dataclass
 
 from ..design.model import CELL, CONSUMER, DRIVER, EDGE
 from ..geom import cells as _cells
 
-__all__ = ["FlatConn", "FlatNet", "Flat", "flatten", "across", "lane_of", "lane_plan"]
+__all__ = ["FlatConn", "FlatNet", "Flat", "flatten", "across", "lane_of", "lane_plan",
+           "meeting_ports"]
 
 
 @dataclass(frozen=True)
@@ -101,6 +103,23 @@ def _flat_items(items):
         else:
             out.append(i)
     return tuple(dict.fromkeys(str(i) for i in out))
+
+
+def meeting_ports(design, members) -> set:
+    """The ports where two nets of ``members`` meet (J7): a place on a belt, not an end. A port
+    named by more than one of them is where they meet when it is a driver in one and a consumer
+    in another, or seen from inside its module by one and from outside by another. Named by
+    several in one role from one side (a design's port `in iron-ore | copper-ore` driving net
+    `fe` and net `cu`), it is one end of them all. Before, every port named twice was taken as a
+    meeting point, and such a group had no driver at all (router pass 18)."""
+    # TEST: N1 J7 tests/test_judge_pass18_shared_end.py
+    rows: dict = {}
+    for m in members:
+        for c in m.connections:
+            port = design.ports.get(c.port)
+            inner = bool(port is not None and port.instance == m.scope)
+            rows.setdefault(c.port, []).append((c.role, inner))
+    return {p for p, rs in rows.items() if len(rs) > 1 and len(set(rs)) > 1}
 
 
 def lane_plan(design, parts):
@@ -189,14 +208,12 @@ def flatten(design, layout, table, unit: str | None = None, edges=None) -> Flat:
     nets = []
     for name in sorted(groups):
         members = groups[name]
-        uses: dict = {}
-        for m in members:
-            for c in m.connections:
-                uses[c.port] = uses.get(c.port, 0) + 1
+        meets = meeting_ports(design, members)
         conns = []
+        shared = {}                               # a port two parts share as one end: its conn
         for m in members:
             for c in m.connections:
-                if uses[c.port] > 1:
+                if c.port in meets:
                     continue                      # a port two parts meet at: a place on a belt
                 port = design.ports.get(c.port)
                 row = table.of(m.path, c.port) if table is not None else None
@@ -227,6 +244,17 @@ def flatten(design, layout, table, unit: str | None = None, edges=None) -> Flat:
                     fluid=bool(m.fluid or (port.fluid if port else False)),
                     inner=bool(port is not None and port.instance == m.scope),
                     part=m.path, source=row.source if row is not None else "")
+                k = shared.get(c.port)
+                if k is not None:
+                    # N1, J7: one end of two parts (a design's port `in a | b` driving two nets):
+                    # one connection, its items and figures summed
+                    was = conns[k]
+                    conns[k] = dataclasses.replace(
+                        was, items=tuple(dict.fromkeys(was.items + conn.items)),
+                        figure=was.figure + conn.figure,
+                        intermittent=was.intermittent and conn.intermittent)
+                    continue
+                shared[c.port] = len(conns)
                 conns.append(conn)
         total = _total(table, members, conns)
         asks = [table.net(m.path) for m in members] if table is not None else []

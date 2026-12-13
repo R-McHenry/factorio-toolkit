@@ -1,0 +1,28 @@
+steel-chest 6,2
+inserter 6,3 N
+transport-belt 0,4 E
+transport-belt 1,4 E
+transport-belt 2,4 E
+transport-belt 3,4 E
+transport-belt 4,4 E
+transport-belt 5,4 E
+transport-belt 6,4 E
+transport-belt 7,4 E
+transport-belt 8,4 E
+transport-belt 9,4 E
+transport-belt 10,4 E
+transport-belt 11,4 E
+steel-chest 6,8
+inserter 6,9 N
+transport-belt 0,10 E
+transport-belt 1,10 E
+transport-belt 2,10 E
+transport-belt 3,10 E
+transport-belt 4,10 E
+transport-belt 5,10 E
+transport-belt 6,10 E
+transport-belt 7,10 E
+transport-belt 8,10 E
+transport-belt 9,10 E
+transport-belt 10,10 E
+transport-belt 11,10 E

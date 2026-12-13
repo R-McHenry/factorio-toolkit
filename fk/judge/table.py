@@ -60,6 +60,7 @@ class JudgeNet:
     where: str = ""                 # the cell or piece where it binds
     sushi: bool = False             # N10: owes joining only; its rates are not judged
     limit: str | None = None        # N8: its `limited` text
+    shared: tuple = ()              # (text, ...): who shares a together short no connection shows
 
 
 @dataclass(frozen=True)
