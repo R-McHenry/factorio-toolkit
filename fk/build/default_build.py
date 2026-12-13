@@ -11,6 +11,11 @@ from fk.api import *  # noqa: F401,F403 - the steps
 
 
 def build(source, out=None):
+    # the force (F2): `fk build --research none|all|NAME,...` states it; this build assumes none
+    if force_stated() is None:
+        raise NoForce("the default build needs the force's research: run "
+                      "`fk build SOURCE.fk --research none|all|NAME,NAME`",
+                      advice="fk build " + os.path.basename(source) + " --research none")
     # --out of `fk build` when there is one, else `out` beside the source
     out = out or out_dir(os.path.join(os.path.dirname(os.path.abspath(source)), "out"))
     name = os.path.splitext(os.path.basename(source))[0]

@@ -85,9 +85,12 @@ def _shares(design, table, measurement, fig) -> tuple:
     return tuple(out)
 
 
-def _one(e, oracle, factorio):
-    """One entry: (DesignResult, findings, game version)."""
+def _one(e, oracle, factorio, research=None):
+    """One entry: (DesignResult, findings, game version). The entry's force (its ``research``
+    line, or ``research`` for every entry) is stated before anything reads a hand (F2)."""
     from .. import api
+    research = research or e.research
+    api.force(research=research)
     from ..build.context import run_script
     from ..layout import text as ltext
     from ..oracle.oracle import adopt
@@ -98,7 +101,7 @@ def _one(e, oracle, factorio):
     rnd = None
     if e.script:
         with tempfile.TemporaryDirectory() as out:
-            built = run_script(e.script, out, echo=lambda _l: None)
+            built = run_script(e.script, out, echo=lambda _l: None, research=research)
             layout = adopt(design, ltext.load(built.written[-1])) if built.written else None
         complete = bool(built.verdict and built.verdict.complete)
         rnd = e.round if complete else None
@@ -134,7 +137,8 @@ def _one(e, oracle, factorio):
     return DesignResult(e.name, complete, rnd, shares, gaps), findings, version
 
 
-def run(names=None, *, oracle: bool = True, root=None, factorio=None) -> CorpusResult:
+def run(names=None, *, oracle: bool = True, root=None, factorio=None,
+        research=None) -> CorpusResult:
     """Run the corpus, or the named entries. ``oracle=False`` gives the first result only."""
     # TEST: C1 both results are given for every design
     # TEST: C3 a result names the game version it was measured on
@@ -150,7 +154,7 @@ def run(names=None, *, oracle: bool = True, root=None, factorio=None) -> CorpusR
         every = tuple(have[n] for n in names)
     designs, findings, lines, version = [], [], [], ""
     for e in every:
-        d, fs, v = _one(e, oracle, factorio)
+        d, fs, v = _one(e, oracle, factorio, research)
         designs.append(d)
         findings.extend(fs)
         version = version or v

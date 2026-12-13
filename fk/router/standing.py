@@ -81,6 +81,7 @@ class Group:
     total: float = 0.0
     supply: float | None = None
     need: float | None = None
+    sushi: bool = False             # N7: one mixed belt, its rates not worked out (N10)
 
 
 # -- units and groups -----------------------------------------------------------------------------
@@ -174,7 +175,7 @@ def groups(design, layout, table, units=()) -> tuple:
             hold=any(m.hold for m in ms), fluid=any(m.fluid for m in ms),
             limited=any(m.limited for m in ms),
             scope=min((m.scope for m in ms), key=lambda s: (s.count("/"), s)),
-            total=total, supply=sup, need=nee))
+            total=total, supply=sup, need=nee, sushi=any(m.sushi for m in ms)))
     return tuple(out)
 
 

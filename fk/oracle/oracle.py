@@ -297,19 +297,33 @@ def _add(c, s, k=1):
 
 
 # -- the oracle ------------------------------------------------------------------------------------
+def stated_research(research=None):
+    """``research`` as given, or with None the research of the force the build stated (F2, C5):
+    the oracle never assumes one, so with none stated this stops with ``fk.force.NoForce``."""
+    if research is not None:
+        return research
+    from .. import force as _force
+    f = _force.stated()
+    if f is None:
+        _force.hands()                                  # raises NoForce, listing the options
+    return f.research
+
+
 class Oracle:
     """A private game for one test. A context manager: the game is started on entry and destroyed
     on exit (O1).
 
     ``factorio``: the game's executable (default: env ``FK_FACTORIO``). ``port``: the RCON port
     (default: a free one). ``research``: ``none`` (every recipe enabled, hands 1), ``all``, or
-    technology names (a list or ``a,b``), each researched with its prerequisites;
+    technology names (a list or ``a,b``), each researched with its prerequisites; None (the
+    default): the force the build stated (``fk.force.force``), and an error when it stated none;
     ``hands=(hand, bulk_hand)`` and ``belt_stack=N`` set the force's inserter hand, bulk hand and
     belt stack directly, after any research. ``mods``: the built-in mods on besides base (None:
     every one the install has). ``chunk``: ticks between the oracle's services."""
 
-    def __init__(self, *, factorio=None, port=None, name="oracle", research="none", mods=None,
+    def __init__(self, *, factorio=None, port=None, name="oracle", research=None, mods=None,
                  chunk=CHUNK, boot_s=90, hands=None, belt_stack=None, catalog=None):
+        research = stated_research(research)            # F2: the build's force, never assumed
         if isinstance(research, str) and research not in ("none", "all"):
             research = tuple(t for t in research.split(",") if t)
         if not isinstance(research, str):
@@ -1253,17 +1267,19 @@ def _windows(o, design, table, ticks, settle, max_windows):
 
 def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
             factorio=None, settle: float | None = 0.02, max_windows: int = 20,
-            terrain=None, research="none") -> Measurement:
+            terrain=None, research=None) -> Measurement:
     """The standard test of a routed layout (O2): place it, supply every driver, sink every
     consumer, run, measure; then each intermittent connection alone, at its rate, the net's other
     consumers not drawing. ``warmup`` ticks run first; counting starts only once windows agree
     (``_windows``), so the warmup need not be set by hand. ``terrain`` is the ground (``place``);
-    ``research`` the force's (``Oracle``). The first line names the force."""
+    ``research`` the force's (``Oracle``; None: the force the build stated, F2). The first line
+    names the force."""
     # TEST: O1 nothing of the oracle exists after the call
     # TEST: O2 drivers at their written rates or free; sinks capped at the ask; intermittent alone
     # TEST: O3 Oracle has no call that takes Lua text
     # TEST: O4 two runs of the same layout, test and ticks give equal measurements
     # TEST: O5 the rows are JudgeRows: asked against got for each connection
+    research = stated_research(research)                # F2: the build's force
     with Oracle(factorio=factorio, research=research) as o:
         p = o.place(layout, design=design, table=table, terrain=terrain)
         force = o.force_line()

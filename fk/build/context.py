@@ -9,6 +9,7 @@ calls is wrapped by :func:`step`; with a run current the wrapper:
   they were (B17, B20, U1-U3);
 - says a **progress** line and writes a report for every step, with the step's time (U6), and
   takes a **stop** request before a step and between nets (B6);
+- keeps the **force** the script stated (``fk.force.force``, F2): every step's key holds it;
 - gathers every **finding** of every step, the script's own among them (B10), and each patch
   that misses, by name (B15);
 - ends the build with the **verdict** line; when the script did not call the judge it judges the
@@ -66,6 +67,7 @@ class Run:
         self.seen: dict = {}            # the latest design, ask table, layout and routes a step
                                         # returned: what the closing judge reads (J5), no more
         self.stop_file = os.path.join(out, "stop")
+        self.force = None               # the force the script stated (fk.force.force, F2)
 
     # -- progress and stop (B6) ---------------------------------------------------------------
 
@@ -108,7 +110,12 @@ class Run:
             design, table, layout = (self.seen.get(k) for k in ("design", "table", "layout"))
             if design is not None and table is not None and layout is not None:
                 from ..judge.calls import judge
-                judged = judge(design, layout, table, routed=self.seen.get("routed"))
+                from .. import force as _force
+                tok = _force._bare.set(self.force)      # it runs bare, under the stated force
+                try:
+                    judged = judge(design, layout, table, routed=self.seen.get("routed"))
+                finally:
+                    _force._bare.reset(tok)
                 self.findings.extend(judged.findings)
                 self.report("judge", list(judged.lines))
                 self.verdict = judged.verdict
@@ -184,7 +191,8 @@ def step(name: str, *, save: bool = True, judged: bool = False):
             nodes = nodes_of(args, kwargs) if save else {}
             if save:
                 try:
-                    k = content.key(name, content.code_key(), args, kwargs)
+                    # the stated force is an input of every step that reads a hand (F2, U2)
+                    k = content.key(name, content.code_key(), run.force, args, kwargs)
                     got = run.store.get("step", k, nodes)
                 except TypeError:
                     k = None                                    # not step data: run, do not save
@@ -222,10 +230,12 @@ class BuildResult:
 
 
 def run_script(script: str, out: str | None = None, *, fresh: bool = False, argv=(),
-               echo=print) -> BuildResult:
+               echo=print, research=None) -> BuildResult:
     """``fk build SCRIPT``: run a build script under a run context (B6, B20).
 
-    With no script path that exists, the default build runs (B5).
+    With no script path that exists, the default build runs (B5). ``research`` (``fk build
+    --research``) states the build's force before the script runs (F2); a script may state its
+    own with ``force(...)``.
     """
     # TEST: B6 progress from every step; a stop request is honoured between steps and nets
     # TEST: B20 the four duties; B21 the script's values equal a bare run's
@@ -240,6 +250,9 @@ def run_script(script: str, out: str | None = None, *, fresh: bool = False, argv
     else:
         base = os.path.dirname(os.path.abspath(script))
     run = Run(out or os.path.join(base, "out"), fresh=fresh, echo=echo)
+    if research is not None:
+        from ..force import force_of
+        run.force = force_of(research)
     if os.path.exists(run.stop_file):
         os.remove(run.stop_file)                 # a stop request is for the build it was sent to
     token = _current.set(run)

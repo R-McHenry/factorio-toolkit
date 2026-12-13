@@ -274,13 +274,17 @@ NETS
         d = build(self.SRC.replace("NETS", "net a: s[1].side -> k.fill\n"))
         warned = {f.where for f in found(d, "unmated")}
         self.assertTrue(all(f.warning for f in found(d, "unmated")))
-        self.assertIn("s/0.side", warned)
-        self.assertIn("s/2.side", warned)
-        self.assertNotIn("s/1.side", warned)
-        self.assertNotIn("s/1.i", warned)                # mated
-        self.assertNotIn("s/1.o", warned)
-        self.assertIn("s/0.i", warned)                   # the free ends of the line
-        self.assertIn("s/2.o", warned)
+        # one finding for each Stack and port name, with its cells' count and range
+        self.assertEqual(warned, {"s[0,2].side", "s[0].i", "s[2].o"})
+        side = next(f for f in found(d, "unmated") if f.where == "s[0,2].side")
+        self.assertIn("2 of the 3 cells (0,2)", side.msg)
+
+    def test_M22_open_ports_of_many_cells_are_one_finding(self):
+        """M22: a Stack of many cells whose port no net names is one finding, not one a cell."""
+        d = build(self.SRC.replace("n=3", "n=12").replace("NETS", ""))
+        side = [f for f in found(d, "unmated") if f.where.endswith(".side")]
+        self.assertEqual([f.where for f in side], ["s[0..11].side"])
+        self.assertIn("12 of the 12 cells", side[0].msg)
 
     def test_M22_index_names_cells(self):
         """M22: an index is k, -1 for the last, or * for every cell; anything past the ends raises."""

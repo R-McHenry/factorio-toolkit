@@ -121,7 +121,7 @@ def _running(st) -> bool:
     return time.time() - float(st.get("began") or 0) < START_GRACE
 
 
-def start(script: str, out: str, *, fresh: bool = False, argv=()) -> dict:
+def start(script: str, out: str, *, fresh: bool = False, argv=(), research=None) -> dict:
     """Start a build in the background. Returns {"pid": ..., "out": ...}.
 
     Raises ``Misuse`` when a build already runs with this ``out``.
@@ -156,6 +156,8 @@ def start(script: str, out: str, *, fresh: bool = False, argv=()) -> dict:
     cmd += ["--out", out, "--child"]
     if fresh:
         cmd.append("--fresh")
+    if research is not None:
+        cmd += ["--research", str(research)]           # F2: the force the build states
     cmd += list(argv)
     with open(_path(out, LOG), "a", encoding="utf-8", newline="\n") as log:
         log.write(f"\n== fk build {label} ({time.strftime('%H:%M:%S')})\n")

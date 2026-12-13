@@ -162,7 +162,7 @@ def text_of(node, indent: str = "") -> str:
         if n.hold:
             words.append("hold")
         if n.limited:
-            words.append("limited")
+            words.append("limited" + (' "' + n.limit + '"' if n.limit is not None else ""))
         head = _tail(f"net {n.name}", *words) + ":"
         return _tail(head, ", ".join(_conn(c) for c in n.drivers), "->",
                      ", ".join(_conn(c) for c in n.consumers), _data(n.data))
@@ -182,7 +182,7 @@ def text_of(node, indent: str = "") -> str:
     if isinstance(n, S.Unroute):
         return f"unroute {n.net}"
     if isinstance(n, S.Module):
-        head = f"module {n.name}"
+        head = f"module {n.name}" + (" buffer" if n.buffer else "")
         if n.params:
             head += "<" + ", ".join(_param(p) for p in n.params) + ">"
         if n.area is not None:

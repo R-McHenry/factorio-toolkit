@@ -52,6 +52,25 @@ def _num(v):
     return v
 
 
+def _ranges(ks) -> str:
+    """Cell numbers as runs: [0, 1, 2, 5] -> ``0..2,5`` (M22)."""
+    out, start = [], None
+    for i, k in enumerate(ks):
+        if start is None:
+            start = k
+        if i + 1 == len(ks) or ks[i + 1] != k + 1:
+            out.append(str(start) if start == k else f"{start}..{k}")
+            start = None
+    return ",".join(out)
+
+
+class _Plan:
+    """What ``fk.judge.flat.lane_plan`` reads of a design, during elaboration."""
+
+    def __init__(self, nets, ports):
+        self.nets, self.ports = nets, ports
+
+
 class _Elab:
     """One elaboration: what the passes gather."""
 
@@ -263,7 +282,7 @@ class _Elab:
             cpath, M.MODULE, mod.name, tuple(sorted((k, v) for k, v in env.items()
                                                     if not isinstance(v, X.Unset))),
             parent or None, at, area, line, mfile,
-            data=Frozen(self.data.get(cpath, {})))
+            data=Frozen(self.data.get(cpath, {})), buffer=bool(mod.buffer))          # M32
         self.module(mod, mfile, cpath, child, env)
         if not any(p.kind == M.POWER and p.instance == cpath for p in self.ports.values()):
             pp = f"{cpath}.power"                              # M19: one, written or not
@@ -447,7 +466,10 @@ class _Elab:
                 rates = nominal.machine_rates(layout, self.entities[key], self.cat)
                 sign = -1 if port.way == "in" else 1
                 if not items:
-                    items = (tuple(sorted(i for i, r in rates.items() if r * sign > 0)),)
+                    items = (tuple(sorted(i for i, r in rates.items() if r * sign > 0))
+                             # a burner on mixed fuel takes its fuels as written (N12, N13)
+                             + (nominal.fuel_items(self.entities[key], self.cat)
+                                if port.way == "in" else ()),)
                 if rate is None:
                     flat = list(dict.fromkeys(i for lane in items for i in lane))
                     rate = sum(abs(rates.get(i, 0.0)) for i in flat) if flat else None
@@ -538,7 +560,8 @@ class _Elab:
         fluid = bool(conns) and all(self.ports[c.port].fluid for c in conns)
         self.nets[np] = M.Net(np, path, tuple(conns), st.reach, st.hold, st.limited, fluid, np,
                               line=st.line,
-                              data=Frozen(self.value(st.data, env) if st.data else {}))
+                              data=Frozen(self.value(st.data, env) if st.data else {}),
+                              limit=st.limit)
 
     def join(self):
         """Nets that meet at a port are one net for the judge (J7): ``Net.joined``."""
@@ -561,6 +584,9 @@ class _Elab:
             port = self.ports.get(pp)
             if port is not None and port.kind == M.CELL:
                 continue
+            # a buffer's port cuts the flow (M32, M34, N11): the nets on its two sides stay two
+            if port is not None and self.is_buffer(port.instance):
+                continue
             for other in nets[1:]:
                 a, b = top(nets[0]), top(other)
                 if a != b:                                      # the outermost net names the whole
@@ -568,6 +594,10 @@ class _Elab:
                     parent[drop] = keep
         for n in list(self.nets):
             self.nets[n] = dataclasses.replace(self.nets[n], joined=top(n))
+
+    def is_buffer(self, path) -> bool:
+        inst = self.instances.get(path) if path else None
+        return bool(inst is not None and inst.buffer)
 
     def directions(self):
         """G15: a port's own word against the role it is written in. Seen from inside its
@@ -591,23 +621,143 @@ class _Elab:
         groups = {}
         for np, net in self.nets.items():
             groups.setdefault(net.joined, []).append(np)
+        from ..facts import sets as setmod
+        cat = self.cat
+
+        def plain(items):
+            return [i for i in items if not setmod.is_set(i)]
         for members in groups.values():
             conns = [c for np in members for c in self.nets[np].connections]
-            known = {i for c in conns if c.role == M.DRIVER for i in c.items}
+            # what travels: the drivers' items, a driver's set name standing for the items the
+            # other connections name that it covers (N12, N13)
+            known = {i for c in conns if c.role == M.DRIVER for i in plain(c.items)}
+            dsets = [i for c in conns if c.role == M.DRIVER for i in c.items if setmod.is_set(i)]
+            if dsets:
+                known |= {i for c in conns if c.role != M.DRIVER for i in plain(c.items)
+                          if setmod.covers_any(dsets, i, cat)}
             if not known:
-                known = {i for c in conns for i in c.items}
+                known = {i for c in conns for i in plain(c.items)}
             if not known:
                 continue
             for np in members:
                 net, new = self.nets[np], []
                 for c in net.connections:
                     if c.port in self.blank:
-                        keep = tuple(i for i in c.items if i in known) if c.items else ()
+                        if c.items and any(setmod.is_set(i) for i in c.items):
+                            keep = tuple(i for i in plain(c.items) if i in known) + tuple(
+                                i for i in sorted(known) if i not in c.items
+                                and setmod.covers_any([x for x in c.items if setmod.is_set(x)],
+                                                      i, cat))
+                        else:
+                            keep = tuple(i for i in c.items if i in known) if c.items else ()
                         c = dataclasses.replace(c, items=keep or tuple(sorted(known)))
+                    elif any(setmod.is_set(i) for i in c.items):
+                        # a set name written on a port: the items of the net it covers (N13)
+                        sets_ = [i for i in c.items if setmod.is_set(i)]
+                        mine = plain(c.items)
+                        c = dataclasses.replace(c, items=tuple(mine) + tuple(
+                            i for i in sorted(known) if i not in mine
+                            and setmod.covers_any(sets_, i, cat)))
                     new.append(c)
                 fluid = all(self.cat.is_fluid(i.split("@")[0]) for c in new for i in c.items) \
                     and any(c.items for c in new)
                 self.nets[np] = dataclasses.replace(net, connections=tuple(new), fluid=fluid)
+
+    def sushi(self):
+        """Sushi nets (N7-N9, N13). A joined net is sushi when a lane of it carries more than one
+        item: where its ports state two lanes (``a | b``), a lane of that plan with two items or
+        more; where they state none, more than one item on the net (one lane of a belt carries
+        them mixed; the router lays such a net as one mixed belt). Then:
+
+        - N8: a sushi net carries ``limited "TEXT"``: without the word it is a finding that its
+          belt will fill; with the word and no text it is an error (NOT confirmed by the owner:
+          NOTES.md), the word stays optional, and its text too, on a net that is not sushi;
+        - N9: every end of its belt is a port of a buffer (M32) that takes every item of the
+          net. A consumer on an edge port is an end of the belt (the belt runs into the port);
+          one on a cell port is a hand taking from the belt on its way, and need not be a buffer
+          (NOT confirmed by the owner: NOTES.md). A net with no buffer end that takes every item
+          is a finding naming the items with nowhere to go.
+        """
+        import dataclasses
+        from ..facts import sets as setmod
+        from ..judge import flat as flatmod
+        groups = {}
+        for np, net in self.nets.items():
+            groups.setdefault(net.joined, []).append(np)
+        for name, members in sorted(groups.items()):
+            nets = [self.nets[np] for np in members]
+            if any(n.fluid for n in nets):
+                continue
+            uses = {}
+            for n in nets:
+                for c in n.connections:
+                    uses[c.port] = uses.get(c.port, 0) + 1
+            items = sorted({i for n in nets for c in n.connections for i in c.items
+                            if not setmod.is_set(i)
+                            and not self.cat.is_fluid(i.split("@")[0])})
+            plan = None
+            try:
+                plan = flatmod.lane_plan(_Plan(self.nets, self.ports), members)[0]
+            except Exception:
+                plan = None
+            if plan:
+                sushi = any(len(plan[ln] & set(items)) > 1 for ln in ("L", "R"))
+            else:
+                sushi = len(items) > 1
+            if not sushi:
+                continue
+            for np in members:
+                self.nets[np] = dataclasses.replace(self.nets[np], sushi=True)
+            head = min(nets, key=lambda n: (n.path.count("/"), n.path))
+            line = head.line
+            limited = [n for n in nets if n.limited]
+            if not limited:                                                     # N8
+                self.find("unlimited", name, f"sushi net of {', '.join(items)} without "
+                          "`limited`: nothing says what limits what goes onto it, so its belt "
+                          "will fill", line, advice=f'net {head.path.rsplit("/", 1)[-1]} limited '
+                          '"what limits it": ...')
+            elif all(n.limit is None for n in limited):
+                self.find("limited-text", name, "a sushi net's `limited` says what limits "
+                          "what goes onto it", line,
+                          advice=f'net {head.path.rsplit("/", 1)[-1]} limited "TEXT": ...')
+            ends, good, taken = [], [], set()                                   # N9
+            for n in nets:
+                for c in n.connections:
+                    if c.role != M.CONSUMER or uses[c.port] > 1:
+                        continue
+                    port = self.ports[c.port]
+                    buf = self.is_buffer(port.instance) and n.scope != port.instance
+                    written = [i for lane in port.items for i in lane]
+                    short = setmod.takes_all(written, items, self.cat) if written else ()
+                    if buf:
+                        taken |= set(items) - set(short)
+                    if buf and not short:
+                        good.append(c.port)
+                    elif port.kind == M.EDGE:
+                        ends.append((c.port, short if buf else tuple(items), buf, n.line))
+            for pp, nowhere, buf, ln in ends:
+                what = "a buffer that does not take" if buf else "no port of a buffer:"
+                self.find("sushi-end", pp, f"an end of sushi net {name}'s belt is {what} "
+                          f"{', '.join(nowhere)} {'have' if len(nowhere) > 1 else 'has'} "
+                          "nowhere to go", ln,
+                          advice="end the belt at a buffer's port that takes every item: "
+                          "`port fill: in all @w` in a `module NAME buffer`")
+            if not good:
+                nowhere = [i for i in items if i not in taken] or items
+                self.find("sushi-end", name, f"no end of sushi net {name}'s belt is a port of a "
+                          f"buffer taking every item: {', '.join(nowhere)} "
+                          f"{'have' if len(nowhere) > 1 else 'has'} nowhere to go", line,
+                          advice="end the belt at a buffer's port that takes every item: "
+                          "`port fill: in all @w` in a `module NAME buffer`")
+
+    def buffers(self):
+        """M33: a buffer has a wire port that reads what it holds; one without is an error."""
+        for path, inst in sorted(self.instances.items()):
+            if inst.buffer and not any(p.kind == M.WIRE and p.instance == path
+                                       for p in self.ports.values()):
+                self.find("buffer-wire", path, f"buffer {inst.of} has no wire port: a buffer "
+                          "has one that reads what it holds (M33)", inst.line, inst.file,
+                          advice="port read: wire ENTITY.CONNECTOR   (on the chest that holds)")
 
     def unmated(self):
         """M22: a Stack cell's port that neither mates nor is named by a net is a warning."""
@@ -617,12 +767,21 @@ class _Elab:
             return any(c.port == pp for net in self.nets.values()
                        if not (net.scope == cell or net.scope.startswith(cell + "/"))
                        for c in net.connections)
-        for sp in self.stacks:
+        # one finding for each Stack and port name, with the count of its cells and their range
+        for sp in sorted(self.stacks):
+            open_ = {}
             for pp, port in self.ports.items():
                 if port.instance.startswith(sp + "/") and port.instance.count("/") == sp.count("/") + 1 \
                         and port.kind in (M.EDGE, M.CELL) and not used(pp, port.instance):
-                    self.find("unmated", pp, "the port neither mates nor is named by a net",
-                              port.line, warning=True)
+                    open_.setdefault(port.name, []).append((int(port.instance.rsplit("/", 1)[1]),
+                                                            port.line))
+            for name, cells in sorted(open_.items()):
+                ks = sorted(k for k, _ in cells)
+                text = _ranges(ks)
+                n = self.stacks[sp]
+                self.find("unmated", f"{sp}[{text}].{name}",
+                          f"port {name} of {len(ks)} of the {n} cells ({text}) neither mates nor "
+                          "is named by a net", cells[0][1], warning=True)
 
 
 def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
@@ -645,6 +804,12 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
     # TEST: M28 a set's value may be a parameter or an expression
     # TEST: M30 data reaches the script with the thing's path and changes no other field
     # TEST: G26 elaborating at turns 0-3 gives designs that are exact rotations
+    # TEST: N7 a net whose port lists `gear, plate` on one lane is sushi; `gear | plate` is not
+    # TEST: N8 a sushi net without `limited` is a finding naming the net that says its belt fills
+    # TEST: N9 a sushi belt ending at a plain chest names the items with nowhere to go; one
+    #       ending at a buffer port `in all` is clean
+    # TEST: M32 nets on the two sides of a buffer's port are not joined
+    # TEST: M33 a buffer without a wire port is an error finding
     from ..facts.catalog import Catalog
     from ..layout.record import Layout, InstRec
     from ..circuits import signals as sigmod, wires as wiremod, settings as setmod
@@ -681,6 +846,8 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
     el.directions()
     el.join()
     el.narrow()
+    el.sushi()
+    el.buffers()
     el.unmated()
 
     # power (M19, M26)

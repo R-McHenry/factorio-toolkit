@@ -1,0 +1,22 @@
+# buffer.fk: a buffer (M32, M33, M34): a module at whose ports the flow is cut.
+#
+# Every end of a sushi net's belt is a port of a buffer that takes every item of the net (N9).
+# A buffer has a wire port that reads what it holds (M33): the limit a sushi net's `limited`
+# names reads it, whatever lays that limit (the toolkit lays none and checks none, N8, J8).
+#
+#   import Buffer from "buffer.fk"
+#   end = Buffer @(12, 0)
+#   net mix limited "inserters onto the belt read end.read": a.take, b.take -> s1.feed, end.fill
+#   net back limited "...": end.take -> ...       # a loop: the buffer's out port drives the net (N11)
+#
+# Outside the buffer, what goes in at `fill` is a sink and what comes out at `take` a supply; no
+# ask passes through it (M34). The chest is one cell; `fill` drops into it and `take` takes out
+# of it, both every item (`all`, every quality). Write `intermittent` on the connections to it
+# where the player means it to fill and empty. `read` is the chest's circuit connector, which
+# reads the chest's contents.
+module Buffer<entity = iron-chest> buffer box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+  port fill: in all @cells (0, 0)
+  port take: out all @cells (0, 0)
+  port read: wire m.circuit
+}

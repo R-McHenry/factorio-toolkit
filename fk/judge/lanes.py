@@ -168,11 +168,14 @@ def _turn_of(n):
 
 def build(carrier_graph, catalog, flat=None, hand=None, bulk_hand=None) -> LaneGraph:
     """The lane graph of a carrier graph. ``hand``, ``bulk_hand``: the force's hand sizes, by
-    default ``fk.config.HANDS`` (the one setting the router and the oracle read too)."""
-    # TEST: F2 C5 the judge's inserter rates follow fk.config.HANDS
-    from .. import config
-    hand = config.HANDS[0] if hand is None else hand
-    bulk_hand = config.HANDS[1] if bulk_hand is None else bulk_hand
+    default the stated force's (``fk.force.hands``, the one statement the router and the oracle
+    read too); with none stated it stops with ``fk.force.NoForce``."""
+    # TEST: F2 C5 the judge's inserter rates follow the stated force; none stated is NoForce
+    if hand is None or bulk_hand is None:
+        from .. import force as _force
+        h, b = _force.hands()
+        hand = h if hand is None else hand
+        bulk_hand = b if bulk_hand is None else bulk_hand
     # TEST: F1 each row of the lane table, as a small layout judged
     g = carrier_graph
     lg = LaneGraph(graph=g, problems=list(g.problems), catalog=catalog, flat=flat)

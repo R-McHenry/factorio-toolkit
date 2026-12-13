@@ -11,6 +11,10 @@
   the whole design, once.
 - A9: a consumer with no figure that shares its net with other consumers is reported, with the
   advice to write ``rate=``, and is owed joining only.
+- N10: a sushi net's rates are not asked: every row is 0, owed joining only.
+- M34: no ask passes through a buffer's port: outside, what goes in is a sink and what comes out
+  a supply, each with no rate unless one is written; inside, its in ports are supply.
+- M35: a machine's rate of an item is read by the item's full name, quality included.
 """
 from __future__ import annotations
 
@@ -31,8 +35,12 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
     # TEST: A8 a unit judged alone and in place is graded against the same rows
     # TEST: P1 a Stack whose product leaves by its last cell: every take and mate has a figure
     # TEST: A9 the report names the consumer and advises rate=
+    # TEST: N10 every row of a sushi net is 0, joining; its total is 0 and its line says so
+    # TEST: M34 a need behind a buffer's in port does not pass to the net that feeds it; a
+    #       supply behind its out port does not pass out; inside, its in port is a supply
+    # TEST: M35 a machine port of iron-plate@rare is asked the machine's rare plates only
     from ..report import Finding
-    from .table import AskRow, AskNet, PORT, POLICY
+    from .table import AskRow, AskNet, PORT, POLICY, JOINING
     idle = set(not_flowing)
     rates = {}
 
@@ -64,7 +72,8 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
         duty = c.duty if c.duty is not None else 1.0
         if port is not None and port.machine and not port.rate_written:         # M20, A2
             r = machine(port.machine)       # the machine's rate of what this connection carries
-            return True, sum(abs(r.get(i.split("@")[0], 0.0)) for i in c.items) * duty
+            # M35: an item at another quality is another item, so by its full name
+            return True, sum(abs(r.get(i, 0.0)) for i in c.items) * duty
         if port is not None and port.rate is not None:                          # A5
             return True, float(port.rate) * duty
         return False, None
@@ -98,10 +107,17 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
         memo["n", np] = total
         return total
 
+    def buffer(c):
+        """M34: a buffer's port passes no ask: outside, what goes in is a sink and what comes
+        out a supply; inside, its in ports are supply."""
+        return design.buffer_of(c.port) is not None
+
     def out_of(np, c, seen=()):
         ok, v = stated(np, c)
         if ok:
             return v
+        if buffer(c):
+            return None                 # a supply with no rate, from outside or inside (M34)
         ups = [m for m in as_consumer.get(c.port, ()) if m != np and m not in seen]
         if not ups:
             # a module's own edge port that nothing outside feeds brings nothing in; a port on
@@ -117,7 +133,8 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
         ok, v = stated(np, c)
         if ok:
             return v
-        downs = [m for m in as_driver.get(c.port, ()) if m != np and m not in seen]
+        downs = [] if buffer(c) else \
+            [m for m in as_driver.get(c.port, ()) if m != np and m not in seen]
         if not downs:
             return None
         got = [need(m, seen) for m in downs]
@@ -126,6 +143,16 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
 
     for path in sorted(design.nets):
         net = design.nets[path]
+        said = f' limited "{net.limit}"' if net.limit is not None else ""
+        if net.sushi:
+            # N10: a sushi net owes joining only; its rates are not asked
+            nets.append(AskNet(path, 0.0, None, None))
+            for c in sorted(net.connections, key=lambda c: c.port):
+                rows.append(AskRow(path, c.port, c.role, tuple(c.items), 0.0, JOINING,
+                                   c.intermittent, None))
+                lines.append(f"{path:24} {c.role:8} {c.port:32} {0.0:8.3f}/s {JOINING}")
+            lines.append(f"{path:24} sushi: joining only, its rates are not asked{said}")
+            continue
         own, from_port = {}, set()
         for c in net.connections:
             ok, v = stated(path, c)
@@ -151,6 +178,6 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
             found.append(Finding("no-rate", p, f"a consumer of {path} with no rate, beside other "
                                  "consumers: only joining is owed", line=net.line, step="asks",
                                  advice=f"write rate= on {p}", warning=True))
-        lines.append(f"{path:24} total    {got['total']:.3f}/s")
+        lines.append(f"{path:24} total    {got['total']:.3f}/s{said}")
     return AskTable(rows=tuple(rows), nets=tuple(nets), findings=tuple(found),
                     lines=tuple(lines))

@@ -59,6 +59,8 @@ class FlatNet:
     scope: str = ""                 # the shallowest scope among its parts
     lanes: dict | None = None       # {"L": items, "R": items} the net's ports put on each lane
     lane_ports: tuple = ()          # ((port, way, inner cell, outer cell), ...) of its two-lane ports
+    sushi: bool = False             # N7: owes joining only (N10)
+    limit: str | None = None        # N8: the text of its `limited`, shown where it is reported
 
 
 @dataclass(frozen=True)
@@ -236,6 +238,8 @@ def flatten(design, layout, table, unit: str | None = None) -> Flat:
             fluid=any(m.fluid for m in members), limited=any(m.limited for m in members),
             supply=supply, need=need, lanes=lane_plan(design, [m.path for m in members])[0],
             lane_ports=lane_ports(design, [m.path for m in members], node),
+            sushi=any(getattr(m, "sushi", False) for m in members),
+            limit=next((m.limit for m in members if getattr(m, "limit", None) is not None), None),
             scope=min((m.scope for m in members), key=lambda s: (s.count("/"), s))))
     return Flat(layout, tuple(nets), unit or "")
 

@@ -72,6 +72,8 @@ def admit(entry, design, layout, table, *, own=None, measurement=None, judged=No
     from .. import api
     from ..oracle.oracle import adopt
     layout = adopt(design, layout)
+    if getattr(entry, "research", ""):
+        api.force(research=entry.research)        # F2: the force the entry is measured for
     if own is None:
         own = entry.own or api.lua_mode(design, table, factorio=factorio)
     fig = figures(own)

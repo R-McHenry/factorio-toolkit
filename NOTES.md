@@ -796,3 +796,74 @@ call made for him, good to build on and easy to take back out.
 - Open Stack port warnings: one line for each Stack and port name with a count (overseer).
 - `Design.files` outside the content key: stands (overseer). A Stack with no `along=` taking
   the direction most pairs give: stands, flagged for Rory (overseer).
+
+## Sushi nets, buffers, set names: in code (N7-N13, J8, M32-M35)
+
+- N7 (`elaborate._Elab.sushi`): a joined net is sushi when a lane carries more than one item.
+  Where its ports state two lanes (`a | b`), a lane of that plan with two items or more; where
+  they state none, more than one solid item on the net (the carried router already laid such a
+  net as one mixed belt, `_FNet.sushi`). A machine's cell port listing its recipe's inputs
+  (`in copper-plate, iron-gear-wheel`) does not make a net sushi: it is narrowed to what the net
+  carries. No corpus or story net is sushi under this rule.
+- N8: no `limited` on a sushi net is the finding `unlimited` (not a warning); `limited` with no
+  text on a sushi net is the error `limited-text` (NOT confirmed by the owner); on any other net
+  the word and its text stay optional. The text is on the asks line and the judge's net line.
+- N9 (`sushi-end`): a consumer on an edge port is an end of the belt; one on a cell port is a
+  hand taking from it mid-belt and need not be a buffer (NOT confirmed by the owner). A buffer
+  port written with no items takes every item. Findings: each edge-port end that is no buffer
+  taking every item, naming the items it leaves; and the net when no buffer end takes every
+  item, naming the items no buffer end takes.
+- N10: asks give every row of a sushi net 0, `joining`, total 0. The judge owes per item: each
+  driver of an item reaches each consumer of that item, and a driver's item no consumer takes is
+  "not connected" (class unresolved: J3's five bounds have none for it; the elaboration finding
+  says why). Rows are met; the net line ends "sushi: joining only, its rates are not judged".
+  The router lays it one belt wide (`crossing`: no width from its rates).
+- N11: a loop needs no code of its own: the end buffer's out port is a driver of the same net,
+  and nets are not joined at a buffer's ports, so the judge traces nothing through it. The
+  router lays the loop design (scratch s3) as a tree with a splitter, not a ring; judged complete.
+- N12/N13 (`fk/facts/sets.py`): `all` (no fluid), `fuel`, `fuel CATEGORY`, each with `@q` or
+  `@low..high`. Written forms: `fuel chemical@rare` (the quality on the category word; the spec
+  shows only `all@rare`), the range `all@rare..legendary` (NOT confirmed). Bare `all` covers
+  every quality, `all@normal` normal only (NOT confirmed): the tokenizer keeps `@normal` on a
+  set name. Ports keep the written name; connections are narrowed to concrete items (a driver's
+  set stands for the items the other connections name that it covers).
+- Burner on mixed fuel (N10, N12; replaces the A2 refusal of a fuel list): an entity's `fuel`
+  may be a set name or a list (`Furnace<fuel=fuel>`, `fuel=[coal, wood]`). Its feed port lists
+  the entries as written, a bare `fuel` narrowed to the burner's one category (`fuel
+  chemical`); no fuel rate is asked of it. One fuel is energy over fuel value as before; no fuel
+  still stops listing the options; an entry covering no fuel the burner takes raises. On a net
+  that is not sushi such a burner's fuel connection is owed joining only (figure 0).
+- M32-M34: `module NAME buffer` (the word after the name, the parameters or the area);
+  `Instance.buffer`, `Design.buffer_of(port)`. Nets are not joined at a buffer's ports (M32).
+  Asks pass no need or supply through a buffer port: outside, a sink and a supply with no rate
+  unless written; inside, its in port is a supply with no rate (M34). No wire port on a buffer
+  is the error `buffer-wire` (M33; any wire port counts: what it reads is not checked).
+  Library: `buffer.fk` `Buffer<entity=iron-chest>`: one chest, `fill: in all`, `take: out all`
+  (cell ports), `read: wire m.circuit`.
+- M35: asks read a machine's rate by the item's full name (before: by the name without its
+  quality); `nominal.port_rate` likewise. J8: nothing in fk.judge names a circuit, wire,
+  signal or condition (test over the judge's code); `leaks.lane_faults`/`lane_gate` hold a lane
+  against the set of items its port lists, so a mixed lane is no fault.
+- Oracle on a sushi net: every row is asked 0, so a consumer's row is met when an item arrives
+  and a driver's always; nothing is called short. A sink at a 0 row is intermittent and is
+  padded with its first item only. Scratch (1): a1/a2 2.5/s each, the end buffer 0 (the
+  assemblers take all the requesters give). (4): four stone furnaces on ore, coal and wood each
+  ~0.31/s of ore (full speed). No change to fk\oracle was needed for N10.
+
+## The force (F2, C5; answer 16): in code
+
+- `fk/force.py`: `force(research="none"|"all"|[names])` states the build's force; kept on the
+  run (`Run.force`) under `fk build`, for the process otherwise; part of every step's content
+  key. `hands()` raises `NoForce` (a Misuse) listing none, all, named technologies. Named
+  technologies count with their prerequisites. `fk/facts/data/research.json` holds every
+  technology's prerequisites and its hand and belt-stack bonuses, read from 2.1.27 through the
+  oracle (none 1/1/1, all 4/12/4, the same as the game reported).
+- Readers: `facts.rates.inserter_rate`, `judge.lanes.build`, `crossing._call` (hand_size), the
+  oracle (`Oracle`, `measure`, `lua_mode`: research None reads the stated force). `config.HANDS`
+  and `config.hands_of` are gone.
+- `fk build --research`, `fk oracle --research` (required), `fk corpus --research` (overrides
+  each entry's). The default build stops with NoForce when no force is stated. A corpus entry
+  needs a `research` line (load refuses one without, naming the options). story/build.py states
+  `force(research="none")`.
+- M22: open Stack ports are one warning for each Stack and port name: `s[0..11].side`, "port
+  side of 12 of the 12 cells (0..11) neither mates nor is named by a net".

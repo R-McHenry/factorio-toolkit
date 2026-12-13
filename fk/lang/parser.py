@@ -18,6 +18,7 @@ import re
 from fractions import Fraction
 
 from . import syntax
+from ..facts import sets
 from .expr import UNITS, FUNCTIONS, evaluate, make, parse_expr, params_of
 from .tokens import FkSyntaxError, TokenList, Tok, fail, is_name, tokenize
 
@@ -68,7 +69,7 @@ _KEYWORDS = _STATEMENT_WORDS + _FILE_WORDS + ("box", "shape")
 _FORMS = {
     "inst": "name = Kind<param=value, ...> @(x, y, rot r)",
     "port": "port name: in|out ITEMS @side [rate=RATE]   |   port name: wire|power ENTITY.CONNECTOR",
-    "net": "net name [reach belt|reach lane|balance belt|balance lane|any] [hold] [limited]: "
+    "net": "net name [reach belt|reach lane|balance belt|balance lane|any] [hold] [limited \"TEXT\"]: "
            "a.out [rate=RATE] -> b.in [rate=RATE] [intermittent]",
     "power": "power name: sw.right -> labfield.power",
     "signal": "signal name   or   signal name = signal-T",
@@ -76,7 +77,7 @@ _FORMS = {
     "set": "set ENTITY: field = value, field = value",
     "seed": "seed NET: transport-belt 3,4 e",
     "unroute": "unroute NET",
-    "module": "module Name<param, param=default> box (x0, y0) (x1, y1) { ... }",
+    "module": "module Name [buffer] <param, param=default> box (x0, y0) (x1, y1) { ... }",
     "import": 'import Name, Name from "file.fk"',
     "kind": "kind Name = Kind<param=value, ...>",
     "param": "param name   or   param name = default",
@@ -456,7 +457,7 @@ class _Parser:
             tk = self.peek()
             if tk.kind == "word" and not (tk.text in ("rate", "data") and self.at("=", 1)) \
                     and not (tk.text == "data" and self.at("{", 1)):
-                cur.append(syntax.Word(self.next().text))
+                cur.append(syntax.Word(self.item(name.text, way)))
             elif tk.kind == "param":
                 self.next()
                 cur.append(make(("param", tk.text[1:]), tk.line))
@@ -485,6 +486,34 @@ class _Parser:
         kind = "cell" if (at.cells is not None or at.box is not None) else "edge"
         return syntax.Port(name.text, kind, way, tuple(lanes), at, rate, data=self.data_opt(),
                            line=line)
+
+    def item(self, name, way) -> str:
+        """One item of a port's list: a name (``iron-plate``, ``iron-plate@rare``, M35) or a set
+        name (N12): ``all``, ``fuel``, ``fuel CATEGORY``, each with ``@quality`` or a range
+        ``@low..high``. A set name is kept as written, ``fuel chemical@rare``; matching reads it
+        through ``fk.facts.sets`` (N13)."""
+        tok = self.next()
+        text = tok.text
+        head, sep, q = text.partition("@")
+        if head not in sets.SET_WORDS:
+            return text
+        cat = None
+        if head == "fuel" and self.peek().kind == "word" and self.same_line() \
+                and not (self.peek().text in ("rate", "data")) and not q:
+            c = self.next().text                     # fuel CATEGORY[@quality]
+            cat, _, q = c.partition("@")
+        # a range: the tokenizer reads `all@rare..legendary` as `all@rare` `.` `.` `legendary`
+        if q and self.at(".") and self.at(".", 1) and self.peek(2).kind == "word":
+            self.next()
+            self.next()
+            q = f"{q}..{self.next().text}"
+        out = head + (f" {cat}" if cat else "") + (f"@{q}" if q else "")
+        try:
+            sets.parse(out)
+        except ValueError as err:
+            self.err(tok, str(err), f"port {name}: {way} all@rare @side   or   "
+                     f"port {name}: {way} fuel chemical @side")
+        return out
 
     def portat(self, name, way) -> syntax.PortAt:
         self.expect("@")
@@ -550,7 +579,7 @@ class _Parser:
     def net(self) -> syntax.Net:
         line = self.expect("net").line
         name = self.name("a net")
-        reach, hold, limited = None, False, False
+        reach, hold, limited, limit = None, False, False, None
         while not self.at(":"):
             t = self.peek()
             if t.kind != "word":
@@ -577,6 +606,8 @@ class _Parser:
             elif w == "limited":
                 self.next()
                 limited = True
+                if self.peek().kind == "str":                   # N8: the limit's text
+                    limit = self.next().text[1:-1]
             elif w in _NET_OLD:
                 self.err(t, f"a net takes no `{w}` (M24)",
                          f"net {name.text}: ...   ({_NET_OLD[w]})")
@@ -594,7 +625,8 @@ class _Parser:
         if self.at("->"):
             self.err(self.peek(), f"net {name.text} has drivers and consumers: one '->' (M23)",
                      f"two nets: net {name.text}: a.out -> b.in   and   net {name.text}2: b.out -> c.in")
-        return syntax.Net(name.text, drivers, consumers, reach, hold, limited, self.data_opt(), line)
+        return syntax.Net(name.text, drivers, consumers, reach, hold, limited, self.data_opt(), line,
+                          limit)
 
     def power(self) -> syntax.PowerNet:
         line = self.expect("power").line
@@ -752,8 +784,15 @@ class _Parser:
             adv = _dim_advice(dim.text) if dim.kind == "dim" else "box (0, 0) (W-1, H-1)"
             self.err(t, "`size` is a word of an older form: an area is a box or a shape (G25)",
                      f"module {name.text} {adv}")
+        buffer = bool(self.accept("buffer"))                     # M32
         params = self.params()
+        if self.at("buffer") and not buffer:
+            buffer = bool(self.next())
         area = self.area() if self.at("box") or self.at("shape") else None
+        if self.at("buffer"):
+            if buffer:
+                self.err(self.peek(), f"module {name.text} says buffer twice")
+            buffer = bool(self.next())
         if not self.at("{"):
             self.err(self.peek(), f"expected '{{' to begin the module {name.text}, got {self.got()}",
                      f"module {name.text}<...> box (x0, y0) (x1, y1) {{")
@@ -771,7 +810,7 @@ class _Parser:
             body.append(self.statement())
         self.next()
         self.hint = ""
-        return syntax.Module(name.text, params, area, tuple(body), data, line)
+        return syntax.Module(name.text, params, area, tuple(body), data, line, buffer)
 
     def import_(self) -> syntax.Import:
         self.hint = _FORMS["import"]
@@ -846,6 +885,10 @@ def parse(text: str, path: str = "<text>") -> syntax.File:
     # TEST: G14 @(x, y, side), @(x, y, wL), @w and @wL parse to the same PortAt fields
     # TEST: G23 M10 a fraction where a cell is expected is refused, naming ceil and floor
     # TEST: M24 a net takes a reach mode, hold and limited and no other word
+    # TEST: N8 `limited "TEXT"` keeps its text on the net; a bare `limited` has none
+    # TEST: M32 `module NAME buffer { }` parses to a Module with buffer set
+    # TEST: N12 a port lists `all`, `fuel`, `fuel chemical`, `all@rare..legendary` as set names
+    # TEST: M35 `iron-plate@rare` is one item; `iron-plate@normal` reads as `iron-plate`
     # TEST: M25 intermittent without rate= is refused
     # TEST: M22 s[k].p, s[-1].p and s[*].p parse to indexed Ref parts
 

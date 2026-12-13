@@ -12,6 +12,17 @@ from fk.facts.catalog import Catalog
 CAT = Catalog.load()
 
 
+def setUpModule():
+    """F2: these tests read inserter hands, so the force is stated (research none)."""
+    from fk import force
+    force.force("none")
+
+
+def tearDownModule():
+    from fk import force
+    force.clear()
+
+
 def tile(v):
     return int(v // 1)
 

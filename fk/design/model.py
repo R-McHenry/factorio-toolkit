@@ -55,6 +55,7 @@ class Instance:
     line: int = 0
     file: str = ""
     data: object = field(default=_EMPTY, metadata=NOKEY, compare=False)
+    buffer: bool = False            # M32: a buffer, at whose ports the flow is cut
 
 
 @dataclass(frozen=True)
@@ -127,6 +128,8 @@ class Net:
     owner: str = "source"           # "source" | "script" (B12)
     line: int = 0
     data: object = field(default=_EMPTY, metadata=NOKEY, compare=False)
+    limit: str | None = None        # N8: the text of `limited "TEXT"`
+    sushi: bool = False             # N7: a lane of the joined net carries more than one item
 
     def drivers(self):
         return tuple(c for c in self.connections if c.role == DRIVER)
@@ -248,6 +251,12 @@ class Design(Result):
         v = p.edge if p.kind == EDGE else p.cells if p.kind == CELL else None
         return None if v is None else v.in_(self.root)
 
+    def buffer_of(self, port: str) -> str | None:
+        """The path of the buffer a port is a port of (M32), or None."""
+        p = self.ports.get(port)
+        inst = self.instances.get(p.instance) if p is not None and p.instance else None
+        return inst.path if inst is not None and inst.buffer else None
+
     def net_of(self, port: str):
         """The nets a port is a connection of."""
         return tuple(n for n in self.nets.values() if any(c.port == port for c in n.connections))
@@ -255,5 +264,6 @@ class Design(Result):
 # TEST: M3 the same source gives the same paths on every build; a path never holds a position
 # TEST: M14 no net, wire or power net of a design reaches inside a module except through a port
 # TEST: M30 two designs that differ only in data have the same content key
+# TEST: M32 Design.buffer_of names the buffer of each of its ports and None for any other port
 # TEST: N1 every connection of every net is a port and states role and items
 # TEST: G24 a port's edge is in its instance's node; an entity's piece is in the layout's node

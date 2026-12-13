@@ -6,16 +6,21 @@ The grammar (the parser's docstring has it in full)::
     import   := 'import' Name (',' Name)* 'from' STRING        # M2
     kind     := 'kind' Name '=' Kind ('<' args '>')?           # M7
     param    := 'param' name ('=' value)?                      # a file's parameter (M8)
-    module   := 'module' Name ('<' mparams '>')? area? '{' stmt* '}'     # M13
+    module   := 'module' Name 'buffer'? ('<' mparams '>')? 'buffer'? area? 'buffer'? '{' stmt* '}'
+                                                                                          # M13, M32
     area     := 'box' '(' e ',' e ')' '(' e ',' e ')' | 'shape' ('(' e ',' e ')')+   # G25, M13
     stmt     := inst | port | net | power | signal | wire | set | seed | unroute | data
     inst     := name '=' Kind ('<' args '>')? '@' '(' e ',' e (',' 'rot' e)? ')' data?     # M5
     port     := 'port' name ':' ('in' | 'out') items? portat ('rate' '=' rate)? data?     # M16, M17, M20
+    items    := lane ('|' lane)?     lane := item (',' item)*                             # N7
+    item     := word | '$' name | set                                                     # M35
+    set      := ('all' | 'fuel' Category?) ('@' quality ('..' quality)?)?                  # N12
               | 'port' name ':' 'wire' entity '.' connector                               # M18
               | 'port' name ':' 'power' entity '.' connector                              # M19
     portat   := '@' side lane? | '@' '(' e ',' e ',' side lane? ')'                       # G14 edge port
               | '@' 'cells' ('(' e ',' e ')')+ | '@' 'cells' 'box' '(' e ',' e ')' '(' e ',' e ')'   # M17
     net      := 'net' name word* ':' conns '->' conns data?                               # M23, M24
+    word     := reach | 'hold' | 'limited' STRING?                                        # N3, S5, N8
     conn     := ref ('rate' '=' rate)? 'intermittent'? ('duty' '=' e)?                    # A5, A6, M25, A2
     power    := 'power' name ':' ref '->' ref                                             # M26
     signal   := 'signal' name ('=' word)?                                                 # Y1
@@ -211,6 +216,7 @@ class Net:
     limited: bool = False          # M24
     data: Data | None = None
     line: int = 0
+    limit: str | None = None       # N8: the text of `limited "TEXT"`; None when none is written
 
 
 @dataclass(frozen=True)
@@ -282,6 +288,7 @@ class Module:
     body: tuple = ()               # the statements, in order
     data: Data | None = None
     line: int = 0
+    buffer: bool = False           # M32: `module NAME buffer { ... }`
 
 
 @dataclass(frozen=True)

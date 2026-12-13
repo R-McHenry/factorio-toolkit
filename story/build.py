@@ -16,6 +16,8 @@ import sys
 
 from fk.api import *  # noqa: F401,F403 - the steps
 
+force(research="none")                  # the force the story is built for: no research (F2)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(HERE, "iron.fk")
 OUT = os.path.join(HERE, "out")

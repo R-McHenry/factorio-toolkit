@@ -291,6 +291,8 @@ def _where(conn):
 def connected(lane_graph, flat_net) -> tuple:
     """(ok, [(driver port, consumer port, what is missing), ...]) for the net's reach mode."""
     # TEST: N3 each mode on a layout that meets it and one that does not
+    # TEST: N10 a sushi net: a driver of gear not reaching a consumer of plate only is no fault;
+    #       a driver of gear not reaching the buffer at the end is
     lg = lane_graph
     drivers = [c for c in flat_net.connections if c.role == DRIVER]
     consumers = [c for c in flat_net.connections if c.role == CONSUMER]
@@ -312,6 +314,18 @@ def connected(lane_graph, flat_net) -> tuple:
         for d in drivers:
             if stands[d.port] and not any(got[(d.port, c.port)] for c in consumers):
                 missing.append((d.port, "*", "it reaches no consumer"))
+    elif flat_net.sushi:
+        # N10, N13: each driver of an item reaches each consumer of that item (the buffer at
+        # the belt's end takes every item, so every item reaching the end is in this too)
+        for d in drivers:
+            for c in consumers:
+                common = set(d.items) & set(c.items)
+                if common and not got[(d.port, c.port)]:
+                    missing.append((d.port, c.port, f"no carrier joins them "
+                                    f"({', '.join(sorted(common))})"))
+            for item in d.items:            # every item reaches the end: somewhere it is taken
+                if not any(item in c.items for c in consumers):
+                    missing.append((d.port, "*", f"no consumer takes {item}"))
     else:
         for d in drivers:
             for c in consumers:

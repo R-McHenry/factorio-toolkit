@@ -43,6 +43,8 @@ from .picture.picture import Picture
 from .terrain import Terrain, load as read_terrain          # Z3: one call gives the contents
 from .ratio import ratio as _ratio, Ratio, RatioRow
 from .oracle.oracle import Oracle, measure
+from .force import force, Force, NoForce                    # F2: the build states its force
+from .force import stated as force_stated
 from .oracle.lua_mode import lua_mode
 from .oracle.oracle import Measurement
 

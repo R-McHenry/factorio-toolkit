@@ -11,7 +11,8 @@ The attributes read off an entity (plain strings, as the layout text has them):
 - ``modules``: the modules in its slots, ``a|b|c`` (a comma or a space parts them too), each
   ``name`` or ``name@quality``; the blueprint form ``items`` (a JSON list of module requests) is
   read where ``modules`` is absent;
-- ``fuel``: what a burner (a furnace, a drill, a boiler, a reactor) burns;
+- ``fuel``: what a burner (a furnace, a drill, a boiler, a reactor) burns: one fuel, or a set
+  name or a list for a burner on mixed fuel (N12), which owes no fuel rate (N10);
 - ``resource``: what a mining drill mines (the toolkit hands the ground over as data, so the
   drill does not read it, Z1); ``yield`` (percent) or ``rate`` (per second) for a fluid well.
 """
@@ -24,9 +25,11 @@ import re
 from ..facts import facts as _facts
 from ..facts import quality as _quality
 from ..facts import rates as _rates
+from ..facts import sets as _sets
 from ..facts.catalog import REACTOR_FUEL_S, STEAM_PER_S, HEAT_W
 
-__all__ = ["machine_rates", "beacon_effect", "port_rate", "is_machine"]
+__all__ = ["machine_rates", "beacon_effect", "port_rate", "is_machine", "fuel_entries",
+           "fuel_items", "burner_fuels"]
 
 #: the entity types that have a rate of their own
 _MACHINE_KINDS = frozenset({"assembling-machine", "furnace", "lab", "boiler", "generator",
@@ -165,6 +168,65 @@ def _fuel_use(name, row, fuel, factor) -> float:
                          f"{fuel} is {f.get('category')}")
     eff = float(row.get("effectivity") or 1.0)
     return float(_facts.energy_w(name)) * factor / (eff * float(f["fuel_value_j"]))
+
+
+def fuel_entries(fuel) -> tuple:
+    """An entity's ``fuel`` as written -> its entries: () for none, one item, a set name
+    (``fuel``, ``fuel chemical``, N12), or a list (``[coal, wood]``) of those."""
+    text = str(fuel or "").strip()
+    if text in ("", "[]", "None"):
+        return ()
+    if text[:1] == "[":
+        parts = [p.strip().strip("'\"") for p in text.strip("[]").split(",")]
+        return tuple(p for p in parts if p)
+    return (text,)
+
+
+def _check_fuels(name, row, entries):
+    """Every entry of a mixed fuel is a fuel the burner takes, or a set name that covers one."""
+    takes = tuple(row.get("fuel_categories") or ())
+    for e in entries:
+        if _sets.is_set(e):
+            try:
+                _sets.parse(e)
+            except ValueError as err:
+                raise ValueError(f"{name} fuel={e}: {err}") from None
+            if not any(_sets.covers(e, f) for f in burner_fuels(name, row)):
+                raise ValueError(f"{name} fuel={e}: it covers no fuel {name} burns "
+                                 f"({', '.join(takes)})")
+        else:
+            _fuel_use(name, row, e, 1.0)                # raises for a thing that is no fuel
+
+
+def burner_fuels(name, row=None) -> tuple:
+    """The fuels a burner ``name`` takes, by its fuel categories (from the facts)."""
+    row = row if row is not None else (_facts.entity(_quality.base(name)) or {})
+    takes = tuple(row.get("fuel_categories") or ())
+    return tuple(sorted(f for f, c in _sets.fuels_of().items() if not takes or c in takes))
+
+
+def fuel_items(entity, catalog) -> tuple:
+    """What a burner on mixed fuel takes as fuel, as written for its port (N12, N13): each
+    entry of its ``fuel``, a bare ``fuel`` narrowed to ``fuel CATEGORY`` where the burner
+    takes one category. () for a burner on one fuel (its rate names it) and for no burner."""
+    name = _quality.base(entity.name)
+    row = _facts.entity(name) or {}
+    if not row.get("burner") or _kind(catalog, name) == "reactor":
+        return ()
+    entries = fuel_entries(entity.attr("fuel"))
+    if len(entries) == 1 and not _sets.is_set(entries[0]):
+        return ()
+    takes = tuple(row.get("fuel_categories") or ())
+    out = []
+    for e in entries:
+        if _sets.is_set(e) and len(takes) == 1:
+            word, cat, quals = _sets.parse(e)
+            if word == "fuel" and cat is None:
+                q = "" if quals is None else "@" + (quals[0] if len(quals) == 1
+                                                    else f"{quals[0]}..{quals[-1]}")
+                e = f"fuel {takes[0]}{q}"
+        out.append(e)
+    return tuple(out)
 
 
 def _roll(makes: dict, effect: float, catalog) -> dict:
@@ -308,13 +370,17 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
         _add(out, k, v)
     # what a burner burns
     if row.get("burner") and kind != "reactor":
-        # one fuel only: what a burner on several fuels asks is not specified yet (NOTES.md,
-        # "Underspecified: a consumer that takes any of several items")
-        # TEST: A2 a list of fuels is refused with a message that says mixed fuel is unspecified
-        if str(fuel or "")[:1] == "[":
-            raise ValueError(f"{name} fuel={fuel}: a burner on several fuels is not specified "
-                             "yet; write one fuel")
-        _add(out, fuel, -_fuel_use(name, row, fuel, cons))
+        # one fuel: energy use over its fuel value. A set name or a list (`fuel=fuel`,
+        # `fuel=[coal, wood]`) is a burner on mixed fuel: a consumer of those items on a sushi
+        # net, which owes joining only (N10, N12), so no fuel rate is asked of it
+        # TEST: N10 a stone furnace on `fuel` asks its ore and no fuel rate; on `coal` 0.0225/s
+        entries = fuel_entries(fuel)
+        if len(entries) == 1 and not _sets.is_set(entries[0]):
+            _add(out, entries[0], -_fuel_use(name, row, entries[0], cons))
+        elif not entries:
+            _fuel_use(name, row, None, cons)            # raises, listing the options
+        else:
+            _check_fuels(name, row, entries)
 
     if duty is not None:
         out = _scaled(out, float(duty))
@@ -331,11 +397,12 @@ def port_rate(design, port, catalog) -> float | None:
     if entity is None:
         return None
     rates = machine_rates(design.layout, entity, catalog)
-    names = {_quality.base(i) for lane in port.items
-             for i in (lane if isinstance(lane, (tuple, list, set, frozenset)) else (lane,))}
+    names = [i for lane in port.items
+             for i in (lane if isinstance(lane, (tuple, list, set, frozenset)) else (lane,))]
     total = 0.0
     for k, v in rates.items():
-        if k in names or _quality.base(k) in names:
+        if _sets.covers_any(names, k, catalog):         # M35: by name and quality (N13)
             total += abs(v)
     return total
     # TEST: M20 a port on a machine carries the machine's rate of its items
+    # TEST: M35 a port listing iron-plate does not count a machine's iron-plate@rare

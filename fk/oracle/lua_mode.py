@@ -239,7 +239,7 @@ def groups(design, table, *, layout=None, catalog=None) -> tuple:
 
 def lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None,
              settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = EVERY,
-             layout=None, terrain=None, research="none", hands=False) -> Measurement:
+             layout=None, terrain=None, research=None, hands=False) -> Measurement:
     """Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script.
     Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n``
     windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines'
@@ -248,7 +248,7 @@ def lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=N
     of the ask table the script could move items for, from the mean of the last ``settle_n``
     windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran
     it and what they made. ``terrain`` is the ground (``Oracle.place``), ``research`` the
-    force's (``Oracle``); the first line names the force. ``hands`` (a trial, off by default:
+    force's (``Oracle``; None: the force the build stated, F2); the first line names the force. ``hands`` (a trial, off by default:
     O6 says the script moves into the consumer itself): a machine the player's own inserters
     feed or empty is fed onto what they pick from and emptied from where they drop, so only
     routes are replaced; which belt of a machine's several gets which item is not known, so an
@@ -257,6 +257,8 @@ def lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=N
     # TEST: O7 a drill on its ore is a source: its row is what it dropped
     # TEST: O7 the result has O5's shape and lists the connections it could not move
     layout = layout if layout is not None else design.layout
+    from .oracle import stated_research
+    research = stated_research(research)                # F2: the build's force
     with Oracle(factorio=factorio, research=research) as o:
         return _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_max,
                     every, terrain, hands)

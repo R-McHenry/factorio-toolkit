@@ -322,7 +322,8 @@ Rails are not covered.
   instances the script names by path (M3). The player applies each one, by a command or in a
   plan (K15).
 - **B5.** With no script, the toolkit runs its default build. That default is an ordinary
-  shipped script, short enough to read and copy.
+  shipped script, short enough to read and copy. It takes the force (F2) from
+  `fk build --research`; without it, it stops with that error.
 - **B6.** `fk build` runs a script, reports progress from every step, and honours a stop
   request between steps and between nets. `--background` runs it in the background.
 
@@ -385,7 +386,7 @@ Rails are not covered.
 
 - **O1.** The oracle is a private game that the toolkit starts for a test and destroys when
   the test ends. Nothing in it persists. It is not a place to work.
-- **O2.** The oracle starts as a bare world. The test, written in code, supplies each driver at
+- **O2.** The oracle starts as a bare world with the stated force's research (F2). The test, written in code, supplies each driver at
   its written rate, or freely where it has none. At a consumer the sink takes up to the
   connection's ask. An intermittent connection is tested alone at its rate; with `rate=0` the
   sink takes only enough to show it is joined.
@@ -431,7 +432,8 @@ Rails are not covered.
   modes, including balance, are checked by the judge's connection test and are not measured
   in the oracle.
 - **C3.** The supported game is Factorio 2.1. The corpus is measured again when that version
-  changes.
+  changes. An entry states the force it is built and measured for (F2); an entry without one
+  is an error.
 - **C4.** A corpus design, its asks or its rounds change only for a reason from the design,
   written in the entry. A design that does not make an ask in Lua mode is short by design: its
   design or its ask is corrected, with that measurement as the reason, before any route is
@@ -484,6 +486,11 @@ Rails are not covered.
 | pipes | no lanes |
 
 - **F2.** Rates of belts, inserters and pumps come from the game's data, not from this file.
+  The force a build is for (its research: none, all, or named technologies with their
+  prerequisites) is stated by the build script, once. The judge, the router and the oracle
+  read that one statement; the hand sizes it gives come from the game's data. A step that
+  needs a hand size with no force stated stops with an error that lists the options. The
+  design does not state a force.
 
 ## 14. Pictures
 

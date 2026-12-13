@@ -21,6 +21,8 @@ __all__ = ["Tok", "TokenList", "FkSyntaxError", "tokenize", "NAME", "is_name", "
 
 #: the shape of an instance, module, net, port, signal or wire name (M3)
 NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+#: the set names (N12, fk.facts.sets.SET_WORDS)
+_SETS = ("all", "fuel")
 
 
 def is_name(text: str) -> bool:
@@ -93,8 +95,9 @@ def tokenize(text: str, path: str = "<text>") -> TokenList:
             bol = m.end()
         elif kind not in ("ws", "comment"):
             t = m.group()
-            if kind == "word" and _quality.SEP in t:
+            if kind == "word" and _quality.SEP in t and t.split(_quality.SEP)[0] not in _SETS:
                 t = _quality.canon(t)            # iron-plate@normal is iron-plate
+            # a set name keeps @normal: bare `all` is every quality, `all@normal` normal only (N12)
             if kind == "other":
                 kind = "op"
             toks.append(Tok(kind, t, line, pos - bol, m.end() - bol))

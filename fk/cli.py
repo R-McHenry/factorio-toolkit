@@ -143,6 +143,8 @@ def cmd_build(args) -> int:
     p.add_argument("--out", help="the build's folder (default: out beside the script)")
     p.add_argument("--seconds", type=float, default=600.0, help="wait: at most this long")
     p.add_argument("--child", action="store_true", help=argparse.SUPPRESS)
+    p.add_argument("--research", help="the force's research (F2): none, all, or technologies "
+                   "NAME,NAME,...; the default build needs it, a script may state its own")
     p.add_argument("--argv", nargs=argparse.REMAINDER, default=[],
                    help="the words the script's own sys.argv gets (last)")
     o = p.parse_args(args)
@@ -172,7 +174,8 @@ def cmd_build(args) -> int:
             print(line)
         return int(s["exit"] or 0) if s["state"] == "done" else (FOUND if s["running"] else OK)
     if o.background:
-        r = background.start(script or "", out, fresh=o.fresh, argv=tuple(o.argv))
+        r = background.start(script or "", out, fresh=o.fresh, argv=tuple(o.argv),
+                             research=o.research)
         print(f"fk build: started in the background (pid {r['pid']}); its lines go to "
               f"{os.path.join(out, background.LOG)}, its steps to "
               f"{os.path.join(out, background.PROGRESS)}; `fk build status|stop|wait` "
@@ -190,7 +193,8 @@ def _build_here(script, out, o) -> int:
         background.mark(out, state="running", pid=os.getpid())
     code = MISUSE
     try:
-        built = run_script(script or "", out, fresh=o.fresh, argv=tuple(o.argv))
+        built = run_script(script or "", out, fresh=o.fresh, argv=tuple(o.argv),
+                           research=o.research)
         for path in built.written:
             print(f"wrote {path}")
         shown = [f for f in built.findings if not getattr(f, "warning", False)]
@@ -562,9 +566,10 @@ def cmd_oracle(args) -> int:
     p.add_argument("--factorio", help="the game's executable (default: env FK_FACTORIO)")
     p.add_argument("--terrain", help="a terrain file: the ground the layout stands on (Z3); "
                    "without one each drill stands on the resource it names")
-    p.add_argument("--research", default="none", help="the force's research: none (default: "
-                   "inserter hand 1, belt stack 1), all, or technologies NAME,NAME,...")
+    p.add_argument("--research", help="the force's research (F2, required): none (inserter "
+                   "hand 1, belt stack 1), all, or technologies NAME,NAME,...")
     o = p.parse_args(args)
+    api.force(research=o.research)          # F2: stated, never assumed (none given: NoForce)
     design = api.elaborate(o.source)
     table = api.asks(design)
     terrain = api.read_terrain(o.terrain) if o.terrain else None
@@ -590,8 +595,11 @@ def cmd_corpus(args) -> int:
     p.add_argument("--no-oracle", action="store_true", help="the first result only")
     p.add_argument("--root", help="the folder of entries (default: the shipped corpus)")
     p.add_argument("--factorio", help="the game's executable (default: env FK_FACTORIO)")
+    p.add_argument("--research", help="the force's research for every entry (F2), in place of "
+                   "each entry's own `research` line: none, all, or NAME,NAME,...")
     o = p.parse_args(args)
-    r = run(tuple(o.names) or None, oracle=not o.no_oracle, root=o.root, factorio=o.factorio)
+    r = run(tuple(o.names) or None, oracle=not o.no_oracle, root=o.root, factorio=o.factorio,
+            research=o.research)
     return _print(r)
 
 

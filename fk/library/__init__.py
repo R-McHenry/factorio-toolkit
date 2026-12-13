@@ -8,6 +8,8 @@ folder names a library module (M6).
                    Drill, Chest and the rest, each a module holding a Literal
 - ``rows.fk``      rows of machines along a belt: cells for a ``Stack``
 - ``bus.fk``       a bus: a net with inputs and outputs, to which more are added (N6)
+- ``buffer.fk``    a buffer (M32, M33): a chest whose ports cut the flow, with a wire port that
+                   reads what it holds; every end of a sushi net's belt is one (N9)
 - ``switch.fk``    a power switch with its two power ports (M19, M26), and guards whose wires
                    are written in the module (Y5)
 - ``ents/``        the entity lists the modules' Literals bring in

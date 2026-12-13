@@ -45,6 +45,7 @@ import math
 from dataclasses import dataclass, field
 
 from .. import config
+from .. import force as _force
 from ..design.model import CELL, DRIVER, EDGE
 from ..geom import cells as C
 from ..geom import Transform
@@ -452,7 +453,12 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
         lane_rate = _top_rate(cat, eff) / 2.0
         if not paired:
             fn = fns[None]
-            if eff.width and g.total > lane_rate * 2:
+            # a sushi net (N7) goes to the carried router as one net of all its items, which it
+            # lays as one mixed belt (its ``sushi``); the carriers its rates would need are not
+            # worked out (N10): its asks are 0, so it is one belt wide
+            # TEST: N10 a sushi net of gear and plate is laid as one belt, whatever its drivers'
+            #       rates, and every item rides it to the buffer at its end
+            if eff.width and g.total > lane_rate * 2 and not getattr(g, "sushi", False):
                 fn.width = 2 * max(1, int(math.ceil(g.total / (2 * lane_rate) - 1e-9)))
             if eff.lanes:
                 lns = {c.lane for c in g.conns if c.lane}
@@ -1328,7 +1334,7 @@ def _call(car: Carried, options, stop, progress):
             stale=car.stale or None,
             keep=car.keep, ug=car.ug, costs=car.costs or None, net_settings=car.net_settings,
             asks=car.asks, hands_allow=car.hands_allow, on_net=on_net, stop=stop,
-            progress=progress, hand_size=tuple(config.HANDS))
+            progress=progress, hand_size=tuple(_force.hands()))       # F2: the stated force
     except calls.Stopped:
         return None, landed, True
     return res, landed, False

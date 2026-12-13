@@ -51,6 +51,13 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
     # TEST: J2 J6 an unroutable net is a row and a finding; nothing raises
     # TEST: A7 the same tolerance in every comparison
     # TEST: C5 the judge's figure is within the judge tolerance of the oracle's (corpus)
+    # TEST: N10 a sushi net's line says joining only and its rates are not judged; a sushi net
+    #       short of every rate but joined is complete
+    # TEST: N8 a net's `limited` text is on its judge line
+    # TEST: N11 a loop (the end buffer's out port drives the net) is judged as any net from the
+    #       buffer's out port to its in port
+    # TEST: J8 a wire or a circuit condition on an inserter changes no verdict: nothing in
+    #       fk.judge reads a wire, a signal or a setting's condition
     cat = _catalog(catalog)
     flat = flatmod.flatten(design, layout, table, unit)
     if unit:
@@ -175,7 +182,7 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
         a, t = flows.alone.get(c.port), flows.together.get(c.port)
         if c.port in gated:                    # a lane that holds what its port does not say (F1)
             a, t = (None if a is None else 0.0), (None if t is None else 0.0)
-        if c.figure <= 0:
+        if c.figure <= 0 or fn.sushi:          # N10: a sushi net's rates are not judged
             met = True
         elif c.intermittent:
             met = config.met(c.figure, a or 0.0)
@@ -185,7 +192,7 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
                              together=t, met=met, joined=len(fn.parts) > 1,
                              intermittent=c.intermittent))
     got = flows.total
-    net_met = all(r.met for r in rows) and (fn.total <= 0 or config.met(fn.total, got))
+    net_met = all(r.met for r in rows) and (fn.total <= 0 or fn.sushi or config.met(fn.total, got))
     if not pairs and not rows:
         net_met = True
     # the class
@@ -221,7 +228,7 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
         findings.append(Finding(
             "short", r.port, f"net {fn.net} asked {r.asked:.4g}/s, the route carries "
             f"{(r.got or 0.0):.4g}/s", step="judge", cls=cls))
-    if len([c for c in consumers if not c.intermittent]) > 1:
+    if len([c for c in consumers if not c.intermittent]) > 1 and not fn.sushi:
         for c in consumers:
             if c.figure <= 0 and not c.intermittent and c.source in ("", JOINING):
                 findings.append(Finding(
@@ -231,7 +238,7 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
     jn = JudgeNet(net=fn.net, routed=is_routed, connected=ok, leaks=tuple(leaks),
                   asked=fn.total, got=got, met=net_met, cls=cls, bound=bound,
                   reason=reason or ("; ".join(f"{d}->{c}: {w}" for d, c, w in missing[:2])),
-                  where=where)
+                  where=where, sushi=fn.sushi, limit=fn.limit)
     _ = DESIGN_BOUND
     return rows, jn, findings
 
@@ -262,6 +269,11 @@ def _line(jn, rows) -> str:
     if jn.cls:
         bits.append(f"{jn.cls}" + (f" ({jn.bound})" if jn.bound else "")
                     + (f" [{jn.where}]" if jn.where else ""))
+    said = f' (limited "{jn.limit}")' if jn.limit is not None else ""
+    if jn.sushi:                            # N10: joining only, and the verdict says so
+        if not bits:
+            return head + "complete, sushi: joining only, its rates are not judged" + said
+        return head + "; ".join(bits) + "; sushi: joining only, its rates are not judged" + said
     if not bits:
-        return head + f"complete, {jn.got:.3g}/s of {jn.asked:.3g}/s"
-    return head + "; ".join(bits)
+        return head + f"complete, {jn.got:.3g}/s of {jn.asked:.3g}/s" + said
+    return head + "; ".join(bits) + said

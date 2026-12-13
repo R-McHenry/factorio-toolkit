@@ -6,6 +6,8 @@ build script where it has one, and ``entry.txt``, a list of lines:
     source design.fk              the design (a path inside the folder)
     layout layout.fkp             its admitted layout, once admitted
     script build.py               its build script, where it has one
+    research none                 the force it is built and measured for (F2): none, all, or
+                                  technology names, NAME,NAME (required: never assumed)
     round 2                       the round it passed at (C6)
     game 2.1.27                   the game version it was measured on (C3)
     digest 3f2a...                the digest of its source when it was last saved (C4)
@@ -38,6 +40,7 @@ class Entry:
     game_version: str = ""          # the version it was measured on (C3)
     reasons: tuple = ()             # ((date, what changed, why), ...) (C4)
     digest: str = ""                # the digest of ``source`` as last saved (C4)
+    research: str = ""              # the force's research (F2): "none", "all" or "a,b"
 
 
 def root() -> str:
@@ -78,7 +81,7 @@ def load(folder: str) -> Entry:
     except OSError:
         raise Misuse(f"corpus: no {ENTRY_FILE} in {folder}") from None
     f = {"source": None, "layout": None, "script": None, "round": None, "game": "",
-         "digest": ""}
+         "digest": "", "research": ""}
     own, reasons = [], []
     for n, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
@@ -88,6 +91,13 @@ def load(folder: str) -> Entry:
         rest = rest.strip()
         if word in ("source", "layout", "script", "game", "digest"):
             f[word] = rest
+        elif word == "research":
+            from ..force import research_of
+            try:
+                research_of(rest.replace(" ", ","))
+            except Misuse as err:
+                raise Misuse(f"{path}:{n}: {err}") from None
+            f["research"] = ",".join(rest.replace(",", " ").split())
         elif word == "round":
             try:
                 f["round"] = int(rest)
@@ -107,12 +117,16 @@ def load(folder: str) -> Entry:
             raise Misuse(f"{path}:{n}: no word {word!r} in an entry")
     if not f["source"]:
         raise Misuse(f"{path}: an entry names its source")
+    if not f["research"]:
+        raise Misuse(f"{path}: an entry states the force it is built and measured for (F2): "
+                     "a line `research none`, `research all` or `research NAME,NAME`")
 
     def at(p):
         return os.path.join(folder, p) if p else None
     return Entry(name=os.path.basename(folder), source=at(f["source"]), layout=at(f["layout"]),
                  script=at(f["script"]), round=f["round"], own=tuple(own),
-                 game_version=f["game"], reasons=tuple(reasons), digest=f["digest"])
+                 game_version=f["game"], reasons=tuple(reasons), digest=f["digest"],
+                 research=f["research"])
 
 
 def _rel(folder, path):
@@ -126,6 +140,8 @@ def text_of(entry: Entry, folder: str) -> str:
         out.append(f"layout {_rel(folder, entry.layout)}")
     if entry.script:
         out.append(f"script {_rel(folder, entry.script)}")
+    if entry.research:
+        out.append(f"research {entry.research}")
     if entry.round is not None:
         out.append(f"round {entry.round}")
     if entry.game_version:

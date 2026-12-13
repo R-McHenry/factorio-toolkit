@@ -54,12 +54,14 @@ def inserter_rate(name, hand=None, bulk_hand=None, onto_belt=False, cat=None, tu
                   from_belt=False):
     """Items/s an inserter moves: one hand per swing. ``onto_belt``: the drop is onto a moving
     belt, of this name (True: the slowest belt). ``hand``: non-bulk hand size (1 + the force's
-    inserter bonus), ``bulk_hand``: the bulk one, both by default ``fk.config.HANDS``; a stack inserter adds its own 4. ``turn``: the
+    inserter bonus), ``bulk_hand``: the bulk one, both by default the stated force's (``fk.force.hands``: none stated is an error); a stack inserter adds its own 4. ``turn``: the
     share of a full turn from pickup to drop. ``from_belt``: it picks from a moving belt.
     None for an inserter of unknown rotation speed."""
-    from .. import config
-    hand = config.HANDS[0] if hand is None else hand          # the force's hands (F2, C5)
-    bulk_hand = config.HANDS[1] if bulk_hand is None else bulk_hand
+    if hand is None or bulk_hand is None:                      # the force's hands (F2, C5)
+        from .. import force as _force
+        h, b = _force.hands()
+        hand = h if hand is None else hand
+        bulk_hand = b if bulk_hand is None else bulk_hand
     cat = _cat(cat)
     row = cat.entity(name) if cat.has_entity(name) else {}
     rot = row.get("rotation_speed", ROTATION.get(name))

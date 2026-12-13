@@ -13,7 +13,7 @@
 - ``table``      ``Judged``, its rows and the verdict (J5, O5)
 - ``calls``      ``judge``, ``judge_unit``, ``judge_net``, ``ends`` (B9, A8)
 
-Circuits are not part of the judge (Y11).
+Circuits are not part of the judge (Y11, J8): no verdict reads a wire, a signal or a condition.
 """
 from .table import Judged, JudgeRow, JudgeNet, Verdict
 from .calls import judge, judge_unit, judge_net, ends
