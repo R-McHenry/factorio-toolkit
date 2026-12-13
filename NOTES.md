@@ -84,6 +84,7 @@ Decisions:
 - (Rory, directly, 12-13) "have a cleanup where you re work my words and decisions into a neural consistent vision for the remaining work": written as `REMAINING.md` at the top of the repo (the reading; later remarks replace earlier ones there; his words stay in this list).
 - (Rory, docket card 0001, 12-13) drops behind traffic: "Hold for now since its a marginal result". None of the three changes is built (F1 "and can deliver less", the judge's "bounded, not met", the router laying the busiest driver first); the measurement stays as data in `tools\measurements\lanes\turn\`. hourglass-uneven keeps its 87% score as it stands.
 - (Rory, docket card 0002, 12-13) balancer search limits (give up after 4 places that lay nothing; 480-route budget; fitted to the corpus): he picked "Fine for now: the limits stay until the router generates balancers itself". No change.
+- (Rory, docket card 0003, 12-13) "Both stand". "X10: yes but that should be the force paste option, with the force paste off I expect it should fail in some way" and "Y13: yes, possibly related to a more general spec that toolkit placed power poles should always silently have correct connectivity". So X10: ground is generated only on a forced paste; a paste without force onto ungenerated ground fails or reports, and generates nothing (to build). Y13 stands; his remark points at a wider promise (poles the toolkit places always end with the right wires, nothing for the player to do) - a sentence to draft, not yet decided.
 
 ## Shape
 
