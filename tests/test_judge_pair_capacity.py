@@ -102,12 +102,12 @@ class RouterLaneNeed(unittest.TestCase):
         from types import SimpleNamespace
         from unittest import mock
         from fk.design.model import DRIVER
-        from fk.router import crossing
+        from fk.router import tiers
         g = SimpleNamespace(conns=[SimpleNamespace(role=DRIVER, items=(i,), figure=f)
                                    for i, f in drivers])
         lanes = {"L": frozenset({"iron-ore"}), "R": frozenset({"coal"})}
-        with mock.patch.object(crossing, "_lane_group", lambda d, gg: (lanes, None)):
-            return crossing._lane_need(object(), g)
+        with mock.patch.object(tiers, "_lane_group", lambda d, gg: (lanes, None)):
+            return tiers._lane_need(object(), g)
 
     def test_F1_P2_three_hands_onto_one_lane_need_their_sum(self):
         # smelter-stack: three ore hands of 2.5/s: by the plain bound (a drop takes at most the
