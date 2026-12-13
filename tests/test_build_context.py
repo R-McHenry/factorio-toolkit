@@ -119,8 +119,6 @@ class Stop(Base):
             context._current.reset(tok)
         self.assertEqual(calls, [1])
 
-    @xfail("B6/B20: the run context never asks for a stop between nets; route is not given "
-           "`stop=` (api.route is the plain router call)")
     def test_B6_a_stop_request_is_honoured_between_nets(self):
         # elaborate, asks and route each ask once before they run; any later ask is the router's
         body = K.NOJUDGE
@@ -208,16 +206,12 @@ class Findings(Base):
         f = context.finding("c", "w", "m")
         self.assertEqual((f.code, f.where, f.step), ("c", "w", "script"))
 
-    @xfail("B10/J5: a script's own shortfall finding (cls set) is in the report but not in the "
-           "verdict: the closing judge's verdict is the only one counted (context.Run.close)")
     def test_B10_a_scripts_own_shortfall_is_counted_by_the_verdict(self):
         body = K.NOJUDGE + 'finding("my-code", "x", "boo", cls="unresolved")\n'
         res, lines = self.run_(body)
         self.assertRegex(lines[-1], r"^verdict: short")
         self.assertIn("1 unresolved", lines[-1])
 
-    @xfail("B10/J5: with the judge called by the script, its script-side findings are still "
-           "not counted in the verdict line")
     def test_B10_a_scripts_own_shortfall_is_counted_when_the_script_judged(self):
         body = K.FULL.replace("write_layout", 'finding("my-code", "x", "boo", cls="design-bound")\nwrite_layout')
         res, lines = self.run_(body)
@@ -233,8 +227,6 @@ class Findings(Base):
             self.assertIn("patch mypatch: missed its target", lines)
             self.assertIn("patch-miss", [f.code for f in res.findings])
 
-    @xfail("B14/B15: patch(layout, design, ...) with no catalog= raises AttributeError "
-           "(layout.at(None, ...)) although `_type` accepts catalog=None")
     def test_B15_a_patch_with_no_catalog_still_reports_its_miss(self):
         body = K.NOJUDGE + ('patch(r.layout, d, "mypatch", module="", cell=(50, 50), '
                             'expect="wooden-chest")\n')
@@ -348,8 +340,6 @@ class Bare(Base):
         runpy.run_path(sp, run_name="__main__")
         self.assertEqual(a, K.read(self.d, "rec.json"))
 
-    @xfail("B21: Run keeps the design, ask table, layout and routes the steps returned "
-           "(Run.seen, Run.last, Run.results) although the context 'holds no build data'")
     def test_B21_the_run_context_holds_no_build_data(self):
         from fk.design.model import Design
         from fk.layout import Layout

@@ -119,8 +119,6 @@ class ApiList(unittest.TestCase):
                      "NoForce", "Finding", "Verdict", "Checked"):
             self.assertIn(name, api.__all__)
 
-    @xfail("B6/B18: the callable the router asks between nets (context.stop_requested) is not in "
-           "fk.api.__all__, so a script cannot hand it to route(stop=...)")
     def test_B6_B18_the_stop_request_a_script_hands_to_the_router_is_listed(self):
         self.assertIn("stop_requested", api.__all__)
 

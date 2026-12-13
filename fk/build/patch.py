@@ -32,6 +32,9 @@ def patch(layout, design, name: str, *, module: str, cell, expect: str, set=None
     attributes, ``replace`` the prototype name, ``remove`` takes the entity out. The changed
     piece carries ``patch=<name>`` and, if the toolkit laid it, becomes a seed (S7).
     """
+    if catalog is None:
+        from ..facts.catalog import Catalog
+        catalog = Catalog.load()                                # the supported game's (B14)
     node = design.node(module)
     target = node.cell(*cell).in_(layout.node)
     e = layout.at(catalog, target.xy(layout.node))
@@ -59,9 +62,6 @@ def patch(layout, design, name: str, *, module: str, cell, expect: str, set=None
 def _type(e, catalog):
     """The catalog's entity type of ``e.name`` (a patch may expect a type, B14); None when the
     catalog does not know the name."""
-    if catalog is None:
-        from ..facts.catalog import Catalog
-        catalog = Catalog.load()
     try:
         return catalog.entity(e.name).get("type")
     except KeyError:

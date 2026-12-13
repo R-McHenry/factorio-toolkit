@@ -951,6 +951,14 @@ What the call returns (V1). ``drawn`` is False when the viewer could not start o
 | `nature` | `int` | `0` |
 | `nature_cleared` | `int` | `0` |
 
+### `Catalog`
+
+Immutable view over the measured prototype catalog.
+
+```python
+Catalog(version, entities, recipes, fluid=None)
+```
+
 ### `Terrain`
 
 The contents of a terrain file, as documented data (Z3, B18). Cells are ``(x, y)`` tuples in the game's cells (G7: cell (x, y) is tile (x, y)).
@@ -1059,6 +1067,14 @@ out_dir(default: str | None = None) -> str | None
 
 The folder the running build keeps its files in (``fk build --out``, B6), or ``default`` when the script runs without a run context. A script writes its layouts there.
 
+### `stop_requested`
+
+```python
+stop_requested() -> bool
+```
+
+Asked by the router between nets (B6). Always False without a run.
+
 ### `stop_on`
 
 ```python
@@ -1151,6 +1167,10 @@ elaborate(source, params=None, **kw)
 
 ``fk.design.elaborate.elaborate`` as a step.
 
+### `functools`
+
+A value of type `module`: `<module 'functools' from 'C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py'>`.
+
 ## Everything, in one list
 
-`AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `paste_into`, `patch`, `picture`, `power_ids`, `power_switches`, `ratio`, `read_layout`, `read_terrain`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `stop_on`, `turned`, `unhold`, `unroute`, `write_layout`
+`AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `paste_into`, `patch`, `picture`, `power_ids`, `power_switches`, `ratio`, `read_layout`, `read_terrain`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `stop_on`, `stop_requested`, `turned`, `unhold`, `unroute`, `write_layout`

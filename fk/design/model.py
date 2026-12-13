@@ -53,7 +53,7 @@ class Instance:
     at: Transform = Transform()     # @(x, y, rot r) in the parent (G8)
     area: object = None             # Box or Cells in the instance's own node (G25); None: unstated
     line: int = 0
-    file: str = ""
+    file: str = field(default="", metadata=NOKEY)   # where it was written: in no content key (U1)
     data: object = field(default=_EMPTY, metadata=NOKEY, compare=False)
     buffer: bool = False            # M32: a buffer, at whose ports the flow is cut
 

@@ -49,8 +49,8 @@ def current():
 
 class Run:
     """One build's run context. It holds where to save and report, and what was said; it holds
-    no build data (B21) beyond the last judged or judgeable result's key for the closing
-    verdict (J5)."""
+    no build data (B21): for the closing verdict (J5) only the store keys of the saved results
+    to judge, read back from the store at the end."""
 
     def __init__(self, out: str, store: Store | None = None, fresh: bool = False, echo=print):
         self.out = out
@@ -61,11 +61,10 @@ class Run:
         self.findings: list = []        # every finding of every step, in order
         self.steps: list = []           # (name, key, seconds, reused)
         self.misses: list = []          # patch names that missed (B15)
-        self.results: list = []         # (step name, result) of the steps that write files
+        self.results: list = []         # (step name, path written) of the steps that write files
         self.verdict = None             # the last Judged's verdict
-        self.last = None                # (step name, result) of the last step, for J5
-        self.seen: dict = {}            # the latest design, ask table, layout and routes a step
-                                        # returned: what the closing judge reads (J5), no more
+        self.refs: dict = {}            # role -> store key of the saved result the closing judge
+                                        # reads (J5): references only, no build data (B21)
         self.stop_file = os.path.join(out, "stop")
         self.force = None               # the force the script stated (fk.force.force, F2)
 
@@ -86,20 +85,52 @@ class Run:
         with open(os.path.join(self.out, name + ".txt"), "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(lines) + ("\n" if lines else ""))
 
-    def note(self, result):
-        """Remember the last step's result for the closing judge (J5)."""
+    def note(self, name: str, key, result):
+        """Remember, by reference, which saved results the closing judge reads (J5): the store
+        key of the latest design, ask table, routes and layout-bearing result a step returned
+        and saved. Only keys are held (B21); the data is read back from the store at the end."""
         kind = type(result).__name__
-        if kind == "Design":
-            self.seen["design"] = result
-        elif kind == "AskTable":
-            self.seen["table"] = result
-        elif kind == "Routed":
-            self.seen["routed"] = result
-        lay = getattr(result, "layout", None)
-        if lay is not None and kind not in ("Design", "Cover"):
-            self.seen["layout"] = lay
+        role = {"Design": "design", "AskTable": "table", "Routed": "routed"}.get(kind)
+        if role is not None:
+            self.refs[role] = key
+        if kind not in ("Design", "Cover") and getattr(result, "layout", None) is not None:
+            self.refs["layout"] = key       # Routed, Wired, Patched ... carry the layout
+
+    def saved(self):
+        """The saved results the closing judge reads: (design, table, layout, routed) or None
+        when a step in need was not saved (a stopped step, a step that is not step data)."""
+        import pickle
+        refs = self.refs
+        if not all(k in refs for k in ("design", "table", "layout")):
+            return None
+        try:
+            design = self.store.get("step", refs["design"])
+            nodes = nodes_of(design)
+            table = self.store.get("step", refs["table"], nodes)
+            holder = self.store.get("step", refs["layout"], nodes)
+            routed = self.store.get("step", refs["routed"], nodes) if "routed" in refs else None
+        except (pickle.UnpicklingError, OSError):
+            return None
+        if None in (design, table, holder):
+            return None
+        return design, table, holder.layout, routed
 
     # -- the closing verdict (J5) ---------------------------------------------------------------
+
+    def _with_script_shortfalls(self, v):
+        """The verdict with the script's own shortfall findings counted in their class (B10,
+        J5). The toolkit's own are already counted by the judge, so only ``step == "script"``
+        findings are added."""
+        import dataclasses
+        from ..report import DESIGN_BOUND, LIMITED, UNRESOLVED
+        mine = [f.cls for f in self.findings if f.step == "script" and f.cls]
+        if not mine:
+            return v
+        return dataclasses.replace(
+            v, complete=False,
+            design_bound=v.design_bound + mine.count(DESIGN_BOUND),
+            limited=v.limited + mine.count(LIMITED),
+            unresolved=v.unresolved + mine.count(UNRESOLVED))
 
     def close(self) -> str:
         """End the build with the verdict line. When the script did not call the judge, judge
@@ -107,13 +138,14 @@ class Run:
         # TEST: J5 a script that never calls judge still ends with a verdict line
         from ..judge.table import Verdict
         if self.verdict is None:
-            design, table, layout = (self.seen.get(k) for k in ("design", "table", "layout"))
-            if design is not None and table is not None and layout is not None:
+            got = self.saved()
+            if got is not None:
+                design, table, layout, routed = got
                 from ..judge.calls import judge
                 from .. import force as _force
                 tok = _force._bare.set(self.force)      # it runs bare, under the stated force
                 try:
-                    judged = judge(design, layout, table, routed=self.seen.get("routed"))
+                    judged = judge(design, layout, table, routed=routed)
                 finally:
                     _force._bare.reset(tok)
                 self.findings.extend(judged.findings)
@@ -121,7 +153,8 @@ class Run:
                 self.verdict = judged.verdict
             else:
                 # nothing to judge: no step returned a design, an ask table and a layout
-                self.verdict = Verdict(not any(f.cls for f in self.findings))
+                self.verdict = Verdict(True)
+        self.verdict = self._with_script_shortfalls(self.verdict)
         self.report("findings", [f.text() for f in self.findings])
         for name in self.misses:                                    # B15
             self.say(f"patch {name}: missed its target")
@@ -208,10 +241,10 @@ def step(name: str, *, save: bool = True, judged: bool = False):
             run.findings.extend(fs)
             run.report(name, list(getattr(got, "lines", ())))
             run.say(f"{name}: {len(fs)} findings, {secs:.1f}s" + (" (saved)" if reused else ""))
-            run.last = (name, got)
-            run.note(got)
+            if k is not None and getattr(got, "finished", True):
+                run.note(name, k, got)
             if not save:
-                run.results.append((name, got))
+                run.results.append((name, getattr(got, "path", None)))
             if judged:
                 run.verdict = got.verdict
             return got
@@ -273,5 +306,5 @@ def run_script(script: str, out: str | None = None, *, fresh: bool = False, argv
         run.close()
     finally:
         _current.reset(token)
-    written = [r.path for n, r in run.results if n == "write_layout"]
+    written = [p for n, p in run.results if n == "write_layout"]
     return BuildResult(written, run.findings, run.verdict, run.steps, stopped)

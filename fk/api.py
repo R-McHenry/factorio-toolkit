@@ -14,7 +14,9 @@ run bare, the same call returns the same value (B21).
 """
 from __future__ import annotations
 
-from .build.context import step as _step, say, finding, Stopped, out_dir
+import functools
+from dataclasses import dataclass as _dataclass, field as _field
+from .build.context import step as _step, say, finding, Stopped, out_dir, stop_requested
 from .build.checks import checks as _checks, stop_on, CHECKS, Checked
 from .build.patch import patch as _patch, Patched
 from .build.write import write_layout as _write_layout, Written
@@ -40,6 +42,7 @@ from .circuits import lay as _lay
 from .circuits.lay import Wired
 from .picture.picture import picture as _picture
 from .picture.picture import Picture
+from .facts.catalog import Catalog                         # the game's data: Catalog.load() (B18)
 from .terrain import Terrain, load as read_terrain          # Z3: one call gives the contents
 from .ratio import ratio as _ratio, Ratio, RatioRow
 from .oracle.oracle import Oracle, measure
@@ -69,18 +72,41 @@ def _read_by(source) -> str:
     return h.hexdigest()
 
 
+@_dataclass(frozen=True)
+class _Where:
+    """The path an elaboration reads from. It is in no key (U1): the key holds what was read
+    (``read``), not where it stood."""
+    path: str = _field(metadata={"key": False})
+
+
 @_step("elaborate")
 def _elaborate_keyed(source, params=None, *, read="", **kw):
+    if isinstance(source, _Where):
+        source = source.path
     return _elaborate(source, params, **kw)
 
 
 def elaborate(source, params=None, **kw):                  # source -> Design
     """``fk.design.elaborate.elaborate`` as a step."""
-    return _elaborate_keyed(source, params, read=_read_by(source), **kw)
+    where = _Where(source) if isinstance(source, str) else source
+    return _elaborate_keyed(where, params, read=_read_by(source), **kw)
 asks = _step("asks")(_asks.asks)                            # Design -> AskTable (A3)
-route = _step("route")(_router.route)                       # -> Routed (B9: a whole build)
-route_unit = _step("route_unit")(_router.route_unit)        # B9: one unit
-route_net = _step("route_net")(_router.route_net)           # B9: one net
+
+
+def _asking(fn):
+    """The router call, asked the run's stop request between nets (B6, B20). The request is
+    added inside the step, so it is in no key; a ``stop=`` the script gives is asked as well.
+    Without a run it is always False (``stop_requested``)."""
+    @functools.wraps(fn)
+    def call(*args, stop=None, **kw):
+        own = stop
+        return fn(*args, stop=(lambda: stop_requested() or (own is not None and bool(own()))), **kw)
+    return call
+
+
+route = _step("route")(_asking(_router.route))              # -> Routed (B9: a whole build)
+route_unit = _step("route_unit")(_asking(_router.route_unit))   # B9: one unit
+route_net = _step("route_net")(_asking(_router.route_net))  # B9: one net
 judge = _step("judge", judged=True)(_judge.judge)           # -> Judged, the verdict (J1, J5)
 judge_unit = _step("judge_unit")(_judge.judge_unit)         # B9, A8
 judge_net = _step("judge_net")(_judge.judge_net)            # B9

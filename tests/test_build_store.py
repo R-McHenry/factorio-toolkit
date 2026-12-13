@@ -122,8 +122,6 @@ class Keys(Base):
         self.assertEqual(content.file_key(a), content.file_key(b))
         self.assertNotEqual(content.file_key(a), content.file_key(c))
 
-    @xfail("U1/U2: the design's key holds each instance's source path (Instance.file), so the "
-           "same source in another folder is another design and every step re-runs")
     def test_U1_the_same_source_in_another_folder_is_the_same_design(self):
         os.makedirs(os.path.join(self.d, "a"))
         os.makedirs(os.path.join(self.d, "b"))
@@ -131,8 +129,6 @@ class Keys(Base):
         b = api.elaborate(K.write(os.path.join(self.d, "b"), "s.fk", K.SRC))
         self.assertEqual(content.key(a), content.key(b))
 
-    @xfail("U1: a saved elaboration is keyed on the content of every file it read, not on a "
-           "path: the step's key holds the source path, so a copy elsewhere is elaborated again")
     def test_U1_a_saved_elaboration_is_found_for_the_same_content_at_another_path(self):
         os.makedirs(os.path.join(self.d, "a"))
         os.makedirs(os.path.join(self.d, "b"))
@@ -437,9 +433,10 @@ class Builds(Base):
                 'import os\nhere = os.path.dirname(SRC)\n'
                 'dA = elaborate(os.path.join(here, "a", "s.fk")); tA = asks(dA)\n'
                 'dB = elaborate(os.path.join(here, "b", "s.fk")); tB = asks(dB)\n')
-        for sub in ("a", "b"):
+        # two sources of different content (the same content at another path is one entry, U1)
+        for sub, rate in (("a", "0.5/s"), ("b", "0.4/s")):
             os.makedirs(os.path.join(self.d, sub))
-            K.write(os.path.join(self.d, sub), "s.fk", K.SRC)
+            K.write(os.path.join(self.d, sub), "s.fk", K.SRC.replace("0.5/s", rate))
         res, _ = self.build(body)
         self.assertFalse(any(r for _, r in self.reused(res)))
         res, _ = self.build(body)
