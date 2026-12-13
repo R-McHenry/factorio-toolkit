@@ -164,12 +164,17 @@ def _anchor(layout, catalog):
 
 
 def _with_pole_set(game, layout, at, want, catalog):
-    """The layout to send: with every pole in reach of the poles it lays, standing or ghost, and
-    the layout's wires among them all (Y14, ``fk.circuits.copper.paste_set``, which wants the
-    reading matched to the layout). The layout as it is where the copper module is not there."""
+    """(the layout to send, the copper wires to cut). The layout with every pole in reach of the
+    poles it lays, standing or ghost, and the layout's wires among them all (Y14,
+    ``fk.circuits.copper.paste_set``, which wants the reading matched to the layout). The wires
+    to cut: ((cell, name), (cell, name)) of each copper wire the game has between two poles of
+    the layout that the layout lacks (Y13, Y16: a pole destroyed with no ghost joins its
+    neighbours, and the paste that lays it again would leave them that wire); a wire to a pole
+    the layout does not hold is the comparison's to list (Y17). The layout as it is, and no wire
+    to cut, where the copper module is not there."""
     poles = [k for k, e in want.entities.items() if catalog.kind(e.name) == "electric-pole"]
     if not poles:
-        return want
+        return want, ()
     try:
         from ..circuits import copper
         from ..facts import rates
@@ -183,7 +188,8 @@ def _with_pole_set(game, layout, at, want, catalog):
                           catalog=catalog)
         ps = copper.paste_set(layout, poles, rd, catalog, at=at)
     except NotImplementedError:
-        return want
+        return want, ()
+    cut = _wires_to_cut(layout, rd, catalog)
     extra = {}
     for k, e in ps.entities.items():
         if k in want.entities:
@@ -196,8 +202,33 @@ def _with_pole_set(game, layout, at, want, catalog):
             d = rd.layout.dir(e)
         extra[k] = want.entity(k, e.name, x, y, d, e.attrs)
     wires = {(w.colour, w.a, w.b): w for w in tuple(want.wires) + tuple(ps.wires)}
-    return dataclasses.replace(want, entities={**want.entities, **extra},
-                               wires=tuple(wires[k] for k in sorted(wires)))
+    return (dataclasses.replace(want, entities={**want.entities, **extra},
+                                wires=tuple(wires[k] for k in sorted(wires))), cut)
+
+
+def _wires_to_cut(layout, reading, catalog) -> tuple:
+    """((cell, name), (cell, name)) of each copper wire of ``reading`` (matched to ``layout``)
+    between two poles of the layout that the layout has no copper wire between (Y13), in the
+    reading's cells and names."""
+    from ..layout.text import split_end
+    have = {frozenset((split_end(w.a)[0], split_end(w.b)[0]))
+            for w in layout.wires if w.colour == "copper"}
+    mine = {k for k, e in layout.entities.items() if catalog.kind(e.name) == "electric-pole"}
+    rl, out = reading.layout, []
+    for w in rl.wires:
+        if w.colour != "copper":
+            continue
+        ends, rows = [], []
+        for end in (w.a, w.b):
+            rk = split_end(end)[0]
+            seen = reading.seen.get(rk)
+            ends.append(seen.key if seen is not None else None)
+            e = rl.entities.get(rk)
+            rows.append((tuple(rl.xy(e)), e.name) if e is not None else None)
+        if None in rows or not all(k in mine for k in ends) or frozenset(ends) in have:
+            continue
+        out.append(tuple(sorted(rows)))
+    return tuple(sorted(set(out)))
 
 
 def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = None,
@@ -222,7 +253,7 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     by = name or layout.name or "paste"
     if not want.entities:
         return _finish(game, "paste", {"name": by, "at": list(at)}, by=by)
-    sending = _with_pole_set(game, layout, at, want, catalog)
+    sending, cut = _with_pole_set(game, layout, at, want, catalog)
     bp = blueprint.encode(blueprint.to_blueprint(sending, catalog))
     box, (ax, ay) = _anchor(sending, catalog)
     x0, y0, x1, y1 = game_area(box)
@@ -239,6 +270,12 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     if res.get("err"):
         findings.append(Finding("paste-failed", by, str(res["err"]), step="paste"))
         laid = ()
+    if res.get("ungenerated"):
+        # R2, X10: the game lays nothing on ground it has not generated; the paste asks for the
+        # chunks under its area, and says so where some are still not there
+        findings.append(Finding("paste-ungenerated", by,
+                                f"{res['ungenerated']} chunks under the paste are not generated: "
+                                "the game laid nothing there", step="paste"))
     if res.get("failed"):
         findings.append(Finding("revive-failed", by,
                                 f"{res['failed']} ghosts would not stand (something in the way "
@@ -260,13 +297,25 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
         if upgrading:
             lines.append(f"paste {by}: {len(upgrading)} marked for upgrade")
     wires = tuple((w.colour, w.a, w.b) for w in sending.wires if w.colour == "copper")
+    changed = []
+    if cut and not res.get("err"):
+        # Y13, Y16: the copper wires among the layout's poles are the layout's after the paste
+        # TEST: Y13 Y16 tests/test_game_live_p26.py (the pole laid again: its neighbours' wire cut)
+        ops = [_wire_ops("cut", a, b, "copper") for a, b in cut]
+        got = _edit(game, ops)
+        findings.extend(_refusals("paste-cut", ops, got))
+        for (a, b), r in zip(cut, got):
+            if r.get("r") == "ok":
+                changed.append((a[0], a[1], "copper-wire", tuple(b[0]), None))
+        if changed:
+            lines.append(f"paste {by}: {len(changed)} copper wires the layout lacks cut")
     if now_free:
         removed, ordered = marked, ()
     else:
         removed, ordered = (), marked
     return _finish(game, "paste", {"name": by, "at": list(at), "entities": len(laid)}, by=by,
                    laid=laid, removed=removed, ordered=ordered, upgrading=upgrading, wires=wires,
-                   findings=findings, lines=lines)
+                   changed=changed, findings=findings, lines=lines)
 
 
 # -- removal ---------------------------------------------------------------------------------------

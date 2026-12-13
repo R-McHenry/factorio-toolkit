@@ -25,7 +25,6 @@ import tempfile
 import time
 import unittest
 
-from tests._marks import xfail
 
 EXE = os.environ.get("FK_FACTORIO")
 LIVE = os.environ.get("FK_LIVE") == "1" and bool(EXE) and os.path.exists(EXE or "")
@@ -244,21 +243,25 @@ rcon.print(helpers.table_to_json(out))""")
             self.assertEqual(sorted(tuple(p) for p in row[0]["plan"]),
                              sorted((n, inv, i) for i, n in enumerate(want)), m)
 
-    @xfail("X10 R2: a ghost paste onto ground the game has not generated lays nothing (0 ghosts) "
-           "and returns no finding")
-    def test_X10_R2_a_ghost_paste_that_lays_nothing_says_so(self):
-        """X10, R2: a ghost paste of an assembler onto ungenerated ground (row 5000) lays no ghost;
-        the result says so with a finding, it is not silent."""
+    def test_X10_R2_a_ghost_paste_onto_ungenerated_ground_lays_its_ghosts(self):
+        """X10, R2: a ghost paste of an assembler onto ground the game has not generated (row
+        5000) lays its ghost: the paste asks the game for the chunks under it, as a free paste
+        does (fix pass 28; before, it laid nothing and said nothing). The result names no fault."""
         des = self.design("x10-silent", 'module A box (-1, -1) (1, 1) {\n'
                           '  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, '
                           'recipe=iron-gear-wheel> @(0, 0)\n}\nx = A @(0, 5000)\n')
         from fk.game import write as gwrite
+        gen = self.game.lua("rcon.print(tostring(game.get_surface('lab')"
+                            ".is_chunk_generated({0, 156})))").strip()
+        self.assertEqual(gen, "false", "the ground at row 5000 must start ungenerated")
         ch = gwrite.paste(self.game, des.layout, (0, 0, 0), name="x10s", ghosts=True,
                           catalog=self.cat)
-        n = self.lua_json("rcon.print(#game.get_surface('lab').find_entities_filtered{area = "
-                          "{{-3, 4997}, {3, 5003}}})")
-        self.assertEqual(n, 0)                       # the game holds nothing there
-        self.assertTrue(ch.findings, ch.lines)
+        got = self.lua_json("local out = {} for _, e in pairs(game.get_surface('lab')"
+                            ".find_entities_filtered{area = {{-3, 4997}, {3, 5003}}}) do "
+                            "out[#out + 1] = {e.type, e.ghost_name or e.name} end "
+                            "rcon.print(helpers.table_to_json(out))")
+        self.assertEqual(got, [["entity-ghost", "assembling-machine-2"]])
+        self.assertEqual([f for f in ch.findings if not f.warning], [], ch.lines)
 
     # -- M39: fluid-box ports ----------------------------------------------------------------
 
@@ -414,11 +417,10 @@ rcon.print('ok')""")
         mid = (4, 740)
         self.assertEqual({w for w in got if mid in w}, {w for w in want if mid in w})
 
-    @xfail("Y13 Y16: a pole destroyed with no ghost joins its neighbours; the paste that lays it "
-           "again removes no wire, so the neighbours keep a wire the layout lacks")
     def test_Y13_Y16_after_the_pole_is_laid_again_the_wires_are_the_layouts_only(self):
         """Y13, Y16: after the pole lost with no ghost is pasted again, the game's copper wires are
-        the layout's, no more."""
+        the layout's, no more: the game joined its neighbours when it was destroyed, and the
+        paste cuts that wire (fix pass 28), saying so."""
         lay = pole_layout("y16c", (0, 4, 8), 760)
         want = self.wires_wanted(lay)
         box = (-2, 758, 10, 762)
@@ -427,8 +429,12 @@ rcon.print('ok')""")
 local s = game.get_surface('lab')
 s.find_entity('medium-electric-pole', {4.5, 760.5}).destroy()
 rcon.print('ok')""")
-        self.paste(lay, "y16c")
+        joined = self.copper(box)
+        ch = self.paste(lay, "y16c")
         self.assertEqual(self.copper(box), want)
+        self.assertTrue(joined - want, "the game joins the neighbours of a destroyed pole")
+        self.assertEqual(len([c for c in ch.changed if c[2] == "copper-wire"]),
+                         len(joined - want))
 
     # -- Z1, Z2: a terrain file read from the game (tests pass 26) -------------------------------
 

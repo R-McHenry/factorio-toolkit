@@ -860,7 +860,7 @@ poles, roboports and beacons.
 - **X10.** A paste is the only write of a layout. It lays what the layout has and removes only
   what stands on those cells. On a game where building is free a paste builds at once, and
   carries out itself the upgrades the game would otherwise only mark. Written with `ghosts`
-  it lays ghosts, for the game's robots to build.
+  it lays ghosts, for the game's robots to build. A paste asks the game for any ground under it that the game has not generated, so a paste with `ghosts` lays its ghosts there too; ground still not generated after is reported (R2).
 - **X11.** Removal is a call: by area, by a list of entities, by a comparison's "not in the
   layout" list, or everything the record has that the layout dropped (`--dropped LAYOUT`).
   `remove` takes the pieces away at once; `decon` orders them out, for the game's robots to
@@ -945,7 +945,7 @@ former neighbours to each other.
 
 - **Y13.** For every pole the toolkit lays, the copper wires in the game are the ones the layout
   has: poles of one power net id (M26) are joined, and poles of different ids never are. The
-  player does nothing for it and is told only when it fails.
+  player does nothing for it and is told only when it fails. A paste cuts every copper wire the game has between two poles of the layout that the layout lacks (the game joins the neighbours of a pole lost with no ghost), and returns each cut.
 - **Y14.** Every write that lays a pole lists each pole within reach of it, standing or ghost,
   with the layout's wires. This holds for a paste of one pole and for direct placement (X12),
   which joins nothing by itself.

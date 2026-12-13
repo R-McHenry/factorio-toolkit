@@ -2,7 +2,7 @@
 -- is replaced in place or ordered out and nothing else is touched. Where things are free (the
 -- planner, K13) each ghost is revived at once, what stood in its way is destroyed and the item
 -- requests of the revived entities are put into them. Replies JSON {built, revived, failed,
--- marked = [{n, x, y, d}], upgrading = [{n, x, y, d, to}], filled, err}. The blueprint string
+-- marked = [{n, x, y, d}], upgrading = [{n, x, y, d, to}], filled, ungenerated, err}. The blueprint string
 -- may stand in storage for the length of this one command (a long string travels in pieces) and
 -- is cleared before it ends (X15).
 local s, f = game.get_surface(@SURFACE@), game.forces[@FORCE@]
@@ -10,15 +10,24 @@ local FREE = @FREE@
 local res = {built = 0, revived = 0, failed = 0, filled = 0, marked = {}}
 local function say() rcon.print(helpers.table_to_json(res)) end
 if not s or not f then res.err = 'no surface or force' say() return end
-if FREE then
-  -- a paste builds only on generated ground, and a new lab surface has none: generate exactly
-  -- the chunks under the area (a few chunks: well under a second)
-  for cx = math.floor(@X0@ / 32), math.floor(@X1@ / 32) do
-    for cy = math.floor(@Y0@ / 32), math.floor(@Y1@ / 32) do
-      if not s.is_chunk_generated({cx, cy}) then s.request_to_generate_chunks({cx * 32 + 16, cy * 32 + 16}, 0) end
+-- a paste builds only on generated ground (ghosts too: the game lays none on ground it has not
+-- generated), and a new lab surface has none: generate exactly the chunks under the area (a few
+-- chunks: well under a second). A chunk still not generated after is counted (R2)
+local asked = false
+for cx = math.floor(@X0@ / 32), math.floor(@X1@ / 32) do
+  for cy = math.floor(@Y0@ / 32), math.floor(@Y1@ / 32) do
+    if not s.is_chunk_generated({cx, cy}) then
+      s.request_to_generate_chunks({cx * 32 + 16, cy * 32 + 16}, 0)
+      asked = true
     end
   end
-  s.force_generate_chunk_requests()
+end
+if asked then s.force_generate_chunk_requests() end
+res.ungenerated = 0
+for cx = math.floor(@X0@ / 32), math.floor(@X1@ / 32) do
+  for cy = math.floor(@Y0@ / 32), math.floor(@Y1@ / 32) do
+    if not s.is_chunk_generated({cx, cy}) then res.ungenerated = res.ungenerated + 1 end
+  end
 end
 -- what was already marked for upgrade in the area, so the paste reports only its own marks
 local AREA = {{@X0@, @Y0@}, {@X1@, @Y1@}}

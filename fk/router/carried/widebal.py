@@ -38,7 +38,11 @@ __all__ = ["SIZES", "template", "route"]
 
 SIZES = (2, 4, 8)
 _TRIES = 12            # places tried per balancer, at most
-_AFTER = 6             # places tried after one laid with a flaw (a part short, or on one lane)
+#: places tried after one laid with a flaw (a part short, or on one lane). Where they are spent
+#: and every balancer laid so far has a flaw, each balancer not tried yet is laid at its first
+#: place that lays, and the flawless one of fewest pieces is kept (fix pass 28: a 4-belt
+#: balancer flawed at every place ended the search before the others, one of them flawless)
+_AFTER = 6
 #: a balancer whose first places all lay nothing is left after this many: its places are ranked
 #: by the walk to them, and where the best few cannot take the belts (8 inputs side by side that
 #: the gathering belts wall off from each other) the farther ones do not either; each place costs
@@ -298,6 +302,8 @@ def _route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=f
     tried = []
     best = None             # (flaws, result) the first laid with a flaw, kept while others are tried
     after = 0               # places tried since
+    fallback = False        # ``_AFTER`` spent with a flaw: each other balancer at one place
+    clean = []              # (pieces, result) flawless, laid in the fallback
     spent = [0]             # belt routes spent (``_ROUTES``)
     variants = []
     for (_two, size, n_in, n_out, dgroups, cgroups, dpts, cpts), small in \
@@ -330,7 +336,10 @@ def _route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=f
             last, n_tried, n_laid, left = None, 0, 0, ""
             for place in places:
                 cost, r, ox, oy, spec, gin, gout = place
-                if best is not None:
+                if fallback:
+                    if n_laid:
+                        break           # its first place that lays is enough
+                elif best is not None:
                     after += 1
                     if after > _AFTER:
                         break
@@ -365,13 +374,22 @@ def _route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=f
                            f"{n_out} out (every driver reaches every consumer, N3)")
                 res = ({net: _keyed(net, carriers)}, {net: text}, summary)
                 if not flaws:
-                    return res
+                    if not fallback:
+                        return res
+                    clean.append((len(carriers), len(clean), res))
+                    continue
                 if best is None or flaws < best[0]:
                     best = (flaws, res)
             tried.append(f"{label if orders == (0,) else label_t}: {n_tried} places tried{left}, "
                          f"the last: {last}")
-            if best is not None and after > _AFTER or spent[0] >= _ROUTES:
+            if spent[0] >= _ROUTES:
                 break
+            if best is not None and after > _AFTER:
+                # TEST: N3 N4 tests/test_router_p28_fixes.py (wide(4, 5): the 4-belt balancer
+                #       short at every place, the 2-belt one flawless)
+                fallback = True
+    if clean:
+        return min(clean)[2]
     if best is not None:
         return best[1]
     ss = sorted({p[1] for p in plans})

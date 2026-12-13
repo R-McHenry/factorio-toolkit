@@ -21,7 +21,6 @@ from fk.corpus import run as R
 from fk.corpus.rounds import ROUNDS
 from fk.design.model import DRIVER
 from tests import _oracle_fakes as F
-from tests._marks import xfail
 
 ONE = R._one                    # the run's own call, kept: some tests stand a fake in R._one
 
@@ -145,8 +144,6 @@ class RoutedAgainstLuaMode(unittest.TestCase):
         self.assertEqual(s.lua_calls, 0)
         self.assertTrue(d.admitted)
 
-    @xfail("C2: the run's admitted reads only the oracle's rows: a consumer end the oracle gave "
-           "no row for is not counted (admit() refuses it, run._one admits)")
     def test_C2_a_consumer_end_the_oracle_measured_no_row_for_is_not_admitted_in_the_run(self):
         _s, (d, _f, _v) = one({"c0": 1.0, "c1": 1.0}, [F.row("c0", 1.0)],
                               asks=[F.ask("c0"), F.ask("c1")])

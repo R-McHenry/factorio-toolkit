@@ -625,6 +625,14 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
             m.source, m.makes = True, {}
         elif takes and not drives:
             m.sink, m.needs = True, {}
+        if m.takes is None and m.recipe and cat.has_recipe(m.recipe):
+            # what a hand puts into it: its recipe's items (``World.takes`` adds what the game
+            # lets a hand put in beyond them, ``Catalog.hand_takes``). Unset, every machine
+            # took anything, so another net's item on a host's lane read as picked into any
+            # consumer beside it and no host was ever usable (H1, H3)
+            # TEST: H1 H3 tests/test_router_p26_h3_sharing.py (the copper net rides the gears)
+            m.takes = frozenset(i["name"] for i in cat.recipe(m.recipe).get("ingredients") or ()
+                                if i.get("type") != "fluid")
     out.stand_ins = frozenset(stand)
     # a lane group's patch that the ends did not make a pair is laid whole (F1, S2)
     for k in [k for k in patch if "|" in k and k not in flat.pairs]:

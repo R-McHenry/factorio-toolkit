@@ -3,16 +3,17 @@
 
 The design (module ``Pair`` at ``p``): a gear maker feeding a belt maker 32 cells east (``a_gear``,
 the host: a machine's output, so the lane trace knows what is on each lane and one lane is free),
-and a copper chest just below that belt's path feeding a cable maker just above it (``b_cu``).
-Riding the gear belt's free lane costs two hands; a belt of its own costs about 15 belts. The
-router's hosted search does run for ``b_cu`` on this design (``unitroute.HostView`` builds hosts
-for it), but today it lays ``b_cu`` a belt of its own: no design is known on which the router
-lays a rider (NOTES.md, pass 18: "No design made the router lay a rider"). So the first test,
-the precondition that makes the "off" tests mean something, is marked xfail; the "off" tests
-hold the spec's side (no rider, every net its own carriers, the design still complete) and keep
-holding once riding works. Two tests look inside the router (a spy on ``HostView._build``) so that
-"off" is seen to change something today: with sharing on, the copper net's search is offered the
-gear belt as a host; with sharing off at each scope it is offered none.
+and a copper chest just below that belt's path feeding a cable maker above it (``b_cu``), one
+row clear of the belt, so a hand stands between them. Riding the gear belt's free lane costs two
+hands and a belt; a belt of its own costs about 15 belts. With sharing on the router lays
+``b_cu`` on the gear belt (fix pass 28: until then every machine was read as taking any item, so
+the gears on the host's other lane read as picked into the cable maker and the belt maker's hand
+as taking copper, and no host was ever usable; with the cable maker at (26, 2), touching the
+row the gear belt takes, no hand can reach it from the belt and no ride is possible). The "off"
+tests hold the spec's side (no rider, every net its own carriers, the design still complete).
+Two tests look inside the router (a spy on ``HostView._build``): with sharing on, the copper
+net's search is offered the gear belt as a host; with sharing off at each scope it is offered
+none.
 
 tests/test_holds_h.py checks the scopes as settings (``crossing.settings_of``) and routes a
 design on which no net rode either way.
@@ -22,7 +23,6 @@ import unittest
 from fk.router import Options
 from fk.router.options import Scoped
 from tests._judgekit import asks, design, judge, route
-from tests._marks import xfail
 
 SRC = '''
 import Assembler from "machines.fk"
@@ -30,7 +30,7 @@ module Pair box (0, 0) (40, 12) {
   g = Assembler<recipe=iron-gear-wheel> @(2, 5)
   tb = Assembler<recipe=transport-belt> @(34, 5)
   cu = Src<item=copper-plate> @(8, 8)
-  k = Assembler<recipe=copper-cable> @(26, 2)
+  k = Assembler<recipe=copper-cable> @(26, 1)
   net a_gear: g.take rate=1/s -> tb.feed rate=1/s
   net b_cu: cu.take rate=0.5/s -> k.feed rate=0.5/s
 }
@@ -72,8 +72,6 @@ def rides(r):
 
 class SharingOn(unittest.TestCase):
 
-    @xfail("H3: the router lays b_cu its own belt beside the gear belt's free lane; no design "
-           "makes it lay a rider, so sharing off cannot be seen to change a route")
     def test_H3_H1_with_sharing_on_the_copper_net_rides_the_gear_belt(self):
         d, t = built()
         r = route(d, table=t)

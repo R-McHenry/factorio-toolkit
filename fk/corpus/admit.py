@@ -29,7 +29,7 @@ from .. import config
 from ..report import Finding, Result
 
 __all__ = ["Admission", "admit", "short_by_design", "figures", "sushi_of", "sushi_joined",
-           "unsteady", "tolerance_only"]
+           "unsteady", "tolerance_only", "compare"]
 
 
 @dataclass(frozen=True)
@@ -149,31 +149,72 @@ def short_by_design(design, table, own, share=None) -> tuple:
     return tuple(out)
 
 
-def tolerance_only(design, table, own, measurement, share=None) -> bool:
-    """Whether every comparison admission makes with the oracle tolerance holds at ``share``
-    (default ``config.ORACLE_MARK``, REPORT ONLY): each consumer end measures within ``share`` of
-    its own figure in Lua mode, each intermittent connection carries its rate. The corpus report
-    marks an entry that passes these at the mark and not at ``ORACLE``."""
-    # TEST: C2 a consumer at 94.4% of its own figure passes at the mark, not at ORACLE
-    share = config.ORACLE_MARK if share is None else share
+def compare(design, table, own, measurement, share=None) -> tuple:
+    """Part 12's comparisons with the oracle tolerance at ``share`` (default ``config.ORACLE``),
+    the one rule both the corpus run and ``admit`` read (C2): each consumer end of the design
+    within ``share`` of its own figure in Lua mode; an end Lua mode makes nothing at is not met
+    (``makes-nothing``); a consumer end with a figure that the oracle gave no row for is not met;
+    each intermittent connection carries its rate alone. A sushi net is not compared (N10).
+    -> (rows ((port, own figure or asked, measured, within), ...), findings)."""
+    # TEST: C2 a consumer end the oracle gave no row for is a row not met
+    share = config.ORACLE if share is None else share
     fig = figures(own)
     top = ends(design)
     sushi = sushi_of(design, table)
-    for r in getattr(measurement, "rows", ()) or ():
+    rows, findings = [], []
+    rows_of = tuple(getattr(measurement, "rows", ()) or ())
+    for r in rows_of:
         if r.net in sushi:
-            continue
+            continue                # admitted on joining, not against Lua mode (N10)
         if r.intermittent:
-            if r.alone is None or not config.admits(r.asked, r.alone, share):
-                return False
+            ok = bool(r.alone is not None and config.admits(r.asked, r.alone, share))
+            rows.append((r.port, r.asked, r.alone, ok))
+            if not ok:
+                findings.append(Finding("rate-not-carried", r.port,
+                                        f"an intermittent connection carries {r.alone} of its "
+                                        f"rate {r.asked:g}/s alone", step="corpus"))
             continue
         ref = fig.get(r.port)
         if r.role != "consumer" or ref is None or r.port not in top:
             continue
+        got = float(r.got or 0.0)
         if ref <= 0 and r.asked:
-            return False            # Lua mode makes nothing there: nothing is measured
-        if not config.within(float(r.got or 0.0), ref, share):
-            return False
-    return True
+            # TEST: C2 an end Lua mode makes nothing at is not admitted ("not zero")
+            rows.append((r.port, ref, got, False))
+            findings.append(Finding("makes-nothing", r.port,
+                                    f"the design makes nothing there in Lua mode (asked "
+                                    f"{r.asked:g}/s): the route measures nothing (the owner, "
+                                    "2026-12-13: an entry must not be zero)", step="corpus"))
+            continue
+        ok = config.within(got, ref, share)
+        rows.append((r.port, ref, got, ok))
+        if not ok:
+            findings.append(Finding("outside-oracle-tolerance", r.port,
+                                    f"measures {got:g}/s against its own figure {ref:g}/s "
+                                    f"(tolerance {share:.0%})", step="corpus"))
+    seen = {r.port for r in rows_of}
+    for row in getattr(table, "rows", ()) or ():   # no row from the oracle: not met (C2)
+        ref = fig.get(row.port)
+        if row.net in sushi or row.port in seen:
+            continue
+        if row.role != "consumer" or ref is None or row.port not in top:
+            continue
+        seen.add(row.port)
+        rows.append((row.port, ref, None, False))
+        findings.append(Finding("outside-oracle-tolerance", row.port,
+                                f"the oracle measured no row for it; its own figure is "
+                                f"{ref:g}/s", step="corpus"))
+    return tuple(rows), tuple(findings)
+
+
+def tolerance_only(design, table, own, measurement, share=None) -> bool:
+    """Whether every comparison of ``compare`` holds at ``share`` (default
+    ``config.ORACLE_MARK``, REPORT ONLY). The corpus report marks an entry that passes these at
+    the mark and not at ``ORACLE``."""
+    # TEST: C2 a consumer at 94.4% of its own figure passes at the mark, not at ORACLE
+    share = config.ORACLE_MARK if share is None else share
+    rows, _f = compare(design, table, own, measurement, share)
+    return all(ok for *_x, ok in rows)
 
 
 def admit(entry, design, layout, table, *, own=None, measurement=None, judged=None,
@@ -199,48 +240,9 @@ def admit(entry, design, layout, table, *, own=None, measurement=None, judged=No
         judged = api.judge(design, layout, table)
     rows, findings = [], list(short_by_design(design, table, fig))
     findings.extend(unsteady(measurement))
-    top = ends(design)
-    sushi = sushi_of(design, table)
-    for r in measurement.rows:
-        if r.net in sushi:
-            continue                # admitted on joining below, not against Lua mode (N10)
-        ref = fig.get(r.port)
-        if r.intermittent:
-            ok = bool(r.alone is not None and config.admits(r.asked, r.alone))
-            rows.append((r.port, r.asked, r.alone, ok))
-            if not ok:
-                findings.append(Finding("rate-not-carried", r.port,
-                                        f"an intermittent connection carries {r.alone} of its "
-                                        f"rate {r.asked:g}/s alone", step="corpus"))
-            continue
-        if r.role != "consumer" or ref is None or r.port not in top:
-            continue
-        got = float(r.got or 0.0)
-        if ref <= 0 and r.asked:
-            # TEST: C2 an end Lua mode makes nothing at is not admitted ("not zero")
-            rows.append((r.port, ref, got, False))
-            findings.append(Finding("makes-nothing", r.port,
-                                    f"the design makes nothing there in Lua mode (asked "
-                                    f"{r.asked:g}/s): the route measures nothing (the owner, "
-                                    "2026-12-13: an entry must not be zero)", step="corpus"))
-            continue
-        ok = config.within(got, ref, config.ORACLE)
-        rows.append((r.port, ref, got, ok))
-        if not ok:
-            findings.append(Finding("outside-oracle-tolerance", r.port,
-                                    f"measures {got:g}/s against its own figure {ref:g}/s "
-                                    f"(tolerance {config.ORACLE:.0%})", step="corpus"))
-    seen = {r.port for r in measurement.rows}
-    for row in table.rows:          # a consumer the oracle gave no row for is not met (C2)
-        ref = fig.get(row.port)
-        if row.net in sushi:
-            continue
-        if row.role != "consumer" or ref is None or row.port not in top or row.port in seen:
-            continue
-        rows.append((row.port, ref, None, False))
-        findings.append(Finding("outside-oracle-tolerance", row.port,
-                                f"the oracle measured no row for it; its own figure is "
-                                f"{ref:g}/s", step="corpus"))
+    crows, cfind = compare(design, table, fig, measurement, config.ORACLE)
+    rows.extend(crows)
+    findings.extend(cfind)
     srows, sfind = sushi_joined(design, table, measurement)    # provisional (C1/C2/N10)
     findings.extend(sfind)
     for n in judged.nets:           # the reach modes: the judge's connection test (C2)

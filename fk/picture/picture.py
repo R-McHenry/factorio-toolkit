@@ -16,7 +16,6 @@ import os
 import socket
 import subprocess
 import sys
-import tempfile
 import time
 from dataclasses import dataclass
 
@@ -285,7 +284,11 @@ def viewer_state():
 
 
 def stop() -> bool:
-    """Stop the running viewer, if there is one. Returns whether one was running."""
+    """Stop the running viewer, if there is one this toolkit started in its folder (``_ours``):
+    a viewer another process started on the port is never stopped. Returns whether one was
+    running and stopped."""
+    if not _ours(_try({"op": "status"}, timeout=5)):
+        return False
     r = _try({"op": "stop"}, timeout=10)
     if not r:
         return False
@@ -303,8 +306,22 @@ def _port() -> int:
 
 
 def _folder() -> str:
+    """The viewer's folder, its game's write-data with it: ``FK_VIEW_FOLDER``, else
+    ``viewer-PORT`` under the project's ``.game`` folder, where every private game keeps its
+    write-data (``fk.game.server.game_root``, as the planner's and the oracle's games do)."""
+    # TEST: V1 the default folder is under C:\fk\.game (tests/test_picture_p28_viewer.py)
     p = _port()
-    return os.environ.get("FK_VIEW_FOLDER") or os.path.join(tempfile.gettempdir(), f"fk-viewer-{p}")
+    return os.environ.get("FK_VIEW_FOLDER") or os.path.join(_server.game_root(), f"viewer-{p}")
+
+
+def _ours(st) -> bool:
+    """Whether ``st`` (a status reply on the port) is from the viewer this toolkit started in
+    ``_folder()``: the pid it answers with is the one its ``state.json`` names. A viewer another
+    process started (another folder, or no state here) is never reused or stopped."""
+    if not st or not st.get("ok"):
+        return False
+    pid = _state(_folder()).get("pid")
+    return bool(pid) and st["value"].get("pid") == pid
 
 
 def _exe(factorio) -> str:
@@ -358,6 +375,11 @@ def _viewer(factorio=None):
     Nothing is started when the game's executable is not there."""
     exe = _exe(factorio)
     st = _try({"op": "status"}, timeout=5)
+    if st and not _ours(st):
+        # TEST: V8 a viewer this toolkit did not start answers on the port: not used, not stopped
+        who = st.get("value", {}).get("pid") if isinstance(st.get("value"), dict) else None
+        return (f"port {_port()} answers for a viewer this toolkit did not start in "
+                f"{_folder()} (pid {who}): set FK_VIEW_PORT to a free port")
     if st and st["ok"] and st["value"].get("source") == _fingerprint() and st["value"]["alive"]:
         return None
     if st:
