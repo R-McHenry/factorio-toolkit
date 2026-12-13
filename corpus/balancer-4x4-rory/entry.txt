@@ -1,7 +1,7 @@
-# Status 2026-12-13, force research none: admitted. Routes complete at round 1 (one belt from
-# each end to the hand-laid balancer's own belts). Each of the four outputs: judge 15/s, Lua mode
-# 15/s, routed oracle 15.000/s (share 100%); the four lane-fed inputs one cell apart all stand in.
-# The prototype's oracle: 15.0/s each.
+# Status 2026-12-13 (corpus pass 14), force research none: admitted. Routes complete at round 1
+# (one belt from each end to the hand-laid balancer's own belts). Each of the four outputs: judge
+# 15/s, Lua mode 15/s, routed oracle 15.000/s (share 100%); the inputs .i0-.i3 judge 15, oracle 15.
+# No judge fault at the ends (C5). Unchanged against the figures recorded before.
 source design.fk
 layout layout.fkp
 research none

@@ -1194,3 +1194,60 @@ Language proposals, written up and NOT built (each: the entries that want it):
   hands.
 - J1/F1: an edge-port driver of a lane pair (`in a | b`) seeds each lane with its own item
   (`judge.leaks.trace_items`); repro_hand_o: four lane leaks and a short gone, complete.
+
+## Sushi admission; the corpus brought up to date (corpus pass 14, 2026-12-13)
+
+- **Sushi admission (PROVISIONAL, by the overseer, NOT seen by Rory; C1, C2, N10).** A sushi
+  net's connections are admitted on joining: in the routed oracle, its drivers given the oracle's
+  stated trickle (`oracle.SUSHI_TRICKLE`), each item of the net arrives at each of its consumers
+  that takes it and at its end buffer (`Measurement.arrived`), and the net is not among
+  `Measurement.jams`. They are not among the consumers compared with Lua mode, are never short by
+  design, get no share and are not compared with the judge; the design's ordinary ends downstream
+  are compared as usual. In code: `corpus.admit.sushi_of`, `sushi_joined` (findings
+  `sushi-not-joined`, `sushi-jam`), `Admission.sushi`, `DesignResult.sushi`; the corpus line says
+  "sushi joined" / "sushi not joined". Tests: `tests/test_corpus_sushi.py`. Only a sushi net's
+  consumers that the top level names are counted (the oracle drives only the ends). sushi-red is
+  admitted under it (its own figures for a1.feed, a2.feed, end.fill dropped).
+- Admission is stored only for an entry that also routes complete (C1, C6): `admit` itself checks
+  C2's conditions, the drivers store a layout only when the judge said complete too
+  (chain-pmchain meets the oracle figures, 0.748 of 0.75/s, but is not complete).
+- Own figures are refreshed from today's Lua mode under each entry's force, with a reason where
+  they moved (chain-grnchain 7.322 to 7.344: Lua mode under research all now moves the copper
+  cable makers; mod-engmod eng_b 1.244 to 1.261; smelter-stack 7.2 to 7.272; bay-yelbay out_b
+  6.45 to 6.433).
+- bay-yelbay, chain-yelchain and bay-rfbay lost their build scripts (the keep-off ring is not
+  needed now the router stays in the box; with it gone they did nothing a default build would
+  not). bay-yelbay and chain-yelchain route at the same rounds (4, 2) and meet as before.
+- The wide hourglasses (16to16, 24to24, 32to16, 32to32), measured after the router's balancer for
+  a wide net landed: complete at rounds 3, 3, 3, 4 and admitted (least shares 100, 100, 99.6,
+  98.3%). An earlier run of 24to24 on the router in mid-change: complete at round 4, c12.fill
+  1.0 of 2/s; on the landed router, admitted.
+- Held, not admitted although they would meet part 12: chain-rfchain and bay-rfbay. `fk corpus`
+  cannot measure them (the fluid residue fault below); with a scratch workaround they read 71%
+  under the standard measure and 100% after a 72000-tick warm-up (the not-steady fault below).
+  An entry is admitted only on a measurement the toolkit makes as it stands.
+- mod-redmod and chain-pmchain stay uncorrected and unadmitted (C4 corrections stop, above):
+  short on the plastic makers' own take inserters, 4.337 of 4.656/s asked, at every round. In
+  the game their ends are met all the same (chain-pmchain pm 0.748 of 0.75/s; mod-redmod r_a 2.52,
+  r_b 2.08/s after a 72000-tick warm-up): the takes are asked at full speed (A2), the design runs
+  slower inside without starving its ends.
+- Found, not fixed (oracle, O2): a fluid driver metered so that its consumers take all of it keeps
+  a float residue in `Connection.allow` (`min(allow - put, 1.0)`, e.g. 4.86e-08); at the warm-up
+  reset `LUA_SERVICE` op `f` mode `meter` adds it (`op[5] > 0`) and the game refuses: "Fluid
+  amount has to be positive". Every routed fluid entry (mod-redmod, chain-pmchain, chain-rfchain,
+  bay-rfbay) fails `fk corpus` with it. Repro: corpus14 scratch `repro_fluid_amount` (lubricant at
+  1.7/s into one engine assembler).
+- Found, not fixed (oracle, O2/O4): the standard measure (1800-tick warm-up, at most 20 windows)
+  on a deep chain gives up while the factory still fills and reports the mean of the last 10
+  windows (`not-steady`): chain-rfchain frames 0.602/s there, 0.850/s after a 72000-tick warm-up;
+  bay-rfbay 0.62 against 0.87/s. A not-steady figure reads as a route shortfall and a judge fault.
+- Found, not fixed (judge, J1/F1, C5): a lane pair's item graded at the belt's capacity. bay-redbay
+  at round 2 (basic belts): "net c1/cup: complete, can carry 15/s, 13.8/s asked", iron for the
+  science cells' `in iron-plate | copper-plate`; in the game the iron is side-loaded onto the
+  pair's one iron lane, which runs full at 7.5/s; out_a/out_b 5.77 of 8.32/s (69%), the same after
+  a long warm-up. bay-redbay, admitted before at round 4, is recorded as not admitted. Repro:
+  corpus14 scratch `repro_redbay` (the round-2 layout, `peek_trunk.py` reads the belts). A cut-down
+  design (two iron ports and a copper port into two pair ports) does not route at all, so the
+  entry is the smallest repro found.
+- smelter-stack's ore3.take (judge 2.5, oracle 2.163) is now a judge fault at an end: C5 reads the
+  design's ends, and the ore chests are ends (the ask-at-full-speed class, A2).

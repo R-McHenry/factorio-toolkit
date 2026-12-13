@@ -1,6 +1,6 @@
-# Status 2026-12-13, force research none: admitted. Built by build.py (the wall and the bench's
-# box as keep-off cells), complete at round 1. Each of the 12 consumers: judge 1/s, Lua mode 1/s,
-# routed oracle 1/s (share 100%). No judge fault (C5).
+# Status 2026-12-13 (corpus pass 14), force research none: admitted. Built by build.py (the wall and
+# the bench's box as keep-off cells), complete at round 1. Each of the 12 consumers: judge 1/s, Lua
+# mode 1/s, routed oracle 1/s (share 100%). No judge fault at the ends (C5). Unchanged.
 source design.fk
 layout layout.fkp
 script build.py

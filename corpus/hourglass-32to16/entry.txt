@@ -1,11 +1,12 @@
-# Status 2026-12-13, force research none: not admitted. Routes at none of the four rounds: the
-# router stops on its width bound, "net plates width 4: its drivers make 64.0/s, and dealt out to 2
-# belts one gets 32.0/s, more than its two lanes (15.0/s)", in round 4 too, where the tier
-# effort allows fast and express belts (two express belts carry 90/s): the bound is reckoned at the
-# lowest tier (toolkit defect). Lua mode makes every ask (4/s at each of the 16 consumers); nothing is
-# laid, so the oracle reads 0. The prototype: no round (64/s on one trunk).
+# Status 2026-12-13 (corpus pass 14), force research none: admitted. Routes complete at round 3
+# (the wide net gathered into a measured balancer and dealt from it). Each of the 16 consumers:
+# judge 4/s, Lua mode 4/s, routed oracle 3.983 to 4.006/s (least share 99.6%); each of the 32
+# drivers 2/s. No judge fault at the ends (C5). Before: no round. The prototype: no round (64/s on
+# one trunk).
 source design.fk
+layout layout.fkp
 research none
+round 3
 game 2.1.27
 digest a5f71354e7a0eab5
 own c0.fill 4

@@ -1,5 +1,6 @@
-# Status 2026-12-13, force research none: admitted. Routes complete at round 1. Each of the 8
-# consumers: judge 0.8/s, Lua mode 0.8/s, routed oracle 0.8/s (share 100%). No judge fault (C5).
+# Status 2026-12-13 (corpus pass 14), force research none: admitted. Routes complete at round 1.
+# Each of the 8 consumers: judge 0.8/s, Lua mode 0.8/s, routed oracle 0.8/s (share 100%). No judge
+# fault at the ends (C5). Unchanged against the figures before.
 source design.fk
 layout layout.fkp
 research none

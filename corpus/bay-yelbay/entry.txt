@@ -1,16 +1,16 @@
-# Status 2026-12-13, force research all (the old corpus's force, inserter hand 4, bulk hand 12):
-# admitted. Built by build.py (the bay's box as keep-off cells: the router otherwise lays the
-# structures | units lane pair outside the box, through the cells outside h_lds, and the oracle
-# cannot supply h_lds; repro corpus10 scratch repro_yel), complete at round 4. out_a / out_b:
-# judge 6.439/s each (the ask, the old design's figure), Lua mode 6.467 / 6.45/s (28 of 28
-# machines, 12.917/s), routed oracle 6.363 / 6.368/s (98.4% / 98.7%). No judge fault at the ends
-# (C5). The prototype's oracle: 6.4389/s per end (Lua mode).
+# Status 2026-12-13 (corpus pass 14), force research all (the old corpus's force, inserter hand 4,
+# bulk hand 12): admitted. A default build now (the build script with the bay's box as a ring of
+# keep-off cells is gone: the router stays inside the stated box, I1). Complete at round 4. out_a /
+# out_b: judge 6.439/s each (the ask, the old design's figure), Lua mode 6.467 / 6.433/s (28 of 28
+# machines, 12.900/s), routed oracle 6.363 / 6.358/s (98.4% / 98.8%). The other ends: b_rf_in,
+# h_lds, h_pu judge 3.462, 10.386, 6.924/s, oracle 3.462, 10.385, 6.923/s. No judge fault at the
+# ends (C5). The prototype's oracle: 6.4389/s per end (Lua mode).
 source design.fk
 layout layout.fkp
-script build.py
 research all
 round 4
 game 2.1.27
 digest dc5fa86e3be9a1ad
 own .out_a 6.4667
-own .out_b 6.45
+own .out_b 6.4333
+reason 2026-12-13 | own figures re-measured in Lua mode (corpus pass 14) | the own figure is the design's in Lua mode (C2); today's measurement under the entry's force replaces the earlier one

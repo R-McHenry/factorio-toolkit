@@ -1,0 +1,47 @@
+fkp 3 design
+area box 0,0,15,15
+inst a1 module origin 8,5 rot 0 box -1,-1,1,1
+inst a1/m literal origin 8,5 rot 0
+inst a2 module origin 8,10 rot 0 box -1,-1,1,1
+inst a2/m literal origin 8,10 rot 0
+inst cu module origin 3,14 rot 0 box 0,0,0,0
+inst cu/c module origin 3,14 rot 0 box 0,0,0,0
+inst cu/c/m literal origin 3,14 rot 0
+inst end module origin 4,1 rot 0 box 0,0,0,0
+inst end/m literal origin 4,1 rot 0
+inst gear module origin 5,14 rot 0 box 0,0,0,0
+inst gear/c module origin 5,14 rot 0 box 0,0,0,0
+inst gear/c/m literal origin 5,14 rot 0
+net mix
+net packs
+e a1/m/m assembling-machine-2 8,5 recipe=automation-science-pack
+e a2/m/m assembling-machine-2 8,10 recipe=automation-science-pack
+e cu/c/m/m requester-chest 3,14
+e end/m/m iron-chest 4,1
+e gear/c/m/m requester-chest 5,14
+e ~mix/b0 transport-belt 3,12 E net=mix
+e ~mix/b1 transport-belt 4,12 E net=mix
+e ~mix/b2 transport-belt 5,12 net=mix
+e ~mix/b3 transport-belt 5,11 net=mix
+e ~mix/b4 transport-belt 5,10 net=mix
+e ~mix/b5 transport-belt 5,9 net=mix
+e ~mix/b6 transport-belt 5,8 net=mix
+e ~mix/b7 transport-belt 5,7 net=mix
+e ~mix/b8 transport-belt 5,6 net=mix
+e ~mix/b9 transport-belt 5,5 net=mix
+e ~mix/b10 transport-belt 5,4 net=mix
+e ~mix/b11 transport-belt 5,3 W net=mix
+e ~mix/b12 transport-belt 4,3 W net=mix
+e ~mix/i0 fast-inserter 6,11 W net=mix
+e ~mix/i1 fast-inserter 6,6 W net=mix
+e ~mix/i2 fast-inserter 4,2 S net=mix
+e ~mix/i3 fast-inserter 3,13 S net=mix
+e ~mix/i4 fast-inserter 5,13 S net=mix
+e ~packs/b0 transport-belt 13,9 net=packs
+e ~packs/b1 transport-belt 13,8 E net=packs
+e ~packs/b2 transport-belt 14,8 E net=packs
+e ~packs/b3 transport-belt 15,8 E net=packs
+e ~packs/b4 transport-belt 13,6 S net=packs
+e ~packs/b5 transport-belt 13,7 S net=packs
+e ~packs/i0 long-handed-inserter 11,6 W net=packs
+e ~packs/i1 long-handed-inserter 11,9 W net=packs

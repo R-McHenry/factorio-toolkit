@@ -7,6 +7,10 @@
 The judge is accurate when its figure is within the judge tolerance of the oracle's, above or
 below; a larger gap is a fault in the judge or the lane physics, not in the design (C5).
 
+A sushi net (N7) is not among the consumers given a share or compared with the judge: it is
+admitted on joining (``fk.corpus.admit.sushi_joined``; PROVISIONAL, C1/C2/N10), and its result is
+``DesignResult.sushi``.
+
 Code that needs a game (the oracle's measure and Lua mode) takes ``factorio``, the game's
 executable (``fk.oracle`` finds it when None). Nothing here talks to a game itself.
 """
@@ -19,7 +23,7 @@ from dataclasses import dataclass
 from .. import config
 from ..report import Finding, Misuse, Result
 from . import entry as _entry
-from .admit import ends, figures, short_by_design
+from .admit import ends, figures, short_by_design, sushi_joined, sushi_of
 from .rounds import ROUNDS
 
 __all__ = ["DesignResult", "CorpusResult", "run", "route_rounds", "judge_accuracy"]
@@ -32,6 +36,9 @@ class DesignResult:
     round: int | None               # the first round that met its asks (C6)
     shares: tuple = ()              # ((consumer port, carried / own figure), ...) (C1)
     judge_gaps: tuple = ()          # ((port, judge figure, oracle figure, within), ...) (C5)
+    #: a sushi net's consumers on joining (provisional, N10):
+    #: ((net, port, ((item, arrived), ...), joined), ...)
+    sushi: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -55,7 +62,7 @@ def route_rounds(design, table, standing):
     return None, routed, judged
 
 
-def judge_accuracy(judged, measurement, design=None) -> tuple:
+def judge_accuracy(judged, measurement, design=None, table=None) -> tuple:
     """Each connection's judge figure against the oracle's (C5, ``fk.config.JUDGE``):
     ((port, judge figure, oracle figure, within), ...). Given the design, only its ends are
     compared: the oracle drives those at their asks, while a connection inside the design is
@@ -64,8 +71,11 @@ def judge_accuracy(judged, measurement, design=None) -> tuple:
     # TEST: C5 an interior row is not compared when the design is given
     oracle = {r.port: r for r in measurement.rows}
     top = ends(design) if design is not None else None
+    sushi = sushi_of(design, table) if design is not None and table is not None else frozenset()
     out = []
     for r in judged.rows:
+        if getattr(r, "net", None) in sushi:
+            continue                # joining only, no figure (N10, provisional)
         m = oracle.get(r.port)
         if m is None or r.got is None or m.got is None:
             continue
@@ -78,10 +88,13 @@ def judge_accuracy(judged, measurement, design=None) -> tuple:
 
 def _shares(design, table, measurement, fig) -> tuple:
     """For each consumer end of the design: what it carried as a share of its own figure (C1)."""
-    asked = {r.port: r for r in table.rows}
+    sushi = sushi_of(design, table)
+    asked = {r.port: r for r in table.rows if r.net not in sushi}
     top = ends(design)
     out = []
     for r in measurement.rows:
+        if r.net in sushi:
+            continue                # admitted on joining, no share (N10, provisional)
         a = asked.get(r.port)
         if a is None or a.role != "consumer" or a.intermittent or r.port not in top:
             continue
@@ -125,7 +138,7 @@ def _one(e, oracle, factorio, research=None):
         findings.append(Finding("not-complete", e.name, "the design does not route complete in "
                                 f"any of the {len(ROUNDS)} rounds" if not e.script else
                                 "the build does not end complete", step="corpus"))
-    shares, gaps, version = (), (), ""
+    shares, gaps, version, sushi = (), (), "", ()
     if oracle and layout is not None:
         own = e.own or api.lua_mode(design, table, factorio=factorio)
         fig = figures(own)
@@ -133,15 +146,17 @@ def _one(e, oracle, factorio, research=None):
         m = api.measure(design, layout, table, factorio=factorio)
         version = m.game_version
         shares = _shares(design, table, m, fig)
+        sushi, sfind = sushi_joined(design, table, m)      # provisional (C1/C2/N10)
+        findings.extend(sfind)
         if judged is not None:
-            gaps = judge_accuracy(judged, m, design)
+            gaps = judge_accuracy(judged, m, design, table)
             for port, jf, of, ok in gaps:
                 if not ok:
                     findings.append(Finding(
                         "judge-fault", port, f"the judge says {jf:g}/s, the oracle {of:g}/s "
                         f"(tolerance {config.JUDGE:.0%}): a fault in the judge or the lane "
                         "physics, not in the design", step="corpus"))   # C5
-    return DesignResult(e.name, complete, rnd, shares, gaps), findings, version
+    return DesignResult(e.name, complete, rnd, shares, gaps, sushi), findings, version
 
 
 def run(names=None, *, oracle: bool = True, root=None, factorio=None,
@@ -166,6 +181,8 @@ def run(names=None, *, oracle: bool = True, root=None, factorio=None,
         findings.extend(fs)
         version = version or v
         share = (f", least share {min(s for _p, s in d.shares):.0%}" if d.shares else "")
+        if d.sushi:
+            share += (", sushi joined" if all(j for *_x, j in d.sushi) else ", sushi not joined")
         lines.append(f"{e.name}: " + (f"complete at round {d.round}" if d.complete
                                       else "not complete") + share)
         lines.extend(f"  {f.text()}" for f in fs)

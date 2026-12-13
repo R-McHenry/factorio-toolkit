@@ -1,15 +1,18 @@
-# Status 2026-12-13, force research all (the old corpus's force): not admitted. Routes complete at
-# none of the four rounds: the lubricant and acid nets are not routed ("no route: failed"), every
-# item net is. The electric engine and battery cells hold the player's pipe up to the machine's input
-# connection and the player's inserter feeding the machine from the x=9 belt; the router fails a
-# fluid net into a machine the player's own inserter feeds (repro corpus10 scratch repro_fluid_n)
-# and refuses the player's pipe on a machine's connection tile (repro_fluid_q). Without the feeding
-# inserter the item hand into the turned machine is not laid either (repro_hand_o). Lua mode (fluids
-# moved by the script): frames 0.85/s (the ask; 6 of 6 frame makers; batteries 1.383/s). Routed
-# oracle: frames 0 (no fluids). The judge reads frames 0.85/s with both fluid nets unrouted: it
-# grades each net alone. The prototype: complete at round 1, oracle 0.85/s.
+# Status 2026-12-13 (corpus pass 14), force research all (the old corpus's force): not admitted,
+# held on two oracle faults. Routes complete offline at round 2 now (the lubricant and acid nets
+# past the player's pipes and inserters). `fk corpus` cannot measure it: the oracle fails at its
+# warm-up ("Fluid amount has to be positive": a fluid meter's float residue, repro corpus14 scratch
+# repro_fluid_amount). Measured with a scratch workaround that clears that residue (no toolkit
+# edit): frames judge 0.85/s (the ask), Lua mode 0.85/s (4 of 4 battery makers, 1.383/s), routed
+# oracle 0.602/s (71%) under the standard measure (1800-tick warm-up, 20 windows, not steady: the
+# chain is still filling), 0.850/s (100%) after a 72000-tick warm-up. Judge faults at the ends under
+# the standard measure (C5): frames 0.85 against 0.602/s, acid_in 23.237 against 16.667/s; the other
+# ends cu_in 3.792/3.793, fe_in 9.262/9.26, lube_in 8.292/8.15 (judge/oracle). It would meet part 12
+# on the long warm-up; admission waits until the toolkit measures it as it stands. The prototype:
+# complete at round 1, oracle 0.85/s.
 source design.fk
 research all
+round 2
 game 2.1.27
 digest ad3ae060604c85ec
 own .frames 0.85

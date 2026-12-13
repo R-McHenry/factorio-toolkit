@@ -1,13 +1,18 @@
-# Status 2026-12-13, force research all (the old corpus's force): not admitted. Built by build.py
-# (the bay's box as keep-off cells, as bay-yelbay); complete at none of the four rounds: the acid and
-# lubricant nets from the east edge to both chains are not routed ("no route pieces laid and its
-# connections are not joined"), every item net is. The cells are chain-rfchain's, with the same
-# fluid defects (repros corpus10 scratch repro_fluid_n, repro_fluid_q). Lua mode: out_a 0.872/s,
-# out_b 0.867/s (the old 0.87/s asks within tolerance; batteries 2.828/s). Routed oracle: 0 at both
-# ends (no fluids). The prototype: complete at round 1, oracle 0.849/s at each end.
+# Status 2026-12-13 (corpus pass 14), force research all (the old corpus's force): not admitted,
+# held on two oracle faults. A default build now (the build script with the bay's box as a ring of
+# keep-off cells is gone: the router stays inside the stated box, I1). Routes complete offline at
+# round 2 (the acid and lubricant nets are laid now). `fk corpus` cannot measure it: the oracle fails
+# at its warm-up ("Fluid amount has to be positive", repro corpus14 scratch repro_fluid_amount).
+# Measured with a scratch workaround that clears that residue (no toolkit edit): out_a / out_b
+# judge 0.87/s each (the asks), Lua mode 0.872 / 0.867/s (8 of 8 battery makers, 2.828/s), routed
+# oracle 0.618 / 0.620/s (71%) under the standard measure (not steady: still filling), 0.870 /
+# 0.870/s (100%) after a 72000-tick warm-up. Judge faults at the ends under the standard measure
+# (C5): out_a, out_b 0.87 against 0.62/s, f_acid_in 47.567 against 33.933/s; the ore ends and
+# f_lube_in agree. It would meet part 12 on the long warm-up; admission waits until the toolkit
+# measures it as it stands. The prototype: complete at round 1, oracle 0.849/s at each end.
 source design.fk
-script build.py
 research all
+round 2
 game 2.1.27
 digest 5982708b47508806
 own .out_a 0.8722

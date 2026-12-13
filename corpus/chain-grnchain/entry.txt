@@ -1,15 +1,15 @@
-# Status 2026-12-13, force research all (the old corpus's force, inserter hand 4, bulk hand 12):
-# admitted. Routes complete at round 4. .grn: judge 7.32/s, routed oracle 7.287/s (99.5% of own
-# 7.322/s). The own figure is Lua mode's with research none: Lua mode with research all gives 0
-# (copper-cable: 0 of 2 machines; defect of the oracle, repro: fk oracle lua corpus\chain-grnchain\
-# design.fk --research all). 46 judge faults (C5) at interior rows (e.g. ins/1/s.take judge 7/s,
-# oracle 0.69/s). Under research none the design does not complete at any round (inserters carry
-# 2.5 to 2.7/s where the cells move 4 to 17/s) and the routed oracle gives 2.565/s (35%).
+# Status 2026-12-13 (corpus pass 14), force research all (the old corpus's force, inserter hand 4,
+# bulk hand 12): admitted. Routes complete at round 4. .grn: judge 7.32/s (the ask), Lua mode
+# 7.344/s (research all now moves the copper cable makers: 2 of 2 make 14.578/s; before, Lua mode
+# under research all gave 0 and the own figure was research none's 7.322/s), routed oracle 7.280/s
+# (99.1%). The other ends: cu_in judge 5.277, oracle 5.277/s; fe_in judge 25.565, oracle 24.795/s
+# (within C5). No judge fault at the ends.
 source design.fk
 layout layout.fkp
 research all
 round 4
 game 2.1.27
 digest 51c0bff5a7075df1
-own .grn 7.322
+own .grn 7.3444
 reason 2026-12-12 | grn ask 7.513/s to 7.32/s | Lua mode makes 7.322/s of the 7.513/s the 14 pack makers nominally make (short by design, C4); the old oracle measured 7.367/s on its routed layout
+reason 2026-12-13 | own figures re-measured in Lua mode (corpus pass 14) | the own figure is the design's in Lua mode (C2); today's measurement under the entry's force replaces the earlier one

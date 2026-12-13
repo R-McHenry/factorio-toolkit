@@ -1,16 +1,18 @@
-# Status 2026-12-13, force research none: admitted. Routes complete at round 2. The one consumer
-# box1.fill: judge 7.2/s (the ask), Lua mode 7.27/s (own figure 7.2/s, C4 reasons below), routed
-# oracle 7.1/s (99% of 7.2/s). The oracle counts both items of the two-item feed: ore1..ore3 take
-# 2.5, 2.5, 2.27/s (Lua mode 2.49, 2.49, 2.30) and coal1 takes 0.54/s (Lua mode 0.54). 27 judge
-# faults (C5) at interior rows: ore3.take 2.5 against 2.27; the furnace feeds 0.335/s against
-# 0.31/s, falling to 0.19/s at the last pair (smelt/11).
+# Status 2026-12-13 (corpus pass 14), force research none: admitted. Routes complete at round 2. The
+# one consumer box1.fill: judge 7.2/s (the ask), Lua mode 7.272/s (24 of 24 furnaces, 7.283/s; now
+# the own figure, before the ask 7.2/s), routed oracle 7.083/s (97.4%). The drivers: ore1, ore2,
+# ore3, coal1 judge 2.5, 2.5, 2.5, 0.54/s; oracle 2.5, 2.5, 2.163, 0.54/s. One judge fault at the
+# ends (C5): ore3.take judge 2.5/s against the oracle's 2.163/s (the third chest supplies what the
+# first two leave: the furnaces eat 7.28/s in all; the ask-at-full-speed class, A2, NOTES "judge
+# pass 11"; with C5 now read at the ends it counts here).
 source design.fk
 layout layout.fkp
 research none
 round 2
 game 2.1.27
 digest 7d5b343d587eda41
-own box1.fill 7.2
+own box1.fill 7.2722
 reason 2026-12-12 | plates ask 7.5/s to 7.2/s at box1 | Lua mode makes 7.28/s of the 7.5/s the 24 furnaces nominally make (the three ore chests and the coal chest are metered at exactly the furnaces' need), so the ask is short by design (C4)
 reason 2026-12-12 | own figures listed for the consumer ends only | C2 counts the consumers; the drivers' figures were listed by mistake
 reason 2026-12-13 | digest renewed: design.fk was edited after the stored digest (3e65...) was written, with no entry of the edit | its asks are as before (box1.fill 7.2/s, own figure 7.2/s, ore 3 x 2.5/s, coal 0.54/s); this refresh admits a fresh route of the text as it stands
+reason 2026-12-13 | own figures re-measured in Lua mode (corpus pass 14) | the own figure is the design's in Lua mode (C2); today's measurement under the entry's force replaces the earlier one

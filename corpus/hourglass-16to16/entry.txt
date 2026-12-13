@@ -1,9 +1,13 @@
-# Status 2026-12-13, force research none: not admitted. Routes complete at none of the four
-# rounds: p0.take and c15.fill read 1/s of 1.4/s (the hand that fits p0). The last round's layout
-# in the oracle: 1.4/s at c0..c14, 1.0/s at c15 (least share 71%) against Lua mode's 1.4/s each; the
-# judge agrees at every end (C5). The prototype: complete at round 3, oracle 1.394 to 1.403/s.
+# Status 2026-12-13 (corpus pass 14), force research none: admitted. Routes complete at round 3
+# (the wide net under the default reach gathered into a measured balancer and dealt from it, the
+# router of 2026-12-13). Each of the 16 consumers: judge 1.4/s, Lua mode 1.4/s, routed oracle 1.4/s
+# (share 100%); each of the 16 drivers 1.4/s. No judge fault at the ends (C5). Before: complete at
+# no round (p0.take and c15.fill read 1/s of 1.4/s), least share 71%. The prototype: complete at
+# round 3, oracle 1.394 to 1.403/s.
 source design.fk
+layout layout.fkp
 research none
+round 3
 game 2.1.27
 digest 04e1eb6ccf1a52e9
 own c0.fill 1.4

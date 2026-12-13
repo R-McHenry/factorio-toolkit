@@ -1,15 +1,15 @@
-# Status 2026-12-13, force research all (the old corpus's force): not admitted. Routes complete at
-# none of the four rounds: the gas net is not routed ("no route: failed"), every item net is. The
-# plastic cells hold the player's gas pipes up to the plants' input connections and the player's
-# coal inserters; the router fails a fluid net into a machine the player's own inserter feeds
-# (repro corpus10 scratch repro_fluid_n) and refuses the player's pipe on a machine's connection
-# tile (repro_fluid_q). Without the player's pipes and coal hands (the router laying both, as the
-# prototype's cells had it) the gas net is laid but the judge finds 1 of 4 plants joined: the router
-# feeds a plant at the other connection of its merged input box, the judge asks for the port's own
-# (repro_gas_pair/one_cell.fk). Lua mode (fluids moved by the script): r_a 2.522/s, r_b 2.094/s
-# (10 of 10 red circuit makers, 4.611/s; gas taken 57.9 of 63.3/s), so no ask is short by design.
-# Routed oracle: 0 at both ends (no gas, so the factory backs up). The prototype: complete at round
-# 2, oracle r_a 2.522, r_b 2.083/s.
+# Status 2026-12-13 (corpus pass 14), force research all (the old corpus's force): not admitted.
+# Routes complete at none of the four rounds: the design's own plastic output inserters fall short,
+# "short pl/p1/m1.take (and m2, and p2's): net green asked 4.656/s, the route can carry 4.337/s
+# there" (the four plastic makers' takes asked at full speed). Uncorrected by decision (no rate
+# taken from a measurement is written onto a port; asks stay at full speed). Every other net routes,
+# the gas net included (past the player's pipes and coal inserters). Lua mode: r_a 2.522/s, r_b
+# 2.094/s (10 of 10 red circuit makers, 4.611/s). Routed oracle (with a scratch workaround for the
+# oracle's fluid residue fault, repro corpus14 scratch repro_fluid_amount; `fk corpus` itself fails
+# at the warm-up): r_a 2.275, r_b 2.082/s (least share 90%) under the standard measure (not steady),
+# r_a 2.52, r_b 2.08/s after a 72000-tick warm-up. Judge faults at the ends under the standard
+# measure (C5): r_a 2.52 against 2.275/s, gas_in 63.324 against 55.233/s, coal_in 3.166 against
+# 2.933/s. The prototype: complete at round 2, oracle r_a 2.522, r_b 2.083/s.
 source design.fk
 research all
 game 2.1.27

@@ -1,6 +1,7 @@
-# Status 2026-12-13, force research none: admitted. Routes complete at round 1 (the router
-# connects the outer ends to the hand-laid balancer's own belts). Each of the four outputs:
-# judge 15/s, Lua mode 15/s, routed oracle 15.000/s (share 100 percent).
+# Status 2026-12-13 (corpus pass 14), force research none: admitted. Routes complete at round 1 (the
+# router connects the outer ends to the hand-laid balancer's own belts). Each of the four outputs:
+# judge 15/s, Lua mode 15/s, routed oracle 15.000/s (share 100%). No judge fault at the ends (C5).
+# Unchanged against the figures recorded before.
 source design.fk
 layout layout.fkp
 research none
