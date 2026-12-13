@@ -25,7 +25,7 @@ import itertools
 import math
 from dataclasses import dataclass, field
 
-__all__ = ["REACH", "Choice", "Settings", "Option", "options", "room_of", "fits", "rates_of"]
+__all__ = ["REACH", "Choice", "Settings", "Option", "options", "room_of", "fits"]
 
 #: how far each hand reaches over the machine's edge: 1 the near ring, 2 the far ring
 REACH = {"long-handed-inserter": 2}
@@ -128,18 +128,6 @@ def fits(room, short, long_):
     free = edge - short
     near = deep - max(0, short - (edge - deep))
     return long_ <= free + max(0, min(near, free))
-
-
-def rates_of(cat, names, hand=1, bulk_hand=1, onto_belt=False):
-    """{name: items/s one hand moves} at the force's hand sizes (``lanes.inserter_rate``), for
-    the names the catalog knows a rate of."""
-    from .lanes import inserter_rate
-    out = {}
-    for n in names:
-        r = inserter_rate(n, hand, bulk_hand, onto_belt=onto_belt, cat=cat)
-        if r:
-            out[n] = r
-    return out
 
 
 def options(flow, rates, prices=None, room=None, settings=None, most=MOST):

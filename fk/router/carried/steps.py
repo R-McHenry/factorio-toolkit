@@ -76,21 +76,6 @@ class AskTable:
     lines: list = field(default_factory=list)
     checks: list = field(default_factory=list)
 
-    def connection(self, net, connection, role, item=None):
-        """The row of one connection (its first item's, or ``item``'s), or None. ``connection``
-        is the connection key, or the name of an instance that owns one holder on that net in that role."""
-        got = [r for r in self.rows if (r.net, r.role) == (net, role)
-               and (item is None or r.item == item)]
-        for r in got:
-            if r.connection == connection:
-                return r
-        under = [r for r in got if r.kind == "holder" and r.connection.startswith(connection + "/")]
-        return under[0] if len({r.connection for r in under}) == 1 else None
-
-    def of(self, net):
-        """A net's rows, drivers first."""
-        return [r for r in self.rows if r.net == net]
-
 
 @dataclass
 class Laid:

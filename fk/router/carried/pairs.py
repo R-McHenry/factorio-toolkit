@@ -326,7 +326,6 @@ def _clip(ents, laid, cat, margin=4):
     return [e for e in ents if x0 - 6 <= e.x <= x1 + 6 and y0 - 6 <= e.y <= y1 + 6]
 
 
-
 def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=(),
                 port_lanes=True):
     """Does the lane trace put A's items, and only A's, on the left lane and B's on the right at

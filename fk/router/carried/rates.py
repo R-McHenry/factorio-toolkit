@@ -59,7 +59,7 @@ import copy
 import dataclasses
 from dataclasses import dataclass, field
 
-__all__ = ["Model", "solve", "report", "buffer_lines", "open_ports", "open_ports_line"]
+__all__ = ["Model", "solve"]
 
 INF = float("inf")
 DAMPING = 0.5                # scan: a damping factor
@@ -109,33 +109,6 @@ class Model:
     buffer_out: dict = field(default_factory=dict)
     #: 2.1: {(buffer path, item)} that unbounded sources fill through gated nets (``when``)
     buffer_gated: set = field(default_factory=set)
-
-    def rate(self, key, item):
-        """Items/s machine ``key`` makes of ``item``; for a bus port, what passes through it; for a
-        buffer (2.1), what it gives its nets."""
-        if (key, item) in self.buffer_out:
-            return self.buffer_out[(key, item)]
-        m = self.flat.machines[key]
-        if m.extra.get("buffer"):
-            return 0.0
-        if m.extra.get("port"):
-            return self.port_rate(key)
-        return m.makes.get(item, 0.0) * self.util[key]
-
-    def port_rate(self, key):
-        """Items/s through a bus port: what its net delivers into a load, or out of a tap."""
-        m = self.flat.machines[key]
-        item = m.extra["item"]
-        hold = self.flat._in_hold if m.extra["port"] == "load" else self.flat._out_hold
-        nets = [n for n in hold.get((key, item), ()) if n != m.inst]
-        return self.nets[(nets[0], item)].delivered if nets else 0.0
-
-    def inst_rate(self, path, item=None):
-        inst = self.flat.insts[path]
-        if inst.kind == "Bus":                # what passes through the pool
-            return self.nets[(path, inst.params.get("item"))].delivered
-        item = item or primary(self.flat, inst.machines)
-        return sum(self.rate(k, item) for k in inst.machines)
 
 
 def primary(flat, keys):
@@ -201,48 +174,6 @@ def _buffer_view(flat):
             takes=frozenset(items), sink=way in ("in", "inout"), drain=None,
             source=way in ("out", "inout"))
     return out
-
-
-def open_ports(flat):
-    """A sealed module's ports that nothing outside it is wired to, as the stand-ins of a module
-    built alone are (``fk lab``: a source at each open in-port, a sink at each open out-port).
-    -> (view, ins, outs): ``view`` is ``flat`` itself when it has none, else a copy whose open
-    in-ports are unlimited supplies of their items and whose open out-ports are unlimited sinks,
-    each an end of its net inside the module; ``ins`` and ``outs`` are their keys. ``flat`` is
-    not changed. A buffer module's ports and a bus's are left as they are."""
-    driven = {k for net in flat.nets.values() for k, _i in net.consumers}
-    drives = {k for net in flat.nets.values() for k, _i in net.drivers}
-    ins, outs, machines = [], [], dict(flat.machines)
-    for key, m in flat.machines.items():
-        way = m.extra.get("port")
-        if way not in ("in", "out") or m.extra.get("buffer"):
-            continue
-        items = list(dict.fromkeys(m.extra.get("items") or [m.extra.get("item")]))
-        extra = {k: v for k, v in m.extra.items() if k != "port"}
-        extra["open_port"] = way
-        if way == "in" and key not in driven:
-            ins.append(key)
-            machines[key] = dataclasses.replace(m, needs={}, makes={i: INF for i in items},
-                                                sink=False, source=True, drain=None, extra=extra)
-        elif way == "out" and key not in drives:
-            outs.append(key)
-            machines[key] = dataclasses.replace(m, needs={}, makes={}, takes=frozenset(items),
-                                                sink=True, source=False, drain=None, extra=extra)
-    if not ins and not outs:
-        return flat, [], []
-    view = copy.copy(flat)
-    view.machines = machines
-    return view, ins, outs
-
-
-def open_ports_line(ins, outs):
-    """What ``open_ports`` did, in words, for a report's first lines."""
-    parts = []
-    if ins:
-        parts.append(f"each open in-port an unlimited supply ({', '.join(ins)})")
-    if outs:
-        parts.append(f"each open out-port a sink ({', '.join(outs)})")
-    return "; ".join(parts) or "no open ports"
 
 
 def _is_end(flat, key, net):
@@ -796,77 +727,6 @@ def _buffer_flows(flat, machines, ends, stats, util, outs, feeds, sink_share):
     return out, given, {g for g in gated if g[0] in out and out[g[0]][g[1]][0] != INF}
 
 
-def underfed(model, margin=0.05):
-    """[(net, item, can make /s, would take /s)]: a net whose drivers, at what everything else
-    lets them run, make less than its consumers would take (by more than ``margin``), so they run
-    below speed for it. Only where a shortage starts: a net whose drivers an input of theirs holds
-    back is left to that input's own line, so one short ore patch is one line, not one per step
-    down the chain. A bus pool is judged as one net.
-
-    2.0.1 (the first lead run, 2026-10-21): copper was the short plate all run, 40/min from 4
-    drills against the ~75/min red and green asked, and nothing in the design said so; the lead
-    found it from the game's stats."""
-    out = []
-    for ni, st in sorted(model.nets.items()):
-        if model.pools.get(ni, ni) != ni or st.unbounded or st.can_make == INF \
-                or st.would_take <= 0 or st.can_make >= st.would_take * (1.0 - margin):
-            continue
-        drivers = model.ends.get(ni, {}).get("drivers", ())
-        if any((model.binding.get(k) or ("",))[0] == "in" for k in drivers):
-            continue
-        out.append((ni[0], ni[1], st.can_make, st.would_take))
-    return out
-
-
-def carryover(model):
-    """[(net, feed, product, sink, consumers)]: a sink at the end of a belt that brings it a
-    product and also a **feed**, an item machines on the same belt upstream consume (2.0.48, Rory
-    2026-10-26: "the sulfur and blue science are on the same belt which is an issue, and the toolkit
-    should have noticed it too"). What those machines don't take of the feed reaches the sink with
-    the product, fills it, and the belt stops for the product too. Nets joined through a port or a
-    bus are one pool, so a feed that rides a stack's belt from cell to cell is seen at its end. A
-    sink fed one item (the rest of a bus into a chest) is no carryover."""
-    flat = model.flat
-    out = []
-    for name in sorted(flat.nets):
-        net = flat.nets[name]
-        sinks = [k for k, _i in net.consumers if flat.machines[k].sink]
-        if not sinks or len(net.items) < 2:
-            continue
-        feeds, products = {}, set()
-        for item in net.items:
-            pool = model.pools.get((name, item), (name, item))
-            ends = model.ends.get(pool, {})
-            takers = [k for k in ends.get("consumers", ())
-                      if not flat.machines[k].sink and flat.machines[k].needs.get(item, 0) > 0]
-            if takers:
-                feeds[item] = takers
-            if any(flat.machines[k].makes.get(item, 0) > 0 for k in ends.get("drivers", ())):
-                products.add(item)
-        for item, takers in sorted(feeds.items()):
-            for product in sorted(products - {item}):
-                for sink in dict.fromkeys(sinks):
-                    if _filtered_out(flat, sink, item):
-                        continue          # its hands are filtered: the feed stops at the belt's end
-                    row = (name, item, product, sink, takers)
-                    if row not in out:
-                        out.append(row)
-    return out
-
-
-def _filtered_out(flat, sink, item):
-    """Whether a ``set SINK.in: filter=...`` keeps ``item`` out of machine ``sink``."""
-    inst = sink.rsplit("/", 1)[0]
-    for props, scope in getattr(getattr(flat, "circuit", None), "sets", ()) or ():
-        target = f"{scope}/{props.target}" if scope else props.target
-        if target != inst or props.side != "in" or "filter" not in props.attrs:
-            continue
-        allowed = {w.strip() for w in str(props.attrs["filter"]).replace("|", ",").split(",")}
-        if item not in allowed and "circuit" not in allowed:
-            return True
-    return False
-
-
 def _absorbed(flat, ni, pool, ends, util, feeds, outs, sink_share, potential, unbounded,
               machines=None):
     """The row of a net a bus pool absorbed: what its own drivers make and its own consumers take
@@ -983,132 +843,5 @@ def _asserts(model):
 
 
 # -- report ---------------------------------------------------------------------------------------
-def _f(v, scale=1.0):
-    if v == INF:
-        return "unbounded"
-    return f"{v * scale:.3f}"
 
 
-def _why(model, key):
-    b = model.binding.get(key)
-    m = model.flat.machines[key]
-    if m.extra.get("buffer") is True:
-        return "buffer (BUFFER below)"
-    if m.sink:
-        return "sink"
-    if m.source:
-        return "source"
-    if b is None:
-        return "full speed"
-    kind, item, net = b
-    if kind == "duty":
-        # 2.0.63: a DNP machine is laid out but not built: it runs at nothing
-        return "dnp: not built" if m.extra.get("dnp") else f"duty {m.duty:g}"
-    if net is None:
-        return f"{'input' if kind == 'in' else 'output'} {item} has no net"
-    if kind == "in":
-        return f"{item} short on {net}"
-    st = model.nets.get((net, item))
-    return f"{item}: {net} takes {st.delivered:.2f}/s" if st is not None else f"{item} on {net}"
-
-
-def chain(model, path, depth=8):
-    """The binding chain of an instance: what limits it, then what limits that, ..."""
-    flat = model.flat
-    out, seen = [], set()
-    while path and depth > 0 and path not in seen:
-        seen.add(path)
-        depth -= 1
-        inst = flat.insts[path]
-        key = inst.machines[0]
-        u = model.util[key]
-        out.append(f"{path} {u:.3f} ({_why(model, key)})")
-        b = model.binding.get(key)
-        if not b or b[0] != "in" or b[2] is None:
-            break
-        st = model.nets[(b[2], b[1])]
-        drivers = [flat.machines[k].inst for k in model.ends[(b[2], b[1])]["drivers"]]
-        nxt = None
-        for d in drivers:
-            dk = flat.insts[d].machines[0]
-            if model.binding.get(dk) is not None and d not in seen:
-                nxt = d
-                break
-        out.append(f"  <- {b[2]} {b[1]}: supply {_f(st.supply)}/s, consumers would take "
-                   f"{_f(st.would_take)}/s")
-        path = nxt
-    return out
-
-
-def _bus_row(model, path):
-    """A Bus's instance line: what passes through it, and what its pool's loads bring against
-    what its taps would take (the pool's own row, ``fkcore.elaborate._bus_nets``)."""
-    inst = model.flat.insts[path]
-    item = inst.params.get("item")
-    st = model.nets[(path, item)]
-    made = f"{item} " + ("unbounded" if st.delivered == INF else f"{st.delivered * 60:.2f}")
-    return (f"  {path:<18} {'Bus':<12} {len(inst.machines):>3} {'-':>6}  {made:<38} pool: loads "
-            f"bring {_f(st.supply)}/s, taps would take {_f(st.would_take)}/s")
-
-
-def report(model, title=None) -> str:
-    flat = model.flat
-    lines = [f"rates {title or flat.name} (nominal: recipes and rate= only; "
-             f"belt and inserter limits are in the routed section)",
-             f"  solved in {model.passes} passes, last change {model.residual:.1e}"
-             + (f" (damping {model.damping:g}: it swung at {DAMPING:g})"
-                if model.damping != DAMPING else "")
-             + (" NOT SETTLED: these rates are a snapshot of a swing"
-                if model.residual > 1e-6 else ""), ""]
-    lines.append(f"  {'instance':<18} {'kind':<12} {'n':>3} {'util':>6}  {'makes /min':<38} binding")
-    for path, inst in flat.insts.items():
-        if inst.module is not None:
-            continue
-        keys = inst.machines
-        if not keys:
-            continue
-        if inst.kind == "Bus":
-            lines.append(_bus_row(model, path))
-            continue
-        us = [model.util[k] for k in keys]
-        item = primary(flat, keys)
-        made = f"{item} {model.inst_rate(path, item) * 60:.2f}" if item else ""
-        if item and model.inst_rate(path, item) == INF:
-            made = f"{item} unbounded"
-        if path in model.buffers:
-            made = f"{item} {model.inst_rate(path, item) * 60:.2f} out" if item else ""
-        lines.append(f"  {path:<18} {inst.kind:<12} {len(keys):>3} {min(us):>6.3f}  {made:<38} "
-                     f"{_why(model, keys[0])}")
-    lines += ["", f"  {'net':<16} {'item':<26} {'supply/s':>9} {'would take':>10} {'taken/s':>8} "
-                  f"{'sinks/s':>8} {'surplus/s':>9}"]
-    for (net, item), st in model.nets.items():
-        surplus = st.supply - st.delivered if st.supply != INF else INF
-        lines.append(f"  {net:<16} {item:<26} {_f(st.supply):>9} {_f(st.would_take):>10} "
-                     f"{_f(st.demand):>8} {_f(st.to_sinks):>8} {_f(surplus):>9}")
-    if model.buffers:
-        lines += [""] + ["  " + line for line in buffer_lines(model)]
-    if model.asserts:
-        lines += ["", "  asserts"]
-        for text, ok, value, target, op in model.asserts:
-            lines.append(f"  {'PASS' if ok else 'rate-not-met'} {text}: {_f(value, 60)}/min")
-    return "\n".join(lines)
-
-
-def buffer_lines(model):
-    """``BUFFER b: +12.0/min iron-plate (filling)`` per buffer and item (2.1): what comes in
-    minus what goes out, filling, draining or steady. What one unbounded source feeds fills
-    without end."""
-    out = []
-    for path in sorted(model.buffers):
-        for item, (got, gave) in sorted(model.buffers[path].items()):
-            if got == INF:
-                out.append(f"BUFFER {path}: +unbounded/min {item} (filling: an unbounded source "
-                           f"feeds it; gives {gave * 60:.1f}/min)")
-                continue
-            d = (got - gave) * 60
-            how = "filling" if d > 0.05 else "draining" if d < -0.05 else "steady"
-            if (path, item) in model.buffer_gated:
-                how += ", its gated sources top up what goes out"
-            out.append(f"BUFFER {path}: {'+' if d >= 0 else '-'}{abs(d):.1f}/min {item} ({how}: in "
-                       f"{got * 60:.1f}, out {gave * 60:.1f})")
-    return out

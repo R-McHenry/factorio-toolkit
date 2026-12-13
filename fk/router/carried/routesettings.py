@@ -141,32 +141,8 @@ class RouteCtx:
             return self.net_settings.get("", _DEFAULT)
         return self.net_settings.get("", _DEFAULT)
 
-    def key_part(self, unit="") -> tuple:
-        """What a compile-store key says of the settings unit ``unit`` is routed under
-        (``route.unit_parts``): ((scope, the settings' text), ...). ``"."`` is the unit's own
-        (its module's, an outer module's or the build's, whichever reaches it), named
-        only when it is not the default; every scope inside the unit (a module instance, a
-        net) follows under its name from the unit, as the key names the unit's nets. So two
-        instances of one module under one setting key alike (twins), a setting outside the unit
-        is no part of its key, and at the defaults the part is (): a key from before the
-        settings stands."""
-        unit = str(unit or "")
-        base = self.settings_of(unit) if unit else self.net_settings.get("", _DEFAULT)
-        out = [] if base == _DEFAULT else [(".", repr(base))]
-        pre = unit + "/" if unit else ""
-        for scope in sorted(self.net_settings):
-            if scope and scope != unit and scope.startswith(pre):
-                out.append((scope[len(pre):], repr(self.net_settings[scope])))
-        return tuple(out)
 
     # -- derived contexts: a copy for one search, the caller's own untouched -------------------
-    def priced(self, **set_) -> "RouteCtx":
-        """This context at other prices (``priced(ug_open=False, belt=1.0)``), for both
-        searches; a ``tap`` price is the lane search's driver hand's too."""
-        lane = dict(self.lane_costs, **set_)
-        if "tap" in set_:
-            lane["hand"] = set_["tap"]
-        return replace(self, costs=dict(self.costs, **set_), lane_costs=lane)
 
     def softened(self, soft) -> "RouteCtx":
         """This context over a negotiation round's soft ground ({tile: extra cost}): a grid
@@ -177,14 +153,6 @@ class RouteCtx:
     def hosted(self, hosts) -> "RouteCtx":
         """This context for one search over ``hosts`` (a ``unitroute.HostView``, or None)."""
         return replace(self, hosts=hosts)
-
-    def sized(self, need, hand_rate, arms) -> "RouteCtx":
-        """This context with the build's sizing and inserter vectors."""
-        return replace(self, need=need, hand_rate=hand_rate, arms=arms)
-
-    def with_settings(self, settings, scope="") -> "RouteCtx":
-        """This context with ``settings`` for ``scope`` (the build's by default)."""
-        return replace(self, net_settings=dict(self.net_settings, **{scope: settings}))
 
 
 _DEFAULT = NetSettings()

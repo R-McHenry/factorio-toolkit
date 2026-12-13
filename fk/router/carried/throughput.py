@@ -50,7 +50,7 @@ from operator import sub as _sub
 
 from .lanes import INF
 
-__all__ = ["Machine", "Result", "solve", "report", "BIG"]
+__all__ = ["Machine", "Result", "solve", "BIG"]
 
 EPS = 1e-9
 #: an unbounded source (supply INF) puts this much on, so the carriers decide; a required flow of
@@ -95,52 +95,6 @@ class Result:
     settled: bool = True           # the coupling settled within its rounds
     moved: float = 0.0             # how far a grant moved in the last of them
     grant: dict = None             # (machine, "in" | "out", item) -> its grant, 0..1
-
-    def total(self, nid, table=None):
-        return sum((table or self.flow).get(nid, {}).values())
-
-    def _capped(self, nid):
-        return [k for k in (self.edge_cap or {}) if nid in k]
-
-    def load(self, nid):
-        """Flow over capacity: the node's, or the fullest of its capped edges (a splitter half)."""
-        c = self.cap.get(nid, INF)
-        v = 0.0 if c in (0, INF) else self.total(nid) / c
-        for k in self._capped(nid):
-            v = max(v, sum(self.edge_flow.get(k, {}).values()) / self.edge_cap[k])
-        return v
-
-    def required_ratio(self, nid):
-        c = self.cap.get(nid, INF)
-        v = 0.0 if c in (0, INF) else self.total(nid, self.required) / c
-        for k in self._capped(nid):
-            v = max(v, sum((self.required_edge or {}).get(k, {}).values()) / self.edge_cap[k])
-        return v
-
-    def binds(self, nid):
-        """At capacity while more was required through it."""
-        return self.load(nid) >= 1 - 1e-6 and self.required_ratio(nid) > 1 + 1e-6
-
-    def limits(self, nid):
-        """[(side, item)] of a machine's endpoints that hold it at its utilization: an input
-        it is starved of ("in"), an output that backs up ("out")."""
-        u = self.util.get(nid)
-        if u is None or u >= 1 - 1e-6:
-            return []
-        return sorted((s, i) for (m, s, i), g in (self.grant or {}).items()
-                      if m == nid and g <= u + 1e-6)
-
-    def starved(self):
-        """{node: {item: (got, asked)}} of every sink that got less than it asked."""
-        out = {}
-        for nid, items in self.demand.items():
-            for item, want in items.items():
-                if want == INF or want <= EPS:
-                    continue
-                got = self.delivered.get(nid, {}).get(item, 0.0)
-                if got < want - 1e-6:
-                    out.setdefault(nid, {})[item] = (got, want)
-        return out
 
 
 # -- helpers --------------------------------------------------------------------------------------
@@ -898,31 +852,5 @@ def _shares(lg, order, req, req_edge, sup, dem, back_order=None):
 
 
 # -- report ---------------------------------------------------------------------------------------
-def _name(nid):
-    key, lane = nid
-    return f"{key}{'.' + lane if lane else ''}"
 
 
-def report(res, lg, top=8):
-    """Report lines: the starved sinks, the blocked sources and the binding connectors."""
-    lines = []
-    starved = res.starved()
-    for nid in sorted(starved, key=str):
-        for item, (got, want) in sorted(starved[nid].items()):
-            lines.append(f"STARVED {_name(nid)}: {item} {got:.3f}/s of {want:.3f}/s")
-    for nid in sorted(res.supply, key=str):
-        for item, want in sorted(res.supply[nid].items()):
-            if want == INF or want <= EPS:
-                continue
-            gone = res.supplied.get(nid, {}).get(item, 0.0)
-            if gone < want - 1e-6:
-                lines.append(f"BLOCKED {_name(nid)}: {item} {gone:.3f}/s of {want:.3f}/s left")
-    binding = sorted((v for v in lg.nodes if res.binds(v)),
-                     key=lambda v: (-res.required_ratio(v), str(v)))
-    for v in binding[:top]:
-        lines.append(f"BINDS   {_name(v)} ({lg.nodes[v].name}): {res.total(v):.3f}/s at capacity "
-                     f"{res.cap[v]:.3f}/s, {res.total(v, res.required):.3f}/s required "
-                     f"(ratio {res.required_ratio(v):.2f})")
-    if len(binding) > top:
-        lines.append(f"BINDS   ... {len(binding) - top} more")
-    return lines

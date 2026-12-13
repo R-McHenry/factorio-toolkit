@@ -68,26 +68,6 @@ PIPE, PTG = "pipe", "pipe-to-ground"
 #: direction), ...) of each standing pipe-to-ground)
 
 
-def material(word, cat):
-    """(pipe, pipe-to-ground) for ``word``: a pipe entity (``bob-copper-pipe``) or a material
-    (``copper``, ``stone``, ``iron``); empty: the pack's default (pack.json ``pipe``), else iron.
-    ValueError when the catalog has no such pipe or no pipe-to-ground of it."""
-    from fk.facts import pack as packmod
-    asked = str(word or "").strip()
-    word = asked or packmod.facts().get("pipe") or "iron"
-    names = [PIPE] if word == "iron" else [word, f"bob-{word}-pipe", f"sb-{word}-pipe",
-                                             f"{word}-pipe"]
-    for n in names:
-        if cat.has_entity(n) and cat.kind(n) == "pipe":
-            g = f"{n}-to-ground"
-            if cat.has_entity(g) and cat.kind(g) == "pipe-to-ground":
-                return n, g
-            if asked:
-                raise ValueError(f"route(pipe={word!r}): {n} has no {g} in the catalog")
-    if not asked:
-        return PIPE, PTG             # the pack's default, on a catalog without it: iron
-    raise ValueError(f"route(pipe={word!r}): no pipe of that name or material in the catalog "
-                     "(iron, copper, stone, or an entity such as bob-copper-pipe)")
 _CARRIERS = ("pipe", "pipe-to-ground", "pump")
 #: SPEC U4: what one unit of ``route --group-budget`` buys a failed fluid net in net searches (the
 #: word was seconds until router 5.0; a fluid net of a small unit searches in about 50 ms)
@@ -939,29 +919,6 @@ class Pass:
                 self._ends[net] = str(exc)
         return self._ends[net]
 
-    def judge(self, net, carriers, ground):
-        """``fkcore.connect`` on ``ground`` with ``carriers`` as the net's route: None when it
-        connects the net and spills nowhere, else the reason (a twin's or the store's routes,
-        moved here, are judged as any route)."""
-        return _judge(self.cat, ground, [], self.flat, net, list(carriers), self.edges)
-
-    def adopt(self, net, carriers):
-        """Put ``net``'s carriers (laid elsewhere) in the world: their tiles its own, its
-        pipe-to-ground ends and pair spans known, so what is routed next keeps off them."""
-        w = self.w
-        for e in carriers:
-            for t in fkpmod.tiles_of(self.cat, e):
-                w.owner[t] = net
-            if e.name == PTG or self.cat.kind(e.name) == "pipe-to-ground":
-                w.ends[_axis(e.dir or 0)] |= fkpmod.tiles_of(self.cat, e)
-        g = connectmod.graph(list(carriers), self.cat, None)
-        by_key = {e.key: e for e in carriers}
-        for a, b in sorted(g.fluid_pairs.items()):
-            if a < b and a in by_key and b in by_key:
-                ea, eb = by_key[a], by_key[b]
-                ta = (math.floor(float(ea.x)), math.floor(float(ea.y)))
-                tb = (math.floor(float(eb.x)), math.floor(float(eb.y)))
-                w.spans[_axis(ea.dir or 0)] |= set(_between(ta, tb))
 
     def lay(self, order, ground=None, budget=None, which="fluid pass"):
         """Route the fluid nets ``order`` in the world (see the class): -> (added {net: [Entity]},

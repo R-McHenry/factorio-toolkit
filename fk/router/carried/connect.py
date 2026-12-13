@@ -98,7 +98,7 @@ from .fkp import _natural_key as natural_key
 from .templates import CONTACT
 
 __all__ = ["Node", "Graph", "Leak", "NetReport", "Report", "graph", "connect", "endpoints",
-           "endpoint_box", "one_inserter", "cut_off", "HOLDER_TYPES", "REACH"]
+           "endpoint_box", "HOLDER_TYPES", "REACH"]
 
 _STEP = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
 _BELTS = frozenset({"transport-belt", "underground-belt", "splitter"})
@@ -172,10 +172,6 @@ class Graph:
     #: [(a, b)]: the same with ends between them: they link when built before those
     order: list = field(default_factory=list)
 
-    @property
-    def unpaired(self):
-        return [k for k, n in self.nodes.items() if n.kind == "underground-belt"
-                and k not in self.pairs]
 
     def fluid_reach(self, starts, net, owners):
         """Every fluid box reached from ``starts`` (``(key, box)``) along the fluid moves, passing
@@ -258,10 +254,6 @@ class NetReport:
     def connected(self):
         return self.pairs > 0 and self.reached == self.pairs
 
-    @property
-    def status(self):
-        return "connected" if self.connected else "open" if self.reached else "unrouted"
-
 
 @dataclass
 class Report:
@@ -269,22 +261,6 @@ class Report:
     nets: dict                     # name -> NetReport
     leaks: list                    # [Leak]
     checks: list                   # [Check]: per net UNROUTED/OPEN and its LEAKs
-
-    def lines(self):
-        return [str(c) for c in self.checks]
-
-    def summary(self):
-        count = {s: sum(r.status == s for r in self.nets.values())
-                 for s in ("connected", "open", "unrouted")}
-        edges = sum(len(v) for v in self.graph.succ.values())
-        text = (f"{len(self.nets)} nets: {count['connected']} connected, {count['open']} open, "
-                f"{count['unrouted']} unrouted; {len(self.leaks)} SPILL; "
-                f"{len(self.graph.nodes)} entities, {edges} edges, "
-                f"{len(self.graph.pairs) // 2} underground pairs")
-        if self.graph.boxes:
-            text += (f"; {len(self.graph.boxes)} fluid boxes, {len(self.graph.joins)} fluid joins, "
-                     f"{len(self.graph.fluid_pairs) // 2} pipe-to-ground pairs")
-        return text
 
 
 # -- the graph ------------------------------------------------------------------------------------
@@ -1084,116 +1060,11 @@ def _status_line(r):
     return Check("no-route" if r.reached == 0 else "partly-connected", f"net {r.name}", msg)
 
 
-def cut_off(rep, makers):
-    """The makers among ``makers`` (machine keys) whose product reaches none of the consumers of a
-    net they drive, from a :func:`connect` report: [(maker, net, consumers)], in net order. One
-    consumer reached is enough (the net's partly-connected line names the pairs it misses). A net with no
-    consumers is no-route already; a maker not in the layout is the net's "not in the layout".
-
-    2.0.12 (the solo run, 2026-10-23 23:23): Mall4 went out with its products belt unrouted, and
-    its makers had no output."""
-    out = []
-    for name, r in rep.nets.items():
-        if not r.consumers:
-            continue
-        missed = {}
-        for d, _c in r.unreached:
-            missed[d] = missed.get(d, 0) + 1
-        out += [(d, name, len(r.consumers)) for d in r.drivers
-                if d in makers and d not in r.missing and missed.get(d, 0) >= len(r.consumers)]
-    return out
-
-
-def one_inserter(ents, cat, nets):
-    """The nets of ``nets`` ({net: (drivers, consumers)}, :func:`endpoints`) laid as one inserter
-    from source to sink: every carrier of the net an inserter that picks from one of its drivers
-    and drops straight into one of its consumers, and every consumer reached that way. -> {net}.
-
-    2.0 (Rory, 2026-10-21): the only route on which a mixed net can't clog. An inserter takes only
-    what its sink accepts, but only when the multi-item source and the sink both touch it; a belt
-    in between, or a second inserter (a chain, a hub chest), loses that."""
-    g = ents if isinstance(ents, Graph) else graph(ents, cat)
-    carried = {}
-    for key, n in g.nodes.items():
-        if n.carrier:
-            for net in n.nets:
-                carried.setdefault(net, []).append(key)
-    out = set()
-    for net, (drivers, consumers) in nets.items():
-        drivers, consumers = set(_keys(drivers)), set(_keys(consumers))
-        keys = carried.get(net)
-        if not keys or not drivers or not consumers:
-            continue
-        reached = set()
-        for key in keys:
-            src = [m for m, via in g.pred.get(key, ()) if via == "pickup"]
-            dst = [m for m, via in g.succ.get(key, ()) if via == "drop"]
-            if g.nodes[key].kind != "inserter" or len(src) != 1 or len(dst) != 1 \
-                    or src[0] not in drivers or dst[0] not in consumers:
-                break
-            reached.add(dst[0])
-        else:
-            if reached == consumers:
-                out.add(net)
-    return out
-
-
 #: 3.0: a pipe segment (pipes, pipes-to-ground and tanks joined, a pump or a machine ends one)
 #: that spreads outside a 320x320-tile area (10x10 chunks) carries nothing until a pump breaks it
 #: up (Factorio 2.0, wiki "Fluid system": inside a segment flow has no length limit)
 PIPE_EXTENT = 320
 _RUN_KINDS = frozenset({"pipe", "pipe-to-ground", "storage-tank"})
-
-
-def pipe_runs(g):
-    """[(keys, (x0, y0, x1, y1), nets)] of the layout's pipe segments: the pipes, pipes-to-ground
-    and tanks of graph ``g`` joined to each other; a pump or a machine between two is a boundary.
-    The box is in tiles, inclusive."""
-    parent = {}
-
-    def find(x):
-        parent.setdefault(x, x)
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-    runs = [k for k, n in g.nodes.items() if n.kind in _RUN_KINDS]
-    for k in runs:
-        find(k)
-    for (a, _ba), (b, _bb), _via in g.joins:
-        if g.nodes[a].kind in _RUN_KINDS and g.nodes[b].kind in _RUN_KINDS:
-            parent[find(a)] = find(b)
-    for a, b in g.fluid_pairs.items():
-        if a in parent and b in parent:
-            parent[find(a)] = find(b)
-    groups = {}
-    for k in runs:
-        groups.setdefault(find(k), []).append(k)
-    out = []
-    for keys in groups.values():
-        tiles = [t for k in keys for t in g.nodes[k].tiles]
-        xs, ys = [t[0] for t in tiles], [t[1] for t in tiles]
-        nets = sorted({n for k in keys for n in g.nodes[k].nets})
-        out.append((sorted(keys, key=natural_key), (min(xs), min(ys), max(xs), max(ys)), nets))
-    return out
-
-
-def long_pipes(g):
-    """``pipe-too-long`` checks: each pipe segment wider or taller than ``PIPE_EXTENT`` tiles."""
-    out = []
-    for keys, (x0, y0, x1, y1), nets in pipe_runs(g):
-        w, h = x1 - x0 + 1, y1 - y0 + 1
-        if max(w, h) <= PIPE_EXTENT:
-            continue
-        where = "net " + ", ".join(nets) if nets else f"pipes from {keys[0]}"
-        need = -(-max(w, h) // PIPE_EXTENT) - 1
-        out.append(Check("pipe-too-long", where,
-                         f"one pipe segment of {len(keys)} pipes spans {w}x{h} tiles "
-                         f"({x0},{y0} to {x1},{y1}): past {PIPE_EXTENT}x{PIPE_EXTENT} the game "
-                         f"moves no fluid through it at all. At least {need} pump"
-                         f"{'s' if need != 1 else ''} in it: routing.fk's InlinePump in the net's "
-                         "chain (net N: a -> pp -> b), or a Pump between two nets"))
-    return out
 
 
 def connect(ents, cat, nets=None, ports=None, modes=True) -> Report:

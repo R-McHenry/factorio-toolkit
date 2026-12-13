@@ -589,15 +589,6 @@ class PairSeed:
     first: dict = field(default_factory=dict)
     second: dict = field(default_factory=dict)
 
-    def of(self, order):
-        """{id: Standing} for ``order`` (the ids, the first searched first)."""
-        out = {}
-        for k, me in enumerate(order):
-            st = (self.first if k == 0 else self.second).get(me)
-            if st is not None:
-                out[me] = st
-        return out
-
 
 def _lanes(cat, job, ctx, grid, delta, tier0=0, links_=(), ridden=(), taken=(), standing=None,
            straight=False):

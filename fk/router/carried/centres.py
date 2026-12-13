@@ -25,7 +25,7 @@ from fk.geom import cells as _cells
 from . import fkp as _fkp
 from fk.geom import frame as _frame
 from .fkp import *
-from .fkp import FkpError, InvariantError, CARRIER_TYPES, LANE_TYPES, RAILS, COLOURS, DIRS, machine_pump, rails_share, Cover, Plot, PortRec, Mark, WireNet, Wire
+from .fkp import FkpError, InvariantError, CARRIER_TYPES, LANE_TYPES, RAILS, COLOURS, DIRS, rails_share, Cover, Plot, PortRec, Mark, WireNet, Wire
 from fk.geom.transform import Transform as _Transform
 
 #: the modules that hold centres: the router (zone 3) and the judge code it calls

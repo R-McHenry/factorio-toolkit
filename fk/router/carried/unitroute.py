@@ -125,12 +125,10 @@ from __future__ import annotations
 
 from . import centres as fkpmod
 
-__all__ = ["NEG_ROUNDS", "NEG_PRES", "NEG_GROW", "NEG_HIST", "UnitState", "holds", "tile_of",
-           "Soft", "unblocked",
-           "negotiate", "clashes", "settle", "tighten", "ordered", "swap", "fits",
-           "ring_price",
-           "World", "HostView", "Ride", "hands_of", "ride_tag", "with_rider", "route_net_of",
-           "HOST_MAX"]
+__all__ = ["NEG_ROUNDS", "NEG_PRES", "NEG_GROW", "NEG_HIST", "UnitState", "holds", "Soft",
+           "unblocked", "negotiate", "clashes", "settle", "tighten", "ordered", "swap", "fits",
+           "ring_price", "World", "HostView", "Ride", "hands_of", "ride_tag", "with_rider",
+           "route_net_of", "HOST_MAX"]
 
 #: rounds, the price of a tile another net holds (x2 each round), the history a contested tile adds
 NEG_ROUNDS, NEG_PRES, NEG_GROW, NEG_HIST = 8, 1.0, 2.0, 1.0
@@ -195,11 +193,6 @@ def unblocked(soft, blocked):
     if isinstance(soft, Soft):
         return soft.without(blocked)
     return {t: c for t, c in soft.items() if t not in blocked}
-
-
-def tile_of(res):
-    """The tile of a negotiation resource: a lane slot's or the tile itself."""
-    return (res[0], res[1])
 
 
 def ring_price(rings):

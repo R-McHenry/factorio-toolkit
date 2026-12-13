@@ -48,8 +48,7 @@ from dataclasses import replace
 
 from .handopts import Choice
 
-__all__ = ["SETTINGS", "HAND_SETTINGS", "RETIRED", "parse", "text", "laid", "diff", "of_flat",
-           "resolve", "routing", "accepted", "own_base", "used", "relaid", "is_setting"]
+__all__ = ["SETTINGS", "HAND_SETTINGS", "RETIRED", "laid", "of_flat", "resolve", "routing"]
 
 #: the settings that are a ``Choice`` of ``NetSettings`` itself
 SETTINGS = ("ground", "share")
@@ -68,137 +67,8 @@ RETIRED = {
 _ANY = ("auto", "off")
 
 
-def is_setting(word):
-    """Whether ``word`` names a setting: one of ``SETTINGS`` or ``HAND_SETTINGS``, or an
-    inserter."""
-    return word in SETTINGS or word in HAND_SETTINGS or _is_hand(word)
-
-
 def _is_hand(word):
     return isinstance(word, str) and word.endswith("inserter")
-
-
-def _names():
-    return ", ".join(HAND_SETTINGS + SETTINGS) + ", or an inserter's name"
-
-
-def _number(tok, what):
-    try:
-        v = float(tok)
-    except (TypeError, ValueError):
-        raise ValueError(f"{what} needs a number, got {tok!r}") from None
-    if v != v or v in (float("inf"), float("-inf")):
-        raise ValueError(f"{what} needs a number, got {tok!r}")
-    return int(v) if v == int(v) else v
-
-
-def _mode(name, tok):
-    """``tok`` as setting ``name``'s mode, or a ValueError that says what the setting takes."""
-    if tok in _ANY:
-        return tok
-    if name == "far":
-        if tok == "last":
-            return tok
-        takes = "auto, off or last (a long hand only where no short one routes)"
-    elif name == "count":
-        try:
-            n = _number(tok, "count")
-        except ValueError:
-            n = None
-        if isinstance(n, int) and n >= 1:
-            return n
-        takes = "auto, off or a whole number of hands"
-    elif name == "ground":
-        if tok == "negotiate":
-            return tok
-        takes = ("negotiate (the default: the nets negotiate as they are laid) or off (each net "
-                 "laid once, in order)")
-    elif _is_hand(name):
-        if tok == "only":
-            return tok
-        takes = "auto, off or only (no other inserter type is laid)"
-    else:
-        takes = "auto or off"
-    raise ValueError(f"{name} {tok}: {name} takes {takes}")
-
-
-def _weight(name, tok):
-    w = _number(tok, f"{name} weight")
-    if w <= 0:
-        raise ValueError(f"{name} weight {tok}: a weight is above 0 (1 is the plain price)")
-    return w
-
-
-def _retired(word):
-    return f"{word}: no such setting: {RETIRED[word]}"
-
-
-def parse(text_, lenient=False):
-    """The settings ``text_`` writes: ((name, mode, weight, accept), ...) in the order written.
-    A ValueError names what is wrong, in the designer's words. ``lenient``: a retired word
-    (``RETIRED``) is passed over, not refused (a net file written before 12-08)."""
-    out = []
-    for raw in str(text_ or "").split(","):
-        toks = raw.replace("=", " ").replace("*", " weight ").replace("+", " ").split()
-        if not toks:
-            continue
-        head, rest = toks[0], toks[1:]
-        if head == "accept":
-            if not rest:
-                raise ValueError(f"accept names a setting, like accept share (one of {_names()})")
-            for r in rest:
-                if r in RETIRED:
-                    if lenient:
-                        continue
-                    raise ValueError(f"accept {_retired(r)}")
-                if not is_setting(r):
-                    raise ValueError(f"accept {r}: {r} is no setting (one of {_names()})")
-                out.append((r, None, None, True))
-            continue
-        if head in RETIRED:
-            if lenient:
-                continue
-            raise ValueError(_retired(head))
-        if not is_setting(head):
-            raise ValueError(f"{raw.strip()}: {head} is no setting (one of {_names()}, or accept)")
-        if not rest:
-            raise ValueError(f"{head}: say what of it, like {head} off, {head} weight 2 or "
-                             f"{head} accept")
-        mode = weight = accept = None
-        k = 0
-        while k < len(rest):
-            tok = rest[k]
-            if tok == "weight":
-                if weight is not None or k + 1 >= len(rest):
-                    raise ValueError(f"{raw.strip()}: weight is written once, with a number")
-                weight = _weight(head, rest[k + 1])
-                k += 2
-                continue
-            if tok == "accept":
-                accept = True
-            elif mode is None:
-                mode = _mode(head, tok)
-            else:
-                raise ValueError(f"{raw.strip()}: {head} has one mode, got {mode} and {tok}")
-            k += 1
-        out.append((head, mode, weight, accept))
-    return tuple(out)
-
-
-def text(settings):
-    """``settings`` as ``parse`` reads them: ``far off, ground weight 2, share accept``."""
-    out = []
-    for name, mode, weight, accept in settings or ():
-        parts = [name]
-        if mode is not None:
-            parts.append(str(mode))
-        if weight is not None:
-            parts.append(f"weight {weight:g}")
-        if accept:
-            parts.append("accept")
-        if len(parts) > 1:
-            out.append(" ".join(parts))
-    return ", ".join(out)
 
 
 def _choice(old, mode, weight, accept):
@@ -238,27 +108,6 @@ def _choices(s):
     return out + [(r, getattr(s, r)) for r in SETTINGS]
 
 
-def diff(s, base=None):
-    """The settings that lay ``base`` (the defaults) into ``s``: what a net file records as the
-    settings its route was laid under. () for the base itself."""
-    base = base if base is not None else _base()
-    out = []
-    was = dict(_choices(base))
-    for name, c in _choices(s):
-        old = was.get(name, Choice())
-        if c == old:
-            continue
-        out.append((name, None if c.mode == old.mode else c.mode,
-                    None if c.weight == old.weight else c.weight,
-                    None if c.accept == old.accept else c.accept))
-    for name in was:
-        if _is_hand(name) and name not in s.hands.types and was[name] != Choice():
-            out.append((name, "auto", 1.0, False))
-    # an accept taken back is not a word (accept is only ever set): written as the mode alone
-    return tuple((r, m, w, a if a else None) for r, m, w, a in out
-                 if not (m is None and w is None and not a))
-
-
 def routing(s):
     """``s`` without its accepts: what the search lays by. Two with the same ``routing`` lay the
     same route; an ``accept`` only changes how a shortfall reads."""
@@ -269,27 +118,6 @@ def routing(s):
     return got
 
 
-def accepted(s):
-    """The settings of ``s`` set to ``accept``, hands first."""
-    return tuple(name for name, c in _choices(s) if c.accept)
-
-
-def limits(s, base=None):
-    """What ``s`` caps beyond the defaults, in words, for the judge (SPEC J3: a shortfall no
-    stated bound proves reads limited by setting): every setting turned off, fixed or accepted.
-    () at the defaults."""
-    base = base if base is not None else _base()
-    was = dict(_choices(base))
-    out = []
-    for name, c in _choices(s):
-        if c.accept:
-            out.append(f"accepted: {name}")
-        elif c.mode != was.get(name, Choice()).mode and c.mode not in ("auto", "negotiate",
-                                                                         "last"):
-            out.append(f"{name} {c.mode}")
-    return tuple(out)
-
-
 # -- the settings of a design ---------------------------------------------------------------------
 def of_flat(flat):
     """({body or instance path: settings}, {net: settings}) the source of ``flat`` writes: its
@@ -297,28 +125,6 @@ def of_flat(flat):
     modules = {k: tuple(v) for k, v in (getattr(flat, "ladders", None) or {}).items() if v}
     nets = {k: tuple(v) for k, v in (getattr(flat, "net_ladders", None) or {}).items() if v}
     return modules, nets
-
-
-def own_base(flat, net, base=None):
-    """The defaults a net file's ``used`` line is written against."""
-    return base if base is not None else _base()
-
-
-def used(flat, net, s):
-    """The text of a net file's ``used`` line: what ``s`` (the settings ``net`` is routed
-    under) sets beyond the defaults. "" when nothing."""
-    return text(diff(s, own_base(flat, net)))
-
-
-def relaid(flat, net, s, was):
-    """Whether ``net``'s route, laid under the settings its file's ``used`` line records
-    (``was``), is to be laid again under ``s``: the two differ in more than an accept
-    (``routing``). A line that does not read counts as other settings."""
-    try:
-        then = laid(own_base(flat, net), parse(was, lenient=True))
-    except ValueError:
-        return True
-    return routing(then) != routing(s)
 
 
 def _inside(path, scope):

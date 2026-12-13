@@ -16,8 +16,8 @@ import contextlib
 from dataclasses import dataclass, field
 
 __all__ = ["HANDS", "POLES", "FAMILIES", "LIBRARY", "ANY", "BEST", "Snapshot", "AvailError",
-           "is_any", "is_best", "buildable", "locked", "choose", "drain", "install", "snapshot",
-           "using", "set_unread", "unread", "state", "restore"]
+           "is_any", "is_best", "buildable", "choose", "install", "snapshot", "using",
+           "set_unread", "state", "restore"]
 
 #: short hands, LOWEST first: ``any`` is the cheapest the force can build, and the hands step
 #: raises a connector whose flow needs a faster one. ``best`` asks for the other end.
@@ -53,15 +53,10 @@ class Snapshot:
     tick: int = 0
     when: str = ""
 
-    def known(self, name):
-        return self.sup is not None and name in self.sup
 
     def buildable(self, name, need=1):
         """True when ``name`` is in the set passed in (None: False, as with nothing read)."""
         return self.known(name)
-
-    def locked(self, name):
-        return False
 
 
 _snapshot = Snapshot()
@@ -103,18 +98,9 @@ def set_unread(picks):
     return dict(_unread)
 
 
-def unread():
-    return dict(_unread)
-
-
 def buildable(name, need=1):
     """True when ``name`` is in the passed-in set (nothing passed in: False)."""
     return _snapshot.buildable(name, need)
-
-
-def locked(name):
-    """Always False: a passed-in set has no research state."""
-    return False
 
 
 @contextlib.contextmanager
@@ -168,8 +154,3 @@ def _say(line):
     return line
 
 
-def drain():
-    """The notes of the choices made since the last drain, each once."""
-    global _notes
-    out, _notes = _notes, []
-    return out
