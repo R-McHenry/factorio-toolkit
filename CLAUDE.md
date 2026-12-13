@@ -77,8 +77,10 @@ The first pass is fast and runs on intuition.
   `# TEST: <promise id> <what it would check>`.
 - **Stubs are fine.** A function not yet written raises `NotImplementedError` under a
   `# STUB: <what it will do>` comment, so `STUB` and `TEST` can each be found with one search.
-- **No game.** There is no game server in this pass. Code that talks to a game is written from
-  the prototype and the measured facts.
+- **A private game.** The project may run its own headless Factorio server on this laptop
+  (2.1.27, `C:\Program Files (x86)\Steam\steamapps\common\Factorio\bin\x64\factorio.exe`), with
+  its write-data under `C:\fk\.game`, started without a console window and stopped by the
+  script that started it. Other `factorio.exe` processes on the laptop belong to other work.
 - **One cheap signal:** the package imports.
 
 The work continues past the skeleton into the interior without a pause between them. Commits go
