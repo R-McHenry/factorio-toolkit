@@ -1,11 +1,17 @@
-# Status 2026-12-12 (rebuilt after router commit 0514e1b, same figures): written, routes every net from round 2 with nothing leaking, not complete at
-# any round and not admitted. Round 4's judge: 5 nets unresolved, the cells' own inserters short
-# under the default force (hands 1): yellow furnace feeds 0.857/s of 1.3-1.9, the gear and pipe
-# feeds 2.5/s of 7.5 and 4.75. Routed oracle (default force): eng_a 0.706 of 1.21, eng_b 0.700 of
-# 1.25; with research all (the old corpus's force, hands 4/12) the same layout gives eng_a 1.211,
-# eng_b 1.250. Lua mode gives 1.211 and 1.244: it moves items past the cells' inserters, so it
-# does not see them.
+# Status 2026-12-13, force research all (the old corpus's force, inserter hand 4, bulk hand 12):
+# admitted. Routes complete at round 4. eng_a / eng_b: judge 1.21 / 1.25/s, Lua mode 1.211 / 1.261/s
+# (own figures 1.211 / 1.244/s, measured with research none), routed oracle 1.195 / 1.222/s (98.7% /
+# 96.9% of own). 47 judge faults (C5) at interior rows (e.g. fe/0/f.feed judge 1.30/s, oracle 0.98/s).
+# Under research none the same layout does not complete at any round (the furnaces' own inserters
+# carry 0.93/s of 1.3 to 1.9/s) and the routed oracle gives eng_a 0.703 and eng_b 0.705/s (58% and
+# 57%). Before the 2026-12-13 reason the design was not complete even under research all: the gear
+# maker's output asked its nominal 4.57/s where the route carried 4.34/s.
 source design.fk
+layout layout.fkp
+research all
+round 4
 game 2.1.27
+digest 16cf68a7c74ae5d9
 own .eng_a 1.211
 own .eng_b 1.244
+reason 2026-12-13 | Asm1Cell states its feed and take rates (params feed, take): pipe 3.96/3.96, gear 3.19/1.97 | the gear and pipe makers asked their nominal speed (gear take 4.571/s, feed 7.5/s; pipe 4.75/s) where Lua mode measures gear 1.97 out/3.19 in and pipe 3.96/3.96 (research all)

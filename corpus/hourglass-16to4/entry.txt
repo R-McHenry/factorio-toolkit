@@ -1,8 +1,11 @@
-# Status 2026-12-12 (rebuilt after router commit 0514e1b, same figures): written, not admitted. Rounds 1-4 lay the same layout: one yellow belt that
-# every producer's long-handed inserter drops onto from the west, so all 8.8/s ride one lane
-# (7.5/s). Oracle: c0..c2 2.2, c3 0.9 (7.5/s in all). Judge: every consumer 0.9, every producer 0.
+# Status 2026-12-13, force research none: admitted. Routes complete at round 1. Each of the 4
+# consumers: judge 2.2/s, Lua mode 2.2/s, routed oracle 2.2/s (share 100%). No judge fault (C5).
 source design.fk
+layout layout.fkp
+research none
+round 1
 game 2.1.27
+digest b94d344fc6d0805d
 own c0.fill 2.2
 own c1.fill 2.2
 own c2.fill 2.2

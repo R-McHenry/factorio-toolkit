@@ -195,8 +195,6 @@ class ShippedTest(unittest.TestCase):
                 self.assertGreaterEqual(e.round, 1)
                 self.assertTrue(e.own)
 
-    @xfail("C4: corpus/smelter-stack/design.fk changed after its entry's digest "
-           "3e657d49b91d17ae with no reason for it (digest now 7d5b343d587eda41)")
     def test_C4_an_entry_with_a_digest_has_its_source_unchanged_since(self):
         for e in self.entries:
             if not e.digest:

@@ -1,7 +1,16 @@
+# Status 2026-12-13, force research none: admitted. Routes complete at round 2. The one consumer
+# box1.fill: judge 7.2/s (the ask), Lua mode 7.27/s (own figure 7.2/s, C4 reasons below), routed
+# oracle 7.1/s (99% of 7.2/s). The oracle counts both items of the two-item feed: ore1..ore3 take
+# 2.5, 2.5, 2.27/s (Lua mode 2.49, 2.49, 2.30) and coal1 takes 0.54/s (Lua mode 0.54). 27 judge
+# faults (C5) at interior rows: ore3.take 2.5 against 2.27; the furnace feeds 0.335/s against
+# 0.31/s, falling to 0.19/s at the last pair (smelt/11).
 source design.fk
+layout layout.fkp
+research none
 round 2
 game 2.1.27
-digest 3e657d49b91d17ae
+digest 7d5b343d587eda41
 own box1.fill 7.2
 reason 2026-12-12 | plates ask 7.5/s to 7.2/s at box1 | Lua mode makes 7.28/s of the 7.5/s the 24 furnaces nominally make (the three ore chests and the coal chest are metered at exactly the furnaces' need), so the ask is short by design (C4)
 reason 2026-12-12 | own figures listed for the consumer ends only | C2 counts the consumers; the drivers' figures were listed by mistake
+reason 2026-12-13 | digest renewed: design.fk was edited after the stored digest (3e65...) was written, with no entry of the edit | its asks are as before (box1.fill 7.2/s, own figure 7.2/s, ore 3 x 2.5/s, coal 0.54/s); this refresh admits a fresh route of the text as it stands

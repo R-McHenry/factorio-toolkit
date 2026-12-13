@@ -174,8 +174,8 @@ e smelt/0/c/feed_n inserter 9,8
 e smelt/0/c/feed_s inserter 9,16 S
 e smelt/0/c/take_n inserter 9,11
 e smelt/0/c/take_s inserter 9,13 S
-e smelt/0/n/m/m stone-furnace 10,10 recipe=iron-plate
-e smelt/0/s/m/m stone-furnace 10,15 recipe=iron-plate
+e smelt/0/n/m/m stone-furnace 10,10 recipe=iron-plate fuel=coal
+e smelt/0/s/m/m stone-furnace 10,15 recipe=iron-plate fuel=coal
 e smelt/1/c/1 transport-belt 11,7 E
 e smelt/1/c/2 transport-belt 12,7 E
 e smelt/1/c/3 transport-belt 11,17 E
@@ -186,8 +186,8 @@ e smelt/1/c/feed_n inserter 11,8
 e smelt/1/c/feed_s inserter 11,16 S
 e smelt/1/c/take_n inserter 11,11
 e smelt/1/c/take_s inserter 11,13 S
-e smelt/1/n/m/m stone-furnace 12,10 recipe=iron-plate
-e smelt/1/s/m/m stone-furnace 12,15 recipe=iron-plate
+e smelt/1/n/m/m stone-furnace 12,10 recipe=iron-plate fuel=coal
+e smelt/1/s/m/m stone-furnace 12,15 recipe=iron-plate fuel=coal
 e smelt/2/c/1 transport-belt 13,7 E
 e smelt/2/c/2 transport-belt 14,7 E
 e smelt/2/c/3 transport-belt 13,17 E
@@ -198,8 +198,8 @@ e smelt/2/c/feed_n inserter 13,8
 e smelt/2/c/feed_s inserter 13,16 S
 e smelt/2/c/take_n inserter 13,11
 e smelt/2/c/take_s inserter 13,13 S
-e smelt/2/n/m/m stone-furnace 14,10 recipe=iron-plate
-e smelt/2/s/m/m stone-furnace 14,15 recipe=iron-plate
+e smelt/2/n/m/m stone-furnace 14,10 recipe=iron-plate fuel=coal
+e smelt/2/s/m/m stone-furnace 14,15 recipe=iron-plate fuel=coal
 e smelt/3/c/1 transport-belt 15,7 E
 e smelt/3/c/2 transport-belt 16,7 E
 e smelt/3/c/3 transport-belt 15,17 E
@@ -210,8 +210,8 @@ e smelt/3/c/feed_n inserter 15,8
 e smelt/3/c/feed_s inserter 15,16 S
 e smelt/3/c/take_n inserter 15,11
 e smelt/3/c/take_s inserter 15,13 S
-e smelt/3/n/m/m stone-furnace 16,10 recipe=iron-plate
-e smelt/3/s/m/m stone-furnace 16,15 recipe=iron-plate
+e smelt/3/n/m/m stone-furnace 16,10 recipe=iron-plate fuel=coal
+e smelt/3/s/m/m stone-furnace 16,15 recipe=iron-plate fuel=coal
 e smelt/4/c/1 transport-belt 17,7 E
 e smelt/4/c/2 transport-belt 18,7 E
 e smelt/4/c/3 transport-belt 17,17 E
@@ -222,8 +222,8 @@ e smelt/4/c/feed_n inserter 17,8
 e smelt/4/c/feed_s inserter 17,16 S
 e smelt/4/c/take_n inserter 17,11
 e smelt/4/c/take_s inserter 17,13 S
-e smelt/4/n/m/m stone-furnace 18,10 recipe=iron-plate
-e smelt/4/s/m/m stone-furnace 18,15 recipe=iron-plate
+e smelt/4/n/m/m stone-furnace 18,10 recipe=iron-plate fuel=coal
+e smelt/4/s/m/m stone-furnace 18,15 recipe=iron-plate fuel=coal
 e smelt/5/c/1 transport-belt 19,7 E
 e smelt/5/c/2 transport-belt 20,7 E
 e smelt/5/c/3 transport-belt 19,17 E
@@ -234,8 +234,8 @@ e smelt/5/c/feed_n inserter 19,8
 e smelt/5/c/feed_s inserter 19,16 S
 e smelt/5/c/take_n inserter 19,11
 e smelt/5/c/take_s inserter 19,13 S
-e smelt/5/n/m/m stone-furnace 20,10 recipe=iron-plate
-e smelt/5/s/m/m stone-furnace 20,15 recipe=iron-plate
+e smelt/5/n/m/m stone-furnace 20,10 recipe=iron-plate fuel=coal
+e smelt/5/s/m/m stone-furnace 20,15 recipe=iron-plate fuel=coal
 e smelt/6/c/1 transport-belt 21,7 E
 e smelt/6/c/2 transport-belt 22,7 E
 e smelt/6/c/3 transport-belt 21,17 E
@@ -246,8 +246,8 @@ e smelt/6/c/feed_n inserter 21,8
 e smelt/6/c/feed_s inserter 21,16 S
 e smelt/6/c/take_n inserter 21,11
 e smelt/6/c/take_s inserter 21,13 S
-e smelt/6/n/m/m stone-furnace 22,10 recipe=iron-plate
-e smelt/6/s/m/m stone-furnace 22,15 recipe=iron-plate
+e smelt/6/n/m/m stone-furnace 22,10 recipe=iron-plate fuel=coal
+e smelt/6/s/m/m stone-furnace 22,15 recipe=iron-plate fuel=coal
 e smelt/7/c/1 transport-belt 23,7 E
 e smelt/7/c/2 transport-belt 24,7 E
 e smelt/7/c/3 transport-belt 23,17 E
@@ -258,8 +258,8 @@ e smelt/7/c/feed_n inserter 23,8
 e smelt/7/c/feed_s inserter 23,16 S
 e smelt/7/c/take_n inserter 23,11
 e smelt/7/c/take_s inserter 23,13 S
-e smelt/7/n/m/m stone-furnace 24,10 recipe=iron-plate
-e smelt/7/s/m/m stone-furnace 24,15 recipe=iron-plate
+e smelt/7/n/m/m stone-furnace 24,10 recipe=iron-plate fuel=coal
+e smelt/7/s/m/m stone-furnace 24,15 recipe=iron-plate fuel=coal
 e smelt/8/c/1 transport-belt 25,7 E
 e smelt/8/c/2 transport-belt 26,7 E
 e smelt/8/c/3 transport-belt 25,17 E
@@ -270,8 +270,8 @@ e smelt/8/c/feed_n inserter 25,8
 e smelt/8/c/feed_s inserter 25,16 S
 e smelt/8/c/take_n inserter 25,11
 e smelt/8/c/take_s inserter 25,13 S
-e smelt/8/n/m/m stone-furnace 26,10 recipe=iron-plate
-e smelt/8/s/m/m stone-furnace 26,15 recipe=iron-plate
+e smelt/8/n/m/m stone-furnace 26,10 recipe=iron-plate fuel=coal
+e smelt/8/s/m/m stone-furnace 26,15 recipe=iron-plate fuel=coal
 e smelt/9/c/1 transport-belt 27,7 E
 e smelt/9/c/2 transport-belt 28,7 E
 e smelt/9/c/3 transport-belt 27,17 E
@@ -282,8 +282,8 @@ e smelt/9/c/feed_n inserter 27,8
 e smelt/9/c/feed_s inserter 27,16 S
 e smelt/9/c/take_n inserter 27,11
 e smelt/9/c/take_s inserter 27,13 S
-e smelt/9/n/m/m stone-furnace 28,10 recipe=iron-plate
-e smelt/9/s/m/m stone-furnace 28,15 recipe=iron-plate
+e smelt/9/n/m/m stone-furnace 28,10 recipe=iron-plate fuel=coal
+e smelt/9/s/m/m stone-furnace 28,15 recipe=iron-plate fuel=coal
 e smelt/10/c/1 transport-belt 29,7 E
 e smelt/10/c/2 transport-belt 30,7 E
 e smelt/10/c/3 transport-belt 29,17 E
@@ -294,8 +294,8 @@ e smelt/10/c/feed_n inserter 29,8
 e smelt/10/c/feed_s inserter 29,16 S
 e smelt/10/c/take_n inserter 29,11
 e smelt/10/c/take_s inserter 29,13 S
-e smelt/10/n/m/m stone-furnace 30,10 recipe=iron-plate
-e smelt/10/s/m/m stone-furnace 30,15 recipe=iron-plate
+e smelt/10/n/m/m stone-furnace 30,10 recipe=iron-plate fuel=coal
+e smelt/10/s/m/m stone-furnace 30,15 recipe=iron-plate fuel=coal
 e smelt/11/c/1 transport-belt 31,7 E
 e smelt/11/c/2 transport-belt 32,7 E
 e smelt/11/c/3 transport-belt 31,17 E
@@ -306,83 +306,81 @@ e smelt/11/c/feed_n inserter 31,8
 e smelt/11/c/feed_s inserter 31,16 S
 e smelt/11/c/take_n inserter 31,11
 e smelt/11/c/take_s inserter 31,13 S
-e smelt/11/n/m/m stone-furnace 32,10 recipe=iron-plate
-e smelt/11/s/m/m stone-furnace 32,15 recipe=iron-plate
-e ~fuel/b0 transport-belt 4,6 S net=fuel
-e ~fuel/b1 transport-belt 4,7 S net=fuel
-e ~fuel/b2 transport-belt 4,8 E net=fuel
-e ~fuel/b3 transport-belt 5,8 S net=fuel
-e ~fuel/b4 transport-belt 5,9 E net=fuel
-e ~fuel/b5 transport-belt 6,9 E net=fuel
-e ~fuel/b6 transport-belt 8,9 net=fuel
-e ~fuel/b7 transport-belt 8,8 net=fuel
-e ~fuel/b8 transport-belt 8,7 E net=fuel
-e ~fuel/b9 transport-belt 8,10 S net=fuel
-e ~fuel/b10 transport-belt 8,17 E net=fuel
-e ~fuel/b11 transport-belt 4,10 net=fuel
-e ~fuel/b12 transport-belt 4,9 net=fuel
-e ~fuel/b13 transport-belt 6,6 W net=fuel
-e ~fuel/b14 transport-belt 5,6 W net=fuel
-e ~fuel/i0 fast-inserter 3,6 W net=fuel
-e ~fuel/i1 fast-inserter 6,7 S net=fuel
-e ~fuel/i2 fast-inserter 3,8 W net=fuel
-e ~fuel/i3 fast-inserter 3,10 W net=fuel
-e ~fuel/s0 splitter 7,10 E net=fuel
-e ~fuel/u0 underground-belt 8,11 S net=fuel ug=in
-e ~fuel/u1 underground-belt 8,16 S net=fuel ug=out
-e ~plates/b0 transport-belt 8,12 W net=plates
-e ~plates/b1 transport-belt 7,12 S net=plates
-e ~plates/b2 transport-belt 7,13 S net=plates
-e ~plates/b3 transport-belt 7,14 S net=plates
-e ~plates/b4 transport-belt 7,15 S net=plates
-e ~plates/b5 transport-belt 7,16 S net=plates
-e ~plates/b6 transport-belt 7,17 S net=plates
-e ~plates/b7 transport-belt 7,18 E net=plates
-e ~plates/b8 transport-belt 8,18 E net=plates
-e ~plates/b9 transport-belt 9,18 E net=plates
-e ~plates/b10 transport-belt 10,18 E net=plates
-e ~plates/b11 transport-belt 11,18 E net=plates
-e ~plates/b12 transport-belt 12,18 E net=plates
-e ~plates/b13 transport-belt 13,18 E net=plates
-e ~plates/b14 transport-belt 14,18 E net=plates
-e ~plates/b15 transport-belt 15,18 E net=plates
-e ~plates/b16 transport-belt 16,18 E net=plates
-e ~plates/b17 transport-belt 17,18 E net=plates
-e ~plates/b18 transport-belt 18,18 E net=plates
-e ~plates/b19 transport-belt 19,18 E net=plates
-e ~plates/b20 transport-belt 20,18 E net=plates
-e ~plates/b21 transport-belt 21,18 E net=plates
-e ~plates/b22 transport-belt 22,18 E net=plates
-e ~plates/b23 transport-belt 23,18 E net=plates
-e ~plates/b24 transport-belt 24,18 E net=plates
-e ~plates/b25 transport-belt 25,18 E net=plates
-e ~plates/b26 transport-belt 26,18 E net=plates
-e ~plates/b27 transport-belt 27,18 E net=plates
-e ~plates/b28 transport-belt 28,18 E net=plates
-e ~plates/b29 transport-belt 29,18 E net=plates
-e ~plates/b30 transport-belt 30,18 E net=plates
-e ~plates/b31 transport-belt 31,18 E net=plates
-e ~plates/b32 transport-belt 32,18 E net=plates
-e ~plates/b33 transport-belt 33,18 E net=plates
-e ~plates/b34 transport-belt 34,18 E net=plates
-e ~plates/b35 transport-belt 35,18 E net=plates
-e ~plates/b36 transport-belt 36,18 E net=plates
-e ~plates/b37 transport-belt 37,18 E net=plates
-e ~plates/b38 transport-belt 38,18 net=plates
-e ~plates/b39 transport-belt 38,17 net=plates
-e ~plates/b40 transport-belt 38,16 net=plates
-e ~plates/b41 transport-belt 38,15 net=plates
-e ~plates/b42 transport-belt 38,14 net=plates
-e ~plates/b43 transport-belt 38,13 net=plates
-e ~plates/b44 transport-belt 38,12 net=plates
-e ~plates/b45 transport-belt 38,11 net=plates
-e ~plates/b46 transport-belt 38,10 E net=plates
-e ~plates/b47 transport-belt 39,10 E net=plates
-e ~plates/b48 transport-belt 40,10 E net=plates
-e ~plates/b49 transport-belt 41,10 E net=plates
-e ~plates/b50 transport-belt 42,10 S net=plates
-e ~plates/b51 transport-belt 42,11 S net=plates
-e ~plates/b52 transport-belt 42,12 S net=plates
+e smelt/11/n/m/m stone-furnace 32,10 recipe=iron-plate fuel=coal
+e smelt/11/s/m/m stone-furnace 32,15 recipe=iron-plate fuel=coal
+e ~ore_|fuel/b0 transport-belt 4,8 S net=ore_|fuel
+e ~ore_|fuel/b1 transport-belt 4,9 S net=ore_|fuel
+e ~ore_|fuel/b2 transport-belt 4,10 E net=ore_|fuel
+e ~ore_|fuel/b3 transport-belt 5,10 E net=ore_|fuel
+e ~ore_|fuel/b4 transport-belt 7,10 E net=ore_|fuel
+e ~ore_|fuel/b5 transport-belt 8,10 net=ore_|fuel
+e ~ore_|fuel/b6 transport-belt 8,9 net=ore_|fuel
+e ~ore_|fuel/b7 transport-belt 8,8 net=ore_|fuel
+e ~ore_|fuel/b8 transport-belt 8,7 E net=ore_|fuel
+e ~ore_|fuel/b9 transport-belt 7,11 S net=ore_|fuel
+e ~ore_|fuel/b10 transport-belt 7,12 S net=ore_|fuel
+e ~ore_|fuel/b11 transport-belt 7,13 S net=ore_|fuel
+e ~ore_|fuel/b12 transport-belt 7,14 S net=ore_|fuel
+e ~ore_|fuel/b13 transport-belt 7,15 S net=ore_|fuel
+e ~ore_|fuel/b14 transport-belt 7,16 S net=ore_|fuel
+e ~ore_|fuel/b15 transport-belt 7,17 E net=ore_|fuel
+e ~ore_|fuel/b16 transport-belt 8,17 E net=ore_|fuel
+e ~ore_|fuel/lb0 transport-belt 4,6 S net=ore_
+e ~ore_|fuel/lb1 transport-belt 4,7 S net=ore_
+e ~ore_|fuel/li0 fast-inserter 3,6 W net=ore_
+e ~ore_|fuel/li1 fast-inserter 3,8 W net=ore_
+e ~ore_|fuel/li2 fast-inserter 3,10 W net=ore_
+e ~ore_|fuel/ri0 fast-inserter 5,8 E net=fuel
+e ~ore_|fuel/s0 splitter 6,11 E net=ore_|fuel
+e ~plates/b0 transport-belt 8,12 S net=plates
+e ~plates/b1 transport-belt 8,19 E net=plates
+e ~plates/b2 transport-belt 9,19 E net=plates
+e ~plates/b3 transport-belt 10,19 E net=plates
+e ~plates/b4 transport-belt 11,19 E net=plates
+e ~plates/b5 transport-belt 12,19 E net=plates
+e ~plates/b6 transport-belt 13,19 E net=plates
+e ~plates/b7 transport-belt 14,19 E net=plates
+e ~plates/b8 transport-belt 15,19 E net=plates
+e ~plates/b9 transport-belt 16,19 E net=plates
+e ~plates/b10 transport-belt 17,19 E net=plates
+e ~plates/b11 transport-belt 18,19 E net=plates
+e ~plates/b12 transport-belt 19,19 E net=plates
+e ~plates/b13 transport-belt 20,19 E net=plates
+e ~plates/b14 transport-belt 21,19 E net=plates
+e ~plates/b15 transport-belt 22,19 E net=plates
+e ~plates/b16 transport-belt 23,19 E net=plates
+e ~plates/b17 transport-belt 24,19 E net=plates
+e ~plates/b18 transport-belt 25,19 E net=plates
+e ~plates/b19 transport-belt 26,19 E net=plates
+e ~plates/b20 transport-belt 27,19 E net=plates
+e ~plates/b21 transport-belt 28,19 E net=plates
+e ~plates/b22 transport-belt 29,19 E net=plates
+e ~plates/b23 transport-belt 30,19 E net=plates
+e ~plates/b24 transport-belt 31,19 E net=plates
+e ~plates/b25 transport-belt 32,19 E net=plates
+e ~plates/b26 transport-belt 33,19 E net=plates
+e ~plates/b27 transport-belt 34,19 E net=plates
+e ~plates/b28 transport-belt 35,19 E net=plates
+e ~plates/b29 transport-belt 36,19 E net=plates
+e ~plates/b30 transport-belt 37,19 E net=plates
+e ~plates/b31 transport-belt 38,19 net=plates
+e ~plates/b32 transport-belt 38,18 net=plates
+e ~plates/b33 transport-belt 38,17 net=plates
+e ~plates/b34 transport-belt 38,16 net=plates
+e ~plates/b35 transport-belt 38,15 net=plates
+e ~plates/b36 transport-belt 38,14 net=plates
+e ~plates/b37 transport-belt 38,13 net=plates
+e ~plates/b38 transport-belt 38,12 net=plates
+e ~plates/b39 transport-belt 38,11 net=plates
+e ~plates/b40 transport-belt 38,10 E net=plates
+e ~plates/b41 transport-belt 39,10 E net=plates
+e ~plates/b42 transport-belt 40,10 E net=plates
+e ~plates/b43 transport-belt 41,10 E net=plates
+e ~plates/b44 transport-belt 42,10 S net=plates
+e ~plates/b45 transport-belt 42,11 S net=plates
+e ~plates/b46 transport-belt 42,12 S net=plates
 e ~plates/i0 fast-inserter 39,12 W net=plates
 e ~plates/i1 fast-inserter 40,11 net=plates
 e ~plates/i2 fast-inserter 41,12 E net=plates
+e ~plates/u0 underground-belt 8,13 S net=plates ug=in
+e ~plates/u1 underground-belt 8,18 S net=plates ug=out

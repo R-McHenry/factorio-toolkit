@@ -50,7 +50,7 @@ module SciCell<belt = express-transport-belt, mods = [{id: {name: "productivity-
   port in_out: out iron-plate | copper-plate @(3, 0, n)
   port r_in: in automation-science-pack @(9, 0, n)
   port r_out: out automation-science-pack @(9, 10, s)
-  net a: in_in -> in_out, g.feed, p1.feed, p2.feed
+  net a: in_in -> in_out, g.feed rate=2.3/s, p1.feed, p2.feed
   net k: g.take -> p1.feed, p2.feed
   net r: r_in, p1.take, p2.take -> r_out
 }

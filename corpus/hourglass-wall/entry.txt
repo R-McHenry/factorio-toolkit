@@ -1,8 +1,13 @@
+# Status 2026-12-13, force research none: admitted. Built by build.py (the wall and the bench's
+# box as keep-off cells), complete at round 1. Each of the 12 consumers: judge 1/s, Lua mode 1/s,
+# routed oracle 1/s (share 100%). No judge fault (C5).
 source design.fk
-script build.py
 layout layout.fkp
+script build.py
+research none
 round 1
 game 2.1.27
+digest 7749816e5e19fec7
 own c0.fill 1
 own c1.fill 1
 own c2.fill 1

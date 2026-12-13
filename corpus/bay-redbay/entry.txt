@@ -1,14 +1,19 @@
-# Status 2026-12-12 (rebuilt after router commit 0514e1b, same figures): written, not admitted; the toolkit stops it (each cause has a repro in the
-# corpus4 scratch folder of the run that wrote this):
-# - the router lays route pieces for a net the cell's own (Literal) inserters already carry: the
-#   gear nets `k` get belts laid onto the science belt (gears leak onto it), or fail "nowhere to
-#   start from" where the gear maker is boxed in; and the plate nets `fep`/`cup` then find "no
-#   consumer end of the net could be placed" at the science line's head;
-# - Lua mode credits the design's ends out_a/out_b with 0.47/s while the chains make 8.8/s and
-#   the boundary ports c1.red/c2.red take 8.33/s: the figure at the ends is not the design's;
-# Judge on round 4: out_a/out_b 8.333 met, cup unrouted; routed oracle out_a/out_b 0/s (no copper).
-# Lua mode (machines): 24 pack makers make 17.6/s, c1.red and c2.red 8.328/s each.
+# Status 2026-12-13, force research none: admitted. Routes complete at round 4. out_a / out_b:
+# judge 8.333/s each, Lua mode 8.322/s each (the own figures), routed oracle 8.248 / 8.265/s (99.1% /
+# 99.3%). 70 judge faults (C5) at interior rows (copper furnace takes, e.g. c1/cu/5/f.take judge
+# 1.97/s, oracle 0.14/s). With research all (the old corpus's force) the same text routes complete at
+# round 4 and the oracle gives 8.265 / 8.282/s, but Lua mode with research all gives 0 for every
+# machine (defect of the oracle, repro: fk oracle lua corpus\bay-redbay\design.fk --research all), so
+# the own figures are Lua mode's under research none. Without the 2026-12-13 reason (g.feed asking the
+# gear maker's nominal 14.02/s of iron) the design did not complete under research none.
 source design.fk
+layout layout.fkp
+research none
+round 4
 game 2.1.27
+digest 78b0bb351e894875
+own .out_a 8.322
+own .out_b 8.322
 reason 2026-12-12 | the products leave by each Stack's cell 0 ([0].pl_out, [0].r_out), not [-1] | every Stack grows north from its head, so [-1].pl_out was a mated port and the head's open end was named by no net
 reason 2026-12-12 | one inner net `a` carries the science cell's belt to its three makers; the gear hand-off net `k` ends at the pack makers' same `feed` | two inner nets on one port joined everything into one net
+reason 2026-12-13 | the gear makers' feed states rate=2.3/s on net `a` (g.feed) | it asked the maker's nominal 14.02/s of iron, which no inserter at hand 1 carries (2.712/s); Lua mode measures 1.2 to 2.28/s across the twelve gear makers (research none), so 2.3/s is the most any of them takes

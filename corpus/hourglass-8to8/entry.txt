@@ -1,5 +1,8 @@
+# Status 2026-12-13, force research none: admitted. Routes complete at round 1. Each of the 8
+# consumers: judge 0.8/s, Lua mode 0.8/s, routed oracle 0.8/s (share 100%). No judge fault (C5).
 source design.fk
 layout layout.fkp
+research none
 round 1
 game 2.1.27
 digest fd00ed46c923e081
