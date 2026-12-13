@@ -62,27 +62,32 @@ module Refinery<entity = oil-refinery, recipe, fluid_in1, fluid_in2 = $fluid_in1
   port out3: out $fluid_out3 @(2, -2, n)
 }
 
-# A lab (3x3): `feed` takes every science pack it is given.
-module Lab<entity = lab> box (-1, -1) (1, 1) {
+# A lab (3x3): `feed` takes every science pack it is given. What a lab uses depends on the
+# research (a lab has no recipe), so the toolkit cannot derive it: `use` is the packs a second
+# it takes in all, written by the player (the pack count of a unit over the unit's seconds,
+# over the lab's speed). The default, 0, owes the lab joining only.
+module Lab<entity = lab, use = 0> box (-1, -1) (1, 1) {
   m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
-  port feed: in @cells box (-1, -1) (1, 1)
+  port feed: in @cells box (-1, -1) (1, 1) rate=($use)/s
 }
 
-# A 3x3 mining drill: electric-mining-drill. It faces north, so `out` is the edge its
-# product drops over (the drop is a tile out from the middle column); turn it with `rot`.
-# item is what it mines (a drill has no recipe to take it from).
+# A 3x3 mining drill: electric-mining-drill. It faces north, so it drops over its north edge
+# (a tile out from the middle column); turn it with `rot`. `out` is a port on its cells, like
+# a machine's `take`: the route stands the belt where the drill drops, and the drill is the
+# net's driver. `item` is what it mines (the entity's `resource`: a drill has no recipe to take
+# it from), which gives its rate.
 module Drill<entity = electric-mining-drill, item> box (-1, -1) (1, 1) {
-  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
-  port out: out $item @(0, -1, n)
+  m = Literal<file="ents/drill.ent", entity=$entity, item=$item> @(0, 0)
+  port out: out $item @cells box (-1, -1) (1, 1)
 }
 
-# A 2x2 burner drill. Facing north its drop is above the west column, so `out` is there
-# (G11: origin the higher-x, higher-y cell). `feed` takes its fuel (`fuel`, default coal) at
+# A 2x2 burner drill. Facing north its drop is above the west column (G11: origin the
+# higher-x, higher-y cell); `out` is a port on its cells, as the Drill's. `feed` takes its fuel (`fuel`, default coal) at
 # the drill's energy use over the fuel's value.
 module BurnerDrill<entity = burner-mining-drill, item, fuel = coal> box (-1, -1) (0, 0) {
-  m = Literal<file="ents/burner.ent", entity=$entity, fuel=$fuel> @(0, 0)
+  m = Literal<file="ents/burner.ent", entity=$entity, item=$item, fuel=$fuel> @(0, 0)
   port feed: in @cells box (-1, -1) (0, 0)
-  port out: out $item @(-1, -1, n)
+  port out: out $item @cells box (-1, -1) (0, 0)
 }
 
 # A pumpjack (3x3), its pipe connection at the north edge of its north-east cell (the game's).

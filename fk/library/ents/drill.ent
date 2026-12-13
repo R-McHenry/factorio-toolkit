@@ -1,0 +1,2 @@
+# one mining drill at the origin, facing north: $entity and $item come from the Literal (machines.fk); `resource` is what it mines, which gives its rate (A2)
+m: $entity 0,0 resource=$item

@@ -8,9 +8,11 @@
 #
 # `left` stays in the parent's power net unless a `power` line names it too. `ctl` is the wire
 # port of the switch's circuit connector: a wire from a condition reaches the switch through
-# it (Y4). The switch is 2x2 and its origin the higher-x, higher-y cell (G11).
-module PowerSwitch box (-1, -1) (0, 0) {
+# it (Y4). `on` is the state it is built in (the game's own default is off, so the library
+# default is true). The switch is 2x2 and its origin the higher-x, higher-y cell (G11).
+module PowerSwitch<on = true> box (-1, -1) (0, 0) {
   sw = Literal<file="ents/switch.ent"> @(0, 0)
+  set sw: switch_state = $on
   port left: power sw.left
   port right: power sw.right
   port ctl: wire sw.circuit
