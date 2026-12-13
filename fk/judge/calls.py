@@ -17,6 +17,7 @@ import dataclasses
 from .. import config
 from ..asks.table import JOINING
 from ..design.model import CONSUMER
+from ..facts import rates as ratesmod
 from ..layout.record import owner_kind
 from ..report import DESIGN_BOUND, Finding
 from . import carriers as carriersmod
@@ -152,6 +153,13 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
     if fn.fluid:
         run = _long_run(lg, fn, long_runs)
         carried = fn.total if (ok and run is None) else 0.0
+        # a pump on the net's route moves only its rated flow (offshore pumps are asks: the net's
+        # own driver says them); the net carries no more than its slowest pump
+        # TEST: Q9 a net through one pump carries no more than the pump's rate per second
+        pumps = [ratesmod.pump_rate(e.name) for e in flat.layout.entities.values()
+                 if e.name == "pump" and fn.net in carriersmod._names(getattr(e, "net", "") or "")]
+        if pumps:
+            carried = min(carried, min(pumps))
         flows = flowmod.NetFlow({}, {}, carried, {})
         for c in solid:
             v = c.figure if (ok and run is None) else 0.0
@@ -162,8 +170,11 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
         shared = flowmod.reserved_for(lg, flat, fn.net)
         flows = flowmod.net_flow(lg, fn, shared)
     rows = []
+    gated = leaksmod.lane_gate(lg, flat, fn) if not fn.fluid else set()
     for c in solid:
         a, t = flows.alone.get(c.port), flows.together.get(c.port)
+        if c.port in gated:                    # a lane that holds what its port does not say (F1)
+            a, t = (None if a is None else 0.0), (None if t is None else 0.0)
         if c.figure <= 0:
             met = True
         elif c.intermittent:

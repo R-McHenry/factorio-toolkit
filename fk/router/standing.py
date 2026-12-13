@@ -193,7 +193,7 @@ def _conn(design, table, node, name, m, c, fl):
         figure=float(row.figure) if row is not None else float(c.rate or 0.0),
         intermittent=bool(c.intermittent or (row is not None and row.intermittent)),
         machine=port.machine if port else None, fluid=bool(m.fluid or (port.fluid if port else False)),
-        inner=bool(port is not None and port.instance == m.scope and m.scope != ""),
+        inner=bool(port is not None and port.instance == m.scope),
         part=m.path, source=row.source if row is not None else "")
 
 

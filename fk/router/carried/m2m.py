@@ -33,6 +33,8 @@ from __future__ import annotations
 
 import math
 
+from fk import config
+
 from . import centres as fkpmod
 from . import lanes as lanesmod
 from . import maxflow as mfmod
@@ -368,7 +370,7 @@ def augment(cat, name, laid, measure, grid_of, sources, taps, hands, costs=None,
 
     def played_sides():
         got, sides = measure.played(net)
-        return None if got >= demand - 1e-6 or not measure.flow(net).met else sides
+        return None if config.met(demand, got) or not measure.flow(net).met else sides
 
     first = measure.played(net)[0]
     for winding in (False, True):
@@ -380,10 +382,10 @@ def augment(cat, name, laid, measure, grid_of, sources, taps, hands, costs=None,
         # share; add runs from the drivers held back to the consumers short while that raises
         # what they get
         why2 = grow(lambda: measure.played(net)[0], played_sides, 2 * cap)
-        if measure.flow(net).met and measure.played(net)[0] >= demand - 1e-6:
+        if measure.flow(net).met and config.met(demand, measure.played(net)[0]):
             break
     after, played = measure.flow(net), measure.played(net)[0]
-    why = why if not after.met else (why2 if played < demand - 1e-6 else None)
+    why = why if not after.met else (why2 if not config.met(demand, played) else None)
     text = (f"{runs} run{'s' if runs != 1 else ''} added, max-flow {_num(before.value)} -> "
             f"{_num(after.value)} of {_num(after.demand)}/s, by the game's rules {_num(first)} "
             f"-> {_num(played)}" + (f"; stopped: {why}" if why else ""))

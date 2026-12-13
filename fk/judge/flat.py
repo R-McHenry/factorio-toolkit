@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from ..design.model import CELL, CONSUMER, DRIVER, EDGE
 from ..geom import cells as _cells
 
-__all__ = ["FlatConn", "FlatNet", "Flat", "flatten", "across", "lane_of"]
+__all__ = ["FlatConn", "FlatNet", "Flat", "flatten", "across", "lane_of", "lane_plan"]
 
 
 @dataclass(frozen=True)
@@ -57,6 +57,8 @@ class FlatNet:
     supply: float | None = None     # what its drivers supply (the ask table's); None: unbounded
     need: float | None = None
     scope: str = ""                 # the shallowest scope among its parts
+    lanes: dict | None = None       # {"L": items, "R": items} the net's ports put on each lane
+    lane_ports: tuple = ()          # ((port, way, inner cell, outer cell), ...) of its two-lane ports
 
 
 @dataclass(frozen=True)
@@ -97,6 +99,65 @@ def _flat_items(items):
         else:
             out.append(i)
     return tuple(dict.fromkeys(str(i) for i in out))
+
+
+def lane_plan(design, parts):
+    """The lanes the ports of a joined net state (F1, M20): ``({"L": frozenset of items, "R":
+    frozenset of items}, [clash text])``. A port written ``in a | b`` puts a on the left lane and
+    b on the right, looking along the flow, whichever way the flow runs through the port. The
+    plan is the union over every port of the net, a port in the middle of a joined net
+    included. It is None where no port of the net states two lanes; a clash (an item the ports
+    put on both lanes) says which ports and gives no plan."""
+    left, right, who = {}, {}, {}
+    for path in sorted(parts):
+        net = design.nets.get(path)
+        if net is None:
+            continue
+        for c in net.connections:
+            port = design.ports.get(c.port)
+            if port is None or port.fluid or port.kind not in (EDGE, CELL) \
+                    or len(port.items or ()) != 2:
+                continue
+            lo, hi = _flat_items(port.items[:1]), _flat_items(port.items[1:])
+            if not lo or not hi or set(lo) & set(hi):
+                continue
+            for item in lo:
+                left.setdefault(item, set()).add(c.port)
+            for item in hi:
+                right.setdefault(item, set()).add(c.port)
+    if not left and not right:
+        return None, []
+    clash = [f"{item} is on the left lane at {', '.join(sorted(left[item]))} and on the right "
+             f"lane at {', '.join(sorted(right[item]))}" for item in sorted(set(left) & set(right))]
+    if clash:
+        return None, clash
+    return {"L": frozenset(left), "R": frozenset(right)}, []
+
+
+def lane_ports(design, parts, node):
+    """((port path, way, inner cell, outer cell), ...): the edge ports of a joined net that state
+    two lanes, with the cell of the module's own edge cell and the cell across the edge, where
+    the belt of the net stands (F1, M20)."""
+    out, seen = [], set()
+    for path in sorted(parts):
+        net = design.nets.get(path)
+        if net is None:
+            continue
+        for c in net.connections:
+            port = design.ports.get(c.port)
+            if port is None or c.port in seen or port.fluid or port.kind != EDGE \
+                    or len(port.items or ()) != 2:
+                continue
+            lo, hi = _flat_items(port.items[:1]), _flat_items(port.items[1:])
+            if not lo or not hi or set(lo) & set(hi):
+                continue
+            v = design.resolved(c.port)
+            if v is None:
+                continue
+            edge = v.in_(node).at(node)
+            seen.add(c.port)
+            out.append((c.port, port.way, edge[0], across(edge)))
+    return tuple(out)
 
 
 def _in_unit(path, unit):
@@ -156,7 +217,7 @@ def flatten(design, layout, table, unit: str | None = None) -> Flat:
                     way=port.way if port else None, figure=figure, intermittent=inter,
                     machine=port.machine if port else None,
                     fluid=bool(m.fluid or (port.fluid if port else False)),
-                    inner=bool(port is not None and port.instance == m.scope and m.scope != ""),
+                    inner=bool(port is not None and port.instance == m.scope),
                     part=m.path, source=row.source if row is not None else "")
                 conns.append(conn)
         total = _total(table, members, conns)
@@ -173,7 +234,8 @@ def flatten(design, layout, table, unit: str | None = None) -> Flat:
             net=name, parts=tuple(sorted(m.path for m in members)), connections=tuple(conns),
             reach=next((m.reach for m in members if m.reach), None), total=total,
             fluid=any(m.fluid for m in members), limited=any(m.limited for m in members),
-            supply=supply, need=need,
+            supply=supply, need=need, lanes=lane_plan(design, [m.path for m in members])[0],
+            lane_ports=lane_ports(design, [m.path for m in members], node),
             scope=min((m.scope for m in members), key=lambda s: (s.count("/"), s))))
     return Flat(layout, tuple(nets), unit or "")
 

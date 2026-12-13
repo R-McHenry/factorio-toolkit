@@ -585,7 +585,7 @@ def _literal_ends(flat, lay, cat, out, fluids):
                     max(t[0] for t in ts) + 1, max(t[1] for t in ts) + 1)
             for side, hold in (("out", flat._out_hold), ("in", flat._in_hold)):
                 for net in sorted({n for (k, _i), ns in hold.items() if k == key for n in ns}):
-                    if net in fluids or net not in flat.nets:
+                    if net in fluids or (net not in flat.nets and net not in (getattr(flat, "pairs", None) or {})):
                         continue
                     job = out.setdefault(net, NetJob(net))
                     owner = f"{path}.{name}"
@@ -650,7 +650,7 @@ def _belt_end(flat, lay, out, fluids, path, name, key):
         if ug is not None and edge is None and (ug == "in") == (side == "out"):
             continue      # 3.0: an underground's entry only takes, its exit only gives
         for net in sorted({n for (k, _i), ns in hold.items() if k == key for n in ns}):
-            if net in fluids or net not in flat.nets:
+            if net in fluids or (net not in flat.nets and net not in (getattr(flat, "pairs", None) or {})):
                 continue
             job = out.setdefault(net, NetJob(net))
             owner = f"{path}.{name}"

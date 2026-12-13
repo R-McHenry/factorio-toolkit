@@ -51,6 +51,7 @@ from ..layout.record import Entity, InstRec, key_owner, net_owner, owner_kind
 from ..report import Finding
 from .result import (FAILED, GROWN, HELD, KEPT, ROUTED, UNFINISHED, RouteRec)
 from . import standing as st
+from ..judge import flat as flatmod
 
 __all__ = ["route_unit", "route_net", "to_carried", "from_carried", "settings_of", "Carried",
            "Stopped"]
@@ -157,6 +158,7 @@ class Carried:
     stale: dict = field(default_factory=dict)       # {net: why}: the judge says it falls short
     no_ground: frozenset = frozenset()  # nets whose effort does not allow going underground (P2)
     joined: set = field(default_factory=set)        # nets the player's own pieces already join
+    lane_names: dict = field(default_factory=dict)  # {group: {carried lane net or pair: the layout's name}}
 
 
 # -- settings -------------------------------------------------------------------------------------
@@ -289,6 +291,12 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
         route = layout.route_of(g.name)
         mine = [e for e in route if e.owned_by != "player"]
         player = [e for e in route if e.owned_by == "player"]
+        if _lane_group(design, g)[0] is not None:
+            # a lane pair is laid whole each time: what stands of it is laid again, and a piece
+            # of the player's stays where it is, as ground
+            for e in mine:
+                ents.pop(e.key, None)
+            continue
         if word in (st.GROW,) and mine:
             patch[g.name] = [ents[e.key] for e in mine if e.key in ents]
             # the judge says the route falls short of its asks (S2): the router grows it over
@@ -346,12 +354,9 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
     rows = []                       # (name, role, key, item, rate, conn) for the sizing table
     taken_by_edges = set()
     for g in sorted(gs, key=lambda g: g.name):
-        fn = _FNet(g.name)
-        fn.scope = g.scope
-        fn.hold = g.hold
-        _reach(fn, g.reach)
         problems, chosen = [], []
         reduced, is_joined = _reduce(g, base_graph, layout, cat, cellsets)
+        ends = []                   # (conn, machine key, items)
         for c in reduced:
             if isinstance(c, _Carrier):
                 key, items = _carrier_end(flat, lay, layout, c), c.items
@@ -362,40 +367,87 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
                 if got is None:
                     continue
                 key, items = got
+            ends.append((c, key, items))
+        # the lanes the ports of the net state (F1, M20): `in a | b` puts a on the left lane and
+        # b on the right all the way, so the net is laid as a lane pair (the carried `A|B`)
+        lanes, clash = _lane_group(design, g)
+        if clash:
+            problems.append("the ports of the net state its lanes two ways: " + "; ".join(clash))
+        item_lane = {i: ln for ln in ("L", "R") for i in lanes[ln]} if lanes else {}
+        used = {item_lane[i] for _c, _k, its in ends for i in its if i in item_lane}
+        paired = bool(lanes) and len(used) == 2 and all(
+            i in item_lane for _c, _k, its in ends for i in its)
+        if problems:
+            out.failed[g.name] = "; ".join(problems)
+            continue
+        names = {"L": f"{g.name}:L", "R": f"{g.name}:R"} if paired else {}
+        fns = {ln: _FNet(names[ln]) for ln in names} if paired else {None: _FNet(g.name)}
+        for fn in fns.values():
+            fn.scope, fn.hold = g.scope, g.hold
+            _reach(fn, g.reach)
+        # what each item is asked of the net's drivers: a connection's figure is shared among
+        # its items by what the drivers bring of each (equal where that is not known)
+        brought = {}
+        for c, key, items in ends:
+            if c.role == DRIVER:
+                for i in items:
+                    brought[i] = brought.get(i, 0.0) + c.figure / max(1, len(items))
+        for c, key, items in ends:
             role = "driver" if c.role == DRIVER else "consumer"
             m = flat.machines[key]
+            weight = {i: 1.0 / max(1, len(items)) for i in items}
+            if paired and c.role != DRIVER and all(brought.get(i, 0.0) > 0 for i in items):
+                tot = sum(brought[i] for i in items)
+                weight = {i: brought[i] / tot for i in items}
             for item in items:
+                ln = item_lane.get(item) if paired else None
+                fn = fns[ln]
                 if item not in fn.items:
                     fn.items.append(item)
                 (fn.drivers if role == "driver" else fn.consumers).append((key, item))
+                # a consumer of a lane pair is the pair's: both lanes arrive at it together
+                held = f"{names['L']}|{names['R']}" if paired and role != "driver" else fn.name
                 (flat._out_hold if role == "driver" else flat._in_hold).setdefault(
-                    (key, item), []).append(g.name)
-                rate = c.figure / max(1, len(items))
+                    (key, item), []).append(held)
+                rate = c.figure * weight[item]
                 book = m.makes if role == "driver" else m.needs
                 book[item] = book.get(item, 0.0) + rate
                 if c.intermittent:
                     fn.intermittent.add((role, key, item))
                 if c.figure > 0 and not c.intermittent:
                     fn.stated[(role, key, item)] = rate
-                rows.append((g.name, role, key, item, rate, c))
-        if problems:
-            out.failed[g.name] = "; ".join(problems)
-            continue
-        if not fn.drivers or not fn.consumers:
-            if is_joined:
+                rows.append((fn.name, role, key, item, rate, c))
+        if any(not fn.drivers or not fn.consumers for fn in fns.values()):
+            if is_joined and not paired:
                 out.joined.add(g.name)
                 continue
-            out.failed[g.name] = ("no " + ("driver" if not fn.drivers else "consumer")
+            out.failed[g.name] = ("no " + ("driver" if not any(f.drivers for f in fns.values())
+                                           else "consumer")
                                   + " end of the net could be placed")
             continue
         eff = options.effort.of(g.name, g.scope)
         lane_rate = _top_rate(cat, eff) / 2.0
-        if eff.width and g.total > lane_rate * 2:
-            fn.width = 2 * max(1, int(math.ceil(g.total / (2 * lane_rate) - 1e-9)))
-        if eff.lanes:
-            lanes = {c.lane for c in g.conns if c.lane}
-            fn.lane = lanes.pop() if len(lanes) == 1 else None
-        flat.nets[g.name] = fn
+        if not paired:
+            fn = fns[None]
+            if eff.width and g.total > lane_rate * 2:
+                fn.width = 2 * max(1, int(math.ceil(g.total / (2 * lane_rate) - 1e-9)))
+            if eff.lanes:
+                lns = {c.lane for c in g.conns if c.lane}
+                fn.lane = lns.pop() if len(lns) == 1 else None
+            only = flatmod.lane_plan(design, g.parts)[0]
+            il = {i: ln for ln in ("L", "R") for i in only[ln]} if only else {}
+            one = {il[i] for _c, _k, its in ends for i in its if i in il}
+            if len(one) == 1 and all(i in il for _c, _k, its in ends for i in its):
+                fn.lane = next(iter(one))       # a net of one lane's items rides that lane (F1)
+        else:
+            lane_names = _lane_names(design, g, names, lanes)
+            pair = f"{names['L']}|{names['R']}"
+            flat.pairs[pair] = (names["L"], names["R"])
+            flat.lane_of.update({names["L"]: pair, names["R"]: pair})
+            out.lane_names[g.name] = {names["L"]: lane_names["L"], names["R"]: lane_names["R"],
+                                      pair: g.name}
+        for fn in fns.values():
+            flat.nets[fn.name] = fn
         out.groups[g.name] = g
         out.chosen[g.name] = tuple(chosen)
     for m in flat.machines.values():
@@ -652,14 +704,7 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
         if ent is None:
             problems.append(f"{c.port}: no entity stands on its cells")
             return None
-        owner = key_owner(ent.key)
-        _need_inst(flat, lay, layout, owner)
-        m = flat.machines.get(ent.key)
-        if m is None:
-            m = _Machine(ent.key, owner, ent.name, ent.attr("recipe"))
-            flat.machines[ent.key] = m
-            flat.insts[owner].machines.append(ent.key)
-            flat.literal_names.setdefault(owner, {})[ent.key.rsplit("/", 1)[-1]] = ent.key
+        _machine_end(flat, lay, layout, ent)
         return ent.key, items
     if port.kind != EDGE:
         problems.append(f"{c.port}: a {port.kind} port is not a route's end")
@@ -688,6 +733,16 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
     fluid = bool(c.fluid or g.fluid)
     key = f"@{c.port}{'#in' if c.inner else ''}/p"
     real = cellsets.get((px, py))
+    if fluid and real is not None and cat.size(real.name) != (1, 1) \
+            and cat.has_fluid_boxes(real.name):
+        # a fluid port on a machine's own edge: the end is the machine's fluid box, which the
+        # router joins at its connection tile. A stand-in pipe on the port's cell would stand on
+        # the machine itself and take the connection tile from the net
+        _machine_end(flat, lay, layout, real)
+        # where the port stands on the machine: a box several nets end at (a tank) gives each net
+        # the connection its own port names
+        flat.__dict__.setdefault("end_edge", {})[(g.name, real.key)] = ((cx, cy), (cx + sx, cy + sy))
+        return real.key, items
     if real is not None and owner_kind(key_owner(real.key)) == "instance" \
             and key_owner(real.key) in layout.insts and cat.size(real.name) == (1, 1):
         key, owner = real.key, key_owner(real.key)
@@ -696,7 +751,10 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
         if key not in lay.entities:
             name = _PIPE if fluid else _BELT
             flow = e_head if c.role == DRIVER else (e_head + 2) % 4
-            lay.entities[key] = lay.entity(key, name, px, py, None if fluid else flow * 4, {})
+            # a stand-in pipe names the net, so the router reads the pipe that joins it as the net's
+            # own and not as another net's
+            lay.entities[key] = lay.entity(key, name, px, py, None if fluid else flow * 4,
+                                           {"net": g.name} if fluid else {})
             stand[key] = True
     rot = _owner_rot(layout, owner) if owner in layout.insts else 0
     letter = C.SIDES[(e_head - rot) % 4]
@@ -710,6 +768,58 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
         flat.insts[owner].machines.append(key)
         flat.literal_names.setdefault(owner, {})[key.rsplit("/", 1)[-1]] = key
     return key, items
+
+
+def _lane_group(design, g):
+    """(plan, clash) for a group laid as a lane pair: the plan of ``flat.lane_plan`` when the
+    drivers put items on both of its lanes and no item of the net is outside it; else None."""
+    lanes, clash = flatmod.lane_plan(design, g.parts)
+    if not lanes:
+        return None, clash
+    every, drive = set(), set()
+    for p in g.parts:
+        n = design.nets.get(p)
+        for c in (n.connections if n is not None else ()):
+            its = set(_flat(c.items))
+            every |= its
+            if c.role == DRIVER:
+                drive |= its
+    inside = lanes["L"] | lanes["R"]
+    if not every <= inside or not (drive & lanes["L"]) or not (drive & lanes["R"]):
+        return None, clash
+    return lanes, clash
+
+
+def _lane_names(design, g, names, lanes):
+    """The layout's name for each lane of a lane pair (F1): a net of the group whose drivers put
+    only that lane's items on (the group's own name when it is one), else the group's name. The
+    pair's owner names the group, so the group's route is found by its name (``route_of``)."""
+    out = {}
+    for ln in ("L", "R"):
+        cands = []
+        for p in g.parts:
+            n = design.nets.get(p)
+            drv = {i for c in (n.connections if n is not None else ()) if c.role == DRIVER
+                   for i in _flat(c.items)}
+            if drv and drv <= lanes[ln]:
+                cands.append(p)
+        out[ln] = g.name if g.name in cands else (sorted(cands)[0] if cands else g.name)
+    if g.name not in out.values():
+        out["R"] = g.name
+    return out
+
+
+def _machine_end(flat, lay, layout, ent):
+    """Register the layout's entity ``ent`` as a machine of the carried netlist (an end of nets)."""
+    owner = key_owner(ent.key)
+    _need_inst(flat, lay, layout, owner)
+    m = flat.machines.get(ent.key)
+    if m is None:
+        m = _Machine(ent.key, owner, ent.name, ent.attr("recipe"))
+        flat.machines[ent.key] = m
+        flat.insts[owner].machines.append(ent.key)
+        flat.literal_names.setdefault(owner, {})[ent.key.rsplit("/", 1)[-1]] = ent.key
+    return m
 
 
 def _flat(items):
@@ -747,14 +857,20 @@ def _ask_table(flat, rows, groups):
             rate=(rate if rate > 0 else None) if not math.isnan(rate) else None,
             stated=c.source == "written", intermittent=bool(c.intermittent),
             kind="holder", basis=c.source or "recipe", own=c.figure or None))
-    for name, g in groups.items():
+    for name in flat.nets:
+        g = groups.get(name)
         sup = sum(r.rate or 0.0 for r in out if r.net == name and r.role == "driver")
         dem = sum(r.rate or 0.0 for r in out if r.net == name and r.role == "consumer")
         items = {}
         for r in out:
+            if r.net != name:
+                continue
             s, d = items.get(r.item, (0.0, 0.0))
             items[r.item] = (s + (r.rate or 0.0), d) if r.role == "driver" \
                 else (s, d + (r.rate or 0.0))
+        if g is None:                           # one lane of a pair: what its own items ask
+            nets[name] = steps.AskNet(name, sup or None, dem or None, dem or sup, items)
+            continue
         nets[name] = steps.AskNet(name, sup if g.supply is not None or sup else None,
                                   dem if g.need is not None or dem else None,
                                   g.total, items)
@@ -773,15 +889,18 @@ def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False)
     node = car.node
     src = car.source
     new_rows = {}
+    names = _lane_alias(car)
     if res is not None:
         for k, e in res.layout.entities.items():
             if k in car.stand_ins or k in car.layout.entities:
                 continue
             if owner_kind(key_owner(k)) == "net":
-                new_rows[k] = e
+                e = _renamed(e, names)
+                new_rows[e.key] = e
     else:
         for net, rows in landed.items():
             for e in rows:
+                e = _renamed(e, names)
                 new_rows[e.key] = e
     # a net that may not go underground (P2) and whose route does: no route is found for it
     failed_here = {}
@@ -811,7 +930,8 @@ def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False)
         entities.setdefault(e.key, e)
         for n in _owner_nets(e.owner):
             by_net.setdefault(n, []).append(e.key)
-    rides = dict(getattr(res, "rides", {}) or {})
+    rides = {group_of.get(n, n): [group_of.get(h, h) for h in hs]
+             for n, hs in (getattr(res, "rides", {}) or {}).items()}
     riders = {}
     for n, hosts in rides.items():
         for h in hosts:
@@ -821,20 +941,24 @@ def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False)
         if n in rides and rides[n] and not e.attr("host"):
             entities[k] = e.with_attrs(host=sorted(rides[n])[0])
 
-    searched = set(car.groups)
+    searched = set(car.groups) | {n for m in car.lane_names.values() for c, n in m.items()
+                                  if c in names}
     drop = [e.key for e in src.entities.values()
             if owner_kind(e.owner) == "net" and (set(_owner_nets(e.owner)) & searched)
             and e.owned_by != "player"]
     layout = src.with_entities(add=entities.values(), remove=drop)
     layout = layout._replace(nets=tuple(sorted(set(layout.nets) | searched)))
 
-    failed = dict(getattr(res, "failed", {}) or {}) if res is not None else {}
+    group_of = {c: g for g, m in car.lane_names.items() for c in m}
+    failed = {group_of.get(n, n): w for n, w in
+              (getattr(res, "failed", {}) or {}).items()} if res is not None else {}
     failed.update(car.failed)
     failed.update(failed_here)
-    routed = set(getattr(res, "routed", ()) or ()) | set(getattr(res, "passthrough", ()) or ())
-    kept = set(getattr(res, "kept", ()) or ())
-    patched = set(getattr(res, "patched", {}) or {})
-    again = dict(getattr(res, "again", {}) or {})
+    routed = {group_of.get(n, n) for n in
+              (set(getattr(res, "routed", ()) or ()) | set(getattr(res, "passthrough", ()) or ()))}
+    kept = {group_of.get(n, n) for n in (getattr(res, "kept", ()) or ())}
+    patched = {group_of.get(n, n) for n in (getattr(res, "patched", {}) or {})}
+    again = {group_of.get(n, n): w for n, w in (getattr(res, "again", {}) or {}).items()}
     recs, found = [], []
     cat = car.cat
     for name in sorted(set(car.groups) | set(car.failed)):
@@ -877,6 +1001,29 @@ def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False)
 def _owner_nets(owner: str) -> list:
     return [x for x in owner[1:].replace("+", "|").split("|") if x] \
         if owner.startswith("~") else []
+
+
+def _lane_alias(car) -> dict:
+    """{a lane net the carried router was given: the layout's name for it} (a lane pair's two
+    nets carry the group's name and the name of a net of it, ``_lane_names``)."""
+    return {c: n for m in car.lane_names.values() for c, n in m.items() if ":" in c
+            and "|" not in c}
+
+
+def _renamed(e, names):
+    """A carried entity with the lane nets in its key and attributes called by the layout's names."""
+    if not names:
+        return e
+    import re
+    pat = re.compile("|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)))
+
+    def fix(t):
+        return pat.sub(lambda m: names[m.group(0)], t) if isinstance(t, str) else t
+    key = fix(e.key)
+    attrs = {k: fix(v) for k, v in e.attrs.items()}
+    if key == e.key and attrs == e.attrs:
+        return e
+    return type(e)(key, e.name, e.piece, attrs)
 
 
 # -- the calls ------------------------------------------------------------------------------------

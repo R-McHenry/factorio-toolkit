@@ -7,7 +7,8 @@ from . import catalog as _catalog
 from . import facts as _facts
 
 __all__ = ["belt_lane_rate", "inserter_rate", "pump_rate", "wire_reach", "supply_area",
-           "logistic_radius", "construction_radius", "beacon_effect_area", "ROTATION"]
+           "logistic_radius", "construction_radius", "beacon_effect_area", "ROTATION",
+           "PUMPING_SPEED"]
 
 #: Turns per tick (2.0.77), for a catalog row without ``rotation_speed``.
 ROTATION = {"burner-inserter": 0.013, "inserter": 0.014, "long-handed-inserter": 0.02,
@@ -62,11 +63,21 @@ def inserter_rate(name, hand=1, bulk_hand=1, onto_belt=False, cat=None, turn=0.5
     return 60.0 / swing * n
 
 
-def pump_rate(name):
-    """Fluid per second a pump of ``name`` moves."""
-    # STUB: units/s of an offshore pump (1200/s in the game) and a pump (1200/s); the measured
-    # data files carry no pumping_speed, so it must be read from the game and added to facts.json.
-    raise NotImplementedError
+#: ``pumping_speed`` (fluid per tick) of the pumps, read from the game's prototypes (2.1.27, the
+#: oracle's game: ``prototypes.entity[name].pumping_speed``). The measured data files carry none.
+PUMPING_SPEED = {"offshore-pump": 20.0, "pump": 20.0}
+
+
+def pump_rate(name, cat=None):
+    """Fluid per second a pump of ``name`` moves (F2): its ``pumping_speed`` per tick, from the
+    catalog row when the catalog carries it, else the game's own table ``PUMPING_SPEED``. An
+    offshore pump gives 1200/s of its fluid, and so does a pump. A name that is no pump raises
+    ``NotImplementedError``, which the ask table reads as no rate of its own."""
+    row = _cat(cat).entity(name) if _cat(cat).has_entity(name) else {}
+    speed = row.get("pumping_speed", PUMPING_SPEED.get(name))
+    if speed is None:
+        raise NotImplementedError(f"{name} has no pumping speed")
+    return float(speed) * 60.0
 
 
 def wire_reach(name=None, cat=None):

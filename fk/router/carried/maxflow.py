@@ -36,6 +36,7 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass, field
 
+from fk import config
 from fk.geom import cells
 from . import lanes as lanesmod
 
@@ -69,7 +70,7 @@ class Flow:
 
     @property
     def met(self):
-        return self.value >= self.demand - 1e-6
+        return config.met(self.demand, self.value)      # A7: the one tolerance
 
     @property
     def lanes(self):

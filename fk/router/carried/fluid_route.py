@@ -96,6 +96,12 @@ _STEP = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
 _DIR_OF = {v: k for k, v in _STEP.items()}
 _DIRS = (0, 4, 8, 12)
 _INF = float("inf")
+def _holds(r, net):
+    """The reserve ``r`` of a connection tile is ``net``'s: its one net, or one of the nets that
+    share the box (a storage tank is one box for the nets that join at it)."""
+    return r == net or (isinstance(r, frozenset) and net in r)
+
+
 _CONTESTED = "\0contested"          # a connection tile two nets (or a net and nobody) need
 PIPE_COST, TURN_COST = 1.0, 0.25
 JUMP_COST, JUMP_PER_TILE = 4.0, 0.1   # a pair costs less than pipes from 5 tiles end to end
@@ -314,7 +320,7 @@ class _World:
         ``t`` does not matter."""
         if not self.inside(t) or t in self.occ or t in self.owner:
             return False
-        if self.reserve.get(t, net) != net:
+        if t in self.reserve and not _holds(self.reserve[t], net):
             return False
         if end:
             return True
@@ -327,7 +333,7 @@ class _World:
             if self.owner.get(n, net) not in mine:
                 return False
             r = self.reserve.get(n)
-            if r is not None and r != _CONTESTED and r not in mine:
+            if r is not None and r != _CONTESTED and not any(_holds(r, m) for m in mine):
                 return False
         return True
 
@@ -363,6 +369,7 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
     for e in lay.entities.values():
         occ |= fkpmod.tiles_of(cat, e)
     w = _World(box, occ)
+    shared = {}                      # (key, box) -> every net whose end it is
     owners, ways = {}, {}            # ways: (key, box, side) -> net, a two-way box's ends (a pump)
     edges = port_edges(flat, lay, cat)
     # a machine on the tile just inside a port's edge whose connection points across it (3.0: the
@@ -407,6 +414,7 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
                 b = connectmod.endpoint_box(_boxes(cat, e), item, side) if e is not None else None
                 if b is not None:
                     owners.setdefault((key, b.box), net)
+                    shared.setdefault((key, b.box), set()).add(net)
                     ways[(key, b.box, side)] = net
     for key in sorted(lay.entities, key=fkpmod.natural_key):
         e = lay.entities[key]
@@ -429,6 +437,15 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
                     continue    # it meets a port across the frame's edge: the port's tile (3.0)
                 side = {"input": "in", "output": "out"}.get(c.flow)
                 o = ways.get((key, b.box, side), owners.get((key, b.box)))
+                if side is None and len(shared.get((key, b.box), ())) > 1:
+                    # a tank: the nets that end at it, each at the connection its port names (a
+                    # net whose port is not known may take any)
+                    at = getattr(flat, "end_edge", {})
+                    o = frozenset(n for n in shared[(key, b.box)]
+                                  if (n, key) not in at
+                                  or at[(n, key)] == (tuple(c.tile), tuple(c.target)))
+                    if not o:
+                        o = None
                 if c.target in w.reserve and w.reserve[c.target] != o:
                     w.reserve[c.target] = _CONTESTED
                 else:
@@ -681,7 +698,7 @@ def _groups(net, ends, g, w):
         grp["boxes"].append(n)
         grp["driver"] |= side == "out"
         for c in b.conns:
-            if c.type == "normal" and c.target not in w.occ and w.reserve.get(c.target) == net:
+            if c.type == "normal" and c.target not in w.occ and _holds(w.reserve.get(c.target), net):
                 if (c.target, c.dir) not in grp["ports"]:
                     grp["ports"].append((c.target, c.dir))
     return list(out.values()), notes, direct
@@ -905,7 +922,7 @@ class Pass:
         if got is not None:
             return got
         w = self.w
-        mine = {t for t, n in w.reserve.items() if n == net}
+        mine = {t for t, n in w.reserve.items() if _holds(n, net)}
         mine |= {t for pair, nets in w.cross.items() if net in nets for t in pair}
         free = {t for t, n in w.reserve.items() if n == _CONTESTED}
         free |= {t for t, n in w.owner.items() if n == net}

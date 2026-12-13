@@ -425,3 +425,9 @@ duplicated boundary poles, the depot check, the chest caps.
 - B5/B6: the default build writes into `fk build --out` (`api.out_dir(default)` gives a
   script the running build's folder).
 - M8: file-level `param` in a module body stays unset (proposal 11).
+- F1/M20/N2: a joined group whose ports state two lanes (`in a | b`) is laid as a lane pair: two carried nets `<group>:L`/`:R`, `flat.pairs`/`lane_of` set in router/crossing.py; a lane clash in the design fails the group with a message. Lane groups are laid whole each time (no growth, patch or seed).
+- F1/J1: judge sees lanes: `flat.lane_plan`, `leaks.trace_items`/`lane_faults` (an item on a lane the port does not state, or never reaching its lane, is a leak) and `leaks.lane_gate` (a consumer port whose item has no clean lane path counts 0 in `calls._grade`).
+- A7: one tolerance. Carried `Flow.met` and the three `m2m` tests used absolute 1e-6; they now call `fk.config.met` (ASK 0.99). Carried edits: `maxflow.py`, `m2m.py`, and `route.py` (pair keys accepted as nets in `_literal_ends`/`_belt_end`).
+- O4: the oracle's default warmup (1800 ticks) is too short for belt-fed fuel: smelter-stack reads 6.7/s there and 7.22/s with warmup 24000 (Lua mode 7.28). corpus/smelter-stack/routed.fkp predates the lane fix and needs re-admission.
+- N2 fluids: a fluid port on a multi-cell machine's edge is the machine's own box (crossing `_end`, `_machine_end`), not a stand-in pipe on the machine's cell; `inner` no longer needs a module scope, so top-level ports end at the edge. A box several nets end at (a storage tank) is reserved per net at the connection its port names (`flat.end_edge`, `fluid_route._holds`).
+- Q9: `facts.rates.pump_rate` = 1200/s (pumping_speed 20/tick, read from the game); the judge caps a fluid net through a `pump` entity at it. Pumpjack cannot be built by the oracle without an oil resource, so designs measured there take crude in at a port.
