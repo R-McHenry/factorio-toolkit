@@ -32,6 +32,11 @@ finding; that rule is to be an option that can be switched off (**open**: its de
 **Throttling is `duty=` per connection.** There is no single dial and none is wanted. Players
 and agents learn the duties from the rate planner.
 
+**What computes at run time is computed in the game.** Decisions made while a factory runs
+(stock against a bill, gating makers) go into the design as combinators and wires. On a live
+game the toolkit offers plan commands and nothing that chains them: no script polls or drives a
+live game.
+
 **The toolkit does not bend to make one design work.** A thing the story or a corpus entry
 needs goes in only if a second, different design would want it in the same form.
 
