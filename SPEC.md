@@ -531,7 +531,8 @@ commands on the live game (K17).
 **The planner game**
 
 - **K10.** The planner is a private game on the player's machine, started from the run's own map
-  at its first tick. It never touches the live game.
+  at its first tick, or with no map from the planner's own scenario: a lab surface with no
+  cliffs on a force of its own, everything researched. It never touches the live game.
 - **K11.** Time stands still in it except while a play moves it on. The same save with the same
   actions gives the same game.
 - **K12.** A save state is named, and can be saved, loaded and listed.
@@ -546,7 +547,8 @@ commands on the live game (K17).
   the build script's choice (M3), and a script may write any number of layouts from one routed
   design.
 - **K16.** An action may be given a name. A condition may wait on a named action: on its being
-  done, or on what it pasted being built.
+  done, or on what it pasted being built. `flow ITEM >= RATE` holds when the game made that
+  much of the item per second over the last game minute.
 - **K17.** Each action of a plan is also a command, written with the same words, that acts on
   the live game or on the planner. The live game is driven by those commands.
 
@@ -692,7 +694,11 @@ poles, roboports and beacons.
 
 - **M21.** `Stack<cell=Module, n=COUNT>` is COUNT instances of one module in a line. The
   module's mating ports come in pairs, and each pair meets when one cell stands after another.
-  The step from one cell to the next follows from the mating.
+  The step from one cell to the next follows from the mating. A pair may run against the
+  others (a belt that flows the other way): it mates backwards, and gives the opposite step.
+  `along=PORT` names the port the Stack grows across; naming an `in` port grows it upstream, so
+  the end the items leave by stays where it is as COUNT rises. A Stack of none stands and holds
+  nothing; a Stack of one needs no mating.
 - **M22.** A cell's other ports are named by index: `s[k].p`, `s[-1].p` for the last cell,
   `s[*].p` for every cell. A port that neither mates nor is named by a net is reported as a
   warning.

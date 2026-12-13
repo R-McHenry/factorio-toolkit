@@ -282,3 +282,30 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
   basic inserter per machine carries 0.86/s against asks of 1.5/s and 3/s. The judge classes
   that unresolved; a player's own inserter being the limit reads as design-bound (J3): open.
 - Open: a chest that only drives (`src.take`) gets figure 0 from the ask policy (P1).
+
+## The story (C:\fk\story)
+
+- The one main test case is a story: `story\iron.fk` and `cells.fk` (source), `build.py` (the
+  build script: four stages of one source by parameters, each routed from the stage before),
+  `plan.txt` (the plan that pastes the stages as the iron made allows), `setup.lua` and
+  `ground.txt` (the lab ground, written from one box by `ground.py`), `play.py` (plays the plan
+  on a private game and stops it). `story\out\sN.fkp` are the built layouts the plan pastes.
+- M21: a Stack takes `along=PORT`, mates counter-flow pairs backwards, and takes n=0 and n=1.
+  The story's smelter grows downstream (`along=n_out`) while its plates flow back to cell 0; its
+  drill field grows upstream (`along=c_in`). SPEC M21 says so now.
+- P1: a port where nets meet passes on what stands behind it: as a driver it has the supply of
+  the net it consumes from, as a consumer the need of the net it drives. A module's own edge
+  port that nothing outside feeds brings 0. So `net ore` at the top gets 45/s from 72 furnaces.
+- G15: a port that stands on a machine of the module's own Literal keeps the machine's way when
+  read from inside the module; directions are checked after machines are known.
+- K16: a `flow ITEM OP RATE` condition: the item made per second over the last 3600 ticks, from
+  the play's own interval rows. SPEC K16 says so now.
+- K10: with no map the planner boots its own scenario (`fk\planner\scenario\fk-planner`): a
+  `lab` surface and force, all research. SPEC K10 says so now. A fresh game boots in about 5 s.
+- X10: free placement generates the chunks under the paste first; a new surface has none.
+- P2: the crossing swaps the toolkit's own belts for the slowest tier of `Effort.tier` that
+  carries the ask per belt (`crossing.retier`); the carried router chooses no tier.
+- S2: no later stage of the story kept or grew a standing route: each was laid again. Open.
+- The drill pair is one cell longer than its drills so the power cover has a free cell; packed
+  3 apart, a second column left 28 drills unserved.
+
