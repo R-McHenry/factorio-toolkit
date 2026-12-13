@@ -649,7 +649,6 @@ commands on the live game (K17).
   reported short by design, by how much, with its bottleneck. A net's draw is shared over its
   drivers in proportion to what each can give. What it cannot plan is listed with the reason.
 
-
 ## 16. Covers
 
 A cover is the entities that serve others across an area rather than along a route: power
@@ -712,7 +711,6 @@ poles, roboports and beacons.
   laid it, and reports the same findings. A kept cover that no longer serves its targets is
   reported on every build that runs the check. A pole laid only to carry a circuit wire is not a
   power pole: the power check reads it as neither part of a network nor idle.
-
 
 ## 17. The language
 
