@@ -1,0 +1,66 @@
+l = Literal<file="fix.ent"> @(0, 0)
+
+port t0: in iron-plate @cells (10, 3)
+port o0: out iron-plate @(14, 5, e) rate=30/s
+port t1: in iron-plate @cells (28, 3)
+port o1: out iron-plate @(28, 9, s) rate=30/s
+port t2: in iron-plate @cells (48, 5)
+port o2: out iron-plate @(46, 9, s) rate=30/s
+port t3: in iron-plate @cells (64, 7)
+port o3: out iron-plate @(64, 1, n) rate=30/s
+port t4: in iron-plate @cells (84, 5)
+port o4: out iron-plate @(82, 1, n) rate=30/s
+port t5: in iron-plate @cells (99, 3)
+port o5: out iron-plate @(100, 9, s) rate=30/s
+port t6: in iron-plate @cells (120, 6)
+port o6: out iron-plate @(118, 9, s) rate=30/s
+port t7: in iron-plate @cells (136, 3)
+port o7: out iron-plate @(140, 5, e) rate=30/s
+port t8: in iron-plate @cells (10, 16)
+port o8: out iron-plate @(10, 22, s) rate=30/s
+port t9: in iron-plate @cells (30, 18)
+port o9: out iron-plate @(28, 22, s) rate=30/s
+port t10: in iron-plate @cells (46, 20)
+port o10: out iron-plate @(46, 14, n) rate=30/s
+port t11: in iron-plate @cells (66, 18)
+port o11: out iron-plate @(64, 14, n) rate=30/s
+port t12: in iron-plate @cells (81, 16)
+port o12: out iron-plate @(82, 22, s) rate=30/s
+port t13: in iron-plate @cells (102, 19)
+port o13: out iron-plate @(100, 22, s) rate=30/s
+port t14: in iron-plate @cells (118, 16)
+port o14: out iron-plate @(122, 18, e) rate=30/s
+port t15: in iron-plate @cells (136, 16)
+port o15: out iron-plate @(136, 22, s) rate=30/s
+port t16: in iron-plate @cells (12, 31)
+port o16: out iron-plate @(10, 35, s) rate=30/s
+port t17: in iron-plate @cells (28, 33)
+port o17: out iron-plate @(28, 27, n) rate=30/s
+port t18: in iron-plate @cells (48, 31)
+port o18: out iron-plate @(46, 27, n) rate=30/s
+port t19: in iron-plate @cells (63, 29)
+port o19: out iron-plate @(64, 35, s) rate=30/s
+port t20: in iron-plate @cells (84, 32)
+port o20: out iron-plate @(82, 35, s) rate=30/s
+
+net n0: t0 -> o0
+net n1: t1 -> o1
+net n2: t2 -> o2
+net n3: t3 -> o3
+net n4: t4 -> o4
+net n5: t5 -> o5
+net n6: t6 -> o6
+net n7: t7 -> o7
+net n8: t8 -> o8
+net n9: t9 -> o9
+net n10: t10 -> o10
+net n11: t11 -> o11
+net n12: t12 -> o12
+net n13: t13 -> o13
+net n14: t14 -> o14
+net n15: t15 -> o15
+net n16: t16 -> o16
+net n17: t17 -> o17
+net n18: t18 -> o18
+net n19: t19 -> o19
+net n20: t20 -> o20

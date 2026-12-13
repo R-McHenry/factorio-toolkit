@@ -1,0 +1,938 @@
+[
+ {
+  "k": 0,
+  "arm": "inserter",
+  "pos": "straight",
+  "kind": "none",
+  "rates": [],
+  "lane": "R",
+  "ins": [
+   10,
+   4
+  ],
+  "x0": 0,
+  "y0": 0,
+  "by": 5
+ },
+ {
+  "k": 1,
+  "arm": "inserter",
+  "pos": "straight",
+  "kind": "ins",
+  "rates": [
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   28,
+   4
+  ],
+  "x0": 18,
+  "y0": 0,
+  "by": 5
+ },
+ {
+  "k": 2,
+  "arm": "inserter",
+  "pos": "straight",
+  "kind": "ins",
+  "rates": [
+   1.875,
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   46,
+   4
+  ],
+  "x0": 36,
+  "y0": 0,
+  "by": 5
+ },
+ {
+  "k": 3,
+  "arm": "inserter",
+  "pos": "straight",
+  "kind": "ins",
+  "rates": [
+   2.0,
+   1.6,
+   1.2
+  ],
+  "lane": "R",
+  "ins": [
+   64,
+   4
+  ],
+  "x0": 54,
+  "y0": 0,
+  "by": 5
+ },
+ {
+  "k": 4,
+  "arm": "inserter",
+  "pos": "straight",
+  "kind": "ins",
+  "rates": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "lane": "R",
+  "ins": [
+   82,
+   4
+  ],
+  "x0": 72,
+  "y0": 0,
+  "by": 5
+ },
+ {
+  "k": 5,
+  "arm": "inserter",
+  "pos": "straight",
+  "kind": "run",
+  "rates": [
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   100,
+   4
+  ],
+  "x0": 90,
+  "y0": 0,
+  "by": 5
+ },
+ {
+  "k": 6,
+  "arm": "inserter",
+  "pos": "straight",
+  "kind": "run",
+  "rates": [
+   3.75
+  ],
+  "lane": "R",
+  "ins": [
+   118,
+   4
+  ],
+  "x0": 108,
+  "y0": 0,
+  "by": 5
+ },
+ {
+  "k": 7,
+  "arm": "inserter",
+  "pos": "straight",
+  "kind": "run",
+  "rates": [
+   4.8
+  ],
+  "lane": "R",
+  "ins": [
+   136,
+   4
+  ],
+  "x0": 126,
+  "y0": 0,
+  "by": 5
+ },
+ {
+  "k": 8,
+  "arm": "inserter",
+  "pos": "straight",
+  "kind": "run",
+  "rates": [
+   6.0
+  ],
+  "lane": "R",
+  "ins": [
+   10,
+   17
+  ],
+  "x0": 0,
+  "y0": 13,
+  "by": 18
+ },
+ {
+  "k": 9,
+  "arm": "inserter",
+  "pos": "turnR_N",
+  "kind": "none",
+  "rates": [],
+  "lane": "R",
+  "ins": [
+   28,
+   17
+  ],
+  "x0": 18,
+  "y0": 13,
+  "by": 18
+ },
+ {
+  "k": 10,
+  "arm": "inserter",
+  "pos": "turnR_N",
+  "kind": "ins",
+  "rates": [
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   46,
+   17
+  ],
+  "x0": 36,
+  "y0": 13,
+  "by": 18
+ },
+ {
+  "k": 11,
+  "arm": "inserter",
+  "pos": "turnR_N",
+  "kind": "ins",
+  "rates": [
+   1.875,
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   64,
+   17
+  ],
+  "x0": 54,
+  "y0": 13,
+  "by": 18
+ },
+ {
+  "k": 12,
+  "arm": "inserter",
+  "pos": "turnR_N",
+  "kind": "ins",
+  "rates": [
+   2.0,
+   1.6,
+   1.2
+  ],
+  "lane": "R",
+  "ins": [
+   82,
+   17
+  ],
+  "x0": 72,
+  "y0": 13,
+  "by": 18
+ },
+ {
+  "k": 13,
+  "arm": "inserter",
+  "pos": "turnR_N",
+  "kind": "ins",
+  "rates": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "lane": "R",
+  "ins": [
+   100,
+   17
+  ],
+  "x0": 90,
+  "y0": 13,
+  "by": 18
+ },
+ {
+  "k": 14,
+  "arm": "inserter",
+  "pos": "turnR_N",
+  "kind": "run",
+  "rates": [
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   118,
+   17
+  ],
+  "x0": 108,
+  "y0": 13,
+  "by": 18
+ },
+ {
+  "k": 15,
+  "arm": "inserter",
+  "pos": "turnR_N",
+  "kind": "run",
+  "rates": [
+   3.75
+  ],
+  "lane": "R",
+  "ins": [
+   136,
+   17
+  ],
+  "x0": 126,
+  "y0": 13,
+  "by": 18
+ },
+ {
+  "k": 16,
+  "arm": "inserter",
+  "pos": "turnR_N",
+  "kind": "run",
+  "rates": [
+   4.8
+  ],
+  "lane": "R",
+  "ins": [
+   10,
+   30
+  ],
+  "x0": 0,
+  "y0": 26,
+  "by": 31
+ },
+ {
+  "k": 17,
+  "arm": "inserter",
+  "pos": "turnR_N",
+  "kind": "run",
+  "rates": [
+   6.0
+  ],
+  "lane": "R",
+  "ins": [
+   28,
+   30
+  ],
+  "x0": 18,
+  "y0": 26,
+  "by": 31
+ },
+ {
+  "k": 18,
+  "arm": "inserter",
+  "pos": "turnR_E",
+  "kind": "none",
+  "rates": [],
+  "lane": "R",
+  "ins": [
+   47,
+   31
+  ],
+  "x0": 36,
+  "y0": 26,
+  "by": 31
+ },
+ {
+  "k": 19,
+  "arm": "inserter",
+  "pos": "turnR_E",
+  "kind": "ins",
+  "rates": [
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   65,
+   31
+  ],
+  "x0": 54,
+  "y0": 26,
+  "by": 31
+ },
+ {
+  "k": 20,
+  "arm": "inserter",
+  "pos": "turnR_E",
+  "kind": "ins",
+  "rates": [
+   1.875,
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   83,
+   31
+  ],
+  "x0": 72,
+  "y0": 26,
+  "by": 31
+ },
+ {
+  "k": 21,
+  "arm": "inserter",
+  "pos": "turnR_E",
+  "kind": "ins",
+  "rates": [
+   2.0,
+   1.6,
+   1.2
+  ],
+  "lane": "R",
+  "ins": [
+   101,
+   31
+  ],
+  "x0": 90,
+  "y0": 26,
+  "by": 31
+ },
+ {
+  "k": 22,
+  "arm": "inserter",
+  "pos": "turnR_E",
+  "kind": "ins",
+  "rates": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "lane": "R",
+  "ins": [
+   119,
+   31
+  ],
+  "x0": 108,
+  "y0": 26,
+  "by": 31
+ },
+ {
+  "k": 23,
+  "arm": "inserter",
+  "pos": "turnR_E",
+  "kind": "run",
+  "rates": [
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   137,
+   31
+  ],
+  "x0": 126,
+  "y0": 26,
+  "by": 31
+ },
+ {
+  "k": 24,
+  "arm": "inserter",
+  "pos": "turnR_E",
+  "kind": "run",
+  "rates": [
+   3.75
+  ],
+  "lane": "R",
+  "ins": [
+   11,
+   44
+  ],
+  "x0": 0,
+  "y0": 39,
+  "by": 44
+ },
+ {
+  "k": 25,
+  "arm": "inserter",
+  "pos": "turnR_E",
+  "kind": "run",
+  "rates": [
+   4.8
+  ],
+  "lane": "R",
+  "ins": [
+   29,
+   44
+  ],
+  "x0": 18,
+  "y0": 39,
+  "by": 44
+ },
+ {
+  "k": 26,
+  "arm": "inserter",
+  "pos": "turnR_E",
+  "kind": "run",
+  "rates": [
+   6.0
+  ],
+  "lane": "R",
+  "ins": [
+   47,
+   44
+  ],
+  "x0": 36,
+  "y0": 39,
+  "by": 44
+ },
+ {
+  "k": 27,
+  "arm": "inserter",
+  "pos": "turnL_S",
+  "kind": "none",
+  "rates": [],
+  "lane": "L",
+  "ins": [
+   64,
+   45
+  ],
+  "x0": 54,
+  "y0": 39,
+  "by": 44
+ },
+ {
+  "k": 28,
+  "arm": "inserter",
+  "pos": "turnL_S",
+  "kind": "ins",
+  "rates": [
+   1.875
+  ],
+  "lane": "L",
+  "ins": [
+   82,
+   45
+  ],
+  "x0": 72,
+  "y0": 39,
+  "by": 44
+ },
+ {
+  "k": 29,
+  "arm": "inserter",
+  "pos": "turnL_S",
+  "kind": "ins",
+  "rates": [
+   1.875,
+   1.875
+  ],
+  "lane": "L",
+  "ins": [
+   100,
+   45
+  ],
+  "x0": 90,
+  "y0": 39,
+  "by": 44
+ },
+ {
+  "k": 30,
+  "arm": "inserter",
+  "pos": "turnL_S",
+  "kind": "ins",
+  "rates": [
+   2.0,
+   1.6,
+   1.2
+  ],
+  "lane": "L",
+  "ins": [
+   118,
+   45
+  ],
+  "x0": 108,
+  "y0": 39,
+  "by": 44
+ },
+ {
+  "k": 31,
+  "arm": "inserter",
+  "pos": "turnL_S",
+  "kind": "ins",
+  "rates": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "lane": "L",
+  "ins": [
+   136,
+   45
+  ],
+  "x0": 126,
+  "y0": 39,
+  "by": 44
+ },
+ {
+  "k": 32,
+  "arm": "inserter",
+  "pos": "turnL_S",
+  "kind": "run",
+  "rates": [
+   1.875
+  ],
+  "lane": "L",
+  "ins": [
+   10,
+   58
+  ],
+  "x0": 0,
+  "y0": 52,
+  "by": 57
+ },
+ {
+  "k": 33,
+  "arm": "inserter",
+  "pos": "turnL_S",
+  "kind": "run",
+  "rates": [
+   3.75
+  ],
+  "lane": "L",
+  "ins": [
+   28,
+   58
+  ],
+  "x0": 18,
+  "y0": 52,
+  "by": 57
+ },
+ {
+  "k": 34,
+  "arm": "inserter",
+  "pos": "turnL_S",
+  "kind": "run",
+  "rates": [
+   4.8
+  ],
+  "lane": "L",
+  "ins": [
+   46,
+   58
+  ],
+  "x0": 36,
+  "y0": 52,
+  "by": 57
+ },
+ {
+  "k": 35,
+  "arm": "inserter",
+  "pos": "turnL_S",
+  "kind": "run",
+  "rates": [
+   6.0
+  ],
+  "lane": "L",
+  "ins": [
+   64,
+   58
+  ],
+  "x0": 54,
+  "y0": 52,
+  "by": 57
+ },
+ {
+  "k": 36,
+  "arm": "inserter",
+  "pos": "before",
+  "kind": "none",
+  "rates": [],
+  "lane": "R",
+  "ins": [
+   81,
+   56
+  ],
+  "x0": 72,
+  "y0": 52,
+  "by": 57
+ },
+ {
+  "k": 37,
+  "arm": "inserter",
+  "pos": "before",
+  "kind": "ins",
+  "rates": [
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   99,
+   56
+  ],
+  "x0": 90,
+  "y0": 52,
+  "by": 57
+ },
+ {
+  "k": 38,
+  "arm": "inserter",
+  "pos": "before",
+  "kind": "ins",
+  "rates": [
+   1.875,
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   117,
+   56
+  ],
+  "x0": 108,
+  "y0": 52,
+  "by": 57
+ },
+ {
+  "k": 39,
+  "arm": "inserter",
+  "pos": "before",
+  "kind": "ins",
+  "rates": [
+   2.0,
+   1.6,
+   1.2
+  ],
+  "lane": "R",
+  "ins": [
+   135,
+   56
+  ],
+  "x0": 126,
+  "y0": 52,
+  "by": 57
+ },
+ {
+  "k": 40,
+  "arm": "inserter",
+  "pos": "before",
+  "kind": "ins",
+  "rates": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "lane": "R",
+  "ins": [
+   9,
+   69
+  ],
+  "x0": 0,
+  "y0": 65,
+  "by": 70
+ },
+ {
+  "k": 41,
+  "arm": "inserter",
+  "pos": "before",
+  "kind": "run",
+  "rates": [
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   27,
+   69
+  ],
+  "x0": 18,
+  "y0": 65,
+  "by": 70
+ },
+ {
+  "k": 42,
+  "arm": "inserter",
+  "pos": "before",
+  "kind": "run",
+  "rates": [
+   3.75
+  ],
+  "lane": "R",
+  "ins": [
+   45,
+   69
+  ],
+  "x0": 36,
+  "y0": 65,
+  "by": 70
+ },
+ {
+  "k": 43,
+  "arm": "inserter",
+  "pos": "before",
+  "kind": "run",
+  "rates": [
+   4.8
+  ],
+  "lane": "R",
+  "ins": [
+   63,
+   69
+  ],
+  "x0": 54,
+  "y0": 65,
+  "by": 70
+ },
+ {
+  "k": 44,
+  "arm": "inserter",
+  "pos": "before",
+  "kind": "run",
+  "rates": [
+   6.0
+  ],
+  "lane": "R",
+  "ins": [
+   81,
+   69
+  ],
+  "x0": 72,
+  "y0": 65,
+  "by": 70
+ },
+ {
+  "k": 45,
+  "arm": "inserter",
+  "pos": "after",
+  "kind": "none",
+  "rates": [],
+  "lane": "R",
+  "ins": [
+   101,
+   71
+  ],
+  "x0": 90,
+  "y0": 65,
+  "by": 70
+ },
+ {
+  "k": 46,
+  "arm": "inserter",
+  "pos": "after",
+  "kind": "ins",
+  "rates": [
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   119,
+   71
+  ],
+  "x0": 108,
+  "y0": 65,
+  "by": 70
+ },
+ {
+  "k": 47,
+  "arm": "inserter",
+  "pos": "after",
+  "kind": "ins",
+  "rates": [
+   1.875,
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   137,
+   71
+  ],
+  "x0": 126,
+  "y0": 65,
+  "by": 70
+ },
+ {
+  "k": 48,
+  "arm": "inserter",
+  "pos": "after",
+  "kind": "ins",
+  "rates": [
+   2.0,
+   1.6,
+   1.2
+  ],
+  "lane": "R",
+  "ins": [
+   11,
+   84
+  ],
+  "x0": 0,
+  "y0": 78,
+  "by": 83
+ },
+ {
+  "k": 49,
+  "arm": "inserter",
+  "pos": "after",
+  "kind": "ins",
+  "rates": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "lane": "R",
+  "ins": [
+   29,
+   84
+  ],
+  "x0": 18,
+  "y0": 78,
+  "by": 83
+ },
+ {
+  "k": 50,
+  "arm": "inserter",
+  "pos": "after",
+  "kind": "run",
+  "rates": [
+   1.875
+  ],
+  "lane": "R",
+  "ins": [
+   47,
+   84
+  ],
+  "x0": 36,
+  "y0": 78,
+  "by": 83
+ },
+ {
+  "k": 51,
+  "arm": "inserter",
+  "pos": "after",
+  "kind": "run",
+  "rates": [
+   3.75
+  ],
+  "lane": "R",
+  "ins": [
+   65,
+   84
+  ],
+  "x0": 54,
+  "y0": 78,
+  "by": 83
+ },
+ {
+  "k": 52,
+  "arm": "inserter",
+  "pos": "after",
+  "kind": "run",
+  "rates": [
+   4.8
+  ],
+  "lane": "R",
+  "ins": [
+   83,
+   84
+  ],
+  "x0": 72,
+  "y0": 78,
+  "by": 83
+ },
+ {
+  "k": 53,
+  "arm": "inserter",
+  "pos": "after",
+  "kind": "run",
+  "rates": [
+   6.0
+  ],
+  "lane": "R",
+  "ins": [
+   101,
+   84
+  ],
+  "x0": 90,
+  "y0": 78,
+  "by": 83
+ }
+]

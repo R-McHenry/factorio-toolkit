@@ -65,6 +65,7 @@ Decisions:
 - (Rory direct, 12-13) "sushi is when one net has multiple items in it, it hasnt got to do with belts so belt shouldd not be in the definition". So sushi is a property of a net (more than one item in one net), whatever carries it; N7 today says "more than one item on a lane" and N8/N9 speak of "its belt": to be reworded with the lane-by-lane join (where `a | b` at a pair port becomes two nets, so a net's item list alone says whether it is sushi). Open point for that build: a single net written `in a | b` (one net, two items, a lane each) - under this definition it is sushi with stated lanes, or it is two nets; to settle with Rory when the wording is drafted.
 - (Rory, side chat "Net notation clarification", 12-13; settles the open point above) "a | b should be a clear case of two nets after we make this port change no?" and "I think we have to change it so that its no longer net x, it can be a bundle of nets instead if we want that feature". So a port `a | b` is two lanes and always two nets; a line naming a pair port whole is not a net; if the form is kept it is a BUNDLE: a written shorthand for one net per lane, each with its own full contract and one item (not sushi). "A net carrying both lanes joins both" goes: no such net exists. Not settled: the keyword and the member nets' names in reports (x.a / x.b?), and whether the corpus cells' `net x: ab_in -> ab_out, u.feed` lines become bundles or two net lines - to draft for him with the lane-by-lane join.
 - (Rory, same side chat, 12-13; REPLACES the bundle line above) "Lets not add bundles for now, and just have it be two ports. Fuel into fuel port and ore into ore port is more readable then bundles anyways. so the syntax should be port ore, fuel: in a | b". So: no bundle. A lane-pair port is declared as two named ports on one edge cell, a lane each: `port ore, fuel: in a | b @(x, y, side)`; every net at it is a one-lane net naming one of them; nothing spans both lanes; sushi is decided by a net's item list alone. The single-name form goes; corpus, story and library cells are rewritten to two names and two net lines. To draft and show him: names take lanes in written order (my reading); whether a single-name pair port is an error or stays for a pass-through edge no inner net names; how a machine-side pair connection (`u.feed` taking `a | b`) is named by the two nets. With the lane-by-lane join, after the router rework.
+- `HEAD-T31` s, measured for Rory's hourglass-uneven hypothesis (turn + traffic): the turn is NOT it - with the drop moved one tile onto a straight p0 still gives 2.200/s; over 120 plain cases a drop onto a turn equals a straight (a hand at a turn always drops on the turn's inner lane). The traffic IS it, alone: a drop onto a lane that already carries items can deliver well under the lane's room on a straight too (fast hand 1.9/s into 2.7/s of room behind three fast hands; 1.2/s behind a packed run; a quarter-lane packed run costs a fast hand 15%). Plain fact offered: a hand is sure of its rate only on a lane carrying nothing upstream of its drop; the room is an upper bound. PROPOSED for Rory (not built, not in SPEC): F1's busy-lane row says "and can deliver less"; the judge reports a drop behind traffic as bounded, not met; the router lays a driver whose ask must be met onto a lane empty upstream of it (the busiest driver first along the lane, its own lane, or a second hand). Data: `tools\measurements\lanes\turn\README.md`. [Turn drop measurement]
 
 ## Shape
 
@@ -2567,3 +2568,56 @@ tests\test_game_live_p30.py (live, FK_FACTORIO + FK_LIVE=1, about 20 s).
   ground; its runs have open ends (no end orientation), which the map generator never makes.
 - **Story** (offline, `story_check.py`): no layout of story\out stands on a covered cell, no drill
   off ore; the 7x7 margin keeps 651 cells for 242 covered.
+
+## Turn drop measurement (2026-12-13)
+
+Rory's hypothesis on hourglass-uneven (answer 2: "the existing materials on the belt, and the
+chest landing on a turn ... one more tile of belting north"), measured in the oracle's private
+game (2.1.27, research none, yellow belt), no toolkit change. Scripts, designs, logs and the full
+tables: `tools\measurements\lanes\turn\` (README).
+
+- **Where p0 drops** (the stored round-1 layout, `turn\hg_a.fkp`): p0's fast hand at (9,8) drops
+  onto (10,8), a right turn (north to east), from its outside; onto the **right lane, the turn's
+  inner lane**, which carries p1-p3's 4.8/s (p4-p7 ride the left lane). At a turn a hand always
+  drops onto the inner lane, from either side it can stand on: the far lane, as F1 says; a hand
+  cannot reach a turn's outer lane.
+- **The hourglass**: p0 asked 2.4 gets 2.2 on the turn (a) and 2.2 with the top row moved one
+  cell north so it drops onto a straight (b); supplied freely, 2.2 in both. Moving it off the
+  turn changes nothing.
+- **Plain cases** (test hand supplied freely; share of `min(alone, 7.5 - traffic)`; straight =
+  turn = tile before = tile after unless noted):
+
+| traffic on the lane | made by | fast (2.5 alone) | basic (0.854) | burner (0.792) |
+|---|---|---|---|---|
+| 0 | - | 2.500 (100%) | 0.854 (100%) | 0.792 (100%) |
+| 1.875 (25%) | 1 fast hand | 2.500 (100%) | 0.854 (100%) | 0.792 (100%) |
+| 3.75 (50%) | 2 fast hands | 2.500 (100%) | 0.842-0.846 (99%) | 0.779-0.783 (98-99%) |
+| 4.8 (64%) | fast hands 2+1.6+1.2 | 1.900 (76%) | 0.800 (94%) | 0.750 (95%) |
+| 6.0 (80%) | 3 fast hands at 2 | 1.000 (67%) | 0.750 (88%) | 0.667 (84%) |
+| 1.875 | packed run | 2.125 (85%) | 0.833 (98%) | 0.750 (95%) |
+| 3.75 | packed run | 1.500 (60%) | 0.750 (88%); **turn 0.500 (59%)** | 0.500 (63%) |
+| 4.8 | packed run | 1.200 (48%) | 0.500 (59%) | 0.500 (63%) |
+| 6.0 | packed run | 1.000 (67%) | 0.500 (59%) | 0.500 (63%) |
+
+- **Conclusion**: the turn is not it. A drop onto a turn without traffic is as onto a belt
+  (100%); with traffic, 108 of 120 turn/before/after cells equal the straight exactly, 9 within
+  0.004/s, and the one real difference is a basic hand behind a half-lane packed run (0.50 on a
+  turn, 0.75 on a straight). The traffic alone lowers a drop below the plain bound, on a straight
+  as much as on a turn (a fast hand 1.9/s into 2.7/s of room behind the hourglass's own 2+1.6+1.2;
+  1.2/s behind a packed run), and no traffic level is safe for every pattern (a quarter-lane
+  packed run costs a fast hand 15%).
+- **The plain fact**: a hand is sure of its own rate only on a lane carrying nothing upstream of
+  its drop; onto a lane that already carries items the room is an upper bound it may not reach;
+  a turn under the drop makes no difference.
+- **F1 rows, proposed** (not in SPEC): "inserter drop onto a turn, a splitter half or an
+  underground end | as onto a belt: on a turn the far lane is the turn's inner lane (a hand cannot
+  reach its outer lane), and it delivers as on a straight. An underground exit takes drops from
+  every side"; "inserter drop onto a lane that already carries items | the items coming along the
+  lane go first: it delivers at most the lesser of its rate and the lane's room left past its
+  drop, and can deliver less (a fast hand 1.9/s into 2.7/s of room behind three fast hands); only
+  a drop onto a lane carrying nothing upstream of it is sure of its rate".
+- **For the router** (proposal, not built): avoiding a turn buys nothing. Without an estimate it
+  could lay a driver whose ask must be met onto a lane carrying nothing upstream of its drop (its
+  own lane, the head of the lane: the busiest driver first along it, or a second hand), and the
+  judge could report a drop behind traffic as bounded rather than met. In hourglass-uneven p0
+  (2.4, the busiest) is the last of four hands on its lane.
