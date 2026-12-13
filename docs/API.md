@@ -29,7 +29,7 @@ The ask table of a design.
 ### `route`
 
 ```python
-route(design, layout, table, *, units=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), store=None, stop=None, progress=None) -> Routed
+route(design, layout, table, *, units=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), store=None, stop=None, progress=None, catalog=None) -> Routed
 ```
 
 Route a whole design.
@@ -37,7 +37,7 @@ Route a whole design.
 ### `route_unit`
 
 ```python
-route_unit(design, layout, table, unit: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), store=None, stop=None, progress=None, _before=None) -> Routed
+route_unit(design, layout, table, unit: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), store=None, stop=None, progress=None, catalog=None, _before=None, _only=None) -> Routed
 ```
 
 Route the nets of one unit ("" is the top level) on ``layout``.
@@ -45,7 +45,7 @@ Route the nets of one unit ("" is the top level) on ``layout``.
 ### `route_net`
 
 ```python
-route_net(design, layout, table, net: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), stop=None) -> Routed
+route_net(design, layout, table, net: str, *, units=(), records=(), options: Options = Options(effort=Scoped(default=Effort(inserters=(), lanes=False, ground=False, width=False, tier=()), modules=(), nets=()), share=Scoped(default=True, modules=(), nets=()), keep_off=frozenset(), work=None, only=None, skip=()), stop=None, catalog=None) -> Routed
 ```
 
 Route one net on ``layout``, leaving every other route as it stands.
@@ -484,13 +484,13 @@ The elaborated design: the netlist of B8.
 | `lines` | `tuple` | `()` |
 | `name` | `str` | `''` |
 | `root` | `Node | None` | `None` |
-| `instances` | `object` | `mappingproxy({})` |
-| `ports` | `object` | `mappingproxy({})` |
-| `nets` | `object` | `mappingproxy({})` |
+| `instances` | `object` | `{}` |
+| `ports` | `object` | `{}` |
+| `nets` | `object` | `{}` |
 | `power_nets` | `tuple` | `()` |
-| `power` | `object` | `mappingproxy({})` |
-| `signals` | `object` | `mappingproxy({})` |
-| `wires` | `object` | `mappingproxy({})` |
+| `power` | `object` | `{}` |
+| `signals` | `object` | `{}` |
+| `wires` | `object` | `{}` |
 | `settings` | `tuple` | `()` |
 | `seeds` | `tuple` | `()` |
 | `unroute` | `tuple` | `()` |
@@ -498,7 +498,7 @@ The elaborated design: the netlist of B8.
 | `values` | `tuple` | `()` |
 | `files` | `tuple` | `()` |
 | `area` | `object` | `None` |
-| `data` | `object` | `mappingproxy({})` |
+| `data` | `object` | `{}` |
 
 ### `Instance`
 
@@ -515,7 +515,7 @@ One instance (M5): a kind, its parameters, its origin cell and its turn.
 | `area` | `object` | `None` |
 | `line` | `int` | `0` |
 | `file` | `str` | `''` |
-| `data` | `object` | `mappingproxy({})` |
+| `data` | `object` | `{}` |
 
 ### `Port`
 
@@ -540,7 +540,7 @@ Where a module meets what is outside it (M14, M16-M20).
 | `machine` | `str | None` | `None` |
 | `fluid` | `bool` | `False` |
 | `line` | `int` | `0` |
-| `data` | `object` | `mappingproxy({})` |
+| `data` | `object` | `{}` |
 
 ### `Net`
 
@@ -558,7 +558,7 @@ A named set of connections that items or fluid must travel between (N1, M23).
 | `joined` | `str` | `''` |
 | `owner` | `str` | `'source'` |
 | `line` | `int` | `0` |
-| `data` | `object` | `mappingproxy({})` |
+| `data` | `object` | `{}` |
 
 ### `Connection`
 
@@ -781,6 +781,7 @@ One net's route in a routed layout.
 | `cost` | `float | None` | `None` |
 | `work` | `int` | `0` |
 | `reason` | `str` | `''` |
+| `edges` | `tuple` | `()` |
 
 ### `UnitRec`
 
@@ -1063,10 +1064,10 @@ The standard test of a routed layout (O2): place it, supply every driver, sink e
 ### `lua_mode`
 
 ```python
-lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None) -> Measurement
+lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = 10, layout=None) -> Measurement
 ```
 
-Run a design in Lua mode.
+Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script. Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n`` windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines' inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row of the ask table the script could move items for, from the mean of the last ``settle_n`` windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran it and what they made.
 
 ## Constants
 

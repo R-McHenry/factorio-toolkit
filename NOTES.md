@@ -273,3 +273,12 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
 - Step data holds its tables in `fk.report.Frozen`, a dict that refuses change and can be
   stored (B17, B19).
 - `standing_layout` with a committed path that does not exist yet is the design alone (U1).
+- Where the player's own belts and inserters already serve a machine's port, the route ends on
+  the head (consumer) or tail (driver) of those belts, found with the judge's carrier graph; an
+  open end owed joining only is not routed to; the router never lays on a cell the design
+  stands on (S3, M17). One end is kept for each of the player's carrier networks.
+- First whole build (a Stack of three `AsmCell`, a source chest, a sink assembler): both nets
+  routed, layout written, a second build keeps the routes; the verdict is short because one
+  basic inserter per machine carries 0.86/s against asks of 1.5/s and 3/s. The judge classes
+  that unresolved; a player's own inserter being the limit reads as design-bound (J3): open.
+- Open: a chest that only drives (`src.take`) gets figure 0 from the ask policy (P1).

@@ -150,6 +150,7 @@ class Carried:
     chosen: dict = field(default_factory=dict)      # {net: ((port, Edge), ...)}
     stand_ins: frozenset = frozenset()  # keys of stand-in entities
     originals: dict = field(default_factory=dict)   # {net: [project Entity]} player's pieces
+    joined: set = field(default_factory=set)        # nets the player's own pieces already join
 
 
 # -- settings -------------------------------------------------------------------------------------
@@ -328,6 +329,10 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
                 dx, dy = C.side_step(side)
                 pts.append((x + dx, y + dy))
         anchors[g.name] = pts
+    from ..judge import carriers as carriersmod
+    base_graph = carriersmod.graph(layout.with_entities(
+        remove=[k for k, e in layout.entities.items()
+                if owner_kind(e.owner) == "net" and e.owned_by != "player"]), cat)
     rows = []                       # (name, role, key, item, rate, conn) for the sizing table
     taken_by_edges = set()
     for g in sorted(gs, key=lambda g: g.name):
@@ -336,12 +341,17 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
         fn.hold = g.hold
         _reach(fn, g.reach)
         problems, chosen = [], []
-        for c in g.conns:
-            got = _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken_by_edges,
-                       stand, options, problems, chosen)
-            if got is None:
-                continue
-            key, items = got
+        reduced, is_joined = _reduce(g, base_graph, layout, cat, cellsets)
+        for c in reduced:
+            if isinstance(c, _Carrier):
+                key, items = _carrier_end(flat, lay, layout, c), c.items
+                c = c.conn
+            else:
+                got = _end(design, layout, cat, flat, lay, c, g, anchors, cellsets,
+                           taken_by_edges, stand, options, problems, chosen)
+                if got is None:
+                    continue
+                key, items = got
             role = "driver" if c.role == DRIVER else "consumer"
             m = flat.machines[key]
             for item in items:
@@ -362,6 +372,9 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
             out.failed[g.name] = "; ".join(problems)
             continue
         if not fn.drivers or not fn.consumers:
+            if is_joined:
+                out.joined.add(g.name)
+                continue
             out.failed[g.name] = ("no " + ("driver" if not fn.drivers else "consumer")
                                   + " end of the net could be placed")
             continue
@@ -417,6 +430,127 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
     if not all(options.effort.of(n, s).ground for n, s in scopes) and scopes:
         out.costs = {"ug": 1000.0}
     return out
+
+
+# -- ends the player's own pieces already serve ---------------------------------------------------
+
+@dataclass(frozen=True)
+class _Carrier:
+    """An end that stands on the player's own carrier: the head of the belts that feed a
+    consumer, or the tail of the belts a driver drops on (the router joins the carrier, it never
+    replaces it)."""
+    role: str
+    entity: object                  # project Entity (a 1x1 belt of the layout)
+    e_head: int
+    items: tuple
+    conn: object                    # a FlatConn to read the figure from
+
+
+_FEED = ("pickup", "drop", "mine")
+
+
+def _belts_of(g, key, drivers):
+    """The belts of the player's own that feed machine ``key`` through inserters (consumer) or
+    that its inserters drop on (driver)."""
+    out = set()
+    if key not in g.nodes:
+        return out
+    if drivers:
+        for ins, via in g.succ.get(key, ()):
+            if via == "pickup":
+                out |= {b for b, v in g.succ.get(ins, ()) if v == "drop" and g.nodes[b].carrier}
+    else:
+        for ins, via in g.pred.get(key, ()):
+            if via == "drop":
+                out |= {b for b, v in g.pred.get(ins, ()) if v == "pickup" and g.nodes[b].carrier}
+    return out
+
+
+def _closure(g, start, forward):
+    adj = g.succ if forward else g.pred
+    seen, todo = set(start), list(start)
+    while todo:
+        for k, via in adj.get(todo.pop(), ()):
+            if via in _FEED or k in seen or g.nodes[k].kind not in (
+                    "transport-belt", "underground-belt", "splitter"):
+                continue
+            seen.add(k)
+            todo.append(k)
+    return seen
+
+
+def _reduce(g, graph, layout, cat, cellsets):
+    """The ends of a group the router has to serve (A3, S3). A cell-port end whose machine the
+    player's own inserters already feed (or empty) is replaced by the head of the belts that
+    feed it (or the tail of the belts it drops on): the router joins that carrier. A consumer
+    every driver already reaches through the player's belts needs nothing. An end of the
+    module's own boundary that is owed joining only is dropped."""
+    conns = [c for c in g.conns if not (c.inner and c.figure <= 0)]
+    info = {}
+    for c in conns:
+        port = c.port
+        if c.cells or c.machine:
+            ent = layout.entities.get(c.machine) if c.machine else None
+            if ent is None:
+                ent = next((cellsets[x] for x in c.cells if x in cellsets), None)
+            if ent is not None:
+                info[id(c)] = (ent, _belts_of(graph, ent.key, c.role == DRIVER))
+    drv_reach = []
+    for c in conns:
+        if c.role == DRIVER and info.get(id(c), (None, ()))[1]:
+            drv_reach.append(_closure(graph, info[id(c)][1], True))
+        elif c.role == DRIVER:
+            drv_reach.append(None)
+    all_player = bool(drv_reach) and all(r is not None for r in drv_reach)
+    out, dropped = [], 0
+    seen_end = set()
+    for c in conns:
+        ent, belts = info.get(id(c), (None, set()))
+        if not belts:
+            out.append(c)
+            continue
+        if c.role != DRIVER and all_player and all(r & belts for r in drv_reach):
+            dropped += 1
+            continue
+        forward = c.role == DRIVER
+        net = _closure(graph, belts, forward)
+        adj = graph.succ if forward else graph.pred
+        belt_kinds = ("transport-belt", "underground-belt", "splitter")
+        ends = sorted(k for k in net if graph.nodes[k].kind == "transport-belt"
+                      and not any(v not in _FEED and graph.nodes[b].kind in belt_kinds
+                                  for b, v in adj.get(k, ())))
+        if not ends:
+            out.append(c)
+            continue
+        key = ends[0]
+        if key in seen_end:
+            continue
+        seen_end.add(key)
+        node = graph.nodes[key]
+        d = (node.dir // 4) % 4
+        e_head = d if forward else (d + 2) % 4
+        out.append(_Carrier(c.role, layout.entities[key], e_head, c.items, c))
+    roles = [x.conn.role if isinstance(x, _Carrier) else x.role for x in out]
+    joined = bool(dropped) and all(r == DRIVER for r in roles)
+    return out, joined
+
+
+def _carrier_end(flat, lay, layout, c: _Carrier):
+    """Register the player's carrier ``c.entity`` as a named belt end of its owner."""
+    ent = c.entity
+    owner = key_owner(ent.key)
+    x, y = layout.xy(ent)
+    _need_inst(flat, lay, layout, owner, at=(x, y))
+    rot = _owner_rot(layout, owner) if owner in layout.insts else 0
+    m = flat.machines.get(ent.key)
+    if m is None:
+        m = _Machine(ent.key, owner, ent.name)
+        m.extra["belt_end"] = True
+        m.extra["lit_port"] = C.SIDES[(c.e_head - rot) % 4]
+        flat.machines[ent.key] = m
+        flat.insts[owner].machines.append(ent.key)
+        flat.literal_names.setdefault(owner, {})[ent.key.rsplit("/", 1)[-1]] = ent.key
+    return ent.key
 
 
 def _reach(fn, reach):
