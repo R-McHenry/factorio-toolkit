@@ -184,7 +184,9 @@ Rails are not covered.
   than one lane carries takes as many lanes, and belts, as its flow needs.
 - **N3.** A net's reach mode is a property the player writes: `reach belt`, `reach lane`,
   `balance belt`, `balance lane`, or `any`. The default is that every driver reaches every
-  consumer.
+  consumer. Under `any`, how much carrier a driver is counted to bring when the net is sized is
+  read from what stands: a belt end loaded on both lanes is a belt, and a belt end loaded on one
+  lane, or a hand, is a lane.
 - **N4.** Every promise in parts 5 to 8 holds for every net, whatever carries it. The player
   does not need to know which code laid a net.
 - **N5.** A fluid net is carried by pipes. The player places pumps. A fluid run too long to
