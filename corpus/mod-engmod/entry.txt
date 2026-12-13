@@ -24,7 +24,7 @@ layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest 6907850980d254be
+digest 8835006fd63d642e
 own .eng_a 1.2111
 own .eng_b 1.2611
 score .eng_a 1
@@ -35,3 +35,4 @@ reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12
 reason 2026-12-13 | Asm1Cell's measured feed/take rates taken out (gear 3.19/1.97, pipe 3.96/3.96), full-speed asks restored | the owner (2026-12-13): an END rate may come from a measurement; a measured rate on an INTERIOR port so a net passes is avoided
 reason 2026-12-13 | Asm1Cell's measured feed/take rates taken out (gear 3.19/1.97, pipe 3.96/3.96), full-speed asks restored | the owner (2026-12-13): an END rate may come from a measurement; a measured rate on an INTERIOR port so a net passes is avoided
 reason 2026-12-13 | design rewritten in the language forms (M38) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes
+reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37 | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)

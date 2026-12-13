@@ -37,12 +37,12 @@ module Cell box (0, 0) (10, 3) {
   c = Literal<file="one.ent"> @(0, 0)
   u = FluidChem<recipe=plastic-bar, fluid=petroleum-gas> @(6, 1, rot 3)
   port f_in: in petroleum-gas @(3, 3, s)
-  port coal_in: in coal | coal @(9, 3, s)
+  port coal_in: in coal @(9, 3, s)
   net f: f_in -> u.fin
   net x: coal_in -> u.feed
 }
 port gas_in: in petroleum-gas @(3, 8, s) rate=20/s
-port coal: in coal | coal @(9, 8, s) rate=1/s
+port coal: in coal @(9, 8, s) rate=1/s
 e = Cell @(0, 0)
 net gas: gas_in -> e.f_in
 net cl: coal -> e.coal_in

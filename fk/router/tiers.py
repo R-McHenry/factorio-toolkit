@@ -33,46 +33,30 @@ def _lane_cap_of(cat, name):
 
 
 def _lane_need(design, g):
-    """What the fuller lane of a lane pair must be able to carry (F1), or None for a group that
-    is no pair: each driver's figure shared among its items, summed per lane of
-    ``flat.lane_plan``, the last drop given its room by the bound of ``rates.onto_busy_lane``
-    (``rates.lane_room_for``: the load before it and its rate). Each item keeps its lane, so the
-    item's lane, not the belt, is its room."""
+    """What the lane of a net on one lane of a belt must be able to carry (F1), or None for a
+    net on no lane: its drivers' figures, the last drop given its room by the bound of
+    ``rates.onto_busy_lane`` (``rates.lane_room_for``: the load before it and its rate). The net
+    keeps its lane (G14: a lane port), so the lane, not the belt, is its room."""
     # TEST: F1 P2 three hands of 2.5/s onto one lane of a pair ask a lane of 7.5/s
     from ..facts import rates
-    if design is None:
+    if design is None or group_lane(design, g) is None:
         return None
-    lanes = _lane_group(design, g)[0]
-    if lanes is None:
+    xs = [c.figure for c in g.conns if c.role == DRIVER and _flat(c.items) and c.figure
+          and not math.isnan(c.figure)]
+    if not xs:
         return None
-    shares = {"L": [], "R": []}
-    for c in g.conns:
-        its = _flat(c.items)
-        if c.role != DRIVER or not its or not c.figure or math.isnan(c.figure):
-            continue
-        for i in its:
-            for ln in ("L", "R"):
-                if i in lanes[ln]:
-                    shares[ln].append(c.figure / len(its))
-    out = 0.0
-    for ln, xs in shares.items():
-        if not xs:
-            continue
-        top = max(xs)
-        if len(xs) == 1:
-            out = max(out, top)
-            continue
-        out = max(out, rates.lane_room_for(top, sum(xs) - top))
-    return out
+    top = max(xs)
+    return top if len(xs) == 1 else rates.lane_room_for(top, sum(xs) - top)
 
 
 def retier(layout, groups, options, cat, nets, design=None):
     """The layout with the belts, undergrounds and splitters the toolkit laid for ``nets`` made
     the slowest allowed tier that carries what the net asks of one belt (P2: tiers beyond the
     lowest only when the effort names them; S3: the player's pieces are never changed). A lane
-    pair's belt must carry its fuller lane twice over (F1: each item keeps its lane)."""
+    pair's belt must carry its fuller lane twice over (F1: each net keeps its lane): a piece two
+    nets share is made the tier the more asking of them needs."""
     # TEST: F1 P2 a lane pair whose one lane asks more than a yellow lane gets the next tier
-    swaps = []
+    want = {}
     for g in groups:
         if g.name not in nets:
             continue
@@ -89,19 +73,25 @@ def retier(layout, groups, options, cat, nets, design=None):
             need = max(need, 2 * lane)
         tiers = _tiers(cat, eff)
         pick = next((n for n in tiers if cat.belt_throughput(n) >= need - 1e-9), tiers[-1])
-        pre = pick[:-len("transport-belt")]
         for e in layout.route_of(g.name):
             if e.owned_by == "player":
                 continue
-            kind = next((k for k in ("underground-belt", "splitter", "transport-belt")
-                         if e.name.endswith(k)), None)
-            if kind is None:
-                continue
-            name = pre + kind
-            if name != e.name and cat.has_entity(name):
-                swaps.append(Entity(e.key, name, e.piece, e.attrs))
+            was = want.get(e.key)
+            if was is None or cat.belt_throughput(pick) > cat.belt_throughput(was):
+                want[e.key] = pick
+    swaps = []
+    for k, pick in want.items():
+        e = layout.entities[k]
+        pre = pick[:-len("transport-belt")]
+        kind = next((x for x in ("underground-belt", "splitter", "transport-belt")
+                     if e.name.endswith(x)), None)
+        if kind is None:
+            continue
+        name = pre + kind
+        if name != e.name and cat.has_entity(name):
+            swaps.append(Entity(e.key, name, e.piece, e.attrs))
     return layout.with_entities(add=swaps) if swaps else layout
 
 
 # at the end: the lane policy reads the tiers, and the tiers read the lane policy
-from .lanes import _lane_group, _lines_lane_need  # noqa: E402
+from .lanes import group_lane, _lines_lane_need  # noqa: E402

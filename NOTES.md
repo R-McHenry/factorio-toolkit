@@ -99,6 +99,7 @@ Decisions:
 - (Rory, docket card 0013, which replaced 0009, 12-13) a rider when its host is laid again: "Confirm: a rider keeps standing pieces that still meet its asks; laid again only where they do not. H2 gains the sentence". Written into H2.
 - `c2ccc5e` s, router rework, phases G, K and M landed (Rory: "a new form that is compatible with the latest and using integer cell coordinates"): the search holds whole cells; 4,424 dead lines cut; `crossing.py`'s policy is out in `problem, ground, settings, readings, answer, ends, tiers, lanes, unit, again` (13 pure moves). All 33 corpus designs at every round and the story's 34 layouts byte-identical at every step. Left in `crossing`: `_fkp_entity`, `to_carried`, `_call` - the deletion phase (D, N) is next. [Router rework A, Router rework B]
 - `e27ff3b` s, the router rework is landed (Rory: "make some sweeping changes within the router to give it a new form that is compatible with the latest and using integer cell coordinates"; "remove the shim layer"): `fk\router\crossing.py` is deleted; `fk\router\carried\` is `fk\router\search\`; the search reads the project's layout rows in whole cells and the router's own `Problem`; the two call layers are one (`unit`). 10 commits `d8ce630`..`a7eb2d4`, each byte-identical on all 33 corpus designs at every round and the story's 34 layouts against the frozen `978da76`. Router lines: search 26,646 -> 23,141 (after A's 4,424 cut), top level 3,722. Not done: giving the search the layout's lane names (the clash re-key takes its tag from the search's own names: would change bytes). Kept though odd: `Routed.pressure` for the one unit "", `seal_checks`/`port_checks` with no sealed module, always-None keywords of `route_ctx`. The router freeze is over: behaviour changes may resume. [Router rework D]
+- `HEAD-P37` s, pair ports and joining lane by lane, built on Rory's decisions of 12-13 (G14, M16, M17, M21, N7-N9, J7, F1 pick-up row, H2 reworded; no new ids): `port ore, fuel: in a | b` is two ports; a single name gives `ab.l` / `ab.r`; a net naming a pair port whole is an error; a cells port is a filled rectangle with no lanes; sushi is a net with several items; leaks by net. Sources rewritten by script (23 corpus designs, `rows.fk`; the story has none): 95 two-item port lines became two named ports; all 175 same-item port lines became `in x` (one net each, since two nets at one port used to be joined); 16 of those are doubtful and listed for him in `tools\measurements\lanes\pair-ports.md` (nets laid lane by lane today: cu5, cu12, green, rails). Judge 2,056 -> 1,726 lines and router 3,022 -> 2,913 with the per-item and fused-group machinery gone. Corpus, routed and judged offline: 29 of 33 keep their first complete round; FOUR REGRESS, each a true reading the old fused form hid: chain-puchain and bay-pubay leak (leftover red circuits ride the output belt: the router must lay a lane stop); chain-purchain and bay-purbay no longer route (stone is one net on a lane of two belts, each shared with a different steel net: the router needs a job for that). The judge was not bent. Calls: pair-lane paths are `inst.NAME.l/.r`; `rate=` on a two-lane port is an error; the cells-rectangle check is at elaboration; split nets are named `NET_TAG`; a pair job is laid only where two lane nets meet at an end. Found: `story\out` in the repo is stale against a fresh build at HEAD (five `wire-drivers` warnings gone). [Pair ports and joining lane by lane, pass 37]
 
 ## Shape
 
@@ -3038,3 +3039,110 @@ poles standing are exactly the cover's 4). Scratch:
   on a flat with no sealed module; `route_ctx` keeps its `hand`/`pinned_hand`/`pipe`/`standing`
   keywords at None; `_unit(net, sealed)` is always "".
 - **Size.** `fk/router` top level 3,734 -> 3,722 lines (crossing gone, problem/unit grown); the search 26,646 -> 23,141 lines (carried -> search).
+
+## Pair ports and joining lane by lane, pass 37 (2026-12-13)
+
+The owner's decisions (REMAINING.md section 2): sharing a belt is placement, never contract; an
+edge of two lanes is two ports; nets join lane by lane; a cells port is a filled rectangle with
+no lanes; sushi is a net of more than one item; leaks are judged by net.
+
+**Built.**
+- Language: `port ore, fuel: in iron-ore | coal @(x, y, w)` is two ports, the first name the left
+  lane (`syntax.Port.names`). One name with two lanes is a pair port; its lanes are the ports
+  `NAME.l` / `NAME.r` (refs `s[0].ab.l`). Refused at parse: two names without two lanes, a lane
+  on the side of a two-lane port, `|` on `@cells` (M17). Elaboration: a two-lane edge port becomes
+  two `Port`s with `lane` L/R and one lane of items (`_Elab.port`); a net naming a pair port whole
+  is the error `pair-lane`; a `@cells` list that is not a filled rectangle is the error
+  `cells-port` and the port is left out; `rate=` on a two-lane port is the error `lane-rate`.
+  `join_nets` is unchanged: lane ports are distinct ports. Stack mating needs the same lane
+  (`stack.mating`); `along=` takes a pair port's own name or a lane's. `narrow` also narrows a
+  consumer's written items at a cells port to what its net carries (two one-lane nets into one
+  machine's `fa: in a, b` are a net of a and a net of b). Sushi is `len(items) > 1` over the
+  joined net; finding texts no longer say "belt".
+- Router: groups are the design's (now lane-by-lane) joined nets. `lanes.belt_pairs`: two groups
+  whose lane ports share edges, each other's only partner, lanes kept, and that end at one place
+  (a machine port or an edge) go to the search's pair job as `A|B` under their own names
+  (`Call.pair_groups`; `answer.read` gives the pair's result to both). Any other group on a lane
+  is laid alone, held to its lane where it ends on a belt (`lanes.group_lane`). A lane port with
+  nothing standing gets one stand-in for both lanes (`ends._end`, keyed by the edge). Tiers: a
+  lane net is sized by its own lane; a piece two nets share takes the tier the more asking needs.
+- Asks: unchanged code (`step.narrow` already asks each net its own items), docstrings say cells.
+- Judge (a delegated worker, checked here): see "Deleted" below.
+
+**Deleted** (judge 2,056 -> 1,726 lines in the five files; router top level and search lanes
+3,022 -> 2,913 in the seven files touched, after the new pairing code):
+- judge `flat.lane_plan`, `lane_ports`, `FlatNet.lanes/lane_ports`; `flow.by_item`,
+  `_item_trace`, `NetFlow.asked/items`, the joined-solve bound, the split in `_short_total`;
+  `calls._grade`'s `asked = min(total, flows.asked)` and `lane_gate`; `_together_short`'s item
+  lines; `reach._owed` (N3 owes every driver->consumer pair again); `leaks.trace_items`,
+  `lane_faults`, `lane_gate`.
+- router `_lane_group`, `_lane_apart` (and its `Call.notes` text), `_live_lanes`, `_lane_names`,
+  `_pair_names`, `_pair_entity`, `apart`, `Problem.leftovers` and the search's `spare`, the pair
+  rows of `_ask_table`'s comment (each lane net is a group with its own AskNet).
+- elaboration's `_Plan` (sushi read the lane plan).
+
+**Kept, and why.**
+- The shared-end summing in `flat.flatten` and `standing.groups`: a port two parts of one joined
+  net name in one role from one side is still one end (J7 wording now says so); not pair-only.
+- `_total` (largest of the parts': series parts), `meeting_ports` (J7), `reserved_for` (H1).
+- `JudgeRow.joined`: the oracle builds JudgeRows positionally and reads it.
+- `_driver_lanes` (one net laid lane by lane, `g:L|g:R`) and with it `answer._renamed` / the
+  `b0r` re-key, `_lane_alias`, `retier`'s `_lines_lane_need`: still the split case (R11).
+- `NetSpec.sushi` (`len(items) > 1`): now the same as `Group.sushi` by definition.
+- The sushi branch of `reach.connected` (N10). F1's row "a net of several items its route cannot
+  carry whole" stays in SPEC for sushi nets, though N10 judges no sushi rate.
+- The H2 loop in `standing.plan` (reason now "its pieces stand on X's, which is laid again").
+
+**The same-item sort** (`tools/measurements/lanes/pair-ports.md`, made by `pair_rewrite.py`
+from `pair_dump.py`'s reading at HEAD): 175 same-item port lines, all one net's (before the pass
+two nets naming one port joined, so no `x | x` could be two nets) -> `in x`; 16 of them doubtful
+(their net is laid lane by lane today, `net=g|g`: cu5, cu12, green, rails), written as whole
+belts. 95 two-item lines -> two named ports (names from the items, `fe_in, cu_in`, or the
+parameters, `a_in, b_in`), 180-odd net lines given a lane or split into two lane nets. By hand:
+grn's `PairCell` (`tb` passed one item twice) got a one-item copy `PairCell1`; rows.fk (unused by
+the corpus) rewritten (`AsmCell<a>`, `AsmCellLR`, `AsmCell2<a>`, `SmeltCell` two nets, `LabCell`
+two nets, `LabCell1`). Every changed entry has a reason line; entities unchanged everywhere.
+
+**Corpus, offline, every round** (before at HEAD -> after; first complete round):
+33 entries; 29 unchanged in their first complete round (and in their verdict and piece count at
+it, but bay-rfbay r2 1266 -> 1280 pieces and chain-rfchain r2 540 -> 516, still complete).
+Changed: chain-puchain 4 -> none (r4: the one leak, redc's red circuits left over on the PU
+line's tail riding out's belt to chips; was passed by `leftovers`); bay-pubay 4 -> none (the
+same leak for c1/redc; c2/redc refused by the search's own foreign check for the same reason);
+chain-purchain 4 -> none (stone not routed: it is one net on the left lane of two rail cells'
+belts, each shared with a different steel net, laid alone it does not connect); bay-purbay 4 ->
+none (the same, twice: s1n_/s1s_ stone and c1/c2 r2/steel). The story builds to the same files
+and verdicts (identical to the run at HEAD).
+
+**What the router would have to lay** (not built; the judge is not bent): at a PU line's tail, a
+lane stop where `out` leaves the cells' belt (F1: the tail into the side of an underground whose
+closed side blocks the left lane), so the red circuits back up instead of riding to chips. For
+the rail lines, a job for one net that is a lane of two belts each shared with another net (the
+old code fused both lines' steel into one carried net to make one pair job, the contract mixing
+this pass removes).
+
+**Decisions the owner has not seen.**
+- Pair-port lanes are ports with paths `inst.NAME.l` / `inst.NAME.r`; a lane suffix in a ref is
+  only `.l`/`.r` after a port name.
+- Every pair port named whole is an error, of one item or two (the same-item ones are written
+  `in x` instead, so none is left).
+- `rate=` on a two-lane port is an error (`lane-rate`): it says neither lane's ask.
+- A `@cells` list that is not a filled rectangle is refused at elaboration (values may be
+  parameters), the port left out.
+- Lane-port names in the rewrite come from the items (iron-plate fe, copper-plate cu,
+  electronic-circuit green, advanced-circuit red, processing-unit pu, ...); split inner nets are
+  `NET_TAG` (`a_fe`, `a_cu`).
+- A lane part of a split net that would hold only pair ports where the net had other
+  connections is left out (a leftover lane passed on, e.g. the PU tail's red circuits).
+- Pair job only where the two nets meet at an end (as the old `apart` rule read it); a net that
+  shares belts with two nets (the stone) is laid alone.
+- The cells-port narrowing in `narrow` (consumer items cut to the net's).
+
+**Found, not fixed.**
+- Unpinned two-lane ports (`@w` with two names) choose each lane's edge independently; the corpus
+  has none.
+- `C:\fk\story\out` at HEAD is older than the code: a run at HEAD lacks five `wire-drivers`
+  warnings it lists (before and after this pass agree with each other, not with it).
+- NOTES' older sections describe `lane_plan`, `trace_items`, `lane_faults`, `lane_gate`,
+  `by_item`, `_owed`, `_lane_apart`, `leftovers`: history, now gone.
+- `docs/TEST-MAP.md` and `docs/API.md` regenerated.

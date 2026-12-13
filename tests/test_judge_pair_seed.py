@@ -1,14 +1,16 @@
-"""An edge-port driver written `in a | b` puts each item on its own lane (J1, F1).
+"""Two nets driven from one edge port's two lanes each start on their own lane (J1, F1).
 
-The judge's item trace seeded every node of a driver's end with every item of the end, so a lane
+The judge's trace once seeded every node of a driver's end with every item of the end, so a lane
 pair driven from one edge port read both items on both lanes: four lane leaks on a route that
-keeps each item on its lane (corpus pass 10, repro_hand_o).
+keeps each item on its lane (corpus pass 10, repro_hand_o). The pair is now two ports, ``fe_eg,
+cu_eg: in iron-plate | copper-plate``, and two nets; each port stands on its own lane, so each
+net's label starts there alone.
 """
 import unittest
 
 from fk.judge import lanes as lanesmod
 from fk.judge import leaks as leaksmod
-from tests._judgekit import asks, codes, design, judge, route
+from tests._judgekit import asks, codes, design, judge, lay, route, standing
 
 
 def setUpModule():
@@ -25,12 +27,18 @@ SRC = '''
 box (0, 0) (8, 6)
 module Two box (0, 0) (0, 0) {
   c = Chest<entity=iron-chest> @(0, 0)
-  port fill: in iron-plate | copper-plate @cells (0, 0)
+  port fill: in iron-plate, copper-plate @cells (0, 0)
 }
-port eg: in iron-plate | copper-plate @(4, 6, s) rate=1/s
+port fe_eg, cu_eg: in iron-plate | copper-plate @(4, 6, s)
 t = Two @(4, 1)
-net pair: eg -> t.fill
+net fe: fe_eg rate=0.5/s -> t.fill
+net cu: cu_eg rate=0.5/s -> t.fill
 '''
+
+#: by hand: the port's belt runs north from the edge cell (4, 6) to (4, 3), iron on its left (west)
+#: lane and copper on its right; one hand at (4, 2) takes both into the chest at (4, 1)
+HAND = ([f"~fe/b{y} transport-belt 4,{y} N net=fe|cu" for y in range(6, 2, -1)]
+        + ["~fe/i inserter 4,2 S net=fe+cu"])
 
 
 class PairSeed(unittest.TestCase):
@@ -40,26 +48,29 @@ class PairSeed(unittest.TestCase):
         self.t = asks(self.d)
         self.r = route(self.d, table=self.t)
 
-    def test_J1_F1_a_lane_pair_from_one_edge_port_reads_no_lane_leak(self):
+    def test_J1_F1_two_nets_from_one_edge_ports_lanes_read_no_leak(self):
         j = judge(self.d, self.r.layout, self.t)
         self.assertFalse(codes(j, "leak"), [f.msg for f in codes(j, "leak")])
         self.assertTrue(j.verdict.complete, [f.msg for f in j.findings])
 
-    def test_J1_F1_each_lane_of_the_port_belt_is_seeded_with_its_own_item(self):
+    def test_J1_F1_each_lane_of_the_port_belt_is_seeded_with_its_own_net(self):
         from fk.judge import carriers as carriersmod
         from fk.judge import flat as flatmod
         from tests._judgekit import cat
-        flat = flatmod.flatten(self.d, self.r.layout, self.t)
+        layout = lay(standing(self.d), HAND)
+        self.assertTrue(judge(self.d, layout, self.t).verdict.complete)
+        flat = flatmod.flatten(self.d, layout, self.t)
         lg = lanesmod.build(carriersmod.graph(flat.layout, cat()), cat(), flat)
-        fn = next(f for f in flat.nets if any(c.port.endswith("eg") for c in f.connections))
-        drv = next(c for c in fn.connections if c.port.endswith("eg"))
-        have = leaksmod.trace_items(lg, flat)
-        lane_nodes = [nid for nid in lanesmod.nodes_of(lg, drv) if nid[1] in ("L", "R")]
-        self.assertTrue(lane_nodes)
-        for nid in lane_nodes:
-            want = fn.lanes[nid[1]]
-            self.assertEqual(set(have.get(nid, ())) & {"iron-plate", "copper-plate"}, set(want),
-                             nid)
+        have = leaksmod.trace(lg, flat)[0]
+        for net, port, lane in (("fe", ".fe_eg", "L"), ("cu", ".cu_eg", "R")):
+            fn = flat.net(net)
+            drv = next(c for c in fn.connections if c.port == port)
+            self.assertEqual(drv.lane, lane)
+            nodes = lanesmod.nodes_of(lg, drv)
+            self.assertTrue(nodes, port)
+            for nid in nodes:
+                self.assertEqual(nid[1], lane, nid)
+                self.assertEqual(set(have.get(nid, ())) & {"fe", "cu"}, {fn.net}, nid)
 
 
 if __name__ == "__main__":

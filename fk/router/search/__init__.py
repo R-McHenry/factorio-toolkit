@@ -6,7 +6,7 @@ reads the answer back through ``fk.router.answer``. Nothing else calls in, but t
 What it reads
   * ``problem.Problem`` (the netlist ``flat``): ends as named machines of Literals
     (``Machine``, ``Owner``), nets with their items, ends, widths, lanes and figures
-    (``NetSpec``), lane ``pairs``, ``lane_of``, holds and ``leftovers``.
+    (``NetSpec``), lane ``pairs``, ``lane_of`` and holds.
   * a ``rows.Layout``: every entity a ``rows.Entity`` (key, name, origin cell, direction,
     attrs), copied for the search (``rows.copied``); the instance records are ``fkp.Inst``.
   * ``bounds`` and every box it holds leave their last column and row out (half-open, the

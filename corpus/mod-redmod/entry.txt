@@ -27,7 +27,7 @@ layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest f03471ee8e350a1c
+digest 33cb14b23b5ea25e
 own .r_a 2.5222
 own .r_b 2.0889
 score .r_a 1
@@ -36,3 +36,4 @@ reason 2026-12-13 | cells corrected to the prototype's layout: plastic cell (fas
 reason 2026-12-13 | admitted at round 4; own .r_b 2.0944 to 2.0889 | Lua mode today under the entry's force
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.7%)
 reason 2026-12-13 | design rewritten in the language forms (M36, M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes
+reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37 | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)

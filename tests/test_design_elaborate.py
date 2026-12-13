@@ -663,3 +663,64 @@ class Problems(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LanePorts(unittest.TestCase):
+    """G14, M16, M17, M21, J7 (pass 37): two lanes of an edge are two ports; nets join lane by
+    lane; a cells port is a filled rectangle."""
+
+    SRC = '''
+module Cell box (0, 0) (2, 2) {
+  port fe_in, cu_in: in iron-plate | copper-plate @(1, 2, s)
+  port fe_out, cu_out: out iron-plate | copper-plate @(1, 0, n)
+  port ab: in iron-plate | iron-plate @(0, 1, w)
+  net fe: fe_in -> fe_out
+  net cu: cu_in -> cu_out
+}
+s = Stack<cell=Cell, n=3, along=fe_out> @(0, 0)
+port i, j: in iron-plate | copper-plate @(1, 9, s)
+net a: i -> s[0].fe_in
+net b: j -> s[0].cu_in
+'''
+
+    def test_G14_two_names_are_two_lane_ports(self):
+        d = build(self.SRC)
+        self.assertEqual((d.ports[".i"].lane, d.ports[".i"].items), ("L", (("iron-plate",),)))
+        self.assertEqual((d.ports[".j"].lane, d.ports[".j"].items), ("R", (("copper-plate",),)))
+        self.assertEqual(d.ports["s/0.ab.l"].lane, "L")
+        self.assertEqual(d.ports["s/0.ab.r"].lane, "R")
+
+    def test_J7_M21_nets_on_two_lanes_of_one_belt_are_two_nets(self):
+        """M21: a pair mates lane by lane; J7: the two lanes' nets never join, even of one item."""
+        d = build(self.SRC)
+        self.assertEqual(d.nets["s/2/fe"].joined, "a")
+        self.assertEqual(d.nets["s/2/cu"].joined, "b")
+        self.assertFalse(any(n.sushi for n in d.nets.values()))
+
+    def test_M16_a_net_naming_a_pair_port_whole_is_an_error(self):
+        d = build(self.SRC + "port k: in iron-plate @(0, 9, s)\nnet c: k -> s[1].ab\n")
+        (f,) = codes(d, "pair-lane")
+        self.assertIn("ab.l", f.msg)
+        d = build(self.SRC + "port k: in iron-plate @(0, 9, s)\nnet c: k -> s[1].ab.r\n")
+        self.assertEqual(codes(d, "pair-lane"), [])
+        self.assertEqual([c.port for c in d.nets["c"].connections], [".k", "s/1.ab.r"])
+
+    def test_M17_a_cells_port_is_a_filled_rectangle(self):
+        """M17: a cells list that is not a filled rectangle is refused; one cell is one."""
+        d = build("module M box (0, 0) (2, 2) {\n  port f: in a @cells (0, 0) (2, 0)\n"
+                  "  port g: in a @cells (1, 1)\n}\nm = M @(0, 0)\n")
+        self.assertEqual([f.where for f in codes(d, "cells-port")], ["m.f"])
+        self.assertIn("m.g", d.ports)
+
+    def test_M17_N1_two_one_lane_nets_into_one_machine_port_stay_apart(self):
+        """M17: nets that end at a cells port do not join there and each takes its own item."""
+        d = build('''import Assembler from "machines.fk"
+m = Assembler<recipe=electronic-circuit> @(5, 5)
+port i, j: in iron-plate | copper-cable @(0, 0, w)
+net a: i -> m.feed
+net b: j -> m.feed
+''')
+        self.assertNotEqual(d.nets["a"].joined, d.nets["b"].joined)
+        self.assertEqual(d.nets["a"].connections[1].items, ("iron-plate",))
+        self.assertEqual(d.nets["b"].connections[1].items, ("copper-cable",))
+        self.assertFalse(d.nets["a"].sushi or d.nets["b"].sushi)

@@ -129,7 +129,7 @@ class Net:
     line: int = 0
     data: object = field(default=_EMPTY, metadata=NOKEY, compare=False)
     limit: str | None = None        # N8: the text of `limited "TEXT"`
-    sushi: bool = False             # N7: a lane of the joined net carries more than one item
+    sushi: bool = False             # N7: the joined net has more than one item
 
     def drivers(self):
         return tuple(c for c in self.connections if c.role == DRIVER)

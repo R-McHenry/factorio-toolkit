@@ -52,8 +52,8 @@ module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
   c = Literal<file="ents/furn_cell.ent", belt=$belt> @(0, 0)
   b = Beacon @(1, 1)
   f = Crafter<entity=electric-furnace, recipe=$plate, mods=[productivity-module-2 * 2]> @(6, 1)
-  port ore_in: in $ore | $ore @(3, 2, s)
-  port ore_out: out $ore | $ore @(3, 0, n)
+  port ore_in: in $ore @(3, 2, s)
+  port ore_out: out $ore @(3, 0, n)
   port pl_in: in $plate @(9, 0, n)
   port pl_out: out $plate @(9, 2, s)
   net o: ore_in -> ore_out, f.feed
@@ -68,11 +68,12 @@ module GreenCell<belt = express-transport-belt> box (0, 0) (9, 6) {
   b2 = Beacon @(1, 4)
   n = Crafter<recipe=copper-cable> @(6, 1)
   s = Crafter<recipe=electronic-circuit> @(6, 5)
-  port in_in: in copper-plate | iron-plate @(3, 6, s)
-  port in_out: out copper-plate | iron-plate @(3, 0, n)
+  port cu_in, fe_in: in copper-plate | iron-plate @(3, 6, s)
+  port cu_out, fe_out: out copper-plate | iron-plate @(3, 0, n)
   port g_in: in electronic-circuit @(9, 0, n)
   port g_out: out electronic-circuit @(9, 6, s)
-  net a: in_in -> in_out, n.feed, s.feed
+  net a_cu: cu_in -> cu_out, n.feed
+  net a_fe: fe_in -> fe_out, s.feed
   net k: n.take -> s.feed
   net o: g_in, s.take -> g_out
 }
@@ -87,11 +88,12 @@ module EngCell<belt = express-transport-belt> box (0, 0) (10, 10) {
   gear = Crafter<recipe=iron-gear-wheel> @(6, 1)
   eng = Crafter<recipe=engine-unit> @(6, 5)
   pipe = Crafter<recipe=pipe, mods=[]> @(6, 9)
-  port in_in: in iron-plate | steel-plate @(3, 10, s)
-  port in_out: out iron-plate | steel-plate @(3, 0, n)
+  port fe_in, steel_in: in iron-plate | steel-plate @(3, 10, s)
+  port fe_out, steel_out: out iron-plate | steel-plate @(3, 0, n)
   port e_in: in engine-unit @(10, 0, n)
   port e_out: out engine-unit @(10, 10, s)
-  net a: in_in -> in_out, gear.feed, eng.feed, pipe.feed
+  net a_fe: fe_in -> fe_out, gear.feed, pipe.feed
+  net a_steel: steel_in -> steel_out, eng.feed
   net k1: gear.take -> eng.feed
   net k2: pipe.take -> eng.feed
   net o: e_in, eng.take -> e_out
@@ -107,12 +109,13 @@ module FluidCell<machine, recipe, fluid, a, b, out, fx, fy, belt = express-trans
   u = $machine<recipe=$recipe> @(6, 1, rot 3)
   port f_in: in $fluid @(3, 3, s)
   port f_out: out $fluid @(3, 0, n)
-  port ab_in: in $a | $b @(9, 3, s)
-  port ab_out: out $a | $b @(9, 0, n)
+  port a_in, b_in: in $a | $b @(9, 3, s)
+  port a_out, b_out: out $a | $b @(9, 0, n)
   port o_in: in $out @(10, 0, n)
   port o_out: out $out @(10, 3, s)
   net f: f_in -> f_out, u.fin
-  net x: ab_in -> ab_out, u.feed
+  net x_a: a_in -> a_out, u.feed
+  net x_b: b_in -> b_out, u.feed
   net o: o_in, u.take -> o_out
 }
 
@@ -122,14 +125,16 @@ module FrameCell<belt = express-transport-belt> box (0, 0) (10, 3) {
   k = Literal<file="ents/asm3_cell.ent", belt=$belt> @(0, 0)
   bc = Beacon @(1, 1)
   u = Crafter<recipe=flying-robot-frame> @(6, 1, rot 3)
-  port ab_in: in electric-engine-unit | battery @(3, 3, s)
-  port ab_out: out electric-engine-unit | battery @(3, 0, n)
-  port c_in: in steel-plate | electronic-circuit @(9, 3, s)
-  port c_out: out steel-plate | electronic-circuit @(9, 0, n)
+  port engine_in, battery_in: in electric-engine-unit | battery @(3, 3, s)
+  port engine_out, battery_out: out electric-engine-unit | battery @(3, 0, n)
+  port steel_in, green_in: in steel-plate | electronic-circuit @(9, 3, s)
+  port steel_out, green_out: out steel-plate | electronic-circuit @(9, 0, n)
   port o_in: in flying-robot-frame @(10, 0, n)
   port o_out: out flying-robot-frame @(10, 3, s)
-  net x: ab_in -> ab_out, u.feed
-  net z: c_in -> c_out, u.feed
+  net x_engine: engine_in -> engine_out, u.feed
+  net x_battery: battery_in -> battery_out, u.feed
+  net z_steel: steel_in -> steel_out, u.feed
+  net z_green: green_in -> green_out, u.feed
   net o: o_in, u.take -> o_out
 }
 
@@ -137,45 +142,45 @@ module FrameCell<belt = express-transport-belt> box (0, 0) (10, 3) {
 module RFChain box (0, 0) (149, 51) {
   cua = Stack<cell=FurnCell, n=3, plate=copper-plate, ore=copper-ore, along=ore_out> @(0, 31)
   fea = Stack<cell=FurnCell, n=2, plate=iron-plate, ore=iron-ore, along=ore_out> @(10, 31)
-  g1 = Stack<cell=GreenCell, n=1, along=in_out> @(20, 27)
-  g2 = Stack<cell=GreenCell, n=1, along=in_out> @(30, 27)
+  g1 = Stack<cell=GreenCell, n=1, along=cu_out> @(20, 27)
+  g2 = Stack<cell=GreenCell, n=1, along=cu_out> @(30, 27)
   cub = Stack<cell=FurnCell, n=1, plate=copper-plate, ore=copper-ore, along=ore_out> @(40, 31)
   feb = Stack<cell=FurnCell, n=1, plate=iron-plate, ore=iron-ore, along=ore_out> @(50, 31)
   fec = Stack<cell=FurnCell, n=1, plate=iron-plate, ore=iron-ore, along=ore_out> @(60, 31)
   fed = Stack<cell=FurnCell, n=3, plate=iron-plate, ore=iron-ore, along=ore_out> @(70, 31)
   sa = Stack<cell=FurnCell, n=2, plate=steel-plate, ore=iron-plate, along=ore_out> @(80, 31)
   sb = Stack<cell=FurnCell, n=3, plate=steel-plate, ore=iron-plate, along=ore_out> @(90, 31)
-  eng = Stack<cell=EngCell, n=2, along=in_out> @(100, 23)
-  ee = Stack<cell=FluidCell, n=3, machine=FluidAsm, recipe=electric-engine-unit, fluid=lubricant, a=engine-unit, b=electronic-circuit, out=electric-engine-unit, fx=4, fy=1, along=ab_out> @(111, 30)
-  bat = Stack<cell=FluidCell, n=4, machine=FluidChem, recipe=battery, fluid=sulfuric-acid, a=iron-plate, b=copper-plate, out=battery, fx=4, fy=0, along=ab_out> @(122, 30)
-  fr = Stack<cell=FrameCell, n=6, along=ab_out> @(137, 30)
-  port cu_in: in copper-ore | copper-ore @(3, 51, s)
-  port fe_in: in iron-ore | iron-ore @(13, 51, s)
+  eng = Stack<cell=EngCell, n=2, along=fe_out> @(100, 23)
+  ee = Stack<cell=FluidCell, n=3, machine=FluidAsm, recipe=electric-engine-unit, fluid=lubricant, a=engine-unit, b=electronic-circuit, out=electric-engine-unit, fx=4, fy=1, along=a_out> @(111, 30)
+  bat = Stack<cell=FluidCell, n=4, machine=FluidChem, recipe=battery, fluid=sulfuric-acid, a=iron-plate, b=copper-plate, out=battery, fx=4, fy=0, along=a_out> @(122, 30)
+  fr = Stack<cell=FrameCell, n=6, along=engine_out> @(137, 30)
+  port cu_in: in copper-ore @(3, 51, s)
+  port fe_in: in iron-ore @(13, 51, s)
   port lube_in: in lubricant @(114, 51, s)
   port acid_in: in sulfuric-acid @(125, 51, s)
   port frames: out flying-robot-frame @(149, 51, s)
   net cu: cu_in -> cua[0].ore_in, cub[0].ore_in
   net fe: fe_in -> fea[0].ore_in, feb[0].ore_in, fec[0].ore_in, fed[0].ore_in
-  net cu1: cua[0].pl_out -> g1[0].in_in, g2[0].in_in
-  net fe1: fea[0].pl_out -> g1[0].in_in, g2[0].in_in
+  net cu1: cua[0].pl_out -> g1[0].cu_in, g2[0].cu_in
+  net fe1: fea[0].pl_out -> g1[0].fe_in, g2[0].fe_in
   net fs: fed[0].pl_out -> sa[0].ore_in, sb[0].ore_in
-  net fe3: fec[0].pl_out -> eng[0].in_in
-  net st1: sa[0].pl_out -> eng[0].in_in
-  net engs: eng[0].e_out -> ee[0].ab_in
-  net gr1: g1[0].g_out -> ee[0].ab_in
+  net fe3: fec[0].pl_out -> eng[0].fe_in
+  net st1: sa[0].pl_out -> eng[0].steel_in
+  net engs: eng[0].e_out -> ee[0].a_in
+  net gr1: g1[0].g_out -> ee[0].b_in
   net lube: lube_in -> ee[0].f_in
   net acid: acid_in -> bat[0].f_in
-  net fe2: feb[0].pl_out -> bat[0].ab_in
-  net cu2: cub[0].pl_out -> bat[0].ab_in
-  net ees: ee[0].o_out -> fr[0].ab_in
-  net bats: bat[0].o_out -> fr[0].ab_in
-  net st2: sb[0].pl_out -> fr[0].c_in
-  net gr2: g2[0].g_out -> fr[0].c_in
+  net fe2: feb[0].pl_out -> bat[0].a_in
+  net cu2: cub[0].pl_out -> bat[0].b_in
+  net ees: ee[0].o_out -> fr[0].engine_in
+  net bats: bat[0].o_out -> fr[0].battery_in
+  net st2: sb[0].pl_out -> fr[0].steel_in
+  net gr2: g2[0].g_out -> fr[0].green_in
   net out: fr[0].o_out -> frames
 }
 
-port cu_in: in copper-ore | copper-ore @(3, 52, s) rate=3.7916/s
-port fe_in: in iron-ore | iron-ore @(13, 52, s) rate=9.2616/s
+port cu_in: in copper-ore @(3, 52, s) rate=3.7916/s
+port fe_in: in iron-ore @(13, 52, s) rate=9.2616/s
 port lube_in: in lubricant @(114, 52, s) rate=8.2921/s
 port acid_in: in sulfuric-acid @(125, 52, s) rate=23.2367/s
 port frames: out flying-robot-frame @(149, 52, s) rate=0.85/s

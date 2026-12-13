@@ -498,17 +498,20 @@ class Shapes(unittest.TestCase):
     def test_F1_N2_a_port_in_a_bar_b_is_laid_as_a_lane_pair(self):
         d = design('''
 module Pair box (0, 0) (0, 0) {
-  port feed: in iron-ore | coal @(0, 0, w)
+  port fe, co: in iron-ore | coal @(0, 0, w)
 }
 o = Src<item=iron-ore> @(0, 4)
 k = Src<item=coal> @(0, -4)
 p = Pair @(12, 0)
-net f: o.take rate=0.5/s, k.take rate=0.5/s -> p.feed rate=1/s
+net f: o.take rate=0.5/s -> p.fe rate=0.5/s
+net g: k.take rate=0.5/s -> p.co rate=0.5/s
 ''')
+        # pass 37: an edge of two lanes is two ports, a net each, laid as one pair job (F1, H1)
         r = route(d)
-        self.assertEqual(r.of("f").state, ROUTED)
+        self.assertEqual((r.of("f").state, r.of("g").state), (ROUTED, ROUTED))
+        self.assertTrue(any(e.attr("net") == "f|g" for e in r.layout.route_of("f")))
         j = judge(d, r.layout, routed=r)
-        self.assertTrue(j.verdict.complete, j.lines)       # each item on its lane, no fault
+        self.assertTrue(j.verdict.complete, j.lines)       # each net on its lane, no leak
 
     def test_N1_M17_two_nets_ending_at_one_machine_port_each_get_their_own_hands(self):
         d = design('''

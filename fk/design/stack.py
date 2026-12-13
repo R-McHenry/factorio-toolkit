@@ -22,7 +22,8 @@ def mating(ports, node) -> tuple:
     """The mating pairs of a cell module's ports: ``([(out port, in port), ...], [messages])``.
 
     Two pinned edge ports mate when one is ``out`` and the other ``in``, they carry the same
-    items, and they stand on opposite sides. Where several ``in`` ports could take an ``out``
+    items on the same lane (a port of two lanes is two ports, so a pair mates lane by lane, G14),
+    and they stand on opposite sides. Where several ``in`` ports could take an ``out``
     port, the one straight across (the step moves along the side's own direction only) is its
     mate.
     """
@@ -38,7 +39,7 @@ def mating(ports, node) -> tuple:
             if i.path in used:
                 continue
             (ix, iy), iside = i.edge.at(node)
-            if iside == C.turn_side(oside, 2) and i.items == o.items:
+            if iside == C.turn_side(oside, 2) and i.items == o.items and i.lane == o.lane:
                 dx, dy = ox + sx - ix, oy + sy - iy
                 across = dx * sy - dy * sx          # 0 when the step is along the side's normal
                 cands.append((across != 0, abs(across), i.name, i))
@@ -77,9 +78,10 @@ def step_of(pairs, node, along: str | None = None) -> tuple:
     base = None
     if along is not None:
         for (o, i), s in zip(pairs, steps):
-            if o.name == along:
+            # a pair port is named by its own name or a lane's (G14): `along=ab_out`
+            if along in (o.name, o.name.rsplit(".", 1)[0]):
                 base = s
-            elif i.name == along:
+            elif along in (i.name, i.name.rsplit(".", 1)[0]):
                 base = (-s[0], -s[1])
         if base is None:
             return None, [], [f"along={along}: no mating port of the cell has that name; the "

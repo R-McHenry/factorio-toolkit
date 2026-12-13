@@ -75,10 +75,10 @@ box (0, 0) (20, 10)
 module Cell<a, b = iron-plate, c = 2, d = "s t", e = $x> box (0, 0) ($a - 1, 2) {
   m = Stack<cell=X, n=$c, rate=($a * 0.9)/s, flag> @(0, 0, rot 1)
   lit = Literal<file="ents/cell.ent"> @(-1, -2) data { owner = "me" }
-  port p: in iron-plate@rare, copper-plate | $b @(0, 1, wL) rate=2/min
+  port p, p3: in iron-plate@rare, copper-plate | $b @(0, 1, w) rate=2/min
   port p2: out $b @eR
   port q: out $b @cells (0, 0) (1, 0)
-  port r: in x | x @cells box (0, 0) (1, 1)
+  port r: in x, y @cells box (0, 0) (1, 1)
   port w: wire cc.red_out
   port pw: power pole.copper
   net n reach lane hold limited: m[0].o rate=1/s, m[-1].o -> m[*].i rate=0 intermittent duty=0.5 data { k = 1 }
@@ -721,3 +721,33 @@ class Unparse(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LanePorts(unittest.TestCase):
+    """G14, M17 (pass 37): an edge of two lanes is two ports; a cells port has no lanes."""
+
+    def test_G14_two_names_are_the_two_lanes_in_order(self):
+        """G14: `port ore, fuel: in a | b @(x, y, w)` names the left lane first."""
+        p = mod("module M { port ore, fuel: in iron-ore | coal @(0, 0, w) }\n").body[0]
+        self.assertEqual(p.names, ("ore", "fuel"))
+        self.assertEqual(len(p.items), 2)
+        self.assertEqual(text_of(p), "port ore, fuel: in iron-ore | coal @(0, 0, w)")
+
+    def test_G14_two_names_need_two_lanes(self):
+        """G14: two names with one lane of items are refused."""
+        e = refused(self, "module M { port a, b: in iron-ore @(0, 0, w) }\n")
+        self.assertIn("G14", str(e))
+
+    def test_G14_a_port_of_two_lanes_names_no_lane_on_its_side(self):
+        e = refused(self, "module M { port a: in x | y @(0, 0, wL) }\n")
+        self.assertIn("G14", str(e))
+
+    def test_G14_a_lane_of_a_pair_port_is_named_with_l_or_r(self):
+        """G14: `s[0].ab.l` is the left lane's port of pair port `ab`."""
+        n = one("net n: a.out -> s[0].ab.l\n")
+        self.assertEqual(n.consumers[0].ref.port, "ab.l")
+        self.assertEqual(str(n.consumers[0].ref), "s[0].ab.l")
+
+    def test_M17_a_cells_port_is_never_written_with_a_bar(self):
+        e = refused(self, "module M { port f: in a | b @cells box (0, 0) (1, 1) }\n")
+        self.assertIn("M17", str(e))

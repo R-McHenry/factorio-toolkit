@@ -44,8 +44,8 @@ module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
   c = Literal<file="ents/furn_cell.ent", belt=$belt> @(0, 0)
   b = Beacon @(1, 1)
   f = Crafter<entity=electric-furnace, recipe=$plate, mods=[productivity-module-2 * 2]> @(6, 1)
-  port ore_in: in $ore | $ore @(3, 2, s)
-  port ore_out: out $ore | $ore @(3, 0, n)
+  port ore_in: in $ore @(3, 2, s)
+  port ore_out: out $ore @(3, 0, n)
   port pl_in: in $plate @(9, 0, n)
   port pl_out: out $plate @(9, 2, s)
   net o: ore_in -> ore_out, f.feed
@@ -60,11 +60,12 @@ module GreenCell<belt = express-transport-belt> box (0, 0) (9, 6) {
   b2 = Beacon @(1, 4)
   n = Crafter<recipe=copper-cable> @(6, 1)
   s = Crafter<recipe=electronic-circuit> @(6, 5)
-  port in_in: in copper-plate | iron-plate @(3, 6, s)
-  port in_out: out copper-plate | iron-plate @(3, 0, n)
+  port cu_in, fe_in: in copper-plate | iron-plate @(3, 6, s)
+  port cu_out, fe_out: out copper-plate | iron-plate @(3, 0, n)
   port g_in: in electronic-circuit @(9, 0, n)
   port g_out: out electronic-circuit @(9, 6, s)
-  net a: in_in -> in_out, n.feed, s.feed
+  net a_cu: cu_in -> cu_out, n.feed
+  net a_fe: fe_in -> fe_out, s.feed
   net k: n.take -> s.feed
   net o: g_in, s.take -> g_out
 }
@@ -80,13 +81,14 @@ module RedCell<belt = express-transport-belt> box (0, 0) (10, 10) {
   r1 = Crafter<recipe=advanced-circuit> @(6, 1)
   k = Crafter<recipe=copper-cable> @(6, 5)
   r2 = Crafter<recipe=advanced-circuit> @(6, 9)
-  port gp_in: in electronic-circuit | plastic-bar @(3, 10, s)
-  port gp_out: out electronic-circuit | plastic-bar @(3, 0, n)
-  port cu_in: in copper-plate | copper-plate @(9, 10, s)
-  port cu_out: out copper-plate | copper-plate @(9, 0, n)
+  port green_in, plastic_in: in electronic-circuit | plastic-bar @(3, 10, s)
+  port green_out, plastic_out: out electronic-circuit | plastic-bar @(3, 0, n)
+  port cu_in: in copper-plate @(9, 10, s)
+  port cu_out: out copper-plate @(9, 0, n)
   port r_in: in advanced-circuit @(10, 0, n)
   port r_out: out advanced-circuit @(10, 10, s)
-  net g: gp_in -> gp_out, r1.feed, r2.feed
+  net g_green: green_in -> green_out, r1.feed, r2.feed
+  net g_plastic: plastic_in -> plastic_out, r1.feed, r2.feed
   net c: cu_in -> cu_out, k.feed
   net h: k.take -> r1.feed, r2.feed
   net r: r_in, r1.take, r2.take -> r_out
@@ -101,7 +103,7 @@ module PlasCell<belt = express-transport-belt> box (0, 0) (10, 7) {
   m1 = FluidChem<recipe=plastic-bar> @(6, 1, rot 3)
   m2 = FluidChem<recipe=plastic-bar> @(6, 5, rot 3)
   port gas_in: in petroleum-gas @(3, 7, s)
-  port coal_in: in coal | coal @(9, 7, s)
+  port coal_in: in coal @(9, 7, s)
   port p_out: out plastic-bar @(10, 7, s)
   net g: gas_in -> m1.fin, m2.fin
   net k: coal_in -> m1.feed, m2.feed
@@ -129,39 +131,40 @@ module ProdCell<belt = express-transport-belt> box (0, 0) (10, 3) {
   c = Literal<file="ents/asm2_cell.ent", belt=$belt> @(0, 0)
   bc = Beacon @(1, 1)
   u = Crafter<recipe=productivity-module, mods=[]> @(6, 1, rot 3)
-  port gr_in: in electronic-circuit | advanced-circuit @(3, 3, s)
-  port gr_out: out electronic-circuit | advanced-circuit @(3, 0, n)
+  port green_in, red_in: in electronic-circuit | advanced-circuit @(3, 3, s)
+  port green_out, red_out: out electronic-circuit | advanced-circuit @(3, 0, n)
   port o_in: in productivity-module @(10, 3, s)
   port o_out: out productivity-module @(10, 0, n)
-  net x: gr_in -> gr_out, u.feed
+  net x_green: green_in -> green_out, u.feed
+  net x_red: red_in -> red_out, u.feed
   net o: o_in, u.take -> o_out
 }
 
-port cu_in: in copper-ore | copper-ore @(3, 55, s) rate=12.8897/s
-port fe_in: in iron-ore | iron-ore @(13, 55, s) rate=7.0553/s
+port cu_in: in copper-ore @(3, 55, s) rate=12.8897/s
+port fe_in: in iron-ore @(13, 55, s) rate=7.0553/s
 port gas_in: in petroleum-gas @(53, 55, s) rate=51.2575/s
 port coal_in: in coal @(59, 55, s) rate=2.5629/s
 port pm: out productivity-module @(83, 0, n) rate=0.75/s
 
 cua = Stack<cell=FurnCell, n=5, plate=copper-plate, ore=copper-ore, along=ore_out> @(0, 31)
 fea = Stack<cell=FurnCell, n=4, plate=iron-plate, ore=iron-ore, along=ore_out> @(10, 31)
-ga = Stack<cell=GreenCell, n=2, along=in_out> @(20, 27)
-gb = Stack<cell=GreenCell, n=1, along=in_out> @(30, 27)
+ga = Stack<cell=GreenCell, n=2, along=cu_out> @(20, 27)
+gb = Stack<cell=GreenCell, n=1, along=cu_out> @(30, 27)
 cur = Stack<cell=FurnCell, n=3, plate=copper-plate, ore=copper-ore, along=ore_out> @(40, 31)
-red = Stack<cell=RedCell, n=3, along=gp_out> @(50, 23)
-red2 = Stack<cell=RedCell, n=2, along=gp_out> @(62, 23)
-prod = Stack<cell=ProdCell, n=5, along=gr_out> @(73, 30)
+red = Stack<cell=RedCell, n=3, along=green_out> @(50, 23)
+red2 = Stack<cell=RedCell, n=2, along=green_out> @(62, 23)
+prod = Stack<cell=ProdCell, n=5, along=green_out> @(73, 30)
 pl = PlasPair @(50, 42)
 
 net cu: cu_in -> cua[0].ore_in, cur[0].ore_in
 net fe: fe_in -> fea[0].ore_in
-net cu1: cua[0].pl_out -> ga[0].in_in, gb[0].in_in
-net fe1: fea[0].pl_out -> ga[0].in_in, gb[0].in_in
+net cu1: cua[0].pl_out -> ga[0].cu_in, gb[0].cu_in
+net fe1: fea[0].pl_out -> ga[0].fe_in, gb[0].fe_in
 net gas: gas_in -> pl.gas_in
 net coal_: coal_in -> pl.coal_in
-net green1: ga[0].g_out -> red[0].gp_in, red2[0].gp_in
-net plastic: pl.plastic_a, pl.plastic_b -> red[0].gp_in, red2[0].gp_in
+net green1: ga[0].g_out -> red[0].green_in, red2[0].green_in
+net plastic: pl.plastic_a, pl.plastic_b -> red[0].plastic_in, red2[0].plastic_in
 net cu5: cur[0].pl_out -> red[0].cu_in, red2[0].cu_in
-net redc: red[0].r_out, red2[0].r_out -> prod[0].gr_in
-net green2: gb[0].g_out -> prod[0].gr_in
+net redc: red[0].r_out, red2[0].r_out -> prod[0].red_in
+net green2: gb[0].g_out -> prod[0].green_in
 net out: prod[-1].o_out -> pm

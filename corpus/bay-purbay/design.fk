@@ -34,8 +34,8 @@ module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
   c = Literal<file="ents/furn_cell.ent", belt=$belt> @(0, 0)
   b = Beacon @(1, 1)
   f = Crafter<entity=electric-furnace, recipe=$plate, mods=[productivity-module-2 * 2]> @(6, 1)
-  port ore_in: in $ore | $ore @(3, 2, s)
-  port ore_out: out $ore | $ore @(3, 0, n)
+  port ore_in: in $ore @(3, 2, s)
+  port ore_out: out $ore @(3, 0, n)
   port pl_in: in $plate @(9, 0, n)
   port pl_out: out $plate @(9, 2, s)
   net o: ore_in -> ore_out, f.feed
@@ -48,13 +48,14 @@ module Asm3Cell<recipe, a, b, c, out, belt = express-transport-belt> box (0, 0) 
   k = Literal<file="ents/asm3_cell.ent", belt=$belt> @(0, 0)
   bc = Beacon @(1, 1)
   u = Crafter<recipe=$recipe> @(6, 1, rot 3)
-  port ab_in: in $a | $b @(3, 3, s)
-  port ab_out: out $a | $b @(3, 0, n)
-  port c_in: in $c | $c @(9, 3, s)
-  port c_out: out $c | $c @(9, 0, n)
+  port a_in, b_in: in $a | $b @(3, 3, s)
+  port a_out, b_out: out $a | $b @(3, 0, n)
+  port c_in: in $c @(9, 3, s)
+  port c_out: out $c @(9, 0, n)
   port o_in: in $out @(10, 0, n)
   port o_out: out $out @(10, 3, s)
-  net x: ab_in -> ab_out, u.feed
+  net x_a: a_in -> a_out, u.feed
+  net x_b: b_in -> b_out, u.feed
   net z: c_in -> c_out, u.feed
   net o: o_in, u.take -> o_out
 }
@@ -65,7 +66,7 @@ module StickCell<belt = express-transport-belt> box (0, 0) (10, 3) {
   c = Literal<file="ents/stick_cell.ent", belt=$belt> @(0, 0)
   bc = Beacon @(1, 1)
   u = Crafter<recipe=iron-stick> @(6, 1, rot 3)
-  port fe_in: in iron-plate | iron-plate @(3, 3, s)
+  port fe_in: in iron-plate @(3, 3, s)
   port o_out: out iron-stick @(10, 3, s)
   net x: fe_in -> u.feed
   net o: u.take -> o_out
@@ -78,10 +79,11 @@ module RailCell<belt = express-transport-belt> box (0, 0) (10, 3) {
   c = Literal<file="ents/rail_cell.ent", belt=$belt> @(0, 0)
   bc = Beacon @(1, 1)
   u = Crafter<recipe=rail> @(6, 1, rot 3)
-  port ab_in: in stone | steel-plate @(3, 3, s)
-  port c_in: in iron-stick | iron-stick @(10, 3, s)
+  port stone_in, steel_in: in stone | steel-plate @(3, 3, s)
+  port c_in: in iron-stick @(10, 3, s)
   port o_out: out rail @(9, 3, s)
-  net x: ab_in -> u.feed
+  net x_stone: stone_in -> u.feed
+  net x_steel: steel_in -> u.feed
   net z: c_in -> u.feed
   net o: u.take -> o_out
 }
@@ -92,14 +94,14 @@ module RailLine box (0, 0) (31, 39) {
   fe = Stack<cell=FurnCell, n=8, plate=iron-plate, ore=iron-ore, along=ore_out> @(0, 32)
   st = Stack<cell=FurnCell, n=10, plate=steel-plate, ore=iron-plate, along=ore_out> @(10, 32)
   rail = RailCell @(20, 31)
-  port ore_in: in iron-ore | iron-ore @(3, 39, s)
+  port ore_in: in iron-ore @(3, 39, s)
   port stone_in: in stone @(22, 39, s)
   port stick_in: in iron-stick @(28, 39, s)
   port rail_out: out rail @(31, 39, s)
   net fe_: ore_in -> fe[0].ore_in
   net fs: fe[0].pl_out -> st[0].ore_in
-  net steel: st[0].pl_out -> rail.ab_in
-  net stone: stone_in -> rail.ab_in
+  net steel: st[0].pl_out -> rail.steel_in
+  net stone: stone_in -> rail.stone_in
   net sticks: stick_in -> rail.c_in
   net out: rail.o_out -> rail_out
 }
@@ -111,9 +113,9 @@ module PurChain box (0, 0) (95, 51) {
   r2 = RailLine @(32, 0)
   fes = Stack<cell=FurnCell, n=2, plate=iron-plate, ore=iron-ore, along=ore_out> @(64, 32)
   stick = StickCell @(74, 31)
-  p = Stack<cell=Asm3Cell, n=4, recipe=production-science-pack, a=electric-furnace, b=productivity-module, c=rail, out=production-science-pack, along=ab_out> @(85, 31)
-  port fe_in: in iron-ore | iron-ore @(3, 51, s)
-  port stone_in: in stone | stone @(40, 51, s)
+  p = Stack<cell=Asm3Cell, n=4, recipe=production-science-pack, a=electric-furnace, b=productivity-module, c=rail, out=production-science-pack, along=a_out> @(85, 31)
+  port fe_in: in iron-ore @(3, 51, s)
+  port stone_in: in stone @(40, 51, s)
   port electric_furnace_in: in electric-furnace @(88, 51, s)
   port productivity_module_in: in productivity-module @(90, 51, s)
   port pur: out production-science-pack @(95, 51, s)
@@ -122,8 +124,8 @@ module PurChain box (0, 0) (95, 51) {
   net fs: fes[0].pl_out -> stick.fe_in
   net sticks: stick.o_out -> r1.stick_in, r2.stick_in
   net rails: r1.rail_out, r2.rail_out -> p[0].c_in
-  net ef: electric_furnace_in -> p[0].ab_in
-  net pm: productivity_module_in -> p[0].ab_in
+  net ef: electric_furnace_in -> p[0].a_in
+  net pm: productivity_module_in -> p[0].b_in
   net out: p[0].o_out -> pur
 }
 

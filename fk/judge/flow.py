@@ -13,8 +13,9 @@ the route could carry there, not what flows there once a machine upstream runs s
 The solver is a max-flow over the net's own lane graph (``fk.judge.lanes``): every lane, splitter
 half and inserter a node with its capacity, every edge as the lane physics makes it; a machine is
 an end, never a way through. A net rides only the pieces that name it for the lane in question
-(``lanes.usable``), so a net on ``a|b`` has one lane of the belt and a net on ``a+b`` has the
-belt's lane with its mate.
+(``lanes.usable``), so a net on one lane of a pair port has that lane of the belt, and two nets
+sharing one lane (``a+b``) each have that lane with its mate. Each net is solved alone, one
+commodity: a non-sushi net carries one item, and a sushi net's rates are not judged (N10).
 
 A net riding on another net's belt is graded with its host's flow on the shared lanes: the
 lanes' capacity less what the other nets of the lane are asked to carry (``shared``), so host and
@@ -25,7 +26,6 @@ connection's test and of the net's total.
 """
 from __future__ import annotations
 
-import dataclasses
 from collections import deque
 from dataclasses import dataclass, field
 
@@ -34,7 +34,7 @@ from ..facts import rates
 from . import lanes as lanesmod
 
 __all__ = ["CutEl", "Flow", "NetFlow", "solve", "alone", "together", "net_flow", "cut",
-           "reserved_for", "by_item"]
+           "reserved_for"]
 
 INF = float("inf")
 _BIG = 1e9
@@ -64,13 +64,6 @@ class NetFlow:
     together: dict                  # {port: items/s or None}
     total: float                    # what all the connections together can carry
     cuts: dict = field(default_factory=dict)       # {port: (CutEl, ...)} for the short ones
-    #: what the net asks of all its connections together where that is not the net's own total:
-    #: a net of several items split item by item (``by_item``) asks each item the lesser of what
-    #: its drivers supply and its consumers need, and no more than their sum (A4, P1); None: the
-    #: net's total
-    asked: float | None = None
-    #: ((item, asked, carried, (port, ...)), ...): each item's own together test (``by_item``)
-    items: tuple = ()
     #: a quick reading (``net_flow(quick=True)``) that stopped at the net's together test: the
     #: route carries less than the net asks, so the net is not met whatever its rows say, and
     #: no row was graded (``alone``, ``together`` and ``cuts`` are empty)
@@ -475,99 +468,34 @@ def _core(lg, ok, ends, reserved, total) -> NetFlow:
     return NetFlow(alone_, together_, all_.value, cuts)
 
 
-def _item_trace(lg) -> dict:
-    """{node: items} where each item of the layout's drivers can come to by physics
-    (``leaks.trace_items``), once for a lane graph."""
-    got = getattr(lg, "_item_trace", None)
-    if got is None:
-        from .leaks import trace_items
-        got = trace_items(lg, lg.flat) if lg.flat is not None else {}
-        lg._item_trace = got
-    return got
-
-
-def by_item(lg, flat_net, ends, ok) -> list:
-    """A net whose connections carry two or more items, each connection its own (a lane pair
-    ``in a | b`` joined with the nets that feed each lane), split into one commodity for each
-    item (F1, J1): [(item, ends, nodes)]. An item rides only the nodes the physics lets it reach
-    (``_item_trace``): on a lane pair, its own lane; a side-load that puts both lanes of a belt
-    onto one lane puts the item on that one lane alone. A connection of one item keeps its
-    figure; one of several items is given the item's share of it, in proportion to what the
-    single-item connections of the other role ask of each item (evenly where they ask
-    nothing). [] when there is nothing to split."""
-    # TEST: F1 J1 an item side-loaded onto one lane of a pair is graded at that lane's rate
-    live = [(c, n) for c, n in ends if c.figure > 0]
-    if not all(getattr(c, "items", None) for c, _n in live):
-        return []                   # a connection that names no item: nothing to split on
-    items = sorted({i for c, _n in live for i in c.items})
-    if len(items) < 2 or not any(len(c.items) == 1 for c, _n in live):
-        return []
-    trace = _item_trace(lg)
-    if not trace:
-        return []
-    asked = {DRIVER: {}, CONSUMER: {}}
-    for c, _n in live:
-        if len(c.items) == 1 and not c.intermittent:
-            asked[c.role][c.items[0]] = asked[c.role].get(c.items[0], 0.0) + c.figure
-    out = []
-    for item in items:
-        sub = []
-        for c, n in ends:
-            if item not in c.items:
-                continue
-            if len(c.items) > 1 and c.figure > 0:
-                other = asked[CONSUMER if c.role == DRIVER else DRIVER]
-                mine = [other.get(i, 0.0) for i in c.items]
-                share = (other.get(item, 0.0) / sum(mine)) if sum(mine) > 0 else 1 / len(c.items)
-                c = dataclasses.replace(c, figure=c.figure * share)
-            sub.append((c, n))
-        nodes = {x for _c, n in sub for x in n}
-        ok_i = {v for v in ok if item in trace.get(v, ())} | nodes
-        out.append((item, sub, ok_i))
-    return out
-
-
 def _short_total(lg, flat_net, ends, ok, reserved) -> NetFlow | None:
     """The quick reading (``net_flow(quick=True)``): the net's together test alone, the same
-    figures the full reading takes for it (the joined solve's value, each item's own where the
-    net splits by item, ``asked`` as there). A NetFlow marked ``short`` when the route carries
-    less than the net asks (A4, A7): the net is then not met whatever its rows say, and the
-    solves for each connection alone and for the first come along the belt are not made. None
-    when the test passes, or when the full reading's net test would not read the total (no
-    driver or no consumer)."""
+    figures the full reading takes for it (the together solve's value against the net's total).
+    A NetFlow marked ``short`` when the route carries less than the net asks (A4, A7): the net
+    is then not met whatever its rows say, and the solves for each connection alone and for the
+    first come along the belt are not made. None when the test passes, or when the full
+    reading's net test would not read the total (no driver or no consumer)."""
     # TEST: A4 tests/test_judge_pass24_quick.py the quick reading's verdict is the full one's
     from .. import config
     if not any(c.role == DRIVER for c, _n in ends) or not any(
             c.role == CONSUMER for c, _n in ends):
         return None
     total = _together(lg, ok, ends, reserved).value
-    asked = None
-    split = by_item(lg, flat_net, ends, ok)
-    if split:
-        items_total, asked = 0.0, 0.0
-        for _item, sub, ok_i in split:
-            supply = sum(c.figure for c, _n in sub if c.role == DRIVER and not c.intermittent)
-            need = sum(c.figure for c, _n in sub if c.role == CONSUMER and not c.intermittent)
-            want = min(supply, need) if supply > 0 else need
-            items_total += _together(lg, ok_i, sub, reserved).value
-            asked += want
-        total = min(total, items_total)
     want = flat_net.total
-    if asked is not None and flat_net.total > 0:
-        want = min(flat_net.total, asked)
     if want <= 0 or config.met(want, total):
         return None
-    return NetFlow({}, {}, total, {}, asked=asked, short=True)
+    return NetFlow({}, {}, total, {}, short=True)
 
 
 def net_flow(lg, flat_net, shared=(), quick=False) -> NetFlow:
-    """(alone by port, together by port, total). A net of several items each on connections of
-    its own (``by_item``) is also solved item by item, each item over the nodes it can reach,
-    and every figure is the lesser of the two: one max-flow lets one item's room carry another's
-    (a lane pair's belt is two lanes, but each item has one)."""
+    """(alone by port, together by port, total): the net alone, one commodity over the nodes it
+    may ride (``lanes.usable``). Two nets on the two lanes of one belt are two nets, each solved
+    on its own lane."""
     # TEST: A4 both conditions are tested and both must hold
     # TEST: A6 an intermittent connection is tested alone and left out of the others' test
     # TEST: H1 a rider changes neither what the host nor what the rider is owed
+    # TEST: F1 J1 tests/test_judge_pair_capacity.py a net on one lane of a pair port is graded
+    #       at that lane's rate; the net on the other lane is graded on its own
     ends = _ends(lg, flat_net)
     ok = lanesmod.usable(lg, flat_net.net)
     reserved = dict(shared) if shared else {}
@@ -575,58 +503,7 @@ def net_flow(lg, flat_net, shared=(), quick=False) -> NetFlow:
         got = _short_total(lg, flat_net, ends, ok, reserved)
         if got is not None:
             return got
-    nf = _core(lg, ok, ends, reserved, flat_net.total)
-    split = by_item(lg, flat_net, ends, ok)
-    if not split:
-        return nf
-    # the joined solve is one commodity: what it says a connection can carry alone is a bound
-    # (the items' own solves can only carry less), but how it shares a route the net cannot
-    # carry whole (``_first_come``) moves one item's shortfall onto another item's connections
-    # (bay-redbay: the gear makers' iron feeds, short at their hands, left the copper furnaces'
-    # takes 0/s in the joined first come). So of the joined solve only the bound is kept; the
-    # sharing is each item's own
-    fig = {c.port: c.figure for c, _n in ends}
-    alone_ = dict(nf.alone)
-    together_ = {p: (None if t is None else min(fig.get(p, t), nf.alone.get(p) or 0.0))
-                 for p, t in nf.together.items()}
-    cuts = {p: x for p, x in nf.cuts.items()
-            if nf.alone.get(p) is not None and nf.alone[p] < fig.get(p, 0.0)}
-    sums_a, sums_t, total, asked, rows = {}, {}, 0.0, 0.0, []
-    multi = {c.port for c, _n in ends if len(c.items) > 1}
-    for item, sub, ok_i in split:
-        # the item's own total, as the net's (A4): the lesser of what its drivers supply and
-        # what its consumers ask
-        supply = sum(c.figure for c, _n in sub if c.role == DRIVER and not c.intermittent)
-        need = sum(c.figure for c, _n in sub if c.role == CONSUMER and not c.intermittent)
-        want = min(supply, need) if supply > 0 else need
-        f = _core(lg, ok_i, sub, reserved, want)
-        total += f.total
-        asked += want
-        rows.append((item, want, f.total, tuple(c.port for c, _n in sub
-                                                if c.figure > 0 and not c.intermittent)))
-        for c, _n in sub:
-            a, t = f.alone.get(c.port), f.together.get(c.port)
-            if c.port in multi:
-                if a is not None:
-                    sums_a[c.port] = sums_a.get(c.port, 0.0) + a
-                if t is not None:
-                    sums_t[c.port] = sums_t.get(c.port, 0.0) + t
-                continue
-            if a is not None and alone_.get(c.port) is not None and a < alone_[c.port]:
-                alone_[c.port] = a
-                if c.port in f.cuts:
-                    cuts[c.port] = f.cuts[c.port]
-            if t is not None and together_.get(c.port) is not None and t < together_[c.port]:
-                together_[c.port] = t
-                if c.port in f.cuts:
-                    cuts.setdefault(c.port, f.cuts[c.port])
-    for port, a in sums_a.items():
-        if alone_.get(port) is not None:
-            alone_[port] = min(alone_[port], a)
-    for port, t in sums_t.items():
-        if together_.get(port) is not None:
-            together_[port] = min(together_[port], t)
-    return NetFlow(alone_, together_, min(nf.total, total), cuts, asked=asked, items=tuple(rows))
+    return _core(lg, ok, ends, reserved, flat_net.total)
 
 
 def cut(lg, flat_net, conn):

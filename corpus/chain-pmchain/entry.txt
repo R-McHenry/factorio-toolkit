@@ -26,7 +26,7 @@ layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest a5087565bb5c7605
+digest 6a6b63f2b82180a0
 own .pm 0.7389
 score .pm 1.015
 reason 2026-12-13 | cells corrected to the prototype's layout: plastic cell, green cell fast feeds, module belt north | the rewritten cells were the 4.337/s shortfall, and the module belt ran against its ports
@@ -34,3 +34,4 @@ reason 2026-12-13 | round 4 recorded, not admitted | complete at round 4; Lua mo
 reason 2026-12-13 | own figures re-measured in Lua mode (oracle pass 19) | the own figure is the design's in Lua mode today under the entry's force (C2); .pm 0.75 to 0.7389
 reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 101.5%)
 reason 2026-12-13 | design rewritten in the language forms (M36, M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes
+reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37 | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)

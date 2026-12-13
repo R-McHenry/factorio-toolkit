@@ -24,7 +24,7 @@ layout layout.fkp
 research all
 round 4
 game 2.1.27
-digest d15f64ede7a45034
+digest 97ac945ca5ddaa8d
 own .out_a 7.35
 own .out_b 7.35
 score .out_a 1.0015
@@ -34,3 +34,4 @@ reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (
 reason 2026-12-13 | round None to 4 | complete first at round 4 today
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.2%)
 reason 2026-12-13 | design rewritten in the language forms (M38) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes
+reason 2026-12-13 | pair ports written as two ports / whole belt, pass 37; tb's cell is PairCell1, one item on a whole belt | the owner: an edge of two lanes is two ports and its nets one a lane (`port fe_in, cu_in: ...`, each net naming its lane); a same-item pair port that one net is written over is a belt of its item, written `in x` (G14, J7)

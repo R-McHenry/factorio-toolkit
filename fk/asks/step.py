@@ -62,16 +62,17 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
             (as_driver if c.role == DRIVER else as_consumer).setdefault(c.port, []).append(np)
 
     def mine(c, items):
-        """The items of ``c`` asked for: all of them, or those in ``items`` (a lane-pair port
-        in a net that carries one of its lanes: ``narrow``)."""
+        """The items of ``c`` asked for: all of them, or those in ``items`` (a port of several
+        items in a net that carries one of them: ``narrow``)."""
         return tuple(c.items) if items is None else tuple(i for i in c.items if i in items)
 
     def narrow(np, c):
         """The items of ``c`` that net ``np`` carries, where that is fewer than ``c`` lists:
-        a port ``in a | b`` that net ``a`` feeds and net ``b`` feeds asks each net its own lane's
-        need (A1, P1); else None, all of them. What a net carries is what the other side of its
+        a machine's cells port ``in a, b`` that net ``a`` feeds and net ``b`` feeds asks each net
+        the need of its own item (A1, P1, M17: nets ending at a cells port do not join there);
+        else None, all of them. What a net carries is what the other side of its
         connections lists (its drivers' items for a consumer, its consumers' for a driver)."""
-        # TEST: P1 a port `in a | b` in nets a and b asks each net the need of its own item
+        # TEST: P1 a cells port `in a, b` in nets a and b asks each net the need of its own item
         if not c.items:
             return None
         other = [x for x in design.nets[np].connections if x.role != c.role]

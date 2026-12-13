@@ -233,11 +233,8 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
     if consumers:
         draw = max(sum(c.figure for c in consumers if not c.intermittent),
                    max((c.figure for c in consumers if c.intermittent), default=0.0))
-    gated = leaksmod.lane_gate(lg, flat, fn) if not fn.fluid else set()
     for c in solid:
         a, t = flows.alone.get(c.port), flows.together.get(c.port)
-        if c.port in gated:                    # a lane that holds what its port does not say (F1)
-            a, t = (None if a is None else 0.0), (None if t is None else 0.0)
         if c.figure <= 0 or fn.sushi:          # N10: a sushi net's rates are not judged
             met = True
         elif c.intermittent:
@@ -261,11 +258,7 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
                              together=t, met=met, joined=len(fn.parts) > 1,
                              intermittent=c.intermittent))
     got = flows.total
-    # A4, P1: a net of several items asks all its connections together no more than each item's
-    # own total (the lesser of what its drivers supply and its consumers need), summed
     asked = fn.total
-    if getattr(flows, "asked", None) is not None and fn.total > 0:
-        asked = min(fn.total, flows.asked)
     net_met = all(r.met for r in rows) and (asked <= 0 or fn.sushi or config.met(asked, got))
     if not pairs and not rows:
         net_met = True
@@ -336,22 +329,10 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
 
 def _together_short(fn, flows, asked, got, lg) -> tuple:
     """(text, ...): the connections that share a short of a net's together test when no
-    connection is short alone or together by its own figure (A4, J2): for a net of several items
-    each item that falls short, its lane where its ports state one, and its connections; else the
-    carriers on the together test's cut and the connections that draw."""
+    connection is short alone or together by its own figure (A4, J2): the carriers on the
+    together test's cut and the connections that draw."""
     # TEST: A4 J2 tests/test_judge_pass18_together_names.py
-    out = []
     side = {"L": "left", "R": "right"}
-    plan = {i: ln for ln in ("L", "R") for i in (fn.lanes or {}).get(ln, ())}
-    for item, want, carried, ports in getattr(flows, "items", ()) or ():
-        if config.met(want, carried):
-            continue
-        lane = f" on the {side[plan[item]]} lane" if item in plan else ""
-        out.append(f"{item}{lane} asked {want:.4g} can carry {carried:.4g}, shared by "
-                   + ", ".join(ports[:8]) + (f" ... {len(ports) - 8} more"
-                                             if len(ports) > 8 else ""))
-    if out:
-        return tuple(out)
     ports = [c.port for c in fn.connections if c.figure > 0 and not c.intermittent]
     cut = sorted({f"{x.key}" + (f" {side.get(x.lane, x.lane)} lane" if x.lane else "")
                   for p in ports for x in flows.cuts.get(p, ())})

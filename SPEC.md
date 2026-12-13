@@ -114,8 +114,12 @@ player, in source or in the build script (G8); no step chooses a position for a 
   inside cell and the side facing out, a belt's end from the belt's own cell. There is one name
   to write.
 - **G14.** A pinned port is written as its edge, `@(x, y, side)`, or as the fluid box it stands
-  at, `@m.fluid2` (M39). A lane, where one is named, is
-  written on the side: `@(x, y, wL)`. An unpinned port names only its side: `@w`, `@wL`.
+  at, `@m.fluid2` (M39). A lane, where one is named, is written on the side: `@(x, y, wL)`. Two
+  ports may stand on one edge, a lane each, written as one line with a name for each lane, in
+  lane order: `port ore, fuel: in iron-ore | coal @(x, y, w)` is port `ore` on the left lane and
+  port `fuel` on the right, looking along the flow, the same as the two lines `@(x, y, wL)` and
+  `@(x, y, wR)`. Written with one name, `port ab: in a | b @(x, y, w)` is a pair port: its lanes
+  are the ports `ab.l` and `ab.r`. An unpinned port names only its side: `@w`, `@wL`.
 - **G15.** Direction comes from the thing's own words, never from the edge's name: a port's `in`
   or `out`, a belt's facing, an inserter's pick-up and drop.
 - **G16.** One helper knows that a cell's east edge is the west edge of the cell to its east.
@@ -193,19 +197,21 @@ Rails are not covered.
   join without one is reported as design-bound, "needs a pump".
 - **N6.** A player can add a driver or a consumer to a net that already stands. A bus is a net a
   player builds this way: a net with inputs and outputs, to which inputs and outputs are added.
-- **N7.** A sushi net is a net with more than one item on a lane. It is written by listing the
-  items with commas on its connections (`in gear, plate`). Items split by `|` are one lane each
-  and are not sushi.
+- **N7.** A sushi net is a net with more than one item: more than one item goes onto it (N13).
+  It is written by listing the items with commas on its connections (`in gear, plate`). Whatever
+  carries it, its items travel mixed. A belt's two lanes are two ports (G14), so nets on the two
+  lanes of one belt are two nets that share it (part 8), whatever their items.
 - **N8.** A sushi net carries `limited "TEXT"`. The text says what limits what goes onto the
   net; it is shown wherever the net is reported. The toolkit lays no limit and checks none. The
   router lays unfiltered hands from a sushi net; filtering them is the player's, by circuit. A
-  sushi net without the word is a finding that names the net and says its belt will fill.
-- **N9.** The end of a sushi net's belt is read on the flat design: a cell of the belt that
-  hands take from into a machine or a chest, and that nothing else leaves. What they feed there
+  sushi net without the word is a finding that names the net and says that nothing limits
+  what goes onto it, so it fills.
+- **N9.** The end of a sushi net is read on the flat design: a cell of its carriers that hands
+  take from into a machine or a chest, and that nothing else leaves. What they feed there
   is a buffer (M32) whose port takes every item of the net. An end that is not is a finding
   naming the items with nowhere to go, or, where a machine there takes every item, saying that
-  it blocks the belt. A consumer at a module's edge port is not an end: the belt goes on into
-  the module. A consumer that takes from the belt on its way need not be a buffer.
+  it blocks its carriers. A consumer at a module's edge port is not an end: the net goes on
+  into the module. A consumer that takes from it on its way need not be a buffer.
 - **N10.** A sushi net owes joining only: each driver of an item reaches each consumer of that
   item, and every item reaches the end. Its rates are not asked or judged, and the verdict says
   so for that net. The carriers needed for the sum of its rates are not worked out.
@@ -274,8 +280,11 @@ Rails are not covered.
 - **J6.** The toolkit never stops a build on a finding. Only source that cannot be read or a
   broken invariant stops a build. A build script may choose to stop on anything.
 - **J7.** The judge is handed the flat design: every entity and every route piece, with each
-  connection's port resolved to the cells or the edge it stands on. Module boundaries change
-  nothing it finds.
+  connection's port resolved to the cells, the edge or the lane it stands on. Nets that meet at
+  a port are one net. A port named in one role by several nets from one side is one end of
+  them. The two lanes of an edge are two ports, so nets on different lanes never meet there,
+  and nets that end at one cell port never meet there (M17). Module boundaries change nothing
+  it finds.
 - **J8.** The judge reads no circuit. A limit, a condition or a signal never changes a verdict.
 
 ## 7. What stands
@@ -299,9 +308,10 @@ Rails are not covered.
 
 - **H1.** One net riding on another net's belt never changes what either is owed. Host and
   rider each still meet their own asks.
-- **H2.** A rider records its host. Any change to the host causes the rider to be judged again.
-  When a host is laid again, a rider keeps its standing pieces where they still meet its asks on
-  the host's new route, and is laid again only where they do not.
+- **H2.** A rider records its host. When the router lays a host's route again, a rider whose
+  pieces stood on the host's keeps them where the judge, reading the new layout, still finds
+  them meeting its asks, and is laid again only where they do not. The judge reads only the
+  layout as it stands.
 - **H3.** The player can turn sharing off for a net, a module or a build, in the build script.
 - **H4.** A seeded piece on a shared belt is fixed for both nets.
 
@@ -517,7 +527,7 @@ Rails are not covered.
 | inserter drop onto a belt across its line | the far lane |
 | inserter drop onto a belt along its line | the right lane, whichever way the inserter faces |
 | inserter drop onto a turn, a splitter half or an underground end | as onto a belt. An underground exit takes drops from every side |
-| inserter pick-up | both lanes. An inserter taking from a belt with two nets merges them, unless it is filtered or its target takes only one net's items |
+| inserter pick-up | both lanes, the nearer lane first. An unfiltered inserter takes whatever item its target takes, whichever net brought it: from a belt carrying two nets, an item of one reaching a connection of the other only is a leak (J1), unless the inserter is filtered or its target takes only one net's items |
 | inserter drop onto a lane that already carries items | the items coming along the lane go first: it delivers at most the lesser of its rate and the lane's room left past its drop |
 | inserter pick-up from a belt its route cannot fill | first come first served along the belt: each consumer, in the order items reach it, gets what still reaches it after those before it |
 | a net of several items its route cannot carry whole | each item's shortfall is shared first come over that item's own connections, never onto another item's |
@@ -759,10 +769,15 @@ poles, roboports and beacons.
 **Ports**
 
 - **M16.** An edge port is the edge of one of the module's cells (G13, G14). A belt or a pipe
-  crosses it.
-- **M17.** A cell port is a set of the module's cells. An inserter outside the module takes from
-  one of those cells or drops into one. The router lays that inserter as it lays any route piece
-  (N2).
+  crosses it. A port that names a lane is that lane of the belt; one that names none is the
+  whole belt. A net names a pair port by one of its lanes (`ab.l`, `ab.r`); a net naming a pair
+  port whole is an error.
+- **M17.** A cell port is the filled rectangle of a module's cells, a machine's own cells where
+  it stands on one; a single cell is one. An inserter outside the module takes from one of
+  those cells or drops into one. The router lays that inserter as it lays any route piece (N2).
+  A cell port has no lanes and is never written with `|`. Each net that ends there is a net of
+  its own, owed its own hands and asked only its own items, and nets that end there are never
+  joined (N1).
 - **M18.** A wire port names an entity of the module's Literal and one of that entity's
   connectors. It makes connectivity only and states no signals.
 - **M19.** Every module has one power port, which need not be written. A switch module has two
@@ -774,7 +789,9 @@ poles, roboports and beacons.
 **Stacks**
 
 - **M21.** `Stack<cell=Module, n=COUNT>` is COUNT instances of one module in a line. The
-  module's mating ports come in pairs, and each pair meets when one cell stands after another.
+  module's mating ports come in pairs: an `out` and an `in` port with the same items on the
+  same lane on opposite sides (a pair port mates lane by lane), and each pair meets when one
+  cell stands after another.
   The step from one cell to the next follows from the mating. A pair may run against the
   others (a belt that flows the other way): it mates backwards, and gives the opposite step.
   `along=PORT` names the port the Stack grows across; naming an `in` port grows it upstream, so

@@ -2,7 +2,7 @@
 
 ``Problem`` is the netlist of a call: its ends as machines (``Machine``), its nets with their
 lanes, widths and figures (``NetSpec``), the instances the ends belong to (``Owner``), lane
-pairs, holds and leftovers. ``Call`` is one call's inputs (the problem, the layout the search
+pairs and holds. ``Call`` is one call's inputs (the problem, the layout the search
 starts from, the ground, bounds and settings) with what is needed to read its answer. ``pose``
 makes them from the design, the layout, the ask table and the options; the search reads them
 (``route.jobs``, ``rates``, ``lanejob``) and ``answer.read`` reads its answer through them.
@@ -63,14 +63,13 @@ class Owner:
 
 class Problem:
     """The netlist of one call: ``machines`` {key: Machine}, ``nets`` {name: NetSpec}, ``insts``
-    {path: Owner}, lane ``pairs`` and ``lane_of``, holds and ``leftovers``."""
+    {path: Owner}, lane ``pairs`` and ``lane_of``, and holds."""
 
     def __init__(self, name):
         self.name, self.path = name, None
         self.machines, self.nets, self.insts, self.scopes, self.ports = {}, {}, {}, {}, {}
         self.sealed, self.port_tiles, self.port_records = set(), {}, {}
         self.pairs, self.lane_of, self._in_hold, self._out_hold = {}, {}, {}, {}
-        self.leftovers = {}     # {net: items another lane of its belt passes on to its ends}
         self.each, self.bundles, self.chain, self.stacks, self.dnp = {}, {}, set(), {}, set()
         self.buffers, self.literal_names, self.asserts = {}, {}, []
         self.circuit, self.ladders, self.net_ladders = None, {}, {}
@@ -111,7 +110,8 @@ class Call:
     stale: dict = field(default_factory=dict)       # {net: why}: the judge says it falls short
     no_ground: frozenset = frozenset()  # nets whose effort does not allow going underground (P2)
     joined: set = field(default_factory=set)        # nets the player's own pieces already join
-    lane_names: dict = field(default_factory=dict)  # {group: {carried lane net or pair: the layout's name}}
+    lane_names: dict = field(default_factory=dict)  # {group: {carried lane net or pair: the layout's name}} (a net joined lane by lane)
+    pair_groups: dict = field(default_factory=dict)  # {lane pair A|B: (A, B)}: two groups laid as one pair job (F1, H1)
     parts: dict = field(default_factory=dict)       # {carried net of a cut group: the group} (_split)
     notes: dict = field(default_factory=dict)       # {group: text}: added to its reason if it fails
     kept_seeds: dict = field(default_factory=dict)  # {net: the player's pieces in its patch} (S4)
@@ -137,7 +137,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
     from .ends import _own_seed, _split
     from .ends import pose as _pose_ends
     from .ground import pose as _pose_ground
-    from .lanes import _lane_group, _pair_entity, _pair_names
+    from .lanes import belt_pairs
     from .lanes import pose as _pose_lanes
     from .settings import pose as _pose_settings
     from .ends import _ask_table
@@ -150,20 +150,23 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
 
     # the standing pieces of nets that are searched again leave the layout and go as patch/seeds
     patch, seeds, originals, out_stale, kept = {}, {}, {}, {}, {}
+    # two nets on the two lanes of one belt, laid by the search's pair job ``A|B`` (F1, H1)
+    pairs = belt_pairs(design, gs, node)
     for g in gs:
         word = plan.word(g.name) if plan is not None else st.FRESH
         route = layout.route_of(g.name)
         mine = [e for e in route if e.owned_by != "player"]
         player = [e for e in route if e.owned_by == "player"]
-        lanes0 = _lane_group(design, g)[0]
-        if lanes0 is not None:
-            # a lane pair (F1) under the standing rules (S2, N6): one sorted GROW goes to the
-            # carried router as a patch of its pair net ``<g>:L|<g>:R``, the pieces called by the
-            # carried names; a fresh one is laid whole. A piece of the player's stays as ground
+        if g.name in pairs:
+            # one lane of a lane pair (F1) under the standing rules (S2, N6): a sorted GROW of
+            # either lane goes to the search as a patch of the pair net ``A|B``, its pieces (the
+            # pair's, owned ``~A|B``, and each lane's own) as they stand; a fresh one is laid
+            # whole. A piece of the player's stays as ground
+            pair = pairs[g.name][0]
             if word == st.GROW and mine:
-                pair, back = _pair_names(design, g, lanes0)
-                patch[pair] = [_pair_entity(ents[e.key], back) for e in mine
-                               if e.key in ents]
+                have = {e.key for e in patch.get(pair, ())}
+                patch[pair] = patch.get(pair, []) + [ents[e.key] for e in mine
+                                                     if e.key in ents and e.key not in have]
                 out_stale[pair] = ("the judge says the standing route falls short of what the "
                                    "net asks now (S2)")
             for e in mine:
@@ -263,7 +266,25 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
             stand, options)
         _pose_lanes(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends,
                     carrier_ends, problems, chosen, is_joined, seeds, patch, out_stale, base_graph,
-                    rows, boost)
+                    rows, boost, pairs)
+    # a lane pair one of whose nets could not be posed is no pair: its other net fails with it
+    # (the pair job lays the two lanes together, F1)
+    for pair, (a, b) in list(out.pair_groups.items()):
+        lost = [n for n in (a, b) if n not in flat.nets]
+        if not lost:
+            continue
+        for n in (a, b):
+            if n in flat.nets:
+                del flat.nets[n]
+                out.failed[n] = (f"its lane partner {lost[0]} on the pair's belt could not be "
+                                 f"posed: {out.failed.get(lost[0], 'no end')}")
+            flat.lane_of.pop(n, None)
+            out.groups.pop(n, None)
+        flat.pairs.pop(pair, None)
+        del out.pair_groups[pair]
+        for hold in list(flat._in_hold.values()) + list(flat._out_hold.values()):
+            if pair in hold:
+                hold.remove(pair)
     for m in flat.machines.values():
         drives = any(k == m.key for fn in flat.nets.values() for k, _i in fn.drivers)
         takes = any(k == m.key for fn in flat.nets.values() for k, _i in fn.consumers)

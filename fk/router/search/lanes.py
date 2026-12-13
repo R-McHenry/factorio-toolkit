@@ -538,12 +538,8 @@ def foreign_connections(lay, cat, flat, ports=None, lg=None, nets=None, have=Non
                           if (end, ln) in lg.nodes and item in have.get((end, ln), ())]
             if wanted is not None and name not in wanted:
                 continue
-            # fk: a lane of a pair's belt that is no flow of this net (the red circuits left over
-            # on the PU line's tail, ``lanes._live_lanes``) passes its items on to the net's
-            # ends: they are no foreign items there, as the judge reads them (F1, H1)
-            spare = frozenset(getattr(flat, "leftovers", {}).get(name, ()))
             for node, allowed in checks:
-                extra = frozenset(have.get(node, ())) - allowed - spare
+                extra = frozenset(have.get(node, ())) - allowed
                 if extra:
                     out[(name, end, role)] = (node, extra, _came_from(lg, have, node, extra))
                     break

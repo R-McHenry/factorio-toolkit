@@ -2,8 +2,9 @@
 and bay-ldsbay, whose furnace takes the judge read "can carry 0/s" while the game ran both
 layouts within 4% of Lua mode:
 
-- ``SCI``: two iron furnaces and three copper furnaces feed one red science cell's lane pair
-  (iron | copper); the gear maker's iron feed asks its full speed (A2), which its one hand
+- ``SCI``: two iron furnaces and three copper furnaces feed one red science cell's belt, iron on
+  its left lane and copper on its right: two nets, one a lane (``fe_in, cu_in: in iron-plate |
+  copper-plate``); the gear maker's iron feed asks its full speed (A2), which its one hand
   carries a fraction of, and the copper furnaces make more than the pack makers take;
 - ``LINE``: six iron furnaces drop their plates on the far lane of a yellow belt (7.5/s), offering
   more than the lane carries, into an end that asks a little more than the lane.
@@ -34,8 +35,8 @@ module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {
   c = Literal<file="ents/furn_cell.ent", belt=$belt> @(0, 0)
   b = Beacon @(1, 1)
   f = Crafter<entity=electric-furnace, recipe=$plate> @(6, 1)
-  port ore_in: in $ore | $ore @(3, 2, s)
-  port ore_out: out $ore | $ore @(3, 0, n)
+  port ore_in: in $ore @(3, 2, s)
+  port ore_out: out $ore @(3, 0, n)
   port pl_in: in $plate @(9, 0, n)
   port pl_out: out $plate @(9, 2, s)
   net o: ore_in -> ore_out, f.feed
@@ -52,31 +53,32 @@ module SciCell<belt = express-transport-belt, mods = [productivity-module-2 * 4]
   p1 = Crafter<entity=assembling-machine-3, recipe=automation-science-pack, mods=$mods> @(6, 1)
   g = Crafter<entity=assembling-machine-3, recipe=iron-gear-wheel, mods=$mods> @(6, 5)
   p2 = Crafter<entity=assembling-machine-3, recipe=automation-science-pack, mods=$mods> @(6, 9)
-  port in_in: in iron-plate | copper-plate @(3, 10, s)
-  port in_out: out iron-plate | copper-plate @(3, 0, n)
+  port fe_in, cu_in: in iron-plate | copper-plate @(3, 10, s)
+  port fe_out, cu_out: out iron-plate | copper-plate @(3, 0, n)
   port r_in: in automation-science-pack @(9, 0, n)
   port r_out: out automation-science-pack @(9, 10, s)
-  net a: in_in -> in_out, g.feed, p1.feed, p2.feed
+  net fe: fe_in -> fe_out, g.feed
+  net cu: cu_in -> cu_out, p1.feed, p2.feed
   net k: g.take -> p1.feed, p2.feed
   net r: r_in, p1.take, p2.take -> r_out
 }
 box (0, 0) (31, 31)
-port fe_in: in iron-ore | iron-ore @(3, 31, s)
-port cu_in: in copper-ore | copper-ore @(13, 31, s)
+port fe_in: in iron-ore @(3, 31, s)
+port cu_in: in copper-ore @(13, 31, s)
 port red: out automation-science-pack @(29, 31, s)
 fea = Stack<cell=FurnCell, n=2, plate=iron-plate, ore=iron-ore, along=ore_out> @(0, 20)
 cu = Stack<cell=FurnCell, n=3, plate=copper-plate, ore=copper-ore, along=ore_out> @(10, 20)
-s1 = Stack<cell=SciCell, n=1, along=in_out> @(20, 12)
+s1 = Stack<cell=SciCell, n=1, along=fe_out> @(20, 12)
 net fe: fe_in -> fea[0].ore_in
 net cu_: cu_in -> cu[0].ore_in
-net fep: fea[0].pl_out -> s1[0].in_in
-net cup: cu[0].pl_out -> s1[0].in_in
+net fep: fea[0].pl_out -> s1[0].fe_in
+net cup: cu[0].pl_out -> s1[0].cu_in
 net out: s1[0].r_out -> red
 '''
 
 LINE = COMMON.replace("belt = express-transport-belt", "belt = transport-belt") + '''
 box (0, 0) (11, 24)
-port ore: in iron-ore | iron-ore @(3, 24, s)
+port ore: in iron-ore @(3, 24, s)
 port plates: out iron-plate @(9, 24, s) rate=8/s
 fe = Stack<cell=FurnCell, n=6, plate=iron-plate, ore=iron-ore, along=ore_out> @(0, 19)
 net o: ore -> fe[0].ore_in

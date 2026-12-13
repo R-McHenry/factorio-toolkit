@@ -16,9 +16,12 @@ green-circuit lines its other belt. Three faults kept it at 0 in the game:
 - two pieces of the lane pair numbered alike on its two lanes took one key when both lanes were
   called by the group's name (``answer.read``): the head's last two belts were lost.
 
-bay-pubay (two such lines, their tails joined to one port) needed also that the leftover red
-circuits riding the tails' left lanes are no foreign item at the units' end (``flat.leftovers``,
-as the judge reads a pair port's lane); it is checked by the corpus run (60 s a round).
+Since pass 37 the belt's two lanes are two ports and two nets, ``redc`` (left) and ``out``
+(right), laid alone each (they meet at no end); the head part is ``redc``'s own. The leftover
+red circuits riding the tail's left lane to ``chips`` were passed by a router exemption
+(``flat.leftovers``); leaks are now judged by net (the owner), so they are ``redc``'s leak until
+the router lays a lane stop where ``out`` leaves the tail (not laid today). bay-pubay is the
+same, twice, in the corpus run.
 """
 import os
 import unittest
@@ -48,15 +51,21 @@ class ChainPU(unittest.TestCase):
         from fk import force
         force.clear()
 
-    def test_F1_H1_the_line_routes_and_judges_complete_at_round_four(self):
-        self.assertTrue(self.j.verdict.complete, self.j.lines)
-        self.assertEqual(self.j.verdict.leaking, 0)
+    def test_F1_H1_the_line_routes_at_round_four_and_only_the_leftover_lane_leaks(self):
+        """J1 by net: every net is laid, connected and met; the one leak is redc's red circuits
+        riding the units' belt past the last cell (no lane stop laid)."""
+        v = self.j.verdict
+        self.assertEqual((v.unrouted, v.leaking), (0, 1),
+                         self.j.lines)
+        leaks = [f for f in self.j.findings if f.code == "leak"]
+        self.assertTrue(leaks and all(f.where == "redc" and "~out/" in f.msg for f in leaks))
+        self.assertTrue(all(n.met for n in self.j.nets if n.net != "redc"), self.j.lines)
 
     def test_F1_the_head_reaches_the_pair_belt(self):
         """F1: the head part's belts stand up to the PU belt's first tile, side-loaded onto its
         left lane (no piece lost to a key both lanes took)."""
         lay = self.r.layout
-        at = {lay.xy(e) for e in lay.entities.values() if e.owner == "~out"}
+        at = {lay.xy(e) for e in lay.entities.values() if e.owner == "~redc"}
         self.assertIn((132, 33), at)
         self.assertIn((132, 34), at)
 

@@ -1,5 +1,5 @@
-"""The judge on lanes, fluids, sushi nets and ends (SPEC F1 J1 lane faults, N5, Q9, N8, N10, E1),
-on small hand-laid layouts (``tests/_judgekit``)."""
+"""The judge on lanes, fluids, sushi nets and ends (SPEC F1 J1 two nets on one belt, N5, Q9, N8,
+N10, E1), on small hand-laid layouts (``tests/_judgekit``)."""
 import unittest
 
 from fk.facts import rates
@@ -23,56 +23,67 @@ def tearDownModule():
 PAIR = '''
 module Pair box (0, 0) (0, 0) {
   c = Chest @(0, 0)
-  port feed: in iron-ore | coal @(0, 0, w)
+  port fe, co: in iron-ore | coal @(0, 0, w)
 }
 o = Src<item=iron-ore> @(3, 2)
 k = Src<item=coal> @(5, KY)
 p = Pair @(8, 0)
-net f: o.take rate=0.5/s, k.take rate=0.5/s -> p.feed rate=1/s
+net o: o.take rate=0.5/s -> p.fe rate=0.5/s
+net k: k.take rate=0.5/s -> p.co rate=0.5/s
 '''
-#: the belt runs east into the pair port's edge (across it: cell 7,0); left lane is north
-PAIR_BELT = belts("~f/b", 0, 2, 8, net="f")
+#: the belt runs east into the pair port's edge (across it: cell 7,0); left lane is north, and
+#: it carries net o on its left lane and net k on its right
+PAIR_BELT = belts("~o/b", 0, 2, 8, net="o|k")
 #: ore from the south side: the far (north, left) lane
-ORE_IN = ["~f/io inserter 3,1 S net=f"]
+ORE_IN = ["~o/io inserter 3,1 S net=o"]
 
 
 class Lanes(unittest.TestCase):
-    """F1, J1: a port's two lanes. A port written ``in a | b`` says its belt's left lane holds a
-    and its right lane b; an item on a lane the port does not state is a leak."""
+    """F1, J1: a port of two lanes is two ports, ``fe, co: in iron-ore | coal``: net o on the
+    belt's left lane and net k on its right, two nets on one belt, each judged alone. A net's
+    items on the lane its belt names for the other net are that net's leak."""
 
     def test_F1_J1_each_item_on_its_own_lane_is_complete(self):
         d = design(PAIR.replace('KY', '-2'))
         # coal from the north side: the far (south, right) lane
-        j = judge(d, lay(standing(d), PAIR_BELT + ORE_IN + ["~f/ik inserter 5,-1 N net=f"]))
+        j = judge(d, lay(standing(d), PAIR_BELT + ORE_IN + ["~k/ik inserter 5,-1 N net=k"]))
         self.assertTrue(j.verdict.complete, j.lines)
 
-    def test_F1_J1_both_items_on_one_lane_is_a_lane_fault(self):
+    def test_F1_J1_both_items_on_one_lane_is_the_coal_nets_leak(self):
         d = design(PAIR.replace('KY', '2'))
-        # coal from the south side too: it lands on the left lane with the ore
-        j = judge(d, lay(standing(d), PAIR_BELT + ORE_IN + ["~f/ik inserter 5,1 S net=f"]))
+        # coal from the south side too: it lands on the left lane, which carries net o
+        j = judge(d, lay(standing(d), PAIR_BELT + ORE_IN + ["~k/ik inserter 5,1 S net=k"]))
         self.assertFalse(j.verdict.complete)
-        self.assertEqual(j.verdict.leaking, 1)
+        self.assertEqual(j.verdict.leaking, 1, j.lines)
+        self.assertTrue(j.of("k").leaks)
+        self.assertFalse(j.of("o").leaks)
         texts = " ".join(f.msg for f in codes(j, "leak"))
-        self.assertIn("coal", texts)
-        self.assertIn("left lane", texts)
-        # the port's consumer gets nothing it can use (F1: the lane gate)
-        self.assertFalse(rows_of(j)["p.feed"].met)
+        self.assertIn("k reaches the left lane", texts)
+        # the coal net's consumer stands on the right lane, which no coal reaches
+        self.assertFalse(j.of("k").connected)
+        self.assertFalse(rows_of(j)["p.co"].met)
+        # the ore net is whole on its own lane
+        self.assertTrue(j.of("o").connected)
+        self.assertTrue(rows_of(j)["p.fe"].met)
 
     def test_F1_J1_items_swapped_onto_the_wrong_lanes_leak(self):
         d = design(PAIR.replace('KY', '-2').replace("o = Src<item=iron-ore> @(3, 2)",
                                               "o = Src<item=iron-ore> @(3, -2)")
                    .replace("k = Src<item=coal> @(5, -2)", "k = Src<item=coal> @(5, 2)"))
-        j = judge(d, lay(standing(d), PAIR_BELT + ["~f/io inserter 3,-1 N net=f",
-                                                   "~f/ik inserter 5,1 S net=f"]))
-        self.assertGreaterEqual(j.verdict.leaking, 1, j.lines)
+        j = judge(d, lay(standing(d), PAIR_BELT + ["~o/io inserter 3,-1 N net=o",
+                                                   "~k/ik inserter 5,1 S net=k"]))
+        # each net's items ride the other net's lane: both leak, neither reaches its consumer
+        self.assertEqual(j.verdict.leaking, 2, j.lines)
+        self.assertFalse(j.of("o").connected)
+        self.assertFalse(j.of("k").connected)
 
     def test_F1_a_side_load_puts_both_lanes_on_the_near_lane(self):
         # coal arrives on a belt side-loading the trunk from the south: moving north into the
         # right (south) side of an east belt puts both its lanes onto the trunk's right lane;
         # the ore dropped from the south side sits on the far, left lane
         d = design(PAIR.replace('KY', '4'))
-        side = ["~f/ik inserter 5,3 S net=f", "~f/s2 transport-belt 5,2 N net=f",
-                "~f/s1 transport-belt 5,1 N net=f"]
+        side = ["~k/ik inserter 5,3 S net=k", "~k/s2 transport-belt 5,2 N net=k",
+                "~k/s1 transport-belt 5,1 N net=k"]
         j = judge(d, lay(standing(d), PAIR_BELT + ORE_IN + side))
         self.assertTrue(j.verdict.complete, j.lines)
 

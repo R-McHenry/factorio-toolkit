@@ -162,7 +162,8 @@ def groups(design, layout, table, units=()) -> tuple:
                 fc = _conn(design, table, node, name, m, c, fl)
                 k = shared.get(c.port)
                 if k is not None:
-                    # one end of two nets of the group (a port driving both): one connection
+                    # one end of two nets of the group (a port two of them name in one role
+                    # from one side, J7): one connection, its figures summed
                     was = conns[k]
                     conns[k] = dataclasses.replace(
                         was, items=tuple(dict.fromkeys(tuple(was.items) + tuple(fc.items))),
@@ -417,7 +418,8 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
         else:
             out[n] = (GROW, "the standing route no longer satisfies the net (S2)"
                       if ok is False else "the standing route is not judged: grown (S2)")
-    # H2: a rider whose host is not kept goes through the sort again
+    # H2: a rider whose pieces stand on a host that is laid again is sorted again (whether its
+    # pieces still stand is the router's placement question, ``again._riders_kept``)
     for g in gs:
         w, _why = out[g.name]
         if w not in (KEEP, HELD):
@@ -425,7 +427,7 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
         for e in lay.route_of(g.name):
             host = e.attr("host")
             if host and out.get(host, (KEEP,))[0] not in (KEEP, HELD, SKIP):
-                out[g.name] = (GROW, f"its host {host} changed (H2)")
+                out[g.name] = (GROW, f"its pieces stand on {host}'s, which is laid again (H2)")
                 break
     return Plan(layout=lay, nets=tuple((g.name, *out[g.name]) for g in gs))
 

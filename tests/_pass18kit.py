@@ -1,6 +1,7 @@
 """Designs for the router pass 18 tests (``tests/test_router_pass18_*``, ``tests/test_judge_pass18_*``),
 cut down from the corpus pass 17 repros: a processing unit line whose east belt carries red
-circuits in on its left lane and units out on its right (chain-puchain's PU cell), and two copper
+circuits in on its left lane and units out on its right, two nets on one belt (chain-puchain's PU
+cell: ``r_in, p_in: in advanced-circuit | processing-unit``), and two copper
 furnace lines whose plates each ride one lane of their belt into one plate net (bay-ldsbay's CuA
 and CuB). Each is written to a temporary folder with its entity lists and elaborated under the
 force the corpus states for them (research all: bulk inserters, hand size from research).
@@ -44,25 +45,25 @@ module PUCell<belt = express-transport-belt> box (0, 0) (10, 3) {{
   u = FluidAsm<recipe=processing-unit, fluid=sulfuric-acid> @(6, 1, rot 3)
   port a_in: in sulfuric-acid @(3, 3, s)
   port a_out: out sulfuric-acid @(3, 0, n)
-  port g_in: in electronic-circuit | electronic-circuit @(9, 3, s)
-  port g_out: out electronic-circuit | electronic-circuit @(9, 0, n)
-  port rp_in: in advanced-circuit | processing-unit @(10, 3, s)
-  port rp_out: out advanced-circuit | processing-unit @(10, 0, n)
+  port g_in: in electronic-circuit @(9, 3, s)
+  port g_out: out electronic-circuit @(9, 0, n)
+  port r_in, p_in: in advanced-circuit | processing-unit @(10, 3, s)
+  port r_out, p_out: out advanced-circuit | processing-unit @(10, 0, n)
   net a: a_in -> a_out, u.fin
   net g: g_in -> g_out, u.feed
-  net r: rp_in -> rp_out, u.feed
-  net p: rp_in, u.take -> rp_out
+  net r: r_in -> r_out, u.feed
+  net p: p_in, u.take -> p_out
 }}
 box (0, 0) (20, 40)
 port acid: in sulfuric-acid @(3, 40, s) rate=9/s
-port g: in electronic-circuit | electronic-circuit @(9, 40, s) rate=10/s
+port g: in electronic-circuit @(9, 40, s) rate=10/s
 port r: in advanced-circuit @(14, 40, s) rate=1/s
 port chips: out processing-unit @(10, 0, n) rate=0.58/s
 pu = Stack<cell=PUCell, n=2, along=a_out> @(0, 34)
 net a: acid -> pu[0].a_in
 net gr: g -> pu[0].g_in
-net rc: r -> pu[0].rp_in
-net out: pu[-1].rp_out -> chips
+net rc: r -> pu[0].r_in
+net out: pu[-1].p_out -> chips
 '''
 
 FURN = COMMON + f'''
@@ -70,16 +71,16 @@ module FurnCell<plate, ore, belt = express-transport-belt> box (0, 0) (9, 2) {{
   c = Literal<file="ents/furn_cell.ent", belt=$belt> @(0, 0)
   b = Beacon @(1, 1)
   f = Crafter<entity=electric-furnace, recipe=$plate, mods={FMODS}> @(6, 1)
-  port ore_in: in $ore | $ore @(3, 2, s)
-  port ore_out: out $ore | $ore @(3, 0, n)
+  port ore_in: in $ore @(3, 2, s)
+  port ore_out: out $ore @(3, 0, n)
   port pl_in: in $plate @(9, 0, n)
   port pl_out: out $plate @(9, 2, s)
   net o: ore_in -> ore_out, f.feed
   net p: pl_in, f.take -> pl_out
 }}
 box (0, 0) (29, 40)
-port ore_a: in copper-ore | copper-ore @(3, 40, s) rate=ORE_A/s
-port ore_b: in copper-ore | copper-ore @(13, 40, s) rate=ORE_B/s
+port ore_a: in copper-ore @(3, 40, s) rate=ORE_A/s
+port ore_b: in copper-ore @(13, 40, s) rate=ORE_B/s
 port plates: out copper-plate @(27, 40, s) rate=PLATES/s
 a = Stack<cell=FurnCell, n=CELLS, plate=copper-plate, ore=copper-ore, along=ore_out> @(0, 30)
 b = Stack<cell=FurnCell, n=CELLS, plate=copper-plate, ore=copper-ore, along=ore_out> @(10, 30)

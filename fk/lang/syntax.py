@@ -201,7 +201,12 @@ class PortAt:
 
 @dataclass(frozen=True)
 class Port:
-    """A port line (M16-M20). ``kind`` is ``edge``, ``cell``, ``wire`` or ``power``."""
+    """A port line (M16-M20). ``kind`` is ``edge``, ``cell``, ``wire`` or ``power``.
+
+    ``items`` holds one tuple of items for each lane written (``a | b``: two). An edge port of
+    two lanes is two ports (G14): written with two names (``port ore, fuel: in a | b``,
+    ``names`` holds both and ``name`` the first) each is one lane, the first the left; written
+    with one name it is a pair port, whose lanes are the ports ``NAME.l`` and ``NAME.r``."""
     name: str
     kind: str
     way: str | None = None         # "in" | "out" (G15)
@@ -212,6 +217,7 @@ class Port:
     connector: str | None = None
     data: Data | None = None
     line: int = 0
+    names: tuple = ()              # G14: the two lanes' names, in lane order, or ()
 
 
 @dataclass(frozen=True)

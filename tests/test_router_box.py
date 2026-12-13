@@ -38,15 +38,16 @@ module Crafter<recipe> box (-1, -1) (1, 1) {
 module Cell box (0, 0) (7, 3) {
   c = Literal<file="cell.ent", belt=transport-belt> @(0, 0)
   u = Crafter<recipe=electronic-circuit> @(6, 1)
-  port ab_in: in iron-plate | copper-cable @(3, 3, s)
-  net x: ab_in -> u.feed
+  port a_in, b_in: in iron-plate | copper-cable @(3, 3, s)
+  net xa: a_in -> u.feed
+  net xb: b_in -> u.feed
 }
 
 port a: in iron-plate @(12, 4, e) rate=1/s
 port b: in copper-cable @(12, 8, e) rate=1/s
 k = Cell @(0, 0)
-net na: a -> k.ab_in
-net nb: b -> k.ab_in
+net na: a -> k.a_in
+net nb: b -> k.b_in
 '''
 
 

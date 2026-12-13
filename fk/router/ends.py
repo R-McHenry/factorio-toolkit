@@ -510,6 +510,10 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
         px, py = cx, cy
     fluid = bool(c.fluid or g.fluid)
     key = f"@{c.port}{'#in' if c.inner else ''}/p"
+    if c.lane in ("L", "R") and not fluid:
+        # G14: the two lane ports of one edge are one belt crossing it: one stand-in for both
+        # lanes' nets, as the pair job reads a belt end of two lanes
+        key = f"@{cx},{cy},{side}{'#in' if c.inner else ''}/p"
     real = cellsets.get((px, py))
     if fluid and real is not None and cat.size(real.name) != (1, 1) \
             and cat.has_fluid_boxes(real.name):

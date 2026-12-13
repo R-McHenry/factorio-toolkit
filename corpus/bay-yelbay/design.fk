@@ -33,13 +33,14 @@ module Asm3Cell<recipe, a, b, c, out, belt = express-transport-belt> box (0, 0) 
   k = Literal<file="ents/asm3_cell.ent", belt=$belt> @(0, 0)
   bc = Beacon @(1, 1)
   u = Crafter<recipe=$recipe> @(6, 1, rot 3)
-  port ab_in: in $a | $b @(3, 3, s)
-  port ab_out: out $a | $b @(3, 0, n)
-  port c_in: in $c | $c @(9, 3, s)
-  port c_out: out $c | $c @(9, 0, n)
+  port a_in, b_in: in $a | $b @(3, 3, s)
+  port a_out, b_out: out $a | $b @(3, 0, n)
+  port c_in: in $c @(9, 3, s)
+  port c_out: out $c @(9, 0, n)
   port o_in: in $out @(10, 0, n)
   port o_out: out $out @(10, 3, s)
-  net x: ab_in -> ab_out, u.feed
+  net x_a: a_in -> a_out, u.feed
+  net x_b: b_in -> b_out, u.feed
   net z: c_in -> c_out, u.feed
   net o: o_in, u.take -> o_out
 }
@@ -47,14 +48,14 @@ module Asm3Cell<recipe, a, b, c, out, belt = express-transport-belt> box (0, 0) 
 # One chain: half the bay, two lines of seven pack makers. Structures and units come in on their
 # own ports and meet on the lines' west belts, a lane each; frames on both lanes of the x=9 belts.
 module YelChain box (0, 0) (23, 43) {
-  y1 = Stack<cell=Asm3Cell, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack, along=ab_out> @(0, 31)
-  y2 = Stack<cell=Asm3Cell, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack, along=ab_out> @(11, 31)
+  y1 = Stack<cell=Asm3Cell, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack, along=a_out> @(0, 31)
+  y2 = Stack<cell=Asm3Cell, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack, along=a_out> @(11, 31)
   port lds_in: in low-density-structure @(3, 43, s)
   port pu_in: in processing-unit @(5, 43, s)
-  port rf_in: in flying-robot-frame | flying-robot-frame @(9, 43, s)
+  port rf_in: in flying-robot-frame @(9, 43, s)
   port yel: out utility-science-pack @(22, 43, s)
-  net lds: lds_in -> y1[0].ab_in, y2[0].ab_in
-  net pu: pu_in -> y1[0].ab_in, y2[0].ab_in
+  net lds: lds_in -> y1[0].a_in, y2[0].a_in
+  net pu: pu_in -> y1[0].b_in, y2[0].b_in
   net rf: rf_in -> y1[0].c_in, y2[0].c_in
   net out: y1[0].o_out, y2[0].o_out -> yel
 }

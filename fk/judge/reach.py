@@ -327,10 +327,12 @@ def connected(lane_graph, flat_net) -> tuple:
                 if not any(item in c.items for c in consumers):
                     missing.append((d.port, "*", f"no consumer takes {item}"))
     else:
+        # N3: every driver reaches every consumer. A net that is not sushi carries one item, so
+        # every pair of its ends is owed; two nets on the two lanes of one belt (red circuits in
+        # on one lane, units out on the other) are two nets, each owing only its own ends
+        # TEST: N3 F1 tests/test_judge_pass18_pair_feed_take.py
         for d in drivers:
             for c in consumers:
-                if not _owed(d, c):
-                    continue
                 if not got[(d.port, c.port)]:
                     missing.append((d.port, c.port, "no carrier joins them"))
     for c in drivers + consumers:
@@ -359,18 +361,6 @@ def connected(lane_graph, flat_net) -> tuple:
                             f"balance {level}: shares differ, {_fmt(lo[0])} to {lo[1]} and "
                             f"{_fmt(hi[0])} to {hi[1]} (one of {n})"))
     return not missing, missing
-
-
-def _owed(d, c) -> bool:
-    """Does driver ``d`` owe consumer ``c`` reaching it (N3, N13)? Every driver reaches every
-    consumer of an item it gives: in a net joined of several items (a lane pair whose two lanes are
-    two nets flowing the same way, red circuits into a machine on one lane and its units out on
-    the other), a driver of units owes nothing to a hand that takes only red circuits. A
-    connection that names no item owes and is owed everything."""
-    # TEST: N3 F1 tests/test_judge_pass18_pair_feed_take.py
-    if not d.items or not c.items:
-        return True
-    return bool(set(d.items) & set(c.items))
 
 
 def _fmt(v):

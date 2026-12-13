@@ -1,11 +1,9 @@
 """A together short that no connection shows names who shares it (A4, J2; router pass 18).
 
 chain-redchain: ``net cup: short: , asked 32.2 can carry 29.6 together`` named no connection.
-The net's total there was the largest of its parts' totals, more than its two items' own totals
-summed (copper and iron, each the lesser of what its drivers supply and its consumers need), so
-no route could meet it. A net split item by item now asks no more than that sum
-(``NetFlow.asked``), and a together short with no short connection says, per item that falls
-short, its lane and its connections, else the connections and the carriers at capacity.
+A together short with no short connection now says the connections that draw and the carriers
+at capacity on the together test's cut. (The net there was copper and iron fused across a lane
+pair; the two lanes are now two nets, each asking its own total.)
 """
 import types
 import unittest
@@ -14,26 +12,21 @@ from fk.judge import calls as judgecalls
 from fk.judge import flow as flowmod
 
 
-def fn(lanes=None):
+def fn():
     cs = (types.SimpleNamespace(port="a.take", figure=2.0, intermittent=False),
           types.SimpleNamespace(port="b.feed", figure=2.0, intermittent=False),
           types.SimpleNamespace(port="c.feed", figure=0.0, intermittent=False))
-    return types.SimpleNamespace(net="cup", connections=cs, lanes=lanes)
+    return types.SimpleNamespace(net="cup", connections=cs)
 
 
 class Names(unittest.TestCase):
 
-    def test_A4_J2_an_item_short_together_is_named_with_its_lane_and_connections(self):
-        flows = flowmod.NetFlow({}, {}, 9.0, {}, asked=10.0,
-                                items=(("copper-plate", 4.0, 3.0, ("a.take", "b.feed")),
-                                       ("iron-plate", 6.0, 6.0, ("x.take",))))
-        got = judgecalls._together_short(fn({"L": {"copper-plate"}, "R": {"iron-plate"}}),
-                                         flows, 10.0, 9.0, None)
-        self.assertEqual(len(got), 1)
-        self.assertIn("copper-plate on the left lane asked 4 can carry 3", got[0])
-        self.assertIn("a.take, b.feed", got[0])
+    def test_A4_J2_with_no_cut_the_drawing_connections_are_still_named(self):
+        flows = flowmod.NetFlow({}, {}, 3.0, {})
+        got = judgecalls._together_short(fn(), flows, 4.0, 3.0, None)
+        self.assertEqual(got, ("shared by a.take, b.feed",))
 
-    def test_J2_with_no_item_rows_the_drawing_connections_are_named(self):
+    def test_J2_the_drawing_connections_and_the_cut_are_named(self):
         cut = flowmod.CutEl("~cup/b3", "L", "lane", (3, 0), 7.5)
         flows = flowmod.NetFlow({}, {}, 7.5, {"b.feed": (cut,)})
         got = judgecalls._together_short(fn(), flows, 8.0, 7.5, None)

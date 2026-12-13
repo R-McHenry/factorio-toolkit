@@ -156,7 +156,8 @@ def text_of(node, indent: str = "") -> str:
             return _tail(f"port {n.name}: {n.kind} {n.entity}.{n.connector}", _data(n.data))
         items = " | ".join(", ".join(_item(i) for i in lane) for lane in n.items)
         rate = f"rate={rate_text(n.rate)}" if n.rate is not None else ""
-        return _tail(f"port {n.name}: {n.way}", items, _portat(n.at), rate, _data(n.data))
+        name = ", ".join(n.names) if n.names else n.name          # G14: one name a lane
+        return _tail(f"port {name}: {n.way}", items, _portat(n.at), rate, _data(n.data))
     if isinstance(n, S.Conn):
         return _conn(n)
     if isinstance(n, S.Net):

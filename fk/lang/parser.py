@@ -357,6 +357,10 @@ class _Parser:
         if self.at("."):
             self.next()
             port = self.word("a port name after '.'").text
+            if self.at(".") and self.peek(1).kind == "word" and self.peek(1).text in ("l", "r"):
+                # G14: a lane of a pair port, `s[0].ab_in.l`
+                self.next()
+                port += "." + self.next().text
         return syntax.Ref(tuple(parts), port, first.line)
 
     # -- statements ----------------------------------------------------------------------------------
@@ -452,9 +456,20 @@ class _Parser:
     def port(self) -> syntax.Port:
         line = self.expect("port").line
         name = self.name("a port")
+        names = ()
+        if self.accept(","):
+            # G14: two ports on one edge, a lane each, named in lane order (left first)
+            second = self.name("the second lane's port")
+            names = (name.text, second.text)
+            if names[0] == names[1]:
+                self.err(second, f"the two lanes of port {name.text} need two names (G14)",
+                         f"port {name.text}_l, {name.text}_r: in a | b @(x, y, side)")
         self.expect(":", "':' after the port's name", f"port {name.text}: in ITEMS @side")
         t = self.peek()
         if t.kind == "word" and t.text in ("wire", "power"):
+            if names:
+                self.err(t, f"a {t.text} port has one name; two names are the two lanes of "
+                         "an edge port (G14)", f"port {names[0]}: {t.text} ENTITY.CONNECTOR")
             self.next()
             ent = self.word("an entity of the module's Literal")
             self.expect(".", "'.' between the entity and its connector",
@@ -491,7 +506,20 @@ class _Parser:
             lanes.append(tuple(cur))
         if len(lanes) > 2:
             self.err(t, "a port has at most two lanes, split by '|'")
+        at_tok = self.peek()
         at = self.portat(name.text, way)
+        if len(lanes) == 2 and (at.cells is not None or at.box is not None):
+            # M17: a cells port is the machine's cells, with no lanes
+            items = ", ".join(", ".join(getattr(i, "text", str(i)) for i in ln) for ln in lanes)
+            self.err(at_tok, "a cells port has no lanes: list its items with commas (M17)",
+                     f"port {name.text}: {way} {items} @cells ...")
+        if names and len(lanes) != 2:
+            self.err(at_tok, f"two names are the two lanes of one edge: write both lanes' "
+                     "items, split by '|' (G14)",
+                     f"port {names[0]}, {names[1]}: {way} LEFT | RIGHT @(x, y, side)")
+        if len(lanes) == 2 and at.lane is not None:
+            self.err(at_tok, "a port of two lanes names no lane on its side: its items say the "
+                     "two lanes (G14)", f"port {name.text}: {way} a | b @(x, y, side)")
         rate = None
         if self.at("rate") and self.at("=", 1) and self.same_line():
             self.next()
@@ -499,7 +527,7 @@ class _Parser:
             rate = self.rate()
         kind = "cell" if (at.cells is not None or at.box is not None) else "edge"
         return syntax.Port(name.text, kind, way, tuple(lanes), at, rate, data=self.data_opt(),
-                           line=line)
+                           line=line, names=names)
 
     def item(self, name, way) -> str:
         """One item of a port's list: a name (``iron-plate``, ``iron-plate@rare``, M35) or a set

@@ -13,25 +13,25 @@ box (0, 0) (3, 16)
 # share (N3 `balance belt`).
 module Rory4<item> box (0, 0) (3, 14) {
   c = Literal<file="ents/rory4.ent"> @(0, 0)
-  port i0: in $item | $item @(0, 14, s)
-  port i1: in $item | $item @(1, 14, s)
-  port i2: in $item | $item @(2, 14, s)
-  port i3: in $item | $item @(3, 14, s)
-  port o0: out $item | $item @(0, 0, n)
-  port o1: out $item | $item @(1, 0, n)
-  port o2: out $item | $item @(2, 0, n)
-  port o3: out $item | $item @(3, 0, n)
+  port i0: in $item @(0, 14, s)
+  port i1: in $item @(1, 14, s)
+  port i2: in $item @(2, 14, s)
+  port i3: in $item @(3, 14, s)
+  port o0: out $item @(0, 0, n)
+  port o1: out $item @(1, 0, n)
+  port o2: out $item @(2, 0, n)
+  port o3: out $item @(3, 0, n)
   net bal balance belt: i0, i1, i2, i3 -> o0, o1, o2, o3
 }
 
-port i0: in iron-plate | iron-plate @(0, 16, s) rate=15/s
-port i1: in iron-plate | iron-plate @(1, 16, s) rate=15/s
-port i2: in iron-plate | iron-plate @(2, 16, s) rate=15/s
-port i3: in iron-plate | iron-plate @(3, 16, s) rate=15/s
-port o0: out iron-plate | iron-plate @(0, 0, n) rate=15/s
-port o1: out iron-plate | iron-plate @(1, 0, n) rate=15/s
-port o2: out iron-plate | iron-plate @(2, 0, n) rate=15/s
-port o3: out iron-plate | iron-plate @(3, 0, n) rate=15/s
+port i0: in iron-plate @(0, 16, s) rate=15/s
+port i1: in iron-plate @(1, 16, s) rate=15/s
+port i2: in iron-plate @(2, 16, s) rate=15/s
+port i3: in iron-plate @(3, 16, s) rate=15/s
+port o0: out iron-plate @(0, 0, n) rate=15/s
+port o1: out iron-plate @(1, 0, n) rate=15/s
+port o2: out iron-plate @(2, 0, n) rate=15/s
+port o3: out iron-plate @(3, 0, n) rate=15/s
 
 bal = Rory4<item=iron-plate> @(0, 1)
 

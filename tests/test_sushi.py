@@ -61,7 +61,7 @@ module Mixed box (0, 0) (0, 0) {
 }
 module Paired box (0, 0) (0, 0) {
   c = Chest<entity=requester-chest> @(0, 0)
-  port take: out iron-gear-wheel | iron-plate @(0, 0, e)
+  port take_g, take_p: out iron-gear-wheel | iron-plate @(0, 0, e)
 }
 g = Source<item=iron-gear-wheel> @(0, 0)
 p = Source<item=iron-plate> @(0, 2)
@@ -155,11 +155,14 @@ class Sushi(unittest.TestCase):
         self.assertFalse(one.nets["plates"].sushi)
 
     def test_N7_items_split_by_a_bar_are_one_lane_each_and_not_sushi(self):
+        """N7, G14 (pass 37): a belt's two lanes are two ports, so its two nets are two nets,
+        neither sushi."""
         d = build(HEAD + "m = Paired @(0, 5)\nk = Chest @(18, 1)\n"
                   "module In box (0, 0) (0, 0) {\n  c = Chest @(0, 0)\n"
-                  "  port fill: in iron-gear-wheel | iron-plate @(0, 0, w)\n}\n"
-                  "b = In @(9, 5)\nnet two: m.take -> b.fill\n")
-        self.assertFalse(d.nets["two"].sushi)
+                  "  port fill_g, fill_p: in iron-gear-wheel | iron-plate @(0, 0, w)\n}\n"
+                  "b = In @(9, 5)\nnet two: m.take_g -> b.fill_g\nnet too: m.take_p -> b.fill_p\n")
+        self.assertFalse(d.nets["two"].sushi or d.nets["too"].sushi)
+        self.assertNotEqual(d.nets["two"].joined, d.nets["too"].joined)
         mixed = build(HEAD + "m = Mixed @(0, 5)\nend = Buffer @(18, 1)\n"
                       'net mix limited "x": m.take -> end.fill\n')
         self.assertTrue(mixed.nets["mix"].sushi)
@@ -168,7 +171,7 @@ class Sushi(unittest.TestCase):
         d = build(SUSHI.replace(' limited "requesters hold 50"', ""))
         got = codes(d, "unlimited")
         self.assertEqual([f.where for f in got], ["mix"])
-        self.assertIn("will fill", got[0].msg)
+        self.assertIn("so it fills", got[0].msg)
         self.assertFalse(codes(build(SUSHI), "unlimited"))
 
     def test_N8_a_bare_limited_on_a_sushi_net_is_an_error_and_optional_elsewhere(self):

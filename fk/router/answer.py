@@ -39,10 +39,10 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
     new_rows = {}
     names = _lane_alias(car)
     def put(e0):
-        # a lane pair's two lane nets are both called by the group's name: two pieces the carried
-        # router numbered alike on its two lanes (``~out:L/b0``, ``~out:R/b0``) would take one
-        # key, and one piece would be lost (chain-puchain's head belt, grown on its lane while the
-        # tail's pieces stood). The later one is keyed again by its carried lane.
+        # a net joined lane by lane has its two lane nets both called by the group's name: two
+        # pieces the carried router numbered alike on its two lanes (``~g:L/b0``, ``~g:R/b0``)
+        # would take one key, and one piece would be lost. The later one is keyed again by its
+        # carried lane.
         e = _renamed(_part_renamed(e0, car.parts), names)
         if e.key in new_rows and e.key != e0.key:
             tag = key_owner(e0.key)[1:].rsplit(":", 1)[-1].lower() or "x"
@@ -105,8 +105,11 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
             by_net.setdefault(n, []).append(e.key)
     group_of = {c: g for g, m in car.lane_names.items() for c in m}
     group_of.update(car.parts)
-    rides = {group_of.get(n, n): [group_of.get(h, h) for h in hs]
-             for n, hs in (getattr(res, "rides", {}) or {}).items()}
+    rides = {}
+    for n, hs in (getattr(res, "rides", {}) or {}).items():
+        for g in car.pair_groups.get(n, (group_of.get(n, n),)):
+            rides[g] = [x for h in hs for x in car.pair_groups.get(h, (group_of.get(h, h),))
+                        if x != g]
     riders = {}
     for n, hosts in rides.items():
         for h in hosts:
@@ -124,18 +127,21 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
     layout = src.with_entities(add=entities.values(), remove=drop)
     layout = layout._replace(nets=tuple(sorted(set(layout.nets) | searched)))
 
-    failed = {group_of.get(n, n): w for n, w in
-              (getattr(res, "failed", {}) or {}).items()} if res is not None else {}
+    def each(n):
+        # a lane pair's carried net ``A|B`` is both its groups' (F1, H1)
+        return car.pair_groups.get(n, (group_of.get(n, n),))
+    failed = {g: w for n, w in ((getattr(res, "failed", {}) or {}).items()
+                                if res is not None else ()) for g in each(n)}
     failed.update(car.failed)
     failed.update(failed_here)
     for n in list(failed):
         if n in car.notes and car.notes[n] not in failed[n]:
             failed[n] = f"{failed[n]}; {car.notes[n]}"      # J2: why, where the posing knows
-    routed = {group_of.get(n, n) for n in
-              (set(getattr(res, "routed", ()) or ()) | set(getattr(res, "passthrough", ()) or ()))}
-    kept = {group_of.get(n, n) for n in (getattr(res, "kept", ()) or ())}
-    patched = {group_of.get(n, n) for n in (getattr(res, "patched", {}) or {})}
-    again = {group_of.get(n, n): w for n, w in (getattr(res, "again", {}) or {}).items()}
+    routed = {g for n in (set(getattr(res, "routed", ()) or ())
+                          | set(getattr(res, "passthrough", ()) or ())) for g in each(n)}
+    kept = {g for n in (getattr(res, "kept", ()) or ()) for g in each(n)}
+    patched = {g for n in (getattr(res, "patched", {}) or {}) for g in each(n)}
+    again = {g: w for n, w in (getattr(res, "again", {}) or {}).items() for g in each(n)}
     recs, found = [], []
     cat = car.cat
     for name in sorted(set(car.groups) | set(car.failed) | set(car.joined)):
@@ -189,8 +195,9 @@ def _owner_nets(owner: str) -> list:
 
 
 def _lane_alias(car) -> dict:
-    """{a lane net the search was given: the layout's name for it} (a lane pair's two
-    nets carry the group's name and the name of a net of it, ``_lane_names``)."""
+    """{a lane net the search was given: the layout's name for it} (a net joined lane by lane,
+    ``lanes._driver_lanes``: its two lanes ``<g>:L`` and ``<g>:R`` both carry the group's name).
+    The two nets of a lane pair (``belt_pairs``) go to the search under their own names."""
     return {c: n for m in car.lane_names.values() for c, n in m.items() if ":" in c
             and "|" not in c}
 
@@ -220,8 +227,8 @@ def _part_renamed(e, parts):
 def _renamed(e, names):
     """A carried entity with the lane nets in its key and attributes called by the layout's names.
 
-    The pair-key rule (N2, F1): the search lays a lane pair as two nets of its own,
-    ``<group>:L`` and ``<group>:R`` (``lanes._pair_names``), and numbers each one's pieces on
+    The pair-key rule (N2, F1): the search lays a net joined lane by lane as two nets of its
+    own, ``<group>:L`` and ``<group>:R`` (``lanes.pose``), and numbers each one's pieces on
     its own (``~<group>:L/b0``, ``~<group>:R/b0``). In the layout both are the group's, so two
     pieces can come back under one key: ``read``'s ``put`` keys the later one again by its
     lane's tag (``~<group>/b0r``). The search cannot be handed the layout's names instead: the
