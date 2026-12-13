@@ -7,7 +7,7 @@ as reading the net's line of ``judge_net`` but stops at "not met" without the pe
 """
 import unittest
 
-from fk.router import Options, crossing
+from fk.router import Options, readings
 from fk.router import standing as st
 from fk.router.calls import _judge_for
 
@@ -42,11 +42,11 @@ class NetMet(unittest.TestCase):
         for lay in (s.shared, self.cut()):
             for net in ("a_fe", "b_cu", "nosuch"):
                 with self.subTest(net=net):
-                    crossing._JUDGED.clear()
-                    full = st._satisfied(crossing.judge_net(s.d, lay, s.t, net, catalog=cat()),
+                    readings._JUDGED.clear()
+                    full = st._satisfied(readings.judge_net(s.d, lay, s.t, net, catalog=cat()),
                                          net)
-                    crossing._JUDGED.clear()
-                    self.assertEqual(crossing.net_met(s.d, lay, s.t, net, catalog=cat()), full)
+                    readings._JUDGED.clear()
+                    self.assertEqual(readings.net_met(s.d, lay, s.t, net, catalog=cat()), full)
 
     def test_S2_the_plan_asks_the_cheap_reading(self):
         s = self.s
