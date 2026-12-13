@@ -15,6 +15,7 @@ from __future__ import annotations
 import dataclasses
 
 from . import standing as st
+from . import timing
 from .options import Options
 from .result import (FAILED, HELD, KEPT, SKIPPED, ROUTED, GROWN, RouteRec, Routed, UnitRec,
                      UNFINISHED)
@@ -63,11 +64,24 @@ def _catalog(catalog):
     return Catalog.load()
 
 
-def _judge_for(design, layout, table, catalog):
-    from ..judge import calls as judgecalls
+def _judge_for(design, layout, table, catalog, whole=False):
+    """The judge's call for one net that ``standing.plan`` sorts the standing routes by. ``whole``
+    (the plan reads every net of the design on this one layout): the judge reads every net in one
+    call, once, and each net's reading is the same as its own call's (``judge_net`` is ``judge``
+    with ``only``: the same flattening, carriers and lanes, each net graded alone) without the
+    flattening, the carrier graph and the lane graph made again for every net (a 46-net bay:
+    18 s of readings)."""
+    from .crossing import judge_net as judged
+    held = []
 
     def judge_net(name):
-        return judgecalls.judge_net(design, layout, table, name, catalog=catalog)
+        if not whole:
+            return judged(design, layout, table, name, catalog=catalog)
+        if not held:
+            from ..judge import calls as judgecalls
+            with timing.span("judge readings made (whole plan)"):
+                held.append(judgecalls.judge(design, layout, table, catalog=catalog))
+        return held[0]
     return judge_net
 
 
@@ -86,8 +100,12 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     from . import crossing
     catalog = _catalog(catalog)
     units = tuple(units)
-    plan = st.plan(design, layout, table, options, _judge_for(design, layout, table, catalog),
-                   units, catalog, unit=unit)
+    with timing.span("plan (standing routes judged)"):
+        # every net of the design is sorted when there are no units and nothing is left out
+        whole = not units and not options.skip and options.only is None
+        plan = st.plan(design, layout, table, options,
+                       _judge_for(design, layout, table, catalog, whole), units, catalog,
+                       unit=unit)
     mine = {g.name: g for g in st.groups(design, plan.layout, table, units) if g.unit == unit}
     if _only is not None:
         mine = {n: g for n, g in mine.items() if n in _only}
@@ -106,8 +124,9 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     if searched:
         # the key covers what the search reads: the asks, the options, the standing pieces and
         # the ground (U2)
-        prep = crossing.prepare(design, plan.layout, table, unit, searched, records, options,
-                                catalog, plan, units)
+        with timing.span("prepare (to_carried, key)"):
+            prep = crossing.prepare(design, plan.layout, table, unit, searched, records, options,
+                                    catalog, plan, units)
         key = prep.key
     else:
         key = content.key("route_unit", unit, plan, tuple(records))
@@ -146,8 +165,9 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
         urec = UnitRec(unit, key[:16], hull=(), nets=())
     recs += list(rows)
     served = {r.net for r in recs if r.state in (ROUTED, GROWN, KEPT)}
-    layout_out = crossing.retier(layout_out, list(mine.values()), options, catalog, served,
-                                 design)
+    with timing.span("retier (final)"):
+        layout_out = crossing.retier(layout_out, list(mine.values()), options, catalog, served,
+                                     design)
     # B8: every net of the unit says what became of it, a kept, held or skipped one too
     for r in sorted(recs, key=lambda r: r.net):
         lines.append(f"route {r.net}: {r.state}" + (f" ({r.reason})" if r.reason else ""))

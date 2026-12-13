@@ -15,7 +15,11 @@ each input and the tile ahead of each output are free and it keeps two tiles off
 machines (their hands and the belts that pass them). Places are ranked by how far the driver groups
 walk to the inputs and the outputs to the consumer groups, and tried in that order: the gathering
 belts first, then the dealing belts, each a plain route (``route._route_one``). The first place
-where every belt lays is kept.
+where every belt lays is kept. Each place is laid with the groups nearest their balancer end
+first; the two other orders (as the groups stand, reversed) are tried only where no place of any
+balancer laid that way, at the places tried (on the corpus they never laid a place the first
+order had not). A balancer whose first ``_GIVE_UP`` places lay nothing is left for the next, and
+one search spends at most ``_ROUTES`` belt routes (the router's time).
 
 Where no balancer holds the belts (more than 8) or none of the sizes fits with its belts laid, the
 net is short and the reason says which width, which balancers were tried and what stopped them.
@@ -28,12 +32,21 @@ from __future__ import annotations
 import os
 
 from . import centres as fkpmod
+from .. import timing
 
 __all__ = ["SIZES", "template", "route"]
 
 SIZES = (2, 4, 8)
 _TRIES = 12            # places tried per balancer, at most
 _AFTER = 6             # places tried after one laid with a flaw (a part short, or on one lane)
+#: a balancer whose first places all lay nothing is left after this many: its places are ranked
+#: by the walk to them, and where the best few cannot take the belts (8 inputs side by side that
+#: the gathering belts wall off from each other) the farther ones do not either; each place costs
+#: up to three orders of all its belts routed
+_GIVE_UP = 4
+#: the most belt routes (``route._route_one``) one balancer search spends, all sizes and places
+#: together: past it the search stops with what it laid (the least flawed) or fails saying so
+_ROUTES = 480
 _KEEP_OFF = 2          # tiles kept free around the net's own machines
 _DX, _DY = (0, 1, 0, -1), (-1, 0, 1, 0)     # N E S W
 _HEAD = {"N": 0, "E": 1, "S": 2, "W": 3}
@@ -230,6 +243,13 @@ def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=fr
           ctx, flat):
     """Lay wide net ``rib`` (a ribbon of kind "wide") as gathered belts, a balancer and dealt
     belts: -> ({net: [carriers]}, {net: text}, summary) or (None, reason, None)."""
+    with timing.span("balancer: placement search"):
+        return _route(cat, rib, ents, frames, js, box, limit, terrain, avoid, allow, ctx=ctx,
+                      flat=flat)
+
+
+def _route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=frozenset(), *,
+           ctx, flat):
     from .ribbons import _ground, _keyed
     from .route import NetJob, _Bounded, _driver_rate, _lane_cap, _route_one, _ug_spans
     net = rib.nets[0]
@@ -278,6 +298,8 @@ def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=fr
     tried = []
     best = None             # (flaws, result) the first laid with a flaw, kept while others are tried
     after = 0               # places tried since
+    spent = [0]             # belt routes spent (``_ROUTES``)
+    variants = []
     for (_two, size, n_in, n_out, dgroups, cgroups, dpts, cpts), small in \
             [(p, sm) for p in plans for sm in (False, True)]:
         if small and size == 2:
@@ -285,39 +307,71 @@ def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=fr
         # `balance lane` (N3): each output's lanes even too, the balancers with a lane mixer
         mix = getattr(fn, "mode", None) == "balance" and getattr(fn, "level", None) == "lane"
         rows = template(size, small, mix)
-        if rows is None:
-            continue
-        label = f"b{size}{'-mix' if mix else ''}{'-small' if small else ''}"
-        places = _spread(_places(cat, grid, box, rows, dpts, cpts, keep), _TRIES)
-        if not places:
-            tried.append(f"{label}: no free place for it in the box")
-            continue
-        last = None
-        for cost, r, ox, oy, spec, gin, gout in places:
-            if best is not None:
-                after += 1
-                if after > _AFTER:
-                    break
-            got = _lay(cat, net, job, fn, flat, spec, ox, oy, gin, gout, dgroups, cgroups, ents,
-                       frames, js, box, limit, terrain, avoid, allow, ctx, NetJob, _route_one)
-            if isinstance(got, str):
-                last = got
-                continue
-            carriers, texts, flaws = got
-            n_split = sum(1 for e in carriers if e.name == "splitter")
-            text = (f"{belts} belts joined by a balancer of {size} ({label}, {n_split} splitters) "
-                    f"at {ox},{oy}: its drivers gathered in {n_in} groups, its consumers dealt "
-                    f"out in {n_out}; " + "; ".join(texts))
-            summary = (f"balancer  {net}: {label} at {ox},{oy} turned {r}, {n_in} belts in, "
-                       f"{n_out} out (every driver reaches every consumer, N3)")
-            res = ({net: _keyed(net, carriers)}, {net: text}, summary)
-            if not flaws:
-                return res
-            if best is None or flaws < best[0]:
-                best = (flaws, res)
-        tried.append(f"{label}: {len(places)} places tried, the last: {last}")
-        if best is not None and after > _AFTER:
+        if rows is not None:
+            variants.append((size, n_in, n_out, dgroups, cgroups, dpts, cpts, small, mix, rows))
+    # the places of each balancer are laid in the nearest-first order alone; the two other orders
+    # (as the groups stand, reversed) only where that laid nothing anywhere, at the places it tried
+    seen = {}
+    for orders in ((0,), (1, 2)):
+        if best is not None or spent[0] >= _ROUTES:
             break
+        for size, n_in, n_out, dgroups, cgroups, dpts, cpts, small, mix, rows in variants:
+            label = f"b{size}{'-mix' if mix else ''}{'-small' if small else ''}"
+            if orders == (0,):
+                places = _spread(_places(cat, grid, box, rows, dpts, cpts, keep), _TRIES)
+                if not places:
+                    tried.append(f"{label}: no free place for it in the box")
+                    continue
+            else:
+                places = seen.get(label, ())
+                if not places:
+                    continue
+                label_t = label + " in the other orders"
+            last, n_tried, n_laid, left = None, 0, 0, ""
+            for place in places:
+                cost, r, ox, oy, spec, gin, gout = place
+                if best is not None:
+                    after += 1
+                    if after > _AFTER:
+                        break
+                if n_tried >= _GIVE_UP and not n_laid:
+                    left = (f" (the first {n_tried} laid nothing: the {len(places) - n_tried} "
+                            "farther places were not tried)")
+                    break
+                if spent[0] >= _ROUTES:
+                    left = f" (the search's {_ROUTES} belt routes were spent)"
+                    break
+                n0 = spent[0]
+                n_tried += 1
+                if orders == (0,):
+                    seen.setdefault(label, []).append(place)
+                got = _lay(cat, net, job, fn, flat, spec, ox, oy, gin, gout, dgroups, cgroups,
+                           ents, frames, js, box, limit, terrain, avoid, allow, ctx, NetJob,
+                           _route_one, spent, orders)
+                timing.note(f"balancer {net} {label} orders {orders} place {ox},{oy} r{r} "
+                            f"cost {cost}: " + (f"failed ({got[:90]})" if isinstance(got, str)
+                                                else f"laid, {got[2]} flaws")
+                            + f", {spent[0] - n0} routes")
+                if isinstance(got, str):
+                    last = got
+                    continue
+                n_laid += 1
+                carriers, texts, flaws = got
+                n_split = sum(1 for e in carriers if e.name == "splitter")
+                text = (f"{belts} belts joined by a balancer of {size} ({label}, {n_split} "
+                        f"splitters) at {ox},{oy}: its drivers gathered in {n_in} groups, its "
+                        f"consumers dealt out in {n_out}; " + "; ".join(texts))
+                summary = (f"balancer  {net}: {label} at {ox},{oy} turned {r}, {n_in} belts in, "
+                           f"{n_out} out (every driver reaches every consumer, N3)")
+                res = ({net: _keyed(net, carriers)}, {net: text}, summary)
+                if not flaws:
+                    return res
+                if best is None or flaws < best[0]:
+                    best = (flaws, res)
+            tried.append(f"{label if orders == (0,) else label_t}: {n_tried} places tried{left}, "
+                         f"the last: {last}")
+            if best is not None and after > _AFTER or spent[0] >= _ROUTES:
+                break
     if best is not None:
         return best[1]
     ss = sorted({p[1] for p in plans})
@@ -328,9 +382,10 @@ def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=fr
 
 
 def _lay(cat, net, job, fn, flat, spec, ox, oy, gin, gout, dgroups, cgroups, ents, frames, js,
-         box, limit, terrain, avoid, allow, ctx, NetJob, _route_one):
+         box, limit, terrain, avoid, allow, ctx, NetJob, _route_one, spent=None, orders=None):
     """The balancer at ``ox, oy`` with its gathering and dealing belts: -> (carriers, texts) or a
-    reason."""
+    reason. ``orders``: the indices of ``_orders`` to try (None: all); ``spent``: the search's
+    belt routes so far, [n]."""
     from .route import _driver_rate, _lane_cap
     bal = []
     for k, (name, x, y, h, attrs) in enumerate(spec):
@@ -356,9 +411,17 @@ def _lay(cat, net, job, fn, flat, spec, ox, oy, gin, gout, dgroups, cgroups, ent
             (p.goals if kind == "goal" else p.taps).append(t)
         parts.append(("out", k, p, _d(_centroid([_cat_at(c) for c in g]), tile)))
     why, best = None, None
-    for order in _orders(parts):
+    timing.count("balancer: places laid")
+    for k_order, order in enumerate(_orders(parts)):
+        if orders is not None and k_order not in orders:
+            continue
+        if spent is not None and spent[0] >= _ROUTES:
+            why = why or f"at {ox},{oy}: the search's {_ROUTES} belt routes were spent"
+            break
         got = _lay_order(cat, net, order, list(ents) + bal, frames, js, box, limit, terrain, avoid,
-                         allow, ctx, _route_one)
+                         allow, ctx, _route_one, spent)
+        timing.note(f"  order {k_order}: " + ("failed" if isinstance(got, str)
+                                              else f"laid, {got[2]} flaws"))
         if isinstance(got, str):
             why = why or f"at {ox},{oy}: {got}"
             continue
@@ -396,7 +459,7 @@ def _orders(parts):
 
 
 def _lay_order(cat, net, parts, ents, frames, js, box, limit, terrain, avoid, allow, ctx,
-               _route_one):
+               _route_one, spent=None):
     now = list(ents)
     laid_all, texts, flaws = [], [], 0
     for i, (side, k, p, _dist) in enumerate(parts):
@@ -405,6 +468,9 @@ def _lay_order(cat, net, parts, ents, frames, js, box, limit, terrain, avoid, al
             if m != i:
                 sub[f"{net}#{m}"] = q
         sub[net] = p
+        timing.count("balancer: belt routes (_route_one)")
+        if spent is not None:
+            spent[0] += 1
         got, text = _route_one(cat, p, now, frames, sub, box, limit, terrain, avoid, None, allow,
                                ctx=ctx)
         if got is None:

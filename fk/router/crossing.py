@@ -53,6 +53,7 @@ from ..layout.record import Entity, InstRec, key_owner, net_owner, owner_kind
 from ..report import Finding
 from .result import (FAILED, GROWN, HELD, KEPT, ROUTED, UNFINISHED, RouteRec)
 from . import standing as st
+from . import timing
 from ..judge import flat as flatmod
 
 __all__ = ["route_unit", "route_net", "to_carried", "from_carried", "settings_of", "Carried",
@@ -2141,8 +2142,10 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
     """The search itself, in the frame ``layout`` is in."""
     from .result import UnitRec
     gs = [g for g in st.groups(design, layout, table, units) if g.name in set(nets)]
-    res, landed, stopped = _call(car, options, stop, progress)
-    new, recs, found = from_carried(car, res, landed, unit, plan, stopped)
+    with timing.span("kernel: first search"):
+        res, landed, stopped = _call(car, options, stop, progress)
+    with timing.span("from_carried"):
+        new, recs, found = from_carried(car, res, landed, unit, plan, stopped)
     def lay_again(new, names, recs, found, stopped):
         """``names`` laid again from nothing on ``new``: the layout, the rows and findings with
         theirs put in place of the first search's, and whether the search was stopped."""
@@ -2151,9 +2154,10 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         gs2 = [g for g in gs if g.name in names]
         base = new.with_entities(remove=[e.key for n in names for e in new.route_of(n)
                                          if e.owned_by != "player"])
-        car2 = to_carried(design, base, table, options, catalog, gs2, plan2, units)
-        res2, landed2, stopped = _call(car2, options, stop, progress)
-        lay2, recs2, found2 = from_carried(car2, res2, landed2, unit, plan2, stopped)
+        with timing.span("grow: lay again (search)"):
+            car2 = to_carried(design, base, table, options, catalog, gs2, plan2, units)
+            res2, landed2, stopped = _call(car2, options, stop, progress)
+            lay2, recs2, found2 = from_carried(car2, res2, landed2, unit, plan2, stopped)
         recs = tuple(r for r in recs if r.net not in names) + tuple(_laid_again(r) for r in recs2)
         found = tuple(f for f in found if f.where not in names) + found2
         return lay2, recs, found, stopped
@@ -2177,9 +2181,10 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
             if not stop2 and _met(design, lay2, table, n, catalog, gs, options) is True:
                 new, recs, found = lay2, recs2, found2
     if not stopped:
-        new, recs, found, stopped = _busy_again(design, layout, table, unit, options, catalog,
-                                                plan, units, gs, new, recs, found, stop,
-                                                progress)
+        with timing.span("busy_again (all)"):
+            new, recs, found, stopped = _busy_again(design, layout, table, unit, options,
+                                                    catalog, plan, units, gs, new, recs, found,
+                                                    stop, progress)
     recs = tuple(sorted(recs, key=lambda r: r.net))
     hull = _hull(design, new, catalog, unit, [r.net for r in recs])
     rec = UnitRec(unit, key, hull=hull, nets=tuple(sorted(nets)))
@@ -2188,6 +2193,55 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
 
 #: the most a driver end's hands are sized above its figure for a busy lane (``_busy_again``)
 _BUSY_BOOST = 3.0
+
+
+#: the judge's readings of one net the router made last, by content (``judge_net``): a few, so a
+#: reading the router asks for twice (the growth test's and the busy-lane pass's of one layout;
+#: a second laying that came out as the first) is made once
+_JUDGED: dict = {}
+_JUDGED_MAX = 24
+
+
+def _attr_word(v):
+    try:
+        hash(v)
+        return v
+    except TypeError:
+        return repr(v)
+
+
+def _layout_sig(layout) -> tuple:
+    """Everything of ``layout`` the judge reads, as one hashable value: its entities (key, name,
+    cell, direction, node, attributes), instances, nets, wires and area."""
+    rows = []
+    for k, e in layout.entities.items():
+        p = e.piece
+        rows.append((k, e.name, p._x, p._y, p._d, id(p._node), _attr_word(e.attrs)))
+    rows.sort(key=lambda r: r[0])
+    insts = tuple(sorted((p, r.kind, r.x, r.y, r.rot, _attr_word(r.area))
+                         for p, r in layout.insts.items()))
+    return (id(layout.node), tuple(rows), insts, tuple(layout.nets), _attr_word(layout.wires),
+            _attr_word(layout.area))
+
+
+def judge_net(design, layout, table, net, catalog=None):
+    """The judge's reading of ``net`` on ``layout`` (``fk.judge.calls.judge_net``), made once for
+    one content: the same design, table and catalog objects and a layout of the same entities
+    give the reading made before. The readings are the router's to keep a result or not (S2, F1);
+    a reading costs seconds where a net cannot be carried whole (the judge's first come)."""
+    from ..judge import calls as judgecalls
+    key = (id(design), id(table), id(catalog), net, _force.stated(), _layout_sig(layout))
+    got = _JUDGED.get(key)
+    if got is not None and got[0] is design and got[1] is table and got[2] is catalog:
+        timing.count("judge readings reused")
+        _JUDGED[key] = _JUDGED.pop(key)          # most recent last
+        return got[3]
+    with timing.span("judge readings made"):
+        j = judgecalls.judge_net(design, layout, table, net, catalog=catalog)
+    _JUDGED[key] = (design, table, catalog, j, layout.node)
+    while len(_JUDGED) > _JUDGED_MAX:
+        _JUDGED.pop(next(iter(_JUDGED)))
+    return j
 
 
 def _shortfall(judged, net):
@@ -2217,21 +2271,23 @@ def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, 
     keeps the second laying only when the net is met, or short by less: where the lane's room
     is the limit it changes nothing and is dropped."""
     # TEST: F1 P2 a driver short on a busy lane gets more hands when the effort allows them
-    from ..judge import calls as judgecalls
     out_new, out_recs, out_found, stopped = new, recs, found, False
     for r in recs:
         if r.state == FAILED:
             continue
         net = r.net
         try:
-            j1 = judgecalls.judge_net(design, retier(out_new, gs, options, catalog, {net}, design),
-                                      table, net, catalog=catalog)
+            with timing.span("busy_again: judge before"):
+                j1 = judge_net(design, retier(out_new, gs, options, catalog, {net}, design),
+                               table, net, catalog=catalog)
         except NotImplementedError:
             continue
         if st._satisfied(j1, net):
+            timing.note(f"busy_again {net}: met")
             continue
         boost, gap1 = _shortfall(j1, net)
         if not boost:
+            timing.note(f"busy_again {net}: short {gap1:.3f}, no driver end short")
             continue
         gs2 = [g for g in gs if g.name == net]
         if not gs2:
@@ -2241,8 +2297,10 @@ def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, 
         plan2 = None if plan is None else st.Plan(
             layout=base, nets=tuple((n, st.FRESH if n == net else w, why)
                                     for n, w, why in plan.nets))
-        car2 = to_carried(design, base, table, options, catalog, gs2, plan2, units, boost=boost)
-        res2, landed2, stop2 = _call(car2, options, stop, progress)
+        with timing.span("busy_again: search again"):
+            car2 = to_carried(design, base, table, options, catalog, gs2, plan2, units,
+                              boost=boost)
+            res2, landed2, stop2 = _call(car2, options, stop, progress)
         if stop2:
             stopped = True
             break
@@ -2251,11 +2309,14 @@ def _busy_again(design, layout, table, unit, options, catalog, plan, units, gs, 
         if rec2 is None or rec2.state == FAILED:
             continue
         try:
-            j2 = judgecalls.judge_net(design, retier(lay2, gs, options, catalog, {net}, design),
-                                      table, net, catalog=catalog)
+            with timing.span("busy_again: judge after"):
+                j2 = judge_net(design, retier(lay2, gs, options, catalog, {net}, design),
+                               table, net, catalog=catalog)
         except NotImplementedError:
             continue
         _b2, gap2 = _shortfall(j2, net)
+        timing.note(f"busy_again {net}: boost {boost} gap {gap1:.3f} -> {gap2:.3f}, "
+                    f"satisfied {st._satisfied(j2, net)}")
         if st._satisfied(j2, net) or gap2 < gap1 - 1e-6:
             out_new = lay2
             out_recs = tuple(x for x in out_recs if x.net != net) + (rec2,)
@@ -2268,12 +2329,12 @@ def _met(design, layout, table, net, catalog, groups, options):
     """Does the judge say the route of ``net`` in ``layout`` connects, leaks nothing and meets the
     net's asks, once its pieces are the tier it needs (P2)? None when the judge has nothing on
     it."""
-    from ..judge import calls as judgecalls
-    layout = retier(layout, groups, options, catalog, {net}, design)
-    try:
-        return st._satisfied(judgecalls.judge_net(design, layout, table, net, catalog=catalog), net)
-    except NotImplementedError:
-        return None
+    with timing.span("grow: judge (_met)"):
+        layout = retier(layout, groups, options, catalog, {net}, design)
+        try:
+            return st._satisfied(judge_net(design, layout, table, net, catalog=catalog), net)
+        except NotImplementedError:
+            return None
 
 
 def _laid_again(r):
