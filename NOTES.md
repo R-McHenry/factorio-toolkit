@@ -96,6 +96,7 @@ Decisions:
 - (Rory, docket card 0011, 12-13) cliffs and pumps: "Approve; grazed cells stay blocked"; "one small note is that lava blocks undergrounds. I think water does not. A spaceship thruster also has some placement rules for the edge of a ship and ship tile collisions, as does a asteroid collector." Z1 extended and Z6 written (cliffs and shores only, so nothing is promised about lava). His note is kept as facts for when the toolkit meets them (lava refuses an underground's span; water probably does not; thrusters and asteroid collectors have edge and tile placement rules): not measured, not built.
 - (Rory, docket card 0012, 12-13) the shared-hand warning: "I was confused and just repeating the leak. Since we already have that we dont need a warning here." No shared-hand warning is built; the judge's leak finding (by net, after the lane work) covers it. This withdraws the warning asked for at `78b70c5`; the rest of that entry stands.
 - (Rory, docket card 0008, 12-13) reach `any`: "Yes, by what stands": a belt end loaded on both lanes is a belt, a one-lane belt end and a hand are a lane, read from the belt's own loading. A capacity count for sizing the net, not a rate promise. Written into N3.
+- (Rory, docket card 0013, which replaced 0009, 12-13) a rider when its host is laid again: "Confirm: a rider keeps standing pieces that still meet its asks; laid again only where they do not. H2 gains the sentence". Written into H2.
 
 ## Shape
 

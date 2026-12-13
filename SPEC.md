@@ -299,8 +299,9 @@ Rails are not covered.
 
 - **H1.** One net riding on another net's belt never changes what either is owed. Host and
   rider each still meet their own asks.
-- **H2.** A rider records its host. Any change to the host causes the rider to be judged
-  again.
+- **H2.** A rider records its host. Any change to the host causes the rider to be judged again.
+  When a host is laid again, a rider keeps its standing pieces where they still meet its asks on
+  the host's new route, and is laid again only where they do not.
 - **H3.** The player can turn sharing off for a net, a module or a build, in the build script.
 - **H4.** A seeded piece on a shared belt is fixed for both nets.
 
