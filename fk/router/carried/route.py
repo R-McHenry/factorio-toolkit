@@ -115,8 +115,7 @@ from .routesettings import RouteCtx
 from . import unitroute
 from . import handopts as handoptsmod
 
-__all__ = ["NetJob", "Routed", "jobs", "route_layout", "route_unit", "route_net", "unit_order",
-           "fluid_nets"]
+__all__ = ["NetJob", "Routed", "jobs", "route_layout", "fluid_nets"]
 
 _H = {0: 0, 4: 1, 8: 2, 12: 3}
 _DX = (0, 1, 0, -1)
@@ -266,26 +265,6 @@ class NetJob:
         return (tuple(sorted((o, tuple(sorted(a))) for o, a in self.anchors.items())),
                 tuple(sorted(self.reserved)))
 
-    def moved(self, other):
-        """The roles whose anchors differ between this job and ``other`` (the same net, another
-        layout), sorted."""
-        roles = set(self.anchors) | set(other.anchors)
-        return sorted(r for r in roles if sorted(self.anchors.get(r, ())) !=
-                      sorted(other.anchors.get(r, ())))
-
-    def moved_ends(self, old):
-        """The roles with an end that no longer stands where it stood in ``old`` (the same net on
-        the committed layout), sorted: a belt end on another tile or heading, a machine of the
-        role on other tiles. A role or a machine only one of the two has is an end added or
-        dropped, not moved: the committed route is patched for it (2.0, Rory 2026-10-21: "Pin
-        what stands and make patch changes rather than regenerating the base")."""
-        out = []
-        for role in sorted(set(self.anchors) & set(old.anchors)):
-            now, was = self.anchors[role], old.anchors[role]
-            rects = {a[1]: a[2] for a in now if len(a) == 3}
-            if any(a not in now if len(a) == 2 else rects.get(a[1], a[2]) != a[2] for a in was):
-                out.append(role)
-        return out
 
     def drivers(self):
         return len(self.starts) + len(self.sources)
@@ -1062,15 +1041,6 @@ def _swap_added(added, swaps):
         if any(e.key in gone for e in added[other]):
             added[other] = [e for e in added[other] if e.key not in gone] + \
                 [e for s in swaps for e in s[1] if e.owner == f"~{other}"]
-
-
-def _belt_tiles(cat, ents):
-    """Every tile a belt, an underground or a splitter stands on (a merge must not feed one)."""
-    out = set()
-    for e in ents:
-        if _is_belt(cat, e):
-            out |= fkpmod.tiles_of(cat, e)
-    return out
 
 
 # -- trees ----------------------------------------------------------------------------------------
@@ -2512,37 +2482,6 @@ def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
     return out, "through " + "; ".join(words)
 
 
-def try_route(flat, lay, cat, a, b, bounds=None, margin=4, blocked=(), limit=60000, *, ctx=None):
-    """3.0 ``route --try A:B``, the question mode: how a belt would run from tile ``a`` to tile
-    ``b`` on ``lay`` as it stands, every heading tried at both ends; commits nothing.
-    -> (carriers, report text) of the shortest, or (None, reasons). ``ctx``: the route's
-    settings (``route_ctx``); none: the defaults."""
-    ctx = ctx if ctx is not None else RouteCtx()
-    js = jobs(flat, lay, cat, ctx=ctx)
-    frames = set()
-    for path, rec in lay.insts.items():
-        if rec.kind in ("Literal", "Bus") or path not in flat.insts or path not in flat.sealed:
-            continue                    # 5.0: only a sealed frame blocks (as _route_layout)
-        frames |= frame_shape_of(flat, lay, path, cat).tiles()      # 41-hull: the frame's tiles
-    box = bounds or fkpmod.extent(lay, margin) or (0, 0, margin, margin)   # 5.1: any quadrant
-    ents = list(lay.entities.values())
-    terrain = frozenset(tuple(t) for t in blocked)
-    best, whys = None, []
-    for sh in range(4):
-        for gh in range(4):
-            job = NetJob("?try", starts=[(tuple(a), sh)], goals=[(tuple(b), gh)])
-            got, how = _route_one(cat, job, ents, frames, dict(js, **{"?try": job}), box, limit,
-                                  terrain, ctx=ctx)
-            if got is None:
-                if how not in whys:
-                    whys.append(how)
-            elif best is None or len(got) < len(best[0]):
-                best = (got, how)
-    if best is None:
-        return None, "; ".join(whys[:3])
-    return best
-
-
 def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), spans=None,
               allow=frozenset(), promoted=frozenset(), soft=None, relax=True, standing=None, *,
               ctx):
@@ -2877,17 +2816,6 @@ _BELTY = frozenset({"transport-belt", "splitter"})    # what a drop or a pickup 
 _HELD = _BELTY | {"underground-belt"}     # a standing route with one of these is held, not re-laid
 
 
-def _placed(flat, job):
-    """The machines of the instances the net's job has an end in (``_judge``'s pairs), and every
-    port: a port end is always the router's to reach. 2.0.62 (the opus run's mall1/fe): without
-    the ports, a net driven by a port had no drivers here, so a consumer added to it read as
-    joined and the route was kept as laid, the new machine never fed."""
-    out = set(getattr(flat, "ports", None) or ())
-    for owner in job.owners:
-        out |= set(flat.insts[owner.rsplit(".", 1)[0]].machines)
-    return out
-
-
 def _ends_of(flat, table, job, g, routed=True, net=None):
     """(drivers, consumers): the net's endpoint keys that stand in graph ``g``; ``routed``: only
     those of the instances the router lays the net to (a Literal's are laid by hand); ``net``: one
@@ -2992,88 +2920,6 @@ def _serving_only(flat, cat, job, ents, laid):
     return out if out else laid
 
 
-def tag_dnp(flat, lay, cat):
-    """2.0.63, do not populate (Rory, 2026-10-29): mark ``dnp`` on what a build lays but never
-    pastes. That is every entity of a DNP instance, and every route carrier that serves no live
-    pair (a driver and a consumer, neither DNP), such as a branch to a DNP machine, its inserter,
-    or a net whose ends are all DNP. The trunk a live pair shares with it stays. Each build tags
-    afresh, so un-DNP'ing a piece builds it where it was laid. -> how many entities are DNP.
-    The carriers' walk is :func:`dnp_carriers`, which ``stage.cut`` shares."""
-    for e in lay.entities.values():
-        e.attrs.pop("dnp", None)
-    # 4.2.0: a Void's own chest is laid out and never built; its hand and route stay live
-    voids = 0
-    for e in lay.entities.values():
-        if e.attrs.get("role") == "void":
-            e.attrs["dnp"] = 1
-            voids += 1
-    if not getattr(flat, "dnp", None):
-        return voids
-    n = voids
-    for e in lay.entities.values():
-        if not e.owner.startswith("~") and e.owner and flat.is_dnp(e.owner):
-            e.attrs["dnp"] = 1
-            n += 1
-    dead, _trees, _g = dnp_carriers(flat, lay.entities.values(), cat, flat.is_dnp)
-    for ents in dead.values():
-        for e in ents:
-            e.attrs["dnp"] = 1
-        n += len(ents)
-    return n
-
-
-def dnp_carriers(flat, ents, cat, is_dnp, table=None, graph=None):
-    """The route carriers of ``ents`` (rows keyed ``~<net>/...``) that serve no live pair, a
-    driver and a consumer neither of which ``is_dnp`` (key -> bool) calls cut: the walk
-    ``tag_dnp`` marks by and ``stage.cut`` cuts by. A lane pair's belt is live while either of
-    its member nets has a live pair (each member's carriers on a path from a live driver to a
-    live consumer); a lane pin's stub stays while the net has one. A fluid net with a live pair
-    keeps its whole tree (its pipes are not walked one way); when some of its ends are cut it is
-    in ``trees``. Changes nothing.
-
-    -> (dead, trees, graph): ``dead`` {net: [entities]}, the nets with carriers to cut; ``trees``
-    {net: [cut end keys]}, the fluid nets kept whole with ends cut; ``graph``, the carrier graph
-    of ``ents`` when the walk built one (else the one given, or None). ``table``:
-    ``connect.endpoints(flat)``; ``graph``: that graph, when the caller has it."""
-    ents = list(ents)
-    by_net = {}
-    for e in ents:
-        if e.owner.startswith("~"):
-            by_net.setdefault(e.owner[1:], []).append(e)
-    if table is None:
-        table = connectmod.endpoints(flat)
-    g = graph
-    dead, trees = {}, {}
-    for net, mine in sorted(by_net.items()):
-        names = fkpmod.net_names(net) or [net]
-        if all(is_dnp(m) for m in names):
-            dead[net] = mine
-            continue
-        ends = {m: table.get(m, ((), ())) for m in names}
-        cut = sorted({k for d, c in ends.values() for k, _i in list(d) + list(c) if is_dnp(k)},
-                     key=fkpmod.natural_key)
-        if not cut:
-            continue                             # no DNP end: all of it is live
-        if g is None:
-            g = connectmod.graph(ents, cat, _ports(flat))
-        keys, serve = {e.key for e in mine}, set()
-        fluid = any(cat.kind(e.name) in ("pipe", "pipe-to-ground", "pump") for e in mine)
-        for m, (drivers, consumers) in ends.items():
-            live_d = [k for k, _i in drivers if k in g.nodes and not is_dnp(k)]
-            live_c = [k for k, _i in consumers if k in g.nodes and not is_dnp(k)]
-            if not live_d or not live_c:
-                continue
-            serve |= keys if fluid else _serving(g, m, live_d, live_c, keys)
-        if fluid and serve:
-            trees[net] = cut
-        # a stub stays with a live net; with none (a lane pair whose every pair is cut: v19, a
-        # pair whose drivers were all DNP still built its stub) it goes with the rest
-        gone = [e for e in mine if e.key not in serve and not (serve and _is_stub(e))]
-        if gone:
-            dead[net] = gone
-    return dead, trees, g
-
-
 def _fresh_keys(laid, owner, used, prefix=""):
     """``laid`` keyed ``~<owner>/<prefix><letter><k>`` after every key in ``used``: a committed
     route's keys, taken-up ones too, never go to another carrier (the diff would read a moved
@@ -3109,9 +2955,6 @@ class _Cells:
         for e in ents:
             self.ents.setdefault(self.of(e.x, e.y), []).append(e)
 
-    def add_port(self, key, pe):
-        for t in {tuple(pe.src), tuple(pe.dst)}:
-            self.ports.setdefault(self.of(*t), []).append(key)
 
     def __iter__(self):
         for ents in self.ents.values():
@@ -4357,37 +4200,10 @@ class _UnitTurn:
         self.w, self.h = x1 - self.x0, y1 - self.y0
         self.half = int(rot or 0) % 4 == 2
 
-    def point(self, x, y):
-        x, y = x - self.x0, y - self.y0
-        return (self.w - x, self.h - y) if self.half else (x, y)
-
-    def point_abs(self, x, y):
-        if self.half:
-            x, y = self.w - x, self.h - y
-        return x + self.x0, y + self.y0
 
     def tile(self, t):
         x, y = t[0] - self.x0, t[1] - self.y0
         return (self.w - 1 - x, self.h - 1 - y) if self.half else (x, y)
-
-    def rect(self, r):
-        a0, b0, a1, b1 = r[0] - self.x0, r[1] - self.y0, r[2] - self.x0, r[3] - self.y0
-        return (self.w - a1, self.h - b1, self.w - a0, self.h - b0) if self.half             else (a0, b0, a1, b1)
-
-    def d16(self, d):
-        return None if d is None else ((int(d) + 8) % 16 if self.half else d)
-
-    def h4(self, h):
-        return (h + 2) % 4 if self.half else h
-
-
-def unit_key(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=(), seeds=None,
-             settings=(), *, ctx):
-    """The compile key of sealed unit ``u``: ``unit_parts`` as one sha (20 hex), or None when a
-    net's name is not the unit's own."""
-    parts = unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys, seeds,
-                       settings, ctx=ctx)
-    return None if parts is None else key_of_parts(parts)
 
 
 def key_of_parts(parts):
@@ -4921,34 +4737,6 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     return res
 
 
-def route_unit(flat, lay, cat, unit, **settings) -> Routed:
-    """SPEC B9: the router called for one unit. ``unit``: a sealed module's path, or "" for
-    the nets outside every sealed module. Its nets with no carriers in ``lay`` are routed as
-    ``route_layout`` routes them in a whole build (its ribbons and seeds first, its other
-    belt nets negotiated together, then its pipes; for "" the fluid nets outside
-    every unit last); every route that stands in ``lay`` is ground, and a host where the
-    whole build would offer it; every other net with nothing laid is left
-    (``Routed.left``). ``settings``: ``route_layout``'s keywords (``asks``: the ask table).
-    A whole build is this call for each unit in turn, innermost first, each on the layout
-    the one before returned (``unit_order``)."""
-    return route_layout(flat, lay, cat, only=("unit", unit), **settings)
-
-
-def route_net(flat, lay, cat, net, **settings) -> Routed:
-    """SPEC B9: the router called for one net (a name, or names and patterns), on the
-    ground as it stands in ``lay``: no other net with nothing laid is searched with it, so it
-    negotiates with none. ``settings``: ``route_layout``'s keywords."""
-    return route_layout(flat, lay, cat, only=("net", net), **settings)
-
-
-def unit_order(flat, lay):
-    """The compile units of a factory in the order a whole build routes them: the sealed
-    modules placed in ``lay`` innermost first, then "" (the nets outside every one)."""
-    units = [p for p, rec in lay.insts.items()
-             if rec.kind not in ("Literal", "Bus") and p in flat.insts and p in flat.sealed]
-    return sorted(units, key=lambda u: (-(u.count("/") + 1), u)) + [""]
-
-
 def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, costs=None,
               net_settings=None, pipe=None, standing=None, hands_allow=None) -> RouteCtx:
     """The settings one ``route_layout`` runs with (``fkcore.routesettings.RouteCtx``), from its
@@ -5064,28 +4852,6 @@ def price_part(*, ctx):
         # 5.2.1: the kinds a carry hand may be are the build's allowed hands: a route laid
         # under other kinds is laid again
         out += (("carry kinds", kinds), ("long carry", ctx.lane_costs.get("long_carry_name")))
-    return out
-
-
-def price_lines(over):
-    """The route step's lines for ``route --cost`` (``over``: parse_costs' dict): the prices it
-    searched at, and a warning when one runs below the search's distance guess (1 a tile)."""
-    if not over:
-        return []
-    k = dict(_DEFAULT_COSTS, **over)
-    reach = int(k["max_ug"])
-    out = ["route(cost=...): belt %g a tile, turn %g, underground pair %g, splitter %g (defaults %g, "
-           "%g, %g, %g); a pair costs %g belt tiles, %s"
-           % (k["belt"], k["turn"], k["ug"], k["split"], _DEFAULT_COSTS["belt"],
-              _DEFAULT_COSTS["turn"], _DEFAULT_COSTS["ug"], _DEFAULT_COSTS["split"],
-              k["ug"] / k["belt"],
-              f"so tunnels go over open ground too (a jump spans up to {reach})" if ug_open(k)
-              else f"so tunnels go only under what stands (over open ground a pair pays when it "
-                   f"costs under {reach} belt tiles)")]
-    if k["belt"] < 1 or k["ug"] < reach:
-        out.append("COST_BELOW_GUESS route(cost=...): a belt below 1 a tile, or an underground pair "
-                   f"below {reach} (1 a tile over its longest jump), is cheaper than the search's "
-                   "distance guess: a route it finds may cost more than the cheapest")
     return out
 
 

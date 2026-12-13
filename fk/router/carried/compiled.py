@@ -49,8 +49,8 @@ import json
 import os
 import re
 
-__all__ = ["ROUTER", "router_key", "Store", "write", "store_dir", "entry_path", "module_name", "old_material",
-           "old_lines", "status_lines"]
+__all__ = ["ROUTER", "router_key", "Store", "store_dir", "module_name", "old_material",
+           "old_lines"]
 
 #: the router generation a stored unit was laid by: a change to what the router lays for the
 #: same inside raises it, and every stored unit is laid again once (3.1: one store, one version;
@@ -188,11 +188,6 @@ def store_dir(out):
     return os.path.join(out, "compiled")
 
 
-def entry_path(store, module, key):
-    """``module``'s entry under ``key`` in the store folder ``store`` (``store_dir``)."""
-    return os.path.join(store, module_name(module), f"{key}.json")
-
-
 def module_name(module):
     """A module's name as its folder: anything a file name won't take becomes ``_``."""
     return re.sub(r"[^A-Za-z0-9_.-]", "_", str(module or "")) or "_"
@@ -219,17 +214,6 @@ class Store:
         self._writes = {}            # held: entry path -> the entry
         self._points = {}            # held: module -> the key ``current`` is to name
 
-    def read(self, modules):
-        """Read every entry of ``modules`` in every folder, each module's ``current`` and the
-        old stores' line now, so the calls after this read no file for them. -> self"""
-        for module in modules:
-            for store in self.dirs:
-                for name in sorted(self._listed(store, module)):
-                    if name.endswith(".json"):
-                        self._read(os.path.join(store, module_name(module), name))
-            self._current[module] = current(self.out, module) if self.out else None
-        self._old = old_lines(self.out) if self.out else []
-        return self
 
     def current(self, module):
         """The key ``module``'s ``current`` names: the one this store pointed it at, else as
@@ -240,144 +224,6 @@ class Store:
             return self._current[module]
         return current(self.out, module) if self.out else None
 
-    def old(self):
-        """``old_lines`` of the folder (as read, when ``read`` ran)."""
-        if self._old is not None:
-            return list(self._old)
-        return old_lines(self.out) if self.out else []
-
-    def take(self):
-        """What a held store was given since the last ``take``: ({entry path: entry},
-        {module: key}). ``write`` writes it."""
-        got = (dict(self._writes), dict(self._points))
-        self._writes.clear()
-        self._points.clear()
-        return got
-
-    @property
-    def dirs(self):
-        return ([self.dir] if self.dir else []) + self.more
-
-    @property
-    def out(self):
-        """The game folder's ``out`` the store lies under, or None."""
-        return os.path.dirname(self.dir) if self.dir else None
-
-    def _listed(self, store, module):
-        got = self._names.get((store, module))
-        if got is None:
-            try:
-                got = set(os.listdir(os.path.join(store, module_name(module))))
-            except OSError:
-                got = set()
-            self._names[(store, module)] = got
-        return got
-
-    def find(self, module, key):
-        """The path of ``module``'s entry under ``key`` in the first folder that has it, or
-        None."""
-        for store in self.dirs:
-            if f"{key}.json" in self._listed(store, module):
-                return entry_path(store, module, key)
-        return None
-
-    def _read(self, path):
-        """An entry's JSON, read once; None when it can't be read."""
-        data = self._data.get(path)
-        if data is None:
-            try:
-                with open(path, encoding="utf-8") as fh:
-                    data = self._data[path] = json.load(fh)
-            except (OSError, ValueError):
-                return None
-        return data
-
-    def inputs(self, module, key):
-        """The stored ``inputs`` of ``module`` under ``key`` ({} when none), whatever ROUTER laid
-        it: what the key covered, for the reader (``route._store_differs``)."""
-        path = self.find(module, key)
-        if path is None:
-            return {}
-        data = self._read(path)
-        return (data or {}).get("inputs") or {}
-
-    def load(self, module, key):
-        """The stored ``nets`` of ``module`` under ``key`` (the unit's unturned frame terms), or
-        None: not stored, laid by another ROUTER, or holding an entity the force can't build
-        (``refused``)."""
-        path = self.find(module, key)
-        if path is None:
-            return None
-        data = self._read(path)
-        if not isinstance(data, dict) or data.get("router") != router_key():
-            return None
-        nets = data.get("nets") or {}
-        if self.locked is not None:
-            bad = sorted({e[1] for ents in nets.values() for e in ents if self.locked(e[1])})
-            if bad:
-                self.refused[(module, key)] = bad
-                return None
-        self._point(module, key)
-        return nets
-
-    def save(self, module, key, unit, nets, inputs=None):
-        """Write ``module``'s entry under ``key`` (``nets`` in the unit's frame terms). -> 1 when
-        written, 0 when the store has it, is read only or can't be written."""
-        if self.dir is None or self.find(module, key) is not None:
-            return 0
-        path = entry_path(self.dir, module, key)
-        data = {"router": router_key(), "module": module, "key": key, "unit": unit,
-                "inputs": inputs or {}, "nets": nets}
-        if self.held:
-            self._writes[path] = data
-            self._data[path] = data
-        elif not _write_entry(path, data):
-            return 0
-        self._listed(self.dir, module).add(f"{key}.json")
-        self._point(module, key)
-        return 1
-
-    def _point(self, module, key):
-        """``current``: the key the last build wrote or laid from."""
-        if self.dir is None:
-            return
-        if self.held:
-            self._points[module] = key
-            return
-        _write_point(self.dir, module, key)
-
-
-def write(dir, writes, points):
-    """Write what a held store was given (``Store.take``) into the store folder ``dir``."""
-    for path, data in writes.items():
-        _write_entry(path, data)
-    if dir:
-        for module, key in points.items():
-            _write_point(dir, module, key)
-
-
-def _write_entry(path, data):
-    """One entry, whole or not at all. -> True when written."""
-    try:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        tmp = f"{path}.{os.getpid()}.tmp"
-        with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
-            json.dump(data, fh)
-        os.replace(tmp, path)
-    except OSError:
-        return False
-    return True
-
-
-def _write_point(dir, module, key):
-    try:
-        path = os.path.join(dir, module_name(module), "current")
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(key + "\n")
-    except OSError:
-        pass
-
 
 def current(out, module):
     """The key ``module``'s ``current`` points at, or None."""
@@ -387,21 +233,6 @@ def current(out, module):
             return fh.read().strip() or None
     except OSError:
         return None
-
-
-def modules(out):
-    """{module: [keys]} of the store under ``out``."""
-    root = store_dir(out)
-    got = {}
-    try:
-        names = sorted(os.listdir(root))
-    except OSError:
-        return got
-    for name in names:
-        folder = os.path.join(root, name)
-        if os.path.isdir(folder):
-            got[name] = sorted(f[:-5] for f in os.listdir(folder) if f.endswith(".json"))
-    return got
 
 
 def old_material(out):
@@ -433,17 +264,3 @@ def old_lines(out):
             f"store is out/compiled/<module>/<key>.json (router {ROUTER})"]
 
 
-def status_lines(out):
-    """``fk status``: the store's modules, their entries and current keys."""
-    mods = modules(out)
-    if not mods:
-        return [f"compiled: no store yet ({store_dir(out)})"]
-    total = sum(len(k) for k in mods.values())
-    lines = [f"compiled: {len(mods)} module{'s' if len(mods) != 1 else ''}, "
-             f"{total} entr{'ies' if total != 1 else 'y'} (router {ROUTER}) in {store_dir(out)}"]
-    for name, keys in mods.items():
-        cur = current(out, name)
-        lines.append(f"  {name}: {len(keys)} entr{'ies' if len(keys) != 1 else 'y'}"
-                     + (f", current {cur}" if cur else ""))
-    lines += [f"  {ln.split('  ', 1)[1]}" for ln in old_lines(out)]
-    return lines

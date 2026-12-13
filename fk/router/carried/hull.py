@@ -54,9 +54,7 @@ import time
 
 from fk.geom.frame import Frame
 
-__all__ = ["frames_path", "territories_path", "bind", "resolver", "laying_out", "inside_sha",
-           "achieved", "assigned", "source", "declared", "record", "read_frames",
-           "read_territories", "FORM"]
+__all__ = ["frames_path", "bind", "declared", "record", "FORM"]
 
 _FILES = {}                   # abs path -> (mtime, size, data): frames.json / territories.json once
 FORM = 2                      # the files' form: boxes and runs are first and last cells
@@ -66,11 +64,6 @@ LINES = 12                    # the report names at most this many new or change
 def frames_path(design):
     """``out/frames.json`` beside design file ``design``."""
     return os.path.join(os.path.dirname(os.path.abspath(design)), "out", "frames.json")
-
-
-def territories_path(design):
-    """``out/territories.json`` beside design file ``design`` (part T writes it)."""
-    return os.path.join(os.path.dirname(os.path.abspath(design)), "out", "territories.json")
 
 
 def _read_json(path):
@@ -105,16 +98,6 @@ def _read_form(path, again):
     return data
 
 
-def read_frames(design):
-    """{instance path: entry} of ``out/frames.json`` beside ``design`` ({} when none)."""
-    return dict(_read_form(frames_path(design), "build again").get("hulls") or {})
-
-
-def read_territories(design):
-    """The data of ``out/territories.json`` beside ``design`` ({} when none)."""
-    return _read_form(territories_path(design), "run fk layout again")
-
-
 def _design_of(flat):
     """The design file ``flat`` was read from, or None: no path, or a path that is no file (text
     parsed under a made-up name such as ``t.fk``). 5.0: such a Flat has no ``out`` folder: it
@@ -130,43 +113,6 @@ def _design_of(flat):
 
 
 # -- the fingerprint ------------------------------------------------------------------------------
-def inside_sha(flat, path):
-    """A short sha of module instance ``path``'s inside as the design states it: its module and
-    parameters, its declared frame, its ports, every instance under it (relative path, kind,
-    parameters, ``@`` hint, count, Literal signature) and every net written in it (ends, items,
-    width, lane, flags). The hull is stamped with it; a hull whose stamp differs from the design
-    now is not read."""
-    inst = flat.insts[path]
-    pre = path + "/"
-    insts = []
-    for p in sorted(flat.insts):
-        if not p.startswith(pre):
-            continue                    # the instance's own place is not its inside: a twin
-        q = flat.insts[p]               # moved keeps its hull
-        hints = q.hints or {}
-        at = hints.get("at")
-        lit = q.literal[2] if getattr(q, "literal", None) else None
-        insts.append((p[len(path):], q.kind, q.module, sorted((k, repr(v)) for k, v in
-                                                                (q.params or {}).items()),
-                      None if at is None else tuple(at), repr(hints.get("patch")),
-                      repr(getattr(q, "auto", None)), repr(lit)))
-    ports = []
-    for key in sorted(flat.ports):
-        port = flat.ports[key]
-        if port.scope != path and not port.scope.startswith(pre):
-            continue
-        ports.append((key[len(path):], port.dir, list(port.items), list(port.right or ()),
-                      port.side, port.pos, port.lane))
-    nets = []
-    for name in sorted(flat.nets):
-        if not name.startswith(pre):
-            continue
-        n = flat.nets[name]
-        nets.append((name[len(path):], list(n.items), sorted(n.drivers), sorted(n.consumers),
-                     n.width, n.lane, n.any, n.group, n.chain, repr(n.when)))
-    own = sorted((k, repr(v)) for k, v in (inst.params or {}).items())
-    text = repr((inst.module, inst.kind, own, inst.box, inst.shape, insts, ports, nets))
-    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
 
 
 def declared(inst):
@@ -199,127 +145,9 @@ class Resolver:
         self.built = None
 
     # -- the files
-    def frames(self):
-        if self._frames is None:
-            self._frames = {} if self.design is None else read_frames(self.design)
-        return self._frames
 
-    def cells(self):
-        if self._territory is None:
-            self._territory = {} if self.design is None else \
-                dict(read_territories(self.design).get("cells") or {})
-        return self._territory
-
-    def sha(self, path):
-        got = self._sha.get(path)
-        if got is None:
-            got = self._sha[path] = inside_sha(self.flat, path)
-        return got
-
-    def _ref(self, path):
-        """(x0, y0, x1, y1): the declared box of a module instance, or None."""
-        inst = self.flat.insts.get(path)
-        if inst is None or inst.module is None or inst.box is None:
-            return None
-        return tuple(int(v) for v in inst.box)
 
     # -- the sources
-    def achieved(self, path):
-        """The achieved hull of module instance ``path`` in its own frame, or None (none recorded,
-        or recorded for another inside)."""
-        if self.built is not None:
-            return self.built.get(path)
-        if path in self._hull:
-            return self._hull[path]
-        got = None
-        entry = self.frames().get(path)
-        if isinstance(entry, dict) and entry.get("runs") and self._ref(path) is not None \
-                and entry.get("inside") == self.sha(path):
-            got = Frame.from_runs(tuple(r) for r in entry["runs"])
-            if not got:
-                got = None
-        self._hull[path] = got
-        return got
-
-    def assigned(self, path):
-        """The territory assigned to module instance ``path`` (part T's cell), in its own frame,
-        or None: no cell, a module without a declared frame, or an instance moved since."""
-        if path in self._cell:
-            return self._cell[path]
-        got = None
-        cell = self.cells().get(path)
-        ref = self._ref(path)
-        if isinstance(cell, dict) and cell.get("runs") and cell.get("at") and ref is not None:
-            inst = self.flat.insts[path]
-            at = (inst.hints or {}).get("at")
-            cx, cy, rot = (int(v) for v in cell["at"][:3])
-            if at is not None and (int(at[0]), int(at[1]), int(at[2]) % 4) == (cx, cy, rot % 4):
-                # the cell's ``at`` is the placement the layout tool gave the instance
-                from fk.geom.transform import Transform
-                got = Frame.from_runs(tuple(r) for r in cell["runs"]).unplaced(
-                    Transform(cx, cy, rot % 4))
-                if not got:
-                    got = None
-        self._cell[path] = got
-        return got
-
-    def claim(self, path):
-        """The frame module instance ``path`` claims before any hull: its declaration when it has
-        one, else its assigned territory. Since 43-territory a territory's cell is the claim plus
-        room (``TParams.room``), the ground the module's belts may cross, and two neighbours'
-        cells touch: a declared module's frame is still its declaration (with the hull plus
-        territory merged as one, the territory.fk pair read each cell as a frame and the belt
-        between the two had no ground: `2 unrouted`)."""
-        inst = self.flat.insts.get(path)
-        if inst is not None and declared(inst) is not None:
-            return declared(inst)
-        return self.assigned(path)
-
-    def source(self, path, hull=True):
-        """Which source ``path``'s frame comes from: "hull", "territory", "declared" or None."""
-        if hull and path != self.laying and self.achieved(path) is not None:
-            return "hull"
-        inst = self.flat.insts.get(path)
-        if inst is not None and declared(inst) is not None:
-            return "declared"
-        return "territory" if self.assigned(path) is not None else None
-
-    def frame_for(self, path, hull=True):
-        """The resolved frame of module instance ``path`` in its own coordinates (hull, territory,
-        declaration), or None when nothing declares one."""
-        if hull and path != self.laying:
-            f = self.achieved(path)
-            if f is not None:
-                return f
-        return self.claim(path)
-
-    def frame_of(self, obj):
-        """``expand.own_frame``'s question for a bound object: a module Inst (its path; the hull
-        unless it is the scope being laid out) or a PortInst (its scope; no hull). None hands the
-        question back to the declaration."""
-        path = getattr(obj, "scope", None) if getattr(obj, "side", None) is not None \
-            else getattr(obj, "path", None)
-        if path is None or path not in self.flat.insts:
-            return None
-        hull = getattr(obj, "side", None) is None
-        if hull and path != self.laying:
-            f = self.achieved(path)
-            if f is not None:
-                return f
-        inst = self.flat.insts.get(path)
-        if inst is not None and declared(inst) is not None:
-            return None                      # the declaration: the caller's own answer
-        return self.assigned(path)
-
-
-def resolver(flat):
-    """The Flat's Resolver (made and bound on first use), or None for an object with no Flat."""
-    if flat is None:
-        return None
-    res = flat.__dict__.get("_hull")
-    if res is None:
-        res = bind(flat)
-    return res
 
 
 def bind(flat):
@@ -336,33 +164,6 @@ def bind(flat):
         if port.__dict__.get("_hull") is not res:
             port.__dict__["_hull"] = res
     return res
-
-
-def laying_out(flat, module):
-    """``fk layout FILE MODULE`` (module mode) lays MODULE's first instance out inside its declared
-    or assigned frame: that scope skips its hull while this Flat is read. ``module`` None clears
-    it. -> the scope path, or None."""
-    res = bind(flat)
-    scope = None
-    if module:
-        scope = next((p for p, i in flat.insts.items() if i.module == module), None)
-    res.laying = scope
-    return scope
-
-
-def achieved(flat, path):
-    """Module instance ``path``'s achieved hull in its own frame, or None."""
-    return resolver(flat).achieved(path)
-
-
-def assigned(flat, path):
-    """Module instance ``path``'s assigned territory in its own frame, or None."""
-    return resolver(flat).assigned(path)
-
-
-def source(flat, path, hull=True):
-    """"hull", "territory", "declared" or None for module instance ``path``."""
-    return resolver(flat).source(path, hull)
 
 
 def laid_hull(flat, lay, cat, u, ents, sealed):
