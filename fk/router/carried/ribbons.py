@@ -515,8 +515,7 @@ def _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, 
             attrs = {"net": rib.nets[b]}
             if ug:
                 attrs["ug"] = ug
-            carriers[b].append(fkpmod.Entity(f"~{rib.nets[b]}/r", name, t[0] + 0.5, t[1] + 0.5,
-                                             h * 4, attrs))
+            carriers[b].append(fkpmod.Entity(f"~{rib.nets[b]}/r", name, tuple(t), h * 4, attrs))
     now = list(ents) + [e for b in range(n) for e in carriers[b]]
     loose = {b: {} for b in range(n)}
     why = None
@@ -665,8 +664,7 @@ def _keyed(net, ents):
                                        ("splitter", "s")) if e.name.endswith(k)), "i")
         k = count.get(letter, 0)
         count[letter] = k + 1
-        out.append(fkpmod.Entity(f"~{net}/{letter}{k}", e.name, _clean(e.x), _clean(e.y),
-                                 int(e.dir), dict(e.attrs)))
+        out.append(fkpmod.Entity(f"~{net}/{letter}{k}", e.name, e.cell, int(e.dir), dict(e.attrs)))
     return out
 
 

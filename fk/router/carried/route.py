@@ -756,7 +756,7 @@ def _ent_ground(cat, e):
     what its belt points into (``_belt_fronts``), what its hand picks from or drops onto
     (``_hand_tiles``; a drill's drop has no net). Remembered on the catalog per entity value."""
     memo = cat.__dict__.setdefault("_route_ground_memo", {})
-    key = (e.name, e.x, e.y, e.dir, e.attrs.get("ug"))
+    key = (e.name, e.cell, e.dir, e.attrs.get("ug"))
     got = memo.get(key)
     if got is None:
         got = memo[key] = (tuple(fkpmod.tiles_of(cat, e)), tuple(_belt_fronts(cat, [e])),
@@ -997,8 +997,8 @@ def _promote(cat, ents, got, promote):
         taken |= tiles
         pre = re.fullmatch(r"([lr]?)([a-z])(\d+)", a.key.rsplit("/", 1)[1])
         prefix = pre[1] if pre else ""
-        new = [fkpmod.Entity(f"{a.owner}/{prefix}u", ug, a.x, a.y, a.dir, dict(a.attrs, ug="in")),
-               fkpmod.Entity(f"{a.owner}/{prefix}u", ug, b.x, b.y, b.dir, dict(b.attrs, ug="out"))]
+        new = [fkpmod.Entity(f"{a.owner}/{prefix}u", ug, a.cell, a.dir, dict(a.attrs, ug="in")),
+               fkpmod.Entity(f"{a.owner}/{prefix}u", ug, b.cell, b.dir, dict(b.attrs, ug="out"))]
         new = _fresh_keys(new, a.owner[1:], {k for k in keys if k.startswith(a.owner + "/")},
                           prefix)
         keys |= {e.key for e in new}
@@ -1022,7 +1022,7 @@ def _route_promoted(cat, job, ents, frames, js, box, limit, terrain, avoid, allo
     for t, (axis, run, _ug) in promote.items():
         spans[axis] |= {fkpmod.centre_tile(cat, x) for x in run}
     free = set(promote)
-    shown = [fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, e.attrs) for e in ents
+    shown = [fkpmod.Entity(e.key, e.name, e.cell, e.dir, e.attrs) for e in ents
              if not (fkpmod.tiles_of(cat, e) & free and _is_belt(cat, e))]
     got, how = _route_one(cat, job, shown, frames, js, box, limit, terrain, avoid, spans, allow,
                           promoted=free, ctx=ctx)
@@ -1884,7 +1884,7 @@ def _settle_leaves(cat, laid, ents, also=frozenset(), allow=frozenset()):
                  if not bad(d) and (tx + _DX[d], ty + _DY[d]) not in mine]
         if (behind not in mine and not lone) or not turns:
             return None
-        out.append(fkpmod.Entity(e.key, e.name, e.x, e.y, turns[0] * 4, dict(e.attrs)))
+        out.append(fkpmod.turned(cat, e, turns[0] * 4))
     return out
 
 
@@ -2056,7 +2056,7 @@ def _ground_key(cat, job, ents, box, terrain, avoid, extra, whole=False, *, ctx)
         x, y = fkpmod.centre_tile(cat, e)
         if x0 - 6 <= x < x1 + 6 and y0 - 6 <= y < y1 + 6 \
                 and any(inside(t) for t in fkpmod.tiles_of(cat, e)):
-            items.append((e.name, e.x, e.y, e.dir, str(e.attrs.get("net", "")), e.owner))
+            items.append((e.name, e.cell, e.dir, str(e.attrs.get("net", "")), e.owner))
     prices = price_part(ctx=ctx)                # route --cost: () at the default prices
     text = repr((MEMO_VERSION, _code_key(), (x0, y0, x1, y1), job.signature(),
                  sorted(job.ends()),
@@ -2301,13 +2301,13 @@ def _seed_pair(cat, job, ents, frames, js, box, limit, terrain, avoid, pinned, *
         p = at.get(where) if where is not None else None
         if p is not None and p.dir == e.dir and p.attrs.get("ug") == e.attrs.get("ug"):
             del at[where]
-            out.append(fkpmod.Entity(p.key, p.name, p.x, p.y, p.dir,
+            out.append(fkpmod.Entity(p.key, p.name, p.cell, p.dir,
                                      dict(p.attrs, net=e.attrs.get("net", p.attrs.get("net")))))
             continue
         if e.key in used:
             while f"~{job.net}/s{n}" in used:
                 n += 1
-            e = fkpmod.Entity(f"~{job.net}/s{n}", e.name, e.x, e.y, e.dir, dict(e.attrs))
+            e = fkpmod.Entity(f"~{job.net}/s{n}", e.name, e.cell, e.dir, dict(e.attrs))
         used.add(e.key)
         out.append(e)
     if at:
@@ -2351,7 +2351,7 @@ def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
                 on = own
             else:
                 on = job.net if lanes else fkpmod.hand_net(job.net)
-            pinned.append(fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs, net=on)))
+            pinned.append(fkpmod.Entity(e.key, e.name, e.cell, e.dir, dict(e.attrs, net=on)))
         pair = bool(job.parts) and lanejob_kind(job) == "pair"
         # a pair grown a net at a time stands on a trunk both nets ride; a seed of one net's
         # own belt with no trunk in it is laid with the pair searched whole, each net's tree
@@ -2389,11 +2389,11 @@ def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
     for e in seed:
         if e not in hands and (not _is_belt(cat, e) or _heading(e) is None):
             return None, f"seed {e.key} ({e.name}) is no belt, underground, splitter or inserter"
-    belts = [fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs, net=job.net))
+    belts = [fkpmod.Entity(e.key, e.name, e.cell, e.dir, dict(e.attrs, net=job.net))
              for e in seed if e not in hands]
     if not belts:
         return None, "a seed of inserters alone has no belt for them to stand on"
-    hands = [fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs, net=job.net))
+    hands = [fkpmod.Entity(e.key, e.name, e.cell, e.dir, dict(e.attrs, net=job.net))
              for e in hands]
     seed = belts + hands
     on = {t for e in belts for t in fkpmod.tiles_of(cat, e)}
@@ -2480,7 +2480,7 @@ def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
             if key not in used:
                 break
         used.add(key)
-        out.append(fkpmod.Entity(key, e.name, e.x, e.y, e.dir, dict(e.attrs)))
+        out.append(fkpmod.Entity(key, e.name, e.cell, e.dir, dict(e.attrs)))
     return out, "through " + "; ".join(words)
 
 
@@ -2938,7 +2938,7 @@ def _fresh_keys(laid, owner, used, prefix=""):
         pre, letter = (prefix or m[1], m[2]) if m else (prefix, tail[0])
         top[pre, letter] = top.get((pre, letter), -1) + 1
         out.append(fkpmod.Entity(f"~{owner}/{pre}{letter}{top[pre, letter]}", e.name,
-                                 e.x, e.y, e.dir, dict(e.attrs)))
+                                 e.cell, e.dir, dict(e.attrs)))
     return out
 
 
@@ -3264,8 +3264,8 @@ def _seed_keys(route, seed):
     direction and underground end): the designer's, kept whatever they serve."""
     if not seed:
         return set()
-    want = {(e.name, e.x, e.y, e.dir, e.attrs.get("ug")) for e in seed}
-    return {e.key for e in route if (e.name, e.x, e.y, e.dir, e.attrs.get("ug")) in want}
+    want = {(e.name, e.cell, e.dir, e.attrs.get("ug")) for e in seed}
+    return {e.key for e in route if (e.name, e.cell, e.dir, e.attrs.get("ug")) in want}
 
 
 def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=(), avoid=(),
@@ -3470,9 +3470,9 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
                 and cat.kind(e.name) != "inserter" else e.attrs
             if cat.kind(e.name) == "inserter" or e.dir == d:
                 out.append(e if attrs is e.attrs else
-                           fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(attrs)))
+                           fkpmod.Entity(e.key, e.name, e.cell, e.dir, dict(attrs)))
             else:
-                out.append(fkpmod.Entity(e.key, e.name, e.x, e.y, d, dict(attrs)))
+                out.append(fkpmod.turned(cat, e, d, dict(attrs)))
                 turned += 1
         if fresh and isinstance(fresh[0], dict):
             laid = _carriers(cat, job, fresh, net)
@@ -3856,7 +3856,7 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
                 patch[net] = [e for e in patch[net] if id(e) not in gone]
     for net in sorted(patch):
         for e in patch[net]:
-            new.add(fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs)))
+            new.add(fkpmod.Entity(e.key, e.name, e.cell, e.dir, dict(e.attrs)))
     g = connectmod.graph(new, cat, _ports(flat))
     rep = connectmod.connect(g, cat, table)
     first_leak = {}                  # 54-presearch: carrier key -> its first leak (report order)
@@ -4469,8 +4469,8 @@ def _moved_entity(e, net, new_net, dx, dy, src, dst):
         attrs["net"] = _renamed(attrs["net"], src, dst)
         if attrs["net"] is None:
             return None
-    return fkpmod.Entity(f"~{new_net}{e.key[len(head):]}", e.name, e.x + dx, e.y + dy, e.dir,
-                         attrs)
+    return fkpmod.Entity(f"~{new_net}{e.key[len(head):]}", e.name, (e.cell[0] + dx, e.cell[1] + dy),
+                         e.dir, attrs)
 
 
 def _moved_routes(added, nets, src, src_frame, dst, dst_frame):
@@ -4575,7 +4575,7 @@ def _unit_abs(cat, nets, u, frame, rot=0):
             if own:
                 attrs["net"] = _prefixed(own, u)
             ax, ay = tf.point_abs(x, y)
-            got.append(fkpmod.Entity(f"~{net}{tag}", name, ax, ay, tf.d16(d), attrs))
+            got.append(fkpmod.from_centre(cat, f"~{net}{tag}", name, ax, ay, tf.d16(d), attrs))
         out[net] = got
     return out
 
@@ -5352,7 +5352,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         by_key = {e.key: e for e in ents}
         for key, was in ride.need.items():
             e = by_key.get(key)
-            if e is None or (e.name, e.x, e.y, e.dir) != was:
+            if e is None or (e.name, e.cell, e.dir) != was:
                 return False
         return True
 
@@ -5455,7 +5455,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                                   ride.lent if ride else (), rode,
                                   key_at=ride.keys if ride else None)
             by_key = {e.key: e for e in on}
-            ride.need = {k: (e.name, e.x, e.y, e.dir) for k in ride.carriers()
+            ride.need = {k: (e.name, e.cell, e.dir) for k in ride.carriers()
                          if (e := by_key.get(k)) is not None}
         return got, why, ride or None
 

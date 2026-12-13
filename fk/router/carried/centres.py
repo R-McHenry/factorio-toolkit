@@ -36,11 +36,10 @@ ROUTER_SIDE = ("route", "lanesearch", "steiner", "unitroute", "fluid_route", "ri
 
 @dataclass
 class Entity:
-    """An entity by its game centre."""
+    """An entity by its origin cell (G11) and its direction."""
     key: str
     name: str
-    x: float
-    y: float
+    cell: tuple
     dir: int | None = None
     attrs: dict = field(default_factory=dict)
 
@@ -171,34 +170,55 @@ class Layout(_fkp.Layout):
 
 
 def tiles_of(cat, e: Entity):
-    return cat.tiles(e.name, float(e.x), float(e.y), e.dir if e.dir is not None else 0)
+    return cat.cells(e.name, e.cell, e.dir if e.dir is not None else 0)
 
 
 # -- cells beside centres (the router rework: readers move to these, then the storage flips) -------
 
 def at(cat, key, name, cell, d=None, attrs=None) -> Entity:
-    """A row made from its origin ``cell`` (the centre worked out from it, as the old rows held
-    one: a whole number as an int)."""
-    x, y = cat.centre_of(name, cell, d)
-    return Entity(key, name, _plain(x), _plain(y), d, {} if attrs is None else attrs)
+    """A row at its origin ``cell``."""
+    return Entity(key, name, (int(cell[0]), int(cell[1])), d, {} if attrs is None else attrs)
 
 
 def cell_of(cat, e) -> tuple:
     """A row's origin cell (G11)."""
-    return cat.origin_of(e.name, e.x, e.y, e.dir)
+    return e.cell
+
+
+_CENTRE = {}
 
 
 def centre_key(cat, e) -> tuple:
-    """The (x, y) the router's rows held before cells: its game centre. Kept only where the old
-    code sorted, keyed or measured by it, so every old order stays (U4)."""
-    return (e.x, e.y)
+    """The (x, y) the router's rows held before cells: its game centre (G7), worked out from its
+    cell, size and direction. Kept only where the old code sorted, keyed or measured by it, so
+    every old order stays (U4)."""
+    k = (e.name, e.cell, e.dir)
+    got = _CENTRE.get(k)
+    if got is None:
+        x, y = cat.centre_of(e.name, e.cell, e.dir)
+        got = _CENTRE[k] = (_plain(x), _plain(y))
+    return got
 
 
 def centre_tile(cat, e) -> tuple:
     """The cell under a row's centre (``floor`` of :func:`centre_key`): its origin for an odd
     size, the cell east or south of the middle line for an even one, whichever way it faces."""
     import math
-    return (math.floor(e.x), math.floor(e.y))
+    x, y = centre_key(cat, e)
+    return (math.floor(x), math.floor(y))
+
+
+def turned(cat, e, d, attrs=None) -> Entity:
+    """``e`` facing ``d`` about its centre, as the router turned a row before cells (a row's
+    centre stayed where it was): the same cell for a one-cell or an odd-sized entity."""
+    x, y = centre_key(cat, e)
+    return Entity(e.key, e.name, cat.origin_of(e.name, x, y, d), d,
+                  dict(e.attrs) if attrs is None else attrs)
+
+
+def from_centre(cat, key, name, x, y, d=None, attrs=None) -> Entity:
+    """A row from a game centre (the compile store's form, which holds centres)."""
+    return Entity(key, name, cat.origin_of(name, x, y, d), d, {} if attrs is None else attrs)
 
 
 def extent(lay, margin=0):
@@ -215,16 +235,14 @@ def extent(lay, margin=0):
 # -- the way across --------------------------------------------------------------------------------
 
 def entity_in(cat, e, node) -> Entity:
-    """A cell entity, read as ``node``'s -> the centre row."""
-    cell, d = e.piece.xy(node), e.piece.dir(node)
-    x, y = cat.centre_of(e.name, cell, d)
-    return Entity(e.key, e.name, _plain(x), _plain(y), d, dict(e.attrs))
+    """A cell entity, read as ``node``'s -> the router's row."""
+    x, y = e.piece.xy(node)
+    return Entity(e.key, e.name, (x, y), e.piece.dir(node), dict(e.attrs))
 
 
 def entity_out(cat, e: Entity, node):
-    """A centre row -> the cell entity in ``node``."""
-    x, y = cat.origin_of(e.name, e.x, e.y, e.dir)
-    return _fkp.Entity(e.key, e.name, node.piece(x, y, e.dir), dict(e.attrs))
+    """A router's row -> the cell entity in ``node``."""
+    return _fkp.Entity(e.key, e.name, node.piece(e.cell[0], e.cell[1], e.dir), dict(e.attrs))
 
 
 def _plain(v):

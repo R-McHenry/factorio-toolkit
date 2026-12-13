@@ -250,7 +250,7 @@ def with_rider(e, net, lanes=None):
     else:
         names = fkpmod.net_names(e.attrs.get("net"))
         tag = fkpmod.hand_net("+".join(names + [n for n in [net] if n not in names]))
-    return fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs, net=tag))
+    return fkpmod.Entity(e.key, e.name, e.cell, e.dir, dict(e.attrs, net=tag))
 
 
 def hands_of(cat, sources, taps, laid_by, items=None):
@@ -645,7 +645,7 @@ class Found:
 
     def __init__(self, got, how="", ride=None, lacks=0):
         self.got, self.how, self.ride, self.lacks = got, how, ride, lacks
-        self.shape = tuple(sorted((e.name, e.x, e.y, e.dir or 0) for e in got))
+        self.shape = tuple(sorted((e.name, e.cell, e.dir or 0) for e in got))
         self._holds = None
 
     def holds(self, cat):
@@ -740,7 +740,7 @@ class UnitState:
             return all(h in self.routes for h in ride.hosts)
         for key, was in ride.need.items():
             e = self._carrier(key)
-            if e is None or (e.name, e.x, e.y, e.dir) != was:
+            if e is None or (e.name, e.cell, e.dir) != was:
                 return False
         return True
 

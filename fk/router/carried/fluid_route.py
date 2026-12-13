@@ -730,13 +730,13 @@ def _grow(w, net, groups, root, mode, reach, limit):
 def _entities(net, placed, pipe=(PIPE, PTG)):
     out, count = [], {"p": 0, "g": 0}
     for tile, kind, d in placed:
-        x, y = tile[0] + 0.5, tile[1] + 0.5
+        cell = (tile[0], tile[1])
         if kind == PIPE:
-            out.append(fkpmod.Entity(f"~{net}/p{count['p']}", pipe[0], x, y, None, {"net": net}))
+            out.append(fkpmod.Entity(f"~{net}/p{count['p']}", pipe[0], cell, None, {"net": net}))
             count["p"] += 1
         else:
             facing = (d + 8) % 16 if kind == "ug_in" else d       # the open side
-            out.append(fkpmod.Entity(f"~{net}/g{count['g']}", pipe[1], x, y, facing, {"net": net}))
+            out.append(fkpmod.Entity(f"~{net}/g{count['g']}", pipe[1], cell, facing, {"net": net}))
             count["g"] += 1
     return out
 
