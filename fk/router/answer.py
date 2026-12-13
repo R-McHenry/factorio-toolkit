@@ -218,7 +218,14 @@ def _part_renamed(e, parts):
 
 
 def _renamed(e, names):
-    """A carried entity with the lane nets in its key and attributes called by the layout's names."""
+    """A carried entity with the lane nets in its key and attributes called by the layout's names.
+
+    The pair-key rule (N2, F1): the search lays a lane pair as two nets of its own,
+    ``<group>:L`` and ``<group>:R`` (``lanes._pair_names``), and numbers each one's pieces on
+    its own (``~<group>:L/b0``, ``~<group>:R/b0``). In the layout both are the group's, so two
+    pieces can come back under one key: ``read``'s ``put`` keys the later one again by its
+    lane's tag (``~<group>/b0r``). The search cannot be handed the layout's names instead: the
+    keys of a clash, and so the bytes of the layout, depend on its own lane names."""
     if not names:
         return e
     import re
