@@ -59,8 +59,7 @@ chest); a consumer at a module's edge port is not an end.
 **Leaks are judged by net,** not by item.
 
 **One inserter taking from two nets is physics.** It cannot know which net it pulls from and
-takes the nearer lane first. The judge warns (**open**, card 0012: at every such hand, or only
-where both lanes carry the same item).
+takes the nearer lane first. No warning of its own: the leak finding covers it.
 
 **A drop behind traffic.** Measured: a turn under the drop changes nothing; traffic alone can
 hold a hand below the lane's room. A hand is sure of its rate only on a lane empty upstream of
@@ -124,7 +123,7 @@ down, and built to expand and upgrade in place.
 1. **Finish the router rework** (in progress): the moves out of the crossing, then the old
    forms and the crossing deleted, then the search package renamed.
 2. **Pair ports and joining lane by lane,** with the spec wording: language and design, then
-   the judge (per-item machinery goes, leaks by net, the shared-hand warning), then the
+   the judge (per-item machinery goes, leaks by net), then the
    router's groups on the new form. The corpus, library and story sources are rewritten to it.
 3. **The merge module and the bus test design:** a 4-belt bus with 8 one-lane inputs, a
    zero-area merge, a 4x4 balancer and taps along it, built twice (by hand and routed), both
