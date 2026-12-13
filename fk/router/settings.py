@@ -4,10 +4,10 @@ from __future__ import annotations
 
 
 def settings_of(options, net: str, scope: str):
-    """An ``Options`` value as the carried router's settings for one net (P2, H3): the choices
+    """An ``Options`` value as the search's settings for one net (P2, H3): the choices
     of ``routesettings.NetSettings``. Inserter kinds the effort does not name are off; sharing
     follows ``Options.share``."""
-    from .carried import handopts, routesettings
+    from .search import handopts, routesettings
     eff = options.effort.of(net, scope)
     far = handopts.Choice("last")
     types = {}
@@ -25,7 +25,7 @@ def settings_of(options, net: str, scope: str):
 
 def _hands_allow(options, scope_nets):
     """The short hand kinds the effort allows, or None for every kind (P2)."""
-    from .carried import handopts
+    from .search import handopts
     out = None
     for net, scope in scope_nets:
         eff = options.effort.of(net, scope)

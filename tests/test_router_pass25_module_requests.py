@@ -1,14 +1,14 @@
 """The carried router's module requests come from the one writer (M38; router pass 25, item 5).
 
-``fk.router.carried.expand`` kept its own table of module inventories by machine kind and wrote
+``fk.router.search.expand`` kept its own table of module inventories by machine kind and wrote
 its own ``items`` field. It now hands ``modules`` to ``Catalog.module_requests``, which reads the
 inventory from the game's facts (``fk/facts/data/module_inventories.json``). No game.
 """
 import unittest
 
 from fk.facts.catalog import Catalog
-from fk.router.carried import expand
-from fk.router.carried.fragments import FragmentError
+from fk.router.search import expand
+from fk.router.search.fragments import FragmentError
 
 CAT = Catalog.load()
 

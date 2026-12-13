@@ -196,7 +196,7 @@ class Boundary(unittest.TestCase):
         offsets, drop vectors, rail tiles), and reading them into cells is reading from a game.
         """
         allowed = ("fk.geom", "fk.game", "fk.layout.blueprint", "fk.oracle", "fk.picture",
-                   "fk.router.carried", "fk.terrain.read")      # terrain.read reads a game's map
+                   "fk.router.search", "fk.terrain.read")      # terrain.read reads a game's map
         reads_game_facts = ("fk.facts",)
         direct = re.compile(r"cells\.(centre_of|origin_of|cell_of|centre2)\(")
         via = re.compile(r"geom import [^\n]*\bboundary\b|geom\.boundary")

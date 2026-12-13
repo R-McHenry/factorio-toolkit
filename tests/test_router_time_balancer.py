@@ -1,7 +1,7 @@
 """Routing time: what a wide net's balancer placement costs, counted in full belt routes (N3).
 
 A wide net under the default reach is laid as gathered belts, a balancer and dealt belts
-(``fk.router.carried.widebal``). Every place tried costs up to three orders of all its belts, each
+(``fk.router.search.widebal``). Every place tried costs up to three orders of all its belts, each
 a full route (``route._route_one``). The search leaves a balancer whose first ``_GIVE_UP`` places
 lay nothing, and spends at most ``_ROUTES`` belt routes in all. These tests hold the count, not
 the wall time.
@@ -9,7 +9,7 @@ the wall time.
 import unittest
 
 from fk.router import timing
-from fk.router.carried import widebal
+from fk.router.search import widebal
 from fk.router.result import FAILED
 from tests._judgekit import asks, design, route, standing
 from tests.test_router_wide_balancer import FAST, YELLOW, source

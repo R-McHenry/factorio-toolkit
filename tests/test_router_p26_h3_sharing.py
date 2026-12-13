@@ -116,7 +116,7 @@ class SharingOff(unittest.TestCase):
     def offered(self, options):
         """[(net searched, the nets offered as hosts)] of every host view the router builds
         (``unitroute.HostView``): where the router looks for a belt to ride."""
-        from fk.router.carried import unitroute
+        from fk.router.search import unitroute
         seen, was = [], unitroute.HostView._build
 
         def spy(view, net):

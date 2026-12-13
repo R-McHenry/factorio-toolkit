@@ -1,11 +1,11 @@
-"""native_build: build the Rust kernel and put it inside the carried router as its own ``fkroute``.
+"""native_build: build the Rust kernel and put it inside the router's search as its own ``fkroute``.
 
     python tools/native_build.py [--debug] [--check]
 
 ``cargo build --release`` in native/fkroute, then the library copied to
-``fk/router/carried/fkroute.pyd`` (Windows; ``fkroute.so`` elsewhere). The carried router imports
+``fk/router/search/fkroute.pyd`` (Windows; ``fkroute.so`` elsewhere). The search imports
 it as a sibling module (``from . import fkroute``) and runs in pure Python when it is absent. The
-file is gitignored. ``--check`` only reports which kernel the carried router finds, and its
+file is gitignored. ``--check`` only reports which kernel the search finds, and its
 version. Stdlib only.
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TREE = os.path.dirname(HERE)
 CRATE = os.path.join(TREE, "native", "fkroute")
-DEST = os.path.join(TREE, "fk", "router", "carried")
+DEST = os.path.join(TREE, "fk", "router", "search")
 
 
 def _target():
@@ -31,7 +31,7 @@ def _target():
 
 
 def check():
-    code = ("from fk.router.carried import fkroute; print(fkroute.__file__); "
+    code = ("from fk.router.search import fkroute; print(fkroute.__file__); "
             "print(getattr(fkroute, '__version__', '?'))")
     out = subprocess.run([sys.executable, "-c", code], cwd=TREE, capture_output=True, text=True)
     if out.returncode:

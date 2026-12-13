@@ -456,7 +456,7 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
          chosen):
     """One connection as an end of the carried net: (machine key, items), or None with a
     problem named."""
-    from .carried import rows as rowsmod
+    from .search import rows as rowsmod
     port = design.ports.get(c.port)
     if port is None:
         problems.append(f"{c.port}: no such port")
@@ -649,8 +649,8 @@ def _pipe_end(flat, lay, layout, pipe, h, g):
 
 
 def _own_seed(e, net):
-    """A seed of net ``net`` as the carried router reads it (S3, S4, H4): a shared belt names its
-    lanes ``rider|host``, which the carried router takes for a lane pair's own belt, not the
+    """A seed of net ``net`` as the search reads it (S3, S4, H4): a shared belt names its
+    lanes ``rider|host``, which the search takes for a lane pair's own belt, not the
     net's, and lays the net again beside its seeds. Handed over named by the net alone, the
     route grows from them; the player's piece comes back as it stood (``answer.read``)."""
     # TEST: H4 S3 tests/test_router_pass18_h4_seeds.py
@@ -691,7 +691,7 @@ def _flat(items):
 
 def _need_inst(flat, lay, layout, owner, at=None):
     """The carried instance records of an owner of an end: a flat ``Inst`` and a layout one."""
-    from .carried import fkp
+    from .search import fkp
     if owner in flat.insts:
         return
     rec = layout.insts.get(owner)
@@ -709,7 +709,7 @@ def _need_inst(flat, lay, layout, owner, at=None):
 def _ask_table(flat, rows, groups):
     """The project's figures as the carried sizing table (A3): a row for each end and item, a
     total for each net. A connection owed joining only has no figure."""
-    from .carried import steps
+    from .search import steps
     out, nets = [], {}
     for name, role, key, item, rate, c in rows:
         out.append(steps.AskRow(

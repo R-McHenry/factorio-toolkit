@@ -22,7 +22,7 @@ def spec_ids():
 def files():
     for base in ("fk", "tools"):
         for d, dirs, names in os.walk(os.path.join(ROOT, base)):
-            dirs[:] = [x for x in dirs if x not in ("__pycache__", "carried", "data", "target")]
+            dirs[:] = [x for x in dirs if x not in ("__pycache__", "search", "data", "target")]
             for n in names:
                 if n.endswith((".py", ".fk", ".lua")) and n != "promises.py":
                     yield os.path.join(d, n)

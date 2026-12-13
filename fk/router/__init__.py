@@ -26,7 +26,7 @@
 - ``tiers``     the tier swap after the search (P2, F1)
 - ``seeds``     ``fk seeds``: a route printed as ``seed`` lines for the source (S5)
 - ``timing``    the router's clock and counters (U6)
-- ``carried``   the search, in cells: route, lanesearch, lanejob, steiner (grid and kernel
+- ``search``    the search, in cells: route, lanesearch, lanejob, steiner (grid and kernel
                 feed), connect, the lanes graph, fluid, pairs, ribbons, widebal, unitroute, rates,
                 routed, throughput, the hand and setting words, and the Rust kernel
                 (``fkroute.pyd``). Only ``problem``, ``ends``, ``settings``, ``unit`` and the

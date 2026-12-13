@@ -189,7 +189,7 @@ def _owner_nets(owner: str) -> list:
 
 
 def _lane_alias(car) -> dict:
-    """{a lane net the carried router was given: the layout's name for it} (a lane pair's two
+    """{a lane net the search was given: the layout's name for it} (a lane pair's two
     nets carry the group's name and the name of a net of it, ``_lane_names``)."""
     return {c: n for m in car.lane_names.values() for c, n in m.items() if ":" in c
             and "|" not in c}

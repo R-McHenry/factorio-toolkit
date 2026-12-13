@@ -26,7 +26,7 @@ back (``centres.leave``). ``route.route_layout`` is the same router without that
 takes a ``centres.Layout`` and returns ``Routed`` holding one. Use ``calls`` unless you have your
 own converter.
 
-Imports are from ``fk.router.carried`` (``from fk.router.carried import calls, route``). The
+Imports are from ``fk.router.search`` (``from fk.router.search import calls, route``). The
 router needs, and imports from the project: ``fk.geom.cells`` / ``transform`` / ``frame``,
 ``fk.physics.lanephys``, and ``fk.facts`` (``catalog``, ``facts``, ``arms``, ``quality``,
 ``pack``, ``learned``, ``railtiles``). ``cat`` below is ``fk.facts.catalog.Catalog.load()``.
@@ -314,7 +314,7 @@ How the router learns a frame, a sealed marking and where nets attach
 ------------------------------------------------------------------------------------------------
 3. The layout, in and out
 ------------------------------------------------------------------------------------------------
-In (what ``calls.route`` takes): ``fkp.Layout`` (``fk.router.carried.fkp``; entities are
+In (what ``calls.route`` takes): ``fkp.Layout`` (``fk.router.search.fkp``; entities are
 ``fkp.Entity(key, name, piece, attrs)`` with ``piece = layout.node.piece(x, y, dir)``, the origin
 cell and direction in the layout's ``node``; use ``layout.put(key, name, x, y, d, attrs)``).
 Fields read: ``level``, ``name``, ``box`` (the frame, first/last cells; None allowed), ``node``,

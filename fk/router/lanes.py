@@ -165,7 +165,7 @@ def _driver_lanes(design, g, ends, belt_ends, graph, layout, cat, options, lines
     """{id(driver conn): "L" | "R", "L": share, "R": share} for a net to be laid lane by lane, or
     None (F1, P2, decided here). The net's drivers are belts that each carry its one item on one
     lane only (a line of furnaces whose hands drop on the far lane of its belt), and their sum is
-    more than one lane of the fastest belt the effort allows: joined by the carried router as one
+    more than one lane of the fastest belt the effort allows: joined by the search as one
     net, the lines are side-loaded onto one lane, which carries a lane's worth (bay-ldsbay's two
     copper lines: 27.8/s asked, 15/s on a fast lane). Laid as a lane pair of two nets of the same
     item instead, each line keeps a lane of its own to the consumers. Each driver goes to the
@@ -321,7 +321,7 @@ def _pair_names(design, g, lanes):
 
 def _pair_entity(e, back):
     """A standing piece of a lane pair with its owner and ``net`` called by the carried lane
-    nets (``back``), so the carried router reads it as the pair's own."""
+    nets (``back``), so the search reads it as the pair's own."""
     def fix(v):
         return "|".join(back.get(n, n) for n in v.split("|"))
     key = e.key
@@ -335,7 +335,7 @@ def _pair_entity(e, back):
 
 
 def _patched(car, net):
-    """Was group ``net`` handed to the carried router as a patch (its own or its lane pair's)?"""
+    """Was group ``net`` handed to the search as a patch (its own or its lane pair's)?"""
     return net in car.patch or any(c in car.patch for c in car.lane_names.get(net, {})
                                    if "|" in c)
 
@@ -433,7 +433,7 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
     lane_rate = _top_rate(cat, eff) / 2.0
     if not paired:
         fn = fns[None]
-        # a sushi net (N7) goes to the carried router as one net of all its items, which it
+        # a sushi net (N7) goes to the search as one net of all its items, which it
         # lays as one mixed belt (its ``sushi``); the carriers its rates would need are not
         # worked out (N10): its asks are 0, so it is one belt wide
         # TEST: N10 a sushi net of gear and plate is laid as one belt, whatever its drivers'
@@ -454,7 +454,7 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
                 fn.width = 2 * max(1, int(math.ceil(g.total / (2 * lane_rate) - 1e-9)),
                                    int(math.ceil(one / lane_rate - 1e-9)))
             # P2: the belts are dealt out at the lane of the fastest tier the effort allows,
-            # the tier the width was reckoned at (``retier`` lays it); the carried router's
+            # the tier the width was reckoned at (``retier`` lays it); the search's
             # own lane is the lowest tier's
             fn.lane_cap = lane_rate
         if eff.lanes:
@@ -472,7 +472,7 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
         # states one item, as ``_live_lanes`` reads it). A consumer end moved onto the
         # player's belt (``_reduce``: the machines that belt feeds) names the machine's port,
         # not the pair port, but it is the pair's belt all the same: the head part of a line
-        # fed by two red-circuit lines is held to the left lane, or the carried router
+        # fed by two red-circuit lines is held to the left lane, or the search
         # side-loads the second line onto the right one, where the units go (F1, H1)
         # TEST: F1 H1 tests/test_router_pass25_pair_two_feeds.py
         for ln, fn in fns.items():

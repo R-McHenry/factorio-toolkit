@@ -32,7 +32,7 @@ _VIEW = "~view"
 
 @dataclass
 class Prepared:
-    """One unit's call made ready (U2): the carried router's inputs in the frame the search runs
+    """One unit's call made ready (U2): the search's inputs in the frame the search runs
     in, and ``key``, the content key of everything the search reads. A call with the same key
     gives the same routes."""
     key: str
@@ -219,7 +219,7 @@ def _call(car: Call, options, stop, progress):
     None, {net: carriers landed}, stopped?). ``stop`` (B6) is polled before each net is searched
     and each time one lands; ``progress`` is told a line of text, in place of
     ``route.PROGRESS``, for the length of the call."""
-    from .carried import avail as availmod, rows as rowsmod, route as routemod
+    from .search import avail as availmod, rows as rowsmod, route as routemod
     cat, node = car.cat, car.node
     landed = {}
 

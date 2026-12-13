@@ -29,7 +29,7 @@ def tearDownModule():
 class WhatAHandPutsIn(unittest.TestCase):
 
     def test_H1_a_machine_with_a_recipe_takes_its_recipe_items_in_the_host_view(self):
-        from fk.router.carried import unitroute
+        from fk.router.search import unitroute
         from tests.test_router_p26_h3_sharing import SRC
         seen = {}
         was = unitroute.World.__init__

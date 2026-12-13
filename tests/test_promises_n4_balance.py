@@ -64,7 +64,7 @@ class BalanceLane(unittest.TestCase):
         _d, _t, r, _j = self.mix
         rec = record(r, "plates")
         self.assertNotEqual(rec.state, FAILED, rec.reason)
-        from fk.router.carried import widebal
+        from fk.router.search import widebal
         mixed = sum(1 for row in widebal.template(2, False, True) if row[0] == "splitter")
         plain = sum(1 for row in widebal.template(2, False, False) if row[0] == "splitter")
         self.assertGreater(mixed, plain)
@@ -77,7 +77,7 @@ class BalanceLane(unittest.TestCase):
         r = self.plain[2]
         rec = record(r, "plates")
         self.assertNotEqual(rec.state, FAILED, rec.reason)
-        from fk.router.carried import widebal
+        from fk.router.search import widebal
         plain = sum(1 for row in widebal.template(2, False, False) if row[0] == "splitter")
         self.assertGreaterEqual(splitter_count(r.layout, "plates"), plain)
         self.assertLess(splitter_count(r.layout, "plates"),

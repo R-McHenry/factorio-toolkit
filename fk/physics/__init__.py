@@ -1,7 +1,7 @@
 """fk.physics: the lane rules, each measured in the game (F1).
 
 ``lanephys`` is the one table. The judge reads it (``fk.judge.lanes``), the router reads it
-(``fk.router.carried``), and the Rust kernel is handed it at import. Rates of belts, inserters
+(``fk.router.search``), and the Rust kernel is handed it at import. Rates of belts, inserters
 and pumps are not here: they come from the game's data (F2, ``fk.facts.rates``).
 """
 from . import lanephys

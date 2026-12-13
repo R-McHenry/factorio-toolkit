@@ -4,7 +4,7 @@
 A net too big for one belt was laid as separate belts, each joining its share of the drivers to
 its share of the consumers, and the judge rightly said "not connected" (hourglass-24to24, -32to16,
 -32to32). Under the default reach the drivers are now gathered into the inputs of a measured
-balancer and its outputs dealt out to the consumers (``fk.router.carried.widebal``). A net written
+balancer and its outputs dealt out to the consumers (``fk.router.search.widebal``). A net written
 `any` keeps the separate belts. Where no balancer holds the belts or none fits, the net is short
 with a reason that says so.
 """
@@ -68,7 +68,7 @@ class Joined(unittest.TestCase):
         self.assertNotEqual(rec.state, FAILED, rec.reason)
         # no balancer: a splitter a ribbon lays to fan its own belt out to its consumers may
         # stand (three belts of one lane's drivers each, N4), never the 4-belt balancer's set
-        from fk.router.carried import widebal
+        from fk.router.search import widebal
         bal = sum(1 for row in widebal.template(4, False, False) if row[0] == "splitter")
         self.assertLess(len(splitters(r.layout)), bal)
         self.assertNotIn("balancer", rec.reason or "")
@@ -98,7 +98,7 @@ class Joined(unittest.TestCase):
 class Templates(unittest.TestCase):
 
     def test_N3_the_measured_balancers_have_their_inputs_and_outputs(self):
-        from fk.router.carried import widebal
+        from fk.router.search import widebal
         from tests._judgekit import cat
         for n in widebal.SIZES:
             for small, mix in ((False, False), (True, False), (False, True), (True, True)):

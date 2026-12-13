@@ -127,13 +127,13 @@ def _row(rows, e, node):
 
 
 def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
-    """The carried router's inputs for the groups ``gs`` (``standing.Group``): their flat netlist,
+    """The search's inputs for the groups ``gs`` (``standing.Group``): their flat netlist,
     the layout, the sizing table and the settings. ``plan`` is the ``standing.Plan`` the groups
     were sorted by; the nets it sends to be grown or seeded have their standing pieces moved from
     the layout to the router's ``patch`` and ``seeds`` (S2, S4). ``boost``: {driver port: factor}
     the router sizes that driver end's hands for its figure times the factor (``_busy_again``:
     a drop onto a busy lane delivers less than the hand's rate, F1)."""
-    from .carried import fkp, rows as rowsmod
+    from .search import fkp, rows as rowsmod
     from .ends import _own_seed, _split
     from .ends import pose as _pose_ends
     from .ground import pose as _pose_ground
@@ -185,7 +185,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
                 for e in player):
             # S3, S4, H4: seeds on a shared belt (another net rides them) are part of the
             # committed route that is grown: they go with the toolkit's pieces in the patch and
-            # are kept whole (the carried router's ``kept_seeds``). Handed over as seeds beside a
+            # are kept whole (the search's ``kept_seeds``). Handed over as seeds beside a
             # patch, the patch grew from the toolkit's pieces alone and laid the host again one
             # row over, the seeds left idle. (Plain seeds keep the seeded search: S7's gap
             # upstream of a patched belt is filled there, and the patch's growth detoured.)

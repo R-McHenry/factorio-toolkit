@@ -9,7 +9,7 @@ position is taken in (G23).
 - an entity's game position follows from its origin cell, its size and its direction, and back.
 
 The router holds cells. Where an order it keeps depends on a game centre it works the centre out
-of the cell through the catalog (``fk.router.carried.rows.centre_key``): a sort key, not a second
+of the cell through the catalog (``fk.router.search.rows.centre_key``): a sort key, not a second
 boundary.
 """
 from __future__ import annotations
@@ -35,5 +35,5 @@ def tile_of(cell):
 
 # TEST: G7 to_game and from_game are inverses for every size and direction in the catalog
 # TEST: G7 no module outside fk.game, fk.layout.blueprint, fk.oracle, fk.picture and
-#       fk.router.carried calls this module
+#       fk.router.search calls this module
 # TEST: G19 a blueprint's tile (0, 0) is the Literal's origin
