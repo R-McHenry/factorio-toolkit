@@ -248,3 +248,28 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
   machine's ask on it (J7, M21). The cell's Literal holds only belts and inserters. Judged with
   no router run, a Stack of three AsmCell gives no leak and a true lane shortfall (3/s asked of
   one inserter per machine).
+
+### Router crossing (parts 6, 7)
+- Nets joined at ports and written in one unit are routed as one group, named by `Net.joined`;
+  the route's owner is `~<group>`; a unit boundary splits a group (J7, M15).
+- A cell port is met at the entity on it; the router lays the inserter there (M17). An edge
+  port ends on the cell across the edge from outside, the inside cell from inside; the carried
+  form meets only a 1x1 carrier there, so a stand-in belt (or pipe) is added for the call and
+  taken out of the result (M16).
+- An unpinned edge port's edge is chosen by the crossing: the cell on the named side nearest the
+  other ends; it is reported on `RouteRec.edges` (G14).
+- Blocked ground is `Options.keep_off` plus the area of every instance with nothing inside it
+  (M14, Z5). The router reads no terrain.
+- Effort: `ground` off prices tunnels at 1000; the carried search cannot forbid them (P2).
+- `RouteRec.cost` counts pieces (belt 1, underground 6, splitter 3, pipe 1, inserter 2);
+  `work` is 0, since the carried router reports none (G26).
+- A net whose grow fails is laid again from nothing, once (S2). A held route that does not
+  connect is completed around the player's pieces (S5). Seed keys are `~<group>/s<k>` (S4).
+- Known gap (U2): a unit's content key covers the plan, groups, options and records, not the
+  ask rows or other units' entities.
+- A port written with no items carries, on each net, what that net's drivers say travels; a
+  machine's blank port carries only the part of its items that travels on the net, and its ask
+  there is the machine's rate of those items (N1, M20).
+- Step data holds its tables in `fk.report.Frozen`, a dict that refuses change and can be
+  stored (B17, B19).
+- `standing_layout` with a committed path that does not exist yet is the design alone (U1).

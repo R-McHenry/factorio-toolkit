@@ -30,13 +30,12 @@ from __future__ import annotations
 import os
 import re
 from fractions import Fraction
-from types import MappingProxyType
 
 from ..geom import Node, Transform
 from ..geom.frame import Frame
 from ..lang import syntax as S
 from ..lang import expr as X
-from ..report import Finding
+from ..report import Finding, Frozen
 from . import model as M
 from . import stack as stackmod
 
@@ -76,6 +75,7 @@ class _Elab:
         self.findings = []
         self.data = {}                  # path -> mapping
         self.stacks = {}                # stack path -> n
+        self.blank = set()              # ports written with no items
 
     # -- findings and values -----------------------------------------------------------------
 
@@ -259,7 +259,7 @@ class _Elab:
             cpath, M.MODULE, mod.name, tuple(sorted((k, v) for k, v in env.items()
                                                     if not isinstance(v, X.Unset))),
             parent or None, at, area, line, mfile,
-            data=MappingProxyType(self.data.get(cpath, {})))
+            data=Frozen(self.data.get(cpath, {})))
         self.module(mod, mfile, cpath, child, env)
         if not any(p.kind == M.POWER and p.instance == cpath for p in self.ports.values()):
             pp = f"{cpath}.power"                              # M19: one, written or not
@@ -308,7 +308,7 @@ class _Elab:
         self.instances[cpath] = M.Instance(
             cpath, M.LITERAL, name, tuple(sorted(params.items(), key=lambda kv: kv[0])),
             parent or None, at, None, st.line, file,
-            data=MappingProxyType(self.data.get(cpath, {})))
+            data=Frozen(self.data.get(cpath, {})))
         names = self.names.setdefault(parent, {})
         from ..layout.record import Entity
         for label, e in rows:
@@ -336,7 +336,7 @@ class _Elab:
             cell_vals.setdefault(k, self.value(v, {}))
         self.instances[cpath] = M.Instance(
             cpath, M.STACK, mod.name, (("n", n),), parent or None, at, None, st.line, file,
-            data=MappingProxyType(self.data.get(cpath, {})))
+            data=Frozen(self.data.get(cpath, {})))
         self.stacks[cpath] = n
         # cell 0 first: the step to the next cell follows from its mating ports (M21)
         c0 = child.child("0", 0, 0, 0)
@@ -374,6 +374,8 @@ class _Elab:
             self.find("unset-param", where, "the port's items depend on a parameter with no "
                       "value", st.line, file)
             return
+        if not any(items):
+            self.blank.add(pp)
         rate = None
         if st.rate is not None:
             rate = self.value(st.rate, env, f"{where} rate", st.line)
@@ -382,7 +384,7 @@ class _Elab:
                 rate = None
         kw = dict(instance=path, name=st.name, way=st.way, items=items, line=st.line,
                   rate=rate, rate_written=rate is not None,
-                  data=MappingProxyType(self.value(st.data, env) if st.data else {}))
+                  data=Frozen(self.value(st.data, env) if st.data else {}))
         if st.kind in (M.WIRE, M.POWER):
             key = self.names.get(path, {}).get(st.entity)
             if key is None:
@@ -531,7 +533,7 @@ class _Elab:
         fluid = bool(conns) and all(self.ports[c.port].fluid for c in conns)
         self.nets[np] = M.Net(np, path, tuple(conns), st.reach, st.hold, st.limited, fluid, np,
                               line=st.line,
-                              data=MappingProxyType(self.value(st.data, env) if st.data else {}))
+                              data=Frozen(self.value(st.data, env) if st.data else {}))
 
     def join(self):
         """Nets that meet at a port are one net for the judge (J7): ``Net.joined``."""
@@ -555,6 +557,33 @@ class _Elab:
                     parent[drop] = keep
         for n in list(self.nets):
             self.nets[n] = dataclasses.replace(self.nets[n], joined=top(n))
+
+    def narrow(self):
+        """What a connection carries on its net (N1). A port written with no items takes them
+        from its machine (M20) or, standing on none, from the net: within each joined net the
+        drivers say what travels, and a blank port's connection carries that. A machine's blank
+        port carries only the part of its items that travels on this net."""
+        import dataclasses
+        groups = {}
+        for np, net in self.nets.items():
+            groups.setdefault(net.joined, []).append(np)
+        for members in groups.values():
+            conns = [c for np in members for c in self.nets[np].connections]
+            known = {i for c in conns if c.role == M.DRIVER for i in c.items}
+            if not known:
+                known = {i for c in conns for i in c.items}
+            if not known:
+                continue
+            for np in members:
+                net, new = self.nets[np], []
+                for c in net.connections:
+                    if c.port in self.blank:
+                        keep = tuple(i for i in c.items if i in known) if c.items else ()
+                        c = dataclasses.replace(c, items=keep or tuple(sorted(known)))
+                    new.append(c)
+                fluid = all(self.cat.is_fluid(i.split("@")[0]) for c in new for i in c.items) \
+                    and any(c.items for c in new)
+                self.nets[np] = dataclasses.replace(net, connections=tuple(new), fluid=fluid)
 
     def unmated(self):
         """M22: a Stack cell's port that neither mates nor is named by a net is a warning."""
@@ -621,6 +650,7 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
         el.ports[".power"] = M.Port(".power", M.POWER, "", "power")               # M19
     el.on_machines(Layout(name=name, node=el.root, entities=dict(el.entities)))
     el.join()
+    el.narrow()
     el.unmated()
 
     # power (M19, M26)
@@ -686,11 +716,11 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
     lines += [f"  signal {n} = {g}" for n, g in sorted(sigmap.items())]             # Y2
     lines += [f.text() for f in el.findings]
     return M.Design(
-        name=name, root=el.root, instances=MappingProxyType(el.instances),
-        ports=MappingProxyType(el.ports), nets=MappingProxyType(el.nets),
-        power_nets=tuple(power_nets), power=MappingProxyType(power),
-        signals=MappingProxyType(signals), wires=MappingProxyType(wires),
+        name=name, root=el.root, instances=Frozen(el.instances),
+        ports=Frozen(el.ports), nets=Frozen(el.nets),
+        power_nets=tuple(power_nets), power=Frozen(power),
+        signals=Frozen(signals), wires=Frozen(wires),
         settings=tuple(settings), seeds=tuple(seeds), unroute=tuple(el.unroute), layout=layout,
         values=tuple(el.values), files=src.shas, area=area,
-        data=MappingProxyType({k: MappingProxyType(v) for k, v in el.data.items()}),
+        data=Frozen({k: Frozen(v) for k, v in el.data.items()}),
         findings=tuple(el.findings), lines=tuple(lines))

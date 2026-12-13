@@ -16,41 +16,752 @@ What crosses, in:
   and progress callbacks (B6).
 
 Out: the route pieces, each net's state, cost and work, the unit's key parts and hull.
+
+**How a design is handed over.** The carried router reads a netlist of old template kinds. Here
+no instance is handed over as one: each entity stands in the layout as it is, and each end of a
+net is a *named machine* of a Literal, which the router reaches as it reaches a Literal's
+machines (an inserter beside it on a free tile).
+
+- A **cell port** is the entity that stands on its cells (``Port.machine`` when the design names
+  one). The router lays the inserter at it (M17).
+- An **edge port** is the carrier across a frame edge. The router meets it on the cell across
+  the edge from outside the module, and on the cell inside when the net is written inside the
+  module (J7, ``FlatConn.inner``). Where an entity of the layout already stands on the cell
+  that gives the carried form its tile, that entity is the end; where none does, a stand-in belt
+  (a pipe for a fluid) of the owner ``@<port>`` is added to the carried layout for the length of
+  the call and taken out of the result.
+- An edge port with no edge pinned (G14) has its edge chosen here: the cell on the named side of
+  the instance's area nearest the net's other ends, free of entities. The chosen edge is on
+  ``RouteRec.edges``.
+- Every instance's area that has no instance inside it is ground nothing else may take (M14); it
+  is blocked, with the cells ``Options.keep_off`` names (Z5). The carried router is never given a
+  sealed module: a unit is the set of nets written in it (M15), and the routes of the units
+  inside it stand in the layout as ground.
 """
 from __future__ import annotations
 
-__all__ = ["route_unit", "route_net", "to_carried", "from_carried", "settings_of"]
+import math
+from dataclasses import dataclass, field
+
+from ..design.model import CELL, DRIVER, EDGE
+from ..geom import cells as C
+from ..layout.record import Entity, key_owner, net_owner, owner_kind
+from ..report import Finding
+from .result import (FAILED, GROWN, HELD, KEPT, ROUTED, UNFINISHED, RouteRec)
+from . import standing as st
+
+__all__ = ["route_unit", "route_net", "to_carried", "from_carried", "settings_of", "Carried",
+           "Stopped"]
+
+#: the stand-in carrier of an edge port nothing stands at
+_BELT, _PIPE = "transport-belt", "pipe"
+#: what a route piece costs, for ``RouteRec.cost`` (turn-invariant: a count of pieces, G26)
+_PRICE = {"transport-belt": 1.0, "underground-belt": 6.0, "splitter": 3.0, "pipe": 1.0,
+          "pipe-to-ground": 6.0}
+_HAND = 2.0
+#: how far past everything the search may wander
+_MARGIN = 8
 
 
-def to_carried(design, layout, table, unit: str, records, options):
-    """The carried router's inputs for one unit: (its flat netlist, its layout, its context)."""
-    # STUB: see fk/router/carried/__init__.py for the exact fields the router reads
-    raise NotImplementedError
+class Stopped(Exception):
+    """The stop request answered true between nets (B6)."""
 
 
-def from_carried(routed, layout, unit: str):
-    """The carried router's result -> (new layout, RouteRec rows, UnitRec, findings)."""
-    # STUB
-    raise NotImplementedError
+# -- the carried forms, made here -----------------------------------------------------------------
 
+class _Machine:
+    """One end of a net as the carried router reads it (``carried/__init__`` section 2)."""
+
+    def __init__(self, key, inst, prototype, recipe=None):
+        self.key, self.inst, self.kind = key, inst, "Literal"
+        self.prototype, self.recipe = prototype, recipe
+        self.needs, self.makes = {}, {}
+        self.takes, self.sink, self.drain, self.source, self.duty = None, False, None, False, 1.0
+        self.extra = {}
+
+    def accepts(self, item):
+        return self.takes is None or item in self.takes
+
+
+class _FNet:
+    def __init__(self, name):
+        self.name = name
+        self.items, self.drivers, self.consumers = [], [], []
+        self.width, self.lane = 1, None
+        self.line, self.declared, self.scope = 0, True, ""
+        self.stated, self.intermittent = {}, set()
+        self.any, self.mode, self.level, self.straight = False, None, None, False
+        self.when, self.group, self.chain, self.hold = None, None, None, False
+
+    @property
+    def sushi(self):
+        return len(self.items) > 1
+
+
+class _Inst:
+    def __init__(self, path, box):
+        self.path, self.kind, self.params, self.kparams, self.core = path, "Literal", {}, {}, None
+        self.hints, self.machines, self.module, self.scope = {}, [], None, None
+        self.box, self.shape = None, None
+        self.literal = ((), tuple(box), "")
+        self.auto, self.when, self.line = False, None, 0
+
+
+class _Flat:
+    def __init__(self, name):
+        self.name, self.path = name, None
+        self.machines, self.nets, self.insts, self.scopes, self.ports = {}, {}, {}, {}, {}
+        self.sealed, self.port_tiles, self.port_records = set(), {}, {}
+        self.pairs, self.lane_of, self._in_hold, self._out_hold = {}, {}, {}, {}
+        self.each, self.bundles, self.chain, self.stacks, self.dnp = {}, {}, set(), {}, set()
+        self.buffers, self.literal_names, self.asserts = {}, {}, []
+        self.circuit, self.ladders, self.net_ladders = None, {}, {}
+
+    def is_dnp(self, key):
+        return False
+
+    def resolve_ref(self, ref, scope=""):
+        return None, []
+
+
+@dataclass
+class Carried:
+    """The carried router's inputs for one call, with what is needed to read its answer."""
+    flat: object
+    layout: object                      # carried fkp.Layout
+    cat: object
+    asks: object
+    bounds: tuple
+    blocked: frozenset
+    net_settings: dict
+    limit: int
+    ug: str
+    costs: dict
+    hands_allow: list | None
+    seeds: dict                         # {net: [fkp.Entity]}
+    patch: dict
+    keep: tuple
+    node: object                        # the project layout's node
+    source: object                      # the project layout the call started from
+    groups: dict                        # {name: standing.Group} given to the router
+    fresh: tuple                        # nets laid with nothing standing
+    standing_ends: dict = field(default_factory=dict)
+    failed: dict = field(default_factory=dict)      # {net: why}: not given to the router
+    chosen: dict = field(default_factory=dict)      # {net: ((port, Edge), ...)}
+    stand_ins: frozenset = frozenset()  # keys of stand-in entities
+    originals: dict = field(default_factory=dict)   # {net: [project Entity]} player's pieces
+
+
+# -- settings -------------------------------------------------------------------------------------
 
 def settings_of(options, net: str, scope: str):
-    """An ``Options`` value as the carried router's settings for one net (P2, H3)."""
-    # STUB
-    raise NotImplementedError
+    """An ``Options`` value as the carried router's settings for one net (P2, H3): the choices
+    of ``routesettings.NetSettings``. Inserter kinds the effort does not name are off; sharing
+    follows ``Options.share``."""
+    from .carried import handopts, routesettings
+    eff = options.effort.of(net, scope)
+    far = handopts.Choice("last")
+    types = {}
+    allowed = tuple(eff.inserters)
+    if allowed:
+        for name in handopts.RUNGS + ("long-handed-inserter",):
+            if name not in allowed:
+                types[name] = handopts.Choice("off")
+        if "long-handed-inserter" not in allowed:
+            far = handopts.Choice("off")
+    share = handopts.Choice("auto" if options.share.of(net, scope) else "off")
+    return routesettings.NetSettings(hands=handopts.Settings(types=types, far=far),
+                                     ground=handopts.Choice("negotiate"), share=share)
+
+
+def _hands_allow(options, scope_nets):
+    """The short hand kinds the effort allows, or None for every kind (P2)."""
+    from .carried import handopts
+    out = None
+    for net, scope in scope_nets:
+        eff = options.effort.of(net, scope)
+        if eff.inserters:
+            kinds = {n for n in eff.inserters if "long" not in n}
+            out = kinds if out is None else out | kinds
+        else:
+            return None
+    return None if out is None else [n for n in handopts.RUNGS if n in out]
+
+
+# -- the way in -----------------------------------------------------------------------------------
+
+def _fkp_entity(fkp, e, node):
+    piece = e.piece if e.piece.node is node else e.piece.in_(node)
+    return fkp.Entity(e.key, e.name, piece, dict(e.attrs))
+
+
+def _project_entity(e, node):
+    piece = e.piece if e.piece.node is node else e.piece.in_(node)
+    return Entity(e.key, e.name, piece, tuple(sorted((k, str(v)) for k, v in e.attrs.items())))
+
+
+def _unit_cells(layout, cat, owners_in):
+    return [layout.cells(cat, e) for e in layout.entities.values() if owners_in(e)]
+
+
+def _leaf_area_cells(design, node) -> set:
+    """The cells of every instance that has no instance inside it and states an area (M14)."""
+    parents = {i.parent for i in design.instances.values() if i.parent}
+    out = set()
+    for p, inst in design.instances.items():
+        if p in parents or inst.area is None:
+            continue
+        a = inst.area.in_(node)
+        if hasattr(a, "tuple"):
+            out |= set(C.box_cells(a.tuple(node)))
+        else:
+            out |= set(a.cells(node))
+    return out
+
+
+def _owner_rot(layout, owner):
+    rec = layout.insts.get(owner)
+    return int(rec.rot) % 4 if rec is not None else 0
+
+
+def _area_cells(design, path, node):
+    inst = design.instances.get(path)
+    if inst is None or inst.area is None:
+        return set()
+    a = inst.area.in_(node)
+    return set(C.box_cells(a.tuple(node))) if hasattr(a, "tuple") else set(a.cells(node))
+
+
+def _choose_edge(design, layout, cat, conn, anchor, taken, cellsets=None):
+    """An unpinned edge port's edge (G14): the cell of the instance's area on the port's side,
+    with the cell across it free, nearest ``anchor`` (the other ends' centre; the area's centre
+    with none), ties by cell. Returns ((x, y), side) or None."""
+    port = design.ports[conn.port]
+    side = (port.side or "")[:1]
+    if side not in "nesw" or not side:
+        return None
+    area = _area_cells(design, port.instance, layout.node)
+    if not area:
+        return None
+    dx, dy = C.side_step(side)
+    best = None
+    ax, ay = anchor if anchor is not None else (
+        sum(c[0] for c in area) / len(area), sum(c[1] for c in area) / len(area))
+    for c in sorted(area):
+        out = (c[0] + dx, c[1] + dy)
+        if out in area or out in taken or c in taken:
+            continue
+        here = (cellsets or {}).get(c)
+        if here is not None and cat.size(here.name) != (1, 1):
+            continue                      # the carried form meets a one-cell carrier only
+        d = (abs(out[0] - ax) + abs(out[1] - ay), c)
+        if best is None or d < best[0]:
+            best = (d, c)
+    return None if best is None else (best[1], side)
+
+
+def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seeds_in=None,
+               fresh=(), keep=()) -> Carried:
+    """The carried router's inputs for the groups ``gs`` (``standing.Group``): their flat netlist,
+    the layout, the sizing table and the settings. ``plan`` is the ``standing.Plan`` the groups
+    were sorted by; the nets it sends to be grown or seeded have their standing pieces moved from
+    the layout to the router's ``patch`` and ``seeds`` (S2, S4)."""
+    from .carried import fkp, routesettings
+    node = layout.node
+    cat = catalog
+    flat = _Flat(layout.name or design.name or "fk")
+    ents = {}
+    for k, e in layout.entities.items():
+        ents[k] = _fkp_entity(fkp, e, node)
+
+    # the standing pieces of nets that are searched again leave the layout and go as patch/seeds
+    patch, seeds, originals = {}, {}, {}
+    names = {g.name for g in gs}
+    for g in gs:
+        word = plan.word(g.name) if plan is not None else st.FRESH
+        route = layout.route_of(g.name)
+        mine = [e for e in route if e.owned_by != "player"]
+        player = [e for e in route if e.owned_by == "player"]
+        if word in (st.GROW,) and mine:
+            patch[g.name] = [ents[e.key] for e in mine if e.key in ents]
+        elif word in (st.FRESH, st.GROW, st.SEEDED, st.DISCARD):
+            pass
+        if word in (st.SEEDED, st.GROW, st.HELD) and player:
+            seeds[g.name] = [ents[e.key] for e in player]
+            originals[g.name] = list(player)
+        for e in route:
+            ents.pop(e.key, None)
+        if word == st.FRESH or word == st.DISCARD:
+            for e in mine:
+                ents.pop(e.key, None)
+    for net, rows in (seeds_in or {}).items():
+        seeds.setdefault(net, []).extend(rows)
+
+    lay = fkp.Layout("factory", layout.name or "fk", node=node)
+    insts = {}
+    for path, rec in layout.insts.items():
+        insts[path] = fkp.Inst(path, "Literal", {}, rec.x, rec.y, int(rec.rot) % 4, "")
+    lay.insts = insts
+    lay.entities = ents
+
+    figures = {}
+    out = Carried(flat=flat, layout=lay, cat=cat, asks=None, bounds=(0, 0, 0, 0),
+                  blocked=frozenset(), net_settings={}, limit=int(options.work or 60000),
+                  ug="yellow", costs={}, hands_allow=None, seeds=seeds, patch=patch,
+                  keep=tuple(keep), node=node, source=layout, groups={}, fresh=tuple(fresh),
+                  originals=originals)
+
+    # ends -> machines -------------------------------------------------------------------------
+    stand = {}
+    cellsets = {}
+    for e in layout.entities.values():
+        for c in layout.cells(cat, e):
+            cellsets.setdefault(c, e)
+    anchors = {}
+    for g in gs:
+        pts = []
+        for c in g.conns:
+            if c.cells:
+                pts.append(c.cells[0])
+            elif c.edge is not None:
+                (x, y), side = c.edge
+                dx, dy = C.side_step(side)
+                pts.append((x + dx, y + dy))
+        anchors[g.name] = pts
+    rows = []                       # (name, role, key, item, rate, conn) for the sizing table
+    taken_by_edges = set()
+    for g in sorted(gs, key=lambda g: g.name):
+        fn = _FNet(g.name)
+        fn.scope = g.scope
+        fn.hold = g.hold
+        _reach(fn, g.reach)
+        problems, chosen = [], []
+        for c in g.conns:
+            got = _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken_by_edges,
+                       stand, options, problems, chosen)
+            if got is None:
+                continue
+            key, items = got
+            role = "driver" if c.role == DRIVER else "consumer"
+            m = flat.machines[key]
+            for item in items:
+                if item not in fn.items:
+                    fn.items.append(item)
+                (fn.drivers if role == "driver" else fn.consumers).append((key, item))
+                (flat._out_hold if role == "driver" else flat._in_hold).setdefault(
+                    (key, item), []).append(g.name)
+                rate = c.figure / max(1, len(items))
+                book = m.makes if role == "driver" else m.needs
+                book[item] = book.get(item, 0.0) + rate
+                if c.intermittent:
+                    fn.intermittent.add((role, key, item))
+                if c.figure > 0 and not c.intermittent:
+                    fn.stated[(role, key, item)] = rate
+                rows.append((g.name, role, key, item, rate, c))
+        if problems:
+            out.failed[g.name] = "; ".join(problems)
+            continue
+        if not fn.drivers or not fn.consumers:
+            out.failed[g.name] = ("no " + ("driver" if not fn.drivers else "consumer")
+                                  + " end of the net could be placed")
+            continue
+        eff = options.effort.of(g.name, g.scope)
+        lane_rate = cat.belt_throughput("transport-belt") / 2.0
+        if eff.width and g.total > lane_rate:
+            fn.width = max(2, int(math.ceil(g.total / lane_rate - 1e-9)))
+        if eff.lanes:
+            lanes = {c.lane for c in g.conns if c.lane}
+            fn.lane = lanes.pop() if len(lanes) == 1 else None
+        flat.nets[g.name] = fn
+        out.groups[g.name] = g
+        out.chosen[g.name] = tuple(chosen)
+    for m in flat.machines.values():
+        drives = any(k == m.key for fn in flat.nets.values() for k, _i in fn.drivers)
+        takes = any(k == m.key for fn in flat.nets.values() for k, _i in fn.consumers)
+        if drives and not takes:
+            m.source, m.makes = True, {}
+        elif takes and not drives:
+            m.sink, m.needs = True, {}
+    out.stand_ins = frozenset(stand)
+    out.asks = _ask_table(flat, rows, out.groups)
+
+    # the ground ---------------------------------------------------------------------------------
+    blocked = set(options.keep_off) | _leaf_area_cells(design, node)
+    out.blocked = frozenset(blocked)
+    box = None
+    for e in lay.entities.values():
+        b = cat.box(e.name, e.piece.xy(node), e.piece.dir(node))
+        box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]),
+                                     max(box[2], b[2]), max(box[3], b[3]))
+    pts = [p for g in out.groups.values() for c in g.conns for p in (
+        [c.cells[0]] if c.cells else ([c.edge[0]] if c.edge else []))]
+    for x, y in pts:
+        box = (x, y, x, y) if box is None else (min(box[0], x), min(box[1], y),
+                                                max(box[2], x), max(box[3], y))
+    box = box or (0, 0, 0, 0)
+    lay.box = tuple(box)
+    out.bounds = (box[0] - _MARGIN, box[1] - _MARGIN, box[2] + _MARGIN, box[3] + _MARGIN)
+
+    # settings -----------------------------------------------------------------------------------
+    scopes = [(g.name, g.scope) for g in out.groups.values()]
+    base = settings_of(options, "", "")
+    ns = {"": base}
+    for net, scope in scopes:
+        s = settings_of(options, net, scope)
+        if s != base:
+            ns[net] = s
+    out.net_settings = ns
+    out.hands_allow = _hands_allow(options, scopes)
+    tiers = [t for n, s in scopes for t in options.effort.of(n, s).tier]
+    out.ug = next((t for t in ("turbo", "blue", "red") if t in tiers), "yellow")
+    if not all(options.effort.of(n, s).ground for n, s in scopes) and scopes:
+        out.costs = {"ug": 1000.0}
+    return out
+
+
+def _reach(fn, reach):
+    words = (reach or "").split()
+    if not words:
+        return
+    if words[0] == "any":
+        fn.any = True
+        return
+    if words[0] in ("reach", "balance"):
+        fn.mode = words[0]
+    if words[-1] in ("belt", "lane"):
+        fn.level = words[-1]
+
+
+def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, options, problems,
+         chosen):
+    """One connection as an end of the carried net: (machine key, items), or None with a
+    problem named."""
+    from .carried import fkp
+    port = design.ports.get(c.port)
+    if port is None:
+        problems.append(f"{c.port}: no such port")
+        return None
+    items = tuple(c.items) or tuple(port.items and _flat(port.items) or ())
+    if not items:
+        problems.append(f"{c.port}: the connection names no item")
+        return None
+    if port.kind == CELL:
+        ent = layout.entities.get(c.machine) if c.machine else None
+        if ent is None:
+            ent = next((cellsets[x] for x in c.cells if x in cellsets), None)
+        if ent is None:
+            problems.append(f"{c.port}: no entity stands on its cells")
+            return None
+        owner = key_owner(ent.key)
+        _need_inst(flat, lay, layout, owner)
+        m = flat.machines.get(ent.key)
+        if m is None:
+            m = _Machine(ent.key, owner, ent.name, ent.attr("recipe"))
+            flat.machines[ent.key] = m
+            flat.insts[owner].machines.append(ent.key)
+            flat.literal_names.setdefault(owner, {})[ent.key.rsplit("/", 1)[-1]] = ent.key
+        return ent.key, items
+    if port.kind != EDGE:
+        problems.append(f"{c.port}: a {port.kind} port is not a route's end")
+        return None
+    edge = c.edge
+    if edge is None:
+        pts = [p for p in anchors.get(g.name, ())]
+        anchor = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) \
+            if pts else None
+        edge = _choose_edge(design, layout, cat, c, anchor, taken, cellsets)
+        if edge is None:
+            problems.append(f"{c.port}: no edge could be chosen on side {port.side!r}")
+            return None
+        chosen.append((c.port, layout.node.edge(edge[0][0], edge[0][1], edge[1])))
+        taken.add(edge[0])
+        taken.add((edge[0][0] + C.side_step(edge[1])[0], edge[0][1] + C.side_step(edge[1])[1]))
+    (cx, cy), side = edge
+    h = C.SIDES.index(side)
+    sx, sy = C.side_step(side)
+    if c.inner:
+        e_head = (h + 2) % 4                 # the heading the carried form calls the edge's
+        px, py = cx + sx, cy + sy            # the cell its "entity" stands on
+    else:
+        e_head = h
+        px, py = cx, cy
+    fluid = bool(c.fluid or g.fluid)
+    key = f"@{c.port}{'#in' if c.inner else ''}/p"
+    real = cellsets.get((px, py))
+    if real is not None and owner_kind(key_owner(real.key)) == "instance" \
+            and key_owner(real.key) in layout.insts and cat.size(real.name) == (1, 1):
+        key, owner = real.key, key_owner(real.key)
+    else:
+        owner = key_owner(key)
+        if key not in lay.entities:
+            name = _PIPE if fluid else _BELT
+            flow = e_head if c.role == DRIVER else (e_head + 2) % 4
+            lay.entities[key] = lay.entity(key, name, px, py, None if fluid else flow * 4, {})
+            stand[key] = True
+    rot = _owner_rot(layout, owner) if owner in layout.insts else 0
+    letter = C.SIDES[(e_head - rot) % 4]
+    _need_inst(flat, lay, layout, owner, at=(px, py))
+    m = flat.machines.get(key)
+    if m is None:
+        m = _Machine(key, owner, lay.entities[key].name)
+        m.extra["pipe_end" if fluid else "belt_end"] = True
+        m.extra["lit_port"] = letter
+        flat.machines[key] = m
+        flat.insts[owner].machines.append(key)
+        flat.literal_names.setdefault(owner, {})[key.rsplit("/", 1)[-1]] = key
+    return key, items
+
+
+def _flat(items):
+    out = []
+    for i in items:
+        out.extend(i if isinstance(i, (tuple, list)) else (i,))
+    return tuple(dict.fromkeys(str(i) for i in out))
+
+
+def _need_inst(flat, lay, layout, owner, at=None):
+    """The carried instance records of an owner of an end: a flat ``Inst`` and a layout one."""
+    from .carried import fkp
+    if owner in flat.insts:
+        return
+    rec = layout.insts.get(owner)
+    box = (0, 0, 0, 0)
+    if rec is not None and isinstance(rec.area, tuple) and len(rec.area) == 4 \
+            and all(isinstance(v, int) for v in rec.area):
+        box = tuple(rec.area)
+    flat.insts[owner] = _Inst(owner, box)
+    if owner not in lay.insts:
+        x, y = (rec.x, rec.y) if rec is not None else (at or (0, 0))
+        lay.insts[owner] = fkp.Inst(owner, "Literal", {}, x, y,
+                                    int(rec.rot) % 4 if rec is not None else 0, "")
+
+
+def _ask_table(flat, rows, groups):
+    """The project's figures as the carried sizing table (A3): a row for each end and item, a
+    total for each net. A connection owed joining only has no figure."""
+    from .carried import steps
+    out, nets = [], {}
+    for name, role, key, item, rate, c in rows:
+        out.append(steps.AskRow(
+            net=name, connection=key, role=role, item=item,
+            rate=(rate if rate > 0 else None) if not math.isnan(rate) else None,
+            stated=c.source == "written", intermittent=bool(c.intermittent),
+            kind="holder", basis=c.source or "recipe", own=c.figure or None))
+    for name, g in groups.items():
+        sup = sum(r.rate or 0.0 for r in out if r.net == name and r.role == "driver")
+        dem = sum(r.rate or 0.0 for r in out if r.net == name and r.role == "consumer")
+        items = {}
+        for r in out:
+            s, d = items.get(r.item, (0.0, 0.0))
+            items[r.item] = (s + (r.rate or 0.0), d) if r.role == "driver" \
+                else (s, d + (r.rate or 0.0))
+        nets[name] = steps.AskNet(name, sup if g.supply is not None or sup else None,
+                                  dem if g.need is not None or dem else None,
+                                  g.total, items)
+    return steps.AskTable(out, nets, "fk.asks table")
+
+
+# -- the way out ----------------------------------------------------------------------------------
+
+def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False):
+    """The carried router's result -> (new layout, RouteRec rows, findings).
+
+    ``res`` is the carried ``Routed`` (None when the call was stopped before it returned, then
+    ``landed`` {net: carriers} holds the nets told to ``on_net``); the carriers become project
+    entities in the layout's system, keyed ``~net/...``. A player's piece comes back as the
+    player's own entity (S3)."""
+    node = car.node
+    src = car.source
+    new_rows = {}
+    if res is not None:
+        for k, e in res.layout.entities.items():
+            if k in car.stand_ins or k in car.layout.entities:
+                continue
+            if owner_kind(key_owner(k)) == "net":
+                new_rows[k] = e
+    else:
+        for net, rows in landed.items():
+            for e in rows:
+                new_rows[e.key] = e
+    # the player's own pieces keep their keys and attributes
+    player = {}
+    for net, es in car.originals.items():
+        for e in es:
+            player[(e.name, src.xy(e), src.dir(e))] = e
+    entities, by_net = {}, {}
+    for k, e in sorted(new_rows.items()):
+        pe = _project_entity(e, node)
+        sig = (pe.name, pe.piece.xy(node), pe.piece.dir(node))
+        if sig in player:
+            pe = player.pop(sig)
+        entities[pe.key] = pe
+        for n in _owner_nets(pe.owner):
+            by_net.setdefault(n, []).append(pe.key)
+    for e in player.values():                       # a player's piece the router left out (S3)
+        entities.setdefault(e.key, e)
+        for n in _owner_nets(e.owner):
+            by_net.setdefault(n, []).append(e.key)
+    rides = dict(getattr(res, "rides", {}) or {})
+    riders = {}
+    for n, hosts in rides.items():
+        for h in hosts:
+            riders.setdefault(h, []).append(n)
+    for k, e in list(entities.items()):
+        n = _owner_nets(e.owner)[0] if _owner_nets(e.owner) else None
+        if n in rides and rides[n] and not e.attr("host"):
+            entities[k] = e.with_attrs(host=sorted(rides[n])[0])
+
+    searched = set(car.groups)
+    drop = [e.key for e in src.entities.values()
+            if owner_kind(e.owner) == "net" and (set(_owner_nets(e.owner)) & searched)
+            and e.owned_by != "player"]
+    layout = src.with_entities(add=entities.values(), remove=drop)
+    layout = layout._replace(nets=tuple(sorted(set(layout.nets) | searched)))
+
+    failed = dict(getattr(res, "failed", {}) or {}) if res is not None else {}
+    failed.update(car.failed)
+    routed = set(getattr(res, "routed", ()) or ()) | set(getattr(res, "passthrough", ()) or ())
+    kept = set(getattr(res, "kept", ()) or ())
+    patched = set(getattr(res, "patched", {}) or {})
+    again = dict(getattr(res, "again", {}) or {})
+    recs, found = [], []
+    cat = car.cat
+    for name in sorted(set(car.groups) | set(car.failed)):
+        keys = tuple(sorted(by_net.get(name, ())))
+        word = plan.word(name) if plan is not None else None
+        if name in failed:
+            why = failed[name]
+            state = UNFINISHED if "gave up" in why else FAILED
+            found.append(Finding("unrouted" if state == FAILED else "unfinished", name, why,
+                                 step="route"))
+            recs.append(RouteRec(name, state, unit, keys, reason=why,
+                                 edges=tuple(car.chosen.get(name, ()))))
+            continue
+        if name in patched or (word == st.GROW and name in kept):
+            state = GROWN if name in patched else KEPT
+        elif word == st.HELD:
+            state = HELD
+        elif name in kept:
+            state = KEPT
+        elif name in routed or keys:
+            state = ROUTED
+        elif stopped:
+            recs.append(RouteRec(name, UNFINISHED, unit, reason="stopped before it was reached (B6)"))
+            continue
+        else:
+            state = FAILED
+            found.append(Finding("unrouted", name, "the router laid no piece", step="route"))
+        cost = 0.0
+        for k in keys:
+            e = entities[k]
+            cost += _PRICE.get(e.name, _HAND if "inserter" in e.name else 1.0)
+        host = sorted(rides.get(name, ()))
+        recs.append(RouteRec(name, state, unit, keys, host=host[0] if host else None,
+                             riders=tuple(sorted(riders.get(name, ()))), cost=cost,
+                             reason=again.get(name, "") if state != KEPT else "",
+                             edges=tuple(car.chosen.get(name, ()))))
+    return layout, tuple(recs), tuple(found)
+
+
+def _owner_nets(owner: str) -> list:
+    return [x for x in owner[1:].replace("+", "|").split("|") if x] \
+        if owner.startswith("~") else []
+
+
+# -- the calls ------------------------------------------------------------------------------------
+
+def _call(car: Carried, options, stop, progress):
+    """Run the carried router. Returns (carried Routed or None, {net: carriers landed},
+    stopped?)."""
+    from .carried import calls
+    landed = {}
+
+    def on_net(net, status, carriers, why, took):
+        if status == "routed":
+            landed[net] = list(carriers)
+        if progress is not None:
+            progress(f"{net}: {status}" + (f" ({why})" if why and status != "routed" else ""))
+
+    if not car.flat.nets:
+        return None, landed, False
+    try:
+        res = calls.route(
+            car.flat, car.layout, car.cat, bounds=car.bounds, limit=car.limit,
+            blocked=car.blocked, patch=car.patch or None, seeds=car.seeds or None,
+            keep=car.keep, ug=car.ug, costs=car.costs or None, net_settings=car.net_settings,
+            asks=car.asks, hands_allow=car.hands_allow, on_net=on_net, stop=stop,
+            progress=progress)
+    except calls.Stopped:
+        return None, landed, True
+    return res, landed, False
 
 
 def route_unit(design, layout, table, unit: str, nets, records, options, stop=None,
-               progress=None):
-    """Search routes for ``nets`` of one unit. Returns (layout, routes, unit record, findings,
-    finished)."""
-    # STUB: to_carried -> carried.route.route_unit -> from_carried
+               progress=None, catalog=None, plan=None, units=()):
+    """Search routes for ``nets`` (group names) of one unit. Returns (layout, routes, unit
+    record, findings, finished)."""
     # TEST: G22 every number handed to the router is read by naming the layout's system
     # TEST: G26 the crossing gives rotated routes of equal cost for a design at turns 0-3
-    raise NotImplementedError
+    from ..build import content
+    from .result import UnitRec
+    if catalog is None:
+        from ..facts.catalog import Catalog
+        catalog = Catalog.load()
+    gs = [g for g in st.groups(design, layout, table, units) if g.name in set(nets)]
+    car = to_carried(design, layout, table, options, catalog, gs, plan, units)
+    res, landed, stopped = _call(car, options, stop, progress)
+    new, recs, found = from_carried(car, res, landed, unit, plan, stopped)
+    # a net grown around what stood that failed is laid again from nothing (S2)
+    again = [r.net for r in recs if r.state == FAILED and plan is not None
+             and plan.word(r.net) == st.GROW and r.net in car.patch]
+    if again and not stopped:
+        plan2 = st.Plan(layout=new, nets=tuple((n, st.FRESH if n in again else w, why)
+                                               for n, w, why in plan.nets))
+        gs2 = [g for g in gs if g.name in again]
+        base = new.with_entities(remove=[e.key for n in again for e in layout.route_of(n)
+                                         if e.owned_by != "player"])
+        car2 = to_carried(design, base, table, options, catalog, gs2, plan2, units)
+        res2, landed2, stopped = _call(car2, options, stop, progress)
+        lay2, recs2, found2 = from_carried(car2, res2, landed2, unit, plan2, stopped)
+        recs = tuple(r for r in recs if r.net not in again) + tuple(
+            _laid_again(r) for r in recs2)
+        found = tuple(f for f in found if f.where not in again) + found2
+        new = lay2
+    recs = tuple(sorted(recs, key=lambda r: r.net))
+    hull = _hull(design, new, catalog, unit, [r.net for r in recs])
+    rec = UnitRec(unit, content.key(unit, tuple((n, getattr(plan, "word", lambda _: "")(n))
+                                                for n in sorted(nets))),
+                  hull=hull, nets=tuple(sorted(nets)))
+    return new, recs, rec, found, not stopped
 
 
-def route_net(design, layout, table, net: str, records, options, stop=None):
+def _laid_again(r):
+    import dataclasses
+    return dataclasses.replace(r, reason=r.reason or "laid again: the standing route could not be grown")
+
+
+def _hull(design, layout, cat, unit, nets):
+    """The cells the unit's entities and routes cover, in the unit's own system (B9, U2)."""
+    node = layout.node
+    try:
+        own = design.node(unit) if unit else design.root
+    except KeyError:                       # a design whose instances have no nodes of their own
+        own = node
+    cells = set()
+    for e in layout.entities.values():
+        o = e.owner
+        inside = (o == unit or o.startswith(unit + "/")) if unit else owner_kind(o) == "instance"
+        if owner_kind(o) == "net":
+            inside = bool(set(_owner_nets(o)) & set(nets))
+        if not inside:
+            continue
+        for c in layout.cells(cat, e):
+            cells.add(node.cell(*c).in_(own).xy(own))
+    return tuple(sorted(cells))
+
+
+def route_net(design, layout, table, net: str, records, options, stop=None, catalog=None,
+              plan=None, units=()):
     """Search a route for one net."""
-    # STUB: to_carried -> carried.route.route_net -> from_carried
-    raise NotImplementedError
+    return route_unit(design, layout, table, "", [net], records, options, stop=stop,
+                      catalog=catalog, plan=plan, units=units)

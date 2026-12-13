@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-__all__ = ["Finding", "Misuse", "Broken", "Result", "DESIGN_BOUND", "LIMITED", "UNRESOLVED"]
+__all__ = ["Finding", "Misuse", "Broken", "Result", "Frozen", "DESIGN_BOUND", "LIMITED", "UNRESOLVED"]
 
 #: the three classes of a shortfall (J3)
 DESIGN_BOUND = "design-bound"
@@ -60,3 +60,19 @@ class Result:
     """
     findings: tuple = field(default=(), kw_only=True)
     lines: tuple = field(default=(), kw_only=True)
+
+
+class Frozen(dict):
+    """A mapping that cannot be changed (B19) and can be stored (B17): what step data holds
+    where it holds a table by name."""
+    __slots__ = ()
+
+    def _no(self, *a, **k):
+        raise TypeError("step data is not changed in place (B19): build a new one")
+    __setitem__ = __delitem__ = clear = pop = popitem = setdefault = update = _no
+
+    def __hash__(self):
+        return hash(tuple(sorted(repr(i) for i in self.items())))
+
+    def __reduce__(self):
+        return (Frozen, (dict(self),))

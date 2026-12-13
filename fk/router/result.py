@@ -30,6 +30,7 @@ class RouteRec:
     cost: float | None = None       # the route's cost, the same under every turn (G26)
     work: int = 0                   # work units spent (U5)
     reason: str = ""                # why it failed or was laid again
+    edges: tuple = ()               # ((port path, Edge), ...): the edges chosen for unpinned ports (G14)
 
 
 @dataclass(frozen=True)

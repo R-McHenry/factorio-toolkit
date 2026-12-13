@@ -12,8 +12,12 @@ the player places pumps.
 """
 from __future__ import annotations
 
+import dataclasses
+
+from . import standing as st
 from .options import Options
-from .result import Routed
+from .result import (FAILED, HELD, KEPT, SKIPPED, ROUTED, GROWN, RouteRec, Routed, UnitRec,
+                     UNFINISHED)
 
 __all__ = ["route", "route_unit", "route_net", "unit_order"]
 
@@ -26,7 +30,7 @@ def unit_order(design, units) -> tuple:
 
 
 def route(design, layout, table, *, units=(), options: Options = Options(), store=None,
-          stop=None, progress=None) -> Routed:
+          stop=None, progress=None, catalog=None) -> Routed:
     """Route a whole design.
 
     ``layout`` is the standing layout: the design's entities and whatever routes stand (the
@@ -35,12 +39,13 @@ def route(design, layout, table, *, units=(), options: Options = Options(), stor
     for unit results, or None (U1, U3). ``stop`` is a callable asked between nets (B6);
     ``progress`` is called with a line for each net (B6).
     """
+    catalog = _catalog(catalog)
     out = None
     recs = ()
     for path in unit_order(design, units):
         out = route_unit(design, layout if out is None else out.layout, table, path,
                          units=units, records=recs, options=options, store=store, stop=stop,
-                         progress=progress, _before=out)
+                         progress=progress, catalog=catalog, _before=out)
         recs = out.units
         if not out.finished:
             break
@@ -51,26 +56,124 @@ def route(design, layout, table, *, units=(), options: Options = Options(), stor
     # TEST: R2 J2 a net that cannot be routed is in Routed.routes as failed with a reason
 
 
+def _catalog(catalog):
+    if catalog is not None:
+        return catalog
+    from ..facts.catalog import Catalog
+    return Catalog.load()
+
+
+def _judge_for(design, layout, table, catalog):
+    from ..judge import calls as judgecalls
+
+    def judge_net(name):
+        return judgecalls.judge_net(design, layout, table, name, catalog=catalog)
+    return judge_net
+
+
 def route_unit(design, layout, table, unit: str, *, units=(), records=(),
                options: Options = Options(), store=None, stop=None, progress=None,
-               _before=None) -> Routed:
+               catalog=None, _before=None, _only=None) -> Routed:
     """Route the nets of one unit ("" is the top level) on ``layout``.
 
     ``records`` are the ``UnitRec`` values earlier calls returned: a unit inside this one is
     worked around by its hull. The result's routes and units hold the earlier calls' rows and
     this unit's.
     """
-    # STUB: standing.plan for the unit's nets; store lookup by the unit's content key (U2);
-    # crossing.route_unit for what is to be searched; merge the records
     # TEST: U1 a unit taken from the store is identical to routing it fresh
     # TEST: U3 a change re-routes only the units whose inputs changed
-    raise NotImplementedError
+    from ..build import content
+    from . import crossing
+    catalog = _catalog(catalog)
+    units = tuple(units)
+    plan = st.plan(design, layout, table, options, _judge_for(design, layout, table, catalog),
+                   units, catalog, unit=unit)
+    mine = {g.name: g for g in st.groups(design, plan.layout, table, units) if g.unit == unit}
+    if _only is not None:
+        mine = {n: g for n, g in mine.items() if n in _only}
+    plan = st.Plan(plan.layout, tuple(r for r in plan.nets if r[0] in mine))
+    searched = sorted(n for n, w, _ in plan.nets if w in (st.FRESH, st.GROW, st.SEEDED))
+    findings, lines, recs = [], [], []
+    for n, w, why in plan.nets:
+        if w == st.SKIP:
+            recs.append(RouteRec(n, SKIPPED, unit, reason=why))
+        elif w == st.KEEP:
+            recs.append(RouteRec(n, KEPT, unit, keys=_keys(plan.layout, n), reason=why))
+        elif w == st.HELD:
+            recs.append(RouteRec(n, HELD, unit, keys=_keys(plan.layout, n), reason=why))
+    layout_out, rows, urec, finished = plan.layout, (), None, True
+    key = content.key("route_unit", unit, plan, tuple(searched),
+                      tuple(sorted((n, mine[n]) for n in searched)),
+                      options, tuple(records))
+    got = store.get("route", key) if store is not None and searched else None
+    if got is not None:
+        layout_out, rows, urec = _unpack(got, plan.layout, catalog)
+    elif searched:
+        layout_out, rows, urec, found, finished = crossing.route_unit(
+            design, plan.layout, table, unit, searched, records, options, stop=stop,
+            progress=progress, catalog=catalog, plan=plan, units=units)
+        findings += list(found)
+        if store is not None and finished:
+            store.put("route", key, _pack(layout_out, plan.layout, rows, urec))
+    else:
+        urec = UnitRec(unit, key[:16], hull=(), nets=())
+    recs += list(rows)
+    for r in rows:
+        lines.append(f"route {r.net}: {r.state}" + (f" ({r.reason})" if r.reason else ""))
+    before_routes = tuple(r for r in (_before.routes if _before else ())
+                          if r.net not in {x.net for x in recs})
+    before_units = tuple(u for u in (_before.units if _before else ()) if u.path != unit)
+    uni = tuple(sorted(before_units + (urec,), key=lambda u: (-u.path.count("/"), u.path)
+                       if u.path else (1, "")))
+    return Routed(layout=layout_out, routes=tuple(sorted(before_routes + tuple(recs),
+                                                         key=lambda r: r.net)),
+                  units=uni, finished=finished,
+                  findings=(tuple(_before.findings) if _before else ()) + tuple(findings),
+                  lines=(tuple(_before.lines) if _before else ()) + tuple(lines))
+
+
+def _keys(layout, net):
+    return tuple(sorted(e.key for e in layout.route_of(net)))
+
+
+def _pack(layout, base, rows, urec):
+    """What the store keeps of a unit's result: the entities the call added and removed as plain
+    values in the layout's system, the route rows and the unit row."""
+    node = layout.node
+    add = [(e.key, e.name, *e.piece.xy(node), e.piece.dir(node), e.attrs)
+           for k, e in layout.entities.items() if base.entities.get(k) != e]
+    gone = [k for k in base.entities if k not in layout.entities]
+    out = []
+    for r in rows:
+        edges = tuple((p, e.at(node)) for p, e in r.edges)
+        out.append(dataclasses.replace(r, edges=edges))
+    return {"add": add, "gone": gone, "rows": tuple(out), "unit": urec,
+            "nets": layout.nets}
+
+
+def _unpack(got, base, catalog):
+    node = base.node
+    from ..layout.record import Entity
+    add = [Entity(k, name, node.piece(x, y, d), tuple(attrs)) for k, name, x, y, d, attrs in
+           got["add"]]
+    layout = base.with_entities(add=add, remove=got["gone"])._replace(nets=got["nets"])
+    rows = tuple(dataclasses.replace(
+        r, edges=tuple((p, node.edge(xy[0], xy[1], side)) for p, (xy, side) in r.edges))
+        for r in got["rows"])
+    return layout, rows, got["unit"]
 
 
 def route_net(design, layout, table, net: str, *, units=(), records=(),
-              options: Options = Options(), stop=None) -> Routed:
+              options: Options = Options(), stop=None, catalog=None) -> Routed:
     """Route one net on ``layout``, leaving every other route as it stands."""
-    # STUB: standing.plan for the one net; crossing.route_net
     # TEST: N5 a fluid run too long is design-bound "needs a pump"
     # TEST: N6 a connection added to a standing net grows its route
-    raise NotImplementedError
+    catalog = _catalog(catalog)
+    units = tuple(units)
+    named = next((g for g in st.groups(design, layout, table, units)
+                  if g.name == net or net in g.parts), None)
+    if named is None:
+        from ..report import Misuse
+        raise Misuse(f"route_net: no net {net!r} in the design")
+    return route_unit(design, layout, table, named.unit, units=units, records=records,
+                      options=options, stop=stop, catalog=catalog, _only={named.name})

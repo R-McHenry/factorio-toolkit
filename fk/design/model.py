@@ -25,10 +25,9 @@ no step's result (U2).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from types import MappingProxyType
 
 from ..geom import Node, Transform, Edge, Box, Cells
-from ..report import Result
+from ..report import Result, Frozen
 
 __all__ = ["NOKEY", "Instance", "Port", "Connection", "Net", "PowerNet", "Signal", "WireEnd",
            "WireNet", "Setting", "Seed", "Design", "DRIVER", "CONSUMER", "EDGE", "CELL", "WIRE",
@@ -36,7 +35,7 @@ __all__ = ["NOKEY", "Instance", "Port", "Connection", "Net", "PowerNet", "Signal
 
 #: field metadata: left out of content keys (M30, U2)
 NOKEY = {"key": False}
-_EMPTY = MappingProxyType({})
+_EMPTY = Frozen({})
 
 DRIVER, CONSUMER = "driver", "consumer"            # N1
 EDGE, CELL, WIRE, POWER = "edge", "cell", "wire", "power"   # the four kinds of port (M16-M19)

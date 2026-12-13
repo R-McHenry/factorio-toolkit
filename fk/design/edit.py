@@ -6,9 +6,8 @@ Anything a script changes is the player's (S1): a net it adds has ``owner="scrip
 from __future__ import annotations
 
 import dataclasses
-from types import MappingProxyType
 
-from ..report import Misuse
+from ..report import Misuse, Frozen
 from . import model as M
 
 __all__ = ["add_instance", "add_net", "add_connection", "alter", "seed", "unroute", "hold",
@@ -18,7 +17,7 @@ __all__ = ["add_instance", "add_net", "add_connection", "alter", "seed", "unrout
 def _with(design, **fields):
     for k, v in fields.items():
         if isinstance(v, dict):
-            fields[k] = MappingProxyType(v)
+            fields[k] = Frozen(v)
     return dataclasses.replace(design, **fields)
 
 

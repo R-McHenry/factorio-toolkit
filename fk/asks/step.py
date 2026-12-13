@@ -30,6 +30,16 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
     from ..report import Finding
     from .table import AskRow, AskNet, PORT, POLICY
     idle = set(not_flowing)
+    rates = {}
+
+    def machine(key):
+        if key not in rates:
+            from . import nominal
+            from ..facts.catalog import Catalog
+            nonlocal catalog
+            catalog = catalog or Catalog.load()
+            rates[key] = nominal.machine_rates(design.layout, design.layout.entities[key], catalog)
+        return rates[key]
     rows, nets, found, lines = [], [], [], []
     for path in sorted(design.nets):
         net = design.nets[path]
@@ -40,7 +50,13 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
                 own[c.port] = 0.0
             elif c.rate is not None:                                            # A5
                 own[c.port] = float(c.rate)
-            elif port is not None and port.rate is not None:                    # M20, A2
+            elif port is not None and port.machine and not port.rate_written:   # M20, A2
+                # the machine's rate of what this connection carries on this net
+                r = machine(port.machine)
+                own[c.port] = sum(abs(r.get(i.split("@")[0], 0.0)) for i in c.items) \
+                    * (c.duty if c.duty is not None else 1.0)
+                from_port.add(c.port)
+            elif port is not None and port.rate is not None:                    # A5
                 own[c.port] = float(port.rate) * (c.duty if c.duty is not None else 1.0)
                 from_port.add(c.port)
             else:

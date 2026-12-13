@@ -208,6 +208,9 @@ def standing_layout(design, committed=None):
     if committed is None:
         return base
     if isinstance(committed, str):
+        import os
+        if not os.path.exists(committed):               # the first build: nothing stands yet
+            return base
         from ..layout import text
         committed = text.load(committed)
     valid = set(design.nets) | {n.joined for n in design.nets.values() if n.joined}
@@ -219,7 +222,10 @@ def standing_layout(design, committed=None):
             continue
         if not all(n in valid for n in _owner_nets(e.owner)):
             continue
-        piece = e.piece if e.piece.node is node else e.piece.in_(node)
+        # a committed file is in the design's own system by its numbers (L2): it is read into
+        # a root of its own, so the numbers are carried across, not transformed
+        own = e.piece.node
+        piece = e.piece if own is node else node.piece(*e.piece.xy(own), e.piece.dir(own))
         add.append(Entity(k, e.name, piece, e.attrs))
     if not add:
         return base
@@ -320,10 +326,11 @@ def _satisfied(judged, net: str):
     return None
 
 
-def plan(design, layout, table, options, judge_net, units=(), catalog=None) -> Plan:
+def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit=None) -> Plan:
     """Sort every net of the design (see the module docstring). ``judge_net`` is the judge's
     call for one net, ``judge_net(name) -> Judged``: a standing route is kept only when the judge
-    says it connects, leaks nothing and meets the net's current asks (S2). None, or a judge that
+    says it connects, leaks nothing and meets the net's current asks (S2). ``unit`` limits the sort
+    to the nets written in that unit (the others are not in the plan). None, or a judge that
     cannot answer (``NotImplementedError``), sends every standing route to be grown: the router
     judges what it grows as it judges what it lays."""
     # TEST: S2 a route that no longer satisfies its net is grown or laid again
@@ -334,8 +341,9 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None) -> P
     # TEST: H2 a change to a host sends its riders to be judged again
     # TEST: H4 a seeded piece on a shared belt is fixed for both nets
     # TEST: U1 the plan depends on the standing layout only through its content
-    gs = groups(design, layout, table, units)
-    names = {p: g.name for g in gs for p in g.parts}
+    every = groups(design, layout, table, units)
+    names = {p: g.name for g in every for p in g.parts}
+    gs = [g for g in every if unit is None or g.unit == unit]
     lay, _found = apply_seeds(layout, design, catalog, names)
     unrouted = set(design.unroute)
     out, judged_cache = {}, {}
