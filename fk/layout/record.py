@@ -126,6 +126,9 @@ class Layout:
     nets: tuple = ()                                   # net paths its keys may name
     covers: tuple = ()                                 # cover names its keys may name
     wires: tuple = ()                                  # (WireRec, ...), canonical order
+    #: the design's own area (M13, I1): a ``Box`` or ``Cells`` of fk.geom, a value of its own
+    #: node (read it with ``.in_(layout.node)``); None: unstated. Every entity stands in it.
+    area: object = None
 
     # -- reading -------------------------------------------------------------------------------
 

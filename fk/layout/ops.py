@@ -31,6 +31,13 @@ def _moved(piece: Piece, src: Node, dst: Node, t: Transform) -> Piece:
     return Piece(x, y, d if d is None and not t.rot else t.dir(d), dst)
 
 
+def _area_moved(area, src: Node, dst: Node, t: Transform):
+    """A layout's own area (``Layout.area``) seen as ``dst``'s, as ``_moved`` moves a record."""
+    if area is None:
+        return None
+    return area.in_(src)._apply(t, dst)
+
+
 def _named(prefix):
     """A function that puts ``prefix/`` before a path."""
     if not prefix:
@@ -61,7 +68,7 @@ def _rename_end(end, rename):
     return rename(key) + (f".{port}" if port else "")
 
 
-def _add_all(into: Layout, entities, insts, nets, covers, wires, what) -> Layout:
+def _add_all(into: Layout, entities, insts, nets, covers, wires, what, area=None) -> Layout:
     ents = dict(into.entities)
     for k, e in entities.items():
         if k in ents:
@@ -74,6 +81,7 @@ def _add_all(into: Layout, entities, insts, nets, covers, wires, what) -> Layout
         ins[p] = r
     return into._replace(
         entities=ents, insts=ins,
+        area=area if getattr(into, "area", None) is None else into.area,
         nets=tuple(sorted(set(into.nets) | set(nets), key=natural_key)),
         covers=tuple(sorted(set(into.covers) | set(covers), key=natural_key)),
         wires=sort_wires(tuple(into.wires) + tuple(wires)))
@@ -107,8 +115,12 @@ def paste(into, layout, x: int, y: int, rot: int = 0, prefix: str = ""):
     wires = [WireRec(name(w.net) if w.colour != "copper" else w.net, w.colour,
                      _rename_end(w.a, lambda k: _rekey(k, name)),
                      _rename_end(w.b, lambda k: _rekey(k, name))) for w in layout.wires]
+    # the pasted layout's own area becomes the result's only where ``into`` states none and the
+    # paste puts it under no instance path (stand_in): under a prefix it is an instance's, whose
+    # area is its inst record (I1)
+    area = None if prefix else _area_moved(getattr(layout, "area", None), src, dst, t)
     return _add_all(into, ents, insts, [name(n) for n in layout.nets], layout.covers, wires,
-                    "paste")
+                    "paste", area)
 
 
 def stand_in(design, layout):
@@ -138,7 +150,8 @@ def turned(layout, rot: int):
     for p, r in layout.insts.items():
         ix, iy = t.cell(r.x, r.y)
         insts[p] = InstRec(p, r.kind, ix, iy, (r.rot + t.rot) % 4, r.area)
-    return layout._replace(node=node, entities=ents, insts=insts)
+    return layout._replace(node=node, entities=ents, insts=insts,
+                           area=_area_moved(getattr(layout, "area", None), src, node, t))
 
 
 def _inside(path, paths):

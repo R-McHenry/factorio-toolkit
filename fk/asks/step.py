@@ -61,9 +61,36 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
         for c in n.connections:
             (as_driver if c.role == DRIVER else as_consumer).setdefault(c.port, []).append(np)
 
-    def stated(np, c):
-        """A connection's own figure where one is stated: (True, figure) or (False, None)."""
+    def mine(c, items):
+        """The items of ``c`` asked for: all of them, or those in ``items`` (a lane-pair port
+        in a net that carries one of its lanes: ``narrow``)."""
+        return tuple(c.items) if items is None else tuple(i for i in c.items if i in items)
+
+    def narrow(np, c):
+        """The items of ``c`` that net ``np`` carries, where that is fewer than ``c`` lists:
+        a port ``in a | b`` that net ``a`` feeds and net ``b`` feeds asks each net its own lane's
+        need (A1, P1); else None, all of them. What a net carries is what the other side of its
+        connections lists (its drivers' items for a consumer, its consumers' for a driver)."""
+        # TEST: P1 a port `in a | b` in nets a and b asks each net the need of its own item
+        if not c.items:
+            return None
+        other = [x for x in design.nets[np].connections if x.role != c.role]
+        if not other or any(not x.items for x in other):
+            return None
+        carried = {i for x in other for i in x.items}
+        got = frozenset(i for i in c.items if i in carried)
+        return got if got and len(got) < len(set(c.items)) else None
+
+    def both(a, b):
+        """Two item filters together (None: no filter)."""
+        return b if a is None else (a if b is None else frozenset(a & b))
+
+    def stated(np, c, items=None):
+        """A connection's own figure where one is stated: (True, figure) or (False, None).
+        ``items``: only these of its items are asked for (None: all)."""
         port = design.ports.get(c.port)
+        if items is not None and c.items and not mine(c, items):
+            return True, 0.0                # none of what is asked for passes here
         # Y11: idle holds net paths and port paths (edit.not_flowing); an entity key is taken too
         if np in idle or c.port in idle or (port is not None and port.machine in idle):
             return True, 0.0
@@ -73,38 +100,39 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
         if port is not None and port.machine and not port.rate_written:         # M20, A2
             r = machine(port.machine)       # the machine's rate of what this connection carries
             # M35: an item at another quality is another item, so by its full name
-            return True, sum(abs(r.get(i, 0.0)) for i in c.items) * duty
+            return True, sum(abs(r.get(i, 0.0)) for i in (mine(c, items) or c.items)) * duty
         if port is not None and port.rate is not None:                          # A5
             return True, float(port.rate) * duty
         return False, None
 
     memo = {}
 
-    def supply(np, seen=()):
-        """What a net's drivers can put into it: a sum, or None where a source has no rate."""
-        if ("s", np) in memo:
-            return memo["s", np]
+    def supply(np, seen=(), items=None):
+        """What a net's drivers can put into it: a sum, or None where a source has no rate.
+        ``items``: of these items only (None: all)."""
+        if ("s", np, items) in memo:
+            return memo["s", np, items]
         total = 0.0
         for c in design.nets[np].drivers():
-            v = out_of(np, c, seen + (np,))
+            v = out_of(np, c, seen + (np,), both(items, narrow(np, c)))
             if v is None:
                 total = None
                 break
             total += v
-        memo["s", np] = total
+        memo["s", np, items] = total
         return total
 
-    def need(np, seen=()):
+    def need(np, seen=(), items=None):
         """What a net's consumers need of it. A consumer with no need of its own beside others
         adds nothing; where no consumer of the net has a need (the chain ends at a sink with no
         rate), the need is unknown (None) and the net's consumers take what is supplied (A9)."""
-        if ("n", np) in memo:
-            return memo["n", np]
-        got = [need_of(np, c, seen + (np,))
+        if ("n", np, items) in memo:
+            return memo["n", np, items]
+        got = [need_of(np, c, seen + (np,), both(items, narrow(np, c)))
                for c in design.nets[np].consumers() if not c.intermittent]
         known = [g for g in got if g is not None]
         total = sum(known) if known or not got else None
-        memo["n", np] = total
+        memo["n", np, items] = total
         return total
 
     def buffer(c):
@@ -112,8 +140,8 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
         out a supply; inside, its in ports are supply."""
         return design.buffer_of(c.port) is not None
 
-    def out_of(np, c, seen=()):
-        ok, v = stated(np, c)
+    def out_of(np, c, seen=(), items=None):
+        ok, v = stated(np, c, items)
         if ok:
             return v
         if buffer(c):
@@ -126,18 +154,18 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
             inner = port is not None and port.kind == "edge" and port.instance and \
                 design.nets[np].scope == port.instance
             return 0.0 if inner else None
-        got = [supply(m, seen) for m in ups]
+        got = [supply(m, seen, items) for m in ups]
         return None if any(g is None for g in got) else sum(got)
 
-    def need_of(np, c, seen=()):
-        ok, v = stated(np, c)
+    def need_of(np, c, seen=(), items=None):
+        ok, v = stated(np, c, items)
         if ok:
             return v
         downs = [] if buffer(c) else \
             [m for m in as_driver.get(c.port, ()) if m != np and m not in seen]
         if not downs:
             return None
-        got = [need(m, seen) for m in downs]
+        got = [need(m, seen, items) for m in downs]
         known = [g for g in got if g is not None]
         return sum(known) if known else None
 
@@ -155,15 +183,16 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
             continue
         own, from_port = {}, set()
         for c in net.connections:
-            ok, v = stated(path, c)
+            only = narrow(path, c)
+            ok, v = stated(path, c, only)
             if ok:
                 own[c.port] = v
                 port = design.ports.get(c.port)
                 if c.rate is None and path not in idle and not (port and port.machine in idle):
                     from_port.add(c.port)
             else:
-                own[c.port] = out_of(path, c, (path,)) if c.role == DRIVER \
-                    else need_of(path, c, (path,))
+                own[c.port] = out_of(path, c, (path,), only) if c.role == DRIVER \
+                    else need_of(path, c, (path,), only)
         got = policy(net, own)
         nets.append(AskNet(path, float(got["total"]), got["supply"], got["need"]))
         for c in sorted(net.connections, key=lambda c: c.port):

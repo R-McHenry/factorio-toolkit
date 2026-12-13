@@ -5,7 +5,8 @@ itself. The invariants are:
 
 - two entities on one cell (two rail pieces may share one: the game builds them overlapping);
 - an entity outside its module's area (the owner instance's ``InstRec.area``, placed by the
-  record's origin and turn);
+  record's origin and turn); and any entity, the player's, a route's or a cover's, outside the
+  design's own area (``Layout.area``, the top level's ``box``: M13) when the layout states one;
 - a key whose owner does not resolve: an instance path that is no ``inst`` row, a ``~net`` (each
   name of a shared ``~a|b``) that is no ``net`` row, a ``+cover`` that is no ``cover`` row, an
   ``=wire`` that no ``w`` row names;
@@ -103,6 +104,7 @@ def invariants(layout, catalog) -> tuple:
     nets, covers = set(layout.nets), set(layout.covers)
     frames = {}
     taken = {}
+    top, top_text = _top_frame(layout)
     for key in sorted(layout.entities, key=natural_key):
         e = layout.entities[key]
         # a duplicate key: the table's key is not the entity's own
@@ -182,7 +184,28 @@ def invariants(layout, catalog) -> tuple:
                 taken[c] = key
             if frame is not None and not frame.contains(*c):
                 out.append(_bad(key, f"cell {c[0]},{c[1]} is outside the area of {owner}"))
+        if top is not None:
+            off = sorted(c for c in cells if not top(c))
+            if off:
+                # TEST: I1 a route piece outside the design's box is refused, named by its key
+                out.append(_bad(key, f"{e.name} at {', '.join(f'{x},{y}' for x, y in off[:4])}"
+                                     + (" ..." if len(off) > 4 else "")
+                                     + f" is outside the design's area {top_text}"))
     return tuple(out)
+
+
+def _top_frame(layout):
+    """(a test of a cell in the layout's system, the area's text) for the design's own area,
+    or (None, "") when the layout states none."""
+    a = getattr(layout, "area", None)
+    if a is None or layout.node is None:
+        return None, ""
+    a = a.in_(layout.node)
+    if hasattr(a, "tuple"):
+        x0, y0, x1, y1 = a.tuple(layout.node)
+        return (lambda c: x0 <= c[0] <= x1 and y0 <= c[1] <= y1), f"{x0},{y0},{x1},{y1}"
+    held = a.cells(layout.node)
+    return (lambda c: tuple(c) in held), f"of {len(held)} cells"
 
 
 # TEST: I1 each of the six, one layout apiece, is refused by the writer and by nothing else

@@ -285,8 +285,10 @@ for i, op in ipairs({__OPS__}) do
       end
     end
     local okp, pf = pcall(function() return e.products_finished end)
+    -- what stands in its input slots: a sushi net's consumer is read as an item arriving
+    local oki, ii = pcall(function() return e.get_inventory(defines.inventory.crafter_input) end)
     out[i] = {pf = okp and pf or 0, recipe = rn or '', bp = e.bonus_progress or 0,
-              prod = e.productivity_bonus or 0}
+              prod = e.productivity_bonus or 0, inp = (oki and ii) and contents(ii) or {}}
   elseif op[1] == 'f' then
     -- a fluid end: op = {'f', ref, fluid, mode, allowance, pad, reset}
     local f = e.get_fluid_segment_fluid(1)

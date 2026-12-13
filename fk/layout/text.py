@@ -1,6 +1,7 @@
 """The canonical ``.fkp`` text of a layout, and the entity line (L1, L3, G5).
 
     fkp 3 <name>                                        the first line
+    area box <x0>,<y0>,<x1>,<y1> | area cells <x>,<y> ... the design's own area, when stated
     inst <path> <kind> origin <x>,<y> rot <r> [box <x0>,<y0>,<x1>,<y1> | shape <x>,<y> ...]
     net <path>
     cover <name>
@@ -14,6 +15,9 @@ name, the ``w`` lines sorted (each with its two ends in natural key order), then
 lines in natural key order; comments are dropped. ``dumps(loads(t)) == t`` for canonical ``t``
 (L3). A value with whitespace, a quote, a backslash or ``#`` is written in shell-style single
 quotes, and a line is read the shell way, so a quoted ``#`` is data, not a comment.
+
+``area`` is the design's own area (M13), in the layout's cells: every entity stands in it (I1).
+A box is its first and last cells; a shape is every cell it holds.
 
 ``inst`` carries its module's area in the instance's own cells about its origin (G25): a box
 (first and last cells) or a shape (the polygon's vertices).
@@ -46,7 +50,7 @@ from .record import Layout, Entity, InstRec, WireRec
 __all__ = ["FkpError", "loads", "dumps", "load", "save", "entity_line", "parse_entity_line",
            "parse_entity_list", "entity_list_text", "natural_key", "DIR_NAMES", "COLOURS",
            "split_end", "canonical_wire", "sort_wires", "record_lines", "area_text",
-           "area_parse", "area_frame"]
+           "area_parse", "area_frame", "top_area_text", "top_area_parse"]
 
 DIR_NAMES = ("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW",
              "NW", "NNW")
@@ -192,6 +196,31 @@ def area_parse(tokens, where):
     raise FkpError(where, f"expected box or shape, got {tokens[0]!r}")
 
 
+def top_area_text(layout) -> str:
+    """A layout's own ``area`` (``Layout.area``) as its line's words after ``area``, in the
+    layout's cells; empty when it states none."""
+    a = getattr(layout, "area", None)
+    if a is None:
+        return ""
+    a = a.in_(layout.node)
+    if hasattr(a, "tuple"):
+        return "box " + _cells.area_text(a.tuple(layout.node))
+    return "cells " + " ".join(f"{x},{y}" for x, y in sorted(a.cells(layout.node)))
+
+
+def top_area_parse(tokens, node, where):
+    """The words after ``area`` -> a ``Box`` or ``Cells`` in ``node``."""
+    from ..geom import Box, Cells
+    if len(tokens) == 2 and tokens[0] == "box":
+        try:
+            return Box(*_cells.area(tokens[1]), node)
+        except ValueError as exc:
+            raise FkpError(where, str(exc)) from None
+    if len(tokens) >= 2 and tokens[0] == "cells":
+        return Cells([_pair(t, where) for t in tokens[1:]], node)
+    raise FkpError(where, "area box x0,y0,x1,y1 | area cells x,y x,y ...")
+
+
 def area_frame(area):
     """An ``InstRec.area`` as a ``Frame`` of the instance's own cells; None for None."""
     if area is None:
@@ -218,6 +247,7 @@ def loads(text: str, name: str = "", path: str = "<fkp>") -> Layout:
     node = None
     ents, insts = {}, {}
     nets, covers, wires = [], [], []
+    area = None
     for n, raw in enumerate(text.splitlines(), 1):
         where = f"{path}:{n}"
         t = _shell(raw, where)
@@ -233,7 +263,11 @@ def loads(text: str, name: str = "", path: str = "<fkp>") -> Layout:
             continue
         word = t[0]
         try:
-            if word == "inst":
+            if word == "area":
+                if area is not None:
+                    raise FkpError(where, "area given twice")
+                area = top_area_parse(t[1:], node, where)
+            elif word == "inst":
                 if len(t) < 7 or t[3] != "origin" or t[5] != "rot":
                     raise FkpError(where, "inst <path> <kind> origin x,y rot r "
                                           "[box x0,y0,x1,y1 | shape x,y x,y ...]")
@@ -274,7 +308,8 @@ def loads(text: str, name: str = "", path: str = "<fkp>") -> Layout:
         raise FkpError(path, "empty text: the first line must be: fkp 3 <name>")
     return Layout(name=head, node=node, entities=ents, insts=insts,
                   nets=tuple(sorted(nets, key=natural_key)),
-                  covers=tuple(sorted(covers, key=natural_key)), wires=sort_wires(wires))
+                  covers=tuple(sorted(covers, key=natural_key)), wires=sort_wires(wires),
+                  area=area)
 
 
 def _entity_of(key, words, node, where) -> Entity:
@@ -295,6 +330,9 @@ def _entity_of(key, words, node, where) -> Entity:
 def record_lines(layout: Layout) -> list:
     """Every line except the entities, in canonical order."""
     out = [" ".join(["fkp", "3"] + ([_quote(layout.name)] if layout.name else []))]
+    top = top_area_text(layout)
+    if top:
+        out.append(f"area {top}")
     for path in sorted(layout.insts, key=natural_key):
         r = layout.insts[path]
         line = ["inst", _quote(r.path), _quote(r.kind), "origin",

@@ -72,7 +72,8 @@ from ..game import server
 from . import standin as S
 
 __all__ = ["adopt", "OracleError", "Measurement", "Connection", "Placement", "Oracle", "measure", "pool",
-           "SURFACE", "FORCE", "CHUNK"]
+           "SURFACE", "FORCE", "CHUNK", "SUSHI_TRICKLE", "JAM_SHARE", "sushi_nets", "sushi_line",
+           "jam_of"]
 
 SURFACE, FORCE = S.SURFACE, S.FORCE
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -90,6 +91,50 @@ LOGISTIC_CHESTS = frozenset({"requester-chest", "passive-provider-chest", "activ
                              "storage-chest", "buffer-chest"})
 CHEST_TYPES = frozenset({"container", "logistic-container", "infinity-container"})
 MACHINE_TYPES = frozenset({"assembling-machine", "furnace", "lab", "rocket-silo"})
+#: items a second of each of its items a sushi net's driver is given (N10: a sushi net's rates
+#: are not asked, so the oracle chooses a modest trickle; provisional call, NOTES.md "Third
+#: corpus batch"). A driver that is a machine makes what it makes.
+SUSHI_TRICKLE = 1.0
+#: a sushi driver that hands on less than this share of its trickle in a window has backed up:
+#: the belt jammed (the oracle adds no circuit, J8; a limit that needs one is the player's)
+JAM_SHARE = 0.5
+
+
+def sushi_nets(design, table) -> tuple:
+    """The nets of ``table`` that are sushi (N7)."""
+    nets = getattr(design, "nets", None) or {}
+    return tuple(sorted({r.net for r in table.rows
+                         if getattr(nets.get(r.net), "sushi", False)}))
+
+
+def sushi_line(nets) -> str:
+    """The head line that says how the oracle drives sushi nets (provisional, N10)."""
+    return (f"sushi: {', '.join(nets)}: each driver is given {SUSHI_TRICKLE:g} of each of its "
+            "items a second; its chests and ends are emptied freely; each consumer is read as "
+            "each item arriving or not, no rate compared; no circuit is added (J8)")
+
+
+def jam_of(net, drivers, short, missing=()) -> Finding:
+    """The finding for a sushi net whose drivers backed up: ``drivers`` ((port, item, gave), ...)
+    handed on under JAM_SHARE of their trickle; ``short`` the ordinary consumer rows ((port,
+    asked, got), ...) under their figure; ``missing`` ((port, item), ...) the sushi consumers an
+    item no longer reaches. With either, the net jammed (``sushi-jam``); with neither, the belt
+    is only full and still feeds every consumer (``sushi-full``, a warning)."""
+    gave = "; ".join(f"{p} gave {g:.3f}/s of its {SUSHI_TRICKLE:g}/s of {it}"
+                     for p, it, g in drivers)
+    if not short and not missing:
+        return Finding("sushi-full", net, f"sushi net {net} backed up: {gave}: the belt is full "
+                       "and takes only what its consumers take; every item still reaches them "
+                       "(the oracle adds no circuit: the limit is the player's)", warning=True)
+    why = []
+    if missing:
+        why.append("no longer arriving: " + ", ".join(f"{it} at {p}" for p, it in missing))
+    if short:
+        why.append("ordinary ends short with it: " + ", ".join(
+            f"{p} {g:.3f}/s of {a:.3f}/s" for p, a, g in short) + " (the jam, not a route fault)")
+    return Finding("sushi-jam", net, f"sushi net {net} jammed: {gave}; " + "; ".join(why)
+                   + "; the oracle adds no circuit, so a limit that needs one is the player's to "
+                   "build")
 
 
 class OracleError(Broken):
@@ -104,6 +149,10 @@ class Measurement(Result):
     ticks: int = 0
     game_version: str = ""
     unmoved: tuple = ()             # Lua mode: connections the script cannot move items for (O7)
+    #: a sushi net's connections over the last window (N10: joining only):
+    #: ((net, port, role, item, arrived), ...); a driver's ``arrived`` says the belt took it
+    arrived: tuple = ()
+    jams: tuple = ()                # the sushi nets that jammed in the last window
 
 
 class Thing(NamedTuple):
@@ -155,6 +204,10 @@ class Connection:
     seen: set = field(default_factory=set)
     pf: int | None = None
     cyc: float = 0.0
+    # a connection of a sushi net (N7, N10): supplied at SUSHI_TRICKLE, read as arrived or not
+    sushi: bool = False
+    inp: dict = field(default_factory=dict)     # a machine's input slots at the last boundary
+    inp0: dict = field(default_factory=dict)    # ... at the window's start
 
 
 @dataclass
@@ -823,6 +876,14 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         p = self._placement(placement, design, table)
         conns = self._lookup(p, port, DRIVER)
         row = self._row(table, port, DRIVER)
+        if rate is None and row is not None and row.net in sushi_nets(design, table):
+            # N10: a sushi net's rates are not asked: a trickle of each item (SUSHI_TRICKLE)
+            # TEST: N10 a sushi driver is metered at SUSHI_TRICKLE of each of its items
+            for c in conns:
+                c.sushi = True
+                k = 1 if item else max(1, len(c.items))
+                self._supply(p, c, SUSHI_TRICKLE * k, item)
+            return
         if rate is None and row is not None:
             pd = design.ports.get(port)
             if row.source == WRITTEN or (row.source == PORT and pd is not None
@@ -864,6 +925,15 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         p = self._placement(placement, design, table)
         conns = self._lookup(p, port, CONSUMER)
         row = self._row(table, port, CONSUMER)
+        if (rate is None and intermittent is None and row is not None
+                and row.net in sushi_nets(design, table)):
+            # N10: a sushi net's consumer is read as arrived or not; its chest or end is
+            # emptied freely, so the oracle's sink is never what stops the belt
+            # TEST: N10 a sushi consumer's chest is drained, not padded to one item
+            for c in conns:
+                c.sushi = True
+                self._sink(p, c, math.inf, False, item)
+            return
         cap = rate if rate is not None else (row.figure if row is not None else None)
         if intermittent is None:
             intermittent = (rate is None and row is not None
@@ -1012,6 +1082,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         for p in self.placements:
             for c in p.connections.values():
                 c.acc, c.seen = {}, set()
+                c.inp0 = dict(c.inp)
         self._window = 0
 
     def _service(self, dt, now, reset=False):
@@ -1089,6 +1160,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                     e.acc["sets"] = e.acc.get("sets", 0) + pf - e.pf
                     e.acc["cycles"] = e.acc.get("cycles", 0.0) + cyc - e.cyc
                 e.pf, e.cyc = pf, cyc
+                e.inp = _counts(g.get("inp"))
                 if g.get("recipe"):
                     e.acc["recipe"] = g["recipe"]
                 continue
@@ -1168,12 +1240,97 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
             else:
                 rows.append(JudgeRow(r.net, r.port, r.role, r.figure, None, got, bool(met),
                                      bool(joined), False))
+        arrived, jams, lines = self._sushi_read(p, design, table, rows, secs, recipes, findings)
         m = Measurement(findings=tuple(findings), rows=tuple(rows), ticks=self._window,
-                        game_version=self.version,
-                        lines=tuple(f"{x.port} ({x.role}): asked {x.asked:.3f}, got "
-                                    + ("-" if x.got is None else f"{x.got:.3f}") for x in rows))
+                        game_version=self.version, arrived=arrived, jams=jams,
+                        lines=tuple(lines.get(i) or (f"{x.port} ({x.role}): asked {x.asked:.3f}, "
+                                    "got " + ("-" if x.got is None else f"{x.got:.3f}"))
+                                    for i, x in enumerate(rows))
+                        + tuple(f.text() for f in findings if f.code in ("sushi-jam", "sushi-full")))
         self._open_window()
         return m
+
+    def _sushi_read(self, p, design, table, rows, secs, recipes, findings):
+        """A sushi net's rows read as joining (N10; provisional, NOTES.md "Third corpus
+        batch"): each item arriving at each consumer, each driver's trickle taken by the belt;
+        a net whose drivers back up is a jam (``jam_of``). ``rows`` are made met by arrival and
+        ``findings`` take the jams, in place. -> (arrived, jams, {row index: line})."""
+        # TEST: N10 a sushi consumer's line names each item arrived or not arrived, no rate
+        # TEST: N10 a sushi driver that hands on under JAM_SHARE of its trickle is a sushi-jam
+        sushi = set(sushi_nets(design, table))
+        if not sushi:
+            return (), (), {}
+        arrived, lines, backed = [], {}, {}
+        for i, r in enumerate(table.rows):
+            if r.net not in sushi:
+                continue
+            conns = [c for c in p.by_port.get((r.port, r.role)) or []
+                     if c.kind != "none" and (c.mode or c.kind == "machine")]
+            if not conns:
+                continue
+            got = self._arrivals(conns, r, secs, recipes)
+            for it, ok, rate in got:
+                arrived.append((r.net, r.port, r.role, it, ok))
+            if r.role == DRIVER:
+                metered = [(it, rate) for it, _ok, rate in got
+                           if any(c.mode == "meter" for c in conns)]
+                for it, rate in metered:
+                    if rate < JAM_SHARE * SUSHI_TRICKLE:
+                        backed.setdefault(r.net, []).append((r.port, it, rate))
+                text = ", ".join(f"{it} {rate:.3f}/s" for it, _ok, rate in got) or "nothing"
+                given = (f"given {SUSHI_TRICKLE:g}/s of each item, " if metered else "")
+                lines[i] = f"{r.port} ({r.role}): sushi net {r.net}, {given}the belt took {text}"
+            else:
+                text = ", ".join(f"{it} {'arrived' if ok else 'not arrived'}"
+                                 for it, ok, _rate in got) or "no item known"
+                lines[i] = f"{r.port} ({r.role}): sushi net {r.net}, {text}"
+            ok_all = bool(got) and all(ok for _it, ok, _rate in got)
+            rows[i] = dataclasses.replace(rows[i], met=ok_all, joined=any(ok for _i, ok, _r in got))
+        short = [(x.port, x.asked, x.got or 0.0) for x in rows
+                 if x.net not in sushi and x.role == CONSUMER and x.asked and not x.met]
+        jams = []
+        for net in sorted(backed):
+            missing = [(port, it) for n, port, role, it, ok in arrived
+                       if n == net and role == CONSUMER and not ok]
+            f = jam_of(net, backed[net], short, missing)
+            findings.append(f)
+            if f.code == "sushi-jam":
+                jams.append(net)
+        return tuple(arrived), tuple(jams), lines
+
+    def _arrivals(self, conns, row, secs, recipes):
+        """((item, arrived, items a second), ...) of a row over the window, item by item: what
+        entered (a consumer) or left (a driver) its chest or end; a machine consumer's inflow is
+        its input slots' change plus what its cycles took; a machine driver's, its products."""
+        out = {}
+
+        def add(it, n):
+            out[it] = out.get(it, 0.0) + n
+        for e in conns:
+            if e.kind == "machine":
+                recipe = e.acc.get("recipe")
+                if not recipe:
+                    for it in row.items or e.items:
+                        add(it, 0.0)
+                    continue
+                if recipe not in recipes:
+                    recipes[recipe] = json.loads(self._send(S.lua_recipe(recipe)))
+                rec = recipes[recipe]
+                if e.role == CONSUMER:
+                    n = e.acc.get("cycles", 0.0)
+                    for it, amount in rec["ingredients"]:
+                        if row.items and it not in row.items:
+                            continue
+                        add(it, max(0.0, e.inp.get(it, 0) - e.inp0.get(it, 0) + n * amount))
+                else:
+                    n = e.acc.get("sets", 0)
+                    for it, amount in rec["products"]:
+                        if not row.items or it in row.items:
+                            add(it, n * amount)
+                continue
+            for it in (row.items or e.supply_items or e.items):
+                add(it, max(0.0, float(e.acc.get(it, 0))))
+        return tuple((it, n > 0.5, n / secs) for it, n in sorted(out.items()))
 
     def _got(self, conns, row, secs, recipes):
         """(items a second, whether an item arrived) of a row over the window."""
@@ -1330,5 +1487,8 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
     head = (force, f"oracle: {warmup} ticks of warmup, then {n_windows} windows of {ticks} ticks"
             + ("" if any(f.code == "not-steady" for f in m.findings) else
                ", the last three agreeing"), power)
+    sushi = sushi_nets(design, table)
+    if sushi:
+        head += (sushi_line(sushi),)
     return dataclasses.replace(m, rows=tuple(rows), lines=head + tuple(m.lines),
                                findings=tuple(m.findings) + tuple(idle))

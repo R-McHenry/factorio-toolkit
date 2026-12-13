@@ -907,7 +907,7 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
             a = a.tuple(a.node) if hasattr(a, "tuple") else tuple(sorted(a.cells(a.node)))
         insts[path] = InstRec(path, inst.kind, t.x, t.y, t.rot, a)
     layout = Layout(name=name, node=el.root, entities=dict(el.entities), insts=insts,
-                    nets=tuple(sorted(el.nets)))
+                    nets=tuple(sorted(el.nets)), area=area)               # I1: the design's box
     lines = [f"{name}: {len(el.instances)} instances, {len(el.ports)} ports, {len(el.nets)} nets, "
              f"{len(el.entities)} entities"]
     lines += [f"  {v.where} {v.text} = {v.value}" for v in el.values]                # M12
