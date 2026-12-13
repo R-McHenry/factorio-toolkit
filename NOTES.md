@@ -1157,3 +1157,8 @@ Language proposals, written up and NOT built (each: the entries that want it):
   its share of the drivers to its share of the consumers, while N3's default asks every driver
   to reach every consumer: hourglass-24to24 now routes in rounds 3 and 4 and the judge says not
   connected.
+- **Wide nets and N3 (overseer's provisional call, NOT seen by Rory).** N3 stands unchanged:
+  under the default every driver reaches every consumer, so a wide net laid as separate belts is
+  rightly judged "not connected" and the shortfall is the router's: it owes a wide net belts that
+  are interconnected. An entry is not rewritten to `any` to pass unless the prototype's entry
+  asked for that mode. hourglass-24to24, -32to16, -32to32 stay unadmitted until then.
