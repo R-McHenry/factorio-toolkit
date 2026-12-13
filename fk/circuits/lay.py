@@ -49,7 +49,7 @@ class Wired(Result):
 
 
 def lay_wires(design, layout, *, pole="small-electric-pole", keep_off=frozenset(), ride=False,
-              span=None, catalog=None) -> Wired:
+              span=None, ride_off=None, catalog=None) -> Wired:
     """Lay every wire of the design onto a layout.
 
     The result is the layout with its circuit wire rows and its ``=wire`` poles replaced by the
@@ -64,6 +64,11 @@ def lay_wires(design, layout, *, pole="small-electric-pole", keep_off=frozenset(
     a network, of a power net or of a module (``power_poles`` says which). A pole carries one
     wire of each colour: a riding wire keeps off a pole another wire of its colour is on, and a
     span that names one is a finding (Y3, Y10). Default: today's, each wire on poles of its own.
+
+    ``ride_off`` (Y18): power poles no riding wire may use, for the rare case where a wire
+    passing through would take a pole another wire needs: pole keys (for every riding wire), or
+    {wire path: pole keys}. A wire's own ends are never kept off. A span that names a pole its
+    wire is kept off is ``Misuse``.
     """
     cat = catalog or _catalog.Catalog.load()
     if not cat.has_entity(pole) or A.kind_of(cat, pole) != "electric-pole":
@@ -72,6 +77,7 @@ def lay_wires(design, layout, *, pole="small-electric-pole", keep_off=frozenset(
     keep = [e.key for e in layout.entities.values() if owner_kind(e.owner) == "wire"]
     base = layout.with_entities(remove=keep) if keep else layout
     riding, span = _riding(wires, base, cat, ride, span)
+    off_all, off_by = _ride_off(wires, base, ride_off, span)
     rows = [w for w in base.wires if w.colour == "copper"]
     spots = Spots(base, cat, keep_off)
     psize = cat.size(pole)
@@ -93,7 +99,10 @@ def lay_wires(design, layout, *, pole="small-electric-pole", keep_off=frozenset(
     for path in order:
         net = wires[path]
         if path in riding:
-            got = _ride(net, base, cat, pole, spots, riders, span.get(path, ()),
+            off = off_all | off_by.get(path, frozenset())
+            got = _ride(net, base, cat, pole, spots,
+                        [r for r in riders if r[0] not in off] if off else riders,
+                        span.get(path, ()),
                         taken.get(net.colour, {}))
         else:
             got = _lay_one(net, base, cat, pole, psize, spots)
@@ -120,6 +129,30 @@ def lay_wires(design, layout, *, pole="small-electric-pole", keep_off=frozenset(
     return Wired(layout=out, laid=tuple(sorted(laid, key=A.natkey)),
                  failed=tuple(sorted(failed, key=A.natkey)), findings=tuple(findings),
                  lines=tuple(t for _k, t in sorted(lines)))
+
+
+def _ride_off(wires, layout, ride_off, span):
+    """``ride_off`` checked: (keys every riding wire keeps off, {path: keys}). A key that is no
+    entity of the layout, a path that names no wire, or a span over a kept-off pole is
+    ``Misuse``."""
+    if not ride_off:
+        return frozenset(), {}
+    if isinstance(ride_off, dict):
+        every, by = frozenset(), {p: frozenset([k] if isinstance(k, str) else k)
+                                  for p, k in ride_off.items()}
+    else:
+        every, by = frozenset([ride_off] if isinstance(ride_off, str) else ride_off), {}
+    for p in by:
+        if p not in wires:
+            raise Misuse(f"lay_wires: ride_off names {p!r}, which is no wire of the design")
+    for k in sorted(every.union(*by.values()) if by else every):
+        if k not in layout.entities:
+            raise Misuse(f"lay_wires: ride_off names {k!r}, which is no entity of the layout")
+    for p, keys in span.items():
+        hit = sorted(set(keys) & (every | by.get(p, frozenset())))
+        if hit:
+            raise Misuse(f"lay_wires: wire {p!r} spans {hit[0]!r}, which ride_off keeps it off")
+    return every, by
 
 
 def _riding(wires, layout, cat, ride, span):

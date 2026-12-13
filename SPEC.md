@@ -975,8 +975,9 @@ former neighbours to each other.
   the poles nearest its ends, with poles of the wire's own only where they leave a gap, as few
   as can join it. A script may also have a wire laid to every pole of a set it names (every
   power pole, those of one power net or network, those that serve one instance), so one signal
-  reaches them all. A power pole that carries a circuit wire stays the power cover's: its
-  copper wires and the power check are unchanged (Q11, Y13).
+  reaches them all, and may name poles a riding wire keeps off. A power pole that carries a
+  circuit wire stays the power cover's: its copper wires and the power check are unchanged
+  (Q11, Y13).
 - **Y19.** A pole carries at most one wire of each colour: two wires of one colour on one pole
   are one network in the game. A riding wire keeps off a pole another wire of its colour is
   on. A wire that must reach such a pole is reported and not laid (Y10), and two wires of one

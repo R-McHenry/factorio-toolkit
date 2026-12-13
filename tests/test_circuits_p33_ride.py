@@ -120,6 +120,27 @@ class Ride(unittest.TestCase):
         self.assert_in_reach(w.layout)
         self.assertIn("on ", w.lines[0])
 
+    def test_Y18_a_riding_wire_keeps_off_the_poles_the_script_names(self):
+        """Y18: ``ride_off`` names power poles a riding wire may not use: it goes round on the
+        others, or on poles of its own; by wire path too; a span over a kept-off pole and a
+        key that is no entity are Misuse."""
+        free = lay_wires(self.d, self.lay, ride=True, catalog=CAT)
+        used = sorted(poles_on(free.layout, "s"))
+        off = used[len(used) // 2]
+        for arg in ([off], off, {"s": [off]}):
+            w = lay_wires(self.d, self.lay, ride=True, ride_off=arg, catalog=CAT)
+            self.assertEqual(w.findings, ())
+            self.assertNotIn(off, poles_on(w.layout, "s"))
+            self.assertEqual(len(joined(w.layout, "s")), 1)
+            self.assertTrue({"m/c", "m/l"} <= joined(w.layout, "s")[0])
+            self.assert_in_reach(w.layout)
+        with self.assertRaises(Misuse):
+            lay_wires(self.d, self.lay, span={"s": [off]}, ride_off=[off], catalog=CAT)
+        with self.assertRaises(Misuse):
+            lay_wires(self.d, self.lay, ride=True, ride_off=["no/such"], catalog=CAT)
+        with self.assertRaises(Misuse):
+            lay_wires(self.d, self.lay, ride=True, ride_off={"nowire": [off]}, catalog=CAT)
+
     def assert_in_reach(self, lay):
         for r in lay.wires:
             if r.colour == "copper":
