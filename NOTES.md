@@ -97,6 +97,7 @@ Decisions:
 - (Rory, docket card 0012, 12-13) the shared-hand warning: "I was confused and just repeating the leak. Since we already have that we dont need a warning here." No shared-hand warning is built; the judge's leak finding (by net, after the lane work) covers it. This withdraws the warning asked for at `78b70c5`; the rest of that entry stands.
 - (Rory, docket card 0008, 12-13) reach `any`: "Yes, by what stands": a belt end loaded on both lanes is a belt, a one-lane belt end and a hand are a lane, read from the belt's own loading. A capacity count for sizing the net, not a rate promise. Written into N3.
 - (Rory, docket card 0013, which replaced 0009, 12-13) a rider when its host is laid again: "Confirm: a rider keeps standing pieces that still meet its asks; laid again only where they do not. H2 gains the sentence". Written into H2.
+- `HEAD-RB` s, router rework, phases G, K and M landed (Rory: "a new form that is compatible with the latest and using integer cell coordinates"): the search holds whole cells; 4,424 dead lines cut; `crossing.py`'s policy is out in `problem, ground, settings, readings, answer, ends, tiers, lanes, unit, again` (13 pure moves). All 33 corpus designs at every round and the story's 34 layouts byte-identical at every step. Left in `crossing`: `_fkp_entity`, `to_carried`, `_call` - the deletion phase (D, N) is next. [Router rework A, Router rework B]
 
 ## Shape
 
@@ -2937,3 +2938,41 @@ poles standing are exactly the cover's 4). Scratch:
   landfill ghosts; direct placement refuses with `place-refused`). Pass 30's behaviour went into
   SPEC as X10's "what a paste reports" sentence, X12's refusal with the reason and X13's refused
   quarter turn; Z1/Z6 cliff and pump sentences were not added (another card).
+
+## Router rework B
+
+- `crossing.py`'s policy moved out verbatim into router modules of their own (rework phase M,
+  one commit a move, each byte-identical on the 33 corpus entries, every round, and the story).
+  Older notes name `crossing.<fn>`; the names now live here:
+  - `problem`: `Stopped`, `_Machine`, `_FNet`, `_Inst`, `_Flat`, `Carried`.
+  - `ground`: `_MARGIN`, `_unit_cells`, `_leaf_area_cells`, `_area_cells`, `_scope_cells`,
+    `_choose_edge`; `pose` (to_carried's ground block: blocked, box, bounds, scope cells).
+  - `settings`: `settings_of`, `_hands_allow`; `pose` (to_carried's settings block: net
+    settings, hands, ug, no_ground, costs).
+  - `readings`: `_JUDGED` (the one cache), `_JUDGED_MAX`, `_attr_word`, `_layout_sig`,
+    `judge_net`, `net_met`.
+  - `answer`: `_PRICE`, `_HAND`, `_project_entity`, `from_carried`, `_owner_nets`, `_lane_alias`,
+    `_part_renamed`, `_renamed`.
+  - `ends`: `_BELT`, `_PIPE`, `_EDGE_CARRIERS`, `_owner_rot`, `_Carrier`, `_FEED`, `_belts_of`,
+    `_closure`, `_port_cells`, `_BELT_KINDS`, `_split`, `_line_end`, `_hand_missing`,
+    `cellsets_of`, `_carried`, `_carried_fluid`, `_reduce`, `_carrier_end`, `_reach`, `_end`,
+    `_PIPES`, `_pipe_continue`, `_pipe_end`, `_own_seed`, `_machine_end`, `_flat`, `_need_inst`,
+    `_ask_table`; `pose` (to_carried's ends loop for one group).
+  - `tiers`: `_TIER_PREFIX`, `_tiers`, `_top_rate`, `_lane_cap_of`, `_lane_need`, `retier`.
+  - `lanes`: `_lane_group`, `_lane_apart`, `_lane_targets`, `_belt_end_loads`,
+    `_whole_belt_share`, `_driver_lanes`, `_lines_lane_need`, `_live_lanes`, `_lane_names`,
+    `_pair_names`, `_pair_entity`, `_patched`; `pose` (to_carried's lane, width and pair block,
+    a `return` where it said `continue`).
+  - `unit`: `Prepared`, `_VIEW`, `_frame_signature`, `_view`, `_frame_of`, `_rebased`,
+    `_carried_key`, `prepare`, `route_unit`, `_CELL_TEXT`, `_unframed`, `_finding_unframed`,
+    `_search` (whole: the first search and the second loop's order), `_hull`, `route_net`.
+  - `again`: `_riders_kept`, `_name_rider`, `_BUSY_BOOST`, `_shortfall`, `_busy_again`, `_met`,
+    `_laid_again`.
+  - still in `crossing`: `_fkp_entity`, `to_carried` (the problem posed: becomes
+    `problem.pose` in the forms phase) and `_call` (merges with `carried/calls.route`).
+- `lanes` and `tiers` read each other (`retier` -> `_lines_lane_need` -> `_driver_lanes` ->
+  `_top_rate`): each imports the other at its end, after its own definitions.
+- `calls.py` reads `unit`, `tiers`, `readings`; `crossing` re-imports every moved name but
+  `unit`'s and `again`'s (they import `crossing.to_carried` / `_call`, so a re-import would be a
+  cycle). Tests that reached `crossing._x` read the new module (the patched names too:
+  `tiers._lane_group`, `lanes._belt_end_loads`).
