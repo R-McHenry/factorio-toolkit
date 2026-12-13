@@ -1,0 +1,100 @@
+"""fk.facts.rates: the figures SPEC F2/Q9 name, each read from the data (thin; one place to ask)."""
+from __future__ import annotations
+
+import math
+
+from . import catalog as _catalog
+from . import facts as _facts
+
+__all__ = ["belt_lane_rate", "inserter_rate", "pump_rate", "wire_reach", "supply_area",
+           "logistic_radius", "construction_radius", "beacon_effect_area", "ROTATION"]
+
+#: Turns per tick (2.0.77), for a catalog row without ``rotation_speed``.
+ROTATION = {"burner-inserter": 0.013, "inserter": 0.014, "long-handed-inserter": 0.02,
+            "fast-inserter": 0.04, "bulk-inserter": 0.04, "stack-inserter": 0.04}
+_OWN_HAND = {"stack-inserter": 4}
+_BULK = frozenset({"bulk-inserter", "stack-inserter"})
+#: Dropping onto a moving belt: each item past the first two waits a quarter tile of belt travel.
+_ITEM_TILES = 0.25
+_SLOWEST_BELT = "transport-belt"
+_SLOWEST_SPEED = 0.03125
+
+_DEFAULT = None
+
+
+def _cat(cat):
+    global _DEFAULT
+    if cat is not None:
+        return cat
+    if _DEFAULT is None:
+        _DEFAULT = _catalog.Catalog.load()
+    return _DEFAULT
+
+
+def belt_lane_rate(name, cat=None):
+    """Items/s one lane of a belt, underground or splitter of ``name`` carries."""
+    return float(_cat(cat).entity(name)["belt_speed"]) * 60 * 4
+
+
+def _belt_speed(cat, onto_belt):
+    name = onto_belt if isinstance(onto_belt, str) else _SLOWEST_BELT
+    if cat.has_entity(name) and cat.entity(name).get("belt_speed"):
+        return float(cat.entity(name)["belt_speed"])
+    return _SLOWEST_SPEED
+
+
+def inserter_rate(name, hand=1, bulk_hand=1, onto_belt=False, cat=None, turn=0.5):
+    """Items/s an inserter moves: one hand per swing. ``onto_belt``: the drop is onto a moving
+    belt, of this name (True: the slowest belt). ``hand``: non-bulk hand size (1 + the force's
+    inserter bonus), ``bulk_hand``: the bulk one; a stack inserter adds its own 4. ``turn``: the
+    share of a full turn from pickup to drop. None for an inserter of unknown rotation speed."""
+    cat = _cat(cat)
+    row = cat.entity(name) if cat.has_entity(name) else {}
+    rot = row.get("rotation_speed", ROTATION.get(name))
+    if rot is None:
+        return None
+    bulk = bool(row.get("bulk", name in _BULK))
+    own = int(row.get("stack_size_bonus", _OWN_HAND.get(name, 0)) or 0)
+    n = (bulk_hand if bulk else hand) + own
+    swing = max(2, 2 * math.floor(turn / rot + 1e-9))
+    if onto_belt:
+        swing += max(0, n - 2) * _ITEM_TILES / _belt_speed(cat, onto_belt)
+    return 60.0 / swing * n
+
+
+def pump_rate(name):
+    """Fluid per second a pump of ``name`` moves."""
+    # STUB: units/s of an offshore pump (1200/s in the game) and a pump (1200/s); the measured
+    # data files carry no pumping_speed, so it must be read from the game and added to facts.json.
+    raise NotImplementedError
+
+
+def wire_reach(name=None, cat=None):
+    """How far a wire reaches from entity ``name`` (a pole's max_wire_distance, else the
+    entity's circuit wire_reach); with no name, the game's usual circuit reach."""
+    if name is None:
+        return _facts.wire_reach()
+    row = _cat(cat).entity(name)
+    if row.get("max_wire_distance") is not None:
+        return float(row["max_wire_distance"])
+    return float(((row.get("circuit") or {}).get("wire_reach")) or _facts.wire_reach())
+
+
+def supply_area(name, cat=None):
+    """The supply area distance of an electric pole (tiles from its centre)."""
+    return float(_cat(cat).pole_supply(name))
+
+
+def logistic_radius(roboport="roboport", cat=None):
+    return float(_cat(cat).entity(roboport).get("logistic_radius") or 0)
+
+
+def construction_radius(roboport="roboport", cat=None):
+    return float(_cat(cat).entity(roboport).get("construction_radius") or 0)
+
+
+def beacon_effect_area(name="beacon", cat=None):
+    """Tiles a beacon's effect reaches beyond its own box (supply_area_distance)."""
+    row = _cat(cat).entity(name)
+    d = row.get("supply_area_distance")
+    return float(d if d is not None else _facts.entity(name)["supply_area_distance"])

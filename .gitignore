@@ -4,3 +4,5 @@ __pycache__/
 
 # the earlier implementation, kept beside the project as read-only material
 prototype/
+*.pyd
+native/fkroute/target/

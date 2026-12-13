@@ -1,0 +1,181 @@
+"""The run context ``fk build`` puts around a script, and the ``step`` wrapper (B6, B17, B20,
+B21, J5, J6, U6, B10, B15).
+
+``fk build`` runs a script as Python would, with a ``Run`` current. Every toolkit step a script
+calls is wrapped by :func:`step`; with a run current the wrapper:
+
+- **saves** each step's result as the step returns, keyed by the content of the step's inputs
+  and options, and gives back a saved result in place of running a step whose inputs are as
+  they were (B17, B20, U1-U3);
+- says a **progress** line and writes a report for every step, with the step's time (U6), and
+  takes a **stop** request before a step and between nets (B6);
+- gathers every **finding** of every step, the script's own among them (B10), and each patch
+  that misses, by name (B15);
+- ends the build with the **verdict** line; when the script did not call the judge it judges the
+  last step's result as saved (J5).
+
+The run context holds no build data and changes nothing the script computes (B21). With no run
+current the wrapper calls the step and returns its result: the same values, nothing saved,
+reported or judged.
+
+The toolkit never stops a build on a finding (J6); a script may (``stop_on``).
+"""
+from __future__ import annotations
+
+import contextvars
+import functools
+import os
+import time
+
+from ..report import Finding
+from . import content
+from .store import Store
+
+__all__ = ["Run", "Stopped", "current", "step", "say", "finding", "stop_requested", "run_script",
+           "BuildResult"]
+
+_current: contextvars.ContextVar = contextvars.ContextVar("fk_run", default=None)
+
+
+class Stopped(Exception):
+    """The build was stopped: by a stop request (B6) or by the script's own choice (J6)."""
+
+
+def current():
+    """The run context, or None when a script runs without one (B21)."""
+    return _current.get()
+
+
+class Run:
+    """One build's run context. It holds where to save and report, and what was said; it holds
+    no build data (B21) beyond the last judged or judgeable result's key for the closing
+    verdict (J5)."""
+
+    def __init__(self, out: str, store: Store | None = None, fresh: bool = False, echo=print):
+        self.out = out
+        self.store = store if store is not None else Store(os.path.join(out, "store"))
+        if fresh:
+            self.store.clear()
+        self.echo = echo
+        self.findings: list = []        # every finding of every step, in order
+        self.steps: list = []           # (name, key, seconds, reused)
+        self.misses: list = []          # patch names that missed (B15)
+        self.verdict = None             # the last Judged's verdict
+        self.last = None                # (step name, result) of the last step, for J5
+        self.stop_file = os.path.join(out, "stop")
+
+    # -- progress and stop (B6) ---------------------------------------------------------------
+
+    def say(self, line: str):
+        self.echo(line)
+        os.makedirs(self.out, exist_ok=True)
+        with open(os.path.join(self.out, "progress.txt"), "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+
+    def stop_requested(self) -> bool:
+        return os.path.exists(self.stop_file)
+
+    def report(self, name: str, lines):
+        """Write a step's report (B20)."""
+        os.makedirs(self.out, exist_ok=True)
+        with open(os.path.join(self.out, name + ".txt"), "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(lines) + ("\n" if lines else ""))
+
+    # -- the closing verdict (J5) ---------------------------------------------------------------
+
+    def close(self) -> str:
+        """End the build with the verdict line. When the script did not call the judge, judge
+        the last step's result as saved."""
+        # STUB: if self.verdict is None and self.last holds a layout: find the design and the ask
+        # table among the saved results the last step came from and call fk.judge.judge; fold
+        # findings with a shortfall class into the counts; write out/findings.txt and say the
+        # verdict line
+        # TEST: J5 a script that never calls judge still ends with a verdict line
+        raise NotImplementedError
+
+
+def say(line: str):
+    """A progress line from a step or a script."""
+    run = current()
+    if run is not None:
+        run.say(line)
+
+
+def stop_requested() -> bool:
+    """Asked by the router between nets (B6). Always False without a run."""
+    run = current()
+    return run is not None and run.stop_requested()
+
+
+def finding(code: str, where: str, msg: str, **kw) -> Finding:
+    """A script's own finding (B10): it appears in the same report and verdict as the
+    toolkit's."""
+    f = Finding(code, where, msg, step=kw.pop("step", "script"), **kw)
+    run = current()
+    if run is not None:
+        run.findings.append(f)
+    return f
+
+
+def step(name: str, *, save: bool = True, judged: bool = False):
+    """Wrap a step function for the run context. ``save=False`` for steps that are reports
+    (pictures, V9) or that write files."""
+    def wrap(fn):
+        @functools.wraps(fn)
+        def call(*args, **kwargs):
+            run = current()
+            if run is None:
+                return fn(*args, **kwargs)                      # B21
+            if run.stop_requested():
+                raise Stopped(f"stop requested before {name}")  # B6
+            k = None
+            got = None
+            if save:
+                try:
+                    k = content.key(name, content.code_key(), args, kwargs)
+                    got = run.store.get("step", k)
+                except TypeError:
+                    k = None                                    # not step data: run, do not save
+            reused = got is not None
+            t0 = time.perf_counter()                            # U6: reported, never stored
+            if not reused:
+                got = fn(*args, **kwargs)
+                if k is not None and getattr(got, "finished", True):   # U5
+                    run.store.put("step", k, got)               # B17
+            secs = time.perf_counter() - t0
+            run.steps.append((name, k, secs, reused))
+            fs = tuple(getattr(got, "findings", ()))
+            run.findings.extend(fs)
+            run.report(name, list(getattr(got, "lines", ())))
+            run.say(f"{name}: {len(fs)} findings, {secs:.1f}s" + (" (saved)" if reused else ""))
+            run.last = (name, got)
+            if judged:
+                run.verdict = got.verdict
+            return got
+        call.step_name = name
+        call.plain = fn
+        return call
+    return wrap
+
+
+class BuildResult:
+    """What ``fk build`` returns (B3, B7): the layouts written, the findings, the verdict."""
+
+    def __init__(self, written, findings, verdict, steps, stopped=False):
+        self.written, self.findings, self.verdict = tuple(written), tuple(findings), verdict
+        self.steps, self.stopped = tuple(steps), stopped
+
+
+def run_script(script: str, out: str | None = None, *, fresh: bool = False, argv=(),
+               echo=print) -> BuildResult:
+    """``fk build SCRIPT``: run a build script under a run context (B6, B20).
+
+    With no script path that exists, the default build runs (B5).
+    """
+    # STUB: make Run(out or <script folder>/out), set _current, runpy.run_path(script,
+    # run_name="__main__") with sys.argv set, catch Stopped, then run.close(); FkSyntaxError and
+    # Broken propagate as the only things that stop a build by themselves (J6)
+    # TEST: B6 progress from every step; a stop request is honoured between steps and nets
+    # TEST: B20 the four duties; B21 the script's values equal a bare run's
+    # TEST: J6 a finding of any code does not stop the build
+    raise NotImplementedError

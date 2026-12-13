@@ -1,0 +1,263 @@
+"""The syntax tree of ``.fk`` source (M1). Every node keeps its source line.
+
+The grammar (the parser's docstring has it in full)::
+
+    file     := (import | kind | module | param | stmt)*      # the top level is itself a design (M1)
+    import   := 'import' Name (',' Name)* 'from' STRING        # M2
+    kind     := 'kind' Name '=' Kind ('<' args '>')?           # M7
+    param    := 'param' name ('=' value)?                      # a file's parameter (M8)
+    module   := 'module' Name ('<' mparams '>')? area? '{' stmt* '}'     # M13
+    area     := 'box' '(' e ',' e ')' '(' e ',' e ')' | 'shape' ('(' e ',' e ')')+   # G25, M13
+    stmt     := inst | port | net | power | signal | wire | set | seed | unroute | data
+    inst     := name '=' Kind ('<' args '>')? '@' '(' e ',' e (',' 'rot' e)? ')' data?     # M5
+    port     := 'port' name ':' ('in' | 'out') items? portat ('rate' '=' rate)? data?     # M16, M17, M20
+              | 'port' name ':' 'wire' entity '.' connector                               # M18
+              | 'port' name ':' 'power' entity '.' connector                              # M19
+    portat   := '@' side lane? | '@' '(' e ',' e ',' side lane? ')'                       # G14 edge port
+              | '@' 'cells' ('(' e ',' e ')')+ | '@' 'cells' 'box' '(' e ',' e ')' '(' e ',' e ')'   # M17
+    net      := 'net' name word* ':' conns '->' conns data?                               # M23, M24
+    conn     := ref ('rate' '=' rate)? 'intermittent'? ('duty' '=' e)?                    # A5, A6, M25, A2
+    power    := 'power' name ':' ref '->' ref                                             # M26
+    signal   := 'signal' name ('=' word)?                                                 # Y1
+    wire     := 'wire' name ('red' | 'green') ':' ends '->' ends                          # Y3, Y4
+    set      := 'set' entity ':' field '=' value (',' field '=' value)*                   # M28, Y8
+    seed     := 'seed' net ':' entity-line                                                # S4
+    unroute  := 'unroute' net                                                             # S4
+    data     := 'data' '{' key '=' value (',' key '=' value)* '}'                         # M30
+    ref      := name index? ('/' name index?)* ('.' name)?        index := '[' (int | '*') ']'   # M3, M22
+    rate     := e '/' ('s' | 'min' | 'h') | '(' e ')' '/' unit | '0'                      # M10
+    e        := number | '$' name | e op e | '(' e ')' | fn '(' e (',' e)* ')'            # M9
+
+The core kinds are ``Stack`` and ``Literal`` (M6); every other kind is a module or a ``kind``
+line's name.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+__all__ = ["Expr", "Rate", "Ref", "Area", "Place", "Data", "Import", "KindDef", "Param", "Inst",
+           "PortAt", "Port", "Conn", "Net", "PowerNet", "Signal", "WireEnd", "Wire", "Set",
+           "Seed", "Unroute", "Module", "File", "REACH_MODES", "NET_WORDS", "CORE_KINDS"]
+
+#: N3
+REACH_MODES = ("reach belt", "reach lane", "balance belt", "balance lane", "any")
+#: M24: the words a net may carry beside its reach mode
+NET_WORDS = ("hold", "limited")
+#: M6
+CORE_KINDS = ("Stack", "Literal")
+
+
+@dataclass(frozen=True)
+class Expr:
+    """A number expression over parameters (M9): kept as its text and its parsed tree, evaluated
+    per instance by ``fk.lang.expr``. A plain number is an Expr with no parameters."""
+    text: str
+    tree: tuple            # ("num", v) | ("param", name) | (op, a, b) | ("call", fn, args)
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Rate:
+    """``rate=`` as written: an expression and its unit, written outside the expression (M10)."""
+    expr: Expr
+    per: str = "s"         # "s" | "min" | "h"
+
+
+@dataclass(frozen=True)
+class Ref:
+    """A path as written (M3): instance names, each with an optional Stack index (M22), then an
+    optional port or connector name. ``index`` is an int, ``"*"`` or None for each part."""
+    parts: tuple           # ((name, index), ...)
+    port: str | None = None
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Area:
+    """``box (x0,y0) (x1,y1)`` or ``shape (x,y) ...`` about the origin (G25, M13). The cells may
+    be expressions."""
+    kind: str              # "box" | "shape"
+    cells: tuple           # ((Expr, Expr), ...): two for a box, the vertices for a shape
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Place:
+    """``@(x, y, rot r)`` (G8, M5)."""
+    x: Expr
+    y: Expr
+    rot: Expr | None = None
+
+
+@dataclass(frozen=True)
+class Data:
+    """``data { key = value, ... }`` (M30): given no meaning."""
+    items: tuple           # ((key, value), ...)
+
+
+@dataclass(frozen=True)
+class Import:
+    names: tuple
+    file: str
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class KindDef:
+    """``kind Name = Kind<args>`` (M7)."""
+    name: str
+    kind: str
+    args: tuple = ()       # ((name, value), ...); a value is an Expr, a word, a string or a Rate
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Param:
+    """A parameter of a module or a file, with or without a default (M8)."""
+    name: str
+    default: object = None
+    has_default: bool = False
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Inst:
+    """``name = Kind<args> @(x, y, rot r)`` (M5)."""
+    name: str
+    kind: str
+    args: tuple
+    at: Place
+    data: Data | None = None
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class PortAt:
+    """Where a port stands (G13, G14, M16, M17).
+
+    An edge port: ``side`` and maybe ``lane``, pinned when ``cell`` is given. A cell port:
+    ``cells`` (a list of cells) or ``box`` (two cells).
+    """
+    side: str | None = None
+    lane: str | None = None        # "L" | "R"
+    cell: tuple | None = None      # (Expr, Expr)
+    cells: tuple | None = None     # ((Expr, Expr), ...)
+    box: tuple | None = None       # ((Expr, Expr), (Expr, Expr))
+
+
+@dataclass(frozen=True)
+class Port:
+    """A port line (M16-M20). ``kind`` is ``edge``, ``cell``, ``wire`` or ``power``."""
+    name: str
+    kind: str
+    way: str | None = None         # "in" | "out" (G15)
+    items: tuple = ()              # lanes of items: ((left...), (right...)) or ((items...),)
+    at: PortAt | None = None
+    rate: Rate | None = None       # the port's own ask (A5, M20)
+    entity: str | None = None      # wire and power ports: an entity of the module's Literal
+    connector: str | None = None
+    data: Data | None = None
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Conn:
+    """One connection of a net as written (M23, M24)."""
+    ref: Ref
+    rate: Rate | None = None
+    intermittent: bool = False
+    duty: Expr | None = None
+
+
+@dataclass(frozen=True)
+class Net:
+    """``net name [words]: drivers -> consumers`` (M23)."""
+    name: str
+    drivers: tuple
+    consumers: tuple
+    reach: str | None = None       # one of REACH_MODES, None for the default (N3)
+    hold: bool = False             # S5
+    limited: bool = False          # M24
+    data: Data | None = None
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class PowerNet:
+    """``power labs: sw.right -> labfield.power`` (M26)."""
+    name: str
+    source: Ref
+    target: Ref
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Signal:
+    """``signal x`` or ``signal x = signal-T`` (Y1)."""
+    name: str
+    pinned: str | None = None
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class WireEnd:
+    """One end of a wire (Y4): a connector of a named entity of the module's Literal, or a wire
+    port of an instance."""
+    ref: Ref
+    connector: str | None = None
+
+
+@dataclass(frozen=True)
+class Wire:
+    """``wire NAME red|green: drivers -> readers`` (Y3)."""
+    name: str
+    colour: str
+    drivers: tuple
+    readers: tuple
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Set:
+    """``set ENTITY: field = value`` (M28, Y8). A value is kept as the game's blueprint has the
+    field: a number, a string, a word, a JSON-ish object or list, with ``$param`` and signal
+    names inside it left for elaboration."""
+    entity: Ref
+    fields: tuple          # ((field, value), ...)
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Seed:
+    """``seed NET: <entity line>`` (S4): a route piece the player owns."""
+    net: str
+    entity: str            # the entity line as written; fk.layout.text reads it
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Unroute:
+    """``unroute NET`` (S4): discard the route."""
+    net: str
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Module:
+    """A module definition, or a file's top level (M1, M13)."""
+    name: str
+    params: tuple = ()             # (Param, ...)
+    area: Area | None = None
+    body: tuple = ()               # the statements, in order
+    data: Data | None = None
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class File:
+    path: str
+    imports: tuple = ()
+    kinds: tuple = ()
+    modules: tuple = ()            # (Module, ...)
+    top: Module | None = None      # the file's own statements and parameters (M1)
+    data: Data | None = None

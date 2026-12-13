@@ -1,0 +1,32 @@
+# Balancer: 2 belts in (west edge, i0 north) and 2 out (east edge, o0 north), 1 splitter column, gap 2, pitch 3, a lane mixer on each output. Laid by tools/make_balancers.py (the router lays the wires).
+positions centre
+transport-belt 0.5 2.5 E as=i0
+transport-belt 0.5 3.5 E as=i1
+splitter 1.5 3 E
+transport-belt 2.5 2.5 E
+transport-belt 2.5 3.5 E
+transport-belt 3.5 2.5 E
+transport-belt 3.5 3.5 E
+transport-belt 4.5 0.5 E
+transport-belt 4.5 1.5 N
+transport-belt 4.5 2.5 N
+transport-belt 4.5 3.5 S
+transport-belt 4.5 4.5 E
+transport-belt 5.5 0.5 E
+transport-belt 5.5 4.5 E
+splitter 6.5 1 E
+splitter 6.5 5 E
+transport-belt 7.5 0.5 E
+transport-belt 7.5 1.5 S
+transport-belt 7.5 2.5 E
+transport-belt 7.5 4.5 E
+transport-belt 7.5 5.5 S
+transport-belt 7.5 6.5 E
+transport-belt 8.5 0.5 S
+transport-belt 8.5 1.5 E
+transport-belt 8.5 2.5 N
+transport-belt 8.5 4.5 S
+transport-belt 8.5 5.5 E
+transport-belt 8.5 6.5 N
+transport-belt 9.5 1.5 E as=o0
+transport-belt 9.5 5.5 E as=o1

@@ -1,0 +1,36 @@
+"""The default build (B5): what ``fk build`` runs when there is no script. An ordinary shipped
+script, short enough to read and copy: copy it beside your source and change it.
+
+    fk build factory.fk             # this script, on factory.fk
+    python default_build.py factory.fk
+"""
+import os
+import sys
+
+from fk.api import *  # noqa: F401,F403 - the steps
+
+
+def build(source, out=None):
+    out = out or os.path.join(os.path.dirname(os.path.abspath(source)), "out")
+    name = os.path.splitext(os.path.basename(source))[0]
+    committed = os.path.join(out, name + ".fkp")
+
+    d = elaborate(source)                         # the source -> the design
+    t = asks(d)                                   # a figure for each connection (P1)
+    standing = standing_layout(d, committed)      # the design's entities and the routes that stand
+    r = route(d, standing, t)                     # default effort: inserters only (P2)
+    lay = r.layout
+    j = judge(d, lay, t, routed=r)                # the verdict
+    w = lay_wires(d, lay)                         # the written wires
+    lay = w.layout
+    robots = cover_robots(lay, "logistic")        # roboports over the logistic chests
+    lay = merge(lay, robots.layout)
+    power = cover_power(lay, ids=power_ids(d, lay))   # one network for each power net id
+    lay = merge(lay, power.layout)
+    checks(d, lay)                                # every shipped check
+    write_layout(lay, committed)
+    return j
+
+
+if __name__ == "__main__":
+    build(sys.argv[1])

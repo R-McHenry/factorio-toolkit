@@ -1,0 +1,1677 @@
+{
+ "common": [
+  "burner_fuel_inventory",
+  "direction",
+  "entity_number",
+  "items",
+  "mirror",
+  "name",
+  "position",
+  "quality",
+  "tags",
+  "wires"
+ ],
+ "live": {
+  "accumulator": [
+   "output_signal",
+   "read_charge"
+  ],
+  "agricultural-tower": [
+   "enable_harvesting_condition",
+   "enable_planting_condition",
+   "read_contents"
+  ],
+  "ammo-turret": [
+   "read_ammo",
+   "set_ignore_unlisted_targets",
+   "set_priority_list"
+  ],
+  "arithmetic-combinator": [
+   "arithmetic_conditions"
+  ],
+  "artillery-turret": [
+   "read_ammo"
+  ],
+  "assembling-machine": [
+   "include_in_crafting",
+   "read_contents",
+   "read_ingredients",
+   "read_recipe_finished",
+   "read_working",
+   "set_recipe"
+  ],
+  "asteroid-collector": [
+   "circuit_read_contents",
+   "circuit_set_filters",
+   "include_hands"
+  ],
+  "boiler": [
+   "read_fuel"
+  ],
+  "cargo-landing-pad": [
+   "empty_slots_signal",
+   "read_contents",
+   "read_empty_slots",
+   "set_requests"
+  ],
+  "constant-combinator": [
+   "is_on",
+   "sections"
+  ],
+  "container": [
+   "empty_slots_signal",
+   "read_contents",
+   "read_empty_slots"
+  ],
+  "decider-combinator": [
+   "decider_conditions"
+  ],
+  "display-panel": [
+   "parameters"
+  ],
+  "electric-turret": [
+   "set_ignore_unlisted_targets",
+   "set_priority_list"
+  ],
+  "fluid-turret": [
+   "read_ammo",
+   "set_ignore_unlisted_targets",
+   "set_priority_list"
+  ],
+  "furnace": [
+   "include_in_crafting",
+   "read_contents",
+   "read_fuel",
+   "read_ingredients",
+   "read_recipe_finished",
+   "read_working"
+  ],
+  "heat-pipe": [
+   "read_temperature",
+   "temperature_signal"
+  ],
+  "infinity-container": [
+   "circuit_condition_enabled",
+   "empty_slots_signal",
+   "read_contents",
+   "read_empty_slots"
+  ],
+  "inserter": [
+   "circuit_read_hand_contents",
+   "circuit_set_filters",
+   "circuit_set_stack_size",
+   "stack_control_input_signal"
+  ],
+  "lab": [
+   "read_contents",
+   "read_research_cost",
+   "read_technology_level",
+   "set_research",
+   "technology_level_signal"
+  ],
+  "lamp": [
+   "blue_signal",
+   "green_signal",
+   "red_signal",
+   "rgb_signal",
+   "use_colors"
+  ],
+  "land-mine": [],
+  "loader": [
+   "circuit_read_transfers",
+   "circuit_set_filters"
+  ],
+  "logistic-container": [
+   "circuit_condition_enabled",
+   "empty_slots_signal",
+   "read_contents",
+   "read_empty_slots"
+  ],
+  "mining-drill": [
+   "circuit_read_resources",
+   "circuit_resource_read_mode"
+  ],
+  "offshore-pump": [
+   "circuit_enabled",
+   "connect_to_logistic_network"
+  ],
+  "pipe": [
+   "read_temperature",
+   "temperature_signal"
+  ],
+  "pipe-to-ground": [
+   "read_temperature",
+   "temperature_signal"
+  ],
+  "power-switch": [
+   "circuit_enabled",
+   "connect_to_logistic_network"
+  ],
+  "programmable-speaker": [],
+  "proxy-container": [
+   "empty_slots_signal",
+   "read_contents",
+   "read_empty_slots"
+  ],
+  "pump": [
+   "set_filter"
+  ],
+  "radar": [],
+  "rail-chain-signal": [
+   "blue_output_signal",
+   "circuit_close_signal",
+   "circuit_read_signal",
+   "green_output_signal",
+   "orange_output_signal",
+   "red_output_signal"
+  ],
+  "rail-signal": [
+   "circuit_close_signal",
+   "circuit_read_signal",
+   "green_output_signal",
+   "orange_output_signal",
+   "red_output_signal"
+  ],
+  "reactor": [
+   "read_fuel",
+   "read_temperature",
+   "temperature_signal"
+  ],
+  "roboport": [
+   "available_construction_output_signal",
+   "available_logistic_output_signal",
+   "read_items_mode",
+   "read_robot_stats",
+   "roboport_count_output_signal",
+   "total_construction_output_signal",
+   "total_logistic_output_signal"
+  ],
+  "rocket-silo": [
+   "launched_signal",
+   "read_launched"
+  ],
+  "splitter": [
+   "set_filter",
+   "set_input_side",
+   "set_output_side"
+  ],
+  "storage-tank": [
+   "read_temperature",
+   "temperature_signal"
+  ],
+  "train-stop": [
+   "priority_signal",
+   "read_from_train",
+   "read_stopped_train",
+   "read_trains_count",
+   "send_to_train",
+   "set_priority",
+   "set_trains_limit",
+   "train_stopped_signal",
+   "trains_count_signal",
+   "trains_limit_signal"
+  ],
+  "transport-belt": [
+   "circuit_contents_read_mode",
+   "circuit_read_hand_contents"
+  ],
+  "wall": [
+   "circuit_open_gate",
+   "circuit_read_sensor",
+   "output_signal"
+  ]
+ },
+ "notes": {
+  "game_takes_more": "2.1.27: a roboport's legacy read_logistics is still taken on a paste (it sets read_items_mode) but never written",
+  "live": "{entity type: the control_behavior keys a blueprint of one such entity has once every boolean a script may write is flipped}",
+  "types": "{entity type: {cb: the control_behavior's fields (null: it has none), bp: the blueprint entity's fields}}; a type not here takes only common"
+ },
+ "source": "Factorio 2.1.27: doc-html/runtime-api.json (BlueprintEntity's variant_parameter_groups and their *BlueprintControlBehavior concepts), and a live read on a laptop server (tools/read_blueprint_fields.py)",
+ "types": {
+  "accumulator": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "output_networks",
+    "output_signal",
+    "read_charge"
+   ]
+  },
+  "agricultural-tower": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "enable_harvesting_condition",
+    "enable_planting_condition",
+    "harvesting_condition",
+    "input_networks",
+    "logistic_condition",
+    "output_networks",
+    "planting_condition",
+    "read_contents"
+   ]
+  },
+  "ammo-turret": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "ignore-unprioritised",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "priority-list",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "ignore_unlisted_targets_condition",
+    "input_networks",
+    "logistic_condition",
+    "output_networks",
+    "read_ammo",
+    "set_ignore_unlisted_targets",
+    "set_priority_list"
+   ]
+  },
+  "arithmetic-combinator": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "player_description",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "arithmetic_conditions"
+   ]
+  },
+  "artillery-turret": {
+   "bp": [
+    "artillery_auto_targeting",
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "input_networks",
+    "logistic_condition",
+    "output_networks",
+    "read_ammo"
+   ]
+  },
+  "artillery-wagon": {
+   "bp": [
+    "artillery_auto_targeting",
+    "burner_fuel_inventory",
+    "color",
+    "copy_color_from_train_stop",
+    "direction",
+    "enable_logistics_while_moving",
+    "entity_number",
+    "grid",
+    "items",
+    "mirror",
+    "name",
+    "orientation",
+    "position",
+    "quality",
+    "stock_connections",
+    "tags",
+    "wires"
+   ],
+   "cb": null
+  },
+  "assembling-machine": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "recipe",
+    "recipe_quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "include_in_crafting",
+    "input_networks",
+    "logistic_condition",
+    "output_networks",
+    "read_contents",
+    "read_fuel",
+    "read_ingredients",
+    "read_recipe_finished",
+    "read_working",
+    "recipe_finished_signal",
+    "set_recipe",
+    "working_signal"
+   ]
+  },
+  "asteroid-collector": {
+   "bp": [
+    "burner_fuel_inventory",
+    "chunk-filter",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "result-inventory",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "circuit_read_contents",
+    "circuit_set_filters",
+    "connect_to_logistic_network",
+    "include_hands",
+    "input_networks",
+    "logistic_condition",
+    "output_networks"
+   ]
+  },
+  "boiler": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "input_networks",
+    "logistic_condition",
+    "output_networks",
+    "read_fuel"
+   ]
+  },
+  "car": {
+   "bp": [
+    "ammo_inventory",
+    "burner_fuel_inventory",
+    "direction",
+    "driver_is_main_gunner",
+    "enable_logistics_while_moving",
+    "entity_number",
+    "grid",
+    "items",
+    "mirror",
+    "name",
+    "orientation",
+    "position",
+    "quality",
+    "request_filters",
+    "selected_gun_index",
+    "tags",
+    "trunk_inventory",
+    "wires"
+   ],
+   "cb": null
+  },
+  "cargo-landing-pad": {
+   "bp": [
+    "bar",
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "request_filters",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "empty_slots_signal",
+    "input_networks",
+    "output_networks",
+    "read_contents",
+    "read_empty_slots",
+    "set_requests"
+   ]
+  },
+  "cargo-wagon": {
+   "bp": [
+    "burner_fuel_inventory",
+    "color",
+    "copy_color_from_train_stop",
+    "direction",
+    "enable_logistics_while_moving",
+    "entity_number",
+    "grid",
+    "inventory",
+    "items",
+    "mirror",
+    "name",
+    "orientation",
+    "position",
+    "quality",
+    "stock_connections",
+    "tags",
+    "wires"
+   ],
+   "cb": null
+  },
+  "constant-combinator": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "player_description",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "is_on",
+    "sections"
+   ]
+  },
+  "container": {
+   "bp": [
+    "bar",
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "filters",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "empty_slots_signal",
+    "output_networks",
+    "read_contents",
+    "read_empty_slots"
+   ]
+  },
+  "decider-combinator": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "player_description",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "decider_conditions"
+   ]
+  },
+  "display-panel": {
+   "bp": [
+    "always_show",
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "icon",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "show_in_chart",
+    "tags",
+    "text",
+    "wires"
+   ],
+   "cb": [
+    "parameters"
+   ]
+  },
+  "electric-energy-interface": {
+   "bp": [
+    "buffer_size",
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "power_production",
+    "power_usage",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": null
+  },
+  "electric-turret": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "ignore-unprioritised",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "priority-list",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "ignore_unlisted_targets_condition",
+    "input_networks",
+    "logistic_condition",
+    "output_networks",
+    "read_ammo",
+    "set_ignore_unlisted_targets",
+    "set_priority_list"
+   ]
+  },
+  "fluid-turret": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "ignore-unprioritised",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "priority-list",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "ignore_unlisted_targets_condition",
+    "input_networks",
+    "logistic_condition",
+    "output_networks",
+    "read_ammo",
+    "set_ignore_unlisted_targets",
+    "set_priority_list"
+   ]
+  },
+  "fluid-wagon": {
+   "bp": [
+    "burner_fuel_inventory",
+    "color",
+    "copy_color_from_train_stop",
+    "direction",
+    "enable_logistics_while_moving",
+    "entity_number",
+    "grid",
+    "items",
+    "mirror",
+    "name",
+    "orientation",
+    "position",
+    "quality",
+    "stock_connections",
+    "tags",
+    "wires"
+   ],
+   "cb": null
+  },
+  "furnace": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "include_in_crafting",
+    "input_networks",
+    "logistic_condition",
+    "output_networks",
+    "read_contents",
+    "read_fuel",
+    "read_ingredients",
+    "read_recipe_finished",
+    "read_working",
+    "recipe_finished_signal",
+    "working_signal"
+   ]
+  },
+  "heat-interface": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "mode",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "temperature",
+    "wires"
+   ],
+   "cb": null
+  },
+  "heat-pipe": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "output_networks",
+    "read_temperature",
+    "temperature_signal"
+   ]
+  },
+  "infinity-cargo-wagon": {
+   "bp": [
+    "burner_fuel_inventory",
+    "color",
+    "copy_color_from_train_stop",
+    "direction",
+    "enable_logistics_while_moving",
+    "entity_number",
+    "grid",
+    "infinity_settings",
+    "inventory",
+    "items",
+    "mirror",
+    "name",
+    "orientation",
+    "position",
+    "quality",
+    "stock_connections",
+    "tags",
+    "wires"
+   ],
+   "cb": null
+  },
+  "infinity-container": {
+   "bp": [
+    "bar",
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "filters",
+    "infinity_settings",
+    "items",
+    "mirror",
+    "name",
+    "override_logistic_mode",
+    "position",
+    "quality",
+    "request_filters",
+    "saved_request_filters",
+    "saved_request_from_buffers",
+    "saved_set_requests",
+    "saved_storage_filters",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_condition_enabled",
+    "empty_slots_signal",
+    "input_networks",
+    "output_networks",
+    "read_contents",
+    "read_empty_slots",
+    "set_requests"
+   ]
+  },
+  "infinity-pipe": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "infinity_settings",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": null
+  },
+  "inserter": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "drop_position",
+    "entity_number",
+    "filter_mode",
+    "filters",
+    "items",
+    "mirror",
+    "name",
+    "override_stack_size",
+    "pickup_position",
+    "position",
+    "quality",
+    "spoil_priority",
+    "tags",
+    "use_filters",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "circuit_hand_read_mode",
+    "circuit_read_hand_contents",
+    "circuit_set_filters",
+    "circuit_set_stack_size",
+    "connect_to_logistic_network",
+    "input_networks",
+    "logistic_condition",
+    "output_networks",
+    "stack_control_input_signal"
+   ]
+  },
+  "lab": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "conditions",
+    "input_networks",
+    "output_networks",
+    "read_contents",
+    "read_fuel",
+    "read_research_cost",
+    "read_technology_level",
+    "set_research",
+    "technology_level_signal"
+   ]
+  },
+  "lamp": {
+   "bp": [
+    "always_on",
+    "burner_fuel_inventory",
+    "color",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "blue_signal",
+    "circuit_condition",
+    "circuit_enabled",
+    "color_mode",
+    "connect_to_logistic_network",
+    "green_signal",
+    "input_networks",
+    "logistic_condition",
+    "red_signal",
+    "rgb_signal",
+    "use_colors"
+   ]
+  },
+  "land-mine": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "input_networks",
+    "logistic_condition"
+   ]
+  },
+  "lane-splitter": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "filter",
+    "input_priority",
+    "items",
+    "mirror",
+    "name",
+    "output_priority",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": null
+  },
+  "linked-belt": {
+   "bp": [
+    "belt_link",
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "type",
+    "wires"
+   ],
+   "cb": null
+  },
+  "linked-container": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "link_id",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": null
+  },
+  "loader": {
+   "bp": [
+    "belt_stack_size_override",
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "filter_mode",
+    "filters",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "type",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "circuit_read_transfers",
+    "circuit_set_filters",
+    "connect_to_logistic_network",
+    "input_networks",
+    "logistic_condition",
+    "output_networks"
+   ]
+  },
+  "loader-1x1": {
+   "bp": [
+    "belt_stack_size_override",
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "filter_mode",
+    "filters",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "type",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "circuit_read_transfers",
+    "circuit_set_filters",
+    "connect_to_logistic_network",
+    "input_networks",
+    "logistic_condition",
+    "output_networks"
+   ]
+  },
+  "locomotive": {
+   "bp": [
+    "burner_fuel_inventory",
+    "color",
+    "copy_color_from_train_stop",
+    "direction",
+    "enable_logistics_while_moving",
+    "entity_number",
+    "grid",
+    "items",
+    "mirror",
+    "name",
+    "orientation",
+    "position",
+    "quality",
+    "schedule",
+    "stock_connections",
+    "tags",
+    "wires"
+   ],
+   "cb": null
+  },
+  "logistic-container": {
+   "bp": [
+    "bar",
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "filters",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "request_filters",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_condition_enabled",
+    "empty_slots_signal",
+    "input_networks",
+    "output_networks",
+    "read_contents",
+    "read_empty_slots",
+    "set_requests"
+   ]
+  },
+  "mining-drill": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "filter",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "circuit_read_resources",
+    "circuit_resource_read_mode",
+    "connect_to_logistic_network",
+    "input_networks",
+    "logistic_condition",
+    "output_networks"
+   ]
+  },
+  "offshore-pump": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "input_networks",
+    "logistic_condition"
+   ]
+  },
+  "pipe": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_mode_of_operation",
+    "output_networks",
+    "read_temperature",
+    "temperature_signal"
+   ]
+  },
+  "pipe-to-ground": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_mode_of_operation",
+    "output_networks",
+    "read_temperature",
+    "temperature_signal"
+   ]
+  },
+  "power-switch": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "switch_state",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "input_networks",
+    "logistic_condition"
+   ]
+  },
+  "programmable-speaker": {
+   "bp": [
+    "alert_parameters",
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "parameters",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_parameters"
+   ]
+  },
+  "proxy-container": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "empty_slots_signal",
+    "output_networks",
+    "read_contents",
+    "read_empty_slots"
+   ]
+  },
+  "pump": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "fluid_filter",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "input_networks",
+    "logistic_condition",
+    "set_filter"
+   ]
+  },
+  "radar": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "mode",
+    "universe_channel"
+   ]
+  },
+  "rail-chain-signal": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "rail_layer",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "blue_output_signal",
+    "circuit_close_signal",
+    "circuit_condition",
+    "circuit_read_signal",
+    "green_output_signal",
+    "input_networks",
+    "orange_output_signal",
+    "output_networks",
+    "red_output_signal"
+   ]
+  },
+  "rail-signal": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "rail_layer",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "blue_output_signal",
+    "circuit_close_signal",
+    "circuit_condition",
+    "circuit_read_signal",
+    "green_output_signal",
+    "input_networks",
+    "orange_output_signal",
+    "output_networks",
+    "red_output_signal"
+   ]
+  },
+  "reactor": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "output_networks",
+    "read_fuel",
+    "read_temperature",
+    "temperature_signal"
+   ]
+  },
+  "roboport": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "request_filters",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "available_construction_output_signal",
+    "available_logistic_output_signal",
+    "output_networks",
+    "read_items_mode",
+    "read_robot_stats",
+    "roboport_count_output_signal",
+    "total_construction_output_signal",
+    "total_logistic_output_signal"
+   ]
+  },
+  "rocket-silo": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "launch_to_orbit_automatically",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "recipe",
+    "recipe_quality",
+    "tags",
+    "use_transitional_requests",
+    "wires"
+   ],
+   "cb": [
+    "launched_signal",
+    "output_networks",
+    "read_items_mode",
+    "read_launched"
+   ]
+  },
+  "selector-combinator": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "player_description",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "operation"
+   ]
+  },
+  "space-platform-hub": {
+   "bp": [
+    "bar",
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "providing_to_other_platforms",
+    "quality",
+    "request_filters",
+    "request_missing_construction_materials",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "damage_taken_signal",
+    "empty_slots_signal",
+    "input_networks",
+    "output_networks",
+    "read_contents",
+    "read_damage_taken",
+    "read_empty_slots",
+    "read_moving_from",
+    "read_moving_to",
+    "read_speed",
+    "request_from",
+    "send_to_platform",
+    "set_requests",
+    "speed_signal"
+   ]
+  },
+  "spider-vehicle": {
+   "bp": [
+    "ammo_inventory",
+    "automatic_targeting_parameters",
+    "burner_fuel_inventory",
+    "color",
+    "direction",
+    "driver_is_main_gunner",
+    "enable_logistics_while_moving",
+    "entity_number",
+    "grid",
+    "items",
+    "label",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "request_filters",
+    "selected_gun_index",
+    "tags",
+    "trunk_inventory",
+    "wires"
+   ],
+   "cb": null
+  },
+  "splitter": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "filter",
+    "input_priority",
+    "items",
+    "mirror",
+    "name",
+    "output_priority",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "input_left_condition",
+    "input_networks",
+    "input_right_condition",
+    "output_left_condition",
+    "output_right_condition",
+    "set_filter",
+    "set_input_side",
+    "set_output_side"
+   ]
+  },
+  "storage-tank": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_mode_of_operation",
+    "output_networks",
+    "read_temperature",
+    "temperature_signal"
+   ]
+  },
+  "train-stop": {
+   "bp": [
+    "burner_fuel_inventory",
+    "color",
+    "direction",
+    "entity_number",
+    "items",
+    "manual_trains_limit",
+    "mirror",
+    "name",
+    "position",
+    "priority",
+    "quality",
+    "station",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "input_networks",
+    "logistic_condition",
+    "output_networks",
+    "priority_signal",
+    "read_from_train",
+    "read_stopped_train",
+    "read_trains_count",
+    "send_to_train",
+    "set_priority",
+    "set_trains_limit",
+    "train_stopped_signal",
+    "trains_count_signal",
+    "trains_limit_signal"
+   ]
+  },
+  "transport-belt": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_contents_read_mode",
+    "circuit_enabled",
+    "circuit_read_hand_contents",
+    "connect_to_logistic_network",
+    "input_networks",
+    "logistic_condition",
+    "output_networks"
+   ]
+  },
+  "turret": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "ignore-unprioritised",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "priority-list",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_enabled",
+    "connect_to_logistic_network",
+    "ignore_unlisted_targets_condition",
+    "input_networks",
+    "logistic_condition",
+    "output_networks",
+    "read_ammo",
+    "set_ignore_unlisted_targets",
+    "set_priority_list"
+   ]
+  },
+  "underground-belt": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "type",
+    "wires"
+   ],
+   "cb": null
+  },
+  "valve": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "valve_threshold_override",
+    "wires"
+   ],
+   "cb": null
+  },
+  "wall": {
+   "bp": [
+    "burner_fuel_inventory",
+    "direction",
+    "entity_number",
+    "items",
+    "mirror",
+    "name",
+    "position",
+    "quality",
+    "tags",
+    "wires"
+   ],
+   "cb": [
+    "circuit_condition",
+    "circuit_open_gate",
+    "circuit_read_sensor",
+    "input_networks",
+    "output_networks",
+    "output_signal"
+   ]
+  }
+ },
+ "version": "2.1.27"
+}

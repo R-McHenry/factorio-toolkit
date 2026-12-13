@@ -1,0 +1,78 @@
+# Balancer: 4 belts in (west edge, i0 north) and 4 out (east edge, o0 north), 3 splitter columns, gap 4, pitch 4. Laid by tools/make_balancers.py (the router lays the wires).
+positions centre
+transport-belt 0.5 0.5 E as=i0
+transport-belt 0.5 1.5 E as=i1
+transport-belt 0.5 4.5 E as=i2
+transport-belt 0.5 5.5 E as=i3
+splitter 1.5 1 E
+splitter 1.5 5 E
+transport-belt 2.5 0.5 E
+transport-belt 2.5 1.5 E
+transport-belt 2.5 4.5 E
+transport-belt 2.5 5.5 E
+transport-belt 3.5 0.5 E
+transport-belt 3.5 1.5 E
+transport-belt 3.5 3.5 E
+transport-belt 3.5 4.5 N
+transport-belt 3.5 5.5 E
+transport-belt 4.5 0.5 E
+transport-belt 4.5 1.5 E
+underground-belt 4.5 3.5 E ug=in
+transport-belt 4.5 5.5 E
+transport-belt 5.5 0.5 E
+transport-belt 5.5 1.5 S
+transport-belt 5.5 2.5 S
+transport-belt 5.5 3.5 S
+transport-belt 5.5 4.5 E
+transport-belt 5.5 5.5 E
+transport-belt 6.5 0.5 E
+transport-belt 6.5 1.5 E
+transport-belt 6.5 2.5 N
+underground-belt 6.5 3.5 E ug=out
+transport-belt 6.5 4.5 E
+transport-belt 6.5 5.5 E
+transport-belt 7.5 0.5 E
+transport-belt 7.5 1.5 E
+transport-belt 7.5 2.5 W
+transport-belt 7.5 3.5 N
+transport-belt 7.5 4.5 E
+transport-belt 7.5 5.5 E
+splitter 8.5 1 E
+splitter 8.5 5 E
+transport-belt 9.5 0.5 E
+transport-belt 9.5 1.5 E
+transport-belt 9.5 4.5 E
+transport-belt 9.5 5.5 E
+transport-belt 10.5 0.5 E
+transport-belt 10.5 1.5 E
+transport-belt 10.5 3.5 E
+transport-belt 10.5 4.5 N
+transport-belt 10.5 5.5 E
+transport-belt 11.5 0.5 E
+transport-belt 11.5 1.5 E
+underground-belt 11.5 3.5 E ug=in
+transport-belt 11.5 5.5 E
+transport-belt 12.5 0.5 E
+transport-belt 12.5 1.5 S
+transport-belt 12.5 2.5 S
+transport-belt 12.5 3.5 S
+transport-belt 12.5 4.5 E
+transport-belt 12.5 5.5 E
+transport-belt 13.5 0.5 E
+transport-belt 13.5 1.5 E
+transport-belt 13.5 2.5 N
+underground-belt 13.5 3.5 E ug=out
+transport-belt 13.5 4.5 E
+transport-belt 13.5 5.5 E
+transport-belt 14.5 0.5 E
+transport-belt 14.5 1.5 E
+transport-belt 14.5 2.5 W
+transport-belt 14.5 3.5 N
+transport-belt 14.5 4.5 E
+transport-belt 14.5 5.5 E
+splitter 15.5 1 E
+splitter 15.5 5 E
+transport-belt 16.5 0.5 E as=o0
+transport-belt 16.5 1.5 E as=o1
+transport-belt 16.5 4.5 E as=o2
+transport-belt 16.5 5.5 E as=o3

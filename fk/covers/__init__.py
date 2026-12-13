@@ -1,0 +1,29 @@
+"""fk.covers: power poles, roboports and beacons (SPEC part 16).
+
+A cover is the entities that serve others across an area rather than along a route.
+
+- ``areas``    supply, logistic, construction and effect areas, wire reaches, and the tests of
+               "in the area" (Q4, Q9, G6)
+- ``spots``    where a cover tool may put an entity: free cells, off the cells to stay off (Z5)
+- ``power``    ``cover_power`` and ``check_power`` (Q1, Q6, Q12, M31)
+- ``robots``   ``cover_robots`` and ``check_robots`` (Q1, Q5, Q7, Y12)
+- ``beacons``  ``cover_beacons`` and ``check_beacons`` (Q1, Q8)
+- ``result``   ``Cover``: a layout holding only the cover's own entities, with its findings
+
+Each tool is a step (B8): it takes a layout and the targets to serve and returns a layout
+holding only its own entities (Q1). It changes neither the layout it read nor a game. What
+becomes of a cover is the player's choice (Q2). A tool decides from its inputs alone (Q3, U2):
+it reads no committed layout and keeps nothing from an earlier build; an entity the player wants
+to stay is passed in as standing. It reports what it could not do and repairs nothing (Q10).
+"""
+from .result import Cover
+from .power import cover_power, check_power
+from .robots import cover_robots, check_robots
+from .beacons import cover_beacons, check_beacons
+
+__all__ = ["Cover", "cover_power", "check_power", "cover_robots", "check_robots",
+           "cover_beacons", "check_beacons"]
+
+# TEST: Q2 a cover can be merged into a layout, written alone, changed, replaced by an earlier
+#       one, or dropped, and reaches a game only by a paste (X10, B3)
+# TEST: Q3 two calls with equal inputs give equal covers whatever was built before

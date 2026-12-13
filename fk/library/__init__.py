@@ -1,0 +1,20 @@
+"""fk.library: the ``.fk`` source shipped with the toolkit (M29, R5).
+
+It holds every machine, row, cell, switch and bus, each a module. A player reads it, copies it
+and changes it. Nothing in it is known to the core by name: no module of ``fk`` outside this
+folder names a library module (M6).
+
+- ``machines.fk``  one machine with its ports: Assembler, Furnace, ChemPlant, Refinery, Lab,
+                   Drill, Chest and the rest, each a module holding a Literal
+- ``rows.fk``      rows of machines along a belt: cells for a ``Stack``
+- ``bus.fk``       a bus: a net with inputs and outputs, to which more are added (N6)
+- ``switch.fk``    a power switch with its two power ports (M19, M26), and guards whose wires
+                   are written in the module (Y5)
+- ``ents/``        the entity lists the modules' Literals bring in
+
+If a player could write a behaviour from the step data and the core's calls, it is a library
+script and not part of the core; a new feature is written as a script first (R5):
+``scripts/`` holds those.
+"""
+# TEST: M29 no file of fk outside fk/library contains the name of a library module
+# TEST: R5 each script of fk/library/scripts uses only fk.api

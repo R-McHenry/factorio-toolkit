@@ -1,0 +1,115 @@
+"""What a build script may use: the one list (B18, B7, B8).
+
+    from fk.api import *
+
+The functions and data shapes named here are part of the spec: changing one is a change to
+``SPEC.md`` (B18, D3). ``docs/API.md`` describes each, field by field (``tools/api_doc.py``
+writes it from the docstrings). Every toolkit command is one of these functions, and the
+command line prints what the function returns (B7).
+
+Each step is a function from documented data to documented data (B8): the netlist (``Design``),
+the ask table (``AskTable``), the routes (``Routed``), the layout rows (``Layout``). A step never
+changes what it was given (B19). Under ``fk build`` each is wrapped by the run context (B20);
+run bare, the same call returns the same value (B21).
+"""
+from __future__ import annotations
+
+from .build.context import step as _step, say, finding, Stopped
+from .build.checks import checks as _checks, stop_on, CHECKS, Checked
+from .build.patch import patch as _patch, Patched
+from .build.write import write_layout as _write_layout, Written
+from .report import Finding, Misuse, Broken, DESIGN_BOUND, LIMITED, UNRESOLVED
+from .geom import Cell, Step, Dir, Edge, Box, Cells, Piece, Transform, Node
+from .design.model import (Design, Instance, Port, Net, Connection, PowerNet, Signal, WireNet,
+                           WireEnd, Setting, Seed)
+from .design.elaborate import elaborate as _elaborate
+from .design import search as _search, edit as _edit, power as _power
+from .layout import Layout, Entity, InstRec, WireRec, loads as layout_loads, dumps as layout_dumps
+from .layout import text as _text, ops as _ops
+from .asks import AskRow, AskNet, AskTable
+from .asks import step as _asks, policy as _policy
+from .router import Options, Effort, Routed, RouteRec, UnitRec
+from .router.options import Scoped
+from .router import calls as _router, standing as _standing, seeds as _seeds
+from .judge import Judged, JudgeRow, JudgeNet, Verdict
+from .judge import calls as _judge
+from .judge.ends import Ends, EndRow
+from .covers import Cover
+from .covers import power as _cpower, robots as _crobots, beacons as _cbeacons
+from .circuits import lay as _lay
+from .circuits.lay import Wired
+from .picture.picture import picture as _picture
+from .picture.picture import Picture
+from .terrain import Terrain, load as read_terrain          # Z3: one call gives the contents
+from .ratio import ratio as _ratio, Ratio, RatioRow
+from .oracle.oracle import Oracle, measure
+from .oracle.lua_mode import lua_mode
+from .oracle.oracle import Measurement
+
+# -- the steps (B8) --------------------------------------------------------------------------
+
+elaborate = _step("elaborate")(_elaborate)             # source -> Design
+asks = _step("asks")(_asks.asks)                            # Design -> AskTable (A3)
+route = _step("route")(_router.route)                       # -> Routed (B9: a whole build)
+route_unit = _step("route_unit")(_router.route_unit)        # B9: one unit
+route_net = _step("route_net")(_router.route_net)           # B9: one net
+judge = _step("judge", judged=True)(_judge.judge)           # -> Judged, the verdict (J1, J5)
+judge_unit = _step("judge_unit")(_judge.judge_unit)         # B9, A8
+judge_net = _step("judge_net")(_judge.judge_net)            # B9
+ends = _step("ends")(_judge.ends)                           # E1
+cover_power = _step("cover_power")(_cpower.cover_power)     # Q1
+cover_robots = _step("cover_robots")(_crobots.cover_robots)
+cover_beacons = _step("cover_beacons")(_cbeacons.cover_beacons)
+lay_wires = _step("lay_wires")(_lay.lay_wires)              # Y9
+checks = _step("checks")(_checks)                           # B10
+patch = _step("patch")(_patch)                              # B14
+write_layout = _step("write_layout", save=False)(_write_layout)   # B3, B4, I1
+picture = _step("picture", save=False)(_picture)      # V7, V9
+ratio = _step("ratio")(_ratio)                              # K24
+
+# -- checks as calls (B10, Q11) --------------------------------------------------------------
+
+check_power = _cpower.check_power
+check_robots = _crobots.check_robots
+check_beacons = _cbeacons.check_beacons
+
+# -- searching and changing step data (B11, B12, B13) ----------------------------------------
+
+search = _search.search
+add_instance = _edit.add_instance
+add_net = _edit.add_net
+add_connection = _edit.add_connection                       # N6
+alter = _edit.alter
+not_flowing = _edit.not_flowing                             # Y11
+automatic_ask = _policy.automatic                           # P1: the policy a script may replace
+
+# -- what stands (S4, S5, S6) ----------------------------------------------------------------
+
+seed = _edit.seed
+unroute = _edit.unroute
+hold = _edit.hold
+unhold = _edit.unhold
+seed_lines = _seeds.seed_lines                              # fk seeds
+standing_layout = _standing.standing_layout                 # the committed layout as an input (U1)
+
+# -- layouts (B4, G17, Q2) -------------------------------------------------------------------
+
+select = _ops.select
+merge = _ops.merge
+paste_into = _ops.paste
+turned = _ops.turned
+read_layout = _text.load
+power_ids = _power.ids_of_layout                            # M26, M31
+
+# -- the oracle (O1-O7) ----------------------------------------------------------------------
+
+# Oracle, measure, lua_mode: imported above
+
+__all__ = [n for n in dir() if not n.startswith("_") and n not in ("annotations",)]
+
+# TEST: B18 every name a shipped script or example uses from fk is in fk.api.__all__
+# TEST: B7 every command of fk.cli calls one function and prints what it returns
+# TEST: B13 a script can hold two Routed values, compare them and pass one on; nothing is
+#       written until write_layout
+# TEST: B16 no function of this module raises for a design problem
+# TEST: B19 no function of this module changes an argument; no option is a string of words

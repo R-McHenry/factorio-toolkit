@@ -1,0 +1,374 @@
+# Balancer: 8 belts in (west edge, i0 north) and 8 out (east edge, o0 north), 5 splitter columns, gap 6, pitch 4. Laid by tools/make_balancers.py (the router lays the wires).
+positions centre
+transport-belt 0.5 0.5 E as=i0
+transport-belt 0.5 1.5 E as=i1
+transport-belt 0.5 4.5 E as=i2
+transport-belt 0.5 5.5 E as=i3
+transport-belt 0.5 8.5 E as=i4
+transport-belt 0.5 9.5 E as=i5
+transport-belt 0.5 12.5 E as=i6
+transport-belt 0.5 13.5 E as=i7
+splitter 1.5 1 E
+splitter 1.5 5 E
+splitter 1.5 9 E
+splitter 1.5 13 E
+transport-belt 2.5 0.5 E
+transport-belt 2.5 1.5 E
+transport-belt 2.5 4.5 E
+transport-belt 2.5 5.5 E
+transport-belt 2.5 8.5 E
+transport-belt 2.5 9.5 E
+transport-belt 2.5 12.5 E
+transport-belt 2.5 13.5 E
+transport-belt 3.5 0.5 E
+transport-belt 3.5 1.5 E
+transport-belt 3.5 4.5 E
+transport-belt 3.5 5.5 E
+transport-belt 3.5 7.5 E
+transport-belt 3.5 8.5 N
+transport-belt 3.5 9.5 S
+transport-belt 3.5 10.5 E
+transport-belt 3.5 11.5 E
+transport-belt 3.5 12.5 N
+transport-belt 3.5 13.5 E
+transport-belt 4.5 0.5 E
+transport-belt 4.5 1.5 E
+transport-belt 4.5 4.5 E
+transport-belt 4.5 5.5 E
+underground-belt 4.5 7.5 E ug=in
+underground-belt 4.5 10.5 E ug=in
+underground-belt 4.5 11.5 E ug=in
+transport-belt 4.5 13.5 E
+transport-belt 5.5 0.5 E
+transport-belt 5.5 1.5 E
+transport-belt 5.5 4.5 E
+transport-belt 5.5 5.5 S
+transport-belt 5.5 6.5 S
+transport-belt 5.5 7.5 S
+transport-belt 5.5 8.5 S
+transport-belt 5.5 9.5 S
+transport-belt 5.5 10.5 S
+transport-belt 5.5 11.5 S
+transport-belt 5.5 12.5 E
+transport-belt 5.5 13.5 E
+transport-belt 6.5 0.5 E
+transport-belt 6.5 1.5 E
+transport-belt 6.5 4.5 S
+transport-belt 6.5 5.5 S
+transport-belt 6.5 6.5 S
+transport-belt 6.5 7.5 S
+transport-belt 6.5 8.5 E
+underground-belt 6.5 10.5 E ug=out
+transport-belt 6.5 12.5 E
+transport-belt 6.5 13.5 E
+transport-belt 7.5 0.5 E
+transport-belt 7.5 1.5 S
+transport-belt 7.5 2.5 S
+transport-belt 7.5 3.5 S
+transport-belt 7.5 4.5 E
+transport-belt 7.5 5.5 E
+underground-belt 7.5 6.5 N ug=out
+underground-belt 7.5 7.5 E ug=out
+transport-belt 7.5 8.5 E
+underground-belt 7.5 9.5 N ug=in
+transport-belt 7.5 10.5 N
+underground-belt 7.5 11.5 E ug=out
+transport-belt 7.5 12.5 E
+transport-belt 7.5 13.5 E
+transport-belt 8.5 0.5 E
+transport-belt 8.5 1.5 E
+underground-belt 8.5 2.5 N ug=out
+transport-belt 8.5 4.5 E
+transport-belt 8.5 5.5 E
+underground-belt 8.5 6.5 N ug=in
+transport-belt 8.5 7.5 N
+transport-belt 8.5 8.5 E
+transport-belt 8.5 9.5 E
+transport-belt 8.5 10.5 N
+transport-belt 8.5 11.5 N
+transport-belt 8.5 12.5 E
+transport-belt 8.5 13.5 E
+transport-belt 9.5 0.5 E
+transport-belt 9.5 1.5 E
+transport-belt 9.5 4.5 E
+transport-belt 9.5 5.5 E
+transport-belt 9.5 8.5 E
+transport-belt 9.5 9.5 E
+transport-belt 9.5 12.5 E
+transport-belt 9.5 13.5 E
+splitter 10.5 1 E
+splitter 10.5 5 E
+splitter 10.5 9 E
+splitter 10.5 13 E
+transport-belt 11.5 0.5 E
+transport-belt 11.5 1.5 E
+transport-belt 11.5 4.5 E
+transport-belt 11.5 5.5 E
+transport-belt 11.5 8.5 E
+transport-belt 11.5 9.5 E
+transport-belt 11.5 12.5 E
+transport-belt 11.5 13.5 E
+transport-belt 12.5 0.5 E
+transport-belt 12.5 1.5 E
+transport-belt 12.5 4.5 E
+transport-belt 12.5 5.5 E
+transport-belt 12.5 7.5 E
+transport-belt 12.5 8.5 N
+transport-belt 12.5 9.5 S
+transport-belt 12.5 10.5 E
+transport-belt 12.5 11.5 E
+transport-belt 12.5 12.5 N
+transport-belt 12.5 13.5 E
+transport-belt 13.5 0.5 E
+transport-belt 13.5 1.5 E
+transport-belt 13.5 4.5 E
+transport-belt 13.5 5.5 E
+underground-belt 13.5 7.5 E ug=in
+underground-belt 13.5 10.5 E ug=in
+underground-belt 13.5 11.5 E ug=in
+transport-belt 13.5 13.5 E
+transport-belt 14.5 0.5 E
+transport-belt 14.5 1.5 E
+transport-belt 14.5 4.5 E
+transport-belt 14.5 5.5 S
+transport-belt 14.5 6.5 S
+transport-belt 14.5 7.5 S
+transport-belt 14.5 8.5 S
+transport-belt 14.5 9.5 S
+transport-belt 14.5 10.5 S
+transport-belt 14.5 11.5 S
+transport-belt 14.5 12.5 E
+transport-belt 14.5 13.5 E
+transport-belt 15.5 0.5 E
+transport-belt 15.5 1.5 E
+transport-belt 15.5 4.5 S
+transport-belt 15.5 5.5 S
+transport-belt 15.5 6.5 S
+transport-belt 15.5 7.5 S
+transport-belt 15.5 8.5 E
+underground-belt 15.5 10.5 E ug=out
+transport-belt 15.5 12.5 E
+transport-belt 15.5 13.5 E
+transport-belt 16.5 0.5 E
+transport-belt 16.5 1.5 S
+transport-belt 16.5 2.5 S
+transport-belt 16.5 3.5 S
+transport-belt 16.5 4.5 E
+transport-belt 16.5 5.5 E
+underground-belt 16.5 6.5 N ug=out
+underground-belt 16.5 7.5 E ug=out
+transport-belt 16.5 8.5 E
+underground-belt 16.5 9.5 N ug=in
+transport-belt 16.5 10.5 N
+underground-belt 16.5 11.5 E ug=out
+transport-belt 16.5 12.5 E
+transport-belt 16.5 13.5 E
+transport-belt 17.5 0.5 E
+transport-belt 17.5 1.5 E
+underground-belt 17.5 2.5 N ug=out
+transport-belt 17.5 4.5 E
+transport-belt 17.5 5.5 E
+underground-belt 17.5 6.5 N ug=in
+transport-belt 17.5 7.5 N
+transport-belt 17.5 8.5 E
+transport-belt 17.5 9.5 E
+transport-belt 17.5 10.5 N
+transport-belt 17.5 11.5 N
+transport-belt 17.5 12.5 E
+transport-belt 17.5 13.5 E
+transport-belt 18.5 0.5 E
+transport-belt 18.5 1.5 E
+transport-belt 18.5 4.5 E
+transport-belt 18.5 5.5 E
+transport-belt 18.5 8.5 E
+transport-belt 18.5 9.5 E
+transport-belt 18.5 12.5 E
+transport-belt 18.5 13.5 E
+splitter 19.5 1 E
+splitter 19.5 5 E
+splitter 19.5 9 E
+splitter 19.5 13 E
+transport-belt 20.5 0.5 E
+transport-belt 20.5 1.5 E
+transport-belt 20.5 4.5 E
+transport-belt 20.5 5.5 E
+transport-belt 20.5 8.5 E
+transport-belt 20.5 9.5 E
+transport-belt 20.5 12.5 E
+transport-belt 20.5 13.5 E
+transport-belt 21.5 0.5 E
+transport-belt 21.5 1.5 E
+transport-belt 21.5 4.5 E
+transport-belt 21.5 5.5 E
+transport-belt 21.5 7.5 E
+transport-belt 21.5 8.5 N
+transport-belt 21.5 9.5 S
+transport-belt 21.5 10.5 E
+transport-belt 21.5 11.5 E
+transport-belt 21.5 12.5 N
+transport-belt 21.5 13.5 E
+transport-belt 22.5 0.5 E
+transport-belt 22.5 1.5 E
+transport-belt 22.5 4.5 E
+transport-belt 22.5 5.5 E
+underground-belt 22.5 7.5 E ug=in
+underground-belt 22.5 10.5 E ug=in
+underground-belt 22.5 11.5 E ug=in
+transport-belt 22.5 13.5 E
+transport-belt 23.5 0.5 E
+transport-belt 23.5 1.5 E
+transport-belt 23.5 4.5 E
+transport-belt 23.5 5.5 S
+transport-belt 23.5 6.5 S
+transport-belt 23.5 7.5 S
+transport-belt 23.5 8.5 S
+transport-belt 23.5 9.5 S
+transport-belt 23.5 10.5 S
+transport-belt 23.5 11.5 S
+transport-belt 23.5 12.5 E
+transport-belt 23.5 13.5 E
+transport-belt 24.5 0.5 E
+transport-belt 24.5 1.5 E
+transport-belt 24.5 4.5 S
+transport-belt 24.5 5.5 S
+transport-belt 24.5 6.5 S
+transport-belt 24.5 7.5 S
+transport-belt 24.5 8.5 E
+underground-belt 24.5 10.5 E ug=out
+transport-belt 24.5 12.5 E
+transport-belt 24.5 13.5 E
+transport-belt 25.5 0.5 E
+transport-belt 25.5 1.5 S
+transport-belt 25.5 2.5 S
+transport-belt 25.5 3.5 S
+transport-belt 25.5 4.5 E
+transport-belt 25.5 5.5 E
+underground-belt 25.5 6.5 N ug=out
+underground-belt 25.5 7.5 E ug=out
+transport-belt 25.5 8.5 E
+underground-belt 25.5 9.5 N ug=in
+transport-belt 25.5 10.5 N
+underground-belt 25.5 11.5 E ug=out
+transport-belt 25.5 12.5 E
+transport-belt 25.5 13.5 E
+transport-belt 26.5 0.5 E
+transport-belt 26.5 1.5 E
+underground-belt 26.5 2.5 N ug=out
+transport-belt 26.5 4.5 E
+transport-belt 26.5 5.5 E
+underground-belt 26.5 6.5 N ug=in
+transport-belt 26.5 7.5 N
+transport-belt 26.5 8.5 E
+transport-belt 26.5 9.5 E
+transport-belt 26.5 10.5 N
+transport-belt 26.5 11.5 N
+transport-belt 26.5 12.5 E
+transport-belt 26.5 13.5 E
+transport-belt 27.5 0.5 E
+transport-belt 27.5 1.5 E
+transport-belt 27.5 4.5 E
+transport-belt 27.5 5.5 E
+transport-belt 27.5 8.5 E
+transport-belt 27.5 9.5 E
+transport-belt 27.5 12.5 E
+transport-belt 27.5 13.5 E
+splitter 28.5 1 E
+splitter 28.5 5 E
+splitter 28.5 9 E
+splitter 28.5 13 E
+transport-belt 29.5 0.5 E
+transport-belt 29.5 1.5 E
+transport-belt 29.5 4.5 E
+transport-belt 29.5 5.5 E
+transport-belt 29.5 8.5 E
+transport-belt 29.5 9.5 E
+transport-belt 29.5 12.5 E
+transport-belt 29.5 13.5 E
+transport-belt 30.5 0.5 E
+transport-belt 30.5 1.5 E
+transport-belt 30.5 4.5 E
+transport-belt 30.5 5.5 E
+transport-belt 30.5 7.5 E
+transport-belt 30.5 8.5 N
+transport-belt 30.5 9.5 S
+transport-belt 30.5 10.5 E
+transport-belt 30.5 11.5 E
+transport-belt 30.5 12.5 N
+transport-belt 30.5 13.5 E
+transport-belt 31.5 0.5 E
+transport-belt 31.5 1.5 E
+transport-belt 31.5 4.5 E
+transport-belt 31.5 5.5 E
+underground-belt 31.5 7.5 E ug=in
+underground-belt 31.5 10.5 E ug=in
+underground-belt 31.5 11.5 E ug=in
+transport-belt 31.5 13.5 E
+transport-belt 32.5 0.5 E
+transport-belt 32.5 1.5 E
+transport-belt 32.5 4.5 E
+transport-belt 32.5 5.5 S
+transport-belt 32.5 6.5 S
+transport-belt 32.5 7.5 S
+transport-belt 32.5 8.5 S
+transport-belt 32.5 9.5 S
+transport-belt 32.5 10.5 S
+transport-belt 32.5 11.5 S
+transport-belt 32.5 12.5 E
+transport-belt 32.5 13.5 E
+transport-belt 33.5 0.5 E
+transport-belt 33.5 1.5 E
+transport-belt 33.5 4.5 S
+transport-belt 33.5 5.5 S
+transport-belt 33.5 6.5 S
+transport-belt 33.5 7.5 S
+transport-belt 33.5 8.5 E
+underground-belt 33.5 10.5 E ug=out
+transport-belt 33.5 12.5 E
+transport-belt 33.5 13.5 E
+transport-belt 34.5 0.5 E
+transport-belt 34.5 1.5 S
+transport-belt 34.5 2.5 S
+transport-belt 34.5 3.5 S
+transport-belt 34.5 4.5 E
+transport-belt 34.5 5.5 E
+underground-belt 34.5 6.5 N ug=out
+underground-belt 34.5 7.5 E ug=out
+transport-belt 34.5 8.5 E
+underground-belt 34.5 9.5 N ug=in
+transport-belt 34.5 10.5 N
+underground-belt 34.5 11.5 E ug=out
+transport-belt 34.5 12.5 E
+transport-belt 34.5 13.5 E
+transport-belt 35.5 0.5 E
+transport-belt 35.5 1.5 E
+underground-belt 35.5 2.5 N ug=out
+transport-belt 35.5 4.5 E
+transport-belt 35.5 5.5 E
+underground-belt 35.5 6.5 N ug=in
+transport-belt 35.5 7.5 N
+transport-belt 35.5 8.5 E
+transport-belt 35.5 9.5 E
+transport-belt 35.5 10.5 N
+transport-belt 35.5 11.5 N
+transport-belt 35.5 12.5 E
+transport-belt 35.5 13.5 E
+transport-belt 36.5 0.5 E
+transport-belt 36.5 1.5 E
+transport-belt 36.5 4.5 E
+transport-belt 36.5 5.5 E
+transport-belt 36.5 8.5 E
+transport-belt 36.5 9.5 E
+transport-belt 36.5 12.5 E
+transport-belt 36.5 13.5 E
+splitter 37.5 1 E
+splitter 37.5 5 E
+splitter 37.5 9 E
+splitter 37.5 13 E
+transport-belt 38.5 0.5 E as=o0
+transport-belt 38.5 1.5 E as=o1
+transport-belt 38.5 4.5 E as=o2
+transport-belt 38.5 5.5 E as=o3
+transport-belt 38.5 8.5 E as=o4
+transport-belt 38.5 9.5 E as=o5
+transport-belt 38.5 12.5 E as=o6
+transport-belt 38.5 13.5 E as=o7
