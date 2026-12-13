@@ -25,8 +25,13 @@ from . import match as _match
 __all__ = ["Diff", "Comparison", "compare", "to_source", "to_game", "to_literal", "from_literal",
            "as_module"]
 
-#: what only the toolkit's layout carries: never a difference with the game
-_TOOLKIT_ATTRS = ("net", "own", "host", "power", "patch", "seed")
+#: what only the toolkit's layout carries: never a difference with the game. ``resource`` (the
+#: ore a drill is written to stand on) is a fact about the ground, not a setting the game keeps
+#: (Z4); ``fuel`` (a burner's fuel) is what an ask names, not a setting either (A2)
+_TOOLKIT_ATTRS = ("net", "own", "host", "power", "patch", "seed", "resource", "fuel")
+#: settings the game writes for every entity of a kind whether or not they were set: compared
+#: only where the layout sets them (the game's default is no difference)
+_GAME_WRITES = {"electric-energy-interface": ("buffer_size", "power_production", "power_usage")}
 #: kinds whose direction means nothing in the game
 _NO_DIRECTION = ("pipe", "container", "logistic-container", "infinity-container",
                  "electric-pole", "lamp", "wall", "accumulator", "solar-panel", "lab", "beacon",
@@ -88,18 +93,101 @@ def _wire_set(layout, wires, in_cells=None) -> dict:
 
 
 def _game_attrs(attrs) -> dict:
-    return {k: v for k, v in attrs if k not in _TOOLKIT_ATTRS}
+    out = {}
+    for k, v in attrs:
+        if k in _TOOLKIT_ATTRS:
+            continue
+        v = _plain_value(k, v)
+        if v is not None:
+            out[k] = v
+    return out
 
 
-def _field_diffs(want, have, catalog, layout_dir, game_dir) -> list:
+def _plain_value(k, v):
+    """An attribute's value with what means nothing taken out: an empty list, object or text is
+    no value, and so is a request whose sections name nothing (the game writes one empty section
+    for every chest and roboport that has none)."""
+    if v is None or (isinstance(v, str) and v.strip() in ("", "[]", "{}", "null")):
+        return None
+    if k == "request_filters":
+        try:
+            cfg = json.loads(v) if isinstance(v, str) else v
+        except ValueError:
+            return v
+        if isinstance(cfg, dict):
+            secs = [s for s in cfg.get("sections") or () if isinstance(s, dict) and s.get("filters")]
+            if not secs and not any(k2 != "sections" for k2 in cfg):
+                return None
+    return v
+
+
+def _recipe_fluid(catalog, recipe) -> bool:
+    """Whether a recipe takes or makes a fluid."""
+    name = str(recipe or "").split("@")[0]
+    if not name or not catalog.has_recipe(name):
+        return False
+    r = catalog.recipe(name)
+    return any(x.get("type") == "fluid" for x in (r.get("ingredients") or ()) + (r.get("products") or ()))
+
+
+def _requested(v) -> dict:
+    """{item: count} an ``items`` attribute asks to be put in."""
+    try:
+        rows = json.loads(v) if isinstance(v, str) else v
+    except ValueError:
+        return {}
+    out = {}
+    for r in rows if isinstance(rows, list) else ():
+        name = ((r or {}).get("id") or {}).get("name")
+        if not name:
+            continue
+        for at in ((r.get("items") or {}).get("in_inventory") or ()):
+            out[name] = out.get(name, 0) + int(at.get("count") or 1)
+    return out
+
+
+def _direction_counts(catalog, want, kind) -> bool:
+    """Whether the game keeps the entity's direction: not for kinds that have none, and not
+    for a crafting machine whose fluid boxes are not live (the game turns an assembler with a
+    fluid-free recipe back to north; a furnace has fluid boxes only if its prototype does)."""
+    if kind in _NO_DIRECTION:
+        return False
+    if kind in ("assembling-machine", "furnace"):
+        if not catalog.has_fluid_boxes(want.name):
+            return False
+        if kind == "assembling-machine":
+            return _recipe_fluid(catalog, want.attr("recipe"))
+    return True
+
+
+def _field_diffs(want, have, catalog, layout_dir, game_dir, holds=()) -> list:
+    """The settings of a layout entity and the game's that differ. Decided per attribute (X7):
+    toolkit attributes and the ground's are never compared; a furnace's recipe is the game's own
+    choice, not a setting; an ``items`` request is met when the entity holds what it asks (the
+    game gives a delivered request back as contents, not as a setting); a setting the game
+    writes for every entity of the kind is compared only where the layout sets it."""
     out = []
     kind = catalog.kind(want.name)
-    if kind not in _NO_DIRECTION and not (
-            kind in ("assembling-machine", "furnace") and not catalog.has_fluid_boxes(want.name)):
+    if _direction_counts(catalog, want, kind):
         a, b = (layout_dir or 0) % 16, (game_dir or 0) % 16
         if a != b:
             out.append(("direction", a, b))
     wa, ha = _game_attrs(want.attrs), _game_attrs(have.attrs)
+    if kind == "furnace":
+        wa.pop("recipe", None)
+        ha.pop("recipe", None)
+    for k in _GAME_WRITES.get(kind, ()):
+        if k not in wa:
+            ha.pop(k, None)
+    if "items" in wa or "items" in ha:
+        asked = _requested(wa.pop("items", None))
+        held = _requested(ha.pop("items", None))
+        for h in holds:
+            if len(h) >= 3 and h[0] not in ("hand",) and not str(h[0]).startswith("lane"):
+                held[h[1]] = held.get(h[1], 0) + int(h[2])
+        for item in sorted(asked):
+            if held.get(item, 0) < asked[item]:
+                out.append((f"items.{item}", asked[item], held.get(item, 0)))
     for k in sorted(set(wa) | set(ha)):
         if k == "config":
             try:
@@ -140,8 +228,13 @@ def compare(reading, layout, *, at=(0, 0, 0), record=None, catalog=None) -> Comp
         gk = stands.get((cell, name))
         if gk is None:
             continue
+        seen = (getattr(reading, "seen", None) or {}).get(gk)
         f = _field_diffs(want.entities[wk], rl.entities[gk], catalog,
-                         want.dir(want.entities[wk]), rl.dir(rl.entities[gk]))
+                         want.dir(want.entities[wk]), rl.dir(rl.entities[gk]),
+                         holds=seen.holds if seen is not None else ())
+        if seen is not None and seen.state == "ordered-out":
+            # it stands, but robots will take it: the game is not yet what the layout says
+            f = [("state", "standing", "ordered-out")] + list(f)
         if f:
             fields[(cell, name)] = (wk, f)
 
@@ -177,8 +270,11 @@ def compare(reading, layout, *, at=(0, 0, 0), record=None, catalog=None) -> Comp
 
     lines = [f"compare: {len(game_only)} only in the game, {len(layout_only)} only in the "
              f"layout, {len(differs)} differ"]
+    gone = {(tuple(rl.xy(e)), e.name) for k, e in rl.entities.items()
+            if getattr((getattr(reading, "seen", None) or {}).get(k), "state", "") == "ordered-out"}
     for d in game_only:
         lines.append(f"  game only: {d.name} at {d.cell[0]},{d.cell[1]}"
+                     + (" (ordered out, still standing)" if (d.cell, d.name) in gone else "")
                      + ("" if d.recorded is None else
                         " (the toolkit laid it)" if d.recorded else " (not in the record)"))
     for d in layout_only:

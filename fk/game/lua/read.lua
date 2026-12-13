@@ -17,8 +17,6 @@ local BELT = {['transport-belt'] = true, ['underground-belt'] = true, splitter =
 local CRAFT = {['assembling-machine'] = true, furnace = true, ['rocket-silo'] = true, lab = true}
 local status = {}
 for k, v in pairs(defines.entity_status) do status[v] = k end
-local invname = {}
-for k, v in pairs(defines.inventory) do invname[v] = k end
 local connname = {}
 for k, v in pairs(defines.wire_connector_id) do connname[v] = k end
 -- a pole's copper connector and a power switch's left one are one id (2.1): the owner says which
@@ -97,7 +95,11 @@ for _, e in pairs(s.find_entities_filtered{area = AREA, force = f}) do
         local okn, top = pcall(function() return e.get_max_inventory_index() end)
         for i = 1, (okn and top or 0) do
           local oki, iv = pcall(function() return e.get_inventory(i) end)
-          if oki then add(holds, invname[i] or tostring(i), iv) end
+          -- an inventory's index means a different one on each kind: its own name, else the index
+          if oki and iv then
+            local okm, nm = pcall(function() return iv.name end)
+            add(holds, (okm and nm) or tostring(i), iv)
+          end
         end
       end
       local okf, fc = pcall(function() return e.get_fluid_contents() end)

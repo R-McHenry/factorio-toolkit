@@ -18,7 +18,8 @@ Each test keeps what the game read at its last look, for the line a statement ne
     ghosts [NAME] OP N    ghosts, of NAME or all
     research TECH         the technology is researched
     done NAME             the named action has acted
-    built NAME            what the named action laid is no longer a ghost
+    built NAME            what the named action laid is no longer a ghost, and nothing it
+                          ordered out still stands
     time OP TIME          the game's time, as ``8h``, ``90m``
 
 ``OP`` is one of ``>= <= > < == !=``; a test may be written without spaces (``ghosts<=0``) or
@@ -53,6 +54,8 @@ class Look:
     done: frozenset = frozenset()                   # named actions that have acted
     built: frozenset = frozenset()                  # named actions whose paste is built
     ghost_cells: frozenset = frozenset()            # {(cell, name)} of ghosts, for "built"
+    standing_cells: frozenset = frozenset()         # {(cell, name)} standing (not ghosts), for
+                                                    # "built" of what an action ordered out
     earlier: tuple = ()                             # ((tick, {item: made}), ...) of looks before
                                                     # this one, for "flow"; the play keeps it
 

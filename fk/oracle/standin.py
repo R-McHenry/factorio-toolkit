@@ -222,15 +222,34 @@ rcon.print(helpers.table_to_json(out))
 #: else inserts n; {'d', unit, n}: n < 0 drains, else removes up to n; {'k', unit, mode}: a
 #: machine's products_finished and recipe, its ingredients topped up (machine-in) or its output
 #: emptied (machine-out). Each -> {have, put | took, free, half | pf, recipe}.
-LUA_SERVICE = """
+#: a lab's research never ends in the oracle: it is set back before it would finish, and started
+#: again if it did (``lua_research_for`` names it in storage)
+LUA_KEEP_RESEARCH = """
+if storage.fk_research then
+  local f = game.forces['oracle']
+  local t = f.technologies[storage.fk_research]
+  if t then
+    if t.researched then t.researched = false end
+    if not f.current_research then f.add_research(t.name) end
+    if f.current_research and f.current_research.name == t.name and f.research_progress > 0.5 then
+      f.research_progress = 0.1
+    end
+  end
+end
+"""
+
+LUA_SERVICE = LUA_KEEP_RESEARCH + """
 local out = {}
 local function contents(inv) local c = {} for _, x in pairs(inv.get_contents()) do
   c[x.name] = (c[x.name] or 0) + x.count end return c end
 for i, op in ipairs({__OPS__}) do
   local e = game.get_surface('oracle').find_entity(op[2][1], {op[2][2], op[2][3]})
   if not e then out[i] = false
+  elseif op[1] == 'k' and e.type == 'lab' then
+    out[i] = {lab = true, pf = 0, recipe = ''}
   elseif op[1] == 'k' then
-    local r = e.get_recipe and e.get_recipe()
+    local okr, r = pcall(function() return e.get_recipe() end)
+    if not okr then r = nil end
     if not r and e.type == 'furnace' and e.previous_recipe then r = e.previous_recipe end
     local rn = nil
     if r then
@@ -248,8 +267,21 @@ for i, op in ipairs({__OPS__}) do
     elseif op[3] == 'machine-out' then
       local inv = e.get_output_inventory()
       if inv then inv.clear() end
+      -- op[4]: the items its routes bring; every other item ingredient is topped up
+      if op[4] and r then
+        local routed = {}
+        for _, n in pairs(op[4]) do routed[n] = true end
+        for _, ing in pairs(prototypes.recipe[rn].ingredients) do
+          if ing.type == 'item' and not routed[ing.name] then
+            local want = math.max(ing.amount * 20, prototypes.item[ing.name].stack_size)
+            local have = e.get_item_count(ing.name)
+            if have < want then e.insert{name = ing.name, count = want - have} end
+          end
+        end
+      end
     end
-    out[i] = {pf = e.products_finished, recipe = rn or '', bp = e.bonus_progress or 0,
+    local okp, pf = pcall(function() return e.products_finished end)
+    out[i] = {pf = okp and pf or 0, recipe = rn or '', bp = e.bonus_progress or 0,
               prod = e.productivity_bonus or 0}
   elseif op[1] == 'f' then
     -- a fluid end: op = {'f', ref, fluid, mode, allowance, pad, reset}
@@ -407,6 +439,79 @@ for cx = {cx0}, {cx1} do
   end
 end
 rcon.print(n)
+"""
+
+
+#: the amount of each stand-in resource cell under a drill: far more than any test mines
+STANDIN_AMOUNT = 10_000_000
+
+
+def lua_ground(rows) -> str:
+    """Lay resources: ``rows`` are ``(name, x, y, amount)``, one resource entity on each cell's
+    centre; any resource already on a cell is replaced. Prints ``<laid> <refused>``; a name the
+    game has no resource of is refused."""
+    flat = ",".join(f"{{{lua_q(n)},{int(x)},{int(y)},{int(a)}}}" for n, x, y, a in rows)
+    return f"""
+local s = game.get_surface({lua_q(SURFACE)})
+local n, bad = 0, 0
+for _, r in ipairs({{{flat}}}) do
+  local p = prototypes.entity[r[1]]
+  if p and p.type == 'resource' then
+    local pos = {{r[2] + 0.5, r[3] + 0.5}}
+    for _, old in pairs(s.find_entities_filtered{{type = 'resource', position = pos}}) do old.destroy() end
+    if s.create_entity{{name = r[1], position = pos, amount = math.max(1, r[4])}} then n = n + 1 else bad = bad + 1 end
+  else
+    bad = bad + 1
+  end
+end
+rcon.print(n .. ' ' .. bad)
+"""
+
+
+def lua_research_for(packs) -> str:
+    """Start the research whose unit takes exactly ``packs`` (else the one taking the fewest
+    others besides them), the shortest unit among those (labs then consume fastest: the lab's
+    ceiling), its prerequisites marked done; prints its name, or ``-``."""
+    return f"""
+local f = game.forces[{lua_q(FORCE)}]
+local want = {{}}
+for _, p in pairs({lua_items(packs)}) do want[p] = true end
+local best, extra = nil, nil
+for name, t in pairs(f.technologies) do
+  if not t.researched and t.enabled and t.research_unit_ingredients then
+    local has, n, more = 0, 0, 0
+    for _, x in pairs(t.research_unit_ingredients) do
+      n = n + 1
+      if want[x.name] then has = has + 1 else more = more + 1 end
+    end
+    local all = 0
+    for _ in pairs(want) do all = all + 1 end
+    local e = t.research_unit_energy
+    if has == all and n > 0 and (extra == nil or more < extra or (more == extra and
+        (e < best.research_unit_energy or (e == best.research_unit_energy and name < best.name)))) then
+      best, extra = t, more
+    end
+  end
+end
+if not best then rcon.print('-') return end
+local function done(t)
+  for _, p in pairs(t.prerequisites) do if not p.researched then done(p) p.researched = true end end
+end
+done(best)
+f.cancel_current_research()
+f.add_research(best.name)
+storage.fk_research = best.name
+rcon.print(best.name)
+"""
+
+
+def lua_consumed(items) -> str:
+    """{item: count} the oracle force has consumed of each item (production statistics)."""
+    return f"""
+local st = game.forces[{lua_q(FORCE)}].get_item_production_statistics({lua_q(SURFACE)})
+local out = {{}}
+for _, n in pairs({lua_items(items)}) do out[n] = st.get_output_count(n) end
+rcon.print(helpers.table_to_json(out))
 """
 
 

@@ -25,7 +25,7 @@ from ..game.game import Game
 from ..game.server import Server, alive as _alive, default_factorio
 from ..report import Misuse
 
-__all__ = ["PlannerGame", "start", "attach", "default_factorio", "MAX_SPEED"]
+__all__ = ["PlannerGame", "start", "attach", "running", "default_factorio", "MAX_SPEED"]
 
 #: the planner's speed when it starts: as fast as the machine allows
 MAX_SPEED = 1000
@@ -185,13 +185,27 @@ class PlannerGame(Game):
                 speed = None
         self.stop()
         self._boot(name)
+        self._note_save(name)
+        self._restore_record(name)
+        if speed and speed != 1:
+            self.speed(speed)
+
+    def _restore_record(self, name: str):
+        """The game folder's record (X17) as it was when save state ``name`` was saved."""
         rec = os.path.join(self.folder, "record.jsonl")
         if os.path.exists(self.record_path(name)):
             shutil.copyfile(self.record_path(name), rec)
         elif os.path.exists(rec):
             os.remove(rec)
-        if speed and speed != 1:
-            self.speed(speed)
+
+    def _note_save(self, name: str):
+        """``state.json`` says which save state the running game came from."""
+        st = self.server.state or self._state() or {}
+        if st:
+            st = dict(st, save=name)
+            self.server.state = st
+            with open(self.server.state_path, "w", encoding="utf-8") as f:
+                json.dump(st, f)
 
     def saves(self) -> tuple:
         if not os.path.isdir(self.saves_dir):
@@ -245,12 +259,24 @@ def start(folder: str, *, map_file: str | None = None, factorio=None,
             g._boot("start", scenario=SCENARIO)
             try:
                 g.save("start")
-            except Exception:
+                g._note_save("start")
+            except BaseException:
                 g.stop()
                 raise
             return g
     g._boot("start")
+    try:
+        g._note_save("start")
+        g._restore_record("start")
+    except BaseException:
+        g.stop()
+        raise
     return g
+
+
+def running(folder: str) -> dict | None:
+    """The planner of ``folder``'s process and ports (``state.json``) while it runs, else None."""
+    return Server(os.path.join(os.path.abspath(folder), "planner")).read_state()
 
 
 def attach(folder: str, *, factorio=None, surface: str = "lab",

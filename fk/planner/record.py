@@ -177,8 +177,15 @@ def compare(a: PlayRecord, b: PlayRecord) -> Comparison:
                   f"{_hm(y) if y is not None else '-'} in b" for n, x, y in acts)
     if rows:
         last = max(r[0] for r in rows)
+        times = sorted({r[0] for r in rows})
+        odd = [r for r in rows if r[2] != r[3] or r[4] != r[5]]
+        lines += (f"totals at {len(times)} game times up to {_hm(last)}: "
+                  + ("the same in both plays" if not odd else
+                     f"{len(odd)} of {len(rows)} item totals differ, first at {_hm(odd[0][0])}"),)
         lines += tuple(f"{_hm(t)} {item}: made {ma} / {mb}" for t, item, ma, mb, _ua, _ub in rows
                        if t == last and ma != mb)
+    else:
+        lines += ("no game time both plays reached: no totals to compare",)
     return Comparison(actions=acts, totals=tuple(rows), lines=lines)
 
 

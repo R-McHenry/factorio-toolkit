@@ -784,6 +784,18 @@ poles, roboports and beacons.
 - **X17.** The toolkit keeps one record of what its writes laid in a game: each entity's key,
   its net, and the paste or call that laid it. It is kept with the game folder and is the only
   source for "this is the toolkit's". The record informs; it removes nothing.
+- **X18.** Having construction robots carry items into or out of an entity is a call: an
+  entity, an item, a count, in or out, and optionally the inventory and a slot index. It is the
+  game's own item request on that entity (or on its ghost, when only a ghost stands): robots
+  bring the items from the network or take them to it, and the request waits until they do.
+  Without a named inventory the entity's kind picks it: fuel into a burner, modules into
+  module slots, ammunition into a turret, robots into a roboport, otherwise a machine's input
+  or a chest. The slot index is for an inventory whose slots are each meant to be packed. The
+  call returns what it asked for and what the network holds of the item (X16), and is a plan
+  action like the other game calls. It stands alone: no paste, cover, step or library module
+  makes it, and a layout carries no such request. It is for what belts and logistic robots do
+  not reach: fuel in the early game, starting a recipe loop, military work. Moving items as a
+  matter of course is the work of belts and logistic robots.
 
 ## 19. Circuits
 

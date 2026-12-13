@@ -502,3 +502,87 @@ duplicated boundary poles, the depot check, the chest caps.
 - The code: `fuel` is one item. A list is refused with a message saying mixed fuel is not
   specified yet. The even split tried in 81c4efd is gone: it was a figure nobody decided.
 - No work goes into it this round.
+
+## Game-side leftovers (game pass 4)
+
+- O2 ground: `Oracle.place(..., terrain=)`, `measure(..., terrain=)`, `lua_mode(..., terrain=)`,
+  `fk oracle measure|lua --terrain FILE`. With a terrain its resource cells within 5 of the
+  layout's box are laid before the paste; with none each mining drill gets the resource its
+  `resource` attribute names on every cell it covers (a fluid resource on its centre cell),
+  10M a cell: drill ground is as much outside the design as a source chest. A drill with no
+  `resource` and no terrain is an OracleError naming it. Blocked tiles, cliffs, trees: not laid.
+- O6/O7 drills in Lua mode: a drill is a source. The script takes what it drops off the lane of
+  the belt it drops on (or the ground); a drop into a container or machine is the game's move.
+  Its row is what it mined, read from its ground's amounts (a cell two drills reach counts half
+  to each). Small check (two electric drills, a belt, an electric furnace): judge 0.625/s each
+  net; Lua mode feed 0.628, drills 0.5 + 0.122; routed oracle feed 0.628, chest 0.622.
+- O2/O6 outside the design: a crafting machine fed by a route gets its other recipe ingredients
+  topped up (robots or a hand bring them in the game) and its untaken products emptied, in the
+  oracle and in Lua mode alike. Before, a story maker whose second ingredient came by robots
+  never ran, and Lua mode left untaken products to the maker's own output inserter.
+- O6 Lua mode banks a metered supply's and a capped sink's unused rate for 5 s (was 1 s, 2
+  items): four stone furnaces finishing together give 4 plates every 3.2 s, and the short bank
+  threw rate away. lib4 smelt.fk: Lua mode 1.083 -> 1.244/s (routed 1.25).
+- O2 labs: a lab has no recipe (get_recipe and products_finished raise on it; every machine read
+  is guarded now). `Oracle.research_for(packs)` starts the research taking exactly those packs
+  (fewest extra, then shortest unit), prerequisites marked done; it is set back before it
+  finishes (`LUA_KEEP_RESEARCH`, storage `fk_research`). A lab's row is the force's consumption
+  of its packs (production statistics), shared by the labs fed them. lib4 lab.fk 0.1/0.1 both
+  ways; labrow.fk 0.2 of 0.2 per lab.
+- O4 warmup: counting is accepted once the last window agrees with the one before and the one
+  two before (every consumer row within 2%, or two items a window); else after 20 windows with
+  the warning finding `not-steady` and the mean of the later half. measure's first line says
+  how many windows ran. smelter-stack could not be checked: its design.fk changed after
+  routed.fkp (old layout now measures 1.57/s) and a fresh build routes short (fuel net
+  unrouted). lib4 smelt.fk with warmup 0: windows ramp 0.15 -> 1.25 over 9 windows, then swing
+  1.15-1.25 (the last furnace starves now and then: ore metered at exactly the need), never
+  steady: reported as such.
+- X7 compare, decided per attribute: `resource` and `fuel` are toolkit attributes (the ground's
+  fact, an ask's name), never compared; empty values (`[]`, `{}`, '') are no value; a
+  `request_filters` whose sections name nothing is no value (the game writes one empty section
+  for every chest and roboport); `items` is a request: met when the entity holds what it asks
+  (Seen.holds), a delivered request is contents, not a setting; a furnace's `recipe` is the
+  game's choice; EEI `buffer_size`/`power_production`/`power_usage` compared only where the
+  layout sets them; an assembler's direction only when its recipe has a fluid. An entity the
+  layout holds that is ordered out differs by `state`. Story i5m2 pasted and read: 130 differ ->
+  0 differ; a real recipe, fluid-recipe direction or missing module still differs.
+- X1 read: an inventory is named by the game's own name for it (`iv.name`), not by the first
+  defines.inventory name with its index (a chest read as `asteroid_collector_output`).
+- K6/K17 `fk sim`: echo lines flush (line-buffered stdout, also into a pipe). `play` on a running
+  planner leaves it running (a plan's `stop` ends the play, not the game); with none running it
+  starts one and stops it in a finally. `stop` with none running says so. state.json names the
+  save state the game came from. The silent death was not reproduced from a terminal; the
+  likely cause was block-buffered output into a pipe killed by the caller.
+- K10 `start` with an existing start save puts back the folder's record (X17) as saved.
+- K19 a play samples the first look past each game-minute boundary and always ends with a row.
+- K23 a play's record goes to `FOLDER/plays/<plan name>.jsonl` (or `--record NAME|PATH`);
+  `fk sim compare A B` takes names there or paths, and says whether every total agrees.
+- K8/K11 checked on the demo-mining plan: two plays from `from start` give equal action times
+  and equal iron-ore totals at every minute (115 at 3 min); a rerun after editing a statement
+  not yet started resumes from the checkpoint at tick 7204 and ends with the same totals (154
+  at 4 min) as the fresh play.
+- X11/K3 `decon --dropped LAYOUT @X,Y [--of PREFIX]` (`write.decon(dropped_from=)`): what the
+  record has that the layout dropped is ordered out; robots take it. `built:NAME` waits until
+  nothing an action ordered out still stands (`State.ordered`, `Look.standing_cells`), for a
+  paste's ordered-out obstacles too. Checked: 12 pieces ordered out at tick 4, all in the storage
+  chest by tick 604 (10 belts, inserter, wooden chest); built:d held then.
+- X18 `carry ITEM COUNT in|out @X,Y [--name E] [--inventory NAME] [--slot N]`
+  (`write.carry`, `lua/carry.lua`): an item-request proxy's insert plan (in) or removal plan
+  (out); a ghost's insert plan when only a ghost stands; slot N is 0-based as an insert plan
+  counts. Checked: 5 coal into a stone furnace's fuel inventory and 10 ore into its source (it
+  made 10 plates, 4 coal left), 10 plates out of a wooden chest into the storage chest, 7 coal
+  into slot 3 of a chest.
+- A2/X10: a paste loads no fuel (dropped by the owner); the oracle fuels nothing either.
+- Found, not mine: a top-level instance named like its file (`mine = Mine` in mine.fk) makes
+  elaborate raise KeyError on the module's children. Lua mode counts a chest sink only for what
+  the script moved, not what the design's own inserter put in (mine.fk plate chest reads 0).
+- Every 2.1.27 prototype with module slots takes module, beacon and surface effects; the beacon
+  has no effect receiver.
+
+Spec proposals (game pass 4):
+
+13. **X11, `decon --dropped LAYOUT @X,Y [--of PREFIX]`** (code only): the robot way of
+    proposal 6; any staged plan built by robots wants it. Passes with 6.
+14. **O2, the oracle's stand-in ground and free ingredients**: a drill stands on the resource it
+    names; a routed machine's other ingredients come free; labs research. Any design with
+    drills, robot-fed makers or labs needs them to be measured at all.

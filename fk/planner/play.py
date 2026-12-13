@@ -64,7 +64,9 @@ class State:
     fired: int = 0                  # a trigger: times it acted
     next_at: int | None = None      # a repeating trigger: when it looks again
     laid: object = None             # the (cell, name) pairs an action laid
-    built: int | None = None        # when none of what it laid was a ghost any more
+    ordered: object = None          # the (cell, name) pairs it ordered out (still standing then)
+    built: int | None = None        # when none of what it laid was a ghost any more, and none of
+                                    # what it ordered out still stood
 
     @property
     def line(self) -> int:
@@ -219,7 +221,8 @@ class Play:
         """The look with the play's own: which named actions are done and which are built."""
         for s in self.walk():
             if s.kind == "action" and s.done is not None and s.built is None \
-                    and s.laid is not None and not (s.laid & look.ghost_cells):
+                    and s.laid is not None and not (s.laid & look.ghost_cells) \
+                    and not ((s.ordered or frozenset()) & look.standing_cells):
                 s.built = now
                 k = self._by_row.get(id(s))
                 if k is not None:
@@ -260,8 +263,8 @@ class Play:
         driver reads these cells for ghosts."""
         out = set()
         for s in self.walk():
-            if s.kind == "action" and s.done is not None and s.built is None and s.laid:
-                out |= s.laid
+            if s.kind == "action" and s.done is not None and s.built is None:
+                out |= (s.laid or frozenset()) | (s.ordered or frozenset())
         return frozenset(out)
 
     def look(self, now: int, read, act) -> bool:
@@ -328,6 +331,8 @@ class Play:
         else:
             laid = getattr(res, "laid", None)
             s.laid = frozenset((tuple(c), n) for c, n, *_k in laid) if laid else frozenset()
+            ordered = getattr(res, "ordered", None)
+            s.ordered = frozenset((tuple(c), n) for c, n in ordered) if ordered else frozenset()
             row = ActionRow(a.name, a.line, a.text, s.started if s.started is not None else now,
                             now, res)
             self._by_row[id(s)] = len(self._actions)
@@ -355,7 +360,9 @@ class Play:
             out.append({"place": list(s.place), "started": s.started, "done": s.done,
                         "fired": s.fired, "next_at": s.next_at, "built": s.built,
                         "laid": None if s.laid is None else sorted(
-                            [list(c), n] for c, n in s.laid)})
+                            [list(c), n] for c, n in s.laid),
+                        "ordered": None if s.ordered is None else sorted(
+                            [list(c), n] for c, n in s.ordered)})
         if out and self._made:      # the made counts a flow reads ride on the first entry (K8)
             out[0]["made"] = [[t, m] for t, m in self._made]
         return out
@@ -371,6 +378,8 @@ class Play:
             s.next_at, s.built = e.get("next_at"), e.get("built")
             lid = e.get("laid")
             s.laid = None if lid is None else frozenset((tuple(c), n) for c, n in lid)
+            od = e.get("ordered")
+            s.ordered = None if od is None else frozenset((tuple(c), n) for c, n in od)
             if s.kind == "trigger" and s.fired and not s.children:
                 body = self._build(s.item.do, s.place + (0,), s, 0)
                 s.children = [body]
@@ -466,6 +475,16 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
                                  at=(x, y, 0), of=of)
         return gwrite.remove(game, area=_area(args[0]))
     if w == "decon":
+        if args[0] == "--dropped":
+            # the robot way of `remove --dropped`: what the record has laid that this layout no
+            # longer holds is ordered out, and robots take it to storage (X11)
+            import dataclasses
+            from ..layout import load
+            x, y = at(2)
+            lay = load(path(args[1]))
+            of = args[args.index("--of") + 1] if "--of" in args else None
+            return gwrite.decon(game, dropped_from=dataclasses.replace(lay, name=""),
+                                at=(x, y, 0), of=of)
         return gwrite.decon(game, area=_area(args[0]))
     if w == "game":
         if args[0] == "--file":
@@ -487,6 +506,14 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
         return gwrite.upgrade(game, _cell(args[0]), args[1], args[2])
     if w == "research":
         return gwrite.research(game, tuple(args))
+    if w == "carry":
+        # carry ITEM COUNT in|out @X,Y [--name ENTITY] [--inventory NAME] [--slot N] (X18)
+        def opt(flag):
+            return args[args.index(flag) + 1] if flag in args[:-1] else None
+        slot = opt("--slot")
+        return gwrite.carry(game, _cell(args[3]), args[0], int(args[1]), args[2],
+                            name=opt("--name"), inventory=opt("--inventory"),
+                            slot=int(slot) if slot is not None else None)
     if w == "save":
         game.save(args[0])
         return None
@@ -517,7 +544,7 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
 def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
     """A ``Look`` from a sample and, for what actions laid and is not built yet, the ghosts at
     those cells."""
-    ghosts = frozenset()
+    ghosts, standing = frozenset(), frozenset()
     pend = play_.pending_built()
     if pend:
         from ..game import read as gread
@@ -528,9 +555,14 @@ def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
         lay = reading.layout
         ghosts = frozenset((tuple(lay.xy(e)), e.name) for k, e in lay.entities.items()
                            if reading.seen.get(k) is not None and reading.seen[k].state == GHOST)
+        # what stands that is not a ghost: an entity ordered out is not gone until a robot
+        # has taken it
+        standing = frozenset((tuple(lay.xy(e)), e.name) for k, e in lay.entities.items()
+                             if reading.seen.get(k) is None or reading.seen[k].state != GHOST)
     done_techs = frozenset(row.research[2]) if row.research and len(row.research) > 2 else frozenset()
     return C.Look(tick=row.tick, made=row.made, used=row.used, stands=row.stands,
-                  ghosts=row.ghosts, researched=done_techs, ghost_cells=ghosts)
+                  ghosts=row.ghosts, researched=done_techs, ghost_cells=ghosts,
+                  standing_cells=standing)
 
 
 def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: str = ".",
@@ -571,7 +603,9 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
     def sample_now():
         nonlocal last_sample
         row = rec.sample(game)
-        if last_sample is None or row.tick - last_sample >= INTERVAL_TICKS or not intervals:
+        # one row each game minute: the first sample past each boundary (K19)
+        if last_sample is None or row.tick // INTERVAL_TICKS > last_sample // INTERVAL_TICKS \
+                or not intervals:
             intervals.append(row)
             last_sample = row.tick
         return row
@@ -582,7 +616,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
 
     def look_at(t):
         row = rec.sample(game)
-        if last_sample is None or t - last_sample >= INTERVAL_TICKS:
+        if last_sample is None or t // INTERVAL_TICKS > last_sample // INTERVAL_TICKS:
             sample_now()
         cur = [row]
 
@@ -616,7 +650,10 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
                     last_cp[0] = now
             else:
                 sample_now()
-        sample_now()
+        last = rec.sample(game)             # the game as the play ends is always a row (K19)
+        if last_sample is None or last.tick > last_sample:
+            intervals.append(last)
+            last_sample = last.tick
         if plan.start:
             checkpoints.save(game, plan, p.states(), now, folder, snapshot=p.snapshot(),
                              record=take_record(), start_tick=start, base_dir=base_dir)

@@ -12,6 +12,7 @@ function, and prints what it returned. Nothing is computed here.
     fk compare LAYOUT [@X,Y[,R]]                                                      X7
     fk paste LAYOUT [@X,Y[,R]] | fk place NAME X,Y [DIR] | fk remove ... | fk decon ...   X10-X12, K17
     fk turn | recipe | request | wire | cut | upgrade | research | game LUA           X13, X14
+    fk carry ITEM COUNT in|out @X,Y [--name E] [--inventory NAME] [--slot N]          X18
     fk sim start|stop|play PLAN|save NAME|load NAME|saves|compare A B                 K6, K10-K12, K23
     fk oracle measure SOURCE LAYOUT | fk oracle lua SOURCE                            O2, O6
     fk corpus [NAME ...]                                                              C1
@@ -420,16 +421,41 @@ def cmd_write(word, args) -> int:
 
 # -- the planner -------------------------------------------------------------------------------
 
+def _plays(folder) -> str:
+    """Where a play's record goes by name: ``<folder>/plays``."""
+    return os.path.join(folder, "plays")
+
+
+def _record_path(folder, name) -> str:
+    """A play record by path, or by name in ``<folder>/plays`` (``NAME`` or ``NAME.jsonl``)."""
+    if os.path.exists(name) or os.sep in name or "/" in name:
+        return name
+    return os.path.join(_plays(folder), name if name.endswith(".jsonl") else name + ".jsonl")
+
+
 def cmd_sim(args) -> int:
-    """fk sim: the planner and its plans (K6, K10-K12, K23)."""
+    """fk sim: the planner and its plans (K6, K10-K12, K23).
+
+    ``start`` leaves the planner running; ``play`` plays on the running planner and leaves it
+    running (a plan's ``stop`` ends the play, not the game); with no planner running ``play``
+    starts one for the play and stops it afterwards, however the play ends, so no game is left
+    behind that nothing names. ``stop`` stops it. Each line of a play is printed as it is made."""
     from .planner import game as pgame, plan as pplan, play as pplay, record as prec
+    try:                                    # a line as it is made, also into a pipe
+        sys.stdout.reconfigure(line_buffering=True)
+    except (AttributeError, ValueError):
+        pass
+
+    def echo(line):
+        print(line, flush=True)
     p = _parser("sim", "The planner: a private copy of the run's game (K10). "
                 "start | stop | play PLAN | save NAME | load NAME | saves | compare A B")
     p.add_argument("word", choices=("start", "stop", "play", "save", "load", "saves", "compare"))
     p.add_argument("names", nargs="*", help="PLAN, NAME, or the two records to compare")
     p.add_argument("--map", help="start: the run's map (default: map.zip in the folder)")
     p.add_argument("--factorio", help="start: the game's executable (default: env FK_FACTORIO)")
-    p.add_argument("--record", help="play: where to save the play's record (K18)")
+    p.add_argument("--record", help="play: the play's record (K18), a path or a NAME in "
+                   "FOLDER/plays (default: the plan's file name)")
     p.add_argument("--fresh", action="store_true", help="play: do not resume from a checkpoint")
     p.add_argument("--check", action="store_true", help="play: only parse and check the plan")
     p.add_argument("--folder", default=".", help="the game folder (default: here)")
@@ -442,14 +468,16 @@ def cmd_sim(args) -> int:
 
     if o.word == "start":
         g = pgame.start(folder, map_file=o.map, factorio=o.factorio)
-        print(f"planner started in {g.root} at tick {g.tick()}")
+        echo(f"planner started in {g.root} at tick {g.tick()} (pid {g.server.pid}); "
+             "`fk sim stop` stops it")
         return OK
     if o.word == "compare":
         need(2)
         recs = []
         for name in o.names:
-            path = name if os.path.exists(name) else os.path.join(
-                folder, "planner", "write", "saves", f"{name}.record.jsonl")
+            path = _record_path(folder, name)
+            if not os.path.exists(path):
+                raise _misuse(f"no play record {path}")
             recs.append(prec.load(path))
         return _print(prec.compare(*recs))
     if o.word == "play":
@@ -465,16 +493,33 @@ def cmd_sim(args) -> int:
         if o.check:
             print(f"{o.names[0]}: the plan reads")
             return OK
-        game = pgame.attach(folder)
-        rec = pplay.play(plan, game, record=o.record, resume=not o.fresh, echo=print,
-                         base_dir=os.path.dirname(os.path.abspath(o.names[0])), folder=folder)
-        for line in getattr(rec, "undone", ()) or ():
-            print(f"never done: {line}")                                    # K9
+        record = _record_path(folder, o.record or os.path.splitext(
+            os.path.basename(o.names[0]))[0])
+        os.makedirs(os.path.dirname(os.path.abspath(record)), exist_ok=True)
+        own = pgame.running(folder) is None
+        if own:
+            game = pgame.start(folder, map_file=o.map, factorio=o.factorio)
+            echo(f"planner started for this play (pid {game.server.pid}); it stops when the "
+                 "play ends")
+        else:
+            game = pgame.attach(folder)
+        try:
+            rec = pplay.play(plan, game, record=record, resume=not o.fresh, echo=echo,
+                             base_dir=os.path.dirname(os.path.abspath(o.names[0])),
+                             folder=folder)
+        finally:
+            if own:
+                game.stop()
+                echo("planner stopped")
+        echo(f"record: {record}")
         return FOUND if getattr(rec, "undone", ()) else OK
+    if o.word == "stop" and pgame.running(folder) is None:
+        echo("the planner is not running")
+        return OK
     game = pgame.attach(folder)
     if o.word == "stop":
         game.stop()
-        print("planner stopped")
+        echo("planner stopped")
     elif o.word == "save":
         need(1)
         game.save(o.names[0])
@@ -515,16 +560,20 @@ def cmd_oracle(args) -> int:
     p.add_argument("--ticks", type=int, default=3600)
     p.add_argument("--warmup", type=int, default=1800)
     p.add_argument("--factorio", help="the game's executable (default: env FK_FACTORIO)")
+    p.add_argument("--terrain", help="a terrain file: the ground the layout stands on (Z3); "
+                   "without one each drill stands on the resource it names")
     o = p.parse_args(args)
     design = api.elaborate(o.source)
     table = api.asks(design)
+    terrain = api.read_terrain(o.terrain) if o.terrain else None
     if o.word == "lua":
         return _oracle_lines(api.lua_mode(design, table, ticks=o.ticks, warmup=o.warmup,
-                                          factorio=o.factorio), "lua mode")
+                                          factorio=o.factorio, terrain=terrain), "lua mode")
     if not o.layout:
         raise _misuse("fk oracle measure SOURCE LAYOUT: name the layout")
     return _oracle_lines(api.measure(design, api.read_layout(o.layout), table, ticks=o.ticks,
-                                     warmup=o.warmup, factorio=o.factorio), "oracle")
+                                     warmup=o.warmup, factorio=o.factorio, terrain=terrain),
+                         "oracle")
 
 
 def cmd_corpus(args) -> int:
@@ -570,7 +619,7 @@ def cmd_check(args) -> int:
 
 _VIEWS = ("read", "inspect", "walk", "census", "stock")
 _WRITES = ("paste", "place", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
-           "upgrade", "research", "game")
+           "upgrade", "research", "carry", "game")
 
 COMMANDS = {"build": cmd_build, "seeds": cmd_seeds, "picture": cmd_picture, "ratio": cmd_ratio,
             "terrain": cmd_terrain, "compare": cmd_compare, "sim": cmd_sim, "oracle": cmd_oracle,

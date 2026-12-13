@@ -227,6 +227,54 @@ def top_ports(design) -> frozenset:
     return got
 
 
+#: cells beyond a layout's box whose terrain resources are laid (a drill mines past its edge)
+GROUND_MARGIN = 5
+
+
+def ground(things, catalog, terrain, transform, area, name="") -> list:
+    """The resources a placement stands on, as ``(resource, x, y, amount)`` rows on world cells.
+
+    With a ``terrain`` (in the layout's own cells): every resource cell of it within
+    ``GROUND_MARGIN`` of the placement's ``area``. With none: the ground is a stand-in, as much
+    outside the design as a source chest is (O2): each mining drill gets the resource its
+    ``resource`` attribute names on every cell it covers (a fluid resource, which a pumpjack
+    reaches only at its centre, on that one cell). A drill with no ``resource``
+    attribute and no terrain cannot be given ground: ``OracleError`` names it."""
+    # TEST: O2 a layout with drills and no terrain places, each drill on its own resource
+    # TEST: O2 with a terrain only its resources are laid, none under a drill it leaves bare
+    rows = {}
+    if terrain is not None:
+        x0, y0 = area[0] - GROUND_MARGIN, area[1] - GROUND_MARGIN
+        x1, y1 = area[2] + GROUND_MARGIN, area[3] + GROUND_MARGIN
+        for res, cells in sorted(terrain.resources.items()):
+            for c, amount in cells.items():
+                wx, wy = transform.cell(*c)
+                if x0 <= wx <= x1 and y0 <= wy <= y1:
+                    rows[(wx, wy)] = (res, wx, wy, int(amount))
+        return [rows[c] for c in sorted(rows)]
+    from ..facts.catalog import MINING_TIME
+    missing = []
+    for key, th in sorted(things.items()):
+        if catalog.kind(th.name) != "mining-drill":
+            continue
+        res = th.attrs.get("resource")
+        if not res:
+            missing.append(key)
+            continue
+        if res in MINING_TIME:
+            cells = catalog.cells(th.name, th.cell, th.d)
+        else:                                   # a fluid resource: one entity at the centre
+            gx, gy = catalog.centre_of(th.name, th.cell, th.d)
+            cells = {(math.floor(gx), math.floor(gy))}
+        for c in cells:
+            rows[c] = (str(res), c[0], c[1], S.STANDIN_AMOUNT)
+    if missing:
+        raise OracleError(f"{name}: {len(missing)} mining drills name no resource and no terrain "
+                          f"was given, so they have no ground ({', '.join(missing[:5])}): give "
+                          "the drills a resource attribute or the test a terrain")
+    return [rows[c] for c in sorted(rows)]
+
+
 def _install_dir(exe):
     return os.path.dirname(os.path.dirname(os.path.dirname(exe)))
 
@@ -267,7 +315,7 @@ class Oracle:
             raise Misuse(f"hands={hands!r}: (hand, bulk hand), each at least 1")
         if belt_stack is not None and int(belt_stack) < 1:
             raise Misuse(f"belt_stack={belt_stack!r}: at least 1")
-        self.exe = factorio or os.environ.get("FK_FACTORIO") or ""
+        self.exe = server.default_factorio(factorio) or ""
         self.port = port
         self.name, self.research, self.chunk, self.boot_s = name, research, int(chunk), boot_s
         self.set_hands = tuple(int(h) for h in hands) if hands is not None else None
@@ -401,12 +449,15 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         return int(self._send("rcon.print(game.tick)"))
 
     # -- O3: place --------------------------------------------------------------------------------
-    def place(self, layout, x: int = 0, y: int = 0, rot: int = 0, *, design=None, table=None):
+    def place(self, layout, x: int = 0, y: int = 0, rot: int = 0, *, design=None, table=None,
+              terrain=None):
         """Place a layout, built and powered: its origin on cell ``(x, y)``, turned ``rot``
         quarter turns. Logistic chests stand as steel chests (a bare world has no robots).
         ``design`` and ``table`` (an ``AskTable``), when given, name the connections the power
-        keeps clear of. -> a ``Placement``. Raises ``OracleError`` when an entity could not be
-        built."""
+        keeps clear of. ``terrain`` (an ``fk.terrain.Terrain`` in the layout's cells) gives the
+        ground: its resources around the layout are laid first; with none, each mining drill
+        stands on its own stand-in resource (``ground``). -> a ``Placement``. Raises ``OracleError`` when an entity could not
+        be built."""
         from ..layout import blueprint
         if design is not None:
             layout = adopt(design, layout)
@@ -430,6 +481,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         extent = world.box(cat)
         area = (extent[0] - 2, extent[1] - 2, extent[2] + 2, extent[3] + 2)
         self._send(S.lua_generate((area[0] - 64, area[1] - 64, area[2] + 64, area[3] + 64)))
+        self._lay_ground(ground(things, cat, terrain, t, area, layout.name))
         bp = blueprint.to_blueprint(world, cat)
         built = self._send(S.lua_paste(blueprint.encode(bp), S.anchor(extent)))
         if not built.isdigit():
@@ -454,6 +506,31 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         self._power(p)
         self._dirty = True
         return p
+
+    def research_for(self, packs) -> str:
+        """Start a research that takes exactly ``packs`` (or the fewest more), so labs fed them
+        consume: a lab has no recipe and stands still with no research running. Its
+        prerequisites are marked done first. -> the technology's name ('' when none takes them)."""
+        if not packs:
+            return ""
+        got = self._send(S.lua_research_for(sorted(packs)))
+        return "" if got == "-" else got
+
+    def consumed(self, items) -> dict:
+        """{item: count} the force has consumed of each of ``items`` so far (its production
+        statistics): what labs use, which no recipe counts."""
+        if not items:
+            return {}
+        got = json.loads(self._send(S.lua_consumed(sorted(items))))
+        return {k: float(v) for k, v in got.items()} if isinstance(got, dict) else {}
+
+    def _lay_ground(self, rows):
+        for i in range(0, len(rows), 150):
+            got = self._send(S.lua_ground(rows[i:i + 150])).split()
+            if len(got) != 2 or got[1] != "0":
+                bad = sorted({r[0] for r in rows[i:i + 150]})
+                raise OracleError(f"the ground could not be laid ({' '.join(got)}): is each of "
+                                  f"{', '.join(bad)} a resource of the game?")
 
     # -- the connections of a placement -----------------------------------------------------------
     def _placement(self, placement, design, table) -> Placement:
@@ -902,9 +979,18 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         ops = []
         secs = dt / 60.0
         cat = self.catalog
+        carried = {}                # a machine's key -> the items its routes bring, or None
+        for e in conns:
+            if e.kind == "machine" and e.role == CONSUMER:
+                have = carried.get(e.key, ())
+                carried[e.key] = None if (have is None or not e.items) else have + tuple(e.items)
         for e in conns:
             if e.kind == "machine":
-                ops.append(f"{{'k', {S.ref(cat, e.unit)}, {S.lua_q(e.mode or '')}}}")
+                # a machine its routes feed gets the rest of its recipe freely: those
+                # ingredients come from outside the design (robots, a hand), as a supply does (O2)
+                keep = carried.get(e.key)
+                top = "nil" if e.mode != "machine-out" or keep is None else S.lua_items(keep)
+                ops.append(f"{{'k', {S.ref(cat, e.unit)}, {S.lua_q(e.mode or '')}, {top}}}")
             elif e.kind == "fluid":
                 if e.mode in ("meter", "cap"):
                     e.allow += e.figure * secs
@@ -926,10 +1012,26 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                 ops.append(f"{{'p', {S.ref(cat, e.unit)}, {S.lua_q(e.item)}, {1 if reset else 0}}}")
         got = json.loads(self._send(S.LUA_SERVICE.replace("__OPS__", ", ".join(ops))
                                     .replace("__TOP__", str(S.TOP_STACKS))))
+        labs = [e for e, g in zip(conns, got) if isinstance(g, dict) and g.get("lab")
+                and e.role == CONSUMER]
+        if labs:
+            # a lab's row is the force's consumption of its packs, shared by the labs fed them
+            items = sorted({i for e in labs for i in e.items})
+            now_used = self.consumed(items)
+            last = getattr(self, "_used", None) or {}
+            for e in labs:
+                for i in e.items:
+                    share = sum(1 for x in labs if i in x.items)
+                    e.acc[i] = e.acc.get(i, 0.0) + (now_used.get(i, 0.0) - last.get(i, now_used.get(i, 0.0))) / share
+                    if now_used.get(i, 0.0) > last.get(i, now_used.get(i, 0.0)):
+                        e.seen.add(i)
+            self._used = now_used
         for e, g in zip(conns, got):
             if not isinstance(g, dict):
                 raise OracleError(f"{e.name}: its entity is gone")
             have = _counts(g.get("have"))
+            if isinstance(g, dict) and g.get("lab"):
+                continue
             if e.kind == "machine":
                 # products_finished counts every finished set of products, the productivity
                 # bonus's extra sets too; the cycles that took ingredients are (products_finished
@@ -1033,6 +1135,12 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         want = set(row.items) or None
         total, joined = 0.0, False
         for e in conns:
+            if e.kind == "machine" and self.catalog.kind(e.stand or e.entity) == "lab":
+                for it in e.items:
+                    if want is None or it in want:
+                        total += e.acc.get(it, 0.0) / secs
+                        joined = joined or it in e.seen
+                continue
             if e.kind == "machine":
                 recipe = e.acc.get("recipe")
                 if not recipe:
@@ -1060,45 +1168,79 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         return read(self.game, area, catalog=self.catalog)
 
 
+def _agree(a, b, settle, ticks) -> bool:
+    """Every consumer's figure (the design's ends: what a measurement is for, C2) of
+    measurement ``a`` within ``settle`` of ``b``'s, or within two items a window (a count is
+    whole at each end of a window); every figure where there is no consumer."""
+    pairs = [(x, y) for x, y in zip(a.rows, b.rows) if x.role == CONSUMER] \
+        or list(zip(a.rows, b.rows))
+    return all(abs((x.got or 0.0) - (y.got or 0.0))
+               <= max(settle * max(x.got or 0.0, y.got or 0.0), 2 * 60.0 / ticks)
+               for x, y in pairs)
+
+
 def _windows(o, design, table, ticks, settle, max_windows):
-    """Run windows of ``ticks`` and measure each, until the last two agree (every figure within
-    ``settle`` of the other, or one item) or ``max_windows`` have run. -> the mean of the last two
-    windows (or the one window, when ``settle`` is None)."""
+    """Run windows of ``ticks`` and measure each until the factory is steady: the last window
+    agrees with the one before it and with the one two before (every figure within ``settle``,
+    or one item a window), so a slow ramp (buffers still filling down a belt) is not taken for
+    a steady state; or ``max_windows`` have run, which is reported as the finding
+    ``not-steady``. -> (the mean of the three that agree, or of the later half of the windows
+    when none did, or the one window when ``settle`` is None; how many ran)."""
+    # TEST: O4 a design whose buffers fill slowly is measured only once three windows agree
     got = []
+    steady = settle is None
     while True:
         o.advance(ticks)
         got.append(o.measured(design, table))
-        if settle is None or len(got) >= max_windows:
+        if settle is None:
             break
-        if len(got) >= 2 and all(
-                abs((a.got or 0.0) - (b.got or 0.0)) <= max(settle * max(a.got or 0.0, b.got or 0.0),
-                                                           60.0 / ticks)
-                for a, b in zip(got[-2].rows, got[-1].rows)):
+        if len(got) >= 3 and _agree(got[-1], got[-2], settle, ticks) \
+                and _agree(got[-1], got[-3], settle, ticks):
+            steady = True
             break
-    last = got[-2:] if len(got) >= 2 else got[-1:]
+        if len(got) >= max_windows:
+            break
+    # steady: the three that agree; not steady: the later half of the windows, so an
+    # oscillation is averaged over many of its swings rather than caught at one
+    last = got[-3:] if steady else got[-max(3, len(got) // 2):]
     if len(last) == 1:
         return last[0], len(got)
 
-    def mean(a, b):
-        return None if a is None or b is None else (a + b) / 2.0
-    rows = tuple(dataclasses.replace(a, alone=mean(a.alone, b.alone),
-                                     together=mean(a.together, b.together))
-                 for a, b in zip(last[0].rows, last[1].rows))
-    return dataclasses.replace(last[1], rows=rows, ticks=last[1].ticks * 2), len(got)
+    def mean(vals):
+        return None if any(v is None for v in vals) else sum(vals) / len(vals)
+    rows = tuple(dataclasses.replace(rs[-1], alone=mean([r.alone for r in rs]),
+                                     together=mean([r.together for r in rs]))
+                 for rs in zip(*(m.rows for m in last)))
+    m = dataclasses.replace(last[-1], rows=rows, ticks=last[-1].ticks * len(last))
+    if not steady:
+        m = dataclasses.replace(m, findings=tuple(m.findings) + (Finding(
+            "not-steady", design.name or "oracle",
+            f"the measurement did not settle in {len(got)} windows of {ticks} ticks: the last "
+            f"three disagree by more than {settle:.0%}; the figures are the mean of the last "
+            f"{len(last)}",
+            warning=True),))
+    return m, len(got)
 
 
 def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
-            factorio=None, settle: float | None = 0.02, max_windows: int = 10) -> Measurement:
+            factorio=None, settle: float | None = 0.02, max_windows: int = 20,
+            terrain=None) -> Measurement:
     """The standard test of a routed layout (O2): place it, supply every driver, sink every
     consumer, run, measure; then each intermittent connection alone, at its rate, the net's other
-    consumers not drawing."""
+    consumers not drawing. ``warmup`` ticks run first; counting starts only once windows agree
+    (``_windows``), so the warmup need not be set by hand. ``terrain`` is the ground (``place``).
+    """
     # TEST: O1 nothing of the oracle exists after the call
     # TEST: O2 drivers at their written rates or free; sinks capped at the ask; intermittent alone
     # TEST: O3 Oracle has no call that takes Lua text
     # TEST: O4 two runs of the same layout, test and ticks give equal measurements
     # TEST: O5 the rows are JudgeRows: asked against got for each connection
     with Oracle(factorio=factorio) as o:
-        p = o.place(layout, design=design, table=table)
+        p = o.place(layout, design=design, table=table, terrain=terrain)
+        packs = sorted({i for c in p.connections.values() if c.kind == "machine"
+                        and o.catalog.kind(c.stand or c.entity) == "lab" for i in c.items})
+        if packs:
+            o.research_for(packs)               # a lab consumes only while research runs
         seen = set()
         for r in table.rows:
             if (r.port, r.role) in seen:
@@ -1108,7 +1250,7 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
                 continue
             (o.supply if r.role == DRIVER else o.sink)(design, table, r.port)
         o.advance(warmup, warmup=True)
-        m, _n = _windows(o, design, table, ticks, settle, max_windows)
+        m, n_windows = _windows(o, design, table, ticks, settle, max_windows)
         alone = {}
         for r in table.rows:
             if not (r.intermittent and r.role == CONSUMER and r.figure):
@@ -1133,4 +1275,7 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
             x = dataclasses.replace(x, alone=a.alone, met=config.met(r.figure, a.alone),
                                     joined=a.joined)
         rows.append(x)
-    return dataclasses.replace(m, rows=tuple(rows))
+    head = (f"oracle: {warmup} ticks of warmup, then {n_windows} windows of {ticks} ticks"
+            + ("" if any(f.code == "not-steady" for f in m.findings) else
+               ", the last three agreeing"),)
+    return dataclasses.replace(m, rows=tuple(rows), lines=head + tuple(m.lines))

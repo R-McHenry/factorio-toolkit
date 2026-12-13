@@ -29,8 +29,20 @@ names the nets that meet at a port). A connection is an end of a group where it 
   intermittent connection takes nothing;
 - an edge port of an instance whose edge cell holds a belt (a piece made only of belts, a
   balancer): it does not stand as an end, and the groups it joins are one;
-- anything else (a drill, a pump, an unpinned port): the script cannot move items for it, and the
-  result lists it (O7).
+- a mining drill (on the ground ``terrain`` gives, or on its stand-in resource): a source. Its
+  output is what it drops: the script takes it where it lands, off the lane of the belt it drops
+  on (or off the ground), and nothing takes it when it drops into a container or machine (the
+  game moves that itself; so do the design's own carriers, which may take some first). Its row
+  is what it mined, read from its ground (a cell two drills reach counts half to each);
+- anything else (a pump, an unpinned port): the script cannot move items for it, and the result
+  lists it (O7).
+
+**Outside the design** (O2). A machine the script feeds gets the rest of its recipe freely (the
+ingredients no net brings: robots or a hand bring them in the game), and its products that no
+net takes are emptied, as the oracle does. A lab has no recipe: a research that takes its packs
+runs (and never ends), and its row is the force's consumption of those packs, shared by the labs
+fed them. A metered supply's or capped sink's unused rate is banked for ``BANK_S`` seconds, so a
+row of machines that finish together loses none of it.
 
 **Power.** The surface gets its global electric network and one energy interface, so every machine
 has free power whether or not the design has a pole.
@@ -53,6 +65,9 @@ from ..report import Finding
 from . import standin as S
 from .oracle import CHEST_TYPES, MACHINE_TYPES, Measurement, Oracle, OracleError, top_ports
 
+#: the machines that have a recipe (a lab has none)
+CRAFTERS = frozenset({"assembling-machine", "furnace", "rocket-silo"})
+
 __all__ = ["lua_mode", "groups", "Group", "EVERY", "PLENTY", "FEW", "CHEST"]
 
 #: what a free supply offers a destination in one move (a buffer takes what fits)
@@ -60,12 +75,17 @@ PLENTY = 1_000_000
 #: ticks between moves: a long gap lets a fast machine wait on its next move (a pack maker read
 #: 3.500/s at 120 ticks, 3.533 at 30, 3.567 at 10, against 3.571 at full speed)
 EVERY = 10
+#: seconds of a metered supply's or a capped sink's rate that may wait unused: a row of machines
+#: that finish together takes or gives a burst (four stone furnaces: four plates every 3.2 s), and
+#: a bank shorter than the burst throws rate away (Lua mode read 87% of a routed row)
+BANK_S = 5.0
 #: what a lab holds of a pack, a burner of a fuel, and a machine whose recipe is not yet known of
 #: an item
 FEW = 5
 #: what a chest items pass through holds (a net fills it, another empties it)
 CHEST = 50
 BELT_TYPES = frozenset({"transport-belt", "underground-belt", "splitter"})
+DRILL = "mining-drill"
 
 
 @dataclass
@@ -113,7 +133,7 @@ def _end_of(design, layout, cat, node, port):
             return "internal", None, "no net of the design's top level names it"
         return "end", None, ""
     typ = cat.kind(ent.name)
-    if typ in MACHINE_TYPES:
+    if typ in MACHINE_TYPES or typ == DRILL:
         return "machine", ent.key, ""
     if typ in CHEST_TYPES:
         return "chest", ent.key, ""
@@ -208,7 +228,7 @@ def groups(design, table, *, layout=None, catalog=None) -> tuple:
 
 def lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None,
              settle_tol: float = 0.01, settle_n: int = 3, settle_max=None, every: int = EVERY,
-             layout=None) -> Measurement:
+             layout=None, terrain=None) -> Measurement:
     """Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script.
     Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n``
     windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines'
@@ -216,16 +236,18 @@ def lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=N
     hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row
     of the ask table the script could move items for, from the mean of the last ``settle_n``
     windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran
-    it and what they made."""
+    it and what they made. ``terrain`` is the ground (``Oracle.place``)."""
     # TEST: O6 no route piece stands; a move is limited only by the consumer's room
+    # TEST: O7 a drill on its ore is a source: its row is what it dropped
     # TEST: O7 the result has O5's shape and lists the connections it could not move
     layout = layout if layout is not None else design.layout
     with Oracle(factorio=factorio) as o:
         return _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_max,
-                    every)
+                    every, terrain)
 
 
-def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_max, every):
+def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_max, every,
+         terrain=None):
     cat = o.catalog
     got = o._send(_LUA_POWER.replace("__SURFACE__", S.SURFACE).replace("__FORCE__", S.FORCE)
                   .replace("__POWER__", str(S.POWER)))
@@ -233,7 +255,7 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
         raise OracleError(f"the Lua mode's power: {got}")
     things = {}
     if layout.entities:
-        p = o.place(layout)
+        p = o.place(layout, terrain=terrain)
         if p.dark:
             raise OracleError(f"{p.name}: {p.dark} powered entities have no power")
         things = p.things
@@ -263,6 +285,8 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
                         f"{{{','.join(ref(k) for k in dst)}}},{{{','.join(map(str, su))}}},"
                         f"{{{','.join(map(str, si))}}}" + "}")
     machines = [k for k, t in things.items() if cat.kind(t.name) in MACHINE_TYPES]
+    drills = sorted({k for g in grps for k in g.src
+                     if k in things and cat.kind(things[k].name) == DRILL})
     for i in range(0, max(len(rows_lua), 1), 60):
         got = o._send(_LUA_SETUP.replace("__ROWS__", ",".join(rows_lua[i:i + 60]))
                       .replace("__FIRST__", "1" if i == 0 else "0")
@@ -275,6 +299,31 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
                       .replace("__SURFACE__", S.SURFACE))
         if got != "ok":
             raise OracleError(f"{design.name}: the Lua mode's machines: {got}")
+    # a machine the script feeds gets the rest of its recipe freely, and its products that no
+    # net takes are emptied: they are outside the design, as in the oracle (O2)
+    routed, taken = {}, {}
+    for g in grps:
+        for k in g.dst:
+            routed.setdefault(k, set()).add(g.item)
+        for k in g.src:
+            taken.setdefault(k, set()).add(g.item)
+    free = [k for k in sorted(routed) if k in things and cat.kind(things[k].name) in CRAFTERS]
+    # a lab has no recipe: it consumes while research runs, so one is started that takes what
+    # its routes bring; its row is the force's consumption of those packs, shared by the labs
+    labs = {k: routed[k] for k in sorted(routed)
+            if k in things and cat.kind(things[k].name) == "lab"}
+    packs = sorted({i for v in labs.values() for i in v})
+    if labs:
+        o.research_for(packs)
+    got = o._send(_LUA_FREE.replace("__ROWS__", ",".join(
+        "{" + f"{ref(k)},{S.lua_items(sorted(routed[k]))},{S.lua_items(sorted(taken.get(k, ())))}"
+        + "}" for k in free)).replace("__SURFACE__", S.SURFACE))
+    if got != "ok":
+        raise OracleError(f"{design.name}: the Lua mode's free ingredients: {got}")
+    got = o._send(_LUA_DRILLS.replace("__ROWS__", ",".join(ref(k) for k in drills))
+                  .replace("__SURFACE__", S.SURFACE))
+    if got != "ok":
+        raise OracleError(f"{design.name}: the Lua mode's drills: {got}")
 
     def ask(port):
         r = by_row.get((port, CONSUMER))
@@ -298,10 +347,10 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
 
     def move(dt):
         for i, c in enumerate(caps):
-            allow[i] = min(allow[i], max(2.0, c)) + c * dt / 60.0      # a second's worth banked
+            allow[i] = min(allow[i], max(2.0, c * BANK_S)) + c * dt / 60.0
         for i, c in enumerate(scaps):
             if c >= 0:
-                sallow[i] = min(sallow[i], max(2.0, c)) + c * dt / 60.0      # a second's worth banked
+                sallow[i] = min(sallow[i], max(2.0, c * BANK_S)) + c * dt / 60.0
         al = ",".join(repr(a) for a in allow)
         sl = ",".join(repr(a) for a in sallow)
         got = json.loads(o._send(_LUA_MOVE.replace("__ALLOW__", al).replace("__SALLOW__", sl)
@@ -315,19 +364,24 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
         for i, n in enumerate(gave):
             if sallow[i] >= 0:
                 sallow[i] -= n
-        return took, gave
+        return took, gave + _list(got.get("drill"), len(drills))
+
+    def consumed():
+        return o.consumed(packs) if packs else {}
 
     def read():
         got = json.loads(o._send(_LUA_READ))
         m = got.get("m")
-        return (m if isinstance(m, list) else []), float(got.get("held") or 0)
+        return (m if isinstance(m, list) else []), float(got.get("held") or 0), \
+            _list(got.get("d"), len(drills))
 
     fill = []                 # per window: what the machines' buffers gained, what was supplied
 
     def window():
         took = [0.0] * len(sinks)
-        gave = [0.0] * len(supplies)
-        before, held0 = read()
+        gave = [0.0] * (len(supplies) + len(drills) + len(labs))
+        before, held0, ground0 = read()
+        used0 = consumed()
         now = o.tick()
         left_ticks = ticks
         while left_ticks > 0:
@@ -337,9 +391,19 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
             left_ticks -= n
             t, s = move(n)
             took = [a + b for a, b in zip(took, t)]
-            gave = [a + b for a, b in zip(gave, s)]
-        after, held1 = read()
-        fill.append((held1 - held0, sum(gave)))
+            gave = [a + b for a, b in zip(gave, s + [0.0] * len(labs))]
+        after, held1, ground1 = read()
+        used1 = consumed()
+        lab_rate = {}
+        for k, items in labs.items():
+            lab_rate[k] = sum((used1.get(i, 0) - used0.get(i, 0))
+                              / sum(1 for v in labs.values() if i in v) for i in items)
+        for j, k in enumerate(labs):
+            gave[len(supplies) + len(drills) + j] = lab_rate[k]
+        # a drill's row is what it mined: its ground's amount went down by as much
+        for i, (a, b) in enumerate(zip(ground0, ground1)):
+            gave[len(supplies) + i] = a - b
+        fill.append((held1 - held0, sum(gave[:len(supplies)])))
         made = {}
         per = []                                  # each machine's (cycles, sets, recipe)
         for b, a in zip(before, after):
@@ -394,6 +458,8 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
     jrows, unmoved = [], list(left)
     sink_at = {port: i for i, (port, _item) in enumerate(sinks)}
     supply_at = {port: i for i, (port, _item) in enumerate(supplies)}
+    drill_at = {key: len(supplies) + i for i, key in enumerate(drills)}
+    lab_at = {key: len(supplies) + len(drills) + i for i, key in enumerate(labs)}
     for r in table.rows:
         kind, key, why = _kind(design, layout, cat, r.port)
         if r.intermittent:
@@ -404,6 +470,10 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
             got_ = sum(took[i] for i, (port, _it) in enumerate(sinks) if port == r.port)
         elif r.role == DRIVER and r.port in supply_at:
             got_ = sum(gave[i] for i, (port, _it) in enumerate(supplies) if port == r.port)
+        elif r.role == DRIVER and kind == "machine" and key in drill_at:
+            got_ = gave[drill_at[key]]
+        elif r.role == CONSUMER and kind == "machine" and key in lab_at:
+            got_ = gave[lab_at[key]]
         elif kind == "machine" and key in machine_at and per[machine_at[key]] is not None:
             cyc, sets, rec = per[machine_at[key]]
             want = set(r.items) or None
@@ -546,9 +616,50 @@ end)
 rcon.print(ok and 'ok' or tostring(err))
 """
 
+_LUA_FREE = """
+local s = game.get_surface('__SURFACE__')
+local ok, err = pcall(function()
+  storage.fkm.free = {}
+  for _, r in pairs({__ROWS__}) do
+    local e = s.find_entity(r[1][1], {r[1][2], r[1][3]})
+    if not e then error('no ' .. r[1][1] .. ' at ' .. r[1][2] .. ',' .. r[1][3]) end
+    local routed, taken = {}, {}
+    for _, n in pairs(r[2]) do routed[n] = true end
+    for _, n in pairs(r[3]) do taken[n] = true end
+    table.insert(storage.fkm.free, {e = e, routed = routed, taken = taken})
+  end
+end)
+rcon.print(ok and 'ok' or tostring(err))
+"""
+
+_LUA_DRILLS = """
+local s = game.get_surface('__SURFACE__')
+local ok, err = pcall(function()
+  storage.fkm.drills, storage.fkm.dtiles = {}, {}
+  local cover, found = {}, {}
+  for i, r in pairs({__ROWS__}) do
+    local e = s.find_entity(r[1], {r[2], r[3]})
+    if not e then error('no ' .. r[1] .. ' at ' .. r[2] .. ',' .. r[3]) end
+    storage.fkm.drills[e.unit_number] = i
+    -- the resource cells it mines: a cell two drills reach counts half to each
+    local ok, rad = pcall(function() return e.prototype.get_mining_drill_radius(e.quality) end)
+    if not ok then rad = e.prototype.mining_drill_radius end
+    local p = e.position
+    found[i] = s.find_entities_filtered{type = 'resource', area = {{p.x - rad, p.y - rad}, {p.x + rad, p.y + rad}}}
+    for _, x in pairs(found[i]) do cover[x.unit_number or x] = (cover[x.unit_number or x] or 0) + 1 end
+  end
+  for i, xs in pairs(found) do
+    local t = {}
+    for _, x in pairs(xs) do t[#t + 1] = {x, 1 / cover[x.unit_number or x]} end
+    storage.fkm.dtiles[i] = t
+  end
+end)
+rcon.print(ok and 'ok' or tostring(err))
+"""
+
 #: one move of every group. A destination takes into the inventory its kind is fed through; a
 #: source gives from the one its kind is emptied from. -> {sink = {n}, supply = {n}}
-_LUA_MOVE = """
+_LUA_MOVE = S.LUA_KEEP_RESEARCH + """
 local allow = {__ALLOW__}
 local sallow = {__SALLOW__}
 local sunk, gave = {}, {}
@@ -596,6 +707,73 @@ local function full(e, item)
     end
   end
   return nil
+end
+for _, f in pairs(storage.fkm.free or {}) do
+  local e = f.e
+  local r = e.valid and e.get_recipe()
+  if r then
+    local crafts = __EVERY__ * e.crafting_speed / (r.energy * 60)
+    for _, x in pairs(r.ingredients) do
+      if x.type == 'item' and not f.routed[x.name] then
+        local want = x.amount * (2 + math.ceil(crafts))
+        local have = e.get_item_count(x.name)
+        if have < want then e.insert{name = x.name, count = want - have} end
+      end
+    end
+    local out = e.get_output_inventory()
+    if out then
+      for _, x in pairs(r.products) do
+        if x.type == 'item' and not f.taken[x.name] then
+          local n = out.get_item_count(x.name)
+          if n > 0 then out.remove{name = x.name, count = n} end
+        end
+      end
+    end
+  end
+end
+local mined = {}
+local DIR = {[defines.direction.north] = {0, -1}, [defines.direction.east] = {1, 0},
+             [defines.direction.south] = {0, 1}, [defines.direction.west] = {-1, 0}}
+local BELTS = {['transport-belt'] = true, ['underground-belt'] = true, splitter = true,
+               ['linked-belt'] = true, ['lane-splitter'] = true}
+-- what a drill has dropped of an item, where it landed: the lane of the belt it drops on (every
+-- line of an underground or splitter), else the ground at its drop position; a container or
+-- machine it drops into is the game's own move. -> count, and a function that takes n of it
+local function dropped(e, item)
+  local t = e.drop_target
+  if t and t.valid and BELTS[t.type] then
+    local lines = {}
+    if t.type == 'transport-belt' and DIR[t.direction] then
+      local u, dp, c = DIR[t.direction], e.drop_position, t.position
+      local side = (dp.x - c.x) * u[2] - (dp.y - c.y) * u[1]
+      lines[1] = t.get_transport_line(side > 0 and 1 or 2)
+    else
+      for i = 1, t.get_max_transport_line_index() do lines[#lines + 1] = t.get_transport_line(i) end
+    end
+    local n = 0
+    for _, l in pairs(lines) do n = n + l.get_item_count(item) end
+    return n, function(k)
+      for _, l in pairs(lines) do
+        if k <= 0 then break end
+        k = k - l.remove_item{name = item, count = k}
+      end
+    end
+  elseif t and t.valid then
+    return 0, nil
+  end
+  local stacks = e.surface.find_entities_filtered{type = 'item-entity', position = e.drop_position, radius = 0.7}
+  local n = 0
+  for _, x in pairs(stacks) do if x.stack.valid_for_read and x.stack.name == item then n = n + x.stack.count end end
+  return n, function(k)
+    for _, x in pairs(stacks) do
+      if k <= 0 then break end
+      if x.valid and x.stack.valid_for_read and x.stack.name == item then
+        local c = math.min(k, x.stack.count)
+        k = k - c
+        if c == x.stack.count then x.destroy() else x.stack.count = x.stack.count - c end
+      end
+    end
+  end
 end
 local seen, over = {}, {}
 for _, g in pairs(storage.fkm.groups) do
@@ -653,8 +831,10 @@ for _, g in pairs(storage.fkm.groups) do
   for k = 1, ns do
     local e = g.src[(k + g.turn - 2) % ns + 1]
     local have
-    local si = nil
-    if g.fluid then have = e.get_fluid_count(g.item)
+    local si, take = nil, nil
+    local dix = storage.fkm.drills and storage.fkm.drills[e.unit_number]
+    if dix then have, take = dropped(e, g.item)
+    elseif g.fluid then have = e.get_fluid_count(g.item)
     else si = outof(e) have = si and si.get_item_count(g.item) or 0 end
     if have > 0 then
       local moved = 0
@@ -672,7 +852,8 @@ for _, g in pairs(storage.fkm.groups) do
         left = left - n
       end
       if moved > 0 then
-        if g.fluid then e.remove_fluid({name = g.item, amount = moved})
+        if dix then take(moved) mined[dix] = (mined[dix] or 0) + moved
+        elseif g.fluid then e.remove_fluid({name = g.item, amount = moved})
         else si.remove({name = g.item, count = moved}) end
       end
       local u = e.unit_number
@@ -721,7 +902,9 @@ for _, g in pairs(storage.fkm.groups) do
   end
 end
 for u, e in pairs(seen) do e.disabled_by_script = over[u] or false end
-rcon.print(helpers.table_to_json({sink = sunk, supply = gave}))
+local drill = {}
+for _, i in pairs(storage.fkm.drills or {}) do drill[i] = mined[i] or 0 end
+rcon.print(helpers.table_to_json({sink = sunk, supply = gave, drill = drill}))
 """
 
 #: every crafting machine's {products_finished, recipe}
@@ -729,11 +912,21 @@ _LUA_READ = """
 local out = {}
 local held = 0
 for i, e in pairs(storage.fkm.machines) do
-  local r = e.get_recipe()
-  out[i] = {e.products_finished, r and r.name or false, e.bonus_progress or 0,
-            e.productivity_bonus or 0}
+  if e.type == 'lab' then
+    out[i] = {0, false, 0, 0}
+  else
+    local r = e.get_recipe()
+    out[i] = {e.products_finished, r and r.name or false, e.bonus_progress or 0,
+              e.productivity_bonus or 0}
+  end
   local v = e.get_inventory(defines.inventory.crafter_input)
   if v then held = held + v.get_item_count() end
 end
-rcon.print(helpers.table_to_json({m = out, held = held}))
+local mined = {}
+for i, t in pairs(storage.fkm.dtiles or {}) do
+  local n = 0
+  for _, x in pairs(t) do if x[1].valid then n = n + x[1].amount * x[2] end end
+  mined[i] = n
+end
+rcon.print(helpers.table_to_json({m = out, held = held, d = mined}))
 """

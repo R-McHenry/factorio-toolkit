@@ -28,7 +28,7 @@ from .match import placed
 from .read import area_of, game_area
 
 __all__ = ["Changed", "paste", "remove", "place", "turn", "set_recipe", "set_request",
-           "add_wire", "cut_wire", "upgrade", "research", "decon", "lua", "ACTIONS"]
+           "add_wire", "cut_wire", "upgrade", "research", "decon", "carry", "lua", "ACTIONS"]
 
 _UG_TYPE = {"in": "input", "out": "output"}
 _CONNECTOR = {("red", ""): "circuit_red", ("green", ""): "circuit_green",
@@ -307,15 +307,25 @@ def remove(game, *, area=None, entities=None, comparison=None, dropped_from=None
                        catalog=catalog)
 
 
-def decon(game, *, area=None, entities=None, catalog=None) -> Changed:
+def decon(game, *, area=None, entities=None, dropped_from=None, at=(0, 0, 0), of=None,
+          catalog=None) -> Changed:
     """Order out (mark for deconstruction) rather than remove at once: the plan word ``decon``
-    (K3)."""
-    if (area is None) == (entities is None):
-        raise Misuse("decon takes exactly one of area, entities")
+    (K3). Robots take what is ordered out to storage; on every game, the planner too. By
+    ``area``, by a list of ``entities``, or everything the record has that the layout
+    ``dropped_from`` (pasted at ``at``; ``of``: only what pastes named ``of``... laid) no longer
+    holds: the robot way of ``remove(dropped_from=...)`` (X11). A ghost is destroyed at once.
+    What is ordered out stands until a robot takes it: ``Changed.ordered`` lists it."""
+    # TEST: X11 decon(dropped_from=) orders out exactly what remove(dropped_from=) would remove
+    given = [x for x in (area, entities, dropped_from) if x is not None]
+    if len(given) != 1:
+        raise Misuse("decon takes exactly one of area, entities, dropped_from")
     catalog = _catalog(catalog)
     if area is not None:
         return _remove_run(game, "decon", ops={"area": True}, area=area_of(area), order=True,
                            catalog=catalog)
+    if dropped_from is not None:
+        rows = _record.dropped(_record.load(game.folder), dropped_from, at, of)
+        entities = [(r.cell, r.name) for r in rows]
     return _remove_run(game, "decon", ops=_entity_ops(entities), area=None, order=True,
                        catalog=catalog)
 
@@ -499,6 +509,58 @@ def upgrade(game, cell, name: str, to: str) -> Changed:
                 {"cell": list(cell), "name": name, "to": to}, to=to)
 
 
+def carry(game, cell, item: str, count: int, way: str = "in", *, name: str | None = None,
+          inventory: str | None = None, slot: int | None = None) -> Changed:
+    """Robots carry ``count`` of ``item`` into (``way="in"``) or out of (``"out"``) the entity on
+    ``cell`` (X18): the game's own item request on it, or on its ghost's insert plan when only
+    a ghost stands (in only). ``name`` picks the entity when several stand there. ``inventory``
+    is a ``defines.inventory`` name (``fuel``, ``chest``, ``crafter_input`` ...); without it the
+    entity's kind picks it: fuel into a burner, modules into module slots, ammunition into a
+    turret, robots into a roboport, else a machine's input (its output, out) or a chest.
+    ``slot`` (0-based, as an insert plan counts) asks for that one slot. It only asks: robots
+    bring the items from the network or take them to it, and the request waits until they do.
+    The ``Changed`` row is ``(cell, entity, "carry in" | "carry out", (asked, stock), (item,
+    count))``: what it asked for and what the network holds of the item (X16)."""
+    # TEST: X18 carry in fuel to a stone furnace: it lands in the fuel inventory
+    # TEST: X18 carry out of a chest: the items arrive in a storage chest
+    # TEST: X18 slot= asks for that one slot; a ghost's request goes on its insert plan
+    if way not in ("in", "out"):
+        raise Misuse(f"carry is in or out, got {way!r}")
+    if int(count) < 1:
+        raise Misuse(f"carry {count}: at least one")
+    t = _tile(cell)
+    code = link.lua_text("carry", **_vars(game), ITEM=link.q(item), N=int(count),
+                         NAME=link.q(name) if name else "nil",
+                         INV=link.q(inventory) if inventory else "nil", WAY=link.q(way),
+                         SLOT=str(int(slot)) if slot is not None else "nil", X=t[0], Y=t[1])
+    res = _json(game.lua(code), "carry")
+    args = {"cell": list(cell), "item": item, "count": int(count), "way": way, "name": name,
+            "inventory": inventory, "slot": slot}
+    if not res.get("ok"):
+        return _finish(game, "carry", args, findings=(Finding(
+            "carry-refused", f"{cell[0]},{cell[1]}", str(res.get("why")), step="carry"),))
+    asked, stock = int(res.get("asked") or 0), int(res.get("stock") or 0)
+    findings = []
+    if asked < int(count):
+        findings.append(Finding("carry-short", f"{cell[0]},{cell[1]}",
+                                f"{res.get('name')}: room for {asked} of {count} {item}"
+                                if way == "in" else
+                                f"{res.get('name')}: holds {asked} of {count} {item}",
+                                step="carry", warning=True))
+    if way == "in" and stock < asked:
+        findings.append(Finding("carry-waits", item, f"the network holds {stock} {item} of the "
+                                f"{asked} asked: the request waits", step="carry", warning=True))
+    if not res.get("reach"):
+        findings.append(Finding("carry-unreached", f"{cell[0]},{cell[1]}",
+                                "no roboport's construction area reaches it: the request waits",
+                                step="carry", warning=True))
+    what = (tuple(cell), res.get("name"), f"carry {way}", (asked, stock), (item, int(count)))
+    lines = (f"carry {way}: {asked} {item} {'into' if way == 'in' else 'out of'} "
+             f"{res.get('name')}{' (ghost)' if res.get('ghost') else ''} at {cell[0]},{cell[1]} "
+             f"(inventory {res.get('inventory')}); the network holds {stock}",)
+    return _finish(game, "carry", args, changed=(what,), findings=findings, lines=lines)
+
+
 def research(game, techs) -> Changed:
     """Queue research (X13)."""
     names = [techs] if isinstance(techs, str) else list(techs)
@@ -526,7 +588,7 @@ def lua(game, code: str) -> Changed:
 #: the write calls by the word a command and a plan use (K17)
 ACTIONS = {"paste": paste, "place": place, "remove": remove, "decon": decon, "turn": turn,
            "recipe": set_recipe, "request": set_request, "wire": add_wire, "cut": cut_wire,
-           "upgrade": upgrade, "research": research, "game": lua}
+           "upgrade": upgrade, "research": research, "carry": carry, "game": lua}
 
 # TEST: X10 after a paste nothing outside the layout's cells changed
 # TEST: X11 each of the four ways
