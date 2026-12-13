@@ -1,2 +1,3 @@
-route iron: grown
-route ore: grown
+route iron: skipped (left alone by the script (S6))
+route line2/0/ore: kept (the seeds satisfy the net (S4))
+route ore: kept (the seeds satisfy the net (S4))

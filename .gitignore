@@ -11,4 +11,4 @@ native/fkroute/target/
 .game/
 
 # step stores of builds (saved step results)
-out/store/
+**/out/store/

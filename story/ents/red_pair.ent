@@ -1,6 +1,8 @@
 # the iron sink: two red belt makers (r1, r2); robots fill their requester chests with gears and
-# yellow belts; each hands its red belts to a provider chest, for the factory, and to an
-# infinity chest that takes them away. An inserter faces the side it picks from.
+# yellow belts, as the wire asks; each hands its red belts to a provider chest, for the factory,
+# and to an infinity chest that takes them away. An inserter faces the side it picks from.
+# Between the two machines: the gate (a decider, 1x2, its origin its higher cell) and the
+# constant combinator of what the sink asks for.
 r1: $entity -2,0 recipe=fast-transport-belt
 r1_feed: fast-inserter -3,-2 N
 r1_req: requester-chest -3,-3
@@ -15,3 +17,5 @@ r2_take: fast-inserter 3,-2 S
 r2_out: infinity-chest 3,-3
 r2_keep: fast-inserter 2,-2 S
 r2_store: passive-provider-chest 2,-3
+gate: decider-combinator 0,-2 N
+want: constant-combinator 0,-1 N

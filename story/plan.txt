@@ -2,13 +2,15 @@
 #
 # Two tracks run side by side. The iron track grows the field and the smelter; each
 # of its stages waits until the mall has made the drills, inserters and belts it is
-# built of (`have`: made and not used up in a recipe). The mall track opens the
-# sink and upgrades the makers as the iron made per second rises. Everything after
+# built of (`have`: made and not used up in a recipe); the second line's stage also
+# waits for the mall's red route its merge side-loads. The mall track upgrades the
+# makers as the iron made per second rises; circuits start and stop every maker and
+# open the sink while the factory's makers are full. Everything after
 # the first two pastes is laid as ghosts that robots build. Each stage keeps what the
 # one before it laid and adds to it, or replaces it in place by a faster tier; what a
 # stage drops (none does now) robots would take to the storage chest (`decon
-# --dropped`, X11). The mall stands whole from the seed on: its stages lay the sink's
-# chests and upgrade machines and belts.
+# --dropped`, X11). The mall stands whole from the seed on: its stages upgrade
+# machines and belts. setup.lua makes the ground: the ore patches and the cliffs.
 # The play ends once 45/s of iron is being made (44.55/s: less the toolkit's 1%).
 from start
 end 8h
@@ -27,15 +29,15 @@ end 8h
       i4: paste out/i4.fkp @0,0 ghosts
       when built:i4 and have electric-mining-drill >= 30 and have inserter >= 39 and have long-handed-inserter >= 13 and have transport-belt >= 230
       i5: paste out/i5.fkp @0,0 ghosts
-      when built:i5 and have inserter >= 57 and have long-handed-inserter >= 19 and have transport-belt >= 360
+      when built:i5 and built:m2 and have electric-mining-drill >= 62 and have inserter >= 57 and have long-handed-inserter >= 19 and have transport-belt >= 366
       i6: paste out/i6.fkp @0,0 ghosts
-      when built:i6 and have electric-mining-drill >= 62 and have inserter >= 75 and have long-handed-inserter >= 25 and have transport-belt >= 390
+      when built:i6 and have electric-mining-drill >= 74 and have inserter >= 81 and have long-handed-inserter >= 27 and have transport-belt >= 516
       i7: paste out/i7.fkp @0,0 ghosts
     ]
     [
       when built:m0 and flow iron-plate >= 6/s
       m1: paste out/m1.fkp @0,0 ghosts
-      when built:m1 and flow iron-plate >= 15/s
+      when built:m1 and flow iron-plate >= 10/s
       m2: paste out/m2.fkp @0,0 ghosts
       when built:m2 and flow iron-plate >= 25/s
       m3: paste out/m3.fkp @0,0 ghosts

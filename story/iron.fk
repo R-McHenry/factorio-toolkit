@@ -4,14 +4,17 @@
 # the mall does not make. The mall makes belts, inserters and drills, and robots build each
 # stage out of them. Belted: iron. Drills mine ore in columns (`cols` columns of `drills`
 # pairs on each side of the collector), the smelter turns it to plates (`quads` cells of four
-# furnaces), and the plates drive every machine of the mall. There is one iron net.
+# furnaces), and the plates drive every machine of the mall. A second line (its own field on
+# the second ore patch and its own smelter) comes later and merges its plates into the same
+# route. There is one iron net. The ground (ore, cliffs) is read from the game and kept to by
+# build.py. Circuits start and stop every maker: the stock wire at the bottom.
 #
 # What the mall does not spend on the factory it turns into red belts (the sink pairs), so the
 # iron made is all used: the flow is as large as the smelter makes it. The build script
 # (build.py) gives the parameters for each stage of the growth; the plan (plan.txt) pastes the
 # stages in a game. The story ends with 45/s of iron, 1.5 red belts, leaving the smelter on its
 # two red belts.
-import DrillColumn, SmeltQuad, Maker, RobotMaker, RoboCraft, RedPair, RedStock, Supply, Booster, Free from "cells.fk"
+import DrillColumn, SmeltQuad, Line, Maker, RobotMaker, RoboCraft, RedPair, Supply, Booster, Free from "cells.fk"
 
 param cols = 1
 param drills = 1
@@ -24,9 +27,10 @@ param stock_drill = 4               # how many of each thing the factory is buil
 param stock_hand = 6                # keeps in stock (build.py sets them)
 param stock_long = 2
 param stock_belt = 60
-param open = 0                      # the sink stands ready (1), or idle without its chests (0)
-param shut = 1                      # 1 - open
 param cbelt = express-transport-belt    # the field's collector belts (the depot's)
+param line2 = 0                     # the second line stands (1) or not yet (0): its field
+param quads2 = 1                    # of one column of `drills2` pairs and its smelter of
+param drills2 = 2                   # `quads2` quads
 param sbelt = transport-belt            # the smelter's belts (build.py turns the west quads red
                                         # where more than a yellow belt passes)
 
@@ -36,37 +40,41 @@ field = Stack<cell=DrillColumn, n=$cols, drills=$drills, belt=$cbelt, along=c_in
 # The smelter: ore enters at its west end and it grows east; plates leave by the west end.
 smelter = Stack<cell=SmeltQuad, n=$quads, belt=$sbelt, along=n_out> @(0, 0)
 
+# The second line: a field on the second ore patch and a smelter of its own, south of the first
+# smelter, added once the first stands. Its plates join the one iron net (`line2[*]`: none while
+# the Stack is empty); the belts that merge them into the iron route standing in the mall are
+# the player's own (build.py: MERGE).
+line2 = Stack<cell=Line, n=$line2, quads=$quads2, drills=$drills2> @(0, 24)
+
 # The mall: two rows of makers facing a corridor (y = 0 to 3) the iron comes down from the
 # east: first the makers of what the factory is built of (drills, chips, inserters, belts), then
 # the gear makers. A maker's hand stops once the network holds `limit` of what it makes (a few,
 # so the first iron goes where it is needed), and the iron it does not take passes on. All seven
 # gear makers work from the seed: the iron route reaches every one of them on the smelter's two
 # belts, and gears are what the seed is short of (a drill is five), so a gear maker standing idle
-# would leave half the seed's iron filling a belt to nothing. Once the sink opens, the sink pairs
-# at the west end turn gears and yellow belts into red belts, so the chests never fill and the
-# iron is all taken.
+# would leave half the seed's iron filling a belt to nothing. While the factory's makers are
+# full, the sink pairs at the west end turn gears and yellow belts into red belts, so the
+# chests never fill and the iron is all taken (their circuits open and shut them, cells.fk).
 # The mall stands whole from the start, so the iron route through it stays where it is; the
 # mall track upgrades its machines.
-drill = RobotMaker<entity=$maker, recipe=electric-mining-drill, want1=iron-gear-wheel, want2=electronic-circuit, boost=$none, keep=1, limit=$stock_drill> @(-12, -3)
-chip = RobotMaker<entity=$maker, recipe=electronic-circuit, want1=copper-cable, boost=$boost, keep=1, count=100, limit=30> @(-16, -3)
-gear1 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1, limit=10> @(-20, -3)
-gear2 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1, limit=10> @(-24, -3)
+drill = RobotMaker<entity=$maker, recipe=electric-mining-drill, want1=iron-gear-wheel, want2=electronic-circuit, boost=$none, limit=$stock_drill> @(-12, -3)
+chip = RobotMaker<entity=$maker, recipe=electronic-circuit, want1=copper-cable, boost=$boost, count=100, limit=30> @(-16, -3)
+gear1 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, limit=10> @(-20, -3)
+gear2 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, limit=10> @(-24, -3)
 beacon = Stack<cell=Booster, n=$beacons> @(-28, -3)
-gear3 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-32, -3)
-gear5 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-36, -3)
-sink1 = Stack<cell=RedPair, n=$open, entity=$maker, boost=$boost> @(-42, -3)
-stock1 = Stack<cell=RedStock, n=$shut, entity=$maker, boost=$boost> @(-42, -3)
+gear3 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost> @(-32, -3)
+gear5 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost> @(-36, -3)
+sink1 = RedPair<entity=$maker, boost=$boost> @(-42, -3)
 
-hand = RobotMaker<entity=$maker, recipe=inserter, want1=iron-gear-wheel, want2=electronic-circuit, boost=$boost, keep=1, limit=$stock_hand> @(-12, 6, rot 2)
-belt = RobotMaker<entity=$maker, recipe=transport-belt, want1=iron-gear-wheel, boost=$boost, keep=2, limit=$stock_belt> @(-16, 6, rot 2)
-gear4 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-20, 6, rot 2)
+hand = RobotMaker<entity=$maker, recipe=inserter, want1=iron-gear-wheel, want2=electronic-circuit, boost=$boost, limit=$stock_hand> @(-12, 6, rot 2)
+belt = RobotMaker<entity=$maker, recipe=transport-belt, want1=iron-gear-wheel, boost=$boost, limit=$stock_belt> @(-16, 6, rot 2)
+gear4 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost> @(-20, 6, rot 2)
 # the long-handed inserter maker stands first on its belt: the gear makers after it take all the
 # iron a belt brings them, so a maker of something the next stage needs goes before them
-long = RobotMaker<entity=$maker, recipe=long-handed-inserter, want1=inserter, want2=iron-gear-wheel, boost=$boost, keep=1, count=5, limit=$stock_long> @(-24, 6, rot 2)
-gear6 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-28, 6, rot 2)
-gear7 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost, keep=1> @(-32, 6, rot 2)
-sink2 = Stack<cell=RedPair, n=$open, entity=$maker, boost=$boost> @(-42, 6, rot 2)
-stock2 = Stack<cell=RedStock, n=$shut, entity=$maker, boost=$boost> @(-42, 6, rot 2)
+long = RobotMaker<entity=$maker, recipe=long-handed-inserter, want1=inserter, want2=iron-gear-wheel, boost=$boost, count=5, limit=$stock_long> @(-24, 6, rot 2)
+gear6 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost> @(-28, 6, rot 2)
+gear7 = Maker<entity=$maker, recipe=iron-gear-wheel, boost=$boost> @(-32, 6, rot 2)
+sink2 = RedPair<entity=$maker, boost=$boost> @(-42, 6, rot 2)
 
 # Fed by robots alone: copper cable. (The red belts the factory is built of come from the sink.)
 cable = RoboCraft<entity=$maker, recipe=copper-cable, want1=copper-plate, boost=$boost, count=100> @(-52, -3)
@@ -93,11 +101,19 @@ d16 = Supply<item=requester-chest> @(-28, 16)
 d17 = Supply<item=assembling-machine-1> @(-24, 16)
 d18 = Supply<item=fast-inserter> @(-48, 12)
 d19 = Supply<item=infinity-chest> @(-48, 14)
+d20 = Supply<item=constant-combinator> @(-48, 16)          # the sinks' circuits
+d21 = Supply<item=decider-combinator> @(-52, 16)
 
 # Ore: from the field's collector to the smelter's two ore belts.
 net ore any: field[0].c_out -> smelter[0].n_in, smelter[0].s_in
 
-# Iron: the one iron net. The smelter's two plate belts drive every machine of the mall.
-net iron: smelter[0].a_out, smelter[0].b_out -> drill.iron, chip.iron, hand.iron, belt.iron, long.iron,
+# Iron: the one iron net. The smelters' plate belts drive every machine of the mall.
+net iron: smelter[0].a_out, smelter[0].b_out, line2[*].a_out, line2[*].b_out -> drill.iron, chip.iron, hand.iron, belt.iron, long.iron,
   gear1.iron, gear2.iron,
   gear3.iron, gear4.iron, gear5.iron, gear6.iron, gear7.iron
+
+# The stock wire: the free roboport reads the logistic network's contents onto it, and every
+# maker's hand and the sink's gate read it (cells.fk). It is what starts and stops each maker.
+wire stock red: free.stock -> drill.stock, chip.stock, gear1.stock, gear2.stock, gear3.stock,
+  gear5.stock, sink1.stock, hand.stock, belt.stock, gear4.stock, long.stock, gear6.stock,
+  gear7.stock, sink2.stock, cable.stock

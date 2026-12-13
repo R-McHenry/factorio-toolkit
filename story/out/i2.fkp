@@ -46,6 +46,10 @@ inst d18 module origin -48,12 rot 0 box 0,0,2,0
 inst d18/c literal origin -48,12 rot 0
 inst d19 module origin -48,14 rot 0 box 0,0,2,0
 inst d19/c literal origin -48,14 rot 0
+inst d20 module origin -48,16 rot 0 box 0,0,2,0
+inst d20/c literal origin -48,16 rot 0
+inst d21 module origin -52,16 rot 0 box 0,0,2,0
+inst d21/c literal origin -52,16 rot 0
 inst drill module origin -12,-3 rot 0 box -1,-3,1,1
 inst drill/c literal origin -12,-3 rot 0
 inst field stack origin -5,-14 rot 1
@@ -83,10 +87,13 @@ inst gear7 module origin -32,6 rot 2 box -1,-3,1,1
 inst gear7/c literal origin -32,6 rot 2
 inst hand module origin -12,6 rot 2 box -1,-3,1,1
 inst hand/c literal origin -12,6 rot 2
+inst line2 stack origin 0,24 rot 0
 inst long module origin -24,6 rot 2 box -1,-3,1,1
 inst long/c literal origin -24,6 rot 2
-inst sink1 stack origin -42,-3 rot 0
-inst sink2 stack origin -42,6 rot 2
+inst sink1 module origin -42,-3 rot 0 box -3,-3,3,1
+inst sink1/c literal origin -42,-3 rot 0
+inst sink2 module origin -42,6 rot 2 box -3,-3,3,1
+inst sink2/c literal origin -42,6 rot 2
 inst smelter stack origin 0,0 rot 0
 inst smelter/0 module origin 0,0 rot 0 box 0,-6,5,7
 inst smelter/0/c literal origin 0,0 rot 0
@@ -118,12 +125,6 @@ inst smelter/2/s1 module origin 13,4 rot 0 box -1,-1,1,1
 inst smelter/2/s1/m literal origin 13,4 rot 0
 inst smelter/2/s2 module origin 16,4 rot 0 box -1,-1,1,1
 inst smelter/2/s2/m literal origin 16,4 rot 0
-inst stock1 stack origin -42,-3 rot 0
-inst stock1/0 module origin -42,-3 rot 0 box -3,-3,3,1
-inst stock1/0/c literal origin -42,-3 rot 0
-inst stock2 stack origin -42,6 rot 2
-inst stock2/0 module origin -42,6 rot 2 box -3,-3,3,1
-inst stock2/0/c literal origin -42,6 rot 2
 net field/0/c
 net field/0/down/0/p
 net field/0/down/1/p
@@ -166,18 +167,18 @@ cover robots-i1m0-build
 cover robots-i1m0-logistic
 cover robots-i2m0-build
 cover robots-i2m0-logistic
-w 0 copper +power-i0m0/p11 +power-i0m0/p12
-w 0 copper +power-i0m0/p11 +power-i0m0/p24
-w 0 copper +power-i0m0/p11 +power-i0m0/p34
-w 0 copper +power-i0m0/p11 +power-i1m0/p0
-w 0 copper +power-i0m0/p12 +power-i0m0/p25
-w 0 copper +power-i0m0/p15 +power-i0m0/p32
-w 0 copper +power-i0m0/p20 +power-i0m0/p34
+w 0 copper +power-i0m0/p12 +power-i0m0/p13
+w 0 copper +power-i0m0/p12 +power-i0m0/p24
+w 0 copper +power-i0m0/p12 +power-i0m0/p34
+w 0 copper +power-i0m0/p12 +power-i1m0/p0
+w 0 copper +power-i0m0/p13 +power-i0m0/p25
+w 0 copper +power-i0m0/p16 +power-i0m0/p32
+w 0 copper +power-i0m0/p21 +power-i0m0/p34
 w 0 copper +power-i0m0/p22 +power-i0m0/p23
 w 0 copper +power-i0m0/p22 +power-i0m0/p33
 w 0 copper +power-i0m0/p23 +power-i1m0/p2
 w 0 copper +power-i0m0/p29 +power-i0m0/p33
-w 0 copper +power-i0m0/p30 +power-i0m0/p32
+w 0 copper +power-i0m0/p31 +power-i0m0/p32
 w 0 copper +power-i0m0/p33 +power-i2m0/p5
 w 0 copper +power-i1m0/p0 +power-i1m0/p1
 w 0 copper +power-i1m0/p0 +power-i1m0/p3
@@ -187,16 +188,16 @@ w 0 copper +power-i1m0/p2 +power-i2m0/p2
 w 0 copper +power-i2m0/p0 +power-i2m0/p1
 w 0 copper +power-i2m0/p0 +power-i2m0/p3
 w 0 copper +power-i2m0/p1 +power-i2m0/p4
-e +power-i0m0/p11 small-electric-pole 2,2 power=0
-e +power-i0m0/p12 small-electric-pole 2,-1 power=0
-e +power-i0m0/p15 small-electric-pole -52,-5 power=0
-e +power-i0m0/p20 small-electric-pole -10,6 power=0
+e +power-i0m0/p12 small-electric-pole 2,2 power=0
+e +power-i0m0/p13 small-electric-pole 2,-1 power=0
+e +power-i0m0/p16 small-electric-pole -52,-5 power=0
+e +power-i0m0/p21 small-electric-pole -10,6 power=0
 e +power-i0m0/p22 small-electric-pole -10,-13 power=0
 e +power-i0m0/p23 small-electric-pole -4,-13 power=0
 e +power-i0m0/p24 small-electric-pole 2,6 power=0
 e +power-i0m0/p25 small-electric-pole 2,-5 power=0
 e +power-i0m0/p29 small-electric-pole -12,-5 power=0
-e +power-i0m0/p30 small-electric-pole -43,-7 power=0
+e +power-i0m0/p31 small-electric-pole -43,-7 power=0
 e +power-i0m0/p32 small-electric-pole -49,-11 power=0
 e +power-i0m0/p33 small-electric-pole -14,-12 power=0
 e +power-i0m0/p34 small-electric-pole -5,4 power=0
@@ -362,21 +363,21 @@ e smelter/2/n1/m/m electric-furnace 13,-3 recipe=iron-plate
 e smelter/2/n2/m/m electric-furnace 16,-3 recipe=iron-plate
 e smelter/2/s1/m/m electric-furnace 13,4 recipe=iron-plate
 e smelter/2/s2/m/m electric-furnace 16,4 recipe=iron-plate
-e ~ore/i2.b0 express-transport-belt -5,-10 S net=ore
-e ~ore/i2.b1 express-transport-belt -5,-9 S net=ore
-e ~ore/i2.b2 express-transport-belt -5,-8 S net=ore
-e ~ore/i2.b3 express-transport-belt -5,-7 S net=ore
-e ~ore/i2.b4 express-transport-belt -5,-6 E net=ore
-e ~ore/i2.b5 express-transport-belt -4,-6 E net=ore
-e ~ore/i2.b6 express-transport-belt -3,-6 E net=ore
-e ~ore/i2.b7 express-transport-belt -1,-6 E net=ore
-e ~ore/i2.b8 express-transport-belt -1,-5 S net=ore
-e ~ore/i2.b9 express-transport-belt -1,-4 S net=ore
-e ~ore/i2.b10 express-transport-belt -1,-3 S net=ore
-e ~ore/i2.b11 express-transport-belt -1,-2 S net=ore
-e ~ore/i2.b12 express-transport-belt -1,5 S net=ore
-e ~ore/i2.b13 express-transport-belt -1,6 S net=ore
-e ~ore/i2.b14 express-transport-belt -1,7 E net=ore
-e ~ore/i2.s0 express-splitter -2,-5 E net=ore
-e ~ore/i2.u0 express-underground-belt -1,-1 S net=ore ug=in
-e ~ore/i2.u1 express-underground-belt -1,4 S net=ore ug=out
+e ~ore/i2.b0 express-transport-belt -5,-10 S net=ore own=player patch='express-ore top -5,-10' seed=1
+e ~ore/i2.b1 express-transport-belt -5,-9 S net=ore own=player patch='express-ore top -5,-9' seed=1
+e ~ore/i2.b2 express-transport-belt -5,-8 S net=ore own=player patch='express-ore top -5,-8' seed=1
+e ~ore/i2.b3 express-transport-belt -5,-7 S net=ore own=player patch='express-ore top -5,-7' seed=1
+e ~ore/i2.b4 express-transport-belt -5,-6 E net=ore own=player patch='express-ore top -5,-6' seed=1
+e ~ore/i2.b5 express-transport-belt -4,-6 E net=ore own=player patch='express-ore top -4,-6' seed=1
+e ~ore/i2.b6 express-transport-belt -3,-6 E net=ore own=player patch='express-ore top -3,-6' seed=1
+e ~ore/i2.b7 express-transport-belt -1,-6 E net=ore own=player patch='express-ore top -1,-6' seed=1
+e ~ore/i2.b8 express-transport-belt -1,-5 S net=ore own=player patch='express-ore top -1,-5' seed=1
+e ~ore/i2.b9 express-transport-belt -1,-4 S net=ore own=player patch='express-ore top -1,-4' seed=1
+e ~ore/i2.b10 express-transport-belt -1,-3 S net=ore own=player patch='express-ore top -1,-3' seed=1
+e ~ore/i2.b11 express-transport-belt -1,-2 S net=ore own=player patch='express-ore top -1,-2' seed=1
+e ~ore/i2.b12 express-transport-belt -1,5 S net=ore own=player patch='express-ore top -1,5' seed=1
+e ~ore/i2.b13 express-transport-belt -1,6 S net=ore own=player patch='express-ore top -1,6' seed=1
+e ~ore/i2.b14 express-transport-belt -1,7 E net=ore own=player patch='express-ore top -1,7' seed=1
+e ~ore/i2.s0 express-splitter -2,-5 E net=ore own=player patch='express-ore top -2,-5' seed=1
+e ~ore/i2.u0 express-underground-belt -1,-1 S net=ore ug=in own=player patch='express-ore top -1,-1' seed=1
+e ~ore/i2.u1 express-underground-belt -1,4 S net=ore ug=out own=player patch='express-ore top -1,4' seed=1

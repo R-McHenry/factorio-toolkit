@@ -49,6 +49,7 @@ Decisions:
 - `568c58b` s: router time: judge readings cached by content; the balancer search lays nearest-first, gives up a balancer after 4 places that lay nothing, 480-route budget (fitted to today's corpus; layouts identical). Story i7m3 routes in 37 s (was 91 s); the rest is `story\build.py` turning belts red after routing. [Routing time]
 - `a26d995` s: F1 new row: in a net of several items each item's shortfall is shared over that item's own connections, never another's (bay-redbay's copper takes read 0/s because iron was short). PROPOSAL, code ahead (A4): a driver's own test is alone; with the net drawing, drivers owe the net's total, so a driver waiting for room is not short by itself (bay-ldsbay's furnaces). `judge.calls.net_met`, a reading that stops at "not met". bay-redbay's gear feeds over-ask by the design (a gear maker sized 9.8/s feeding 1.4/s): a `duty=` on `g.feed` would be a design figure, not done. [Judge pass 24]
 - `a9ecb32` s, router pass 25, PROPOSALS with code ahead, not in SPEC: (a) under `any`, a driver that is a belt end loaded on both lanes brings a whole belt, a hand or one-lane belt brings one lane; (b) H2: a rider judged again after its host changed keeps its pieces where they still meet its asks on the host's new route, and the host's new pieces name it; (c) where a belt's two lanes carry two nets flowing the same way, items one lane brings past its last consumer are no leak at the other lane's ends. chain-puchain and bay-pubay route complete at round 4. hourglass-uneven stays out: the plain bound says a 2.4/s drop into 2.7/s of room is met, the game gives 2.2/s; neither judge nor router can see it without an estimate of the traffic's pattern (Rory's answer 4 rules that out), so the entry is a standing measure of the bound. [Router pass 25]
+- `HEAD-S27` s, the story extended as Rory asked in the side chat (terrain, circuits, patches, a merging second line): ore and cliffs made by `setup.lua` from stated lists and read back as data; every maker's stop and the sink are circuit conditions on one stock wire (chest bars gone; the story has no recipe change); two B14 patches (`red-head` before routing, `express-ore` after); a second line (own field and smelter) merges into the standing trunk from i6 by player seeds, nothing taken up. Seed to 44.8/s in 10m50s, doubling every 1.9 min. Calls: iron net stays without `any`; trunk laid once from a design never built; sink gate (belts > 40, circuits > 10). PROPOSALS (12 toolkit gaps, each one a second design would want, repros in scratch `faults\`): the router lays a standing route again when drivers are added, a held route with the player's seeds fails the route step, seeding everything is refused on width; `add_net` at a port an inner net uses is never routed; a cliff is kept as one cell (it covers 2-5); no tier floor for a route; a connector word a kind lacks is not checked; a wire port fanned out counts as extra drivers; the power check flags wire-only poles; a patch saves one step per target; an underground seed with no `ug=` stands unpaired with no finding; the terrain read is not in `fk.api`. [Story pass 27]
 
 ## Shape
 
@@ -2257,3 +2258,148 @@ R5, B1) is now named by a test (docs\TEST-MAP.md: 249 of 253; 1621 tests, 4 xfai
   of 5/s, 6 splitters away from the chests) where `balance lane` routes complete;
   test_game_live.py's `test_Q1_M38_a_ghost_pasted_cover_beacon_carries_the_item_requests` passes
   only after an earlier free paste generated its chunks.
+
+## Fix pass 28
+
+The four expected failures of tests pass 26 fixed (their marks off), and three faults seen.
+
+- **C2, one rule for part 12's comparisons** (`fk.corpus.admit.compare`): every consumer end
+  within the tolerance of its Lua-mode figure, an end Lua mode makes nothing at not met, a consumer
+  end with a figure the oracle gave no row for not met, each intermittent connection carrying its
+  rate. `admit()` and `tolerance_only` (so `run._one`'s `admitted` and `mark`) both read it; the
+  run had read only the oracle's rows and admitted an entry with an unmeasured end. Test:
+  tests\test_corpus_p26_admission.py (mark off).
+- **H1/H3, why no net ever rode** (decided here): the crossing never set `_Machine.takes`, so the
+  carried router's `World.takes` read every machine as taking any item: another net's item on a
+  host's lane read as picked into any consumer beside the belt (`no_pick` over the whole host),
+  and the host's last hand as taking the rider's items (`poison`, walked back up the whole chain
+  by `_down_bad`), so `_usable` left no host tile. A machine with a recipe now takes the recipe's
+  items (`crossing._flat`, end of the machine loop; `Catalog.hand_takes` widens a furnace's and a
+  burner's as before); a chest or a belt end still takes anything. The test's design was also
+  wrong for a ride: the cable maker at (26, 2) covers rows 1-3 and the gear belt the router lays
+  runs along row 4, touching it, so no hand stands between belt and machine; with it at (26, 1)
+  the copper net rides the gear belt's free lane (one belt, two hands; host `p/a_gear`, the gear
+  belt named `p/b_cu|p/a_gear`, the belt maker's hand filtered to gears) and the judge grades both
+  nets complete. Router pass 25's `_riders_kept` test unchanged. Not done: a host is not laid
+  where a rider could use it (the router lays the host first, alone); a kept net is still never
+  offered as a host, and a chest driver as host gives none. Tests:
+  tests\test_router_p26_h3_sharing.py (mark off, SRC changed), tests\test_router_p28_fixes.py.
+- **X10/R2, a ghost paste onto ungenerated ground** (decided here, by X10 "it lays what the
+  layout has"): every paste now asks the game for the chunks under its area (only free pastes
+  did), so a ghost paste lays its ghosts there; a chunk still not generated after is counted
+  (`ungenerated`) and is a finding `paste-ungenerated` (R2). `fk\game\lua\paste.lua`,
+  `write.paste`. This also makes test_game_live.py's ghost-pasted beacon test pass alone. Test:
+  tests\test_game_live_p26.py `test_X10_R2_a_ghost_paste_onto_ungenerated_ground_lays_its_ghosts`.
+- **Y13/Y16, the wire a destroyed pole leaves its neighbours** (decided here): the game joins the
+  neighbours of a pole destroyed with no ghost. The paste reads the poles around it already
+  (`_with_pole_set`); it now also takes from that reading every copper wire between two poles of
+  the layout that the layout lacks (`write._wires_to_cut`) and cuts them after the paste, each
+  returned as a `changed` row `(cell, name, "copper-wire", other cell, None)` and a line. A wire to
+  a pole the layout does not hold is left to the comparison (Y17). It is cut on a ghost paste too:
+  the far pole is then unpowered until the robots build the one between. Test:
+  tests\test_game_live_p26.py `test_Y13_Y16_...` (mark off).
+- **N3/N4, `wide(4, 5)` with the default reach on plain belts** (was short, 2.712/s of 5/s): the
+  4-belt balancer laid a dealing belt short (one hand fits at c2) at all 7 places tried, and the
+  `_AFTER` budget, spent on it, ended the search before the other balancers. Now, where the budget
+  is spent and every balancer laid so far has a flaw, each balancer not tried yet is laid at its
+  first place that lays, and the flawless one of fewest pieces is kept (`widebal._route`): here
+  the 2-belt balancer, one splitter, complete. An entry whose first balancer lays flawless within
+  the budget is unchanged (the `balance lane` b2-mix test unchanged). Test:
+  tests\test_router_p28_fixes.py.
+- **V1, the viewer's folder** (decided here): its default is `C:\fk\.game\viewer-PORT`
+  (`fk.game.server.game_root`, as the planner's and the oracle's games), not
+  `%TEMP%\fk-viewer-PORT`; `FK_VIEW_FOLDER` still states one. A viewer is used or stopped only when
+  the pid it answers with is the one its folder's `state.json` names (`picture._ours`): another
+  process's viewer on the port is neither used nor stopped (before, `_viewer` stopped any viewer
+  of other code on the port), and the call says why it drew nothing. Test:
+  tests\test_picture_p28_viewer.py.
+
+## Story pass 27: terrain, circuits, patches, a second line merged (2026-12-13)
+
+Four extensions of the story, each built complete and played before the next (terrain and the
+second line were played together: the ground was made for the final factory). Final: nine
+builds complete from an empty store in 2.5 min (was about twelve: `red_head` before the route
+step), play stops at 10m50s game time (44.8/s), exponential fit doubles every 1.9 min, r² 0.985
+(was 2.4 min, 0.98). Repros of every fault below: scratch
+`C:\Users\Admin\AppData\Local\Temp\claude\s\304656805346\scratchpad\faults\r*.py`, on a frozen
+copy of the story in `faults\story` (`python faults\rN_....py`).
+
+**Faults and gaps met (proposals; a second design would want each in this form):**
+
+- **S2/N6 router: a merge into a standing route lays it again** (`r1_grow_lays_again.py`). Two
+  drivers added to the iron net (a second smelter's plate belts) with the trunk standing: "its
+  committed route does not join ...; patching it failed: the lane search does not join the new
+  end to what stands", laid again, 22 trunk pieces taken up (with the morning's router 34-67 and
+  a route wound round the depot). Laid again at as little as 2.5/s added. A bus that takes new
+  inputs (N6's own example) wants growth onto what stands: a side-load or splitter join to the
+  trunk, the trunk untouched.
+- **S5 router: a held route the player's seeds join to new drivers fails the route step**
+  (`r2_hold_complete.py`, case A). The judge reads the layout as it stands complete (46.2/s for
+  35 asked); the route step says "failed (through your seed: no way from its drivers into the
+  seed at 0,1)", routing a driver that already joins. S5 says a held route is completed only
+  when it does not connect. Case B, held with no seeds: completion tries one entry (a maker's
+  inserter at -11,-1) and fails, though the trunk passes cells from the new belts.
+- **S4 router: every standing piece seeded plus new drivers is refused before searching**
+  (`r3_seed_all_width.py`): "net iron width 4 (2 belts): 2 drivers and 1 consumers are placed;
+  each belt needs one of each": the wide-net count does not read seeds as what joins.
+  The story's work-around for all three: the merge laid as the player's seeds (`MERGE`) and the
+  iron net skipped by the router from that stage on (S6); judged complete as it stands.
+- **B12 add_net at a port an inner net uses is never routed** (`r4_add_net_unrouted.py`):
+  add_net leaves the inner net's `joined` as it was, the router's group is named and planned by
+  the inner net ("f2/0/c: kept"), the judge says ore2 not routed. Written in source (module
+  `Line`) the same net routes. Work-around: source.
+- **Z1/Z2 a cliff is one cell** (`r5_cliff_one_cell.py`, starts a private game): measured, a
+  cliff covers 2-5 cells a side, off its position's cell by up to 3 by orientation; the file
+  keeps the position cell only. Proposal: a cliff's cells (its collision box), or its
+  orientation. Work-around: the script keeps 7x7 round each cliff cell.
+- **P2 no tier floor** (`r6_tier_floor.py`): `Effort.tier` names tiers beyond the lowest, so
+  `tier=(express,)` still lays yellow where yellow carries. A main bus laid once for its end
+  flow wants "these tiers only". Work-around: the patch `express-ore`.
+- **Y4/Y9 a connector word the entity lacks is written anyway** (`r7_constant_out.py`):
+  `want.out` on a constant combinator (the form tests/test_circuits.py writes) becomes connector
+  4, a combinator's green output; the game drops the wire, no finding. In play the sink's gate
+  never saw its asks and m2 never built (a stall at 6m30s). Proposal: a connector word the
+  entity's prototype lacks is a finding at elaboration (or `out` on a one-connector entity is
+  its connector). Work-around: `want.circuit`.
+- **Y6/Y7 a wire port fanned out inside a module counts as a driver** (`r8_wire_port_fanout.py`):
+  an inner wire needs a driver, so the port is written as one; joined, the stock wire (one
+  roboport) reports "3 drivers share the wire". Proposal: a port end adds no driver to the
+  joined network, or an inner wire may be readers only.
+- **Q11/Y13 the power check counts a wire's poles** (`r9_wire_poles_power.py`): lay_wires lays
+  them with no copper by design; check_power reports them as parts of power net 0 and as serving
+  nothing. Work-around: story's `power_check` filters `=` poles.
+- **B14/B20 a patch is one target, and each is a saved step** (`r10_patch_per_target.py`): the
+  story's two patches are 426 calls; the store went 4 -> 87 MB, the build 47 -> 90 s of steps
+  (150 s wall). Proposal: `patch` takes a list of (cell, expected kind) targets, reports each
+  miss by name, one step.
+- **J3/S4 an underground seed with no `ug=`** (`r11_seed_ug_no_kind.py`) stands unpaired with no
+  finding; the judge says only "not connected".
+- **Z2/B18 the game's terrain read is not in `fk.api`**: `ground.py` (not a build script, B2)
+  imports `fk.terrain.read.read_terrain` (`fk terrain read` needs the CLI's game arguments).
+- Not faults, for the record: `patch` with S7 worked first time (patched router pieces stood
+  as seeds next build: "kept (the seeds satisfy the net (S4))"); `seed()`, `hold()`, skip (S6),
+  `lay_wires` (25 segments, 2 poles), wire ports, `read_terrain`, `picture(terrain=)` (ore and
+  cliffs drawn) and the planner's paste of circuit wires and decider/constant settings all
+  worked as written. "A test in the game that drives a signal and reads one" (part 19, not yet
+  covered) is what the story's play became; the two circuit bugs were found only there.
+
+**Measured in the game (2.1.27):** a cliff snaps to a 4-tile grid (x = 4k+2, y = 4k+2.5); a
+requester chest with `set_requests` puts its own contents on its wire unless `read_contents` is
+false, and then asks for what it holds without end (the story's first circuit play: 12,000
+yellow belts into the sink's chests); a requester's `circuit_condition_enabled` with a false
+condition left its requests in force (no wire, two seconds of ticks).
+
+**Decided here (story only, for the owner):**
+- The iron net stays without `any` after the router's fix (a9ecb32): the default (every driver
+  reaches every consumer) is the stronger promise and holds, the merge being before the trunk's
+  splitter.
+- The trunk is laid once from a design never built (`TRUNK`: the first line alone at 45/s), so
+  the second line's merge is not prearranged; the covers keep off the second line's end
+  footprint (from its source) in every build and its whole area before it comes.
+- The second line's stage waits for m2 (its merge side-loads the red trunk); m2's gate moved
+  from 15/s to 10/s, so the wait is shorter.
+- The sink gate is yellow belts > 40 and circuits > 10; a third condition (drills > 1) was
+  tried and played: it held m2's red belts back (fit 1.92 min, r² 0.984 vs 1.99, 0.991 without).
+- Chest bars removed: the circuit limit is the maker's only stop. No recipe change exists in
+  the story; none was added.
+- `story/pictures.py` draws the four pictures on the ground (`out/*.png`).
