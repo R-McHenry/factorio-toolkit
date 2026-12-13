@@ -1626,3 +1626,30 @@ marked `xfail` and fail today for the reasons above):
   only, routed complete with a filtered hand and `fe`'s asks met. Also a pick off that pair belt
   into a plain chest (no buffer) taking `copper-ore` with `rate=` on its `fill`, asked and met.
   chain-puchain's own failure is the pair-port judging recorded in its entry, not this.
+
+## Rory's answers, 2026-12-13 morning (relayed by the overseer; his words quoted)
+
+1. Wide nets: "Keep the balancer, though long term the router should be able to generate the
+   balancer itself rather then just connect one." Confirmed; generating one is a long-term note.
+2. Admission: "Yes matching lua mode means it's a fine routing job". Part 12 admits when the
+   routed game matches Lua mode within the threshold (95% in code, 90% marked, until he picks);
+   the judge against the game is reported beside it at the ends (overseer's reading).
+3. Rates from measurement: "You do need to know the finished rate somehow. You can always
+   overestimate/overbuild factories too by a few percent for the margin." An END rate may come
+   from a measurement and the design may carry a few percent more machines; a measured rate on
+   an INTERIOR port so a net passes is still avoided (overseer's reading).
+4. Busy lane: "I don't think the judge should use statistical estimate, what is the busy lane
+   rule?" The fits come out of the judge (overseer): an inserter onto a lane delivers at most
+   the lesser of its rate and the room left past its drop; the router takes the same bound. The
+   game cases stay in the repo as measurements.
+5. The story built last stage first: "...if nothing has to be taken up and the base is expanding
+   and being upgraded by the robots that's what it's meant to be". The shape stands.
+6. Proposals 17-19: "yes". They may be built, spec text alongside, listed for him.
+7. Lua mode: "the separation is between machines that process and connectors so inserters are
+   always router": Lua mode moves past every inserter, the player's included; the `hands=True`
+   trial and proposal 15 come out. Judge: "The judge should not carry shortfall downstream, and
+   corpus designs that have downstream shortfall just hit whatever rate they hit. If you want
+   corpus designs without that issue then build them with different ratios." Covers: "cover
+   takes building input and pole location output": standing poles are buildings in the cover's
+   input; proposal 10 comes out.
+Still open: 90 or 95%; the oracle's ore and free ingredients (proposal 14); four sushi details.
