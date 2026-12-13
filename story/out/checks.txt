@@ -1,4 +1,5 @@
-unserved ~iron/i19: not in the supply area of a pole
-not-one-network power 0: 3 parts: {+power-i0m0/p2, +power-i0m0/p3, +power-i0m0/p4, +power-i0m0/p7, +power-i0m0/p14, +power-i0m0/p25, ... (10)}; {+power-i0m0/p6, +power-i0m0/p9, +power-i0m0/p10, +power-i0m0/p11, +power-i0m0/p16, +power-i0m0/p17, ... (126)}; {+power-i0m0/p23}
+unserved belt/c/feed: not in the supply area of a pole
+unserved ~iron/i0: not in the supply area of a pole
+not-one-network power 0: 8 parts: {+power-i0m0/p2, +power-i4m2/p10, +power-i4m2/p27, +power-i7m3/p1}; {+power-i0m0/p3}; {+power-i0m0/p4, +power-i0m0/p14, +power-i0m0/p25, +power-i3m1/p12}; {+power-i0m0/p8, +power-i0m0/p9, +power-i0m0/p10, +power-i0m0/p16, +power-i0m0/p17, +power-i0m0/p18, ... (115)}; {+power-i0m0/p20, +power-i7m3/p5}; {+power-i4m2/p14, +power-i6m2/p0, +power-i6m2/p4, +power-i6m2/p16, +power-i6m2/p25, +power-i7m3/p3}; {+power-i4m2/p17, +power-i4m2/p24, +power-i6m2/p17, +power-i7m3/p4, +power-i7m3/p6}; {+power-i4m2/p29}
 serves-nothing +robots-i3m1-build/r1: serves no target
 serves-nothing +robots-i6m2-build/r1: serves no target

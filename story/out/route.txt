@@ -1,1 +1,1 @@
-route iron: routed (laid again: the standing route could not be grown)
+route iron: routed (the judge says the standing route falls short of what the net asks now (S2); patching it failed: its committed route leaves smelter/0/c/13 -> belt/c/m apart)

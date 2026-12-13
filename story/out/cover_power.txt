@@ -1,1 +1,1 @@
-power: 14 poles laid for 395 targets, 394 served, 1 network
+power: 8 poles laid for 396 targets, 394 served, 1 network

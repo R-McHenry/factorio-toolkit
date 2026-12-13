@@ -20,17 +20,19 @@ serves-nothing +robots-i3m1-build/r1: serves no target
 :49: no-rate smelter/8.s_out: a consumer of smelter/8/s with no rate, beside other consumers: only joining is owed (write rate= on smelter/8.s_out)
 no-rate smelter/8.n_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
 no-rate smelter/8.s_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+not-one-network power 0: 4 parts: {+power-i0m0/p0, +power-i0m0/p2, +power-i0m0/p5, +power-i0m0/p11, +power-i0m0/p19, +power-i0m0/p20, ... (12)}; {+power-i0m0/p3}; {+power-i0m0/p4, +power-i0m0/p14, +power-i0m0/p25, +power-i3m1/p12}; {+power-i0m0/p6, +power-i0m0/p8, +power-i0m0/p9, +power-i0m0/p10, +power-i0m0/p16, +power-i0m0/p17, ... (73)}
 serves-nothing +robots-i3m1-build/r1: serves no target
 :48: no-rate smelter/11.n_out: a consumer of smelter/11/n with no rate, beside other consumers: only joining is owed (write rate= on smelter/11.n_out)
 :49: no-rate smelter/11.s_out: a consumer of smelter/11/s with no rate, beside other consumers: only joining is owed (write rate= on smelter/11.s_out)
 no-rate smelter/11.n_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
 no-rate smelter/11.s_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
+not-one-network power 0: 4 parts: {+power-i0m0/p0, +power-i0m0/p2, +power-i0m0/p5, +power-i0m0/p11, +power-i0m0/p19, +power-i0m0/p20, ... (12)}; {+power-i0m0/p3}; {+power-i0m0/p4, +power-i0m0/p14, +power-i0m0/p25, +power-i3m1/p12}; {+power-i0m0/p6, +power-i0m0/p8, +power-i0m0/p9, +power-i0m0/p10, +power-i0m0/p16, +power-i0m0/p17, ... (85)}
 serves-nothing +robots-i3m1-build/r1: serves no target
 :48: no-rate smelter/14.n_out: a consumer of smelter/14/n with no rate, beside other consumers: only joining is owed (write rate= on smelter/14.n_out)
 :49: no-rate smelter/14.s_out: a consumer of smelter/14/s with no rate, beside other consumers: only joining is owed (write rate= on smelter/14.s_out)
 no-rate smelter/14.n_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
 no-rate smelter/14.s_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
-not-one-network power 0: 2 parts: {+power-i0m0/p2, +power-i0m0/p3, +power-i0m0/p4, +power-i0m0/p5, +power-i0m0/p7, +power-i0m0/p9, ... (114)}; {+power-i0m0/p6, +power-i0m0/p8, +power-i0m0/p21, +power-i0m0/p22, +power-i0m0/p23}
+not-one-network power 0: 5 parts: {+power-i0m0/p0, +power-i0m0/p20, +power-i4m2/p14, +power-i6m2/p0, +power-i6m2/p4, +power-i6m2/p16, ... (8)}; {+power-i0m0/p2, +power-i0m0/p5, +power-i0m0/p24, +power-i4m2/p10, +power-i4m2/p27}; {+power-i0m0/p3}; {+power-i0m0/p4, +power-i0m0/p14, +power-i0m0/p25, +power-i3m1/p12}; {+power-i0m0/p6, +power-i0m0/p8, +power-i0m0/p9, +power-i0m0/p10, +power-i0m0/p16, +power-i0m0/p17, ... (106)}
 serves-nothing +robots-i3m1-build/r1: serves no target
 serves-nothing +robots-i6m2-build/r0: serves no target
 serves-nothing +robots-i6m2-build/r1: serves no target
@@ -38,30 +40,26 @@ serves-nothing +robots-i6m2-build/r1: serves no target
 :49: no-rate smelter/17.s_out: a consumer of smelter/17/s with no rate, beside other consumers: only joining is owed (write rate= on smelter/17.s_out)
 no-rate smelter/17.n_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
 no-rate smelter/17.s_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
-not-one-network power 0: 2 parts: {+power-i0m0/p2, +power-i0m0/p3, +power-i0m0/p4, +power-i0m0/p5, +power-i0m0/p7, +power-i0m0/p9, ... (127)}; {+power-i0m0/p6, +power-i0m0/p8, +power-i0m0/p21, +power-i0m0/p22, +power-i0m0/p23}
+not-one-network power 0: 5 parts: {+power-i0m0/p0, +power-i0m0/p20, +power-i4m2/p14, +power-i6m2/p0, +power-i6m2/p4, +power-i6m2/p16, ... (8)}; {+power-i0m0/p2, +power-i0m0/p5, +power-i0m0/p24, +power-i4m2/p10, +power-i4m2/p27}; {+power-i0m0/p3}; {+power-i0m0/p4, +power-i0m0/p14, +power-i0m0/p25, +power-i3m1/p12}; {+power-i0m0/p6, +power-i0m0/p8, +power-i0m0/p9, +power-i0m0/p10, +power-i0m0/p16, +power-i0m0/p17, ... (119)}
 serves-nothing +robots-i3m1-build/r1: serves no target
 serves-nothing +robots-i6m2-build/r1: serves no target
 :48: no-rate smelter/17.n_out: a consumer of smelter/17/n with no rate, beside other consumers: only joining is owed (write rate= on smelter/17.n_out)
 :49: no-rate smelter/17.s_out: a consumer of smelter/17/s with no rate, beside other consumers: only joining is owed (write rate= on smelter/17.s_out)
-short gear3.iron: net iron asked 5/s, the route carries 2.5/s
-short drill.iron: net iron asked 10/s, the route carries 7.5/s
-short belt.iron: net iron asked 4.5/s, the route carries 2.4/s
+short fast.iron: net iron asked 8/s, the route carries 7.5/s
 no-rate smelter/17.n_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
 no-rate smelter/17.s_out: consumer of net ore has no figure and shares the net with other consumers: it is owed joining only (write rate=)
-unserved ~iron/i19: not in the supply area of a pole of power net 0
-unserved ~iron/i19: not in the supply area of a pole
-not-one-network power 0: 3 parts: {+power-i0m0/p2, +power-i0m0/p3, +power-i0m0/p4, +power-i0m0/p7, +power-i0m0/p14, +power-i0m0/p25, ... (10)}; {+power-i0m0/p6, +power-i0m0/p9, +power-i0m0/p10, +power-i0m0/p11, +power-i0m0/p16, +power-i0m0/p17, ... (126)}; {+power-i0m0/p23}
+unserved belt/c/feed: not in the supply area of a pole of power net 0
+unserved ~iron/i0: not in the supply area of a pole of power net 0
+unserved belt/c/feed: not in the supply area of a pole
+unserved ~iron/i0: not in the supply area of a pole
+not-one-network power 0: 8 parts: {+power-i0m0/p2, +power-i4m2/p10, +power-i4m2/p27, +power-i7m3/p1}; {+power-i0m0/p3}; {+power-i0m0/p4, +power-i0m0/p14, +power-i0m0/p25, +power-i3m1/p12}; {+power-i0m0/p8, +power-i0m0/p9, +power-i0m0/p10, +power-i0m0/p16, +power-i0m0/p17, +power-i0m0/p18, ... (115)}; {+power-i0m0/p20, +power-i7m3/p5}; {+power-i4m2/p14, +power-i6m2/p0, +power-i6m2/p4, +power-i6m2/p16, +power-i6m2/p25, +power-i7m3/p3}; {+power-i4m2/p17, +power-i4m2/p24, +power-i6m2/p17, +power-i7m3/p4, +power-i7m3/p6}; {+power-i4m2/p29}
 serves-nothing +robots-i3m1-build/r1: serves no target
 serves-nothing +robots-i6m2-build/r1: serves no target
-clash i0+m3: 1 cells are wanted by both parts, such as [(-13, -5)]
-clash i1+m3: 1 cells are wanted by both parts, such as [(-13, -5)]
-clash i2+m2: 1 cells are wanted by both parts, such as [(-22, -7)]
+clash i0+m2: 1 cells are wanted by both parts, such as [(-13, -5)]
+clash i1+m2: 1 cells are wanted by both parts, such as [(-13, -5)]
 clash i2+m3: 1 cells are wanted by both parts, such as [(-22, -7)]
-clash i3+m2: 1 cells are wanted by both parts, such as [(-22, -7)]
 clash i3+m3: 1 cells are wanted by both parts, such as [(-22, -7)]
-clash i4+m2: 1 cells are wanted by both parts, such as [(-22, -7)]
-clash i4+m3: 1 cells are wanted by both parts, such as [(-22, -7)]
-clash i5+m2: 1 cells are wanted by both parts, such as [(-22, -7)]
-clash i5+m3: 1 cells are wanted by both parts, such as [(-22, -7)]
-clash i6+m3: 1 cells are wanted by both parts, such as [(-21, -7)]
-clash i7+m3: 1 cells are wanted by both parts, such as [(-21, -7)]
+clash i4+m3: 1 cells are wanted by both parts, such as [(-24, -6)]
+clash i5+m3: 1 cells are wanted by both parts, such as [(-24, -6)]
+clash i6+m3: 1 cells are wanted by both parts, such as [(-24, -6)]
+clash i7+m3: 1 cells are wanted by both parts, such as [(-24, -6)]

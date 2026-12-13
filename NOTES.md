@@ -381,3 +381,20 @@ duplicated boundary poles, the depot check, the chest caps.
   writes beside the source. A module cannot read a file-level `param`.
 - The story cannot be measured by the oracle yet: its bare world has no ore, so the drills
   are not placed.
+
+## The crossing: keeps, turns, ground (router pass 2)
+
+- S2/N6: a net sorted GROW goes to the carried router with `stale` (a route it reads as whole is
+  grown anyway). Only a failed growth is laid again; a growth that leaves the judge's asks (read
+  after the tier swap) unmet is laid again only when laying again meets them, else the growth
+  stands. The row's reason says "laid again".
+- U2: the route unit's key (`crossing.prepare`, used by `calls.route_unit` and as `UnitRec.key`)
+  hashes everything the search reads: ask rows, settings, standing pieces, the ground, records.
+- G26: the carried search is not turn-invariant (its work is ordered by cell), so the crossing
+  searches in the one of the four quarter-turned views of the layout whose entities sort first
+  (`_frame_of`) and turns the answer back. Texts the router writes with cells ("at x,y") are in
+  that frame; open.
+- P2: a net whose effort has `ground` off gets no tunnel: the search is priced off them, and a
+  route that still tunnels is a failed net (limited by setting). The carried kernel has no switch.
+- Step results are saved with the caller's nodes as names (`build.store.nodes_of`), so a result
+  read back stands in the caller's node (fixes "merge: is in gears, not gears").

@@ -20,7 +20,7 @@ def build(source, out=None):
     standing = standing_layout(d, committed)      # the design's entities and the routes that stand
     r = route(d, standing, t)                     # default effort: inserters only (P2)
     lay = r.layout
-    j = judge(d, lay, t, routed=r)                # the verdict
+    j = judge(d, lay, t, routed=r, options=Options())   # the verdict, under the default effort
     w = lay_wires(d, lay)                         # the written wires
     lay = w.layout
     robots = cover_robots(lay, "logistic")        # roboports over the logistic chests

@@ -29,7 +29,7 @@ import time
 
 from ..report import Finding
 from . import content
-from .store import Store
+from .store import Store, nodes_of
 
 __all__ = ["Run", "Stopped", "current", "step", "say", "finding", "stop_requested", "run_script",
            "BuildResult"]
@@ -159,10 +159,11 @@ def step(name: str, *, save: bool = True, judged: bool = False):
                 raise Stopped(f"stop requested before {name}")  # B6
             k = None
             got = None
+            nodes = nodes_of(args, kwargs) if save else {}
             if save:
                 try:
                     k = content.key(name, content.code_key(), args, kwargs)
-                    got = run.store.get("step", k)
+                    got = run.store.get("step", k, nodes)
                 except TypeError:
                     k = None                                    # not step data: run, do not save
             reused = got is not None
@@ -170,7 +171,7 @@ def step(name: str, *, save: bool = True, judged: bool = False):
             if not reused:
                 got = fn(*args, **kwargs)
                 if k is not None and getattr(got, "finished", True):   # U5
-                    run.store.put("step", k, got)               # B17
+                    run.store.put("step", k, got, nodes)               # B17
             secs = time.perf_counter() - t0
             run.steps.append((name, k, secs, reused))
             fs = tuple(getattr(got, "findings", ()))

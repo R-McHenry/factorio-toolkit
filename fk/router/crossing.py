@@ -40,12 +40,14 @@ machines (an inserter beside it on a free tile).
 """
 from __future__ import annotations
 
+import dataclasses
 import math
 from dataclasses import dataclass, field
 
 from ..design.model import CELL, DRIVER, EDGE
 from ..geom import cells as C
-from ..layout.record import Entity, key_owner, net_owner, owner_kind
+from ..geom import Transform
+from ..layout.record import Entity, InstRec, key_owner, net_owner, owner_kind
 from ..report import Finding
 from .result import (FAILED, GROWN, HELD, KEPT, ROUTED, UNFINISHED, RouteRec)
 from . import standing as st
@@ -59,6 +61,8 @@ _BELT, _PIPE = "transport-belt", "pipe"
 _PRICE = {"transport-belt": 1.0, "underground-belt": 6.0, "splitter": 3.0, "pipe": 1.0,
           "pipe-to-ground": 6.0}
 _HAND = 2.0
+#: the name of the temporary node a unit is searched in (G26)
+_VIEW = "~view"
 #: how far past everything the search may wander
 _MARGIN = 8
 
@@ -150,6 +154,8 @@ class Carried:
     chosen: dict = field(default_factory=dict)      # {net: ((port, Edge), ...)}
     stand_ins: frozenset = frozenset()  # keys of stand-in entities
     originals: dict = field(default_factory=dict)   # {net: [project Entity]} player's pieces
+    stale: dict = field(default_factory=dict)       # {net: why}: the judge says it falls short
+    no_ground: frozenset = frozenset()  # nets whose effort does not allow going underground (P2)
     joined: set = field(default_factory=set)        # nets the player's own pieces already join
 
 
@@ -276,7 +282,7 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
         ents[k] = _fkp_entity(fkp, e, node)
 
     # the standing pieces of nets that are searched again leave the layout and go as patch/seeds
-    patch, seeds, originals = {}, {}, {}
+    patch, seeds, originals, out_stale = {}, {}, {}, {}
     names = {g.name for g in gs}
     for g in gs:
         word = plan.word(g.name) if plan is not None else st.FRESH
@@ -285,6 +291,10 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
         player = [e for e in route if e.owned_by == "player"]
         if word in (st.GROW,) and mine:
             patch[g.name] = [ents[e.key] for e in mine if e.key in ents]
+            # the judge says the route falls short of its asks (S2): the router grows it over
+            # what stands even where it finds the route whole by its own reading
+            out_stale[g.name] = ("the judge says the standing route falls short of what the "
+                                 "net asks now (S2)")
         elif word in (st.FRESH, st.GROW, st.SEEDED, st.DISCARD):
             pass
         if word in (st.SEEDED, st.GROW, st.HELD) and player:
@@ -310,7 +320,7 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
                   blocked=frozenset(), net_settings={}, limit=int(options.work or 60000),
                   ug="yellow", costs={}, hands_allow=None, seeds=seeds, patch=patch,
                   keep=tuple(keep), node=node, source=layout, groups={}, fresh=tuple(fresh),
-                  originals=originals)
+                  originals=originals, stale=out_stale)
 
     # ends -> machines -------------------------------------------------------------------------
     stand = {}
@@ -427,7 +437,11 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
     out.hands_allow = _hands_allow(options, scopes)
     tiers = [t for n, s in scopes for t in options.effort.of(n, s).tier]
     out.ug = next((t for t in ("turbo", "blue", "red") if t in tiers), "yellow")
-    if not all(options.effort.of(n, s).ground for n, s in scopes) and scopes:
+    # going underground is off (P2) for a net whose effort does not ask for it. The search is
+    # priced off tunnels, and `from_carried` takes a route that still tunnels as not found: the
+    # carried search has no way to refuse a tunnel outright
+    out.no_ground = frozenset(n for n, s in scopes if not options.effort.of(n, s).ground)
+    if out.no_ground:
         out.costs = {"ug": 1000.0}
     # an inserter moving a net along (a carry hand) passes what one inserter passes (N2)
     hand = max(cat.inserter_throughput(n) for n in ("fast-inserter", "inserter")
@@ -769,6 +783,16 @@ def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False)
         for net, rows in landed.items():
             for e in rows:
                 new_rows[e.key] = e
+    # a net that may not go underground (P2) and whose route does: no route is found for it
+    failed_here = {}
+    for n in sorted(car.no_ground & set(car.groups)):
+        tunnels = [k for k in new_rows if n in _owner_nets(key_owner(k))
+                   and ("underground" in new_rows[k].name or "pipe-to-ground" in new_rows[k].name)]
+        if tunnels:
+            failed_here[n] = ("the route needs to go underground, which is off for this net "
+                              "(effort.ground)")
+            for k in [k for k in new_rows if n in _owner_nets(key_owner(k))]:
+                del new_rows[k]
     # the player's own pieces keep their keys and attributes
     player = {}
     for net, es in car.originals.items():
@@ -806,6 +830,7 @@ def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False)
 
     failed = dict(getattr(res, "failed", {}) or {}) if res is not None else {}
     failed.update(car.failed)
+    failed.update(failed_here)
     routed = set(getattr(res, "routed", ()) or ()) | set(getattr(res, "passthrough", ()) or ())
     kept = set(getattr(res, "kept", ()) or ())
     patched = set(getattr(res, "patched", {}) or {})
@@ -874,6 +899,7 @@ def _call(car: Carried, options, stop, progress):
         res = calls.route(
             car.flat, car.layout, car.cat, bounds=car.bounds, limit=car.limit,
             blocked=car.blocked, patch=car.patch or None, seeds=car.seeds or None,
+            stale=car.stale or None,
             keep=car.keep, ug=car.ug, costs=car.costs or None, net_settings=car.net_settings,
             asks=car.asks, hands_allow=car.hands_allow, on_net=on_net, stop=stop,
             progress=progress)
@@ -882,43 +908,206 @@ def _call(car: Carried, options, stop, progress):
     return res, landed, False
 
 
-def route_unit(design, layout, table, unit: str, nets, records, options, stop=None,
-               progress=None, catalog=None, plan=None, units=()):
-    """Search routes for ``nets`` (group names) of one unit. Returns (layout, routes, unit
-    record, findings, finished)."""
-    # TEST: G22 every number handed to the router is read by naming the layout's system
-    # TEST: G26 the crossing gives rotated routes of equal cost for a design at turns 0-3
+@dataclass
+class Prepared:
+    """One unit's call made ready (U2): the carried router's inputs in the frame the search runs
+    in, and ``key``, the content key of everything the search reads. A call with the same key
+    gives the same routes."""
+    key: str
+    car: Carried
+    layout: object                  # the layout in the search's frame
+    plan: object
+    options: object                 # the options in that frame
+    frame: object                   # the temporary node the search runs in, or None for the layout's own
+    back: object                    # the transform from that frame to the layout's node
+
+
+def _frame_signature(layout, t, node):
+    """The entities of ``layout`` as a node placed by ``t`` sees them, as one sorted tuple,
+    shifted to its own corner: two layouts that are one turned copy of the other give the same
+    tuple in the frames that undo the turn."""
+    rows = []
+    for k, e in layout.entities.items():
+        p = e.piece._apply(t, node)
+        rows.append((p._x, p._y, k, e.name, -1 if p._d is None else p._d))
+    if not rows:
+        return ()
+    x0, y0 = min(r[0] for r in rows), min(r[1] for r in rows)
+    return tuple(sorted((x - x0, y - y0, k, n, d) for x, y, k, n, d in rows))
+
+
+def _view(node, turn):
+    """A node placed in ``node`` at its origin, turned ``turn`` quarter turns. It is left out of
+    the parent's children, so the tree is as it was; its values still convert with the tree's."""
+    from ..geom import Node
+    sub = Node(_VIEW, node, Transform(0, 0, turn))
+    del node.children[_VIEW]
+    return sub
+
+
+def _frame_of(layout):
+    """The frame a unit is searched in (G26): of the four quarter-turned views of the layout the
+    one whose entities sort first. The carried search breaks ties and orders its work by cell,
+    so a design placed at another turn is a different problem to it; seen in this frame every
+    turn of a design is the same one. -> (the turn, 0 to 3)."""
+    if layout.node is None or not layout.entities:
+        return 0
+    node, best, pick = layout.node, None, 0
+    for m in range(4):
+        sub = _view(node, m)
+        sig = _frame_signature(layout, node.to_node(sub), sub)
+        if best is None or sig < best:
+            best, pick = sig, m
+    return pick
+
+
+def _rebased(layout, sub, t):
+    """``layout`` read in the node ``sub`` (``t`` takes the layout's node to it)."""
+    ents = {k: Entity(k, e.name, e.piece._apply(t, sub), e.attrs)
+            for k, e in layout.entities.items()}
+    insts = {p: InstRec(p, r.kind, *t.cell(r.x, r.y), (r.rot + t.rot) % 4, r.area)
+             for p, r in layout.insts.items()}
+    return layout._replace(node=sub, entities=ents, insts=insts)
+
+
+def _carried_key(car, plan, unit, nets, records):
+    """The content key of what a search reads (U2): the nets' ends with their figures and the
+    ask rows, the settings that apply, the standing pieces the search grows or starts from, the
+    ground it must keep off (every other entity, the cells to stay off, the other units' records)
+    and what each net is to do."""
     from ..build import content
-    from .result import UnitRec
+
+    def pieces(rows):
+        out = []
+        for e in rows:
+            k, name, x, y, d, attrs = e.row(car.node)
+            out.append((k, name, x, y, d, tuple(sorted((str(a), str(b)) for a, b in attrs.items()))))
+        return tuple(sorted(out))
+    return content.key(
+        "route_unit", unit,
+        tuple((n, getattr(plan, "word", lambda _: "")(n)) for n in sorted(nets)),
+        tuple((n, car.groups[n]) for n in sorted(car.groups)),
+        tuple(sorted(car.failed.items())), tuple(sorted(car.chosen.items())),
+        car.asks.rows, tuple(sorted((n, a) for n, a in car.asks.nets.items())),
+        tuple(sorted((n, s) for n, s in car.net_settings.items())),
+        car.hands_allow, car.ug, tuple(sorted(car.costs.items())), car.limit, car.bounds,
+        tuple(sorted(car.blocked)), tuple(sorted(car.no_ground)), tuple(sorted(car.stale.items())),
+        tuple(sorted((n, pieces(v)) for n, v in car.patch.items())),
+        tuple(sorted((n, pieces(v)) for n, v in car.seeds.items())),
+        tuple(sorted(car.stand_ins)), tuple(car.keep), car.fresh,
+        pieces(car.layout.entities.values()),
+        tuple(sorted((p, r.x, r.y, r.rot) for p, r in car.layout.insts.items())),
+        tuple(records))
+
+
+def prepare(design, layout, table, unit: str, nets, records, options, catalog=None, plan=None,
+            units=()) -> Prepared:
+    """The call for ``nets`` (group names) of one unit, made ready and keyed (U2). The search runs
+    in the frame ``_frame_of`` names; ``Prepared.key`` covers everything it reads."""
     if catalog is None:
         from ..facts.catalog import Catalog
         catalog = Catalog.load()
+    turn = _frame_of(layout)
+    node, sub, back = layout.node, None, None
+    if turn:
+        sub = _view(node, turn)
+        t = node.to_node(sub)
+        back = sub.to_node(node)
+        layout = _rebased(layout, sub, t)
+        if plan is not None:
+            plan = st.Plan(_rebased(plan.layout, sub, t), plan.nets)
+        options = dataclasses.replace(
+            options, keep_off=frozenset(t.cell(*c) for c in options.keep_off))
     gs = [g for g in st.groups(design, layout, table, units) if g.name in set(nets)]
     car = to_carried(design, layout, table, options, catalog, gs, plan, units)
+    key = _carried_key(car, plan, unit, nets, records)
+    return Prepared(key, car, layout, plan, options, sub, back)
+
+
+def route_unit(design, layout, table, unit: str, nets, records, options, stop=None,
+               progress=None, catalog=None, plan=None, units=(), prepared=None):
+    """Search routes for ``nets`` (group names) of one unit. Returns (layout, routes, unit
+    record, findings, finished). ``prepared`` is what ``prepare`` gave for these arguments."""
+    # TEST: G22 every number handed to the router is read by naming the layout's system
+    # TEST: G26 the crossing gives rotated routes of equal cost for a design at turns 0-3
+    # TEST: U2 a change to the ask rows, the options or the ground alone gives another key
+    if catalog is None:
+        from ..facts.catalog import Catalog
+        catalog = Catalog.load()
+    prep = prepared or prepare(design, layout, table, unit, nets, records, options, catalog, plan,
+                               units)
+    node = layout.node
+    out = _search(design, prep.layout, table, unit, nets, prep.options, stop, progress, catalog,
+                  prep.plan, units, prep.car, prep.key)
+    if prep.frame is None:
+        return out
+    # back to the layout's own frame: pieces, chosen edges
+    new, recs, rec, found, finished = out
+    t = prep.back
+    ents = {k: Entity(k, e.name, e.piece._apply(t, node), e.attrs)
+            for k, e in new.entities.items()}
+    new = new._replace(node=node, entities=ents, insts=layout.insts)
+    recs = tuple(dataclasses.replace(r, edges=tuple((p, e.in_(node)) for p, e in r.edges))
+                 for r in recs)
+    return new, recs, rec, found, finished
+
+
+def _search(design, layout, table, unit, nets, options, stop, progress, catalog, plan, units,
+            car, key):
+    """The search itself, in the frame ``layout`` is in."""
+    from .result import UnitRec
+    gs = [g for g in st.groups(design, layout, table, units) if g.name in set(nets)]
     res, landed, stopped = _call(car, options, stop, progress)
     new, recs, found = from_carried(car, res, landed, unit, plan, stopped)
-    # a net grown around what stood that failed is laid again from nothing (S2)
-    again = [r.net for r in recs if plan is not None and plan.word(r.net) == st.GROW
-             and ((r.state == FAILED and r.net in car.patch) or r.state == KEPT)]
-    if again and not stopped:
-        plan2 = st.Plan(layout=new, nets=tuple((n, st.FRESH if n in again else w, why)
+    def lay_again(new, names, recs, found, stopped):
+        """``names`` laid again from nothing on ``new``: the layout, the rows and findings with
+        theirs put in place of the first search's, and whether the search was stopped."""
+        plan2 = st.Plan(layout=new, nets=tuple((n, st.FRESH if n in names else w, why)
                                                for n, w, why in plan.nets))
-        gs2 = [g for g in gs if g.name in again]
-        base = new.with_entities(remove=[e.key for n in again for e in layout.route_of(n)
+        gs2 = [g for g in gs if g.name in names]
+        base = new.with_entities(remove=[e.key for n in names for e in new.route_of(n)
                                          if e.owned_by != "player"])
         car2 = to_carried(design, base, table, options, catalog, gs2, plan2, units)
         res2, landed2, stopped = _call(car2, options, stop, progress)
         lay2, recs2, found2 = from_carried(car2, res2, landed2, unit, plan2, stopped)
-        recs = tuple(r for r in recs if r.net not in again) + tuple(
-            _laid_again(r) for r in recs2)
-        found = tuple(f for f in found if f.where not in again) + found2
-        new = lay2
+        recs = tuple(r for r in recs if r.net not in names) + tuple(_laid_again(r) for r in recs2)
+        found = tuple(f for f in found if f.where not in names) + found2
+        return lay2, recs, found, stopped
+
+    # S2: a standing route that connects and meets its asks is kept; one that must reach more or
+    # carry more is grown from what stands (the router is told it is stale, so it grows a route
+    # it finds whole by its own reading). Only a route that cannot be grown is laid again, and
+    # the row says so: a growth the router could not make, or one that leaves the judge's asks
+    # unmet and that laying the net again meets.
+    if plan is not None and not stopped:
+        failed_grow = [r.net for r in recs if plan.word(r.net) == st.GROW
+                       and r.state == FAILED and r.net in car.patch]
+        if failed_grow:
+            new, recs, found, stopped = lay_again(new, failed_grow, recs, found, stopped)
+        grown = [r.net for r in recs if plan.word(r.net) == st.GROW and r.net in car.patch
+                 and r.state in (GROWN, KEPT) and not stopped]
+        for n in grown:
+            if _met(design, new, table, n, catalog, gs, options) is not False:
+                continue
+            lay2, recs2, found2, stop2 = lay_again(new, [n], recs, found, stopped)
+            if not stop2 and _met(design, lay2, table, n, catalog, gs, options) is True:
+                new, recs, found = lay2, recs2, found2
     recs = tuple(sorted(recs, key=lambda r: r.net))
     hull = _hull(design, new, catalog, unit, [r.net for r in recs])
-    rec = UnitRec(unit, content.key(unit, tuple((n, getattr(plan, "word", lambda _: "")(n))
-                                                for n in sorted(nets))),
-                  hull=hull, nets=tuple(sorted(nets)))
+    rec = UnitRec(unit, key, hull=hull, nets=tuple(sorted(nets)))
     return new, recs, rec, found, not stopped
+
+
+def _met(design, layout, table, net, catalog, groups, options):
+    """Does the judge say the route of ``net`` in ``layout`` connects, leaks nothing and meets the
+    net's asks, once its pieces are the tier it needs (P2)? None when the judge has nothing on
+    it."""
+    from ..judge import calls as judgecalls
+    layout = retier(layout, groups, options, catalog, {net})
+    try:
+        return st._satisfied(judgecalls.judge_net(design, layout, table, net, catalog=catalog), net)
+    except NotImplementedError:
+        return None
 
 
 def _laid_again(r):

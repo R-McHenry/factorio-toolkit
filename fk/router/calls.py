@@ -102,16 +102,22 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
         elif w == st.HELD:
             recs.append(RouteRec(n, HELD, unit, keys=_keys(plan.layout, n), reason=why))
     layout_out, rows, urec, finished = plan.layout, (), None, True
-    key = content.key("route_unit", unit, plan, tuple(searched),
-                      tuple(sorted((n, mine[n]) for n in searched)),
-                      options, tuple(records))
+    prep = None
+    if searched:
+        # the key covers what the search reads: the asks, the options, the standing pieces and
+        # the ground (U2)
+        prep = crossing.prepare(design, plan.layout, table, unit, searched, records, options,
+                                catalog, plan, units)
+        key = prep.key
+    else:
+        key = content.key("route_unit", unit, plan, tuple(records))
     got = store.get("route", key) if store is not None and searched else None
     if got is not None:
         layout_out, rows, urec = _unpack(got, plan.layout, catalog)
     elif searched:
         layout_out, rows, urec, found, finished = crossing.route_unit(
             design, plan.layout, table, unit, searched, records, options, stop=stop,
-            progress=progress, catalog=catalog, plan=plan, units=units)
+            progress=progress, catalog=catalog, plan=plan, units=units, prepared=prep)
         findings += list(found)
         if store is not None and finished:
             store.put("route", key, _pack(layout_out, plan.layout, rows, urec))
