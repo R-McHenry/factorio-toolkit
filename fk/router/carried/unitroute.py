@@ -276,7 +276,7 @@ def hands_of(cat, sources, taps, laid_by, items=None):
             if "filter" in e.attrs and (not items or not set(items) <= set(
                     str(e.attrs["filter"]).split("|"))):
                 continue
-            pd = armsmod.tiles(e.name, e.dir, e.attrs, (math.floor(e.x), math.floor(e.y)))
+            pd = armsmod.tiles(e.name, e.dir, e.attrs, fkpmod.centre_tile(cat, e))
             if pd is None:
                 continue
             for sk, sr in sources.items():
@@ -419,16 +419,17 @@ class HostView:
 
     def __init__(self, world, ents, box, nets):
         self.world, self.nets = world, frozenset(nets)
-        self.near = self.inside(ents, box)
+        self.near = self.inside(ents, box, world.cat)
         self.ok = len(self.near) <= HOST_MAX and any(
             e.name in _BELTS for e in self.near)
         self._trace, self._hosts = None, {}
 
     @staticmethod
-    def inside(ents, box):
+    def inside(ents, box, cat):
         """The entities of ``ents`` a view of the frame ``box`` holds (one tile round it)."""
         x0, y0, x1, y1 = box
-        return [e for e in ents if x0 - 1 <= e.x < x1 + 1 and y0 - 1 <= e.y < y1 + 1]
+        return [e for e in ents for x, y in (fkpmod.centre_tile(cat, e),)
+                if x0 - 1 <= x < x1 + 1 and y0 - 1 <= y < y1 + 1]
 
     def _traced(self, more=()):
         from . import connect as connectmod

@@ -112,8 +112,8 @@ def _nbrs(t):
 
 # -- endpoints ------------------------------------------------------------------------------------
 def _boxes(cat, e):
-    return cat.fluid_boxes_at(e.name, e.x, e.y, e.dir, e.attrs.get("recipe"),
-                              resource=e.attrs.get("resource"))
+    return cat.fluid_boxes(e.name, fkpmod.cell_of(cat, e), e.dir, e.attrs.get("recipe"),
+                           resource=e.attrs.get("resource"))
 
 
 def port_edges(flat, lay, cat):
@@ -147,7 +147,7 @@ def _port_end(flat, pe, key, item, side):
     return b._replace(conns=(conn,))
 
 
-def _lit_port_box(flat, lay, key, item, side):
+def _lit_port_box(flat, lay, cat, key, item, side):
     """3.0, a Literal's pipe port: a box with one connection, from the carrier across the frame
     edge its port names; None when ``key`` is no Literal pipe port."""
     m = flat.machines.get(key)
@@ -156,7 +156,7 @@ def _lit_port_box(flat, lay, key, item, side):
     from .route import port_side
     h = port_side(flat, lay, key)
     e = lay.entities[key]
-    tile = (math.floor(float(e.x)), math.floor(float(e.y)))
+    tile = fkpmod.centre_tile(cat, e)
     d = _DIRS[h]
     target = (tile[0] + _STEP[d][0], tile[1] + _STEP[d][1])
     flow = "output" if side == "out" else "input"
@@ -228,7 +228,7 @@ def _ends(flat, lay, cat, net):
             e = lay.entities.get(key)
             if e is None:
                 raise _Skip(f"{key} is not placed")
-            b = _lit_port_box(flat, lay, key, item, side)
+            b = _lit_port_box(flat, lay, cat, key, item, side)
             if b is not None:
                 out.append((key, item, side, b))
                 continue
@@ -271,7 +271,7 @@ def reserved(flat, lay, cat, net):
         out |= {c.target for c in b.conns if c.type == "normal"}
         e = lay.entities.get(key)
         if e is not None:
-            out |= cat.water_tiles(e.name, e.x, e.y, e.dir)
+            out |= cat.water_cells(e.name, fkpmod.cell_of(cat, e), e.dir)
     return sorted(out)
 
 
@@ -381,7 +381,7 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
                         w.reserve[t] = net
                     continue
                 e = lay.entities.get(key)
-                pb = _lit_port_box(flat, lay, key, item, side) if e is not None else None
+                pb = _lit_port_box(flat, lay, cat, key, item, side) if e is not None else None
                 if pb is not None:
                     # 3.0, a Literal's pipe port: its carrier is the net's, and only the tile
                     # across its edge is where the net's pipe joins it
@@ -408,7 +408,7 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
             if e.name == PTG or cat.kind(e.name) == "pipe-to-ground":
                 w.ends[_axis(e.dir or 0)] |= tiles
             continue
-        w.occ |= cat.water_tiles(e.name, e.x, e.y, e.dir)
+        w.occ |= cat.water_cells(e.name, fkpmod.cell_of(cat, e), e.dir)
         for b in _boxes(cat, e):
             for c in b.conns:
                 if c.type != "normal":
@@ -434,8 +434,7 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
     for a, b in sorted(g.fluid_pairs.items()):
         if a < b:
             ea, eb = lay.entities[a], lay.entities[b]
-            ta = (math.floor(float(ea.x)), math.floor(float(ea.y)))
-            tb = (math.floor(float(eb.x)), math.floor(float(eb.y)))
+            ta, tb = fkpmod.centre_tile(cat, ea), fkpmod.centre_tile(cat, eb)
             w.spans[_axis(ea.dir or 0)] |= set(_between(ta, tb))
     # 4.0.33: the standing carriers that are no entity of the layout: no pipe on a tile where it
     # would join one, and their pipe-to-ground pairs keep their pairing (an end pairs with the
@@ -742,13 +741,14 @@ def _entities(net, placed, pipe=(PIPE, PTG)):
     return out
 
 
-def _edges_near(edges, ents, margin=2):
+def _edges_near(cat, edges, ents, margin=2):
     """The port edges of ``edges`` within ``margin`` tiles of the box ``ents`` span: a port with
     no carrier of the ground on either side is no node of the judge's graph anyway."""
     if not edges or not ents:
         return edges
-    xs = [math.floor(float(e.x)) for e in ents]
-    ys = [math.floor(float(e.y)) for e in ents]
+    tiles = [fkpmod.centre_tile(cat, e) for e in ents]
+    xs = [t[0] for t in tiles]
+    ys = [t[1] for t in tiles]
     x0, y0, x1, y1 = min(xs) - margin, min(ys) - margin, max(xs) + margin, max(ys) + margin
 
     def inside(t):
@@ -764,7 +764,7 @@ def _judge(cat, base, extra, flat, net, new, edges=None):
     # 3.1.5: only the ports near the ground judged: every fluid port of the layout went into each
     # judge's graph (fen: 592 ports, about 0.4 s a net, most of a rebuild's route step)
     rep = connectmod.connect(ents, cat, {net: (list(fn.drivers), list(fn.consumers))},
-                             _edges_near(edges, ents) or None)
+                             _edges_near(cat, edges, ents) or None)
     mine = {e.key for e in new}
     leaks = [lk for lk in rep.leaks if lk.src in mine or lk.dst in mine]
     r = rep.nets[net]

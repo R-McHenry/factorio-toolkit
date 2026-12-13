@@ -498,7 +498,7 @@ def _drop_tile(cat, e):
     recycler), or None (none, a pumpjack, or an undirected one)."""
     if not cat.has_entity(e.name) or _heading(e) is None:
         return None
-    return cat.drop_tile(e.name, e.x, e.y, _heading(e) * 4)
+    return cat.drop_cell(e.name, fkpmod.cell_of(cat, e), _heading(e) * 4)
 
 
 class _Drop(tuple):
@@ -555,7 +555,7 @@ def _literal_ends(flat, lay, cat, out, fluids):
                 continue
             m = flat.machines.get(key)
             if m is not None and m.extra.get("belt_end"):
-                _belt_end(flat, lay, out, fluids, path, name, key)
+                _belt_end(flat, lay, cat, out, fluids, path, name, key)
                 continue
             if m is not None and m.extra.get("pipe_end"):
                 continue                         # a fluid port: the fluid plug-in's end
@@ -617,12 +617,12 @@ def _shared_port_lane(flat, key):
     return lanesmod.shared_port_lane(flat, key)
 
 
-def _belt_end(flat, lay, out, fluids, path, name, key):
+def _belt_end(flat, lay, cat, out, fluids, path, name, key):
     """2.1.19: a Literal's named belt on a net, as a port's edge is: a net into it ends on the tile
     behind it flowing its way, a net out of it starts on the tile in front."""
     e = lay.entities[key]
     h = _heading(e)
-    tile = (math.floor(float(e.x)), math.floor(float(e.y)))
+    tile = fkpmod.centre_tile(cat, e)
     edge = port_side(flat, lay, key)
     ug = flat.machines[key].extra.get("ug") if key in flat.machines else None
     for side, hold in (("out", flat._out_hold), ("in", flat._in_hold)):
@@ -729,7 +729,7 @@ def _ug_spans(cat, ents):
         h = _heading(e)
         if h is None:
             continue
-        t = (math.floor(e.x), math.floor(e.y))
+        t = fkpmod.centre_tile(cat, e)
         ugs[t] = (e, h)
         spans[h % 2].add(t)
 
@@ -902,13 +902,13 @@ def _feed_order(js, keys):
     return out + wait
 
 
-def _clipped(ents, frames, box):
+def _clipped(cat, ents, frames, box):
     """``ents`` and ``frames`` near ``box`` only: a search is blocked outside its box anyway.
     Every net built its ground from every entity and frame tile of the whole layout, so a
     megabase loop of 1300 nets routed 28+ minutes where each bay alone took 20-40 s."""
     x0, y0, x1, y1 = box
     a0, b0, a1, b1 = x0 - _CLIP, y0 - _CLIP, x1 + _CLIP, y1 + _CLIP
-    near = [e for e in ents if a0 <= e.x < a1 and b0 <= e.y < b1]
+    near = [e for e in ents for x, y in (fkpmod.centre_tile(cat, e),) if a0 <= x < a1 and b0 <= y < b1]
     if len(near) == len(ents):
         near = ents
     if (a1 - a0) * (b1 - b0) < len(frames):
@@ -952,7 +952,7 @@ def _promotable(cat, ents, js, net, frames, terrain):
     for e in ents:
         if cat.has_entity(e.name) and cat.kind(e.name) == "underground-belt" \
                 and _heading(e) is not None:
-            ugs.setdefault(_heading(e) % 2, set()).add((math.floor(e.x), math.floor(e.y)))
+            ugs.setdefault(_heading(e) % 2, set()).add(fkpmod.centre_tile(cat, e))
     ends = set()
     for other, job in js.items():
         ends |= set(job.ends())
@@ -991,7 +991,7 @@ def _promote(cat, ents, got, promote):
     keys = {e.key for e in ents}
     for t in used:
         _axis, (a, m, b), ug = promote[t]
-        tiles = {(math.floor(x.x), math.floor(x.y)) for x in (a, m, b)}
+        tiles = {fkpmod.centre_tile(cat, x) for x in (a, m, b)}
         if tiles & taken:
             return None
         taken |= tiles
@@ -1020,7 +1020,7 @@ def _route_promoted(cat, job, ents, frames, js, box, limit, terrain, avoid, allo
     spans = _ug_spans(cat, ents)
     spans = {0: set(spans[0]), 1: set(spans[1])}
     for t, (axis, run, _ug) in promote.items():
-        spans[axis] |= {(math.floor(x.x), math.floor(x.y)) for x in run}
+        spans[axis] |= {fkpmod.centre_tile(cat, x) for x in run}
     free = set(promote)
     shown = [fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, e.attrs) for e in ents
              if not (fkpmod.tiles_of(cat, e) & free and _is_belt(cat, e))]
@@ -2053,7 +2053,8 @@ def _ground_key(cat, job, ents, box, terrain, avoid, extra, whole=False, *, ctx)
         return x0 <= t[0] < x1 and y0 <= t[1] < y1
     items = []
     for e in ents:
-        if x0 - 6 <= e.x < x1 + 6 and y0 - 6 <= e.y < y1 + 6 \
+        x, y = fkpmod.centre_tile(cat, e)
+        if x0 - 6 <= x < x1 + 6 and y0 - 6 <= y < y1 + 6 \
                 and any(inside(t) for t in fkpmod.tiles_of(cat, e)):
             items.append((e.name, e.x, e.y, e.dir, str(e.attrs.get("net", "")), e.owner))
     prices = price_part(ctx=ctx)                # route --cost: () at the default prices
@@ -2177,10 +2178,12 @@ def _seed_blocker(cat, job, seed, route):
         h = _heading(e)
         for t in fkpmod.tiles_of(cat, e):
             if e.name == "underground-belt" and e.attrs.get("ug") == "in":
-                ahead = sorted((abs(o.x - e.x) + abs(o.y - e.y), o) for o in outs
+                ex, ey = fkpmod.centre_key(cat, e)
+                ahead = sorted((abs(ox - ex) + abs(oy - ey), o) for o in outs
+                               for ox, oy in (fkpmod.centre_key(cat, o),)
                                if _heading(o) == h
-                               and (o.x - e.x) * _DX[h] + (o.y - e.y) * _DY[h] > 0
-                               and (o.x - e.x) * _DY[h] == (o.y - e.y) * _DX[h])
+                               and (ox - ex) * _DX[h] + (oy - ey) * _DY[h] > 0
+                               and (ox - ex) * _DY[h] == (oy - ey) * _DX[h])
                 if not ahead:
                     continue
                 n = next(iter(fkpmod.tiles_of(cat, ahead[0][1])))
@@ -2233,7 +2236,7 @@ def _seed_blocker(cat, job, seed, route):
 
 def _cell_text(cat, e):
     """``e``'s origin cell as text, ``X,Y``: what a failure line prints for a piece."""
-    x, y = cat.origin_of(e.name, e.x, e.y, e.dir)
+    x, y = fkpmod.cell_of(cat, e)
     return f"{x},{y}"
 
 
@@ -2289,11 +2292,12 @@ def _seed_pair(cat, job, ents, frames, js, box, limit, terrain, avoid, pinned, *
         return None, how
     # the seed's pieces keep their keys, as a growth keeps what stands (``place``); the net
     # each carries is the record's (a piece of one net's belt the trunk runs on is the pair's)
-    at = {(cat.kind(e.name), float(e.x), float(e.y)): e for e in pinned}
+    at = {(cat.kind(e.name), *map(float, fkpmod.centre_key(cat, e))): e for e in pinned}
     used = {e.key for e in pinned}
     out, n = [], 0
     for e in got:
-        where = (cat.kind(e.name), float(e.x), float(e.y)) if cat.has_entity(e.name) else None
+        where = (cat.kind(e.name), *map(float, fkpmod.centre_key(cat, e))) if cat.has_entity(e.name) \
+            else None
         p = at.get(where) if where is not None else None
         if p is not None and p.dir == e.dir and p.attrs.get("ug") == e.attrs.get("ug"):
             del at[where]
@@ -2486,9 +2490,9 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
     from . import lanejob
     net = job.net
     job.ride = None
-    ents, frames = _clipped(ents, frames, box)
+    ents, frames = _clipped(cat, ents, frames, box)
     if terrain:
-        terrain = _clipped((), terrain, box)[1]
+        terrain = _clipped(cat, (), terrain, box)[1]
     blocked = (_ground(cat, ents, frames, js, net, terrain, box)
                | (set(avoid) - set(job.ends()))) - set(promoted)
     spans = _ug_spans(cat, ents) if spans is None else spans
@@ -2903,11 +2907,11 @@ def _serving_only(flat, cat, job, ents, laid):
     # entities each call took 1.8 s, and a tight column's group retry, which trims every pair it
     # re-lays, ran out of its 3 s budget where the core alone took 0.8
     if laid:
-        xs = [e.x for e in laid]
-        ys = [e.y for e in laid]
+        xs = [fkpmod.centre_key(cat, e)[0] for e in laid]
+        ys = [fkpmod.centre_key(cat, e)[1] for e in laid]
         box = (int(min(xs)) - _CLIP, int(min(ys)) - _CLIP, int(max(xs)) + _CLIP + 1,
                int(max(ys)) + _CLIP + 1)
-        ents = _clipped(list(ents), (), box)[0]
+        ents = _clipped(cat, list(ents), (), box)[0]
     g = connectmod.graph(list(ents) + list(laid), cat, _ports(flat))
     table = connectmod.endpoints(flat)
     keys = {e.key for e in laid}
@@ -2942,8 +2946,8 @@ class _Cells:
     """54-presearch: entities (and port keys) by ``S``-tile cell, for ``_Near``."""
     S = 8
 
-    def __init__(self):
-        self.ents, self.ports = {}, {}
+    def __init__(self, cat):
+        self.cat, self.ents, self.ports = cat, {}, {}
 
     @classmethod
     def of(cls, x, y):
@@ -2951,7 +2955,7 @@ class _Cells:
 
     def add(self, ents):
         for e in ents:
-            self.ents.setdefault(self.of(e.x, e.y), []).append(e)
+            self.ents.setdefault(self.of(*fkpmod.centre_tile(self.cat, e)), []).append(e)
 
 
     def __iter__(self):
@@ -2985,7 +2989,8 @@ class _Near:
     def window(self, route):
         """The cells around ``route`` (carriers) and the fixed points, or None when there is
         nothing to centre them on."""
-        got = self.fixed | self._around({_Cells.of(e.x, e.y) for e in route})
+        got = self.fixed | self._around({_Cells.of(*fkpmod.centre_tile(self.cat, e))
+                                         for e in route})
         return got or None
 
     def ports(self, cells):
@@ -3420,9 +3425,9 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         nb = _near_box(sjob, box)
         for b in ([nb, box] if nb is not None and nb != box else [box]):
             lifted = {id(e) for e in lift}
-            gents, gframes = _clipped([e for e in ground if id(e) not in lifted] + list(extra),
+            gents, gframes = _clipped(cat, [e for e in ground if id(e) not in lifted] + list(extra),
                                       frames, b)
-            gterrain = _clipped((), terrain, b)[1] if terrain else terrain
+            gterrain = _clipped(cat, (), terrain, b)[1] if terrain else terrain
             blocked = (_ground(cat, gents, gframes, js, net, gterrain, b)
                        | (set(avoid) - set(job.ends())))
             spans = _ug_spans(cat, gents)
@@ -3449,7 +3454,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         the new branch turns keeps its key and turns), the rest is new; a standing carrier the
         plan has not is the belt a splitter was cut into, or a tail. -> (kept, new, how many
         turned, the standing carriers the plan has not), or a str: why not."""
-        stood = {(cat.kind(e.name), float(e.x), float(e.y)): e for e in stands}
+        stood = {(cat.kind(e.name), *map(float, fkpmod.centre_key(cat, e))): e for e in stands}
         out, fresh, turned = [], [], 0
         for p in plan:
             ent = not isinstance(p, dict)
@@ -3919,7 +3924,7 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
     # of the whole layout. The ground is the layout with what stands, plus the routes still
     # waiting for their patch: every entity that is or was on it goes into one index by place,
     # and ``live`` says which are on it now.
-    idx = _Cells()
+    idx = _Cells(cat)
     idx.add(list(new.entities.values()) + [e for n in sorted(faulty) for e in patch[n]])
     waiting = {id(e) for n in faulty for e in patch[n]}
     carriers_of = {}                 # member net -> every carrier of it the ground had
@@ -3927,7 +3932,7 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
     def index(ents):
         for e in ents:
             for m in fkpmod.net_names(e.attrs.get("net")) or ():
-                carriers_of.setdefault(m, []).append((e.x, e.y))
+                carriers_of.setdefault(m, []).append(fkpmod.centre_tile(cat, e))
     index(idx)
 
     def live(e):
@@ -3944,7 +3949,7 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
             for k, _i in [*table.get(m, ((), ()))[0], *table.get(m, ((), ()))[1]]:
                 e = new.entities.get(k)
                 if e is not None:
-                    pts.append((e.x, e.y))
+                    pts.append(fkpmod.centre_tile(cat, e))
                 pe = edges.get(k)
                 if pe is not None:
                     pts += [tuple(pe.src), tuple(pe.dst)]
@@ -4295,10 +4300,11 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
     # 3.1.4: the unit's own nets' carriers are not in its key: a unit whose routes stand keys
     # as a fresh twin of it does (the key is what the routes are laid to, not the routes)
     own = set(mine)
-    standing = sorted((e.name,) + tf.point(e.x, e.y) + (tf.d16(e.dir) if e.dir is not None
-                                                        else -1,)
+    standing = sorted((e.name,) + tf.point(*fkpmod.centre_key(cat, e))
+                      + (tf.d16(e.dir) if e.dir is not None else -1,)
                       for e in _near(ground, x0, y0, x1, y1)
-                      if x0 <= e.x < x1 and y0 <= e.y < y1
+                      for x, y in (fkpmod.centre_tile(cat, e),)
+                      if x0 <= x < x1 and y0 <= y < y1
                       and not ("rail" in e.name and not e.key.startswith(u + "/"))
                       and not _own_carrier(e, own))
     parts.append(("standing", standing))
@@ -4325,7 +4331,7 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
                       j.skip, j.fluid, j.straight, j.wide, j.pin,
                       len(j.parts),
                       # 3.1: a seed (fk seed) is an input of the net: it is in the key
-                      sorted((key_of(e.key), e.name) + tf.point(e.x, e.y) + (tf.d16(e.dir)
+                      sorted((key_of(e.key), e.name) + tf.point(*fkpmod.centre_key(cat, e)) + (tf.d16(e.dir)
                                                                               if e.dir is not None
                                                                               else -1,)
                              for e in (seeds or {}).get(n, ())))))
@@ -4429,7 +4435,7 @@ def _asks_part(u, *, ctx, cat=None):
     return (util, sinks) if util or sinks else ()
 
 
-def _twin_routes(lay, sealed, own_all, routes_of, src, dst):
+def _twin_routes(cat, lay, sealed, own_all, routes_of, src, dst):
     """Unit ``src``'s routes (``routes_of``) as unit ``dst``'s, moved to its frame (turned when
     the two stand turned apart, 2.1.32); None when ``src``'s are not all there."""
     routes = routes_of(src)
@@ -4437,8 +4443,8 @@ def _twin_routes(lay, sealed, own_all, routes_of, src, dst):
         return None
     if lay.insts[src].rot % 4 == lay.insts[dst].rot % 4:
         return _moved_routes(routes, own_all[src], src, sealed[src], dst, sealed[dst])
-    rel = _unit_rel(routes, src, sealed[src], lay.insts[src].rot)
-    return None if rel is None else _unit_abs(rel, dst, sealed[dst], lay.insts[dst].rot)
+    rel = _unit_rel(cat, routes, src, sealed[src], lay.insts[src].rot)
+    return None if rel is None else _unit_abs(cat, rel, dst, sealed[dst], lay.insts[dst].rot)
 
 
 def _own_carrier(e, own):
@@ -4489,14 +4495,14 @@ class _Buckets:
     each scanned the whole ground to key and fit their compiled routes."""
     S = 32
 
-    def __init__(self, ents=()):
-        self.b = {}
+    def __init__(self, cat, ents=()):
+        self.cat, self.b = cat, {}
         self.extend(ents)
 
     def extend(self, ents):
         for e in ents:
-            self.b.setdefault((math.floor(e.x) // self.S, math.floor(e.y) // self.S),
-                              []).append(e)
+            x, y = fkpmod.centre_tile(self.cat, e)
+            self.b.setdefault((x // self.S, y // self.S), []).append(e)
 
     def near(self, x0, y0, x1, y1):
         s = self.S
@@ -4520,7 +4526,8 @@ def _fits(cat, got, ground, frame, blocked, terrain):
     x0, y0, x1, y1, _tiles = frame
     occ = set()
     for e in _near(ground, x0 - 3, y0 - 3, x1 + 3, y1 + 3):
-        if x0 - 3 <= e.x < x1 + 3 and y0 - 3 <= e.y < y1 + 3:
+        x, y = fkpmod.centre_tile(cat, e)
+        if x0 - 3 <= x < x1 + 3 and y0 - 3 <= y < y1 + 3:
             occ |= fkpmod.tiles_of(cat, e)
     for ents in got.values():
         for e in ents:
@@ -4536,7 +4543,7 @@ def _prefixed(rel, u):
     return re.sub(r"(^|[|+])", lambda m: m.group(1) + u + "/", rel)
 
 
-def _unit_rel(routes, u, frame, rot=0):
+def _unit_rel(cat, routes, u, frame, rot=0):
     """Sealed unit ``u``'s routes ({net: carriers}) in its own terms: its nets' names relative to
     it, the carriers relative to its frame (unturned, ``_UnitTurn``): the compiled store's form.
     -> {rel net: [[tag, name, x, y, dir, attrs, own net]]}, or None when one is not its own."""
@@ -4550,13 +4557,13 @@ def _unit_rel(routes, u, frame, rot=0):
         own = [_renamed(e.attrs["net"], u, "") if "net" in e.attrs else "" for e in ents]
         if any(o is None for o in own):
             return None
-        nets[rel] = [[e.key[len(head):], e.name, *tf.point(e.x, e.y), tf.d16(e.dir),
+        nets[rel] = [[e.key[len(head):], e.name, *tf.point(*fkpmod.centre_key(cat, e)), tf.d16(e.dir),
                       {k: v for k, v in e.attrs.items() if k != "net"}, o]
                      for e, o in zip(ents, own)]
     return nets
 
 
-def _unit_abs(nets, u, frame, rot=0):
+def _unit_abs(cat, nets, u, frame, rot=0):
     """``_unit_rel``'s inverse: the routes of unit ``u`` in its frame, turned as it is."""
     tf = _UnitTurn(frame, rot)
     out = {}
@@ -4590,23 +4597,23 @@ def _store_differs(store, module, ckey, parts):
     return cur, parts_differ(parts or {}, theirs)
 
 
-def _store_save(store, ckey, module, u, frame, routes, rot=0, inputs=None):
+def _store_save(cat, store, ckey, module, u, frame, routes, rot=0, inputs=None):
     """Write sealed unit ``u``'s routes ({net: carriers}) to the compile store
     (``compiled.Store``), relative to its frame (unturned), under ``module`` and its key. -> 1
     when written, 0 when the key was there already or the store can't be written."""
-    nets = _unit_rel(routes, u, frame, rot)
+    nets = _unit_rel(cat, routes, u, frame, rot)
     if nets is None:
         return 0
     return store.save(module, ckey, u, nets, inputs)
 
 
-def _store_load(store, ckey, module, u, frame, rot=0):
+def _store_load(cat, store, ckey, module, u, frame, rot=0):
     """Sealed unit ``u``'s routes from the compile store under ``module`` and ``ckey``, moved to
     its frame: -> {net: carriers}, or None when the store has none it may take."""
     nets = store.load(module, ckey)
     if nets is None:
         return None
-    return _unit_abs(nets, u, frame, rot)
+    return _unit_abs(cat, nets, u, frame, rot)
 
 
 def _module_of(flat, lay, u):
@@ -5597,7 +5604,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             m = 2 * _CLIP + 2
             a0, b0 = min(b[0] for b in boxes) - m, min(b[1] for b in boxes) - m
             a1, b1 = max(b[2] for b in boxes) + m, max(b[3] for b in boxes) + m
-            hard = [e for e in hard if a0 <= e.x < a1 and b0 <= e.y < b1]
+            hard = [e for e in hard for x, y in (fkpmod.centre_tile(cat, e),)
+                    if a0 <= x < a1 and b0 <= y < b1]
         state0 = unitroute.UnitState(cat, hard)
         hard = state0.hard
 
@@ -5631,7 +5639,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                     # of it is read once a frame, not once a ground (negotiation[2])
                     bnet = net_frames(net)[1]
                     if bnet not in hard_near:
-                        hard_near[bnet] = unitroute.HostView.inside(hard, bnet)
+                        hard_near[bnet] = unitroute.HostView.inside(hard, bnet, cat)
                     on = hard_near[bnet] + [e for _n, laid in parts for e in laid]
                 # (the routes the key names kept with it: their ids stay theirs)
                 views[key] = (parts, unit_view(net, on))
@@ -5772,7 +5780,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     def unit_rank(u):
         return (-(u.count("/") + 1) if u else 1, u)
     units = sorted(set(unit_keys) | set(own_all), key=unit_rank)
-    gidx = _Buckets(ents)            # 2.1.33: the ground by place, for the per-unit reads
+    gidx = _Buckets(cat, ents)            # 2.1.33: the ground by place, for the per-unit reads
     order, passes = [], 1
     # 3.1: the one compile store (fkcore.compiled); a path names the game folder's
     if isinstance(store, str):
@@ -5809,7 +5817,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         """What stands in and just around unit ``u``'s frame now."""
         x0, y0, x1, y1, _t = sealed[u]
         return [e for e in gidx.near(x0 - 3, y0 - 3, x1 + 3, y1 + 3)
-                if x0 - 3 <= e.x < x1 + 3 and y0 - 3 <= e.y < y1 + 3]
+                for x, y in (fkpmod.centre_tile(cat, e),)
+                if x0 - 3 <= x < x1 + 3 and y0 - 3 <= y < y1 + 3]
 
     def fluid_pass():
         nonlocal fpass
@@ -5877,7 +5886,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             return unit_feed[v]
         from . import lanes as lanesmod
         x0, y0, x1, y1, _t = sealed[v]
-        near = [e for e in gidx.near(x0, y0, x1, y1) if x0 <= e.x < x1 and y0 <= e.y < y1]
+        near = [e for e in gidx.near(x0, y0, x1, y1)
+                for x, y in (fkpmod.centre_tile(cat, e),) if x0 <= x < x1 and y0 <= y < y1]
         lg = lanesmod.build(near, cat)
         g = lg.graph
         makes = {k: [i for i in m.makes if not cat.is_fluid(i)] for k, m in flat.machines.items()
@@ -5973,19 +5983,20 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 tf_u = _UnitTurn(sealed[u], lay.insts[u].rot)
                 ring = []
                 for e in gidx.near(fx0 - 11, fy0 - 11, fx1 + 11, fy1 + 11):
-                    if fx0 <= e.x < fx1 and fy0 <= e.y < fy1 or not e.owner.startswith("~") \
+                    ex, ey = fkpmod.centre_tile(cat, e)
+                    if fx0 <= ex < fx1 and fy0 <= ey < fy1 or not e.owner.startswith("~") \
                             or cat.kind(e.name) not in fluidmod._CARRIERS \
                             or unit_rank(_unit(e.owner[1:], sealed)) > unit_rank(u):
                         continue
-                    inx, iny = fx0 <= e.x < fx1, fy0 <= e.y < fy1
+                    inx, iny = fx0 <= ex < fx1, fy0 <= ey < fy1
                     if cat.kind(e.name) == "pipe-to-ground":
-                        near = (inx and fy0 - 11 <= e.y < fy1 + 11) \
-                            or (iny and fx0 - 11 <= e.x < fx1 + 11)
+                        near = (inx and fy0 - 11 <= ey < fy1 + 11) \
+                            or (iny and fx0 - 11 <= ex < fx1 + 11)
                     else:
-                        near = fx0 - 1 <= e.x < fx1 + 1 and fy0 - 1 <= e.y < fy1 + 1 \
+                        near = fx0 - 1 <= ex < fx1 + 1 and fy0 - 1 <= ey < fy1 + 1 \
                             and (inx or iny)
                     if near:
-                        ring.append((e.name,) + tf_u.point(e.x, e.y)
+                        ring.append((e.name,) + tf_u.point(*fkpmod.centre_key(cat, e))
                                     + (tf_u.d16(e.dir) if e.dir is not None else -1,))
                 if ring:
                     kparts = kparts + [("fluid ring", sorted(ring))]
@@ -6006,9 +6017,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             # can't build is refused as the store refuses it)
             twin_first = twin_u is not None and cinfo[twin_u]["from"] != "standing"
             if twin_first:
-                got, src = _twin_routes(lay, sealed, own_all, routes_of, twin_u, u), twin_u
+                got, src = _twin_routes(cat, lay, sealed, own_all, routes_of, twin_u, u), twin_u
             if got is None and store:
-                got = _store_load(store, ckey, cinfo[u]["module"], u, sealed[u],
+                got = _store_load(cat, store, ckey, cinfo[u]["module"], u, sealed[u],
                                   lay.insts[u].rot)
                 src = "the compiled store" if got is not None else None
                 cinfo[u]["refused"] = store.refused.get((cinfo[u]["module"], ckey), [])
@@ -6018,7 +6029,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                     cinfo[u]["differs"] = _store_differs(store, cinfo[u]["module"], ckey,
                                                          cinfo[u]["parts"])
             if got is None and twin_u is not None and not twin_first:
-                got, src = _twin_routes(lay, sealed, own_all, routes_of, twin_u, u), twin_u
+                got, src = _twin_routes(cat, lay, sealed, own_all, routes_of, twin_u, u), twin_u
                 locked = getattr(store, "locked", None) if store else None
                 if got is not None and locked is not None \
                         and any(locked(e.name) for ents_ in got.values() for e in ents_):
@@ -6120,7 +6131,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         u_order, u_passes = keys, route_once(keys, u, set(lead))
         proposed.clear()
         del strangers[:]
-        gidx = _Buckets(ents)
+        gidx = _Buckets(cat, ents)
         order += [m for n in u_order for m in (dict.fromkeys(ribs[n].nets) if n in ribs else [n])]
         passes = max(passes, u_passes)
         if fl:
@@ -6293,7 +6304,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                           "seeded": sorted(_renamed(n, u, "") for n in own_all[u]
                                            if seeds.get(n)),
                           "settings": repr(settings)}
-                cinfo[u]["stored"] = _store_save(
+                cinfo[u]["stored"] = _store_save(cat,
                     store, ckey, cinfo[u]["module"], u, sealed[u],
                     {n: [new.entities.get(e.key, e) for e in routes[n]] for n in own_all[u]},
                     lay.insts[u].rot, inputs)

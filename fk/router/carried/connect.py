@@ -92,6 +92,7 @@ from fk.facts import arms as armsmod
 from fk.facts.catalog import FluidBox
 from .elaborate import Check
 from .fkp import CARRIER_TYPES, map_nets, net_names, rails_share
+from . import centres as fkpmod
 # 2.1.30: every use here is a sort key: the remembered tuple, not a fresh list per call (route's
 # standing nets sorted ~1.7M keys building graphs on the 20261030-2352 world)
 from .fkp import _natural_key as natural_key
@@ -132,8 +133,7 @@ class Node:
     name: str
     kind: str                      # the prototype's entity type
     net: str | None                # its net= as written; on a surface: <factory>/<net>
-    x: float
-    y: float
+    cell: tuple                    # its origin cell (G11)
     dir: int                       # 0..15, N = 0; no direction counts as north
     tiles: tuple
     ug: str | None = None          # "in" | "out" for an underground end
@@ -285,9 +285,9 @@ def graph(ents, cat, ports=None) -> Graph:
                 _edge(g, src, key, "pickup")
             if dst is not None and _takes(g.nodes[dst]):
                 _edge(g, key, dst, "drop")
-        elif n.name not in _FLUID_DRILLS and n.dir in _STEP and hasattr(cat, "drop_tile") \
-                and cat.drop_tile(n.name, n.x, n.y, n.dir) is not None:
-            dst = g.at.get(cat.drop_tile(n.name, n.x, n.y, n.dir))
+        elif n.name not in _FLUID_DRILLS and n.dir in _STEP and hasattr(cat, "drop_cell") \
+                and cat.drop_cell(n.name, n.cell, n.dir) is not None:
+            dst = g.at.get(cat.drop_cell(n.name, n.cell, n.dir))
             if dst is not None and dst != key and _takes(g.nodes[dst]):
                 _edge(g, key, dst, "mine")
     if ports:
@@ -347,7 +347,7 @@ def _port_joints(g, ports):
                 # from it, and nothing has to. The machine there is no end of it either
                 fed, b = True, None
         for key in keys:
-            g.nodes[key] = Node(key, "port", "port", None, dst[0] + 0.5, dst[1] + 0.5, 0, ())
+            g.nodes[key] = Node(key, "port", "port", None, tuple(dst), 0, ())
         chain = ([a] if fed else [None]) + keys + [b]
         for u, v in zip(chain, chain[1:]):
             if u is not None and v is not None:
@@ -415,7 +415,7 @@ def _fluid_port_joints(g, ports, src, dst, keys, index=None):
     chain = []
     for key in keys:
         pe = ports[key]
-        g.nodes[key] = Node(key, "port", "port", None, dst[0] + 0.5, dst[1] + 0.5, 0, ())
+        g.nodes[key] = Node(key, "port", "port", None, tuple(dst), 0, ())
         first = PORT_INSIDE if tuple(pe.src) == tuple(pe.inside) else PORT_OUTSIDE
         last = PORT_OUTSIDE if first == PORT_INSIDE else PORT_INSIDE
         for which in (PORT_OUTSIDE, PORT_INSIDE):
@@ -444,8 +444,8 @@ def _add_node(g, e, cat):
         return
     d = int(e.dir or 0) % 16
     try:
-        tiles = tuple(sorted(getattr(e, "tiles", None)
-                             or cat.tiles(e.name, float(e.x), float(e.y), d)))
+        cell = fkpmod.cell_of(cat, e)
+        tiles = tuple(sorted(getattr(e, "tiles", None) or cat.cells(e.name, cell, d)))
     except ValueError as exc:
         g.problems.append(f"{e.key}: {exc}")
         return
@@ -458,7 +458,7 @@ def _add_node(g, e, cat):
         if ug not in ("in", "out"):
             g.problems.append(f"{e.key}: an underground with no ug=in|out")
             ug = None
-    g.nodes[e.key] = Node(e.key, e.name, kind, net, float(e.x), float(e.y), d, tiles, ug,
+    g.nodes[e.key] = Node(e.key, e.name, kind, net, cell, d, tiles, ug,
                           e.attrs.get("recipe"), _priority(e) if kind == "splitter" else None,
                           e.attrs.get("resource") if kind == "mining-drill" else None,
                           {k: e.attrs[k] for k in ("pick", "drop") if k in e.attrs}
@@ -592,7 +592,7 @@ def _fluid_joins(g, cat):
     for key, n in g.nodes.items():
         if not cat.has_fluid_boxes(n.name):
             continue
-        for b in cat.fluid_boxes_at(n.name, n.x, n.y, n.dir, n.recipe, resource=n.resource):
+        for b in cat.fluid_boxes(n.name, n.cell, n.dir, n.recipe, resource=n.resource):
             nid = (key, b.box)
             g.boxes[nid] = b
             for c in b.conns:

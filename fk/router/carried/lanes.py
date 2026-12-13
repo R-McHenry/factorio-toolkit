@@ -48,6 +48,7 @@ import math
 from dataclasses import dataclass, field
 
 from fk.facts import arms as armsmod
+from fk.geom import cells as _cells
 from . import connect as connectmod
 from . import centres as fkpmod
 from fk.physics import lanephys as phys
@@ -183,9 +184,9 @@ _left, _right, _near, _drop_lane = phys.left, phys.right, phys.near, phys.drop_l
 
 def _halves(n):
     """{"left": tile, "right": tile} of a splitter node, looking along its flow."""
-    lx, ly = _STEP[_left(n.dir)]
-    return {"left": (math.floor(n.x + 0.5 * lx), math.floor(n.y + 0.5 * ly)),
-            "right": (math.floor(n.x - 0.5 * lx), math.floor(n.y - 0.5 * ly))}
+    # a splitter's other cell lies from its origin as a north-facing one's west cell: on its left
+    (x, y), (dx, dy) = n.cell, _cells.turn(-1, 0, n.dir // 4)
+    return {"left": (x + dx, y + dy), "right": (x, y)}
 
 
 def _half(g, s, other, out):
@@ -464,7 +465,7 @@ def foreign_connections(lay, cat, flat, ports=None, lg=None, nets=None, have=Non
     g = lg.graph
     at = {}
     for e in lay.entities.values():
-        at.setdefault((int(float(e.x) // 1), int(float(e.y) // 1)), e.key)
+        at.setdefault(fkpmod.centre_tile(cat, e), e.key)
     ports = ports or {}
     lane_kinds = ("lane", "splitter")
 

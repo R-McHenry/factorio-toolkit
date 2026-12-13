@@ -89,19 +89,20 @@ def template(belts, small=False, mix=False):
 
 
 def _turned(cat, rows, r):
-    """``rows`` turned ``r`` quarter turns clockwise, its tiles from (0, 0): -> ([(name, cx, cy,
-    heading, attrs)], tiles, w, h)."""
+    """``rows`` turned ``r`` quarter turns clockwise, its tiles from (0, 0): -> ([(name, cell,
+    heading, attrs)], tiles, w, h). The facts hold each entity by its game centre: it is turned
+    as a point, then read as the origin cell it stands on (the game boundary, G7)."""
     out = []
     for name, x, y, h, attrs in rows:
         for _ in range(r):
             x, y = -y, x
-        out.append((name, x, y, (h + r) % 4, attrs))
+        out.append((name, cat.origin_of(name, x, y, ((h + r) % 4) * 4), (h + r) % 4, attrs))
     tiles = []
-    for name, x, y, h, attrs in out:
-        tiles.append(set(cat.tiles(name, x, y, h * 4)))
+    for name, cell, h, attrs in out:
+        tiles.append(cat.cells(name, cell, h * 4))
     mx = min(t[0] for ts in tiles for t in ts)
     my = min(t[1] for ts in tiles for t in ts)
-    shifted = [(name, x - mx, y - my, h, attrs) for name, x, y, h, attrs in out]
+    shifted = [(name, (c[0] - mx, c[1] - my), h, attrs) for name, c, h, attrs in out]
     allt = {(t[0] - mx, t[1] - my) for ts in tiles for t in ts}
     w = max(t[0] for t in allt) + 1
     hh = max(t[1] for t in allt) + 1
@@ -111,10 +112,10 @@ def _turned(cat, rows, r):
 def _ports(rows, which):
     """[(tile, heading)] of the template's ``i<k>`` (``which`` "i") or ``o<k>`` belts, k in order."""
     got = {}
-    for name, x, y, h, attrs in rows:
+    for name, cell, h, attrs in rows:
         a = attrs.get("as", "")
         if a.startswith(which) and a[1:].isdigit():
-            got[int(a[1:])] = ((int(x - 0.5), int(y - 0.5)), h)
+            got[int(a[1:])] = (tuple(cell), h)
     return [got[k] for k in sorted(got)]
 
 
@@ -406,11 +407,11 @@ def _lay(cat, net, job, fn, flat, spec, ox, oy, gin, gout, dgroups, cgroups, ent
     belt routes so far, [n]."""
     from .route import _driver_rate, _lane_cap
     bal = []
-    for k, (name, x, y, h, attrs) in enumerate(spec):
+    for k, (name, cell, h, attrs) in enumerate(spec):
         a = {"net": net}
         if attrs.get("ug"):
             a["ug"] = attrs["ug"]
-        bal.append(fkpmod.Entity(f"~{net}/z{k}", name, x + ox, y + oy, h * 4, a))
+        bal.append(fkpmod.at(cat, f"~{net}/z{k}", name, (cell[0] + ox, cell[1] + oy), h * 4, a))
     parts = []
     lane = getattr(fn, "lane_cap", None) or _lane_cap(cat)
     for k, (g, (tile, h)) in enumerate(zip(dgroups, gin)):

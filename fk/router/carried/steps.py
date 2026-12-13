@@ -447,7 +447,7 @@ def _connection_nodes(flat, lay, cat, lg, table):
         flat._port_edges = edges
     at = {}
     for e in lay.entities.values():
-        at.setdefault(cells.cell_of(e.x, e.y), e.key)  # scan: the router's layout holds centres
+        at.setdefault(centres.centre_tile(cat, e), e.key)
     carried = routedmod.lane_nets(lay, lg) if edges else None
     crossing = {}
     for r in table.rows:

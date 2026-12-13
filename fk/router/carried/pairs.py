@@ -319,10 +319,11 @@ def _text(job, res, hub, parts):
 
 def _clip(ents, laid, cat, margin=4):
     """The entities near ``laid`` (the lane graph of the pair's neighbourhood)."""
-    xs = [e.x for e in laid]
-    ys = [e.y for e in laid]
+    xs = [fkpmod.centre_key(cat, e)[0] for e in laid]
+    ys = [fkpmod.centre_key(cat, e)[1] for e in laid]
     x0, x1, y0, y1 = min(xs) - margin, max(xs) + margin, min(ys) - margin, max(ys) + margin
-    return [e for e in ents if x0 - 6 <= e.x <= x1 + 6 and y0 - 6 <= e.y <= y1 + 6]
+    return [e for e in ents for x, y in (fkpmod.centre_key(cat, e),)
+            if x0 - 6 <= x <= x1 + 6 and y0 - 6 <= y <= y1 + 6]
 
 
 def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=(),
