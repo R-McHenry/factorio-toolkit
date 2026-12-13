@@ -1,8 +1,10 @@
-# Status 2026-12-13 (corpus pass 22), force research all: NOT ADMITTED on round 4's layout (no round
-# complete today). Part 12 as the owner answered it (2026-12-13): the routed game against Lua mode
-# at every consumer end, within 95%, on a settled measurement; the judge's verdict and short by
-# design are reported, not conditions.
-# Not admitted: the routed game gives 0 at out against Lua mode's 4.378/s. Re-measured on the code
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research all:
+# SCORE 0.0% (the least share of Lua mode at its consumer ends, one `score` line each), not complete
+# at any round (round 4's layout measured). Part 12 as the owner answered it (scores pass 32): no
+# threshold; each consumer end's share of Lua mode is a score the corpus wants to be good; only an
+# end where Lua mode makes nothing, or a measurement that did not settle, refuses a score; `fk
+# corpus` says a score that fell or rose against these by more than 2%.
+# Score 0%: the routed game gives 0 at out against Lua mode's 4.378/s. Re-measured on the code
 # after the lane-pair work (router pass 18), which did not change it: the processing unit lines'
 # east belt carries red circuits in on its left lane and units out on its right, and the router
 # refuses it ('not-connected out_: its route would put items on another net's lane: c1/pu/7/c/13
@@ -13,6 +15,9 @@
 # (`@m.fluid1`/`@m.fluid2`), their `fluid` and `fx` parameters gone (M39); the plastic cell's net
 # names the inlet each plant used (m1.fin1, m2.fin2), the other is in no net. Elaborated before and
 # after: the same entities, ports and nets (ports renamed where said).
+# Router pass 25 (offline) routes it complete at round 4 with a different layout, not yet measured:
+# this score is the pass-22 layout's (stored here as layout.fkp). A later measured pass refreshes
+# it.
 # A test of the router: complete at no round today (round 4's layout measured); 649 nets (11 at the
 # top level); box 16650 cells (the design's stated area), 70% of them free before routing, the route
 # laid 1653 cells.
@@ -28,11 +33,14 @@
 # 0.000; s0n judge 2.480, oracle 0.000; s0s judge 2.480, oracle 0.000; s1n judge 28.559, oracle
 # 0.000; s1s judge 28.559, oracle 0.000; s2n judge 12.364, oracle 0.000; s2s judge 12.364, oracle
 # 0.000; s3n judge 30.345, oracle 0.000; s3s judge 30.345, oracle 0.000.
-# `fk corpus` line: bay-pubay: not complete (measured on round 4's layout), least share 0%, does not
-# meet part 12.
+# `fk corpus` line (on the stored figures): bay-pubay: not complete (measured on round 4's layout),
+# score 0.0% (least share) (as stored, 0.0%).
 source design.fk
+layout layout.fkp
 research all
 game 2.1.27
 digest c52115409c173ea3
 own .out 4.3778
+score .out 0
 reason 2026-12-13 | design rewritten in the language forms (M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes
+reason 2026-12-13 | layout stored with its score (scores pass 32) | the layout measured in corpus pass 22 (no round complete, round 4's layout), its figures as stored then: part 12 has no threshold, every entry carries its score

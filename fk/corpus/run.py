@@ -1,15 +1,20 @@
 """The corpus run: two results for each design (C1, C5, C6).
 
 1. Whether it routes complete, as the judge grades it, and at which round (C6).
-2. For each consumer, what the routed layout carries in the oracle as a share of the design's
-   own figure in Lua mode: the route's result with the design's capacity taken out.
+2. Its score: for each consumer end, what the routed layout carries in the oracle as a share of
+   the design's own figure in Lua mode (the route's result with the design's capacity taken
+   out), and the least of them. No threshold: the report says when a score fell or rose against
+   the entry's stored one by more than ``config.SCORE_NOISE`` (``fk.corpus.score``). Refused,
+   with no score: an end where Lua mode makes nothing, or a measurement that did not settle.
 
 The judge is accurate when its figure is within the judge tolerance of the oracle's, above or
 below; a larger gap is a fault in the judge or the lane physics, not in the design (C5).
 
-A sushi net (N7) is not among the consumers given a share or compared with the judge: it is
-admitted on joining (``fk.corpus.admit.sushi_joined``; PROVISIONAL, C1/C2/N10), and its result is
-``DesignResult.sushi``.
+A sushi net (N7) is not among the consumers given a share or compared with the judge: its
+joining is reported (``fk.corpus.score.sushi_joined``, N10) as ``DesignResult.sushi``.
+
+What the oracle generated for the measurement (stand-in ground, supplies, free ingredients,
+research: ``Measurement.generated``) is ``DesignResult.generated`` and printed under the entry.
 
 Code that needs a game (the oracle's measure and Lua mode) takes ``factorio``, the game's
 executable (``fk.oracle`` finds it when None). Nothing here talks to a game itself.
@@ -23,7 +28,8 @@ from dataclasses import dataclass
 from .. import config
 from ..report import Finding, Misuse, Result
 from . import entry as _entry
-from .admit import ends, figures, short_by_design, sushi_joined, sushi_of, tolerance_only, unsteady
+from .score import (REFUSALS, against, compare, ends, figures, least, score_text,
+                    short_by_design, sushi_joined, sushi_of, unsteady)
 from .rounds import ROUNDS
 
 __all__ = ["DesignResult", "CorpusResult", "run", "route_rounds", "judge_accuracy"]
@@ -34,20 +40,23 @@ class DesignResult:
     name: str
     complete: bool
     round: int | None               # the first round that met its asks (C6)
-    shares: tuple = ()              # ((consumer port, carried / own figure), ...) (C1)
+    shares: tuple = ()              # ((consumer port, carried / own figure), ...): the score (C1)
     judge_gaps: tuple = ()          # ((port, judge figure, oracle figure, within), ...) (C5)
     #: a sushi net's consumers on joining (provisional, N10):
     #: ((net, port, ((item, arrived), ...), joined), ...)
     sushi: tuple = ()
     steady: bool | None = None      # the oracle's measurement settled (O4); None: not measured
-    #: REPORT ONLY: the oracle-tolerance comparisons of part 12 hold at ``config.ORACLE_MARK``
-    #: (90%) and not at ``config.ORACLE`` (95%), so the owner can choose between the two
-    mark: bool = False
-    #: part 12 met on this run (C2): a settled measurement, every consumer end within the oracle
-    #: tolerance of Lua mode, every intermittent connection carrying its rate, the reach modes
-    #: connected; neither the judge's verdict nor short by design is a condition (the owner,
-    #: 2026-12-13); None: not measured
-    admitted: bool | None = None
+    #: refused a score on this run (C2): an end where Lua mode makes nothing, or a measurement
+    #: that did not settle; None: not measured
+    refused: bool | None = None
+    fell: tuple = ()                # ((port, stored share, share now), ...) beyond SCORE_NOISE
+    rose: tuple = ()
+    generated: tuple = ()           # the measurement's ``generated`` lines (O2)
+
+    @property
+    def least(self) -> float | None:
+        """The least share (the score); None: none."""
+        return least(self.shares)
 
 
 @dataclass(frozen=True)
@@ -96,22 +105,10 @@ def judge_accuracy(judged, measurement, design=None, table=None) -> tuple:
 
 
 def _shares(design, table, measurement, fig) -> tuple:
-    """For each consumer end of the design: what it carried as a share of its own figure (C1)."""
-    sushi = sushi_of(design, table)
-    asked = {r.port: r for r in table.rows if r.net not in sushi}
-    top = ends(design)
-    out = []
-    for r in measurement.rows:
-        if r.net in sushi:
-            continue                # admitted on joining, no share (N10, provisional)
-        a = asked.get(r.port)
-        if a is None or a.role != "consumer" or a.intermittent or r.port not in top:
-            continue
-        ref = fig.get(r.port)
-        if ref is None:
-            continue
-        out.append((r.port, 1.0 if ref <= 0 else float(r.got or 0.0) / ref))
-    return tuple(out)
+    """For each consumer end of the design: what it carried as a share of its own figure (C1),
+    by ``compare``, the one rule; an end with no share (Lua mode makes nothing) is left out."""
+    rows, _f = compare(design, table, fig, measurement)
+    return tuple((p, s) for p, _o, _g, s in rows if s is not None)
 
 
 def _one(e, oracle, factorio, research=None):
@@ -147,27 +144,33 @@ def _one(e, oracle, factorio, research=None):
         findings.append(Finding("not-complete", e.name, "the design does not route complete in "
                                 f"any of the {len(ROUNDS)} rounds" if not e.script else
                                 "the build does not end complete", step="corpus"))
-    shares, gaps, version, sushi, steady, mark, admitted = (), (), "", (), None, False, None
+    shares, gaps, version, sushi, steady, refused = (), (), "", (), None, None
+    fell, rose, generated = (), (), ()
     if oracle and layout is not None:
         own = e.own or api.lua_mode(design, table, factorio=factorio)
         fig = figures(own)
         findings.extend(short_by_design(design, table, fig))
         m = api.measure(design, layout, table, factorio=factorio)
         version = m.game_version
-        shares = _shares(design, table, m, fig)
-        sushi, sfind = sushi_joined(design, table, m)      # provisional (C1/C2/N10)
+        generated = tuple(getattr(m, "generated_lines", ()) or ())
+        rows, cfind = compare(design, table, fig, m)        # the one rule (C1, C2)
+        findings.extend(cfind)
+        sushi, sfind = sushi_joined(design, table, m)      # reported (N10)
         findings.extend(sfind)
         still = unsteady(m)                                 # O4: no steady state to read
         findings.extend(still)
         steady = not still
-        # TEST: C2 an entry at 94.4% is marked as passing at the report mark only
-        mark = bool(steady and not tolerance_only(design, table, fig, m, config.ORACLE)
-                    and tolerance_only(design, table, fig, m, config.ORACLE_MARK))
-        # TEST: C2 an entry not complete at any round is admitted on its last round's layout
-        # when it matches Lua mode
-        admitted = bool(steady and tolerance_only(design, table, fig, m, config.ORACLE)
-                        and all(ok for *_x, ok in sushi)
-                        and (judged is None or all(n.connected for n in judged.nets)))
+        if judged is not None:
+            for n in judged.nets:
+                if not n.connected:
+                    findings.append(Finding("not-connected", n.net, n.reason or "a driver does "
+                                            "not reach every consumer as the reach mode asks",
+                                            step="corpus", warning=True))
+        # TEST: C2 an entry not complete at any round is scored on its last round's layout
+        refused = any(f.code in REFUSALS for f in findings)
+        if not refused:
+            shares = tuple((p, s) for p, _o, _g, s in rows if s is not None)
+            fell, rose = against(getattr(e, "scores", ()) or (), rows)
         if judged is not None and not still:
             gaps = judge_accuracy(judged, m, design, table)
             for port, jf, of, ok in gaps:
@@ -176,8 +179,8 @@ def _one(e, oracle, factorio, research=None):
                         "judge-fault", port, f"the judge says {jf:g}/s, the oracle {of:g}/s "
                         f"(tolerance {config.JUDGE:.0%}): a fault in the judge or the lane "
                         "physics, not in the design", step="corpus"))   # C5
-    return (DesignResult(e.name, complete, rnd, shares, gaps, sushi, steady, mark, admitted),
-            findings, version)
+    return (DesignResult(e.name, complete, rnd, shares, gaps, sushi, steady, refused, fell, rose,
+                         generated), findings, version)
 
 
 def run(names=None, *, oracle: bool = True, root=None, factorio=None,
@@ -201,21 +204,23 @@ def run(names=None, *, oracle: bool = True, root=None, factorio=None,
         designs.append(d)
         findings.extend(fs)
         version = version or v
-        share = (f", least share {min(s for _p, s in d.shares):.0%}" if d.shares else "")
-        if d.steady is False:
-            share += ", NOT STEADY (no admission on it)"
+        share = ""
+        if d.refused is not None:
+            share = ", " + score_text(d.refused, d.least, d.fell, d.rose, fs)
+            stored = getattr(e, "least", None)
+            if not d.refused and not d.fell and not d.rose:
+                share += (" (no stored score)" if stored is None else
+                          f" (as stored, {stored:.1%})")
+        elif d.shares:
+            share = f", least share {d.least:.0%}"
         if d.sushi:
             share += (", sushi joined" if all(j for *_x, j in d.sushi) else ", sushi not joined")
-        if d.admitted is not None:
-            share += ", meets part 12" if d.admitted else ", does not meet part 12"
-        if d.mark:
-            share += (f", within {1 - config.ORACLE_MARK:.0%} but not {1 - config.ORACLE:.0%} "
-                      "(report mark only)")
         lines.append(f"{e.name}: " + (f"complete at round {d.round}" if d.complete
                                       else f"not complete (measured on round {len(ROUNDS)}'s "
                                       "layout)" if d.steady is not None and not e.script
                                       else "not complete") + share)
         lines.extend(f"  {f.text()}" for f in fs)
+        lines.extend(f"  {g}" for g in d.generated)
     version = version or GAME_VERSION
     lines.append(f"{len(designs)} designs, "
                  f"{sum(1 for d in designs if d.complete)} complete (game {version})")

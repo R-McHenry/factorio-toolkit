@@ -131,7 +131,7 @@ class SetNames(unittest.TestCase):
     def test_N13_a_set_name_covers_items_by_name_and_quality(self):
         c = cat()
         self.assertTrue(sets.covers("all", "iron-plate", c))
-        self.assertTrue(sets.covers("all", "iron-plate@rare", c))      # unconfirmed (NOTES)
+        self.assertTrue(sets.covers("all", "iron-plate@rare", c))      # confirmed by the owner
         self.assertTrue(sets.covers("all@normal", "iron-plate", c))
         self.assertFalse(sets.covers("all@normal", "iron-plate@rare", c))
         self.assertFalse(sets.covers("all", "water", c))
@@ -202,6 +202,34 @@ net rare limited "x": r.take, g.take -> end.fill
                       .replace("end = RareBox", "rr = Source<item=iron-gear-wheel@rare> @(0, 8)"
                                "\nend = RareBox"))
         self.assertFalse(codes(clean, "sushi-end"))
+
+    def test_N9_a_consumer_at_a_modules_edge_port_is_not_an_end(self):
+        # the owner (2026-12-13): the end is read on the flattened topology, where hands pull
+        # from the belt's end into a machine; at an edge port the belt goes on into the module
+        src = HEAD + ("module In box (0, 0) (0, 0) {\n  c = Chest @(0, 0)\n"
+                      "  port fill: in iron-gear-wheel, iron-plate @(0, 0, w)\n}\n"
+                      "b = In @(18, 1)\n"
+                      'net mix limited "x": g.take, p.take -> a1.feed, b.fill\n')
+        d = build(src)
+        self.assertTrue(d.nets["mix"].sushi)
+        self.assertFalse(codes(d, "sushi-end"))
+
+    def test_N9_routed_a_belt_ending_at_a_hand_into_a_machine_is_a_finding(self):
+        # N9 on the flat design: the judge reads where the routed belt ends (E1)
+        d = build(SUSHI.replace("end = Buffer @(18, 1)\n", "").replace(", end.fill", ""))
+        _t, _r, j = route_and_judge(d)
+        got = [f for f in j.findings if f.code == "sushi-end"]
+        self.assertEqual(len(got), 1, j.findings)
+        self.assertIn("no buffer", got[0].msg)
+        self.assertTrue(j.verdict.complete)             # a finding, not a verdict (J1)
+        _t, _r, j2 = route_and_judge(build(SUSHI))
+        self.assertFalse([f for f in j2.findings if f.code == "sushi-end"], j2.findings)
+
+    def test_N7_a_net_with_no_stated_lanes_is_one_lane(self):
+        # confirmed by the owner: g and p each give one item, no `|`: one mixed lane, sushi
+        d = build(SUSHI)
+        self.assertTrue(all(len(d.ports[c.port].items) <= 1 for c in d.nets["mix"].connections))
+        self.assertTrue(d.nets["mix"].sushi)
 
     def test_N9_a_mid_belt_consumer_need_not_be_a_buffer(self):
         # a1 and a2 take from the belt by hand (cell ports): only the end must be a buffer

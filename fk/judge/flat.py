@@ -287,9 +287,21 @@ def _total(table, members, conns):
             a = table.net(m.path)
             if a is not None:
                 got.append(float(a.total))
-    if got:
-        return max(got)
-    return sum(c.figure for c in conns if c.role == CONSUMER and not c.intermittent)
-
-
-_ = DRIVER
+    if not got:
+        return sum(c.figure for c in conns if c.role == CONSUMER and not c.intermittent)
+    total = max(got)
+    # P1, J7: a joined net owes all its connections together no more than its own ends draw and
+    # give: across a module crossing whose two ports state different figures (A5), the larger
+    # part's total is not the flat net's. Over-building a module (its port written above what
+    # the outer consumers take, or its input above what the outer drivers give) costs nothing
+    # (the owner, 2026-12-13: "There ideally should not be friction in overdelivering at each
+    # point")
+    # TEST: A4 P1 a module port written above the outer consumer's draw leaves the net complete
+    steady = [c for c in conns if not c.intermittent]
+    need = [c.figure for c in steady if c.role == CONSUMER]
+    supply = [c.figure for c in steady if c.role == DRIVER]
+    if any(f > 0 for f in need):
+        total = min(total, sum(need))
+    if supply and all(f > 0 for f in supply):      # a driver of 0 is unbounded (an open head)
+        total = min(total, sum(supply))
+    return total

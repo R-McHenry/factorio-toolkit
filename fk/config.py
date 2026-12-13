@@ -2,15 +2,17 @@
 
 - ``ASK`` (A7): an ask is met when the carried rate is at least this share of it. Every place an
   ask is compared calls :func:`met`.
-- ``ORACLE`` (C2): a design is admitted when every consumer measures within this share of the
-  design's own figure.
-  The same share is the one setting wherever part 12 compares a figure with an ask: the design's
-  own figure in Lua mode with its ask (C4's short by design) and an intermittent connection's
-  figure alone with its rate (C2), through :func:`admits`. (The owner's word, relayed
-  2026-12-13: "We can loosen the corpus threshold to 90 or 95%"; working choice 95%.)
-- ``ORACLE_MARK`` (report only): the corpus report marks an entry that would pass part 12 at
-  this share but not at ``ORACLE``, so the owner can choose between the two. Nothing is admitted
-  on it.
+- ``ORACLE`` (C4, C7; a report mark only, it refuses nothing): the share of an ask under which
+  the corpus report warns, through :func:`admits`: the design's own figure in Lua mode against its
+  ask (C4's short by design) and an intermittent connection's figure alone against its rate. The
+  corpus has no threshold: each consumer end's share of Lua mode is a score (the owner,
+  2026-12-13: "maybe we dont need a threshold at all and they are all just scores that we want to
+  be good"). The second mark (90%) is gone: a score says its share itself.
+- ``SCORE_NOISE`` (C1): the corpus report says a score fell or rose against the entry's stored one
+  only when the share moved by more than this. 0.02 is the oracle's own settling figure
+  (``fk.oracle.oracle.measure``'s ``settle``): a measurement counts once the ends of its last
+  three windows agree within 2%, so two settled measurements of the same layout may differ by
+  that much without anything having changed.
 - ``JUDGE`` (C5): the judge is accurate when its figure is within this share of the oracle's,
   above or below.
 
@@ -20,7 +22,7 @@ research (``fk.force.force``) and the judge, the router and the oracle read that
 """
 ASK = 0.99
 ORACLE = 0.05
-ORACLE_MARK = 0.10
+SCORE_NOISE = 0.02
 JUDGE = 0.05
 
 
@@ -31,9 +33,9 @@ def met(asked: float, got: float) -> bool:
 
 
 def admits(asked: float, got: float, share: float | None = None) -> bool:
-    """Does a figure carry an ask for part 12 (C2, C4)? At least ``1 - share`` of it: the corpus's
-    one setting (``ORACLE``), not A7's ask tolerance, which the judge and the router use."""
-    # TEST: C2 C4 97.8% of an ask admits at ORACLE 0.05, 94.4% does not, 94.4% does at the mark
+    """Does a figure carry an ask for part 12's report mark (C4, C7)? At least ``1 - share`` of
+    it: ``ORACLE``, not A7's ask tolerance, which the judge and the router use."""
+    # TEST: C4 97.8% of an ask passes the mark at ORACLE 0.05, 94.4% does not
     share = ORACLE if share is None else share
     return got >= asked * (1.0 - share)
 

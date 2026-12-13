@@ -74,6 +74,7 @@ Decisions:
 - (Rory, side chat, 12-13; corrects the "to work out" list of the merge proposal above) "the module can have a origin, and ports, which all have coordinates. Does the module still need a box? For end, it would be just like any other module with a belt port right? kissing means the ports are adjacent to eachother, but flipped from how it would be in a 2x2 where they face away. isntead they would occupy the same edge." and "The router will also have to identify the layout as a routed solution before attempting any belt laying, in the loosest non many to many spec where inputs lanes are connected to output lanes." So: (1) no box needed (M13: a module MAY state its area); (2) no new kind of end: a module port is already a boundary by P1; what differs today is the code fusing nets that meet at a port, which the lane-by-lane work removes, so the merge module comes out of that work; (3) kissing = an input port and the output port on the SAME edge, one facing in and one out, no cells between, e.g. `module Merge<item> { port left, right: in $item | $item @(0, 0, w)  port out: out $item @(0, 0, w)  net m: left, right -> out }`; (4) 0xn: n input belts on n edges in a line, the output on the same n edges: one net on n belts, zero area, no splitters (squeezing n belts into fewer is not this module); (5) the router must recognise a net that is already routed as it stands (its ports kiss) and lay nothing, tested by the loosest reach (each input lane connected to an output lane, not every driver to every consumer); such a net must not fail "no way" or be refused on width. To draft with the pair-port work: the Merge library module(s), a test that in and out ports on one edge elaborate, judge and route with zero pieces, and wording for "already routed, lay nothing".
 - (Rory, side chat, 12-13, the merge module's last point) "yes the bus is unbalanced, a balancer is the user's job. Realistically a user might construct a 4 belt bus object that has its 8 inputs, merges them internally to one net, and then immediately have a balancer, and then have the bus then provide output ports along it." So the merge's output bus is unbalanced (belt k carries what input k brought), the toolkit adds no balancer, a downstream net asking every driver to reach every consumer is judged as it stands. The worked design to build as the test and a corpus candidate: a 4-belt bus module with 8 one-lane inputs (four pair ports, two named lanes each), a zero-area Merge to one net 4 belts wide, then the measured 4x4 balancer, then the bus with output ports along it. It exercises two-name pair ports, kissing ports, "already routed, lay nothing", the loosest reach at the merge and the default reach after the balancer, and taps along a standing bus.
 - (Rory, side chat, 12-13, the bus test design) "can we also build the balancer and tap outputs manually, and still test the routing against the judge?" - yes; "yes pass that on as part of the test design". Two builds of the same bus module, verdicts compared: (A) by hand: the balancer and the tap splitters/side-loads are the player's own entities in the module's Literal file, nets declared over them (the merged net into the balancer written with a balance reach so the judge's connection test checks his balancer; the bus net; each tap's net); the router lays only what is left open and must recognise the player-carried nets as already routed and lay nothing on them; (B) routed: the same nets with balancer and taps left to the router. Both judged, both measured when the corpus is next measured (a candidate entry pair). It is also the test for the story's two prior faults: a net carried by the player's pieces must not fail the route step when the judge says complete as it stands, and seeding every piece must not be refused on width.
+- `HEAD-S32` s, on Rory's answers of 12-13 (no threshold; oracle report; no friction in over-delivering; sushi end rule): C1, C2, C4, C7, N9 rewritten, O8 new, A4 extended. The corpus stores a SCORE per consumer end (routed oracle figure over Lua mode), the least is the entry's score; two refusals only (Lua mode makes nothing at an end; measurement not steady); the report says when a score fell or rose by more than `SCORE_NOISE` 0.02 (the oracle's settle figure). Stored scores are from the pass-22 measurements, nothing re-measured: hourglass-uneven 87.0%, bay-pubay 0.0% (its `out` had no oracle row), chain-puchain 0.0% on its pass-22 layout (it routes complete since; a measured pass refreshes both). The oracle reports what it generated (ground, supplies, free ingredients, research); that Lua has not yet run in a game. Judge: a driver offering more than its net's consumers draw is never short; a net joined across module ports owes no more than its own consumers draw (three small over-built designs went from short to complete). N9 read on the flat design: an edge-port consumer is not an end; finding `sushi-end`. Calls: the reach-mode test, sushi joining and an intermittent connection's rate became warnings (they were admission conditions); a share above 100% is stored as it is; an end with no oracle row scores 0 with a warning. FOR RORY: there is no single dial for over-construction today - an under-ask on the output throttles only that net, upstream nets are still asked at the machines' full speed; `duty=` on each machine connection does it (gears 1/s: plates 2/s, 15 belts, against 6/s, 32 belts) but in four places. A real dial is a spec change to A2 or P1: a duty on a machine, module or stage, or an under-ask carried back through a machine by its recipe. Also found: PU stacks' pass-through totals double cell by cell (an ask fault at pair ports through a Stack, not looked into); the router lays a sushi branch ending at a furnace's hand in `test_filtered_pick`'s design. [Scores pass 32]
 
 ## Shape
 
@@ -2728,3 +2729,89 @@ poles standing are exactly the cover's 4). Scratch:
   `_serving_only`'s clip box truncates centres with `int()`; `rows.centre_key` gives a whole
   centre as an int (the old rows did; emitted rows sometimes held 5.0). A malformed row's
   problem text in connect now comes from `origin_of`/`cells`, not `tiles` (none seen).
+
+## Scores pass 32 (2026-12-13; Rory's answers from the side chat "Outstanding questions")
+
+- **Part 12 has scores, no threshold** (Rory: "maybe we dont need a threshold at all and they are
+  all just scores that we want to be good"). `fk\corpus\admit.py` is now `fk\corpus\score.py`;
+  one rule, `score.compare`: each consumer end of the design with a Lua-mode figure gets its share
+  (routed oracle / Lua mode; an end with no oracle row is share 0, warning `unmeasured-end`); the
+  least share is the entry's score. Two refusals, and only two (`score.REFUSALS`): an end where
+  Lua mode makes nothing (`makes-nothing`) and a measurement that did not settle (`not-steady`);
+  a refused run carries no score. `score.score` (was `admit`) -> `Scored` (`refused`, `rows`,
+  `least`, `fell`, `rose`). The run: `DesignResult.refused`, `fell`, `rose`, `generated`, `least`
+  (`admitted` and `mark` gone); the `fk corpus` line reads e.g. "complete at round 1, score 87.0%
+  (least share), FELL c6.fill 100.0% -> 87.0%" / "... (as stored, 87.0%)" / "(no stored score)" /
+  "refused (not-steady): no score".
+- **Decided here (Rory has not seen)**: the 90% mark `config.ORACLE_MARK` is removed (a score
+  states its share itself); `config.ORACLE` 0.05 stays as a report mark only, for C4's
+  short-by-design warning and an intermittent connection short of its rate alone (now a warning
+  `rate-not-carried`, no share). `config.SCORE_NOISE` 0.02: a score fell or rose only when an end's
+  share moved by more than 2 points; 0.02 is the oracle's own settle figure (`measure(settle=0.02)`,
+  three windows agreeing within 2%), so two settled measurements may differ that much unchanged.
+  The judge's connection test (reach modes) and a sushi net's joining (`sushi-not-joined`,
+  `sushi-jam`) are reported as warnings, no longer refusals (they were conditions of admission;
+  Rory's agreed form names two refusals only). A share may be above 100% (bay-pmbay 101.1%,
+  chain-pmchain 101.5%); the least is reported as it is.
+- **Entries.** `entry.txt` gains `score PORT SHARE` (one per `own` line; `Entry.scores`,
+  `Entry.least`); a changed score needs no reason (C4 covers design, asks, round). All 33 entries
+  carry scores computed from the stored figures of corpus pass 22 (scratch `corp22\runs\*.json`:
+  the routed oracle's figure at each `own` port over the `own` figure; each agrees with its
+  status comment's "Least share" within 0.06 points); no re-measure. Each status comment now opens
+  with the score; "Admitted ..." reads "Stored ...". hourglass-uneven (score 87.0%) and bay-pubay
+  (score 0.0%: `out` had no oracle row) have their pass-22 layouts stored as `layout.fkp` (scratch
+  `corp22\runs\hourglass-uneven.none.fkp`, `bay-pubay.all.fkp`, the files those figures were
+  measured on) with a reason line. chain-puchain (score 0.0%) carries scores but no layout (not
+  asked). bay-pubay and chain-puchain route complete at round 4 since router pass 25, on layouts
+  never measured: their scores are the pass-22 layouts'; a measured pass refreshes them.
+- **Proposal 14's report** (Rory: "it could raise some report about what items it generated").
+  `Measurement.generated` (`oracle.Generated` rows) and `generated_lines`: the ground laid
+  (resource, cells, amount a cell, stand-in or terrain, drills on it), each supplied driver end's
+  items over the last window (amount, rate), the ingredients put freely into each machine (the
+  `k` service op now returns `gave`, counted per window in `Connection.gen`), and the research
+  (the force's stated research, the technology started for labs with its prerequisites marked).
+  Printed at the end of `fk oracle measure` / `fk oracle lua` (in `Measurement.lines`) and under
+  each entry of `fk corpus`. Lua mode reports the ground, its supplies' rates, its free
+  ingredients (a counter in `storage.fkm.gen`, read each window) and the research. Not run in a
+  game this pass (no game allowed): the Lua is unexercised. tests\test_oracle_p32_generated.py.
+- **Over-delivery** (Rory: "There ideally should not be friction in overdelivering at each
+  point"). Probed offline (scratch `scores32\over`, a worker): a driver above its consumer, a
+  second machine, a wider/faster belt, a module with an unrated out port: complete, no finding.
+  Friction only where a module's own port states a figure above the outer side (A5): (1) the
+  joined net's total was the largest part's total (`judge.flat._total`), so a module port written
+  4.5/s feeding an outer consumer of 1.5/s, or an in port written 9/s fed 3/s, read short
+  ("asked 4.5 ... can carry 1.5", "can carry 0/s"); (2) a driver inside the module written above
+  the outer draw was held to its own figure alone (`judge.calls._grade`). Fixed: the joined total
+  is capped by the sum of its own steady consumers' figures and (where every driver has one) its
+  drivers' (`flat._total`); a driver is met against the lesser of its figure and what the net's
+  consumers draw (`calls._grade`); rows keep their figures (A3). Checked (worker): no corpus
+  driver is above its net's draw; only chain-puchain `out` (44.42 -> 6.425) and bay-pubay `out_`
+  (79.52 -> 12.85) totals change, both pass-through PU stacks whose part totals double cell by
+  cell (5.6, 11.2, 22.4, 44.4: looks like an ask bug in pair ports passing figures through a
+  Stack, not looked at); chain-puchain's rounds unchanged; bay-pubay not re-routed. The router
+  reads the judge (`reserved_for` uses the total), so those two nets may route differently: the
+  router rework's byte-identity checks should know. tests\test_judge_p32_overdelivery.py.
+  Still a cost, not fixed: nets upstream of an over-built machine stage are asked at the machines'
+  full speed (A2), so the route is sized for it (two gear assemblers asked 6/s of plates).
+- **One dial (described, not built).** Today: `rate=` on the output consumer (A5) throttles that
+  net only; the asks stop at a machine (a machine port's figure is its nominal rate times that
+  connection's `duty=`, `asks\step.py` `stated`), so upstream nets stay at full speed. `duty=` is
+  per connection; `nominal.machine_rates` takes a duty that `step.py` never passes. Only the oracle
+  throttles to the ask (O2's capped sink); in a game nothing does (J8). Worked example (two gear
+  assemblers, chest): `k.fill rate=1/s` gives gears 1/s but plates still 3 + 3 = 6/s; `duty=0.3333`
+  on a1.feed, a2.feed, a1.take, a2.take (four places) gives gears 1/s, plates 2/s, complete with 15
+  belts and 6 hands against 32 and 10. One dial would be new: a duty on a machine, module or stage,
+  or a policy carrying a consumer's under-ask back through a machine by its recipe (A2 or P1).
+- **N9 read on the flat design** (Rory: "that should be something determined by flattened
+  topology when inserters pull from a belt end into a machine"). Elaboration
+  (`_Elab.sushi`): a consumer at a module's edge port is not an end (the belt goes on); the "no end
+  is a buffer" finding stands only where every consumer is a hand off the belt. The judge
+  (`judge.ends.sushi_ends`, called from `judge.calls.judge` when a sushi net is judged whole):
+  each E1 end a sushi net's items reach must feed a buffer's holder whose port takes every item;
+  else finding `sushi-end` naming the items the holder does not take (or, for a machine taking
+  them all, that it blocks the belt when full of one). A finding, no verdict (J1 unchanged).
+  Found, not fixed (router): in tests\test_filtered_pick.py's design the router lays a branch
+  ending at the furnace's hand (copper ore has nowhere to go there) besides the belt to the
+  buffer. The other three sushi details as confirmed: bare `all` (every quality, no fluid:
+  test_N13), no stated lanes is one lane (new test_N7), a mid-belt consumer need not be a buffer
+  (test_N9); "unconfirmed" comments dropped. tests\test_sushi.py.

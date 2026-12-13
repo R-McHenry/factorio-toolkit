@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from ..report import Result
 from . import lanes as lanesmod
 
-__all__ = ["EndRow", "Ends", "find_ends"]
+__all__ = ["EndRow", "Ends", "find_ends", "sushi_ends"]
 
 
 @dataclass(frozen=True)
@@ -121,3 +121,63 @@ def find_ends(carrier_graph, flat, lane_graph=None, catalog=None) -> Ends:
             + ("" if r.end else "; also leaves to "
                + ", ".join(f"{k} ({how})" for k, how in r.leaves)))
     return Ends(rows=tuple(rows), lines=tuple(lines))
+
+
+def sushi_ends(design, flat, ends, catalog=None) -> tuple:
+    """N9 read on the flat design (the owner, 2026-12-13: "that should be something determined
+    by flattened topology when inserters pull from a belt end into a machine"): each end of the
+    layout (``find_ends``: hands take from the cell into a machine or chest, nothing else leaves
+    it) that a sushi net's items reach is the end of that net's belt, and the holder the hands
+    feed must be a buffer's (M32) whose port takes every item of the net. Any other holder there
+    is a finding ``sushi-end`` naming the items with nowhere to go: those it does not take, or,
+    for one that takes them all, that it blocks the belt once it is full of one. A consumer at a
+    module's edge port is no end: the belt goes on. -> findings."""
+    # TEST: N9 a routed sushi belt whose last hand feeds a machine is a finding naming the items
+    #       the machine does not take; one ending at a buffer taking `all` is clean
+    from ..facts import sets as setmod
+    from ..report import Finding
+    out = []
+    for fn in flat.nets:
+        if not fn.sushi or fn.fluid:
+            continue
+        items = sorted({i for c in fn.connections for i in c.items
+                        if not setmod.is_set(i)})
+        holders = []                # (entity key or instance prefix, items, a buffer taking all)
+        for c in fn.connections:
+            if c.role != "consumer":
+                continue
+            port = design.ports.get(c.port) if design is not None else None
+            at = c.machine or (port.instance + "/" if port is not None and port.instance
+                               else None)
+            if at is None:
+                continue
+            ok = False
+            if port is not None and design.buffer_of(c.port) is not None:
+                written = [i for lane in port.items for i in lane]
+                ok = bool(written) and not setmod.takes_all(written, items, catalog)
+            holders.append((at, tuple(c.items), ok))
+
+        def holder(m):
+            return [h for h in holders if h[0] == m or (h[0].endswith("/")
+                                                         and m.startswith(h[0]))]
+        for r in ends:
+            if not r.end or fn.net not in r.nets:
+                continue
+            for m in r.machines:
+                hs = holder(m)
+                if any(ok for _a, _i, ok in hs):
+                    continue
+                its = tuple(i for _a, i_, _ok in hs for i in i_)
+                nowhere = [i for i in items if not setmod.covers_any(its, i, catalog)]
+                x, y = r.cell
+                why = (f"{', '.join(nowhere)} {'have' if len(nowhere) > 1 else 'has'} nowhere "
+                       "to go" if nowhere else "it takes every item, and blocks the belt once "
+                       "it is full of one")
+                out.append(Finding("sushi-end", f"({x}, {y})",
+                                   f"sushi net {fn.net}'s belt ends at ({x}, {y}), where "
+                                   f"{', '.join(r.takers)} take into {m}, which is no buffer "
+                                   f"taking every item: {why} (N9)", step="judge",
+                                   advice="end the belt at a buffer's port that takes every "
+                                   "item (`module NAME buffer`, `port fill: in all`), and seed "
+                                   "or hold the route so the buffer is last"))
+    return tuple(out)

@@ -1,7 +1,10 @@
-# Status 2026-12-13 (corpus pass 22), force research none: ADMITTED at round 1. Part 12 as the owner
-# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
-# settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted as before.
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research
+# none: SCORE 100.0% (the least share of Lua mode at its consumer ends, one `score` line each),
+# complete at round 1. Part 12 as the owner answered it (scores pass 32): no threshold; each
+# consumer end's share of Lua mode is a score the corpus wants to be good; only an end where Lua
+# mode makes nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a
+# score that fell or rose against these by more than 2%.
+# Stored as before.
 # A test of the router: first complete at round 1; 9 nets (8 at the top level); box 68 cells (the
 # design's stated area), 15% of them free before routing, the route laid 8 cells.
 # Measured 2026-12-13 (corpus pass 22; `fk corpus balancer-4x4-rory` and the figures driver), force
@@ -12,7 +15,8 @@
 # 15.000 / 15.000 / 15.000; o3 15.000: 15.000 / 15.000 / 15.000.
 # Least share 100.0% (consumer ends against Lua mode).
 # No judge fault at the ends (C5).
-# `fk corpus` line: balancer-4x4-rory: complete at round 1, least share 100%, meets part 12.
+# `fk corpus` line (on the stored figures): balancer-4x4-rory: complete at round 1, score 100.0%
+# (least share) (as stored, 100.0%).
 source design.fk
 layout layout.fkp
 research none
@@ -23,4 +27,8 @@ own .o0 15
 own .o1 15
 own .o2 15
 own .o3 15
+score .o0 1
+score .o1 1
+score .o2 1
+score .o3 1
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)

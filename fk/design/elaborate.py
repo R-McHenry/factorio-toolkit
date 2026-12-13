@@ -853,11 +853,17 @@ class _Elab:
         - N8: a sushi net carries ``limited "TEXT"``: without the word it is a finding that its
           belt will fill; with the word and no text it is an error (NOT confirmed by the owner:
           NOTES.md), the word stays optional, and its text too, on a net that is not sushi;
-        - N9: every end of its belt is a port of a buffer (M32) that takes every item of the
-          net. A consumer on an edge port is an end of the belt (the belt runs into the port);
-          one on a cell port is a hand taking from the belt on its way, and need not be a buffer
-          (NOT confirmed by the owner: NOTES.md). A net with no buffer end that takes every item
-          is a finding naming the items with nowhere to go.
+        - N9: the end of its belt is read on the flat design (the owner, 2026-12-13: "that
+          should be something determined by flattened topology when inserters pull from a belt
+          end into a machine"): it is where hands take from the belt's last cell into a machine
+          or chest, and that holder must be a buffer's (M32) taking every item of the net. The
+          routed belt is judged so (``fk.judge.ends.sushi_ends``). Here, before routing: a
+          consumer on a module's edge port is not an end (the belt goes on into the module, the
+          player's, to its real end); a buffer port that does not take every item names the
+          items it leaves; and where every consumer is a hand off the belt (a cell port) and none
+          is a buffer taking every item, the belt must end at a hand into something that is not
+          one, a finding naming the items with nowhere to go. A mid-belt consumer need not be a
+          buffer (confirmed by the owner).
         """
         import dataclasses
         from ..facts import sets as setmod
@@ -901,7 +907,7 @@ class _Elab:
                 self.find("limited-text", name, "a sushi net's `limited` says what limits "
                           "what goes onto it", line,
                           advice=f'net {head.path.rsplit("/", 1)[-1]} limited "TEXT": ...')
-            ends, good, taken = [], [], set()                                   # N9
+            ends, good, taken, onward = [], [], set(), False                    # N9
             for n in nets:
                 for c in n.connections:
                     if c.role != M.CONSUMER or uses[c.port] > 1:
@@ -914,16 +920,18 @@ class _Elab:
                         taken |= set(items) - set(short)
                     if buf and not short:
                         good.append(c.port)
+                    elif buf and port.kind == M.EDGE:
+                        ends.append((c.port, short, buf, n.line))
                     elif port.kind == M.EDGE:
-                        ends.append((c.port, short if buf else tuple(items), buf, n.line))
+                        onward = True       # the belt goes on into the module: not an end
             for pp, nowhere, buf, ln in ends:
-                what = "a buffer that does not take" if buf else "no port of a buffer:"
+                what = "a buffer that does not take"
                 self.find("sushi-end", pp, f"an end of sushi net {name}'s belt is {what} "
                           f"{', '.join(nowhere)} {'have' if len(nowhere) > 1 else 'has'} "
                           "nowhere to go", ln,
                           advice="end the belt at a buffer's port that takes every item: "
                           "`port fill: in all @w` in a `module NAME buffer`")
-            if not good:
+            if not good and not onward:
                 nowhere = [i for i in items if i not in taken] or items
                 self.find("sushi-end", name, f"no end of sushi net {name}'s belt is a port of a "
                           f"buffer taking every item: {', '.join(nowhere)} "
@@ -1024,7 +1032,7 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
     # TEST: N7 a net whose port lists `gear, plate` on one lane is sushi; `gear | plate` is not
     # TEST: N8 a sushi net without `limited` is a finding naming the net that says its belt fills
     # TEST: N9 a sushi belt ending at a plain chest names the items with nowhere to go; one
-    #       ending at a buffer port `in all` is clean
+    #       ending at a buffer port `in all` is clean; an edge-port consumer is not an end
     # TEST: M32 nets on the two sides of a buffer's port are not joined
     # TEST: M33 a buffer without a wire port is an error finding
     from ..facts.catalog import Catalog

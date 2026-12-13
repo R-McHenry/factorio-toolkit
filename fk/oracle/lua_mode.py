@@ -63,7 +63,8 @@ from ..design.model import CELL, CONSUMER, DRIVER, EDGE
 from ..judge.table import JudgeRow
 from ..report import Finding
 from . import standin as S
-from .oracle import CHEST_TYPES, MACHINE_TYPES, Measurement, Oracle, OracleError, top_ports
+from .oracle import (CHEST_TYPES, MACHINE_TYPES, Generated, Measurement, Oracle, OracleError,
+                     generated_lines, ground_rows, research_rows, top_ports)
 
 #: the machines that have a recipe (a lab has none)
 CRAFTERS = frozenset({"assembling-machine", "furnace", "rocket-silo"})
@@ -269,7 +270,7 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
                   .replace("__POWER__", str(S.POWER)))
     if got != "ok":
         raise OracleError(f"the Lua mode's power: {got}")
-    things = {}
+    things, p = {}, None
     if layout.entities:
         p = o.place(layout, terrain=terrain)
         if p.dark:
@@ -304,7 +305,8 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
                       .replace("__SURFACE__", S.SURFACE))
         if got != "ok":
             raise OracleError(f"{design.name}: the Lua mode's machines: {got}")
-    idle = labs and not o.research_for(packs)
+    tech = o.research_for(packs) if labs else ""
+    idle = labs and not tech
     got = o._send(_LUA_FREE.replace("__ROWS__", ",".join(
         "{" + f"{ref(k)},{S.lua_items(sorted(routed[k]))},{S.lua_items(sorted(taken.get(k, ())))}"
         + "}" for k in free)).replace("__SURFACE__", S.SURFACE))
@@ -343,11 +345,17 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
             _list(got.get("d"), len(drills))
 
     fill = []                 # per window: what the machines' buffers gained, what was supplied
+    gens = []                 # per window: {(machine ref, item): put in freely} (the report, O2)
+
+    def gen_now():
+        got = json.loads(o._send(_LUA_GEN))
+        return got if isinstance(got, dict) else {}
 
     def window():
         took = [0.0] * len(sinks)
         gave = [0.0] * (len(supplies) + len(drills) + len(labs))
         before, held0, ground0 = read()
+        g0 = gen_now()
         used0 = consumed()
         now = o.tick()
         left_ticks = ticks
@@ -360,6 +368,8 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
             took = [a + b for a, b in zip(took, t)]
             gave = [a + b for a, b in zip(gave, s + [0.0] * len(labs))]
         after, held1, ground1 = read()
+        g1 = gen_now()
+        gens.append({k: v - g0.get(k, 0) for k, v in g1.items() if v - g0.get(k, 0) > 0})
         used1 = consumed()
         lab_rate = {}
         for k, items in labs.items():
@@ -433,6 +443,21 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
                      f"got {'-' if jr.got is None else format(jr.got, '.4g')}")
     for port, why in unmoved:
         lines.append(f"  not moved: {port}: {why}")
+    secs = ticks / 60.0
+    kk = min(k, len(wins))
+    gen = list(ground_rows(p, cat)) if p is not None else []
+    for (port, item), rate in zip(supplies, gave[:len(supplies)]):
+        if rate > 0:
+            gen.append(Generated("supply", port, item, rate * secs, rate))
+    free = {}
+    for w in gens[-kk:]:
+        for key, n in w.items():
+            free[key] = free.get(key, 0.0) + n / kk
+    for key, n in sorted(free.items()):
+        where, _, item = key.rpartition("|")
+        gen.append(Generated("free", where, item, n, n / secs))
+    gen = tuple(gen) + research_rows(o.research, tech)
+    lines += list(generated_lines(gen))
     findings = tuple(Finding("unmoved", port, f"{port}: the script cannot move items for it: {why}")
                      for port, why in unmoved)
     if idle:
@@ -440,7 +465,7 @@ def _run(o, design, table, layout, ticks, warmup, settle_tol, settle_n, settle_m
                              f"{', '.join(packs)}: the labs stand still", warning=True),)
     return Measurement(findings=findings, lines=tuple(lines), rows=tuple(jrows),
                        ticks=ticks * min(k, len(wins)), game_version=o.version,
-                       unmoved=tuple(unmoved))
+                       unmoved=tuple(unmoved), generated=gen)
 
 
 # -- what moves where, and what it reads as (no game: tests\test_oracle_lua_moves.py) ------------
@@ -719,6 +744,9 @@ end)
 rcon.print(ok and 'ok' or tostring(err))
 """
 
+#: what the free-ingredient service has put in so far, {"entity@x,y|item": count} (the report, O2)
+_LUA_GEN = """rcon.print(helpers.table_to_json((storage.fkm and storage.fkm.gen) or {}))"""
+
 _LUA_DRILLS = """
 local s = game.get_surface('__SURFACE__')
 local ok, err = pcall(function()
@@ -804,7 +832,15 @@ for _, f in pairs(storage.fkm.free or {}) do
       if x.type == 'item' and not f.routed[x.name] then
         local want = x.amount * (2 + math.ceil(crafts))
         local have = e.get_item_count(x.name)
-        if have < want then e.insert{name = x.name, count = want - have} end
+        if have < want then
+          local n = e.insert{name = x.name, count = want - have}
+          -- the report only (O2): what went in freely, by machine and item
+          if n > 0 then
+            storage.fkm.gen = storage.fkm.gen or {}
+            local key = e.name .. '@' .. math.floor(e.position.x) .. ',' .. math.floor(e.position.y) .. '|' .. x.name
+            storage.fkm.gen[key] = (storage.fkm.gen[key] or 0) + n
+          end
+        end
       end
     end
     local out = e.get_output_inventory()

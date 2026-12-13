@@ -1,8 +1,10 @@
-# Status 2026-12-13 (corpus pass 22), force research none: ADMITTED on round 4's layout (no round
-# complete today). Part 12 as the owner answered it (2026-12-13): the routed game against Lua mode
-# at every consumer end, within 95%, on a settled measurement; the judge's verdict and short by
-# design are reported, not conditions.
-# Admitted as in oracle pass 19, the same layout, with full-speed asks (no interior rate). No round
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research
+# none: SCORE 96.1% (the least share of Lua mode at its consumer ends, one `score` line each), not
+# complete at any round (round 4's layout measured). Part 12 as the owner answered it (scores pass
+# 32): no threshold; each consumer end's share of Lua mode is a score the corpus wants to be good;
+# only an end where Lua mode makes nothing, or a measurement that did not settle, refuses a score;
+# `fk corpus` says a score that fell or rose against these by more than 2%.
+# Stored as in oracle pass 19, the same layout, with full-speed asks (no interior rate). No round
 # is complete (the gear makers' feeds ask 14.02/s at hand 1); measured on round 4's layout: out_a /
 # out_b 7.994 / 7.994 of Lua mode's 8.322/s (96.1%). Source rewritten in the language forms (corpus
 # pass 22): module lists as `[NAME * N]` with `set X: modules = $p` (M38). Elaborated before and
@@ -17,8 +19,8 @@
 # s1n 9.678: 9.678 / 9.678 / 9.678; s1s 9.678: 9.678 / 9.678 / 9.678.
 # Least share 96.1% (consumer ends against Lua mode).
 # No judge fault at the ends (C5).
-# `fk corpus` line: bay-redbay: not complete (measured on round 4's layout), least share 96%, meets
-# part 12.
+# `fk corpus` line (on the stored figures): bay-redbay: not complete (measured on round 4's layout),
+# score 96.1% (least share) (as stored, 96.1%).
 source design.fk
 layout layout.fkp
 research none
@@ -26,6 +28,8 @@ game 2.1.27
 digest 3e35a35a1532858b
 own .out_a 8.3222
 own .out_b 8.3222
+score .out_a 0.9606
+score .out_b 0.9606
 reason 2026-12-12 | the products leave by each Stack's cell 0 ([0].pl_out, [0].r_out), not [-1] | every Stack grows north from its head, so [-1].pl_out was a mated port and the head's open end was named by no net
 reason 2026-12-12 | one inner net `a` carries the science cell's belt to its three makers; the gear hand-off net `k` ends at the pack makers' same `feed` | two inner nets on one port joined everything into one net
 reason 2026-12-13 | the gear makers' feed states rate=2.3/s on net `a` (g.feed) | it asked the maker's nominal 14.02/s of iron, which no inserter at hand 1 carries (2.712/s); Lua mode measures 1.2 to 2.28/s across the twelve gear makers (research none), so 2.3/s is the most any of them takes

@@ -50,7 +50,26 @@ class ReadWriteTest(_Folder):
         self.assertEqual(e.own, (("c0.fill", 0.8), ("c1.fill", 1.5)))
         self.assertEqual(e.reasons, (("2026-12-01", "ask 1/s to 0.8/s", "Lua mode makes 0.8/s"),))
 
-    def test_C2_an_entry_not_yet_admitted_has_no_layout(self):
+    def test_C1_an_entry_carries_its_score_one_line_for_each_end(self):
+        self.write("source design.fk\nresearch none\nown c0.fill 0.8\nown c1.fill 1.5\n"
+                   "score c0.fill 1\nscore c1.fill 0.87\n")
+        e = E.load(self.folder)
+        self.assertEqual(e.scores, (("c0.fill", 1.0), ("c1.fill", 0.87)))
+        self.assertAlmostEqual(e.least, 0.87)
+        self.write("source design.fk\nresearch none\nscore c0.fill\n")
+        with self.assertRaises(Misuse):
+            E.load(self.folder)
+
+    def test_C1_C4_a_changed_score_needs_no_reason(self):
+        first = E.save(self.entry(own=(("c0.fill", 0.8),), scores=(("c0.fill", 1.0),)),
+                       self.folder)
+        import dataclasses
+        again = E.save(dataclasses.replace(first, scores=(("c0.fill", 0.8765432),)),
+                       self.folder)
+        self.assertEqual(E.load(self.folder).scores, (("c0.fill", 0.8765),))
+        self.assertEqual(again.reasons, ())
+
+    def test_C2_an_entry_not_yet_scored_has_no_layout(self):
         self.write("source design.fk\nresearch none\n")
         e = E.load(self.folder)
         self.assertIsNone(e.layout)
@@ -186,8 +205,15 @@ class ShippedTest(unittest.TestCase):
             with self.subTest(entry=e.name):
                 self.assertTrue(e.game_version.startswith(GAME_VERSION + "."), e.game_version)
 
-    def test_C6_an_admitted_entry_records_its_round_and_own_figures(self):
-        # admission no longer needs a complete round (the owner, 2026-12-13): an entry admitted
+    def test_C1_every_shipped_entry_with_a_layout_carries_a_score_for_each_own_figure(self):
+        for e in self.entries:
+            if not e.layout:
+                continue
+            with self.subTest(entry=e.name):
+                self.assertEqual({p for p, _s in e.scores}, {p for p, _r in e.own})
+
+    def test_C6_a_scored_entry_records_its_round_and_own_figures(self):
+        # a score needs no complete round (the owner, 2026-12-13): an entry scored
         # on the last round's layout records no round, and its reasons say so
         for e in self.entries:
             if not e.layout:

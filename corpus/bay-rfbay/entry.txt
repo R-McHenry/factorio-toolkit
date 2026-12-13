@@ -1,7 +1,10 @@
-# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 2. Part 12 as the owner
-# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
-# settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted as in oracle pass 19, the same layout; f_acid_in reads its meter. Source rewritten in the
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research all:
+# SCORE 100.0% (the least share of Lua mode at its consumer ends, one `score` line each), complete
+# at round 2. Part 12 as the owner answered it (scores pass 32): no threshold; each consumer end's
+# share of Lua mode is a score the corpus wants to be good; only an end where Lua mode makes
+# nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a score that fell
+# or rose against these by more than 2%.
+# Stored as in oracle pass 19, the same layout; f_acid_in reads its meter. Source rewritten in the
 # language forms (corpus pass 22): module lists as `[NAME * N]` with `set X: modules = $p` (M38);
 # FluidChem/FluidAsm pipe ports at the machine's fluid box (`@m.fluid1`/`@m.fluid2`), their `fluid`
 # parameters gone (M39); EECell and BatCell one FluidCell whose machine is a parameter (M37).
@@ -16,7 +19,8 @@
 # s1n 9.479: 9.479 / 9.178 / 9.478; s1s 9.479: 9.479 / 9.189 / 9.478.
 # Least share 100.0% (consumer ends against Lua mode).
 # No judge fault at the ends (C5).
-# `fk corpus` line: bay-rfbay: complete at round 2, least share 100%, meets part 12.
+# `fk corpus` line (on the stored figures): bay-rfbay: complete at round 2, score 100.0% (least
+# share) (as stored, 100.0%).
 source design.fk
 layout layout.fkp
 research all
@@ -25,6 +29,8 @@ game 2.1.27
 digest 3d800c6012190154
 own .out_a 0.8722
 own .out_b 0.8667
+score .out_a 1
+score .out_b 1.0064
 reason 2026-12-13 | admitted at round 2 | measured by fk corpus as it stands once the oracle's fluid residue and not-steady faults were fixed (oracle pass 15): out_a/out_b 0.872/0.867 of their own 0.872/0.867/s
 reason 2026-12-13 | round 2 to None | no round is complete today (the router and judge as they stood on 2026-12-13, another worker's lane-pair changes in progress); admission no longer needs it and the entry is measured on round 4's layout
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.4%)

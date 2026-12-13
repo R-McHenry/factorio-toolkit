@@ -1,10 +1,10 @@
-"""Sushi admission in the corpus (PROVISIONAL: C1, C2, N10; NOTES.md "Sushi admission (corpus
-pass 14)"): a sushi net's connections are admitted on joining, not compared with Lua mode; the
-design's ordinary ends are compared as usual. Scripted figures, no game."""
+"""Sushi nets in the corpus's score (C1, C2, N10): a sushi net's connections are read on
+joining, reported (never a refusal: the owner, 2026-12-13, part 12 has scores and two refusals),
+and have no share; the design's ordinary ends are scored as usual. Scripted figures, no game."""
 import unittest
 from types import SimpleNamespace
 
-from fk.corpus import admit as A
+from fk.corpus import score as A
 from fk.corpus import run as R
 from fk.design.model import CONSUMER, DRIVER
 from fk.judge.table import JudgeRow
@@ -59,58 +59,48 @@ def measurement(red=0.3, missing=(), jams=(), sushi_got=0.0):
     return replace(m, arrived=arrived(missing), jams=tuple(jams))
 
 
-def admit(m, own=None):
+def scored(m, own=None):
     d = design()
     own = own if own is not None else {"red": 0.3}
-    return A.admit(F.entry(own=own), d, F.layout_of(d), table(), own=own, measurement=m,
+    return A.score(F.entry(own=own), d, F.layout_of(d), table(), own=own, measurement=m,
                    judged=F.judged(("mix", True), ("packs", True)))
 
 
-class SushiAdmissionTest(unittest.TestCase):
-    def test_N10_every_item_arrived_and_no_jam_admits(self):
-        a = admit(measurement())
-        self.assertTrue(a.admitted, a.lines)
+class SushiScoreTest(unittest.TestCase):
+    def test_N10_every_item_arrived_and_no_jam_is_joined(self):
+        a = scored(measurement())
+        self.assertFalse(a.refused, a.lines)
         self.assertEqual([r[0] for r in a.rows], ["red"])          # only the ordinary end
         self.assertEqual({(n, p, j) for n, p, _i, j in a.sushi},
                          {("mix", "a1.feed", True), ("mix", "a2.feed", True),
                           ("mix", "end.fill", True)})
+        self.assertEqual(a.findings, ())
 
-    def test_N10_sushi_consumers_are_not_compared_with_lua_mode(self):
-        # Lua mode's figures for the mix's consumers (0.3, 0.3, 0) are given; the routed oracle
-        # reads something else there: no comparison, still admitted
-        a = admit(measurement(sushi_got=2.0),
+    def test_N10_sushi_consumers_have_no_share(self):
+        # Lua mode's figures for the mix's consumers are given; the routed oracle reads
+        # something else there: no share
+        a = scored(measurement(sushi_got=2.0),
                   own={"red": 0.3, "a1.feed": 0.3, "a2.feed": 0.3, "end.fill": 0.0})
-        self.assertTrue(a.admitted, a.lines)
+        self.assertEqual([r[0] for r in a.rows], ["red"])
+        self.assertAlmostEqual(a.least, 1.0)
 
-    def test_N10_an_item_not_arrived_refuses_naming_item_and_port(self):
-        a = admit(measurement(missing={("a2.feed", "iron-gear-wheel")}))
-        self.assertFalse(a.admitted)
-        self.assertEqual([(f.code, f.where) for f in a.findings],
-                         [("sushi-not-joined", "a2.feed")])
+    def test_N10_an_item_not_arrived_is_reported_naming_item_and_port(self):
+        a = scored(measurement(missing={("a2.feed", "iron-gear-wheel")}))
+        self.assertFalse(a.refused)
+        self.assertEqual([(f.code, f.where, f.warning) for f in a.findings],
+                         [("sushi-not-joined", "a2.feed", True)])
         self.assertIn("iron-gear-wheel", a.findings[0].msg)
+        self.assertIn(("mix", "a2.feed", False), {(n, p, j) for n, p, _i, j in a.sushi})
 
-    def test_N10_the_end_buffer_must_see_every_item(self):
-        a = admit(measurement(missing={("end.fill", "copper-plate")}))
-        self.assertFalse(a.admitted)
-
-    def test_N10_a_consumer_the_oracle_read_nothing_for_refuses(self):
-        m = measurement()
-        from dataclasses import replace
-        m = replace(m, arrived=tuple(x for x in m.arrived if x[1] != "a1.feed"))
-        a = admit(m)
-        self.assertFalse(a.admitted)
-        self.assertIn("sushi-not-joined", [f.code for f in a.findings])
-
-    def test_N10_a_jam_refuses_even_with_every_item_arrived(self):
-        a = admit(measurement(jams=("mix",)))
-        self.assertFalse(a.admitted)
+    def test_N10_a_jam_is_reported_not_refused(self):
+        a = scored(measurement(jams=("mix",)))
+        self.assertFalse(a.refused)
         self.assertIn(("sushi-jam", "mix"), [(f.code, f.where) for f in a.findings])
 
-    def test_C2_the_ordinary_end_downstream_is_compared_as_usual(self):
-        a = admit(measurement(red=0.2))
-        self.assertFalse(a.admitted)
-        self.assertEqual([(f.code, f.where) for f in a.findings],
-                         [("outside-oracle-tolerance", "red")])
+    def test_C1_the_ordinary_end_downstream_is_scored_as_usual(self):
+        a = scored(measurement(red=0.2))
+        self.assertFalse(a.refused)
+        self.assertAlmostEqual(a.least, 0.2 / 0.3)
 
     def test_C4_a_sushi_consumer_is_never_short_by_design(self):
         got = A.short_by_design(design(), table(), {"red": 0.3, "a1.feed": 0.0,

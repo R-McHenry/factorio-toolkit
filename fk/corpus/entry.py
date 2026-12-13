@@ -1,10 +1,10 @@
-"""A corpus entry: a design and its layout (C2, C4).
+"""A corpus entry: a design, its layout and its score (C1, C2, C4).
 
-An entry is a folder: its source (``design.fk``), its admitted layout (``layout.fkp``), its
+An entry is a folder: its source (``design.fk``), its scored layout (``layout.fkp``), its
 build script where it has one, and ``entry.txt``, a list of lines:
 
     source design.fk              the design (a path inside the folder)
-    layout layout.fkp             its admitted layout, once admitted
+    layout layout.fkp             the routed layout its score was measured on
     script build.py               its build script, where it has one
     research none                 the force it is built and measured for (F2): none, all, or
                                   technology names, NAME,NAME (required: never assumed)
@@ -12,6 +12,9 @@ build script where it has one, and ``entry.txt``, a list of lines:
     game 2.1.27                   the game version it was measured on (C3)
     digest 3f2a...                the digest of its source when it was last saved (C4)
     own PORT RATE                 one line for each Lua-mode figure (O7)
+    score PORT SHARE              one line for each consumer end: what the routed layout
+                                  carried in the oracle over its own figure (C1); the least
+                                  of them is the entry's score
     reason DATE | what | why      one line for each change, newest last (C4)
 
 Blank lines and ``#`` comments are free.
@@ -33,7 +36,7 @@ ENTRY_FILE = "entry.txt"
 class Entry:
     name: str
     source: str                     # the path of its .fk
-    layout: str | None              # the path of its admitted .fkp, None until admitted
+    layout: str | None              # the path of its scored .fkp, None until scored
     script: str | None = None       # its build script, where it has one
     round: int | None = None        # the round it passed at (C6)
     own: tuple = ()                 # ((port, items per second), ...): its Lua-mode figures (O7)
@@ -41,6 +44,13 @@ class Entry:
     reasons: tuple = ()             # ((date, what changed, why), ...) (C4)
     digest: str = ""                # the digest of ``source`` as last saved (C4)
     research: str = ""              # the force's research (F2): "none", "all" or "a,b"
+    #: ((port, share), ...): each consumer end's share of its own figure, as last measured (C1)
+    scores: tuple = ()
+
+    @property
+    def least(self) -> float | None:
+        """The entry's score: the least of its ends' shares (C1); None: never scored."""
+        return min(s for _p, s in self.scores) if self.scores else None
 
 
 def root() -> str:
@@ -82,7 +92,7 @@ def load(folder: str) -> Entry:
         raise Misuse(f"corpus: no {ENTRY_FILE} in {folder}") from None
     f = {"source": None, "layout": None, "script": None, "round": None, "game": "",
          "digest": "", "research": ""}
-    own, reasons = [], []
+    own, reasons, scores = [], [], []
     for n, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("#"):
@@ -108,6 +118,14 @@ def load(folder: str) -> Entry:
             if len(parts) != 2:
                 raise Misuse(f"{path}:{n}: own is `own PORT RATE`")
             own.append((parts[0], float(parts[1])))
+        elif word == "score":
+            parts = rest.split()
+            try:
+                scores.append((parts[0], float(parts[1])))
+                if len(parts) != 2:
+                    raise ValueError
+            except (ValueError, IndexError):
+                raise Misuse(f"{path}:{n}: score is `score PORT SHARE`") from None
         elif word == "reason":
             parts = [p.strip() for p in rest.split("|")]
             if len(parts) != 3:
@@ -126,7 +144,7 @@ def load(folder: str) -> Entry:
     return Entry(name=os.path.basename(folder), source=at(f["source"]), layout=at(f["layout"]),
                  script=at(f["script"]), round=f["round"], own=tuple(own),
                  game_version=f["game"], reasons=tuple(reasons), digest=f["digest"],
-                 research=f["research"])
+                 research=f["research"], scores=tuple(scores))
 
 
 def _rel(folder, path):
@@ -149,6 +167,7 @@ def text_of(entry: Entry, folder: str) -> str:
     if entry.digest:
         out.append(f"digest {entry.digest}")
     out += [f"own {p} {r:g}" for p, r in entry.own]
+    out += [f"score {p} {round(s, 4):g}" for p, s in entry.scores]
     out += [f"reason {d} | {w} | {y}" for d, w, y in entry.reasons]
     return "\n".join(out) + "\n"
 

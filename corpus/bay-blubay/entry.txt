@@ -1,7 +1,10 @@
-# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
-# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
-# settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted as in oracle pass 19, the same layout. Short by design (out_a / out_b ask 3.1985/s, Lua
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research all:
+# SCORE 98.9% (the least share of Lua mode at its consumer ends, one `score` line each), complete at
+# round 4. Part 12 as the owner answered it (scores pass 32): no threshold; each consumer end's
+# share of Lua mode is a score the corpus wants to be good; only an end where Lua mode makes
+# nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a score that fell
+# or rose against these by more than 2%.
+# Stored as in oracle pass 19, the same layout. Short by design (out_a / out_b ask 3.1985/s, Lua
 # mode 3.156/s) is reported only. f_gas_in reads what the plastic plants draw of their full-speed
 # ask (the metered driver, oracle pass 19): the gap there is the judge grading a capacity at full
 # speed (A2). Source rewritten in the language forms (corpus pass 22): module lists as `[NAME * N]`
@@ -21,7 +24,8 @@
 # Least share 98.9% (consumer ends against Lua mode).
 # Judge faults at ends (C5, 5%): f_gas_in judge 105.772, oracle 97.260; s0n judge 2.644, oracle
 # 2.422.
-# `fk corpus` line: bay-blubay: complete at round 4, least share 99%, meets part 12.
+# `fk corpus` line (on the stored figures): bay-blubay: complete at round 4, score 98.9% (least
+# share) (as stored, 98.9%).
 source design.fk
 layout layout.fkp
 research all
@@ -30,6 +34,8 @@ game 2.1.27
 digest 051add9cd913e69f
 own .out_a 3.1556
 own .out_b 3.1556
+score .out_a 1.0141
+score .out_b 0.9894
 reason 2026-12-13 | brought in, not admitted | brought from the prototype's bay-blubay, rewritten as fk source; complete at round 4 and the routed oracle meets Lua mode, but Lua mode makes 3.156 of the 3.1985/s asked at each end (short by design, C4; left uncorrected)
 reason 2026-12-13 | round 4 to None | no round is complete today (the router and judge as they stood on 2026-12-13, another worker's lane-pair changes in progress); admission no longer needs it and the entry is measured on round 4's layout
 reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)

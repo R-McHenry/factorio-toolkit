@@ -1,7 +1,10 @@
-# Status 2026-12-13 (corpus pass 22), force research none: ADMITTED at round 4. Part 12 as the owner
-# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
-# settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted as before.
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research
+# none: SCORE 98.3% (the least share of Lua mode at its consumer ends, one `score` line each),
+# complete at round 4. Part 12 as the owner answered it (scores pass 32): no threshold; each
+# consumer end's share of Lua mode is a score the corpus wants to be good; only an end where Lua
+# mode makes nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a
+# score that fell or rose against these by more than 2%.
+# Stored as before.
 # A test of the router: first complete at round 4; 1 nets (1 at the top level); box 1512 cells (the
 # routed layout's bounds), 96% of them free before routing, the route laid 435 cells.
 # Measured 2026-12-13 (corpus pass 22; `fk corpus hourglass-32to32` and the figures driver), force
@@ -35,7 +38,8 @@
 # 2.000 / 2.000 / 2.000.
 # Least share 98.3% (consumer ends against Lua mode).
 # No judge fault at the ends (C5).
-# `fk corpus` line: hourglass-32to32: complete at round 4, least share 98%, meets part 12.
+# `fk corpus` line (on the stored figures): hourglass-32to32: complete at round 4, score 98.3%
+# (least share) (as stored, 98.3%).
 source design.fk
 layout layout.fkp
 research none
@@ -74,4 +78,36 @@ own c6.fill 2
 own c7.fill 2
 own c8.fill 2
 own c9.fill 2
+score c0.fill 1
+score c1.fill 1
+score c10.fill 1
+score c11.fill 1
+score c12.fill 1
+score c13.fill 1
+score c14.fill 1
+score c15.fill 1
+score c16.fill 1
+score c17.fill 0.9833
+score c18.fill 1
+score c19.fill 1
+score c2.fill 1
+score c20.fill 1
+score c21.fill 1
+score c22.fill 1
+score c23.fill 1
+score c24.fill 1
+score c25.fill 1
+score c26.fill 1
+score c27.fill 1
+score c28.fill 1
+score c29.fill 1
+score c3.fill 1
+score c30.fill 1
+score c31.fill 1
+score c4.fill 1
+score c5.fill 1
+score c6.fill 1
+score c7.fill 1
+score c8.fill 1
+score c9.fill 1
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 98.3%)

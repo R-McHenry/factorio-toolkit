@@ -198,8 +198,12 @@ Rails are not covered.
   net; it is shown wherever the net is reported. The toolkit lays no limit and checks none. The
   router lays unfiltered hands from a sushi net; filtering them is the player's, by circuit. A
   sushi net without the word is a finding that names the net and says its belt will fill.
-- **N9.** Every end of a sushi net's belt is a port of a buffer (M32) that takes every item of
-  the net. An end that is not is a finding naming the items with nowhere to go.
+- **N9.** The end of a sushi net's belt is read on the flat design: a cell of the belt that
+  hands take from into a machine or a chest, and that nothing else leaves. What they feed there
+  is a buffer (M32) whose port takes every item of the net. An end that is not is a finding
+  naming the items with nowhere to go, or, where a machine there takes every item, saying that
+  it blocks the belt. A consumer at a module's edge port is not an end: the belt goes on into
+  the module. A consumer that takes from the belt on its way need not be a buffer.
 - **N10.** A sushi net owes joining only: each driver of an item reaches each consumer of that
   item, and every item reaches the end. Its rates are not asked or judged, and the verdict says
   so for that net. The carriers needed for the sum of its rates are not worked out.
@@ -225,7 +229,10 @@ Rails are not covered.
   grades against it. No other figure is used for either purpose.
 - **A4.** A net's asks are met when both of these hold: each connection alone can carry its
   figure, and all the net's connections together can carry the net's total at the same time,
-  with no connection above its figure.
+  with no connection above its figure. A driver is owed no more than the net's consumers draw: a
+  driver offering more than is taken is never short. A net joined across a module's ports (J7)
+  owes all its connections together no more than its own consumers draw and its own drivers
+  give, whatever the ports between its parts state (A5).
 - **A5.** A player may write `rate=` on any connection. On a consumer it is the connection's
   figure. On a driver it is what the connection supplies. Where a net crosses from one module to
   another, the port on each side has its own figure. The player makes them match or leaves them
@@ -411,6 +418,10 @@ Rails are not covered.
   each recipe makes when every route carries all that is asked of it. It has O5's shape. It
   says nothing about any route. A connection the script cannot move items for is listed in the
   result.
+- **O8.** The oracle reports what it generated for a measurement: the ground it laid (each
+  resource, its cells and amount, stand-in or the given terrain), what each supplied driver gave
+  by item and amount, the ingredients it put into machines freely, and the research it granted.
+  The report is part of the measurement and is printed with it.
 
 ## 11. Default policies
 
@@ -430,24 +441,27 @@ Rails are not covered.
 ## 12. The corpus
 
 - **C1.** The corpus is a measure of the router. It gives two results for each design: whether
-  it routes complete, as the judge grades it, and at which round; and, for each consumer, what
-  the routed layout carries in the oracle as a share of the design's own figure in Lua mode.
-  The share is the route's result with the design's capacity taken out. Whether it routes
-  complete is reported; it is not a condition of admission.
-- **C2.** A design is admitted when its layout, routed at the last round if no round is
-  complete, is built in the oracle's bare world and, on a settled measurement, every consumer
-  end measures within the oracle tolerance of the design's own figure in Lua mode, and every
-  intermittent connection carries its rate. How much of its ask the design makes is no bar,
-  but an end where Lua mode makes nothing admits nothing. The judge's figures against the game
-  (C5) are reported beside it. An entry is the design and its layout. Reach modes, including
-  balance, are checked by the judge's connection test and are not measured in the oracle. No
-  admission is made on a measurement that did not settle.
+  it routes complete, as the judge grades it, and at which round; and its score: for each
+  consumer end, what the routed layout carries in the oracle as a share of the design's own
+  figure in Lua mode, and the least of those shares. The share is the route's result with the
+  design's capacity taken out. There is no threshold: every score is one the corpus wants to be
+  good.
+- **C2.** An entry is the design, its layout and its score. The layout, routed at the last round
+  if no round is complete, is built in the oracle's bare world and measured, and each consumer
+  end's share is stored with the entry. Two things refuse a score: an end where Lua mode makes
+  nothing, and a measurement that did not settle. Everything else is reported beside the score
+  and refuses nothing: whether it routes complete and at which round, how much of its ask the
+  design makes (C4), an intermittent connection against its rate alone, the judge's connection
+  test for the reach modes (which are not measured in the oracle), a sushi net's joining (N10),
+  and the judge's figures against the game (C5). The report says when a score fell or rose
+  against the stored one by more than measurement noise.
 - **C3.** The supported game is Factorio 2.1. The corpus is measured again when that version
   changes. An entry states the force it is built and measured for (F2); an entry without one
   is an error.
 - **C4.** A corpus design, its asks or its rounds change only for a reason from the design,
-  written in the entry. A design that does not make an ask in Lua mode is reported as short by
-  design; it is admitted on the route against Lua mode.
+  written in the entry. A score changes with each measurement and needs no reason. A design that
+  does not make an ask in Lua mode is reported as short by design; its score is the route
+  against Lua mode.
 - **C5.** The judge is accurate when its figure is within the judge tolerance of the oracle's,
   above or below. A larger gap is a fault in the judge or the lane physics, not in the design.
   The comparison is taken at the design's ends, the connections its top level names in a net,
@@ -456,9 +470,9 @@ Rails are not covered.
   meters there is not compared.
 - **C6.** The corpus is routed in a few rounds of increasing effort. A design passes at the
   first round that meets its asks, and the result records which round that was.
-- **C7.** The oracle tolerance and the judge tolerance are configuration, held in the same
-  place as A7's. A second tolerance, reported only, marks a design that would be admitted at it
-  but not at the oracle tolerance.
+- **C7.** The judge tolerance, the score's noise (the move in a share that the report calls a
+  fall or a rise) and the mark under which an ask is reported short by design are configuration,
+  held in the same place as A7's. None of them refuses a score.
 
 ## 13. The layout and the game
 

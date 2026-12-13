@@ -73,7 +73,8 @@ from . import standin as S
 
 __all__ = ["adopt", "OracleError", "Measurement", "Connection", "Placement", "Oracle", "measure", "pool",
            "SURFACE", "FORCE", "CHUNK", "SUSHI_TRICKLE", "JAM_SHARE", "sushi_nets", "sushi_line",
-           "jam_of", "carry", "fluid_amount", "MAX_WINDOWS"]
+           "jam_of", "carry", "fluid_amount", "MAX_WINDOWS", "Generated", "generated_lines",
+           "ground_rows", "research_rows"]
 
 SURFACE, FORCE = S.SURFACE, S.FORCE
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -156,6 +157,76 @@ class Measurement(Result):
     #: ``measure``: True once the factory settled (O4); False when it never did within its
     #: bound, so its figures are no steady state (finding ``not-steady``); None: not tested
     steady: bool | None = None
+    #: what the oracle generated for the measurement, outside the design (O2, O8; the owner on
+    #: proposal 14, 2026-12-13: "it could raise some report about what items it generated"):
+    #: ``Generated`` rows, the window's from ``measured``, the research from ``measure``
+    generated: tuple = ()
+
+    @property
+    def generated_lines(self) -> tuple:
+        """The ``generated`` rows as report lines (``generated_lines``)."""
+        return generated_lines(self.generated)
+
+
+class Generated(NamedTuple):
+    """One thing the oracle generated for a measurement (O2), outside the design.
+
+    ``kind``: ``ground`` (resources laid: ``where`` says stand-in or terrain and the drills on
+    it, ``amount`` the cells, ``rate`` the amount on each cell), ``supply`` (a driver end topped
+    up or metered: ``where`` its port, ``amount`` what left it over the window, ``rate`` per
+    second), ``free`` (ingredients put into a machine freely: a machine driver no net feeds, or
+    the rest of a routed machine's recipe; ``where`` the machine), ``research`` (``where``
+    ``force`` for the stated research, ``labs`` for the technology started so labs consume, its
+    prerequisites marked researched; ``item`` its name)."""
+    kind: str
+    where: str
+    item: str
+    amount: float | None = None
+    rate: float | None = None
+
+
+def generated_lines(rows) -> tuple:
+    """The report of what the oracle generated (O2): one line for each row."""
+    # TEST: O2 the report names the ground laid, each supply and free ingredient by item and rate,
+    #       and the research
+    out = []
+    for g in rows:
+        if g.kind == "ground":
+            out.append(f"generated: ground {g.item} on {g.amount:g} cells, {g.rate:g} each "
+                       f"({g.where})")
+        elif g.kind == "supply":
+            out.append(f"generated: supply at {g.where}: {g.item} {g.rate:.3f}/s "
+                       f"({g.amount:g} in the window)")
+        elif g.kind == "free":
+            out.append(f"generated: free {g.item} into {g.where}: {g.rate:.3f}/s "
+                       f"({g.amount:g} in the window)")
+        elif g.kind == "research":
+            out.append(f"generated: research {g.item}" + (
+                " (the force's stated research)" if g.where == "force" else
+                " started for the labs, its prerequisites marked researched"))
+        else:
+            out.append(f"generated: {g.kind} {g.where} {g.item} {g.amount} {g.rate}")
+    return tuple(out)
+
+
+def ground_rows(placement, catalog) -> tuple:
+    """The ``ground`` rows of a placement (O2): each resource laid, its cells, and on what."""
+    laid = {}
+    for res, _x, _y, amount in placement.ground:
+        n, amounts = laid.get(res, (0, set()))
+        laid[res] = (n + 1, amounts | {amount})
+    drills = {}
+    for key, th in placement.things.items():
+        if catalog.kind(th.name) == "mining-drill":
+            r = th.attrs.get("resource") or "?"
+            drills[r] = drills.get(r, 0) + 1
+    out = []
+    for res, (n, amounts) in sorted(laid.items()):
+        d = drills.get(res, 0) if placement.ground_from == "stand-in" else sum(drills.values())
+        out.append(Generated("ground", f"{placement.ground_from}"
+                             + (f", under {d} drill{'' if d == 1 else 's'}" if d else ""),
+                             res, float(n), float(max(amounts))))
+    return tuple(out)
 
 
 class Thing(NamedTuple):
@@ -211,6 +282,7 @@ class Connection:
     sushi: bool = False
     inp: dict = field(default_factory=dict)     # a machine's input slots at the last boundary
     inp0: dict = field(default_factory=dict)    # ... at the window's start
+    gen: dict = field(default_factory=dict)     # a machine: items put in freely this window
 
 
 @dataclass
@@ -236,6 +308,8 @@ class Placement:
     findings: tuple = ()
     resolved: object = None           # (design, table) the connections were found for
     repower: bool = False
+    ground: tuple = ()                # the resources laid: ((resource, x, y, amount), ...)
+    ground_from: str = ""             # "stand-in" (no terrain: each drill on its own) or "terrain"
 
 
 # -- helpers ---------------------------------------------------------------------------------------
@@ -589,7 +663,8 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         extent = world.box(cat)
         area = (extent[0] - 2, extent[1] - 2, extent[2] + 2, extent[3] + 2)
         self._send(S.lua_generate((area[0] - 64, area[1] - 64, area[2] + 64, area[3] + 64)))
-        self._lay_ground(ground(things, cat, terrain, t, area, layout.name))
+        laid = ground(things, cat, terrain, t, area, layout.name)
+        self._lay_ground(laid)
         bp = blueprint.to_blueprint(world, cat)
         built = self._send(S.lua_paste(blueprint.encode(bp), S.anchor(extent)))
         if not built.isdigit():
@@ -607,7 +682,9 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         p = Placement(id=len(self.placements),
                       name=layout.name or f"placement{len(self.placements)}",
                       at=(x, y, rot), box=area, layout=world, things=things, tile=tile,
-                      built=int(built), revived=revived, original=original, transform=t)
+                      built=int(built), revived=revived, original=original, transform=t,
+                      ground=tuple(laid),
+                      ground_from="terrain" if terrain is not None else "stand-in")
         self.placements.append(p)
         if design is not None and table is not None:
             self._connections(p, design, table)
@@ -1115,6 +1192,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
             for c in p.connections.values():
                 c.acc, c.seen = {}, set()
                 c.inp0 = dict(c.inp)
+                c.gen = {}
         self._window = 0
 
     def _service(self, dt, now, reset=False):
@@ -1194,6 +1272,8 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
                     e.acc["cycles"] = e.acc.get("cycles", 0.0) + cyc - e.cyc
                 e.pf, e.cyc = pf, cyc
                 e.inp = _counts(g.get("inp"))
+                for it, k in _counts(g.get("gave")).items():     # the report only (O2)
+                    e.gen[it] = e.gen.get(it, 0) + k
                 if g.get("recipe"):
                     e.acc["recipe"] = g["recipe"]
                 continue
@@ -1284,12 +1364,32 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         arrived, jams, lines = self._sushi_read(p, design, table, rows, secs, recipes, findings)
         m = Measurement(findings=tuple(findings), rows=tuple(rows), ticks=self._window,
                         game_version=self.version, arrived=arrived, jams=jams,
+                        generated=self._generated(p, secs),
                         lines=tuple(lines.get(i) or (f"{x.port} ({x.role}): asked {x.asked:.3f}, "
                                     "got " + ("-" if x.got is None else f"{x.got:.3f}"))
                                     for i, x in enumerate(rows))
                         + tuple(f.text() for f in findings if f.code in ("sushi-jam", "sushi-full")))
         self._open_window()
         return m
+
+    def _generated(self, p, secs) -> tuple:
+        """What the oracle generated over the window (O2): the ground under the placement, what
+        left each supplied driver end, what went freely into each machine. -> ``Generated``
+        rows."""
+        out = list(ground_rows(p, self.catalog))
+        free = {}
+        for c in sorted(p.connections.values(), key=lambda c: c.name):
+            if c.role == DRIVER and c.kind != "machine" and c.mode in ("top", "meter"):
+                for it, n in sorted(c.acc.items()):
+                    if isinstance(n, (int, float)) and n > 0:
+                        out.append(Generated("supply", c.port, it, float(n), n / secs))
+            if c.kind == "machine":
+                for it, n in c.gen.items():
+                    free[(c.key, it)] = free.get((c.key, it), 0) + n
+        for (key, it), n in sorted(free.items()):
+            if n > 0:
+                out.append(Generated("free", key, it, float(n), n / secs))
+        return tuple(out)
 
     def _sushi_read(self, p, design, table, rows, secs, recipes, findings):
         """A sushi net's rows read as joining (N10; provisional, NOTES.md "Third corpus
@@ -1644,7 +1744,8 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
         packs = sorted({i for c in p.connections.values() if c.kind == "machine"
                         and o.catalog.kind(c.stand or c.entity) == "lab" for i in c.items})
         idle = []
-        if packs and not o.research_for(packs):  # a lab consumes only while research runs
+        tech = o.research_for(packs) if packs else ""
+        if packs and not tech:                  # a lab consumes only while research runs
             idle.append(Finding("lab-idle", ",".join(packs), "no technology left to research "
                                 f"takes {', '.join(packs)}: the labs stand still (research "
                                 "fewer technologies)", warning=True))
@@ -1704,5 +1805,17 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
     sushi = sushi_nets(design, table)
     if sushi:
         head += (sushi_line(sushi),)
-    return dataclasses.replace(m, rows=tuple(rows), lines=head + tuple(m.lines),
+    gen = tuple(m.generated) + research_rows(research, tech)
+    return dataclasses.replace(m, rows=tuple(rows), generated=gen,
+                               lines=head + tuple(m.lines) + generated_lines(gen),
                                findings=tuple(m.findings) + tuple(idle))
+
+
+def research_rows(research, tech="") -> tuple:
+    """The ``research`` rows of the report (O2): the force's stated research, and the technology
+    started for the labs."""
+    r = research if isinstance(research, str) else ",".join(research or ())
+    out = (Generated("research", "force", r or "none"),)
+    if tech:
+        out += (Generated("research", "labs", tech),)
+    return out

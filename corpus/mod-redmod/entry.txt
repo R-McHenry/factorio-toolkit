@@ -1,7 +1,10 @@
-# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
-# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
-# settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted as in oracle pass 19, the same layout. coal_in and gas_in: the plastic plants draw less
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research all:
+# SCORE 99.7% (the least share of Lua mode at its consumer ends, one `score` line each), complete at
+# round 4. Part 12 as the owner answered it (scores pass 32): no threshold; each consumer end's
+# share of Lua mode is a score the corpus wants to be good; only an end where Lua mode makes
+# nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a score that fell
+# or rose against these by more than 2%.
+# Stored as in oracle pass 19, the same layout. coal_in and gas_in: the plastic plants draw less
 # than their full-speed asks (A2), listed as judge faults at driver ends. Source rewritten in the
 # language forms (corpus pass 22): module lists as `[NAME * N]` with `set X: modules = $p` (M38);
 # FluidChem/FluidAsm pipe ports at the machine's fluid box (`@m.fluid1`/`@m.fluid2`), their `fluid`
@@ -17,7 +20,8 @@
 # Least share 99.7% (consumer ends against Lua mode).
 # Judge faults at ends (C5, 5%): coal_in judge 3.166, oracle 2.978; gas_in judge 63.324, oracle
 # 59.789.
-# `fk corpus` line: mod-redmod: complete at round 4, least share 100%, meets part 12.
+# `fk corpus` line (on the stored figures): mod-redmod: complete at round 4, score 99.7% (least
+# share) (as stored, 99.7%).
 source design.fk
 layout layout.fkp
 research all
@@ -26,6 +30,8 @@ game 2.1.27
 digest f03471ee8e350a1c
 own .r_a 2.5222
 own .r_b 2.0889
+score .r_a 1
+score .r_b 0.9973
 reason 2026-12-13 | cells corrected to the prototype's layout: plastic cell (fast + two long takes, coal under the plastic belt), green cell fast feeds | the rewritten cells were the 4.337/s shortfall; the old layout's cells route
 reason 2026-12-13 | admitted at round 4; own .r_b 2.0944 to 2.0889 | Lua mode today under the entry's force
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 99.7%)

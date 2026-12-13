@@ -1,7 +1,10 @@
-# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
-# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
-# settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted under the owner's rule: the design makes 77% of its ask in Lua mode (out 0.733 of 0.95/s)
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research all:
+# SCORE 98.5% (the least share of Lua mode at its consumer ends, one `score` line each), complete at
+# round 4. Part 12 as the owner answered it (scores pass 32): no threshold; each consumer end's
+# share of Lua mode is a score the corpus wants to be good; only an end where Lua mode makes
+# nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a score that fell
+# or rose against these by more than 2%.
+# Stored under the owner's rule: the design makes 77% of its ask in Lua mode (out 0.733 of 0.95/s)
 # and the route carries 98.5% of that (0.722/s). Complete at round 4 again today (no round was
 # complete in oracle pass 19, with c1/ga/0 n.feed and s.feed 'can carry 3.64 of 6/s'); the layout
 # stored is today's round 4. The drivers carry no rate, so the judge's figures at them are what the
@@ -28,7 +31,8 @@
 # 17.383.
 # Short by design at 95% (reported only, no condition): asks 0.95/s, the design makes 0.7333/s in
 # Lua mode (77.2%, under 95%).
-# `fk corpus` line: bay-efbay: complete at round 4, least share 98%, meets part 12.
+# `fk corpus` line (on the stored figures): bay-efbay: complete at round 4, score 98.5% (least
+# share) (as stored, 98.5%).
 source design.fk
 layout layout.fkp
 research all
@@ -36,6 +40,7 @@ round 4
 game 2.1.27
 digest 3ddae89c45416d1d
 own .out 0.7333
+score .out 0.9849
 reason 2026-12-13 | round 4 to None | no round is complete today (the router and judge as they stood on 2026-12-13, another worker's lane-pair changes in progress); admission no longer needs it and the entry is measured on round 4's layout
 reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 98.5%)
 reason 2026-12-13 | round None to 4 | complete first at round 4 today

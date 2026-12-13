@@ -1055,6 +1055,7 @@ Asked against got for each connection (O5): ``rows`` are ``fk.judge.table.JudgeR
 | `arrived` | `tuple` | `()` |
 | `jams` | `tuple` | `()` |
 | `steady` | `bool | None` | `None` |
+| `generated` | `tuple` | `()` |
 
 ### `Plan`
 

@@ -1,11 +1,11 @@
 """O4 steadiness (oracle pass 15): a measurement counts only once the design's ends agree over
 three windows and the items the layout holds have stopped growing or falling; one that never
-settles within its bound says so, and the corpus admits nothing on it (C2). Scripted windows, no
+settles within its bound says so, and the corpus gives no score on it (C2). Scripted windows, no
 game."""
 import dataclasses
 import unittest
 
-from fk.corpus import admit as A
+from fk.corpus import score as A
 from fk.design.model import DRIVER
 from fk.oracle import oracle as O
 from tests import _oracle_fakes as F
@@ -109,22 +109,24 @@ class WindowsTest(unittest.TestCase):
 
 
 class AdmitTest(unittest.TestCase):
-    def test_C2_O4_a_not_steady_measurement_is_not_admitted(self):
+    def test_C2_O4_a_not_steady_measurement_is_refused(self):
         rows = [F.row("c0", 1.0)]
         d = F.design(["c0"])
         m = dataclasses.replace(F.measurement(*rows), steady=False)
-        a = A.admit(F.entry(own={"c0": 1.0}), d, F.layout_of(d), F.table(F.ask("c0")),
+        a = A.score(F.entry(own={"c0": 1.0}), d, F.layout_of(d), F.table(F.ask("c0")),
                     own={"c0": 1.0}, measurement=m, judged=F.judged(("n", True)))
-        self.assertFalse(a.admitted)
+        self.assertTrue(a.refused)
+        self.assertIsNone(a.least)
         self.assertIn("not-steady", [f.code for f in a.findings])
 
     def test_C2_O4_a_steady_one_is(self):
         rows = [F.row("c0", 1.0)]
         d = F.design(["c0"])
         m = dataclasses.replace(F.measurement(*rows), steady=True)
-        a = A.admit(F.entry(own={"c0": 1.0}), d, F.layout_of(d), F.table(F.ask("c0")),
+        a = A.score(F.entry(own={"c0": 1.0}), d, F.layout_of(d), F.table(F.ask("c0")),
                     own={"c0": 1.0}, measurement=m, judged=F.judged(("n", True)))
-        self.assertTrue(a.admitted, a.lines)
+        self.assertFalse(a.refused, a.lines)
+        self.assertAlmostEqual(a.least, 1.0)
 
 
 if __name__ == "__main__":

@@ -27,7 +27,7 @@ from . import lanes as lanesmod
 from . import leaks as leaksmod
 from . import reach as reachmod
 from . import shortfall as shortmod
-from .ends import Ends, find_ends
+from .ends import Ends, find_ends, sushi_ends
 from .table import Judged, JudgeNet, JudgeRow, verdict_of
 
 __all__ = ["judge", "judge_unit", "judge_net", "net_met", "ends"]
@@ -56,6 +56,7 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
     # TEST: N8 a net's `limited` text is on its judge line
     # TEST: N11 a loop (the end buffer's out port drives the net) is judged as any net from the
     #       buffer's out port to its in port
+    # TEST: N9 a routed sushi belt ending at a hand into a machine is a finding, no verdict
     # TEST: J8 a wire or a circuit condition on an inserter changes no verdict: nothing in
     #       fk.judge reads a wire, a signal or a setting's condition
     cat = _catalog(catalog)
@@ -76,6 +77,10 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
         nets.append(jn)
         found += fs
         lines.append(_line(jn, net_rows))
+    if only is None and any(fn.sushi and not fn.fluid for fn in flat.nets):
+        # N9 on the flat design: where a sushi belt ends, a buffer takes every item; a finding,
+        # no verdict (J1's three things are unchanged)
+        found += sushi_ends(design, flat, find_ends(g, flat, lg, cat).rows, cat)
     verdict = verdict_of(nets)
     lines.append(verdict.line())
     return Judged(rows=tuple(rows), nets=tuple(nets), verdict=verdict, findings=tuple(found),
@@ -221,6 +226,13 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
                           sushi=fn.sushi, limit=fn.limit)
             return [], jn, findings
     rows = []
+    # what the net's consumers draw at most: the steady ones together, or one intermittent one
+    # alone (A6); None with no consumer. A driver offering more than that is never short (the
+    # owner, 2026-12-13: "There ideally should not be friction in overdelivering at each point")
+    draw = None
+    if consumers:
+        draw = max(sum(c.figure for c in consumers if not c.intermittent),
+                   max((c.figure for c in consumers if c.intermittent), default=0.0))
     gated = leaksmod.lane_gate(lg, flat, fn) if not fn.fluid else set()
     for c in solid:
         a, t = flows.alone.get(c.port), flows.together.get(c.port)
@@ -238,8 +250,11 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
             # the drivers offer more than it, is not itself short: that is the consumers' or the
             # net's shortfall, and charging it to the drivers carried it onto connections whose
             # route can carry their figure (bay-ldsbay fe1, bay-redbay iron: furnace takes
-            # "can carry 0/s")
-            met = config.met(c.figure, a or 0.0)
+            # "can carry 0/s"). Nor is a driver whose own figure is above what the net's
+            # consumers draw (a module port's written rate across a crossing, A5): it is held to
+            # the draw; its row keeps its figure (A3)
+            # TEST: A4 a driver offering more than its net's consumers draw is met at the draw
+            met = config.met(c.figure if draw is None else min(c.figure, draw), a or 0.0)
         else:
             met = config.met(c.figure, a or 0.0) and config.met(c.figure, t or 0.0)
         rows.append(JudgeRow(net=fn.net, port=c.port, role=c.role, asked=c.figure, alone=a,

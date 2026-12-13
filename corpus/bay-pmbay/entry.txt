@@ -1,7 +1,10 @@
-# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
-# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
-# settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted as in oracle pass 19, the same layout (Lua mode 1.494 of the 1.51/s ask, reported only).
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research all:
+# SCORE 101.1% (the least share of Lua mode at its consumer ends, one `score` line each), complete
+# at round 4. Part 12 as the owner answered it (scores pass 32): no threshold; each consumer end's
+# share of Lua mode is a score the corpus wants to be good; only an end where Lua mode makes
+# nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a score that fell
+# or rose against these by more than 2%.
+# Stored as in oracle pass 19, the same layout (Lua mode 1.494 of the 1.51/s ask, reported only).
 # Source rewritten in the language forms (corpus pass 22): module lists as `[NAME * N]` with `set X:
 # modules = $p` (M38); FluidChem/FluidAsm pipe ports at the machine's fluid box
 # (`@m.fluid1`/`@m.fluid2`), their `fluid` and `fx` parameters gone (M39); the plastic cell's net
@@ -18,7 +21,8 @@
 # 7.102: 7.102 / 7.072 / 7.100; s2s 7.102: 7.102 / 7.061 / 7.100.
 # Least share 101.1% (consumer ends against Lua mode).
 # No judge fault at the ends (C5).
-# `fk corpus` line: bay-pmbay: complete at round 4, least share 101%, meets part 12.
+# `fk corpus` line (on the stored figures): bay-pmbay: complete at round 4, score 101.1% (least
+# share) (as stored, 101.1%).
 source design.fk
 layout layout.fkp
 research all
@@ -26,5 +30,6 @@ round 4
 game 2.1.27
 digest 1a5866ca37c94a3b
 own .out 1.4944
+score .out 1.0112
 reason 2026-12-13 | admitted, layout stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 101.1%)
 reason 2026-12-13 | design rewritten in the language forms (M36, M38, M39) | the same entities, ports and nets elaborated (corpus pass 22); instance parameters change, so the content key changes

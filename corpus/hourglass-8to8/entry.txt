@@ -1,7 +1,10 @@
-# Status 2026-12-13 (corpus pass 22), force research none: ADMITTED at round 1. Part 12 as the owner
-# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
-# settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted as before.
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research
+# none: SCORE 100.0% (the least share of Lua mode at its consumer ends, one `score` line each),
+# complete at round 1. Part 12 as the owner answered it (scores pass 32): no threshold; each
+# consumer end's share of Lua mode is a score the corpus wants to be good; only an end where Lua
+# mode makes nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a
+# score that fell or rose against these by more than 2%.
+# Stored as before.
 # A test of the router: first complete at round 1; 1 nets (1 at the top level); box 315 cells (the
 # routed layout's bounds), 95% of them free before routing, the route laid 57 cells.
 # Measured 2026-12-13 (corpus pass 22; `fk corpus hourglass-8to8` and the figures driver), force
@@ -15,7 +18,8 @@
 # p6.take 0.800: 0.800 / 0.800 / 0.800; p7.take 0.800: 0.800 / 0.800 / 0.800.
 # Least share 100.0% (consumer ends against Lua mode).
 # No judge fault at the ends (C5).
-# `fk corpus` line: hourglass-8to8: complete at round 1, least share 100%, meets part 12.
+# `fk corpus` line (on the stored figures): hourglass-8to8: complete at round 1, score 100.0% (least
+# share) (as stored, 100.0%).
 source design.fk
 layout layout.fkp
 research none
@@ -30,4 +34,12 @@ own c4.fill 0.8
 own c5.fill 0.8
 own c6.fill 0.8
 own c7.fill 0.8
+score c0.fill 1
+score c1.fill 1
+score c2.fill 1
+score c3.fill 1
+score c4.fill 1
+score c5.fill 1
+score c6.fill 1
+score c7.fill 1
 reason 2026-12-13 | layout re-stored | part 12 as the owner answered it (2026-12-13): the routed game matches Lua mode within 95% at every consumer end on a settled measurement (least share 100.0%)

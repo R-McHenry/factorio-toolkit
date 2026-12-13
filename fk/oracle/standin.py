@@ -229,7 +229,8 @@ rcon.print(helpers.table_to_json(out))
 #: one boundary's service: ops {'t', unit, item, n}: n < 0 tops the chest up to __TOP__ stacks,
 #: else inserts n; {'d', unit, n}: n < 0 drains, else removes up to n; {'k', unit, mode}: a
 #: machine's products_finished and recipe, its ingredients topped up (machine-in) or its output
-#: emptied (machine-out). Each -> {have, put | took, free, half | pf, recipe}.
+#: emptied (machine-out). Each -> {have, put | took, free, half | pf, recipe, gave}; ``gave``:
+#: what the service inserted into the machine freely, by item (the oracle's report, O2).
 #: a lab's research never ends in the oracle: it is set back before it would finish, and started
 #: again if it did (``lua_research_for`` names it in storage)
 LUA_KEEP_RESEARCH = """
@@ -263,13 +264,17 @@ for i, op in ipairs({__OPS__}) do
     if r then
       if type(r.name) == 'string' then rn = r.name elseif r.name then rn = r.name.name end
     end
+    local gave = {}
     if op[3] == 'machine-in' and r then
       local rp = prototypes.recipe[rn]
       for _, ing in pairs(rp.ingredients) do
         if ing.type == 'item' then
           local want = math.max(ing.amount * 20, prototypes.item[ing.name].stack_size)
           local have = e.get_item_count(ing.name)
-          if have < want then e.insert{name = ing.name, count = want - have} end
+          if have < want then
+            local n = e.insert{name = ing.name, count = want - have}
+            if n > 0 then gave[ing.name] = (gave[ing.name] or 0) + n end
+          end
         end
       end
     elseif op[3] == 'machine-out' then
@@ -283,7 +288,10 @@ for i, op in ipairs({__OPS__}) do
           if ing.type == 'item' and not routed[ing.name] then
             local want = math.max(ing.amount * 20, prototypes.item[ing.name].stack_size)
             local have = e.get_item_count(ing.name)
-            if have < want then e.insert{name = ing.name, count = want - have} end
+            if have < want then
+              local n = e.insert{name = ing.name, count = want - have}
+              if n > 0 then gave[ing.name] = (gave[ing.name] or 0) + n end
+            end
           end
         end
       end
@@ -292,7 +300,8 @@ for i, op in ipairs({__OPS__}) do
     -- what stands in its input slots: a sushi net's consumer is read as an item arriving
     local oki, ii = pcall(function() return e.get_inventory(defines.inventory.crafter_input) end)
     out[i] = {pf = okp and pf or 0, recipe = rn or '', bp = e.bonus_progress or 0,
-              prod = e.productivity_bonus or 0, inp = (oki and ii) and contents(ii) or {}}
+              prod = e.productivity_bonus or 0, inp = (oki and ii) and contents(ii) or {},
+              gave = gave}
   elseif op[1] == 'f' then
     -- a fluid end: op = {'f', ref, fluid, mode, allowance, pad, reset}
     local f = e.get_fluid_segment_fluid(1)

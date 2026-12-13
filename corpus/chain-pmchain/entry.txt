@@ -1,7 +1,10 @@
-# Status 2026-12-13 (corpus pass 22), force research all: ADMITTED at round 4. Part 12 as the owner
-# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
-# settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted as in oracle pass 19, the same layout (Lua mode 0.739 of the 0.75/s ask, reported only).
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research all:
+# SCORE 101.5% (the least share of Lua mode at its consumer ends, one `score` line each), complete
+# at round 4. Part 12 as the owner answered it (scores pass 32): no threshold; each consumer end's
+# share of Lua mode is a score the corpus wants to be good; only an end where Lua mode makes
+# nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a score that fell
+# or rose against these by more than 2%.
+# Stored as in oracle pass 19, the same layout (Lua mode 0.739 of the 0.75/s ask, reported only).
 # Source rewritten in the language forms (corpus pass 22): module lists as `[NAME * N]` with `set X:
 # modules = $p` (M38); FluidChem/FluidAsm pipe ports at the machine's fluid box
 # (`@m.fluid1`/`@m.fluid2`), their `fluid` parameters gone (M39); PlasCell without `ug`,
@@ -16,7 +19,8 @@
 # / 47.556 / 51.257; pm 0.750: 0.750 / 0.739 / 0.750.
 # Least share 101.5% (consumer ends against Lua mode).
 # No judge fault at the ends (C5).
-# `fk corpus` line: chain-pmchain: complete at round 4, least share 102%, meets part 12.
+# `fk corpus` line (on the stored figures): chain-pmchain: complete at round 4, score 101.5% (least
+# share) (as stored, 101.5%).
 source design.fk
 layout layout.fkp
 research all
@@ -24,6 +28,7 @@ round 4
 game 2.1.27
 digest a5087565bb5c7605
 own .pm 0.7389
+score .pm 1.015
 reason 2026-12-13 | cells corrected to the prototype's layout: plastic cell, green cell fast feeds, module belt north | the rewritten cells were the 4.337/s shortfall, and the module belt ran against its ports
 reason 2026-12-13 | round 4 recorded, not admitted | complete at round 4; Lua mode makes 0.7389 of the 0.75/s ask (short by design, C4)
 reason 2026-12-13 | own figures re-measured in Lua mode (oracle pass 19) | the own figure is the design's in Lua mode today under the entry's force (C2); .pm 0.75 to 0.7389

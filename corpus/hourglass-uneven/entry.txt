@@ -1,10 +1,13 @@
-# Status 2026-12-13 (corpus pass 22), force research none: NOT ADMITTED at round 1. Part 12 as the
-# owner answered it (2026-12-13): the routed game against Lua mode at every consumer end, within
-# 95%, on a settled measurement; the judge's verdict and short by design are reported, not
-# conditions.
-# Not admitted, as in oracle pass 19 and on the router and judge after router pass 18 (fitted lane
-# rules out): round 1 is complete with p0 laid once, and the game gives c6.fill 1.0 of Lua mode's
-# 1.15/s (87%), c7.fill 1.1, p0.take 2.2 of its 2.4/s. The judge's plain busy-lane bound (min of the
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research
+# none: SCORE 87.0% (the least share of Lua mode at its consumer ends, one `score` line each),
+# complete at round 1. Part 12 as the owner answered it (scores pass 32): no threshold; each
+# consumer end's share of Lua mode is a score the corpus wants to be good; only an end where Lua
+# mode makes nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a
+# score that fell or rose against these by more than 2%.
+# Score 87%, as in oracle pass 19 and on the router and judge after router pass 18 (fitted lane
+# rules out; not admitted under the 95% rule before scores pass 32): round 1 is complete with p0
+# laid once, and the game gives c6.fill 1.0 of Lua mode's 1.15/s (87%), c7.fill 1.1, p0.take 2.2
+# of its 2.4/s. The judge's plain busy-lane bound (min of the
 # hand's rate and the lane's room) grades p0 at 2.4/s where the game drops 2.2/s: a judge fault at
 # p0.take and c6.fill (C5). Judge pass 16 had admitted it with p0 laid twice under the fitted
 # busy-lane rule, now gone.
@@ -22,8 +25,10 @@
 # Least share 87.0% (consumer ends against Lua mode).
 # Judge faults at ends (C5, 5%): p0.take judge 2.400, oracle 2.200; c6.fill judge 1.150, oracle
 # 1.000.
-# `fk corpus` line: hourglass-uneven: complete at round 1, least share 87%, does not meet part 12.
+# `fk corpus` line (on the stored figures): hourglass-uneven: complete at round 1, score 87.0%
+# (least share) (as stored, 87.0%).
 source design.fk
+layout layout.fkp
 research none
 round 1
 game 2.1.27
@@ -36,5 +41,14 @@ own c4.fill 1.15
 own c5.fill 1.15
 own c6.fill 1.15
 own c7.fill 1.15
+score c0.fill 1
+score c1.fill 1
+score c2.fill 1
+score c3.fill 1
+score c4.fill 1
+score c5.fill 1
+score c6.fill 0.8696
+score c7.fill 0.9565
 reason 2026-12-13 | admitted at round 1 | the router's hands take the busy-lane rule: p0 gets a second hand; the game meets every consumer (100%)
 reason 2026-12-13 | layout withdrawn: not admitted | routed 87% of Lua mode at c6.fill on today's round-1 layout (the router and judge in change)
+reason 2026-12-13 | layout stored with its score (scores pass 32) | the layout measured in corpus pass 22 (round 1), its figures as stored then: part 12 has no threshold, every entry carries its score

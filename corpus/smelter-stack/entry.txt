@@ -1,7 +1,10 @@
-# Status 2026-12-13 (corpus pass 22), force research none: ADMITTED at round 2. Part 12 as the owner
-# answered it (2026-12-13): the routed game against Lua mode at every consumer end, within 95%, on a
-# settled measurement; the judge's verdict and short by design are reported, not conditions.
-# Admitted as in oracle pass 19 (the same layout, round 2). ore3.take judge 2.5 / oracle 2.294 is
+# Status 2026-12-13 (scores pass 32, from the stored figures of corpus pass 22), force research
+# none: SCORE 98.7% (the least share of Lua mode at its consumer ends, one `score` line each),
+# complete at round 2. Part 12 as the owner answered it (scores pass 32): no threshold; each
+# consumer end's share of Lua mode is a score the corpus wants to be good; only an end where Lua
+# mode makes nothing, or a measurement that did not settle, refuses a score; `fk corpus` says a
+# score that fell or rose against these by more than 2%.
+# Stored as in oracle pass 19 (the same layout, round 2). ore3.take judge 2.5 / oracle 2.294 is
 # the full-speed-ask case: the ore net asks the furnaces' nominal 7.5/s while box1 caps them at
 # 7.2/s.
 # A test of the router: first complete at round 2; 72 nets (3 at the top level); box 574 cells (the
@@ -13,7 +16,8 @@
 # 2.500 / 2.489 / 2.500; ore3.take 2.500: 2.500 / 2.300 / 2.294.
 # Least share 98.7% (consumer ends against Lua mode).
 # Judge faults at ends (C5, 5%): ore3.take judge 2.500, oracle 2.294.
-# `fk corpus` line: smelter-stack: complete at round 2, least share 99%, meets part 12.
+# `fk corpus` line (on the stored figures): smelter-stack: complete at round 2, score 98.7% (least
+# share) (as stored, 98.7%).
 source design.fk
 layout layout.fkp
 research none
@@ -21,6 +25,7 @@ round 2
 game 2.1.27
 digest 7d5b343d587eda41
 own box1.fill 7.2722
+score box1.fill 0.987
 reason 2026-12-12 | plates ask 7.5/s to 7.2/s at box1 | Lua mode makes 7.28/s of the 7.5/s the 24 furnaces nominally make (the three ore chests and the coal chest are metered at exactly the furnaces' need), so the ask is short by design (C4)
 reason 2026-12-12 | own figures listed for the consumer ends only | C2 counts the consumers; the drivers' figures were listed by mistake
 reason 2026-12-13 | digest renewed: design.fk was edited after the stored digest (3e65...) was written, with no entry of the edit | its asks are as before (box1.fill 7.2/s, own figure 7.2/s, ore 3 x 2.5/s, coal 0.54/s); this refresh admits a fresh route of the text as it stands
