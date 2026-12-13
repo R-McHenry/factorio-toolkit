@@ -147,10 +147,11 @@ def _idmap(ids):
 
 def cover_power(layout, targets=None, *, ids=None, pole="small-electric-pole", standing=(),
                 switches=(), keep_off=frozenset(), name="power", catalog=None) -> Cover:
-    """Lay poles so every target that runs on electricity is in a pole's supply area (Q4).
+    """Lay poles so every target on the grid is in a pole's supply area (Q4): what runs on
+    electricity and what feeds it (a generator, a solar panel, an accumulator, an energy
+    interface: ``areas.on_the_grid``), so a factory's source stands on its network.
 
-    ``targets``: entity keys to serve (default: every entity of ``layout`` that runs on
-    electricity). ``ids``: {entity key: power net id} (``Design.power`` through
+    ``targets``: entity keys to serve (default: every entity of ``layout`` on the grid). ``ids``: {entity key: power net id} (``Design.power`` through
     ``fk.design.power.id_of_entity``; default: one id; a target the map leaves out is of id 0).
     ``standing``: keys of poles in ``layout`` that are worked around and counted as serving,
     never moved or removed (Q3, S3). ``switches``: ((switch key, connector, power net id), ...)
@@ -172,9 +173,9 @@ def cover_power(layout, targets=None, *, ids=None, pole="small-electric-pole", s
     def id_of(key):
         return idm.get(key, DEFAULT_ID)
 
-    # what runs on electricity, and which of it is a target
+    # what is on the grid (draws or feeds), and which of it is a target
     elec = {k: e for k, e in ents.items()
-            if not A.is_pole(cat, e.name) and A.runs_on_electricity(e, cat)}
+            if not A.is_pole(cat, e.name) and A.on_the_grid(e, cat)}
     if targets is None:
         tkeys = [k for k in sorted(elec, key=A.natkey) if k not in standing]
     else:
@@ -536,7 +537,9 @@ def _judge(layout, cat, tkeys, tid, switches, reach_keys=frozenset(), idle_of=No
     for t in sorted(tkeys, key=A.natkey):
         if t not in served:
             want = f" of power net {tid[t]}" if t in tid else ""
-            findings.append(Finding(UNSERVED, t, f"not in the supply area of a pole{want}",
+            src = (": a source of power that is on no network"
+                   if A.feeds_electricity(ents[t], cat) else "")
+            findings.append(Finding(UNSERVED, t, f"not in the supply area of a pole{want}{src}",
                                     step="cover power"))
 
     # networks (Q6): one for each id
@@ -577,14 +580,16 @@ def _judge(layout, cat, tkeys, tid, switches, reach_keys=frozenset(), idle_of=No
 def check_power(layout, targets=None, *, ids=None, switches=(), catalog=None) -> tuple:
     """The same findings from a layout as it stands, whatever laid it (Q11, B10).
 
-    The poles are every electric pole of ``layout`` (the id of one is its ``power`` attribute),
+    The targets (default) are every entity on the grid: what draws power and what feeds it, so
+    a source no pole supplies is reported unserved (Q4, Q10). The poles are every electric pole
+    of ``layout`` (the id of one is its ``power`` attribute),
     joined by the layout's copper wires; a layout with no copper wire at all is read as joined by
     reach. ``ids``, when given, makes a target served only by a pole of its own id."""
     cat = catalog or Catalog.load()
     ents = layout.entities
     idm = _idmap(ids)
     elec = {k: e for k, e in ents.items()
-            if not A.is_pole(cat, e.name) and A.runs_on_electricity(e, cat)}
+            if not A.is_pole(cat, e.name) and A.on_the_grid(e, cat)}
     if targets is None:
         tkeys = sorted(elec, key=A.natkey)
     else:

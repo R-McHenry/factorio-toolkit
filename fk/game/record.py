@@ -15,6 +15,7 @@ from dataclasses import dataclass
 
 from ..layout import key_owner
 from .match import placed
+from .swaps import upgrades_in_place
 
 __all__ = ["Row", "Record", "load", "save", "update", "dropped", "FILE"]
 
@@ -81,13 +82,22 @@ def _net(key: str) -> str | None:
 
 def update(record: Record, changed) -> Record:
     """The record after a write: rows added for what it laid, rows dropped for what it
-    removed."""
+    removed. A row on a cell where the write laid an upgrade of it (``swaps``: the game swaps
+    the one for the other in place) is taken over by the new row: the cell holds one entity."""
     rows = {(r.cell, r.name): r for r in record.rows}
     for cell, name in changed.removed:
         rows.pop((tuple(cell), name), None)
+    by_cell = {}
+    for (c, n) in rows:
+        by_cell.setdefault(c, []).append(n)
+    now = {(tuple(c), n) for c, n, _k in changed.laid}
     for cell, name, key in changed.laid:
-        rows[(tuple(cell), name)] = Row(tuple(cell), name, key, _net(key),
-                                        getattr(changed, "by", "") or changed.call, changed.tick)
+        cell = tuple(cell)
+        for old in by_cell.get(cell, ()):
+            if (cell, old) not in now and upgrades_in_place(old, name):
+                rows.pop((cell, old), None)
+        rows[(cell, name)] = Row(cell, name, key, _net(key),
+                                 getattr(changed, "by", "") or changed.call, changed.tick)
     return Record(tuple(rows.values()))
 
 
@@ -97,9 +107,18 @@ def dropped(record: Record, layout, at=(0, 0, 0), of: str | None = None) -> tupl
     cell the layout holds), never what a paste elsewhere laid (every row when the layout has no
     name; with ``of``, the rows of pastes
     whose name starts with it) whose cell and name the layout, pasted at ``at``, no longer
-    has."""
+    has. A row whose cell the layout fills with an upgrade of it (``swaps``: assembling-machine-2
+    over -1, a red belt over a yellow one) is not dropped: a paste of the layout swaps it in
+    place, and ordering it out would take it away instead (X11)."""
     lay = placed(layout, at)
     have = {(tuple(lay.xy(e)), e.name) for e in lay.entities.values()}
+    names_at = {}
+    for c, n in have:
+        names_at.setdefault(c, set()).add(n)
+
+    def kept(r):
+        return (r.cell, r.name) in have or any(upgrades_in_place(r.name, n)
+                                               for n in names_at.get(r.cell, ()))
     if of is not None:
         scope = lambda r: str(r.by or "").startswith(of)        # noqa: E731
     elif layout.name:
@@ -110,6 +129,6 @@ def dropped(record: Record, layout, at=(0, 0, 0), of: str | None = None) -> tupl
         scope = lambda r: r.by == layout.name or r.by in here        # noqa: E731
     else:
         scope = lambda r: True                                       # noqa: E731
-    return tuple(r for r in record.rows if scope(r) and (r.cell, r.name) not in have)
+    return tuple(r for r in record.rows if scope(r) and not kept(r))
 
 # TEST: X17 there is one record; an entity is the toolkit's exactly when the record has it

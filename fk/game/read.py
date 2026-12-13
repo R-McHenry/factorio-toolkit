@@ -74,7 +74,10 @@ def from_rows(dump: dict, box, *, catalog=None) -> Reading:
         catalog = Catalog.load()
     node = Node("reading")
     usable, skipped = [], []
-    for row in sorted(dump.get("rows") or (), key=lambda r: (r["y"], r["x"], r["n"])):
+    # one place may hold two rows of one name: a ghost over an ordered-out entity (a paste over
+    # it with ghosts); the standing or ordered-out one comes first, the ghost second (``#2``)
+    for row in sorted(dump.get("rows") or (),
+                      key=lambda r: (r["y"], r["x"], r["n"], bool(r.get("g")))):
         name, gx, gy = row["n"], row["x"], row["y"]
         d = int(row.get("d") or 0)
         if not catalog.has_entity(name):
@@ -158,6 +161,13 @@ def attrs_of(items, catalog) -> list:
     ents = []
     for i, (row, cell, d) in enumerate(items, 1):
         e = dict(_plain(row.get("bp") or {}))
+        # the toolkit's key in the tags (``src``) is no attribute and a reading keys by cell: two
+        # rows may carry one (a ghost over an ordered-out entity, two builds' route pieces), so
+        # it is left out and each row is keyed by its number (X1: a reading never refuses a
+        # state the game can be in)
+        tags = e.get("tags")
+        if isinstance(tags, dict) and "src" in tags:
+            e["tags"] = {k: v for k, v in tags.items() if k != "src"}
         e.update(entity_number=i, name=row["n"],
                  position={"x": row["x"], "y": row["y"]})
         if d:
@@ -169,14 +179,8 @@ def attrs_of(items, catalog) -> list:
                                        catalog, Node("bp"), owner="?")
     except NotImplementedError:
         return [_fallback_attrs(e) for e in ents]
-    pool = {}
-    for e in lay.entities.values():
-        pool.setdefault((lay.xy(e), e.name), []).append(e.attrs)
-    out = []
-    for (row, cell, d) in items:
-        got = pool.get((tuple(cell), row["n"]))
-        out.append(got.pop(0) if got else ())
-    return out
+    by_key = {k: e.attrs for k, e in lay.entities.items()}
+    return [by_key.get(f"?/{i}", ()) for i in range(1, len(items) + 1)]
 
 
 def _fallback_attrs(ent: dict) -> tuple:

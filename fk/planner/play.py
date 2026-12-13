@@ -31,6 +31,7 @@ import dataclasses
 import os
 from dataclasses import dataclass, field
 
+from ..report import Misuse
 from . import conditions as C
 from .plan import (Action, Block, Plan, Trigger, Wait, VIEW_WORDS, parse as parse_plan)
 from .record import ActionRow, IntervalRow, PlayRecord, ViewRow, INTERVAL_TICKS
@@ -65,8 +66,10 @@ class State:
     next_at: int | None = None      # a repeating trigger: when it looks again
     laid: object = None             # the (cell, name) pairs an action laid
     ordered: object = None          # the (cell, name) pairs it ordered out (still standing then)
-    built: int | None = None        # when none of what it laid was a ghost any more, and none of
-                                    # what it ordered out still stood
+    upgrading: object = None        # the (cell, old name) pairs a paste marked for upgrade
+    built: int | None = None        # when none of what it laid was a ghost any more, none of
+                                    # what it ordered out still stood, and every upgrade it
+                                    # marked was done (the old name gone from its cell)
 
     @property
     def line(self) -> int:
@@ -222,7 +225,8 @@ class Play:
         for s in self.walk():
             if s.kind == "action" and s.done is not None and s.built is None \
                     and s.laid is not None and not (s.laid & look.ghost_cells) \
-                    and not ((s.ordered or frozenset()) & look.standing_cells):
+                    and not ((s.ordered or frozenset()) & look.standing_cells) \
+                    and not ((s.upgrading or frozenset()) & look.standing_cells):
                 s.built = now
                 k = self._by_row.get(id(s))
                 if k is not None:
@@ -264,7 +268,8 @@ class Play:
         out = set()
         for s in self.walk():
             if s.kind == "action" and s.done is not None and s.built is None:
-                out |= (s.laid or frozenset()) | (s.ordered or frozenset())
+                out |= (s.laid or frozenset()) | (s.ordered or frozenset()) | (
+                    s.upgrading or frozenset())
         return frozenset(out)
 
     def look(self, now: int, read, act) -> bool:
@@ -333,6 +338,11 @@ class Play:
             s.laid = frozenset((tuple(c), n) for c, n, *_k in laid) if laid else frozenset()
             ordered = getattr(res, "ordered", None)
             s.ordered = frozenset((tuple(c), n) for c, n in ordered) if ordered else frozenset()
+            # a paste over an entity of the same group (assembling-machine-2 over -1) only marks
+            # it for upgrade: built waits until the old name is gone from the cell (K16, X10)
+            upgrading = getattr(res, "upgrading", None)
+            s.upgrading = frozenset((tuple(c), n) for c, n, *_t in upgrading) if upgrading \
+                else frozenset()
             row = ActionRow(a.name, a.line, a.text, s.started if s.started is not None else now,
                             now, res)
             self._by_row[id(s)] = len(self._actions)
@@ -362,7 +372,9 @@ class Play:
                         "laid": None if s.laid is None else sorted(
                             [list(c), n] for c, n in s.laid),
                         "ordered": None if s.ordered is None else sorted(
-                            [list(c), n] for c, n in s.ordered)})
+                            [list(c), n] for c, n in s.ordered),
+                        "upgrading": None if s.upgrading is None else sorted(
+                            [list(c), n] for c, n in s.upgrading)})
         if out and self._made:      # the made counts a flow reads ride on the first entry (K8)
             out[0]["made"] = [[t, m] for t, m in self._made]
         return out
@@ -380,6 +392,8 @@ class Play:
             s.laid = None if lid is None else frozenset((tuple(c), n) for c, n in lid)
             od = e.get("ordered")
             s.ordered = None if od is None else frozenset((tuple(c), n) for c, n in od)
+            up = e.get("upgrading")
+            s.upgrading = None if up is None else frozenset((tuple(c), n) for c, n in up)
             if s.kind == "trigger" and s.fired and not s.children:
                 body = self._build(s.item.do, s.place + (0,), s, 0)
                 s.children = [body]
@@ -565,10 +579,16 @@ def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
 
 
 def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: str = ".",
-         folder: str | None = None):
+         folder: str | None = None, interval: int = INTERVAL_TICKS):
     """Play a plan on the planner. Returns the play's ``fk.planner.record.PlayRecord``.
     ``plan`` is a ``Plan`` or its text; ``record`` a path the record is saved to; ``echo(line)``
-    gets each line as it is made."""
+    gets each line as it is made; ``base_dir`` is where the plan's file names are read from;
+    ``interval`` is the record's fixed interval of game time in ticks (K19; default one game
+    minute, 3600)."""
+    interval = int(interval)
+    if interval < 1:
+        raise Misuse(f"play: the record's interval is a whole number of ticks, at least 1, got "
+                     f"{interval}")
     from . import checkpoints
     from . import record as rec
     if isinstance(plan, str):
@@ -603,7 +623,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
         nonlocal last_sample
         row = rec.sample(game)
         # one row each game minute: the first sample past each boundary (K19)
-        if last_sample is None or row.tick // INTERVAL_TICKS > last_sample // INTERVAL_TICKS \
+        if last_sample is None or row.tick // interval > last_sample // interval \
                 or not intervals:
             intervals.append(row)
             last_sample = row.tick
@@ -615,7 +635,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
 
     def look_at(t):
         row = rec.sample(game)
-        if last_sample is None or t // INTERVAL_TICKS > last_sample // INTERVAL_TICKS:
+        if last_sample is None or t // interval > last_sample // interval:
             sample_now()
         cur = [row]
 
@@ -636,7 +656,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
         ended, acted = look_at(now)
         while not ended:
             nxt = p.next_look(now)
-            tick_sample = ((now // INTERVAL_TICKS) + 1) * INTERVAL_TICKS
+            tick_sample = ((now // interval) + 1) * interval
             stops = [t for t in (nxt, tick_sample, p.end) if t is not None]
             target = min(stops)
             game.run_to(target)

@@ -49,6 +49,8 @@ class Changed(Result):
     wires: tuple = ()               # ((colour, end, end), ...) wires added or cut
     ordered: tuple = ()             # ((cell, name), ...) ordered out, still standing
     by: str = ""                    # the paste's name, for the record (X17)
+    upgrading: tuple = ()           # ((cell, name, to), ...) a paste marked for upgrade, still
+                                    # standing as ``name`` until robots swap it (X10, K16)
 
 
 # -- shared ---------------------------------------------------------------------------------------
@@ -91,15 +93,17 @@ def _tile(cell):
 
 
 def _finish(game, call: str, args, *, by="", laid=(), removed=(), changed=(), wires=(),
-            ordered=(), findings=(), lines=()) -> Changed:
+            ordered=(), upgrading=(), findings=(), lines=()) -> Changed:
     """Build the ``Changed`` of a write, log it (X16) and update the record (X17)."""
     tick = game.tick()
     ch = Changed(call=call, tick=tick, laid=tuple(laid), removed=tuple(removed),
                  changed=tuple(changed), wires=tuple(wires), ordered=tuple(ordered),
-                 by=by or call, findings=tuple(findings), lines=tuple(lines))
+                 by=by or call, upgrading=tuple(upgrading), findings=tuple(findings),
+                 lines=tuple(lines))
     game.log(call, args, {"laid": [[list(c), n, k] for c, n, k in ch.laid],
                           "removed": [[list(c), n] for c, n in ch.removed],
                           "ordered": [[list(c), n] for c, n in ch.ordered],
+                          "upgrading": [[list(c), n, t] for c, n, t in ch.upgrading],
                           "changed": [[list(c) if c else None, n, f, o, v]
                                       for c, n, f, o, v in ch.changed],
                           "wires": ch.wires}, tick)
@@ -245,13 +249,23 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
         if cell is not None:
             marked.append((cell, row["n"]))
     marked = tuple(dict.fromkeys(marked))
+    # what the paste only marked for upgrade (no ghost, nothing ordered out): it stands as it
+    # was until robots swap it, and the paste is not built before (K16); a free paste swaps it
+    upgrading = []
+    if not now_free:
+        for row in res.get("upgrading") or ():
+            cell = _cell_of_row(catalog, row)
+            if cell is not None:
+                upgrading.append((cell, row["n"], row.get("to") or ""))
+        if upgrading:
+            lines.append(f"paste {by}: {len(upgrading)} marked for upgrade")
     wires = tuple((w.colour, w.a, w.b) for w in sending.wires if w.colour == "copper")
     if now_free:
         removed, ordered = marked, ()
     else:
         removed, ordered = (), marked
     return _finish(game, "paste", {"name": by, "at": list(at), "entities": len(laid)}, by=by,
-                   laid=laid, removed=removed, ordered=ordered, wires=wires,
+                   laid=laid, removed=removed, ordered=ordered, upgrading=upgrading, wires=wires,
                    findings=findings, lines=lines)
 
 

@@ -19,7 +19,7 @@ from ..geom import reach as R
 
 __all__ = ["supply_box", "effect_box", "logistic_box2", "construction_box2", "in_supply",
            "in_effect", "in_logistic", "in_construction", "poles_join", "roboports_join",
-           "runs_on_electricity", "is_logistic", "entity_box", "entity_centre2", "centre2_at",
+           "runs_on_electricity", "feeds_electricity", "on_the_grid", "is_logistic", "entity_box", "entity_centre2", "centre2_at",
            "box_at", "supply_box_at", "effect_box_at", "square2_at", "box2_cells", "natkey",
            "is_pole", "is_roboport", "is_beacon", "pole_reach", "kind_of", "touch2"]
 
@@ -179,6 +179,33 @@ def runs_on_electricity(entity, catalog) -> bool:
         return bool(catalog.is_electric(name))
     except (KeyError, ValueError):
         return False
+
+
+_CONSUMER_PRIORITIES = ("primary-input", "secondary-input", "lamp")
+
+
+def feeds_electricity(entity, catalog) -> bool:
+    """The entity is a source or a store of the grid (Q4, decided: NOTES "Power sources"): a
+    generator, a steam turbine, a solar panel, an accumulator, an energy interface, a lightning
+    attractor (an electric energy source that is not a consumer), or a burner generator (it
+    burns fuel and puts out electricity)."""
+    name = entity if isinstance(entity, str) else entity.name
+    if not catalog.has_entity(name):
+        return False
+    try:
+        en = catalog.entity(name).get("energy") or {}
+    except (KeyError, ValueError):
+        return False
+    if en.get("source") == "electric":
+        return en.get("priority") not in _CONSUMER_PRIORITIES and not runs_on_electricity(
+            name, catalog)
+    return bool(en.get("output_w")) and kind_of(catalog, name) == "burner-generator"
+
+
+def on_the_grid(entity, catalog) -> bool:
+    """The entity is part of an electric network when a pole supplies it: it draws power from
+    the grid or feeds it (Q4). Poles and switches are the network itself, not on it."""
+    return runs_on_electricity(entity, catalog) or feeds_electricity(entity, catalog)
 
 
 _LOGISTIC_ATTRS = ("logistic", "logistic_condition", "connect_to_logistic_network")

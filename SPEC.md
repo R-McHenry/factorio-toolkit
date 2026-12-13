@@ -585,7 +585,8 @@ commands on the live game (K17).
   design.
 - **K16.** An action may be given a name. A condition may wait on a named action: on its being
   done, or on what it pasted being built. `flow ITEM >= RATE` holds when the game made that
-  much of the item per second over the last game minute.
+  much of the item per second over the last game minute. A paste that marks upgrades is built
+  when the upgrades are done.
 - **K17.** Each action of a plan is also a command, written with the same words, that acts on
   the live game or on the planner. The live game is driven by those commands.
 
@@ -594,7 +595,8 @@ commands on the live game (K17).
 - **K18.** A play records every action: when it started, when it was done and what it changed
   (X16). For a paste it also records when the last of it was built.
 - **K19.** A play records the game at a fixed interval of game time: what the force made and
-  used of each item, what stands, ghosts by kind, robots busy and idle, and research.
+  used of each item, what stands, ghosts by kind, robots busy and idle, and research. The
+  interval is a parameter of the play, one game minute unless the script names another.
 - **K20.** The record covers every item and entity the game has. No list of watched names is
   built in.
 - **K21.** A plan may ask for a view of part 18 at a time or on a condition: an area's reading,
@@ -635,7 +637,8 @@ poles, roboports and beacons.
 - **Q4.** An entity is in a pole's supply area or a beacon's effect area when one of its cells
   is, and in a roboport's logistic or construction area when its centre is (the game's tests).
   What each cover serves:
-  - **power**: every target that runs on electricity is in a pole's supply area.
+  - **power**: every target that runs on electricity or feeds it (a generator, a solar panel,
+    an accumulator, an energy interface) is in a pole's supply area.
   - **robots, logistic**: every logistic chest and logistic gate among the targets is in a
     roboport's logistic area.
   - **robots, build**: every target is in a roboport's construction area.
@@ -823,7 +826,9 @@ poles, roboports and beacons.
 - **X11.** Removal is a call: by area, by a list of entities, by a comparison's "not in the
   layout" list, or everything the record has that the layout dropped (`--dropped LAYOUT`).
   `remove` takes the pieces away at once; `decon` orders them out, for the game's robots to
-  carry to storage. A paste removes nothing for being absent from the layout.
+  carry to storage. An entity the layout replaces in place by another of its fast-replace
+  group (an upgrade) is not dropped: the paste swaps it. A paste removes nothing for being
+  absent from the layout.
 - **X12.** Direct placement is a call: an entity by name at a cell, for what a blueprint does
   not lay.
 - **X13.** Each free action of the game is a named call: turning an entity, setting a recipe or

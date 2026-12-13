@@ -2,8 +2,9 @@
 -- is replaced in place or ordered out and nothing else is touched. Where things are free (the
 -- planner, K13) each ghost is revived at once, what stood in its way is destroyed and the item
 -- requests of the revived entities are put into them. Replies JSON {built, revived, failed,
--- marked = [{n, x, y, d}], filled, err}. The blueprint string may stand in storage for the length
--- of this one command (a long string travels in pieces) and is cleared before it ends (X15).
+-- marked = [{n, x, y, d}], upgrading = [{n, x, y, d, to}], filled, err}. The blueprint string
+-- may stand in storage for the length of this one command (a long string travels in pieces) and
+-- is cleared before it ends (X15).
 local s, f = game.get_surface(@SURFACE@), game.forces[@FORCE@]
 local FREE = @FREE@
 local res = {built = 0, revived = 0, failed = 0, filled = 0, marked = {}}
@@ -18,6 +19,12 @@ if FREE then
     end
   end
   s.force_generate_chunk_requests()
+end
+-- what was already marked for upgrade in the area, so the paste reports only its own marks
+local AREA = {{@X0@, @Y0@}, {@X1@, @Y1@}}
+local before = {}
+for _, e in pairs(s.find_entities_filtered{area = AREA, to_be_upgraded = true}) do
+  if e.valid and e.unit_number then before[e.unit_number] = true end
 end
 local inv = game.create_inventory(1)
 inv.insert{name = 'blueprint'}
@@ -47,6 +54,16 @@ for _, g in pairs(ghosts) do
         if FREE then e.destroy() end
       end
     end
+  end
+end
+-- what the paste marked for upgrade (an entity of the same group and box under one of its own:
+-- the game lays no ghost there): {n, x, y, d, to}; where things are free it is done below
+res.upgrading = {}
+for _, e in pairs(s.find_entities_filtered{area = AREA, to_be_upgraded = true}) do
+  if e.valid and not (e.unit_number and before[e.unit_number]) then
+    local okt, t = pcall(e.get_upgrade_target)
+    res.upgrading[#res.upgrading + 1] = {n = e.name, x = e.position.x, y = e.position.y,
+      d = e.direction, to = okt and t and t.name or nil}
   end
 end
 if FREE then

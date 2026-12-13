@@ -80,7 +80,7 @@ Find every end and report it (E1).
 cover_power(layout, targets=None, *, ids=None, pole='small-electric-pole', standing=(), switches=(), keep_off=frozenset(), name='power', catalog=None) -> Cover
 ```
 
-Lay poles so every target that runs on electricity is in a pole's supply area (Q4).
+Lay poles so every target on the grid is in a pole's supply area (Q4): what runs on electricity and what feeds it (a generator, a solar panel, an accumulator, an energy interface: ``areas.on_the_grid``), so a factory's source stands on its network.
 
 ### `cover_robots`
 
@@ -664,6 +664,7 @@ A layout: every entity, with what its keys resolve against.
 | `nets` | `tuple` | `()` |
 | `covers` | `tuple` | `()` |
 | `wires` | `tuple` | `()` |
+| `area` | `object` | `None` |
 
 ### `Entity`
 
@@ -791,6 +792,7 @@ One net's route in a routed layout.
 | `work` | `int` | `0` |
 | `reason` | `str` | `''` |
 | `edges` | `tuple` | `()` |
+| `posed` | `bool` | `True` |
 
 ### `UnitRec`
 
@@ -828,7 +830,7 @@ Judged(rows: 'tuple' = (), nets: 'tuple' = (), verdict: 'Verdict' = Verdict(comp
 
 ### `JudgeRow`
 
-One connection: what was asked and what the route can carry there (A4, A6).
+One connection: what was asked and what the route can carry there (A1, A4, A6).
 
 | field | type | default |
 |---|---|---|
@@ -1040,6 +1042,97 @@ Asked against got for each connection (O5): ``rows`` are ``fk.judge.table.JudgeR
 | `ticks` | `int` | `0` |
 | `game_version` | `str` | `''` |
 | `unmoved` | `tuple` | `()` |
+| `arrived` | `tuple` | `()` |
+| `jams` | `tuple` | `()` |
+
+### `Plan`
+
+Plan(body: 'Block', end: 'tuple | None' = None, start: 'str | None' = None, text: 'str' = '')
+
+| field | type | default |
+|---|---|---|
+| `body` | `Block` |  |
+| `end` | `tuple | None` | `None` |
+| `start` | `str | None` | `None` |
+| `text` | `str` | `''` |
+
+### `PlanError`
+
+A plan that is refused before anything runs: carries the line and what to write.
+
+```python
+PlanError(line, msg, advice='')
+```
+
+### `PlannerGame`
+
+One game the toolkit can read and write.
+
+```python
+PlannerGame(rcon, folder: str, surface: str = 'lab', force: str = 'lab', *, root: str | None = None, exe: str | None = None)
+```
+
+### `PlayRecord`
+
+PlayRecord(actions: 'tuple' = (), intervals: 'tuple' = (), views: 'tuple' = (), undone: 'tuple' = (), ended: 'int | None' = None)
+
+| field | type | default |
+|---|---|---|
+| `actions` | `tuple` | `()` |
+| `intervals` | `tuple` | `()` |
+| `views` | `tuple` | `()` |
+| `undone` | `tuple` | `()` |
+| `ended` | `int | None` | `None` |
+
+### `ActionRow`
+
+One action (K18): when it started, when it was done and what it changed (X16); for a paste also when the last of it was built.
+
+| field | type | default |
+|---|---|---|
+| `name` | `str | None` |  |
+| `line` | `int` |  |
+| `words` | `str` |  |
+| `started` | `int` |  |
+| `done` | `int | None` |  |
+| `changed` | `object` | `None` |
+| `built` | `int | None` | `None` |
+
+### `IntervalRow`
+
+The game at one interval (K19): what the force made and used of each item, what stands, ghosts by kind, robots busy and idle, and research.
+
+| field | type | default |
+|---|---|---|
+| `tick` | `int` |  |
+| `made` | `object` |  |
+| `used` | `object` |  |
+| `stands` | `object` |  |
+| `ghosts` | `object` |  |
+| `robots` | `tuple` | `(0, 0)` |
+| `research` | `tuple` | `()` |
+
+### `ViewRow`
+
+A view a plan asked for (K21): an area's reading, a walk of a net, a comparison.
+
+| field | type | default |
+|---|---|---|
+| `tick` | `int` |  |
+| `line` | `int` |  |
+| `words` | `str` |  |
+| `result` | `object` |  |
+
+### `PlayComparison`
+
+Two plays compared (K23).
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `actions` | `tuple` | `()` |
+| `totals` | `tuple` | `()` |
 
 ## Functions imported as they are
 
@@ -1159,6 +1252,22 @@ A value of type `str`: `'unresolved'`.
 
 ## Other
 
+### `attach_planner`
+
+```python
+attach_planner(folder, *, factorio=None)
+```
+
+A handle on the planner of ``folder`` that is already running (``fk sim start``).
+
+### `compare_plays`
+
+```python
+compare_plays(a, b)
+```
+
+Two plays' records compared: each named action's done times, and each item's totals at the same game times.
+
 ### `elaborate`
 
 ```python
@@ -1171,6 +1280,54 @@ elaborate(source, params=None, **kw)
 
 A value of type `module`: `<module 'functools' from 'C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py'>`.
 
+### `parse_plan`
+
+```python
+parse_plan(text)
+```
+
+A plan from its text. A wait that nothing waits on is refused before anything runs (K5): ``PlanError`` names the line and what to write instead.
+
+### `play`
+
+```python
+play(plan, game, *, record=None, resume=True, echo=None, base_dir='.', folder=None, interval=3600)
+```
+
+Play a plan (a ``Plan`` or its text) on the planner ``game``. ``record``: a path the play's record is saved to (JSON lines, K22); ``resume``: a plan with a ``from`` line resumes from its newest checkpoint (K8); ``echo(line)`` gets each line as it is made; ``base_dir`` is where the plan's file names are read from; ``folder``: the game folder (default the game's); ``interval``: the record's fixed interval of game time in ticks (K19; default 3600, one game minute). Returns the ``PlayRecord``; its ``undone`` holds a line for each statement never done (K9).
+
+### `read_plan`
+
+```python
+read_plan(path)
+```
+
+A plan from its file (``parse_plan`` of the file's text).
+
+### `read_record`
+
+```python
+read_record(path)
+```
+
+A play's record from its file: one row for each action, interval and view.
+
+### `record_table`
+
+```python
+record_table(record, items=None)
+```
+
+The lines a player reads of a record, made from it alone: what each item was made and used at each interval (``items``: only those).
+
+### `start_planner`
+
+```python
+start_planner(folder, *, map_file=None, factorio=None)
+```
+
+Start the planner, a private game of the run (K10): a headless server with its write-data in ``<folder>/planner``, time stopped, from the run's map ``map_file`` (default ``<folder>/map.zip``) at its first tick, or with no map from the planner's own scenario (a lab surface on a force of its own, everything researched). ``factorio``: the executable (default env ``FK_FACTORIO`` or the Steam install). The game's ``stop()`` stops it; the script that started it stops it.
+
 ## Everything, in one list
 
-`AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `paste_into`, `patch`, `picture`, `power_ids`, `power_switches`, `ratio`, `read_layout`, `read_terrain`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `stop_on`, `stop_requested`, `turned`, `unhold`, `unroute`, `write_layout`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `patch`, `picture`, `play`, `power_ids`, `power_switches`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `start_planner`, `stop_on`, `stop_requested`, `turned`, `unhold`, `unroute`, `write_layout`

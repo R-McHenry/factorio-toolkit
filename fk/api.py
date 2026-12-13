@@ -156,6 +156,78 @@ read_layout = _text.load
 power_ids = _power.ids_of_layout                            # M26, M31
 power_switches = _power.switches_of                         # Q12: the switch sides a cover wires
 
+# -- the planner and its plans (K1-K24) -----------------------------------------------------
+
+from .planner.plan import Plan, PlanError                   # noqa: E402  (K1-K5)
+from .planner.game import PlannerGame                       # noqa: E402  (K10-K13)
+from .planner.record import (PlayRecord, ActionRow, IntervalRow, ViewRow,  # noqa: E402
+                             Comparison as PlayComparison, INTERVAL_TICKS as _INTERVAL)
+
+
+def start_planner(folder, *, map_file=None, factorio=None):    # -> PlannerGame (K10)
+    """Start the planner, a private game of the run (K10): a headless server with its write-data
+    in ``<folder>/planner``, time stopped, from the run's map ``map_file`` (default
+    ``<folder>/map.zip``) at its first tick, or with no map from the planner's own scenario (a
+    lab surface on a force of its own, everything researched). ``factorio``: the executable
+    (default env ``FK_FACTORIO`` or the Steam install). The game's ``stop()`` stops it; the
+    script that started it stops it."""
+    from .planner import game as _pgame
+    return _pgame.start(folder, map_file=map_file, factorio=factorio)
+
+
+def attach_planner(folder, *, factorio=None):               # -> PlannerGame
+    """A handle on the planner of ``folder`` that is already running (``fk sim start``)."""
+    from .planner import game as _pgame
+    return _pgame.attach(folder, factorio=factorio)
+
+
+def parse_plan(text):                                       # -> Plan (K1-K5)
+    """A plan from its text. A wait that nothing waits on is refused before anything runs
+    (K5): ``PlanError`` names the line and what to write instead."""
+    from .planner import plan as _pplan
+    return _pplan.parse(text)
+
+
+def read_plan(path):                                        # -> Plan
+    """A plan from its file (``parse_plan`` of the file's text)."""
+    with open(path, encoding="utf-8") as f:
+        return parse_plan(f.read())
+
+
+def play(plan, game, *, record=None, resume=True, echo=None, base_dir=".", folder=None,
+         interval=_INTERVAL):                               # -> PlayRecord (K6-K9, K18-K22)
+    """Play a plan (a ``Plan`` or its text) on the planner ``game``. ``record``: a path the
+    play's record is saved to (JSON lines, K22); ``resume``: a plan with a ``from`` line resumes
+    from its newest checkpoint (K8); ``echo(line)`` gets each line as it is made; ``base_dir``
+    is where the plan's file names are read from; ``folder``: the game folder (default the
+    game's); ``interval``: the record's fixed interval of game time in ticks (K19; default 3600,
+    one game minute). Returns the ``PlayRecord``; its ``undone`` holds a line for each statement
+    never done (K9)."""
+    from .planner import play as _pplay
+    return _pplay.play(plan, game, record=record, resume=resume, echo=echo, base_dir=base_dir,
+                       folder=folder, interval=interval)
+
+
+def read_record(path):                                      # -> PlayRecord (K22)
+    """A play's record from its file: one row for each action, interval and view."""
+    from .planner import record as _precord
+    return _precord.load(path)
+
+
+def compare_plays(a, b):                                    # -> Comparison (K23)
+    """Two plays' records compared: each named action's done times, and each item's totals at
+    the same game times."""
+    from .planner import record as _precord
+    return _precord.compare(a, b)
+
+
+def record_table(record, items=None):                       # -> lines (K22)
+    """The lines a player reads of a record, made from it alone: what each item was made and
+    used at each interval (``items``: only those)."""
+    from .planner import record as _precord
+    return _precord.table(record, items)
+
+
 # -- the oracle (O1-O7) ----------------------------------------------------------------------
 
 # Oracle, measure, lua_mode: imported above

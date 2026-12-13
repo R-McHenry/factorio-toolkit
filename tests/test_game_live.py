@@ -138,6 +138,53 @@ rcon.print('ok')""")
         self.assertEqual(rec.undone, ())
         self.assertEqual(rec.intervals[-1].tick, rec.ended)
 
+    def test_X1_a_ghost_over_an_ordered_out_belt_reads_as_both(self):
+        """A quarter turn pasted with ghosts lays a ghost and orders the old belt out; both carry
+        the key ~iron/b1 (the story's defect: the reading raised "duplicate key")."""
+        from fk.game import write as gwrite
+        a = layout("ta", ("~iron/b1", "transport-belt", 50, 5, 4, ()))
+        b = layout("tb", ("~iron/b1", "transport-belt", 50, 5, 8, ()))
+        gwrite.paste(self.game, a, (0, 0, 0), name="ta", catalog=self.cat)
+        ch = gwrite.paste(self.game, b, (0, 0, 0), name="tb", ghosts=True, catalog=self.cat)
+        self.assertEqual(ch.ordered, (((50, 5), "transport-belt"),))
+        rd = self.read((49, 4, 51, 6))
+        lay = rd.layout
+        got = sorted((rd.seen[k].state, lay.dir(e)) for k, e in lay.entities.items())
+        self.assertEqual(got, [("ghost", 8), ("ordered-out", 4)])
+
+    def test_X10_X11_K16_a_paste_that_upgrades_is_built_when_robots_swap_it(self):
+        """The story's repro/upgrade plan: assembling-machine-2 pasted with ghosts over -1 is
+        only marked for upgrade; built waits for the robots, and decon --dropped orders nothing
+        out, so the machine is upgraded, not taken away."""
+        from fk.game import write as gwrite
+        from fk.layout import save
+        from fk.planner import play as pplay
+        gwrite.lua(self.game, """
+local s, f = game.get_surface('lab'), game.forces['lab']
+local r = s.create_entity{name = 'roboport', position = {80, 20}, force = f}
+s.create_entity{name = 'electric-energy-interface', position = {84, 20}, force = f}
+s.create_entity{name = 'medium-electric-pole', position = {82, 22}, force = f}
+local c = s.create_entity{name = 'storage-chest', position = {78, 22}, force = f}
+r.insert{name = 'construction-robot', count = 10}
+c.insert{name = 'assembling-machine-2', count = 2}
+rcon.print('ok')""")
+        gear = (("recipe", "iron-gear-wheel"),)
+        save(layout("m0", ("s/m", "assembling-machine-1", 0, 0, None, gear)),
+             os.path.join(self.folder, "m0.fkp"), self.cat)
+        save(layout("m1", ("s/m", "assembling-machine-2", 0, 0, None, gear)),
+             os.path.join(self.folder, "m1.fkp"), self.cat)
+        rec = pplay.play("[ a: paste m0.fkp @70,10\n  b: paste m1.fkp @70,10 ghosts\n"
+                         "  when built:b\n  d: decon --dropped m1.fkp @70,10 ]",
+                         self.game, base_dir=self.folder)
+        rows = {r.name: r for r in rec.actions if r.name}
+        self.assertEqual(rows["b"].changed.upgrading,
+                         (((70, 10), "assembling-machine-1", "assembling-machine-2"),))
+        self.assertGreater(rows["b"].built, rows["b"].done)
+        self.assertEqual(rows["d"].changed.ordered, ())
+        self.assertEqual(self.names_at(self.read((69, 9, 71, 11))),
+                         [((70, 10), "assembling-machine-2")])
+        self.assertEqual(rec.undone, ())
+
 
 if __name__ == "__main__":
     unittest.main()

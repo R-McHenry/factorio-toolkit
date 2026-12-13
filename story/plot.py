@@ -19,8 +19,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))                                   # the repo
 
-from fk.api import Catalog                                                  # noqa: E402
-from fk.planner import record as precord                                    # noqa: E402
+from fk.api import Catalog, read_record                                     # noqa: E402
 
 #: what the mall makes, by group: the iron the factory is built of
 GROUPS = (("drills", ("electric-mining-drill",)),
@@ -99,7 +98,7 @@ def fit(rows, start):
 
 def main(path):
     cat = Catalog.load()
-    rec = precord.load(path)
+    rec = read_record(path)
     rows, cost = rows_of(rec, cat)
     marks = marks_of(rec)
     out = os.path.join(HERE, "out")

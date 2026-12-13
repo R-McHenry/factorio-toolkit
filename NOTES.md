@@ -1251,3 +1251,42 @@ Language proposals, written up and NOT built (each: the entries that want it):
   entry is the smallest repro found.
 - smelter-stack's ore3.take (judge 2.5, oracle 2.163) is now a judge fault at an end: C5 reads the
   design's ends, and the ore chests are ends (the ask-at-full-speed class, A2).
+
+## Story defects: power sources, a ghost over an ordered-out entity, upgrades in place, the planner's api (fix pass story8)
+
+- **Power sources on the grid** (Q4, Q10, Q11; decided here, NOT seen by Rory): a source or store
+  of power (generator, steam turbine, solar panel, accumulator, energy interface, lightning
+  attractor, burner generator: `covers.areas.feeds_electricity`, from the catalog's energy
+  source and priority) is on the network only when a pole supplies it, so it is a target of
+  `cover power` (default targets) and of `check_power` like a machine (`areas.on_the_grid`). An
+  unserved one is `unserved`, its text ending "a source of power that is on no network". Before,
+  only consumers (`is_electric`) counted: the story's energy interface stood off the grid and
+  the check said nothing. A layout with no source gets no new finding (power from outside the
+  design stays the player's). Not added: a finding for a network with consumers and no source.
+- **X1, a ghost over an ordered-out entity** (defect, fixed): `lua/read.lua` finds each entity's
+  blueprint fields by its unit number (else name, place and ghost-or-not), not by name and
+  place; `read.attrs_of` leaves the toolkit's key tag (`src`) out of what it decodes and keys
+  each row by its number, so two rows with one `src` (a ghost and the belt it replaces, two
+  builds' pieces at two cells) read without `duplicate key`. At one place the standing or
+  ordered-out row comes first, the ghost second (`#2`). Live: a quarter turn pasted with ghosts
+  reads as ordered-out (dir 4) and ghost (dir 8).
+- **X10/X11/X17/K16, upgrades in place** (defect, fixed): `fk.game.swaps.upgrades_in_place` (the
+  game's fast-replace group and collision box from `facts/data/replace-groups.json`, and one
+  kind: a belt and an underground are no swap). The record (`record.update`) lets a laid upgrade
+  take over the old row on its cell; `record.dropped` never lists a row whose cell the layout
+  fills with an upgrade of it, so `decon --dropped`/`remove --dropped` leave it to the swap. A
+  paste with ghosts returns `Changed.upgrading` ((cell, old, new), from `lua/paste.lua`: what is
+  newly marked for upgrade in its area), and `built:NAME` waits until no old name stands on
+  those cells (`State.upgrading`, kept in checkpoints). Live: am1 -> am2 by robots, built after
+  the swap, `decon --dropped` ordered nothing out.
+- **B18/K19, the planner from a script** (decided here, NOT seen by Rory): `fk.api` offers
+  `start_planner`, `attach_planner`, `parse_plan`, `read_plan`, `play(..., interval=3600)`,
+  `read_record`, `compare_plays`, `record_table`, and the shapes `Plan`, `PlanError`,
+  `PlannerGame`, `PlayRecord`, `ActionRow`, `IntervalRow`, `ViewRow`, `PlayComparison`. The
+  record's interval is `play`'s `interval` (ticks, at least 1); `fk.planner.record.INTERVAL_TICKS`
+  stays only as its default. `parse_plan` already checks K5 (no separate check call).
+- Found, not fixed: the catalog has no `lamp` (the facts row is empty), so a lamp is not on the
+  grid for the cover. `write.upgrade` (X13) leaves the record's row under the old name.
+- SPEC text added with fix pass story8 (session's call, NOT seen by Rory): Q4 (power sources
+  are cover targets), X11 (an in-place upgrade is not dropped), K16 (a paste that marks upgrades
+  is built when they are done), K19 (the record interval is a parameter of the play).

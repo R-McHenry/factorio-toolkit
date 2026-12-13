@@ -30,6 +30,13 @@ local function cname(id, owner)
 end
 
 local function pkey(n, x, y) return string.format('%s@%.2f,%.2f', n, x, y) end
+-- an entity's own blueprint fields: by its unit number, else by name, place and whether it is a
+-- ghost, so a ghost standing over an ordered-out entity of the same name keeps its own (X1)
+local function ekey(e)
+  local ghost = e.type == 'entity-ghost'
+  if e.unit_number then return 'u' .. e.unit_number end
+  return (ghost and 'g' or 'e') .. pkey(ghost and e.ghost_name or e.name, e.position.x, e.position.y)
+end
 local function itemname(x)
   if x.quality and x.quality ~= 'normal' then return x.name .. '@' .. x.quality end
   return x.name
@@ -53,12 +60,11 @@ local bpat = {}
 for n, e in pairs(map) do
   if e.valid and listed[n] then
     local b = listed[n]
-    local nm = e.type == 'entity-ghost' and e.ghost_name or e.name
     local copy = {}
     for k, v in pairs(b) do
       if k ~= 'entity_number' and k ~= 'name' and k ~= 'position' and k ~= 'direction' then copy[k] = v end
     end
-    bpat[pkey(nm, e.position.x, e.position.y)] = copy
+    bpat[ekey(e)] = copy
   end
 end
 inv.destroy()
@@ -72,7 +78,7 @@ for _, e in pairs(s.find_entities_filtered{area = AREA, force = f}) do
     local row = {n = n, t = t, x = e.position.x, y = e.position.y, d = e.direction}
     if ghost then row.g = true end
     if e.to_be_deconstructed() then row.dec = true end
-    row.bp = bpat[pkey(n, e.position.x, e.position.y)]
+    row.bp = bpat[ekey(e)]
     if not ghost then
       local up = nil
       if e.to_be_upgraded() then
