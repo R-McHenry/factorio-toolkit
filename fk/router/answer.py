@@ -1,0 +1,233 @@
+"""The search's answer read back (S3, H2, J2, P2).
+
+The pieces the search laid become ``fk.layout.Entity`` rows keyed ``~net/...`` (a lane pair's
+lane nets and a cut group's parts called by the layout's names again); the player's pieces keep
+their keys (S3); hosts and riders are named (H2); each net's result becomes a ``RouteRec`` with
+its state, cost and reason, and a failure a finding (J2).
+"""
+from __future__ import annotations
+
+from ..layout.record import Entity, key_owner, owner_kind
+from ..report import Finding
+from .result import (FAILED, GROWN, HELD, KEPT, ROUTED, UNFINISHED, RouteRec)
+from . import standing as st
+from .problem import Carried
+
+
+#: what a route piece costs, for ``RouteRec.cost`` (turn-invariant: a count of pieces, G26)
+_PRICE = {"transport-belt": 1.0, "underground-belt": 6.0, "splitter": 3.0, "pipe": 1.0,
+          "pipe-to-ground": 6.0}
+
+
+_HAND = 2.0
+
+
+def _project_entity(e, node):
+    piece = e.piece if e.piece.node is node else e.piece.in_(node)
+    return Entity(e.key, e.name, piece, tuple(sorted((k, str(v)) for k, v in e.attrs.items())))
+
+
+def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False):
+    """The carried router's result -> (new layout, RouteRec rows, findings).
+
+    ``res`` is the carried ``Routed`` (None when the call was stopped before it returned, then
+    ``landed`` {net: carriers} holds the nets told to ``on_net``); the carriers become project
+    entities in the layout's system, keyed ``~net/...``. A player's piece comes back as the
+    player's own entity (S3)."""
+    node = car.node
+    src = car.source
+    new_rows = {}
+    names = _lane_alias(car)
+    def put(e0):
+        # a lane pair's two lane nets are both called by the group's name: two pieces the carried
+        # router numbered alike on its two lanes (``~out:L/b0``, ``~out:R/b0``) would take one
+        # key, and one piece would be lost (chain-puchain's head belt, grown on its lane while the
+        # tail's pieces stood). The later one is keyed again by its carried lane.
+        e = _renamed(_part_renamed(e0, car.parts), names)
+        if e.key in new_rows and e.key != e0.key:
+            tag = key_owner(e0.key)[1:].rsplit(":", 1)[-1].lower() or "x"
+            n, fresh = 1, f"{e.key}{tag}"
+            while fresh in new_rows:
+                n += 1
+                fresh = f"{e.key}{tag}{n}"
+            e = type(e)(fresh, e.name, e.piece, e.attrs)
+        new_rows[e.key] = e
+    if res is not None:
+        for k, e in res.layout.entities.items():
+            if k in car.stand_ins or k in car.layout.entities:
+                continue
+            if owner_kind(key_owner(k)) == "net":
+                put(e)
+    else:
+        for net, rows in landed.items():
+            for e in rows:
+                put(e)
+    # a net that may not go underground (P2) and whose route does: no route is found for it
+    failed_here = {}
+    for n in sorted(car.no_ground & set(car.groups)):
+        tunnels = [k for k in new_rows if n in _owner_nets(key_owner(k))
+                   and ("underground" in new_rows[k].name or "pipe-to-ground" in new_rows[k].name)]
+        if tunnels:
+            failed_here[n] = ("the route needs to go underground, which is off for this net "
+                              "(effort.ground)")
+            for k in [k for k in new_rows if n in _owner_nets(key_owner(k))]:
+                del new_rows[k]
+    # the player's own pieces keep their keys and attributes
+    player = {}
+    for net, es in car.originals.items():
+        for e in es:
+            player[(e.name, src.xy(e), src.dir(e))] = e
+    # S3: a key the player's own piece holds is never taken by a new piece of the route (the
+    # carried router numbers its pieces afresh, and a seeded belt it did not keep would be
+    # replaced, silently, by a toolkit belt of the same key on another cell)
+    held = {e.key for es in car.originals.values() for e in es} | {
+        e.key for e in src.entities.values() if e.owned_by == "player"}
+    taken = set(src.entities) | set(new_rows)
+    entities, by_net = {}, {}
+    for k, e in sorted(new_rows.items()):
+        pe = _project_entity(e, node)
+        sig = (pe.name, pe.piece.xy(node), pe.piece.dir(node))
+        if sig in player:
+            pe = player.pop(sig)
+        elif pe.key in held:
+            n, fresh = 1, f"{pe.key}r"
+            while fresh in taken or fresh in held:
+                n += 1
+                fresh = f"{pe.key}r{n}"
+            taken.add(fresh)
+            pe = Entity(fresh, pe.name, pe.piece, pe.attrs)
+        entities[pe.key] = pe
+        for n in dict.fromkeys(_owner_nets(pe.owner)):
+            by_net.setdefault(n, []).append(pe.key)
+    for e in player.values():                       # a player's piece the router left out (S3)
+        entities.setdefault(e.key, e)
+        for n in _owner_nets(e.owner):
+            by_net.setdefault(n, []).append(e.key)
+    group_of = {c: g for g, m in car.lane_names.items() for c in m}
+    group_of.update(car.parts)
+    rides = {group_of.get(n, n): [group_of.get(h, h) for h in hs]
+             for n, hs in (getattr(res, "rides", {}) or {}).items()}
+    riders = {}
+    for n, hosts in rides.items():
+        for h in hosts:
+            riders.setdefault(h, []).append(n)
+    for k, e in list(entities.items()):
+        n = _owner_nets(e.owner)[0] if _owner_nets(e.owner) else None
+        if n in rides and rides[n] and not e.attr("host"):
+            entities[k] = e.with_attrs(host=sorted(rides[n])[0])
+
+    searched = set(car.groups) | {n for m in car.lane_names.values() for c, n in m.items()
+                                  if c in names}
+    drop = [e.key for e in src.entities.values()
+            if owner_kind(e.owner) == "net" and (set(_owner_nets(e.owner)) & searched)
+            and e.owned_by != "player"]
+    layout = src.with_entities(add=entities.values(), remove=drop)
+    layout = layout._replace(nets=tuple(sorted(set(layout.nets) | searched)))
+
+    failed = {group_of.get(n, n): w for n, w in
+              (getattr(res, "failed", {}) or {}).items()} if res is not None else {}
+    failed.update(car.failed)
+    failed.update(failed_here)
+    for n in list(failed):
+        if n in car.notes and car.notes[n] not in failed[n]:
+            failed[n] = f"{failed[n]}; {car.notes[n]}"      # J2: why, where the crossing knows
+    routed = {group_of.get(n, n) for n in
+              (set(getattr(res, "routed", ()) or ()) | set(getattr(res, "passthrough", ()) or ()))}
+    kept = {group_of.get(n, n) for n in (getattr(res, "kept", ()) or ())}
+    patched = {group_of.get(n, n) for n in (getattr(res, "patched", {}) or {})}
+    again = {group_of.get(n, n): w for n, w in (getattr(res, "again", {}) or {}).items()}
+    recs, found = [], []
+    cat = car.cat
+    for name in sorted(set(car.groups) | set(car.failed) | set(car.joined)):
+        keys = tuple(sorted(by_net.get(name, ())))
+        word = plan.word(name) if plan is not None else None
+        if name in car.joined and name not in car.groups and name not in failed:
+            # B8 S3 S4: the player's own pieces (seeds, a held route, a module's belts) join
+            # every consumer: nothing is laid, and the net still has its row
+            recs.append(RouteRec(name, KEPT, unit, keys, reason=(
+                "the player's own pieces join the net; nothing laid (S3)"),
+                edges=tuple(car.chosen.get(name, ()))))
+            continue
+        if name in failed:
+            why = failed[name]
+            state = UNFINISHED if "gave up" in why else FAILED
+            found.append(Finding("unrouted" if state == FAILED else "unfinished", name, why,
+                                 step="route"))
+            recs.append(RouteRec(name, state, unit, keys, reason=why,
+                                 edges=tuple(car.chosen.get(name, ())),
+                                 posed=name not in car.failed))
+            continue
+        if name in patched or (word == st.GROW and name in kept):
+            state = GROWN if name in patched else KEPT
+        elif word == st.HELD:
+            state = HELD
+        elif name in kept:
+            state = KEPT
+        elif name in routed or keys:
+            state = ROUTED
+        elif stopped:
+            recs.append(RouteRec(name, UNFINISHED, unit, reason="stopped before it was reached (B6)"))
+            continue
+        else:
+            state = FAILED
+            found.append(Finding("unrouted", name, "the router laid no piece", step="route"))
+        cost = 0.0
+        for k in keys:
+            e = entities[k]
+            cost += _PRICE.get(e.name, _HAND if "inserter" in e.name else 1.0)
+        host = sorted(rides.get(name, ()))
+        recs.append(RouteRec(name, state, unit, keys, host=host[0] if host else None,
+                             riders=tuple(sorted(riders.get(name, ()))), cost=cost,
+                             reason=again.get(name, "") if state != KEPT else "",
+                             edges=tuple(car.chosen.get(name, ()))))
+    return layout, tuple(recs), tuple(found)
+
+
+def _owner_nets(owner: str) -> list:
+    return [x for x in owner[1:].replace("+", "|").split("|") if x] \
+        if owner.startswith("~") else []
+
+
+def _lane_alias(car) -> dict:
+    """{a lane net the carried router was given: the layout's name for it} (a lane pair's two
+    nets carry the group's name and the name of a net of it, ``_lane_names``)."""
+    return {c: n for m in car.lane_names.values() for c, n in m.items() if ":" in c
+            and "|" not in c}
+
+
+def _part_renamed(e, parts):
+    """A carried entity of a cut group's part ``<group>:p<k>`` keyed and named by the group:
+    ``~<group>:p1/b0`` -> ``~<group>/p1.b0`` (``_split``)."""
+    if not parts:
+        return e
+    owner, _, rest = e.key.partition("/")
+    c = owner[1:]
+    if c not in parts:
+        return e
+    g = parts[c]
+    tag = c[len(g) + 1:]
+
+    def net(v):
+        # a part laid on one lane names it `<part>|` or `|<part>` (F1): each lane's name
+        if not isinstance(v, str):
+            return v
+        return "|".join("+".join(g if x == c else x for x in lane.split("+"))
+                        for lane in v.split("|"))
+    attrs = {k: (net(v) if k == "net" else v) for k, v in e.attrs.items()}
+    return type(e)(f"~{g}/{tag}.{rest}", e.name, e.piece, attrs)
+
+
+def _renamed(e, names):
+    """A carried entity with the lane nets in its key and attributes called by the layout's names."""
+    if not names:
+        return e
+    import re
+    pat = re.compile("|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)))
+
+    def fix(t):
+        return pat.sub(lambda m: names[m.group(0)], t) if isinstance(t, str) else t
+    key = fix(e.key)
+    attrs = {k: fix(v) for k, v in e.attrs.items()}
+    if key == e.key and attrs == e.attrs:
+        return e
+    return type(e)(key, e.name, e.piece, attrs)
