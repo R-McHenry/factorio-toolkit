@@ -14,12 +14,12 @@ $belt 4,7 E
 $belt 5,7 E
 # plate belts, west: a y=0, b y=1
 $belt 0,0 W
+$belt 0,1 W
 $belt 1,0 W
 $belt 2,0 W
 $belt 3,0 W
 $belt 4,0 W
 $belt 5,0 W
-$belt 0,1 W
 $belt 1,1 W
 $belt 2,1 W
 $belt 3,1 W

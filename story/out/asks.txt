@@ -386,17 +386,17 @@ field/mate0.1            consumer field/1.c_in                       16.000/s po
 field/mate0.1            driver   field/2.c_out                      16.000/s policy
 field/mate0.1            total    16.000/s
 iron                     consumer belt.iron                           4.500/s port
-iron                     consumer chip.iron                           2.500/s port
-iron                     consumer drill.iron                         10.000/s port
-iron                     consumer fast.iron                           8.000/s port
-iron                     consumer gear1.iron                          5.000/s port
-iron                     consumer gear2.iron                          5.000/s port
-iron                     consumer gear3.iron                          5.000/s port
-iron                     consumer gear4.iron                          5.000/s port
-iron                     consumer gear5.iron                          5.000/s port
-iron                     consumer gear6.iron                          5.000/s port
+iron                     consumer chip.iron                           4.500/s port
+iron                     consumer drill.iron                          6.250/s port
+iron                     consumer gear1.iron                          9.000/s port
+iron                     consumer gear2.iron                         12.000/s port
+iron                     consumer gear3/0.iron                       12.000/s port
+iron                     consumer gear4/0.iron                        9.000/s port
+iron                     consumer gear5/0.iron                        9.000/s port
+iron                     consumer gear6/0.iron                        9.000/s port
+iron                     consumer gear7/0.iron                        9.000/s port
 iron                     consumer hand.iron                           4.500/s port
-iron                     consumer long.iron                           2.500/s port
+iron                     consumer long.iron                           4.500/s port
 iron                     driver   smelter/0.a_out                    22.500/s policy
 iron                     driver   smelter/0.b_out                    22.500/s policy
 iron                     total    45.000/s

@@ -1,0 +1,10 @@
+# the iron sink before it opens (red_pair.ent without its chests): two red belt makers and their
+# hands, with nothing to take from or give to, so they stand idle
+r1: $entity -2,0 recipe=fast-transport-belt
+r1_feed: fast-inserter -3,-2 N
+r1_take: fast-inserter -1,-2 S
+r1_keep: fast-inserter -2,-2 S
+r2: $entity 2,0 recipe=fast-transport-belt
+r2_feed: fast-inserter 1,-2 N
+r2_take: fast-inserter 3,-2 S
+r2_keep: fast-inserter 2,-2 S

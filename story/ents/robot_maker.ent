@@ -1,7 +1,7 @@
 # an assembler at the origin; robots fill the requester chest north-west, the product goes
-# north-east to a provider chest
+# north-east to a provider chest (the mall's own hands are fast inserters, from the depot)
 m: $entity 0,0 recipe=$recipe
-feed: inserter -1,-2 N
+feed: fast-inserter -1,-2 N
 req: requester-chest -1,-3
-take: inserter 1,-2 S
+take: fast-inserter 1,-2 S
 store: passive-provider-chest 1,-3

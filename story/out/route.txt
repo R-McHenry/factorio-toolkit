@@ -1,1 +1,2 @@
-route iron: routed (the judge says the standing route falls short of what the net asks now (S2); patching it failed: its committed route leaves smelter/0/c/13 -> belt/c/m apart)
+route iron: kept (the standing route still satisfies the net (S2))
+route ore: kept (the standing route still satisfies the net (S2))

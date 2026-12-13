@@ -1,0 +1,4 @@
+# a mall maker before its chest is laid (maker.ent without the chest): it stops once its output
+# is full
+m: $entity 0,0 recipe=$recipe
+take: fast-inserter 1,-2 S

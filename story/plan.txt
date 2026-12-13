@@ -1,11 +1,14 @@
 # The story, played. Written by build.py from its tracks: edit that, not this.
 #
 # Two tracks run side by side. The iron track grows the field and the smelter; each
-# of its stages waits until the mall has made the belts, inserters and drills it is
-# built of. The mall track adds the red belt maker once yellow belts pile up, and
-# upgrades the makers as the iron made rises. Everything after the first two pastes
-# is laid as ghosts that robots build; what a later layout dropped (old route
-# belts) is removed once it is built (X11).
+# of its stages waits until the mall has made the drills, inserters and belts it is
+# built of (`have`: made and not used up in a recipe). The mall track opens the
+# sink and upgrades the makers as the iron made per second rises. Everything after
+# the first two pastes is laid as ghosts that robots build. Each stage keeps what the
+# one before it laid and adds to it, or replaces it in place by a faster tier; what a
+# stage drops (none does now) robots would take to the storage chest (`decon
+# --dropped`, X11). The mall stands whole from the seed on: its stages lay the sink's
+# chests and upgrade machines and belts.
 # The play ends once 45/s of iron is being made (44.55/s: less the toolkit's 1%).
 from start
 end 8h
@@ -14,48 +17,28 @@ end 8h
   ( i0: paste out/i0.fkp @0,0
     m0: paste out/m0.fkp @0,0 )
   ( [
-      when built:i0 and made electric-mining-drill >= 4 and made inserter >= 6 and made long-handed-inserter >= 2 and made transport-belt >= 32
+      when built:i0 and have electric-mining-drill >= 4 and have inserter >= 6 and have long-handed-inserter >= 2 and have transport-belt >= 30
       i1: paste out/i1.fkp @0,0 ghosts
-      when built:i1
-      remove --dropped out/i1.fkp @0,0 --of i
-      when built:i1 and made electric-mining-drill >= 12 and made inserter >= 18 and made long-handed-inserter >= 6 and made transport-belt >= 96
+      when built:i1 and have electric-mining-drill >= 8 and have inserter >= 12 and have long-handed-inserter >= 4 and have transport-belt >= 62
       i2: paste out/i2.fkp @0,0 ghosts
-      when built:i2
-      remove --dropped out/i2.fkp @0,0 --of i
-      when built:i2 and made electric-mining-drill >= 28 and made fast-transport-belt >= 7 and made inserter >= 30 and made long-handed-inserter >= 10 and made transport-belt >= 169
+      when built:i2 and have electric-mining-drill >= 12 and have inserter >= 18 and have long-handed-inserter >= 6 and have transport-belt >= 94
       i3: paste out/i3.fkp @0,0 ghosts
-      when built:i3
-      remove --dropped out/i3.fkp @0,0 --of i
-      when built:i3 and made electric-mining-drill >= 60 and made fast-transport-belt >= 231 and made inserter >= 48 and made long-handed-inserter >= 16 and made transport-belt >= 74
+      when built:i3 and have electric-mining-drill >= 20 and have inserter >= 24 and have long-handed-inserter >= 8 and have transport-belt >= 134
       i4: paste out/i4.fkp @0,0 ghosts
-      when built:i4
-      remove --dropped out/i4.fkp @0,0 --of i
-      when built:i4 and made electric-mining-drill >= 60 and made fast-transport-belt >= 303 and made inserter >= 66 and made long-handed-inserter >= 22 and made transport-belt >= 74
+      when built:i4 and have electric-mining-drill >= 32 and have inserter >= 42 and have long-handed-inserter >= 14 and have transport-belt >= 230
       i5: paste out/i5.fkp @0,0 ghosts
-      when built:i5
-      remove --dropped out/i5.fkp @0,0 --of i
-      when built:i5 and made electric-mining-drill >= 92 and made fast-transport-belt >= 360 and made inserter >= 84 and made long-handed-inserter >= 28 and made transport-belt >= 138
+      when built:i5 and have inserter >= 60 and have long-handed-inserter >= 20
       i6: paste out/i6.fkp @0,0 ghosts
-      when built:i6
-      remove --dropped out/i6.fkp @0,0 --of i
-      when built:i6 and made electric-mining-drill >= 92 and made fast-transport-belt >= 432 and made inserter >= 102 and made long-handed-inserter >= 34 and made transport-belt >= 138
+      when built:i6 and have electric-mining-drill >= 64 and have inserter >= 78 and have long-handed-inserter >= 26 and have transport-belt >= 126
       i7: paste out/i7.fkp @0,0 ghosts
-      when built:i7
-      remove --dropped out/i7.fkp @0,0 --of i
     ]
     [
-      when built:m0 and made transport-belt >= 300
+      when built:m0 and flow iron-plate >= 6/s
       m1: paste out/m1.fkp @0,0 ghosts
-      when built:m1
-      remove --dropped out/m1.fkp @0,0 --of m
-      when built:m1 and flow iron-plate >= 6/s
+      when built:m1 and flow iron-plate >= 15/s
       m2: paste out/m2.fkp @0,0 ghosts
-      when built:m2
-      remove --dropped out/m2.fkp @0,0 --of m
-      when built:m2 and flow iron-plate >= 20/s
+      when built:m2 and flow iron-plate >= 25/s
       m3: paste out/m3.fkp @0,0 ghosts
-      when built:m3
-      remove --dropped out/m3.fkp @0,0 --of m
     ] )
   when built:i7 and built:m3 and flow iron-plate >= 44.55/s
   stop "45/s of iron leaves the smelter on two red belts"

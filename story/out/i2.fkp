@@ -1,11 +1,11 @@
 fkp 3 iron
 inst beacon stack origin -28,-3 rot 0
-inst belt module origin -24,4 rot 2 box -1,-3,1,1
-inst belt/c literal origin -24,4 rot 2
-inst cable module origin -36,-3 rot 0 box -1,-3,1,1
-inst cable/c literal origin -36,-3 rot 0
-inst chip module origin -36,4 rot 2 box -1,-3,1,1
-inst chip/c literal origin -36,4 rot 2
+inst belt module origin -16,6 rot 2 box -1,-3,1,1
+inst belt/c literal origin -16,6 rot 2
+inst cable module origin -52,-3 rot 0 box -1,-3,1,1
+inst cable/c literal origin -52,-3 rot 0
+inst chip module origin -16,-3 rot 0 box -1,-3,1,1
+inst chip/c literal origin -16,-3 rot 0
 inst d00 module origin -44,12 rot 0 box 0,0,2,0
 inst d00/c literal origin -44,12 rot 0
 inst d01 module origin -40,12 rot 0 box 0,0,2,0
@@ -42,50 +42,61 @@ inst d16 module origin -28,16 rot 0 box 0,0,2,0
 inst d16/c literal origin -28,16 rot 0
 inst d17 module origin -24,16 rot 0 box 0,0,2,0
 inst d17/c literal origin -24,16 rot 0
-inst drill module origin -24,-3 rot 0 box -1,-3,1,1
-inst drill/c literal origin -24,-3 rot 0
-inst fast module origin -32,-3 rot 0 box -1,-3,1,1
-inst fast/c literal origin -32,-3 rot 0
+inst d18 module origin -48,12 rot 0 box 0,0,2,0
+inst d18/c literal origin -48,12 rot 0
+inst d19 module origin -48,14 rot 0 box 0,0,2,0
+inst d19/c literal origin -48,14 rot 0
+inst drill module origin -12,-3 rot 0 box -1,-3,1,1
+inst drill/c literal origin -12,-3 rot 0
 inst field stack origin -5,-14 rot 1
 inst field/0 module origin -5,-14 rot 1
 inst field/0/c literal origin -5,-14 rot 1
-inst field/0/down stack origin -20,-14 rot 0
-inst field/0/down/0 module origin -20,-14 rot 0 box -1,-3,2,3
-inst field/0/down/0/c literal origin -20,-14 rot 0
-inst field/0/down/1 module origin -16,-14 rot 0 box -1,-3,2,3
-inst field/0/down/1/c literal origin -16,-14 rot 0
-inst field/0/down/2 module origin -12,-14 rot 0 box -1,-3,2,3
-inst field/0/down/2/c literal origin -12,-14 rot 0
-inst field/0/down/3 module origin -8,-14 rot 0 box -1,-3,2,3
-inst field/0/down/3/c literal origin -8,-14 rot 0
-inst field/0/up stack origin 10,-14 rot 2
-inst field/0/up/0 module origin 10,-14 rot 2 box -1,-3,2,3
-inst field/0/up/0/c literal origin 10,-14 rot 2
-inst field/0/up/1 module origin 6,-14 rot 2 box -1,-3,2,3
-inst field/0/up/1/c literal origin 6,-14 rot 2
-inst field/0/up/2 module origin 2,-14 rot 2 box -1,-3,2,3
-inst field/0/up/2/c literal origin 2,-14 rot 2
-inst field/0/up/3 module origin -2,-14 rot 2 box -1,-3,2,3
-inst field/0/up/3/c literal origin -2,-14 rot 2
+inst field/0/down stack origin -16,-14 rot 0
+inst field/0/down/0 module origin -16,-14 rot 0 box -1,-3,2,3
+inst field/0/down/0/c literal origin -16,-14 rot 0
+inst field/0/down/1 module origin -12,-14 rot 0 box -1,-3,2,3
+inst field/0/down/1/c literal origin -12,-14 rot 0
+inst field/0/down/2 module origin -8,-14 rot 0 box -1,-3,2,3
+inst field/0/down/2/c literal origin -8,-14 rot 0
+inst field/0/up stack origin 6,-14 rot 2
+inst field/0/up/0 module origin 6,-14 rot 2 box -1,-3,2,3
+inst field/0/up/0/c literal origin 6,-14 rot 2
+inst field/0/up/1 module origin 2,-14 rot 2 box -1,-3,2,3
+inst field/0/up/1/c literal origin 2,-14 rot 2
+inst field/0/up/2 module origin -2,-14 rot 2 box -1,-3,2,3
+inst field/0/up/2/c literal origin -2,-14 rot 2
 inst free module origin -18,12 rot 0 box 0,0,7,3
 inst free/c literal origin -18,12 rot 0
-inst gear1 module origin -12,-3 rot 0 box -1,-3,1,1
-inst gear1/c literal origin -12,-3 rot 0
-inst gear2 module origin -16,-3 rot 0 box -1,-3,1,1
-inst gear2/c literal origin -16,-3 rot 0
-inst gear3 module origin -20,-3 rot 0 box -1,-3,1,1
-inst gear3/c literal origin -20,-3 rot 0
-inst gear4 module origin -12,4 rot 2 box -1,-3,1,1
-inst gear4/c literal origin -12,4 rot 2
-inst gear5 module origin -16,4 rot 2 box -1,-3,1,1
-inst gear5/c literal origin -16,4 rot 2
-inst gear6 module origin -20,4 rot 2 box -1,-3,1,1
-inst gear6/c literal origin -20,4 rot 2
-inst hand module origin -28,4 rot 2 box -1,-3,1,1
-inst hand/c literal origin -28,4 rot 2
-inst long module origin -32,4 rot 2 box -1,-3,1,1
-inst long/c literal origin -32,4 rot 2
-inst redbelt stack origin -40,4 rot 2
+inst gear1 module origin -20,-3 rot 0 box -1,-3,1,1
+inst gear1/c literal origin -20,-3 rot 0
+inst gear2 module origin -24,-3 rot 0 box -1,-3,1,1
+inst gear2/c literal origin -24,-3 rot 0
+inst gear3 stack origin -32,-3 rot 0
+inst gear4 stack origin -20,6 rot 2
+inst gear5 stack origin -36,-3 rot 0
+inst gear6 stack origin -24,6 rot 2
+inst gear7 stack origin -32,6 rot 2
+inst hand module origin -12,6 rot 2 box -1,-3,1,1
+inst hand/c literal origin -12,6 rot 2
+inst idle3 stack origin -32,-3 rot 0
+inst idle3/0 module origin -32,-3 rot 0 box -1,-3,1,1
+inst idle3/0/c literal origin -32,-3 rot 0
+inst idle4 stack origin -20,6 rot 2
+inst idle4/0 module origin -20,6 rot 2 box -1,-3,1,1
+inst idle4/0/c literal origin -20,6 rot 2
+inst idle5 stack origin -36,-3 rot 0
+inst idle5/0 module origin -36,-3 rot 0 box -1,-3,1,1
+inst idle5/0/c literal origin -36,-3 rot 0
+inst idle6 stack origin -24,6 rot 2
+inst idle6/0 module origin -24,6 rot 2 box -1,-3,1,1
+inst idle6/0/c literal origin -24,6 rot 2
+inst idle7 stack origin -32,6 rot 2
+inst idle7/0 module origin -32,6 rot 2 box -1,-3,1,1
+inst idle7/0/c literal origin -32,6 rot 2
+inst long module origin -28,6 rot 2 box -1,-3,1,1
+inst long/c literal origin -28,6 rot 2
+inst sink1 stack origin -42,-3 rot 0
+inst sink2 stack origin -42,6 rot 2
 inst smelter stack origin 0,0 rot 0
 inst smelter/0 module origin 0,0 rot 0 box 0,-6,5,7
 inst smelter/0/c literal origin 0,0 rot 0
@@ -117,31 +128,23 @@ inst smelter/2/s1 module origin 13,4 rot 0 box -1,-1,1,1
 inst smelter/2/s1/m literal origin 13,4 rot 0
 inst smelter/2/s2 module origin 16,4 rot 0 box -1,-1,1,1
 inst smelter/2/s2/m literal origin 16,4 rot 0
-inst smelter/3 module origin 18,0 rot 0 box 0,-6,5,7
-inst smelter/3/c literal origin 18,0 rot 0
-inst smelter/3/n1 module origin 19,-3 rot 0 box -1,-1,1,1
-inst smelter/3/n1/m literal origin 19,-3 rot 0
-inst smelter/3/n2 module origin 22,-3 rot 0 box -1,-1,1,1
-inst smelter/3/n2/m literal origin 22,-3 rot 0
-inst smelter/3/s1 module origin 19,4 rot 0 box -1,-1,1,1
-inst smelter/3/s1/m literal origin 19,4 rot 0
-inst smelter/3/s2 module origin 22,4 rot 0 box -1,-1,1,1
-inst smelter/3/s2/m literal origin 22,4 rot 0
+inst stock1 stack origin -42,-3 rot 0
+inst stock1/0 module origin -42,-3 rot 0 box -3,-3,3,1
+inst stock1/0/c literal origin -42,-3 rot 0
+inst stock2 stack origin -42,6 rot 2
+inst stock2/0 module origin -42,6 rot 2 box -3,-3,3,1
+inst stock2/0/c literal origin -42,6 rot 2
 net field/0/c
 net field/0/down/0/p
 net field/0/down/1/p
 net field/0/down/2/p
-net field/0/down/3/p
 net field/0/down/mate0.0
 net field/0/down/mate0.1
-net field/0/down/mate0.2
 net field/0/up/0/p
 net field/0/up/1/p
 net field/0/up/2/p
-net field/0/up/3/p
 net field/0/up/mate0.0
 net field/0/up/mate0.1
-net field/0/up/mate0.2
 net iron
 net ore
 net smelter/0/a
@@ -156,22 +159,14 @@ net smelter/2/a
 net smelter/2/b
 net smelter/2/n
 net smelter/2/s
-net smelter/3/a
-net smelter/3/b
-net smelter/3/n
-net smelter/3/s
 net smelter/mate0.0
 net smelter/mate0.1
-net smelter/mate0.2
 net smelter/mate1.0
 net smelter/mate1.1
-net smelter/mate1.2
 net smelter/mate2.0
 net smelter/mate2.1
-net smelter/mate2.2
 net smelter/mate3.0
 net smelter/mate3.1
-net smelter/mate3.2
 cover power-i0m0
 cover power-i1m0
 cover power-i2m0
@@ -181,110 +176,94 @@ cover robots-i1m0-build
 cover robots-i1m0-logistic
 cover robots-i2m0-build
 cover robots-i2m0-logistic
+w 0 copper +power-i0m0/p1 +power-i0m0/p32
 w 0 copper +power-i0m0/p9 +power-i0m0/p10
-w 0 copper +power-i0m0/p9 +power-i0m0/p16
-w 0 copper +power-i0m0/p9 +power-i1m0/p0
-w 0 copper +power-i0m0/p10 +power-i0m0/p18
-w 0 copper +power-i0m0/p17 +power-i0m0/p27
-w 0 copper +power-i0m0/p17 +power-i1m0/p2
-w 0 copper +power-i0m0/p17 +power-i1m0/p3
-w 0 copper +power-i0m0/p18 +power-i0m0/p27
-w 0 copper +power-i1m0/p0 +power-i1m0/p1
-w 0 copper +power-i1m0/p0 +power-i1m0/p4
-w 0 copper +power-i1m0/p0 +power-i2m0/p2
-w 0 copper +power-i1m0/p1 +power-i1m0/p5
-w 0 copper +power-i1m0/p2 +power-i2m0/p10
-w 0 copper +power-i1m0/p3 +power-i2m0/p11
-w 0 copper +power-i2m0/p0 +power-i2m0/p10
-w 0 copper +power-i2m0/p0 +power-i2m0/p12
-w 0 copper +power-i2m0/p1 +power-i2m0/p11
-w 0 copper +power-i2m0/p2 +power-i2m0/p3
-w 0 copper +power-i2m0/p2 +power-i2m0/p4
-w 0 copper +power-i2m0/p2 +power-i2m0/p6
-w 0 copper +power-i2m0/p3 +power-i2m0/p7
-w 0 copper +power-i2m0/p4 +power-i2m0/p5
-w 0 copper +power-i2m0/p4 +power-i2m0/p8
-w 0 copper +power-i2m0/p5 +power-i2m0/p9
+w 0 copper +power-i0m0/p9 +power-i0m0/p23
+w 0 copper +power-i0m0/p9 +power-i1m0/p1
+w 0 copper +power-i0m0/p10 +power-i0m0/p24
+w 0 copper +power-i0m0/p10 +power-i0m0/p33
+w 0 copper +power-i0m0/p15 +power-i0m0/p31
+w 0 copper +power-i0m0/p19 +power-i0m0/p33
+w 0 copper +power-i0m0/p21 +power-i0m0/p22
+w 0 copper +power-i0m0/p21 +power-i0m0/p32
+w 0 copper +power-i0m0/p22 +power-i1m0/p3
+w 0 copper +power-i0m0/p29 +power-i0m0/p31
+w 0 copper +power-i0m0/p32 +power-i2m0/p6
+w 0 copper +power-i1m0/p1 +power-i1m0/p2
+w 0 copper +power-i1m0/p1 +power-i1m0/p4
+w 0 copper +power-i1m0/p1 +power-i2m0/p1
+w 0 copper +power-i1m0/p2 +power-i1m0/p5
+w 0 copper +power-i1m0/p3 +power-i2m0/p3
+w 0 copper +power-i2m0/p1 +power-i2m0/p2
+w 0 copper +power-i2m0/p1 +power-i2m0/p4
+w 0 copper +power-i2m0/p2 +power-i2m0/p5
+e +power-i0m0/p1 small-electric-pole -18,-3 power=0
 e +power-i0m0/p9 small-electric-pole 2,2 power=0
 e +power-i0m0/p10 small-electric-pole 2,-1 power=0
-e +power-i0m0/p16 small-electric-pole 2,6 power=0
-e +power-i0m0/p17 small-electric-pole -4,-13 power=0
-e +power-i0m0/p18 small-electric-pole 2,-5 power=0
-e +power-i0m0/p27 small-electric-pole 0,-8 power=0
-e +power-i1m0/p0 small-electric-pole 8,2 power=0
-e +power-i1m0/p1 small-electric-pole 8,-1 power=0
-e +power-i1m0/p2 small-electric-pole -10,-13 power=0
+e +power-i0m0/p15 small-electric-pole -52,-5 power=0
+e +power-i0m0/p19 small-electric-pole -10,-3 power=0
+e +power-i0m0/p21 small-electric-pole -10,-13 power=0
+e +power-i0m0/p22 small-electric-pole -4,-13 power=0
+e +power-i0m0/p23 small-electric-pole 2,6 power=0
+e +power-i0m0/p24 small-electric-pole 2,-5 power=0
+e +power-i0m0/p29 small-electric-pole -43,-7 power=0
+e +power-i0m0/p31 small-electric-pole -49,-11 power=0
+e +power-i0m0/p32 small-electric-pole -16,-10 power=0
+e +power-i0m0/p33 small-electric-pole -3,-3 power=0
+e +power-i1m0/p1 small-electric-pole 8,2 power=0
+e +power-i1m0/p2 small-electric-pole 8,-1 power=0
 e +power-i1m0/p3 small-electric-pole 0,-13 power=0
 e +power-i1m0/p4 small-electric-pole 8,6 power=0
 e +power-i1m0/p5 small-electric-pole 8,-5 power=0
-e +power-i2m0/p0 small-electric-pole -18,-13 power=0
-e +power-i2m0/p1 small-electric-pole 8,-13 power=0
-e +power-i2m0/p2 small-electric-pole 14,2 power=0
-e +power-i2m0/p3 small-electric-pole 14,-1 power=0
-e +power-i2m0/p4 small-electric-pole 20,2 power=0
-e +power-i2m0/p5 small-electric-pole 20,-1 power=0
-e +power-i2m0/p6 small-electric-pole 14,6 power=0
-e +power-i2m0/p7 small-electric-pole 14,-5 power=0
-e +power-i2m0/p8 small-electric-pole 20,6 power=0
-e +power-i2m0/p9 small-electric-pole 20,-5 power=0
-e +power-i2m0/p10 small-electric-pole -14,-19 power=0
-e +power-i2m0/p11 small-electric-pole 4,-19 power=0
-e +power-i2m0/p12 small-electric-pole -22,-7 power=0
-e field/0/c/1 transport-belt -5,-17 S
-e field/0/c/2 transport-belt -5,-16 S
-e field/0/c/3 transport-belt -5,-15 S
-e field/0/c/4 transport-belt -5,-14 S
-e field/0/c/5 transport-belt -5,-13 S
-e field/0/c/6 transport-belt -5,-12 S
-e field/0/c/7 transport-belt -5,-11 S
-e field/0/down/0/c/3 transport-belt -21,-14 E
-e field/0/down/0/c/4 transport-belt -20,-14 E
-e field/0/down/0/c/5 transport-belt -19,-14 E
-e field/0/down/0/c/6 transport-belt -18,-14 E
-e field/0/down/0/c/north electric-mining-drill -20,-16 S resource=iron-ore
-e field/0/down/0/c/south electric-mining-drill -20,-12 resource=iron-ore
-e field/0/down/1/c/3 transport-belt -17,-14 E
-e field/0/down/1/c/4 transport-belt -16,-14 E
-e field/0/down/1/c/5 transport-belt -15,-14 E
-e field/0/down/1/c/6 transport-belt -14,-14 E
-e field/0/down/1/c/north electric-mining-drill -16,-16 S resource=iron-ore
-e field/0/down/1/c/south electric-mining-drill -16,-12 resource=iron-ore
-e field/0/down/2/c/3 transport-belt -13,-14 E
-e field/0/down/2/c/4 transport-belt -12,-14 E
-e field/0/down/2/c/5 transport-belt -11,-14 E
-e field/0/down/2/c/6 transport-belt -10,-14 E
-e field/0/down/2/c/north electric-mining-drill -12,-16 S resource=iron-ore
-e field/0/down/2/c/south electric-mining-drill -12,-12 resource=iron-ore
-e field/0/down/3/c/3 transport-belt -9,-14 E
-e field/0/down/3/c/4 transport-belt -8,-14 E
-e field/0/down/3/c/5 transport-belt -7,-14 E
-e field/0/down/3/c/6 transport-belt -6,-14 E
-e field/0/down/3/c/north electric-mining-drill -8,-16 S resource=iron-ore
-e field/0/down/3/c/south electric-mining-drill -8,-12 resource=iron-ore
-e field/0/up/0/c/3 transport-belt 11,-14 W
-e field/0/up/0/c/4 transport-belt 10,-14 W
-e field/0/up/0/c/5 transport-belt 9,-14 W
-e field/0/up/0/c/6 transport-belt 8,-14 W
-e field/0/up/0/c/north electric-mining-drill 10,-12 resource=iron-ore
-e field/0/up/0/c/south electric-mining-drill 10,-16 S resource=iron-ore
-e field/0/up/1/c/3 transport-belt 7,-14 W
-e field/0/up/1/c/4 transport-belt 6,-14 W
-e field/0/up/1/c/5 transport-belt 5,-14 W
-e field/0/up/1/c/6 transport-belt 4,-14 W
-e field/0/up/1/c/north electric-mining-drill 6,-12 resource=iron-ore
-e field/0/up/1/c/south electric-mining-drill 6,-16 S resource=iron-ore
-e field/0/up/2/c/3 transport-belt 3,-14 W
-e field/0/up/2/c/4 transport-belt 2,-14 W
-e field/0/up/2/c/5 transport-belt 1,-14 W
-e field/0/up/2/c/6 transport-belt 0,-14 W
-e field/0/up/2/c/north electric-mining-drill 2,-12 resource=iron-ore
-e field/0/up/2/c/south electric-mining-drill 2,-16 S resource=iron-ore
-e field/0/up/3/c/3 transport-belt -1,-14 W
-e field/0/up/3/c/4 transport-belt -2,-14 W
-e field/0/up/3/c/5 transport-belt -3,-14 W
-e field/0/up/3/c/6 transport-belt -4,-14 W
-e field/0/up/3/c/north electric-mining-drill -2,-12 resource=iron-ore
-e field/0/up/3/c/south electric-mining-drill -2,-16 S resource=iron-ore
+e +power-i2m0/p1 small-electric-pole 14,2 power=0
+e +power-i2m0/p2 small-electric-pole 14,-1 power=0
+e +power-i2m0/p3 small-electric-pole 4,-13 power=0
+e +power-i2m0/p4 small-electric-pole 14,6 power=0
+e +power-i2m0/p5 small-electric-pole 14,-5 power=0
+e +power-i2m0/p6 small-electric-pole -18,-13 power=0
+e field/0/c/1 express-transport-belt -5,-17 S
+e field/0/c/2 express-transport-belt -5,-16 S
+e field/0/c/3 express-transport-belt -5,-15 S
+e field/0/c/4 express-transport-belt -5,-14 S
+e field/0/c/5 express-transport-belt -5,-13 S
+e field/0/c/6 express-transport-belt -5,-12 S
+e field/0/c/7 express-transport-belt -5,-11 S
+e field/0/down/0/c/3 transport-belt -17,-14 E
+e field/0/down/0/c/4 transport-belt -16,-14 E
+e field/0/down/0/c/5 transport-belt -15,-14 E
+e field/0/down/0/c/6 transport-belt -14,-14 E
+e field/0/down/0/c/north electric-mining-drill -16,-16 S resource=iron-ore
+e field/0/down/0/c/south electric-mining-drill -16,-12 resource=iron-ore
+e field/0/down/1/c/3 transport-belt -13,-14 E
+e field/0/down/1/c/4 transport-belt -12,-14 E
+e field/0/down/1/c/5 transport-belt -11,-14 E
+e field/0/down/1/c/6 transport-belt -10,-14 E
+e field/0/down/1/c/north electric-mining-drill -12,-16 S resource=iron-ore
+e field/0/down/1/c/south electric-mining-drill -12,-12 resource=iron-ore
+e field/0/down/2/c/3 transport-belt -9,-14 E
+e field/0/down/2/c/4 transport-belt -8,-14 E
+e field/0/down/2/c/5 transport-belt -7,-14 E
+e field/0/down/2/c/6 transport-belt -6,-14 E
+e field/0/down/2/c/north electric-mining-drill -8,-16 S resource=iron-ore
+e field/0/down/2/c/south electric-mining-drill -8,-12 resource=iron-ore
+e field/0/up/0/c/3 transport-belt 7,-14 W
+e field/0/up/0/c/4 transport-belt 6,-14 W
+e field/0/up/0/c/5 transport-belt 5,-14 W
+e field/0/up/0/c/6 transport-belt 4,-14 W
+e field/0/up/0/c/north electric-mining-drill 6,-12 resource=iron-ore
+e field/0/up/0/c/south electric-mining-drill 6,-16 S resource=iron-ore
+e field/0/up/1/c/3 transport-belt 3,-14 W
+e field/0/up/1/c/4 transport-belt 2,-14 W
+e field/0/up/1/c/5 transport-belt 1,-14 W
+e field/0/up/1/c/6 transport-belt 0,-14 W
+e field/0/up/1/c/north electric-mining-drill 2,-12 resource=iron-ore
+e field/0/up/1/c/south electric-mining-drill 2,-16 S resource=iron-ore
+e field/0/up/2/c/3 transport-belt -1,-14 W
+e field/0/up/2/c/4 transport-belt -2,-14 W
+e field/0/up/2/c/5 transport-belt -3,-14 W
+e field/0/up/2/c/6 transport-belt -4,-14 W
+e field/0/up/2/c/north electric-mining-drill -2,-12 resource=iron-ore
+e field/0/up/2/c/south electric-mining-drill -2,-16 S resource=iron-ore
 e smelter/0/c/1 transport-belt 0,-6 E
 e smelter/0/c/2 transport-belt 1,-6 E
 e smelter/0/c/3 transport-belt 2,-6 E
@@ -298,12 +277,12 @@ e smelter/0/c/10 transport-belt 3,7 E
 e smelter/0/c/11 transport-belt 4,7 E
 e smelter/0/c/12 transport-belt 5,7 E
 e smelter/0/c/13 transport-belt 0,0 W
-e smelter/0/c/14 transport-belt 1,0 W
-e smelter/0/c/15 transport-belt 2,0 W
-e smelter/0/c/16 transport-belt 3,0 W
-e smelter/0/c/17 transport-belt 4,0 W
-e smelter/0/c/18 transport-belt 5,0 W
-e smelter/0/c/19 transport-belt 0,1 W
+e smelter/0/c/14 transport-belt 0,1 W
+e smelter/0/c/15 transport-belt 1,0 W
+e smelter/0/c/16 transport-belt 2,0 W
+e smelter/0/c/17 transport-belt 3,0 W
+e smelter/0/c/18 transport-belt 4,0 W
+e smelter/0/c/19 transport-belt 5,0 W
 e smelter/0/c/20 transport-belt 1,1 W
 e smelter/0/c/21 transport-belt 2,1 W
 e smelter/0/c/22 transport-belt 3,1 W
@@ -334,12 +313,12 @@ e smelter/1/c/10 transport-belt 9,7 E
 e smelter/1/c/11 transport-belt 10,7 E
 e smelter/1/c/12 transport-belt 11,7 E
 e smelter/1/c/13 transport-belt 6,0 W
-e smelter/1/c/14 transport-belt 7,0 W
-e smelter/1/c/15 transport-belt 8,0 W
-e smelter/1/c/16 transport-belt 9,0 W
-e smelter/1/c/17 transport-belt 10,0 W
-e smelter/1/c/18 transport-belt 11,0 W
-e smelter/1/c/19 transport-belt 6,1 W
+e smelter/1/c/14 transport-belt 6,1 W
+e smelter/1/c/15 transport-belt 7,0 W
+e smelter/1/c/16 transport-belt 8,0 W
+e smelter/1/c/17 transport-belt 9,0 W
+e smelter/1/c/18 transport-belt 10,0 W
+e smelter/1/c/19 transport-belt 11,0 W
 e smelter/1/c/20 transport-belt 7,1 W
 e smelter/1/c/21 transport-belt 8,1 W
 e smelter/1/c/22 transport-belt 9,1 W
@@ -370,12 +349,12 @@ e smelter/2/c/10 transport-belt 15,7 E
 e smelter/2/c/11 transport-belt 16,7 E
 e smelter/2/c/12 transport-belt 17,7 E
 e smelter/2/c/13 transport-belt 12,0 W
-e smelter/2/c/14 transport-belt 13,0 W
-e smelter/2/c/15 transport-belt 14,0 W
-e smelter/2/c/16 transport-belt 15,0 W
-e smelter/2/c/17 transport-belt 16,0 W
-e smelter/2/c/18 transport-belt 17,0 W
-e smelter/2/c/19 transport-belt 12,1 W
+e smelter/2/c/14 transport-belt 12,1 W
+e smelter/2/c/15 transport-belt 13,0 W
+e smelter/2/c/16 transport-belt 14,0 W
+e smelter/2/c/17 transport-belt 15,0 W
+e smelter/2/c/18 transport-belt 16,0 W
+e smelter/2/c/19 transport-belt 17,0 W
 e smelter/2/c/20 transport-belt 13,1 W
 e smelter/2/c/21 transport-belt 14,1 W
 e smelter/2/c/22 transport-belt 15,1 W
@@ -393,57 +372,21 @@ e smelter/2/n1/m/m electric-furnace 13,-3 recipe=iron-plate
 e smelter/2/n2/m/m electric-furnace 16,-3 recipe=iron-plate
 e smelter/2/s1/m/m electric-furnace 13,4 recipe=iron-plate
 e smelter/2/s2/m/m electric-furnace 16,4 recipe=iron-plate
-e smelter/3/c/1 transport-belt 18,-6 E
-e smelter/3/c/2 transport-belt 19,-6 E
-e smelter/3/c/3 transport-belt 20,-6 E
-e smelter/3/c/4 transport-belt 21,-6 E
-e smelter/3/c/5 transport-belt 22,-6 E
-e smelter/3/c/6 transport-belt 23,-6 E
-e smelter/3/c/7 transport-belt 18,7 E
-e smelter/3/c/8 transport-belt 19,7 E
-e smelter/3/c/9 transport-belt 20,7 E
-e smelter/3/c/10 transport-belt 21,7 E
-e smelter/3/c/11 transport-belt 22,7 E
-e smelter/3/c/12 transport-belt 23,7 E
-e smelter/3/c/13 transport-belt 18,0 W
-e smelter/3/c/14 transport-belt 19,0 W
-e smelter/3/c/15 transport-belt 20,0 W
-e smelter/3/c/16 transport-belt 21,0 W
-e smelter/3/c/17 transport-belt 22,0 W
-e smelter/3/c/18 transport-belt 23,0 W
-e smelter/3/c/19 transport-belt 18,1 W
-e smelter/3/c/20 transport-belt 19,1 W
-e smelter/3/c/21 transport-belt 20,1 W
-e smelter/3/c/22 transport-belt 21,1 W
-e smelter/3/c/23 transport-belt 22,1 W
-e smelter/3/c/24 transport-belt 23,1 W
-e smelter/3/c/feed_n1 inserter 19,-5
-e smelter/3/c/feed_n2 inserter 22,-5
-e smelter/3/c/feed_s1 inserter 19,6 S
-e smelter/3/c/feed_s2 inserter 22,6 S
-e smelter/3/c/take_n1 inserter 19,-1
-e smelter/3/c/take_n2 long-handed-inserter 22,-1
-e smelter/3/c/take_s1 inserter 19,2 S
-e smelter/3/c/take_s2 long-handed-inserter 22,2 S
-e smelter/3/n1/m/m electric-furnace 19,-3 recipe=iron-plate
-e smelter/3/n2/m/m electric-furnace 22,-3 recipe=iron-plate
-e smelter/3/s1/m/m electric-furnace 19,4 recipe=iron-plate
-e smelter/3/s2/m/m electric-furnace 22,4 recipe=iron-plate
-e ~ore/b0 transport-belt -5,-10 S net=ore
-e ~ore/b1 transport-belt -5,-9 S net=ore
-e ~ore/b2 transport-belt -5,-8 S net=ore
-e ~ore/b3 transport-belt -5,-7 S net=ore
-e ~ore/b4 transport-belt -5,-6 E net=ore
-e ~ore/b5 transport-belt -4,-6 E net=ore
-e ~ore/b6 transport-belt -3,-6 E net=ore
-e ~ore/b7 transport-belt -1,-6 E net=ore
-e ~ore/b8 transport-belt -1,-5 S net=ore
-e ~ore/b9 transport-belt -1,-4 S net=ore
-e ~ore/b10 transport-belt -1,-3 S net=ore
-e ~ore/b11 transport-belt -1,-2 S net=ore
-e ~ore/b12 transport-belt -1,5 S net=ore
-e ~ore/b13 transport-belt -1,6 S net=ore
-e ~ore/b14 transport-belt -1,7 E net=ore
-e ~ore/s0 splitter -2,-5 E net=ore
-e ~ore/u0 underground-belt -1,-1 S net=ore ug=in
-e ~ore/u1 underground-belt -1,4 S net=ore ug=out
+e ~ore/i2.b0 express-transport-belt -5,-10 S net=ore
+e ~ore/i2.b1 express-transport-belt -5,-9 S net=ore
+e ~ore/i2.b2 express-transport-belt -5,-8 S net=ore
+e ~ore/i2.b3 express-transport-belt -5,-7 S net=ore
+e ~ore/i2.b4 express-transport-belt -5,-6 E net=ore
+e ~ore/i2.b5 express-transport-belt -4,-6 E net=ore
+e ~ore/i2.b6 express-transport-belt -3,-6 E net=ore
+e ~ore/i2.b7 express-transport-belt -1,-6 E net=ore
+e ~ore/i2.b8 express-transport-belt -1,-5 S net=ore
+e ~ore/i2.b9 express-transport-belt -1,-4 S net=ore
+e ~ore/i2.b10 express-transport-belt -1,-3 S net=ore
+e ~ore/i2.b11 express-transport-belt -1,-2 S net=ore
+e ~ore/i2.b12 express-transport-belt -1,5 S net=ore
+e ~ore/i2.b13 express-transport-belt -1,6 S net=ore
+e ~ore/i2.b14 express-transport-belt -1,7 E net=ore
+e ~ore/i2.s0 express-splitter -2,-5 E net=ore
+e ~ore/i2.u0 express-underground-belt -1,-1 S net=ore ug=in
+e ~ore/i2.u1 express-underground-belt -1,4 S net=ore ug=out

@@ -1316,3 +1316,5337 @@ write_layout: 0 findings, 0.0s
 build i7m3: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
 build i7m3: ore 45.00/s, iron 45.00/s of 45/s
 verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 15.00/s, iron 15.00/s of 45/s
+elaborate: 0 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 4.9s
+judge: 2 findings, 1.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m2: verdict: complete
+build i4m2: ore 22.50/s, iron 22.50/s of 45/s
+elaborate: 0 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.5s
+judge: 2 findings, 1.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m2: verdict: complete
+build i5m2: ore 30.00/s, iron 30.00/s of 45/s
+elaborate: 0 findings, 0.4s
+asks: 2 findings, 0.2s
+route: 0 findings, 24.6s
+judge: 2 findings, 3.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.6s
+cover_power: 0 findings, 0.0s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 37.50/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.7s
+asks: 2 findings, 0.3s
+route: 0 findings, 4.5s
+judge: 2 findings, 4.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m2: verdict: complete
+build i7m2: ore 45.00/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.7s
+asks: 2 findings, 0.3s
+route: 0 findings, 4.9s
+judge: 3 findings, 4.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 2 findings, 0.0s
+checks: 5 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.7s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 0 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.6s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.1s
+cover_power: 0 findings, 0.1s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 15.00/s, iron 15.00/s of 45/s
+elaborate: 0 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 7.5s
+judge: 2 findings, 1.4s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m2: verdict: complete
+build i4m2: ore 22.50/s, iron 22.50/s of 45/s
+elaborate: 0 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.9s
+judge: 2 findings, 1.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m2: verdict: complete
+build i5m2: ore 30.00/s, iron 30.00/s of 45/s
+elaborate: 0 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 27.8s
+judge: 2 findings, 2.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.6s
+cover_power: 0 findings, 0.1s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 37.50/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.0s
+judge: 2 findings, 4.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m2: verdict: complete
+build i7m2: ore 45.00/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.8s
+asks: 2 findings, 0.3s
+route: 0 findings, 4.1s
+judge: 3 findings, 3.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 2 findings, 0.0s
+checks: 5 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.7s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 0 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.6s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.3s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 15.00/s, iron 15.00/s of 45/s
+elaborate: 0 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 10.8s
+judge: 2 findings, 2.5s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m2: verdict: complete
+build i4m2: ore 22.50/s, iron 22.50/s of 45/s
+elaborate: 0 findings, 0.6s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.2s
+judge: 2 findings, 3.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m2: verdict: complete
+build i5m2: ore 30.00/s, iron 30.00/s of 45/s
+elaborate: 0 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 29.4s
+judge: 2 findings, 3.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.4s
+cover_power: 0 findings, 0.0s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 37.50/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.0s
+judge: 2 findings, 3.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m2: verdict: complete
+build i7m2: ore 45.00/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.2s
+judge: 2 findings, 4.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 2 findings, 0.0s
+checks: 5 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.6s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 0 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 0 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.4s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 15.00/s, iron 15.00/s of 45/s
+elaborate: 0 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 5.2s
+judge: 2 findings, 1.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m2: verdict: complete
+build i4m2: ore 22.50/s, iron 22.50/s of 45/s
+elaborate: 0 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.6s
+judge: 2 findings, 1.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m2: verdict: complete
+build i5m2: ore 30.00/s, iron 30.00/s of 45/s
+elaborate: 0 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 27.1s
+judge: 2 findings, 2.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.3s
+cover_power: 0 findings, 0.1s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 37.50/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 0.9s
+asks: 2 findings, 0.3s
+route: 0 findings, 9.0s
+judge: 2 findings, 10.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_power: 0 findings, 0.1s
+checks: 3 findings, 0.1s
+write_layout: 0 findings, 0.1s
+write_layout: 0 findings, 0.1s
+write_layout: 0 findings, 0.0s
+build i7m2: verdict: complete
+build i7m2: ore 45.00/s, iron 30.75/s of 45/s
+elaborate: 0 findings, 2.3s
+asks: 2 findings, 0.6s
+route: 0 findings, 13.2s
+judge: 2 findings, 5.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 2 findings, 0.1s
+checks: 5 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.6s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 15 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 23 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 39 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.6s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 15.00/s, iron 15.00/s of 45/s
+elaborate: 73 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 6.4s
+judge: 2 findings, 1.4s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m2: verdict: complete
+build i4m2: ore 22.50/s, iron 22.50/s of 45/s
+elaborate: 73 findings, 0.5s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.2s
+judge: 2 findings, 1.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m2: verdict: complete
+build i5m2: ore 30.00/s, iron 30.00/s of 45/s
+elaborate: 107 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 24.1s
+judge: 2 findings, 3.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.4s
+cover_power: 0 findings, 0.0s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 37.50/s, iron 30.75/s of 45/s
+elaborate: 107 findings, 0.7s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.3s
+judge: 2 findings, 4.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m2: verdict: complete
+build i7m2: ore 45.00/s, iron 30.75/s of 45/s
+elaborate: 107 findings, 0.8s
+asks: 2 findings, 0.2s
+route: 0 findings, 5.3s
+judge: 2 findings, 4.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 2 findings, 0.0s
+checks: 5 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 8.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.3s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 15.00/s, iron 15.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 5.7s
+judge: 2 findings, 0.9s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m2: verdict: complete
+build i4m2: ore 22.50/s, iron 22.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.4s
+judge: 2 findings, 1.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m2: verdict: complete
+build i5m2: ore 30.00/s, iron 30.00/s of 45/s
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 20.7s
+judge: 2 findings, 2.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.3s
+cover_power: 0 findings, 0.0s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 37.50/s, iron 30.75/s of 45/s
+elaborate: 23 findings, 0.7s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.5s
+judge: 2 findings, 3.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m2: verdict: complete
+build i7m2: ore 45.00/s, iron 30.75/s of 45/s
+elaborate: 23 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.9s
+judge: 2 findings, 3.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 2 findings, 0.0s
+checks: 5 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 15 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 15 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 15 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 15 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m0: verdict: complete
+build i3m0: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 2.9s
+judge: 2 findings, 0.6s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 2.8s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.2s
+judge: 2 findings, 1.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 10.2s
+judge: 2 findings, 2.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.7s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.6s
+judge: 2 findings, 4.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.7s
+cover_power: 2 findings, 0.0s
+checks: 7 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m0: verdict: complete
+build i3m0: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 2.8s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 3.3s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.2s
+judge: 2 findings, 1.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 5 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 11.1s
+judge: 2 findings, 2.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.7s
+asks: 2 findings, 0.2s
+route: 0 findings, 5.2s
+judge: 2 findings, 4.4s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 3.0s
+cover_power: 0 findings, 0.1s
+checks: 5 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m0: verdict: complete
+build i3m0: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 2.3s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 2.2s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.2s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.0s
+judge: 2 findings, 0.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 7.2s
+judge: 2 findings, 1.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.5s
+judge: 2 findings, 3.2s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 2.7s
+cover_power: 0 findings, 0.1s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m0: verdict: complete
+build i3m0: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 3.0s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 3.1s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.1s
+judge: 2 findings, 1.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 9.2s
+judge: 2 findings, 1.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.5s
+judge: 2 findings, 3.4s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 2.7s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.6s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m0: verdict: complete
+build i3m0: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.1s
+route: 0 findings, 3.6s
+judge: 2 findings, 0.6s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 3.3s
+cover_power: 0 findings, 0.1s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.4s
+judge: 2 findings, 1.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 7.5s
+judge: 2 findings, 1.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.8s
+asks: 2 findings, 0.3s
+route: 0 findings, 4.7s
+judge: 2 findings, 4.5s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 3.5s
+cover_power: 2 findings, 0.1s
+checks: 4 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m0: verdict: complete
+build i3m0: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 2.7s
+judge: 2 findings, 0.6s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 2.4s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.2s
+judge: 2 findings, 1.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 2 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 10.5s
+judge: 2 findings, 2.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.8s
+asks: 2 findings, 0.3s
+route: 0 findings, 4.7s
+judge: 2 findings, 3.5s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 2.9s
+cover_power: 2 findings, 0.1s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.6s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m0: verdict: complete
+build i3m0: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.1s
+route: 0 findings, 3.4s
+judge: 2 findings, 0.6s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 3.3s
+cover_power: 0 findings, 0.1s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.3s
+judge: 2 findings, 1.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 8.3s
+judge: 2 findings, 1.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.7s
+judge: 2 findings, 3.5s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 3.8s
+cover_power: 2 findings, 0.1s
+checks: 3 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m0: verdict: complete
+build i3m0: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 2.6s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 2.4s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.1s
+judge: 2 findings, 1.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 7.6s
+judge: 3 findings, 1.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: short (0 not routed, 0 leaking, 0 design-bound, 1 limited by setting, 0 unresolved)
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.9s
+judge: 4 findings, 4.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 4.1s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: short (0 not routed, 0 leaking, 0 design-bound, 1 limited by setting, 0 unresolved)
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (0 not routed, 0 leaking, 0 design-bound, 1 limited by setting, 0 unresolved)
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m0: verdict: complete
+build i3m0: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 2.5s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 2.4s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.2s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.1s
+judge: 2 findings, 1.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 10.2s
+judge: 2 findings, 2.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.7s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.5s
+judge: 2 findings, 4.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.7s
+cover_power: 0 findings, 0.0s
+checks: 1 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.6s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m0: verdict: complete
+build i3m0: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 3.4s
+judge: 2 findings, 0.6s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 3.7s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.4s
+judge: 2 findings, 1.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 9.7s
+judge: 2 findings, 1.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.9s
+judge: 2 findings, 3.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.8s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m0: verdict: complete
+build i3m0: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 2.5s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 2.4s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.2s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.0s
+judge: 2 findings, 1.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 7.7s
+judge: 2 findings, 1.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.7s
+judge: 2 findings, 3.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.2s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 2.2s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.2s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.2s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.1s
+judge: 16 findings, 1.8s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m2: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i5m2: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 9.5s
+judge: 2 findings, 1.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.6s
+judge: 2 findings, 4.2s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 3.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 3.3s
+judge: 2 findings, 0.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.3s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.5s
+judge: 2 findings, 1.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 23.25/s of 45/s
+elaborate: 17 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 10.7s
+judge: 2 findings, 1.8s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.7s
+judge: 2 findings, 3.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.7s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.7s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.1s
+route: 0 findings, 3.4s
+judge: 2 findings, 0.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.4s
+judge: 2 findings, 1.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 11.1s
+judge: 2 findings, 2.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.3s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.7s
+asks: 2 findings, 0.3s
+route: 0 findings, 4.4s
+judge: 2 findings, 3.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 6.4s
+judge: 2 findings, 4.5s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 5.4s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.9s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 1.5s
+judge: 2 findings, 0.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.2s
+judge: 2 findings, 1.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 24.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 6.1s
+judge: 2 findings, 1.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.2s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 3.3s
+judge: 2 findings, 3.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.3s
+judge: 2 findings, 2.8s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 4.8s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.6s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 1.4s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.3s
+judge: 2 findings, 1.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 6.0s
+judge: 2 findings, 1.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.1s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 3.1s
+judge: 2 findings, 3.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.5s
+judge: 2 findings, 2.9s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 4.9s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.6s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 1.7s
+judge: 2 findings, 0.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.7s
+judge: 2 findings, 1.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.1s
+judge: 2 findings, 2.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.8s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 4.6s
+judge: 2 findings, 4.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 5.0s
+judge: 2 findings, 2.9s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 4.7s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.5s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.2s
+judge: 2 findings, 1.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.7s
+judge: 2 findings, 1.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.4s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 3.2s
+judge: 2 findings, 3.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 5.0s
+judge: 2 findings, 3.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 4.8s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.6s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.3s
+judge: 2 findings, 1.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.7s
+judge: 2 findings, 1.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.1s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 3.2s
+judge: 2 findings, 3.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.9s
+judge: 2 findings, 3.5s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 4.6s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.5s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.6s
+judge: 2 findings, 0.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.5s
+judge: 2 findings, 1.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.2s
+judge: 2 findings, 2.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.2s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 4.1s
+judge: 2 findings, 4.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 5.4s
+judge: 2 findings, 4.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 5.6s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.5s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.7s
+judge: 2 findings, 0.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.6s
+judge: 2 findings, 1.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.2s
+judge: 2 findings, 2.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 4.4s
+judge: 2 findings, 4.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.8s
+judge: 2 findings, 4.4s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 5.9s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.7s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.9s
+judge: 2 findings, 0.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.1s
+judge: 2 findings, 2.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.6s
+judge: 2 findings, 2.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.4s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 4.6s
+judge: 2 findings, 4.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 1 findings, 5.5s
+judge: 88 findings, 4.5s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 5.5s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build route: ore 45.00/s, iron 93.25/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 15 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i0m0: ore 2.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 16 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i1m0: ore 4.00/s, iron 15.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 1 findings, 2.6s
+judge: 28 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i2m0: ore 6.00/s, iron 20.50/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 1 findings, 1.7s
+judge: 32 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.2s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i3m1: ore 10.00/s, iron 30.75/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 1 findings, 2.1s
+judge: 44 findings, 0.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i4m1: ore 16.00/s, iron 30.75/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 1 findings, 1.5s
+judge: 56 findings, 1.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i5m1: ore 25.00/s, iron 30.75/s of 45/s
+elaborate: 17 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 1 findings, 3.5s
+judge: 68 findings, 3.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i6m2: ore 32.00/s, iron 51.25/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 1 findings, 6.8s
+judge: 88 findings, 6.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i7m3: ore 45.00/s, iron 93.25/s of 45/s
+verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 23 findings, 0.7s
+asks: 2 findings, 0.2s
+route: 1 findings, 7.5s
+judge: 88 findings, 5.7s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 4.8s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 11 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 16 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 17 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 3 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.5s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: short (0 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 1 findings, 5.0s
+judge: 44 findings, 0.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 1 findings, 9.9s
+judge: 56 findings, 1.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 1 findings, 2.5s
+judge: 68 findings, 2.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 1 findings, 4.4s
+judge: 88 findings, 3.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 5.0s
+judge: 2 findings, 3.6s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 6.5s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.6s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.2s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.3s
+judge: 2 findings, 0.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.1s
+judge: 2 findings, 2.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.7s
+judge: 2 findings, 2.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.4s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 5.0s
+judge: 2 findings, 5.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.9s
+judge: 2 findings, 3.6s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 4.8s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.3s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.8s
+judge: 2 findings, 0.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.8s
+judge: 2 findings, 1.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.2s
+judge: 2 findings, 2.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.9s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 3.9s
+judge: 2 findings, 3.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 5.1s
+judge: 2 findings, 4.0s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 4.9s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.3s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.8s
+judge: 2 findings, 0.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.7s
+judge: 2 findings, 1.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.1s
+judge: 2 findings, 2.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.9s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 3.9s
+judge: 2 findings, 3.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.7s
+judge: 2 findings, 3.7s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 6.5s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.8s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 1.1s
+judge: 2 findings, 1.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.4s
+judge: 2 findings, 2.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.1s
+judge: 2 findings, 2.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.9s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 3.8s
+judge: 2 findings, 3.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 2 findings, 6.8s
+judge: 37 findings, 8.9s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 5.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: short (2 not routed, 0 leaking, 0 design-bound, 1 limited by setting, 1 unresolved)
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.5s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.9s
+judge: 2 findings, 0.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.9s
+judge: 2 findings, 1.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 1 findings, 5.2s
+judge: 13 findings, 4.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.9s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 1 findings, 10.1s
+judge: 36 findings, 10.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 2 findings, 6.8s
+judge: 37 findings, 9.5s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 5.3s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: short (2 not routed, 0 leaking, 0 design-bound, 1 limited by setting, 1 unresolved)
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.4s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.9s
+judge: 2 findings, 0.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.9s
+judge: 2 findings, 1.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 1 findings, 5.5s
+judge: 13 findings, 5.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.9s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 1 findings, 9.7s
+judge: 36 findings, 10.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 2 findings, 7.1s
+judge: 37 findings, 8.7s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 4.9s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: short (2 not routed, 0 leaking, 0 design-bound, 1 limited by setting, 1 unresolved)
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.3s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.9s
+judge: 2 findings, 0.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.7s
+judge: 2 findings, 1.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 1 findings, 5.0s
+judge: 13 findings, 4.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.9s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 1 findings, 9.4s
+judge: 36 findings, 9.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 2 findings, 6.7s
+judge: 37 findings, 9.3s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 5.1s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: short (2 not routed, 0 leaking, 0 design-bound, 1 limited by setting, 1 unresolved)
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.3s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.8s
+judge: 2 findings, 0.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.7s
+judge: 2 findings, 1.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 1 findings, 4.9s
+judge: 13 findings, 5.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.9s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 1 findings, 11.2s
+judge: 36 findings, 11.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 2 findings, 7.5s
+judge: 37 findings, 10.9s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 6.3s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: short (2 not routed, 0 leaking, 0 design-bound, 1 limited by setting, 1 unresolved)
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.7s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 1.2s
+judge: 2 findings, 0.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.1s
+judge: 2 findings, 2.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.5s
+asks: 2 findings, 0.1s
+route: 1 findings, 6.9s
+judge: 13 findings, 6.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.5s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 1 findings, 11.8s
+judge: 36 findings, 11.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 2 findings, 7.1s
+judge: 37 findings, 11.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 5.8s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: short (2 not routed, 0 leaking, 0 design-bound, 1 limited by setting, 1 unresolved)
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.6s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 1.0s
+judge: 2 findings, 0.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.5s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.5s
+judge: 2 findings, 2.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.2s
+route: 1 findings, 5.6s
+judge: 13 findings, 4.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.8s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 1 findings, 10.4s
+judge: 36 findings, 10.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: short (1 not routed, 0 leaking, 0 design-bound, 0 limited by setting, 1 unresolved)
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 5.6s
+judge: 2 findings, 4.4s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 5.5s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.4s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 1.0s
+judge: 2 findings, 0.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.2s
+judge: 2 findings, 2.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 2.7s
+judge: 2 findings, 2.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.4s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 4.5s
+judge: 2 findings, 4.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 5.5s
+judge: 2 findings, 4.5s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 5.7s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.6s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.9s
+judge: 2 findings, 0.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.1s
+judge: 2 findings, 2.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.6s
+judge: 2 findings, 2.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.3s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 4.8s
+judge: 2 findings, 4.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 5.0s
+judge: 2 findings, 3.7s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 5.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.3s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.9s
+judge: 2 findings, 0.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.8s
+judge: 2 findings, 1.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.5s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.4s
+judge: 2 findings, 2.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 4.4s
+judge: 2 findings, 4.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 5.2s
+judge: 2 findings, 3.7s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 4.6s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.3s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.1s
+route: 0 findings, 0.8s
+judge: 2 findings, 0.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.9s
+judge: 2 findings, 1.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.3s
+judge: 2 findings, 2.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.1s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 4.0s
+judge: 2 findings, 3.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.7s
+asks: 2 findings, 0.2s
+route: 0 findings, 8.3s
+judge: 2 findings, 6.4s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 7.9s
+cover_power: 0 findings, 0.2s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.6s
+judge: 2 findings, 0.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.4s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.3s
+judge: 2 findings, 1.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 3.1s
+judge: 2 findings, 3.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.8s
+judge: 2 findings, 3.9s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.5s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 7.5s
+judge: 2 findings, 7.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.7s
+asks: 2 findings, 0.3s
+route: 0 findings, 9.3s
+judge: 2 findings, 7.2s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 9.7s
+cover_power: 0 findings, 0.2s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.7s
+judge: 2 findings, 0.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.7s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.4s
+judge: 2 findings, 1.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.8s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.6s
+judge: 2 findings, 3.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.6s
+judge: 2 findings, 4.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.8s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 7.9s
+judge: 2 findings, 6.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 1.0s
+asks: 2 findings, 0.4s
+route: 0 findings, 10.7s
+judge: 2 findings, 7.5s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 9.3s
+cover_power: 0 findings, 0.2s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.8s
+judge: 2 findings, 0.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.3s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.6s
+judge: 2 findings, 1.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.4s
+judge: 2 findings, 3.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 4.0s
+judge: 2 findings, 4.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 3.6s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 7.4s
+judge: 2 findings, 6.5s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 7.7s
+judge: 2 findings, 6.2s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 8.8s
+cover_power: 0 findings, 0.2s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.3s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.5s
+judge: 2 findings, 0.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.8s
+judge: 2 findings, 0.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 2.6s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.6s
+judge: 2 findings, 1.6s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.6s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.5s
+judge: 2 findings, 3.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 3.1s
+judge: 2 findings, 2.4s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.9s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 4.1s
+judge: 2 findings, 4.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
+elaborate: 23 findings, 0.5s
+asks: 2 findings, 0.2s
+route: 0 findings, 5.2s
+judge: 2 findings, 3.6s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 4.7s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build route: verdict: complete
+build route: ore 45.00/s, iron 45.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.1s
+judge: 2 findings, 0.1s
+cover_robots: 0 findings, 0.1s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i0m0: verdict: complete
+build i0m0: ore 2.00/s, iron 2.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i1m0: verdict: complete
+build i1m0: ore 4.00/s, iron 5.00/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.2s
+judge: 2 findings, 0.2s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i2m0: verdict: complete
+build i2m0: ore 6.00/s, iron 7.50/s of 45/s
+elaborate: 11 findings, 0.1s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.4s
+judge: 2 findings, 0.3s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.3s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i3m1: verdict: complete
+build i3m1: ore 10.00/s, iron 10.00/s of 45/s
+elaborate: 11 findings, 0.2s
+asks: 2 findings, 0.0s
+route: 0 findings, 0.8s
+judge: 2 findings, 0.7s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i4m1: verdict: complete
+build i4m1: ore 16.00/s, iron 17.50/s of 45/s
+elaborate: 17 findings, 0.3s
+asks: 2 findings, 0.1s
+route: 0 findings, 1.7s
+judge: 2 findings, 1.8s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i5m1: verdict: complete
+build i5m1: ore 25.00/s, iron 25.00/s of 45/s
+elaborate: 17 findings, 0.4s
+asks: 2 findings, 0.1s
+route: 0 findings, 2.1s
+judge: 2 findings, 2.0s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 1.8s
+cover_power: 0 findings, 0.0s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i6m2: verdict: complete
+build i6m2: ore 32.00/s, iron 32.50/s of 45/s
+elaborate: 23 findings, 0.0s (saved)
+asks: 2 findings, 0.0s (saved)
+route: 0 findings, 3.7s
+judge: 2 findings, 4.1s
+cover_robots: 0 findings, 0.0s
+cover_robots: 0 findings, 0.0s
+cover_power: 0 findings, 0.1s
+checks: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+write_layout: 0 findings, 0.0s
+build i7m3: verdict: complete
+build i7m3: ore 45.00/s, iron 45.00/s of 45/s
+verdict: complete
