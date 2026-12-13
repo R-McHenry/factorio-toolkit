@@ -323,3 +323,38 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
   s4. One route inserter of s4 (`~iron/i18`, cell -17,-5) is in no pole's supply area.
 - Open: compare of a reading against a layout reports attributes the game never gives back
   (drill `resource`, empty `items`, furnace `recipe`, roboport requests).
+
+## Spec proposals waiting for Rory
+
+Each came from the story. The test for each: would a second, different design want the same
+thing in the same form? Those that pass are listed here; the code runs ahead of acceptance.
+The first three are already written into SPEC.md (commit 4548f6e) and come out again if refused.
+
+1. **M21, `along=PORT` and backwards mating** (in SPEC). Any Stack whose cells carry a return
+   flow (a smelter row with plates flowing back, a bus with a counter-flow lane, a train stop
+   row) has pairs that give opposite steps, and any Stack that grows while its output end
+   stays put needs to say which way it grows. Passes.
+2. **M21, a Stack of none or one** (in SPEC). A parameter that switches a part on (`n=$red`)
+   or a row that starts at one cell is common to every staged design. Passes.
+3. **K16, `flow ITEM OP RATE`** (in SPEC). Any plan that expands on throughput needs a rate;
+   `made` only gives totals. Passes, with the window fixed at a full game minute (the shorter
+   fallback fired on transients).
+4. **K10, the planner's own scenario when there is no map** (in SPEC). A test or a corpus
+   play has no run map. Passes.
+5. **K3/X10, `paste LAYOUT @X,Y ghosts`** (code only). On the planner a paste builds at once;
+   a plan that shows a bootstrap needs robots to build. Any plan about build order wants it.
+6. **X11, `remove --dropped LAYOUT @X,Y [--of PREFIX]`** (code only). A layout pasted over an
+   earlier version of itself leaves the earlier version's dropped pieces standing; every
+   staged plan meets this. `--of` scopes it to the pastes of one track, which only a plan
+   whose layouts are parts of one design needs: weaker, may be better solved by naming.
+7. **X10, a paste carries out tier upgrades on a free game** (code only). With no robots the
+   game only marks them. Any free-game paste over an older layout wants it.
+8. **P1, a port where nets meet passes on supply and need** (code only; NOTES above). Any
+   design with a net that only joins module boundaries needs figures for it.
+9. **U1, an elaboration's saved result is keyed on the files it reads** (code only): imported
+   `.fk` files and entity lists, not the path alone. Plain correctness.
+10. **Q3, covers of a later build keep the earlier build's poles and roboports** (story
+    script only, with `standing=`). Whether the toolkit should offer this as one call is open.
+
+Not proposals, story-only and kept in the story: splitting a layout into track parts, the
+duplicated boundary poles, the depot check, the chest caps.
