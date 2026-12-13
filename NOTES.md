@@ -2225,3 +2225,35 @@ M39 (not in SPEC.md yet); the code and tests name those ids.
   `net_met`); the corpus 2268 -> 2381 s, all in the carried kernel's searches on unchanged
   layouts (chain-pmchain 29.2 -> 42.7 s in the run, 27.9 -> 28.4 s alone: other work on the
   laptop); the plan's cheap readings cost 2 s over the 97 entry-rounds.
+
+## Tests pass 26
+
+Tests only; nothing in fk\ changed. Every promise of SPEC.md but the four project rules (D1, D3,
+R5, B1) is now named by a test (docs\TEST-MAP.md: 249 of 253; 1621 tests, 4 xfail).
+
+- **New files**: tests\test_promises_g1_whole_cells.py (G1 sweep over corpus and story layouts,
+  router output, findings and printed text), test_router_p26_balance_lane.py (the b2-mix
+  balancer piece for piece, each output lane 0.25 of each driver by `reach.spread`),
+  test_router_p26_h3_sharing.py, test_corpus_p26_admission.py (part 12 through `run._one` on
+  fakes), test_terrain_p26.py (Z1-Z4), test_build_p26_promises.py (B2, T1, M15, B14),
+  test_picture_p26.py (V1-V9; a live class), test_circuits_p26.py (Y15 offline),
+  test_game_live_p26.py (live: M36, M38, M39 at four turns, Y15, Y16, Z1/Z2).
+- **Toolkit faults found** (xfail, strict):
+  - C2: `run._one` reads only the oracle's rows, so a consumer end the oracle gave no row for is
+    not counted and the entry is admitted; `admit()` refuses the same case.
+  - H3: no design found on which the router lays a rider (it lays its own belt beside a host's
+    free lane; a kept net is never offered as a host), so sharing off cannot be seen to change a
+    route. The off-tests spy on `unitroute.HostView._build` to see hosts offered / withheld.
+  - X10 R2 (live): a ghost paste onto ungenerated ground lays 0 ghosts with no finding.
+  - Y13 Y16 (live): a pole destroyed with no ghost, laid again by the same paste, leaves its
+    neighbours a copper wire the layout lacks.
+- **Decided here**: Y16's ghost rebuild is `ghost.revive()` standing in for a robot; M38's drill
+  test lays iron ore and generates chunks before the paste; M39 compares with
+  `prototypes.entity[..].fluidbox_prototypes` (the game's numbering; live boxes are merged by
+  recipe in 2.1); picture tests set `FK_VIEW_PORT`/`FK_VIEW_FOLDER` under C:\fk\.game (the
+  viewer's default write-data is %TEMP%\fk-viewer-7731, outside C:\fk\.game); `UnitRec.reused`
+  is never set True by the router, so M15's store test counts store puts and hits instead.
+- **Seen, not tested**: `wide(4, 5)` with the default reach on plain belts routes short (2.712/s
+  of 5/s, 6 splitters away from the chests) where `balance lane` routes complete;
+  test_game_live.py's `test_Q1_M38_a_ghost_pasted_cover_beacon_carries_the_item_requests` passes
+  only after an earlier free paste generated its chunks.
