@@ -43,7 +43,9 @@ def read(path: str, params: dict, node, catalog):
                                  "the Literal was given no value for", step="elaborate",
                                  advice=f'Literal<file=..., {m.group(1)}=...>'))
             return m.group(0)
-        return str(v)
+        s = str(v)
+        # a list is written with no spaces, so it stays one attribute value: [a,b]
+        return s.replace(", ", ",") if s[:1] == "[" else s
     text = _PARAM.sub(put, raw)
     if found:
         return [], found

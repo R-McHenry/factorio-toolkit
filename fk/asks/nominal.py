@@ -308,7 +308,13 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
         _add(out, k, v)
     # what a burner burns
     if row.get("burner") and kind != "reactor":
-        _add(out, fuel, -_fuel_use(name, row, fuel, cons))
+        # ``fuel`` is one item or a list ([coal,wood]): the burner takes whichever arrives, so
+        # its one energy need is shared evenly among the listed fuels (each asked at its own
+        # full rate over the count). NOTES.md, proposal 12.
+        # TEST: A2 a stone furnace on [coal,wood] asks 0.01125 coal/s and 0.0225 wood/s
+        many = [f for f in str(fuel or "").strip("[]").split(",") if f.strip()]
+        for f in many or [None]:
+            _add(out, f and f.strip(), -_fuel_use(name, row, f and f.strip(), cons) / max(1, len(many)))
 
     if duty is not None:
         out = _scaled(out, float(duty))

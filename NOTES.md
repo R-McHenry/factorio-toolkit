@@ -364,7 +364,16 @@ The first three are already written into SPEC.md (commit 4548f6e) and come out a
     attribute names the fuel; `nominal.machine_rates` already takes energy use over fuel value
     for it, so a port on the machine that lists no items (the library's `feed`) lists the fuel
     with the recipe's ingredients, at that rate. Library `Furnace` and `BurnerDrill` take
-    `fuel` (default coal); `SmeltCell` passes its own `fuel`. Any design with a burner wants it.
+    `fuel`; `SmeltCell` passes its own `fuel`. Any design with a burner wants it.
+    Decided by Rory since: no default (a burner with no `fuel` stops and lists the fuels it
+    takes); `fuel` may be a list, "as a sushi sink". Waiting on him: how an ask over several
+    items is stated. The spec has no consumer that takes any of several items. What the code
+    does now: one energy need shared evenly among the listed fuels, each asked at its own full
+    rate over the count (stone furnace on [coal, wood]: 0.01125 coal/s and 0.0225 wood/s), so
+    the asks stay one figure for each item and their energy sums to the machine's use. The
+    other form would be a new kind of ask, "any of these, to this much energy", which the
+    judge would meet by the energy delivered whatever the mix; no second design has needed
+    it yet. Loading fuel by hand is X18.
 
 Not proposals, story-only and kept in the story: splitting a layout into track parts, the
 duplicated boundary poles, the depot check, the chest caps.
