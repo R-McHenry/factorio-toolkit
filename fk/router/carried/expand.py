@@ -450,11 +450,6 @@ def _drills_only(frag):
     return _finish(Fragment(frag.kind, dict(frag.params), ents, roles, frag.box))
 
 
-#: the module inventory of each machine kind, as the paste's ``items`` names it (2.0)
-_MODULE_INVENTORY = {"assembling-machine": 4, "furnace": 4, "mining-drill": 2, "lab": 3,
-                     "beacon": 1}
-
-
 def _module_fields(m, cat):
     """``modules=`` (``templates.with_modules``) as the paste's item requests: robots bring the
     modules and put them in the machine's slots (Codex's lab run, 2026-10-28)."""
@@ -463,15 +458,15 @@ def _module_fields(m, cat):
 
 def module_fields(prototype, mods, cat):
     """The paste's item requests that put ``mods`` ([module, ...], slot by slot) into an entity
-    of ``prototype``; {} for none."""
+    of ``prototype``; {} for none. Written by ``Catalog.module_requests``, the one writer of
+    module requests (M38: the module inventory read from the game)."""
     if not mods:
         return {}
-    inv = _MODULE_INVENTORY.get(cat.kind(prototype), 4)
-    per = {}
-    for slot, name in enumerate(mods):
-        per.setdefault(name, []).append({"inventory": inv, "stack": slot, "count": 1})
-    return {"items": [{"id": {"name": _quality.base(name), "quality": _quality.quality_of(name)},
-                       "items": {"in_inventory": spots}} for name, spots in per.items()]}
+    try:
+        return {"items": cat.module_requests(prototype, mods)}
+    except ValueError as err:
+        raise FragmentError(f"{prototype}: modules {list(mods)}: {err}") from None
+    # TEST: M38 a row machine's modules are written by Catalog.module_requests (one writer)
 
 
 def _row_modules(frag, flat, path, cat):

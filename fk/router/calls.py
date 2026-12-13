@@ -71,7 +71,8 @@ def _judge_for(design, layout, table, catalog, whole=False):
     with ``only``: the same flattening, carriers and lanes, each net graded alone) without the
     flattening, the carrier graph and the lane graph made again for every net (a 46-net bay:
     18 s of readings)."""
-    from .crossing import judge_net as judged
+    from .crossing import judge_net as judged, net_met
+    from .standing import _satisfied
     held = []
 
     def judge_net(name):
@@ -82,6 +83,15 @@ def _judge_for(design, layout, table, catalog, whole=False):
             with timing.span("judge readings made (whole plan)"):
                 held.append(judgecalls.judge(design, layout, table, catalog=catalog))
         return held[0]
+
+    def met(name):
+        """S2: is the net met? The judge's cheap reading (``net_met``), which stops at "not met"
+        without the per-end solves; a whole reading already made answers it."""
+        # TEST: S2 tests/test_router_pass25_net_met.py the plan keeps by the judge's net_met
+        if held:
+            return _satisfied(held[0], name)
+        return net_met(design, layout, table, name, catalog=catalog)
+    judge_net.met = met
     return judge_net
 
 

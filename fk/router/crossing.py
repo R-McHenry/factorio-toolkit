@@ -127,6 +127,7 @@ class _Flat:
         self.machines, self.nets, self.insts, self.scopes, self.ports = {}, {}, {}, {}, {}
         self.sealed, self.port_tiles, self.port_records = set(), {}, {}
         self.pairs, self.lane_of, self._in_hold, self._out_hold = {}, {}, {}, {}
+        self.leftovers = {}     # {net: items another lane of its belt passes on to its ends}
         self.each, self.bundles, self.chain, self.stacks, self.dnp = {}, {}, set(), {}, set()
         self.buffers, self.literal_names, self.asserts = {}, {}, []
         self.circuit, self.ladders, self.net_ladders = None, {}, {}
@@ -442,11 +443,13 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
                                      _port_cells(design, gs, layout.node))
         ends = []                   # (conn, machine key, items)
         belt_ends = set()           # ends that are a belt passing the items on (not a machine)
+        carrier_ends = set()        # ... of those, the player's belts an end was moved onto
         for c in reduced:
             if isinstance(c, _Carrier):
                 key, items = _carrier_end(flat, lay, layout, c), c.items
                 c = c.conn
                 belt_ends.add(id(c))
+                carrier_ends.add(id(c))
             else:
                 if c.edge is not None and not (c.fluid or g.fluid):
                     belt_ends.add(id(c))
@@ -552,10 +555,16 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
                 if getattr(fn, "any", False):
                     # N2, N4, F1: an `any` net is laid as separate belts (``ribbons``), each
                     # gathering its share of the drivers, whose hands drop from one side onto
-                    # the belt's far lane: each belt's drivers must fit one lane (16 drivers of
-                    # 2/s on two fast belts put 16/s on a lane of 15, and the last hand of each
-                    # belt drops 1/s)
-                    fn.width = 2 * max(1, int(math.ceil(g.total / lane_rate - 1e-9)))
+                    # the belt's far lane: each belt's hand drivers must fit one lane (16
+                    # drivers of 2/s on two fast belts put 16/s on a lane of 15, and the last
+                    # hand of each belt drops 1/s). A driver that is a belt end loaded on both
+                    # lanes brings a whole belt: only the one-lane drivers' share is reckoned
+                    # a lane a belt (N3: `any` keeps the belts apart; it does not halve them)
+                    # TEST: N2 N3 tests/test_router_pass25_any_belts.py
+                    whole = _whole_belt_share(g, ends, belt_ends, base_graph, cat)
+                    one = g.total * (1.0 - whole)
+                    fn.width = 2 * max(1, int(math.ceil(g.total / (2 * lane_rate) - 1e-9)),
+                                       int(math.ceil(one / lane_rate - 1e-9)))
                 # P2: the belts are dealt out at the lane of the fastest tier the effort allows,
                 # the tier the width was reckoned at (``retier`` lays it); the carried router's
                 # own lane is the lowest tier's
@@ -572,13 +581,25 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
         elif apart:
             # each lane a net of its own, held to its lane where it ends on a belt (the pair's
             # belt goes on from there with both lanes), else free (the units' part to a port that
-            # states one item, as ``_live_lanes`` reads it)
+            # states one item, as ``_live_lanes`` reads it). A consumer end moved onto the
+            # player's belt (``_reduce``: the machines that belt feeds) names the machine's port,
+            # not the pair port, but it is the pair's belt all the same: the head part of a line
+            # fed by two red-circuit lines is held to the left lane, or the carried router
+            # side-loads the second line onto the right one, where the units go (F1, H1)
+            # TEST: F1 H1 tests/test_router_pass25_pair_two_feeds.py
             for ln, fn in fns.items():
                 held = any(c.role != DRIVER and id(c) in belt_ends
-                           and len(getattr(design.ports.get(c.port), "items", None) or ()) != 1
+                           and (id(c) in carrier_ends or len(getattr(
+                               design.ports.get(c.port), "items", None) or ()) != 1)
                            and any(item_lane.get(i) == ln for i in its)
                            for c, _k, its in ends)
                 fn.lane = ln if held else None
+                # the other lane's items ride the same belt of the player's to this net's ends
+                # (the units' part takes the PU line's tail, red circuits left over on its left
+                # lane): passed on there, not put there by this net (F1, H1; as the judge reads
+                # a pair port's lane, ``leaks.lane_faults``)
+                # TEST: F1 H1 tests/test_router_pass25_pair_two_feeds.py
+                flat.leftovers[fn.name] = tuple(sorted(lanes["R" if ln == "L" else "L"]))
             out.lane_names.setdefault(g.name, {}).update(
                 {names["L"]: g.name, names["R"]: g.name})
         else:
@@ -681,6 +702,11 @@ def _tiers(cat, eff):
 
 def _top_rate(cat, eff):
     return max(cat.belt_throughput(n) for n in _tiers(cat, eff))
+
+
+def _lane_cap_of(cat, name):
+    """Items/s one lane of a belt piece of ``name`` carries (half its throughput)."""
+    return cat.belt_throughput(name) / 2.0
 
 
 def _lane_need(design, g):
@@ -1458,31 +1484,12 @@ def _lane_targets(items, c, paired, split, item_lane):
     return [(i, ln, split[ln]) for i in items for ln in ("L", "R")]
 
 
-def _driver_lanes(design, g, ends, belt_ends, graph, layout, cat, options, lines=2):
-    """{id(driver conn): "L" | "R", "L": share, "R": share} for a net to be laid lane by lane, or
-    None (F1, P2, decided here). The net's drivers are belts that each carry its one item on one
-    lane only (a line of furnaces whose hands drop on the far lane of its belt), and their sum is
-    more than one lane of the fastest belt the effort allows: joined by the carried router as one
-    net, the lines are side-loaded onto one lane, which carries a lane's worth (bay-ldsbay's two
-    copper lines: 27.8/s asked, 15/s on a fast lane). Laid as a lane pair of two nets of the same
-    item instead, each line keeps a lane of its own to the consumers. Each driver goes to the
-    lighter lane, largest first; every lane must hold what its lines bring. Only where choosing
-    lanes is in the effort (P2), the item is one, and the net's ports state no lanes. ``lines=1``
-    (``retier``) reads a single line too: its lane is its room; its result holds only "load"."""
-    # TEST: F1 P2 tests/test_router_pass18_lane_merge.py
+def _belt_end_loads(g, drivers, graph, cat):
+    """{id(driver conn): [rate, {"L", "R"}]}: for each belt-end driver of ``drivers`` ([(conn,
+    carried key)]), what the net's machines that reach its belt bring onto it and on which
+    lanes, read by the judge's lane graph on the standing layout (``graph``); a driver no
+    machine reaches is left out. None where no lane graph can be built (no force stated)."""
     from ..judge import lanes as lanesmod
-    eff = options.effort.of(g.name, g.scope)
-    if not eff.lanes or g.fluid or getattr(g, "sushi", False):
-        return None
-    items = {i for _c, _k, its in ends for i in its}
-    drivers = [(c, k) for c, k, _its in ends if c.role == DRIVER]
-    if len(items) != 1 or len(drivers) < lines or any(id(c) not in belt_ends for c, _k in drivers):
-        return None
-    top = _top_rate(cat, eff) / 2.0
-    low = cat.belt_throughput(_tiers(cat, eff)[0]) / 2.0
-    total = g.total or 0.0
-    if total <= low * (1 + 1e-6):
-        return None                             # one lane of the lowest tier holds it all
     try:
         lg = lanesmod.build(graph, cat)
     except Exception:                           # noqa: BLE001 - no force stated: no lane reading
@@ -1500,6 +1507,61 @@ def _driver_lanes(design, g, ends, belt_ends, graph, layout, cat, options, lines
                 load.setdefault(id(d), [0.0, set()])
                 load[id(d)][0] += c.figure
                 load[id(d)][1].update(hit)
+    return load
+
+
+def _whole_belt_share(g, ends, belt_ends, graph, cat):
+    """The share (0 to 1) of an `any` net's drivers' figures that come from belt ends loaded on
+    both lanes (N2, N3; router pass 25): the player's belt of a line whose hands fill both its
+    lanes (read by the lane graph, ``_belt_end_loads``), or an edge port that states no lane.
+    Such a driver brings a whole belt, which its own belt of the net carries on; a hand, or a
+    belt loaded on one lane, drops onto one lane of the belt it joins."""
+    drivers = [(c, k) for c, k, _its in ends if c.role == DRIVER]
+    if not drivers or g.fluid:
+        return 0.0
+    ends_of = [(c, k) for c, k in drivers if id(c) in belt_ends]
+    load = (_belt_end_loads(g, ends_of, graph, cat) or {}) if ends_of else {}
+    both = every = 0.0
+    for c, _k in drivers:
+        rate = max(float(c.figure or 0.0), 0.0)
+        every += rate
+        if id(c) not in belt_ends:
+            continue
+        if id(c) in load:
+            if load[id(c)][1] == {"L", "R"}:
+                both += rate
+        elif c.edge is not None and c.machine is None and c.lane not in ("L", "R"):
+            both += rate
+    return both / every if every > 0 else 0.0
+
+
+def _driver_lanes(design, g, ends, belt_ends, graph, layout, cat, options, lines=2):
+    """{id(driver conn): "L" | "R", "L": share, "R": share} for a net to be laid lane by lane, or
+    None (F1, P2, decided here). The net's drivers are belts that each carry its one item on one
+    lane only (a line of furnaces whose hands drop on the far lane of its belt), and their sum is
+    more than one lane of the fastest belt the effort allows: joined by the carried router as one
+    net, the lines are side-loaded onto one lane, which carries a lane's worth (bay-ldsbay's two
+    copper lines: 27.8/s asked, 15/s on a fast lane). Laid as a lane pair of two nets of the same
+    item instead, each line keeps a lane of its own to the consumers. Each driver goes to the
+    lighter lane, largest first; every lane must hold what its lines bring. Only where choosing
+    lanes is in the effort (P2), the item is one, and the net's ports state no lanes. ``lines=1``
+    (``retier``) reads a single line too: its lane is its room; its result holds only "load"."""
+    # TEST: F1 P2 tests/test_router_pass18_lane_merge.py
+    eff = options.effort.of(g.name, g.scope)
+    if not eff.lanes or g.fluid or getattr(g, "sushi", False):
+        return None
+    items = {i for _c, _k, its in ends for i in its}
+    drivers = [(c, k) for c, k, _its in ends if c.role == DRIVER]
+    if len(items) != 1 or len(drivers) < lines or any(id(c) not in belt_ends for c, _k in drivers):
+        return None
+    top = _top_rate(cat, eff) / 2.0
+    low = cat.belt_throughput(_tiers(cat, eff)[0]) / 2.0
+    total = g.total or 0.0
+    if total <= low * (1 + 1e-6):
+        return None                             # one lane of the lowest tier holds it all
+    load = _belt_end_loads(g, drivers, graph, cat)
+    if load is None:
+        return None
     for d, k in drivers:
         if id(d) not in load:
             if d.lane in ("L", "R") and d.figure > 0:
@@ -1508,6 +1570,13 @@ def _driver_lanes(design, g, ends, belt_ends, graph, layout, cat, options, lines
                 return None
         if len(load[id(d)][1]) != 1:
             return None                         # a line on both lanes: nothing to keep apart
+        # a line brings at most what its own belt's lane carries (chain-puchain's green lines:
+        # four cells make 34.6/s onto one express lane of 22.5/s); read as the machines' sum, two
+        # such lines were refused a lane each and side-loaded onto one lane, half the ask (F1)
+        # TEST: F1 P2 tests/test_router_pass25_pair_two_feeds.py
+        own = layout.entities.get(k) if layout is not None else None
+        if own is not None and cat.has_entity(own.name) and cat.entity(own.name).get("belt_speed"):
+            load[id(d)][0] = min(load[id(d)][0], _lane_cap_of(cat, own.name))
     out, side = {}, {"L": 0.0, "R": 0.0}
     for d, _k in sorted(drivers, key=lambda dk: (-load[id(dk[0])][0], dk[0].port)):
         ln = min(("L", "R"), key=lambda x: (side[x], x))
@@ -1747,18 +1816,30 @@ def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False)
     src = car.source
     new_rows = {}
     names = _lane_alias(car)
+    def put(e0):
+        # a lane pair's two lane nets are both called by the group's name: two pieces the carried
+        # router numbered alike on its two lanes (``~out:L/b0``, ``~out:R/b0``) would take one
+        # key, and one piece would be lost (chain-puchain's head belt, grown on its lane while the
+        # tail's pieces stood). The later one is keyed again by its carried lane.
+        e = _renamed(_part_renamed(e0, car.parts), names)
+        if e.key in new_rows and e.key != e0.key:
+            tag = key_owner(e0.key)[1:].rsplit(":", 1)[-1].lower() or "x"
+            n, fresh = 1, f"{e.key}{tag}"
+            while fresh in new_rows:
+                n += 1
+                fresh = f"{e.key}{tag}{n}"
+            e = type(e)(fresh, e.name, e.piece, e.attrs)
+        new_rows[e.key] = e
     if res is not None:
         for k, e in res.layout.entities.items():
             if k in car.stand_ins or k in car.layout.entities:
                 continue
             if owner_kind(key_owner(k)) == "net":
-                e = _renamed(_part_renamed(e, car.parts), names)
-                new_rows[e.key] = e
+                put(e)
     else:
         for net, rows in landed.items():
             for e in rows:
-                e = _renamed(_part_renamed(e, car.parts), names)
-                new_rows[e.key] = e
+                put(e)
     # a net that may not go underground (P2) and whose route does: no route is found for it
     failed_here = {}
     for n in sorted(car.no_ground & set(car.groups)):
@@ -2180,6 +2261,7 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
             lay2, recs2, found2, stop2 = lay_again(new, [n], recs, found, stopped)
             if not stop2 and _met(design, lay2, table, n, catalog, gs, options) is True:
                 new, recs, found = lay2, recs2, found2
+        new, recs, found = _riders_kept(design, layout, table, catalog, plan, new, recs, found)
     if not stopped:
         with timing.span("busy_again (all)"):
             new, recs, found, stopped = _busy_again(design, layout, table, unit, options,
@@ -2189,6 +2271,79 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
     hull = _hull(design, new, catalog, unit, [r.net for r in recs])
     rec = UnitRec(unit, key, hull=hull, nets=tuple(sorted(nets)))
     return new, recs, rec, found, not stopped
+
+
+def _riders_kept(design, layout, table, catalog, plan, new, recs, found):
+    """H2, H4, S2: a rider sent to be judged again because its host changed (``standing.plan``:
+    GROW, "its host ... changed") is judged on its host's new route with its own standing pieces:
+    where they still meet it there, they stand and it rides on (KEPT), instead of the belt of its
+    own the search laid it. The host's new pieces that the rider's items reach name the rider on
+    that lane, as the host's shared pieces do (``rider|host``). (The host grown from seeds on the
+    shared belt, router pass 18: the rider's hand stood on the seeds, and it was laid a belt of
+    its own.) -> (layout, rows, findings)."""
+    # TEST: H2 H4 tests/test_router_pass25_rider_rides.py
+    if plan is None:
+        return new, recs, found
+    by = {r.net: r for r in recs}
+    for r in list(recs):
+        n = r.net
+        if plan.word(n) != st.GROW or r.state == FAILED:
+            continue
+        old = [e for e in layout.route_of(n) if e.owned_by != "player"]
+        hosts = {e.attr("host") for e in old}
+        if not old or len(hosts) != 1 or None in hosts:
+            continue
+        (h,) = hosts
+        if h not in by or by[h].state == FAILED:
+            continue
+        mine = [e.key for e in new.route_of(n) if e.owned_by != "player"]
+        if any(e.key in new.entities and e.key not in mine for e in old):
+            continue                        # its keys taken by another piece: laid as found
+        cand = new.with_entities(remove=mine, add=old)
+        cand = _name_rider(cand, catalog, n, h, old)
+        if cand is None:
+            continue
+        try:
+            ok = net_met(design, cand, table, n, catalog=catalog) is True and \
+                net_met(design, cand, table, h, catalog=catalog) is not False
+        except NotImplementedError:
+            ok = False
+        timing.note(f"rider {n} on {h}: {'rides' if ok else 'laid its own'}")
+        if not ok:
+            continue
+        new = cand
+        keys = tuple(sorted(e.key for e in new.route_of(n)))
+        by[n] = dataclasses.replace(r, state=KEPT, keys=keys, host=h,
+                                    reason=f"rides its host {h}'s route as it stands now (H2)")
+        hk = tuple(sorted(e.key for e in new.route_of(h)))
+        by[h] = dataclasses.replace(by[h], keys=hk,
+                                    riders=tuple(sorted(set(by[h].riders) | {n})))
+        found = tuple(f for f in found if f.where != n)
+    return new, tuple(by[r.net] for r in recs), found
+
+
+def _name_rider(layout, cat, rider, host, pieces):
+    """``layout`` with each of ``host``'s own toolkit belt pieces that the items ``rider``'s
+    hands among ``pieces`` drop reach named ``rider`` on that lane (``rider|host`` from the left),
+    as the host's shared pieces are; None where no lane graph can be read."""
+    from ..judge import carriers as carriersmod, lanes as lanesmod
+    try:
+        lg = lanesmod.build(carriersmod.graph(layout, cat), cat)
+    except Exception:                           # noqa: BLE001 - no force stated: no lane reading
+        return None
+    starts = [(e.key, "") for e in pieces if "inserter" in e.name and (e.key, "") in lg.nodes]
+    if not starts:
+        return None
+    got = lanesmod.reach(lg, starts)
+    renamed = []
+    for e in layout.route_of(host):
+        if e.owned_by == "player" or e.attr("net") != host or "inserter" in e.name:
+            continue
+        lanes_ = [ln for ln in ("L", "R") if (e.key, ln) in got]
+        if len(lanes_) == 1:
+            label = f"{rider}|{host}" if lanes_[0] == "L" else f"{host}|{rider}"
+            renamed.append(e.with_attrs(net=label))
+    return layout.with_entities(add=renamed) if renamed else layout
 
 
 #: the most a driver end's hands are sized above its figure for a busy lane (``_busy_again``)
@@ -2242,6 +2397,33 @@ def judge_net(design, layout, table, net, catalog=None):
     while len(_JUDGED) > _JUDGED_MAX:
         _JUDGED.pop(next(iter(_JUDGED)))
     return j
+
+
+def net_met(design, layout, table, net, catalog=None):
+    """Is ``net`` met on ``layout`` (S2: routed, connected, leaking nothing, its asks met)? True,
+    False, or None when the judge has nothing on it: the judge's cheap reading
+    (``fk.judge.calls.net_met``, the same answer as ``standing._satisfied`` of ``judge_net``,
+    stopping at "not met" without the per-end solves), made once for one content as
+    ``judge_net``'s readings are; a full reading of the same content already made answers it."""
+    # TEST: S2 tests/test_router_pass25_net_met.py the router's met test is the judge's net_met
+    from ..judge import calls as judgecalls
+    sig = (id(design), id(table), id(catalog), net, _force.stated(), _layout_sig(layout))
+    full = _JUDGED.get(sig)
+    if full is not None and full[0] is design and full[1] is table and full[2] is catalog:
+        timing.count("judge readings reused")
+        return st._satisfied(full[3], net)
+    key = ("met",) + sig
+    got = _JUDGED.get(key)
+    if got is not None and got[0] is design and got[1] is table and got[2] is catalog:
+        timing.count("judge readings reused")
+        _JUDGED[key] = _JUDGED.pop(key)
+        return got[3]
+    with timing.span("judge met readings made"):
+        ok = judgecalls.net_met(design, layout, table, net, catalog=catalog)
+    _JUDGED[key] = (design, table, catalog, ok, layout.node)
+    while len(_JUDGED) > _JUDGED_MAX:
+        _JUDGED.pop(next(iter(_JUDGED)))
+    return ok
 
 
 def _shortfall(judged, net):
@@ -2332,7 +2514,7 @@ def _met(design, layout, table, net, catalog, groups, options):
     with timing.span("grow: judge (_met)"):
         layout = retier(layout, groups, options, catalog, {net}, design)
         try:
-            return st._satisfied(judge_net(design, layout, table, net, catalog=catalog), net)
+            return net_met(design, layout, table, net, catalog=catalog)
         except NotImplementedError:
             return None
 

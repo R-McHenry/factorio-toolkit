@@ -454,6 +454,18 @@ def _judge_connects(judge_net, net, cache):
 
 
 def _judge(judge_net, net, cache):
-    """Does the judge say ``net`` connects, leaks nothing and meets its asks (S2)?"""
+    """Does the judge say ``net`` connects, leaks nothing and meets its asks (S2)? Where the
+    judge's call carries a cheap reading of that alone (``judge_net.met``: the judge's
+    ``net_met``, which stops at "not met" without the per-end solves), it is asked instead of the
+    whole reading; a whole reading already made answers it."""
+    met = getattr(judge_net, "met", None)
+    if met is not None and net not in cache:
+        k = ("met", net)
+        if k not in cache:
+            try:
+                cache[k] = met(net)
+            except NotImplementedError:
+                cache[k] = None
+        return cache[k]
     jn = _judged(judge_net, net, cache)
     return None if jn is None else bool(jn.routed and jn.connected and not jn.leaks and jn.met)

@@ -48,6 +48,7 @@ Decisions:
 - `5a0e022` s: corpus entries rewritten to M36-M39 (20 entries; elaboration identical), all 33 re-measured on today's code: 30 admitted; not admitted chain-puchain, bay-pubay (routed 0, a belt with input on one lane and output on the other is refused), hourglass-uneven (87%). `docs\TEST-MAP.md` is now generated from the current suite by `tools\test_map.py` (the old file mapped the prototype's tests); promises no test names: D1 D3 G1 R5 T1 B1 B2 B14 V1-V9 M15 Y15 Y16 Z1-Z4. [Corpus pass 22]
 - `568c58b` s: router time: judge readings cached by content; the balancer search lays nearest-first, gives up a balancer after 4 places that lay nothing, 480-route budget (fitted to today's corpus; layouts identical). Story i7m3 routes in 37 s (was 91 s); the rest is `story\build.py` turning belts red after routing. [Routing time]
 - `a26d995` s: F1 new row: in a net of several items each item's shortfall is shared over that item's own connections, never another's (bay-redbay's copper takes read 0/s because iron was short). PROPOSAL, code ahead (A4): a driver's own test is alone; with the net drawing, drivers owe the net's total, so a driver waiting for room is not short by itself (bay-ldsbay's furnaces). `judge.calls.net_met`, a reading that stops at "not met". bay-redbay's gear feeds over-ask by the design (a gear maker sized 9.8/s feeding 1.4/s): a `duty=` on `g.feed` would be a design figure, not done. [Judge pass 24]
+- `HEAD-R25` s, router pass 25, PROPOSALS with code ahead, not in SPEC: (a) under `any`, a driver that is a belt end loaded on both lanes brings a whole belt, a hand or one-lane belt brings one lane; (b) H2: a rider judged again after its host changed keeps its pieces where they still meet its asks on the host's new route, and the host's new pieces name it; (c) where a belt's two lanes carry two nets flowing the same way, items one lane brings past its last consumer are no leak at the other lane's ends. chain-puchain and bay-pubay route complete at round 4. hourglass-uneven stays out: the plain bound says a 2.4/s drop into 2.7/s of room is met, the game gives 2.2/s; neither judge nor router can see it without an estimate of the traffic's pattern (Rory's answer 4 rules that out), so the entry is a standing measure of the bound. [Router pass 25]
 
 ## Shape
 
@@ -2152,3 +2153,75 @@ M39 (not in SPEC.md yet); the code and tests name those ids.
 - Found, not fixed: an open head (`flow.open_head`) is still an unlimited driver on its lane in
   the consumers' first come and in the asks' supply (router pass 18's item for Rory/asks); it
   made no figure here wrong.
+
+## Router pass 25 (2026-12-13)
+
+- **F1/H1, input and output on one belt's two lanes, on a full line** (chain-puchain, bay-pubay;
+  decided here). Three faults, each found on the full line (the two-cell repro had none):
+  (1) the head part of the PU group (red circuits to the pair belt's head) was not held to its
+  lane: its consumer end, moved onto the player's belt by `_reduce`, names the machine's port
+  (`u.feed`, one item group), so the `apart` hold read a one-item port; the second red line was
+  side-loaded onto the right lane and the units' part refused at the tail. An end moved onto the
+  player's belt now holds the part to its lane (`crossing.to_carried`, `carrier_ends`).
+  (2) Two one-lane green lines whose machines make 34.6/s each were refused a lane each by
+  `_driver_lanes` (more than an express lane), joined onto one lane and carried half the ask: a
+  line brings at most its own belt's lane (`_lane_cap_of`), so each gets a lane. (3) The pair's
+  two lane nets are both called by the group's name; two pieces numbered alike on the two lanes
+  (`~out:L/b0`, `~out:R/b0`) took one key and one was lost (the head's last two belts):
+  `from_carried` keys the later one again by its carried lane (`~out/b0r`). bay-pubay also needed
+  (4): the red circuits left over on the tails' left lanes ride on to the units' end, and the
+  carried lane trace called them foreign there ("@.out takes from the left lane ... which carries
+  advanced-circuit"), where the judge does not (`leaks.lane_faults`): each lane net of an `apart`
+  pair now names the other lane's items as leftovers (`_Flat.leftovers`, read by carried
+  `lanes.foreign_connections`). Tests: tests\test_router_pass25_pair_two_feeds.py (chain-puchain
+  round 4 from the corpus, the lane cap). Not built: a lane-keeping merge (a splitter) for two
+  such tails; bay-pubay's tails are side-loaded, so leftover red circuits share the units' lane
+  to `out` (the judge passes it; the game will say).
+- **F1/C5, hourglass-uneven's p0 (not fixed, the judge's figure)**: round 1 lays p0 one fast
+  hand onto the right lane carrying p1-p3's 4.8/s (p4-p7 ride the left lane after the jog's
+  side-load); the room past the drop is 2.7/s, more than 2.4, so under the plain bound the judge
+  and the router both read it met, no round is short and `_busy_again` has nothing to do. The
+  game's 2.2 is the traffic's pattern, which the bound does not estimate: the router cannot read
+  it from the lane's room. The judge's own test (test_judge_busy_lane.py,
+  `test_F1_a_drop_onto_a_busy_lane_with_room_is_met_by_the_bound`) holds the same reading.
+  Test: tests\test_router_pass25_uneven.py.
+- **H2/H4/S2, a rider on a host grown from its seeds** (decided here): a rider sent again because
+  its host changed (plan GROW, "its host ... changed (H2)") is judged on the host's new route
+  with its own standing pieces (`crossing._riders_kept`, after the growth test): where they meet
+  it there, they stand (KEPT, the host's row lists it as a rider), and the host's new pieces that
+  the rider's items reach name it on that lane (`_name_rider`: `b_cu|a_fe`). Before, it was laid
+  a belt of its own. Left: the host's row reason still says its patch "would SPILL" (the rider's
+  standing hand dropping onto a seed named by the host's lane alone, `_own_seed`), though the
+  host grows from its seeds with only the gap laid; taking the rider's hands out of the search
+  made the host's patch fail outright ("laid again"), so it stays. Test:
+  tests\test_router_pass25_rider_rides.py.
+- **N2/N3, an `any` net fed by belt ends** (decided here): the width of an `any` net reckoned
+  every driver a lane a belt (hands dropping on a belt's far lane). A driver that is a belt end
+  loaded on both lanes (the lane graph reads its line's hands, `_belt_end_loads`; an edge port
+  that states no lane) brings a whole belt: the belts are `max(total / belt, one-lane drivers'
+  share / lane)` (`_whole_belt_share`). Repro: two edge ports of 22.5/s, `any`, fast belts: was
+  "net iron width 6 is 3 belts, and 2 drivers are placed", now two belts, complete. Test:
+  tests\test_router_pass25_any_belts.py.
+- **M38, one writer of module requests**: carried `expand.module_fields` hands its modules to
+  `Catalog.module_requests` (its own `_MODULE_INVENTORY` table and writer gone; a machine without
+  slots is a FragmentError). What differs in the field: no `"count": 1` per slot and no
+  `"quality": "normal"`, as the game writes a blueprint. The fragments' entities are read for
+  their frames only (`own_frame`, `attach_points`, `frame_shape_of`), never laid, so no layout
+  changes. Test: tests\test_router_pass25_module_requests.py.
+- **S2, the judge's cheap reading wired** (`fk.judge.calls.net_met`): `standing.plan`'s met
+  test (`_judge`, through `judge_net.met` from `calls._judge_for`) and `crossing._met` ask it
+  (`crossing.net_met`, cached by content with the full readings; a full reading of the same
+  content answers it). `_busy_again` keeps `judge_net` (it reads the driver rows); a whole plan
+  reading is made only where a net needs `_judge_connects`. Test:
+  tests\test_router_pass25_net_met.py.
+- **Checked** (copies, the same judge both sides: HEAD a26d995's fk with HEAD's router as
+  "before", this pass's router as "after"; scratch harness `r25\crun.py`, as `route_rounds`):
+  the 33 corpus entries offline: chain-puchain and bay-pubay complete at round 4 (were at no
+  round); every other entry's rounds, verdicts, findings and layouts unchanged. Layouts to measure
+  again in the game: chain-puchain and bay-pubay (all four rounds differ). The story's 9 builds:
+  verdicts complete, all 21 layouts unchanged; the story with `any` on the iron net: before, the
+  route build and i4m1-i7m3 short ("net iron width 6 is 3 belts, and 2 drivers are placed"); after,
+  all complete. Time: the story 113 s -> 86 s (plan 33.7 -> 7.4 s, growth test 29.2 -> 0.7 s:
+  `net_met`); the corpus 2268 -> 2381 s, all in the carried kernel's searches on unchanged
+  layouts (chain-pmchain 29.2 -> 42.7 s in the run, 27.9 -> 28.4 s alone: other work on the
+  laptop); the plan's cheap readings cost 2 s over the 97 entry-rounds.
