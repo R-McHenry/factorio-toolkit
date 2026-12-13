@@ -166,12 +166,15 @@ def _in_unit(path, unit):
     return path == unit or path.startswith(unit + "/")
 
 
-def flatten(design, layout, table, unit: str | None = None) -> Flat:
+def flatten(design, layout, table, unit: str | None = None, edges=None) -> Flat:
     """A design, a layout and the ask table -> the flat design.
 
     With ``unit``, only the nets of that unit, with the unit's own ports as the outermost
     connections; each keeps the figure the ask table gives it, so the basis is the same alone
     and in place (A8).
+
+    ``edges`` ({port path: Edge}) are the edges the router chose for unpinned ports (G14,
+    ``RouteRec.edges``): an unpinned port stands on the edge chosen for it.
     """
     # TEST: J7 judging the flat design of a module tree and of the same entities with no modules
     #       gives the same rows
@@ -209,6 +212,9 @@ def flatten(design, layout, table, unit: str | None = None) -> Flat:
                             edge = v.at(node)
                         else:
                             cells = tuple(sorted(v.cells(node)))
+                    elif port.kind == EDGE and edges and edges.get(c.port) is not None:
+                        # G14 J1: an unpinned port, on the edge the router chose for it
+                        edge = edges[c.port].at(node)
                 items = _flat_items(c.items or (row.items if row else ()) or
                                     (port.items if port else ()))
                 figure = float(row.figure) if row is not None else float(c.rate or 0.0)

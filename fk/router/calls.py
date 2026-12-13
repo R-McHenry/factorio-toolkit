@@ -148,7 +148,8 @@ def route_unit(design, layout, table, unit: str, *, units=(), records=(),
     served = {r.net for r in recs if r.state in (ROUTED, GROWN, KEPT)}
     layout_out = crossing.retier(layout_out, list(mine.values()), options, catalog, served,
                                  design)
-    for r in rows:
+    # B8: every net of the unit says what became of it, a kept, held or skipped one too
+    for r in sorted(recs, key=lambda r: r.net):
         lines.append(f"route {r.net}: {r.state}" + (f" ({r.reason})" if r.reason else ""))
     before_routes = tuple(r for r in (_before.routes if _before else ())
                           if r.net not in {x.net for x in recs})

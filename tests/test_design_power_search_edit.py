@@ -221,7 +221,7 @@ class Edits(unittest.TestCase):
         self.assertEqual(len(d.nets["gears"].connections), 2)
         row = asks(d2, catalog=cat()).of("gears", "u.i")
         self.assertIsNotNone(row)
-        self.assertAlmostEqual(row.figure, 1.5)          # written 2, the net supplies 1.5 (P1)
+        self.assertAlmostEqual(row.figure, 2.0)          # written 2 is its figure (A5)
 
     def test_N6_B16_adding_a_connection_twice_is_a_misuse(self):
         """B16: adding a port that is already a connection of the net is a misuse."""

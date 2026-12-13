@@ -283,9 +283,6 @@ u = U @(0, 0)
         r = route(d)
         self.assertEqual(set(counts(r.layout)), {"transport-belt"})
 
-    @xfail("J3 J4: a belt tier capped by the script (tier off) at an edge port is classed "
-           "design-bound 'port narrower than the ask': judge.shortfall._port_capacity reads the "
-           "toolkit's own yellow belt at the port as a stated bound")
     def test_J4_a_capped_tier_is_limited_by_setting_not_design_bound(self):
         d = design(EDGES.replace("RATE", "20/s"))
         r = route(d)
@@ -293,8 +290,6 @@ u = U @(0, 0)
         self.assertEqual(j.of("n").cls, LIMITED, j.lines)
         self.assertIn("effort.tier", j.of("n").bound)
 
-    @xfail("J3: a net the router fails for a reason no setting touches (its connections name no "
-           "item) is classed limited by setting, 'choosing a lane is off (effort.lanes)'")
     def test_J3_a_failure_no_setting_would_help_is_not_limited_by_setting(self):
         d = design('''
 a = Chest @(0, 0)
@@ -398,8 +393,6 @@ net n{words}: f.out rate=0.5/s -> f.in rate=0.5/s
         for e in r.layout.route_of("n"):
             self.assertEqual(e.owned_by, PLAYER)          # hold makes the route the player's
 
-    @xfail("S5: a held route with one belt taken out is not completed: the route call says "
-           "'routed' and the judge finds it not connected")
     def test_S5_a_held_route_that_does_not_connect_is_completed(self):
         d = one("2/s")
         r = route(d)
@@ -574,9 +567,6 @@ net n: a.out rate=5/s -> b.feed rate=5/s
         self.assertEqual(edges["a.out"].at(node), ((0, 0), "e"))
         self.assertEqual(edges["b.feed"].at(node), ((8, 3), "w"))
 
-    @xfail("J1 G14: a net between unpinned edge ports, routed whole, is judged not connected "
-           "('nothing stands at nowhere the layout shows'): the judge does not read the edges "
-           "the router chose (RouteRec.edges)")
     def test_G14_J1_a_routed_net_between_unpinned_ports_judges_complete(self):
         d = design('''
 module EIn box (0, 0) (0, 0) {

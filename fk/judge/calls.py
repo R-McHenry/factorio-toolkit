@@ -59,7 +59,7 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
     # TEST: J8 a wire or a circuit condition on an inserter changes no verdict: nothing in
     #       fk.judge reads a wire, a signal or a setting's condition
     cat = _catalog(catalog)
-    flat = flatmod.flatten(design, layout, table, unit)
+    flat = flatmod.flatten(design, layout, table, unit, edges=_chosen(routed))
     if unit:
         flat = dataclasses.replace(flat, layout=_restrict(layout, unit, flat))
     g = carriersmod.graph(flat.layout, cat)
@@ -80,6 +80,15 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
     lines.append(verdict.line())
     return Judged(rows=tuple(rows), nets=tuple(nets), verdict=verdict, findings=tuple(found),
                   lines=tuple(lines))
+
+
+def _chosen(routed) -> dict:
+    """{port path: Edge}: the edges the router chose for unpinned ports (G14)."""
+    out = {}
+    for rec in getattr(routed, "routes", ()) or ():
+        for port, edge in getattr(rec, "edges", ()) or ():
+            out.setdefault(port, edge)
+    return out
 
 
 def judge_unit(design, layout, table, unit: str, **kw) -> Judged:
@@ -163,13 +172,17 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
         # a pump on the net's route moves only its rated flow (offshore pumps are asks: the net's
         # own driver says them); the net carries no more than its slowest pump
         # TEST: Q9 a net through one pump carries no more than the pump's rate per second
-        pumps = [ratesmod.pump_rate(e.name) for e in flat.layout.entities.values()
-                 if e.name == "pump" and fn.net in carriersmod._names(getattr(e, "net", "") or "")]
+        names = set(fn.parts) | {fn.net}
+        pumps = [ratesmod.pump_rate(e.name, lg.catalog) for e in flat.layout.entities.values()
+                 if lg.catalog.has_entity(e.name) and lg.catalog.kind(e.name) == "pump"
+                 and names & set(carriersmod._names(e.attr("net") or ""))]
         if pumps:
             carried = min(carried, min(pumps))
         flows = flowmod.NetFlow({}, {}, carried, {})
         for c in solid:
             v = c.figure if (ok and run is None) else 0.0
+            if pumps:                          # Q9: no connection gets more than the pump moves
+                v = min(v, min(pumps))
             flows.alone[c.port] = None if c.figure <= 0 else v
             flows.together[c.port] = None if (c.figure <= 0 or c.intermittent) else v
         fluid_short = run

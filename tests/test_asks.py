@@ -59,10 +59,17 @@ class Automatic(unittest.TestCase):
 
     def test_P1_consumer_figure_is_the_lesser_of_its_need_and_the_supply(self):
         """P1: a consumer's figure is the lesser of its own need and the net's supply."""
-        n = net(("a", D, 4.0), ("b", D, 2.0), ("x", C, 1.0), ("y", C, 10.0))
-        f = policy.automatic(n, own_of(n))["figures"]
+        # P1 is for a connection with no stated rate: y's need of 10 is its machine's (own)
+        n = net(("a", D, 4.0), ("b", D, 2.0), ("x", C, 1.0), ("y", C, None))
+        f = policy.automatic(n, {"a": 4.0, "b": 2.0, "x": 1.0, "y": 10.0})["figures"]
         self.assertEqual(f["x"][0], 1.0)
         self.assertEqual(f["y"][0], 6.0)
+
+    def test_A5_a_written_consumer_rate_is_not_cut_to_the_supply(self):
+        """A5: rate= on a consumer is its figure, whatever the drivers supply."""
+        n = net(("a", D, 4.0), ("b", D, 2.0), ("x", C, 1.0), ("y", C, 10.0))
+        f = policy.automatic(n, own_of(n))["figures"]
+        self.assertEqual(f["y"][0], 10.0)
 
     def test_P1_driver_figure_is_the_lesser_of_its_output_and_the_need(self):
         """P1: a driver's figure is the lesser of its own output and the net's need."""
@@ -101,7 +108,8 @@ class Automatic(unittest.TestCase):
         got = policy.automatic(n, own_of(n))
         self.assertEqual(got["figures"]["y"], (4.0, WRITTEN))
         self.assertEqual((got["need"], got["total"]), (2.0, 2.0))
-        self.assertEqual(got["figures"]["a"][0], 2.0)
+        # the driver supplies what the others need or the intermittent rate, whichever is more
+        self.assertEqual(got["figures"]["a"][0], 4.0)
 
     def test_A9_unrated_consumer_beside_others_is_owed_joining_only(self):
         """A9: a consumer with no figure that shares its net with other consumers is owed joining only."""
@@ -190,7 +198,7 @@ class Step(unittest.TestCase):
     def test_A5_rate_on_a_consumer_is_its_figure_and_on_a_driver_what_it_supplies(self):
         """A5, P1: rate= on a consumer is its figure; on a driver it is what that connection supplies."""
         _, t = table()
-        self.assertEqual((fig(t, "a", "k1.fill"), fig(t, "a", "k2.fill")), (1.0, 6.0))
+        self.assertEqual((fig(t, "a", "k1.fill"), fig(t, "a", "k2.fill")), (1.0, 10.0))
         self.assertEqual((fig(t, "a", "s1.take"), fig(t, "a", "s2.take")), (4.0, 2.0))
         self.assertEqual(t.of("a", "k1.fill").source, WRITTEN)
         self.assertEqual((fig(t, "b", "k1.fill"), fig(t, "c", "s1.take")), (3.0, 2.0))

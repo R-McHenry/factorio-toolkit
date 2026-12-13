@@ -428,6 +428,17 @@ def _fluid_joins(g, cat):
                     g.fluid_pairs[nid[0]], g.fluid_pairs[mid[0]] = mid[0], nid[0]
                     _fluid_join(g, (nid, c.flow), (mid, mc.flow), "pipe_ug", done)
                 break
+    # Q9 N5: a pump moves its fluid from its input box to its output box, one way: the move
+    # through it (its rated flow is the cap the judge applies to a net through it)
+    for key, n in g.nodes.items():
+        if n.kind != "pump":
+            continue
+        mine = [nid for nid in g.boxes if nid[0] == key]
+        ins = [nid for nid in mine if g.boxes[nid].production == "input"]
+        outs = [nid for nid in mine if g.boxes[nid].production == "output"]
+        for a in ins:
+            for b in outs:
+                g.fluid.setdefault(a, []).append((b, "pump"))
     order = {k: i for i, k in enumerate(g.nodes)}
     for k in g.fluid:
         g.fluid[k].sort(key=lambda kv: (order[kv[0][0]], kv[0][1]))

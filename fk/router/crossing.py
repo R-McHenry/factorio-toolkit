@@ -60,6 +60,11 @@ __all__ = ["route_unit", "route_net", "to_carried", "from_carried", "settings_of
 
 #: the stand-in carrier of an edge port nothing stands at
 _BELT, _PIPE = "transport-belt", "pipe"
+#: what the player may stand on an edge port's own cell for the route to join there: a belt or
+#: a pipe of theirs. Anything else (a chest the module's own inserter empties) is no end: the
+#: route ends at the edge as it would with the cell empty (G14, F1)
+_EDGE_CARRIERS = frozenset({"transport-belt", "underground-belt", "splitter", "loader",
+                            "loader-1x1", "pipe", "pipe-to-ground", "pump", "storage-tank"})
 #: what a route piece costs, for ``RouteRec.cost`` (turn-invariant: a count of pieces, G26)
 _PRICE = {"transport-belt": 1.0, "underground-belt": 6.0, "splitter": 3.0, "pipe": 1.0,
           "pipe-to-ground": 6.0}
@@ -359,9 +364,15 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
                 pts.append((x + dx, y + dy))
         anchors[g.name] = pts
     from ..judge import carriers as carriersmod
+    # S4 S5: a net's own seeds (a held route that does not connect, the player's seed pieces)
+    # go to the router as its seeds, the route grown through them: they are no player's belt
+    # an end is moved onto (``_reduce``), which would leave the net with ends on pieces the
+    # carried layout no longer holds
+    seeded = {e.key for rows in seeds.values() for e in rows}
     base_graph = carriersmod.graph(layout.with_entities(
         remove=[k for k, e in layout.entities.items()
-                if owner_kind(e.owner) == "net" and e.owned_by != "player"]), cat)
+                if owner_kind(e.owner) == "net" and (e.owned_by != "player" or k in seeded)]),
+        cat)
     rows = []                       # (name, role, key, item, rate, conn) for the sizing table
     taken_by_edges = set()
     work = []
@@ -980,7 +991,8 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
         flat.__dict__.setdefault("end_edge", {})[(g.name, real.key)] = ((cx, cy), (cx + sx, cy + sy))
         return real.key, items
     if real is not None and owner_kind(key_owner(real.key)) == "instance" \
-            and key_owner(real.key) in layout.insts and cat.size(real.name) == (1, 1):
+            and key_owner(real.key) in layout.insts and cat.size(real.name) == (1, 1) \
+            and cat.kind(real.name) in _EDGE_CARRIERS:
         key, owner = real.key, key_owner(real.key)
     else:
         owner = key_owner(key)
@@ -1231,16 +1243,24 @@ def from_carried(car: Carried, res, landed, unit: str, plan=None, stopped=False)
     again = {group_of.get(n, n): w for n, w in (getattr(res, "again", {}) or {}).items()}
     recs, found = [], []
     cat = car.cat
-    for name in sorted(set(car.groups) | set(car.failed)):
+    for name in sorted(set(car.groups) | set(car.failed) | set(car.joined)):
         keys = tuple(sorted(by_net.get(name, ())))
         word = plan.word(name) if plan is not None else None
+        if name in car.joined and name not in car.groups and name not in failed:
+            # B8 S3 S4: the player's own pieces (seeds, a held route, a module's belts) join
+            # every consumer: nothing is laid, and the net still has its row
+            recs.append(RouteRec(name, KEPT, unit, keys, reason=(
+                "the player's own pieces join the net; nothing laid (S3)"),
+                edges=tuple(car.chosen.get(name, ()))))
+            continue
         if name in failed:
             why = failed[name]
             state = UNFINISHED if "gave up" in why else FAILED
             found.append(Finding("unrouted" if state == FAILED else "unfinished", name, why,
                                  step="route"))
             recs.append(RouteRec(name, state, unit, keys, reason=why,
-                                 edges=tuple(car.chosen.get(name, ()))))
+                                 edges=tuple(car.chosen.get(name, ())),
+                                 posed=name not in car.failed))
             continue
         if name in patched or (word == st.GROW and name in kept):
             state = GROWN if name in patched else KEPT

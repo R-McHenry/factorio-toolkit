@@ -48,7 +48,19 @@ def _machines(lg, flat):
                         acc |= set(c.items)
                     else:
                         drv.add(fn.net)
-    return {k: (frozenset(c), frozenset(d), frozenset(a) if a else None)
+    # J1: a chest takes any item an inserter drops into it, whatever its port names: only a
+    # machine that takes its own ingredients (a recipe, fuel) refuses the others
+    def takes_any(key):
+        n = lg.nodes.get((key, ""))
+        name = getattr(n, "name", "") if n is not None else ""
+        e = flat.layout.entities.get(key)
+        name = name or (e.name if e is not None else "")
+        try:
+            return bool(name) and lg.catalog.kind(name) in lanesmod.PASS_THROUGH
+        except Exception:
+            return False
+    return {k: (frozenset(c), frozenset(d),
+                frozenset(a) if a and not takes_any(k) else None)
             for k, (c, d, a) in rows.items()}
 
 

@@ -934,3 +934,50 @@ call made for him, good to build on and easy to take back out.
   meter and its BANK_S bank) and `result_rows` (the rows from the counted means) are split out of
   `_run`, behaviour unchanged; tests in tests\test_oracle_lua_moves.py and
   tests\test_oracle_standin.py.
+
+## Asks, judge and router against the suite's marks (fix pass 9)
+
+- A5/P1: a written `rate=` on a consumer is its figure and is never cut to the supply (P1 is the
+  policy for a connection with no stated rate): `net n: a.take rate=0.3/s -> b.fill rate=0.6/s`
+  now asks b.fill 0.6 and the judge finds "supply below the ask", design-bound (J3).
+  `asks.policy.automatic`. A written rate on a driver is what it supplies (its own output); its
+  figure stays the lesser of that and what the net draws from it (P1).
+- A6: what a net draws from a driver includes its largest intermittent connection's rate where
+  that is more than the net's need: the route must carry that rate at the connection alone, so
+  an unrated driver's figure is max(need, largest intermittent rate) and a written one is
+  min(written, max(need, largest intermittent rate)). The net's total still leaves the
+  intermittent connection out. Before, the driver's figure was cut to the need without it, and
+  the judge's alone test of the intermittent connection was capped there.
+- J3: "its drivers are written to supply X" is said only when every steady driver's figure was
+  written (`judge.shortfall.bounds`); a policy figure is no stated bound.
+- J1: a chest (`lanes.PASS_THROUGH` types) takes any item an inserter drops into it, whatever
+  its port names, so another net's item dropped into it reaches it and is a leak
+  (`judge.leaks._machines`); a machine with a recipe or fuel still refuses the others.
+- J3: "shut in by placements" needs both rings round a cell port (beside it, and the long hand's
+  cell one further) to be the player's own non-carriers (`judge.shortfall._shut_in`).
+- J3/J4/P2: a toolkit belt across an edge port is no stated bound ("port narrower than the
+  ask"); only a player's belt is (`_port_capacity`). Limited by setting names every one of tier
+  and width that is off and would carry more: "a belt tier above the lowest and more than one belt
+  are off (effort.tier, effort.width)" (`_limited`; the belt compared is the best allowed tier).
+- J3: a net the crossing could not pose to the router (its ends could not be made: no item, no
+  entity, no edge) is never limited by setting: `RouteRec.posed` (False for those;
+  `router.crossing` finish), read by `_limited`.
+- Q9/N5: a pump moves its fluid from its input box to its output box (`judge.carriers
+  ._fluid_joins`, a one-way move "pump"); the judge caps the net and each connection at the
+  slowest pump on it, found by the entity's `net=` attribute (the code read `e.net`, which
+  entities do not have).
+- G12: `Catalog.fluid_boxes_at` takes a game centre (the router's form), `fluid_boxes(name,
+  cell, d)` an origin cell; the turned pump was right, the test passed an origin cell as a
+  centre and was corrected.
+- G14/J1: the judge reads the edges the router chose for unpinned ports (`RouteRec.edges`,
+  `judge.calls._chosen` -> `flat.flatten(edges=)`).
+- S5/S4: a held route that does not connect (SEEDED) is grown through its pieces: the crossing
+  no longer moves the net's ends onto its own seed pieces (`crossing.to_carried`: the seeds are
+  left out of the graph `_reduce` reads), which had left the carried router with ends on pieces
+  its layout no longer held and no job for the net (routed, nothing laid).
+- B8: a net the player's pieces join whole (the crossing's `joined`) has a KEPT row; every net
+  of a unit (kept, held, skipped too) has its "route n: <state>" line (`router.calls.route_unit`).
+- F1/G14: an edge port whose inside cell holds the module's own chest (not a belt or pipe) is
+  ended at the edge with a stand-in, as an empty cell would be (`crossing._EDGE_CARRIERS`); the
+  chest was taken as a belt end, and a lane pair into it failed "its route does not connect 2
+  driver->consumer pairs" under every effort (tests\test_judge_lanes.py PAIR routed).

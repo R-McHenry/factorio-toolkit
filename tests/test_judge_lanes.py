@@ -136,9 +136,6 @@ net c: o.out rate=100/s -> u.feed rate=100/s
         self.assertTrue(codes(j, "leak"), j.lines)
         self.assertFalse(j.verdict.complete)
 
-    @xfail("Q9 N5: a pump on a fluid route cuts the net: the carrier graph has no move from a "
-           "pump's input box to its output box (judge.carriers._fluid_joins), so the pump cap "
-           "(calls._grade) never applies")
     def test_Q9_a_net_through_a_pump_carries_no_more_than_the_pump(self):
         d = fluid_design('''
 s = FIn @(0, 8)
@@ -153,13 +150,16 @@ net w: s.out rate=2000/s -> t.feed rate=2000/s
         self.assertAlmostEqual(n.got, rates.pump_rate("pump"))
         self.assertFalse(n.met)
 
-    @xfail("G12 Q9: a pump turned east has its fluid boxes on (3,0),(4,0) while its footprint "
-           "is (4,0),(5,0) (facts.catalog.fluid_boxes_at turns them about another point)")
     def test_G12_a_turned_pumps_fluid_boxes_stand_on_its_own_cells(self):
+        # fluid_boxes takes the origin cell (G11); fluid_boxes_at takes the game centre (the
+        # router's form), which for a 1x2 pump is never a whole position like (4, 0)
         c = cat()
         for d in (0, 4, 8, 12):
             cells = set(c.cells("pump", (4, 0), d))
-            tiles = {conn.tile for b in c.fluid_boxes_at("pump", 4, 0, d) for conn in b.conns}
+            tiles = {conn.tile for b in c.fluid_boxes("pump", (4, 0), d) for conn in b.conns}
+            self.assertEqual(tiles, cells, d)
+            gx, gy = c.centre_of("pump", (4, 0), d)
+            tiles = {conn.tile for b in c.fluid_boxes_at("pump", gx, gy, d) for conn in b.conns}
             self.assertEqual(tiles, cells, d)
 
     def test_N5_a_run_too_long_needs_a_pump(self):

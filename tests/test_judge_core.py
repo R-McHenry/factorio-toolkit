@@ -138,8 +138,6 @@ net m: c.take rate=0.5/s -> e.fill rate=0.5/s
         self.assertIn("n", texts)
         self.assertGreaterEqual(j.verdict.leaking, 1)
 
-    @xfail("J1: an inserter dropping one net's item into a chest that is another net's consumer "
-           "is no leak to the judge (leaks.trace treats the chest as taking only its port's items)")
     def test_J1_an_inserter_dropping_into_another_nets_chest_leaks(self):
         d = design('''
 a = Src<item=iron-plate> @(0, 0)
@@ -189,9 +187,6 @@ class Asks(unittest.TestCase):
         self.assertTrue(rows["b1.fill"].met)
         self.assertAlmostEqual(rows["b2.fill"].together, 60 / 70 - 0.5, places=2)
 
-    @xfail("A5 A6: the driver's written rate=1/s is cut to the net's need without the "
-           "intermittent connection (asks.policy.automatic: min(mine, need)), and the judge caps "
-           "the intermittent connection's alone test at that figure (0.5 of 0.8)")
     def test_A6_an_intermittent_connection_is_tested_alone_and_left_out(self):
         # b2 alone at 0.8/s fits the 0.857/s inserter; with b1 it would not
         src = TWO.replace("a.take ->", "a.take rate=1/s ->")
@@ -207,9 +202,6 @@ class Asks(unittest.TestCase):
         self.assertTrue(j.of("n").met, j.lines)
         self.assertAlmostEqual(j.of("n").asked, 0.5)          # left out of the net's total
 
-    @xfail("A6 J3: a driver with no rate gets the net's need without the intermittent connection "
-           "(0.5/s) and the judge caps the intermittent connection's alone test at it; the "
-           "shortfall is then called design-bound, 'written to supply', off a policy figure")
     def test_A6_J3_an_intermittent_connection_is_owed_its_rate_from_an_unrated_driver(self):
         d = design(TWO.format(r1="rate=0.5/s", r2="rate=0.8/s intermittent"))
         j = judge(d, lay(standing(d), TWO_LINE))
@@ -258,9 +250,6 @@ class Asks(unittest.TestCase):
 class Classes(unittest.TestCase):
     """J3 (the classes of a shortfall) and J4."""
 
-    @xfail("A5: a consumer's written rate= is cut to what the drivers supply "
-           "(asks.policy.automatic: min(mine, supply)), so the judge never sees supply below the "
-           "ask (J3)")
     def test_A5_J3_supply_below_the_ask_is_design_bound(self):
         d = design('''
 a = Src<item=iron-plate> @(0, 0)
@@ -318,9 +307,6 @@ w8 = Wall @(0, -2)
         # the port then can take nothing, which is also a stated bound
         self.assertTrue("shut in" in n.bound or "narrower" in n.bound, n.bound)
 
-    @xfail("J3: a chest walled in one deep is called design-bound 'shut in by placements', yet a "
-           "long-handed inserter reaches over the wall (the router routes it complete): "
-           "judge.shortfall._shut_in looks at the first ring only")
     def test_J3_one_ring_of_walls_does_not_prove_a_connection_shut_in(self):
         d = design(self.WALLED)
         j = judge(d, standing(d))

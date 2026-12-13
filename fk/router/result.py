@@ -31,6 +31,8 @@ class RouteRec:
     work: int = 0                   # work units spent (U5)
     reason: str = ""                # why it failed or was laid again
     edges: tuple = ()               # ((port path, Edge), ...): the edges chosen for unpinned ports (G14)
+    posed: bool = True              # False: the net never reached the search (its ends could not
+                                    # be made), so no setting would change it (J3)
 
 
 @dataclass(frozen=True)

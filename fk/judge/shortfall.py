@@ -17,6 +17,7 @@ edge port by the belt that crosses it (one lane when the port names a lane).
 from __future__ import annotations
 
 from .. import config
+from ..asks.table import WRITTEN
 from ..design.model import CONSUMER, DRIVER
 from ..facts import rates
 from ..layout.record import PLAYER, owner_kind
@@ -64,8 +65,12 @@ def bounds(flat_net, row, lane_graph, layout, *, cut=(), long_runs=()) -> list:
         out.append((BOUNDS[0], f"net {flat_net.net}: its drivers supply "
                     f"{flat_net.supply:.3g}/s, {asked:.3g}/s asked"))
     elif row is not None and row.role == CONSUMER:
-        drv = [c.figure for c in flat_net.connections if c.role == DRIVER and not c.intermittent]
-        if drv and all(f > 0 for f in drv) and not config.met(asked, sum(drv)):
+        # only figures the player wrote bound the supply (A5); a policy figure is no stated
+        # bound (P1 derives it from the very asks it would be tested against)
+        drv = [c for c in flat_net.connections if c.role == DRIVER and not c.intermittent]
+        written = all(c.source == WRITTEN for c in drv)
+        drv = [c.figure for c in drv]
+        if drv and written and all(f > 0 for f in drv) and not config.met(asked, sum(drv)):
             out.append((BOUNDS[0], f"net {flat_net.net}: its drivers are written to supply "
                         f"{sum(drv):.3g}/s, {asked:.3g}/s asked"))
     # a port narrower than the ask
@@ -180,6 +185,10 @@ def _port_capacity(lg, flat_net, conn):
         e = layout.at(cat, cell)
         if e is None or cat.kind(e.name) not in ("transport-belt", "underground-belt", "splitter"):
             return None
+        if e.owned_by != PLAYER:
+            # J3 J4: a belt the toolkit laid is no stated bound: another tier may stand there
+            # (whether the toolkit may lay it is a setting, P2)
+            return None
         lane = rates.belt_lane_rate(e.name, cat)
         return lane if conn.lane else 2 * lane
     cells = _own_cells(lg, conn)
@@ -223,7 +232,10 @@ def _shut_in(lg, conn):
     ring1 = {(x + dx, y + dy) for x, y in cells for dx, dy in _STEPS} - cells
     if not ring1:
         return False
-    for c in ring1:
+    # J3: a long-handed inserter reaches over the first ring from the second, so a connection is
+    # shut in only when both rings are the player's own and none of their cells is a carrier
+    ring2 = {(x + 2 * dx, y + 2 * dy) for x, y in cells for dx, dy in _STEPS} - cells - ring1
+    for c in ring1 | ring2:
         e = layout.at(cat, c)
         if e is None or e.owned_by != PLAYER:
             return False
@@ -245,11 +257,25 @@ def _limited(flat_net, row, lg, options, route_rec, cut):
     asked = row.asked if row is not None else flat_net.total
     cat = lg.catalog
     belt = 2 * rates.belt_lane_rate("transport-belt", cat)
-    failed = route_rec is not None and route_rec.state == FAILED
-    if not effort.width and asked > belt:
-        return "more than one belt is off (effort.width)"
-    if not effort.tier and asked > belt:
-        return "no belt tier above the lowest is allowed (effort.tier)"
+    # J3: a net that never reached the search (its ends could not be made: no item, no entity,
+    # no edge) failed for a reason no setting touches
+    failed = route_rec is not None and route_rec.state == FAILED and getattr(route_rec, "posed", True)
+    if route_rec is not None and route_rec.state == FAILED and not failed:
+        return ""
+    # J3 P2: a faster tier and a second belt are each a setting; say every one of them that is
+    # off and would carry more than the belt the toolkit may lay
+    tiers = tuple(effort.tier or ())
+    if tiers:
+        belt = max([belt] + [2 * rates.belt_lane_rate(t, cat) for t in tiers])
+    if asked > belt:
+        off = []
+        if not effort.tier:
+            off.append(("a belt tier above the lowest", "effort.tier"))
+        if not effort.width:
+            off.append(("more than one belt", "effort.width"))
+        if off:
+            words = " and ".join(w for w, _s in off)
+            return f"{words} {'is' if len(off) == 1 else 'are'} off ({', '.join(s for _w, s in off)})"
     if effort.inserters and _hands_cut(row, cut, lg):
         top = max((rates.inserter_rate(n, cat=cat) or 0.0) for n in effort.inserters)
         if (rates.inserter_rate(_BEST_HAND, cat=cat) or 0.0) > top + 1e-9:
