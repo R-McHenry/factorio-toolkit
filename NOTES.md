@@ -1162,3 +1162,7 @@ Language proposals, written up and NOT built (each: the entries that want it):
   rightly judged "not connected" and the shortfall is the router's: it owes a wide net belts that
   are interconnected. An entry is not rewritten to `any` to pass unless the prototype's entry
   asked for that mode. hourglass-24to24, -32to16, -32to32 stay unadmitted until then.
+- **C4 corrections stop (overseer's call, on Rory's list).** No more written rates taken from a
+  Lua-mode measurement so that an entry passes: mod-redmod and chain-pmchain stay uncorrected
+  and unadmitted (short on the design's own plastic output inserters). bay-redbay and mod-engmod
+  keep theirs until Rory answers, each entry naming the ports whose rates came from measurement.
