@@ -499,6 +499,7 @@ Rails are not covered.
 | inserter pick-up | both lanes. An inserter taking from a belt with two nets merges them, unless it is filtered or its target takes only one net's items |
 | inserter drop onto a lane that already carries items | the items coming along the lane go first: it delivers at most the lesser of its rate and the lane's room left past its drop |
 | inserter pick-up from a belt its route cannot fill | first come first served along the belt: each consumer, in the order items reach it, gets what still reaches it after those before it |
+| a net of several items its route cannot carry whole | each item's shortfall is shared first come over that item's own connections, never onto another item's |
 | drill drop | the near lane |
 | pipes | no lanes |
 

@@ -30,7 +30,7 @@ from . import shortfall as shortmod
 from .ends import Ends, find_ends
 from .table import Judged, JudgeNet, JudgeRow, verdict_of
 
-__all__ = ["judge", "judge_unit", "judge_net", "ends"]
+__all__ = ["judge", "judge_unit", "judge_net", "net_met", "ends"]
 
 
 def _catalog(catalog):
@@ -101,6 +101,30 @@ def judge_net(design, layout, table, net: str, **kw) -> Judged:
     return judge(design, layout, table, only=net, **kw)
 
 
+def net_met(design, layout, table, net: str, *, catalog=None):
+    """Is ``net`` met on ``layout``: routed, connected, leaking nothing and meeting its asks (J1,
+    A4)? True, False, or None when the design has no net of that name (as ``judge_net`` gives
+    no line for it). The same answer as reading the net's line of ``judge_net`` (the router's
+    ``standing._satisfied``), made more cheaply: where the net's route carries less than its
+    total, the net is not met whatever its rows say, so the solves for each connection alone and
+    for the first come along the belt (one max-flow an end, seconds on a large net) are not made.
+    For callers that ask only whether a net is met; the figures, findings and lines are
+    ``judge_net``'s."""
+    # TEST: A4 tests/test_judge_pass24_quick.py net_met equals judge_net's line, short or met
+    cat = _catalog(catalog)
+    flat = flatmod.flatten(design, layout, table, None)
+    fns = [fn for fn in flat.nets if fn.net == net]
+    if not fns:
+        return None
+    g = carriersmod.graph(flat.layout, cat)
+    lg = lanesmod.build(g, cat, flat)
+    leakmap = leaksmod.leaks(lg, flat)
+    long_runs = carriersmod.long_pipes(g, cat)
+    _rows, jn, _fs = _grade(flat, lg, g, fns[0], leakmap.get(fns[0].net, ()), None, None,
+                            long_runs, quick=True)
+    return bool(jn.routed and jn.connected and not jn.leaks and jn.met)
+
+
 def ends(design, layout, table=None, *, catalog=None) -> Ends:
     """Find every end and report it (E1)."""
     cat = _catalog(catalog)
@@ -147,7 +171,7 @@ def _rec_of(routed, fn):
     return None
 
 
-def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
+def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
     from ..router.result import FAILED, UNFINISHED
     rec = _rec_of(routed, fn)
     pieces = _route_pieces(flat, fn)
@@ -188,7 +212,14 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
         fluid_short = run
     else:
         shared = flowmod.reserved_for(lg, flat, fn.net)
-        flows = flowmod.net_flow(lg, fn, shared)
+        flows = flowmod.net_flow(lg, fn, shared, quick=quick)
+        if flows.short:
+            # the quick reading (``net_met``): the net's together test failed, so the net is not
+            # met whatever its rows say; nothing else is graded
+            jn = JudgeNet(net=fn.net, routed=is_routed, connected=ok, leaks=tuple(leaks),
+                          asked=fn.total, got=flows.total, met=False, reason=reason,
+                          sushi=fn.sushi, limit=fn.limit)
+            return [], jn, findings
     rows = []
     gated = leaksmod.lane_gate(lg, flat, fn) if not fn.fluid else set()
     for c in solid:
@@ -198,6 +229,16 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
         if c.figure <= 0 or fn.sushi:          # N10: a sushi net's rates are not judged
             met = True
         elif c.intermittent:
+            met = config.met(c.figure, a or 0.0)
+        elif c.role != CONSUMER:
+            # A4: a driver's own test is alone; together, what is owed is the net's total, and
+            # the net's test holds it. Its together figure (the drivers first come along the
+            # belt, a drop getting the room left past it, F1) is kept as the route's figure there,
+            # but a driver that waits because the consumers cannot take the total, or because
+            # the drivers offer more than it, is not itself short: that is the consumers' or the
+            # net's shortfall, and charging it to the drivers carried it onto connections whose
+            # route can carry their figure (bay-ldsbay fe1, bay-redbay iron: furnace takes
+            # "can carry 0/s")
             met = config.met(c.figure, a or 0.0)
         else:
             met = config.met(c.figure, a or 0.0) and config.met(c.figure, t or 0.0)
@@ -243,9 +284,17 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
     for text in leaks:
         findings.append(Finding("leak", fn.net, text, step="judge"))
     for r in short_rows:
+        why = ""
+        if r.alone is not None and config.met(r.asked, r.alone) and asked > 0 \
+                and not config.met(asked, got):
+            # J2: met alone, short only with the net drawing: the net's route carries less than
+            # its total, and the consumers share it first come along the belt (F1)
+            why = (f" with the net drawing (alone {r.alone:.4g}/s): the net's route carries "
+                   f"{got:.4g}/s of the {asked:.4g}/s asked, shared first come along the belt"
+                   + (f", at capacity at {where}" if where else ""))
         findings.append(Finding(
             "short", r.port, f"net {fn.net} asked {r.asked:.4g}/s, the route can carry "
-            f"{(r.got or 0.0):.4g}/s there", step="judge", cls=cls))
+            f"{(r.got or 0.0):.4g}/s there" + why, step="judge", cls=cls))
     if len([c for c in consumers if not c.intermittent]) > 1 and not fn.sushi:
         for c in consumers:
             if c.figure <= 0 and not c.intermittent and c.source in ("", JOINING):

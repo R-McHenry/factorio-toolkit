@@ -71,6 +71,10 @@ class NetFlow:
     asked: float | None = None
     #: ((item, asked, carried, (port, ...)), ...): each item's own together test (``by_item``)
     items: tuple = ()
+    #: a quick reading (``net_flow(quick=True)``) that stopped at the net's together test: the
+    #: route carries less than the net asks, so the net is not met whatever its rows say, and
+    #: no row was graded (``alone``, ``together`` and ``cuts`` are empty)
+    short: bool = False
 
     def __iter__(self):
         return iter((self.alone, self.together, self.total))
@@ -523,7 +527,40 @@ def by_item(lg, flat_net, ends, ok) -> list:
     return out
 
 
-def net_flow(lg, flat_net, shared=()) -> NetFlow:
+def _short_total(lg, flat_net, ends, ok, reserved) -> NetFlow | None:
+    """The quick reading (``net_flow(quick=True)``): the net's together test alone, the same
+    figures the full reading takes for it (the joined solve's value, each item's own where the
+    net splits by item, ``asked`` as there). A NetFlow marked ``short`` when the route carries
+    less than the net asks (A4, A7): the net is then not met whatever its rows say, and the
+    solves for each connection alone and for the first come along the belt are not made. None
+    when the test passes, or when the full reading's net test would not read the total (no
+    driver or no consumer)."""
+    # TEST: A4 tests/test_judge_pass24_quick.py the quick reading's verdict is the full one's
+    from .. import config
+    if not any(c.role == DRIVER for c, _n in ends) or not any(
+            c.role == CONSUMER for c, _n in ends):
+        return None
+    total = _together(lg, ok, ends, reserved).value
+    asked = None
+    split = by_item(lg, flat_net, ends, ok)
+    if split:
+        items_total, asked = 0.0, 0.0
+        for _item, sub, ok_i in split:
+            supply = sum(c.figure for c, _n in sub if c.role == DRIVER and not c.intermittent)
+            need = sum(c.figure for c, _n in sub if c.role == CONSUMER and not c.intermittent)
+            want = min(supply, need) if supply > 0 else need
+            items_total += _together(lg, ok_i, sub, reserved).value
+            asked += want
+        total = min(total, items_total)
+    want = flat_net.total
+    if asked is not None and flat_net.total > 0:
+        want = min(flat_net.total, asked)
+    if want <= 0 or config.met(want, total):
+        return None
+    return NetFlow({}, {}, total, {}, asked=asked, short=True)
+
+
+def net_flow(lg, flat_net, shared=(), quick=False) -> NetFlow:
     """(alone by port, together by port, total). A net of several items each on connections of
     its own (``by_item``) is also solved item by item, each item over the nodes it can reach,
     and every figure is the lesser of the two: one max-flow lets one item's room carry another's
@@ -534,11 +571,26 @@ def net_flow(lg, flat_net, shared=()) -> NetFlow:
     ends = _ends(lg, flat_net)
     ok = lanesmod.usable(lg, flat_net.net)
     reserved = dict(shared) if shared else {}
+    if quick and not getattr(flat_net, "sushi", False):
+        got = _short_total(lg, flat_net, ends, ok, reserved)
+        if got is not None:
+            return got
     nf = _core(lg, ok, ends, reserved, flat_net.total)
     split = by_item(lg, flat_net, ends, ok)
     if not split:
         return nf
-    alone_, together_, cuts = dict(nf.alone), dict(nf.together), dict(nf.cuts)
+    # the joined solve is one commodity: what it says a connection can carry alone is a bound
+    # (the items' own solves can only carry less), but how it shares a route the net cannot
+    # carry whole (``_first_come``) moves one item's shortfall onto another item's connections
+    # (bay-redbay: the gear makers' iron feeds, short at their hands, left the copper furnaces'
+    # takes 0/s in the joined first come). So of the joined solve only the bound is kept; the
+    # sharing is each item's own
+    fig = {c.port: c.figure for c, _n in ends}
+    alone_ = dict(nf.alone)
+    together_ = {p: (None if t is None else min(fig.get(p, t), nf.alone.get(p) or 0.0))
+                 for p, t in nf.together.items()}
+    cuts = {p: x for p, x in nf.cuts.items()
+            if nf.alone.get(p) is not None and nf.alone[p] < fig.get(p, 0.0)}
     sums_a, sums_t, total, asked, rows = {}, {}, 0.0, 0.0, []
     multi = {c.port for c, _n in ends if len(c.items) > 1}
     for item, sub, ok_i in split:

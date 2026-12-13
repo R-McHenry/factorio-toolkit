@@ -46,6 +46,8 @@ Decisions:
 - `305271a` s, from Rory's answers 4 and 8: F1's three fitted rows replaced by the plain bound (a drop onto a busy lane delivers at most the lesser of its rate and the lane's room; pick-ups are first come first served); the fitted formulas are out of the judge and router, their game measurements kept in `tools\measurements\lanes\`. N8: the router lays unfiltered hands from a sushi net, filtering is the player's by circuit; no router filtering built.
 - `305271a` s, PROPOSALS, code runs ahead, not in SPEC (router pass 18): (a) N3: in a net of several items every driver reaches every consumer of an item it gives; (b) A4/P1: a net of several items asks of its connections together no more than the sum over its items of the lesser of supply and need; (c) A5: a module's own edge port owed nothing, joined by no outer net, supplies only on the lanes its net's hands fill (better: nothing, needs fk\asks); (d) J7: a port named by several nets is where they meet only where it drives one and consumes another, otherwise it is one end of them all; (e) language, not built: join nets at a pair port lane by lane (would route chain-purchain's stone apart from its steel). Router calls: two one-lane same-item lines over a lane's capacity are laid as a pair; tier sized on the fullest lane; H4 host grows from its seeds (the rider then gets its own belt). [Router and judge against the corpus pass 17 faults]
 - `5a0e022` s: corpus entries rewritten to M36-M39 (20 entries; elaboration identical), all 33 re-measured on today's code: 30 admitted; not admitted chain-puchain, bay-pubay (routed 0, a belt with input on one lane and output on the other is refused), hourglass-uneven (87%). `docs\TEST-MAP.md` is now generated from the current suite by `tools\test_map.py` (the old file mapped the prototype's tests); promises no test names: D1 D3 G1 R5 T1 B1 B2 B14 V1-V9 M15 Y15 Y16 Z1-Z4. [Corpus pass 22]
+- `568c58b` s: router time: judge readings cached by content; the balancer search lays nearest-first, gives up a balancer after 4 places that lay nothing, 480-route budget (fitted to today's corpus; layouts identical). Story i7m3 routes in 37 s (was 91 s); the rest is `story\build.py` turning belts red after routing. [Routing time]
+- `HEAD-J24` s: F1 new row: in a net of several items each item's shortfall is shared over that item's own connections, never another's (bay-redbay's copper takes read 0/s because iron was short). PROPOSAL, code ahead (A4): a driver's own test is alone; with the net drawing, drivers owe the net's total, so a driver waiting for room is not short by itself (bay-ldsbay's furnaces). `judge.calls.net_met`, a reading that stops at "not met". bay-redbay's gear feeds over-ask by the design (a gear maker sized 9.8/s feeding 1.4/s): a `duty=` on `g.feed` would be a design figure, not done. [Judge pass 24]
 
 ## Shape
 
@@ -2018,3 +2020,135 @@ M39 (not in SPEC.md yet); the code and tests name those ids.
   module docstring's ids are listed per file but do not count as a test of them. Read with `ast`,
   nothing imported. Today: 84 files, 1466 tests, 253 promises, 229 named by a test; no test names
   D1 D3 G1 R5 T1 B1 B2 B14 V1-V9 M15 Y15 Y16 Z1-Z4.
+
+## Routing time (router pass 23, 2026-12-13)
+
+- **Where the story's time went (measured, a copy of `story`, empty store; cProfile and the
+  router's own clock `fk\router\timing.py`)**: not the balancer (2 searches, 8 belt routes,
+  under 1 s). Of i7m3's 86 s of route, 83 s were judge readings the router takes to keep a result:
+  `standing.plan` 2, `crossing._met` 4, `crossing._busy_again` 4, each 7 to 13 s, all in the
+  judge's first come (`flow._first_come`: one max-flow solve per consumer and per driver of a net
+  it cannot carry whole, about 250 solves a reading). Inside the router every net of the story is
+  one it cannot carry whole: `story\build.py` turns the smelter's west belts red (`red_head`)
+  after `route`, so the router sees yellow smelter belts and the judge says iron is short by
+  78 /s and ore by 33 /s on every reading (as written, red: 1.1 s and 2.4 s a reading, complete).
+  The second layings (`lay_again`, the busy-lane one) changed nothing: the smelter's belts, not
+  the route, are the limit. A what-if (scratch `repro_stage.py --red`: `red_head` on the standing
+  layout before routing): i7m3 routes in 3.3 s, both standing routes kept. Not done: the build
+  script is not the router's (for the owner).
+- **Judge readings made once for one content** (decided here; `crossing.judge_net`, used by
+  `_met`, `_busy_again` and the plan's call): keyed by the design, table and catalog objects, the
+  stated force, the net and the layout's entities, instances, nets, wires and area; the last 24
+  kept. A reading the router asked for twice is made once: the growth test's and the busy-lane
+  pass's of one layout, and a second laying that came out as the first (i7m3: `lay_again` and
+  the busy-lane laying both gave the grown layout). i7m3: 10 readings made -> 4. Exact: the
+  same reading object is given; laid pieces unchanged. Test: tests\test_router_time_judge.py.
+- **The plan reads every net in one judge call** (decided here; `calls._judge_for(whole=)`)
+  where there are no units and no `skip`/`only`: `judge_net` is `judge` with `only`, so each net's
+  reading is the same; the flattening, carrier graph and lane graph are made once, not once a
+  net. Small: the readings' cost is the grading (bay-blubay round 1: 46 nets, about 18 s either
+  way).
+- **Where the hourglass entries' time went**: the balancer search (`widebal`): hourglass-24to24
+  round 3 tried 29 places in 532 belt routes, 37.5 of its 38.5 s (profiled). b8 and b8-small (tried
+  first: their groups fit one lane) laid nothing at any of their 12 places each; b4's fifth place
+  laid clean. Every place is up to three orders of all its belts (8 to 16 routes an order); on the
+  four wide entries the second and third orders never laid a place the first had not (50 places
+  logged: 42 all three failed, 8 laid by the first order only).
+- **N3, the balancer search bounded** (decided here, NOT seen by Rory; `widebal._route`, `_lay`):
+  (1) each place is laid nearest group first only; the two other orders are tried only where no
+  place of any balancer laid that way, at the places tried; (2) a balancer whose first
+  `_GIVE_UP` = 4 places lay nothing is left (its farther places are not tried; the reason says
+  so); (3) one search spends at most `_ROUTES` = 480 belt routes, then stops with the least
+  flawed layout or fails saying the budget was spent. 4 is the least that keeps today's picks
+  (hourglass-32to16's b8-small lays at its fourth place). hourglass-24to24 round 3: 13 places,
+  107 routes (was 29, 532); every corpus and story layout unchanged. Tests:
+  tests\test_router_time_balancer.py (the count bound, the give-up, the budget).
+- **The router's clock**: `fk\router\timing.py` sums seconds and calls by stage (the plan, the
+  kernel's first search, from_carried, growth and busy-lane re-searches and judge readings, the
+  balancer search, belt routes and places laid, readings made and reused); `FK_ROUTER_TIMES=1`
+  prints the table at exit and the stages' decisions (`timing.note`: each balancer place, each
+  busy-lane outcome). Reported, never stored (U6).
+- **Measured** (one laptop, other work running at times; a copy of the code at HEAD 5d52751 as
+  "before", the same with this pass's `fk\router` as "after", same judge):
+
+  | step | before s | after s | where the time goes (before -> after) |
+  |---|---|---|---|
+  | story `route` build, route | 40.0 | 22.8 | busy-lane judge readings 87%, plan 9% -> readings made once |
+  | story i0m0 .. i5m1, route | 0.1-1.3 | 0.1-1.3 | (nets met: readings cheap) |
+  | story i6m2, route | 41.5 | 20.3 | judge readings 97% -> 4 readings |
+  | story i7m3, route | 91.1 | 37.1 | readings: growth test 44%, busy lane 37%, plan 17%; searches 2% -> 4 readings (plan 2, growth test 2), 94% |
+  | hourglass-16to16, 4 rounds | 3.2 | 3.0 | |
+  | hourglass-24to24 round 3, route | 12.4 | 3.4 | balancer search 97% (532 routes) -> 107 routes |
+  | hourglass-32to16 round 3 | 16.8 | 5.1 | balancer search |
+  | hourglass-32to32 round 3 (short) | 40.6 | 15.0 | two balancer searches (the busy-lane one fails) |
+  | the 33 corpus entries, all rounds, route and judge | 2593 | 2337 | bays: the carried kernel's negotiation, and judge readings |
+
+  Every routed layout of the 33 entries (each round), its verdict and findings, and the story's
+  21 written layouts are the same before and after.
+
+- **Not fixed, for the owner**: (a) the judge's first come costs one max-flow solve per end of a
+  net it cannot carry whole, and the router reads such nets (the story's at every stage); a
+  reading that stops at "not met" (the router's plan and growth test need only that) would make
+  them cheap; that is fk\judge's. (b) `story\build.py` reddens the smelter after routing (above).
+  (c) bay-blubay round 1: 200 s in the carried kernel's negotiation, 173 s of it the Rust
+  `lane_astar` (18 484 calls from `lanesearch._leg_room`, `_lanes_asked`); repro: scratch
+  `one_round.py corpus bay-blubay 1`. (d) a wide net's busy-lane second laying runs the whole
+  balancer search again (hourglass-32to32 round 3: a second search, all places failing).
+  (e) docs\TEST-MAP.md is not regenerated for tests\test_router_time_balancer.py and
+  tests\test_router_time_judge.py (docs are not this pass's; `python tools\test_map.py`).
+
+## Judge pass 24: furnace takes "can carry 0/s", a met-only reading (2026-12-13)
+
+- **The faults (bay-redbay, bay-ldsbay: furnace takes "can carry 0/s" where the game runs 96.1% and
+  99.7% of Lua mode).** Two causes, both in the sharing of a net its route cannot carry whole
+  (`flow._first_come`), neither a capacity. (1) **Across items**: bay-redbay's plate net joins
+  the iron and the copper furnaces with the science cells' lane pair; the joined solve is one
+  commodity, and its first come gave the copper takes 0/s for the iron feeds' shortfall (the
+  copper the pack makers take is carried in full). Fixed in `flow.net_flow`: of the joined
+  solve only what a connection can carry alone is kept (a bound); the sharing is each item's
+  own. (2) **Drivers charged for the net's shortfall** (decided here, NOT seen by Rory):
+  bay-ldsbay's 13 iron furnaces drop on one lane (22.5/s) and offer 26.6/s; the drivers first
+  come gave the lowest ones 0/s. A4's own test of a connection is alone; together, what is owed
+  is the net's total. `calls._grade`: a driver's row is met on its alone test; its together
+  figure (the room left past its drop, F1) is kept as the row's figure, so the router's
+  `_busy_again` reads what it read. Consumers are unchanged (F1's first-come row is about
+  pick-up). Tests: tests\test_judge_pass24_split_share.py, test_judge_pass24_driver_waits.py;
+  test_judge_busy_lane `test_F1_a_drop_with_too_little_room_carries_the_room` now expects
+  the end (z.feed 7.5 of 8.4) short, p.take met with its figure 1.5. Repros: scratch
+  judge24\repro\redbay-small, repro\ldsbay-small (`fk corpus NAME --root ...\repro`).
+- **J2, the message**: a consumer met alone and short only with the net drawing now says so:
+  "... can carry X/s there with the net drawing (alone A/s): the net's route carries G/s of the
+  T/s asked, shared first come along the belt, at capacity at <where>".
+- **What is left is true.** bay-ldsbay fe1: the lane grade (router pass 18) is right: the
+  furnace cells' bulk hands drop across the plate belt onto its far lane, one lane carries
+  22.5/s and the 15 steel furnaces ask 22.80/s at full speed (98.7%, under A7's 99%); sa/14 gets
+  0.99 of 1.295 first come. The game's out at 99.7% agrees. bay-redbay: the gear makers' feeds
+  ask the machine's full-speed iron (A2: 3.505 crafting speed x 4 = 14.02/s in s1, 10.79/s in
+  s2, fewer beacons reach them), lesser than the net's supply (P1), and their one bulk hand at
+  research none carries 2.712/s: a design over-ask (a gear maker making 9.8 gears/s for 1.4/s of
+  packs), not a judge or ask fault. A design statement, not a measurement, would fix it: `duty=`
+  on `g.feed` from the recipe ratio (about 0.143: 1.40/s of gears over 9.81/s), A2. Not done
+  (corpus, not this pass's).
+- **Corpus offline, before and after** (scratch judge24 `run_all.sh`, copies, `--no-oracle`, one
+  entry at a time): every verdict and round the same (29 complete at the same rounds; bay-ldsbay,
+  bay-pubay, bay-redbay, chain-puchain not complete before and after). Short findings: bay-ldsbay
+  8 -> 2, bay-redbay 22 -> 12 (the gear feeds), bay-pubay 38 -> 25, chain-puchain 22 -> 13 (their
+  green circuit makers' takes and red circuit takes gone; the PU feeds stay, short together on
+  one 22.5/s lane of 41.75 asked). The judge at the stored layouts' ends (`ends.py`): 407 ends,
+  no figure changed; 15 more than 5% from the stored routed oracle, all already listed in their
+  entries (driver ends drawing less than full speed: bay-blubay f_gas_in, s0n; bay-efbay's ore,
+  coal and gas drivers and its out (Lua mode makes 77% of its ask); chain-bluchain and mod-redmod
+  coal_in, gas_in; smelter-stack ore3.take 2.5 against 2.29).
+- **A met-only reading for the router** (the coordinator's request; `calls.net_met(design,
+  layout, table, net, catalog=None)`): True/False/None, the same answer as
+  `standing._satisfied(judge_net(...), net)`. Where the net's together test fails (the joined
+  solve's value, each item's own where the net splits, against the net's total as the full
+  reading takes it) it stops (`flow.net_flow(quick=True)`, `NetFlow.short`, `_short_total`):
+  no solve for each connection alone or for the first come. Story i7m3 with yellow smelter belts
+  (scratch time23): iron 6.0 s -> 0.13 s, ore 12.1 s -> 0.13 s; met nets cost one more solve
+  (1.02 -> 1.11 s, 2.14 -> 2.39 s). For `standing.plan`'s and `crossing._met`'s checks;
+  `_busy_again` needs the rows (`_shortfall`) and keeps `judge_net`. Not wired (fk\router not
+  this pass's). Test: tests\test_judge_pass24_quick.py.
+- Found, not fixed: an open head (`flow.open_head`) is still an unlimited driver on its lane in
+  the consumers' first come and in the asks' supply (router pass 18's item for Rory/asks); it
+  made no figure here wrong.

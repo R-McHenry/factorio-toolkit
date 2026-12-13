@@ -93,10 +93,14 @@ class Judged(unittest.TestCase):
                    .replace("c.take rate=1.2/s", "c.take rate=1.2/s").replace("7.2/s", "8.4/s"))
         j = judge(d, lay(standing(d), belts("~n/b", 0, 0, 9, net="n") + UP
                          + ["~n/ip fast-inserter 5,-1 N net=n"]))
-        self.assertAlmostEqual(rows_of(j)["p.take"].got, 7.5 - 6.0, places=3)
+        rows = rows_of(j)
+        self.assertAlmostEqual(rows["p.take"].got, 7.5 - 6.0, places=3)
         self.assertFalse(j.verdict.complete, j.lines)
+        # A4 (judge pass 24): p's together figure is the room left past its drop, but a driver's
+        # own test is alone; the shortfall is the net's, at the lane: the end can carry 7.5
+        self.assertTrue(rows["p.take"].met)
         line = next(x for x in j.lines if x.startswith("net n:"))
-        self.assertIn("p.take asked 2.4 can carry 1.5", line)
+        self.assertIn("z.feed asked 8.4 can carry 7.5", line)
         self.assertNotIn(" got ", line)
         short = [f.text() for f in j.findings if f.code == "short"]
         self.assertTrue(short and all("the route can carry" in t for t in short), short)
