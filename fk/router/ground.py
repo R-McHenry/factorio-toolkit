@@ -102,7 +102,7 @@ def pose(design, options, node, cat, lay, flat, stand, out):
     out.blocked = frozenset(blocked)
     box = None
     for e in lay.entities.values():
-        b = cat.box(e.name, e.piece.xy(node), e.piece.dir(node))
+        b = cat.box(e.name, e.cell, e.dir)
         box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]),
                                      max(box[2], b[2]), max(box[3], b[3]))
     pts = [p for g in out.groups.values() for c in g.conns for p in (
@@ -122,7 +122,7 @@ def pose(design, options, node, cat, lay, flat, stand, out):
         ends_at = set()
         for e in lay.entities.values():
             if e.key in stand or e.key in flat.machines:
-                ends_at |= set(C.box_cells(cat.box(e.name, e.piece.xy(node), e.piece.dir(node))))
+                ends_at |= set(C.box_cells(cat.box(e.name, e.cell, e.dir)))
         x0, y0, x1, y1 = out.bounds
         outside = {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)
                    if (x, y) not in allowed and (x, y) not in ends_at}

@@ -8,6 +8,7 @@ nets carry the layout's names (``_lane_names``, ``_pair_names``).
 """
 from __future__ import annotations
 
+import dataclasses
 import math
 
 from ..design.model import DRIVER
@@ -318,7 +319,7 @@ def _pair_names(design, g, lanes):
     return f"{names['L']}|{names['R']}", {ln["L"]: names["L"], ln["R"]: names["R"]}
 
 
-def _pair_entity(fkp, e, back):
+def _pair_entity(e, back):
     """A standing piece of a lane pair with its owner and ``net`` called by the carried lane
     nets (``back``), so the carried router reads it as the pair's own."""
     def fix(v):
@@ -330,7 +331,7 @@ def _pair_entity(fkp, e, back):
     attrs = dict(e.attrs)
     if isinstance(attrs.get("net"), str):
         attrs["net"] = fix(attrs["net"])
-    return fkp.Entity(key, e.name, e.piece, attrs)
+    return dataclasses.replace(e, key=key, attrs=attrs)
 
 
 def _patched(car, net):

@@ -5,7 +5,8 @@ side's ``Piece`` gives in the layout's node (G11). A box the router holds (a cla
 a layout's extent, a :class:`Frame`'s boxes) leaves its last column and row out (half-open, the
 kernel's form too); :func:`box_in` and :func:`box_out` convert one, :func:`frame_in` and
 :func:`frame_out` a frame. :func:`enter` turns a cell layout (``fkp.Layout``) into the router's
-on the way in and :func:`leave` turns it back: a copy of the rows and the claims' boxes.
+on the way in and :func:`leave` turns it back: a copy of the rows and the claims' boxes. A layout
+posed in rows already (``fk.router.problem.pose``) goes in as :func:`copied`.
 
 A router-side module imports this in place of ``fkp`` (``from . import rows as fkpmod``): the
 names are ``fkp``'s, with ``Entity``, ``Layout``, ``tiles_of`` and ``extent`` the router's forms.
@@ -178,6 +179,24 @@ def enter(lay, cat, flat=None) -> Layout:
                   for k, c in lay.claims.items()}
     out.entities = {k: entity_in(cat, e, lay.node) for k, e in lay.entities.items()}
     return out
+
+
+def copied(lay: Layout) -> Layout:
+    """A copy of a router layout for one search: rows of its own (each with its own attrs) and
+    every record, so what the search changes stays in the copy (as a layout entered was)."""
+    if not isinstance(lay, Layout):
+        raise _fkp.Mismatch(f"{getattr(lay, 'name', lay)!r}: not a router layout")
+    out = Layout(lay.level, lay.name, node=lay.node)
+    _carry(lay, out)
+    out.claims = {k: Claim(c.name, c.x0, c.y0, c.x1, c.y1, c.until, c.reason)
+                  for k, c in lay.claims.items()}
+    out.entities = {k: row_copy(e) for k, e in lay.entities.items()}
+    return out
+
+
+def row_copy(e: Entity) -> Entity:
+    """A row with attrs of its own."""
+    return Entity(e.key, e.name, e.cell, e.dir, dict(e.attrs))
 
 
 def leave(lay: Layout, cat, node=None):

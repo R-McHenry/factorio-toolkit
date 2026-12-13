@@ -45,8 +45,8 @@ def _rows_out(cat, rows, node):
 
 
 def _nets_in(cat, table):
-    """{net: entities} -> {net: the router's rows}."""
-    return {net: _rows_in(cat, ents) for net, ents in (table or {}).items()}
+    """{net: the router's rows} -> {net: copies of them}."""
+    return {net: [rowsmod.row_copy(e) for e in ents] for net, ents in (table or {}).items()}
 
 
 def _box_in(box):
@@ -69,9 +69,9 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
     **The router's door.** The router holds its own rows; this call is where a build's layout
     goes in and comes out:
 
-    - in: ``layout`` (``rows.enter``); ``patch``, ``seeds`` and ``kept_seeds`` ({net:
-      entities}, each entity read in its own node); ``bounds`` (a box, its first and last
-      cells); what ``on_reach`` answers (entities).
+    - in: ``layout``, a router layout (``rows.Layout``, posed by ``fk.router.problem.pose``),
+      and ``patch``, ``seeds`` and ``kept_seeds`` ({net: rows}), each copied for the search;
+      ``bounds`` (a box, its first and last cells); what ``on_reach`` answers (entities).
     - out: ``Routed.layout``, a layout in ``layout``'s node (``rows.leave``); the carriers
       ``on_net`` is told, entities in that node.
       ``regions`` ([(mode, Frame, label, patterns)], each frame the cell side's;
@@ -143,7 +143,7 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
     try:
         with availmod.using(buildable):
             res = routemod.route_layout(
-                flat, _in(layout, cat, flat), cat, bounds=_box_in(bounds), margin=margin,
+                flat, rowsmod.copied(layout), cat, bounds=_box_in(bounds), margin=margin,
                 retries=retries, limit=limit, blocked=blocked, hand=hand,
                 patch=None if patch is None else _nets_in(cat, patch), ug=ug,
                 group_budget=group_budget, first=first, skip=skip, memo=memo, again=again,

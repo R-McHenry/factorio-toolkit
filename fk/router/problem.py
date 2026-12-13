@@ -86,7 +86,7 @@ class Problem:
 class Call:
     """One call's inputs to the search, with what is needed to read its answer."""
     flat: object
-    layout: object                      # carried fkp.Layout
+    layout: object                      # the search's rows.Layout: rows by origin cell
     cat: object
     asks: object
     bounds: tuple
@@ -96,7 +96,7 @@ class Call:
     ug: str
     costs: dict
     hands_allow: list | None
-    seeds: dict                         # {net: [fkp.Entity]}
+    seeds: dict                         # {net: [rows.Entity]}
     patch: dict
     keep: tuple
     node: object                        # the project layout's node
@@ -119,9 +119,11 @@ class Call:
 
 # -- posing a call ---------------------------------------------------------------------------------
 
-def _fkp_entity(fkp, e, node):
+def _row(rows, e, node):
+    """A layout's entity as the search's row: its origin cell and direction read in ``node``
+    (G22), its attributes the layout's values in a dict of their own."""
     piece = e.piece if e.piece.node is node else e.piece.in_(node)
-    return fkp.Entity(e.key, e.name, piece, dict(e.attrs))
+    return rows.Entity(e.key, e.name, piece.xy(node), piece.dir(node), dict(e.attrs))
 
 
 def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
@@ -131,7 +133,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
     the layout to the router's ``patch`` and ``seeds`` (S2, S4). ``boost``: {driver port: factor}
     the router sizes that driver end's hands for its figure times the factor (``_busy_again``:
     a drop onto a busy lane delivers less than the hand's rate, F1)."""
-    from .carried import fkp
+    from .carried import fkp, rows as rowsmod
     from .ends import _own_seed, _split
     from .ends import pose as _pose_ends
     from .ground import pose as _pose_ground
@@ -144,7 +146,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
     flat = Problem(layout.name or design.name or "fk")
     ents = {}
     for k, e in layout.entities.items():
-        ents[k] = _fkp_entity(fkp, e, node)
+        ents[k] = _row(rowsmod, e, node)
 
     # the standing pieces of nets that are searched again leave the layout and go as patch/seeds
     patch, seeds, originals, out_stale, kept = {}, {}, {}, {}, {}
@@ -160,7 +162,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
             # carried names; a fresh one is laid whole. A piece of the player's stays as ground
             if word == st.GROW and mine:
                 pair, back = _pair_names(design, g, lanes0)
-                patch[pair] = [_pair_entity(fkp, ents[e.key], back) for e in mine
+                patch[pair] = [_pair_entity(ents[e.key], back) for e in mine
                                if e.key in ents]
                 out_stale[pair] = ("the judge says the standing route falls short of what the "
                                    "net asks now (S2)")
@@ -187,12 +189,12 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
             # patch, the patch grew from the toolkit's pieces alone and laid the host again one
             # row over, the seeds left idle. (Plain seeds keep the seeded search: S7's gap
             # upstream of a patched belt is filled there, and the patch's growth detoured.)
-            own = [_own_seed(fkp, ents[e.key], g.name) for e in player]
+            own = [_own_seed(ents[e.key], g.name) for e in player]
             patch[g.name] = patch[g.name] + own
             kept[g.name] = own
             originals[g.name] = list(player)
         elif word in (st.SEEDED, st.GROW, st.HELD) and player:
-            seeds[g.name] = [_own_seed(fkp, ents[e.key], g.name) for e in player]
+            seeds[g.name] = [_own_seed(ents[e.key], g.name) for e in player]
             originals[g.name] = list(player)
         for e in route:
             ents.pop(e.key, None)
@@ -200,7 +202,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
             for e in mine:
                 ents.pop(e.key, None)
 
-    lay = fkp.Layout("factory", layout.name or "fk", node=node)
+    lay = rowsmod.Layout("factory", layout.name or "fk", node=node)
     insts = {}
     for path, rec in layout.insts.items():
         insts[path] = fkp.Inst(path, "Literal", {}, rec.x, rec.y, int(rec.rot) % 4, "")

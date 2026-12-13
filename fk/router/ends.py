@@ -456,7 +456,7 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
          chosen):
     """One connection as an end of the carried net: (machine key, items), or None with a
     problem named."""
-    from .carried import fkp
+    from .carried import rows as rowsmod
     port = design.ports.get(c.port)
     if port is None:
         problems.append(f"{c.port}: no such port")
@@ -540,7 +540,7 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
             flow = e_head if c.role == DRIVER else (e_head + 2) % 4
             # a stand-in pipe names the net, so the router reads the pipe that joins it as the net's
             # own and not as another net's
-            lay.entities[key] = lay.entity(key, name, px, py, None if fluid else flow * 4,
+            lay.entities[key] = rowsmod.at(cat, key, name, (px, py), None if fluid else flow * 4,
                                            {"net": g.name} if fluid else {})
             stand[key] = True
     rot = _owner_rot(layout, owner) if owner in layout.insts else 0
@@ -648,7 +648,7 @@ def _pipe_end(flat, lay, layout, pipe, h, g):
     return key
 
 
-def _own_seed(fkp, e, net):
+def _own_seed(e, net):
     """A seed of net ``net`` as the carried router reads it (S3, S4, H4): a shared belt names its
     lanes ``rider|host``, which the carried router takes for a lane pair's own belt, not the
     net's, and lays the net again beside its seeds. Handed over named by the net alone, the
@@ -666,7 +666,7 @@ def _own_seed(fkp, e, net):
         attrs["net"] = "|".join(net if x == net else "" for x in v.split("|"))
     else:
         attrs["net"] = net
-    return fkp.Entity(e.key, e.name, e.piece, attrs)
+    return dataclasses.replace(e, attrs=attrs)
 
 
 def _machine_end(flat, lay, layout, ent):

@@ -100,8 +100,8 @@ def _carried_key(car, plan, unit, nets, records):
 
     def pieces(rows):
         out = []
-        for e in rows:
-            k, name, x, y, d, attrs = e.row(car.node)
+        for e in rows:                  # the search's rows (``rows.Entity``)
+            k, name, (x, y), d, attrs = e.key, e.name, e.cell, e.dir, e.attrs
             out.append((k, name, x, y, d, tuple(sorted((str(a), str(b)) for a, b in attrs.items()))))
         return tuple(sorted(out))
     return content.key(
