@@ -1,0 +1,732 @@
+{
+ "version": "2.1.27",
+ "windows": [
+  {
+   ".o0.iron-plate": 0.0,
+   ".o0.copper-plate": 7.5,
+   ".o1.iron-plate": 7.5,
+   ".o1.copper-plate": 0.0,
+   ".o2.iron-plate": 0.0,
+   ".o2.copper-plate": 7.5,
+   ".o3.iron-plate": 7.5,
+   ".o3.copper-plate": 0.0,
+   ".o4.iron-plate": 0.0,
+   ".o4.copper-plate": 7.5
+  },
+  {
+   ".o0.iron-plate": 0.0,
+   ".o0.copper-plate": 7.5,
+   ".o1.iron-plate": 7.5,
+   ".o1.copper-plate": 0.0,
+   ".o2.iron-plate": 0.0,
+   ".o2.copper-plate": 7.5,
+   ".o3.iron-plate": 7.5,
+   ".o3.copper-plate": 0.0,
+   ".o4.iron-plate": 0.0,
+   ".o4.copper-plate": 7.5
+  },
+  {
+   ".o0.iron-plate": 0.0,
+   ".o0.copper-plate": 7.5,
+   ".o1.iron-plate": 7.5,
+   ".o1.copper-plate": 0.0,
+   ".o2.iron-plate": 0.0,
+   ".o2.copper-plate": 7.5,
+   ".o3.iron-plate": 7.5,
+   ".o3.copper-plate": 0.0,
+   ".o4.iron-plate": 0.0,
+   ".o4.copper-plate": 7.5
+  },
+  {
+   ".o0.iron-plate": 0.0,
+   ".o0.copper-plate": 7.5,
+   ".o1.iron-plate": 7.5,
+   ".o1.copper-plate": 0.0,
+   ".o2.iron-plate": 0.0,
+   ".o2.copper-plate": 7.5,
+   ".o3.iron-plate": 7.5,
+   ".o3.copper-plate": 0.0,
+   ".o4.iron-plate": 0.0,
+   ".o4.copper-plate": 7.5
+  }
+ ],
+ "cases": [
+  {
+   "k": 0,
+   "name": "1_lone_exit_E",
+   "fx": 8,
+   "fy": 8,
+   "feed": [
+    8,
+    9
+   ],
+   "watch": [
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     12,
+     8
+    ]
+   ],
+   "sink": [
+    12,
+    8,
+    "e"
+   ],
+   "rate": {
+    "iron-plate": 0.0,
+    "copper-plate": 7.5
+   },
+   "feed_lanes": [
+    [
+     [
+      8,
+      9
+     ],
+     [
+      0,
+      "",
+      "iron-plate:4",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      8,
+      10
+     ],
+     [
+      0,
+      "",
+      "iron-plate:4",
+      "copper-plate:4"
+     ]
+    ]
+   ],
+   "downstream": [
+    [
+     [
+      8,
+      8
+     ],
+     [
+      4,
+      "output",
+      "-",
+      "copper-plate:1"
+     ]
+    ],
+    [
+     [
+      9,
+      8
+     ],
+     [
+      4,
+      "",
+      "-",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      10,
+      8
+     ],
+     [
+      4,
+      "",
+      "-",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      11,
+      8
+     ],
+     [
+      4,
+      "",
+      "-",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      12,
+      8
+     ],
+     [
+      4,
+      "",
+      "-",
+      "copper-plate:4"
+     ]
+    ]
+   ]
+  },
+  {
+   "k": 1,
+   "name": "2_lone_exit_W",
+   "fx": 30,
+   "fy": 30,
+   "feed": [
+    30,
+    31
+   ],
+   "watch": [
+    [
+     30,
+     30
+    ],
+    [
+     29,
+     30
+    ],
+    [
+     28,
+     30
+    ],
+    [
+     27,
+     30
+    ],
+    [
+     26,
+     30
+    ]
+   ],
+   "sink": [
+    26,
+    30,
+    "w"
+   ],
+   "rate": {
+    "iron-plate": 7.5,
+    "copper-plate": 0.0
+   },
+   "feed_lanes": [
+    [
+     [
+      30,
+      31
+     ],
+     [
+      0,
+      "",
+      "iron-plate:4",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      30,
+      32
+     ],
+     [
+      0,
+      "",
+      "iron-plate:4",
+      "copper-plate:4"
+     ]
+    ]
+   ],
+   "downstream": [
+    [
+     [
+      30,
+      30
+     ],
+     [
+      12,
+      "output",
+      "iron-plate:1",
+      "-"
+     ]
+    ],
+    [
+     [
+      29,
+      30
+     ],
+     [
+      12,
+      "",
+      "iron-plate:4",
+      "-"
+     ]
+    ],
+    [
+     [
+      28,
+      30
+     ],
+     [
+      12,
+      "",
+      "iron-plate:4",
+      "-"
+     ]
+    ],
+    [
+     [
+      27,
+      30
+     ],
+     [
+      12,
+      "",
+      "iron-plate:4",
+      "-"
+     ]
+    ],
+    [
+     [
+      26,
+      30
+     ],
+     [
+      12,
+      "",
+      "iron-plate:4",
+      "-"
+     ]
+    ]
+   ]
+  },
+  {
+   "k": 2,
+   "name": "3_paired_exit_E",
+   "fx": 52,
+   "fy": 52,
+   "feed": [
+    52,
+    53
+   ],
+   "watch": [
+    [
+     49,
+     52
+    ],
+    [
+     52,
+     52
+    ],
+    [
+     53,
+     52
+    ],
+    [
+     54,
+     52
+    ],
+    [
+     55,
+     52
+    ],
+    [
+     56,
+     52
+    ]
+   ],
+   "sink": [
+    56,
+    52,
+    "e"
+   ],
+   "rate": {
+    "iron-plate": 0.0,
+    "copper-plate": 7.5
+   },
+   "feed_lanes": [
+    [
+     [
+      52,
+      53
+     ],
+     [
+      0,
+      "",
+      "iron-plate:4",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      52,
+      54
+     ],
+     [
+      0,
+      "",
+      "iron-plate:4",
+      "copper-plate:4"
+     ]
+    ]
+   ],
+   "downstream": [
+    [
+     [
+      49,
+      52
+     ],
+     [
+      4,
+      "input",
+      "-",
+      "-"
+     ]
+    ],
+    [
+     [
+      52,
+      52
+     ],
+     [
+      4,
+      "output",
+      "-",
+      "copper-plate:1"
+     ]
+    ],
+    [
+     [
+      53,
+      52
+     ],
+     [
+      4,
+      "",
+      "-",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      54,
+      52
+     ],
+     [
+      4,
+      "",
+      "-",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      55,
+      52
+     ],
+     [
+      4,
+      "",
+      "-",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      56,
+      52
+     ],
+     [
+      4,
+      "",
+      "-",
+      "copper-plate:4"
+     ]
+    ]
+   ]
+  },
+  {
+   "k": 3,
+   "name": "4_entrance_E",
+   "fx": 74,
+   "fy": 74,
+   "feed": [
+    74,
+    75
+   ],
+   "watch": [
+    [
+     74,
+     74
+    ],
+    [
+     77,
+     74
+    ],
+    [
+     78,
+     74
+    ],
+    [
+     79,
+     74
+    ],
+    [
+     80,
+     74
+    ],
+    [
+     81,
+     74
+    ]
+   ],
+   "sink": [
+    81,
+    74,
+    "e"
+   ],
+   "rate": {
+    "iron-plate": 7.5,
+    "copper-plate": 0.0
+   },
+   "feed_lanes": [
+    [
+     [
+      74,
+      75
+     ],
+     [
+      0,
+      "",
+      "iron-plate:4",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      74,
+      76
+     ],
+     [
+      0,
+      "",
+      "iron-plate:4",
+      "copper-plate:4"
+     ]
+    ]
+   ],
+   "downstream": [
+    [
+     [
+      74,
+      74
+     ],
+     [
+      4,
+      "input",
+      "-",
+      "iron-plate:1"
+     ]
+    ],
+    [
+     [
+      77,
+      74
+     ],
+     [
+      4,
+      "output",
+      "-",
+      "iron-plate:2"
+     ]
+    ],
+    [
+     [
+      78,
+      74
+     ],
+     [
+      4,
+      "",
+      "-",
+      "iron-plate:4"
+     ]
+    ],
+    [
+     [
+      79,
+      74
+     ],
+     [
+      4,
+      "",
+      "-",
+      "iron-plate:4"
+     ]
+    ],
+    [
+     [
+      80,
+      74
+     ],
+     [
+      4,
+      "",
+      "-",
+      "iron-plate:4"
+     ]
+    ],
+    [
+     [
+      81,
+      74
+     ],
+     [
+      4,
+      "",
+      "-",
+      "iron-plate:4"
+     ]
+    ]
+   ]
+  },
+  {
+   "k": 4,
+   "name": "5_corpus_turn_N",
+   "fx": 96,
+   "fy": 96,
+   "feed": [
+    96,
+    97
+   ],
+   "watch": [
+    [
+     96,
+     96
+    ],
+    [
+     97,
+     96
+    ],
+    [
+     98,
+     96
+    ],
+    [
+     99,
+     96
+    ],
+    [
+     100,
+     96
+    ]
+   ],
+   "sink": [
+    100,
+    96,
+    "n"
+   ],
+   "rate": {
+    "iron-plate": 0.0,
+    "copper-plate": 7.5
+   },
+   "feed_lanes": [
+    [
+     [
+      96,
+      97
+     ],
+     [
+      0,
+      "",
+      "iron-plate:4",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      96,
+      98
+     ],
+     [
+      0,
+      "",
+      "iron-plate:4",
+      "copper-plate:4"
+     ]
+    ]
+   ],
+   "downstream": [
+    [
+     [
+      96,
+      96
+     ],
+     [
+      4,
+      "output",
+      "-",
+      "copper-plate:1"
+     ]
+    ],
+    [
+     [
+      97,
+      96
+     ],
+     [
+      4,
+      "",
+      "-",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      98,
+      96
+     ],
+     [
+      4,
+      "",
+      "-",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      99,
+      96
+     ],
+     [
+      4,
+      "",
+      "-",
+      "copper-plate:4"
+     ]
+    ],
+    [
+     [
+      100,
+      96
+     ],
+     [
+      0,
+      "",
+      "-",
+      "copper-plate:5"
+     ]
+    ]
+   ]
+  }
+ ]
+}

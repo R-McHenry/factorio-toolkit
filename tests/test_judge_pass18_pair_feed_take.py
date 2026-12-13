@@ -51,7 +51,7 @@ class OnTheRoute(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.d, cls.t = K.made(K.PU)
-        cls.r, cls.j = K.at_round(cls.d, cls.t, 1)
+        cls.r, cls.j = K.at_round(cls.d, cls.t, 2)  # pass 38: the lane stop is underground (effort.ground)
 
     def test_J1_N3_every_driver_reaches_every_consumer_of_its_own_net(self):
         """N3: no "not connected": the unit makers owe nothing to the red circuit feeds upstream
@@ -61,13 +61,11 @@ class OnTheRoute(unittest.TestCase):
 
     def test_F1_J1_the_heads_empty_right_lane_is_no_leak(self):
         """F1, J1: at the first cell's pair port the right lane is the units net's open head: the
-        red circuits on the left lane are no leak into it, and the units net is met. The one
-        leak is at the tail (pass 37): the red circuits left over ride the units' belt to
-        ``chips``, rc's leak by net, until the router lays a lane stop there."""
+        red circuits on the left lane are no leak into it, and the units net is met. At the tail
+        the router lays a lane stop (pass 38): the red circuits left over stop there, and
+        nothing leaks."""
         leaks = [f for f in self.j.findings if f.code == "leak"]
-        self.assertTrue(all(f.where == "rc" and "~out/" in f.msg for f in leaks),
-                        [f.text() for f in leaks])
-        self.assertFalse([f for f in leaks if "pu/0/" in f.msg])
+        self.assertEqual([f.text() for f in leaks], [])
         net = self.j.of("out")
         self.assertTrue(net.met, self.j.lines)
 

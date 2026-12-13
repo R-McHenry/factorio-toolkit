@@ -700,8 +700,13 @@ def _build(cat, job, ctx, standing, delta, straight, grid, relax, member):
             # (a stub, the search's side-load onto a belt nothing feeds from behind, squeezes a
             # belt that holds the net on both lanes onto the near one)
             asks = {"L": (1, ls.EMPTY), "R": (ls.EMPTY, 1)}
+            # pass 38 (F1, H1): an end whose belt another net's lane shares: the other lane
+            # is that net's or empty, never this net's
+            shared = {"L": (1, ls.FOREIGN), "R": (ls.FOREIGN, 1)}
+            sg = getattr(job, "shared_goals", None) or set()
             out += _plain(cat, job, ctx, standing, delta, straight,
-                          needs=lambda t, h: asks[gl[(tuple(t), h)]]
+                          needs=lambda t, h: (shared if (tuple(t), h) in sg else asks)[
+                              gl[(tuple(t), h)]]
                           if (tuple(t), h) in gl else (ls.ANY, ls.ANY), stubs=True)
             if out and all((tuple(t), h) in soft for (t, h) in gl):
                 # an in-port of one item into a lane pair's net only (``route.

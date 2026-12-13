@@ -7,7 +7,9 @@ could not join one sealed line's steel to the other's maker; ``lanes._lane_apart
 Now the two lanes of the edge are two ports (G14): the stone is one net over both lines, each
 line's steel a net of its own with its own maker, and nothing joins them because they share a
 belt. The router lays each alone, held to its lane (``lanes.belt_pairs``: the stone shares belts
-with two nets, so no pair job).
+with two nets, so no pair job). Since pass 38 each end two held nets share is a shared end
+(``lanes.shared_ends``): the steel nets are laid first, and the stone side-loads onto the left
+lane of each steel belt at its rail maker's edge, so all three route and the line is complete.
 """
 import os
 import unittest
@@ -42,6 +44,35 @@ class StoneAndSteel(unittest.TestCase):
     def test_F1_H1_no_pair_job_where_the_stone_shares_belts_with_two_nets(self):
         pairs = lanes.belt_pairs(self.d, list(self.gs.values()), self.d.layout.node)
         self.assertFalse({"stone", "r1/steel", "r2/steel"} & set(pairs))
+
+
+class StoneLaid(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        from fk.corpus import entry as E
+        from fk.corpus.rounds import ROUNDS
+        root = os.path.dirname(os.path.dirname(SRC))
+        e = next(x for x in E.entries(root) if x.name == "chain-purchain")
+        api.force(research=e.research)
+        d = api.elaborate(e.source)
+        t = api.asks(d)
+        cls.r = api.route(d, api.standing_layout(d, None), t, options=ROUNDS[3])
+        cls.j = api.judge(d, cls.r.layout, t, routed=cls.r, options=ROUNDS[3])
+
+    @classmethod
+    def tearDownClass(cls):
+        from fk import force
+        force.clear()
+
+    def test_F1_H1_the_stone_meets_both_steel_belts_and_the_line_is_complete(self):
+        """F1, H1 (pass 38): stone and both steel nets route; the judge finds the line complete
+        at round 4, nothing leaking."""
+        self.assertTrue(self.j.verdict.complete, self.j.lines)
+        lay = self.r.layout
+        nets = {str(e.attr("net") or "") for e in lay.entities.values()
+                if lay.xy(e) in ((23, 35), (55, 35))}
+        self.assertEqual(nets, {"stone|r1/steel", "stone|r2/steel"}, nets)
 
 
 if __name__ == "__main__":

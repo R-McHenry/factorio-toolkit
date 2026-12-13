@@ -72,6 +72,8 @@ class Problem:
         self.pairs, self.lane_of, self._in_hold, self._out_hold = {}, {}, {}, {}
         self.each, self.bundles, self.chain, self.stacks, self.dnp = {}, {}, set(), {}, set()
         self.buffers, self.literal_names, self.asserts = {}, {}, []
+        self.start_lane = {}            # {(net, belt end key): lane}: a lane stop at its start (F1)
+        self.shared_ends = set()        # {(net, end key)}: a held net's end another net shares (F1)
         self.circuit, self.ladders, self.net_ladders = None, {}, {}
 
     def is_dnp(self, key):
@@ -126,18 +128,20 @@ def _row(rows, e, node):
     return rows.Entity(e.key, e.name, piece.xy(node), piece.dir(node), dict(e.attrs))
 
 
-def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
+def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=()) -> Call:
     """The search's inputs for the groups ``gs`` (``standing.Group``): their flat netlist,
     the layout, the sizing table and the settings. ``plan`` is the ``standing.Plan`` the groups
     were sorted by; the nets it sends to be grown or seeded have their standing pieces moved from
     the layout to the router's ``patch`` and ``seeds`` (S2, S4). ``boost``: {driver port: factor}
     the router sizes that driver end's hands for its figure times the factor (``_busy_again``:
-    a drop onto a busy lane delivers less than the hand's rate, F1)."""
+    a drop onto a busy lane delivers less than the hand's rate, F1). ``shared``: {(net, end
+    key)} ends known shared from a call over more nets (``lanes.shared_ends``; a net laid again
+    alone beside partners that stand)."""
     from .search import fkp, rows as rowsmod
     from .ends import _own_seed, _split
     from .ends import pose as _pose_ends
     from .ground import pose as _pose_ground
-    from .lanes import belt_pairs
+    from .lanes import belt_pairs, lane_stops, shared_ends
     from .lanes import pose as _pose_lanes
     from .settings import pose as _pose_settings
     from .ends import _ask_table
@@ -258,6 +262,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
             out_stale.pop(g0.name, None)
         for base, g in parts:
             work.append((base, g0, g))
+    posed = []
     for base, g0, g in work:
         if base != g0.name:
             out.parts[base] = g0.name
@@ -267,6 +272,15 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None) -> Call:
         _pose_lanes(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends,
                     carrier_ends, problems, chosen, is_joined, seeds, patch, out_stale, base_graph,
                     rows, boost, pairs)
+        posed.append((base, g, ends))
+    # F1, J1: a net that starts on a belt whose other lane carries what goes no further holds
+    # its own lane there, and its route stops the other (``lanes.lane_stops``)
+    flat.start_lane = {nk: ln for nk, ln in lane_stops(design, posed, base_graph, cat).items()
+                       if nk[0] in flat.nets and nk[0] not in flat.lane_of}
+    # F1, H1: a net held to one lane that ends at a belt another net brings on the other lane
+    flat.shared_ends = shared_ends(posed, flat) | {(n, k) for n, k in shared
+                                                   if n in flat.nets and n not in flat.lane_of
+                                                   and flat.nets[n].lane in ("L", "R")}
     # a lane pair one of whose nets could not be posed is no pair: its other net fails with it
     # (the pair job lays the two lanes together, F1)
     for pair, (a, b) in list(out.pair_groups.items()):

@@ -19,9 +19,10 @@ green-circuit lines its other belt. Three faults kept it at 0 in the game:
 Since pass 37 the belt's two lanes are two ports and two nets, ``redc`` (left) and ``out``
 (right), laid alone each (they meet at no end); the head part is ``redc``'s own. The leftover
 red circuits riding the tail's left lane to ``chips`` were passed by a router exemption
-(``flat.leftovers``); leaks are now judged by net (the owner), so they are ``redc``'s leak until
-the router lays a lane stop where ``out`` leaves the tail (not laid today). bay-pubay is the
-same, twice, in the corpus run.
+(``flat.leftovers``) until pass 37; leaks are judged by net (the owner). Since pass 38 the router
+lays a lane stop where ``out`` leaves the tail (``lanes.lane_stops``: the tail's first piece an
+underground exit fed from its side, whose closed side blocks the red circuits' lane), and the
+line is complete. bay-pubay is the same, twice, in the corpus run.
 """
 import os
 import unittest
@@ -51,15 +52,22 @@ class ChainPU(unittest.TestCase):
         from fk import force
         force.clear()
 
-    def test_F1_H1_the_line_routes_at_round_four_and_only_the_leftover_lane_leaks(self):
-        """J1 by net: every net is laid, connected and met; the one leak is redc's red circuits
-        riding the units' belt past the last cell (no lane stop laid)."""
+    def test_F1_H1_the_line_routes_complete_at_round_four(self):
+        """J1 by net (pass 38): every net is laid, connected and met, and nothing leaks: the red
+        circuits left past the last cell stop at the tail's lane stop."""
         v = self.j.verdict
-        self.assertEqual((v.unrouted, v.leaking), (0, 1),
-                         self.j.lines)
-        leaks = [f for f in self.j.findings if f.code == "leak"]
-        self.assertTrue(leaks and all(f.where == "redc" and "~out/" in f.msg for f in leaks))
-        self.assertTrue(all(n.met for n in self.j.nets if n.net != "redc"), self.j.lines)
+        self.assertTrue(v.complete, self.j.lines)
+        self.assertFalse([f for f in self.j.findings if f.code == "leak"])
+
+    def test_F1_J1_the_tail_starts_with_an_underground_exit_fed_from_its_side(self):
+        """F1 (pass 38): ``out``'s first piece at the cells' tail (132, 0) is an underground exit
+        heading east, the cells' belt feeding its side: the units' lane goes on, the red
+        circuits' lane is blocked."""
+        lay = self.r.layout
+        at = {lay.xy(e): e for e in lay.entities.values() if e.owner == "~out"}
+        e = at.get((132, 0))
+        self.assertIsNotNone(e)
+        self.assertEqual((e.name, e.attr("ug"), lay.dir(e)), ("underground-belt", "out", 4))
 
     def test_F1_the_head_reaches_the_pair_belt(self):
         """F1: the head part's belts stand up to the PU belt's first tile, side-loaded onto its

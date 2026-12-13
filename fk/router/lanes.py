@@ -93,6 +93,103 @@ def belt_pairs(design, gs, node) -> dict:
     return out
 
 
+def _lane_sources(lg, start, entries):
+    """Who can put items onto lane node ``start`` of the judge's lane graph ``lg``: the machine
+    keys and the nets of ``entries`` {lane node: {net}} (the belts of the player's a net's route
+    will feed) met walking back along every edge, through carriers and inserters, never through
+    a machine (what goes into a machine is not what comes out of it)."""
+    seen, todo, machines, nets = {start}, [start], set(), set()
+    while todo:
+        v = todo.pop()
+        nets |= entries.get(v, set())
+        for e in lg.inn.get(v, ()):
+            src = e.src
+            if src in seen:
+                continue
+            seen.add(src)
+            if lg.nodes[src].kind == "machine":
+                machines.add(src[0])
+                continue
+            todo.append(src)
+    return machines, nets
+
+
+def lane_stops(design, posed, base_graph, cat) -> dict:
+    """{(net, belt end key): lane}: the nets that start on a belt of the player's whose other
+    lane carries another net's items that go no further (F1, J1, H1; pass 38). ``posed``
+    [(net name, group, ends)] for every net of the call (``ends.pose``'s ends).
+
+    A cell line's belt can carry, on its other lane, what the line's own consumers did not take
+    (a processing unit line's red circuits past its last assembler): that net's contract ends at
+    the line's edge, and the net that starts there takes the belt on (the units). Read on the
+    standing layout by the judge's lane graph: the net's own drivers reach one lane of its start
+    belt only; machines of other nets reach the other lane; and no other net is laid from that
+    belt. A net's route that will feed a belt of the player's (its consumer end there, on its
+    lane where it is held to one) counts as putting its items on there. Such a start holds the net on its own lane alone, and its route stops the other lane
+    (the search's lane stop: a side-load into an underground end, whose closed side blocks it)."""
+    # TEST: F1 J1 tests/test_router_p38_lane_stop.py (a two-cell line's leftover lane stops at
+    #       the side of an underground exit where the product's belt leaves the line)
+    from ..judge import lanes as lanesmod
+    starts, keys_of, entries = {}, {}, {}
+    for name, g, ends in posed:
+        mine = {c.machine for c in g.conns if c.role == DRIVER and c.machine}
+        held = group_lane(design, g)
+        for c, key, _items in ends:
+            keys_of.setdefault(key, set()).add(name)
+            if c.role == DRIVER and mine:
+                starts.setdefault((name, key), mine)
+            elif c.role != DRIVER:
+                for ln in ((held,) if held else ("L", "R")):
+                    entries.setdefault((key, ln), set()).add(name)
+    cand = {nk: mine for nk, mine in starts.items()
+            if nk[1] in base_graph.nodes and base_graph.nodes[nk[1]].kind == "transport-belt"
+            and keys_of.get(nk[1], set()) == {nk[0]}}
+    if not cand:
+        return {}
+    try:
+        lg = lanesmod.build(base_graph, cat)
+    except Exception:                           # noqa: BLE001 - no force stated: no lane reading
+        return {}
+    out = {}
+    for (name, key), mine in sorted(cand.items()):
+        if not all((key, ln) in lg.nodes for ln in ("L", "R")):
+            continue
+        src = {ln: _lane_sources(lg, (key, ln), entries) for ln in ("L", "R")}
+        own = [ln for ln in ("L", "R") if src[ln][0] & mine or name in src[ln][1]]
+        if len(own) != 1:
+            continue
+        other = "R" if own[0] == "L" else "L"
+        machines, nets = src[other]
+        if (machines - mine or nets - {name}) and not machines & mine and name not in nets:
+            out[(name, key)] = own[0]
+    return out
+
+
+def shared_ends(posed, flat) -> set:
+    """{(net, end key)}: the consumer ends of nets held to one lane (``NetSpec.lane``) where
+    another net ends too (F1, H1; pass 38): the belt end both meet, each on its own lane. Each is
+    laid alone (it shares belts with more than one net, so it is no pair job, ``belt_pairs``),
+    and its end there asks its own lane and leaves the other to the other net: empty or that
+    net's, never its own (the search's ``NetJob.shared_goals``). A net that is the lane of two
+    belts, each shared with a different net (two rail cells' stone, each beside its own steel),
+    reaches each by its own route, whichever is laid first."""
+    # TEST: F1 H1 tests/test_router_p38_two_partners.py (one lane net across two belts with two
+    #       different partners, routed and judged complete)
+    by_key = {}
+    for name, _g, ends in posed:
+        for c, key, _items in ends:
+            by_key.setdefault(key, set()).add(name)
+    out = set()
+    for name, _g, ends in posed:
+        fn = flat.nets.get(name)
+        if fn is None or fn.lane not in ("L", "R") or name in flat.lane_of:
+            continue
+        for c, key, _items in ends:
+            if c.role != DRIVER and by_key.get(key, set()) - {name}:
+                out.add((name, key))
+    return out
+
+
 def _lane_targets(items, c, split):
     """[(item, lane, share of the connection's figure)]: where each item of end ``c`` goes in the
     carried netlist. A net laid as one has one net (lane None); a net joined lane by lane

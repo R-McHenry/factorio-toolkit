@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 121 |
-| Tests | 1742 |
+| Test files | 123 |
+| Tests | 1750 |
 | Of them xfail | 0 |
 | Tests naming no id | 5 |
 | Promises in SPEC.md | 257 |
@@ -25,14 +25,14 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 3. Who decides what | 7 | 6 | 1 | 24 |
 | 4. Nets | 14 | 14 | 0 | 99 |
 | 5. Asks | 9 | 9 | 0 | 68 |
-| 6. Judging and the verdict | 8 | 8 | 0 | 80 |
+| 6. Judging and the verdict | 8 | 8 | 0 | 83 |
 | 7. What stands | 7 | 7 | 0 | 44 |
-| 8. Sharing a belt | 4 | 4 | 0 | 44 |
+| 8. Sharing a belt | 4 | 4 | 0 | 47 |
 | 9. Reuse | 6 | 6 | 0 | 41 |
 | 10. The build script | 29 | 27 | 2 | 202 |
 | 11. Default policies | 2 | 2 | 0 | 40 |
 | 12. The corpus | 7 | 7 | 0 | 104 |
-| 13. The layout and the game | 8 | 8 | 0 | 168 |
+| 13. The layout and the game | 8 | 8 | 0 | 175 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
 | 15. The planner and its plans | 24 | 24 | 0 | 229 |
 | 16. Covers | 12 | 12 | 0 | 99 |
@@ -133,13 +133,13 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 
 | Promise | Tests | Files |
 |---|---|---|
-| J1 | 27 | test_build_p26_promises.py (1), test_filtered_pick.py (1), test_judge_core.py (7), test_judge_lanes.py (6), test_judge_pair_capacity.py (3), test_judge_pair_seed.py (2), test_judge_pass18_pair_feed_take.py (2), test_router_calls.py (1), test_router_fluid_merged.py (2), test_router_pass18_pair_feed_take.py (1), test_router_pass25_pair_two_feeds.py (1) |
+| J1 | 29 | test_build_p26_promises.py (1), test_filtered_pick.py (1), test_judge_core.py (7), test_judge_lanes.py (6), test_judge_pair_capacity.py (3), test_judge_pair_seed.py (2), test_judge_pass18_pair_feed_take.py (2), test_router_calls.py (1), test_router_fluid_merged.py (2), test_router_p38_lane_stop.py (1), test_router_pass18_pair_feed_take.py (1), test_router_pass25_pair_two_feeds.py (2) |
 | J2 | 6 | test_judge_core.py (1), test_judge_pass18_together_names.py (3), test_judge_pass24_driver_waits.py (1), test_router_calls.py (1) |
 | J3 | 12 | test_design_p29_seeds_add_net.py (1), test_judge_core.py (10), test_router_calls.py (1) |
 | J4 | 2 | test_judge_core.py (1), test_router_calls.py (1) |
 | J5 | 11 | test_build_context.py (6), test_build_p26_promises.py (2), test_judge_core.py (3) |
 | J6 | 5 | test_build_context.py (3), test_design_elaborate.py (1), test_judge_core.py (1) |
-| J7 | 17 | test_design_elaborate.py (3), test_design_p29_seeds_add_net.py (1), test_design_stack.py (1), test_judge_core.py (3), test_judge_p32_overdelivery.py (2), test_judge_pass18_shared_end.py (2), test_planner_p34_rate_plan.py (1), test_router_calls.py (1), test_router_pass18_stone_reason.py (2), test_router_sushi_edge.py (1) |
+| J7 | 18 | test_design_elaborate.py (3), test_design_p29_seeds_add_net.py (1), test_design_stack.py (1), test_judge_core.py (3), test_judge_p32_overdelivery.py (2), test_judge_pass18_shared_end.py (2), test_planner_p34_rate_plan.py (1), test_router_calls.py (1), test_router_p38_two_partners.py (1), test_router_pass18_stone_reason.py (2), test_router_sushi_edge.py (1) |
 | J8 | 1 | test_sushi.py (1) |
 
 ### 7. What stands
@@ -158,7 +158,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 
 | Promise | Tests | Files |
 |---|---|---|
-| H1 | 14 | test_holds_h.py (7), test_router_p26_h3_sharing.py (1), test_router_p28_fixes.py (1), test_router_pass18_pair_feed_take.py (1), test_router_pass18_stone_reason.py (2), test_router_pass25_pair_two_feeds.py (1), test_router_pass25_rider_rides.py (1) |
+| H1 | 17 | test_holds_h.py (7), test_router_p26_h3_sharing.py (1), test_router_p28_fixes.py (1), test_router_p38_two_partners.py (2), test_router_pass18_pair_feed_take.py (1), test_router_pass18_stone_reason.py (3), test_router_pass25_pair_two_feeds.py (1), test_router_pass25_rider_rides.py (1) |
 | H2 | 8 | test_holds_h.py (7), test_router_pass25_rider_rides.py (1) |
 | H3 | 17 | test_holds_h.py (8), test_router_p26_h3_sharing.py (9) |
 | H4 | 6 | test_holds_h.py (3), test_router_pass18_h4_seeds.py (2), test_router_pass25_rider_rides.py (1) |
@@ -237,7 +237,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | L4 | 8 | test_circuits_p33_ride.py (1), test_covers_beacon_modules.py (1), test_game_compare.py (1), test_layout.py (5) |
 | I1 | 24 | test_build_p26_promises.py (1), test_inst_shape.py (2), test_layout.py (12), test_layout_box.py (8), test_router_box.py (1) |
 | W1 | 5 | test_w1.py (5) |
-| F1 | 86 | test_filtered_pick.py (1), test_judge_busy_lane.py (8), test_judge_lanes.py (4), test_judge_moving_lane.py (1), test_judge_pair_capacity.py (7), test_judge_pair_seed.py (2), test_judge_pass18_lane_merge.py (1), test_judge_pass18_pair_feed_take.py (2), test_judge_pass24_driver_waits.py (2), test_judge_pass24_split_share.py (1), test_lanes_graph.py (18), test_lanes_physics.py (27), test_router_busy_lane.py (1), test_router_calls.py (1), test_router_pass18_lane_merge.py (3), test_router_pass18_pair_feed_take.py (2), test_router_pass18_stone_reason.py (1), test_router_pass25_pair_two_feeds.py (3), test_router_pass25_uneven.py (1) |
+| F1 | 93 | test_filtered_pick.py (1), test_judge_busy_lane.py (8), test_judge_lanes.py (4), test_judge_moving_lane.py (1), test_judge_pair_capacity.py (7), test_judge_pair_seed.py (2), test_judge_pass18_lane_merge.py (1), test_judge_pass18_pair_feed_take.py (2), test_judge_pass24_driver_waits.py (2), test_judge_pass24_split_share.py (1), test_lanes_graph.py (18), test_lanes_physics.py (27), test_router_busy_lane.py (1), test_router_calls.py (1), test_router_p38_lane_stop.py (3), test_router_p38_two_partners.py (2), test_router_pass18_lane_merge.py (3), test_router_pass18_pair_feed_take.py (2), test_router_pass18_stone_reason.py (2), test_router_pass25_pair_two_feeds.py (4), test_router_pass25_uneven.py (1) |
 | F2 | 29 | test_build_store.py (1), test_corpus_entry.py (1), test_facts.py (6), test_force.py (6), test_lanes_graph.py (3), test_lanes_physics.py (9), test_oracle_report.py (2), test_ratio.py (1) |
 
 ### 14. Pictures
@@ -514,14 +514,16 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_p26_balance_lane.py | 5 | 0 | C2 G1 N3 | C2 N2 N3 N4 |
 | test_router_p26_h3_sharing.py | 9 | 0 | H1 H3 | H3 |
 | test_router_p28_fixes.py | 2 | 0 | H1 N3 N4 | H1 H3 N3 N4 |
+| test_router_p38_lane_stop.py | 3 | 0 | F1 J1 | F1 H1 J1 |
+| test_router_p38_two_partners.py | 3 | 0 | F1 H1 J7 | F1 H1 J7 |
 | test_router_pass18_h4_seeds.py | 2 | 0 | H4 S4 | H4 S3 S4 |
 | test_router_pass18_lane_merge.py | 3 | 0 | F1 P2 | F1 P2 |
 | test_router_pass18_pair_feed_take.py | 2 | 0 | F1 H1 J1 | F1 H1 N3 |
-| test_router_pass18_stone_reason.py | 3 | 0 | F1 H1 J7 | F1 G14 H1 J7 |
+| test_router_pass18_stone_reason.py | 4 | 0 | F1 H1 J7 | F1 G14 H1 J7 |
 | test_router_pass25_any_belts.py | 2 | 0 | N2 N3 | N2 N3 |
 | test_router_pass25_module_requests.py | 4 | 0 | M38 | M38 |
 | test_router_pass25_net_met.py | 2 | 0 | S2 | S2 |
-| test_router_pass25_pair_two_feeds.py | 3 | 0 | F1 H1 J1 P2 | F1 H1 N3 |
+| test_router_pass25_pair_two_feeds.py | 4 | 0 | F1 H1 J1 P2 | F1 H1 N3 |
 | test_router_pass25_rider_rides.py | 3 | 0 | H1 H2 H4 | H2 H4 S2 S3 |
 | test_router_pass25_uneven.py | 2 | 0 | C5 F1 | C5 F1 P2 |
 | test_router_sushi_edge.py | 1 | 0 | J7 N10 | J7 N7 N10 |

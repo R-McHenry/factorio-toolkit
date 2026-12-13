@@ -225,6 +225,10 @@ class NetJob:
     # (``lanejob._lanes``' first tier), so the nets feeding those ports are asked that lane
     port_lanes: bool = False
     goal_lane: dict = field(default_factory=dict)  # 5.0.2: {(goal tile, heading): "L" | "R"}: a plain net's end at a paired port, on the lane the port declares its items on
+    # pass 38: {(goal tile, heading)} the ends of a lane-held net (``pin``) at a belt whose
+    # other lane another net brings: the other lane is that net's (FOREIGN) or empty, never this
+    # net's (``fk.router.lanes.shared_ends``)
+    shared_goals: set = field(default_factory=set)
     alone: dict = field(default_factory=dict)      # 4.0.5: a pair's {(goal tile, heading): "l" | "r"}: an end that takes one net's item alone
     drops: dict = field(default_factory=dict)      # 3.0: {source key: tile} a drill drops onto
     # 5.0 review: a `balance` net (fkcore.balance): its consumers along one belt, no splitter.
@@ -552,9 +556,17 @@ def _belt_end(flat, lay, cat, out, fluids, path, name, key):
                     job.starts.append((t, edge))
                     job.drv.append((job.starts[-1], path))
                     mine.append((side, job.starts[-1]))
+                    # pass 38 (F1, J1): the belt's other lane carries what goes no further
+                    # (``fk.router.lanes.lane_stops``): the net holds its own lane, the route
+                    # stops the other
+                    ln = (getattr(flat, "start_lane", None) or {}).get((net, key))
+                    if ln in ("L", "R"):
+                        job.start_lane[(tuple(t), edge)] = ln
                 else:
                     job.goals.append((t, (edge + 2) % 4))
                     mine.append((side, job.goals[-1]))
+                    if (net, key) in (getattr(flat, "shared_ends", None) or ()):
+                        job.shared_goals.add((tuple(t), (edge + 2) % 4))
             elif side == "out":
                 job.starts.append(((tile[0] + _DX[h], tile[1] + _DY[h]), h))
                 job.drv.append((job.starts[-1], path))
@@ -681,9 +693,11 @@ def _ground(cat, ents, frames, js, net, terrain=(), box=None):
     from an index of every net's ends built once for ``js``."""
     blocked = set(frames) | set(terrain)
     fronts, hands = {}, {}
+    stood = set()
     for e in ents:         # as _belt_fronts and _hand_tiles: the first entity on a tile owns it
         ts, fs, hs, ins = _ent_ground(cat, e)
         blocked.update(ts)
+        stood.update(ts)
         for t in fs:
             fronts.setdefault(t, e.net)
         for t in hs:
@@ -715,7 +729,17 @@ def _ground(cat, ents, frames, js, net, terrain=(), box=None):
                     t = tuple(t)
                     if x0 <= t[0] < x1 and y0 <= t[1] < y1:
                         blocked.add(t)
-    return blocked - set(js[net].ends())
+    # pass 38 (F1, H1): a shared end another net's belt stands on stays that net's: this net
+    # side-loads onto its own lane of it (a host), it lays nothing there
+    keep = {tuple(t) for t, _h in js[net].shared_goals} & stood
+    # and the tile beside it from which the other net side-loads onto its own lane (a belt into
+    # the side of a belt puts its items on the near lane, F1) is left to that net
+    for t, h in js[net].shared_goals:
+        ln = js[net].goal_lane.get((tuple(t), h))
+        if ln in ("L", "R"):
+            side = (h + 1) % 4 if ln == "L" else (h + 3) % 4
+            blocked.add((t[0] + _DX[side], t[1] + _DY[side]))
+    return blocked - (set(js[net].ends()) - keep)
 
 
 _ENDS = [None, None]
@@ -1729,6 +1753,17 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
     return laid, text
 
 
+def _shared_belts(cat, job, ents):
+    """The keys of the belts that stand on a net's shared ends (pass 38, ``NetJob.shared_goals``):
+    another net's belt into the same belt end on its other lane, which this net's last belt
+    side-loads onto its own lane on purpose (F1, H1)."""
+    tiles = {tuple(t) for t, _h in getattr(job, "shared_goals", ()) or ()}
+    if not tiles:
+        return set()
+    return {e.key for e in ents if _is_belt(cat, e)
+            and any(t in tiles for t in fkpmod.tiles_of(cat, e))}
+
+
 # -- one net --------------------------------------------------------------------------------------
 def _settle_leaves(cat, laid, ents, also=frozenset(), allow=frozenset()):
     """A tapped belt's last tile points on into whatever stands ahead: turn it (never back at its
@@ -1848,6 +1883,12 @@ def _lane_asks(flat, cat, js):
                 not job.consumers() or net in getattr(flat, "lane_of", {}) or fn.width > 2:
             continue          # 2.1: a wide net (width above 2) is a ribbon (fkcore.ribbons)
         pin = fn.lane if fn.width < 2 else None
+        if pin is not None and job.shared_goals:
+            # pass 38 (F1, H1): a net held to a lane whose ends share their belt with another
+            # net's lane is a plain net whose ends ask its lane there (``goal_lane``), the other
+            # lane that net's or empty: it may meet the other's belt as a host
+            job.goal_lane = {g: pin for g in job.shared_goals}
+            continue
         if pin is None and (job.drivers() < 2 or
                             fn.width < 2 and _flow(flat, fn) <= cap + 1e-9):
             continue
@@ -2433,6 +2474,7 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
     if ride:
         # the host belts it rides: its own belts point into those on purpose
         allow = set(allow) | set(ride.keys.values())
+    allow = set(allow) | _shared_belts(cat, job, ents)
     laid = _settle_leaves(cat, _carriers(cat, job, plan, net), ents, allow=allow)
     if laid is None:
         return None, "a tapped belt's last tile points into another net's belt"
@@ -4672,7 +4714,18 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
         # SPEC H3: a net with sharing off is ridden by none either (its carriers are its own)
         hosts = [n for n in unit_nets.get(_unit(net, sealed), ())
                  if ctx.settings_of(n).share.mode != "off"]
-        view = unitroute.HostView(world_box[0], on, bnet, hosts)
+        # pass 38 (F1, H1): the nets whose belts stand on this net's shared ends (laid in an
+        # earlier call) are its hosts there too
+        tiles = {tuple(t) for t, _h in js[net].shared_goals}
+        if tiles:
+            for e in on:
+                n2 = unitroute.route_net_of(e.key)
+                if n2 and n2 not in hosts and ctx.settings_of(n2).share.mode != "off" \
+                        and fkpmod.centre_tile(cat, e) in tiles:
+                    hosts.append(n2)
+        # (a net with shared ends has hosts it must meet, whatever the frame holds)
+        view = unitroute.HostView(world_box[0], on, bnet, hosts,
+                                  most=None if tiles else unitroute.HOST_MAX)
         return view if view.ok else None
 
     def host_view(net, on):

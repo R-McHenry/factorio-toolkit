@@ -255,6 +255,14 @@ class NetReport:
         return self.pairs > 0 and self.reached == self.pairs
 
 
+def _lane_stop(g, k):
+    """Is underground ``k`` an exit with no entrance that a belt feeds from its side (pass 38,
+    F1): a lane stop, which the game leaves alone on purpose (its closed side blocks one lane,
+    the other goes on), not a tunnel the game pairs wrong?"""
+    n = g.nodes[k]
+    return n.ug == "out" and any(via == "ug_sideload" for _a, via in g.pred.get(k, ()))
+
+
 @dataclass
 class Report:
     graph: Graph
@@ -1129,7 +1137,7 @@ def connect(ents, cat, nets=None, ports=None, modes=True) -> Report:
         r = NetReport(name, drivers, consumers, missing, len(drivers) * len(consumers), reached,
                       unreached, _segments(g, mine), len(mine),
                       [k for k in mine if (g.nodes[k].kind == "underground-belt"
-                                           and k not in g.pairs)
+                                           and k not in g.pairs and not _lane_stop(g, k))
                        or (g.nodes[k].kind == "pipe-to-ground" and k not in g.fluid_pairs)],
                       name in fluid,
                       [lk for lk in leaks if lk.net == name],

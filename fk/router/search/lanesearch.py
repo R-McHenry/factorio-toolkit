@@ -1321,7 +1321,7 @@ class LaneTree:
         belt end, the belt behind it."""
         out = [h for h, _p in preds.get(s, ())]
         if s in self.roots and self.roots[s][1][0] == "start":
-            out.append(s[2])
+            out.append(self.roots[s][1][1])
         out += [h for h, _ln in self.feeds_in.get(s, ())]
         return out
 
@@ -1538,7 +1538,7 @@ class LaneTree:
                     for h, p in preds.get(s, ())]
             fixed = []
             if s in self.roots and self.roots[s][1][0] == "start":
-                fixed.append((s[2] * 4, tuple(self.roots[s][0])))
+                fixed.append((self.roots[s][1][1] * 4, tuple(self.roots[s][0])))
             for h, ln in self.feeds_in.get(s, ()):
                 fixed.append((h * 4, tuple(ln)))
             drs = [(picked[q] if q in picked and not pending else None,
@@ -1603,7 +1603,8 @@ class LaneTree:
                     if s in self.roots and self.roots[s][1][0] == "start":
                         tok = frozenset(((s[0], s[1]),))
                         init = self.roots[s][0]
-                        feeds.append((s[2] * 4, {ln: tok if init[i] == self.me else frozenset()
+                        feeds.append((self.roots[s][1][1] * 4,
+                                      {ln: tok if init[i] == self.me else frozenset()
                                                  for i, ln in enumerate(phys.LANES)}))
                     out, _lost = phys.fed(kind, hd * 4, feeds)
                     got = {ln: set(out.get(ln, ())) for ln in phys.LANES}
@@ -1647,7 +1648,7 @@ class LaneTree:
                 continue
             feeds.append((h * 4, held if p == a else {"L": none, "R": none}))
         if c in self.roots and self.roots[c][1][0] == "start":
-            feeds.append((c[2] * 4, {"L": none, "R": none}))
+            feeds.append((self.roots[c][1][1] * 4, {"L": none, "R": none}))
         for h, _ln in self.feeds_in.get(c, ()):
             feeds.append((h * 4, {"L": none, "R": none}))
         kind = self.carrier(c)
@@ -1937,7 +1938,7 @@ class LaneTree:
 
     def behind(self):
         """{tile: (heading, (L, R))} the driver belts behind the tree's start roots."""
-        return {(s[0], s[1]): (s[2], init) for s, (init, how) in self.roots.items()
+        return {(s[0], s[1]): (how[1], init) for s, (init, how) in self.roots.items()
                 if how[0] == "start"}
 
     def hosts(self):
@@ -1978,7 +1979,10 @@ def _usable(hosts, info, me, goals, met):
     # no host: the net could only ride it to its end and walk on
     rects = [g.rect for g in goals if isinstance(g, Tap)]
     lent = {t for g in goals if isinstance(g, Tap) for t in info.lent.get(g.name, ())}
-    use = {t for t in hosts if t in own or t in lent or any(
+    # pass 38 (F1, H1): a belt end of the net's own that another net's belt stands on (a shared
+    # end: the other net laid it, this one side-loads onto its own lane of it)
+    shared = {g.tile for g in goals if isinstance(g, Fixed) and FOREIGN in g.need}
+    use = {t for t in hosts if t in own or t in lent or t in shared or any(
         r[0] - 3 <= t[0] < r[2] + 3 and r[1] - 3 <= t[1] < r[3] + 3 for r in rects)}
     reach = {}
 
@@ -2067,6 +2071,13 @@ def _hop_via(host, nh):
     return nh.via_of(host.heading)
 
 
+def _shared_ends(goals):
+    """The tiles of the job's belt ends that another net's lane shares (pass 38: a ``Fixed``
+    whose need holds ``FOREIGN``): what a host carries past one goes into the end, which takes
+    it; the chain is not followed on from there."""
+    return {g.tile for g in goals if isinstance(g, Fixed) and FOREIGN in g.need}
+
+
 def _down_ok(hosts, tile, lane, me, goals, met, content=None):
     """May ``me`` enter host ``tile`` on ``lane`` (0 L, 1 R): along the chain from there its
     items land on no lane another id holds and break no met goal of another net (``met``
@@ -2074,6 +2085,7 @@ def _down_ok(hosts, tile, lane, me, goals, met, content=None):
     nothing past it, which the goal test finds). ``content``: the first tile's lanes where the
     entry itself moves the host's items (a turn made a side-load)."""
     todo, seen = [(tile, lane)], set()
+    stops = _shared_ends(goals)
     while todo:
         t, ln = todo.pop()
         if (t, ln) in seen:
@@ -2095,6 +2107,8 @@ def _down_ok(hosts, tile, lane, me, goals, met, content=None):
                 return False
             if isinstance(g, Tap) and me in g.reject:
                 return False
+        if t in stops:
+            continue
         for u in host.next:
             nh = hosts[u]
             via = _hop_via(host, nh)
@@ -2115,6 +2129,7 @@ def _down_bad(hosts, me, goals, met):
     table has no move for). ``_down_ok`` walked the chain from every tile and lane again, which
     on a long host was most of every leg's set-up (review, empirical[5])."""
     bad, back = [], {}
+    stops = _shared_ends(goals)
     for t, host in hosts.items():
         for ln in (0, 1):
             lanes = host.lanes
@@ -2125,7 +2140,7 @@ def _down_bad(hosts, me, goals, met):
                 have[ln] = me
                 fail = (isinstance(g, Fixed) and not lanes_ok(g.need, have[0], have[1], me)) \
                     or (isinstance(g, Tap) and me in g.reject)
-            if not fail:
+            if not fail and t not in stops:
                 for u in host.next:
                     nh = hosts[u]
                     via = _hop_via(host, nh)
@@ -2567,6 +2582,8 @@ def _leg_py(sp, starts, targets, limit):
         x, y, d, ex, L, R = st
         path = None
         if (x, y) in attach_tiles:
+            if sp.ug_side and FOREIGN in (L, R):
+                continue          # pass 38: a lane that goes no further stops before the tree
             # an attachment, as a goal: no two pieces of the leg on one tile (a drop root's leg
             # that loops back over its own first tile would lay two belts there)
             path = _trace(parent, st)
@@ -3177,6 +3194,23 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
     if driver[0] == "start":
         _k, tile, h, lanes = driver
         out.append(((tile[0], tile[1], h, 0, lanes[0], lanes[1]), 0.0, ("start", tile, h, lanes)))
+        if sp.ug_side and FOREIGN in lanes and not sp.straight:
+            # pass 38 (F1, J1): the start tile itself an underground exit with nothing behind
+            # it, fed from its side: the lane on its closed (upstream) side stops there, the
+            # net's own goes on, onto the near lane (measured on 2.1.27,
+            # tools/measurements/lanes/ugside). One piece where the belt would stand
+            for hn in ((h + 1) % 4, (h + 3) % 4):
+                edges, shut = sp.tree.moves[(_VIA["ug_side"], h, hn, 1)]
+                if shut < 0 or lanes[shut] != FOREIGN or not edges:
+                    continue
+                feed = (EMPTY, lanes[1]) if shut == 0 else (lanes[0], EMPTY)
+                got = sp.merge(_VIA["ug_side"], h, hn, 1, feed, (EMPTY, EMPTY))
+                if got is None or FOREIGN in got:
+                    continue
+                # the root holds the feed as it comes in (heading ``h``, both lanes): the
+                # exit's side-load is what blocks the other lane (``propagate``)
+                out.append(((tile[0], tile[1], hn, 1, got[0], got[1]), k["ug"] / 2.0,
+                            ("start", tile, h, lanes)))
         return out
     _k, key, rect = driver
     if mine is not None:

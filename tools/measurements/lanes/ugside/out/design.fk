@@ -1,0 +1,18 @@
+l = Literal<file="fix.ent"> @(0, 0)
+
+port a0_in, b0_in: in iron-plate | copper-plate @(8, 14, s)
+port o0: out iron-plate, copper-plate @(12, 8, e)
+port a1_in, b1_in: in iron-plate | copper-plate @(30, 36, s)
+port o1: out iron-plate, copper-plate @(26, 30, w)
+port a2_in, b2_in: in iron-plate | copper-plate @(52, 58, s)
+port o2: out iron-plate, copper-plate @(56, 52, e)
+port a3_in, b3_in: in iron-plate | copper-plate @(74, 80, s)
+port o3: out iron-plate, copper-plate @(81, 74, e)
+port a4_in, b4_in: in iron-plate | copper-plate @(96, 102, s)
+port o4: out iron-plate, copper-plate @(100, 96, n)
+
+net n0 limited "measurement: both lanes into one sink": a0_in, b0_in -> o0
+net n1 limited "measurement: both lanes into one sink": a1_in, b1_in -> o1
+net n2 limited "measurement: both lanes into one sink": a2_in, b2_in -> o2
+net n3 limited "measurement: both lanes into one sink": a3_in, b3_in -> o3
+net n4 limited "measurement: both lanes into one sink": a4_in, b4_in -> o4

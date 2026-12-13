@@ -100,6 +100,7 @@ Decisions:
 - `c2ccc5e` s, router rework, phases G, K and M landed (Rory: "a new form that is compatible with the latest and using integer cell coordinates"): the search holds whole cells; 4,424 dead lines cut; `crossing.py`'s policy is out in `problem, ground, settings, readings, answer, ends, tiers, lanes, unit, again` (13 pure moves). All 33 corpus designs at every round and the story's 34 layouts byte-identical at every step. Left in `crossing`: `_fkp_entity`, `to_carried`, `_call` - the deletion phase (D, N) is next. [Router rework A, Router rework B]
 - `e27ff3b` s, the router rework is landed (Rory: "make some sweeping changes within the router to give it a new form that is compatible with the latest and using integer cell coordinates"; "remove the shim layer"): `fk\router\crossing.py` is deleted; `fk\router\carried\` is `fk\router\search\`; the search reads the project's layout rows in whole cells and the router's own `Problem`; the two call layers are one (`unit`). 10 commits `d8ce630`..`a7eb2d4`, each byte-identical on all 33 corpus designs at every round and the story's 34 layouts against the frozen `978da76`. Router lines: search 26,646 -> 23,141 (after A's 4,424 cut), top level 3,722. Not done: giving the search the layout's lane names (the clash re-key takes its tag from the search's own names: would change bytes). Kept though odd: `Routed.pressure` for the one unit "", `seal_checks`/`port_checks` with no sealed module, always-None keywords of `route_ctx`. The router freeze is over: behaviour changes may resume. [Router rework D]
 - `5464467` s, pair ports and joining lane by lane, built on Rory's decisions of 12-13 (G14, M16, M17, M21, N7-N9, J7, F1 pick-up row, H2 reworded; no new ids): `port ore, fuel: in a | b` is two ports; a single name gives `ab.l` / `ab.r`; a net naming a pair port whole is an error; a cells port is a filled rectangle with no lanes; sushi is a net with several items; leaks by net. Sources rewritten by script (23 corpus designs, `rows.fk`; the story has none): 95 two-item port lines became two named ports; all 175 same-item port lines became `in x` (one net each, since two nets at one port used to be joined); 16 of those are doubtful and listed for him in `tools\measurements\lanes\pair-ports.md` (nets laid lane by lane today: cu5, cu12, green, rails). Judge 2,056 -> 1,726 lines and router 3,022 -> 2,913 with the per-item and fused-group machinery gone. Corpus, routed and judged offline: 29 of 33 keep their first complete round; FOUR REGRESS, each a true reading the old fused form hid: chain-puchain and bay-pubay leak (leftover red circuits ride the output belt: the router must lay a lane stop); chain-purchain and bay-purbay no longer route (stone is one net on a lane of two belts, each shared with a different steel net: the router needs a job for that). The judge was not bent. Calls: pair-lane paths are `inst.NAME.l/.r`; `rate=` on a two-lane port is an error; the cells-rectangle check is at elaboration; split nets are named `NET_TAG`; a pair job is laid only where two lane nets meet at an end. Found: `story\out` in the repo is stale against a fresh build at HEAD (five `wire-drivers` warnings gone). [Pair ports and joining lane by lane, pass 37]
+- `HEAD-R38` s, router pass 38: the four entries pass 37 exposed route complete at round 4 again with no leak (chain-puchain, bay-pubay, chain-purchain, bay-purbay); the other 29 unchanged at every round; the judge untouched. PROPOSAL, two sentences appended to H1 with the code: (a) where a net starts on a belt whose other lane carries another net's items that go no further, the router stops that lane where the net starts, by a piece that passes one lane (laid: the start tile becomes a lone underground exit fed from its side); (b) a net on one lane that ends at several belt ends, each shared with a different net on the other lane, is laid after those nets and side-loads onto its own lane of each (through the host/rider machinery). Measured in the game, agreeing with F1 (no judge change): a side-load into a lone or paired underground exit passes one lane only, the other backs up (`tools\measurements\lanes\ugside\`). With ground off (round 1) the stop cannot be laid: the net reads "limited by setting". Found, not fixed: a lane stop is only read where the net starts on a belt of the player's; pin jobs given hosts fall back to a whole belt. [Router pass 38]
 
 ## Shape
 
@@ -3146,3 +3147,91 @@ this pass removes).
 - NOTES' older sections describe `lane_plan`, `trace_items`, `lane_faults`, `lane_gate`,
   `by_item`, `_owed`, `_lane_apart`, `leftovers`: history, now gone.
 - `docs/TEST-MAP.md` and `docs/API.md` regenerated.
+
+## Router pass 38 (2026-12-13)
+
+Two faults pass 37 left in four corpus entries, fixed in the router; the judge unchanged.
+
+**Fault 1, a leftover lane on a line's tail (chain-puchain, bay-pubay).** Cause: `out` started on
+the PU cells' last belt (`pu/7/c/13`), whose left lane carries red circuits (`redc`'s contract ends
+at the last cell's edge, `pu/7.red_out`, owed joining only); the search was told the start held
+`out` on both lanes, so it ran a plain belt on and the red circuits rode to `chips` (redc's leak
+by net). The search already had the pieces (`NetJob.start_lane`, `FOREIGN`, `UGSIDE`) but nothing
+set `start_lane` since the crossing went.
+- `lanes.lane_stops` (posed in `problem.pose`, `Problem.start_lane`): read on the standing layout
+  by the judge's lane graph, a net's belt-end driver whose own machines reach one lane of the belt,
+  whose other lane other nets reach (their machines, or a net's route that will feed a belt of the
+  player's: its consumer carrier end, on its held lane), and from which no other net is laid. The
+  search's `_belt_end` sets `job.start_lane`; `lanejob._build` then asks every end for the net's
+  lane only (existing code).
+- The form: the start tile itself an underground exit with nothing behind it, fed from its side
+  (`lanesearch._driver_starts`: an extra start state `(tile, hn, ex=1)`, its root holding the feed
+  as it comes in; `propagate` and friends read the root's feed heading from the root, not `s[2]`).
+  One piece where the belt would stand. The entrance form (`UGSIDE`, next tile) stays offered.
+- `connect._lane_stop`: an exit no entrance pairs with that a belt side-loads is not "unpaired"
+  (the game leaves it alone on purpose). A leg carrying a `FOREIGN` lane may not attach to the
+  tree (`_leg_py`, only where `ug_side`): the lane stops before the tree (bay-pubay's second line
+  joined the first's tree with the red circuits aboard: "breaks the lanes").
+- Example: chain-puchain round 4, `~out/u0 underground-belt 132,0 E ug=out` fed from the cells'
+  belt at (132,1) heading N; then `~out/b0..b3` east along row 0 and north out at (136,0). bay-pubay
+  r4: `~out_/u0` at (136,1) E and `~out_/u1` at (136,65) E.
+- Round 1 (effort.ground off): the stop needs an underground, so `out` is not routed there
+  ("limited by setting") instead of routed with a leak; the kit tests moved to round 2.
+
+**Lane fact measured** (tools/measurements/lanes/ugside, a delegated worker, 2.1.27, research
+none, yellow): a belt with iron on its left lane and copper on its right, into the side of a
+lone exit heading E passes the right lane only (onto the exit's right lane), heading W the left
+only; a paired exit the same as a lone one; an entrance heading E passes the left lane; the
+blocked lane backs up, nothing of it downstream. All five agree with F1's row; the judge's
+`lanephys.moves("ug_side")` needed nothing.
+
+**Fault 2, one lane net with several partners (chain-purchain, bay-purbay).** Cause: stone is held
+to the left lane at both rail cells' edges, each shared with a different steel net, so no pair job;
+laid alone as a pin its ends asked the other lane empty (the partner's steel), the negotiation
+laid both nets onto the same end tile, and the search removed a net's own end tiles from its
+blocked ground even where the partner's belt stood.
+- `lanes.shared_ends` (`Problem.shared_ends`): the consumer ends of held nets that another net
+  ends at too. The search: such a net is a plain net with `goal_lane` there (`_lane_asks`, not a
+  pin), its end needing its lane and the other lane `FOREIGN` or empty (`lanejob._build`).
+- `unit._search`: where any net of the shared cluster failed, all of them are laid again one at a
+  time, fewest shared ends first (the steels, then the stone), on the layout without their routes,
+  kept only where fewer of them fail. `pose(shared=...)` carries the shared ends into a call of
+  one net.
+- The net then meets each partner's belt as a host: `route._ground` keeps a shared end tile that
+  an entity stands on blocked and reserves the tile beside it from which the partner side-loads
+  its own lane; `unit_view` adds the nets whose belts stand on the shared ends as hosts, with no
+  `HOST_MAX` (bay-purbay's frame holds more than 1500 entities); `lanesearch._usable` lets a ride
+  end at a shared end; `_down_bad`/`_down_ok` do not follow the chain past it (the cell's belts are
+  the end's); `HostView.mixes` ignores the player's belts past the net's own ends
+  (`unitroute._past_ends`: the rail cell's hand picking the stone into its maker is the consumer);
+  `_settle_leaves` may point a last belt into the partner's belt at a shared end
+  (`route._shared_belts`).
+- Example: chain-purchain round 4: at r1, `~stone/b40..b44` run (25,37) W, (24,37) W, (23,37) N,
+  (23,36) N, (23,35) N into the rail cell's edge, written `stone|r1/steel`; r1's steel comes by an
+  underground (20,36)->(24,36) E and `~r1/steel/b2` (25,36) S into the side of (25,37). At r2,
+  `~stone/u1` an exit at (54,35) E side-loads `~stone/b3` (55,35) `stone|r2/steel`, which r2's
+  steel feeds from behind. The pieces where the two meet are written under stone's key
+  (`answer`'s naming of a ride), steel's own pieces carry `host=stone`.
+
+**Corpus, offline, every round** (p37 after2 -> p38, first complete round; pieces at r4):
+chain-puchain None -> 4 (507; 507 before pass 37), bay-pubay None -> 4 (1647; 1768), chain-purchain
+None -> 4 (318; 348), bay-purbay None -> 4 (954; 958). The other 29: every round's verdict and
+piece count the same. The story builds to the same files and log. (Times about twice pass 37's
+on every entry alike, the laptop under other load; times are reported only.)
+
+**Decisions the owner has not seen.**
+- SPEC H1 gained two sentences (D3): a net starting on a belt whose other lane carries another
+  net's leftover items stops that lane where it starts; a lane net ending at several belt ends,
+  each shared with a different net, is laid after them and side-loads onto its own lane of each.
+- The lane stop is a lone underground exit (one piece); with ground off it cannot be laid and the
+  net is not routed (limited by setting) rather than routed leaking.
+- A lone exit side-loaded is accepted by the search's checks as a lane stop.
+- The shared-end cluster is relaid one net at a time, fewest shared ends first; the partners' route
+  can change in that relay (chain-purchain r1/steel now ends by an underground beside the stone).
+
+**Found, not fixed.**
+- The lane-stop reading needs a carrier end of the net's own (the player's belt): a net whose start
+  is a stand-in edge port is not read (none in the corpus).
+- Hosted pins (`kind == "pin"` with hosts) do not work: their lane variants fall back to a whole
+  belt; shared-end nets go as plain nets with `goal_lane` instead.
+- A run used `git status` once (read only) by mistake.

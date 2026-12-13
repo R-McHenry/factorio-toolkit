@@ -273,7 +273,7 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         res, landed, stopped = _call(car, options, stop, progress)
     with timing.span("answer.read"):
         new, recs, found = answer.read(car, res, landed, unit, plan, stopped)
-    def lay_again(new, names, recs, found, stopped):
+    def lay_again(new, names, recs, found, stopped, shared=()):
         """``names`` laid again from nothing on ``new``: the layout, the rows and findings with
         theirs put in place of the first search's, and whether the search was stopped."""
         plan2 = st.Plan(layout=new, nets=tuple((n, st.FRESH if n in names else w, why)
@@ -282,7 +282,7 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
         base = new.with_entities(remove=[e.key for n in names for e in new.route_of(n)
                                          if e.owned_by != "player"])
         with timing.span("grow: lay again (search)"):
-            car2 = pose(design, base, table, options, catalog, gs2, plan2)
+            car2 = pose(design, base, table, options, catalog, gs2, plan2, shared=shared)
             res2, landed2, stopped = _call(car2, options, stop, progress)
             lay2, recs2, found2 = answer.read(car2, res2, landed2, unit, plan2, stopped)
         recs = tuple(r for r in recs if r.net not in names) + tuple(_laid_again(r) for r in recs2)
@@ -308,6 +308,29 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
             if not stop2 and _met(design, lay2, table, n, catalog, gs, options) is True:
                 new, recs, found = lay2, recs2, found2
         new, recs, found = _riders_kept(design, layout, table, catalog, plan, new, recs, found)
+    if plan is not None and not stopped:
+        # F1, H1 (pass 38): nets held to one lane whose ends share belts with other nets'
+        # lanes, where any of them failed: laid again one at a time, the net with the fewest
+        # shared ends first, so the partners stand when the net that meets several of them is
+        # laid, and it meets each partner's belt on its own lane (a host). Kept where fewer of
+        # them fail
+        ends_of = {}
+        for n, k in getattr(car.flat, "shared_ends", ()):
+            ends_of.setdefault(n, set()).add(k)
+        cluster = sorted(ends_of, key=lambda n: (len(ends_of[n]), n))
+        failed = {r.net for r in recs if r.state == FAILED}
+        if set(cluster) & failed and len(cluster) > 1:
+            cur = new.with_entities(remove=[e.key for n in cluster for e in new.route_of(n)
+                                            if e.owned_by != "player"])
+            recs2, found2, stop2 = recs, found, stopped
+            for n in cluster:
+                cur, recs2, found2, stop2 = lay_again(cur, [n], recs2, found2, stop2,
+                                                      shared=car.flat.shared_ends)
+                if stop2:
+                    break
+            still = {r.net for r in recs2 if r.state == FAILED}
+            if not stop2 and len(set(cluster) & still) < len(set(cluster) & failed):
+                new, recs, found = cur, recs2, found2
     if not stopped:
         with timing.span("busy_again (all)"):
             new, recs, found, stopped = _busy_again(design, layout, table, unit, options,

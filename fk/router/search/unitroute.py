@@ -406,6 +406,25 @@ def route_net_of(key):
     return key[1:].rsplit("/", 1)[0] if key.startswith("~") and "/" in key else None
 
 
+def _past_ends(g, goals):
+    """The keys of the player's carriers (no route's) that the belt ends ``goals`` [(tile,
+    heading)] lead into, followed on along the graph ``g``: what a net brings to its belt end
+    goes on there as the consumer's (pass 38)."""
+    out, todo = set(), []
+    for t, h in goals:
+        k = g.at.get((t[0] + _DX4[h], t[1] + _DY4[h]))
+        if k is not None:
+            todo.append(k)
+    while todo:
+        k = todo.pop()
+        if k in out or route_net_of(k) is not None or k not in g.nodes \
+                or g.nodes[k].kind not in _BELTS:
+            continue
+        out.add(k)
+        todo += [b for b, _via in g.succ.get(k, ())]
+    return out
+
+
 class HostView:
     """One ground of one unit, as the nets searched on it may share it.
 
@@ -417,10 +436,10 @@ class HostView:
     a ground (``lanes.contents`` from what the machines make and the driver belt ends carry:
     what is on a lane is what flows there, never what a ``net=`` says)."""
 
-    def __init__(self, world, ents, box, nets):
+    def __init__(self, world, ents, box, nets, most=HOST_MAX):
         self.world, self.nets = world, frozenset(nets)
         self.near = self.inside(ents, box, world.cat)
-        self.ok = len(self.near) <= HOST_MAX and any(
+        self.ok = (most is None or len(self.near) <= most) and any(
             e.name in _BELTS for e in self.near)
         self._trace, self._hosts = None, {}
 
@@ -618,6 +637,9 @@ class HostView:
             if items - mine:
                 out.append(f"{', '.join(sorted(got))} would share a lane of {key} with "
                            f"{', '.join(sorted(items - mine))}")
+        # pass 38 (F1, H1): past a belt end of the net's own its items are the end's (the
+        # player's belts behind a consumer end carry them on into its machine)
+        new -= _past_ends(g, world.goal_of.get(net, ()))
         tiles = {(int(t[0]), int(t[1])) for key in new for t in g.nodes[key].tiles}
         for t in sorted(tiles):
             names = world.goals.get(t)

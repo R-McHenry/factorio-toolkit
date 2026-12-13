@@ -1,0 +1,128 @@
+game pid 34356 dir C:\fk\.game\oracle-ugside-cru50qd5 version 2.1.27
+w1 tick 4200 {".o0.iron-plate": 0.0, ".o0.copper-plate": 7.5, ".o1.iron-plate": 7.5, ".o1.copper-plate": 0.0, ".o2.iron-plate": 0.0, ".o2.copper-plate": 7.5, ".o3.iron-plate": 7.5, ".o3.copper-plate": 0.0, ".o4.iron-plate": 0.0, ".o4.copper-plate": 7.5}
+   .a0_in (driver): sushi net n0, given 1/s of each item, the belt took iron-plate 0.000/s
+   .b0_in (driver): sushi net n0, given 1/s of each item, the belt took copper-plate 7.500/s
+   .o0 (consumer): sushi net n0, copper-plate arrived, iron-plate not arrived
+   .a1_in (driver): sushi net n1, given 1/s of each item, the belt took iron-plate 7.500/s
+   .b1_in (driver): sushi net n1, given 1/s of each item, the belt took copper-plate 0.000/s
+   .o1 (consumer): sushi net n1, copper-plate not arrived, iron-plate arrived
+   .a2_in (driver): sushi net n2, given 1/s of each item, the belt took iron-plate 0.000/s
+   .b2_in (driver): sushi net n2, given 1/s of each item, the belt took copper-plate 7.500/s
+   .o2 (consumer): sushi net n2, copper-plate arrived, iron-plate not arrived
+   .a3_in (driver): sushi net n3, given 1/s of each item, the belt took iron-plate 7.500/s
+   .b3_in (driver): sushi net n3, given 1/s of each item, the belt took copper-plate 0.000/s
+   .o3 (consumer): sushi net n3, copper-plate not arrived, iron-plate arrived
+   .a4_in (driver): sushi net n4, given 1/s of each item, the belt took iron-plate 0.000/s
+   .b4_in (driver): sushi net n4, given 1/s of each item, the belt took copper-plate 7.500/s
+   .o4 (consumer): sushi net n4, copper-plate arrived, iron-plate not arrived
+   sushi-jam n0: sushi net n0 jammed: .a0_in gave 0.000/s of its 1/s of iron-plate; no longer arriving: iron-plate at .o0; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n1: sushi net n1 jammed: .b1_in gave 0.000/s of its 1/s of copper-plate; no longer arriving: copper-plate at .o1; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n2: sushi net n2 jammed: .a2_in gave 0.000/s of its 1/s of iron-plate; no longer arriving: iron-plate at .o2; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n3: sushi net n3 jammed: .b3_in gave 0.000/s of its 1/s of copper-plate; no longer arriving: copper-plate at .o3; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n4: sushi net n4 jammed: .a4_in gave 0.000/s of its 1/s of iron-plate; no longer arriving: iron-plate at .o4; the oracle adds no circuit, so a limit that needs one is the player's to build
+w2 tick 6000 {".o0.iron-plate": 0.0, ".o0.copper-plate": 7.5, ".o1.iron-plate": 7.5, ".o1.copper-plate": 0.0, ".o2.iron-plate": 0.0, ".o2.copper-plate": 7.5, ".o3.iron-plate": 7.5, ".o3.copper-plate": 0.0, ".o4.iron-plate": 0.0, ".o4.copper-plate": 7.5}
+   .a0_in (driver): sushi net n0, given 1/s of each item, the belt took iron-plate 0.000/s
+   .b0_in (driver): sushi net n0, given 1/s of each item, the belt took copper-plate 7.500/s
+   .o0 (consumer): sushi net n0, copper-plate arrived, iron-plate not arrived
+   .a1_in (driver): sushi net n1, given 1/s of each item, the belt took iron-plate 7.500/s
+   .b1_in (driver): sushi net n1, given 1/s of each item, the belt took copper-plate 0.000/s
+   .o1 (consumer): sushi net n1, copper-plate not arrived, iron-plate arrived
+   .a2_in (driver): sushi net n2, given 1/s of each item, the belt took iron-plate 0.000/s
+   .b2_in (driver): sushi net n2, given 1/s of each item, the belt took copper-plate 7.500/s
+   .o2 (consumer): sushi net n2, copper-plate arrived, iron-plate not arrived
+   .a3_in (driver): sushi net n3, given 1/s of each item, the belt took iron-plate 7.500/s
+   .b3_in (driver): sushi net n3, given 1/s of each item, the belt took copper-plate 0.000/s
+   .o3 (consumer): sushi net n3, copper-plate not arrived, iron-plate arrived
+   .a4_in (driver): sushi net n4, given 1/s of each item, the belt took iron-plate 0.000/s
+   .b4_in (driver): sushi net n4, given 1/s of each item, the belt took copper-plate 7.500/s
+   .o4 (consumer): sushi net n4, copper-plate arrived, iron-plate not arrived
+   sushi-jam n0: sushi net n0 jammed: .a0_in gave 0.000/s of its 1/s of iron-plate; no longer arriving: iron-plate at .o0; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n1: sushi net n1 jammed: .b1_in gave 0.000/s of its 1/s of copper-plate; no longer arriving: copper-plate at .o1; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n2: sushi net n2 jammed: .a2_in gave 0.000/s of its 1/s of iron-plate; no longer arriving: iron-plate at .o2; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n3: sushi net n3 jammed: .b3_in gave 0.000/s of its 1/s of copper-plate; no longer arriving: copper-plate at .o3; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n4: sushi net n4 jammed: .a4_in gave 0.000/s of its 1/s of iron-plate; no longer arriving: iron-plate at .o4; the oracle adds no circuit, so a limit that needs one is the player's to build
+w3 tick 7800 {".o0.iron-plate": 0.0, ".o0.copper-plate": 7.5, ".o1.iron-plate": 7.5, ".o1.copper-plate": 0.0, ".o2.iron-plate": 0.0, ".o2.copper-plate": 7.5, ".o3.iron-plate": 7.5, ".o3.copper-plate": 0.0, ".o4.iron-plate": 0.0, ".o4.copper-plate": 7.5}
+   .a0_in (driver): sushi net n0, given 1/s of each item, the belt took iron-plate 0.000/s
+   .b0_in (driver): sushi net n0, given 1/s of each item, the belt took copper-plate 7.500/s
+   .o0 (consumer): sushi net n0, copper-plate arrived, iron-plate not arrived
+   .a1_in (driver): sushi net n1, given 1/s of each item, the belt took iron-plate 7.500/s
+   .b1_in (driver): sushi net n1, given 1/s of each item, the belt took copper-plate 0.000/s
+   .o1 (consumer): sushi net n1, copper-plate not arrived, iron-plate arrived
+   .a2_in (driver): sushi net n2, given 1/s of each item, the belt took iron-plate 0.000/s
+   .b2_in (driver): sushi net n2, given 1/s of each item, the belt took copper-plate 7.500/s
+   .o2 (consumer): sushi net n2, copper-plate arrived, iron-plate not arrived
+   .a3_in (driver): sushi net n3, given 1/s of each item, the belt took iron-plate 7.500/s
+   .b3_in (driver): sushi net n3, given 1/s of each item, the belt took copper-plate 0.000/s
+   .o3 (consumer): sushi net n3, copper-plate not arrived, iron-plate arrived
+   .a4_in (driver): sushi net n4, given 1/s of each item, the belt took iron-plate 0.000/s
+   .b4_in (driver): sushi net n4, given 1/s of each item, the belt took copper-plate 7.500/s
+   .o4 (consumer): sushi net n4, copper-plate arrived, iron-plate not arrived
+   sushi-jam n0: sushi net n0 jammed: .a0_in gave 0.000/s of its 1/s of iron-plate; no longer arriving: iron-plate at .o0; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n1: sushi net n1 jammed: .b1_in gave 0.000/s of its 1/s of copper-plate; no longer arriving: copper-plate at .o1; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n2: sushi net n2 jammed: .a2_in gave 0.000/s of its 1/s of iron-plate; no longer arriving: iron-plate at .o2; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n3: sushi net n3 jammed: .b3_in gave 0.000/s of its 1/s of copper-plate; no longer arriving: copper-plate at .o3; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n4: sushi net n4 jammed: .a4_in gave 0.000/s of its 1/s of iron-plate; no longer arriving: iron-plate at .o4; the oracle adds no circuit, so a limit that needs one is the player's to build
+w4 tick 9600 {".o0.iron-plate": 0.0, ".o0.copper-plate": 7.5, ".o1.iron-plate": 7.5, ".o1.copper-plate": 0.0, ".o2.iron-plate": 0.0, ".o2.copper-plate": 7.5, ".o3.iron-plate": 7.5, ".o3.copper-plate": 0.0, ".o4.iron-plate": 0.0, ".o4.copper-plate": 7.5}
+   .a0_in (driver): sushi net n0, given 1/s of each item, the belt took iron-plate 0.000/s
+   .b0_in (driver): sushi net n0, given 1/s of each item, the belt took copper-plate 7.500/s
+   .o0 (consumer): sushi net n0, copper-plate arrived, iron-plate not arrived
+   .a1_in (driver): sushi net n1, given 1/s of each item, the belt took iron-plate 7.500/s
+   .b1_in (driver): sushi net n1, given 1/s of each item, the belt took copper-plate 0.000/s
+   .o1 (consumer): sushi net n1, copper-plate not arrived, iron-plate arrived
+   .a2_in (driver): sushi net n2, given 1/s of each item, the belt took iron-plate 0.000/s
+   .b2_in (driver): sushi net n2, given 1/s of each item, the belt took copper-plate 7.500/s
+   .o2 (consumer): sushi net n2, copper-plate arrived, iron-plate not arrived
+   .a3_in (driver): sushi net n3, given 1/s of each item, the belt took iron-plate 7.500/s
+   .b3_in (driver): sushi net n3, given 1/s of each item, the belt took copper-plate 0.000/s
+   .o3 (consumer): sushi net n3, copper-plate not arrived, iron-plate arrived
+   .a4_in (driver): sushi net n4, given 1/s of each item, the belt took iron-plate 0.000/s
+   .b4_in (driver): sushi net n4, given 1/s of each item, the belt took copper-plate 7.500/s
+   .o4 (consumer): sushi net n4, copper-plate arrived, iron-plate not arrived
+   sushi-jam n0: sushi net n0 jammed: .a0_in gave 0.000/s of its 1/s of iron-plate; no longer arriving: iron-plate at .o0; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n1: sushi net n1 jammed: .b1_in gave 0.000/s of its 1/s of copper-plate; no longer arriving: copper-plate at .o1; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n2: sushi net n2 jammed: .a2_in gave 0.000/s of its 1/s of iron-plate; no longer arriving: iron-plate at .o2; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n3: sushi net n3 jammed: .b3_in gave 0.000/s of its 1/s of copper-plate; no longer arriving: copper-plate at .o3; the oracle adds no circuit, so a limit that needs one is the player's to build
+   sushi-jam n4: sushi net n4 jammed: .a4_in gave 0.000/s of its 1/s of iron-plate; no longer arriving: iron-plate at .o4; the oracle adds no circuit, so a limit that needs one is the player's to build
+LANES 8,9,0,,iron-plate:4,copper-plate:4 8,8,4,output,-,copper-plate:1 9,8,4,,-,copper-plate:4 8,10,0,,iron-plate:4,copper-plate:4 8,11,0,,iron-plate:4,copper-plate:4 8,12,0,,iron-plate:4,copper-plate:4 8,13,0,,iron-plate:4,copper-plate:4 8,15,0,,iron-plate:4,copper-plate:3 8,14,0,,iron-plate:4,copper-plate:4 10,8,4,,-,copper-plate:4 11,8,4,,-,copper-plate:4 12,8,4,,-,copper-plate:4 26,30,12,,iron-plate:4,- 27,30,12,,iron-plate:4,- 28,30,12,,iron-plate:4,- 29,30,12,,iron-plate:4,- 30,31,0,,iron-plate:4,copper-plate:4 30,30,12,output,iron-plate:1,- 30,32,0,,iron-plate:4,copper-plate:4 30,33,0,,iron-plate:4,copper-plate:4 30,34,0,,iron-plate:4,copper-plate:4 30,35,0,,iron-plate:4,copper-plate:4 30,37,0,,iron-plate:3,copper-plate:4 30,36,0,,iron-plate:4,copper-plate:4 49,52,4,input,-,- 52,53,0,,iron-plate:4,copper-plate:4 52,52,4,output,-,copper-plate:1 53,52,4,,-,copper-plate:4 52,54,0,,iron-plate:4,copper-plate:4 52,55,0,,iron-plate:4,copper-plate:4 52,56,0,,iron-plate:4,copper-plate:4 52,57,0,,iron-plate:4,copper-plate:4 52,59,0,,iron-plate:4,copper-plate:3 52,58,0,,iron-plate:4,copper-plate:4 54,52,4,,-,copper-plate:4 55,52,4,,-,copper-plate:4 56,52,4,,-,copper-plate:4 74,75,0,,iron-plate:4,copper-plate:4 74,74,4,input,-,iron-plate:1 74,76,0,,iron-plate:4,copper-plate:4 74,77,0,,iron-plate:4,copper-plate:4 74,78,0,,iron-plate:4,copper-plate:4 74,79,0,,iron-plate:4,copper-plate:4 74,81,0,,iron-plate:3,copper-plate:4 74,80,0,,iron-plate:4,copper-plate:4 77,74,4,output,-,iron-plate:2 78,74,4,,-,iron-plate:4 79,74,4,,-,iron-plate:4 80,74,4,,-,iron-plate:4 81,74,4,,-,iron-plate:4 96,97,0,,iron-plate:4,copper-plate:4 96,96,4,output,-,copper-plate:1 97,96,4,,-,copper-plate:4 96,98,0,,iron-plate:4,copper-plate:4 96,99,0,,iron-plate:4,copper-plate:4 96,100,0,,iron-plate:4,copper-plate:4 96,101,0,,iron-plate:4,copper-plate:4 96,103,0,,iron-plate:4,copper-plate:3 96,102,0,,iron-plate:4,copper-plate:4 98,96,4,,-,copper-plate:4 99,96,4,,-,copper-plate:4 100,96,0,,-,copper-plate:5
+CASE 1_lone_exit_E: sink iron 0.000/s copper 7.500/s (windows 2-4)
+   feed belt (8, 9): left iron-plate:4 | right copper-plate:4
+   feed belt (8, 10): left iron-plate:4 | right copper-plate:4
+   [8, 8]: (4, 'output', '-', 'copper-plate:1')
+   [9, 8]: (4, '', '-', 'copper-plate:4')
+   [10, 8]: (4, '', '-', 'copper-plate:4')
+   [11, 8]: (4, '', '-', 'copper-plate:4')
+   [12, 8]: (4, '', '-', 'copper-plate:4')
+CASE 2_lone_exit_W: sink iron 7.500/s copper 0.000/s (windows 2-4)
+   feed belt (30, 31): left iron-plate:4 | right copper-plate:4
+   feed belt (30, 32): left iron-plate:4 | right copper-plate:4
+   [30, 30]: (12, 'output', 'iron-plate:1', '-')
+   [29, 30]: (12, '', 'iron-plate:4', '-')
+   [28, 30]: (12, '', 'iron-plate:4', '-')
+   [27, 30]: (12, '', 'iron-plate:4', '-')
+   [26, 30]: (12, '', 'iron-plate:4', '-')
+CASE 3_paired_exit_E: sink iron 0.000/s copper 7.500/s (windows 2-4)
+   feed belt (52, 53): left iron-plate:4 | right copper-plate:4
+   feed belt (52, 54): left iron-plate:4 | right copper-plate:4
+   [49, 52]: (4, 'input', '-', '-')
+   [52, 52]: (4, 'output', '-', 'copper-plate:1')
+   [53, 52]: (4, '', '-', 'copper-plate:4')
+   [54, 52]: (4, '', '-', 'copper-plate:4')
+   [55, 52]: (4, '', '-', 'copper-plate:4')
+   [56, 52]: (4, '', '-', 'copper-plate:4')
+CASE 4_entrance_E: sink iron 7.500/s copper 0.000/s (windows 2-4)
+   feed belt (74, 75): left iron-plate:4 | right copper-plate:4
+   feed belt (74, 76): left iron-plate:4 | right copper-plate:4
+   [74, 74]: (4, 'input', '-', 'iron-plate:1')
+   [77, 74]: (4, 'output', '-', 'iron-plate:2')
+   [78, 74]: (4, '', '-', 'iron-plate:4')
+   [79, 74]: (4, '', '-', 'iron-plate:4')
+   [80, 74]: (4, '', '-', 'iron-plate:4')
+   [81, 74]: (4, '', '-', 'iron-plate:4')
+CASE 5_corpus_turn_N: sink iron 0.000/s copper 7.500/s (windows 2-4)
+   feed belt (96, 97): left iron-plate:4 | right copper-plate:4
+   feed belt (96, 98): left iron-plate:4 | right copper-plate:4
+   [96, 96]: (4, 'output', '-', 'copper-plate:1')
+   [97, 96]: (4, '', '-', 'copper-plate:4')
+   [98, 96]: (4, '', '-', 'copper-plate:4')
+   [99, 96]: (4, '', '-', 'copper-plate:4')
+   [100, 96]: (0, '', '-', 'copper-plate:5')
