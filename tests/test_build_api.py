@@ -109,8 +109,6 @@ class ApiList(unittest.TestCase):
         p = os.path.join(ROOT, "fk", "build", "default_build.py")
         self.assertEqual(outside_names(p), [])
 
-    @xfail("B18: story/build.py imports fk.facts.catalog.Catalog and fk.layout.load, which are "
-           "not in fk.api.__all__ (Catalog is not listed at all; `load` is `read_layout`)")
     def test_B18_the_story_script_takes_nothing_from_outside_the_api(self):
         self.assertEqual(outside_names(os.path.join(ROOT, "story", "build.py")), [])
 
