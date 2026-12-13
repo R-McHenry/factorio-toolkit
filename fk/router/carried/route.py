@@ -1044,7 +1044,7 @@ def _swap_added(added, swaps):
 
 
 # -- trees ----------------------------------------------------------------------------------------
-def _carriers(job, tree_ents, net):
+def _carriers(cat, job, tree_ents, net):
     """The tree's plan entities as keyed .fkp entities, in the tree's own order."""
     count = {"b": 0, "u": 0, "s": 0, "i": 0, "c": 0, "z": 0}
     out = []
@@ -1064,8 +1064,7 @@ def _carriers(job, tree_ents, net):
         for k in ("pick", "drop"):                 # 3.0: an inserter's own vectors
             if p.get(k):
                 attrs[k] = p[k]
-        x, y = p["x"], p["y"]
-        out.append(fkpmod.Entity(key, p["name"], _clean(x), _clean(y), int(p.get("direction") or 0), attrs))
+        out.append(fkpmod.at(cat, key, p["name"], p["cell"], int(p.get("direction") or 0), attrs))
     return out
 
 
@@ -1527,7 +1526,7 @@ def _hand_link(src, dst, grid, taken=(), k=1, *, ctx):
 
 
 def _tiles_of(plans):
-    return {(math.floor(p["x"]), math.floor(p["y"])) for p in plans}
+    return {steinermod.plan_tile(p) for p in plans}
 
 
 def _hand_from(job, key):
@@ -1573,8 +1572,7 @@ def _no_tails(tree, net, used=()):
     used = set(used)
     for e in tree.entities(net):
         if "inserter" in e["name"]:
-            pd = armsmod.tiles(e["name"], int(e.get("direction") or 0), e,
-                               (math.floor(e["x"]), math.floor(e["y"])))
+            pd = armsmod.tiles(e["name"], int(e.get("direction") or 0), e, tuple(e["cell"]))
             if pd is not None:
                 used |= {tuple(pd[0]), tuple(pd[1])}
     t = tree.copy()
@@ -1832,7 +1830,7 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
     if not asked:
         return plan, text
     # a wide net or a pin laid on any lane: its carriers, as a plain net's are written
-    laid = _settle_leaves(cat, _carriers(job, plan, net), ents, allow=allow)
+    laid = _settle_leaves(cat, _carriers(cat, job, plan, net), ents, allow=allow)
     if laid is None:
         return None, "a tapped belt's last tile points into another net's belt"
     return laid, text
@@ -2538,7 +2536,7 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
     if ride:
         # the host belts it rides: its own belts point into those on purpose
         allow = set(allow) | set(ride.keys.values())
-    laid = _settle_leaves(cat, _carriers(job, plan, net), ents, allow=allow)
+    laid = _settle_leaves(cat, _carriers(cat, job, plan, net), ents, allow=allow)
     if laid is None:
         return None, "a tapped belt's last tile points into another net's belt"
     return laid, how
@@ -2582,7 +2580,7 @@ def _lanes_asked(cat, job, kind, ents, blocked, spans, box, limit, allow, soft, 
                           f"own lane ({left.net} left, {right.net} right): "
                           + ("; ".join(stuck) or why))
         return None, f"its two lanes come in paired, and no belt runs on from there: {why}"
-    laid = _settle_leaves(cat, _carriers(job, got, net), ents, allow=allow)
+    laid = _settle_leaves(cat, _carriers(cat, job, got, net), ents, allow=allow)
     if laid is None:
         return None, "a tapped belt's last tile points into another net's belt"
     for e in laid:
@@ -3455,7 +3453,8 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         out, fresh, turned = [], [], 0
         for p in plan:
             ent = not isinstance(p, dict)
-            name, x, y = (p.name, p.x, p.y) if ent else (p["name"], p["x"], p["y"])
+            name = p.name if ent else p["name"]
+            x, y = fkpmod.centre_key(cat, p) if ent else steinermod.plan_centre(cat, p)
             d = p.dir if ent else int(p.get("direction") or 0)
             e = stood.pop((cat.kind(name), float(x), float(y)), None)
             if e is None:
@@ -3471,7 +3470,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
                 out.append(fkpmod.Entity(e.key, e.name, e.x, e.y, d, dict(attrs)))
                 turned += 1
         if fresh and isinstance(fresh[0], dict):
-            laid = _carriers(job, fresh, net)
+            laid = _carriers(cat, job, fresh, net)
             for e in laid:
                 e.attrs["net"] = tag(e)
         else:

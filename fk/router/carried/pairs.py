@@ -170,7 +170,7 @@ def write(cat, job, v, res, ents):
     variant's machine-to-machine hands (``v.links``) are the trunk's, ``net=A+B``; with no
     result they are the whole route."""
     net = job.net
-    hands = routemod._carriers(job, v.links, net)
+    hands = routemod._carriers(cat, job, v.links, net)
     for e in hands:
         e.attrs["net"] = fkpmod.hand_net(net)
     n = routemod._direct_how(v.links, v.ridden, job.shared) if v.ridden else \
@@ -264,9 +264,8 @@ def _laid(cat, job, res):
                 continue
             if mv is not None and mv[0] == "split":
                 n, m = steiner.split_tiles(s, mv[1])
-                put(prefix, {"name": "splitter", "x": (n[0] + m[0]) / 2 + 0.5,
-                             "y": (n[1] + m[1]) / 2 + 0.5, "direction": steiner._fdir(d),
-                             "role": "spine", "net": net}, on)
+                put(prefix, {"name": "splitter", "cell": steiner.split_cell(n, m, d),
+                             "direction": steiner._fdir(d), "role": "spine", "net": net}, on)
             if ex:
                 put(prefix, steiner._ent("underground-belt", x, y, d, net, "output"), on)
             else:
@@ -279,7 +278,7 @@ def _laid(cat, job, res):
             put("", ls.hand_plan((q, name, g, arm), f"{sk}->{tk}"), fkpmod.hand_net(net))
     out, parts = [], {"l": [], "r": [], "": []}
     for prefix in ("", "l", "r", "z"):
-        laid = routemod._carriers(job, plans[prefix], net)
+        laid = routemod._carriers(cat, job, plans[prefix], net)
         for e, on in zip(laid, nets[prefix]):
             local = e.key.rsplit("/", 1)[1]
             if prefix == "z":

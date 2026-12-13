@@ -970,7 +970,7 @@ def hand_link(src, dst, free, k=1, hands=("inserter", "long-handed-inserter"), a
 def hand_plan(mv, link=None):
     """A link's inserter (``hand_moves``' tuple) as a plan entity, facing its pickup."""
     q, name, g, arm = mv
-    e = {"name": name, "x": q[0] + 0.5, "y": q[1] + 0.5, "direction": g * 4, "role": "ins"}
+    e = {"name": name, "cell": (q[0], q[1]), "direction": g * 4, "role": "ins"}
     if link is not None:
         e["link"] = link
     if arm:
@@ -1873,9 +1873,8 @@ class LaneTree:
                     frozenset(steiner.split_tiles(s, mv[1])) not in split_at:
                 n, m = steiner.split_tiles(s, mv[1])
                 split_at.add(frozenset((n, m)))        # a merge: one splitter, two feeds
-                ents.append({"name": "splitter", "x": (n[0] + m[0]) / 2 + 0.5,
-                             "y": (n[1] + m[1]) / 2 + 0.5, "direction": _fdir(d), "role": "spine",
-                             "net": net})
+                ents.append({"name": "splitter", "cell": steiner.split_cell(n, m, d),
+                             "direction": _fdir(d), "role": "spine", "net": net})
             if ex:
                 ents.append(_ent("underground-belt", x, y, d, net, "output"))
             else:

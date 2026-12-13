@@ -391,7 +391,7 @@ def links(cat, job, grid, ctx):
             if got is None:
                 apart.add(tk)
                 continue
-            taken.add((int(got["x"] // 1), int(got["y"] // 1)))
+            taken.add(steinermod.plan_tile(got))
             hands.append((tk, got))
     rest = [t for t in cons.taps if t[0] in apart]
     if len(rest) == len(cons.taps):

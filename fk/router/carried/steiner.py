@@ -31,6 +31,7 @@ import os
 import time
 
 from fk.facts import arms as armsmod
+from fk.geom import cells as _cells
 
 __all__ = ["Grid", "COSTS", "ribbon", "split_tiles"]
 
@@ -111,10 +112,37 @@ def split_tiles(s, side):
     return n, (n[0] + DX[sh], n[1] + DY[sh])
 
 
+def split_cell(n, m, h):
+    """The origin cell (G11) of a splitter over tiles ``n`` and ``m`` heading ``h`` (0..3): the
+    one its other tile lies from as a north-facing splitter's west tile does, turned."""
+    ox, oy = _cells.turn(-1, 0, h)
+    n, m = tuple(n), tuple(m)
+    if (n[0] + ox, n[1] + oy) == m:
+        return n
+    assert (m[0] + ox, m[1] + oy) == n, (n, m, h)
+    return m
+
+
+def plan_tile(p):
+    """The tile under a plan entity's centre, as the router read it before cells: its cell, and
+    for a splitter the one of its two tiles east or south of its middle line, whichever way it
+    faces."""
+    x, y = p["cell"]
+    if "splitter" in p["name"]:
+        ox, oy = _cells.turn(-1, 0, int(p.get("direction") or 0) // 4)
+        return (max(x, x + ox), max(y, y + oy))
+    return (x, y)
+
+
+def plan_centre(cat, p):
+    """A plan entity's game centre, as the router keyed it before cells."""
+    return cat.centre_of(p["name"], p["cell"], int(p.get("direction") or 0))
+
+
 def _tap_ent(name, q, direction, arm, link):
     """A tap's plan entity; with its own vectors (3.0), ``pick``/``drop`` where they are not its
     direction's own (``fkcore.arms.canon``), and it faces its pickup."""
-    e = {"name": name, "x": q[0] + 0.5, "y": q[1] + 0.5, "direction": direction, "role": "ins",
+    e = {"name": name, "cell": (q[0], q[1]), "direction": direction, "role": "ins",
          "link": link}
     if arm:
         e["direction"] = armsmod.heading(arm[0])
@@ -123,7 +151,7 @@ def _tap_ent(name, q, direction, arm, link):
 
 
 def _ent(name, x, y, h, net, ug=None):
-    e = {"name": name, "x": x + 0.5, "y": y + 0.5, "direction": _fdir(h), "role": "spine", "net": net}
+    e = {"name": name, "cell": (x, y), "direction": _fdir(h), "role": "spine", "net": net}
     if ug:
         e["belt_to_ground_type"] = ug
     return e
