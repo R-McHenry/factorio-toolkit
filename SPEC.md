@@ -767,6 +767,10 @@ poles, roboports and beacons.
   never a connection.
 - **M28.** `set ENTITY: field = value` sets a game field of a named entity of the module's
   Literal. The value may be a parameter or an expression.
+- **M36.** A Literal's other parameters are put into its file where it writes `$name`.
+  `$name.underground`, `$name.splitter` and `$name.belt` put in the entity of that type that
+  runs at the belt speed of the entity `$name` names, read from the game's data. Where the game
+  has none at that speed, or more than one, it is an error that names the entity.
 
 **The library and free data**
 

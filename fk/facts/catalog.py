@@ -44,7 +44,7 @@ from . import pack as _pack
 
 __all__ = ["Catalog", "DEFAULT_PATH", "FLUID_PATH", "FUEL_USE_W", "FUEL_VALUE_J", "MINING_TIME",
            "MINING_RADIUS", "STEAM_PER_S", "HEAT_W", "REACTOR_FUEL_S", "CIRCUIT_WIRE_REACH",
-           "FluidBox", "PipeConn", "expected"]
+           "FluidBox", "PipeConn", "TIER_MATES", "expected"]
 
 #: The run's mod pack (env FK_PACK, :mod:`fkcore.pack`): its catalog is fkcore/data/packs/<pack>/,
 #: dumped from that game by tools/dump_catalog.lua + .py. Unset: the base game's measured fixture.
@@ -551,6 +551,29 @@ class Catalog:
         """Items/s on a fully compressed belt, both lanes."""
         return self.entity(name)["belt_speed"] * 60 * 8
 
+    def tier_mate(self, name, mate) -> str:
+        """The belt-family entity of type ``mate`` (a word of :data:`TIER_MATES`: ``belt``,
+        ``underground``, ``splitter``) that runs at the same ``belt_speed`` as ``name``, read
+        from the game's data, never from the name (M36, NOTES "An underground of the belt's
+        tier"). ``name`` keeps its quality: ``fast-transport-belt@rare`` -> ``underground`` ->
+        ``fast-underground-belt@rare``. Raises KeyError for an unknown entity and ValueError for
+        an unknown word, an entity with no belt speed, or no mate or more than one at that
+        speed."""
+        if mate not in TIER_MATES:
+            raise ValueError(f"{mate!r} is not a tier mate: one of {', '.join(TIER_MATES)}")
+        row = self.entity(name)
+        speed = row.get("belt_speed")
+        if speed is None:
+            raise ValueError(f"{name} has no belt speed, so it has no {mate} of its tier")
+        kind = TIER_MATES[mate]
+        found = sorted(n for n, r in self._entities.items()
+                       if r.get("type") == kind and r.get("belt_speed") == speed)
+        if len(found) != 1:
+            what = "no " + kind if not found else f"{len(found)} of type {kind} ({', '.join(found)})"
+            raise ValueError(f"{name} runs at belt speed {speed}, and the game has {what} at "
+                             "that speed")
+        return _quality.key(found[0], _quality.quality_of(name))
+
     def inserter_throughput(self, name="inserter"):
         """Items/s one inserter moves with hand size 1: ``60 * rotation_speed``.
 
@@ -590,6 +613,10 @@ class Catalog:
             self._items = frozenset(names)
         name = _quality.base(name)            # 4.1: an item at any quality is an item
         return name in self._items and not self.is_fluid(name)
+
+
+#: M36: the words a Literal file may write after ``$name.`` and the entity type each names
+TIER_MATES = {"belt": "transport-belt", "underground": "underground-belt", "splitter": "splitter"}
 
 
 def expected(prod) -> float:

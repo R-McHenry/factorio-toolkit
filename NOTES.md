@@ -37,6 +37,8 @@ Decisions:
 - `0ddfcfb` s: F1 gains two rows (a drop behind hands of its own kind takes the lane's room; a pick-up from a moving lane in a short net takes what passes while the hand is ready). Constants are fits: `LOCK_SHARE` 0.75, `MOVING_LANE_C` 0.52 (0.45 fits the small designs better but misses hourglass-uneven by 7%). The router lays a driver end again with more hands (up to 3x) where the judge finds it short on a busy lane; `any` nets are reckoned at one lane a belt; mod-redmod and chain-pmchain had their rewritten cells corrected to the prototype layout's; smelter-stack's ore3 gap is the full-speed-ask case. [judge pass 16]
 - `56988d6` s: the eleven remaining prototype designs carry no measured rate (bay-efbay's old end rates dropped); four are unadmitted because Lua mode makes less than the full-speed ask; chain-redchain is all research while bay-redbay is none. New language gaps: an underground of the belt's tier; a filtered pick off a mixed belt without a buffer. [corpus pass 17 in the entries]
 - `9f4040e` s: a shape is stored as its cells; an ordered upgrade moves the record's row at the call; W1 treats the oracle's and viewer's games as private.
+- `HEAD-M36` s (Rory cleared this gap: "Both your language gaps look okay to be fixed without input from me"): M36, new: a Literal file may write `$belt.underground`, `$belt.splitter`, `$belt.belt` for the entity of that type at the same belt speed, from the game's data; quality kept; none or several at that speed is an error. M36 also states Literal `$name` filling for the first time. Chosen over a parameter expression because M9 forbids catalog calls in expressions.
+- not built yet s: the filtered pick is designed with no new language word: a consumer takes only its connection's items, on any mixed belt; the router filters its hand, the judge treats an unfiltered pick as a leak; N9 holds for belt ends only. Proposed N14 and clauses for J1 and F1 go into SPEC.md when the router and judge do it. [Filtered pick off a mixed belt: design]
 
 ## Shape
 
@@ -1512,3 +1514,115 @@ Language proposals, written up and NOT built (each: the entries that want it):
   mode 2.522, 2.089: 100%, 99.7%, steady). chain-pmchain: oracle pm 0.75/s (the ask), but Lua mode
   makes 0.7389/s (twice), so admit refuses it as short by design; no ask changed (C4 corrections
   stop). For Rory: whether pm's ask stays 0.75 against Lua mode's 0.739 with the old cells.
+
+## An underground of the belt's tier (proposed M36): in code (2026-12-13)
+
+- Form: in a Literal file, `$name.underground`, `$name.splitter` and `$name.belt` put in the
+  entity of that type whose `belt_speed` is the speed of the entity `$name` names
+  (`Catalog.tier_mate`, `catalog.TIER_MATES`; `fk.design.literal.read`). The type and the speed
+  are the catalog's facts (`type`, `belt_speed`); no name is cut or joined. A quality on the name
+  is kept (`fast-transport-belt@rare` -> `fast-underground-belt@rare`, M35). No mate, or more than
+  one at the speed (a mod), an entity with no belt speed, or a word not in the three is the
+  finding `tier-mate`, which names the forms to write; the Literal reads nothing. `$name.` with
+  no word after it is the name and a period, as before.
+- Where: the Literal file, not the parameter expressions. An entity's name is spent only in a
+  Literal file (the core has no machine kinds, M6), and M9 keeps expressions free of calls into a
+  catalog. Rejected: `ug = $belt.underground` or `underground($belt)` as a parameter value (a
+  catalog call in an expression, a parser change, and a value kind of its own); a fourth word
+  `loader` (loaders are hidden in the base game; add it to `TIER_MATES` if a design wants one).
+- The five corpus entries with `ug` (chain-bluchain, bay-blubay, bay-pmbay, mod-redmod,
+  chain-pmchain) lay the same entities with `ug` dropped (checked in scratch: every entity's name,
+  attributes, cell and direction equal). Not applied: corpus\ is being re-measured. The Literal
+  instance's parameters lose `ug`, so the design's content key changes (stored steps re-run).
+- No library cell takes a belt parameter, so the library is unchanged.
+- Tests: tests\test_lang_tier_mate.py.
+
+## Filtered pick off a mixed belt: design (not built)
+
+Asked (corpus pass 17): chain-puchain's and bay-pubay's old designs took one item off a belt of
+two by a filter inserter; today such a consumer either stands behind a buffer, which cuts the ask
+(M34), or is laid unfiltered. Design only here: fk\router and fk\judge are another worker's.
+
+**What holds today (measured in scratch and pinned by tests\test_filtered_pick.py).** A stone
+furnace smelting iron (`Furnace<recipe=iron-plate, fuel=coal>`) takes by hand from a sushi belt of
+iron ore, copper ore and coal, with a library Buffer at the belt's end:
+- lang/design: no finding; the net is sushi; the furnace's connection is narrowed to `coal,
+  iron-ore` (N13); no `sushi-end` (a cell-port consumer is mid-belt, NOTES "Sushi nets ... in
+  code").
+- asks: `f1.feed` 0/s joining (N10); `pl` (the furnace's plates) asks 0.312/s, its nominal rate
+  (A2). With no buffer around the furnace nothing is cut downstream.
+- router: the furnace's hand `~mix/i0` is a fast inserter with no filter. `_filter_chest_taps`
+  filters a pick only into a chest; a pick into a machine is left to the machine (true for an
+  assembler, whose recipe limits what a hand puts in). A furnace takes any ore it smelts and a
+  burner any fuel (`Catalog.hand_takes`), so in the game this hand puts copper ore into the iron
+  furnace.
+- judge: complete. Its leak trace (`leaks.trace`) follows net labels, and the furnace is a
+  connection of `mix`, so copper ore (an item of `mix`) into it is no leak.
+- Lane pair (two nets, `iron-ore | copper-ore`, the furnace on `fe` only): the router does not
+  lay `fe`'s pick at all and the judge reports `net cu: short: f1.feed asked 0.312 can carry 0`,
+  a row of `fe` under `cu`'s name. Seen, not diagnosed (judge/crossing on lane pairs; for the
+  router/judge worker).
+
+**The design.** No new language form: the filter follows from the port's items. A consumer's
+connection takes the items its list holds (N13); the hand laid for it moves only those. Writing
+`in iron-ore, coal` already says it; a `filter` word would say it twice. A player who wants one
+item of several that a machine could take writes a port listing that one.
+
+It is not a sushi rule. It holds for any belt that brings a hand more items than its connection
+takes: a sushi net, a lane pair, two nets on one belt. This is F1's pick-up row read from the
+connection's side ("unless it is filtered or its target takes only one net's items").
+
+Beside N9 and M32-M34: a filtered pick is a mid-belt consumer. It is never an end, so N9 is
+unchanged: every end of a sushi belt is still a buffer that takes every item, and the items the
+pick leaves go on to it. The buffer stays the one place where flow is cut. A filtered pick cuts
+nothing. On a sushi net its row is owed joining only (N10). On a net that is not sushi its row
+is asked as any consumer's (A5, A9). Either way, the machine it feeds asks at its nominal rate
+(A2), so the nets the machine drives carry their asks. That is the point of leaving the buffer
+out: a machine held in a buffer has its out port read as a supply with no rate (M34), and the
+asks downstream are lost.
+
+**Spec sentences proposed** (not in SPEC.md):
+- N14 (part 4, after N13): "A consumer takes only the items its connection takes (N13), whatever
+  else its belt carries. The router lays its inserter filtered to those items wherever the belt
+  brings an item the inserter's target would also take; a furnace takes any item it smelts, a
+  burner any fuel, a chest anything. Where the connection's items are more than the inserter
+  has filter slots, it is reported. Such a consumer stands anywhere along the belt and need not
+  be a buffer: N9 holds for the belt's ends."
+- J1, one clause added to the leak: "...; no item reaches a connection that does not take it,
+  even an item of the connection's own net; ..."
+- F1, the pick-up row: "both lanes, of every item its target takes. An inserter taking from a
+  belt with two nets merges them unless it is filtered or its target takes only one net's
+  items" (unchanged words; "of every item its target takes" added, so the table states the
+  physics the router and the judge already read through `hand_takes`).
+- N9 is not changed. This confirms two calls Rory has not seen ("a mid-belt consumer need not be
+  a buffer", "an edge-port consumer is a belt end").
+
+**Work per package.**
+- lang / design: none. The connection's items are already its port's, narrowed to the net
+  (`_Elab.sushi`, set names by `sets.takes_all`).
+- asks: none. Sushi rows are 0 (N10); other rows as now.
+- router: one rule in place of `_filter_chest_taps`. Every route inserter that picks from a belt
+  and drops into a target `T` gets a filter of `conn_items` when `belt_items ∩
+  hand_takes(T) ⊄ conn_items`. `belt_items` are the items the lane trace puts on the belt it
+  picks from (every net's), `conn_items` are its connection's items, and `hand_takes(chest)` is
+  everything. More items than `_filter_slots` is a report line, as now. A pick into an assembler
+  whose recipe takes nothing else on the belt stays unfiltered, so no corpus layout changes
+  unless it picked a second ore or a fuel. `_hand_leaves` and `_leak` (connect.py) read a
+  filtered hand as leaving every item outside its filter. The router then lays the pick rather
+  than steering away from the shared belt.
+- judge: `leaks.trace` holds what a hand puts into a machine against the items its connection
+  takes, not only against the net's label. An item that reaches a consumer's machine and is not
+  in that connection's items is a leak (the J1 clause), on a sushi net too. `trace_items`
+  already stops an item at a filter. `reach` (N10) needs nothing.
+
+**Tests that would prove it** (in tests\test_filtered_pick.py; the router and judge ones are
+marked `xfail` and fail today for the reasons above):
+- `test_N9_N13_a_mid_belt_pick_of_some_items_needs_no_buffer` (passes)
+- `test_N10_A2_the_pick_is_joining_only_and_the_machine_still_asks` (passes)
+- `test_N14_the_hand_is_filtered_to_its_connections_items` (xfail: router)
+- `test_J1_a_filtered_pick_off_the_mixed_belt_is_no_leak` (passes: a filter set by hand)
+- `test_J1_an_unfiltered_pick_that_takes_an_item_its_connection_does_not_is_a_leak` (xfail: judge)
+- To add with the router work: a lane pair `iron-ore | copper-ore`, the iron furnace on `fe`
+  only, routed complete with a filtered hand and `fe`'s asks met. Also a pick off that pair belt
+  into a plain chest (no buffer) taking `copper-ore` with `rate=` on its `fill`, asked and met.
+  chain-puchain's own failure is the pair-port judging recorded in its entry, not this.

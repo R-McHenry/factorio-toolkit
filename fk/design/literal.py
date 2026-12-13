@@ -7,7 +7,9 @@ They are the player's (S3). A Literal has no ports and is never a connection.
 
 A Literal's other parameters are put into the file's text where it writes ``$name``, before it
 is read, so one entity list serves a family of machines (``Literal<file="machine.ent",
-entity=$entity, recipe=$recipe>``). See NOTES.md.
+entity=$entity, recipe=$recipe>``). See NOTES.md. ``$name.underground``, ``$name.splitter``
+and ``$name.belt`` put in the entity of that type that runs at the belt speed of the entity
+``$name`` names (M36): one ``belt`` parameter sets a cell's belts, undergrounds and splitters.
 """
 from __future__ import annotations
 
@@ -17,7 +19,8 @@ from ..report import Finding
 
 __all__ = ["read", "machine_of"]
 
-_PARAM = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)")
+#: ``$name``, or ``$name.MATE`` (M36): the entity of ``MATE``'s type at the speed of name's belt
+_PARAM = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)(?:\.([A-Za-z_][A-Za-z0-9_]*))?")
 
 
 def read(path: str, params: dict, node, catalog):
@@ -44,6 +47,18 @@ def read(path: str, params: dict, node, catalog):
                                  advice=f'Literal<file=..., {m.group(1)}=...>'))
             return m.group(0)
         s = str(v)
+        if m.group(2):                  # M36: $name.MATE, the entity of name's tier
+            from ..facts.catalog import TIER_MATES
+            try:
+                return catalog.tier_mate(s, m.group(2))
+            except (KeyError, ValueError) as err:
+                msg = str(err) if isinstance(err, ValueError) else f"{s} is no entity"
+                found.append(Finding("tier-mate", path, f"the file writes {m.group(0)}: {msg}",
+                                     step="elaborate",
+                                     advice=" or ".join(f"${m.group(1)}.{w}" for w in TIER_MATES)
+                                     + f", with ${m.group(1)} a belt, an underground or a "
+                                     "splitter"))
+                return m.group(0)
         # a list is written with no spaces, so it stays one attribute value: [a,b]
         return s.replace(", ", ",") if s[:1] == "[" else s
     text = _PARAM.sub(put, raw)
