@@ -7,32 +7,60 @@ is its first cell's origin; cell k's path is ``<stack>/<k>``.
 
 A cell's other ports are named by index: ``s[k].p``, ``s[-1].p`` for the last cell, ``s[*].p``
 for every cell. A port that neither mates nor is named by a net is reported as a warning (M22).
+
+The expansion itself is in ``fk.design.elaborate`` (``_Elab.stack``): it elaborates cell 0,
+asks this module for the pairs and the step, and places the other cells.
 """
 from __future__ import annotations
 
-__all__ = ["mating", "step_of", "expand", "index"]
+from ..geom import cells as C
+
+__all__ = ["mating", "step_of", "index"]
 
 
-def mating(module_ports) -> tuple:
-    """The mating pairs of a cell module's ports: ((out port, in port), ...). Two edge ports mate
-    when they carry the same items on opposite sides, one ``out`` and one ``in``."""
-    # STUB: pair the ports; report a module with no pair as a finding (the step is unknown)
-    raise NotImplementedError
+def mating(ports, node) -> tuple:
+    """The mating pairs of a cell module's ports: ``([(out port, in port), ...], [messages])``.
+
+    Two pinned edge ports mate when one is ``out`` and the other ``in``, they carry the same
+    items, and they stand on opposite sides (the out port's side faces the in port's).
+    """
+    edge = [p for p in ports if p.kind == "edge" and p.edge is not None]
+    outs = sorted((p for p in edge if p.way == "out"), key=lambda p: p.name)
+    ins = sorted((p for p in edge if p.way == "in"), key=lambda p: p.name)
+    pairs, used = [], set()
+    for o in outs:
+        (_, oside) = o.edge.at(node)
+        for i in ins:
+            if i.path in used:
+                continue
+            (_, iside) = i.edge.at(node)
+            if iside == C.turn_side(oside, 2) and i.items == o.items:
+                pairs.append((o, i))
+                used.add(i.path)
+                break
+    msgs = [] if pairs else ["the cell module has no mating pair of ports (an out and an in "
+                             "edge port with the same items on opposite sides): the step "
+                             "between cells is unknown (M21)"]
+    return pairs, msgs
 
 
-def step_of(pairs):
-    """The step from one cell to the next, in the Stack's own cells, from its mating pairs. Every
-    pair must give the same step; a disagreement is a finding."""
-    # STUB: out edge's far cell minus in edge's cell, for each pair
-    raise NotImplementedError
-
-
-def expand(stack_instance, cell_module, n: int):
-    """The Stack's cell instances, the nets its mated pairs make, and the findings."""
-    # STUB: n instances at k * step; one net for each mated pair between cell k and k+1
-    # TEST: M21 the step between cells follows from the mating and from nothing else
-    # TEST: M21 a Stack turned by rot r grows from its origin, turned
-    raise NotImplementedError
+def step_of(pairs, node) -> tuple:
+    """The step from one cell to the next, ``((dx, dy) or None, [messages])``, in the Stack's own
+    cells. Every pair must give the same step."""
+    steps = []
+    for o, i in pairs:
+        (ox, oy), oside = o.edge.at(node)
+        (ix, iy), _ = i.edge.at(node)
+        sx, sy = C.side_step(oside)
+        steps.append((ox + sx - ix, oy + sy - iy))     # next cell's in edge on this cell's out edge
+    if not steps:
+        return None, []
+    if len(set(steps)) > 1:
+        return None, ["the mating pairs give different steps between cells: "
+                      + ", ".join(f"{o.name}->{i.name} {s}" for (o, i), s in zip(pairs, steps))]
+    if steps[0] == (0, 0):
+        return None, ["the mating gives a step of (0, 0)"]
+    return steps[0], []
 
 
 def index(ref_index, n: int) -> tuple:
@@ -44,4 +72,6 @@ def index(ref_index, n: int) -> tuple:
         raise IndexError(f"cell [{ref_index}] of a Stack of {n}")
     return (k,)
 
+# TEST: M21 the step between cells follows from the mating and from nothing else
+# TEST: M21 a Stack turned by rot r grows from its origin, turned
 # TEST: M22 s[k].p, s[-1].p and s[*].p; an unmated, unnamed port is a warning

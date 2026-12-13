@@ -1,15 +1,49 @@
-"""Conditions of a plan (K3, K7, K9, K16).
+"""Conditions of a plan (K3, K7, K9, K16, K20).
 
-A condition is tests joined by ``and`` / ``or`` with parentheses. A test reads the game: an
-item's count made or held, research done, the game's time, a named action being done, or what a
-named action pasted being built (K16). Each test keeps what the game read at its last look, for
-the line a statement never done gets (K9).
+A condition is tests joined by ``and`` / ``or`` with parentheses (``and`` binds tighter). A test
+reads a ``Look``: an item's count made, used or held, what stands or is a ghost, research done,
+the game's time, a named action being done, or what a named action pasted being built (K16).
+Each test keeps what the game read at its last look, for the line a statement never done gets
+(K9).
+
+    made ITEM [OP N]      what the force has made of ITEM (N defaults to >= 1)
+    used ITEM [OP N]      what it has used
+    have ITEM [OP N]      made less used
+    stands NAME [OP N]    entities of NAME standing
+    ghosts [NAME] OP N    ghosts, of NAME or all
+    research TECH         the technology is researched
+    done NAME             the named action has acted
+    built NAME            what the named action laid is no longer a ghost
+    time OP TIME          the game's time, as ``8h``, ``90m``
+
+``OP`` is one of ``>= <= > < == !=``; a test may be written without spaces (``ghosts<=0``) or
+with a colon after its first word (``made:iron-plate>=100``). No name is built in: an item or an
+entity no one listed is counted all the same (K20).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, field
 
-__all__ = ["Test", "Cond", "parse_cond", "holds"]
+__all__ = ["Look", "Test", "Cond", "parse_cond", "holds", "cond_text", "tests_of"]
+
+_OPS = (">=", "<=", "==", "!=", ">", "<")
+_SPLIT = re.compile(r"(>=|<=|==|!=|>|<|=)")
+_KINDS = ("made", "used", "have", "stands", "ghosts", "research", "done", "built", "time")
+
+
+@dataclass(frozen=True)
+class Look:
+    """What the game read at one look (K7): all a condition may test."""
+    tick: int = 0
+    made: dict = field(default_factory=dict)        # {item: count made}
+    used: dict = field(default_factory=dict)        # {item: count used}
+    stands: dict = field(default_factory=dict)      # {entity name: count standing}
+    ghosts: dict = field(default_factory=dict)      # {entity name: count of ghosts}
+    researched: frozenset = frozenset()             # technologies done
+    done: frozenset = frozenset()                   # named actions that have acted
+    built: frozenset = frozenset()                  # named actions whose paste is built
+    ghost_cells: frozenset = frozenset()            # {(cell, name)} of ghosts, for "built"
 
 
 @dataclass(frozen=True)
@@ -19,6 +53,11 @@ class Test:
     op: str = ">="
     value: float = 1
 
+    def text(self) -> str:
+        if self.subject.split(" ")[0] in ("research", "done", "built"):
+            return self.subject
+        return f"{self.subject} {self.op} {self.value:g}"
+
 
 @dataclass(frozen=True)
 class Cond:
@@ -26,14 +65,199 @@ class Cond:
     text: str = ""
 
 
+def _normal(tokens):
+    """Condition words with attached operators and colons split apart."""
+    out = []
+    for w in tokens:
+        if w in ("(", ")") or w.startswith('"'):
+            out.append(w)
+            continue
+        parts = [p for p in _SPLIT.split(w) if p]
+        if len(parts) == 1 and ":" in parts[0] and parts[0].split(":", 1)[0] in _KINDS:
+            a, b = parts[0].split(":", 1)
+            parts = [a] + ([b] if b else [])
+        elif len(parts) > 1 and ":" in parts[0] and parts[0].split(":", 1)[0] in _KINDS:
+            a, b = parts[0].split(":", 1)
+            parts = [a] + ([b] if b else []) + parts[1:]
+        out.extend("==" if p == "=" else p for p in parts)
+    return out
+
+
+def _number(word):
+    from .plan import ticks_of
+    try:
+        return float(word)
+    except ValueError:
+        pass
+    try:
+        return float(ticks_of(word))
+    except ValueError:
+        raise ValueError(f"{word!r}: a number, or a time like 8h or 90m") from None
+
+
 def parse_cond(tokens, pos: int = 0):
-    """Tokens -> (Cond, next position). A ``(`` here belongs to the condition (K2)."""
-    # STUB
-    raise NotImplementedError
+    """Tokens -> (Cond, next position). A ``(`` here belongs to the condition (K2). Stops at a
+    token that no test or ``and`` / ``or`` can continue with."""
+    raw = list(tokens)
+    start = pos
+    words = _normal(raw[pos:])
+    # positions in `words` map back to `raw` by consuming raw words one at a time
+    ends, k = [], 0
+    for i, w in enumerate(raw[pos:]):
+        k += len(_normal([w]))
+        ends.append(k)
+    state = {"i": 0}
+
+    def peek():
+        return words[state["i"]] if state["i"] < len(words) else None
+
+    def take():
+        w = peek()
+        state["i"] += 1
+        return w
+
+    def expr():
+        left = term()
+        while peek() == "or":
+            take()
+            left = ("or", left, term())
+        return left
+
+    def term():
+        left = factor()
+        while peek() == "and":
+            take()
+            left = ("and", left, factor())
+        return left
+
+    def factor():
+        w = peek()
+        if w is None:
+            raise ValueError("a condition is missing a test")
+        if w == "(":
+            take()
+            e = expr()
+            if take() != ")":
+                raise ValueError("a `(` of a condition is never closed")
+            return e
+        return ("test", test())
+
+    def test():
+        kind = take()
+        if kind not in _KINDS:
+            raise ValueError(f"{kind}: a test is one of {', '.join(_KINDS)}")
+        if kind in ("research", "done", "built"):
+            name = take()
+            if name is None or name in ("and", "or", "(", ")"):
+                raise ValueError(f"{kind} takes a name")
+            return Test(f"{kind} {name}", "==", 1)
+        name = None
+        if kind in ("made", "used", "have", "stands"):
+            name = take()
+            if name is None or name in ("and", "or", "(", ")") or name in _OPS:
+                raise ValueError(f"{kind} takes an item or entity name")
+        elif kind == "ghosts" and peek() not in (None, "and", "or", "(", ")") \
+                and peek() not in _OPS:
+            name = take()
+        subject = f"{kind} {name}" if name else kind
+        if peek() in _OPS:
+            op = take()
+            w = take()
+            if w is None:
+                raise ValueError(f"{subject} {op} takes a number")
+            return Test(subject, op, _number(w))
+        if kind in ("ghosts", "time"):
+            if kind == "time" and peek() not in (None, "and", "or", ")"):
+                return Test(subject, ">=", _number(take()))
+            raise ValueError(f"{kind} takes a comparison: {kind} <= 0" if kind == "ghosts"
+                             else "time takes a time: time >= 2h")
+        return Test(subject, ">=", 1)
+
+    tree = expr()
+    used = state["i"]
+    nxt = pos
+    for i, e in enumerate(ends):
+        if e <= used:
+            nxt = pos + i + 1
+    text = " ".join(raw[start:nxt])
+    return Cond(tree, text), nxt
 
 
-def holds(cond: Cond, look) -> tuple:
-    """(does it hold, ((test, what the game read, held), ...)) at one look."""
-    # STUB
-    # TEST: K16 a condition waits on a named action being done, or on its paste being built
-    raise NotImplementedError
+def cond_text(cond: Cond) -> str:
+    return cond.text or _tree_text(cond.tree)
+
+
+def _tree_text(t):
+    if t[0] == "test":
+        return t[1].text()
+    sep = " and " if t[0] == "and" else " or "
+    return "(" + sep.join(_tree_text(x) for x in t[1:]) + ")"
+
+
+def tests_of(cond: Cond) -> tuple:
+    """Every test of a condition, in order."""
+    out = []
+
+    def go(t):
+        if t[0] == "test":
+            out.append(t[1])
+        else:
+            go(t[1])
+            go(t[2])
+    go(cond.tree)
+    return tuple(out)
+
+
+def _count(d, name):
+    return float((d or {}).get(name, 0) or 0)
+
+
+def _read(test: Test, look: Look) -> float:
+    kind, _, name = test.subject.partition(" ")
+    if kind == "made":
+        return _count(look.made, name)
+    if kind == "used":
+        return _count(look.used, name)
+    if kind == "have":
+        return _count(look.made, name) - _count(look.used, name)
+    if kind == "stands":
+        return _count(look.stands, name)
+    if kind == "ghosts":
+        return sum(float(v) for v in look.ghosts.values()) if not name \
+            else _count(look.ghosts, name)
+    if kind == "research":
+        return 1.0 if name in look.researched else 0.0
+    if kind == "done":
+        return 1.0 if name in look.done else 0.0
+    if kind == "built":
+        return 1.0 if name in look.built else 0.0
+    if kind == "time":
+        return float(look.tick)
+    raise ValueError(test.subject)
+
+
+def _cmp(a, op, b):
+    return {">=": a >= b, "<=": a <= b, ">": a > b, "<": a < b, "==": a == b,
+            "!=": a != b}[op]
+
+
+def holds(cond: Cond, look: Look) -> tuple:
+    """(does it hold, ((test text, what the game read, held), ...)) at one look. Every test is
+    read, so a statement never done can say what each one found (K9)."""
+    seen = []
+
+    def go(t):
+        if t[0] == "test":
+            test = t[1]
+            v = _read(test, look)
+            ok = _cmp(v, test.op, test.value)
+            seen.append((test.text(), v, ok))
+            return ok
+        a, b = go(t[1]), go(t[2])
+        return (a and b) if t[0] == "and" else (a or b)
+    ok = go(cond.tree)
+    return ok, tuple(seen)
+
+
+# TEST: K16 a condition waits on a named action being done, or on its paste being built
+# TEST: K20 a test on an item no list names counts it

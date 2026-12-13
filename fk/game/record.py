@@ -3,12 +3,22 @@
 Each entity's key, its net, and the paste or call that laid it. It is kept with the game folder
 (``<folder>/record.jsonl``) and is the only source for "this is the toolkit's". The record
 informs; it removes nothing.
+
+A row is keyed by origin cell and name (L2): a later write over the same cell and name takes the
+row over, a removal drops it.
 """
 from __future__ import annotations
 
+import json
+import os
 from dataclasses import dataclass
 
-__all__ = ["Row", "Record", "load", "save", "update", "dropped"]
+from ..layout import key_owner
+from .match import placed
+
+__all__ = ["Row", "Record", "load", "save", "update", "dropped", "FILE"]
+
+FILE = "record.jsonl"
 
 
 @dataclass(frozen=True)
@@ -25,33 +35,69 @@ class Row:
 class Record:
     rows: tuple = ()
 
+    def _index(self) -> dict:
+        idx = self.__dict__.get("_idx")
+        if idx is None:
+            idx = {(r.cell, r.name): r for r in self.rows}
+            object.__setattr__(self, "_idx", idx)       # a cache of this value, not a field
+        return idx
+
     def at(self, cell, name) -> Row | None:
-        for r in self.rows:
-            if r.cell == tuple(cell) and r.name == name:
-                return r
-        return None
+        return self._index().get((tuple(cell), name))
+
+    def keys(self) -> tuple:
+        return tuple(r.key for r in self.rows)
 
 
 def load(folder: str) -> Record:
-    # STUB
-    raise NotImplementedError
+    """The record of a game folder; empty when there is none."""
+    path = os.path.join(folder, FILE)
+    if not os.path.exists(path):
+        return Record()
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            d = json.loads(line)
+            rows.append(Row(tuple(d["cell"]), d["name"], d["key"], d.get("net"), d.get("by", ""),
+                            int(d.get("tick", 0))))
+    return Record(tuple(rows))
 
 
 def save(record: Record, folder: str):
-    # STUB
-    raise NotImplementedError
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, FILE), "w", encoding="utf-8", newline="\n") as f:
+        for r in sorted(record.rows, key=lambda r: (r.cell[1], r.cell[0], r.name)):
+            f.write(json.dumps({"cell": list(r.cell), "name": r.name, "key": r.key, "net": r.net,
+                                "by": r.by, "tick": r.tick}, sort_keys=True) + "\n")
+
+
+def _net(key: str) -> str | None:
+    owner = key_owner(key)
+    return owner[1:] if owner.startswith("~") else None
 
 
 def update(record: Record, changed) -> Record:
     """The record after a write: rows added for what it laid, rows dropped for what it
     removed."""
-    # STUB: from the prototype's own.update
-    raise NotImplementedError
+    rows = {(r.cell, r.name): r for r in record.rows}
+    for cell, name in changed.removed:
+        rows.pop((tuple(cell), name), None)
+    for cell, name, key in changed.laid:
+        rows[(tuple(cell), name)] = Row(tuple(cell), name, key, _net(key),
+                                        getattr(changed, "by", "") or changed.call, changed.tick)
+    return Record(tuple(rows.values()))
 
 
 def dropped(record: Record, layout, at=(0, 0, 0)) -> tuple:
-    """The rows the record has that the layout no longer holds (X11)."""
-    # STUB: own.dropped
-    raise NotImplementedError
+    """The rows the record has that the layout no longer holds (X11): rows laid by a paste of
+    this layout's name (every row when the layout has none) whose cell and name the layout,
+    pasted at ``at``, no longer has."""
+    lay = placed(layout, at)
+    have = {(tuple(lay.xy(e)), e.name) for e in lay.entities.values()}
+    scope = (lambda r: r.by == layout.name) if layout.name else (lambda r: True)
+    return tuple(r for r in record.rows if scope(r) and (r.cell, r.name) not in have)
 
 # TEST: X17 there is one record; an entity is the toolkit's exactly when the record has it

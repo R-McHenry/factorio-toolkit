@@ -60,8 +60,11 @@ class Run:
         self.findings: list = []        # every finding of every step, in order
         self.steps: list = []           # (name, key, seconds, reused)
         self.misses: list = []          # patch names that missed (B15)
+        self.results: list = []         # (step name, result) of the steps that write files
         self.verdict = None             # the last Judged's verdict
         self.last = None                # (step name, result) of the last step, for J5
+        self.seen: dict = {}            # the latest design, ask table, layout and routes a step
+                                        # returned: what the closing judge reads (J5), no more
         self.stop_file = os.path.join(out, "stop")
 
     # -- progress and stop (B6) ---------------------------------------------------------------
@@ -81,17 +84,43 @@ class Run:
         with open(os.path.join(self.out, name + ".txt"), "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(lines) + ("\n" if lines else ""))
 
+    def note(self, result):
+        """Remember the last step's result for the closing judge (J5)."""
+        kind = type(result).__name__
+        if kind == "Design":
+            self.seen["design"] = result
+        elif kind == "AskTable":
+            self.seen["table"] = result
+        elif kind == "Routed":
+            self.seen["routed"] = result
+        lay = getattr(result, "layout", None)
+        if lay is not None and kind not in ("Design", "Cover"):
+            self.seen["layout"] = lay
+
     # -- the closing verdict (J5) ---------------------------------------------------------------
 
     def close(self) -> str:
         """End the build with the verdict line. When the script did not call the judge, judge
         the last step's result as saved."""
-        # STUB: if self.verdict is None and self.last holds a layout: find the design and the ask
-        # table among the saved results the last step came from and call fk.judge.judge; fold
-        # findings with a shortfall class into the counts; write out/findings.txt and say the
-        # verdict line
         # TEST: J5 a script that never calls judge still ends with a verdict line
-        raise NotImplementedError
+        from ..judge.table import Verdict
+        if self.verdict is None:
+            design, table, layout = (self.seen.get(k) for k in ("design", "table", "layout"))
+            if design is not None and table is not None and layout is not None:
+                from ..judge.calls import judge
+                judged = judge(design, layout, table, routed=self.seen.get("routed"))
+                self.findings.extend(judged.findings)
+                self.report("judge", list(judged.lines))
+                self.verdict = judged.verdict
+            else:
+                # nothing to judge: no step returned a design, an ask table and a layout
+                self.verdict = Verdict(not any(f.cls for f in self.findings))
+        self.report("findings", [f.text() for f in self.findings])
+        for name in self.misses:                                    # B15
+            self.say(f"patch {name}: missed its target")
+        line = self.verdict.line()
+        self.say(line)
+        return line
 
 
 def say(line: str):
@@ -149,6 +178,9 @@ def step(name: str, *, save: bool = True, judged: bool = False):
             run.report(name, list(getattr(got, "lines", ())))
             run.say(f"{name}: {len(fs)} findings, {secs:.1f}s" + (" (saved)" if reused else ""))
             run.last = (name, got)
+            run.note(got)
+            if not save:
+                run.results.append((name, got))
             if judged:
                 run.verdict = got.verdict
             return got
@@ -172,10 +204,38 @@ def run_script(script: str, out: str | None = None, *, fresh: bool = False, argv
 
     With no script path that exists, the default build runs (B5).
     """
-    # STUB: make Run(out or <script folder>/out), set _current, runpy.run_path(script,
-    # run_name="__main__") with sys.argv set, catch Stopped, then run.close(); FkSyntaxError and
-    # Broken propagate as the only things that stop a build by themselves (J6)
     # TEST: B6 progress from every step; a stop request is honoured between steps and nets
     # TEST: B20 the four duties; B21 the script's values equal a bare run's
     # TEST: J6 a finding of any code does not stop the build
-    raise NotImplementedError
+    import runpy
+    import sys
+    if not script or not os.path.exists(script) or script.endswith(".fk"):      # B5
+        source = [script] if script else []
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "default_build.py")
+        argv = tuple(source) + tuple(argv)
+        base = os.path.dirname(os.path.abspath(source[0])) if source else os.getcwd()
+    else:
+        base = os.path.dirname(os.path.abspath(script))
+    run = Run(out or os.path.join(base, "out"), fresh=fresh, echo=echo)
+    if os.path.exists(run.stop_file):
+        os.remove(run.stop_file)                 # a stop request is for the build it was sent to
+    token = _current.set(run)
+    old_argv = sys.argv
+    stopped = False
+    try:
+        sys.argv = [script, *argv]
+        # FkSyntaxError and Broken propagate: the only things that stop a build by themselves (J6)
+        runpy.run_path(script, run_name="__main__")
+    except Stopped as e:
+        stopped = True
+        run.say(f"stopped: {e}")
+    finally:
+        sys.argv = old_argv
+        _current.reset(token)
+    token = _current.set(None)                   # the closing judge runs bare: nothing saved twice
+    try:
+        run.close()
+    finally:
+        _current.reset(token)
+    written = [r.path for n, r in run.results if n == "write_layout"]
+    return BuildResult(written, run.findings, run.verdict, run.steps, stopped)

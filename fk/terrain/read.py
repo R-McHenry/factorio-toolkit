@@ -1,23 +1,185 @@
 """A game's map -> a terrain file (Z2).
 
 An area in, a terrain file out. The call changes nothing in the game and generates no chunk:
-cells of chunks not yet generated are listed as such (Z1).
+the Lua asks ``is_chunk_generated`` first and reads nothing of a chunk that is not, and the
+cells of such chunks are listed as ``ungenerated`` (Z1). The read goes one chunk at a time, one
+kind of thing at a time, and a reply that would be too long for the link is taken in slices.
+
+The Lua answers in game positions; every position is turned into a cell here, through
+``fk.geom.boundary`` (G7). Nothing here draws a conclusion from the ground (Z4): which tiles
+block is the game's own collision mask, the rest is what the game lists.
 """
 from __future__ import annotations
 
-__all__ = ["read_terrain", "lua_read"]
+import json
+
+from ..geom import boundary
+from ..report import Broken, Misuse
+from .file import Terrain
+
+__all__ = ["read_terrain", "lua_read", "KINDS", "REFERENCE", "CHUNK", "SLICE"]
+
+#: tiles per chunk side
+CHUNK = 32
+#: bytes of items one reply may hold (the link's one-packet answer is about 4 KB)
+SLICE = 3000
+#: Entities whose collision masks decide which tiles block: what factories are built of.
+REFERENCE = ("assembling-machine-1", "transport-belt", "underground-belt", "splitter",
+             "fast-inserter", "medium-electric-pole", "electric-mining-drill", "stone-furnace")
+#: the kinds of thing read, in the order they are read
+KINDS = ("blocked", "resource", "cliff", "tree", "rock", "nest")
 
 
-def lua_read(surface: str, box) -> str:
-    """The Lua that reads tiles, resources, cliffs, trees, rocks and nests of a box, one chunk
-    at a time, skipping chunks that are not generated."""
-    # STUB: the prototype's terrain.lua_block, without the generate request
-    raise NotImplementedError
+def _q(s) -> str:
+    return json.dumps(str(s))
 
 
-def read_terrain(game, area, surface: str = "nauvis"):
-    """Read the ground of ``area`` (a box or ``X0,Y0,X1,Y1``) from a game (a ``fk.game.Game``).
-    Returns a ``Terrain``."""
-    # STUB: the prototype's terrain.read / merge, positions through geom.boundary.cell_of
+def lua_read(surface: str, box, kind: str = "blocked", start: int = 0) -> str:
+    """The Lua that reads one ``kind`` of thing in ``box`` (cells, first and last, inside one
+    chunk), from item ``start`` on. It prints ``ungenerated`` and nothing else for a chunk that
+    is not generated; otherwise ``ok``, then items one per line, then ``next <n>`` (more items,
+    from n) or ``done``. It generates nothing and changes nothing."""
+    if kind not in KINDS:
+        raise Misuse(f"terrain kind {kind!r}: one of {', '.join(KINDS)}")
+    x0, y0, x1, y1 = (int(v) for v in box)
+    # the game's area: its far corner is the far edge of the last cell
+    refs = ", ".join(_q(n) for n in REFERENCE)
+    return f"""
+local s = game.get_surface({_q(surface)})
+if not s then rcon.print('no surface') return end
+local x0, y0, x1, y1 = {x0}, {y0}, {x1 + 1}, {y1 + 1}
+if not s.is_chunk_generated({{math.floor(x0 / {CHUNK}), math.floor(y0 / {CHUNK})}}) then
+  rcon.print('ungenerated') return
+end
+local A = {{{{x0, y0}}, {{x1, y1}}}}
+local function inside(p) return p.x >= x0 and p.x < x1 and p.y >= y0 and p.y < y1 end
+local kind, start, budget = {_q(kind)}, {int(start)}, {SLICE}
+local items = {{}}
+local function ent(types, extra, fmt)
+  local f = {{area = A, type = types}}
+  for k, v in pairs(extra or {{}}) do f[k] = v end
+  for _, e in pairs(s.find_entities_filtered(f)) do
+    if inside(e.position) then items[#items + 1] = fmt(e) end
+  end
+end
+local function pos(e) return string.format('%.4f %.4f', e.position.x, e.position.y) end
+if kind == 'blocked' then
+  local ref = {{}}
+  for _, n in pairs({{{refs}}}) do
+    local p = prototypes.entity[n]
+    if p then for l in pairs(p.collision_mask.layers) do ref[l] = true end end
+  end
+  local names = {{}}
+  for name, tp in pairs(prototypes.tile) do
+    for l in pairs(tp.collision_mask.layers) do if ref[l] then names[#names + 1] = name break end end
+  end
+  local found = {{}}
+  if #names > 0 then
+    for _, t in pairs(s.find_tiles_filtered{{area = A, name = names}}) do
+      found[#found + 1] = {{t.name, t.position.x, t.position.y}}
+    end
+  end
+  table.sort(found, function(a, b)
+    if a[1] ~= b[1] then return a[1] < b[1] end
+    if a[3] ~= b[3] then return a[3] < b[3] end
+    return a[2] < b[2] end)
+  local run
+  for _, f in ipairs(found) do
+    if run and run[1] == f[1] and run[3] == f[3] and run[2] + run[4] == f[2] then
+      run[4] = run[4] + 1
+    else
+      run = {{f[1], f[2], f[3], 1}}
+      items[#items + 1] = run
+    end
+  end
+  for i, r in ipairs(items) do items[i] = r[1] .. ' ' .. r[2] .. ' ' .. r[3] .. ' ' .. r[4] end
+elseif kind == 'resource' then
+  ent('resource', nil, function(e) return e.name .. ' ' .. pos(e) .. ' ' .. e.amount end)
+elseif kind == 'cliff' then
+  ent('cliff', nil, pos)
+elseif kind == 'tree' then
+  ent('tree', nil, pos)
+elseif kind == 'rock' then
+  ent('simple-entity', nil, function(e) return e.name .. ' ' .. pos(e) end)
+elseif kind == 'nest' then
+  ent({{'unit-spawner', 'turret'}}, {{force = 'enemy'}}, function(e) return e.name .. ' ' .. pos(e) end)
+end
+table.sort(items)
+local out, used, i = {{'ok'}}, 0, start + 1
+while i <= #items and used + #items[i] + 1 <= budget do
+  out[#out + 1] = items[i]
+  used = used + #items[i] + 1
+  i = i + 1
+end
+if i <= #items and i == start + 1 then out[#out + 1] = items[i] i = i + 1 end
+out[#out + 1] = (i <= #items) and ('next ' .. (i - 1)) or 'done'
+rcon.print(table.concat(out, '\\n'))
+"""
+
+
+def _ask(game, surface, box, kind) -> list | None:
+    """All items of one kind in one chunk-sized box, taken in slices; None for a chunk that
+    is not generated."""
+    items, start = [], 0
+    while True:
+        reply = game.lua(lua_read(surface, box, kind, start)).strip()
+        lines = reply.splitlines()
+        if lines and lines[0] == "ungenerated":
+            return None
+        if not lines or lines[0] != "ok" or lines[-1] != "done" and not lines[-1].startswith("next "):
+            raise Broken(f"terrain read of {box} ({kind}) failed: {reply[:200]!r}")
+        items += lines[1:-1]
+        if lines[-1] == "done":
+            return items
+        start = int(lines[-1].split()[1])
+
+
+def _box(area) -> tuple:
+    if isinstance(area, str):
+        area = area.split(",")
+    try:
+        x0, y0, x1, y1 = (int(v) for v in area)
+    except (TypeError, ValueError):
+        raise Misuse(f"area {area!r}: a box x0,y0,x1,y1 of whole cells") from None
+    if x1 < x0 or y1 < y0:
+        raise Misuse(f"area {area!r}: the box runs from its first cell to its last")
+    return x0, y0, x1, y1
+
+
+def read_terrain(game, area, surface: str | None = None) -> Terrain:
+    """Read the ground of ``area`` (a box of cells or ``X0,Y0,X1,Y1``, first and last cell) from
+    a game (a ``fk.game.Game``; the call uses ``game.lua``). Returns a ``Terrain``. The surface
+    is the game's own when not given."""
     # TEST: Z2 the game's state and its generated chunks are the same before and after
-    raise NotImplementedError
+    # TEST: Z1 a chunk not generated has all its cells in the result's ungenerated
+    surface = surface or getattr(game, "surface", None) or "nauvis"
+    ax0, ay0, ax1, ay1 = box = _box(area)
+    blocked, resources, rocks, nests = {}, {}, {}, {}
+    cliffs, trees, ungen = set(), set(), set()
+    for cy in range(ay0 // CHUNK, ay1 // CHUNK + 1):
+        for cx in range(ax0 // CHUNK, ax1 // CHUNK + 1):
+            sub = (max(ax0, cx * CHUNK), max(ay0, cy * CHUNK),
+                   min(ax1, cx * CHUNK + CHUNK - 1), min(ay1, cy * CHUNK + CHUNK - 1))
+            got = _ask(game, surface, sub, KINDS[0])
+            if got is None:
+                ungen.update((x, y) for y in range(sub[1], sub[3] + 1)
+                             for x in range(sub[0], sub[2] + 1))
+                continue
+            for line in got:
+                name, gx, gy, n = line.split()
+                x, y = boundary.cell_of(float(gx), float(gy))
+                blocked.setdefault(name, set()).update((x + i, y) for i in range(int(n)))
+            for kind in KINDS[1:]:
+                for line in _ask(game, surface, sub, kind) or ():
+                    w = line.split()
+                    if kind == "resource":
+                        cell = boundary.cell_of(float(w[1]), float(w[2]))
+                        resources.setdefault(w[0], {})[cell] = int(w[3])
+                    elif kind in ("cliff", "tree"):
+                        (cliffs if kind == "cliff" else trees).add(
+                            boundary.cell_of(float(w[0]), float(w[1])))
+                    else:
+                        cell = boundary.cell_of(float(w[1]), float(w[2]))
+                        (rocks if kind == "rock" else nests).setdefault(w[0], set()).add(cell)
+    return Terrain(surface, box, blocked, resources, frozenset(cliffs), frozenset(trees),
+                   rocks, nests, frozenset(ungen))

@@ -11,29 +11,73 @@ entity=$entity, recipe=$recipe>``). See NOTES.md.
 """
 from __future__ import annotations
 
-__all__ = ["read", "names_of", "machine_of"]
+import re
+
+from ..report import Finding
+
+__all__ = ["read", "machine_of"]
+
+_PARAM = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)")
 
 
 def read(path: str, params: dict, node, catalog):
-    """A Literal file -> (entity rows in ``node``, {name: entity index}, findings)."""
-    # STUB: blueprint string -> fk.layout.blueprint.read; entity list -> fk.layout.text entity
-    # lines; substitute $name first
+    """A Literal file -> ([(label or None, Entity in ``node``)], findings). An entity's key is
+    its label, or its ordinal in the file."""
     # TEST: M27 a Literal has no ports and is never a connection
     # TEST: G19 blueprint tile (x, y) is cell (x, y); the origin is the blueprint's tile (0, 0)
     # TEST: X9 a reading written as a Literal file reads back without change
-    raise NotImplementedError
+    from ..layout import text as T, blueprint as B
+    from ..layout.record import Entity
+    try:
+        with open(path, encoding="utf-8") as f:
+            raw = f.read()
+    except OSError as err:
+        return [], [Finding("literal", path, f"cannot read the Literal's file: {err}",
+                            step="elaborate")]
+    found = []
+
+    def put(m):
+        v = params.get(m.group(1))
+        if v is None or type(v).__name__ == "Unset":
+            found.append(Finding("unset-param", path, f"the file writes ${m.group(1)}, which "
+                                 "the Literal was given no value for", step="elaborate",
+                                 advice=f'Literal<file=..., {m.group(1)}=...>'))
+            return m.group(0)
+        return str(v)
+    text = _PARAM.sub(put, raw)
+    if found:
+        return [], found
+    try:
+        if text.lstrip()[:1] == "0" and "\n" not in text.strip():       # a blueprint string
+            lay = B.from_blueprint(B.decode(text), catalog, node=node, owner="")
+            rows = []
+            for n, key in enumerate(sorted(lay.entities, key=T.natural_key), 1):
+                e = lay.entities[key]
+                rows.append((None, Entity(str(n), e.name, e.piece, e.attrs)))
+            return rows, []
+        return T.parse_entity_list(text, node, path), []
+    except ValueError as err:
+        return [], [Finding("literal", path, str(err), step="elaborate")]
 
 
-def names_of(rows) -> dict:
-    """The names a module may use for a Literal's entities (``set``, wire ends, wire and power
-    ports): the name each entity line gives, or the prototype name where it is the only one."""
-    # STUB
-    raise NotImplementedError
-
-
-def machine_of(rows, cells, catalog):
-    """The machine a port stands on (M20): the one entity of the Literal whose footprint holds
-    the port's cells or the cell behind the port's edge, with its recipe, modules and what its
-    recipe takes and makes. None when the port stands on no machine."""
-    # STUB
-    raise NotImplementedError
+def machine_of(entities: dict, port, root, catalog):
+    """The machine a port stands on (M20): the key of the one machine among ``entities``
+    (key -> Entity, in ``root``) whose footprint holds every cell of a cell port, or the cell
+    of an edge port's edge. None when the port stands on no machine."""
+    from ..asks.nominal import is_machine
+    if port.cells is not None:
+        want = set(port.cells.in_(root).cells(root))
+    elif port.edge is not None:
+        want = {port.edge.in_(root).at(root)[0]}
+    else:
+        return None
+    if not want:
+        return None
+    for key in sorted(entities):
+        e = entities[key]
+        if not is_machine(e.name, catalog):
+            continue
+        x, y = e.piece.xy(root)
+        if want <= set(catalog.cells(e.name, (x, y), e.piece.dir(root))):
+            return key
+    return None

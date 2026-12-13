@@ -35,7 +35,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-__all__ = ["Expr", "Rate", "Ref", "Area", "Place", "Data", "Import", "KindDef", "Param", "Inst",
+__all__ = ["Expr", "Rate", "Word", "Raw", "Ref", "Area", "Place", "Data", "Import", "KindDef", "Param", "Inst",
            "PortAt", "Port", "Conn", "Net", "PowerNet", "Signal", "WireEnd", "Wire", "Set",
            "Seed", "Unroute", "Module", "File", "REACH_MODES", "NET_WORDS", "CORE_KINDS"]
 
@@ -64,12 +64,43 @@ class Rate:
 
 
 @dataclass(frozen=True)
+class Word:
+    """A bare word where a value is expected (an item, a name, ``iron-plate@rare``, ``belt``).
+    A quoted string is a plain ``str``; ``true`` and ``false`` are ``bool``; a number or ``$name``
+    is an :class:`Expr`."""
+    text: str
+
+    def __str__(self):
+        return self.text
+
+
+@dataclass(frozen=True)
+class Raw:
+    """A JSON-ish value as written, for ``set`` and ``data`` and an argument: ``{key: value}``
+    (a dict), ``[value, ...]`` (a list). Inside it a literal number is an int or a float, a bare
+    word is a :class:`Word`, a quoted string is a ``str``, and ``$name`` or a computed number is
+    an :class:`Expr`, left for elaboration."""
+    value: object
+
+    def __hash__(self):
+        return hash(repr(self.value))
+
+
+@dataclass(frozen=True)
 class Ref:
     """A path as written (M3): instance names, each with an optional Stack index (M22), then an
     optional port or connector name. ``index`` is an int, ``"*"`` or None for each part."""
     parts: tuple           # ((name, index), ...)
     port: str | None = None
     line: int = 0
+
+    @property
+    def path(self) -> str:
+        """``a/b[3]/c`` (the instances, without the port)."""
+        return "/".join(n + ("" if i is None else f"[{i}]") for n, i in self.parts)
+
+    def __str__(self):
+        return self.path + (f".{self.port}" if self.port else "")
 
 
 @dataclass(frozen=True)

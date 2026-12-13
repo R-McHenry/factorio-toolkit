@@ -4,43 +4,253 @@ One judge grades every route, on three things (J1): every driver reaches every c
 net's reach mode asks; nothing leaks; and the net's asks are met (A4, with the one tolerance of
 ``fk.config.met``, A7). A net with no route is reported with a reason, never raised (J2). The
 judge never stops a build (J6).
+
+The pipeline: the flat design (``flat.flatten``: nets joined at their ports, each connection
+resolved to cells or an edge, each with its figure from the ask table) -> the carrier graph of
+the layout -> its lane graph -> for each net: connected by its reach mode, leaks, each
+connection alone and all together, met, class -> ``Judged``, with its verdict line (J5).
 """
 from __future__ import annotations
 
-from .table import Judged
-from .ends import Ends
+import dataclasses
+
+from .. import config
+from ..asks.table import JOINING
+from ..design.model import CONSUMER
+from ..layout.record import owner_kind
+from ..report import DESIGN_BOUND, Finding
+from . import carriers as carriersmod
+from . import flat as flatmod
+from . import flow as flowmod
+from . import lanes as lanesmod
+from . import leaks as leaksmod
+from . import reach as reachmod
+from . import shortfall as shortmod
+from .ends import Ends, find_ends
+from .table import Judged, JudgeNet, JudgeRow, verdict_of
 
 __all__ = ["judge", "judge_unit", "judge_net", "ends"]
 
 
-def judge(design, layout, table, *, routed=None, options=None, catalog=None) -> Judged:
+def _catalog(catalog):
+    if catalog is not None:
+        return catalog
+    from ..facts.catalog import Catalog
+    return Catalog.load()
+
+
+def judge(design, layout, table, *, routed=None, options=None, catalog=None,
+          unit: str | None = None, only: str | None = None) -> Judged:
     """Judge every net of a design on a layout against the ask table.
 
     ``routed`` (the router's result) and ``options`` let a shortfall be classed *limited by
     setting* (J3); without them the judge classes on the design's bounds alone.
     """
-    # STUB: flat.flatten -> carriers.graph -> lanes.build -> for each net: reach.connected,
-    # leaks.leaks, flow.net_flow, config.met, shortfall.classify -> table.verdict_of
     # TEST: J1 the three things, each failing alone
     # TEST: J2 J6 an unroutable net is a row and a finding; nothing raises
     # TEST: A7 the same tolerance in every comparison
     # TEST: C5 the judge's figure is within the judge tolerance of the oracle's (corpus)
-    raise NotImplementedError
+    cat = _catalog(catalog)
+    flat = flatmod.flatten(design, layout, table, unit)
+    if unit:
+        flat = dataclasses.replace(flat, layout=_restrict(layout, unit, flat))
+    g = carriersmod.graph(flat.layout, cat)
+    lg = lanesmod.build(g, cat, flat)
+    leakmap = leaksmod.leaks(lg, flat)
+    long_runs = carriersmod.long_pipes(g, cat)
+    rows, nets, found, lines = [], [], [], []
+    for fn in flat.nets:
+        if only is not None and only != fn.net and only not in fn.parts:
+            continue
+        net_rows, jn, fs = _grade(flat, lg, g, fn, leakmap.get(fn.net, ()), routed, options,
+                                  long_runs)
+        rows += net_rows
+        nets.append(jn)
+        found += fs
+        lines.append(_line(jn, net_rows))
+    verdict = verdict_of(nets)
+    lines.append(verdict.line())
+    return Judged(rows=tuple(rows), nets=tuple(nets), verdict=verdict, findings=tuple(found),
+                  lines=tuple(lines))
 
 
 def judge_unit(design, layout, table, unit: str, **kw) -> Judged:
     """Judge one unit alone, on the same basis as in place (A8, B9)."""
-    # STUB: flat.flatten(unit=unit), then as judge
-    raise NotImplementedError
+    return judge(design, layout, table, unit=unit, **kw)
 
 
 def judge_net(design, layout, table, net: str, **kw) -> Judged:
     """Judge one net (B9). The router's own test of a standing route (S2)."""
-    # STUB
-    raise NotImplementedError
+    return judge(design, layout, table, only=net, **kw)
 
 
 def ends(design, layout, table=None, *, catalog=None) -> Ends:
     """Find every end and report it (E1)."""
-    # STUB: flat.flatten -> carriers.graph -> ends.find_ends
-    raise NotImplementedError
+    cat = _catalog(catalog)
+    flat = flatmod.flatten(design, layout, table)
+    g = carriersmod.graph(layout, cat)
+    lg = lanesmod.build(g, cat, flat)
+    return find_ends(g, flat, lg, cat)
+
+
+# -- grading one net -----------------------------------------------------------------------------
+def _restrict(layout, unit, flat):
+    """The layout of one unit alone: its instances' entities and the routes of its nets."""
+    parts = {p for n in flat.nets for p in n.parts}
+    keep = []
+    for k, e in layout.entities.items():
+        o = e.owner
+        kind = owner_kind(o)
+        if kind == "instance":
+            if o == unit or o.startswith(unit + "/"):
+                keep.append(k)
+        elif kind == "net":
+            if any(x in parts for x in o[1:].replace("+", "|").split("|")):
+                keep.append(k)
+    return layout.with_entities(remove=[k for k in layout.entities if k not in set(keep)])
+
+
+def _route_pieces(flat, fn) -> int:
+    """How many route pieces (carriers laid for it) the net has."""
+    names = set(fn.parts) | {fn.net}
+    n = 0
+    for e in flat.layout.entities.values():
+        if owner_kind(e.owner) == "net" and names & set(e.owner[1:].replace("+", "|").split("|")):
+            n += 1
+    return n
+
+
+def _rec_of(routed, fn):
+    if routed is None:
+        return None
+    for name in (fn.net,) + tuple(fn.parts):
+        r = routed.of(name)
+        if r is not None:
+            return r
+    return None
+
+
+def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
+    from ..router.result import FAILED, UNFINISHED
+    rec = _rec_of(routed, fn)
+    pieces = _route_pieces(flat, fn)
+    solid = [c for c in fn.connections]
+    ok, missing = reachmod.connected(lg, fn)
+    drivers = [c for c in solid if c.role != CONSUMER]
+    consumers = [c for c in solid if c.role == CONSUMER]
+    pairs = bool(drivers and consumers)
+    failed = rec is not None and rec.state in (FAILED, UNFINISHED)
+    is_routed = (not failed) and (pieces > 0 or (pairs and ok) or not pairs)
+    reason = ""
+    if failed:
+        reason = rec.reason or rec.state
+    elif not is_routed:
+        reason = "no route pieces laid and its connections are not joined"
+    findings = []
+    # the figures
+    fluid_short = None
+    if fn.fluid:
+        run = _long_run(lg, fn, long_runs)
+        carried = fn.total if (ok and run is None) else 0.0
+        flows = flowmod.NetFlow({}, {}, carried, {})
+        for c in solid:
+            v = c.figure if (ok and run is None) else 0.0
+            flows.alone[c.port] = None if c.figure <= 0 else v
+            flows.together[c.port] = None if (c.figure <= 0 or c.intermittent) else v
+        fluid_short = run
+    else:
+        shared = flowmod.reserved_for(lg, flat, fn.net)
+        flows = flowmod.net_flow(lg, fn, shared)
+    rows = []
+    for c in solid:
+        a, t = flows.alone.get(c.port), flows.together.get(c.port)
+        if c.figure <= 0:
+            met = True
+        elif c.intermittent:
+            met = config.met(c.figure, a or 0.0)
+        else:
+            met = config.met(c.figure, a or 0.0) and config.met(c.figure, t or 0.0)
+        rows.append(JudgeRow(net=fn.net, port=c.port, role=c.role, asked=c.figure, alone=a,
+                             together=t, met=met, joined=len(fn.parts) > 1,
+                             intermittent=c.intermittent))
+    got = flows.total
+    net_met = all(r.met for r in rows) and (fn.total <= 0 or config.met(fn.total, got))
+    if not pairs and not rows:
+        net_met = True
+    # the class
+    cls = bound = where = ""
+    short_rows = [r for r in rows if not r.met]
+    if not is_routed or not ok or not net_met:
+        worst = None
+        cut = ()
+        if short_rows:
+            worst = min(short_rows, key=lambda r: (r.got or 0.0) / (r.asked or 1.0))
+            cut = flows.cuts.get(worst.port, ())
+        if fluid_short is not None:
+            cut = ()
+        cls, bound, where = shortmod.classify(fn, worst, lg, flat.layout, options, rec, cut=cut,
+                                              long_runs=long_runs)
+        if ok and is_routed and net_met:
+            cls = bound = ""
+    # findings
+    if not is_routed:
+        findings.append(Finding("unrouted", fn.net, f"no route: {reason}", step="judge", cls=cls,
+                                advice=bound))
+    if not ok:
+        reached = any(True for _ in missing) and len(missing) < max(1, len(drivers) * len(consumers))
+        what = "; ".join(f"{d} -> {c}: {w}" for d, c, w in missing[:4])
+        more = len(missing) - 4
+        if more > 0:
+            what += f" ... {more} more"
+        findings.append(Finding("partly-connected" if reached else "no-route", fn.net,
+                                f"not connected: {what}", step="judge", cls=cls))
+    for text in leaks:
+        findings.append(Finding("leak", fn.net, text, step="judge"))
+    for r in short_rows:
+        findings.append(Finding(
+            "short", r.port, f"net {fn.net} asked {r.asked:.4g}/s, the route carries "
+            f"{(r.got or 0.0):.4g}/s", step="judge", cls=cls))
+    if len([c for c in consumers if not c.intermittent]) > 1:
+        for c in consumers:
+            if c.figure <= 0 and not c.intermittent and c.source in ("", JOINING):
+                findings.append(Finding(
+                    "no-rate", c.port, f"consumer of net {fn.net} has no figure and shares the "
+                    "net with other consumers: it is owed joining only", step="judge",
+                    advice="write rate=", warning=True))
+    jn = JudgeNet(net=fn.net, routed=is_routed, connected=ok, leaks=tuple(leaks),
+                  asked=fn.total, got=got, met=net_met, cls=cls, bound=bound,
+                  reason=reason or ("; ".join(f"{d}->{c}: {w}" for d, c, w in missing[:2])),
+                  where=where)
+    _ = DESIGN_BOUND
+    return rows, jn, findings
+
+
+def _long_run(lg, fn, long_runs):
+    canon = lg.canon
+    for run in long_runs:
+        if fn.net in {canon.get(x, x) for x in run.nets}:
+            return run
+    return None
+
+
+def _line(jn, rows) -> str:
+    head = f"net {jn.net}: "
+    bits = []
+    if not jn.routed:
+        bits.append(f"not routed ({jn.reason})")
+    elif not jn.connected:
+        bits.append(f"not connected ({jn.reason})")
+    if jn.leaks:
+        bits.append(f"{len(jn.leaks)} leak{'s' if len(jn.leaks) != 1 else ''}: {jn.leaks[0]}")
+    if not jn.met and jn.connected:
+        short = [r for r in rows if not r.met]
+        bits.append("short: " + ", ".join(
+            f"{r.port} asked {r.asked:.3g} got {(r.got or 0.0):.3g}" for r in short[:3])
+            + (f", asked {jn.asked:.3g} carried {jn.got:.3g} together"
+               if not short else ""))
+    if jn.cls:
+        bits.append(f"{jn.cls}" + (f" ({jn.bound})" if jn.bound else "")
+                    + (f" at {jn.where}" if jn.where else ""))
+    if not bits:
+        return head + f"complete, {jn.got:.3g}/s of {jn.asked:.3g}/s"
+    return head + "; ".join(bits)

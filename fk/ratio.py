@@ -4,14 +4,45 @@ It answers, for an item and a rate, the machines and raw inputs it takes, with e
 full speed. A build script may call it to fill a parameter (``elaborate(source,
 params={"columns": ratio(...).machines["iron-gear-wheel"]})``); the toolkit itself never picks
 a value (M11).
+
+The model is the hand calc's: every machine at full speed (A2), mining productivity the drills'
+only bonus (+10% a level). ``modules`` puts modules in every crafter that has slots, as the game
+applies them: productivity only on a recipe and a machine that take it (capped at the recipe's
+maximum), speed never below 20%. Each item has one recipe, chosen by:
+
+1. ``recipes`` ({item: recipe}),
+2. the recipe named after the item,
+3. petroleum gas from basic oil processing, heavy and light oil from advanced oil processing,
+4. else the first recipe in the catalog a machine of the catalog makes (a finding names the
+   others).
+
+Ore a drill mines, ``raw`` items, steam, crude oil, water and what no recipe makes are raw
+inputs. Every figure comes from ``fk.facts``: where the data has none (what an offshore pump or
+a pumpjack on a well gives), the raw input is listed with its rate and no machine count, and a
+``no-rate`` finding says so (F2).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+import math
+from dataclasses import dataclass, field
 
-from .report import Result
+from .facts import catalog as _catalog
+from .facts import facts as _facts
+from .facts import quality as _quality
+from .report import Finding, Misuse, Result
 
 __all__ = ["RatioRow", "Ratio", "ratio"]
+
+DRILL = "electric-mining-drill"
+FUEL = "coal"
+#: raw inputs no recipe makes and no drill mines into items
+FLUIDS_RAW = ("crude-oil", "water", "steam")
+#: the recipes oil products come from when no recipe is named after them (rule 3)
+OIL = {"petroleum-gas": "basic-oil-processing", "heavy-oil": "advanced-oil-processing",
+       "light-oil": "advanced-oil-processing"}
+#: the machine each recipe category prefers where several make it (the plain, early one)
+PREFER = ("assembling-machine-2", "stone-furnace", "chemical-plant", "oil-refinery", "centrifuge")
+_EPS = 1e-9
 
 
 @dataclass(frozen=True)
@@ -21,6 +52,7 @@ class RatioRow:
     machine: str
     count: float                    # machines at full speed; a script rounds it (M10)
     rate: float                     # items per second made
+    also: tuple = ()                # other items the same machines make (counted once, here)
 
 
 @dataclass(frozen=True)
@@ -32,17 +64,273 @@ class Ratio(Result):
 
     @property
     def machines(self) -> dict:
-        return {r.item: r.count for r in self.rows}
+        out = {}
+        for r in self.rows:
+            for x in (r.item, *r.also):
+                out[x] = r.count
+        return out
+
+
+@dataclass
+class _Step:
+    recipe: str
+    machine: str
+    makes: dict
+    needs: dict
+    fuel: float = 0.0
+    items: list = field(default_factory=list)
+    count: float = 0.0
+    depth: int = 0
+
+
+def _net(needs, makes):
+    """A recipe's rates without what it makes for itself (kovarex's uranium-235)."""
+    for x in set(needs) & set(makes):
+        left = makes.pop(x) - needs.pop(x)
+        if left > _EPS:
+            makes[x] = left
+        elif left < -_EPS:
+            needs[x] = -left
+    return needs, makes
+
+
+def _modules(mods):
+    out = []
+    known = _facts.load().get("modules") or {}
+    for w in ([mods] if isinstance(mods, str) else list(mods or ())):
+        name, q = _quality.split(w)
+        if name not in known:
+            raise Misuse(f"{w}: not a module")
+        if _quality.module_effects(w).get("quality", 0) > 0:
+            raise Misuse(f"{w}: a quality module makes the item at several qualities; the "
+                         "ratio calculator does not plan quality")
+        out.append(w)
+    return out
+
+
+def _apply_modules(machine, recipe, speed, mods, findings):
+    """(speed factor, productivity) of ``machine`` on ``recipe`` with ``mods`` in its slots."""
+    if not mods:
+        return 1.0, 0.0
+    row = _facts.entity(machine)
+    slots = int(row.get("module_slots") or 0)
+    if not slots:
+        findings.append(Finding("no-slots", machine, f"{machine} has no module slots: planned "
+                                f"without modules for {recipe}", warning=True))
+        return 1.0, 0.0
+    allowed = set(row.get("allowed_effects") or ())
+    rrow = _facts.load()["recipes"].get(recipe) or {}
+    rallowed = set(rrow.get("effects") or ())
+    want = mods * slots if len(mods) == 1 else mods[:slots]
+    put = []
+    for m in want:
+        if _quality.module_effects(m).get("productivity", 0) > 0 and not (
+                "productivity" in allowed and "productivity" in rallowed):
+            findings.append(Finding("no-productivity", recipe, f"{recipe} in a {machine} takes "
+                                    f"no productivity, so it gets no {_quality.base(m)}",
+                                    warning=True))
+            continue
+        put.append(m)
+    effects = [_quality.module_effects(m) for m in put]
+    sp = max(0.2, 1 + sum(e.get("speed", 0.0) for e in effects))
+    prod = sum(e.get("productivity", 0.0) for e in effects)
+    cap = rrow.get("max_productivity")
+    if cap is not None and prod > float(cap):
+        prod = float(cap)
+    return sp, prod
 
 
 def ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, raw=(),
-          catalog=None) -> Ratio:
+          mining_productivity: int = 0, catalog=None) -> Ratio:
     """The machines and raw inputs ``rate`` items per second of ``item`` takes.
 
     ``machines``: {recipe category or recipe: machine name}; ``modules``: {machine or recipe:
-    (module names)}; ``recipes``: {item: recipe} where an item has several; ``raw``: items to
-    treat as raw inputs.
+    (module names)}, or one module name or a tuple for every crafter; ``recipes``: {item:
+    recipe} where an item has several; ``raw``: items to treat as raw inputs;
+    ``mining_productivity``: the research level (+10% a level) of drills.
     """
-    # STUB: the prototype's plan.plan
-    # TEST: K24 every machine is counted at full speed (A2)
-    raise NotImplementedError
+    if not 0 < rate < math.inf:
+        raise Misuse(f"a rate is above 0, got {rate!r}")
+    if mining_productivity < 0:
+        raise Misuse(f"mining_productivity is a research level, 0 or more, got "
+                     f"{mining_productivity}")
+    cat = catalog or _catalog.Catalog.load()
+    machines, recipes, raw = dict(machines or {}), dict(recipes or {}), set(raw)
+    findings: list = []
+    all_recipes = list(cat.recipes())
+    known = {"crude-oil", "water", "steam", *_facts.solid_resources()}
+    for rec in all_recipes:
+        for row in list(rec.get("ingredients") or ()) + list(rec.get("products") or ()):
+            known.add(row["name"])
+    for x in [item, *recipes, *sorted(raw)]:
+        if x not in known:
+            raise Misuse(f"no item {x}")
+    for x, r in recipes.items():
+        if not cat.has_recipe(r) or x not in _net(*cat.recipe_rates(r, 1.0))[1]:
+            raise Misuse(f"recipe {r} does not make {x}")
+
+    def machine_for(rec):
+        name, category = rec["name"], rec.get("category")
+        if name in machines:
+            return machines[name]
+        if category in machines:
+            return machines[category]
+        cands = [n for n in _facts.load()["entities"]
+                 if _facts.crafts(n, name, category) and cat.has_entity(n)]
+        if not cands:
+            return None
+        for p in PREFER:
+            if p in cands:
+                return p
+        return sorted(cands)[0]
+
+    makers: dict = {}
+    for rec in all_recipes:
+        n = rec["name"]
+        if (n.startswith("empty-") and n.endswith("-barrel")) or \
+                str(rec.get("category", "")).startswith("recycling"):
+            continue
+        if machine_for(rec) is None:
+            continue
+        for x in _net(*cat.recipe_rates(n, 1.0))[1]:
+            makers.setdefault(x, []).append(n)
+
+    solid = _facts.solid_resources()
+    drill_mines = {x for x in solid if _facts.mines(DRILL, x)}
+
+    def choose(x):
+        if x in raw:
+            return None
+        if x in recipes:
+            return recipes[x]
+        if x in drill_mines or x in FLUIDS_RAW:
+            return None
+        found = makers.get(x, [])
+        if x in found:
+            return x
+        if OIL.get(x) in found:
+            return OIL[x]
+        if len(found) > 1:
+            findings.append(Finding("several-recipes", x, f"{x} is planned with {found[0]}; "
+                                    f"{', '.join(found[1:])} make it too", warning=True,
+                                    advice=f"recipes={{'{x}': NAME}}"))
+        return found[0] if found else None
+
+    fuel_w, fuel_j = _catalog.FUEL_USE_W, _catalog.FUEL_VALUE_J
+
+    def step_of(recipe):
+        rec = cat.recipe(recipe)
+        machine = machine_for(rec)
+        fluid = any(r.get("type") == "fluid" for r in
+                    list(rec.get("ingredients") or ()) + list(rec.get("products") or ()))
+        if fluid and not cat.has_fluid_boxes(machine):
+            fix = next((p for p in PREFER if _facts.crafts(p, recipe, rec.get("category"))
+                        and cat.has_fluid_boxes(p)), None)
+            if fix and fix != machine:
+                findings.append(Finding("fluid-machine", recipe, f"{machine} takes no fluid, so "
+                                        f"{recipe} is planned on {fix}", warning=True))
+                machine = fix
+        spd = _quality.machine_speed(machine, cat.entity(machine).get("crafting_speed"))
+        needs, makes = cat.recipe_rates(recipe, spd)
+        mods = modules.get(recipe) or modules.get(machine) if isinstance(modules, dict) \
+            else modules
+        sp, prod = _apply_modules(machine, recipe, spd, _modules(mods), findings)
+        needs = {k: v * sp for k, v in needs.items()}
+        makes = {k: v * sp * (1 + prod) for k, v in makes.items()}
+        needs, makes = _net(needs, makes)
+        fuel = fuel_w[machine] / fuel_j[FUEL] if machine in fuel_w else 0.0
+        return _Step(recipe, machine, makes, needs, fuel)
+
+    choice, steps, seen = {}, {}, []
+
+    def visit(x, path):
+        if x in path:
+            raise Misuse("the recipes loop: " + " -> ".join(path[path.index(x):] + [x])
+                         + " (name one of them in raw)")
+        if x in choice:
+            return
+        seen.append(x)
+        r = choice[x] = choose(x)
+        if r is None:
+            return
+        if r not in steps:
+            steps[r] = step_of(r)
+        steps[r].items.append(x)
+        for y in list(steps[r].needs) + ([FUEL] if steps[r].fuel else []):
+            visit(y, path + [x])
+
+    visit(item, [])
+    top = choice[item]
+
+    # consumers before producers: the longest path from the target's recipe
+    order: list = []
+    if top is not None:
+        supply = {r: [] for r in steps}
+        for r, st in steps.items():
+            for y in list(st.needs) + ([FUEL] if st.fuel else []):
+                s = choice.get(y)
+                if s is not None and s not in supply[r]:
+                    supply[r].append(s)
+        post, done = [], set()
+
+        def walk(r):
+            done.add(r)
+            for s in supply[r]:
+                if s not in done:
+                    walk(s)
+            post.append(r)
+        walk(top)
+        for r in reversed(post):
+            for s in supply[r]:
+                steps[s].depth = max(steps[s].depth, steps[r].depth + 1)
+        first = {}
+        for i, x in enumerate(seen):
+            if choice[x] is not None:
+                first.setdefault(choice[x], i)
+        order = sorted(steps.values(), key=lambda st: (st.depth, first[st.recipe]))
+
+    demand = {item: float(rate)}
+    for st in order:
+        st.count = max(demand[x] / st.makes[x] for x in st.items)
+        for y, each in st.needs.items():
+            demand[y] = demand.get(y, 0.0) + st.count * each
+        if st.fuel:
+            demand[FUEL] = demand.get(FUEL, 0.0) + st.count * st.fuel
+
+    rows = []
+    for st in order:
+        bind = sorted(st.items, key=lambda x: -demand[x] / st.makes[x])
+        rows.append(RatioRow(bind[0], st.recipe, st.machine, st.count, demand[bind[0]],
+                             tuple(bind[1:])))
+
+    raws, drills = [], []
+    mining = 1.0 + 0.1 * mining_productivity
+    for x in seen:
+        if choice[x] is not None:
+            continue
+        raws.append((x, demand.get(x, 0.0)))
+        if x in raw:
+            continue
+        if x in drill_mines:
+            each = float(cat.entity(DRILL)["mining_speed"]) / solid[x] * mining
+            drills.append(RatioRow(x, "", DRILL, demand[x] / each, demand[x]))
+        elif x == "steam":
+            per = _catalog.STEAM_PER_S.get("boiler")
+            if per:
+                drills.append(RatioRow(x, "", "boiler", demand[x] / per, demand[x]))
+        elif x in FLUIDS_RAW:
+            findings.append(Finding(
+                "no-rate", x, f"{x}: the game's data here has no rate for what one "
+                f"{'pumpjack' if x == 'crude-oil' else 'offshore pump'} gives, so the input is "
+                "listed with its rate and no machine count", warning=True))
+        else:
+            findings.append(Finding("raw", x, f"{x}: no recipe or drill makes it here; it is a "
+                                    "raw input", warning=True))
+    lines = tuple(
+        f"{r.item}: {r.rate:.3f}/s, {r.count:.2f} x {r.machine}"
+        + (f" ({r.recipe})" if r.recipe else "") for r in (*rows, *drills))
+    return Ratio(item=item, rate=float(rate), rows=tuple(rows) + tuple(drills),
+                 raw=tuple(raws), findings=tuple(findings), lines=lines)
+
+
+# TEST: K24 every machine is counted at full speed (A2)

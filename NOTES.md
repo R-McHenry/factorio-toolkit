@@ -83,3 +83,65 @@ Calls made where the spec is silent, each with the promise it serves. Facts, new
   (`commons`, `gateway`, `replica`), the spider, alerts, chat, capital, runstats pages.
 - The measuring scripts (`prototype/tools/measure_*.py`, `read_facts.py`, `dump_catalog.*`):
   to bring into `tools/` when the game link is filled.
+
+## Interior, first fill (calls made by the fill, by part)
+
+### Language (part 17)
+- Names being made (instance, module, port, net, signal, wire, param) refuse dashes; names inside
+  refs accept them, since a Literal's entity may be named by its prototype (M3, M18, M28, Y4).
+- A statement ends at its line's end unless `,` or `->` continues it; brackets hold across lines
+  (M1). A connection's `rate=`, `intermittent`, `duty=` stand on the connection's line (M24).
+- `set` fields and `data` keys may be dotted; inside `{ }` either `:` or `=` separates (M28, M30).
+- `rate=0` is written bare; any other rate needs its unit (M10, A6).
+- A module's area goes on its header line; a shape has three vertices or more (M13, G25).
+- A fraction cell with no parameter in it is refused at parse time, naming ceil and floor (M10).
+- A value as written: bare word `Word`, quoted `str`, number or `$name` `Expr`, `{}`/`[]` `Raw`.
+- A file's top level is importable as a module under its capitalised file stem (M2).
+- A bare `$name` argument hands the parameter's value on as it is, so words pass through (M8).
+- A `set` value: a bare word that names a signal of the design becomes its game signal; a
+  quoted string never does (Y8). Structures are kept on the entity as compact JSON.
+- A Stack's step: an `out` and an `in` pinned edge port with the same items on opposite sides
+  mate; every pair must give one step (M21). Each mated pair is a net `<stack>/mate<i>.<k>`.
+- Nets that meet at a port are joined; the whole is named by the outermost net (J7).
+- A port's machine is found after every entity stands, so beacons anywhere count (M20, A2).
+- Power: `power NAME: SWITCHPORT -> TARGET.power` puts both in net NAME; ids are 0 for the top
+  net, then written nets in path order (M26). Every other power port follows its parent.
+- Signals are assigned from `signal-A..Z`, then `signal-0..9`, to names in sorted order (Y2).
+- `edit.not_flowing` returns the set that `asks(not_flowing=)` takes (Y11). `edit.add_instance`
+  is a stub: it needs the Source kept on the design.
+
+### Layout (parts 13)
+- A duplicate key in text raises `FkpError` with the line (I1). A carrier is a route piece of a
+  carrier kind under a `~net` owner; an instance's entity is checked only if it has `net=`.
+- `net=a|b` is two lanes; `+` or `,` inside a lane is two nets on one lane (I1).
+- North, or no direction, is written without one (L3). Attribute text is the field's compact
+  JSON; a plain string stays plain (Y8, L4). An attribute that is no field of the type rides in
+  the blueprint's `tags.fkp`; the record lines ride in the blueprint's description (L4).
+- In an entity list an entity's key is its label, else its ordinal from 1 (M27).
+- `paste(prefix=)` puts paths, nets, keys and wire nets under the prefix; a key in both raises
+  `Misuse` (G17, Q2). `turned` gives a layout in a fresh node (G26).
+- Dropped from the old codec, since the toolkit interprets nothing (Y8): typed circuit sugar,
+  `config`/`cb`/`bp` attributes, request clamping, pole-wire derivation.
+
+### Planner (part 15) and ratio
+- Conditions: `made|used|have|stands ITEM [OP N]`, `ghosts [NAME] OP N`, `research T`,
+  `done N`, `built N`, `time OP T`; `not` is refused (K1-K3). A trigger may be named (K16).
+- A look runs every 600 ticks while something waits (K7); one record row per game minute (K19).
+- "Built" is checked at each look, on `(cell, name)` against a read of the laid area (K18).
+- A checkpoint is the save `play-<12 hex>` plus `<folder>/checkpoints/<name>.json`, at most one
+  a game minute after a look that acted, and at the end; the record is copied beside it (K8, X17).
+- The planner's game: mods from `<folder>/mods`, map `<folder>/map.zip`, Factorio from
+  `factorio=` or `FK_FACTORIO` (K10).
+- `ratio` reports `no-rate` where the data has none (pumpjack, offshore pump) (F2, K24).
+
+### Covers (part 16)
+- A target missing from the id map is id 0; a standing pole's id is its `power` attribute, else
+  the map, else 0 (Q6, M26). A new pole never stands where its supply area reaches a machine of
+  another id.
+- The cover's copper wires are a spanning forest, shortest pairs first, over poles in reach, and
+  list only pairs that involve a pole of the cover (Q12).
+- `check_power` joins poles by the layout's copper rows; with none at all, by reach (Q11).
+- Default robot targets: every entity but roboports; the logistic mode keeps chests and gates
+  (Q4). Beacon modules are the attribute `modules="a,b"`.
+- Ties break by distance from the centroid of what is still unserved, then y, then x; the last
+  two are not rotation-invariant (G26, marked with TEST lines).

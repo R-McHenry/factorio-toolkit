@@ -4,12 +4,25 @@ Every entity and every route piece of a layout, with each connection's port reso
 cells or the edge it stands on, in the layout's own system. Module boundaries change nothing the
 judge finds: nets that meet at a port are one net here (``Net.joined``), and a port in the
 middle of a joined net is a place on a belt, not an end.
+
+A connection stands on:
+
+- a **cell port** (``cells``): an inserter outside the module takes from one of those cells or
+  drops into one; the machine is whatever entity of the layout stands on them (``machine`` is
+  the key the design names, when it names one);
+- an **edge port** (``edge``, named from the module's inside cell): a belt or pipe crosses that
+  edge. Seen from outside the module (``inner`` false) the route's end is on the cell across the
+  edge; seen from inside (``inner`` true: the net is written inside the port's own module) it
+  is on the inside cell.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-__all__ = ["FlatConn", "FlatNet", "Flat", "flatten"]
+from ..design.model import CELL, CONSUMER, DRIVER, EDGE
+from ..geom import cells as _cells
+
+__all__ = ["FlatConn", "FlatNet", "Flat", "flatten", "across", "lane_of"]
 
 
 @dataclass(frozen=True)
@@ -27,6 +40,9 @@ class FlatConn:
     intermittent: bool = False
     machine: str | None = None      # the entity key the port stands on
     fluid: bool = False
+    inner: bool = False             # the net is written inside the port's own module
+    part: str = ""                  # the path of the net (before joining) the connection is in
+    source: str = ""                # where the figure came from (ask table row's source)
 
 
 @dataclass(frozen=True)
@@ -38,6 +54,9 @@ class FlatNet:
     total: float
     fluid: bool = False
     limited: bool = False
+    supply: float | None = None     # what its drivers supply (the ask table's); None: unbounded
+    need: float | None = None
+    scope: str = ""                 # the shallowest scope among its parts
 
 
 @dataclass(frozen=True)
@@ -45,6 +64,43 @@ class Flat:
     layout: object                  # fk.layout.Layout
     nets: tuple                     # (FlatNet, ...)
     unit: str = ""                  # when judging one unit alone: its path (A8)
+
+    def net(self, name):
+        for n in self.nets:
+            if n.net == name or name in n.parts:
+                return n
+        return None
+
+    def canon(self) -> dict:
+        """{every part's path: the joined net's path}."""
+        return {p: n.net for n in self.nets for p in n.parts}
+
+
+def across(edge):
+    """The cell across an edge named ``((x, y), side)``."""
+    (x, y), side = edge
+    dx, dy = _cells.side_step(side)
+    return (x + dx, y + dy)
+
+
+def lane_of(text):
+    """"L" or "R" from a port's lane word, or None."""
+    t = (text or "").strip().lower()
+    return {"l": "L", "left": "L", "r": "R", "right": "R"}.get(t)
+
+
+def _flat_items(items):
+    out = []
+    for i in items or ():
+        if isinstance(i, (tuple, list)):
+            out.extend(i)
+        else:
+            out.append(i)
+    return tuple(dict.fromkeys(str(i) for i in out))
+
+
+def _in_unit(path, unit):
+    return path == unit or path.startswith(unit + "/")
 
 
 def flatten(design, layout, table, unit: str | None = None) -> Flat:
@@ -54,8 +110,86 @@ def flatten(design, layout, table, unit: str | None = None) -> Flat:
     connections; each keeps the figure the ask table gives it, so the basis is the same alone
     and in place (A8).
     """
-    # STUB: join nets at ports (Net.joined); resolve each connection (Design.resolved)
     # TEST: J7 judging the flat design of a module tree and of the same entities with no modules
     #       gives the same rows
     # TEST: A8 a unit judged alone and in place gets the same figures
-    raise NotImplementedError
+    node = layout.node if layout.node is not None else design.root
+    groups: dict = {}
+    for path in sorted(design.nets):
+        n = design.nets[path]
+        if unit and not _in_unit(n.scope, unit):
+            continue
+        groups.setdefault(n.joined or n.path, []).append(n)
+    nets = []
+    for name in sorted(groups):
+        members = groups[name]
+        uses: dict = {}
+        for m in members:
+            for c in m.connections:
+                uses[c.port] = uses.get(c.port, 0) + 1
+        conns = []
+        for m in members:
+            for c in m.connections:
+                if uses[c.port] > 1:
+                    continue                      # a port two parts meet at: a place on a belt
+                port = design.ports.get(c.port)
+                row = table.of(m.path, c.port) if table is not None else None
+                if row is None and table is not None and name != m.path:
+                    row = table.of(name, c.port)
+                cells = ()
+                edge = None
+                if port is not None:
+                    v = design.resolved(c.port) if (port.kind in (EDGE, CELL)) else None
+                    if v is not None:
+                        v = v.in_(node)
+                        if port.kind == EDGE:
+                            edge = v.at(node)
+                        else:
+                            cells = tuple(sorted(v.cells(node)))
+                items = _flat_items(c.items or (row.items if row else ()) or
+                                    (port.items if port else ()))
+                figure = float(row.figure) if row is not None else float(c.rate or 0.0)
+                inter = bool(c.intermittent or (row is not None and row.intermittent))
+                conn = FlatConn(
+                    net=name, port=c.port, role=c.role, items=items, cells=cells, edge=edge,
+                    lane=lane_of(port.lane) if port else None,
+                    way=port.way if port else None, figure=figure, intermittent=inter,
+                    machine=port.machine if port else None,
+                    fluid=bool(m.fluid or (port.fluid if port else False)),
+                    inner=bool(port is not None and port.instance == m.scope and m.scope != ""),
+                    part=m.path, source=row.source if row is not None else "")
+                conns.append(conn)
+        total = _total(table, members, conns)
+        asks = [table.net(m.path) for m in members] if table is not None else []
+        asks = [a for a in asks if a is not None]
+        supply = None
+        need = None
+        if asks:
+            sup = [a.supply for a in asks]
+            nee = [a.need for a in asks]
+            supply = None if any(s is None for s in sup) else max(sup)
+            need = None if any(s is None for s in nee) else max(nee)
+        nets.append(FlatNet(
+            net=name, parts=tuple(sorted(m.path for m in members)), connections=tuple(conns),
+            reach=next((m.reach for m in members if m.reach), None), total=total,
+            fluid=any(m.fluid for m in members), limited=any(m.limited for m in members),
+            supply=supply, need=need,
+            scope=min((m.scope for m in members), key=lambda s: (s.count("/"), s))))
+    return Flat(layout, tuple(nets), unit or "")
+
+
+def _total(table, members, conns):
+    """The joined net's total: the largest of its parts' (a flow passes every part in series);
+    without an ask table, what its consumers ask."""
+    got = []
+    if table is not None:
+        for m in members:
+            a = table.net(m.path)
+            if a is not None:
+                got.append(float(a.total))
+    if got:
+        return max(got)
+    return sum(c.figure for c in conns if c.role == CONSUMER and not c.intermittent)
+
+
+_ = DRIVER

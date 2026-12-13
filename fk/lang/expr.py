@@ -11,7 +11,7 @@ from fractions import Fraction
 
 from .syntax import Expr
 
-__all__ = ["FUNCTIONS", "Unset", "Value", "parse_expr", "evaluate", "whole", "params_of"]
+__all__ = ["FUNCTIONS", "UNITS", "make", "text_of_tree", "Unset", "Value", "parse_expr", "evaluate", "whole", "params_of"]
 
 FUNCTIONS = ("ceil", "floor", "min", "max")
 
@@ -33,10 +33,148 @@ class Value:
     line: int = 0
 
 
+#: the words that may follow ``/`` to make a rate (M10): the unit is written outside the expression
+UNITS = ("s", "min", "h")
+
+_PREC = {"+": 1, "-": 1, "*": 2, "/": 2}
+
+
+def _num_text(v) -> str:
+    v = Fraction(v)
+    if v.denominator == 1:
+        return str(v.numerator)
+    d, k = v.denominator, 0
+    while d % 10 == 0:
+        d //= 10
+    while d % 2 == 0:
+        d //= 2
+        k += 1
+    while d % 5 == 0:
+        d //= 5
+        k += 1
+    if d == 1:                                   # a finite decimal
+        digits = 1
+        while (v * 10 ** digits).denominator != 1:
+            digits += 1
+        return f"{float(v):.{digits}f}"
+    return f"{v.numerator}/{v.denominator}"
+
+
+def text_of_tree(t, parent: int = 0) -> str:
+    """The canonical text of an expression tree (what ``Expr.text`` holds)."""
+    k = t[0]
+    if k == "num":
+        return _num_text(t[1])
+    if k == "param":
+        return "$" + t[1]
+    if k == "neg":
+        inner = text_of_tree(t[1], 3)
+        return "-" + inner
+    if k == "call":
+        return f"{t[1]}(" + ", ".join(text_of_tree(a) for a in t[2]) + ")"
+    p = _PREC[k]
+    s = f"{text_of_tree(t[1], p)} {k} {text_of_tree(t[2], p + 1)}"
+    return f"({s})" if p < parent else s
+
+
+def make(tree, line: int = 0) -> Expr:
+    """An :class:`Expr` for a tree, with its canonical text."""
+    return Expr(text_of_tree(tree), tree, line)
+
+
 def parse_expr(tokens, pos: int = 0):
-    """Tokens -> (Expr, next position)."""
-    # STUB: precedence climbing over + - * /, unary minus, calls of FUNCTIONS, $name
-    raise NotImplementedError
+    """Tokens -> (Expr, next position). Raises ``FkSyntaxError`` for what M9 does not have."""
+    from .tokens import fail
+    first = tokens[pos]
+
+    def peek(i=0):
+        return tokens[min(pos + i, len(tokens) - 1)]
+
+    def next_():
+        nonlocal pos
+        t = tokens[pos]
+        if t.kind != "eof":
+            pos += 1
+        return t
+
+    def is_unit_slash():
+        return peek().text == "/" and peek().kind == "op" and peek(1).kind == "word" \
+            and peek(1).text in UNITS
+
+    def primary():
+        t = peek()
+        if t.kind == "num":
+            next_()
+            v = Fraction(t.text)
+            return ("num", int(v) if v.denominator == 1 else v)
+        if t.kind == "param":
+            next_()
+            return ("param", t.text[1:])
+        if t.kind == "op" and t.text == "(":
+            next_()
+            e = add()
+            if peek().text != ")" or peek().kind != "op":
+                fail(tokens, peek(), f"expected ')' in the expression, got {peek().text or 'the end'!r}")
+            next_()
+            return e
+        if t.kind == "word":
+            if peek(1).text == "(" and peek(1).kind == "op":
+                if t.text not in FUNCTIONS:
+                    fail(tokens, t, f"{t.text}(...) is not a function of an expression (M9)",
+                         "an expression has + - * /, parentheses, ceil, floor, min and max; "
+                         "no conditions, loops or calls")
+                next_()
+                next_()
+                args = [add()]
+                while peek().text == "," and peek().kind == "op":
+                    next_()
+                    args.append(add())
+                if peek().text != ")":
+                    fail(tokens, peek(), f"expected ')' closing {t.text}(, got "
+                         f"{peek().text or 'the end'!r}")
+                next_()
+                n = len(args)
+                if t.text in ("ceil", "floor") and n != 1:
+                    fail(tokens, t, f"{t.text} takes one number, got {n}", f"{t.text}(EXPR)")
+                return ("call", t.text, tuple(args))
+            fail(tokens, t, f"{t.text!r} stands in an expression where a number or $name is expected",
+                 f"${t.text} if it is a parameter")
+        if t.kind == "dim":
+            fail(tokens, t, f"{t.text} is a size, which no longer exists (G25)",
+                 _dim_advice(t.text))
+        fail(tokens, t, f"expected a number, $name or '(' in the expression, got "
+             f"{t.text or 'the end of the file'!r}")
+
+    def unary():
+        if peek().kind == "op" and peek().text == "-":
+            next_()
+            return ("neg", unary())
+        if peek().kind == "op" and peek().text == "+":
+            next_()
+            return unary()
+        return primary()
+
+    def mul():
+        a = unary()
+        while peek().kind == "op" and peek().text in ("*", "/") and not is_unit_slash():
+            op = next_().text
+            a = (op, a, unary())
+        return a
+
+    def add():
+        a = mul()
+        while peek().kind == "op" and peek().text in ("+", "-"):
+            op = next_().text
+            a = (op, a, mul())
+        return a
+
+    tree = add()
+    return make(tree, first.line), pos
+
+
+def _dim_advice(text: str) -> str:
+    w, h = (int(x) for x in text.split("x"))
+    return f"box (0, 0) ({w - 1}, {h - 1})"
 
 
 def params_of(expr: Expr) -> tuple:

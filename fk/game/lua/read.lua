@@ -1,0 +1,129 @@
+-- The one read of an area (X1): every entity and ghost of the force in the area as a blueprint
+-- would list it (the blueprint's own fields: recipe, filters, control behaviour ...) plus its live
+-- state, and every player wire (circuit and copper). Writes fk/@TAG@.json into script-output and
+-- replies with the row count. Reads only; registers nothing; keeps nothing in storage (X15).
+local s, f = game.get_surface(@SURFACE@), game.forces[@FORCE@]
+if not s or not f then rcon.print('no surface or force') return end
+local AREA = {{@X0@, @Y0@}, {@X1@, @Y1@}}
+local SKIP = {}
+for _, t in pairs({'resource', 'fish', 'character', 'corpse', 'character-corpse', 'item-entity',
+    'item-request-proxy', 'construction-robot', 'logistic-robot', 'combat-robot', 'highlight-box',
+    'speech-bubble', 'explosion', 'smoke-with-trigger', 'particle-source', 'projectile', 'beam',
+    'stream', 'sticker', 'fire', 'deconstructible-tile-proxy', 'tile-ghost', 'tree', 'cliff'}) do
+  SKIP[t] = true
+end
+local BELT = {['transport-belt'] = true, ['underground-belt'] = true, splitter = true,
+  loader = true, ['loader-1x1'] = true, ['linked-belt'] = true}
+local CRAFT = {['assembling-machine'] = true, furnace = true, ['rocket-silo'] = true, lab = true}
+local status = {}
+for k, v in pairs(defines.entity_status) do status[v] = k end
+local invname = {}
+for k, v in pairs(defines.inventory) do invname[v] = k end
+local connname = {}
+for k, v in pairs(defines.wire_connector_id) do connname[v] = k end
+
+local function pkey(n, x, y) return string.format('%s@%.2f,%.2f', n, x, y) end
+local function itemname(x)
+  if x.quality and x.quality ~= 'normal' then return x.name .. '@' .. x.quality end
+  return x.name
+end
+local function add(list, label, inv)
+  if not inv then return end
+  for _, x in pairs(inv.get_contents()) do list[#list + 1] = {label, itemname(x), x.count} end
+end
+
+-- what a blueprint of the area lists, by name and position
+local inv = game.create_inventory(1)
+inv.insert{name = 'blueprint'}
+local stack = inv[1]
+local map = stack.create_blueprint{surface = s, force = f, area = AREA, include_trains = false,
+  include_fuel = false} or {}
+local listed = {}
+if stack.is_blueprint_setup() then
+  for _, b in pairs(stack.get_blueprint_entities() or {}) do listed[b.entity_number] = b end
+end
+local bpat = {}
+for n, e in pairs(map) do
+  if e.valid and listed[n] then
+    local b = listed[n]
+    local nm = e.type == 'entity-ghost' and e.ghost_name or e.name
+    local copy = {}
+    for k, v in pairs(b) do
+      if k ~= 'entity_number' and k ~= 'name' and k ~= 'position' and k ~= 'direction' then copy[k] = v end
+    end
+    bpat[pkey(nm, e.position.x, e.position.y)] = copy
+  end
+end
+inv.destroy()
+
+local rows, wires, wseen = {}, {}, {}
+for _, e in pairs(s.find_entities_filtered{area = AREA, force = f}) do
+  if e.valid and not SKIP[e.type] then
+    local ghost = e.type == 'entity-ghost'
+    local n = ghost and e.ghost_name or e.name
+    local t = ghost and e.ghost_type or e.type
+    local row = {n = n, t = t, x = e.position.x, y = e.position.y, d = e.direction}
+    if ghost then row.g = true end
+    if e.to_be_deconstructed() then row.dec = true end
+    row.bp = bpat[pkey(n, e.position.x, e.position.y)]
+    if not ghost then
+      local up = nil
+      if e.to_be_upgraded() then
+        local okt, tg = pcall(e.get_upgrade_target)
+        up = okt and tg and tg.name or true
+      end
+      row.up = up
+      local ok, v = pcall(function() return e.status end)
+      if ok and v then row.st = status[v] end
+      if CRAFT[t] then
+        local okp, pr = pcall(function() return e.crafting_progress end)
+        if okp then row.pg = pr end
+      end
+      local holds = {}
+      if BELT[t] then
+        for i = 1, e.get_max_transport_line_index() do
+          add(holds, 'lane' .. i, e.get_transport_line(i))
+        end
+      else
+        local okn, top = pcall(function() return e.get_max_inventory_index() end)
+        for i = 1, (okn and top or 0) do
+          local oki, iv = pcall(function() return e.get_inventory(i) end)
+          if oki then add(holds, invname[i] or tostring(i), iv) end
+        end
+      end
+      local okf, fc = pcall(function() return e.get_fluid_contents() end)
+      if okf and fc then
+        for fname, amount in pairs(fc) do holds[#holds + 1] = {'fluid', fname, math.floor(amount * 10 + 0.5) / 10} end
+      end
+      if t == 'inserter' and e.held_stack and e.held_stack.valid_for_read then
+        holds[#holds + 1] = {'hand', e.held_stack.name, e.held_stack.count}
+      end
+      if #holds > 0 then row.hold = holds end
+    end
+    rows[#rows + 1] = row
+    local okc, cs = pcall(e.get_wire_connectors, false)
+    if okc and cs then
+      for id, c in pairs(cs) do
+        for _, w in pairs(c.connections) do
+          local o = w.target.owner
+          if w.origin == defines.wire_origin.player and o.valid then
+            local on = o.type == 'entity-ghost' and o.ghost_name or o.name
+            local a = {n, e.position.x, e.position.y, connname[id] or id}
+            local b = {on, o.position.x, o.position.y, connname[w.target.wire_connector_id] or w.target.wire_connector_id}
+            local ka, kb = table.concat(a, '|'), table.concat(b, '|')
+            local wk = ka < kb and (ka .. '#' .. kb) or (kb .. '#' .. ka)
+            if not wseen[wk] then
+              wseen[wk] = true
+              local nid = nil
+              if connname[id] == 'pole_copper' and e.electric_network_id then nid = e.electric_network_id end
+              wires[#wires + 1] = {a[1], a[2], a[3], a[4], b[1], b[2], b[3], b[4], nid}
+            end
+          end
+        end
+      end
+    end
+  end
+end
+helpers.write_file('fk/@TAG@.json', helpers.table_to_json({tick = game.tick, surface = s.name,
+  rows = rows, wires = wires}), false)
+rcon.print(#rows)

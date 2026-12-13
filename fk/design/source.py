@@ -42,7 +42,58 @@ def load(path: str) -> Source:
     """A ``.fk`` file and everything it imports. Raises ``FkSyntaxError`` for source that cannot
     be read (J6): a refused line, an import of a file or a name that is not there, an import
     cycle."""
-    # STUB: parse, follow imports (beside the file, then fk/library), build each file's Scope
     # TEST: M2 import NAME from "FILE" brings in a module or a kind of another file
     # TEST: M29 a library module is imported like a player's own; a copy beside the file wins
-    raise NotImplementedError
+    import hashlib
+    import os
+    from ..lang.parser import parse, FkSyntaxError
+    files, shas, order = {}, {}, []
+
+    def read(p, chain):
+        p = os.path.abspath(p)
+        if p in chain:
+            raise FkSyntaxError(p, 0, "import cycle: " + " -> ".join(chain + (p,)))
+        if p in files:
+            return p
+        with open(p, "rb") as f:
+            raw = f.read()
+        shas[p] = hashlib.sha256(raw).hexdigest()
+        files[p] = parse(raw.decode("utf-8"), p)
+        for imp in files[p].imports:
+            read(resolve(p, imp), chain + (p,))
+        order.append(p)
+        return p
+
+    def resolve(importer, imp):
+        beside = os.path.join(os.path.dirname(importer), imp.file)
+        if os.path.exists(beside):
+            return os.path.abspath(beside)
+        lib = library_path(imp.file)
+        if lib:
+            return os.path.abspath(lib)
+        raise FkSyntaxError(importer, imp.line, f"import from {imp.file!r}: no such file beside "
+                            "this one or in the library")
+
+    top = read(path, ())
+    scopes = {}
+    for p in order:                               # imported files first
+        f = files[p]
+        modules = {m.name: (p, m) for m in f.modules}
+        kinds = {k.name: (p, k) for k in f.kinds}
+        for imp in f.imports:
+            src = resolve(p, imp)
+            sf = files[src]
+            for name in imp.names:
+                mod = next((m for m in sf.modules if m.name == name), None)
+                kind = next((k for k in sf.kinds if k.name == name), None)
+                if mod is None and kind is None and sf.top is not None \
+                        and name == os.path.splitext(os.path.basename(src))[0].capitalize():
+                    mod = sf.top                  # a file's body is a module (M1)
+                if mod is not None:
+                    modules.setdefault(name, (src, mod))
+                elif kind is not None:
+                    kinds.setdefault(name, (src, kind))
+                else:
+                    raise FkSyntaxError(p, imp.line, f"{imp.file} has no module or kind {name}")
+        scopes[p] = Scope(p, modules, kinds)
+    return Source(top, files, scopes, tuple(sorted(shas.items())))

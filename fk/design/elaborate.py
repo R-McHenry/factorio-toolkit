@@ -9,11 +9,12 @@ What it does, in order:
    Every parameter and expression is reported with its value (M12, ``Design.values``).
 2. **Instances** (M5-M7, G8-G10): kinds are resolved (a ``kind`` line fills parameters), each
    instance gets its path (M3), its node (G21) and its area (M13, G25). A ``Stack`` is expanded
-   by ``fk.design.stack`` (M21), a ``Literal`` by ``fk.design.literal`` (M27).
+   with ``fk.design.stack`` (M21), a ``Literal`` read by ``fk.design.literal`` (M27).
 3. **Ports** (M16-M20): each module's ports become ``Port`` values in the instance's node. A
-   port that stands on a machine takes its ask from the Literal's entity (M20, A2).
+   port that stands on a machine takes its items and its ask from the Literal's entity (M20,
+   A2).
 4. **Nets** (M23-M25, M14): each net's connections are resolved to port paths. A reference that
-   reaches past a port into a module is refused with the line to write (M14, M4). Nets that
+   reaches past a port into a module is reported with the line to write (M14, M4). Nets that
    meet at a port are joined (``Net.joined``).
 5. **Power** (M19, M26): ``fk.design.power`` gives each power port its net id.
 6. **Circuits** (Y1-Y8): signals are claimed (``fk.circuits.signals``), wires resolved to
@@ -26,19 +27,552 @@ A design problem is a finding (B16). Only source that cannot be read raises (J6)
 """
 from __future__ import annotations
 
-from .model import Design
+import os
+import re
+from fractions import Fraction
+from types import MappingProxyType
+
+from ..geom import Node, Transform
+from ..geom.frame import Frame
+from ..lang import syntax as S
+from ..lang import expr as X
+from ..report import Finding
+from . import model as M
+from . import stack as stackmod
 
 __all__ = ["elaborate"]
 
+_PARAM = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)")
+_PER = {"s": 1, "min": 60, "h": 3600}
 
-def elaborate(source, params: dict | None = None, *, catalog=None) -> Design:
+
+def _num(v):
+    """A Fraction as the plain number it is."""
+    if isinstance(v, Fraction):
+        return int(v) if v.denominator == 1 else float(v)
+    return v
+
+
+class _Elab:
+    """One elaboration: what the passes gather."""
+
+    def __init__(self, source, catalog):
+        self.source = source
+        self.cat = catalog
+        self.root = None
+        self.instances = {}
+        self.ports = {}
+        self.nets = {}
+        self.entities = {}              # key -> Entity, in the root node
+        self.insts = {}                 # path -> InstRec
+        self.names = {}                 # module instance path -> {entity name: key}
+        self.power_lines = []           # (scope path, syntax.PowerNet)
+        self.signal_lines = []          # (scope path, syntax.Signal)
+        self.wire_lines = []            # (scope path, syntax.Wire)
+        self.set_lines = []             # (scope path, syntax.Set, env)
+        self.seeds = []
+        self.unroute = []
+        self.values = []
+        self.findings = []
+        self.data = {}                  # path -> mapping
+        self.stacks = {}                # stack path -> n
+
+    # -- findings and values -----------------------------------------------------------------
+
+    def find(self, code, where, msg, line=0, file="", advice="", warning=False):
+        self.findings.append(Finding(code, where, msg, line=line or None, file=file,
+                                     step="elaborate", advice=advice, warning=warning))
+
+    def value(self, v, env, where="", line=0):
+        """A written value under ``env``: an Expr, a Rate, a word or text with ``$name`` in it, a
+        nest of those. Returns the plain value, or ``X.Unset``."""
+        if isinstance(v, S.Expr):
+            if v.tree[0] == "param":                    # a bare $name: any kind of value
+                got = env.get(v.tree[1], X.Unset((v.tree[1],)))
+            else:
+                got = X.evaluate(v, {k: x for k, x in env.items()
+                                     if isinstance(x, (int, float, Fraction, X.Unset))})
+            got = _num(got)
+            if X.params_of(v) and where:
+                self.values.append(X.Value(where, v.text, got, line or v.line))     # M12
+            return got
+        if isinstance(v, S.Word):
+            return v.text
+        if isinstance(v, S.Raw):
+            return self.value(v.value, env)
+        if isinstance(v, S.Data):
+            got = self.value(dict(v.items), env)
+            return {} if isinstance(got, X.Unset) else got
+        if isinstance(v, S.Rate):
+            got = self.value(v.expr, env, where, line)
+            return got if isinstance(got, X.Unset) else float(got) / _PER[v.per]
+        if isinstance(v, str):
+            missing = [n for n in _PARAM.findall(v) if isinstance(env.get(n, X.Unset(())), X.Unset)]
+            if missing:
+                return X.Unset(tuple(missing))
+            whole = _PARAM.fullmatch(v)
+            if whole:
+                return env[whole.group(1)]
+            return _PARAM.sub(lambda m: str(env[m.group(1)]), v)
+        if isinstance(v, (list, tuple)):
+            out = [self.value(x, env) for x in v]
+            bad = [p for x in out if isinstance(x, X.Unset) for p in x.params]
+            return X.Unset(tuple(bad)) if bad else type(v)(out)
+        if isinstance(v, dict):
+            out = {k: self.value(x, env) for k, x in v.items()}
+            bad = [p for x in out.values() if isinstance(x, X.Unset) for p in x.params]
+            return X.Unset(tuple(bad)) if bad else out
+        return v
+
+    def whole(self, e, env, what, where, line, file):
+        """A whole number where one is expected (M10, G23): an int, or None with a finding."""
+        if not isinstance(e, S.Expr):
+            return e
+        try:
+            got = X.whole(e, {k: x for k, x in env.items()
+                              if isinstance(x, (int, float, Fraction, X.Unset))}, what)
+        except ValueError as err:
+            self.find("fraction", where, str(err), line, file)
+            return None
+        if X.params_of(e):
+            self.values.append(X.Value(f"{where} {what}", e.text, got, line))        # M12
+        if isinstance(got, X.Unset):
+            self.unset(where, what, e.text, got, line, file)
+            return None
+        return got
+
+    def unset(self, where, what, text, got, line, file):
+        """M11: a value that depends on a parameter with no value is reported, never picked."""
+        self.find("unset-param", where, f"{what} {text} depends on "
+                  f"{', '.join('$' + p for p in got.params)}, which has no value", line, file,
+                  advice="give it a default, an argument, or a value from the build script")
+
+    # -- modules -----------------------------------------------------------------------------
+
+    def module(self, mod: S.Module, file: str, path: str, node: Node, env: dict):
+        """Elaborate one module body at ``path`` ("" is the top level)."""
+        scope = self.source.scopes[file]
+        if mod.data is not None:
+            self.data[path] = self.value(mod.data, env)
+        body = list(mod.body)
+        for st in body:                                         # pass 2: instances
+            if isinstance(st, S.Inst):
+                self.instance(st, scope, file, path, node, env)
+        for st in body:                                         # pass 3: ports
+            if isinstance(st, S.Port):
+                self.port(st, file, path, node, env)
+        for st in body:                                         # pass 4 and the rest
+            if isinstance(st, S.Net):
+                self.net(st, file, path, env)
+            elif isinstance(st, S.PowerNet):
+                self.power_lines.append((path, st))
+            elif isinstance(st, S.Signal):
+                self.signal_lines.append((path, st))
+            elif isinstance(st, S.Wire):
+                self.wire_lines.append((path, st))
+            elif isinstance(st, S.Set):
+                self.set_lines.append((path, st, env))
+            elif isinstance(st, S.Seed):
+                self.seeds.append((path, st))
+            elif isinstance(st, S.Unroute):
+                self.unroute.append(self.net_path(path, st.net))
+
+    @staticmethod
+    def child_path(path, name):
+        return f"{path}/{name}" if path else name
+
+    @staticmethod
+    def net_path(path, name):
+        return f"{path}/{name}" if path else name
+
+    def resolve_kind(self, kind, args, scope):
+        """Follow ``kind`` lines to a core kind or a module (M7): the instance's own arguments
+        override the kind's. Returns ("Stack" | "Literal" | "module", file, module, args)."""
+        merged = dict(args)
+        seen = set()
+        file = scope.file
+        while True:
+            if kind in S.CORE_KINDS:
+                return kind, file, None, merged
+            if kind in scope.modules:
+                mfile, mod = scope.modules[kind]
+                return "module", mfile, mod, merged
+            if kind in scope.kinds and kind not in seen:
+                seen.add(kind)
+                kfile, kd = scope.kinds[kind]
+                for k, v in kd.args:
+                    merged.setdefault(k, v)
+                kind, scope, file = kd.kind, self.source.scopes[kfile], kfile
+                continue
+            return None, file, None, merged
+
+    def instance(self, st: S.Inst, scope, file, path, node, env):
+        cpath = self.child_path(path, st.name)
+        x = self.whole(st.at.x, env, "x", cpath, st.line, file)
+        y = self.whole(st.at.y, env, "y", cpath, st.line, file)
+        rot = 0 if st.at.rot is None else self.whole(st.at.rot, env, "rot", cpath, st.line, file)
+        if x is None or y is None or rot is None:
+            return                                              # M11: left out
+        base, kfile, mod, args = self.resolve_kind(st.kind, st.args, scope)
+        if base is None:
+            self.find("no-kind", cpath, f"{st.kind} is not a module, a kind, a Stack or a Literal "
+                      "in this file", st.line, file,
+                      advice=f'import {st.kind} from "<file>.fk"')            # M6
+            return
+        if st.data is not None:
+            self.data[cpath] = self.value(st.data, env)
+        vals = {}
+        for k, v in args.items():
+            got = self.value(v, env, f"{cpath} {k}", st.line)
+            if isinstance(got, X.Unset):
+                self.unset(cpath, k, getattr(v, "text", str(v)), got, st.line, file)
+            vals[k] = got
+        child = node.child(st.name, x, y, rot)
+        at = Transform(x, y, rot)
+        if base == "Literal":
+            self.literal(st, cpath, path, child, at, vals, file)
+        elif base == "Stack":
+            self.stack(st, cpath, path, child, at, vals, self.source.scopes[kfile], kfile)
+        else:
+            self.module_instance(st.name, mod, kfile, cpath, path, child, at, vals, st.line)
+
+    def module_instance(self, name, mod, mfile, cpath, parent, child, at, vals, line):
+        env = {}
+        for p in mod.params:                                    # M8
+            if p.name in vals:
+                env[p.name] = vals[p.name]
+            elif p.has_default:
+                env[p.name] = self.value(p.default, env, f"{cpath} {p.name}", p.line)
+            else:
+                env[p.name] = X.Unset((p.name,))
+                self.find("unset-param", cpath, f"parameter {p.name} of {mod.name} has no default "
+                          "and no value", line, mfile,
+                          advice=f"{name} = {mod.name}<{p.name}=...>")              # M11
+            self.values.append(X.Value(f"{cpath} ${p.name}", "", env[p.name], line))     # M12
+        declared = {p.name for p in mod.params}
+        for k in vals:
+            if k not in declared:
+                self.find("no-param", cpath, f"{mod.name} has no parameter {k}", line, mfile)
+        area = self.area(mod.area, env, child, cpath, mfile)
+        self.instances[cpath] = M.Instance(
+            cpath, M.MODULE, mod.name, tuple(sorted((k, v) for k, v in env.items()
+                                                    if not isinstance(v, X.Unset))),
+            parent or None, at, area, line, mfile,
+            data=MappingProxyType(self.data.get(cpath, {})))
+        self.module(mod, mfile, cpath, child, env)
+        if not any(p.kind == M.POWER and p.instance == cpath for p in self.ports.values()):
+            pp = f"{cpath}.power"                              # M19: one, written or not
+            self.ports[pp] = M.Port(pp, M.POWER, cpath, "power", line=line)
+
+    def area(self, area, env, node, where, file):
+        """A written area as a value in the instance's node (G25, M13)."""
+        if area is None:
+            return None
+        cells = []
+        for ex, ey in area.cells:
+            cx = self.whole(ex, env, "area", where, area.line, file)
+            cy = self.whole(ey, env, "area", where, area.line, file)
+            if cx is None or cy is None:
+                return None
+            cells.append((cx, cy))
+        if area.kind == "box":
+            (ax, ay), (bx, by) = cells
+            if bx < ax or by < ay:
+                self.find("area", where, f"box ({ax},{ay}) ({bx},{by}): the first cell comes "
+                          "first (G3)", area.line, file,
+                          advice=f"box ({min(ax, bx)},{min(ay, by)}) ({max(ax, bx)},{max(ay, by)})")
+                ax, bx, ay, by = min(ax, bx), max(ax, bx), min(ay, by), max(ay, by)
+            return node.box(ax, ay, bx, by)
+        try:
+            return node.cells(Frame.from_polygon(cells).tiles())                 # G4
+        except ValueError as err:
+            self.find("area", where, str(err), area.line, file)
+            return None
+
+    def literal(self, st, cpath, parent, child, at, vals, file):
+        from . import literal as litmod
+        name = vals.get("file")
+        if not isinstance(name, str):
+            self.find("literal", cpath, "a Literal takes file=", st.line, file,
+                      advice=f'{st.name} = Literal<file="..."> @(x, y)')
+            return
+        lpath = os.path.join(os.path.dirname(file), name)
+        if not os.path.exists(lpath):
+            lib = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               "library", name)
+            lpath = lib if os.path.exists(lib) else lpath
+        params = {k: v for k, v in vals.items() if k != "file"}
+        rows, found = litmod.read(lpath, params, child, self.cat)
+        self.findings.extend(found)
+        self.instances[cpath] = M.Instance(
+            cpath, M.LITERAL, name, tuple(sorted(params.items(), key=lambda kv: kv[0])),
+            parent or None, at, None, st.line, file,
+            data=MappingProxyType(self.data.get(cpath, {})))
+        names = self.names.setdefault(parent, {})
+        from ..layout.record import Entity
+        for label, e in rows:
+            local = e.key
+            key = f"{cpath}/{local}"
+            self.entities[key] = Entity(key, e.name, e.piece.in_(self.root), e.attrs)
+            names[f"{st.name}.{local}"] = key
+            if label:
+                names.setdefault(label, key)
+            if len(rows) == 1:
+                names.setdefault(st.name, key)
+
+    def stack(self, st, cpath, parent, child, at, vals, scope, file):
+        cell = vals.get("cell")
+        n = vals.get("n")
+        if isinstance(n, X.Unset) or isinstance(cell, X.Unset):
+            return
+        base, mfile, mod, kargs = self.resolve_kind(str(cell), (), scope)
+        if base != "module" or not isinstance(n, int) or n < 1:
+            self.find("stack", cpath, "a Stack takes cell=<a module> and n=<a count of 1 or more>",
+                      st.line, file, advice=f"{st.name} = Stack<cell=Module, n=4> @(x, y)")
+            return
+        cell_vals = {k: v for k, v in vals.items() if k not in ("cell", "n")}
+        for k, v in kargs.items():
+            cell_vals.setdefault(k, self.value(v, {}))
+        self.instances[cpath] = M.Instance(
+            cpath, M.STACK, mod.name, (("n", n),), parent or None, at, None, st.line, file,
+            data=MappingProxyType(self.data.get(cpath, {})))
+        self.stacks[cpath] = n
+        # cell 0 first: the step to the next cell follows from its mating ports (M21)
+        c0 = child.child("0", 0, 0, 0)
+        self.module_instance("0", mod, mfile, f"{cpath}/0", cpath, c0, Transform(), cell_vals,
+                             st.line)
+        ports0 = [p for p in self.ports.values() if p.instance == f"{cpath}/0"]
+        pairs, found = stackmod.mating(ports0, c0)
+        step, found2 = stackmod.step_of(pairs, c0)
+        for msg in found + found2:
+            self.find("stack", cpath, msg, st.line, file)
+        if step is None:
+            return
+        dx, dy = step
+        for k in range(1, n):
+            ck = child.child(str(k), k * dx, k * dy, 0)
+            self.module_instance(str(k), mod, mfile, f"{cpath}/{k}", cpath, ck,
+                                 Transform(k * dx, k * dy, 0), cell_vals, st.line)
+        for i, (out, inn) in enumerate(pairs):                  # one net for each mated pair
+            for k in range(n - 1):
+                a = f"{cpath}/{k}.{out.name}"
+                b = f"{cpath}/{k + 1}.{inn.name}"
+                items = tuple(i for lane in out.items for i in lane)
+                np = f"{cpath}/mate{i}.{k}"
+                self.nets[np] = M.Net(np, cpath, (M.Connection(a, M.DRIVER, items, line=st.line),
+                                                  M.Connection(b, M.CONSUMER, items, line=st.line)),
+                                      fluid=out.fluid, joined=np, line=st.line)
+
+    # -- ports -------------------------------------------------------------------------------
+
+    def port(self, st: S.Port, file, path, node, env):
+        pp = f"{path}.{st.name}"
+        where = pp
+        items = tuple(tuple(self.value(i, env) for i in lane) for lane in st.items)
+        if any(isinstance(i, X.Unset) for lane in items for i in lane):
+            self.find("unset-param", where, "the port's items depend on a parameter with no "
+                      "value", st.line, file)
+            return
+        rate = None
+        if st.rate is not None:
+            rate = self.value(st.rate, env, f"{where} rate", st.line)
+            if isinstance(rate, X.Unset):
+                self.unset(where, "rate", st.rate.expr.text, rate, st.line, file)
+                rate = None
+        kw = dict(instance=path, name=st.name, way=st.way, items=items, line=st.line,
+                  rate=rate, rate_written=rate is not None,
+                  data=MappingProxyType(self.value(st.data, env) if st.data else {}))
+        if st.kind in (M.WIRE, M.POWER):
+            key = self.names.get(path, {}).get(st.entity)
+            if key is None:
+                self.find("no-entity", where, f"{st.entity} names no entity of this module's "
+                          "Literal", st.line, file)
+                return
+            self.ports[pp] = M.Port(pp, st.kind, entity=key, connector=st.connector, **kw)
+            return
+        at = st.at
+        if st.kind == M.EDGE:
+            edge = None
+            if at.cell is not None:
+                cx = self.whole(at.cell[0], env, "port cell", where, st.line, file)
+                cy = self.whole(at.cell[1], env, "port cell", where, st.line, file)
+                if cx is None or cy is None:
+                    return
+                edge = node.edge(cx, cy, at.side)               # G13
+            port = M.Port(pp, M.EDGE, edge=edge, side=at.side, lane=at.lane, **kw)
+        else:
+            cells = []
+            for ex, ey in (at.cells or at.box or ()):
+                cx = self.whole(ex, env, "port cell", where, st.line, file)
+                cy = self.whole(ey, env, "port cell", where, st.line, file)
+                if cx is None or cy is None:
+                    return
+                cells.append((cx, cy))
+            if at.box is not None and len(cells) == 2:
+                (ax, ay), (bx, by) = cells
+                cells = [(x, y) for y in range(min(ay, by), max(ay, by) + 1)
+                         for x in range(min(ax, bx), max(ax, bx) + 1)]
+            port = M.Port(pp, M.CELL, cells=node.cells(cells), **kw)
+        self.ports[pp] = port
+
+    def on_machines(self, layout):
+        """A port that stands on a machine takes its items and its ask from it (M20, A2). Run
+        once every entity stands, since beacons anywhere in the design count. Nets then take
+        their items and whether they are fluid from their ports."""
+        import dataclasses
+        from . import literal as litmod
+        from ..asks import nominal
+        for pp, port in list(self.ports.items()):
+            if port.kind not in (M.EDGE, M.CELL):
+                continue
+            path = port.instance
+            mine = {k: e for k, e in self.entities.items()
+                    if not path or k.startswith(path + "/")}
+            key = litmod.machine_of(mine, port, self.root, self.cat)
+            items, rate = port.items, port.rate
+            if key is not None:
+                rates = nominal.machine_rates(layout, self.entities[key], self.cat)
+                sign = -1 if port.way == "in" else 1
+                if not items:
+                    items = (tuple(sorted(i for i, r in rates.items() if r * sign > 0)),)
+                if rate is None:
+                    flat = [i for lane in items for i in lane]
+                    rate = sum(abs(rates.get(i, 0.0)) for i in flat) if flat else None
+            flat = [i.split("@")[0] for lane in items for i in lane]
+            fluid = bool(flat) and all(self.cat.is_fluid(i) for i in flat)
+            self.ports[pp] = dataclasses.replace(port, items=items, rate=rate, machine=key,
+                                                 fluid=fluid)
+        for np, net in list(self.nets.items()):
+            conns = tuple(dataclasses.replace(
+                c, items=tuple(i for lane in self.ports[c.port].items for i in lane))
+                for c in net.connections)
+            fluid = bool(conns) and all(self.ports[c.port].fluid for c in conns)
+            mixed = {self.ports[c.port].fluid for c in conns}
+            if len(mixed) > 1:                                  # N5
+                self.find("fluid-and-items", np, "the net joins fluid ports and item ports",
+                          net.line)
+            self.nets[np] = dataclasses.replace(net, connections=conns, fluid=fluid)
+
+    # -- nets --------------------------------------------------------------------------------
+
+    def ref_ports(self, ref: S.Ref, path, line, file):
+        """A written reference -> the port paths it names (M3, M22). A reference that reaches
+        past a port into a module is reported (M14)."""
+        parts = list(ref.parts)
+        if ref.port is None and len(parts) == 1 and parts[0][1] is None \
+                and f"{path}.{parts[0][0]}" in self.ports:
+            return [f"{path}.{parts[0][0]}"]                   # the module's own port, from inside
+        if ref.port is None:
+            self.find("no-port", self.net_path(path, str(parts[-1][0])), "a connection is a port "
+                      "(N1, M23)", line, file, advice="name the port: instance.port")
+            return []
+        bases = [path]
+        depth = 0
+        for name, idx in parts:
+            nxt = []
+            for b in bases:
+                p = self.child_path(b, name)
+                if idx is None:
+                    nxt.append(p)
+                elif p in self.stacks:
+                    try:
+                        nxt.extend(f"{p}/{k}" for k in stackmod.index(idx, self.stacks[p]))
+                    except IndexError as err:
+                        self.find("index", p, str(err), line, file)
+                else:
+                    self.find("index", p, "an index names a cell of a Stack (M22)", line, file)
+            bases = nxt
+            depth += 1
+        if depth > 1:                                           # M14
+            first = self.child_path(path, parts[0][0])
+            inst = self.instances.get(first)
+            if inst is not None and inst.kind == M.MODULE:
+                self.find("past-port", first, f"the reference reaches inside {first}: nothing "
+                          "outside a module reaches inside it except through a port (M14)",
+                          line, file, advice=f"give {inst.of} a port and connect {parts[0][0]}.<port>")
+                return []
+        out = []
+        for b in bases:
+            pp = f"{b}.{ref.port}"
+            if pp in self.ports:
+                out.append(pp)
+            else:
+                self.find("no-port", pp, "no such port", line, file)
+        return out
+
+    def net(self, st: S.Net, file, path, env):
+        np = self.net_path(path, st.name)
+        conns = []
+        for role, side in ((M.DRIVER, st.drivers), (M.CONSUMER, st.consumers)):
+            for c in side:
+                rate = None if c.rate is None else self.value(c.rate, env, f"{np} rate", st.line)
+                if isinstance(rate, X.Unset):
+                    self.unset(np, "rate", c.rate.expr.text, rate, st.line, file)
+                    continue
+                duty = None if c.duty is None else self.value(c.duty, env, f"{np} duty", st.line)
+                if isinstance(duty, X.Unset):
+                    duty = None
+                for pp in self.ref_ports(c.ref, path, st.line, file):
+                    port = self.ports[pp]
+                    if port.kind not in (M.EDGE, M.CELL):
+                        self.find("port-kind", pp, f"a {port.kind} port is not a connection of a "
+                                  "net", st.line, file)
+                        continue
+                    own = port.instance == path
+                    want = ("in" if role == M.DRIVER else "out") if own else \
+                           ("out" if role == M.DRIVER else "in")
+                    if port.way and port.way != want:           # G15
+                        self.find("direction", pp, f"{pp} is an {port.way} port, written here as "
+                                  f"a {role}", st.line, file, warning=True)
+                    conns.append(M.Connection(pp, role, tuple(i for lane in port.items for i in lane),
+                                              rate, c.intermittent,
+                                              None if duty is None else float(duty), st.line))
+        fluid = bool(conns) and all(self.ports[c.port].fluid for c in conns)
+        self.nets[np] = M.Net(np, path, tuple(conns), st.reach, st.hold, st.limited, fluid, np,
+                              line=st.line,
+                              data=MappingProxyType(self.value(st.data, env) if st.data else {}))
+
+    def join(self):
+        """Nets that meet at a port are one net for the judge (J7): ``Net.joined``."""
+        import dataclasses
+        parent = {n: n for n in self.nets}
+
+        def top(n):
+            while parent[n] != n:
+                parent[n] = parent[parent[n]]
+                n = parent[n]
+            return n
+        by_port = {}
+        for n, net in self.nets.items():
+            for c in net.connections:
+                by_port.setdefault(c.port, []).append(n)
+        for nets in by_port.values():
+            for other in nets[1:]:
+                a, b = top(nets[0]), top(other)
+                if a != b:                                      # the outermost net names the whole
+                    keep, drop = sorted((a, b), key=lambda n: (n.count("/"), n))
+                    parent[drop] = keep
+        for n in list(self.nets):
+            self.nets[n] = dataclasses.replace(self.nets[n], joined=top(n))
+
+    def unmated(self):
+        """M22: a Stack cell's port that neither mates nor is named by a net is a warning."""
+        used = {c.port for net in self.nets.values() for c in net.connections}
+        for sp in self.stacks:
+            for pp, port in self.ports.items():
+                if port.instance.startswith(sp + "/") and port.instance.count("/") == sp.count("/") + 1 \
+                        and port.kind in (M.EDGE, M.CELL) and pp not in used:
+                    self.find("unmated", pp, "the port neither mates nor is named by a net",
+                              port.line, warning=True)
+
+
+def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
     """Source -> ``Design``.
 
     ``source`` is a path to a ``.fk`` file or a ``fk.design.source.Source``. ``params`` gives
     values to the top file's parameters (M8, M11); the ratio calculator may have filled them
     (K24). ``catalog`` is the game's data (default: the supported game's).
     """
-    # STUB: the eight passes above
     # TEST: R1 the design holds what was declared and no cell, piece or inserter the player did not write
     # TEST: R3 nothing procedural is accepted in source
     # TEST: R4 a setting written on the player's own entity is on that entity in Design.layout
@@ -52,4 +586,110 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> Design:
     # TEST: M28 a set's value may be a parameter or an expression
     # TEST: M30 data reaches the script with the thing's path and changes no other field
     # TEST: G26 elaborating at turns 0-3 gives designs that are exact rotations
-    raise NotImplementedError
+    from ..facts.catalog import Catalog
+    from ..layout.record import Layout, InstRec
+    from ..circuits import signals as sigmod, wires as wiremod, settings as setmod
+    from . import power as powermod
+    from . import source as srcmod
+    src = source if isinstance(source, srcmod.Source) else srcmod.load(source)
+    cat = catalog or Catalog.load()
+    el = _Elab(src, cat)
+    top = src.files[src.top].top or S.Module(os.path.basename(src.top))
+    name = os.path.splitext(os.path.basename(src.top))[0]
+    el.root = Node(name)
+    given = dict(params or {})
+    env = {}
+    for p in top.params:                                        # M8, M11
+        if p.name in given:
+            env[p.name] = given.pop(p.name)
+        elif p.has_default:
+            env[p.name] = el.value(p.default, env, f"${p.name}", p.line)
+        else:
+            env[p.name] = X.Unset((p.name,))
+            el.find("unset-param", f"${p.name}", "the parameter has no default and the build "
+                    "script gave no value", p.line, src.top,
+                    advice=f'elaborate(source, params={{"{p.name}": ...}})')
+        el.values.append(X.Value(f"${p.name}", "", env[p.name], p.line))            # M12
+    for k in given:
+        el.find("no-param", f"${k}", "the file declares no such parameter", 0, src.top)
+    if src.files[src.top].data is not None:
+        el.data[""] = el.value(src.files[src.top].data, env)
+    area = el.area(top.area, env, el.root, name, src.top)
+    el.module(top, src.top, "", el.root, env)
+    if ".power" not in el.ports:
+        el.ports[".power"] = M.Port(".power", M.POWER, "", "power")               # M19
+    el.on_machines(Layout(name=name, node=el.root, entities=dict(el.entities)))
+    el.join()
+    el.unmated()
+
+    # power (M19, M26)
+    power_nets, power, found = powermod.assign(el.instances, el.ports, el.power_lines)
+    el.findings.extend(found)
+
+    # circuits (Y1-Y8) and settings (M28, R4)
+    auth = sigmod.Authority(sigmod.default_pool(cat))
+    for scope, s in el.signal_lines:
+        if s.pinned:
+            auth.pin(s.name, s.pinned, s.line)
+        else:
+            auth.declare(s.name, s.line)
+    sigmap = auth.assign()
+    el.findings.extend(auth.findings)
+    signals = {n: M.Signal(n, g, pinned=n in auth.pinned) for n, g in sigmap.items()}
+    wires, found = wiremod.resolve(el.wire_lines, el.instances, el.ports, el.names)
+    el.findings.extend(found)
+    settings = []
+    for scope, st, senv in el.set_lines:
+        ref = st.entity
+        label = ".".join([p[0] for p in ref.parts] + ([ref.port] if ref.port else []))
+        key = el.names.get(scope, {}).get(label)
+        if key is None:
+            el.find("no-entity", f"{scope}:{label}", "set names no entity of this module's "
+                    "Literal", st.line)
+            continue
+        changes = {}
+        for fld, val in st.fields:
+            got = el.value(setmod.fill(val, sigmap), senv, f"{key} {fld}", st.line)
+            if isinstance(got, X.Unset):
+                el.unset(key, fld, str(val), got, st.line, "")
+                continue
+            changes[fld] = setmod.text_of(got)
+            settings.append(M.Setting(key, fld, got, st.line))
+        el.entities[key] = el.entities[key].with_attrs(**changes)             # R4
+
+    # seeds (S4)
+    from ..layout.text import parse_entity_line
+    seeds = []
+    for scope, st in el.seeds:
+        node = el.root if not scope else el.root.find(scope)
+        try:
+            _, e = parse_entity_line(st.entity, node)
+        except ValueError as err:
+            el.find("seed", el.net_path(scope, st.net), str(err), st.line)
+            continue
+        seeds.append(M.Seed(el.net_path(scope, st.net), e.name, e.piece.in_(el.root), e.attrs,
+                            st.line))
+
+    insts = {}
+    for path, inst in el.instances.items():
+        t = el.root.find(path).to_world()
+        a = inst.area
+        if a is not None:
+            a = a.tuple(a.node) if hasattr(a, "tuple") else tuple(sorted(a.cells(a.node)))
+        insts[path] = InstRec(path, inst.kind, t.x, t.y, t.rot, a)
+    layout = Layout(name=name, node=el.root, entities=dict(el.entities), insts=insts,
+                    nets=tuple(sorted(el.nets)))
+    lines = [f"{name}: {len(el.instances)} instances, {len(el.ports)} ports, {len(el.nets)} nets, "
+             f"{len(el.entities)} entities"]
+    lines += [f"  {v.where} {v.text} = {v.value}" for v in el.values]                # M12
+    lines += [f"  signal {n} = {g}" for n, g in sorted(sigmap.items())]             # Y2
+    lines += [f.text() for f in el.findings]
+    return M.Design(
+        name=name, root=el.root, instances=MappingProxyType(el.instances),
+        ports=MappingProxyType(el.ports), nets=MappingProxyType(el.nets),
+        power_nets=tuple(power_nets), power=MappingProxyType(power),
+        signals=MappingProxyType(signals), wires=MappingProxyType(wires),
+        settings=tuple(settings), seeds=tuple(seeds), unroute=tuple(el.unroute), layout=layout,
+        values=tuple(el.values), files=src.shas, area=area,
+        data=MappingProxyType({k: MappingProxyType(v) for k, v in el.data.items()}),
+        findings=tuple(el.findings), lines=tuple(lines))

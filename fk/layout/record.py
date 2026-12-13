@@ -136,18 +136,34 @@ class Layout:
 
     def cells(self, catalog, e: Entity):
         """The cells an entity covers, in this layout's system (G12)."""
-        # STUB: catalog size of e.name -> e.piece.footprint(size) -> cells in self.node
-        raise NotImplementedError
+        return catalog.cells(e.name, e.piece.xy(self.node), e.piece.dir(self.node))
 
     def at(self, catalog, cell):
         """The entity standing on a cell, or None."""
-        # STUB: a cell index built once per layout value
-        raise NotImplementedError
+        idx = self.__dict__.get("_index")
+        if idx is None:
+            idx = {}
+            for e in self.entities.values():
+                for c in self.cells(catalog, e):
+                    idx.setdefault(c, e)
+            object.__setattr__(self, "_index", idx)      # a cache of this value, not a field
+        return idx.get((int(cell[0]), int(cell[1])))
 
     def box(self, catalog):
-        """The box holding every entity's cells (V5)."""
-        # STUB
-        raise NotImplementedError
+        """The box holding every entity's cells (V5); None for an empty layout."""
+        b = None
+        for e in self.entities.values():
+            eb = catalog.box(e.name, e.piece.xy(self.node), e.piece.dir(self.node))
+            b = eb if b is None else (min(b[0], eb[0]), min(b[1], eb[1]),
+                                      max(b[2], eb[2]), max(b[3], eb[3]))
+        return b
+
+    def entity(self, key, name, x, y, d=None, attrs=()) -> Entity:
+        """An entity of this layout from plain numbers: its origin cell and direction, read as
+        this layout's (G22). It is not added."""
+        if isinstance(attrs, dict):
+            attrs = tuple(sorted((k, str(v)) for k, v in attrs.items()))
+        return Entity(key, name, Piece(x, y, d, self.node), tuple(attrs))
 
     def owned(self, owner: str) -> tuple:
         """The entities of one owner, in key order."""

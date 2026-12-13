@@ -19,13 +19,29 @@ anything runs, naming the line and what to write instead (K5).
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 __all__ = ["PlanError", "Block", "Action", "Trigger", "Wait", "Plan", "parse", "check",
            "ACTION_WORDS", "VIEW_WORDS", "ticks_of"]
 
-ACTION_WORDS = ("paste", "place", "remove", "decon", "game", "save", "speed", "stop", "warn")  # K3
+def _action_words():
+    """The words an action may start with (K3, K21): the keys of ``fk.game.write.ACTIONS``, then
+    ``save``, ``speed``, ``stop``, ``warn``."""
+    try:
+        from ..game.write import ACTIONS
+        writes = tuple(ACTIONS)
+    except ImportError:                                     # the game package is not importable
+        writes = ("paste", "place", "remove", "decon", "game")
+    return writes + tuple(w for w in ("save", "speed", "stop", "warn") if w not in writes)
+
+
 VIEW_WORDS = ("read", "walk", "compare")                                                        # K21
+ACTION_WORDS = _action_words()                                                                  # K3
+
+_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]*")
+_ON_FORM = "on NAME [repeat TIME] when CONDITION do ACTION"
+_FILE_WORDS = ("paste", "place")
 
 
 class PlanError(ValueError):
@@ -49,6 +65,7 @@ class Action:
     args: tuple                     # the words after it, as written
     name: str | None = None         # K16
     line: int = 0
+    text: str = ""                  # the statement's words as written
 
 
 @dataclass(frozen=True)
@@ -58,6 +75,7 @@ class Trigger:
     do: object                      # an item
     repeat: int | None = None       # ticks
     line: int = 0
+    text: str = ""
 
 
 @dataclass(frozen=True)
@@ -66,6 +84,7 @@ class Wait:
     cond: object = None
     ticks: int | None = None
     line: int = 0
+    text: str = ""
 
 
 @dataclass(frozen=True)
@@ -78,7 +97,6 @@ class Plan:
 
 def ticks_of(text: str) -> int:
     """``8h``, ``90m``, ``10s``, ``1h30m`` -> game ticks (60 a second)."""
-    import re
     total, pos = 0, 0
     for m in re.finditer(r"(\d+(?:\.\d+)?)([hms])", text):
         if m.start() != pos:
@@ -90,21 +108,299 @@ def ticks_of(text: str) -> int:
     return int(total)
 
 
+def _time(word, line, what):
+    try:
+        return ticks_of(word)
+    except ValueError as e:
+        raise PlanError(line, f"{what}: {e}") from None
+
+
+# -- lexing ---------------------------------------------------------------------------------------
+def _lex(text):
+    """Plan text -> tokens ``(kind, value, line)``. Kinds: ``w`` a word, ``[ ] ( )`` brackets,
+    ``,`` a separating comma (one that ends a word or stands alone; ``@0,0`` keeps its comma),
+    ``nl``. ``#`` starts a comment; text in double quotes is one word."""
+    toks = []
+    for i, raw in enumerate(text.splitlines(), 1):
+        n, k = len(raw), 0
+        while k < n:
+            c = raw[k]
+            if c == "#":
+                break
+            if c in " \t\r":
+                k += 1
+            elif c in "[]()":
+                toks.append((c, c, i))
+                k += 1
+            elif c == ",":
+                toks.append((",", ",", i))
+                k += 1
+            else:
+                j = k
+                while j < n:
+                    d = raw[j]
+                    if d == '"':
+                        e = raw.find('"', j + 1)
+                        if e < 0:
+                            raise PlanError(i, "a quote is never closed")
+                        j = e + 1
+                        continue
+                    if d in " \t\r[]()#":
+                        break
+                    if d == "," and (j + 1 >= n or raw[j + 1] in " \t\r[]()#,"):
+                        break
+                    j += 1
+                toks.append(("w", raw[k:j], i))
+                k = j
+        toks.append(("nl", "", i))
+    return toks
+
+
+class _Parser:
+    def __init__(self, text):
+        self.toks = _lex(text)
+        self.pos = 0
+        self.names = {}
+        self.start = None
+        self.end = None
+        self.seen_item = False
+
+    def peek(self):
+        return self.toks[self.pos] if self.pos < len(self.toks) else ("eof", "", 0)
+
+    def skip_seps(self):
+        while self.peek()[0] in ("nl", ","):
+            self.pos += 1
+
+    def items(self, closer, line):
+        """Items up to ``closer`` (None: the end of the file)."""
+        out = []
+        top = closer is None
+        while True:
+            self.skip_seps()
+            kind, _v, ln = self.peek()
+            if kind == "eof":
+                if closer:
+                    raise PlanError(line, f"the `{'[' if closer == ']' else '('}` here is never "
+                                    "closed")
+                return out
+            if kind in ("]", ")"):
+                if kind == closer:
+                    self.pos += 1
+                    return out
+                if closer is None:
+                    raise PlanError(ln, f"`{kind}` closes no block")
+                raise PlanError(ln, f"`{kind}` closes the `{'[' if closer == ']' else '('}` of "
+                                f"line {line}")
+            item = self.item(top)
+            if item is not None:
+                out.append(item)
+
+    def item(self, top=False):
+        self.skip_seps()
+        kind, _v, ln = self.peek()
+        if kind in ("[", "("):
+            self.pos += 1
+            closer = "]" if kind == "[" else ")"
+            self.seen_item = True
+            return Block("seq" if kind == "[" else "par", tuple(self.items(closer, ln)), ln)
+        if kind in ("]", ")", "eof"):
+            raise PlanError(ln, "an item is expected here")
+        words, depth, line = [], 0, ln
+        while True:
+            kind, v, ln = self.peek()
+            if kind == "w":
+                words.append(v)
+                self.pos += 1
+                if words[0] == "on" and v == "do" and depth == 0 and len(words) > 1:
+                    break
+            elif kind == "(":
+                depth += 1
+                words.append("(")
+                self.pos += 1
+            elif kind == ")":
+                if depth == 0:
+                    break
+                depth -= 1
+                words.append(")")
+                self.pos += 1
+            elif kind == "nl":
+                if depth == 0:
+                    break
+                self.pos += 1
+            elif kind == ",":
+                if depth == 0:
+                    break
+                self.pos += 1
+            elif kind == "[":
+                raise PlanError(ln, "a `[` here opens a block, and a block starts a statement "
+                                "(after `do` it is the trigger's item)")
+            else:
+                break
+        if not words:
+            raise PlanError(line, "an item is expected here")
+        if depth:
+            raise PlanError(line, "a `(` of a condition is never closed")
+        return self.statement(words, line, top)
+
+    def statement(self, words, line, top):
+        verb = words[0]
+        if verb in ("from", "end"):
+            if not top:
+                raise PlanError(line, f"{verb} goes at the top of the plan, not in a block")
+            if len(words) != 2:
+                raise PlanError(line, f"{verb} takes 1 argument, got {len(words) - 1}")
+            if verb == "from":
+                if self.seen_item or self.end:
+                    raise PlanError(line, "from goes first")
+                if self.start is not None:
+                    raise PlanError(line, "a plan has one from line")
+                self.start = words[1]
+            else:
+                if self.end is not None:
+                    raise PlanError(line, "a plan has one end line")
+                w = words[1]
+                self.end = ("at+", _time(w[1:], line, "end")) if w.startswith("+") else \
+                    ("at", _time(w, line, "end"))
+            return None
+        self.seen_item = True
+        text = " ".join(words)
+        if verb == "run":
+            raise PlanError(line, "run is not a plan line", f"at +{' '.join(words[1:])} in a "
+                            "[ ] block, before what it holds")
+        if verb == "on":
+            return self.trigger(words, line)
+        if verb == "when":
+            if "by" in words:
+                raise PlanError(line, "a when waits until its condition holds, with no `by`",
+                                "the deadline in the condition: when ghosts <= 30 or time >= 46m")
+            if len(words) < 2:
+                raise PlanError(line, "when takes a condition", "when made iron-plate >= 100")
+            from .conditions import parse_cond
+            return Wait("when", _cond(words[1:], line), None, line, text)
+        if verb == "at":
+            if len(words) != 2:
+                raise PlanError(line, f"at takes 1 argument, got {len(words) - 1}",
+                                "at 10m  or  at +3m")
+            w = words[1]
+            if w.startswith("+"):
+                return Wait("at+", None, _time(w[1:], line, "at"), line, text)
+            return Wait("at", None, _time(w, line, "at"), line, text)
+        name = None
+        if verb.endswith(":") and len(verb) > 1 and _NAME.fullmatch(verb[:-1]):
+            if len(words) < 2:
+                raise PlanError(line, f"{verb} names an action: {verb} paste FILE @X,Y")
+            name, words = verb[:-1], words[1:]
+            verb = words[0]
+            self.claim(name, line)
+        if verb in ACTION_WORDS or verb in VIEW_WORDS:
+            return self.action(name, verb, words[1:], line, " ".join(words))
+        raise PlanError(line, f"{verb}: a plan line is an action ({', '.join(ACTION_WORDS)}), "
+                        f"a view ({', '.join(VIEW_WORDS)}), `on`, `when`, `at`, `end` or `from`, "
+                        "or a block")
+
+    def claim(self, name, line):
+        if name in self.names:
+            raise PlanError(line, f"the name {name} is already used on line {self.names[name]}")
+        self.names[name] = line
+
+    def action(self, name, verb, args, line, text):
+        if verb in _FILE_WORDS and not args:
+            raise PlanError(line, f"{verb} takes a layout file", f"{verb} FILE @X,Y")
+        if verb == "warn" and not args:
+            raise PlanError(line, "warn takes its text", 'warn "TEXT"')
+        if verb in ("save", "speed") and len(args) != 1:
+            raise PlanError(line, f"{verb} takes 1 argument, got {len(args)}")
+        if verb in ("game", "remove", "decon", "walk", "compare") and not args:
+            raise PlanError(line, f"{verb} takes arguments")
+        if verb == "stop" and len(args) > 1:
+            raise PlanError(line, 'stop takes at most a reason in quotes: stop "REASON"')
+        return Action(verb, tuple(args), name, line, text)
+
+    def trigger(self, words, line):
+        if "do" not in words:
+            raise PlanError(line, "an `on` line ends in `do` and the item it does", _ON_FORM)
+        rest = words[1:words.index("do")]
+        if not rest or not _NAME.fullmatch(rest[0]) or rest[0] in ("repeat", "when", "do"):
+            raise PlanError(line, "an `on` line starts with the trigger's name", _ON_FORM)
+        name, rest, repeat = rest[0], rest[1:], None
+        if rest and rest[0] == "repeat":
+            if len(rest) < 2:
+                raise PlanError(line, "repeat takes a time", _ON_FORM)
+            w = rest[1][1:] if rest[1].startswith("+") else rest[1]
+            repeat = _time(w, line, "repeat")
+            if repeat <= 0:
+                raise PlanError(line, "repeat takes a time above 0")
+            rest = rest[2:]
+        if not rest or rest[0] != "when" or len(rest) < 2:
+            raise PlanError(line, "an `on` line waits on a condition", _ON_FORM)
+        cond = _cond(rest[1:], line)
+        self.claim(name, line)
+        body = self.item()
+        return Trigger(name, cond, body, repeat, line, " ".join(words) + " ...")
+
+
+def _cond(words, line):
+    from .conditions import parse_cond
+    try:
+        cond, pos = parse_cond(list(words), 0)
+    except ValueError as e:
+        raise PlanError(line, str(e)) from None
+    if pos != len(words):
+        raise PlanError(line, f"the condition ends before `{words[pos]}`",
+                        "tests joined by and / or, in ( ) where they mix")
+    return cond
+
+
 def parse(text: str) -> Plan:
     """Plan text -> ``Plan``. Calls :func:`check`."""
-    # STUB: from the prototype's sim.plan_parse, for the grammar above
-    # TEST: K2 [ ] and ( ) nest; an empty block is done at once; a comma separates statements
-    raise NotImplementedError
+    p = _Parser(text)
+    items = p.items(None, 0)
+    plan = Plan(Block("par", tuple(items), 0), p.end, p.start, text)
+    check(plan)
+    return plan
+
+
+def _held(path):
+    """Whether something waits for the item at the end of ``path`` (the chain of (parent, index)
+    from the item up): a later item of a ``[ ]`` block it is in, directly or through the blocks
+    between. A trigger's own item is not waited on (a trigger is done when it acts, K3)."""
+    for parent, index in path:
+        if isinstance(parent, Trigger):
+            return False
+        if isinstance(parent, Block) and parent.kind == "seq" and index < len(parent.items) - 1:
+            return True
+    return False
+
+
+def _waits(item, path, out):
+    if isinstance(item, Wait):
+        if not _held(path):
+            out.append(item)
+    elif isinstance(item, Block):
+        for k, x in enumerate(item.items):
+            _waits(x, [(item, k)] + path, out)
+    elif isinstance(item, Trigger):
+        _waits(item.do, [(item, 0)] + path, out)
 
 
 def check(plan: Plan):
     """Refuse a wait that nothing waits on (K5): one not followed by an item in a ``[ ]`` block,
     directly or through the blocks between. Raises ``PlanError`` with the line and what to write
     instead."""
-    # STUB
-    # TEST: K5 a bare `when` at the top level is refused with the [ ] form to write
-    raise NotImplementedError
+    out: list = []
+    _waits(plan.body, [], out)
+    if out:
+        w = out[0]
+        raise PlanError(
+            w.line, f"`{w.text}` is a wait, and nothing waits on it: every statement of a plan "
+            "starts when the play does, and a wait holds only what follows it in a [ ] block",
+            f"[ {w.text}, ACTION ] with what it holds after it; where the play ends is an "
+            "`end TIME` line")
+
 
 # TEST: K1 two statements on following lines start together
 # TEST: K14 a plan with no blocks is every action at once
 # TEST: K15 paste and place take a layout a build wrote
+# TEST: K2 [ ] and ( ) nest; an empty block is done at once; a comma separates statements
+# TEST: K5 a bare `when` at the top level is refused with the [ ] form to write

@@ -19,60 +19,570 @@ game is moved by ``fk.planner.game``; the live game is driven by the same action
   statement done; a ``stop`` action and ``fk sim stop`` end it at once (K6).
 - However it ends, each statement never done gets a line: a condition's last look, an ``at``
   whose time did not come, or the line a statement that never started waits on (K9).
+
+``Play`` holds no game: ``look(now, read, act)`` is given ``read()`` (a ``conditions.Look``,
+without ``done`` and ``built``: the play adds those) and ``act(action)`` (performs an action,
+returns what it changed, as ``fk.game.write.Changed`` where it has ``laid``). ``play()`` drives a
+``PlannerGame`` with them.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+import dataclasses
+import os
+from dataclasses import dataclass, field
 
-__all__ = ["LOOK_TICKS", "State", "Play", "play", "undone_lines"]
+from . import conditions as C
+from .plan import (Action, Block, Plan, Trigger, Wait, VIEW_WORDS, parse as parse_plan)
+from .record import ActionRow, IntervalRow, PlayRecord, ViewRow, INTERVAL_TICKS
+
+__all__ = ["LOOK_TICKS", "State", "Play", "play", "undone_lines", "hm", "perform"]
 
 LOOK_TICKS = 600        # K7: every 10 game seconds
+#: a play saves a checkpoint after a look in which something was done, at most this often
+CHECKPOINT_TICKS = 3600
 
 
-@dataclass
+def hm(tick) -> str:
+    """Game time with its units: ``8h42m``, and the seconds when there are any."""
+    s = int(tick) // 60
+    return f"{s // 3600}h{s // 60 % 60:02d}m" + (f"{s % 60:02d}s" if s % 60 else "")
+
+
+@dataclass(eq=False)
 class State:
     """One statement's state in a play."""
     item: object
     place: tuple                    # its place in the blocks: the indices from the file's block
+    kind: str = "action"            # seq | par | action | when | at | trigger
+    parent: object = None
+    children: list = field(default_factory=list)
+    index: int = 0
     started: int | None = None      # tick
     done: int | None = None
-    last_look: tuple = ()           # a condition's tests with what the game read (K9)
+    last_look: tuple = ()           # (tick, ((test, what the game read, held), ...)) (K9)
     waits_on: int | None = None     # the line of the item it waits on
+    fired: int = 0                  # a trigger: times it acted
+    next_at: int | None = None      # a repeating trigger: when it looks again
+    laid: object = None             # the (cell, name) pairs an action laid
+    built: int | None = None        # when none of what it laid was a ghost any more
+
+    @property
+    def line(self) -> int:
+        return getattr(self.item, "line", 0)
+
+    @property
+    def name(self):
+        return getattr(self.item, "name", None)
+
+    @property
+    def text(self) -> str:
+        return getattr(self.item, "text", "") or ""
 
 
 class Play:
     """The scheduler of one play."""
 
     def __init__(self, plan, start_tick: int):
-        # STUB: flatten the blocks into States; start everything K1/K2 says starts at once
-        raise NotImplementedError
+        if isinstance(plan, str):
+            plan = parse_plan(plan)
+        self.plan = plan
+        self.start_tick = int(start_tick)
+        self.now = int(start_tick)
+        self.end = None if plan.end is None else (
+            self.start_tick + plan.end[1] if plan.end[0] == "at+" else plan.end[1])
+        self.stopped = False
+        self.stop_reason = ""
+        self.names: dict = {}           # name -> State (K16)
+        self._actions: list = []        # ActionRow, in the order they acted
+        self._by_row: dict = {}         # id(State) -> index in _actions
+        self._views: list = []
+        self.root = self._build(plan.body, (), None, 0)
+
+    # -- the tree ---------------------------------------------------------------------------
+
+    def _build(self, item, place, parent, index):
+        if isinstance(item, Block):
+            s = State(item, place, item.kind, parent, [], index)
+            s.children = [self._build(x, place + (k,), s, k) for k, x in enumerate(item.items)]
+            return s
+        kind = ("action" if isinstance(item, Action) else "trigger" if isinstance(item, Trigger)
+                else "when" if item.kind == "when" else "at")
+        s = State(item, place, kind, parent, [], index)
+        if isinstance(item, (Action, Trigger)) and item.name:
+            self.names[item.name] = s
+        return s
+
+    def walk(self, s=None):
+        """Every state, in the file's order (a trigger's item right after it)."""
+        s = s or self.root
+        yield s
+        for c in list(s.children):
+            yield from self.walk(c)
+
+    def states(self) -> list:
+        return list(self.walk())
+
+    def _complete(self, s) -> bool:
+        if s.kind == "seq":
+            return not s.children or self._complete(s.children[-1])
+        if s.kind == "par":
+            return all(self._complete(c) for c in s.children)
+        return s.done is not None
+
+    def _started(self, s) -> bool:
+        p = s.parent
+        if p is None:
+            return True
+        if not self._started(p):
+            return False
+        if p.kind == "seq":
+            return s.index == 0 or self._complete(p.children[s.index - 1])
+        return True
+
+    def _first_undone(self, s):
+        if s.kind not in ("seq", "par"):
+            return s
+        for c in s.children:
+            if not self._complete(c):
+                return self._first_undone(c)
+        return None
+
+    def _waits_for(self, s):
+        """The first statement the one that has not started waits for."""
+        node = s
+        while node.parent is not None:
+            p = node.parent
+            if p.kind == "seq" and node.index > 0 and not self._complete(p.children[node.index - 1]):
+                return self._first_undone(p.children[node.index - 1])
+            node = p
+        return None
+
+    def _leaves(self):
+        return [s for s in self.walk() if s.kind not in ("seq", "par")]
+
+    def _repeats(self, s) -> bool:
+        return s.kind == "trigger" and bool(s.item.repeat)
+
+    # -- time -------------------------------------------------------------------------------
+
+    def _at_target(self, s):
+        item = s.item
+        if item.kind == "at":
+            return item.ticks
+        base = s.started if s.started is not None else self.now
+        return base + item.ticks
 
     def next_look(self, now: int) -> int | None:
         """The tick of the next look: 10 game seconds on while something waits on a condition,
         the next ``at`` time, the end; None when time may run on to the end (K7)."""
-        raise NotImplementedError
+        if self.stopped:
+            return None
+        times = []
+        for s in self._leaves():
+            if not self._started(s):
+                continue
+            if s.kind == "at" and s.done is None:
+                times.append(self._at_target(s))
+            elif s.kind in ("when", "trigger"):
+                if s.kind == "when" and s.done is not None:
+                    continue
+                if s.kind == "trigger":
+                    if s.done is not None and not self._repeats(s):
+                        continue
+                    if s.next_at is not None and s.next_at > now:
+                        times.append(s.next_at)
+                        continue
+                times.append(now + LOOK_TICKS)
+            elif s.kind == "action" and s.done is None:
+                times.append(now + 1)               # a started action not yet acted: look now
+        if self.end is not None:
+            times.append(self.end)
+        times = [t for t in times if t > now]
+        return min(times) if times else None
+
+    def ended(self, now: int) -> bool:
+        if self.stopped:
+            return True
+        if self.end is not None:
+            return now >= self.end
+        return all(s.done is not None for s in self._leaves())
+
+    def stop(self, reason: str = ""):
+        """End the play at once (``fk sim stop``)."""
+        self.stopped = True
+        self.stop_reason = reason
+
+    # -- a look -----------------------------------------------------------------------------
+
+    def _enrich(self, look: C.Look, now: int) -> C.Look:
+        """The look with the play's own: which named actions are done and which are built."""
+        for s in self.walk():
+            if s.kind == "action" and s.done is not None and s.built is None \
+                    and s.laid is not None and not (s.laid & look.ghost_cells):
+                s.built = now
+                k = self._by_row.get(id(s))
+                if k is not None:
+                    self._actions[k] = dataclasses.replace(self._actions[k], built=now)
+        done = frozenset(n for n, s in self.names.items() if s.done is not None)
+        built = frozenset(n for n, s in self.names.items()
+                          if s.kind == "action" and s.built is not None)
+        return dataclasses.replace(look, tick=now, done=done, built=built)
+
+    def pending_built(self) -> frozenset:
+        """The (cell, name) pairs of what actions laid that is not known to be built yet: a
+        driver reads these cells for ghosts."""
+        out = set()
+        for s in self.walk():
+            if s.kind == "action" and s.done is not None and s.built is None and s.laid:
+                out |= s.laid
+        return frozenset(out)
 
     def look(self, now: int, read, act) -> bool:
         """One look (K7). ``read()`` reads the game; ``act(action)`` performs an action and
         returns what it changed. Returns True when the play has ended (K6)."""
-        raise NotImplementedError
+        self.now = now
+        cache = {"look": None}
 
-    def ended(self, now: int) -> bool:
-        raise NotImplementedError
+        def fresh():
+            if cache["look"] is None:
+                cache["look"] = self._enrich(read(), now)
+            return cache["look"]
+        changed = True
+        while changed and not self.stopped:
+            changed = False
+            for s in self.states():
+                if s.kind in ("seq", "par") or self.stopped:
+                    continue
+                if s.done is not None and not self._repeats(s):
+                    continue
+                if not self._started(s):
+                    continue
+                if s.kind == "trigger" and s.next_at is not None and now < s.next_at:
+                    continue
+                if s.started is None:
+                    s.started = now
+                if s.kind == "at":
+                    if now >= self._at_target(s):
+                        s.done = now
+                        changed = True
+                    continue
+                if s.kind in ("when", "trigger"):
+                    ok, tests = C.holds(s.item.cond, fresh())
+                    s.last_look = (now, tests)
+                    if not ok:
+                        continue
+                    s.done = now if s.done is None else s.done
+                    changed = True
+                    if s.kind == "trigger":
+                        s.fired += 1
+                        if s.item.repeat:
+                            s.next_at = now + s.item.repeat
+                        body = self._build(s.item.do, s.place + (0,), s, 0)
+                        s.children = [body]
+                        for t in self.walk(body):
+                            if t.name and t.kind != "seq":
+                                self.names[t.name] = t
+                    continue
+                self._act(s, now, act)
+                changed = True
+                cache["look"] = None            # what it did is there for what is read after it
+        # a paste's build state is noticed at every look while it is pending
+        if not self.stopped and any(s.kind == "action" and s.done is not None and s.built is None
+                                    for s in self.walk()):
+            self._enrich(read(), now)
+        return self.ended(now)
+
+    def _act(self, s, now, act):
+        a = s.item
+        res = act(a)
+        s.done = now
+        if a.word in VIEW_WORDS:
+            self._views.append(ViewRow(now, a.line, a.text, res))
+        else:
+            laid = getattr(res, "laid", None)
+            s.laid = frozenset((tuple(c), n) for c, n, *_k in laid) if laid else frozenset()
+            row = ActionRow(a.name, a.line, a.text, s.started if s.started is not None else now,
+                            now, res)
+            self._by_row[id(s)] = len(self._actions)
+            self._actions.append(row)
+        if a.word == "stop":
+            self.stopped = True
+            self.stop_reason = " ".join(a.args).strip('"')
+
+    # -- what a play holds ----------------------------------------------------------------------
+
+    @property
+    def actions(self) -> tuple:
+        return tuple(self._actions)
+
+    @property
+    def views(self) -> tuple:
+        return tuple(self._views)
+
+    def snapshot(self) -> list:
+        """The states as plain data, for a checkpoint (K8)."""
+        out = []
+        for s in self.walk():
+            if s.kind in ("seq", "par"):
+                continue
+            out.append({"place": list(s.place), "started": s.started, "done": s.done,
+                        "fired": s.fired, "next_at": s.next_at, "built": s.built,
+                        "laid": None if s.laid is None else sorted(
+                            [list(c), n] for c, n in s.laid)})
+        return out
+
+    def restore(self, snap, actions=(), views=()):
+        """The states of a checkpoint put back (the plan must still hold the places)."""
+        by = {s.place: s for s in self.walk()}
+        for e in sorted(snap, key=lambda e: len(e["place"])):
+            s = by.get(tuple(e["place"]))
+            if s is None:
+                continue
+            s.started, s.done, s.fired = e["started"], e["done"], e.get("fired", 0)
+            s.next_at, s.built = e.get("next_at"), e.get("built")
+            lid = e.get("laid")
+            s.laid = None if lid is None else frozenset((tuple(c), n) for c, n in lid)
+            if s.kind == "trigger" and s.fired and not s.children:
+                body = self._build(s.item.do, s.place + (0,), s, 0)
+                s.children = [body]
+                for t in self.walk(body):
+                    by[t.place] = t
+                    if t.name:
+                        self.names[t.name] = t
+        self._actions = list(actions)
+        self._views = list(views)
+        self._by_row = {}
+        for k, row in enumerate(self._actions):
+            for s in self.walk():
+                if s.kind == "action" and s.done is not None and s.line == row.line \
+                        and s.done == row.done:
+                    self._by_row[id(s)] = k
+                    break
 
 
 def undone_lines(play_: Play) -> tuple:
     """A line for each statement never done (K9)."""
-    # STUB
-    raise NotImplementedError
+    out = []
+    for s in play_._leaves():
+        if s.done is not None:
+            continue
+        head = (f"sim: on {s.name} never fired; " if s.kind == "trigger"
+                else f"sim: line {s.line} never done: {s.text}; ")
+        if not play_._started(s):
+            w = play_._waits_for(s)
+            out.append(head + "it never started" + (f": it waits on line {w.line}" if w else ""))
+        elif s.kind == "at":
+            out.append(head + f"its time {hm(play_._at_target(s))} did not come by the end")
+        elif not s.last_look:
+            out.append(head + ("it never acted" if s.kind == "action" else
+                               "its condition was never read: " + C.cond_text(s.item.cond)))
+        else:
+            tick, tests = s.last_look
+            failed = [f"{t} ({v:g})" for t, v, ok in tests if not ok]
+            held = [f"{t} ({v:g})" for t, v, ok in tests if ok]
+            out.append(head + f"at {hm(tick)} it waited on: {', '.join(failed)}"
+                       + (f"; held: {', '.join(held)}" if held else ""))
+    return tuple(out)
 
 
-def play(plan, game, *, record=None, resume: bool = True, echo=None):
-    """Play a plan on the planner. Returns the play's ``fk.planner.record.PlayRecord``."""
-    # STUB: checkpoints.resume_point; loop: game.run_to(next_look); Play.look with
-    # fk.game.read and fk.game.write.ACTIONS; record rows; checkpoints.save; undone_lines
-    # TEST: K3 done means has acted; K4 a trigger in [ ] waits for the item before it
-    # TEST: K6 the three ways a play ends
-    # TEST: K7 a look's action starts what waits on it in the same look
-    # TEST: K9 each statement never done gets its line
-    raise NotImplementedError
+# -- performing an action on a game ---------------------------------------------------------------
+def _cell(word):
+    x, _, y = word.lstrip("@").partition(",")
+    return int(x), int(y)
+
+
+def _area(word):
+    p = [int(v) for v in word.split(",")]
+    if len(p) != 4:
+        raise ValueError(f"an area is X0,Y0,X1,Y1, got {word!r}")
+    return tuple(p)
+
+
+def perform(game, a: Action, *, base_dir: str = ".", echo=None):
+    """One action on a game, by the words it is written with (K17): the write calls of
+    ``fk.game.write.ACTIONS``, ``save``, ``speed``, ``warn``, ``stop`` and the views ``read``,
+    ``walk``, ``compare`` (K21). Returns what the call returns."""
+    from ..game import read as gread, write as gwrite
+    w, args = a.word, list(a.args)
+
+    def path(p):
+        return p if os.path.isabs(p) else os.path.join(base_dir, p)
+
+    def at(k=1, default=(0, 0)):
+        return _cell(args[k]) if len(args) > k and args[k].startswith("@") else default
+    if w == "paste":
+        from ..layout import load
+        x, y = at()
+        return gwrite.paste(game, load(path(args[0])), (x, y, 0), name=a.name or "")
+    if w == "place":
+        return gwrite.place(game, args[0], at(1), int(args[2]) if len(args) > 2 else 0)
+    if w == "remove":
+        return gwrite.remove(game, area=_area(args[0]))
+    if w == "decon":
+        return gwrite.decon(game, area=_area(args[0]))
+    if w == "game":
+        if args[0] == "--file":
+            with open(path(args[1]), encoding="utf-8") as f:
+                return gwrite.lua(game, f.read())
+        return gwrite.lua(game, " ".join(args))
+    if w == "turn":
+        return gwrite.turn(game, _cell(args[0]), args[1], int(args[2]))
+    if w == "recipe":
+        return gwrite.set_recipe(game, _cell(args[0]), args[1], args[2])
+    if w == "request":
+        return gwrite.set_request(game, _cell(args[0]), args[1],
+                                  tuple((k, int(v)) for k, _, v in (x.partition("=")
+                                                                    for x in args[2:])))
+    if w in ("wire", "cut"):
+        fn = gwrite.add_wire if w == "wire" else gwrite.cut_wire
+        return fn(game, _cell(args[0]), _cell(args[1]), args[2])
+    if w == "upgrade":
+        return gwrite.upgrade(game, _cell(args[0]), args[1], args[2])
+    if w == "research":
+        return gwrite.research(game, tuple(args))
+    if w == "save":
+        game.save(args[0])
+        return None
+    if w == "speed":
+        game.speed(float(args[0]))
+        return None
+    if w == "warn":
+        text = " ".join(args).strip('"')
+        if echo:
+            echo(f"warning: {text}")
+        return text
+    if w == "stop":
+        return " ".join(args).strip('"')
+    if w == "read":
+        return gread.read(game, _area(args[0]))
+    if w == "walk":
+        from ..game import views
+        return views.walk(gread.read(game, _area(args[1])), args[0])
+    if w == "compare":
+        from ..game import compare as gcompare
+        from ..layout import load
+        x, y = at(1)
+        return gcompare.compare(gread.read(game, _area(args[2])), load(path(args[0])),
+                                at=(x, y, 0))
+    raise ValueError(f"{w}: not an action word")
+
+
+def _look_of(game, play_: Play, row: IntervalRow) -> C.Look:
+    """A ``Look`` from a sample and, for what actions laid and is not built yet, the ghosts at
+    those cells."""
+    ghosts = frozenset()
+    pend = play_.pending_built()
+    if pend:
+        from ..game import read as gread
+        xs = [c[0] for c, _n in pend]
+        ys = [c[1] for c, _n in pend]
+        reading = gread.read(game, (min(xs) - 1, min(ys) - 1, max(xs) + 1, max(ys) + 1))
+        from ..game.reading import GHOST
+        lay = reading.layout
+        ghosts = frozenset((tuple(lay.xy(e)), e.name) for k, e in lay.entities.items()
+                           if reading.seen.get(k) is not None and reading.seen[k].state == GHOST)
+    done_techs = frozenset(row.research[2]) if row.research and len(row.research) > 2 else frozenset()
+    return C.Look(tick=row.tick, made=row.made, used=row.used, stands=row.stands,
+                  ghosts=row.ghosts, researched=done_techs, ghost_cells=ghosts)
+
+
+def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: str = ".",
+         folder: str | None = None):
+    """Play a plan on the planner. Returns the play's ``fk.planner.record.PlayRecord``.
+    ``plan`` is a ``Plan`` or its text; ``record`` a path the record is saved to; ``echo(line)``
+    gets each line as it is made."""
+    from . import checkpoints
+    from . import record as rec
+    if isinstance(plan, str):
+        plan = parse_plan(plan)
+    folder = folder or game.folder
+    say = echo or (lambda _l: None)
+    resumed = None
+    if plan.start and resume:
+        resumed = checkpoints.resume_point(plan, folder, base_dir=base_dir)
+    if resumed is not None:
+        game.load(resumed.save)
+        say(f"play: resumed from checkpoint {resumed.save} at tick {resumed.tick}")
+    elif plan.start:
+        game.load(plan.start)
+    now = game.tick()
+    start = resumed.start_tick if resumed else now
+    p = Play(plan, start)
+    intervals: list = []
+    if resumed:
+        p.restore(resumed.snapshot, resumed.record.actions, resumed.record.views)
+        intervals = list(resumed.record.intervals)
+    if p.end is not None and p.end < now:
+        raise ValueError(f"the end line's tick {p.end} ({hm(p.end)}) is past: the game is at "
+                         f"tick {now} ({hm(now)})")
+    say(f"play: from tick {now}" + (f", ending at tick {p.end} ({hm(p.end)})" if p.end is not None
+                                    else ", ending once every statement is done"))
+    last_sample = intervals[-1].tick if intervals else None
+    last_cp = [now]
+    ended = False
+
+    def sample_now():
+        nonlocal last_sample
+        row = rec.sample(game)
+        if last_sample is None or row.tick - last_sample >= INTERVAL_TICKS or not intervals:
+            intervals.append(row)
+            last_sample = row.tick
+        return row
+
+    def take_record():
+        return PlayRecord(p.actions, tuple(intervals), p.views, undone_lines(p),
+                          None)
+
+    def look_at(t):
+        row = rec.sample(game)
+        if last_sample is None or t - last_sample >= INTERVAL_TICKS:
+            sample_now()
+        cur = [row]
+
+        def read():
+            return _look_of(game, p, cur[0])
+
+        def act(a):
+            res = perform(game, a, base_dir=base_dir, echo=say)
+            cur[0] = rec.sample(game)
+            say(f"[{a.line:>3}] {hm(t):>9} tick {t:>8}  {a.text}")
+            return res
+        n = len(p.actions) + len(p.views)
+        done = p.look(t, read, act)
+        return done, len(p.actions) + len(p.views) > n
+
+    try:
+        sample_now()
+        ended, acted = look_at(now)
+        while not ended:
+            nxt = p.next_look(now)
+            tick_sample = ((now // INTERVAL_TICKS) + 1) * INTERVAL_TICKS
+            stops = [t for t in (nxt, tick_sample, p.end) if t is not None]
+            target = min(stops)
+            game.run_to(target)
+            now = game.tick()
+            if nxt is not None and now >= nxt or (p.end is not None and now >= p.end):
+                ended, acted = look_at(now)
+                if acted and plan.start and now - last_cp[0] >= CHECKPOINT_TICKS:
+                    checkpoints.save(game, plan, p.states(), now, folder, snapshot=p.snapshot(),
+                                     record=take_record(), start_tick=start, base_dir=base_dir)
+                    last_cp[0] = now
+            else:
+                sample_now()
+        sample_now()
+        if plan.start:
+            checkpoints.save(game, plan, p.states(), now, folder, snapshot=p.snapshot(),
+                             record=take_record(), start_tick=start, base_dir=base_dir)
+    finally:
+        final = dataclasses.replace(take_record(), ended=now)
+        for line in final.undone:
+            say(line)
+        if record:
+            rec.save(final, record)
+    return final
+
+
+# TEST: K3 done means has acted; K4 a trigger in [ ] waits for the item before it
+# TEST: K6 the three ways a play ends
+# TEST: K7 a look's action starts what waits on it in the same look
+# TEST: K9 each statement never done gets its line

@@ -1,34 +1,213 @@
-"""Whole-layout operations: paste, turn, select (G17, G18, G26, B4)."""
+"""Whole-layout operations: paste, turn, select, merge (G17, G18, G26, B4, Q2).
+
+Each returns a new ``Layout`` and changes neither argument (B19).
+"""
 from __future__ import annotations
+
+import re
+
+from ..geom import Node, Piece, Transform
+from ..report import Misuse
+from .record import Layout, Entity, InstRec, WireRec, owner_kind, key_owner
+from .text import split_end, sort_wires, natural_key
 
 __all__ = ["paste", "turned", "select", "merge"]
 
+#: the attributes that name nets (a lane pair ``a|b`` names two)
+_NET_ATTRS = ("net", "host")
+_NAMES = re.compile(r"[^|+]+")
+
+
+def _need_node(layout, what):
+    if layout.node is None:
+        raise Misuse(f"{what}: the layout has no coordinate system (build it with a node)")
+    return layout.node
+
+
+def _moved(piece: Piece, src: Node, dst: Node, t: Transform) -> Piece:
+    """An entity record seen as ``dst``'s: its cell turns and moves, its direction adds (G18)."""
+    d = piece.dir(src)
+    x, y = t.cell(*piece.xy(src))
+    return Piece(x, y, d if d is None and not t.rot else t.dir(d), dst)
+
+
+def _named(prefix):
+    """A function that puts ``prefix/`` before a path."""
+    if not prefix:
+        return lambda p: p
+    return lambda p: f"{prefix}/{p}"
+
+
+def _rekey(key, name):
+    """An entity key with every path in its owner put under ``name`` (a function of a path)."""
+    owner = key_owner(key)
+    if not owner:
+        return key
+    local = key[len(owner) + 1:]
+    kind = owner_kind(owner)
+    if kind == "net":
+        new = "~" + _NAMES.sub(lambda m: name(m.group()), owner[1:])
+    elif kind == "wire":
+        new = "=" + name(owner[1:])
+    elif kind == "cover":
+        new = owner
+    else:
+        new = name(owner)
+    return f"{new}/{local}"
+
+
+def _rename_end(end, rename):
+    key, port = split_end(end)
+    return rename(key) + (f".{port}" if port else "")
+
+
+def _add_all(into: Layout, entities, insts, nets, covers, wires, what) -> Layout:
+    ents = dict(into.entities)
+    for k, e in entities.items():
+        if k in ents:
+            raise Misuse(f"{what}: the key {k} is in both layouts")
+        ents[k] = e
+    ins = dict(into.insts)
+    for p, r in insts.items():
+        if p in ins:
+            raise Misuse(f"{what}: the instance {p} is in both layouts")
+        ins[p] = r
+    return into._replace(
+        entities=ents, insts=ins,
+        nets=tuple(sorted(set(into.nets) | set(nets), key=natural_key)),
+        covers=tuple(sorted(set(into.covers) | set(covers), key=natural_key)),
+        wires=sort_wires(tuple(into.wires) + tuple(wires)))
+
 
 def paste(into, layout, x: int, y: int, rot: int = 0, prefix: str = ""):
-    """``layout`` pasted into ``into`` at ``@(x, y, rot r)`` (G17): the design's cell (0, 0) on
-    cell (x, y), the design turned about it. Each entity record's cell turns and its direction
-    adds (G18)."""
-    # STUB: a child node of into.node at (x, y, rot); every piece .in_(into.node)
-    raise NotImplementedError
+    """``layout`` pasted into ``into`` at ``@(x, y, rot r)`` (G17): the layout's cell (0, 0) on
+    cell (x, y), the layout turned about it. Each entity record's cell turns and moves and its
+    direction adds (G18); an instance's origin moves the same way and its turn adds. With a
+    ``prefix`` (the pasted layout's own instance path in ``into``) every path of it is put
+    under the prefix: instances, nets, keys, wire nets and the nets an entity names; covers keep
+    their names and join. A key or an instance both layouts have is ``Misuse``.
+
+    The new records are computed from ``Transform(x, y, rot)``, the transform of a child node
+    placed at ``@(x, y, rot r)`` in ``into.node``, so no node is added to ``into``'s tree."""
+    dst, src = _need_node(into, "paste"), _need_node(layout, "paste")
+    t = Transform(x, y, rot)
+    name = _named(prefix)
+    ents = {}
+    for k, e in layout.entities.items():
+        nk = _rekey(k, name)
+        attrs = e.attrs
+        if prefix:
+            attrs = tuple((a, _NAMES.sub(lambda m: name(m.group()), v) if a in _NET_ATTRS else v)
+                          for a, v in attrs)
+        ents[nk] = Entity(nk, e.name, _moved(e.piece, src, dst, t), attrs)
+    insts = {}
+    for p, r in layout.insts.items():
+        ix, iy = t.cell(r.x, r.y)
+        insts[name(p)] = InstRec(name(p), r.kind, ix, iy, (r.rot + t.rot) % 4, r.area)
+    wires = [WireRec(name(w.net) if w.colour != "copper" else w.net, w.colour,
+                     _rename_end(w.a, lambda k: _rekey(k, name)),
+                     _rename_end(w.b, lambda k: _rekey(k, name))) for w in layout.wires]
+    return _add_all(into, ents, insts, [name(n) for n in layout.nets], layout.covers, wires,
+                    "paste")
 
 
 def turned(layout, rot: int):
-    """A layout turned ``rot`` quarter turns about its origin (G26)."""
-    # STUB
-    # TEST: G26 turned(build(d), r) == build(d at rot r) for r in 1, 2, 3
-    raise NotImplementedError
+    """A layout turned ``rot`` quarter turns clockwise about its origin (G26), in a node of its
+    own. Entities' cells turn and their directions add; an instance's origin turns and its turn
+    adds (its area stays in its own cells); nets, covers and wires are as they were."""
+    src = _need_node(layout, "turned")
+    t = Transform(0, 0, rot)
+    node = Node(layout.name or "layout")
+    ents = {k: Entity(k, e.name, _moved(e.piece, src, node, t), e.attrs)
+            for k, e in layout.entities.items()}
+    insts = {}
+    for p, r in layout.insts.items():
+        ix, iy = t.cell(r.x, r.y)
+        insts[p] = InstRec(p, r.kind, ix, iy, (r.rot + t.rot) % 4, r.area)
+    return layout._replace(node=node, entities=ents, insts=insts)
+
+
+def _inside(path, paths):
+    return any(path == p or path.startswith(p + "/") for p in paths)
 
 
 def select(layout, design, paths, *, covers=(), nets=None):
-    """The layout holding only the instances a script names by path (B4, M3, K15): their
-    entities, the routes of the nets whose every connection is inside them (or the nets named),
-    and the covers named."""
-    # STUB
-    # TEST: B4 a script writes any number of layouts from one routed design
-    raise NotImplementedError
+    """The layout holding only the instances a script names by path (B4, M3, K15): the entities
+    of those instances and of the instances below them, the routes of the nets whose every
+    connection is inside them (or exactly the nets ``nets`` names), the covers named, the wires
+    both of whose ends are kept, and the ``inst`` rows of the instances kept. A path that names
+    no instance, a net the design and the layout lack, or a cover the layout lacks is
+    ``Misuse``."""
+    paths = tuple(paths)
+    for p in paths:
+        if p not in design.instances:
+            raise Misuse(f"select: {p!r} names no instance of the design")
+    covers = tuple(covers)
+    for c in covers:
+        if c not in layout.covers:
+            raise Misuse(f"select: {c!r} is no cover of the layout")
+    known = set(layout.nets) | set(design.nets)
+    if nets is None:
+        chosen = set()
+        for n in design.nets.values():
+            owners = [(design.ports[c.port].instance if c.port in design.ports
+                       else c.port.rpartition(".")[0]) for c in n.connections]
+            if owners and all(o and _inside(o, paths) for o in owners):
+                chosen.add(n.path)
+    else:
+        chosen = set(nets)
+        for n in chosen:
+            if n not in known:
+                raise Misuse(f"select: {n!r} is no net of the design or the layout")
+
+    def wanted(key):
+        owner = key_owner(key)
+        kind = owner_kind(owner) if owner else "instance"
+        if kind == "instance":
+            return _inside(owner, paths)
+        if kind == "cover":
+            return owner[1:] in covers
+        if kind == "net":
+            names = [p for p in _NAMES.findall(owner[1:])]
+            return bool(names) and all(p in chosen for p in names)
+        return None                              # a wire's pole: decided after the wires
+
+    ents = {k: e for k, e in layout.entities.items() if wanted(k) is True}
+    wires = tuple(w for w in layout.wires
+                  if split_end(w.a)[0] in ents and split_end(w.b)[0] in ents)
+    kept_nets = {w.net for w in wires}
+    for k, e in layout.entities.items():
+        if wanted(k) is None and key_owner(k)[1:] in kept_nets:
+            ents[k] = e
+    wires = tuple(w for w in layout.wires
+                  if split_end(w.a)[0] in ents and split_end(w.b)[0] in ents)
+    return layout._replace(
+        entities=ents, insts={p: r for p, r in layout.insts.items() if _inside(p, paths)},
+        nets=tuple(n for n in layout.nets if n in chosen),
+        covers=tuple(c for c in layout.covers if c in covers), wires=wires)
 
 
 def merge(base, other):
-    """``other``'s rows added to ``base`` (Q2: a cover added to a factory's layout)."""
-    # STUB
-    raise NotImplementedError
+    """``other``'s rows added to ``base`` (Q2: a cover added to a factory's layout). ``other``'s
+    entities are read in ``base``'s system (a layout of another system must be pasted instead).
+    A key or an instance both have is ``Misuse``."""
+    dst = _need_node(base, "merge")
+    ents = {}
+    for k, e in other.entities.items():
+        if e.piece.node is not dst:
+            try:
+                piece = e.piece.in_(dst)
+            except ValueError:
+                raise Misuse(f"merge: {k} is in {e.piece.node.path}, not {dst.path}: "
+                             "paste the layout instead") from None
+        else:
+            piece = e.piece
+        ents[k] = Entity(k, e.name, piece, e.attrs)
+    return _add_all(base, ents, other.insts, other.nets, other.covers, other.wires, "merge")
+
+
+# TEST: G17 paste puts the layout's cell (0, 0) on (x, y) and turns it about that cell
+# TEST: G18 pasting turns every entity record's cell and adds to its direction
+# TEST: G26 turned(build(d), r) == build(d at rot r) for r in 1, 2, 3
+# TEST: B4 a script writes any number of layouts from one routed design
+# TEST: Q2 a cover merged into a factory's layout is the union of their rows

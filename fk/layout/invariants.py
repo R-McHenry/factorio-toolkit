@@ -3,22 +3,42 @@
 The writer refuses a layout that breaks one, and this is the only thing that stops a build by
 itself. The invariants are:
 
-- two entities on one cell;
-- an entity outside its module's area;
-- a key whose owner does not resolve (no such instance, net or cover in the layout);
-- a duplicate key;
-- a carrier with no net or with two nets (on one lane);
-- a line that does not parse.
+- two entities on one cell (two rail pieces may share one: the game builds them overlapping);
+- an entity outside its module's area (the owner instance's ``InstRec.area``, placed by the
+  record's origin and turn);
+- a key whose owner does not resolve: an instance path that is no ``inst`` row, a ``~net`` (each
+  name of a shared ``~a|b``) that is no ``net`` row, a ``+cover`` that is no ``cover`` row, an
+  ``=wire`` that no ``w`` row names;
+- a duplicate key (a key of the table that is not its entity's own key; the text itself cannot
+  hold one, ``loads`` refuses it);
+- a carrier with no net or with two nets on one lane. A carrier (N2) is a route piece, an entity
+  of kind belt, underground, splitter, inserter, pipe, pipe-to-ground, pump or loader that a
+  ``~net`` owns; an entity of an instance is the player's and is held to the form of its
+  ``net`` attribute only when it has one;
+- a line that does not parse: an entity that has no text form (a key with no owner, an attribute
+  name that cannot be written, a piece in another system, an unknown entity name).
+
+Each is a ``Finding`` with code ``malformed`` and the entity's key (or the row) in ``where``.
 """
 from __future__ import annotations
 
+import re
+
+from ..geom import Transform
 from ..report import Broken, Finding
+from .record import owner_kind, key_owner
+from .text import natural_key, area_frame
 
-__all__ = ["InvariantError", "invariants", "CARRIERS"]
+__all__ = ["InvariantError", "invariants", "CARRIERS", "LANE_KINDS", "net_names", "net_lanes"]
 
-#: the entity types that carry a net (N2)
+#: the entity kinds that carry a net (N2)
 CARRIERS = ("transport-belt", "underground-belt", "splitter", "inserter", "pipe",
             "pipe-to-ground", "pump", "loader")
+#: the carriers with two lanes, whose ``net`` may name a net per lane (``iron|copper``)
+LANE_KINDS = ("transport-belt", "underground-belt", "splitter", "loader")
+
+_ATTR_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.\-]*")
+_SPACE = re.compile(r"\s")
 
 
 class InvariantError(Broken):
@@ -30,8 +50,133 @@ class InvariantError(Broken):
         self.findings = tuple(findings)
 
 
+def net_names(net) -> list:
+    """Every net a ``net`` attribute names, once each, in order: ``iron|copper`` -> [iron,
+    copper]."""
+    out = []
+    for part in re.split(r"[|+]", net or ""):
+        if part and part not in out:
+            out.append(part)
+    return out
+
+
+def net_lanes(net):
+    """``(left, right)`` of a ``net`` written with lanes (``iron|copper``, ``iron|``,
+    ``|copper``); None for one written without (``iron``, on whichever lanes its items fall)."""
+    if not net or "|" not in net:
+        return None
+    left, right = net.split("|", 1)
+    return left, right
+
+
+def _bad(where, msg) -> Finding:
+    return Finding("malformed", where, msg)
+
+
+def _net_problem(kind, name, net):
+    """What is wrong with a carrier's ``net`` attribute, or None."""
+    if not net or not net_names(net):
+        return f"a {name} carries no net"
+    if "," in net:
+        return f"a {name} carries two nets ({net}): lanes are written a|b"
+    parts = net.split("|")
+    if len(parts) > 2:
+        return f"a {name} has two lanes, not {len(parts)} ({net})"
+    for part in parts:
+        if "+" in part:
+            return f"a {name} carries two nets on one lane ({net})"
+    if len(parts) == 2 and kind not in LANE_KINDS:
+        return f"a {name} has no lanes ({net})"
+    return None
+
+
 def invariants(layout, catalog) -> tuple:
-    """Every invariant a layout breaks, as findings with code ``malformed``."""
-    # STUB: the prototype's fkp.invariants, for the six above
-    # TEST: I1 each of the six, one layout apiece, is refused by the writer and by nothing else
-    raise NotImplementedError
+    """Every invariant a layout breaks, as findings with code ``malformed``, in key order. With
+    ``catalog`` None the checks that need the entities' cells (the clash and the area) are left
+    out."""
+    out = []
+    node = layout.node
+    wire_nets = {w.net for w in layout.wires}
+    nets, covers = set(layout.nets), set(layout.covers)
+    frames = {}
+    taken = {}
+    for key in sorted(layout.entities, key=natural_key):
+        e = layout.entities[key]
+        # a duplicate key: the table's key is not the entity's own
+        if e.key != key:
+            out.append(_bad(key, f"key {key} holds the entity of key {e.key}: a key is given "
+                                 "once"))
+            continue
+        # a line that does not parse
+        owner = key_owner(key)
+        if not owner:
+            out.append(_bad(key, "a key is <owner>/<local>"))
+        elif not key.rsplit("/", 1)[1]:
+            out.append(_bad(key, "a key's local part is empty"))
+        if _SPACE.search(key) or not e.name or _SPACE.search(e.name):
+            out.append(_bad(key, "the key and the name of an entity are one word each"))
+        for k, _v in e.attrs:
+            if not _ATTR_NAME.fullmatch(k):
+                out.append(_bad(key, f"attribute {k!r} cannot be written"))
+        if e.piece.node is not node:
+            out.append(_bad(key, f"its piece is in {e.piece.node.path}, not the layout's "
+                                 f"{getattr(node, 'path', node)}"))
+            continue
+        # an owner that does not resolve
+        kind = owner_kind(owner) if owner else "instance"
+        if owner:
+            if kind == "net":
+                names = [p for p in re.split(r"[|+]", owner[1:]) if p]
+                if not names:
+                    out.append(_bad(key, f"owner {owner} names no net"))
+                for n in names:
+                    if n not in nets:
+                        out.append(_bad(key, f"owner {owner}: {n} is not a net of this layout"))
+            elif kind == "cover":
+                if owner[1:] not in covers:
+                    out.append(_bad(key, f"owner {owner} is not a cover of this layout"))
+            elif kind == "wire":
+                if owner[1:] not in wire_nets:
+                    out.append(_bad(key, f"owner {owner}: no w row names the wire {owner[1:]}"))
+            elif owner not in layout.insts:
+                out.append(_bad(key, f"owner {owner} is not an instance of this layout"))
+        if catalog is None:
+            continue
+        if not catalog.has_entity(e.name):
+            out.append(_bad(key, f"unknown entity {e.name}"))
+            continue
+        # a carrier with no net, or two nets on one lane
+        ekind = catalog.kind(e.name)
+        if ekind in CARRIERS and (kind == "net" or e.attr("net") is not None):
+            why = _net_problem(ekind, e.name, e.attr("net"))
+            if why:
+                out.append(_bad(key, why))
+        # the cells: a clash, and the module's area
+        try:
+            cells = layout.cells(catalog, e)
+        except ValueError as exc:
+            out.append(_bad(key, str(exc)))
+            continue
+        frame = None
+        if kind == "instance" and owner in layout.insts and layout.insts[owner].area is not None:
+            if owner not in frames:
+                rec = layout.insts[owner]
+                try:
+                    frames[owner] = area_frame(rec.area).placed(Transform(rec.x, rec.y, rec.rot))
+                except ValueError as exc:
+                    out.append(_bad(owner, f"the area of {owner} is not a shape: {exc}"))
+                    frames[owner] = None
+            frame = frames[owner]
+        for c in sorted(cells):
+            other = taken.get(c)
+            if other is not None:
+                if not (catalog.is_rail(e.name) and catalog.is_rail(layout.entities[other].name)):
+                    out.append(_bad(key, f"cell {c[0]},{c[1]} is already {other}"))
+            else:
+                taken[c] = key
+            if frame is not None and not frame.contains(*c):
+                out.append(_bad(key, f"cell {c[0]},{c[1]} is outside the area of {owner}"))
+    return tuple(out)
+
+
+# TEST: I1 each of the six, one layout apiece, is refused by the writer and by nothing else

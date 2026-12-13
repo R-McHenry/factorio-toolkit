@@ -6,7 +6,15 @@ the map of names to game signals.
 """
 from __future__ import annotations
 
-__all__ = ["Authority"]
+from ..report import Finding
+
+__all__ = ["Authority", "default_pool"]
+
+
+def default_pool(catalog=None) -> tuple:
+    """The game signals a build may assign, in order: the virtual letters, then the digits.
+    Colours and the special signals (everything, anything, each) are never assigned."""
+    return tuple(f"signal-{c}" for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
 
 
 class Authority:
@@ -17,19 +25,43 @@ class Authority:
         self.pool = tuple(pool)         # the game signals a build may assign, in order
         self.claims = {}                # game signal -> name
         self.names = {}                 # name -> game signal or None
+        self.pinned = set()
         self.findings = []
+
+    def _find(self, name, msg, line, advice=""):
+        self.findings.append(Finding("signal", name, msg, line=line or None, step="elaborate",
+                                     advice=advice))
 
     def pin(self, name: str, game: str, line: int = 0):
         """Claim a game signal for a name; a second claim on it is refused (a finding)."""
-        # STUB
-        raise NotImplementedError
+        game = str(game)
+        if self.names.get(name) not in (None, game):
+            self._find(name, f"signal {name} is pinned twice: {self.names[name]} and {game}", line)
+            return
+        holder = self.claims.get(game)
+        if holder is not None and holder != name:
+            self._find(name, f"{game} is already claimed by signal {holder}", line,
+                       advice=f"pin {name} to another game signal, or leave it for the build")
+            self.names.setdefault(name, None)
+            return
+        self.claims[game] = name
+        self.names[name] = game
+        self.pinned.add(name)
 
     def declare(self, name: str, line: int = 0):
-        # STUB
-        raise NotImplementedError
+        self.names.setdefault(name, None)
 
     def assign(self) -> dict:
-        """Give every unpinned name the first free signal of the pool. Returns the map (Y2)."""
-        # STUB: the prototype's circuits.auto_pool
+        """Give every unpinned name the first free signal of the pool, names in order. Returns
+        the map (Y2)."""
         # TEST: Y2 a second claim on one game signal is refused; the map is reported
-        raise NotImplementedError
+        free = (g for g in self.pool if g not in self.claims)
+        for name in sorted(n for n, g in self.names.items() if g is None):
+            game = next(free, None)
+            if game is None:
+                self._find(name, "no game signal is free for it", 0,
+                           advice=f"signal {name} = <a game signal>")
+                continue
+            self.claims[game] = name
+            self.names[name] = game
+        return {n: g for n, g in self.names.items() if g is not None}

@@ -218,6 +218,9 @@ class Design(Result):
     layout: object = None           # fk.layout.Layout
     values: tuple = ()              # (fk.lang.expr.Value, ...)
     files: tuple = ()               # ((path, sha), ...): the source it was read from (U2)
+    area: object = None             # the top level's own area (M13), in the root; None: unstated
+    #: path -> the free data written there ("" is the file's own; M30); in no content key
+    data: object = field(default=_EMPTY, metadata=NOKEY, compare=False)
 
     # -- reading -----------------------------------------------------------------------------
 
