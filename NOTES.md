@@ -867,3 +867,7 @@ call made for him, good to build on and easy to take back out.
   `force(research="none")`.
 - M22: open Stack ports are one warning for each Stack and port name: `s[0..11].side`, "port
   side of 12 of the 12 cells (0..11) neither mates nor is named by a net".
+- K15/X12 (overseer, provisional): the plan action `place` is X12's call, one entity by name at
+  a cell; K15's sentence covers `paste` only. The code already did this; SPEC text changed.
+- X11 (overseer, provisional): `--dropped LAYOUT` takes what earlier pastes of that layout (by
+  its name, at that position) laid and the layout no longer holds; other layouts' pieces stay.

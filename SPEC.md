@@ -574,7 +574,8 @@ commands on the live game (K17).
 
 - **K14.** A plan has no stages. It is actions and the conditions they wait on (K1, K2). A
   sequence is a `[ ]` block, and it is one action among the others.
-- **K15.** A `paste` or `place` takes a layout a build wrote. Which instances a layout holds is
+- **K15.** A `paste` takes a layout a build wrote (a `place` is X12's call: one entity by name
+  at a cell). Which instances a layout holds is
   the build script's choice (M3), and a script may write any number of layouts from one routed
   design.
 - **K16.** An action may be given a name. A condition may wait on a named action: on its being
