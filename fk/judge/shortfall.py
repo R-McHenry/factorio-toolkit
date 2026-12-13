@@ -147,7 +147,7 @@ def _hands_cut(row, cut, lg):
         kinds[e.name] = kinds.get(e.name, 0) + 1
     names = ", ".join(f"{n} {k}" for k, n in sorted(kinds.items()))
     return (f"{row.port}: limited by the hands that fit ({names}"
-            f"{', carrying ' + format(row.got, '.3g') + '/s' if getattr(row, 'got', None) is not None else ''}"
+            f"{', able to carry ' + format(row.got, '.3g') + '/s' if getattr(row, 'got', None) is not None else ''}"
             f" of {row.asked:.3g}/s asked; at {', '.join(f'{el.cell[0]},{el.cell[1]}' for el in cut)})")
 
 

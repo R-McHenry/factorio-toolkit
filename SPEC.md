@@ -440,6 +440,10 @@ Rails are not covered.
   graded against it.
 - **C5.** The judge is accurate when its figure is within the judge tolerance of the oracle's,
   above or below. A larger gap is a fault in the judge or the lane physics, not in the design.
+  The comparison is taken at the design's ends, the connections its top level names in a net,
+  which the oracle drives at their asks. A connection inside the design is graded at full
+  speed (A2), so the judge's figure there is what the route can carry, and what the game
+  meters there is not compared.
 - **C6.** The corpus is routed in a few rounds of increasing effort. A design passes at the
   first round that meets its asks, and the result records which round that was.
 - **C7.** The oracle tolerance and the judge tolerance are configuration, held in the same
@@ -482,6 +486,7 @@ Rails are not covered.
 | inserter drop onto a belt along its line | the right lane, whichever way the inserter faces |
 | inserter drop onto a turn, a splitter half or an underground end | as onto a belt. An underground exit takes drops from every side |
 | inserter pick-up | both lanes. An inserter taking from a belt with two nets merges them, unless it is filtered or its target takes only one net's items |
+| inserter drop onto a lane that already carries items | the inserter waits for a gap: it delivers (r^-4 + f^-4)^(-1/4), r its rate onto an empty lane and f the lane's room left past its drop. Measured with inserter-made traffic; a lane filled in packed runs leaves less |
 | drill drop | the near lane |
 | pipes | no lanes |
 

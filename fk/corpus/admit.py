@@ -35,7 +35,7 @@ def figures(own) -> dict:
 def ends(design) -> frozenset:
     """The ports C2 counts as consumers: those the design's top level names in a net. The ports
     inside its modules are where the design's own parts meet; what they carry follows from the
-    ends being met, and the judge's accuracy (C5) is still read at every row."""
+    ends being met, and the judge's accuracy (C5) is read at the ends too."""
     from ..oracle.oracle import top_ports
     return top_ports(design)
 

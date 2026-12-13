@@ -239,8 +239,8 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs):
         findings.append(Finding("leak", fn.net, text, step="judge"))
     for r in short_rows:
         findings.append(Finding(
-            "short", r.port, f"net {fn.net} asked {r.asked:.4g}/s, the route carries "
-            f"{(r.got or 0.0):.4g}/s", step="judge", cls=cls))
+            "short", r.port, f"net {fn.net} asked {r.asked:.4g}/s, the route can carry "
+            f"{(r.got or 0.0):.4g}/s there", step="judge", cls=cls))
     if len([c for c in consumers if not c.intermittent]) > 1 and not fn.sushi:
         for c in consumers:
             if c.figure <= 0 and not c.intermittent and c.source in ("", JOINING):
@@ -275,9 +275,10 @@ def _line(jn, rows) -> str:
         bits.append(f"{len(jn.leaks)} leak{'s' if len(jn.leaks) != 1 else ''}: {jn.leaks[0]}")
     if not jn.met and jn.connected:
         short = [r for r in rows if not r.met]
+        # a row is the route's capacity at the connection (A1), not what flows there
         bits.append("short: " + ", ".join(
-            f"{r.port} asked {r.asked:.3g} got {(r.got or 0.0):.3g}" for r in short[:3])
-            + (f", asked {jn.asked:.3g} carried {jn.got:.3g} together"
+            f"{r.port} asked {r.asked:.3g} can carry {(r.got or 0.0):.3g}" for r in short[:3])
+            + (f", asked {jn.asked:.3g} can carry {jn.got:.3g} together"
                if not short else ""))
     if jn.cls:
         bits.append(f"{jn.cls}" + (f" ({jn.bound})" if jn.bound else "")
@@ -288,5 +289,5 @@ def _line(jn, rows) -> str:
             return head + "complete, sushi: joining only, its rates are not judged" + said
         return head + "; ".join(bits) + "; sushi: joining only, its rates are not judged" + said
     if not bits:
-        return head + f"complete, {jn.got:.3g}/s of {jn.asked:.3g}/s" + said
+        return head + f"complete, can carry {jn.got:.3g}/s, {jn.asked:.3g}/s asked" + said
     return head + "; ".join(bits) + said

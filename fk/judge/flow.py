@@ -4,8 +4,11 @@ Two figures for each connection, both capacities and neither a prediction (A1):
 
 - **alone**: the most the route can carry at this connection with the net's other consumers
   not drawing;
-- **together**: what it carries when all the net's connections carry at once, none above its
+- **together**: what it can carry when all the net's connections draw at once, none above its
   figure, the net carrying its total.
+
+Each net is graded alone, its machines at their asks (A2), so a figure inside a factory is what
+the route could carry there, not what flows there once a machine upstream runs short.
 
 The solver is a max-flow over the net's own lane graph (``fk.judge.lanes``): every lane, splitter
 half and inserter a node with its capacity, every edge as the lane physics makes it; a machine is
@@ -26,6 +29,7 @@ from collections import deque
 from dataclasses import dataclass, field
 
 from ..design.model import CONSUMER, DRIVER
+from ..facts import rates
 from . import lanes as lanesmod
 
 __all__ = ["CutEl", "Flow", "NetFlow", "solve", "alone", "together", "net_flow", "cut",
@@ -57,7 +61,7 @@ class Flow:
 class NetFlow:
     alone: dict                     # {port: items/s or None}
     together: dict                  # {port: items/s or None}
-    total: float                    # what all the connections together carry
+    total: float                    # what all the connections together can carry
     cuts: dict = field(default_factory=dict)       # {port: (CutEl, ...)} for the short ones
 
     def __iter__(self):
@@ -83,11 +87,69 @@ def _wanted(rate):
     return _BIG if not rate else float(rate)
 
 
+def _drops(lg, live):
+    """{inserter node: [lane node, ...]} of the inserters among ``live`` that drop onto a belt
+    lane among ``live``."""
+    out = {}
+    for nid in live:
+        if lg.nodes[nid].kind != "inserter":
+            continue
+        to = [e.dst for e in lg.out.get(nid, ()) if e.via == "drop" and e.dst in live
+              and lg.nodes[e.dst].kind == "lane"]
+        if to:
+            out[nid] = to
+    return out
+
+
+#: Rounds of the busy-lane pass (``solve``): each re-solves with every dropping inserter's
+#: capacity set from the load the last solve put on its lane upstream of it.
+_BUSY_ROUNDS = 8
+
+
 def solve(lg, ok, sources, sinks, reserved=None) -> Flow:
     """The max-flow from ``sources`` to ``sinks`` over the nodes ``ok``: each a list of
     ``(nodes, rate)``; a connection's nodes (its belt end's lanes or its machine) taken as
-    one end of that rate."""
+    one end of that rate.
+
+    An inserter dropping onto a lane that already carries items waits for gaps (F1, measured,
+    ``rates.onto_busy_lane``): its capacity is set from what reaches its drop on that lane from
+    elsewhere (and what other nets are asked to carry there, H1), and the flow solved again,
+    until the capacities settle."""
+    # TEST: F1 C5 an inserter onto a lane loaded upstream carries less than onto an empty lane
     reserved = reserved or {}
+    caps = {}
+    fl = None
+    for _round in range(_BUSY_ROUNDS):
+        fl, edge_flow, live = _solve(lg, ok, sources, sinks, reserved, caps)
+        drops = _drops(lg, live)
+        if not drops:
+            break
+        new = {}
+        for i, lanes_to in drops.items():
+            base = lg.nodes[i].cap
+            got = base
+            for d in lanes_to:
+                load = reserved.get(d, 0.0) + sum(
+                    v for (u, w), v in edge_flow.get(d, {}).items() if u != i)
+                got = min(got, rates.onto_busy_lane(base, lg.nodes[d].cap, load))
+            if got < base - _EPS:
+                new[i] = got
+        # settled: no capacity moved by more than a hundredth of an item a second
+        if all(abs(new.get(i, lg.nodes[i].cap) - caps.get(i, lg.nodes[i].cap)) < 1e-2
+               for i in drops):
+            break
+        # halfway to the new figure from the second round on, so two inserters that load each
+        # other's lanes settle instead of swinging
+        if caps:
+            new = {i: (caps.get(i, lg.nodes[i].cap) + new.get(i, lg.nodes[i].cap)) / 2
+                   for i in set(caps) | set(new)}
+        caps = new
+    return fl
+
+
+def _solve(lg, ok, sources, sinks, reserved, caps):
+    """One max-flow (``solve``) with the inserter capacities ``caps`` in place of their own.
+    -> (Flow, {node: {(source node, node): items/s}} into each node, the live nodes)."""
     src_nodes = {n for nodes, _r in sources for n in nodes}
     snk_nodes = {n for nodes, _r in sinks for n in nodes}
     res, adj = {}, {}
@@ -108,7 +170,7 @@ def solve(lg, ok, sources, sinks, reserved=None) -> Flow:
         if n.kind in ("machine", "hold"):
             cap = _BIG
         else:
-            cap = max(0.0, min(n.cap, _BIG) - reserved.get(nid, 0.0))
+            cap = max(0.0, min(caps.get(nid, n.cap), _BIG) - reserved.get(nid, 0.0))
         link((nid, 0), (nid, 1), cap)
     for e in lg.edges():
         if e.src not in live or e.dst not in live:
@@ -136,7 +198,7 @@ def solve(lg, ok, sources, sinks, reserved=None) -> Flow:
             if n in live:
                 link((n, 1), aux, _BIG)
     if S not in adj or T not in adj:
-        return Flow(0.0)
+        return Flow(0.0), {}, live
     flow = 0.0
     orig = dict(res)
     while True:                                    # Edmonds-Karp
@@ -175,7 +237,15 @@ def solve(lg, ok, sources, sinks, reserved=None) -> Flow:
                              orig[((nid, 0), (nid, 1))]))
     through = {nid: orig[((nid, 0), (nid, 1))] - res[((nid, 0), (nid, 1))]
                for nid in live if ((nid, 0), (nid, 1)) in orig}
-    return Flow(min(flow, _BIG) if flow < _BIG / 2 else INF, tuple(cut), through)
+    edge_flow = {}
+    for (u, v), c in orig.items():
+        if c > 0 and u[1] == 1 and v[1] == 0 and u[0] != v[0] and u[0] in lg.nodes \
+                and v[0] in lg.nodes:
+            f = c - res[(u, v)]
+            if f > _EPS:
+                edge_flow.setdefault(v[0], {})[(u[0], v[0])] = f
+    return (Flow(min(flow, _BIG) if flow < _BIG / 2 else INF, tuple(cut), through),
+            edge_flow, live)
 
 
 def _ends(lg, flat_net):

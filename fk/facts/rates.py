@@ -6,7 +6,7 @@ import math
 from . import catalog as _catalog
 from . import facts as _facts
 
-__all__ = ["belt_lane_rate", "inserter_rate", "pump_rate", "wire_reach", "supply_area",
+__all__ = ["belt_lane_rate", "inserter_rate", "onto_busy_lane", "BUSY_LANE_P", "pump_rate", "wire_reach", "supply_area",
            "logistic_radius", "construction_radius", "beacon_effect_area", "ROTATION",
            "PUMPING_SPEED"]
 
@@ -77,6 +77,37 @@ def inserter_rate(name, hand=None, bulk_hand=None, onto_belt=False, cat=None, tu
     if onto_belt:
         swing += max(0, n - 2) * _ITEM_TILES / _belt_speed(cat, onto_belt)
     return 60.0 / swing * n
+
+
+#: Dropping onto a lane that already carries items: the inserter waits at the drop for a gap, so
+#: what it delivers is a smooth minimum of its own rate ``r`` and the lane's free room ``f`` (its
+#: capacity less what reaches the drop from upstream): ``(r**-p + f**-p) ** (-1/p)``. Measured in
+#: the oracle (2.1.27), an inserter dropping across a basic belt onto a lane loaded upstream by
+#: other inserters working at full pace (basic and fast, hands of research none and all), 72
+#: cases: p = 4 gives an rms error of 12% (the plain minimum: 16%, every case read high). The
+#: spread is the traffic's pattern, not noise: a fast inserter (hand 1) onto a lane at 4.2-4.3/s
+#: delivers 1.71/s behind five basic inserters and 2.5/s behind a fast and two basic ones; a
+#: lane filled by a loader in runs (items packed, then a gap) leaves less room than this rule
+#: (fast inserter, hand 1, 3.75/s on the lane: 1.5/s). NOTES "An inserter dropping onto a busy
+#: lane" holds the table.
+BUSY_LANE_P = 4.0
+
+
+def onto_busy_lane(rate, lane_cap, load):
+    """Items/s an inserter of ``rate`` items/s (its rate onto an empty lane) delivers onto a lane
+    of ``lane_cap`` items/s that already carries ``load`` items/s past its drop (F1, measured):
+    the smooth minimum of its rate and the room left, 0 where none is left."""
+    # TEST: F1 C5 a fast inserter (hand 1) onto a basic belt's lane carrying 4.8/s delivers 2.2/s;
+    #       onto an empty lane its full rate
+    if rate is None:
+        return None
+    free = float(lane_cap) - float(load)
+    if free <= 1e-9 or rate <= 0:
+        return 0.0
+    if load <= 1e-9:
+        return float(rate)
+    p = BUSY_LANE_P
+    return (float(rate) ** -p + free ** -p) ** (-1.0 / p)
 
 
 #: ``pumping_speed`` (fluid per tick) of the pumps, read from the game's prototypes (2.1.27, the

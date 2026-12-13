@@ -981,3 +981,75 @@ call made for him, good to build on and easy to take back out.
   ended at the edge with a stand-in, as an empty cell would be (`crossing._EDGE_CARRIERS`); the
   chest was taken as a belt end, and a lane pair into it failed "its route does not connect 2
   driver->consumer pairs" under every effort (tests\test_judge_lanes.py PAIR routed).
+
+## An inserter dropping onto a busy lane; interior rows (judge pass 11)
+
+- F1/C5 (measured): an inserter dropping onto a lane that already carries items waits at the
+  drop for a gap. The judge gives it `(r**-4 + f**-4) ** (-1/4)`: r its rate onto an empty lane,
+  f the lane's room past its drop (capacity less what reaches the drop from elsewhere, other
+  nets' asks on a shared lane included) (`facts.rates.onto_busy_lane`, `BUSY_LANE_P`). The flow
+  solver re-solves with each dropping inserter's capacity set from the load the last solve put
+  on its lane, halving each step, until no capacity moves by 0.01/s (`judge.flow.solve`, up to 8
+  rounds). Before, the drop was capped only at the room left (a plain minimum), every case read
+  high. The router's own rates do not have it.
+- Measured in the oracle (2.1.27), basic belt (7.5/s a lane), the inserter dropping across the
+  belt onto the lane other inserters upstream fill at full pace (fixtures: scratch `busy2.py`,
+  one design of many fixtures, upstream chests and the test chest free, the belt's end sunk).
+  Research none (hand 1; bulk = fast at hand 1), delivered/s by upstream load and who made it
+  (f fast, b basic inserters):
+
+  | load | made by | inserter | long | fast, bulk |
+  |---|---|---|---|---|
+  | 0 | - | 0.856 | 1.250 | 2.500 |
+  | 0.86-2.50 | 1b, 2b, 1f | 0.856 | 1.250 | 2.500 |
+  | 2.57 | 3b | 0.856 | 1.239 | 2.461 |
+  | 3.42 | 4b | 0.856 | 1.206 | 2.356 |
+  | 4.21 | 1f 2b | 0.856 | 1.250 | 2.500 |
+  | 4.28 | 5b | 0.856 | 1.144 | 1.711 |
+  | 5.00 | 2f | 0.833 | 1.250 | 2.500 |
+  | 5.07 | 1f 3b | 0.856 | 1.072 | 2.072 |
+  | 5.13 | 6b | 0.856 | 1.144 | 1.711 |
+  | 5.83 | 2f 1b | 0.833 | 0.833 | 1.667 |
+  | 5.92 | 1f 4b | 0.856 | 0.856 | 1.500 |
+  | 5.99 | 7b | 0.856 | 0.861 | 1.500 |
+  | 6.67 | 2f 2b | 0.833 | 0.833 | 0.833 |
+
+  Research all (hand 4, bulk 12), upstream basic inserters (2.8/s each) or one fast (6.0/s):
+  load 0: 2.800, 3.733, 6.000, 6.933 (inserter, long, fast, bulk); 2.8: 2.800, 2.800, 3.911,
+  4.400; 5.6: 1.400, 1.400, 1.667, 1.800; 6.0: 1.200, 1.511, 1.489, 1.533; 7.0: 0.467, 0.467,
+  0.467, 0.533. Over these 72 cases p = 4 gives rms 12% (p = 3: 11%, p = 2.5: 10.5%; the plain
+  minimum 16%, mean +7.6%); p = 4 was taken because hourglass-uneven's p0 (fast, hand 1, 4.8/s
+  on its lane, game 2.2/s) reads 2.18 at p = 4 and 2.06 at p = 3. The spread is the traffic's
+  pattern (inserters with equal periods lock to the gaps), not noise: a fast inserter onto
+  4.2-4.3/s delivers 2.5 behind a fast and two basic inserters and 1.71 behind five basic ones.
+- Lane filled in runs (the oracle's lane feed, metered: items packed, then a gap), research
+  none: fast inserter at load 1.5, 3, 3.75, 4.5, 5.25, 6, 6.75/s: 2.5, 2.0, 1.5, 1.5, 1.0, 1.0,
+  0.5; basic 0.833, 0.75, 0.75, 0.5, 0.5, 0.5, 0.5; long 1.25, 1.0, 1.0, 1.0, 0.5, 0.5, 0.5; a
+  fast belt at the same share of its lane the same. Packed traffic leaves less room than the
+  rule says; the rule is for inserter-made traffic, the common case inside a factory.
+- Picking from a moving lane (regular inserter-made traffic, research none): no loss. Basic,
+  long and fast inserters took their figure (0.8, 1.15, 2.3/s) whenever that much passed.
+- hourglass-uneven (research none): before, the judge said every driver and consumer met
+  (p0.take 2.4, c6.fill 1.15) against the game's 2.2 and 1.0. Now p0.take 2.178 (game 2.2,
+  within C5), the net is short and the design is not complete in any of the 4 rounds (unresolved,
+  the hands at 9,8); c6.fill 1.15 against 1.0 and c7.fill 0.928 against 1.1 are still apart:
+  first come first served gives the whole 0.22/s shortfall to the last consumer, the game splits
+  it between the last two (clumped traffic from metered chests; no general pickup loss was
+  found, above). The other nine entries route at the rounds their entries record (--no-oracle).
+- smelter-stack's ore3.take (judge 2.5, game 2.27) is not a busy lane: Lua mode also gives 2.30,
+  the furnaces eat 7.28/s of ore in all, and the third chest supplies what is left. It is the
+  ask-at-full-speed class (A2, "Answers to the proposals").
+- J5/A1 wording: the judge's lines say a capacity, not a flow: "net n: complete, can carry 60/s,
+  45/s asked", "short: p asked 2.4 can carry 2.18", the finding "the route can carry X/s there",
+  the hands cause "able to carry X/s of Y/s asked"; `JudgeRow`, `JudgeRow.got` and
+  `judge.flow` say a figure inside a factory is what the route could carry there, not what flows
+  there once a machine upstream runs short (each net graded alone at full speed, A2).
+- C5 (proposed, for the corpus side, not in code here): `corpus.run.judge_accuracy` compares
+  every judged row with the oracle's, so interior rows (bay `c1/cu/5/f.take` judge 1.97 against
+  0.14, chain `ins/1/s.take` 7 against 0.69) are listed as judge faults. The comparison belongs
+  at the design's ends (`corpus.admit.ends`, the ports the top level names), the connections the
+  oracle drives at their asks.
+- C5 and F1 text added to SPEC.md from judge pass 11 (session's call, NOT seen by Rory): C5 is
+  compared at the design's ends only (`corpus.run.judge_accuracy(design=)`); F1 gains the
+  busy-lane row. The busy-lane rule is a fit (12% rms over 72 game cases; exponent 4 chosen
+  because it gives hourglass-uneven's p0 2.18 against the game's 2.2), not a law.

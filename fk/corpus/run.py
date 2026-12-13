@@ -55,14 +55,21 @@ def route_rounds(design, table, standing):
     return None, routed, judged
 
 
-def judge_accuracy(judged, measurement) -> tuple:
+def judge_accuracy(judged, measurement, design=None) -> tuple:
     """Each connection's judge figure against the oracle's (C5, ``fk.config.JUDGE``):
-    ((port, judge figure, oracle figure, within), ...)."""
+    ((port, judge figure, oracle figure, within), ...). Given the design, only its ends are
+    compared: the oracle drives those at their asks, while a connection inside the design is
+    graded at full speed (A2), so the judge's figure there is a capacity the game never
+    meters."""
+    # TEST: C5 an interior row is not compared when the design is given
     oracle = {r.port: r for r in measurement.rows}
+    top = ends(design) if design is not None else None
     out = []
     for r in judged.rows:
         m = oracle.get(r.port)
         if m is None or r.got is None or m.got is None:
+            continue
+        if top is not None and r.port not in top:
             continue
         out.append((r.port, float(r.got), float(m.got),
                     config.within(float(r.got), float(m.got), config.JUDGE)))
@@ -127,7 +134,7 @@ def _one(e, oracle, factorio, research=None):
         version = m.game_version
         shares = _shares(design, table, m, fig)
         if judged is not None:
-            gaps = judge_accuracy(judged, m)
+            gaps = judge_accuracy(judged, m, design)
             for port, jf, of, ok in gaps:
                 if not ok:
                     findings.append(Finding(

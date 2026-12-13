@@ -1,7 +1,8 @@
-"""What the judge returns: asked against got for each connection, a row for each net, and the
-verdict (J1, J3, J5, O5).
+"""What the judge returns: asked against what the route can carry, for each connection, a row
+for each net, and the verdict (J1, J3, J5, O5).
 
-An oracle measurement has the same shape (O5): ``JudgeRow`` with ``got`` measured.
+An oracle measurement has the same shape (O5): ``JudgeRow`` with ``got`` measured; there ``got``
+is a flow, in the judge's table a capacity (A1).
 """
 from __future__ import annotations
 
@@ -14,11 +15,17 @@ __all__ = ["JudgeRow", "JudgeNet", "Verdict", "Judged"]
 
 @dataclass(frozen=True)
 class JudgeRow:
-    """One connection: what was asked and what the route can carry there (A4, A6).
+    """One connection: what was asked and what the route can carry there (A1, A4, A6).
 
-    ``alone`` is what the connection can carry with the net's other consumers not drawing;
-    ``together`` what it carries when all the net's connections draw at once, none above its
-    figure. An intermittent connection is graded on ``alone`` only.
+    Both figures are capacities of the route at the connection, never the flow a running game
+    settles to there (A1). ``alone`` is what the connection can carry with the net's other
+    consumers not drawing; ``together`` what it can carry when all the net's connections draw at
+    once, none above its figure. An intermittent connection is graded on ``alone`` only.
+
+    Every net is graded alone at its asks (A2: machines at full speed), so a row for a
+    connection inside a factory (a machine's feed or take, a module's port) says what the route
+    could carry there, not what flows there once a machine upstream runs short of its own
+    inputs: the game can meter less there than the row (C5 compares the design's ends).
     """
     net: str
     port: str
@@ -32,6 +39,8 @@ class JudgeRow:
 
     @property
     def got(self):
+        """What the route can carry at the connection: ``together``, or ``alone`` where it is
+        intermittent or has no together figure. A capacity (A1), not a flow."""
         return self.alone if self.intermittent or self.together is None else self.together
 
 
@@ -43,7 +52,7 @@ class JudgeNet:
     connected: bool                 # every driver reaches every consumer as the reach mode asks
     leaks: tuple = ()               # (text, ...): what leaks and where
     asked: float = 0.0              # the net's total
-    got: float = 0.0
+    got: float = 0.0                # what its route can carry, all connections together (A1)
     met: bool = True
     cls: str = ""                   # a shortfall's class (J3); "" when nothing is short
     bound: str = ""                 # the stated bound that proves design-bound, or the setting
