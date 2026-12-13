@@ -324,7 +324,17 @@ def boxes_of(lg, conn) -> tuple:
     of a machine that holds the connection's fluid."""
     g = lg.graph
     out = []
-    for e in _entities_of(lg, conn):
+    ents = _entities_of(lg, conn)
+    if conn.edge is not None and not conn.inner:
+        # Q-facts, G12: a fluid port on a machine's own edge (the machine stands on the port's
+        # inside cell) ends at the machine's box. A box's connections are one box in the game (a
+        # chemical plant's two input connections on one side hold one fluid), so the net joins
+        # it at any of its connections, the port's own or another; the router meets the box so
+        inside = lg.flat.layout.at(lg.catalog, conn.edge[0])
+        n = g.nodes.get(inside.key) if inside is not None else None
+        if n is not None and not n.carrier and any(nid[0] == inside.key for nid in g.boxes):
+            ents = [inside]
+    for e in ents:
         mine = sorted(nid for nid in g.boxes if nid[0] == e.key)
         n = g.nodes.get(e.key)
         if n is not None and n.carrier:

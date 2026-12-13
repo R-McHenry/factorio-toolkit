@@ -1076,3 +1076,84 @@ Language proposals, written up and NOT built (each: the entries that want it):
   turned machine: chain-rfchain, mod-redmod, chain-pmchain, bay-rfbay.
 - Shared library cells (Beacon, Crafter, FurnCell, GreenCell) are library source (M29), no
   promise changes: to do when the entries get simpler for it.
+
+## Sushi in the oracle, the design's box in the writer, asks at a lane pair (pass orc12)
+
+- N10 in the oracle (the overseer's provisional call above): a sushi net's driver is metered at
+  `oracle.SUSHI_TRICKLE` (1/s) of each of its items, whatever rate is written on it (the asks
+  give it 0, JOINING); a machine driving a sushi net makes what it makes. A sushi consumer's
+  chest or stand-in end is drained freely (before: padded to one item as a figure-0 sink, which
+  jammed the belt itself). Its rows are met when every item of the row arrived in the last
+  window: a chest by what entered it, a machine by its input slots' change plus what its cycles
+  took (the service now reads `crafter_input`); the lines say `arrived` / `not arrived` per
+  item and, for a driver, what the belt took of the trickle. Measurement fields `arrived` and
+  `jams`; a fourth head line says how sushi nets are driven. A driver that hands on less than
+  `JAM_SHARE` (half) of its trickle has backed up: with an ordinary consumer short or a sushi
+  item no longer arriving, finding `sushi-jam` (not a warning; names the short ends "the jam,
+  not a route fault"); with every end still fed, warning `sushi-full`. Both are also printed as
+  lines (the CLI prints lines, not findings). sushi-red routed: `.red` 0.300 (judge can carry
+  0.3, Lua mode 0.3); every mix item arrives at a1, a2 and the end buffer; no jam. Without the
+  buffer: `sushi-full`, `.red` still 0.3. With a third item no one takes: `sushi-jam`, `.red`
+  0. Not changed: Lua mode, the `alone` pass (a sushi row has no figure).
+- I1, the design's area (decided): `Layout.area` holds the top level's `box`/`shape` (a geom
+  Box or Cells, a value of its own node); elaborate puts `Design.area` there; the text writes
+  `area box x0,y0,x1,y1` (or `area cells x,y ...`) after the header; `paste` with no prefix
+  and `stand_in` carry it, `turned` turns it, `select` and every `_replace` keep it. The writer
+  (`text.dumps` with a catalog, so `write_layout` and `save`) refuses any entity, the player's,
+  a route's or a cover's, with a cell outside it: one `malformed` finding per entity, naming
+  its key and cells. No caller is known to put legitimate pieces outside: route ends stand on
+  the edge cell inside, stand-ins of the oracle are never written, covers in a written factory
+  layout are held to the box too (a cover written as a layout of its own carries no area). A
+  layout with no area (the story, old .fkp files) is held to nothing new.
+- A1/P1 at a lane pair (defect, fixed): a port `in a | b` that net `a` and net `b` both reach
+  was asked the port's whole need in each. Now each net asks for the items of the port that
+  the other side of the net lists (`narrow` in asks/step.py): need and supply recurse with that
+  item filter (a machine port sums only those items; a written rate is not split). A net that
+  carries both lanes (a mate, the net inside a cell) asks for both as before. Row items are
+  unchanged (still both). Every pair-port entry's figures moved (see the report of pass orc12).
+- Found, not fixed: elaborate writes a module's `shape` area into `InstRec.area` as its sorted
+  cells, and `text.area_frame` reads such a tuple as polygon vertices.
+
+## Router against the corpus's six defects (router pass 10)
+
+- I1/M13/M14: no route piece stands outside the stated area of the module its net is written
+  in (the design's own box for a top-level net; a module with no area takes the nearest
+  enclosing one that states one). `crossing._scope_cells`; `to_carried` blocks every cell of
+  the search's bounds outside the union of the call's scopes' areas, except the cells an end of
+  the call stands on (the stand-ins across a box edge port). One call's nets share the union,
+  so a nested net is held to the outer area only (approximate). repro_box: before, pieces at
+  x=13,14 (round 1 under research all); now inside, complete at round 2 (an underground).
+  bay-yelbay and chain-yelchain route at their entries' rounds (4, 2) with no keep-off ring.
+- S3/N5: a fluid end is never moved onto the player's belt that feeds the same machine items
+  (`crossing._reduce` skips fluid connections); before, the lubricant net into a machine fed by
+  the player's inserter ended on that belt and failed with no reason.
+- S3/N1 fluids: a group is cut at an edge port whose inside cell holds the player's pipe, as at
+  a belt, when the player's pipes carry the inside whole (`_split`, `_carried_fluid`, read with
+  the judge's `fluid_reach`); the player's pipe end names the net in the carried layout (the
+  carried check read it as another net's pipe joining the route). Where no port is between, a
+  fluid machine end whose box has every connection tile under the player's pipes is moved to
+  the pipe of that pipe network with a free cell nearest the other ends, met from that side
+  (`_pipe_continue`, `_pipe_end`; a carried `pipe_end` with `lit_port`).
+- J1/G12, merged boxes (decided from the facts): the connections of one fluid box are one box
+  in the game (a chemical plant on plastic holds its gas in one box with both north
+  connections), so a fluid port on a machine's own edge ends at the machine's box, joined at
+  any connection. The router already met the box; the judge now takes the machine's box for
+  such a port (`judge.lanes.boxes_of`) instead of the cell across the port's own edge.
+- S3/M17: where a module's edge port has the player's belt and the inside part's every machine
+  end has no hand of the player's, the group is cut there as well: the outside part ends at the
+  player's belt, the inside part is a hand from the belt of the player's line nearest its
+  machines (`_split`, `_line_end`, `_hand_missing`; `_end` takes such a belt as a machine end).
+  The outside part is laid first and keeps the group's name, so a lane pair stays a pair. Any
+  other inside shortfall leaves the group whole, as before (chain-yelchain's last cells).
+- N10/J7: an end owed joining only of the module's own boundary is kept where the net has no
+  other end of its role (`_reduce`): a sushi net's driver at the design's edge port asks 0 and
+  is its only driver.
+- P2/N2: a wide net's belts are dealt out at the lane of the fastest tier its effort allows
+  (`_FNet.lane_cap`, read by carried `ribbons._deal`), the tier its width is reckoned at.
+- Found, not fixed (judge, J1/F1): an edge-port driver written `in a | b` is seeded with both
+  items on both lanes (`leaks.trace_items` seeds every node of the end), so a lane pair driven
+  from one such port always reads 4 lane leaks (repro_hand_o; base and now).
+- Found, not fixed (router, N3): a wide net is laid as separate belts (ribbons), each joining
+  its share of the drivers to its share of the consumers, while N3's default asks every driver
+  to reach every consumer: hourglass-24to24 now routes in rounds 3 and 4 and the judge says not
+  connected.
