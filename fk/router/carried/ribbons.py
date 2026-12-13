@@ -77,6 +77,10 @@ class Ribbon:
     nets: list                     # per belt: its net
     options: list = field(default_factory=list)   # [[NetJob per belt]]: ways to deal (wide)
     skip: str | None = None
+    # fk (N3): a wide net under the default reach (not `any`): its belts are joined by a
+    # balancer (``widebal``), every driver reaching every consumer; the netlist it is read from
+    joined: bool = False
+    flat: object = None
 
     @property
     def n(self):
@@ -104,6 +108,7 @@ def plan(flat, cat, js, todo):
         job = js[net]
         belts = fn.width // 2
         rib = Ribbon(net, "wide", [net] * belts)
+        rib.joined, rib.flat = not getattr(fn, "any", False), flat
         if job.parts or job.fluid:
             rib.skip = f"net {net} width {fn.width}: a wide net is belts, one net on all of them"
         else:
@@ -361,6 +366,11 @@ def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=fr
     (None, reason, None). ``ctx``: the route's settings (``routesettings.RouteCtx``: the prices, the
     underground tiers)."""
     from .route import _Bounded, _ug_spans, _walk
+    if rib.kind == "wide" and rib.joined and rib.flat is not None:
+        # fk (N3): under the default reach a wide net's belts are joined by a balancer
+        from . import widebal
+        return widebal.route(cat, rib, ents, frames, js, box, limit, terrain, avoid, allow,
+                             ctx=ctx, flat=rib.flat)
     if rib.skip:
         return None, rib.skip, None
     n = rib.n

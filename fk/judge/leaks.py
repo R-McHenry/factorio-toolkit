@@ -120,10 +120,15 @@ def trace_items(lg, flat):
     for fn in flat.nets:
         if fn.fluid:
             continue
+        # J1/F1: a driver that stands on a belt's lane (an edge port written `in a | b`) puts
+        # each item on the lane the net's ports give it, not on both
+        plan = {i: ln for ln in ("L", "R") for i in (fn.lanes or {}).get(ln, ())}
         for c in fn.connections:
             if c.role == DRIVER:
                 for nid in lanesmod.nodes_of(lg, c):
-                    seeds += [(nid, i) for i in c.items]
+                    lane = nid[1] if isinstance(nid, tuple) and len(nid) > 1 else ""
+                    seeds += [(nid, i) for i in c.items
+                              if lane not in ("L", "R") or plan.get(i, lane) == lane]
     return lanesmod.contents(lg, seeds, passes)
 
 

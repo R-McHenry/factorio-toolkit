@@ -1166,3 +1166,31 @@ Language proposals, written up and NOT built (each: the entries that want it):
   Lua-mode measurement so that an entry passes: mod-redmod and chain-pmchain stay uncorrected
   and unadmitted (short on the design's own plastic output inserters). bay-redbay and mod-engmod
   keep theirs until Rory answers, each entry naming the ports whose rates came from measurement.
+
+## Wide nets joined by a balancer; a lane pair's edge seed (router pass 13)
+
+- N3/N2: a wide net under the default reach (and `reach`/`balance`; only `any` keeps the
+  separate belts of `ribbons`) is laid as gathered belts, a balancer from the measured facts
+  (`fk/facts/data/balancers`), dealt belts (`fk/router/carried/widebal.py`, dispatched from
+  `ribbons.route` for a `Ribbon` of kind wide with `joined`). The prototype never did this: its
+  ribbons were separate belts and its judge relaxed reach on a wide net (`connect.Dealt`: each
+  driver reaches some consumer); only a `Balancer` the player wrote in a chain joined belts.
+- N3 (decided here): the balancer is the smallest of 2, 4, 8 that holds the net's belts, tried
+  first at the sizes whose gathered groups each fit one lane (hands drop on the far lane and a
+  splitter keeps lanes), throughput-unlimited before `-small`; `balance lane` takes the `-mix`
+  ones. Drivers are cut into as many groups as the balancer has inputs (fewer when there are
+  fewer drivers; an input with no group stays a stub), consumers likewise. Places: every turn and
+  cell inside the search's bounds where its tiles, the tile behind each input and ahead of each
+  output are free and it keeps 2 tiles off the net's own machines; ranked by group-to-port walk;
+  12 per balancer, each with three orders of laying (nearest groups first, as they stand,
+  reversed). A layout whose parts report a short or "one lane" is kept only while 6 more places
+  are tried for a clean one.
+- N3/J2: more belts than 8 is short, "no measured balancer joins N belts (the facts hold 2, 4,
+  8); write `any` ..."; no place for any size is short naming each balancer tried and what
+  stopped it (unresolved, J3).
+- Corpus offline (copy): hourglass-24to24 complete at round 3, -32to16 round 3, -32to32 round 4,
+  -16to16 round 3 (was none); every other entry unchanged; 19 of 22 complete (was 15).
+  -32to32 at round 3 (yellow, b8, 8/s per group above a yellow lane) stays short 0.5/s at two
+  hands.
+- J1/F1: an edge-port driver of a lane pair (`in a | b`) seeds each lane with its own item
+  (`judge.leaks.trace_items`); repro_hand_o: four lane leaks and a short gone, complete.
