@@ -1053,3 +1053,26 @@ call made for him, good to build on and easy to take back out.
   compared at the design's ends only (`corpus.run.judge_accuracy(design=)`); F1 gains the
   busy-lane row. The busy-lane rule is a fit (12% rms over 72 game cases; exponent 4 chosen
   because it gives hourglass-uneven's p0 2.18 against the game's 2.2), not a law.
+
+## Third corpus batch: proposals and provisional calls (2026-12-13; for Rory's review)
+
+Provisional, by the overseer, NOT seen by Rory:
+- **Part 12 and sushi (C1, C2, N10).** Admission owes a sushi net joining in the game and
+  nothing more: each item of the net is seen arriving at each consumer of that item and at the
+  end buffer; no figure is compared. The oracle supplies each sushi driver its items at a modest
+  fixed trickle of its own choosing (one of each item a second), stated in the report's first
+  lines like the force. A design whose limit needs a real circuit is the player's to build; the
+  oracle adds none. SPEC part 12 is not edited until Rory answers.
+- The batch's own calls stand: `sushi-red` drives from requester chests (edge-port driver was a
+  router defect), the fluid entries are left unbent and unadmitted, `hourglass-24to24` c0 asks
+  2/s again.
+
+Language proposals, written up and NOT built (each: the entries that want it):
+- **17. A module kind as a parameter** (`u = $machine<...>`): chain-rfchain, mod-redmod,
+  chain-pmchain each wrote one cell module per machine type (EECell, BatCell) where one would do.
+- **18. A short form for module lists** (`modules=productivity-module-2*4`): every beaconed
+  entry (the bays and chains) repeats long `set m: items = [...]` lists.
+- **19. A fluid port named by the machine's fluid box** rather than a hand-computed edge of the
+  turned machine: chain-rfchain, mod-redmod, chain-pmchain, bay-rfbay.
+- Shared library cells (Beacon, Crafter, FurnCell, GreenCell) are library source (M29), no
+  promise changes: to do when the entries get simpler for it.
