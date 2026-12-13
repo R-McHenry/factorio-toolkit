@@ -82,6 +82,7 @@ Decisions:
 - (Rory, directly, 12-13, completing the ground-truth point) "in order for that to be true, the output has to not be short, so it exerts backpressure and puts the whole factory in equilibrium at the asked output rate too". So a Lua-mode figure is ground truth only when (a) the output end is taken at exactly its ask (a capped sink, so the factory backs up to that rate) and (b) the design makes that ask (the output is not short). Lua mode already caps each consumer end at its ask (`lua_mode.sink_cap`, O2) and models backpressure; what is new is that an entry whose output IS short in Lua mode has no ground truth at its ask: its ask is lowered to what it makes (or the design fixed) before its figures are used. The planner computes the same equilibrium: back from the asked output, never forward from full machine speed.
 - (Rory, directly, 12-13, correcting the line above) "this part still doesnt have to be framed as a block, it just means the corpus has some loose end". So an entry whose output is short in Lua mode is NOT held back or refused: it is still routed, scored and reported like the rest, and is listed as a loose end of the corpus (its ask to be lowered or its design fixed when someone gets to it).
 - (Rory, directly, 12-13) "have a cleanup where you re work my words and decisions into a neural consistent vision for the remaining work": written as `REMAINING.md` at the top of the repo (the reading; later remarks replace earlier ones there; his words stay in this list).
+- (Rory, docket card 0001, 12-13) drops behind traffic: "Hold for now since its a marginal result". None of the three changes is built (F1 "and can deliver less", the judge's "bounded, not met", the router laying the busiest driver first); the measurement stays as data in `tools\measurements\lanes\turn\`. hourglass-uneven keeps its 87% score as it stands.
 
 ## Shape
 
@@ -2822,3 +2823,58 @@ poles standing are exactly the cover's 4). Scratch:
   buffer. The other three sushi details as confirmed: bare `all` (every quality, no fluid:
   test_N13), no stated lanes is one lane (new test_N7), a mid-belt consumer need not be a buffer
   (test_N9); "unconfirmed" comments dropped. tests\test_sushi.py.
+
+## Planner pass 34 (2026-12-13)
+
+- **Built.** `fk.rate_plan.rate_plan(design, table=None, *, catalog, layout, outputs)` ->
+  `RatePlan`, in `fk.api` as `rate_plan` (K24), and `fk rates SOURCE [--output PORT=RATE]
+  [--research R]`. For a design as built and its ask table: every machine connection's planned
+  rate, its nominal (full-speed, A2 without duty) rate and duty = planned / nominal; every end's
+  rate; each recipe's machines and what they make; `short` (output, asked, most made) and the
+  bottleneck (machines at full speed, supplies at their rate, upstream of a short output);
+  `not_planned` with reasons; `duty_words`, one per connection as written (a module line stands
+  for each instance; where they differ the word gives the range). `outputs=` plans at another
+  rate (the rate a loose end makes). Corpus designs plan in 0.01-6 s.
+- **Model: Lua mode's.** Groups and ends from `lua_mode.groups` (joined net and item, ports read
+  by `_end_of`), supplies at `supply_rate`, sinks capped at `sink_cap`, unrouted ingredients free
+  and untaken products emptied (O2), machine rates from `nominal.machine_rates` with no duty.
+  Demand is worked back from the outputs, consumers before makers (topological; a loop is swept
+  to a fixed point). A design that cannot make its asks: progressive filling, every output rises
+  as a share of its ask until a group's drivers are drawn to the full; that output stays, others
+  rise on. A node held by a group drawn to the full keeps its speed and its share of what it makes
+  moves to its siblings. What did not work: a per-pass relaxation of each machine's input and
+  output limits (oscillates or settles low: a machine's limit read back from its own flow holds
+  it at the speed of the pass before; damping did not settle grnchain in 5000 passes).
+- **Rule where the spec is silent (K24, P1 "no fixed split").** A group's draw is shared over its
+  drivers in proportion to what each can give (machine: nominal rate; rated supply: its rate);
+  a source with no rate gives what the bounded drivers cannot. Lua mode moves first come, so its
+  split between like drivers can differ (bay-pubay `.s2n/.s2s`, smelter-stack's ore chests) with
+  the same total.
+- **Not planned, listed with the reason:** a port Lua mode cannot move items for (a pipe: 117 in
+  the corpus; the machine gets the fluid freely, as in Lua mode); an intermittent connection
+  (A6); a machine with no rate of its own (a lab: taking nothing); a port whose cells hold more
+  than one machine; a machine with several products leaving by nets (planned at the largest
+  demand; in the game it stands when one backs up). Handled and noted on the row: sushi nets
+  (per item), written `duty=` (shown beside the planned duty), written `rate=`, buffer ports,
+  chests items pass through, fluids.
+- **Comparison** (`tools\measurements\planner\compare.md`): 521 stored Lua-mode figures (top
+  ends and the first four recipe lines of each run; the runs kept no machine-connection rows
+  except sushi-red's four, which match), 438 within 2%. The 83 others: 59 research (the stored
+  runs are research all, which has level 1 of steel, plastic, LDS, processing-unit, rocket-fuel
+  and rocket-part productivity, +10% each; nominal A2 counts modules and beacons only, so the
+  planner, the asks and the judge all miss it; Lua mode right; predicted gaps 8.1-8.9% match the
+  seen 7.8-8.5%); 13 Lua mode's furnace reading (planner right); 6 splits; 5 at 2.0-2.7% where Lua
+  mode's copper chain runs above what its outputs use. Loose ends (Lua under A7's 99% of the
+  ask): bay-blubay, bay-efbay, bay-grnbay, bay-pmbay, bay-pubay, bay-purbay, chain-pmchain.
+- **Lua mode fix, unrun.** A furnace waiting between crafts reads no recipe (`get_recipe()` nil);
+  one that waited at both reads of a window dropped out of its recipe's line and its rows came
+  back with no figure. `lua_mode._run` now falls back to the layout's stated recipe. No game run.
+- **Sink caps (read, no game):** every Lua-mode sink is metered at `sink_cap` (the ask figure, 0
+  with none or intermittent); no end is taken uncapped. One branch counts a sink's allowance
+  with nothing moved (supplies and machine consumers, no machine source): only sushi-red's
+  `end.fill` (figure 0) has that shape.
+- **For a later measured pass:** keep `Measurement.rows` (net, port, role, got) and every recipe
+  line; that is the per-connection figure the planner's rows match by (net, port, role).
+- **Open:** research productivity in nominal rates (A2 says modules and beacons; the game adds
+  the force's recipe productivity). `research.json` holds no recipe-productivity effects yet: a
+  game read would add them.

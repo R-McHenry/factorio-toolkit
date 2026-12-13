@@ -64,8 +64,8 @@ where both lanes carry the same item).
 
 **A drop behind traffic.** Measured: a turn under the drop changes nothing; traffic alone can
 hold a hand below the lane's room. A hand is sure of its rate only on a lane empty upstream of
-it (**open**, card 0001: the F1 wording, the judge saying "bounded, not met", and the router
-laying the busiest driver first along a lane).
+it. Held: a marginal result, so nothing changes in the spec, the judge or the router; the
+measurement stays as data.
 
 **The merge module.** A library module with no area and no box: input ports and an output port
 on the same edges ("kissing"), each input net ending there with its own contract, the output a
@@ -130,7 +130,7 @@ down, and built to expand and upgrade in place.
    zero-area merge, a 4x4 balancer and taps along it, built twice (by hand and routed), both
    judged, both measured. It is also the test that the player's priors work.
 4. **Router behaviour on the new form:** already-routed nets, priors, the tier floor, hosts
-   and riders, the drop-behind-traffic rule once answered.
+   and riders.
 5. **The rate planner against Lua mode** (in progress): per-connection figures for a design as
    built, compared with Lua mode on every corpus design, differences listed.
 6. **The corpus re-measured:** asks written from Lua mode (from the planner once the two
