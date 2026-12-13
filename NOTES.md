@@ -83,6 +83,7 @@ Decisions:
 - (Rory, directly, 12-13, correcting the line above) "this part still doesnt have to be framed as a block, it just means the corpus has some loose end". So an entry whose output is short in Lua mode is NOT held back or refused: it is still routed, scored and reported like the rest, and is listed as a loose end of the corpus (its ask to be lowered or its design fixed when someone gets to it).
 - (Rory, directly, 12-13) "have a cleanup where you re work my words and decisions into a neural consistent vision for the remaining work": written as `REMAINING.md` at the top of the repo (the reading; later remarks replace earlier ones there; his words stay in this list).
 - (Rory, docket card 0001, 12-13) drops behind traffic: "Hold for now since its a marginal result". None of the three changes is built (F1 "and can deliver less", the judge's "bounded, not met", the router laying the busiest driver first); the measurement stays as data in `tools\measurements\lanes\turn\`. hourglass-uneven keeps its 87% score as it stands.
+- (Rory, docket card 0002, 12-13) balancer search limits (give up after 4 places that lay nothing; 480-route budget; fitted to the corpus): he picked "Fine for now: the limits stay until the router generates balancers itself". No change.
 
 ## Shape
 
