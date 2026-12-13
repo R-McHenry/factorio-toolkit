@@ -251,7 +251,7 @@ def write_terrain(terrain, path):                           # -> path (Z3)
     return _tsave(terrain, path)
 
 
-def cliff_blocks(name, cell, cliffs, d=0):                  # -> bool (Z1, Z4)
+def cliff_blocks(name, cell, cliffs, d=0):                  # -> bool (Z6, Z4)
     """Whether an entity ``name`` with its origin at ``cell`` facing ``d`` has a footprint cell
     among ``cliffs`` (a terrain's cliff cells): measured in the game, every kind is refused
     wherever that holds, but poles, inserters, lamps and machines whose box sits inside their
@@ -261,7 +261,7 @@ def cliff_blocks(name, cell, cliffs, d=0):                  # -> bool (Z1, Z4)
     return _cb.blocks(name, cell, cliffs, d)
 
 
-def underground_crosses(name, a, b, cliffs):                # -> bool (Z1, Z4)
+def underground_crosses(name, a, b, cliffs):                # -> bool (Z6, Z4)
     """Whether an underground ``name`` (belt tier or pipe-to-ground) with ends at cells ``a``
     and ``b`` stands and pairs over ground whose cliff cells are ``cliffs``: measured, a cliff
     never refuses the span, so both ends off the cliff cells and within the tier's reach (ends
@@ -270,7 +270,7 @@ def underground_crosses(name, a, b, cliffs):                # -> bool (Z1, Z4)
     return _cb.span_crosses(name, a, b, cliffs)
 
 
-def pump_places(ground, *, box=None):                       # -> [(cell, d)] (Z1, Z4)
+def pump_places(ground, *, box=None):                       # -> [(cell, d)] (Z6, Z4)
     """Every (cell, direction) where the game lets a player build an offshore pump, from
     ``ground``: a ``Terrain`` (its water tiles; land is every other cell of its box that blocks
     nothing) or a set of water cells. Measured: a pump stands on land with water on the six

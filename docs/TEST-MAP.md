@@ -12,9 +12,9 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | Tests | 1730 |
 | Of them xfail | 0 |
 | Tests naming no id | 5 |
-| Promises in SPEC.md | 256 |
+| Promises in SPEC.md | 257 |
 | Promises a test names | 250 |
-| Promises no test names | 6 |
+| Promises no test names | 7 |
 
 ## By part
 
@@ -39,7 +39,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 17. The language | 39 | 39 | 0 | 256 |
 | 18. Working with a game | 18 | 18 | 0 | 185 |
 | 19. Circuits | 19 | 18 | 1 | 83 |
-| 20. Terrain | 5 | 5 | 0 | 47 |
+| 20. Terrain | 6 | 5 | 1 | 47 |
 
 ## By promise
 
@@ -400,6 +400,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Z3 | 3 | test_facts_p30_cliffs_pumps.py (1), test_terrain_p26.py (2) |
 | Z4 | 6 | test_facts_p30_cliffs_pumps.py (1), test_terrain_p26.py (5) |
 | Z5 | 7 | test_covers_power.py (2), test_covers_robots_beacons.py (3), test_router_calls.py (1), test_terrain_p26.py (1) |
+| Z6 | - | - |
 
 ## Promises no test names
 
@@ -407,6 +408,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 - 3. Who decides what: R5
 - 10. The build script: B1 O8
 - 19. Circuits: Y19
+- 20. Terrain: Z6
 
 ## By file
 
