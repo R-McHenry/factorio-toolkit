@@ -2374,6 +2374,9 @@ class _Spec:
         #: takes it too)
         self.alias = {}
 
+    def merge(self, via, src, dst, ug, lanes, content):
+        return _merge(self.moves, via, src, dst, ug, lanes, content, self.me)
+
 
 def _tap_goal(sp, i, path6):
     """The tap goal test (both legs): -> the price of meeting goal ``i`` at the path's end, or
