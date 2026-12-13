@@ -96,9 +96,9 @@ behaviour changes wait until it has landed.
 
 - **Cliffs and pumps come from the game.** A cliff is the cells it covers; an underground's
   span may cross one; an offshore pump stands where the game allows. Nothing the toolkit places
-  may land where a player could not place it (**open**, cards 0004 and 0011).
+  may land where a player could not place it. Ground is generated only on a forced paste.
 - **Circuit wires may ride the power poles,** giving a signal across every pole, one power
-  domain or one module with no wire-only poles (built; **open**, card 0005 on the names).
+  domain or one module with no wire-only poles, and may be kept off named poles (built).
 - **Covers** take buildings in and give pole locations out.
 - **Game-derived data and generic buildings move toward one central library,** shaped so a
   modpack can branch it.
