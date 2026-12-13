@@ -1,0 +1,13 @@
+# Status 2026-12-13, force research all (the old corpus's force, inserter hand 4, bulk hand 12):
+# admitted. Built by build.py (the chain's box as keep-off cells, as bay-yelbay), complete at
+# round 2. yel: judge 6.439/s (the ask), Lua mode 6.483/s (14 of 14 machines), routed oracle
+# 6.407/s (98.8%). No judge fault at the ends (C5). The prototype: complete at round 1, oracle
+# 6.439/s.
+source design.fk
+layout layout.fkp
+script build.py
+research all
+round 2
+game 2.1.27
+digest 1fedacbf34633635
+own .yel 6.4833

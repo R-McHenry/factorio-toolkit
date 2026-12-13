@@ -1,8 +1,10 @@
-# Status 2026-12-13, force research none: not admitted. Routes complete at round 1.
-# Consumers c0..c7: judge 1.15/s each, Lua mode 1.15/s each,
-# routed oracle 1.15/s for c0..c5, 1.0/s for c6 and 1.1/s for c7 (least share 87%, outside the 5%
-# oracle tolerance of C2). Two judge faults (C5): producer p0.take judge 2.4/s against the oracle's
-# 2.2/s, and c6.fill judge 1.15/s against 1.0/s. Not the design: Lua mode makes every ask.
+# Status 2026-12-13 (after the judge lowers an inserter's drop rate by the load already on its
+# lane), force research none: not admitted. Routes complete at none of the four rounds: p0.take
+# judge 2.178/s against its 2.4/s, limited by the hands at 9,8. The last round's layout in the
+# oracle: c0..c5 1.15/s, c6 1.0/s, c7 1.1/s against Lua mode's 1.15/s each (least share 87%,
+# outside the 5% oracle tolerance of C2); p0.take 2.2/s (judge 2.178/s, now within C5). Two judge
+# faults (C5) at the ends: c6.fill judge 1.15/s against the oracle's 1.0/s, c7.fill judge 0.928/s
+# against 1.1/s. Not the design: Lua mode makes every ask.
 source design.fk
 game 2.1.27
 own c0.fill 1.15

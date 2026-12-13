@@ -1,0 +1,14 @@
+# Status 2026-12-13, force research all (the old corpus's force): not admitted. Built by build.py
+# (the bay's box as keep-off cells, as bay-yelbay); complete at none of the four rounds: the acid and
+# lubricant nets from the east edge to both chains are not routed ("no route pieces laid and its
+# connections are not joined"), every item net is. The cells are chain-rfchain's, with the same
+# fluid defects (repros corpus10 scratch repro_fluid_n, repro_fluid_q). Lua mode: out_a 0.872/s,
+# out_b 0.867/s (the old 0.87/s asks within tolerance; batteries 2.828/s). Routed oracle: 0 at both
+# ends (no fluids). The prototype: complete at round 1, oracle 0.849/s at each end.
+source design.fk
+script build.py
+research all
+game 2.1.27
+digest 5982708b47508806
+own .out_a 0.8722
+own .out_b 0.8667

@@ -1,0 +1,34 @@
+# Status 2026-12-13, force research none: not admitted. Routes at none of the four rounds: the
+# router stops on its width bound, "net plates width 4: its drivers make 48.0/s, and dealt out to 2
+# belts one gets 24.0/s, more than its two lanes (15.0/s)", in round 4 too, where the tier
+# effort allows fast and express belts (two express belts carry 90/s): the bound is reckoned at the
+# lowest tier (toolkit defect). Lua mode makes every ask (2/s at each of the 24 consumers); nothing is
+# laid, so the oracle reads 0. The prototype: complete at round 5 (turbo belts).
+source design.fk
+research none
+game 2.1.27
+digest fcac09b411690e05
+own c0.fill 2
+own c1.fill 2
+own c10.fill 2
+own c11.fill 2
+own c12.fill 2
+own c13.fill 2
+own c14.fill 2
+own c15.fill 2
+own c16.fill 2
+own c17.fill 2
+own c18.fill 2
+own c19.fill 2
+own c2.fill 2
+own c20.fill 2
+own c21.fill 2
+own c22.fill 2
+own c23.fill 2
+own c3.fill 2
+own c4.fill 2
+own c5.fill 2
+own c6.fill 2
+own c7.fill 2
+own c8.fill 2
+own c9.fill 2

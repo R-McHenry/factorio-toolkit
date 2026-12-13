@@ -1,0 +1,17 @@
+# Status 2026-12-13, force research none: not admitted. Routes complete at round 1 (the mix as one
+# belt from the two chests past both assemblers' hands to a hand into the Buffer; the judge owes the
+# mix joining only, N10, and grades the packs' net). Lua mode: 0.3 packs/s at .red (2 of 2 machines
+# at full speed), each assembler's feed 0.3/s, the Buffer 0/s (the chests are metered at what the
+# assemblers take). Routed oracle: 0 everywhere: the oracle supplies neither chest (cu.take and
+# gear.take read 0): a sushi net's rows are all asked 0 (N10) and the oracle's supply follows the
+# ask table, not the rate written on the driver (toolkit defect, O2). The C2 rows include the mix's
+# consumers a1.feed, a2.feed and end.fill, whose rates N10 says are not judged: part 12 does not say
+# what admission owes a sushi net's ends.
+source design.fk
+research none
+game 2.1.27
+digest 99818e08fde764a0
+own .red 0.3
+own a1.feed 0.3
+own a2.feed 0.3
+own end.fill 0

@@ -1,0 +1,24 @@
+# Status 2026-12-13, force research none: not admitted. Routes complete at none of the four
+# rounds: p0.take and c15.fill read 1/s of 1.4/s (the hand that fits p0). The last round's layout
+# in the oracle: 1.4/s at c0..c14, 1.0/s at c15 (least share 71%) against Lua mode's 1.4/s each; the
+# judge agrees at every end (C5). The prototype: complete at round 3, oracle 1.394 to 1.403/s.
+source design.fk
+research none
+game 2.1.27
+digest 04e1eb6ccf1a52e9
+own c0.fill 1.4
+own c1.fill 1.4
+own c10.fill 1.4
+own c11.fill 1.4
+own c12.fill 1.4
+own c13.fill 1.4
+own c14.fill 1.4
+own c15.fill 1.4
+own c2.fill 1.4
+own c3.fill 1.4
+own c4.fill 1.4
+own c5.fill 1.4
+own c6.fill 1.4
+own c7.fill 1.4
+own c8.fill 1.4
+own c9.fill 1.4

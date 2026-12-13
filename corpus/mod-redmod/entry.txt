@@ -1,0 +1,18 @@
+# Status 2026-12-13, force research all (the old corpus's force): not admitted. Routes complete at
+# none of the four rounds: the gas net is not routed ("no route: failed"), every item net is. The
+# plastic cells hold the player's gas pipes up to the plants' input connections and the player's
+# coal inserters; the router fails a fluid net into a machine the player's own inserter feeds
+# (repro corpus10 scratch repro_fluid_n) and refuses the player's pipe on a machine's connection
+# tile (repro_fluid_q). Without the player's pipes and coal hands (the router laying both, as the
+# prototype's cells had it) the gas net is laid but the judge finds 1 of 4 plants joined: the router
+# feeds a plant at the other connection of its merged input box, the judge asks for the port's own
+# (repro_gas_pair/one_cell.fk). Lua mode (fluids moved by the script): r_a 2.522/s, r_b 2.094/s
+# (10 of 10 red circuit makers, 4.611/s; gas taken 57.9 of 63.3/s), so no ask is short by design.
+# Routed oracle: 0 at both ends (no gas, so the factory backs up). The prototype: complete at round
+# 2, oracle r_a 2.522, r_b 2.083/s.
+source design.fk
+research all
+game 2.1.27
+digest 9d5e10b00f19dd18
+own .r_a 2.5222
+own .r_b 2.0944

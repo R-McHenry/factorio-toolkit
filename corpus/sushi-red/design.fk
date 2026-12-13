@@ -1,0 +1,33 @@
+# A sushi belt (new, the prototype had none): copper plates and gears on one belt, two items to a
+# lane (N7), past two red science assemblers, ending in a library Buffer (N9). Each assembler's
+# hand takes only what its recipe needs from the passing mix; the Buffer at the belt's end takes
+# whatever is left, so the belt never stops on the item nobody is taking. What keeps the mix from
+# filling the belt is the player's: the text of `limited` says what it is (N8); the toolkit lays
+# no limit and checks none. The mix's rates are not asked or judged (N10): the net owes joining
+# only. The packs' net is an ordinary net, asked at the assemblers' full speed.
+#
+# The mix comes from two requester chests (the oracle's bare world has no copper or gears, as in
+# the hourglasses), each written at a little over what the two assemblers take (2 x 0.15/s of
+# each). The packs leave by the edge port on the east edge. (The mix from an edge port of the
+# design, `in copper-plate, iron-gear-wheel`, is the form a sushi belt arriving from outside would
+# take; the router places no driver end there: repro_sushi_edge in the corpus10 scratch.)
+import Assembler, Chest from "machines.fk"
+import Buffer from "buffer.fk"
+
+box (0, 0) (15, 15)
+
+module Source<item> box (0, 0) (0, 0) {
+  c = Chest<entity=requester-chest> @(0, 0)
+  port take: out $item @cells (0, 0)
+}
+
+port red: out automation-science-pack @(15, 8, e)
+
+cu = Source<item=copper-plate> @(3, 14)
+gear = Source<item=iron-gear-wheel> @(5, 14)
+a1 = Assembler<recipe=automation-science-pack> @(8, 5)
+a2 = Assembler<recipe=automation-science-pack> @(8, 10)
+end = Buffer @(4, 1)
+
+net mix limited "the hands onto the belt stop while end.read holds 100 of either item": cu.take rate=0.33/s, gear.take rate=0.33/s -> a1.feed, a2.feed, end.fill
+net packs: a1.take, a2.take -> red

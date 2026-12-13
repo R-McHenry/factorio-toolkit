@@ -1,0 +1,12 @@
+# Status 2026-12-13, force research all (the old corpus's force): not admitted. Routes complete at
+# none of the four rounds: the gas net is not routed ("no route: failed"), every item net is: the
+# plastic cells are mod-redmod's (the player's gas pipes on the plants' connection tiles and the
+# player's coal inserters; repros corpus10 scratch repro_fluid_n, repro_fluid_q). Lua mode: pm
+# 0.75/s (the ask; red circuits 3.722/s, gas taken 46.9 of 51.3/s). Routed oracle: 0 (no gas). The
+# module makers hold no productivity modules (the recipe takes none). The prototype: complete at
+# round 2, oracle 0.749/s.
+source design.fk
+research all
+game 2.1.27
+digest 8194d3b0e28680dd
+own .pm 0.75

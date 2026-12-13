@@ -1,0 +1,15 @@
+# Status 2026-12-13, force research all (the old corpus's force): not admitted. Routes complete at
+# none of the four rounds: the lubricant and acid nets are not routed ("no route: failed"), every
+# item net is. The electric engine and battery cells hold the player's pipe up to the machine's input
+# connection and the player's inserter feeding the machine from the x=9 belt; the router fails a
+# fluid net into a machine the player's own inserter feeds (repro corpus10 scratch repro_fluid_n)
+# and refuses the player's pipe on a machine's connection tile (repro_fluid_q). Without the feeding
+# inserter the item hand into the turned machine is not laid either (repro_hand_o). Lua mode (fluids
+# moved by the script): frames 0.85/s (the ask; 6 of 6 frame makers; batteries 1.383/s). Routed
+# oracle: frames 0 (no fluids). The judge reads frames 0.85/s with both fluid nets unrouted: it
+# grades each net alone. The prototype: complete at round 1, oracle 0.85/s.
+source design.fk
+research all
+game 2.1.27
+digest ad3ae060604c85ec
+own .frames 0.85

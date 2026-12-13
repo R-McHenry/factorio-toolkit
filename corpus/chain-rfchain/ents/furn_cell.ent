@@ -1,0 +1,10 @@
+# the carriers of one furnace: ore (both lanes) up the west belt x=3, plates down the east belt
+# x=9. An inserter faces the side it picks from.
+$belt 3,2 N
+$belt 3,1 N
+$belt 3,0 N
+$belt 9,0 S
+$belt 9,1 S
+$belt 9,2 S
+feed: inserter 4,2 W
+take: inserter 8,0 W

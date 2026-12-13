@@ -1,0 +1,68 @@
+# The yellow science chain (brought from the prototype's chain-yelchain): half of the yellow
+# science bay, 6.439 utility packs/s from low density structures, processing units and robot
+# frames: two lines of seven pack assemblers (bay-yelbay's YelChain), no smelting. Every machine
+# carries productivity modules and a beacon of speed modules stands beside it. The ends are the
+# four edge ports on the south edge at the old design's rates, one row south of the chain's own:
+# the design's area is the old chain's box and that row.
+
+box (0, 0) (23, 44)
+
+# A beacon of two speed modules.
+module Beacon<speed = [{id: {name: "speed-module-2"}, items: {in_inventory: [{inventory: 1, stack: 0}, {inventory: 1, stack: 1}]}}]> box (-1, -1) (1, 1) {
+  c = Literal<file="ents/beacon.ent"> @(0, 0)
+  set b: items = $speed
+}
+
+# One crafter (3x3) with its modules: the recipe sets what it takes and makes. Every net that
+# feeds it ends at `feed`, each with its own inserter.
+module Crafter<entity = assembling-machine-3, recipe, mods = [{id: {name: "productivity-module-2"}, items: {in_inventory: [{inventory: 4, stack: 0}, {inventory: 4, stack: 1}, {inventory: 4, stack: 2}, {inventory: 4, stack: 3}]}}]> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  set m: items = $mods
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+}
+
+# One assembler with three inputs, 11 wide and 4 tall, turned: two items up the west belt (lanes
+# a | b), the third (both lanes) up the belt at x=9, the product down the belt at x=10 by a
+# long-handed inserter over the x=9 belt.
+module Asm3Cell<recipe, a, b, c, out, belt = express-transport-belt> box (0, 0) (10, 3) {
+  k = Literal<file="ents/asm3_cell.ent", belt=$belt> @(0, 0)
+  bc = Beacon @(1, 1)
+  u = Crafter<recipe=$recipe> @(6, 1, rot 3)
+  port ab_in: in $a | $b @(3, 3, s)
+  port ab_out: out $a | $b @(3, 0, n)
+  port c_in: in $c | $c @(9, 3, s)
+  port c_out: out $c | $c @(9, 0, n)
+  port o_in: in $out @(10, 0, n)
+  port o_out: out $out @(10, 3, s)
+  net x: ab_in -> ab_out, u.feed
+  net z: c_in -> c_out, u.feed
+  net o: o_in, u.take -> o_out
+}
+
+# One chain: half the bay, two lines of seven pack makers. Structures and units come in on their
+# own ports and meet on the lines' west belts, a lane each; frames on both lanes of the x=9 belts.
+module YelChain box (0, 0) (23, 43) {
+  y1 = Stack<cell=Asm3Cell, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack, along=ab_out> @(0, 31)
+  y2 = Stack<cell=Asm3Cell, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack, along=ab_out> @(11, 31)
+  port lds_in: in low-density-structure @(3, 43, s)
+  port pu_in: in processing-unit @(5, 43, s)
+  port rf_in: in flying-robot-frame | flying-robot-frame @(9, 43, s)
+  port yel: out utility-science-pack @(22, 43, s)
+  net lds: lds_in -> y1[0].ab_in, y2[0].ab_in
+  net pu: pu_in -> y1[0].ab_in, y2[0].ab_in
+  net rf: rf_in -> y1[0].c_in, y2[0].c_in
+  net out: y1[0].o_out, y2[0].o_out -> yel
+}
+
+port lds_in: in low-density-structure @(3, 44, s) rate=5.1927/s
+port pu_in: in processing-unit @(5, 44, s) rate=3.4618/s
+port rf_in: in flying-robot-frame | flying-robot-frame @(9, 44, s) rate=1.7309/s
+port yel: out utility-science-pack @(22, 44, s) rate=6.439/s
+
+c = YelChain @(0, 0)
+
+net lds_: lds_in -> c.lds_in
+net pu_: pu_in -> c.pu_in
+net rf_: rf_in -> c.rf_in
+net out_: c.yel -> yel

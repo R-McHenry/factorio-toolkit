@@ -1,0 +1,18 @@
+# the carriers of one engine assembler, 11 wide and 4 tall: two items (a lane each) up the west
+# belt x=3, a third (both lanes) up the belt x=9, the product down the belt x=10 by a long-handed
+# inserter over the x=9 belt. An inserter faces the side it picks from.
+$belt 3,3 N
+$belt 3,2 N
+$belt 3,1 N
+$belt 3,0 N
+$belt 9,3 N
+$belt 9,2 N
+$belt 9,1 N
+$belt 9,0 N
+$belt 10,0 S
+$belt 10,1 S
+$belt 10,2 S
+$belt 10,3 S
+feed: inserter 4,2 W
+feed2: inserter 8,2 E
+out: long-handed-inserter 8,0 W

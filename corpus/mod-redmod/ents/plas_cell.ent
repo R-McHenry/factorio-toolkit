@@ -1,0 +1,34 @@
+# the carriers of one plastic cell, 11 wide and 8 tall: petroleum gas up the pipe x=3 and into the
+# two chemical plants (rows 0..2 and 4..6, turned: their north side faces west) by the pipes at
+# (4, 0) and (4, 4); coal up the belt x=9; the plastic down the belt x=10 by long-handed inserters
+# over the x=9 belt. An inserter faces the side it picks from.
+pipe 3,7
+pipe 3,6
+pipe 3,5
+pipe 3,4
+pipe 3,3
+pipe 3,2
+pipe 3,1
+pipe 3,0
+pipe 4,0
+pipe 4,4
+$belt 9,7 N
+$belt 9,6 N
+$belt 9,5 N
+$belt 9,4 N
+$belt 9,3 N
+$belt 9,2 N
+$belt 9,1 N
+$belt 9,0 N
+$belt 10,0 S
+$belt 10,1 S
+$belt 10,2 S
+$belt 10,3 S
+$belt 10,4 S
+$belt 10,5 S
+$belt 10,6 S
+$belt 10,7 S
+coal_n: inserter 8,1 E
+coal_s: inserter 8,5 E
+out_n: long-handed-inserter 8,0 W
+out_s: long-handed-inserter 8,4 W
