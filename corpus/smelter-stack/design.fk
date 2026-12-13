@@ -18,10 +18,10 @@ module Box<item> box (0, 0) (0, 0) {
   port fill: in $item @cells (0, 0)
 }
 
-# A stone furnace that burns coal. The library's Furnace takes only the recipe's ingredients at its
-# `feed`; the fuel is a second item of this port, so the coal on the feed belt has a consumer.
+# A stone furnace that burns coal: the entity carries its `fuel`, and the fuel is a second item
+# of the `feed` port, so the coal on the feed belt has a consumer.
 module StoneFurnace<recipe = iron-plate, ore = iron-ore, fuel = coal, plate = iron-plate> box (-1, -1) (0, 0) {
-  m = Literal<file="ents/furnace.ent", recipe=$recipe> @(0, 0)
+  m = Literal<file="ents/furnace.ent", recipe=$recipe, fuel=$fuel> @(0, 0)
   port feed: in $ore, $fuel @cells box (-1, -1) (0, 0)
   port take: out $plate @cells box (-1, -1) (0, 0)
 }

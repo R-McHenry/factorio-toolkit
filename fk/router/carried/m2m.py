@@ -117,7 +117,7 @@ class Net:
             if p.get(k):
                 attrs[k] = p[k]
         self.items[key] = fkpmod.Entity(key, p["name"], _clean(p["x"]), _clean(p["y"]),
-                                        int(p["direction"]), attrs)
+                                        int(p.get("direction") or 0), attrs)
         return key
 
     def lay(self, found):

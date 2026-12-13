@@ -446,3 +446,45 @@ duplicated boundary poles, the depot check, the chest caps.
 - `SmeltCell` defaults `fuel` to coal like `Furnace` and `BurnerDrill`. The prototype made the
   choice required when more than one fuel fits; the default is kept under proposal 12.
 - A paste does not load fuel (Rory: not needed). The library has no Boiler module yet.
+
+## X18, robots carrying items in or out (added at Rory's word)
+
+- X18 is in SPEC.md as a promise, not a proposal. Rory: "Having construction robots move items
+  in or out of slots in machines or chests is another toolkit action I think we want, and
+  loading fuel would be done with that." A slot index for inventories whose slots are each
+  packed; never built into anything else; not a general way to move items.
+- Loading fuel is a player's X18 call. This closes proposal 12's open item: a paste does not
+  load fuel and will not.
+- The prototype has the inward half (`lua_request` in `prototype\fkcore\link.py`); the outward
+  half (the proxy's removal plan) is new.
+
+## Router pass 3: hands to the ask, lane pairs grown, cells in texts (router5)
+
+- N2/M17: the carried router already counts a machine end's hands from the ask (`route._end_options`, `lanesearch.Tap.options`, `_fill`); a one-asm3 design asking 9/s gets 4 fast inserters and the oracle measures 9.000/s of 9.000. The story's i7m3 short (`fast.iron` 7.5 of 8) was a fill leg that tunnelled under the machine and surfaced on its own near ring, taking the 4th hand's tile. Carried edit: `lanesearch._fill` fills once more from the tree it started with, the near-ring tiles its own legs took kept off for belts (`sp.extra`, which the native kernel reads too); the fill that carries more is kept.
+- J3/N2: a short port whose cut is its own inserters says "limited by the hands that fit (kinds, carrying, at cells)" (`judge.shortfall._hands_cut`); with `Effort.inserters` naming only slower kinds it is limited by setting ("faster inserters are off (effort.inserters)").
+- F1/S2/N6: a lane pair sorted GROW goes to the carried router as a patch of its pair net `<g>:L|<g>:R`, pieces renamed to the carried lane nets (`crossing._pair_names`, `_pair_entity`, `_patched`); smelter-stack 12 -> 14 pairs: `fuel` grown (24 of 24 standing pieces kept), a third build keeps it.
+- F1/P2: `crossing.retier` takes a lane pair's fuller lane twice over (`_lane_need`); before, smelter-stack at 14 pairs kept a yellow belt with 8.75/s of ore on one lane (judge 5/s).
+- S2: carried `route.py`/`m2m.py` read a plan entity's missing `direction` as 0 (`int(None)` made every growth of a net with a north-facing inserter fail and lay it again).
+- G26: texts the router writes with cells are turned back to the layout's frame with its pieces (`crossing._unframed` on `RouteRec.reason` and the findings). The canonical-turn search stays (owner's call); the carried leg search breaks ties on the heap by state `(x, y, d, ...)` (`lanesearch._leg_py`, mirrored in the kernel), one of the turn-dependent choices.
+- N1/M17: nets that end at one cell port stay separate nets (ore by one belt, coal by another into one furnace): `elaborate.join` and `standing.groups` join only at edge ports.
+- S3/N1: where a machine is fed by several of the player's belts, a group's end is the head of the belt line that passes its own boundary ports, never another group's (`crossing._port_cells`, `_reduce`); fixes the second input belt of a cell routed onto the first.
+- M20/A2: a port listing one item on both lanes (`in X | X`) asks the item once (`elaborate.on_machines`, connection items deduplicated).
+- Burners and modules (fact check): in the measured facts `stone-furnace` and
+  `burner-mining-drill` have no `module_slots` and no `allowed_effects`, and nominal.py takes
+  effects only when the row has slots, so no base-game burner gets a module or beacon bonus.
+  The reason is the entity's slots, not that it burns fuel. The facts carry no
+  `effect_receiver` (`uses_module_effects`, `uses_beacon_effects`); whether any 2.1.27 entity
+  has slots but refuses beacons is not checked.
+
+## Fuel has no default (Rory's decision on proposal 12)
+
+- Rory: "coal silent default should instead be the standard form where we error and list the
+  options, the pattern is that it's an in-game decision to choose what fuel to use."
+- A burner entity with no `fuel` stops the asks with a message that lists the fuels it takes
+  (by its burner's fuel categories, from the facts). The library's `Furnace`, `BurnerDrill`
+  and `SmeltCell` have no coal default; an electric furnace needs none. The corpus
+  `smelter-stack` furnace now carries its `fuel` on the entity.
+- The pattern is general: where the game leaves a choice to the player, the toolkit does not
+  pick silently; it stops and lists the options.
+- Router pass 3 changed joining: nets meet at edge ports only, never at a machine's cell port
+  (two nets may end at one machine port, each with its own hands).

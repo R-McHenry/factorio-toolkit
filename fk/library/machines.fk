@@ -23,10 +23,10 @@ module Assembler<entity = assembling-machine-2, recipe> box (-1, -1) (1, 1) {
 # A 2x2 furnace: stone-furnace, steel-furnace, electric-furnace. recipe is the smelting recipe
 # (iron-plate, copper-plate, steel-plate, stone-brick). Its origin is its higher-x,
 # higher-y cell (G11), so the box reaches one cell up and left.
-# A burner furnace asks for its fuel as well: `fuel` (default coal) is the entity's `fuel`, so
+# A burner furnace asks for its fuel as well: `fuel` is the entity's `fuel` (it must be given: which fuel to burn is the player's choice), so
 # `feed` lists the recipe's ingredients and the fuel, and the fuel's rate is energy use over
 # fuel value. An electric furnace ignores it.
-module Furnace<entity = stone-furnace, recipe, fuel = coal> box (-1, -1) (0, 0) {
+module Furnace<entity = stone-furnace, recipe, fuel = []> box (-1, -1) (0, 0) {
   m = Literal<file="ents/burner_crafter.ent", entity=$entity, recipe=$recipe, fuel=$fuel> @(0, 0)
   port feed: in @cells box (-1, -1) (0, 0)
   port take: out @cells box (-1, -1) (0, 0)
@@ -82,9 +82,9 @@ module Drill<entity = electric-mining-drill, item> box (-1, -1) (1, 1) {
 }
 
 # A 2x2 burner drill. Facing north its drop is above the west column (G11: origin the
-# higher-x, higher-y cell); `out` is a port on its cells, as the Drill's. `feed` takes its fuel (`fuel`, default coal) at
+# higher-x, higher-y cell); `out` is a port on its cells, as the Drill's. `feed` takes its fuel (`fuel`, which must be given) at
 # the drill's energy use over the fuel's value.
-module BurnerDrill<entity = burner-mining-drill, item, fuel = coal> box (-1, -1) (0, 0) {
+module BurnerDrill<entity = burner-mining-drill, item, fuel = []> box (-1, -1) (0, 0) {
   m = Literal<file="ents/burner.ent", entity=$entity, item=$item, fuel=$fuel> @(0, 0)
   port feed: in @cells box (-1, -1) (0, 0)
   port out: out $item @cells box (-1, -1) (0, 0)

@@ -446,7 +446,7 @@ class _Elab:
                 if not items:
                     items = (tuple(sorted(i for i, r in rates.items() if r * sign > 0)),)
                 if rate is None:
-                    flat = [i for lane in items for i in lane]
+                    flat = list(dict.fromkeys(i for lane in items for i in lane))
                     rate = sum(abs(rates.get(i, 0.0)) for i in flat) if flat else None
             flat = [i.split("@")[0] for lane in items for i in lane]
             fluid = bool(flat) and all(self.cat.is_fluid(i) for i in flat)
@@ -454,7 +454,7 @@ class _Elab:
                                                  fluid=fluid)
         for np, net in list(self.nets.items()):
             conns = tuple(dataclasses.replace(
-                c, items=tuple(i for lane in self.ports[c.port].items for i in lane))
+                c, items=tuple(dict.fromkeys(i for lane in self.ports[c.port].items for i in lane)))
                 for c in net.connections)
             fluid = bool(conns) and all(self.ports[c.port].fluid for c in conns)
             mixed = {self.ports[c.port].fluid for c in conns}
@@ -551,7 +551,13 @@ class _Elab:
         for n, net in self.nets.items():
             for c in net.connections:
                 by_port.setdefault(c.port, []).append(n)
-        for nets in by_port.values():
+        for pp, nets in by_port.items():
+            # a cell port is an end where a hand meets the thing on the cells: two nets that end
+            # there (ore by one belt, coal by another, into one furnace) stay two nets, each with
+            # its own hands (N1, M17); only an edge port passes a net through
+            port = self.ports.get(pp)
+            if port is not None and port.kind == M.CELL:
+                continue
             for other in nets[1:]:
                 a, b = top(nets[0]), top(other)
                 if a != b:                                      # the outermost net names the whole

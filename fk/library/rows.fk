@@ -61,7 +61,7 @@ module AsmCell2<entity = assembling-machine-2, recipe, l1, r1, in2, out> box (-1
 
 # A furnace row cell, 2 wide: the ore belt carries ore on one lane and fuel on the other
 # (`ore | fuel`; for an electric furnace use AsmCell). Box rows -3..2, columns -1..0.
-module SmeltCell<entity = stone-furnace, recipe, ore, fuel = coal, out> box (-1, -3) (0, 2) {
+module SmeltCell<entity = stone-furnace, recipe, ore, fuel = [], out> box (-1, -3) (0, 2) {
   c = Literal<file="ents/smelt_cell.ent"> @(0, 0)
   m = Furnace<entity=$entity, recipe=$recipe, fuel=$fuel> @(0, 0)
   port s_in: in $ore | $fuel @(-1, -3, w)

@@ -291,9 +291,17 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
         route = layout.route_of(g.name)
         mine = [e for e in route if e.owned_by != "player"]
         player = [e for e in route if e.owned_by == "player"]
-        if _lane_group(design, g)[0] is not None:
-            # a lane pair is laid whole each time: what stands of it is laid again, and a piece
-            # of the player's stays where it is, as ground
+        lanes0 = _lane_group(design, g)[0]
+        if lanes0 is not None:
+            # a lane pair (F1) under the standing rules (S2, N6): one sorted GROW goes to the
+            # carried router as a patch of its pair net ``<g>:L|<g>:R``, the pieces called by the
+            # carried names; a fresh one is laid whole. A piece of the player's stays as ground
+            if word == st.GROW and mine:
+                pair, back = _pair_names(design, g, lanes0)
+                patch[pair] = [_pair_entity(fkp, ents[e.key], back) for e in mine
+                               if e.key in ents]
+                out_stale[pair] = ("the judge says the standing route falls short of what the "
+                                   "net asks now (S2)")
             for e in mine:
                 ents.pop(e.key, None)
             continue
@@ -355,7 +363,8 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
     taken_by_edges = set()
     for g in sorted(gs, key=lambda g: g.name):
         problems, chosen = [], []
-        reduced, is_joined = _reduce(g, base_graph, layout, cat, cellsets)
+        reduced, is_joined = _reduce(g, base_graph, layout, cat, cellsets,
+                                     _port_cells(design, gs, layout.node))
         ends = []                   # (conn, machine key, items)
         for c in reduced:
             if isinstance(c, _Carrier):
@@ -458,6 +467,10 @@ def to_carried(design, layout, table, options, catalog, gs, plan, units=(), seed
         elif takes and not drives:
             m.sink, m.needs = True, {}
     out.stand_ins = frozenset(stand)
+    # a lane group's patch that the ends did not make a pair is laid whole (F1, S2)
+    for k in [k for k in patch if "|" in k and k not in flat.pairs]:
+        patch.pop(k)
+        out_stale.pop(k, None)
     out.asks = _ask_table(flat, rows, out.groups)
 
     # the ground ---------------------------------------------------------------------------------
@@ -518,10 +531,32 @@ def _top_rate(cat, eff):
     return max(cat.belt_throughput(n) for n in _tiers(cat, eff))
 
 
-def retier(layout, groups, options, cat, nets):
+def _lane_need(design, g):
+    """What the fuller lane of a lane pair carries (F1), or None for a group that is no pair:
+    each driver's figure shared among its items, summed per lane of ``flat.lane_plan``."""
+    if design is None:
+        return None
+    lanes = _lane_group(design, g)[0]
+    if lanes is None:
+        return None
+    load = {"L": 0.0, "R": 0.0}
+    for c in g.conns:
+        its = _flat(c.items)
+        if c.role != DRIVER or not its or not c.figure or math.isnan(c.figure):
+            continue
+        for i in its:
+            for ln in ("L", "R"):
+                if i in lanes[ln]:
+                    load[ln] += c.figure / len(its)
+    return max(load.values())
+
+
+def retier(layout, groups, options, cat, nets, design=None):
     """The layout with the belts, undergrounds and splitters the toolkit laid for ``nets`` made
     the slowest allowed tier that carries what the net asks of one belt (P2: tiers beyond the
-    lowest only when the effort names them; S3: the player's pieces are never changed)."""
+    lowest only when the effort names them; S3: the player's pieces are never changed). A lane
+    pair's belt must carry its fuller lane twice over (F1: each item keeps its lane)."""
+    # TEST: F1 P2 a lane pair whose one lane asks more than a yellow lane gets the next tier
     swaps = []
     for g in groups:
         if g.name not in nets:
@@ -532,6 +567,9 @@ def retier(layout, groups, options, cat, nets):
         top = _top_rate(cat, eff)
         belts = max(1, int(math.ceil(g.total / top - 1e-9))) if eff.width else 1
         need = g.total / belts
+        lane = _lane_need(design, g)
+        if lane is not None:
+            need = max(need, 2 * lane)
         tiers = _tiers(cat, eff)
         pick = next((n for n in tiers if cat.belt_throughput(n) >= need - 1e-9), tiers[-1])
         pre = pick[:-len("transport-belt")]
@@ -597,7 +635,29 @@ def _closure(g, start, forward):
     return seen
 
 
-def _reduce(g, graph, layout, cat, cellsets):
+def _port_cells(design, gs, node):
+    """{group name: the inside cells of the edge ports its nets name} in ``node``: where a
+    group's belts pass through a module's boundary (used to tell which of a machine's player
+    belts is whose, ``_reduce``)."""
+    out = {}
+    for g in gs:
+        cells = set()
+        for p in g.parts:
+            n = design.nets.get(p)
+            for c in (n.connections if n is not None else ()):
+                port = design.ports.get(c.port)
+                if port is None or port.kind != EDGE or port.edge is None:
+                    continue
+                try:
+                    (x, y), _side = port.edge.in_(node).at(node)
+                except Exception:               # noqa: BLE001 - an edge in no node of the tree
+                    continue
+                cells.add((x, y))
+        out[g.name] = cells
+    return out
+
+
+def _reduce(g, graph, layout, cat, cellsets, port_cells=None):
     """The ends of a group the router has to serve (A3, S3). A cell-port end whose machine the
     player's own inserters already feed (or empty) is replaced by the head of the belts that
     feed it (or the tail of the belts it drops on): the router joins that carrier. A consumer
@@ -640,6 +700,18 @@ def _reduce(g, graph, layout, cat, cellsets):
         if not ends:
             out.append(c)
             continue
+        if port_cells and len(ends) > 1:
+            # a machine fed by several of the player's belts (two input belts of a cell): the
+            # head of the belt line that passes this group's own boundary ports, never one that
+            # passes another group's (N1, S3: each belt keeps the net written for it)
+            mine = port_cells.get(g.name, set())
+            theirs = set().union(*(v for k, v in port_cells.items() if k != g.name))
+
+            def line(k):
+                return {layout.xy(layout.entities[b]) for b in _closure(graph, {k}, not forward)
+                        if b in layout.entities}
+            own = [k for k in ends if line(k) & mine]
+            ends = own or [k for k in ends if not line(k) & theirs] or ends
         key = ends[0]
         if key in seen_end:
             continue
@@ -773,6 +845,10 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
 def _lane_group(design, g):
     """(plan, clash) for a group laid as a lane pair: the plan of ``flat.lane_plan`` when the
     drivers put items on both of its lanes and no item of the net is outside it; else None."""
+    # TEST: F1 M20 a net whose ports state `in a | b` is laid as a lane pair: every belt of it
+    #       holds a on the left lane and b on the right, and the judge finds no lane fault
+    # TEST: S2 N6 a lane pair whose asks grow is grown over what stands (GROWN), kept when it
+    #       still serves (KEPT), laid again only when growth fails
     lanes, clash = flatmod.lane_plan(design, g.parts)
     if not lanes:
         return None, clash
@@ -807,6 +883,35 @@ def _lane_names(design, g, names, lanes):
     if g.name not in out.values():
         out["R"] = g.name
     return out
+
+
+def _pair_names(design, g, lanes):
+    """(the carried pair net of lane group ``g``, {the layout's lane name: the carried lane
+    net}) (F1, S2): the inverse of ``_lane_names``."""
+    names = {"L": f"{g.name}:L", "R": f"{g.name}:R"}
+    ln = _lane_names(design, g, names, lanes)
+    return f"{names['L']}|{names['R']}", {ln["L"]: names["L"], ln["R"]: names["R"]}
+
+
+def _pair_entity(fkp, e, back):
+    """A standing piece of a lane pair with its owner and ``net`` called by the carried lane
+    nets (``back``), so the carried router reads it as the pair's own."""
+    def fix(v):
+        return "|".join(back.get(n, n) for n in v.split("|"))
+    key = e.key
+    if key.startswith("~") and "/" in key:
+        owner, rest = key.split("/", 1)
+        key = "~" + fix(owner[1:]) + "/" + rest
+    attrs = dict(e.attrs)
+    if isinstance(attrs.get("net"), str):
+        attrs["net"] = fix(attrs["net"])
+    return fkp.Entity(key, e.name, e.piece, attrs)
+
+
+def _patched(car, net):
+    """Was group ``net`` handed to the carried router as a patch (its own or its lane pair's)?"""
+    return net in car.patch or any(c in car.patch for c in car.lane_names.get(net, {})
+                                   if "|" in c)
 
 
 def _machine_end(flat, lay, layout, ent):
@@ -1194,9 +1299,43 @@ def route_unit(design, layout, table, unit: str, nets, records, options, stop=No
     ents = {k: Entity(k, e.name, e.piece._apply(t, node), e.attrs)
             for k, e in new.entities.items()}
     new = new._replace(node=node, entities=ents, insts=layout.insts)
-    recs = tuple(dataclasses.replace(r, edges=tuple((p, e.in_(node)) for p, e in r.edges))
+    recs = tuple(dataclasses.replace(r, edges=tuple((p, e.in_(node)) for p, e in r.edges),
+                                     reason=_unframed(r.reason, t))
                  for r in recs)
+    found = tuple(_finding_unframed(f, t) for f in found)
     return new, recs, rec, found, finished
+
+
+#: a cell the router names in a text ("at 3,-4", "share 3,-4"): two integers joined by a comma
+_CELL_TEXT = None
+
+
+def _unframed(text, t):
+    """``text`` with every cell it names turned from the searched frame to the layout's (G26):
+    the router writes "at x,y" in the frame it searched in."""
+    # TEST: G26 a router text naming a cell names the same cell for a design at turns 0-3
+    global _CELL_TEXT
+    if not text or t is None:
+        return text
+    if _CELL_TEXT is None:
+        import re
+        _CELL_TEXT = re.compile(r"(?<![\w.,-])(-?\d+),(-?\d+)(?![\w.,])")
+
+    def fix(m):
+        x, y = t.cell(int(m.group(1)), int(m.group(2)))
+        return f"{x},{y}"
+    return _CELL_TEXT.sub(fix, text)
+
+
+def _finding_unframed(f, t):
+    out = f
+    for name in ("msg", "advice", "where"):
+        v = getattr(f, name, None)
+        if isinstance(v, str):
+            w = _unframed(v, t)
+            if w != v:
+                out = dataclasses.replace(out, **{name: w})
+    return out
 
 
 def _search(design, layout, table, unit, nets, options, stop, progress, catalog, plan, units,
@@ -1228,10 +1367,10 @@ def _search(design, layout, table, unit, nets, options, stop, progress, catalog,
     # unmet and that laying the net again meets.
     if plan is not None and not stopped:
         failed_grow = [r.net for r in recs if plan.word(r.net) == st.GROW
-                       and r.state == FAILED and r.net in car.patch]
+                       and r.state == FAILED and _patched(car, r.net)]
         if failed_grow:
             new, recs, found, stopped = lay_again(new, failed_grow, recs, found, stopped)
-        grown = [r.net for r in recs if plan.word(r.net) == st.GROW and r.net in car.patch
+        grown = [r.net for r in recs if plan.word(r.net) == st.GROW and _patched(car, r.net)
                  and r.state in (GROWN, KEPT) and not stopped]
         for n in grown:
             if _met(design, new, table, n, catalog, gs, options) is not False:
@@ -1250,7 +1389,7 @@ def _met(design, layout, table, net, catalog, groups, options):
     net's asks, once its pieces are the tier it needs (P2)? None when the judge has nothing on
     it."""
     from ..judge import calls as judgecalls
-    layout = retier(layout, groups, options, catalog, {net})
+    layout = retier(layout, groups, options, catalog, {net}, design)
     try:
         return st._satisfied(judgecalls.judge_net(design, layout, table, net, catalog=catalog), net)
     except NotImplementedError:

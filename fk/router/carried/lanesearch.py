@@ -4507,7 +4507,7 @@ def _starves(before, after, job):
     return sorted(n for n, v in was[0].items() if now[0].get(n, 0.0) < v - 1e-6)
 
 
-def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
+def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub, avoid=frozenset()):
     """More hands for machine ``i`` until one of its options is whole (5.0 step 2.3): legs
     from the tree's leaves (the belt runs on along the machine and round it, past the hand
     it has: a ring of hands, a 1x1 chest wrapped, by a tunnel under it where the way round is
@@ -4524,12 +4524,19 @@ def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
 
     Where no leg finds a hand the set stays as it is, and ``tree.short`` says what it carries
     and what stood on the machine's rings, or that the branches were too thin (lay what fits,
-    D2). -> the tree."""
+    D2). -> the tree.
+
+    fk (N2, M17): a set left short where the legs of this fill laid a belt piece of the net on
+    the machine's own near ring (a tunnel's exit, a belt passing: a tile a hand would stand on)
+    is filled once more from the tree it started from, those tiles kept off for belts
+    (``avoid``); the fill that carries more is kept."""
+    # TEST: N2 a machine whose fill laid a tunnel exit on its own near ring gets the hand there
     goals = job.goals
     goal = goals[i]
     name = job.nets[me - 1]
     if goal.options is None:
         return tree
+    start = tree
     while True:
         have = goal.have(tree)
         ends = [s for s, j in tree.sink_at.items() if j == i]
@@ -4543,6 +4550,8 @@ def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
         for splits in ((False,) if job.rates or job.straight else (False, True)):
             for _try in range(SPLIT_TRIES if splits else 1):
                 sp = _spec(tree, hosts, goals, table, False, met, tapped)
+                if avoid:
+                    sp.extra = set(sp.extra) | set(avoid)
                 sp.no_stub = no_stub or bool(job.rates) or job.no_stub or job.straight
                 sp.ug_side = bool(getattr(job, "ug_side", False))
                 sp.straight = job.straight
@@ -4578,6 +4587,20 @@ def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
                 banned.add(how)
             if new is not None:
                 break
+        if new is None and not avoid and tree is not start:
+            # (fk) this fill's own belt pieces on the machine's near ring, not its hands
+            hands = {q for q, *_r in tree.taps}
+            held = {q for q in goal.rings()[1]
+                    if q in tree.tiles() and q not in start.tiles() and q not in hands}
+            if held:
+                log2 = []
+                again = _fill(start, i, job, me, hosts, met, tapped, table, limit, log2,
+                              no_stub, frozenset(held))
+                if goal.carried(goal.have(again)) > goal.carried(have) + 1e-9:
+                    log.extend(log2)
+                    log.append(f"{name}: {goal.name} filled again with its ring kept off for "
+                               f"belts ({len(held)} tile{'s' if len(held) > 1 else ''})")
+                    return again
         if new is None:
             tree.short[i] = {"have": have, "carried": goal.carried(have),
                              "rings": _ring_state(tree, goal)}

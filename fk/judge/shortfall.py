@@ -110,6 +110,9 @@ def _conn_of(flat_net, row):
 
 
 def _where(flat_net, row, cut, lg):
+    hands = _hands_cut(row, cut, lg)
+    if hands:
+        return hands
     if cut:
         el = cut[0]
         return f"{el.key} at {el.cell[0]},{el.cell[1]}"
@@ -122,6 +125,25 @@ def _where(flat_net, row, cut, lg):
             return f"{conn.port} ({conn.cells[0][0]},{conn.cells[0][1]})"
         return conn.port
     return f"net {flat_net.net}"
+
+
+def _hands_cut(row, cut, lg):
+    """Where the cut is the inserters at one connection alone (N2, M17): the port is limited by
+    the hands that fit, said with their kinds and what they carry; else ""."""
+    # TEST: N2 a consumer port held back by its own hands is reported as limited by the hands
+    if row is None or not cut:
+        return ""
+    layout, cat = lg.flat.layout, lg.catalog
+    kinds = {}
+    for el in cut:
+        e = layout.entities.get(el.key)
+        if e is None or cat.kind(e.name) != "inserter":
+            return ""
+        kinds[e.name] = kinds.get(e.name, 0) + 1
+    names = ", ".join(f"{n} {k}" for k, n in sorted(kinds.items()))
+    return (f"{row.port}: limited by the hands that fit ({names}"
+            f"{', carrying ' + format(row.got, '.3g') + '/s' if getattr(row, 'got', None) is not None else ''}"
+            f" of {row.asked:.3g}/s asked; at {', '.join(f'{el.cell[0]},{el.cell[1]}' for el in cut)})")
 
 
 def _occupied(lg, cell):
@@ -228,6 +250,10 @@ def _limited(flat_net, row, lg, options, route_rec, cut):
         return "more than one belt is off (effort.width)"
     if not effort.tier and asked > belt:
         return "no belt tier above the lowest is allowed (effort.tier)"
+    if effort.inserters and _hands_cut(row, cut, lg):
+        top = max((rates.inserter_rate(n, cat=cat) or 0.0) for n in effort.inserters)
+        if (rates.inserter_rate(_BEST_HAND, cat=cat) or 0.0) > top + 1e-9:
+            return "faster inserters are off (effort.inserters)"
     lane_bound = any(el.kind == "lane" for el in cut)
     if not effort.lanes and (lane_bound or failed):
         return "choosing a lane is off (effort.lanes)"

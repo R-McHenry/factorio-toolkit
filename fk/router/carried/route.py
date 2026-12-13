@@ -1095,7 +1095,7 @@ def _carriers(job, tree_ents, net):
             if p.get(k):
                 attrs[k] = p[k]
         x, y = p["x"], p["y"]
-        out.append(fkpmod.Entity(key, p["name"], _clean(x), _clean(y), int(p["direction"]), attrs))
+        out.append(fkpmod.Entity(key, p["name"], _clean(x), _clean(y), int(p.get("direction") or 0), attrs))
     return out
 
 
@@ -1603,7 +1603,7 @@ def _no_tails(tree, net, used=()):
     used = set(used)
     for e in tree.entities(net):
         if "inserter" in e["name"]:
-            pd = armsmod.tiles(e["name"], int(e["direction"]), e,
+            pd = armsmod.tiles(e["name"], int(e.get("direction") or 0), e,
                                (math.floor(e["x"]), math.floor(e["y"])))
             if pd is not None:
                 used |= {tuple(pd[0]), tuple(pd[1])}
@@ -3598,7 +3598,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         for p in plan:
             ent = not isinstance(p, dict)
             name, x, y = (p.name, p.x, p.y) if ent else (p["name"], p["x"], p["y"])
-            d = p.dir if ent else int(p["direction"])
+            d = p.dir if ent else int(p.get("direction") or 0)
             e = stood.pop((cat.kind(name), float(x), float(y)), None)
             if e is None:
                 fresh.append(p)

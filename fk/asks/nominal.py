@@ -151,10 +151,15 @@ def _fuel_use(name, row, fuel, factor) -> float:
     or a fuel of a category the burner does not take, is an error and never a silent zero."""
     # TEST: A2 a stone furnace on coal burns 0.0225/s; a fuel of the wrong category raises
     fuels = _facts.load()["fuels"]
+    takes = tuple(row.get("fuel_categories") or ())
+    if not fuel:
+        # which fuel a burner burns is the player's choice in the game: never picked silently
+        fits = sorted(n for n, r in fuels.items() if not takes or r.get("category") in takes)
+        raise ValueError(f"{name} burns fuel and none is given: write fuel= one of "
+                         + ", ".join(fits))
     f = fuels.get(fuel)
     if f is None:
         raise ValueError(f"{name} fuel={fuel}: {fuel} is not a fuel")
-    takes = tuple(row.get("fuel_categories") or ())
     if takes and f.get("category") not in takes:
         raise ValueError(f"{name} fuel={fuel}: {name} burns {', '.join(takes)} fuel, "
                          f"{fuel} is {f.get('category')}")
@@ -189,6 +194,8 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
     key = _quality.key(name, entity.attr("quality"))
     recipe = entity.attr("recipe")
     fuel = entity.attr("fuel")
+    if fuel in ("", "[]"):                          # a parameter left empty: not given
+        fuel = None
     out: dict = {}
 
     # what is made and taken at full speed, before modules
@@ -300,7 +307,7 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
     for k, v in makes.items():
         _add(out, k, v)
     # what a burner burns
-    if row.get("burner") and fuel and kind != "reactor":
+    if row.get("burner") and kind != "reactor":
         _add(out, fuel, -_fuel_use(name, row, fuel, cons))
 
     if duty is not None:

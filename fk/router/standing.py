@@ -120,6 +120,9 @@ def groups(design, layout, table, units=()) -> tuple:
     seen: dict = {}
     for n in nets:
         for c in n.connections:
+            port = design.ports.get(c.port)
+            if port is not None and port.kind == CELL:
+                continue                    # nets meet at a cell port as two ends (N1, M17)
             for o in seen.setdefault(c.port, []):
                 if unit[o] == unit[n.path]:
                     parent[find(o)] = find(n.path)

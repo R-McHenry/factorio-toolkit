@@ -1,2 +1,2 @@
-# one stone furnace at the origin: $recipe comes from the Literal
-m: stone-furnace 0,0 recipe=$recipe
+# one stone furnace at the origin: $recipe and $fuel come from the Literal
+m: stone-furnace 0,0 recipe=$recipe fuel=$fuel
