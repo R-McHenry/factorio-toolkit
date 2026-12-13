@@ -169,6 +169,43 @@ def save(entry: Entry, folder: str):
                          "reason; add (date, what, why) to the entry's reasons (C4)")
     os.makedirs(folder, exist_ok=True)
     out = replace(entry, digest=here)
-    with open(os.path.join(folder, ENTRY_FILE), "w", encoding="utf-8", newline="\n") as f:
-        f.write(text_of(out, folder))
+    path = os.path.join(folder, ENTRY_FILE)
+    text = text_of(out, folder)
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            text = _with_comments(text, f.read())
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
     return out
+
+
+def _with_comments(new: str, old: str) -> str:
+    """``new`` with the ``#`` lines of ``old`` kept: each comment block stays before the line it
+    stood before (the same line, else the first line of the same word), and a block that had
+    nothing after it stays at the end."""
+    blocks, pending = {}, []
+    for raw in old.splitlines():
+        line = raw.strip()
+        if line.startswith("#"):
+            pending.append(raw.rstrip())
+        elif line:
+            if pending:
+                blocks.setdefault(line, []).extend(pending)
+                pending = []
+    tail = pending
+    lines = [ln for ln in new.splitlines()]
+    first_of = {}
+    for ln in lines:
+        first_of.setdefault(ln.partition(" ")[0], ln)
+    placed, out = {}, []
+    for anchor, block in blocks.items():
+        key = anchor if anchor in lines else first_of.get(anchor.partition(" ")[0])
+        if key is None:
+            tail = block + tail
+        else:
+            placed.setdefault(key, []).extend(block)
+    for ln in lines:
+        out += placed.pop(ln, [])
+        out.append(ln)
+    out += tail
+    return "\n".join(out) + "\n"

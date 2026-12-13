@@ -102,6 +102,15 @@ def admit(entry, design, layout, table, *, own=None, measurement=None, judged=No
             findings.append(Finding("outside-oracle-tolerance", r.port,
                                     f"measures {got:g}/s against its own figure {ref:g}/s "
                                     f"(tolerance {config.ORACLE:.0%})", step="corpus"))
+    seen = {r.port for r in measurement.rows}
+    for row in table.rows:          # a consumer the oracle gave no row for is not met (C2)
+        ref = fig.get(row.port)
+        if row.role != "consumer" or ref is None or row.port not in top or row.port in seen:
+            continue
+        rows.append((row.port, ref, None, False))
+        findings.append(Finding("outside-oracle-tolerance", row.port,
+                                f"the oracle measured no row for it; its own figure is "
+                                f"{ref:g}/s", step="corpus"))
     for n in judged.nets:           # the reach modes: the judge's connection test (C2)
         if not n.connected:
             findings.append(Finding("not-connected", n.net, n.reason or "a driver does not "

@@ -439,8 +439,6 @@ class SimCliTest(unittest.TestCase):
         for w in ACTIONS:
             self.assertIn(w, cli.COMMANDS, w)
 
-    @xfail("K17: the plan actions `speed` and `warn` are no command (neither `fk WORD` nor "
-           "`fk sim WORD`)")
     def test_K17_every_plan_action_is_also_a_command(self):
         from fk.planner.plan import ACTION_WORDS
         sim = ("start", "stop", "play", "save", "load", "saves", "compare")

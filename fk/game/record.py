@@ -93,15 +93,23 @@ def update(record: Record, changed) -> Record:
 
 def dropped(record: Record, layout, at=(0, 0, 0), of: str | None = None) -> tuple:
     """The rows the record has that the layout no longer holds (X11): rows laid by a paste of
-    this layout's name (every row when the layout has none; with ``of``, the rows of pastes
+    this layout's name or by a paste standing where the layout stands (a paste with a row on a
+    cell the layout holds), never what a paste elsewhere laid (every row when the layout has no
+    name; with ``of``, the rows of pastes
     whose name starts with it) whose cell and name the layout, pasted at ``at``, no longer
     has."""
     lay = placed(layout, at)
     have = {(tuple(lay.xy(e)), e.name) for e in lay.entities.values()}
     if of is not None:
         scope = lambda r: str(r.by or "").startswith(of)        # noqa: E731
+    elif layout.name:
+        # pastes of this layout's name, and pastes at the same place: a paste is one `by`, and
+        # it stood where this layout stands when any of its rows is on a cell the layout holds
+        cells = {c for c, _n in have}
+        here = {r.by for r in record.rows if r.cell in cells}
+        scope = lambda r: r.by == layout.name or r.by in here        # noqa: E731
     else:
-        scope = (lambda r: r.by == layout.name) if layout.name else (lambda r: True)
+        scope = lambda r: True                                       # noqa: E731
     return tuple(r for r in record.rows if scope(r) and (r.cell, r.name) not in have)
 
 # TEST: X17 there is one record; an entity is the toolkit's exactly when the record has it

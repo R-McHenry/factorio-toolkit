@@ -202,8 +202,6 @@ class CompareCallTest(unittest.TestCase):
     """The comparison a plan's ``compare`` action makes (K21, K17) is X7's: its game-only rows
     say whether the record of the game folder has them."""
 
-    @xfail("X7: the compare action never passes the game folder's record, so a game-only row "
-           "cannot say whether the toolkit laid it (recorded is None)")
     def test_X7_K21_the_compare_action_says_whether_the_record_has_a_game_only_entity(self):
         from fk.layout import save
         from fk.planner.plan import Action

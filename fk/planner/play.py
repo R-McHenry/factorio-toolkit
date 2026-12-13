@@ -465,25 +465,23 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
         if args[0] == "--dropped":
             # what the record has laid that this layout (pasted at @X,Y) no longer holds (X11):
             # the pieces of an earlier stage the new one leaves out
-            import dataclasses
             from ..layout import load
             x, y = at(2)
             lay = load(path(args[1]))
             # `--of PREFIX`: only what pastes named PREFIX... laid (one track of a plan)
             of = args[args.index("--of") + 1] if "--of" in args else None
-            return gwrite.remove(game, dropped_from=dataclasses.replace(lay, name=""),
+            return gwrite.remove(game, dropped_from=lay,
                                  at=(x, y, 0), of=of)
         return gwrite.remove(game, area=_area(args[0]))
     if w == "decon":
         if args[0] == "--dropped":
             # the robot way of `remove --dropped`: what the record has laid that this layout no
             # longer holds is ordered out, and robots take it to storage (X11)
-            import dataclasses
             from ..layout import load
             x, y = at(2)
             lay = load(path(args[1]))
             of = args[args.index("--of") + 1] if "--of" in args else None
-            return gwrite.decon(game, dropped_from=dataclasses.replace(lay, name=""),
+            return gwrite.decon(game, dropped_from=lay,
                                 at=(x, y, 0), of=of)
         return gwrite.decon(game, area=_area(args[0]))
     if w == "game":
@@ -534,10 +532,11 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
         return views.walk(gread.read(game, _area(args[1])), args[0])
     if w == "compare":
         from ..game import compare as gcompare
+        from ..game import record as grecord
         from ..layout import load
         x, y = at(1)
         return gcompare.compare(gread.read(game, _area(args[2])), load(path(args[0])),
-                                at=(x, y, 0))
+                                at=(x, y, 0), record=grecord.load(game.folder))
     raise ValueError(f"{w}: not an action word")
 
 

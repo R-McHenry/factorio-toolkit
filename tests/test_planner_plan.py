@@ -243,10 +243,12 @@ class LayoutAndNamesTest(unittest.TestCase):
         (a, b) = parse("paste out/m3.fkp @10,-4\nplace out/i7m3.fkp @0,0").body.items
         self.assertEqual((a.word, a.args), ("paste", ("out/m3.fkp", "@10,-4")))
         self.assertEqual((b.word, b.args[0]), ("place", "out/i7m3.fkp"))
-        for word in ("paste", "place"):
-            e = refused(self, word)
-            self.assertIn("takes a layout file", str(e))
-            self.assertIn(f"{word} FILE @X,Y", e.advice)
+        e = refused(self, "paste")
+        self.assertIn("takes a layout file", str(e))
+        self.assertIn("paste FILE @X,Y", e.advice)
+        e = refused(self, "place")                  # K15, X12: a place is one entity at a cell
+        self.assertIn("takes an entity name", str(e))
+        self.assertIn("place NAME @X,Y", e.advice)
 
     def test_K16_an_action_may_be_given_a_name(self):
         """`NAME: ACTION` names the action; a name is used once, triggers included."""

@@ -4,6 +4,7 @@ import os
 import shutil
 import tempfile
 import unittest
+from dataclasses import replace
 
 from fk.corpus import entry as E
 from fk.report import Misuse
@@ -63,6 +64,20 @@ class ReadWriteTest(_Folder):
         self.assertEqual(saved.digest, E.digest_of(self.src))
         back = E.load(self.folder)
         self.assertEqual(back, saved)
+
+    def test_C4_save_keeps_the_comment_lines_in_place(self):
+        first = E.save(self.entry(own=(("c0.fill", 0.8),)), self.folder)
+        with open(os.path.join(self.folder, E.ENTRY_FILE), encoding="utf-8") as f:
+            lines = f.read().splitlines()
+        i = lines.index("own c0.fill 0.8")
+        lines = ["# status: waiting on a round", *lines[:i], "# the figure, by hand", *lines[i:],
+                 "# end note"]
+        self.write("\n".join(lines) + "\n")
+        E.save(replace(first, own=(("c0.fill", 0.8),)), self.folder)
+        with open(os.path.join(self.folder, E.ENTRY_FILE), encoding="utf-8") as f:
+            back = f.read().splitlines()
+        self.assertEqual(back, lines)
+        self.assertEqual(E.load(self.folder), first)
 
     def test_C4_the_digest_is_of_the_source_text_line_ends_aside(self):
         other = os.path.join(self.dir, "crlf.fk")

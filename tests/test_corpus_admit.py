@@ -63,8 +63,6 @@ class AdmitTest(unittest.TestCase):
         a = admit({"c0": 1.0}, [F.row("c0", None)])
         self.assertFalse(a.admitted)
 
-    @xfail("C2: a consumer with a Lua-mode figure that the oracle gave no row for is not "
-           "checked, and the design is admitted")
     def test_C2_a_consumer_the_oracle_did_not_measure_refuses(self):
         asks = [F.ask("c0"), F.ask("c1")]
         a = admit({"c0": 1.0, "c1": 1.0}, [F.row("c0", 1.0)], asks=asks)

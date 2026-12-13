@@ -871,3 +871,13 @@ call made for him, good to build on and easy to take back out.
   a cell; K15's sentence covers `paste` only. The code already did this; SPEC text changed.
 - X11 (overseer, provisional): `--dropped LAYOUT` takes what earlier pastes of that layout (by
   its name, at that position) laid and the layout no longer holds; other layouts' pieces stay.
+
+- X11: `record.dropped` with a named layout takes the rows of pastes of that name and of pastes
+  standing where the layout stands (a paste with a row on a cell the layout holds); rows of pastes
+  elsewhere stay. A record row's `by` is the plan's paste name, not the layout file's, so "same
+  place" is the only link the record holds. `--of PREFIX` is unchanged and takes precedence.
+- K17: `fk speed SECONDS-RATE` and `fk warn TEXT` are commands (`cmd_write`); `warn` needs no game.
+- X7/K21: `compare` (action and `fk compare`) passes the game folder's record.
+- C2: a consumer end with a Lua-mode figure and no oracle row is not met (`outside-oracle-tolerance`).
+- C4: `corpus.entry.save` keeps `#` lines, each before the line it stood before.
+- K15: parser says `place takes an entity name and a cell` (X12); `paste` takes the layout file.

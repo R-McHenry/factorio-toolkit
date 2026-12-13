@@ -783,9 +783,6 @@ class PerformTest(PerformCase):
         names = sorted(e["name"] for e in F.ops_in(self.lua_of(g, "remove"))["entities"])
         self.assertEqual(names, ["transport-belt", "wooden-chest"])
 
-    @xfail("X11: `remove --dropped LAYOUT` with no --of takes every record row the layout does "
-           "not hold, also what pastes of other layouts laid (perform clears the layout's name, "
-           "so record.dropped scopes to every row)")
     def test_X11_remove_dropped_leaves_what_another_layout_laid(self):
         g = self.game()
         self.layout(g, "base.fkp", BASE)

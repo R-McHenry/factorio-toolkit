@@ -383,7 +383,10 @@ def cmd_compare(args) -> int:
         if box is None:
             raise _misuse(f"{o.layout} has no entities to compare")
         area = (box[0] + at[0], box[1] + at[1], box[2] + at[0], box[3] + at[1])
-    c = gcompare.compare(gread.read(_game(o), area), layout, at=at)
+    game = _game(o)
+    from .game import record as grecord
+    c = gcompare.compare(gread.read(game, area), layout, at=at,
+                         record=grecord.load(game.folder))        # X7: is a game-only row ours
     got = (len(c.game_only), len(c.layout_only), len(c.differs))
     code = _print(c, f"compare: {got[0]} only in the game, {got[1]} only in the layout, "
                      f"{got[2]} differ")
@@ -402,12 +405,12 @@ def cmd_write(word, args) -> int:
                 "(`fk help` and SPEC part 18 list them).")
     _game_args(p)
     o, rest = p.parse_known_args(args)
-    if word not in gwrite.ACTIONS:
+    if word not in gwrite.ACTIONS and word not in ("speed", "warn"):
         raise _misuse(f"{word}: not a write action")
     if word in ("place", "paste") and len(rest) > 1 and "," in rest[1] \
             and not rest[1].startswith("@"):
         rest[1] = "@" + rest[1]                  # `fk place NAME X,Y` as the usage line has it
-    game = _game(o)
+    game = None if word == "warn" else _game(o)         # a warning needs no game
     try:
         r = perform(game, Action(word, tuple(rest), text=" ".join([word, *rest])),
                     base_dir=os.getcwd(), echo=print)
@@ -631,7 +634,7 @@ def cmd_check(args) -> int:
 
 _VIEWS = ("read", "inspect", "walk", "census", "stock")
 _WRITES = ("paste", "place", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
-           "upgrade", "research", "carry", "game")
+           "upgrade", "research", "carry", "game", "speed", "warn")
 
 COMMANDS = {"build": cmd_build, "seeds": cmd_seeds, "picture": cmd_picture, "ratio": cmd_ratio,
             "terrain": cmd_terrain, "compare": cmd_compare, "sim": cmd_sim, "oracle": cmd_oracle,

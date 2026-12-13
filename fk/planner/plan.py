@@ -41,7 +41,6 @@ ACTION_WORDS = _action_words()                                                  
 
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]*")
 _ON_FORM = "on NAME [repeat TIME] when CONDITION do ACTION"
-_FILE_WORDS = ("paste", "place")
 
 
 class PlanError(ValueError):
@@ -305,8 +304,11 @@ class _Parser:
         self.names[name] = line
 
     def action(self, name, verb, args, line, text):
-        if verb in _FILE_WORDS and not args:
-            raise PlanError(line, f"{verb} takes a layout file", f"{verb} FILE @X,Y")
+        if verb == "paste" and not args:
+            raise PlanError(line, "paste takes a layout file", "paste FILE @X,Y")
+        if verb == "place" and not args:
+            raise PlanError(line, "place takes an entity name and a cell (X12; a layout is laid "
+                            "by paste)", "place NAME @X,Y")
         if verb == "warn" and not args:
             raise PlanError(line, "warn takes its text", 'warn "TEXT"')
         if verb in ("save", "speed") and len(args) != 1:
