@@ -431,3 +431,18 @@ duplicated boundary poles, the depot check, the chest caps.
 - O4: the oracle's default warmup (1800 ticks) is too short for belt-fed fuel: smelter-stack reads 6.7/s there and 7.22/s with warmup 24000 (Lua mode 7.28). corpus/smelter-stack/routed.fkp predates the lane fix and needs re-admission.
 - N2 fluids: a fluid port on a multi-cell machine's edge is the machine's own box (crossing `_end`, `_machine_end`), not a stand-in pipe on the machine's cell; `inner` no longer needs a module scope, so top-level ports end at the edge. A box several nets end at (a storage tank) is reserved per net at the connection its port names (`flat.end_edge`, `fluid_route._holds`).
 - Q9: `facts.rates.pump_rate` = 1200/s (pumping_speed 20/tick, read from the game); the judge caps a fluid net through a `pump` entity at it. Pumpjack cannot be built by the oracle without an oil resource, so designs measured there take crude in at a port.
+
+## Fuel asks against the prototype
+
+- The prototype and fk give the same figure: energy use over fuel value (stone furnace on coal
+  90 kW / 4 MJ = 0.0225/s; burner drill 0.0375/s; boiler 0.45/s). Neither spec states it
+  (proposal 12).
+- fk now divides by the burner's effectivity (1 for furnaces, drills and boilers; 0.5 for a
+  burner generator, 2.5 for a heating tower), which the prototype did not (A2).
+- A `fuel` that is no fuel, or of a category the burner does not take, raises; before it gave a
+  silent zero ask. The prototype raised too.
+- fk scales fuel by the consumption effect of modules and beacons; the prototype scaled it by
+  speed. fk's way is kept.
+- `SmeltCell` defaults `fuel` to coal like `Furnace` and `BurnerDrill`. The prototype made the
+  choice required when more than one fuel fits; the default is kept under proposal 12.
+- A paste does not load fuel (Rory: not needed). The library has no Boiler module yet.

@@ -146,11 +146,20 @@ def _add(out: dict, k, v):
 
 
 def _fuel_use(name, row, fuel, factor) -> float:
-    """Items per second of ``fuel`` a burner ``name`` burns at full power, times ``factor``."""
-    value = _facts.fuel_value(fuel)
-    if not value:
-        return 0.0
-    return float(_facts.energy_w(name)) * factor / value
+    """Items per second of ``fuel`` a burner ``name`` burns at full power, times ``factor``:
+    its energy use over its burner's effectivity and the fuel's value. A thing that is no fuel,
+    or a fuel of a category the burner does not take, is an error and never a silent zero."""
+    # TEST: A2 a stone furnace on coal burns 0.0225/s; a fuel of the wrong category raises
+    fuels = _facts.load()["fuels"]
+    f = fuels.get(fuel)
+    if f is None:
+        raise ValueError(f"{name} fuel={fuel}: {fuel} is not a fuel")
+    takes = tuple(row.get("fuel_categories") or ())
+    if takes and f.get("category") not in takes:
+        raise ValueError(f"{name} fuel={fuel}: {name} burns {', '.join(takes)} fuel, "
+                         f"{fuel} is {f.get('category')}")
+    eff = float(row.get("effectivity") or 1.0)
+    return float(_facts.energy_w(name)) * factor / (eff * float(f["fuel_value_j"]))
 
 
 def _roll(makes: dict, effect: float, catalog) -> dict:
