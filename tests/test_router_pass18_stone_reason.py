@@ -11,7 +11,7 @@ names the pair it could not join and, from the crossing, why (``crossing._lane_a
 import types
 import unittest
 
-from fk.router import crossing
+from fk.router import lanes
 
 
 def conn(port, role, *items):
@@ -44,14 +44,14 @@ class LaneApart(unittest.TestCase):
     def test_J2_F1_two_lines_steel_is_two_nets_on_the_right_lane(self):
         """J2: the right lane's nets of two sealed lines meet only through the stone; the text names both."""
         d, g = self.design(2)
-        text = crossing._lane_apart(d, g, LANES)
+        text = lanes._lane_apart(d, g, LANES)
         self.assertIn("right lane (steel-plate) joins 2 nets", text)
         self.assertIn("r1/steel", text)
         self.assertIn("r2/steel", text)
 
     def test_J2_one_line_says_nothing(self):
         d, g = self.design(1)
-        self.assertEqual(crossing._lane_apart(d, g, LANES), "")
+        self.assertEqual(lanes._lane_apart(d, g, LANES), "")
 
 
 if __name__ == "__main__":

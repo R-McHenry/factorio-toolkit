@@ -23,7 +23,7 @@ as the judge reads a pair port's lane); it is checked by the corpus run (60 s a 
 import os
 import unittest
 
-from fk.router import crossing
+from fk.router import lanes
 
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "corpus")
@@ -84,20 +84,20 @@ class LineBringsItsLane(unittest.TestCase):
         class Lay:
             entities = {"a": E("express-transport-belt"), "b": E("express-transport-belt")}
 
-        a, b = C(crossing.DRIVER, "a.take", 7.4), C(crossing.DRIVER, "b.take", 7.4)
+        a, b = C(lanes.DRIVER, "a.take", 7.4), C(lanes.DRIVER, "b.take", 7.4)
         k = C("consumer", "k.feed", 41.7)
         ends = [(a, "a", ("electronic-circuit",)), (b, "b", ("electronic-circuit",)),
                 (k, "k", ("electronic-circuit",))]
         opts = Options(effort=Scoped(Effort(lanes=True, ground=True, width=True,
                                             tier=("fast-transport-belt",
                                                   "express-transport-belt"))))
-        old = crossing._belt_end_loads
-        crossing._belt_end_loads = lambda g, drivers, graph, cat: {
+        old = lanes._belt_end_loads
+        lanes._belt_end_loads = lambda g, drivers, graph, cat: {
             id(a): [34.6, {"L"}], id(b): [34.6, {"L"}]}
         try:
-            got = crossing._driver_lanes(None, G(), ends, {id(a), id(b)}, None, Lay(), cat, opts)
+            got = lanes._driver_lanes(None, G(), ends, {id(a), id(b)}, None, Lay(), cat, opts)
         finally:
-            crossing._belt_end_loads = old
+            lanes._belt_end_loads = old
         self.assertIsNotNone(got)
         self.assertEqual({got[id(a)], got[id(b)]}, {"L", "R"})
         self.assertAlmostEqual(got["load"]["L"], 22.5)

@@ -104,4 +104,4 @@ def retier(layout, groups, options, cat, nets, design=None):
 
 
 # at the end: the lane policy reads the tiers, and the tiers read the lane policy
-from .crossing import _lane_group, _lines_lane_need  # noqa: E402
+from .lanes import _lane_group, _lines_lane_need  # noqa: E402

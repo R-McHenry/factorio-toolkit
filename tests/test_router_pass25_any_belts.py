@@ -53,8 +53,8 @@ class AnyFromBeltEnds(unittest.TestCase):
         self.assertTrue(j.verdict.complete, [f.msg for f in j.findings])
 
     def test_N2_the_share_of_whole_belt_drivers(self):
-        from fk.router import crossing
-        self.assertTrue(hasattr(crossing, "_whole_belt_share"))
+        from fk.router import lanes
+        self.assertTrue(hasattr(lanes, "_whole_belt_share"))
 
         class C:
             def __init__(self, role, figure, edge, lane=None, machine=None):
@@ -65,11 +65,11 @@ class AnyFromBeltEnds(unittest.TestCase):
             fluid = False
             conns = ()
 
-        a = C(crossing.DRIVER, 20.0, ((0, 0), "s"))
-        b = C(crossing.DRIVER, 10.0, ((1, 0), "s"), lane="L")
-        h = C(crossing.DRIVER, 10.0, None)
+        a = C(lanes.DRIVER, 20.0, ((0, 0), "s"))
+        b = C(lanes.DRIVER, 10.0, ((1, 0), "s"), lane="L")
+        h = C(lanes.DRIVER, 10.0, None)
         ends = [(a, "a", ("iron-plate",)), (b, "b", ("iron-plate",)), (h, "h", ("iron-plate",))]
-        share = crossing._whole_belt_share(G(), ends, {id(a), id(b)}, None, None)
+        share = lanes._whole_belt_share(G(), ends, {id(a), id(b)}, None, None)
         # a: an edge belt end on both lanes; b: on one lane; h: a hand
         self.assertAlmostEqual(share, 0.5)
 
