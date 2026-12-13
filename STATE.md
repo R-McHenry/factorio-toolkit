@@ -1,7 +1,7 @@
 # State
 
-`SPEC.md` is the design, in one voice: 229 promises, with the language (part 17), working with a
-game (18), circuits (19) and the planner (15) written on 12-12. The code here is the 5.x prototype,
+The design is `C:\fk\SPEC.md`, in the fk project, and is edited there; `SPEC.md` here points
+at it (its text at 5.11.0: `git show v5.11.0:SPEC.md`, 229 promises). The code here is the 5.x prototype,
 built to `SPEC-5.md`, which its tests name; `PROTOTYPE.md` lists the promises of `SPEC.md` it does
 not meet. The plan that carried the toolkit onto `SPEC-5.md` is finished and stands in
 `shelf\WORK-PLAN.md`. What each release changed is in `docs\RELEASE-*.md`; earlier states of
