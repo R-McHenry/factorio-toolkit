@@ -6,7 +6,10 @@ can check it.
 
 It covers geometry, the layout, nets, asks, the judge, the build script, the oracle, pictures,
 the corpus, the planner and its plans, covers (power poles, roboports, beacons), the language,
-working with a game, circuits and terrain. It does not cover placement or shared saves.
+working with a game, circuits and terrain. It does not cover shared saves.
+
+Automatic placement is not a feature of the toolkit. Where each thing stands is written by the
+player, in source or in the build script (G8); no step chooses a position for a module.
 
 - **D1.** This file is the only normative description of the toolkit's behaviour.
 - **D2.** Every promise has an id. A test that checks a promise names its id.
@@ -17,7 +20,7 @@ working with a game, circuits and terrain. It does not cover placement or shared
 - **Source**: the `.fk` files, and any other file the player chooses to include, such as a
   terrain file.
 - **Build script**: a Python program that imports the toolkit and turns source into layouts.
-- **Step**: one part of a build (elaborate, size, place, route, and so on). A step is a
+- **Step**: one part of a build (elaborate, route, cover, judge, and so on). A step is a
   function from data to data.
 - **Cell**: one tile of the grid, named by two whole numbers `(x, y)`.
 - **Origin**: the cell a thing is placed by.
@@ -306,7 +309,7 @@ Rails are not covered.
 - **B7.** Every toolkit command is a function that returns data. The command line prints what
   the function returns.
 - **B8.** Each step is a function. It takes documented data and returns documented data: the
-  netlist, the ask table, the placement, the routes, the layout rows.
+  netlist, the ask table, the routes, the layout rows.
 - **B9.** The router and the judge can be called for a whole build, for one unit, and for one
   net. A whole build's routes are the calls for each unit in turn, innermost first, each on the
   layout the call before returned and given the unit records the calls before returned: the

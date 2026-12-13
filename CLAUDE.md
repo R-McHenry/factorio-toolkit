@@ -48,7 +48,8 @@ Five things to know when reading it:
   form of the language. In the design every machine, row and cell is library source (part 17).
 - The router is large and keeps a private form of its own. It may be carried whole and called
   as it is, behind one crossing that converts to and from the project's own forms.
-- The spec does not cover placement, so the prototype's placers (`fkcore\layout.py`,
+- Automatic placement is not a feature this project needs: the player writes where each thing
+  stands. So the prototype's placers (`fkcore\layout.py`,
   `fkcore\territory.py`, `fkcore\placer.py`, and `place.rs` and `territory.rs` in the kernel)
   have no place in this project.
 - The prototype's steps read terrain on their own (`fkcore\terrain.py` is imported by the
