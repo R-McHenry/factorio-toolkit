@@ -1,6 +1,8 @@
 """A game's map -> a terrain file (Z2).
 
-An area in, a terrain file out. The call changes nothing in the game and generates no chunk:
+An area in, a terrain file out. A cliff is the cells it covers, which lie round its position
+by orientation (Z1, G1): the game's own measure of each cliff prototype in each orientation
+(``fk.facts.cliffs``), clipped to the box. The call changes nothing in the game and generates no chunk:
 the Lua asks ``is_chunk_generated`` first and reads nothing of a chunk that is not, and the
 cells of such chunks are listed as ``ungenerated`` (Z1). The read goes one chunk at a time, one
 kind of thing at a time, and a reply that would be too long for the link is taken in slices.
@@ -12,7 +14,9 @@ block is the game's own collision mask, the rest is what the game lists.
 from __future__ import annotations
 
 import json
+import math
 
+from ..facts import cliffs as _cliffs
 from ..geom import boundary
 from ..report import Broken, Misuse
 from .file import Terrain
@@ -44,6 +48,7 @@ def lua_read(surface: str, box, kind: str = "blocked", start: int = 0) -> str:
     x0, y0, x1, y1 = (int(v) for v in box)
     # the game's area: its far corner is the far edge of the last cell
     refs = ", ".join(_q(n) for n in REFERENCE)
+    reach = _cliffs.reach() + 1
     return f"""
 local s = game.get_surface({_q(surface)})
 if not s then rcon.print('no surface') return end
@@ -96,7 +101,15 @@ if kind == 'blocked' then
 elseif kind == 'resource' then
   ent('resource', nil, function(e) return e.name .. ' ' .. pos(e) .. ' ' .. e.amount end)
 elseif kind == 'cliff' then
-  ent('cliff', nil, pos)
+  -- a cliff covers cells round its position, by orientation: the area is widened by the reach
+  -- of any cliff, and the caller keeps the covered cells inside the box (the box for a cliff
+  -- the facts do not hold)
+  local W = {{{{x0 - {reach}, y0 - {reach}}}, {{x1 + {reach}, y1 + {reach}}}}}
+  for _, e in pairs(s.find_entities_filtered{{area = W, type = 'cliff'}}) do
+    local b = e.bounding_box
+    items[#items + 1] = string.format('%s %s %s %.4f %.4f %.4f %.4f', e.name, e.cliff_orientation,
+      pos(e), b.left_top.x, b.left_top.y, b.right_bottom.x, b.right_bottom.y)
+  end
 elseif kind == 'tree' then
   ent('tree', nil, pos)
 elseif kind == 'rock' then
@@ -146,6 +159,25 @@ def _box(area) -> tuple:
     return x0, y0, x1, y1
 
 
+def _inside(cell, box) -> bool:
+    return box[0] <= cell[0] <= box[2] and box[1] <= cell[1] <= box[3]
+
+
+def _cliff_cells(w) -> frozenset:
+    """One cliff line, ``name orientation x y left top right bottom`` -> the cells it covers:
+    the game's measured cells for its prototype and orientation (``fk.facts.cliffs``), else the
+    cells its box overlaps. A line of a position alone is its position's cell."""
+    if len(w) == 2:
+        return frozenset({boundary.cell_of(float(w[0]), float(w[1]))})
+    at = boundary.cell_of(float(w[2]), float(w[3]))
+    got = _cliffs.cells(w[0], w[1], at)
+    if got is not None:
+        return got
+    left, top, right, bottom = (float(v) for v in w[4:8])
+    return frozenset((x, y) for y in range(math.floor(top), math.ceil(bottom))
+                     for x in range(math.floor(left), math.ceil(right)))
+
+
 def read_terrain(game, area, surface: str | None = None) -> Terrain:
     """Read the ground of ``area`` (a box of cells or ``X0,Y0,X1,Y1``, first and last cell) from
     a game (a ``fk.game.Game``; the call uses ``game.lua``). Returns a ``Terrain``. The surface
@@ -175,9 +207,10 @@ def read_terrain(game, area, surface: str | None = None) -> Terrain:
                     if kind == "resource":
                         cell = boundary.cell_of(float(w[1]), float(w[2]))
                         resources.setdefault(w[0], {})[cell] = int(w[3])
-                    elif kind in ("cliff", "tree"):
-                        (cliffs if kind == "cliff" else trees).add(
-                            boundary.cell_of(float(w[0]), float(w[1])))
+                    elif kind == "cliff":
+                        cliffs.update(c for c in _cliff_cells(w) if _inside(c, sub))
+                    elif kind == "tree":
+                        trees.add(boundary.cell_of(float(w[0]), float(w[1])))
                     else:
                         cell = boundary.cell_of(float(w[1]), float(w[2]))
                         (rocks if kind == "rock" else nests).setdefault(w[0], set()).add(cell)

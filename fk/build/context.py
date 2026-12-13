@@ -60,7 +60,10 @@ class Run:
         self.echo = echo
         self.findings: list = []        # every finding of every step, in order
         self.steps: list = []           # (name, key, seconds, reused)
-        self.misses: list = []          # patch names that missed (B15)
+        self.misses: list = []          # (patch name, miss) of each target missed (B15)
+        self.reported: set = set()      # the findings already gathered (a design edit's are
+                                        # gathered when the design is next given to a step)
+        self.edits: list = []           # their lines, the report ``edits``
         self.results: list = []         # (step name, path written) of the steps that write files
         self.verdict = None             # the last Judged's verdict
         self.refs: dict = {}            # role -> store key of the saved result the closing judge
@@ -84,6 +87,22 @@ class Run:
         os.makedirs(self.out, exist_ok=True)
         with open(os.path.join(self.out, name + ".txt"), "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(lines) + ("\n" if lines else ""))
+
+    def gather_edits(self, args, kwargs):
+        """The findings a design carries that no step returned: those of the calls that change
+        step data (``seed``, ``add_instance`` ..., B12), which are not steps. They are gathered
+        when the design is given to a step, once each, and written to the report ``edits``."""
+        from ..design.model import Design
+        new = []
+        for a in (*args, *kwargs.values()):
+            if isinstance(a, Design):
+                new += [f for f in a.findings if f not in self.reported and f not in new]
+        if new:
+            self.findings.extend(new)
+            self.reported.update(new)
+            self.edits.extend(f.text() for f in new)
+            self.report("edits", self.edits)
+            self.say(f"design edits: {len(new)} findings")
 
     def note(self, name: str, key, result):
         """Remember, by reference, which saved results the closing judge reads (J5): the store
@@ -156,8 +175,13 @@ class Run:
                 self.verdict = Verdict(True)
         self.verdict = self._with_script_shortfalls(self.verdict)
         self.report("findings", [f.text() for f in self.findings])
-        for name in self.misses:                                    # B15
-            self.say(f"patch {name}: missed its target")
+        targets = {}                                                # B15: each patch once,
+        for name, msg in self.misses:                               # by its targets missed
+            targets.setdefault(name, set()).add(msg)
+        for name, missed in targets.items():
+            n = len(missed)
+            self.say(f"patch {name}: missed its target" if n == 1 else
+                     f"patch {name}: missed {n} of its targets")
         line = self.verdict.line()
         self.say(line)
         return line
@@ -217,6 +241,7 @@ def step(name: str, *, save: bool = True, judged: bool = False):
             run = current()
             if run is None:
                 return fn(*args, **kwargs)                      # B21
+            run.gather_edits(args, kwargs)                      # B10: a design edit's findings
             if run.stop_requested():
                 raise Stopped(f"stop requested before {name}")  # B6
             k = None
@@ -239,6 +264,8 @@ def step(name: str, *, save: bool = True, judged: bool = False):
             run.steps.append((name, k, secs, reused))
             fs = tuple(getattr(got, "findings", ()))
             run.findings.extend(fs)
+            run.reported.update(fs)
+            run.misses.extend((f.where, f.msg) for f in fs if f.code == "patch-miss")   # B15
             run.report(name, list(getattr(got, "lines", ())))
             run.say(f"{name}: {len(fs)} findings, {secs:.1f}s" + (" (saved)" if reused else ""))
             if k is not None and getattr(got, "finished", True):

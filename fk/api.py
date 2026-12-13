@@ -44,6 +44,7 @@ from .picture.picture import picture as _picture
 from .picture.picture import Picture
 from .facts.catalog import Catalog                         # the game's data: Catalog.load() (B18)
 from .terrain import Terrain, load as read_terrain          # Z3: one call gives the contents
+from .terrain import save as _tsave
 from .ratio import ratio as _ratio, Ratio, RatioRow
 from .oracle.oracle import Oracle, measure
 from .force import force, Force, NoForce                    # F2: the build states its force
@@ -226,6 +227,24 @@ def record_table(record, items=None):                       # -> lines (K22)
     used at each interval (``items``: only those)."""
     from .planner import record as _precord
     return _precord.table(record, items)
+
+
+# -- the ground (Z1, Z2, Z3) -----------------------------------------------------------------
+
+def terrain_from_game(game, area, *, surface=None):         # -> Terrain (Z2)
+    """Read the ground of ``area`` (a box of cells or ``X0,Y0,X1,Y1``, first and last cell) from
+    a game (``start_planner``'s or any ``fk.game`` handle): the call ``fk terrain read`` makes.
+    It changes nothing in the game and generates no chunk; a cliff is the cells it covers (Z1).
+    Not a build step: a build script reads no game (B2), so a script of its own keeps the
+    ground in a file (``write_terrain``) and the build reads that (``read_terrain``)."""
+    from .terrain import read as _tread
+    return _tread.read_terrain(game, area, surface)
+
+
+def write_terrain(terrain, path):                           # -> path (Z3)
+    """Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file
+    ``read_terrain`` reads back."""
+    return _tsave(terrain, path)
 
 
 # -- the oracle (O1-O7) ----------------------------------------------------------------------

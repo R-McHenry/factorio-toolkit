@@ -50,6 +50,8 @@ Decisions:
 - `a26d995` s: F1 new row: in a net of several items each item's shortfall is shared over that item's own connections, never another's (bay-redbay's copper takes read 0/s because iron was short). PROPOSAL, code ahead (A4): a driver's own test is alone; with the net drawing, drivers owe the net's total, so a driver waiting for room is not short by itself (bay-ldsbay's furnaces). `judge.calls.net_met`, a reading that stops at "not met". bay-redbay's gear feeds over-ask by the design (a gear maker sized 9.8/s feeding 1.4/s): a `duty=` on `g.feed` would be a design figure, not done. [Judge pass 24]
 - `a9ecb32` s, router pass 25, PROPOSALS with code ahead, not in SPEC: (a) under `any`, a driver that is a belt end loaded on both lanes brings a whole belt, a hand or one-lane belt brings one lane; (b) H2: a rider judged again after its host changed keeps its pieces where they still meet its asks on the host's new route, and the host's new pieces name it; (c) where a belt's two lanes carry two nets flowing the same way, items one lane brings past its last consumer are no leak at the other lane's ends. chain-puchain and bay-pubay route complete at round 4. hourglass-uneven stays out: the plain bound says a 2.4/s drop into 2.7/s of room is met, the game gives 2.2/s; neither judge nor router can see it without an estimate of the traffic's pattern (Rory's answer 4 rules that out), so the entry is a standing measure of the bound. [Router pass 25]
 - `fd2581e` s, the story extended as Rory asked in the side chat (terrain, circuits, patches, a merging second line): ore and cliffs made by `setup.lua` from stated lists and read back as data; every maker's stop and the sink are circuit conditions on one stock wire (chest bars gone; the story has no recipe change); two B14 patches (`red-head` before routing, `express-ore` after); a second line (own field and smelter) merges into the standing trunk from i6 by player seeds, nothing taken up. Seed to 44.8/s in 10m50s, doubling every 1.9 min. Calls: iron net stays without `any`; trunk laid once from a design never built; sink gate (belts > 40, circuits > 10). PROPOSALS (12 toolkit gaps, each one a second design would want, repros in scratch `faults\`): the router lays a standing route again when drivers are added, a held route with the player's seeds fails the route step, seeding everything is refused on width; `add_net` at a port an inner net uses is never routed; a cliff is kept as one cell (it covers 2-5); no tier floor for a route; a connector word a kind lacks is not checked; a wire port fanned out counts as extra drivers; the power check flags wire-only poles; a patch saves one step per target; an underground seed with no `ug=` stands unpaired with no finding; the terrain read is not in `fk.api`. [Story pass 27]
+- `978da76` s: X10 (a ghost paste generates the ground under it; ground still ungenerated is a finding) and Y13 (a paste cuts copper wires between the layout's poles that the layout lacks) sentences added. One admission rule (`corpus.admit.compare`): an end the oracle gave no row for is not met. The router now knows what each machine takes (its recipe's ingredients), so a net can ride a host's free lane (H1/H3 test's cable maker moved one cell so a hand fits). Balancer fallback: when every balancer tried has a flaw, the flawless one with fewest pieces wins. The picture viewer's game lives under `.game` and the toolkit uses or stops only a viewer it started. Found, not fixed (wait for the router rework): the host is routed first and alone, so it is never laid where a rider could use it; a kept net is never offered as host; a balancer known flawed is recorded as plain "routed". [Fix pass 28]
+- `HEAD-G29` s, gap pass 29 (the story's circuit, terrain and patch gaps), PROPOSALS with code ahead, not in SPEC, sentences in the section: Y4 a connector word the kind lacks is a finding at elaboration; Y6 a module's own wire port wired from outside adds no driver; Q11 a pole laid to carry a circuit wire is no power pole; Z1 a cliff is the cells it covers as the game measures them (5 prototypes x 20 orientations read, `fk\facts\data\cliffs.json`); Z2 `terrain_from_game` and `write_terrain` in the API; B14 one patch may name several targets and is one step; S4 an underground seed without `ug=` is a finding and stands as written; B12 a net a script adds joins the nets it meets at a port; findings of design-edit calls are reported when the design is next given to a step. A patch cannot add pieces: B14 does not promise it (left). [Gap pass 29]
 
 ## Shape
 
@@ -2313,6 +2315,12 @@ The four expected failures of tests pass 26 fixed (their marks off), and three f
   process's viewer on the port is neither used nor stopped (before, `_viewer` stopped any viewer
   of other code on the port), and the call says why it drew nothing. Test:
   tests\test_picture_p28_viewer.py.
+- **Checked**: the 33 corpus entries offline on copies (HEAD 8baf3de's fk as "before", this
+  pass's as "after"; scratch harness `fix28\crun.py`, as `route_rounds`, every round's layout):
+  every entry's round, verdict, findings and layouts unchanged (no corpus net rides with hosts now
+  usable: none to re-measure). The story's 9 builds from git HEAD's story: all complete, all 21
+  layouts unchanged. Live: tests.test_game_live, tests.test_game_live_p26, tests.test_picture_p26
+  pass (42), and the ghost-pasted beacon test alone.
 
 ## Story pass 27: terrain, circuits, patches, a second line merged (2026-12-13)
 
@@ -2403,3 +2411,67 @@ condition left its requests in force (no wire, two seconds of ticks).
 - Chest bars removed: the circuit limit is the maker's only stop. No recipe change exists in
   the story; none was added.
 - `story/pictures.py` draws the four pictures on the ground (`out/*.png`).
+
+## Gap pass 29: eight of the story's twelve gaps, outside the router (2026-12-13)
+
+Repros: scratch `faults\r4,r5,r7-r11` (story pass 27) and
+`C:\Users\Admin\AppData\Local\Temp\claude\s\304656805346\scratchpad\gap29\rep_*.py`. Tests:
+tests\test_circuits_p29_connectors.py, test_covers_p29_wire_poles.py, test_terrain_p29_cliffs.py,
+test_build_p29_patch_targets.py, test_design_p29_seeds_add_net.py, test_game_live_p29.py (live,
+FK_FACTORIO + FK_LIVE=1, 5 s).
+
+- **Y4 connector words** (gap 7): `circuits.wires.resolve` checks each wire end's word, and each
+  wire port's, against the connector ids the entity's kind has in `catalog.json` (`circuit.
+  connectors`, already read from the game; `Catalog.circuit_connectors`). Finding
+  `wire-connector` at elaboration, where = the entity key, naming the word and the words the
+  kind has (`in`, `out` for 1-4; `circuit` for 1-2), advice `write NAME.WORD`. Decided: a word is
+  accepted when the connector id it writes exists, so `in` on a one-connector entity (id 1/2,
+  the same connector) is clean; `left`/`right` on a red or green wire is a finding. `lay_wires`
+  is unchanged (it still writes what it is given).
+- **Y6 a wire port fanned out** (gap 8): a module's own wire port named inside it stands for
+  the network beyond it; where the port is also wired from outside, the inner end adds neither
+  driver nor reader (the port's entity takes the role the outside gives). A port wired only
+  inside keeps its end. Ends on one connector are one end. The story's stock wire: 1 driver.
+- **Q11 wire poles** (gap 9): `check_power` reads no pole owned by a wire (`=<wire path>`,
+  `owner_kind == "wire"`: the poles `lay_wires` lays, with no copper, Y13). They are neither a
+  network part nor idle. How the layout marks them: the owner prefix `=` (L2), nothing else.
+- **Z1 cliffs** (gap 5): `tools\read_cliffs.py` (private planner game, one RCON call per cliff
+  prototype) measured every cliff prototype in its 20 orientations: the cells where the game
+  refuses a belt or a wooden chest with the cliff and allows both without it, relative to the
+  cell of its position (`fk\facts\data\cliffs.json`, `fk.facts.cliffs`). Measured: a nauvis cliff
+  covers 4-14 cells, at most 5 a side, off its cell by up to 4 (crater-cliff: 48-60 cells, up
+  to 6); `bounding_box` is smaller than what the game refuses for the diagonal orientations, so
+  it is kept only as the fallback for a cliff the facts lack. The terrain read asks for cliffs
+  in the box widened by that reach + 1 and keeps the covered cells inside the box. The file's
+  form is unchanged (`cliff x,y ...`), now every covered cell. The story's ground: 21 cliffs,
+  242 cells (its margins kept 1,029).
+- **Z2/B18 the read in the API** (gap 12): `terrain_from_game(game, area, *, surface=None)` and
+  `write_terrain(terrain, path)` in `fk.api` (section "the ground"). Decided: the name, since
+  `read_terrain` already names the file read (Z3) and the API's `read_*` read files.
+- **B14 a patch over many targets** (gap 10): `patch(..., targets=[((x, y), kind), ...])` is
+  one step and one saved result; `cell=`/`expect=` still name one. The same change at every hit;
+  each miss a `patch-miss` under the patch's name with its cell; `Patched.missed`. The run
+  context now takes misses from the step's findings (a saved result's too: before, a reused
+  patch step left `run.misses` empty) and says, once a patch at the end, "missed its target" or
+  "missed N of its targets" (N distinct targets over the whole run). Repro: 24 targets,
+  store 1.5 MB -> 0.2 MB. Adding a piece: B14 names a target by the kind expected there, so it
+  addresses a piece that stands; adding is B12 (layout calls), not a patch: left.
+- **S4 underground seed** (gap 11): `design.edit.seed_checks`, run by `seed()` and for `seed`
+  lines at elaboration: an underground-belt seed whose `ug` is not `in`/`out` is
+  `seed-underground` naming the net, the piece, its cell and what it said (`type=input` too).
+  Not paired: S3 (the player's piece is never changed).
+- **B10 a design edit's findings** (with gap 11): `seed`, `add_instance` ... are not steps, so
+  their findings never reached a build's report. The run context now gathers the findings a
+  Design carries that no step returned, once each, when the design is next given to a step
+  (`Run.gather_edits`; report `edits`, line "design edits: N findings").
+- **B12 add_net at an inner port** (gap 4): the cause was `design.edit.add_net` (joined=path,
+  nothing rejoined), not the router. `design.elaborate.join_nets` is the one join (J7), used by
+  elaboration and again by `add_net` and `add_connection`. r4: ore2 routed, complete 5/s.
+- The cliff line of a reader that gives a position alone (`x y`, the old Lua form, which
+  tests\test_terrain_p26.py's fake game still answers) is read as its position's cell.
+- Story, scratch copy (`gap29\story`, unchanged): 9 builds complete in 2m00s, every `.fkp`
+  byte-identical to story\out; findings 242 -> 223 (the 19 `wire-drivers` notes gone).
+  Variant (`gap29\story2`: ground.txt re-read with `terrain_from_game`, `CLIFFS = GROUND.cliffs`,
+  `power_check` unfiltered): 9 builds complete in 1m52s, no power finding; the second line's ore
+  route is laid elsewhere, so the 6 targets of `express-ore line2/0` (fixed cells) miss.
+- Left (router, frozen): gaps 1-3 (a merge into a standing route), 6 (tier floor).

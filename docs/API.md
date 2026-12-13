@@ -117,10 +117,10 @@ Run the named checks (default: every one of ``CHECKS``) and gather their finding
 ### `patch`
 
 ```python
-patch(layout, design, name: str, *, module: str, cell, expect: str, set=None, replace=None, remove: bool = False, catalog=None) -> Patched
+patch(layout, design, name: str, *, module: str, cell=None, expect: str | None = None, targets=None, set=None, replace=None, remove: bool = False, catalog=None) -> Patched
 ```
 
-Apply one patch to a layout.
+Apply one patch to a layout: one step, whatever the number of its targets.
 
 ### `write_layout`
 
@@ -356,7 +356,7 @@ Checked(ran: 'tuple' = (), *, findings: 'tuple' = (), lines: 'tuple' = ())
 
 ### `Patched`
 
-Patched(layout: 'object' = None, hit: 'bool' = False, name: 'str' = '', *, findings: 'tuple' = (), lines: 'tuple' = ())
+Patched(layout: 'object' = None, hit: 'bool' = False, name: 'str' = '', missed: 'tuple' = (), *, findings: 'tuple' = (), lines: 'tuple' = ())
 
 | field | type | default |
 |---|---|---|
@@ -365,6 +365,7 @@ Patched(layout: 'object' = None, hit: 'bool' = False, name: 'str' = '', *, findi
 | `layout` | `object` | `None` |
 | `hit` | `bool` | `False` |
 | `name` | `str` | `''` |
+| `missed` | `tuple` | `()` |
 
 ### `Written`
 
@@ -1330,6 +1331,22 @@ start_planner(folder, *, map_file=None, factorio=None)
 
 Start the planner, a private game of the run (K10): a headless server with its write-data in ``<folder>/planner``, time stopped, from the run's map ``map_file`` (default ``<folder>/map.zip``) at its first tick, or with no map from the planner's own scenario (a lab surface on a force of its own, everything researched). ``factorio``: the executable (default env ``FK_FACTORIO`` or the Steam install). The game's ``stop()`` stops it; the script that started it stops it.
 
+### `terrain_from_game`
+
+```python
+terrain_from_game(game, area, *, surface=None)
+```
+
+Read the ground of ``area`` (a box of cells or ``X0,Y0,X1,Y1``, first and last cell) from a game (``start_planner``'s or any ``fk.game`` handle): the call ``fk terrain read`` makes. It changes nothing in the game and generates no chunk; a cliff is the cells it covers (Z1). Not a build step: a build script reads no game (B2), so a script of its own keeps the ground in a file (``write_terrain``) and the build reads that (``read_terrain``).
+
+### `write_terrain`
+
+```python
+write_terrain(terrain, path)
+```
+
+Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``read_terrain`` reads back.
+
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `patch`, `picture`, `play`, `power_ids`, `power_switches`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `start_planner`, `stop_on`, `stop_requested`, `turned`, `unhold`, `unroute`, `write_layout`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerNet`, `Ratio`, `RatioRow`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `check_beacons`, `check_power`, `check_robots`, `checks`, `compare_plays`, `cover_beacons`, `cover_power`, `cover_robots`, `elaborate`, `ends`, `finding`, `force`, `force_stated`, `functools`, `hold`, `judge`, `judge_net`, `judge_unit`, `lay_wires`, `layout_dumps`, `layout_loads`, `lua_mode`, `measure`, `merge`, `not_flowing`, `out_dir`, `parse_plan`, `paste_into`, `patch`, `picture`, `play`, `power_ids`, `power_switches`, `ratio`, `read_layout`, `read_plan`, `read_record`, `read_terrain`, `record_table`, `route`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `start_planner`, `stop_on`, `stop_requested`, `terrain_from_game`, `turned`, `unhold`, `unroute`, `write_layout`, `write_terrain`

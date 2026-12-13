@@ -11,7 +11,31 @@ from __future__ import annotations
 from ..design.model import WireEnd, WireNet, WIRE
 from ..report import Finding
 
-__all__ = ["resolve", "checks"]
+__all__ = ["resolve", "checks", "connector_id", "connector_words"]
+
+#: a wire end's connector word -> the game's connector id by colour (``defines.wire_connector_id``:
+#: 1/2 an entity's circuit connector or a combinator's input, 3/4 a combinator's output); no word
+#: is the entity's circuit connector (a combinator's input)
+_WORD_IDS = {"": {"red": 1, "green": 2}, "circuit": {"red": 1, "green": 2},
+             "in": {"red": 1, "green": 2}, "out": {"red": 3, "green": 4}}
+
+
+def connector_id(word, colour):
+    """The game's connector id a wire end's word names for a wire of ``colour``; None for a word
+    that names no circuit connector."""
+    return (_WORD_IDS.get(word or "") or {}).get(colour)
+
+
+def connector_words(ids) -> tuple:
+    """The connector words an entity whose game connector ids are ``ids`` has (its kind's, read
+    from the game's data): ``in`` and ``out`` for a combinator, ``circuit`` for an entity with
+    one circuit connector, none for an entity with no circuit connector."""
+    ids = set(ids)
+    if {3, 4} <= ids:
+        return ("in", "out")
+    if {1, 2} <= ids:
+        return ("circuit",)
+    return ()
 
 
 def _end(scope, end, ports, names, found, line):
@@ -49,17 +73,29 @@ def _end(scope, end, ports, names, found, line):
     return None
 
 
-def resolve(wire_lines, instances, ports, names):
+def resolve(wire_lines, instances, ports, names, entities=None, catalog=None):
     """The written wires of a design, ``[(scope path, syntax.Wire)]`` -> (``WireNet`` values by
     path, findings). Wires of one colour that meet at a wire port are joined into one network,
-    named by the outermost wire."""
+    named by the outermost wire.
+
+    A module's own wire port named inside it stands for the network beyond the port: where the
+    port is also wired from outside, that inner end adds no driver and no reader to the joined
+    network (the port's entity takes the role the outside gives it). Ends on one connector are
+    one end; one that drives in any of the joined wires is a driver (Y6).
+
+    With ``entities`` ({key: entity record}) and ``catalog``, each end's connector word is checked
+    against the connectors the entity's kind has in the game's data (Y4): a word it lacks is a
+    finding naming the entity, the word and the words it has."""
     # TEST: Y4 a wire end that names an entity inside another module is refused
-    found, nets = [], {}
+    found, nets, scopes = [], {}, {}
     for scope, w in wire_lines:
         path = f"{scope}/{w.name}" if scope else w.name
         d = tuple(e for e in (_end(scope, x, ports, names, found, w.line) for x in w.drivers) if e)
         r = tuple(e for e in (_end(scope, x, ports, names, found, w.line) for x in w.readers) if e)
         nets[path] = WireNet(path, w.colour, d, r, w.line)
+        scopes[path] = scope
+    if entities is not None and catalog is not None:
+        found.extend(_connector_checks(nets, ports, entities, catalog))
     parent = {p: p for p in nets}
 
     def top(p):
@@ -77,16 +113,60 @@ def resolve(wire_lines, instances, ports, names):
             if a != b:
                 keep, drop = sorted((a, b), key=lambda p: (p.count("/"), p))
                 parent[drop] = keep
-    out = {}
+
+    def inner(p, e):
+        """Is ``e`` of wire ``p`` the wire's own module's port, named from inside?"""
+        port = ports.get(e.via) if e.via else None
+        return port is not None and (port.instance or "") == scopes[p]
+    outside = {(e.via, nets[p].colour) for p in nets for e in nets[p].drivers + nets[p].readers
+               if e.via and not inner(p, e)}
+    groups = {}
     for p in sorted(nets, key=lambda p: (p.count("/"), p)):
-        t, n = top(p), nets[p]
-        if t not in out:
-            out[t] = WireNet(t, nets[t].colour, (), (), nets[t].line)
-        cur = out[t]
-        out[t] = WireNet(t, cur.colour, cur.drivers + tuple(e for e in n.drivers if e not in cur.drivers),
-                         cur.readers + tuple(e for e in n.readers if e not in cur.readers), cur.line)
+        groups.setdefault(top(p), []).append(p)
+    out = {}
+    for t, members in groups.items():
+        drivers, readers = {}, {}
+        for p in members:
+            n = nets[p]
+            for role, ends in ((drivers, n.drivers), (readers, n.readers)):
+                for e in ends:
+                    if inner(p, e) and (e.via, n.colour) in outside:
+                        continue                                # the port stands for the outside
+                    role.setdefault((e.entity, e.connector), e)
+        out[t] = WireNet(t, nets[t].colour, tuple(drivers.values()),
+                         tuple(readers.values()), nets[t].line)
     found.extend(checks(out))
     return out, found
+
+
+def _connector_checks(nets, ports, entities, catalog):
+    """Y4: each wire end's connector word, and each wire port's, against the connectors the
+    entity's kind has in the game's data; one finding per entity and word."""
+    # TEST: Y4 `out` on a constant combinator is a finding naming the entity, `out` and `circuit`
+    seen, out = set(), []
+
+    def check(key, word, colours, line):
+        e = entities.get(key)
+        if e is None or (key, word) in seen:
+            return
+        ids = catalog.circuit_connectors(e.name) if catalog.has_entity(e.name) else ()
+        if all(connector_id(word, c) in ids for c in colours):
+            return
+        seen.add((key, word))
+        words = connector_words(ids)
+        has = (f"its kind has {', '.join(words)}" if words else "its kind has no circuit connector")
+        out.append(Finding("wire-connector", key, f"{e.name} {key} has no connector "
+                           f"{word or '(none)'!r} ({has}); the game would drop the wire (Y4)",
+                           line=line or None, step="elaborate",
+                           advice=(f"write {key.rsplit('/', 1)[-1]}.{words[-1]}" if words else
+                                   "wire another entity")))
+    for _p, n in sorted(nets.items()):
+        for e in n.drivers + n.readers:
+            check(e.entity, e.connector, (n.colour,), n.line)
+    for _pp, port in sorted(ports.items()):
+        if port.kind == WIRE and port.entity:
+            check(port.entity, port.connector or "", ("red", "green"), port.line)
+    return out
 
 
 def checks(wires) -> tuple:

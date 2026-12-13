@@ -683,6 +683,13 @@ class Catalog:
         row = self.entity(name)
         return float((row.get("circuit") or {}).get("wire_reach") or CIRCUIT_WIRE_REACH)
 
+    def circuit_connectors(self, name) -> tuple:
+        """The game's wire connector ids an entity of ``name`` has, as read from it
+        (``defines.wire_connector_id``: 1 and 2 its circuit or a combinator's input, 3 and 4 a
+        combinator's output, 5 copper, 6 a power switch's right copper); () for none."""
+        row = self._entities.get(_quality.base(name)) or {}
+        return tuple(sorted(int(c) for c in (row.get("circuit") or {}).get("connectors") or ()))
+
     def is_item(self, name) -> bool:
         """An item: one that places an entity, or a recipe's item (2.0, for item signals in
         circuit conditions). 2.1.1: the item that places it, not the entity's name (a rail's

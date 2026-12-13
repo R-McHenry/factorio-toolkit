@@ -772,34 +772,9 @@ class _Elab:
     def join(self):
         """Nets that meet at a port are one net for the judge (J7): ``Net.joined``."""
         import dataclasses
-        parent = {n: n for n in self.nets}
-
-        def top(n):
-            while parent[n] != n:
-                parent[n] = parent[parent[n]]
-                n = parent[n]
-            return n
-        by_port = {}
-        for n, net in self.nets.items():
-            for c in net.connections:
-                by_port.setdefault(c.port, []).append(n)
-        for pp, nets in by_port.items():
-            # a cell port is an end where a hand meets the thing on the cells: two nets that end
-            # there (ore by one belt, coal by another, into one furnace) stay two nets, each with
-            # its own hands (N1, M17); only an edge port passes a net through
-            port = self.ports.get(pp)
-            if port is not None and port.kind == M.CELL:
-                continue
-            # a buffer's port cuts the flow (M32, M34, N11): the nets on its two sides stay two
-            if port is not None and self.is_buffer(port.instance):
-                continue
-            for other in nets[1:]:
-                a, b = top(nets[0]), top(other)
-                if a != b:                                      # the outermost net names the whole
-                    keep, drop = sorted((a, b), key=lambda n: (n.count("/"), n))
-                    parent[drop] = keep
+        tops = join_nets(self.nets, self.ports, self.instances)
         for n in list(self.nets):
-            self.nets[n] = dataclasses.replace(self.nets[n], joined=top(n))
+            self.nets[n] = dataclasses.replace(self.nets[n], joined=tops[n])
 
     def is_buffer(self, path) -> bool:
         inst = self.instances.get(path) if path else None
@@ -990,6 +965,42 @@ class _Elab:
                           "is named by a net", cells[0][1], warning=True)
 
 
+
+def join_nets(nets, ports, instances) -> dict:
+    """{net path: the path of the net it is joined into} (J7): nets that meet at an edge port
+    are one net, named by the outermost (fewest ``/``, then by name). A cell port is an end where
+    a hand meets the thing on the cells: two nets that end there (ore by one belt, coal by
+    another, into one furnace) stay two nets, each with its own hands (N1, M17); a buffer's port
+    cuts the flow (M32, M34, N11). Elaboration joins the written nets with it; ``add_net`` and
+    ``add_connection`` join again with what they add (B12: a net added by a script is the net
+    written in source)."""
+    # TEST: B12 J7 a net added at a port an inner net uses joins it and names it, as in source
+    parent = {n: n for n in nets}
+
+    def top(n):
+        while parent[n] != n:
+            parent[n] = parent[parent[n]]
+            n = parent[n]
+        return n
+    by_port = {}
+    for n, net in nets.items():
+        for c in net.connections:
+            by_port.setdefault(c.port, []).append(n)
+    for pp, group in by_port.items():
+        port = ports.get(pp)
+        if port is not None and port.kind == M.CELL:
+            continue
+        inst = instances.get(port.instance) if port is not None and port.instance else None
+        if inst is not None and inst.buffer:
+            continue
+        for other in group[1:]:
+            a, b = top(group[0]), top(other)
+            if a != b:                                      # the outermost net names the whole
+                keep, drop = sorted((a, b), key=lambda n: (n.count("/"), n))
+                parent[drop] = keep
+    return {n: top(n) for n in nets}
+
+
 def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
     """Source -> ``Design``.
 
@@ -1071,7 +1082,8 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
     sigmap = auth.assign()
     el.findings.extend(auth.findings)
     signals = {n: M.Signal(n, g, pinned=n in auth.pinned) for n, g in sigmap.items()}
-    wires, found = wiremod.resolve(el.wire_lines, el.instances, el.ports, el.names)
+    wires, found = wiremod.resolve(el.wire_lines, el.instances, el.ports, el.names,
+                                   entities=el.entities, catalog=cat)
     el.findings.extend(found)
     settings = []
     for scope, st, senv in el.set_lines:
@@ -1111,6 +1123,8 @@ def elaborate(source, params: dict | None = None, *, catalog=None) -> M.Design:
             continue
         seeds.append(M.Seed(el.net_path(scope, st.net), e.name, e.piece.in_(el.root), e.attrs,
                             st.line))
+    from .edit import seed_checks
+    el.findings.extend(seed_checks(seeds, el.root, cat))                      # S4, J3
 
     insts = {}
     for path, inst in el.instances.items():

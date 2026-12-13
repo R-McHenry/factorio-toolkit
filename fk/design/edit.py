@@ -279,7 +279,16 @@ def add_net(design, name, drivers, consumers, *, reach=None, scope=""):
     nets = dict(design.nets)
     nets[path] = M.Net(path, scope, conns, reach, fluid=fluid, joined=path, owner="script")
     layout = dataclasses.replace(design.layout, nets=tuple(sorted(nets)))
-    return _with(design, nets=nets, layout=layout)
+    return _with(design, nets=_joined(design, nets), layout=layout)
+
+
+def _joined(design, nets) -> dict:
+    """``nets`` with ``joined`` worked out again over the design's ports (J7, B12): a net added
+    or grown at a port another net uses is one net with it, as the same net in source is."""
+    from .elaborate import join_nets
+    tops = join_nets(nets, design.ports, design.instances)
+    return {n: net if net.joined == tops[n] else dataclasses.replace(net, joined=tops[n])
+            for n, net in nets.items()}
 
 
 def add_connection(design, net, port, role, *, rate=None, intermittent=False):
@@ -292,7 +301,7 @@ def add_connection(design, net, port, role, *, rate=None, intermittent=False):
     nets = dict(design.nets)
     nets[net] = dataclasses.replace(
         n, connections=n.connections + (_conn(design, port, role, rate, intermittent),))
-    return _with(design, nets=nets)
+    return _with(design, nets=_joined(design, nets))
 
 
 def alter(design, path, **fields):
@@ -320,7 +329,38 @@ def seed(design, net, entities):
         if isinstance(e, str):
             _, e = parse_entity_line(e, design.root)
         new.append(M.Seed(net, e.name, e.piece.in_(design.root), tuple(e.attrs)))
-    return _with(design, seeds=design.seeds + tuple(new))
+    found = seed_checks(new, design.root)
+    return _with(design, seeds=design.seeds + tuple(new), findings=design.findings + found)
+
+
+#: the end words an underground belt seed carries (``ug``: the blueprint's ``type`` input/output)
+UG_ENDS = ("in", "out")
+
+
+def seed_checks(seeds, root, catalog=None) -> tuple:
+    """Findings on seeds as written (S4, J3): an underground belt seed that does not say which
+    end it is (``ug=in`` or ``ug=out``). The toolkit does not pick an end for it: a seed is the
+    player's piece and is not changed (S3); it stands unpaired, and is reported here, naming it."""
+    # TEST: S4 J3 an underground seed with no ug= (or type=input) is a finding naming the seed
+    if catalog is None:
+        from ..facts.catalog import Catalog
+        catalog = Catalog.load()
+    out = []
+    for s in seeds:
+        if not catalog.has_entity(s.name) or catalog.kind(s.name) != "underground-belt":
+            continue
+        attrs = dict(s.attrs)
+        ug = attrs.get("ug")
+        if ug in UG_ENDS:
+            continue
+        x, y = s.piece.xy(root)
+        said = (f"ug={ug}" if ug is not None else
+                f"type={attrs['type']}" if "type" in attrs else "no ug=")
+        out.append(Finding("seed-underground", s.net,
+                           f"the seeded {s.name} at {x},{y} has {said}: an underground's end is "
+                           f"ug=in or ug=out, so it stands unpaired", line=s.line or None,
+                           step="seed", advice="write ug=in (the end items go into) or ug=out"))
+    return tuple(out)
 
 
 def unroute(design, net):

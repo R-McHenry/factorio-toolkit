@@ -25,7 +25,7 @@ from dataclasses import dataclass
 from ..facts import rates as _rates
 from ..facts.catalog import Catalog
 from ..geom import reach as R
-from ..layout.record import Layout, WireRec
+from ..layout.record import Layout, WireRec, owner_kind
 from ..report import Finding, Misuse
 from . import areas as A
 from .result import Cover, UNSERVED, IDLE, SPLIT
@@ -582,7 +582,8 @@ def check_power(layout, targets=None, *, ids=None, switches=(), catalog=None) ->
 
     The targets (default) are every entity on the grid: what draws power and what feeds it, so
     a source no pole supplies is reported unserved (Q4, Q10). The poles are every electric pole
-    of ``layout`` (the id of one is its ``power`` attribute),
+    of ``layout`` (the id of one is its ``power`` attribute) but those a wire owns (owner
+    ``=<wire path>``: the poles ``lay_wires`` lays to carry a circuit wire, with no copper, Y13),
     joined by the layout's copper wires; a layout with no copper wire at all is read as joined by
     reach. ``ids``, when given, makes a target served only by a pole of its own id."""
     cat = catalog or Catalog.load()
@@ -599,9 +600,13 @@ def check_power(layout, targets=None, *, ids=None, switches=(), catalog=None) ->
                 raise Misuse(f"check power: target {k} is not in the layout")
             if k in elec and k not in tkeys:
                 tkeys.append(k)
+    # a pole a wire owns (``=<wire path>``, laid by ``circuits.lay`` to carry a circuit wire)
+    # carries no copper (Y13): it is no power pole, and the check reads it as no pole at all
+    poles = frozenset(k for k, e in ents.items()
+                      if A.is_pole(cat, e.name) and owner_kind(e.owner) != "wire")
     coppered = any(w.colour == "copper" for w in layout.wires)
-    reach_keys = frozenset() if coppered else frozenset(
-        k for k, e in ents.items() if A.is_pole(cat, e.name))
+    reach_keys = frozenset() if coppered else poles
     # TEST: Q10 Q11 an unserved target, a pole that serves nothing, a split network with its parts
+    # TEST: Q11 Y13 a pole a wire owns is neither a part of a power network nor a pole serving nothing
     return _judge(layout, cat, tkeys, {k: idm[k] for k in tkeys if k in idm}, tuple(switches),
-                  reach_keys=reach_keys).findings
+                  reach_keys=reach_keys, pole_keys=poles).findings
