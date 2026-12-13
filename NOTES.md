@@ -88,6 +88,7 @@ Decisions:
 - (Rory, docket card 0004, 12-13) a free paste clears cliffs and lays landfill with a warning; direct placement refuses with a finding: "Both as built". No message. So cliffs and landfill under a paste are NOT tied to the force option (only generating ground is, card 0003); pass 30's X10/X12/X13 sentences on these go into SPEC with pass 35.
 - (Rory, docket card 0005, 12-13) wires riding power poles: "As built"; "for through other modules, we can maybe make sure there is some kind of blacklist or keepout feature exposed so that in a rare case a user can avoid collision." Built: `lay_wires(..., ride_off=)` names power poles a riding wire keeps off (keys for every riding wire, or {wire path: keys}); Y18 gains "and may name poles a riding wire keeps off". The name `ride_off` is this session's.
 - (Rory, docket card 0006, 12-13) corpus scores: "All three as built" (the reach-mode test, sushi joining and an intermittent connection's rate are warnings beside the score; a share above 100% is stored as it is; an end with no oracle row scores 0 with a warning). No change.
+- (Rory, docket card 0007, 12-13) the judge grades a driver on its alone test, not charged with the net's shortfall: "Stands; write it into A4". Written into A4.
 
 ## Shape
 

@@ -229,7 +229,9 @@ Rails are not covered.
   grades against it. No other figure is used for either purpose.
 - **A4.** A net's asks are met when both of these hold: each connection alone can carry its
   figure, and all the net's connections together can carry the net's total at the same time,
-  with no connection above its figure. A driver is owed no more than the net's consumers draw: a
+  with no connection above its figure. A driver is graded on its own test alone: with the net
+  drawing, the drivers together owe the net's total, so a driver that waits for room on a shared
+  carrier is not short by itself. A driver is owed no more than the net's consumers draw: a
   driver offering more than is taken is never short. A net joined across a module's ports (J7)
   owes all its connections together no more than its own consumers draw and its own drivers
   give, whatever the ports between its parts state (A5).
