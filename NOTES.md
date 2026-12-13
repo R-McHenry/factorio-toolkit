@@ -70,6 +70,7 @@ Decisions:
 - (Rory, side chat, 12-13) same-item pair ports: "yea it sounds like this is \"a | a\" so it is one net. Just replacing with \"a\" your second makes sense for sure". So the 175 same-item pair port lines are rewritten as plain `in x` (their 213 net lines stand); a net naming a pair port with no lane is an error with no exemption; "`a | b` is always two nets" has no exception. While rewriting: any same-item pair port that means something by the split (lanes fed or taken apart - the balancers) takes the two-name form and is listed for him. The audit with drafted spec wording (G14, M16, M17, M21, N7-N9, J7, F1, H2) and the 54 items is in the shared notes folder, `SHARED-BELT-AUDIT.md`; cells ports are filled rectangles everywhere in the code already, M17 needs the sentence and a check. Build order: spec, language/design, judge, router (after the rework), corpus re-measure.
 - (Rory, side chat, 12-13; CORRECTS the line above) "if they are two seperate nets they should not become the same net just because they carry the same item". What decides is the nets, never the item. (1) a pair port `a | a` that ONE net is written over (no lane named, nothing treats its lanes apart) is one net on a whole belt: rewrite as `in a`. (2) a pair port `a | a` whose lanes belong to two separate nets stays two nets (two names, or `.l`/`.r`). Two nets never become one because they carry the same item - in the join rule, the asks, the judge and the router's groups too. Before rewriting, the 175 same-item port lines are sorted into (1) and (2) by how their nets are written and used; the (2) cases and doubtful ones are listed for him.
 - `07b4226` s, Rory's feature "circuit wires to ride power grid poles": Y18, Y19 added, Y5 amended. `lay_wires(..., ride=, span=)` and `power_poles(layout, power=|network=|serving=)`. A riding wire keeps off a pole another wire of its colour is on (two of one colour on a pole are one network in the game); a span that needs such a pole is a finding and the wire is not laid; red and green share poles. On a copy of the story: 18 wire-only poles become 0, all 9 builds complete (the story's edit is queued with its next pass). Calls: the names `ride`, `span`, `power_poles`; riding may use poles of any power domain; a per-module wire may pass through another module's poles to join its own. [Wires on power poles, pass 33]
+- (Rory, side chat, 12-13, a PROPOSAL to draft, not built) a merge module as a boundary between nets: "There might be some value in a library module that is basically 0x1 and all it does is input two nets and output one net"; "yes pass it on as a boundary proposal. I think it should be zero area and go up to 0xn to merge many inputs into one bus. It doesnt need a box either, it really just needs to allow ports to kiss like that". Reading: each input net ENDS at the merge and keeps its own contract up to it; the output is a new net whose supply is what came in; it is the one explicit place nets become one; a line added later is its own net ending there and the trunk's net never changes (the named form of the port-merge Tap); zero area, no box, its ports stand on the same edges; n inputs to one output. To work out in the draft: a module with no area (M and G promises on boxes); an end that is neither machine nor buffer with "what goes out is what came in" for asks and judge; what kissing ports mean physically (two lanes of one belt edge into a whole belt is truly zero-area; n belt edges into fewer needs splitters or side-loads, which have area: either a laid form or the router lays the join); how it differs from J7 (nets meeting at a module port from both sides are one net). To draft with the pair-port work, after the rework.
 
 ## Shape
 
@@ -2680,3 +2681,47 @@ poles standing are exactly the cover's 4). Scratch:
   `lay = lay_wires(d, lay, keep_off=off).layout` (line 415) and after
   `lay = merge(lay, power.layout)` add `lay = lay_wires(d, lay, keep_off=off, ride=True).layout`;
   `power_check`'s `=` filter then has nothing to filter. Plan and play not re-run.
+
+## Router rework A (cells inside the carried router; dead code; 2026-12-13)
+
+- **The check.** `scratchpad\rework\check\check.sh OUT [--mine PATH ...]` (README there): all 33
+  corpus entries x every round (layout bytes, completeness, verdict line, findings) and the story
+  built from an empty store (every out file, plan.txt, the log less times), against a baseline
+  from the frozen tree at 978da76. About 8 min alone, 16 processes; 15-20 min with 2-3 checks at
+  once. Shown deterministic: three baseline runs (random hash seeds, other folders) and a run
+  with entries and rounds regrouped across processes all byte-identical.
+- **Cells (G1-G6).** The carried router's rows are `rows.Entity(key, name, cell, dir, attrs)`,
+  `cell` the origin cell (G11); `centres.py` is gone (renamed `rows.py`, its centre code dropped).
+  Plan entities of the search carry `"cell"` (a splitter's from its two tiles and heading,
+  `steiner.split_cell`); connect's graph nodes hold a cell (a port node its tile); the catalog's
+  cell forms are read (`cells`, `fluid_boxes(cell)`, `water_cells`, `drop_cell`); widebal turns
+  its measured balancer (centres in the facts) as points and reads each entity's origin once.
+  Instances are the cell side's `fkp.Inst` (origin; the turned-frame corner is gone with
+  `centres.Inst`). No +0.5 is left in `carried` but costs. Boxes stay half-open (the kernel's
+  form too); `rows.box_in/box_out`, `rows.Frame` convert. The kernel is unchanged.
+- **The old centre as a key.** Where an order, a distance, a clip or a floor depended on a centre,
+  `rows.centre_key(cat, e)` works it out of the cell (`cat.centre_of`), `centre_tile` floors it
+  (an even side's tile east or south of its middle line, whichever way the entity faces, not its
+  origin), `steiner.plan_tile`/`plan_centre` the same for a plan entity. They keep every old order
+  (U4); removing them is a behaviour change, for later. Identity keys moved to the cell (with the
+  name and direction, the same identity).
+- **Deleted, with the coverage as evidence** (line coverage of `carried` over the 33 entries at
+  every round, the story and the whole suite; `scratchpad\rework\a\cov.funcs.txt`,
+  `cov.lines.txt`): K1 (53df163) the never-imported balance, hands, lanenative, m2m, maxflow and
+  every function no line of which ran and no live line names (calls' hands/tier steps, fkp's
+  text codec and invariants, steps' asks, tiers' choose/assign, settingwords' parse/resolve...):
+  3,803 lines. K2 (48c6639) the same in route, compiled (the store's reads and writes), hull (the
+  frame and territory file reads): 621 lines. Kept although never run: the kernel's Python twins
+  (`_leg_py` and helpers, `_walk_py`, `Grid.blocked`); `_Spec.merge` was cut and given back
+  (96ffcad): FK_NATIVE=0 needs it, and FK_NATIVE=0 on ten entries matches the native baseline.
+- **Still dead, left in place** (named by live lines in branches that never run): the sealed-unit
+  and compile-store branches of `route._route_layout` (`if u:`, `store`), `unit_parts`,
+  `_UnitTurn`, `_twin_routes`/`_store_*`, `expand.fragment_of`/`attach_points` and the old kinds
+  in `fragments.py` (reached only for a non-Literal instance), `rates.py`'s Bus branches. They go
+  with the keywords the router is never given (D4) and with "Literal" (K3).
+- **Accidents kept** (byte identity): a row turned to a new direction keeps its old centre
+  (`rows.turned`), so a splitter or an even-sided entity turned changes its origin; growth's
+  `place` matches a standing row to a plan entity by kind and centre (not direction);
+  `_serving_only`'s clip box truncates centres with `int()`; `rows.centre_key` gives a whole
+  centre as an int (the old rows did; emitted rows sometimes held 5.0). A malformed row's
+  problem text in connect now comes from `origin_of`/`cells`, not `tiles` (none seen).
