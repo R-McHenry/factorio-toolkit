@@ -1,6 +1,6 @@
 """A wide net's belts are dealt out at the lane of the fastest tier the effort allows (P2, N2).
 
-The crossing reckons a wide net's width at the fastest allowed tier, and the carried router dealt
+The router reckons a wide net's width at the fastest allowed tier, and the carried router dealt
 the drivers out to the belts at the lowest tier's lane, so it stopped on "width 4 ... more than
 its two lanes (15.0/s)" in a round where faster belts are allowed (corpus pass,
 hourglass-24to24, -32to16, -32to32).

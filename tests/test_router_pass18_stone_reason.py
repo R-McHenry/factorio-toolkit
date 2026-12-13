@@ -6,7 +6,7 @@ of each maker's pair port ``stone | steel-plate``; each line's own steel comes i
 lane. Nets meeting at a port are one net (J7), so the group is one lane pair, and each line's
 steel is owed to both rail makers: the carried router found no way from one sealed line's steel
 to the other's maker and said only "does not connect 1 driver->consumer pairs". The reason now
-names the pair it could not join and, from the crossing, why (``crossing._lane_apart``).
+names the pair it could not join and, from the lane policy, why (``lanes._lane_apart``).
 """
 import types
 import unittest

@@ -4,7 +4,7 @@ The setup of ``tests/test_holds_h.py`` (Seeded): the iron belt along y 5 is the 
 named ``b_cu|a_fe`` (the copper rider on its left lane), and one belt of it is gone. Before, the
 host was grown from its own pieces alone: the carried router laid it again one row over (y 4)
 beside the seeds, which then carried nothing. Now seeds on a shared belt go with the patch and are
-kept (``kept_seeds``), handed over by the host's own lane (``crossing._own_seed``): the gap is
+kept (``kept_seeds``), handed over by the host's own lane (``ends._own_seed``): the gap is
 filled and nothing else of the host is laid. (The rider, whose hand stood on the seeds, rides
 the grown host: router pass 25, tests/test_router_pass25_rider_rides.py.)
 """

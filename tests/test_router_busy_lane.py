@@ -1,7 +1,7 @@
 """The router and the busy-lane bound (SPEC F1, P2): a drop onto a lane others already load is
 graded at the lesser of its rate and the lane's room (``fk.facts.rates.onto_busy_lane``, no fit).
 hourglass-uneven's p0 (2.4/s behind 4.8/s on a 7.5/s lane) has room, so one hand serves it and the
-net routes complete at round 1. (``crossing._busy_again`` stays: a driver end the judge finds short
+net routes complete at round 1. (``again._busy_again`` stays: a driver end the judge finds short
 is laid once more with more hands, kept only where the judge says it helps; under the bound it
 helps where the hands, not the lane, are the limit. The game meters p0 at 2.2/s with one hand:
 data in ``tools/measurements/lanes``, not read.)"""

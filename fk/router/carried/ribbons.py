@@ -210,7 +210,7 @@ def _deal(flat, cat, fn, job, belts, NetJob):
     consumer groups in both orders against the driver groups), or the reason it can't be."""
     from .route import _driver_rate, _lane_cap
     what = f"net {job.net} width {fn.width}"
-    # fk: the crossing reckons a wide net's width at the lane of the fastest tier its effort
+    # fk: fk.router reckons a wide net's width at the lane of the fastest tier its effort
     # allows and says so on the net (``lane_cap``); the belts are dealt out at that lane
     cap = 2 * (getattr(fn, "lane_cap", None) or _lane_cap(cat))
 

@@ -8,8 +8,9 @@ position is taken in (G23).
 - cell ``(x, y)`` is game tile ``(x, y)``;
 - an entity's game position follows from its origin cell, its size and its direction, and back.
 
-The carried router keeps a private form in game centres (``fk.router.carried.centres``); that is
-inside its one crossing and is not a second boundary.
+The router holds cells. Where an order it keeps depends on a game centre it works the centre out
+of the cell through the catalog (``fk.router.carried.rows.centre_key``): a sort key, not a second
+boundary.
 """
 from __future__ import annotations
 

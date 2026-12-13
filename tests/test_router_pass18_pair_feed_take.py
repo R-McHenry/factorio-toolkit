@@ -6,7 +6,7 @@ cells' nets ``r`` and ``p`` meet at the pair ports, so they are one joined net w
 ``rc`` and ``out``. Before: the out part was "no consumer end of the net could be placed" (its
 left lane, the red circuits left over, has no consumer past the last cell), and the judge asked
 each assembler's units to reach every feed upstream and read the head's empty right lane as a
-leak. Now each part of the group is laid on its live lane (``crossing._live_lanes``), the units'
+leak. Now each part of the group is laid on its live lane (``lanes._live_lanes``), the units'
 part not held to a lane where nothing downstream asks for one.
 """
 import unittest

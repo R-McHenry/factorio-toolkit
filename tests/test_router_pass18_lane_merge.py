@@ -3,8 +3,8 @@
 bay-ldsbay's two copper furnace lines (18.4 and 14.5/s of plates, each on one lane of its belt)
 into one plate net asked 27.8/s. Joined as one net the carried router side-loads both onto one
 lane. Where choosing lanes is in the effort and the lines fit a lane each of the fastest allowed
-tier, the net is laid as a lane pair of two nets of the same item (``crossing._driver_lanes``),
-and ``retier`` sizes the belt for the fuller lane (``crossing._lines_lane_need``). bay-purbay's
+tier, the net is laid as a lane pair of two nets of the same item (``lanes._driver_lanes``),
+and ``retier`` sizes the belt for the fuller lane (``lanes._lines_lane_need``). bay-purbay's
 rails (two rail makers of 9.5/s, 14.4/s asked) were laid yellow on the net's total, both on one
 lane; the lane need makes the belt fast.
 """

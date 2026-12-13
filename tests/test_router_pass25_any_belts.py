@@ -5,7 +5,7 @@ The wide-net width of an `any` net reckoned one lane a belt, as for hands that d
 far lane. A 45/s net driven by two belts already loaded on both lanes then asked for three fast
 belts and failed: "net iron width 6 is 3 belts, and 2 drivers are placed". `any` keeps the belts
 apart; a belt-end driver loaded on both lanes brings a whole belt. Only the one-lane drivers'
-share is reckoned a lane a belt (``crossing._whole_belt_share``).
+share is reckoned a lane a belt (``lanes._whole_belt_share``).
 """
 import unittest
 

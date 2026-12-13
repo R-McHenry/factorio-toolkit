@@ -1,6 +1,6 @@
 """A sushi net whose driver is an edge port of the design (N7, N10, J7).
 
-A sushi net's rows are all asked 0 (N10). The crossing dropped an end of the module's own
+A sushi net's rows are all asked 0 (N10). The router dropped an end of the module's own
 boundary owed joining only, so the design's own edge port, the net's only driver, was dropped and
 the router said "no driver end of the net could be placed" (corpus pass, repro_sushi_edge; the
 same net from two chests routed). An end owed joining only is kept where the net has no other

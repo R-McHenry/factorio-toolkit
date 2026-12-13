@@ -1792,7 +1792,7 @@ def _flow(flat, fn):
     take where that is less. A sink without a rate (a chest) takes what one fast inserter hands
     it: a mall's products into one chest are one inserter's worth, whatever the makers make."""
     from .lanes import inserter_rate
-    # fk: the crossing hands a source's and a sink's figures over as the net's stated rates (a
+    # fk: fk.router hands a source's and a sink's figures over as the net's stated rates (a
     # source's ``makes`` and a sink's ``needs`` are emptied); they are the ask table's (A3)
     stated = getattr(fn, "stated", None) or {}
     made = sum(flat.machines[k].makes.get(i, 0.0) or stated.get(("driver", k, i), 0.0)

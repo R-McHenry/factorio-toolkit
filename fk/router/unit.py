@@ -151,7 +151,7 @@ def route_unit(design, layout, table, unit: str, nets, records, options, stop=No
     """Search routes for ``nets`` (group names) of one unit. Returns (layout, routes, unit
     record, findings, finished). ``prepared`` is what ``prepare`` gave for these arguments."""
     # TEST: G22 every number handed to the router is read by naming the layout's system
-    # TEST: G26 the crossing gives rotated routes of equal cost for a design at turns 0-3
+    # TEST: G26 the router gives rotated routes of equal cost for a design at turns 0-3
     # TEST: U2 a change to the ask rows, the options or the ground alone gives another key
     if catalog is None:
         from ..facts.catalog import Catalog

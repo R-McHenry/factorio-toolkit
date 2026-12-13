@@ -24,7 +24,7 @@ one search spends at most ``_ROUTES`` belt routes (the router's time).
 Where no balancer holds the belts (more than 8) or none of the sizes fits with its belts laid, the
 net is short and the reason says which width, which balancers were tried and what stopped them.
 
-Laid in yellow names; ``fk.router.crossing.retier`` gives every piece of the net the tier its belts
+Laid in yellow names; ``fk.router.tiers.retier`` gives every piece of the net the tier its belts
 need. Pure, stdlib only.
 """
 from __future__ import annotations

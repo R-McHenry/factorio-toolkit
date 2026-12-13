@@ -130,7 +130,7 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
     failed.update(failed_here)
     for n in list(failed):
         if n in car.notes and car.notes[n] not in failed[n]:
-            failed[n] = f"{failed[n]}; {car.notes[n]}"      # J2: why, where the crossing knows
+            failed[n] = f"{failed[n]}; {car.notes[n]}"      # J2: why, where the posing knows
     routed = {group_of.get(n, n) for n in
               (set(getattr(res, "routed", ()) or ()) | set(getattr(res, "passthrough", ()) or ()))}
     kept = {group_of.get(n, n) for n in (getattr(res, "kept", ()) or ())}

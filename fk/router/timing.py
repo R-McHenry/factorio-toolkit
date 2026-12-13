@@ -1,6 +1,6 @@
 """The router's own clock and counters (U6: reported, never stored).
 
-Seconds and calls by stage, summed over a process: the crossing's stages, the carried kernel
+Seconds and calls by stage, summed over a process: the router's stages, the search's kernel
 calls, the balancer's placement search, the judge readings the router makes to keep a result.
 ``FK_ROUTER_TIMES=1`` prints the table when the process ends; ``snapshot``/``reset`` read and
 clear it in code (the tests count the balancer's full routes by ``counts``).

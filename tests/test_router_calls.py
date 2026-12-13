@@ -1,4 +1,4 @@
-"""The router crossing (SPEC parts 4, 7, 8; P2; B9; U2; G26; Z5), calling the real carried router
+"""The router's calls (SPEC parts 4, 7, 8; P2; B9; U2; G26; Z5), calling the real carried router
 on designs of a few chests (``tests/_judgekit``). Each design routes in well under a second.
 
 What the router is held to: what a route call returns (``Routed``, ``RouteRec``, ``UnitRec``);

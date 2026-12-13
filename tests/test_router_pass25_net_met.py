@@ -1,9 +1,9 @@
 """The router's "is this net met" test is the judge's cheap reading (S2; router pass 25).
 
-``standing.plan`` keeps a standing route and ``crossing._met`` keeps a grown one only when the
+``standing.plan`` keeps a standing route and ``again._met`` keeps a grown one only when the
 judge says the net is met. Both now ask ``fk.judge.calls.net_met``, which gives the same answer
 as reading the net's line of ``judge_net`` but stops at "not met" without the per-end solves
-(``crossing.net_met``, made once for one content; a whole reading already made answers it).
+(``readings.net_met``, made once for one content; a whole reading already made answers it).
 """
 import unittest
 

@@ -5,7 +5,7 @@ The setup of ``tests/test_router_pass18_h4_seeds.py``: the iron belt along y 5 i
 seed, named ``b_cu|a_fe`` (the copper rider on its left lane), and one belt of it is gone. Since
 pass 18 the host grows from its seeds (only the gap is laid), but the rider, sent to be judged
 again because its host changed (H2), was laid a belt of its own. Now the rider is judged on the
-host's new route with its own standing hands (``crossing._riders_kept``): they meet it, so they
+host's new route with its own standing hands (``again._riders_kept``): they meet it, so they
 stand and it rides (KEPT), and the host's new belt in the gap names the rider on its lane.
 """
 import unittest

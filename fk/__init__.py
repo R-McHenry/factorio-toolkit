@@ -12,7 +12,7 @@ The packages, in the order data moves through a build:
 - ``fk.design``    syntax -> the design: instances, ports, nets, the player's entities (part 17)
 - ``fk.layout``    the layout record, its text, its invariants, blueprints (part 13)
 - ``fk.asks``      the ask table and the automatic ask (parts 5, 11)
-- ``fk.router``    routes for nets; the carried router behind one crossing (parts 4, 7, 8)
+- ``fk.router``    routes for nets: the problem posed in cells, searched, read back (parts 4, 7, 8)
 - ``fk.judge``     what a route connects and carries; ends; the verdict (part 6)
 - ``fk.covers``    power poles, roboports, beacons (part 16)
 - ``fk.circuits``  signals, wires, laying wires, copper wires (part 19)

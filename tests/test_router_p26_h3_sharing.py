@@ -15,7 +15,7 @@ Two tests look inside the router (a spy on ``HostView._build``): with sharing on
 net's search is offered the gear belt as a host; with sharing off at each scope it is offered
 none.
 
-tests/test_holds_h.py checks the scopes as settings (``crossing.settings_of``) and routes a
+tests/test_holds_h.py checks the scopes as settings (``settings.settings_of``) and routes a
 design on which no net rode either way.
 """
 import unittest
